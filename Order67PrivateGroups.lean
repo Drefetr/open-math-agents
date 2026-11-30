@@ -165,4 +165,115 @@ theorem near_saturated_unique_card_le_one {I P U : Finset (Fin n)} {i : Fin n}
     (disjoint_left.mp hUout hx) (disjoint_left.mp hUout hy) hne
     (hmiss hx) (hmiss hy) (hnonbare hx) (hnonbare hy) hnotBare (fun _ => (hunique x hx).2)
 
+private theorem safe_of_independent {S : Finset (Fin n)}
+    (hS : G.IsIndepSet (S : Set (Fin n))) : Safe G S := by
+  constructor
+  · rintro a ha b hb _ _ ⟨hab, _, _⟩
+    exact hS ha hb hab.ne hab
+  · intro a ha b hb hab
+    exact hS ha hb hab.1.ne hab.1
+
+private theorem safe_union_of_no_cross_triangle {A B : Finset (Fin n)}
+    (hA : Safe G A) (hB : Safe G B)
+    (hbare : ∀ a ∈ A, ∀ b ∈ B, ¬ Bare G a b)
+    (hAAB : ∀ a ∈ A, ∀ a' ∈ A, ∀ b ∈ B, ¬ (G.Adj a a' ∧ G.Adj a b ∧ G.Adj a' b))
+    (hBBA : ∀ b ∈ B, ∀ b' ∈ B, ∀ a ∈ A, ¬ (G.Adj b b' ∧ G.Adj b a ∧ G.Adj b' a)) :
+    Safe G (A ∪ B) := by
+  constructor
+  · rintro a ha b hb c hc ⟨hab, hac, hbc⟩
+    rcases mem_union.mp ha with haA | haB <;> rcases mem_union.mp hb with hbA | hbB <;>
+      rcases mem_union.mp hc with hcA | hcB
+    · exact hA.1 a haA b hbA c hcA ⟨hab, hac, hbc⟩
+    · exact hAAB a haA b hbA c hcB ⟨hab, hac, hbc⟩
+    · exact hAAB a haA c hcA b hbB ⟨hac, hab, hbc.symm⟩
+    · exact hBBA b hbB c hcB a haA ⟨hbc, hab.symm, hac.symm⟩
+    · exact hAAB b hbA c hcA a haB ⟨hbc, hab.symm, hac.symm⟩
+    · exact hBBA a haB c hcB b hbA ⟨hac, hab, hbc.symm⟩
+    · exact hBBA a haB b hbB c hcA ⟨hab, hac, hbc⟩
+    · exact hB.1 a haB b hbB c hcB ⟨hab, hac, hbc⟩
+  · intro a ha b hb hab
+    rcases mem_union.mp ha with haA | haB <;> rcases mem_union.mp hb with hbA | hbB
+    · exact hA.2 a haA b hbA hab
+    · exact hbare a haA b hbB hab
+    · exact hbare b hbA a haB (bare_symm hab)
+    · exact hB.2 a haB b hbB hab
+
+private theorem safe_of_triangle_free_with_common_neighbor {R : Finset (Fin n)} {u : Fin n}
+    (htriangle : G.CliqueFreeOn (R : Set (Fin n)) 3) (hlink : ∀ r ∈ R, G.Adj u r) :
+    Safe G R := by
+  constructor
+  · rintro a ha b hb c hc ⟨hab, hac, hbc⟩
+    have hclique : G.IsNClique 3 ({a, b, c} : Finset (Fin n)) :=
+      is3Clique_iff.mpr ⟨a, b, c, hab, hac, hbc, rfl⟩
+    refine htriangle ?_ hclique
+    intro d hd
+    change d ∈ ({a, b, c} : Finset (Fin n)) at hd
+    simp only [mem_insert, mem_singleton] at hd
+    rcases hd with rfl | rfl | rfl <;> assumption
+  · intro a ha b hb hab
+    exact hab.2 ⟨u, hlink a ha, hlink b hb⟩
+
+/-- A compatible triangle-free five-set in the link of a discarded anchor replaces two
+anchors of an independent eleven-set, giving a safe fourteen-set. -/
+theorem safe_fourteen_of_erase_two_and_link {I R : Finset (Fin n)} {u v : Fin n}
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hIcard : I.card = 11)
+    (hu : u ∈ I) (hv : v ∈ I) (hne : u ≠ v) (hIR : Disjoint I R) (hRcard : R.card = 5)
+    (htriangle : G.CliqueFreeOn (R : Set (Fin n)) 3) (hlink : ∀ r ∈ R, G.Adj u r)
+    (hmiss : ∀ a ∈ (I.erase u).erase v, ∀ r ∈ R, ¬ G.Adj a r) :
+    Safe G (((I.erase u).erase v) ∪ R) ∧ (((I.erase u).erase v) ∪ R).card = 14 := by
+  let A := (I.erase u).erase v
+  have hAsub : A ⊆ I := (erase_subset v _).trans (erase_subset u I)
+  have hA : G.IsIndepSet (A : Set (Fin n)) := by
+    intro a ha b hb hab
+    exact hI (hAsub ha) (hAsub hb) hab
+  refine ⟨?_, ?_⟩
+  · apply safe_union_of_no_cross_triangle (safe_of_independent hA)
+      (safe_of_triangle_free_with_common_neighbor htriangle hlink)
+    · exact fun a ha b hb hab => hmiss a ha b hb hab.1
+    · exact fun a ha _ _ b hb hab => hmiss a ha b hb hab.2.1
+    · exact fun b hb _ _ a ha hba => hmiss a ha b hb hba.2.1.symm
+  · have hv' : v ∈ I.erase u := mem_erase.mpr ⟨hne.symm, hv⟩
+    change (A ∪ R).card = 14
+    rw [card_union_of_disjoint (hIR.mono_left hAsub), hRcard]
+    dsimp [A]
+    rw [card_erase_of_mem hv', card_erase_of_mem hu, hIcard]
+
+/-- The ordinary-unique vertices in an anchor's residue link can be retained alongside an
+independent subset of that link, its private group, and the other anchors. -/
+theorem safe_link_union_private {I P U J : Finset (Fin n)} {i : Fin n}
+    (hG : G.CliqueFree 4) (hI : G.IsIndepSet (I : Set (Fin n)))
+    (hP : G.IsIndepSet (P : Set (Fin n))) (hJ : G.IsIndepSet (J : Set (Fin n)))
+    (hspoke : ∀ p ∈ P, Bare G i p)
+    (hprivate : ∀ a ∈ I.erase i, ∀ p ∈ P, ¬ Bare G a p)
+    (hlink : ∀ r ∈ U ∪ J, G.Adj i r)
+    (hcompat : ∀ a ∈ I.erase i, ∀ r ∈ U ∪ J, ¬ Bare G a r)
+    (hunique : ∀ x ∈ U, ∀ a ∈ I.erase i, ¬ G.Adj x a) :
+    Safe G ((I.erase i ∪ P) ∪ (U ∪ J)) := by
+  let A := I.erase i
+  let B := A ∪ P
+  let T := U ∪ J
+  have hA : G.IsIndepSet (A : Set (Fin n)) := by
+    intro a ha b hb hab
+    exact hI (mem_of_mem_erase ha) (mem_of_mem_erase hb) hab
+  have hB : Safe G B := safe_union_of_independent hA hP hprivate
+  have htriangle : G.CliqueFreeOn (T : Set (Fin n)) 3 := by
+    intro S hS hclique
+    exact hG _ (hclique.insert (a := i) (fun r hr => hlink r (hS hr)))
+  have hmiss {p r : Fin n} (hp : p ∈ P) (hr : r ∈ T) : ¬ G.Adj p r :=
+    fun hadj => (hspoke p hp).2 ⟨r, (hlink r hr).symm, hadj.symm⟩
+  have hanchor {a r : Fin n} (ha : a ∈ B) (hr : r ∈ T) (har : G.Adj a r) : a ∈ A :=
+    (mem_union.mp ha).resolve_right (fun hp => hmiss hp hr har)
+  apply safe_union_of_no_cross_triangle hB
+    (safe_of_triangle_free_with_common_neighbor htriangle hlink)
+  · intro a ha r hr har
+    exact hcompat a (hanchor ha hr har.1) r hr har
+  · rintro a ha b hb r hr ⟨hab, har, hbr⟩
+    exact hA (hanchor ha hr har) (hanchor hb hr hbr) hab.ne hab
+  · rintro r hr s hs a ha ⟨hrs, hra, hsa⟩
+    rcases mem_union.mp hr with hrU | hrJ
+    · exact hunique r hrU a (hanchor ha hr hra.symm) hra
+    rcases mem_union.mp hs with hsU | hsJ
+    · exact hunique s hsU a (hanchor ha hs hsa.symm) hsa
+    · exact hJ hrJ hsJ hrs.ne hrs
+
 end Erdos151.Order67

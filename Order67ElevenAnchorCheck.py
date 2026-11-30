@@ -1,4 +1,4 @@
-"""Exclude eleven-anchor effective budgets through 72 by local adjacency checks."""
+"""Check eleven-anchor effective budgets through 73 by local adjacency."""
 
 from collections import Counter
 from functools import cache
@@ -23,8 +23,13 @@ def edgemask(edges, pairs):
     return sum(1 << pairs[frozenset(edge)] for edge in edges)
 
 
+@cache
 def residuals(z, e):
-    """Generate one labeled representative per residual isomorphism class."""
+    """Return one labeled representative per residual isomorphism class."""
+    return tuple(generate_residuals(z, e))
+
+
+def generate_residuals(z, e):
     pairs = list(combinations(range(z), 2))
     index = {frozenset(pair): i for i, pair in enumerate(pairs)}
     triples = [edgemask(combinations(t, 2), index) for t in combinations(range(z), 3)]
@@ -160,7 +165,8 @@ def scan(z, e, groups, adj, edges):
         # contacts can never create a triangle in this construction.
         cross_limit = 13 * z - 2 * e - sum(m.bit_count() for m in selected)
         extra_max = cross_limit - minimum_cross
-        sat_cost = group_min_cost(adj, 3, 0, blocked, known, z + extra_max)
+        sat_cost = group_min_cost(adj, 3, 0, blocked, known,
+                                  eleven_private_group_cost(z, 3) + extra_max)
         cost = sat * sat_cost
         for j, (p, m) in enumerate(zip(small, selected)):
             blocked_j = frozenset(pair for pair, flags in shared.items() if flags & ~(1 << j))
@@ -175,16 +181,23 @@ def scan(z, e, groups, adj, edges):
 
 
 def main():
-    profiles = rows(11, 72, eleven_residual_edge_floor, eleven_private_group_cost)
-    assert len(profiles) == 11
+    profiles = rows(11, 73, eleven_residual_edge_floor, eleven_private_group_cost)
+    assert Counter(row[0] for row in profiles) == {71: 1, 72: 10, 73: 41}
+    survivors = set()
     for effective, z, e, groups, _, _ in sorted(profiles):
         counts = Counter(groups)
         profile = tuple(counts[p] for p in range(4))
         for adj, edges in residuals(z, e):
-            survivor = next(scan(z, e, groups, adj, edges), None)
-            assert survivor is None, (effective, z, e, profile, edges, survivor)
-        print(effective, z, e, profile, 'excluded')
-    print('Every maximum eleven-set has effective bare sum at least 73.')
+            for links, cost, budget in scan(z, e, groups, adj, edges):
+                survivors.add((effective, z, e, profile, links, cost, budget))
+                # The residual has no triangle and sees only these two anchors.
+                # Dropping them and adjoining the five residual vertices is safe.
+                assert z == 5 and links == (31, 31), (effective, profile, edges, links)
+                assert not any(clique(adj, triple) for triple in combinations(range(z), 3))
+    assert survivors == {(73, 5, 5, (0, 2, 0, 9), (31, 31), 45, 45)}, survivors
+    print("Eleven-anchor profiles checked:", len(profiles))
+    print("Only local survivor:", next(iter(survivors)))
+    print("The written argument excludes this row by replacing both unsaturated anchors.")
 
 
 if __name__ == "__main__":
