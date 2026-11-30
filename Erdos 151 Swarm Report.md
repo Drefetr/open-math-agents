@@ -456,3 +456,6 @@ At independence eleven and maximum bare degree nine with four lower-degree highs
 
 
 At independence eleven with fourteen highs, a bare-degree-eleven high has at most five low bare neighbors. Six would force mutually exclusive low groups and an impossible cubic bare graph on seven highs. [Six-spoke degree-eleven exclusion](<Erdos 151 Order 67 Proof.md#no-six-spoke-degree-eleven-high-at-independence-eleven>)
+
+
+At independence thirteen with fourteen highs, bare degree thirteen forces at most four low bare spokes. Five spokes would fix seven degree-ten highs with eight low spokes. Their eleven- or twelve-set terminal supports contradict the bare high-cut count or the exclusive-low incidence bound. [Five-spoke exclusion](<Erdos 151 Order 67 Proof.md#no-five-spoke-degree-thirteen-high-at-independence-thirteen>)
