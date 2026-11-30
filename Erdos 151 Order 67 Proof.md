@@ -9547,6 +9547,20 @@ Use $\Delta=\sum(8-c)$ at selected highs. The effective cap on an $n$-set with $
 
 A $(10,7)$ high requires bare degree eleven somewhere. Its bare ten has at most $B=68$ against excess eight, so it reaches eleven, retaining at least six low spokes and nine total old bare neighbors. The successor has at most five highs and excess at least seven. If all bare degrees were at most ten, it would fail $B\le80$. In that branch degree ten thus requires $c\le6$.
 
+#### No six-spoke degree-eleven high at independence eleven
+
+Let $U$ be the set of $(11,6)$ highs. At the bare eleven-neighborhood of any $u\in U$, the two preceding profiles select three or four members of $U$, and spend all eight deficit units. Every omitted high other than $u$ consequently receives exactly two high bare crossings, with no bare contacts to the six selected lows. The selected highs miss all six lows by independence. Thus each of the six low spokes of $u$ is exclusive to $u$ among highs. The bare neighborhoods of $U$ give each $u$ three or four neighbors within $U$.
+
+Write $m=|U|$ and fix $u\in U$. Its bare eleven has six low anchors, and each spends one unit of its bare degree on $u$, so the six anchors supply at most 24 bare incidences to other lows. Of the $6m$ distinct exclusive lows belonging to $U$, six are selected. Any other one that misses the low anchors bare either belongs to the bare residual, or is bare-private at its own selected high in $U$. The residual contains at most eight vertices, since an independent triple there would extend the eleven anchors to a safe fourteen-set. Each bare-private fiber has at most three vertices, since four could replace their common anchor and make a safe fourteen-set. With $i=|N_b(u)\cap U|$ this gives
+$$
+6m\le 6+24+8+3i.
+$$
+In particular $m\le8$, and $m\le7$ if $i=3$ anywhere.
+
+Any two members of $U$ have at most two common bare neighbors in $U$. For a bare-adjacent pair this follows from triangle-freeness. Otherwise the additional member is omitted in the first member's bare eleven and can receive at most two bare contacts there, since all excess is at the named high. A member with $i$ neighbors in $U$ therefore sends at least $2i$ two-edge bare paths within $U$ to vertices outside itself and its $i$ neighbors. Each neighbor has at least two further bare neighbors in $U$, and none of these belongs to the first member's neighborhood. Each endpoint can receive at most two paths. Hence $2i\le2(m-1-i)$, giving $m\ge2i+1$. With $m\le8$, no $i=4$ occurs. The remaining possibility $i=3$ at every member forces $m=7$, impossible by the even degree sum of the cubic bare graph on $U$.
+
+It follows that every degree-eleven high at independence eleven with fourteen highs has at most five low bare neighbors.
+
 #### Eight-spoke highs when bare degree eleven is absent
 
 Assume $b\le10$. A $(10,6)$ high is pure: appending an extra ordinary neighbor to its bare ten gives eleven with at most five highs and $B\le80$ against excess eight. A $(9,7)$ high is also pure. An ordinary extra gives ten with at most three highs and $B\le65$ against excess seven. Its eleven successor retains at least six old low spokes and eight old bare neighbors, with at most five highs. Reaching $B\ge80$ against excess six requires five degree-ten highs, costing $\Delta\ge10$ against the allowance eight. Similarly a $(9,8)$ high is pure, since its extra-neighbor ten has at most two highs, and its eleven successor has $B\le75$ against excess at least six.
@@ -10497,3 +10511,5 @@ Low maxima of size ten through thirteen are excluded by the earlier residual est
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
 
 Lean also checks the equality consequences used in the discarded-spoke proofs. If one omitted vertex accounts for all bare excess, every other outsider has at most two bare contacts. If in addition every unmarked omitted high has zero shortage, it has exactly two high contacts and no low contacts. [Lean equality lemmas](Order67BarePacking.lean)
+
+The exact graph-level double count of the bare degree sum, its decomposition into capped contacts and excess, and the identity for the number of one-contact outsiders also check in Lean. [Lean contact identities](Order67BarePacking.lean)

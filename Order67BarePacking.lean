@@ -77,6 +77,50 @@ private theorem bareDegree_high_split {I H : Finset (Fin n)} (hI : G.IsIndepSet 
     ∑ y ∈ Y, bareContacts G S y
   rw [sum_congr rfl hAt, sum_add_distrib, hCut]
 
+/-- In an independent set all bare incidences cross to outsiders. -/
+theorem bareDegree_sum_eq_outside_contacts {I : Finset (Fin n)} (hI : G.IsIndepSet I) :
+    (∑ x ∈ I, bareDegree G x) = ∑ y ∈ univ \ I, bareContacts G I y := by
+  classical
+  simpa [bareContacts] using bareDegree_high_split (H := (univ : Finset (Fin n))) hI
+
+/-- The bare-degree sum is the capped contact sum plus the excess above two. -/
+theorem bareDegree_sum_eq_effective_add_excess {I : Finset (Fin n)} (hI : G.IsIndepSet I) :
+    (∑ x ∈ I, bareDegree G x) =
+      (∑ y ∈ univ \ I, min (bareContacts G I y) 2) +
+        ∑ y ∈ univ \ I, (bareContacts G I y - 2) := by
+  classical
+  rw [bareDegree_sum_eq_outside_contacts hI, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro y _
+  omega
+
+/-- The capped contact sum plus the number of one-contact outsiders is twice the
+number of outsiders with a bare contact. -/
+theorem effective_sum_add_bare_private_count (I : Finset (Fin n)) :
+    (∑ y ∈ univ \ I, min (bareContacts G I y) 2) +
+        ((univ \ I).filter fun y => bareContacts G I y = 1).card =
+      2 * ((univ \ I).filter fun y => bareContacts G I y ≠ 0).card := by
+  classical
+  let O := univ \ I
+  have hOne : ((O.filter fun y => bareContacts G I y = 1).card) =
+      ∑ y ∈ O, if bareContacts G I y = 1 then 1 else 0 := by
+    rw [← sum_filter]
+    simp
+  have hTwo : 2 * ((O.filter fun y => bareContacts G I y ≠ 0).card) =
+      ∑ y ∈ O, if bareContacts G I y ≠ 0 then 2 else 0 := by
+    rw [← sum_filter]
+    simp [Nat.mul_comm]
+  change (∑ y ∈ O, min (bareContacts G I y) 2) + _ = _
+  rw [hOne, hTwo, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro y _
+  by_cases hZero : bareContacts G I y = 0
+  · simp [hZero]
+  · by_cases hOne : bareContacts G I y = 1
+    · simp [hOne]
+    · rw [if_neg hOne, if_pos hZero]
+      omega
+
 /-- Effective bare-degree cap with separate charges for marked and unmarked omissions. -/
 theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
     (hI : G.IsIndepSet I) (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5) :
