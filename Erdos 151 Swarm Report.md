@@ -408,3 +408,7 @@ The written proof closes ordinary independence thirteen at exactly thirteen high
 Lean verifies the reduction from an ordinary independent fourteen-set to a safe fourteen-set and the split into the current high-count and independence-number obligations. The case proofs enter that reduction as hypotheses. Lean also verifies the independent-set bound for two-regular bare graphs and the five-cycle contradiction for complementary bare-neighbor sets. [Lean reduction](Order67Reduction.lean) | [Bare high graph lemmas](Order67HighTerminals.lean)
 
 Pinned Lean checks that in an independent thirteen-set, the number of outsiders with a sole bare contact in a chosen subset of anchors is at most the number of anchors in that subset. This is the private-fiber count used to bound exclusive lows. [Lean counting lemma](Order67PrivateGroups.lean)
+
+## Initial fourteen-high bounds
+
+At ordinary independence nine with fourteen highs, the written proof excludes low independence seven. In the remaining low-independence-eight case, every high has bare degree at most eight and at most six low bare neighbors. A bare-degree-eight high has at most five low bare neighbors. [Fourteen-high proof](<Erdos 151 Order 67 Proof.md#initial-bounds-at-fourteen-highs>)
