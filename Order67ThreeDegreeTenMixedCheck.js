@@ -1,5 +1,6 @@
 // Exact-three high skeleton check for the (5,4) edge and one isolated hub.
 
+const independenceEleven = process.argv.includes("--independence-eleven");
 const N=13, all=(1<<13)-1, p=0, q=1, r=2, x=3;
 const P=[4,5,6,7], Q=[8,9,10,11,12], H=[...Array(13).keys()];
 const Pmask=P.reduce((m,v)=>m|(1<<v),0), Qmask=Q.reduce((m,v)=>m|(1<<v),0);
@@ -89,7 +90,10 @@ function screenMixedEdge(cR) {
       if(c[v]>6)return;
     }
     stage.bareGraphs++;
-    function maxB(v){const d=counts[A[v]];return Math.min(9,d+(d<=1?7:6));}
+    function maxB(v){
+      const d=counts[A[v]];
+      return Math.min(9,d+(!independenceEleven&&d<=1?7:6));
+    }
     for(const v of variable){b[v]=maxB(v);c[v]=b[v]-counts[A[v]];}
     if(!capAtHub(q)||!capAtHub(r))return;
     stage.optimistic++;
@@ -105,7 +109,8 @@ function screenMixedEdge(cR) {
       for(const v of H)ordinaryCap(v);
       for(const h of highs)if(nodes[A[h]].reduce((t,v)=>t+L[v],0)<14*(10-c[h])-52)return;
       stage.ordinary++;
-      for(const v of H)if(b[v]===9){
+      // With at most three old lows, the generic chain may reach eleven.
+      for(const v of H)if(b[v]===9&&(!independenceEleven||c[v]>=4)){
         const old=A[v], E=excess(old,v);
         if(5*c[v]+bareSum(old)-7-E>=52 && nodes[old].reduce((a,u)=>a+dOrd[u],0)>=105+E-13*c[v])continue;
         if(!canHaveTenSuccessor(v))return;
@@ -149,4 +154,8 @@ function screenMixedEdge(cR) {
   }
   return {cR,...stage,sample};
 }
-for(const cR of [3,4])console.log(JSON.stringify(screenMixedEdge(cR)));
+for(const cR of [3,4]){
+  const result=screenMixedEdge(cR);
+  console.log(JSON.stringify(result));
+  if(independenceEleven&&result.survivors!==0)throw new Error("Mixed-edge candidate survives");
+}

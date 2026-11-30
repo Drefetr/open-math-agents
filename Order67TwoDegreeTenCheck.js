@@ -1,4 +1,6 @@
 // Necessary-condition replay for exactly two bare-degree-ten highs, allowing seven low bare neighbors outside the two hub neighborhoods.
+const independenceEleven = process.argv.includes("--independence-eleven");
+
 function triangleFreeRepresentatives(size) {
   const edges = [];
   const pairBit = Array.from({length:size}, () => new Array(size).fill(0));
@@ -185,7 +187,7 @@ function runCase(cP, cQ, adjacent) {
         const minQ = 63 + 8 + highExcess(sQ, q) - 5 * cQ;
         function maxBareDegree(v) {
           const d = popcount[A[v]];
-          const sevenAllowed = !(sQ & (1 << v)) && d <= 1;
+          const sevenAllowed = !independenceEleven && !(sQ & (1 << v)) && d <= 1;
           return Math.min(9, d + (sevenAllowed ? 7 : 6));
         }
         for (const u of wUnmarked) {
@@ -245,7 +247,8 @@ function runCase(cP, cQ, adjacent) {
             }
           } else {
             for (let v = 0; v < highCount; v++) {
-              if (b[v] !== 9) continue;
+              // With at most three old lows, the generic chain may reach eleven.
+              if (b[v] !== 9 || (independenceEleven && c[v] <= 3)) continue;
               const old = A[v];
               const E = highExcess(old, v);
               const canBeLocal = 5 * c[v] + bareSum(old) - 7 - E >= 52 &&

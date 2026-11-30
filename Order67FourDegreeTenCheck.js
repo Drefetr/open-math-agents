@@ -1,4 +1,5 @@
 // Exact-four checks for two disjoint degree-ten edges and for a four-vertex path.
+const independenceEleven = process.argv.includes("--independence-eleven");
 const N=13, all=(1<<13)-1, H=[...Array(N).keys()];
 const counts=Array.from({length:all+1},(_,m)=>m.toString(2).replaceAll("0","").length);
 const nodes=Array.from({length:all+1},(_,m)=>H.filter(v=>m&(1<<v)));
@@ -87,7 +88,10 @@ function screenMatching(hubSpokes) {
 
   function evaluate(){
     stage.bareGraphs++;
-    function maxB(v){const d=counts[A[v]];return Math.min(9,d+(d<=1?7:6));}
+    function maxB(v){
+      const d=counts[A[v]];
+      return Math.min(9,d+(!independenceEleven&&d<=1?7:6));
+    }
     for(const v of others){b[v]=maxB(v);c[v]=b[v]-counts[A[v]];}
     if(!hubs.every(capAtHub))return;
     stage.optimistic++;
@@ -105,7 +109,8 @@ function screenMatching(hubSpokes) {
       for(const v of H)ordinaryCap(v);
       for(const h of hubs)if(nodes[A[h]].reduce((t,v)=>t+L[v],0)<14*(10-c[h])-52)return;
       stage.ordinary++;
-      for(const v of others)if(b[v]===9){
+      // With at most three old lows, the generic chain may reach eleven.
+      for(const v of others)if(b[v]===9&&(!independenceEleven||c[v]>=4)){
         const old=A[v], E=excess(old,v);
         if(5*c[v]+bareSum(old)-7-E>=52 && nodes[old].reduce((a,u)=>a+dOrd[u],0)>=105+E-13*c[v])continue;
         if(!canHaveTenSuccessor(v))return;

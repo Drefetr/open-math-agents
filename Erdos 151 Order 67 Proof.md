@@ -2,7 +2,7 @@
 
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
-**Result.** Under the published packing and Ramsey catalogue inputs below, a graph with $\beta(G)\le13$ must have at least thirteen high vertices. At exactly thirteen highs, the only remaining profile has ordinary independence eleven and maximum bare degree ten. The proof uses written arguments and finite replays. The exclusions hold for either outcome of the $H(67)=14$ test.
+**Result.** Under the published packing and Ramsey catalogue inputs below, a graph with $\beta(G)\le13$ must have at least thirteen high vertices. At exactly thirteen highs, the only remaining profile has ordinary independence eleven, maximum bare degree ten, and at least one seven-spoke high. Every seven-spoke high in that profile has bare degree seven or eight. The proof uses written arguments and finite replays. The exclusions hold for either outcome of the $H(67)=14$ test.
 
 ## Inputs from the written frontier
 
@@ -4987,6 +4987,90 @@ Let $p$ be the only degree-ten high. Keep the notation above. Since $k_s\le2+(6-
 The same [ordinary low-degree table and high-support tests](#excluding-a-unique-degree-ten-high) apply. For clarity, the largest order each table argument needs is still ten. The trial sets of order nine made from extra lows at sizes six through eight retain at least five original low spokes, so they cannot reach eleven. Trials at order ten retain at least four original low spokes except for the $(b,c)=(7,3)$ trial using three extra lows. That trial retains all seven original bare neighbors and three low bare neighbors. Its eleven successor would retain at least two low and six total bare neighbors, impossible by the marked bound and excess. The extra-neighbor clique tests at bare degree nine use the same marked eleven exclusion, with at least three retained low spokes. The only tested ten successors of bare nine-neighborhoods are about $(b,c)=(9,6)$ or $(9,5)$ highs, retaining at least four original low bare spokes. They are local. The unique degree-ten hypothesis gives the same raw bounds at all of these orders, and the fixed hub's local ten has exactly the same bare and ordinary budgets. Since all highs have $c\le6$, the replay's allowance for an outside high of $c=7$ only relaxes its degree bounds.
 
 At $c=2$ the [same replay](Order67UniqueDegreeTenCheck.js) uses seven four-vertex triangle-free outside graphs, keeping one representative of each isomorphism class. Run `node Order67UniqueDegreeTenCheck.js --two-spoke`. It gives 12 initial row multisets and 1,340 tested full crossing assignments, with no survivor. The existing $c=3,4$ replays exclude those branches. Thus under $c\le6$ any bare degree ten at independence eleven occurs at least twice.
+
+#### Excluding degree ten when all high vertices have at most six low bare neighbors
+
+Assume thirteen highs, $\alpha(G)=11$, floors $52,63,74$, and $c\le6$ throughout $H$. Bare degree ten is pure and its bare ten-neighborhood is local by the marked eleven bound. Every degree-ten high has $2\le c\le5$. A five-spoke degree-ten high has a degree-ten bare mate, and the unique degree-ten case is already excluded.
+
+If a terminal has $t$ high anchors, write $\eta=\sum(6-c)$ over them. For a marked omitted hub with $r$ retained low bare spokes, the effective cap is $5n+26-t-\eta-r$. At order eleven, it gives $t+\eta+r\le7$. In particular a hypothetical order-eleven continuation retaining at least eight original bare neighbors fails immediately, since at most $t$ of them are high. More generally, if it retains at least three original low bare neighbors, then its raw sum is at most $55+4t+\eta\le83-4r\le71$ by $b\le9+(6-c)$. When it retains two original low bare neighbors and at least four original bare neighbors in total, it has raw sum at most 75 and centered excess at least two, so again fails. These are the locality criteria used below.
+
+##### Excluding two low spokes at degree ten
+
+Suppose $p$ is of degree ten with $c_p=2$, and put $S=N_b(p)\cap H$, $W=H\setminus(S+p)$, of sizes eight and four. There is no degree-ten high in $S$. In the bare ten of any putative degree-ten mate of $p$, the selected $p$ alone costs $6-c_p=4$ above that neighborhood's allowance three.
+
+For $s\in S$ let $k_s=|N_b(s)\cap W|$, $g_s=\ell(s)-\mathbf1[s\text{ pure}]$, $K=\sum_s k_s$, and $\eta=\sum_s(6-c_s)$. The ordinary bound in the local ten of $p$ is $\sum_s g_s\ge14\cdot8-52=60$. Its bare bound is
+$$
+ \sum_{w\in W}\min(2,d_b(w,S))\ge5+\eta,\qquad \eta\le3 .
+$$
+The inequality from the preceding small-spoke argument also holds here.
+$$
+ 2g_s\le16-3k_s+7(6-c_s).
+$$
+For $c_s\le4$ use the ambient $g_s\le12-k_s$ and $k_s\le8-c_s$. At $c_s=5$ the bounds $10,10,7,7$ for $k_s=0,1,2,3$ follow from the same low-link tests. An independent extra-low triple at $b_s=6,7$, or pair at $b_s=8$, would give the forbidden small-high trials using the former raw bounds. Every hypothetical order-eleven continuation retains at least three old lows. At $b_s=9$, any nonadjacent pair of extra ordinary neighbors would give eleven retaining all nine old bare neighbors, so the extras form a clique of size at most two.
+
+At $c_s=6,k_s=0$, a pair of nonadjacent extra lows would give nine with one high and centered excess five, and any ten successor with at most three highs fails $B\le65,E\ge4$. This gives $g_s\le8$. At $k_s=2$, $s=(9,6)$ is pure, so $g_s=5$. The only change from the earlier $c_p\le1$ proof is $k_s=1$. An extra low would extend its bare eight to nine with two highs and excess six. A ten successor keeps at least five old lows and is local; at most three highs fails $B\le65,E\ge5$. Four highs retains both original high neighbors including $p$, and the marked allowance $\eta\le13-4-5=4$ is all used by $p$. The other three highs therefore have bare degree at most nine, giving $B\le30+10+3\cdot9=67,E\ge5$. This fails and forces $g_s\le6$.
+
+Summing gives $120\le128-3K+7\eta$ and $K\ge5+\eta$; the only pairs $(K,\eta)$ are $(7,2),(8,3),(9,3)$. Consequently every $W$ column has at most two $S$-neighbors except possibly one column of size three at $K=9$. In fact its capped total is the full possible sum at $(8,3),(9,3)$ and there is no excess at $(7,2)$.
+
+A degree-ten $w\in W$ in a column of size at most two would require size two and all three internal $W$-neighbors, so $c_w=5$. The other $W$ vertices then have internal bare degree just one by triangle-freeness. Even at the exceptional column they have high bare degree at most four, so none has degree ten. This leaves $w$ without a degree-ten mate, impossible. Thus any other degree-ten vertex is the unique exceptional column of size three at $K=9$ and cannot have $c=5$ either. Its high bare degree is at most six, so it has $c=4$ and is bare to all three other $W$.
+
+The bare ten of this exceptional hub has high part $W\setminus\{w\}$ and its three neighbors in $S$. Its omitted highs are $p$ and the five remaining $S$; $p$ contributes at most two capped contacts. The other five have a total of at most $K-3=6$ contacts because $S$ is independent and removing the three selected $S$ removes their at least three row incidences. Its capped total is at most eight, below $2\cdot4+1+\eta\ge9$. There must be another degree-ten vertex by the previous unique-hub exclusion, so this rules out $c_p=2$.
+
+##### Transferring the local-ten arguments for $m$ degree-ten highs
+
+Now all degree-ten highs have $3\le c\le5$. The counts in the tracked independence-ten argument use the same floor 63 and the same local bare ten-neighborhoods, which remain valid. The degree-ten induced graph is triangle-free, all its edges are bare by purity, and its maximum degree is at most three since each degree-ten spoke costs at least one unit of the selected high deficit $\eta\le3$.
+
+###### At least five hubs
+
+The cases of at least eight hubs use only degree-ten mate counts, the disjoint outside neighborhoods of adjacent hubs, and the marked bare-ten bounds. For $m=7,8$, a degree-ten vertex of $c=3$ would need a degree-ten mate because it has high bare degree seven and there are at most six nonhubs. It has at least four nonhub neighbors by the maximum hub degree three. Its mate spends all three deficit units on this one degree-ten neighbor, so has at least four nonhub neighbors too. Their disjoint nonhub groups cannot fit. The prior $m=7,8$ arguments can therefore be used with $c=4,5$, without an additional three-spoke mate lemma.
+
+For $m=6,7$, the existing high-support replays use only triangle-freeness, the high bare degree, and the raw allowances at the local bare ten-neighborhoods. They were rerun unchanged and returned 1238 and 302 spoke assignments with zero survivors, respectively. For $m=5$, the existing replay gives the same ten representatives of the two five-cycle signatures. The written final obstruction for those signatures only uses the local tens at the cycle hubs and absence of $(9,7)$, which follows here from $c\le6$. More explicitly, its degree-nine outside high of support $AC$ needs a third bare high neighbor. The only available nonhub support candidates $BD,BE$ are selected in a five-spoke hub's bare ten, where that omitted $AC$ already gets two contacts and another would violate the exhausted budget. Thus the final exclusion of both signatures transfers.
+
+###### Locality checks for two, three and four hubs
+
+Here the proof uses the previously tracked sections from “Adjacency to a three-spoke degree-ten high” through “Excluding exactly four degree-ten highs.” The bare tens of hub centers are local outright. For all other local-ten and local-nine arguments, the only new possibility to check is an order-eleven continuation. The neighborhood constructions have the following retained-old lower bounds at that order.
+
+- A bare nine-neighborhood of $(9,c)$ with $c\ge4$ retains at least seven old bare neighbors, including at least two lows. An order-eleven continuation fails by the marked criteria. Its bare nine can therefore be local or have a local ten successor.
+- A trial made by adding an ordinary extra neighbor to a bare nine has at least eight old bare neighbors at eleven. A nonadjacent pair of ordinary extras would retain all nine at eleven. This transfers the ordinary-extra clique bound at every bare degree nine, including $c\le3$.
+- A trial made with two extra lows at bare degree eight, or three extra lows at bare degree seven, starts at order ten and keeps all original bare neighbors. At eleven it retains at least three lows if its $c\ge4$. At $c=3$ it retains at least two lows and at least six original bare neighbors, also impossible. In particular the special $(4,8)$, $(5,8)$, $(6,8)$, $(4,7)$, and $(5,7)$ bounds still apply. They use the same raw degree/excess calculations at ten, and any marked ten deficit cap used there is unchanged.
+- The trials beginning at nine after adding one low to $(8,6)$, two lows to $(7,5)$ or $(7,6)$, or three lows to $(6,5)$, leave at least three original low spokes at eleven. The exceptional overlap-four trial in the $(3,3)$ pair, adding three low extras to a common $(6,4)$, leaves at least two old lows and four old bare neighbors at eleven, also impossible. No bound for a $(6,3)$ hub-plus-three-extra-low trial is used.
+- In the named $(9,6)$ or $(9,5)$ bare-nine probes, at any hypothetical eleven there are respectively at least four or three old lows, so there is no extra terminal beyond the original local ten. This includes the fixed marked obstructions in the exact-two mixed pair, the exact-three independent replay, and the four-hub path replay.
+
+Thus the bare and ordinary low-degree tables, adjusted low-degree inequalities, and extra-pair impurity tests transfer. The upper-bound arguments and the private-fiber counts at local sets use the same numbers. Pure degree ten and pure $(9,6)$ are already established in the independence-eleven manuscript. Any seven-spoke hypothetical subcase in the prior proofs is vacuous here; some finite replays can permit it as a relaxation. The arguments using supports of low degree at most three for **generic** degree-nine centers in some finite replays are the sole places where a new eleven terminal could matter. Those tests are dropped when such a center has $c\le3$.
+
+The three-spoke adjacency exclusion has the same local ten inputs. A three-spoke hub adjacent to a four- or five-spoke one spends all three deficit units in the mate's local ten. The other spokes of that mate have $c=6$. In the four-spoke adjacency case, the total crossing bound eight between the exclusive groups uses the ordinary contribution of the five $c=6$ spokes (four with two cross edges would be pure $(9,6)$, too costly). Then the same crossing budget precludes further degree-ten hubs and supplies the stated low-cap tests on the seven-spoke hub's neighborhood. In the five-spoke adjacency case the mate's ten has raw equality and all four other spokes are pure $(9,6)$; the degree-nine probes about retained low spokes at the one remaining high are local by the criteria above. The analytic continuation gives the original contradictions. Two three-spoke hubs cannot be adjacent by their sizes. Thus a three-spoke degree-ten hub is isolated among the degree-ten hubs here as well.
+
+###### Exactly two hubs
+
+The preceding isolation leaves the three-spoke pairs and three/four independent pairs, the four/four independent pair, and adjacent four/four, five/four and five/five. The local proofs of the three/three pair transfer, including the overlap-four extra-low trial just identified. The three/four mixed marked obstruction tests a $(9,6)$ probe and therefore transfers. For the generic final degree-nine probes in the other cases it suffices to skip all $c\le3$ centers, allowing arbitrary behavior at those centers. For $c\ge4$ a bare nine continues at most to ten. Use the [two-hub replay](Order67TwoDegreeTenCheck.js) with the independence-eleven option. It applies this relaxation and the nonhub upper bound $c\le6$ globally.
+
+| Hub low counts and adjacency | Row assignments | Exact degrees | Ordinary | Survivors |
+| --- | ---: | ---: | ---: | ---: |
+| $3,4$, no | 16583 | 11302 | 30 | 0 |
+| $4,4$, no | 318387 | 2435250 | 586959 | 0 |
+| $4,4$, yes | 56922 | 33145 | 96 | 0 |
+| $5,4$, yes | 17288 | 90996 | 24862 | 0 |
+| $5,5$, yes | 248384 | 53496 | 53496 | 0 |
+
+###### Exactly three hubs
+
+The initial restrictions on three hubs transfer with the same budgets: a five-spoke hub has exactly one degree-ten mate, and there is at most one three-spoke hub. For the first, the two-leaf arguments use local bare tens; the case of two four-spoke leaves now fails the deficit bound directly because $c\le6$. For the second, the cross-overlap lower bounds and ordinary low slopes use only the local probes covered above. The independent replay and its final $(9,6)$ mark transfer unchanged. The path, the single edge between five-spoke hubs, and the single edge between four-spoke hubs likewise use only these local bare counts and degree-nine or -eight probes about at least four old lows. At a single edge between five and four spokes, the isolated three-spoke hub is still excluded analytically by the same crossing count. The isolated four-spoke hub is checked with the [three-hub mixed-edge replay](Order67ThreeDegreeTenMixedCheck.js) with the independence-eleven option. It skips the generic final degree-nine test at $c\le3$ and enforces $c\le6$ globally. The exact counts are $226200$ degree choices, $23760$ ordinary choices and zero survivors. The unchanged independent replay yields zero survivors at both low profiles after $119$ and $534$ exact choices.
+
+###### Exactly four hubs
+
+The independent and single-edge cases use bare tens and ordinary caps verified above, and the absence of $(9,7)$ is automatic. Three-leaf stars fail the deficit cap once their five-spoke leaves are excluded by the support intersections. In a three-vertex path and isolate, a five-spoke center with two four-spoke leaves now fails that cap outright. The four-spoke center uses the same four-spoke-leaf equality and ordinary sum as before. The four-cycle case needs only the old local bare-ten counts, with any case requiring a seven-spoke high already impossible. The [four-hub matching and path replay](Order67FourDegreeTenCheck.js) with the independence-eleven option skips the generic final test at $c\le3$, enforcing global $c\le6$ in the matching's type bounds. Its matching rows had $(240,144,0),(56,24,0),(1316,1316,0)$ exact degree choices, ordinary choices and survivors. The path still has just the known support tuple and masks; its analytic obstruction uses a $(9,6)$ bare nine and local ten successor, so applies unchanged.
+
+##### Replay commands
+
+    node Order67TwoDegreeTenCheck.js --independence-eleven
+    node Order67ThreeDegreeTenMixedCheck.js --independence-eleven
+    node Order67ThreeDegreeTenIndependentCheck.js
+    node Order67FourDegreeTenCheck.js --independence-eleven
+    node Order67FiveDegreeTenCheck.js
+    node Order67SixDegreeTenCheck.js
+    node Order67SevenDegreeTenCheck.js
+
+The two-spoke exclusion and the transferred local-ten arguments rule out every degree-ten count. Hence at least one high has seven low bare neighbors at independence eleven.
 
 #### Seven low bare spokes at bare degree nine
 
