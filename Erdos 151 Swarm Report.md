@@ -452,7 +452,7 @@ At fourteen highs and independence ten, every degree-ten high has at least three
 
 At independence ten and maximum bare degree ten, at most six of the fourteen highs have seven low bare spokes. If at least four do, each degree-ten high has four or five low bare spokes. [Seven-spoke count](<Erdos 151 Order 67 Proof.md#excluding-seven-seven-spoke-highs>)
 
-At independence eleven and maximum bare degree nine with four lower-degree highs, exactly seven seven-spoke degree-nine highs are excluded. Exactly six of that type are also excluded if any marked terminal selects four degree-nine highs of other types. [Seven-type exclusion](<Erdos 151 Order 67 Proof.md#four-lower-degree-highs-and-seven-seven-spoke-degree-nine-highs>) | [Six-type exclusion](<Erdos 151 Order 67 Proof.md#six-seven-spoke-degree-nine-highs-with-a-terminal-selecting-four-other-degree-nine-highs>)
+At independence eleven and maximum bare degree nine with four lower-degree highs, exactly seven seven-spoke degree-nine highs are excluded. Exactly six of that type are excluded as well. [Seven-type exclusion](<Erdos 151 Order 67 Proof.md#four-lower-degree-highs-and-seven-seven-spoke-degree-nine-highs>) | [Six-type exclusion](<Erdos 151 Order 67 Proof.md#six-seven-spoke-degree-nine-highs-with-a-terminal-selecting-four-other-degree-nine-highs>)
 
 
 At independence eleven with fourteen highs, a bare-degree-eleven high has at most five low bare neighbors. Six would force mutually exclusive low groups and an impossible cubic bare graph on seven highs. [Six-spoke degree-eleven exclusion](<Erdos 151 Order 67 Proof.md#no-six-spoke-degree-eleven-high-at-independence-eleven>)
@@ -465,3 +465,6 @@ At independence thirteen with fourteen highs, a degree-thirteen high cannot have
 
 
 At independence thirteen with fourteen highs, two low bare spokes at grade thirteen are impossible. The eight-spoke neighbors force two specific degree profiles among the nonneighboring highs, and the bare eleven of the last grade-eleven high has no terminal. Thus grade thirteen requires three or four low spokes. [Two-spoke exclusion](<Erdos 151 Order 67 Proof.md#no-degree-thirteen-high-with-two-low-spokes>)
+
+
+With four lower-degree highs at independence eleven and maximum bare degree nine, only four or five seven-spoke degree-nine highs remain in the branch where this type occurs. With four, every marked terminal must select four other types of degree-nine high. With five, it must select three or four other types. [Six-type closure and surviving cases](<Erdos 151 Order 67 Proof.md#six-seven-spoke-degree-nine-highs-with-smaller-terminal-crossing-counts>)
