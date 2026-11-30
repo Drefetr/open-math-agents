@@ -48,4 +48,53 @@ theorem ten_anchor_effective_sum_ge_59 {z e c0 c1 c2 c3 c4 : ℕ}
   interval_cases z <;>
     norm_num [tenAnchorPrivateCount, tenAnchorResidualEdgeFloor, Nat.max_def] at * <;> omega
 
+/-- The extra cross edge at a size-three group pays for its sole ordinary unique contact. -/
+theorem ten_anchor_effective_sum_ge_60 {z e c0 c1 c2 c3 c4 : ℕ}
+    (hz : z ≤ 17)
+    (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
+    (hedges : tenAnchorResidualEdgeFloor z ≤ e)
+    (hbudget : 2 * e + (z - 8) * c2 + (z - 3) * c3 + max z (2 * z - 8) * c4 +
+      (z - 2 * (c0 + c1 + c2)) ≤ 12 * z) :
+    60 ≤ 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 := by
+  by_contra! hsmall
+  interval_cases z <;>
+    norm_num [tenAnchorPrivateCount, tenAnchorResidualEdgeFloor, Nat.max_def] at * <;> omega
+
+/-- The complement Turán and minimum-degree floors for the eleven-anchor residue. -/
+def elevenAnchorResidualEdgeFloor : ℕ → ℕ
+  | 0 | 1 | 2 => 0
+  | 3 => 1
+  | 4 => 2
+  | 5 => 4
+  | 6 => 6
+  | 7 => 11
+  | 8 => 16
+  | _ => 0
+
+/-- Paying for the ordinary unique contacts at size-two groups excludes
+effective budget 70 for eleven anchors. -/
+theorem eleven_anchor_effective_sum_ge_71 {z e c0 c1 c2 c3 : ℕ}
+    (hz : z ≤ 8)
+    (hgroups : c0 + c1 + c2 + c3 = 11)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 0 ≤ 56 - z)
+    (hedges : elevenAnchorResidualEdgeFloor z ≤ e)
+    (hbudget : 2 * e + (z - 3) * c2 + max z (2 * z - 6) * c3 +
+      (z - 2 * (c0 + c1)) ≤ 12 * z) :
+    71 ≤ 2 * (56 - z) - tenAnchorPrivateCount c1 c2 c3 0 := by
+  by_contra! hsmall
+  interval_cases z <;>
+    norm_num [tenAnchorPrivateCount, elevenAnchorResidualEdgeFloor, Nat.max_def] at * <;> omega
+
+/-- A budget of at most 83 for twelve anchors leaves just the triangle residue
+and the three near-saturated groups used in the graph argument. -/
+theorem twelve_anchor_budget_le_83_cases {z c0 c1 c2 : ℕ}
+    (hz : z ≤ 3)
+    (hgroups : c0 + c1 + c2 = 12)
+    (hbudget : z * (z - 1) + z * c2 +
+      (z - (2 * c0 + if z < 3 then c1 else 0)) ≤ 12 * z)
+    (heffective : 2 * (55 - z) - (c1 + 2 * c2) ≤ 83) :
+    z = 3 ∧ c0 = 0 ∧ c1 = 3 ∧ c2 = 9 := by
+  interval_cases z <;> norm_num at * <;> omega
+
 end Erdos151.Order67

@@ -277,3 +277,28 @@ done
 ~~~
 
 The fixed-order Lean reduction at cutoff five requires a safe-set proof for at most five highs and a safe-set proof for at least six highs with maximum ambient degree at most 13. The first is established in writing with replays, with its graph-to-profile and catalogue arguments still to mechanize. The second is open in this argument. An exploratory screen at effective nine-anchor budget 48 left 51 profiles across 25 residual rows before catalogue eligibility. The 13 available rows were excluded for a residual maximizer allowing two exceptions, while 12 rows were absent from the extreme archive. Thus the general screen alone does not raise the bound to 49. [Lean reduction](Order67Reduction.lean) · [Lean packing arithmetic](Order67PackingArithmetic.lean) · [Lean density bounds](Order67ResidualDensity.lean)
+
+## Eighth cycle — closure of the six-high case
+
+Independent work on the three possible independence numbers excluded exactly six highs under the stated predecessor inputs. The first remaining case has seven highs. The new twelve-anchor lower bound excludes independence twelve there, and the previous thirteen-anchor bound excludes independence thirteen. [Integrated six-high proof and seven-high restrictions](<Erdos 151 Order 67 Proof.md#exactly-six-high-vertices>)
+
+| Checkpoint | Verified result |
+|---|---|
+| Ordinary contact costs | A private group one below saturation admits at most one ordinary unique residual vertex. Its presence costs an extra cross edge, canceling the saving in the anchor contact count. Lean checks both graph bounds. |
+| Packing arithmetic | Every maximal nine-set with clique ordinary private fibers has effective bare sum at least 50. At budget 49 the only numerical row has two 4-regular components of order eight in the pinned archive. The cost at the size-three group forces one component to be partitioned into three fibers of size at most two, impossible. |
+| Eleven and ten | The stronger contact costs give lower bounds 71 for a maximum eleven-set and 60 for a maximal ten-set with clique fibers. Both bounds were checked in Lean as arithmetic statements with edge floors and the combined contact budget as hypotheses. Neither calculation uses catalogue data. The high low-neighbor restrictions then exclude the graph cases at independence eleven and ten. |
+| Nine | The bound of 50, deficit arguments and avoidance of high pairs exclude bare degrees nine, eight and seven in sequence. Two avoided highs then leave at most four anchors of bare degree six, insufficient for the budget of 50. |
+
+Run `python -B Order67SixHighCheck.py PATH_TO_r45extreme.tar.gz` for the independently reproduced numerical profiles and the exact residual graph used at budget 49. The replay verifies the archive hash and the degrees and component sizes of the equality row. The written proof supplies the catalogue coverage and excludes the equality geometry. [Replay](Order67SixHighCheck.py)
+
+To verify the two graph bounds in the official Windows toolchain, first build the reduction import as above. With the same Git Bash environment loaded, run these commands from the Formal Conjectures checkout.
+
+~~~bash
+scratch=../../../.local/order67-lean-check
+mkdir -p "$scratch"
+lake env lean --root=../../.. -o "$scratch/Order67Reduction.olean" ../../../Order67Reduction.lean
+LEAN_PATH="$(cygpath -m "$scratch")" lake env lean --root=../../.. ../../../Order67PrivateGroups.lean
+lake env lean --root=../../.. ../../../Order67PackingArithmetic.lean
+~~~
+
+The new theorems use only `propext`, `Classical.choice` and `Quot.sound` in the pinned Lean axiom audits. The case proofs, catalogue coverage and safe-set packing reductions are still only partly formalized. [Private groups](Order67PrivateGroups.lean) · [Packing arithmetic](Order67PackingArithmetic.lean)

@@ -10,7 +10,7 @@ from Order67SaturatedCheck import coarse_cost, group_cost, low_nine_possible
 from Order67ThreeHighCheck import check_hash
 
 
-def eleven_anchor_rows():
+def eleven_anchor_rows(unique_caps=(2, 2, 2, 0)):
     """Return residual rows with maximum eleven-set budget at most seventy."""
     profiles = list(combinations_with_replacement(range(4), 11))
     rows = []
@@ -25,7 +25,7 @@ def eleven_anchor_rows():
             p = sum(groups)
             if p > covered or 2 * covered - p > 70:
                 continue
-            cap = 2 * (11 - groups.count(3))
+            cap = sum(unique_caps[size] for size in groups)
             costs = (0, 0, max(0, z - 3), max(z, 2 * z - 6))
             cost = sum(costs[size] for size in groups)
             ceiling = (12 * z - cost - max(0, z - cap)) // 2

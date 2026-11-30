@@ -29,10 +29,10 @@ def coarse_cost(z, p):
     return max(z, 2 * z - 10) if p == 5 else cheap_cost(z, p)
 
 
-def budget_states():
+def budget_states(upper=47, unique_caps=(2, 2, 2, 2, 2, 0), contact_savings=None):
     profiles = list(combinations_with_replacement(range(6), 9))
     states = defaultdict(list)
-    for effective in range(44, 48):
+    for effective in range(44, upper + 1):
         for z in range(58 - effective, 25):
             covered = 58 - z
             for groups in profiles:
@@ -40,32 +40,37 @@ def budget_states():
                 if private != 2 * covered - effective or private > covered:
                     continue
                 unsaturated = [p for p in groups if p < 5]
-                unique_cap = 2 * len(unsaturated)
+                unique_cap = sum(unique_caps[p] for p in groups)
                 excess_contacts = max(0, z - unique_cap)
                 cost_floor = sum(coarse_cost(z, p) for p in groups)
                 ceiling = (12 * z - cost_floor - excess_contacts) // 2
                 for e in range(EDGE_FLOOR[z], ceiling + 1):
-                    slack = 12 * z - 2 * e - sum(group_cost(z, e, p) for p in groups)
-                    if slack >= excess_contacts:
-                        states[z, e].append(Profile(effective, groups, slack, unique_cap,
+                    costs = [group_cost(z, e, p) for p in groups]
+                    cap = unique_cap
+                    if contact_savings is not None:
+                        cap = sum(contact_savings(z, p, cost) for p, cost in zip(groups, costs))
+                    slack = 12 * z - 2 * e - sum(costs)
+                    if slack >= max(0, z - cap):
+                        states[z, e].append(Profile(effective, groups, slack, cap,
                                                     min(unsaturated, default=25)))
     return states
 
 
-def low_nine_possible(ordinary_exceptions=4):
-    """Test maximal low nine-sets with the specified ordinary uniqueness allowance."""
+def low_nine_possible(ordinary_exceptions=4, unseen_highs=0):
+    """Test low nine-sets, allowing high contact exceptions and uncovered highs."""
     profiles = list(combinations_with_replacement(range(6), 9))
     for z in range(13, 25):
         minimum_private = 2 * (58 - z) - 45
+        budget = 12 * z + min(z, unseen_highs)
         for groups in profiles:
             if sum(groups) < minimum_private:
                 continue
             unique_cap = 2 * sum(p < 5 for p in groups) + ordinary_exceptions
             deficit = max(0, z - unique_cap)
             cost_floor = sum(coarse_cost(z, p) for p in groups)
-            ceiling = (12 * z - cost_floor - deficit) // 2
+            ceiling = (budget - cost_floor - deficit) // 2
             for e in range(EDGE_FLOOR[z], ceiling + 1):
-                if 2 * e + deficit + sum(group_cost(z, e, p) for p in groups) <= 12 * z:
+                if 2 * e + deficit + sum(group_cost(z, e, p) for p in groups) <= budget:
                     return True
     return False
 

@@ -89,7 +89,7 @@ def marked_nine_states():
     return states
 
 
-def potential_bare_degrees(row, n, edge_count):
+def graph6_neighbors(row, n, edge_count):
     assert row[0] - 63 == n
     neighbors = [0] * n
     bits = iter(((byte - 63) >> shift) & 1 for byte in row[1:] for shift in range(5, -1, -1))
@@ -100,11 +100,16 @@ def potential_bare_degrees(row, n, edge_count):
                 neighbors[v] |= 1 << u
     assert sum(mask.bit_count() for mask in neighbors) == 2 * edge_count
     assert not any(bits)
+    return neighbors
+
+
+def potential_bare_degrees(row, n, edge_count):
+    neighbors = graph6_neighbors(row, n, edge_count)
     return [sum(bool(a & (1 << v)) and not (a & b) for v, b in enumerate(neighbors))
             for a in neighbors]
 
 
-def read_catalogue(path, keys):
+def read_catalogue(path, keys, summarize=potential_bare_degrees):
     names = {f"r45extreme/r45{z}.{e}.g6": (z, e) for z, e in keys}
     rows = {}
     with tarfile.open(path, mode="r|gz") as archive:
@@ -113,7 +118,7 @@ def read_catalogue(path, keys):
                 z, e = names[member.name]
                 data = archive.extractfile(member).read().splitlines()
                 assert data
-                rows[z, e] = [potential_bare_degrees(row, z, e) for row in data]
+                rows[z, e] = [summarize(row, z, e) for row in data]
     return rows
 
 

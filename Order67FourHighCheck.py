@@ -24,8 +24,8 @@ def private_group_cost(z, p):
     return max(0, z + 1 - RAMSEY[5 - p])
 
 
-def largest_ten_set_slack():
-    """Return the largest slack and its first profile at effective budget at most 58."""
+def largest_ten_set_slack(budget=58, unique_caps=(2, 2, 2, 2, 0)):
+    """Return the largest slack and its first profile within the effective budget."""
     largest = None
     witness = None
     for z in range(RAMSEY[4]):
@@ -34,9 +34,9 @@ def largest_ten_set_slack():
         for groups in combinations_with_replacement(range(5), 10):
             private = sum(groups)
             effective = 2 * covered - private
-            if private > covered or effective > 58:
+            if private > covered or effective > budget:
                 continue
-            unique_limit = 2 * (10 - groups.count(4))
+            unique_limit = sum(unique_caps[size] for size in groups)
             cost = sum(private_group_cost(z, p) for p in groups)
             slack = 12 * z - 2 * edges - cost - max(0, z - unique_limit)
             if largest is None or slack > largest:
