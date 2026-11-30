@@ -5304,9 +5304,44 @@ In the edgeless case each probe selects two $T$ and four $A$. The unique other o
 
 Every $A$ has five exclusive lows from its probe, giving 30 distinct. A $T$ has either a local ten with five highs, or a local eleven with six highs and drops $w$ (seven highs would retain it against its deficit four). The local ten keeps $w$ and its two $A$, hence chooses two extra $A$, all $T$ missing the chosen set because of their edge to $w$. Its paired $T$ alone gives one unit of excess beyond the named six, against $B=70$. If the two extra $A$ came from the same other block they would produce two more excess at its two $T$. Thus one $A$ from each other block was chosen, and every omitted $T$ already receives at least two high bare contacts. The five retained low spokes of the named $T$ therefore miss every other $T$ bare. In the local eleven the loss of $w$ preserves both original $A$, gives at least five retained old low spokes, and all excess is at the named $T$ from $B=79,E=5$. Six chosen highs must select one complete side of each $K_{2,2}$, so again every omitted $T$ already gets both high contacts to its two $A$. The five retained lows again miss every other $T$. These give at least 30 distinct further lows across the six $T$, disjoint from the 30 exclusive lows at the $A$ vertices, impossible. This finishes $m=6$.
 
+#### Eleven seven-spoke highs when all thirteen bare degrees are nine
+
+Assume the order-67, thirteen-high, independence-twelve case without eight-spoke highs, with all thirteen highs of bare degree nine and exactly eleven of type $A=(9,7)$. Use the retained-neighborhood results from the degree-nine reduction. A bare high edge at an $A$ has its other endpoint chosen in the six-high local eleven probe for that $A$. Thus no high of deficit bigger than two can be bare to any $A$. The two non-$A$ highs each have high bare degree at least three, so they cannot avoid all $A$ and cannot have degree greater than four. By parity their high bare degrees are equal. The case both have degree four has no $T=(9,6)$ and is excluded by the earlier no-$T$ proof. Here both are $T$, with high bare degree three and six low bare neighbors.
+
+##### Finite high graphs and probe constraints
+
+The bare high graph is triangle-free, with two vertices of high degree three and eleven of high degree two. Both degree-three vertices lie in the same component by the even number of odd degrees in each component. Suppressing the degree-two vertices there gives two vertices of degree three in a multigraph. They are joined by either three paths, or one path and one loop at each endpoint. These yield a theta graph or two cycles joined by a path, respectively. Every other component is a cycle of order at least four. The finite generator increases the path lengths and remaining cycle orders to use exactly thirteen vertices. A theta with two length-one paths would duplicate an edge, and a pair of paths of total length three would form a triangle. A loop in the suppressed description always expands to a cycle of length at least four. The generator covers all 47 possibilities up to relabeling.
+
+The encoding uses a necessary abstraction of the low graph. Each of 54 low labels has zero or more bare high neighbors. Require at most five, disallow simultaneous bare contacts to endpoints of a bare high edge (otherwise it would be in a triangle), and give each high all its low bare neighbors, seven for each $A$ and six for each $T$. Low labels can be sorted by their high incidence vectors because all remaining constraints are invariant under permuting lows.
+
+Every retained-neighborhood probe and a max12 must exist. The possible high supports and retained marked low counts used are as follows.
+
+| Probe | Order | High count | Retained low spokes | Required high spokes |
+| --- | --- | --- | --- | --- |
+| At $A$ | 11 | 6 | 5 | Both original |
+| At $T$ | 10 | 5 | 5 | All three original |
+| At $T$ | 11 | 6 | 4 | All three original |
+| At $T$ | 11 | 6 | 5 | Two original |
+| At $T$ | 11 | 7 | 4 | All three original |
+| Max12 | 12 | At least 6 | No marked hub | None |
+
+The $A$ and $T$ facts are the retained-neighborhood calculations in the degree-nine reduction. For $T$ at order eleven with six highs, $B\le79$ and at least seven old bare spokes remain after two enlargements, so the number retained is exactly seven. With seven highs, all original high spokes remain and the four low anchors are original lows. A max12 needs at least six highs by $B\le60+4t$. Its high deficiency plus shortages below two high bare contacts at each omitted high is at most two by the exact no-eight-spoke cap. In the $A$ probe, all excess is five at the named hub and every other omitted high receives at most two high bare contacts. Test these high-only properties and reject supports whose raw upper bound already fails after unavoidable high excess.
+
+For each probe, a Boolean selector chooses one of its remaining high supports. Other Booleans choose its $n-t$ low anchors, and forbid their bare contacts to any selected high. At the named omitted hub, constrain the number of these low contacts to equal the retained count in the table. The maximum available raw sum is $5(n-t)+9t$. For each omitted high, its full bare excess is computed from the known high-to-high count and its chosen low contacts. For each low vertex, retain at least the excess of its bare contacts among the chosen highs. This may undercount the true excess because bare contacts from selected lows to omitted lows are ignored. Thus every true graph and its actual local probes furnish a feasible instance of the abstraction. The code represents excess beyond a per-vertex baseline by one Boolean for each additional counted unit. If a count passes a threshold, that unit is forced to consume slack. Constrain the sum of all such units plus the unavoidable base excess to fit below the raw upper bound minus the local floor.
+
+The high-only screen leaves 24 candidates. With Python 3.13.4, PySAT 1.9.dev15 and the CaDiCaL 1.9.5 backend, all 23 candidates other than the shape in the next section gave UNSAT. The replay contains no conflict or time limit.
+
+##### Excluding the last high graph
+
+This is $K_{2,3}$ and two $C_4$ components. The two $T$ are the degree-three side of $K_{2,3}$. Each of its three $A$ must retain both $T$ in its probe, so $\delta=2$ and its five retained lows are exclusive among all highs. These produce fifteen distinct lows.
+
+Each of the eight cycle $A$ has six high anchors in its probe. If any $T$ is chosen then no core $A$ can be chosen, so both $T$ and four cycle $A$ are needed. If no $T$ is chosen, its omitted high contacts cannot exceed two, hence at most two core $A$ are chosen and four cycle $A$ are again needed. Four cycle vertices in an independent high support must be a parity pair in each of the two cycles. Thus every omitted cycle $A$ has two selected high bare neighbors, and no retained low at a cycle $A$ can see another cycle $A$ bare. The cycle probes give forty distinct lows, disjoint from the fifteen globally exclusive core lows. This exceeds 54. Thus all eleven-$A$ possibilities are excluded.
+
+[Replay the 23 finite incidence exclusions](Order67ElevenSevenSpokeCheck.py).
+
 ##### Remaining scope
 
-The remaining case with $A$ present has all thirteen highs of bare degree nine, between seven and eleven of type $A$, and at least one $T$. The case without $A$ is excluded next.
+The remaining case with $A$ present has all thirteen highs of bare degree nine, between seven and ten of type $A$, and at least one $T$. The case without $A$ is excluded next.
 
 #### Excluding bare degree at most nine with no seven-spoke degree-nine high
 
