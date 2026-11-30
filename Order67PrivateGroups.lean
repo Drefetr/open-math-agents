@@ -1,10 +1,11 @@
 import Order67Reduction
 
 /-!
-# Private groups one vertex short of saturation
+# Private groups in safe-set packing
 
 Removing an anchor and adding a private group of size `13 - I.card` leaves room for
-two more vertices in a safe fourteen-set. The lemmas use ambient bare edges throughout.
+two more vertices in a safe fourteen-set. At thirteen independent anchors, every outsider
+has an ambient bare contact, and each bare-private group has at most one vertex.
 -/
 
 namespace Erdos151.Order67
@@ -172,6 +173,50 @@ private theorem safe_of_independent {S : Finset (Fin n)}
     exact hS ha hb hab.ne hab
   · intro a ha b hb hab
     exact hS ha hb hab.1.ne hab.1
+
+/-- Every outsider of an independent thirteen-set has an ambient bare edge to an anchor. -/
+theorem bare_contact_of_independent_thirteen {I : Finset (Fin n)} {x : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 13) (hx : x ∉ I) :
+    ∃ i ∈ I, Bare G i x := by
+  by_contra! hmiss
+  have hsafe : Safe G (insert x I) :=
+    safe_insert (safe_of_independent hI)
+      (fun i hi hxi => hmiss i hi (bare_symm hxi))
+      (fun a ha b hb ht => hI ha hb ht.2.2.ne ht.2.2)
+  have hbound := hNo14 _ hsafe
+  rw [card_insert_of_notMem hx, hcard] at hbound
+  omega
+
+/-- A set of outsiders whose sole ambient bare contact in an independent thirteen-set
+is the same anchor has at most one member. -/
+theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} {i : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 13) (hi : i ∈ I)
+    (hIP : Disjoint I P)
+    (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) : P.card ≤ 1 := by
+  have hA : G.IsIndepSet ((I.erase i : Finset (Fin n)) : Set (Fin n)) := by
+    intro a ha b hb hab
+    exact hI (mem_of_mem_erase ha) (mem_of_mem_erase hb) hab
+  have hP : G.IsIndepSet (P : Set (Fin n)) := by
+    intro p hp q hq _ hpq
+    exact (hprivate p hp).1.2 ⟨q, (hprivate q hq).1.1.symm, hpq.symm⟩
+  have hsafe : Safe G (I.erase i ∪ P) :=
+    safe_union_of_independent hA hP (fun j hj p hp => (hprivate p hp).2 j hj)
+  have hbound := hNo14 _ hsafe
+  rw [card_union_of_disjoint (hIP.mono_left (erase_subset i I)), card_erase_of_mem hi,
+    hcard] at hbound
+  omega
+
+/-- Eight leaves with eight low bare contacts each and at least 32 exclusive lows
+force at least 26 bare contacts from the five remaining low anchors. The counted
+contacts cover all but eight exclusive lows and all lows outside the leaf union
+and the five anchors. -/
+theorem star_leaf_bare_contact_lower_bound {exclusive covered : ℕ}
+    (hexclusive : 32 ≤ exclusive) (houtside : covered ≤ 50)
+    (hleaves : exclusive + 2 * (covered - exclusive) ≤ 64) :
+    26 ≤ exclusive - 8 + (50 - covered) := by
+  omega
 
 private theorem safe_union_of_no_cross_triangle {A B : Finset (Fin n)}
     (hA : Safe G A) (hB : Safe G B)
