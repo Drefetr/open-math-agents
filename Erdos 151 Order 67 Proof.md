@@ -3247,6 +3247,74 @@ Therefore all $b=7$ have $t\ge6,c\le1$, and $B-E\le71-j-5k$. For $E\ge3$, a $b=7
 
 Now all highs have $b=6$. Every maximum nine-set needs $j\ge7$ highs and cannot retain five bare neighbors of an omitted hub since $B\le54,E\ge3$. For a high $u$, its bare six-set $A$ cannot lie in an independent eight-set $J$ of $G-u$. Any next nine would retain five bare neighbors, so $J$ would be local in $G-u$ with $D\le4$ against its six lost contacts. Thus the unhit outsiders of $A$ form a clique of size at most three, and $q_A\ge2(60-3)-72=42$. A triangle-free private fiber has at least seven vertices and supplies an independent triple. If $c_u\ge3$, its replacement gives an eight-set retaining five of $A$, including at least two lows. Any nine successor retains four bare and at least one low, giving $B\le53,E_u\ge2$. Again the eight-set is local with deficit at most four against five losses. Therefore $c\le2$ for all highs, and any maximum nine-set has effective cap $5(9-j)+2j+2(13-j)=71-5j\le36$. This contradiction closes the case of thirteen highs with ordinary independence nine at the existing floor of 52.
 
+### Independence ten with thirteen highs
+
+Assume $lpha(G)=10$ and use the effective floors of 52 and 63 for locally maximal nine- and ten-sets. Locally maximal here means maximal independent with clique ordinary private fibers. A nine-set that is not locally maximal either extends by one vertex or admits a private nonadjacent pair swap to a ten-set. The low bare degree cap is five, the concentration bound gives $c\le8$ for the low bare count of each high, and the independent bare neighborhood gives $b\le10$.
+
+The low graph has ordinary independence at least seven by $17\alpha(L)\ge2|L|$. A low nine-set would be locally maximal in $G$, since its ten successor would have at most two highs and $B\le60$. It would fail $B\le45$. Thus $\alpha(L)\le8$. An independent low eight-set has ordinary private count $q\ge D-12$, where $D=104-\sum d_L$ is its deficit, from 46 covered low outsiders and at most 16 ordinary private vertices. A locally maximal low seven-set has at most 14 private vertices among 47 covered outsiders, and deficit at most 11.
+
+An independent ten-set with $t$ high anchors has effective cap
+
+$$5(10-t)+\sum_{s\in I\cap H}c_s+2(13-t). \tag{1}$$
+
+If it retains $r$ low bare neighbors of an omitted high, subtract $r$ in (1), by charging the selected high bare contacts of that omitted high against its excess. Thus the retained cap with $\delta_7=\sum(7-c_s)$ is $76-r-\delta_7$. With $\delta_6=\sum(6-c_s)$ it is $76-t-r-\delta_6$. A loss of one capped high bare contact at any other omitted high reduces either cap by another unit.
+
+#### No high has eight low bare neighbors
+
+A degree-ten high is pure, meaning every ordinary edge it has is bare, since any ordinary nonbare neighbor would extend its independent bare ten-neighborhood. It has $c\le5$, since otherwise its bare ten-neighborhood has effective sum at most $5c+10(10-c)-8\le62$.
+
+A $c=6,b=9$ high is also pure. An ordinary nonbare extra neighbor extends its bare nine-neighborhood to ten with six retained low spokes and excess at least seven. With at most three highs $B\le65$, and with four it only attains 63 if all four have bare degree ten. In that case $\delta_7\ge8$ and the cap $76-6-\delta_7$ is at most 62. Similarly a $c=7,b=9$ high is pure, since an extension of its bare nine-neighborhood would have at most three highs and $E\ge7$.
+
+Suppose $u$ has eight low bare neighbors $C$. Any low eight-set retaining seven $C$ meets every other high. A missed high could be appended to give a nine-set with one high, $B\le50$. Its possible ten successor retains at least six $C$ and uses at most three highs, hence $B\le65,E_u\ge4$. Thus this nine-set would violate 52. In particular all other highs meet $C$, so $u$ is ordinarily isolated among the highs. It has no ordinary extra low neighbor since one would extend $C$ to low nine. Hence every $c=8$ high is pure of ordinary degree eight.
+
+While any eight-spoke high exists, $c=7,b=9$ is impossible. Its bare nine-neighborhood has effective sum at most 48, so it needs a ten successor. If there are at most three highs, the six retained low spokes already give $B\le65,E\ge4$. With four highs it retains both original high spokes and six lows, hence $E\ge6$ and high bare sum at least 39. Thus it has at least three degree-ten highs and cannot select any eight-spoke high, whose bare degree is eight. Consequently $\delta_7\ge6$ and the omitted eight-spoke highs consume at least two from the high contact allowances. The cap $76-6-6-2$ is too small.
+
+Let $d$ be the total number of eight-spoke highs. A ten-set with at most four highs retaining at least six $C$ has exactly four highs and high bare sum at least 37. It selects at most one eight-spoke high other than $u$. Write $k\in\{0,1\}$ for the number selected. From (1) its retained cap is at most
+
+$$76-6-\delta_7-2(d-1-k). \tag{2}$$
+
+If $k=0$, the bare sum requires either one degree-ten and three degree-nine highs or at least two degree-ten highs, with at least one degree-nine high if there are exactly two. In either case $\delta_7\ge5$. If $k=1$, the bare sum requires either two degree-ten and a degree-nine high alongside the eight-spoke high, or three degree-ten highs. Thus $\delta_7\ge4$. For $d\ge4$, (2) excludes either case.
+
+For $d=2$ or 3, every such four-high ten-set has at most one impure high. If $k=1$, at least two degree-ten highs and the selected eight-spoke high are pure. If $k=0$, (2) requires $\delta_7\le5$. With one degree-ten high this forces all three others to be $c=6,b=9$ and pure, since $c=7,b=9$ was excluded. With two, it allows only one $c=6,b=9$ and one $c=7,b=8$, at most one impure. Three degree-ten highs already cost six in this case.
+
+For $d=1$, every such ten-set has at most one high whose ordinary low edges are not all bare. To see this, first $c=7,b=8$ implies no ordinary extra low neighbor. Appending one to the bare eight-neighborhood gives nine with one high and seven retained low spokes, $B\le50$. Any ten successor has at most three highs and retains six low spokes, too much excess for $B\le65$. Similarly $c=5,b=9$ implies no ordinary extra low neighbor while an eight-spoke high exists: appending one gives ten with four highs and $E\ge7$, requiring all four degree-ten highs. They cost $\delta_7\ge8$, and the omitted eight-spoke high reduces cap $76-5-8$ by two more. Degree-nine highs with $c=6$ and all degree-ten highs are pure already.
+
+Now (2) with $d=1$ requires $\delta_7\le7$ and no eight-spoke high is selected. The high bare sum at least 37 requires a degree-ten high. With exactly one, all three others have bare degree nine and $c\le6$. At most one of them can have $c\le4$ by $\delta_7\le7$ (the baseline is five). With exactly two degree-ten highs and two degree-nine highs, again at most one can have $c\le4$. With one degree-nine and one degree-eight high in the other slots, a degree-nine high with $c\le4$ is only possible if the degree-eight high has $c=7$. Otherwise the degree-nine high has low edges all bare. With at least three degree-ten highs there is only one other slot. This establishes the claimed restriction on ordinary low edges.
+
+In all cases with $d\le3$, a nonadjacent pair of high sole holders at a low anchor of $C$ must include a holder bare to that anchor. Such a pair would replace it to make nine with two highs and seven retained $C$, with $B\le55,E_u\ge5$. Its ten successor retains at least six $C$ with at most four highs and must keep both selected highs, since it needs four. It cannot contain two impure highs when $d=2,3$, nor two with ordinary nonbare low edges when $d=1$. A high sole holder must meet all ordinary private lows of its anchor, since swapping one in still retains seven $C$ and meets all highs. A full low private fiber admits no holder, a singleton admits at most one (two would be independent and neither bare to the anchor), and an empty fiber admits at most three. Indeed if an empty fiber has three or more highs, its triangle-free link has a nonadjacent pair, so one holder in that pair is bare to the anchor and ordinarily misses every coholder. The others must be a clique, since an independent triple of high holders replacing the anchor would give ten with three highs and seven retained low spokes. A three-holder fiber therefore consists of one bare holder and two adjacent, nonbare-to-anchor holders.
+
+If $r'$ counts extras beyond one contact per other high into $C$, its deficit is at least $20+r'$ and private low count at least $8+r'$. Hence at most $8-r'$ missing private slots must accommodate at least $12-r'$ sole holders. The shortage of four can only be made up by four empty slots with three holders each (each empty slot gains one), so $r'=0$, and all twelve other highs are sole. If $d\ge4$ there is no ten successor at all, which even excludes the nonadjacent pairs without using the exact slots. If $d\le3$, select a bare holder and a coholder from one of the four empty slots. Any ten successor of the resulting nine needs two more high anchors, born by replacing a retained low anchor of $C$. Since all high outsiders other than $u$ are sole at original $C$ anchors, these two must be from that second anchor's group, apart from any candidate at the first deleted slot. The third holder at the first deleted slot is adjacent to one of the retained holders, so cannot join. The omitted $u$ cannot join since at least six bare low neighbors are retained. Thus the new pair is from a second three-holder slot, and also includes one nonbare-to-anchor holder. The ten-set has two impure or two nonbare-low highs, contrary to the respective terminal restrictions. This rules out $c=8$ globally.
+
+#### Conditional restrictions if bare degree ten is absent
+
+Assume $b\le9$. Then no $c=7,b=9$ high exists: a ten successor of its bare nine-neighborhood has at most four highs and retains six lows. At most three highs gives $B\le62$; at four it keeps both original high spokes, giving $B\le66,E\ge6$. The bare nine-neighborhood itself violates 52. All maximum ten-sets have at least four highs. In particular a nine-set with at most one high is locally maximal and fails $B\le49$, so every low independent eight-set meets all highs.
+
+Let $v$ be $c=7,b=8$ with sole high bare neighbor $u$ and low bare set $C$. The independent eight-set $A=C+u$ dominates and $v$ is pure. An extension to nine has at most two highs and retains all seven $C$; any ten successor has at most four highs and retains at least six $C$, impossible by $B\le66,E_v\ge4$. The nine itself has $B\le53,E_v\ge6$. Similarly any all-low or mixed nonadjacent private pair of $A$ is impossible. Such a swap makes nine with at most two highs and at least six $C$. A four-high ten successor would keep $u$ and at least five $C$ (dropping $u$ instead has at most three highs), so $E_v\ge4$ and $B\le66$. A nonadjacent pair at $u$ consisting of two highs also fails, because the nine retains seven $C$ and at most two highs. Thus the high holder group at $u$ is a clique. At any slot, a full private low fiber admits no high private outsider, a singleton admits at most two, and an empty slot at most five. Indeed high privates must see all private lows by the mixed-pair restriction, and an independent triple of high privates would replace their anchor to make a ten-set with at most four highs and at least six retained $C$, impossible.
+
+The ordinary private count of $A$ is at least $20+(13-d_G(u))$, using six units of ordinary excess at $v$ and at most 91 degree from the low anchors. There are at most eleven high private outsiders other than $v$. If $d_G(u)\le10$, at least 23 total require at least twelve low private outsiders. With twelve low private outsiders, the four missing slots can host at most ten high privates, and higher low private counts allow even fewer total. Thus $d_G(u)\ge11$. In particular two seven-spoke highs cannot be bare adjacent, since both would be pure degree eight.
+
+Nor can $u$ have bare degree nine. Its ordinary degree is at most eleven, by the clique of nonbare extras, so the private count is at least 22. The only possibilities have eleven or twelve low private outsiders. At twelve, at least ten high private outsiders require two full-size five-holder groups in empty low slots, neither at $u$ (whose group is clique). Thus $u$ has at most one ordinary high neighbor other than $v$, since at most one outside high is nonprivate. This contradicts $b=9,c\le6$. At eleven low privates all eleven high outsiders are private; at most two are sole at $u$. Therefore $u$ has at most three high neighbors, which requires $c=6,b=9$, already pure of degree nine, contradicting its ordinary degree at least eleven. Thus any bare mate of a seven-spoke high has $b\le8,d_G\ge11$.
+
+Let $m$ be the number of seven-spoke highs. Suppose $m\ge3$. A $c=6,b=9$ high has a bare nine-neighborhood with effective sum at most 50. Its only possible ten successor has five highs, five retained low spokes, and all three original high spokes. It requires high bare sum at least 44, so has either five degree-nine highs, or four and one degree-eight high. If no seven-spoke high is selected, $\delta_7\ge5$ and each of the $m$ omitted seven-spoke highs contributes at most one capped high bare contact. The cap $76-5-\delta_7$ can only reach 63 if $m=3$ and $\delta_7=5$, with all three omitted seven-spoke highs receiving one. Five degree-nine highs send none to seven-spoke highs; with four and one degree-eight high, that last anchor would have to be $c=6,b=8$ and also unable to send to all three. If one seven-spoke high is selected, $\delta_7\ge4$, and each of the $m-1$ omitted seven-spoke highs receives zero bare high contacts (no bare edge to a degree-nine or seven-spoke high exists). The cap fails unless $m=3$, $\delta_7=4$, and all selected degree-nine highs have $c=6$. Thus at $m=3$ any such successor selects one seven-spoke high and four $c=6,b=9$ highs. It follows that the bare high neighbors of any $c=6,b=9$ vertex are themselves in that class: all three remain in its successor and none can be the seven-spoke vertex. In a proposed successor, the mate of the selected seven-spoke high is omitted and is neither degree nine nor seven-spoke. It gets only one high bare contact from the selected highs, violating equality of the cap after discounting the other two seven-spoke highs. Hence no $c=6,b=9$ high exists at $m\ge3$.
+
+For a seven-spoke high $v$ with low bare set $C$, a maximum ten-set retaining $r\ge4$ of $C$ with at most four highs requires four highs and at least $r-1$ of bare degree nine, by $B\le62+\#\{b=9\}$ and $E_v\ge r-2$. Each degree-nine high now has $c\le5$ and costs at least two units of $\delta_7$. When $r\ge5$ all four must be degree nine, and every other seven-spoke high is omitted with no bare high contacts. This fails for $m\ge3$. At $r=4$, if the fourth high is degree nine the same argument applies. If the fourth is degree eight and not seven-spoke, $\delta_7\ge7$ and the $m-1$ other omitted seven-spoke highs miss at least one capped contact each. This fails at $m\ge4$ and at $m=3$ gives only equality with three $c=5,b=9$ and one $c=6,b=8$. If the fourth high is seven-spoke, the $m-2$ other omitted seven-spoke highs miss both capped contacts, since none of the selected highs can be bare adjacent to them. Thus $\delta_7\ge6$ and total loss at least $6+2(m-2)$, again impossible at $m\ge4$. At $m=3$ this permits $\delta_7\le7$, leaving at most one $c=4,b=9$ and requiring any other degree-nine high to have $c=5$.
+
+At $m\ge3$, every $c=5,b=9$ high is pure. A low extension of its bare neighborhood gives four highs and too much excess. A high extension gives five highs and needs all five of bare degree nine by $B\le70,E\ge7$; they have $c\le5$, cost $\delta_7\ge10$, and fail the retained cap at five low spokes. Also $c=6,b=8$ highs have all ordinary low edges bare with $b\le9$: a nonbare low would extend to nine with two highs, $B\le53,E\ge6$, and any ten successor retains at least seven bare neighbors of the hub, with at most four highs, $B\le66,E\ge5$.
+
+Any low independent eight-set retaining all seven $C$ is impossible. A nonadjacent pair of other high sole holders at one anchor would give nine with two highs, at least six $C$ and $B\le53,E_v\ge4$. Its ten successor retains at least five $C$, impossible. Thus all its holder groups are cliques, and their capacity is the missing slots by the low private swap rule. Even with only six retained spokes, $D\ge18+r'$ with $r'$ extra contacts from the other highs, so at most $10-r'$ missing slots cannot fit $12-r'$ hosts. In particular $C$ dominates. If all its low private fibers were cliques, at most fourteen privates out of 47 would force at least 80 low incidences, leaving at most four ordinary high contacts beyond $v$. At least eight other highs would then miss $C$, including a nonadjacent pair, which could adjoin $C$ to a local nine-set with two highs and $B\le53,E_v\ge5$. Its possible ten successor at four highs retains six $C$, impossible. So some low private-pair swap of $C$ does make a low eight-set $J$ retaining six $C$.
+
+At $m\ge4$ the preceding exclusion of all ten successors at $r\ge4$ makes the holder groups at $J$ cliques as well. At $m=3$ the only possible four-high successor with $r\ge4$ has at most one high with any nonbare ordinary low edge, and that can only be $c=4,b=9$. Thus every nonadjacent sole holder pair is bare to its common low anchor at least at one end. A singleton low private fiber cannot contain such a pair. An empty group can exceed two only as one bare holder and two adjacent nonbare-to-anchor holders $h,h'$, each of $c=4,b=9$ since it can swap with the bare holder. Their edge is nonbare via the common low anchor. Then $N_b(h)+h'$ gives ten with six highs and retained four low spokes, $E_h\ge7$. Its high bare sum must be at least 50, requiring at least two degree-nine highs. No seven-spoke high is selected (none bare to a degree-nine high, and the extra $h'$ has $c=4$). Therefore $\delta_7\ge3+2+4=9$ from $h'$, the other degree-nine anchor, and the four other highs. The three omitted seven-spoke highs lower the retained cap by at least three further, giving at most $76-4-9-3=60$. This excludes every excessive group. The usual deficit and missing-slot contradiction at $J$ now proves $m\le2$ whenever $b\le9$.
+
+#### Other conditional starting points
+
+If $b\le8$, then $\alpha(L)=8$. Indeed any independent nine-set with at most two highs is locally maximal in $G$ (any ten successor has at most four highs, with $B\le62$) and violates $B\le51$. If $\alpha(L)=7$, any low seven-set can miss at most three highs, because a nonadjacent missed pair would append to such a nine-set. It thus meets at least ten distinct highs and has deficit at most eleven, so it cannot retain three low bare neighbors of one high. If any high has at least four low bare neighbors, take an independent four-set $C$ among them. The lows missing $C$ have independence at most two, hence order at most eight by $R(4,3)=9$. The other at least 42 low outsiders have at most 48 contacts to $C$, giving at least 36 ordinary private lows. Some private fiber thus has at least nine vertices and is triangle-free, yielding an independent four-set by $R(3,4)=9$. Swapping that set into $C$ yields a low seven-set retaining three low spokes, impossible. This would give $c\le3$ globally, but then a maximum ten-set with at least five highs has cap $76-4t\le56$, contradiction.
+
+If all highs have $c\le5$, then $b\le9$. A degree-ten vertex's bare neighborhood with $t\ge5$ highs and $c=10-t$ lows has cap $76-2t-c=66-t\le61$. Thus all max ten-sets have between four and six highs, by their bare sum and cap $76-2t$. Every degree-nine high is pure in this subcase. An ordinary nonbare neighbor appends to its bare nine-neighborhood retaining all nine bare neighbors, with $E\ge7$. At four highs the bare sum is at most 66. At five highs it must retain at least four original low spokes (one appending vertex can increase the high count by at most one), giving cap $76-10-4\le62$. At six it retains at least three original low spokes and has cap at most 61. Likewise its bare nine-neighborhood is locally maximal unless it has $c=3$ or 4 and a ten successor with exactly five high anchors and exactly three retained low spokes, all high anchors having $c=5$ and at least four of bare degree nine. To check this last statement, any successor retains at least eight original bare neighbors and therefore has $E\ge6$. At four highs it fails $B\le66$. At five it requires $r\le3$ by cap $76-2t-r$ and at least three retained low spokes by retaining eight bare neighbors. The only initial low counts allowing that are three or four, and equality at $r=3$ forces all high anchors $c=5$. With five high anchors and excess six, their bare sum must be at least 44. At six highs at least two low bare neighbors are retained and the cap is at most 62.
+
+#### Remaining work
+
+The unconditional conclusion is $c\le7$. At bare degree at most nine, at most two seven-spoke highs remain and each seven-spoke high is either $b=7$ or an ordinary pure $b=8$ leaf among the highs. Its bare high mate, when present, has $b\le8$ and ordinary degree at least eleven. The branch containing degree-ten highs with no eight-spoke high, the cases with at most two seven-spoke highs, and the lower-spoke branches still require closure. The high-contact cap is two units larger than it is at twelve highs.
+
 ### Independence eleven and the number of eight-spoke highs
 
 Assume $\alpha(G)=11$. For a high of bare degree ten, $c\le6$; for bare degree eleven, $c\le5$. Consequently $b\le9+\lfloor2(8-c)/3\rfloor$. A maximum eleven-set retaining at least seven low bare neighbors of a hub and with at most four highs has $\Delta\le t$, where $t$ is its high count. Its bare sum is at most $55+4t+\lfloor2\Delta/3\rfloor\le73$, impossible. In particular, the highs missing the low bare set $C$ of an eight-spoke high $u$ form a clique. Otherwise $C$ and two missed nonadjacent highs would form a local ten-set by the eleven-set exclusion. It would have $B\le62$. Every ordinary high neighbor of $u$ misses $C$, so a bare high neighbor is its sole ordinary high neighbor. There is no nonbare ordinary low neighbor of $u$, since that would extend $C$ to a low nine-set.
@@ -3267,9 +3335,9 @@ Fix the low bare set $C$ of an eight-spoke high $u$. Every low eight-set retaini
 
 #### Exactly five eight-spoke highs
 
-Suppose $a=5$. Every $(b,c)=(10,6)$ high is pure. An extra ordinary neighbor would extend its bare ten-neighborhood to a maximum eleven-set with $r=6$, $t\le5$ and $\Delta\le t+1\le6$. It would have $B\le55+20+4=79$ and excess at least eight. Every bare-degree-eleven high is pure because its bare neighborhood is already maximum.
+Every $(b,c)=(10,6)$ high is pure. An extra ordinary neighbor would extend its bare ten-neighborhood to a maximum eleven-set with $r=6$, $t\le5$ and $\Delta\le t+1\le6$. It would have $B\le55+20+4=79$ and excess at least eight. Every bare-degree-eleven high is pure because its bare neighborhood is already maximum. These purity bounds apply for all $a$.
 
-Fix an eight-spoke high $u$ with low bare set $C$. If $v$ misses $C$, the nine-set $C+v$ must enlarge to ten with at least seven retained spokes and at most three highs. The local ten-set argument for $a\ge6$ also fails at $a=5$, so it enlarges again to eleven with $r\ge6,t\le5$. At most four highs fails as above. At $t=5$ the high bare sum of at least 48 forces $k\le3,\delta\ge3$. The refined cap thus requires $k=3,r=6,\delta=3$, with high anchors of bare degrees $9,9,9,10,11$. The two non-eight-spoke highs are $(b,c)=(10,6),(11,5)$. The bound $B\le78$ forces all excess to be the four units from the six retained low spokes of $u$. Both enlargements added two highs, so $v$ is retained.
+Suppose $a=5$ and fix an eight-spoke high $u$ with low bare set $C$. If $v$ misses $C$, the nine-set $C+v$ must enlarge to ten with at least seven retained spokes and at most three highs. The local ten-set argument for $a\ge6$ also fails at $a=5$, so it enlarges again to eleven with $r\ge6,t\le5$. At most four highs fails as above. At $t=5$ the high bare sum of at least 48 forces $k\le3,\delta\ge3$. The refined cap thus requires $k=3,r=6,\delta=3$, with high anchors of bare degrees $9,9,9,10,11$. The two non-eight-spoke highs are $(b,c)=(10,6),(11,5)$. The bound $B\le78$ forces all excess to be the four units from the six retained low spokes of $u$. Both enlargements added two highs, so $v$ is retained.
 
 If $v$ were a non-eight-spoke ordinary high neighbor of $u$, it would miss $C$, and either of its two allowed types is pure. Its bare edge to $u$ would add a fifth excess unit. Thus there is no mixed ordinary high edge. An ordinary edge between two eight-spoke highs would again give the same terminal eleven-set. Its three selected eight-spoke highs all have bare degree nine, so each sends a high bare contact. Only one omitted eight-spoke high other than $u$ is available, and it can receive at most one. A contact to $u$ is impossible by the excess bound. Thus the five eight-spoke highs are ordinarily isolated in $H$ and have bare degree eight.
 
@@ -3279,4 +3347,338 @@ Consider a maximum eleven-set retaining at least five of $C$ with at most six hi
 
 For one of those two hubs, any eleven-set successor of its bare ten-neighborhood has $r\ge3$ and at most two isolates. Its cap needs $r=3,k=2,\delta=0$, keeping all six original high spokes. They would all have $c=7$ and bare degree at most eight even though each is bare to both named hubs. Its bare ten-neighborhood is thus local and fails $76-10-4=62$. This rules out the proposed maximum eleven-set.
 
-An independent ten-set retaining at least six of $C$ with at most four highs is now local. Its effective cap permits only $\delta\le7-10+3k=3k-3$. With at most three highs $B\le65,E_u\ge4$ fails. At four highs and $k\ge2$, $B\le30+16+20=66$ fails as well; at $k\le1$ the cap allows at most zero deficit, so no bare-degree-ten high is selected and $B\le66$. Finally a nine-set retaining seven of $C$ with at most two highs is local, with $B\le55,E_u\ge5$. The same vacant-slot count at $C$ excludes $a=5$. Thus at ordinary independence eleven, at most four highs have eight low bare neighbors.
+An independent ten-set retaining at least six of $C$ with at most four highs is now local. Its effective cap permits only $\delta\le3k-1$. With at most three highs $B\le65,E_u\ge4$ fails. At four highs and $k\ge2$, $B\le30+16+20=66$ fails as well; at $k\le1$ the cap allows at most two deficit units, so no bare-degree-ten high is selected and $B\le66$. Finally a nine-set retaining seven of $C$ with at most two highs is local, with $B\le55,E_u\ge5$. The same vacant-slot count at $C$ excludes $a=5$. Thus at ordinary independence eleven, at most four highs have eight low bare neighbors.
+
+#### Exactly four eight-spoke highs
+
+Suppose $a=4$. For an eight-spoke high $u$, a high $v$ missing its low bare set $C$ again makes a nine-set that must enlarge twice. The local ten-set bound at $a=5$ still fails, since a ten-set with three highs and at least seven retained spokes needs three bare-degree-eleven anchors and its cap $70-a-\delta$ is at most 60. The final eleven-set has $t=5$ and needs $\delta\ge3$ and $k\le3$, while $\delta\le2-a+2k$. Hence $k=3$ and it keeps $v$. In particular every non-eight-spoke high with an ordinary eight-spoke neighbor has at most one such neighbor, since the three other eight-spoke highs are selected in this terminal set.
+
+Suppose $uv$ is such a mixed ordinary edge. The two selected non-eight-spoke highs have bare degrees eleven and ten, or both eleven. If the edge $uv$ is nonbare, $v$ must have $(b,c)=(10,5)$. Indeed all bare-degree-eleven highs and all $(10,6)$ highs are pure, and a bare-degree-ten anchor can spend at most two deficit units here beside a bare-degree-eleven anchor. The terminal has $\delta=4$, all three selected eight-spoke highs have bare degree nine, and the effective cap is tight. Its seven omitted non-eight-spoke highs each receive two capped high bare contacts. A triangle witness for $uv$ must be one of those seven: the low neighbors of $u$ are all bare and every other eight-spoke high is selected. The witness cannot receive a bare contact from $v$. It thus receives a bare contact from at least one selected eight-spoke high as well as meeting $u$ ordinarily, impossible.
+
+If $uv$ is bare, the excess at $u$ is at least five, so $B$ must reach 79. The terminal has three eight-spoke highs of bare degree nine and two bare-degree-eleven highs, each with $c=5$ since $\delta\le4$. All excess is at $u$, so the bare-degree-eleven high other than $v$ has no eight-spoke neighbor: it misses the selected ones by independence and cannot add a bare edge to $u$. Its bare eleven-neighborhood then has effective cap $81-4-5=72$, impossible. Thus there are no mixed ordinary high edges. An edge between eight-spoke highs would give a terminal eleven-set selecting all other eight-spoke highs. At least two of those have bare degree nine to reach high bare sum 48. Their only possible high bare neighbor is $u$, which can receive at most one such contact. Thus the eight-spoke highs are isolated and have bare degree eight.
+
+A bare eleven-neighborhood now fails the cap $81-8=73$, since it contains no isolate. A bare-degree-ten high at $c=6$ admits no eleven-set successor. Such a successor retains at least five low spokes and adds at most two isolates, so its cap can reach 74 only with $k=2,r=5,\delta=0$. It has at most six highs of bare degree at most nine and $B\le79,E\ge7$. The bare ten-set is then local with cap $76-8-6=62$. Hence $b=10$ implies $c\le5$, so each bare-degree-ten anchor costs at least two deficit units.
+
+A $(b,c)=(9,7)$ high would have a bare nine-set with $B\le55,E=7$. An eleven-set successor in two steps has $r\ge5,t\le6,k\le4,E\ge5$ and must have $\delta\le3k-6$, so $k\ge2$. Its raw cap is $55+4t-k+p$, where $p$ counts bare-degree-ten anchors. For $k=2,3,4$, respectively, $p\le0,1,2$ by the deficit and high count bounds, so $B\le77$. The intermediate ten-set would be local, with $r\ge6,t\le4,k\le2,E\ge6$ and $\delta\le3k-1$. Thus $k\ge1,p\le k$, and $B\le66$. There is no successor, so the local bare nine-set fails its floor. We have $c=7\Rightarrow b\le8$.
+
+Now a bare-degree-ten high at $c=5$ also fails. An eleven-set successor has $r\ge4,t\le7,k\le2,E\ge7$ and $\delta\le1$. It contains no bare-degree-ten high, at most one non-eight-spoke high of $c<7$, and hence $B\le55+3\cdot7+1=77$. The bare ten-set is local, with cap at most 63. Equality requires $\delta=0$ on its five non-eight-spoke highs, whose bare degrees at most eight instead give $B\le65,E=8$. Thus $b=10$ implies $c\le4$.
+
+Consider a maximum eleven-set retaining at least five of $C$ with at most six highs. Its cap requires $\delta\le3k-4$, with $k\le3$. Compared with a bare degree bound of eight at every high, a bare-degree-nine anchor gains one and costs at least one deficit unit, and a bare-degree-ten anchor gains two and costs at least three. The required $B\ge77$ therefore fails at $k\le2$. At $k=3$, it needs at least four gain units from at most three non-eight-spoke highs and $\delta\le5$. This requires $t=6,r=5$ and exactly one $(10,4)$ high $p$ and two $(9,6)$ highs, with $B=77,E=3$ solely at $u$. The six omitted non-eight-spoke highs receive two capped bare contacts each, including one from $p$ which has six high bare neighbors and therefore sees all six.
+
+Any eleven-set successor of the bare ten-neighborhood of $p$ keeps at least three lows, has at most eight highs, uses at most two isolates and requires $\delta\le2$. It has no bare-degree-ten anchor, and $B\le55+3t+\delta$ fails for $t\le7$ against $E_p\ge7$. At $t=8$ it keeps all six original high bare spokes. Each has two high bare neighbors from the preceding terminal eleven-set, hence $c\le6$ because $c=7$ now gives $b\le8$. This contradicts $\delta\le2$. The bare ten-set is local, and the same spokes force $\delta\ge6$ against cap $76-8-4-\delta$.
+
+The resulting order-eleven exclusion makes any ten-set retaining at least six of $C$ with at most four highs local. It needs $B\ge67$ and $\delta\le1+3k$. With at most three highs or with four including at least two isolates the raw sum is too small. With four and $k=0$, the deficit allows at most one gain unit over four bare degrees eight. With $k=1$ the other three high bare degrees would have to sum to at least 29, needing two bare-degree-ten anchors, but $\delta\le4$. Finally a nine-set with at least seven retained spokes and at most two highs is local with $B\le55,E_u\ge5$. The same vacant-slot count at $C$ excludes $a=4$. Thus at ordinary independence eleven, at most three highs have eight low bare neighbors.
+
+#### Exactly three eight-spoke highs
+
+Suppose $a=3$. A $(b,c)=(9,7)$ high is pure at this stage. An extra ordinary neighbor would extend its bare nine-neighborhood to ten with seven retained lows, at most three highs and $B\le68,E\ge7$. Any eleven-set successor has at least six retained low spokes, at most five highs and excess at least six. Its effective cap about the omitted seven-spoke hub requires $\delta\le2k-2\le4$, so $B\le55+4\cdot5+4=79$. The ten-set is therefore local, which is impossible.
+
+At a fixed eight-spoke high $u$ with low bare set $C$, if another high $v$ misses $C$, the nine-set $C+v$ must enlarge through ten to eleven. The same local ten-set test needs three bare-degree-eleven anchors and cap at most $70-a-6=61$. The eleven-set has $t=5$, and the refined cap gives $3\le\delta\le2k-1$ with $k\le2$. Hence $k=2,r=6,\delta=3$. For the high bare sum to reach 48, both eight-spoke anchors have bare degree nine and the three other highs are either all $(10,6)$ or have types $(11,5),(10,6),(9,7)$. These are all pure, and $B=78$ with all excess at $u$ from its six retained low spokes. A mixed ordinary high edge $uv$ is thus impossible, since $v$ would be retained and add a bare contact at $u$. With no mixed edge, an ordinary edge between eight-spoke highs also fails: both selected eight-spoke highs would need their only high bare edge at $u$. This proves ordinary isolation of the three eight-spoke highs.
+
+A bare eleven-neighborhood contains no isolate, has at least two lows since it has at most nine high neighbors, and fails the cap $81-6-2=73$. A bare ten-neighborhood at $c=6$ cannot enlarge to eleven. Its successor would retain at least five low spokes, at most six highs with at most two isolates, and have $\delta\le2$. The raw bound $55+4\cdot6-2+2=79$ in the only feasible case $k=2$ fails against $E\ge7$. The local bare ten-set would need $\delta\le1$ while its four high anchors need high bare sum at least 41, above $4\cdot9+1$. Therefore $b=10$ implies $c\le5$.
+
+Any $(9,7)$ high's bare nine-set now has $B\le55,E=7$. An eleven-set obtained in two steps has $r\ge5,t\le6,E\ge5$ and $\delta\le3k-4$. This leaves $k=2$ or 3 and at most $k-1$ bare-degree-ten highs. The raw cap is at most $55+4t-k+(k-1)\le78$. The intermediate ten-set would be local with $r\ge6,t\le4,E\ge6,k\le2$ and $\delta\le1+3k$. The maximum numbers of bare-degree-ten anchors at $k=0,1,2$ are $0,2,2$. In each case $B\le67$. Thus the bare nine-set is local, contrary to the floor. This gives $c=7\Rightarrow b\le8$.
+
+A bare-degree-ten high at $c=5$ would have an eleven-set successor only with $r\ge4,t\le7,E\ge7$ and $\delta\le3$, since $k\le2$. The bound $b\le8+(7-c)$ on nonisolated highs gives $B\le55+3t+\delta\le79$. Its bare ten-set is local with $\delta\le2$ and $B\le65+\delta$, failing against $E=8$. Thus $b=10$ implies $c\le4$. Also every $(9,6)$ high is pure. An extra ordinary neighbor would extend its bare nine-neighborhood to ten with no isolate, $r=6$ and $t\le4$. The possible eleven-set successor has $r\ge5,t\le6,k\le2,E\ge6$ and $\delta\le2$, giving $B\le75$. The ten-set is local with $\delta\le1,B\le63$, and it retains all nine original bare neighbors.
+
+At an omitted eight-spoke high $u$ and its low bare set $C$, a maximum eleven-set with $r\ge5,t\le6$ needs $B\ge77$ and $\delta\le3k-2\le4$. Since $B\le55+3t+\delta$, equality is necessary at $t=6,k=2,r=5,\delta=4$. The two isolate anchors have bare degree eight, and each of the other four highs must attain $b=8+(7-c)$. Bare degree ten costs three deficit units for two gain units and so cannot occur. Hence all four are $(9,6)$ and pure. These are the only possible high types in this class.
+
+A ten-set with $r\ge6,t\le4$ cannot be local. It needs $B\ge67$ and $\delta\le3+3k$. At most three highs or four with two isolates fail raw. With $k=0$ the bound $B\le50+3t+\delta$ is at most 65. With $k=1$ the other three high bare degrees must sum to at least 29, which needs two bare-degree-ten and a bare-degree-nine high, with deficit at least seven. Thus any ten-set in the class has the pure six-high eleven-set successor just described.
+
+Every low eight-set retaining at least seven of $C$ meets all highs: a missed high would append to nine with only one high, and any ten successor could reach at most three highs and retain at least six $C$. Such a ten-set could reach at most five highs in eleven, so it would be local, already excluded. Also no independent triple of high holders can replace a member of $C$, as that would make ten with three highs and seven retained spokes. A nonadjacent pair of holders at an anchor of $C$ would produce nine with $r=7,t=2,B\le55,E_u\ge5$, hence has a ten-set successor and then the six-high eleven-set. Both enlargements must gain two highs, so both holders are pure.
+
+Every holder sees all private lows of its anchor by the low eight-set meeting property. A full low fiber has no holder. A singleton cannot have a nonadjacent pair of holders because such a pair would be pure, whereas each member sees two adjacent low vertices. An adjacent pair there would form a $K_4$ with the anchor and private low. In an empty fiber two pure holders would form an independent triple with any further holder, since both of their edges to the common anchor are bare. A group with no nonadjacent pair is a clique of size at most two. Thus the holders occupy only missing low private slots, and the previous deficit count at $C$ applies. This contradiction excludes $a=3$, leaving at most two eight-spoke highs at independence eleven.
+
+#### Isolation with one or two eight-spoke highs
+
+Suppose $a=1$ or 2. A maximum eleven-set about an omitted eight-spoke high $u$ with at least six retained low spokes and at most five highs cannot exist. At $t\le4$ the earlier raw bound fails. At $t=5$ the raw bound requires $\delta\ge3$, but its cap gives $\delta\le2-a+2k\le a\le2$ since $k\le a-1$. A ten-set retaining at least seven spokes and with at most three highs is therefore local. Reaching 63 requires three bare-degree-eleven anchors and $\delta\ge6$, failing the cap $70-a-\delta$ at $a=2$. At $a=1$ it can only reach 63 with all excess equal to five at $u$, no selected high bare to $u$, and all three high anchors pure of bare degree eleven. If $u$ had an ordinary high neighbor $v$, then $v$ misses all eight low spokes. The resulting nine-set with one high would need a ten-set successor of the stated type, which retains $v$ because it adds two highs. Its pure $v$ would have a bare edge to $u$, impossible. Therefore any remaining eight-spoke high is ordinarily isolated in $H$ and is pure of bare degree eight.
+
+### Independence thirteen with thirteen highs
+
+Assume $lpha(G)=13$ and use the initial bounds above.
+
+A $(12,7)$ hub's bare twelve-set is local, because every max13
+successor has $r\ge6,t\le7$. Its own cap of 84 requires all five
+highs to have $c=8$, giving $B\le35+50=85,E=10$.
+At this point $b_v\le10+(8-c_v)$ for all highs. A $(12,6)$
+hub's bare twelve-set is local by $r\ge5,t\le8$ in a max13
+successor. Its own cap requires $\Delta\le2$, giving
+$B\le30+60+2=92,E=10$. Hence $b\ge12$ implies $c\le5$.
+
+#### The two largest near-spoke types
+
+Let $P$ denote $(c,b)=(8,10)$ and $Q$ denote $(7,11)$.
+Any twelve-set about an omitted hub with $r\ge6,t\le6$ is local,
+since a max13 successor has $r\ge5,t\le8$ and cap at most 94.
+Its own cap requires $\Delta\le2+t-r$.
+
+For $s\in P$, the bare ten-neighborhood has $B\le40+26=66,E_s=8$.
+It is not local. An eleven successor retains at least nine bare spokes
+and uses at most four highs. If local, its effective cap would require
+$\Delta\le7+t-r$. For $t\le3$, $r\ge7$ and
+$B\le55+5t+\Delta\le73$. At $t=4$, it retains both high
+spokes and seven low spokes, so $B\le79,E_s\ge7$.
+It must therefore have a twelve successor. That set has $r\ge6,t\le6$
+and retains at least eight bare spokes, so $E_s\ge6$.
+The cap $\Delta\le2+t-r$ and raw envelope $B\le60+5t+\Delta$
+rule out $t\le5$. Thus both moves are high-high private swaps
+deleting lows, retaining both old high spokes and six low spokes.
+No ordinary extension of the original ten-set is possible, so $s$
+is pure. The six selected highs have $\Delta\le2$, hence $c\ge6$,
+and their bare sum $S$ is at least 60. They send $S-48+\Delta-2$
+bare contacts to the six omitted highs other than $s$. If the
+retained lows send $x$ bare contacts there, those six have excess at
+least $S-62+\Delta+x$. Thus the effective sum is at most
+$30+S-6-(S-62+\Delta+x)=86-\Delta-x$, so $x\le2-\Delta$.
+At least $4+\Delta$ retained low spokes have no bare high neighbor
+other than $s$. Call such lows exclusive.
+
+For $s\in Q$, its bare eleven-neighborhood has four highs and seven
+lows. If local it requires $\Delta\le4$, giving
+$B\le35+40+4=79,E_s=9$. A twelve successor retains at least six
+lows and ten bare spokes so $E_s\ge8$. By the effective cap and
+bare envelope it needs $t=r=6,\Delta=2,B=92$. Thus the move cannot
+be an extension, so $s$ is pure. Every selected high attains
+$b=10+(8-c)$, and no $c=6,b=12$ high exists. The six selected
+highs are exactly four $P$ and two $Q$. Equality in the effective
+cap forces two capped bare high crossings to every omitted high other
+than $s$, and all six retained lows are exclusive. Every $Q$
+has all four high bare neighbors in $P\cup Q$.
+
+In a $Q$ terminal at least two of the eight bare high edges from
+the four selected $P$ go to the hub, as its four neighbors include
+at most two selected $Q$. Each omitted high outside $P\cup Q$
+requires two bare crossings from the selected $P$ since the
+selected $Q$ cannot send any. Thus at most three highs lie outside
+$P\cup Q$. The terminal also shows $|Q|\ge3$. With $p=|P|$
+and $q=|Q|$ this gives at least $4p+6q\ge46$ distinct exclusive lows.
+
+In any independent 13-set every outsider has a bare contact and each
+bare-private fiber has size at most one. The former follows by safely
+appending a bare-uncovered outsider. The latter follows by replacing
+an anchor by two bare-private outsiders, which are independent because
+they share a bare neighbor. For $F$ distinct exclusive lows of a
+family of highs $X$, at most $i=|X\cap I|$ of these exclusive lows
+outside $I$ can lack bare contacts to its low anchors. A low anchor
+belonging to this collection cancels its own exception by spending a
+unit of bare degree on its own high. Hence
+$$
+F-i\le5(13-t).
+$$
+For $X=P\cup Q$, this gives $46-t\le65-5t$, impossible for
+$t\ge6$. Thus $Q$ is empty.
+
+#### If $P$ is nonempty
+
+Now $b\le10$ at $c=7$, and $b\le11$ at $c=6$. Any $P$
+terminal selects at least four $P$. For $\Delta=0$ it selects six,
+for $\Delta=1$ five. For $\Delta=2$ it selects either two
+$c=7$ highs of degree at most ten each or one $c=6$ of degree
+at most eleven; the high degree sum $\ge60$ then needs at least
+four $P$. Consequently $p\ge5$. At $p=5$, each terminal selects
+every other $P$, so $G[P]$ is edgeless. Both high neighbors of each
+center are its two non-$P$ terminal highs and miss all other $P$.
+This would require ten distinct non-$P$ highs among eight.
+Thus $p\ge6$. The exclusive-low count gives $4p-t\le65-5t$,
+hence $p\le10$.
+
+At $p=6$, $G[P]$ cannot contain two disjoint edges: the hub
+outside their four endpoints selects four of five other $P$, keeping
+one full edge. With maximum degree two and no triangle, all edges
+share a vertex and at least three $P$ are isolated in $G[P]$.
+Each of these needs its two high neighbors selected outside $P$,
+forcing $\Delta=2$, hence six exclusive lows. Thus $F\ge30$
+at $p=6$; at $p\ge7$ we have $F\ge4p$. A max13 with $t\ge9$
+would need at least $30-6=24$ or $3p\ge21$ bare contacts from
+its at most four low anchors. Therefore every max13 uses six to
+eight highs when $P$ is present. Bare degree 13 is impossible
+in this case, since its own bare max13 has at least nine highs.
+
+#### If $P$ is empty
+
+Write $a=|\{c=8\}|$, $k$ for the number of $c=8$ highs selected,
+and $\delta$ for the sum of $7-c_v$ at other selected highs.
+The envelope is $b\le9+(8-c)$. A max13 has at least seven highs
+because $B\le65+4t+\Delta\le61+5t$.
+
+A twelve-set with $r\ge6,t\le6$ is local, hence $\Delta\le2$,
+but $B\le86,E\ge4$. An eleven-set with $r\ge7,t\le4$ is then
+local, with $\Delta\le4$, $B\le75,E\ge5$. Thus two nonadjacent
+highs missing all eight low bare spokes $C$ of $u$ would give a
+local ten-set with $B\le66,E_u\ge6$. The highs missing $C$ form
+a clique. Every ordinary high neighbor of $u$ misses $C$, so a
+bare high neighbor of $u$ is its sole ordinary high neighbor.
+Every ordinary low neighbor of $u$ is bare by $\alpha(L)=8$.
+As an omitted $c=8$ high can receive at most one bare high crossing,
+the refined cap is $5n+26-a+2k-\delta$, or
+$5n+27-a+2k-r-\delta$ about an omitted $c=8$ hub with $r\ge2$.
+
+Suppose $a\ge11$. If $v\ne u$ is a high missing $C$, the nine-set
+$C+v$ fails its local floor by $B\le53,E_u\ge6$.
+A ten successor with $r\ge7,t\le3$ cannot be local: at $k\le1$
+its effective cap is at most 61; at $k\ge2$ one has
+$B\le35+18+13=66,E_u\ge5$. An eleven successor with $r\ge6,t\le5$
+likewise cannot be local: $k\le4$ gives effective cap at most 73, and $k=5$ gives $B\le75,E_u\ge4$. A local twelve successor
+with $r\ge5,t\le7$ must have $k=t=7,r=5$. If it is not local
+it can enlarge to max13 with $r\ge4,t\le9$. The only possible
+max13 is $a=11,k=t=9,r=4$. Either terminal uses only $c=8$
+highs, and the chain retains $v$ because every move gains two
+highs by removing a low. Thus no non-$c=8$ high misses $C$, so
+there is no ordinary edge between the two types. Either terminal now
+loses another $2(13-a)$ cap units because no selected high sends
+bare high crossings to those omitted highs. This exceeds the
+possible slack at $a=11,12$, while $a=13$ already fails.
+Hence every $c=8$ high is ordinarily isolated within $H$.
+
+At most two other highs remain, so the cap after isolation is at most
+$5n+3t$. A single selected non-$c=8$ can send at most one high
+crossing, and two send none. About an omitted $c=8$ hub subtract
+$r-2$. The successive near-spoke classes below are all forbidden,
+with intermediate orders local since successors fall in the
+already excluded classes:
+$$
+(n,r_{\min},t_{\max})=(13,3,9),(12,4,7),(11,5,5),(10,6,3),(9,7,2).
+$$
+Every low eight-set retaining seven spokes of $C$ sees every high,
+or the missed high could be appended to give a forbidden nine.
+At $C$, two nonadjacent sole holders of a low anchor give the
+forbidden nine by pair replacement, so holder groups are cliques.
+A holder must also meet every ordinary private low of its anchor,
+because replacing the anchor with that low retains seven spokes.
+The private low fibers are cliques of size at most two. By
+$K_4$-freeness a holder occupies a missing ordinary private
+slot relative to two per anchor: a full fiber holds none, a
+singleton holds at most one, and an empty fiber holds at most two.
+
+Let $e$ count the extra ordinary contacts to $C$ beyond one per
+high other than $u$. At least $12-e$ of those highs are sole
+holders. The low degree deficit is at least $20+e$, including
+the eight contacts to $u$. The 46 covered outsiders in $L$
+require at least $92-q$ ordinary contacts, where $q$ is the number
+of ordinary private lows. Thus $q\ge D-12\ge8+e$, leaving at most
+$8-e$ missing slots, a contradiction.
+
+#### Further large-degree exclusions when $P$ is empty
+
+The refined cap about an omitted non-$c=8$ hub with $r\ge2$
+is $5n+26-a+2k-r-\delta$. For an omitted $c=8$ hub it has
+the one-unit improvement to $5n+27-a+2k-r-\delta$ derived above.
+
+For the following cone argument, fix a $c=8$ hub $v$, its
+eight low spokes $C_v$, and a bare high neighbor $u$ of $v$.
+The nine-set $C_v+u$ is independent and cannot be local. A
+sequence of enlargements retains, at orders 10, 11, 12, 13,
+at least 7, 6, 5, 4 members of $C_v$ and has at most
+3, 5, 7, 9 highs. The first enlargement that deletes $u$
+would produce one of the profiles
+$$
+(n,r_{\min},t_{\max})=(10,8,2),(11,7,4),(12,6,6),(13,5,8).
+$$
+The last is impossible by the generic cap. The two intermediate
+classes are already forbidden by the near-spoke exclusions above.
+The ten-set profile would be local by its excluded next eleven-set
+profile, but has $B\le66,E_v\ge6$. Thus the sequence must keep $u$.
+Its retained bare edge $uv$ gives $E_v\ge r-1$.
+
+##### Bare degree thirteen
+
+Suppose $b_u=13$ with $c=c_u$. At most twelve other highs are available, so $1\le c\le4$. Its own max13 bare
+neighborhood has $\Delta\le9-2c$ and $13-c$ high anchors.
+Hence it has at least $4+c$ $c=8$ bare high neighbors, so
+$a\ge4+c$. Pick any such neighbor $v$ for the cone argument.
+The hub $u$ is pure and has only $c-1$ high nonneighbors
+other than itself. While retaining $u$ in the sequence, we
+therefore have $k\le c-1,\delta\ge7-c$. The refined cap is at
+most $5n+18-a+3c-r\le5n+14+2c-r$, failing the local 11 and
+12 and maximum 13 floors. The local order-10 floor would need
+$k\ge2$: if $k\le1$ its cap is at most $59+2k$.
+But then it has just $u$ and two $c=8$ highs, raw sum at
+most 66 against $E_v\ge6$. The sequence has no terminal.
+Consequently bare degree 13 is impossible also when $P$ is empty.
+
+##### Bare degree twelve
+
+A bare-degree-twelve hub $u$ is pure. An ordinary nonbare edge
+would require a second nonbare edge at $u$ to form a triangle,
+contrary to its ordinary maximum degree 13. We already know
+$c=c_u\le5$. It has a $c=8$ bare high neighbor: otherwise
+its own bare twelve-set, if local, has effective cap
+$86-a-c<84$ (the cap is valid even at $c=0,1$, since the
+hub has twelve retained spokes altogether). If not local, it
+can gain at most two $c=8$ anchors on the way to max13, which
+needs at least four. Choose such a neighbor $v$ and start
+the same cone argument. Any independent set containing $u$
+has at most $c+1$ highs, since $u$ has $12-c$ bare high
+neighbors. The cone sequence keeps $u$.
+
+A local ten-set in this sequence is impossible. At $t\le2$
+the raw sum is at most 64. At $t=3,k\ge1$ it is at most
+$35+9+2\cdot12=68$. At $t=3,k=0$ the refined cap requires
+$\Delta\le14-a+3-7\le6$, giving $B\le68$ as well.
+All fail against $E_v\ge6$.
+
+If $c\le3$, every trial set containing $u$ has $t\le4$.
+A local eleven-set at $r\ge6$ would need
+$\Delta\le8-a+k+t-r\le5$ (since $k\le t-1$).
+It gives $B\le76,E_v\ge5$. A local twelve-set at $r\ge5$
+would similarly need $\Delta\le3-a+k+t-r\le1$, giving
+$B\le77,E_v\ge4$. A max13 with $t\le4$ is impossible.
+Thus $c=4,5$ remains.
+
+For $c=4,5$ and $a\le c+2$, the bare twelve-neighborhood
+of $u$ is local. Any max13 successor retains at least $c-1$
+low spokes and has refined cap about $u$ at most
+$91+a-(c-1)\le94$. Its own effective cap then forces
+$2k_0\ge a+c-2$, where $k_0$ counts its $c=8$ bare high
+neighbors. Any cone trial independent with $u$ selects at
+most $a-k_0$ of them, hence $2k\le a-c+2$. At order 11
+and $r\ge6$ its allowance on $\delta$ is
+$8-a+2k-r\le4-c<7-c$, impossible since $u$ contributes
+$7-c$. At order 12 it is $3-a+2k-r\le-c$.
+For $a\ge c+3$, at order 11 either $k\le3$, giving
+$\delta\le8-a<7-c$, or $k=4,t=5$, giving
+$B\le30+36+12=78,E_v\ge5$. At order 12, $k\le c$
+gives $\delta\le3-a+2c-5\le c-5<7-c$.
+Finally no max13 containing $u$ is possible since $t\le c+1\le6$
+and in the no-$P$ branch every max13 needs at least seven highs.
+The sequence has no terminal. This proves $b\le11$ without $P$.
+
+##### Six-spoke bare-degree-eleven hubs
+
+Suppose $b_u=11,c_u=6$ without $P$. Its bare eleven-set has
+five highs. If local, its refined cap needs $2k\ge a-1$ while
+$B\le85-2k,E_u=9$ needs $k\le1$, impossible. A twelve
+successor has $r\ge5,t\le7,E_u\ge8$. If local, it needs
+$\delta\le2k-a-3$ by its refined cap and
+$\delta\ge32-5t+k$ since $B\le60+5t-k+\delta$.
+These imply $t=7,k=a,\delta=a-3$. It attains $B=92,E_u=8$
+with no other excess. Since $b\le11$, attaining the raw bound
+permits at most one unit of $\delta$ per selected non-$c=8$
+high. Thus either $a=4$ with four $(c,b)=(8,9)$, two
+$(7,10)$, one $(6,11)$; or $a=5$ with five $(8,9)$
+and two $(6,11)$. In these cases each $(6,11)$ has at least
+two or three $c=8$ bare high neighbors respectively, since
+its terminal retains all five high bare spokes but selects only
+three or two non-$c=8$ highs. Then a terminal cannot select
+a second $(6,11)$ alongside all of those $c=8$ highs.
+
+If a twelve successor is nonlocal, a max13 follows with
+$r\ge4,t\le9,E_u\ge7$. It needs $2k\ge a+8+\delta$.
+Thus $a\ge8$. At $a=9,10$ it needs $k=9$, giving
+$B\le101$, impossible. We already excluded $a\ge11$.
+At $a=8$ it needs $k=8,\delta=0$ and by raw sum $t=9$.
+It retains all five original high bare spokes and selects only one
+non-$c=8$ high, so $u$ has at least four $c=8$ bare high
+neighbors. Now use the cone at one such neighbor $v$. Every
+cone trial retaining $u$ has $k\le4,\delta\ge1$. Max13
+otherwise requires $k\ge6$, impossible. In a local twelve-set
+the refined cap is at most 81. In a local eleven-set the cap
+at $k\le3$ is at most 73, while $k=4,t=5$ gives
+$B\le30+36+11=77,E_v\ge5$. In a local ten-set the cap at
+$k=0$ is at most 61, and $k\ge1$ gives
+$B\le35+9+22=66,E_v\ge6$. As the sequence cannot drop $u$,
+this is impossible. Hence $c=6$ now implies $b\le10$ without $P$.
+
+These results leave the no-$P$ degree caps $b\le11$,
+with $b\le9$ at $c=8$ and $b\le10$ at $c=6,7$.
+The $P$-present branch still has $6\le p\le10$ and no degree 13.
