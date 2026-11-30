@@ -486,3 +486,8 @@ The case of maximum bare degree at most eight is now excluded at independence tw
 
 
 At fourteen highs, ordinary independence eleven and maximum bare degree nine, the presence of a seven-spoke degree-nine high forces at most three highs of lower bare degree. The last four-lower-degree cases reduce to 12 and 126 normalized high-graph projections, respectively, whose low-spoke incidences are impossible. [Four-lower-degree closure](<Erdos 151 Order 67 Proof.md#last-cases-with-four-lower-degree-highs-at-independence-eleven>)
+
+
+At independence twelve with maximum bare degree nine, a degree-nine high with eight low bare spokes is pure, has a degree-nine high mate, and forces another high of its own type. Its terminal has seven highs, five retained lows, and all excess at the mark. [Eight-spoke terminal](<Erdos 151 Order 67 Proof.md#eight-spoke-degree-nine-highs-at-independence-twelve-or-thirteen>)
+
+At independence thirteen and maximum bare degree nine, at most twelve of the fourteen highs can have eight low bare spokes. The thirteen- and fourteen-spoke-count cases fail the exact terminal counts in the bare matching and its possible single star. [Eight-spoke count](<Erdos 151 Order 67 Proof.md#at-most-twelve-eight-spoke-highs-when-independence-is-thirteen>)

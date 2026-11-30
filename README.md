@@ -7,4 +7,6 @@ Research notes and Lean formalizations for the [K₄-free variant of Erdős Prob
 - [Swarm report](Erdos%20151%20Swarm%20Report.md) records the checked Lean lemmas and how to reproduce them with Lean 4.33.1, Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, and the pinned upstream certificate modules used by the certified wrappers.
 - [Proof roadmap](Erdos%20151%20Proof%20Roadmap.md) and [research references](Erdos%20151%20Research%20References.md) cover the broader problem and its related literature.
 
+At the first remaining high count, fourteen, a counterexample must have ordinary independence between ten and thirteen and maximum bare degree at least nine. At independence thirteen the maximum bare degree is at most twelve.
+
 The official submission workflow uses a separate `open-math-agents` checkout. [Contributor guide](https://lefttosolve.com/join.txt)

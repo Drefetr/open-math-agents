@@ -1,4 +1,6 @@
 import Order67Reduction
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-! High bare-degree counts used in the order-67 case analysis. -/
 
@@ -230,5 +232,78 @@ theorem no_five_cycle_with_equal_half_bare_supports
   rw [← hac.trans hce] at hDisjoint
   obtain ⟨z, hz⟩ := card_pos.mp (show 0 < (U.filter (Bare G a)).card by omega)
   exact Finset.disjoint_left.mp hDisjoint hz hz
+
+section TwoEdgePaths
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+variable (F : SimpleGraph V) [DecidableRel F.Adj]
+
+/-- If neighbors are independent and distinct vertices have at most two common neighbors,
+a vertex of degree `d` in a graph of minimum degree three needs at least `2*d+1` vertices. -/
+theorem order_ge_twice_degree_add_one_of_common_neighbors_le_two (v : V)
+    (hMin : ∀ x, 3 ≤ F.degree x)
+    (hTriangle : ∀ ⦃x y z⦄, F.Adj x y → F.Adj x z → ¬ F.Adj y z)
+    (hCommon : ∀ ⦃x y⦄, x ≠ y → (F.neighborFinset x ∩ F.neighborFinset y).card ≤ 2) :
+    2 * F.degree v + 1 ≤ Fintype.card V := by
+  classical
+  let N := F.neighborFinset v
+  let W := univ \ insert v N
+  have hTwoFrom (x : V) (hx : x ∈ N) : 2 ≤ (W.bipartiteAbove F.Adj x).card := by
+    have hvx : F.Adj v x := by simpa [N] using hx
+    have hNeighbors : W.bipartiteAbove F.Adj x = (F.neighborFinset x).erase v := by
+      ext y
+      simp only [mem_bipartiteAbove, W, N, mem_sdiff, mem_univ, true_and,
+        mem_insert, mem_erase, mem_neighborFinset]
+      exact ⟨fun ⟨hout, hxy⟩ => ⟨fun hy => hout (Or.inl hy), hxy⟩,
+        fun ⟨hy, hxy⟩ => ⟨fun hin => hin.elim hy (fun hvy => hTriangle hvx hvy hxy), hxy⟩⟩
+    have hvNeighbor : v ∈ F.neighborFinset x := by simpa using hvx.symm
+    rw [hNeighbors, card_erase_of_mem hvNeighbor, card_neighborFinset_eq_degree]
+    have := hMin x
+    omega
+  have hTwoTo (y : V) (hy : y ∈ W) : (N.bipartiteBelow F.Adj y).card ≤ 2 := by
+    have hne : v ≠ y := fun hvy => (mem_sdiff.mp hy).2 (mem_insert.mpr (Or.inl hvy.symm))
+    refine (card_le_card ?_).trans (hCommon hne)
+    intro x hx
+    have hxAdj : x ∈ N ∧ F.Adj x y := by simpa only [mem_bipartiteBelow] using hx
+    exact mem_inter.mpr ⟨hxAdj.1, by simpa using hxAdj.2.symm⟩
+  have hCut : 2 * N.card ≤ 2 * W.card := by
+    calc
+      _ = ∑ x ∈ N, (2 : ℕ) := by simp [Nat.mul_comm]
+      _ ≤ ∑ x ∈ N, (W.bipartiteAbove F.Adj x).card := sum_le_sum hTwoFrom
+      _ = ∑ y ∈ W, (N.bipartiteBelow F.Adj y).card :=
+        sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow F.Adj
+      _ ≤ ∑ y ∈ W, (2 : ℕ) := sum_le_sum hTwoTo
+      _ = _ := by simp [Nat.mul_comm]
+  have hvN : v ∉ N := by simp [N]
+  have hCard := card_sdiff_add_card_eq_card (subset_univ (insert v N))
+  rw [card_insert_of_notMem hvN, card_univ] at hCard
+  change W.card + (N.card + 1) = Fintype.card V at hCard
+  have hDegree : N.card = F.degree v := card_neighborFinset_eq_degree F v
+  omega
+
+/-- The codegree and order bounds used in the six-spoke degree-eleven exclusion are incompatible. -/
+theorem no_small_graph_with_min_degree_three_and_common_neighbors_le_two (v : V)
+    (hMin : ∀ x, 3 ≤ F.degree x)
+    (hTriangle : ∀ ⦃x y z⦄, F.Adj x y → F.Adj x z → ¬ F.Adj y z)
+    (hCommon : ∀ ⦃x y⦄, x ≠ y → (F.neighborFinset x ∩ F.neighborFinset y).card ≤ 2)
+    (hOrder : Fintype.card V ≤ 8)
+    (hDegreeThree : (∃ x, F.degree x = 3) → Fintype.card V ≤ 7) : False := by
+  classical
+  have hLower (x : V) := order_ge_twice_degree_add_one_of_common_neighbors_le_two
+    F x hMin hTriangle hCommon
+  have hAll (x : V) : F.degree x = 3 := by
+    have := hMin x
+    have := hLower x
+    omega
+  have hSeven : Fintype.card V = 7 := by
+    have := hDegreeThree ⟨v, hAll v⟩
+    have := hLower v
+    have := hAll v
+    omega
+  have hTotal : (∑ x, F.degree x) = 21 := by simp [hAll, hSeven]
+  have hEven := F.sum_degrees_eq_twice_card_edges
+  omega
+
+end TwoEdgePaths
 
 end Erdos151.Order67
