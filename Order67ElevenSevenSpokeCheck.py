@@ -141,17 +141,6 @@ def probe_options(edges, neighbors):
                         candidates.append(Probe(11, support, 5, 74))
         probes[hub] = candidates
 
-    # None names the unmarked maximum twelve-set.
-    probes[None] = []
-    for size in range(6, 13):
-        for support in independent_sets[size]:
-            high_shortfall = sum(
-                max(0, 2 - len(neighbors[vertex] & support))
-                for vertex in HIGH_VERTICES - support
-            )
-            if len(support & TYPE_T) + high_shortfall <= 2:
-                probes[None].append(Probe(12, support, 0, 84))
-
     return {
         hub: [
             probe
