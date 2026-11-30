@@ -5313,6 +5313,75 @@ Consequently every $A$ has an eleven successor from its bare nine. It retains at
 
 As a further consequence, every maximum eleven-set has at least five highs. At most three fail raw. At four, reaching 74 requires either four degree-ten highs, beyond the seven-unit deficit budget, or $3P+D$ with $B=74$, $E=0$, and every omitted high receiving two high crossings. The replay excludes that cut without requiring a named $A$.
 
+#### Excluding a sole seven-spoke high of bare degree seven when degree ten occurs
+
+Assume thirteen highs, independence eleven, maximum bare degree ten, and a unique seven-spoke high $v$ of bare degree seven. In particular $v$ has no bare high neighbor. The earlier degree restrictions give $c\le6$ at every other high and $c\le5$ at each degree-ten high.
+
+##### Locality and the degree-ten neighborhood
+
+Let $\Delta=\sum(7-c_i)$ over the $t$ high anchors of an independent set of order $n$. Its effective cap is $5n+26-\Delta$. At a marked omitted high it loses $r$ if $r$ bare low neighbors of the mark are retained, and at every other omitted high it loses the shortfall below two high bare contacts. This is because $h-(h+r-2)_+\le2-r$ at the mark, and $h-(h+\ell-2)_+\le\min(h,2)$ at another omission with $\ell$ low bare contacts. In particular $v$ costs two whenever omitted and not the mark.
+
+A local set dominates and its ordinary private fibers are cliques. A nonlocal independent set can be enlarged by extension or by swapping one anchor for a nonadjacent ordinary private pair. Such a step keeps all but at most one old anchor and adds at most two highs. Use local effective floors 52, 63 and 74 at orders nine, ten and eleven. Every eleven here is maximum and local.
+
+Any eleven near a marked hub has $\Delta+r\le7$ and $\Delta\ge t-1$, hence $t+r\le8$. It cannot retain nine of the mark's original bare neighbors. It also cannot retain at least three of its bare low neighbors. To see this, use $b\le8+(7-c)$ on every high. If $v$ is selected, its bare degree seven saves one compared to this envelope, yielding
+$$ B\le54+3t+\Delta\le85-4r. $$
+If $v$ is omitted, $\Delta\ge t$ gives $B\le83-4r$, and one may improve this to $75-4r$ if the mark is distinct from $v$. These bounds are below 74 when $r\ge3$.
+
+Thus every degree-ten high $p$ is pure and its bare ten is local. An ordinary nonbare neighbor would append to the whole bare neighborhood to make eleven, and any enlargement of that ten retains at least nine original bare neighbors. Also every degree-nine high has ordinary degree at most eleven: two nonadjacent ordinary extras would append to its bare nine to make eleven, so the extra link is a clique of size at most two.
+
+Write $T=(9,6)$ and $P=(10,5)$. Every $T$ is pure. An ordinary nonbare neighbor would append to its bare nine to make ten with at most four highs, retaining six low spokes and giving centered excess seven. Any eleven successor retains at least five low spokes, so the ten is local. Reaching $B\ge70$ would require four degree-ten anchors, excluding $v$. But those four cost $\Delta\ge8$, exceeding the allowance $76-6-2-63=5$.
+
+For a degree-ten high $p$ write $t=10-c_p$, $S=N_b(p)\cap H$ and $W=H\setminus(S\cup\{p,v\})$, with $w=|W|=11-t$. The selected high support $S$ omits $v$, so $\Delta=t+\eta$ where $\eta=\sum_{s\in S}(6-c_s)$. Applying the mark at $p$ gives $\eta\le1$. In particular every $s\in S$ has $c_s=6$, except for at most one with $c_s=5$. Let $k_s$ count bare edges from $s$ to $W$, $K=\sum_S k_s$, and $d_j=d_b(j,S)$ for $j\in W$. Since $S$ is independent and $v$ has no high bare edge, $b_s=c_s+1+k_s$. The raw bare sum over the ten is $5c_p+7t-\eta+K=50+2t-\eta+K$. Subtract the center excess eight and the excesses $(d_j-2)_+$ at the other omitted highs. The floor gives
+$$ \sum_{j\in W}\min(d_j,2)\ge21-2t+\eta=2w-1+\eta.\tag{1} $$
+
+##### If a five-spoke degree-ten high exists
+
+Every $P$ needs a degree-ten bare high neighbor. Otherwise its local bare ten has $B\le25+45=70$ and excess at least eight. Such a neighbor must itself be a $P$ by $\eta\le1$, and is the sole degree-ten neighbor of that $P$. Fix a pair $p,p'$. Let $A$ and $B$ be their four other bare high neighbors respectively. Both sets consist of six-spoke highs, and they are disjoint by triangle-freeness of the bare graph. Name the two other non-$v$ highs $x,y$.
+
+At $p$, the selected highs are $p'+A$, with $\eta=1$, so (1) requires two crossings to each high in $B\cup\{x,y\}$. The selected $p'$ contributes one to each $B$ and none to $x,y$. Thus $A$ sends at least eight crossings. As $c=6$ on $A$ and each already meets $p$ bare, every vertex of $A$ has at most two more bare high neighbors. Equality forces all four to be $T$. Reversing $p,p'$ gives the same conclusion for $B$. Consequently the bare graph on $A,B$ is a perfect matching, each of $x,y$ sees two vertices of each side, and each vertex of $A\cup B$ sees exactly one of $x,y$. The endpoints of a matched pair see opposite members of $\{x,y\}$ because a bare triangle is impossible.
+
+Fix $a\in A$, its matched neighbor $b\in B$, and relabel so its third high bare neighbor is $x$. The bare nine of $a$ has raw $B\le30+10+9+b_x$ and excess at least seven. To be local it needs $b_x=10$. In that row the three pure high anchors cost $4+5+4$ ordinary units (intrinsic deficit $13-d_G$ plus one for purity), and the center costs seven ordinary excess, which exceeds 19. Here the local-nine ordinary budget 19 follows because a pure anchor has at most one ordinary private, all others at most two, and there are 58 outsiders.
+
+The bare nine must therefore reach a local ten, since an eleven successor retains at least four low spokes. The successor has at most five highs. Four or fewer fails: at most three cannot pay the six excess, and at four the necessary high bare sum 39 requires three degree-ten highs and excludes $v$. They then cost at least $2+2+2+1=7$, above the allowance $76-5-2-63=6$. The ten thus retains $p,b,x$ and five old lows and adds two highs. If $v$ were omitted, the allowance six is exhausted by $p$ and four other six-spoke highs. But $x$ has at least four bare high neighbors and cannot have six low spokes. So one new high is $v$.
+
+The only possible second new high is the other $b'\in B$ missing $x$, matched to the other $a'\in A$ seeing $x$. Indeed all $A$ and $p'$ are adjacent to selected $p$, the two remaining $B$ see $x$, and $y$ sees $b$. Both omitted $p'$ and $a'$ now have three bare contacts to the ten, so together with the named center the excess is at least eight. The raw sum is $25+7+10+9+b_x+9\le70$, below the floor after excess. This rules out $P$.
+
+##### Restricting the marked degree-ten hub when $P$ is absent
+
+From now on all degree-ten highs have $c\le4$. For any high $s$ let $\ell(s)=d_G(s,L)$ and $g_s=\ell(s)-\mathbf1[s\text{ pure}]$. The needed pointwise bounds on a spoke $s\in S$ are as follows, using $b_s=c_s+1+k_s$.
+
+| $c_s$ | $k_s=0$ | $k_s=1$ | $k_s=2$ | $k_s=3$ |
+| --- | ---: | ---: | ---: | ---: |
+| 6 | 8 | 6 | 5 | impossible |
+| 5 | 10 | 10 | 7 | 7 |
+
+At $c=6,b=7$, two nonadjacent extra ordinary lows append to the bare seven to form nine with one high, excess at least five, and raw at most 50. Its possible ten has at most three highs and excess at least four, failing $B\le65$. No eleven can retain the required four old lows. The extra low link is a clique of size at most two, giving $\ell\le8$. At $(8,6)$ an extra ordinary low appends to the bare eight to form a nine with two highs and excess six. The ten successor has at most four highs, retains at least five old lows, gives excess at least five, and must be local. Reaching its high bare sum of at least 38 requires four highs including at least two degree-ten highs and excludes $v$. These cost at least $3+3+1+1=8$ above the allowance six. Thus $\ell=6$. At $T=(9,6)$ purity gives $g=5$.
+
+For $c=5,b=6$, an independent triple of extra ordinary lows appends to the bare six to make nine with one high, excess four, raw at most 50. A ten successor has at most three highs and excess at least three, failing $B\le65$. At $c=5,b=7$, such a triple appends to make ten with two highs, raw at most 60 and excess five. Every hypothetical eleven in these probes retains at least three old lows. Thus the triangle-free extra-low link has independence at most two and order at most five, giving $\ell\le10$. At $c=5,b=8$, a nonadjacent extra-low pair appends to ten with three highs, excess six and raw at most 65, with no eleven successor. At $c=5,b=9$, a nonadjacent extra-low pair would append to make eleven directly, which is impossible with all nine bare neighbors retained. Both extra-low links have size at most two.
+
+The local ten at $p$ has ordinary degree sum at least $94+J+O$, where $J$ is the number of pure anchors and $O$ is ordinary excess at outsiders above two contacts. This follows by counting 57 outsiders with at most $20-J$ ordinary privates. Its low anchors contribute at most $13(10-t)$ to degree sum. For the high anchors, the number of ordinary high-to-high edges is at most $2(13-t)+O-c_p$, since at the omitted $p$ the $2+O_p=10$ ordinary contacts include its $c_p$ low spokes. Consequently
+$$ \sum_{s\in S}g_s\ge94-13(10-t)-2(13-t)+c_p=14t-52. $$
+The pointwise table gives $\sum_{s\in S}g_s\le8t-\tfrac32K+\tfrac72\eta$. Using (1), we obtain $3t\le20.5+2\eta$, so $t\le7$. Since $P$ is absent we have $t\ge6$. In particular every degree-ten high has $c_p=3$ or 4.
+
+##### Exhausting the remaining marked high graphs
+
+The following necessary condition uses only the raw floor and
+the bare graph on the thirteen highs. For every $T\in S$, either its bare nine is local, or there is a local ten with five highs retaining the mark's three original high spokes and adding $v$ and one other high. Indeed its bare neighborhood cannot reach eleven while retaining at least four old lows. Any ten successor retains at least eight old bare vertices, so $E\ge6$. Three or fewer high anchors fail by $B\le65$. Four would require high bare sum at least 39, hence three degree-ten anchors and $v$ omitted. This spends at least ten deficits against the allowance six. At five, the step retains all three old highs, including $p$, and precisely five old lows. If $v$ is omitted this costs at least $3+4>6$. Thus $v$ has to be selected.
+
+For a putative support $U$ of either kind define
+$$ B_{\rm upper}=5(n-|U|)+\sum_{u\in U} b_{\rm upper}(u),\qquad
+E_{\rm lower}=e_{\rm center}+\sum_{z\in H\setminus(U\cup\{s\})}(d_b(z,U)-2)_+ $$
+at the probed $s\in S$. The centered excess is $e_{\rm center}=7$ at nine, and six at ten. The necessary threshold is $B_{\rm upper}-E_{\rm lower}\ge52$ or 63 respectively. Optimistic bare degrees suffice on $W$. At high bare degree $d$, use $b_{\rm upper}=\min(9,d+6)$ for $d\le5$ and 10 otherwise, since a degree-ten high needs at least six high spokes in the absence of $P$. The degrees of $p,v,S$ are exact on the constructed cut. This test ignores low bare excess away from the center, additional marked-deficit requirements and ordinary adjacency between newly selected highs, making it a relaxation.
+
+The [isolated seven-spoke replay](Order67ElevenIsolatedSevenSpokeCheck.js) lists multisets of $t$ rows into the $w=11-t$ columns of $W$, all rows of size at most two with $c=6$ or one exceptional row of size at most three with $c=5$. It applies (1) and the pointwise ordinary table against $14t-52$, taking one labeled cut up to permutations of $W$. It then completes all $W$--$W$ edges between disjoint column supports, rejecting bare triangles. There are no other undecided high edges because $S$ and $v$ have the specified roles and $p$ is bare only to $S$ within the highs. For each $T\in S$, the replay tries the original high support at nine and every bare-independent support formed by adding $v$ and one high at ten. At least one $T$ has neither possible row in every completion.
+
+| $t$ | Cuts | Triangle-free completions | Survivors |
+| ---: | ---: | ---: | ---: |
+| 6 | 256 | 10,646 | 0 |
+| 7 | 22 | 198 | 0 |
+
+Run `node Order67ElevenIsolatedSevenSpokeCheck.js` to reproduce the enumeration. Together with the five-spoke degree-ten exclusion, this rules out the sole seven-spoke isolate.
+
 ### Independence twelve with thirteen highs and no eight-spoke highs
 
 Assume $\alpha(G)=12$ and $c\le7$ at every high. Use the packing floors of 52, 63, 74 and 84 at orders nine through twelve.
