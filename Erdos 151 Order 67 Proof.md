@@ -4769,7 +4769,7 @@ Let $A$ be the nonempty class of $(9,7)$ highs. Some terminal at a vertex of $A$
 
 Use $T$ for type $(9,6)$. Its bare nine fails $B\le57,E\ge7$. A local ten successor must have five highs, retain all three original high spokes and five original low spokes, and give $B\ge69$. At eleven at least six highs are needed since $B\le75$ at five highs and $E\ge5$. With six highs all have bare degree nine to reach $B\ge79$. With seven highs, all three original high spokes and four low spokes of $T$ persist, and $\delta\le3$. These are the same retained-neighborhood bounds used in the degree-nine argument at independence twelve below. Here all eleven-sets are local by the independence number.
 
-The counts of [three](#three-lower-degree-highs) or [two](#two-lower-degree-highs) highs below degree nine at independence twelve use only those local nine-, ten-, and eleven-set bounds. They therefore exclude both counts here as well. Their preliminary shortage count at an $A$ terminal gives at most three such highs: each receives no crossing from a selected $A$ and the available deficit and shortage together are at most two. If there is no high below degree nine, the [degree-nine counts](#further-restrictions-when-all-thirteen-highs-have-degree-nine) also use only the local bounds through eleven. They yield at least one $T$ and between seven and eleven $A$. The [finite exclusion of eleven](#eleven-seven-spoke-highs-when-all-thirteen-bare-degrees-are-nine) likewise uses only the local probes through eleven, leaving seven to ten $A$.
+The counts of [three](#three-lower-degree-highs) or [two](#two-lower-degree-highs) highs below degree nine at independence twelve use only those local nine-, ten-, and eleven-set bounds. They therefore exclude both counts here as well. Their preliminary shortage count at an $A$ terminal gives at most three such highs: each receives no crossing from a selected $A$ and the available deficit and shortage together are at most two. If there is no high below degree nine, the [degree-nine counts](#further-restrictions-when-all-thirteen-highs-have-degree-nine) also use only the local bounds through eleven. They yield at least one $T$ and between seven and eleven $A$. The [finite exclusion of eleven](#eleven-seven-spoke-highs-when-all-thirteen-bare-degrees-are-nine) likewise uses only the local probes through eleven. The [written exclusion of ten](#excluding-ten-seven-spoke-degree-nine-highs) uses the local eleven probes at the $A$ vertices. Together they leave seven to nine $A$.
 
 Suppose there is one high $x$ below degree nine. The [single lower-degree argument](#one-lower-degree-high) through the cycle description uses only the local eleven terminals of $A$. The twelve degree-nine highs consist of $12-g$ members of $A$ and $g$ members of $T$ bare to $x$. They induce disjoint even cycles in the bare graph. Here $g\ge3$: the degree-nine highs contribute $84-g$ low incidences, but their $5(12-g)$ distinct low neighbors with one degree-nine contact cap that total by $270-20(12-g)=30+20g$.
 
@@ -5338,9 +5338,33 @@ Each of the eight cycle $A$ has six high anchors in its probe. If any $T$ is cho
 
 [Replay the 23 finite incidence exclusions](Order67ElevenSevenSpokeCheck.py).
 
+#### Excluding ten seven-spoke degree-nine highs
+
+Assume there are thirteen highs, each of bare degree nine, exactly ten of type $A=(b,c)=(9,7)$, and at least one $T=(9,6)$. Use the established local eleven probe at each $A$. Its six high anchors form an independent set containing both the named $A$'s high bare neighbors. Their total deficiency $\delta=\sum(7-c)$ is at most two. All excess five is at the named $A$, so every other omitted high has at most two high bare contacts into the probe. The named high itself has exactly two. The proof below uses only these local eleven probes and the bare high graph, so applies at ordinary independence eleven and twelve wherever these probes have been established.
+
+Every non-$A$ has high bare degree at least three and therefore has a bare neighbor among $A$ (there are just two other non-$A$). That neighbor's probe retains it, so its deficiency is at most two. Thus the three non-$A$ have high bare degrees three or four. The degree sum is even, and a type $T$ is present, so they are two vertices $x,y$ of type $T$ and one vertex $z$ of type $R=(9,5)$. The bare high graph has $15$ edges.
+
+##### A reference bipartition
+
+There is a probe selecting $z$ because $z$ has an $A$ neighbor. This probe has $\delta=2$, selecting $z$ and five $A$. Their high bare degree sum is $14$. All fourteen crossings are distributed among seven omitted highs with at most two each, so every omitted high gets exactly two. The omitted $A$ have no internal edge, while each omitted $T$ has one internal neighbor. They must therefore be bare adjacent. Write $e=xy$ for this edge, and $J$ for the bare high graph with $e$ deleted. The selected and omitted sides of this probe give a bipartition of $J$. In this reference bipartition, $z$ is selected and $x,y$ are omitted.
+
+In $J$ every vertex has degree two except $z$, which has degree four. Hence the component of $z$ consists of two cycles that meet only at $z$. In fact following any incident edge from $z$ through successive degree-two vertices must come back to $z$, and the four incident edges pair off into two such cycles. The other components are cycles. All these cycles are even and have length at least four.
+
+##### Two internal edges when the degree-four high is omitted
+
+In any probe choosing $z$, its deficiency is two and the same crossing count shows that all edges of $J$ cross between its chosen and omitted sides. If the probe omits $z$, it can choose at most one of $x,y$ because of $e$. When it chooses neither, its six $A$ give twelve crossings, leaving three internal omitted edges of the bare high graph. One of these edges is $e$. The omitted $z$ has high degree four and at most two chosen high neighbors, so the other two edges are both incident to $z$. When the probe chooses one $T$, it has thirteen crossings, leaving two internal omitted edges, both incident to $z$ for the same reason. The other, omitted $T$ has high degree three and at most two chosen high neighbors, so one of those two edges joins it to $z$.
+
+Thus every probe omitting $z$ has precisely two noncrossing edges in $J$, both at $z$. They lie in a single one of the two cycles through $z$ because the number of noncrossing edges on an even cycle is even. Every other edge of $J$ crosses. In the cycle with both noncrossing edges, $z$ and both its cyclic neighbors are omitted. The rest alternate across edges, so every vertex of its reference parity with $z$ other than $z$ is chosen. In the other cycle through $z$, the probe chooses the opposite parity.
+
+##### Location of the two six-spoke highs
+
+Suppose a $T$ lies in one of the cycles through $z$. Choose a vertex $p$ in that cycle on the reference parity of $z$, distinct from $z$. Such a vertex exists because the cycle has length at least four. It is $A$ because both $T$ are on the opposite reference parity. The probe at $p$ cannot choose $z$: a probe choosing $z$ has every edge of $J$ crossing and would then choose $p$ on the same parity. It also cannot put its two noncrossing edges in $p$'s cycle, which would again choose $p$. So it chooses the opposite parity in that cycle, including its $T$. If both $T$ are there, both would be chosen despite their bare edge. Otherwise the other $T$ is omitted and must be bare adjacent to $z$ by the preceding edge count. It therefore lies in the other cycle of $z$. Repeating the argument in that cycle forces the first $T$ to be bare adjacent to $z$ as well. Together with $e$ this would be a bare triangle. Therefore neither $T$ lies in the component of $z$.
+
+Consequently every $A$ probe omits both $T$: selecting one would require the other to have a bare edge to $z$, while selecting both violates independence. All edges in the cycles outside the component of $z$ cross in every probe. Consider a cycle containing one of the $T$. An opposite-parity vertex on it is $A$ (the other $T$, if on that cycle, has the same reference parity). That opposite-parity vertex must belong to every probe, contradicting its own probe. This excludes ten $A$.
+
 ##### Remaining scope
 
-The remaining case with $A$ present has all thirteen highs of bare degree nine, between seven and ten of type $A$, and at least one $T$. The case without $A$ is excluded next.
+The remaining case with $A$ present has all thirteen highs of bare degree nine, between seven and nine of type $A$, and at least one $T$. The case without $A$ is excluded next.
 
 #### Excluding bare degree at most nine with no seven-spoke degree-nine high
 
