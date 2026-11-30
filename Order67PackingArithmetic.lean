@@ -208,4 +208,25 @@ theorem ordinary_private_group_weight_bound {lows highs : ℕ}
     5 * (lows + highs) ≤ 10 + 3 * highs := by
   rcases hcapacity with h | h | h <;> omega
 
+/-- A private fiber uses only nonpure highs to exceed two private vertices.
+A pure holder is isolated in the holder graph. It cannot share a fiber with a
+private low, and three holders including a pure one need two nonpure holders. -/
+theorem ordinary_private_group_nonpure_weight_bound {lows pure nonpure : ℕ}
+    (hcapacity : lows = 2 ∧ pure = 0 ∧ nonpure = 0 ∨
+      lows = 1 ∧ pure = 0 ∧ nonpure ≤ 2 ∨
+      lows = 0 ∧ pure = 0 ∧ nonpure ≤ 5 ∨
+      lows = 0 ∧ pure + nonpure ≤ 2 ∨
+      lows = 0 ∧ pure = 1 ∧ nonpure = 2) :
+    5 * (lows + pure + nonpure) ≤ 10 + 3 * nonpure := by
+  rcases hcapacity with h | h | h | h | h <;> omega
+
+/-- With six nonpure holders, the fiber total is at most 19, while the
+ordinary incidence count about a degree-eight hub with six low spokes
+requires at least 20 when both high anchors have degree at most 13. -/
+theorem eight_anchor_nonpure_private_contradiction {holders privates first second : ℕ}
+    (hholders : holders ≤ 6) (hweighted : 5 * privates ≤ 80 + 3 * holders)
+    (hfirst : first ≤ 13) (hsecond : second ≤ 13)
+    (hincidence : 46 ≤ privates + first + second) : False := by
+  omega
+
 end Erdos151.Order67
