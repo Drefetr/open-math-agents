@@ -4997,3 +4997,441 @@ For a matching endpoint $w$, its mate misses $C_w$ and has no ordinary high neig
 There are six distinct low spokes of $x$ shared with the six leaves, since $x$ and two leaves cannot share a low in the excess budget of $I$. The intersection with $C_y$ uses a seventh low, distinct from those six for the same reason. The intersection with $C_{y'}$ needs an eighth. It cannot meet $C_y$ because the two mates have disjoint bare low sets. If it met a leaf's spoke set, it would be a cross-star low by the forced orientation of the leaf terminals, giving a low with three contacts into $I$ including $x$. Thus all eight low spokes of $x$ are shared with another high.
 
 However, a matching endpoint $w$ has an exclusive low spoke, meaning it has no other bare high neighbor. Start the chain at $C_w$ and the mate of $w$. It must terminate at a local twelve-set since a thirteen terminal needs nine highs. If $k=6$, the cap is exactly 84. The two omitted centers have two high bare contacts each and the three omitted eight-spoke highs other than $w$ each have one. At most three of the five retained low spokes of $w$ can have other bare high contacts, one to each of those last three highs without exceeding their cap. If $k=7$, the seven selected highs have bare degree nine, giving $B\le88$. The selected mate and five retained low spokes imply $E_w=4$, so there is no excess elsewhere. The selected highs have seven bare high contacts, one to $w$ and six into the other five omitted highs. These five can take at most four more bare contacts from the retained lows before excess. In both cases at least one retained low spoke of $w$ is exclusive. This contradicts the eight shared spokes of $x$ and excludes $a=10$.
+
+#### Excluding nine eight-spoke highs
+
+Here $a$ counts the highs of low bare degree eight, and $P$
+is the set of $(c,b)=(8,10)$ highs. Let $U$ be the nine
+eight-spoke highs, and $X$ the four other highs. A mixed
+edge has one endpoint in $U$ and one in $X$.
+The preceding no-mixed exclusion guarantees at least one
+ordinary mixed edge.
+
+Use the established caps $b\le11$, $b\le9$ on $U$, and
+$b\le10$ for $c=6,7$ off $U$. A high of $c=8$ has
+all ordinary low edges bare, and its ordinary high neighbors
+lie in the clique of highs missing its low bare spoke set.
+In particular such a high with a bare high neighbor has
+no other ordinary high neighbor. Write $k$ for the chosen
+count from $U$, $t$ for the chosen high count and
+$\delta=\sum(7-c)$ over the chosen $X$. Its raw sum has
+$$
+ B\le 5n+5t-k+\tfrac12\delta,
+$$
+since every selected $X$ has $b\le10+\delta_v/2$, where
+$\delta_v=7-c_v$. The refined effective cap is
+$5n+26-a+2k-\delta$. At an omitted hub with $r\ge2$
+retained low bare spokes it loses $r-1$ if the hub is in
+$U$ and $r$ otherwise. Further deduct each shortage
+in capped high bare crossings at the other omitted highs.
+The caps for those crossings are one at an omitted $U$
+and two at an omitted $X$.
+
+##### The possible terminals of a mixed edge
+
+For an ordinary mixed edge $uv$ with $u\in U,v\in X$,
+$v$ misses $C_u=N_b(u)\cap L$. The cone starting at
+$C_u+v$ cannot stop at a local nine, ten or eleven.
+These are the earlier near-spoke bounds at $a=9$, giving
+retained-low minima and high-count maxima
+$$
+ (r_{\min},t_{\max})=(7,3),(6,5),(5,7),(4,9)
+$$
+at orders ten through thirteen. At a local twelve-set,
+the refined cap permits $\delta\le2k-11$, so $k\ge6$.
+If $t\le6$, then $k=t=6$ and $B\le84$ despite excess
+at least three from $r\ge5$. Hence $t=7,r=5$, and the
+three steps each gained two highs and deleted a low.
+The high $v$ is retained, so $k=6$, $\delta=7-c_v\le1$,
+and the total crossing shortage is at most $1-\delta$.
+
+A maximum thirteen terminal must also retain $v$.
+If $v$ were deleted during its four enlargements, a deletion
+uses a high slot, so $r\ge5$ and $t\le8$.
+The refined cap $83+2k-r-\delta$ would then be at most 94.
+With $v$ retained, reaching 95 forces $k=8,t=9,r=4$ and
+$\delta=0$, attaining the cap with no crossing shortages.
+All eight $U$ other than $u$ would be chosen with $v$.
+In particular, this terminal implies that $U$ is ordinarily
+independent: an ordinary edge within $U$ must involve the
+omitted $u$, but its other endpoint and $v$ would have to
+be adjacent by the ordinary high neighbor clique of $u$.
+
+There is a second condition forcing independence of $U$.
+Suppose an $X$ hub $q$ has $(c,b)=(7,10)$.
+Its bare ten-set has $B\le68,E_q=8$, so cannot be local.
+A local eleven successor, with $r\ge6,t\le5$, would have
+$\delta\le2k-8$ about the non-eight-spoke hub $q$, giving
+$B\le76$ against $E_q\ge7$. A twelve successor two steps
+away has $r\ge5,t\le7,E_q\ge6$. If local, its cap requires
+$\delta\le2k-12$, so $k\ge6$.
+At $k=7$ its raw sum is at most 88.
+At $k=6,t=7$ it allows only $\delta=0$ and has raw at
+most 89, while $k=t=6$ gives at most 84.
+Thus the sequence must reach a maximum thirteen-set.
+With $r\ge4,t\le9$, the cap about $q$ needs
+$\delta\le2k-17$, hence $t=k=9$. This selects all of
+$U$, ordinarily independent, and retains $q$'s three
+original high bare neighbors. They are all eight-spoke.
+
+Consequently if $U$ has an internal ordinary edge, every
+mixed cone ends at a local twelve-set and $(7,10)$ is absent.
+Together with the preceding exclusion of $(6,11)$ at $a=9$,
+the same mixed-degree envelope as at independence twelve now
+holds, $b\le9+(7-c)$ off $U$.
+The earlier independence-twelve proof of the mixed $a=9$
+case applies in full from its terminal constraints onward.
+That proof uses only the six selected $U$, the one mixed
+endpoint and its $c\in\{6,7\}$, five low retained spokes,
+local floor 84 and at most $1-\delta$ crossing shortage.
+In particular for a bare mixed edge with $c_v=7$, the
+envelope gives $B\le88$ and $E_u\ge4$, hence no excess
+elsewhere. The ordinary missed-high clique, purity of
+eight-spoke bare leaves and absence of low triangle
+witnesses also hold here. Both of its nonbare triangle
+exclusions and all of its subsequent star cases use only
+these conditions, not that all twelve-sets are maximum.
+This closes the internal-edge case.
+
+##### $U$ ordinarily independent
+
+Now suppose $U$ is ordinarily independent. For $i\in X$
+let $m_i$ count the bare leaves of $i$, its bare high
+neighbors in $U$. These leaf sets are disjoint. All such
+leaves are pure and have bare degree nine. At least three
+centers have bare leaves. Indeed in a mixed local twelve
+terminal, at most one of the three omitted $X$ can lack
+a bare leaf, since such a vertex receives at most one
+crossing from the sole selected $X$. In a mixed maximum
+thirteen terminal all three need bare leaves.
+Take a terminal for a center known to have a bare leaf
+from this argument, to obtain at least two other centers
+with leaves.
+
+A center $i$ of $m_i=1$ can only have a maximum thirteen
+terminal at its bare leaf: a local twelve would omit two
+nonhub $U$ with no crossing, since there are no edges
+inside $U$ and no further leaf of $i$.
+Thus $c_i=7$, and all other $X$ must receive two crossings.
+For $m_i=2$ its bare-leaf terminal is necessarily local
+twelve, since selection of all $U$ other than the named
+leaf is impossible. Of the two other omitted $U$, one
+is its remaining leaf, and the other has no high bare
+crossing. This spends the only allowable shortage, so
+$c_i=7$ and each other $X$ needs two high crossings.
+For $m_i\ge3$ a terminal is again local twelve, selecting
+six $U$ outside its own leaves, so $m_i\le3$.
+These counts apply regardless of any ordinary nonbare
+high edges at nonleaves.
+
+No center has $m_i=0$. Otherwise every other center that
+has leaves must have $m_i=3$, since the terminals of
+centers of $m_i=1,2$ require two crossings to each
+omitted $X$. In a three-leaf terminal with $c_i=7$,
+the selected center has already spent all its high bare
+degree on its leaves and the leafless center gives two
+shortages. With $c_i=6$ the leafless center still gets
+at most one crossing but no shortage is allowed.
+
+There is at most one center of $m_i=1$. Among three
+such centers each would need bare edges to both others
+in its exact thirteen crossing profile, a bare triangle.
+With two such centers, any center with $m_i=2$ would
+need bare edges to both of them, exceeding its high
+bare degree bound three at $c_i=7$. Thus the other
+two centers would both have three leaves. With $c_i=7$
+a three-leaf center sends no center crossings, leaving
+one missing at each of the one-leaf centers. With
+$c_i=6$ it has at most one spare high bare edge,
+whereas the exact cap needs crossings to both of them.
+
+###### Excluding a mixed terminal of order thirteen
+
+If a mixed maximum thirteen terminal occurs, its chosen
+center $v$ has $c_v=7$ and all $U$ except the named
+hub $u$ are selected. As $v$ now has at least one
+bare leaf, it must be $u$, and $m_v=1$.
+The other centers have two or three leaves. They
+cannot all have two leaves, since each two-leaf
+center would need a bare edge to $v$, who can
+send at most two bare high edges beyond its leaf.
+Hence the leaf counts are $(1,2,2,3)$ or
+$(1,2,3,3)$. Write $S=\sum_i m_i$, respectively
+eight or nine, and $h$ for the bare degree of
+$v$ among centers. Then $b_v=8+h$. Its terminal
+has $B\le4\cdot5+8\cdot9+b_v=100+h$.
+The omitted hub $u$ has five bare contacts
+from $v$ and the four retained lows, giving
+excess at least three. The other three centers
+get $S-1+h$ bare high contacts in total,
+so their excess is at least $S+h-7$.
+Consequently the excess at omitted lows in this
+max13 is at most $9-S\le1$.
+
+Choose a center $p$ of three leaves, all selected
+in this maximum thirteen-set. For each of its
+three leaves $w$, its local twelve cone selects
+all six $U$ outside its own star. In particular
+it selects at least four leaves of the other
+two centers distinct from $v,p$, who are
+also in the maximum thirteen-set. They must
+each meet $C_w$: $p$ misses it and is
+ordinarily nonadjacent to those other-center
+leaves, so the missed-high clique prohibits
+any of them missing it. These contacts are
+bare by purity and occur among at most three
+discarded spokes of $C_w$. One of those
+lows must therefore hit $w$ and two other-star
+leaves selected in the maximum thirteen-set.
+Each of the three leaves of $p$ needs
+such a witness. With low excess at most one,
+only one low can have three selected contacts,
+and it can witness at most one of the three
+leaves of $p$, since it needs two other-star
+contacts. Contradiction.
+
+Thus all mixed cones are local twelve, and no
+center has one leaf. The leaf counts are now
+$(2,2,2,2)$ or $(3,2,2,2)$, with $S=8$
+or $9$, respectively. At $S=8$, write $z$
+for the one nonleaf of $U$. It has no bare
+high edge but may have ordinary nonbare high
+neighbors.
+
+###### Every maximum set selects all nine eight-spoke highs
+
+In any maximum thirteen-set the unmarked
+effective cap $91-9+2k-\delta$ requires
+$k\ge7$. At seven highs this needs all seven
+of $c=8$, giving $B\le30+7\cdot9=93$.
+Thus $t\ge8$. Each chosen center excludes
+at least two distinct leaves, and all its
+leaves are in $U$. At most one center can
+be selected since $k\ge7$. If selected,
+it is a two-leaf center $i$ and the
+support consists of $i$ and all seven
+$U$ outside its own leaves.
+
+Let $h$ be the selected center's bare
+degree among centers. It has $c_i=7$,
+$b_i=9+h$, with $h\le1$. In this
+maximum set, the raw bound is
+$25+56+(S-2)+(9+h)=88+S+h$.
+The other three centers have $S-2+h$
+high bare contacts in total, giving excess
+at least $S+h-8$. Thus the excess at
+omitted lows is at most one.
+If $S=9$, a three-leaf center $j$
+is omitted and its leaves are selected.
+In a cone from any of those leaves its
+six selected $U$ include the four
+chosen leaves of the other two omitted
+centers. Each of the three leaves of $j$
+must meet those four in at most three
+discarded lows, and therefore needs a
+triple witness in the maximum set whose
+other two contacts are to other-star
+leaves. A single such triple can
+witness at most one leaf of $j$.
+If $S=8$, all four centers have $c=7$
+and bare center-degree at most one.
+Choose an omitted center $j$ having no
+bare edge to either of the other two
+omitted centers. Such $j$ exists since
+the bare edges among those three have
+maximum degree one. A local cone at a
+leaf of $j$ cannot omit a leaf of either
+of those two centers. The third omitted
+$U$, besides the named leaf and its
+sibling, already spends the one allowed
+shortage. Omitting such a leaf would
+also deprive its center of a required
+bare crossing (that center has no bare
+edge to $j$). Thus both leaves of $j$
+need a triple witness involving four
+other chosen leaves, again impossible
+with only one available low excess.
+Therefore no center is chosen in a
+maximum thirteen-set.
+
+Suppose the maximum set selects eight
+$U$, and denote its number of selected
+leaves by $\ell$. Then $B\le89+\ell$.
+If the omitted $U$ is a leaf of a
+two-leaf center, the excess at centers
+is at least $\ell-7$, since one center
+receives just one high contact. Hence
+low excess is at most one. If $S=8$,
+a different center $j$ has both leaves
+selected and they must meet five
+other-star chosen leaves. Their cones
+can omit at most one of those five.
+Each therefore needs a triple witness
+among at most three discarded lows.
+A single triple can witness at most
+one of this star's leaves. If $S=9$,
+the three-leaf center $j$ has all
+its leaves selected. For each of its
+leaves the cone retains in its high
+set all five other-star chosen leaves.
+Meeting them via at most three
+discarded lows requires at least two
+units of low excess involving that
+one leaf, impossible.
+
+If the omitted $U$ is the single
+nonleaf at $S=8$, or one of the
+three-leaf center's leaves at $S=9$,
+the excess at centers is at least
+$\ell-8$, so low excess at most two.
+There are at least six selected leaves
+of two-leaf centers. Each of those has
+six other-star chosen leaves and its
+cone can omit at most one of them.
+Meeting at least five such leaves via
+at most three discarded lows requires
+at least two excess units at lows bare
+to that leaf. Two units total cannot
+do this for six distinct leaves. One
+low of excess two can see at most four
+of them, or two lows of excess one
+would both have to see all six. This
+excludes eight chosen $U$, so every
+max13 selects all nine $U$.
+
+###### Low excess when all nine $U$ are chosen
+
+Fix such a maximum set. All $U$ have
+eight low bare spokes and each of the
+$S$ leaves has one high bare spoke.
+Thus $B\le92+S$ and $E\le S-3$.
+The centers receive $S$ high bare
+contacts in total, giving excess at
+least $S-8$ there. Hence the excess
+at omitted lows is at most five.
+
+For a low $\ell$ let $d(\ell)$ count
+its bare contacts into the nine
+selected $U$, and $e(\ell)=(d(\ell)-2)_+$.
+Then $\sum_\ell e(\ell)\le5$.
+For any leaf $u$, if its local cone
+includes $M$ vertices of $U$ that
+must each meet $C_u$, all those
+meetings use the at most three
+discarded lows of $C_u$. Each such
+low already sees $u$. If it meets
+$N$ of these $M$ other highs, its
+$e(\ell)$ is at least $N-1$.
+It follows that
+$$
+ \sum_{\ell\in C_u}e(\ell)\ge M-3.
+$$
+
+At $S=9$, every cone chooses six
+leaves of other centers and all must
+meet its named leaf's low spokes.
+Thus each of the nine leaves needs
+at least three excess units among its
+spokes. If any low contributes at
+least three units, the other lows
+contribute at most two, so all nine
+leaves must meet that same low.
+But a low has bare degree at most five. If all low
+excess contributions are at most two,
+then their total over the nine leaf
+spoke sets is at most
+$4\sum_\ell e(\ell)\le20$, since each
+such low has $d(\ell)\le4$. The
+required total is at least 27.
+This is impossible.
+
+At $S=8$, a leaf's cone selects at
+least five other-star leaves, requiring
+at least two excess units among its
+spokes. If $z$ meets its spoke set,
+all six chosen $U$ meet that spoke
+set (whether $z$ is chosen or not),
+so it requires at least three units.
+The low contacts at $z$ are bare,
+since $z$ has eight low bare spokes.
+If the center of a star is ordinarily
+nonadjacent to $z$, both its leaves'
+spoke sets must meet $z$ by the
+missed-high clique. The ordinary high
+neighbors of $z$ form a clique of
+size at most two by $K_4$-freeness.
+Therefore at least two whole stars
+have both leaves requiring three
+units. The required total is at
+least $4\cdot3+4\cdot2=20$.
+
+If all $e(\ell)\le2$, the total
+available is at most
+$2(2\cdot4)+1\cdot3=19$, from
+two fours and one triple, since
+$\sum e(\ell)\le5$.
+If some $e(\ell)\ge4$, all eight
+leaves must see that low (at most
+one excess unit remains elsewhere),
+but a low has bare degree at most five.
+Thus there must be a low $A$
+with $e(A)=3$, $d(A)=5$.
+At least three leaves don't see
+$A$ and must each receive two
+remaining units. If the remaining
+units are two triples, both triples
+must contain the same three leaves
+outside $A$ and no other selected
+$U$. For such a leaf $u$, using
+both triples among its three discarded
+lows meets at most two distinct
+other $U$ through those two lows
+and at most one through the third.
+Using at most one triple meets at
+most two through it and one through
+each other low. Both alternatives
+fail the requirement to meet five.
+
+The only remaining excess pattern is
+that $B$ is another low with
+$e(B)=2$, $d(B)=4$, and all
+other lows apart from $A$ contribute
+zero. Here refer to the bare support
+of either low as the subset of $U$
+adjacent to it. The two supports
+together contain all eight leaves,
+so they intersect in at most one
+vertex. At least three leaves not
+in the support of $A$ must be in
+the support of $B$. Their spoke
+sets cannot see $z$, because their
+available excess is only two. Thus
+$z$ is absent from the support of
+$B$, which consists of four leaves.
+For any leaf $u$ there not in the
+support of $A$, the low $B$ is
+its only excess contribution. It
+needs five other-star meetings with
+at most three discarded lows. So
+$B$ must supply all three other
+members of its support, and cannot
+contain the sibling of $u$.
+Since the support intersection has
+size at most one, any two sibling
+leaves in the support of $B$ would
+include such a leaf outside the
+support of $A$. Thus the support
+of $B$ contains exactly one leaf
+per star. Each of the two whole
+stars requiring three units at both
+leaves now supplies a different
+leaf in the support of $B$ that
+must also be in the support of $A$.
+This contradicts the intersection
+bound of one.
+
+This eliminates $S=8$ as well as
+$S=9$, and closes the nine-eight-spoke
+case at independence thirteen without $P$.
+
+Only $4\le a\le8$ remains at independence thirteen.
