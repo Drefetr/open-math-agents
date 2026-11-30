@@ -1,4 +1,5 @@
 import Order67Reduction
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
 # Private groups in safe-set packing
@@ -13,6 +14,59 @@ namespace Erdos151.Order67
 open Finset SimpleGraph
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)}
+
+open Classical in
+/-- The degree sum of an independent dominating set, plus its private outsiders,
+equals two per outsider plus the excess contacts beyond two. -/
+theorem ordinary_private_card_add_degree_sum {I : Finset (Fin n)}
+    (hIndependent : G.IsIndepSet I)
+    (hDominates : ∀ x ∉ I, ∃ v ∈ I, G.Adj x v) :
+    (∑ v ∈ I, G.degree v) +
+        ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card =
+      2 * (n - I.card) + ∑ x ∈ univ \ I, ((I.filter (G.Adj x)).card - 2) := by
+  classical
+  let outsiders := univ \ I
+  let contacts (x : Fin n) := (I.filter (G.Adj x)).card
+  have hOutsiders : outsiders.card = n - I.card := by
+    have h := card_sdiff_add_card_eq_card (subset_univ I)
+    simpa [outsiders] using Nat.eq_sub_of_add_eq h
+  have hDegree (v : Fin n) (hv : v ∈ I) :
+      G.degree v = (outsiders.bipartiteAbove G.Adj v).card := by
+    rw [← G.card_neighborFinset_eq_degree]
+    congr 1
+    ext x
+    simp only [mem_neighborFinset, mem_bipartiteAbove, outsiders, mem_sdiff, mem_univ, true_and]
+    exact ⟨fun hx => ⟨fun hxI => hIndependent hv hxI hx.ne hx, hx⟩, And.right⟩
+  have hSum : (∑ v ∈ I, G.degree v) = ∑ x ∈ outsiders, contacts x := by
+    calc
+      _ = ∑ v ∈ I, (outsiders.bipartiteAbove G.Adj v).card := sum_congr rfl hDegree
+      _ = ∑ x ∈ outsiders, (I.bipartiteBelow G.Adj x).card :=
+        sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow G.Adj
+      _ = _ := by
+        apply sum_congr rfl
+        intro x _
+        congr 1
+        ext v
+        simp [G.adj_comm x v]
+  have hPrivate : (outsiders.filter (fun x => contacts x = 1)).card =
+      ∑ x ∈ outsiders, if contacts x = 1 then (1 : ℕ) else 0 := by
+    rw [card_eq_sum_ones, sum_filter]
+  change (∑ v ∈ I, G.degree v) + (outsiders.filter (fun x => contacts x = 1)).card =
+    2 * (n - I.card) + ∑ x ∈ outsiders, (contacts x - 2)
+  rw [hSum, hPrivate, ← sum_add_distrib]
+  calc
+    _ = ∑ x ∈ outsiders, (2 + (contacts x - 2)) := by
+      apply sum_congr rfl
+      intro x hx
+      obtain ⟨v, hv, hAdj⟩ := hDominates x (mem_sdiff.mp hx).2
+      have hPos : 0 < contacts x := card_pos.mpr ⟨v, mem_filter.mpr ⟨hv, hAdj⟩⟩
+      by_cases hOne : contacts x = 1
+      · simp [hOne]
+      · rw [if_neg hOne]
+        omega
+    _ = _ := by
+      rw [sum_add_distrib]
+      simp [hOutsiders, Nat.mul_comm]
 
 private theorem bare_symm {x y : Fin n} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩

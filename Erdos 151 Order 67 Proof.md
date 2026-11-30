@@ -4480,9 +4480,75 @@ Finally $t=7$ is impossible. Since $c_p\in\{2,3\}$ and at most one high extra ca
 
 Any remaining graph has a local bare nine at a $(9,5)$ high, with two pure degree-nine spokes and two degree-eight spokes of ordinary degree at least eleven, of low counts $(2,3)$ or $(3,3)$. A degree-eight spoke of low count two has all its ordinary extras low and an exact six-high appended terminal. A spoke of low count three either has all ordinary extras low and a five-high terminal, or it has ordinary degree eleven and exactly one high and two adjacent low ordinary extras, with an exact six-high mixed terminal of $\delta=4$. The large terminal profiles are given above. These configurations remain open.
 
+#### Excluding a local five-spoke, degree-nine neighborhood
+
+This closes the final thirteen-high, independence-ten branch with $b\le9$, $c\le6$, and no type $(b,c)=(9,6)$. Use the preceding local five-spoke restrictions and the exclusion of zero or one six-spoke highs. In particular at least two highs have $c=6$. Write $b$ for bare degree, $c$ for bare degree into the low graph, and $d_G$ for ordinary degree. The high bare graph on thirteen vertices is triangle-free. Label types
+$$
+Y=(9,5),\quad D=(9,4),\quad X=(8,6),\quad Z=(8,5),\quad
+W=(8,4),\quad F=(7,6),\quad F_4=(7,4),\quad R=(6,6).
+$$
+All degree-nine highs and all $X$ are pure, meaning their ordinary edges are all bare.
+
+##### Center and its four high spokes
+
+Fix a $Y$ high $y$ whose bare nine-neighborhood is local. Its high spokes consist of two degree-eight highs $p,q$ of ordinary degree at least eleven and two degree-nine highs $a,b$. The previous proof gives $(c_p,c_q)=(2,3)$ or $(3,3)$ up to order. It also gives $c_p+c_q+c_a+c_b\ge14$, from the exact raw sum 59 and center excess seven. Because $c_a,c_b\le5$, we may order those two counts as well, leaving exactly the six cases
+$$
+(2,3,5,5),\ (2,3,5,4),\ (3,3,5,5),\ (3,3,5,4),\ (3,3,5,3),\ (3,3,4,4).
+$$
+Let $S=\{p,q,a,b\}$ and $K=H\setminus(S\cup\{y\})$. The set $S$ is ordinary independent, and the only bare high neighbors of $y$ are $S$. Every vertex of $K$ has at most two bare contacts to $S$, since excess seven at $y$ uses the full raw excess allowance of the local bare nine. The four degrees into $K$, in the order $p,q,a,b$, are $7-c_p,7-c_q,8-c_a,8-c_b$.
+
+We can label each of the eight vertices of $K$ by its subset of bare neighbors in $S$, of size at most two. Permuting the unnamed vertices of $K$ permits a nondecreasing order of these labels. An edge within $K$ is possible only between vertices with disjoint labels, as a shared bare contact to $S$ would make a triangle. Any subset of the disjoint-label edges that leaves the whole graph triangle-free is a candidate bare high graph. This enumerates a necessary family, since edges that are additionally ruled out by ordinary structure outside the bare high graph are still permitted.
+
+##### Marked terminals at the two degree-eight spokes
+
+Append a nonadjacent pair of ordinary nonbare neighbors to the bare eight of either $p$ or $q$, denoted $u$. Such a pair exists because $d_G(u)\ge11$ and its nonbare-neighbor link is triangle-free. The preceding proof allows the following possibilities, where $t$ is the high support size and $j$ the number of newly introduced highs.
+
+- If $c_u=2$, then $j=0,t=6$, and the high support is the full bare high neighborhood of $u$. Its raw high sum is exactly 49. At deficit $\delta=\sum(6-c)=4$, its types are $2Y+V$ and three six-spoke highs, where $V$ is one of $D,W,F_4$. At deficit five it is $2Y+V+Z$ and two six-spoke highs.
+- If $c_u=3$, either $j=0,t=5$ and the high support is its bare high neighborhood, or $j=1,t=6$ and the high support appends one high to that neighborhood. In the five-high case the required high sum at least 44 and allowed deficit at most five give exactly $4Y+X$, $4Y+Z$, $3Y+D+X$, or $5Y$. In the six-high case the raw sum and deficit are 49 and four, with the same type pattern as above at deficit four.
+
+In the six-high pattern, a six-spoke high has type $R,F,$ or $X$. The exact bare sum specifies their multiplicities. At deficit four these yield $2Y+D+2F+X$, $2Y+D+R+2X$, $2Y+W+F+2X$, or $2Y+F_4+3X$. At deficit five the possibilities are $2Y+D+Z+2F$, $2Y+W+Z+F+X$, and $2Y+F_4+Z+2X$. The further arithmetic row $2Y+D+Z+R+X$ at deficit five is impossible because the high support in this case comprises only old bare spokes of $u$, and $R$ has no bare high edge. In any row the actual bare high degree of an anchor of type $(b,c)$ must equal $b-c$. If a high is newly introduced, it must not have a type known to be pure, and must miss all the selected bare high neighbors of $u$.
+
+For each of these candidate high supports $U$ at $u$, let $h_U(v)$ count an omitted high $v$'s bare contacts with $U$, and let $B_H$ be the high bare-degree sum prescribed by its row. Its bare center excess is at least six because all eight original bare neighbors remain. Thus the necessary inequalities for the other omitted highs are
+$$
+\sum_{v\notin U\cup\{u\}}(h_U(v)-2)_+\le B_H-(19+5t),\qquad
+\sum_{v\notin U\cup\{u\}}(2-h_U(v))_+\le 13-t-c_u-\delta.
+$$
+The first follows from the raw sum at most $5(10-t)+B_H$ and effective floor 63. The second follows from the effective cap $76-t-\delta-c_u$, before the shortfalls outside the marked hub. There is no charge for a capped high shortfall at $u$ itself. These tests depend only on the bare high graph and the proposed rows, and disregard additional excess caused by selected lows, which can only make certification harder.
+
+##### Finite replay and terminal exclusion
+
+The [degree-eight spoke replay](Order67LocalFiveSpokeCheck.js) enumerates the sorted contact labels of the eight vertices in $K$ for each of the six cases. It adds all triangle-free subsets of possible internal edges. At each graph it enumerates admissible support choices for $p,q$, checks the crossing inequalities, and recursively matches their required type multisets to the actual high degrees. A high belonging to both supports has one type in both. Unselected highs are left untyped. Their contribution to the number of six-spoke highs is at most one apiece if their high bare degree is at most two, and zero otherwise. This is because a six-spoke high in this branch has $b\le8$.
+
+The deterministic counts are as follows. `Joint type matches` counts graphs admitting a joint partial type assignment for the prescribed rows, before testing the minimum of two six-spoke highs.
+
+| $(c_p,c_q,c_a,c_b)$ | Contact patterns | Candidate graphs | Joint type matches | Possible with at least two six-spoke highs |
+|---|---:|---:|---:|---:|
+| $(2,3,5,5)$ | 28 | 73,600 | 0 | 0 |
+| $(2,3,5,4)$ | 10 | 9,632 | 0 | 0 |
+| $(3,3,5,5)$ | 68 | 825,250 | 2 | 0 |
+| $(3,3,5,4)$ | 36 | 275,712 | 0 | 0 |
+| $(3,3,5,3)$ | 10 | 9,632 | 0 | 0 |
+| $(3,3,4,4)$ | 15 | 203,712 | 0 | 0 |
+
+Both printed partial assignments have two all-low appended pairs, with old high supports of size five. There are nine vertices of type $Y$, the two degree-eight spokes $p,q$ with three low spokes, one common old neighbor $d$ of $p,q$ other than $y$, and one untyped high. In the first match $d=X$ and the untyped high has bare high degree four. In the second $d=Z$ and the untyped high has bare high degree five. Thus the first can have at most one six-spoke high and the second none. In both, the two rows already identify all thirteen highs except the single untyped one. This excludes both matches and therefore the local branch.
+
+A separate Boolean encoding imposed the same type degrees, required old high spokes, bare independence, capped high-contact allowances, and minimum count of two six-spoke highs. CaDiCaL and Glucose returned UNSAT on all six cases. The deterministic search gives the two partial assignments above directly and is the replay provided here.
+
+#### At least four six-spoke degree-nine highs
+
+Write $A=(9,6)$ and $Y=(9,5)$, and suppose $A$ occurs. Its ten-set successor has five high anchors, keeps all three old high spokes and five old low spokes, and needs high bare sum at least 44 with $\delta=\sum(6-c)\le3$. Recall that $A$ and $Y$ are pure. The three old high spokes cannot all be pure of bare degree nine. If they are two pure degree-nine spokes and one degree-eight spoke, the latter has ordinary degree at least eleven. A degree-eight high with $c=6$ has ordinary degree at most ten, since two nonadjacent extras would make ten with at most four highs and centered excess six.
+
+It follows that each $A$ terminal selects at least two other $A$. With none, at least four selected degree-nine highs cost at least four. With exactly one other $A$, it must select that $A$, three $Y$, and one $(8,6)$, since the other three degree-nine anchors already spend all three deficit units. The three old high spokes would either be pure of degree nine, or include $(8,6)$ with two pure degree-nine spokes. Both contradict the recalled constraints.
+
+Suppose there are exactly three $A$. Every $A$ terminal selects both other $A$, so the three are independent. These two anchors must be newly introduced, since no pair of $A$ is joined. A terminal selecting five degree-nine highs would have three $Y$ in addition to the two $A$, contrary to its having three pure old degree-nine spokes. Thus its three old spokes consist of two degree-nine highs and a degree-eight high. If the degree-nine spokes are both $Y$, the degree-eight spoke has ordinary degree at least eleven and hence $c\le5$. The deficit cap then forces it to have $c=5$. Otherwise the old degree-nine highs must be one $Y$ and one impure $(9,4)$, with the degree-eight high of $c=6$, since the nonpure degree-nine high costs at least two deficit units. These are the only old high profiles.
+
+For each of the three $A$, let $S_i$ be its three old high spokes. The $S_i$ are disjoint, since in each terminal the other two $A$ are selected with the named hub's old spokes. There is one further high $w$. In each terminal the selected high sum is 44 and $\delta=3$. The raw sum is at most 69, with all excess six at the named hub, and the effective cap is tight. Every other omitted high has exactly two high bare contacts. Each member of $S_j$ for $j\ne i$ is bare to its own selected $A$ and to no other $A$, so it has exactly one contact from $S_i$. By applying both probes, the edges between any two of the three sets $S_i$ form a perfect matching. A member of any $S_i$ has three high bare neighbors from its own $A$ and the two other spoke sets, and at most one more from $w$. It cannot be $(9,4)$, which needs five. Thus each $S_i$ has two $Y$ and one $(8,5)$ of ordinary degree at least eleven.
+
+Choose any such $(8,5)$ high. A nonadjacent pair of ordinary extras joins its bare eight to give ten with at most five high anchors and excess six. The raw bound forces five highs, so both extras are high, and at least four chosen highs have degree nine. The five retained low spokes leave at most three deficit units. An extra high of degree nine is impure and costs at least two, so at most one new high is of degree nine. Therefore all three old high spokes have degree nine and at least two of them must be $A$ to stay within the remaining one deficit unit. But the high is bare to exactly one $A$, its own hub. This excludes three $A$.
+
 #### Remaining work
 
-Every high has bare degree at most nine and at most six low bare neighbors. Some high has bare degree nine, and at least two highs have six low bare neighbors. If no six-spoke high has bare degree nine, the bare neighborhood of some $(9,5)$ high is local. Its two bare-degree-eight high spokes have ordinary degree at least eleven and low bare counts $(2,3)$ or $(3,3)$.
+Every high has bare degree at most nine and at most six low bare neighbors. At least four highs have type $(9,6)$. These cases remain.
 
 ### Independence eleven and the number of eight-spoke highs
 
