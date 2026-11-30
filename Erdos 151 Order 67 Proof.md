@@ -1,8 +1,8 @@
-# Order 67 with at most ten high vertices
+# Order 67 with at most eleven high vertices
 
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
-**Result.** Under the published packing and Ramsey catalogue inputs below, if $G$ has at most ten high vertices then $\beta(G)\ge14$. The argument excludes the cases of two through ten highs, using the predecessor results for zero and one high. This is a reviewed written proof with independent finite replays. It holds for either outcome of the $H(67)=14$ test.
+**Result.** Under the published packing and Ramsey catalogue inputs below, if $G$ has at most eleven high vertices then $\beta(G)\ge14$. The argument excludes the cases of two through eleven highs, using the predecessor results for zero and one high. This is a reviewed written proof with independent finite replays. It holds for either outcome of the $H(67)=14$ test.
 
 ## Inputs from the written frontier
 
@@ -1966,6 +1966,205 @@ For a maximum ten-set $I$ with $j$ high anchors, put $\delta=\sum_{s\in I\cap H}
 
 Use the same fixed six-spoke $u$ and its $W_0$ and $X$. Any degree-eight high now has ordinary low degree at most seven, by the earlier bound for degree eight and the exclusion of $c=6,b=8$. By (4) this maximum ten-set can select at most one degree-eight high from $W_0$. There are at most two high vertices in $X$, and $u$ has bare degree six. This permits at most three degree-eight high anchors, a contradiction. Thus the eleven-high, independence-ten branch is excluded.
 
+### Closing ordinary independence eleven
+
+Suppose $\alpha(G)=11$. Write $b(v)$ for the bare degree and $c_v$ for the number of low bare neighbors. We use effective floors 52, 63 and 74 for local independent sets of orders nine, ten and eleven, where local means maximal with clique ordinary private fibers. An extension or nonadjacent private pair swap gains one vertex, loses at most one original anchor and adds at most two highs.
+
+The low graph has independence at most eight. A maximum eleven-set with at most three highs has B≤73. A ten-set with at most one high would then be local, but B≤56. A low nine-set is maximal and has clique low private fibers. The existing check `low_nine_possible(ordinary_exceptions=11)` returns false. The low graph has independence at least seven by the ordinary degree/private count. In particular, if c=8 occurs its low bare set attains independence eight.
+
+#### Obtaining high isolation at c=8
+
+For a set of order n with t highs, omitting a hub and retaining r low bare neighbors of it, the effective cap at c≤8 is 5n+22+t−r−δ, where δ is the sum of 8−c over selected highs. Cancel the hub's high bare contacts and cap its contribution by two. The other 10−t omitted highs can supply two effective high contacts each. At b=11 the bare neighborhood is a maximum eleven-set, so for its high count t the bound is 66+2t. At t=4 equality requires four c8 anchors and two bare high contacts at each of six omitted highs other than the hub. The four anchors have at most two spare high contacts each, after their edge to the hub, so this fails. Thus b11 implies c≤6.
+
+Fix a c8 high u and its eight low bare neighbors C. An eleven-set retaining at least seven C and at most four highs has effective cap 74, attaining it only at r=7,t=4 and all four c8. Each has at most two high bare contacts since b11 implies c≤6. They cannot supply twelve crossings. A hypothetical b10,c8 bare ten-neighborhood is therefore local, but has B≤62. Thus every c8 high has b≤9. If two nonadjacent highs missed C, they would form a ten-set with C local by the same 11-set test and B≤62. Thus missed highs form a clique.
+
+Let a count c8 highs and k count selected c8 highs. For a set omitting u and retaining r members of C refine the cap to 5n+23−a+2k−r. Selected other highs lose one in the c bound, and each omitted c8 high except u has at most one bare high contact. No eleven-set retains at least six C with at most five highs. For k≤2 the cap is at most 71+k. With k≥4 the raw B≤77 and E≥4. At k=3 equality needs a=4,r=6,t=5 and two selected c7 highs. There must be ten capped crossings to the five other omitted highs, but the three c8 and the two c7 give at most 3+6=9 because b11 implies c≤6. Consequently a ten-set retaining at least seven C with at most three highs is local. At t≤2 B≤62. At t=3, attaining 63 requires three b11 anchors since E_u≥5. Their c sum is at most 18, and the effective cap 35+18+14−5 is 62. If a high missed C, then C plus that high would form a local nine-set, contradicted by B≤51. Every c8 high is therefore ordinarily isolated in H. It is also pure of ordinary degree eight, since any extra ordinary low neighbor misses C and makes a low nine-set.
+
+#### General bounds after isolation
+
+Let g=11−a. In a set keeping k c8 isolates and s nonisolated highs, the effective upper bound with r retained low spokes of an omitted isolate is
+
+    5n + 3k + 2s − δ + (g−s) min(2,s) − (r−2),
+
+where δ sums 7−c over the selected nonisolated highs. For an omitted nonisolated hub, replace g−s in the crossing term by g−1−s. In particular for n=11 the nonisolated-hub cap is 77+3k−2a−r−δ when r≥2. The same cap is valid at r=1 if the hub has at least two total bare contacts to the anchor set.
+
+For a≥2, a maximum eleven-set without an isolate has cap 77−2a, so all maximum eleven-sets contain an isolate. A bare degree eleven is impossible, as a bare neighborhood cannot contain an isolate. A b10 hub is pure, since any extra ordinary neighbor would extend its bare neighborhood to a maximum eleven-set avoiding isolates. For a=1 b11 is also impossible. A bare eleven-neighborhood then omits the isolate and has at least two lows, since only nine other nonisolated highs are available. Its concentrated cap is at most 75−r≤73.
+
+For all a≥1, b10 implies c≤5. Suppose the contrary and consider the bare ten-neighborhood. An enlargement to eleven retains r≥c−1 and selects at most k≤min(a,2) isolates. The cap 77+3k−2a−r is below 74 except at a=2,c=6,r=5,k=2. In particular the nonexceptional cases include all b10 hubs of c≥7. In the exceptional case the enlargement is a low removal and two added isolates, retaining the four old high spokes. Equality requires each to have c7 and at most b9, and eight crossings to four omitted nonisolated highs other than the hub. Those four anchors have one spare high contact each beyond the hub, which is too few. Thus the bare ten-neighborhood is local, but its B−E≤5c+10(10−c)−8≤62.
+
+#### Forbidding retained-spoke eleven-sets
+
+For fixed C as above, there is no eleven-set with r≥5 and t=k+s≤6. For a=1,2 the isolated cap is at most 72,73 respectively. For a=3 the bound allows only r=5,k=2 and δ=0. To supply the required crossings the four nonisolated anchors must all be c7,b9: s≤4, each contributes at most two, and there must be two contacts to each of 8−s omitted nonisolated highs. These c7,b9 vertices are impossible when a=3. For any omitted nonisolated hub, a maximum eleven-set with r≥5,t≤6 needs all three isolates, s≤3, and δ≤1 to reach 74. At δ=0 it needs at least seven crossings, but c7,b≤9 anchors give at most six. At δ=1 it needs at least eight, but the c6 anchor can contribute at most one more. Hence a c7,b9 bare nine-set cannot enlarge through a ten-set retaining r≥6,t≤4 to eleven. Such a ten-set is local. At t≤3 its raw B≤65 and E≥4. At t=4 it keeps the two bare high spokes, so E≥6. An isolate would give B≤68; without one B≥69 needs three b10, giving c sum at most 22. With six capped high crossings, its effective sum is at most 30+22+6−4=54. Thus the bare nine-set itself is local with B−E≤48, excluding c7,b9 for a=3.
+
+When a=4, the only possible k is 3, and the cap requires δ≤1. At s≤3 the selected highs supply at most 6+δ crossings, against at least 7+δ needed. When a=5 only k=4 is possible, and δ≤2. At s≤2 the selected highs can supply at most 4+δ+[δ≥2] crossings, against at least 6+δ needed. Here a c7 high has at most two bare high edges, a c6 at most three, and a c5 at most five. At a=6 and k=5, s≤1 and the cap per omitted high at one yields at most 73. For k=4, equality requires r=5,s=2,δ=0 and six crossings from two c7 highs, which can give only four. At a≥7 there are g≤4 nonisolated highs. For s=0, s=1, and s≥2 the caps are at most 70,72,72 respectively (use k≤6−s).
+
+Thus a ten-set with r≥6,t≤4 is local. At t≤3 it fails by B≤65,E≥4. This means any low eight-set retaining at least seven C meets every other high. Appending a missed high would form a local nine-set, since its enlargement is a forbidden ten-set with r≥6,t≤3. Every ordinary private low swap of C therefore still meets all highs. Each sole holder sees every private low of its anchor.
+
+At C write e for the number of extra ordinary contacts of the other ten highs beyond one apiece. Its low deficit is at least 18+e and q≥D−8, so there are at most 6−e missing slots. There are at least 10−e singleton holders. A full low fiber has no holders, a size-one fiber at most two (independent), and an empty fiber at most five (triangle-free, independence at most two). An independent holder triple would make a forbidden ten-set retaining seven C and three highs. When a holder group is a clique it has size at most the number of missing slots in its fiber. Thus we need at least four more holders than missing slots. Every nonadjacent holder pair forms a nine-set with r=7,t=2,B−E≤50. It must have an extension or private pair swap to a ten-set, necessarily by replacing a second low with two highs and retaining r=6,t=4.
+
+##### Three or more isolates
+
+The hypothetical ten-set with four highs needs high bare sum at least 37, since E_u≥4. Hence it uses a b10 and at most one isolate. With no isolates a b10 would need at least five bare high neighbors among g−4≤4 omitted nonisolated highs. With one isolate the same count requires g=8 (a=3), and the bare sum requires at least two b10 anchors. Its effective cap is at most 30+8+5+5+7+10−4=61. Thus all holder groups would be cliques, contradicting the slot count.
+
+##### Two isolates
+
+Let v be the other isolate. As above a terminal ten-set needs a b10. Without any isolate its cap is at most 30+5+21+10−4=62. With v it needs at least two b10 and has cap 30+8+5+5+7+12−4=63. Equality requires exactly two pure b10,c5 anchors, v, and one b9,c7 anchor. At k=1 with three b10 the c sum would drop. All other four-high terminal profiles fail.
+
+Write m=|C∩N(v)|≥1. A completion selecting v must remove those m original contacts within its two moves, so m≥3 is impossible. At m=2 every nonadjacent holder pair starts at one of v's two contact anchors and contains a pure b10 p. Its fiber is empty because a pure holder sees its anchor by a bare edge and would miss any private vertex there. The pure p has five bare high neighbors among the eight nonisolated highs other than itself, so its group has at most four members (all group members miss p). The only positive surpluses over slots are at these two groups. To gain four in all, both have size four. A pure p from the first group is then bare to every nonisolated high outside that group. The second pair must contain v and a nonisolated partner from outside the first group (the remaining first-group holders miss every retained low), impossible.
+
+At m=1 the v-fiber is empty. Its non-v holders form a clique, since selecting a nonadjacent pair of them would allow the immediate extension by v to the forbidden ten-set with three highs. Thus this holder group has size at most three. A nonadjacent group elsewhere has a pure p in any completing first pair. It has size at most three, since size four again leaves no entering nonisolated partner for v. Every positive surplus now is at most one and costs an empty fiber of two missing slots, so at most three surplus holders are possible, below four.
+
+##### One isolate
+
+All four highs in a terminal ten-set are nonisolated. Their bare sum is at least 37, giving a b10. With two b10 the effective cap would be at most 30+5+5+7+7+12−4=62. With exactly one b10, it must have c4 or c5 by the effective bound, and the three others must be b9 by B≥67. In particular B=67 and E=4 entirely at u, with no surplus at any other outsider. Call a b10 with c4 or c5 a candidate pure high. It is pure because a further ordinary neighbor extends its bare ten-neighborhood without selecting the isolate and with cap 75−c<74. Every terminal set selects one candidate pure high p, which misses at most four of the other nine nonisolated highs.
+
+A group containing candidate p is empty-fiber, and has size at most three. Otherwise choose p with a fellow holder (they miss one another), requiring two further high anchors outside the group. The group mates and these two all miss p, using at least five of its at most four nonneighbors. At most one candidate pure high belongs to any group, since two are nonadjacent there and could not be selected in one completion. A candidate pure high cannot be a singleton at a size-one private fiber because its bare edge to the anchor forbids adjacency to a private low. If selected as the second partner pair and not ordinarily unique at C, it must have precisely two original contacts, one at the removed first anchor and one at its second anchor. It then misses all original holders at the first anchor and must miss its second partner outside that group. Hence a group of size at least four cannot use such a double-contact candidate.
+
+The excess e is at most three. At e≥4 there are at most two missing slots, with capacity at most five (at e=4), two (at e=5), or zero (at e=6), below 10−e. At e=3 the seven singleton holders must lie in a group of five at an empty fiber and two at a size-one fiber. Neither contains a candidate pure high. The size-five group cannot be completed by a double either.
+
+At e=2 there are at least eight holders in at most four missing
+slots. There are three layouts to consider.
+- Four size-one fibers must all hold two. There are exactly two
+  doubles, both must be candidate pure highs, and their contact
+  anchors together cover the four fibers without repetition.
+  Each pure high misses the four holders in its two contact
+  groups and is bare to the other four holders and the other
+  pure high. Starting from either of its contact groups, a
+  completion selects this pure high and three holders of its
+  two groups. The other pure high sees all four by bare edges,
+  an excess beyond u.
+- One empty and two size-one fibers require at least four in
+  the empty group. No group contains a candidate pure high, and
+  the large group cannot use a double.
+- Two empty groups require at least one group of size at least
+  four. The only candidate pure high that can complete a pair
+  from the large group must be in the other group, hence they
+  have sizes five and three. The unique candidate in the
+  smaller group must miss every member of the five-cycle,
+  since each lies in a nonadjacent pair, impossible.
+
+At e=1 there is one double and at least nine singleton holders
+in at most five missing slots.
+- If only size-one fibers are used, at least four of them are
+  pairs. The single double cannot contact all four anchors
+  and no candidate pure high is a singleton.
+- With one empty fiber and up to three size-one fibers, if the
+  empty group has no candidate pure high then its own pair
+  needs the double, forcing it to have size at most three.
+  To reach nine it then needs all three size-one pairs too;
+  their four anchors cannot all be contacted by the double.
+  If the empty group does have candidate p, its size is at
+  most three and reaching nine forces size three and all
+  three size-one pairs. The two group mates of p use two of
+  its four possible nonneighbors. It can therefore serve at
+  most one of the three size-one pairs. The double q must be
+  the candidate for the other two pairs. It is bare to p and
+  all highs except the four holders at those two anchors.
+  In a completion from one of the two q-supported pairs, q
+  is accompanied by three of those four holders. All of these
+  four selected vertices see p by bare edges: p's nonneighbors
+  are its two group mates and the third size-one pair. This
+  gives unwanted excess at p.
+- With two empty fibers and at most one size-one fiber, at
+  least one empty group has size four or five and cannot use
+  a double or contain a candidate itself. The other has one
+  candidate and size at most three. If the larger has size
+  five, its five-cycle makes the candidate miss all five.
+  If larger size four, reaching nine forces sizes four,
+  three and two. Every member of the four-group belongs
+  to a nonadjacent pair, since a universal there would give
+  an independent triple in its triangle-free link. The
+  candidate must miss all four as well as its own mates.
+
+At e=0 all ten are singletons in at most six slots, and every completion uses a singleton candidate. With one empty fiber, it contains the only candidate and size at most three. At least three size-one pairs are needed to reach ten. The candidate must miss all six members, impossible. If there are two empties and up to two size-one fibers with exactly one candidate, this candidate misses its own group mates, and every holder participating in a nonadjacent pair of another group. Each other group has at most one nonparticipant (in a triangle-free graph with independence at most two, a universal requires order at most three; a two-vertex clique could also have two such vertices, but then reaching ten is impossible in this layout). Thus it would have fewer than five bare high neighbors. Equivalently, with no size-one pair the two empty groups must have sizes three and five. With one such pair their total size is at least seven, and with two pairs their total size at least six. In each case the number of required nonneighbors exceeds four.
+
+With two empties each containing a candidate, reaching ten forces both to have size three and two size-one pairs. Each candidate has at most two nonneighbors outside its own group and must serve one of the disjoint pairs. Thus each is bare to the other candidate and to every high except its own two mates and its supported pair. A completion using one candidate from its supported pair selects also a mate from its group. All four selected highs are then bare to the other candidate, giving unwanted excess.
+
+With three empties there are no other slots. A single candidate must miss its own mates and every participant of a nonadjacent pair in the other two groups. Because reaching ten forces at least seven holders in the other groups, and at most two nonparticipants there (a group of size two might have two nonparticipants but its partner would then have size five, and all five of those still participate), this is impossible. Three candidates allow only nine holders. Thus there are two candidate groups and one noncandidate group X of size four or five. If |X|=4 the candidate groups have size three each. Each candidate can miss at most two outside its own group, hence supports at most one nonadjacent pair of X. All four vertices participate, so there must be two disjoint pairs, one supported by each candidate. A terminal set produced from one such pair includes its candidate and a mate from that group. The other candidate sees all four by bare edges, giving unwanted excess. If |X|=5 the candidate groups have sizes two and three, giving at most three or two misses outside their groups, respectively. The five nonadjacent pairs of the five-cycle cannot be covered by missed subsets of these sizes, which can contain at most two or one of those pairs.
+
+This rules out c8 altogether.
+
+#### Results at c≤7
+
+The effective cap of a maximum eleven-set with t highs is 77−δ, where δ sums 7−c among high anchors. With r low bare contacts to an omitted hub, this cap improves to 77−r−δ for r≥2. If all c≤6, it is at most 77−t and the raw B bound requires t≥4. Thus a c7 high must exist. For its low spoke set C, a maximum eleven-set cannot retain four C. Every ten-set retaining at least five is local. A b11 hub has c≤3 by its bare eleven-neighborhood. A b10 hub with c6 or c7 has a local bare ten-neighborhood. At c7 it fails B≤68,E=8. At c6 the retained-low cap 66−δ forbids any b11 anchor, then B≤70,E=8. Hence b10 implies c≤5.
+
+A c7,b9 bare nine-set cannot enlarge to a local 10 retaining r≥6 with at most four highs. The cap 66−δ rules out b11, and t≤3 fails raw. At t=4 both original high spokes remain, so E≥6 and B≥69 then require at least three b10, which add at least six to δ. Hence the bare nine-set is itself local, but B−E≤48. This proves c7 implies b≤8.
+
+Bare degree eleven is impossible. Its bare neighborhood has c≤3 and high anchor deficit δ≤3−c, therefore at least eight c7 anchors. Each c7 anchor has at most one bare high edge, already used at the hub. If c=3 all eight anchors have c7 and no crossings to other omitted highs, giving cap 70. If c=2, eight or nine of the nine high anchors have c7, and the one other omitted high can receive at most one crossing from the optional deficit-one anchor. The cap is at most 73. If c=1 the other ten highs are bare spokes, hence independent; the high graph is a star. An eleven-set with at most six highs is impossible, since the effective cap is 55+12+2. A ten-set with at most four and a nine-set with at most two are then local and fail their floors (for nine, avoiding the hub gives 45+4+2=51, containing it gives raw B≤51). Choose a c7 leaf v and A=C_v+u where u is the hub. A is independent and dominates G: no low extension is possible and all other highs see u. Its low ordinary private fibers are cliques, and its high private vertices all belong to u, where at most two can occur before an independent triple gives a forbidden ten-set with three highs. Thus q≤18, but q≥118−104+6=20 because v sees all eight. This is impossible.
+
+We now have b≤10 and b_s≤8+(7−c_s) at each high s. A maximum eleven-set needs at least six highs: δ≤3 gives B≤55+3t+3. For any fixed c7 hub v, a ten-set with t≤4 retaining r≥6 of its low spokes would be local. At t≤3 raw B≤65 and E≥4. At t=4 it needs high bare sum≥37, thus δ≥5, against δ≤3 from the cap. At r=5,t≤3 it also fails by raw B≤65,E≥3. At r=5,t=4 only δ=4 is possible, B=66,E=3 all at v. Every other omitted high has two bare high contacts, and no selected high is bare to v. The high degrees are one of
+
+    four (b9,c6)
+    one (b10,c5), two (b9,c6), one (b8,c7)
+    two (b10,c5), two (b8,c7).
+
+All three kinds are pure. A (b10,c5) high cannot extend its bare ten-neighborhood to eleven retaining five lows. A (b9,c6) high cannot extend its bare nine-neighborhood by one with at most four highs, because the result retains six C. A (b8,c7) high cannot extend its bare eight-neighborhood to a local nine retaining seven C and at most two highs. All such nines are local because any enlargement gives a ten retaining at least six with at most four highs.
+
+For a c7 hub u, alpha(L) must be eight. If it were seven, its C is a maximum low seven-set. The seven spokes to u exhaust its low deficit, so all other highs miss C. A nonadjacent pair among the other ten yields a local nine-set (retains seven C, at most two highs), but B≤55,E≥5. The same argument shows that if C dominates L its ordinary private fibers cannot all be cliques: equality at the required 84 ordinary low incidences would make the low anchors miss every other high and give the same pair.
+
+For alpha(L)=8, a low eight-set retaining at least six C meets all highs. A missed high appended to it gives a local nine-set, since any enlargement uses at most three highs and retains at least five C. Its B≤50. In fact every low eight-set meets every high, since any nine-set with at most one high is local (a ten-set with at most three highs is local), and B≤50.
+
+#### Closing the seven-spoke case
+
+##### No ten-set retaining five low spokes and at most four highs
+
+Call (b9,c6) anchors A-type, (b8,c7) anchors C-type, and (b10,c5) anchors P-type. All three are pure, as proved above. A P-type high p has a bare high neighbor q of bare degree ten. Otherwise its bare ten-neighborhood has at most 25+45 bare incidences and excess eight, violating 63. It is local because any enlargement retains four low spokes. The bare high neighborhoods of p and q are disjoint, each of size at least five. Therefore for any independent high support containing p, the omitted q has bare edges to all but at most one selected high. Neither a terminal r5,t4 ten-set around a c7 hub nor a t5,r5 ten-set around an A-type hub can allow such an extra excess at q. The omitted named hub is not b10.
+
+For the second assertion, an enlargement of the bare nine-set of an A-type p is a local ten-set, retaining at least five low spokes. At t≤3, the raw B≤65 and E≥3 rule it out. At t=4, if it retains six lows it fails as already shown. At t=4 and r=5 it keeps the three original high bare spokes, giving E_p≥6 against B≤66 by δ≤4. Thus it must have t=5,r=5 and keep all three original highs. Here B≤65+δ≤69 and E_p≥6. To reach 63 requires δ=4,B=69,E=6 all at p, and selected types A, C or P with b=8+δ per anchor. There is no P by the preceding omitted neighbor argument, so exactly four are type A and one is C. On the other hand if the bare nine-set is local, its B−E≥52 requires at least two b10 anchors among its three high spokes: at most one would give B−E≤30+10+9+9−7=51.
+
+Consequently any A-type high with a b10 high bare neighbor has at least two such neighbors, while any A-type high with none has only A- or C-type high neighbors and its bare nine-neighborhood enlarges to a ten-set containing a C-type.
+
+In a hypothetical terminal r5,t4 ten-set around a c7 hub v, no P-type anchor is possible by the omitted q argument. Thus the four selected highs S are all A-type. The six omitted highs W other than v each have exactly two bare contacts to S. The four columns each have degree three, so the number of W vertices incident to a pair equals that incident to its complementary pair. Equivalently the three complementary pair multiplicities are (1,1,1), (2,1,0) or (3,0,0). Two W vertices with overlapping support cannot be ordinarily adjacent. An ordinary W-W edge must join opposite types.
+
+If any W vertex has b10, it has at least five bare high neighbors. Beyond its two in S, it must obtain these from its complementary class and possibly v. With largest multiplicity at most two, every such b10 would require a bare edge to v; there is at most one, violating the A-type neighbor dichotomy at one of its S contacts. Thus the multiplicity is (3,0,0), with twin W triples A and B supporting disjoint pairs of S. A triple with a b10 must have at least two. If A contains b10 and B does not, each vertex of B must by dichotomy be pure b9,c6 (not b8,c7 as it has two high bare neighbors). It allows only one additional bare high edge, which is used by an A b10 missing v and therefore bare to all three B vertices. Then a second A b10 cannot have enough high neighbors. Consequently both triples have at least two b10. At least one on each side is bare to all of the opposite triple, and there are two such vertices on one side, since v can have at most one bare high edge. Hence alpha(W)≤3, as an independent set meeting both sides avoids all these universal-to-opposite vertices. A high independent five-set in H−v must consist of two anchors of S and an entire W triple. Indeed one S permits at most three W, and three S leave no W. Each high independent six-set therefore contains v and a full W triple, hence at least two b10 and δ≥4. This contradicts the requirements at a maximum eleven-set.
+
+If W has no b10, all W are pure b9,c6, by the dichotomy and their two contacts in S. Each needs one additional high bare edge, so each complementary class is perfectly matched to its opposite: unmatched vertices come in pairs and v can only accept one bare high edge. Hence v has no bare high edge and thus b=7. This accounts for all of H and shows no C-type vertex exists, contrary to the required enlargement of any A-type bare nine-neighborhood with no b10 spokes. This also excludes the terminal r5,t4 case.
+
+##### The C-type neighbor bound and elimination of higher-c b10
+
+Let v be C-type and u its unique bare high neighbor. Its bare eight-set J=C+u dominates G. Any extension gives a local nine-set retaining all seven C with at most two highs, which is impossible by B≤55,E_v≥5. At u any nonadjacent private pair likewise fails. At a low anchor, a private pair involving a low gives at most two highs retaining at least six C. It is local because there is no ten-set retaining five C with at most four highs. Its raw B≤55,E_v≥4 also fails. Thus only a high-high pair in a low-anchor fiber can be nonadjacent.
+
+A low fiber with two lows has no high; with one low it has at most two highs, which are independent; with no lows it has at most five highs. Three independent private highs would make a ten-set with at most four highs and at least six C. Thus the gain over size two costs at least two high vertices for gain one, four for gain two, five for gain three. There are only nine high ordinary private outsiders, so the total ordinary private count is at most 21. On the other hand it is at least 20 plus the sum of the ambient anchor degree deficits, from ordinary excess six at v. Thus d_G(u)≥12. In particular a C-type high cannot be bare to a pure high of degree at most ten. Refining the earlier dichotomy: an A-type high with no b10 spokes has three pure A-type high spokes and its enlargement uses a C-type high among its two new highs.
+
+There is no b10 high with c≥4. At c5 the argument for P-type provides a b10 neighbor q. Its high bare degree is at least five, but cannot be seven since the two high bare neighborhoods are disjoint. Thus q has c4 or c5 and is pure (any extra neighbor extends its bare ten-neighborhood to eleven retaining four lows). Neither can have a c7 bare high neighbor: a b7,c7 has no bare high edges, and a C-type neighbor requires ordinary degree at least twelve. Their two disjoint bare high neighborhoods cover at least ten highs, leaving at most one c7. This contradicts max11 requiring at least six highs and δ≤3, hence at least three c7. At c4 a b10 pure hub has six bare high spokes, all c≤6 by the same cone. An enlargement of its bare ten-set retains at least three lows and five of these high spokes. The only possible retained-low max11 cap equality would require r=3 and δ=0, impossible. Its local ten-set cap is 72−4−6=62.
+
+##### All possible four-spoke retained ten-sets have pure highs
+
+Consider a ten-set I with exactly four highs S retaining four low bare spokes of an omitted c7 hub v. It is local: any eleven enlargement has at most six highs, retains at least three low spokes, and at r=3 needs δ=0. Then B≤55+3·6=73. The ten-set cap licenses δ≤5, and E≥2 forces high bare sum at least 35. It cannot use b10. A b10 now has c≤3 and consumes δ≥4 for payoff two above bare baseline eight. At most one further deficit unit can contribute. To reach 35 requires b10,c3 and high sum exactly 35, bare sum 65 and E=2 solely from the four low spokes to v. But b10,c3 requires seven high bare neighbors and has only the six other omitted highs available.
+
+Every b9 with c≥5 is pure. The c6 case is already shown. If b9,c5 has any extra ordinary neighbor, it extends its bare nine-neighborhood to a local ten retaining five low spokes and at most five highs. At most four highs were excluded above. At five highs its δ≤4, B≤69 and E≥7, which also fails.
+
+Consequently by δ≤5 and the high bare sum ≥35 any r4 profile with a nonpure high is one of these four lists:
+
+    (b9,c4), two (b9,c6), (b8,c7)
+    (b8,c5), three (b9,c6)
+    (b8,c6), three (b9,c6)
+    (b8,c6), (b9,c5), two (b9,c6).
+
+All have high bare sum35, so B=65 and E=2 entirely from the low spokes to v. In particular v has no bare edges to S. Let W be the six other omitted highs. Every listed profile except the third has δ=5, so each W has exactly two bare contacts to S, and can only see W of complementary support. No W can have b10: its high bare degree would need to be at least seven, but is at most 2+3+1=6 because at most one S has high bare degree above three. Every W with an A-type S neighbor is then pure A-type by the dichotomy and C-type cone. It needs one further high bare edge beyond its two S contacts, and cannot take it to v: if v had that edge it would be C-type, forcing ordinary degree at least twelve at the pure A-type neighbor.
+
+For the first profile let P=(b9,c4), X=(b8,c7), A,B the two A-type anchors. Their high bare columns are 5,1,3,3. The unique W pair containing X has second anchor P, A or B. In each case some W of type PA or PB exists with no W of complementary type. For example if X's partner is A, this is the only pair avoiding P, and the remaining two contacts to A must be PA, whose complement BX is absent. If X partners P, both AX and BX are absent, yet P has four further contacts of type PA/PB. This W is pure A-type and cannot get its required third high edge.
+
+For the second profile all W contain an A-type anchor and hence are pure A-type. The hub v can have no bare high edge to W or S, so it has b7. No C-type is left in H, contrary to the required enlargement of an A-type bare nine-set with no b10 spokes.
+
+For the fourth profile use X=(b8,c6),Y=(b9,c5), and A,B the A-type anchors. Their columns are 2,4,3,3. There is one more W of type YA than XB: subtract the column sums on the two sides to get twice the difference. Both types are composed of pure A-type vertices, and each needs exactly one extra high edge, all across these two complementary types. This would require equal sizes.
+
+For the third profile use X=(b8,c6) and A,B,C the three A-type anchors. Their columns are 2,3,3,3. Since the total is eleven and E=2 solely at v, W has five pair supports and one singleton support. A pair vertex sharing the singleton's column has at most three complementary pair mates. One disjoint from that column can have at most two complementary pair mates, since the opposite pair consumes the singleton's column and one unit is already spent by the singleton. It may additionally see the singleton. Either way its high bare degree is at most $2+3+1=6$ including a possible v edge. The singleton itself shares its column with another W, because every column is at least two. Thus its high bare degree is at most $1+4+1=6$. There is no b10 in W. All pair W are therefore pure A-type. If the singleton supports A,B or C, it too is pure A-type and no C-type exists, as above. If it supports X, name its vertex z. Up to reordering A,B,C, the five pairs have types XA, BC twice, AB and AC. The pair vertices require exactly one additional high edge beyond their S contacts, which cannot be to v because of the cone. Thus W has a star centered at z with leaves AB, AC and one BC, plus an edge from XA to the other BC.
+
+The only possible independent high five-set in H−v is X with AB, AC and both BC. To check, W alone has independence four. With one chosen S anchor, X allows the indicated four W, while A allows z and both BC with an edge among them, and B or C allows z, XA and one of AB/AC adjacent to z. With two S anchors choose only W supported in the other two columns, at most two such W (including z). With three or four S anchors no pair support is left, so the size is at most four. Consequently any independent high six-set uses v and the indicated five c6 vertices. It has δ≥5, contrary to the requirements of a maximum eleven-set. This rules out the third nonpure profile and proves purity of every r4,t4 terminal high support.
+
+##### Final holder count
+
+Let J be a low independent eight-set retaining at least six C of a c7 hub v. It meets all highs, as does every private low swap. Write e for the extra contacts to the ten highs other than v beyond one apiece. The deficit is at least 16+e and q≥D−8, so at most 8−e slots are missing for at least 10−e singleton holders from those highs. There must be a surplus of at least two. An independent triple of holders is impossible, since swapping it into its sole anchor gives a ten-set with at most three highs retaining at least five C, hence B−E≤62. The usual capacities zero, two, five at full, size-one, empty fibers follow from this and every holder seeing each private low.
+
+Suppose a nonadjacent holder pair has a nonpure member. Replacing its anchor produces a nine-set retaining at least five C with two highs. Any enlargement to a ten-set retains at least four C and uses at most four highs. At at most three highs it fails: if r≥5 use raw, if r=4 then B≤65 and E≥2 require three b10 with δ≥12, contradicting the cap. This ten-set is local because any eleven enlargement retains at least three lows with at most five highs (indeed every max11 has six). At four highs it must retain the two original holders because it gains two highs, and cannot be a pure terminal support. Thus the nine-set is local. At B≤55 and E≥3 the only possibility is both b10, exactly five retained spokes, and no holder bare to v. Its removed anchor belongs to C, so all its holders even ordinarily miss v because its edge to v is bare.
+
+No empty fiber can hold three or more highs. Otherwise a nonadjacent holder pair exists by triangle-freeness, and some nonadjacent pair has a nonpure member. Indeed if all nonadjacent pairs had only pure members, choosing any such pure holder would force all its coholders to be pure (a pure holder sees none of its coholders ordinarily through the common anchor). The whole group would then be independent, forbidden. The nonpure pair must consist of two b10 and uses an anchor of C. Each of these two has at least seven bare high neighbors, none in its own holder group (common anchor) and none at v. Thus the group has exactly three and both b10 are bare to all seven highs outside the group and v. Those seven each have at least two bare high neighbors and hence c≤6, leaving at most two c7 vertices globally because the two b10 also have c≤3. A maximum eleven-set requires at least three c7, contradiction.
+
+An oversized size-one fiber has two holders, both nonpure because every holder sees an adjacent private low at that anchor. They are independent, hence both b10 and the anchor belongs to C. Any two b10 have no bare edge (if they did, their disjoint high bare neighborhoods would have size at least fourteen in H). A holder b10 also misses v, which is not b10, so its seven bare high targets are outside all b10 and v. Thus there are at most three b10 and at most one oversized singleton group. Empty groups support at most two. This gives at most one surplus holder over missing slots, below the required two. Thus no low eight-set retains six C.
+
+The independent seven-set C now dominates L with clique ordinary private fibers, since an extension or nonadjacent private pair swap would retain at least six of C. Its 49 low outsiders require at least 84 contacts and its seven anchors can supply at most 84 because they each see v. Thus every anchor has twelve low neighbors and only v as a high neighbor. Appending an ordinary nonadjacent pair of the other ten highs gives a local nine-set with B≤55,E≥5, impossible. This excludes c7 and closes ordinary independence eleven for eleven highs.
+
 ### Low independence when ordinary independence is twelve or thirteen
 
 The low graph has independence at most eight. At low independence nine, the call `low_nine_possible(ordinary_exceptions=11, unseen_highs=11)` gives zero profiles. [Screen](Order67SaturatedCheck.py)
@@ -2059,3 +2258,19 @@ A ten-set retaining at least six $C$ and containing at most four highs is theref
 In this last case $p,q$ each have five high bare neighbors, all among the six non-eight-spoke highs omitted from the ten-set. Hence their high bare neighborhoods overlap in at least four members. Let $S$ be the high bare neighborhood of $p$, and let $A=N_b(p)$ be the bare ten-neighborhood. An enlargement of $A$ to eleven retains at least four low bare neighbors of $p$ and four members of $S$, and has at most seven highs. The eleven-set would be locally maximal with clique fibers because any enlargement to twelve retains at least three low bare neighbors of $p$. Its isolated cap about the non-eight-spoke center is at most $60+6+2(g-1)-1=81$. For this eleven-set the cap is $69+3k$, requiring both eight-spoke highs and at most one unit of deficiency. Thus every other high anchor has $c\ge6$ and bare degree at most nine. With at most six highs, $B\le77,E_p\ge6$. With seven highs the enlargement must keep all five members of $S$ and four low bare neighbors of $p$, giving $B\le81$ and $E_p\ge7$. The vertex $q$ is outside the anchor set and gets at least four bare contacts from $S$, so $E_q\ge2$. Both cases fail. Thus $A$ itself is locally maximal with clique fibers. Its isolated cap is $50+2(g-1)-3=63$, requiring all five members of $S$ to have $c=7$ and both allowable bare crossings to each of the three other omitted non-eight-spoke highs. Yet every member of $S$ has $b\le9$ and is already bare to $p$, so they can send at most five such crossings, fewer than six.
 
 We have now excluded the whole ten-set class. Consequently any nine-set retaining at least seven $C$ and containing at most two highs would be locally maximal with clique fibers, but $B\le55,E_u\ge5$. The singleton argument at independence thirteen now applies in full. Every other high meets any low eight-set retaining seven $C$, sole-contact groups at $C$ are cliques, and every missing low private slot supports at most one singleton high. There are at most $6-d$ missing slots for at least $10-d$ singleton highs, where $d$ is the total excess ordinary contact count above one per other high. This closes $2\le a\le6$ and completes independence twelve.
+
+## Conclusion for eleven highs
+
+The five branches at ordinary independence nine through thirteen exhaust the eleven-high case. Together with the preceding cases and the stated predecessor inputs, every $K_4$-free graph on 67 vertices with at most eleven vertices of bare degree at least six has a safe 14-set. A counterexample to the unrestricted order-67 statement must therefore have at least twelve such vertices.
+
+## Initial bounds at twelve highs
+
+Suppose exactly twelve vertices are high and there is no safe fourteen-set. The low graph has independence at most eight. To see this at ordinary independence at most ten, a low nine-set is maximal with clique ordinary private fibers. Any enlargement to a ten-set would use at most two highs and have bare sum at most 60, below the floor of 63 for a maximum ten-set. The nine-set's bare sum of at most 45 contradicts 52.
+
+At ordinary independence at least eleven, first exclude low independence at least ten by the residual argument used at eleven highs. When the low independence is ten, the same affine cross-cost and residual degree bounds exceed the available $12z+12$ budget. At low independence eleven through thirteen, the residual size and private-group caps give effective sums at least 63, 80 and 95 respectively, larger than the bare sums of the low anchors.
+
+Now suppose the low independence is nine, and choose a maximum low independent set $J$. At ordinary independence eleven, an extension of $J$ by any high would give a local ten-set with one high. Any successor of that set would give a maximum eleven-set with at most three highs and bare sum at most 73. The ten-set itself would have bare sum at most 56. Thus every high meets $J$. At ordinary independence twelve, nine missed highs would contain an independent triple by $R(4,3)=9$. It would extend $J$ to a maximum twelve-set with bare sum at most $45+3\cdot12=81$. Thus at most eight highs are missed.
+
+At ordinary independence thirteen, an independent twelve-set with at most three highs is locally maximal with clique fibers. In fact every maximum thirteen-set with $j$ highs has effective sum at most $65+24+j$, using the universal $c\le8$ bound, so it must have at least six highs. If it retains $r$ low bare neighbors of an omitted high, discount their contacts from the same cap to get $65+24+j-r$. As $j\le11$ with that high omitted, a maximum thirteen-set cannot retain six such lows. Every bare-degree-thirteen vertex is pure and its bare thirteen-neighborhood is maximum, so it has at most five bare low neighbors and at least eight bare high neighbors. No two bare-degree-thirteen vertices are adjacent, since their bare high neighborhoods of size at least eight would intersect among the twelve highs.
+
+If at least eleven highs miss $J$ in this last case, an independent triple among them makes a local twelve-set with three highs. To reach 84, all three highs must have bare degree thirteen. The bare high neighborhood of any one of them has at least seven members among the missed highs, all independent and of bare degree at most twelve. Three of these instead make a local twelve-set with bare sum at most 81. Thus at most ten highs miss $J$. In all three independence branches, the call `low_nine_possible(ordinary_exceptions=12, unseen_highs=10)` gives zero profiles. This rules out low independence nine. The private-fiber degree bound on the 55 lows gives low independence at least seven. [Low-nine screen](Order67SaturatedCheck.py)

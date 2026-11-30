@@ -359,10 +359,10 @@ The new replay excludes effective sum 51 for every maximal independent nine-set 
 
 At exactly eleven highs and ordinary independence nine, the new floor forces the low graph to have independence eight. At most six of any high's bare neighbors are low. [Eleven-high restrictions](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
 
-## Eleven-high cases at independence nine, ten, twelve and thirteen
+## Closure of the eleven-high case
 
-The written proof excludes four of the five possible independence numbers at exactly eleven highs. At independence nine, the effective floor of 52 forces low independence eight and bounds each high's bare low degree by six. Ordinary and bare contact budgets then rule out bare degrees nine, eight and seven. The all-six case fails by using private triples to force a forbidden eight-set.
+The written proof excludes all five possible independence numbers at exactly eleven highs. At independence nine, the effective floor of 52 forces low independence eight and bounds each high's bare low degree by six. Ordinary and bare contact budgets then rule out bare degrees nine, eight and seven. The all-six case fails by using private triples to force a forbidden eight-set.
 
 At independence twelve or thirteen, a maximum independent set forces some highs to have eight bare low neighbors. The proof isolates these highs from the other highs, then rules out their required ordinary private fibers. At independence twelve the last tight ten-anchor pattern is excluded by the overlap of two bare high neighborhoods.
 
-At independence ten, local maximality and the packing bounds force a six-spoke high and sharply constrain ordinary low degrees. The final ten-set would need four degree-eight highs, while its independent high support can contain at most three. Independence eleven is the remaining case at eleven highs. [Eleven-high proof and remaining cases](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
+At independence ten, local maximality and the packing bounds force a six-spoke high and sharply constrain ordinary low degrees. The final ten-set would need four degree-eight highs, while its independent high support can contain at most three. At independence eleven, the terminal four-high ten-sets and the possible ordinary sole-contact groups contradict the packing and private-fiber counts. A counterexample at order 67 now requires at least twelve highs. [Eleven-high proof](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
