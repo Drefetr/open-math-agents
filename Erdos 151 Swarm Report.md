@@ -386,3 +386,7 @@ The pinned Lean environment checks that each outsider of an independent thirteen
 ## Closure of the twelve-high case
 
 The written proof excludes all five independence numbers at exactly twelve highs under the predecessor inputs. An order-67 counterexample must have at least thirteen vertices of bare degree at least six. The pinned Lean environment also checks the general bare-private capacity and the residual bound for independent twelve-sets. End-to-end formalization of the case analysis remains to be done. [Case conclusion](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>) · [Lean contact bounds](Order67PrivateGroups.lean)
+
+## Initial thirteen-high bounds
+
+At thirteen highs the low graph has independence seven or eight. The thirteen-high low-nine replay eliminates every profile once at most eleven highs miss the low nine-set. At ordinary independence thirteen, every maximum independent set has at least six high anchors and at least four of those have eight low bare neighbors. At independence eleven, bare degree eleven requires at most five low bare neighbors, and a high with seven or eight low bare neighbors has bare degree at most nine. [Thirteen-high bounds](<Erdos 151 Order 67 Proof.md#initial-bounds-at-thirteen-highs>) · [Low-nine replay](Order67SaturatedCheck.py)
