@@ -445,3 +445,11 @@ At fourteen highs and ordinary independence twelve or thirteen, eight low bare s
 
 
 At fourteen highs and independence ten, the maximum-bare-degree-nine case also excludes three seven-spoke highs. The proof uses the ordinary private-slot bounds if a seven-spoke leaf occurs and a four-anchor high cut if all three are bare-isolated among highs. [Three-seven-spoke proof](<Erdos 151 Order 67 Proof.md#three-seven-spoke-highs-at-independence-ten-and-maximum-bare-degree-nine>)
+
+
+At fourteen highs and independence ten, every degree-ten high has at least three and at most five low bare spokes. One low spoke fails all 33,186 bare high-graph completions with the ordinary-neighbor tests. At two low spokes, the finite checks leave two completions each at zero or one seven-spoke high, and those completions fail the written ordinary bounds. The two-seven-spoke replay leaves none, and the higher counts are excluded analytically. [Small-spoke proof and commands](<Erdos 151 Order 67 Proof.md#excluding-no-low-spokes-at-degree-ten>) | [Replay](Order67FourteenHighTenSmallSpokeCheck.js)
+
+
+At independence ten and maximum bare degree ten, at most six of the fourteen highs have seven low bare spokes. If at least four do, each degree-ten high has four or five low bare spokes. [Seven-spoke count](<Erdos 151 Order 67 Proof.md#excluding-seven-seven-spoke-highs>)
+
+At independence eleven and maximum bare degree nine with four lower-degree highs, exactly seven seven-spoke degree-nine highs are excluded. Exactly six of that type are also excluded if any marked terminal selects four degree-nine highs of other types. [Seven-type exclusion](<Erdos 151 Order 67 Proof.md#four-lower-degree-highs-and-seven-seven-spoke-degree-nine-highs>) | [Six-type exclusion](<Erdos 151 Order 67 Proof.md#six-seven-spoke-degree-nine-highs-with-a-terminal-selecting-four-other-degree-nine-highs>)
