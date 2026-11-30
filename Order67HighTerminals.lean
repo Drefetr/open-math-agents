@@ -190,4 +190,45 @@ theorem twice_card_le_of_independent_in_bare_two_regular {U S : Finset (Fin n)}
   have hCard := card_sdiff_add_card_eq_card hSubset
   omega
 
+/-- Adjacent vertices cannot share an ambient bare neighbor. -/
+theorem disjoint_bare_neighbor_filters_of_adj {U : Finset (Fin n)} {v w : Fin n}
+    (hAdj : G.Adj v w) : Disjoint (U.filter (Bare G v)) (U.filter (Bare G w)) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro x hv hw
+  exact (mem_filter.mp hv).2.2 ⟨w, hAdj.symm, (mem_filter.mp hw).2.1⟩
+
+/-- Five successive adjacent holders cannot each use half of the same nonempty
+bare-neighbor support. Consecutive supports must be complements. -/
+theorem no_five_cycle_with_equal_half_bare_supports
+    {U : Finset (Fin n)} {k : ℕ} {a b c d e : Fin n}
+    (hk : 0 < k) (hU : U.card = 2 * k)
+    (hab : G.Adj a b) (hbc : G.Adj b c) (hcd : G.Adj c d)
+    (hde : G.Adj d e) (hea : G.Adj e a)
+    (ha : (U.filter (Bare G a)).card = k)
+    (hb : (U.filter (Bare G b)).card = k)
+    (hc : (U.filter (Bare G c)).card = k)
+    (hd : (U.filter (Bare G d)).card = k)
+    (he : (U.filter (Bare G e)).card = k) : False := by
+  classical
+  have compl {v w : Fin n} (h : G.Adj v w)
+      (hv : (U.filter (Bare G v)).card = k)
+      (hw : (U.filter (Bare G w)).card = k) :
+      U.filter (Bare G w) = U \ U.filter (Bare G v) := by
+    have hDisjoint := disjoint_bare_neighbor_filters_of_adj (U := U) h
+    apply eq_of_subset_of_card_le
+    · intro z hz
+      exact mem_sdiff.mpr ⟨(mem_filter.mp hz).1,
+        fun hzV => Finset.disjoint_left.mp hDisjoint hzV hz⟩
+    · rw [card_sdiff_of_subset (filter_subset _ _), hv, hU, hw]
+      omega
+  have hac : U.filter (Bare G a) = U.filter (Bare G c) :=
+    (compl hab.symm hb ha).trans (compl hbc hb hc).symm
+  have hce : U.filter (Bare G c) = U.filter (Bare G e) :=
+    (compl hcd.symm hd hc).trans (compl hde hd he).symm
+  have hDisjoint := disjoint_bare_neighbor_filters_of_adj (U := U) hea
+  rw [← hac.trans hce] at hDisjoint
+  obtain ⟨z, hz⟩ := card_pos.mp (show 0 < (U.filter (Bare G a)).card by omega)
+  exact Finset.disjoint_left.mp hDisjoint hz hz
+
 end Erdos151.Order67
