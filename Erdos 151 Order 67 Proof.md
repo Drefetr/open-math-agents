@@ -10047,6 +10047,51 @@ An eleven with at most six highs fails as before with $r\ge4$ and centered exces
 
 The nine from each pair is therefore local and, to pay centered excess five, needs all three highs of bare degree nine. Every cycle holder belongs to a nonadjacent pair, so all five have degree nine and $c\le3$. Each sends at least six bare edges to other highs. The holders have no bare edges within the cycle, since ordinary cycle edges lie in triangles through the low anchor. They miss $p$ ordinarily by privacy, and $v$ by its purity. Only seven highs remain, each with at most two bare neighbors in the cycle because bare neighborhoods are independent. This cannot supply thirty required edges. Consequently exactly four seven-spoke highs at independence eleven in the branch without $A$ require a six-spoke degree-nine high.
 
+
+#### Degree ten at independence ten and fourteen highs
+
+Assume fourteen highs, independence ten and maximum bare degree ten. All highs have at most seven low bare neighbors by the eight-spoke exclusions. Write $T=(9,6)$, $R=(9,5)$, $A=(9,7)$, $V=(8,7)$ and $P=(10,5)$ for the $(b,c)$ types. Degree-ten highs are pure, since an extra neighbor would append to an independent eleven, and have $c\le5$. Every $P$ has a degree-ten bare mate, since otherwise its bare ten would fail $B\le70$ against excess eight. Every degree-nine high has ordinary degree at most eleven, since the extra link is triangle-free and cannot contain a nonadjacent pair. The types $T,A$ are pure. An extra neighbor would give a marked ten with excess seven and at most four highs. At most three highs fail raw, and four would need all to be degree ten, including the impure extra neighbor. Use the local floors 52 and 63 and the marked deficit and shortage cap above.
+
+##### Ordinary low edges at a five-spoke degree-nine high
+
+
+Suppose $R$ has an ordinary nonbare low neighbor. It appends to the bare nine to give a ten with four highs, centered excess seven and low bare count retained five. It needs $B\ge70$, so all four are degree ten. The marked budget $\Delta\le78-5-63=10$ restricts their low-count multisets to $5555,4555,3555,4455$. All their high bare degrees are known and each has a bare edge to $R$. The nine other highs form $W$. The ten has $B=70$, so each column of $W$ has at most two bare neighbors in the four anchors. Subtracting the four crossings to $R$ from the degree sums of the anchors leaves $16,17,18,18$ crossings into $W$ respectively. The four anchored highs are independent and $R$ has no other high bare edge.
+
+The replay `Order67FourteenHighTenFiveSpokeCheck.js` enumerates the multiset of $W$ columns (empty, singleton or pair), with the exact row sums from the four anchor types. An internal bare edge in $W$ can only join disjoint support columns, and the replay checks all such triangle-free completions. Each of the four selected hubs needs its own bare ten to satisfy the raw excess bound. Its high support consists of $R$ and the exact neighbors in $W$. For a vertex of $W$ of high bare degree $d$, use the optimistic degree ten if $d\ge5$, and $\min(9,7+d)$ otherwise. Bare excess at the probed hub is eight, and at each other omitted high it is at least its high crossings beyond two. These conditions relax the real low bare contacts. All marked graphs fail.
+
+| Selected low counts | Cuts | Triangle-free completions | Survivors |
+| --- | ---: | ---: | ---: |
+| 5555 | 99 | 25,259,523 | 0 |
+| 4555 | 45 | 4,184,064 | 0 |
+| 3555 | 10 | 13,888 | 0 |
+| 4455 | 15 | 1,204,992 | 0 |
+
+Hence all ordinary low edges of a $(9,5)$ high are bare.
+
+##### Excluding seven low spokes at degree nine
+
+The bare nine of $A$ has two highs and $B\le55,E\ge7$, so needs a ten successor. At three or fewer highs it fails $B\le65$ against retained old bare excess at least six. Thus it retains both old high spokes and exactly six old lows, adding two high anchors. Its high bare sum must reach 39, and $\Delta\le78-6-63=9$. The high support $U$ therefore has either three degree-ten highs and one degree-nine high, or four degree-ten highs. Its $B$ in the first case is 69 and all excess is at the mark, so every other omitted high in $W$ has at most two crossings. In the second case its $B=70$, so at most one $W$ column has size three and the rest have size at most two. The mark $A$ has exactly two high bare neighbors, both in $U$.
+
+The replay `Order67FourteenHighTenMarkedNineCheck.js` lists the chosen degrees and low counts allowed by $\Delta\le9$, and marks the two old high spokes among $U$, up to permutations of equal types. The nine $W$ columns have the required row degrees after subtracting the edges to $A$. For each eligible column multiset it completes all triangle-free $W$ edges joining disjoint column supports. A preliminary optimistic check gives every $W$ vertex all possible additional high neighbors as a degree upper bound, and charges only excess in the fixed part of the cut. It cannot exclude any graph that would pass on a completion.
+
+At a completion use both necessary packing bounds for the bare ten of each fixed degree-ten anchor. Also use them for each fixed degree-nine anchor: its bare nine must meet the floor or have a ten successor. The high support of any such successor can only remove zero or one old high, lose at most one old low, and add at most two new highs (at most one with neither kind of deletion). The replay tries all bare-independent high supports so obtained. An append keeps all nine old bare neighbors, a swap at least eight. For degree-nine and degree-ten probes the retained old lows and the centered excess are included in their respective marked raw and effective bounds.
+
+At each $W$ vertex use optimistic $b$ as for the $R$ screen and $c=b-d$, with $d$ its high bare degree in the completion. If its speculative type $b=10$ fails its own bare-ten bound, downgrade the vertex to $b\le9$. If speculative $b=9$ fails both the local bare nine and the permitted successor tests, downgrade to $b\le8$. At fixed $d$ this lowers $c$ as well as $b$, and it never drops below an actual possible bare degree. Reapply the fixed probes and continue until the $W$ upper bounds stabilize. Extra low neighbors and ordinary edges are ignored beyond the necessary centered contacts, so an actual graph would pass all checks.
+
+| Number of degree-ten anchors | Marked profiles | Cuts | Cuts passing the preliminary check | Completions after that check | Survivors |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 48 | 901 | 481 | 31,837,434 | 0 |
+| 4 | 3 | 224 | 81 | 2,186,752 | 0 |
+
+Thus $A$ does not occur. In the rest of this note a $c=7$ high has $b=7$ or $8$, so at most one high bare neighbor.
+
+Run the verification with Node.js.
+
+```powershell
+node Order67FourteenHighTenFiveSpokeCheck.js
+node Order67FourteenHighTenMarkedNineCheck.js
+```
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)

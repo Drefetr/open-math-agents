@@ -436,3 +436,6 @@ At fourteen highs, independence eleven and maximum bare degree nine, exactly thr
 
 
 At fourteen highs, independence eleven and maximum bare degree nine, suppose four highs have seven low spokes and none has bare degree nine. A six-spoke degree-nine high is then necessary. Its absence forces a private five-cycle whose holders would need 30 bare edges to seven other highs, which can receive at most 14. [Four-seven-spoke restriction](<Erdos 151 Order 67 Proof.md#four-seven-spoke-highs-without-a-six-spoke-degree-nine-high-at-independence-eleven>)
+
+
+At fourteen highs, independence ten and maximum bare degree ten, all ordinary low edges at five-spoke degree-nine highs are bare. The four marked profiles leave no survivor across 30,662,467 high-graph completions. A second replay excludes every seven-spoke degree-nine high over 34,024,186 high-graph completions. Both replays use upper bounds on the missing low bare degrees. [Degree-ten proof and commands](<Erdos 151 Order 67 Proof.md#degree-ten-at-independence-ten-and-fourteen-highs>)
