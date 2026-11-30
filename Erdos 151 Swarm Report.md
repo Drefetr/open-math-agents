@@ -468,3 +468,6 @@ At independence thirteen with fourteen highs, two low bare spokes at grade thirt
 
 
 With four lower-degree highs at independence eleven and maximum bare degree nine, only four or five seven-spoke degree-nine highs remain in the branch where this type occurs. With four, every marked terminal must select four other types of degree-nine high. With five, it must select three or four other types. [Six-type closure and surviving cases](<Erdos 151 Order 67 Proof.md#six-seven-spoke-degree-nine-highs-with-smaller-terminal-crossing-counts>)
+
+
+At independence thirteen and fourteen highs, every bare degree is at most twelve. The remaining grade-thirteen cases with three or four low bare spokes fail all 220,615 typed high cuts under the necessary terminal conditions. An independent Python enumeration reproduced both rows, including the 42 labeling passes at the first leaf probe. [Degree-thirteen closure](<Erdos 151 Order 67 Proof.md#excluding-all-remaining-degree-thirteen-highs-at-fourteen-highs>) | [Replay](Order67FourteenHighThirteenDegreeCheck.js)

@@ -10670,6 +10670,27 @@ The two $W$ must sum to at least 21 in bare degree and spend at most $6-a\le2$ d
 
 Probe the $(11,7)$ member of $W$. Its four old high spokes are all $(9,7)$. Its bare eleven fails raw. A twelve successor with at most five highs fails $B\le64+6t-r\le88$ against centered excess at least eight. With six highs it retains all four original high spokes, which spend the entire four-deficit allowance. Both new highs then have $c=8$, so their total with the old highs is at most 56 and $B\le86$. A thirteen successor retains at least two old high spokes, costing at least two deficits, whereas at most one is allowed. This contradiction excludes grade thirteen with two low spokes. Only three or four low spokes remain at grade thirteen.
 
+#### Excluding all remaining degree-thirteen highs at fourteen highs
+
+Let $u$ have bare degree thirteen and $m=3$ or $4$ low bare spokes. The other choices of $m$ were excluded above. Its high bare neighborhood $S$ has size $13-m$ and the remaining highs $W$ have size $m$. Its maximum bare thirteen gives $\Delta\le11-2m$, so at least $m+2$ members of $S$ have $c=8$.
+
+Every eight-spoke high in $S$ is a bare-degree-nine leaf within the high graph, with $u$ its only high bare neighbor. If it had degree ten, its bare ten would fail $B\le66,E\ge8$. At eleven its possible terminal has at most four highs, at least seven retained lows and excess at least seven. By $B\le55+5t+\Delta$ and $\Delta\le9+t-r$, paying $B\ge81$ requires equality at $t=4,r=7,\Delta=6$. This retains both old high spokes including $u$, and each high would have to attain $b=10+(8-c)$. But $u$ has $c\le4$ and $b=13$, strictly below that upper bound. At twelve with $u$ retained there are at most $m+1\le5$ highs. With $u$ omitted there are at most five as well, since one move removes a high. The raw bound $B\le64+6t-r\le88$ at $r\ge6$ then fails against excess at least six. At thirteen the allowance is at most one, so $u$ is omitted, leaving at most seven highs and at least six old lows, with negative allowance. These exclusions prove the claimed leaf type.
+
+The remaining high cuts can be exhausted using only bare high edges and the numerical terminal bounds. Partition $S$ into its $a\ge m+2$ eight-spoke leaves and the other vertices. For each other vertex, enumerate its low bare count $c\le7$ and its row of bare neighbors in $W$. Its bare degree is $c+1$ plus the row size. Rows with the same type are interchangeable, so sorting the list of types and rows covers every case. The cuts retain only rows with total deficit at most $11-2m$. At the marked bare thirteen of $u$, require the raw bound after charging at least eleven excess at $u$ and high-crossing excesses at $W$, and the marked cap after charging high-crossing shortages at $W$. Complete the bare graph inside $W$ by every triangle-free choice, then assign every allowable low bare count between zero and eight there. These choices obey $6\le b\le13$, $b\le10+(8-c)$, $b=12\Rightarrow c\le6$, and the established surviving range $c=3,4$ at $b=13$.
+
+For each assigned graph, probe an eight-spoke leaf of $S$ and every high outside that leaf class with bare degree at least nine, apart from $u$ whose bare thirteen was already tested. Here is the necessary condition used for a probe at a high $v$ of bare degree $b$. Its bare neighborhood is independent and can be enlarged to an ordinary local terminal of size $n$ with $b\le n\le13$. Suppose this terminal has high support $X$ of size $t$. Enumerate every bare-independent high support missing $v$, allowing ordinary adjacency to be ignored for this test. The mark itself must be omitted since at least one old bare neighbor is retained. If $j$ of the original high spokes are lost, then $j\le n-b$ and at least
+$$
+r=\max(0,c_v-(n-b-j))
+$$
+old lows remain. Use this smallest possible retention in both upper bounds, and discard a support if $r>n-t$. The centered excess is at least $(|X\cap N_b(v)|+r-2)_+$, and each other omitted high contributes at least its excess from the high crossings. The raw sum is at most $5(n-t)+\sum_{x\in X}b_x$. The marked cap also subtracts the retained low count $r$ and each unmarked shortage below two high crossings. Both bounds must allow the local floor at $n$. Each eight-spoke leaf in $S$ has identical bare high neighbors and the same degree, so it suffices to run the probe for one of them.
+
+| Low spokes at $u$ | Completed high cuts | Assigned types | Passed the leaf probe | Passed all probes |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 1,661 | 214,365 | 42 | 0 |
+| 4 | 10 | 6,250 | 0 | 0 |
+
+Consequently every high has bare degree at most twelve at fourteen highs and independence thirteen. Run `node Order67FourteenHighThirteenDegreeCheck.js` to reproduce the table.
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
