@@ -459,3 +459,6 @@ At independence eleven with fourteen highs, a bare-degree-eleven high has at mos
 
 
 At independence thirteen with fourteen highs, bare degree thirteen forces at most four low bare spokes. Five spokes would fix seven degree-ten highs with eight low spokes. Their eleven- or twelve-set terminal supports contradict the bare high-cut count or the exclusive-low incidence bound. [Five-spoke exclusion](<Erdos 151 Order 67 Proof.md#no-five-spoke-degree-thirteen-high-at-independence-thirteen>)
+
+
+At independence thirteen with fourteen highs, a degree-thirteen high cannot have zero or one low bare spokes. Its eight-spoke neighbor would have no possible terminal in either branch of the enlargement chain. Thus degree thirteen requires two to four low spokes. [Small-spoke degree-thirteen exclusion](<Erdos 151 Order 67 Proof.md#no-degree-thirteen-high-with-zero-or-one-low-spoke>)

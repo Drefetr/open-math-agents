@@ -10522,6 +10522,18 @@ Otherwise all seven $P$ have terminal elevens. Consider the three members of $W$
 
 The two alternatives exclude $(13,5)$, so a bare-degree-thirteen high has at most four low bare neighbors at fourteen highs and independence thirteen.
 
+#### No degree-thirteen high with zero or one low spoke
+
+Continue with independence thirteen and fourteen highs. Suppose a bare-degree-thirteen high $u$ has $c\le1$ low bare neighbors. Its bare thirteen has $13-c$ high spokes $S$, and the marked cap gives $\Delta\le11-2c$ there. Thus at least $2+c$ members of $S$ have eight low bare neighbors. Let $W$ be the highs outside $\{u\}\cup S$, of size $c$.
+
+No eight-spoke neighbor of $u$ can have bare degree ten. If such a neighbor existed, its bare ten would contain $u$, one other high and eight lows. It fails the floor 63 by $B\le66$ and excess eight. Its eleven, twelve and thirteen successors have respective high counts at most four, six and eight, and retain at least seven, six and five old lows. The respective deficit allowances are at most six, four and one. Since $u$ alone contributes at least seven deficits, any terminal successor omits $u$. This uses one old high loss, leaving at most three, five and seven selected highs and at least eight, seven and six old lows respectively. At eleven, $\Delta\le4$ and $B\le55+3\cdot5+4=74$, below the floor plus centered excess at least seven. At twelve, $\Delta\le2$ and $B\le60+5\cdot5+2=87$, below the floor plus centered excess at least six. At thirteen, its allowance $t-r-2$ is negative. This proves the exclusion.
+
+Thus each eight-spoke member of $S$ has bare degree nine, with $u$ as its only high bare neighbor. Every other member of $S$ has at most seven low bare neighbors and at most two high bare neighbors because $S$ is independent and $|W|\le1$. All highs in $S$ therefore have bare degree at most nine.
+
+Take an eight-spoke neighbor $v\in S$. Its bare nine fails the floor 52 by $B\le53$ and centered excess seven. A successor retaining $u$ can have at most two highs. At ten its $B\le66$ and centered excess at least six, and at eleven through thirteen even its raw sum $5n+16$ falls below the floor. Thus any terminal omits $u$. In a chain from the bare nine of $v$ that loses $u$, an order-$n$ successor has $t\le2(n-9)$ highs and at least $18-n$ old low spokes of $v$. All selected highs except at most one in $W$ have bare degree at most nine, giving $B\le5n+4t+4$. The distinct omitted highs $u,v$ contribute excess at least $\max(0,t-3)$ and $16-n$ respectively. The resulting upper bounds on $B-E$ at $n=10,11,12,13$ are $56,69,81,93$, all below their local floors. No terminal is possible.
+
+Consequently, at independence thirteen with fourteen highs, a bare-degree-thirteen high would need between two and four low bare neighbors.
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
