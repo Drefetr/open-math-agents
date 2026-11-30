@@ -244,4 +244,20 @@ theorem eight_degree_ten_supports_impossible {a b c d e : ℕ}
   have h₅ := belowSquare e he
   omega
 
+/-- The thirteen-anchor floor and the cap for four eight-spoke highs force
+all four to be selected and all the deducted losses to vanish. -/
+theorem thirteen_anchor_four_eight_spoke_equality
+    {eightSpoke deficit lowDeficit crossingLoss lowExcess : ℕ}
+    (hcount : eightSpoke ≤ 4)
+    (hcap : 95 + deficit + lowDeficit + crossingLoss + lowExcess ≤ 87 + 2 * eightSpoke) :
+    eightSpoke = 4 ∧ deficit = 0 ∧ lowDeficit = 0 ∧ crossingLoss = 0 ∧ lowExcess = 0 := by
+  omega
+
+/-- An omitted high attains its two-contact contribution precisely when it
+has at least two high contacts and no low contacts. -/
+theorem omitted_high_contact_equality {highContacts lowContacts : ℕ} :
+    highContacts - (highContacts + lowContacts - 2) = 2 ↔
+      2 ≤ highContacts ∧ lowContacts = 0 := by
+  omega
+
 end Erdos151.Order67
