@@ -134,6 +134,34 @@ theorem enlargement_chain_retains_lows {I J H L : Finset V} {m : ℕ}
     exact card_sdiff_add_card_eq_card hSub
   omega
 
+/-- A lost high anchor reduces the possible net increase in the number of highs. -/
+theorem enlargement_chain_high_count {I J H : Finset V} {m : ℕ}
+    (h : EnlargementChain I J m) :
+    (J ∩ H).card + ((I ∩ H) \ J).card ≤ (I ∩ H).card + 2 * m := by
+  let shared := I ∩ J ∩ H
+  have hNew : ((J ∩ H) \ shared).card ≤ 2 * m := by
+    refine (card_le_card ?_).trans (enlargement_chain_bounds h).2.2
+    intro v hv
+    obtain ⟨hvJH, hvShared⟩ := mem_sdiff.mp hv
+    obtain ⟨hvJ, hvH⟩ := mem_inter.mp hvJH
+    exact mem_sdiff.mpr ⟨hvJ, fun hvI => hvShared (mem_inter.mpr ⟨mem_inter.mpr ⟨hvI, hvJ⟩, hvH⟩)⟩
+  have hSharedI : shared ⊆ I ∩ H := by
+    intro v hv
+    obtain ⟨hvIJ, hvH⟩ := mem_inter.mp hv
+    exact mem_inter.mpr ⟨(mem_inter.mp hvIJ).1, hvH⟩
+  have hSharedJ : shared ⊆ J ∩ H := by
+    intro v hv
+    obtain ⟨hvIJ, hvH⟩ := mem_inter.mp hv
+    exact mem_inter.mpr ⟨(mem_inter.mp hvIJ).2, hvH⟩
+  have hMissing : (I ∩ H) \ shared = (I ∩ H) \ J := by
+    ext v
+    simp only [shared, mem_sdiff, mem_inter]
+    tauto
+  have hI := card_sdiff_add_card_eq_card hSharedI
+  have hJ := card_sdiff_add_card_eq_card hSharedJ
+  rw [hMissing] at hI
+  omega
+
 theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
     (hI : G.IsIndepSet I) :
     ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ EnlargementChain I J m := by

@@ -474,3 +474,6 @@ At independence thirteen and fourteen highs, every bare degree is at most twelve
 
 
 With fourteen highs, independence ten and maximum bare degree nine, exactly two seven-spoke highs are now excluded. The leaf cases have written proofs, and the two bare-isolate replays have zero survivors across 1,358,452 completed high graphs. [Two-seven-spoke proof and commands](<Erdos 151 Order 67 Proof.md#two-seven-spoke-highs-at-independence-ten-and-maximum-bare-degree-nine>)
+
+
+The maximum bare degree at fourteen highs and independence thirteen is between nine and twelve. At independence twelve with maximum bare degree at most eight, seven-spoke highs must be bare-isolated among highs, and every maximum twelve-set has at least six of them. [Low-degree restrictions](<Erdos 151 Order 67 Proof.md#maximum-bare-degree-at-most-eight-at-independence-twelve-or-thirteen>)

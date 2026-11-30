@@ -10798,6 +10798,20 @@ old lows remain. Use this smallest possible retention in both upper bounds, and 
 
 Consequently every high has bare degree at most twelve at fourteen highs and independence thirteen. Run `node Order67FourteenHighThirteenDegreeCheck.js` to reproduce the table.
 
+#### Maximum bare degree at most eight at independence twelve or thirteen
+
+Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.
+
+At independence twelve let $Z$ be the highs with seven low bare neighbors. They have type $V=(8,7)$ or $W=(7,7)$, respectively a leaf or an isolate in the bare high graph. Suppose $v$ has type $V$. Its bare eight is nonlocal by the ordinary excess at the mark. The successors at orders nine, ten and eleven have at most three, five and seven highs, and at least seven, six and five old bare neighbors overall. Their raw bounds $54,65,76$ fail against centered excess at least five, four and three. A twelve terminal needs nine highs, since eight gives $B\le84$ against centered excess at least two. All four moves then gain two highs and remove a low, so it retains the high mate of $v$ and exactly three old low spokes.
+
+The twelve has $B\ge86$, so at least eight of its nine selected highs have grade eight. The marked cap with $\delta=\sum(7-c)$ gives $\delta+\sigma\le1$ after charging the three retained lows, where $\sigma$ is the total shortage of high crossings at unmarked high omissions. Thus it selects at least eight $Z$, at most one of which can be an isolate $W$. In particular there are at least eight leaves $V$ globally, including the mark. Write $g=|Z|$. Each omitted unmarked $Z$ costs at least one shortage, giving $9\le g\le11$.
+
+If $g\ge10$, every terminal at a $V$ must choose nine $Z$. Choosing only eight would spend the entire allowance on the other selected high and also leave at least one unmarked omitted $Z$. Therefore every leaf's mate belongs to $Z$, and no bare high edge joins $Z$ to its complement. A terminal with nine $Z$ then omits at least three highs outside $Z$ with zero high crossings, exceeding allowance one.
+
+If $g=9$, every terminal at a $V$ chooses all eight other $Z$ and exactly one high outside $Z$. There are at least eight leaves, so any two leaves are selected together in the terminal at a third and cannot be mates. An isolate is also unavailable as a mate. The one selected high outside $Z$ must thus be the old mate. It cannot mate any other $V$, since the terminal chooses all those other leaves. This would inject at least eight leaves into the five highs outside $Z$. Therefore there is no leaf $V$.
+
+In the surviving independence-twelve case at bare degree at most eight, all $Z$ are bare-isolated among highs. A maximum twelve selects at most four highs outside $Z$ by $\delta\le4$. If it has $t$ highs its raw sum is at most $64+2t$, since the remaining high anchors have bare degree seven. Thus every maximum twelve selects at least ten highs, at least six of which are seven-spoke bare isolates.
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
@@ -10805,3 +10819,5 @@ The graph-level inequality behind these deficit and retention arguments is forma
 Lean also checks the equality consequences used in the discarded-spoke proofs. If one omitted vertex accounts for all bare excess, every other outsider has at most two bare contacts. If in addition every unmarked omitted high has zero shortage, it has exactly two high contacts and no low contacts. [Lean equality lemmas](Order67BarePacking.lean)
 
 The exact graph-level double count of the bare degree sum, its decomposition into capped contacts and excess, and the identity for the number of one-contact outsiders also check in Lean. [Lean contact identities](Order67BarePacking.lean)
+
+Lean checks that losing an original high uses one unit of the possible net high gain. This is the count used when a chain must drop a distinguished high anchor. [Lean enlargement lemma](Order67OrdinaryEnlargement.lean)
