@@ -171,4 +171,41 @@ theorem seven_retained_bare_degree_eight_excluded
     (hhub : highHubContacts + retainedLow ≤ hubExcess + 2) : False := by
   omega
 
+/-- Degree eleven at independence eleven imposes this bound on the number of such hubs
+through the excess at the other hubs in a bare neighborhood. -/
+theorem eleven_anchor_degree_eleven_hub_count_bound {hubs lowSpokes : ℕ}
+    (hspokes : lowSpokes ≤ 4)
+    (hspace : hubs ≤ lowSpokes + 2)
+    (hexcess : (hubs - 1) * (hubs + 3 - lowSpokes) + 5 * lowSpokes ≤ 23) :
+    hubs ≤ 3 ∧ (lowSpokes = 4 → hubs ≤ 2) := by
+  have hthree : hubs ≤ 3 := by
+    by_contra! hlarge
+    have hproduct : 3 * (7 - lowSpokes) ≤ (hubs - 1) * (hubs + 3 - lowSpokes) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    omega
+  refine ⟨hthree, ?_⟩
+  intro hfour
+  by_contra! hlarge
+  have hproduct : 2 * 2 ≤ (hubs - 1) * (hubs + 3 - lowSpokes) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  omega
+
+/-- With bare degrees at most eight and at most six low spokes per high,
+the effective and raw floors force seven high anchors and zero low-spoke deficit. -/
+theorem eleven_anchor_low_degree_shape {highAnchors deficit bareSum excess : ℕ}
+    (hfloor : 74 + excess ≤ bareSum)
+    (hbare : bareSum ≤ 55 + 3 * highAnchors)
+    (hcap : 74 + highAnchors + deficit ≤ 81) :
+    highAnchors = 7 ∧ deficit = 0 ∧ excess ≤ 2 := by
+  omega
+
+/-- Clique capacity for an ordinary private group with at most two low vertices.
+With one low vertex the high holders are independent, and with no low vertices
+they lie in a triangle-free link. The absence of an independent triple gives
+the respective high-holder bounds of two and five. -/
+theorem ordinary_private_group_weight_bound {lows highs : ℕ}
+    (hcapacity : lows = 2 ∧ highs = 0 ∨ lows = 1 ∧ highs ≤ 2 ∨ lows = 0 ∧ highs ≤ 5) :
+    5 * (lows + highs) ≤ 10 + 3 * highs := by
+  rcases hcapacity with h | h | h <;> omega
+
 end Erdos151.Order67
