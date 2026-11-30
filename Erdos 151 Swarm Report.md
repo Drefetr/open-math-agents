@@ -358,3 +358,11 @@ Lean checks the deficit arithmetic for the four-spoke degree-nine obstruction an
 The new replay excludes effective sum 51 for every maximal independent nine-set with clique ordinary private fibers under the order-67 counterexample hypotheses. Joint link and cross-edge bounds reduce 199 initial profiles to 36. Nine complete rows of the pinned Ramsey archive eliminate 33, and the proof handles the two other edge counts by a component argument and one-edge augmentation. The bound applies to each qualifying nine-set. [Written bound](<Erdos 151 Order 67 Proof.md#the-effective-nine-anchor-bound-of-52>) · [Replay](Order67NineAnchor52Check.py)
 
 At exactly eleven highs and ordinary independence nine, the new floor forces the low graph to have independence eight. At most six of any high's bare neighbors are low. [Eleven-high restrictions](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
+
+## Eleven-high cases at independence nine, ten, twelve and thirteen
+
+The written proof excludes four of the five possible independence numbers at exactly eleven highs. At independence nine, the effective floor of 52 forces low independence eight and bounds each high's bare low degree by six. Ordinary and bare contact budgets then rule out bare degrees nine, eight and seven. The all-six case fails by using private triples to force a forbidden eight-set.
+
+At independence twelve or thirteen, a maximum independent set forces some highs to have eight bare low neighbors. The proof isolates these highs from the other highs, then rules out their required ordinary private fibers. At independence twelve the last tight ten-anchor pattern is excluded by the overlap of two bare high neighborhoods.
+
+At independence ten, local maximality and the packing bounds force a six-spoke high and sharply constrain ordinary low degrees. The final ten-set would need four degree-eight highs, while its independent high support can contain at most three. Independence eleven is the remaining case at eleven highs. [Eleven-high proof and remaining cases](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
