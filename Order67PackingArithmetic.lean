@@ -229,4 +229,19 @@ theorem eight_anchor_nonpure_private_contradiction {holders privates first secon
     (hincidence : 46 ≤ privates + first + second) : False := by
   omega
 
+/-- Sixteen incidences on five outside highs exceed the squared-degree budget
+for eight degree-ten hubs with two outside neighbors each. -/
+theorem eight_degree_ten_supports_impossible {a b c d e : ℕ}
+    (ha : a ≤ 8) (hb : b ≤ 8) (hc : c ≤ 8) (hd : d ≤ 8) (he : e ≤ 8)
+    (hsum : a + b + c + d + e = 16)
+    (hbudget : a * a + b * b + c * c + d * d + e * e ≤ 48) : False := by
+  have belowSquare (j : ℕ) (hj : j ≤ 8) : 6 * j ≤ j * j + 9 := by
+    interval_cases j <;> decide
+  have h₁ := belowSquare a ha
+  have h₂ := belowSquare b hb
+  have h₃ := belowSquare c hc
+  have h₄ := belowSquare d hd
+  have h₅ := belowSquare e he
+  omega
+
 end Erdos151.Order67

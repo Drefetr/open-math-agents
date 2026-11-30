@@ -229,13 +229,21 @@ function solve(c, reps, stage) {
   return {c,count,tried,profiles:profiles.length,hits:[...hits].map(([r,v])=>[r.split(",").map(i=>types[Number(i)].slice(0,2)),v])};
 }
 
-const reps5=triangleFreeRepresentatives(5);
-const reps6=triangleFreeRepresentatives(6);
-if(reps5.length!==14||reps6.length!==38)throw Error("Triangle-free graphs");
-const result3=solve(3,reps5,0);
-const result4=solve(4,reps6,3);
-if(result3.count!==0||result4.count!==0)throw Error("Surviving skeleton");
-console.log(JSON.stringify(result3));
-console.log(JSON.stringify(solve(4,reps6,1)));
-console.log(JSON.stringify(solve(4,reps6,2)));
-console.log(JSON.stringify(result4));
+if (process.argv.includes("--two-spoke")) {
+  const representatives = triangleFreeRepresentatives(4);
+  if (representatives.length !== 7) throw new Error("Triangle-free graphs");
+  const result = solve(2, representatives, 3);
+  if (result.count !== 0) throw new Error("Surviving two-spoke skeleton");
+  console.log(JSON.stringify(result));
+} else {
+  const reps5=triangleFreeRepresentatives(5);
+  const reps6=triangleFreeRepresentatives(6);
+  if(reps5.length!==14||reps6.length!==38)throw Error("Triangle-free graphs");
+  const result3=solve(3,reps5,0);
+  const result4=solve(4,reps6,3);
+  if(result3.count!==0||result4.count!==0)throw Error("Surviving skeleton");
+  console.log(JSON.stringify(result3));
+  console.log(JSON.stringify(solve(4,reps6,1)));
+  console.log(JSON.stringify(solve(4,reps6,2)));
+  console.log(JSON.stringify(result4));
+}
