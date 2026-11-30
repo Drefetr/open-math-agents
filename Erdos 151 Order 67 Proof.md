@@ -1,8 +1,8 @@
-# Order 67 with at most eleven high vertices
+# Order 67 bounds by independence and high count
 
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
-**Result.** Under the published packing and Ramsey catalogue inputs below, if $G$ has at most eleven high vertices then $\beta(G)\ge14$. The argument excludes the cases of two through eleven highs, using the predecessor results for zero and one high. This is a reviewed written proof with independent finite replays. It holds for either outcome of the $H(67)=14$ test.
+**Result.** Under the published packing and Ramsey catalogue inputs below, a graph with $\beta(G)\le13$ must have at least thirteen high vertices. At exactly thirteen highs, the only remaining ordinary independence number is eleven. The proof uses written arguments and finite replays. The exclusions hold for either outcome of the $H(67)=14$ test.
 
 ## Inputs from the written frontier
 
@@ -5602,6 +5602,29 @@ An adjacent omitted degree-ten pair is impossible by $|Y|+k+4\le9$. Thus no $P$ 
 If $t=10$ and $x=4$, $p$ must see both other omitted highs. They each need two crossings avoiding the four eligible selected neighbors of $p$. With at most five eligible selected highs, their combined shortages are at least two, and positive $k$ when there are five makes this impossible. So $k=2$ and both other omitted highs get their two crossings from the two eligible selected highs outside the neighborhood of $p$. Those two cannot be $V$ of degree one into $H$, so they are the two $c=6$ highs, each with exactly two high neighbors and bare degree eight. Thus $p=(10,4)$ sees all four $V$ and both other $Y$, and its compatible highs have degrees at most eight, limited to those two $c=6$ highs and four isolates of degree seven. A $V$ leaf probe has raw failure at nine or ten (even five highs have sum at most $10+16+14=40$), and at eleven does not have six compatible $c=7$ highs.
 
 All remaining cases have $x=6$, requiring $k=2$, and all eligible selected highs see $p$. Each other omitted high needs two crossings, which must come from the two selected $c=6$ highs (each $V$ already uses its only high edge at $p$). Those two $c=6$ highs therefore see every omitted high. This makes $p$ bare to no other omitted high, by triangle-freeness. So $p=(10,4)$, its high spokes are the four $V$ and the two selected $c=6$ highs, and each other omitted high has high degree exactly two, since it shares the two $c=6$ neighbors with any other omitted vertex. Such a high has $c\le6$ and $b\le8$ because $A$ is absent. For $t=10,11,12$ the compatible ordinary highs of $p$ are contained in respectively two, one, or zero of these omitted highs, together with $t-6$ degree-seven isolates in the high bare graph. A $V$ probe thus fails raw at nine and ten (at five highs the sum is at most 40). At eleven there are fewer than six compatible $c=7$ highs unless $t=12$, in which case they are all degree seven and cannot attain the floor. This finishes $z=4$.
+
+##### At least five selected seven-spoke degree-eight highs
+
+The remaining maximum twelve-set profiles have $8\le t\le12$ selected highs and $5\le z\le t$ selected $V=(8,7)$. The total selected deficit is at most two. Thus the low bare degrees of the selected highs with positive deficit form one of the lists $(),(6),(5),(6,6)$. The other selected highs are $V$ or degree-seven isolates in the bare high graph. The omitted bare high graph is triangle-free. Each selected $V$ has one high bare neighbor, all in the omitted set, and the high bare neighborhood of each positive-deficit selected high is an independent subset of the omitted graph.
+
+The replay enumerates the omitted graphs up to relabeling, all independent subsets for the positive-deficit anchors, and all assignments of the $V$ leaves to omitted highs. If the high crossing count at an omitted vertex $y$ is $s_y$, the starting twelve-set requires
+$$
+\delta+\sum_y(2-s_y)_+\le2,
+\qquad
+B-\sum_y(s_y-2)_+\ge84.
+$$
+Here the program uses the upper bound on $B$ obtained by giving each of the $12-t$ low anchors bare degree five. It assigns each omitted high every possible pair $(b,c)$ such that $6\le b\le10$, $0\le c\le7$, and $b-c$ is its degree in the bare high graph. The types $(9,7),(10,6),(10,7)$ are excluded by the preceding reductions. At least one high has bare degree ten, and every $(10,5)$ has a degree-ten bare high neighbor.
+
+For each degree-nine or degree-ten high and for one selected $V$ at each distinct high neighbor, start from the hub's bare neighborhood. That neighborhood is independent. In the $V$ case, order eight is already excluded by the ordinary private-fiber count above. A terminal of order $n$ after $m=n-b$ enlargements omits the marked hub and retains at least $b-m$ original bare neighbors. If it drops $a$ original high neighbors, it retains at least $r=\max(0,c-m+a)$ original low neighbors and adds at most $2m$ high vertices. Each terminal high support is independent in the bare graph. It must satisfy both
+$$
+\begin{aligned}
+\delta+r+\sum_{y\ne u}(2-s_y)_+ &\le 5n+26-F_n,\\
+5(n-t')+\sum_{x\ \mathrm{selected}}b_x &\ge F_n+(b-m-2)+\sum_{y\ne u}(s_y-2)_+,
+\end{aligned}
+$$
+where $u$ is the marked omitted hub, the sums over $y$ run over omitted highs, $t'$ counts the terminal high anchors, and $(F_9,F_{10},F_{11},F_{12})=(52,63,74,84)$. The first inequality uses the marked cap. The second charges the original retained neighbors at the marked hub and the high-crossing excess at other omitted highs. Low anchors have bare degree at most five. Same-neighbor $V$ leaves are interchangeable in this high-graph check, so one representative suffices.
+
+Run `python -B Order67TwelveWithoutSevenSpokeNineCheck.py` to enumerate the 30 pairs $(t,z)$. The 33,094 initial high-graph profiles admit no assignment of omitted types satisfying all the required terminal probes. This excludes degree ten without a seven-spoke degree-nine high and completes ordinary independence twelve with exactly thirteen highs. [High-graph replay](Order67TwelveWithoutSevenSpokeNineCheck.py)
 
 #### Maximum bare degree nine without eight-spoke highs
 
