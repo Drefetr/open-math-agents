@@ -145,4 +145,49 @@ theorem no_four_spoke_highs_with_successors {A P : Finset (Fin n)}
   have hle := card_le_card hsub
   omega
 
+/-- In a two-regular bare graph, an independent subset has at most half the vertices. -/
+theorem twice_card_le_of_independent_in_bare_two_regular {U S : Finset (Fin n)}
+    (hSubset : S ⊆ U)
+    (hIndependent : ∀ v ∈ S, ∀ w ∈ S, ¬ Bare G v w)
+    (hDegree : ∀ v ∈ U, (U.filter (Bare G v)).card = 2) :
+    2 * S.card ≤ U.card := by
+  classical
+  have bareSymm {v w : Fin n} (h : Bare G v w) : Bare G w v :=
+    ⟨h.1.symm, fun ⟨x, hxw, hxv⟩ => h.2 ⟨x, hxv, hxw⟩⟩
+  have fromChosen (v : Fin n) (hv : v ∈ S) : ((U \ S).filter (Bare G v)).card = 2 := by
+    rw [← hDegree v (hSubset hv)]
+    congr 1
+    ext w
+    simp only [mem_filter, mem_sdiff]
+    exact ⟨fun ⟨⟨hw, _⟩, hBare⟩ => ⟨hw, hBare⟩,
+      fun ⟨hw, hBare⟩ => ⟨⟨hw, fun hwS => hIndependent v hv w hwS hBare⟩, hBare⟩⟩
+  have sumChosen : (∑ v ∈ S, ((U \ S).filter (Bare G v)).card) = 2 * S.card := by
+    calc
+      _ = ∑ _ ∈ S, (2 : ℕ) := sum_congr rfl fromChosen
+      _ = _ := by simp [Nat.mul_comm]
+  have sumCrossings : (∑ v ∈ S, ((U \ S).filter (Bare G v)).card) =
+      ∑ w ∈ U \ S, (S.filter (Bare G w)).card := by
+    calc
+      _ = ∑ v ∈ S, ∑ w ∈ U \ S, if Bare G v w then (1 : ℕ) else 0 := by simp
+      _ = ∑ w ∈ U \ S, ∑ v ∈ S, if Bare G v w then (1 : ℕ) else 0 := sum_comm
+      _ = _ := by
+        apply sum_congr rfl
+        intro w _
+        calc
+          _ = ∑ v ∈ S, if Bare G w v then (1 : ℕ) else 0 := by
+            apply sum_congr rfl
+            intro v _
+            rw [show Bare G v w ↔ Bare G w v from ⟨bareSymm, bareSymm⟩]
+          _ = _ := by simp
+  have sumOmitted : (∑ w ∈ U \ S, (S.filter (Bare G w)).card) ≤ 2 * (U \ S).card := by
+    calc
+      _ ≤ ∑ _ ∈ U \ S, (2 : ℕ) := by
+        apply sum_le_sum
+        intro w hw
+        rw [← hDegree w (mem_sdiff.mp hw).1]
+        exact card_le_card (filter_subset_filter _ hSubset)
+      _ = _ := by simp [Nat.mul_comm]
+  have hCard := card_sdiff_add_card_eq_card hSubset
+  omega
+
 end Erdos151.Order67
