@@ -433,3 +433,6 @@ At fourteen highs and independence ten, the maximum-bare-degree-nine case exclud
 
 
 At fourteen highs, independence eleven and maximum bare degree nine, exactly three seven-spoke degree-nine highs require at least eight six-spoke degree-nine highs. With two lower-degree highs a weighted double count excludes the only possible supports. With three lower-degree highs the high graph is fixed. At exactly eight seven-spoke degree-nine highs and four lower-degree highs, the two other degree-nine highs must be six-spoke with distinct lower neighborhoods. [Three seven-spoke degree-nine highs](<Erdos 151 Order 67 Proof.md#exactly-three-seven-spoke-degree-nine-highs>) | [Eight seven-spoke degree-nine highs](<Erdos 151 Order 67 Proof.md#four-lower-degree-highs-and-exactly-eight-a>)
+
+
+At fourteen highs, independence eleven and maximum bare degree nine, suppose four highs have seven low spokes and none has bare degree nine. A six-spoke degree-nine high is then necessary. Its absence forces a private five-cycle whose holders would need 30 bare edges to seven other highs, which can receive at most 14. [Four-seven-spoke restriction](<Erdos 151 Order 67 Proof.md#four-seven-spoke-highs-without-a-six-spoke-degree-nine-high-at-independence-eleven>)
