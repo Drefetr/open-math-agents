@@ -1,4 +1,5 @@
 import Order67Reduction
+import Order67ResidualDensity
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
@@ -270,6 +271,38 @@ theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} 
     (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) : P.card ≤ 1 := by
   simpa [hcard] using bare_private_card_le hNo14 hI hi hIP hprivate
 
+/-- Sum the bare-private capacity over the allowed anchors of an independent set. -/
+theorem bare_private_card_le_anchor_subset {I A F : Finset (Fin n)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hAI : A ⊆ I)
+    (hIF : Disjoint I F)
+    (hcontact : ∀ x ∈ F, ∃ a ∈ A, Bare G a x ∧ ∀ j ∈ I.erase a, ¬ Bare G j x) :
+    F.card ≤ (14 - I.card) * A.card := by
+  classical
+  let privateAt (a x : Fin n) := Bare G a x ∧ ∀ j ∈ I.erase a, ¬ Bare G j x
+  have hLower (x : Fin n) (hx : x ∈ F) : 1 ≤ (A.bipartiteBelow privateAt x).card := by
+    obtain ⟨a, ha, hax⟩ := hcontact x hx
+    refine card_pos.mpr ⟨a, ?_⟩
+    simp only [mem_bipartiteBelow]
+    exact ⟨ha, hax⟩
+  have hUpper (a : Fin n) (ha : a ∈ A) :
+      (F.bipartiteAbove privateAt a).card ≤ 14 - I.card := by
+    have hSub : F.bipartiteAbove privateAt a ⊆ F := by
+      intro x hx
+      simp only [mem_bipartiteAbove] at hx
+      exact hx.1
+    apply bare_private_card_le hNo14 hI (hAI ha) (hIF.mono_right hSub)
+    intro x hx
+    simp only [mem_bipartiteAbove, privateAt] at hx
+    exact hx.2
+  calc
+    F.card = ∑ x ∈ F, (1 : ℕ) := by simp
+    _ ≤ ∑ x ∈ F, (A.bipartiteBelow privateAt x).card := sum_le_sum hLower
+    _ = ∑ a ∈ A, (F.bipartiteAbove privateAt a).card :=
+      (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow privateAt).symm
+    _ ≤ ∑ a ∈ A, (14 - I.card) := sum_le_sum hUpper
+    _ = (14 - I.card) * A.card := by simp [Nat.mul_comm]
+
 /-- Outsiders whose sole ambient bare contacts lie in a subset of an independent
 thirteen-set are no more numerous than that subset. -/
 theorem bare_private_card_le_anchor_subset_of_independent_thirteen {I A F : Finset (Fin n)}
@@ -278,24 +311,22 @@ theorem bare_private_card_le_anchor_subset_of_independent_thirteen {I A F : Fins
     (hIF : Disjoint I F)
     (hcontact : ∀ x ∈ F, ∃ a ∈ A, Bare G a x ∧ ∀ j ∈ I.erase a, ¬ Bare G j x) :
     F.card ≤ A.card := by
+  simpa [hcard] using bare_private_card_le_anchor_subset hNo14 hI hAI hIF hcontact
+
+/-- At most eight outsiders can avoid every bare contact to an independent eleven-set. -/
+theorem bare_residual_card_le_eight_of_independent_eleven {I R : Finset (Fin n)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 11) (hIR : Disjoint I R)
+    (hbare : ∀ i ∈ I, ∀ r ∈ R, ¬ Bare G i r) : R.card ≤ 8 := by
   classical
-  let anchor (x : F) : A :=
-    ⟨(hcontact x x.property).choose, (hcontact x x.property).choose_spec.1⟩
-  have hsole (x : F) : Bare G (anchor x) x ∧ ∀ j ∈ I.erase (anchor x), ¬ Bare G j x :=
-    (hcontact x x.property).choose_spec.2
-  have hinjective : Function.Injective anchor := by
-    intro x y hxy
-    let a : Fin n := anchor x
-    let fiber := F.filter (fun z => Bare G a z ∧ ∀ j ∈ I.erase a, ¬ Bare G j z)
-    have ha : a ∈ I := hAI (anchor x).property
-    have hsub : fiber ⊆ F := filter_subset _ _
-    have hbound := bare_private_card_le_one_of_independent_thirteen hNo14 hI hcard ha
-      (hIF.mono_right hsub) (fun z hz => (mem_filter.mp hz).2)
-    have hx : (x : Fin n) ∈ fiber := mem_filter.mpr ⟨x.property, hsole x⟩
-    have hy : (y : Fin n) ∈ fiber := mem_filter.mpr ⟨y.property, by
-      simpa only [a, ← hxy] using hsole y⟩
-    exact Subtype.ext (Finset.card_le_one.mp hbound _ hx _ hy)
-  simpa using Fintype.card_le_of_injective anchor hinjective
+  apply card_le_eight_of_triangle_free_on (G := Gᶜ) ramseyThreeFourOnNine (by simpa using hG)
+  intro S hSR hS
+  have hSub : S ⊆ R := by simpa only [Finset.coe_subset] using hSR
+  have hInd : G.IsIndepSet (S : Set (Fin n)) := by simpa only [isClique_compl] using hS.1
+  have hsafe := safe_union_of_independent hI hInd (fun i hi x hx => hbare i hi x (hSub hx))
+  have hbound := hNo14 _ hsafe
+  rw [card_union_of_disjoint (hIR.mono_right hSub), hcard, hS.2] at hbound
+  omega
 
 /-- In a four-clique-free graph, at most three outsiders can have no ambient bare
 contact with an independent twelve-set. -/

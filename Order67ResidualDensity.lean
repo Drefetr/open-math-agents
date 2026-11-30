@@ -89,7 +89,8 @@ theorem ramseyThreeFourOnNine : RamseyThreeFourOnNine := by
   omega
 
 omit [DecidableRel G.Adj] in
-private theorem card_le_eight_of_triangle_free_on (hRamsey : RamseyThreeFourOnNine)
+/-- A triangle-free induced vertex set of size nine forces an independent four-set. -/
+theorem card_le_eight_of_triangle_free_on (hRamsey : RamseyThreeFourOnNine)
     (hGc : Gᶜ.CliqueFree 4) {W : Finset (Fin n)}
     (hW : G.CliqueFreeOn (W : Set (Fin n)) 3) : W.card ≤ 8 := by
   by_contra! hcard
