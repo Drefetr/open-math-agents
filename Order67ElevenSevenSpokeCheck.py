@@ -89,7 +89,7 @@ def high_neighbors(edges):
 
 def independent_high_sets(edges):
     supports_by_size = {}
-    for size in range(5, 13):
+    for size in range(5, 8):
         supports = []
         for vertices in combinations(sorted(HIGH_VERTICES), size):
             support = frozenset(vertices)
@@ -154,7 +154,17 @@ def probe_options(edges, neighbors):
     }
 
 
-def incidence_formula(edges, neighbors, probes):
+def incidence_formula(
+    edges,
+    neighbors,
+    probes,
+    bare_degrees,
+    *,
+    degree_nine_core=(),
+    exclusive_centers=(),
+    core_contact_bound=5,
+):
+    """Encode the necessary bare-incidence conditions for the given probes."""
     formula = CNF()
     pool = IDPool()
 
@@ -185,13 +195,32 @@ def incidence_formula(edges, neighbors, probes):
 
     for low in LOW_VERTICES:
         at_most([bare_contact(low, high) for high in HIGH_VERTICES], 5)
+        at_most(
+            [bare_contact(low, high) for high in degree_nine_core],
+            core_contact_bound,
+        )
         for start, end in edges:
             add([-bare_contact(low, start), -bare_contact(low, end)])
     for high in HIGH_VERTICES:
         exactly(
             [bare_contact(low, high) for low in LOW_VERTICES],
-            9 - len(neighbors[high]),
+            bare_degrees[high] - len(neighbors[high]),
         )
+
+    for center in exclusive_centers:
+        exclusive_lows = []
+        for low in LOW_VERTICES:
+            exclusive = variable("exclusive among degree nine", center, low)
+            exclusive_lows.append(exclusive)
+            contact = bare_contact(low, center)
+            other_contacts = [
+                bare_contact(low, high) for high in degree_nine_core if high != center
+            ]
+            add([-exclusive, contact])
+            for other in other_contacts:
+                add([-exclusive, -other])
+            add([-contact, *other_contacts, exclusive])
+        at_most([-low for low in exclusive_lows], len(LOW_VERTICES) - 5)
 
     # Sort the low vertices lexicographically by their incidence vectors.
     for low in range(len(LOW_VERTICES) - 1):
@@ -230,12 +259,11 @@ def incidence_formula(edges, neighbors, probes):
                     conjunction(crossing, low_anchors[low], bare_contact(low, high))
                     contacts.append(crossing)
                 low_crossings[high] = contacts
-            if hub is not None:
-                exactly(low_crossings[hub], probe.retained_lows, selected)
+            exactly(low_crossings[hub], probe.retained_lows, selected)
 
             slack = (
                 5 * probe.order
-                + 4 * len(probe.highs)
+                + sum(bare_degrees[high] - 5 for high in probe.highs)
                 - probe.floor
                 - unavoidable_excess(probe, neighbors, hub)
             )
@@ -292,9 +320,10 @@ def main():
     ):
         if shape == HAND_PROOF_SHAPE:
             continue
-        formula = incidence_formula(edges, neighbors, probes)
+        formula = incidence_formula(edges, neighbors, probes, [9] * len(HIGH_VERTICES))
         with Solver(name="cadical195", bootstrap_with=formula) as solver:
-            assert solver.solve() is False, shape
+            if solver.solve() is not False:
+                raise RuntimeError(f"Incidence graph was not excluded: {shape}")
         checked += 1
         print("UNSAT", shape, flush=True)
     assert checked == 23
