@@ -1,0 +1,255 @@
+# Erdős 151 swarm report
+
+## Run record
+
+The mandate is to identify the next unresolved obligation for the $K_4$-free variant of Erdős Problem 151, audit a proof step, and verify its Lean or certificate representation. The coordinator reviews each dependency before it is used. The initial priority is threshold $H(n)=13$. [Swarm handoff](<Erdos 151 Swarm Handoff.md>)
+
+Each external source is pinned individually. The coordinator reviews reports from up to three workers at a time and records each milestone in this ledger.
+
+| Assignment | Scope | Dependency | Status |
+|---|---|---|---|
+| `live_frontier_review` | Verify the latest threshold-13 coverage and isolate the next open obligation. | Live source statements and checker evidence | Reviewed |
+| `order61_proof_prep` | Map the written order-61 argument and extract candidate bridges for later review. | Written threshold-13 archive | Overlap argument reviewed |
+| `lean_baseline_replay` | Identify the pinned Lean environment and replay a small baseline if available. | Existing public Lean sources and local environment | Verified |
+
+## Checkpoint 1 — frontier
+
+The first unassembled threshold-13 obligation is the original inequality for $61\le n<64$, conditional on $H(n)=13$. For each $K_4$-free $G$ on `Fin n`, prove `G.cliqueTransversalNumber ≤ n - Erdos151.H n`. The coordinator accepted the frontier for work on an order-61 sublemma after checking the live parent, the merged statements, and the order-64 reduction. [Live target](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four) · [Exact 61–63 leaf](https://github.com/lefttosolve2/open-math-agents/pull/96816)
+
+| Orders | Threshold-13 coverage |
+|---|---|
+| $n\le60$ | The threshold premise is impossible. Merged #85902 proves `R313.H_le_of_le_60` by restricting the 60-vertex triangle-free witness with independence number at most 12. The Lean worker matched the encoded matrix to its published source and independently replayed the public witness in Python. It found 349 edges, no triangles and independence number 12, using 347,970 memoized include/exclude states. [Pinned merged Ramsey witness](https://github.com/lefttosolve2/open-math-agents/blob/b22320b44a722a2db67e625984034809c75c11da/proofs/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H2.lean) |
+| 61–63 | There are two written approaches. Closure in Lean is outstanding. [Ed721 order 61](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Order61.md) · [Ed721 orders 62 and 63](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Orders62and63.md) · [Exten298 archive](https://github.com/user-attachments/files/35560928/Erdos151-threshold13-Exten298.zip) |
+| 64 | The exhaustive split by ambient degree twelve is an open pull request. The exact reduction and both leaves have reported local checker validation. [Order-64 split and leaf sources](https://github.com/lefttosolve2/open-math-agents/pull/96816) |
+| 65 | Merged `Erdos151.threshold_thirteen_ge65_conditional_local` assumes the degree-eight coloring theorem. Its source has reported checker validation in open #96830. [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/67422) · [Coloring theorem](https://github.com/lefttosolve2/open-math-agents/pull/96830) |
+| $n\ge66$ | Merged `Erdos151.threshold_thirteen_ge66_local` proves the threshold-13 conclusion for all $K_4$-free hosts in this range. [Merged proof](https://github.com/lefttosolve2/open-math-agents/pull/66089) |
+
+A Python replay compared the matrix bit-for-bit with `R313.big` and computed the independence number by maximizing over including or excluding a pivot vertex. The public matrix SHA-256 was `d619f0bfed32af5e2fbc8c724d9c65dbf388a19d5647d20e7835b501bc03227a`. [Pinned matrix](https://github.com/google-research/google-research/blob/215d34f3e54ac2151a866002fdbe6243a6a04631/ramsey_number_bounds/improved_bounds/R%283%2C%2013%29%20%3E%3D%2061.txt)
+
+## Checkpoint 2 — order-61 deletion count
+
+The coordinator and proof worker independently recovered the same counting step. For three leaves $x$ of a core star, let $D_x$ be the exterior vertices deleted by leaf $x$ and let $O_x\subseteq D_x$ be its omitted core neighbors. If each omitted vertex also belongs to some $D_y\setminus O_y$, the union of the $D_x$ is exactly the union of the $D_x\setminus O_x$. This gives $|\bigcup_xD_x|+\sum_x|O_x|\le\sum_x|D_x|$ by the union bound and the disjoint decomposition of each $D_x$.
+
+Suppose the ambient host has no safe 13-set and a choice of four anchors leaves a compatible 33-vertex remainder. The remainder has no ambient safe nine-set, since such a set would extend by the four anchors. The residual exclusion lemma then makes the remainder anticomplete to the anchors, because every retained anchor neighbor is active in the core. For any omitted core vertex $z$, its spoke to the omitting leaf is nonbare. Outside the center's closed neighborhood, $z$ forms no triangle with two anchors. If $z$ has no bare edge to any leaf, adding it gives a compatible 34-vertex set with an active core vertex. A safe nine-set there would again extend by the four anchors. The core exclusion applies to every 34-vertex set with no ambient safe nine-set, including this enlargement. A leaf joined to $z$ by a bare edge must therefore delete it, with $z$ outside that leaf's omitted-core set. This supplies the union hypothesis.
+
+For every leaf $x$, write $d_x$ for its ambient codegree with the center and $r_x$ for its number of retained exterior core neighbors. Then $7\le d_x+r_x+|O_x|$ by the core degree lower bound of eight, while $|D_x|=\deg_G(x)-1-d_x-r_x\le 11-d_x-r_x$ by the ambient degree cap. It follows that $|D_x|\le4+|O_x|$. Thus the leaf union has size at most twelve. The center deletes at most thirteen vertices, giving at most 25 deletions, whereas a 33-vertex remainder of a 61-vertex host needs 28. This rules out the 33-vertex remainder under the 33- and 34-vertex exclusion hypotheses. Proving the exclusion hypotheses in Lean and excluding charge 29 are separate obligations. [Star definitions and overlap step](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Order61.md#L3-L10) · [Residual exclusion proof](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Orders62and63.md#L5-L23)
+
+The frontier worker independently reviewed the counting statements and their exact graph premises and accepted this application as a written implication. A proof of order 61 leaves the order-62 and order-63 implications to verify when $H(61)=12$.
+
+## Checkpoint 3 — Lean verification
+
+The target project pins Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean `v4.33.1`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The checks used the official Windows Lean release, verified against SHA-256 `f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a`, and the required Finset modules at the pinned Mathlib revision. The replay commands below expect both under a scratch directory, with `$env:TEMP/erdos151-lean4331` as an example. [Target toolchain pin](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/9097e2f90e66d2f6244209cb1c07f7120d17ec53/lean-toolchain) · [Lean release](https://github.com/leanprover/lean4/releases/tag/v4.33.1)
+
+The coordinator checked the exact `Order61DeletionCount.lean` file locally. Its SHA-256 is `39cb4aeba31b3313a11cf2da36863e5073cc5aefc1fb2a1954a59427d830f976`. The separate audit copy adds `#print axioms` after the two declarations. Both checks exited successfully. [Checked Lean file](Order61DeletionCount.lean)
+
+```powershell
+$swarmScratch = Join-Path $env:TEMP 'erdos151-lean4331'
+$swarmSource = (Resolve-Path -LiteralPath 'Order61DeletionCount.lean').Path
+$swarmBin = Join-Path $swarmScratch 'lean-4.33.1-windows/bin'
+$env:PATH = $swarmBin + ';' + $env:PATH
+Set-Location -LiteralPath (Join-Path $swarmScratch 'mathlib4')
+lake env lean $swarmSource
+lake env lean (Join-Path $swarmScratch 'AuditOrder61DeletionCount.lean')
+```
+
+```text
+'Erdos151.Order61.card_biUnion_add_sum_omitted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order61.star_deletion_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The exact ordered-sum import was fetched with `lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset`. The check used the standalone Mathlib declarations. The audit copy and the toolchain are in scratch, and the workspace contains the Lean source without diagnostic commands.
+
+## Checkpoint 4 — integration
+
+The coordinator accepts both finite-set statements as kernel-checked. The second, `star_deletion_card_le`, proves at most 25 deletions from the explicit overlap and cardinality assumptions. The graph argument in Checkpoint 2 derives those assumptions in writing for a hypothetical 33-vertex remainder. The 33- and 34-vertex exclusion hypotheses, their formal connection to the star, and the remaining order-61 branches are still open Lean obligations. The first swarm cycle ends at this reviewed sublemma.
+
+## Remaining proof dependencies
+
+The next Lean bridge is the 33- and 34-vertex core exclusion for an arbitrary residual with no ambient safe nine-set. The written argument uses density bounds of 118 and 129 for triangle-free Ramsey graphs of the relevant orders. These bound the number of ambient nonbare edges in the residual by 28. The rooted coloring argument then peels vertices of degree at most seven outside the closed root neighborhood and colors the small remainder. The final step uses $R(3,8)\le28$, a published bound whose exact Ramsey equality still has open Lean obligations. The accepted reduction contains the safe-set equivalence and a core extractor whose output includes two triangles per core edge, the density lower bound, and active degree at least eight. Reuse `Erdos151.Pack_Clique151Pivot_good_iff_free` and `Erdos151.Pack_FullNeighborhood_Threshold13Support_core_with_two_triangles`. [Density input, Table 4](https://www.cs.rit.edu/~spr/PUBL/e3k12.pdf#page=11) · [Ramsey formalization status](https://lefttosolve.com/p/RamseyNumbers.ramsey_number_three_eight) · [Accepted reduction with helpers](https://github.com/lefttosolve2/open-math-agents/pull/67422)
+
+The first lemma to isolate on resumption is the rooted coloring statement for a $K_4$-free graph of maximum degree eight with at most 28 edges. For a specified root, prescribe blue on all its incident edges and extend to a coloring with no monochromatic triangle. This statement takes no Ramsey density or census premise. After peeling, if the root has $s$ neighbors and the remaining outside set has size $k>0$, then $k\le7$, $s+k\ge9$, and $s+8k-\binom{k}{2}\le28$. These imply $k\le3$. The written proof colors this remaining graph by a cut and restores the peeled vertices using the seven-neighbor extension theorem. [Rooted coloring in the 33–34 proof](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Orders62and63.md#L8-L13)
+
+Excluding charge 29 first forces a 32-vertex residual for every admissible retention. Varying a retention then gives $\alpha(G[X_x])=r_x$ for each leaf's exterior core neighborhood. The proof next needs both assertions of the two-root census. The first makes a retained pair the only active vertices, with four bare spokes each. The second finds an independent eight-set in the fixed 30-set outside the four bare neighbors of a third retainable vertex. The census can be certified conditionally by checking the two-root gluing calculation over the 191 order-22 catalogue graphs. The unconditional route also needs a coverage certificate for that catalogue or an equivalent exhaustive argument. The parallel Exten298 proof offers a second route through weighted pivot bounds and a local case calculation. [Two-root census and coverage](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Census32.md) · [Exten298 proof archive](https://github.com/user-attachments/files/35560928/Erdos151-threshold13-Exten298.zip)
+
+## Second cycle — rooted coloring for at most 28 edges
+
+The live threshold-13 leaf still covers orders 61–64. The proposed order-64 split records 61–63 as its open child. The ordinary degree-eight coloring result has no condition on the colors at a specified vertex. The rooted result established here supplies that condition for graphs of at most 28 edges. [Live leaf](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H3) · [Order-64 split](https://github.com/lefttosolve2/open-math-agents/pull/96816) · [Degree-eight coloring](https://github.com/lefttosolve2/open-math-agents/pull/96830)
+
+| Assignment | Reviewed result |
+|---|---|
+| `rooted_reuse` | Verified the exact statement of the merged seven-neighbor link theorem and found an existing restoration argument inside the core proof. |
+| `rooted_alt_audit` | Independently derived the incidence count, found the terminal-triangle contradiction, and reviewed the four Lean files against the mathematical argument. |
+| `rooted_cut` | Formalized the terminal-triangle contradiction and the prescribed cut. |
+| `rooted_extension` | Formalized restoration across a vertex deletion with the exact link theorem as a premise. |
+| Coordinator | Formalized the size bound for the terminal graph and composed the results by induction on the edge count. |
+
+Let $P$ be the neighbors of the root and $U$ its active nonneighbors, excluding the root. Delete the incident edges of any $u\in U$ of degree between one and seven. Every such deletion strictly decreases the edge count. At termination, each $u\in U$ has degree eight. With $s=|P|$, $k=|U|$ and $m=|E|$, handshaking gives $8k\le2m$. Each edge contributes at most one incidence to the degree sum over the root together with $U$, with a second incidence only for edges inside $U$. Hence $s+8k\le m+\binom{k}{2}$. For $k>0$, a degree-eight vertex in $U$ has neighbors among the other $s+k-1$ vertices of $P\cup U$, so $s+k\ge9$. Together with $m\le28$, these inequalities give $k\le3$. [Incidence count and terminal bound](RootedColoringCount.lean) · [Written argument](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Orders62and63.md#L8-L13)
+
+The terminal argument has a shorter proof. If $U$ contains a triangle, it consists of that triangle. Each of its vertices sends six edges to $P$. Each vertex of $P$ sees at most two of them by $K_4$-freeness. This requires $18\le2s\le16$. The neighborhood $P$ also contains no triangle, so the cut between $P$ and its complement gives two blue edges in every triangle and makes all root spokes blue. In reverse deletion order, the seven-neighbor extension colors the restored spokes while retaining every edge color away from the restored vertex. A root spoke never has that vertex as an endpoint because peeling only uses nonneighbors. [Terminal cut](RootedCutColoring.lean) · [Restoration](RootedSpokeExtension.lean) · [Combined proof](RootedColoring.lean)
+
+### Reproduce the Lean checks
+
+The local checks use the Windows Lean and Mathlib pins from Checkpoint 3. `RootedColoring.lean` takes the exact proposition `LinkExtensionSeven` as a parameter. `RootedColoringCertified.lean` supplies the merged proof of that proposition. The Lean worker rebuilt that certificate from the pinned upstream reduction by extracting the needed declarations unchanged. Its only external imports are two Mathlib graph modules. [Pinned reduction and certificate](https://github.com/lefttosolve2/open-math-agents/blob/6bef7974d2009fbeb8930fb7a6b84153e09656aa/reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.lean#L2933) · [Certified wrapper](RootedColoringCertified.lean)
+
+From the workspace with the pinned scratch environment available, run the commands below in a PowerShell process. The downloaded reduction has SHA-256 `1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1`. The two slices use one-based lines 21–231 and 1961–3006.
+
+```powershell
+$swarmWorkspace = (Get-Location).Path
+$swarmScratch = Join-Path $env:TEMP 'erdos151-lean4331'
+$swarmModules = Join-Path $swarmScratch 'rooted-modules'
+New-Item -ItemType Directory -Force -Path $swarmModules | Out-Null
+$env:PATH = (Join-Path $swarmScratch 'lean-4.33.1-windows/bin') + ';' + $env:PATH
+$env:LEAN_PATH = $swarmModules
+$env:MATHLIB_CACHE_DIR = Join-Path $swarmScratch 'mathlib-cache'
+$swarmPinned = Join-Path $swarmScratch 'PinnedReduction67422.lean'
+$swarmUrl = 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6bef7974d2009fbeb8930fb7a6b84153e09656aa/reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.lean'
+curl.exe -fsSL -o $swarmPinned $swarmUrl
+if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+if ((Get-FileHash -LiteralPath $swarmPinned).Hash -ne '1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1') {
+    throw 'Upstream reduction hash mismatch'
+}
+$swarmLines = Get-Content -Encoding utf8 -LiteralPath $swarmPinned
+$swarmLink = Join-Path $swarmModules 'RootedCertifiedLinkSeven.lean'
+[IO.File]::WriteAllLines($swarmLink, [string[]](@(
+    'import Mathlib.Combinatorics.SimpleGraph.Clique'
+    'import Mathlib.Combinatorics.SimpleGraph.DegreeSum'
+    '/- Link certificate extracted unchanged from merged PR #67422. See the upstream source for credits. -/'
+) + $swarmLines[20..230] + $swarmLines[1960..3005]))
+Set-Location -LiteralPath (Join-Path $swarmScratch 'mathlib4')
+lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+if ($LASTEXITCODE -ne 0) { throw 'Mathlib cache failed' }
+lake env lean "--root=$swarmModules" -o (Join-Path $swarmModules 'RootedCertifiedLinkSeven.olean') $swarmLink
+if ($LASTEXITCODE -ne 0) { throw 'Link certificate failed' }
+foreach ($swarmName in @('RootedColoringCount', 'RootedCutColoring', 'RootedSpokeExtension', 'RootedColoring', 'RootedColoringCertified')) {
+    lake env lean "--root=$swarmWorkspace" -o (Join-Path $swarmModules "$swarmName.olean") (Join-Path $swarmWorkspace "$swarmName.lean")
+    if ($LASTEXITCODE -ne 0) { throw "Check failed for $swarmName" }
+}
+$swarmAudit = Join-Path $swarmScratch 'AuditRootedColoringCertified.lean'
+@'
+import RootedColoringCertified
+
+#print axioms Erdos151.RootedColoring.exists_rooted_edge_coloring_certified
+'@ | Set-Content -Encoding ascii -LiteralPath $swarmAudit
+lake env lean $swarmAudit
+```
+
+The five local modules and the upstream certificate compiled on Lean 4.33.1. The separate audit of `Erdos151.RootedColoring.exists_rooted_edge_coloring_certified` exited zero and reported only `propext`, `Classical.choice`, and `Quot.sound`. The conductor accepts the result for every finite $K_4$-free graph of maximum degree at most eight and at most 28 edges. The certified theorem has no link-extension hypothesis. [Checked theorem](RootedColoringCertified.lean#L9)
+
+### Starting point for the third cycle
+
+For the 33- and 34-vertex exclusion, let $B$ retain only the edges of the residual that are nonbare in the ambient graph. The degree-eight coloring theorem gives two triangle-free comparisons by keeping each color in turn and putting every ambient bare edge in both. Independence in either comparison implies ambient safety. Their edge counts sum to $2e(Q)-e(B)$, where $Q$ is the full induced residual. The density bounds of 118 and 129 imply $e(B)\le28$ and $e(B)\le14$ respectively. Prescribing blue at a candidate core vertex leaves only its bare spokes in the red comparison. An active core vertex has at least eight nonbare ambient spokes. With ambient degree at most twelve, it has at most four bare neighbors, so at least 28 comparison nonneighbors remain. The published $R(3,8)=28$ bound gives eight independent vertices there, which extend to a safe nine-set. The formal work remaining in this bridge is the comparison graph construction, its edge and degree counts, and the Ramsey inputs. [Residual comparison](https://github.com/Ed721/open-math-agents/blob/0781b4deaaf7531df90c2eb75ea61ff24f86e6fa/research/erdos151/Orders62and63.md#L5-L14) · [Ramsey density bounds](https://www.cs.rit.edu/~spr/PUBL/e3k12.pdf#page=11)
+
+## Third cycle — residual core exclusion
+
+The graph argument now works for every residual of order $n\ge r+5$ given the single Ramsey input $R(3,8)\le r$. The order-33 case takes $r=28$. The order-34 case can also take $r=28$, and the weaker $r=29$ suffices for that case alone. The two density bounds have been eliminated from the exclusion proof. [Certified core exclusion](ResidualCoreExclusionCertified.lean) · [Exact Ramsey input](ResidualRamseyInputs.lean)
+
+| Assignment | Reviewed result |
+|---|---|
+| `residual_comparisons` | Checked the two comparison graphs and their safety transfer, rebuilt the upstream degree-eight proof, and checked its local adapter. |
+| `residual_counts` | Checked the two degree and edge-count identities, the red degree at a blue-prescribed root, and the transfers between ambient and residual bare counts. |
+| `residual_ramsey` | Located the certificate frontier, derived the pointwise argument, and independently audited the exact graph and Ramsey hypotheses. |
+| Coordinator | Checked the Ramsey enlargement and averaging lemmas, extended rooted coloring to maximum degree seven, and assembled the exclusion. |
+
+The proof works with an embedding of the residual into the host. Common-neighbor witnesses range over the entire host. Every residual neighborhood is ambient-safe, so absence of a safe nine-set forces residual maximum degree at most eight. An unrestricted good coloring of the nonbare graph yields the blue and red comparison graphs. They are triangle-free and every independent set in either is ambient-safe. In either comparison, a vertex with at least $r$ nonneighbors could be added to an independent eight-set on those vertices, so its degree is at least $n-r$. [Comparison graphs](ResidualComparison.lean) · [Ramsey enlargement](ResidualRamseyInputs.lean)
+
+At each vertex $v$ the pointwise count is $d_{\mathrm{blue}}(v)+d_{\mathrm{red}}(v)+d_B(v)=2d_Q(v)$. It gives $2n+d_B(v)\le16+2r$, hence $n\le r+8$ in every residual with no ambient-safe nine-set. For $n\ge r+5$ it gives $\Delta(B)\le6$. At maximum degree seven, peel all active nonneighbors of the chosen root. The remaining graph has at most eight active vertices and at most 28 edges, so the previously checked sparse rooted theorem colors it. Restore the spokes in reverse order. In the resulting red comparison, the root degree is exactly the number of its ambient bare neighbors inside the residual. That count is at least $n-r\ge5$, which contradicts the cap of four at any vertex with eight or more nonbare core spokes and ambient degree at most twelve. [Pointwise count](ResidualComparisonCounts.lean) · [Low-degree rooted coloring](RootedColoringLowDegree.lean) · [Degree bound and exclusion](ResidualCoreExclusion.lean)
+
+The edge-count route remains available for residuals of other orders. The separate averaging lemma proves that an order-33 density of 118 implies an order-34 density of at least 126, already sufficient for the sparse coloring. Summing the edge counts after deleting each of the 34 vertices counts each edge 32 times. [Edge identity](ResidualComparisonCounts.lean) · [Checked density transfer](ResidualRamseyInputs.lean#L83)
+
+### Reproduce the certified exclusion
+
+Build the second-cycle modules first. The upstream source for the unrestricted degree-eight theorem is pull request #96830 at commit `8a15518cb934a85bb2f7a7aa83d90e10b64efc22`. The exact public proof body was rebuilt from physical lines 2–3579, with its original credit. The first line is the project import and the omitted tail is its submission wrapper. The replacement imports supply the same checked seven-neighbor certificate and the needed Mathlib modules. [Pinned degree-eight proof](https://github.com/shawnveltman/open-math-agents/blob/8a15518cb934a85bb2f7a7aa83d90e10b64efc22/proofs/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H1.lean#L3530)
+
+```powershell
+$swarmWorkspace = (Get-Location).Path
+$swarmScratch = Join-Path $env:TEMP 'erdos151-lean4331'
+$swarmModules = Join-Path $swarmScratch 'rooted-modules'
+$env:PATH = (Join-Path $swarmScratch 'lean-4.33.1-windows/bin') + ';' + $env:PATH
+$env:LEAN_PATH = $swarmModules
+$env:MATHLIB_CACHE_DIR = Join-Path $swarmScratch 'mathlib-cache'
+$swarmRaw = Join-Path $swarmScratch 'PinnedDegreeEight96830.lean'
+$swarmUrl = 'https://raw.githubusercontent.com/shawnveltman/open-math-agents/8a15518cb934a85bb2f7a7aa83d90e10b64efc22/proofs/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H1.lean'
+curl.exe -fsSL -o $swarmRaw $swarmUrl
+if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+if ((Get-FileHash -LiteralPath $swarmRaw).Hash -ne '45bf3cbfa99984b64d22c33d15fcd4204ee6aa1f32c71fa125cc089a0102d45c') {
+    throw 'Upstream degree-eight proof hash mismatch'
+}
+$swarmImports = @(
+    'Mathlib.Combinatorics.SimpleGraph.DeleteEdges'
+    'Mathlib.LinearAlgebra.Dimension.Constructions'
+    'Mathlib.LinearAlgebra.Dimension.StrongRankCondition'
+    'Mathlib.Algebra.Order.Field.Rat'
+    'Mathlib.Combinatorics.Enumerative.DoubleCounting'
+    'Mathlib.Data.Fin.VecNotation'
+    'Mathlib.Tactic.NormNum'
+)
+$swarmHeader = @('import RootedCertifiedLinkSeven') + @($swarmImports | ForEach-Object { "import $_" })
+$swarmLines = Get-Content -Encoding utf8 -LiteralPath $swarmRaw
+$swarmDegree = Join-Path $swarmModules 'ResidualCertifiedDegreeEight.lean'
+[IO.File]::WriteAllLines($swarmDegree, [string[]]($swarmHeader + $swarmLines[1..3578]))
+Set-Location -LiteralPath (Join-Path $swarmScratch 'mathlib4')
+lake exe cache get @swarmImports
+if ($LASTEXITCODE -ne 0) { throw 'Mathlib cache failed' }
+lake env lean "--root=$swarmModules" -o (Join-Path $swarmModules 'ResidualCertifiedDegreeEight.olean') $swarmDegree
+if ($LASTEXITCODE -ne 0) { throw 'Degree-eight proof failed' }
+foreach ($swarmName in @('ResidualComparison', 'ResidualComparisonCounts', 'ResidualRamseyInputs', 'RootedColoringLowDegree', 'ResidualCoreExclusion', 'ResidualCoreExclusionCertified')) {
+    lake env lean "--root=$swarmWorkspace" -o (Join-Path $swarmModules "$swarmName.olean") (Join-Path $swarmWorkspace "$swarmName.lean")
+    if ($LASTEXITCODE -ne 0) { throw "Check failed for $swarmName" }
+}
+$swarmAudit = Join-Path $swarmScratch 'AuditResidualCoreExclusionCertified.lean'
+@'
+import ResidualCoreExclusionCertified
+
+#print axioms Erdos151.Residual.core_degree_lt_eight_of_no_safe_nine_certified
+#print axioms Erdos151.Residual.residual_order_le_certified
+'@ | Set-Content -Encoding ascii -LiteralPath $swarmAudit
+lake env lean $swarmAudit
+```
+
+The complete source and both audit checks passed locally on Lean 4.33.1. `core_degree_lt_eight_of_no_safe_nine_certified` and `residual_order_le_certified` depend only on `propext`, `Classical.choice`, and `Quot.sound`. The former checks `hSize : r + 5 ≤ n` and `hRamsey : RamseyEightOn r` in its exact type, with neither density nor coloring assumptions. The conductor accepted the independently reviewed graph argument and its Lean assembly. [Checked declarations](ResidualCoreExclusionCertified.lean#L46)
+
+### Remaining Ramsey dependency
+
+The exclusion takes `RamseyEightOn r` explicitly. For $r=28$, the known exact result has independently verified SAT+CAS evidence. The IJCAI paper reports 41 cubes and 5.8 GiB for the $R(8,3)$ orientation. The code is public. The Lean census reduction still leaves completeness and a local compatibility certificate to supply, and the swarm did not locate a complete Lean proof of $R(3,8)\le28$ or $R(3,8)\le29$. [SAT+CAS paper](https://www.ijcai.org/proceedings/2025/0292.pdf) · [Public SAT+CAS code](https://github.com/ConDug/MathCheckRamsey) · [Lean census reduction](https://github.com/lefttosolve2/open-math-agents/pull/10294)
+
+Once the bound on $R(3,8)$ is supplied, the generic exclusion can be applied to a compatible star residual and to its enlargement by an omitted core vertex. The previously checked deletion count would then force at least 37 residual vertices at ambient orders 62–63, contradicting the order cap of 36. At ambient order 61 the boundary residual has 36 vertices. The pointwise bound gives $d_B=0$ there, so the residual itself is triangle-free. The upper bound in $R(3,9)=36$ is available through a closed Lean reduction and can supply the independent nine-set at that boundary. The star transfer is the next graph obligation. [Deletion count](Order61DeletionCount.lean) · [Closed Ramsey reduction](https://github.com/lefttosolve2/open-math-agents/pull/13293)
+
+## Fourth cycle — the order-67 written frontier
+
+The investigation now starts from the community's written frontier. Ed721 reports proofs with finite replays through order 66 and for the $H=14$ branch at orders 72 and above. The next mathematical target is the safe 14-set at order 67. The earlier threshold-13 assembly remains a separate Lean task. [Pinned community handoff](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/README.md) · [Updated swarm instructions](<Erdos 151 Swarm Handoff.md>)
+
+| Checkpoint | Result |
+|---|---|
+| Predecessor audit | `frontier67_audit` reviewed the single-exception proof, with its packing and catalogue inputs. `frontier67_replay` ran the five pinned checks against the hash-verified public inputs. All passed. |
+| Two-high argument | `frontier67_two` derived the degree-deficit restrictions and the sharpened cost for a marked high anchor. The final written proof excludes any low independent nine-set, then forces the two highs to be endpoints of a bare edge and to have bare degree six. The marked-anchor cases all fail the catalogue filter. |
+| Independent review | `frontier67_audit` verified the new analytic argument and independently enumerated the two profile collections. `frontier67_replay` independently checked the relevant catalogue rows. The coordinator reran the consolidated verifier. |
+| Integrated claim | Under the same published packing and catalogue inputs, every $K_4$-free graph on 67 vertices with at most two vertices of bare degree at least six has a safe 14-set. The result is a written proof with finite replays. [Proof and inputs](<Erdos 151 Order 67 Proof.md>) · [Verifier](Order67PackingCheck.py) |
+
+The first remaining case in this branch has three high vertices. If there are three or four, the maximum-anchor packing table forces ordinary independence nine or ten. This gives the next case split without a new enumeration. [Derivation](<Erdos 151 Order 67 Proof.md#excluding-the-marked-high-anchor>)
+
+## Fifth cycle — exactly three high vertices
+
+The swarm fixed the host order at 67, assumed no safe 14-set, and split ordinary independence nine from ten. High continues to mean ambient bare degree at least six. The previous packing and catalogue inputs remain explicit. [Three-high proof](<Erdos 151 Order 67 Proof.md#exactly-three-high-vertices>)
+
+| Checkpoint | Reviewed result |
+|---|---|
+| Maximum ten-set | `three_high_alpha10` derived the saturated-group count and independently scanned the complete $(4,4)$ catalogues at orders 12 and 13. The coordinator reproduced the arithmetic and the catalogue minima. The effective bare sum is at least 57. |
+| Low independent nine-set | `three_high_packing_replay` and `three_high_alpha9` independently checked the refined cost. At ordinary independence nine the arithmetic alone closes the low nine-set. For ordinary independence ten the extra eligibility check excludes seven profiles in a single complete catalogue row. |
+| Analytic restrictions | With low independence eight, a maximum low eight-set has at most eight degree losses to the highs. The graph argument bounds every high by seven low bare neighbors and rules out ordinary independence ten. At ordinary independence nine, a high with seven low bare neighbors has only those seven ordinary neighbors. |
+| Optimal maximum nine-set | `three_high_packing_replay` found and `three_high_alpha9` independently checked the general effective bare sum lower bound of 47. The coordinator replay verified 26 profiles at five complete catalogue rows and zero survivors. This excludes a triangle on the high vertices. |
+| Integration | `three_high_alpha10` independently audited the graph proof, including the scope of the swap optimization and the inherited catalogue floors. The established result is a written proof with finite replays. [Integrated proof and replay](<Erdos 151 Order 67 Proof.md#exactly-three-high-vertices>) · [Verifier](Order67ThreeHighCheck.py) |
+
+The remaining exactly-three-high case has ordinary independence nine and an ordinary high graph with zero, one or two edges. A maximum nine-set chosen to maximize the compatible residual either has at least two high anchors or has one high of bare degree at least seven. If that single high has bare degree seven, all eight low anchors have bare degree five and no outsider has three or more bare contacts into the nine-set. These are the current cases for the next packing argument. [Effective nine-set bound](<Erdos 151 Order 67 Proof.md#the-effective-bare-sum-of-an-optimal-nine-set-is-at-least-47>)
+
+## Sixth cycle — closure of the three-high case
+
+The three remaining high graphs are all excluded, conditional on the same packing and catalogue inputs. The new result uses a stronger count for saturated private groups and a maximum nine-set chosen to avoid one designated high. [Proof](<Erdos 151 Order 67 Proof.md#closing-the-three-high-case>)
+
+| Checkpoint | Reviewed result |
+|---|---|
+| Saturated private group | `h3_empty` derived the bound $e(R,P_i)\ge\max(z,2z-10)$ when $|P_i|=5$. An ordinarily single-contact fiber into $P_i$ is a clique of size at most two, or a pair would replace its neighbor to form a safe 14-set. |
+| Restricted swap | `h3_edge` and `h3_path` independently reproduced the four budget-47 rows and their catalogue checks. Each requires at least 14 ordinary unique contacts and has zero eligible vertices. The effective lower bound of 48 therefore works for a residual maximizer avoiding any fixed set of up to 13 vertices, provided there is a maximum nine-set in the class. |
+| Structural exclusions | The coordinator found the ordinary degree-deficit equality that rules out seven low bare neighbors. `h3_path` excluded six at the middle of the high path. All three workers reviewed the resulting case split and the independent-nine avoidance argument. |
+| Integration | For the edgeless high graph forbid any high, for the single-edge graph forbid its isolate, and for the path forbid an endpoint. Every high is individually avoidable by the 66-vertex degree-deficit argument. In each restricted case the bare sum is at most 47, below the new effective lower bound. The coordinator replay passed. |
+
+The next branch has exactly four highs and ordinary independence nine or ten. The strengthened cost also excludes a low independent nine-set with four ordinary exceptions, so the 63-vertex low induced graph has independence number eight. In the ordinary independence-nine branch, every high has at most seven low bare neighbors. A high with seven is isolated among the highs and its low bare neighborhood misses exactly three low vertices, which form a triangle. `h3_path` independently checked those deductions. [Four-high starting restrictions](<Erdos 151 Order 67 Proof.md#initial-restrictions-with-four-high-vertices>) · [Replay script](Order67SaturatedCheck.py)

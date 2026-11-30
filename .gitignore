@@ -1,0 +1,18 @@
+/Erdos 151 Research References.docx
+/open-math-agents/
+/.oma/
+/.lake/
+/.local/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.g6
+*.g6.gz
+r45extreme.tar.gz
