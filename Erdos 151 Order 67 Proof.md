@@ -9459,6 +9459,31 @@ If the partner count of $s$ is two, one of $d_1,d_2$, say $d_1$, is in just one 
 
 Thus the near ten allows at most one high with a nonbare ordinary low edge. The four-triple argument again excludes $u$. Any eight-spoke high at fourteen highs and independence ten therefore requires at least three degree-ten highs.
 
+#### Excluding the last eight-spoke high at independence ten
+
+Suppose $u$ is the sole eight-spoke high. It is pure of bare degree eight and isolated among the highs. The preceding exclusions require at least three degree-ten highs. A local ten reached from a nonadjacent holder pair at $C_u$ keeps both holders, retains six of $C_u$, and has four high anchors of total bare degree at least 37. Its selected deficit satisfies $\delta\le9$.
+
+If two selected highs have nonbare ordinary low edges, the raw sum and deficit force one of the eight profiles below. The last two entries in each row are the two highs with such edges. A degree-ten high is pure. At degree nine, every type with $c\ge5$ has only bare ordinary low edges. At $(8,7)$, appending an extra low to the bare eight makes a nine with one high and excess six. Its ten successor has at most three highs and excess at least five, so neither size can occur.
+
+With one degree-ten anchor, the other three must have degree nine. The two with nonbare ordinary low edges each cost at least three deficit units, so the degree-ten anchor has $c=4$ or 5, and the remaining degree-nine anchor has $c=6$ or 7. With two degree-ten anchors, the two others cannot both have degree nine, since they would give deficit at least ten. They must be degree nine and eight to reach 37, so the two degree-ten anchors have low-spoke counts $(5,5)$ or $(5,4)$. Three degree-ten anchors leave at most one high with a nonbare ordinary low edge.
+
+| First two types $(b,c)$ | Last two types $(b,c)$ | Deficit |
+| --- | --- | ---: |
+| $(10,5),(9,7)$ | $(9,4),(9,4)$ | 8 |
+| $(10,5),(9,7)$ | $(9,4),(9,3)$ | 9 |
+| $(10,5),(9,6)$ | $(9,4),(9,4)$ | 9 |
+| $(10,4),(9,7)$ | $(9,4),(9,4)$ | 9 |
+| $(10,5),(10,5)$ | $(9,4),(8,6)$ | 8 |
+| $(10,5),(10,5)$ | $(9,4),(8,5)$ | 9 |
+| $(10,5),(10,5)$ | $(9,3),(8,6)$ | 9 |
+| $(10,5),(10,4)$ | $(9,4),(8,6)$ | 9 |
+
+Each row has high bare sum 37, so $B=67$ and all excess four is at $u$. Each of the nine other omitted highs has at most two high crossings. The selected highs send $9+\delta$ crossings, so the omitted columns have two entries each when $\delta=9$, and one singleton with eight pairs when $\delta=8$. The replay enumerates the column multiplicities with the prescribed row sums and all bare edges between disjoint column supports. It includes $u$ as an isolated high. Every omitted non-$u$ type is bounded above by its largest compatible $b\le10$, with $c=b-d_H$ at its enumerated high bare degree $d_H$, and $c\le7$ or $c\le5$ at degree ten. At least three highs must permit degree ten. At fixed $d_H$, choosing the upper $b$ and $c$ can only help the raw sum and the effective cap.
+
+Probe each of the four chosen highs. For the first two start from its bare neighborhood. For the last two start after appending one nonbare ordinary low neighbor to the bare neighborhood. It is independent because a nonbare ordinary neighbor misses the whole bare neighborhood. At a terminal of size $n$ after $m$ further enlargements, at least $b-m$ original bare neighbors remain. If $j$ original high spokes were lost, at least $\max(0,c-m+j)$ original lows remain. The program enumerates the retained old high subsets and at most $2m$ new highs, requiring bare independence of the resulting high support. It checks the raw floor after mandatory excess, and the marked cap $5n+26+3k-r-\delta$ after shortages at other omitted highs distinct from $u$, where $k$ records whether $u$ was chosen. A bare-degree-ten probe terminates at order ten.
+
+Run `python -B Order67FourteenHighTenSingleEightCheck.py`. All 81,280 high graphs fail at least one required probe even with the optimistic omitted types. Thus each ten reached from a nonadjacent holder pair at $C_u$ has at most one high with a nonbare ordinary low edge. The [ordinary private-slot argument](#at-most-one-eight-spoke-high) uses just that constraint and the incidence bounds at $C_u$, and excludes $u$. Consequently every high has at most seven low bare neighbors at fourteen highs and independence ten. [Eight-spoke replay](Order67FourteenHighTenSingleEightCheck.py)
+
 ### Initial independence-eleven bounds at fourteen highs
 
 Assume ordinary independence eleven and fourteen highs. The low graph has independence at least seven by $17\alpha(L)\ge2|L|$. A low independent ten-set cannot enlarge to eleven, because its successor has at most two highs and $B\le67$. It would therefore be local and fail $B\le50$. If the low graph has a maximum nine-set, it meets every high. Appending a missed high makes ten with one high, whose possible eleven successor has at most three highs and $B\le73$. Thus the ten would be local and fail $B\le56$. The low nine-set consequently dominates, and its low private fibers are cliques by maximality in the low graph. The existing low-nine screen with fourteen ordinary high exceptions and zero unseen highs returns false. Hence the low graph has independence seven or eight. [Low-nine screen](Order67SaturatedCheck.py)
@@ -9558,6 +9583,42 @@ because it retains at least four marked low spokes. Reaching 63 needs that sum a
 The nine has center excess at least five and at most four highs. It needs all four to have bare degree eight to reach its floor. Every holder has a nonadjacent partner in the five-cycle, so all five have bare degree eight. None has $c=5$ (the type was excluded) or $c=6$ (these holders are outside the family). Thus they send at least twenty bare high edges in total. There are no bare high edges within the cycle since its ordinary edges have a common low neighbor. The holders ordinarily miss both old high anchors by privacy, and they miss $v$ since it is pure and they are outside its bare neighborhood. Only six highs remain to receive those edges. Each can have at most two bare neighbors in the cycle, since bare neighborhoods are independent. This would require twenty edges into at most twelve slots, a contradiction.
 
 This excludes bare degree at most eight at fourteen highs and ordinary independence eleven.
+
+#### Excluding a unique eight-spoke high at independence eleven and bare degree nine
+
+Assume an order-67 $K_4$-free graph with no safe fourteen-set, ordinary independence eleven, fourteen highs $H$, and maximum bare degree at most nine. Use the ordinary degree cap 13, local effective floors 52, 63 and 74 at orders nine, ten and eleven, and low independence at most eight from the initial fourteen-high bounds. For a high $x$, write $b_x$ for its bare degree and $c_x$ for its number of low bare neighbors. Let $u$ be the unique high with $c_u=8$. The eight-spoke bounds give that $u$ is pure with bare degree eight. Its bare neighborhood $C$ consists of eight lows, and $u$ ordinarily misses every other high.
+
+An independent set enlarges by appending a missed vertex or replacing a single anchor by a nonadjacent pair of ordinary private outsiders, unless the set is local. Thus one enlargement adds at most two highs and removes at most one previously retained spoke of a fixed omitted center. In the probes below the omitted center continues to see multiple retained spokes and cannot enter along an enlargement.
+
+##### Ordinary holder count at $C$
+
+Every independent low eight-set containing at least seven vertices of $C$ meets every high. If a high misses it, append that high to give an independent nine with one high and at least seven old spokes. At nine, ten and eleven the hypothetical chain has at most one, three and five highs respectively, and at least seven, six and five old spokes. Its raw sums are at most 49, 62 and 75, against center excess at least five, four and three. No local terminal is possible, so the high could not be appended.
+
+The 45 low outsiders of $C$ all meet it by low maximality. At each anchor the ordinary private lows form a clique of size at most two, by low maximality and $K_4$-freeness. A high **holder** at an anchor is an ordinary private high outsider other than $u$. Each holder sees all private lows of its anchor, since otherwise the one-for-one low swap would make a low eight-set retaining seven vertices of $C$ and missing this high. No slot can contain an independent triple of holders. Such a triple replaces its anchor to give ten with three highs and seven old spokes, giving $B\le62$ against $E_u\ge5$. Its eleven successor has at most five highs and at least six old spokes, giving $B\le75$ against $E_u\ge4$.
+
+The holder groups lie in triangle-free links. An anchor with two private lows has no holders, since any holder and the two adjacent lows make a $K_4$ with the anchor. With one private low, there are at most two holders, since they all see that low and would form a $K_4$ with it and the anchor if two holders were adjacent. With zero private lows, there are at most five holders by $R(3,3)=6$. Any holder whose edge to the anchor is bare is isolated in its holder group. In a three-holder group at most one has a bare edge to the anchor, or the group would be independent. In a four- or five-holder group none has one, since a bare-to-anchor holder and two nonadjacent other holders would give an independent triple.
+
+Let $q$ be the total number of low private outsiders, and let $e$ count the ordinary incidences from $C$ to its thirteen unmarked highs beyond one per high. At least $13-e$ of them are holders. The 45 low outsiders use at least $90-q$ incidences, and the high outsiders at least $21+e$, including the eight incidences at $u$. The ordinary degree sum bound 104 gives $q\ge7+e$. There are therefore at most $16-q\le9-e$ missing low-private slots. The holder count exceeds the missing-slot count by at least four.
+
+The excess of holders over missing slots at an anchor is at most three-fifths of the number of its nonbare-to-anchor holders. The positive cases are a singleton low fiber with two holders, both nonbare and contributing one excess, and empty low fibers with three, four or five holders, which have at least two, four or five nonbare holders and contribute one, two or three excess. The total surplus at least four therefore requires at least seven unmarked highs that have a nonbare ordinary low edge. At most six unmarked highs have only bare ordinary low edges.
+
+##### Effective estimates for the marked probes
+
+For a support of $n$ anchors, $t$ of them high, put $\delta=\sum_{x\text{ selected high}}(7-c_x)$ when only $c_x\le7$ highs are selected. The unmarked effective cap is
+$$
+B-E\le 5(n-t)+\sum_{x\text{ selected high}}c_x+2(14-t)=5n+28-\delta .
+$$
+To see the correct deductions when a center is omitted, at each omitted high let $a$ and $l$ be its selected bare high and low contacts. Its contribution to the high-to-high bare degree sum minus the bare excess there is $a-(a+l-2)_+$. This is at most $2-l$ and at most $a$. Thus retaining $r$ low bare spokes of an omitted center subtracts $r$ from the cap. Separately, an omitted high without bare high neighbors, such as $u$, subtracts two when it is not itself the center.
+
+Every degree-nine high with $c\ge5$ has only bare ordinary low edges. A nonbare ordinary low neighbor appends to its bare nine, producing ten with at most four highs and center excess seven, so $B\le66$. An eleven successor has at most six highs, retains at least eight old bare neighbors and fails $B\le79$ against center excess at least six. The same argument with any extra ordinary neighbor proves that $(9,7)$ and $(9,6)$ are pure. Also $(8,7)$ has only bare ordinary low edges: a nonbare ordinary low neighbor appends to its bare eight, giving nine with one high and excess six. The next two sizes have at most three and five highs, with respective excess at least five and four. The raw sums 49, 62 and 75 fail the effective floors at all three sizes.
+
+##### Excluding $(9,7)$ and finishing
+
+Suppose a high $v$ has type $(9,7)$. Its bare nine fails $B\le53$ against $E_v=7$. Its ten successor has at most four highs and fails $B\le66$ against $E_v\ge6$. Its eleven successor has at most six highs and retains at least seven original bare neighbors, so $B\ge79$ against $E_v\ge5$. This forces exactly six highs, all degree nine. Since both steps gained two highs, both old high spokes remain and the five low anchors are original low spokes. The high $u$ is omitted, of bare degree eight, and has no bare high neighbors. The marked cap is $83-5-2-\delta=76-\delta$, hence $\delta\le2$. Each selected high has $c\ge5$ and has only bare ordinary low edges. Along with $v$, there are at least seven unmarked highs with only bare ordinary low edges, contradicting the count at $C$. Consequently no $(9,7)$ exists.
+
+Finally take any nonadjacent holder pair at an anchor of $C$. Its exchange makes nine with two highs and seven old spokes, failing $B\le53$ against $E_u\ge5$. The ten successor has at most four highs and at least six old spokes, failing $B\le66$ against $E_u\ge4$. The eleven successor has at most six highs and at least five old spokes. Five highs give at most $B=75$ against $E_u\ge3$. Hence it has six highs and exactly five old spokes, with both original holders still chosen. Its high bare degree sum is at least 52, so at least four of the six have bare degree nine. The marked cap is $83-5-\delta$, hence $\delta\le4$. Without $(9,7)$ each selected degree-nine high costs at least one. Therefore exactly four are $(9,6)$, and the remaining two have $c=7$ and must be $(8,7)$ by the high bare sum of at least 52. All six selected highs have only bare ordinary low edges.
+
+Every nonadjacent pair of holders at any anchor thus has both edges to the anchor bare. A singleton low fiber cannot have two holders, who would be nonadjacent but not bare to the anchor. An empty low fiber cannot have three or more holders, since a nonadjacent pair exists in the triangle-free link and is isolated in the group, producing an independent triple with a third holder. Every group fits its missing low-private slots, contradicting the surplus at least four. This excludes the unique eight-spoke case.
 
 ### Maximum bare degree nine at fourteen highs and independence eleven
 
