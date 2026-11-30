@@ -483,3 +483,6 @@ At independence eleven with fourteen highs, every degree-eleven high needs at le
 
 
 The case of maximum bare degree at most eight is now excluded at independence twelve with fourteen highs. The seven-spoke bare isolates would force a low eight with no possible ordinary local terminal. [Degree-eight exclusion](<Erdos 151 Order 67 Proof.md#maximum-bare-degree-at-most-eight-at-independence-twelve-or-thirteen>)
+
+
+At fourteen highs, ordinary independence eleven and maximum bare degree nine, the presence of a seven-spoke degree-nine high forces at most three highs of lower bare degree. The last four-lower-degree cases reduce to 12 and 126 normalized high-graph projections, respectively, whose low-spoke incidences are impossible. [Four-lower-degree closure](<Erdos 151 Order 67 Proof.md#last-cases-with-four-lower-degree-highs-at-independence-eleven>)
