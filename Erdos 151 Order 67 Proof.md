@@ -504,6 +504,178 @@ For $p_i=2$ improve the cross cost to four in rows $(z,e)=(19,57),(19,58),(20,68
 
 The joint credit screen leaves 23 profiles at effective budget 50. For each, enumerate all actual counts $q_i$. The ordinary contact total $D=\sum_i|A_i|$ is at least $\max(z,2z-\sum_iq_i)$ and at most the sum of the conditioned link caps. The cross-cost lower bound at each group is the maximum of its prior baseline, the size-two improvement where applicable and, if $q_i>0$, the cost from the existing bound on $|T_i|$. Substitution in $2e+D+\sum_i e(R,P_i)\le13z$ excludes every assignment. This uses the earlier density inputs and requires no lookup of additional catalogue rows. [Nine-anchor verifier](Order67NineAnchorCheck.py)
 
+### The effective nine-anchor bound of 52
+
+Every maximal independent nine-set with clique ordinary private fibers has **effective bare sum at least 52**. By the bound of 51 it suffices to exclude that single remaining budget. Use $R,z,e,P_i,p_i,A_i,q_i$ as above and let $T_i$ be the vertices of $R$ ordinarily anticomplete to $P_i$.
+
+#### Numerical constraints
+
+Put $Q=\sum_iq_i$, $D=\sum_i|A_i|$, and
+$L_i=\min(z-Q+q_i,U(p_i,q_i))$. The first cap excludes
+ordinary uniques at other anchors. Maximality gives $D\ge2z-Q$, and every
+vertex other than a unique at $i$ sees another anchor, so
+$z-q_i\le\sum_{j\ne i}L_j$. Put $L=\sum_iL_i$. Let $m$ be the number
+of size-four private groups with $L_i=2$. The size-four inequality below allows at most
+$D-(2z-Q)$ of those groups can have a two-vertex link and cross cost
+$z-3$. At least $D-L+m$ have a two-vertex link. Hence the extra cross
+cost over the individual floors is at least $\max(0,2z-Q-L+m)$.
+Apply these inequalities with $2e+D+\sum_i e(R,P_i)\le13z$. Here $U(p_i,q_i)$ is the ordinary link cap from the preceding nine-anchor proof.
+
+For a size-four private group $P_i$ with a two-vertex ordinary residual link $\{x,y\}$, the linked pair is adjacent and shares another ordinary anchor besides $i$. Otherwise it could join $P_i$ and the eight other anchors safely. If $e(R,P_i)=z-3$, the three untouched residual vertices form a triangle $x,y,w$. Both edges to $w$ are internally nonbare. Each requires a common anchor to prevent a safe pair with $P_i$ and the retained anchors. The vertex $w$ cannot see any anchor seen by both $x,y$, since that would make a $K_4$. Thus each of $x,y$ has at least three ordinary anchor contacts.
+
+A vertex $x$ with exactly three ordinary anchor contacts cannot be in three such two-vertex links with $e(R,P_i)=z-3$. Its partner $y$ in the first link appears in a second link too because it must share another anchor with $x$. The third link's partner must then again be $y$, since it must appear at one of the first two anchors. Thus every anchor of $x$ is shared with $y$. The third vertex of the untouched triangle of the first group would have no permissible common anchor with $x$, a contradiction. A vertex with $d\ge4$ ordinary contacts belongs to at most $d\le2(d-2)$ of the indicated links. Counting both endpoints shows that at most $O$ two-vertex links can have cross cost $z-3$, where $O$ is the total ordinary excess above two at residual vertices.
+
+For $p_i=2$, by safe extension $\alpha(T_i)\le3$. If $T\subseteq T_i$
+has $t$ vertices, an independent pair outside $T$ must collectively
+see at least $t-8$ vertices of $T$. Nine common nonneighbors would
+contain an independent triple by $R(4,3)=9$. Similarly an independent
+triple outside $T$ must collectively see at least $t-3$ vertices of $T$,
+since four common nonneighbors would contain an independent pair.
+These give bounds on crossing incidences. The complete $(4,4)$
+density floors are 50 and 60 at orders 15 and 16. Every order-17
+$(4,4)$ graph is 8-regular by $R(3,4)=R(4,3)=9$, so has 68 edges.
+
+- At $z=18,e\le52$ the cost is at least four. An untouched fifteen-set
+  leaves at most two edges involving its three outsiders. They contain
+  a nonadjacent pair, which would need seven edges to the untouched set.
+- At $z=19,e\le61$ the cost is at least five. An untouched fifteen-set
+  $T$ leaves at most eleven edges involving its four outsiders. An
+  independent triple outside would need twelve crossing edges. Two
+  disjoint independent pairs outside would need fourteen crossings.
+  Thus the four-vertex complement is triangle-free with matching
+  number one. It is nonempty by $K_4$-freeness and hence a star.
+  The outside graph is a triangle and a vertex $a$ missing $k$ triangle
+  vertices, $1\le k\le3$. At most $5+k$ crossing edges are available.
+  If $k=1$, even the one nonadjacent pair needs seven crossings. If
+  $k=2$, all seven crossings must come from $a$ to supply seven for
+  both pairs. If $k=3$, there are at most eight crossings. The three
+  inequalities $d_T(a)+d_T(b)\ge7$, one for each nonneighbor $b$ of
+  $a$, force $d_T(a)\ge7$. In either remaining case some triangle
+  vertex sees neither $a$ nor $T$. Then $T+a$ has independence at
+  most three and at most 58 edges, below the order-16 floor of 60.
+- At $z=20,e\le70$ the cost is at least five. An untouched sixteen-set
+  leaves at most ten edges involving its four outsiders. Their
+  complement is again a nonempty star, since an independent triple
+  would need thirteen crossings and two disjoint independent pairs
+  would need sixteen. The outside triangle consumes at least three
+  edges. At most seven crossings remain, but a nonadjacent outside
+  pair needs eight.
+- At $z=21,e\le79$ the cost is at least five. An untouched seventeen-set
+  leaves at most eleven edges involving its four outsiders. Their
+  complement is again a nonempty star, since an independent triple
+  would need fourteen crossings and two disjoint independent pairs
+  would need eighteen. The outside triangle leaves at most eight
+  crossings, but a nonadjacent outside pair needs nine.
+
+#### Exact induced-residue constraints
+
+An edge $xy$ of $R$ with an internal triangle witness and an independent
+triple in its common nonneighbors must have a common ordinary anchor.
+Otherwise, the endpoints, triple and all nine anchors form a safe
+fourteen-set. The residual part has only the edge $xy$, which is
+ambient nonbare by the internal triangle witness. Cross edges are
+nonbare by residue compatibility. A cross triangle would need both
+endpoints and a common anchor.
+
+An ordinary unique cannot have two adjacent neighbors each joined to it
+by such a forced edge. All three would lie in the same triangle-free
+anchor link. Count possible unique candidates by this test. Separately
+enumerate the minimum number of vertex deletions hitting every
+independent four-set of $R$, which lower-bounds every size-two cross
+cost. The candidates and costs eliminate all profiles in the nine
+available catalogue rows without any swap hypothesis.
+
+| $z,e$ | Graphs |
+| --- | ---: |
+| $17,41$ | 5 |
+| $17,42$ | 226 |
+| $18,50$ | 326 |
+| $18,51$ | 29,160 |
+| $19,57$ | 1 |
+| $19,58$ | 1 |
+| $20,68$ | 2,016 |
+| $21,77$ | 83 |
+| $22,88$ | 3 |
+
+The numerical screen first reduces 199 profiles to 36 across eleven rows. The archive provides complete sets at the nine included edge counts and excludes 33 profiles. The other two rows are handled below. [McKay's Ramsey data](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html)
+
+##### The row $(20,71)$
+
+Numerical equality in both profiles gives cost three for every size-two
+group. Its untouched seventeen-set has 68 edges. A nonadjacent pair
+among the three outsiders would need nine crossing edges, with only
+three edges available. Hence the outsiders form a triangle, anticomplete
+to the seventeen-set, a $(4,4)$ graph $F$.
+
+Deleting a vertex from $F$ gives one of the two complete size-16
+catalogue graphs. The deleted vertex must have been joined exactly
+to the degree-seven vertices, by 8-regularity. The replay checks the
+unique valid $(4,4)$ extension and verifies that its disjoint union
+with the triangle has no ordinary-unique candidates by the forced
+edge test.
+
+With $Q=0$, the only numerical profile has five size-two, one size-three
+and three size-four groups. Equality gives untouched sizes seventeen
+and eight for the first two kinds. These untouched sets must lie in
+$F$. A size-two untouched set meeting both components has independence
+at most two in its $F$ part, so size at most $8+3=11$. A size-three
+untouched set meeting both components has independence at most one in
+each part, so size at most $3+3=6$. Thus only the three size-four
+anchors can see the triangle. Every triangle vertex needs two
+contacts and each such link has cap two, so all three links must
+be pairs in the triangle. Each pair needs a common retained anchor,
+otherwise the pair, its private group and the eight retained anchors
+form a safe fourteen-set. The common anchor must be another of the
+three, with identical link. Three pairs that each have a duplicate
+cannot cover all three vertices.
+
+##### The row $(19,59)$
+
+The only profile has three size-one and six size-four groups. The arithmetic requires at least four ordinarily unique vertices at size-four groups.
+
+Suppose a residue edge is internally nonbare and is not forced in the
+sense above. Deleting it keeps independence at most four. Any new
+independent five-set would contain both endpoints and an independent
+triple in their common nonneighbors, the criterion for being forced.
+Deleting preserves $K_4$-freeness and gives the unique graph in the
+complete $(19,58)$ row. The replay adds each of its 113 missing edges.
+Of those additions, 57 give a $K_4$ and 56 have no possible ordinary
+unique vertex by the forced edge test. Both outcomes are impossible.
+
+Thus every internally nonbare edge is forced. A size-four ordinary
+unique $x$ has singleton link by the $q_i=1$ cap, so it is incident
+to no forced edge. Its entire neighborhood in $R$ therefore consists
+of internally bare edges, and is independent. Its degree is at most
+four. Its nonneighbors other than itself induce a graph of independence
+at most three.
+
+- If its degree is at most two, choose sixteen nonneighbors, which
+  already have at least 60 edges.
+- At degree three the fifteen nonneighbors have at least 50 edges.
+  Those missing all three spokes form a clique, because a nonadjacent
+  pair with the three spokes would give an independent five-set.
+  Thus at least twelve of the nonneighbors see a spoke. This gives at
+  least $50+12+3=65$ edges.
+- At degree four the fourteen nonneighbors have at least 41 edges.
+  Each sees at least one of the four independent spokes. A sole-spoke
+  fiber is a clique, because a nonadjacent pair could replace that
+  spoke to give an independent five-set. It has size at most two
+  by $K_4$-freeness with the spoke. The fourteen vertices therefore
+  have at least $28-8=20$ edges to the spokes, giving at least
+  $41+20+4=65$ edges.
+
+All possibilities contradict $e=59$.
+
+#### Replay
+
+    python -B Order67NineAnchor52Check.py R45EXTREME_ARCHIVE R44_DIRECTORY
+
+The replay checks the archive hash, row availability and counts, all
+nine included rows, the order-17 component from the checked
+sixteen-vertex input, and all one-edge additions to $(19,58)$. It also validates the complete order-14 through order-16 density inputs. [Replay](Order67NineAnchor52Check.py)
+
+### The ten- and eleven-anchor bounds
+
 Every maximal independent ten-set with clique ordinary private fibers has **effective bare sum at least 62**. For each anchor $i$, the set $R\cap N_G(i)$ is triangle-free and anticomplete to $P_i$, by the bare edges from $i$ to $P_i$. An independent $(5-p_i)$-set in this link would extend $P_i$ and the other nine anchors to a safe 14-set. For $p_i=0,1,2,3,4$ the link therefore has at most $13,8,5,2,0$ vertices respectively, using $R(3,5)=14$, $R(3,4)=9$, $R(3,3)=6$ and $R(3,2)=3$. If $c_j$ counts the size-$j$ private groups, the ordinary unique count is at most $2(c_0+c_1+c_2)+c_3$. Comparing the resulting lower and upper bounds on all ordinary anchor contacts gives
 $$2z\le15c_0+10c_1+7c_2+3c_3.$$
 
@@ -521,7 +693,7 @@ The [seven-high replay](Order67SevenHighCheck.py) finds 20 profiles at budget at
 
 Assume $I$ is a maximal independent ten-set with clique ordinary private fibers in a $K_4$-free order-67 graph without a safe fourteen-set. Let $R$ be its compatible residue of order $z$ with $e$ edges. Its independence is at most three because an independent four-set there would extend $I$. Write $P_i$ for the bare-private groups and $p_i=|P_i|$. Write $A_i=N(i)\cap R$ for ordinary anchor links and $q_i$ for the number of ordinarily unique residual vertices at $i$.
 
-The ten-anchor joint link cap conditional on $q_i$ gives the vectors $(13,9,7),(8,6,4),(5,3,2),(2,1),(0)$ for $p_i=0,1,2,3,4$. As in the nine-anchor argument, every edge of the triangle-free link $A_i$ is nonbare through $i$ and an ordinarily unique residual vertex misses all other anchors. An ordinary independent $(5-p_i-q_i)$-set in $A_i$ after deleting the unique fiber would be a safe extension with that fiber, $P_i$, and the nine retained anchors. The degree budget uses $D=\sum_i |A_i|\ge\max(z,2z-\sum_iq_i)$ and $2e+D+\sum_i e(R,P_i)\le13z$. Applying the conditioned cross costs and the residual edge floors of 9, 14, 19, 26, 33, 41, 50 at orders 9 through 15 gives the seven profiles in the replay. The verifier checks the pinned catalogue bytes, counts and density floors at all seven orders. [Ten-anchor verifier](Order67TenAnchorCheck.py) ? [McKay's complete (4,4) catalogues](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html#r44)
+The ten-anchor joint link cap conditional on $q_i$ gives the vectors $(13,9,7),(8,6,4),(5,3,2),(2,1),(0)$ for $p_i=0,1,2,3,4$. As in the nine-anchor argument, every edge of the triangle-free link $A_i$ is nonbare through $i$ and an ordinarily unique residual vertex misses all other anchors. An ordinary independent $(5-p_i-q_i)$-set in $A_i$ after deleting the unique fiber would be a safe extension with that fiber, $P_i$, and the nine retained anchors. The degree budget uses $D=\sum_i |A_i|\ge\max(z,2z-\sum_iq_i)$ and $2e+D+\sum_i e(R,P_i)\le13z$. Applying the conditioned cross costs and the residual edge floors of 9, 14, 19, 26, 33, 41, 50 at orders 9 through 15 gives the seven profiles in the replay. The verifier checks the pinned catalogue bytes, counts and density floors at all seven orders. [Ten-anchor verifier](Order67TenAnchorCheck.py) · [McKay's complete (4,4) catalogues](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html#r44)
 
 In the following let $\delta_i$ be the cross cost above the baseline. Groups of size two have baseline $\max(0,z-8)$. For the residues here their extra cost is at least two if they host one ordinarily unique vertex and three if they host two, by the inherited untouched bounds six and five. A size-three group has baseline $z-3$ and extra cost at least one if it has an ordinarily unique vertex. A size-four group dominates the residue and its anchor has no ordinary residue neighbors. Every pair of neighbors of a size-three anchor needs another common anchor. Such a pair must be adjacent, since it could otherwise join $P_i$ and the retained anchors safely. Its edge is nonbare through $i$. With no other common anchor, dropping $i$ and adding $P_i$ and the pair would give a safe fourteen-set.
 
@@ -1517,21 +1689,21 @@ A degree-nine five-spoke hub has no $c=6$ spoke either. Use the preceding $A,C,K
 
 #### Excluding bare degree nine
 
-For a maximum nine-set $I$, write $O$ for the ordinary excess above two contacts per outsider, $p$ for the number of degree-nine anchors, and $Delta=sum_{iin I}(13-d_G(i))$. Those $p$ anchors are pure, so their independent neighborhoods allow at most one ordinary private vertex each. Every other anchor allows at most two. The degree sum is therefore at least $2cdot58-(18-p)+O=98+p+O$ and at most $117-Delta$. In particular
-[
-Delta+p+Ole19.
-]
+For a maximum nine-set $I$, write $O$ for the ordinary excess above two contacts per outsider, $p$ for the number of degree-nine anchors, and $\Delta=\sum_{i\in I}(13-d_G(i))$. Those $p$ anchors are pure, so their independent neighborhoods allow at most one ordinary private vertex each. Every other anchor allows at most two. The degree sum is therefore at least $2\cdot58-(18-p)+O=98+p+O$ and at most $117-\Delta$. In particular
+$$
+\Delta+p+O\le19.
+$$
 Every pure degree-nine anchor costs five units, from its degree deficit and smaller private fiber. Every bare-degree-eight anchor costs at least three, from its ordinary degree bound ten.
 
-Suppose $u$ is a pure four-spoke hub and take $I=N_b(u)$. Its five low anchors give $Ble25+9p+8(4-p)=57+p$, and $u$ accounts for seven units of both bare and ordinary excess. At $p=0$ the effective bound is only 50. At $p=1$ the other three high anchors must all have bare degree eight to reach 51. The ordinary cost is at least $5+3cdot3+7=21$. At $p=2$, at least one other high anchor must have bare degree eight, since two of degree at most seven would give $B-Ele25+18+14-7=50$. The ordinary cost is then at least $10+3+7=20$. At $pge3$ the pure anchors and $u$ already cost at least 22. This rules out four spokes.
+Suppose $u$ is a pure four-spoke hub and take $I=N_b(u)$. Its five low anchors give $B\le25+9p+8(4-p)=57+p$, and $u$ accounts for seven units of both bare and ordinary excess. At $p=0$ the effective bound is only 50. At $p=1$ the other three high anchors must all have bare degree eight to reach 51. The ordinary cost is at least $5+3\cdot3+7=21$. At $p=2$, at least one other high anchor must have bare degree eight, since two of degree at most seven would give $B-E\le25+18+14-7=50$. The ordinary cost is then at least $10+3+7=20$. At $p\ge3$ the pure anchors and $u$ already cost at least 22. This rules out four spokes.
 
-The remaining pure highs have five high bare spokes and four low bare neighbors. They are pairwise nonadjacent, since each of their spokes has five low bare neighbors. Fix one such hub $u$, and take $I=N_b(u)$. Its five high anchors $S$ are nonpure and each has $c=5$. The four highs $W$ outside $S+u$ each have at least two bare contacts into $S$. For $sin S$, let $k_s$ count its bare neighbors in $W$. Then $b(s)=6+k_s$, $0le k_sle2$, and $sum_s k_sge8$.
+The remaining pure highs have five high bare spokes and four low bare neighbors. They are pairwise nonadjacent, since each of their spokes has five low bare neighbors. Fix one such hub $u$, and take $I=N_b(u)$. Its five high anchors $S$ are nonpure and each has $c=5$. The four highs $W$ outside $S+u$ each have at least two bare contacts into $S$. For $s\in S$, let $k_s$ count its bare neighbors in $W$. Then $b(s)=6+k_s$, $0\le k_s\le2$, and $\sum_s k_s\ge8$.
 
-The number of ordinary low neighbors of $s$ is at most 10, 7 or 5 according as $k_s=0,1,2$. Its nonbare low neighbors all miss $N_b(s)$. At $k_s=0$, an independent triple of them could join the bare six-neighborhood and give a nine-set with at most one high and $Ble49$. Thus they form a triangle-free graph with independence at most two and number at most five. At $k_s=1$, a nonadjacent pair could join the bare seven-neighborhood and give $Ble35+18=53,E_sge5$. Thus they form a clique of size at most two. At $k_s=2$, one nonbare low neighbor could join the bare eight-neighborhood to give a nine-set with three highs and $E_sge6$. If at least one high anchor is nonpure, then $Ble30+9+9+8=56$. If all three high anchors are pure, the ordinary budget is violated by $5cdot3+Oge15+6$. Both are impossible. Therefore the total ordinary low degree of $S$ is at most $sum_s(10-2k_s)le34$.
+The number of ordinary low neighbors of $s$ is at most 10, 7 or 5 according as $k_s=0,1,2$. Its nonbare low neighbors all miss $N_b(s)$. At $k_s=0$, an independent triple of them could join the bare six-neighborhood and give a nine-set with at most one high and $B\le49$. Thus they form a triangle-free graph with independence at most two and number at most five. At $k_s=1$, a nonadjacent pair could join the bare seven-neighborhood and give $B\le35+18=53,E_s\ge5$. Thus they form a clique of size at most two. At $k_s=2$, one nonbare low neighbor could join the bare eight-neighborhood to give a nine-set with three highs and $E_s\ge6$. If at least one high anchor is nonpure, then $B\le30+9+9+8=56$. If all three high anchors are pure, the ordinary budget is violated by $5\cdot3+O\ge15+6$. Both are impossible. Therefore the total ordinary low degree of $S$ is at most $\sum_s(10-2k_s)\le34$.
 
 Write $O_W$ for the ordinary excess contributed by $W$ in $I=N_b(u)$. The ordinary degree sum is at least $98+7+O_W$ because $u$ sees all nine anchors. The four low anchors contribute at most 52, and the high anchors contribute five ordinary contacts to $u$ and at most $8+O_W$ to $W$. Their ordinary low degrees must therefore sum to at least $105-52-5-8=40$, contradicting the upper bound 34. This excludes bare degree nine.
 
-The earlier marked check of the one-hub case and the nonadjacent two-hub case is independently replayable using the pinned $(4,4)$ catalogues. [Marked replay](Order67MarkedNineCheck.py) ? [Catalogue data](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html#r44)
+The earlier marked check of the one-hub case and the nonadjacent two-hub case is independently replayable using the pinned $(4,4)$ catalogues. [Marked replay](Order67MarkedNineCheck.py) · [Catalogue data](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html#r44)
 
 #### The cone at $b\le8$
 
@@ -1552,9 +1724,9 @@ Let $b(u)=8$, $N=N_b(u)$ and $t=|N\cap H|$. For $t=3$, an extension of $N$ by a 
 The ordinary private count on this $N$ is at least 20 plus the sum of the ambient degree deficits of its anchors. A nonadjacent private pair cannot consist of two lows, since swapping it in gives $B\le54,E_u\ge5$. Thus each fiber has at most two lows and there are at most six high private vertices, bounding the total by 22. The sum of the intrinsic deficits is at most two, so none of the three high spokes has bare degree eight, which would contribute at least three. Now a private pair swap at a high anchor has $B\le25+14+16=55$ and $E_u\ge5$, even with two new highs. At a low anchor, a pair with exactly one high gives $B\le25+21+8=54$ and $E_u\ge5$. Consequently every high fiber is a clique, and in each low fiber every low member is adjacent to every other member. A low fiber with two lows cannot contain a high, since the fiber is triangle-free. With one low it can hold at most two highs, which are independent. With no low it can hold at most five highs, since any independent triple in the fiber could replace its anchor to give independence ten. In each of these cases the excess in size above two is at most three fifths of the number of high members. Summing over the fibers, at most six high outsiders allow total excess at most three, so the private count is at most 19. This excludes $t=3$.
 
 When $t=4$, a low extension likewise requires all four selected highs to have bare degree eight, because $B\le57,E_u\ge6$. They have ordinary degree ten and high degree sum at least 16. The same upper bound $12+O-r_L$ is now at most 15 since $r_L\ge4$. To analyze a high extension, use the following ordinary contact bound for any independent nine-set $I$ with $j$ highs, where an omitted high $u$ sees at least $r_L$ of its low anchors and at least two anchors in all. The ordinary degree sum is at most $13(9-j)+\sum_{s\in I\cap H}\ell(s)+2(9-j)+a+(O-O_u)$, where $a$ is the number of selected highs adjacent to $u$. The $2(9-j)$ accounts for the other omitted highs and the excess bound there. Since $O_u\ge a+r_L-2$, comparison with $98+O$ gives
-\[
+$$
 \sum_{s\in I\cap H}\ell(s)\ge15j-39+r_L.
-\]
+$$
 In a high extension at $t=4$, this is at least 40 for $j=5,r_L=4$. The bare deficit $F=\sum_{s\in I\cap H}(8-b(s))$ is at most three, since $B\le60-F$ and $E_u\ge6$. The exclusion of three-spoke degree-eight highs gives $\ell(s)\le6$ for $b(s)=8$, since $c_s\le4$ and at most two extra ordinary neighbors are possible. Combining with the established low-neighbor bounds gives $\sum\ell(s)\le6j+3F\le39$, a contradiction. Thus a four-spoke $N$ admits no extension and its hub has ordinary degree eight, with exactly four ordinary low neighbors.
 
 Every degree-eight high now has $\ell(s)\le5$: four-spoke highs have four, and with at least five spokes there are at most three bare low neighbors and two additional ordinary neighbors. Together with the bounds at bare degrees six and seven this gives $\ell(s)\le5+3(8-b(s))$ for all highs. If a nine-set $I$ retains $r\ge7$ neighbors of a degree-eight high $u$ from $N_b(u)$, then $E_u\ge r-2$ and $B\le45+3j-F$, hence $F\le3j-r-4$. It follows that $\sum_{s\in I\cap H}\ell(s)\le5j+3F\le14j-33$. The ordinary lower bound is $15j-39+r_L$, with $r_L$ the number of those retained neighbors in $L$. Since $j+r_L\ge r\ge7$, the lower bound exceeds the upper bound. Therefore $N_b(u)$ dominates $G-u$ with clique ordinary private fibers, as any extension or nonadjacent private pair swap would retain at least seven of its members. Its private count is at least 20 by the losses to $u$ but at most 16 by the clique fibers. This rules out bare degree eight when all bare degrees are at most eight.
@@ -1590,3 +1762,25 @@ If the high graph is edgeless, fix $u$ and its six low bare neighbors $C$. Delet
 For this new eight-set all $T$ contact sums are at most seven. Sum seven would fill the deficit with a singleton, impossible, so all sums are at most six. If sum six occurs, the multi-contact highs consist of two doubles or one triple; deleting the multis and the appropriate number of singles gives $q\ge15$, so the included singles share their anchor. Varying the singles shows all share that anchor, and an independent pair survives in $K$. Otherwise all $T$ sums are at most five. If one double exists, it is the only multi-contact high. Deleting it with any three singles gives $q\ge14$ so those three can have at most two sole anchors, hence all singles use at most two. One cluster retains an independent pair. If all are singleton, $q\ge13$ forces no four distinct sole anchors, hence globally at most three. There are nine other highs, so some cluster has size at least three. A four-high deletion can leave two of them. Each case violates the clique-private condition. Thus all-degree-six is impossible and the branch $b\le7$ is closed.
 
 Combining the independence-nine argument with the exclusions at independence ten through thirteen closes the ten-high case. Under the stated predecessor and catalogue inputs, every $K_4$-free graph on 67 vertices with at most ten vertices of bare degree at least six has a safe 14-set. In a counterexample to the order-67 statement, at least eleven vertices have bare degree at least six.
+
+## First restrictions for eleven highs
+
+In this section let $|H|=11$ and $|L|=56$. We continue to assume there is no safe fourteen-set.
+
+### Ordinary independence nine
+
+The low graph has ordinary independence at least seven by the ordinary private-fiber degree bound. It cannot contain an independent nine-set, since that would have bare sum at most 45. We first rule out $\alpha(L)=7$ using the effective nine-anchor floor of 52.
+
+In this setting a low independent seven-set $J$ has ordinary deficit at most seven, since its private count is at least $7+D$ and at most 14. If $J$ retains $r\ge3$ bare neighbors of a high $u$, then it meets at most $7-(r-1)$ distinct highs. The missed set $W$ of highs therefore has size at least $r+3\ge6$ and independence at most two. Appending any ordinary nonadjacent pair from $W$ makes a maximum nine-set with $B\le53$ and $E_u\ge r-2$. If $r\ge4$, the effective sum is at most 51. If $r=3$, both members of every such pair must have bare degree nine to reach 52. A degree-nine high is pure because its additional ordinary neighbor would miss all nine bare neighbors. Thus every nonuniversal vertex of $W$ is pure. If $W$ has a universal vertex, the other nonuniversal vertices form an independent set because their edges to it are bare. There are at most three universal vertices by $K_4$-freeness, so at least three nonuniversal vertices give a contradiction. If there is no universal vertex, all of $W$ is pure and $W$ is triangle-free, so $R(3,3)=6$ gives independence at least three. In all cases no low seven-set retains three low bare neighbors of any high.
+
+Take any triple $C$ of low bare neighbors of a high $u$. The lows outside $C$ missing all of $C$ have independence at most three, hence order at most 17. The three anchors can cover at most $3\cdot12=36$ other lows, since each sees $u$. Equality holds as $56=3+36+17$. Thus every anchor has exactly 12 low neighbors and their low neighborhoods are pairwise disjoint. If a fourth low bare neighbor $x$ of $u$ exists, this holds for each triple containing $x$ and a member of $C$. Hence all 12 low neighbors of $x$ lie in the 17 lows missing $C$. The neighborhood there is triangle-free with independence at most three, so $R(3,4)=9$ limits it to eight vertices. Therefore every high has at most three low bare neighbors when $\alpha(L)=7$.
+
+A bare-degree-nine high would then have at least $t=6$ bare high spokes. Its bare nine-neighborhood would have effective sum at most
+$$
+  5(9-t)-(9-t)+3t+2(10-t)+2=58-3t,
+$$
+using at most three bare low contacts per high anchor and a cap of two per omitted high. The subtracted contacts are the low anchors' edges to the hub, already included in its capped contribution of two. This contradicts 52. Now all bare degrees are at most eight. Any maximum low seven-set misses at least four highs by the deficit bound. Two nonadjacent missed highs appended to it give $B\le35+16=51$. This proves $\alpha(L)=8$.
+
+Every low independent eight-set meets all highs, since appending a missed high would give $B\le49$. Its ordinary deficit in $L$ satisfies $q\ge D-8$. Suppose it retains $r\ge5$ low bare neighbors of $u$. Among the ten other highs $W$, no two nonadjacent sole holders can replace their common anchor: the resulting nine-set would retain at least four bare neighbors of $u$ and give $B\le53,E_u\ge2$. Any ordinary private low swap still gives a low eight-set and so meets all highs. Therefore the missing-slot cap applies to the sole holders. If $a$ is the number of contacts to $W$ beyond the first per high, at least $10-a$ of them are singleton. The losses give $D\ge r+10+a$, hence at most $24-D\le9-a$ missing slots. No low eight-set can retain five low bare neighbors of a high.
+
+In particular a high cannot have eight low bare neighbors. If $C$ is a set of seven low bare neighbors of a high $u$, it dominates $L$ with clique private fibers, since any extension or nonadjacent private-pair swap would give a low eight-set retaining at least six of $C$. The seven anchors supply at most 84 ordinary low contacts, and covering 49 outsiders with at most 14 ordinary uniques requires at least 84. Each anchor has exactly 12 low neighbors and its only high neighbor is $u$. Two nonadjacent vertices from $H-u$ therefore extend $C$ to a nine-set with $B\le53,E_u\ge5$. This excludes seven low bare neighbors. So for eleven highs and ordinary independence nine, the low graph has independence eight and every high has at most six low bare neighbors.
