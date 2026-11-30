@@ -375,7 +375,7 @@ At ordinary independence thirteen, the high graph reductions leave six, seven or
 
 At independence ten, the largest low bare degree must be exactly six and every bare degree is at most nine. The proof distinguishes the remaining profiles by whether a six-spoke vertex has bare degree nine. [Independence-ten proof](<Erdos 151 Order 67 Proof.md#independence-ten-with-twelve-highs>)
 
-At independence eleven, eight low bare neighbors are excluded, and so is the case where every high has at most six low bare neighbors. The finite high-support replay leaves zero markings. The case with a high having seven low bare neighbors is still under investigation. [Independence-eleven proof](<Erdos 151 Order 67 Proof.md#independence-eleven-with-twelve-highs>) · [Support replay](Order67TwelveHighSupportCheck.py)
+At independence eleven, eight low bare neighbors are excluded, and the finite high-support replay leaves zero markings when every high has at most six. The remaining branch has a seven-spoke high. Its possible private-fiber distributions contradict the effective ten-anchor bound. These arguments close independence eleven. [Independence-eleven proof](<Erdos 151 Order 67 Proof.md#independence-eleven-with-twelve-highs>) · [Support replay](Order67TwelveHighSupportCheck.py)
 
 At independence twelve, the branch with no eight-spoke highs is closed. Every maximum twelve-set in this branch must contain all seven-spoke highs. Ordinary private-fiber capacity excludes the presence of any other highs, and the case where all twelve have seven low bare neighbors fails the low private-fiber count. [Independence-twelve proof](<Erdos 151 Order 67 Proof.md#independence-twelve-without-eight-spoke-highs>)
 
