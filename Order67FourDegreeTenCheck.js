@@ -1,5 +1,7 @@
 // Exact-four checks for two disjoint degree-ten edges and for a four-vertex path.
-const independenceEleven = process.argv.includes("--independence-eleven");
+const independenceElevenWithoutSevenSpokes = process.argv.includes("--independence-eleven");
+const independenceEleven = independenceElevenWithoutSevenSpokes ||
+  process.argv.includes("--independence-eleven-seven-spoke");
 const N=13, all=(1<<13)-1, H=[...Array(N).keys()];
 const counts=Array.from({length:all+1},(_,m)=>m.toString(2).replaceAll("0","").length);
 const nodes=Array.from({length:all+1},(_,m)=>H.filter(v=>m&(1<<v)));
@@ -90,7 +92,7 @@ function screenMatching(hubSpokes) {
     stage.bareGraphs++;
     function maxB(v){
       const d=counts[A[v]];
-      return Math.min(9,d+(!independenceEleven&&d<=1?7:6));
+      return Math.min(9,d+(!independenceElevenWithoutSevenSpokes&&d<=1?7:6));
     }
     for(const v of others){b[v]=maxB(v);c[v]=b[v]-counts[A[v]];}
     if(!hubs.every(capAtHub))return;

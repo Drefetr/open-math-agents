@@ -2,7 +2,7 @@
 
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
-**Result.** Under the published packing and Ramsey catalogue inputs below, a graph with $\beta(G)\le13$ must have at least thirteen high vertices. At exactly thirteen highs, the only remaining profile has ordinary independence eleven, maximum bare degree ten, and at least one seven-spoke high. Every seven-spoke high in that profile has bare degree seven or eight. The proof uses written arguments and finite replays. The exclusions hold for either outcome of the $H(67)=14$ test.
+**Result.** Under the published packing and Ramsey catalogue inputs below, a graph with $\beta(G)\le13$ must have at least thirteen high vertices. At exactly thirteen highs, the only remaining profile has ordinary independence eleven, maximum bare degree ten, and at least two seven-spoke highs of bare degree seven or eight. Each degree-ten high has at most four low bare neighbors. The proof uses written arguments and finite replays. The exclusions hold for either outcome of the $H(67)=14$ test.
 
 ## Inputs from the written frontier
 
@@ -5381,6 +5381,163 @@ The [isolated seven-spoke replay](Order67ElevenIsolatedSevenSpokeCheck.js) lists
 | 7 | 22 | 198 | 0 |
 
 Run `node Order67ElevenIsolatedSevenSpokeCheck.js` to reproduce the enumeration. Together with the five-spoke degree-ten exclusion, this rules out the sole seven-spoke isolate.
+
+#### Excluding five low spokes at degree ten with seven-spoke highs
+
+Assume the thirteen-high setup, ordinary independence eleven, no $A=(9,7)$, $b\le10$, and $c\le5$ at degree ten. The types are $V=(8,7)$, $P=(10,5)$, $X=(10,4)$, $Y=(10,3)$, $D=(9,6)$, $R=(9,5)$, and $Q=(8,6)$. Write $Z$ for the set of highs of low bare degree seven and $g=|Z|$. Every $Z$ is a $V$ with one high bare edge, or a $(7,7)$ with none. At least one $P$ exists. The proof at $g=1$ uses the preceding exclusion when the unique seven-spoke high is $(7,7)$.
+
+##### Bound on the seven-spoke class
+
+The bound without $A$ gives $b\le8+(7-c)$, so $B\le5n+3t+\delta$ for $t$ high anchors with $\delta=\sum(7-c)$. The marked effective cap is $5n+26-\delta-r$ about a hub retaining $r$ low bare spokes, minus one more per unit of high crossing shortage below two at any other omitted high. Every omitted $Z$ costs at least one such shortage, or two if it receives no high crossing.
+
+A bare ten at $P$ is local and $P$ is pure. An eleven successor keeps at least four old lows and nine original bare neighbors, so $\delta\le3$, $t\le7$, and $B\le79$ against named excess seven. Appending a nonbare extra similarly fails. The local ten has five high spokes of bare sum at least 46, so $\delta\ge6$. If $k$ of its high neighbors are $V$ and $m$ have bare degree ten, their raw sum is at most $45+m-k$, so $m\ge k+1$ and $k\le2$. The ten's effective allowance gives $\delta+g-k\le8$.
+
+Consequently $g\le4$. If $g=4$, every $P$ requires two $V$ and three degree-ten neighbors, all $P$ by $\delta=6$. At least four $P$ need distinct pairs of $V$ leaves. If $g=3$, every $P$ needs a $V$. A $P$ with two leaves requires three degree-ten neighbors of total deficit at most seven, at least two of which are $P$. These three hubs would need four distinct leaves. Hence at $g=3$ every $P$ has one $V$, exactly two other $P$ and two $D$ in its high neighborhood, by the raw requirement and $\delta=6$. Their distinct leaves allow at most three $P$, so the required pairwise bare adjacency would form a triangle. Thus $g\le2$.
+
+##### Excluding two seven-spoke highs
+
+A $P$ with no $V$ neighbor has five non-$Z$ spokes, high bare sum 46, and $\delta=6$, so its high neighborhood is exactly one $P$ and four $D$. Its raw bound is 71, with all excess at the named $P$. The two omitted $Z$ consume at least two shortages, exhausting the marked allowance; both are $V$ and each receives one crossing, while all other omitted highs receive exactly two. In particular both leaf centers are selected.
+
+Suppose a $P=p$ has two $V$ neighbors. Its other three high spokes all have degree ten, at least one of type $P$ by $\delta\le8$. Any $P$ mate of $p$ has no $V$ neighbor, as the two $V$ are attached to $p$; its five high neighbors are $p$ and four $D$. The groups of four $D$ of two such mates overlap in exactly one vertex. Indeed in the bare ten of one of them the other is omitted and receives one crossing from $p$ and exactly one from the four $D$. These four-element groups lie in the seven omitted highs of the bare ten at $p$. Hence there cannot be three groups, since three with pairwise overlaps one have union at least nine. If there are two groups, they cover those seven omitted highs; the third degree-ten mate of $p$ has at least five neighbors among these seven but meets each group in just one, by the same capped count at both $P$ mates. If there is only one $P$ mate, the two others are $X$ by $\delta\le8$, attaining eight. Then every omitted high at $p$ receives exactly two crossings. The four $D$ neighbors of the $P$ mate each see that mate, and thus need another crossing from the two $X$. Each $X$ can meet only one of those four, since the bare ten of the $P$ mate already gives that $X$ a crossing from $p$. These contradictions exclude two $V$ leaves at one $P$.
+
+If one $Z$ is isolated in the high bare graph, a $P$ with no $V$ neighbor fails the exact coverage above. Thus every $P$ has the only possible $V$ as a neighbor. Its bare ten then leaves the isolate omitted with shortage two, forcing $\delta\le6$. The selected types are $V+2P+2D$, needing two more $P$, though the sole $V$ cannot be a leaf at more than one hub. So both $Z$ are $V$.
+
+If no $P$ has a $V$ leaf, every $P$ has a $P$ mate, and both adjacent hubs must select both $V$ centers in their respective high neighborhoods. The neighborhoods are disjoint by triangle-freeness. Thus some $P$ has a $V$ leaf. Suppose exactly one such $P$, named $p$. If $p$ is the sole $P$, its bare ten with one $V$ needs two degree-ten mates at deficit at least three each, and the two remaining high spokes have deficit at least one each. This exceeds seven. Otherwise each other $P$, which has no $V$ neighbor, selects $p$ and the center $x$ of the other $V$. It selects only one $P$, so $x$ is a $D$. The hub $p$ cannot see $x$, since they share an adjacent $P$. Thus the other $V$ incurs shortage two at $p$'s bare ten, forcing $\delta=6$ and the exact high support $V+2P+2D$. The two $P$ mates each have four $D$ in the omitted set $W$ of this ten, sharing precisely one as above. Their union would require seven $D$ in $W$, though $W$ contains the other $V$.
+
+Both $V$ are therefore attached to different $P$, named $p,q$. There cannot be any other $P$, since a $P$ without a $V$ leaf would need to retain both $p,q$ but can retain only one $P$. Each of $p,q$ must have the other $P$ bare adjacent, plus one $X$, two $D$ and its $V$, by $m\ge2$, the raw sum requirement, and $\delta\le7$. It has $\delta=7$, $B=71$, and only the named excess eight. Each omitted non-$Z$ gets exactly two high crossings, and the other $V$ gets one. The three nonleaf, nonhub spokes $X+2D$ of $p$, and the corresponding three of $q$, form disjoint sets. Each omitted spoke in the opposite set already gets one crossing from its own hub, so the edges between these two sets are a perfect matching. There are three remaining non-$Z$ highs. Either of the two $X$ has at most one high contact to its own hub, one in the matching, and three to the leftovers, giving high degree at most five instead of six. This closes $g=2$.
+
+##### Locality and ordinary degree bounds with one seven-spoke high
+
+Let $v=V$ be the sole seven-spoke high, with its unique high bare neighbor the parent. In a marked maximum eleven, $\delta+r\le7$ and $t\le\delta+1$, yielding $t+r\le8$. Therefore every bare ten at degree ten is local, since an eleven successor retains at least nine old bare neighbors, and every degree-ten high is pure, since appending an ordinary extra would retain all ten. Furthermore $B\le86-4r$ at marked eleven. Retaining $r\ge3$ fails (at $r=3$, $B\le74$ and named excess is at least one). At $r=2$, retaining at least seven old bare neighbors fails by $B\le78,E\ge5$. If such an $r=2$ terminal selects any degree-ten high, then $\delta\ge t$, so $t\le5$ and $B\le75$; any four retained bare neighbors then give excess at least two and fail.
+
+A $D=(9,6)$ is pure: an extra ordinary neighbor makes ten with at most four highs, centered excess seven and six old lows. This ten is local by the preceding retained bound. It needs four degree-ten highs by raw sum at least 70, which costs $\delta\ge8$ against the allowance seven. At $v$ all ordinary low edges are bare, since an extra low gives nine with one high; its ten successor has at most three highs and centered excess at least five, failing $B\le65$. A subsequent eleven would keep at least five old lows. Also $d_G(v)\le10$, as two nonadjacent ordinary extras added to its bare eight yield ten with at most three highs, excess six, and seven old lows. Its ordinary extras form a clique of size at most two.
+
+##### Excluding c at most two with a sole V
+
+A degree-ten high of $c\le1$ has high bare degree at least nine and hence no degree-ten mate by disjoint high neighborhoods of adjacent vertices. A degree-ten high of $c=2$ has high bare degree eight and could only have a $P$ as mate. At a $P$ without a $V$ spoke, such a mate consumes five deficit units and the other four non-$Z$ spend at least one each, above the allowance seven. At a $P$ with a $V$ spoke, it would need another degree-ten mate, so the four non-$Z$ spend at least $5+2+1+1=9$, above eight. Thus a degree-ten $p$ with $c_p\le2$ has no degree-ten mate.
+
+Write $c=c_p$, $S=N_b(p)\cap H$, $W=H\setminus(p+S)$, $k_s=|N_b(s)\cap W|$, $K=\sum_S k_s$, $\eta=\sum_S(6-c_s)$, and $g_s=\ell(s)-\mathbf1[s\text{ pure}]$. All $S$ have $b\le9$. The tracked local-ten bounds give
+$$
+\eta\le3,\qquad \sum g_s\ge14(10-c)-52,\qquad
+\sum_{w\in W}\min(2,d_b(w,S))\ge2c+1+\eta .
+$$
+For every non-$V$ spoke, the small-spoke inequality $2g_s\le16-3k_s+7(6-c_s)$ still holds. The ambient bound suffices at $c_s\le4$, and the $c_s=5$ low-extra tests transfer since any possible eleven retains at least three old lows, or is a direct extension of a degree-nine bare neighborhood keeping all nine. At $c_s=6$ the bounds for $k_s=0,2$ are eight and five by the low-pair test and purity of $D$, respectively. At $k_s=1$, an extra ordinary low would give a nine with two highs. Its ten successor must keep both old high spokes and at least five old lows and use four highs, because at most three highs gives $B\le65$ and excess at least five. But the allowance $\delta\le8$ with $p$ spending at least five bounds the other three high degrees by 27 via the envelope. Hence $B\le67$, too small for the named excess five, so the ordinary low degree of the spoke is six. The eleven alternatives throughout fail by retained lows.
+
+If $v\in S$, it is pure. Any extra low has already been excluded. An extra high gives a nine with two highs keeping $p$, named excess six and seven old lows. Its ten successor would require four highs to pay excess at least five and would retain $p$ and at least six old lows. Its $\delta\le7$ is below the five or more from $p$ plus one each from three other non-$Z$ selected highs. A later eleven is impossible. Hence $g_v=6$, $k_v=0$, and this sole row exceeds the preceding inequality's right side by three. Let $\varepsilon=\mathbf1[v\in S]$. Summing gives
+$$
+3K\le-16+12c+7\eta+3\varepsilon,\qquad K\ge 2c+1+\eta.
+$$
+For $c=0$, these imply $19-3\varepsilon\le4\eta\le12$, impossible. For $c=1$, they require $\varepsilon=1,\eta=3,K=6$. The three $W$ columns all have exactly two crossings, so any $W$ high has high degree at most four. With no degree ten in $S$, this contradicts the presence of $P$.
+
+Let $c=2$. If $v$ is omitted from the bare ten at $p$, its high crossing is at most one, so the four $W$ columns have capped total at most seven. The bounds give only $\eta=2,K=7$, with column counts $(1,2,2,2)$ and the lone one at $v$. A $P$ in $W$ needs three internal neighbors, including $v$, impossible because $v$ has its sole neighbor in $S$.
+
+If $v\in S$, then $K\le10$. The only possible $P$ lies in $W$ and must have a bare degree-ten mate there. Their combined internal bare degree is at most four since $|W|=4$; thus their two columns require at least six crossings. Comparing $K\ge5+\eta$ and $3K\le11+7\eta$ shows that with $\eta\le2$ the total excess of all columns is at most one, so their two columns sum to at most five. With $\eta=3$, all four columns get at least two, so the pair requires $K=10$, six combined crossings and four combined internal degree. Thus both are $P$, each of the two residual $W$ sees exactly one of them and has crossing count two. Neither residual can have degree ten, as each has at most two internal neighbors. The paired $P$ omit $v$ in their local tens with no crossing, so each has just its one degree-ten mate and four $D$, by $\delta\le6$. Their combined six crossings into $S$ are disjoint by the pair edge, making six $D$ rows in $S$. Each such row has $k_s=2$, giving $K\ge12$. This contradiction finishes the small-spoke exclusion.
+
+##### Hub-count reductions with one V
+
+All degree-ten highs now have $3\le c\le5$. Let $m$ count them. Their induced ordinary graph is the triangle-free bare graph by purity. Its maximum degree is at most three. For a hub other than the parent of $v$, this follows immediately from $\eta\le3$ at its bare ten and each degree-ten mate charging at least one unit. The following verifies the parent cases and the stronger three-spoke bound.
+
+If the parent has $c=4$ and has at least four degree-ten mates, the marked allowance $\delta\le9$ gives exactly four, all $P$, with the other non-$V$ spoke of $c=6$. Each such $P$ selects this four-spoke parent and four $D$ in its own bare ten: it has no $V$ spoke, $\delta\le7$, and the parent uses three units, so all four remaining spokes use one unit and must have degree nine by raw sum. Its raw sum is 71, all excess at the center. The sets of four $D$ of any two such $P$ are subsets of the six highs outside the parent's bare high neighborhood and itself, so meet in at least two. In the first $P$'s ten the second $P$ also sees the selected parent, giving forbidden excess.
+
+If the parent is $P=p$ with four degree-ten mates, all four are $P$, its fifth high spoke is $v$, and $\delta=8$. The four mates send sixteen total contacts into the seven omitted highs $W$, with each column at least two. Let $L_i$ be the four $W$ neighbors of mate $i$, and $h_w$ the column sizes. For a fixed mate $i$, each of the other three mates sends $1+|L_i\cap L_j|$ crossings into its bare ten, from the selected $p$ and shared $W$ vertices. Their total excess is
+$$
+ \sum_{j\ne i}(|L_i\cap L_j|-1)=\sum_{w\in L_i}(h_w-1)-3,
+$$
+since every two four-sets in $W$ intersect. This is at least one, and strictly more if $L_i$ meets a column larger than two. The local ten at $i$, with no $V$ and $\delta\le7$, can select at most two degree-ten highs because each costs at least two and every other selected high costs at least one. Its allowable excess outside $i$ is therefore at most one. Every column in any $L_i$ would have size two, contradicting the total sixteen.
+
+At a three-spoke hub $u$, any degree-ten mate is $P$ or $X$, since otherwise disjoint high neighborhoods of adjacent hubs require fourteen highs. If a mate $q$ is $P$, it must be the parent of $v$: selecting $u$ in a $P$ bare ten with no $V$ would spend at least four plus one from each of four other non-$Z$, above seven. If $u$ has another degree-ten mate $q'$, the two mates' high neighborhoods outside $u$ are four- or five-element subsets of the five highs outside $u+N_b(u)$, intersecting in at least three vertices. The omitted $q'$ then gives excess at least two at $q$'s bare ten, already seeing $u$. But the selected $u$ uses four units of $\delta$ there, $V$ uses zero, and at least one unit is needed by each of the remaining three, so at most one additional degree-ten high is selectable under $\delta\le8$. The raw extra allowance $m_q-k_q-1$ with $k_q=1$ and $m_q\le2$ is zero. This is impossible.
+
+If two degree-ten mates of $u$ are both $X$, their five other high neighbors are exactly the five highs outside $u+N_b(u)$. Those five cannot contain $v$, as $v$ cannot see both mates. At the local ten of either mate, $u$ therefore uses all $\eta=3$, and all five others have $c=6$. The other mate contributes four excess units (six high crossings). The raw bound $20+10+5\cdot9=75$ forces all five to be $D$. The ordinary budget at a local ten is 36, but the selected pure $u$ and five pure $D$ and the named and extra excess cost at least $4+5\cdot5+8+4=41$. Hence any three-spoke degree-ten hub has at most one degree-ten mate. Together these arguments prove the degree-three bound on the full degree-ten graph.
+
+##### Transfer at one V
+
+The previous independence-ten exclusions by hub count now transfer. The earlier bound for $m\ge8$ uses only local bare-ten inequalities, the maximum hub degree three, and the bound one on three-spoke vertices. For $m=7$, a three-spoke hub cannot fit its six outside neighbors alongside any mate's two, and an isolated three-spoke hub would need seven. The same restrictions and support checks as before apply. For $m=6,7$ the existing necessary high-support replays use only local bare tens and so apply unchanged. For $m=5$, their two surviving five-cycle signatures are still eliminated by the existing bare-degree-nine $AC$ obstruction (no $(9,7)$ here by assumption). Counts at $m=5,6,7$ are ten recognized supports, zero supports, and zero supports, respectively, with the hand contradiction at $m=5$.
+
+For $m=2,3,4$, the retained-neighbor criteria above verify locality of every ten used by the earlier proofs. In particular:
+
+- The exact-two assertion that neither degree-ten hub can have a $V$ leaf, and the exactly-three assertion that a three-spoke degree-ten hub has no seven-spoke neighbor, use a seven-low set plus its high parent and low swaps retaining at least four old lows even at a hypothetical eleven. The ordinary-private argument and all bare raw limits there are consequently unchanged.
+- The two-hub adjacency argument for a three-spoke hub now needs no separate local calculation. The exact-two leaf-exclusion puts $v$ outside the hub neighborhoods. For a three/four-spoke adjacent pair those neighborhoods cover all thirteen highs. For a three/five-spoke adjacent pair there is one leftover high; the three-spoke hub uses the full deficit allowance at the five-spoke hub, requiring two capped crossings at the leftover, impossible for $v$. Two adjacent three-spoke hubs do not fit by size. For exactly three hubs, the separate prior proof of isolation of a three-spoke hub transfers too. It permits the possible sole $V$ in the other hub's neighborhood. Its $(8,6)$ extra-low trials and $(9,6)$ probes retain at least four lows at any hypothetical eleven. Its later five-spoke-one-mate and at-most-one-three-spoke restrictions use the same bare tens and degree-six or -seven low-extra tests.
+- For every tested bare neighborhood of $(9,c)$ with $c\ge4$, a possible order-eleven continuation would retain at least two lows and seven old bare neighbors, excluded. Any direct extension of bare degree nine by an extra ordinary neighbor retains at least eight old bare neighbors at a hypothetical eleven, and a pair of extra ordinary neighbors retains all nine. Hence the clique bound on ordinary extras at degree nine holds even at $c\le3$.
+- The ordinary low cap trials around $(6,5),(7,4),(7,5),(7,6),(8,4),(8,5),(8,6),(8,7),(9,5)$, in $(b,c)$ notation, retain at least three original lows at a hypothetical eleven. Any $(7,3)$ or $(8,3)$ bound used here is the ambient one; no extra-low trial of those types is needed. The only earlier special trial with fewer than three retained lows at eleven is the overlap-four exact-two $(3,3)$ pair. It starts from a common spoke of bare degree six and $c=4$, and adds three extra lows, producing an independent nine with both old degree-ten high neighbors. After two further moves it retains at least two lows and four old bare neighbors. If it retains either degree-ten high, $\delta\ge t$ gives $t\le5,B\le75,E\ge2$. If it loses both, the high part can have at most four vertices (at most four new highs in two moves), and $B\le75,E\ge2$ as well. An eleven is impossible either way. This preserves the earlier common-spoke low cap.
+- The analytic cases for exactly three or four use the same mate counts and local-ten arguments. The named last obstructions for the exact-two mixed low-count case, exact-three independent replay, and four-hub path are all at $(9,6)$, so they also retain at least three old lows before any possible eleven. The ordinary lower bounds at local nine and ten are unchanged.
+
+In the generic final degree-nine tests of the exact-two, exact-three mixed, and four-hub matching replays, a hub of $c\le3$ could have a local terminal at eleven. Skip those final tests for such a center. Retain the previous $c\le7$ degree options (already excluding $(9,7)$); these permit more than one $V$ where originally allowed and therefore only broaden the necessary-condition search. The absence of a survivor in this larger search excludes the one-$V$ branch. The option `--independence-eleven-seven-spoke` applies this relaxation while permitting the seven-spoke types.
+
+| Case | Exact degree choices | Ordinary choices | Survivors |
+| --- | ---: | ---: | ---: |
+| Two, independent low counts $3,4$ | 11314 | 30 | 0 |
+| Two, independent low counts $4,4$ | 2471813 | 596647 | 0 |
+| Two, adjacent low counts $4,4$ | 33145 | 96 | 0 |
+| Two, adjacent low counts $5,4$ | 91176 | 24862 | 0 |
+| Two, adjacent low counts $5,5$ | 54088 | 54088 | 0 |
+| Three, mixed edge with four-spoke isolated hub | 226200 | 23760 | 0 |
+| Four, matching low counts $5,4,5,4$ | 240 | 144 | 0 |
+| Four, matching low counts $5,4,5,5$ | 60 | 24 | 0 |
+| Four, matching low counts $5,5,5,5$ | 1352 | 1352 | 0 |
+
+The two-independent-$(3,3)$ case remains analytic. The independent exact-three replay is unchanged; the exact-four path still gives its sole known support. The following commands ran with Node v22.17.0 and returned zero survivors.
+
+    node Order67TwoDegreeTenCheck.js --independence-eleven-seven-spoke
+    node Order67ThreeDegreeTenMixedCheck.js --independence-eleven-seven-spoke
+    node Order67FourDegreeTenCheck.js --independence-eleven-seven-spoke
+
+This closes the case of one $V$. Together with the hand closure at $g=2$, the bound $g\le2$, and the separately handled sole $(7,7)$, it excludes $P$ when at least one seven-spoke high exists and $A$ is absent.
+
+#### Excluding a lone seven-spoke leaf without a five-spoke degree-ten high
+
+Assume thirteen highs, independence eleven, maximum bare degree ten, and a unique seven-spoke vertex $v=(8,7)$. There is no $(9,7)$ and no $(10,5)$. Thus every degree-ten high has $c\le4$, and every high satisfies $b\le8+(7-c)$. Let $T=(9,6)$.
+
+##### Local degree-ten neighborhoods
+
+For an eleven-set with $t$ high anchors and $r$ retained low spokes of a marked omitted high, its total high deficit $\delta=\sum(7-c_s)$ obeys $\delta+r\le7$. Since only $v$ can have zero deficit, $\delta\ge t-1$. Hence $t+r\le8$ and $B\le55+3t+\delta\le86-4r$. Such an eleven-set cannot retain nine original bare neighbors of its mark, nor three original low bare neighbors. For three lows the bound is $B\le74$ against positive excess. Every degree-ten high is consequently pure and its bare ten is local. For any degree-nine high, two nonadjacent ordinary nonbare neighbors would append to its bare nine and give a forbidden eleven with nine retained bare neighbors. Its ordinary extra link is therefore a clique of size at most two.
+
+The type $T$ is pure. A nonbare ordinary neighbor would append to its bare nine with at most four high anchors and centered excess seven. Its eleven successor would retain at least five low spokes. At order ten the only possible raw sum reaching 70 uses four degree-ten anchors, which exceed the deficit allowance seven at six retained low spokes.
+
+No degree-ten high $p$ is bare to $v$. If it were, put $J=C_v+p$ for the seven low bare neighbors $C_v$ of $v$. An extension to nine has at most two highs and retains seven low spokes. Its ten successor fails with at most three highs by $B\le65$ and at least six retained low spokes. With four highs it keeps $p$ and at least six low spokes. It needs high bare sum at least 38. This requires at least two degree-ten highs, and the total deficit is at least eight since $v$ is omitted and a degree-ten high costs at least three. The marked cap allows only seven. An eleven successor would retain five low spokes, already excluded. Thus $J$ dominates.
+
+A low-low private pair at any anchor of $J$, or a mixed pair at $p$, would give a nine with at most one high and at least six retained low spokes. It fails locally, and its ten successor has at most three highs and retains at least six original bare neighbors in total, failing $B\le65$ against excess at least four. Its eleven successor again retains too many low spokes. Hence the low portions of the private fibers have capacity fifteen in total, since $p$ is pure. The ordinary count requires at least $118+6-101=23$ private vertices, so at least eight of the eleven high outsiders other than $v$ are private. At least five of those eleven are bare to $p$, so one is private at $p$. It cannot coexist with a low private at $p$, since their pair would be a mixed private pair there. The capacity for low privates drops to fourteen. At least nine of the eleven highs are now private, and at least three bare neighbors of $p$ are private to $p$. Replacing $p$ with three of them makes an independent ten retaining all seven low bare spokes of $v$ with three high anchors. It fails $B\le65$ against excess at least five, and its eleven successor would retain at least six low spokes. This excludes the edge $pv$.
+
+The degree-ten highs are pairwise bare nonadjacent. In a bare ten of a hub $p$, write $S=N_b(p)\cap H$, $t=|S|=10-c_p$, and $W=H\setminus(S\cup\{p\})$. The deficit is $t+\eta$ where $\eta=\sum_{s\in S}(6-c_s)$, since $v\notin S$. The marked cap gives $\eta+(2-d_S(v))\le3$. If another degree-ten $q$ is in $S$, it spends at least two units of $\eta$. Thus the sole high bare neighbor of $v$ lies in $S$. The same holds with $p$ and $q$ exchanged, which contradicts disjointness of the bare neighborhoods of a bare-adjacent pair.
+
+##### Bounds on the marked cut
+
+Retain the notation $p,S,W$. For $s\in S$ let $k_s=d_b(s,W)$, let $K=\sum k_s$, and write $g_s=\ell(s)-\mathbf1[s\text{ pure}]$ for its adjusted ordinary low degree. As $b_s\le9$ throughout $S$, $b_s=c_s+1+k_s$. The local ten inequalities give
+$$
+\sum_{w\in W}\min(2,d_b(w,S))\ge21-2t+\eta,
+\qquad \sum_{s\in S}g_s\ge14t-52.
+$$
+The first counts $4c_p+2+\sum_{s\in S}c_s$ plus capped crossings into $W$. The second is the established ordinary low-incidence bound for a local bare ten. Since $\eta\le2$, every selected $c_s$ is at least four. The pointwise upper bounds for $g_s$ are
+
+| $c_s$ | $k_s=0$ | $k_s=1$ | $k_s=2$ | $k_s=3$ | $k_s=4$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 | 8 | 6 | 5 | — | — |
+| 5 | 10 | 10 | 7 | 5 | — |
+| 4 | — | 11 | 10 | 9 | 6 |
+
+At $(7,6)$, an independent extra-low pair appends to the bare seven. The nine has one high and excess at least five. Its ten successor has at most three highs and retains six original bare neighbors, giving excess at least four. Neither meets its floor, and eleven retains four old low spokes. The extra-low link is a clique of size at most two. At $(8,6)$, an extra low gives nine with two highs and excess six. An eleven successor retains four low spokes. A local ten successor has at most four highs, at least five retained low spokes and excess at least five. It needs four highs of total bare degree at least 38. If it uses $v$, the other three must have bare degree ten, with deficit at least nine against allowance eight. If it omits $v$, the deficit is at least eight, and the unmarked omission of $v$ costs at least one more. Thus this type has only bare ordinary low edges. The $T$ case uses purity.
+
+At $c=5$ and $b=6,7$, an independent extra-low triple appends to make a forbidden nine with one high or ten with two highs. In the nine case a ten continuation still has at most three highs and retains at least five original bare neighbors. An eleven continuation in either case would retain at least three original low spokes. The triangle-free extra-low link has independence at most two and hence order at most five. At $(8,5)$ a nonadjacent extra-low pair appends to ten with three highs and excess six, with no eleven continuation. At $(9,5)$ even one extra low would make a local ten with four highs, five old low spokes and excess seven. It needs four degree-ten highs, exceeding the deficit allowance. The $c=4$ row uses $\ell(s)\le12-k_s$, and the $k_s=4$ entry improves this to $\ell\le6$ using ordinary degree at most eleven at bare degree nine.
+
+The table gives $2\sum g_s\le16t-3K+7\eta$. Combining the inequalities yields $6t\le41+4\eta$, so $6\le t\le8$. At $t=8$, one must have $\eta=2$ and $K=7$. The leaf has one crossing, and each of the three other omitted highs has two. Each of those three has at most two further high neighbors, since $v$ has its mate in $S$. None can be degree ten, and $p$ is the unique degree-ten high.
+
+There must then be a $T$ in $S$. In its absence the table gives $\sum g_s\le8t-2K+4\eta=58<60$. The bare nine of this $T$ is nonlocal since it has only one degree-ten spoke, and it cannot reach eleven while retaining at least four low spokes. A local ten successor needs five highs. Four or fewer fail since four would need high bare sum at least 39. The five-high successor retains $p$ and would have to select all four $W$, because $p$ sees all $S$. If $W$ were independent its three non-$v$ vertices would each have only two high bare neighbors and bare degree at most eight. The five-high sum would then be at most 42, below the necessary 44. This excludes $t=8$.
+
+##### Remaining finite profiles
+
+The remaining marked hubs have $t=6$ or 7. The replay first builds all cuts $S$–$W$ under permutation of the selected rows and of the omitted columns preserving the marked leaf and, when in $W$, its sole mate. The selected row type records its exact $c_s\in\{4,5,6\}$ and its neighborhood in $W$. It applies the two cut bounds and $\eta\le2$ if the leaf has a cut edge, or $\eta\le1$ otherwise. In the latter case, one fixed omitted non-leaf is the sole mate of the leaf. Every remaining omitted-omitted edge is available unless its endpoints share a selected neighbor. The completion rejects bare triangles. There are no edges within $S$ or between $p$ and $W$.
+
+For a $T$ in $S$, a terminal from its bare nine either stops at nine or is local ten, since eleven would retain four low spokes. Four high anchors at ten would need bare sum 39, costing at least ten deficits against allowance at most eight. Hence a ten successor retains the three original high spokes and adds two highs in $W$, because it keeps $p$. The replay first checks these choices using optimistic omitted types, then checks exact types for the omitted highs. For every degree-nine and degree-ten high the retained-neighborhood conditions enumerate final high supports by the retained original high subset and at most twice as many newly chosen highs as enlargements. They charge the minimum retained low count and all mandatory bare excess. The leaf's own bare eight cannot be local because its center ordinary excess six gives at least twenty private vertices, above sixteen. The same retained-neighborhood inequalities apply to the leaf starting at order nine. At another degree-ten hub the local-ten ordinary row bound also holds, and no degree-ten high sees the leaf or another degree-ten high.
+
+Finally a maximum eleven-set must exist, with five through eight high anchors. Greater counts violate $\delta\ge t-1$ and $\delta\le7$. At most three fail raw, and four would need at least three degree-ten highs, beyond deficit seven. The replay checks the capped crossing and raw excess conditions for every bare-independent high support of these sizes. The leaf and all retained-neighborhood tests can be relaxed to bare independence for the high anchors. The four cut modes produce these counts.
+
+| $t$ | Leaf mate in $S$ | Cuts | Triangle-free completions | Survivors |
+| ---: | --- | ---: | ---: | ---: |
+| 6 | no | 602 | 31,859 | 0 |
+| 6 | yes | 2,420 | 117,745 | 0 |
+| 7 | no | 41 | 481 | 0 |
+| 7 | yes | 767 | 8,874 | 0 |
+
+Run `node Order67ElevenSingleSevenSpokeLeafCheck.js` to reproduce the 158,959 completions and zero survivors. [Single-leaf replay](Order67ElevenSingleSevenSpokeLeafCheck.js)
 
 ### Independence twelve with thirteen highs and no eight-spoke highs
 

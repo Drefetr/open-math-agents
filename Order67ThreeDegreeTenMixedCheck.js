@@ -1,6 +1,8 @@
 // Exact-three high skeleton check for the (5,4) edge and one isolated hub.
 
-const independenceEleven = process.argv.includes("--independence-eleven");
+const independenceElevenWithoutSevenSpokes = process.argv.includes("--independence-eleven");
+const independenceEleven = independenceElevenWithoutSevenSpokes ||
+  process.argv.includes("--independence-eleven-seven-spoke");
 const N=13, all=(1<<13)-1, p=0, q=1, r=2, x=3;
 const P=[4,5,6,7], Q=[8,9,10,11,12], H=[...Array(13).keys()];
 const Pmask=P.reduce((m,v)=>m|(1<<v),0), Qmask=Q.reduce((m,v)=>m|(1<<v),0);
@@ -92,7 +94,7 @@ function screenMixedEdge(cR) {
     stage.bareGraphs++;
     function maxB(v){
       const d=counts[A[v]];
-      return Math.min(9,d+(!independenceEleven&&d<=1?7:6));
+      return Math.min(9,d+(!independenceElevenWithoutSevenSpokes&&d<=1?7:6));
     }
     for(const v of variable){b[v]=maxB(v);c[v]=b[v]-counts[A[v]];}
     if(!capAtHub(q)||!capAtHub(r))return;
