@@ -324,3 +324,13 @@ The written proof now excludes order-67 counterexamples with up to eight highs u
 An ordinary anchor link has a sharper size bound when it contains vertices ordinarily unique to its anchor. Together with the sharpened size-two cross costs at residual orders 19 and 20, this excludes all 23 effective-budget-50 profiles left by the previous calculation. Run `python -B Order67NineAnchorCheck.py` to replay the new lower bound of 51. For independence nine, the degree-deficit arguments first bound bare degrees by seven. The stronger packing bound and the private-fiber arguments exclude the remaining degree-seven cases. The pair-avoidance proof then excludes the all-degree-six case. [Nine-anchor verifier](Order67NineAnchorCheck.py)
 
 The eleven-anchor lower bound also increases to 73 by direct enumeration of residual graphs of orders five and six, their ordinary links to the anchors and the private-group patterns. The replay excludes every one of the eleven profiles at effective sum at most 72. It uses the full $13z$ degree budget and asks only for safety with known ambient triangle witnesses. Run `python -B Order67ElevenAnchorCheck.py`. This refinement has a Python replay and a written soundness argument. [Eleven-anchor verifier](Order67ElevenAnchorCheck.py)
+
+## Eleventh cycle — closure of the nine-high case
+
+The written proof now excludes order-67 counterexamples with up to nine highs under the stated predecessor inputs. At nine highs, ordinary independence thirteen is excluded by the packing comparison. The new graph arguments exclude nine, ten, eleven and twelve. [Nine-high proof](<Erdos 151 Order 67 Proof.md#closing-the-nine-high-case>)
+
+- At independence nine the effective bound of 51 and the counts of ordinary private fibers give bare degree at most six. The avoidance argument then excludes the entire high graph.
+- At independence ten, the patterns with eight low bare neighbors give incompatible sole-contact groups or force a maximal nine-set below 51. The lower packing bounds then exclude bare degree ten, seven low bare neighbors, and finally six low bare neighbors.
+- At independence eleven and twelve, the retained low bare neighbors limit the possible extensions and private pair replacements. The resulting private-fiber counts contradict the effective packing bounds.
+
+At ten highs the low graph has independence at most eight. Ordinary independence thirteen would force all ten highs into every maximum thirteen-set. This makes the high graph independent and the successive packing bounds at sizes twelve through nine force a private-fiber deficit. Independence nine through twelve remain for ten highs. [Ten-high restrictions](<Erdos 151 Order 67 Proof.md#first-restrictions-for-ten-highs>)

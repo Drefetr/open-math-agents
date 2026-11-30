@@ -51,8 +51,9 @@ def main():
     assert eleven_rows == {(71, 6, 7, (1, 1, *([3] * 9)), 2, 0)}
     print("Eleven anchors:", next(iter(eleven_rows)))
     print("The written proof excludes the eleven-anchor residual row.")
-    assert not low_nine_possible(ordinary_exceptions=8, unseen_highs=8)
-    print("A maximum low nine-set with eight high exceptions is infeasible.")
+    for highs in (8, 9, 10):
+        assert not low_nine_possible(ordinary_exceptions=highs, unseen_highs=highs)
+        print(f"A maximum low nine-set with {highs} high exceptions is infeasible.")
 
 
 if __name__ == "__main__":
