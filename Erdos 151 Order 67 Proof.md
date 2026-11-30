@@ -5034,17 +5034,11 @@ In the local eleven terminal of each $A$, the two original high spokes together 
 
 #### Degree ten with a seven-spoke high of bare degree nine
 
-Let $a$ count the highs of type $A$ and let $p$ have degree ten with $c_p\le4$. Such a $p$ has no $A$ bare high neighbor. Its $10-c_p$ high spokes therefore satisfy $10-c_p\le12-a$, with $a\ge5$. This excludes $c_p\le2$, leaves only $a=5$ at $c_p=3$, and leaves $a\in\{5,6\}$ at $c_p=4$.
+Exactly five highs of type $A$ are impossible. A terminal at any one of them must choose all four others, so the five are independent. Both old high spokes of the named high persist in its terminal. They belong outside $A$ and miss all four other $A$ highs, which are selected with them. Thus the five $A$ need ten distinct high spokes among the eight other highs. In particular, when $A$ exists there are at least six.
+
+Let $a$ count the highs of type $A$ and let $p$ have degree ten with $c_p\le4$. Such a $p$ has no $A$ bare high neighbor. Its $10-c_p$ high spokes therefore satisfy $10-c_p\le12-a$ with $a\ge6$. This forces $c_p=4$ and $a=6$.
 
 An $A$ terminal that has exactly four selected $A$ has two other selected highs, of types $P,V=(10,5),(8,7)$ or $D,D$. In the first case the five non-$P$ are all $c=7$, and $V$ must attain bare degree eight by $B\ge79$. In the second, both non-$A$ need bare degree nine and spend at least one deficit unit each, so both are $D$. Thus $\delta=2$, $B=79$, all excess is at the named $A$, the five retained low spokes of the center are bare to no other high, and every other omitted high has exactly two selected high bare neighbors. For the last claims, use $r=5$, so $\delta+r=7$ exhausts the allowance at eleven. There are no other low-to-high bare contacts, and no deficits in capped high coverage at the other omitted highs.
-
-##### Five highs of type $A$
-
-All $A$ terminals then choose the other four $A$, so the five $A$ are ordinarily independent. Their two other selected highs are their original high spokes. Let $S$ be the set of high bare spokes of $p$. All selected non-$A$ belong to $S$, since the omitted $p$ needs two high crossings and sees no $A$. Thus all $A$ send both their high edges into $S$. The set $S$ is independent. The $P,V$ option cannot occur, as a chosen $V\in S$ has only one high bare neighbor and it is $p$, whereas both selected non-$A$ must be high spokes of the named $A$.
-
-If $c_p=3$, then $|S|=7$. Each $A$ terminal chooses two $D$ in $S$, each with two $A$ bare neighbors besides $p$. Each of the five remaining $S$ is omitted and needs two selected high crossings, which can only come from selected $A$. Thus the seven members of $S$ need at least fourteen total $A$-neighbors, but the five $A$ have only ten such edges.
-
-If $c_p=4$, then $|S|=6$. Let $q$ be the unique non-$A$ distinct from $p$ outside $S$. It misses all $A$ as above, and must get two high crossings in every $A$ terminal. The two selected $D$ therefore both have $q$ as high bare neighbor, in addition to $p$. Each $D$ in $S$ that sees an $A$ is selected in that $A$ terminal, so has only one $A$ neighbor. The ten $A$ edges into $S$ then need ten distinct $D$ in $S$ of size six.
 
 ##### Six highs of type $A$
 
@@ -5138,7 +5132,55 @@ Every $A$ has five exclusive lows from its probe, giving 30 distinct. A $T$ has 
 
 ##### Remaining scope
 
-When $A$ is present, the remaining case has all thirteen highs of bare degree nine, between seven and eleven of type $A$, and at least one $T$. If $A$ is absent, any max12 has $t\ge8$ by $B\le60+3t+\delta\le62+3t$, since every bare-degree-nine high then costs at least one unit of deficit and other highs have at most eight bare edges. At most two bare-degree-nine highs are selected, so there can be at most seven globally. These two branches remain open.
+The remaining case with $A$ present has all thirteen highs of bare degree nine, between seven and eleven of type $A$, and at least one $T$. The case without $A$ is excluded next.
+
+#### Excluding bare degree at most nine with no seven-spoke degree-nine high
+
+Assume order 67, thirteen highs, ordinary independence twelve, no safe 14-set, and $c\le7,b\le9$ throughout $H$. Suppose there is no $(b,c)=(9,7)$. Let $g$ denote the number of highs with $c=7$, and let $T$ denote type $(9,6)$. The 54 lows have bare degree at most five and ordinary degree at most 13. A high with $c=7$ has $b\le8$ and hence at most one high bare neighbor.
+
+Use the local bounds from the no-eight-spoke branch. For an independent set of order $n$ with $t$ high anchors and high deficit $\delta=\sum(7-c)$, the effective cap is $5n+26-\delta$. About an omitted hub with $r$ retained low bare spokes, deduct $r$. For each other omitted high, further deduct any shortage below two high bare crossings. In particular every unmarked omitted $c=7$ high deducts at least one. The local floors are $52,63,74,84$ at orders nine through twelve. Every max12 has $\delta+R_L\le2$, so cannot retain three low bare spokes of an omitted hub. An enlargement retains all but at most one old anchor and gains at most two highs.
+
+Every degree-nine high contributes at least one unit of $\delta$. Thus a max12 has
+\[
+B\le 60+3t+\delta\le62+3t,
+\]
+so $t\ge8$. At most two of its chosen highs have $c<7$, and consequently $g\ge6$.
+
+##### Type T cannot occur
+
+A $T$'s bare nine-set has three high spokes and six low spokes. It has $B\le57,E=7$, so is not local. At a ten successor with at most four highs we have $B\le66,E\ge6$, failing 63. A local ten would therefore have five highs, retaining all three original high spokes and five low spokes. It needs $B\ge69$, so at least four chosen highs have degree nine. They cost $\delta\ge4$, and at most one chosen high has $c=7$. The named $T$ is outside the $c=7$ class, so at least $g-1$ unmarked omitted highs have $c=7$. The effective cap is at most
+\[
+76-5-4-(g-1)=68-g\le62,
+\]
+which excludes the local ten.
+
+An eleven successor retains at least four low spokes so is local. It retains at least seven total bare spokes, giving $E\ge5$. At at most five highs it has $B\le75$. At six highs it needs all six of degree nine to reach $B=79$, costing at least six deficit units against $\delta\le81-4-74=3$. At seven highs it has $r=4$ and still $\delta\le3$. It needs the high bare sum at least 59 (since there are four lows), so at least three degree-nine anchors. Thus exactly three are $T$ and the other four have $(b,c)=(8,7)$, with $\delta=3$. The marked cap is tight at $81-4-3=74$, but some $c=7$ high is omitted (there are $g\ge6$), and the named high is not one of them. This gives an additional shortage, impossible. These bounds exclude every terminal, so no $T$ exists.
+
+Consequently bare degree nine requires $c\le5$ and costs at least two deficit units.
+
+##### Every seven-spoke high forces a twelve-set of eight leaves
+
+Fix a $c=7$ high $v$ and let $C=N_b(v)\cap L$ be its seven low bare spokes. First consider the classes with
+\[
+(n,r_{\min},t_{\max})=(9,6,2),(10,5,4),(11,4,6).
+\]
+Any twelve successor after these classes retains at least three old low spokes and is impossible. At eleven with $t\le6$, reaching $B\ge76$ against $E_v\ge2$ requires at least three degree-nine anchors, giving $\delta\ge6$ against $\delta\le81-4-74=3$. At ten one needs all four degree-nine anchors since $E_v\ge3$ and $B\ge66$. This already gives $\delta\ge8$ and there are at least $g-1$ unmarked omitted $c=7$ highs, so the cap is at most $76-5-8-(g-1)<63$. At nine $B\le53$ against $E_v\ge4$. Thus all three classes are excluded.
+
+No independent low eight-set contains all of $C$. An enlargement would have to lead to the excluded near-spoke classes. A local such eight-set would have at most sixteen ordinary private vertices (eight triangle-free-link cliques of size at most two), while $v$ itself sees at least seven anchors. With 59 covered outsiders and ordinary degree sum at most 104, at least $118+5-104=19$ ordinary privates are necessary. Therefore $C$ dominates the low graph.
+
+At most three highs miss all of $C$ ordinarily. Otherwise the missed highs cannot form a clique and a nonadjacent pair would give a near-spoke nine-set with $r=7,t=2$. The seven anchors of $C$ consequently send at least sixteen ordinary high contacts: seven to $v$ and at least one to each of nine other highs. Its 47 covered low outsiders would need at least $94-14=80$ contacts if its low private fibers were cliques, since those have size at most two. This exceeds the total degree budget $7\cdot13=91$ when the high contacts are included. Thus a nonadjacent pair of ordinary private lows at one anchor replaces it to give a low eight-set retaining six of $C$. This eight-set is not local either, since $v$ sees six anchors and its private count would be at least $118+4-104=18>16$.
+
+An enlargement chain from this last low eight-set cannot stop before twelve. At nine it has $r\ge5,t\le2$, giving $B\le53$ against $E_v\ge3$. At ten it has $r\ge4,t\le4$ and needs $B\ge65$ against $E_v\ge2$. It needs at least three degree-nine anchors, so $\delta\ge6$ and at most one $c=7$ anchor. There are then at least $g-2$ unmarked omitted $c=7$ highs. The effective cap is at most
+\[
+76-4-6-(g-2)=68-g\le62.
+\]
+At eleven it has $r\ge3,t\le6$ and needs $B\ge75$ against $E_v\ge1$, forcing at least two degree-nine anchors. These cost $\delta\ge4$, leaving at most four chosen $c=7$. With at least $g-5$ unmarked omitted $c=7$ highs, its effective cap is at most
+\[
+81-3-4-(g-5)=79-g\le73.
+\]
+Thus it reaches max12 with $r\ge2,t\le8$. The bound $\delta+R_L\le2$ forces $r=2,\delta=0$, so all selected highs have $c=7$ and $b\le8$. Consequently $t=8$, every chosen high has $b=8$, and $B=84,E=0$.
+
+The selected eight highs each send one high bare edge. None can send it to $v$ (already seeing two chosen lows), and each of the other four omitted highs receives exactly two crossings. Hence those four highs have $c\le6$, since a $c=7$ high can have at most one high bare neighbor. There are exactly nine $c=7$ highs, including the eight selected and $v$. The proof applies to every named $c=7$ high, so every one of the nine has bare degree eight (it is chosen in another named hub's chain). Its sole high bare edge goes to the four deficient highs: in each chain no chosen high meets $v$ or another chosen high, and every pair in the nine is cochosen in a chain omitting a third. For each named $v$, omitting it leaves exactly two bare high contacts to each of the four deficient highs. Thus the total distribution before omission must have a unique high with three contacts, namely the one adjacent to $v$. This would force all nine $c=7$ high vertices to send their edge to the same deficient high, contrary to the counts two at each of the other three. This closes the $A$-absent branch.
 
 ### Independence twelve with thirteen highs and eight-spoke highs
 
