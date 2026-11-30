@@ -188,13 +188,13 @@ theorem bare_contact_of_independent_thirteen {I : Finset (Fin n)} {x : Fin n}
   rw [card_insert_of_notMem hx, hcard] at hbound
   omega
 
-/-- A set of outsiders whose sole ambient bare contact in an independent thirteen-set
-is the same anchor has at most one member. -/
-theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} {i : Fin n}
+/-- Outsiders with the same sole ambient bare contact can replace that anchor. -/
+theorem bare_private_card_le {I P : Finset (Fin n)} {i : Fin n}
     (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 13) (hi : i ∈ I)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hi : i ∈ I)
     (hIP : Disjoint I P)
-    (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) : P.card ≤ 1 := by
+    (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) :
+    P.card ≤ 14 - I.card := by
   have hA : G.IsIndepSet ((I.erase i : Finset (Fin n)) : Set (Fin n)) := by
     intro a ha b hb hab
     exact hI (mem_of_mem_erase ha) (mem_of_mem_erase hb) hab
@@ -204,9 +204,51 @@ theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} 
   have hsafe : Safe G (I.erase i ∪ P) :=
     safe_union_of_independent hA hP (fun j hj p hp => (hprivate p hp).2 j hj)
   have hbound := hNo14 _ hsafe
-  rw [card_union_of_disjoint (hIP.mono_left (erase_subset i I)), card_erase_of_mem hi,
-    hcard] at hbound
+  rw [card_union_of_disjoint (hIP.mono_left (erase_subset i I)), card_erase_of_mem hi] at hbound
   omega
+
+/-- A set of outsiders whose sole ambient bare contact in an independent thirteen-set
+is the same anchor has at most one member. -/
+theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} {i : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 13) (hi : i ∈ I)
+    (hIP : Disjoint I P)
+    (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) : P.card ≤ 1 := by
+  simpa [hcard] using bare_private_card_le hNo14 hI hi hIP hprivate
+
+/-- In a four-clique-free graph, at most three outsiders can have no ambient bare
+contact with an independent twelve-set. -/
+theorem bare_residual_card_le_three_of_independent_twelve {I R : Finset (Fin n)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 12) (hIR : Disjoint I R)
+    (hbare : ∀ i ∈ I, ∀ r ∈ R, ¬ Bare G i r) : R.card ≤ 3 := by
+  classical
+  have hclique : G.IsClique (R : Set (Fin n)) := by
+    intro x hx y hy hne
+    by_contra hxy
+    have hpair : G.IsIndepSet (({x, y} : Finset (Fin n)) : Set (Fin n)) := by
+      intro a ha b hb _
+      change a ∈ ({x, y} : Finset (Fin n)) at ha
+      change b ∈ ({x, y} : Finset (Fin n)) at hb
+      simp only [mem_insert, mem_singleton] at ha hb
+      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+      · exact G.irrefl
+      · exact hxy
+      · exact fun h => hxy h.symm
+      · exact G.irrefl
+    have hsub : ({x, y} : Finset (Fin n)) ⊆ R := by
+      intro v hv
+      simp only [mem_insert, mem_singleton] at hv
+      rcases hv with rfl | rfl
+      · exact hx
+      · exact hy
+    have hsafe := safe_union_of_independent hI hpair (fun i hi v hv => hbare i hi v (hsub hv))
+    have hbound := hNo14 _ hsafe
+    rw [card_union_of_disjoint (hIR.mono_right hsub), hcard] at hbound
+    simp [hne] at hbound
+  by_contra! hlarge
+  obtain ⟨T, hTR, hT⟩ := exists_subset_card_eq (show 4 ≤ R.card by omega)
+  exact hG T ⟨hclique.subset hTR, hT⟩
 
 /-- Eight leaves with eight low bare contacts each and at least 32 exclusive lows
 force at least 26 bare contacts from the five remaining low anchors. The counted
