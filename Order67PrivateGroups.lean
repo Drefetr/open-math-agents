@@ -216,6 +216,33 @@ theorem bare_private_card_le_one_of_independent_thirteen {I P : Finset (Fin n)} 
     (hprivate : ∀ p ∈ P, Bare G i p ∧ ∀ j ∈ I.erase i, ¬ Bare G j p) : P.card ≤ 1 := by
   simpa [hcard] using bare_private_card_le hNo14 hI hi hIP hprivate
 
+/-- Outsiders whose sole ambient bare contacts lie in a subset of an independent
+thirteen-set are no more numerous than that subset. -/
+theorem bare_private_card_le_anchor_subset_of_independent_thirteen {I A F : Finset (Fin n)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 13) (hAI : A ⊆ I)
+    (hIF : Disjoint I F)
+    (hcontact : ∀ x ∈ F, ∃ a ∈ A, Bare G a x ∧ ∀ j ∈ I.erase a, ¬ Bare G j x) :
+    F.card ≤ A.card := by
+  classical
+  let anchor (x : F) : A :=
+    ⟨(hcontact x x.property).choose, (hcontact x x.property).choose_spec.1⟩
+  have hsole (x : F) : Bare G (anchor x) x ∧ ∀ j ∈ I.erase (anchor x), ¬ Bare G j x :=
+    (hcontact x x.property).choose_spec.2
+  have hinjective : Function.Injective anchor := by
+    intro x y hxy
+    let a : Fin n := anchor x
+    let fiber := F.filter (fun z => Bare G a z ∧ ∀ j ∈ I.erase a, ¬ Bare G j z)
+    have ha : a ∈ I := hAI (anchor x).property
+    have hsub : fiber ⊆ F := filter_subset _ _
+    have hbound := bare_private_card_le_one_of_independent_thirteen hNo14 hI hcard ha
+      (hIF.mono_right hsub) (fun z hz => (mem_filter.mp hz).2)
+    have hx : (x : Fin n) ∈ fiber := mem_filter.mpr ⟨x.property, hsole x⟩
+    have hy : (y : Fin n) ∈ fiber := mem_filter.mpr ⟨y.property, by
+      simpa only [a, ← hxy] using hsole y⟩
+    exact Subtype.ext (Finset.card_le_one.mp hbound _ hx _ hy)
+  simpa using Fintype.card_le_of_injective anchor hinjective
+
 /-- In a four-clique-free graph, at most three outsiders can have no ambient bare
 contact with an independent twelve-set. -/
 theorem bare_residual_card_le_three_of_independent_twelve {I R : Finset (Fin n)}
