@@ -439,3 +439,6 @@ At fourteen highs, independence eleven and maximum bare degree nine, suppose fou
 
 
 At fourteen highs, independence ten and maximum bare degree ten, all ordinary low edges at five-spoke degree-nine highs are bare. The four marked profiles leave no survivor across 30,662,467 high-graph completions. A second replay excludes every seven-spoke degree-nine high over 34,024,186 high-graph completions. Both replays use upper bounds on the missing low bare degrees. [Degree-ten proof and commands](<Erdos 151 Order 67 Proof.md#degree-ten-at-independence-ten-and-fourteen-highs>)
+
+
+At fourteen highs and ordinary independence twelve or thirteen, eight low bare spokes imply bare degree at most ten, seven imply at most eleven, and the low graph has independence at most eight. At independence thirteen, every maximum set contains at least six highs, at least two of them with eight low bare neighbors. [Higher-independence bounds](<Erdos 151 Order 67 Proof.md#initial-bounds-at-independence-twelve-and-thirteen-with-fourteen-highs>)

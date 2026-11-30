@@ -10092,6 +10092,29 @@ node Order67FourteenHighTenFiveSpokeCheck.js
 node Order67FourteenHighTenMarkedNineCheck.js
 ```
 
+
+### Initial bounds at independence twelve and thirteen with fourteen highs
+
+Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
+
+#### Bare-degree caps at seven and eight low spokes
+
+If $\alpha=13$, a degree-thirteen high has a maximum bare neighborhood. With $c$ of its spokes low, the cap is $106-2c-\Delta$. Thus $c\le5$. Any two such vertices have at least eight bare high neighbors each and cannot be ordinarily adjacent. Adjacent vertices have disjoint bare neighborhoods, and sixteen bare high neighbors cannot fit in the fourteen highs.
+
+A $(12,8)$ high has a local bare twelve-neighborhood. Any thirteen successor would retain at least seven of its low spokes with at most six selected highs, giving cap at most $93+6-7=92$. In its bare twelve the cap is $88+4-8=84$ before deficits. Hence all four high anchors have $c=8$ and therefore bare degree at most twelve. This gives $B\le88$ against centered excess ten and floor 84. Consequently $c=8$ implies $b\le11$ and all highs satisfy $b\le11+(8-c)$.
+
+A $(12,7)$ high likewise has a local bare twelve. Its thirteen successor would retain at least six lows and have at most seven highs, giving cap at most 94. Its bare twelve has five high anchors, $\Delta\le2$, and $B\le35+5\cdot11+2=92$ against centered excess ten. Thus $b=12$ implies $c\le6$.
+
+A $(11,8)$ high has a nonlocal bare eleven by $B\le79$ and centered excess nine. Its twelve successor has at most five highs, retains at least seven old lows and at least ten original bare neighbors. It must be local, since a further thirteen would retain at least six old lows with at most seven highs and cap at most 94. For the twelve, $\Delta\le t-3$ by $r\ge7$. If $t\le4$, the bound $B\le60+6t+\Delta\le57+7t\le85$ fails against centered excess eight. If $t=5$, the deficit budget is two. Each grade-thirteen anchor would spend at least three and each grade-twelve anchor at least two. Thus the high bare sum is at most 56, giving $B\le91$, still below 92. This proves $b\le10$ at $c=8$. Together the bounds give the uniform estimate $b\le10+(8-c)$.
+
+#### The low induced graph
+
+At $\alpha=13$ every maximum independent set has at least six highs. With $t$ highs, its effective cap requires $\Delta\le t-2$, whereas the bare-degree estimate gives $B\le65+5t+\Delta\le63+6t$. With $t\le5$ this is at most 93. The effective cap also forces at least two selected eight-spoke highs.
+
+Let $J$ be a maximum independent set in the low graph. At $|J|=9$ and $\alpha=12$, at most eight highs miss $J$, since otherwise an independent triple of missed highs makes a maximum twelve with $B\le81$. At $\alpha=13$, suppose at least twelve highs miss $J$. Choose an independent triple among them. Adding it to $J$ gives a local twelve, since any thirteen successor would have at most five highs. The effective floor 84 forces all three selected highs to have bare degree thirteen. For one of them, at least six of its at least eight bare high neighbors also miss $J$. They are mutually independent, and all have bare degree at most twelve, since grade-thirteen highs are ordinarily independent. Three of these instead extend $J$ to a local twelve with $B\le81$. Thus at most eleven highs miss $J$ at either independence. The existing check gives `low_nine_possible(ordinary_exceptions=14, unseen_highs=11) == False`.
+
+Low maxima of size ten through thirteen are excluded by the earlier residual estimates. At size ten the excess of twice the residual edge floor plus the group costs over $12z$ is at least 45, whereas fourteen missed highs add at most fourteen to the budget. At sizes eleven, twelve and thirteen the residual size and private-group bounds force effective sums of at least 63, 80 and 95, each above the low bare sum. The ordinary private-fiber degree bound gives $17|J|\ge2\cdot53$ for a maximum low independent set. Therefore low independence is seven or eight when $\alpha=12$ and is eight when $\alpha=13$, since the latter has an eight-spoke high. [Low-nine screen](Order67SaturatedCheck.py)
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
