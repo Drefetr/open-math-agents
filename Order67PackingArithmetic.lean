@@ -2,10 +2,10 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 
 /-!
-# Arithmetic for ten anchors at order 67
+# Arithmetic for anchor sets at order 67
 
 The graph argument supplies the private-group counts, residue size, edge floor and degree
-budget. This file verifies the resulting integer inequality. The edge floors, including the
+budget. This file verifies the resulting integer inequalities. The edge floors, including the
 analytic bounds of 23 and 30 at residue sizes 12 and 13, enter as hypotheses.
 -/
 
@@ -144,5 +144,31 @@ theorem eleven_anchor_budget_le_71_cases {z e c0 c1 c2 c3 : ℕ}
     norm_num [elevenAnchorResidualEdgeFloor] at hedges <;>
     norm_num [tenAnchorPrivateCount] at hprivate hlinear <;>
     omega
+
+/-- In the nine-neighborhood of a four-spoke bare-degree-nine hub, the hub supplies
+seven units of excess. Each pure high spoke costs five units of ordinary deficit and
+private capacity, and each bare-degree-eight spoke costs at least three. -/
+theorem four_spoke_bare_degree_nine_excluded {pureSpokes eightSpokes otherSpokes : ℕ}
+    (hspokes : pureSpokes + eightSpokes + otherSpokes = 4)
+    (hbare : 51 + 7 ≤ 25 + 9 * pureSpokes + 8 * eightSpokes + 7 * otherSpokes)
+    (hordinary : 5 * pureSpokes + 3 * eightSpokes + 7 ≤ 19) : False := by
+  omega
+
+/-- With ordinary low degree caps of five, eight and eleven for highs of bare degrees
+eight, seven and six, the bare and ordinary incidence bounds are incompatible on
+a nine-set retaining at least seven bare neighbors of a hub. -/
+theorem seven_retained_bare_degree_eight_excluded
+    {retained retainedLow highAnchors bareDeficit highLowDegree totalDegree
+      highHubContacts hubExcess otherHighExcess : ℕ}
+    (hretained : 7 ≤ retained)
+    (hcounts : retained ≤ highAnchors + retainedLow)
+    (hhigh : highAnchors ≤ 9)
+    (hbare : 51 + bareDeficit + (retained - 2) ≤ 45 + 3 * highAnchors)
+    (hlowDegree : highLowDegree ≤ 5 * highAnchors + 3 * bareDeficit)
+    (hdegreeLower : 98 + hubExcess + otherHighExcess ≤ totalDegree)
+    (hdegreeUpper : totalDegree ≤ 13 * (9 - highAnchors) + highLowDegree +
+      highHubContacts + 2 * (9 - highAnchors) + otherHighExcess)
+    (hhub : highHubContacts + retainedLow ≤ hubExcess + 2) : False := by
+  omega
 
 end Erdos151.Order67

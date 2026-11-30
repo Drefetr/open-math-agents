@@ -344,3 +344,11 @@ The eleven-anchor lower bound of 74 uses an extension of the adjacency replay to
 Pinned Lean checks the safe fourteen-set obtained by replacing those two anchors and the safety of the ordinary-unique vertices together with an independent subset of their anchor link. Both declarations use only `propext`, `Classical.choice` and `Quot.sound`. The graph case split and the newer finite profile and catalogue checks still require an end-to-end formal proof. [Lean private-group lemmas](Order67PrivateGroups.lean)
 
 In the remaining independence-nine branch, bare degree nine must occur at least twice if it occurs at all. If there are exactly two such highs, they must be adjacent. Otherwise either high of bare degree nine would have five bare high neighbors and determine a marked effective-51 nine-set. Its ordinary link and cross-edge inequalities exclude every marked assignment across 199 profiles. Run `python -B Order67MarkedNineCheck.py DIRECTORY_WITH_R44_CATALOGUES` with the pinned order-15 and order-16 files. [Marked replay](Order67MarkedNineCheck.py)
+
+## Thirteenth cycle ? closure of the ten-high case
+
+The written proof now excludes order-67 counterexamples with at most ten highs under the stated predecessor inputs. The final branch had ordinary independence nine. The ordinary degree deficit and private-fiber count exclude every degree-nine hub. The remaining degree-eight hubs are excluded by comparing the ordinary low-neighbor count with the bare-contact budget after extending or swapping within their bare neighborhoods. The earlier exclusion at maximum bare degree seven finishes the case. [Completed ten-high proof](<Erdos 151 Order 67 Proof.md#closing-ordinary-independence-nine>)
+
+The new graph arguments use the established effective nine-anchor floor of 51 and require no additional catalogue rows. The previous marked replay remains a separate check of the one-hub and nonadjacent two-hub cases. Eleven highs is the next case in the order-67 proof. [Nine-anchor replay](Order67NineAnchorCheck.py) ? [Earlier marked replay](Order67MarkedNineCheck.py)
+
+Lean checks the deficit arithmetic for the four-spoke degree-nine obstruction and the incompatible ordinary low-degree bounds when seven bare neighbors are retained. These lemmas take the graph bounds as hypotheses. [Packing arithmetic](Order67PackingArithmetic.lean)
