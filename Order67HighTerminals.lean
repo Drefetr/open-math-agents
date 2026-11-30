@@ -1,0 +1,148 @@
+import Order67Reduction
+
+/-! High bare-degree counts used in the order-67 case analysis. -/
+
+namespace Erdos151.Order67
+
+open Finset SimpleGraph
+open scoped BigOperators Classical
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)}
+
+/-- At most three vertices cannot all have two ambient bare neighbors in the set. -/
+theorem exists_lt_two_bare_neighbors_of_card_le_three {R : Finset (Fin n)}
+    (hR : R.Nonempty) (hcard : R.card ≤ 3) :
+    ∃ v ∈ R, (R.filter (Bare G v)).card < 2 := by
+  classical
+  by_contra! hmin
+  obtain ⟨v, hv⟩ := hR
+  obtain ⟨x, hx, y, hy, hxy⟩ := one_lt_card.mp (hmin v hv)
+  have hxv : x ≠ v := (mem_filter.mp hx).2.1.ne.symm
+  have hyv : y ≠ v := (mem_filter.mp hy).2.1.ne.symm
+  have hsubset : ({v, x, y} : Finset (Fin n)) ⊆ R := by
+    intro z hz
+    simp only [mem_insert, mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl
+    · exact hv
+    · exact (mem_filter.mp hx).1
+    · exact (mem_filter.mp hy).1
+  have hshape : ({v, x, y} : Finset (Fin n)) = R :=
+    eq_of_subset_of_card_le hsubset (by simpa [hxv.symm, hyv.symm, hxy] using hcard)
+  have hnot : ¬ Bare G x y := fun hb =>
+    hb.2 ⟨v, (mem_filter.mp hx).2.1, (mem_filter.mp hy).2.1⟩
+  have hsmall : R.filter (Bare G x) ⊆ {v} := by
+    intro z hz
+    obtain ⟨hzR, hb⟩ := mem_filter.mp hz
+    rw [← hshape] at hzR
+    simp only [mem_insert, mem_singleton] at hzR
+    rcases hzR with rfl | rfl | rfl
+    · exact mem_singleton_self _
+    · exact (G.irrefl hb.1).elim
+    · exact (hnot hb).elim
+  have hle := card_le_card hsmall
+  have hge := hmin x (mem_filter.mp hx).1
+  simp only [card_singleton] at hle
+  omega
+
+/-- The high-vertex part of the one-isolate successor argument. Each four-spoke high
+has a successor with two two-spoke highs and three four-spoke highs. The hub sends all
+four contacts to its successor and every other omitted high sends exactly two. -/
+theorem no_four_spoke_highs_with_successors {A P : Finset (Fin n)}
+    (hdisj : Disjoint A P)
+    (hA : ∀ a ∈ A, ((A ∪ P).filter (Bare G a)).card ≤ 2)
+    (hP : ∀ p ∈ P, ((A ∪ P).filter (Bare G p)).card = 4)
+    (hnext : ∀ p ∈ P, ∃ S : Finset (Fin n), S ⊆ A ∪ P ∧
+      (S ∩ A).card = 2 ∧ (S ∩ P).card = 3 ∧ p ∉ S ∧
+      (∀ x ∈ S, ∀ y ∈ S, ¬ Bare G x y) ∧
+      (∀ q ∈ A ∪ P, Bare G p q → q ∈ S) ∧
+      (∀ q ∈ A ∪ P, q ∉ S → q ≠ p → (S.filter (Bare G q)).card = 2)) :
+    P = ∅ := by
+  have hsymm {x y : Fin n} (h : Bare G x y) : Bare G y x :=
+    ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
+  have hsplit (q : Fin n) :
+      ((A ∪ P).filter (Bare G q)).card =
+        (A.filter (Bare G q)).card + (P.filter (Bare G q)).card := by
+    rw [filter_union, card_union_of_disjoint]
+    exact hdisj.mono (filter_subset _ _) (filter_subset _ _)
+  have hspokes : ∀ q ∈ P, (∃ a ∈ A, Bare G q a) ∧ 2 ≤ (P.filter (Bare G q)).card := by
+    intro q hq
+    obtain ⟨T, _, hTA, hTP, _, _, hkeep, _⟩ := hnext q hq
+    have hAle : (A.filter (Bare G q)).card ≤ 2 := by
+      rw [← hTA]
+      apply card_le_card
+      intro a ha
+      exact mem_inter.mpr ⟨hkeep a (mem_union_left P (mem_filter.mp ha).1)
+        (mem_filter.mp ha).2, (mem_filter.mp ha).1⟩
+    have hPle : (P.filter (Bare G q)).card ≤ 3 := by
+      rw [← hTP]
+      apply card_le_card
+      intro x hx
+      exact mem_inter.mpr ⟨hkeep x (mem_union_right A (mem_filter.mp hx).1)
+        (mem_filter.mp hx).2, (mem_filter.mp hx).1⟩
+    have hsum := hP q hq
+    rw [hsplit] at hsum
+    obtain ⟨a, ha⟩ := card_pos.mp (show 0 < (A.filter (Bare G q)).card by omega)
+    exact ⟨⟨a, (mem_filter.mp ha).1, (mem_filter.mp ha).2⟩, by omega⟩
+  by_contra hnonempty
+  obtain ⟨p, hp⟩ := Finset.nonempty_iff_ne_empty.mpr hnonempty
+  obtain ⟨S, hS, hSA, hSP, hpS, hind, hkeep, hcross⟩ := hnext p hp
+  have hAkeep (a : Fin n) (ha : a ∈ A) (haS : a ∉ S) :
+      ∀ q ∈ A ∪ P, Bare G a q → q ∈ S := by
+    have hap : a ≠ p := fun h => (Finset.disjoint_left.mp hdisj ha) (h ▸ hp)
+    have htwo := hcross a (mem_union_left P ha) haS hap
+    have hsub : S.filter (Bare G a) ⊆ (A ∪ P).filter (Bare G a) :=
+      filter_subset_filter _ hS
+    have hsame := eq_of_subset_of_card_le hsub (by rw [htwo]; exact hA a ha)
+    intro q hq hb
+    have hmem : q ∈ (A ∪ P).filter (Bare G a) := mem_filter.mpr ⟨hq, hb⟩
+    rw [← hsame] at hmem
+    exact (mem_filter.mp hmem).1
+  let O := P \ S
+  let D := O.erase p
+  have hOsub : O ⊆ (S ∩ A).biUnion (fun a => (A ∪ P).filter (Bare G a)) := by
+    intro q hq
+    obtain ⟨hqP, hqS⟩ := mem_sdiff.mp hq
+    obtain ⟨a, ha, hqa⟩ := (hspokes q hqP).1
+    have hbase := mem_union_right A hqP
+    have haS : a ∈ S := by
+      by_contra hamiss
+      exact hqS (hAkeep a ha hamiss q hbase (hsymm hqa))
+    exact mem_biUnion.mpr ⟨a, mem_inter.mpr ⟨haS, ha⟩, mem_filter.mpr ⟨hbase, hsymm hqa⟩⟩
+  have hOcard : O.card ≤ 4 := calc
+    O.card ≤ ((S ∩ A).biUnion (fun a => (A ∪ P).filter (Bare G a))).card :=
+      card_le_card hOsub
+    _ ≤ ∑ a ∈ S ∩ A, ((A ∪ P).filter (Bare G a)).card := card_biUnion_le
+    _ ≤ ∑ _a ∈ S ∩ A, 2 := sum_le_sum fun a ha => hA a (mem_inter.mp ha).2
+    _ = 4 := by simp [hSA]
+  have hpO : p ∈ O := mem_sdiff.mpr ⟨hp, hpS⟩
+  have hDcard : D.card = O.card - 1 := card_erase_of_mem hpO
+  have hD : D.Nonempty := by
+    obtain ⟨q, hq⟩ := card_pos.mp (show 0 < (S ∩ P).card by omega)
+    obtain ⟨hqS, hqP⟩ := mem_inter.mp hq
+    have hsub : P.filter (Bare G q) ⊆ O := by
+      intro x hx
+      exact mem_sdiff.mpr ⟨(mem_filter.mp hx).1, fun hxS => hind q hqS x hxS (mem_filter.mp hx).2⟩
+    have hle := card_le_card hsub
+    have htwo := (hspokes q hqP).2
+    exact card_pos.mp (by omega)
+  obtain ⟨q, hq, hsmall⟩ := exists_lt_two_bare_neighbors_of_card_le_three
+    (G := G) hD (by omega)
+  obtain ⟨hqp, hqO⟩ := mem_erase.mp hq
+  obtain ⟨hqP, hqS⟩ := mem_sdiff.mp hqO
+  have hbase := mem_union_right A hqP
+  let U := ((A ∪ P).filter (Bare G q)) \ (S.filter (Bare G q))
+  have hUcard : U.card = 2 := by
+    dsimp [U]
+    rw [card_sdiff_of_subset (filter_subset_filter _ hS), hP q hqP, hcross q hbase hqS hqp]
+  have hsub : U ⊆ D.filter (Bare G q) := by
+    intro x hx
+    obtain ⟨hxR, hb⟩ := mem_filter.mp (mem_sdiff.mp hx).1
+    have hxS : x ∉ S := fun hm => (mem_sdiff.mp hx).2 (mem_filter.mpr ⟨hm, hb⟩)
+    have hxp : x ≠ p := fun he => hqS (hkeep q hbase (hsymm (he ▸ hb)))
+    have hxP : x ∈ P := (mem_union.mp hxR).resolve_left fun hxA =>
+      hqS (hAkeep x hxA hxS q hbase (hsymm hb))
+    exact mem_filter.mpr ⟨mem_erase.mpr ⟨hxp, mem_sdiff.mpr ⟨hxP, hxS⟩⟩, hb⟩
+  have hle := card_le_card hsub
+  omega
+
+end Erdos151.Order67
