@@ -477,3 +477,9 @@ With fourteen highs, independence ten and maximum bare degree nine, exactly two 
 
 
 The maximum bare degree at fourteen highs and independence thirteen is between nine and twelve. At independence twelve with maximum bare degree at most eight, seven-spoke highs must be bare-isolated among highs, and every maximum twelve-set has at least six of them. [Low-degree restrictions](<Erdos 151 Order 67 Proof.md#maximum-bare-degree-at-most-eight-at-independence-twelve-or-thirteen>)
+
+
+At independence eleven with fourteen highs, every degree-eleven high needs at least two units of low-spoke surplus above six among its high bare neighbors. A seven-spoke degree-ten high has four possible eleven-set profiles and at least five low bare neighbors exclusive to it among highs. There can be at most ten such degree-ten highs. [Higher-degree profiles](<Erdos 151 Order 67 Proof.md#seven-spoke-degree-ten-highs-when-bare-degree-eleven-occurs>)
+
+
+The case of maximum bare degree at most eight is now excluded at independence twelve with fourteen highs. The seven-spoke bare isolates would force a low eight with no possible ordinary local terminal. [Degree-eight exclusion](<Erdos 151 Order 67 Proof.md#maximum-bare-degree-at-most-eight-at-independence-twelve-or-thirteen>)

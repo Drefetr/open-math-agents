@@ -9561,6 +9561,26 @@ Any two members of $U$ have at most two common bare neighbors in $U$. For a bare
 
 It follows that every degree-eleven high at independence eleven with fourteen highs has at most five low bare neighbors.
 
+#### Seven-spoke degree-ten highs when bare degree eleven occurs
+
+A degree-eleven high $u$ has $c_u\le5$ by the preceding exclusion. Its maximum bare eleven has $t=11-c_u$ high anchors. In the marked cap their contributions give
+$$
+B-E\le83-c_u+\sum_{s\text{ selected high}}(c_s-7)
+     =72+\sum_{s\text{ selected high}}(c_s-6).
+$$
+Thus the selected highs must provide at least two units of total surplus above six low spokes. In particular, without eight-spoke highs, a degree-eleven high selects at least two seven-spoke highs. If exactly two such highs exist globally, it selects both, all its other high spokes have $c=6$, and every unmarked high omission has exactly two capped high crossings. No selected high then has bare degree eleven, so the degree-eleven highs are pairwise ordinarily independent by their purity. Both seven-spoke highs are bare to every degree-eleven high and have at most three high bare neighbors each, giving at most three degree-eleven highs in this branch.
+
+Write $P=(10,7)$. It is pure, since any ordinary nonbare neighbor would append to its bare ten with at most four highs, giving $B\le79$ against excess eight and floor 74. Its bare ten has three highs and fails $B\le68,E\ge8$. The eleven successor needs five highs, retains the three old high spokes and six old lows, and has high bare sum at least 51 and $\Delta=\sum(8-c)\le8$. If it selects one grade-eleven high, the other four have grade ten to meet the raw bound. The grade-eleven anchor spends at least three deficits, and each grade-ten anchor spends at least one. If it selects two grade-eleven highs, the other three must have degrees ten, ten and at least nine; three grade-ten anchors cost too much. At least three grade-eleven highs would also exceed the deficit budget. Thus the only profiles are
+$$
+(11,5)+4P,\quad
+(11,5)+3P+(10,6),\quad
+(11,4)+4P,\quad
+2(11,5)+2P+(9,8).
+$$
+In all four, $B=81$, and all excess seven is at the marked $P$. In the first profile there is at most one unmarked shortage below two high crossings, and in the others there are none. Each of the six retained lows misses all selected highs and can have a bare contact to another omitted high only where it has a spare high-crossing position. At most one retained low has any such contact. Hence every $P$ has at least five exclusive lows among highs.
+
+There are at most ten $P$ in the graph. For a fixed $P$ terminal, at most six of the distinct exclusive lows of the family are selected. Each of these six low anchors uses one bare edge to the mark, so they supply at most 24 low-to-low bare incidences. An exclusive low outside the terminal missing its low anchors is in the bare residual, of capacity eight, or in a bare-private fiber at its own selected $P$, of capacity three. With $i$ selected $P$, the number of $P$ is therefore at most $\lfloor(38+3i)/5\rfloor$. The profiles have $i=2,3,4$, giving the respective bounds eight, nine and ten.
+
 #### Eight-spoke highs when bare degree eleven is absent
 
 Assume $b\le10$. A $(10,6)$ high is pure: appending an extra ordinary neighbor to its bare ten gives eleven with at most five highs and $B\le80$ against excess eight. A $(9,7)$ high is also pure. An ordinary extra gives ten with at most three highs and $B\le65$ against excess seven. Its eleven successor retains at least six old low spokes and eight old bare neighbors, with at most five highs. Reaching $B\ge80$ against excess six requires five degree-ten highs, costing $\Delta\ge10$ against the allowance eight. Similarly a $(9,8)$ high is pure, since its extra-neighbor ten has at most two highs, and its eleven successor has $B\le75$ against excess at least six.
@@ -10810,7 +10830,13 @@ If $g\ge10$, every terminal at a $V$ must choose nine $Z$. Choosing only eight w
 
 If $g=9$, every terminal at a $V$ chooses all eight other $Z$ and exactly one high outside $Z$. There are at least eight leaves, so any two leaves are selected together in the terminal at a third and cannot be mates. An isolate is also unavailable as a mate. The one selected high outside $Z$ must thus be the old mate. It cannot mate any other $V$, since the terminal chooses all those other leaves. This would inject at least eight leaves into the five highs outside $Z$. Therefore there is no leaf $V$.
 
-In the surviving independence-twelve case at bare degree at most eight, all $Z$ are bare-isolated among highs. A maximum twelve selects at most four highs outside $Z$ by $\delta\le4$. If it has $t$ highs its raw sum is at most $64+2t$, since the remaining high anchors have bare degree seven. Thus every maximum twelve selects at least ten highs, at least six of which are seven-spoke bare isolates.
+All remaining $Z$ are bare-isolated among highs. A maximum twelve selects at most four highs outside $Z$ by $\delta\le4$. If it has $t$ highs its raw sum is at most $64+2t$, since the remaining high anchors have bare degree seven. Thus every maximum twelve selects at least ten highs, at least six of which are seven-spoke bare isolates.
+
+Take one such isolate $w$ and its low bare seven $C_w$. If this seven were local in the low graph, its ordinary private fibers there would be cliques of size at most two. The 46 low outsiders then require at least $92-14=78$ ordinary incidences to the seven anchors. Their degree cap 91 leaves at most thirteen contacts to highs, including seven to $w$. Thus at least seven highs miss all seven anchors. Two nonadjacent missed highs append to $C_w$ to make an independent nine with two highs. Its successors at nine, ten and eleven have at most two, four and six highs, so their bare sums are at most 51, 62 and 73. A twelve successor has at most eight highs, also impossible. Therefore $C_w$ is nonlocal in the low graph.
+
+It enlarges within the low graph to an eight retaining at least six old spokes. That eight is nonlocal in the whole graph because of centered ordinary excess at least four. Its successors again have at most two, four and six highs at nine, ten and eleven, and at most eight at twelve. This is the same contradiction. Thus at independence twelve the maximum bare degree is also at least nine.
+
+At exactly fourteen highs, a counterexample therefore has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence thirteen, that maximum bare degree is at most twelve.
 
 #### Marked packing inequality in Lean
 
