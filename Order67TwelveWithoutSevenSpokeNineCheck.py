@@ -128,15 +128,21 @@ def candidate_graphs(selected, leaf_count):
                     yield adj, options, representatives
 
 
-def retained_supports(adj, hub, bare_degree, low_degree):
-    """Necessary terminal supports reached from the hub's bare neighborhood."""
+def retained_supports(adj, hub, bare_degree, low_degree, *, floors=FLOOR,
+                      high_base=8, deficit_per_increment=1):
+    """Necessary terminal supports under the given floors and high-degree envelope.
+
+    Each increment above high_base costs deficit_per_increment units of deficit.
+    """
     original = tuple(bits(adj[hub]))
-    for size in range(max(9, bare_degree), 13):
+    for size, floor in floors.items():
+        if size < bare_degree:
+            continue
         steps = size - bare_degree
         centered_excess = bare_degree - steps - 2
         for removed_count in range(min(len(original), steps) + 1):
             retained_low = max(0, low_degree - steps + removed_count)
-            deficit_budget = 5 * size + 26 - retained_low - FLOOR[size]
+            deficit_budget = 5 * size + 26 - retained_low - floor
             if deficit_budget < 0:
                 continue
             for removed in combinations(original, removed_count):
@@ -147,10 +153,11 @@ def retained_supports(adj, hub, bare_degree, low_degree):
                     high_count = retained_highs.bit_count() + count
                     if retained_low > size - high_count:
                         continue
-                    minimum_raw = FLOOR[size] + centered_excess
+                    minimum_raw = floor + centered_excess
                     if 5 * size + 5 * high_count < minimum_raw:
                         continue
-                    if 5 * size + 3 * high_count + deficit_budget < minimum_raw:
+                    envelope = 5 * size + (high_base - 5) * high_count + deficit_budget // deficit_per_increment
+                    if envelope < minimum_raw:
                         continue
                     for added in combinations(eligible, count):
                         added_mask = bitmask(added)
