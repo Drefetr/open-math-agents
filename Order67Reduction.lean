@@ -64,6 +64,20 @@ theorem exists_safe_iff_transversal_le {n k : ℕ} {G : SimpleGraph (Fin n)}
     rw [card_compl, Fintype.card_fin]
     omega
 
+/-- An ordinary independent set meets both safety conditions. -/
+theorem safe_of_isIndepSet {n : ℕ} {G : SimpleGraph (Fin n)} {S : Finset (Fin n)}
+    (hS : G.IsIndepSet S) : Safe G S := by
+  have noAdj {u v : Fin n} (hu : u ∈ S) (hv : v ∈ S) (h : G.Adj u v) : False :=
+    hS hu hv h.ne h
+  exact ⟨fun _ ha _ hb _ _ h => noAdj ha hb h.1, fun _ ha _ hb h => noAdj ha hb h.1⟩
+
+/-- A graph with no safe fourteen-set has ordinary independence at most thirteen. -/
+theorem indepNum_le_thirteen_of_no_safe_fourteen {n : ℕ} {G : SimpleGraph (Fin n)}
+    (hNoSafe : ¬ ∃ S, 14 ≤ S.card ∧ Safe G S) : G.indepNum ≤ 13 := by
+  by_contra! hLarge
+  obtain ⟨S, hS⟩ := G.exists_isNIndepSet_indepNum
+  exact hNoSafe ⟨S, hS.card_eq.symm ▸ hLarge, safe_of_isIndepSet hS.isIndepSet⟩
+
 open Classical in
 /-- With the low- and high-count safe-set obligations explicit, the neighbourhood shortcut
 restricts the second obligation to hosts with every ambient degree at most thirteen. -/
@@ -84,5 +98,35 @@ theorem transversal_le_53_of_high_count_cases
   obtain ⟨v, hv⟩ := hdeg
   refine ⟨G.neighborFinset v, ?_, Erdos151.Pack_Clique151Pivot_good_neighborhood G hG v⟩
   simpa using Nat.succ_le_of_lt hv
+
+open Classical in
+/-- The order-67 proof obligations at the thirteen-high boundary.
+The arguments for each high-count and independence range are supplied as hypotheses. -/
+theorem transversal_le_53_of_thirteen_high_cases
+    (low : ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 → highCount G ≤ 12 →
+      ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (many : ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 → 14 ≤ highCount G →
+      (∀ v, G.degree v ≤ 13) → ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (smallIndep : ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 → highCount G = 13 →
+      (∀ v, G.degree v ≤ 13) → G.indepNum ≤ 9 → ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (middleIndep : ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 → highCount G = 13 →
+      (∀ v, G.degree v ≤ 13) → 10 ≤ G.indepNum → G.indepNum ≤ 12 →
+      ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (topIndep : ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 → highCount G = 13 →
+      (∀ v, G.degree v ≤ 13) → G.indepNum = 13 → ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (G : SimpleGraph (Fin 67)) (hG : G.CliqueFree 4) : G.cliqueTransversalNumber ≤ 53 := by
+  refine transversal_le_53_of_high_count_cases 12 low ?_ G hG
+  intro F hF hCount hDegree
+  by_cases hMany : 14 ≤ highCount F
+  · exact many F hF hMany hDegree
+  have hExact : highCount F = 13 := by omega
+  by_contra hNoSafe
+  have hUpper := indepNum_le_thirteen_of_no_safe_fourteen hNoSafe
+  apply hNoSafe
+  by_cases hSmall : F.indepNum ≤ 9
+  · exact smallIndep F hF hExact hDegree hSmall
+  by_cases hTop : F.indepNum = 13
+  · exact topIndep F hF hExact hDegree hTop
+  exact middleIndep F hF hExact hDegree (by omega) (by omega)
 
 end Erdos151.Order67
