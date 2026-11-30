@@ -3766,6 +3766,41 @@ Assume further that no high has bare degree eleven. If a high $p$ has type $P=(1
 
 The same terminal exists at every $P$. Each $P$ has four high bare neighbors of types $P,A$, at least two of type $A$. Every omitted $A$ sends both its high bare contacts to the selected highs. Thus every omitted $P$ sends at least two bare contacts to the four selected $A$, so at most four $P$ are omitted. Each omitted $P$ other than $p$ has its two other high bare neighbors among omitted $P$ other than $p$. A nonempty set of at most three such vertices would have minimum bare degree two, impossible. Hence there are exactly three $P$ overall, including the two selected ones. Applying the terminal to each in turn makes the three $P$ pairwise independent. The four $A$ in each terminal must all be neighbors of its own hub and miss the other two $P$, which are selected. The three sets of four $A$ are disjoint, exceeding the ten highs outside $P$. Thus even bare degree ten requires $c\le5$ if bare degree eleven is absent.
 
+##### Excluding thirteen seven-spoke degree-nine highs
+
+Suppose every high has $(b,c)=(9,7)$. Every high is pure. An extra ordinary neighbor would extend its bare nine-neighborhood to an independent ten-set with at most three highs and all nine original bare neighbors. Its eleven successor would have at most five highs, giving $B\le75,E\ge6$. Hence the ten-set would be local, but it has $B\le62,E\ge7$.
+
+For each high $p$, its bare nine-neighborhood fails $B\le53,E_p=7$. A ten successor retains at least eight bare neighbors and has at most four highs, giving $B\le66,E_p\ge6$. Its eleven successor has at most six highs and retains at least seven bare neighbors. The comparison $B\le79,E_p\ge5$ forces six highs, all excess at $p$, and both original high bare neighbors retained. Thus the successor keeps five of the seven low bare neighbors of $p$.
+
+The bare graph on the thirteen highs is two-regular. The six selected highs are independent and send twelve bare edges to the seven omitted highs. Since the high graph has thirteen bare edges, the omitted highs induce exactly one edge. Its endpoints each receive one high bare contact and all the other omitted highs, including $p$, receive two. A retained low spoke of $p$ misses all selected highs. It can send a bare edge to another omitted high only at one of the two endpoints, since every other omitted high is already at its cap. The endpoints are bare adjacent, so no retained low can see both. There are at most two such extra bare contacts in total, one at each endpoint. In particular all five retained low spokes have at most two high bare neighbors, and at least three are exclusive to $p$ among highs.
+
+Write $n_1,n_2$ for the numbers of lows with one or two high bare neighbors, respectively. The exclusive spokes give $n_1\ge39$. Counting the five retained low spokes at every high gives $n_1+2n_2\ge65$. Hence at least 52 of the 54 lows have one or two high bare neighbors, so at most two have more. Every low has bare degree at most five. Their total bare contacts to highs are therefore at most $2\cdot54-n_1+3\cdot2\le75$, although the thirteen highs require $13\cdot7=91$. This closes the case.
+
+##### Excluding twelve seven-spoke degree-nine highs
+
+Suppose twelve highs have type $(b,c)=(9,7)$ and let $x$ be the other high. For any of those twelve, say $p$, its bare nine-set fails $B\le55,E_p=7$. Its ten successor retains at least eight original bare neighbors. At most four highs, including at most one of degree greater than nine, give $B\le68,E_p\ge6$. Thus the ten-set needs an eleven successor, with $r\ge5,t\le6,\delta\le2,E_p\ge5$. A degree-eleven $x$ cannot be selected because it needs at least three units of deficit. At most five highs gives $B\le76$, so $t=6$ and both original high bare neighbors of $p$ are retained, together with five of its low spokes.
+
+If $x$ has no high bare neighbor, then $b(x)=c_x\le7$ and it cannot be selected in any such successor. The six selected highs give $B\le79$, with excess entirely at $p$. Their twelve high bare edges all go to the six omitted highs other than $x$, each of bare high degree two. The five retained low spokes meet no other high by a bare edge except possibly $x$. The five-spoke sets therefore are pairwise disjoint across the twelve named highs, requiring 60 lows when only 54 exist.
+
+Otherwise $x$ is selected in a successor for any of its high bare neighbors. A selected $x$ must have $b(x)\ge9$ and $c_x\ge5$. Bare degree eleven was excluded from the successor, and bare degree ten here implies $c_x\le5$ by the earlier degree bound without any degree-eleven high. The high bare degree of $x$ is even because the other twelve high bare degrees are all two. The only remaining type for $x$ is $(9,5)$, with four high bare neighbors. In particular every successor now has $B=79,E=5$ entirely at $p$.
+
+The high bare graph has fourteen edges. When $x$ is selected, the six high anchors send fourteen edges to the omitted highs, so the two parts are both independent. Deleting $x$ then leaves two paths of odd order at least three, whose four endpoints are exactly its neighbors, and possibly an even cycle. Indeed the four endpoints have degree one and the other eight vertices degree two. The endpoints of each path are in the same bipartition class of the high graph. Write $L_i,S_i$ for the larger and smaller sides of path $i$, respectively. A terminal that selects $x$ selects $S_1,S_2$ and a parity class of the cycle if present. Every omitted high already has two high bare contacts, so all five retained low spokes are exclusive among the highs.
+
+If $x$ is omitted, twelve of the fourteen high bare edges cross the selected six-set. At most two of the four high bare neighbors of $x$ are selected, since no excess is allowed at $x$. Thus the two edges within the omitted set are exactly the two omitted edges at $x$. The selected high support is an independent color class on each of the two paths and on the cycle if present. The only six-high choices on the paths are $L_1\cup S_2$ and $S_1\cup L_2$, together with a parity class of the cycle when present. Only the two omitted endpoints adjacent to $x$ have one high contact, and all other omitted highs have two. The five retained low spokes therefore include at least three exclusive lows.
+
+Let $F$ count all lows with exactly one high bare contact. Each of the four endpoints needs a terminal containing $x$ and has at least five exclusive lows. The other eight degree-nine highs each have at least three. Thus $F\ge44$. The total high bare incidence into lows is $12\cdot7+5=89$. Because every low has bare degree at most five, $89\le270-4F$, so $F\le45$. If any nonendpoint used a successor containing $x$, it would have at least five exclusive lows and give $F\ge46$. Thus all nonendpoints use successors omitting $x$.
+
+Both choices $L_1\cup S_2$ and $S_1\cup L_2$ occur, since a vertex of the smaller side of each path must omit itself and keep both neighbors in the larger side. If a cycle is present, both parity classes occur in successors of its vertices, all omitting $x$. Hence we can choose successors of the two different path types with opposite cycle parities. Otherwise every terminal would choose the same cycle parity. The two chosen high supports partition the twelve degree-nine highs, and each low has at most two bare contacts to each support. Thus a nonexclusive low has at most four bare contacts to these twelve highs, and can have a fifth only by meeting $x$. The total incidence sharpens to $89\le F+4(54-F)+5=221-3F$. This forces $F=44$ and every one of the five low bare neighbors of $x$ to meet four of the twelve degree-nine highs.
+
+Such a low misses all four path endpoints by their bare edges to $x$. Its four other contacts include exactly two from each of the two complementary high supports just described. It can see at most one vertex in $S_1\cup S_2$, since any successor selecting $x$ also selects both smaller sides. The possible path orders and cycle lengths now give the following contradictions.
+
+- With path orders three and nine, the support containing the larger side of the short path requires two contacts in the smaller side of the long path, since the short path's larger side consists only of endpoints.
+- With path orders five and seven, the support containing the larger side of the five-vertex path requires its sole interior vertex and one smaller-side vertex from the seven-vertex path. The other support then requires both larger-side interior vertices of the seven-vertex path. Every smaller-side vertex there is adjacent to at least one of those two interior vertices.
+- With two paths of order three and a six-cycle, at most one path middle can be seen, so the low must meet three mutually nonadjacent cycle vertices. They form one parity class, and a terminal at a vertex of the other class selects all three.
+- With paths of orders three and five and a four-cycle, the low needs two path contacts. They consist of the interior vertex of the larger side of the five-vertex path and the middle vertex of the three-vertex path. The larger-side interior vertex is adjacent to both smaller-side vertices in its own path. The other two contacts form one parity class of the cycle. Fix a terminal containing $x$. It also includes the middle of the short path, so every low meeting $x$ must use the opposite cycle parity. Both vertices of that parity consequently have all five of $x$'s low neighbors and at least three exclusive lows apiece, exceeding seven.
+
+This excludes twelve highs of type $(9,7)$.
+
 ### Independence twelve with thirteen highs and no eight-spoke highs
 
 Assume $\alpha(G)=12$ and $c\le7$ at every high. Use the packing floors of 52, 63, 74 and 84 at orders nine through twelve.
@@ -3953,6 +3988,210 @@ For any low $l$, let $d$ be its number of bare leaf neighbors and $m_i$ its coun
 
 We have proved that $P$ is empty or $6\le|P|\le8$.
 
+##### Excluding eight two-high-spoke hubs
+
+Suppose $|P|=8$. Let $X=H\setminus P$ and let $C_p$ be the eight low bare neighbors of $p\in P$. Write $F$ for the total number of lows exclusive to these highs.
+
+For every $p\in P$ take one of the terminal max12 sets obtained by enlarging its bare ten-neighborhood twice. It keeps six members of $C_p$ and both high bare neighbors of $p$, has six high anchors, and contains at least $6-\Delta_p$ members of $P$, where $\Delta_p=\sum_{\text{selected high }q}(8-c_q)\le2$. The exclusive incidence bound gives at least $4+\Delta_p$ exclusive lows in $C_p$. The coverage bound gives $F\le33+2i$ in any such terminal with $i$ selected $P$.
+
+###### High-support reduction
+
+The ordinary graph on $P$ has degree at most two and is triangle-free, so its components are paths (including isolates) and cycles of length at least four. Let $\alpha_p$ be the largest independent subset of $P-\{p\}$ containing all high neighbors of $p$ in $P$. Then
+$$
+ d_p:=\max(2-\deg_P(p),6-\alpha_p)\le\Delta_p,\qquad i\le6-d_p.
+$$
+The first follows because the $2-\deg_P(p)$ exterior neighbors are selected, and the terminal must select at least $6-\Delta_p$ members of $P$. For the second, its selected $P$ count is at most $\alpha_p$ and at most six minus the number of required exterior neighbors. In particular
+$$
+ 32+\sum_{p\in P}d_p\le F\le45-2\max_{p\in P}d_p.
+$$
+Every $d_p\le2$.
+
+For each possible component pattern, test every subset $S\subseteq P$ for independence, then for the conditions $p\notin S$ and $N_P(p)\subseteq S$, and take the largest $|S|$ at each $p$. The rows below are exactly those with each $\alpha_p\ge4$ and $32+\sum d_p\le33+2\min(6,\min_p\alpha_p)$, before applying the exterior-neighbor part of the upper bound. The latter removes the first three rows. There are 22 path partitions of eight, twelve patterns with a single cycle (partition the remaining $8-j$ vertices for $4\le j\le8$), and one pattern with two cycles ($4+4$). This exhausts the patterns.
+
+| Components on $P$ | Minimum $\alpha_p$ | $32+\sum d_p$ | $45-2\max d_p$ |
+| --- | ---: | ---: | ---: |
+| $P_3+5I$ | 6 | 44 | 41 |
+| $P_4+4I$ | 5 | 42 | 41 |
+| $P_3+P_2+3I$ | 5 | 42 | 41 |
+| $P_5+3I$ | 5 | 41 | 41 |
+| $2P_3+2I$ | 5 | 40 | 41 |
+| $C_4+4I$ | 5 | 40 | 41 |
+
+Here $P_j$ denotes a path on $j$ vertices and $I$ an isolate. The following finite loop reproduces this table and the seven-hub table below. It generates paths and cycles directly.
+
+```python
+def partitions(n, minimum=1):
+    if n == 0:
+        yield ()
+    for k in range(minimum, n + 1):
+        for rest in partitions(n - k, k):
+            yield (k,) + rest
+
+
+def scan(order, include_exterior_failures):
+    for q in range(order + 1):
+        for cycles in partitions(q, 4):
+            for paths in partitions(order - q):
+                neighbors = [set() for _ in range(order)]
+                start = 0
+                for sizes, closing_edge in ((paths, False), (cycles, True)):
+                    for size in sizes:
+                        edges = [(i, i + 1) for i in range(start, start + size - 1)]
+                        if closing_edge:
+                            edges.append((start, start + size - 1))
+                        for u, v in edges:
+                            neighbors[u].add(v)
+                            neighbors[v].add(u)
+                        start += size
+                sets = [{p for p in range(order) if mask & (1 << p)}
+                        for mask in range(1 << order)]
+                independent = [s for s in sets
+                               if all(not (neighbors[p] & s) for p in s)]
+                alpha = [max(len(s) for s in independent
+                             if p not in s and neighbors[p] <= s)
+                         for p in range(order)]
+                d = [max(2 - len(neighbors[p]), 6 - alpha[p])
+                     for p in range(order)]
+                lower = 4 * order + sum(d)
+                upper = 45 - 2 * max(d)
+                initial_upper = 33 + 2 * min(6, min(alpha))
+                limit = initial_upper if include_exterior_failures else upper
+                if min(alpha) >= 4 and lower <= limit:
+                    print(paths, cycles, min(alpha), lower, upper)
+
+
+for order in (8, 7):
+    print(f"{order} hubs")
+    scan(order, include_exterior_failures=(order == 8))
+```
+
+Three observations will be used in the remaining patterns.
+
+* At an isolate $p$ of $G[P]$, its terminal has exactly four $P$ anchors and its two exterior neighbors, so $\Delta_p=2$. Their bare degrees sum to at least 20, since the total high contribution must be at least 60 to pay the six excess at $p$. Their types $(b,c)$ are either $(10,7),(10,7)$ or $(11,6),(9,8)$, and their two high bare degrees sum to six. Thus the bare sum is 90 and all excess is at $p$. The six selected highs send $4\cdot2+6=14$ high bare contacts to the seven omitted highs, of which exactly two go to $p$ and at most two to each other. Hence every omitted high gets exactly two bare high contacts. All six retained members of $C_p$ are exclusive. Whenever both vertices of an isolate's exterior pair have at least two neighbors in $P$, the mixed pair is impossible because $(9,8)$ has only one high bare neighbor, so both are $(10,7)$.
+* Accordingly, in any isolate terminal the chosen $P$ form a color class on each nontrivial component of $G[P]$. Every omitted $P$ has both its high bare neighbors selected and any selected $P$ has neither selected. In particular if another isolate has an exterior neighbor pair, it is omitted if its pair is identical to the selected pair, and selected if disjoint. No two isolate pairs intersect in just one vertex. At most two distinct pairs exist among the five $X$.
+* The highs missing $C_p$ have independence at most two for any $p\in P$. Otherwise three independent highs missing $C_p$ yield an eleven-set, locally maximal with clique private fibers because a twelve successor would retain at least seven $C_p$, use at most five highs, and require $\Delta=0$, giving $B\le85$ against $E_p\ge5$. The eleven-set itself fails $B\le76,E_p\ge6$. The two high bare neighbors of $p$ miss $C_p$; any other high nonadjacent to both must therefore meet $C_p$.
+
+A high $x\in X$ of $c=7,b=10$ with at least one bare high neighbor in $X$ is pure. An extra ordinary neighbor extends the bare ten-set of $x$ to eleven, retaining all ten original spokes, with at least seven low spokes and at most four highs. If local it has $\Delta\le4$, $B\le80$, and $E_x\ge8$, impossible. A twelve successor retains at least six low spokes and nine original bare spokes, so $E_x\ge7$, $\Delta\le2$, and $t\le6$. Reaching $B\ge91$ requires $t=6$, with exactly five $P$ and one high of $b=11,c=6$. Indeed the excluded $Q$ and degree-twelve bounds give $b\le10$ at $c=7$, $b\le11$ at $c=6$, and $b\le10$ at $c=8$. Thus the added neighbor must have been high, and the swap to twelve must replace a low, keeping all of the original four high vertices. The extra nonbare neighbor cannot be in $P$ by its purity. But there is also an original bare high neighbor in $X$, giving a second non-$P$ anchor. Hence $x$ is pure.
+
+A low has bare degree at most five. In particular if a member of $C_p$ must meet four distinct other pure highs then it can meet no other high by a bare edge. We will also use that two independent subsets covering a connected cycle of even length are exactly its two color classes: an overlap vertex would leave its neighbor uncovered, and a disjoint cover gives a bipartition.
+
+###### A five-vertex path and three isolates
+
+The path's successive lower $\Delta_p$ bounds are $1,0,1,0,1$ and each isolate needs two. Since $F=41$, these are all equalities. In particular an even path vertex has a $\Delta=0$ terminal, selecting six $P$. The unique independent six-set of $G[P]$ consists of the three odd path vertices and all three isolates. All selected highs have degree ten, so this terminal has no excess outside its named hub. Therefore every $X$ gets at most two high bare contacts from that independent six-set. All high bare contacts to $X$ from $P$ come from that six-set.
+
+The three isolates cannot have the same exterior pair, since it would then receive three contacts from that six-set. Thus two isolates share an exterior pair $A,B$ and the third has the disjoint pair $C,D$. Let $z$ be the fifth vertex. Neither $A$ nor $B$ can attach to a path endpoint because their two isolate neighbors already use the cap. At a terminal for the $C,D$ isolate, both other isolates are selected, so the path selects its even side of size two. Therefore both endpoints have exterior neighbors among $C,D$. The contacts are one to each since $C,D$ already touch their isolate and have at most two $P$ neighbors. Thus all four of $A,B,C,D$ have two neighbors in $P$, forcing both pairs to consist of $(10,7)$ highs.
+
+At a terminal for an $A,B$ isolate the $C,D$ isolate and both path endpoints are selected. They already saturate $C,D$, while $z$ has no $P$ neighbors and needs two contacts. Thus both $A,B$ are bare to $z$. Similarly the $C,D$ terminal requires both $C,D$ bare to $z$. These four exterior vertices are pure by the purity observation. Hence the ordinary high graph is the disjoint four-cycle through the two $A,B$ isolates and the eight-cycle through $C,D$, their isolate and the path, with $z$ linked to all four of $A,B,C,D$.
+
+For an $A,B$ isolate $p$, all eight vertices of the eight-cycle must meet $C_p$, since they miss $A,B$. All those highs are pure. As $C_p$ has six exclusive lows, two lows must meet all eight, one low per cycle color class. But the terminal at $p$ selects the three odd path vertices and the $C,D$ isolate, which form one color class. A low seeing all four creates excess outside $p$, contradiction.
+
+###### A four-cycle and four isolates
+
+An isolate terminal chooses two vertices from the cycle, so it chooses exactly two isolates. It omits the isolates having its same pair and selects those with a disjoint pair. Thus there are two groups of two isolates, their exterior pairs $A,B$ and $C,D$ disjoint. Both members of each pair have two neighbors in $P$, forcing the $(10,7)$ type. Let $z$ be the fifth vertex. At a terminal from the $A,B$ group, the other two isolates saturate $C,D$, while $z$ needs two crossings (it has no $P$ neighbors). Thus both $A,B$ are bare to $z$, and symmetrically so are $C,D$. These four exterior vertices are pure. The ordinary high graph consists of the original four-cycle and the two new four-cycles on an isolate group and its pair, plus the links from $z$ to the four exterior vertices.
+
+For any isolate $p$, all eight highs of the two other four-cycles miss its exterior neighbors and must meet $C_p$. They are pure, so the at most two nonexclusive lows of $C_p$ must each see four of those highs. In particular their bare neighborhoods cannot contain the other isolate of $p$'s own group. On each of the other four-cycles they see its two color classes. Write $p,q$ for one isolate group and $r,s$ for the other. The unique low of $C_p$ meeting $r$ therefore meets both $r,s$. But the same unique intersection low, viewed as the low of $C_r$ meeting $p$, must also meet $q$, a contradiction.
+
+###### Two three-vertex paths and two isolates
+
+Each path leaf has $d_p=1$, each middle vertex $d_p=0$, and each isolate $d_p=2$. Hence $F\le41$ allows at most one unit of total $\Delta_p$ beyond those lower bounds. In particular some middle vertex has a $\Delta=0$ terminal, which selects the unique independent six-set in $P$ (all four path leaves and both isolates). Those six highs have degree ten, so this terminal gives at most two bare crossings into each $X$. Every $X$ therefore has at most two $P$ neighbors. Call a path leaf regular if its terminal has $\Delta=1$; at most one of the four is exceptional. A regular leaf has an exterior neighbor $y$ of $c=7,b=10$, and its terminal selects exactly its path middle vertex, both leaves of the other path, both isolates, and $y$. The raw sum is 90 and all excess is at the named leaf.
+
+###### The isolates have the same exterior pair
+
+Let their pair be $A,B$. Both $A,B$ already have two $P$ neighbors, forcing their $(10,7)$ type, and cannot meet a path leaf. An isolate terminal selects $A,B$ and all four path leaves (neither isolate is selected). The three other exterior vertices between them meet the four leaves. A vertex meeting leaves in both paths would prevent either of those leaves from being regular, since its regular terminal would select the exterior and the two leaves of the other path. Thus the sets of exteriors serving the two paths are disjoint.
+
+If a path is split between two exterior vertices, each of those receives one crossing from a path leaf in the isolate terminal and must receive one from $A$ or $B$. At least one of the split leaves is regular. Its terminal would select its exterior together with both isolates, putting three crossing contacts on the corresponding $A$ or $B$. This creates excess outside the named leaf, impossible. Thus each path shares one exterior, say $C,D$, and let $z$ be the fifth exterior vertex. An isolate terminal requires both $A,B$ bare to $z$, the only other exterior with no P-neighbor. A regular leaf terminal at the $C$-path would already give two crossing contacts to each $A,B,D$ without any from $C$ (both isolates and both other path leaves are chosen), so $C$'s remaining high bare edge goes to $z$. Similarly for $D$. All four exteriors are pure, and the ordinary high graph consists of three four-cycles and the links from $z$ to those four exteriors.
+
+For either isolate $p$, the eight vertices of the two path four-cycles must meet $C_p$. Its two nonexclusive lows each see four of those highs, partitioning both cycles into color classes. Consequently these lows cannot see the other isolate $q$ as well. Fix a regular path leaf $x$. Both $p,q$ and both leaves of the other path miss its high bare neighbors, so must meet $C_x$. The two distinct lows seeing $p,q$, respectively, each see the two leaves of $x$'s path and one color class of the other path cycle. They cannot see the two other-path leaves: the terminal at $x$ selects $p,q$ and both those leaves and has no extra excess. Thus the two other-path leaves must meet $C_x$ in its third and final possible nonexclusive low. At least one of those two leaves is regular, so applying the same argument there forces that same low to see both leaves of $x$'s path as well. It sees all four leaves selected at an isolate terminal, a contradiction.
+
+###### The isolates have disjoint exterior pairs
+
+Write $A,B$ and $C,D$ for their exterior pairs, $p,q$ for the respective isolates, and $z$ for the fifth exterior vertex. The terminal at $p$ selects $q$, so from the two paths it chooses a middle vertex in one and both leaves of the other. The two omitted leaves attach to $A,B$, exactly one to each since each already has its edge to $p$ and at most two neighbors in $P$. The terminal at $q$ then selects both of those leaves (their exteriors are omitted), hence omits both leaves of the other path and forces them to attach one each to $C,D$. Thus every member of both pairs has two $P$ neighbors, forcing their $(10,7)$ type. At the terminal for $p$, the selected $q$ and the two selected leaves saturate $C,D$, while $z$ needs two crossings from $A,B$; the same applies with the roles reversed. Again these four exterior vertices are pure. Thus the ordinary high graph has two six-cycles, one on each path, its attached exterior pair and its isolate, with $z$ joined to the exterior vertices.
+
+For $p$, all six vertices of the other six-cycle miss its exterior neighbors and must meet $C_p$, through at most the two nonexclusive lows of $C_p$. Their two bare neighbor sets cover the cycle and so are its two color classes. One class consists of $q$ and its path's two leaves, all selected at $p$'s terminal. The associated low sees those three selected highs, giving excess outside $p$. This contradiction excludes the last pattern.
+
+This excludes eight members of $P$.
+
+##### Excluding seven two-high-spoke hubs
+
+Suppose $|P|=7$ and let $X=H\setminus P$, of size six. The component test above applies with order seven and the bounds $28+\sum_p d_p\le F\le45-2\max_p d_p$. It leaves exactly the following eight graphs on $P$, with notation as in the eight-hub test.
+
+| Components | Minimum $\alpha_p$ | Lower bound on $F$ |
+| --- | ---: | ---: |
+| $P_2+5I$ | 5 | 40 |
+| $P_3+4I$ | 5 | 38 |
+| $2P_2+3I$ | 4 | 38 |
+| $P_4+3I$ | 4 | 38 |
+| $P_3+P_2+2I$ | 4 | 39 |
+| $P_5+2I$ | 4 | 40 |
+| $2P_3+I$ | 4 | 40 |
+| $C_4+3I$ | 4 | 38 |
+
+Use the preceding isolate-terminal facts. Every such terminal selects four members of $P$ and the hub's exterior pair, and gives each omitted high exactly two high bare contacts. Another isolate is selected if its exterior pair is disjoint from the selected pair, and is omitted if its pair is identical. Exterior pairs cannot intersect in one vertex. A pair shared by two isolates has two $(b,c)=(10,7)$ members, because the alternative includes a $(9,8)$ high of high bare degree one. As before any $(10,7)$ exterior with a high bare neighbor outside $P$ is pure.
+
+For $P_2+5I$, an isolate terminal cannot omit both endpoints of the edge, since either would then have at most one high bare contact to the anchors. It chooses one endpoint and three other isolates, omitting exactly one other isolate. Thus the five isolates would split into groups of two with identical exterior pairs. This is impossible.
+
+For $2P_2+3I$, $P_4+3I$ or $C_4+3I$, an isolate terminal selects both other isolates and two vertices of the nontrivial part, so the three exterior pairs are disjoint and exhaust $X$. With two edges each pair must support the omitted endpoint of the first edge, which is impossible for three disjoint pairs. For a four-vertex path the two inner vertices cannot both be omitted, since each would get only one high contact. Each exterior pair must therefore contain a bare neighbor of one of the two endpoints. Again there are too few possible neighbors. In the four-cycle case any terminal at a cycle vertex has $\Delta\ge1$ since $G[P]$ has independence five. At $\Delta=1$ it selects five $P$, including all three isolates. The exterior pairs exhaust $X$, so no outside high can be selected alongside the isolates. Thus all four cycle vertices also require $\Delta=2$, giving $F\ge42$ over the seven hubs, contrary to $F\le41$ from any isolate terminal.
+
+###### A three-vertex path and four isolates
+
+Write the path as $a-v-b$. In an isolate terminal that selects $v$, the other three isolates are selected, both endpoints are omitted, and their exterior neighbors must belong to the selected exterior pair. That pair then is disjoint from all other isolate pairs. There is at most one isolate whose terminal has this form, as both endpoints would require their same exterior neighbors in any two such pairs. Otherwise the terminal omits $v$, keeps both endpoints, and omits exactly one other isolate of the same exterior pair. Thus the other isolates split into groups of two, forcing all four to have the second type of terminal. They form two groups of two with disjoint exterior pairs. These pairs avoid the exterior neighbors of both endpoints, since the endpoints are selected in these terminals. All four exterior pair vertices have type $(10,7)$.
+
+Let $x,y$ be the two remaining highs outside $P$ and the pairs. In the terminal at either isolate group the omitted pair already has two high contacts from its two selected isolates. Each selected pair member has two bare neighbors in its own group and needs a third high neighbor. It must go to $x$ or $y$, since the omitted pair is saturated, both path endpoints are selected, and the path center has only its two path neighbors.
+
+If $a,b$ have distinct exterior neighbors $x,y$, each of those receives one contact from a selected endpoint in every isolate terminal. It needs a second from the selected pair, so each of $x,y$ is bare to one member of both isolate pairs. They each have high bare degree three, or four if their own edge is bare. They are eligible terminal anchors at $a,b$, hence either $(b,c)=(10,7)$ of high degree three or $(10,6)$ of high degree four. To see the eligibility bound, an exterior anchor in a terminal with one non-$P$ must have $b\ge10,c\ge6$. In a terminal with two non-$P$, the only possibilities are two $(10,7)$ or $(11,6)$ together with $(9,8)$. The latter types have high degrees five and one, incompatible with $x,y$.
+
+A terminal at $a$ retains $v,x$. With only one non-$P$ high it selects all four isolates. If $x$ has type $(10,7)$, excess is entirely at $a$, but $x$ sends bare contacts to two already saturated isolate-pair vertices. If $x$ has type $(10,6)$, all six highs have total high bare degree fourteen, so again each omitted high has two high contacts. The omitted $b$ sees only $v$. With two non-$P$ highs the omitted $b$ needs its exterior neighbor $y$ selected, but then at most three isolates can be chosen. The omitted isolate would have no high contacts from the chosen vertices. Thus distinct exterior neighbors are impossible.
+
+The endpoints therefore share an exterior neighbor $x$. In every isolate terminal $x$ is saturated by $a,b$, so both members of the chosen isolate pair send their spare high bare edges to $y$. The high $x$ has two high bare contacts to the endpoints and can have at most one more, to $y$. Its eligibility as a terminal anchor forces type $(10,7)$, with $xy$ bare. Thus the high graph comprises three four-cycles on the path with $x$ and on the two isolate groups with their respective pairs, together with the edges from $y$ to each exterior vertex. Every exterior vertex except possibly $y$ is pure.
+
+Fix an isolate $p$. The eight vertices of the other two four-cycles miss its two exterior neighbors. They must meet $C_p$, by the bound on independent triples of highs missing $C_p$. In the terminal at $p$, each of those eight is either selected or already has two high bare contacts. Thus they meet $C_p$ through its two nonexclusive lows. Each low sees four of the eight, since it already sees $p$ by a bare edge and has bare degree at most five. Its contacts partition each cycle into its two color classes, so it cannot also see the group mate of $p$. If $p,q$ and $r,s$ are the two isolate groups, the unique low in $C_p$ meeting $r$ also meets $s$. Viewed from $C_r$, that same low meets both $p,q$, a contradiction.
+
+###### A five-vertex path and two isolates
+
+The two isolates cannot share their exterior pair. If they did, their terminals could select at most three $P$ from the path. Their pairs are therefore disjoint and each terminal chooses the other isolate and the unique independent three-set of the path. All five path vertices miss the selected exterior pair. The three selected path vertices miss it by independence, and the two omitted inner vertices have no exterior bare edges and are pure. Hence all five must meet the low spoke set of the named isolate. They must do so through its at most two nonexclusive lows, since the three path anchors are selected and the two omitted vertices have two high contacts. The two lows give independent subsets covering the connected path, so they are its two color classes. One low sees all three selected path vertices. This gives excess outside the named isolate.
+
+###### Two three-vertex paths and one isolate
+
+The four path endpoints and the isolate each require $\Delta=2$. For a path endpoint, retaining its path center keeps the available independent $P$ count at most four. Both path centers require at least one unit of deficit since $G[P]$ has independence five. Thus $F\ge40$ and $F\le41$ ensure that one path center has a $\Delta=1$ terminal. It selects all four endpoints, the isolate, and a single exterior high $w$ of type $(10,7)$. This $w$ misses all members of $P$: its five chosen partners by independence and the remaining two path centers because their bare high degrees are exhausted and they are pure.
+
+In the isolate terminal, all four endpoints are selected along with the isolate's exterior pair $A,B$. The omitted high $w$ needs two high bare contacts, so both $A,B$ are bare to it. Each of $A,B$ now has two bare high neighbors, the isolate and $w$, so both have type $(10,7)$. Write $Y$ for the three other highs outside $P\cup\{w,A,B\}$. The four endpoints send four bare contacts to $Y$, at most two to each. The isolate terminal requires a total of six contacts there, so $A,B$ each send their last high bare edge to $Y$. In the $\Delta=1$ terminal for a path center, the selected $w$ must send its remaining high bare edge to $Y$, since $A,B$ previously account for two and $w$ sees no $P$. It cannot meet a vertex of $Y$ with two contacts from the endpoints, which would produce excess outside the center. But any vertex with fewer than two endpoint contacts in the isolate terminal must receive an edge from $A$ or $B$. Neither can share a bare neighbor with $w$, which is bare to both. This is impossible.
+
+###### A three-vertex path, an edge and two isolates
+
+Write the path $a-v-b$, edge $c-d$, and isolates $u,w$. Their exterior pairs cannot be identical, since a terminal needing four $P$ cannot draw four independent vertices from the path and edge alone. Thus each isolate terminal selects the other isolate and three vertices from the path and edge. These are both path endpoints $a,b$ and one edge endpoint. The exterior neighbor of the omitted edge endpoint must belong to the selected pair. Since the two pairs are disjoint, the terminals omit opposite edge endpoints. Label the pair of $u$ as $A,B$ with $d$ bare to $A$, and the pair of $w$ as $C,D$ with $c$ bare to $C$.
+
+In $u$'s terminal, $C$ already gets two bare contacts, from $w,c$, and $D$ gets one. Thus $D$ needs an edge from the selected pair and $C$ cannot take one. The other isolate terminal gives the same restrictions with $A,B$: $A$ is saturated and $B$ needs a contact from $C,D$. The only possible edge is $BD$, which is forced. Each of the four pair members has at least two high bare neighbors, so all have type $(10,7)$. The two remaining highs $x,y$ outside $P$ and the pairs receive the spare high contact of each pair member. Both path endpoints have exterior neighbors among $x,y$, since both endpoints are selected in both isolate terminals.
+
+If both endpoints attach to $x$, it is saturated in the isolate terminals and $y$ needs two bare contacts from each pair. This forces $B,D$ both bare to $y$, inconsistent with the bare edge $BD$. Thus the endpoints attach one to $x$ and one to $y$. Each of $x,y$ receives one more bare contact from each isolate pair. Their high degrees are three or four, depending on whether $xy$ is bare, and neither can have bare degree above ten: the $(7,11)$ type is absent and a degree-eleven high has at most six low bare neighbors.
+
+A terminal at $a$ keeps its path center and exterior neighbor, say $x$. It can select at most four $P$ because the chosen center excludes both path endpoints. To reach four it must select both isolates and exactly one edge endpoint. It therefore selects two outside highs. They must be $x,y$, since all four exterior pair vertices see a selected isolate. But the omitted edge endpoint then receives only one crossing, from its selected mate. Its only exterior neighbor is an omitted pair member. This contradicts the exact crossing rule for a two-exterior terminal.
+
+All eight component patterns are excluded. Thus seven two-high-spoke hubs are impossible at independence twelve.
+
+##### Excluding six two-high-spoke hubs
+
+Suppose $p=|P|=6$. The argument applies at ordinary independence twelve. It also applies at independence thirteen under the bound of seven high anchors in a maximum thirteen-set. The graph on $P$ is triangle-free with maximum degree two. It cannot have two disjoint edges, since a hub outside their endpoints must select at least four of the five other $P$ in its terminal. Such a selection would keep both endpoints of an edge. Therefore the only possible nontrivial component is a single edge or a three-vertex path.
+
+An induced isolate $u\in P$ has a terminal with exactly four selected $P$ and its exterior pair. Write $R$ for type $(b,c)=(10,7)$ and $Z$ for type $(9,8)$. The pair consists of two $R$ or a $(11,6)$ high and a $Z$. The terminal has $B=90,E_u=6$ and no excess elsewhere, and each of the other omitted highs receives exactly two high bare contacts.
+
+If $G[P]$ has a single edge and four isolates, an isolate terminal must select one edge endpoint and all three other isolates. Thus the four exterior pairs are disjoint, requiring eight vertices outside $P$ when only seven are available.
+
+If $G[P]$ has the path $a-v-b$ and three isolates, an isolate terminal selects both endpoints and both other isolates. With the center selected it could choose at most three $P$. The three isolates have disjoint exterior pairs, leaving one high $z$ outside the pairs and $P$. Since both endpoints are selected in every isolate terminal, neither endpoint can have a bare edge to an exterior pair member. Their exterior neighbor is therefore $z$ in each case.
+
+Fix an isolate terminal. The omitted $z$ gets both its required high contacts from the endpoints. Every omitted exterior pair member gets a crossing from its own selected isolate and needs one from the selected pair. Consequently each exterior pair member has a bare contact to its own isolate and at least one contact to each of the other two pairs, by considering the terminals of those two isolates. This excludes type $Z$, which has only one high bare neighbor, and forces all six exterior pair vertices to be $R$ of high bare degree three. Their high bare contacts are thus exhausted, and none is bare to $z$. The only high bare neighbors of $z$ are $a,b$. Hence $b_z\le9$, since $c_z\le8$ and $z$ is outside $P$. A terminal at $a$ must select $z$. Its six selected highs all have bare degree ten except possibly $z$, so their bare sum is less than 60, a contradiction.
+
+It remains that $G[P]$ is edgeless. Each terminal selects four other $P$ and omits exactly one other $P$. The other omitted hub must have the same exterior pair, and all four selected $P$ must miss that pair. The six hubs therefore form three groups of two with disjoint exterior pairs. Each exterior pair consists of two $R$ highs since both vertices have at least two high bare neighbors. Let $z$ be the seventh high outside $P$. In a terminal, the other two exterior pairs are saturated by their two selected $P$ per group, and $z$ needs two bare contacts. These must come from both members of the selected pair. This applies to every pair. Thus the bare high graph is three four-cycles on the three groups and their pairs, with $z$ bare to all six $R$.
+
+Each of those $R$ is pure. To see this, an extra ordinary neighbor would extend its bare ten-neighborhood to an eleven-set with at least seven retained low spokes and at most four highs. A subsequent twelve-set would retain at least six low spokes with at most six highs. The twelve-set is local at independence twelve. At independence thirteen a successor would retain at least five of the low spokes and have at most seven highs, giving cap at most $91+7-5=93$, so the twelve-set is local there too. At twelve, the cap allows $\Delta\le2$. Reaching $B\ge91$ against excess at least seven requires five $P$ and one $(b,c)=(11,6)$ high. Thus the twelve-set must have six highs, keeping all four high anchors from the eleven-set. They include $z$ from the original bare neighborhood and the ordinary extra neighbor, which cannot be in $P$ by purity. Two such non-$P$ anchors are impossible. So the eleven-set would be local, with $\Delta\le4$, $B\le80$, and excess at least eight, also impossible.
+
+Fix any $u\in P$ and its low bare set $C_u$. The highs missing $C_u$ cannot contain an independent triple. Such a triple makes an eleven-set with $r=8,t=3,B\le76,E_u\ge6$. Any twelve successor has $r\ge7,t\le5$. It is local at independence twelve, or at independence thirteen because a subsequent max13 would retain $r\ge6$ and have at most seven highs, giving cap at most $91+7-6=92$. The local twelve cap forces $r=7,t=5,\Delta=0$, giving $B\le85,E_u\ge5$. Thus neither size works.
+
+The two exterior neighbors of $u$ miss $C_u$ and are independent. All eight vertices of the two other four-cycles miss those exterior neighbors. They must therefore meet $C_u$, by the preceding triple exclusion. All eight are pure, so the contacts are bare. The six exclusive low spokes of $u$ leave at most two nonexclusive spokes. Each can meet at most four of the eight vertices, since it also sees $u$ by a bare edge and has bare degree at most five. Thus those two lows each meet four, partitioning each of the two other cycles into its two color classes. In particular they cannot see $u$'s group mate.
+
+Take two distinct hub groups $\{p,q\}$ and $\{r,s\}$. The unique low of $C_p$ that sees $r$ also sees $s$, because it meets a color class of their cycle. Viewed as the unique low of $C_r$ that sees $p$, that same low sees $q$. But the two nonexclusive lows of $C_p$ cannot see its group mate $q$. This contradiction closes the edgeless case and excludes $p=6$.
+
+Thus $P=\varnothing$ at independence twelve.
+
 #### No eight-spoke high has two high bare spokes
 
 Assume $P=Q=\varnothing$. Then every eight-spoke high has $b\le9$, every $c=7$ high has $b\le10$, and $b\le9+(8-c)$ on all highs. An independent twelve-set retaining at least six low bare neighbors of an omitted hub has at most six highs and $\Delta\le2$, so $B\le 5(12-t)+9t+\Delta\le86$ and $E\ge4$, impossible. An eleven-set retaining at least seven low bare neighbors of an omitted hub has at most four highs and hence cannot enlarge to twelve by the usual extension or nonadjacent private-pair swap. It has $\Delta\le4$, $B\le75$ and $E\ge5$, again impossible. Accordingly for an eight-spoke high $u$, the highs missing its low bare neighborhood $C_u$ form an ordinary clique. Two nonadjacent members would extend $C_u$ to a local ten-set with $B\le64,E\ge6$. The clique includes all ordinary high neighbors of $u$, and if any such edge $uv$ is bare, $v$ is its sole ordinary high neighbor. Its ordinary low neighborhood is exactly $C_u$, since any further ordinary low neighbor misses $C_u$ and $\alpha(L)=8$.
@@ -4106,7 +4345,7 @@ Fix now a double leaf $x$ of center $A$. All six vertices from the other two dou
 
 If $x$'s terminal selects a single center $D$, then the other single $E$ receives two incoming high contacts, from $D$ and its selected leaf $e$. Both $D,E$ need to meet $C_x$ and must do so among the three discarded lows. The two triple lows miss them, so the other discarded low would meet both, impossible because $DE$ is bare. Thus $x$'s terminal has $k=6$ and selects both single leaves $d,e$. Both must meet $C_x$ at the sole discarded low seeing the two centers $B,F$, since the two triple lows miss them. At a terminal for $d$, the low just identified sees $e$ and would see both $x$ and $B$ if its double companion were $B$, or both $x$ and $F$ if that companion were $F$. Thus this fixed terminal at $d$ must choose $A$ as companion, for every choice of the double $A$. This is impossible, and completes $a=8$.
 
-If $P$ is nonempty, it has six to eight members. If $P$ is empty, $1\le a\le7$. At $a=1$ or $2$ the eight-spoke highs are isolated in the ordinary high graph, and bare degree eleven needs $c\le4$.
+The remaining eight-spoke cases have $1\le a\le7$ and $P=\varnothing$. At $a=1$ or $2$ the eight-spoke highs are isolated in the ordinary high graph, and bare degree eleven needs $c\le4$.
 
 ### Independence thirteen with thirteen highs
 
@@ -4229,6 +4468,316 @@ At $p=7$ the corresponding bound is $F\ge38$. With at most two edges, $\sum d_{\
 It remains to check independence five with three or four edges. With three edges the nontrivial components are a four-vertex path, or a three-vertex path and an edge. In the first case the three isolates each have $d_{\rm out}=2$. In the second case the two isolates each have $d_{\rm out}=2$, and either endpoint of the three-vertex path must select its center, leaving room for at most four members of $P$. With four edges the nontrivial components at independence five are a four-cycle, a five-vertex path or two three-vertex paths. The four-cycle leaves three isolates, the five-vertex path leaves two and its center must select both neighbors, and the two three-vertex paths leave one isolate and each endpoint must select its center. In every case at least three members of $P$ require $\Delta\ge2$. Together with $\Delta\ge1$ for all seven this yields $F\ge38$.
 
 Consequently $p=6$ permits only $t=6,7$ in a maximum thirteen-set, and $p=7$ requires $t=6$, from $F\le65-4t$. At $p=7,t=6$, at least five selected highs belong to $P$. To see this, use the same nonexclusive low count as above with $d=48-\Delta$. Let $E_L$ be the excess at omitted lows. Since $B_H\ge60+E$ for the high bare degree sum $B_H$, the selected highs send at least $12+\Delta+E$ bare high contacts. The seven omitted highs can take at most $14+E-E_L$ contacts, so $e+E_L\le2-\Delta$. The nonexclusive low count now gives $F+F_0\le50-\Delta$. If at most four of the six high anchors belong to $P$, then $F_0\ge12$. Such a set needs $\Delta=2$ to reach high bare sum 60, since with $\Delta\le1$ that sum needs at least five members of $P$. This gives $F+F_0\le48<38+12$, impossible.
+
+##### Excluding seven two-high-spoke hubs at independence thirteen
+
+Suppose $p=|P|=7$.
+
+Write $F$ for the total exclusive lows belonging to $P$.
+The preceding bounds give $38\le F\le41$, and every maximum
+independent thirteen-set has six highs, at least five from $P$.
+For such a maximum set let $F_0$ count exclusive lows of omitted
+$P$, $e$ count selected exclusive lows, and $E_L$ be the
+excess at omitted lows. The available bounds are
+$$
+ F+F_0\le 94-d+2e+E_L,\qquad d=48-\Delta,\qquad
+ e+E_L\le2-\Delta.
+$$
+Here $d$ counts bare low contacts from selected highs. In
+particular $F+F_0\le50-\Delta$. The first inequality uses
+the 47 low outsiders, of whom $F-e$ are exclusive to $P$.
+The selected highs send $d-F+F_0$ bare contacts to the other
+low outsiders, who have two contacts each before excess.
+
+###### High support facts
+
+For short notation put
+$$
+ R=(c,b)=(7,10),\quad T_0=(6,10),\quad T_1=(6,11),
+ \quad Z=(8,9).
+$$
+An independent terminal for $u\in P$ with zero selected highs
+outside $P$ has $\Delta=0$. With one selected high outside $P$,
+that high is $R,T_0$ or $T_1$, since the selected high bare
+sum must be at least 60. Its $\Delta$ is respectively 1, 2 or 2.
+With two highs outside $P$, they are either $R,R$ or $T_1,Z$.
+Indeed their bare degree sum must be at least 20 at total
+$\Delta\le2$, and they cannot themselves be of type $P$.
+Thus a terminal with two non-$P$ highs always has raw
+$B\le90$, hub excess six, and no excess elsewhere, by the
+effective floor 84. Its selected high bare degree within the high
+graph totals 14. Two contacts go to its named hub, and twelve
+to the six other omitted highs. Each of those receives exactly
+two high bare contacts, since extra contacts would cause excess.
+
+These properties apply to every terminal at any vertex isolated
+in $G[P]$ (the induced graph on $P$). Its two high neighbors
+are outside $P$, and its terminal retains them. Call the two
+outside neighbors its exterior pair. Every such terminal selects
+four $P$ and its exterior pair of the above types, leaves no
+excess except at its hub, and gives two bare high contacts to
+every other omitted high.
+
+A maximum independent thirteen-set with five $P$ and one
+other high uses one of $R,T_0,T_1$, for the same high bare
+sum reason. The number of high bare crossings to the seven
+omitted highs is respectively 13, 14 or 15. For $R,T_0$ the
+raw bound 95 forces $E=0$, and for $T_1$ the raw bound 96
+gives $E\le1$. Thus at $R$ precisely one omitted high has
+just one high bare crossing and the rest have two. At $T_0$
+or $T_1$, every omitted high has at least two such crossings.
+A maximum set with six $P$ also has $E=0$ from $B\le95$.
+
+###### Exhausting the induced graph on $P$
+
+The ordinary and bare graphs on $P$ coincide by purity. The
+graph has maximum degree two, is triangle-free, and has an
+independent set of size at least five by the maximum-set bound.
+It has at most four edges, because the sum of the component
+independence bounds for paths and cycles is at most
+$\lfloor(7+(7-|E|))/2\rfloor$. The number of path components
+including isolates is $7-|E|$. The possibilities for nontrivial
+components are therefore the empty graph, one edge, one
+three-vertex path, two edges, one four-vertex path, one
+three-vertex path and an edge, a four-cycle, a five-vertex path,
+or two three-vertex paths. All remaining vertices are isolates.
+For example three disjoint edges, or a four-vertex path and
+an edge, would have independence at most four even with the
+remaining isolates. These, and a three-vertex path with two
+edges, are the only otherwise eligible component patterns.
+
+The empty graph forces $\Delta=2$ at all seven hubs and hence
+$F\ge42$. A five-vertex path plus two isolates forces five
+hubs to have $\Delta=2$: the endpoints and middle of the
+path, and the two isolates. Indeed a terminal about an endpoint
+keeps its one path neighbor, leaving at most one further path
+vertex available, and about the middle keeps its two neighbors
+and forbids both endpoints. The remaining two hubs in all cases
+have $\Delta\ge1$, because the independence of $G[P]$ is
+five. Thus $F\ge40$. A maximum thirteen-set must select five
+$P$, the two endpoints and the middle of that path and both
+isolates. Its two omitted $P$ each have at least five exclusive
+lows, so $F+F_0\ge50>50-\Delta$ since $\Delta\ge1$.
+For two three-vertex paths and an isolate the same bound applies.
+The five hubs with $\Delta=2$ are the four endpoints and the
+isolate, since selecting the center in an endpoint's terminal
+leaves at most four independent $P$. A maximum set selects
+the four endpoints and the isolate and omits the two centers,
+again giving $F+F_0\ge50$.
+
+If there is just one edge and five isolates, a terminal for an
+isolate $u$ must omit one endpoint of the edge. It cannot omit
+both, since each would then have at most one selected high bare
+neighbor (its only exterior neighbor), instead of the required
+two. Thus it omits one endpoint and one other isolate $v$.
+This isolate $v$ needs both its high neighbors selected and
+must have the same exterior pair as $u$. The exterior pair
+cannot have types $T_1,Z$, since $Z$ has high bare degree
+one. Moreover the pair occurs exactly twice among isolates, as
+all other isolates are selected in the terminal and hence cannot
+meet either selected exterior neighbor. Such pairs would partition
+the five isolates into groups of size two, impossible.
+
+For the four-vertex path, the four-cycle, or two disjoint edges,
+there are three isolates. Each isolate's terminal selects both
+other isolates and two vertices of the nontrivial part of $G[P]$.
+Thus their three exterior pairs are disjoint and exhaust the six
+vertices outside $P$. For a path $a-b-c-d$, a terminal cannot
+select $a,d$, which would omit $b,c$ with just one selected
+contact each and no exterior neighbor. It must select $a,c$
+or $b,d$, so each exterior pair contains the exterior neighbor
+of one of the two omitted endpoint options. Three disjoint pairs
+cannot all contain one of two vertices. For two disjoint edges,
+an isolate terminal selects one vertex from each. Thus each of
+the three pairs must contain an exterior neighbor of an omitted
+endpoint of the first edge, again impossible with just two
+exterior neighbors available. For a four-cycle, a cycle vertex's
+terminal at $\Delta=1$ would have to select five $P$, including
+all three isolates. Since their pairs exhaust the outside six
+vertices, no outside high could be added. Independence five
+excludes $\Delta=0$, so all cycle vertices and all isolates
+would have $\Delta=2$ and $F\ge42$.
+
+Suppose $G[P]$ is the path $a-v-b$, the edge $c-d$, and
+two isolates. Four hubs require $\Delta=2$ in their terminals:
+both isolates and the two path endpoints. An endpoint terminal
+keeps the center, leaving at most one selected path vertex, one
+selected edge vertex and both isolates, hence at most four $P$.
+The remaining three hubs have $\Delta\ge1$ since the independence is
+five. Consequently $F\ge39$. The maximum thirteen-set must
+select the path endpoints, one edge endpoint (say $c$), and
+both isolates. Thus $F_0\ge10$, from the two omitted $P$,
+$v,d$. The exclusive inequalities give
+$$
+ 49\le F+F_0\le50-\Delta\le49.
+$$
+Hence $\Delta=1$, $F=39$, $F_0=10$, $E=0$. With $d_{\rm low}=47$
+bare low contacts from the six selected highs, the sharper bound
+$F+F_0\le94-d_{\rm low}+2e+E_L$ requires $e=1$.
+The omitted $v$ already has two high contacts from $a,b$, so
+the sole selected exclusive low belongs to the omitted $d$.
+This $d$ is therefore the unique omitted high with just one
+high bare contact. In particular its exterior neighbor is not
+the sixth selected high.
+
+Since $F=39$ attains the bound from the individual terminal
+deficits, $d$ has only five exclusive lows and must have
+$\Delta=1$ in its own terminal. That terminal retains $c$,
+the original exterior neighbor $w_d$ of $d$, two path
+endpoints and both isolates. Thus $w_d$ is bare to no $P$
+other than $d$ (the path center has no exterior neighbor).
+In the maximum thirteen-set $w_d$ is omitted and receives
+at most one bare high contact, from the selected exterior
+high. This is a second deficiency alongside $d$, contradiction.
+
+###### The path on three vertices and four isolates
+
+Write this path $a-v-b$, and let $w_a,w_b$ be the sole
+exterior neighbors of its endpoints. At a terminal of an
+isolate $u$, the four selected $P$ either contain $v$
+or omit $v$. If they contain $v$, both endpoints are
+omitted, and all three remaining isolates are selected.
+Both $w_a,w_b$ must be in the exterior pair, since each
+omitted endpoint has just one internal high contact, from
+$v$. No other isolate's exterior pair can meet this pair,
+as all other isolates are selected. If the terminal instead
+omits $v$, it needs both endpoints for $v$'s two high
+contacts. It then selects two other isolates and omits one
+isolate $j$, which needs exactly the same pair as $u$.
+This pair occurs exactly twice among the isolates, and is
+disjoint from any other isolate's pair, since the other
+two isolates are selected. It avoids $w_a,w_b$ by
+independence.
+
+There is at most one isolate of the first kind, since
+its pair contains $w_a$ and is disjoint from the pairs
+of all other isolates. The remaining isolates are in
+twin groups of size two, so their total of four forces
+no first-kind isolate. Thus the four isolates form two
+twin groups with disjoint exterior pairs, each of types
+$R,R$, since a pair with $Z$ cannot occur twice. The
+four $R$ vertices in these pairs each have two high
+bare edges to their own twin group. Their remaining high
+bare edge must go to one of the two unused outside
+vertices. To see this, in a terminal selecting that
+$R$ pair and the opposite twin group, the omitted
+other $R$ pair already receives two bare high contacts
+each. All excess is at $u$, so these cannot get
+further contacts. The only alternatives for the remaining
+two edges are the two outside vertices, which are also
+the only possible vertices for $w_a,w_b$.
+
+If $w_a,w_b$ are distinct, call them $w,z$ respectively.
+They both receive one contact from the selected endpoints
+in a twin terminal, so the selected pair sends one
+remaining bare edge to each. Applying this to both
+twin groups, $w,z$ have three or four high bare
+neighbors each, depending on whether $wz$ is bare.
+As an exterior neighbor of a $P$ each must be an
+eligible terminal type, so they are $R,R$ if the
+edge is absent and $T_0,T_0$ if it is bare.
+
+A terminal of endpoint $a$ keeps $v$ and $w$.
+If $w$ is the only outside high, it selects all four
+isolates to reach five $P$. For $w$ of type $T_0$,
+the selected highs have total high bare degree 14,
+so after two contacts to $a$ every other omitted
+high needs two high bare contacts (raw bound 90
+leaves no excess elsewhere). But $b$ sees only
+$v$. For $w$ of type $R$, there is likewise
+no excess outside $a$ (raw bound 90 and hub excess
+six). All four omitted twin-pair $R$ already
+receive two high contacts from their selected
+isolates, and $w$ adds extra contacts to two of
+them. If two outside highs are selected in the
+terminal of $a$, exact two crossings to $b$ force
+the second outside high to be $z$. The terminal
+can then keep only three isolates. The missed
+isolate cannot get any high crossing from the
+chosen highs, since both its exterior neighbors
+lie outside the chosen pair $\{w,z\}$. This
+eliminates distinct $w_a,w_b$.
+
+Thus both endpoints share $w$ as exterior neighbor,
+and $z$ denotes the other unused outside vertex.
+In each twin terminal, $w$ already receives its
+two contacts from $a,b$, so both remaining edges
+of the selected $R$ pair go to $z$. Therefore
+the four twin-pair $R$ all have their remaining
+edge to $z$. The vertex $w$ has two bare contacts
+to the endpoints and can gain only a further one
+to $z$. Its eligibility as an exterior neighbor
+forces type $R$ with three high bare contacts,
+so $wz$ is bare. In particular $z$ has no bare
+neighbor in $P$.
+
+Consider any maximum independent thirteen-set.
+If it selects five $P$ and omits $v$ and an
+endpoint, both omitted $P$ receive at most one
+high contact, contradicting the high support facts.
+If it omits $v$ and an isolate, that isolate
+can receive at most one high contact (one outside
+high is selected). It must receive that contact
+from its own $R$ pair, but either of these
+neighbors is bare to its selected twin. The
+only other option with five $P$ omits both
+endpoints. It must select $w$, since any other
+outside high leaves both endpoints with just the
+center contact. With $w$ selected, both endpoints
+are saturated by two high bare contacts, forcing
+$e=0$ since $E=0$. But then the sharper
+exclusive bound is $F+F_0\le94-47=47$, against
+$F+F_0\ge38+10=48$ because each endpoint has at
+least five exclusive lows. This rules out five
+$P$. Thus every maximum independent thirteen-set
+selects the two endpoints and four isolates, with
+six $P$ and no excess.
+
+Fix an isolate $u$ in $G[P]$, with its two
+bare high neighbors $r,s$ in a twin $R$ pair,
+and write $C_u$ for its eight bare low spokes.
+The highs missing $C_u$ cannot include an
+ordinary independent triple. Otherwise adjoining
+such a triple to $C_u$ gives an eleven-set
+with three highs, $B\le76,E_u\ge6$. Any
+twelve successor retains at least seven $C_u$
+and has at most five highs. This twelve-set
+would be local, since a next max13 retains at
+least six $C_u$ and by the established $t=6$
+bound has effective cap at most $91+6-6=91$.
+The twelve-set cap then requires $t=5,r=7,\Delta=0$,
+so all its highs have $c=8,b\le10$, with
+$B\le85,E_u\ge5$. This is impossible, making
+the original eleven-set local and equally
+impossible. This establishes the triple
+exclusion for $C_u$.
+
+The vertices $r,s$ are ordinarily independent
+and both miss $C_u$ by bareness at $u$. The two
+path endpoints and the two isolates of the other
+twin group miss both $r,s$ ordinarily. They are
+pure $P$ and have no bare edge to that pair
+in the proved high topology. If any of these
+four highs missed $C_u$, it would give the
+forbidden independent triple with $r,s$.
+Hence all four meet $C_u$, and their contacts
+are bare by purity. Take any maximum
+thirteen-set. It selects all four of these
+highs and $u$, and has $E=0$. A low of
+$C_u$ already has the bare contact to $u$,
+so can meet at most one of the four other
+selected highs. This demands four nonexclusive
+low spokes of $u$, but its $\Delta=2$
+terminal gives six exclusive spokes among eight.
+This contradiction excludes the final topology.
+
+Thus exactly seven members of $P$ are impossible
+at thirteen highs and ordinary independence
+thirteen.
+
+##### Six two-high-spoke hubs at independence thirteen
+
+At $p=6$, every maximum thirteen-set has at most seven high anchors. The shared six-hub argument therefore applies. Every remaining case at independence thirteen has $P=\varnothing$. [Six-hub exclusion](#excluding-six-two-high-spoke-hubs)
 
 #### If $P$ is empty
 
@@ -4417,7 +4966,7 @@ this is impossible. Hence $c=6$ now implies $b\le10$ without $P$.
 
 These results leave the no-$P$ degree caps $b\le11$,
 with $b\le9$ at $c=8$ and $b\le10$ at $c=6,7$.
-The branch with $P$ nonempty still has $p=6$ or 7 and no bare degree thirteen.
+Every remaining case at independence thirteen has $P=\varnothing$.
 
 #### Ordinary high edges when there are nine or ten eight-spoke highs
 
