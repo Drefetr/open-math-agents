@@ -306,4 +306,58 @@ theorem no_small_graph_with_min_degree_three_and_common_neighbors_le_two (v : V)
 
 end TwoEdgePaths
 
+/-- The five high anchors in a six-spoke degree-eleven probe saturate both degree sums. -/
+theorem eleven_six_spoke_terminal_profile (b c : Fin 5 → ℕ)
+    (hB : ∀ i, b i ≤ 11) (hC : ∀ i, c i ≤ 8)
+    (hEleven : ∀ i, b i = 11 → c i ≤ 6) (hEight : ∀ i, c i = 8 → b i ≤ 9)
+    (hBareSum : 53 ≤ ∑ i, b i) (hLowSum : 32 ≤ ∑ i, c i) :
+    (∑ i, b i) = 53 ∧ (∑ i, c i) = 32 ∧
+      (∀ i, b i + c i = 17) ∧ 3 ≤ (univ.filter fun i => b i = 11).card ∧
+        (univ.filter fun i => b i = 11).card ≤ 4 := by
+  classical
+  have hPoint (i : Fin 5) : b i + c i ≤ 17 := by
+    have hb := hB i
+    have hc := hC i
+    by_cases hbi : b i = 11
+    · have := hEleven i hbi
+      omega
+    · by_cases hci : c i = 8
+      · have := hEight i hci
+        omega
+      · omega
+  have hCapacity : (∑ _i : Fin 5, (17 : ℕ)) = 85 := by decide
+  have hBoth := sum_le_sum (s := univ) (fun i _ => hPoint i)
+  rw [hCapacity, sum_add_distrib] at hBoth
+  have hExact (i : Fin 5) : b i + c i = 17 := by
+    apply le_antisymm (hPoint i)
+    by_contra! hi
+    have hStrict := sum_lt_sum (s := univ) (fun j _ => hPoint j) ⟨i, mem_univ _, hi⟩
+    rw [hCapacity, sum_add_distrib] at hStrict
+    omega
+  let eleven := (univ : Finset (Fin 5)).filter fun i => b i = 11
+  let isEleven (i : Fin 5) : ℕ := if b i = 11 then 1 else 0
+  have hIndicator : (∑ i, isEleven i) = eleven.card := by
+    unfold isEleven eleven
+    rw [← sum_filter]
+    simp
+  have hAtMost (i : Fin 5) : b i ≤ 10 + isEleven i := by
+    have hb := hB i
+    unfold isEleven
+    split <;> omega
+  have hAtLeast (i : Fin 5) : 9 + 2 * isEleven i ≤ b i := by
+    have hc := hC i
+    have hi := hExact i
+    unfold isEleven
+    split <;> omega
+  have hUpper := sum_le_sum (s := univ) (fun i _ => hAtMost i)
+  rw [sum_add_distrib, hIndicator] at hUpper
+  have hLower := sum_le_sum (s := univ) (fun i _ => hAtLeast i)
+  rw [sum_add_distrib, ← mul_sum, hIndicator] at hLower
+  have hConstantTen : (∑ _i : Fin 5, (10 : ℕ)) = 50 := by decide
+  have hConstantNine : (∑ _i : Fin 5, (9 : ℕ)) = 45 := by decide
+  rw [hConstantTen] at hUpper
+  rw [hConstantNine] at hLower
+  change _ ∧ _ ∧ _ ∧ 3 ≤ eleven.card ∧ eleven.card ≤ 4
+  exact ⟨by omega, by omega, hExact, by omega, by omega⟩
+
 end Erdos151.Order67

@@ -328,6 +328,95 @@ theorem bare_residual_card_le_eight_of_independent_eleven {I R : Finset (Fin n)}
   rw [card_union_of_disjoint (hIR.mono_right hSub), hcard, hS.2] at hbound
   omega
 
+/-- Count lows with one bare high neighbor in `U` against an independent eleven-set.
+Every low anchor reserves one of its five bare incidences for the marked high. -/
+theorem exclusive_bare_low_card_le_of_independent_eleven {I H U F : Finset (Fin n)}
+    {v : Fin n} (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 11)
+    (hv : v ∈ H) (hFH : Disjoint F H)
+    (hLow : ∀ a ∈ I \ H, bareDegree G a ≤ 5) (hMark : ∀ a ∈ I \ H, Bare G v a)
+    (hExclusive : ∀ x ∈ F, ∃ u ∈ U, Bare G u x ∧ ∀ y ∈ H, y ≠ u → ¬ Bare G y x) :
+    F.card ≤ 5 * (I \ H).card + 8 + 3 * (I ∩ U).card := by
+  classical
+  let L := I \ H
+  let O := F \ I
+  let C := O.filter fun x => ∃ a ∈ L, Bare G a x
+  let R := (O \ C).filter fun x => ∀ a ∈ I, ¬ Bare G a x
+  let P := (O \ C) \ R
+  have hCO : C ⊆ O := filter_subset _ _
+  have hRMiss : R ⊆ O \ C := filter_subset _ _
+  have hDisj : Disjoint I O := Finset.disjoint_left.mpr (fun _ hio hoo => (mem_sdiff.mp hoo).2 hio)
+  have hMissLow {x : Fin n} (hx : x ∈ O \ C) (a : Fin n) (ha : a ∈ L) : ¬ Bare G a x := by
+    intro hax
+    exact (mem_sdiff.mp hx).2 (mem_filter.mpr ⟨(mem_sdiff.mp hx).1, ⟨a, ha, hax⟩⟩)
+  have hCUpper (a : Fin n) (ha : a ∈ L) : (C.bipartiteAbove (Bare G) a).card ≤ 4 := by
+    let fiber := C.bipartiteAbove (Bare G) a
+    have hvOutside : v ∉ fiber := by
+      intro hvFiber
+      have hvC : v ∈ C := (show v ∈ C ∧ Bare G a v from by
+        simpa only [fiber, mem_bipartiteAbove] using hvFiber).1
+      exact Finset.disjoint_left.mp hFH (mem_sdiff.mp (hCO hvC)).1 hv
+    have hSub : insert v fiber ⊆ univ.filter (Bare G a) := by
+      intro x hx
+      rcases mem_insert.mp hx with rfl | hx
+      · exact mem_filter.mpr ⟨mem_univ _, bare_symm (hMark a ha)⟩
+      · have hxBare : x ∈ C ∧ Bare G a x := by simpa only [fiber, mem_bipartiteAbove] using hx
+        exact mem_filter.mpr ⟨mem_univ _, hxBare.2⟩
+    have hCount := card_le_card hSub
+    rw [card_insert_of_notMem hvOutside] at hCount
+    have haDegree : (univ.filter (Bare G a)).card ≤ 5 := by simpa only [bareDegree] using hLow a ha
+    change fiber.card ≤ 4
+    omega
+  have hCLower (x : Fin n) (hx : x ∈ C) : 1 ≤ (L.bipartiteBelow (Bare G) x).card := by
+    obtain ⟨a, ha, hax⟩ := (mem_filter.mp hx).2
+    exact card_pos.mpr ⟨a, by simp only [mem_bipartiteBelow]; exact ⟨ha, hax⟩⟩
+  have hCountC : C.card ≤ 4 * L.card := by
+    calc
+      _ = ∑ x ∈ C, (1 : ℕ) := by simp
+      _ ≤ ∑ x ∈ C, (L.bipartiteBelow (Bare G) x).card := sum_le_sum hCLower
+      _ = ∑ a ∈ L, (C.bipartiteAbove (Bare G) a).card :=
+        (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (Bare G)).symm
+      _ ≤ ∑ a ∈ L, (4 : ℕ) := sum_le_sum hCUpper
+      _ = _ := by simp [Nat.mul_comm]
+  have hCountR : R.card ≤ 8 :=
+    bare_residual_card_le_eight_of_independent_eleven hG hNo14 hI hcard
+      (hDisj.mono_right (hRMiss.trans sdiff_subset)) (fun a ha x hx => (mem_filter.mp hx).2 a ha)
+  have hCountP : P.card ≤ 3 * (I ∩ U).card := by
+    have hPO : P ⊆ O := (sdiff_subset : P ⊆ O \ C).trans sdiff_subset
+    have hContacts (x : Fin n) (hx : x ∈ P) :
+        ∃ u ∈ I ∩ U, Bare G u x ∧ ∀ a ∈ I.erase u, ¬ Bare G a x := by
+      obtain ⟨u, hu, hux, hunique⟩ := hExclusive x (mem_sdiff.mp (hPO hx)).1
+      have hxMiss := mem_sdiff.mp hx
+      have hNoOther (a : Fin n) (ha : a ∈ I) (hne : a ≠ u) : ¬ Bare G a x := by
+        by_cases haH : a ∈ H
+        · exact hunique a haH hne
+        · exact hMissLow hxMiss.1 a (mem_sdiff.mpr ⟨ha, haH⟩)
+      have huI : u ∈ I := by
+        by_contra huOut
+        apply hxMiss.2
+        exact mem_filter.mpr ⟨hxMiss.1, fun a ha => hNoOther a ha (fun h => huOut (h ▸ ha))⟩
+      exact ⟨u, mem_inter.mpr ⟨huI, hu⟩, hux,
+        fun a ha => hNoOther a (mem_of_mem_erase ha) (ne_of_mem_erase ha)⟩
+    simpa [hcard] using bare_private_card_le_anchor_subset hNo14 hI
+      (inter_subset_left : I ∩ U ⊆ I) (hDisj.mono_right hPO) hContacts
+  have hInside : (F ∩ I).card ≤ L.card := by
+    apply card_le_card
+    intro x hx
+    obtain ⟨hxF, hxI⟩ := mem_inter.mp hx
+    exact mem_sdiff.mpr ⟨hxI, fun hxH => Finset.disjoint_left.mp hFH hxF hxH⟩
+  have hCountF : O.card + (F ∩ I).card = F.card := by
+    have hEq : F \ (F ∩ I) = O := by
+      ext x
+      simp only [O, mem_sdiff, mem_inter]
+      tauto
+    rw [← hEq]
+    exact card_sdiff_add_card_eq_card inter_subset_left
+  have hCountO := card_sdiff_add_card_eq_card hCO
+  have hCountMiss := card_sdiff_add_card_eq_card hRMiss
+  change P.card + R.card = (O \ C).card at hCountMiss
+  change F.card ≤ 5 * L.card + 8 + 3 * (I ∩ U).card
+  omega
+
 /-- In a four-clique-free graph, at most three outsiders can have no ambient bare
 contact with an independent twelve-set. -/
 theorem bare_residual_card_le_three_of_independent_twelve {I R : Finset (Fin n)}
