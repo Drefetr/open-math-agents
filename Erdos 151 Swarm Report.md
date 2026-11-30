@@ -373,8 +373,10 @@ The proof excludes ordinary independence nine at exactly twelve highs. When the 
 
 At ordinary independence thirteen, the high graph reductions leave six, seven or eight eight-spoke highs. The private-fiber capacities exclude six and seven. At eight, the bare-private budget rules out four three-vertex stars at the high vertices. This closes independence thirteen. [Independence-thirteen proof](<Erdos 151 Order 67 Proof.md#independence-twelve-or-thirteen-with-twelve-highs>)
 
+At independence ten, the largest low bare degree must be exactly six and every bare degree is at most nine. The proof distinguishes the remaining profiles by whether a six-spoke vertex has bare degree nine. [Independence-ten proof](<Erdos 151 Order 67 Proof.md#independence-ten-with-twelve-highs>)
+
 At independence eleven, eight low bare neighbors are excluded, and so is the case where every high has at most six low bare neighbors. The finite high-support replay leaves zero markings. The case with a high having seven low bare neighbors is still under investigation. [Independence-eleven proof](<Erdos 151 Order 67 Proof.md#independence-eleven-with-twelve-highs>) · [Support replay](Order67TwelveHighSupportCheck.py)
 
-At independence twelve with no eight-spoke highs, every maximum twelve-set contains all seven-spoke highs, of which there must be at least eight. Bare degree eleven is excluded, and a bare-degree-ten high has at most three low bare neighbors. [Independence-twelve proof](<Erdos 151 Order 67 Proof.md#independence-twelve-without-eight-spoke-highs>)
+At independence twelve, the branch with no eight-spoke highs is closed. Every maximum twelve-set in this branch must contain all seven-spoke highs. Ordinary private-fiber capacity excludes the presence of any other highs, and the case where all twelve have seven low bare neighbors fails the low private-fiber count. [Independence-twelve proof](<Erdos 151 Order 67 Proof.md#independence-twelve-without-eight-spoke-highs>)
 
 The pinned Lean environment checks that each outsider of an independent thirteen-set has a bare contact and each of its bare-private groups has at most one member. It also checks the numerical lower bound used in the four-star case. The three lemmas are components of the written independence-thirteen proof. [Lean private-group lemmas](Order67PrivateGroups.lean)
