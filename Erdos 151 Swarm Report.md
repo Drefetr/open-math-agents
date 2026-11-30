@@ -462,3 +462,6 @@ At independence thirteen with fourteen highs, bare degree thirteen forces at mos
 
 
 At independence thirteen with fourteen highs, a degree-thirteen high cannot have zero or one low bare spokes. Its eight-spoke neighbor would have no possible terminal in either branch of the enlargement chain. Thus degree thirteen requires two to four low spokes. [Small-spoke degree-thirteen exclusion](<Erdos 151 Order 67 Proof.md#no-degree-thirteen-high-with-zero-or-one-low-spoke>)
+
+
+At independence thirteen with fourteen highs, two low bare spokes at grade thirteen are impossible. The eight-spoke neighbors force two specific degree profiles among the nonneighboring highs, and the bare eleven of the last grade-eleven high has no terminal. Thus grade thirteen requires three or four low spokes. [Two-spoke exclusion](<Erdos 151 Order 67 Proof.md#no-degree-thirteen-high-with-two-low-spokes>)
