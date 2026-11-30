@@ -16,9 +16,8 @@ def check_nine():
     print("Nine anchors require effective sum at least 49 without a residual maximizer.")
 
 
-def nine_contact_savings(z, size, base_cost):
+def contact_savings(z, needed, base_cost):
     """Maximum credit for unique contacts after paying the extra cross-edge cost."""
-    needed = 6 - size
     if needed == 1:
         return 0
     single_limit = needed + RAMSEY[needed - 1] - 1
@@ -28,6 +27,10 @@ def nine_contact_savings(z, size, base_cost):
     pair_limit = 5 if needed == 3 else single_limit
     pair_credit = 2 - max(0, z - pair_limit - base_cost)
     return max(0, single_credit, pair_credit)
+
+
+def nine_contact_savings(z, size, base_cost):
+    return contact_savings(z, 6 - size, base_cost)
 
 
 def check_nine_equality(archive):
@@ -51,6 +54,8 @@ def check_nine_equality(archive):
     # The other eight vertices cannot split into components of minimum size five.
     assert len(reached) == 8
     print("Sole effective-49 profile verified: two 4-regular components of order eight.")
+
+
 def check_eleven():
     assert not eleven_anchor_rows(unique_caps=(2, 2, 0, 0))
     print("Every maximum eleven-set has effective bare sum at least 71.")

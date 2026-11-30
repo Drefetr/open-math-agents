@@ -302,3 +302,25 @@ lake env lean --root=../../.. ../../../Order67PackingArithmetic.lean
 ~~~
 
 The new theorems use only `propext`, `Classical.choice` and `Quot.sound` in the pinned Lean axiom audits. The case proofs, catalogue coverage and safe-set packing reductions are still only partly formalized. [Private groups](Order67PrivateGroups.lean) · [Packing arithmetic](Order67PackingArithmetic.lean)
+
+## Ninth cycle — closure of the seven-high case
+
+The written proof now excludes all order-67 cases with at most seven highs under the same predecessor inputs. The three remaining independence numbers at seven highs were handled independently and the arguments were integrated after review. [Seven-high proof](<Erdos 151 Order 67 Proof.md#closing-the-seven-high-case>)
+
+| Checkpoint | Verified result |
+|---|---|
+| Ten-anchor packing | Ordinary link incidence caps and refined residual density exclude all 20 profiles at effective sum at most 61. This proves a lower bound of 62 for any maximal ten-set with clique ordinary private fibers. |
+| Eleven-anchor packing | The extra contact costs leave one profile at effective sum at most 71, with six residual vertices, seven residual edges and private group sizes $1,1,3,\ldots,3$. The written graph argument excludes it, giving a lower bound of 72. |
+| Independence ten and eleven | The improved bounds exclude eight low bare neighbors, which closes independence eleven. For independence ten, any high with seven low bare neighbors is isolated among the highs. The remaining private fibers of size at least three would be two disjoint edges or five-cycles. The nonbare-degree budget excludes the first configuration, and odd-cycle parity excludes the second. |
+| Independence nine | The lower bound of 50 bounds bare degrees by seven. Avoidance of fixed pairs and triples of highs rules out degree seven and then the all-degree-six case. The equality arguments for thirty ordinarily unique low vertices use the five-cycle private fibers directly. |
+| Lean | The pinned Lean environment verifies the ten-anchor lower bound and the eleven-anchor equality profile from their stated arithmetic hypotheses. It also verifies the graph density floors of 19, 24 and 38 at orders 11, 12 and 14. Each of these declarations uses only `propext`, `Classical.choice` and `Quot.sound`. |
+
+Run `python -B Order67SevenHighCheck.py` for the ten- and eleven-anchor replays and the low-nine screen with eight high exceptions. It needs no additional catalogue files. The preceding catalogue checks were rerun with their pinned inputs. With the official environment from Checkpoint 3, `lake env lean --root=../../.. ../../../Order67PackingArithmetic.lean` and the corresponding command for `Order67ResidualDensity.lean` check the new declarations. The case exclusions and some of the graph-to-arithmetic reductions remain written arguments. [Replay](Order67SevenHighCheck.py) · [Packing arithmetic](Order67PackingArithmetic.lean) · [Residual density](Order67ResidualDensity.lean)
+
+## Tenth cycle — closure of the eight-high case
+
+The written proof now excludes order-67 counterexamples with up to eight highs under the stated predecessor inputs. At eight highs the low graph has independence at most eight. The packing bound excludes ordinary independence thirteen, and ordinary contact counts exclude eleven and twelve. At independence ten the maximum sets in the case with at most six low bare neighbors at every high have a two-regular bare crossing on the eight highs. The ordinary degree and private-fiber counts exclude that crossing. If a high has seven low bare neighbors, it is isolated among the highs and private-fiber capacities exclude that case too. [Eight-high proof](<Erdos 151 Order 67 Proof.md#closing-the-eight-high-case>)
+
+An ordinary anchor link has a sharper size bound when it contains vertices ordinarily unique to its anchor. Together with the sharpened size-two cross costs at residual orders 19 and 20, this excludes all 23 effective-budget-50 profiles left by the previous calculation. Run `python -B Order67NineAnchorCheck.py` to replay the new lower bound of 51. For independence nine, the degree-deficit arguments first bound bare degrees by seven. The stronger packing bound and the private-fiber arguments exclude the remaining degree-seven cases. The pair-avoidance proof then excludes the all-degree-six case. [Nine-anchor verifier](Order67NineAnchorCheck.py)
+
+The eleven-anchor lower bound also increases to 73 by direct enumeration of residual graphs of orders five and six, their ordinary links to the anchors and the private-group patterns. The replay excludes every one of the eleven profiles at effective sum at most 72. It uses the full $13z$ degree budget and asks only for safety with known ambient triangle witnesses. Run `python -B Order67ElevenAnchorCheck.py`. This refinement has a Python replay and a written soundness argument. [Eleven-anchor verifier](Order67ElevenAnchorCheck.py)

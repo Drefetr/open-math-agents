@@ -10,27 +10,35 @@ from Order67SaturatedCheck import coarse_cost, group_cost, low_nine_possible
 from Order67ThreeHighCheck import check_hash
 
 
+def eleven_residual_edge_floor(z):
+    small_part, large_parts = divmod(z, 2)
+    turan = small_part * (small_part - 1) + small_part * large_parts
+    if small_part + large_parts >= 4:
+        turan += 1
+    degree = (z * max(0, z - 4) + 1) // 2
+    return max(turan, degree)
+
+
+def eleven_private_group_cost(z, size):
+    return (0, 0, max(0, z - 3), max(z, 2 * z - 6))[size]
+
+
 def eleven_anchor_rows(unique_caps=(2, 2, 2, 0)):
     """Return residual rows with maximum eleven-set budget at most seventy."""
     profiles = list(combinations_with_replacement(range(4), 11))
     rows = []
     for z in range(9):
         covered = 56 - z
-        small_part, large_parts = divmod(z, 2)
-        turan = small_part * (small_part - 1) + small_part * large_parts
-        if small_part + large_parts >= 4:
-            turan += 1
-        degree = (z * max(0, z - 4) + 1) // 2
+        floor = eleven_residual_edge_floor(z)
         for groups in profiles:
             p = sum(groups)
             if p > covered or 2 * covered - p > 70:
                 continue
             cap = sum(unique_caps[size] for size in groups)
-            costs = (0, 0, max(0, z - 3), max(z, 2 * z - 6))
-            cost = sum(costs[size] for size in groups)
+            cost = sum(eleven_private_group_cost(z, size) for size in groups)
             ceiling = (12 * z - cost - max(0, z - cap)) // 2
             threshold = min((size for size in groups if size < 3), default=9)
-            for edges in range(max(turan, degree), ceiling + 1):
+            for edges in range(floor, ceiling + 1):
                 need = max(0, z - (12 * z - 2 * edges - cost))
                 rows.append((z, edges, groups, need, threshold))
     return rows

@@ -97,4 +97,52 @@ theorem twelve_anchor_budget_le_83_cases {z c0 c1 c2 : ℕ}
     z = 3 ∧ c0 = 0 ∧ c1 = 3 ∧ c2 = 9 := by
   interval_cases z <;> norm_num at * <;> omega
 
+/-- Additional elementary density bounds for the ten-anchor residual. -/
+def tenAnchorRefinedFloor (z : ℕ) : ℕ :=
+  if z = 11 then 19 else if z = 12 then 24 else if z = 14 then 38
+  else tenAnchorResidualEdgeFloor z
+
+/-- The ten-anchor budget combined with the ordinary link incidence caps. -/
+theorem ten_anchor_effective_sum_ge_62 {z e c0 c1 c2 c3 c4 : ℕ}
+    (hz : z ≤ 17)
+    (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
+    (hedges : tenAnchorRefinedFloor z ≤ e)
+    (hbudget : 2 * e + (z - 8) * c2 + (z - 3) * c3 + max z (2 * z - 8) * c4 +
+      (z - (2 * c0 + (2 - (z - 12)) * c1)) ≤ 12 * z)
+    (hcontacts : 2 * z ≤ 15 * c0 + 10 * c1 + 7 * c2 + 3 * c3) :
+    62 ≤ 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 := by
+  by_contra! hsmall
+  have hlinear : 2 * (57 - z) ≤ 61 + tenAnchorPrivateCount c1 c2 c3 c4 := by omega
+  clear hsmall
+  interval_cases z <;>
+    norm_num [tenAnchorRefinedFloor, tenAnchorResidualEdgeFloor, tenAnchorPrivateCount,
+      Nat.max_def] at * <;> try omega
+  have hfour : c4 ≤ 10 := by omega
+  interval_cases c4 <;> omega
+
+/-- Minimum cross cost per saturated group, including the matching obstruction. -/
+def elevenSaturatedCost (z e : ℕ) : ℕ :=
+  if z = 6 ∧ e = 6 then 7 else max z (2 * z - 6)
+
+/-- The refined eleven-anchor budget at effective sum at most 71 leaves one row. -/
+theorem eleven_anchor_budget_le_71_cases {z e c0 c1 c2 c3 : ℕ}
+    (hz : z ≤ 8)
+    (hgroups : c0 + c1 + c2 + c3 = 11)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 0 ≤ 56 - z)
+    (hedges : elevenAnchorResidualEdgeFloor z ≤ e)
+    (hbudget : 2 * e + (z - 3) * c2 + elevenSaturatedCost z e * c3 ≤ 12 * z)
+    (hcombined : 2 * e + (z - 3) * c2 + elevenSaturatedCost z e * c3 + z ≤
+      12 * z + 2 * c0 + (2 - (z - 5)) * c1)
+    (heffective : 2 * (56 - z) - tenAnchorPrivateCount c1 c2 c3 0 ≤ 71) :
+    z = 6 ∧ e = 7 ∧ c0 = 0 ∧ c1 = 2 ∧ c2 = 0 ∧ c3 = 9 := by
+  have hlinear : 2 * (56 - z) ≤ 71 + tenAnchorPrivateCount c1 c2 c3 0 := by omega
+  clear heffective
+  interval_cases z <;> by_cases h : e = 6 <;>
+    norm_num [h, elevenSaturatedCost, Nat.max_def] at hbudget <;>
+    norm_num [h, elevenSaturatedCost, Nat.max_def] at hcombined <;>
+    norm_num [elevenAnchorResidualEdgeFloor] at hedges <;>
+    norm_num [tenAnchorPrivateCount] at hprivate hlinear <;>
+    omega
+
 end Erdos151.Order67
