@@ -5854,7 +5854,7 @@ $$
 5(n-t')+\sum_{x\ \mathrm{selected}}b_x &\ge F_n+(b-m-2)+\sum_{y\ne u}(s_y-2)_+,
 \end{aligned}
 $$
-where $u$ is the marked omitted hub, the sums over $y$ run over omitted highs, $t'$ counts the terminal high anchors, and $(F_9,F_{10},F_{11},F_{12})=(52,63,74,84)$. The first inequality uses the marked cap. The second charges the original retained neighbors at the marked hub and the high-crossing excess at other omitted highs. Low anchors have bare degree at most five. Same-neighbor $V$ leaves are interchangeable in this high-graph check, so one representative suffices.
+where $u$ is the marked omitted hub, the sums over $y$ run over omitted highs, $t'$ counts the terminal high anchors, and $(F_9,F_{10},F_{11},F_{12})=(52,63,74,84)$. The first inequality uses the marked cap. The second charges the original retained neighbors at the marked hub and the high-crossing excess at other omitted highs. Low anchors have bare degree at most five. Same-neighbor $V$ leaves are interchangeable in this high-graph check, so one representative suffices. Lean verifies the existence of a chain ending at a local independent set, the bound on lost original anchors, and the retained-low inequality used in each terminal probe. [Lean enlargement proof](Order67OrdinaryEnlargement.lean)
 
 Run `python -B Order67TwelveWithoutSevenSpokeNineCheck.py` to enumerate the 30 pairs $(t,z)$. The 33,094 initial high-graph profiles admit no assignment of omitted types satisfying all the required terminal probes. This excludes degree ten without a seven-spoke degree-nine high and completes ordinary independence twelve with exactly thirteen highs. [High-graph replay](Order67TwelveWithoutSevenSpokeNineCheck.py)
 
