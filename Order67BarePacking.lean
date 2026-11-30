@@ -19,6 +19,24 @@ noncomputable def bareContacts (G : SimpleGraph (Fin n)) (I : Finset (Fin n)) (v
   classical
   exact (I.filter (Bare G v)).card
 
+/-- Bare contact counts add across the high and low parts of the selected set. -/
+theorem bareContacts_partition {I H : Finset (Fin n)} (v : Fin n) :
+    bareContacts G (I \ H) v + bareContacts G (I ∩ H) v = bareContacts G I v := by
+  classical
+  let L := I \ H
+  let S := I ∩ H
+  have hDisj : Disjoint L S := Finset.disjoint_left.mpr (by
+    intro x hxL hxS
+    exact (mem_sdiff.mp hxL).2 (mem_inter.mp hxS).2)
+  have hUnion : L ∪ S = I := by
+    ext x
+    simp only [L, S, mem_union, mem_sdiff, mem_inter]
+    tauto
+  have hFilterDisj : Disjoint (L.filter (Bare G v)) (S.filter (Bare G v)) :=
+    hDisj.mono (filter_subset _ _) (filter_subset _ _)
+  change (L.filter (Bare G v)).card + (S.filter (Bare G v)).card = (I.filter (Bare G v)).card
+  rw [← card_union_of_disjoint hFilterDisj, ← filter_union, hUnion]
+
 private theorem reverseBare {x y : Fin n} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
 
@@ -79,13 +97,9 @@ theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
     ext x
     simp only [L, S, mem_union, mem_sdiff, mem_inter]
     tauto
-  have hContact (y : Fin n) : bareContacts G L y + bareContacts G S y = bareContacts G I y := by
-    unfold bareContacts
-    have hDisj' : Disjoint (L.filter (Bare G y)) (S.filter (Bare G y)) :=
-      hDisj.mono (filter_subset _ _) (filter_subset _ _)
-    rw [← card_union_of_disjoint hDisj', ← filter_union, hUnion]
   have hPoint (y : Fin n) : bareContacts G S y + charge y ≤ 2 + (bareContacts G I y - 2) := by
-    have hSplit := hContact y
+    have hSplit : bareContacts G L y + bareContacts G S y = bareContacts G I y :=
+      bareContacts_partition y
     unfold charge
     by_cases hy : y ∈ M
     · rw [if_pos hy]
@@ -115,6 +129,34 @@ theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
     5 * L.card + (∑ x ∈ S, bareContacts G (univ \ H) x) + 2 * Y.card +
       ∑ y ∈ univ \ I, (bareContacts G I y - 2)
   rw [hDegree]
+  omega
+
+/-- If one mark uses all bare excess, every other outsider has at most two bare contacts. -/
+theorem bareContacts_le_two_of_concentrated_excess {I : Finset (Fin n)} {mark v : Fin n}
+    (hMark : mark ∉ I) (hOut : v ∉ I) (hDifferent : v ≠ mark)
+    (hExcess : (∑ y ∈ univ \ I, (bareContacts G I y - 2)) = bareContacts G I mark - 2) :
+    bareContacts G I v ≤ 2 := by
+  classical
+  have hBoth := add_le_sum (s := univ \ I) (f := fun y => bareContacts G I y - 2)
+    (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ v, hOut⟩)
+    (mem_sdiff.mpr ⟨mem_univ mark, hMark⟩) hDifferent
+  omega
+
+/-- With no excess off the mark and no shortages at unmarked highs, each such high
+has exactly two high contacts and no low contacts. -/
+theorem bareContacts_eq_two_of_concentrated_excess_and_no_shortage
+    {I H : Finset (Fin n)} {mark v : Fin n} (hMark : mark ∉ I) (hv : v ∈ H \ insert mark I)
+    (hExcess : (∑ y ∈ univ \ I, (bareContacts G I y - 2)) = bareContacts G I mark - 2)
+    (hShortages : (∑ y ∈ H \ insert mark I, (2 - bareContacts G (I ∩ H) y)) = 0) :
+    bareContacts G (I ∩ H) v = 2 ∧ bareContacts G (I \ H) v = 0 := by
+  classical
+  have hNotIn := (mem_sdiff.mp hv).2
+  have hOut : v ∉ I := fun h => hNotIn (mem_insert_of_mem h)
+  have hDifferent : v ≠ mark := fun h => hNotIn (mem_insert.mpr (Or.inl h))
+  have hCap := bareContacts_le_two_of_concentrated_excess hMark hOut hDifferent hExcess
+  have hShortage := single_le_sum (s := H \ insert mark I) (f := fun y => 2 - bareContacts G (I ∩ H) y)
+    (fun _ _ => Nat.zero_le _) hv
+  have hSplit := bareContacts_partition (G := G) (I := I) (H := H) v
   omega
 
 end Erdos151.Order67
