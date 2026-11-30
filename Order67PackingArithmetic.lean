@@ -1,0 +1,51 @@
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+
+/-!
+# Arithmetic for ten anchors at order 67
+
+The graph argument supplies the private-group counts, residue size, edge floor and degree
+budget. This file verifies the resulting integer inequality. The edge floors, including the
+analytic bounds of 23 and 30 at residue sizes 12 and 13, enter as hypotheses.
+-/
+
+namespace Erdos151.Order67
+
+/-- Lower bounds on the residue's edge count at sizes zero through seventeen. -/
+def tenAnchorResidualEdgeFloor : ℕ → ℕ
+  | 0 | 1 | 2 | 3 => 0
+  | 4 => 1
+  | 5 => 2
+  | 6 => 3
+  | 7 => 5
+  | 8 => 7
+  | 9 => 9
+  | 10 => 13
+  | 11 => 16
+  | 12 => 23
+  | 13 => 30
+  | 14 => 35
+  | 15 => 45
+  | 16 => 56
+  | 17 => 68
+  | _ => 0
+
+/-- The sum of private-group sizes, where `cᵢ` counts groups of size `i`. -/
+def tenAnchorPrivateCount (c1 c2 c3 c4 : ℕ) : ℕ := c1 + 2 * c2 + 3 * c3 + 4 * c4
+
+/-- Counts of the size-zero through size-four groups account for all ten anchors. The
+terms of `hbudget` count internal edges twice, the private-group costs, and the excess
+ordinary contacts after allowing two unique contacts for every unsaturated group. -/
+theorem ten_anchor_effective_sum_ge_59 {z e c0 c1 c2 c3 c4 : ℕ}
+    (hz : z ≤ 17)
+    (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
+    (hedges : tenAnchorResidualEdgeFloor z ≤ e)
+    (hbudget : 2 * e + (z - 8) * c2 + (z - 3) * c3 + max z (2 * z - 8) * c4 +
+      (z - 2 * (10 - c4)) ≤ 12 * z) :
+    59 ≤ 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 := by
+  by_contra! hsmall
+  interval_cases z <;>
+    norm_num [tenAnchorPrivateCount, tenAnchorResidualEdgeFloor, Nat.max_def] at * <;> omega
+
+end Erdos151.Order67

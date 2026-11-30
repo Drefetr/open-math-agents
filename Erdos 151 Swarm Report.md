@@ -253,3 +253,27 @@ The three remaining high graphs are all excluded, conditional on the same packin
 | Integration | For the edgeless high graph forbid any high, for the single-edge graph forbid its isolate, and for the path forbid an endpoint. Every high is individually avoidable by the 66-vertex degree-deficit argument. In each restricted case the bare sum is at most 47, below the new effective lower bound. The coordinator replay passed. |
 
 The next branch has exactly four highs and ordinary independence nine or ten. The strengthened cost also excludes a low independent nine-set with four ordinary exceptions, so the 63-vertex low induced graph has independence number eight. In the ordinary independence-nine branch, every high has at most seven low bare neighbors. A high with seven is isolated among the highs and its low bare neighborhood misses exactly three low vertices, which form a triangle. `h3_path` independently checked those deductions. [Four-high starting restrictions](<Erdos 151 Order 67 Proof.md#initial-restrictions-with-four-high-vertices>) · [Replay script](Order67SaturatedCheck.py)
+
+## Seventh cycle — closure of the four-high and five-high cases
+
+The order-67 written proof now shows that a counterexample must have at least six highs, where a high has at least six ambient bare neighbors. This uses the predecessor packing inputs and the same complete extreme catalogue rows. The two independence branches of the four-high case were developed separately and reviewed by the coordinator. The five-high extension was independently reviewed, including the pair and single-anchor swaps and the marked catalogue screen. [Integrated proof](<Erdos 151 Order 67 Proof.md>)
+
+| Checkpoint | Result |
+|---|---|
+| Ten anchors | Saturated groups of four give an effective bare sum of at least 59. Elementary bounds of 23 and 30 for the order-12 and order-13 residuals replace catalogue density inputs in this calculation. The Python replay gives largest slack −1. |
+| Four highs | In the independence-ten branch there are at most seven low bare neighbors at any high, giving effective sum at most 58. In the independence-nine branch the total bare degree is at most seven, and avoiding one or two highs closes the remaining high graphs. |
+| Five highs | The eleven-anchor bound excludes independence eleven, and the elementary bounds exclude twelve and thirteen. Private-fiber swaps reduce independence to nine and bare degrees to six. Pair avoidance excludes any high graph with an edge. The edgeless graph leaves 25 marked profiles, all excluded. |
+| Lean | Lean verifies the safe-set and transversal equivalence, the fixed-order split at a specified high-count cutoff, the ten-anchor arithmetic, the small Ramsey input and the two residual edge floors. Each audited declaration uses only `propext`, `Classical.choice` and `Quot.sound`. |
+
+Run `python -B Order67FourHighCheck.py` for the ten-anchor calculation. Run `python -B Order67FiveHighCheck.py PATH_TO_r45extreme.tar.gz` for the eleven-anchor rows, the low-nine screen and the 25 marked profiles. The two absent marked catalogue rows at residual order 16 are handled by an elementary edge-count argument in the proof. [Ten-anchor replay](Order67FourHighCheck.py) · [Five-high replay](Order67FiveHighCheck.py)
+
+The Lean files use the pin from Checkpoint 3. With the official checker environment loaded and the merged reduction from #67422 built, run the following from the Formal Conjectures checkout at `open-math-agents/.oma/formal-conjectures`.
+
+~~~bash
+lake build OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3
+for file in Order67Reduction Order67PackingArithmetic Order67ResidualDensity; do
+  lake env lean --root=../../.. "../../../$file.lean" || exit
+done
+~~~
+
+The fixed-order Lean reduction at cutoff five requires a safe-set proof for at most five highs and a safe-set proof for at least six highs with maximum ambient degree at most 13. The first is established in writing with replays, with its graph-to-profile and catalogue arguments still to mechanize. The second is open in this argument. An exploratory screen at effective nine-anchor budget 48 left 51 profiles across 25 residual rows before catalogue eligibility. The 13 available rows were excluded for a residual maximizer allowing two exceptions, while 12 rows were absent from the extreme archive. Thus the general screen alone does not raise the bound to 49. [Lean reduction](Order67Reduction.lean) · [Lean packing arithmetic](Order67PackingArithmetic.lean) · [Lean density bounds](Order67ResidualDensity.lean)

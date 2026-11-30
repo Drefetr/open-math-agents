@@ -52,15 +52,15 @@ def budget_states():
     return states
 
 
-def low_nine_possible():
-    """Test maximal low nine-sets when at most four ordinary exceptions are allowed."""
+def low_nine_possible(ordinary_exceptions=4):
+    """Test maximal low nine-sets with the specified ordinary uniqueness allowance."""
     profiles = list(combinations_with_replacement(range(6), 9))
     for z in range(13, 25):
         minimum_private = 2 * (58 - z) - 45
         for groups in profiles:
             if sum(groups) < minimum_private:
                 continue
-            unique_cap = 2 * sum(p < 5 for p in groups) + 4
+            unique_cap = 2 * sum(p < 5 for p in groups) + ordinary_exceptions
             deficit = max(0, z - unique_cap)
             cost_floor = sum(coarse_cost(z, p) for p in groups)
             ceiling = (12 * z - cost_floor - deficit) // 2
