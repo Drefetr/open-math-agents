@@ -45,6 +45,8 @@ const separate = new Map([
   ["old-v-eleven", () => execFileSync(process.execPath, [path.join(__dirname, "old_v_eleven.js")],
     {stdio: "inherit", windowsHide: true})],
   ["old-v-twelve", () => console.log("old-v-twelve", JSON.stringify(require("./old_v_twelve").run()))],
+  ["root-no-x", () => execFileSync(process.execPath, [path.join(__dirname, "root_no_x.js")],
+    {stdio: "inherit", windowsHide: true})],
 ]);
 const [phase = "all", ...extra] = process.argv.slice(2);
 const scopes = [...checks.keys(), ...separate.keys()];

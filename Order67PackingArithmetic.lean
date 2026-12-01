@@ -260,4 +260,31 @@ theorem omitted_high_contact_equality {highContacts lowContacts : ℕ} :
       2 ≤ highContacts ∧ lowContacts = 0 := by
   omega
 
+/-- At a five-spoke degree-eleven mark, retaining only old highs of positive
+deficit rules out a terminal of order thirteen. -/
+theorem five_spoke_degree_eleven_thirteen_impossible
+    {lostHigh lostLow entrants deficit shortage : ℕ}
+    (hlost : lostHigh + lostLow ≤ 2)
+    (hentrants : entrants ≤ 2 + lostHigh + lostLow)
+    (hretained : 6 ≤ lostHigh + deficit)
+    (hmarked : deficit + shortage + lostHigh + 1 ≤ entrants + lostLow) : False := by
+  omega
+
+/-- A terminal of order twelve needs a high entrant or a lost low spoke.
+When an old high is lost, it sees none of the other old highs, so the
+entrant count and shortage together must account for its two contacts. -/
+theorem five_spoke_degree_eleven_twelve_entrants
+    {lostHigh lostLow entrants deficit shortage : ℕ}
+    (hlost : lostHigh + lostLow ≤ 1)
+    (hentrants : entrants ≤ 1 + lostHigh + lostLow)
+    (hretained : 6 ≤ lostHigh + deficit)
+    (hmarked : deficit + shortage + lostHigh ≤ 5 + entrants + lostLow)
+    (hshortage : lostHigh = 1 → 2 ≤ entrants + shortage) :
+    1 ≤ entrants + lostLow ∧ (lostHigh = 1 → lostLow = 0 ∧ entrants = 2) := by
+  constructor
+  · omega
+  · intro hswap
+    have hcontact := hshortage hswap
+    omega
+
 end Erdos151.Order67
