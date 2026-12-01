@@ -498,37 +498,65 @@ theorem bare_residual_card_le_eight_of_independent_eleven {I R : Finset (Fin n)}
   rw [card_union_of_disjoint (hIR.mono_right hSub), hcard, hS.2] at hbound
   omega
 
+/-- An anchor with a reserved bare neighbor outside the covered set has one
+fewer bare contact available to cover that set. -/
+theorem card_bare_touched_add_reserved_le {L C A H : Finset (Fin n)}
+    (hAL : A ⊆ L) (hCH : Disjoint C H) (hLow : ∀ a ∈ L, bareDegree G a ≤ 5)
+    (hReserve : ∀ a ∈ A, ∃ v ∈ H, Bare G a v)
+    (hTouch : ∀ x ∈ C, ∃ a ∈ L, Bare G a x) :
+    C.card + A.card ≤ 5 * L.card := by
+  classical
+  have hCUpper (a : Fin n) (ha : a ∈ L) :
+      (C.bipartiteAbove (Bare G) a).card + (if a ∈ A then 1 else 0) ≤ 5 := by
+    let fiber := C.bipartiteAbove (Bare G) a
+    have hFiber : fiber ⊆ univ.filter (Bare G a) := fun x hx =>
+      mem_filter.mpr ⟨mem_univ _, ((mem_bipartiteAbove (Bare G)).mp hx).2⟩
+    have haDegree : (univ.filter (Bare G a)).card ≤ 5 := by simpa only [bareDegree] using hLow a ha
+    by_cases haA : a ∈ A
+    · obtain ⟨v, hv, hav⟩ := hReserve a haA
+      have hvOutside : v ∉ fiber := fun h =>
+        Finset.disjoint_left.mp hCH ((mem_bipartiteAbove (Bare G)).mp h).1 hv
+      have hSub : insert v fiber ⊆ univ.filter (Bare G a) := by
+        intro x hx
+        rcases mem_insert.mp hx with rfl | hx
+        · exact mem_filter.mpr ⟨mem_univ _, hav⟩
+        · exact hFiber hx
+      have hCount := (card_le_card hSub).trans haDegree
+      rw [if_pos haA]
+      rwa [card_insert_of_notMem hvOutside] at hCount
+    · rw [if_neg haA, add_zero]
+      exact (card_le_card hFiber).trans haDegree
+  have hCLower (x : Fin n) (hx : x ∈ C) : 1 ≤ (L.bipartiteBelow (Bare G) x).card := by
+    obtain ⟨a, ha, hax⟩ := hTouch x hx
+    exact card_pos.mpr ⟨a, by simp only [mem_bipartiteBelow]; exact ⟨ha, hax⟩⟩
+  have hSumA : (∑ a ∈ L, if a ∈ A then (1 : ℕ) else 0) = A.card := by
+    rw [← sum_filter]
+    have hFilter : L.filter (· ∈ A) = A := by
+      ext a
+      exact mem_filter.trans ⟨And.right, fun ha => ⟨hAL ha, ha⟩⟩
+    rw [hFilter]
+    simp
+  have hCount : C.card ≤ ∑ a ∈ L, (C.bipartiteAbove (Bare G) a).card := by
+    calc
+      _ = ∑ x ∈ C, (1 : ℕ) := by simp
+      _ ≤ ∑ x ∈ C, (L.bipartiteBelow (Bare G) x).card := sum_le_sum hCLower
+      _ = _ := (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (Bare G)).symm
+  calc
+    _ ≤ (∑ a ∈ L, (C.bipartiteAbove (Bare G) a).card) + A.card := Nat.add_le_add_right hCount _
+    _ = ∑ a ∈ L, ((C.bipartiteAbove (Bare G) a).card + (if a ∈ A then 1 else 0)) := by
+      rw [sum_add_distrib, hSumA]
+    _ ≤ ∑ a ∈ L, (5 : ℕ) := sum_le_sum hCUpper
+    _ = _ := by simp [Nat.mul_comm]
+
 private theorem card_bare_touched_le_four_per_anchor {L C : Finset (Fin n)} {v : Fin n}
     (hv : v ∉ C) (hLow : ∀ a ∈ L, bareDegree G a ≤ 5)
     (hMark : ∀ a ∈ L, Bare G v a) (hTouch : ∀ x ∈ C, ∃ a ∈ L, Bare G a x) :
     C.card ≤ 4 * L.card := by
   classical
-  have hCUpper (a : Fin n) (ha : a ∈ L) : (C.bipartiteAbove (Bare G) a).card ≤ 4 := by
-    let fiber := C.bipartiteAbove (Bare G) a
-    have hvOutside : v ∉ fiber := by
-      intro hvFiber
-      exact hv ((mem_bipartiteAbove (Bare G)).mp hvFiber).1
-    have hSub : insert v fiber ⊆ univ.filter (Bare G a) := by
-      intro x hx
-      rcases mem_insert.mp hx with rfl | hx
-      · exact mem_filter.mpr ⟨mem_univ _, bare_symm (hMark a ha)⟩
-      · have hxBare : x ∈ C ∧ Bare G a x := by simpa only [fiber, mem_bipartiteAbove] using hx
-        exact mem_filter.mpr ⟨mem_univ _, hxBare.2⟩
-    have hCount := card_le_card hSub
-    rw [card_insert_of_notMem hvOutside] at hCount
-    have haDegree : (univ.filter (Bare G a)).card ≤ 5 := by simpa only [bareDegree] using hLow a ha
-    change fiber.card ≤ 4
-    omega
-  have hCLower (x : Fin n) (hx : x ∈ C) : 1 ≤ (L.bipartiteBelow (Bare G) x).card := by
-    obtain ⟨a, ha, hax⟩ := hTouch x hx
-    exact card_pos.mpr ⟨a, by simp only [mem_bipartiteBelow]; exact ⟨ha, hax⟩⟩
-  calc
-    _ = ∑ x ∈ C, (1 : ℕ) := by simp
-    _ ≤ ∑ x ∈ C, (L.bipartiteBelow (Bare G) x).card := sum_le_sum hCLower
-    _ = ∑ a ∈ L, (C.bipartiteAbove (Bare G) a).card :=
-      (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (Bare G)).symm
-    _ ≤ ∑ a ∈ L, (4 : ℕ) := sum_le_sum hCUpper
-    _ = _ := by simp [Nat.mul_comm]
+  have hDisjoint : Disjoint C ({v} : Finset (Fin n)) := by simpa using hv
+  have hCount := card_bare_touched_add_reserved_le (A := L) (Subset.rfl)
+    hDisjoint hLow (fun a ha => ⟨v, mem_singleton_self v, bare_symm (hMark a ha)⟩) hTouch
+  omega
 
 /-- Count lows with one bare high neighbor in `U` against an independent eleven-set.
 Every low anchor reserves one of its five bare incidences for the marked high. -/

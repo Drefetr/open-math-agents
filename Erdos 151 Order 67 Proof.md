@@ -12384,6 +12384,94 @@ The command to replay all four scenarios is `node Order67FourteenHighTwelveFiveS
 
 The local twelve argument applies at ordinary independence twelve as well. The initial bare twelve is then maximum. Allowing probe orders up to thirteen only relaxes the search and can only decrease its exclusive-low floors. Thus every degree-twelve high has at most four low bare neighbors at independence twelve or thirteen.
 
+##### Four low spokes at degree twelve
+
+Assume ordinary independence twelve or thirteen, fourteen highs, maximum bare degree twelve, and the joint exclusion of grade-twelve highs with five or more low spokes. Use $c\le8$, $b+c\le18$, and the ordinary local effective floors 52 through 95. The low set has order 53 and low bare degree at most five. Let $p=(12,4)$, let $S$ be its eight high bare neighbors, and write $V=H\setminus(S\cup\{p\})$, of size five. All degree-twelve highs have high bare degree at least eight, so no two can be ordinarily adjacent: their bare high neighborhoods would be disjoint and have total size at least 16. In particular no member of $S$ is grade twelve.
+
+Put $X=(10,8)$ and $Y=(11,7)$. The prior pure-spouse argument gives an exact local twelve at each such high bare to $p$. A terminal thirteen cannot retain $p$, whose deficit four exceeds its allowance one. Losing $p$ would leave at most seven chosen highs and at least six old lows, failing the cap. The bare ten of $X$ fails raw. Its only candidate local eleven would require four envelope-saturating highs with total deficit six, unavailable once $(12,6)$ is excluded. The bare eleven of $Y$ would require four grade-twelve highs, whose deficits exceed its marked budget. At order twelve at most five highs would give $B\le88$ against centered excess at least six. Thus the twelve has six selected highs, preserves all old high spouses and exactly six old lows. For a spouse of $p$ it chooses $p$ and all five $V$. Its deficit allowance four forces all $V$ to have $c=8$, and they are mutually ordinary independent. This conclusion is available at either independence, with the order-thirteen option vacuous at independence twelve. Every $X$ (even away from $p$) has at least two exclusive low spouses, since its terminal twelve gives $2+\Delta$ and its terminal thirteen gives at least four. Every $Y$ has at least four by the same argument, with its twelve requiring $\Delta\ge2$ by centered excess eight and $B\le90+\Delta$.
+
+###### Consequences if $S$ has a member of $X\cup Y$
+
+For each $s\in S$ let $d_s$ count its high bare neighbors in $V$. Let $R=\sum_{s\in S}d_s$ and $q=|\{s:d_s>0\}|$. Each of the five $V$ has $c=8$, high degree at most two and no high neighbor outside $S$. In particular $R\le10$. At the exact twelve of a marked $s\in X\cup Y$, the raw bound is $B\le 30+12+40+R=82+R$. Its centered excess is $5+d_s$, and the other omitted $S$ contribute $\sum_{i\ne s}(d_i-1)_+=R-d_s-q+1$. It follows that $B-E\le76+q$, so the local floor 84 forces $q=8$. All eight original spokes meet $V$. The same exact twelve at each old $X,Y$ includes $p$ and spends four deficits, so requires all six retained old lows to be exclusive to its mark among highs (its marked budget is zero).
+
+###### Local twelve with some $X$ or $Y$ spouse
+
+At the local bare twelve of $p$, the coverage capacity is $4\cdot5-4+3=19$ from low contacts and residuals, allowing two bare-private outsiders per chosen high. Each old $X,Y$ supplies at least four units of coverage after that allowance. Any member $w$ of $V$ with two contacts to $S$ is $X$. Suppose its two $S$ neighbors have total deficit $D$. Its own twelve preserves them, yielding at least $2+D$ exclusive lows, and its possible thirteen yields at least four. Hence it supplies at least $\min(4,2+D)\ge4-a_w$ coverage units, where $a_w$ counts its $X$ neighbors in $S$. Indeed every $c=8$ vertex of $S$ is $X$ because it has at least one $V$ contact as well as $p$. Each old $X$ meets only one $V$.
+
+Let $g=|S\cap(X\cup Y)|$ and $m=|V\cap X|$. Adding the lower bounds above gives coverage demand at least $4g+4m-|S\cap X|\ge3g+4m$. Also $m\ge R-5\ge3$. An old $Y$ has three $V$ contacts, so it would force $R=10$, $m=5$, immediately exceeding 19. Thus $S\cap Y=\varnothing$. Also $g\ge3$ is impossible. The raw bound at $p$ needs high sum at least 74, which here is $72+R-\Delta$, so $\Delta\le R-2$. If $R=8$, then $\Delta\le6$, while every non-$X$ old high costs a deficit, giving $g=2,\Delta=6$. If $R=9$, then $m\ge4$, so the coverage cap requires $g=1$, and then $\Delta\le7$ yields $\Delta=7$. If $R=10$, then $m=5$ alone exceeds the cap. The replay with an old $X$ therefore needs only $(g,R,\Delta)=(2,8,6)$ or $(1,9,7)$ and no old $Y$.
+
+###### Order thirteen with some original $X$ or $Y$ spouse
+
+An entrant high must lie in $V$ and miss all retained old high spokes. All $V$ are mutually independent and have $c=8$, so the only possible high bare neighbor of an entrant is the single original high lost, if any. If two highs enter, then the three $V$ outside the new support can supply at most six edges to the at least seven retained $S$. This contradicts that each retained $S$ meets $V$.
+
+If one high enters with no old high loss, the four other $V$ must supply exactly one contact to each of the eight old high spokes. Every retained $c=8$ spoke is $X$, and the selected deficit is at most four, so there are at least four old $X$. They each supply at least five coverage units after private capacity one, exceeding the capacity 16 if a high was appended or 17 if a low was replaced. If one high enters when a high was lost, the selected high count is eight and selected deficit at most two, so at least five of the seven retained old high spokes are $X$. Their demand exceeds the capacity 21. Finally if no high enters, every viable thirteen keeps all eight old highs and deficit at most three, giving at least five $X$ against capacity 21 or 22. Thus every nonlocal thirteen pattern requires no $X$ or $Y$ in the entire original $S$, including the possible lost member.
+
+###### Root terminal census
+
+For each chosen high define $d_i=8-c_i$ and $l_i=10+d_i-b_i$, and let $\Delta=\sum d_i$, $\lambda=\sum l_i$. The table gives total selected highs $t$, number of retained high spokes $k$, retained low spokes $r$, marked deficit plus shortage bound $D_\mathrm{max}=5n+28+t-r-F_n$, raw bound $L_\mathrm{max}=5n+5t-F_n-(k+r-2)$ on $\lambda-\Delta$, and coverage capacity $5(n-t)-r+\rho$. Here $\rho=3$ at twelve and zero at thirteen.
+
+| Mode | $n$ | $t$ | $k$ | $r$ | $D_\mathrm{max}$ | $L_\mathrm{max}$ | Coverage capacity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Local | 12 | 8 | 8 | 4 | 8 | 6 | 19 |
+| Append high | 13 | 9 | 8 | 4 | 3 | 5 | 16 |
+| Append low | 13 | 8 | 8 | 4 | 2 | 0 | 21 |
+| Replace high with two highs | 13 | 9 | 7 | 4 | 3 | 6 | 16 |
+| Replace high with high and low | 13 | 8 | 7 | 4 | 2 | 1 | 21 |
+| Replace low with two highs | 13 | 10 | 8 | 3 | 5 | 11 | 12 |
+| Replace low with high and low | 13 | 9 | 8 | 3 | 4 | 6 | 17 |
+| Replace low with two lows | 13 | 8 | 8 | 3 | 3 | 1 | 22 |
+
+Replacing a high by two lows gives $t=7,r=4$, hence $\Delta\le1$ and $B\le101$, against centered excess nine, impossible. The three modes append low, replace high by high and low, and replace low by two lows are impossible once there is no old $X$ or $Y$: every retained old high costs at least one $l_i$, because only $X,Y$ attain $b+c=18$ with grade twelve restricted to $c\le4$. Their limits on $\lambda$ are respectively 2, 3, and 4, below the count of retained old highs.
+
+Use the same high cut projection as the five-spoke replay. Selected high rows have $2+2d_i-l_i$ bare high neighbors, minus one edge to $p$ at each retained old spouse, and all other row entries go to omitted unmarked highs. The discarded old high in a high swap cannot see retained old highs. It sees any pure $X,Y$ entrant bare, since the two entrants are ordinary-private at it. Complete edges among omitted highs without a bare triangle and label unknown types by $6\le b\le12$, $b+c\le18$, $0\le c\le8$ and $c\le4$ at grade twelve. If there is a known old $X,Y$, all $V$ have no mutual bare edge. The five-spoke marked probes and intrinsic exclusive minimum rule apply for each fully typed projection, with the exact old $X,Y$ support now precisely $p+V$. The $c$ bound asserted on an unlabeled mark is only used when it is one of the retained old high types, and the omitted possible old high is treated after typing.
+
+The bare-coverage inequality also applies to modes with new low vertices. Of the guaranteed exclusive groups of other highs, let $e$ be the number of their lows that are themselves selected. Each such low removes one coverage demand and spends one bare incidence to its omitted high, so both sides lose $e$. The $r$ retained old low spokes of $p$ give a separate cost of $r$, since they are not exclusive to any other high. Every other such exclusive low outside the support must be covered by a low anchor barring the residual and bare-private allowances. Thus the displayed coverage capacities are valid even with new low vertices. [Lean contact budget](Order67PrivateGroups.lean)
+
+The [finite replay](Order67FourteenHighTwelveFourSpokeCheck.js) excludes all nonlocal cases. Its typed counts may include isomorphic projections.
+
+| Nonlocal mode | Profiles | Cuts | Bare completions | Labelings | Intrinsic exclusions | Passing full high probes |
+|---|---:|---:|---:|---:|---:|---:|
+| Append a high | 4 | 7 | 43 | 0 | 0 | 0 |
+| Replace a high with two highs | 48 | 114 | 580 | 25 | 0 | 0 |
+| Replace a low with one high and one low | 62 | 256 | 1,380 | 19 | 0 | 0 |
+| Replace a low with two highs | 2,181 | 16,986 | 32,179 | 1,462 | 23 | 0 |
+
+All other nonlocal modes fail the degree and deficit limits explained above.
+
+The local mode splits by the proven $X,Y$ condition into two independent replays. The JavaScript replay in its local mode checks the two explicit profiles where an original spouse is $X$. The separate [Rust replay](Order67FourteenHighTwelveFourSpokeLocalCheck.rs) enumerates the complementary profiles by requiring $l_i\ge1$ for all eight chosen highs. Since $b\le12$ and grade twelve has $c\le4$, this is exactly the condition that every chosen high is outside $X,Y$. It uses the same terminal and coverage inequalities. In its preliminary typing test, for each fixed marked old high it groups high supports by their selected subset of the five untyped vertices, retaining the least required sum of their $c$ values. The contributions from already typed chosen highs have already been subtracted. Thus each retained bound allows every true terminal support on the corresponding subset, while impossible initial or partial assignments can be removed safely.
+
+| Local subcase | Profiles | Cuts | Bare completions | Before full labeling | Labelings | Intrinsic exclusions | Passing full high probes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| An original $X$ or $Y$ | 2 | 26 | 26 | 26 | 26 | 0 | 0 |
+| No original $X,Y$ | 942 | 77,659 | 1,822,074 | 35,192 | 58,520 | 4 | 0 |
+
+Run the checks from the workspace root. The Rust target is the existing WASI replay target used elsewhere in the manuscript.
+
+```powershell
+node Order67FourteenHighTwelveFourSpokeCheck.js
+rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTwelveFourSpokeLocalCheck.rs -o order67-four-spoke-local.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-four-spoke-local.wasm
+```
+
+The local proof also holds at ordinary independence twelve. The bare twelve at $p$ is then maximum and therefore local. All cap, purity and $X,Y$ statements transfer from the joint predecessors. Permitting generic probe orders up to thirteen in the local replay only relaxes actual terminal requirements and its guaranteed exclusive floors at independence twelve. Thus every grade-twelve high has at most three low bare neighbors at ordinary independence twelve or thirteen.
+
+##### No degree-twelve high with zero low spokes
+
+Suppose $p=(12,0)$. Its twelve bare high neighbors $S$ are independent. There is just one other high $w$, so the bare high graph is determined by which members of $S$ see $w$. Each $s\in S$ has high bare degree one or two. It cannot be $X$ or $Y$ by the pure-neighbor argument above, so $b_s+c_s\le17$. The replay enumerates the multiset of pairs consisting of the low count $c_s$ and whether $s$ sees $w$. Within each pair the $S$ labels are interchangeable. It tries every type of $w$ allowed by the high degree, the envelope and the five-spoke exclusion.
+
+At independence twelve the bare twelve at $p$ is local. Write $k=|N_b(w)\cap S|$ and $\kappa=\min(2,k)$. Then $B=12+\sum_{s\in S}c_s+k$, and the excess at $p,w$ is at least $10+k-\kappa$. The raw floor 84 therefore requires $\sum_{s\in S}c_s+\kappa\ge82$. The marked cap at the same support gives $\sum_{s\in S}(8-c_s)+2-\kappa\le16$. At independence thirteen one instead allows either a local twelve or a thirteen successor. The thirteen has deficit at most $t-r-2\le11$ and may omit at most one old anchor of deficit at most eight. Thus the replay's bound of 24 on the original deficit is conservative in both possibilities.
+
+For each high of grade at least seven use the generic marked terminal conditions and exclusive-low floors above, with candidate orders between nine and the ordinary independence bound. A bare seven or eight cannot terminate at eight because at least six original neighbors remain, giving centered ordinary excess at least four against allowance two. At any proposed terminal at $p$ with $z$ selected lows, at most $z$ of the exclusive low vertices counted for other highs can themselves be selected. The other group vertices require bare contacts from the selected lows, have bare-private slots at their own selected highs, or occupy the bare residual. Thus after the private deductions the total coverage demand is at most $6z+\rho$, where $\rho=3$ at twelve and zero at thirteen. This allows the full low incidence budget even for a selected low with an exclusive high edge.
+
+For known types in $S$ and at $p$, the raw and marked inequalities only become easier as the unknown $c_w$ increases. Raising it also decreases the guaranteed minimum count of exclusive lows for each of those fixed marks. Thus the replay first tests those marks with the largest allowed $c_w$, then tests each permissible type of $w$, adding its own probe when its grade is at least seven.
+
+| Ordinary independence | Cuts from the types on $S$ | Pass optimistic old-mark screen | Pass old marks with exact $c_w$ | Pass all marks |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 5,871 | 12 | 13 | 0 |
+| 13 | 26,771 | 12 | 13 | 0 |
+
+The replay is `node Order67FourteenHighTwelveZeroSpokeCheck.js`.
+
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
 Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.
