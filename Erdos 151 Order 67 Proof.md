@@ -13313,6 +13313,17 @@ Use the preceding bound \(b+c\le16\) at every high. Let \(D=(10,6)\), let \(A=(9
 \]
 Also \(D\) is pure. An ordinary nonbare neighbor would append to its bare ten, giving an eleven with at most five highs and centered excess eight, below the raw floor.
 
+In this setting \(A=(9,7)\) is also pure, and all ordinary edges from
+\(T=(9,6)\) to lows are bare. Appending an ordinary nonbare neighbor
+to the bare nine of \(A\), or such a low neighbor at \(T\), gives a ten
+with at most three highs and centered excess seven. Its raw cap 65
+fails. An eleven successor has at most five highs and centered excess
+at least six, so can only pass with five grade-ten highs and high
+bare sum 50. Their low counts are at most six each, giving
+\(\Delta\ge10\). At least six old lows at \(A\) or five at \(T\) remain
+in the eleven, so its marked allowance \(9+t-r\) is at most nine.
+This excludes the append. [Lean support arithmetic](Order67HighTerminals.lean)
+
 **At most two isolated \(L_8\) when a \(D\) occurs.** At most one \(L_8\) can be omitted at a \(D\) terminal because each such omission costs two units of \(\sigma\). At most two can be selected because none is an original high neighbor of \(D\). Suppose there are three. Each \(D\) terminal selects two of them as entrants. The four original high neighbors must all have bare degree ten, since the six grades must sum to at least 56. The third \(L_8\) spends the whole two-unit allowance, forcing \(\Lambda=e=0\) and exactly two contacts to every other unmarked omitted high. In particular the four old high neighbors have type \(D\). Applying this at each \(D\), no \(D\) has a bare high neighbor of another type. Any non-\(D\) high outside the three isolated vertices would then have zero high contacts to the four selected \(D\), impossible. There are eleven \(D\). They induce a triangle-free four-regular graph in which any nonadjacent pair has exactly two common neighbors.
 
 Fix a mark in this graph. Its four neighbors are independent, and each of the six remaining vertices sees a pair among them. Any pair of the four neighbors has the mark as one common neighbor and exactly one of the six as its other common neighbor. The six pairs thus occur once each. Edges among the six require disjoint pairs, so each of the six has at most one neighbor in that set. Its degree is at most three, contradicting four-regularity.
@@ -13490,7 +13501,121 @@ of maximum degree two. Its six shapes are as follows.
   \(D\) mark. They also miss each other. They have high bare degree zero,
   which is impossible for grade nine with \(c\le8\).
 
-Thus four degree-ten highs cannot all have type \(D\).\n\n### Initial bounds at independence twelve and thirteen with fourteen highs
+Thus four degree-ten highs cannot all have type \(D\).\n\n#### Mixed six-spoke marks among four degree-ten highs
+
+For any terminal at \(D\) in this case, let \(d_i=8-c_i\) and
+\(\lambda_i=16-b_i-c_i\) at the six chosen highs. Let \(e,\sigma\) be the
+high excess and shortage at the seven unmarked omitted highs. The exact
+marked profile must meet
+\[
+56+e\le\sum_i b_i,\qquad
+\sum_i d_i+\sigma\le10,\qquad
+e-\sigma=\sum_i(b_i-c_i)-18.
+\]
+In the last equality the six highs send four contacts to \(D\) and all
+others to the seven unmarked omissions. Only three of the chosen highs
+can have grade ten, so the first bound makes \(e\le1\) and excludes
+any chosen grade seven or smaller. Since no \(L_8=(8,8)\) exists, each
+chosen high has \(c\le7\). The bound \(\sum_i\lambda_i+e+\sigma\le2\)
+leaves only the two types \((8,6),(8,7)\) at grade eight, the three
+types \((9,5),(9,6),(9,7)\) at grade nine, and the three types
+\((10,4),(10,5),(10,6)\) at grade ten. Taking six types with repetition
+and imposing the three displayed conditions and \(\sum_i\lambda_i\le2\)
+gives sixteen profiles including \(e,\sigma\).
+
+For each profile choose the old four high neighbors of \(D\), normalized
+within equal type classes. The rest of each selected row consists of bare
+edges to the seven unmarked omissions. Enumerate the columns as a
+multiset, requiring their exact \(e,\sigma\) and the row degrees. The
+remaining high bare edges lie inside the seven omissions, and each is
+added only if its endpoints have no common bare neighbor. If the support
+selects only two grade-ten highs, place the remaining grade-ten high at
+each possible unmarked omission of high bare degree at least four.
+Otherwise the support selects every other grade-ten high. At each untyped
+omission of high degree \(h\), the upper grade
+\(\min(9,h+7)\) relaxes the raw and marked bounds for the fixed types.
+
+The optimized probes enumerate the retained old high subset at the mark
+and extend it by independent high entrants up to the move and retention
+bounds. Removing a high anchor in a single move requires every pure
+entering high to have a bare edge to that anchor. Use the purity of \(A\) and \(D\) proved above. A grade-ten
+high has ordinary degree at most twelve, since any two nonadjacent
+ordinary nonbare neighbors would extend its bare ten to twelve, while
+three pairwise adjacent such neighbors would form a \(K_4\) with the
+mark. The replay charges the pure-anchor cost \(14-b\) for each fixed
+\(D\) and \(A\), and at least one unit for each other grade-ten anchor in
+the ordinary bound. When exact labels are tested, order eight can use
+the ordinary allowance two without a bare floor.
+
+There are 14,471 cuts, 21,903,071 triangle-free completions, and
+41,926,266 placements of grade-ten highs on those completions. Only
+eighteen projected high graphs pass all fixed-type probes. All belong to
+the single profile
+\[
+\{(10,6),(10,5),(9,7),(9,7),(9,7),(9,6)\},\qquad e=\sigma=0.
+\]
+For each of these eighteen, enumerate every remaining grade from six or
+its high degree, whichever is larger, up to its previous ceiling. Test
+all high marks at their exact types. Among 73,728 assignments, eighteen
+pass, one for each projected graph. Every one has two \(D\), two
+\(P=(10,5)\), six \(A\), and four \(T=(9,6)\). Hence exactly two of the
+four degree-ten highs have six low bare neighbors whenever the branch
+survives. The [high projection replay](Order67FourteenHighElevenFourDegreeTenMixedCheck.js)
+checks the profiles and gives the exact surviving labels with `--dump`.
+
+The replay also checks that the two \(P\) and four \(T\) induce a bare
+\(K_{3,3}\). They have no ordinary nonbare low neighbor. At \(P\) such an
+append would give a maximum eleven with five highs and centered excess
+eight. The exclusion at \(T\) follows from the eleven marked bound
+above.
+Since both \(D\) and all \(A\) are pure, any ordinary nonbare high edge
+at a \(P\) or \(T\) would have to lie within this \(K_{3,3}\). The cross
+edges are all bare, and vertices on the same side share a common bare
+neighbor, so they cannot be ordinarily adjacent. Every high is therefore
+pure in the remaining projections.
+
+At a high mark let \(r\) be the lower bound on retained old lows and
+fix any \(r\) of them. For each unmarked omitted high \(w\), write
+\(k_w\) for its bare contacts from selected highs and \(x_w\) for its
+bare contacts from these \(r\) lows. There are no edges from the \(r\)
+lows to the selected highs. The number of the \(r\) lows that are not
+exclusive to the mark is at most \(\sum_w x_w\). For each \(w\),
+\[
+x_w \le (2-k_w)_+ +(k_w+x_w-2)_+ -(k_w-2)_+ .
+\]
+The first terms sum to the projected shortage \(\sigma\). The excess
+increments in the remaining terms must fit the remaining raw, marked,
+and ordinary allowances. The marked bound charges these increments
+after clipping the high-to-high crossings at two. The ordinary bound
+also charges them because every bare edge is ordinary. Let \(s\) be
+the least of the three remaining allowances after subtracting known
+excess, deficit or shortage in the corresponding inequality. Every
+feasible projection of a terminal then gives at least
+\(\max(0,r-\sigma-s)\) lows exclusive to its mark. [Lean crossing bound](Order67HighTerminals.lean)
+
+Minimize this bound independently over the possible terminal supports
+at each of the fourteen marks. Four labeled projections require at
+least 46 exclusive lows, nine require at least 48, and five require at
+least 49. The sum of the actual low counts over all highs is 88. If at
+least \(f\) of the 53 lows are exclusive to a high, the number of
+high-to-low bare incidences is at most \(f+5(53-f)\), since exclusive
+lows each account for one and the other lows have bare degree at most
+five. Hence \(88+4f\le265\), impossible for \(f\ge46\). This excludes
+all eighteen projections.
+
+Run the full high census, then independently check the low bounds on
+the only profile passing the high probes.
+
+```text
+node Order67FourteenHighElevenFourDegreeTenMixedCheck.js
+node Order67FourteenHighElevenFourDegreeTenMixedCheck.js 6 --dump | python order67_fourteen_high_eleven_four_degree_ten_low_verify.py
+```
+
+Consequently if there are fourteen highs and ordinary independence
+eleven, a degree-ten high with six low bare neighbors forces at least
+five degree-ten highs.
+
+### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
 

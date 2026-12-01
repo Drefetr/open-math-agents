@@ -527,4 +527,61 @@ theorem five_high_support_of_bare_sum_and_low_sum (b c : Fin 5 → ℕ)
   rw [hLowCap] at hStrict
   omega
 
+/-- A five-anchor support achieving bare sum fifty leaves no room for a low
+sum above thirty when each degree-ten anchor has at most six low neighbors. -/
+theorem no_five_high_support_of_bare_sum_fifty (b c : Fin 5 → ℕ)
+    (hB : ∀ i, b i ≤ 10) (hTen : ∀ i, b i = 10 → c i ≤ 6)
+    (hBareSum : 50 ≤ ∑ i, b i) (hLowSum : 31 ≤ ∑ i, c i) : False := by
+  classical
+  have hAll (i : Fin 5) : b i = 10 := by
+    by_contra hi
+    have hStrict := sum_lt_sum (s := (univ : Finset (Fin 5))) (fun j _ => hB j)
+      ⟨i, mem_univ _, lt_of_le_of_ne (hB i) hi⟩
+    have hFifty : (∑ _ : Fin 5, (10 : ℕ)) = 50 := by decide
+    rw [hFifty] at hStrict
+    omega
+  have hCap := sum_le_sum (s := (univ : Finset (Fin 5))) (fun i _ => hTen i (hAll i))
+  have hThirty : (∑ _ : Fin 5, (6 : ℕ)) = 30 := by decide
+  rw [hThirty] at hCap
+  omega
+
+/-- A retained low that contacts an unmarked high uses an available crossing
+shortage there or contributes to the additional excess above two. -/
+theorem card_contacting_le_crossing_shortage_add_excess {ι α : Type*}
+    [DecidableEq ι] [DecidableEq α]
+    (U : Finset ι) (L : Finset α) (contact : α → ι → Prop) (k : ι → ℕ) :
+    (L.filter fun x => ∃ i ∈ U, contact x i).card ≤
+      (∑ i ∈ U, (2 - k i)) +
+        ∑ i ∈ U, ((k i + (L.filter fun x => contact x i).card - 2) - (k i - 2)) := by
+  classical
+  let r (i : ι) := (L.filter fun x => contact x i).card
+  have hContact (x : α) :
+      (if ∃ i ∈ U, contact x i then (1 : ℕ) else 0) ≤
+        ∑ i ∈ U, if contact x i then (1 : ℕ) else 0 := by
+    by_cases hx : ∃ i ∈ U, contact x i
+    · rw [if_pos hx]
+      obtain ⟨i, hi, hxi⟩ := hx
+      have hOne := single_le_sum (f := fun j => if contact x j then (1 : ℕ) else 0)
+        (fun _ _ => Nat.zero_le _) hi
+      simpa [hxi] using hOne
+    · simp [hx]
+  calc
+    _ = (∑ x ∈ L, if ∃ i ∈ U, contact x i then (1 : ℕ) else 0) := by
+      rw [← sum_filter]
+      simp
+    _ ≤ ∑ x ∈ L, ∑ i ∈ U, if contact x i then (1 : ℕ) else 0 :=
+      sum_le_sum fun x _ => hContact x
+    _ = ∑ i ∈ U, r i := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro i _
+      unfold r
+      rw [← sum_filter]
+      simp
+    _ ≤ _ := by
+      change _ ≤ (∑ i ∈ U, (2 - k i)) +
+        ∑ i ∈ U, ((k i + r i - 2) - (k i - 2))
+      rw [← sum_add_distrib]
+      exact sum_le_sum fun i _ => by omega
+
 end Erdos151.Order67
