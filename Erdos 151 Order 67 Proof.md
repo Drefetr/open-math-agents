@@ -13501,7 +13501,9 @@ of maximum degree two. Its six shapes are as follows.
   \(D\) mark. They also miss each other. They have high bare degree zero,
   which is impossible for grade nine with \(c\le8\).
 
-Thus four degree-ten highs cannot all have type \(D\).\n\n#### Mixed six-spoke marks among four degree-ten highs
+Thus four degree-ten highs cannot all have type \(D\).
+
+#### Mixed six-spoke marks among four degree-ten highs
 
 For any terminal at \(D\) in this case, let \(d_i=8-c_i\) and
 \(\lambda_i=16-b_i-c_i\) at the six chosen highs. Let \(e,\sigma\) be the
@@ -13537,8 +13539,8 @@ omission of high degree \(h\), the upper grade
 
 The optimized probes enumerate the retained old high subset at the mark
 and extend it by independent high entrants up to the move and retention
-bounds. Removing a high anchor in a single move requires every pure
-entering high to have a bare edge to that anchor. Use the purity of \(A\) and \(D\) proved above. A grade-ten
+bounds. At a grade-ten mark, a high swap requires every pure entering
+high to have a bare edge to the discarded anchor. Use the purity of \(A\) and \(D\) proved above. A grade-ten
 high has ordinary degree at most twelve, since any two nonadjacent
 ordinary nonbare neighbors would extend its bare ten to twelve, while
 three pairwise adjacent such neighbors would form a \(K_4\) with the
