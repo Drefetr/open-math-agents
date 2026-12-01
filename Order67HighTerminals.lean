@@ -680,4 +680,53 @@ theorem card_ge_six_of_retained_independent_choices {ι : Type*} [DecidableEq ι
     simpa [hvx, hvy, hxy] using card_le_card hsub
   omega
 
+/-- If every vertex of a four-set can choose an edge between two other
+vertices that miss it, the induced graph is a matching of two edges. -/
+theorem four_choose_edge_between_nonneighbors {ι : Type*} [DecidableEq ι]
+    {H : SimpleGraph ι} {X : Finset ι} (hcard : X.card = 4)
+    (hchoose : ∀ x ∈ X, ∃ a ∈ X, ∃ b ∈ X,
+      a ≠ x ∧ b ≠ x ∧ H.Adj a b ∧ ¬ H.Adj x a ∧ ¬ H.Adj x b) :
+    ∃ a b c d : ι, X = {a, b, c, d} ∧ H.Adj a b ∧ H.Adj c d ∧
+      ¬ H.Adj a c ∧ ¬ H.Adj a d ∧ ¬ H.Adj b c ∧ ¬ H.Adj b d := by
+  obtain ⟨x, hx⟩ : X.Nonempty := card_pos.mp (by omega)
+  obtain ⟨a, ha, b, hb, _, _, hab, _, _⟩ := hchoose x hx
+  obtain ⟨c, hc, d, hd, hca, hda, hcd, hac, had⟩ := hchoose a ha
+  have hcb : c ≠ b := by
+    intro h
+    subst c
+    exact hac hab
+  have hdb : d ≠ b := by
+    intro h
+    subst d
+    exact had hab
+  have hsub : ({a, b, c, d} : Finset ι) ⊆ X := by
+    intro z hz
+    simp only [mem_insert, mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl | rfl <;> assumption
+  have hset : ({a, b, c, d} : Finset ι) = X := by
+    apply eq_of_subset_of_card_le hsub
+    simp [hcard, hab.ne, hca.symm, hda.symm, hcb.symm, hdb.symm, hcd.ne]
+  obtain ⟨e, he, f, hf, heb, hfb, hef, hbe, hbf⟩ := hchoose b hb
+  have hea : e ≠ a := by
+    intro h
+    subst e
+    exact hbe hab.symm
+  have hfa : f ≠ a := by
+    intro h
+    subst f
+    exact hbf hab.symm
+  have hePair : e = c ∨ e = d := by
+    rw [← hset] at he
+    simpa [hea, heb] using he
+  have hfPair : f = c ∨ f = d := by
+    rw [← hset] at hf
+    simpa [hfa, hfb] using hf
+  have hbcbd : ¬ H.Adj b c ∧ ¬ H.Adj b d := by
+    rcases hePair with rfl | rfl <;> rcases hfPair with rfl | rfl
+    · exact (hef.ne rfl).elim
+    · exact ⟨hbe, hbf⟩
+    · exact ⟨hbf, hbe⟩
+    · exact (hef.ne rfl).elim
+  exact ⟨a, b, c, d, hset.symm, hab, hcd, hac, had, hbcbd.1, hbcbd.2⟩
+
 end Erdos151.Order67
