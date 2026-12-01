@@ -1,8 +1,9 @@
-"""Independent high-projection replay for four grade-ten highs and sole D."""
+"""Independent high-projection replay for four or five grade-ten highs and a sole D."""
 
 from collections import Counter
 from itertools import combinations
 import json
+import sys
 
 
 D = 0
@@ -131,7 +132,7 @@ def reaches_terminal(adj, bare_degree, low_degree, mark):
     return visit(bare_degree[mark], adj[mark], low_degree[mark])
 
 
-def replay(p_neighbors):
+def replay(p_neighbors, extra_grade_tens):
     stats = Counter(cuts=0, graphs=0, atLeastFour=0, placed=0, pass_p=0, fixedPassed=0)
     bare = [10 if u in (D,) + P else 9 for u in H]
     for completions in graphs(p_neighbors):
@@ -140,30 +141,42 @@ def replay(p_neighbors):
             stats['graphs'] += 1
             degrees = tuple(x.bit_count() for x in adj)
             warm = [w for w in W if degrees[w] >= 5]
-            if warm:
+            if len(warm) >= extra_grade_tens:
                 stats['atLeastFour'] += 1
-            for w in warm:
-                bare[w] = 10
+            for extra in combinations(warm, extra_grade_tens):
+                for w in extra:
+                    bare[w] = 10
                 low = tuple(b - d for b, d in zip(bare, degrees))
                 stats['placed'] += 1
                 if all(reaches_terminal(adj, bare, low, p) for p in P):
                     stats['pass_p'] += 1
-                    if all(reaches_terminal(adj, bare, low, v) for v in A + (w,)):
+                    if all(reaches_terminal(adj, bare, low, v) for v in A + extra):
                         stats['fixedPassed'] += 1
-                bare[w] = 9
+                for w in extra:
+                    bare[w] = 9
     return stats
 
 
 if __name__ == '__main__':
-    for q in range(3):
-        stats = replay(q)
-        print(json.dumps({'pq': q, **stats}), flush=True)
-        expected = (
+    if sys.argv[1:] not in ([], ['--five-grade-ten']):
+        raise SystemExit("Usage: checker.py [--five-grade-ten]")
+    extra = 2 if sys.argv[1:] else 1
+    expected = {
+        1: (
             (21, 5241, 3768, 4686, 0, 0),
             (28, 7438, 4875, 6007, 71, 0),
             (56, 45911, 30173, 45273, 282, 0),
-        )
+        ),
+        2: (
+            (21, 5241, 918, 918, 0, 0),
+            (28, 7438, 1132, 1132, 0, 0),
+            (56, 45911, 10883, 21121, 340, 0),
+        ),
+    }
+    for q in range(3):
+        stats = replay(q, extra)
+        print(json.dumps({'pq': q, **stats}), flush=True)
         recorded = tuple(stats[field] for field in (
             "cuts", "graphs", "atLeastFour", "placed", "pass_p", "fixedPassed",
         ))
-        assert recorded == expected[q]
+        assert recorded == expected[extra][q]

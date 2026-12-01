@@ -13617,6 +13617,187 @@ Consequently if there are fourteen highs and ordinary independence
 eleven, a degree-ten high with six low bare neighbors forces at least
 five degree-ten highs.
 
+#### Five degree-ten highs with a six-spoke mark exclude isolated eight-spoke highs
+
+Assume order 67, fourteen highs, ordinary independence eleven, maximum bare degree ten, exactly five grade-ten highs, and at least one $D=(10,6)$. Write $F$ for the five grade-ten highs and $A=(9,7)$. Use the earlier bound $b+c\le16$ and the high isolation of each $L_8=(8,8)$. Highs of this last type are the only ones with eight bare low neighbors in this branch. There are at most two when a $D$ exists by the preceding three-isolate argument.
+
+At the terminal eleven of a marked D, six highs are selected, including its four old bare high neighbors. Five old bare low neighbors are retained. Let $k$ be the number of selected grade-ten highs and $z$ the number of selected $L_8$. Their bare sum is at most $54+k-z$. With unmarked high excess $e$ it must be at least $56+e$. Define $\Delta=\sum(8-c)$, $\Lambda=\sum(16-b-c)$ and let $\sigma$ be the high shortage below two at unmarked omissions. The known bounds are $\Delta+\sigma\le10$ and $\Lambda+e+\sigma\le2$. Also $\Delta\ge 6+k-z$, since each selected grade-ten high spends at least two, and every other selected non-$L_8$ spends at least one.
+
+##### Two isolated eight-spoke highs
+
+If there are two $L_8$, at least one must be selected at every D, since each omitted one costs two shortages. If a terminal selects both, the bare sum requires all four other grade-ten highs. These four are independent and are exactly the four old high neighbors of the mark, because neither $L_8$ has a high neighbor. This gives a bare star on F. A D leaf would have to retain the center and could select no other grade-ten anchor alongside it, below the necessary two. All four leaves would therefore be non-D, so their selected deficit would be at least twelve. Thus no terminal selects both $L_8$.
+
+Every D therefore selects one $L_8$ and omits the other. It needs $k\ge3+e$. The omitted $L_8$ gives $\Delta+\sigma\ge5+k+2$, forcing $k=3$, $e=0$ and equality. The three grade-ten anchors are D and the two remaining high anchors are A. Thus there are at least four D. With exactly four, every D chooses all three others. The four D are then pairwise bare independent, so no terminal can retain four high neighbors from only two nonisolated lower-grade anchors. With five D, every mark has induced F degree two or three, from the number of selected F and A anchors and the required retention of its four old highs. If one mark has degree three, its independent three neighbors must each also see the fifth vertex to have degree at least two. This gives $K_{2,3}$. A degree-two mark must retain both centers and then cannot select a third F vertex. If every mark has degree two, F is a five-cycle and has no independent triple. This excludes two $L_8$.
+
+##### One isolated eight-spoke high
+
+If a terminal omits the sole $L_8$, its two shortages force $\Lambda=e=0$ and $\Delta=8$. It chooses exactly two D and four A. Every unmarked omitted high except the $L_8$ has exactly two high crossings. Call this an omission mode.
+
+A terminal including the $L_8$ needs at least three grade-ten anchors. If there are exactly three, raw equality makes the other two nonisolated choices grade nine and $e=0$. At least two of its old high neighbors are in F. Call this an inclusion mode.
+
+Selecting all four other grade-ten highs at a terminal including the $L_8$ is impossible. At least three of them are old neighbors of the mark, and they are all independent. The grade-ten high graph is therefore a star with three or four leaves. Each grade-ten choice spends at least two deficits and the other nonisolated high spends at least one. Thus at most one of the four grade-ten choices can be non-D. At a $D$ leaf, the center must be retained. It bars all other leaves, so the leaf cannot include $L_8$ and reach three grade-ten anchors. Its omission mode must choose the center and a grade-ten isolate of F, which must be D. This bars the four-leaf star. In the three-leaf star there are at least two D leaves and the isolate is D. That isolate cannot include $L_8$ because it lacks the required two old F neighbors, so all four of its old high neighbors are A. At either D leaf its own three old A are disjoint from the isolate's four A, because the isolate is selected at the leaf. The two leaf sets intersect in at most one, as each omitted leaf already sees the selected center and allows at most one more crossing. These sets use at least $4+3+3-1=9$ vertices among the eight highs outside F and $L_8$, a contradiction.
+
+##### Finite enumeration of the remaining modes
+
+With one $L_8$, write $X$ for the eight other highs outside F. The check enumerates all triangle-free F graphs up to type-preserving relabeling. A candidate mode at a marked D consists of an independent set of F vertices that retains every F neighbor of the mark. It chooses two D in omission mode, or three F vertices in inclusion mode. The latter needs at least two old F neighbors and at least one of its grade-ten choices is D, since three non-D would spend more than two envelope loss units. In either mode any unmarked omitted F vertex seeing more than two selected F is impossible. A graph without a candidate mode at every D is discarded.
+
+For each $x\in X$ its column $K_x\subseteq F$ is its bare F-neighbor set. This is independent in F. The enumeration chooses the multiset of eight columns. Every D receives exactly four total bare high neighbors, and each other F receives from five to ten. If a column contains a D, the corresponding X vertex is old at that D and must be eligible in at least one of its modes. Eligibility forbids edges to selected F and to an unmarked omitted F with two crossings already. The column size must be at most two in omission mode. In inclusion mode, if $j$ of the three selected F are non-D, the remaining envelope loss for the selected grade-nine slots is at most $2-j$, so an old column size at most $4-j$ is necessary.
+
+At each D with a chosen F support, select four X in omission mode or two X in inclusion mode, retaining all old X and avoiding any edge to selected F. The crossings at omitted F are now known. In omission mode they must be exactly two, and in inclusion mode at most two. Each omitted X has a known number of crossings from selected F, no more than two. An edge from a selected X to an omitted X is allowed only when their columns are disjoint. For this step different marks may use different completions of the unknown X edges, a relaxation since a real graph supplies a single completion that works for all marks.
+
+In omission mode the chosen X are A. The bipartite degree requirements are exactly $2-|K_x|$ at each selected X, and exactly two minus the known crossings at each omitted X. In inclusion mode let $C$ be the number of edges from selected X to omitted X, and $\sigma_0$ the total shortage at all unmarked omissions before those edges are added. Each selected X is grade nine, so its envelope loss is $|K_x|+d_{X}(x)-2$. With the chosen X independent, $\sum d_X(x)=C$. Thus
+
+\[
+\Lambda+\sigma=\Lambda_F+\sum_{x\text{ selected in }X}(|K_x|-2)+C+\sigma_0-C=\Lambda_F+\sum_{x\text{ selected in }X}(|K_x|-2)+\sigma_0.
+\]
+
+This must be at most two. Each included grade-nine X must have high degree at least two because it has at most seven bare lows. Only the feasibility of the row minima $(2-|K_x|)_+$ against the omitted column capacities is required. An actual set of edges can be reduced to these row minima, and this preserves the displayed aggregate because each removed edge trades one envelope loss for one shortage. The independent Python check instead enumerates the allowed bipartite row degrees and applies $\Delta+\sigma\le10$ directly.
+
+| Number of D | F graphs | F graphs with a mode at every D | Multiset cuts | Pass every relaxed mark probe |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 35 | 0 | 0 | 0 |
+| 2 | 57 | 2 | 0 | 0 |
+| 3 | 57 | 8 | 0 | 0 |
+| 4 | 35 | 15 | 94 | 0 |
+| 5 | 14 | 12 | 337 | 6 |
+
+##### Last cut shapes
+
+The six remaining cuts have all five grade-ten highs D on a five-cycle. Every mark therefore uses an omission mode and chooses its two F neighbors. Every nonempty X column belongs to some old set of a D and is therefore A. In particular each column with two F neighbors uses both high edges there, so it has no X edge. The six cuts give two shapes up to a cycle relabeling.
+
+- With all five nonadjacent F pairs represented as columns, the three other columns are empty. At each D, the only eligible nonempty columns are its two old pair columns, so it must select two empty columns. They are A and independent. Each can have at most its one other empty column as a high neighbor, since every pair column has exhausted its high degree. This contradicts high degree two.
+- Otherwise one nonadjacent pair $\{a,b\}$ is replaced by two singleton columns on $a,b$, and there are two empty columns. At a mark $u$ other than $a,b$, an eligible singleton on $v\in\{a,b\}$ cannot be selected. The grade-ten high $v$ already sees one selected F neighbor and the retained pair column on $\{u,v\}$, so the singleton would produce a third crossing. Hence $u$ selects both empty columns. They are independent and are A, so must each take both singletons as high neighbors. Each singleton would then have those two edges and its one F edge, contrary to its own high degree two.
+
+Run both replays from the research workspace.
+
+```text
+node Order67FourteenHighElevenFiveDegreeTenIsolateCheck.js 1 2 3 4 5
+python order67_fourteen_high_eleven_five_degree_ten_isolate_check.py
+```
+
+Their cut counts agree. The Python replay also enumerates all simultaneous X edges in the final six cuts, using that pair columns already have full high degree. It has zero final completions. Thus with five grade-ten highs and at least one D, there is no $L_8$.
+
+#### Supports for five degree-ten highs at independence eleven
+
+Use fourteen highs, ordinary independence eleven and maximum bare degree ten.
+Write \(D=(10,6)\), and assume exactly five grade-ten highs. The previous exclusion gives \(c\le7\) everywhere. At any \(D\)
+terminal the high support has six vertices, keeps all four original high
+bare neighbors, and satisfies
+\[
+\sum b_i\ge56+e,\qquad \Delta+\sigma\le10,\qquad
+\Lambda+e+\sigma\le2 .
+\]
+Here \(e,\sigma\) are unmarked high crossing excess and shortage,
+\(\Delta=\sum(8-c_i)\), and \(\Lambda=\sum(16-b_i-c_i)\). Every terminal
+selects at least two grade-ten highs. If it selects exactly two, it must
+select four grade-nine highs and there is no unmarked high excess.
+
+##### No terminal selects all four other grade-ten highs
+
+With four selected grade-ten highs, each costs at least two deficits and
+each remaining anchor costs at least one. Equality in the cap forces all
+four degree-ten choices to be \(D\), so all five grade-ten marks are \(D\).
+At the marked \(D\), the four selected \(D\) are independent. Its induced
+grade-ten graph is therefore a star whose center has at least two leaves.
+It needs at least two grade-ten neighbors because it keeps four old high
+neighbors and only two selected highs are outside the five \(D\).
+
+Write \(J_i\) for the old bare high neighbors of \(D_i\) outside the five
+\(D\). There are nine such highs. If another \(D_j\) is selected at the
+terminal of \(D_i\), then \(J_i\) is disjoint from \(J_j\). If \(D_j\)
+is omitted at a terminal with zero unmarked excess, at most two of
+its neighbors may be selected in total.
+
+- Four leaves are impossible. Each leaf must retain the center and
+  cannot select any other leaf along with the center, though it needs
+  at least two degree-ten choices.
+- With three leaves there is an isolated \(D_z\). Each leaf must select
+  the center and \(D_z\) as its only grade-ten choices and has no
+  unmarked excess. The isolate has four old high anchors outside the
+  five \(D\), so its own terminal selects exactly two leaves. Their old
+  sets have size three and intersection at most one, because either leaf
+  at the other's terminal already sees the center. The isolate has four
+  old neighbors disjoint from both sets. Their union uses all nine highs
+  outside the \(D\). At the center's terminal both non-\(D\) choices
+  would have to miss all three of these selected \(D\), impossible.
+- With two leaves the center has two old non-\(D\) neighbors who miss
+  all four selected \(D\). The two isolates each have four old neighbors
+  among the other seven highs outside the \(D\), so their sets intersect.
+  A terminal at either isolate selects exactly two \(D\), and cannot
+  select the other isolate. It must select the two leaves because the
+  center and either leaf are adjacent. The two isolate old sets are
+  therefore disjoint from both leaf sets. Their intersection has size at
+  most two by zero excess at either isolate terminal. Their union uses
+  at least six of the seven available highs, leaving at most one for
+  either leaf's three old neighbors, impossible.
+
+Thus every \(D\) terminal selects either two or three other degree-ten
+highs when there are exactly five and \(c\le7\).
+
+##### Further restrictions when all five grade-ten highs are D
+
+Every \(D\) has induced high degree at most two within the five \(D\).
+Degree four is excluded because its neighbor set would use a four-\(D\)
+support. For degree three, call the mark \(p\), the three neighbors
+the leaves, and the fifth \(D\) vertex \(z\). Each leaf must select \(p,z\)
+and exactly four grade-nine highs with no unmarked excess. Write \(k\)
+for the number of leaves adjacent to \(z\). A leaf adjacent to \(z\) has
+two old non-\(D\) neighbors and its old set is disjoint from both other
+leaf sets. Indeed at either other terminal it already sees \(p,z\).
+A leaf missing \(z\) has three old non-\(D\) neighbors and may intersect
+another such old set in at most one. All three leaf sets are disjoint from
+\(J_z\), which has size \(4-k\). For \(k=0\) the leaf union has size at
+least six and \(J_z\) size four. For \(k=1\) their sizes are at least seven
+and three. Both exceed nine. For \(k=2\) their sizes are at least seven
+and two. The leaves and \(z\) cover all nine highs outside the \(D\),
+leaving only the two neighbors of \(z\) available for the three non-\(D\)
+slots at the center's terminal selecting its three leaves. For \(k=3\)
+the leaf sets use six highs. Once the three leaves are selected, \(z\)
+already contributes one unit of unmarked excess. The raw bound allows
+at most one unit with three selected \(D\), so the only old non-\(D\)
+neighbor of \(z\) also cannot be selected. At most two of the required
+three non-\(D\) highs remain. This excludes induced degree three.
+
+The five \(D\) cannot be bare independent either. Each old set \(J_i\)
+has size four and is chosen together with two other \(D\) in its terminal.
+It can meet only the old sets of the two omitted \(D\), with each such
+intersection at most two. Thus the intersection graph of the five old
+sets has maximum degree two. Across nine non-\(D\) highs there are twenty
+incidences into these sets. Each high belongs to at most three sets,
+since a larger number would make degree at least three in the
+intersection graph. At least two highs belong to three sets because
+one such high and eight others of multiplicity at most two give only
+nineteen incidences. Every threefold incidence gives a triangle in the
+intersection graph. A graph of maximum degree two on five vertices
+has at most one triangle. The same three sets therefore contain both
+threefold highs, and no third such high can occur because pair
+intersections have size at most two. Every pair in that triangle already
+shares two highs. The other two elements of each of its three sets are
+therefore in no other old set. The three sets use eight non-\(D\) highs
+in all, and their component has no overlaps with the two remaining old
+sets. Those sets need four elements each, with only one high available.
+
+##### One six-spoke mark at five degree-ten highs
+
+If there is only one $D$ among the five degree-ten highs, its terminal
+must choose exactly two other grade-ten highs. Three would spend at
+least three envelope losses. The two chosen grade-ten highs exhaust the
+two-unit allowance, so both are $(10,5)$ and the four chosen grade-nine
+highs are $(9,7)$. Each of the seven unmarked omitted highs has exactly
+two high bare contacts. This gives the same pair-column cuts as in
+the earlier one-$D$ case with four degree-ten highs.
+
+Here two omitted highs must be labeled grade ten. Each has high bare
+degree at least five, since neither is $D$. The replay enumerates both
+placements and tests the known grade-nine and grade-ten marks as before.
+The zero-, one- and two-spouse cuts number 21, 28 and 56, with 918,
+1,132 and 21,121 placements of the two unmarked degree-ten highs.
+None passes all the necessary supports.
+
+```text
+python order67_fourteen_high_eleven_four_degree_ten_single_check.py --five-grade-ten
+```
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
