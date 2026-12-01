@@ -584,4 +584,100 @@ theorem card_contacting_le_crossing_shortage_add_excess {ι α : Type*}
       rw [← sum_add_distrib]
       exact sum_le_sum fun i _ => by omega
 
+/-- A nonempty class with a neighbor at each vertex has at least six vertices
+if each vertex omits itself from an independent choice of three or more
+class members that includes all its class neighbors. -/
+theorem card_ge_six_of_retained_independent_choices {ι : Type*} [DecidableEq ι]
+    (H : SimpleGraph ι) (Y : Finset ι) (hY : Y.Nonempty)
+    (hneighbors : ∀ v ∈ Y, ∃ w ∈ Y, H.Adj v w)
+    (hchoices : ∀ v ∈ Y, ∃ S : Finset ι, S ⊆ Y ∧ v ∉ S ∧ 3 ≤ S.card ∧
+      (∀ w ∈ Y, H.Adj v w → w ∈ S) ∧ (∀ x ∈ S, ∀ y ∈ S, ¬ H.Adj x y)) :
+    6 ≤ Y.card := by
+  classical
+  have hdeg (v : ι) (hv : v ∈ Y) : (Y.filter (H.Adj v)).card + 3 ≤ Y.card := by
+    obtain ⟨w, hw, hvw⟩ := hneighbors v hv
+    obtain ⟨S, hSY, _, hsize, hkeep, hind⟩ := hchoices w hw
+    have hvS := hkeep v hv hvw.symm
+    have hdisj : Disjoint S (Y.filter (H.Adj v)) := disjoint_left.mpr fun x hx hxN =>
+      hind v hvS x hx (mem_filter.mp hxN).2
+    have hcap : (S ∪ Y.filter (H.Adj v)).card ≤ Y.card :=
+      card_le_card (union_subset hSY (filter_subset _ _))
+    rw [card_union_of_disjoint hdisj] at hcap
+    omega
+  by_contra! hsmall
+  obtain ⟨a, ha⟩ := hY
+  obtain ⟨b, hb, hab⟩ := hneighbors a ha
+  obtain ⟨c, hc, d, hd, hca, hcb, hda, hdb, hcd⟩ :
+      ∃ c ∈ Y, ∃ d ∈ Y, c ≠ a ∧ c ≠ b ∧ d ≠ a ∧ d ≠ b ∧ H.Adj c d := by
+    by_contra hnone
+    have hsub : Y ⊆ Y.filter (H.Adj a) ∪ Y.filter (H.Adj b) := by
+      intro x hx
+      by_cases hxa : x = a
+      · subst x
+        exact mem_union_right _ (mem_filter.mpr ⟨ha, hab.symm⟩)
+      by_cases hxb : x = b
+      · subst x
+        exact mem_union_left _ (mem_filter.mpr ⟨hb, hab⟩)
+      obtain ⟨y, hy, hxy⟩ := hneighbors x hx
+      by_cases hya : y = a
+      · subst y
+        exact mem_union_left _ (mem_filter.mpr ⟨hx, hxy.symm⟩)
+      by_cases hyb : y = b
+      · subst y
+        exact mem_union_right _ (mem_filter.mpr ⟨hx, hxy.symm⟩)
+      exact (hnone ⟨x, hx, y, hy, hxa, hxb, hya, hyb, hxy⟩).elim
+    have hcover := (card_le_card hsub).trans (card_union_le _ _)
+    have haDeg := hdeg a ha
+    have hbDeg := hdeg b hb
+    omega
+  let endpoints : Finset ι := {a, b, c, d}
+  have hfour : endpoints.card = 4 := by
+    simp [endpoints, hab.ne, hca.symm, hcb.symm, hda.symm, hdb.symm, hcd.ne]
+  obtain ⟨v, hv, hvOutside⟩ : ∃ v ∈ Y, 5 ≤ Y.card → v ∉ endpoints := by
+    by_cases hfive : 5 ≤ Y.card
+    · have hnot : ¬ Y ⊆ endpoints := fun h => by
+        have hh := card_le_card h
+        omega
+      obtain ⟨v, hv, hout⟩ := Finset.not_subset.mp hnot
+      exact ⟨v, hv, fun _ => hout⟩
+    · exact ⟨a, ha, fun h => False.elim (hfive h)⟩
+  obtain ⟨S, hSY, hvS, hsize, _, hind⟩ := hchoices v hv
+  have misses {s t : ι} (hst : H.Adj s t) : ∃ x, (x = s ∨ x = t) ∧ x ∉ S := by
+    by_cases hs : s ∈ S
+    · exact ⟨t, Or.inr rfl, fun ht => hind s hs t ht hst⟩
+    · exact ⟨s, Or.inl rfl, hs⟩
+  obtain ⟨x, hx, hxS⟩ := misses hab
+  obtain ⟨y, hy, hyS⟩ := misses hcd
+  have hxY : x ∈ Y := by rcases hx with rfl | rfl <;> assumption
+  have hyY : y ∈ Y := by rcases hy with rfl | rfl <;> assumption
+  have hxEnd : x ∈ endpoints := by rcases hx with rfl | rfl <;> simp [endpoints]
+  have hyEnd : y ∈ endpoints := by rcases hy with rfl | rfl <;> simp [endpoints]
+  have hxy : x ≠ y := by
+    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> symm <;> assumption
+  have hxMiss : x ∈ Y \ S := mem_sdiff.mpr ⟨hxY, hxS⟩
+  have hyMiss : y ∈ Y \ S := mem_sdiff.mpr ⟨hyY, hyS⟩
+  have htwo : 2 ≤ (Y \ S).card := by
+    have hsub : ({x, y} : Finset ι) ⊆ Y \ S := by
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hxMiss
+      · exact hyMiss
+    simpa [hxy] using card_le_card hsub
+  have hsplit := card_sdiff_add_card_eq_card hSY
+  have hvMiss : v ∈ Y \ S := mem_sdiff.mpr ⟨hv, hvS⟩
+  have hvEnd := hvOutside (by omega)
+  have hvx : v ≠ x := fun h => hvEnd (h ▸ hxEnd)
+  have hvy : v ≠ y := fun h => hvEnd (h ▸ hyEnd)
+  have hthree : 3 ≤ (Y \ S).card := by
+    have hsub : ({v, x, y} : Finset ι) ⊆ Y \ S := by
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl | rfl
+      · exact hvMiss
+      · exact hxMiss
+      · exact hyMiss
+    simpa [hvx, hvy, hxy] using card_le_card hsub
+  omega
+
 end Erdos151.Order67
