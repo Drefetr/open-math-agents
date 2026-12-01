@@ -16802,14 +16802,59 @@ The [old-$C$ replay](order67_five_spoke_replay/old_c.js) chooses the marked row 
 
 The classifier uses the same raw, marked and ordinary local constraints as above. In envelope seventeen the $V,A,C$ are pure, by the append bounds in the four-spoke case. It charges only those fixed pure types in each upper-label optimistic pass. All 1,903 bare completions fail already with upper-endpoint relaxed labels. This excludes any old $C$ in the no-$X$ cone.
 
+##### No old $V=(9,8)$ without $X$
+
+Continue without $X,Y$ and with no old $C$. An old $V=v\in S$ has sole high mate $p$. Its bare nine fails raw, and a ten has at most three highs and raw sum at most 68 against centered excess at least six.
+
+At eleven losing $p$ gives $t\le4,r\ge7,\Delta\le6$ and raw sum at most 77 against centered excess at least five. Keeping $p$ through four highs gives raw sum at most $35+11+27+4=77$. Thus an eleven selects $p$ and four $W$ with $r=6$. Their grade sum is $38+\ell$ for $\ell\ge0$, and their deficit $d$ is at most five. They send $6+d+\ell$ high crossings. The five other old highs each need one crossing beyond $p$ and the three omitted $W$ need two each. Hence the unmarked excess and shortage satisfy $E-\sigma=d+\ell-5$ with $E\le\ell$ and $\sigma\le5-d$. The four $W$ lose at most $d-2$ units from the grade envelope. Enumerate their types, then the crossing rows, ordering the old rows and omitted $W$ rows within their respective classes as in the old-$X$ replay. The remaining edges are among the omitted $W$ and between those omissions and the other old highs. Complete all triangle-free choices. The [order-eleven replay](order67_five_spoke_replay/old_v_eleven.js) verifies 90 type profiles, 7,362 cuts and 9,919,106 completions. All fail the upper-endpoint local probes.
+
+At twelve retaining $p$, through five highs raw is at most 83. At six highs and $r\ge5$, the five $W$ have total deficit at most two and raw sum at most $30+11+45+2=88$ against centered excess at least four. This forces equality, with $r=5$ and the $W$ of type $C+4V$ or $2A+3V$. Each other old high receives one crossing beyond $p$ and each omitted $W$ receives two. The chosen $W$ send exactly nine crossings, all used by these demands. The five retained lows are exclusive to the mark among highs. Assign the two omitted $W$ rows of size two into the chosen $W$. Their fixed high degrees determine the multiplicities of the old singleton rows. Complete any triangle-free edges between the other old highs and omitted $W$, or between the two omissions.
+
+At seven highs the twelve chooses $p$ and six $W$ with $r=5$. The six have grade sum $52+\ell$ and deficit $d\le3$, hence send $4+d+\ell$ high crossings. The five other old highs and the sole omitted $W$ require respectively one and two, so $E-\sigma=d+\ell-3$ with $E\le\ell$ and $\sigma\le3-d$. The crossing rows and optional edges are generated as for the eleven. The resulting exact high labels are tested below.
+
+At twelve dropping $p$ gives $t\le6,r\ge6$. The raw envelope cap 88 and centered excess at least four force $t=r=6$, $\Delta=4$, and all chosen highs at the envelope. Each unmarked omission has exactly two bare high crossings, and the six retained lows are exclusive. The omission $p$ thus sees precisely two chosen old highs, both $V$ or $A$ since no old $C$ exists. The other four chosen highs are $W$. An old $A$ sends two crossings to the three omitted $W$, and an old $V$ sends none. If there are $a$ chosen old $A$, the chosen $W$ send $12-2a$ crossings. They supply two per other omitted old high and meet the residual demand in the omitted $W$. When both chosen old highs are $A$, their omitted-$W$ rows either coincide or intersect once, which fixes the two rows up to permutation. For $a=0,1$ there is one shape. Use the residual row demands to enumerate the cut, then complete all triangle-free optional edges between unmarked omitted old highs and omitted $W$, or among omitted $W$.
+
+| Order twelve mode | Profiles | Cuts | Bare completions | Optimistic graphs | Exact labels after incidence and cover |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keep $p$ with six highs | 2 | 49 | 10,417 | 0 | 0 |
+| Drop $p$ | 7 | 657 | 25,737 | 0 | 0 |
+| Keep $p$ with seven highs | 149 | 6,942 | 70,689 | 17 | 27 |
+
+At thirteen keeping $p$ gives $t\le8$ because $p$ bars the other old highs, and $r\ge4$. The deficit cap at most two fails on the three deficits of $p$. Dropping $p$ gives $t\le8,r\ge5,\Delta\le1$ and raw at most 98 against centered excess at least three. Equality requires $t=8,r=5,\Delta=1$, all chosen highs at the envelope and every unmarked omission with exactly two high crossings. The omission $p$ sees exactly two chosen old highs. With just one $W$ outside the support, both chosen old highs have bare high degree at most two and thus are $V$. The six chosen $W$ are $A+5V$. No unmarked omitted old vertex can be $V$, which would miss the support. The sole omitted $W$ has two edges to the chosen $W$, whose types at those edges are $A,V$ or $V,V$. Assign the three other old rows of size two using the fixed high degrees of the chosen $W$. The only optional edges link one of those old rows to the omitted $W$. The [order-thirteen replay](order67_five_spoke_replay/old_v_thirteen.js) gives respectively six and one cuts, 12 and eight completions, and zero optimistic survivors in both cases.
+
+For the 27 exact labels in the seven-high twelve, let $x_M\ge0$ be the number of lows whose bare-high neighborhood is the pattern $M$. Each $M$ is bare-independent and has size at most five. Impose $\sum_M x_M=53$ and $\sum_{M\ni v}x_M=c_v$. The root mark is required to use the specified seven-high twelve. At other old $V$ allow eleven and the seven-high twelve retaining $p$, using the separate twelve and thirteen exclusions. The auxiliary test thus permits eleven throughout.
+
+For each terminal option $(n,I,r)$ with high support $I$, let $L=\sum_M x_M(|M\cap I|-2)_+$ and let $a$ be the smaller raw and ordinary slack after the forced excesses at highs. Then $L\le a$. For a set $U$ of unmarked omitted highs, let $s_U$ be the shortage of their high crossings from two and let $g_U$ count the lows whose patterns contain the mark but miss $I\cup U$. Of at least $r$ retained lows, at least $r-g_U$ give an extra bare contact to $U$. At most $s_U$ can escape the excess count, so $L-g_U\le a+s_U-r$. Individual terminal or globally forced exclusive counts also bound the singleton pattern from below. Repeatedly use the raw and ordinary bounds for a first ordinary nonbare append to infer additional pure highs or highs with no ordinary nonbare low neighbor. Use the resulting stronger ordinary, incidence and cover bounds to discard infeasible options.
+
+A terminal with all original highs retained and $2(n-b_v)$ new highs must obtain two final new highs in every move by discarding an original low. Only the discarded old low spokes can see a new high bare. For any subset $J$ of the entrants with no nonbare ordinary low neighbors, assign each member to the discarded spoke of its move. Each assignment is along a bare edge, and at most two entrants have the same assigned spoke. Therefore
+
+$$
+\sum_{M\ni v}x_M\min(2,|M\cap J|)\ge |J|.
+$$
+
+For one move all such entrants share the discarded spoke. If all entrants have the stated purity on low edges, every discarded spoke hits an entrant and the retained low spokes are exactly those with patterns missing $I$. Their full multiplicities of bare contacts to $U$ then satisfy
+
+$$
+L+\sum_{M\ni v,\ M\cap I=\varnothing}x_M|M\cap U|\le a+s_U.
+$$
+
+When multiple options remain for one mark, combine inequalities of the same kind by taking the coefficientwise minimum and the largest right side. This gives a necessary inequality because the $x_M$ are nonnegative. The [order-twelve replay](order67_five_spoke_replay/old_v_twelve.js) regenerates each exact input. Its [integer verifier](order67_five_spoke_replay/old_v_twelve_verify.py) reconstructs the inequalities and verifies a positive integer combination with all coefficients nonnegative and a negative right side for each label. This excludes the last twelve modes. Therefore no old $V$ exists when $X$ is absent globally.
+
 ##### Remaining terminal ranks at the five-spoke mark
 
 The bare eleven at $p$ has six high anchors, retains five low spokes, and permits $\Delta+\sigma\le10$. Its required high grade sum is at least 58 plus the excess at unmarked omitted highs. An order-twelve root terminal has $t\ge6$, since through five highs raw is at most 90 against centered excess at least eight. Let $j,l$ count its discarded old high and low spokes, and $u$ its high entrants. Then $j+l\le1$, $u\le1+j+l$, $t=6-j+u$, and $r=5-l$. If every retained old $S$ has $c\le7$, a high-swap twelve must have both entrants high. The five retained old highs cost at least five units and the discarded old high costs at least $2-u$ absent crossings, against allowance $4+u$.
 
 At thirteen the same variables have $j+l\le2$, $u\le2+j+l$, and $\Delta+\sigma\le u+l-j-1$. If every retained old $S$ has $c\le7$, they already cost at least $6-j$, requiring $u+l\ge7$. But $u+l\le6-j\le6$. Therefore a root thirteen needs an old $V=(9,8)$, since the old $X$ case was excluded.
 
-The [five-spoke replay](order67_five_spoke_replay/replay.js)
-checks the three finite exclusions.
+When $X$ is absent globally, the old $V$ exclusion leaves only eleven and twelve at $p$. At twelve the $6-j$ retained old highs contribute at least that many deficits, leaving $u+l-1$ for all their additional deficits, the new highs and unmarked shortage. A direct append thus adds one high of type $V$ or $J=(8,8)$ and keeps all six old highs of low bare degree seven. A low swap must introduce at least one high, since with none the old highs all have seven low spokes and grade at most ten, insufficient for the raw floor $84$ and centered excess eight. A high swap needs two high entrants as above.
+
+The direct append of $J$ is impossible. It would force $S$ to be six $A$, with raw sum 93, centered excess nine, and zero unmarked excess or shortage. The six other $W$ each see exactly two $S$ and hence have $c\le7$. Probe an old $A$, whose old highs are $p$ and two $W$. Its bare ten fails raw. An eleven must have five highs because through four the raw sum is at most 79 against centered excess at least seven. At five highs it keeps $p$ and both other old highs, chooses four $W$ with grade sum at least 40 and deficit $d\le5$, and has shortage at most $5-d$. A twelve losing $p$ has $t\le6,r\ge6$ and raw sum at most 88 against centered excess at least six. Keeping $p$ through six highs also gives raw at most 88 by charging its deficit three. The only possible twelve would choose $p$ and six $W$ whose deficit is at most three. That needs at least three eight-spoke $W$, whereas only $J$ has eight spokes. A thirteen keeping $p$ cannot pay its three deficits with $t\le8,r\ge4$. Losing $p$ there gives $t\le8,r\ge5$, raw at most 98 against centered excess at least five.
+
+In the five-high eleven at the old $A$, omitting $J$ gives $d\ge4$ and shortage at least two from the omitted $J$, which exceeds $5-d$. If $J$ is chosen, the three other $W$ need grade sum at least 32. This forces two $C$ and one $A$ with $d=5$, since every grade eleven spends at least two deficits and the third high spends at least one. Their six crossings to $S$ include two to the mark, leaving four for the five other old highs, each of which needs one beyond $p$. This also fails.
+
+In this branch $p$ is pure. Any ordinary nonbare neighbor could be appended to the bare eleven. The thirteen option has been excluded. A direct append must be a $V$, which is pure and hence cannot be an ordinary nonbare neighbor of $p$.
+
+The [five-spoke replay](order67_five_spoke_replay/replay.js) checks the finite exclusions for the old highs.
 
 ~~~text
 node order67_five_spoke_replay/replay.js

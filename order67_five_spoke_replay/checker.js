@@ -58,10 +58,12 @@ function stats() {
 
 function screen(adj, cfg, totals) {
   totals.graphs++;
-  const {chosenW, omitted, markC, markF, markR, ambient, forbidPY} = cfg;
+  const {chosenW, omitted, markC, markF, markR, ambient, forbidPY,
+    extraFixed = [], noOldC = false, onSurvivor} = cfg;
   const h = adj.map(row => pop[row]);
-  const fixed = new Map([[p, 5], [mark, markC], ...chosenW.map((v, i) => [v, cfg.c[i]])]);
-  const markSupport = chosenW.reduce((mask, v) => mask | bit(v), bit(p));
+  const fixed = new Map([[p, 5], [mark, markC], ...extraFixed,
+    ...chosenW.map((v, i) => [v, cfg.c[i]])]);
+  const markSupport = cfg.markSupport ?? chosenW.reduce((mask, v) => mask | bit(v), bit(p));
   const isX = (v, c) => h[v] === 2 && c === 8;
   const isY = (v, c) => h[v] === 4 && c === 7;
   const isP = (v, c) => h[v] === 6 && c === 5;
@@ -77,7 +79,8 @@ function screen(adj, cfg, totals) {
     return Array.from({length: 9}, (_, i) => 8 - i).filter(c => {
       const b = degree + c;
       return b >= 6 && b <= 11 && b + c <= ambient && (b !== 11 || c >= 5)
-        && !(forbidPY && (old.includes(v) && isY(v,c) || isP(v,c) && (adj[v] & fixedY)));
+        && !(forbidPY && (old.includes(v) && isY(v,c) || isP(v,c) && (adj[v] & fixedY)))
+        && !(noOldC && old.includes(v) && b === 11 && c === 6);
     });
   });
   if (domains.some(d => !d.length)) return;
@@ -169,7 +172,10 @@ function screen(adj, cfg, totals) {
     const cover = f.reduce((sum, value, i) => i === mark ? sum :
       sum + positive(value - 2 * Number(Boolean(markSupport & bit(i)))), 0);
     totals.minCover = Math.min(totals.minCover, cover);
-    if (cover <= 5 * (11 - chosenW.length) - markR + 3) totals.cover++;
+    if (cover <= 5 * (12 - pop[markSupport]) - markR + 3) {
+      totals.cover++;
+      onSurvivor?.({adj, c, markSupport});
+    }
   }
   assign(domains);
 }
@@ -191,7 +197,8 @@ function* profileSkeletons(profile, markRow, shortageCap, totals) {
       return;
     }
     const base = i < old.length ? 1 : 2;
-    for (let n = Math.max(base - shortage, i === 0 || i === old.length ? 0 : sizes[i - 1]); n <= base + excess; n++) {
+    for (let n = Math.max(base - shortage, i === 0 || i === old.length ? 0 : sizes[i - 1]);
+      n <= Math.min(h.length, base + excess); n++) {
       if (n > remain) continue;
       sizes[i] = n;
       yield* rowSizes(i + 1, remain - n, shortage - positive(base - n), excess - positive(n - base));

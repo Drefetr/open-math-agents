@@ -1,10 +1,13 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const path = require("node:path");
+const {execFileSync} = require("node:child_process");
 const checks = new Map([
   ["old-y", require("./old_y").check],
   ["old-x", require("./old_x").check],
   ["old-c", require("./old_c").check],
+  ["old-v-thirteen", require("./old_v_thirteen").check],
 ]);
 
 // Columns are profile, cuts, graph completions, optimistic graphs, exact labels and minimum incidence.
@@ -32,15 +35,29 @@ const expected = new Map([
     ["AARVVV", 25, 326, 0, 0, Infinity],
     ["AAAJVV", 9, 88, 0, 0, Infinity],
   ]],
+  ["old-v-thirteen", [
+    ["A+V", 6, 12, 0, 0, Infinity],
+    ["V+V", 1, 8, 0, 0, Infinity],
+  ]],
 ]);
 
+const separate = new Map([
+  ["old-v-eleven", () => execFileSync(process.execPath, [path.join(__dirname, "old_v_eleven.js")],
+    {stdio: "inherit", windowsHide: true})],
+  ["old-v-twelve", () => console.log("old-v-twelve", JSON.stringify(require("./old_v_twelve").run()))],
+]);
 const [phase = "all", ...extra] = process.argv.slice(2);
-if (extra.length || (phase !== "all" && !checks.has(phase))) {
-  console.error("Usage: node replay.js [all|old-y|old-x|old-c]");
+const scopes = [...checks.keys(), ...separate.keys()];
+if (extra.length || (phase !== "all" && !scopes.includes(phase))) {
+  console.error(`Usage: node replay.js [all|${scopes.join("|")}]`);
   process.exit(2);
 }
 
-for (const scope of phase === "all" ? checks.keys() : [phase]) {
+for (const scope of phase === "all" ? scopes : [phase]) {
+  if (separate.has(scope)) {
+    separate.get(scope)();
+    continue;
+  }
   const wanted = expected.get(scope);
   let i = 0;
   for (const [profile, totals] of checks.get(scope)()) {
