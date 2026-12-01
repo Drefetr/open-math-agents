@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 
-/-! The four-choice overlap obstruction used at seven order-twelve marks. -/
+/-! Shared-choice and discarded-low obstructions for the order-67 terminals. -/
 
 namespace Erdos151.Order67
 
@@ -98,6 +98,72 @@ theorem no_seven_four_choice_overlap {α : Type*} [Fintype α] [DecidableEq α]
   have hdiv := three_dvd_of_closed_pairs omitted hselfOmitted hcardOmitted
     hsymmOmitted hclosed
   rw [horder] at hdiv
+  omega
+
+private theorem three_contacts {H : Type*} [DecidableEq H] {T : Finset H}
+    {x y z : H} (hx : x ∈ T) (hy : y ∈ T) (hz : z ∈ T)
+    (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) : 3 ≤ T.card := by
+  have hsub : ({x, y, z} : Finset H) ⊆ T := by
+    intro v hv
+    simp only [mem_insert, mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl
+    · exact hx
+    · exact hy
+    · exact hz
+  simpa [hxy, hxz, hyz] using card_le_card hsub
+
+/-- At a saturated thirteen, two core-pair discarded lows consume two of the
+three swaps. The remaining low must serve both outside marks. If it also
+serves the pure pair at the first outside mark, there are three chosen
+contacts at that mark. -/
+theorem no_saturated_third_discard {H L : Type*} [DecidableEq H] [DecidableEq L]
+    (contacts : L → Finset H) (discarded : Finset L) (right : Finset H)
+    (u₁ u₂ b c entrant partner : H) (hu : u₁ ≠ u₂)
+    (hright : ∀ v ∈ right, u₁ ≠ v ∧ u₂ ≠ v)
+    (hcard : discarded.card = 3)
+    (hcore : ∀ l, ((contacts l) ∩ (insert u₁ (insert u₂ right))).card ≤ 2)
+    (hpairs : ∀ u ∈ ({u₁, u₂} : Finset H),
+      ∃ l ∈ discarded, u ∈ contacts l ∧ ∃ v ∈ right, v ∈ contacts l)
+    (hleft : ∀ l, b ∈ contacts l → u₁ ∉ contacts l ∧ u₂ ∉ contacts l)
+    (hcRight : ∀ l v, v ∈ right → c ∈ contacts l → v ∉ contacts l)
+    (hcUses : ∃ l ∈ discarded, c ∈ contacts l)
+    (hbUses : ∃ l ∈ discarded,
+      b ∈ contacts l ∧ entrant ∈ contacts l ∧ partner ∈ contacts l)
+    (hdistinct : entrant ≠ partner ∧ entrant ≠ c ∧ partner ≠ c)
+    (houtside : ∀ l, ((contacts l) ∩ ({entrant, partner, c} : Finset H)).card ≤ 2) :
+    False := by
+  obtain ⟨p, hp, hu₁, v, hv, hvp⟩ := hpairs u₁ (by simp)
+  obtain ⟨q, hq, hu₂, w, hw, hwq⟩ := hpairs u₂ (by simp)
+  have hpq : p ≠ q := by
+    intro heq
+    subst q
+    have h := three_contacts (T := contacts p ∩ (insert u₁ (insert u₂ right)))
+      (mem_inter.mpr ⟨hu₁, by simp⟩)
+      (mem_inter.mpr ⟨hu₂, by simp⟩)
+      (mem_inter.mpr ⟨hvp, by exact mem_insert_of_mem (mem_insert_of_mem hv)⟩)
+      hu (hright v hv).1 (hright v hv).2
+    have hcap := hcore p
+    omega
+  obtain ⟨l, hl, hbl, hel, hpl⟩ := hbUses
+  obtain ⟨k, hk, hck⟩ := hcUses
+  have hlp : l ≠ p := fun h => (hleft p (h ▸ hbl)).1 hu₁
+  have hlq : l ≠ q := fun h => (hleft q (h ▸ hbl)).2 hu₂
+  have hkp : k ≠ p := fun h => (hcRight p v hv (h ▸ hck)) hvp
+  have hkq : k ≠ q := fun h => (hcRight q w hw (h ▸ hck)) hwq
+  have hkl : k = l := by
+    by_contra hne
+    have hsub : ({k, l, p, q} : Finset L) ⊆ discarded := by
+      intro x hx
+      simp only [mem_insert, mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl <;> assumption
+    have h := card_le_card hsub
+    simp [hne, hkp, hkq, hlp, hlq, hpq, hcard] at h
+  subst k
+  obtain ⟨hep, hec, hpc⟩ := hdistinct
+  have h := three_contacts (T := contacts l ∩ ({entrant, partner, c} : Finset H))
+    (mem_inter.mpr ⟨hel, by simp⟩)
+    (mem_inter.mpr ⟨hpl, by simp⟩) (mem_inter.mpr ⟨hck, by simp⟩) hep hec hpc
+  have hcap := houtside l
   omega
 
 end Erdos151.Order67
