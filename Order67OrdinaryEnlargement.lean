@@ -162,6 +162,40 @@ theorem enlargement_chain_high_count {I J H : Finset V} {m : ℕ}
   rw [hMissing] at hI
   omega
 
+/-- A net gain of two highs per enlargement retains every old high and uses the
+entire removal allowance on old lows. All new vertices are high. -/
+theorem enlargement_chain_of_full_high_gain {I J H : Finset V} {m : ℕ}
+    (h : EnlargementChain I J m)
+    (hGain : (J ∩ H).card = (I ∩ H).card + 2 * m) :
+    I ∩ H ⊆ J ∧ (I \ J).card = m ∧ J \ I ⊆ H := by
+  have hHigh := enlargement_chain_high_count (H := H) h
+  have hNoLost : ((I ∩ H) \ J).card = 0 := by omega
+  have hKeep := sdiff_eq_empty_iff_subset.mp (card_eq_zero.mp hNoLost)
+  let addedHigh := (J \ I) ∩ H
+  have hDisjoint : Disjoint (I ∩ H) addedHigh := by
+    apply Finset.disjoint_left.mpr
+    intro v hv hadd
+    exact (mem_sdiff.mp (mem_inter.mp hadd).1).2 (mem_inter.mp hv).1
+  have hUnion : (I ∩ H) ∪ addedHigh = J ∩ H := by
+    ext v
+    have hvKeep (hv : v ∈ I ∧ v ∈ H) : v ∈ J := hKeep (mem_inter.mpr hv)
+    simp only [addedHigh, mem_union, mem_inter, mem_sdiff]
+    tauto
+  have hNewHigh := card_union_of_disjoint hDisjoint
+  rw [hUnion] at hNewHigh
+  obtain ⟨hSize, _, hAdded⟩ := enlargement_chain_bounds h
+  have hAllHigh : addedHigh = J \ I :=
+    eq_of_subset_of_card_le inter_subset_left (by omega)
+  have hAddedSize : (J \ I).card = 2 * m := by
+    rw [← hAllHigh]
+    omega
+  have hIJ := card_sdiff_add_card I J
+  have hJI := card_sdiff_add_card J I
+  rw [union_comm J I] at hJI
+  refine ⟨hKeep, by omega, ?_⟩
+  rw [← hAllHigh]
+  exact inter_subset_right
+
 theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
     (hI : G.IsIndepSet I) :
     ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ EnlargementChain I J m := by

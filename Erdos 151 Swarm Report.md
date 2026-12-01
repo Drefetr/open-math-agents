@@ -297,6 +297,8 @@ To verify the two graph bounds in the official Windows toolchain, first build th
 scratch=../../../.local/order67-lean-check
 mkdir -p "$scratch"
 lake env lean --root=../../.. -o "$scratch/Order67Reduction.olean" ../../../Order67Reduction.lean
+LEAN_PATH="$(cygpath -m "$scratch")" lake env lean --root=../../.. -o "$scratch/Order67ResidualDensity.olean" ../../../Order67ResidualDensity.lean
+LEAN_PATH="$(cygpath -m "$scratch")" lake env lean --root=../../.. -o "$scratch/Order67OrdinaryEnlargement.olean" ../../../Order67OrdinaryEnlargement.lean
 LEAN_PATH="$(cygpath -m "$scratch")" lake env lean --root=../../.. ../../../Order67PrivateGroups.lean
 lake env lean --root=../../.. ../../../Order67PackingArithmetic.lean
 ~~~
@@ -494,3 +496,9 @@ At independence thirteen and maximum bare degree nine, at most twelve of the fou
 
 
 At fourteen highs, ordinary independence eleven and maximum bare degree nine, three lower-degree highs now exclude nine or ten seven-spoke degree-nine highs. At eight, only the case with four bare edges to the remaining degree-nine types and a terminal selecting all three of those types survives. This leaves four possible high-graph shapes. [Three-lower-degree restrictions](<Erdos 151 Order 67 Proof.md#three-lower-degree-highs-and-at-least-eight-seven-spoke-degree-nine-highs>)
+
+The discarded-low row replays close those four shapes and the seven-high case of the same type. CaDiCaL 1.9.5 and Glucose 4.2 each returned UNSAT on the 30 eight-type and 96 seven-type projections. With three lower-degree highs and at least one seven-spoke degree-nine high, four through six of that type remain possible. [Eight-type replay](Order67FourteenHighElevenEightARows.py) | [Seven-type replay](Order67FourteenHighElevenSevenARows.py)
+
+At fourteen highs and independence ten, maximum bare degree nine now forces at most six low bare spokes at every high. The leaf argument and the 53-profile isolated replay exclude the last seven-spoke case. At maximum bare degree ten, the three-spoke exclusion leaves four or five low bare spokes at every degree-ten vertex. [Isolated replay](Order67FourteenHighTenOneIsolate.rs) | [Three-spoke replay](Order67FourteenHighTenThreeSpokeCheck.js)
+
+Lean checks the ordinary private count at local independent sets, its marked low-contact consequence, and retention of all old highs when an enlargement reaches the maximum high growth. These lemmas support the written case analyses. [Private count and marked contacts](Order67PrivateGroups.lean) | [High retention](Order67OrdinaryEnlargement.lean)

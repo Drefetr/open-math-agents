@@ -1,5 +1,6 @@
 import Order67Reduction
 import Order67ResidualDensity
+import Order67OrdinaryEnlargement
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
@@ -68,6 +69,175 @@ theorem ordinary_private_card_add_degree_sum {I : Finset (Fin n)}
     _ = _ := by
       rw [sum_add_distrib]
       simp [hOutsiders, Nat.mul_comm]
+
+open Classical in
+/-- Ordinary locality gives each anchor two private places, with one place at an
+anchor whose incident edges are all bare. -/
+theorem ordinary_private_budget_of_local {I P : Finset (Fin n)}
+    (hK4 : G.CliqueFree 4) (hLocal : OrdinaryLocal G I) (hSubset : P ⊆ I)
+    (hPure : ∀ a ∈ P, ∀ x, G.Adj a x → Bare G a x) :
+    ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card +
+      P.card ≤ 2 * I.card := by
+  classical
+  let F := (univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)
+  let R (a x : Fin n) := OrdinaryPrivateAt G I a x
+  let slot (a : Fin n) := F.bipartiteAbove R a
+  have hOne (x : Fin n) (hx : x ∈ F) : (I.bipartiteBelow R x).card = 1 := by
+    have hxout := (mem_sdiff.mp (mem_filter.mp hx).1).2
+    obtain ⟨a, ha⟩ := card_eq_one.mp (mem_filter.mp hx).2
+    apply card_eq_one.mpr
+    refine ⟨a, ?_⟩
+    ext v
+    simp only [mem_bipartiteBelow, mem_singleton]
+    constructor
+    · intro ⟨hv, _, hAdj, _⟩
+      have hm : v ∈ I.filter (G.Adj x) := mem_filter.mpr ⟨hv, hAdj⟩
+      rw [ha] at hm
+      exact mem_singleton.mp hm
+    · intro hv
+      subst v
+      have ha' : a ∈ I.filter (G.Adj x) := by rw [ha]; simp
+      refine ⟨(mem_filter.mp ha').1, hxout, (mem_filter.mp ha').2, ?_⟩
+      intro y hy hne hAdj
+      have hm : y ∈ I.filter (G.Adj x) := mem_filter.mpr ⟨hy, hAdj⟩
+      rw [ha] at hm
+      exact hne (mem_singleton.mp hm)
+  have hCount : (∑ a ∈ I, (slot a).card) = F.card := by
+    change (∑ a ∈ I, (F.bipartiteAbove R a).card) = F.card
+    rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow,
+      sum_congr rfl hOne, sum_const, smul_eq_mul, mul_one]
+  have hCap (a : Fin n) (ha : a ∈ I) : (slot a).card ≤ 2 := by
+    by_contra! h
+    obtain ⟨T, hT, hc⟩ := exists_subset_card_eq (show 3 ≤ (slot a).card by omega)
+    have hAdj (x : Fin n) (hx : x ∈ T) : OrdinaryPrivateAt G I a x :=
+      ((mem_bipartiteAbove R).mp (hT hx)).2
+    have hTriangle : G.IsNClique 3 T := ⟨fun x hx y hy hne =>
+      hLocal.2 a ha x y (hAdj x hx) (hAdj y hy) hne, hc⟩
+    exact hK4 _ (hTriangle.insert (a := a) (fun x hx => (hAdj x hx).2.1.symm))
+  have hPureCap (a : Fin n) (ha : a ∈ I) (haP : a ∈ P) : (slot a).card ≤ 1 := by
+    apply card_le_one.mpr
+    intro x hx y hy
+    by_contra hne
+    have hx' : OrdinaryPrivateAt G I a x := ((mem_bipartiteAbove R).mp hx).2
+    have hy' : OrdinaryPrivateAt G I a y := ((mem_bipartiteAbove R).mp hy).2
+    have hxy := hLocal.2 a ha x y hx' hy' hne
+    exact (hPure a haP x hx'.2.1.symm).2 ⟨y, hy'.2.1, hxy.symm⟩
+  have hSlot (a : Fin n) (ha : a ∈ I) :
+      (slot a).card + (if a ∈ P then 1 else 0) ≤ 2 := by
+    by_cases haP : a ∈ P
+    · have := hPureCap a ha haP
+      simp only [haP, if_true]
+      omega
+    · simpa [haP] using hCap a ha
+  have hFilter : I.filter (· ∈ P) = P := by
+    ext x
+    exact mem_filter.trans (and_iff_right_of_imp (fun hx => hSubset hx))
+  have hIndicator : (∑ a ∈ I, if a ∈ P then (1 : ℕ) else 0) = P.card := by
+    rw [← sum_filter, hFilter]
+    simp
+  have hTotal := sum_le_sum (s := I) hSlot
+  rw [sum_add_distrib, hCount, hIndicator] at hTotal
+  simpa [F, Nat.mul_comm] using hTotal
+
+open Classical in
+/-- An ordinary private-count bound forces low contacts at the selected highs. The
+marked high is omitted, and `retained` counts its contacts to selected lows. -/
+theorem ordinary_low_contacts_lower_bound {I H : Finset (Fin n)} {mark : Fin n}
+    {privatePenalty retained : ℕ}
+    (hIndependent : G.IsIndepSet I)
+    (hDominates : ∀ x ∉ I, ∃ v ∈ I, G.Adj x v)
+    (hLowDegree : ∀ v ∈ I \ H, G.degree v ≤ 13)
+    (hMarkHigh : mark ∈ H) (hMarkOutside : mark ∉ I)
+    (hRetained : retained ≤ ((I \ H).filter (G.Adj mark)).card)
+    (hPrivate : ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card +
+      privatePenalty ≤ 2 * I.card) :
+    2 * n + 15 * (I ∩ H).card + privatePenalty + retained ≤
+      (∑ v ∈ I ∩ H, ((univ \ H).filter (G.Adj v)).card) +
+        17 * I.card + 2 * H.card := by
+  classical
+  let L := I \ H
+  let S := I ∩ H
+  let Y := H \ I
+  let O := univ \ I
+  let contact (A : Finset (Fin n)) (v : Fin n) := (A.filter (G.Adj v)).card
+  let excess (v : Fin n) := contact I v - 2
+  have hLS : Disjoint L S := disjoint_left.mpr (fun _ hxL hxS =>
+    (mem_sdiff.mp hxL).2 (mem_inter.mp hxS).2)
+  have hUnion : L ∪ S = I := by
+    ext v
+    simp only [L, S, mem_union, mem_sdiff, mem_inter]
+    tauto
+  have hSum := sum_union (f := fun v => G.degree v) hLS
+  rw [hUnion] at hSum
+  have hSize := card_union_of_disjoint hLS
+  rw [hUnion] at hSize
+  have hHighSize : Y.card + S.card = H.card := by
+    simpa [Y, S, inter_comm] using card_sdiff_add_card_inter H I
+  have hAt (v : Fin n) (hv : v ∈ S) :
+      G.degree v = contact (univ \ H) v + (Y.bipartiteAbove G.Adj v).card := by
+    rw [← G.card_neighborFinset_eq_degree]
+    let B := G.neighborFinset v
+    have hHigh : (B.filter fun w => w ∈ H) = Y.bipartiteAbove G.Adj v := by
+      ext w
+      simp only [B, Y, mem_filter, mem_neighborFinset, mem_bipartiteAbove, mem_sdiff]
+      exact ⟨fun ⟨hvw, hwH⟩ =>
+          ⟨⟨hwH, fun hwI => hIndependent (mem_inter.mp hv).1 hwI hvw.ne hvw⟩, hvw⟩,
+        fun ⟨hw, hvw⟩ => ⟨hvw, hw.1⟩⟩
+    have hLow : (B.filter fun w => w ∉ H) = (univ \ H).filter (G.Adj v) := by
+      ext w
+      simp [B, and_comm]
+    have hPart := card_filter_add_card_filter_not (s := B) (fun w => w ∈ H)
+    rw [hHigh, hLow] at hPart
+    simpa [B, contact, Nat.add_comm] using hPart.symm
+  have hCut : (∑ v ∈ S, G.degree v) =
+      (∑ v ∈ S, contact (univ \ H) v) + ∑ y ∈ Y, contact S y := by
+    rw [sum_congr rfl hAt, sum_add_distrib, sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
+    congr 1
+    apply sum_congr rfl
+    intro y _
+    congr 1
+    ext v
+    simp [G.adj_comm v y]
+  have hMarkY : mark ∈ Y := mem_sdiff.mpr ⟨hMarkHigh, hMarkOutside⟩
+  have hContacts : contact L mark + contact S mark = contact I mark := by
+    have hFiltered := hLS.mono (filter_subset (G.Adj mark) L) (filter_subset (G.Adj mark) S)
+    dsimp [contact]
+    rw [← card_union_of_disjoint hFiltered, ← filter_union, hUnion]
+  have hBound (y : Fin n) : contact S y + (if y = mark then retained else 0) ≤
+      2 + excess y := by
+    by_cases hEq : y = mark
+    · subst y
+      simp only [if_true, excess]
+      change retained ≤ contact L mark at hRetained
+      omega
+    · have hSubset : S ⊆ I := inter_subset_left
+      have hLe : contact S y ≤ contact I y := card_le_card (filter_subset_filter _ hSubset)
+      simp only [hEq, if_false, add_zero, excess]
+      omega
+  have hCross := sum_le_sum (s := Y) (fun y _ => hBound y)
+  rw [sum_add_distrib, sum_add_distrib] at hCross
+  have hIndicator : (∑ y ∈ Y, if y = mark then retained else 0) = retained := by
+    simp [hMarkY]
+  have hTwo : (∑ _y ∈ Y, (2 : ℕ)) = 2 * Y.card := by
+    simp [Nat.mul_comm]
+  rw [hIndicator, hTwo] at hCross
+  have hSubset : Y ⊆ O := fun y hy => mem_sdiff.mpr ⟨mem_univ y, (mem_sdiff.mp hy).2⟩
+  have hExcess : (∑ y ∈ Y, excess y) ≤ ∑ y ∈ O, excess y :=
+    sum_le_sum_of_subset_of_nonneg hSubset (fun _ _ _ => Nat.zero_le _)
+  have hLow := sum_le_sum (s := L) hLowDegree
+  have hLowConstant : (∑ _v ∈ L, (13 : ℕ)) = 13 * L.card := by
+    simp [Nat.mul_comm]
+  rw [hLowConstant] at hLow
+  have hOrdinary := ordinary_private_card_add_degree_sum hIndependent hDominates
+  change (∑ v ∈ I, G.degree v) + (O.filter (fun x => contact I x = 1)).card =
+    2 * (n - I.card) + ∑ x ∈ O, excess x at hOrdinary
+  change (O.filter (fun x => contact I x = 1)).card + privatePenalty ≤
+    2 * I.card at hPrivate
+  rw [hSum, hCut] at hOrdinary
+  change 2 * n + 15 * S.card + privatePenalty + retained ≤
+    (∑ v ∈ S, contact (univ \ H) v) + 17 * I.card + 2 * H.card
+  have hCard : I.card ≤ n := by simpa using card_le_card (subset_univ I)
+  omega
 
 private theorem bare_symm {x y : Fin n} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
