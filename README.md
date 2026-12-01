@@ -9,6 +9,6 @@ Research notes and Lean formalizations for the [K₄-free variant of Erdős Prob
 
 At the first remaining high count, fourteen, a counterexample must have ordinary independence between ten and thirteen and maximum bare degree at least nine. At independence thirteen the maximum bare degree is at most twelve.
 
-At independence ten, maximum bare degree nine forces every high to have at most six low bare neighbours. A degree-ten vertex has four or five low bare neighbours. The four-spoke type allows at most one seven-spoke high. At independence eleven and maximum bare degree nine, a seven-spoke degree-nine vertex forces at most two lower-degree highs.
+At independence ten, maximum bare degree nine forces every high to have at most six low bare neighbours and some degree-nine vertex to have five or six. A degree-ten vertex has four or five low bare neighbours. The four-spoke type allows at most one seven-spoke high. At independence eleven and maximum bare degree nine, a seven-spoke degree-nine vertex forces at most two lower-degree highs. At independence twelve, a degree-twelve vertex has at most five low bare neighbours.
 
 The official submission workflow uses a separate `open-math-agents` checkout. [Contributor guide](https://lefttosolve.com/join.txt)
