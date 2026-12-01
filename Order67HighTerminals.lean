@@ -413,4 +413,63 @@ theorem eleven_pair_cross_sum_le (d c : Fin 6 → ℕ) (otherPositive : ℕ)
   change _ ≤ 2 + positive.card + otherPositive ∧ _
   omega
 
+/-- Repeated use of a vertex in a finite family is counted by ordered intersections. -/
+theorem twice_card_sum_le_pool_and_overlaps {ι α : Type*}
+    [DecidableEq ι] [DecidableEq α]
+    (S : Finset ι) (L : Finset α) (C : ι → Finset α)
+    (hPool : ∀ i ∈ S, C i ⊆ L) :
+    2 * (∑ i ∈ S, (C i).card) ≤ 2 * L.card +
+      ∑ ij ∈ S.offDiag, (C ij.1 ∩ C ij.2).card := by
+  classical
+  let users (x : α) := S.filter (fun i => x ∈ C i)
+  have hCard {F : Finset α} (hF : F ⊆ L) :
+      F.card = ∑ x ∈ L, if x ∈ F then (1 : ℕ) else 0 := by
+    rw [← sum_filter]
+    have hFilter : L.filter (fun x => x ∈ F) = F := by
+      ext x
+      simp only [mem_filter]
+      exact ⟨And.right, fun hx => ⟨hF hx, hx⟩⟩
+    rw [hFilter, sum_const]
+    simp
+  have hTotal : (∑ i ∈ S, (C i).card) = ∑ x ∈ L, (users x).card := calc
+    _ = ∑ i ∈ S, ∑ x ∈ L, if x ∈ C i then (1 : ℕ) else 0 :=
+      sum_congr rfl (fun i hi => hCard (hPool i hi))
+    _ = ∑ x ∈ L, ∑ i ∈ S, if x ∈ C i then (1 : ℕ) else 0 := sum_comm
+    _ = _ := by
+      apply sum_congr rfl
+      intro x _
+      rw [← sum_filter]
+      simp [users]
+  have hOverlap : (∑ ij ∈ S.offDiag, (C ij.1 ∩ C ij.2).card) =
+      ∑ x ∈ L, (users x).offDiag.card := calc
+    _ = ∑ ij ∈ S.offDiag, ∑ x ∈ L, if x ∈ C ij.1 ∩ C ij.2 then (1 : ℕ) else 0 := by
+      apply sum_congr rfl
+      intro ij hij
+      exact hCard (fun _ hx => hPool ij.1 (mem_offDiag.mp hij).1 (mem_inter.mp hx).1)
+    _ = ∑ x ∈ L, ∑ ij ∈ S.offDiag, if x ∈ C ij.1 ∩ C ij.2 then (1 : ℕ) else 0 :=
+      sum_comm
+    _ = _ := by
+      apply sum_congr rfl
+      intro x _
+      rw [← sum_filter]
+      have hFilter :
+          S.offDiag.filter (fun ij => x ∈ C ij.1 ∩ C ij.2) = (users x).offDiag := by
+        ext ij
+        simp [users, mem_offDiag, and_assoc, and_left_comm, and_comm]
+      rw [hFilter]
+      simp
+  rw [hTotal, hOverlap, mul_sum]
+  have hCapacity : (∑ _x ∈ L, (2 : ℕ)) = 2 * L.card := by
+    simp [Nat.mul_comm]
+  rw [← hCapacity, ← sum_add_distrib]
+  refine sum_le_sum (fun x _ => ?_)
+  let m := (users x).card
+  rw [offDiag_card]
+  change 2 * m ≤ 2 + (m * m - m)
+  rcases le_or_gt m 2 with hm | hm
+  · interval_cases m <;> decide
+  · have hMul := Nat.mul_le_mul_left m (show 2 ≤ m - 1 by omega)
+    rw [Nat.mul_sub_one] at hMul
+    omega
+
 end Erdos151.Order67

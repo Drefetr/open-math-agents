@@ -82,3 +82,17 @@ theorem OMA.solution : type_of% @Erdos151.erdos_151.variants.cliqueFree_four := 
 ```
 
 Here `all_orders_bound` names the theorem to establish. For a negative result, use `OMA.disproof : ¬ (type_of% @Erdos151.erdos_151.variants.cliqueFree_four)`. A checked threshold-13 theorem or a reusable recurrence would be a milestone on the way to this wrapper.
+
+## 7. Order 67 working frontier
+
+The written proof and its finite replays give a safe fourteen-set for an order-67 graph with at most thirteen high vertices under the listed packing and Ramsey inputs. Here a high vertex has at least six bare neighbors, and a bare edge lies in no ambient triangle. An order-67 counterexample therefore has at least fourteen high vertices. The conditional result and replay instructions are in the [order-67 manuscript](<Erdos 151 Order 67 Proof.md>).
+
+At exactly fourteen highs the remaining ordinary independence numbers range from ten to thirteen.
+
+| Independence | Verified restrictions |
+|---|---|
+| Ten | The largest bare degree is nine or ten. At largest degree nine, a five-spoke degree-nine high is required and a six-spoke one is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. If there are zero, one or two seven-spoke highs, the count of degree-ten highs is at most eleven, nine or six respectively. Three or four seven-spoke highs are excluded. |
+| Eleven | Any degree-eleven highs form an ordinary independent set and have two to five low bare neighbors. |
+| Twelve or thirteen | The largest bare degree is at most eleven. Every degree-eleven high has at least two low bare neighbors. |
+
+The written reductions continue through the remaining fourteen-high cases and the cases with more highs. The Lean files certify several reductions and counting inequalities. For a checked theorem at order 67, the finite enumerations also need a proved encoding, a completeness argument for the cases and a checked replay in Lean.

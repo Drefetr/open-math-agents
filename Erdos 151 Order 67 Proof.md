@@ -12491,6 +12491,99 @@ At grade six, a required nonadjacent pair of extra lows appends to an eight with
 Use the preceding cut and grade commands with `--fixed-mark-prune` at both deficits, adding `--spoke-terminals` to the initial cut at deficit two. Both seed solvers give identical outputs for each deficit. Run the final incidence test with `--private-low --independent-low --extra-nine --extra-eight` and the Glucose 4.2 or MapleSAT solver. The optional `--share-counters` uses one implication to a common encoding for each identical bound, preserving satisfiability after the auxiliary variables are removed. The two engines exclude all 34 and all 18 residuals. Together with the previous deficits this excludes every four-spoke degree-ten high when $h=14$ and $\alpha=10$.
 
 
+##### Degree ten with only five-spoke highs
+
+Use the standing order-67 counterexample setup with ordinary independence ten, fourteen highs, and maximum bare degree ten. Assume the only degree-ten type is $P=(10,5)$, where the second coordinate is low bare degree. The preceding reductions give no eight-spoke high, seven-spoke types only $(7,7)$ or $V=(8,7)$, and at most four seven-spoke highs when $P$ exists. Put $Z=\{c=7\}$ and $g=|Z|$. A $V$ has one bare high neighbor, and a $(7,7)$ has none. Write $T=(9,6)$, $R=(9,5)$ and $X=(8,6)$. Every P is pure, so its bare ten is an ordinary independent maximum set. We use the effective floor 63 at that set.
+
+###### A named adjacent pair and its two stars
+
+At a P vertex $p$, let $S_p=N_b(p)\cap H$ (size five), $k_p=|S_p\cap Z|$, $d_P(p)$ be the number of P neighbors, and $\eta'_p=\sum_{s\in S_p\setminus Z}(6-c_s)$. Every leaf in $S_p\cap Z$ is a $V$ whose sole high neighbor is $p$. The high bare sum of $S_p$ must be at least 46. Its upper bound $45-k_p+d_P(p)$ gives $d_P(p)\ge k_p+1$. In particular every P has a P mate, and $k_p\le2$. The marked bound at its bare ten gives
+
+\[
+\eta'_p+(g-2k_p)+u_p+s_p\le5,
+\]
+
+where $u_p$ counts omitted members of Z with no crossing into $S_p$, and $s_p$ is the total shortage below two crossings at other omitted highs, excluding the mark. Every selected P contributes one to $\eta'_p$.
+
+Fix adjacent P vertices $p,q$. Let $A=S_p\setminus\{q\}$ and $B=S_q\setminus\{p\}$; both have size four. They are disjoint by the bare triangle obstruction, and the four remaining highs are called $C$. If $p$ has no other P mate, its raw high bound forces all four of A to have grade nine and no unmarked bare excess at its ten. In particular $p$ is leafless, neither p nor A is in Z, and every omitted high has at most two high crossings into $S_p$. Set $\delta=\sum_{a\in A}(6-c_a)$. Then $\eta'_p=1+\delta$ and $u_p+s_p\le 4-g-\delta$.
+
+Write $k=k_q$. Every Z in $S_q$ is in B, leaving $g-k$ Z in C. The high supports $S_p,S_q$ are disjoint, so a Z member in C can cross at most one of them. Thus
+\[
+u_q\ge (g-k)-(4-g-\delta)=2g-4-k+\delta.
+\]
+Each of the $4-k$ non-Z members of B already sees $q$ in $S_p$, so can have at most one bare contact to A. The other B members are leaves at q, with none. Every $a\in A$ sees $p$ in $S_q$ but needs another crossing into B to be saturated. Therefore $s_q\ge k$. Together with $\eta'_q\ge d_P(q)\ge1+k$, the cap at q gives
+\[
+3g-3-k+\delta\le5.
+\]
+
+###### Four seven-spoke highs
+
+If $g=4$, the last inequality is impossible for $k\le2$. Thus every P has at least two P mates. Every P also has a V leaf, since a leafless one would spend at least two deficit units and four seven-spoke shortages. The triangle-free P graph has minimum degree two and at most four vertices because its different P vertices use distinct leaves. It has exactly four vertices forming a bare four-cycle, and each has one leaf.
+
+At any P vertex the leaf of its opposite P is outside its star and gets no crossing. The cap then permits $\eta'\le2$, already used by its two P mates, so the two other nonleaf spokes have c=6. The raw sum forces both to be T, and the high sum is exactly 46. Its opposite P already has two high crossings from the two P mates, so is bare to neither T in the star; otherwise the bare excess beyond eight is positive. A T cannot see adjacent P by the bare triangle obstruction, nor opposite P by this raw equality. Thus all eight P–T incidences use distinct T, where there are only six highs outside P and Z. This excludes $g=4$.
+
+###### Three seven-spoke highs
+
+First suppose there is a P $p$ whose only P mate is $q$, using A, B, C above. We have $\delta=0$ or 1. The displayed cap at q rules out $k=0$. Suppose $k=1$. Then $6-k+\delta\le5$ forces $\delta=0$ and equality of all the lower bounds at q. Thus $A=4T$, $\eta'_q=d_P(q)=2$, and $B$ consists of the other P mate $r$, two T, and q's V leaf. The shortage at A is exactly one, so the three nonleaf B vertices each meet a distinct A vertex. Of the two Z in C, one crosses $S_q$ through B and thus not $S_p$, and the other crosses $S_p$ through A. Both are V. The first accounts for all possible extra shortage at p, so the two non-Z C vertices $x,y$ each see two A. Similarly, at q each of $x,y$ must see two B. Its raw high sum is exactly 46, so both have exactly two B crossings.
+
+The P $r$ needs three further high neighbors after q and its sole A neighbor. They can only be $x,y$, and the C leaf that crosses B. Thus $r$ has that V leaf and needs at least two P mates, one of which must be $x$ or $y$. Such a P, say $x$, has exactly four bare high contacts to $A\cup B$ and none to p or q. Its two C leaves are attached to r and A. It also cannot see y, as both see r. This contradicts its high bare degree five.
+
+Now suppose $k=2$. Then $B$ consists of two P vertices $r_1,r_2$ and two V leaves, forced by raw 46. At q the other selected P is p, so $\eta'_q=3$ and $u_q+s_q\le3$. There are at least two shortages in A as above. Let $z$ be the sole Z in C. If $z$ does not cross $S_q$, all three non-Z C vertices must meet two vertices of B and hence both $r_1,r_2$. Each $r_i$ also sees q and one A, since the two A shortages must be exact. Both $r_i$ are leafless. At p at most one additional shortage is allowed, so at least two of these non-Z C vertices see two A as well as both $r_i$. Each has high degree at least four, hence has $6-c\ge1$, whether it is P or has grade at most nine. At a leafless $r_i$, the selected q and these two C vertices give $\eta'_{r_i}\ge3$, against its cap $\eta'\le2$.
+
+If $z$ does cross $S_q$, it is a V leaf of one $r_i$, say $r_1$, and cannot cross $S_p$. This spends p's sole additional shortage, so each $r_i$ sees exactly one A and each of the three non-Z C sees exactly two A. The leafless $r_2$ must take all three such C vertices as its remaining high neighbors after q and its one A. The leaf-bearing $r_1$ must take two of those C vertices after q, its A, and z. Thus at least two of them have high degree at least four, and at $r_2$ their deficits plus q's again exceed two. This proves that no P has only one P mate at $g=3$.
+
+The P graph has minimum degree at least two, so has at least four vertices and some P is leafless, as there are only three seven-spoke highs. Every leafless P has exactly two P mates, with its other three high spokes of c=6, by its cap $\eta'\le2$. Raw 46 forces these three to be $3T$ or $2T+X$. The cap is tight and every Z crosses, so all Z are leaves and all their centers are selected at every leafless P. Two leafless P cannot be adjacent, since they share each V center. Hence the P mates of a leafless P are leaf-bearing, and the set of all leaf-bearing P is exactly its two mates, named q and r. Both q and r see all leafless P, and they cannot see each other since they share a leafless neighbor. There are at least two leafless P.
+
+If the third leaf has its center $s$ outside P, then $s$ is selected at each leafless P and has c=6. It sees at least two leafless P and the V, but can have at most three high bare neighbors, hence there are exactly two leafless P and $s=T$. At either q or r its two P mates are those two leafless P. The two omitted leaves have centers at its opposite P and at $s$, both omitted: $s$ cannot see q or r by sharing a leafless P. The cap there is $\eta'\le2$, so the two nonleaf spokes besides the P mates are T by raw 46. The opposite q or r sees both P mates already, so cannot share a T. At a leafless P, the other leafless P already sees q, r and $s$. This spends one raw excess unit, so its three c=6 spokes must all be T, and these two leafless stars can share only $s$. Adjacent P share no T. The ten P–T incidences therefore require nine distinct T, but there are only seven highs outside the four P and three Z.
+
+If all three leaves attach to q or r, one of q,r has two leaves, forcing at least three leafless P by its requirement of three P mates. Its total high degree is five, so there are exactly three leafless P. Every leafless P has q and r plus three c=6 spokes. Either of the other leafless P already sees two selected P vertices, so each common c=6 spoke of the two stars spends one unmarked bare excess. The total available slack at a leafless star is at most one. Across the three leafless stars there is consequently at most one shared incidence in their three c=6 selections: their pairwise intersection graph has maximum degree one and every intersection has size at most one. Their nine incidences need at least eight distinct c=6 highs, of which at most six exist outside the five P and three Z. This excludes $g=3$.
+
+###### A bound on the number of P vertices
+
+Let $m$ be the number of P vertices. At a P mark $p$, put $D_p=\sum_{s\in S_p}(c_s-5)$ and let $C_p$ be its five bare lows. For each omitted high $w\notin S_p\cup\{p\}$, define $o_w=d_b(w,S_p)$ and $L_w=|C_p\cap C_w|$. The bare sum of the ten at p is at most $25+\sum_{s\in S_p}c_s+5+\sum_w o_w$. Subtract eight at p, the usual excess $(o_w-2)_+$, and the added excess $E_w=(o_w+L_w-2)_+-(o_w-2)_+$ at w. Thus the floor 63 gives
+
+\[
+D_p\ge \sum_w(2-o_w)_++\sum_w E_w.
+\]
+
+As $L_w\le(2-o_w)_++E_w$, the total number of bare overlap incidences from $C_p$ to the other high bare low sets is at most $D_p$. The highs in $S_p$ are bare adjacent to $p$, so their low sets are disjoint from $C_p$. Summing over P gives $\sum_pD_p=\sum_{u\notin P}(c_u-5)d_P(u)\le3(14-m)$. At $c=6$ a non-P high has at most three high bare neighbors, and at $c=7$ at most one. All other types have nonpositive coefficients. A low vertex in $a$ of the P low sets contributes $a(a-1)\ge2(a-1)$ if used. The ordered overlap inequality is proved in Lean as `twice_card_sum_le_pool_and_overlaps`. There are $5m$ placements among 53 lows, so $2(5m-53)\le3(14-m)$ and $m\le11$.
+
+Set $K$ to the number of V with a P center. Summing the high shortage over all Z and all P stars gives exactly $2gm-2K-\sum_{z\text{ of type }V}d_P(v_z)$, where $v_z$ is the unique high bare center of z. For a V with a P center there is one star in which it is chosen; in the other stars it contributes a unit less than two precisely when its center is chosen. A $(7,7)$ has no center and contributes two at every star. Centers in Z have $d_P=0$ when their only neighbor is a V. For a high u let $k_u$ denote the number of seven-spoke leaves attached to it. These sums and the bound by $D_p$ imply
+
+\[
+2gm\le 4K+\sum_{v\in P}k_vd_P(v)+\sum_{u\notin P\cup Z}(c_u-5+k_u)d_P(u).
+\]
+
+The middle sum is at most $4K$. In the last sum, $d_P(u)\le9-c_u-k_u$; any positive summand is at most $(c_u+k_u-5)(9-c_u-k_u)\le4$, and when $k_u=0$ the upper bound improves to three. The number of non-P, non-Z centers with $k_u>0$ is at most $g-K$. It follows that
+
+\[
+(2g+3)m\le42-2g+7K\le42+5g.
+\]
+
+This gives $m\le9$ for g=1 and $m\le7$ for g=2.
+
+###### Two seven-spoke highs and seven P vertices
+
+Assume g=2 and m=7. The summed bound forces $K=2$, so both Z are V with P centers. There are five highs outside P and Z. If both leaves have the same center q, it has exactly three P mates and no other high neighbor. The previous sum inequality then requires at least $28-8-6=14$ from the five other non-Z highs. Each must have c=6, because one nonpositive term would cap that sum at 12. The three leafless P outside q's three P neighbors miss the center of both V. Their cap is $\eta'\le1$, forcing exactly one P mate and four non-P high neighbors each. The three leafless P next to q have $d_P\le3$, needing at least two non-P high neighbors each. These 18 incidences exceed the capacity of 15 of the five non-P six-spoke highs.
+
+Suppose instead that the leaves belong to distinct q and r. Put $D=d_P(q)+d_P(r)$, let $e$ be 1 if q,r are bare adjacent and 0 otherwise, and let $a,b,c$ count the five leafless P having respectively two, one, or zero bare neighbors in $\{q,r\}$. Thus $2a+b=D-2e$. Let $X_P$ count bare edges between P and the five highs outside P and Z. If a leafless P sees $j$ centers, its cap gives $d_P\le1+j$, so it needs at least $4-j$ neighbors among those five highs. Each center itself needs $4-d_P$ such neighbors. Therefore
+
+\[
+X_P\ge28-2D+2e.
+\]
+
+The summation inequality requires at least $20-D$ from the five non-P non-Z outside highs. If $D\le7$, this forces all five to have c=6 (one nonpositive term leaves at most 12), so $X_P\le15$. If e=1 there is no common leafless neighbor of q,r, hence $D\le7$ and the last two bounds conflict. If e=0 and $D\le6$ they also conflict. Thus e=0 and $D=7$ or 8.
+
+If $D=7$, the bounds give $14\le X_P\le15$. Parity of the P degree sum $35-2-X_P$ forces $X_P=15$. The induced bare graph on the five leafless P therefore has exactly two edges, since its high P degrees sum to $18-7=11$ and seven of these incidences are to q and r. The possible triples $(a,b,c)$ are $(2,3,0)$ and $(3,1,1)$. In the first, both endpoints of any edge between leafless P must belong to opposite single-center groups, of sizes two and one. The single vertex in the smaller group can have at most one such edge because its P degree is at most two. In the second, all such edges must touch the sole vertex with neither center (the other four share a center whenever one is common or both are single). That vertex has P degree one. Both contradict two edges.
+
+If $D=8$, both centers have P degree four, and they have no other outside high neighbors besides their own leaves. The required non-P bonus of twelve implies there are either five c=6 or four c=6 with $d_P=3$ and one other high. In the latter case the fifth can have no positive deficit contribution; if c<5 then it must have $d_P=0$, while c=5 allows $d_P\le4$. Thus $X_P\le16$. The possible triples are $(3,2,0)$ or $(4,0,1)$.
+
+For $(3,2,0)$, the singles belong to distinct centers, and their mutual edge is the only possible edge among the leafless P. Without it the P-degree sum would be 16, forcing $X_P=17$. With it the two singles each have two P neighbors, no V, and three neighbors among the five other non-Z highs. Their two triples must be disjoint by their mutual bare edge, another contradiction.
+
+For $(4,0,1)$, the one leafless P $u$ with neither center has a sole P neighbor among the common four. There is exactly one edge among the leafless P, so again the P degree sum is 18 and $X_P=15$. The cap and raw bound force the four other high spokes of u to be T. The fifth outside high $y$ cannot see u or the two centers. At q its opposite r has four bare crossings from the common four, spending both available unmarked excess units (the raw high sum of q's star is $4\cdot10+8=48$). Thus every other omitted high has at most two crossings at q; in particular $y$ can see at most two of the common four. The other four outside highs are T and contribute at most three P neighbors each, giving $X_P\le14$. This excludes $m=7$ at g=2.
+
+The remaining count ranges in the P-only branch are $2\le m\le11$ for g=0, $2\le m\le9$ for g=1, and $2\le m\le6$ for g=2.
+
 ### Degree eleven at ordinary independence eleven with fourteen highs
 
 Assume fourteen highs and ordinary independence eleven. The ordinary independence bound gives $b\le11$, and the earlier low-anchor reduction gives $c\le8$. A high of type $(11,8)$ fails at its maximum bare eleven, since the three highs and eight lows give $B\le73$. A high of type $(11,7)$ also fails there, since four highs and seven lows give $B\le79$ against centered excess nine. Thus the envelope $b+c\le18$ holds.
