@@ -14710,6 +14710,229 @@ a contradiction.
 Therefore a six-spoke grade-ten mark at independence eleven
 requires between seven and eleven grade-ten highs.
 
+#### Eleven degree-ten highs require an isolated eight-spoke high
+
+Continue the fourteen-high independence-eleven $D=(10,6)$ setting
+with exactly eleven degree-ten highs and no $L_8$. Write $U$ for the
+three lower-grade highs and $C$ for the $D$ with no bare neighbor in $U$.
+Fix one actual terminal at each $D$. Each of these terminals selects
+six highs, of which three or four have grade ten, by the available slots
+and the deficit bound.
+
+Call the two modes three and four. Mode three chooses all of $U$ and
+has at most one non-$D$ grade-ten choice, because $\Delta\ge9$ before
+any non-$D$ choice. The lower grades must sum to at least 26, so are
+$(8,9,9)$ or $(9,9,9)$. Lower deficits total at most four, so either
+all have seven low spokes or exactly one has six and the other two
+have seven. Any chosen $D$ misses all of $U$. Its own terminal cannot
+be mode three, since it must keep all four original high neighbors,
+which are grade-ten. Hence the existence of mode three implies at
+least two mode-four marks.
+
+Mode four chooses four $D$ and two of $U$, each with seven low spokes.
+It has no shortage. The omitted lower high must receive at least two
+bare high crossings.
+
+##### Mixed modes require seven spokes at all three lower marks
+
+Suppose some mode-three terminal exists and one lower high $q$ has
+six spokes. The other two have seven. Then at mode three all chosen
+grade-ten are $D$, so every grade-ten neighbor of any $D$ is $D$
+in either mode. Every mode-four terminal omits $q$ and selects the
+two other lower highs $a,b$. A non-$D$ grade-ten high cannot see any
+of the chosen $D$, so must see both $a,b$ at that terminal. All such
+non-$D$ would therefore be mutually bare-independent and of high
+degree at most three, impossible at grade ten. Thus all eleven
+grade-ten highs are $D$.
+
+Both $a,b$ are selected at every $D$ terminal. Any $D$ touching them
+could have no $D$ neighbor, because retaining that $D$ neighbor at
+the neighbor's terminal would select it together with $a,b$. (More
+explicitly, if $v$ touches $a$ and $w$ is a $D$ adjacent to $v$, then
+$w$'s terminal selects $v,a$.) This makes its high degree at most
+three. So $a,b$ have no $D$ neighbors. The lower set is independent,
+as it is chosen together in mode three. Both $a,b$ then have grade
+seven, violating the lower grade sum 26 at mode three.
+
+##### All mode four is impossible
+
+If every $D$ uses mode four, no $D$ sees a non-$D$ grade-ten high,
+since all grade-ten choices at all terminals are $D$. Choose any
+terminal. Each non-$D$ grade-ten omission must see both selected
+lower highs, and so they all miss each other bare. Every such
+omission would have high degree at most three, impossible. Thus
+all eleven grade-ten highs are $D$.
+
+###### Some lower high is never chosen
+
+Then the same lower pair $a,b$ is chosen at every terminal. A $D$
+touching either cannot have a $D$ neighbor, as both are chosen
+universally, and cannot have four neighbors in the three lower
+highs. Thus $a,b$ only have high neighbors possibly in the third
+lower high $q$. Their grades are at most eight, so their sum must
+equal 16 and both are bare to $q$. No $D$ sees $q$, since it is
+never chosen but all old high neighbors must be retained. Thus the
+eleven $D$ induce a four-regular triangle-free graph. In each mark
+its four neighbors are the chosen grade-ten highs. The other six
+$D$ must each see at least two of them, so exactly two from their
+total twelve crossings. This graph is impossible. At a fixed root,
+the six nonneighbors map bijectively to the six pairs of its
+neighbors, because each pair has exactly two common neighbors
+including the root. Two of the six can be bare neighbors only if
+their pairs are disjoint. Each pair has just one disjoint partner,
+whereas each of the six has internal degree two.
+
+###### All lower highs are chosen somewhere and there is a lower bare edge
+
+Each has $c=7$. Two lower bare edges would leave only one possible
+chosen pair, already excluded. With exactly one bare edge $ab$,
+the third lower high $q$ is universally chosen. It has no bare
+$D$ neighbor as above, and no lower bare edge. Thus it has grade
+seven and each of $a,b$ must have grade nine to be selected with
+$q$. Each of $a,b$ has a unique $D$ neighbor in addition to its
+partner. These are distinct by triangle-freeness. At every terminal,
+the omitted endpoint of $ab$ must have its $D$ neighbor chosen
+to attain two crossings. The other endpoint's $D$ neighbor is
+barred by the chosen endpoint. A $D$ outside these two special
+vertices has four original $D$ neighbors, so must see exactly one
+of the two special $D$. There are nine such marks, but the two
+special $D$ have just six $D$ contacts altogether.
+
+###### The lower highs are bare-independent
+
+If just two distinct lower pair choices occur, their common lower
+vertex $q$ is universally chosen and has no high bare neighbors.
+It has grade seven, and the two other lower highs each have grade
+nine. Each has a pair of $D$ neighbors. These two pairs are disjoint
+because omitting one lower high requires choosing its full pair
+alongside the other lower high. Each of the seven $D$ outside the
+four special vertices then has to see both $D$ in one special pair,
+as it retains all four old $D$ neighbors when selecting two lower
+vertices. This requires at least 14 edges, but the four special
+vertices each have at most three $D$ contacts.
+
+If all three lower pair choices occur, each lower high has grade
+nine and exactly two $D$ neighbors. Write $T_i$ for its two
+$D$ neighbors. The sets $T_i$ are pairwise disjoint because omitting
+lower $i$ requires choosing both members of $T_i$ alongside the
+other two lower high vertices. There are five vertices in $C$ outside
+the six special vertices. Each vertex in $C$ chooses some two lower
+highs, sees both $D$ in the omitted lower high's pair, misses the
+other special vertices, and sees two other vertices in $C$. Hence their
+induced graph is a five-cycle. Assign each vertex in $C$ the color of
+its unique special pair. Adjacent vertices in $C$ have distinct
+colors by triangle-freeness.
+
+Every special $D$ in $T_i$ has three $D$ neighbors, including all
+$n_i$ vertices of color $i$ in $C$. Its other special neighbors
+must all belong to at most one other pair, because the mark's
+terminal retains lower $i$ and selects one other lower high.
+Thus $3-n_i\le2$ and $n_i\ge1$. A color class in the five-cycle
+has size at most two, so the class sizes are $2,2,1$. Write $T_3$
+for the pair of color size one. Both its vertices must send
+two special edges to a single other pair. The vertices of $T_1,T_2$
+have only one special edge apiece, so the two $T_3$ vertices are
+the centers of two disjoint two-leaf stars on the special vertices.
+
+At a mark in $T_1$, it keeps both members of $C$ of color one and its
+center in $T_3$. Its chosen lower highs have colors one and two,
+because choosing lower three would bar the retained $T_3$ center.
+It then selects both $T_3$ vertices to meet the omitted lower
+shortage. The other leaf in $T_1$ sees four chosen highs, namely
+both color-one vertices in $C$, its center and its lower neighbor.
+This consumes both units of available unmarked excess. The unique
+vertex of color three in $C$ sees both $T_3$ centers, so it cannot
+see either chosen color-one vertex in $C$. Applying the same argument
+at a $T_2$ mark excludes both color-two neighbors as well, contrary
+to its degree two in the five-cycle on $C$.
+
+Thus any remaining case with eleven grade-ten highs and no $L_8$ uses both
+modes, with all lower highs of seven low spokes. Their grades are
+$(8,9,9)$ or $(9,9,9)$ and they are ordinarily independent.
+
+
+##### The remaining mixed modes
+
+All three lower highs have seven low spokes and are independent.
+A member of $C$ uses mode four, retaining four grade-ten high
+neighbors, all $D$. A $D$ outside $C$ has at most one non-$D$
+grade-ten neighbor, by the chosen-type restrictions.
+
+Whenever a lower high $i$ is omitted in mode four, it must have
+grade nine and two $D$ neighbors, both selected. Call their set
+$T_i$. If two different omissions $i,j$ occur, their sets are
+disjoint: the terminal omitting $i$ selects $T_i$ alongside
+lower high $j$. The same reasoning shows that no member of
+$T_i$ sees either other lower high, whether or not it is ever
+omitted. A lower high that is never omitted is chosen at every
+$D$ terminal in both modes. A $D$ touching any such universally
+chosen lower high cannot have any $D$ neighbor. For high degree
+four, at most one non-$D$ grade-ten neighbor and just three
+lower highs available, it would have to see all three lower
+highs. It then belongs to an omitted lower high's $T_i$, but
+those members must miss the universal lower high. Thus no
+$D$ touches any universally chosen lower high.
+
+If just one omission $i$ occurs, the only $D$ outside $C$ are
+the two of $T_i$. In a mode-four terminal the chosen four
+$D$ include $T_i$ and two members of $C$. A non-$D$ grade-ten
+omission receives at least two crossings. Across all such
+non-$D$ there are at most six possible crossings, at most
+two from $T_i$ and at most four from the two other lower
+highs. Hence at most three grade-ten highs are non-$D$,
+leaving at least six members of $C$. At each member of $C$ all four
+chosen grade-ten anchors are old mates, so both members of
+$T_i$ would have to see all six members of $C$, although each
+has only three grade-ten neighbors.
+
+If two omissions $i,j$ occur, there are four $D$ outside $C$, in
+$T_i\cup T_j$ and the remaining lower high $u$ is universal.
+At a mode-four terminal omitting $i$, the four chosen
+grade-ten anchors are $T_i$ and two members of $C$. Any non-$D$
+grade-ten omission must receive at least two crossings.
+It can receive crossings only from the two $T_i$ or from
+$u$, since the two lower highs $i,j$ each already have
+their two $D$ neighbors. The total possible crossings to
+non-$D$ is at most four, so there are at most two non-$D$
+grade-ten highs. Thus $5\le |C|\le7$. Each member of $C$ sees both members of its omitted
+lower high's pair and two vertices in $C$. Color it by the omitted
+lower high. Two adjacent vertices in $C$ have different colors because otherwise they
+share a bare neighbor in the omitted lower high's pair. The induced
+graph on $C$ is then bipartite and 2-regular, so has
+six vertices and is a six-cycle. Its two colors have
+size three each. Thus each $D$ outside $C$ already has its
+three grade-ten neighbors in $C$. There is
+one non-$D$ grade-ten high, which can receive at most the
+one crossing from $u$ at a mode-four terminal.
+
+If all three omissions occur, the disjoint $T_i$ consume
+all high contacts at the three lower highs. The chosen
+four grade-ten anchors at any mode-four terminal are the
+pair $T_i$ of the omitted lower high and two members of $C$. Any
+non-$D$ grade-ten omission must receive both its required
+crossings from that pair, so at most one non-$D$ grade-ten
+high can exist. If none exists, there are five vertices in $C$.
+They form a five-cycle colored by omitted lower as in the
+all-mode-four analysis. A $D$ outside $C$ in mode three would
+have to retain its three grade-ten neighbors, which all
+would have to be in $C$, as mode three selects all the
+lower highs. But it can see only the vertices in $C$ of
+its own color, at most two. This rules out any mode-three
+mark, since a member of $C$ cannot have that mode.
+
+If there is one non-$D$ grade-ten high $w$, both members
+of every $T_i$ must see it, by the zero-shortage mode-four
+test. Thus all six $D$ outside $C$ have mode three, since they
+retain this old neighbor. Their other two grade-ten
+neighbors must both belong to $C$. A member of $C$ sees exactly
+one pair $T_i$, of the omitted lower high at its own
+mode-four terminal. Each pair would therefore require
+two different vertices in $C$, disjoint across the three
+pairs. There are just four vertices in $C$, a contradiction.
+
+This exhausts all modes with eleven grade-ten highs and
+no isolated eight-spoke high.
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
