@@ -10,6 +10,8 @@ from collections import Counter
 from itertools import combinations, product
 import json
 
+from Order67TerminalScreen import Projection, SIZE, edge_assignments, vertices
+
 
 MATE_PAIRS = ((0, 1), (2, 3), (4, 5))
 K = tuple(range(6, 11))
@@ -70,168 +72,30 @@ def projections(choices, label):
         if all(e in edge_bit for e in edges):
             triangles.append(sum(edge_bit[e] for e in edges))
 
-    def search(on, off):
-        while True:
-            force_on, force_off = on, off
-            for mask, want in rows:
-                have = (mask & on).bit_count()
-                undecided = mask & ~(on | off)
-                rest = undecided.bit_count()
-                if want < have or want > have + rest:
-                    return
-                if want == have:
-                    force_off |= undecided
-                elif want == have + rest:
-                    force_on |= undecided
-            for triple in triangles:
-                have = (triple & on).bit_count()
-                if have == 3:
-                    return
-                if have == 2:
-                    force_off |= triple & ~on
-            if force_on & force_off:
-                return
-            if (force_on, force_off) == (on, off):
-                break
-            on, off = force_on, force_off
-
-        undecided = all_edges & ~(on | off)
-        if undecided:
-            branch = min((mask & undecided for mask, _ in rows if mask & undecided),
-                         key=int.bit_count, default=undecided)
-            edge = branch & -branch
-            yield from search(on, off | edge)
-            yield from search(on | edge, off)
-            return
-
-        adj = [0] * 14
+    for on in edge_assignments(all_edges, rows, triangles):
+        adj = [0] * SIZE
         for i, pair in enumerate(MATE_PAIRS):
             for v in pair:
                 adj[i] |= 1 << (v + 3)
                 adj[v + 3] |= 1 << i
-        edges = on
-        while edges:
-            bit = edges & -edges
-            a, b = available[bit.bit_length() - 1]
+        for edge in vertices(on):
+            a, b = available[edge]
             adj[a + 3] |= 1 << (b + 3)
             adj[b + 3] |= 1 << (a + 3)
-            edges ^= bit
         for v in K:
             if v in label:
                 continue
             h = adj[v + 3].bit_count()
             if not any(6 <= h + c <= 11 and h + 2 * c <= 17 and (h + c != 11 or c >= 5)
                        for c in range(8)):
-                return
-
-        fixed = [8] * 3 + [label[v][1] if v in label else -1 for v in range(11)]
-        supports = [
-            (7 ^ (1 << i)) | sum(1 << (v + 3) for v in side)
-            for i, side in enumerate(high_support)
-        ]
-        yield adj, fixed, supports
-
-    yield from search(0, 0)
-
-
-SIZE = 14
-ALL = (1 << SIZE) - 1
-FLOOR = {9: 52, 10: 63, 11: 74, 12: 84, 13: 95}
-
-
-def vertices(mask):
-    while mask:
-        bit = mask & -mask
-        yield bit.bit_length() - 1
-        mask ^= bit
-
-
-def independent_masks(adj, left=ALL, support=0):
-    if not left:
-        yield support
-        return
-    bit = left & -left
-    v = bit.bit_length() - 1
-    other = left ^ bit
-    yield from independent_masks(adj, other, support)
-    yield from independent_masks(adj, other & ~adj[v], support | bit)
-
-
-class Projection:
-    def __init__(self, adj, fixed, x_supports):
-        self.adj = adj
-        self.fixed = fixed
-        self.x_supports = x_supports
-        self.h = [row.bit_count() for row in self.adj]
-        self.rows = []
-        self.mark_rows = [[] for _ in self.adj]
-        for support in independent_masks(self.adj):
-            t = support.bit_count()
-            if t > 13:
-                continue
-            chosen = tuple(vertices(support))
-            cross = tuple((row & support).bit_count() for row in self.adj)
-            outside = tuple(vertices(ALL ^ support))
-            excess = sum(max(0, cross[v] - 2) for v in outside)
-            shortage = sum(max(0, 2 - cross[v]) for v in outside)
-            pure_cost = 4 * (support & 7).bit_count()
-            self.rows.append((t, support, chosen, pure_cost))
-            for mark in outside:
-                kept = cross[mark]
-                lost = self.h[mark] - kept
-                off_excess = excess - max(0, kept - 2)
-                off_shortage = shortage - max(0, 2 - kept)
-                self.mark_rows[mark].append((len(self.rows) - 1, kept, lost, off_excess, off_shortage))
-
-    def labels(self):
-        domains = []
-        for h, fixed in zip(self.h, self.fixed):
-            if fixed >= 0:
-                domains.append((fixed,))
-            else:
-                domains.append(tuple(c for c in range(8) if 6 <= h + c <= 11
-                                     and h + 2 * c <= 17 and (h + c != 11 or c >= 5)))
-        yield from product(*domains)
-
-
-    def classify(self, c):
-        b = [h + lows for h, lows in zip(self.h, c)]
-        grades = [sum(b[v] for v in chosen) for _, _, chosen, _ in self.rows]
-        deficits = [sum(8 - c[v] for v in chosen) for _, _, chosen, _ in self.rows]
-        exclusive = 0
-        for v, grade in enumerate(b):
-            if grade < 7:
-                continue
-            bounds = self.exclusive_bounds(v, b, c, grades, deficits)
-            required = min(bounds, default=None)
-            if required is None:
-                return "terminal", 0
-            exclusive += required
-        weighted = sum(c) + 4 * exclusive
-        return ("incidence" if weighted > 265 else "survives"), weighted
-
-    def exclusive_bounds(self, mark, b, c, grades, deficits):
-        h = self.h[mark]
-        for index, kept, lost, off_excess, off_shortage in self.mark_rows[mark]:
-            t, support, _, pure_cost = self.rows[index]
-            if mark < 3:
-                orders = (12,) if support == self.x_supports[mark] else ()
-            else:
-                orders = range(max(9, b[mark] + lost, t), 14)
-            for n in orders:
-                moves = n - b[mark]
-                if t > h + 2 * moves - lost:
-                    continue
-                retained = max(0, c[mark] - moves + lost)
-                if t + retained > n:
-                    continue
-                excess = off_excess + max(0, kept + retained - 2)
-                floor = FLOOR[n]
-                low_slack = min(grades[index] + 5 * (n - t) - excess - floor,
-                                17 * n - 134 - pure_cost - excess)
-                cap = 5 * n + 28 + t - retained - deficits[index] - floor
-                if low_slack >= 0 and cap >= off_shortage:
-                    yield max(0, retained - min(cap, low_slack + off_shortage))
+                break
+        else:
+            fixed = [8] * 3 + [label[v][1] if v in label else -1 for v in range(11)]
+            supports = [
+                (7 ^ (1 << i)) | sum(1 << (v + 3) for v in side)
+                for i, side in enumerate(high_support)
+            ]
+            yield adj, fixed, supports
 
 
 def main():

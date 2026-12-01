@@ -192,6 +192,59 @@ theorem twice_card_le_of_independent_in_bare_two_regular {U S : Finset (Fin n)}
   have hCard := card_sdiff_add_card_eq_card hSubset
   omega
 
+/-- Crossing degree sums agree for two independent supports, even if they overlap. -/
+theorem sum_crossing_degrees_eq_of_independent {V : Type*} (H : SimpleGraph V)
+    (S T : Finset V) (hS : ∀ v ∈ S, ∀ w ∈ S, ¬ H.Adj v w)
+    (hT : ∀ v ∈ T, ∀ w ∈ T, ¬ H.Adj v w) :
+    (∑ v ∈ S \ T, (T.filter (H.Adj v)).card) =
+      ∑ w ∈ T \ S, (S.filter (H.Adj w)).card := by
+  classical
+  have restrict {A B : Finset V} {v : V} (hv : v ∈ B)
+      (hB : ∀ x ∈ B, ∀ y ∈ B, ¬ H.Adj x y) :
+      A.filter (H.Adj v) = (A \ B).filter (H.Adj v) := by
+    ext w
+    simp only [mem_filter, mem_sdiff]
+    exact ⟨fun ⟨hw, ha⟩ => ⟨⟨hw, fun hwB => hB v hv w hwB ha⟩, ha⟩,
+      fun ⟨⟨hw, _⟩, ha⟩ => ⟨hw, ha⟩⟩
+  calc
+    _ = ∑ v ∈ S \ T, ((T \ S).filter (H.Adj v)).card :=
+      sum_congr rfl fun _ hv => congrArg Finset.card (restrict (A := T) (mem_sdiff.mp hv).1 hS)
+    _ = ∑ v ∈ S \ T, ∑ w ∈ T \ S, if H.Adj v w then (1 : ℕ) else 0 := by simp
+    _ = ∑ w ∈ T \ S, ∑ v ∈ S \ T, if H.Adj v w then (1 : ℕ) else 0 := sum_comm
+    _ = ∑ w ∈ T \ S, ∑ v ∈ S \ T, if H.Adj w v then (1 : ℕ) else 0 := by
+      apply sum_congr rfl
+      intro w _
+      apply sum_congr rfl
+      intro v _
+      rw [H.adj_comm v w]
+    _ = ∑ w ∈ T \ S, ((S \ T).filter (H.Adj w)).card := by simp
+    _ = _ := sum_congr rfl fun _ hw =>
+      congrArg Finset.card (restrict (A := S) (mem_sdiff.mp hw).1 hT).symm
+
+/-- Equal-sized independent supports cannot have a strict crossing degree defect on
+one side when that side has degrees at most two and the other has degrees exactly two. -/
+theorem no_crossing_degree_defect_of_equal_card {V : Type*} (H : SimpleGraph V)
+    (S T : Finset V) (hS : ∀ v ∈ S, ∀ w ∈ S, ¬ H.Adj v w)
+    (hT : ∀ v ∈ T, ∀ w ∈ T, ¬ H.Adj v w) (hCard : S.card = T.card)
+    (hSdeg : ∀ v ∈ S \ T, (T.filter (H.Adj v)).card ≤ 2)
+    (hDefect : ∃ v ∈ S \ T, (T.filter (H.Adj v)).card < 2)
+    (hTdeg : ∀ w ∈ T \ S, (S.filter (H.Adj w)).card = 2) : False := by
+  classical
+  have hST := card_sdiff_add_card_inter S T
+  have hTS := card_sdiff_add_card_inter T S
+  rw [inter_comm T S] at hTS
+  have hdiff : (S \ T).card = (T \ S).card := by omega
+  have hs : (∑ v ∈ S \ T, (T.filter (H.Adj v)).card) < 2 * (S \ T).card := by
+    have hlt : (∑ v ∈ S \ T, (T.filter (H.Adj v)).card) <
+        ∑ _v ∈ S \ T, (2 : ℕ) := sum_lt_sum hSdeg hDefect
+    simpa [Nat.mul_comm] using hlt
+  have ht : (∑ w ∈ T \ S, (S.filter (H.Adj w)).card) = 2 * (T \ S).card := by
+    calc
+      _ = ∑ _w ∈ T \ S, (2 : ℕ) := sum_congr rfl hTdeg
+      _ = _ := by simp [Nat.mul_comm]
+  rw [sum_crossing_degrees_eq_of_independent H S T hS hT, ht, hdiff] at hs
+  exact lt_irrefl _ hs
+
 /-- Adjacent vertices cannot share an ambient bare neighbor. -/
 theorem disjoint_bare_neighbor_filters_of_adj {U : Finset (Fin n)} {v w : Fin n}
     (hAdj : G.Adj v w) : Disjoint (U.filter (Bare G v)) (U.filter (Bare G w)) := by
