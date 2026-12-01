@@ -18058,7 +18058,7 @@ Consequently both deficit-two marks choose and keep the two deficit-three $Y$, w
 
 Now $m=0$ and suppose $g=2$. At an $X$ twelve let $z$ count chosen lower eights, $u$ count chosen positive-deficit highs, and $q$ count grade elevens. Grade 60 requires $q\ge z+J_{\rm in}$, since a chosen $J$ loses another unit of grade. Also $\Delta\ge u+q$ and $\sigma\ge2-z+J_{\rm out}$. Hence $u\le2-J_{\rm in}-J_{\rm out}$.
 
-With two $J$ only $6X$ is possible. With one $J$ the profiles are $6X$, $5X+A$ and $4X+V+C$. A chosen $J$ needs two grade elevens, which the profile cannot accommodate. A $6X$ forces its chosen marks to select at most three $X$ in their own terminals, below every profile. At a $5X+A$ mark $a$, its five chosen $X$ must each use $4X+V+C$, choosing $a$, the remaining outside $X$ $r$, and two co-root $X$. At $a$ the omitted $J,V$ exhaust the shortage, so the sole mate of $V$ is either in those five $X$ or is $A$. If it is $A$, each of the five needs an old high among $a,r$, exceeding their four high-degree slots. If it is one of the five $X$, the other four each need an old edge to $a$ or $r$ and exhaust those slots. All four are then barred alongside $a,r$, leaving too few co-root choices. Finally if every terminal uses $4X+V+C$, they share $V$. By the overlap bound their $X$ choices are reciprocal with at most one shared $X$ at a chosen mark. As in the $g=3$ case, the two-regular complement on seven marks would be a union of triangles. Thus both lower eights must be $V$.
+With two $J$ only $6X$ is possible. With one $J$ the profiles are $6X$, $5X+A$ and $4X+V+C$. A chosen $J$ needs two grade elevens, which the profile cannot accommodate. A $6X$ forces its chosen marks to select at most three $X$ in their own terminals, below every profile. At a $5X+A$ mark $a$, its five chosen $X$ must each use $4X+V+C$, choosing $a$, the remaining outside $X$ $r$, and two co-root $X$. At $a$ the omitted $J,V$ exhaust the shortage, so the sole mate of $V$ is either in those five $X$ or is $A$. If it is $A$, each of the five needs an old high among $a,r$, exceeding their four high-degree slots. If it is one of the five $X$, the other four each need an old edge to $a$ or $r$ and exhaust those slots. All four are then barred alongside $a,r$, leaving too few co-root choices. Finally if every terminal uses $4X+V+C$, the shared $V$ leaves at most one shared $X$ at a chosen mark. The [four-choice overlap lemma in Lean](Order67TerminalOverlap.lean) rules this out on seven marks. Thus both lower eights must be $V$.
 
 For two $V$, $q\ge z$, $\Delta\ge u+q$ and $\Delta\le2+z$. Splitting the deficit among at most two positives gives the following profiles. Here $D=(10,6)$ and $P=(11,5)$.
 
@@ -18093,6 +18093,36 @@ The [two-$V$ replay](Order67FourteenHighSevenXTwoV.py) chooses a marked root in 
 | $3X+V+A+C$ | 1 | 19,572 | 3,575 | 9,691 |
 
 Every completed graph lacks a root-compatible terminal at some other mark. An independent SAT encoding with the high-edge and pairwise shared entrant constraints also rejects all seven root profiles. Thus exactly seven $X$ leaves no $Y$ and at most one further eight-spoke high.
+
+#### The sole further eight-spoke high cannot be $J$
+
+Now suppose the only lower eight is $J=(8,8)$ and there is no $Y$. If a terminal chooses $J$, grade 60 requires at least two grade elevens, spending at least four deficits. Its only profile is $3X+J+2C$. Otherwise the omitted $J$ leaves at most two deficit units. Splitting them among the choices gives these profiles.
+
+| Chosen highs | Deficit | High shortage | High excess |
+|---|---:|---:|---:|
+| $6X$ | 0 | 4 | 0 |
+| $5X+A$ | 1 | 3 | 0 |
+| $5X+D$ | 2 | 2 | 0 |
+| $5X+C$ | 2 | 2 | 1 |
+| $4X+2A$ | 2 | 2 | 0 |
+| $3X+J+2C$ | 4 | 0 | 0 |
+
+Only $5X+C$ has excess raw grade, and the omitted $J$ already spends both shortage units at deficit two. Hence its one unit of raw slack is high excess. The exact-grade rows have no excess, so in every row low contacts can give no further excess.
+
+If a mark chooses $J$, it has exactly two high crossings at every omission. Comparing its support with any support omitting $J$ gives equal-size support differences. The latter cut receives shortage two on $J$ and has at most one excess, so the two totals cannot agree. Thus every mark would use $3X+J+2C$, making 42 exclusive lows among the seven marks. The foreign-cover contradiction for $C$ at 42 from the preceding section applies. A $6X$ also fails: every chosen $X$ can have at most two co-root $X$ choices in its own terminal and only the first mark from outside, whereas all remaining profiles require at least four $X$.
+
+The [sole-$J$ replay](Order67FourteenHighSevenXSoleJ.py) drops $J$ from the high graph after charging its two mandatory shortages. The other thirteen highs are ordered by root membership and type as in the two-$V$ replay. Complete every root cut and test the other six marks for supports with the requisite degrees, grade and crossing counts. In simultaneous support choices a selected mark may share at most two choices of type $X,A,C$ with the support selecting it. A chosen positive of these profiles has a type determined by its high degree, and the replay imposes no ordinary low-edge property at $D$.
+
+For each simultaneous assignment, try all unordered pairings of the four entrants at each mark. A discarded low is bare to its mark and to any entrants of type $X,A,C$. The forced bare neighbors of a low form an independent set in the bare graph, number at most five, and intersect any support in at most two vertices. If a low is bare to a second mark and would meet a chosen high or overfill a high omission there, it must be discarded there too. The search merges its current group with either swap at the second mark, keeping at most one swap per mark in each group. Any genuine grouping supplies one of these merges at each forced step. This test leaves optional mergers and any unforced contacts unrestricted.
+
+| Root | Cuts | Completed graphs | No terminal at some mark | No simultaneous choices | No low grouping |
+|---|---:|---:|---:|---:|---:|
+| $5X+A$ | 196 | 24,269 | 24,268 | 0 | 1 |
+| $5X+D$ | 54 | 2,318 | 2,318 | 0 | 0 |
+| $5X+C$ | 122 | 1,873 | 1,873 | 0 | 0 |
+| $4X+2A$ | 387 | 4,506 | 4,496 | 4 | 6 |
+
+This excludes $J$. If a further eight-spoke high exists with exactly seven $X$, it is $V=(9,8)$.
 
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
