@@ -1,7 +1,7 @@
 """Apply the audited discarded-low row relaxation to the seven-A projections."""
 
 from collections import Counter
-from itertools import permutations
+from itertools import groupby, permutations, product
 from json import dumps
 from sys import argv
 
@@ -20,7 +20,14 @@ def colored_key(graph, a_mask, d_vertices):
             d: ROWS.mask(i for i, a in enumerate(order) if graph[d] & (1 << a))
             for d in d_vertices
         }
-        for d_order in permutations(d_vertices):
+        sorted_d = sorted(d_vertices, key=a_masks.__getitem__)
+        prefix = tuple(a_masks[d] for d in sorted_d)
+        if best is not None and prefix > best[:len(d_vertices)]:
+            continue
+        # The first part of the key is minimized by sorting the A-neighbor masks.
+        groups = [tuple(group) for _, group in groupby(sorted_d, a_masks.__getitem__)]
+        for blocks in product(*(permutations(group) for group in groups)):
+            d_order = sum(blocks, ())
             d_masks = tuple(
                 ROWS.mask(i for i, e in enumerate(d_order) if graph[d] & (1 << e))
                 for d in d_order
@@ -29,7 +36,7 @@ def colored_key(graph, a_mask, d_vertices):
                 ROWS.mask(i for i, d in enumerate(d_order) if graph[w] & (1 << d))
                 for w in W
             )
-            label = (*[a_masks[d] for d in d_order], *d_masks, *w_masks)
+            label = (*prefix, *d_masks, *w_masks)
             if best is None or label < best:
                 best = label
     return best

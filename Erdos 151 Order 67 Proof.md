@@ -10530,7 +10530,87 @@ The replay asserts the high counts above and the canonical counts for each shape
 
 Reproduce the result with `python -B Order67FourteenHighElevenSixACheck.py` and `python-sat==1.9.dev15`. Passing `glucose42` chooses the second solver.
 
-With three lower-degree highs and $A$ present, the cases with four or five $A$ remain.
+###### Excluding the five-$A$ case
+
+Assume the order-67 $K_4$-free setting with no safe fourteen-set, fourteen highs, independence eleven, and maximum bare degree nine. The previous eight-spoke exclusion gives $c\le7$ at every high, where $c$ is the number of low bare neighbors. There are five highs of type $A=(9,7)$, six other degree-nine highs $D$, and three highs $W$ of bare degree below nine. The types $A$ and $T=(9,6)$ are pure, and $(9,5)$ has only bare ordinary low edges.
+
+Use the established marked $A$ probe. It reaches a terminal eleven with six degree-nine highs, keeping its two original high neighbors and five original low neighbors. Its bare sum is 79 and all excess five is at the mark. Every high neighbor of an $A$ has degree nine in the bare graph. Write $d$ for the number of chosen $D$ and $\delta=\sum(7-c)$ over chosen highs. Each omitted high receives at most two high bare crossings, and the marked one gets exactly two. The total shortage among the omitted highs is $4-\delta$. The chosen $D$ supply $2d+\delta$ bare high crossings. At least $2+\delta$ must go to $W$, because chosen $A$ miss $W$ bare and those three omissions nominally need six crossings. Thus chosen $D$ send at most $2d-2$ high crossings to the grade-nine core. In particular $1\le d\le4$, and $d=1$ is impossible here because it would choose five $A$ other than the mark.
+
+**At least one terminal chooses four $D$**
+
+If all terminals have $d=2$, the terminal at every mark chooses the other four $A$. Thus $A$ is ordinarily independent, and each of its two bare high neighbors belongs to $D$. Those two neighbors are chosen at its own probe and must miss the other four $A$ by independence. The parent pairs of the five $A$ are consequently disjoint, requiring ten $D$ where there are only six. So a terminal has $d\ge3$.
+
+Suppose no terminal chooses four $D$. Every terminal chooses three or four $A$ while omitting its mark. The bare graph on the five $A$ has maximum degree two and consists of paths and cycles, with isolates counted as paths of order one. Its independence is half of five plus half the difference between the number of odd paths and the number of odd cycles. If its independence were three, an odd path would exist, and every independent three-set would include the unique largest parity of that path. Its vertices could not be omitted at their own probes. Thus the independence is at least four. There can be at most two bare edges inside $A$, since all such edges meet the single vertex outside an independent four. Two disjoint edges and an isolate have independence only three. The possibilities on $A$ are therefore the edgeless graph, an edge with three isolates, or a three-vertex path with two isolates.
+
+In the edgeless case, at a terminal with $d=3$ the chosen three $A$ each have a pair of neighbors among the three omitted $D$. Those six incidences fill both capped crossing slots at every omitted $D$. Hence the three parent pairs are distinct and pairwise intersect. At the probe of any one of these three $A$, its two own parents must be chosen, making the other two of the original three $A$ unavailable. There are only two other $A$ to choose from, which cannot give the required three or four.
+
+In the edge with three isolates case, a probe at an isolate cannot have $d=2$, which would choose both ends of the edge. Its $d=3$ terminal must choose both other isolates as well as one endpoint. Since it retains the marked isolate's two parents, neither chosen isolate can share a parent with it. Probing each isolate shows the three parent pairs are pairwise disjoint. But selecting both of the other isolates would require omission of their four distinct parents, whereas $d=3$ omits only three $D$.
+
+Finally write $a-b-c$ for the path and $x,y$ for the two isolates. At a probe of $x$ or $y$, $d=2$ is impossible because the whole path could not be chosen. At $d=3$ the other isolate and the endpoints $a,c$ must be chosen. The two isolate parent pairs are therefore disjoint, and each endpoint's single $D$ parent lies outside both pairs. In an isolate probe the omitted $D$ include the two parents of the other isolate and the parents of $a,c$. There are only three omissions and neither endpoint parent lies in the other isolate's pair. Hence $a,c$ share one $D$ parent. At the probe of $a$, $d=2$ again fails because it would choose the adjacent $b,c$. Its $d=3$ terminal must retain $b$, so it must take both isolates as the other two $A$. Their disjoint parent pairs prevent this. The contradiction completes the exclusion of largest $d=3$.
+
+**Bare low edges and discarded spokes**
+
+Every grade-nine high selected in an $A$ terminal has only bare ordinary low edges. The only type requiring a check is $(9,4)$: if any chosen $D$ has $c\le4$, $\delta\le4$ and the other positive deficits force $d=2$, $c=4$, and the other chosen $D$ to be $T$. The $(9,4)$ high has five bare high neighbors. Its chosen pair can send at most two grade-nine crossings, so this high sees all three $W$ and exactly two grade-nine neighbors. The chosen partner $U$ is adjacent bare to all three $W$ and has no grade-nine high neighbor.
+
+An extra ordinary nonbare low of the $(9,4)$ high would append to its bare nine. This ten has five old high neighbors including three $W$, with $B\le67$ against excess seven. Its eleven successor has centered excess at least six, hence needs seven highs since at six $B\le79$. Then it keeps all five old high neighbors, so $B\le80$. But $U$ is omitted and sees all three $W$, adding an excess unit beyond the centered six. This fails the floor 74 and rules out the extra ordinary low. This does not require any low-edge bound at a $D$ that is never chosen.
+
+Both enlargements in an $A$ probe replace one old low by two new highs, as the number of highs grows from two to six. These four entrants are all low-bare. Each discarded low therefore sees its two entrants bare, and cannot see a third chosen high because all excess lies at the mark. Each entrant has exactly one bare contact to the marked $A$'s old low neighborhood. It misses all retained lows by independence, and cannot also see the other discarded low by the cap of two selected bare contacts there. The two original high spouses already miss all old low neighbors, as they are in a bare neighborhood together. This supplies the low-edge and discarded-row premises afresh for five $A$.
+
+**The high projections and row replay**
+
+The [five-$A$ check](Order67FourteenHighElevenFiveACheck.py) uses the now parameterized high generator from the seven-$A$ case. Fix a realized terminal with $d=4$ as proved above. Normalize by its two chosen and three omitted $A$, its four chosen and two omitted $D$, and its three omitted $W$. The four chosen $D$ are all $T$ and $\delta=4$, so each omitted high has two high crossings. Consequently every bare edge inside $A$ crosses the chosen-omitted split. Each $A$ has two high neighbors in total, and its residual parent edges to $D$ likewise cross the split. The omitted $D$ may have an edge to each other. Neither can have a grade-nine neighbor among omitted $A$ since the omitted $A$ already have their full two high crossings.
+
+The generator uses the least bipartite $A$ incidence matrix under relabeling inside the chosen and omitted parts. It fills the $A$ high degrees and enumerates all edges from chosen $D$ to the two omitted $D$ that give each two total high crossings after counting its chosen $A$ contacts. It completes the three high neighbors of each chosen $D$ through three rows of size two at $W$, normalized by ordering their neighbor masks. The selected $D$ can be ordered by their grade-nine masks followed by their target high degrees. It finishes by allowing the single possible edge between the two omitted $D$, and every permitted set of their edges to $W$ subject to each omitted $D$ having high degree at least three. No other projected high edges are possible. It rejects any high triangle.
+
+As in the earlier replays, edges inside $W$ are dropped and each $W$ is allowed bare degree eight when applying upper bounds. These changes do not affect the $A$ probes, which choose only grade-nine highs. They loosen the independence and raw $T$ tests. In the effective cap, dropping a crossing $W$–$W$ edge decreases the chosen high deficit by one and increases omission shortage by at most one. The changes cannot invalidate an actual support, and $8-h_W$ for projected high degree $h_W$ still bounds actual low degree.
+
+Every $A$ probe is tested using its old high spouses, six grade-nine highs, deficit at most four and at most two bare high crossings at each omission. A $T$ with at least two high neighbors in $W$ has a probe reaching eleven with seven highs, all three old high spouses and four old lows. In a ten with at most four highs the raw cap is 66 against excess at least six, and at five highs the two old $W$ make the cap 68. At eleven, at most five highs give raw cap 75 against excess at least five, and six highs keep at least one $W$, giving cap 78. Thus only seven-high options need the raw and effective $T$ tests from the previous replay.
+
+For each path and cycle ordering of $A$, the colored key records the $D$ masks into $A$, their masks into $D$, and the sorted $W$ masks into $D$. This information specifies the entire projected graph for each ordering. The key is the least tuple across the orderings, with the component traversals supplied by the eight-$A$ replay. To find the least key it suffices to sort $D$ by their masks into $A$ and permute only within equal-mask groups. Any other ordering has a larger leading block of the tuple, so cannot be the minimum. This takes exactly one representative of every colored high graph type surviving the filters.
+
+| Bare graph on $A$ | Initial normalized graphs | After $A$ probes | After $T$ probes | Colored representatives |
+|---|---:|---:|---:|---:|
+| $C_4+P_1$ | 116 | 116 | 17 | 7 |
+| $5P_1$ | 1176 | 27 | 15 | 2 |
+| $P_2+3P_1$ | 2128 | 50 | 0 | 0 |
+| $2P_2+P_1$ | 6210 | 132 | 22 | 7 |
+| $P_3+2P_1$ | 4266 | 95 | 59 | 14 |
+| $P_3+P_2$ | 1660 | 42 | 8 | 3 |
+| $P_4+P_1$ | 740 | 20 | 2 | 1 |
+| $P_5$ | 147 | 7 | 2 | 1 |
+| Total | 16443 | 489 | 125 | 35 |
+
+The check applies the row screen from [the eight-$A$ replay](Order67FourteenHighElevenEightARows.py) with the explicit mask for the five $A$. Use one realized terminal at every $A$ and record just the union of their discarded lows as bare high neighbor masks. Each mask has at least three and at most five contacts and is independent in the projected bare high graph. Two distinct recorded lows cannot have identical masks: where one is discarded, both would share the mark and two chosen entrants, making both discarded there and contradicting the exactly-one shared low at an entrant.
+
+The formula chooses one high support at each mark. It gives each entrant exactly one marked represented low row that sees it, enforces at most two chosen contacts on any represented low, and caps each high's incidences with the represented rows. Any represented old marked row with zero selected contacts is retained because every discarded row sees its entrants. The resulting incidences from retained rows at unmarked omitted highs obey their high-crossing shortages. At a $T$ probe at most two and four of the represented old marked rows can be discarded and retained respectively, and a row seeing a chosen high must be discarded. The formula counts excess at represented outside lows with more than two selected high contacts, and excess from represented retained low contacts to omissions already saturated by their high crossings. These contributions arise at distinct outside vertices. Ignoring other possible excess weakens the condition, as does removing $W$–$W$ edges from the projection. Thus every actual graph would give a satisfying assignment of this row formula.
+
+The check asserts the normalized and colored totals and requires UNSAT on each of the 35 representatives. It passes with both CaDiCaL 1.9.5 and Glucose 4.2 in PySAT. This closes five $A$ with three lower-degree highs.
+
+Run `python -B Order67FourteenHighElevenFiveACheck.py` with `python-sat==1.9.dev15`. Passing `glucose42` chooses the second solver.
+
+###### Excluding the four-$A$ case
+
+There are four $A$, seven other grade-nine highs $D$, and three lower-grade highs $W$. If no marked $A$ terminal chooses four $D$, every terminal must choose exactly three $D$ and all three other $A$. Then $A$ has no internal bare edge, as any such edge would be selected in the terminal marking a third $A$. Every $A$ has two bare high neighbors, both in $D$. They are retained at its terminal and so cannot have an edge to any other $A$. This would require eight distinct vertices in $D$. Hence some terminal has $d=4$.
+
+Again every selected grade-nine high has only bare ordinary low edges. For $d\ge3$ the pointwise positive deficits and $\delta\le4$ require $c\ge5$ at each selected $D$. A $d=2$ terminal that chooses a $(9,4)$ high must choose a $T$ alongside it. The pair can send at most two crossings into the grade-nine core, so the $(9,4)$ high sees all three $W$ and its partner sees only those three highs. A nonbare extra low at the $(9,4)$ high would append to a ten with all three $W$, $B\le67$, and centered excess seven. At eleven at least seven highs are needed against centered excess at least six. With seven it retains all three $W$, so $B\le80$ and the omitted partner adds another excess unit. This rules out the extra low and verifies the discarded-low premise.
+
+Normalize a $d=4$ terminal by its two chosen and two omitted $A$, its four chosen $D$ of type $T$, its three omitted $D$, and its three omitted $W$. As before its deficit is four and every omitted high receives exactly two crossings. All bare edges inside $A$ cross the cut. The same generator fills the degree of each chosen high and makes every possible triangle-free completion at the three omitted $D$. Edges inside $W$ are deleted as in the six- and five-$A$ replays. The marked $A$ and $T$ tests give the following counts.
+
+| Stage | Count |
+|---|---:|
+| Normalized high projections | 253032 |
+| After the marked $A$ tests | 1110 |
+| After the marked $T$ tests | 48 |
+| Colored representatives | 5 |
+
+The representatives have four edgeless graphs on $A$ and one $P_3+P_1$. A further necessary test uses the same retained lows with another high support. Let $S$ be the proposed six-high terminal support at a mark $a$, and let $L$ be the five old lows it retains. Any high omitted from $S$ other than $a$ with two high crossings into $S$ misses $L$ bare, since all excess is at $a$. If that omitted high is grade nine with $c\ge5$, its ordinary low edges are all bare, so it misses $L$ ordinarily too.
+
+The replay considers another set $S'$ of six grade-nine highs including both old high neighbors of $a$. Choose each member either from $S$ or from the eligible omissions just described. Require that $S'$ is independent in the bare graph. If it chooses a new high that need not be pure, require each other member of $S'$ to be pure. Otherwise all the possibly nonpure members come from $S$ and are ordinarily independent among themselves. In either case every pair involving a pure vertex misses ordinarily because it misses bare. Thus $S'\cup L$ is ordinarily independent and has size eleven. Its bare sum is at most 79 and its centered excess at least five, from the seven retained bare neighbors of $a$. If any other omitted high receives more than two high crossings from $S'$, the effective floor 74 fails. Such an alternative therefore excludes the original option $S$.
+
+The alternative-support test excludes the four edgeless projections. The discarded-low row formula for $P_3+P_1$ is UNSAT in CaDiCaL 1.9.5 and Glucose 4.2. Run `python -B Order67FourteenHighElevenFourACheck.py` with `python-sat==1.9.dev15`, or pass `glucose42` to use the second solver. [Four-$A$ replay](Order67FourteenHighElevenFourACheck.py)
+
+Every marked $A$ terminal uses at least two other $A$ because $d\le4$. The earlier exact-three exclusion and the exclusions from four through ten leave only eleven $A$. In that case every $A$ has two bare neighbors in $A$ and every terminal chooses six $A$. The bare two-regular graph on eleven vertices has independence at most five by the degree count, so that last case also fails. At fourteen highs, independence eleven and maximum bare degree nine, the presence of $A$ forces at most two highs of lower bare degree. [Lean two-regular bound](Order67HighTerminals.lean)
+
 
 
 
