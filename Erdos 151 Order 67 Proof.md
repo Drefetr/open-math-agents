@@ -12199,7 +12199,145 @@ At $g=0$ the verified six-neighbor bound for every $X=(8,6)$ spoke applies to th
 
 Run `node Order67FourteenHighTenFourSpokeCheck.js --seven=0 --x-cap --refine --strong-refine --early --short-bare --cut-upper --private-pairs --mate=4`.
 
-One possible route for a sole $D$ is to mark six low bare spokes $C_u$ of a $T$ or $X$. The low six cannot be local in $G[L]$: its 47 outside lows need at least 82 incidences against the degree cap 78. Grow to a low seven retaining at least five old spokes. If it is local in $G[L]$, its outsiders need at least 78 incidences, so at least five highs miss it and a nonadjacent pair can append to nine. That nine needs a ten successor retaining at least four old spokes, since sole $D$ and at most two highs give $B\le54$ against excess at least three. Otherwise grow the low seven to eight retaining at least four old spokes. Its order-eight ordinary budget is two, so it grows again unless it retains exactly four and attains the full ordinary bounds. In that exceptional case all low anchors have ordinary degree 13, every private fiber has two adjacent ordinary private vertices, and the ordinary center accounts for all excess. In particular all 16 private vertices are in the bare residual, because no bare private holder can share a clique. A near-saturated or saturated bare private group cannot permit two ordinary private residuals at that anchor, so every bare private group has size at most four. The effective bound $B-E\le38$ gives $z\ge24$. This local-eight exception has not been ruled out here.
+###### Two nonadjacent four-spoke degree-ten highs
+
+Use `--second-d` with the same replay. Label $q$, the other $D$, as the first vertex of $W$, at index 7 when the marked hub is index 0. This breaks only the residual column symmetry, preserving all permutations of the other six columns. The existing exact star profile and low-edge/ordinary refinements are checked at $p$. Every completion is required to give $q$ exactly six high bare neighbors and the exact grade ten. A partial completion can terminate when its current degree already exceeds six or its maximum with all remaining potential edges is below six. Check the exact bare-ten inequalities at $q$ as well, with four low spokes and center excess eight. The speculative downgrade process preserves this exact grade. A speculative residual vertex of high bare degree six bare-adjacent to $q$ cannot have grade ten, by the adjacent $D$ exclusion. At the strong ordinary test, $q$ is treated as exact and pure, can never be an ordinary nonbare extra, and is charged its bare-ten ordinary budget in addition to the original mark's. Other grades and candidate adjacencies are upper relaxations as before. The replay allows a $P$ to be a spoke of a $D$ at this stage.
+
+Use the above flags other than --mate=4, then --second-d --eta=N to partition $\eta=\sum_{s\in S_p}(6-c_s)$.
+
+| $\eta$ | Exact profiles | Cuts | Completions | Bare passes | First ordinary passes | Final optimistic completions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 6 | 2,051 | 1,645,022 | 705 | 705 | 1 |
+| 1 | 21 | 23,450 | 2,521,125 | 408 | 408 | 14 |
+| 2 | 58 | 127,062 | 6,993,126 | 1,077 | 1,067 | 25 |
+
+###### Closing the zero-deficit pair
+
+The single $\eta=0$ cut has exact $S_p$ of type $F+5T$. Its high masks in the replay's index order are
+\[
+ (126,1,385,641,1153,2305,4609,14364,8228,8264,6160,1184,1216,896).
+\]
+The $F$ is index 1 and the other $D=q$ is 7. All six other members of $W$ have high bare degree three and optimistic grade nine. Thus if any is an ordinary nonbare neighbor of the $F$, its actual grade is at most eight: at grade nine it would be pure $T$. Vertex $q$ has three bare crossings into $S_p$. Of the other six residual highs, 8 and 9 have two such crossings, 10, 11 and 12 have one, and 13 has zero. Further, 11, 12 and 13 are bare neighbors of $q$, and 10 is bare to both 11 and 12.
+
+Write $\ell$ for the ordinary low degree of $F$. It is at most eight: two nonadjacent ordinary extra lows would append to its bare seven to make nine with one high and centered bare excess five. That nine cannot be local, and a ten successor with at most three highs fails against four centered bare excess. So the extra lows form a clique of order at most two. At the bare ten of $p$, five $T$ cost 25, the center costs eight, and $q$ supplies at least one ordinary excess. Thus $13-d_G(F)$ plus any excess from the additional ordinary high contacts of $F$ is at most two. If $m$ of its ordinary extra high neighbors lie in $\{10,11,12,13\}$, then $\ell+m\ge10$. Indeed all extra high neighbors must lie in $W$ and cannot include pure $q$, while each of 8, 9, when an extra, contributes one standardized ordinary excess after its two fixed bare contacts.
+
+- At $\ell=6$ the $F$ needs all four extras 10 through 13. They are not bare-independent, so cannot all be ordinary neighbors of $F$ via nonbare edges.
+- At $\ell=7$ at least three are required. The only bare-independent triple there is 11, 12, 13. These three are ordinarily independent as bare neighbors of $q$, and would append to the bare seven of $F$ to make a ten with $p$ and three grade-at-most-eight highs. Its raw sum is at most 64 and it has excess at least five, impossible.
+- At $\ell=8$ there are two adjacent ordinary extra lows. There are at least two residual high extras from the named four, so one of them, $z$, is bare to $q$. The $K_4$ condition forces $z$ to miss at least one of the two extra lows, say $x$. The pair $x,z$ appends to the bare seven of $F$, giving nine with two highs and centered bare excess five. It cannot be local, and a ten successor with at most three highs likewise fails. At four highs it keeps $p,z$ and adds two more, excluding $q$ because $qz$ is bare. The high sum is at most $10+8+9+9=36$, below the 37 required against four centered bare excess. This is a contradiction.
+
+Therefore a $D$ with a second $D$ has selected deficit at least one.
+
+###### Positive low deficits at two nonadjacent four-spoke highs
+
+For $\eta=1,2$, use the two marked cut outputs already listed. The exact-grade replay `Order67FourteenHighTenFourSpokePairGradesCheck.js` reads one such full JSON dump. It preserves the grade of $p,q$ and every selected high of the original star, enumerating all other grades down to $\max(6,h)$ at their fixed high bare degrees $h$. A partial grade assignment is rejected if either marked bare ten already fails at the remaining optimistic grades. For a complete assignment retest each exact grade-nine bare nine or permitted higher successor and every grade-ten bare ten. Derive ordinary low ceilings by the ordinary extra-low tests and the upper bound 11 at grade nine or ten at grade eight with $h=2$. The types $X$ in either marked D star have only bare ordinary low edges. At known low-good high vertices, an ordinary nonbare high neighbor requires a second ordinary extra high adjacent to it, since a nonbare edge must have an ordinary triangle and a bare spoke cannot witness that triangle. If the bare cut disallows such a pair, this low-good vertex is pure. Use the old adjusted low sum and ordinary intrinsic bounds at every grade-ten mark. These ordinary counts do not require discovering all actual ordinary edges.
+
+The exact ordinary high replay `Order67FourteenHighTenFourSpokePairOrdinaryCheck.js` adds each possible ordinary nonbare high edge, excluding forced pure endpoints, every ordinary triangle containing a bare edge, and $K_4$. For each actual high completion, recalculate ordinary degree caps given its high ordinary degrees. An ordinary extra edge requires another extra witness. A grade-nine or grade-eight with $h=2$ cannot have two nonadjacent extras, so if the ordinary graph already gives two high extras, they must be adjacent. Retest the ordinary and bare local probe inequalities with the now known ordinary high crossings. At grade seven or eight its bare neighborhood must grow to a nine or ten, by the ordinary private budget of order eight. Additionally every independent subset of at most three known ordinary high extras can append to its bare neighborhood. Those enlarged sets must pass the same probing, with centered ordinary incidences lower-bounded by all retained original neighbors. If appending two low extras is numerically impossible, then all extra lows are pairwise adjacent. If additionally some known high extra cannot append with a nonadjacent extra low, that high extra must see every extra low. There can be only one extra low then, by the ordinary $K_4$ condition. Reiterate these ordinary low ceilings, keeping only complete ordinary high graphs that pass. Each emitted ordinary adjacency array is copied before returning to backtracking.
+
+| Selected deficit | Exact grade assignments after the two initial raw constraints | Bare passes | Ordinary grade passes | Exact ordinary H completions | Final ordinary H completions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,008 | 14 | 7 | 47 | 5 |
+| 2 | 957 | 26 | 23 | 1,901 | 2 |
+
+All seven final rows have exactly two grade-ten highs (both $D$), and all ordinary high edges are bare. All but one high are pure by the exact ordinary low ceilings and the lack of ordinary nonbare high edges. The possible impure high $s$ has grade seven, $h_s\le3$, and is a spoke of both $D$ hubs. Both bare-ten stars already exhaust their available bare excess with the centered and known high excess, so any low row meets each selected high star in at most two bare contacts. Also any omitted high at a star with $k$ bare high crossings to its selected high part has at most $(2-k)_+$ bare contacts from that star's four selected bare lows. Apply this as in the preceding zero-one low-incidence proof.
+
+Necessity of the ordinary-budget lower bound on $\ell_s$ follows at either bare ten from ordinary intrinsic costs of all the pure spokes, the ordinary degree defect $13-d_G(s)$, and the centered plus bare high unmarked excess. Other losses can only tighten it. The ordinary extra low link at $s$ has independence at most two, because a nonadjacent independent triple would append to its bare seven, giving maximum ten with at most three highs and centered bare excess five. Its order is at most five by $R(3,3)=6$. For every exact $T$, its bare nine has no local possibility. If at most one degree-ten high appears it fails raw. If both appear, then a lower than nine third grade fails raw, and any grade-nine third high is pure by the exact ordinary caps, leading to ordinary cost $4+4+5+7>19$. Thus every $T$ needs a maximum ten retaining all three old high spokes and five low spokes. Otherwise at most four highs give $B\le68$ and centered excess is at least six. Both newly selected highs are ordinary private to the one discarded low, and their union of ordinary contacts to the six marked low bare spokes is precisely that common discarded low.
+
+The SAT replay `order67_fourteen_high_ten_four_spoke_pair_incidence_check.py` accepts the two exact ordinary-H JSON dumps at $\eta=1,2$. It represents low rows by an independent mask of high ordinary neighbors and its bare submask. All incidences are bare except possibly at $s$. The bare column sums are exact. The ordinary count at $s$ is bounded as above. For each exact $T$, enumerate every permitted high support of its necessary ten successor, checking both marked bare raw and effective budgets. Exactly one support must be chosen. If a support is chosen, impose the common discarded low condition and the individual bare overlap upper bounds with omitted highs, charging their known high crossings before the allowed raw excess. CaDiCaL 1.9.5 and Glucose 4.2 both give zero feasible incidence tables out of seven. This closes $\eta=1,2$ at every $D$ that has a second $D$.
+
+###### Closing the remaining two-four-spoke cases and degree-ten adjacency
+
+For the two nonadjacent D marks at $\eta=3,4,5$, append --strong-x to the earlier replay. This flag uses the unconditional ordinary degree cap ten at grade eight with two high bare neighbors. It also charges a missing private-place unit in each local-nine or local-ten ordinary budget for a selected low-good high which cannot have two private vertices. That high's two private holders would have to be nonbare ordinary high extras, both from zero-bare columns of the selected support. Neither candidate may be an exact pure vertex, have a bare common neighbor with its proposed anchor, or already share a known bare adjacency with another selected high. Their mutual edge cannot be bare or have a common bare neighbor. If no possible pair satisfies these tests the private capacity is one. To keep the correct ordinary cost, the probe also distinguishes known pure high vertices and uses ordinary intrinsic cost $14-b$ there. Finally the obtained cutoff on zero-deficit profiles and the pure/degree-eight intrinsic lower bound can be applied at the cut itself. Neither of those early filters rejects any real star.
+
+| $\eta$ | Exact profiles | Cuts | Triangle-free completions | Bare passes | Basic ordinary passes | Optimistic survivors | Exact grade trials | Exact bare passes | Ordinary grade passes | Exact ordinary H completions | Final exact H survivors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 140 | 447,088 | 11,212,963 | 3,365 | 3,315 | 29 | 815 | 45 | 37 | 6,025 | 1 |
+| 4 | 293 | 933,853 | 6,373,080 | 3,068 | 3,024 | 8 | 704 | 12 | 6 | 80 | 0 |
+| 5 | 562 | 943,573 | 2,894,613 | 2,086 | 1,962 | 11 | 2,008 | 32 | 11 | 18 | 0 |
+
+The one row at $\eta=3$ has the same shape conditions as at $\eta=1,2$: two D, the bare graph is its ordinary high graph, only one potentially impure grade-seven high shared by both stars, and the two D raw allowances saturated by known excess. Use the previously described incidence test on that one row. CaDiCaL and Glucose both report zero feasible incidence tables. This closes all six deficit values, hence no second D exists.
+
+The adjacent D–P case uses the original replay without --strong-x and with --mate=5 (rather than --mate=4). It tries 757 profiles, 370,471 canonical cuts, and 90,678,921 triangle-free completions. There are 1,014 bare passes, 985 first ordinary passes, and 24 final optimistic completions. Use `Order67FourteenHighTenFourSpokePairGradesCheck.js` with --adjacent-p on this dump. The marked P is now the exact P in the D star, not a W column. The two exact bare-ten grade constraints and exact grading leave 24 bare passes among 1,520 assignments, and six ordinary grade passes. The same exact ordinary-high replay tests six completions, leaving two.
+
+The two exact remaining rows have adjacent $p=D,q=P$, six high bare spokes $q+X+2T+2U$ at $p$, and all ordinary high edges bare. All highs except the two named $U$ have ordinary low upper bound equal to $c$ and hence are pure. Each $U$ with two or fewer ordinary extra lows has ordinary degree at most ten; exact replay gives that cap. At the bare ten of $p$, $q$, $X$, and two $T$ cost $4+6+10$, and the centered ordinary cost is eight. If either $U$ is pure it costs six, and even the other $U$ at its favorable degree ten costs three, exceeding 36. Hence both are impure with precisely two adjacent ordinary extra lows. Their only ordinary extras are low since the complete high graph is bare.
+
+Use the same low-incidence replay with --adjacent-p for those two rows. It represents every low with an independent mask $A$ of high ordinary neighbors and its bare submask $B$, and imposes exactly two extra-low rows at each $U$. Every other high is pure. The bare low column sums are unchanged. For a D or P bare ten use the raw spare excess after counting the known high crossings, to bound each low's allowable bare crossing and each shared low neighbourhood with an omitted high. In a $T$ bare nine, at most one degree-ten high can be selected since p and q are adjacent, so it fails raw and needs a ten with exactly five highs. As before, the two new highs must have precisely one common ordinary low-neighbor contact jointly into $C_T$. All three original high spokes of $T$ are retained, along with five marked lows. The raw overlap bounds at each selected support are checked as before.
+
+At either marked $U$, an extra ordinary low appends to its bare eight and gives a nine with the original three high spokes, namely $p$ and two pure grade-nine highs. The ordinary intrinsic and centered costs $4+5+5+7=21$ rule out locality. At most four highs at ten give $B\le67$ (at most one degree-ten high) against centered excess at least five, so the successor retains all three old highs and adds a pair while dropping one low. There are two allowed modes. If it drops an old marked low, it keeps the appended extra low, retains four marked bare lows, and the two new highs jointly see exactly the one discarded neighbor in $C_U$. The retained extra low must miss both new highs. If it drops the appended extra low, it retains all five marked bare lows, the two new highs miss $C_U$ entirely, and they both see the discarded extra low. Try every possible high pair and both modes, testing bare packing with the corresponding retained low and excess bounds. Guard the resulting low-overlap constraints by possible terminal choices. For each used $U$ ordinary nonbare row, a clause requires at least one of these choices consistent with the row's ordinary high adjacency. Actual terminal choices for the two extras of each $U$ satisfy all clauses.
+
+Both CaDiCaL 1.9.5 and Glucose 4.2 report zero feasible incidence tables out of two. Thus $D$ cannot have a bare $P$ neighbour. Purity rules out any ordinary edge between them. Combined with the D–D exclusions, there is exactly one $D$ and it has no degree-ten neighbour, ordinary or bare. Every $P$ needs a bare degree-ten neighbour by the pure raw bound at its own bare ten, so if any exist they form an induced high bare subgraph with minimum degree at least one entirely in $W$. Any remaining $P$ belong to the seven highs outside the star.
+
+The cut, grading and ordinary-incidence replays can be run as follows.
+
+```powershell
+$replayFlags = @('--seven=0','--x-cap','--refine','--strong-refine','--early','--short-bare','--cut-upper','--private-pairs','--dump')
+foreach ($deficit in 0..5) {
+  $extraFlags = @()
+  if ($deficit -ge 3) { $extraFlags = @('--strong-x') }
+  node Order67FourteenHighTenFourSpokeCheck.js @replayFlags --second-d "--eta=$deficit" @extraFlags > "order67-two-d-$deficit.txt"
+  if ($deficit -gt 0) {
+    node Order67FourteenHighTenFourSpokePairGradesCheck.js "order67-two-d-$deficit.txt" > "order67-two-d-grades-$deficit.json"
+    node Order67FourteenHighTenFourSpokePairOrdinaryCheck.js "order67-two-d-grades-$deficit.json" > "order67-two-d-ordinary-$deficit.json"
+  }
+}
+node Order67FourteenHighTenFourSpokeCheck.js @replayFlags --mate=5 > order67-d-p.txt
+node Order67FourteenHighTenFourSpokePairGradesCheck.js order67-d-p.txt --adjacent-p > order67-d-p-grades.json
+node Order67FourteenHighTenFourSpokePairOrdinaryCheck.js order67-d-p-grades.json > order67-d-p-ordinary.json
+foreach ($solver in "cadical195", "glucose42") {
+  python order67_fourteen_high_ten_four_spoke_pair_incidence_check.py order67-two-d-ordinary-1.json order67-two-d-ordinary-2.json order67-two-d-ordinary-3.json --solver $solver
+  python order67_fourteen_high_ten_four_spoke_pair_incidence_check.py order67-d-p-ordinary.json --adjacent-p --solver $solver
+}
+```
+
+###### Five-spoke degree-ten highs outside the four-spoke star
+
+Any remaining $P=(10,5)$ lies outside the bare neighborhood of the unique $D=(10,4)$, in the set $W$ of seven unselected highs. There are either zero or between two and seven $P$, since every $P$ needs another degree-ten bare neighbor. For a $P=q$, let $s$ be its number of neighbors in the six high spokes $S$ of $D$, let $k$ count its $P$ neighbors, and let $L_q=\sum_{v\in S\cap N_b(q)}(9-b_v)$. The raw sum at its bare ten is at most $70+k-L_q$. The excess is at least $8+(s-2)_+$ because the omitted $D$ sees the $s$ chosen highs in $S$. Therefore
+
+$$
+k\ge 1+(s-2)_++L_q,\qquad s+k\le5.
+$$
+
+In particular $s\le3$. If there are two $P$, they are bare adjacent, each has four other high neighbors of grade nine, and their two sets of four are disjoint. At most five of those eight vertices can lie in $W$, so at least three are distinct grade-nine spokes in $S$. A triangle-free graph on $m$ vertices has total degree at most $2\lfloor m^2/4\rfloor$, which also limits the sum of the required $P$ neighbor counts.
+
+For each $m=2,\ldots,7$, fix $m$ residual columns as exact $P$ and cap all other residual grades by nine. Permute columns within the two blocks separately, enumerate every eligible cut and complete the residual bare graph. The exact high degree at each $P$ is five. During completion the remaining optional edges bound the possible mate count and high degree from above. When a $P$ neighborhood fills, its known high excess and optimistic bare sum must already allow floor 63. The ordinary bound above forces $e+z$ to cover the star deficit $\eta$ and the sum of the pure $P$ crossing shortages. For each spoke the ordinary low-edge cap bounds its maximum possible contribution to $e+z$. After completing the graph, test every marked bare ten, with the ordinary bounds and the established low-edge property of the $X$ spokes.
+
+All six positive multiplicities give zero survivors. The first two multiplicities have respectively 135 and zero completions through the raw bare and marked tests. Of the 135 at $m=2$, only 107 pass the first ordinary checks and none passes all refinements. The replay command uses the same flag array as above.
+
+```powershell
+foreach ($mateCount in 2..7) {
+  node Order67FourteenHighTenFourSpokeCheck.js @replayFlags --strong-x --skip-mates "--p-count=$mateCount"
+}
+```
+
+Thus if a four-spoke degree-ten vertex occurs, it is the only degree-ten vertex.
+
+###### The zero-deficit star of the sole degree-ten high
+
+At $\eta=0$ all six high spokes have $c=6$. Write $F=(7,6)$. The high bare sum must reach 51, leaving the six profiles
+
+$$
+6T,\quad 5T+X,\quad 5T+F,\quad 4T+2X,\quad 4T+X+F,\quad 3T+3X.
+$$
+
+The six pure $T$ cost thirty and the center costs eight, too much. In the profiles with only $T,X$, each spoke has only bare ordinary low edges. The ordinary contact bound forces every omitted high to have at least two ordinary crossings and forbids any two-vertex private slot at the high anchors. At $5T+X$ the $X$ alone costs at least three intrinsic ordinary units and one private unit, on top of the 25 at the $T$ and eight at the center, which fails.
+
+In $4T+2X$ both $X$ are impure of ordinary degree ten. A pure $X$ costs six ordinary units and the other costs at least three, which with the $T$ and the center would exceed 36. The bare crossing sum into $W$ is ten. Each $X$ adds two ordinary nonbare high edges, giving fourteen ordinary crossings and exactly two per omitted high. In $3T+3X$ one pure $X$ would leave at most one unit after the center and intrinsic costs, and the two remaining $X$ would each lose one private place. Two pure $X$ already exceed the intrinsic budget. Thus all three $X$ are impure of ordinary degree ten, and the nine bare crossings plus six additional ordinary ones require one omitted high of ordinary crossing three and all others of crossing two.
+
+The sole-degree-ten cut checks six profiles, 416 cuts and 10,294,422 bare completions, leaving 621 optimistic projections. On the 169 projections of the two multi-$X$ profiles, independently assign each $X$ its two nonbare high neighbors in $W$. Their mutual ordinary edge witnesses both extra edges and is nonbare. Test the exact ordinary crossing totals, the absence of triangles containing bare edges, and $K_4$-freeness. None passes. The 49 projections of type $5T+X$ already fail as above.
+
+For the other 403 projections, enumerate the ordinary extra link at the named $F$ and at an $X$ if present. The $F$ has at most two extra lows, which form a clique. Otherwise two nonadjacent extra lows would append to its bare seven, yielding a nine with one high and a ten with at most three highs, both below their raw floors at the mark. Its extra highs lie in $W$. Every vertex in the extra link has a neighbor in it, to witness its nonbare edge to $F$. The link is triangle-free. Try every such link with zero, one or two extra lows. Check the ordinary budget of the original star and every marked terminal requirement after appending any independent subset of up to three extras. These tests leave 12 choices on eight bare graphs, all with $5T+F$ and ordinary degree ten at $F$.
+
+Eight choices have one high extra $z$ at $F$ and two adjacent low extras. The $z$ has high bare degree at most four, so at grade nine it would be $T$ or $R$, both of which have only bare ordinary low edges. The nonbare $Fz$ would have no high witness at $F$ and no low witness at $z$. Therefore $b_z\le8$. By $K_4$-freeness $z$ misses at least one of the extra lows. Appending that low and $z$ to the bare seven of $F$ gives a nine with no local option. A ten requires four highs including $p,z$, whose high bare sum is at most $10+8+9+9=36$, below 37 against centered excess at least four.
+
+The other four choices have two high extras and one low extra. Each high extra already has two ordinary crossings to the original star, so neither is private at the $F$ slot. Its one nonbare low neighbor is the only vertex eligible for a two-vertex private fiber. Yet five pure $T$, the ordinary center and the intrinsic cost three of $F$ force two private holders at that slot. This excludes all twelve choices.
+
+```powershell
+node Order67FourteenHighTenFourSpokeCheck.js @replayFlags --sole-ten --eta=0 > order67-sole-d.txt
+node Order67FourteenHighTenFourSpokeSaturatedXCheck.js order67-sole-d.txt
+node Order67FourteenHighTenFourSpokeSoleFCheck.js order67-sole-d.txt > order67-sole-f.json
+node Order67FourteenHighTenFourSpokeSoleFResidualCheck.js order67-sole-f.json
+```
+
+The remaining four-spoke cases have a sole degree-ten high with positive spoke deficit $1\le\eta\le5$.
 
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
