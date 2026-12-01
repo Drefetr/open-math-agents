@@ -12340,6 +12340,26 @@ node Order67FourteenHighTenFourSpokeSoleFResidualCheck.js order67-sole-f.json
 The remaining four-spoke cases have a sole degree-ten high with positive spoke deficit $1\le\eta\le5$.
 
 
+### Degree eleven at ordinary independence eleven with fourteen highs
+
+Assume fourteen highs and ordinary independence eleven. The ordinary independence bound gives $b\le11$, and the earlier low-anchor reduction gives $c\le8$. A high of type $(11,8)$ fails at its maximum bare eleven, since the three highs and eight lows give $B\le73$. A high of type $(11,7)$ also fails there, since four highs and seven lows give $B\le79$ against centered excess nine. Thus the envelope $b+c\le18$ holds.
+
+A high $(10,8)$ has a nonlocal bare ten by $B\le62$. Its eleven successor retains at least seven old lows and has at most four highs. If it has $t$ highs and $r$ retained old lows, the marked cap gives $\Delta=\sum(8-c)\le9+t-r$. The envelope gives $B\le55+5t+\Delta\le81$. It needs $B\ge81$ against centered excess at least seven. Equality requires $t=4$, $r=7$, $\Delta=6$, and $b+c=18$ at every chosen high. Only $(10,8)$ could attain the envelope after the two grade-eleven exclusions, and its deficit is zero. This is impossible. We therefore have $b+c\le17$ everywhere.
+
+#### Six low spokes at bare degree eleven
+
+Suppose a high $p$ has type $C=(11,6)$. Its maximum bare eleven selects five highs and six lows. The raw floor and centered excess nine require high bare sum at least 53. The marked cap requires $\Delta\le8$, or high low-count sum at least 32. Their sum is 85, which equals the envelope over five highs, so both bounds are attained, every selected high has $b+c=17$, and all bare excess is at $p$. Write $U=(10,7)$ and $V=(9,8)$. The possible supports are $3C+2U$ and $4C+V$. Both have 21 bare high crossings, five to the center and exactly two to each other omitted high. [Lean support arithmetic](Order67HighTerminals.lean)
+
+In particular a $C$ has a bare $C$ neighbor. Take two such neighbors $p,q$. The sets of their other high bare neighbors $S_p,S_q$ are disjoint four-sets. Let $W$ consist of the four remaining highs. At the bare eleven of $q$, each $s\in S_p$ has two high crossings, one to the selected $p$. It therefore has exactly one crossing into $S_q$. The converse also holds, so the edges between $S_p,S_q$ form a matching pairing all vertices. Each $w\in W$ sees exactly two members of $S_p$ and two of $S_q$, since it is bare to neither $p$ nor $q$.
+
+In either $S_p$ or $S_q$ a member of type $C$ has three edges into $W$, by its high bare degree five and the one matching edge in addition to its edge to the corresponding center. The total number of edges from either four-set to $W$ is eight. Thus neither can contain three $C$. Both contain two $C$ and two $U$, and each $U$ has exactly one bare neighbor in $W$. The matching cannot join two $C$, since they would share a neighbor among their respective three neighbors in $W$. It pairs each $C$ with a $U$. The unique $W$ neighbor of a $U$ is the unique vertex of $W$ missing its matched $C$, again by triangle-freeness of the bare graph.
+
+Now choose a $U$ vertex $s\in S_p$, with $W$ neighbor $w$ and matched $C$ neighbor in $S_q$. The bare ten of $s$ has $B\le68$ against centered excess eight. Its eleven successor has at most five highs and retains at least six old lows. At $t$ highs and $r$ retained old lows, the cap and the envelope give $B\le64+5t-r$. At $t\le4$ this is at most 78 against centered excess at least seven. Thus $t=5$ and the successor retains all three original high anchors and exactly six old lows. It allows $\Delta\le8$.
+
+The three original high anchors are $p$, the matched $C$ and $w$. Each costs at least two deficits. For $w$ this follows from $b+c\le17$ and its at least four high bare neighbors. The other two selected highs must lie in $S_q\cup W$ because $p$ is selected. Each has deficit at least one, and a vertex in $W$ costs at least two. The budget therefore forces both $U$ in $S_q$ to be selected.
+
+Since $w$ sees $s$ and exactly two members of $S_p$, it misses at least one $C$ in $S_p$. Its matched $U$ in $S_q$ has $w$ as its unique $W$ neighbor. Thus the forced support would contain a bare edge from $w$ to a chosen $U$. This contradicts independence and excludes $(11,6)$. Any degree-eleven high at ordinary independence eleven and fourteen highs has at most five low bare neighbors.
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
@@ -12714,6 +12734,93 @@ foreach ($spokeCount in 3, 2, 1) {
 ```
 
 At independence twelve the bare twelve of $p$ is maximum and hence local. The same local replay applies because allowing probe orders through thirteen only relaxes the actual requirements. Together with the zero-spoke exclusion this rules out degree twelve at both independence twelve and thirteen with fourteen highs.
+
+#### Terminals and low-spoke restrictions at degree eleven
+
+Assume fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree eleven. Use $b+c\le18$, $c\le8$ and the predecessor local floors. Let $X=(10,8)$ and $Y=(11,7)$. Both types are pure by the earlier append argument. The type $(11,8)$ is unavailable. If two grade-eleven vertices $p,q$ are ordinarily adjacent, their bare high neighborhoods are disjoint, so $(11-c_p)+(11-c_q)\le14$ and $c_p+c_q\ge8$.
+
+##### Terminals at $X,Y$
+
+An $X$ cannot stop at its bare ten by the raw bound. A local eleven would have four highs, keep both original high spouses and seven old lows, and attain the envelope $B\le55+5t+\Delta\le81$ to pay excess at least seven. It requires four envelope-saturating highs with total deficit six, impossible because every such high is $X$ or $Y$ and costs at most one. A $Y$ cannot stop at its bare eleven by $B\le35+4\cdot11=79$ against centered excess nine and floor 74.
+
+A terminal twelve at either type has at most six highs and retains at least six old lows. With at most five highs the marked raw estimate $B\le64+6t-r\le88$ fails against centered excess at least six. At six highs both chains retain all original high neighbors and exactly six old lows. The marked budget gives $\Delta+\sigma\le4$. At $Y$ the high sum is at least 62 to pay centered excess eight, so at least two of the six chosen highs have grade eleven. At $X$ the high sum is at least 60 to pay centered excess six.
+
+A thirteen terminal at either type has at most eight highs and retains at least five old lows. It allows at most one deficit unit. If it loses any original high, it retains at least six original lows and at most seven highs, violating $\Delta\le t-r-2$. Hence all original high spouses are kept. A thirteen at $Y$ must have eight highs: with at most seven highs, the marked cap forces $\Delta=0$, and $B\le100$ against centered excess at least seven. At eight highs it retains exactly five old lows, and $B_H\ge77$. With $\Delta=0$ its high support needs at least five $X$ and therefore at least one old $X$, since only four highs may be entrants. With $\Delta=1$ it needs at least three $X$, allowing one $Y$ to supply the positive deficit. The twelve branch also shows that at ordinary independence twelve the presence of any $Y$ requires at least three grade-eleven highs in total.
+
+##### Spouses of low-spoke grade-eleven marks
+
+A grade-eleven high with $c\le3$ has no bare spouse of type $X$ or $Y$, because every terminal at that spouse keeps the grade-eleven high, whose deficit is at least five. The selected deficit is at most four at twelve and one at thirteen. Thus any old spouse of a grade-eleven mark of $c\le3$ has $b+c\le17$.
+
+If $p=(11,4)$, an old $Y$ spouse is likewise impossible. In the twelve probe at that $Y$, the old $p$ consumes four deficits and a second grade-eleven high must consume at least one more. At thirteen the deficit four already fails. Any $X$ spouse instead uses an exact twelve selecting $p$ and five high $c=8$ vertices. Their sum must be at least 49, so they are five $X$ or four $X$ plus a $(9,8)$. The selected deficit four exhausts the marked budget. Every unmarked omitted high has at least two high bare crossings, and the six retained lows are exclusive to their $X$ mark among highs.
+
+##### No degree-eleven high without a low bare neighbor
+
+Assume ordinary independence twelve or thirteen, fourteen highs, and maximum bare degree eleven in an order-67 counterexample. Suppose $p=(11,0)$, and let $S$ be its eleven high bare neighbors, $W$ the other two highs. The bare neighbors of $p$ are ordinarily independent. Use the preceding degree-eleven restrictions: no $X=(10,8)$ or $Y=(11,7)$ is bare to $p$, and each old high spouse therefore has $b+c\le17$. Each old spouse has at most three high bare neighbors, namely $p$ and the two $W$. It follows that $b\le10$ on $S$, with old grade ten possible only at $(10,7)$, which is bare to both $W$.
+
+###### No c8 old spouse and no thirteen terminal at p
+
+Suppose $s\in S$ has $c=8$. As $X$ is barred and $c=8$ implies bare degree at most ten, it has grade nine and only original high spouse $p$. Its bare nine fails $B\le51,E_s=7$. A larger terminal retaining $p$ has at most three highs. Its raw bound is 68 at ten, against centered excess at least six, and 73, 78, 83 at eleven, twelve and thirteen, all below the required floors. A terminal losing $p$ has $t\le2(n-9)$ highs and retains at least $18-n$ old lows. Its centered excess is at least $16-n$. At ten the raw cap is 62, and at eleven at most two $W$ and two old highs give $B\le77$ against excess at least five.
+
+At a twelve losing $p$, let $k$ count its chosen $W$. The omitted $p$ gives at least $(t-k-2)_+$ excess in addition to at least four at $s$. At $t\le4$ the raw cap is 82. At $t=5$ the bound $B\le85+k$ gives effective sum at most $78+2k\le82$. At $t=6,k=0$ the bound $B\le90$ gives effective sum at most 82. At $t=6,k\ge1$ no chosen old high can have grade ten, since these see both $W$. Then $B\le84+2k$ and the effective bound is $76+3k\le82$. All fail floor 84. At thirteen, $r\ge5$, $t\le8$ and the marked allowance is $\Delta\le t-r-2$. For $t\le7$, it allows no deficits and gives $B\le65+5t-\lambda\le95$ using $\lambda\ge t-2$ for old non-envelope rows. Positive centered excess excludes this. At $t=8$ it gives $\Delta\le1$ and $\lambda\ge6$, so $B\le100$. At least six chosen old highs see $p$, giving four excess there beyond three at $s$. This also fails. Therefore all old $S$ have $c\le7$.
+
+A thirteen terminal from the bare eleven of $p$ loses $j\le2$ original highs. It selects $k=11-j$ old highs plus $u\le2$ entrants from $W$. The chosen old highs supply at least $k$ deficits, whereas the marked cap is $\Delta\le t-2=k+u-2$. Hence both $W$ are chosen, with $c=8$, and all retained old highs have $c=7$. The latter are grade eight, since their only high bare contact is $p$ (remaining $S$ are independent and both $W$ are selected). Both $W$ have at most $j$ high bare neighbors, all among the discarded old highs. With $j$ low anchors, the upper bound $B\le5j+8(11-j)+2(8+j)=104-j$ is exactly what's needed against centered excess $9-j$ and floor 95. Thus both $W$ see every discarded old high.
+
+- If $j=0$, a vertex $w\in W$ is $(8,8)$ with no high bare neighbor. A probe retaining $p$ can select at most $p$ and the other $W$, giving raw bound $54$ against at least five centered excess at nine, and raw bounds below the higher floors. Omitting $p$ leaves only grade-eight highs and $t\le2(n-8)$, giving raw caps 51, 62, 73, 84, 95 with positive centered excess at every order. No terminal exists.
+- If $j=1$, the discarded old vertex is $x$, of grade at most ten. Each $W$ is $(9,8)$ with sole high spouse $x$. The bare nine fails raw. A terminal retaining $x$ omits $p$ and the other $W$, leaving only grade-eight companions. Its raw caps at ten through thirteen are 61, 72, 83, 94, each below the floor. Losing $x$ and retaining $p$ permits at most two highs with sum at most 20, also below each floor. Losing both leaves $t\le2(n-9)$ highs of grade at most eight except one grade-nine $W$. Its raw cap $5n+3t+1$ gives 57, 68, 79, 90, all too small.
+- If $j=2$, each $W$ is $X$, bare to the two discarded old highs of grade at most ten. A terminal at this $X$ has order twelve or thirteen and must retain both original high spouses, by the degree-eleven seed. These bar $p$ and the other $W$. All other high anchors have grade eight. The twelve needs high sum at least 60 against at most 52, while the thirteen has at most eight highs and raw sum at most 93. This also fails.
+
+Thus only local eleven and order-twelve terminals at $p$ remain. The order-thirteen argument covered every possible two-step chain regardless of which unmarked high or low enters first.
+
+###### The one-step twelve checks
+
+For each one-step twelve mark, let $k$ count retained old highs, $u$ entrant highs and $t=k+u$. The bare center contributes $k-2$. As usual $\Delta=\sum(8-c_i)$ and $\lambda=\sum(10+(8-c_i)-b_i)$ at selected highs. The bounds are $\Delta+\sigma\le4+t$ and $\lambda-\Delta\le60+5t-(k-2)-84$ with the unmarked high-shortage sum $\sigma$. In the high cut, an omitted old vertex misses all retained old highs, and a pure entrant ordinarily private at that vertex is bare to it. Fixed old high types have $c\le7$ and $b+c\le17$. Complete the omitted edges triangle-free, then label the unknown highs. A pair of grade-eleven highs with $c_p+c_q<8$ has no ordinary edge because their high bare neighborhoods have combined size greater than fourteen. Any grade-eleven mark with $c\le3$ has no old $X$ or $Y$, and one with $c=4$ has no old $Y$, by the spouse seed.
+
+The [twelve replay](Order67FourteenHighElevenZeroSpokeCheck.js) uses the same generic grade-seven-or-higher high supports and exclusive floors as in the earlier degree-twelve checks. Every one-step twelve is excluded:
+
+| Mode | Profiles | Cuts | Bare completions | Full labelings | Intrinsic exclusions | Passing generic probes |
+|---|---:|---:|---:|---:|---:|---:|
+| Append a high | 2,065 | 2,065 | 2,065 | 168 | 16 | 0 |
+| Append a low | 3,859 | 21,052 | 23,636 | 171 | 0 | 0 |
+| Replace a high with two highs | 160 | 160 | 160 | 287 | 0 | 0 |
+| Replace a high with one high and one low | 2,552 | 1,580 | 2,609 | 1,080 | 0 | 0 |
+| Replace a high with two lows | 2,886 | 2,632 | 11,668 | 38 | 0 | 0 |
+
+###### Local eleven and additional old-type restrictions
+
+For a local bare eleven at $p$, $p$ is pure. Every nonbare ordinary neighbor of $p$ ordinarily misses all bare neighbors of $p$, since otherwise it forms a triangle containing a bare edge. It would extend the bare eleven, contrary to ordinary maximality. Thus $p$ ordinarily sees exactly $S$.
+
+The following old-type restrictions in fact hold whether or not the root is local. First, whenever an old mark loses $p$ in a potential thirteen and retains $r>0$ old lows, the cap fails: the chosen old $S$ contribute at least $t-2$ deficits while the cap permits at most $t-r-2$. A thirteen retaining $p$ has at most three highs, below floor 95 raw.
+
+No old high is $(10,7)$. It sees both $W$ and $p$ bare. Its bare ten fails $B\le68,E\ge8$. At eleven and twelve, keeping $p$ gives at most three highs, whose raw bounds 73 and 78 fail. Omitting $p$ gives at most four or six highs at those respective orders. At the maximum high count both original $W$ remain, so the other old highs are at most grade nine (old grade ten sees both $W$). The raw caps are then 75 and 88, against centered excess at least seven or six. At smaller high counts the raw caps 72 and 87 also fail with those same excesses. The thirteen retaining $p$ fails, and if $p$ is lost the mark retains at least five old lows, forbidden by the deficit argument above. Thus $b\le9$ on $S$.
+
+No old high is $(9,7)$. Its bare nine has $B\le57$ against excess seven. At ten retaining $p$ gives raw cap 68 against excess at least six. Omitting $p$ there gives at most three highs and raw cap 66. At eleven, keeping $p$ fails raw. Omitting it gives $t\le5$ and at $t=5$ its choices with $k\le2$ highs from $W$ satisfy $B-E\le75+2k-5-(3-k)=67+3k\le73$. For smaller $t$ the raw cap is at most 75 and the centered excess at least five. At twelve, keeping $p$ fails raw. Omitting it gives $t\le7$, centered excess at least four, and extra excess $(t-k-2)_+$ at $p$. Using $B\le60+4t+2k$, all $t\le6$ fail (at most 82 effective), and $t=7$ with $k\le1$ also fails. At $t=7,k=2$, however, all chosen old highs see neither $W$ and thus have only $p$ as high neighbor. Their grades are at most eight, giving $B\le87$ against at least four centered excess. At thirteen omitting $p$ leaves at least four old lows, again forbidden. Thus every old $c=7$ has type $(8,7)$ and each old grade nine has type $(9,6)$.
+
+Any old grade-nine mark must stop at its bare nine. It has both $W$ and $p$ as its three original high spouses. At ten keeping $p$ gives raw 68 against excess at least six, and losing $p$ leaves at most four highs. Four requires both $W$ retained, so its other two old high grades are at most eight and $B\le68$ again. At smaller high count without $p$, $B\le66$. At eleven and twelve keeping $p$ fails raw. Losing it gives $t\le6,8$ respectively. With $k\ge1$ chosen $W$ the other chosen old highs have grade at most eight, since all grade-nine old highs see both $W$. Hence $B\le5n+3t+3k$ and $E\ge16-n+(t-k-2)_+$, maximizing effective caps 72 and 82. With $k=0$, use $B\le5n+4t$ and get effective caps 70 and 82. At thirteen losing $p$ leaves at least three old lows, forbidden. Thus the bare nine at every old grade-nine mark is local. If there are $a>0$ such old marks then $W$ are ordinarily independent and $b(W_1)+b(W_2)\ge17+a$: the high support $p+W$ gives $B\le41+b(W_1)+b(W_2)$, and the mark and other old grade-nine vertices contribute at least $7+(a-1)$ excess.
+
+The local eleven has $\Delta+\sigma\le20$, $\lambda-\Delta\le27$. Its coverage uses no chosen low anchors, at most three bare-private outsiders per selected high, and bare residual capacity eight. A larger residual has an ordinary independent triple by $R(4,3)=9$ and would append safely, while four bare-private outsiders could replace their anchor. The [local Rust replay](Order67FourteenHighElevenZeroSpokeLocalCheck.rs) with these old-type restrictions checks 1,787 profiles, 3,954 cuts, 4,757 completions, 4,384 early feasible graphs, and 33,004 full labelings. Exactly 84 pass the bare high probes and coverage. The weaker optimistic replay with only $c\le7$ at old $S$ also leaves 84, after 50,746 profiles, 346,041 cuts and 377,747 bare completions.
+
+###### Ordinary append and purity check on the 84 projections
+
+The [ordinary sweep](Order67FourteenHighElevenZeroSpokeOrdinaryCheck.js) uses $p$ pure and $X,Y$ pure. If a local ordinary independent $n$-set has $P$ pure chosen anchors and $q$ ordinary private outsiders, then $q\le2n-P$. Every ordinary neighbor of a pure anchor is a bare neighbor. Those vertices are ordinarily independent, so its ordinary private fiber contains at most one. All other fibers are cliques of size at most two. Writing $O$ for excess above two on ordinary contacts, domination gives $\sum_i d_G(i)=2(67-n)-q+O$. Thus
+
+$$\sum_i (13-d_G(i))+P+O\le17n-134.$$
+
+The checker uses upper bounds on $d_G$ at chosen highs and lower bounds on ordinary excess obtained from known bare excess and any forced ordinary extra contact at the named mark. Unspecified ordinary information is relaxed. If a generic probe at some grade-seven or higher mark cannot finish without choosing both $W$, then $W$ must be ordinarily independent. This implication is iterated alongside inferred purity.
+
+A nonbare ordinary neighbor of an old high $s$ either is a low or lies in $W$, since $S$ is ordinarily independent and $p$ is already bare to $s$. Such a neighbor ordinarily misses all bare neighbors of $s$ and can append to its bare neighborhood. Test the resulting chain to a local order $9\le n\le13$, starting with one extra original vertex. Even at grade six a chain from the appended seven to eight keeps at least six old ordinary neighbors at the mark, giving ordinary excess at least four, above the budget two. Smaller orders cannot be local by the ordinary degree count. Its starting high count is $h_s$ for an extra low, or $h_s+1$ for a specified extra high. The lost high count is taken from this amended starting set; the bare-retention and named excess still use only old bare neighbors. A specified extra high contributes one known additional ordinary contact if retained. A nonbare extra low is known retained when every move is spent losing an original high, in which case it uses one low slot and contributes an ordinary contact. For an extra high candidate $w$, it must be nonbare at $s$, impure, and share no bare neighbor with $s$. Each chain uses the raw, marked and new ordinary budget tests.
+
+If an extra low is impossible, any two nonbare neighbors required by a triangle witnessing nonpurity must both be in $W$. Such a triangle is impossible if either candidate fails, if $W$ are ordinarily independent, or if their edge is bare. Thus the old mark is pure in these cases. In the other case with no possible extra low, its ordinary degree is at most $b_s+2$. These are valid upper bounds or purity facts, so resetting the probe and repeating them only tightens necessary constraints. The ordinary domination test at the original $S$ rejects any $W$ with no bare edge to $S$ and no surviving possible nonbare edge to an old high. The root degree budget uses at least nine ordinary excess at $p$ and bare excess from any $W$ with three or more crossings.
+
+Of the 84 bare projections, 82 violate the ordinary local-eleven budget after tightening and two fail ordinary domination at a member of $W$. No local eleven remains. The same terminal tests allow orders through thirteen, so the local and order-twelve exclusions hold at ordinary independence twelve as well.
+
+```powershell
+node Order67FourteenHighElevenZeroSpokeCheck.js append-high append-low drop-high-0 drop-high-1 drop-high-2
+rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighElevenZeroSpokeLocalCheck.rs -o order67-eleven-zero.wasm
+node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-eleven-zero.wasm > order67-eleven-zero-residual.txt
+node Order67FourteenHighElevenZeroSpokeOrdinaryCheck.js order67-eleven-zero-residual.txt
+```
+
+The local-eleven proof also applies when ordinary independence is eleven. The restrictions proved above in that case give the required envelope and exclude $X,Y$ entirely. The bare eleven at $p$ is maximum and therefore local. Allowing orders up to thirteen when testing other marks can only relax their probes and the deductions of purity. Thus at fourteen highs every degree-eleven high has at least one low bare neighbor for ordinary independence eleven through thirteen.
 
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
