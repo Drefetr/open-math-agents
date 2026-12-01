@@ -332,6 +332,37 @@ theorem bareContacts_low_eq_zero_of_two_high_of_concentrated_excess
   have hSplit := bareContacts_partition (G := G) (I := I) (H := H) v
   omega
 
+/-- When the marked excess and the other omitted vertices' high-only excess
+exhaust the total, an off-mark outsider with two high contacts has no low contact. -/
+theorem bareContacts_low_eq_zero_of_two_high_of_saturated_excess
+    {I H : Finset (Fin n)} {mark v : Fin n} (hOut : v ∉ I)
+    (hDifferent : v ≠ mark) (hHigh : 2 ≤ bareContacts G (I ∩ H) v)
+    (hExcess : (∑ y ∈ univ \ I, (bareContacts G I y - 2)) =
+      ∑ y ∈ univ \ I, if y = mark then bareContacts G I y - 2
+        else bareContacts G (I ∩ H) y - 2) :
+    bareContacts G (I \ H) v = 0 := by
+  classical
+  let baseline (y : Fin n) := if y = mark then bareContacts G I y - 2
+    else bareContacts G (I ∩ H) y - 2
+  change (∑ y ∈ univ \ I, (bareContacts G I y - 2)) =
+    ∑ y ∈ univ \ I, baseline y at hExcess
+  have hLe (y : Fin n) : baseline y ≤ bareContacts G I y - 2 := by
+    by_cases hy : y = mark
+    · simp [baseline, hy]
+    · simp only [baseline, hy, if_false]
+      have hSplit := bareContacts_partition (G := G) (I := I) (H := H) y
+      omega
+  have hEqual : bareContacts G I v - 2 = baseline v := by
+    apply le_antisymm _ (hLe v)
+    by_contra! hStrict
+    have hv : v ∈ univ \ I := by simp [hOut]
+    have hLess := sum_lt_sum (s := univ \ I) (fun y _ => hLe y) ⟨v, hv, hStrict⟩
+    exact (not_lt_of_ge hExcess.le) hLess
+  have hOff : bareContacts G I v - 2 = bareContacts G (I ∩ H) v - 2 := by
+    simpa [baseline, hDifferent] using hEqual
+  have hSplit := bareContacts_partition (G := G) (I := I) (H := H) v
+  omega
+
 /-- When every other mark already has two high contacts to a saturated support,
 the marked low spokes are disjoint across the supports. -/
 theorem card_mul_le_of_concentrated_excess_low_spokes {A H L : Finset (Fin n)}

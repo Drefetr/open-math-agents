@@ -13,12 +13,18 @@ const MARK = 0;
 const chosen = [1, 2, 3, 4, 5, 6];
 const hFloor = {9: 52, 10: 63, 11: 74};
 const args = process.argv.slice(2);
-const countArg = args.find(arg => /^--(?:five|six)-degree-ten=/.test(arg));
-const totalDegreeTen = countArg === undefined ? 4 : countArg.startsWith('--five') ? 5 : 6;
-const dGoal = countArg === undefined ? 0 : Number(countArg.split('=')[1]);
-const terminalTenCap = totalDegreeTen === 6 ? 4 : 3;
+const countArg = args.find(arg => /^--(?:(?:five|six)-degree-ten|no-isolate|one-isolate)=/.test(arg));
+const explicitDegreeTenCount = countArg?.includes('-isolate=');
+const oneIsolate = countArg?.startsWith('--one-isolate=');
+const countValue = countArg === undefined ? 0 : Number(countArg.split('=')[1]);
+const totalDegreeTen = explicitDegreeTenCount ? countValue :
+  countArg === undefined ? 4 : countArg.startsWith('--five') ? 5 : 6;
+const dGoal = explicitDegreeTenCount ? 0 : countValue;
+const terminalTenCap = oneIsolate ? 5 : totalDegreeTen >= 6 ? 4 : 3;
+const mustSelectIsolate = oneIsolate && totalDegreeTen === 10;
 const types = [[8, 6], [8, 7], [9, 5], [9, 6], [9, 7], [10, 4], [10, 5], [10, 6]];
-if (totalDegreeTen === 6) types.unshift([7, 7]);
+if (terminalTenCap >= 4) types.unshift([7, 7]);
+if (oneIsolate) types.unshift([8, 8]);
 const available = [];
 const rows = [];
 const toggleEdge = (u, v) => {
@@ -29,6 +35,13 @@ const toggleEdge = (u, v) => {
 function typeProfiles(position, current, b, d, lambda, h, tens) {
   if (b + (6 - current.length) * 10 < 56 || d > 10 || lambda > 2 || tens > terminalTenCap) return;
   if (current.length === 6) {
+    if (oneIsolate) {
+      if (current[1] === 0) return;
+      if (current[0] !== 0 && (mustSelectIsolate || tens !== 2 || current.some(k => {
+        const [grade, low] = types[k];
+        return grade + low !== 16;
+      }))) return;
+    }
     for (let excess = 0; excess <= b - 56; excess++) {
       const shortage = excess - h + 18;
       if (shortage >= 0 && shortage + d <= 10) {
@@ -48,6 +61,8 @@ function typeProfiles(position, current, b, d, lambda, h, tens) {
 
 function probe(mark, degree, b, pure, cost) {
   const isD = b[mark] === 10 && degree[mark] === 4;
+  const isolate = oneIsolate && isD ? b.findIndex((bv, v) => bv === 8 && degree[v] === 0) : -1;
+  if (oneIsolate && isD) assert.ok(isolate >= 0);
   const grade = b[mark], h = degree[mark], c = grade - h;
   const original = adj[mark];
   const pool = ALL ^ (original | nibble(mark));
@@ -71,7 +86,10 @@ function probe(mark, degree, b, pure, cost) {
         for (const u of vertices[retained]) additions &= ~adj[u];
         const floor = n === 8 ? 0 : hFloor[n];
         function exact(support, t) {
-          if (isD && vertices[support].filter(v => b[v] === 10).length > terminalTenCap) return false;
+          if (isD) {
+            if (mustSelectIsolate && !(support & nibble(isolate))) return false;
+            if (vertices[support].filter(v => b[v] === 10).length > terminalTenCap) return false;
+          }
           let sum = 5 * (n - t) - centered;
           let cap = 5 * n + 28 + t - r - floor;
           let ordinary = centered;
@@ -155,9 +173,13 @@ function labeledGraph(profile, stat, grade) {
   const eligible = W.filter(v => degree[v] >= (dGoal === 1 ? 5 : 4));
   const missing = totalDegreeTen - 1 - profile.tens;
   if (eligible.length < missing) return;
+  const placesIsolate = oneIsolate && profile.current[0] !== 0;
+  const omittedIsolate = placesIsolate ? W.find(v => degree[v] === 0) : undefined;
+  if (placesIsolate && omittedIsolate === undefined) return;
   const fixedDs = 1 + profile.current.filter(i => types[i][0] === 10 && types[i][1] === 6).length;
   if (dGoal && (dGoal < fixedDs || dGoal > fixedDs + missing)) return;
   for (const w of W) grade[w] = Math.min(9, degree[w] + 7);
+  if (omittedIsolate !== undefined) grade[omittedIsolate] = 8;
   const placed = [];
   function gradeTen(first) {
     if (placed.length < missing) {
@@ -173,6 +195,7 @@ function labeledGraph(profile, stat, grade) {
     }
     const ds = vertices[ALL].filter(v => grade[v] === 10 && degree[v] === 4);
     if (dGoal && ds.length !== dGoal) return;
+    if (explicitDegreeTenCount && ds.length < 2) return;
     if (totalDegreeTen === 5 && ds.length === 5) {
       const mask = ds.reduce((acc, v) => acc | nibble(v), 0);
       if (ds.every(v => !(adj[v] & mask)) || ds.some(v => pop[adj[v] & mask] >= 3)) return;
@@ -181,7 +204,8 @@ function labeledGraph(profile, stat, grade) {
     if (totalDegreeTen === 5) {
       ({pure, cost} = ordinaryCaps(grade, degree, placed));
     } else {
-      pure = grade.map((b, v) => Number((b === 10 && degree[v] === 4) ||
+      pure = grade.map((b, v) => Number((oneIsolate && b === 8 && degree[v] === 0) ||
+        (b === 10 && degree[v] === 4) ||
         (chosen.includes(v) && b === 9 && degree[v] === 2)));
       cost = grade.map((b, v) => pure[v] ? 14 - b : b === 10 ? 1 : 0);
     }
@@ -274,7 +298,8 @@ function exactTypes(rows) {
     adj.set(row.graph);
     const degree = Array.from(adj, m => pop[m]);
     const grade = [...row.grade];
-    const unknown = W.filter(w => grade[w] !== 10);
+    const unknown = W.filter(w => grade[w] !== 10 &&
+      !(oneIsolate && grade[w] === 8 && degree[w] === 0));
     function label(i) {
       if (i === unknown.length) {
         labels++;
@@ -283,7 +308,8 @@ function exactTypes(rows) {
           ({pure, cost} = ordinaryCaps(grade, degree, W));
         } else {
           pure = grade.map((b, v) =>
-            Number((b === 10 && degree[v] === 4) || (b === 9 && degree[v] === 2)));
+            Number((oneIsolate && b === 8 && degree[v] === 0) ||
+              (b === 10 && degree[v] === 4) || (b === 9 && degree[v] === 2)));
           cost = grade.map((b, v) => pure[v] ? 14 - b : b === 10 ? 1 : 0);
         }
         if (H.every(v => probe(v, degree, grade, pure, cost))) {
@@ -319,6 +345,31 @@ function checkResidual({graph, grade}, assert) {
   assert.equal(pop[right], 3);
   assert.ok(vertices[left].every(v => (graph[v] & inducedMask) === right));
   assert.ok(vertices[right].every(v => (graph[v] & inducedMask) === left));
+}
+
+function checkTenResidual({graph, grade}, assert) {
+  const gradeTen = vertices[ALL].filter(v => grade[v] === 10);
+  const tenMask = gradeTen.reduce((mask, v) => mask | nibble(v), 0);
+  const other = ALL ^ tenMask;
+  assert.equal(gradeTen.length, 10);
+  assert.ok(vertices[other].every(v =>
+    grade[v] === 9 && pop[graph[v]] === 2 && !(graph[v] & tenMask)
+  ));
+
+  const twins = new Map();
+  for (const v of gradeTen) {
+    const neighbours = graph[v];
+    assert.equal(pop[neighbours], 4);
+    assert.equal(neighbours & other, 0);
+    twins.set(neighbours, (twins.get(neighbours) || 0) | nibble(v));
+  }
+  const pairs = [...twins.values()];
+  assert.equal(pairs.length, 5);
+  assert.ok(pairs.every(pair => pop[pair] === 2));
+  for (const [neighbours, pair] of twins) {
+    assert.equal(neighbours & pair, 0);
+    assert.equal(pairs.filter(p => (p & neighbours) === p).length, 2);
+  }
 }
 
 const assert = require('node:assert/strict');
@@ -367,12 +418,25 @@ const expectedSixTotals = [
   [14, 23_770, 27_139_569, 60_098_626],
 ];
 
-if (countArg !== undefined) assert.ok(Number.isInteger(dGoal) && dGoal >= 1 && dGoal <= totalDegreeTen);
+const expectedNineTenTotals = new Map([
+  [9, [20, 26_448, 28_683_935, 46_322_515, 0, 0, 0]],
+  [10, [20, 26_448, 28_683_935, 15_193_109, 3, 48, 3]],
+]);
+const expectedOneIsolateTotals = new Map([
+  [9, [17, 4_770, 6_627_366, 6_345_162, 0, 0, 0]],
+  [10, [16, 4_019, 3_161_391, 2_331_511, 0, 0, 0]],
+]);
+
+if (oneIsolate) assert.ok(expectedOneIsolateTotals.has(totalDegreeTen));
+else if (explicitDegreeTenCount) assert.ok(expectedNineTenTotals.has(totalDegreeTen));
+else if (countArg !== undefined) assert.ok(Number.isInteger(dGoal) && dGoal >= 1 && dGoal <= totalDegreeTen);
 typeProfiles(0, [], 0, 0, 0, 0, 0);
-assert.equal(available.length, totalDegreeTen === 6 ? 20 : expectedFour.length);
+const expectedProfileCount = oneIsolate ? expectedOneIsolateTotals.get(totalDegreeTen)[0] :
+  terminalTenCap === 4 ? 20 : expectedFour.length;
+assert.equal(available.length, expectedProfileCount);
 const active = args.filter(arg => arg !== '--dump' && arg !== countArg).map(Number);
 for (const i of active) assert.ok(Number.isInteger(i) && i >= 0 && i < available.length);
-const sixTotals = {profiles: 0, cuts: 0, graphs: 0, labels: 0};
+const totals = {profiles: 0, cuts: 0, graphs: 0, labels: 0};
 for (const [i, profile] of available.entries()) {
   if (active.length && !active.includes(i)) continue;
   const fixedDs = 1 + profile.current.filter(k => types[k][0] === 10 && types[k][1] === 6).length;
@@ -389,15 +453,15 @@ for (const [i, profile] of available.entries()) {
     assert.deepEqual([stat.cuts, stat.graphs, stat.labels, stat.residue],
       [cuts, graphs, expectedFiveLabels[dGoal - 1][i], residue]);
   } else {
-    assert.equal(stat.residue, 0);
-    sixTotals.profiles++;
-    sixTotals.cuts += stat.cuts;
-    sixTotals.graphs += stat.graphs;
-    sixTotals.labels += stat.labels;
+    if (oneIsolate || totalDegreeTen !== 10) assert.equal(stat.residue, 0);
+    totals.profiles++;
+    totals.cuts += stat.cuts;
+    totals.graphs += stat.graphs;
+    totals.labels += stat.labels;
   }
 }
 const {labels, exact} = exactTypes(rows);
-assert.equal(exact.length, rows.length);
+if (!explicitDegreeTenCount) assert.equal(exact.length, rows.length);
 if (totalDegreeTen === 4) {
   assert.equal(labels, rows.length * 4096);
   for (const row of exact) checkResidual(row, assert);
@@ -410,11 +474,19 @@ if (totalDegreeTen === 4) {
     assert.ok(tens.every(v => pop[row.graph[v]] === 4 && pop[row.graph[v] & tenMask] === 2));
     assert.ok(vertices[ALL ^ tenMask].every(v => row.grade[v] === 9 && pop[row.graph[v]] === 2));
   }
-} else {
+} else if (totalDegreeTen === 6) {
   assert.equal(labels, 0);
   assert.equal(exact.length, 0);
-  if (!active.length) assert.deepEqual(Object.values(sixTotals), expectedSixTotals[dGoal - 1]);
-  console.log(JSON.stringify({sixSpokeCount: dGoal, ...sixTotals}));
+  if (!active.length) assert.deepEqual(Object.values(totals), expectedSixTotals[dGoal - 1]);
+  console.log(JSON.stringify({sixSpokeCount: dGoal, ...totals}));
+} else {
+  if (!active.length) assert.deepEqual(
+    [...Object.values(totals), rows.length, labels, exact.length],
+    (oneIsolate ? expectedOneIsolateTotals : expectedNineTenTotals).get(totalDegreeTen),
+  );
+  for (const row of exact) checkTenResidual(row, assert);
+  console.log(JSON.stringify({degreeTenCount: totalDegreeTen, isolates: oneIsolate ? 1 : 0,
+    ...totals, residue: rows.length}));
 }
 console.log(JSON.stringify({exactLabels: labels, exactProjections: exact.length}));
 if (args.includes('--dump')) for (const row of exact) console.log(JSON.stringify(row));

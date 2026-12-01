@@ -15207,6 +15207,107 @@ For sizes three and three, $p$ is five. Every untagged mark chooses the three op
 
 This excludes eleven grade-ten highs with exactly one $L_8$. Together with the two-isolate and no-isolate exclusions, a $D$ now forces between seven and ten grade-ten highs.
 
+#### Excluding nine and ten degree-ten highs
+
+Continue with $D=(10,6)$ and ordinary independence eleven. Suppose
+there is no isolated eight-spoke high and there are $m=9$ or $10$
+grade-ten highs. The same twenty marked terminal profiles used at
+six grade-ten highs apply. A terminal at $D$ selects $k$ grade-ten
+anchors, with $2\le k\le4$, so $m-1-k$ of the seven unmarked
+omitted highs must have grade ten. They have high bare degree at
+least four and are enumerated among all such placements. The
+replay uses the same purity and ordinary degree bounds, and the
+earlier unique-mark exclusion gives at least two $D$. Every
+candidate grade-ten placement with a terminal at each fixed
+mark is lifted to every remaining exact grade assignment and
+tested at all fourteen highs.
+
+| Grade-ten highs | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes | Exact lifts passing all probes |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 | 26,448 | 28,683,935 | 46,322,515 | 0 | 0 |
+| 10 | 26,448 | 28,683,935 | 15,193,109 | 3 | 3 |
+
+For $m=10$ the three fixed-type projections yield 48 exact grade
+assignments, of which three pass the probes. They all have the
+same typed graph. There are ten $D$, obtained by replacing each
+vertex of a five-cycle by an independent pair and each cycle
+edge by all four edges between the two pairs. The other four highs
+are $A=(9,7)$ in a disjoint bare four-cycle. The replay checks both
+components from the types and the identical bare neighborhoods
+of the five pairs.
+
+At any $D$ terminal, the mark retains all four old $D$ neighbors.
+Since $k\le4$, the other two chosen highs are opposite $A$ on the
+four-cycle. Each omitted $A$ sees both chosen $A$. The $D$ paired
+with the mark sees all four chosen $D$, and each other omitted
+$D$ sees two. The marked bare sum is at most $25+4\cdot10+2\cdot9=83$,
+and the centered excess seven and excess two at the paired $D$
+already reduce it to the floor 74. All omitted highs other than
+the mark have at least two crossings from the chosen highs.
+Thus any further bare contact from a retained old low to an
+omitted high spends additional excess, and the retained lows
+must also miss the chosen highs. The five retained lows at each
+mark are exclusive to that mark among all highs. The absence of
+selected low contacts at saturated omissions is checked by the
+[Lean excess-saturation lemma](Order67BarePacking.lean).
+
+The ten $D$ therefore require fifty distinct exclusive lows.
+Any $A$ has seven bare low neighbors, disjoint from those fifty,
+so this would need at least 57 of the 53 available lows. This
+closes all three projections.
+
+~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=9
+node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=10
+~~~
+
+It remains to test ten grade-ten highs with one isolated
+eight-spoke high. Every $D$ terminal must select it. Omitting it
+would consume two shortages, leaving at most eight deficits for
+the six chosen highs. Thus at most two of them could have grade
+ten, which would require four nonisolated lower-grade highs.
+There are only three.
+
+With the isolate selected there are three through five chosen
+grade-ten highs. The replay fixes the single pure $(8,8)$ in
+the marked support and generates all type multisets with the
+same high grade sum, deficit, excess and shortage bounds.
+It requires the isolate at every $D$ probe and charges its
+known purity. It again tests all eligible placements of the
+unmarked grade-ten highs. There are 16 profiles, 4,019 cuts,
+3,161,391 triangle-free completions and 2,331,511 grade-ten
+placements. None pass the fixed-type probes.
+
+~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=10
+~~~
+
+With nine grade-ten highs and one isolate, a terminal can either
+select or omit the isolate. When selected, the same 16 marked
+profiles apply, with one fewer omitted grade-ten label to place.
+At other $D$ the probes allow both kinds of support.
+
+If the marked terminal omits the isolate, its two shortages
+force $e=\Lambda=0$. The deficit bound permits at most two
+chosen grade-ten highs, and the grade sum requires at least two.
+The exact profile is two $D$ and four $A$. The six other
+grade-ten highs have high bare degree at least four, and the
+sole remaining omitted vertex has high bare degree zero and
+grade eight. The replay pins its type after the high completion
+and tests the resulting exact grades.
+
+| Isolate at the marked terminal | Profiles | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Selected | 16 | 4,019 | 3,161,391 | 6,344,841 | 0 |
+| Omitted | 1 | 751 | 3,465,975 | 321 | 0 |
+
+~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=9
+~~~
+
+Thus a six-spoke grade-ten mark forces either seven or eight
+grade-ten highs.
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
