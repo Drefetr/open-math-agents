@@ -307,4 +307,32 @@ theorem two_x_six_y_exclusive_cover {selectedY fullDeficitY : ℕ}
     selectedY = 4 ∧ fullDeficitY ≤ 1 := by
   omega
 
+/-- With three eight-spoke degree-ten highs and no seven-spoke degree-eleven
+high, a marked order-twelve terminal saturates both its grade and deficit bounds. -/
+theorem three_x_no_y_twelve_saturated {selectedX deficit grade excess shortage : ℕ}
+    (hX : selectedX ≤ 2) (hcap : deficit + shortage ≤ 4)
+    (hfloor : 60 + excess ≤ grade) (henvelope : grade ≤ 54 + deficit + selectedX) :
+    selectedX = 2 ∧ deficit = 4 ∧ grade = 60 ∧ excess = 0 ∧ shortage = 0 := by
+  omega
+
+/-- The four other highs on the saturated envelope have either four seven-spoke
+highs, or one or two matched pairs of six- and eight-spoke highs. -/
+theorem three_x_no_y_twelve_profiles {eight seven six : ℕ}
+    (hcount : eight + seven + six = 4) (hdeficit : seven + 2 * six = 4) :
+    (eight = 0 ∧ seven = 4 ∧ six = 0) ∨
+    (eight = 1 ∧ seven = 2 ∧ six = 1) ∨
+    (eight = 2 ∧ seven = 0 ∧ six = 2) := by
+  omega
+
+/-- At the third degree-ten mark in the four-cycle case, choosing both other
+degree-ten marks bars every degree-eleven choice. The resulting cover is too small. -/
+theorem three_x_four_y_exclusive_cover_impossible {selectedX selectedY : ℕ}
+    (hX : selectedX ≤ 2) (hY : selectedY ≤ 2)
+    (hbar : selectedX = 2 → selectedY = 0)
+    (hcover : 4 * 6 + 2 * 5 ≤ 27 + 2 * (selectedX + selectedY)) : False := by
+  by_cases hBoth : selectedX = 2
+  · have hNone := hbar hBoth
+    omega
+  · omega
+
 end Erdos151.Order67
