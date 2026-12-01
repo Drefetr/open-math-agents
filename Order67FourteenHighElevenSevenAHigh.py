@@ -70,7 +70,8 @@ def a_probe_options(graph, degrees, max_d, a_vertices=A, d_vertices=D):
     return dict(result) if len(result) == len(a_vertices) else {}
 
 
-def t_probe_options(graph, degrees, mark):
+def t_probe_options(graph, degrees, mark, w_vertices=W):
+    w_mask = mask(w_vertices)
     old = graph[mark]
     eligible = ALL ^ (old | (1 << mark))
     for v in vertex_ids(old):
@@ -83,11 +84,12 @@ def t_probe_options(graph, degrees, mark):
         support = old | new
         omitted = ALL ^ (support | (1 << mark))
         crossings = [(graph[v] & support).bit_count() for v in vertex_ids(omitted)]
-        raw = 83 - (support & WM).bit_count()
+        raw = 83 - (support & w_mask).bit_count()
         excess = 5 + sum(max(0, crossing - 2) for crossing in crossings)
         if raw - excess < 74:
             continue
-        deficit = sum(degrees[v] - (1 if v in W else 2) for v in vertex_ids(support))
+        deficit = sum(degrees[v] - (1 if v in w_vertices else 2)
+                      for v in vertex_ids(support))
         shortage = sum(max(0, 2 - crossing) for crossing in crossings)
         if 79 - deficit - shortage >= 74:
             result.append(support)

@@ -40,6 +40,32 @@ theorem bareContacts_partition {I H : Finset (Fin n)} (v : Fin n) :
 private theorem reverseBare {x y : Fin n} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
 
+/-- A sum of bare contact counts across two sets can be counted from either set. -/
+theorem sum_bareContacts_comm (S T : Finset (Fin n)) :
+    (∑ x ∈ S, bareContacts G T x) = ∑ y ∈ T, bareContacts G S y := by
+  classical
+  calc
+    _ = ∑ x ∈ S, (T.bipartiteAbove (Bare G) x).card := by
+      simp [bareContacts, bipartiteAbove]
+    _ = ∑ y ∈ T, (S.bipartiteBelow (Bare G) y).card :=
+      sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (Bare G)
+    _ = _ := by
+      apply sum_congr rfl
+      intro y _
+      change (S.bipartiteBelow (Bare G) y).card = (S.filter (Bare G y)).card
+      congr 1
+      ext x
+      simp only [mem_bipartiteBelow, mem_filter]
+      exact and_congr_right (fun _ => ⟨reverseBare, reverseBare⟩)
+
+/-- If each residual vertex has at most two bare contacts into the support, their
+number gives a total bound on the support's bare incidences into the residue. -/
+theorem sum_bareContacts_le_twice_card {S R : Finset (Fin n)}
+    (hCap : ∀ y ∈ R, bareContacts G S y ≤ 2) :
+    (∑ x ∈ S, bareContacts G R x) ≤ 2 * R.card := by
+  rw [sum_bareContacts_comm]
+  simpa [Nat.mul_comm] using (sum_le_sum (s := R) hCap)
+
 private theorem bareDegree_high_split {I H : Finset (Fin n)} (hI : G.IsIndepSet I) :
     (∑ x ∈ I ∩ H, bareDegree G x) =
       (∑ x ∈ I ∩ H, bareContacts G (univ \ H) x) +
@@ -184,6 +210,29 @@ theorem bareContacts_le_two_of_concentrated_excess {I : Finset (Fin n)} {mark v 
   have hBoth := add_le_sum (s := univ \ I) (f := fun y => bareContacts G I y - 2)
     (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ v, hOut⟩)
     (mem_sdiff.mpr ⟨mem_univ mark, hMark⟩) hDifferent
+  omega
+
+/-- A high with two selected high contacts misses every selected low bare when the
+mark uses all excess. -/
+theorem bareContacts_low_eq_zero_of_two_high_of_concentrated_excess
+    {I H : Finset (Fin n)} {mark v : Fin n} (hMark : mark ∉ I) (hOut : v ∉ I)
+    (hDifferent : v ≠ mark) (hHigh : 2 ≤ bareContacts G (I ∩ H) v)
+    (hExcess : (∑ y ∈ univ \ I, (bareContacts G I y - 2)) = bareContacts G I mark - 2) :
+    bareContacts G (I \ H) v = 0 := by
+  have hCap := bareContacts_le_two_of_concentrated_excess hMark hOut hDifferent hExcess
+  have hSplit := bareContacts_partition (G := G) (I := I) (H := H) v
+  omega
+
+/-- Excesses at two distinct omitted vertices both reduce the effective sum. -/
+theorem effective_sum_add_two_excess_le_bare_sum {I : Finset (Fin n)} {v w : Fin n}
+    (hI : G.IsIndepSet I) (hv : v ∉ I) (hw : w ∉ I) (hne : v ≠ w) :
+    (∑ y ∈ univ \ I, min (bareContacts G I y) 2) + (bareContacts G I v - 2) +
+      (bareContacts G I w - 2) ≤ ∑ y ∈ I, bareDegree G y := by
+  classical
+  have hExcess := add_le_sum (s := univ \ I) (f := fun y => bareContacts G I y - 2)
+    (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ v, hv⟩)
+    (mem_sdiff.mpr ⟨mem_univ w, hw⟩) hne
+  rw [bareDegree_sum_eq_effective_add_excess hI]
   omega
 
 /-- With no excess off the mark and no shortages at unmarked highs, each such high
