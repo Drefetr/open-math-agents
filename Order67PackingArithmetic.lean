@@ -335,4 +335,28 @@ theorem three_x_four_y_exclusive_cover_impossible {selectedX selectedY : ℕ}
     omega
   · omega
 
+/-- With four eight-spoke degree-ten highs, a seven-spoke degree-eleven mark
+needs two deficit units, and equality fixes the counts in its high support. -/
+theorem four_x_y_twelve_deficit_ge_two {grade deficit selectedX selectedY : ℕ}
+    (hfloor : 62 ≤ grade) (henvelope : grade ≤ 54 + deficit + selectedX + selectedY)
+    (hX : selectedX ≤ 4) (hY : selectedY ≤ deficit) :
+    2 ≤ deficit ∧ (deficit = 2 → selectedX = 4 ∧ selectedY = 2 ∧ grade = 62) := by
+  omega
+
+/-- Six seven-spoke degree-eleven highs leave only three units beyond the
+minimum exclusive count, even at the largest high support. -/
+theorem four_x_six_y_exclusive_cover_bounds {aboveMinimum selected : ℕ}
+    (hselected : selected ≤ 6)
+    (hcover : 36 + aboveMinimum ≤ 27 + 2 * selected) :
+    5 ≤ selected ∧ aboveMinimum ≤ 3 := by
+  omega
+
+/-- At a marked twelve with four eight-spoke degree-ten highs and no
+seven-spoke degree-eleven highs, the high cut spends the full raw slack. -/
+theorem four_x_no_y_twelve_saturation {deficit shortage slack highExcess : ℕ}
+    (henvelope : 3 + slack ≤ deficit) (hcap : deficit + shortage ≤ 4)
+    (hcut : 16 + highExcess = 12 + slack + deficit + shortage) :
+    deficit + shortage = 4 ∧ highExcess = slack := by
+  omega
+
 end Erdos151.Order67
