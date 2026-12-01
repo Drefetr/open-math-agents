@@ -11552,6 +11552,49 @@ foreach ($pairCount in 1, 3, 5) {
 }
 ```
 
+###### Ten boundary marks of type $R$
+
+If there are ten $R$, the earlier argument shows that some support outside $R$ is a singleton. Enumerate the fifteen multiplicities of nonempty supports on the four other highs. Retain total ten, even total support size, at most nine contacts to each outside high, and at least $4-j$ disjoint-support candidates for each support of size $j$. Evenness follows from the degree sum on $R$. Taking the least row under the four outside label permutations leaves 6,256 rows.
+
+The same row recursion as above lists all triangle-free $R$ subgraphs with the given degrees and disjoint supports at each edge. For each fixed support row an outside pair with a common $R$ neighbor is ordinarily nonadjacent. The remaining outside pairs can be absent, bare, or ordinary nonbare. Test ordinary $K_4$-freeness and forbid any ordinary triangle containing a bare edge. Every edge incident with an $R$ is already fixed as ordinary bare.
+
+Assign every allowable type outside $R$, with $6\le b\le9$, $c\le6$ and no $T$ or $R$. Use ordinary degree at most 11 for grade nine. Two ordinary nonbare extras at such a vertex must see each other, and a third is impossible. For $Q=(8,6)$ all ordinary low edges are bare. Its ordinary nonbare high edges need triangle witnesses among the other nonbare high edges, and there are at most two such extras. Its ordinary degree is therefore eight plus its number of nonbare high edges. Its purity is determined by this number. The other types of grade below nine use ordinary degree at most thirteen.
+
+An early type test checks one representative for each support mask. It allows candidate high entrants to miss all other $R$ and checks their necessary ordinary edges to selected or replaced outside highs. It also allows some old $R$ as candidate entrants, giving a relaxation. The test ignores all excess except at the mark and all shortages. The required high bare sums, deficit budgets and ordinary intrinsic budgets are
+
+| Marked terminal | High bare sum at least | Deficit at most | Ordinary intrinsic cost at most |
+| --- | ---: | ---: | ---: |
+| Local bare nine | 34 | 12 | 12 |
+| Two highs replace a high | 44 | 5 | 30 |
+| A mixed pair replaces a low | 44 | 6 | 30 |
+| Two highs replace a low | 49 | 5 | 30 |
+
+For the local nine the upper private capacities still need $\sum(d_i+m_i)\ge48$. The explicit graph then uses the same four terminal modes and exact ordinary and bare high crossing tests as at eleven $R$. The private upper bounds account for the high slots and the number of ordinary high candidates missing all old highs.
+
+The replay finds 81,428 high graph completions on $R$ and checks 50,050,115 labeled high configurations across the outside ordinary, bare and degree choices. None passes every $R$ mark. A second traversal generating individual neighbor choices and checking the lex order only at completed graphs reproduces the 81,428 high graph count. The no-$T$ branch has at most nine $R$.
+
+```powershell
+rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenTenRCheck.rs -o order67-ten-r.wasm
+node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-ten-r.wasm
+node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-ten-r.wasm --leaf-order --counts-only
+```
+
+###### Nine boundary marks of type $R$ with at most one singleton support
+
+At nine $R$ there are five outside high coordinates. With no singleton support, the supports have size two, three or four, giving induced $R$ degrees two, one or zero. The components are isolated vertices, paths of at least three vertices, or cycles of length at least four. Two size-three supports cannot be disjoint on five coordinates, so a path of order two is impossible. Color a path or cycle with consecutive disjoint two-element supports at the degree-two vertices, using the complement of the neighboring pair at each path endpoint. An isolate has a four-element support. Normalize the words by path reversal, cycle rotations and reversal, equal-component permutations, and the 120 outside permutations. This covers every candidate and gives 1,019 colored graphs on 29 component partitions.
+
+With exactly one singleton support, its vertex is the unique induced degree-three vertex. Its component has either three leaves and cycle rank zero, or one leaf and cycle rank one, by the degree sum. Hence this component is a tree with three positive-length arms at its branch vertex, or a cycle with one attached positive-length path. Enumerate the three arm lengths up to order and the cycle and path lengths, and assign every allowed support mask by degree and edge disjointness. The other components use the same catalogue as before. Fixing the branch component's internal labels permits duplicates. Normalizing the five outside coordinates gives 14,419 colored graphs on 46 component partitions.
+
+In both cases use the same type and ordinary high-edge enumeration as for ten $R$. At a grade-eight outside type with $c=4$ or $5$, the ordinary low degree is at most $c+2$. Three extra ordinary lows would contain a nonadjacent pair in the triangle-free neighbor link. They would append to the bare eight to give a ten with at most four highs, $B\le66$ and centered excess six, violating floor 63. The total ordinary degree of this type is thus at most its exact ordinary high degree plus $c+2$. All $R$ use the same prefilter and exact marked tests.
+
+At zero singleton supports, the replay checks 50,247 labeled high configurations and none passes. At one singleton support it checks 880,720 and none passes. Thus if there are nine $R$, at least two have a singleton support, meaning each has exactly three high bare neighbors within $R$.
+
+```powershell
+rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenNineRCheck.rs -o order67-nine-r.wasm
+node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-nine-r.wasm
+node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-nine-r.wasm --one-singleton
+```
+
 #### Degree ten at independence ten and fourteen highs
 
 Assume fourteen highs, independence ten and maximum bare degree ten. All highs have at most seven low bare neighbors by the eight-spoke exclusions. Write $T=(9,6)$, $R=(9,5)$, $A=(9,7)$, $V=(8,7)$ and $P=(10,5)$ for the $(b,c)$ types. Degree-ten highs are pure, since an extra neighbor would append to an independent eleven, and have $c\le5$. Every $P$ has a degree-ten bare mate, since otherwise its bare ten would fail $B\le70$ against excess eight. Every degree-nine high has ordinary degree at most eleven, since the extra link is triangle-free and cannot contain a nonadjacent pair. The types $T,A$ are pure. An extra neighbor would give a marked ten with excess seven and at most four highs. At most three highs fail raw, and four would need all to be degree ten, including the impure extra neighbor. Use the local floors 52 and 63 and the marked deficit and shortage cap above.
