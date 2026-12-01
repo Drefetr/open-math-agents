@@ -13380,7 +13380,117 @@ We may now take every \(D\) terminal to omit \(L_8\). The same argument at a lea
 
 Thus a \(D\) with exactly four degree-ten highs cannot occur with any \(L_8\).
 
-### Initial bounds at independence twelve and thirteen with fourteen highs
+#### One six-spoke mark among four degree-ten highs
+
+Suppose there are exactly four degree-ten highs and just one \(D=(10,6)\).
+A terminal at \(D\) needs at least two degree-ten highs. It cannot choose
+three, since all are distinct from \(D\) and each spends at least one
+envelope loss \(\lambda=16-b-c\), while \(\Lambda+e+\sigma\le2\).
+It must therefore choose exactly two grade-ten and four grade-nine highs.
+Both grade-ten choices have type \(P=(10,5)\), and the four grade-nine
+choices have type \(A=(9,7)\). The two \(P\) exhaust \(\Lambda\), so all
+unmarked omitted highs have exactly two bare high contacts.
+
+Normalize the root's four old high spouses within the four \(A\) and two
+\(P\). The marked support then has the same pair-column shapes as in
+the three-degree-ten case. The added grade-ten high belongs to the
+seven columns outside the marked support and needs high bare degree at
+least five, since it is not \(D\). Each other column sees two selected
+highs and admits a grade-nine ceiling. At fixed high degree \(h\), raising
+an untyped high to this ceiling increases both its grade and \(c=b-h\).
+It only relaxes the support inequalities for the seven exact types
+other than the root.
+
+The [independent support replay](order67_fourteen_high_eleven_four_degree_ten_single_check.py)
+allows the append and swap steps through order eleven at the two
+\(P\), the four \(A\), and the additional degree-ten high. It keeps a
+lower bound on retained old low neighbors. In a high swap any pure \(D\)
+entrant must have a bare edge to the discarded high. The raw test adds
+the excess at each omitted high. The marked test clips each omitted high's
+crossings at two and charges the retained old low neighbors at the mark.
+
+| Old \(P\) neighbors of \(D\) | Pair-column cuts | Triangle-free completions | Placements of the other grade-ten high | Passing all probes |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 21 | 5,241 | 4,686 | 0 |
+| 1 | 28 | 7,438 | 6,007 | 0 |
+| 2 | 56 | 45,911 | 45,273 | 0 |
+
+The one-\(D\) case with exactly four degree-ten highs is excluded.
+
+#### Four six-spoke marks among four degree-ten highs
+
+Use the fourteen-high, ordinary independence-eleven setting and its uniform bound
+\(b+c\le16\). Suppose all four degree-ten highs have type \(D=(10,6)\). At a
+\(D\) mark a terminal eleven retains all four old high neighbors and selects
+six highs of total bare degree at least \(56+e\), where \(e\) is the unmarked
+high excess above two. It must choose at least two other \(D\). If it chooses
+exactly two, the four other selected highs all have grade nine and \(e=0\).
+
+Let \(J_i\) be the set of high bare neighbors of \(D_i\) outside the four \(D\).
+Thus \(|J_i|=4-d_i\), where \(d_i\) is its degree within the four \(D\).
+Selecting another \(D_j\) at the \(D_i\) terminal requires every selected
+non-\(D\) high to miss \(D_j\), so in particular \(J_i\cap J_j=\varnothing\).
+If a terminal chooses exactly two \(D\), every unmarked omitted high has at
+most two contacts into the full six-high support. In particular an omitted
+\(D_j\) with \(k\) contacts to the two selected \(D\) sees at most \(2-k\)
+selected non-\(D\) highs.
+
+A vertex of induced degree three would form a bare star with its three
+neighbors by triangle-freeness. Each leaf would have to retain the center
+and could not select a second \(D\). Thus the induced graph is triangle-free
+of maximum degree two. Its six shapes are as follows.
+
+- **Edgeless.** Every \(J_i\) has size four and is entirely selected along
+  with two of the other \(D\). It can intersect only the omitted mark's
+  \(J_j\), in at most two. The intersection graph of the four sets has
+  maximum degree one, so their union has size at least \(16-4=12\), above ten.
+- **One edge.** The two isolates choose one endpoint and each other. Their
+  old sets have size four each and are disjoint. Choosing the same endpoint
+  at both would leave that endpoint only two possible members of its
+  three-element old set. If they choose different endpoints, each endpoint's
+  old set misses one isolate's old set and meets the other in at most one
+  because its edge mate is selected there. Both endpoints must therefore
+  use both highs outside the union of the isolates' old sets to reach size
+  three. This is impossible since the endpoints are bare adjacent.
+- **Two disjoint edges.** Each mark selects its mate and one endpoint of the
+  other edge. Its three-element old set can intersect only the omitted mark's
+  old set, in at most one, since that mark has a selected mate. The four old
+  sets use at least ten distinct highs. To fit within ten there must be two
+  intersections of size one pairing the four old sets, each between sets of
+  marks from different edges. At any terminal the two selected marks have
+  old sets intersecting in one, so they forbid five highs. The omitted mark
+  sees its selected mate and the one vertex where its old set meets the
+  center's. It forbids the other two in its old set, disjoint from the five
+  already forbidden. Only three highs remain for the four non-\(D\) slots.
+- **Length-two path and isolate.** Each leaf selects the center and the
+  isolate. Each has an old set of size three and they intersect in at most
+  one because the opposite leaf already sees the center. The isolate
+  selects both leaves, so its four old neighbors are disjoint from both
+  leaf sets. Their union uses at least nine highs. A terminal at the
+  center choosing three \(D\) cannot select three non-\(D\) highs, since at
+  most one misses all three other \(D\). Choosing just the two leaves,
+  it must select four non-\(D\) highs outside both leaf sets. This includes
+  at least three of the isolate's old neighbors, giving forbidden excess.
+- **Length-three path.** Label it \(0,1,2,3\) in order. The terminals at
+  \(0,2\) choose \(1,3\). The terminals at \(1,3\) choose \(0,2\). Opposite
+  parts have disjoint old sets. In the terminal at \(0\), the omitted
+  \(2\) already sees both selected \(D\), so \(J_0,J_2\) are disjoint.
+  The terminal at \(3\) forces \(J_1,J_3\) disjoint the same way. The four
+  sets use \(3+2+2+3=10\) distinct highs. At \(0\), the old sets of \(1,3\)
+  are forbidden by selection and \(J_2\) is forbidden by the two contacts
+  into \(2\). Only the three in \(J_0\) are available for four slots.
+- **Four-cycle.** Each mark selects its two neighbors. The opposite mark
+  already receives two selected \(D\) contacts, so its old set and the
+  marked old set are disjoint. Adjacent marks also have disjoint old sets.
+  The four old sets use eight distinct highs. A terminal can select only
+  its two old highs and the two highs outside their four old sets, since
+  the three other old sets are barred by selection or by excess. Those last
+  two highs are therefore grade nine. They miss all four \(D\) by
+  definition of the old sets and miss every old high by co-selection at its
+  \(D\) mark. They also miss each other. They have high bare degree zero,
+  which is impossible for grade nine with \(c\le8\).
+
+Thus four degree-ten highs cannot all have type \(D\).\n\n### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
 
