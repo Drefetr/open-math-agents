@@ -16655,6 +16655,110 @@ The driver checks each census count and regenerates the inputs to the
 saved integer weights. At ordinary independence twelve or thirteen,
 a degree-eleven high therefore needs at least five low bare neighbors.
 
+#### Five low neighbors at degree eleven and independence twelve or thirteen
+
+Assume order 67, fourteen highs, ordinary independence twelve or thirteen, maximum bare degree eleven, and $p=(11,5)$. The exclusion of the smaller-spoke grade-eleven types is used in all label domains. Let $S$ be the six old high bare neighbors of $p$, and $W$ the other seven highs. Write $X=(10,8)$, $Y=(11,7)$, $V=(9,8)$, and use the terminal restrictions and purity of $X,Y$ above. The ambient envelope is $b+c\le18$, and a grade-eleven high has $c\ge5$.
+
+##### No old $Y$
+
+An old $Y=y\in S$ must retain $p$ by the terminal restrictions at $Y$. At thirteen the three deficits at $p$ exceed the allowance one. Thus its terminal is a twelve. Its twelve has six highs, retaining all four original high mates and exactly six old lows. It needs total high grade at least 62 and the deficit cap is four. With $p$ of grade eleven and deficit three, the five other chosen highs in $W$ need grade sum at least 51 and total deficit at most one. This forces one $Y$ and four $X$. The entire allowance is exhausted and all excess is at $y$, so the six retained lows at $y$ are globally exclusive among the highs.
+
+Write $D$ for the five chosen members of $W$ and $U$ for the two omissions in $W$. No high edges occur within $D$. Its total high bare degree is 12. There are three crossings into $y$, one into each of the five other members of $S$ (they already see $p$), and two into each member of $U$. These demands exhaust the total. The remaining old highs have high degree at most four.
+
+The [old-$Y$ replay](order67_five_spoke_replay/old_y.js) uses the two possible marked rows of size three into $D$, up to permuting the four $X$. It chooses the two unordered omission rows of size two into $D$, and determines the multiplicities of the five old singleton rows from the total degrees of the five chosen types. It completes all triangle-free remaining edges between the other old highs and $U$, and between the two vertices of $U$. The marked $y$ has no such remaining edge, since its degree is filled by $p$ and three $D$. This yields 64 cuts and 18,146 bare graph completions. Two old $Y$ would also be excluded directly. The second old $Y$ sees precisely one of $D$ and therefore both omitted $U$. Those two would have to be retained at its own twelve and each has high degree at least three. They therefore could only be $Y$ among its chosen five $W$, which allow only one $Y$.
+
+The classifier labels every still unknown high by its $c$ subject to the ambient envelope and post-$c=4$ grade-eleven bound. At every grade at least seven it checks all bare-independent high supports and terminal orders nine through thirteen. A mark of grade at least seven remains omitted in such a chain because too few old spokes can be discarded to permit it to join. Its local terminal cannot be below nine, by the ordinary deficit and excess bound. The exact $X,Y$ sizes and retained-high requirements are imposed. Optimistic labels use their maximal remaining $c$ and charge purity only on the six fixed $X,Y$. Complete labels charge the inferred pure type as well.
+
+The lower bound at each mark on the number of exclusive lows is at least $r-\min(B_0,A+\sigma)$ for an option with $r$ retained lows, capped budget $B_0=5n+28+t-r-\Delta-F_n$, residual raw/ordinary slack $A$, and total unmarked high shortage $\sigma$. Each extra high contact of a retained low spends a capped unit, or must fit into a free crossing slot before it spends raw excess. The same bound underlies the four-spoke census. For $X$ the lower bound is at least two, and for $Y$ at least four. Indeed at a $Y$ twelve at least two grade elevens are needed and each spends at least one deficit, while at a $Y$ thirteen at most one of five retained lows can share another high. At the specified old $y$, six lows are already forced exclusive. Each exclusive low can contribute no more than one high bare incidence compared to five for a general low. Thus the exact labels need $\sum_v c_v+4\sum_v F_v\le265$, where $F_v$ minimizes the available exclusive bounds over the allowed terminals at $v$.
+
+There are 64 optimistic skeletons and 64 exact labels passing the necessary probes. Their minimum left side is 335. This excludes an old $Y$ in the $p=(11,5)$ cone.
+
+##### Old $X$ projection
+
+An old $X=x$ cannot have a thirteen because it retains $p$ of deficit three. Its twelve has support $p$ and five $D\subset W$, $t=r=6$, keeps its two old high neighbors, and has total selected deficit at most four. Thus $D$ has deficit $d\le1$ and grade sum $49+\ell$ with $\ell\ge0$. Let $A=(10,7)$ and $R=(9,7)$. The exact possible profiles are
+
+| $d$ | Chosen $D$ | $\ell$ |
+| --- | --- | ---: |
+| 0 | $4X+V$ or $5X$ | 0, 1 |
+| 1 | $Y+4X$, $Y+3X+V$, $Y+2X+2V$ | 2, 1, 0 |
+| 1 | $A+4X$, $A+3X+V$, $R+4X$ | 1, 0, 0 |
+
+The $D$ are independent and send exactly $9+\ell+d$ high bare contacts. The marked $x$ receives exactly one besides its edge to $p$. The other five $S$ require one each from $D$, and the two omitted $W$ need two each, with total shortage at most $1-d$. Every crossing beyond those demands contributes an unmarked excess unit, with at most $\ell$ available. The known relation between total extra crossings $E$ and shortage $\sigma$ is $E-\sigma=\ell+d-1$. At least five of the six retained lows at $x$ are globally exclusive, and if $d=1$ all six are. This bounds the exact crossing census by seven short row demands and at most two extra hits, with the mark row of size one fixed by its other old mate.
+
+The [old-$X$ replay](order67_five_spoke_replay/old_x.js) places
+that marked mate in the first column of its type. It generates
+each allowed list of five old row sizes and two omitted-$W$ row
+sizes. Within either class, sort the rows by size and then by
+binary mask. Columns of the same fixed type and identical prior
+incidence can be ordered with their hits first in the current
+row. The lexicographically least cut after these relabelings
+satisfies both conventions. Complete every remaining edge
+between the five old rows and the two omitted $W$, or between
+those two omissions, subject to triangle-freeness. As in the
+old-$Y$ replay, the probes allow every bare-independent high
+support and impose the retained-spoke and local packing bounds.
+The absence of old $Y$ applies at any $(11,5)$, including at
+other vertices of that type. The already fixed marked terminal
+forces at least $5+d$ exclusive lows at $x$.
+
+| Chosen $W$ | Cuts | Bare completions | Optimistic skeletons | Exact labels passing probes | Minimum $\sum c_v+4\sum F_v$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $5X$ | 197 | 59,967 | 364 | 528 | 267 |
+| $4X+V$ | 78 | 31,182 | 167 | 601 | 284 |
+| $Y+4X$ | 638 | 69,339 | 33 | 33 | 318 |
+| $Y+3X+V$ | 307 | 46,093 | 0 | 0 | |
+| $Y+2X+2V$ | 54 | 14,322 | 0 | 0 | |
+| $A+4X$ | 260 | 49,264 | 319 | 416 | 287 |
+| $A+3X+V$ | 69 | 19,332 | 215 | 767 | 294 |
+| $R+4X$ | 51 | 15,456 | 65 | 422 | 299 |
+
+Every exact label exceeds the incidence capacity 265. Thus
+there is no old $X$ at a five-spoke grade-eleven mark.
+
+##### If $X$ is absent globally, there is no $Y$
+
+At a $Y$ thirteen the eight selected highs permit at most one deficit. Without $X$, the seven other zero-deficit grades are at most nine and the remaining grade at most eleven, for high sum at most 74, below 77. Thus every $Y$ would use its exact twelve, requiring six high anchors of sum at least 62 and deficit at most four. With at most two grade-eleven anchors, even taking two requires all four other grades to be ten, spending at least six total deficits when $X$ is absent. With three grade elevens, the remaining triple must sum to at least 29 and hence has at least two grade tens, whereas at most one deficit remains. The only possibility is four grade elevens and two $V$, with all four grade elevens equal to $Y$ by total deficit four. This gives $B=92,E=8$ and exhausts the deficit allowance. Every unmarked omission therefore needs two bare high crossings and can have no excess.
+
+At such a marked twelve, the omitted $p=(11,5)$ has no bare $Y$ neighbor by the old-$Y$ exclusion. Both chosen $V$ must supply its two stipulated crossings and thus see only $p$ among highs. Consequently the four old high neighbors of the mark are precisely the four chosen $Y$. Since this is true at every $Y$, there is no high bare edge from $Y$ to a non-$Y$. Every unmarked omission other than $p$ now needs two crossings from the chosen $Y$, hence is itself $Y$. This leaves just the two chosen $V$ as possible high bare neighbors of $p$, contradicting $h_p=6$. Thus no $Y$ exists when $X$ is absent globally, and the envelope is then $b+c\le17$.
+
+##### No old $C=(11,6)$ without $X$
+
+Use the no-$X$ and no-$Y$ conclusion. Suppose $q=C\in S$. Its five old high neighbors are $p$ and four $W$. In its bare eleven $\Delta\le8$, leaving at most five deficits beside the three at $p$. The four $W$ grade sum is at most 41 by envelope seventeen, below 42 required after centered excess nine and $p$ of grade eleven. A twelve dropping $p$ has $t\le6,r\ge6,\Delta\le4$, so raw is at most 88 against centered excess at least eight. At twelve retaining $p$, through six highs at most two deficits remain for $W$, and raw is again at most $30+11+45+2=88$. Thus it must stop at twelve with $t=7,r=5$, selecting $p$ and six $D\subset W$. It keeps all five old highs, including four neighbors in $D$. At thirteen retaining $p$ there are at most eight highs because $p$ bars the old $S$ and $|W|=7$. With $r\ge4$, so the deficit at $p$ cannot be paid by the allowance at most two. Losing $p$ at thirteen gives $t\le8,r\ge5,\Delta\le1$, raw at most 98 against centered excess at least seven.
+
+The $q$ twelve has $D$ grade sum $56+\ell$ and deficit $d\le3$. Since the grade envelope gives maximum sum $54+d$, we have $d=2$ or 3, with $0\le\ell\le d-2$. The six $D$ have total high bare degree $8+d+\ell$, of which four go to the mark. The other five old highs need one apiece from $D$, and the sole unmarked omitted $W$ needs two. The shortage $\sigma$ is at most $3-d$, and the unmarked raw excess $E$ is at most $\ell$. The cut identity is $E-\sigma=d+\ell-3$. Hence the three possibilities $(d,\ell,E,\sigma)$ are $(2,0,0,1)$, $(3,1,1,0)$ and $(3,0,0,0)$. At least $2+d$ of the retained old lows are exclusive.
+
+Write $A=(10,7)$, $R=(9,7)$, $D_0=(10,6)$, $J=(8,8)$ and $P=(11,5)$. The profiles and replay totals are as follows. The list is obtained by distributing $d$ over the six vertices: each full grade envelope type of deficit $0,1,2$ is respectively $V,A,C$, and the deficit-three grade-eleven type $P$ loses one envelope unit. At $(d,\ell)=(3,0)$ there is exactly one envelope loss.
+
+| $d,\ell$ | Profile | Cuts | Bare completions |
+| --- | --- | ---: | ---: |
+| $2,0$ | $C+5V$ | 7 | 108 |
+| $2,0$ | $2A+4V$ | 16 | 238 |
+| $3,1$ | $C+A+4V$ | 27 | 165 |
+| $3,1$ | $3A+3V$ | 67 | 687 |
+| $3,0$ | $P+5V$ | 3 | 35 |
+| $3,0$ | $D_0+A+4V$ | 11 | 101 |
+| $3,0$ | $C+R+4V$ | 11 | 131 |
+| $3,0$ | $C+A+J+3V$ | 5 | 24 |
+| $3,0$ | $2A+R+3V$ | 25 | 326 |
+| $3,0$ | $3A+J+2V$ | 9 | 88 |
+
+The [old-$C$ replay](order67_five_spoke_replay/old_c.js) chooses the marked row of size four, all permissible other row sizes under the exact shortage and excess budgets, and row masks with their required chosen-type column degrees. The initial marked row puts a hit first among equal-type columns, up to permutation. Subsequent rows are ordered by size within old highs and by mask within equal sizes. Initial segments of indistinguishable equal-type columns with identical earlier incidence receive hits first. A lexicographically minimal list of row masks under independent permutations of the vertices of the same categories satisfies both requirements. The only optional edges left are between the unmarked omitted $W$ and the five other old highs; any existing common bare neighbor forbids the edge. The mark has exactly its four $D$ mates and $p$, so has no such edge. The projection makes no claim about additional ordinary edges.
+
+The classifier uses the same raw, marked and ordinary local constraints as above. In envelope seventeen the $V,A,C$ are pure, by the append bounds in the four-spoke case. It charges only those fixed pure types in each upper-label optimistic pass. All 1,903 bare completions fail already with upper-endpoint relaxed labels. This excludes any old $C$ in the no-$X$ cone.
+
+##### Remaining terminal ranks at the five-spoke mark
+
+The bare eleven at $p$ has six high anchors, retains five low spokes, and permits $\Delta+\sigma\le10$. Its required high grade sum is at least 58 plus the excess at unmarked omitted highs. An order-twelve root terminal has $t\ge6$, since through five highs raw is at most 90 against centered excess at least eight. Let $j,l$ count its discarded old high and low spokes, and $u$ its high entrants. Then $j+l\le1$, $u\le1+j+l$, $t=6-j+u$, and $r=5-l$. If every retained old $S$ has $c\le7$, a high-swap twelve must have both entrants high. The five retained old highs cost at least five units and the discarded old high costs at least $2-u$ absent crossings, against allowance $4+u$.
+
+At thirteen the same variables have $j+l\le2$, $u\le2+j+l$, and $\Delta+\sigma\le u+l-j-1$. If every retained old $S$ has $c\le7$, they already cost at least $6-j$, requiring $u+l\ge7$. But $u+l\le6-j\le6$. Therefore a root thirteen needs an old $V=(9,8)$, since the old $X$ case was excluded.
+
+The [five-spoke replay](order67_five_spoke_replay/replay.js)
+checks the three finite exclusions.
+
+~~~text
+node order67_five_spoke_replay/replay.js
+~~~
+
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
 Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.
