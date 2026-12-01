@@ -58,6 +58,42 @@ theorem sum_bareContacts_comm (S T : Finset (Fin n)) :
       simp only [mem_bipartiteBelow, mem_filter]
       exact and_congr_right (fun _ => ⟨reverseBare, reverseBare⟩)
 
+/-- The crossing sum and shortages balance twice the number of recipients
+and their total excess. -/
+theorem sum_bareContacts_add_shortage_eq_twice_card_add_excess
+    (I U : Finset (Fin n)) :
+    (∑ v ∈ U, bareContacts G I v) + (∑ v ∈ U, (2 - bareContacts G I v)) =
+      2 * U.card + ∑ v ∈ U, (bareContacts G I v - 2) := by
+  have hTwo : (∑ _ ∈ U, (2 : ℕ)) = 2 * U.card := by simp [Nat.mul_comm]
+  rw [← hTwo, ← sum_add_distrib, ← sum_add_distrib]
+  exact sum_congr rfl fun v _ => by omega
+
+/-- An exclusive low uses one incidence in place of the possible five, so
+each such low reduces the total high-to-low bare contact capacity by four. -/
+theorem sum_bareContacts_add_four_mul_exclusive_le
+    (H L : Finset (Fin n)) (hLow : ∀ x ∈ L, bareDegree G x ≤ 5) :
+    (∑ v ∈ H, bareContacts G L v) +
+        4 * (L.filter fun x => bareContacts G H x = 1).card ≤ 5 * L.card := by
+  classical
+  rw [sum_bareContacts_comm H L]
+  let singleton (x : Fin n) : ℕ := if bareContacts G H x = 1 then 1 else 0
+  have hCount : (∑ x ∈ L, singleton x) =
+      (L.filter fun x => bareContacts G H x = 1).card := by
+    unfold singleton
+    rw [← sum_filter]
+    simp
+  have hFive : (∑ _ ∈ L, (5 : ℕ)) = 5 * L.card := by simp [Nat.mul_comm]
+  rw [← hCount, mul_sum, ← sum_add_distrib, ← hFive]
+  refine sum_le_sum ?_
+  intro x hx
+  have hSub : H.filter (Bare G x) ⊆ univ.filter (Bare G x) := by
+    intro y hy
+    exact mem_filter.mpr ⟨mem_univ y, (mem_filter.mp hy).2⟩
+  have hContact : bareContacts G H x ≤ 5 :=
+    (show bareContacts G H x ≤ bareDegree G x from card_le_card hSub).trans (hLow x hx)
+  unfold singleton
+  split <;> omega
+
 /-- If each residual vertex has at most two bare contacts into the support, their
 number gives a total bound on the support's bare incidences into the residue. -/
 theorem sum_bareContacts_le_twice_card {S R : Finset (Fin n)}

@@ -1,4 +1,4 @@
-"""Independent high-projection replay for four or five grade-ten highs and a sole D."""
+"""Independent high-projection replay for a sole six-spoke degree-ten high."""
 
 from collections import Counter
 from itertools import combinations
@@ -133,7 +133,7 @@ def reaches_terminal(adj, bare_degree, low_degree, mark):
 
 
 def replay(p_neighbors, extra_grade_tens):
-    stats = Counter(cuts=0, graphs=0, atLeastFour=0, placed=0, pass_p=0, fixedPassed=0)
+    stats = Counter(cuts=0, graphs=0, eligibleGraphs=0, placed=0, pass_p=0, fixedPassed=0)
     bare = [10 if u in (D,) + P else 9 for u in H]
     for completions in graphs(p_neighbors):
         stats['cuts'] += 1
@@ -142,7 +142,7 @@ def replay(p_neighbors, extra_grade_tens):
             degrees = tuple(x.bit_count() for x in adj)
             warm = [w for w in W if degrees[w] >= 5]
             if len(warm) >= extra_grade_tens:
-                stats['atLeastFour'] += 1
+                stats['eligibleGraphs'] += 1
             for extra in combinations(warm, extra_grade_tens):
                 for w in extra:
                     bare[w] = 10
@@ -158,9 +158,15 @@ def replay(p_neighbors, extra_grade_tens):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] not in ([], ['--five-grade-ten']):
-        raise SystemExit("Usage: checker.py [--five-grade-ten]")
-    extra = 2 if sys.argv[1:] else 1
+    scopes = {
+        (): (1,),
+        ('--five-grade-ten',): (2,),
+        ('--six-through-ten',): tuple(range(3, 8)),
+    }
+    try:
+        extras = scopes[tuple(sys.argv[1:])]
+    except KeyError:
+        raise SystemExit("Usage: checker.py [--five-grade-ten | --six-through-ten]") from None
     expected = {
         1: (
             (21, 5241, 3768, 4686, 0, 0),
@@ -173,10 +179,22 @@ if __name__ == '__main__':
             (56, 45911, 10883, 21121, 340, 0),
         ),
     }
-    for q in range(3):
-        stats = replay(q, extra)
-        print(json.dumps({'pq': q, **stats}), flush=True)
-        recorded = tuple(stats[field] for field in (
-            "cuts", "graphs", "atLeastFour", "placed", "pass_p", "fixedPassed",
-        ))
-        assert recorded == expected[extra][q]
+    no_placements = ((21, 5241, 0, 0, 0, 0), (28, 7438, 0, 0, 0, 0))
+    higher_counts = [
+        (2911, 8423, 0),
+        (905, 3103, 40),
+        (307, 807, 0),
+        (91, 109, 4),
+        (3, 3, 0),
+    ]
+    for extra, (graph_count, placed, pass_p) in enumerate(higher_counts, 3):
+        expected[extra] = (*no_placements, (56, 45911, graph_count, placed, pass_p, 0))
+    for extra in extras:
+        for q in range(3):
+            stats = replay(q, extra)
+            case = {"pq": q} if extra <= 2 else {"gradeTen": extra + 3, "pq": q}
+            print(json.dumps({**case, **stats}), flush=True)
+            recorded = tuple(stats[field] for field in (
+                "cuts", "graphs", "eligibleGraphs", "placed", "pass_p", "fixedPassed",
+            ))
+            assert recorded == expected[extra][q]

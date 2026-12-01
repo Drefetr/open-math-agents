@@ -13798,6 +13798,187 @@ None passes all the necessary supports.
 python order67_fourteen_high_eleven_four_degree_ten_single_check.py --five-grade-ten
 ```
 
+##### The remaining five-degree-ten projections
+
+A terminal at \(D\) selects two or three other degree-ten highs and
+has no eight-spoke high. Its possible six chosen types and unmarked
+high excess and shortage are the same sixteen profiles as at four
+degree-ten highs. The marked cap and the raw high sum bound depend on
+the chosen support, so the extra degree-ten high affects only what
+must be placed among the unmarked omissions. As before, record the
+four old high neighbors of the mark among the six chosen highs.
+Enumerate the remaining selected-to-omitted edges by their column
+multiset, then add all triangle-free bare edges within the omissions.
+For two selected grade-ten highs, two additional omissions have
+grade ten. For three, one additional omission has grade ten.
+Each such grade-ten placement has high bare degree at least four,
+by the bound \(b+c\le16\).
+
+Only exact types are probed at first. A high of unknown exact grade
+has its grade raised to \(\min(9,h+7)\), which relaxes the raw and
+marked support requirements at the fixed marks. The ordinary
+bound uses the known purity of \(D\) and \(A=(9,7)\), and the fact
+that every ordinary low edge at \(P=(10,5)\) or \(T=(9,6)\) is bare.
+At \(P\), a nonbare low append would make an eleven with only five
+highs and centered excess eight. The argument at \(T\) was proved
+above. For other high vertices the replay permits ordinary nonbare
+low edges. An ordinary nonbare high pair cannot contain a pure
+high, lie among the six chosen highs, already be bare, or have a
+common bare neighbor. If all low edges at one endpoint are bare,
+the pair must be in a triangle of ordinary nonbare high edges.
+Thus a pair without any possible third high can be discarded.
+Iterating this deletion only tightens the necessary ordinary degree
+bounds. In particular, a high whose low edges are all bare and
+which has no remaining candidate high edge is pure.
+
+The [degree-ten replay](Order67FourteenHighElevenDegreeTenCheck.js)
+tests the grade-ten placements by the number of \(D\) present. In the
+all-\(D\) case it uses the restrictions that the grade-ten induced
+bare graph has maximum degree two and has an edge.
+
+| Number of \(D\) | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 105 | 58,590 | 23,171 | 0 |
+| 2 | 941 | 876,599 | 397,423 | 0 |
+| 3 | 5,409 | 9,889,910 | 5,620,725 | 0 |
+| 4 | 14,366 | 21,844,481 | 32,414,673 | 0 |
+| 5 | 11,793 | 20,358,705 | 17,683,218 | 62 |
+
+The sole surviving profile chooses two \(D\) and four \(A\). It has
+\(e=0\), \(\sigma=2\). Lowering untyped grades to each possible exact
+grade and testing all fourteen marks gives 62 survivors from 63,488
+assignments. In every survivor there are five \(D\) inducing a bare
+five-cycle, and all nine other highs are \(A\). Every high is pure.
+Ordering the \(D\) around the cycle and permuting \(A\) with the same
+cycle contact pattern gives four isomorphism classes. The class
+multiplicities among the 62 projections are \(20,20,20,2\).
+
+##### Low-incidence contradictions for the five-\(D\) projections
+
+At these four high graphs, a low is represented by the subset of
+highs it sees. This subset is bare-independent and has size at most
+five. The nonempty subsets therefore need at most 53 low copies
+and must give each high exactly its known low bare degree. For the
+terminal probe at a high mark, start from its bare neighborhood and
+enumerate an append or a one-anchor swap at every enlargement. In
+a high-anchor swap any high entrant is bare to the discarded
+anchor by purity. Allow possible low vertices without prescribing their internal adjacencies.
+Each projected state tests the centered excess, the raw floor, the
+marked contact bound and the ordinary degree and excess bound.
+
+For these four graphs every possible terminal path produced by
+those necessary tests has no low entrant. In each deletion of an
+old low, two highs enter together. Hence a low neighbor of the
+mark is deleted precisely if its high pattern contains an entrant
+somewhere in the path. A deleted low at a given step must see both
+highs entering at that step and must miss every earlier entrant.
+One pattern can be deleted at most once. These constraints hold
+even when two different paths produce the same last high support.
+
+For each projected terminal let \(a\) be the smaller of the
+remaining raw and ordinary excess allowances, and let \(m\) be the
+remaining marked allowance. At each omitted unmarked high \(w\),
+let \(f_w=(2-k_w)_+\) for its \(k_w\) contacts from selected highs.
+If \(x_w\) retained old lows contact it, they contribute
+\((x_w-f_w)_+\) additional excess. Their total must be at most
+\(m\). Together with the additional excess at omitted lows from
+selected high contacts above two, it must be at most \(a\).
+The low-degree incidence and local contact arithmetic are also
+available in Lean. [Lean contact bounds](Order67BarePacking.lean)
+
+The replay bounds the multiplicity of a low pattern at each
+terminal. A deleted one must realize some step and occurs at most
+once. An omitted low pattern with \(q>2\) selected high contacts
+can occur at most \(\lfloor a/(q-2)\rfloor\) times. For a retained
+pattern, \(j\) copies require at least
+\(\sum_{w\text{ in the pattern}}(j-f_w)_+\) additional excess at
+unmarked omitted highs, which must fit both \(a\) and \(m\).
+It also cannot exceed the retained old-low count. Maximize the
+per-pattern bound over terminals at each mark, and minimize over
+marks and the low counts of the highs in the pattern. These are
+necessary upper bounds for a jointly realizable low multiset.
+
+Represent each allowed low copy by a truth variable and require
+at least one terminal choice at each mark. Conditional on a
+terminal choice, count exactly its deleted lows and require a low
+pattern for each deletion step. The accumulated extra excess at
+each omitted high is charged by threshold variables: if its
+retained contacts exceed \(f_w\) by \(j\), at least \(j\) threshold
+variables are true. Count these charges together with the raw
+excess from omitted low copies. All constraints are Boolean
+cardinality bounds and clauses. An active count bound forces
+each literal whose weight would exceed its remaining allowance.
+A bound already exceeded forces a guard literal if just one can
+disable the bound. When no such literal remains, the assignment
+is impossible.
+
+Three classes contradict directly under these implications. In
+the fourth class a fixed \(D\) has two projected terminal choices,
+and both yield a contradiction when assumed. The
+[standalone low replay](order67_fourteen_high_eleven_five_degree_ten_low_verify.py)
+checks these contradictions with integer arithmetic.
+
+| Class multiplicity | Low copy variables | Total variables | Cardinality bounds and clauses | How the contradiction is checked |
+| ---: | ---: | ---: | ---: | --- |
+| 20 | 94 | 477 | 1,312 | Direct implications |
+| 20 | 97 | 468 | 1,300 | Direct implications |
+| 20 | 95 | 388 | 1,192 | Direct implications |
+| 2 | 186 | 6,806 | 8,259 | Both terminal choices at the first mark |
+
+```text
+node Order67FourteenHighElevenDegreeTenCheck.js --five-degree-ten=1
+node Order67FourteenHighElevenDegreeTenCheck.js --five-degree-ten=2
+node Order67FourteenHighElevenDegreeTenCheck.js --five-degree-ten=3
+node Order67FourteenHighElevenDegreeTenCheck.js --five-degree-ten=4
+node Order67FourteenHighElevenDegreeTenCheck.js --five-degree-ten=5 --dump | python order67_fourteen_high_eleven_five_degree_ten_low_verify.py
+```
+
+This excludes the five-degree-ten case with a \(D\). In an order-67
+counterexample with fourteen highs and ordinary independence eleven,
+a degree-ten high with six low bare neighbors now forces at least six
+degree-ten highs.
+
+#### A six-spoke degree-ten mark requires another such mark
+
+Continue with fourteen highs, maximum bare degree ten and ordinary
+independence eleven. Suppose there is a sole \(D=(10,6)\). If a
+high \(L_8=(8,8)\) is omitted at its terminal, its shortage of
+two forces \(\Lambda=0\). At least two grade-ten highs must be
+selected, and they would then be \(D\). If an \(L_8\) is selected,
+the high bare sum needs at least three grade-ten highs. Each is
+distinct from the sole \(D\) and costs at least one envelope loss,
+so \(\Lambda\) would exceed two. Thus no eight-spoke high occurs.
+
+With no \(L_8\), the terminal selects exactly two grade-ten highs.
+The two envelope losses force both of them to be \((10,5)\) and its
+four grade-nine highs to be \((9,7)\). Every one of the seven
+unmarked omissions has exactly two high bare contacts. There can
+be at most ten degree-ten highs, from the mark, the two selected
+grade-ten highs and those seven omissions. Counts three through
+five have been excluded above.
+
+For counts six through ten, use the same pair-column census and
+test the additional grade-ten placements in all eligible omissions.
+A grade-ten omission has at least five high bare neighbors, since
+it is distinct from \(D\). With zero or one \((10,5)\) in the
+original high neighborhood, no cut can place three or more extra
+grade-ten highs. With two, the tested placements are as follows.
+
+| Total degree-ten highs | Grade-ten placements | Passing fixed-mark probes |
+| ---: | ---: | ---: |
+| 6 | 8,423 | 0 |
+| 7 | 3,103 | 0 |
+| 8 | 807 | 0 |
+| 9 | 109 | 0 |
+| 10 | 3 | 0 |
+
+```text
+python order67_fourteen_high_eleven_four_degree_ten_single_check.py --six-through-ten
+```
+
+Consequently a degree-ten high with six low bare neighbors forces
+at least one other high of that same type.
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.
