@@ -12168,7 +12168,51 @@ This excludes $(12,6)$ at ordinary independence thirteen. Lean checks both the e
 
 An $X=(10,8)$ can no longer reach a local eleven from its bare ten. As above, such an eleven would require four high anchors attaining $b+c=18$ with total deficit six. Since $(12,6)$ is excluded, the only envelope types are $X$ and $Y=(11,7)$, whose deficits are at most one. Thus for either type bare to a degree-twelve vertex $p$, the chain must end at a local twelve with six highs, six retained old lows, and $\Delta\le4$. It includes $p$ and hence $\Delta\ge8-c_p$. It follows that $p$ has no bare neighbor of type $X$ or $Y$ when $c_p\le3$.
 
-For $c_p=4$ or five, the same terminal guarantees at least $2+\Delta$ of the marked high's retained lows exclusive to it among highs, by $f_v\ge r-K$ with $n=12$, $t=r=6$, and floor 84. Thus any $X$ or $Y$ bare to a degree-twelve vertex has at least six exclusive lows when $c_p=4$ and at least five when $c_p=5$.
+For $c_p=4$ or $5$, the same terminal guarantees at least $2+\Delta$ of the marked high's retained lows exclusive to it among highs, by $f_v\ge r-K$ with $n=12$, $t=r=6$, and floor 84. Thus any $X$ or $Y$ bare to a degree-twelve vertex has at least six exclusive lows when $c_p=4$ and at least five when $c_p=5$.
+
+##### Five low spokes at degree twelve
+
+Suppose $p=(12,5)$ and write $S_0$ for its seven bare high neighbors. Its bare twelve is local, or at independence thirteen it enlarges once to a local thirteen. In a terminal with $k$ retained old highs, $u$ entrant highs, $t=k+u$ selected highs and $r$ retained old lows, put $d_i=8-c_i$, $l_i=10+d_i-b_i$, $\Delta=\sum d_i$, and $\lambda=\sum l_i$. The marked cap gives $\Delta+\sigma\le5n+28+t-r-F_n$. The raw cap before the unmarked excesses gives $\lambda-\Delta\le5n+5t-(k+r-2)-F_n$. The possible parameters are
+
+| Terminal | $n$ | $k$ | $u$ | $r$ | $\Delta+\sigma$ at most | $\lambda-\Delta$ at most |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local bare neighborhood | 12 | 7 | 0 | 5 | 6 | 1 |
+| Append a high | 13 | 7 | 1 | 5 | 1 | 0 |
+| Replace a high by two highs | 13 | 6 | 2 | 5 | 1 | 1 |
+| Replace a low by two highs | 13 | 7 | 2 | 4 | 3 | 6 |
+
+Any other thirteen has at most seven highs. At $t\le6$ an old high is lost and $r=5$, so the marked cap fails. At $t=7,r\ge5$, $\Delta=0$ and $B\le100$, below 95 plus centered excess. At $t=7,r=4$, a low is replaced by two lows, with $\Delta\le1$ and $B\le101$, again too small.
+
+The cut enumeration uses the same row type and column normalization as the six-spoke case. The selected high set and the old high set $S_0$ are both independent. Selected rows into the unmarked omitted highs have size $2+2d_i-l_i-1$ at retained old highs and $2+2d_i-l_i$ at entrants. At a high replacement the old omitted high misses every retained old high, and it meets every entrant of type $X$ or $Y$ by a bare edge because those types are pure. It is distinguished from the other omitted highs in the cut normalization. Complete the omitted high graph by every allowed triangle-free edge subset and assign every allowed low count to each untyped high.
+
+Each $X$ or $Y$ in $S_0$ has the exact twelve from the preceding argument. Its high support is $p$ and five of the six highs outside $S_0\cup\{p\}$. The graph on those six highs is therefore edgeless or a star with isolated vertices. For each known old $X,Y$ check these exact supports and require the selected low-count sum to pay both the marked and raw bounds. Other known old marks of grade at least nine use the generic terminal conditions from the six-spoke replay. At fixed graph and mark, these tests give lower bounds on the selected low-count sum, so untyped highs can optimistically use their largest allowed low count. Fully typed graphs use exact checks for every $X,Y$ in $S_0$ and generic checks at all other marks of grade at least nine.
+
+As before, each feasible terminal option at $v$ guarantees $\max(0,r-K)$ lows exclusive to $v$. Use the minimum $F_v^*$ across options. At the designated terminal at $p$, all selected lows are bare to $p$. The same disjoint exclusive groups therefore satisfy
+
+$$
+\sum_{v\ne p}\big(F_v^*-(14-n)\boldsymbol 1[v\text{ is selected}]\big)_+
+\ \le\ 4r+\rho,\qquad
+\rho=\begin{cases}3& n=12,\\0& n=13.\end{cases}
+$$
+
+A group vertex needs a bare contact to a selected low unless it is bare residual or bare private at its unique high neighbor. At twelve the bare residual has at most three vertices and each bare-private group has at most two. At thirteen those bounds are zero and one. Each selected low has at most four other bare contacts after its edge to $p$. Thus the four rows of the table have capacities 23, 20, 20 and 16. [Lean coverage lemmas](Order67PrivateGroups.lean)
+
+There are two early consequences of the exact $X,Y$ supports. Every $X$ anywhere has at least two exclusive lows and every $Y$ at least four. A twelve support gives at least $2+\Delta$, and when the mark is $Y$ its raw requirement $B\ge92$ gives $\Delta\ge2$. A thirteen retains at least five old lows with at most eight highs, giving at least four exclusive lows. In the local twelve at $p$, six or more old $X,Y$ are impossible. If one of their exact probes has deficit three, its five other highs have $c=8$ and combined degree at least 48, forcing three omitted $X$. They require at least six contacts along with at least three for each of the six old marks. Otherwise all six old probes have deficit four, requiring at least four contacts for each old mark. Both exceed 23.
+
+In the thirteen replacing a low, three or more old $X,Y$ are impossible. Each entrant of either type has at least two high bare neighbors outside $S_0\cup\{p\}$, so it cannot belong to an old mark's independent choice of five of those six vertices. All $X,Y$ used in such an exact probe besides $p$ are therefore omitted in the designated thirteen. If one old probe has deficit three, its five other highs force at least three omitted $X$, requiring six contacts alongside at least four for each old mark. If the probe has deficit four, its five other highs have four $c=8$ and one $c=7$. The latter either is $Y$ and forces at least one further $X$ to attain the combined bare degree 48, or has degree at most ten and forces two $X$. Thus they require at least four contacts, and the old probe itself requires one more than the four counted for each old mark. Both exceed 16.
+
+| Terminal | Type profiles | Cuts | Bare completions | Full labelings | Fail early coverage | Pass all high probes after early coverage | Pass final coverage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local bare neighborhood | 1,084 | 520,698 | 12,138,405 | 363,319 | 231,605 | 7 | 0 |
+| Append a high | 8 | 347 | 665 | 782 | 782 | 0 | 0 |
+| Replace a high by two highs | 24 | 771 | 9,452 | 6,476 | 6,476 | 0 | 0 |
+| Replace a low by two highs | 648 | 13,955 | 3,947 | 2,492 | 0 | 0 | 0 |
+
+The seven local projections passing the high probes require at least 24 contacts against capacity 23. In a tight projection the seven old neighbors of $p$ have types $(9,8)$ and six $(10,7)$. Each of the other six highs is $X$ with two $(10,7)$ bare anchors. Its local twelve would keep both anchors, giving deficit at least two and at least four exclusive lows. Its thirteen would likewise give at least four. Thus the six omitted $X$ alone require 24 contacts.
+
+The command to replay all four scenarios is `node Order67FourteenHighTwelveFiveSpokeCheck.js`.
+
+The local twelve argument applies at ordinary independence twelve as well. The initial bare twelve is then maximum. Allowing probe orders up to thirteen only relaxes the search and can only decrease its exclusive-low floors. Thus every degree-twelve high has at most four low bare neighbors at independence twelve or thirteen.
 
 #### Maximum bare degree at most eight at independence twelve or thirteen
 

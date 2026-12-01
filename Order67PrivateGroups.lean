@@ -674,6 +674,60 @@ theorem bare_residual_card_le_three_of_independent_twelve {I R : Finset (Fin n)}
   obtain ⟨T, hTR, hT⟩ := exists_subset_card_eq (show 4 ≤ R.card by omega)
   exact hG T ⟨hclique.subset hTR, hT⟩
 
+/-- At twelve anchors, exclusive lows of highs other than the mark use a
+low-to-low contact, one of the three residual places, or their own private slot. -/
+theorem marked_exclusive_lows_le_of_independent_twelve {I H U F : Finset (Fin n)}
+    {v : Fin n} (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet (I : Set (Fin n))) (hcard : I.card = 12)
+    (hv : v ∈ H) (hvU : v ∉ U) (hFH : Disjoint F H)
+    (hLow : ∀ a ∈ I \ H, bareDegree G a ≤ 5) (hMark : ∀ a ∈ I \ H, Bare G v a)
+    (hExclusive : ∀ x ∈ F, ∃ u ∈ U, Bare G u x ∧ ∀ y ∈ H, y ≠ u → ¬ Bare G y x) :
+    F.card ≤ 4 * (I \ H).card + 3 + 2 * (I ∩ U).card := by
+  classical
+  let L := I \ H
+  let C := F.filter fun x => ∃ a ∈ L, Bare G a x
+  let R := (F \ C).filter fun x => ∀ a ∈ I, ¬ Bare G a x
+  let P := (F \ C) \ R
+  have hDisj : Disjoint I F := Finset.disjoint_left.mpr (by
+    intro x hxI hxF
+    obtain ⟨u, huU, _, hunique⟩ := hExclusive x hxF
+    have hxL : x ∈ L := mem_sdiff.mpr ⟨hxI, fun hxH => Finset.disjoint_left.mp hFH hxF hxH⟩
+    have hvne : v ≠ u := fun heq => hvU (heq.symm ▸ huU)
+    exact hunique v hv hvne (hMark x hxL))
+  have hvNotC : v ∉ C := fun h => Finset.disjoint_left.mp hFH (mem_filter.mp h).1 hv
+  have hTouched : C.card ≤ 4 * L.card :=
+    card_bare_touched_le_four_per_anchor hvNotC hLow hMark
+      (fun _ hx => (mem_filter.mp hx).2)
+  have hResSub : R ⊆ F \ C := filter_subset _ _
+  have hResidual : R.card ≤ 3 :=
+    bare_residual_card_le_three_of_independent_twelve hG hNo14 hI hcard
+      (hDisj.mono_right (hResSub.trans sdiff_subset)) (fun a ha x hx => (mem_filter.mp hx).2 a ha)
+  have hPrivate : P.card ≤ 2 * (I ∩ U).card := by
+    have hPF : P ⊆ F := (sdiff_subset : P ⊆ F \ C).trans sdiff_subset
+    have hContacts (x : Fin n) (hx : x ∈ P) :
+        ∃ u ∈ I ∩ U, Bare G u x ∧ ∀ a ∈ I.erase u, ¬ Bare G a x := by
+      obtain ⟨hxMiss, hxNotR⟩ := mem_sdiff.mp hx
+      obtain ⟨hxF, hxNotC⟩ := mem_sdiff.mp hxMiss
+      obtain ⟨u, huU, hux, hunique⟩ := hExclusive x hxF
+      have hNoOther (a : Fin n) (ha : a ∈ I) (hne : a ≠ u) : ¬ Bare G a x := by
+        by_cases haH : a ∈ H
+        · exact hunique a haH hne
+        · intro hax
+          exact hxNotC (mem_filter.mpr ⟨hxF, a, mem_sdiff.mpr ⟨ha, haH⟩, hax⟩)
+      have huI : u ∈ I := by
+        by_contra huOut
+        exact hxNotR (mem_filter.mpr ⟨hxMiss, fun a ha => hNoOther a ha (fun h => huOut (h ▸ ha))⟩)
+      exact ⟨u, mem_inter.mpr ⟨huI, huU⟩, hux,
+        fun a ha => hNoOther a (mem_of_mem_erase ha) (ne_of_mem_erase ha)⟩
+    simpa [hcard] using bare_private_card_le_anchor_subset hNo14 hI
+      (inter_subset_left : I ∩ U ⊆ I) (hDisj.mono_right hPF) hContacts
+  have hCount := card_sdiff_add_card_eq_card (filter_subset (fun x => ∃ a ∈ L, Bare G a x) F)
+  change (F \ C).card + C.card = F.card at hCount
+  have hSplit := card_sdiff_add_card_eq_card hResSub
+  change P.card + R.card = (F \ C).card at hSplit
+  change F.card ≤ 4 * L.card + 3 + 2 * (I ∩ U).card
+  omega
+
 /-- Eight leaves with eight low bare contacts each and at least 32 exclusive lows
 force at least 26 bare contacts from the five remaining low anchors. The counted
 contacts cover all but eight exclusive lows and all lows outside the leaf union
