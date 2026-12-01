@@ -1,17 +1,18 @@
-"""Independent set-based cut enumeration for one L8 and five grade tens."""
+"""Independent set-based cut enumeration for one isolated eight-spoke high."""
 
 from collections import Counter
 from itertools import combinations, permutations, product
 import json
+import sys
 
 
-F = frozenset(range(5))
-X = frozenset(range(8))
+F = frozenset(range(6 if '--six-grade-ten' in sys.argv else 5))
+X = frozenset(range(13 - len(F)))
 PAIRS = tuple(combinations(sorted(F), 2))
 
 
 def f_graphs(d):
-    permutations_with_types = [a+b for a,b in product(permutations(range(d)),permutations(range(d,5)))]
+    permutations_with_types = [a+b for a,b in product(permutations(range(d)),permutations(range(d,len(F))))]
     seen = set()
     for edge_bits in range(1 << len(PAIRS)):
         edges = frozenset(edge for i,edge in enumerate(PAIRS) if edge_bits & 1 << i)
@@ -43,7 +44,7 @@ def columns(adj, d, mode):
     d_set = frozenset(range(d))
     p_set = F-d_set
     allowed = []
-    for n in range(6):
+    for n in range(len(F)+1):
         for group in combinations(sorted(F),n):
             column = frozenset(group)
             if not independent(adj,column):
@@ -57,12 +58,12 @@ def columns(adj, d, mode):
     count = list(map(len,adj))
 
     def assign(out,start):
-        if len(out)==8:
+        if len(out)==len(X):
             yield tuple(out),list(count)
             return
         for j,column in enumerate(allowed[start:],start):
             nxt = [height+(u in column) for u,height in enumerate(count)]
-            left = 7-len(out)
+            left = len(X)-1-len(out)
             if not all(nxt[u]<=4<=nxt[u]+left if u in d_set else nxt[u]<=10 and nxt[u]+left>=5 for u in F):
                 continue
             before = list(count)
@@ -155,7 +156,7 @@ def check_c5(adj,cut,heights,mode):
 
 def run(d):
     counts = Counter(graphs=0,withModes=0,cuts=0,cutPass=0,completed=0)
-    p = frozenset(range(d,5))
+    p = frozenset(range(d,len(F)))
     for adj in f_graphs(d):
         counts['graphs']+=1
         all_modes = tuple(tuple(modes(adj,u,p)) for u in range(d))
@@ -166,18 +167,25 @@ def run(d):
             counts['cuts']+=1
             if all(any(passes(adj,cut,d,height,u,m) for m in all_modes[u]) for u in range(d)):
                 counts['cutPass']+=1
-                assert d==5
-                counts['completed']+=check_c5(adj,cut,height,all_modes)
+                if len(F) == 5:
+                    assert d == 5
+                    counts['completed'] += check_c5(adj, cut, height, all_modes)
+                else:
+                    assert d == 2 and all(height[v] == 5 for v in p)
+                    assert sum(p <= column for column in cut) == 3
     return counts
 
 
 if __name__ == '__main__':
-    for d in range(1,6):
+    expected = (
+        (35, 0, 0, 0, 0), (57, 2, 0, 0, 0), (57, 8, 0, 0, 0),
+        (35, 15, 94, 0, 0), (14, 12, 337, 6, 0),
+    ) if len(F) == 5 else (
+        (111, 0, 0, 0, 0), (231, 23, 1257, 11, 0), (271, 44, 44, 0, 0),
+        (231, 86, 102, 0, 0), (111, 48, 81, 0, 0), (38, 28, 414, 0, 0),
+    )
+    for d in range(1, len(F)+1):
         counts = run(d)
-        print(json.dumps({'d':d,**counts}),flush=True)
-        expected = (
-            (35, 0, 0, 0, 0), (57, 2, 0, 0, 0), (57, 8, 0, 0, 0),
-            (35, 15, 94, 0, 0), (14, 12, 337, 6, 0),
-        )
+        print(json.dumps({'d': d, **counts}), flush=True)
         recorded = tuple(counts[key] for key in ("graphs", "withModes", "cuts", "cutPass", "completed"))
         assert recorded == expected[d - 1]

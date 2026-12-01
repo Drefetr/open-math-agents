@@ -1,8 +1,9 @@
 const assert = require("node:assert/strict");
 const bit = i => 1 << i;
-const V = [0,1,2,3,4];
-const X = [0,1,2,3,4,5,6,7];
-const ALL = 31;
+const gradeTenCount = process.argv.includes('--six-grade-ten') ? 6 : 5;
+const V = Array.from({length: gradeTenCount}, (_, i) => i);
+const X = Array.from({length: 13 - gradeTenCount}, (_, i) => i);
+const ALL = (1 << gradeTenCount) - 1;
 const sum = values => values.reduce((a,b)=>a+b,0);
 const bits = Array.from({length: 256}, (_,mask)=>X.filter(i=>mask&bit(i)));
 const size = bits.map(row=>row.length);
@@ -25,7 +26,7 @@ function run(d) {
   const stats = {d,graphs:0,withModes:0,cuts:0,pass:0};
   const residue = [];
   for (let e = 0; e < bit(allEdges.length); e++) {
-    const adj=Array(5).fill(0);
+    const adj=Array(V.length).fill(0);
     for (const [i,[u,v]] of allEdges.entries()) if (e&bit(i)) {adj[u]|=bit(v);adj[v]|=bit(u);}
     if (allEdges.some(([u,v])=>(adj[u]&bit(v))&&(adj[u]&adj[v]))) continue;
     if (relabel.some(map=>sum(allEdges.map(([u,v],i)=> (adj[map[u]]&bit(map[v])) ? bit(i):0)) < e)) continue;
@@ -130,9 +131,15 @@ function run(d) {
   }
   console.log(JSON.stringify(stats));
   if (process.argv.includes('--dump')) for (const row of residue) console.log(JSON.stringify(row));
-  const expected = [[35, 0, 0, 0], [57, 2, 0, 0], [57, 8, 0, 0], [35, 15, 94, 0], [14, 12, 337, 6]];
+  const expected = gradeTenCount === 5
+    ? [[35, 0, 0, 0], [57, 2, 0, 0], [57, 8, 0, 0], [35, 15, 94, 0], [14, 12, 337, 6]]
+    : [[111, 0, 0, 0], [231, 23, 1257, 11], [271, 44, 44, 0],
+       [231, 86, 102, 0], [111, 48, 81, 0], [38, 28, 414, 0]];
   assert.deepEqual([stats.graphs, stats.withModes, stats.cuts, stats.pass], expected[d - 1]);
 }
 
 const ds = process.argv.slice(2).filter(x=>/^\d+$/.test(x)).map(Number);
-for (const d of ds.length ? ds : [1, 2, 3, 4, 5]) run(d);
+for (const d of ds.length ? ds : V.map(i => i + 1)) {
+  assert.ok(d >= 1 && d <= V.length);
+  run(d);
+}
