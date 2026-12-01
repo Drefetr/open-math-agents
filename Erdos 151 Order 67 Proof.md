@@ -14515,7 +14515,8 @@ If it had no common bare high neighbor with $u$, only $v$ could
 give a crossing, so this is impossible. Hence every $D$ has
 exactly one other $D$ to which it has neither a bare edge nor
 a common bare high neighbor. This symmetric relation would
-pair the thirteen $D$, a contradiction.
+pair the thirteen $D$, a contradiction. The parity step uses the
+[Lean unique-partner lemma](Order67BarePacking.lean).
 
 For $m=12$ with no $L_8$, the two lower-grade highs must both be
 chosen at each $D$ terminal. With at least five grade-ten highs
@@ -14559,7 +14560,9 @@ omitted there because the isolates are chosen. Its three bare
 crossings give a forbidden unit of extra excess. Thus no
 grade-ten choice at a $D$ terminal can itself be $D$. Four
 non-$D$ grade-ten choices already spend twelve deficits.
-This excludes two isolates for $m\ge11$.
+This excludes two isolates for $m\ge11$. The two-contact cap at
+any other omitted vertex follows from the
+[Lean concentrated-excess lemma](Order67BarePacking.lean).
 
 Consequently $m\le12$ when a six-spoke grade-ten high exists.
 If $m=12$, exactly one isolated eight-spoke high is required.

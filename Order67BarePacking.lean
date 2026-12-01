@@ -1,5 +1,6 @@
 import Order67Reduction
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-!
 # Effective bare-degree bounds
@@ -11,6 +12,19 @@ and shortages of high contacts at the other vertices.
 namespace Erdos151.Order67
 
 open Finset SimpleGraph
+
+/-- A symmetric irreflexive relation giving each vertex one partner pairs an even
+number of vertices. -/
+theorem even_card_of_unique_symmetric_partner
+    {V : Type*} [Fintype V] (r : V → V → Prop)
+    (hs : Std.Symm r) (hi : Std.Irrefl r) (hu : ∀ x, ∃! y, r x y) :
+    Even (Fintype.card V) := by
+  classical
+  let J : SimpleGraph V := ⟨r, hs, hi⟩
+  have hd (x : V) : J.degree x = 1 :=
+    SimpleGraph.degree_eq_one_iff_existsUnique_adj.mpr (hu x)
+  refine ⟨J.edgeFinset.card, ?_⟩
+  simpa [hd, two_mul] using J.sum_degrees_eq_twice_card_edges
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)}
 
@@ -287,6 +301,25 @@ theorem bareContacts_le_two_of_concentrated_excess {I : Finset (Fin n)} {mark v 
     (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ v, hOut⟩)
     (mem_sdiff.mpr ⟨mem_univ mark, hMark⟩) hDifferent
   omega
+
+/-- With excess concentrated at the mark, another vertex cannot be bare to more
+than two members of an independent support. -/
+theorem card_le_two_of_bare_to_concentrated_excess_support
+    {I S : Finset (Fin n)} {mark v : Fin n}
+    (hI : G.IsIndepSet I) (hMark : mark ∉ I) (hDifferent : v ≠ mark)
+    (hSI : S ⊆ I) (hBare : ∀ x ∈ S, Bare G v x)
+    (hExcess : (∑ y ∈ univ \ I, (bareContacts G I y - 2)) = bareContacts G I mark - 2) :
+    S.card ≤ 2 := by
+  classical
+  by_cases hEmpty : S = ∅
+  · simp [hEmpty]
+  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.mpr hEmpty
+  have hxAdj := (hBare x hx).1
+  have hOut : v ∉ I := fun hv => hI hv (hSI hx) hxAdj.ne hxAdj
+  have hCap := bareContacts_le_two_of_concentrated_excess hMark hOut hDifferent hExcess
+  have hSub : S ⊆ I.filter (Bare G v) :=
+    fun y hy => mem_filter.mpr ⟨hSI hy, hBare y hy⟩
+  exact (show S.card ≤ bareContacts G I v from card_le_card hSub).trans hCap
 
 /-- A high with two selected high contacts misses every selected low bare when the
 mark uses all excess. -/
