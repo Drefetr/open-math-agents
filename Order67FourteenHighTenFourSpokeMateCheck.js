@@ -2,17 +2,16 @@
 const D = [10, 4], X = [8, 6], V = [8, 7];
 const p = 0, v = 1, firstS = 2, endS = 7, firstA = 7, firstQ = 10;
 
-function bits(mask) {
-  const out = [];
-  for (let i = 0; mask; i++, mask >>= 1) if (mask & 1) out.push(i);
-  return out;
+const maskBits = [[]];
+const maskCounts = new Uint8Array(1 << 14);
+for (let mask = 1; mask < maskCounts.length; mask++) {
+  const bit = mask & -mask;
+  maskBits.push([31 - Math.clz32(bit), ...maskBits[mask ^ bit]]);
+  maskCounts[mask] = maskCounts[mask ^ bit] + 1;
 }
-
-function count(mask) {
-  let n = 0;
-  for (; mask; mask &= mask - 1) n++;
-  return n;
-}
+const bits = (mask) => maskBits[mask];
+const count = (mask) => maskCounts[mask];
+const dump = process.argv.includes('--dump');
 
 function solve(g, types, fellowLeaves, xMate = null, badOrdinaryLow = []) {
   const markX = xMate !== null;
@@ -115,7 +114,7 @@ function solve(g, types, fellowLeaves, xMate = null, badOrdinaryLow = []) {
         if (b === 9 ? !fits(mark, adj[mark], 10, c, 7) : !nineCanEnlarge(mark, 8, c)) return;
       }
       totals.passedBare++;
-      if (examples.length < 10) examples.push({adj: [...adj], upper: [...upper]});
+      if (dump || examples.length < 10) examples.push({adj: [...adj], upper: [...upper]});
     }
 
     function expand(index) {
@@ -154,7 +153,7 @@ function solve(g, types, fellowLeaves, xMate = null, badOrdinaryLow = []) {
   }
   cuts(firstS, 0, 0, 0);
   console.log(g, xMate, fellowLeaves, JSON.stringify(types), JSON.stringify({totals, examples}));
-  if (totals.passedBare) process.exitCode = 1;
+  if (totals.passedBare && !dump) process.exitCode = 1;
 }
 
 const [mode, gArg, leavesArg = '*'] = process.argv.slice(2);
