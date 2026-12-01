@@ -12141,6 +12141,26 @@ python order67_fourteen_high_ten_four_spoke_x_incidence_check.py order67-x-ordin
 
 The $g=0$ cut using the six-neighbor bound remains open here. The loose cut partition at $\eta=2$ gives 67 profiles, 24,810 cuts, 79,731,480 completions, 19,000 bare passes, 18,940 basic ordinary passes and 5,568 final passes.
 
+###### Ordinary contacts at a four-spoke degree-ten star
+
+At the bare ten of $p=(10,4)$ let $S$ be its six high anchors and $W$ the seven remaining highs. Put $\eta=\sum_{s\in S}(6-c_s)$ and $e=\sum_{s\in S}(\ell_s-c_s)$, where $\ell_s$ is the ordinary low degree of $s$. Let $z$ count the anchors with at least one ordinary nonbare low edge. Let $f$ count the other high anchors whose ordinary private fiber has two vertices. Let $\sigma_{\rm pure}$ sum $(2-d_b(w,S))_+$ over the pure highs in $W$.
+
+Any such private pair consists of ordinary nonbare high neighbors of its anchor. A bare private vertex would be isolated in the fiber, and the anchor has no nonbare ordinary low neighbors. The two holders lie in $W$ and have exactly one ordinary high crossing into $S$. They are impure, so they contribute separately from the pure highs in $W$. Distinct private pairs use distinct holders. Thus the sum $K$ of $\min(2,d_G(w,S))$ over $W$ is at most $14-2f-\sigma_{\rm pure}$.
+
+The local ten has at most $20-(6-z-f)$ ordinary private vertices. In its ordinary degree sum the four low anchors contribute at most 52. The high anchors contribute six high edges to $p$, their ordinary high crossings into $W$, and $\sum_{s\in S}\ell_s$ low edges. Comparing that sum with the ordinary requirement for 57 outsiders charges eight excess units at $p$ and the ordinary high crossings into $W$ beyond the cap $K$. After canceling the ordinary high crossings we obtain
+
+$$
+\sum_{s\in S}\ell_s-(6-z-f)\ge44-K\ge30+2f+\sigma_{\rm pure}.
+$$
+
+The left side is $30-\eta+e+z+f$, so $e+z\ge\eta+f+\sigma_{\rm pure}$. If all six anchors have only bare ordinary low edges, then $\eta=f=\sigma_{\rm pure}=0$. The inequalities force $K=14$, so every high in $W$ has at least two ordinary edges into $S$. Thus a positive deficit $\eta$ requires at least one spoke with a nonbare ordinary low edge.
+
+###### No adjacent four-spoke degree-ten highs
+
+At $g=0$ the verified six-neighbor bound for every $X=(8,6)$ spoke applies to the original four-spoke cut. Require an exact $(10,4)$ type among the six high anchors of the mark. The cut replay with the ordinary private-pair bound then checks 303 profiles, 61,287 normalized cuts and 3,246,684 triangle-free completions. The bare bounds allow 318, the first ordinary bounds allow 283, and none passes the strong ordinary refinement. This excludes a bare edge between two $(10,4)$ highs. Since degree-ten highs are pure at independence ten, they are ordinarily nonadjacent as well.
+
+Run `node Order67FourteenHighTenFourSpokeCheck.js --seven=0 --x-cap --refine --strong-refine --early --short-bare --cut-upper --private-pairs --mate=4`.
+
 One possible route for a sole $D$ is to mark six low bare spokes $C_u$ of a $T$ or $X$. The low six cannot be local in $G[L]$: its 47 outside lows need at least 82 incidences against the degree cap 78. Grow to a low seven retaining at least five old spokes. If it is local in $G[L]$, its outsiders need at least 78 incidences, so at least five highs miss it and a nonadjacent pair can append to nine. That nine needs a ten successor retaining at least four old spokes, since sole $D$ and at most two highs give $B\le54$ against excess at least three. Otherwise grow the low seven to eight retaining at least four old spokes. Its order-eight ordinary budget is two, so it grows again unless it retains exactly four and attains the full ordinary bounds. In that exceptional case all low anchors have ordinary degree 13, every private fiber has two adjacent ordinary private vertices, and the ordinary center accounts for all excess. In particular all 16 private vertices are in the bare residual, because no bare private holder can share a clique. A near-saturated or saturated bare private group cannot permit two ordinary private residuals at that anchor, so every bare private group has size at most four. The effective bound $B-E\le38$ gives $z\ge24$. This local-eight exception has not been ruled out here.
 
 
