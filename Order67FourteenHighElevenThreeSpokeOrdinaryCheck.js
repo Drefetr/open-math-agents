@@ -1,13 +1,17 @@
 "use strict";
 const fs=require('node:fs');
-const [inputPath, outputPath] = process.argv.slice(2);
+const [inputPath, outputPath, scope] = process.argv.slice(2);
+if (scope && scope !== '--through-thirteen') throw new Error(`Unknown scope ${scope}`);
+const terminalLimit = scope ? 13 : 11;
+const expectedModels = scope ? 30 : 26;
+const expectedRemainder = scope ? 9 : 5;
 const input = fs.readFileSync(inputPath);
 const encoding = input[0] === 255 && input[1] === 254 ? 'utf16le' : 'utf8';
 const models = input.toString(encoding).trim().split(/\r?\n/).flatMap(line=>{
   const parts=line.match(/^survivor adj (\[[^\]]+\]) c (\[[^\]]+\]) exclusive (\[[^\]]+\])/);
   return parts?[{adj:JSON.parse(parts[1]),c:JSON.parse(parts[2]),F:JSON.parse(parts[3])}]:[];
 });
-if (models.length !== 26) throw new Error(`Expected 26 bare projections, got ${models.length}`);
+if (models.length !== expectedModels) throw new Error(`Expected ${expectedModels} bare projections, got ${models.length}`);
 const rootHigh=(1<<9)-2;
 const ordinaryCap=53;
 const bareCapacity=20;
@@ -32,7 +36,7 @@ const remain=[];
 function screen({adj,c,F}) {
   const h=adj.map(m=>pop[m]);
   const b=h.map((d,v)=>d+c[v]);
-  const pure=b.map((bv,v)=>bv===11 || (old&bit(v)) && (bv===10&&c[v]===6 || bv===9&&c[v]===7));
+  const pure=b.map((bv,v)=>(v===0 || terminalLimit===11 && bv===11) || (old&bit(v)) && (bv===10&&c[v]===6 || bv===9&&c[v]===7));
   const ord=b.map((bv,v)=>pure[v]?bv:13);
   const options=[];
   function collect(left,chosen){
@@ -71,7 +75,7 @@ function screen({adj,c,F}) {
       const outsideShort=shortage-pos(2-hh[v]);
       const pureCount=I.reduce((sum,j)=>sum+Number(pure[j]),0);
       const degreeCost=I.reduce((sum,j)=>sum+13-ord[j],0);
-      for(let n=Math.max(9,start+lost,t);n<=(extra===-2&&(old&bit(v))&&b[v]===10&&c[v]===6?10:11);++n){
+      for(let n=Math.max(9,start+lost,t);n<=(extra===-2&&(old&bit(v))&&b[v]===10&&c[v]===6?10:terminalLimit);++n){
         const moves=n-start;
         if(t>startHigh+2*moves-lost)continue;
         const r=pos(c[v]-moves+lost);
@@ -153,5 +157,5 @@ function screen({adj,c,F}) {
 for(const model of models)screen(model);
 console.log(JSON.stringify(stats));
 
-if (remain.length !== 5) throw new Error(`Expected five projected cuts, got ${remain.length}`);
+if (remain.length !== expectedRemainder) throw new Error(`Expected ${expectedRemainder} projected cuts, got ${remain.length}`);
 fs.writeFileSync(outputPath, JSON.stringify(remain));
