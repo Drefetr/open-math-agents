@@ -13,15 +13,14 @@ A, D, W = HIGH.A, HIGH.D, HIGH.W
 A_MASK = ROWS.mask(A)
 
 
-def canonical_key(row):
-    graph = row["graph"]
+def colored_key(graph, a_mask, d_vertices):
     best = None
-    for order in ROWS.a_orders(graph, A_MASK):
+    for order in ROWS.a_orders(graph, a_mask):
         a_masks = {
             d: ROWS.mask(i for i, a in enumerate(order) if graph[d] & (1 << a))
-            for d in D
+            for d in d_vertices
         }
-        for d_order in permutations(D):
+        for d_order in permutations(d_vertices):
             d_masks = tuple(
                 ROWS.mask(i for i, e in enumerate(d_order) if graph[d] & (1 << e))
                 for d in d_order
@@ -33,14 +32,15 @@ def canonical_key(row):
             label = (*[a_masks[d] for d in d_order], *d_masks, *w_masks)
             if best is None or label < best:
                 best = label
-    return row["first_d"], row["shape"], best
+    return best
 
 
 def main(solver_name="cadical195"):
     projections = HIGH.replay()
     representatives = {}
     for row in projections:
-        representatives.setdefault(canonical_key(row), row)
+        key = row["first_d"], row["shape"], colored_key(row["graph"], A_MASK, D)
+        representatives.setdefault(key, row)
     normalization_counts = Counter((key[0], key[1]) for key in representatives)
     expected = {
         (3, "C4+P2+P1"): 7,

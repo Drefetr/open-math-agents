@@ -1,4 +1,4 @@
-"""Necessary high projections for seven A and three lower-degree highs."""
+"""Necessary high projections at three lower-degree highs and a terminal with at least three D."""
 
 from collections import Counter, defaultdict
 from itertools import combinations, combinations_with_replacement, permutations, product
@@ -22,7 +22,7 @@ def vertex_ids(bits):
         bits ^= bit
 
 
-AM, DM, WM = mask(A), mask(D), mask(W)
+WM = mask(W)
 
 
 def add_edges(neighbors, edges):
@@ -41,10 +41,11 @@ def subsets(vertices, size):
     return ()
 
 
-def a_probe_options(graph, degrees, max_d):
+def a_probe_options(graph, degrees, max_d, a_vertices=A, d_vertices=D):
+    all_a = mask(a_vertices)
     result = defaultdict(list)
     for d in range(1, max_d + 1):
-        for selected_d in combinations(D, d):
+        for selected_d in combinations(d_vertices, d):
             deficit = sum(degrees[v] - 2 for v in selected_d)
             if deficit > 4:
                 continue
@@ -54,7 +55,7 @@ def a_probe_options(graph, degrees, max_d):
             forbidden = 0
             for v in selected_d:
                 forbidden |= graph[v]
-            eligible = tuple(vertex_ids(AM & ~forbidden))
+            eligible = tuple(vertex_ids(all_a & ~forbidden))
             for selected_a in combinations(eligible, 6 - d):
                 a_mask = mask(selected_a)
                 if any(graph[v] & a_mask for v in selected_a):
@@ -63,10 +64,10 @@ def a_probe_options(graph, degrees, max_d):
                 omitted = ALL ^ support
                 if any((graph[v] & support).bit_count() > 2 for v in vertex_ids(omitted)):
                     continue
-                for mark in vertex_ids(omitted & AM):
+                for mark in vertex_ids(omitted & all_a):
                     if graph[mark] & support == graph[mark]:
                         result[mark].append(support)
-    return dict(result) if len(result) == len(A) else {}
+    return dict(result) if len(result) == len(a_vertices) else {}
 
 
 def t_probe_options(graph, degrees, mark):
@@ -107,8 +108,9 @@ def w_matrices(chosen_d, short_w):
     return result
 
 
-def component_shape(graph):
-    remaining = AM
+def component_shape(graph, a_vertices):
+    all_a = mask(a_vertices)
+    remaining = all_a
     paths, cycles = [], []
     while remaining:
         pending = remaining & -remaining
@@ -116,7 +118,7 @@ def component_shape(graph):
         while pending:
             v = next(vertex_ids(pending))
             component |= 1 << v
-            pending = (pending | (graph[v] & AM)) & ~component
+            pending = (pending | (graph[v] & all_a)) & ~component
         size = component.bit_count()
         if all((graph[v] & component).bit_count() == 2 for v in vertex_ids(component)):
             cycles.append(size)
@@ -135,17 +137,41 @@ def cut_label(graph, selected, omitted):
     )
 
 
-def high_graphs(first_d):
-    selected_a, others_a = A[:6 - first_d], A[6 - first_d:]
+def complete_omitted_d(partial, omitted):
+    optional = tuple(combinations(omitted, 2))
+    for count in range(len(optional) + 1):
+        for internal in combinations(optional, count):
+            graph = add_edges(partial, internal)
+            if graph is None:
+                continue
+            choices = []
+            for d in omitted:
+                eligible = tuple(w for w in W if not graph[d] & graph[w])
+                minimum = max(0, 3 - graph[d].bit_count())
+                choices.append(
+                    tuple(group for size in range(minimum, len(eligible) + 1)
+                          for group in combinations(eligible, size))
+                )
+            for extras in product(*choices):
+                graph_with_extras = add_edges(
+                    graph, [(d, w) for d, group in zip(omitted, extras) for w in group],
+                )
+                if graph_with_extras is not None:
+                    yield graph_with_extras
+
+
+def high_graphs(first_d, a_vertices=A, d_vertices=D):
+    selected_a = a_vertices[:6 - first_d]
+    others_a = a_vertices[6 - first_d:]
     selected_a_mask = mask(selected_a)
-    selected_d, others_d = D[:first_d], D[first_d:]
+    selected_d, others_d = d_vertices[:first_d], d_vertices[first_d:]
     short_highs = (None, *others_a, *others_d, W[0]) if first_d == 3 else (None,)
     matrices = {short_w: w_matrices(selected_d, short_w) for short_w in (False, True)}
     slots = tuple(product(selected_a, others_a))
     for edge_options in range(1 << len(slots)):
         edges = [edge for index, edge in enumerate(slots) if edge_options & (1 << index)]
         a_graph = add_edges([0] * 14, edges)
-        if any(a_graph[v].bit_count() > 2 for v in A):
+        if any(a_graph[v].bit_count() > 2 for v in a_vertices):
             continue
         if any(2 - a_graph[v].bit_count() > len(others_d) for v in selected_a):
             continue
@@ -153,13 +179,13 @@ def high_graphs(first_d):
         if any(tuple(sorted(cut_label(a_graph, selected_a, order))) < label
                for order in permutations(others_a)):
             continue
-        shape = component_shape(a_graph)
+        shape = component_shape(a_graph, a_vertices)
         for short in short_highs:
             targets = [(3,) * first_d]
             if first_d == 3 and short is None:
                 targets = [(4, 3, 3), (3, 4, 3), (3, 3, 4)]
             parent_choices = []
-            for a in A:
+            for a in a_vertices:
                 degree = 2 - a_graph[a].bit_count()
                 if a in selected_a:
                     options = subsets(others_d, degree)
@@ -171,7 +197,7 @@ def high_graphs(first_d):
                     options = subsets(selected_d, degree)
                 parent_choices.append(options)
             for parents in product(*parent_choices):
-                ad = add_edges(a_graph, [(a, d) for a in A for d in parents[a]])
+                ad = add_edges(a_graph, [(a, d) for a in a_vertices for d in parents[a]])
                 if ad is None:
                     continue
                 cross_choices = [
@@ -193,17 +219,8 @@ def high_graphs(first_d):
                             partial = add_edges(dd, entries)
                             if partial is None:
                                 continue
-                            if not others_d:
-                                yield shape, partial
-                                continue
-                            omitted_d = others_d[0]
-                            possible = tuple(w for w in W if not partial[omitted_d] & partial[w])
-                            min_count = max(0, 3 - partial[omitted_d].bit_count())
-                            for n in range(min_count, len(possible) + 1):
-                                for extras in combinations(possible, n):
-                                    graph = add_edges(partial, [(omitted_d, w) for w in extras])
-                                    if graph is not None:
-                                        yield shape, graph
+                            for graph in complete_omitted_d(partial, others_d):
+                                yield shape, graph
 
 
 def replay():

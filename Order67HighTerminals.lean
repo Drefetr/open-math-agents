@@ -360,4 +360,28 @@ theorem eleven_six_spoke_terminal_profile (b c : Fin 5 → ℕ)
   change _ ∧ _ ∧ _ ∧ 3 ≤ eleven.card ∧ eleven.card ≤ 4
   exact ⟨by omega, by omega, hExact, by omega, by omega⟩
 
+/-- The six high anchors in a local twelve-set at a six-spoke degree-twelve
+mark attain the bare-degree envelope at every anchor. -/
+theorem twelve_six_spoke_local_support (b c : Fin 6 → ℕ)
+    (hB : ∀ i, b i ≤ 12) (hC : ∀ i, c i ≤ 8)
+    (hEnvelope : ∀ i, b i + c i ≤ 18)
+    (hBareSum : 64 ≤ ∑ i, b i) (hLowSum : 44 ≤ ∑ i, c i) :
+    (∑ i, b i) = 64 ∧ (∑ i, c i) = 44 ∧
+      ∀ i, (b i = 10 ∧ c i = 8) ∨ (b i = 11 ∧ c i = 7) ∨ (b i = 12 ∧ c i = 6) := by
+  classical
+  have hCapacity : (∑ _i : Fin 6, (18 : ℕ)) = 108 := by decide
+  have hBoth := sum_le_sum (s := univ) (fun i _ => hEnvelope i)
+  rw [hCapacity, sum_add_distrib] at hBoth
+  refine ⟨by omega, by omega, fun i => ?_⟩
+  have hExact : b i + c i = 18 := by
+    apply le_antisymm (hEnvelope i)
+    by_contra! hi
+    have hStrict := sum_lt_sum (s := univ) (fun j _ => hEnvelope j)
+      ⟨i, mem_univ _, hi⟩
+    rw [hCapacity, sum_add_distrib] at hStrict
+    omega
+  have hb := hB i
+  have hc := hC i
+  omega
+
 end Erdos151.Order67
