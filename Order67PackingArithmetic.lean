@@ -393,4 +393,18 @@ theorem lone_y_twelve_residual_cover_impossible
     omega
   · omega
 
+/-- When each grade-eleven choice spends at least two deficit units, six
+anchors with at least one non-`X` cannot accommodate four lower eights. -/
+theorem no_y_twelve_lower_eights
+    {grade chosenLower gradeEleven deficit shortage totalLower : ℕ}
+    (hfloor : 60 ≤ grade) (hgrade : grade + chosenLower ≤ 60 + gradeEleven)
+    (hgradeEleven : 2 * gradeEleven ≤ deficit)
+    (homitted : totalLower ≤ chosenLower + shortage)
+    (hcap : deficit + shortage ≤ 4) (hnonX : 1 ≤ chosenLower + deficit) :
+    totalLower ≤ 3 ∧
+      (totalLower = 3 → grade = 60 ∧
+        ((chosenLower = 0 ∧ deficit = 1 ∧ shortage = 3) ∨
+         (chosenLower = 1 ∧ deficit = 2 ∧ shortage = 2))) := by
+  omega
+
 end Erdos151.Order67
