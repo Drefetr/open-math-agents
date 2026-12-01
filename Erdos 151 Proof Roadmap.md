@@ -91,7 +91,7 @@ At exactly fourteen highs the remaining ordinary independence numbers range from
 
 | Independence | Verified restrictions |
 |---|---|
-| Ten | The largest bare degree is nine or ten. At largest degree nine, a five-spoke degree-nine high is required and a six-spoke one is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. If there are zero, one or two seven-spoke highs, the count of degree-ten highs is at most eleven, nine or six respectively. Three or four seven-spoke highs are excluded. |
+| Ten | The largest bare degree is nine or ten. At largest degree nine, there are at least one and at most eight five-spoke degree-nine highs, and a six-spoke degree-nine high is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. If there are zero, one or two seven-spoke highs, the count of degree-ten highs is at most eleven, nine or six respectively. Three or four seven-spoke highs are excluded. |
 | Eleven | Any degree-eleven highs form an ordinary independent set and have two to five low bare neighbors. |
 | Twelve or thirteen | The largest bare degree is at most eleven. Every degree-eleven high has at least two low bare neighbors. |
 

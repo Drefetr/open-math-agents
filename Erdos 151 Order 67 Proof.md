@@ -11638,12 +11638,35 @@ Use the same outside edge and degree labeling and marked $R$ tests as in the pre
 | Two cycles and a joining path | 3 | 1,007 | 709,692 | 0 |
 | Total | 88 | 38,235 | 3,883,906 | 0 |
 
-```powershell
-rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenNineRTwoSingletonCheck.rs -o order67-nine-r-two.wasm
-node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-nine-r-two.wasm
-```
+###### The full nine-boundary census
 
-Any remaining configuration with nine boundary $R$ has at least three singleton supports.
+The general replay generates every triangle-free graph of maximum degree three on nine vertices by successively adjoining a vertex to an independent subset of at most three existing vertices of degree below three. Deletion of a vertex from any target graph proves completeness by induction. During generation the number of degree-three vertices cannot decrease. Keep exactly the requested number at order nine, and exclude a two-vertex component because its two size-three support masks would need to be disjoint on five coordinates.
+
+At each order, deduplicate by starting with the partition by degree, refining each cell by neighbor counts into all current ordered cells, and individualizing in the first nonsingleton cell. Take the least adjacency word at any discrete leaf. The cell choices and refinements respect every isomorphism, and a word with fixed order identifies the graph. A pair of twins in the same cell can use one individualization because their transposition preserves all cells. Normalize the support masks by component automorphisms and by the five outside-coordinate permutations as before.
+
+For each colored graph choose the ordinary graph on the five outside highs. An outside pair with a common $R$ neighbor cannot be ordinary, and the ordinary outside graph must be $K_4$-free. Choose its bare subset from edges outside all ordinary triangles. This enumerates each admissible outside edge state. A nonbare edge can have its triangle witness among the low vertices, subject to the same necessary ordinary degree and low-goodness tests used above. Reuse the support-only mark options across bare subsets of the same ordinary graph, then apply the actual bare and ordinary high edges in every exact mark test.
+
+| Singleton supports | Candidate uncolored graphs | Colored graphs | Labeled high configurations | Survivors |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 29 | 1,019 | 49,170 | 0 |
+| 1 | 46 | 9,019 | 253,727 | 0 |
+| 2 | 88 | 38,235 | 3,883,906 | 0 |
+| 3 | 77 | 69,067 | 3,384,458 | 0 |
+| 4 | 79 | 73,584 | 29,443,363 | 0 |
+| 5 | 39 | 44,168 | 4,979,990 | 0 |
+| 6 | 33 | 23,237 | 74,553,553 | 0 |
+| 7 | 7 | 4,906 | 3,223,605 | 0 |
+| 8 | 6 | 1,781 | 67,757,910 | 0 |
+
+The one-singleton row uses the full automorphism group on the branching component, which combines further labelings from the earlier replay. The two-singleton counts agree with the separate census by suppressed path lengths. Nine singleton supports would give nine degree-three vertices, contradicting the even degree sum. Thus all nine-boundary configurations are excluded. Every $R$ in the present branch has an outside-type bare high neighbor by the interior-$R$ exclusion, so at most eight $R$ remain.
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenNineRSupportCheck.rs -o order67-nine-r-support.wasm
+foreach ($k in 0..8) {
+  node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-nine-r-support.wasm "--singletons=$k"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+```
 
 #### Degree ten at independence ten and fourteen highs
 

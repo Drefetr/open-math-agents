@@ -1,4 +1,4 @@
-//! Necessary high-graph tests for nine boundary R=(9,5), with exactly two singleton supports.
+//! Necessary high-graph tests for nine boundary R=(9,5), with a specified number of singleton supports.
 use std::env;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -35,7 +35,7 @@ fn independent(graph: &Graph, support: u16) -> bool {
     members(support).all(|v| graph[v] & support == 0)
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
 struct Kind {
     b: i16,
     c: i16,
@@ -201,7 +201,7 @@ fn r_pass(bare: &Graph, ordinary: &Graph, kinds: &[Kind; N], mark: usize) -> boo
 struct Variant {
     bare: Graph,
     ordinary: Graph,
-    labels: Vec<[Kind; N]>,
+    labels: Rc<Vec<[Kind; N]>>,
 }
 
 #[derive(Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
@@ -305,6 +305,25 @@ fn incidence(support: &[u8; R_COUNT]) -> Graph {
     fixed
 }
 
+fn label(
+    at: usize,
+    domains: &[Vec<Kind>; U_COUNT],
+    row: &mut [Kind; N],
+    templates: &[Vec<Role>],
+    out: &mut Vec<[Kind; N]>,
+) {
+    if at == U_COUNT {
+        if support_types(templates, row) {
+            out.push(*row);
+        }
+        return;
+    }
+    for &kind in &domains[at] {
+        row[R_COUNT + at] = kind;
+        label(at + 1, domains, row, templates, out);
+    }
+}
+
 fn variants(support: &[u8; R_COUNT]) -> Vec<Variant> {
     let fixed = incidence(support);
     let possible: Vec<_> = (R_COUNT..N)
@@ -312,18 +331,11 @@ fn variants(support: &[u8; R_COUNT]) -> Vec<Variant> {
         .filter(|&(x, y)| fixed[x] & fixed[y] == 0)
         .collect();
     let mut variants = Vec::new();
-    for mut pattern in 0..3_usize.pow(possible.len() as u32) {
-        let mut bare = fixed;
+    for present in 0..1_u16 << possible.len() {
         let mut ordinary = fixed;
-        for &(x, y) in &possible {
-            let state = pattern % 3;
-            pattern /= 3;
-            if state == 1 {
-                join(&mut bare, x, y);
-            }
-            if state != 0 {
-                join(&mut ordinary, x, y);
-            }
+        for i in members(present) {
+            let (x, y) = possible[i];
+            join(&mut ordinary, x, y);
         }
         let upper = ALL ^ ((1 << R_COUNT) - 1);
         if members(upper).any(|removed| {
@@ -332,106 +344,203 @@ fn variants(support: &[u8; R_COUNT]) -> Vec<Variant> {
         }) {
             continue;
         } // Ordinary K4.
-        let mut triangle_with_bare = false;
-        for x in R_COUNT..N {
-            for y in x + 1..N {
-                if bare[x] & bit(y) != 0 && ordinary[x] & ordinary[y] != 0 {
-                    triangle_with_bare = true;
-                }
-            }
-        }
-        if triangle_with_bare {
-            continue;
-        }
-        let domains: [Vec<Kind>; U_COUNT] =
-            std::array::from_fn(|i| kinds(R_COUNT + i, &bare, &ordinary));
-        fn label(
-            at: usize,
-            domains: &[Vec<Kind>; U_COUNT],
-            row: &mut [Kind; N],
-            templates: &[Vec<Role>],
-            out: &mut Vec<[Kind; N]>,
-        ) {
-            if at == U_COUNT {
-                if support_types(templates, row) {
-                    out.push(*row);
-                }
-                return;
-            }
-            for &k in &domains[at] {
-                row[R_COUNT + at] = k;
-                label(at + 1, domains, row, templates, out);
-            }
-        }
+          // An ordinary edge can be bare only if no ordinary triangle contains it.
+          // A triangle-free high edge can still be nonbare in the full graph.
+        let bare_eligible = members(present)
+            .filter(|&i| {
+                let (x, y) = possible[i];
+                ordinary[x] & ordinary[y] == 0
+            })
+            .map(bit)
+            .sum::<u16>();
         let templates = support_templates(&ordinary, support);
-        let mut labels = Vec::new();
-        label(0, &domains, &mut [R_KIND; N], &templates, &mut labels);
-        if !labels.is_empty() {
-            variants.push(Variant {
-                bare,
-                ordinary,
-                labels,
+        let mut labels_by_domain = BTreeMap::new();
+        let mut chosen = bare_eligible;
+        loop {
+            let mut bare = fixed;
+            for i in members(chosen) {
+                let (x, y) = possible[i];
+                join(&mut bare, x, y);
+            }
+            let domains: [Vec<Kind>; U_COUNT] =
+                std::array::from_fn(|i| kinds(R_COUNT + i, &bare, &ordinary));
+            let labels = labels_by_domain.entry(domains.clone()).or_insert_with(|| {
+                let mut labels = Vec::new();
+                label(0, &domains, &mut [R_KIND; N], &templates, &mut labels);
+                Rc::new(labels)
             });
+            if !labels.is_empty() {
+                variants.push(Variant {
+                    bare,
+                    ordinary,
+                    labels: Rc::clone(labels),
+                });
+            }
+            if chosen == 0 {
+                break;
+            }
+            chosen = (chosen - 1) & bare_eligible;
         }
     }
     variants
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-enum Mode {
-    Isolate,
-    Path,
-    Cycle,
-    Tree([usize; 3]),
-    CycleTail(usize),
-    DoubleTree(usize, [usize; 2], [usize; 2]),
-    CycleTwo([usize; 2], [usize; 2]),
-    CycleSplit(usize, usize, [usize; 2]),
-    Theta([usize; 3]),
-    TwoCycles(usize, usize, usize),
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 struct Part {
-    mode: Mode,
     len: usize,
+    code: u64,
 }
 
-fn part_catalogue() -> Vec<Part> {
-    let mut list = vec![Part {
-        mode: Mode::Isolate,
-        len: 1,
-    }];
-    list.extend((3..=R_COUNT).map(|len| Part {
-        mode: Mode::Path,
-        len,
-    }));
-    list.extend((4..=R_COUNT).map(|len| Part {
-        mode: Mode::Cycle,
-        len,
-    }));
-    list
-}
-
-fn partitions(
-    left: usize,
-    min_index: usize,
-    available: &[Part],
-    used: &mut Vec<Part>,
-    out: &mut Vec<Vec<Part>>,
-) {
-    if left == 0 {
-        out.push(used.clone());
-        return;
-    }
-    for (i, &part) in available.iter().enumerate().skip(min_index) {
-        if part.len > left {
-            continue;
+fn encoded(graph: &Graph, order: &[usize]) -> u64 {
+    let mut code = 0;
+    for (i, &u) in order.iter().enumerate() {
+        for &v in &order[i + 1..] {
+            code = (code << 1) | u64::from(graph[u] & bit(v) != 0);
         }
-        used.push(part);
-        partitions(left - part.len, i, available, used, out);
-        used.pop();
     }
+    code
+}
+
+fn decode(len: usize, mut code: u64) -> Graph {
+    let mut graph = [0; N];
+    for u in (0..len).rev() {
+        for v in (u + 1..len).rev() {
+            if code & 1 != 0 {
+                join(&mut graph, u, v);
+            }
+            code >>= 1;
+        }
+    }
+    graph
+}
+
+fn canon(graph: &Graph, len: usize) -> u64 {
+    fn refine(graph: &Graph, mut cells: Vec<u16>) -> Vec<u16> {
+        loop {
+            let mut refined = Vec::new();
+            for &cell in &cells {
+                let mut by_signature = BTreeMap::<u32, u16>::new();
+                for v in members(cell) {
+                    let key = cells.iter().fold(0, |acc, &other| {
+                        (acc << 2) | (graph[v] & other).count_ones()
+                    });
+                    *by_signature.entry(key).or_default() |= bit(v);
+                }
+                refined.extend(by_signature.into_values());
+            }
+            if refined.len() == cells.len() {
+                return refined;
+            }
+            cells = refined;
+        }
+    }
+    fn individualize(graph: &Graph, cells: Vec<u16>) -> u64 {
+        let cells = refine(graph, cells);
+        let Some(at) = cells.iter().position(|&cell| size(cell) > 1) else {
+            let order: Vec<_> = cells.iter().map(|c| c.trailing_zeros() as usize).collect();
+            return encoded(graph, &order);
+        };
+        let mut best = u64::MAX;
+        let mut tried = 0;
+        for v in members(cells[at]) {
+            // Interchanging twin vertices fixes the graph and respects all
+            // other cells, so one representative suffices in this branch.
+            if members(tried).any(|w| (graph[v] ^ graph[w]) & !(bit(v) | bit(w)) == 0) {
+                continue;
+            }
+            tried |= bit(v);
+            let mut next = cells.clone();
+            next[at] ^= bit(v);
+            next.insert(at, bit(v));
+            best = best.min(individualize(graph, next));
+        }
+        best
+    }
+    let mut degree_cells = [0_u16; 4];
+    for v in 0..len {
+        degree_cells[size(graph[v]) as usize] |= bit(v);
+    }
+    individualize(
+        graph,
+        degree_cells.into_iter().filter(|&mask| mask != 0).collect(),
+    )
+}
+
+fn components(graph: &Graph, len: usize) -> Vec<Part> {
+    let mut remaining = (1_u16 << len) - 1;
+    let mut parts = Vec::new();
+    while remaining != 0 {
+        let mut todo = remaining & remaining.wrapping_neg();
+        let mut found = 0;
+        while todo != 0 {
+            let v = todo.trailing_zeros() as usize;
+            todo ^= bit(v);
+            found |= bit(v);
+            todo |= graph[v] & !found;
+        }
+        remaining &= !found;
+        let ids: Vec<_> = members(found).collect();
+        let mut local = [0; N];
+        for (a, &u) in ids.iter().enumerate() {
+            for (b, &v) in ids.iter().enumerate().skip(a + 1) {
+                if graph[u] & bit(v) != 0 {
+                    join(&mut local, a, b);
+                }
+            }
+        }
+        parts.push(Part {
+            len: ids.len(),
+            code: canon(&local, ids.len()),
+        });
+    }
+    parts.sort_unstable();
+    parts
+}
+
+fn uncolored(singletons: usize) -> Vec<Vec<Part>> {
+    let mut level = BTreeSet::from([0_u64]);
+    for len in 0..R_COUNT {
+        let mut next = BTreeSet::new();
+        for code in level {
+            let graph = decode(len, code);
+            let eligible = (0..len)
+                .filter(|&v| size(graph[v]) < 3)
+                .map(bit)
+                .sum::<u16>();
+            let mut neighbors = eligible;
+            loop {
+                if size(neighbors) <= 3 && independent(&graph, neighbors) {
+                    let mut enlarged = graph;
+                    for v in members(neighbors) {
+                        join(&mut enlarged, v, len);
+                    }
+                    let branches = enlarged[..=len].iter().filter(|&&s| size(s) == 3).count();
+                    if branches <= singletons {
+                        next.insert(canon(&enlarged, len + 1));
+                    }
+                }
+                if neighbors == 0 {
+                    break;
+                }
+                neighbors = (neighbors - 1) & eligible;
+            }
+        }
+        level = next;
+        println!("uncolored partial order {}: {}", len + 1, level.len());
+    }
+    level
+        .into_iter()
+        .filter_map(|code| {
+            let graph = decode(R_COUNT, code);
+            if graph[..R_COUNT].iter().filter(|&&s| size(s) == 3).count() != singletons {
+                return None;
+            }
+            let parts = components(&graph, R_COUNT);
+            // The endpoints of a two-vertex component both need size-three
+            // outside supports, which cannot be disjoint on five coordinates.
+            (!parts.iter().any(|part| part.len == 2)).then_some(parts)
+        })
+        .collect()
 }
 
 fn outside_maps() -> Vec<[u8; 32]> {
@@ -686,249 +795,24 @@ fn colorings<'a>(
 fn name(parts: &[Part]) -> String {
     parts
         .iter()
-        .map(|p| match p.mode {
-            Mode::Isolate => "i".to_owned(),
-            Mode::Path => format!("p{}", p.len),
-            Mode::Cycle => format!("c{}", p.len),
-            Mode::Tree([a, b, c]) => format!("t{a}-{b}-{c}"),
-            Mode::CycleTail(c) => format!("l{c}-{}", p.len - c),
-            Mode::DoubleTree(bridge, [a, b], [c, d]) => format!("tt{bridge}-{a}-{b}-{c}-{d}"),
-            Mode::CycleTwo([a, b], [c, d]) => format!("ct{a}-{b}-{c}-{d}"),
-            Mode::CycleSplit(c, bridge, [a, b]) => format!("cs{c}-{bridge}-{a}-{b}"),
-            Mode::Theta([a, b, c]) => format!("th{a}-{b}-{c}"),
-            Mode::TwoCycles(a, b, bridge) => format!("cc{a}-{b}-{bridge}"),
-        })
+        .map(|p| format!("n{}-{:x}", p.len, p.code))
         .collect::<Vec<_>>()
         .join(",")
 }
-
-fn add_path(graph: &mut Graph, from: usize, to: Option<usize>, length: usize, next: &mut usize) {
-    let internal = length - usize::from(to.is_some());
-    let mut prev = from;
-    for _ in 0..internal {
-        join(graph, prev, *next);
-        prev = *next;
-        *next += 1;
-    }
-    if let Some(endpoint) = to {
-        join(graph, prev, endpoint);
-    }
-}
-
 fn component_graph(part: Part) -> Graph {
-    let mut graph = [0; N];
-    let mut next = 2;
-    match part.mode {
-        Mode::Isolate => {
-            next = 1;
-        }
-        Mode::Path | Mode::Cycle => {
-            next = 1;
-            if part.mode == Mode::Path {
-                add_path(&mut graph, 0, None, part.len - 1, &mut next);
-            } else {
-                add_path(&mut graph, 0, Some(0), part.len, &mut next);
-            }
-        }
-        Mode::Tree(arms) => {
-            next = 1;
-            for arm in arms {
-                add_path(&mut graph, 0, None, arm, &mut next);
-            }
-        }
-        Mode::CycleTail(cycle) => {
-            next = 1;
-            add_path(&mut graph, 0, Some(0), cycle, &mut next);
-            add_path(&mut graph, 0, None, part.len - cycle, &mut next);
-        }
-        Mode::DoubleTree(bridge, left, right) => {
-            add_path(&mut graph, 0, Some(1), bridge, &mut next);
-            for arm in left {
-                add_path(&mut graph, 0, None, arm, &mut next);
-            }
-            for arm in right {
-                add_path(&mut graph, 1, None, arm, &mut next);
-            }
-        }
-        Mode::CycleTwo(paths, arms) => {
-            for path in paths {
-                add_path(&mut graph, 0, Some(1), path, &mut next);
-            }
-            for (v, arm) in arms.into_iter().enumerate() {
-                add_path(&mut graph, v, None, arm, &mut next);
-            }
-        }
-        Mode::CycleSplit(cycle, bridge, arms) => {
-            add_path(&mut graph, 0, Some(0), cycle, &mut next);
-            add_path(&mut graph, 0, Some(1), bridge, &mut next);
-            for arm in arms {
-                add_path(&mut graph, 1, None, arm, &mut next);
-            }
-        }
-        Mode::Theta(paths) => {
-            for path in paths {
-                add_path(&mut graph, 0, Some(1), path, &mut next);
-            }
-        }
-        Mode::TwoCycles(a, b, bridge) => {
-            add_path(&mut graph, 0, Some(0), a, &mut next);
-            add_path(&mut graph, 1, Some(1), b, &mut next);
-            add_path(&mut graph, 0, Some(1), bridge, &mut next);
-        }
-    }
-    assert_eq!(next, part.len);
-    assert!((0..part.len).all(|v| independent(&graph, graph[v])));
-    graph
+    decode(part.len, part.code)
 }
-
 fn rr_graph(parts: &[Part]) -> Graph {
     let mut graph = [0; N];
     let mut offset = 0;
     for &part in parts {
-        let component = component_graph(part);
+        let local = component_graph(part);
         for v in 0..part.len {
-            graph[offset + v] = component[v] << offset;
+            graph[offset + v] = local[v] << offset;
         }
         offset += part.len;
     }
     graph
-}
-
-fn branch_catalogue() -> Vec<Part> {
-    let mut list = Vec::new();
-    for a in 1..R_COUNT {
-        for b in a..R_COUNT {
-            for c in b..R_COUNT {
-                let len = 1 + a + b + c;
-                if len <= R_COUNT {
-                    list.push(Part {
-                        mode: Mode::Tree([a, b, c]),
-                        len,
-                    });
-                }
-            }
-        }
-    }
-    for cycle in 4..R_COUNT {
-        for len in cycle + 1..=R_COUNT {
-            list.push(Part {
-                mode: Mode::CycleTail(cycle),
-                len,
-            });
-        }
-    }
-    list
-}
-
-fn two_branch_catalogue() -> Vec<Part> {
-    let mut list = Vec::new();
-    for bridge in 1..R_COUNT {
-        for a in 1..R_COUNT {
-            for b in a..R_COUNT {
-                for c in 1..R_COUNT {
-                    for d in c..R_COUNT {
-                        let len = 1 + bridge + a + b + c + d;
-                        if len <= R_COUNT && [a, b] <= [c, d] {
-                            list.push(Part {
-                                mode: Mode::DoubleTree(bridge, [a, b], [c, d]),
-                                len,
-                            });
-                        }
-                    }
-                }
-            }
-        }
-    }
-    for a in 1..R_COUNT {
-        for b in a..R_COUNT {
-            if a + b < 4 {
-                continue;
-            }
-            for c in 1..R_COUNT {
-                for d in c..R_COUNT {
-                    let len = a + b + c + d;
-                    if len <= R_COUNT {
-                        list.push(Part {
-                            mode: Mode::CycleTwo([a, b], [c, d]),
-                            len,
-                        });
-                    }
-                }
-            }
-        }
-    }
-    for cycle in 4..R_COUNT {
-        for bridge in 1..R_COUNT {
-            for a in 1..R_COUNT {
-                for b in a..R_COUNT {
-                    let len = cycle + bridge + a + b;
-                    if len <= R_COUNT {
-                        list.push(Part {
-                            mode: Mode::CycleSplit(cycle, bridge, [a, b]),
-                            len,
-                        });
-                    }
-                }
-            }
-        }
-    }
-    for a in 1..=R_COUNT {
-        for b in a..=R_COUNT {
-            if a + b < 4 {
-                continue;
-            }
-            for c in b..=R_COUNT {
-                let len = a + b + c - 1;
-                if len <= R_COUNT {
-                    list.push(Part {
-                        mode: Mode::Theta([a, b, c]),
-                        len,
-                    });
-                }
-            }
-        }
-    }
-    for a in 4..=R_COUNT {
-        for b in a..=R_COUNT {
-            for bridge in 1..R_COUNT {
-                let len = a + b + bridge - 1;
-                if len <= R_COUNT {
-                    list.push(Part {
-                        mode: Mode::TwoCycles(a, b, bridge),
-                        len,
-                    });
-                }
-            }
-        }
-    }
-    list
-}
-
-fn all_components() -> Vec<Vec<Part>> {
-    let ordinary = part_catalogue();
-    let single = branch_catalogue();
-    let mut lists = Vec::new();
-    let mut complete = |branching: &[Part]| {
-        let covered = branching.iter().map(|p| p.len).sum::<usize>();
-        if covered > R_COUNT {
-            return;
-        }
-        let mut rests = Vec::new();
-        partitions(R_COUNT - covered, 0, &ordinary, &mut Vec::new(), &mut rests);
-        for mut rest in rests {
-            rest.extend(branching);
-            lists.push(rest);
-        }
-    };
-    for (i, &left) in single.iter().enumerate() {
-        for &right in &single[i..] {
-            complete(&[left, right]);
-        }
-    }
-    for part in two_branch_catalogue() {
-        complete(&[part]);
-    }
-    lists
 }
 
 fn max_outside_pairs(support: &[u8; R_COUNT]) -> usize {
@@ -960,17 +844,71 @@ fn main() {
         .unwrap_or(10);
     let census_only = args.iter().any(|s| s == "--census-only");
     let volume_only = args.iter().any(|s| s == "--volume-only");
+    let singleton_count = args
+        .iter()
+        .find_map(|s| s.strip_prefix("--singletons="))
+        .map(|s| s.parse::<usize>().unwrap())
+        .unwrap_or(3);
+    let leaf_count = args
+        .iter()
+        .find_map(|s| s.strip_prefix("--leaves="))
+        .map(|s| s.parse::<usize>().unwrap());
+    let isolates = args
+        .iter()
+        .find_map(|s| s.strip_prefix("--isolates="))
+        .map(|s| s.parse::<usize>().unwrap());
+    let skeleton_only = args.iter().any(|s| s == "--skeleton-only");
+    let all_lists = uncolored(singleton_count);
+    let expected = match singleton_count {
+        0 => Some((29, 1_019, 49_170)),
+        1 => Some((46, 9_019, 253_727)),
+        2 => Some((88, 38_235, 3_883_906)),
+        3 => Some((77, 69_067, 3_384_458)),
+        4 => Some((79, 73_584, 29_443_363)),
+        5 => Some((39, 44_168, 4_979_990)),
+        6 => Some((33, 23_237, 74_553_553)),
+        7 => Some((7, 4_906, 3_223_605)),
+        8 => Some((6, 1_781, 67_757_910)),
+        _ => None,
+    };
+    if let Some((uncolored, _, _)) = expected {
+        assert_eq!(all_lists.len(), uncolored);
+    }
+    println!("{} candidate uncolored graphs", all_lists.len());
+    let lists: Vec<_> = all_lists
+        .into_iter()
+        .filter(|parts| {
+            let graph = rr_graph(parts);
+            leaf_count
+                .is_none_or(|n| graph[..R_COUNT].iter().filter(|&&s| size(s) == 1).count() == n)
+                && isolates.is_none_or(|n| parts.iter().filter(|p| p.len == 1).count() == n)
+                && only.is_none_or(|s| name(parts) == s)
+        })
+        .collect();
+    println!("{} selected uncolored graphs", lists.len());
+    let mut leaf_shapes = BTreeMap::<usize, usize>::new();
+    for parts in &lists {
+        let rr = rr_graph(parts);
+        let leaves = rr[..R_COUNT]
+            .iter()
+            .filter(|&&edges| size(edges) == 1)
+            .count();
+        *leaf_shapes.entry(leaves).or_default() += 1;
+    }
+    println!("uncolored graph counts by leaves: {leaf_shapes:?}");
+    if skeleton_only {
+        return;
+    }
     let maps = outside_maps();
     assert_eq!(maps.len(), 120);
     let products = compositions(&maps);
-    let lists = all_components();
-    assert_eq!(lists.len(), 88);
     let appears_later: BTreeSet<_> = lists
         .iter()
         .flat_map(|parts| parts.iter().skip(1).copied())
         .collect();
     println!("{} component partitions", lists.len());
     let mut total = Count::default();
+    let mut by_leaves = BTreeMap::<usize, Count>::new();
     let mut option_cache = BTreeMap::new();
     for parts in lists {
         let label = name(&parts);
@@ -984,12 +922,16 @@ fn main() {
         }
         let choices: Vec<_> = parts.iter().map(|part| &option_cache[part]).collect();
         let rr = rr_graph(&parts);
+        let leaves = rr[..R_COUNT]
+            .iter()
+            .filter(|&&edges| size(edges) == 1)
+            .count();
         assert_eq!(
             rr[..R_COUNT]
                 .iter()
                 .filter(|&&edges| size(edges) == 3)
                 .count(),
-            2
+            singleton_count
         );
         let mut count = Count::default();
         let mut type_cache = BTreeMap::new();
@@ -1042,7 +984,7 @@ fn main() {
                                 0
                             }
                     });
-                    for types in &variant.labels {
+                    for types in variant.labels.iter() {
                         if !(0..R_COUNT).all(|p| r_pass(&bare, &ordinary, types, p)) {
                             continue;
                         }
@@ -1064,18 +1006,28 @@ fn main() {
         total.shapes += count.shapes;
         total.labeled += count.labeled;
         total.survivors += count.survivors;
+        let aggregate = by_leaves.entry(leaves).or_default();
+        aggregate.shapes += count.shapes;
+        aggregate.labeled += count.labeled;
+        aggregate.survivors += count.survivors;
         for i in 0..total.outside_pairs.len() {
             total.outside_pairs[i] += count.outside_pairs[i];
+            aggregate.outside_pairs[i] += count.outside_pairs[i];
         }
     }
+    for (leaves, count) in by_leaves {
+        println!("leaves {leaves}: {count:?}");
+    }
     println!("total: {total:?}");
-    if only.is_none() && ceiling == 10 {
-        assert_eq!(total.shapes, 38_235);
-        if !census_only {
-            assert_eq!(total.labeled, 3_883_906);
-        }
-        if !census_only && !volume_only {
-            assert_eq!(total.survivors, 0);
+    if only.is_none() && leaf_count.is_none() && isolates.is_none() && ceiling == 10 {
+        if let Some((_, colored, labeled)) = expected {
+            assert_eq!(total.shapes, colored);
+            if !census_only {
+                assert_eq!(total.labeled, labeled);
+            }
+            if !census_only && !volume_only {
+                assert_eq!(total.survivors, 0);
+            }
         }
     }
 }
