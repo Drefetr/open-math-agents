@@ -15207,10 +15207,10 @@ For sizes three and three, $p$ is five. Every untagged mark chooses the three op
 
 This excludes eleven grade-ten highs with exactly one $L_8$. Together with the two-isolate and no-isolate exclusions, a $D$ now forces between seven and ten grade-ten highs.
 
-#### Excluding nine and ten degree-ten highs
+#### Excluding the remaining six-spoke degree-ten cases
 
 Continue with $D=(10,6)$ and ordinary independence eleven. Suppose
-there is no isolated eight-spoke high and there are $m=9$ or $10$
+there is no isolated eight-spoke high and there are between seven and ten
 grade-ten highs. The same twenty marked terminal profiles used at
 six grade-ten highs apply. A terminal at $D$ selects $k$ grade-ten
 anchors, with $2\le k\le4$, so $m-1-k$ of the seven unmarked
@@ -15224,6 +15224,8 @@ tested at all fourteen highs.
 
 | Grade-ten highs | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes | Exact lifts passing all probes |
 | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 26,448 | 28,683,935 | 134,035,005 | 0 | 0 |
+| 8 | 26,448 | 28,683,935 | 94,241,177 | 0 | 0 |
 | 9 | 26,448 | 28,683,935 | 46,322,515 | 0 | 0 |
 | 10 | 26,448 | 28,683,935 | 15,193,109 | 3 | 3 |
 
@@ -15257,6 +15259,8 @@ so this would need at least 57 of the 53 available lows. This
 closes all three projections.
 
 ~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=7
+node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=8
 node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=9
 node Order67FourteenHighElevenDegreeTenCheck.js --no-isolate=10
 ~~~
@@ -15282,31 +15286,39 @@ placements. None pass the fixed-type probes.
 node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=10
 ~~~
 
-With nine grade-ten highs and one isolate, a terminal can either
-select or omit the isolate. When selected, the same 16 marked
-profiles apply, with one fewer omitted grade-ten label to place.
-At other $D$ the probes allow both kinds of support.
+With seven through nine grade-ten highs and one isolate, a
+terminal can either select or omit the isolate. When selected,
+the same 16 marked profiles apply, with the corresponding
+number of omitted grade-ten labels to place. At other $D$ the
+probes allow both kinds of support.
 
 If the marked terminal omits the isolate, its two shortages
 force $e=\Lambda=0$. The deficit bound permits at most two
 chosen grade-ten highs, and the grade sum requires at least two.
-The exact profile is two $D$ and four $A$. The six other
-grade-ten highs have high bare degree at least four, and the
-sole remaining omitted vertex has high bare degree zero and
-grade eight. The replay pins its type after the high completion
-and tests the resulting exact grades.
+The exact profile is two $D$ and four $A$. Among the seven
+unmarked omissions, exactly $m-3$ have grade ten and high bare
+degree at least four. One omission with high bare degree zero
+has type $(8,8)$. The replay fixes that type at the first
+unmarked vertex with high degree zero. Any other such vertex
+has the same empty bare row and its type is unassigned, so
+permuting those vertices covers every placement of the isolate.
+The remaining types use the same upper grades and exact lifts.
 
-| Isolate at the marked terminal | Profiles | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Selected | 16 | 4,019 | 3,161,391 | 6,344,841 | 0 |
-| Omitted | 1 | 751 | 3,465,975 | 321 | 0 |
+| Grade-ten highs | Profiles | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 17 | 4,770 | 6,627,366 | 14,341,222 | 0 |
+| 8 | 17 | 4,770 | 6,627,366 | 11,563,193 | 0 |
+| 9 | 17 | 4,770 | 6,627,366 | 6,345,162 | 0 |
 
 ~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=7
+node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=8
 node Order67FourteenHighElevenDegreeTenCheck.js --one-isolate=9
 ~~~
 
-Thus a six-spoke grade-ten mark forces either seven or eight
-grade-ten highs.
+All remaining multiplicities and isolate cases fail. At ordinary
+independence eleven and exactly fourteen highs, every grade-ten
+high has at most five low bare neighbors.
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 

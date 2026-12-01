@@ -173,9 +173,10 @@ function labeledGraph(profile, stat, grade) {
   const eligible = W.filter(v => degree[v] >= (dGoal === 1 ? 5 : 4));
   const missing = totalDegreeTen - 1 - profile.tens;
   if (eligible.length < missing) return;
-  const placesIsolate = oneIsolate && profile.current[0] !== 0;
-  const omittedIsolate = placesIsolate ? W.find(v => degree[v] === 0) : undefined;
-  if (placesIsolate && omittedIsolate === undefined) return;
+  const pinOmittedIsolate = oneIsolate && profile.current[0] !== 0;
+  // Before labeling, omitted vertices with no bare high edges are interchangeable.
+  const omittedIsolate = pinOmittedIsolate ? W.find(v => degree[v] === 0) : undefined;
+  if (pinOmittedIsolate && omittedIsolate === undefined) return;
   const fixedDs = 1 + profile.current.filter(i => types[i][0] === 10 && types[i][1] === 6).length;
   if (dGoal && (dGoal < fixedDs || dGoal > fixedDs + missing)) return;
   for (const w of W) grade[w] = Math.min(9, degree[w] + 7);
@@ -418,17 +419,21 @@ const expectedSixTotals = [
   [14, 23_770, 27_139_569, 60_098_626],
 ];
 
-const expectedNineTenTotals = new Map([
+const expectedNoIsolateTotals = new Map([
+  [7, [20, 26_448, 28_683_935, 134_035_005, 0, 0, 0]],
+  [8, [20, 26_448, 28_683_935, 94_241_177, 0, 0, 0]],
   [9, [20, 26_448, 28_683_935, 46_322_515, 0, 0, 0]],
   [10, [20, 26_448, 28_683_935, 15_193_109, 3, 48, 3]],
 ]);
 const expectedOneIsolateTotals = new Map([
+  [7, [17, 4_770, 6_627_366, 14_341_222, 0, 0, 0]],
+  [8, [17, 4_770, 6_627_366, 11_563_193, 0, 0, 0]],
   [9, [17, 4_770, 6_627_366, 6_345_162, 0, 0, 0]],
   [10, [16, 4_019, 3_161_391, 2_331_511, 0, 0, 0]],
 ]);
 
 if (oneIsolate) assert.ok(expectedOneIsolateTotals.has(totalDegreeTen));
-else if (explicitDegreeTenCount) assert.ok(expectedNineTenTotals.has(totalDegreeTen));
+else if (explicitDegreeTenCount) assert.ok(expectedNoIsolateTotals.has(totalDegreeTen));
 else if (countArg !== undefined) assert.ok(Number.isInteger(dGoal) && dGoal >= 1 && dGoal <= totalDegreeTen);
 typeProfiles(0, [], 0, 0, 0, 0, 0);
 const expectedProfileCount = oneIsolate ? expectedOneIsolateTotals.get(totalDegreeTen)[0] :
@@ -482,7 +487,7 @@ if (totalDegreeTen === 4) {
 } else {
   if (!active.length) assert.deepEqual(
     [...Object.values(totals), rows.length, labels, exact.length],
-    (oneIsolate ? expectedOneIsolateTotals : expectedNineTenTotals).get(totalDegreeTen),
+    (oneIsolate ? expectedOneIsolateTotals : expectedNoIsolateTotals).get(totalDegreeTen),
   );
   for (const row of exact) checkTenResidual(row, assert);
   console.log(JSON.stringify({degreeTenCount: totalDegreeTen, isolates: oneIsolate ? 1 : 0,
