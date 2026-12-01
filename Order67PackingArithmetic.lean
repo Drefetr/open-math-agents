@@ -377,4 +377,20 @@ theorem y_twelve_lower_eights {grade chosenLower gradeEleven deficit shortage to
       (totalLower = 2 → grade = 62 ∧ deficit = 2 + chosenLower ∧ gradeEleven = deficit) := by
   omega
 
+/-- In the lone seven-spoke degree-eleven case, an old degree-ten mark
+cannot cover the omitted highs outside the first terminal. -/
+theorem lone_y_twelve_residual_cover_impossible
+    {selectedInside selectedOutside selectedResidual deficit shortage lowExcess : ℕ}
+    (hcount : selectedInside + selectedOutside + selectedResidual = 5)
+    (hinside : selectedInside ≤ 2) (houtside : selectedOutside ≤ 1)
+    (hdeficit : selectedResidual + 1 ≤ deficit)
+    (hcap : deficit + shortage + lowExcess ≤ 4)
+    (hwitness : selectedInside = 2 → 1 ≤ lowExcess)
+    (hcover : 2 * (6 - selectedResidual) ≤ 2 * selectedInside + selectedResidual + shortage) :
+    False := by
+  by_cases hboth : selectedInside = 2
+  · have hexcess := hwitness hboth
+    omega
+  · omega
+
 end Erdos151.Order67
