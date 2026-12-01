@@ -80,6 +80,9 @@ class Projection:
         self.fixed = fixed
         self.x_supports = x_supports
         self.x_mask = (1 << len(x_supports)) - 1
+        # A marked terminal can be fixed to one support or to several allowed supports.
+        allowed_x_supports = tuple((support,) if isinstance(support, int) else support
+                                   for support in x_supports)
         self.h = [row.bit_count() for row in adj]
         self.domains = [
             (known,) if known >= 0 else
@@ -101,7 +104,7 @@ class Projection:
             pure_cost = 4 * (support & self.x_mask).bit_count()
             self.rows.append((t, support, chosen, pure_cost))
             for mark in outside:
-                if mark < len(x_supports) and support != x_supports[mark]:
+                if mark < len(allowed_x_supports) and support not in allowed_x_supports[mark]:
                     continue
                 kept = cross[mark]
                 lost = self.h[mark] - kept
