@@ -359,4 +359,22 @@ theorem four_x_no_y_twelve_saturation {deficit shortage slack highExcess : ℕ}
     deficit + shortage = 4 ∧ highExcess = slack := by
   omega
 
+/-- At a degree-ten eight-spoke mark, the least possible deficit with five
+such highs fixes the numbers of degree-ten and degree-eleven anchors. -/
+theorem five_x_twelve_deficit_ge_one {grade deficit selectedX selectedY : ℕ}
+    (hfloor : 60 ≤ grade) (henvelope : grade ≤ 54 + deficit + selectedX + selectedY)
+    (hX : selectedX ≤ 4) (hY : selectedY ≤ deficit) :
+    1 ≤ deficit ∧ (deficit = 1 → selectedX = 4 ∧ selectedY = 1 ∧ grade = 60) := by
+  omega
+
+/-- Each selected lower eight-spoke high costs a grade unit and each omitted
+one costs a shortage unit. Two lower eights force equality in both bounds. -/
+theorem y_twelve_lower_eights {grade chosenLower gradeEleven deficit shortage totalLower : ℕ}
+    (hfloor : 62 ≤ grade) (hgrade : grade + chosenLower ≤ 60 + gradeEleven)
+    (hdeficit : gradeEleven ≤ deficit) (homitted : totalLower ≤ chosenLower + shortage)
+    (hcap : deficit + shortage ≤ 4) :
+    totalLower ≤ 2 ∧
+      (totalLower = 2 → grade = 62 ∧ deficit = 2 + chosenLower ∧ gradeEleven = deficit) := by
+  omega
+
 end Erdos151.Order67
