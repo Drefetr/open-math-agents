@@ -11668,6 +11668,346 @@ foreach ($k in 0..8) {
 }
 ```
 
+#### Seven and eight boundary five-spoke degree-nine highs
+
+Continue at ordinary independence ten, exactly fourteen highs,
+maximum bare degree nine and $c\le6$, with no $T=(9,6)$.
+Each $R=(9,5)$ is pure and has a bare high neighbor outside $R$.
+Thus the bare graph induced by $R$ is triangle-free and subcubic.
+Write $U$ for the other highs. The outside support $S(p)$ of
+each $R$ vertex $p$ has size $4-d_R(p)$. Two adjacent $R$ have
+disjoint outside supports. Use the dominating bare nine at
+each boundary $R$, the local floors 52 and 63, and the
+marked and ordinary private-slot bounds from the degree-nine
+tests above. At a grade-nine high, any ordinary nonbare extras
+come as an adjacent pair. With one there is no triangle
+witness, and with two nonadjacent extras their append gives
+an independent eleven.
+
+The [seven-R verifier](Order67FourteenHighTenSevenRCheck.rs)
+and [eight-R verifier](Order67FourteenHighTenEightRCheck.rs)
+enumerate the induced $R$ graph, the outside support tuple,
+and the ordinary and bare edges among outside highs. They
+test all permitted outside-type assignments. The [replay driver](Order67FourteenHighTenBoundaryRReplay.py)
+records the disjoint generation scopes and their exact counts.
+
+The support search fixes an isomorphism representative by
+minimizing each completed word of outside support masks over
+the induced-graph automorphisms and the outside permutations.
+An equal-component prefix can be fixed before later components,
+retaining the stabilizer of that prefix. At seven $R$ with one
+isolate and connected remainder, the isolate's support can be
+fixed first and its outside stabilizer used for the remainder.
+For a single connected component without an isolate, sorting
+outside columns by their membership signature minimizes the
+support word for each fixed induced-graph order. At eight $R$,
+only outside permutations extending to an $R$ automorphism
+and fixing the cut are used on outside edges. The ordinary
+edge mask is minimized first, and the bare mask is minimized
+under its stabilizer. In either enumeration all outside-type
+assignments for an edge representative are tested.
+
+A necessary high-graph test uses the bare and ordinary
+excess from known crossings, the degree deficits and lower
+bounds on omitted shortage. For ordinary and bare outside
+edges not yet assigned, the lower bare graph counts only
+forced edges and the upper bare graph also grants all
+eligible ordinary edges. Charging excess on the former and
+shortage on the latter relaxes both constraints. Optimistic
+grade, ordinary degree and private-slot bounds ease the
+tests until an exact graph and type choice is available.
+At each boundary $R$ the verifier considers its local nine
+and all relaxed append and swap supports of order ten. It
+also probes every outside grade-nine high, considering its
+pure case and each possible nonbare extra in an impure case.
+
+At seven $R$ the 31 scopes cover 70 skeletons, 314,987 cuts
+and 9,082,434 labeled tests. There are 7,025 passes at the
+marked $R$ probes and none after the grade-nine refinement.
+Only the four matching scopes use the following hand bound.
+
+##### Isolated marks in the matching scope
+
+Suppose the induced \(R\) graph is a matching of size \(m=0,1,2,3\) and the remaining vertices are isolated. Fix an isolated mark \(p\). Its four old high anchors are in \(U\). Its bare nine dominates by the boundary-\(R\) argument. A promotion with at most four highs fails raw, since \(B\le66\) against centered excess at least six. At five highs the required high bare sum is at least 44, so at least four chosen highs have grade nine. An outside grade-nine high has deficit at least two because no \(R,T\) is outside the class. A high-slot pair selects at most two \(R\), so deficit is at least six versus allowance five. A mixed low-slot pair selects at most one \(R\), so deficit is at least seven versus allowance six.
+
+A six-high low-slot pair retains all four old high anchors \(T=S(p)\). Every selected \(R\) would need a support of size at most three, so must be a leaf in an induced edge, and its support must equal \(U\setminus T\), a triple. Consequently if one new high is \(R\), the other cannot be in \(U\). Two such \(R\) must come from distinct induced edges. Each of their distinct mates then sees its entrant and three of the four retained outside anchors by bare edges. This contributes at least four other excess units. However at four outside highs and two \(R\), deficit at most five leaves at most three outside deficits and at most one grade-nine outside vertex. The raw bound is \(20+18+33=71\), and the centered excess of six already leaves only two other units. Hence a two-\(R\) promotion fails.
+
+If the six chosen highs are all outside, let \(x\) be the omitted outside vertex and \(z\) its number of high bare contacts to the six. The sum of their grades is at most 50, since deficit at most five permits at most two grade-nine vertices. Their total high bare degree is \(28-2m-a(x)+z\), where \(a(x)=|N_b(x)\cap R|\). Their deficit plus the shortage at \(x\) is at least
+
+\[
+36-50+28-2m-a(x)+z+(2-z)^+\ \ge\ 16-2m-a(x).
+\]
+
+The two endpoints of each induced edge have disjoint supports, so \(a(x)\le7-m\). The lower bound is at least \(9-m\ge6\), above allowance five. Thus every isolated mark is local in each matching graph.
+
+At such a local bare nine the high bare sum is at most 36, the lows contribute at most 25, and centered excess is seven. Floor 52 therefore allows at most two other excess at each mark \(p\). In particular
+
+\[
+\sum_{q\in R\setminus\{p\}}\bigl(|S(p)\cap S(q)|-2\bigr)^+\le2.
+\]
+
+The local-isolate-cut flag applies just this condition while building the support tuple in the matching scope. An isolated mark has only \(U\) in its high anchor set, so neighbors of \(q\) inside \(R\) do not contribute to these high crossings. A partial-support rejection is legitimate because every term is nonnegative and all already assigned supports remain fixed.
+
+##### The eight-R census
+
+At eight $R$ there are 187 induced skeletons. The zero-edge
+and one-edge matchings are closed by hand below. The other
+185 occur in 36 replay scopes, with 534,678 cuts, 211,861
+labeled tests and 260 passes at the marked $R$ probes.
+The only survivors after the grade-nine refinement are
+as follows.
+
+| Induced scope | Labeled survivors | Typed isomorphism classes |
+| --- | ---: | ---: |
+| Four matching edges | 42 | 16 |
+| Six degree-two vertices and no degree-three vertices | 1 | 1 |
+| Eight degree-two vertices | 2 | 2 |
+
+The driver can also print the full typed words for these classes.
+The no-edge and one-edge cases use only the next bounds.
+
+##### Isolated marks in sparse induced graphs
+
+At an isolated $R$, the bare nine has four high anchors in $U$ and five low anchors. A ten promotion with five highs needs high bare sum at least 44. A high-slot swap can select at most two $R$. The smallest possible deficit at such a sum is two at each of at least four grade-nine anchors, with a saving of one per selected $R$. Indeed a grade-nine high in $U$ has $c\le4$, because $T,R$ are absent in $U$. With at most two selected $R$ the deficit is at least six, exceeding the high-slot allowance five. A mixed low-slot swap can select at most one $R$, so its deficit is at least seven, exceeding its allowance six.
+
+The remaining promotion selects six highs, keeps the four high anchors and allows deficit five. If any new high is $R$, its support has size at most two to miss the four retained high anchors. This requires induced $R$ degree at least two. If $e_R\le2$, at most one $R$ can have such degree, so the six-high terminal uses five or six $U$. At each $u\in U$, the deficit $6-c(u)$ is at least $|N_b(u)\cap R|-3$ by the grade-nine cap. All six $U$ spend at least $(32-2e_R)-18\ge10$. Any five $U$ spend at least $(32-2e_R)-8-15\ge5$, and the selected $R$ spends one more unit. Both options fail. Thus every isolated mark is local whenever $e_R\le2$.
+
+The same locality holds if the induced $R$ graph is a matching of any size: all its supports have size at least three, so a six-high promotion of an isolated mark cannot select $R$ and the six $U$ spend at least $(32-2e_R)-18\ge6$.
+
+##### Aggregate excess between isolated marks
+
+Let $P$ be the isolated $R$ vertices in a scope where all are local, and write $a(u)=|\{p\in P:u\in S(p)\}|$. Two isolated marks have support size four in six coordinates, so their supports intersect in at least two. In the local bare nine of $p$, any other $q\in P$ therefore consumes exactly $|S(p)\cap S(q)|-2$ units of excess above its two-contact cap. The total over all local isolated marks is
+
+$$2\sum_{u\in U}\binom{a(u)}2-4\binom{|P|}2.$$
+
+Each local mark has high bare sum at most 36, five low anchors of grade at most five, and centered excess seven, so floor 52 permits at most two units of all other excess. This gives aggregate capacity $2|P|$. More precisely, both the high grade losses $\sum_{u\in S(p)}(9-b(u))$ and all other excess use that allowance of two.
+
+If the induced $R$ graph is empty, then $|P|=8$ and $\sum a(u)=32$. The minimum pair count $\sum\binom{a(u)}2$ is 70, achieved at loads $6,6,5,5,5,5$ by discrete convexity. The excess lower bound is $2(70-56)=28$, above capacity 16.
+
+##### Exactly one induced edge
+
+Now suppose $e_R=1$. The two endpoints have complementary triples as supports, and the six isolated marks are local. Here $\sum a(u)=24$, minimizing the pair count at six loads of four. Its minimum 36 gives an excess lower bound $2(36-30)=12$, exactly the aggregate capacity. Thus every $u\in U$ appears in four isolated supports and every isolated mark uses four grade-nine highs, by the sharper allowance including grade losses. All $U$ have bare grade nine.
+
+Any two members of $U$ share at least two of the six isolated marks as bare neighbors. They are therefore ordinarily nonadjacent. Every $u\in U$ has five bare high neighbors, its four isolated marks and the unique endpoint of the induced edge whose triple contains $u$.
+
+If $u$ has an ordinary nonbare extra, that neighbor is low because all its ordinary high edges are already bare. Appending the extra to its bare nine gives an independent ten with five grade-nine highs. Its raw bare upper bound is $25+45=70$ and its mark spends seven excess, using all the allowance. But a second $U$ from the same endpoint triple sees the selected endpoint and at least two of the four selected isolates, so it spends another excess unit. This violates floor 63. Thus all $U$ are pure of ordinary degree nine.
+
+In any isolated mark's local nine, the four high anchors now each have ordinary intrinsic cost $13-9+1=5$ by purity. Their cost alone is twenty, above the adjusted ordinary budget nineteen. Hence exactly one induced edge is impossible as well.
+
+##### Low-incidence proof for the perfect matching
+
+###### The surviving cut and labels
+
+The eight \(R\)-supports are the eight transversals of three pairs of outside highs \(U\). Each \(R\) is matched within \(R\) to the mark with complementary support. Each outside pair may be absent, ordinary nonbare, or bare. All other ordinary edges in \(U\) are impossible. This follows because any two vertices in distinct outside pairs share a pure \(R\) neighbor.
+
+In a pair profile, write \(D D\) for a bare pair of two grade-nine vertices, write \(78\), \(77\), \(88\) for the unordered grades of other pairs, and write \(89\) for a bare mixed pair. The typed isomorphism classes in the replay split as follows. A grade-nine outside vertex has its possible outside-partner edge bare, since four high bare spokes alone would make it an \(R\). Its type is \(D=(9,4)\).
+
+| Outside pair profiles | Edge states of the other pairs | Typed classes |
+| --- | --- | ---: |
+| \(D D,D D,D D\) | All bare | 1 |
+| \(D D,D D,77\) | Absent, nonbare, or bare | 3 |
+| \(D D,D D,78\) | Absent, nonbare, or bare | 3 |
+| \(D D,D D,88\) | Absent, nonbare, or bare | 3 |
+| \(D D,88,88\) | Absent and nonbare, absent and bare, two nonbare, nonbare and bare, or two bare | 5 |
+| \(D D,89,88\) | All bare | 1 |
+
+These are all sixteen classes. The replay records an ordinary
+degree ceiling, so the hand argument derives the ordinary degrees
+and purity constraints it needs.
+
+###### Local constraints at R
+
+Write \(C_u\) for the set of bare low neighbors of a high \(u\), and call these lows *exclusive* when their only bare high neighbor is \(u\). A *zero low* has no bare high neighbor. The bare nine of an \(R\) mark \(p\) has five lows \(C_p\) and four highs \(H_p\), its three selected outside highs and its \(R\) mate. It is local. Here is the explicit terminal check. The bare nine dominates by the established boundary-\(R\) argument. A promotion with at most four highs fails raw, and a two-high low-slot swap with six highs fails deficit because the allowance is five and every high has positive deficit (the \(U\) high bare degrees are at least four). A five-high high-slot swap dropping the \(R\) mate adds only \(U\), since the mate's only \(R\) neighbor is the mark. The resulting five \(U\) need four grade-nine highs and deficit at least eight. A high-slot swap keeping the \(R\) mate must add two \(R\): all \(U\) outside the original three are ordinarily adjacent to that mate. Three \(R\) and two \(U\) need a grade nine and another grade at least eight, hence deficit at least six, above five. A mixed low-slot swap similarly adds an \(R\). Two \(R\) and three \(U\) require at least two grade-nine \(U\) and a third of grade at least eight, hence deficit at least seven, above six. These exhaust the ten promotions.
+
+For any \(p\) define \(E_b(p), E_o(p)\) as the bare and ordinary excess beyond the centered seven at its local nine. Then
+
+\[
+E_b(p)\le \sum_{u\in H_p\cap U} b(u)-25,\qquad E_o(p)\ge E_b(p).
+\]
+
+Let \(m_u(p)\) be the number of ordinary private outsiders at the \(U\) anchor \(u\) of that nine. A private group is a clique of size at most two. Any bare holder prevents another holder, since otherwise its bare edge would be in a triangle. Thus \(m_u(p)\le1\) at a pure anchor. A high private holder at a \(U\) anchor is bare: an ordinary edge to the opposite \(U\) cannot give such a holder since the opposite \(U\) also sees the selected \(R\) mate, and ordinary edges incident to an \(R\) are bare. In particular, a two-holder group at a \(U\) anchor consists of two adjacent nonbare low extras.
+
+The local ordinary bound is
+
+\[
+\sum_{u\in H_p\cap U}\bigl(d_G(u)+m_u(p)\bigr)\ \ge\ 38+E_o(p).
+\tag{1}
+\]
+
+Indeed, domination, 58 outsiders and centered excess seven require at least \(116+7+E_o(p)-\sum_{a\in I_p}d_G(a)\) private outsiders. The five low anchors contribute at most 65 to that degree sum, and the \(R\) anchor contributes nine. At most ten privates lie at low slots, at most one at the \(R\) slot, and the other slots give the sum of \(m_u(p)\). This proves (1). A pure \(D\) contributes at most 10, and an impure \(D\) at most 13. For a grade-eight or grade-seven outside vertex the generic upper bound is \(d_G+2\). When the sum of these upper bounds is \(38+s\), at most \(s\) units of capacity loss and \(E_o(p)\) in total are possible.
+
+Two \(R\) marks with Hamming distance two between transversals have one common selected \(U\), hence a shared bare low consumes no excess at either mark up to one shared low. Hamming distance one means two selected \(U\) contacts, so every shared bare low consumes excess. Complementary marks are adjacent by a bare edge and share no ordinary low. There are twelve distance-two unordered pairs. Hence, for \(C_R=\bigcup_{p\in R} C_p\),
+
+\[
+|C_R|\ \ge\ 40-\sum_{p<q}|C_p\cap C_q|
+\ \ge\ 28-\Big\lfloor\frac{\sum_{p\in R} E_b(p)}{2}\Big\rfloor .
+\tag{2}
+\]
+
+The first inequality follows by counting each low with multiplicity \(k\) in the lists: \(k-\binom{k}{2}\le1\) for \(k\ge1\). Also, a member of a bare outside pair has no common bare low with \(C_p\) if it is selected by \(p\), or when it is omitted by a mark with \(E_b(p)=0\). In the first case there is a bare edge to \(p\), and in the second it already sees its selected outside partner and the selected \(R\) mate by bare edges.
+
+###### Low consequences of the transversal cut
+
+Let \(X\in U\), with opposite \(U\) vertex \(Y\). The four \(R\) neighbors of \(X\) are the transversals containing \(X\). Those of \(Y\) are their complements. If a support selects these four \(R\) and \(Y\), all omitted highs besides \(X\) receive exactly two bare high contacts. An omitted \(R\) sees its mate and \(Y\). Each outside vertex in the other two pairs occurs in exactly two of the four selected transversals. Accordingly any selected low's bare contacts to highs other than \(X\) are charged one-for-one to the remaining bare excess, because selected highs are independent.
+
+**Grade nine and grade eight with a bare partner**
+
+A grade-nine vertex has either zero or two ordinary nonbare extras: any nonadjacent pair would append to the bare nine to make eleven, a clique of extras of size three would give \(K_4\), and one extra would lack a triangle witness. Its outside-partner edge is bare, so its extras are low. If it is impure, appending a low extra to its bare nine makes a maximum ten with five highs and centered excess seven. The raw bound \(25+36+b(Y)\) forces \(b(Y)=9\), and is then 70. Thus all its four bare lows are exclusive and both ordinary low extras are zero. The two extras are adjacent. In particular, the grade-nine member of a mixed \(89\) pair is pure.
+
+When \(X,Y\) have grade eight and a bare edge, two nonadjacent ordinary low extras at \(X\) append to its bare eight to make a ten with raw bound \(25+36+8=69\) and centered excess six. Thus all three bare lows at \(X\) are exclusive, and any low extra with a nonadjacent extra partner is zero. Its ordinary extra group is triangle-free. At degree at least eleven it has at least three members, so this proves exclusivity. Every nonzero extra would be universal in that group, and there is at most one universal vertex. It therefore has at least \(d_G(X)-9\) zero extras. At degree eleven its three extras induce \(P_3\), since every extra needs a triangle witness within the group and there are no isolates. The two leaves are zero, and if there are exactly two zero extras they are those leaves. Any two adjacent extra holders then require the center and at least one leaf. If the bare partner has grade seven instead, the same pair append would have raw bound 68 against centered six and fails. Consequently the grade-eight vertex then has ordinary degree at most ten.
+
+**Grade eight with no bare partner**
+
+Here \(b(Y)\le8\). Take any ordinary nonbare low extra \(\ell\) of \(X\). The independent nine \(J=N_b(X)+\ell\) contains the four pure \(R\) anchors of ordinary degree nine. Their intrinsic ordinary cost is already \(4(13-9+1)=20\), above the local-nine budget 19, so \(J\) has a ten promotion. Every vertex of \(U\) other than \(X,Y\) has two contacts to the four selected \(R\), and an omitted \(R\) can enter only if its own mate is removed. Such an entering \(R\) sees \(Y\), so a high-slot replacement cannot gain two highs. At most four highs fails raw \(66\) against centered excess at least five. Thus the promotion keeps all four selected \(R\), selects \(Y\), and retains at least three of the four old bare lows. The raw bound is at most 69. If all four are retained, centered excess six uses all the allowance and they are exclusive. If only three are retained, centered excess five permits at most one additional unit, so at least two of the retained lows are exclusive.
+
+If \(\ell\) ordinarily sees \(Y\), it must be removed and all four bare lows at \(X\) are exclusive. An ordinary nonbare partner edge \(XY\) always supplies such an \(\ell\) because the whole ordinary high graph is triangle-free. It follows also that \(b(Y)=8\) in that situation, from the raw bound with all old lows retained. If \(C_X\) is not fully exclusive, every extra low misses \(Y\). Moreover \(Y\) ordinarily sees exactly one member of \(C_X\). More than one could not be removed in a single promotion, and zero would allow directly appending \(Y\) to \(J\), giving full exclusivity. The unique common old low must be removed in every promotion. If another member of \(C_X\) is nonexclusive, it is retained and uses the one extra bare excess unit, forcing \(\ell\) to be zero. This applies to any extra low \(\ell\).
+
+**Grade seven with opposite grade seven**
+
+Take any nonadjacent pair of ordinary extra lows at \(X\), and append them to its bare seven to get \(J\) of size nine. If the opposite grade-seven vertex \(Y\) is a bare mate, \(J\) has the four old \(R\) and \(Y\). Otherwise \(J\) has only the four old \(R\) as highs. The four pure \(R\) exclude locality as above. In the first situation every omitted high has at least two high contacts to that support and cannot enter after one deletion. In the second the only candidate added \(U\) is \(Y\), and a high replacement cannot add both the unique available \(R\) mate and \(Y\) because that entrant \(R\) sees \(Y\). The ten promotion in either case uses exactly the four old \(R\) and \(Y\). Four or fewer highs fail raw \(66\) and centered excess at least four. The five-high raw bound is 68. Keeping all old bare spokes spends centered excess five, and dropping a bare low spends four. This is the only possible old bare-spoke loss.
+
+With no bare partner, at least one old bare low is exclusive as soon as there is a nonadjacent extra-low pair: if an old low is removed, two old lows remain and at most one can contribute another bare contact, and otherwise all three are exclusive. If one of the two extras sees \(Y\), it must be removed, \(Y\) misses all old bare lows, and the other extra is zero. If both see \(Y\), no promotion is possible. If no extra sees \(Y\) and the old lows have no ordinary contact to \(Y\), then \(Y\) can append directly after any nonadjacent extra pair, giving all old lows exclusive and both extras zero. Otherwise the unique old ordinary contact to \(Y\) must be removed. In this last case any nonadjacent extra pair has at most one nonzero member, and if a second old low is nonexclusive, it is retained and charges the remaining excess so both extras of every such pair are zero.
+
+With a bare partner, any two nonzero extras must be adjacent. Indeed if a nonadjacent pair is appended, keeping them both would spend two extra units although at most one is allowed. Removing one retains all old bare spokes, so centered five leaves no excess for the other. If \(d_G(X)=13\), there are six extra lows. Each extra belonging to an independent triple is zero because the triple appends to the bare seven with centered five. Two adjacent nonzero extras would both lack an independent triple and thus each have at least three neighbors among the other five extras. The triangle-free extra graph then gives exactly three neighbors apiece and their neighbor sets are disjoint. The two other neighbors of one are nonadjacent nonneighbors of the other, yielding the forbidden independent triple. Hence at degree thirteen at least five extras are zero. At degree twelve there are five extras and at least three are zero.
+
+###### Three double-D pairs
+
+Every outside \(D\) is impure by (1), since \(10+13+13<38\). Each has four exclusive bare lows and two zero extras. The zero extras within a bare pair are disjoint. If a zero extra were shared by two \(D\) from different pairs, choose a transversal selecting them. Each loses the possibility of a two-holder group, since its only available pair of nonbare extras includes the shared low. This loses two units, above the local slack \(13+13+13-38=1\). Thus all twelve zero extras are distinct. By (2), \(C_R\) covers at least twenty lows, since \(E_b(p)\le2\) at all marks. Together the twenty-four exclusive \(D\) lows, twelve zero extras and twenty \(R\) lows exceed 53.
+
+###### Two double-D pairs
+
+At most one double-\(D\) pair can have a pure endpoint. Indeed if both had a pure endpoint, choosing them together with the last vertex gives \(10+10+15<38\). The case of a last pair with both grades seven has \(E_b(p)=0\) at every \(R\), since the outside grades sum to 25. Therefore \(|C_R|\ge28\).
+
+If some endpoint \(X\) of the last pair has \(d_G(X)\le11\), all four \(D\) are impure by \(10+13+13<38\). Their eight zero extras are distinct. Within each bare pair this is automatic. Across pairs, choose the two \(D\) together with \(X\) and use slack at most \(13+13+13-38=1\), whereas sharing an extra would lose two units. At an endpoint of degree ten in this last pair an even more specific conclusion is available: (1) is tight at all four transversals selecting it. The two selected \(D\) must each have two private holders, as must that endpoint, and \(E_o=0\). For an endpoint whose only available low extras are two, that pair of lows must be private in all four transversals selecting it. Those lows cannot meet any \(D\) ordinarily, since every \(D\) is selected in at least one of these transversals. They cannot meet an \(R\): a mark containing that endpoint is its bare neighbor, and any mark not containing it is the selected \(R\) mate in one of the four transversals. Thus both extras lie outside the \(R\) lists and all \(D\) bare lists and extras. If the endpoint has a bare opposite outside partner, the two extras also miss that partner ordinarily.
+
+**Absent 77 pair**
+
+Write \(X,Y\) for the last pair. Each has at most five extra lows, because an independent triple of them would append to the bare seven to give a ten with only four highs and fail raw. The extra graph is triangle-free, so the bound on its size follows from \(R(3,3)=6\). Thus \(d_G(X),d_G(Y)\le12\), and (1) forces all four \(D\) impure and \(d_G(X),d_G(Y)\ge10\). Each consequently has at least three extra lows, a nonadjacent pair among them, and at least one exclusive old low by the grade-seven rule.
+
+If either degree is at most eleven, the twenty-eight \(R\) lows, sixteen \(D\)-exclusive lows and eight distinct zero extras leave at most one low for the two exclusive old lows at \(X,Y\). Thus both degrees are twelve. Their five extra lows each induce a five-cycle, because they are triangle-free with no independent triple. Every extra then has a nonadjacent extra mate.
+
+If an extra of \(X\) sees \(Y\), choose a nonadjacent mate to it. The grade-seven rule forces all old lows of \(X\) exclusive and \(Y\) ordinarily anticomplete to those lows. Any extra missing \(Y\) belongs to a nonadjacent pair. If its other member sees \(Y\), the latter must be removed and the retained extra is zero. If both miss \(Y\), one can append \(Y\) directly and both are zero. The extras seeing \(Y\) form a clique of size at most two, so at least three extras of \(X\) are zero. If instead all extras miss \(Y\), either \(Y\) appends directly after any nonadjacent pair, or one uniquely hit old low is removed. In the latter case nonzero extras form a clique of size at most two. Again there are at least three zeros. The same applies to \(Y\).
+
+If an extra low belonged to both extra groups, both old lists would be fully exclusive. The twenty-eight \(R\) lows, sixteen \(D\)-exclusive lows, six old exclusive lows of \(X,Y\), and four distinct zero \(D\) extras would exceed 53. Hence the extra groups are disjoint. If either old list were fully exclusive, there would be at least \(28+16+4+6=54\) lows, using at least one exclusive at the other endpoint and at least three zeros per group. Thus neither old list is fully exclusive. No extra sees the opposite endpoint, and each has exactly one old ordinary contact to the opposite endpoint. This is the same low in both old lists. It lies outside all the \(R\) lists because every \(R\) is bare to one of \(X,Y\), and outside the \(D\)-exclusive lists. It has bare high contacts and does not count among zeros. The count \(28+16+2+1+6=53\) forces both \(X,Y\) to have only one exclusive old low. At each endpoint, besides the shared old low that must be removed, a second old low is nonexclusive and retained in every promotion. It uses the remaining bare excess. Therefore every extra is zero, since each participates in a nonadjacent pair. The two groups give ten distinct zero lows, a contradiction.
+
+**Ordinary nonbare 77 pair**
+
+The nonbare outside edge \(XY\) needs a common low witness \(\ell\), because the ordinary high graph is triangle-free. There is exactly one such low. Two common lows would be adjacent, since otherwise appending them to the bare seven of \(X\) would give a nine that cannot promote to a ten selecting \(Y\). Adjacent common lows would give \(K_4\) with \(X,Y\).
+
+Equation (1) gives both degrees at least ten. If either is ten, it has precisely two nonbare low extras as well as its nonbare high mate. These two lows must both be private at all four transversals selecting it, so need two lows outside the \(28+16+8=52\) already used, as above. Otherwise both degrees are at least eleven and each has a nonadjacent low extra pair and at least one exclusive old low. If either is eleven, the same \(28+16+8\) leaves at most one low for those two exclusive olds. Hence both degrees are at least twelve.
+
+Each low extra group now has at least four members. It has no independent triple, since three low extras would give a ten with four highs. Its members have degree at most two within the group by triangle-freeness and this independence bound. In particular \(\ell\) has a nonadjacent extra mate. The grade-seven rule makes the entire old list exclusive, with \(Y\) missing it ordinarily. Any extra other than \(\ell\) participates in a nonadjacent extra pair. If paired with \(\ell\), it is zero by the promotion retaining it. If paired with another extra, \(Y\) can be appended directly, making both zero. The sets of at least \(d_G(X)-9\) and \(d_G(Y)-9\) zero extras obtained this way are disjoint, since the only common ordinary low is \(\ell\).
+
+If either degree is twelve, all four \(D\) are impure by \(10+13+14<38\). The lower count is \(28+16+6+4=54\), using the six exclusive old lows and four distinct zero extras from any one full impure \(D\) pair. Thus both degrees are thirteen. At least three impure \(D\) give \(28+12+6+8=54\), using the eight zero extras just obtained from \(X,Y\). If exactly two \(D\) are impure, they form a full pair. All local sums in (1) are tight at \(10+13+15=38\). Therefore both extras of each impure \(D\) are private through every choice of \(X,Y\) and cannot meet either ordinarily. Its four zero extras are additional to the eight from \(X,Y\), giving \(28+8+6+4+8=54\).
+
+**Bare 77 pair**
+
+The two old bare lists at \(X,Y\) are disjoint from each other and from \(C_R\) by \(E_b(p)=0\) and their bare partner relations. Both degrees are at least ten by (1). If either is at most eleven, all \(D\) are impure, their eight zero extras distinct, and the lower count is \(28+16+4+8=56\). If either degree is twelve, all \(D\) are impure by \(10+13+14<38\). Both \(X,Y\) have at least three disjoint zero extras each by the grade-seven bare-partner rule. Now \(28+16+4+6=54\).
+
+If both degrees are thirteen, each has at least five zero extras and the groups are disjoint. With at least three impure \(D\) one obtains \(28+12+4+10=54\). With exactly two impure \(D\), all transversals select one pure and one impure \(D\), and (1) is tight at \(10+13+15=38\). The four zero \(D\) extras are private through every choice of \(X,Y\), so are additional to the ten zeros from \(X,Y\). This gives \(28+8+4+4+10=54\).
+
+**Mixed 78 pair**
+
+The nonbare case is impossible by the grade-eight no-bare-partner rule: its low witness would force the opposite endpoint to have grade eight. In the other two edge states the grade-eight endpoint \(X\) has ordinary degree at most ten. For a bare partner this is the grade-eight bare-partner rule, and for an absent partner two nonadjacent extra lows would give a ten with only four highs. The \(D\) are therefore all impure and have eight distinct zero extras. The four local nines choosing \(X\) are tight in (1); the other four have outside bare sum 25, so all have \(E_b(p)=0\). In particular \(|C_R|\ge28\). The slot at \(X\) needs both of its two extra lows private in all four transversals. It cannot share them with the R or D lists or extras, so needs two lows in addition to \(28+16+8=52\), impossible.
+
+**Absent or ordinary nonbare 88 pair**
+
+With an absent pair both degrees are at most ten as above. The \(D\) are all impure, all their extras distinct, all local nines tight in (1), and \(|C_R|\ge28\). The two extras of either endpoint again need two lows in addition to \(28+16+8=52\).
+
+With a nonbare pair both degrees are at most eleven. A nonadjacent pair of extra lows would give a ten with only four highs, so there are at most two extra lows in addition to the nonbare high partner. If one degree were at most ten its local nines would be tight in (1). But it has at most one nonbare low extra, not the two required for its slot. Hence both degrees are eleven, the \(D\) all impure, and their eight zero extras distinct. The nonbare partner witnesses give both outside grade-eight bare lists exclusive, of size four apiece. By (2), \(|C_R|\ge24\) even with one unit of bare excess per mark. The count is \(24+16+8+8=56\).
+
+**Bare 88 pair**
+
+Write \(X,Y\) for the last pair. If any \(D\) is pure, both \(X,Y\) have degree thirteen, from (1) at transversals choosing a pure \(D\). Thus six old lows are exclusive to \(X,Y\), who have at least eight disjoint zero extras. The full impure \(D\) pair has four zero extras disjoint from \(X,Y\)'s extras, since all its slots are tight when the opposite \(D\) selection is pure, for every choice of \(X,Y\). With three impure \(D\), the four transversals choosing the pure one are tight and \(|C_R|\ge26\); the count is at least \(26+12+6+8+4=56\). With two impure \(D\), every transversal is tight and the count is \(28+8+6+8+4=54\).
+
+Assume now all four \(D\) impure. Both \(X,Y\) have degree at least ten. If either is ten, the four transversals choosing it are tight, and the eight \(D\) extras are distinct. If both are ten, \(|C_R|\ge28\) and their bare lists are disjoint from \(C_R\), giving \(28+16+6+8>53\). Otherwise the other endpoint has three exclusive lows. The lower count \(26+16+3+8=53\) leaves no space for the two extras of the degree-ten endpoint, which are private at all four transversals choosing it. They lie outside the lows counted here: they miss the other endpoint by the bare edge, and miss all \(R\) and all \(D\) ordinarily by the tight private conditions.
+
+Thus both degrees are at least eleven and all six old lows of \(X,Y\) are exclusive. The bare-positive lows now number at least \(24+16+6=46\), leaving at most seven zeros. With a degree-eleven endpoint the eight \(D\) extras would be distinct, so both degrees are at least twelve. They cannot both be thirteen, since that gives eight zeros from \(X,Y\). Moreover some pair of \(D\) from different outside pairs has shared extras, since otherwise their eight zeros already exceed the cap. At a transversal choosing this intersecting pair and a degree-twelve endpoint, the \(D\) slots lose two units, using all local slack \(13+13+14-38=2\). In particular this transversal has \(E_b=0\), so (2) raises \(|C_R|\) to at least 25 and reduces the zero cap to six. Thus both degrees are twelve, and their two groups have exactly three zero extras each. Each group has a fourth, nonzero extra, universal in its group. Therefore any two-holder group at either endpoint needs that nonzero extra and at least one zero extra.
+
+There can be only one intersecting cross pair of \(D\) extras. A second would cause \(E_b=0\) at two more transversals, as both \(X,Y\) have degree twelve. Then (2) would give at least 26 \(R\) lows and leave at most five zero positions. Write the unique intersecting pair as \(A_1,B_1\). Their extra lists are identical two-element sets \(S\), since the four \(D\) each have two extras and at most six zero lows are available. Their opposite endpoints \(A_2,B_2\) have mutually disjoint two-element lists and these also miss \(S\). The six zero lows partition into the two three-element zero sets of \(X,Y\).
+
+For either such three-element set \(Z\), selecting a \(D\) from each pair with their two extra lists covering \(Z\), each meeting \(Z\), is impossible at the transversal containing that endpoint with zero set \(Z\). Both \(D\) slots lose their two-holder capacity through a shared ordinary contact at the chosen grade-eight anchor, and all three zero extras for the grade-eight slot are unavailable, losing a third unit. If \(S\) lies in a single zero set, choose \(A_1\) or \(B_1\) with the opposite-pair endpoint owning the remaining third zero, a contradiction. Hence \(S\) splits across the two zero sets. In each zero set, the other two zeros must come one each from \(A_2,B_2\): if both belonged to the same endpoint, selecting it with the opposite endpoint owning a member of \(S\) again covers all three. Consequently the \(A_2,B_2\) slots each lose one unit when either grade-eight endpoint is selected with them. On the other hand the 53-low count forces exactly 25 \(R\) lows, since there are sixteen \(D\)-exclusive lows, six other exclusive lows and six zero lows. By (2) this needs total \(E_b\ge6\). The two transversals selecting \(A_1,B_1\) have \(E_b=0\), and each remaining one at most one, so each of those six has \(E_b=1\). In particular either transversal choosing \(A_2,B_2\) spends its two lost slot units and one excess, above slack two. This closes the last two-double-\(D\) profile.
+
+###### One double-D pair and two 88 pairs
+
+Here every \(R\) has precisely 25 outside bare degree in its local nine, so \(E_b(p)=0\) throughout and \(|C_R|\ge28\). Each member of a bare outside pair has old low list disjoint from \(C_R\).
+
+**Absent and ordinary nonbare 88 pairs**
+
+Ordinary degrees in the absent pair are at most ten, and in the nonbare pair at most eleven. Equation (1) is tight at the upper sum \(13+12+13=38\). Both \(D\) are impure. Both low extras at each grade-eight vertex must be private through every transversal choosing it. The old lows at the nonbare pair are exclusive by their shared ordinary low witness, and this pair's two extra groups share exactly one low witness. Indeed each extra pair is adjacent, since a nonadjacent pair of extra lows would append to its bare eight with only four highs, and two common extra lows would then give \(K_4\). Any extra in either group ordinarily misses all \(R\) and all selected vertices from the other outside pairs, by the tight private conditions across transversals and the bare edges to the \(R\) containing its high. It cannot have a bare high edge to its own outside partner, because that would give a triangle on that bare edge with the nonbare outside edge and the ordinary extra edge. Thus all these extras are zero.
+
+The twenty-eight \(R\) lows, eight \(D\)-exclusive lows and eight exclusive olds from the nonbare pair account for 44. The four zero \(D\) extras are disjoint from the at least three distinct zeros from the nonbare pair, by tight private groups for every transversal selecting them together. The two extras of either endpoint of the absent pair miss every \(R\), \(D\) and vertex of the nonbare pair ordinarily, so both need low positions outside those 51. Hence both absent-pair endpoints share the same two extra lows, since each needs two such positions. The grade-eight no-bare-partner rule then gives all their old bare lows exclusive, needing further low positions outside the 53 already counted.
+
+**Two ordinary nonbare 88 pairs**
+
+Both pairs have every old bare low exclusive by the partner-witness rule. Their sixteen old lows, the twenty-eight \(R\) lows, and the two disjoint four-element \(D\) old lists already give 52. The latter lists miss \(C_R\) by the bare outside edge and \(E_b=0\). Ordinary degree at any endpoint of the two nonbare pairs is at most eleven by the bound of two ordinary low extras. Thus both \(D\) are impure by (1), and their four zero extras exceed the available count.
+
+**An ordinary nonbare and a bare 88 pair**
+
+The nonbare pair contributes eight exclusive old lows. If a \(D\) is pure, (1) and the other selected grade-eight contribution at most thirteen force both endpoints of the bare grade-eight pair to have degree thirteen. Thus the six old lows there are exclusive and their zero extras number at least eight. The twenty-eight \(R\) lows, eight old lows at the \(D\) pair, eight exclusive lows at the nonbare pair and six exclusive at the bare grade-eight pair already give 50. The two \(D\) old lists are disjoint from \(C_R\) by \(E_b=0\), and from all other outside lists counted here by exclusivity. Eight zeros exceed the remaining three lows.
+
+Otherwise both \(D\) are impure. The same total 50 bare-positive lows holds even if the two grade-eight vertices in their bare pair lack full exclusivity, because their old lists are disjoint from \(C_R\) by \(E_b=0\), from the other outside lists by exclusivity at those lists, and from each other by the bare edge. The four distinct zero \(D\) extras are too many.
+
+**An absent and a bare 88 pair**
+
+Write \(X_1,X_2\) for the absent pair and \(Y_1,Y_2\) for the bare pair. The maximum contributions to (1) are 12 from an \(X\) and 15 from a \(Y\), so both \(D\) are impure. A pure \(X\) would contribute only nine, and a degree-nine \(X\) with one ordinary extra is impossible, so both \(X\) have degree ten. Each has two ordinary nonbare low extras. A \(Y\) of degree at most ten contributes at most 12 and would fail \(13+12+12<38\), so both \(Y\) have degree at least eleven. Their six bare lows are exclusive and their zero extras number at least \(d_G(Y_i)-9\) on each side. Both \(X\) have at least two exclusive old lows by the no-bare-partner rule.
+
+The four zero \(D\) extras are distinct. A \(Y\) of degree eleven participates only in tight transversals, since \(13+12+13=38\), so its at least two zero extras are disjoint from all four \(D\) extras. Thus there are always at least six distinct zeros among the \(D\) and \(Y\) extras. If both \(Y\) have degree eleven, their two disjoint zero lists add at least four to the four \(D\) extras. If the degrees are eleven and twelve, the eleven-side contributes at least two disjoint from all four \(D\) extras. If their sum is at least 24, the zero lists at \(Y_1,Y_2\) themselves total at least six.
+
+If all four old lows of either \(X\) were exclusive, the count \(28+8+6+4+2=48\) from \(R\), \(D\), \(Y\) and both \(X\) would allow at most five zeros. Thus each \(X\) has a nonexclusive old low. No nonbare extra of either can meet the opposite vertex, and each has exactly one ordinary old contact to the opposite vertex by the no-bare-partner rule. This contact is the same low \(w\) in both bare lists. It is disjoint from \(C_R\) (each \(R\) sees one \(X\) bare), and from the exclusive \(D,Y\) lists. Including \(w\) and the at least two exclusive at each \(X\), there are at least \(28+8+6+1+2+2=47\) bare-positive lows. This leaves at most six zeros. In particular each \(X\) has exactly two exclusive old lows, since a third at either side would leave at most five. In a ten promotion after appending either extra low at \(X\), \(w\) must be removed, and its second nonexclusive old low is retained and uses the remaining bare excess. Thus both extras of each \(X\) are zero. Their extra groups are disjoint because no extra sees the opposite vertex.
+
+If either \(Y\) has ordinary degree eleven, the tight transversals choosing it show that the four \(X\) extras are disjoint from the four \(D\) extras, above the six zero positions. Thus both \(Y\) have degree at least twelve, and must both have degree twelve since their at least \(d_G(Y_i)-9\) zeros are disjoint. Each has exactly three zero extras, exhausting all six zeros. At a transversal choosing one side \(Y_i\), the slack is at most \(13+12+14-38=1\). Its three zero extras cannot meet both an extra set of some \(D\) and an extra set of some \(X\): choosing those \(D,X\) together with \(Y_i\) prevents two private holders at both their slots, losing two units. But the four distinct \(D\) extras are all in the two three-element zero sets, so both \(Y\) sides have a zero shared with a \(D\). Neither can hold any of the \(X\) extras, a contradiction.
+
+**Two bare 88 pairs**
+
+If some \(D\) is pure, (1) requires the two selected grade-eight contributions to sum to at least 28 for every choice of their endpoints. Each contribution is at most 15, so every grade-eight degree is at least eleven and the minimum degrees in the two pairs sum to at least 24. Consequently at least one pair has both endpoints of degree at least twelve. All twelve old grade-eight lows are exclusive. Together with the eight old \(D\) lows disjoint from \(C_R\) and the twenty-eight \(R\) lows this leaves no more than five zero positions. The grade-eight pair of minimum degree twelve contributes six disjoint zeros, impossible.
+
+Hence both \(D\) are impure. Every grade-eight vertex has degree at least ten: a pure grade-eight vertex contributes nine, and degree nine cannot have an ordinary triangle witness for its sole extra. At least one of the grade-eight pairs has both endpoints of degree at least eleven, since selecting two of degree ten would lose \(13+12+12<38\). Its bare lows are exclusive. All four grade-eight old lists are disjoint because they either belong to opposite bare mates or meet an exclusive list. They also miss \(C_R\) by \(E_b=0\) and the \(D\)-exclusive lists. Therefore there are at least \(28+8+12=48\) lows with a bare high contact, leaving at most five zeros. Let \(W\) be the four distinct zero extras of the two \(D\).
+
+In the grade-eight pair whose degrees are at least eleven, the degree sum is at most 23 by the lower bound on zeros in its two disjoint extra groups. This pair has an endpoint of degree eleven. If the other pair had a degree-ten endpoint, the transversal selecting that endpoint, the degree-eleven endpoint and either \(D\) would be tight, \(12+13+13=38\). The degree-eleven vertex would have at least two zeros disjoint from all four \(D\) extras, exceeding the available five. Thus all four grade-eight degrees are eleven or twelve with at least one eleven in each pair.
+
+Whenever two grade-eleven endpoints in different pairs are selected, the slack is at most \(13+13+13-38=1\). Their zero extra sets cannot share a member of \(W\). Indeed choose the \(D\) owning that common extra: the low then sees three selected high anchors ordinarily, spending one excess, and the \(D\) loses its two-holder capacity, spending one more unit. Let \(Z\) denote the entire zero set of at most five elements.
+
+If all four grade-eight degrees are eleven, each bare pair uses at least four distinct zeros, including at least three of \(W\). Across the two pairs such usage of \(W\) is disjoint by the preceding argument, impossible.
+
+If exactly one endpoint has degree twelve, name its pair \(X_{12},X_{11}\) and the other \(Y_{11},Y'_{11}\). The first pair has at least three plus two zeros, all disjoint, and hence partitions all of \(Z\), which has size five. The second pair uses at least four zeros and at most three of \(W\), since \(X_{11}\) uses at least one from \(W\) and its \(W\)-usage does not intersect theirs. The second pair accordingly uses exactly four zeros, including the unique \(Z\setminus W\) vertex. One of its endpoints uses two \(W\)-zeros, both in \(X_{12}\)'s zero group. That grade-eleven endpoint's only two zeros are its \(P_3\) leaves. Choose it with \(X_{12}\) and a \(D\) owning one of those leaves. Its two leaves are unavailable to its private group, the \(D\) loses from the shared extra, and that low sees all three highs and spends one ordinary excess. This consumes three units, above slack \(13+14+13-38=2\).
+
+It remains that both pairs have one degree-eleven and one degree-twelve endpoint. Each partitions all five zeros into its two-element degree-eleven zero set and three-element degree-twelve zero set. The two small sets cannot be disjoint: if so, choosing a small endpoint with the high endpoint from the other pair makes both of its leaves unavailable, and choosing a \(D\) owning any \(W\)-leaf again incurs the three losses above. Their intersection is therefore the unique spare zero \(z\in Z\setminus W\), and the two small sets are \(\{z,a\},\{z,b\}\) for distinct \(a,b\in W\). Choose the two degree-eleven endpoints and the \(D\) owning \(a\). The first grade-eleven endpoint loses both leaves to the other selected highs, and the \(D\) loses its two-holder capacity from the shared \(a\). This exceeds the one available unit and closes the case.
+
+###### One double-D pair, one mixed 89 pair and one 88 pair
+
+All three outside edges are bare. The grade-nine member of the mixed pair is pure, as established in the grade-nine rule. Transversals choosing it force both \(D\) in the double pair impure and both endpoints of the \(88\) pair of degree thirteen: the only possible upper contributions are \(10+13+15=38\). Those four local nines have \(E_o=0\). The other four choose the grade-eight member of the mixed pair, so their outside bare sum is 25 and \(E_b=0\). Thus all \(R\) nines have \(E_b=0\) and \(|C_R|\ge28\). All outside old lists are disjoint from \(C_R\) by the bare partner relations. The double-\(D\) lists and both \(88\) lists are exclusive, and the two mixed-pair lists are disjoint from each other by their bare edge. The count of bare-positive lows is at least \(28+8+6+7=49\). The \(88\) pair of ordinary degrees thirteen supplies at least eight distinct zeros, a contradiction.
+
+##### The six-degree-two witness
+
+The unique surviving label at \(k=6\) comes from two isolated \(R\), named \(p,q\), and a six-cycle \(0,1,\ldots,5\). Its outside vertices are \(a,b,c,d,e,f\). The supports of \(p,q\) are \(abcd,abef\), and those of the cycle in its cyclic order are \(ac,bd,ae,bc,ad,be\). The only outside high edges are all four between \(\{c,d\}\) and \(\{e,f\}\), and they are all bare. Thus the ambient ordinary and bare graphs agree on the highs. The grades and low bare counts are \((9,4)\) at \(a,b\), \((8,3)\) at \(c,d,e\), and \((8,5)\) at \(f\). This is the unique class in the six-degree-two scope.
+
+If \(f\) has an ordinary nonbare low extra, append it to its bare eight to make an independent nine with high anchors \(q,c,d\). Its raw bound is \(30+9+8+8=55\), and centered excess six prevents locality. A ten promotion retains at least seven bare spokes, so four or fewer highs fail raw \(66\) against centered excess at least five. Five highs require a low-slot swap adding two highs, which must both ordinarily miss \(q,c,d\). Exactly the two cycle vertices \(2,5\) qualify. The high bare sum is \(9+8+8+9+9=43\), giving raw bound 68 and allowing only centered excess five. But \(e\) sees all five chosen highs, a contradiction. Thus \(f\) is pure of ordinary degree eight.
+
+If \(e\) has an ordinary nonbare low extra, appending it to the bare eight gives an independent nine with highs \(q,2,5,c,d\). The three pure \(R\) anchors contribute fifteen intrinsic ordinary units, in addition to the marked ordinary excess seven from the nine retained ordinary neighbors of \(e\). Thus locality is impossible at ordinary budget nineteen. Every omitted high has at least two ordinary contacts to these five. The high \(p\) sees \(c,d\). The highs \(a,b\) see \(q\) and respectively \(2,5\), and \(f\) sees \(q,c,d\). Each omitted cycle vertex sees one of \(2,5\) and one of \(c,d\). The mark \(e\) sees all five. Hence no new high can enter a ten promotion after removing at most one old high. Losing a high would fail raw, and retaining all five gives raw bound 68 with centered bare excess at least five. The omitted \(f\) already spends one more bare excess with its three marked high contacts. This is impossible. Thus \(e\) too is pure of degree eight.
+
+The bare nine of \(q\) is local. The five-high promotions of an isolated \(R\) fail the general grade and deficit test. A six-high low-slot promotion retains \(a,b,e,f\), and no cycle mark has support matching the complementary pair \(cd\), so no \(R\) can be added. Six \(U\) fail deficit. Straight append already fails at every boundary \(R\). The four high anchors of this local nine have degree-plus-private-capacity sum at most \(13+13+9+9=44\), below the necessary 48 at an isolated \(R\). This excludes the only \(k=6\) row.
+
+##### The eight-degree-two witnesses
+
+The two \(C_8\) rows share one high graph. Label the cycle in order \(0,1,\ldots,7\), and label the six outside highs \(a,b,c,d,e,f\). The cyclic supports are \(ab,cd,ae,bc,ad,be,ac,de\). The only bare edge in \(U\) is \(af\), and the only other ordinary edges in \(U\) are the two triangles \(bdf\) and \(cef\). The outside types are \(a=(8,3)\), \(b,c,d,e=(8,5)\), and \(f=(6,5)\) or \(f=(7,6)\).
+
+At \(c\) or \(d\), an ordinary nonbare low extra would append to the bare eight to make a nine with three high anchors, all \(R\), and six lows. It has raw bound \(30+27=57\) and centered excess six, so cannot be local. A ten promotion retains at least seven old bare neighbors. Four or fewer highs fail raw \(66\) against centered excess at least five. Starting with three highs, reaching five requires a low-slot pair of new high entrants that both miss the old high triple. At \(c\) the triple is \(1,3,6\), and only \(e,f\) among other highs miss it. At \(d\) the triple is \(1,4,7\), and only \(b,f\) miss it. Each candidate pair is ordinarily adjacent. Thus \(c,d\) have ordinary low degree five and ordinary total degree ten.
+
+Now consider the bare nine at cycle mark \(1\), with highs \(0,2,c,d\). Its degree-plus-private-capacity sum is at most \(10+10+12+12=44<48\), so it cannot be local. Its five-high promotions require at least four grade-nine highs by raw sum, all coming from \(R\) here. In a high-slot pair this requires dropping \(c\) or \(d\) and adding two \(R\). The available \(R\) in the private pool of \(c\) are among \(3,6\), but \(3\) sees the retained \(2\). At \(d\) they are among \(4,7\), but \(7\) sees the retained \(0\). A mixed low pair cannot add four \(R\) in total, since it retains both \(c,d\). For a two-high low pair, the four old highs spend deficit four at the allowed total five, so at least one new high must have six low bare spokes. Only \(f=(7,6)\) could do so, and \(f\) ordinarily sees both \(c,d\). Thus no ten promotion exists, a contradiction.
+
+##### Replaying the seven- and eight-R exclusions
+
+~~~powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenSevenRCheck.rs -o order67-seven-r.wasm
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenEightRCheck.rs -o order67-eight-r.wasm
+python Order67FourteenHighTenBoundaryRReplay.py seven --module order67-seven-r.wasm
+python Order67FourteenHighTenBoundaryRReplay.py eight --module order67-eight-r.wasm
+~~~
+
+Consequently the independence-ten, maximum-degree-nine branch
+has at most six boundary $R$.
+
 #### Degree ten at independence ten and fourteen highs
 
 Assume fourteen highs, independence ten and maximum bare degree ten. All highs have at most seven low bare neighbors by the eight-spoke exclusions. Write $T=(9,6)$, $R=(9,5)$, $A=(9,7)$, $V=(8,7)$ and $P=(10,5)$ for the $(b,c)$ types. Degree-ten highs are pure, since an extra neighbor would append to an independent eleven, and have $c\le5$. Every $P$ has a degree-ten bare mate, since otherwise its bare ten would fail $B\le70$ against excess eight. Every degree-nine high has ordinary degree at most eleven, since the extra link is triangle-free and cannot contain a nonadjacent pair. The types $T,A$ are pure. An extra neighbor would give a marked ten with excess seven and at most four highs. At most three highs fail raw, and four would need all to be degree ten, including the impure extra neighbor. Use the local floors 52 and 63 and the marked deficit and shortage cap above.
