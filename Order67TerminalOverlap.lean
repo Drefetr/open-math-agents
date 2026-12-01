@@ -1,4 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 
@@ -8,6 +9,47 @@ namespace Erdos151.Order67
 
 open Finset
 open scoped BigOperators
+
+/-- In two independent supports, the crossing degree sums both count the
+edges between the two set differences. -/
+theorem sum_crossing_degrees_eq_of_symmetric {V : Type*} [DecidableEq V]
+    (r : V → V → Prop) [DecidableRel r] (hsym : ∀ ⦃v w⦄, r v w → r w v)
+    (S T : Finset V)
+    (hS : (↑S : Set V).Pairwise fun v w => ¬ r v w)
+    (hT : (↑T : Set V).Pairwise fun v w => ¬ r v w) :
+    (∑ v ∈ S \ T, (T.filter (r v)).card) =
+      ∑ w ∈ T \ S, (S.filter (r w)).card := by
+  have restrict {A B : Finset V} {v : V} (hv : v ∈ B \ A)
+      (hB : (↑B : Set V).Pairwise fun x y => ¬ r x y) :
+      A.filter (r v) = (A \ B).filter (r v) := by
+    obtain ⟨hvB, hvA⟩ := mem_sdiff.mp hv
+    ext w
+    simp only [mem_filter, mem_sdiff]
+    constructor
+    · rintro ⟨hwA, hrel⟩
+      have hvw : v ≠ w := fun heq => hvA (heq.symm ▸ hwA)
+      exact ⟨⟨hwA, fun hwB => hB hvB hwB hvw hrel⟩, hrel⟩
+    · rintro ⟨⟨hwA, _⟩, hrel⟩
+      exact ⟨hwA, hrel⟩
+  calc
+    _ = ∑ v ∈ S \ T, ((T \ S).filter (r v)).card :=
+      sum_congr rfl fun _ hv => congrArg Finset.card (restrict hv hS)
+    _ = ∑ v ∈ S \ T, ∑ w ∈ T \ S, if r v w then (1 : ℕ) else 0 := by
+      simp only [card_eq_sum_ones, sum_filter]
+    _ = ∑ w ∈ T \ S, ∑ v ∈ S \ T, if r v w then (1 : ℕ) else 0 := sum_comm
+    _ = ∑ w ∈ T \ S, ∑ v ∈ S \ T, if r w v then (1 : ℕ) else 0 := by
+      apply sum_congr rfl
+      intro w _
+      apply sum_congr rfl
+      intro v _
+      by_cases h : r v w
+      · have h' : r w v := hsym h
+        simp [h, h']
+      · have h' : ¬ r w v := fun hrev => h (hsym hrev)
+        simp [h, h']
+    _ = ∑ w ∈ T \ S, ((S \ T).filter (r w)).card := by
+      simp only [card_eq_sum_ones, sum_filter]
+    _ = _ := sum_congr rfl fun _ hw => congrArg Finset.card (restrict hw hT).symm
 
 private theorem three_dvd_of_closed_pairs {α : Type*} [Fintype α] [DecidableEq α]
     (neighbors : α → Finset α) (hself : ∀ a, a ∉ neighbors a)
