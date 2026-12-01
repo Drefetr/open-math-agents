@@ -287,4 +287,24 @@ theorem five_spoke_degree_eleven_twelve_entrants
     have hcontact := hshortage hswap
     omega
 
+/-- For a seven-spoke degree-eleven mark, the six high anchors at order twelve
+need at least three deficit units if at most two are degree-ten eight-spoke
+highs. Equality forces both of those highs and three seven-spoke degree elevens. -/
+theorem two_x_y_twelve_deficit_ge_three {highGrade deficit selectedX selectedY : ℕ}
+    (hfloor : 62 ≤ highGrade)
+    (henvelope : highGrade ≤ 54 + deficit + selectedX + selectedY)
+    (hX : selectedX ≤ 2) (hY : selectedY ≤ deficit) :
+    3 ≤ deficit ∧ (deficit = 3 → selectedX = 2 ∧ selectedY = 3 ∧ highGrade = 62) := by
+  omega
+
+/-- When there are six seven-spoke degree-eleven highs, their exclusive lows
+and the other degree-ten eight-spoke high's six exclusive lows force the
+twelve to choose four of the degree-eleven highs. At most one of those six
+degree-eleven marks can use all four deficit units. -/
+theorem two_x_six_y_exclusive_cover {selectedY fullDeficitY : ℕ}
+    (hselected : selectedY ≤ 4)
+    (hcover : 36 + fullDeficitY ≤ 24 + 3 + 2 * (1 + selectedY)) :
+    selectedY = 4 ∧ fullDeficitY ≤ 1 := by
+  omega
+
 end Erdos151.Order67
