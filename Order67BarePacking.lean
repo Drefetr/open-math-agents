@@ -147,6 +147,46 @@ theorem effective_sum_add_bare_private_count (I : Finset (Fin n)) :
     · rw [if_neg hOne, if_pos hZero]
       omega
 
+/-- Each contact from a selected low to an omitted high uses the packing budget. -/
+theorem effective_sum_add_low_contacts_to_highs_le {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hLow : ∀ v ∈ I \ H, bareDegree G v ≤ 5) :
+    (∑ y ∈ univ \ I, min (bareContacts G I y) 2) +
+        ∑ y ∈ H \ I, bareContacts G (I \ H) y ≤
+      5 * (I \ H).card + (∑ x ∈ I ∩ H, bareContacts G (univ \ H) x) +
+        2 * (H \ I).card := by
+  classical
+  let L := I \ H
+  let S := I ∩ H
+  let Y := H \ I
+  have hDiff : I \ S = L := by
+    ext v
+    simp only [L, S, mem_sdiff, mem_inter]
+    tauto
+  have hParts := sum_sdiff (f := bareDegree G) (show S ⊆ I from inter_subset_left)
+  rw [hDiff, bareDegree_high_split (H := H) hI] at hParts
+  have hEach (y : Fin n) : bareContacts G S y + bareContacts G L y ≤
+      2 + (bareContacts G I y - 2) := by
+    have hPartition := bareContacts_partition (G := G) (I := I) (H := H) y
+    change bareContacts G L y + bareContacts G S y = bareContacts G I y at hPartition
+    omega
+  have hCut := sum_le_sum (s := Y) (fun y _ => hEach y)
+  rw [sum_add_distrib, sum_add_distrib] at hCut
+  have hTwos : (∑ _y ∈ Y, (2 : ℕ)) = 2 * Y.card := by simp [Nat.mul_comm]
+  rw [hTwos] at hCut
+  have hSubset : Y ⊆ univ \ I := fun y hy => mem_sdiff.mpr ⟨mem_univ y, (mem_sdiff.mp hy).2⟩
+  have hExcess := sum_le_sum_of_subset_of_nonneg hSubset
+    (f := fun y => bareContacts G I y - 2) (fun _ _ _ => Nat.zero_le _)
+  have hLowSum := sum_le_sum (s := L) hLow
+  have hFives : (∑ _x ∈ L, (5 : ℕ)) = 5 * L.card := by simp [Nat.mul_comm]
+  rw [hFives] at hLowSum
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ y ∈ univ \ I, min (bareContacts G I y) 2) + (∑ y ∈ Y, bareContacts G L y) ≤
+    5 * L.card + (∑ x ∈ S, bareContacts G (univ \ H) x) + 2 * Y.card
+  change (∑ x ∈ L, bareDegree G x) +
+    ((∑ x ∈ S, bareContacts G (univ \ H) x) + ∑ y ∈ Y, bareContacts G S y) =
+      (∑ x ∈ I, bareDegree G x) at hParts
+  omega
+
 /-- Effective bare-degree cap with separate charges for marked and unmarked omissions. -/
 theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
     (hI : G.IsIndepSet I) (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5) :

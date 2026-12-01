@@ -12073,6 +12073,77 @@ The mark $p$ and the six highs of $S$ now have at least 42 distinct exclusive lo
 
 Consequently a $(12,6)$ high is excluded at independence twelve. At independence thirteen it necessarily has the thirteen successor described above and has no degree-twelve bare neighbor. In that successor it has at least four exclusive old lows. To see this, write $B_H=80+\Delta-\lambda$ for the high sum with $\lambda\ge0$. The selected highs send $16+2\Delta-\lambda$ high crossings, of which six go to $p$. If the five other omitted highs receive $\ell$ bare contacts from the five retained old lows, their combined excess is at least $2\Delta-\lambda+\ell$. Together with centered excess nine and $B\le105+\Delta-\lambda$, the effective floor 95 gives $\ell\le1-\Delta$. At most one of the retained lows has a bare neighbor in another high.
 
+##### Excluding the thirteen successor of a six-spoke degree-twelve mark
+
+Use the bounds and local-terminal arguments above. In particular $b+c\le18$, $c\le8$, $b\le12$, and every grade-twelve high is ordinary-pure. Put $X=(10,8)$ and $Y=(11,7)$, both pure. At a six-spoke grade-twelve high $p$, the bare twelve is nonlocal. Its thirteen successor chooses the six old high spokes $S$, two entrant highs $U$, and five original low spokes. Set $W=H\setminus(\{p\}\cup S\cup U)$, so $|W|=5$. All eight chosen highs are ordinarily independent, and $p$ has precisely the six old $S$ as bare high neighbors.
+
+The replay enumerates the typed bare high graphs that satisfy the projected terminal bounds, then tests the bare coverage inequality.
+
+###### Typed high graph census
+
+For a chosen high $i$, let $d_i=8-c_i$ and $\lambda_i=10+d_i-b_i$. Let $\Delta=\sum_i d_i$ and $\lambda=\sum_i\lambda_i$. The initial support has $\Delta\le1$ and $80+\Delta-\lambda\ge79$, so $0\le\lambda\le1+\Delta$. A row from $S$ to $W$ has size $1+2d_i-\lambda_i$, and one from $U$ has size $2+2d_i-\lambda_i$. Its column heights $h_w$ sum to $10+2\Delta-\lambda$. The necessary raw test against the centered excess nine is
+
+$$
+\sum_w(h_w-2)_+\le1+\Delta-\lambda.
+$$
+
+Equivalently, $\sum_w(2-h_w)_+\le1-\Delta$. This also bounds each column height by $3+\Delta-\lambda$. Enumerate every row profile and compatible cut. Rows are ordered by type and then by their mask within each of $S,U$. The $W$ labels can be normalized by the lexicographically least row-mask sequence. For columns agreeing in all earlier rows, any current-row memberships form an initial segment of those labels; otherwise exchanging two such columns would lower the row-mask sequence. For identical row types, ascending masks follow in this representative by exchanging the rows. Thus these normalizations keep at least one representative of each cut. Duplicate isomorphic completions can remain.
+
+Add any subset of internal $W$ edges giving a triangle-free bare high graph. Two $W$ columns overlapping in an anchor cannot be joined. Assign the $W$ each possible $c$, with $b=c+h$ where $h$ is its completed high bare degree, and retain $6\le b\le12$, $c\le8$, $b+c\le18$, and $c\le6$ at grade twelve. This specifies every possible typed bare high graph.
+
+At an old $s$ of type $X$ or $Y$, the preceding neighborhood argument gives a terminal eleven or twelve for $X$ and only twelve for $Y$. The eleven has four highs and keeps both old high neighbors and seven old lows. The twelve has six highs and keeps all old high neighbors and six old lows. Since $p$ is selected and adjacent to all of $S$, the other chosen highs come from $U\cup W$. Test the raw and marked bounds below on every such support. The optimistic initial pass gives unlabeled $W$ the largest permitted $c$. For fixed high supports and marked old $S$ types both tests give a lower bound on $\sum_{i\text{ chosen}}c_i$, so this optimistic pass also applies to partial typings.
+
+Also test every high of grade at least nine for a local terminal reached from its bare neighborhood. Given a bare-independent high support of size $t$, an omitted mark $v$ and a candidate order $n$, let $m=n-b_v$ and $\ell$ be the number of its old high neighbors absent from the support. Necessarily
+
+$$
+\ell\le m,\qquad t\le h_v+2m-\ell,\qquad r=\max(0,c_v-m+\ell)\le n-t.
+$$
+
+The support retains at least $r$ old low neighbors. Each enlargement adds at most two highs and loses at most one original anchor, which proves these limits even if some old anchors return later. The mark itself remains outside by independence and retention of at least one old neighbor. For every high omission $j$ write $k_j$ for its high bare crossings, and let $O$ be the unmarked high omissions. With local floor $F_n$ and $D=\sum_{i\text{ chosen}}(8-c_i)$, put
+
+$$
+B_0=5(n-t)+\sum_{i\text{ chosen}} b_i,\qquad
+E_0=(k_v+r-2)_++\sum_{j\in O}(k_j-2)_+,
+$$
+
+$$
+\sigma=\sum_{j\in O}(2-k_j)_+,\qquad K=5n+28+t-D-r-F_n.
+$$
+
+The tests are $B_0-E_0\ge F_n$ and $\sigma\le K$. Both are optimistic at the minimum $r$. All feasible terminals are covered. The p-specific support used to generate the graphs already supplies a projected terminal at $p$, so the generic test does not need to duplicate it.
+
+The high census checks 24 type profiles, 3,028 cuts and 227,542 bare graph completions. There are 4,224 graph completions passing the optimistic old-spoke test, 56,683 fully typed cases passing the old-spoke test, and 15,091 passing the generic probes for all grade-nine and higher marks. In every surviving case $p$ is the unique grade-twelve high. This finite intermediate conclusion excludes the order-eleven option at an old $X$: the eleven requires all four chosen vertices to attain $b=10+(8-c)$ with total deficit six, giving profile $X+3(12,6)$ or $2Y+2(12,6)$.
+
+###### Exclusive low incidences and bare coverage
+
+A low is exclusive to a given high if that high is its only bare high neighbor. For any local terminal option at high mark $v$, each retained low spoke of $v$ contributes one incidence to the total from selected lows to omitted highs. The effective packing cap bounds this total incidence and gives at most $K$ bare contacts from retained lows to other highs. Therefore the option guarantees at least
+
+$$
+f_v=\max(0,r-K)
+$$
+
+lows exclusive to $v$. Using the minimum retention $r$ is conservative. For the original thirteen at $p$, $f_p=4+\Delta$, directly from $t=8,r=5,n=13$. The exclusive groups for distinct highs are disjoint.
+
+For marks of grade at least nine, use all generic options from the preceding formulas, with the exact twelve restriction for the old $X,Y$ now that the census gives a unique grade twelve. Below grade nine use the lower bound zero and impose no terminal probe.
+
+Let $F_i$ be the minimum of $f_i$ across the relaxed options for each mark. In the specified thirteen at $p$, all five selected lows belong to the bare neighborhood of $p$. Each spends one bare contact on $p$, leaving at most twenty bare contacts to outside lows. No low exclusive to a different high is selected. An outside low exclusive to $i\ne p$ either sees some chosen low bare or is bare-private at its own high $i$ if $i$ is selected. Indeed a bare residual vertex could be added safely to the ordinary independent thirteen. At most one outside low is bare-private per selected high because two such lows are ordinarily independent as common bare neighbors of the high and could safely replace it. Thus necessarily
+
+$$
+\sum_{i\ne p}\left(F_i-\boldsymbol{1}[i\in S\cup U]\right)_+\le20.
+$$
+
+The coverage test computes these minima and then tests this single coverage inequality. Every one of the 15,091 typed projections needs at least 30 low contacts, with 61 projections attaining that minimum. The computed requirements range from 30 to 60.
+
+Reproduce the enumeration and coverage test with `node Order67FourteenHighThirteenSixSpokeCheck.js`.
+
+This excludes $(12,6)$ at ordinary independence thirteen. Lean checks both the effective packing cap and the contact budget for the exclusive lows. [Lean packing cap](Order67BarePacking.lean) [Lean coverage lemma](Order67PrivateGroups.lean)
+
+##### Pure high neighbors of a degree-twelve vertex
+
+An $X=(10,8)$ can no longer reach a local eleven from its bare ten. As above, such an eleven would require four high anchors attaining $b+c=18$ with total deficit six. Since $(12,6)$ is excluded, the only envelope types are $X$ and $Y=(11,7)$, whose deficits are at most one. Thus for either type bare to a degree-twelve vertex $p$, the chain must end at a local twelve with six highs, six retained old lows, and $\Delta\le4$. It includes $p$ and hence $\Delta\ge8-c_p$. It follows that $p$ has no bare neighbor of type $X$ or $Y$ when $c_p\le3$.
+
+For $c_p=4$ or five, the same terminal guarantees at least $2+\Delta$ of the marked high's retained lows exclusive to it among highs, by $f_v\ge r-K$ with $n=12$, $t=r=6$, and floor 84. Thus any $X$ or $Y$ bare to a degree-twelve vertex has at least six exclusive lows when $c_p=4$ and at least five when $c_p=5$.
+
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
 Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.
