@@ -14659,6 +14659,88 @@ $A$. They are impossible with nine or more grade-ten highs. With
 eight grade-ten highs and two isolates, all four other lower-grade
 highs must be $A$.
 
+#### Excluding two isolated eight-spoke highs
+
+Assume there are two $L_8$. There are at least four $A$ by the
+preceding argument, so the total number $m$ of grade-ten highs is
+at most eight. The lower bound $m\ge7$ leaves just seven or eight.
+Choose one terminal at each $D$. As above, some terminal selects
+only one isolate, with five further highs consisting of three $D$
+and two $A$. Every active omitted high has exactly two crossings,
+where the active highs are those other than the two isolates.
+The mark's four old high neighbors are all retained. Thus an
+active high omitted away from the mark has no bare edge to the
+mark. Any omitted $A$ has high degree two and spends it entirely
+on crossings, so it has no bare edge to another omitted high.
+
+If $m=7$, the three omitted grade-ten highs each require at least
+two bare neighbors among the omissions, since they have two
+crossings and high degree at least four. If there are five $A$,
+these three would have to form a triangle. If there are four $A$,
+let $u$ be the remaining active lower-grade high. The three
+omitted grade-ten highs can have omitted neighbors only among
+themselves and $u$. A triangle-free graph on these four vertices
+with three vertices of internal degree at least two must be a
+four-cycle. Indeed at most three edges would force a triangle
+on the three required vertices, and a triangle-free graph on
+four vertices with four edges is the four-cycle. Therefore all
+three omitted grade-ten highs have high degree four and are $D$.
+All seven grade-ten highs are now seen to be $D$, and $u$ has two
+bare edges to them within the cycle. This is impossible. Every
+$D$ terminal selects only other grade-ten highs, $A$ and isolates,
+and retains all original high neighbors, so none can see $u$
+bare.
+
+If $m=8$, there are exactly four $A$. The four omitted grade-ten
+highs again require internal degree at least two, now among just
+themselves. They induce a four-cycle, so all eight grade-ten
+highs are $D$. Let $Q$ be the $D$ whose terminal selects one
+isolate and let $B$ consist of the others. A member of $Q$ has
+one or two $A$ neighbors. A member of $B$ has no $A$ neighbor
+and all four old high neighbors in $Q$ by the discarded-low
+collision.
+
+If $B$ were empty, each of the eight $D$ would have exactly one
+$A$ neighbor because the four $A$ have total high degree eight.
+There would be no edges among the $A$. The two omitted $A$ at
+a terminal would then have four distinct $D$ neighbors that
+all need to be selected, but the terminal selects only three
+$D$. Thus $B$ is nonempty.
+
+For any mark in $B$, the four selected members of $Q$ send at
+least six crossings to the four omitted $A$, whose shortage
+contributes to an allowance of at most two. Let $e_A$ count
+bare edges among the four $A$ and $q=|Q|$. The total $D$?$A$
+crossings in the active graph number $8-2e_A$. The $q-4$
+members of $Q$ outside the chosen four each send at least one
+more, so
+$$
+8-2e_A\ge6+q-4=q+2.
+$$
+In particular $4\le q\le6$. If $q=4$, every member of $B$ is
+bare to all four $Q$, so each $Q$ would already have four
+$D$ neighbors in addition to an $A$ neighbor. Thus $q$ is five
+or six and $e_A=0$.
+
+At $q=5$, the sum of the degrees from $Q$ into the grade-ten
+class is $4\cdot5-8=12$. All twelve are used by the three $B$,
+each of which has four neighbors in $Q$. Thus every $Q$ has
+at least two $B$ neighbors. At $q=6$, exactly two of the six
+members of $Q$ have two $A$ neighbors. A terminal of either
+$B$ needs both of those vertices to reach the six crossings
+into $A$ with four choices. Thus each of those two $Q$ has
+both $B$ as old neighbors.
+
+In either case some $Q$ retains at least two $B$ in its terminal.
+Of its three grade-ten choices at most one then sees any $A$.
+The two omitted $A$ are independent of the two chosen $A$, so
+they need four crossings from the three grade-ten choices.
+One member of $Q$ can give at most two. This contradiction
+excludes two $L_8$ when $m=8$ as well.
+
+Therefore a six-spoke grade-ten mark at ordinary independence
+eleven can coexist with at most one isolated eight-spoke high.
+
 #### Excluding twelve degree-ten highs with one isolated eight-spoke high
 
 By the preceding restrictions assume $m=12$, with the pure isolated
@@ -15024,6 +15106,106 @@ pairs. There are just four vertices in $C$, a contradiction.
 
 This exhausts all modes with eleven grade-ten highs and
 no isolated eight-spoke high.
+
+#### Excluding eleven degree-ten highs with one isolated eight-spoke high
+
+Continue with fourteen highs, ordinary independence eleven, a high of type $D=(10,6)$, and eleven grade-ten highs $F$. The highs outside $F$ are the pure isolated eight-spoke high $z$ and two highs $X,Y$ with at most seven low bare neighbors each. Fix one terminal per $D$.
+
+Every $D$ terminal retains all four old high neighbors, five old lows, and gains two new highs by a swap at the omitted old low. It selects six highs, including $z$. In fact omitting $z$ costs two shortages, leaving $Delta\le 8$ and at most two selected grade-ten highs by the lower deficits. This is impossible with only two non-$F$ highs available outside $z$.
+
+A terminal chooses $k=3,4,5$ from $F$. The remaining choices are the isolate and, respectively, both, one, or neither of $X,Y$. In three mode the lower grades must both be nine, and the selected high bare sum is 56, so there is no unmarked bare excess. In four mode the selected other lower high has grade at least eight and at least six spokes. At most one selected $F$ is non-$D$. The total unmarked bare excess after the centered mark is at most the selected lower grade minus eight. In five mode all five chosen $F$ are $D$ and shortage is zero. At three mode at most two selected $F$ are non-$D$, and at most one if either $X$ or $Y$ has at most six spokes.
+
+Let $C$ be the bare low neighborhood of $z$. For each $D$ the unique ordinary neighbor in $C$ is its swapped low. At most two $D$ can be private to any one low of $C$. Otherwise three such $D$ are ordinary independent through their bare contacts to the same anchor. Swapping them for that anchor gives a ten with three highs and seven marked lows. It fails the raw floor and must give an eleven successor with at most five highs and at least six marked lows. At most four highs fail raw, and five highs must include both $X,Y$ with three $D$ because the deficit allowance is eight. To reach high bare sum at least 48 both lower grades must be nine and hence both lower choices are $A=(9,7)$. The three original $D$ are retained because the one enlargement gains two highs, so their common low anchor adds excess one beyond the centered four against raw sum at most 78. This is impossible.
+
+If $C$ misses a high ordinarily, appending it gives nine with one high and eight marked lows. Nine and ten fail raw. The same bounds as for the preceding eleven force t=5, r=6, and support three $D$ and two A. In particular $C$ dominates whenever $X,Y$ are not both A. All lows are dominated by low independence eight.
+
+##### Both $X$ and $Y$ have at most six spokes
+
+All grade-ten choices at every $D$ terminal are $D$ by the deficit bound. There is a terminal in four or five mode: otherwise a three-mode choice includes a $D$ that misses all lower highs and must retain four grade-ten neighbors at its own terminal. Thus $D$ has no non-$D$ $F$ neighbor, and at a four- or five-mode terminal any omitted non-$D$ $F$ could receive at most one crossing from a lower high. Such a terminal has zero shortage, so all $F$ are $D$.
+
+$C$ dominates. A nonadjacent mixed ordinary private pair at $C$ would make nine with one high and seven marked lows. Any ten fails raw, and an eleven needs five highs and at least five marked lows. Its deficit is at least ten, above the cap of nine. Hence there is no mixed pair. A low private outsider at a slot occupied by $D$ would form such a pair with that $D$, since the $D$ contact to the anchor is bare. At every other slot there are at most two low private outsiders by low independence eight and K4-freeness. The eleven $D$ occupy at least six slots, so the private count for $C$ is at most $13+2*2=17$. Domination requires at least $2*59-13*8+6=20$, including the centered ordinary excess at $z$.
+
+##### One four-mode lower choice cannot be universal if that is the only mode
+
+Suppose every $D$ terminal is four mode with the same lower high $X$. A $D$ seeing $X$ cannot have a $D$ neighbor, because every terminal selects $X$ and retains all old high neighbors. It could then have at most one non-$D$ $F$ neighbor plus the lower contacts, too few for its four high neighbors. Thus $D$ misses $X$. $D$ also misses the never-selected $Y$. Every $D$ has at least three $D$ neighbors, and its two entrants are $z$ and $X$.
+
+If $X$ has grade eight, there is no available unmarked excess. Every edge from $X$ to a $D$'s swapped low must be nonbare, or another terminal retaining that $D$ would have excess at that low with $X$ and $z$. If two distinct swapped lows existed they would be an ordinary independent pair of nonbare extras at $X$. Both miss the bare eight of $X$ and append to it. Since the selected $X$ has at least six spokes, this ten has at most two highs. A possible eleven successor has at most four highs and retains at least seven marked bare neighbors. Both raw tests fail. Thus there is one swapped low, which cannot have all $D$ as holders because at most two share a slot and each $D$ has at least three $D$ neighbors.
+
+If $X$ has grade nine and seven spokes, it is pure. At each $D$ its swapped low then sees both $X$ and $z$ bare. At any terminal the selected three or four $D$ contribute at least three unmarked excess units at their swapped lows, additive even if two share a low. This exceeds the one available unit.
+
+If $X=(9,6)$, every terminal in the universal four mode has zero shortage. All $D$ miss the always-omitted $Y$, so it can receive at most one high crossing, from $X$. This is impossible.
+
+##### Both lower grades are at most eight
+
+At least one has seven spokes by the first exclusion. Grade seven would give it no high neighbor. It cannot be selected in four mode, and its shortage of two exceeds the allowance at any omission in four or five mode. Thus label it $X=(8,7)$ with one high neighbor. Three mode is unavailable by both grades. Five mode is unavailable by $X$'s shortage. All marks use four mode.
+
+The universal-choice case excludes using $X$ at every terminal. If $X$ is omitted anywhere, the unit shortage forces the selected $Y$ to have seven spokes and all four selected grade-ten highs to be $D$. In particular $Y=(8,7)$. The universal-choice argument excludes always choosing $Y$. Thus both choices occur. In every terminal the omitted lower spends one shortage, every selected $F$ is $D$, and all other omissions require at least two contacts. A non-$D$ $F$ would see at most the selected lower high, since it misses all $D$. So all $F$ are $D$.
+
+If $X,Y$ see each other bare, neither has a $D$ neighbor. The eleven $D$ then induce a triangle-free four-regular graph in which each nonadjacent pair has exactly two common neighbors. At a root, the six nonneighbors represent all six pairs of its four neighbors exactly once. The six have internal degree two but can only join the unique vertex with a disjoint pair. This is impossible. If $X,Y$ miss each other, their respective sole $D$ neighbors are distinct, since a $D$ cannot retain both in four mode. At each of the nine $D$ outside that pair, all four old $D$ neighbors are selected. They must include the sole neighbor of the omitted lower and exclude the sole neighbor of the selected lower. This needs nine edges into the two special $D$, whose capacity is six beyond their respective lower contacts.
+
+##### One lower high is A and the other has at most six spokes
+
+Write $X=A=(9,7)$ and $c_Y\le 6$. This covers the remaining cases with at most one seven-spoke lower high. Indeed if $X$ instead has seven spokes and grade seven it cannot be selected or omitted, by the same shortage argument as above. If it has grade eight and $Y$ grade nine with at most six spokes, three and five modes fail, and selecting $Y$ in four mode would exceed the cap because of $Y$'s deficit two and $X$'s shortage one. Thus every terminal is four mode selecting the same grade-eight $X$, already excluded.
+
+Every $D$ has at most one non-$D$ $F$ neighbor, including in three mode because the two lower deficits sum to at least three. If $X$ is universally selected, no $D$ sees $X$. Such a $D$ could not have a $D$ neighbor and would have at most one non-$D$ $F$ and two lower neighbors. Hence at each $D$, $X$ is an entrant and the swapped low sees both $X$ and $z$ bare. Every terminal selects at least two $D$, violating the upper bound of one additional excess at every $X$-selecting terminal.
+
+Suppose first that $X$ and $Y$ are bare-adjacent. Three mode would select both. Five mode would omit both, so $X$ could not receive two crossings. Hence every mark uses four mode. Let $B$ choose $Y$, and $U$ choose $X$. There is a $B$ because $X$ cannot be universally chosen. Each $B$ terminal requires $Y$ to have six spokes, all four $F$ choices to be $D$, and zero shortage. Each therefore selects the sole grade-ten high neighbor r of $X$, in addition to the selected $Y$. The vertex r is a $D$ of mode $U$ because it retains $X$.
+
+A $B$ mark that misses $Y$ has four old grade-ten high neighbors and $Y$ and $z$ as entrants, so sees r. Such a $B$ cannot be selected at any $B$ terminal alongside r. A $B$ mark that sees $Y$ is also barred from every $B$ terminal. Thus $B$ is independent and every $B$ terminal selects its four grade-ten $D$ from $U$. Every $U$ misses $Y$. Its induced graph on $U$ has maximum degree one because r is barred from every $U$ terminal, while any selected $U$ other than r contributes one unit of unmarked excess at its swapped low shared with $X$ and $z$. An omitted $U$ at a $B$ terminal would get at most one crossing and violate zero shortage. Thus all $U$ are selected, and there are four.
+
+Let b count $B$, p count non-$D$ $F$, and a count $B$ vertices adjacent to $Y$. Then $b+p=7$. Each non-$D$ $F$ omitted at a $B$ terminal needs two contacts, and the four $U$ and $Y$ supply at most six into all of them because each $U$ has at most one non-$D$ $F$ neighbor and $Y$ has at most two $F$ neighbors. This gives $p\le 3$ and $b\ge 4$. The capacity of $U$ for $F$ edges is at most fifteen, since r spends one edge to $X$. The $B$ vertices require $4b-a$ $U$ edges, and the non-$D$ $F$ require at least $2p-(2-a)$ because $Y$ gives at most $2-a$ to them. Hence $4b+2p-2\le 15$, inconsistent with $b+p=7$ and $b\ge 4$.
+
+Now suppose $X$ and $Y$ miss each other bare. There is a $D$ terminal omitting $X$. Such a terminal is four mode with $Y$ of six spokes, or five mode. In either case all selected $F$ are $D$ and there is zero shortage. Both bare high neighbors of $X$ are therefore $D$ and are selected at every such terminal. Call their pair $R$. The $D$ whose chosen terminals omit $X$ form $B$, and the other $D$ form $U$, containing $R$. Let $V$ be $U$ outside $R$.
+
+Every $B$ vertex sees at least one member of $R$ because it selects both and introduces at most one entrant from $F$. No two $B$ can be bare adjacent, since either terminal would choose the other together with $R$. No $V$ sees $R$, because every $V$ terminal selects $X$ and retains all old high neighbors.
+
+Every $D$ in $V$ has $X$ as an entrant, so its swapped low is bare to $X$ and $z$. Hence at most one $V$ is selected at any terminal using $X$, and none at a three-mode terminal because its allowable unmarked excess is zero. The graph on $V$ has maximum degree one. A $V$ using three mode has no neighbor in $U$ at all, and a $V$ using four mode cannot see $Y$, which it omits.
+
+At a $B$ terminal all selected $D$ belong to $U$ because each $B$ vertex would conflict with $R$. If a $V$ is omitted, it has at most one crossing to the selected $U$ and $Y$ combined. In four mode a $V$ using three mode can only get a crossing from $Y$, and a $V$ using four mode can only get one from $U$. In five mode $Y$ is also omitted. Since $B$ terminals have zero shortage, every $V$ is selected. Together with $R$ this means $U$ is exactly the grade-ten support of every $B$ terminal. Thus $B$ uniformly uses either four mode or five mode.
+
+Let $b=|B|$ and let $p$ count non-$D$ $F$, so $p+b+|U|=11$. The $U$ capacity for edges to $B$ and non-$D$ $F$ is at most $4|U|-2$, since both $R$ touch $X$. If $B$ uses four mode, let a count $B$ neighbors of $Y$. All $B$ high neighbors are in $U$ and $Y$, so $B$ requires $4b-a$ edges to $U$. Each non-$D$ $F$ needs two crossings in any $B$ terminal, all from $U$ and $Y$. $Y$ can contribute at most $h_Y-a$ where $h_Y\le 3$ is its bare high degree, leaving at least $2p-h_Y+a$ edges into $U$. Also $p\le (4+h_Y)/2$ because a selected $U$ can have at most one non-$D$ $F$ neighbor. Thus $p\le 3$, $b\ge 4$, and $4b+2p-h_Y\le 14$ contradicts $p+b=7$. If $B$ uses five mode, the analogous bounds are $p\le 2$, $b\ge 4$, and $4b+2p\le 18$, contradicting $p+b=6$.
+
+##### One lower high is A and the other is $V=(8,7)$
+
+Write $X=A$ and $Y=V$. Three mode requires both lower grades nine, and five mode cannot omit $Y$ with its sole high neighbor. All terminals use four mode, and both choices occur by the universal-choice exclusion. Let $U$ consist of the $D$ using $X$, and $B$ consist of the $D$ using $Y$.
+
+Every ordinary edge from $Y$ to $C$ is bare. Suppose a member y of $C$ is a nonbare ordinary neighbor of $Y$ and append it to the bare eight of $Y$. The nine has one high, and a ten successor has at most three, both failing raw. An eleven successor has at most five highs and retains at least six original bare neighbors. Four highs fail against centered excess four. Five highs require both enlargements to gain two highs, so the original high is retained and at least five original lows remain. Its selected high bare sum must reach 48. Five $F$ spend at least ten deficits, above the allowance of nine. Four $F$ and $X$ omit $z$ and have at least nine deficits and two shortages. Three $F$ with $X$ and $z$ give only 47 high bare units. Four $F$ with $z$ give exactly 48 high bare units at best, requiring centered excess exactly four and exactly five retained old lows. Both enlargements therefore removed a marked low, retaining y. But y is adjacent to the selected $z$, a contradiction.
+
+Every $U$ terminal spends one shortage at $Y$, all its chosen $F$ are $D$ and there is no other shortage. If $Y$'s sole high neighbor is $X$, no $D$ sees $Y$. Otherwise that sole neighbor must be a selected $D$ at each $U$ terminal. It then belongs to $B$. Denote this possible $D$ by v.
+
+At any $B$ mark other than v, $Y$ and $z$ are entrants, so its swapped low is bare to $Y$ by the preceding low-edge result, and bare to $z$. This $D$ cannot be selected at another $B$ terminal, which has no unmarked excess allowance. In particular v cannot have a $B$ neighbor since it would retain such a neighbor. A $B$ vertex other than v retains four $F$ and introduces only $Y$ and $z$, so cannot select v as an entrant either. Therefore $B$ is bare-independent, and no $B$ is selected at any $B$ terminal. Those terminals select their four $F$ from $U$ and possibly one non-$D$ $F$.
+
+Each $U$ has only $D$ as its grade-ten neighbors. A $U$ missing $X$ has $X$ and $z$ as entrants and so sends one unmarked excess at its swapped low if selected at any $U$ terminal. There is room for at most one such selection. A $U$ seeing $X$ cannot be selected alongside it. Hence any $U$ terminal selects at most one $U$, and the graph on $U$ has maximum degree one.
+
+An omitted $U$ at a $B$ terminal sees at most one of the selected $F$. It has at most one in $U$ and none among the non-$D$ $F$. It misses $Y$ since it omits $Y$ at its own terminal. Thus every omitted $U$ spends at least one shortage. If a $B$ terminal selects a non-$D$ $F$, its allowance on shortages is zero and all $U$ must be chosen, giving $|U|=3$. Each $B$ other than v keeps four old $F$ and hence sees all three $U$. If $X$ and $Y$ see each other, there is no v and each $U$ has at most four $B$ neighbors, so $|B|\le 4$. Otherwise zero shortage at the $B$ terminal forces both high neighbors of $X$ selected there. At least one is $U$, since only one selected $F$ is non-$D$. That $U$ has only three $F$ neighbors, again giving $|B|\le 4$. Thus at least four $F$ are non-$D$. At a $U$ terminal they all need two contacts, but the four selected $D$ supply at most four contacts to all non-$D$ $F$ together, since each $D$ can see at most one non-$D$ $F$. $X$ can supply at most two more, a contradiction.
+
+If no $B$ terminal selects a non-$D$ $F$, every $D$ misses all non-$D$ $F$. Any such omission at a $U$ terminal sees at most $X$ and adds a forbidden shortage. Thus all eleven $F$ are $D$. Each $B$ terminal selects four $U$ and can afford at most one omitted $U$, so $|U|\le 5$ and $|B|\ge 6$. Yet any omitted $B$ at a $U$ terminal sees at most one selected $U$, no selected $B$ by $B$'s independence, and neither $X$ nor $z$. Since $Y$ already consumes the shortage, every $B$ must be selected and $|B|\le 4$, a contradiction.
+
+##### Both lower highs are $A=(9,7)$
+
+Five mode is impossible. At a five-mode terminal the omitted $X$ and $Y$ each need both their bare high neighbors chosen, so $X$ and $Y$ miss each other and all their bare high neighbors are $D$. Call the union of those neighbors $R$. Every five-mode mark selects all of $R$, and has at least one old bare neighbor in $R$, since $|R|\ge 2$ and it introduces only one new $F$. No five-mode $D$ can therefore be selected at another such terminal.
+
+A $D$ with no bare edge to either lower high cannot use three mode, in which only three $F$ are chosen and all four of its old high neighbors would have to lie there. A $D$ with no such edge in four mode keeps four old $F$ and must have at least one old neighbor in $R$. Indeed its omitted lower high needs at least one crossing, and $X$ and $Y$ miss each other. No such $D$ can be selected at a five-mode terminal. Consequently only $R$ can supply selected $D$ in five mode, but $|R|\le 4$.
+
+Three mode is impossible as well. Its deficit budget forces at least one chosen $D$. Such a $D$ misses $X$ and $Y$, so its own terminal uses four mode with one of the lower A as an entrant. Its swapped low is bare to that A and $z$. Choosing the $D$ alongside both lowers and $z$ in three mode causes an unmarked bare excess at that swapped low, while three mode allows none.
+
+All terminals therefore use four mode, with both lower choices occurring by the universal-choice exclusion. Call the two mode groups $U$ and $B$ according as they use $X$ or $Y$. Call a $D$ tagged when it is bare to the lower high it selects. It cannot be selected in another terminal of its own mode because it sees the chosen lower. When another same-mode $D$ is selected, that $D$'s own terminal used the lower as an entrant, and its swapped low sees both the lower and $z$ bare. It contributes a full unit of unmarked excess at that low. Therefore at most one same-mode $D$ is selected at a terminal. Since a four-mode terminal chooses at most one non-$D$ $F$, it chooses at least two opposite-mode $D$.
+
+Write $e$ and $\sigma$ for excess and shortage from the high crossings alone. The selected high degrees sum to 18 when all four $F$ are $D$, and 19 if there is a non-$D$ $F$. In the second case the deficit bound makes that high a $P=(10,5)$ of high degree five. Four crossings go to the mark, and the seven unmarked high omissions have $e-sigma=0$ in the first case and $e-sigma=1$ in the second. When a terminal selects a same-mode $D$, it has spent all the unmarked excess at that $D$'s swapped low. Thus $e=0$, no $P$ is selected, and $sigma=0$. Both high neighbors of the omitted lower must be chosen.
+
+An edge within a mode would join two untagged vertices, since a tagged $D$ cannot be selected as an old neighbor in its mode. Both ends of the edge retain four old $F$ in their terminals and choose each other. The preceding observation forces both to retain every grade-ten neighbor of the omitted lower. There is at least one such neighbor because the lower has high degree two and can see at most the other A outside $F$. The two adjacent marks would then share a bare neighbor. This proves that $U$ and $B$ are bare-independent.
+
+Each mode has an untagged mark. If one consisted wholly of tags, it would have at most two vertices. An opposite untagged mark keeps four old $F$, and in particular can choose no same-mode $D$ through a bare edge. It needs at least three $D$ from the other mode. Thus the other mode could have no untagged mark either. If both are all tags, at most two $D$ can be chosen in any terminal, a contradiction.
+
+At an untagged mark, all chosen $D$ are opposite-mode, and every opposite $D$ must be chosen. An omitted opposite $D$ has no crossing from another opposite $D$, and misses both $z$ and the selected lower, which it omits at its own terminal. It can get at most one crossing from a chosen non-$D$ $F$. With no such non-$D$ $F$ an omitted opposite $D$ needs two shortages, and with such a choice the shortage allowance is zero. Neither is possible. Thus the two mode groups have sizes three or four.
+
+Each lower has at most one bare high neighbor among the non-$D$ $F$. If the two lowers are adjacent, this follows from high degree two. If they are nonadjacent, each must have a $D$ tag: when omitted it needs at least one crossing, and if this comes from a chosen non-$D$ $F$ then shortage is zero and it needs both of its high neighbors chosen. Only one chosen $F$ may be non-$D$.
+
+Let $p$ be the number of non-$D$ $F$. A size-four mode is chosen in full at any untagged opposite mark, with no non-$D$ $F$ selected. The $p$ omissions need at least $2p-1$ crossings in total and obtain at most four from the chosen $D$ and one from the chosen lower. Thus $p\le 3$, excluding mode sizes three and four because $p$ would be four. For sizes four and four, $p$ is three. An untagged $D$ then spends all four high edges on the opposite group and cannot contribute any non-$D$ $F$ crossing. At most two tagged vertices can contribute crossings to non-$D$ $F$, plus at most one from the chosen lower, below the five needed.
+
+For sizes three and three, $p$ is five. Every untagged mark chooses the three opposite $D$ and a $P=(10,5)$ which it sees as an old neighbor. The four omitted non-$D$ $F$ need eight crossings, with zero shortage. The chosen $D$ give at most three, the chosen lower at most one, and $P$ gives at most four because of its old edge to the mark. Equality forces the chosen lower to have exactly one non-$D$ $F$ neighbor. Applying this in both modes shows that $X$ and $Y$ each have one non-$D$ $F$ neighbor. Each mode now has at most one tagged $D$ and hence at least two untagged marks. At any untagged mark the omitted lower needs both of its high neighbors chosen, so its unique non-$D$ $F$ neighbor must be $P$. The two untagged marks choosing the same lower both see this same $P$ as an old neighbor. With its additional edge to the omitted lower, $P$ can give at most two crossings to other non-$D$ $F$, contrary to the required four.
+
+This excludes eleven grade-ten highs with exactly one $L_8$. Together with the two-isolate and no-isolate exclusions, a $D$ now forces between seven and ten grade-ten highs.
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
