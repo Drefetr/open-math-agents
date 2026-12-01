@@ -14567,6 +14567,98 @@ any other omitted vertex follows from the
 Consequently $m\le12$ when a six-spoke grade-ten high exists.
 If $m=12$, exactly one isolated eight-spoke high is required.
 
+#### Two isolated eight-spoke highs need at least four seven-spoke grade-nine highs
+
+Continue with fourteen highs, ordinary independence eleven, maximum
+bare degree ten, two $L_8$ and at least one $D$. Fix one terminal at
+each $D$. Every such terminal selects at least one isolate. A terminal
+selecting just one has three $D$ and two $A=(9,7)$ in its high support.
+It allows no unmarked excess, and all omitted highs other than the
+second isolate and the mark receive exactly two high crossings.
+
+A terminal selecting both isolates has four grade-ten anchors. They
+are exactly the mark's four old high neighbors. At least two are
+$D$, since two extra units at most can be spent above their minimum
+total deficit eight. No terminal selecting both can choose another
+$D$ whose terminal also selects both. The discarded low at the
+latter $D$ would see it and both isolates bare, spending excess at
+an omitted low when the raw budget is exhausted.
+
+At least one $D$ chooses just one isolate, since if all choose both
+none can choose another $D$. Suppose every terminal choosing one
+isolate selects the same pair of $A$. At each such mark at least
+one of the four old
+high neighbors has to be one of these two $A$, since there are only
+three grade-ten anchors. No mark of this kind can be selected at
+another terminal choosing one isolate, because that terminal also
+chooses both $A$. Consequently its three selected $D$ all have
+terminals choosing both isolates.
+
+Any omitted $D$ of the latter kind has zero high crossings at this
+terminal. Its own four old neighbors are all grade-ten, and none
+is a $D$ that chooses both. This gives a shortage at an omitted
+high other than the second isolate. Accordingly there are exactly
+three $D$ choosing both isolates, all selected at each terminal
+choosing one. Any other mark choosing one isolate would then
+have all four of its old high neighbors selected there, since
+they are among these three $D$ and the two $A$. This would give
+forbidden excess at that other mark. Thus there is at most one
+$D$ choosing one isolate. Each terminal choosing both needs at
+least two such $D$, a contradiction.
+
+It follows that there are at least three $A$ and that at least two
+choices of an $A$ pair occur. Suppose there are exactly three
+$A$. Their bare graph has at most one edge, since two edges would
+leave at most one independent pair.
+
+If the three $A$ are bare-independent, let $I$ be the set of $A$
+omitted at some terminal selecting one isolate. When $i\in I$ is
+omitted, both its high bare neighbors must be selected to give its
+two required crossings. They are both $D$, and both have terminals
+selecting one isolate since their bare edge to $i$ prevents choosing
+both isolates. Write $T_i$ for this pair of $D$. Every member of
+$T_i$ misses the other two $A$, because they are selected along with
+$T_i$ at the omission of $i$. Thus the pairs $T_i$ are disjoint, and
+each member has one old $A$ neighbor and three old $D$ neighbors.
+
+A mark in $T_i$ keeps all three old $D$ neighbors at its own
+terminal, which omits some $j\in I$ other than $i$. Consequently it
+sees both members of $T_j$ bare. Two marks from the pairs $T_i$
+cannot omit the same $j$. At the first mark's terminal, both members
+of $T_j$ and the second mark's old $A$ are selected, so the second
+mark would have at least three crossings. There are $2|I|$ marks in
+the pairs and only $|I|$ possible omissions, a contradiction.
+
+If the three $A$ have one bare edge $ij$, write $k$ for the third.
+Both pairs $\{i,k\}$ and $\{j,k\}$ must occur at terminals selecting
+one isolate. The high $j$ omitted at the first pair needs both of
+its neighbors selected. Besides $i$ it therefore sees one $D$,
+say $v_j$. Likewise $i$ has a $D$ neighbor $v_i$, distinct from
+$v_j$ by triangle-freeness. Each of $v_i,v_j$ has only one neighbor
+among the three $A$, since it is selected with the other two when
+its own $A$ is omitted.
+
+At a terminal choosing $\{i,k\}$ and one isolate, $v_j$ is the
+sole selected $D$ of the kind that chooses one isolate. Every such
+$D$ needs an old $A$ neighbor, only $j$ is omitted, and $v_j$ is
+the sole $D$ neighbor of $j$. The other two selected $D$ choose
+both isolates, and there cannot be a third $D$ of that kind. It
+would be omitted and receive at most one crossing from the sole
+chosen $v_j$. Thus the two $D$ choosing both isolates are fixed.
+
+The mark $v_i$ must choose $\{i,k\}$. Any other mark choosing
+$\{i,k\}$ has sole old $A$ neighbor $k$ and has all three $D$
+in the fixed support as old neighbors. At the terminal of $v_i$
+this gives it four crossings, impossible. In the same way only
+$v_j$ chooses $\{j,k\}$. But $v_i$ and $v_j$ are bare adjacent
+to each other and both $D$ choosing two isolates, forming a bare
+triangle. This excludes exactly three $A$.
+
+Consequently two isolated eight-spoke highs require at least four
+$A$. They are impossible with nine or more grade-ten highs. With
+eight grade-ten highs and two isolates, all four other lower-grade
+highs must be $A$.
+
 #### Excluding twelve degree-ten highs with one isolated eight-spoke high
 
 By the preceding restrictions assume $m=12$, with the pure isolated
