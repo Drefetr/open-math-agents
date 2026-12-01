@@ -11595,6 +11595,31 @@ node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.
 node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-nine-r.wasm --one-singleton
 ```
 
+###### Nine boundary marks of type $R$ with two singleton supports
+
+There are exactly two induced degree-three vertices. If they are in different components, the one-branch description gives two four-vertex trees and an isolate, a four-vertex tree and a five-vertex tree, or a four-vertex tree and a five-vertex cycle with a path attached. If they are in the same component, the degree sum gives $l=4-2\beta$ leaves at cycle rank $\beta$. Suppress the internal vertices of degree two in each maximal path. At $\beta=0$ the branch vertices have a joining path and two arms each. At $\beta=1$ both may lie on a cycle with one arm each, or one lies on a cycle and has a path to the other, which has two arms. At $\beta=2$ there are no leaves. The branch vertices either have three joining paths, or each has a cycle and they have one joining path. The number $m$ of joining paths and the numbers $j_1,j_2$ of loops satisfy $m+2j_1=m+2j_2=3$.
+
+Expand each path with positive length and each cycle with length at least four. In the three-path case each two paths make a cycle, so each pair of lengths sums to at least four. Fill the unused order with isolates, paths of order at least three and cycles of order at least four. Each $R$ of induced degree $d$ receives a mask of size $4-d$ on the five outside highs. Adjacent $R$ have disjoint masks. Keep the least mask word under component automorphisms, sort words of equal components, and keep the least tuple over outside permutations. A shorter prefix that already has a smaller image can be discarded because completing and sorting the image's equal-component groups can only decrease that prefix.
+
+Use the same outside edge and degree labeling and marked $R$ tests as in the preceding replay. For a fixed component partition, the support-only preliminary test depends on the multiset of outside masks. Its output is reused for other arrangements of that multiset. The actual cut and induced $R$ edges are reconstructed for every exact marked test.
+
+| Branch arrangement | Component partitions | Colored graphs | Labeled high configurations | Survivors |
+| --- | ---: | ---: | ---: | ---: |
+| Separate components | 3 | 1,113 | 90,765 | 0 |
+| Tree | 18 | 7,418 | 180,319 | 0 |
+| One cycle, both branches on it | 31 | 16,134 | 310,672 | 0 |
+| One cycle, one branch off it | 11 | 5,611 | 289,806 | 0 |
+| Three joining paths | 22 | 6,952 | 2,302,652 | 0 |
+| Two cycles and a joining path | 3 | 1,007 | 709,692 | 0 |
+| Total | 88 | 38,235 | 3,883,906 | 0 |
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenNineRTwoSingletonCheck.rs -o order67-nine-r-two.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-nine-r-two.wasm
+```
+
+Any remaining configuration with nine boundary $R$ has at least three singleton supports.
+
 #### Degree ten at independence ten and fourteen highs
 
 Assume fourteen highs, independence ten and maximum bare degree ten. All highs have at most seven low bare neighbors by the eight-spoke exclusions. Write $T=(9,6)$, $R=(9,5)$, $A=(9,7)$, $V=(8,7)$ and $P=(10,5)$ for the $(b,c)$ types. Degree-ten highs are pure, since an extra neighbor would append to an independent eleven, and have $c\le5$. Every $P$ has a degree-ten bare mate, since otherwise its bare ten would fail $B\le70$ against excess eight. Every degree-nine high has ordinary degree at most eleven, since the extra link is triangle-free and cannot contain a nonadjacent pair. The types $T,A$ are pure. An extra neighbor would give a marked ten with excess seven and at most four highs. At most three highs fail raw, and four would need all to be degree ten, including the impure extra neighbor. Use the local floors 52 and 63 and the marked deficit and shortage cap above.
@@ -12380,7 +12405,65 @@ node Order67FourteenHighTenFourSpokeSoleFCheck.js order67-sole-d.txt > order67-s
 node Order67FourteenHighTenFourSpokeSoleFResidualCheck.js order67-sole-f.json
 ```
 
-The remaining four-spoke cases have a sole degree-ten high with positive spoke deficit $1\le\eta\le5$.
+###### Positive deficits at the sole four-spoke degree-ten high
+
+Continue with $p=(10,4)$ as the sole degree-ten high, its six high bare neighbors $S$, the seven other highs $W$, and $\eta=\sum_{s\in S}(6-c_s)$. The strong cut replay supplies optimistic bare high graphs. For each, assign the remaining grades from $\max(6,h_i)$ to their recorded upper limits, where $h_i$ is high bare degree, so that $c_i=b_i-h_i$ is exact. Each generic growth test starts at a bare neighborhood. It tries append or private-pair replacement and tests the bare floors and ordinary budgets through order ten. These tests also give ordinary low degree ceilings by trying appended independent subsets of up to three extra lows. The ordinary completion tries the remaining high edges, forbids a triangle containing a bare edge and any $K_4$, and repeats the degree, growth and ordinary fill inequalities on the exact ordinary high graph.
+
+| $\eta$ | Optimistic cuts | Grade assignments after early pruning | First growth passes | Ordinary range passes | Exact ordinary high rows |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4,652 | 27,272 | 5,356 | 1,347 | 1,061 |
+| 4 | 924 | 14,625 | 910 | 487 | 436 |
+| 5 | 883 | 45,886 | 13,635 | 89 | 67 |
+
+Every $T=(9,6)$ has a ten successor of its bare nine. The nine has $B\le58$ and centered excess seven. With at most four highs a ten has $B\le67$ and centered excess at least six. Its five-high successor therefore retains all three old high spokes, replaces one old low by two highs, and retains the other five old lows. Both new highs see the removed low ordinarily and miss all the retained old lows. The earlier bare and ordinary growth tests select possible high supports for these successors.
+
+For an exact high row, represent each low by nested masks $B_L\subseteq A_L$ of its bare and ordinary high neighbors. A row may repeat subject to its column degrees. Exclude every row making a triangle with a bare edge or a $K_4$ with an ordinary high triangle. For each $T$ require exactly one high support option and one row witnessing its removed low. The chosen new highs meet both or neither in every bare low row of $T$, and exactly one row meets both. Add known excess of each low row at its high support. For a retained row, also charge its contacts to omitted highs already having at least two contacts to the support, separately in the bare and ordinary counts.
+
+The `--seed` test retains just the witness rows needed for the chosen $T$ options and uses upper column bounds. It may delete every incidence outside the witness roles. A retained row meeting both new highs for a mark which it sees bare is the actual chosen witness for that mark, so both contacts and its bare contact to the mark are preserved. The shortened table can therefore still meet all witness and excess inequalities. Both CaDiCaL 1.9.5 with native weighted cardinality and Glucose 4.2 with CNF cardinality give 23, three and zero seed survivors at deficits one, four and five respectively. At deficit five this completes the exclusion. Its marked cap is tight, giving at least two bare crossings at every omitted unmarked high and degree five at each of the four old lows.
+
+The exact incidence test restores all bare column counts and the cap of 53 low vertices. It enforces ordinary domination at a $T$ terminal with its five identified retained rows. It also checks each ordinary independent high support against the bare lows of an omitted mark. The selected high count plus available bare lows missing it ordinarily cannot exceed ten. If reaching ten with those marked lows would fail an inequality for a maximum ordinary independent set, require at least one fewer available row.
+
+At deficit one each of the 23 seed rows has coincident ordinary and bare high graphs and only one possible impure vertex $f$. At the original star the ordinary budget gives a lower bound on the number of ordinary extra lows at $f$. If the lower bound is attained, $f$ needs a two-vertex private fiber, so its two holders are nonbare ordinary low neighbors with no other ordinary high contact to $S$. The known type of $f$ gives the following further tests.
+
+- At $(8,5)$, $f$ needs exactly two ordinary extra lows. They are adjacent to witness each other's nonbare edge to $f$ and have disjoint bare high masks. Either gives a nine with $p$ and two pure high anchors. If either of those two highs has grade below nine, the raw cap 57 fails against excess six. Otherwise their ordinary intrinsic cost with $p$ is fourteen, and excess seven prevents locality. A ten with at most four highs fails against centered bare excess at least five. Test its five-high options retaining the three original highs and replacing either the extra low or one bare low by two highs.
+- At $(7,5)$ at least three extra lows give a nonadjacent pair, by $K_4$-freeness. Their nine has two highs and raw cap 54 against excess five. Its ten needs four highs and must discard a bare low, since the raw cap 67 barely pays centered excess four. Both extras remain, and one bare low row meets both entering highs.
+- At $(6,5)$ a nonadjacent extra pair gives an eight with centered ordinary excess at least six. A local nine needs three highs and keeps $p$. A ten needs at least four highs, and either keeps $p$ with four or five highs or loses it with four highs. These options remove respectively one, one, two and one of the initial low vertices. Each removed low sees both corresponding entering highs except possibly in the four-high ten retaining $p$, where one entrant can be lost and at least one remains. The low table checks the corresponding witness classes with distinct retained and discarded extra rows.
+
+At deficit four the capped bare high contact sum into $S$ from $W$ is at least thirteen, so at most one high in $W$ has fewer than two crossings, and each has at least one. The exact seed survivors have profiles $4T+R+(7,3)$ once and $2T+2R+2(8,5)$ twice, where $R=(9,5)$. Their ordinary and bare high graphs coincide. In the first profile the five pure grade-nine anchors cost 25, the center costs eight and an omitted high contributes one ordinary excess. The $(7,3)$ anchor therefore needs at least four extra lows to fit the allowance 36. Two are nonadjacent and append to its bare seven. The nine contains $p$ and three other pure high anchors with intrinsic cost at least 19, plus centered excess seven. It needs a ten successor. In each other profile the four pure grade-nine anchors and the center cost 28. Each $(8,5)$ has ordinary degree at most ten, so a pure one would cost six and the other at least three, exceeding 36. Their extra lows therefore occur in adjacent pairs as in the deficit-one $(8,5)$ case. Each extra low appends to its bare eight and gives a nonlocal nine by the same raw or ordinary count. The incidence test enumerates a ten successor for the nonadjacent pair in the $(7,3)$ case and for every extra low in the $(8,5)$ case. It checks append, loss of a bare low, loss of an extra low, and loss of a high, with the required row counts, private incidences and known excess for each.
+
+With these growth conditions, both solvers reject all 23 deficit-one rows and all three deficit-four rows. The following commands reproduce the stages. Use `$eta` equal to 1, 4 or 5. Use `--fixed-mark-prune` at 4 and 5. It tests fixed grade-nine marks against every possible high support with the other grades at their upper bounds.
+
+```powershell
+$fixedMarkFlags = if ($eta -in 4, 5) { @('--fixed-mark-prune') } else { @() }
+node Order67FourteenHighTenFourSpokeCheck.js @replayFlags --strong-x --sole-ten "--eta=$eta" > order67-sole-d.txt
+node Order67FourteenHighTenFourSpokePositiveGradesCheck.js order67-sole-d.txt --also-small @fixedMarkFlags > order67-sole-grades.json
+node Order67FourteenHighTenFourSpokePositiveOrdinaryCheck.js order67-sole-grades.json > order67-sole-ordinary.json
+python order67_fourteen_high_ten_four_spoke_positive_incidence_check.py order67-sole-ordinary.json --seed --native --dump order67-sole-seed.json
+python order67_fourteen_high_ten_four_spoke_positive_incidence_check.py order67-sole-ordinary.json --seed --solver glucose42 --dump order67-sole-glucose-seed.json
+```
+
+Run the full incidence step on either seed dump with `--low-link --independent-low` at deficit one or `--eta-four-links --independent-low` at deficit four, with `--solver cadical195` and `--solver glucose42`.
+
+###### The final two deficits at the sole four-spoke degree-ten high
+
+For $s\in S$, let $k_s=d_b(s,W)$. The capped crossing count $K=\sum_{w\in W}\min(2,d_b(w,S))$ is at least $9+\eta$. Thus there is at most one zero crossing column for $\eta=2,3$. Each low-good slot in $S$ has ordinary private capacity one. The ordinary low sum adjusted by the missing private places must reach $44-K_{\rm ord}\ge30$ by the ordinary fill inequality.
+
+A six-spoke anchor other than $T$ has $k_s\le1$, while $T$ has two. At $\eta=2$ assume at most one $T$. The spoke deficit partition $(2)$ permits at most ten crossings, below the required eleven. The partition $(1,1)$ needs every row to attain its crossing ceiling and requires $T+3(8,6)+2R$. Its adjusted ordinary low sum is at most $4\cdot5+2\cdot4=28$. Hence $S$ contains at least two $T$. At $\eta=3$ and without any $T$, the deficit partitions $(3)$ and $(2,1)$ permit at most ten and eleven crossings. The partition $(1,1,1)$ needs $3(8,6)+3R$ to reach twelve, giving adjusted ordinary low sum at most 27. Hence $S$ contains a $T$ also at deficit three.
+
+At deficit two the early cut uses each selected $T$'s required five-high ten. Its four chosen vertices from $W$ include the two known $W$ spokes of $T$. Before completing the $W$ edges, keep every such four-set that passes the raw and marked inequalities with the largest possible grades and low counts, least known excess and least possible shortage. A new edge within a four-set rules it out. Every $T$ must retain a four-set throughout the cut replay. The same early test uses the ordinary extra-low caps two for $(8,c)$ with $c\ge4$ and five for $(7,c)$ with $c\ge3$. A nonadjacent extra-low pair in the former case or an independent extra-low triple in the latter appends to a ten with at most four highs and insufficient raw sum. The upper caps then follow from $K_4$-freeness and the triangle-free Ramsey bound.
+
+| $\eta$ | Spoke profiles | Crossing cuts | Completed bare graphs | Optimistic cuts | Exact grade assignments | Ordinary range passes | Exact ordinary high rows | Witness rows |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 28 | 8,082 | 12,542,210 | 5,280 | 50,803 | 3,260 | 2,742 | 34 |
+| 3 | 54 | 17,883 | 50,955,203 | 2,832 | 36,267 | 1,877 | 1,665 | 18 |
+
+The full incidence test charges a missing private place in the ordinary budget at $N_b(p)$ if an adjustable anchor in $S$ has fewer than two eligible holders. Both holders at a full private pair would have nonbare edges to its anchor. Possible low holders are nonbare ordinary neighbors whose ordinary high masks meet $S$ just at the anchor. Possible high holders are in $W$ with no bare contact into $S$ and one ordinary contact there, at the anchor. These tests relax still unknown adjacencies to the other low anchors and between holders.
+
+Each nonbare ordinary extra low at a grade-eight mark gives an independent nine by appending to the bare eight. At a selected grade-seven mark the original star's ordinary budget can require at least three extra lows even after crediting all other extra low allowances at their maxima. Then a nonadjacent pair makes an independent nine. Whenever the known high side and centered ordinary or bare excess prevent the nine from being local, impose a ten successor by the same row conditions as at deficit four. These tests use the exact ordinary high graph and upper ordinary degrees.
+
+At grade six, a required nonadjacent pair of extra lows appends to an eight with centered ordinary excess at least six. This exceeds the local allowance two. Enumerate possible high supports at each of the next two enlargement steps, allowing a local nine or a ten. Ordinary high independence is checked at every step. Entrants at a high replacement must see the discarded high. Every discarded original low must miss each high present just before its loss and must see all high entrants of that move. A retained original low must miss the final support. The eligible row sets for these roles are required to contain distinct rows via the union size inequalities of Hall's theorem. The bare, marked and ordinary terminal budgets count the known high and low-to-high excess. Unspecified relationships between low vertices remain free.
+
+Use the preceding cut and grade commands with `--fixed-mark-prune` at both deficits, adding `--spoke-terminals` to the initial cut at deficit two. Both seed solvers give identical outputs for each deficit. Run the final incidence test with `--private-low --independent-low --extra-nine --extra-eight` and the Glucose 4.2 or MapleSAT solver. The optional `--share-counters` uses one implication to a common encoding for each identical bound, preserving satisfiability after the auxiliary variables are removed. The two engines exclude all 34 and all 18 residuals. Together with the previous deficits this excludes every four-spoke degree-ten high when $h=14$ and $\alpha=10$.
 
 
 ### Degree eleven at ordinary independence eleven with fourteen highs
@@ -12436,6 +12519,23 @@ Let $a,b$ count the degree-eleven highs in $A,B$. If both are at least two, each
 If $a=2$, the bare eleven at $q$ chooses all seven highs in $A$ and allows $\Delta\le12$. Two degree-eleven anchors spend eight, so the other five include a high $v$ of $c=8$. It has type $(9,8)$ with sole high bare neighbor $q$. Its bare nine has raw sum at most 51. Its ten successor has at most three highs and $B\le68$ against centered excess at least six. Thus it reaches order eleven. Losing $q$ leaves at most four highs and at least seven old lows. The marked bound and envelope give $B\le77$ against the floor 74 and centered excess at least five. Keeping $q$ with at most four highs gives $B\le78$ against that same lower bound. The only remaining terminal has five highs, namely $q$ and four other members of $B$.
 
 Both degree-eleven highs in $A$ now see all five chosen highs, giving each excess three. Together with centered excess at least five at $v$ this gives excess at least 11. The raw cap with $q$ and four grade-at-most-ten highs is $30+11+40=81$, so the effective sum is at most 70. This contradiction leaves $a=b=1$. Hence if any bare edge joins degree-eleven highs, its two endpoints are the only degree-eleven highs.
+
+#### Excluding the adjacent degree-eleven pair
+
+Both $A$ and $B$ are independent because they are bare neighborhoods. The two distinguished vertices $p,q$ already see the entire opposite part bare. The remaining edges of the high bare graph form a six-by-six cross matrix between $A'=A\setminus\{p\}$ and $B'=B\setminus\{q\}$. Let $m$ be its number of edges and let $a_+,b_+$ count its positive row and column degrees. In the bare eleven at $p$ the raw sum is at most $37+m+\sum_{v\in B'}c_v$. The centered excess is nine and the row from $u\in A'$ contributes at least $(d_u-1)_+$, where $d_u$ is its degree in the matrix. Thus the effective sum is at most $28+\sum_{v\in B'}c_v+a_+$, giving $\sum_{v\in B'}c_v+a_+\ge46$. Reversing the roles gives $\sum_{v\in A'}c_v+b_+\ge46$.
+
+Each nondistinguished high has $b_v=1+d_v+c_v\le10$ and $c_v\le8$. It follows that $d_v+c_v\le8+\mathbf 1_{d_v>0}$. Summing over $B'$ and applying its lower spoke sum gives $m\le2+a_++b_+\le14$. The sum bound is formalized as `eleven_pair_cross_sum_le` in `Order67HighTerminals.lean`.
+
+Enumerate the cross matrices with at most fourteen edges. Within each row and column relabeling class, the least sequence of row masks has sorted rows. At any prefix of the rows, columns of identical prefix can be ordered with the occupied positions in the next row first, since this lowers the next mask without changing any earlier row. This rule preserves the least sequence in each class. At each nondistinguished high the initial low count cap comes from $b_v\le10$, $b_v+c_v\le17$ and $c_v\le8$. The two sum inequalities bound each individual low count below by subtracting the current upper bounds at the other five highs in its part.
+
+At a mark of proposed grade at least seven, test every independent high support at a possible local terminal of order nine, ten, or eleven. The support must satisfy the high gain and old-neighbor retention bounds. Charge the known high bare excess, centered excess, marked deficit and unmarked shortage, and the ordinary intrinsic cost three at a selected distinguished vertex. Locality before nine is excluded by the centered ordinary excess for a mark of grade seven or higher, even after one enlargement from grade seven to eight. Allow marks of grade six without any probe. For fixed low count at the mark, these necessary tests only become easier as any other low count increases. Replace each upper bound by the largest value still admitted by some probe and the sum lower bound, and iterate. A feasible projection would retain every actual low count in the permitted range throughout.
+
+The census produces 102,254 oriented cross matrices after the row and column normalization and spoke sum screen. Every matrix loses all possibilities during the upper bound iteration. Thus the degree-eleven highs are pairwise ordinarily independent at ordinary independence eleven, since their ordinary edges would be bare.
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighElevenAdjacentCheck.rs -o order67-eleven-adjacent.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-eleven-adjacent.wasm
+```
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
@@ -12898,6 +12998,136 @@ node Order67FourteenHighElevenZeroSpokeOrdinaryCheck.js order67-eleven-zero-resi
 ```
 
 The local-eleven proof also applies when ordinary independence is eleven. The restrictions proved above in that case give the required envelope and exclude $X,Y$ entirely. The bare eleven at $p$ is maximum and therefore local. Allowing orders up to thirteen when testing other marks can only relax their probes and the deductions of purity. Thus at fourteen highs every degree-eleven high has at least one low bare neighbor for ordinary independence eleven through thirteen.
+
+##### No degree-eleven high with one low bare neighbor
+
+Assume fourteen highs, ordinary independence twelve or thirteen, maximum bare degree eleven and the exclusion of grade eleven with zero low bare neighbors. Suppose $p=(11,1)$. Its ten high bare neighbors $S$ and its one low bare neighbor are mutually ordinarily independent. The other three highs are $W$. Use the grade-eleven spouse restrictions above. No old $S$ can be $X=(10,8)$ or $Y=(11,7)$. An old high has at most four high neighbors, from $p$ and $W$, so no old high has grade eleven. Its grade-ten types can only be $(10,7)$ with two $W$ contacts or $(10,6)$ with three. Any old $c=8$ is $(9,8)$ and has just the high spouse $p$.
+
+###### Removing the envelope types and the old eight-spoke highs
+
+A $Y$ belongs to $W$. A thirteen at $Y$ would choose at least three $X$ by the spouse seed, and only two other $W$ could have that type. A local twelve at $Y$ needs two other grade-eleven highs among six chosen, to reach bare high sum at least 62. It cannot choose $p$ of deficit seven. Thus it would choose both other $W$ of grade eleven and four old $S$, all grade ten. The two grade-eleven deficits and the four old positive deficits exceed the cap four. So there is no $Y$.
+
+Suppose $s\in S$ has $c=8$. Its bare nine fails raw. A successor retaining $p$ has at most four highs, and at ten has at most three, so raw 68 fails with centered excess six. At eleven, keeping $p$ spends all seven available deficits at four highs and $r\ge6$, so the other three highs have grade at most ten. The raw bound $35+11+3\cdot10=76$ fails against excess at least five. At twelve or thirteen with $p$ selected, the deficit allowance is less than seven. Thus every terminal loses $p$, leaves $t\le2(n-9)$, and retains $r\ge18-n$ old lows. At ten the raw cap is 62. At eleven, at most three $W$ and one old grade-ten give raw cap 78, against centered excess five.
+
+In the twelve, write $k$ for the number of chosen $W$. At $t\le4$ raw is at most 83. At $t=5$, if $k\le2$ then $B\le87$, below 84 plus centered excess four. If $k=3$, chosen old highs miss all $W$ and have grade at most nine, giving $B\le86$. Hence $t=6$. For $k=0$ its effective bound is at most 82 because the omitted $p$ sees six chosen highs. For $k=1$ raw 91 and centered plus $p$ excess at least seven force equality, with all five old chosen highs of grade ten. They spend at least five deficits, already beyond allowance four. At $k=2$, the old companions have grade at most nine (both grade-ten old types need at least two $W$ contacts), so $B\le88$ against centered plus $p$ excess at least six. Thus only $k=3$ can work. Its three old companions have grade at most nine and $p$ contributes excess at least one. Hence $W$ bare sum is at least 32, and all three $W$ are chosen ordinarily independently.
+
+At thirteen losing $p$, $r\ge5$. For $t\le7$, $\Delta=0$ is necessary, and $\lambda\ge t-3$ from old non-envelope rows gives $B\le96$ against centered excess at least three. For $t=8$ the cap gives $\Delta\le1$, and at $k$ chosen $W$, $\lambda\ge8-k$. Thus $B\le98+k$, while centered excess at least three and $p$ excess at least $6-k$ give $B-E\le89+2k\le95$. Equality requires $k=3$, $\Delta=1$, and $\lambda=5$. Each chosen old high then spends one $\lambda$, with no deficit and only the high neighbor $p$. The three $W$ all attain the envelope and must be $Y+2X$. This is impossible since $Y$ has been excluded.
+
+The surviving twelve for the old eight-spoke mark therefore selects all $W$, with sum at least 32 and deficit at most four. Without $Y$, every grade-eleven vertex spends at least two. The only $W$ profile is $(11,6),(11,6),X$. This $X$ has two old high spouses in $S$ since $W$ are ordinarily independent. Both are non-eight-spoke (an old $c=8$ has only $p$ as high spouse). Its thirteen cannot retain their two deficits, and a twelve retains them and omits $p$. With no chosen $(11,6)$ it needs six old grade-ten highs to reach high sum 60. With one it needs at least four old grade-ten highs, and with two the two original high spouses already exceed the deficit budget. Every case exceeds four deficits. This contradiction excludes old $c=8$.
+
+Finally any remaining $X$ is in $W$. At twelve it omits $p$ and must choose both other $W$, since every old high spends at least one deficit and only four deficits are allowed for six highs. Thus the other two $W$ have $c=8$ and all four selected old $S$ have $c=7$. Their high sum must reach 60, forcing all six grades exactly ten. An old $(10,7)$ would need two $W$ neighbors, impossible with two $W$ chosen leaving just the marked $X$ available. At thirteen $p$ is again unavailable and at most two selected highs can be outside $S$, so $\Delta\ge t-2$ contradicts $\Delta\le t-r-2$ with $r\ge5$. Hence $X$ is absent. We now have $b+c\le17$ for every high and $c\le7$ for every old $S$.
+
+###### No grade ten among the old highs
+
+A general observation used below is that a terminal thirteen at another mark, if it omits $p$ and chooses at most two other $W$, cannot keep any old low spokes. Its chosen highs in $S$ spend at least $t-2$ deficits. If three $W$ may be selected, the corresponding restriction is at most one retained old low. A thirteen retaining $p$ has at most four highs and is too small raw.
+
+For an old grade-ten mark a local eleven or twelve retaining $p$ has at most four highs, raw at most 79 or 84, and centered excess at least seven or six. Omitting $p$ at eleven gives at most four highs for old $(10,7)$, and at most five for old $(10,6)$. At five all three $W$ stay and the other two old grades are at most eight. The raw caps are at most 78 and 79 against centered excess seven. At twelve losing $p$ gives at most six highs for $(10,7)$ and seven for $(10,6)$. At seven all $W$ stay and the four other old grades are at most eight, giving $B\le90$, centered excess at least six and at least two excess at $p$. At $t\le5$, $B\le88$ against centered excess six. At $t=6$ with $k=0,1$ chosen $W$, $B\le90+k$ and $E\ge6+(4-k)$, failing. At $k=2$ old grade ten is barred and $B\le88$, and at $k=3$ chosen old grades are at most eight, giving $B\le87$, also failing. At thirteen losing $p$ keeps at least four old lows, contrary to the deficit bound. Thus every old grade ten stops at its bare ten. The old $(10,7)$ fails raw $B\le68$ against excess eight. Suppose some old $a=(10,6)$ remains. Its bare ten selects $p$ and all three $W$, so $W$ are ordinarily independent. The raw and deficit conditions require $\sum b_W\ge30$ and $\Delta_W\le6$.
+
+Whenever $W$ are ordinarily independent, their types $(10,7),(11,5),(11,6)$ are impossible subject to the current old bounds. Indeed all their original high neighbors are in $S$. At eleven and twelve in the relevant chains enough old $S$ remain to bar $p$. At thirteen $p$ fails raw if kept and otherwise at least one original low remains, contradicting $\Delta\ge t-2$. A bare $(10,7)$ ten fails raw 65, and its eleven has at most five highs, raw at most 80 against excess seven. To get the latter upper bound, if a $W$ is chosen then all old grade ten (which now see all $W$) are barred, so the high sum is at most $5\cdot9+2\cdot2=49$ at count five. Without any $W$ it is at most 50. A bare $(11,5)$ or $(11,6)$ eleven has all its highs in $S$, raw at most 85 or 80 respectively, and extra excess at $p$ at least four or three beyond the centered nine. At twelve from $(10,7)$ or $(11,6)$, $t\le7$ and $r\ge5$. If $k$ other $W$ are chosen, they spend at most $k-1$ deficits, since the old $S$ supply at least $t-k$ against $\Delta\le t-1$. Thus $k\ge1$, old chosen grades are at most nine, and $b+c\le17$ gives $B\le60+4t+k-1\le89$, below floor plus centered excess at least six. For $(11,5)$ at twelve, $t\le8,r\ge4$, so chosen $W$ may spend at most $k$ deficits. If $k\ge1$ then $B\le60+4t+k$, and $E\ge8+(t-k-2)_+$, giving effective cap at most 82. If $k=0$, all chosen old highs have $c=7$ by the deficit cap and therefore grade at most nine. The effective bound with $B\le60+4t$ also fails.
+
+Return to old $a=(10,6)$. With $W$ independent, the just-proved exclusions and no $X,Y$ make a $W$ vertex of grade eleven spend at least four deficits and one of grade ten spend at least two. With $\sum b_W\ge30$ and $\Delta_W\le6$, the only profiles are three $(10,6)$ or $(11,4),(10,6),(9,8)$. Each has $\Delta_W=6$ and total high degree twelve. At $a$'s local bare ten, $p$ adds seven deficits, so all unmarked omitted highs need at least two high crossings. Besides $a$, each old $S$ has $p$ selected and therefore needs at least one $W$. The twelve $W$ high contacts include three to $a$, leaving one per other old high. Hence every old high other than $a$ has grade at most nine and sees exactly one $W$.
+
+In the three-$(10,6)$ alternative, one such $W$ cannot finish. It has four original high neighbors in $S$, so at least one remains throughout and bars $p$. The bare ten already fails raw 67 versus 71. At eleven, $t\le6$, with $k$ other chosen $W$, and centered excess at least seven. If $k=0$, only $a$ can supply grade ten, so $B\le55+4t+1$, and $p$ contributes $(t-2)_+$ excess. If $k\ge1$, $a$ is barred, $B\le55+4t+k$, and $p$ contributes $(t-k-2)_+$. Both fail. At twelve $t\le8,r\ge4$, similar bounds with $60$ instead of 55 and centered excess six rule out all but $k=2,t=8$. That last option spends at least ten deficits (six old highs and two $W$ of deficit two apiece), beyond cap eight. At thirteen retained old lows again disallow the cap.
+
+In the other alternative the $(9,8)$ high has sole old high spouse $a$. Retaining $a$ bars $p$ and both other $W$. Only grade-nine companions remain, and the raw caps against centered excess fail through eleven and through twelve with $t\le6$. A twelve $t=7$ needs six old companions, which together with $a$ spend at least eight deficits against cap six. A thirteen retaining $a$ fails its deficit bound. If $a$ is lost and $p$ retained, at most $p$ and both other $W$ could join, and at ten $t\le2$ since $a$ is lost. These raw bounds fail at all orders. Omitting both $a,p$ gives $t\le2(n-9)$ with grades at most nine besides two possible $W$ of grades eleven and ten. At ten through twelve, $B\le5n+4t+3$ and $E\ge16-n+(t-4)_+$ fail each floor. At thirteen the mark's retained low spokes contradict the deficit cap. Thus this alternative also fails. All old $S$ have $b\le9$.
+
+###### The restricted thirteen modes
+
+A root thirteen loses $j$ old highs and either keeps ($r=1$) or loses ($r=0$) the original low. There are $k=10-j$ retained old highs and $u\le3$ entrants from $W$, with $j+(1-r)\le2$. Every retained old high costs at least one deficit, so the marked cap $\Delta\le k+u-r-2$ requires $u\ge r+2$.
+
+If $r=1$, then $u=3$, every old retained high has $c=7$, and all $W$ have $c=8$. Each retained old high now sees only $p$ among highs, so has grade eight. Each entrant has at most $j$ high neighbors, all lost old highs, and there are $j$ selected low vertices. Thus $B\le5j+8(10-j)+3(8+j)=104$. Paying centered excess $9-j$ and floor 95 forces at least $2j$ contacts from $W$ to the lost old highs. Since $X$ is absent, each $W$ of $c=8$ has high degree at most one. This immediately excludes $j=2$. At $j=0$ all $W$ are grade-eight isolates in the bare high graph. At $j=1$ there is a grade-nine $W$ with solely the discarded old high as its high spouse.
+
+If $r=0$ and $u=3$, then $j\le1$ and all retained old highs have grades at most eight as before. The cap permits at most one extra deficit besides the $k$ old units. For $j=0$ some $W$ has $c=8$ and is isolated of grade eight. For $j=1$, the raw lower bound 102 cannot be reached with no grade-nine $W$: one low and all twelve high grades at most eight give $B\le101$. Hence some $(9,8)$ has solely the discarded old high as its high spouse.
+
+The two marked types just found cannot finish their probes. For the $(8,8)$ isolate all other high grades except $p$ are at most eight, and $p$ bars all $S$. A nine with $p$ has at most two highs and raw 54 against centered excess at least five. From ten onward $p$ can join at most two other $W$, giving raw caps 62, 67, 72, 77. Omitting $p$ leaves at most $2(n-8)$ grade-eight highs, with raw caps 51, 62, 73, 84, 95 against positive centered excess. For the $(9,8)$ leaf, its sole high spouse $x$ is the discarded old high and has grade at most ten. Retaining $x$ bars $p$ and all other $W$ adjacent to $x$, leaving only grade-eight companions. The raw caps from ten through thirteen are 61, 72, 83, 94, and the bare nine also fails. Losing $x$ and keeping $p$ permits at most two highs at ten and at most three thereafter, with raw caps 60, 69, 74, 79. Omitting both leaves at most $2(n-9)$ highs, grade eight except up to two other grade-nine $W$, giving raw caps 58, 69, 80, 91. No chain for either type exists.
+
+Thus a root thirteen requires $r=0,u=2,j=0$ or $1$. No actual two-step enlargement lies outside these cases, and both are typed in the replay.
+
+###### Projection reduction when an old $(9,7)$ exists
+
+Let $s=(9,7)$ be an old high. Its bare nine fails raw. Keeping $p$ through eleven with four highs would require all three $W$ grade eleven to reach raw 79 against centered excess at least five. The old $p$ spends seven deficits and the three $W$ at least six more, exceeding budget eight; with fewer highs raw fails. At twelve or thirteen keeping $p$ also fails by raw and deficit bounds. At ten omitting $p$ leaves at most three highs, too few. Keeping $p$ requires all four highs and therefore all $W$. At eleven omitting $p$ leaves at most five highs, $r\ge6$, and centered excess at least five. If $k\le2$ chosen highs from $W$, the effective bound is at most $67+3k\le73$ at $t=5$, using old grades at most nine and $p$ excess at least $3-k$. Smaller high counts fail as well. At $k=3$ the other old highs see only $p$ and have grade at most eight. Raw 79 against centered excess five forces $t=5$ and all $W$ grade eleven. Since two old deficits and three grade-eleven deficits already use the budget eight, all $W$ would be $(11,6)$. They are independent in that probe. The no-$(11,6)$ argument under ordinary independence of $W$ above applies even with the now sharper old-grade bound, so this fails.
+
+At twelve omitting $p$ gives $t\le7$ and $r\ge5$, centered excess at least four. At $t\le6$ the bound $B\le60+4t+2k$ with $p$ excess $(t-k-2)_+$ fails for $k\le2$; for $k=3$ use old grades at most eight, $B\le60+3t+3k$, also failing. At $t=7$ and $k\le1$ the first bound gives at most 82 effective. At $k=2$, the five old deficits leave at most one deficit for $W$ and hence $W$ grade sum at most 19, giving $B\le89$ against centered plus $p$ excess at least seven. At $k=3$ the four old chosen grades are at most eight and their four deficits leave at most two for $W$, with grade sum at most 29. The effective cap is again too small. A thirteen without $p$ would retain at least four old lows and is impossible by the deficit observation. Thus every old $(9,7)$ has an exact local ten using $p$ and all three $W$, with six retained old lows.
+
+In particular $W$ are ordinarily independent. Let $z$ be the count of old highs with no $W$ contact, and let $e=\sum_{s\in S}(d_W(s)-1)_+$ for $d_W(s)$ the number of its bare $W$ contacts. In the above local ten, $p$ contributes one high crossing to every other old high. The unmarked shortage is $z$ and the unmarked bare excess is at least $e$, since the marked old high has exactly one $W$ contact. The selected $p$ spends seven deficits. Thus $\Delta_W+z\le6$ and $\sum b_W\ge28+e$. These conditions can be used before full labeling of the $W$ and skip all internal omitted $W$ edge choices in this local mode.
+
+###### Projected terminal shapes
+
+The nonlocal replay checks every order-twelve pattern and the two remaining order-thirteen patterns. It uses the generic grade-seven-or-higher probes with orders 9 through 13 and the earlier exclusive-low coverage bounds. Each old type has $c\le7$ and $b\le9$. The remaining types obey $6\le b\le11$, $0\le c\le8$, $b+c\le17$ and $c\ge1$ at grade eleven. The ordinary grade-eleven adjacency restriction follows from the disjoint high bare neighborhoods when adjacent. Any omitted original high misses all retained old highs and any other omitted original high. Bare graph rows and ordinary information are otherwise relaxed as before.
+
+Both thirteen patterns give zero passing generic probes. At $j=0$ the replay checks 30 profiles, 10 cuts, 10 completions and 4 labels. At $j=1$ it checks 21 profiles, 8 cuts, 16 completions and 20 labels. Both append modes at twelve also give zero passing generic probes. Consequently $p$ is pure in every root mode. Any ordinary nonbare neighbor would append to its bare eleven. The resulting twelve would either be local or have a thirteen successor, and these modes have been excluded.
+
+The local eleven replay uses $\Delta+\sigma\le18$ and $\lambda-\Delta\le22$. There is one selected old low, so the coverage capacity is $5-1+8=12$, with three private fibers allowed per selected high and bare residual bound eight. The replay uses the old-$(9,7)$ cutoff and tests one representative of each group of identical old marks.
+
+
+###### Extra purity in the local eleven analysis
+
+Every old $(9,7)$ is pure. A hypothetical ordinary nonbare neighbor appends to its bare nine. The resulting ten keeps all nine old bare neighbors and has at most three highs, with raw bound 68 against centered excess seven. An eleven or twelve successor retaining $p$ has at most four highs, raw at most 79 or 84, and centered excess at least six or five. Omitting $p$ leaves at most four or six highs. At eleven raw at most 77 fails. At twelve the raw bound $60+4t+2k$, with $k\le2$ chosen $W$, loses at least five centered excess and $(t-k-2)_+$ at $p$, so fails. If $k=3$, the remaining old highs are grade at most eight and the raw bound is at most 87 against at least five centered and one excess at $p$ when $t=6$; smaller $t$ also fail. At thirteen the retained-low deficit obstruction applies. Thus the extra neighbor cannot exist.
+
+When there is an old $(9,7)$, all old $(8,7)$ are pure as well. The old $(9,7)$ exact ten makes $W$ independent with $\Delta_W\le6$. The exclusions for independent $W$ show a grade-eleven $W$ spends at least four deficits, so at most one has grade eleven and the grade sum in $W$ is at most 31. Suppose an old $(8,7)$ has a nonbare ordinary low neighbor. Appending it to its bare eight gives a nine retaining all eight bare neighbors with at most two highs, raw at most 57 against excess six. At ten, keeping $p$ gives at most three highs, raw at most 67 (only one other grade eleven) and excess at least five. Omitting $p$ gives at most two highs and raw at most 62. At eleven, keeping $p$ gives at most four highs, raw at most $35+11+31=77$ against excess at least four. Omitting $p$ gives at most four highs and raw at most 75 against excess four. At twelve keeping $p$ fails raw at most 82. Omitting it gives at most six highs; for $k\le2$ chosen $W$, $B\le60+4t+2k$ and $E\ge3+(t-k-2)_+$ give at most 83 effective. With all $W$ chosen the other old grades are at most eight, giving $B\le85$ at $t=6$, with centered excess at least three and excess one at $p$. At thirteen omitting $p$ leaves too many retained old lows and keeping it fails raw. Thus no nonbare low is possible. A nonbare triangle witness at this $(8,7)$ would need two nonbare ordinary neighbors in $W$. Their ordinary independence excludes it, proving purity.
+
+The ordinary residual sweep begins with $p$ pure and, when an old $(9,7)$ exists, the purity just proved for all old $c=7$ marks. It applies the same append-then-terminal test and ordinary degree budget as the preceding zero-spoke proof. It records pairwise ordinary independence for $W$: a pair is independent if it has a common bare neighbor or if some mark has no terminal that avoids choosing both. When an old high cannot have a nonbare low, its nonbare high neighbors must lie in $W$, and each would need another joint nonbare neighbor at the same old high to form a witnessing triangle. A pair of $W$ forced independent or joined by a bare edge cannot form that triangle. Removing unusable neighbors either proves purity or bounds the old ordinary degree by its bare degree plus the number remaining. These bounds and the generic terminal tests are iterated monotonically. At the original eleven, an outside $W$ with no available ordinary contact to $S$ would have to see the single original low. Two such $W$ cannot form a bare edge, which would lie in a triangle with that low. This is the ordinary domination restriction used instead of excluding a single such $W$ as in the zero-spoke case.
+
+For an independence-eleven transfer, $(11,8)$ has bare eleven sum at most 73, $(11,7)$ has at most 79 against centered excess nine, and $X$ needs an impossible envelope-saturating eleven with four highs and deficit six. Thus $b+c\le18$ and all statements about the absence of $X,Y$ hold in that case as well. The remaining reductions and ordinary tests on the local eleven allow terminal orders through thirteen, so only relax actual possibilities at independence eleven. The $p$-purity fact there follows directly from maximality of the bare eleven.
+
+###### Completed local eleven exclusion
+
+The grouped Rust replay adds two symmetry normalizations to the filtered graph census. At a completed cut it retains the least list of row masks under permutations of the three $W$, sorting masks within equal old types for each permutation. After bare graph completion, old highs with equal type and the same bare high neighborhood can be permuted without changing any probe inequalities. Their available subsets are represented by selecting prefixes of each identical group. For a generic probe at an old mark, take the last vertex of its group as representative. Every prefix of size smaller than the group excludes it, so all choices for a support omitting that mark remain represented. Its lower exclusive floor applies separately to every group member by that same symmetry. Untyped $W$ remain individually labeled.
+
+This replay finishes 11,131 old type profiles, 393,314 canonical cuts, 400,073 triangle-free bare completions, 187,273 optimistic graphs and 565,170 full labelings. Exactly 348 pass the generic bare probes and ordinary-independent bare coverage cap. The ordinary residual check eliminates 346 by the ordinary degree/private budget at the original eleven, and two by ordinary domination because two outside $W$ joined bare would both have to see the single selected old low. None remain.
+
+Therefore a $(11,1)$ cannot have a local bare eleven, jointly at independence eleven, twelve and thirteen. At independence eleven its bare eleven is maximum, which completes that case. The local replay and ordinary sweep use the commands below.
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighElevenOneSpokeLocalCheck.rs -o order67-eleven-one-local.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-eleven-one-local.wasm | Set-Content -LiteralPath order67-eleven-one-local.txt
+node Order67FourteenHighElevenOneSpokeOrdinaryCheck.js order67-eleven-one-local.txt
+```
+
+
+###### Completed twelve exclusions
+
+The nonlocal replay applies the old-$(9,7)$ cut restriction in every mode. For each completed cut it groups retained old highs of equal type and bare high neighborhood by the same prefix-support argument as the local Rust replay. It keeps lost old highs and the entire set $W$ individually labeled. The counts below record the twelve modes.
+
+| Replaced original vertex | Number of entrant highs | Profiles | Cuts | Bare completions | Full labelings | Passing generic probes and coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Append, no replacement | 0 | 225 | 9,311 | 9,311 | 23,938 | 0 |
+| Append, no replacement | 1 | 2,450 | 6,604 | 6,651 | 5,831 | 0 |
+| Low | 0 | 593 | 30,824 | 30,842 | 66,936 | 0 |
+| Low | 1 | 5,461 | 15,374 | 15,547 | 14,958 | 3 |
+| Low | 2 | 7,318 | 2,542 | 2,542 | 2,761 | 0 |
+| High | 0 | 109 | 240 | 1,920 | 25,176 | 0 |
+| High | 1 | 2,018 | 2,484 | 9,903 | 36,442 | 0 |
+| High | 2 | 5,124 | 2,441 | 4,684 | 12,643 | 0 |
+
+The three remaining projections all replace the sole original low by one high $u$ and one new low. The chosen highs are the ten original $S$ and $u$. In the replay labeling $p=0$, $S=1,\ldots,10$, and the three $W=11,12,13$, with $u=11$. Their mask and type data are
+
+```
+[2046,1,1,1,1,1,1,1,4097,4097,4097,8192,1792,2048]
+[1,7,7,7,7,7,7,7,6,6,6,7,5,7]
+
+[2046,1,1,1,1,1,1,4097,4097,4097,8193,8192,896,3072]
+[1,7,7,7,7,7,7,6,6,6,6,7,5,6]
+
+[2046,1,1,1,1,1,1,4097,8193,8193,8193,4096,2176,1792]
+[1,7,7,7,7,7,7,6,6,6,6,7,6,5]
+```
+
+In each pair of rows the first is the bare adjacency bit masks and the second the low bare degrees. Every high other than $p$ has grade eight. The old $S$ have at most two high neighbors apiece, including $p$. The entrant $u=(8,7)$ has only one high bare spouse in $W$.
+
+Every old $S$ is pure in these three graphs. A nonbare ordinary neighbor would append to its bare eight, giving a nine that keeps $p$ and at most two other highs, with $B\le57$ against marked excess six. At ten keeping $p$ gives at most four highs and $B\le65$ against marked excess at least five. At eleven and above keeping $p$ gives raw at most 70, 75, 80. Omitting $p$ after the append leaves at most $2+2(n-9)$ grade-eight highs, because the appended nine had at most three highs and one old high was lost. At orders ten through thirteen the raw caps are 62, 73, 84, 95, all with positive marked excess. Thus a nonbare append has no terminal.
+
+The entrant $u$ cannot have a nonbare ordinary low neighbor. Appending that low to its bare eight gives a nine with one high and raw at most 48. At ten there are at most three highs, including $p$ at best, with raw at most 62. From eleven onward keeping $p$ allows at most three highs, with raw at most 67, 72, 77. Omitting $p$ allows at most $1+2(n-9)$ grade-eight highs, giving raw at most 70, 81, 92. Every one of those orders fails. Now $u$ ordinarily misses all $S$, since it is selected with them, and misses $p$ since $p$ is pure. One other $W$ is already a bare spouse, leaving at most one ordinary nonbare high neighbor. Such a neighbor would require a second nonbare neighbor as part of a witnessing triangle. Hence $u$ is pure.
+
+The putative local twelve therefore has eleven pure grade-eight chosen highs. These alone contribute $11(13-8+1)=66$ to the ordinary degree and private-fiber budget. The omitted $p$ has at least its ten high ordinary neighbors chosen, giving excess at least eight. The total 74 exceeds $17\cdot12-134=70$. This contradicts locality and excludes all three projections.
+
+The nonlocal checks use the following commands.
+
+```powershell
+node Order67FourteenHighElevenOneSpokeNonlocalCheck.js
+```
+
+Thus $(11,1)$ is excluded at ordinary independence eleven, twelve and thirteen, given the corresponding zero-spoke exclusion. Grade-eleven highs have at least two low bare neighbors in these cases.
 
 #### Maximum bare degree at most eight at independence twelve or thirteen
 

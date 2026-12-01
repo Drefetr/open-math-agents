@@ -14,13 +14,16 @@ function perms(items) {
   return items.flatMap((item, i) => perms(items.filter((_, j) => i !== j)).map((tail) => [item, ...tail]));
 }
 
-function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, skipMates, early, allLeaves, shortBare, cutUpper, dump, sevenLowMark, privatePairs, tenMode, noAdjTen, strongX, pCount) {
+function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, skipMates, early, allLeaves, shortBare, cutUpper, dump, sevenLowMark, privatePairs, tenMode, noAdjTen, strongX, pCount, requiredSpokeTerminals) {
   const t = 10 - c;
   const w = 13 - t;
   const first = t + 1;
   const second = tenMode === 'second-d' ? first : -1;
   if(pCount && (pCount<2 || pCount>7 || knownSeven!==0 || c!==4 || tenMode!=='any' || !skipMates)) {
     throw Error('An exact P count requires 2..7, no seven-spoke high, and --skip-mates.');
+  }
+  if (requiredSpokeTerminals && (c !== 4 || knownSeven !== 0 || ![2,3,4].includes(etaMark) || tenMode !== 'sole' || !capX)) {
+    throw Error('The early spoke support test uses deficits 2 through 4, a sole-ten star, no seven-spoke high, and the exact X bound.');
   }
   const pMarks=Array.from({length:pCount},(_,j)=>first+j);
   const isExactP=i=>pMarks.includes(i);
@@ -41,6 +44,8 @@ function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, 
     if (low === 6) g = [8, capX || knownSeven === 3 ? 6 : 8, 5][k];
     if (low === 5) g = [10, 10, 7, 5, 4][k];
     if (b === 10) g = low - 1;
+    if (requiredSpokeTerminals && b === 8 && low >= 4) g = Math.min(g, low + 2);
+    if (requiredSpokeTerminals && b === 7 && low >= 3) g = Math.min(g, low + 5);
     types.push({low, k, b, g});
   }
   const choices = Array.from({length: w + 1}, (_, k) => Array.from({length: 1 << w}, (_, mask) => mask).filter((mask) => pop(mask) === k));
@@ -51,6 +56,15 @@ function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, 
       .flatMap((seven) => perms(labels.slice(knownSeven)).map((other) => [...seven, ...other]));
   const remaps = (labeled ? [labels] : relabelings).map((p) => Array.from({length: 1 << w}, (_, mask) =>
     bits(mask).reduce((sum, i) => sum | (1 << p[i]), 0)));
+  const wFour = requiredSpokeTerminals ? choices[4] : [];
+  const pack = (allowed) => {
+    const packed = [0,0];
+    for (let k = 0; k < wFour.length; k++) {
+      if (allowed(wFour[k])) packed[k >> 5] |= 1 << (k & 31);
+    }
+    return packed;
+  };
+  const allowedFourPair = requiredSpokeTerminals ? Object.fromEntries(choices[2].map(ends => [ends, pack(mask => (mask & ends) !== ends)])) : {};
 
   function testCut(profile, rows, eta, ordinary) {
     const adj = Array(14).fill(0);
@@ -105,6 +119,39 @@ function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, 
       if (!(adj[i] & adj[j]) && !(seven(i) && adj[i]) && !(seven(j) && adj[j])) optional.push([i, j]);
     }
     if(pCount) optional.sort((a,b)=>b.filter(isExactP).length-a.filter(isExactP).length);
+    const spokeTerminalOptions = [];
+    if (requiredSpokeTerminals) {
+      const possible = [...adj];
+      for (const [i,j] of optional) { possible[i] |= 1 << j; possible[j] |= 1 << i; }
+      for (let s = 1; s <= t; s++) {
+        if (profile[s-1].b !== 9 || profile[s-1].low !== 6) continue;
+        const viable = pack(q => {
+          if ((q & rows[s-1]) !== rows[s-1]) return false;
+          const selected = (q << first) | 1;
+          let bare = 35;
+          let deficit = 3;
+          for (const u of bits(q << first)) {
+            const maxHigh = pop(possible[u]);
+            const upper = Math.min(9, 6 + maxHigh);
+            bare += upper;
+            deficit += 7 - Math.min(6, upper - pop(adj[u]));
+          }
+          let excess = 6;
+          for (let u = 1; u < 14; u++) {
+            if (u === s || selected & 1 << u) continue;
+            excess += Math.max(0, pop(adj[u] & selected) - 2);
+            deficit += Math.max(0, 2 - pop(possible[u] & selected));
+          }
+          return bare - excess >= 63 && deficit <= 10;
+        });
+        if (!(viable[0] || viable[1])) return;
+        spokeTerminalOptions.push(viable);
+      }
+    }
+    const pairAllowance = requiredSpokeTerminals ? optional.map(([i,j]) => {
+      const ends = (1 << (i-first)) | (1 << (j-first));
+      return allowedFourPair[ends];
+    }) : [];
     const potential = Object.fromEntries(fixedResidual.map(i=>[i,Array(optional.length+1).fill(0)]));
     const matePotential=Object.fromEntries(pMarks.map(i=>[i,Array(optional.length+1).fill(0)]));
     for(const i of fixedResidual)for(let j=optional.length-1;j>=0;j--)
@@ -568,16 +615,18 @@ function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, 
       }
     }
 
-    function extend(index) {
+    function extend(index, independentLow = -1, independentHigh = -1) {
       if(!canCompleteMarks(index))return;
+      if (requiredSpokeTerminals && spokeTerminalOptions.some(([low,high]) => !(low & independentLow) && !(high & independentHigh))) return;
       if (index === optional.length) return finalized();
-      extend(index + 1);
+      extend(index + 1, independentLow, independentHigh);
       const [i, j] = optional[index];
       if (adj[i] & adj[j]) return;
       if (knownSeven !== null && (i < first + knownSeven && adj[i] || j < first + knownSeven && adj[j])) return;
       adj[i] |= 1 << j;
       adj[j] |= 1 << i;
-      extend(index + 1);
+      extend(index + 1, requiredSpokeTerminals ? independentLow & pairAllowance[index][0] : independentLow,
+        requiredSpokeTerminals ? independentHigh & pairAllowance[index][1] : independentHigh);
       adj[i] ^= 1 << j;
       adj[j] ^= 1 << i;
     }
@@ -588,6 +637,7 @@ function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, 
   function collectProfiles(start, eta, k, ordinary) {
     if (profile.length === t) {
       if (etaMark !== null && eta !== etaMark) return;
+      if (requiredSpokeTerminals && profile.filter(({b,low}) => b === 9 && low === 6).length < (etaMark === 2 ? 2 : 1)) return;
       if (mateType !== null && !profile.some(({b, low}) => b === 10 && low === mateType)) return;
       if (ordinary < lowerOrdinary || k < 21 - 2 * t + eta) return;
       if(strongX&&eta===0&&profile.filter(({b})=>b===9).length>=5&&!profile.some(({b})=>b===7))return;
@@ -652,4 +702,5 @@ run(4, sevenArg === undefined ? 4 : Number(sevenArg.slice(8)),
   args.includes('--short-bare'), args.includes('--cut-upper'), args.includes('--dump'), args.includes('--seven-low-mark'),
   args.includes('--private-pairs'),
   args.includes('--second-d') ? 'second-d' : args.includes('--sole-ten') ? 'sole' : 'any',
-  args.includes('--no-adjacent-ten'), args.includes('--strong-x'), pCountArg ? Number(pCountArg.slice(10)) : 0);
+  args.includes('--no-adjacent-ten'), args.includes('--strong-x'), pCountArg ? Number(pCountArg.slice(10)) : 0,
+  args.includes('--spoke-terminals'));

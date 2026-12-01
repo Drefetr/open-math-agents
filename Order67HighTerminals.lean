@@ -384,4 +384,33 @@ theorem twelve_six_spoke_local_support (b c : Fin 6 → ℕ)
   have hc := hC i
   omega
 
+/-- A row of six highs near a degree-eleven pair bounds the number of cross edges.
+The row degrees exclude the distinguished spouse edge of each high. -/
+theorem eleven_pair_cross_sum_le (d c : Fin 6 → ℕ) (otherPositive : ℕ)
+    (hOther : otherPositive ≤ 6)
+    (hC : ∀ i, c i ≤ 8)
+    (hB : ∀ i, 1 + d i + c i ≤ 10)
+    (hLow : 46 ≤ (∑ i, c i) + otherPositive) :
+    (∑ i, d i) ≤ 2 + (univ.filter fun i => 0 < d i).card + otherPositive ∧
+      (∑ i, d i) ≤ 14 := by
+  classical
+  let positive := (univ : Finset (Fin 6)).filter fun i => 0 < d i
+  let indicator (i : Fin 6) : ℕ := if 0 < d i then 1 else 0
+  have hIndicator : (∑ i, indicator i) = positive.card := by
+    unfold indicator positive
+    rw [← sum_filter]
+    simp
+  have hPoint (i : Fin 6) : d i + c i ≤ 8 + indicator i := by
+    have hb := hB i
+    have hc := hC i
+    unfold indicator
+    split <;> omega
+  have hBound := sum_le_sum (s := univ) (fun i _ => hPoint i)
+  have hConstant : (∑ _i : Fin 6, (8 : ℕ)) = 48 := by decide
+  rw [sum_add_distrib, sum_add_distrib, hConstant, hIndicator] at hBound
+  have hPositive : positive.card ≤ 6 := by
+    simpa [positive] using card_filter_le (s := (univ : Finset (Fin 6))) (p := fun i => 0 < d i)
+  change _ ≤ 2 + positive.card + otherPositive ∧ _
+  omega
+
 end Erdos151.Order67
