@@ -11344,6 +11344,14 @@ Thus no $Q$ occurs when there are neither six-spoke nor five-spoke grade-nine hi
 
 Combining the branches with and without $Q$ shows that whenever ordinary independence is ten, the high count is fourteen, and maximum bare degree is nine, at least one of the grade-nine types $T=(9,6)$ and $R=(9,5)$ must occur.
 
+##### Local terminals from a bare six at independence ten
+
+The degree-one and degree-two step bounds also give a reachable local nine or ten from a bare six. Write $J=N_b(u)$ with $|J|=6$. If $J$ does not dominate ordinarily, append a missed vertex and retain all six old anchors. Order seven cannot be local by the ordinary incidence bound, so one more step gives an eight retaining at least five old anchors.
+
+If $J$ dominates, let $q$ be its ordinary private count. There are 61 outsiders and the mark gives centered ordinary excess four, so the upper degree sum 78 implies $q\ge2\cdot61+4-78=48$. The six ordinary private fibers are triangle-free. If all had independence at most two, each would have at most five vertices by $R(3,3)=6$, contradicting $q\ge48$. Replace a private anchor by three independent holders to obtain an eight retaining five old anchors.
+
+In both cases the ordinary excess at the eight is at least three, above the local-eight allowance two. The chain continues to a local nine or ten. The triple replacement adds at most three highs and removes one anchor over two orders of growth. Thus at a local order $n$ reached by this construction from the bare six, at most $2(n-6)$ highs are new and at most $n-6$ old anchors are lost. For marks initially of degree seven or eight, the ordinary excess excludes local order eight directly from the usual retention bound.
+
 ##### Five low spokes at degree nine without a six-spoke degree-nine high
 
 Assume an order-67 counterexample with fourteen highs, ordinary independence ten, maximum bare degree nine, at most six low bare spokes at any high, and no $(9,6)$. A high has bare degree at least six. Write $R=(9,5)$ and $Q=(8,6)$, listing total and low bare degree. The earlier results give that $R$ is pure and that all ordinary low edges of $Q$ are bare. Use ordinary degree at most thirteen, the local-nine and maximum-ten floors 52 and 63, and the marked upper cap $5n+28-t-r-\delta-\sigma$. Here $t$ is the selected high count, $r$ the number of retained low bare spokes at the omitted mark, $\delta=\sum(6-c)$ the selected high deficit and $\sigma$ the total high crossing shortage below two at the unmarked omitted highs. Each selected grade-nine high costs at least one deficit.
