@@ -12492,6 +12492,53 @@ For known types in $S$ and at $p$, the raw and marked inequalities only become e
 
 The replay is `node Order67FourteenHighTwelveZeroSpokeCheck.js`.
 
+##### One, two or three low spokes at degree twelve
+
+Take the remaining possibilities in the order $c=3,2,1$ at the marked high $p=(12,c)$. In the replay for $c$ every degree-twelve high has at most $c$ low spokes by the preceding exclusions. Each such high has at least nine bare high neighbors, so their bare high neighborhoods would be too large to be disjoint if two of them were ordinarily adjacent. None of the $12-c$ high bare neighbors of $p$ is therefore degree twelve. Nor can any be $X=(10,8)$ or $Y=(11,7)$, by the exact local twelve argument above. Since $X,Y$ are the only remaining types satisfying $b+c=18$, every original high neighbor contributes at least one unit to $\lambda=\sum_i(10+(8-c_i)-b_i)$ when selected.
+
+In a terminal from the bare neighborhood of $p$, let $k$ be the retained old high count, $u$ the entrant high count, $t=k+u$ and $r$ the minimum retained old low count. As before write $\Delta=\sum_i(8-c_i)$ and let $\sigma$ be the total high-crossing shortage of other omitted highs. The cut bounds are
+
+$$
+\Delta+\sigma\le 5n+28+t-r-F_n,\qquad
+\lambda-\Delta\le 5n+5t-F_n-(k+r-2).
+$$
+
+The local twelve has $(k,u,r)=(12-c,0,c)$, giving bounds $16-2c$ and $26-5c$ respectively. At independence thirteen one step can append a high or a low, or replace one old high or low by two new vertices with zero, one or two highs. At $c=3$ the step replacing a high with two lows has $k=t=8$ and $r=3$. It would require $\Delta\le3$ and $\lambda-\Delta\le1$, incompatible with the eight old high anchors spending at least one unit of $\lambda$ each.
+
+For each remaining seed enumerate chosen types and the cut into unmarked omitted highs as in the four-spoke replay. The row lengths are $2+2(8-c_i)-(10+(8-c_i)-b_i)$, reduced by one for each old retained high edge to $p$. The row of an entrant of type $X,Y$ replacing an old high must reach the dropped high bare by purity and privacy. Distinguish any dropped high in the column normalization. Complete all triangle-free edges among omitted highs and assign their possible low bare counts. The nonlocal replay also rejects bare edges between any grade-twelve high and any grade-twelve, $X$ or $Y$ high. The local replay relaxes this last test for the unmarked highs.
+
+Test every high of grade seven and above for a terminal with candidate order nine through thirteen. A grade-seven or grade-eight start cannot stop locally at eight, since retaining at least six original neighbors contributes ordinary excess at least four against allowance two. Grade six has no required probe in this replay. At each probe use the generic high gain and retention inequalities, the raw excess test, and the marked shortage test. The initial type screen groups high supports at a fixed mark by their subset of untyped highs. It takes the least sum of their low counts required across all such supports, so using maximal untyped low counts is a relaxation.
+
+For each grade-seven or higher mark use the minimum exclusive-low bound across feasible terminal options, with at least two for $X$ and four for $Y$. Apply the same coverage inequality as in the four-spoke proof. For its root terminal the available coverage is $5(n-t)-r+\rho$, with $\rho=3$ at twelve and zero at thirteen. This is $4c+3$ at the local bare twelve.
+
+| $c$ at $p$ | Local profiles | Cuts | Bare completions | Full labelings | Fail intrinsic coverage | Pass all high probes | Pass final coverage |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 9,370 | 662,591 | 2,792,043 | 236,110 | 340 | 0 | 0 |
+| 2 | 23,830 | 570,042 | 969,708 | 82,620 | 748 | 41 | 1 |
+| 1 | 30,394 | 106,951 | 123,422 | 1,019 | 320 | 41 | 0 |
+
+The forty-one local one-spoke projections that pass all high probes require at least 29 contacts against capacity seven. No nonlocal projection passes all high probes in any of the three cases. The nonlocal script prints the individual counts for all eight enlargement modes, with the high-to-two-lows mode already excluded at $c=3$.
+
+###### The last two-spoke local projection
+
+In the one projection still eligible at $c=2$, two highs $p,q$ have type $(12,2)$ and share eight bare high neighbors of type $(9,7)$. Call this eight-set $A$. Each $a\in A$ has exactly $p,q$ as its high bare neighbors. The remaining four highs all have type $(9,6)$. Two are bare to $p$, the other two are bare to $q$, and all four edges between these pairs are bare. Those are all the high bare edges.
+
+At an $a\in A$, any larger terminal from its bare nine that keeps both $p,q$ has just those two highs. Keeping one gives at most three highs with bare degree sum at most $12+9+9=30$. At ten both options give $B\le65$ against centered excess at least six. At eleven through thirteen, even the raw bounds 70, 75 and 80 are below the floors. Losing both original high anchors needs at least two steps and leaves at most four, six or eight selected highs at orders eleven, twelve and thirteen. They all have grade nine, with raw bounds 71, 84 and 97 against centered excess at least five, four and three. Thus every $a$ has a local bare nine.
+
+In each such bare nine the two high anchors are $p,q$ and $B\le2\cdot12+7\cdot5=59$. The floor 52 and centered excess seven leave no excess at any other high. Each other member of $A$ already has its two bare contacts to $p,q$, and so has no bare edge to any of the seven retained low spokes. This makes the eight groups of seven lows pairwise disjoint, requiring 56 lows where only 53 exist. [Lean disjoint-group bound](Order67BarePacking.lean)
+
+One way to reproduce all three cases is to compile the local replay to WASI.
+
+```powershell
+rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTwelveFewSpokesLocalCheck.rs -o order67-twelve-few-spokes.wasm
+foreach ($spokeCount in 3, 2, 1) {
+  node --disable-warning=ExperimentalWarning Order67FourteenHighTenOneIsolateWasi.js order67-twelve-few-spokes.wasm $spokeCount
+  node Order67FourteenHighTwelveFewSpokesCheck.js $spokeCount
+}
+```
+
+At independence twelve the bare twelve of $p$ is maximum and hence local. The same local replay applies because allowing probe orders through thirteen only relaxes the actual requirements. Together with the zero-spoke exclusion this rules out degree twelve at both independence twelve and thirteen with fourteen highs.
+
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
 Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.

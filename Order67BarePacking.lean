@@ -263,6 +263,42 @@ theorem bareContacts_low_eq_zero_of_two_high_of_concentrated_excess
   have hSplit := bareContacts_partition (G := G) (I := I) (H := H) v
   omega
 
+/-- When every other mark already has two high contacts to a saturated support,
+the marked low spokes are disjoint across the supports. -/
+theorem card_mul_le_of_concentrated_excess_low_spokes {A H L : Finset (Fin n)}
+    (I : Fin n → Finset (Fin n)) (m : ℕ)
+    (hOmit : ∀ u ∈ A, Disjoint A (I u))
+    (hLow : ∀ u ∈ A, I u \ H ⊆ L)
+    (hSize : ∀ u ∈ A, (I u \ H).card = m)
+    (hSpokes : ∀ u ∈ A, ∀ x ∈ I u \ H, Bare G u x)
+    (hTwo : ∀ u ∈ A, ∀ v ∈ A, v ≠ u → 2 ≤ bareContacts G (I u ∩ H) v)
+    (hExcess : ∀ u ∈ A,
+      (∑ y ∈ univ \ I u, (bareContacts G (I u) y - 2)) = bareContacts G (I u) u - 2) :
+    A.card * m ≤ L.card := by
+  classical
+  have hDisjoint : (A : Set (Fin n)).PairwiseDisjoint (fun u => I u \ H) := by
+    intro u hu v hv hne
+    have huOut : u ∉ I u := fun h => Finset.disjoint_left.mp (hOmit u hu) hu h
+    have hvOut : v ∉ I u := fun h => Finset.disjoint_left.mp (hOmit u hu) hv h
+    have hZero := bareContacts_low_eq_zero_of_two_high_of_concentrated_excess
+      huOut hvOut hne.symm (hTwo u hu v hv hne.symm) (hExcess u hu)
+    apply Finset.disjoint_left.mpr
+    intro x hxu hxv
+    have hPositive : 0 < bareContacts G (I u \ H) v := by
+      apply card_pos.mpr
+      exact ⟨x, mem_filter.mpr ⟨hxu, hSpokes v hv x hxv⟩⟩
+    omega
+  have hUnion : A.biUnion (fun u => I u \ H) ⊆ L := by
+    intro x hx
+    obtain ⟨u, hu, hxu⟩ := mem_biUnion.mp hx
+    exact hLow u hu hxu
+  have hCount := card_le_card hUnion
+  rw [card_biUnion hDisjoint] at hCount
+  calc
+    _ = ∑ _u ∈ A, m := by simp [Nat.mul_comm]
+    _ = ∑ u ∈ A, (I u \ H).card := sum_congr rfl fun u hu => (hSize u hu).symm
+    _ ≤ L.card := hCount
+
 /-- Excesses at two distinct omitted vertices both reduce the effective sum. -/
 theorem effective_sum_add_two_excess_le_bare_sum {I : Finset (Fin n)} {v w : Fin n}
     (hI : G.IsIndepSet I) (hv : v ∉ I) (hw : w ∉ I) (hne : v ≠ w) :
