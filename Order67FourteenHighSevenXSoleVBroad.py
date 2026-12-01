@@ -1,4 +1,4 @@
-"""Replay broad roots of seven exact twelves with one lower eight-spoke leaf."""
+"""Replay selected roots of seven exact twelves with one lower eight-spoke leaf."""
 
 import argparse
 from collections import Counter
@@ -44,6 +44,7 @@ def profiles():
 
 PROFILES = dict(profiles())
 BROAD = tuple(key for key, p in PROFILES.items() if p.x>=5)
+TESTED_ROOTS = (*BROAD, '4RC:1')
 assert len(PROFILES) == 19 and [key for key, p in PROFILES.items() if p.slack] == ['5C:1']
 EXPECTED = {
     '6:4': (4, 23490, 69, 240335, 240334, 0, 1, 4),
@@ -53,6 +54,7 @@ EXPECTED = {
     '5C:2': (3, 119770, 1314, 54549, 54549, 0, 0, 0),
     '5P:1': (1, 18810, 222, 2361, 2361, 0, 0, 0),
     '5Q:1': (1, 10120, 127, 3763, 3763, 0, 0, 0),
+    '4RC:1': (1, 22825, 1156, 9185, 9185, 0, 0, 0),
 }
 COUNTS = ('row_patterns', 'column_normalized', 'cuts', 'graphs',
           'terminal', 'overlap', 'witness_cut', 'high_assignments')
@@ -61,6 +63,13 @@ for p in PROFILES.values():
     key = (p.x,p.z,tuple(sorted(TYPE_DEGREE[k] for k in p.types)),p.shortage,p.excess)
     INDEX.setdefault(key,[]).append(p)
 COARSE = {key[:3] for key in INDEX}
+NARROW_INDEX = {
+    key: tuple(p for p in choices if p.x in (3, 4) and 'P' not in p.types and p.shortage + p.slack >= 1)
+    for key, choices in INDEX.items()
+}
+NARROW_INDEX = {key: choices for key, choices in NARROW_INDEX.items() if choices}
+NARROW_COARSE = {key[:3] for key in NARROW_INDEX}
+assert sum(map(len, NARROW_INDEX.values())) == 7
 
 
 class Support(NamedTuple):
@@ -191,7 +200,9 @@ def completions(adj, outside):
     yield from add(0)
 
 
-def terminal_options(adj, degrees, mark, maximum_x):
+def terminal_options(adj, degrees, mark, maximum_x, *, index=None, coarse=None):
+    if index is None:
+        index, coarse = INDEX, COARSE
     old = adj[mark]
     blocked = old | (1 << mark)
     for v in vertices(old):
@@ -208,12 +219,12 @@ def terminal_options(adj, degrees, mark, maximum_x):
         z = (chosen & V_MASK).bit_count()
         others = tuple(vertices(chosen & ~(X_MASK|V_MASK)))
         kinds = tuple(sorted(degrees[v] for v in others))
-        if (x,z,kinds) not in COARSE:
+        if (x,z,kinds) not in coarse:
             continue
         crossed = tuple((adj[v] & chosen).bit_count() for v in vertices(ALL ^ chosen ^ (1 << mark)))
         sigma = sum(max(0,2-d) for d in crossed)
         excess = sum(max(0,d-2) for d in crossed)
-        for profile in INDEX.get((x,z,kinds,sigma,excess),()):
+        for profile in index.get((x,z,kinds,sigma,excess),()):
             ambiguous = tuple(v for v in others if degrees[v]==5)
             equal_grade = mask_of(v for v in others if degrees[v]==3)
             for c_set in combinations(ambiguous,profile.types.count('C')):
@@ -340,6 +351,8 @@ def discarded_pairing(adj, supports):
 def run(profile, trace):
     stats = Counter()
     root_width = PROFILES[profile].x
+    # The four-X root uses the established exclusion of broad, deficit-four, and P choices.
+    index, coarse = (INDEX, COARSE) if profile in BROAD else (NARROW_INDEX, NARROW_COARSE)
     for partial, root, outside in root_cuts(profile, stats):
         for adj in completions(partial, outside):
             stats['graphs'] += 1
@@ -349,7 +362,8 @@ def run(profile, trace):
             choices = [(root,)]
             for mark in X[1:]:
                 maximum_x = min(6,9-root_width+root.slack) if root.mask&(1<<mark) else 6
-                options = tuple(s for s in terminal_options(adj, degrees, mark, maximum_x=maximum_x)
+                options = tuple(s for s in terminal_options(adj, degrees, mark, maximum_x=maximum_x,
+                                                            index=index, coarse=coarse)
                                 if compatible(0,root,mark,s))
                 if not options:
                     stats['terminal'] += 1
@@ -371,8 +385,8 @@ def run(profile, trace):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('profile', nargs='?', choices=BROAD)
+    parser.add_argument('profile', nargs='?', choices=TESTED_ROOTS)
     parser.add_argument('--trace', action='store_true')
     args = parser.parse_args()
-    for profile in (args.profile,) if args.profile else BROAD:
+    for profile in (args.profile,) if args.profile else TESTED_ROOTS:
         run(profile,args.trace)
