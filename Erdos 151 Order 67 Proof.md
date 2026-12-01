@@ -11587,7 +11587,7 @@ With exactly one singleton support, its vertex is the unique induced degree-thre
 
 In both cases use the same type and ordinary high-edge enumeration as for ten $R$. At a grade-eight outside type with $c=4$ or $5$, the ordinary low degree is at most $c+2$. Three extra ordinary lows would contain a nonadjacent pair in the triangle-free neighbor link. They would append to the bare eight to give a ten with at most four highs, $B\le66$ and centered excess six, violating floor 63. The total ordinary degree of this type is thus at most its exact ordinary high degree plus $c+2$. All $R$ use the same prefilter and exact marked tests.
 
-At zero singleton supports, the replay checks 50,247 labeled high configurations and none passes. At one singleton support it checks 880,720 and none passes. Thus if there are nine $R$, at least two have a singleton support, meaning each has exactly three high bare neighbors within $R$.
+At zero singleton supports, the replay checks 49,170 labeled high configurations and none passes. At one singleton support it checks 344,511 and none passes. Thus if there are nine $R$, at least two have a singleton support, meaning each has exactly three high bare neighbors within $R$.
 
 ```powershell
 rustc -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighTenNineRCheck.rs -o order67-nine-r.wasm

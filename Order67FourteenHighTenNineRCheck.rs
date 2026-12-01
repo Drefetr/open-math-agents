@@ -240,12 +240,13 @@ fn support_types(ordinary: &Graph, kinds: &[Kind; N], support: &[u8; R_COUNT]) -
     // At this stage no R--R edge has been decided. Retained R anchors
     // contribute their exact types, but the candidate high pools ignore
     // all undecided R--R contacts and may include other old R anchors.
-    let mut seen = 0_u16;
+    let mut seen = 0_u32;
     for (p, &mask) in support.iter().enumerate() {
-        if seen & bit(mask as usize) != 0 {
+        let support_bit = 1_u32 << mask;
+        if seen & support_bit != 0 {
             continue;
         }
-        seen |= bit(mask as usize);
+        seen |= support_bit;
         let old_u = (mask as u16) << R_COUNT;
         let old_r = 4 - size(old_u);
         let full = old_types(kinds, old_u, old_r);
@@ -795,7 +796,7 @@ fn main() {
     if only.is_none() && ceiling == 10 {
         assert_eq!(total.shapes, if one_singleton { 14_419 } else { 1_019 });
         if !census_only {
-            assert_eq!(total.labeled, if one_singleton { 880_720 } else { 50_247 });
+            assert_eq!(total.labeled, if one_singleton { 344_511 } else { 49_170 });
         }
         if !census_only && !volume_only {
             assert_eq!(total.survivors, 0);
