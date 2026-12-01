@@ -14053,6 +14053,320 @@ python order67_fourteen_high_eleven_five_degree_ten_isolate_check.py --six-grade
 
 Thus no isolated eight-spoke high can occur at six grade-ten highs with a $D$.
 
+#### Excluding six degree-ten highs with a six-spoke mark
+
+Continue with six grade-ten highs and a mark $D=(10,6)$.
+The preceding exclusion of $L_8$ gives $c\le7$ everywhere.
+For a $D$ terminal, let $k$ be the chosen number of grade-ten highs.
+The upper bound $54+k$ on the chosen grade sum and the requirement
+$56+e$ give $k\ge2$. Since $\Delta\ge6+k$, the marked budget
+$\Delta+\sigma\le10$ gives $k\le4$.
+
+At $k=2,3$ the possible type multisets and values of $e,\sigma$
+are the sixteen profiles at four or five grade-ten highs. At $k=4$
+all four grade-ten anchors are $D$, both other anchors have $c=7$,
+and $\sigma=0$. The two other grades are in $\{7,8,9\}$ and must
+sum to at least 16. For these supports $e-\sigma=\sum(b-c)-18$.
+This gives the following four additional profiles.
+
+| Other grades | Excess $e$ | Shortage $\sigma$ |
+| --- | ---: | ---: |
+| $7,9$ | 0 | 0 |
+| $8,8$ | 0 | 0 |
+| $8,9$ | 1 | 0 |
+| $9,9$ | 2 | 0 |
+
+Use the same [high-cut replay](Order67FourteenHighElevenDegreeTenCheck.js).
+Complete each marked support with all triangle-free bare graphs on
+the seven unmarked omitted highs. Exactly $5-k$ among those seven
+have grade ten and each must have high bare degree at least four.
+The other unmarked highs have grade bounded above by
+$\min(9,h+7)$, using the absence of $L_8$. At fixed types, the
+probes enumerate every bare-independent support retaining the
+required original spokes, with the bare floor, the marked cap and
+the ordinary incidence bound. An untyped grade is used only to
+relax these bounds. In particular the ordinary costs charge the
+purity of $D$ and of every fixed $A=(9,7)$, and use the general
+ordinary degree ceiling twelve at the other grade-ten highs.
+
+For the purity of $A$, any ordinary nonbare neighbor appends to
+its bare nine. The ten has at most three highs and centered
+excess seven, failing even raw sum 65. An eleven successor retains
+at least six marked lows, so its centered excess is at least six.
+It has at most five high anchors, with raw sum at most 80. To
+reach the floor all five would need grade ten. Their deficit is
+at least ten, above the cap $5+9-6=8$. The appended neighbor
+therefore cannot exist.
+
+There are at least two $D$ by the unique-mark exclusion. For each
+number of $D$ from two through six, the replay rejects every
+grade-ten placement at the fixed-type probes.
+
+| Number of $D$ | Profiles | Cuts | Triangle-free completions | Grade-ten placements tested | Pass fixed-type probes |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 | 941 | 876,599 | 146,186 | 0 |
+| 3 | 10 | 5,409 | 9,889,910 | 2,227,201 | 0 |
+| 4 | 16 | 14,471 | 21,903,071 | 16,966,959 | 0 |
+| 5 | 19 | 26,343 | 28,625,345 | 55,493,802 | 0 |
+| 6 | 14 | 23,770 | 27,139,569 | 60,098,626 | 0 |
+
+~~~text
+node Order67FourteenHighElevenDegreeTenCheck.js --six-degree-ten=2
+node Order67FourteenHighElevenDegreeTenCheck.js --six-degree-ten=3
+node Order67FourteenHighElevenDegreeTenCheck.js --six-degree-ten=4
+node Order67FourteenHighElevenDegreeTenCheck.js --six-degree-ten=5
+node Order67FourteenHighElevenDegreeTenCheck.js --six-degree-ten=6
+~~~
+
+Thus at ordinary independence eleven, in an order-67 counterexample
+with fourteen highs, any $D$ forces at least seven grade-ten highs
+and at least one other $D$.
+
+#### Purity of isolated eight-spoke highs
+
+At ordinary independence eleven and maximum bare grade ten, in the
+presence of $D=(10,6)$, all highs apart from the at most two $L_8$
+have $c\le7$. Every $L_8$ is pure. Indeed, an ordinary nonbare
+neighbor of an $L_8$ would append to its bare eight to give a nine
+with at most one high, raw bound 50 and centered excess six.
+A ten successor has at most three highs, raw bound 65 and centered
+excess at least five. Both orders fail. An eleven successor retains
+at least six original low spokes, so it needs raw sum at least 78.
+Thus it has five highs, as four would give at most 75. This
+requires the appended neighbor to be a high and to survive both
+enlargements, each of which adds two highs without dropping a high.
+
+At five highs their grade sum is at least 48, so at least three
+have grade ten. The deficit cap is at most eight. Five grade-ten
+choices spend at least ten. With exactly three, both remaining
+grades must be nine to reach 48. Equality in the deficit cap
+then forces three $D$ and two $A=(9,7)$. With four grade-ten
+choices the cap forces four $D$ and the other $L_8$. All $D$ and
+$A$ are pure, so the only possible ordinary nonbare neighbor of
+an $L_8$ is the other $L_8$. A single nonbare neighbor cannot
+supply an ordinary triangle witnessing its own nonbare edge.
+This proves purity.
+
+#### Upper restrictions on the number of degree-ten highs at a six-spoke mark
+
+Keep the same assumptions on fourteen highs, ordinary independence
+eleven and a mark $D=(10,6)$, and let $m$ count all grade-ten highs.
+Use the six-high terminal at each $D$, with $\Delta+\sigma\le10$
+and retention of all four original high neighbors. Again $L_8=(8,8)$
+is the only possible zero-deficit high and has no bare high neighbors.
+
+If $m=14$, every terminal selects six grade-ten highs, spending at
+least twelve deficits. For $m=13$, a terminal must select the sole
+lower-grade high and five grade-ten highs. It can fit the deficit
+budget only when the lower high is $L_8$ and the five grade-ten
+choices are all $D$. Then $\Delta=10$ and $\sigma=0$.
+Every bare high neighbor of any $D$ is therefore also $D$.
+Any non-$D$ grade-ten high would be omitted at each such terminal
+and have no bare contact to any selected high. This contradicts
+$\sigma=0$, so all thirteen grade-ten highs are $D$.
+
+At the terminal of a mark $u$ in these thirteen $D$, the five
+grade-ten choices are the four original high neighbors of $u$
+and a fifth $D$, say $v$. The pair $u,v$ is nonadjacent and has
+no common bare high neighbor by independence of the support.
+Any other $D$ outside the bare neighborhood of $u$ and distinct
+from $u,v$ is omitted and needs at least two high crossings.
+If it had no common bare high neighbor with $u$, only $v$ could
+give a crossing, so this is impossible. Hence every $D$ has
+exactly one other $D$ to which it has neither a bare edge nor
+a common bare high neighbor. This symmetric relation would
+pair the thirteen $D$, a contradiction.
+
+For $m=12$ with no $L_8$, the two lower-grade highs must both be
+chosen at each $D$ terminal. With at least five grade-ten highs
+chosen the deficit would be at least eleven. With four selected
+grade-ten highs, the deficit allowance forces four $D$, two
+lower highs of $c=7$, and $\sigma=0$.
+Every bare high neighbor of a $D$ that has grade ten is thus
+another $D$. Suppose a $D$ has a bare edge to either lower
+high. It has at least two grade-ten high neighbors because
+its high bare degree is four. At any such neighbor's terminal
+it would be chosen alongside both lower highs, contrary to
+independence. Thus all bare high edges from $D$ join two $D$.
+
+Every non-$D$ grade-ten high is omitted at a $D$ terminal and
+must see both lower-grade highs, as these are its only possible
+high crossings. Any two such omissions bare-miss each other
+by their common bare neighbors. Hence any non-$D$ grade-ten
+high would have high bare degree two, below the required four.
+All twelve grade-ten highs are therefore $D$. At any $D$ the
+four selected $D$ are exactly its four high bare neighbors.
+They can send a total of twelve bare high contacts to the
+other seven $D$. The two selected lower highs have no such
+contacts, so the required fourteen crossings at those omissions
+are impossible.
+
+For $m\ge11$ there cannot be two $L_8$. A $D$ terminal cannot
+omit both, which would contribute four shortages. The terminal
+selecting just one requires three $D$ and two $A$, by the
+two-isolate profile above. At $m\ge11$ there is at most one
+lower-grade high other than the two isolates. Thus every $D$
+has to select both isolates and four grade-ten highs. The
+selected high bare sum is at most 56, so no bare excess is
+allowed beyond the centered seven at the mark.
+
+Both isolates are entrants in the terminal's low swap, since
+they have no bare high neighbor. They both see the discarded
+low ordinarily, hence bare by purity. For each mark $v$ call
+that low $\ell_v$. It is bare to $v$ and both isolates. If
+another mark's terminal selects $v$, the low $\ell_v$ is
+omitted there because the isolates are chosen. Its three bare
+crossings give a forbidden unit of extra excess. Thus no
+grade-ten choice at a $D$ terminal can itself be $D$. Four
+non-$D$ grade-ten choices already spend twelve deficits.
+This excludes two isolates for $m\ge11$.
+
+Consequently $m\le12$ when a six-spoke grade-ten high exists.
+If $m=12$, exactly one isolated eight-spoke high is required.
+
+#### Excluding twelve degree-ten highs with one isolated eight-spoke high
+
+By the preceding restrictions assume $m=12$, with the pure isolated
+eight-spoke high $x$ and just one other lower-grade high $u$.
+Every $D$ terminal selects $x$. Omitting it would require at least
+five grade-ten anchors and one more positive deficit. There are
+two modes. A terminal selecting $u$ chooses four grade-ten highs,
+at least three of which are $D$. Its unmarked excess is at most
+$b_u-8\le1$. A terminal omitting $u$ chooses five $D$, spends
+all ten deficits, and has no unmarked shortage.
+
+At every $D$ the terminal is a low swap, and $x$ is one entrant.
+The discarded low $\ell_v$ at a mark $v$ is bare to both $v$
+and $x$, and no retained low can meet $x$. Thus $v$ has exactly
+one neighbor in the bare neighborhood $C_x$ of $x$, namely
+$\ell_v$. Every low slot in $C_x$ can be the common neighbor
+of at most two $D$. If three $D$ shared a slot, they would be
+ordinarily independent because they have bare edges to the
+same low. Replacing the slot by the three gives a ten with
+three highs and seven of $C_x$, raw bound 65 against centered
+excess five. An eleven successor needs five highs to reach
+the floor against centered excess at least four. It excludes
+$x$ and has at most one anchor below grade ten, namely $u$.
+Its deficit is at least nine, above the cap $5+9-6=8$.
+
+##### At most six low bare neighbors at the other lower-grade high
+
+If $c_u\le6$, any terminal selecting $u$ also selects four $D$
+and has no shortage by the deficit budget. Thus every grade-ten
+bare high neighbor of a $D$ must be $D$. If any non-$D$ grade-ten
+high existed, it would be omitted at every $D$ terminal and have
+at most one high crossing, from $u$. This contradicts the lack
+of shortage in either mode. All twelve grade-ten highs are $D$.
+
+The set $C_x$ dominates the low class by its independence cap
+eight. If a high missed $C_x$ ordinarily, it would append to
+give a nine with one high. The nine and its ten successors
+fail the raw floor, with at most three highs and at least
+seven original lows through ten. An eleven successor retaining
+at least six original lows needs five highs and deficit at
+most eight. Since $c_u\le6$, any such support requires at least
+ten deficits, even allowing $u$. Thus $C_x$ dominates every high
+as well.
+
+A high $D$ and a private low at the same slot of $C_x$ cannot
+coexist. They are ordinarily nonadjacent because the $D$ edge
+to the slot is bare. Replacing that slot by both gives an
+independent nine with one high and seven retained low spokes.
+Through ten the raw bound is at most 65 against centered excess
+at least four, and the nine has only one high. At eleven there
+must be five highs with at least five retained low spokes, but
+the ten deficits exceed the cap of at most nine. Thus a slot
+occupied by a $D$ has no private low.
+
+The twelve $D$ occupy at least six slots in $C_x$, since there
+are at most two $D$ per slot. A slot with no $D$ has at most
+two private lows. Otherwise their triangle-free link at that
+slot would contain a nonadjacent pair, whose replacement of
+the slot would give an independent nine in the low class.
+There are at most thirteen private highs because $x$ itself
+sees all eight slots. Hence the total number of private
+outsiders is at most $13+2(8-6)=17$.
+
+On the other hand each of the 59 outsiders has at least two
+ordinary contacts into $C_x$ except for the private outsiders,
+which have one, and $x$ contributes six above two. The eight
+anchors have degree sum at most 104. There must therefore be
+at least $2\cdot59+6-104=20$ private outsiders, a contradiction.
+
+##### Seven low bare neighbors at the other lower-grade high
+
+If $c_u=7$ and $b_u=7$, it cannot be selected at a $D$ terminal
+by the raw floor. As an omission its high bare degree zero
+contradicts the shortage condition. Thus $b_u$ is eight or nine.
+
+If every $D$ selects $u$, none can be bare to $u$. Indeed such
+a $D$ would have at least two other $D$ neighbors among its
+four retained high spokes, since its terminal can select at
+most one non-$D$ grade-ten high. At either of those neighbors
+it would be selected alongside $u$, which is impossible.
+In this all-selecting case $x,u$ are therefore the two entrants
+at every $D$, and each $D$ has at least three $D$ neighbors.
+
+For $b_u=8$, the high bare degree of $u$ is one. It cannot be
+omitted because that mode has no shortage. No terminal has any
+unmarked excess. If $\ell_v$ at a $D$ mark $v$ also met $u$
+bare, it would have three bare crossings at a terminal selecting
+$v$, since that terminal also selects $x,u$. Some terminal does
+select $v$, as $v$ has $D$ neighbors. Thus every $\ell_v$ is an
+ordinary nonbare neighbor of $u$. Two distinct such lows are
+ordinarily independent in $C_x$. Appending both to the bare
+eight of $u$ gives ten with one high, raw at most 55 against
+centered excess five. An eleven successor has at most three
+highs and retains at least six original lows, also failing
+with raw at most 70. There is at most one distinct $\ell_v$,
+which holds at most two $D$, whereas every terminal has at
+least three $D$ other than its mark.
+
+It remains that $u=A=(9,7)$ and is pure. If every $D$ selects
+$u$, each $\ell_v$ is then bare to $v,x,u$. Any such terminal
+selects at least three $D$. At their discarded lows it spends
+at least three units of unmarked excess, counted with
+multiplicity if several use the same discarded low. Its
+unmarked excess allowance is at most one. Thus some $D$
+omits $u$.
+
+Let $R$ consist of the two bare high neighbors of $u$. At every
+terminal omitting $u$, the shortage is zero, so both members
+of $R$ are chosen and are $D$. Both members of $R$ select $u$
+at their terminals by retention. Let $B$ be the $D$ marks
+omitting $u$ and let $Q$ be the remaining $D$ outside $R$ and
+$B$. Each member of $B$ keeps four old $D$ and adds one new
+$D$ alongside $x$. It chooses both $R$, so it sees at least one
+of $R$ bare. No two members of $B$ are bare neighbors, because
+a $B$ cannot choose another $B$ alongside both $R$. No member
+of $Q$ is bare to $R$, since its terminal chooses $u$.
+
+At every $Q$ terminal both $x$ and $u$ are entrants, so each
+$\ell_q$ for $q\in Q$ is bare to $q,x,u$. Any terminal
+selecting $u$ can choose at most one $Q$, since each chosen
+$Q$ costs a unit of bare excess at its discarded low, above
+the two contacts from $x,u$. Therefore the bare graph on $Q$
+has maximum degree one.
+
+At a terminal of $B$, the five chosen $D$ are all in $R\cup Q$,
+since a $B$ cannot be chosen alongside both $R$. Any omitted
+$Q$ would see at most one chosen high, as it misses $R$, sees
+at most one $Q$, and misses $x$ bare. This contradicts zero
+shortage. Hence the five chosen $D$ are exactly $R\cup Q$.
+Each of them is from the mode selecting $u$, and has at most
+one non-$D$ grade-ten neighbor. A non-$D$ grade-ten omission
+needs at least two contacts from these five $D$, so there are
+at most two non-$D$ grade-ten highs. Since there are twelve
+grade-ten highs in total, $|B|\ge5$. The four old high mates
+at every $B$ are in $R\cup Q$, requiring at least twenty
+bare edges into that five-set. Each of the two $R$ can send
+at most three of those edges because it sees $u$, and each of
+the three $Q$ can send at most four. This gives at most eighteen,
+a contradiction.
+
+Therefore a six-spoke grade-ten mark at independence eleven
+requires between seven and eleven grade-ten highs.
+
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 
 Assume fourteen highs and ordinary independence $\alpha$ equal to twelve or thirteen. Use the local floors 74, 84 and 95 at orders eleven, twelve and thirteen, and the predecessor bound $c\le8$. For a high support write $\Delta=\sum(8-c)$ over its vertices. The cap at order $n$ with $t$ selected highs is $5n+28+t-\Delta$, reduced by $r$ for $r$ retained low spokes of a marked omitted high. All bare degrees are at most $\alpha$ because bare neighborhoods are independent.

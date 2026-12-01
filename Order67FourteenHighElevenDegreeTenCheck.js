@@ -12,7 +12,13 @@ const W = [7, 8, 9, 10, 11, 12, 13];
 const MARK = 0;
 const chosen = [1, 2, 3, 4, 5, 6];
 const hFloor = {9: 52, 10: 63, 11: 74};
+const args = process.argv.slice(2);
+const countArg = args.find(arg => /^--(?:five|six)-degree-ten=/.test(arg));
+const totalDegreeTen = countArg === undefined ? 4 : countArg.startsWith('--five') ? 5 : 6;
+const dGoal = countArg === undefined ? 0 : Number(countArg.split('=')[1]);
+const terminalTenCap = totalDegreeTen === 6 ? 4 : 3;
 const types = [[8, 6], [8, 7], [9, 5], [9, 6], [9, 7], [10, 4], [10, 5], [10, 6]];
+if (totalDegreeTen === 6) types.unshift([7, 7]);
 const available = [];
 const rows = [];
 const toggleEdge = (u, v) => {
@@ -21,7 +27,7 @@ const toggleEdge = (u, v) => {
 };
 
 function typeProfiles(position, current, b, d, lambda, h, tens) {
-  if (b + (6 - current.length) * 10 < 56 || d > 10 || lambda > 2 || tens > 3) return;
+  if (b + (6 - current.length) * 10 < 56 || d > 10 || lambda > 2 || tens > terminalTenCap) return;
   if (current.length === 6) {
     for (let excess = 0; excess <= b - 56; excess++) {
       const shortage = excess - h + 18;
@@ -65,7 +71,7 @@ function probe(mark, degree, b, pure, cost) {
         for (const u of vertices[retained]) additions &= ~adj[u];
         const floor = n === 8 ? 0 : hFloor[n];
         function exact(support, t) {
-          if (isD && vertices[support].filter(v => b[v] === 10).length > 3) return false;
+          if (isD && vertices[support].filter(v => b[v] === 10).length > terminalTenCap) return false;
           let sum = 5 * (n - t) - centered;
           let cap = 5 * n + 28 + t - r - floor;
           let ordinary = centered;
@@ -104,11 +110,6 @@ function probe(mark, degree, b, pure, cost) {
   }
   return false;
 }
-
-const args = process.argv.slice(2);
-const countArg = args.find(arg => arg.startsWith('--five-degree-ten='));
-const totalDegreeTen = countArg === undefined ? 4 : 5;
-const dGoal = countArg === undefined ? 0 : Number(countArg.split('=')[1]);
 
 function ordinaryCaps(b, h, fixed) {
   const known = v => v <= 6 || fixed.includes(v);
@@ -172,7 +173,7 @@ function labeledGraph(profile, stat, grade) {
     }
     const ds = vertices[ALL].filter(v => grade[v] === 10 && degree[v] === 4);
     if (dGoal && ds.length !== dGoal) return;
-    if (ds.length === 5) {
+    if (totalDegreeTen === 5 && ds.length === 5) {
       const mask = ds.reduce((acc, v) => acc | nibble(v), 0);
       if (ds.every(v => !(adj[v] & mask)) || ds.some(v => pop[adj[v] & mask] >= 3)) return;
     }
@@ -357,11 +358,21 @@ const expectedFiveLabels = [
     7: 4831980, 8: 1600060, 12: 4643181, 14: 173384, 15: 1969692,
   },
 ];
-if (totalDegreeTen === 5) assert.ok(Number.isInteger(dGoal) && dGoal >= 1 && dGoal <= 5);
+const expectedSixTotals = [
+  [1, 105, 58_590, 8_423],
+  [4, 941, 876_599, 146_186],
+  [10, 5_409, 9_889_910, 2_227_201],
+  [16, 14_471, 21_903_071, 16_966_959],
+  [19, 26_343, 28_625_345, 55_493_802],
+  [14, 23_770, 27_139_569, 60_098_626],
+];
+
+if (countArg !== undefined) assert.ok(Number.isInteger(dGoal) && dGoal >= 1 && dGoal <= totalDegreeTen);
 typeProfiles(0, [], 0, 0, 0, 0, 0);
-assert.equal(available.length, expectedFour.length);
+assert.equal(available.length, totalDegreeTen === 6 ? 20 : expectedFour.length);
 const active = args.filter(arg => arg !== '--dump' && arg !== countArg).map(Number);
 for (const i of active) assert.ok(Number.isInteger(i) && i >= 0 && i < available.length);
+const sixTotals = {profiles: 0, cuts: 0, graphs: 0, labels: 0};
 for (const [i, profile] of available.entries()) {
   if (active.length && !active.includes(i)) continue;
   const fixedDs = 1 + profile.current.filter(k => types[k][0] === 10 && types[k][1] === 6).length;
@@ -372,11 +383,17 @@ for (const [i, profile] of available.entries()) {
     excess: profile.excess, shortage: profile.shortage}));
   if (totalDegreeTen === 4) {
     assert.deepEqual([stat.cuts, stat.graphs, stat.labels, stat.residue], expectedFour[i]);
-  } else {
+  } else if (totalDegreeTen === 5) {
     const [cuts, graphs] = expectedFour[i];
     const residue = dGoal === 5 && i === 12 ? 62 : 0;
     assert.deepEqual([stat.cuts, stat.graphs, stat.labels, stat.residue],
       [cuts, graphs, expectedFiveLabels[dGoal - 1][i], residue]);
+  } else {
+    assert.equal(stat.residue, 0);
+    sixTotals.profiles++;
+    sixTotals.cuts += stat.cuts;
+    sixTotals.graphs += stat.graphs;
+    sixTotals.labels += stat.labels;
   }
 }
 const {labels, exact} = exactTypes(rows);
@@ -384,7 +401,7 @@ assert.equal(exact.length, rows.length);
 if (totalDegreeTen === 4) {
   assert.equal(labels, rows.length * 4096);
   for (const row of exact) checkResidual(row, assert);
-} else {
+} else if (totalDegreeTen === 5) {
   assert.equal(labels, rows.length * 1024);
   for (const row of exact) {
     const tens = vertices[ALL].filter(v => row.grade[v] === 10);
@@ -393,6 +410,11 @@ if (totalDegreeTen === 4) {
     assert.ok(tens.every(v => pop[row.graph[v]] === 4 && pop[row.graph[v] & tenMask] === 2));
     assert.ok(vertices[ALL ^ tenMask].every(v => row.grade[v] === 9 && pop[row.graph[v]] === 2));
   }
+} else {
+  assert.equal(labels, 0);
+  assert.equal(exact.length, 0);
+  if (!active.length) assert.deepEqual(Object.values(sixTotals), expectedSixTotals[dGoal - 1]);
+  console.log(JSON.stringify({sixSpokeCount: dGoal, ...sixTotals}));
 }
 console.log(JSON.stringify({exactLabels: labels, exactProjections: exact.length}));
 if (args.includes('--dump')) for (const row of exact) console.log(JSON.stringify(row));
