@@ -11,6 +11,7 @@ const modes = new Map([
   ["append", {order: 12, lost: 0, entrants: 1}],
   ["swap-high", {order: 12, lost: 1, entrants: 2}],
   ["swap-low-one", {order: 12, lost: 0, entrants: 1, lostLow: 1}],
+  ["swap-low-two", {order: 12, lost: 0, entrants: 2, lostLow: 1}],
 ]);
 const bit = vertex => 1 << vertex;
 const positive = value => Math.max(0, value);
@@ -253,7 +254,7 @@ function generate(mode, output) {
         const [a, b] = optional[position];
         if (adj[a] & adj[b]) return;
         const next = forcedA ? tested.map((bits, i) => bits & masks[position][i]) : tested;
-        if (next.some(bits => bits === 0)) return;
+        if (forcedA && next.some(bits => bits === 0)) return;
         edge(adj, a, b);
         complete(position + 1, next);
         edge(adj, a, b);
