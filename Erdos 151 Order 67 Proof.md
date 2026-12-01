@@ -12983,6 +12983,94 @@ python order67_fourteen_high_ten_five_spoke_two_check.py
 
 Both matching-label replays give 4,692 high graphs after the structural checks, 4,692 passing the optimistic P inequalities, 74,448 exact grade assignments passing the P inequalities, and 324 passing every relaxed growth probe. The first leaf test excludes 276 rows. The unique near-leaf support excludes the remaining 48. There are no surviving graded high graphs. The two-seven-spoke branch at fourteen highs is excluded when every degree-ten high has type P, by this check and the earlier exclusions for $m=3,4,5,6,7$.
 
+###### Nine degree-ten highs and no seven-spoke high
+
+Continue with the five-spoke degree-ten setup at order 67 and ordinary independence ten. There are fourteen highs, maximum bare degree ten, and no high with seven or more low bare neighbors. Exactly nine highs have degree ten, all of type $P=(10,5)$. Write $P$ for these nine vertices and $U=H\setminus P$ for the five other highs. The following check uses only the high bare graph and the effective bare-ten floor 63.
+
+For $p\in P$, let $S_p$ be its five high bare neighbors and $e_p=|S_p\cap U|$. For $u\in U$, put $k_u=d_b(u,P)$, $\lambda_u=d_b(u,U)$, and let $c_u$ be its low bare degree. Write $I=\sum_p e_p=\sum_u k_u$, $D_p=\sum_{u\in S_p\cap U}(c_u-5)$, $D=\sum_pD_p$, and $L=\sum_u k_u\lambda_u$. For an omitted high $v\notin S_p\cup\{p\}$, write $k_{v,p}=|N_b(v)\cap S_p|$.
+
+**Necessary high cut inequalities**
+
+The bare ten at $p$ retains all five bare lows of $p$. Its marked bound requires
+
+\[
+\sum_{v\in H\setminus(S_p\cup\{p\})}(2-k_{v,p})_+\le D_p.
+\]
+
+The raw bound uses a maximum sum 25 at the five low spokes and excess eight at the mark. It requires
+
+\[
+\sum_{v\in H\setminus(S_p\cup\{p\})}(k_{v,p}-2)_+
+\le 4-\sum_{u\in S_p\cap U}(10-b_u)\le4-e_p.
+\]
+
+Here the five selected high grades sum to $50-\sum(10-b_u)$. In particular $e_p\le4$ and $D\ge0$. The parity of the P degree sum $45-I$ forces $I$ to be odd.
+
+Each $u\in U$ occurs as an omitted high at $9-k_u$ P stars. Its high crossing counts across those stars can be summed by its high neighbors. Any P neighbor of $u$ has no crossing to $u$ because the high graph is triangle-free. Therefore the total number of high crossings, counted over the pairs $(p,u)$ where $u$ is omitted at p, is
+
+\[
+\sum_{p\in P}e_p(5-e_p)+\sum_{u\in U}k_u\lambda_u=5I-\sum_p e_p^2+L.
+\]
+
+Let $R$ be the total of $(k_{u,p}-2)_+$ across these pairs. The summed high shortage caused by U is $90-7I+\sum_p e_p^2-L+R$. It is at most $D$ by the marked bounds. In particular,
+
+\[
+\sum_p e_p^2+R\le D+7I+L-90. \tag{1}
+\]
+
+When the P graph and a candidate mask $K_u=N_b(u)\cap P$ are specified, the contribution at $u$ to $R$ is bounded below by
+
+\[
+\sum_{p\in P\setminus K_u}(|N_b(p)\cap K_u|-2)_+.
+\]
+
+The bound counts only high crossings through P, so it can be checked before the other masks are assigned.
+
+**Exhaustive high graph check**
+
+At fixed high degrees take $c_u=\min(6,9-k_u-\lambda_u)$, and hence $b_u=\min(9,6+k_u+\lambda_u)$. Both P-star inequalities and (1) only get weaker with larger $c_u$, so it is sufficient to check these optimistic grades. Enumerate each triangle-free $U$ graph up to isomorphism, each $k_u$ from zero to $9-\lambda_u$ up to its automorphisms, and each sorted $e$ in $[0,4]^9$ satisfying parity, sum $I$, $D\ge0$, and (1) with $R$ omitted. Then enumerate the triangle-free P graphs of degrees $5-e_p$, retaining one graph up to permutations preserving the degree sequence.
+
+For each P graph, its known crossings at omitted P already have to satisfy the raw excess cap at every P. The cross graph is specified by choosing a $k_u$-subset of P for each $K_u$. Each $K_u$ must be independent in P, masks at adjacent U must be disjoint, and every $p$ belongs to exactly $e_p$ masks. The check applies the lower bound on $R$ to these masks and tests both displayed P-star inequalities in each complete high graph. A step completing the P graph can fix the full future neighbor set at its first unprocessed vertex. The edge to any future endpoint requires no common earlier neighbor; later edges also have to satisfy that criterion. It gives exactly the triangle-free completions with the specified degrees.
+
+The [bit-mask check](Order67FourteenHighTenFiveSpokeNoSevenCheck.js) and [set-based check](order67_fourteen_high_ten_five_spoke_no_seven_check.py) each enumerate 14 triangle-free U graphs up to isomorphism and 26 allowable cross-degree profiles up to U automorphisms. The eleven degree sequences give 128,322 labeled P graphs after sorting $e$, and 126 classes under $e$-preserving permutations. Of these, 276 complete masks pass the preliminary excess bounds, all with sequence $(1,1,1,1,2,2,2,2,3)$. No mask passes both P-star inequalities at every P. This excludes nine P when there are no seven-spoke highs.
+
+Run `node Order67FourteenHighTenFiveSpokeNoSevenCheck.js --detail` and `python order67_fourteen_high_ten_five_spoke_no_seven_check.py` from the research workspace. The detail mode lists the number of degree sequences, P graphs, and cross completions for the individual rows.
+
+###### Eight degree-ten highs and no seven-spoke high
+
+Use the same hypotheses as the preceding nine-P check, with $|P|=8$ and $|U|=6$. The two local P-star inequalities are unchanged. For arbitrary $m=|P|$ the total number of pairs consisting of a P star and an omitted U vertex is $m(14-m)-I$. The crossing sum is still $5I-\sum_p e_p^2+L$. Thus the aggregate necessary inequality is
+
+\[
+\sum_p e_p^2+R\le D+7I+L-2m(14-m).
+\]
+
+At $m=8$ the subtractive constant is 96, and the P degree sum $40-I$ forces I even. As before each $e_p$ is from zero to four. Enumerate the local ceilings $c_u=\min(6,9-k_u-\lambda_u)$, exactly the possible triangle-free P and U graphs up to degree-preserving labels, and triangle-free crossing masks with the required degrees. The same mask excess bound applies. This screen needs no low-edge assumptions beyond the bare-ten floor.
+
+Run `node Order67FourteenHighTenFiveSpokeNoSevenCheck.js --m8 --detail` and `python order67_fourteen_high_ten_five_spoke_no_seven_check.py --m8` from the research workspace. There are 38 triangle-free U graphs up to isomorphism, 240 cross-degree profiles up to each U graph's automorphisms, 21 sorted P degree sequences, and 19,606 P graphs before the prescribed degree-preserving relabelings (100 after). The preliminary screens admit 99,770 complete cuts. None passes both local P-star inequalities at every P.
+
+###### Seven degree-ten highs and no seven-spoke high
+
+Use the same setup as in the nine-P case with $|P|=7$ and $|U|=7$. The two local P-star inequalities remain unchanged. The summed U shortage and the exact local marked bounds imply
+
+\[
+R_U+Q_P\le D+7I+L-98-\sum_p e_p^2,
+\]
+
+where $R_U$ sums unmarked excess at U across the P stars, and $Q_P$ sums the high crossing shortages at omitted P in those stars. Indeed the total shortage is $98-7I+\sum e_p^2-L+R_U+Q_P$, and must not exceed $D$. The subtractive constant is $2|P||U|=98$. All seven P degree sum constraints are encoded by the P graph itself, whose degrees are from one through five, so $e_p=5-d_P(p)$ is from zero through four.
+
+Enumerate the triangle-free graphs on seven vertices independently for each side. For P, first discard any graph whose P-only common-neighbor excess at some P star exceeds $4-e_p$. For U take the optimistic grades $c_u=\min(6,9-k_u-\lambda_u)$ and $b_u=c_u+k_u+\lambda_u$, as in the nine-P check. Enumerate the possible $k_u$ up to automorphisms of U, requiring $D\ge0$ and a P representative with the same incidence total I and with $\sum_p e_p^2\le D+7I+L-98$. This can be pruned by separately maximizing the remaining contributions to D and $W=D+7I+L$ for each remaining sum of cross degrees. The independent maxima are upper bounds even when attained by different suffixes.
+
+The cross graph is specified by independent P masks $K_u$ of sizes $k_u$, disjoint whenever their U vertices are adjacent. Each P vertex belongs to exactly $e_p$ masks. For a partial assignment, each assigned mask gives the same lower bound on $R_U$ as in the nine-P check, using only crossings through P. For an unordered nonadjacent pair $p,q\in P$, both directions contribute to $Q_P$. Its final number of common high neighbors is bounded above by the number already known, plus $\min(e_p^{\rm rem},e_q^{\rm rem})$ from unassigned U masks. Taking twice the positive shortage below two from this optimistic common-neighbor count gives a lower bound on the pair's contribution to $Q_P$. Add these bounds together and apply the displayed aggregate inequality. At each P star the final $D_p$ cannot exceed its current contribution plus its remaining cross degree, since $c_u-5\le1$. The replays reject a partial cut if this upper bound is already negative. Finally apply both original local P-star inequalities to each completed cut.
+
+There are 107 triangle-free seven-vertex graphs up to isomorphism. Of these, 68 have all P degrees in the permitted range and 67 pass the P-only excess screen. There are 1,243 allowable profiles up to U automorphisms and 11,986 complete cuts after the preliminary bounds. None passes both local P-star inequalities at all P. This excludes seven P at zero seven-spoke highs using the bare-ten bounds alone.
+
+The set-based replay constructs a complete triangle-free atlas with the Python standard library. It starts with the empty graph, adds one vertex with each independent neighbor set, and removes graphs with the same exact canonical form. This covers all cases because deleting a vertex of a triangle-free graph leaves a smaller triangle-free graph and its omitted neighbors independent. For the canonical form, it considers every ordering within successive degree classes and takes the least adjacency code along with the sorted degrees. This identifies precisely labeled graphs related by a degree-preserving isomorphism. The bit-mask replay checks the same bounds using that atlas.
+
+```text
+python order67_fourteen_high_ten_five_spoke_seven_check.py
+python order67_fourteen_high_ten_five_spoke_seven_check.py --atlas | node Order67FourteenHighTenFiveSpokeSevenCheck.js
+```
+
 ### Degree eleven at ordinary independence eleven with fourteen highs
 
 Assume fourteen highs and ordinary independence eleven. The ordinary independence bound gives $b\le11$, and the earlier low-anchor reduction gives $c\le8$. A high of type $(11,8)$ fails at its maximum bare eleven, since the three highs and eight lows give $B\le73$. A high of type $(11,7)$ also fails there, since four highs and seven lows give $B\le79$ against centered excess nine. Thus the envelope $b+c\le18$ holds.
@@ -13186,6 +13274,56 @@ node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-eleven-four-s
 node Order67FourteenHighElevenFourSpokeTypedCheck.js order67-eleven-four-spoke.txt order67-eleven-four-spoke-models.json
 node Order67FourteenHighElevenFourSpokeOrdinaryCheck.js order67-eleven-four-spoke-models.json
 ```
+
+### No eight-spoke degree-nine high at independence eleven with fourteen highs
+
+The preceding exclusions give maximum bare degree ten and \(c\le8\), with no \((10,8)\). Here \(b\) is bare degree and \(c\) is the number of low bare neighbors of a high. The bare ten of \((10,7)\) has at most three highs and \(B\le65\) against centered excess eight. Its eleven successor has at most five highs and \(B\le80\) against centered excess at least seven. Both fail the corresponding local floors 63 and 74, excluding \((10,7)\). In this section write \(Y=(9,8)\) and \(D=(10,6)\). Then \(b+c\le16\) except at \(Y\).
+
+The bare nine of a \(Y\) has one high and \(B\le50\). At its ten successor, \(B\le65\) from at most three highs, against centered excess at least six. At eleven, a support of at most four highs gives \(B\le75\) against centered excess at least five. Thus its terminal is an eleven with exactly five highs. Both moves swap an old low for two highs, retaining the unique old high spouse and exactly six old lows. The high bare sum must be at least \(74+5-30=49\). The marked bound is \(\Delta+\sigma\le8\), with \(\Delta=\sum(8-c)\) over the five chosen highs and \(\sigma\) the sum of shortages below two at the unmarked outside highs. The five types are four \(D\) and one \(Y\), by the [five-anchor arithmetic](Order67HighTerminals.lean). The four degree-ten anchors cost at least two deficits each, and all five cannot have degree ten. With four of degree ten, the fifth needs grade nine and spends zero deficits. Hence \(\Delta=8\) and \(\sigma=0\). The high crossing total is \(4\cdot4+1=17\), with one edge to the marked \(Y\) and exactly two to each of the other eight omitted highs. Any additional \(Y\), or a high \((8,8)\), would be omitted and have fewer than two high contacts. Thus the assumed \(Y\) implies exactly two \(Y\) and no \((8,8)\). All other highs have \(c\le7\).
+
+For a \(D\), the bare ten has four highs and \(B\le70\) against excess eight. An eleven with at most five highs has \(B\le80\) against centered excess at least seven. Its terminal is therefore an eleven with six highs, reached by swapping a low for two highs. The four original high neighbors are all retained, together with five old lows. For each candidate high support, the raw lower bound on its high bare sum is \(56+e\), where \(e\) is the sum of the unmarked high excesses above two. Its deficit bound is \(\Delta+\sigma\le10\).
+
+Choose the first \(Y\) and an exact terminal support for it. This selects the second \(Y\) and four distinct \(D\), forming a bare-independent set. Let \(W\) be the eight highs outside the chosen five and the first \(Y\).
+
+- If the two \(Y\) are bare adjacent, each vertex of \(W\) sees two of the four selected \(D\), and each \(D\) sees four vertices of \(W\).
+- Otherwise the first \(Y\) sees a selected \(D\), label it the first \(D\). The second \(Y\) has its unique bare spouse \(w\in W\). This spouse must have type \(D\), by the terminal structure at the second \(Y\). The column of \(w\) has one edge into the selected \(D\), together with its edge to the second \(Y\). Its column accounts for one of the three \(W\)-neighbors of the first \(D\) or one of the four \(W\)-neighbors of another selected \(D\). The other seven \(W\) each see two selected \(D\).
+
+Enumerate the multiset of two-contact columns and the distinguished single column in the unpaired case. This covers every cut up to renaming the vertices with interchangeable roles. The other edges are inside \(W\) and cannot give a bare triangle. In the unpaired case require \(w\) to have high bare degree four, and test a terminal at the second \(Y\) that selects its spouse, the first \(Y\), and three more possible \(D\), with all eight other omitted highs having two contacts. In the paired case the first support with the two \(Y\) exchanged serves as this second test. For each completion test the \(D\) inequalities at every fixed \(D\). A support at \(D\) consists of its four high neighbors and two more highs with no bare edge in the support. With high degree \(d\) fixed, use the most favorable possible \(b=\min(10,7+d,\lfloor(16+d)/2\rfloor)\) at each non-\(Y\). The test only gets weaker when this upper grade raises the raw bare sum and lowers \(8-c=8+d-b\). Thus no exact grade enumeration is needed.
+
+The two replays give the same counts.
+
+| Relationship of the two \(Y\) | Cuts | Triangle-free completions | Pass the second \(Y\) | Pass all fixed \(D\) |
+| --- | ---: | ---: | ---: | ---: |
+| Paired | 15 | 203,712 | 203,712 | 0 |
+| Unpaired | 36 | 102,912 | 864 | 0 |
+
+```text
+node Order67FourteenHighElevenEightSpokeCheck.js
+python order67_fourteen_high_eleven_eight_spoke_check.py
+```
+
+This excludes \(Y=(9,8)\), so \(b+c\le16\) for every high when there are fourteen highs and the ordinary independence number is eleven.
+
+### Six-spoke degree-ten highs at independence eleven with fourteen highs
+
+Use the preceding bound \(b+c\le16\) at every high. Let \(D=(10,6)\), let \(A=(9,7)\), and let \(L_8=(8,8)\), which is isolated in the high bare graph. At any \(D\), the terminal eleven has six highs, retains all four original high neighbors and five original low neighbors, and reaches high bare sum at least \(56+e\). Here \(e\) is the sum of the unmarked high crossing excesses above two. For each selected high let \(\delta=8-c\) and \(\lambda=16-b-c\), so \(b=8+\delta-\lambda\). With \(\Delta=\sum\delta\), \(\Lambda=\sum\lambda\), and unmarked crossing shortage \(\sigma\), the two tests give
+\[
+\Delta\ge8+\Lambda+e,\qquad \Delta+\sigma\le10,\qquad
+\Lambda+e+\sigma\le2.
+\]
+Also \(D\) is pure. An ordinary nonbare neighbor would append to its bare ten, giving an eleven with at most five highs and centered excess eight, below the raw floor.
+
+**At most two isolated \(L_8\) when a \(D\) occurs.** At most one \(L_8\) can be omitted at a \(D\) terminal because each such omission costs two units of \(\sigma\). At most two can be selected because none is an original high neighbor of \(D\). Suppose there are three. Each \(D\) terminal selects two of them as entrants. The four original high neighbors must all have bare degree ten, since the six grades must sum to at least 56. The third \(L_8\) spends the whole two-unit allowance, forcing \(\Lambda=e=0\) and exactly two contacts to every other unmarked omitted high. In particular the four old high neighbors have type \(D\). Applying this at each \(D\), no \(D\) has a bare high neighbor of another type. Any non-\(D\) high outside the three isolated vertices would then have zero high contacts to the four selected \(D\), impossible. There are eleven \(D\). They induce a triangle-free four-regular graph in which any nonadjacent pair has exactly two common neighbors.
+
+Fix a mark in this graph. Its four neighbors are independent, and each of the six remaining vertices sees a pair among them. Any pair of the four neighbors has the mark as one common neighbor and exactly one of the six as its other common neighbor. The six pairs thus occur once each. Edges among the six require disjoint pairs, so each of the six has at most one neighbor in that set. Its degree is at most three, contradicting four-regularity.
+
+**Exactly three degree-ten highs when a \(D\) occurs.** Each \(D\) terminal needs at least two grade-ten highs, because with only one the high sum is at most \(10+5\cdot9=55\). Thus there are at least three grade-ten highs counting the mark. If there are exactly three, a \(D\) terminal chooses both other grade-ten highs and four grade-nine highs. The six grades sum to 56, so there is no unmarked excess.
+
+There cannot be three \(D\). Each pair among the three is selected together at the terminal of the third, so all three miss each other. Their four old high neighbors are disjoint across the three marks because each terminal contains both other \(D\). Twelve old high neighbors would be needed outside the three marks, where only eleven highs exist. Nor can an \(L_8\) occur in this case. It cannot be selected at any \(D\) terminal, so its shortage of two forces every selected anchor to have \(\lambda=0\). Both other grade-ten highs would be \(D\).
+
+Suppose there are exactly two \(D\) and let \(p\) be the third degree-ten high. The two terminals force \(p\) bare nonadjacent to both \(D\) and to all their old grade-nine neighbors. The old grade-nine neighbor sets of the two \(D\) are disjoint because the opposite \(D\) is selected at each terminal. If the two \(D\) miss each other, \(p\) misses eight old grade-nine highs and the two \(D\), leaving only three possible bare high neighbors. It needs at least five since \(c_p\le5\). If the two \(D\) are adjacent, each has three old grade-nine neighbors. This leaves exactly five possible high neighbors for \(p\), so \(c_p=5\) and \(p\) sees all five. At either \(D\) terminal the extra grade-nine entrant must come from those five or from the opposite three old grade-nine neighbors. In the first case it sees the selected \(p\), and in the second it sees the selected opposite \(D\). Both contradict independence.
+
+Thus with exactly three degree-ten highs and a \(D\), only one is \(D\). The other two are selected at its terminal and contribute at least one unit each to \(\Lambda\). Equality in the two-unit allowance forces those two to have \(c=5\), the other four chosen highs to be \(A\), and every unmarked omitted high to have precisely two bare contacts.
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 

@@ -472,4 +472,59 @@ theorem twice_card_sum_le_pool_and_overlaps {ι α : Type*}
     rw [Nat.mul_sub_one] at hMul
     omega
 
+/-- The five high anchors of the eleven-set reached from a nine-spoke mark with
+eight low neighbors consist of four degree-ten highs and one degree-nine high. -/
+theorem five_high_support_of_bare_sum_and_low_sum (b c : Fin 5 → ℕ)
+    (hB : ∀ i, b i ≤ 10) (hC : ∀ i, c i ≤ 8)
+    (hTen : ∀ i, b i = 10 → c i ≤ 6)
+    (hBareSum : 49 ≤ ∑ i, b i) (hLowSum : 32 ≤ ∑ i, c i) :
+    ∃ k, b k = 9 ∧ c k = 8 ∧ ∀ i, i ≠ k → b i = 10 ∧ c i = 6 := by
+  classical
+  have hEnvelope (i : Fin 5) : b i + c i ≤ 17 := by
+    by_cases hb : b i = 10
+    · have hc := hTen i hb
+      omega
+    · have := hB i
+      have := hC i
+      omega
+  obtain ⟨k, hk⟩ : ∃ k, b k + c k = 17 := by
+    by_contra! hNo
+    have hSum := sum_le_sum (s := (univ : Finset (Fin 5))) (fun i _ =>
+      show b i + c i ≤ 16 by have := hEnvelope i; have := hNo i; omega)
+    have hConst : (∑ _ : Fin 5, (16 : ℕ)) = 80 := by decide
+    rw [sum_add_distrib, hConst] at hSum
+    omega
+  have hb : b k = 9 := by
+    have hbk := hB k
+    have hck := hC k
+    by_cases h : b k = 10
+    · have hc := hTen k h
+      omega
+    · omega
+  have hc : c k = 8 := by omega
+  have hBPoint (i : Fin 5) : b i ≤ if i = k then 9 else 10 := by
+    split <;> rename_i hi
+    · simp [hi, hb]
+    · exact hB i
+  have hBareCap : (∑ i : Fin 5, if i = k then (9 : ℕ) else 10) = 49 := by
+    fin_cases k <;> decide
+  have hBOther (i : Fin 5) (hi : i ≠ k) : b i = 10 := by
+    by_contra h
+    have hStrict := sum_lt_sum (s := (univ : Finset (Fin 5))) (fun j _ => hBPoint j)
+      ⟨i, mem_univ _, by simp only [if_neg hi]; have := hB i; omega⟩
+    rw [hBareCap] at hStrict
+    omega
+  have hCPoint (i : Fin 5) : c i ≤ if i = k then 8 else 6 := by
+    split <;> rename_i hi
+    · exact hC i
+    · exact hTen i (hBOther i hi)
+  have hLowCap : (∑ i : Fin 5, if i = k then (8 : ℕ) else 6) = 32 := by
+    fin_cases k <;> decide
+  refine ⟨k, hb, hc, fun i hi => ⟨hBOther i hi, ?_⟩⟩
+  by_contra h
+  have hStrict := sum_lt_sum (s := (univ : Finset (Fin 5))) (fun j _ => hCPoint j)
+    ⟨i, mem_univ _, by simp only [if_neg hi]; have := hTen i (hBOther i hi); omega⟩
+  rw [hLowCap] at hStrict
+  omega
+
 end Erdos151.Order67
