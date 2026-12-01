@@ -1,0 +1,91 @@
+[
+  {
+    "weights": {
+      "low-count-upper": 1,
+      "c-11-lower": 1,
+      "c-13-lower": 1,
+      "retained-1-3585": 1,
+      "retained-2-3585": 1,
+      "retained-3-3585": 1,
+      "retained-4-3585": 1,
+      "retained-5-3585": 1,
+      "retained-6-3585": 1,
+      "retained-7-3585": 1,
+      "retained-8-3585": 1,
+      "retained-9-7198": 1,
+      "retained-10-8928": 1
+    },
+    "negative_bound": -16
+  },
+  {
+    "weights": {
+      "low-count-upper": 1,
+      "c-11-lower": 1,
+      "c-13-lower": 1,
+      "retained-1-3585": 1,
+      "retained-2-3585": 1,
+      "retained-3-3585": 1,
+      "retained-4-3585": 1,
+      "retained-5-3585": 1,
+      "retained-6-3585": 1,
+      "retained-7-3585": 1,
+      "retained-8-3585": 1,
+      "retained-9-13358": 1
+    },
+    "negative_bound": -11
+  },
+  {
+    "weights": {
+      "low-count-upper": 1,
+      "exclusive-1": 1,
+      "exclusive-2": 1,
+      "exclusive-3": 1,
+      "exclusive-4": 1,
+      "c-12-lower": 1,
+      "c-13-lower": 1,
+      "retained-5-5633": 1,
+      "retained-6-5633": 1,
+      "retained-7-5633": 1,
+      "retained-9-11294": 1,
+      "retained-10-4832": 1,
+      "retained-11-4832": 1
+    },
+    "negative_bound": -12
+  },
+  {
+    "weights": {
+      "low-count-upper": 1,
+      "c-0-lower": 1,
+      "exclusive-1": 1,
+      "exclusive-2": 1,
+      "exclusive-3": 1,
+      "exclusive-5": 1,
+      "c-6-lower": 1,
+      "retained-4-3585": 1,
+      "retained-7-3585": 1,
+      "retained-9-13358": 1,
+      "retained-10-2768": 1,
+      "retained-11-13600": 1,
+      "retained-12-2768": 1,
+      "retained-13-3585": 1
+    },
+    "negative_bound": -13
+  },
+  {
+    "weights": {
+      "low-count-upper": 1,
+      "c-11-lower": 1,
+      "c-13-lower": 1,
+      "retained-1-3585": 1,
+      "retained-2-3585": 1,
+      "retained-3-3585": 1,
+      "retained-4-3585": 1,
+      "retained-5-3585": 1,
+      "retained-6-3585": 1,
+      "retained-7-3585": 1,
+      "retained-9-13358": 1,
+      "retained-10-2896": 1
+    },
+    "negative_bound": -11
+  }
+]

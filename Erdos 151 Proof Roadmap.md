@@ -91,8 +91,8 @@ At exactly fourteen highs the remaining ordinary independence numbers range from
 
 | Independence | Verified restrictions |
 |---|---|
-| Ten | The largest bare degree is nine or ten. At largest degree nine, there are at least one and at most eight five-spoke degree-nine highs, and a six-spoke degree-nine high is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. If there are zero, one or two seven-spoke highs, the count of degree-ten highs is at most nine, eight or five respectively. Three or four seven-spoke highs are excluded. |
-| Eleven | Any degree-eleven highs form an ordinary independent set and have three or four low bare neighbors. |
+| Ten | The largest bare degree is nine or ten. At largest degree nine, there are at least one and at most eight five-spoke degree-nine highs, and a six-spoke degree-nine high is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. If there are zero, one or two seven-spoke highs, the count of degree-ten highs is at most nine, seven or two respectively. Three or four seven-spoke highs are excluded. |
+| Eleven | The largest bare degree is at most ten. |
 | Twelve or thirteen | The largest bare degree is at most eleven. Every degree-eleven high has at least three low bare neighbors. |
 
 The written reductions continue through the remaining fourteen-high cases and the cases with more highs. The Lean files certify several reductions and counting inequalities. For a checked theorem at order 67, the finite enumerations also need a proved encoding, a completeness argument for the cases and a checked replay in Lean.

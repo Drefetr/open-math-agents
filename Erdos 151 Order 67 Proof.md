@@ -12724,6 +12724,214 @@ Write A for q's four P neighbors and B for the four other P besides q. Each A ha
 
 Together with the earlier subcases, the remaining large-count limits in the all-P branch are $m\le9$ at g=0, $m\le8$ at g=1, and $m\le5$ at g=2.
 
+###### Excluding eight degree-ten highs in the one-seven-spoke case
+
+Continue with the five-spoke degree-ten setup with fourteen highs, ordinary independence ten, $g=1$ and $m=8$. Every degree-ten high is $P=(10,5)$. Let $Z$ be the one seven-spoke high, let $U$ be the five other highs outside P and Z, and write $T=(9,6)$. The notation $D_p=\sum_{s\in S_p}(c_s-5)$ refers to the allowance for high crossing shortages and added bare excess at the bare ten of a P vertex p.
+
+**The seven-spoke high has a P center**
+
+If Z is isolated among highs, the sum of its shortages over the eight P stars is 16, while each of the five U can contribute at most three to $\sum_P D_p$. Suppose instead that it is V with its single high neighbor $u\in U$. The summed-shortage inequality requires
+
+\[
+16\le \sum_{w\in U}(c_w-5+k_w)d_P(w),
+\]
+
+where only u has $k_u=1$. Its possible contribution is at most four, and each other U gives at most three. Equality requires u to have c=6 and two P neighbors, and the other four to have c=6 with three P neighbors each. All are T and have no bare edges to each other. There are exactly fourteen P–U edges. Each of the two P neighbors of u must take at least one U at its star, as the omitted V gives shortage one. Each of the other six P must take at least two U, since the omitted V is unhit. Equality forces one U at each of the first two P and exactly two U at each of the other six. These allowances are used entirely by the V shortage. At a P that misses u, the omitted u needs two high crossings. Its only available neighbors in that star are its two P neighbors, since V is omitted. Thus all six P that miss u must see both of its P neighbors, whose P degrees are four. This is impossible.
+
+Consequently V has a P center q. Put $d=d_P(q)$, so $2\le d\le4$, and define $A=N_b(q)\cap P$ and $B=P\setminus(A\cup\{q\})$. They have orders $d$ and $7-d$. At a leafless P in A, the V costs one high shortage, and at one in B it costs two. Positive allowance there comes only from neighbors in U with c=6. Thus there are at least $d+2(7-d)=14-d$ positive P–U incidences from the seven leafless P. Since each c=6 member of U has at most three P neighbors, at least four of U have c=6.
+
+**Summing the high shortages at U**
+
+Write $e_p=d_b(p,U)$, $k_u=d_P(u)$, and $\lambda_u=d_b(u,U)$. Put $I=\sum_Pe_p=\sum_Uk_u$, $L=\sum_Uk_u\lambda_u$, and $D=\sum_U(c_u-5)k_u$. The P degree sum is $39-I$, even, so I is odd. Also $e_q=4-d$. Each $u\in U$ is omitted from $8-k_u$ P stars. Counting its high crossings in these stars by its common neighbors is valid because a P adjacent to u cannot share a bare high neighbor with it. The crossings summed over U are
+
+\[
+\sum_{p\in P} e_p d_P(p)+L = 5I-\sum_p e_p^2-e_q+L.
+\]
+
+Thus the summed shortage at U is at least $80-7I+\sum e_p^2+e_q-L$. The total allowance is $D+2$ because V is selected only at q, and the V already spends $14-d$ of it. We obtain
+
+\[
+D\ge12-d,\qquad D+7I+L\ge96-2d+\sum_p e_p^2. \tag{1}
+\]
+
+**Exactly four six-spoke highs in U**
+
+Let w be the fifth member of U, of low bare degree $c\le5$, and let $k=d_P(w)$. Write $J$ for the sum of the P degrees of the four six-spoke members, so $J\le12$ and $D=J-(5-c)k$. If $c=5$ then $k\le4$ by its bare degree cap nine. If $c\le4$, the inequality $D\ge12-d$ gives $k\le d\le4$. Thus $I=J+k\le16$, and its odd parity gives $I\le15$.
+
+If $d=2$, the leafless positive incidences number at least twelve. The center must take two U neighbors, at least one of c=6. This exceeds the capacity of twelve. At $d=3$, one has $J\ge11$, and when $J=11$ the center must choose w, so $k\ge1$. Hence only $I=13,15$ are possible. At $d=4$, $J\ge10$ and the possible I are 11, 13 and 15.
+
+For each fixed I and d the minimum square sum in (1) is obtained by making the seven leafless values $e_p$ as equal as possible (any two values differing by two can be brought closer to reduce the sum of squares). The center value is fixed at $4-d$. For the four c=6 members, their contribution to L is at most $\sum k_u(3-k_u)$, at most four, two, and zero when $J=10,11,12$, respectively. The fifth contribution is at most $k\min(4,9-c-k)$. If $J=12$, its four highs have no spare high degree and there can be no U–U edge. If $(J,k)=(11,4)$, the bound $D\ge12-d$ forces $c=5$, so w and three of the four six-spoke highs have no spare high degree, which again gives no U–U edge. The remaining comparisons are as follows.
+
+| $d$ | $I$ | Allowed $(J,k)$ | Upper $D+7I+L$ over those pairs | Lower $96-2d+\sum e_p^2$ |
+| ---: | ---: | --- | ---: | ---: |
+| 3 | 13 | $(11,2),(12,1)$ | 110 | 113 |
+| 3 | 15 | $(11,4),(12,3)$ | 117 | 119 |
+| 4 | 11 | $(10,1),(11,0)$ | 95 | 107 |
+| 4 | 13 | $(10,3),(11,2),(12,1)$ | 110 | 113 |
+| 4 | 15 | $(11,4),(12,3)$ | 117 | 121 |
+
+For the $(J,k)=(11,2)$ rows, $D\ge12-d$ implies $c\ge4$, so $L\le2+6$. For $(J,k)=(10,3)$ it forces $c=5$, so $L\le4+3$. The displayed upper bounds use $D\le J$ and the saturated cases of L above. Each fails (1).
+
+**All five members of U have six spokes**
+
+Now $D=I\le15$ and $L\le3I-\sum k_u^2\le3I-I^2/5$. As $\sum e_p^2\ge I$, (1) implies $10I-I^2/5\ge96-2d\ge88$. This is impossible for $I\le11$. For $I=13$, the least possible $\sum k_u^2$ is 35 (distribution $3,3,3,2,2$), so $L\le4$. The left side of (1) is at most $8\cdot13+4=108$, while the right side is at least $88+23=111$. Hence $I=15$. Each U is T with three P neighbors, and there are no bare edges inside U. At $d=2$ the right side of (1) is at least $92+29=121$, above 120. At $d=4$, $e_q=0$ and the minimum square sum on the other seven P is 33, giving at least 121 again. Thus $d=3$. The square sum is at most 30 by (1), odd by parity, and at least 29 by averaging. Equality 29 with $e_q=1$ forces all seven leafless P to have $e_p=2$. The bare P graph is 3-regular on eight vertices.
+
+Here $|A|=3$ and $|B|=4$. The set A is independent and each of its vertices sees q and two B. Thus B has exactly three internal bare edges. The triangle-free graph on those four vertices with three edges is a star or a path. The sole T $u$ adjacent to q has two other P neighbors, both in B and nonadjacent to one another. At q the high sum is $3\cdot10+8+9=47$, permitting at most one unit of unmarked bare excess. If B is a star, u must see two of its leaves, each of which already has two A contacts. This gives two surplus contacts, impossible.
+
+Thus B is the path $b_1-b_2-b_3-b_4$. The A–B pairs are necessarily $a_1$ seeing $\{b_1,b_3\}$, $a_2$ seeing $\{b_1,b_4\}$, and $a_3$ seeing $\{b_2,b_4\}$: these are the only independent B pairs, and the two internal B vertices each require exactly one A contact. The pair $\{b_1,b_4\}$ is unavailable for u as both endpoints already have two A contacts. Reversing labels if needed, u sees $\{b_1,b_3\}$. The omitted $b_1$ spends q's sole permitted excess, so no other T can select all three A as bare neighbors. Nor can it select a triple entirely in B (a path on four has independence two). Each of the other four T therefore meets both parts. A needs six incidences across their four triples, so exactly two triples use one A and two B. Only two such triples exist: $\{a_1,b_2,b_4\}$ and $\{a_3,b_1,b_3\}$. Vertices $b_1,b_4$ cannot occur in a triple with two A because each misses only one A. Since $b_4$ still needs two T incidences and $b_1$ needs one after counting u, the one-A triples must occur at least three times, a contradiction.
+
+This excludes eight P when there is one seven-spoke high. The proof uses only the analytic inequalities above.
+
+###### Excluding five degree-ten highs in the two-seven-spoke case
+
+Continue with the five-spoke degree-ten setup with ordinary independence ten and fourteen highs. Here $g=2$ and $m=5$. Let P be the five degree-ten highs of type $(10,5)$, Z the two seven-spoke highs, and U the other seven highs. Each Z has at most one bare high neighbor, and if it has one it is $V=(8,7)$. A seven-spoke leaf is said to have its center at its bare high neighbor. Let $k_u$ count the Z leaves centered at u, and let $K=\sum_{p\in P}k_p$.
+
+**Two direct exclusions and the finite split**
+
+Bare 46 at every P star implies $d_P(p)\ge1+k_p$. If both leaves are centered at the same P vertex q, its five high neighbors are exactly three P and both V. Since there are five P, some P p misses q. The two omitted V are unhit in its star, so its marked allowance gives $\eta'_p\le1$. It has one P mate and four c=6 high spokes, all T by raw 46, and every omitted non-Z high needs at least two crossings at its star. The omitted q can see at most the sole P mate, a contradiction.
+
+If both Z are isolated among highs or are neighbors only of each other, they each send no crossing to any P star and together spend at least 20 shortage units. Each c=6 member of U contributes at most three to the total allowance, and members with c≤5 contribute nonpositively. Thus all seven U would need c=6 and their total P incidence $I$ would be at least 20. As each has at most three P neighbors, $I\le21$. The P degree sum $25-I$ is even, hence $I=21$. That sum would then be four, impossible since each of five P has a P mate.
+
+The remaining center configurations, up to labels, are:
+
+- One V centered in U, with the other Z isolated.
+- Two V centered at the same U.
+- Two V centered at distinct U.
+- One V centered at P, with the other Z isolated.
+- One V centered at P and the other V centered at U.
+- Two V centered at distinct P.
+
+**Enumerating the necessary bare cuts**
+
+Label the P vertices 0 through 4, Z as 5 and 6, and U as 7 through 13. Within each template the centers and all Z high edges are fixed. Enumerate every triangle-free graph on P with $1+k_p\le d_P(p)\le 5-k_p$. Its cross rows require exactly $5-d_P(p)-k_p$ U neighbors. Each U column is its bare neighborhood M in P; M must be independent in the P skeleton. A U column with P degree $h=|M|$ and $k_u$ attached Z has low bare degree at most $\min(6,9-h-k_u)$.
+
+The summed seven-spoke shortage inequality is
+
+\[
+\sum_{u\in U}(c_u-5+k_u)d_P(u)\ \ge\ 20-4K-\sum_{p\in P}k_p d_P(p).
+\]
+
+Indeed, the total Z shortage over all P stars is $20-2K-\sum_{z\in Z\text{ with a center}}d_P(\mathrm{center}(z))$. The total allowance is $2K+\sum_{u\in U}(c_u-5)d_P(u)$. Use each U column's optimistic $c_u$ to test this inequality. Its contribution is always at most three if $k_u=0$, and at most four otherwise. For the latter use $d_P(u)\le9-c_u-k_u$ and the product $(c_u+k_u-5)(9-c_u-k_u)\le4$ when its first factor is positive. These upper bounds on remaining column contributions may also be used during enumeration.
+
+For a complete crossing cut, any still possible bare U–U edge joins two columns with disjoint known high neighborhoods. The preliminary test allows all such edges simultaneously to bound the number of possible high crossings, even if that supergraph contains triangles. Let $h_0,h_1$ be the known and possible high degrees at u in U, and give it the independent optimistic ceilings $b_u\le\min(9,6+h_1)$ and $c_u\le\min(6,9-h_0)$. At each P mark, use $\sum_{s\in S_p} b_s-E_{\rm known}\ge46$ and $\sum_{s\in S_p}(7-c_s)+\sigma_{\rm known}\le10$. Here $E_{\rm known}$ is the sum of known unmarked high excess beyond two and $\sigma_{\rm known}$ is the total shortage below two at the other omitted highs even with all possible edges. These are upper relaxations of the two bare-ten constraints. Every actual graph passes both.
+
+There is one surviving cut. Complete its optional U–U edges in every triangle-free way with bare high degrees at most nine in U, then reevaluate the same ceilings using the exact high degrees for $h_0=h_1$. For a completed high graph the marked test is equivalently $\sum_{s\in S_p}(c_s-5)\ge\sigma_p$. The optimistic c values are enough: reducing the actual low degrees can only tighten the marked requirement. Thus a zero pass count eliminates this cut without enumerating any exact low degrees or low edges.
+
+**Two replays**
+
+The JavaScript script `Order67FourteenHighTenFiveSpokeFiveCheck.js` reduces the P skeleton under permutations preserving its P center classes, and then uses the skeleton stabilizer on the crossing masks. U columns are a multiset inside each class of equal $k_u$. Permuting these columns may exchange the paired Z leaves and preserves every test. The same-outside case has a singleton column of $k_u=2$, and the distinct-outside case has two columns of $k_u=1$. The Python script `order67_fourteen_high_ten_five_spoke_five_check.py` keeps all P labels, uses set adjacency, and applies the marked ceiling alone, including during the preliminary cut filter. This independent replay also eliminates every template.
+
+| Centers | Canonical P graphs | Crossing cuts | Preliminary passes | U completions | Final passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| U and isolated | 7 | 0 | 0 | 0 | 0 |
+| Same U | 7 | 0 | 0 | 0 | 0 |
+| Distinct U | 7 | 25 | 0 | 0 | 0 |
+| P and isolated | 12 | 120 | 0 | 0 | 0 |
+| P and U | 12 | 627 | 0 | 0 | 0 |
+| Distinct P | 12 | 207 | 1 | 1,600 | 0 |
+
+The Python replay gives these counts with the looser preliminary check:
+
+| Centers | Labeled P graphs | Crossing cuts | Preliminary passes | U completions | Final passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| U and isolated | 237 | 0 | 0 | 0 | 0 |
+| Same U | 237 | 0 | 0 | 0 | 0 |
+| Distinct U | 237 | 1,845 | 0 | 0 | 0 |
+| P and isolated | 137 | 1,730 | 39 | 10,752 | 0 |
+| P and U | 137 | 9,963 | 303 | 134,784 | 0 |
+| Distinct P | 82 | 1,690 | 337 | 500,908 | 0 |
+
+Run `node Order67FourteenHighTenFiveSpokeFiveCheck.js` and `python order67_fourteen_high_ten_five_spoke_five_check.py` from the repository root. The Python replay uses only the standard library.
+
+This excludes $m=5$ at g=2.
+
+###### Excluding four degree-ten highs in the two-seven-spoke case
+
+Continue with the five-spoke degree-ten setup with ordinary independence ten, fourteen highs, $g=2$, and $m=4$. The four degree-ten highs are $P=(10,5)$; Z consists of the two seven-spoke highs and U of the other eight highs. Let $k_x$ count the seven-spoke leaves at x, and $K=\sum_{p\in P}k_p$. We call $(9,6)$ type T, $(9,5)$ type R, and $(8,7)$ type V. Every P is pure. All bounds concern the ambient bare graph unless marked ordinary.
+
+**Equal centers at P or no seven-spoke connection to other highs**
+
+If both V are centered at one P q, its entire high neighborhood is the two V and three other P. The latter are mutually nonadjacent, hence each has q as sole P mate. Each therefore chooses four grade-nine U at its bare ten, by raw 46. There can be no unmarked bare excess at such a star. Two of those U four-sets intersect in at most one, because the other P mate of q already has one crossing through q and cannot get more than two. The three four-sets consequently have union at least $12-3=9$, exceeding $|U|=8$.
+
+Suppose both Z are bare-isolated among highs or are bare adjacent only to each other. They then use at least 16 summed high-shortage units at P stars. With $I$ the total P–U incidence, their total allowance is $D=\sum_{u\in U}(c_u-5)d_P(u)\le I\le16$, since every P has at least one P mate and there is no P–Z edge. Thus all P have exactly one P mate, making two disjoint P edges. Every P has four U neighbors of c=6, all T by raw 46. Two P at either edge choose disjoint U four-sets, so those sets partition U. In particular every U vertex is T and has exactly two P neighbors, one from either P edge. Its third high neighbor is in U, making a matching on U between complementary P-neighbor sets. At each P star the two unhit Z spend the whole high shortage allowance, and the high bare sum is exactly 46. Thus the other P edge has both endpoints each seeing exactly two of the four selected U. Each possible P-neighbor pair for a T is therefore used by two U vertices.
+
+Every T is pure: any nonbare ordinary extra neighbor appends to its bare nine, producing a ten with at most four highs and centered bare excess seven. Reaching 63 requires four degree-ten anchors, including the new neighbor. A degree-ten high is pure, so it cannot be that nonbare neighbor. Now fix a T u. Its bare nine contains two P and its T mate, so the ordinary cost at the three highs and the center is $4+4+5+7>19$. It needs a ten successor. The successor cannot have at most four highs, because P has ordinary independence at most two and the high sum at four anchors is at most 38, insufficient against centered excess at least six. It therefore has five highs, retains all three original highs, and retains five of the six low spokes. If no Z is selected, its high deficit is seven and both omitted Z supply shortage two, exceeding allowance ten. Both isolated Z selected would fail the raw sum, and a bare-adjacent pair cannot both be selected. Thus the five highs consist of the two retained P, two T, and one Z. The new T must have the same complementary P mask as the retained T mate, by independence from the retained P. The opposite two P each get three crossings, one from their selected P mate and two from the selected T. Moreover the other T with u's own P mask sees the two retained P and its T mate, also selected. This gives at least three unmarked excess units. With one Z the high sum is at most 46, so there are at most two such units available above the center's six. This excludes the isolated or paired Z cases.
+
+**The remaining six templates**
+
+The unresolved leaf placements are the same six templates as in the five-degree-ten proof above: U and isolated, same U, distinct U, P and isolated, P and U, distinct P. The two (g=2,m=4) replays enumerate exactly the P graph and every permitted multiset of P-neighbor masks of U. Each P has at least $1+k_p$ P neighbors, exactly five total bare high neighbors, and exactly $k_p$ Z neighbors. The U columns are independent subsets of P. The summed Z shortage gives the same column bonus condition with 16 instead of 20 on its right side:
+
+\[
+\sum_{u\in U}(c_u-5+k_u)d_P(u)\ge16-4K-\sum_{p\in P}k_p d_P(p).
+\]
+
+For each complete cut, all remaining possible bare high edges lie inside U between pairs with disjoint known high neighborhoods. Use the same optimistic $b,c$ ceilings and the simultaneous raw and marked ten inequalities as in the five-P check. Complete the optional U edges with no bare triangles and high bare degree at most nine in U, then retest the P budget with the exact high degrees. The surviving high graphs are checked at all exact grades up to their ceilings, imposing the ordinary budget at the P star and testing growth of every non-P bare neighborhood.
+
+For the growth test, a state consists of an independent high mask, the total order, and a lower bound r on the number of original low bare spokes retained. Allow one-vertex extension or replacement of one anchor by two private vertices. At a low replacement r decreases by at most one; at a high replacement erase the chosen high anchor. All new highs need only be compatible with the retained highs in the bare graph, and unspecified low incidences are relaxed. The state knows both r and its intersections with the original high bare neighbors. After an increase from initial order $b$ to n it also retains at least $2b-n$ original bare neighbors, giving additional centered excess if larger. Orders at most seven cannot be local: the ordinary degree sum would be at least $2(67-n)-2n>13n$. At order eight use ordinary allowance two; at local nine or maximum ten use ordinary allowance 19 or 36 and the raw and marked bare floors. The tests count only selected high intrinsic costs and bare-known excess. A pure P costs four; a pure T costs five; other grade-nine highs have ordinary degree at most eleven and cost at least two. At bare degree eight with at most two bare high neighbors, two nonadjacent extras would produce a ten whose at most four high anchors have bare sum at most 38 (any grade-ten anchor is old, as its edge could not be nonbare). Centered bare excess six makes that impossible. Thus ordinary degree is at most ten there, and the intrinsic cost is at least three. Other types may be charged zero.
+
+**The final leaf argument**
+
+Every growth survivor contains only P, T, R, and V. All its ordinary high-to-low edges are bare. For P and T use purity. A nonbare ordinary low at V would give a nine with one high, and then a ten with at most three highs and at least five centered excess, both failing. The exact R in every growth survivor has fewer than four P among its four bare high neighbors. A nonbare ordinary low there would append to a bare nine, giving a ten with four original highs and centered bare excess seven. The bare floor would require high sum 40, which is impossible unless all four are P.
+
+For a V v in each surviving row, let s be its sole bare high neighbor. The replay tests all bare-independent high supports consisting of s and three other highs, as candidates for a ten retaining at least five of v's bare lows. It uses the weakest retention r=5, centered bare excess four, and all other known high crossings. No support passes either selected V probe in the canonical replay. The independent labeled replay rejects every surviving row by at least one such failed probe. Here s always has bare grade nine or ten.
+
+Fix a failed V probe and put $J=C_v+s\subseteq G-v$. This independent eight dominates $G-v$: an extension would make nine with at most two highs and all the original eight bare neighbors of v. That nine cannot be local. Its ten successor with at most three highs fails raw against at least five centered excess; with four highs it would retain s and at least six $C_v$, contradicting the failed probe. The ordinary private count at J must therefore satisfy $q_J\ge2\cdot58-(7\cdot12+d_G(s)-1)=33-d_G(s)\ge22$. This uses the one deleted edge to v at each anchor and $d_G(s)\le11$.
+
+At any low anchor, two nonadjacent private lows would give nine with one high, and then ten with at most three highs retaining at least five old marked lows. Both fail raw. So their low holders form a clique of order at most two. If a slot has both a high and a low holder, the two are nonadjacent, since the high-to-anchor edge is bare. Their swap gives nine with two highs. It cannot be local; a ten with at most three highs again fails raw, and one with four highs must retain s and at least five marked lows, contradicting the failed probe. Finally an all-high fiber is ordinarily independent because every high-to-anchor edge is bare, and an independent triple would give a direct four-high ten retaining s and six marked lows. Thus every low slot has at most two holders. The high slot cannot contain an independent triple, as replacing s by that triple gives a ten with at most three highs and all seven marked lows. For a pure P parent this caps the whole slot at two. For a grade-nine parent, there are at most two nonbare extras (their extra link is a clique by ordinary independence ten and is triangle-free), and its bare holders are isolated within the fiber. Without an independent triple this slot has at most three holders. Therefore $q_J\le14+3=17$, contradicting its lower bound. No ordinary graph completion or low-incidence check is needed.
+
+**Replay record**
+
+Run `node Order67FourteenHighTenFiveSpokeFourCheck.js --dump` into a log and `node Order67FourteenHighTenFiveSpokeFourGradesCheck.js LOG`. The exhaustive upper cut pass, with canonical P and cross relabeling, and its exact grade and leaf tests give:
+
+| Centers | Canonical cut count | Preliminary passes | U completions | Upper passes | Exact grade passes at P | Growth passes | Final passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U and isolated | 19 | 1 | 256 | 4 | 4 | 0 | 0 |
+| Same U | 36 | 1 | 256 | 4 | 4 | 0 | 0 |
+| Distinct U | 93 | 3 | 768 | 14 | 14 | 14 | 0 |
+| P and isolated | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| P and U | 129 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Distinct P | 23 | 1 | 14,068 | 14 | 14 | 10 | 0 |
+
+The independent `python order67_fourteen_high_ten_five_spoke_four_check.py` replay keeps P labels and implements set adjacency, exact grading, growth and the final leaf check. It gives 2,958 crossing cuts and 41,960 triangle-free high completions, followed by 256 exact grade passes, 152 growth passes, and zero final passes. This excludes $g=2,m=4$.
+
+```powershell
+node Order67FourteenHighTenFiveSpokeFourCheck.js --dump > order67-five-spoke-four.jsonl
+node Order67FourteenHighTenFiveSpokeFourGradesCheck.js order67-five-spoke-four.jsonl
+python order67_fourteen_high_ten_five_spoke_four_check.py
+```
+
+###### Excluding three degree-ten highs in the two-seven-spoke case
+
+Assume the order-67, ordinary independence-ten setting with fourteen highs. The maximum bare degree is ten. All degree-ten highs are pure of type $P=(10,5)$, where the second coordinate is the number of low bare neighbors. There are exactly three such highs and exactly two seven-spoke highs, each of type $(7,7)$ or $V=(8,7)$. In particular, those of type $V$ have just one high bare neighbor. Write $Z$ for the two seven-spoke highs and $U$ for the nine other highs after removing $P$ and $Z$. Vertices in $U$ have bare degree at most nine.
+
+For an independent set, let $B$ denote its sum of bare degrees and $E$ the sum, over vertices outside it, of bare contacts above two. Use the effective floors $B-E\ge 63$ for an independent ten and $B-E\ge 52$ for a local independent nine. A local independent set dominates the graph and has clique ordinary private fibers. A nonlocal independent set extends by appending a vertex or replacing one anchor by two nonadjacent vertices with that sole ordinary contact. Either move gains at most two high anchors and drops at most one original anchor.
+
+**The three degree-ten highs form a path**
+
+For each $P$ vertex $x$, its ten bare neighbors are ordinary independent and contribute a centered excess of eight at $x$. Its five low spokes contribute at most 25 to $B$, so its five high spokes must contribute at least 46. Let $k_x$ count the high spokes in $Z$ and $d_P(x)$ the high spokes in $P$. Their bare sum is at most $45-k_x+d_P(x)$, so $d_P(x)\ge 1+k_x$. The bare graph on the three $P$ is triangle-free and has minimum degree one, hence is a path $p-q-r$. Neither endpoint hosts a $V$ leaf and $q$ hosts at most one.
+
+The high bare neighbors of $p$ are $q$ and four vertices $A_p\subset U$, each of bare degree nine by the required sum 46. Similarly those of $r$ are $q$ and four vertices $A_r\subset U$, each of bare degree nine. These exact high sums leave no excess beyond the centered eight. In the bare ten at $p$, the omitted vertex $r$ sees $q$ and all of $A_p\cap A_r$, so $|A_p\cap A_r|\le 1$. Thus their union has size at least seven. A high bare neighbor of $q$ in $U$ cannot lie in either set, since that would make a triangle through the bare edge $pq$ or $qr$.
+
+If $q$ hosts no $V$ leaf, it needs three neighbors in $U\setminus(A_p\cup A_r)$, a set of size at most two. Hence $q$ hosts one $V$ leaf $v$, and its remaining two bare high neighbors outside $P\cup\{v\}$ are exactly $U\setminus(A_p\cup A_r)$. In particular $|A_p\cup A_r|=7$.
+
+**Four high anchors near the seven-spoke leaf**
+
+Let $C_v$ be the seven bare low neighbors of $v$. An independent ten retaining $q$ and at least five vertices of $C_v$ cannot use exactly four highs. In fact it cannot use either $p$ or $r$ because it contains $q$, and $v$ itself is omitted. The low part contributes at most 30 to $B$, the high part at most $10+3\cdot9=37$, and the retained neighbors of $v$ give $E_v\ge4$. The effective floor 63 forces equality in all three bounds and no additional excess. Thus its other three highs all have bare degree nine. They lie in $A_p\cup A_r$: $Z$ has bare degree at most eight, and each of the two $U$ outside the union is adjacent to $q$. Both omitted endpoints already have a bare contact to $q$, so at most one of the three chosen highs can lie in each of $A_p,A_r$, to avoid extra excess. Three distinct choices from their union are impossible.
+
+**The ordinary private count at the leaf**
+
+In $G-v$ the set $J=C_v\cup\{q\}$ is an independent eight. It dominates. Otherwise an extension by a missed vertex produces a nine with at most two highs, $B\le 55$, and $E_v=6$. Such a nine is nonlocal by the floor 52. A successor of size ten has at most four highs and retains at least seven old bare neighbors of $v$, giving $E_v\ge5$. At most three highs gives $B\le65$, a contradiction. If it has four highs, it must retain $q$ and at least six vertices of $C_v$, excluded above. The dominating eight $J$ therefore has at least $2\cdot58-(7\cdot12+9)=23$ ordinary private vertices in $G-v$: the 58 outsiders must each contribute one ordinary incidence if private and at least two otherwise, and the eight anchors lose their edge to $v$, with $q$ of ordinary degree ten in $G$ and all other anchors of degree at most thirteen.
+
+The private fiber at $q$ is independent because $q$ is pure. It has size at most two: three holders could replace $q$ to produce an independent ten with seven old bare lows of $v$ and at most three highs, against $B\le65$ and $E_v\ge5$.
+
+At a low anchor $a\in C_v$ its private fiber is triangle-free, by $K_4$-freeness. It has ordinary independence at most two. Three independent holders could replace $a$ to produce a ten retaining $q$ and six $C_v$, with at most four highs. At most three highs again contradict the floor, and exactly four were excluded above.
+
+The low holders in such a fiber form a clique, and every high holder sees every low holder ordinarily. Indeed, a nonadjacent low pair or mixed pair could replace $a$ to produce a nine retaining $q$ and six $C_v$ and using at most two highs. It has $B\le55$, $E_v\ge5$, so is nonlocal. A ten successor would retain at least five $C_v$, and hence have $E_v\ge3$ even if $q$ is dropped. At most three highs gives $B\le65$, a contradiction. Exactly four highs is possible only from a mixed pair with no high anchor dropped, so it keeps $q$ and at least five $C_v$, again excluded.
+
+There are at most two low holders per low fiber. A fiber with two low holders admits no high holder, since the anchor and the three holders would give $K_4$. A fiber with one low holder admits at most two high holders, which are pairwise nonadjacent because they share the low holder in a triangle-free fiber. A fiber with zero low holders has size at most five, by $R(3,3)=6$ and its ordinary independence bound. It follows that each low fiber has size at most $2+(3/5)h_a$, where $h_a$ counts its high holders.
+
+There are twelve highs other than $v,q$. Four of them are bare neighbors of $q$ and therefore cannot be private to any low anchor of $J$. Consequently the total number of ordinary private vertices in $G-v$ is at most $2+14+\lfloor(3/5)\cdot8\rfloor=20<23$, a contradiction. The case with exactly three $P$ and two seven-spoke highs is excluded.
+
 ### Degree eleven at ordinary independence eleven with fourteen highs
 
 Assume fourteen highs and ordinary independence eleven. The ordinary independence bound gives $b\le11$, and the earlier low-anchor reduction gives $c\le8$. A high of type $(11,8)$ fails at its maximum bare eleven, since the three highs and eight lows give $B\le73$. A high of type $(11,7)$ also fails there, since four highs and seven lows give $B\le79$ against centered excess nine. Thus the envelope $b+c\le18$ holds.
@@ -12877,6 +13085,56 @@ If a $Y$ remains when degree eleven occurs, there are three $Y$ and at least two
 At $(9,7)$, an ordinary nonbare neighbor would append to its bare nine, giving ten with at most three highs and raw cap 68 against centered excess seven. Its eleven successor has at most five highs, at least six original bare lows, and centered excess at least six. Through four highs the raw cap is 79. At five highs the marked deficit allowance is eight and $b\le8+(8-c)$ on highs, so the high grade sum is at most 48 and the raw cap is 78. Both fail, proving purity at $(9,7)$.
 
 At $(10,6)$, a nonbare append gives eleven with at most five highs and six retained lows, and centered excess eight. At five highs the same deficit bound gives raw cap 78, and fewer highs give cap at most 79. Thus $(10,6)$ is pure. An extra ordinary low at $(10,5)$ would similarly give eleven with five highs, five retained lows and deficit allowance nine. Its raw cap is 79 against centered excess eight. Hence every ordinary low edge at $(10,5)$ is bare.
+
+#### Excluding a three-spoke degree-eleven high at independence eleven
+
+Suppose $p=(11,3)$. Let $S$ be its eight old high bare neighbors and $W$ the five other highs. All old high types satisfy $b\le10,c\le7$ and the global envelope is 16. Every old $(8,7)$ has only bare ordinary low edges. A nonbare low append gives a nine with at most one high and raw cap 51 against centered excess six. At ten keeping $p$ requires three chosen highs, all with grade eleven to attain raw cap 68. They spend at least thirteen deficits against allowance twelve. Losing $p$ leaves at most two highs. At eleven retaining $p$ permits at most five highs and keeps at least five marked lows. Using $b\le8+(8-c)$ for the high sum and a two-unit improvement at $p$ gives raw cap 77, below floor 74 plus centered excess at least four. If $p$ is omitted, at most four highs and at least six retained lows give raw cap 74. Thus the nonbare append is impossible.
+
+An old $s=(10,6)$ has its bare ten as terminal. Any eleven with at most five highs fails the marked sum and excess bounds. An eleven with six highs retains its four original high neighbors and five lows, so it selects $p$ and all five $W$. The $W$ grade sum must reach 45 and their deficit is at most five. This requires equality in the envelope for each $W$, exact grade sum 45 and no unmarked crossing shortages or excess. The $W$ have ten high incidences into $S$, three at $s$ and exactly one at each of its seven companions, since all those companions already see $p$. The companions have grade at most nine.
+
+If a $W$ in this tight profile has $(10,6)$, its bare ten has raw cap 67. Its eleven retains some old $S$ and thereby bars $p$. At most five highs give raw cap 80 against centered excess seven. Six highs retain all four original $S$ neighbors, with grade sum at most 57 even after adding two highs. Then $p$ contributes at least two beyond the centered excess, and $B\le82$ fails. Thus the five $W$ are all $(9,7)$. Probe a $W$ adjacent to $s$. Its bare nine and any ten fail raw. An eleven choosing $p$ must lose both old high neighbors and has at most four highs. Without $p$, at most five highs give raw cap 76. With six it retains $s$, which bars two of the other $W$. At least four chosen old $S$ give excess at least two at $p$ in addition to centered excess five, and the raw cap 80 fails. This rules out the eleven at $s$. At its bare ten its three $W$ neighbors must have grade sum at least 30 and deficit sum at most eight.
+
+The local projection uses $\Delta+\sigma\le14$, $\lambda-\Delta\le12$ and bare exclusive-low coverage capacity $5\cdot3-3+8=20$. Each chosen high accounts for at most three of its exclusive lows through its bare-private fiber. The high census includes the exact bare ten conditions at the old $(10,6)$ highs and the known purity of old $(9,7)$ and grade-eleven highs. It gives 3,076 profiles, 462,051 cuts, 9,378,556 completions, 354,780 optimistic graphs and 5,720,312 exact labels. Of these 110 pass the bare probes and 26 pass bare exclusive-low coverage.
+
+The ordinary replay checks potential extra high edges from both endpoints, uses the exclusion of ordinary extra lows at old $(8,7)$, and iterates the private, degree and terminal bounds. It excludes 17 projections by the auxiliary probes and four by the revised exclusive-low coverage. The resulting five projected cuts include the ordinary upper degrees, pure marks and updated lower bounds on each high's exclusive lows.
+
+For each low vertex record its bare high neighborhood as a mask. The mask has size at most five and is independent in the bare high graph. At any mark with a unique projected terminal, let $I$ be the high support, $r$ the minimum retained low spokes and $u$ the remaining raw slack after the known high excess and the centered excess. At least $r-u$ of its low spokes miss $I$ and also miss every unmarked omitted high that already receives at least two crossings from $I$. Any retained spoke contacting such an omitted high consumes at least one slack unit. The exact bare low degree and the exclusive-low lower bounds give two other kinds of mask demand.
+
+Each stored certificate chooses a family of these demands. The checker recomputes the terminal masks and tests that the chosen classes of masks are disjoint. The demands sum to 69, 64, 65, 66 and 64 in the five projections. Each exceeds the pool of 53 lows, so all five are impossible.
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighElevenThreeSpokeLocalCheck.rs -o order67-eleven-three.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-eleven-three.wasm > order67-eleven-three-local.txt
+node Order67FourteenHighElevenThreeSpokeOrdinaryCheck.js order67-eleven-three-local.txt order67-eleven-three-models.json
+python order67_fourteen_high_eleven_three_spoke_verify.py order67-eleven-three-models.json
+```
+
+#### At most two degree-eleven highs at independence eleven
+
+All degree-eleven highs are now $(11,4)$. Suppose there are three, $p_1,p_2,p_3$. They are independent. In the other eleven highs count $z$ that see none of them bare, $u$ that see all three, $s_i$ that see only $p_i$, and $d_i$ that see the other two. There are 21 high incidences. Hence $\sum_i s_i=1-2z+u$ and $d_i=s_i+3+z-u$. The other two marks contribute at least $e_i=3+u-s_i$ units of bare excess at the bare eleven of $p_i$, by adding their two support intersections and subtracting four. Each intersection is at least three.
+
+The raw floor at $p_i$ requires at least $e_i$ grade-ten anchors. Every chosen high spends at least one deficit and every grade-ten high at least two, so $e_i\le5$ and the unmarked shortage allowance is at most $5-e_i=2-u+s_i$. Summing $e_i$ gives $8+2(u+z)\le15$, hence $u+z\le3$. A high counted by $d_i$ can see a selected high in the bare eleven of $p_i$ only if the latter sees $p_i$ alone. Any other selected high shares a bare neighbor with it. Thus
+
+$$
+d_i(2-s_i)_+\le 2-u+s_i .
+$$
+
+If $z=0$ and $u=0,1$, some $s_i=0$ violates the inequality. At $u=2$ the inequality requires all $s_i\ge1$, so all equal one, again violating it. At $u=3$ it also requires all $s_i\ge1$ and their sum is four, so one equals one and violates it. If $z=1$ then $u=1,2$ and some $s_i=0$ violates the inequality. For $z\ge2$ the singleton sum is negative. Thus three grade-eleven highs are impossible.
+
+#### Excluding the last degree-eleven type at independence eleven
+
+Suppose $p=(11,4)$. Its bare eleven selects seven old highs and four lows, so the selected high grade sum must be at least 63 and the marked deficit plus shortage is at most twelve. No old bare neighbor has grade eleven. The global envelope is 16 after the preceding leaf exclusion. Generate the high cuts and outside edges using these conditions and the old-spoke terminal tests with optimistic low counts on the six outside highs. The replay checks 260 profiles and 105,514 normalized cuts. Of these 23,100 pass the early tests. It visits 9,286,918 completed high graphs and keeps 219,537 projections for exact typing.
+
+Assign exact low counts subject to the envelope and at most two degree-eleven highs. Test each mark of grade at least seven for a terminal satisfying the bare floors, marked retention conditions and ordinary budget. Charge the known pure $(9,7)$, $(10,6)$ and $(11,4)$ highs, plus ordinary degree at most twelve at any other grade-ten high. There are 84 exact labeled graphs that pass.
+
+The ordinary replay uses the precluded nonbare low edges at $(10,5)$ and the ordinary independence of the old seven highs. It checks possible nonbare high edges from both endpoints, applies the extra-low append tests and iterates degree and purity bounds. Each of the 84 loses an auxiliary terminal. Thus no grade-eleven high remains at fourteen highs and ordinary independence eleven.
+
+```powershell
+rustc +1.98.1 -O --edition=2021 --target wasm32-wasip1 Order67FourteenHighElevenFourSpokeCheck.rs -o order67-eleven-four-spoke.wasm
+node --no-warnings Order67FourteenHighTenOneIsolateWasi.js order67-eleven-four-spoke.wasm --dump > order67-eleven-four-spoke.txt
+node Order67FourteenHighElevenFourSpokeTypedCheck.js order67-eleven-four-spoke.txt order67-eleven-four-spoke-models.json
+node Order67FourteenHighElevenFourSpokeOrdinaryCheck.js order67-eleven-four-spoke-models.json
+```
 
 ### Initial bounds at independence twelve and thirteen with fourteen highs
 

@@ -11,6 +11,9 @@ fn main() {
             [527, 116_095, 629, 586_633, 0]
         );
     } else {
-        run(Scope::FourSpokeNoLeaf, dump);
+        assert_eq!(
+            run(Scope::FourSpokeNoLeaf, dump),
+            [260, 105_514, 23_100, 9_286_918, 219_537]
+        );
     }
 }
