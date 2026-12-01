@@ -14539,6 +14539,42 @@ python order67_fourteen_high_thirteen_three_spoke_verify.py order67-thirteen-thr
 
 All root terminal orders now fail, jointly excluding a degree-eleven high with three low bare neighbors at ordinary independence twelve or thirteen.
 
+#### Four low neighbors at degree eleven and independence twelve or thirteen
+
+Assume fourteen highs, maximum bare degree eleven and $p=(11,4)$. Let $S$ be its seven high bare neighbors and $W$ its six remaining highs. Write $X=(10,8)$, $Y=(11,7)$ and $V=(9,8)$. Use the grade-eleven spouse restrictions above. In particular $b+c\le18$ everywhere and $Y$ cannot belong to $S$.
+
+##### No old $X$
+
+If $s\in S$ is $X$, the terminal from its bare ten is an exact twelve containing $p$ and five $W$. It keeps both original high spokes and exactly six of its original lows. The marked budget is four and all of it is spent on $p$. Thus the five $W$ have zero deficit, giving types $5X$ or $4X+V$ by the required high sum at least 60 and $b_p=11$. Let $T$ denote these five $W$ and $w$ the sole remaining $W$.
+
+Every other omitted high receives at least two bare high crossings. Each old $S$ receives one from $p$ and therefore needs at least one from $T$; the marked $s$ also sees a member of $T$ because it keeps its second high mate. The omitted $w$ sees at least two $T$. The original high degrees of $T$ total either nine or ten, and all contacts go to $S\cup\{w\}$. Thus their bare graph in $W$ is a star with center $w$. Its degree within $W$ is two if $T=4X+V$, and there is exactly one $T$ contact per old high in $S$. If $T=5X$, either the center degree is three with one per old high again, or it is two and one old high receives a double contact. Any additional $w$ contact into $S$ is allowed only if that old vertex misses all of its adjacent star leaves. This condition is exactly triangle-freeness for additional bare edges. Every old high has $h\le4$ and $b\le10$, since an old grade-eleven high at such $h$ would have type $Y$ or $(11,8)$, both excluded.
+
+The five chosen $W$ are the unique ordinarily independent five-set in $W$ because the center's at least two bare edges exclude any five-set containing it. Thus every old $X$ uses that same high support $p+T$ in its exact twelve. All six retained lows are exclusive among the highs by the capped marked budget. The deficit four exhausts the allowance $4-\Delta$ that could accommodate another high contact from one of the retained spokes.
+
+The [exact skeleton replay](Order67FourteenHighThirteenFourSpokeOldXCheck.js) uses two star representatives for $4X+V$ (the $V$ is or is not a star leaf), and one each for the two star degrees with $5X$. For a fixed total of seven $T\to S$ contacts, the old row masks are the singleton labels in their required multiplicities, up to relabeling $S$. For eight contacts each possible distinct pair of $T$ in the double row is included, followed by the singleton rows with remaining degrees. Each eligible subset of $w$ to old $S$ edges is completed. The replay identifies all bare-independent high supports, relaxes ordinary support independence to these bare restrictions, and checks every mark of grade at least seven through all terminal orders 9–13. At each marked $X,Y$ it imposes exact order-twelve or order-thirteen bounds and retention of its original high spokes, and at an old $X$ the support is required to be $p+T$ in an exact twelve. The ordinary budget charges the already pure $X,Y$ when known. The optimistic partial-label pass increases the remaining low-spoke labels for grade and deficit bounds and charges purity only at fixed $T$ of type $X$, so it relaxes the actual tests.
+
+For every complete labeling that passes all relaxed probes, let $F_i$ be the resulting lower bound on the number of lows exclusive to high $i$. The sum of all high-to-low bare incidences is $\sum_i c_i$. On 53 low vertices of bare degree at most five, with at least $\sum_i F_i$ lows having exactly one high bare neighbor, this requires
+
+$$
+\sum_i c_i+4\sum_i F_i\le5\cdot53=265.
+$$
+
+The replay checks 464 star projections, of which 14 retain an optimistic domain. All 22 complete labels with an old $X$ pass the relaxed terminal probes. The left side of the displayed bound is at least 331 across them, so all 22 fail the incidence requirement. This jointly excludes an old $X$.
+
+```text
+node Order67FourteenHighThirteenFourSpokeOldXCheck.js
+```
+
+##### No $Y$ anywhere
+
+After excluding old $X$, the original $S$ obeys $b+c\le17$ and every $Y$ is in $W$. A terminal at any $Y$ cannot choose $p$ at thirteen (only one deficit is allowed). At twelve choosing $p$ forces all five other high anchors to lie in $W$ and have $c=8$, so the high sum is at most $11+50=61$, below 62.
+
+Suppose a $Y$ reaches thirteen. It needs eight highs and five retained old lows. With $k\le5$ other $W$ chosen, the high sum is at most $73+k$ by the envelopes and $\Delta\le1$. It must be at least $77+(6-k)$ after $p$ excess. Thus $k=5$ and equality holds. All three old anchors have $h\le2$ (all other $W$ are selected), so attaining $b+c=17$ makes them $V$ with only high mate $p$. The chosen $W$ are one $Y$ and four $X$, by their ambient envelope and one total deficit. All four original high mates of the marked $Y$ must therefore belong to $W$, with all other $W$ chosen ordinarily independently. The other $Y$ has at most one high mate in $W$. At any thirteen it would have to choose all other $W$ including an adjacent pair of the first marked star, and at twelve the envelope-and-deficit bound below requires at least four other $W$, leaving at most two old slots, too few to retain all four old mates. This excludes thirteen at any $Y$.
+
+For a twelve at $Y$, still omitting $p$, the grade sum is at most $58+k$ and must be at least $62+(4-k)_+$. Thus $k=4$ or 5. At five, the one old choice has $h\le2$ and grade at most nine, so the five $W$ must have sum at least 53. At most one chosen high can miss its envelope because the total grade bound is 63. At least three of the five have grade eleven, and at most one can have grade eleven with $c<7$. Hence at least two are $Y$. The five are mutually independent and any chosen $Y$ has at most one old high neighbor in $W$, again impossible at a twelve requiring at least four $W$.
+
+At $k=4$, equality gives $\Delta=4$, all chosen high types attaining their envelopes, and no excess outside the mark. If $x$ of the chosen $W$ are $Y$, the rest are $X$. Among two chosen old highs, $j=4-x$ are $(10,7)$ and the others $V$, since $h\le3$. In particular $x\ge2$. Each old $(10,7)$ sees $p$ and both omitted $W$, the mark and the other omission $w_0$. Each chosen $Y$ has to have at least two high neighbors in $W$ to fit its own exact twelve with at most two old slots. Because all four chosen $W$ are independent, a chosen $Y$ must then see both the mark and $w_0$. The unmarked $w_0$ receives at least $x+j=4$ bare crossings, contradicting the exhausted excess budget. Thus no $Y$ exists jointly.
+
 #### Maximum bare degree at most eight at independence twelve or thirteen
 
 Assume all bare degrees are at most eight. An eight-spoke high has a bare eight consisting of lows. At order $n$ a successor of its bare eight has at most $2(n-8)$ highs and at least $16-n$ old lows. For $n=9,10,11,12,13$ the raw bounds are respectively 51, 62, 73, 84 and 95. Centered excess is positive at each order, so none can be local. Its initial bare eight also cannot be local, since the ordinary excess at the mark is at least six, above the ordinary budget two. Thus there are no eight-spoke highs. At independence thirteen this fails the effective cap $65+28=93$ against floor 95. Consequently the maximum bare degree at independence thirteen is at least nine.
