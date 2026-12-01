@@ -17802,6 +17802,76 @@ At $w$ the two old residual highs are chosen and bar both $C$. All three residua
 
 If $w$ chooses $A$, the omitted $r$ has shortage one, so deficit at least three bars any further positive choice. The support chooses two members of $U$ and one member of $T$ alongside $A$ and the old residuals. Omitted $z$ needs two crossings and can receive them only from $A$ and the chosen member of $T$. Thus $A$ sees $z$ and has exactly one further edge into $U$. Since it is chosen at $w$, that edge goes to the omitted member of $U$. The $C$ of $z$ already has two crossings from the old residuals and cannot see either chosen member of $U$, since there is no high slack. Its two opposite crossings therefore go to $z$ and the same omitted member of $U$. That omitted $X$ now has its two old neighbors $A,C$ determined, of which only $A$ is chosen at $w$. This gives a second shortage. So the remaining pairing is impossible, completing the exclusion of two $Y$.
 
+**Four $Y$ cannot occur.** Here $m=4$ and $g\le1$. The deficit-one $X$ profiles are $5X+A$, $5X+Y$, and $4X+V+Y$. Two marks each choosing five $X$ would share four of them and give two excess lows, against high grade at most 61. A $4X+V+Y$ can select no other deficit-one $X$. A $5X+A$ or $5X+Y$ chosen there would share at least three chosen $X$, and a $4X+V+Y$ at a chosen mark would share at least two $X$ and the sole $V$. There can therefore be at most two deficit-one $X$, and if there are two then one has $K=5$.
+
+Let $r$ count deficit-one $X$, let $q=\sum_X\max(0,\Delta-2)$, and let $t,h$ count $Y$ of deficits two and four. There is some $X$ of deficit at most two, since otherwise each $X$ needs to cover at least $5\cdot5+4\cdot4=41$ foreign exclusive lows. The total deficit at the ten marks is $24-r+q-t+h$. If $r\le1$, a minimum-deficit $X$ must cover at least $40+q-t+h$ foreign lows, so $t\ge1+q+h$. If $r=2$, a deficit-one $X$ with $K=5$ must cover at least $39+q-t+h$ against capacity 37, so $t\ge2+q+h$.
+
+A deficit-two $Y$ chooses $4X+2Y$ with exact grade 62 and zero low excess. Each of its chosen $Y$ is at least deficit three. Otherwise the two six-element supports drawn from only ten $X,Y$ would share at least two pure entrants at the chosen mark and overfill its one discarded low. Thus $t\le2$. If both chosen $Y$ of a deficit-two mark $a$ had deficit three, they would each have at least five $X,Y$ choices by the grade envelope, with at most one from $a$'s support by the same swap argument. They would have to select all four $X,Y$ outside that support, including $a$ and the fourth $Y$. The only profiles then are $3X+2Y+A$ and $2X+3Y+V$, of exact grade 62. The latter would choose the other deficit-three mark, which shares the four pure choices outside $a$ and cannot put two of them in its one swap. Hence both use $3X+2Y+A$. Each has at most one old high outside the four common choices. Its extra $X$ is co-selected with it at $a$, and only $A$ is left. At either terminal the other mark is omitted and already has at least three crossings from the four common choices, impossible.
+
+Consequently $h\ge1$, giving $t=2,h=1,q=0,r\le1$. At any deficit-two $X$ the foreign lower bound is $39-r\ge38$, so $K=6$ and the support is $4X+2Y$. If there is a deficit-one $X$, its bound 39 likewise forces $5X+Y$. Every $X$ therefore has all its old high neighbors among the $X,Y$. At a deficit-two $Y$ the four other highs can only send edges to its two chosen $Y$, of deficits three and four. Since the total high shortage is at most two, these four omissions need at least six such edges. But a deficit-three $Y$ chooses at least five $X,Y$ and a deficit-four $Y$ chooses at least four. They can have at most one and two old neighbors, respectively, among these four highs, a contradiction.
+
+**Three $Y$ cannot occur without a lower eight.** The $Y$ profiles are
+$$
+4X+2Y,\quad 4X+2C,\quad 4X+Y+C,\quad 4X+Y+P,\quad 3X+Y+A+C,\quad
+3X+2Y+A,\quad 3X+2Y+C,\quad 3X+2Y+D,\quad 2X+2Y+2A .
+$$
+Here $D=(10,6)$. These follow by distributing at most four deficit units over the positive choices and requiring grade at least 62, with at most two other $Y$ available. They have grade 62 except $3X+2Y+C$, which has grade 63 at deficit four. Its single excess unit is spent in the high cut, so none of the profiles has low excess. The ordinary low edges of $X,Y,A,C$ are bare by the append arguments, which use at most six zero-deficit highs here.
+
+The [three-$Y$ replay](Order67FourteenHighSixXThreeY.py) enumerates the profiles and chosen $Y$ at the three marks up to permuting those marks. The choices of the six $X$ are specified by their multisets of membership masks, and each chosen positive type has its own multiset. When a mark chooses another $Y$, the two supports share at most one choice of type $X,Y,A,C$. Otherwise the chosen mark's single swap would produce a low excess at the other. The replay enumerates the bare graph on all fourteen highs, with edges only between disjoint memberships, the exact high degrees of the known types, retention of all old highs at each $Y$, and no bare triangle. At an unmarked omission the permitted crossing range is from $\Delta-2$ to two plus the high grade surplus over 62. These individual bounds relax the total requirements. No bare cut passes.
+
+| Marks choosing both other $Y$ | Marks omitting both | $Y$ patterns | Typed memberships | Bare cuts |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 38 | 99 | 0 |
+| 0 | 1 | 21 | 99 | 0 |
+| 0 | 2 | 3 | 20 | 0 |
+| 0 | 3 | 1 | 240 | 0 |
+| 1 | 0 | 105 | 302 | 0 |
+| 1 | 1 | 30 | 74 | 0 |
+| 1 | 2 | 5 | 32 | 0 |
+| 2 | 0 | 75 | 0 | 0 |
+| 2 | 1 | 15 | 0 | 0 |
+| 3 | 0 | 35 | 0 | 0 |
+
+**Three $Y$ cannot occur with one lower eight.**
+
+At a $Y$ terminal the high grade floor is 62. If the lower eight is $J$ and is chosen, at least four grade-eleven highs must be chosen because the grade is at most 58 plus the number of grade elevens. At most two of them can be $Y$, so they would cost at least six deficits. If $J$ is omitted, its shortage two forces deficit two. The only deficit-two profile is $4X+2Y$. If every $Y$ used this profile, two co-selected marks would have literal support intersection at least three among the nine $X,Y$. All shared pure highs at a chosen mark are entrants, and its one swap cannot add two without overfilling the discarded low at the other terminal. Thus the lower eight must be $V$.
+
+The possible $Y$ profiles are $4X+2Y$ at deficit two, $L=4X+Y+C,\ M=3X+2Y+A$ at deficit three, and $N=2X+2Y+C+V$ at deficit four. A $Y$ selecting $z$ lower eights needs at least $2+z$ grade-eleven choices; at deficit three, selection of $V$ would need three grade elevens with only two other $Y$, costing at least four deficits. With no lower eight, deficit three allows $L,M$, since there are at most two other $Y$. At deficit four a $V$ cannot be omitted, and exactly two $Y$ and one $C$ must supply the three grade elevens, leaving two $X$. Each profile has exact high grade 62 and no off-center excess. In particular a pure $X,Y,V$ common to two supports is an entrant at a mark chosen by the other support, which allows at most one such common pure entrant in the $Y$'s single swap. Here $X,Y$ are pure and $V$ has no additional ordinary nonbare low neighbor, by the absence of an independent low nine.
+
+No $Y$ has deficit two. Such a mark $y$ chooses $S=4X+2Y$. The universe of $X,Y,V$ has ten members, and any terminal at one of its two chosen $Y$ requires at least five pure choices. Since it can choose only one from $S$, it must choose all four pure highs outside $S$, namely the two omitted $X$, the mark $y$, and $V$. Both chosen $Y$ therefore use $N$. They choose one another and share all four common outside choices, forbidden by the single swap.
+
+For the remaining $L,M,N$, an $L,M$ omits $V$ and needs its mate chosen. In fact at deficit three and exact grade 62 the total shortage is precisely one, all of which must be at the omitted $V$. Every other unmarked omission has exactly two crossings.
+
+**The path on three marks.**
+
+Suppose the class is the path $a,b,c$. Its leaves must use $L$ with chosen $b$, since their two other $Y$ are adjacent. The center needs both leaves and can use $M$ or $N$.
+
+If the center uses $M$, both leaves select all three $X$ outside the center's $X$ triple, as their four $X$ can overlap it in at most one. The leaves both have at least two old $X$ outside that triple by co-selection at the center. Hence each omitted leaf sees at least two chosen $X$ and the center at the other's exact-grade terminal, a contradiction.
+
+If the center uses $N$, let $U$ be its two chosen $X$ and $T$ the other four. Each leaf chooses at least three of $T$ by the overlap cap. Its old $X$ lie in $T$, and it needs at least two. If it had three, the other terminal would include at least two of them and the center, exhausting more than its exact two crossings. Thus each has exactly two old $X$, a chosen $C$ as old, and the center as old. Each leaf's chosen $X$ consist of three $T$ plus one $u_i\in U$, since choosing all $T$ would overfill the other leaf. Its omitted $T$ member $t_i$ belongs to the other leaf's old pair and not its own, so $t_a\ne t_c$. Each omitted leaf at the other has both crossings already, through $b$ and one old $X$, so the leaves' old $C_i$ are distinct. The center's $C_b$ chosen alongside both leaves is also distinct. There is only one unnamed high $W$ after counting six $X$, three $Y$, $V$, and the three $C$.
+
+Neither $C_a,C_c$ can mate $V$, since both leaves omit $V$ and need its unique mate chosen, whereas their $C$ are distinct. Each $C_i$ misses the center and the opposite leaf. Its two crossings at the opposite leaf can only be through the opposite $C$, its own omitted $t_i$ (which is chosen opposite), or an opposite $u_j\ne u_i$. Its own leaf is a third neighbor. It needs two more to reach degree five. If $u_a\ne u_c$, the only possible two further neighbors are $C_b,W$. Then at the center it already sees its own leaf and $C_b$, so cannot see the opposite $u_j$ in that support. Thus the two $C_i$ must be adjacent and both see $W$. If $u_a=u_c$, their opposite crossings are forced to $t_i$ and the opposite $C$. The two additional neighbors come from $C_b,W$ and the other member of $U$. At the center, only one of $C_b$ and that member can join the existing crossing to the leaf. Thus again both $C_i$ see $W$. The common neighbor of the adjacent $C_i$ gives a triangle.
+
+**One class edge.**
+
+Let the edge be $a,b$, and let $c$ be isolated. The isolated $c$ must use $L$, since $a,b$ cannot both be chosen. Say it chooses $a$, and call its four chosen $X$ the set $Q$. It needs at least three old $X$. The mark $a$ cannot use $L$, since any four $X$ share at least two with $Q$. It uses $M$ or $N$, with $b,c$ selected.
+
+If $a$ uses $M$, then $c$ has exactly three old $X$, since $a$'s three chosen $X$ all avoid them. Those chosen $X$ are exactly their complement. The mark $b$ is co-selected there, so all its old $X$ lie among the three old $X$ of $c$, hence in $Q$. At $c$, the omitted $b$ sees $a$ and at most one $X$. It needs at least one old $X$, since it has one old $Y$ and at most two generic choices. This makes $b$'s only profile $N$, with $V,C$ as old besides its one old $Y$ and one old $X$. But $c$ omits $V$ without choosing its mate $b$, impossible.
+
+Suppose $a$ uses $N$, with two chosen $X$. The mark $b$ cannot use $N$, which would share $V,c$ with $a$'s support. It cannot use $M$ either. That would choose $c$ and three $X$ all missing the at least three old $X$ of $c$, including both $X$ chosen at $a$, so it would share at least two pure choices. Thus $b$ uses $L$, selecting $a$.
+
+The two $X$ chosen at $a$ include at least one outside $Q$ by overlap with $c$. They cannot both be outside, since then all old $X$ of $b$ would lie in $Q$, and $b$ needs at least two (it has only one old $Y$ and one generic). At $c$ their crossings with the chosen $a$ would give excess. Thus $a$ chooses $r$ outside $Q$ and $s\in Q$. The isolated $c$ has exactly three old $X$ $Q\setminus\{s\}$, denoted $P_c$, since it misses both $r,s$ by co-selection at $a$. Then $C_c$ is old. Let $t$ be the other $X$ outside $Q$. The mark $b$ needs at least two old $X$, misses $r,s$, and sees at most one of $Q$ at $c$. It has precisely one old $X$ in $P_c$ and the old $t$, plus old $a,C_b$. Its support chooses $t$ and at most one of $r,s$ by overlap at $a$. Thus it chooses at least two of $P_c$, and exactly two to avoid excess at the omitted $c$.
+
+The old $C_b,C_c$ are distinct, since $c$ already sees both its chosen old $X$ at $b$. Also $C_a$ is distinct from both, since it is chosen with both $b,c$. Let $W$ be the one remaining high. The $V$ mate is in both $b,c$ supports, so it is neither $C_b$ nor $C_c$. At $a$, the $C_c$ sees $c$ and exactly one of $r,C_a$. It misses $s$ by own co-selection and $b$ because $b$ already sees $a$ and an old $X$ at $c$. Outside that cut it can only see $t,C_b,W$; the other high labels are barred by co-selection at $c$. Degree five forces $C_c$ to see $C_b,W$. Meanwhile $C_b$ has exact two crossings into each of the $a,c$ supports; the only possible neighbors outside their union are $t,W$, and $t$ is chosen at $b$, so missed. Its degree five requires $W$, giving a triangle with $C_c$.
+
+**The independent class.**
+
+An $N$ isolate keeps both chosen $X$, $C,V$, so at most one can use $N$. If none does, every $Y$ has at least three old $X$, since an $L,M$ has only one generic and no old $Y$. Thus $L$ cannot choose any of the other $Y$ alongside four $X$. All marks use $M$, each keeping its three chosen $X$ and choosing both other $Y$. Their three old $X$ triples must then be pairwise disjoint, beyond the six available.
+
+If one isolate uses $N$, the other two must select it because it mates their omitted $V$. If either uses $M$, it also selects the other isolate, which has at least three old $X$, disjoint from the two old $X$ of the $N$ mark by co-selection there. This leaves at most one $X$ available, impossible. Thus both use $L$, choosing the $N$ mark and all four $X$ outside its old pair. Each omitted $L$ then has at least three crossings from its old $X$, impossible.
+
+Thus three $Y$ are impossible with one lower eight. Together with the earlier bounds, exactly six $X$ allow no $Y$.
+
 **With no $Y$ and two lower eights, only three $X$ profiles remain.** Use $D=(10,6)$. Distributing the at most four units of deficit and shortage gives the following initial possibilities. All selected lower eights are $V$. If a $J$ were chosen, it would cost at least two grade units. The grade floor would then require at least two grade-eleven choices, spending at least four deficit units before the shortage of the omitted lower eight. If both lower eights were chosen and one were $J$, at least three grade-eleven choices would be required.
 
 | Chosen lower eights | High supports |
