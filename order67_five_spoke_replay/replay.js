@@ -49,6 +49,8 @@ const separate = new Map([
     {stdio: "inherit", windowsHide: true})],
   ["root-low-two", () => execFileSync(process.execPath, [path.join(__dirname, "root_low_two.js")],
     {stdio: "inherit", windowsHide: true})],
+  ["root-six-spoke", () => execFileSync(process.execPath, [path.join(__dirname, "root_six_spoke.js")],
+    {stdio: "inherit", windowsHide: true})],
 ]);
 const [phase = "all", ...extra] = process.argv.slice(2);
 const scopes = [...checks.keys(), ...separate.keys()];

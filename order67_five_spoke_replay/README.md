@@ -8,7 +8,7 @@ Run from the repository root. The full replay uses Node.js 22.17.0, Python 3.13.
 node order67_five_spoke_replay/replay.js
 ```
 
-Pass a scope from the table as the first argument to run it separately. The driver asserts the census totals and writes them to standard output. The `old-v-eleven` and `root-no-x` scopes use Rust, `old-v-twelve` uses Python, and `root-low-two` uses both.
+Pass a scope from the table as the first argument to run it separately. The driver asserts the census totals and writes them to standard output. The `old-v-eleven` and `root-no-x` scopes use Rust, `old-v-twelve` uses Python, and `root-low-two` and `root-six-spoke` use both.
 
 | Scope | Necessary-condition replay |
 | --- | --- |
@@ -20,6 +20,7 @@ Pass a scope from the table as the first argument to run it separately. The driv
 | `old-v-twelve` | Treats the three possible twelve-vertex supports of an old $V$. The seven-high scope retains 27 exact high labels and verifies an integer low-incidence contradiction for each. |
 | `root-no-x` | Checks the local eleven and three one-step enlargements at the five-spoke mark, including the local eleven with four eight-spoke highs and the forced old-$A=(10,7)$ subcase. All 5,352,237 completions sent to the optimistic probes fail. |
 | `root-low-two` | Checks the remaining twelve formed by replacing one low spoke with two highs. It examines 36,119,419 completions and verifies the contradiction for each of the 29 projections that survive the initial screens. |
+| `root-six-spoke` | Treats a marked $C=(11,6)$ with $X$ absent globally after the five-spoke exclusion. It rejects all 3,765,485 twelve-terminal graphs and checks the nine remaining thirteen-terminal projections for forced low excess. |
 
 The shared checker enumerates bare-independent high supports, applies the local terminal bounds and tests all compatible high labels. The old-$X$ and old-$C$ checks share the crossing-matrix enumeration with their respective budgets. The analytic argument reduces each scope to the profiles listed in its source.
 
@@ -30,3 +31,5 @@ The order-twelve driver regenerates the 27 labeled high graphs and compares each
 The root driver also checks the hash of each generated projection stream. Pass `eleven-no-a`, `eleven-four-eight-spoke`, `eleven-with-a-forced`, `append`, `swap-high`, or `swap-low-one` to `node order67_five_spoke_replay/root_no_x.js` to run a single root scope.
 
 The final two-high swap writes a 1.66 GB binary projection stream to the system temporary directory, checks its hash, and regenerates the 29 typed projections for the Python refinement. Its verifier checks the individual terminal, compatibility and incidence conditions using the standard library.
+
+Pass `twelve` or `thirteen` to `node order67_five_spoke_replay/root_six_spoke.js` to run one six-spoke scope. The thirteen verifier recomputes the auxiliary terminal options and checks that each forces bare excess beyond the root's budget.
