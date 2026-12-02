@@ -105,7 +105,7 @@ def coverage_masks(shape, lows, grades, low_good, options):
     return (1 << len(masks)) - 1, allows, required
 
 
-def overlap_search(record, *, coverage=False):
+def overlap_search(record, *, coverage=False, row_filter=None, low_good_types=()):
     graph, memberships, pairs, isolated, label = record
     adj = explicit_adjacency(graph, memberships, pairs) + (0,) * isolated
     lows = label + (8,) * (14 - len(label))
@@ -114,10 +114,16 @@ def overlap_search(record, *, coverage=False):
     marks = (-1, *(i for i, grade in enumerate(grades) if grade >= 7))
     low_good = sum(
         1 << i for i in range(14)
-        if grades[i] >= 7 and (lows[i] == 8 or not possible_append(shape, i, lows))
+        if grades[i] >= 7 and (
+            lows[i] == 8 or (grades[i], lows[i]) in low_good_types
+            or not possible_append(shape, i, lows)
+        )
     )
     sums = shape.sums(lows)
-    options = [(i, row) for i in marks for row in rows_for(shape, i, lows, sums)]
+    options = [
+        (i, row) for i in marks for row in rows_for(shape, i, lows, sums)
+        if row_filter is None or row_filter(i, row)
+    ]
     if coverage:
         all_masks, allows, required = coverage_masks(shape, lows, grades, low_good, options)
     else:

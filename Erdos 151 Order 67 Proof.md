@@ -23127,7 +23127,7 @@ In either nonmixed order, the low that inserts $a,b$ at $F$ sees $F,a,b$. It is 
 
 In the mixed order the first discarded low at $F$ has mask $\{F,a,b,p\}$, as forced above by the exact $S_P$ row and the one-unit excess allowance in $S_A$. Every remaining support at $c$ or $d$ contains $K$, so it contains all three contacts $a,b,p$ of that low. Each of those XII rows is exact. This rules out the mixed order and completes the exclusion of the star profile.
 
-The eight-mark replay and these three written profile exclusions rule out exactly eight eight-spoke highs when there are fourteen highs and ordinary independence thirteen. Together with the larger-count exclusions and the two-mark lower bound, any counterexample in that branch has between two and seven eight-spoke highs.
+The eight-mark replay and these three written profile exclusions rule out exactly eight eight-spoke highs when there are fourteen highs and ordinary independence thirteen. The larger-count exclusions and two-mark lower bound leave two through seven marks at this stage. The next argument excludes seven.
 
 #### Maximum sets with seven eight-spoke highs
 
@@ -23610,6 +23610,37 @@ Thus in the seven-attached-mark case no grade-ten high has seven low spokes. [Gr
 
 ```powershell
 python -BS Order67FourteenHighMaxTenSevenSpokesManyT.py
+```
+
+##### Completing the seven-mark exclusion
+
+In the last case all seven marks are attached leaves, all leaf terminals are full width-seven XII, and no nonmark has type $(10,7)$. The normalized atlas enumerates the triangle-free bare graph on the seven nonmarks and the daughter counts modulo its automorphisms. Every mate has at most three daughters because its leaf terminal keeps the mate and omits at most three marks. Cap a nonmark's low label at $\min(7,10-h)$ for bare high degree $h$, with cap six when $h=3$.
+
+To test a mate at the upper labels, consider an independent choice $S$ of $w$ nonmarks containing it. The $d$ daughters of $S$ are all omitted, including the source. A width-seven XII omits exactly $w$ marks, so there are $w-d$ further omitted daughters. The omitted marks other than the source contribute shortage $(d-1)+2(w-d)$. At an unchosen nonmark $u$, its initial crossing count is its daughter count plus its edges to $S$. Each further omitted daughter decreases that parent's count by one. Deleting a daughter while its parent's count is above two does not add shortage. Beyond these available deletions, every deletion adds one shortage. This gives the least shortage at omitted nonmarks. If the chosen deficit and the two shortages exceed six even at the upper labels, this choice of $S$ is impossible. Each occupied mate needs some such choice.
+
+For the surviving geometries, enumerate independent full XII choices at each of the seven individual leaves, using also the raw bound. At the upper labels, test joint directed overlap using only the seven known low-good marks. Raising selected low labels can only raise the grade sum, decrease the selected deficit, and increase the allowance for low excess. The set of seven marked vertices in the overlap test is fixed. These optimistic tests retain every geometrically possible case.
+
+Next distinguish each candidate grade-ten root and consider all its exact label domains. Use the inherited maximum and local rank tests, restricting leaf terminals to full XII. For each rank option, subtract eight times the number of selected marks from its required low-label sum. The resulting threshold involves only the selected nonmarks. For a fixed source label and selected nonmark set, keeping the least threshold is equivalent to the original disjunction. During search, evaluate unassigned low labels at their domain maxima and allow any source label still in its domain. These relaxations prune only assignments with no completion. At a complete assignment each rank disjunction is evaluated with the exact labels.
+
+| Stage | Count |
+|---|---:|
+| Normalized geometries with seven attached marks | 61,883 |
+| Every mate has at most three daughters | 39,627 |
+| Optimistic individual leaf test | 1,235 |
+| Optimistic directed joint leaf test | 209 |
+| Also allow the maximum thirteen at upper labels | 193 |
+| Candidate grade-ten roots | 305 |
+| Nonempty refined root-labelled domains | 97 |
+| Label tuples in those domains before the exact rank tests | 484,608 |
+| Root-labelled records passing the exact local tests | 336 |
+| Distinct local records | 273 |
+| Joint terminal records | 8 |
+| Joint records after compulsory common-low coverage | 0 |
+
+At the final joint test, use the exact low labels and include the established low-good types $(9,7)$ and $(10,6)$ together with the marks and the additional types certified by the append check. The eight joint records each fail the compulsory common-bare-low mask test. Thus no seven-mark configuration remains. Together with the earlier exclusions, a counterexample with fourteen highs and ordinary independence thirteen must have between two and six eight-spoke highs. [Final seven-mark replay](Order67FourteenHighMaxTenSevenSpokesAttached.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSevenSpokesAttached.py
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
