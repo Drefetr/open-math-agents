@@ -23023,7 +23023,7 @@ The replay takes cut representatives under permutations preserving these roles a
 | 13 | 1 | 6 | 399 | 20 | 11 | 2 | 0 |
 | 13 | 2 | 44 | 3,347 | 5,406 | 477 | 19 | 0 |
 
-This excludes five distinct mates and completes the exclusion of exactly five eight-spoke highs at either independence and maximum bare degree nine. Together with the exclusions of the larger counts at independence thirteen, there can be at most four eight-spoke highs at that independence and maximum bare degree. [Distinct-mate replay](order67_ten_eight_replay/five_attached_single.py)
+This excludes five distinct mates and completes the exclusion of exactly five eight-spoke highs at either independence and maximum bare degree nine. The exclusions through this point leave at most four eight-spoke highs at independence thirteen and maximum bare degree nine. [Distinct-mate replay](order67_ten_eight_replay/five_attached_single.py)
 
 ```text
 python -BS order67_ten_eight_replay/five_attached_single.py 12 1
@@ -23031,6 +23031,134 @@ python -BS order67_ten_eight_replay/five_attached_single.py 12 2
 python -BS order67_ten_eight_replay/five_attached_single.py 13 1
 python -BS order67_ten_eight_replay/five_attached_single.py 13 2
 ```
+
+##### Four eight-spoke highs at maximum bare degree nine
+
+Suppose there are exactly four eight-spoke highs and ordinary independence twelve or thirteen. If there is a leaf, its terminal is a twelve because a leaf thirteen needs six peer eight-spoke highs. Write $j$ for the number of bare high isolates and $k$ for the chosen peer leaves at its twelve. The cap of six is at least $7-k+3-j-k+2j$. Hence $2k\ge4+j$, whereas $k\le3-j$, so $j=0$. The four marks are therefore either all bare high leaves or all bare high isolates.
+
+###### Excluding four bare high isolates
+
+Suppose all four are isolates $J=(8,8)$ and write $W$ for the ten other highs.
+
+**Private sets and the mark cap**
+
+For a marked terminal of size $n$ with $t$ highs, $z$ selected isolates and $r$ retained old lows, write $\delta'=\sum(7-c)$ over the chosen $W$ and $\sigma'$ for shortage at the omitted unmarked $W$. The selected deficit is $(t-z)+\delta'$ and the omitted unmarked isolates cost $2(4-\mu-z)$, where $\mu=1$ for a marked isolate and zero otherwise. Hence
+\[
+\delta'+\sigma'\le 5n+20+2\mu-\mathrm{floor}(n)-r+3z.
+\]
+The raw ceiling is $5n+4t-z$. At a marked isolate order XIII is impossible, since the cap is $-8-r+3z$, with $r\ge3,z\le3$.
+
+The bare eight at each $J$ dominates the graph minus its mark. A missed low contradicts low independence at most eight. A missed high append starts with one high at IX and retains eight old lows. IX through XI fail the raw ceilings 49, 62 and 75. At XII it still has $r\ge5$, so $z=3$, and width through seven has raw at most 85 against centered floor 87. An ordinary nonbare high neighbor would also give that append. Ordinary low edges are bare by low independence eight, so each $J$ is pure.
+
+A private independent triple gives X with at most three highs and seven retained old lows, and reaches at most seven highs and at least five old lows at XII. IX through XI where applicable fail raw, and XII fails as in the missed-append test at its last rank. A nonadjacent private pair of two lows gives IX with no highs and seven old lows, and fails through width six at XII. A mixed nonadjacent pair gives IX with at most one high and seven old lows. Its only possible terminal has order XII, width seven, $r=4$ and $z=2$. Indeed at XII it has at most seven highs and $r\ge4$, requiring $z\ge2$ by the cap and $z\le2$ by the raw floor. Both bounds then force equality, with all five $W$ of grade nine and $c=7$. Each resulting terminal in the graph minus the mark retains at least three contacts there, so it is terminal in the whole graph.
+
+Suppose the stated XII is absent at all four isolates. The private fibers at any $J$ bare eight are triangle-free, have independence at most two and have no nonadjacent pair involving a low. The private-fiber bound is $q_x\le2+3d_x/5$, with $d_x$ the high holders seeing the anchor nonbare. [Private-fiber count](#at-most-six-eight-spoke-highs-if-all-are-bare-high-isolates) The eight lows each have at most twelve ordinary edges after deleting the mark, so domination of 58 outsiders needs at least $116-96=20$ privates. Therefore at least seven distinct high holders have nonbare edges at each $J$, and there are at most three low-good $W$. Write $g$ for the number of low-good $W$.
+
+**Possible terminals under the private bound**
+
+Types $(9,7)$, $(9,6)$ and $(8,7)$ are low-good. For $(9,7)$ the low append from the bare nine fails the raw bound at every size. For $(9,6)$ an extra low gives raw ceilings 62, 75 and 88 at X through XII against centered floors 70, 80 and 89. At XIII the cap $-10-r+3z$ fails since $r\ge3,z\le4$. For $(8,7)$ the raw ceilings 49, 62 and 75 fail at IX through XI. At XII its low append retains $r\ge4$, requiring $z\ge3$, and width at most seven gives raw at most 85 against 87. Its XIII fails the same cap as $(9,6)$.
+
+Type $(9,5)$ is also low-good. A low append fails X and XI raw (66 and 79 against 70 and 80). At XII it retains $r\ge3$, so $z\ge3$. Width through eight permits at most 89 against centered floor 89. Equality gives five grade-nine $W$ and $\delta'\le2$, hence at least four of type $(9,7)$ or $(9,6)$. At XIII the append must have $r=2,z=4,\delta'=0$. Width nine fails raw, so width is ten and all six $W$ have $c=7$. They lose at most two grade units from the raw ceiling 101 against centered floor 99. At least five have grade at least eight and are low-good. Both ranks contradict $g\le3$. In particular a weak high (one having a nonbare ordinary low edge) of grade nine has $c\le4$.
+
+At an isolated terminal the bare VIII has ordinary excess six at the mark against budget two. IX and X fail raw through widths two and four. At XI, $t\le6,r\ge5$ require $z\ge1$ and $t=6$. If $z=1$, its five $W$ can lose at most one grade unit, and $\delta'\le1$, so at least four are low-good. If $z=2$, it chooses four grade-nine $W$ with $\delta'\le4$, hence at most one weak and at least three low-good. More than two isolates fail raw. At XII the assumed absence of width seven and the raw/cap checks give width eight and four old-low pair swaps. Here $z\ge2$. With $z=2$ the cap has $\delta'=0$, so six $W$ with $c=7$ lose at most four grade units, leaving at least four low-good. Therefore each XII chooses all other three isolates and five $W$. Its total W grade deficit $G=\sum(9-b)$ is at most three and $\delta'+\sigma'\le3$. Its off-center allowance is at most $3-G$ by raw degree and at most $3-\delta'-\sigma'$ by the cap. These are the only two marked orders.
+
+At least two $W$ are low-good. Otherwise XI is impossible and a XII needs four weak W, of which at least one must have grade nine to keep $G\le3$. That high spends the full $\delta'$ budget, so the other weak W must have $c=7$ and hence grade at most seven. Three such choices exceed the grade budget. Thus $g$ is two or three.
+
+**Two low-good W**
+
+If $g=2$, all isolate terminals are XII. Each chooses the two low-good W and three weak W. A weak grade nine would spend the full $\delta'$ and make two other weak W of grade at most seven, contradicting $G\le3$. Thus the three weak W all have grade eight. Each has $c\le6$, so the cap fixes them all at $(8,6)$ and the two good W at $(9,7)$.
+
+But $(8,6)$ is low-good in this case. Its nonbare low append fails IX and X raw. At XI it retains $r\ge4$ and needs $z\ge1$. At width six the raw ceiling is $79-z$ against centered floor 78, forcing $z=1$ and five grade-nine $W$ with $\delta'=0$. This selects too many good W. At XII it has $r\ge3$, needs $z\ge3$ and width eight. With $z=3$, the cap $\delta'\le2$ and $G\le2$ require a weak ninth among the at least three weak W, impossible. With $z=4$, the cap is five and $G\le1$. Three weak W would include two weak ninths and cost at least six. Thus exactly two weak W are chosen, and they must be one grade nine and one grade eight, since two weak ninths cost at least six. Raw is now exact, and the terminal selects all four isolates and both good W. It shares five good entrants with any isolate XII, which includes the other three isolates and the two good W. Such a row chooses the isolate mark and cannot accommodate this overlap with no off-center excess. At XIII the append retains $r\ge2$, forcing $z=4$ and $\delta'=0$. Widths nine and ten can reach the centered floor 97. Width nine chooses five grade-nine W with $c=7$, and width ten chooses six W with $c=7$ whose total grade deficit is at most four, leaving at least four low-good. Both violate $g=2$. This proves $(8,6)$ low-good under $g=2$, contradicting its use as a weak type at J.
+
+**Three low-good W**
+
+For $g=3$ there are exactly seven weak W. At each isolate the private count forces all seven to be private high holders with nonbare anchor edges. If every slot has $d_x\le4$, integrality gives total private capacity at most $16+\lfloor7/2\rfloor=19$. Thus a slot has $d_x=5$. Its five high holders form an ordinary five-cycle by the triangle-free and no-independent-triple conditions, and there is no room for another holder there. The two remaining weak highs must lie in the same second slot to give the needed twenty privates. These are the two private fibers of the weak highs at any isolate. [Lean fiber equality](Order67PackingArithmetic.lean#L237)
+
+A weak grade-nine high has at least five high bare neighbors. Its bare neighbors among weak highs can only lie in the other fiber, since two holders in a fiber share an ordinary low neighbor. A weak high in the five-cycle therefore has at most two weak bare neighbors. One in the smaller fiber also has at most two, since its bare neighbors form an independent set in the ordinary five-cycle. The four isolates have no bare high edges, so the weak ninth must bare-see all three good W. An isolate XI needs four grade-nine W, including a weak ninth and all three good W. Their bare adjacency forbids this. It cannot occur in an isolate XII either, since it bars all good W and five weak W with total grade deficit at most three contain at least two weak ninths, exceeding $\delta'\le3$.
+
+A weak $(8,6)$ cannot lie in the five-cycle at any isolate. Its two ordinary cycle neighbors give a nonadjacent pair of nonbare high extras. They append to its bare VIII to give X of width four. X fails raw, and at XI the append has $r\ge5$ requiring $z\ge2$. Width at most six then has raw at most 77 against centered floor 79. At XII it has $r\ge4$, $z\ge3$ and width at most eight. Width seven fails. If $z=3$, the centered floor 88 allows at most one grade deficit among the five W. There must be a weak ninth among at least two weak choices, but $\delta'\le1$. If $z=4$, all four W have grade nine. The cap $\delta'\le4$ allows at most one weak ninth, and at least one is necessary. It bars the other three good W. XIII fails the cap $-10-r+3z$ with $r\ge3$. This exhausts the appended X and shows that any weak $(8,6)$ must be among the two holders in the smaller fiber. There are at most two such weak highs in the whole graph.
+
+Now each isolate has a XII. It cannot choose at most two good W, because three weak choices would have to be grade eight and spend exactly one unit each in $\delta'$, giving three weak $(8,6)$. Hence all rows choose all three good W. Every pair chooses each other's marks and shares five good entrants, namely three good W and two other isolates. Thus the receiver needs at least one off-center unit, forcing $G\le2$ and $\delta'\le2$. Its two weak choices are both grade eight, both have $c=6$, and are the same two at every isolate. At each isolate these two weak highs see the same old low anchor ordinarily and no other old low (they are private to that anchor). They must enter together in the one swap at that anchor. The five shared low-good entrants then belong to the remaining three swaps. At least two of their discarded old lows are overfull at the receiving row, contradicting the raw allowance $3-G\le1$.
+
+This contradicts absence of the width-seven XII. At such a XII the five chosen W have type $(9,7)$, so they send two bare high edges each to the five omitted W. Each omitted W receives exactly two crossings, and the cut is two-regular bipartite. It is either $C_{10}$ or $C_4+C_6$. Any additional edge joins two omitted highs that have no common chosen neighbor.
+
+**Rooted high-graph census**
+
+One exact width-seven twelve chooses five $(9,7)$ highs in $W$, which are all low-good. At any isolate lacking a width-seven twelve, the private-pair and triple tests above give the weighted bound and require at least seven weak $W$. The five known low-good $W$ leave at most five weak $W$, a contradiction. Therefore all four isolated marks must have a width-seven twelve.
+
+The five chosen $W$ root a $C_{10}$ or $C_4+C_6$ cut. Relabel one exceptional mark as 10 and its two selected isolates as 11 and 12. The only additional edges lie on the omitted side of the cut. Enumerate every triangle-free choice of these edges and every low count at those five omitted highs consistent with bare grade six through nine and at most seven low spokes. The chosen five $W$ are fixed at $(9,7)$.
+
+Every $R=(9,7)$ high has a XII selecting eight highs and retaining its two old highs and four old lows. From its bare nine, IX and X fail raw. XI at width at most six needs zero selected isolates by the raw floor $74+5$ and has $r\ge5$, which fails the marked cap $1-r+3z$. XIII fails the cap $-10-r+3z$ with $r\ge3,z\le4$. XII needs $z\ge3$ by its marked cap and width eight by the raw floor $84+4$. Its three moves are old-low pair swaps.
+
+The replay first checks the five rooted $R$ marks. Each may share at most three of the fixed root support because the isolated root chooses it with no off-center excess. It then tests a simultaneous family of XII rows at all available $R$ and exact width-seven XII rows at all four isolates, including the fixed root. The $R$ rows use the usual bound of three discarded lows. Each width-seven XII retains four old lows, so its four enlargements discard four distinct old lows and none of the entrants is later lost. Its bound is four. The overlap tests charge only the low-good $R$ and $J$. No family passes.
+
+| Root cut | Bare high completions | Exact low labels | Initial five $R$ locally admissible | Initial joint $R$ family | Joint $R$ and $J$ family |
+|---|---:|---:|---:|---:|---:|
+| $C_{10}$ | 32 | 32,768 | 16 | 11 | 0 |
+| $C_4+C_6$ | 64 | 65,536 | 27 | 12 | 0 |
+
+The four-isolate case is excluded at both independence numbers. [Four-isolate replay](order67_ten_eight_replay/four_isolated.py)
+
+```text
+python -BS order67_ten_eight_replay/four_isolated.py cycle-ten
+python -BS order67_ten_eight_replay/four_isolated.py two-cycles
+```
+
+###### Excluding four bare high leaves
+
+Suppose the marks are four leaves $V=(9,8)$ and write $W$ for the ten other highs. Each leaf has an exact XII that selects seven grade-nine highs including its old high mate and retains five of its eight old bare lows. All bare excess is at the mark. Its three enlargements each replace one original low by two high entrants.
+
+If the terminal selects $k$ peer leaves, its selected deficit is at least $7-k$ and its omitted peer shortage at least $3-k$. The cap of six gives $k\ge2$. Call a terminal narrow when $k=2$ and broad when $k=3$. Write $R$ for type $(9,7)$, of bare high degree two. Each narrow terminal chooses five $W$ in $R$, since the five mandatory deficit units and one omitted leaf shortage exhaust the cap. The omitted peer sees its mate in the support, and every omitted $W$ has exactly two bare high crossings. A broad terminal selects four $W$ and can spend at most two units on $\delta'=\sum_{w\in W\text{ chosen}}(7-c_w)$ and omitted $W$ shortage. Thus all its $W$ choices have bare high degree at most four. If one has high degree four, every other $W$ choice lies in $R$ and every omitted $W$ has exactly two bare high crossings.
+
+**Purity and discarded lows**
+
+Each leaf is pure. An ordinary low neighbor along a nonbare edge would append to its eight bare lows, contrary to low independence at most eight. Any high independent of the whole bare nine could append at X with at most two highs. The width ceilings at X through XIII are then $2,4,6,8$, with raw bounds $58,71,84,97$ against centered floors $70,80,89,99$. These exclude such an append and hence any nonbare ordinary high neighbor, since any ordinary neighbor of a vertex misses its bare neighbors ordinarily.
+
+Every $R$ is pure. An extra ordinary append to its bare nine fails X through XII at width ceilings $3,5,7$, with raw bounds $62,75,88$. XIII through width eight also fails raw. At width nine the chain retains both old high neighbors and at least four old lows. Its cap on selected deficit plus omitted shortage is at most $5\cdot13+28+9-95-4=3$. At least five of the nine chosen highs lie in $W$, each costing one unit of deficit. This rules out every extra append. Every grade-nine $W$ of high degree three is low-good as well. A nonbare low append has the same width ceilings through XII. At width nine in XIII it retains its three old highs and at least three old lows, giving cap at most four against the five required units. In particular every broad terminal chooses at least three low-good $W$.
+
+Consider a terminal at $w$ that chooses the leaf $v$. Denote the old mate of $v$ by $p$. Each common low-good high is new at $v$, since the terminal at $w$ excludes $p$. It needs a bare contact to the old low replaced when it enters at $v$. For a narrow $v$ there are additional witnesses. Any low-good $W$ chosen at $w$ that is omitted at $v$ and ordinarily misses $p$ needs a bare low contact in the bare nine of $v$, since an independent append there is impossible. That low must be discarded at $v$, since two bare high crossings already saturate the omitted $W$. Each of the three discarded lows of $v$ has a bare edge to $v$ itself and can see at most one of these accounted highs bare without creating excess off the mark $w$. Thus the total of common low-good highs and those additional witnesses is at most three.
+
+**Pairs and repeated mates**
+
+No narrow terminal chooses another narrow leaf. Indeed, if $w$ chooses $v$ in such a pair, all five $W$ at $w$ belong to $R$. The old mate $p$ of $v$ is either a pure leaf or an $R$ chosen at $v$. In either case it ordinarily sees at most one $W$. At least four of the five $W$ at $w$ therefore need discarded-low witnesses at $v$, which has only three. Both peers chosen by a narrow terminal must be broad, so at most two of the four leaf terminals can be narrow.
+
+With two bare pairs of leaves every terminal is narrow and each leaf chooses its old mate. With one bare pair the two attached leaves are both narrow and choose each other, since each can choose at most one endpoint of the pair. These cases violate the narrow exclusion. The four mates therefore lie in $W$.
+
+A mate attached to at least three leaves would restrict each of its children to at most one peer choice. Two double mates would force all four terminals to be narrow. If exactly one mate has two children, both children are narrow and each chooses the two singleton leaves. The singleton leaves must be broad, since a narrow singleton would have to choose a narrow peer. Take a narrow child $v$ and a broad singleton $w$. The terminal at $w$ chooses $v$ and shares the other singleton leaf with the terminal at $v$. The old mate of $v$ lies in $R$ and its two high neighbors are its children. It ordinarily misses every $W$. At least three low-good $W$ at $w$ and the shared singleton therefore need four discarded-low witnesses at $v$. This excludes double mates.
+
+**Exactly two narrow terminals with distinct mates**
+
+There cannot be just one narrow terminal. A broad leaf omitted by that narrow terminal chooses its mark and shares the other two peer leaves. At least two of its three or more low-good $W$ ordinarily miss the narrow mark's old mate, which lies in $R$ and has just one $W$ neighbor. Together with the shared leaves they require four discarded lows. Hence either two terminals are narrow or all four are broad.
+
+Suppose $v,v'$ are narrow with mates $P,P'$, and $x,y$ are broad with mates $X,Y$. Each narrow terminal chooses both broad leaves and both mates $P,P'$ to attain the exact omitted-leaf shortage of one. In particular $P,P'$ lie in $R$. Let $g_P,g_{P'}$ be their respective unique $W$ neighbors.
+
+The terminal at $x$ chooses $v,v',y$ and shares $y$ with the terminal at $v$. If all four of its $W$ choices are low-good, at least three ordinarily miss $P$. Together with $y$ they need four discarded lows at $v$. Thus one chosen $W$ has high degree four and is not low-good. The other three lie in $R$. They must contain $g_P$, since otherwise all three and $y$ would require distinct discarded lows at $v$. The same argument at $v'$ forces $g_{P'}$, and both conclusions hold for the terminal at $y$ with $x$ as the common peer. The broad terminals choose each other's marks and share $v,v'$, so they can share at most one low-good $W$. Consequently $g_P=g_{P'}=g$, an unassigned $R$. The path $P,g,P'$ is a component of the bare graph on $W$, as all three high degrees are accounted for.
+
+The narrow terminal at $v$ chooses $P,P'$ and a set $S$ of three unassigned $R$. The other four $W$ outside the path are $X,Y,p,q$, where $p,q$ are unassigned. The vertices $X,Y$ each have one crossing from $S$ in addition to their leaf edge, and $p,q$ each have two crossings from $S$. These crossings exhaust the degrees of $S$, so all other $W$ edges are within $\{X,Y,p,q\}$. Since $p,q$ each have two neighbors in $S$ they share a neighbor there, forbidding a bare edge $pq$.
+
+Each of $X,Y$ is chosen in its own broad terminal and is either an $R$ or the unique high-degree-four choice. If both are in $R$, neither has spare degree and $p,q$ have high degree two. No unassigned high of degree four is then available in either broad terminal. If exactly one of $X,Y$ has high degree four, it needs two additional neighbors, both $p,q$. They now have high degree three and no other unassigned high of degree four is available for the broad terminal whose mate lies in $R$. If both mates have high degree four, each of $p,q$ meets at least one of them. For if $p$ met neither, both mates would need the other mate and $q$, giving a triangle. Thus $p,q$ have high degree at least three and neither can join a broad terminal that spends its full additional deficit on its own mate. Each broad terminal chooses its other two $R$ besides $g$ from $S$. The two pairs intersect, giving two common low-good $W$ along with the common leaves $v,v'$. This exceeds the overlap bound and closes the two-narrow case.
+
+**Four broad terminals with distinct mates**
+
+Index the leaves $v_i$ and their distinct mates $m_i$ by $i=1,2,3,4$. Denote the six unassigned highs by $U$. Terminal $i$ chooses all three other leaves, its own mate, and a triple $T_i\subset U$. Any two terminals choose each other's marks and share the other two leaves. Thus their triples share at most one low-good high.
+
+An unassigned high $a$ of bare high degree four cannot appear in two triples. Suppose it belongs to $T_i,T_j$. The other unassigned choices there are all $R$, so the union of the triples has at least four elements. A bare high neighbor of $a$ must be one of the two remaining mates $m_k,m_\ell$, or an unassigned high outside this union. To have four neighbors it must see all four possibilities, and the union must have exactly four elements. Write
+\[
+T_i=\{a,s,x\},\quad T_j=\{a,s,y\},\quad U\setminus(T_i\cup T_j)=\{z,t\}.
+\]
+Both $m_k,m_\ell$ already see their chosen leaf and $a$ at terminals $i,j$, so they cannot see any other high chosen there bare. Nor can they see each other or $z,t$, since those edges would make a bare triangle with $a$. Thus each of $m_k,m_\ell$ has just its own leaf and $a$ as bare high neighbors.
+
+At terminal $k$, the chosen mate bars $a$. At most one of $z,t$ can be chosen, since the omitted $a$ already sees $m_k$ and has at most two bare contacts. Overlap with $T_i,T_j$ prevents selecting $s$ alongside either $x$ or $y$, so including $s$ would require both $z,t$. It follows that $T_k$ chooses $x,y$ and one of $z,t$. The same holds for $T_\ell$. This repeats two low-good choices and contradicts the overlap bound.
+
+Let $n_u$ be the number of triples using $u\in U$. Every repeated high is low-good, since it has high degree at most three. Counting the twelve memberships in the four triples gives
+\[
+6\ge\sum_{u\in U}\binom{n_u}{2}\ge\sum_{u\in U:n_u>0}(n_u-1)=12-|\{u:n_u>0\}|\ge6.
+\]
+Equality forces every unassigned high to occur twice, with exactly one common high $u_{ij}$ for each pair of terminals. The triple $T_i$ consists of the three labels $ij$ incident to $i$.
+
+Every $u_{ij}$ can have at most one bare neighbor among $U$, namely the vertex with the complementary label $k\ell$, because it is co-selected with every other unassigned high. It has grade nine and at most seven bare low neighbors, so it needs at least one bare mate edge. This gives at least six bare edges from $U$ to the four mates. But $m_j$ is co-selected with every $u_{ij}$ and has at most one neighbor among the other three labels. Any two of those labels share an index $i$, so both choices would see $m_j$ together with its chosen leaf $v_j$ at terminal $i$. That would give three bare contacts at $m_j$, contradicting zero excess off the mark. Thus there are at most four such edges, excluding four broad terminals.
+
+The isolate and leaf exclusions together rule out exactly four eight-spoke highs at maximum bare degree nine and either ordinary independence twelve or thirteen. At independence thirteen, the preceding exclusions of all larger counts give an upper bound of three.
 
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
