@@ -22775,6 +22775,88 @@ python -B order67_ten_eight_replay/six_paired.py 13 leaves --solver cadical195
 python -B order67_ten_eight_replay/six_paired.py 13 leaves --solver glucose42
 ```
 
+##### Excluding six leaves attached to outside mates
+
+The only remaining configuration with six eight-spoke highs has six leaves $V$ with mates in the other eight highs $W$. Assume maximum bare degree nine and ordinary independence $\alpha\in\{12,13\}$. At $w\in W$ let $m(w)$ be the number of attached leaves. The marked terminals are exact twelves with seven grade-nine highs, retain the old mate and five old lows, and have no excess off center.
+
+###### Exhaustive high supports
+
+A marked twelve with $k$ chosen leaves selects $7-k$ highs outside $V$. Those choices have total deficit at least $7-k$ and the other omitted leaves have shortage at least $5-k$. The cap of six gives $k\ge3$. If a mate has $m$ children then $k\le6-m$ at each of them. Thus $m\le3$. For $m=3$ the terminal attains $k=3$ and the cap forces the mate to have only two bare high neighbors, contradicting $m=3$. For a mate of grade nine and high degree $h$, its deficit $h-1$ is at most $2k-5$, because the other $6-k$ outside choices each cost at least one. Consequently the degree of a single mate within $W$ is between one and five, and that of a double mate is at most two.
+
+Take an independent subset $U$ of $W$ of size two, three, or four, all of grade nine. Select $7-|U|$ leaves with their mates outside $U$. A support is admissible at any leaf whose mate is in $U$ if every omitted high in $W$ has at most two bare crossings to the support. These conditions exhaust its raw and marked cap requirements. The high degree sum of the seven chosen highs is $7+\Delta$. With every omitted high receiving at most two crossings, the total shortage is $7-\Delta$. The marked center contributes one unit, leaving $\Delta+\sigma'=6$.
+
+For two marked twelves where one chooses the other mark, at most three common low-good highs are allowed. The chosen mark's three discarded old lows see the mark bare, so none is selected by the receiving row. Its old mate is absent from the receiver, and every common low-good high is an entrant. More than three such entrants overfill one of the three discarded lows in the receiving row. This is the directed overlap constraint.
+
+A grade-nine high of bare high degree at most two is low-good. At high degree three, a nonbare ordinary low append yields high ceilings three, five, seven and nine at orders ten through thirteen. Only a thirteen with nine highs can reach the raw floor after centered excess. This keeps the three old highs and at least three old lows. The marked deficit plus off-center shortage is at most four. For $k$ chosen leaves this sum is at least $(9-k)+(6-k)$, so all six leaves must be selected. The three outside choices are unassigned highs, meaning no leaf has them as a mate. This rules out the append at independence twelve. At thirteen it also rules out the append if a retained old outside high is a mate or if there are fewer than three unassigned outside candidates other than the mark.
+
+###### Maximum and joint census
+
+For a maximum of size $\alpha$ with $t$ chosen highs, write $\Delta$ for their deficit sum and $\sigma$ for the shortage at omitted highs. Its low-excess allowance is
+\[
+\lambda(T)=5\alpha+28+t-\mathrm{floor}(\alpha)-\Delta-\sigma,
+\]
+where $T$ denotes its high support. This follows by subtracting high-cut excess from the raw bound and counting high crossings capped at two. If this maximum selects $k$ leaves then $\Delta+\sigma\ge(t-k)+(6-k)$, so $k\ge1$ at independence twelve and $k\ge4$ at thirteen. When the maximum chooses a leaf $v$, it shares at most $3+\lambda(T)$ low-good highs with the marked terminal at $v$. Its old mate is absent from the maximum. Each shared entrant above three forces an excess unit at a discarded low in one of the three swaps, and these lows are distinct at $v$.
+
+The census enumerates the 410 triangle-free bare graphs on $W$ by adjoining vertices with independent neighborhoods and taking one representative per isomorphism class. For each graph enumerate mate placements within the single-mate and double-mate degree intervals above, modulo automorphisms of the graph. The two children of each double mate can be interchanged simultaneously in the maximum and every marked row. Thus any maximum support is equivalent to one using a fixed prefix of each mate group. The marked domains keep both siblings separately. A maximum candidate and the six marked options must satisfy all directed bounds at once.
+
+Fix the grade-nine subset of $W$ modulo automorphisms preserving the mates. Every mate has grade nine. Enforce the marked support conditions using that subset. For unassigned highs below grade nine, start with the largest allowed labels, which give the largest raw sum for each maximum. The grade-nine subset and the certified low-good mask at this stage stay fixed. Expand exact low labels modulo the remaining automorphisms, recompute the ordinary low-append probe for known low-good highs, and repeat the joint test. An actual graph always has a representative in the resulting labels.
+
+| Number of double mates | Colored bases | Some XII at every leaf | Joint marked bases | Exact joint at 12 | Exact joint at 13 | Common-low at 12 | Common-low at 13 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 4,797 | 193 | 51 | 14 | 4 | 3 | 2 |
+| 1 | 23,596 | 169 | 85 | 107 | 29 | 4 | 8 |
+| 2 | 24,057 | 215 | 116 | 58 | 30 | 11 | 13 |
+| 3 | 2,888 | 33 | 33 | 22 | 20 | 0 | 19 |
+
+The common-low and counted incidence tests use the earlier six-leaf conditions. Both CaDiCaL and Glucose reject all eighteen covered cases at independence twelve. At thirteen they reject 38 of the 42 covered cases. The remaining four labels all have three double mates, at positions 3, 6, 16 and 19 in that case list.
+
+###### The four three-double-mate residues
+
+With three double mates, a three-peer terminal is impossible. Equality in the marked deficit and shortage bounds would require every omitted leaf, including the mark, to have its mate chosen. This omits complete two-leaf groups, whereas omitting three leaves is an odd count. Hence each marked XII chooses its own mate and all four foreign leaves with two unassigned highs.
+
+A low has at most three bare contacts to leaves. Among the three mate groups, the number of contacts outside a group averages two thirds of the total, so four or more contacts would give at least three in a marked XII. This violates its zero off-center excess allowance. When there are exactly three contacts they lie one in each group, since any group with no contact would choose all three. Each marked terminal introduces four foreign leaves in three old-low pair swaps. Some discarded old low is therefore bare to the mark and two of those entrants. There are at least two such physical lows because one low can serve at most three of the six marks.
+
+Every grade-nine high with three bare high neighbors is low-good in this branch. The nonbare low append described above would require a thirteen choosing all six leaves, with nine chosen highs and at least three retained old lows. After high-cut excess its allowance is at most four, since $t=9$ and $\Delta\ge3$. The three retained lows add at least three units at the omitted mark beyond the high-cut calculation, as all three old highs are retained. The two lows each seeing three leaves are omitted and add at least two more. This exceeds the allowance.
+
+For positions 3, 6 and 19 the replay checks the exact marked domains. The possible unassigned pairs are respectively $\{4,7\},\{5,6\}$, then $\{3,4\},\{6,7\}$, and finally $\{4,7\},\{5,6\}$. Each member is low-good by the high-degree-two condition or the three-double-mate condition. Marked terminals from different mate groups choosing the same pair select one another and share four low-good highs, the two pair vertices and the two leaves of the third group. This exceeds three. Thus two pair choices cannot serve the three groups.
+
+###### The complete bipartite residue
+
+The fourteen highs induce three disjoint bare paths of order three, made from the six eight-spoke leaves and their three double mates, and the complete bipartite graph with sides $A=\{3,4,5\}$ and $B=\{6,7\}$. Every high has grade nine. The mates and the members of $A$ have seven low bare neighbors, and the members of $B$ have six. The $V$ marks have eight. The preceding low-good lemma applies at the two grade-nine highs of high degree three in $B$.
+
+**All fourteen highs are pure**
+
+At a grade-nine high with two old high bare neighbors, an initial high append to its bare nine can lead only to a thirteen of width nine. The widths at orders ten, eleven and twelve are at most three, five and seven. Their maximal raw sums are 62, 75 and 88, below the respective effective floors plus minimum centered excess 70, 80 and 89. At thirteen width through eight gives raw at most 97, below 99. With width nine every move after the append gains two highs, so both old highs and the appended high are retained, together with four old lows. The marked packed inequality gives $\Delta+\sigma'\le3$. For $k$ selected leaves the chosen outside deficit and the omitted leaf shortage sum to at least $(9-k)+(6-k)$. Thus all six leaves are chosen, and the three outside choices are all in $A$, because the three mates are barred by their leaves and a chosen member of $B$ would spend two units of deficit.
+
+This rules out every high append at a vertex of $A$, because its two retained high neighbors belong to $B$. At a double mate, a nonbare high neighbor would have to be among the six leaves or $A$, all of which have no nonbare high neighbor. Hence every double mate also has only bare high edges. For the two members of $B$, the only remaining candidate for a nonbare high edge is the edge between them, forbidden because both have a bare edge to every member of $A$. The marks are high-good by their leaf width bound. The double mates and $A$ are low-good by the grade-nine high-degree-two test, the marks by the leaf test, and $B$ by the three-double-mate lemma. This proves purity of all highs.
+
+Every leaf $v$ shares a bare low with every unassigned high in $A\cup B$. Otherwise that high misses all eight bare low neighbors and the old mate of $v$ ordinarily by purity and the given high graph. It could append to the bare nine at $v$. The widths and centered floors after an initial high append at a leaf exclude all such terminals, including the thirteen with width at most eight.
+
+**The marked terminals use exactly the three pairs of A**
+
+Each marked XII chooses its own mate, all four foreign leaves, and an ordinary independent pair from $A\cup B$. Its three swaps discard three distinct original lows, and each chosen entrant has one assigned low. Each discarded low can see at most two chosen highs by exactness. The lows with three bare leaf contacts have one such contact in each mate group.
+
+If a mark $v$ chooses $B$, each shared low of $v$ and a member of $A$ is discarded, since that omitted member of $A$ is already saturated by both $B$ highs. A common low with $A$ cannot see either member of $B$, since an incidence mask is independent in the bare high graph. Hence each required common low of $v$ and a member of $A$ is a discarded low whose two swap entrants are leaves. If there were only one such slot, its low would see $v$, two foreign leaves and all three $A$, exceeding bare degree five. Therefore two slots with two foreign leaf entrants carry the contacts with $A$. At least one of their lows sees at least two members of $A$.
+
+Such a low has one leaf in each group. The terminal of any of its three leaf neighbors chooses the other two leaves on that low, so it cannot choose a pair of $A$ because each pair of $A$ meets its at least two $A$ contacts. All three leaf neighbors would have to choose $B$. Two different groups cannot choose the same pair, since their terminals choose one another and share two low-good leaves in the third group and both members of the pair. This exceeds three shared low-good entrants across three swaps. Thus no terminal chooses $B$. The three groups must use three distinct pairs of $A$, one per group.
+
+**Every maximum thirteen fails**
+
+A maximum thirteen selects at least eight highs because all high grades are nine. Write $k$ for its number of chosen leaves. It chooses at most one mate from each group with no chosen leaf, and at most three unassigned highs. Thus $k=4,5,6$. If $k=4$ it must choose both leaves in each of two groups, the third mate, and all three $A$. If $k=5$ it chooses all three $A$ and no mate. Both have width eight, high-cut excess two at the members of $B$, and low-excess allowance zero. A terminal of a chosen leaf shares at least two foreign leaves and its two $A$ entrants with the maximum, exceeding the three-swap bound.
+
+If $k=6$ the remaining support is a pair in $A$, the pair $B$, or all three $A$. In the pair-in-$A$ case, low-excess allowance is two. A leaf whose group uses this pair shares all six of its entrants with the maximum, above $3+2$. In the pair-$B$ case the allowance is also two. At least two distinct lows with three bare leaf contacts already each spend one unit. Every common low of a leaf and a member of $B$ must be discarded at that leaf's XII because the selected $A$ pair saturates $B$. Such a low cannot see either $A$ entrant, so its two assigned entrants are leaves. It has a bare contact in $B$ and three bare leaf contacts and thus spends another unit.
+
+If $k=6$ and all three $A$ are chosen, the width is nine and the low-excess allowance is four. Each of the six marked terminals has three distinct discarded lows. Every one sees its mark and both its entrants in the maximum. At most three of those eighteen witness incidences can use a particular physical low because that low has at most three bare leaf contacts. Thus at least six distinct omitted lows have excess, above four. This excludes the last maximum support.
+
+Together with the paired and mixed cases, this excludes exactly six eight-spoke highs at maximum bare degree nine at both independence numbers. The preceding exclusions of every larger count at independence thirteen give an upper bound of five there. [Attached six-leaf replay](order67_ten_eight_replay/six_attached.py)
+
+```text
+python -B order67_ten_eight_replay/six_attached.py 12 leaves --solver cadical195
+python -B order67_ten_eight_replay/six_attached.py 12 leaves --solver glucose42
+python -B order67_ten_eight_replay/six_attached.py 13 leaves --solver cadical195
+python -B order67_ten_eight_replay/six_attached.py 13 leaves --solver glucose42
+```
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
