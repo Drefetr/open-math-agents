@@ -21265,7 +21265,7 @@ Now suppose exactly thirteen highs have eight spokes, and write $p$ for the rema
 
 When $d=0$ all leaves are paired, and $p$ has no high bare neighbor. Hence $b_p=c_p\le7$. The maximum possible sum of $b-5$ over an ordinary independent high support is at most $4(m/2)+3(13-m)+2=41-m$. The floor 95 for a maximum thirteen requires that sum to be at least 30, so $m\le10$ by parity. A leaf cannot have a twelve terminal with seven grade-nine highs, since at most five leaf pairs are available. It also cannot have a thirteen terminal with nine highs and high bare sum at least 78, which would need at least six grade-nine highs. With no leaves the maximum bare degree would be at most eight. This proves the stated bound.
 
-##### At most eleven eight-spoke highs at independence thirteen
+##### At most ten eight-spoke highs at independence thirteen
 
 Continue with exactly fourteen highs, maximum bare degree nine and ordinary independence thirteen. Use $V_8=(9,8)$ for an eight-spoke leaf and $J_8=(8,8)$ for an eight-spoke isolate of the bare high graph. Let $U$ be all eight-spoke highs. The preceding argument excluded $|U|\ge13$.
 
@@ -21295,7 +21295,7 @@ With eleven eight-spoke highs the survivors give four graphs up to relabeling. T
 | None | $(2,2,3)$ | 2 | 0 | $(7,7,6)$ |
 | Edge on the first two vertices | $(1,2,2)$ | 3 | 0 | $(7,6,7)$ |
 
-Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py 12` or the same command with `11`. The source has SHA-256 `804c2ed38e64f8be391b2d2aeede71a17204fa6f5f172bbb5a06ad652e698354`.
+Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py 12` or the same command with `11`. The source has SHA-256 `2186402a5a8b4d3718e6cae25420e8c93c0432431a8d68b8b2b28589039dc7f6`.
 
 **The projection with three isolated eight-spoke highs.** In the first row of the eleven-eight-spoke table, the three outside highs have type $(9,7)$ and each has two eight-spoke leaves. The other two leaves form a bare edge and there are three $J_8$. A terminal at a leaf mated to an outside high must retain that mate. At twelve it would need seven grade-nine highs, but it can choose at most six. It can choose its mate, two leaves from each of the other two paths and one endpoint of the disjoint leaf edge. No $J_8$ has grade nine.
 
@@ -21316,6 +21316,28 @@ For each nonadjacent pair with a leaf and no common bare high neighbor, there mu
 The formula has 624,601 variables and 2,194,429 clauses. Both CaDiCaL 1.9.5 and Glucose 4.2 report UNSAT using `python-sat==1.9.dev15`. This excludes twelve eight-spoke highs. At maximum bare degree nine and ordinary independence thirteen, at most eleven highs have eight low bare neighbors. [Incidence replay](Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py)
 
 Run `python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical195` or the same command with `glucose42`. The source has SHA-256 `b8790e274eae1ce3b5ff1aea26c155c2a1136b2c9d0797473c3fda26e26600eb`.
+
+**Low coverage in the other eleven-eight-spoke projections.** In either disjoint-center graph, the bare high graph has independence nine. Choosing a center eliminates at least two of its leaves, so every nine-high independent support avoids all centers. A leaf attached to a center retains its mate at its own terminal and cannot use thirteen. Hence the attached leaves use exact twelve.
+
+For a degree-two outside center, a nonbare ordinary low append to its bare nine gives ten with at most two highs. The successive upper counts through thirteen are four, six and eight. The resulting raw ceilings $58,71,84,97$ are below the floors plus centered excess at least $7,6,5,4$. A nonbare ordinary high append cannot use a leaf, since the leaves are pure. An append of another center starts with three highs. The ceilings $62,75,88$ fail at ten through twelve. A thirteen needs nine highs, forcing each of the three subsequent enlargements to add two highs while retaining the appended center. This contradicts the exclusion of centers from a nine-high support.
+
+In the graph with the single $J_8$, only that isolate is still a possible nonbare ordinary high neighbor of an outside center. A triangle witnessing such a nonbare edge would need another nonbare neighbor at the center, and the preceding exclusions leave none. Thus the ordinary high edges in this graph are bare. The ordinary low edges at $J_8$ are bare by low independence eight. In the three-leaf-center graph, all ordinary high edges are bare because every high except the degree-three center is pure. Its low purity is unnecessary. In an attached leaf's twelve at a degree-two center, the degree-three center cannot be chosen as an entrant. Selecting both centers reduces the high independence bound from nine by at least three. At a leaf of the degree-three center, that center is the retained old mate.
+
+In the graph with an edge among the two outside centers, the component containing that edge has high independence three. The other path contributes two and the three leaf edges contribute three. The resulting eight-high bound forces every leaf to use twelve. It also makes both degree-two centers pure by the ordinary-append chain, since even a high append then gives at most eight highs at thirteen. The degree-three center has only bare ordinary high edges because every other high is pure. Its nonbare ordinary low append gives at most three, five, seven and eight highs at ten through thirteen, failing the same raw bounds $62,75,88,97$ against the centered floors. It too is low-good.
+
+For each graph keep the exact twelve marks just established. A pair consisting of one such mark and another low-good high needs a common bare low if it is nonadjacent and has no common bare high neighbor. Otherwise the other high would miss the mark's bare nine in the ordinary graph, and appending it would give a ten through thirteen chain with at most $2,4,6,8$ highs, below the centered floors. When the degree-three center is of unresolved low purity, do not require this common-low test at a pair involving it.
+
+For each exact mark enumerate the seven-high supports containing its mate, with high grade 63, deficit plus unmarked shortage at most six and no high excess. For a possible low mask of size two through five, every admitted support restricts the mask as follows. At most two of its highs are chosen. A mask containing the mark with a chosen contact must meet both high entrants of a swap, since every new high is low-good. A mask containing the mark with no chosen contacts is retained. It cannot meet an omitted high that already has two chosen high neighbors. Also impose the limit of three common low-good highs when an exact mark chooses a second exact mark.
+
+The replay chooses one support per exact mark and intersects their allowed low masks. If any compulsory pair loses all possible low masks, a continuation cannot restore it. The search also removes incompatible supports at unprocessed marks. These tests cover every actual terminal family and need only the existence of a mask for each compulsory pair. [Common-low coverage replay](Order67FourteenHighThirteenDegreeNineManyEight.py)
+
+| Eleven-eight-spoke graph | Low masks | Compulsory pairs | Search nodes | Rejections for missing low masks |
+| --- | ---: | ---: | ---: | ---: |
+| Three disjoint outside paths, one isolate | 1,524 | 54 | 9 | 16 |
+| One three-leaf center | 1,400 | 54 | 121 | 504 |
+| Two joined outside centers | 1,383 | 75 | 233 | 600 |
+
+Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py --coverage`. All three graphs are excluded. Together with the preceding analytic exclusion and the twelve-eight-spoke case, this gives at most ten eight-spoke highs at maximum bare degree nine and ordinary independence thirteen.
 
 At exactly fourteen highs, a counterexample therefore has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence thirteen, that maximum bare degree is at most twelve.
 
