@@ -18807,6 +18807,76 @@ Add the independent minimum charge at each auxiliary mark to the six $X$ charges
 
 Each value exceeds 106. This excludes exactly six used positives. With a sole $V$, all seven positive-deficit highs must be used across the six marked terminals.
 
+##### Seven used positives with a sole $V$
+
+Use order 67, fourteen highs, ordinary independence twelve or thirteen, maximum bare grade eleven, exactly six $X=(10,8)$, sole lower eight $V=(9,8)$ and no $Y=(11,7)$ or $P=(11,5)$. The only grade eleven type is $C=(11,6)$. Fix one terminal at each $X$. All seven other positive-deficit highs occur in those supports. Every $X$ terminal is XII with six chosen highs, both old highs retained, and six old lows retained.
+
+**Profiles and retained charge.**
+
+Write $A=(10,7)$, $B=(9,7)=A'$, $D=(10,6)$, and $T=(10,5)$. The selected high grade is $60+s$. The chosen deficit $\Delta$, high shortage $\sigma$ and high excess $E_H$ obey $\Delta+\sigma\le4$ and $E_H\le s$. At the omitted $X$ center its high crossing count is two. A row omitting $V$ spends at least one shortage there. As in the preceding sole-$V$ cases, allocating deficits and grade yields the following profiles.
+
+| Chosen $X$ | Other chosen highs |
+|---:|---|
+| 5 | $A,C,D$ or $T$ |
+| 4 | $2A$, $A+C$, $B+C$, $A+D$ or $V+C$ |
+| 3 | $3A$, $V+A+C$, $V+D+C$ or $V+2C$ |
+| 2 | $V+2A+C$ |
+
+In each case the list specifies the entire non-$X$ set. The only row that can have an additional low excess allowance is $5X+C$, with at most one. The other grade-61 rows $4X+A+C$ and $3X+V+2C$ use up their allowance on deficit and high shortage or excess. All other rows have exact high grade 60. The low-good types, whose ordinary low edges are bare, include $X,V,A,C$. If a row chooses an $X$ mark, their common low-good highs are entrants at the chosen mark. Its two low-pair swaps allow at most two such shared highs plus the selecting row's low allowance. In particular width-four rows have overlap allowance two.
+
+Mark all fourteen highs. The retained-low charge at order $n$ is at least
+\[
+3r-(5n+28+t-f_n)+\Delta
+\]
+for retained old lows $r$, chosen highs $t$, and floors $f_9,f_{10},f_{11},f_{12},f_{13}=52,63,74,84,95$. The sum is at most 106. At each $X$ this is at least $8+\Delta$. The baseline charges $\gamma$ at $A,B,C,D,T,V$ are respectively $4,-1,4,-1,-5,4$. For $A,C,V$ use the corrected direct XI–XIII calculation from the six-used case: $r\ge6,5,4$ and $t\le5,7,9$ give at least four. Bare ten at $A$ and orders nine and ten at $V$ fail raw. Bare nine at $B$ fails by $57<52+7$. At $B,D$ the minimum of the resulting baseline bounds is minus one, and at $T$ the respective bounds from X through XIII are $-5,-4,-4,-3$.
+
+These baselines can each be increased by the sum of deficits of the old non-$X$ highs. Indeed dropping $\ell$ old highs gives $r\ge c-(n-b)+\ell$ and $t\le h+2(n-b)-\ell$, so the $3r-t$ term gains at least $4\ell$. The gain pays for any of their dropped deficits, which are at most three in this case.
+
+For each positive high $i$ let $x_i$ be its number of old $X$, and $n_i$ the number of $X$ rows choosing it. We have $n_i\ge\max(1,x_i)$. The old non-$X$ weights and selected $X$ deficits combine to give $\sum_i h_i\delta_i + E$, where $\delta_i=8-c_i$, $h_i$ is the high bare degree and $E=\sum_i\delta_i(n_i-x_i)\ge0$. The baseline plus $h_i\delta_i$ values for $A,B,C,D,T$ are $7,1,14,7,10$. Write $b,c,d,t_0$ for the respective counts of $B,C,D,T$. The sum of the fourteen charges is therefore at least $48+4+7\cdot7+7c-6b+3t_0+E$, giving
+\[
+7c-6b+3t_0+E\le5.
+\]
+High degree parity gives $b+d$ even, since $X$ has high degree two, $V$ has high degree one, and among the seven positives exactly $B,D$ have even high degree.
+
+**Paired types and width five.**
+
+Each used $B$ occurs at $4X+B+C$. The same $C$ cannot accompany two distinct $B$ in this fixed family. The two width-four rows sharing $C$ cannot choose each other, since they share at least two $X$ as well. Thus each omits the other's mark and the chosen four $X$ sets coincide. The other omitted $B$ misses those four $X$ and the shared $C$, as it was co-selected with them in its own row. It gets at most one crossing from the remaining chosen positive, whereas the deficit three and omitted $V$ allow no shortage outside $V$. This is impossible.
+
+Thus $c\ge b$. The budget forces $b=c$: any strict excess would give $7c-6b=c+6(c-b)\ge7$. Every $C$ is paired with a unique $B$ across these rows, and $b=c\le3$. If a used $C$ occurred at width five, that root would choose the mark of its $4X+B+C$ row and share at least three $X$ and that $C$. Four shared low-good highs exceed even the allowance three for $5X+C$. Any other width-five row has zero allowance and forbids peers of width four or more. It thus cannot coexist with a $B$ row. Consequently when $b>0$ every width is at most four and the low allowance is zero. In particular no $T$ then occurs.
+
+If $b\ge2$, the mate of $V$ must be an $X$. Every exact $4X+B+C$ row must choose the mate of $V$. A mate of type $B$ would force every such row to take the same $B$. A mate of type $C$ would force the same $C$, and hence the same $B$ by the paired-type result. Other used types are absent from those rows. If $b=1$, the mate is either an $X$, that $B$, or that $C$.
+
+**No grade eleven.**
+
+If $b=c=0$, no row chooses $V$, so its mate $S$ is a used positive by old-high retention. If $T$ occurs, its only row is width five. Its deficit three forces $S$ chosen there, hence $S=T$ since no $X$ mates $V$. The five peers need width at most three and so all use $3X+3A$. Each also needs $S$ to cover the omitted-$V$ shortage, contradiction. Thus no $T$.
+
+The count $d$ is even. If a width-five row occurs, all its peers have width at most three and choose only $A$, so at most one $D$ is used. In the remaining case, if $d>0$ then two distinct $D$ must occur in width-four rows $4X+A+D$. Every such row chooses $S$ because it spends its sole shortage at $V$. If $S$ were $D$, only that one $D$ could be used, so $S=A$. Two such $D$ rows cannot choose each other, since they share $S$ and at least two $X$. There can be at most two and they choose the same four $X$. Since the omission of the other mark spends no shortage, neither mark is old to its own $D$, which is missing at the other row. All other $X$ rows omit both $D$, so neither has any old $X$. At each of the two rows the omitted $D$ misses the common $S$ by co-selection and has at most one crossing from the other $D$. This contradicts zero shortage there. Thus all seven positives are $A$.
+
+They cannot all use width four. Such a family has reciprocal choices, since a directed nonreciprocal choice shares at least three $X$. Mutual omission gives three pairs. Every pair of $X$ is co-selected somewhere, so there are no bare edges within $X$. Each mark's two selected $A$ are its old highs. Different omission pairs share two selected $X$ and hence use disjoint $A$ sets. The seven used $A$ then require one omission pair to use three distinct $A$, with two equal-size $A$ sets sharing one. Each row of that pair spends one shortage at the other mark. It must also have shortage only one at $V$, so both rows choose $S$ as their common $A$. The other $A$ selected at just one of the two rows has at most one crossing at the opposite row: it is co-selected with $S$ and the same four $X$ at its own row. But the opposite row already spends its two shortages at $V$ and the paired mark. This contradiction excludes all width four.
+
+The resulting lanes are $b=c=0$ with seven $A$; $b=c=1$ with $d=1,3,5$; $b=c=2$ with $d=0,2$; and $b=c=3$ with $d=1$. There is no $T$ in any lane.
+
+**Exact high replay.**
+
+Run `python -BS Order67FourteenHighSixXSoleVSevenUsedHigh.py <pairs>` with `0`, `1`, `2` or `3` to specify $b=c$. The source has SHA-256 `426e246a42be1ef60b4d98929026625290c38b8aeb34a9abf4d12505403b12b2`. [Seven-used replay](Order67FourteenHighSixXSoleVSevenUsedHigh.py)
+
+The generator constructs the triangle-free bare graphs on the seven positives by adding each vertex with an independent earlier neighbor set. It normalizes under the full vertex permutations, giving 107 unlabelled graphs. Choose the mate of $V$ in the appropriate orbit, with a distinguished code for an $X$ mate. Label the seven positives by the lane's grades up to the subgroup fixing that mate. Subtract each generic degree from its grade-prescribed high degree to get its $X$ stubs. Their sum is even and at most twelve.
+
+The enumeration uses the baseline charge with the old generic weights, and both the retained cap and the exclusive cap $\sum_i c_i+4F_X\le265$, where $F_X\ge12+\sum_X\Delta$. For a used $C$ with at most two grade elevens in the graph, also use $F_X\le\max(29,27+2x_C)$. In detail, bare XI and XII through six highs fail raw at such a $C$ by 81 and 91 against $74+9$ and $84+8$. A XIII through seven highs retains at least four old lows and its deficit cap at most one forbids a grade eleven. Its raw sum is at most 100 against $95+7$. Larger XIII has foreign cover at most 29. A seven-high XII retains the five old highs and adds at most two $X$, with cover at most $23+2(x_C+2)$. The resulting cap is valid for every possible terminal.
+
+At the aggregate stage each support has valid grade, deficit and independence among the selected non-$X$, and a shortage lower bound from optimistically allowing the selected $X$ to cover up to their number of remaining stubs into each omitted positive. Use also the generic-only excess lower bound. Six candidate rows form a multiset. Each used positive appears at least once and at least as often as its old $X$ count. If a selected generic has $x_i=6-k$, all unselected $X$ are old at it, including the mark. Thus there are at most two such obligations at a row and each generic can be forced at most as many times as it has old $X$. Enforce the $B,C$ pairing and, in the all-$A$ lane, the width-five overlap cut and the exclusion of all width four.
+
+Then complete the six $X$ vertices by all paths and cycles of their induced bare graph, whose degree is at most two. Each path has its two endpoint stubs among the generics, a singleton takes distinct endpoints with no bare edge between them, and only a path of size at least three may repeat an endpoint. A cycle has size at least four. Sorting components and their endpoint labels loses no assignments up to $X$ labels. For each completion test each $X$ independently for a profile that is bare independent, retains its old highs and obeys the exact crossing budget $\Delta+\sigma\le4,\ E_H\le s$. The resulting local-support test excludes every completion.
+
+| Pairs $b=c$ | Generic projections | Some aggregate row | Six-row aggregates | Exact $X$ completions | Every $X$ has a row |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 192 | 171 | 16 | 1,837 | 0 |
+| 1 | 22,836 | 9,899 | 3 | 304 | 0 |
+| 2 | 6,551 | 1,985 | 0 | 0 | 0 |
+| 3 | 741 | 158 | 0 | 0 | 0 |
+
+The three aggregates in lane one have four $A$, one $B$, one $C$ and one $D$. Every mode checks its census and asserts that no graph survives. This completes the seven-used case and, with the preceding lower multiplicities, the sole-$V$ branch.
+
 ##### Six $X$ with no other eight-spoke high and all generics used
 
 Continue with six $X$ and no other eight-spoke high. Assume each of the eight generics appears at an $X$ terminal and has bare degree at least ten. All $X$ use XII with six highs, six retained lows and both old highs.
@@ -21067,6 +21137,10 @@ With eleven eight-spoke highs the survivors give four graphs up to relabeling. T
 | Edge on the first two vertices | $(1,2,2)$ | 3 | 0 | $(7,6,7)$ |
 
 Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py 12` or the same command with `11`. The source has SHA-256 `804c2ed38e64f8be391b2d2aeede71a17204fa6f5f172bbb5a06ad652e698354`.
+
+**The projection with three isolated eight-spoke highs.** In the first row of the eleven-eight-spoke table, the three outside highs have type $(9,7)$ and each has two eight-spoke leaves. The other two leaves form a bare edge and there are three $J_8$. A terminal at a leaf mated to an outside high must retain that mate. At twelve it would need seven grade-nine highs, but it can choose at most six. It can choose its mate, two leaves from each of the other two paths and one endpoint of the disjoint leaf edge. No $J_8$ has grade nine.
+
+Thus the attached leaves all use thirteen. Each of those supports must choose its mate, both leaves of each other path, one endpoint of the disjoint edge and all three $J_8$ to reach nine highs. Its chosen high grade is exactly $6\cdot9+3\cdot8=78$, so its excess is entirely at the center. All four moves replace an old low with two highs. Consider marks in different paths. Each selects the other and their terminals share the two leaves of the third path and the three $J_8$. Those five shared highs have only bare ordinary low edges. At most one can belong to any of the four swaps at the chosen mark, since two entrants in one swap and that mark would give excess at its discarded low. This contradiction leaves the last three rows of the eleven-eight-spoke table.
 
 **The remaining twelve-eight-spoke projection.** The outside highs are both $(9,7)$ with no edge between them, each bearing two $V_8$ leaves. The other eight leaves make four disjoint edges. Thus the bare high graph is two three-vertex paths and four edges, and has independence eight. Since every high has grade nine, a maximum thirteen selects exactly eight highs. Its high support contains all four path endpoints and one endpoint from each of the four edges. Fix those endpoints by relabeling. The maximum raw grade is $65+4\cdot8=97$, allowing at most two units of excess.
 
