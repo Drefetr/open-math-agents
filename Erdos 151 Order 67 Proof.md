@@ -23643,6 +23643,104 @@ At the final joint test, use the exact low labels and include the established lo
 python -BS Order67FourteenHighMaxTenSevenSpokesAttached.py
 ```
 
+#### Maximum sets and leaf ranks at six marks
+
+Assume the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen, maximum bare degree ten and six eight-spoke marks. Let $W$ be the eight other highs. Each mark is a leaf $(9,8)$ or an isolate $J=(8,8)$. Let $p$ be the number of bare pairs of marks, and $j$ the number of isolates. A daughter is a marked leaf whose bare mate belongs to $W$. Write $T=(10,7)$, $D=(10,6)$ and $R=(9,7)$.
+
+At a maximum independent thirteen, write $k$ for the number of chosen marks, $z$ for the chosen isolates, $w$ for the chosen nonmarks, and $\delta=\sum(7-c)$ over those nonmarks. Let $\tau$ count the omitted leaves whose mates are chosen. This is the number of chosen paired endpoints plus the daughters of the chosen nonmarks. Write $\sigma_W$ for the high shortage at omitted nonmarks. The total marked shortage is $2(6-k)-\tau$. The maximum cap therefore gives
+\[
+\delta+\sigma_W\le 3k-14+\tau,\qquad \tau\le6-k.
+\]
+In particular $k\ge4$, excluding three bare pairs.
+
+If the chosen nonmark grades sum to $g$, the raw bound is $65+4k-z+g-5w$. The total high crossings into the $8-w$ omitted nonmarks are $g-7w+\delta+k-z-\tau$. Their high excess is this crossing count minus $2(8-w)$ plus $\sigma_W$. After subtracting it and the floor 95, the remaining allowance for excess is at most $3k-14+\tau-\delta-\sigma_W$. Hence when $k=4$ every omitted mark is a leaf whose mate is chosen, all chosen nonmarks have seven low spokes, all omitted nonmarks have at least two high crossings, and the row has zero low excess. At two bare pairs a maximum therefore chooses exactly one endpoint of each pair and both unpaired marks.
+
+**Leaf ranks at six marks**
+
+At a leaf with width $t$, $w$ chosen nonmarks and $z$ chosen isolates, the marked lower bound is $5-t+2w+j-z$. Orders IX and X fail raw, as do XI through width four and XII through width five. At XI width five, four grade tens are required by centered floor 79. Then $w\ge4$ and the lower bound meets cap eight only with $w=4$, all four nonmarks of type $T$, a single chosen leaf, and $j=0$. Every omitted unmarked leaf must have a chosen mate. This XI is impossible with two bare pairs, since a single chosen mark cannot cover both pairs. At XII width six, the four necessary grade tens give lower bound seven against cap five. At XIII through width seven the ceiling $59+5t$ falls below 98. At widths eight or nine the cap $t-6$ forces $w\le t-6$, requiring six chosen marks, but a leaf has only five peers.
+
+Apart from the XI just described, every leaf therefore uses full width-seven XII, retaining its mate and five old lows. Its cap is six, and $2\le w\le4$. Its chosen nonmarks need grade sum at least $9w+z$. If $w=4$, all isolates are chosen, all chosen nonmarks have seven low spokes, every omitted unmarked leaf has its mate chosen, and no shortage remains at omitted nonmarks. At an isolate source, a XIII would have cap at most $t-5$ and lower bound at least $5-t+2w$. It would have to choose all five peer marks, which is impossible with a bare pair.
+
+**Grade ten with seven low spokes**
+
+At $T$ the raw ceilings at X and XI fail. At XII and XIII the retained-low cap and grade envelope give $59+5t$, so the only ranks are full width-seven XII and full width-nine XIII. Both retain all three old highs. At XII the cap permits only two or three nonmarks. The two-nonmark row needs two grade tens and five leaves, with zero low allowance. The three-nonmark row chooses four marks and needs nonmark grade sum at least $29+z$, hence $z\le1$. Its lower cap $5+j-z$ excludes $j\ge3$.
+
+A $T$ XIII must choose all six marks and three unattached nonmarks, all with seven low spokes. Thus it cannot occur with a bare pair. Its chosen nonmark grade sum $g$ must reach $26+j$. Its cap is exact. The chosen nonmarks send $g-21$ crossings and the chosen daughters send $6-j$, of which three go to the source. The four other omitted nonmarks have exactly $g-26-j$ high excess, spending the raw surplus. In this exact XIII the source cannot choose another $T$: it would share every mark chosen by that $T$, at least four marks for two old-low swaps in XII and six marks for three swaps in XIII. Therefore $g\le27$ and this XIII requires $j\le1$.
+
+The type $R$ is low-good. An extra ordinary low appends to its bare nine. The widths at X through XIII are then at most two, four, six and eight. The first two fail raw. At XII the retained-low cap at width six is at most five and the six-mark crossing lower bound forces at most two nonmarks, giving raw at most 86 against 89. At XIII the ceiling can reach 99 only at width eight, with six leaves and two grade tens, and cap two makes both grade tens $T$. The row has zero low excess and shares all the marks of either chosen $T$, overfilling its swaps. The type $D$ is low-good by the general bound above.
+
+##### At most two isolates with a leaf at six marks
+
+For $j\ge3$, neither rank at $T$ is possible. A leaf must use XII. With two nonmarks it chooses all five peers, including all $j$ isolates, and needs nonmark grade sum $18+j>20$. With three nonmarks and $z$ isolates its required grade sum $27+z$ needs at least $z$ grade tens. Each such ten costs at least one additional deficit because $T$ is absent. The cap lower bound becomes $4+j>6$. With four nonmarks all $j$ isolates are chosen and all nonmarks have $c=7$, but without $T$ their grades sum to at most 36, below $36+j$. Thus whenever a leaf exists, $j\le2$. The case of six isolated marks was excluded separately. [Six isolates](#six-isolated-eight-spoke-highs-at-independence-thirteen)
+
+##### No grade-ten seven-spoke high at two isolates
+
+Suppose $j=2$. A $T$ cannot have XIII and has too few leaves for two nonmarks at XII. At a three-nonmark XII the cap and raw bounds force $z=1$, so there are three chosen leaves and the nonmark grade sum is exactly 30. The omitted isolate and omitted leaf consume three shortages, leaving just three deficits. All three nonmarks are $T$, and the omitted leaf sees its mate in the support. Every omitted nonmark other than the source receives exactly two high crossings. Every bare nonmark neighbor of a $T$ is itself $T$ by retention.
+
+If $p=2$, three mutually compatible leaves are unavailable. If $p=1$, the chosen leaves must include both daughters, so all chosen $T$ are unattached. The unattached $T$ induce a cubic bare graph: each such source retains exactly its three old neighbors as the chosen nonmark triple. For any other nonadjacent unattached $T$, the exact crossing identity gives exactly two common neighbors with the source. Counting paths of length two from a vertex in this triangle-free cubic graph gives $6=2(n-4)$ for its order $n$. This forces $n=7$, which is impossible for cubic degree.
+
+If $p=0$, the three chosen $T$ have one daughter altogether, because exactly one daughter is omitted and its mate is chosen. In particular there is an unattached $T$ source $u$. Its three old nonmark neighbors are the chosen triple, with two unattached vertices and one singleton mate. Each of the four omitted nonmarks other than $u$ has two crossings from its daughters and the triple combined. A non-$T$ cannot see the triple, so it must have two daughters. There are only three daughters outside the triple, and at most one non-$T$. If there is one, the seven $T$ have two daughters between them, and their bare nonmark degree sum would be $3\cdot7-2=19$. Hence all eight nonmarks are $T$.
+
+Each unattached $T$ has two unattached neighbors and one singleton neighbor. A double mate would leave at most two singleton mates and at least five unattached vertices, with at most four nonmark edge incidences among the singletons available for the five required edges. Thus there are four singleton mates and four unattached vertices. The unattached graph is a four-cycle. Adjacent unattached vertices have distinct singleton neighbors by triangle-freeness. Opposite vertices also have distinct singleton neighbors, since the opposite vertex already receives two crossings from the source's chosen unattached neighbors. Thus the four singleton mates are distinct and form a matching on their remaining nonmark edges. At the row of an unattached source, the singleton mate of the opposite vertex receives one daughter crossing and must receive its other crossing from the chosen singleton mate. Hence matched singletons lie over opposite vertices. A singleton's own $T$ XII then retains its unattached neighbor and its matched singleton. It needs an unattached third nonmark. Only the opposite vertex misses the first one, and it sees the retained matched singleton. This final contradiction excludes $T$.
+
+##### Excluding two bare pairs among six marks
+
+Suppose $p=2$. A maximum thirteen $M$ chooses one representative of each pair and both unpaired marks. Its $w$ chosen nonmarks are unattached and have seven spokes. They have grade sum at least $14+j+5w$. Every omitted nonmark has at least two high crossings and $M$ has zero low excess.
+
+Every leaf uses full XII with three or four nonmarks. A three-nonmark row is at a paired source and chooses both unpaired marks, one representative of each pair, and three unattached nonmarks. The omitted unmarked paired endpoint spends one shortage unit, leaving at most two for extra nonmark deficits and omitted-nonmark shortage. The nonmark grade sum is at least $27+j$.
+
+A four-nonmark row chooses one endpoint of each pair and one unpaired mark. Its omitted peer among the unpaired marks, if any, must be a daughter of a chosen mate. There is exactly one daughter among the chosen nonmarks, which is the source at an attached row. If the chosen nonmark grade sum is $g$ and $z$ isolates are chosen, those nonmarks send $g-29$ crossings and the chosen unpaired mark sends $1-z$ into the four omitted nonmarks. All four receive at least two crossings. The high excess $g-36-z$ uses the raw surplus, so this row has zero low excess.
+
+A $T$ must have full XII with three nonmarks: four marks at most are available and its cap permits at most three nonmarks. It chooses both unpaired marks, one representative of each pair, and three unattached nonmarks, with grade sum at least $29+j$. Its two omitted paired endpoints leave room for at most one extra nonmark deficit.
+
+**Two isolates.** There is no $T$, and a four-nonmark leaf row cannot omit an isolate. A three-nonmark row must choose exactly $D,D,R$ to reach grade sum 29 with at most two extra deficits. This is exact in both raw and cap. Each omitted nonmark has two neighbors in the chosen triple, which makes the five omitted nonmarks bare-independent since any two share a chosen bare neighbor. Their bare high degrees are all two. Thus the two chosen $D$ are the only grade tens and occur at every leaf row. The two rows of one bare pair choose each other's sources and share both isolates and both low-good $D$, beyond three swaps.
+
+**One isolate.** Let the daughter have mate $A$. Its four-nonmark row needs grade sum 37 on seven-spoke nonmarks, so at least one $T$ exists. At a $T$ row the chosen nonmarks have grade sum 30 and are all $T$ or $D$, with at most one $D$. Raw is exact. If a $T$ row chooses another $T$ source, they share the two unpaired marks, so their choices of paired representatives must be opposite in both pairs. In particular bare adjacency among $T$ joins complementary representative choices.
+
+The mate $A$ cannot see another $T$ by a bare edge, since that $T$ would keep $A$ while also choosing its daughter. If $A$ were $T$, it would retain two non-$T$ nonmark neighbors in a row allowing at most one $D$. Hence every $T$ is unattached and its chosen triple consists of its three old nonmark neighbors. A $T$ choosing a $D$ has exact cap as well as raw, so every omitted non-source nonmark receives two crossings. That $D$ must see $A$, which misses all $T$ and receives its daughter. If a $T$ chooses three $T$, they and the daughter send ten crossings to omitted nonmarks. The source receives three, $A$ receives one, and the other three receive exactly two each by raw equality.
+
+Suppose some $T$ source has three $T$ neighbors. Their pair choices are opposite to the source's, and each omitted $T$ must see exactly two of them. Thus there are exactly three $T$ with the opposite choices, and all other $T$ have the source's choices and two $T$ neighbors. If every member on the opposite side has two $T$ neighbors, the degree sums across the two sides are six and odd, which is impossible. A three-neighbor $T$ on the opposite side forces exactly three $T$ on each side by the same argument. Each side has one degree-three and two degree-two $T$. The four degree-two $T$ all need the only available $D$ outside the six $T$ and $A$. It also needs an edge to $A$, beyond its high degree four.
+
+Therefore every $T$ has two $T$ neighbors and one $D$. At such a row an omitted $T$ with choices different from the source's cannot see either chosen $T$, so receives at most one crossing from $D$. It follows that there are just two complementary classes of size two, and the four $T$ induce a bare four-cycle. Two $T$ on the same side cannot choose the same $D$: at one row the omitted same-side $T$ already sees both chosen $T$. Two on opposite sides cannot share a $D$ by triangle-freeness. Four different $D$ are required but only three slots outside the four $T$ and $A$ are available.
+
+**No isolates.** The daughters have distinct singleton mates $A,B$, because either daughter's four-nonmark row chooses the other daughter. At a $T$ row both daughters are chosen, so no $T$ has a bare edge to $A$ or $B$. Such a row needs another $T$ among its choices: grade sum 29 with at most one extra deficit cannot be achieved using only non-$T$ choices. This chosen $T$ is unattached.
+
+The maximum chooses $3\le w\le6$ unattached seven-spoke nonmarks $S$. If $w=6$, the three unattached partners of the daughter of $A$ can see only $B$ because they are in $S$ and miss $A$. Grade at most eight for all three makes the grade sum 36 impossible. If $w=5$, write $X$ for the unchosen unattached vertex. If the daughter of $A$ chooses $X$, its other two partners can see only $B$. Raw forces both to be grade eight and $A,X$ grade ten. This is exact, but $B$ receives both partners and its daughter. If it omits $X$, the three partners can see only $B,X$, so at least two are $R$ by raw. The maximum chooses the source and shares the daughter of $B$, leaving room for at most two shared low-good $R$. Thus $A$ must be grade ten and the third partner grade eight. Raw is exact, and the two $R$ again give a third crossing at $B$.
+
+At $w=3$, the chosen grade sum is at least 29, so $S$ contains two $T$. Both miss the parents and all of $S$. Their bare neighbors are the three omitted unattached nonmarks, which are independent because they share a neighbor. Both parents must see the third member of $S$ to supplement their daughter crossings. That member is $R$ with precisely those two neighbors. None of the three omitted unattached nonmarks can then be $T$, since it would have at most the two selected $T$ as neighbors. But the row at either selected $T$ retains all three omitted unattached nonmarks and needs a $T$ among them.
+
+At $w=4$ no $T$ belongs to $S$, since its only possible neighbors would be the two omitted unattached vertices $X,Y$. The existence of any $T$ would force both $X,Y$ to be $T$, since each $T$ needs an unattached $T$ among its choices. At the row of $X$, neither parent can be chosen, so its only possible grade-ten choice is $Y$. The nonmark grade sum at that row is at most 28, below 29. Hence no $T$ exists.
+
+Every attached row at $w=4$ now chooses four $R$ with exact raw. The daughter of $A$ cannot choose both $X,Y$, since a partner from $S$ would then have just one possible neighbor, $B$. Its row therefore chooses at least two $R$ in $S$. Overlap with $M$ also includes the daughter of $B$, so there are exactly two $R$ in $S$ and one outside, say $X$. Both those $R$ can see only $B,Y$, and each needs degree two. Together with the daughter of $B$ they create three crossings at $B$. This finishes the exclusion of two bare pairs.
+
+##### Completing the two-isolate case at six marks
+
+With two isolates and at most one pair, the other four marks are leaves and $T$ is absent. All leaves use full width-seven XII. A four-nonmark row would choose both isolates and four seven-spoke nonmarks, needing grade sum 38 when their grade sum is at most 36. Thus every leaf row chooses two or three nonmarks. Every occupied mate has at most three daughters, since its row keeps the mate and omits at most three marks.
+
+Use the 410-element triangle-free atlas on the eight nonmarks. Enumerate daughter counts with total four minus twice the pair count, keeping one vector from each orbit of the nonmark automorphism group. At a nonmark of bare high degree $h$, give the low label upper bound $\min(7,10-h)$, lowered to six when $h=3$ to exclude $T$.
+
+At the upper labels, test the maximum XIII and all four leaf XIIs. Each support uses an independent nonmark set and compatible marked choices. A maximum has at least four marks, raw grade at least 95 plus high excess, and deficit plus high shortage at most $t-2$ for width $t$. A leaf retains its mate, needs high grade sum at least 63 plus off-center high excess, and has cap six after excluding its source's own shortage. Test directed overlap at these upper labels using only the marks as low-good. Raising a low label raises raw grade and lowers deficit while the crossings stay fixed, so these tests retain every actual family.
+
+For each surviving geometry, refine the ordinary rank domains at every possible grade-ten root. Only leaf XII of width seven is allowed, and an isolate XIII is unavailable when there is a pair. Enumerate the exact labels in the refined domains. At the final directed overlap check include the established low-good types $D,R$ and the extra types certified by the append bound.
+
+| Stage | Zero pairs | One pair |
+|---|---:|---:|
+| Normalized geometries after the daughter cap | 57,124 | 7,765 |
+| Maximum XIII at upper labels | 52,931 | 4,865 |
+| Also allow each leaf XII at upper labels | 3 | 1 |
+| Joint maximum and leaf rows at upper labels | 3 | 1 |
+| Candidate grade-ten roots in these geometries | 11 | 2 |
+| Nonempty refined root-labelled domains | 2 | 0 |
+| Exact labels tested | 40,960 | 0 |
+| Distinct local profiles | 5 | 0 |
+| Joint terminal profiles | 0 | 0 |
+
+Together with the written two-pair exclusion, this excludes two isolates at six marks. Hence the six-mark case has at most one pair and at most one isolate. [Two-isolate replay](Order67FourteenHighMaxTenSixSpokesTwoIsolates.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesTwoIsolates.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
