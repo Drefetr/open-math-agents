@@ -136,22 +136,25 @@ def replay(widths):
     return counts
 
 
-WIDTHS = ("33333", "23333", "22333")
 EXPECTED = {
     "33333": {"x_patterns": 13, "profile_choices": 13312, "memberships": 304174,
               "cuts": 654, "charge": 654},
     "23333": {"x_patterns": 76, "profile_choices": 19456, "memberships": 510469,
               "cuts": 44, "charge": 32, "swaps": 12},
+    "22333": {"x_patterns": 204, "profile_choices": 13056,
+              "memberships": 556843, "cuts": 92,
+              "charge": 88, "swaps": 4},
 }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("widths", nargs="?", choices=WIDTHS)
+    parser.add_argument("widths", nargs="?", choices=tuple(EXPECTED))
     args = parser.parse_args()
-    for profile in (args.widths,) if args.widths is not None else EXPECTED:
+    profiles = (args.widths,) if args.widths is not None else EXPECTED
+    for profile in profiles:
         counts = replay(tuple(map(int, profile)))
-        if profile in EXPECTED and counts != EXPECTED[profile]:
+        if counts != EXPECTED[profile]:
             raise ValueError(f"{profile}: expected {EXPECTED[profile]}, found {dict(counts)}")
         print(json.dumps({"widths": profile, **counts}), flush=True)
 

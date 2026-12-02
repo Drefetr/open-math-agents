@@ -18103,8 +18103,9 @@ The only width lists, up to relabeling, are $(3,3,3,3,3)$, $(2,3,3,3,3)$ and $(2
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | $(3,3,3,3,3)$ | 13 | 13,312 | 304,174 | 654 | 654 | 0 |
 | $(2,3,3,3,3)$ | 76 | 19,456 | 510,469 | 44 | 32 | 12 |
+| $(2,2,3,3,3)$ | 204 | 13,056 | 556,843 | 92 | 88 | 4 |
 
-The first two lists are excluded. The remaining five-$X$ case has two width-two marks. The checked lists can be replayed with `python -BS Order67FourteenHighFiveXNarrow.py`. The replay source has SHA-256 `ae9e1e49afe14f8afbf10726b80ef89b9e882314cb1c14839763bb34ddf831cc`.
+All three lists are excluded. Together with the width-four exclusions, this rules out exactly five $X$ in the fourteen-high case with ordinary independence twelve or thirteen. Replay all three lists with `python -BS Order67FourteenHighFiveXNarrow.py`. The replay source has SHA-256 `7a15acc6b1c95b7f4102e9a628a0dd0d7c30d856dc69e396ec5badd340b02034`.
 
 #### Restrictions with exactly six $X$
 
