@@ -19175,6 +19175,68 @@ Now take $C$ at a size-two pair. It has precisely two old $X$, the paired marks,
 
 Therefore with exactly seven used generics, at most two grade-nine labels are used.
 
+##### One or two used grade-nine highs with one passive
+
+In this order-67 branch the eight non-$X$ highs have positive deficit, exactly seven are chosen in the fixed six-high twelves at $X$, and the remaining high $q$ has no old $X$. It is never chosen in these twelves. Suppose exactly one or two of the used labels have grade nine. As before these are $R=(9,7)$ and $S=(9,6)$, and the only grade-eleven types are $C=(11,6)$ and $P=(11,5)$. Each grade-nine row is a broad (width-four) $C,S$, $C,R$ or $P,R$, or a narrow (width-three) $A,C,R$ with $A=(10,7)$. These all have grade 60 and zero low allowance. The $C,R$ cut has exactly one weak omitted column with one crossing. The other grade-nine profiles have exact two crossings at every omitted high. Both old high neighbors of the marked $X$ are retained. Each eleven serves at most one distinct grade-nine label broadly, by the capacity bound above for a shared grade-eleven high. Width five is incompatible with any broad grade-nine row by their common $X$ overlap.
+
+**One passive in the weighted bound.**
+
+Mark the six $X$ and the seven used generics, leaving $q$ out of the marked set. If $h$ is the high degree of $q$, set $w=\min(4,8-c(q))$. For a used high $p$ with type $(b,c)$, write $\delta_p=8-c$ and let $a_p$ be its own minimum charge before including old generic deficits. The retained charge from the earlier argument gives
+
+$$48+\sum_{p\text{ used}}(a_p+h_p\delta_p)+\sum_{p\sim q}(w-\delta_p)
+   +\sum_{X\text{ rows}}\bigl(\sigma_q+\sum_{p\text{ chosen nonold}}\delta_p\bigr)\le106.$$
+
+At each used mark retain the deficits of its old generic mates, or pay them from loss of an old high (one such loss increases its lower charge by four). The included incidences to $X$ are paid by the old choices at the $X$ rows. The only correction to the complete incidence term $h_p\delta_p$ for each used $p$ is an edge to the unmarked $q$. In that case its own deficit is not charged at $q$, but its weighted old mate $w$ is charged at $p$. The base coefficients $a_p+h_p\delta_p$ are at least seven for $A,D=(10,6)$, ten for $T=(10,5)$, fourteen for $C$, eighteen for $P$, one for $R$ and zero for $S$, from the established auxiliary charge bounds.
+
+No grade-ten high with deficit four is used. Width at most four would select a second positive and exceed the deficit cap, while width five has only one positive and so gives shortage at least one at $q$. Higher deficits also fail. Thus the possible selected non-eleven, non-nine types are $A,D,T$. When $h\le3$ we have $w\ge1$ and the passive correction is at least $-3-\#P-\#T$ (only $P,T$ among used types have deficit three). When $h\ge4$, absence of $Y=(11,7)$ and $b\le11$ give $w\ge2$, so the same lower bound holds. Every used $P$ is nonold at any $X$ by the prior absence of bare $P$--$X$ edges, charging at least three for its required use. If $m$ counts used grade nines and $r$ the number of $R$, these bounds imply the coarse lower estimate
+
+$$94-7m+7\#C+13\#P+r+2\#T\le106.$$
+
+In particular $m=1$ does not admit both a used $C$ and a used $P$. For $m=2$ with both grade nines $S$, four used $C$ would exceed the bound.
+
+**No used P if a grade nine is used.**
+
+The possible profiles selecting $P$ are $5X+P$, $4X+A+P$ and $4X+P+R$: its deficit three prohibits any third positive, and only $A$ and $R$ have both sufficient grade and deficit one. At width five the deficit forces $q$ to see $P$, and $P$ has six high neighbors among the seven other non-$X$ highs. Thus $q$ can see at most one other generic, by triangle-freeness through $P$. A narrow grade-nine row cannot meet its exact target two at $q$ because it cannot select $P$. A broad grade-nine row cannot coexist with width five. Thus width-five $P$ is impossible.
+
+At either broad $P$ profile, $P$ misses $X$ and its co-selected generic, and hence is bare to all six omitted generics. Zero shortage at $q$ forces $q$ to see both chosen generics. Its only high neighbors are then those two, since every other generic also sees $P$. If this is $A,P$, all grade-nine rows fail. The $C,R$ row sees neither at $q$ and allows shortage at most one, $C,S$ sees neither, and $A,C,R$ or $P,R$ sees at most one and requires exact target two.
+
+For a $P,R$ profile, any separately used grade nine would be in a row that omits $R$ and cannot choose $P$ (one $P$ can accompany only one grade-nine high). That row cannot absorb shortage two at $q$. With only one used grade nine, $P,R$ forbids a used $C$ by the coarse weighted bound above. The same bound forbids a second used $P$, since $94-7+2\cdot13+1=114>106$. Any row omitting both $P,R$ has shortage two at $q$ and at least one at $R$, whose degree two includes $q$ and one other high. That row would have deficit at most one, hence width five, incompatible with the broad $P,R$. A row choosing $P$ but omitting $R$ cannot be $A,P$ because $q$ sees just $P$, or width five. A row choosing $R$ but omitting $P$ needs a used $C$. Therefore all rows could only use $P,R$, contrary to seven used positives. This exhausts $P$.
+
+**Two S.**
+
+Use the exact $C_i,S_i$ row for each $S_i$, where the two $C_i$ are distinct. Since $q$ has no $X$ neighbors, exact target two forces it bare to each of the four used highs $C_1,S_1,C_2,S_2$. These four are pairwise bare independent. At the $C_1,S_1$ row, each of omitted $C_2,S_2$ has exactly two crossings from chosen $X$, because it misses $C_1,S_1$. At the $C_2,S_2$ row each misses its own four chosen $X$, so its two old $X$ are exactly the two omitted by that row. Thus both omitted marks have $C_2,S_2$ as their old pair, and both retain this exact profile, necessarily omitting one another. The same holds for the first pair. The pairs are disjoint.
+
+Any outsider chooses both marks of each $C_i,S_i$ pair. For width four, omitting a member of the pair would create three common $X$ at that exact member which chooses the outsider. For width three the outsider must choose at least one pair member by overlap, then omitting the other gives shortage two given that member's old pair $C_i,S_i$ has been barred. For width two both $C_i,S_i$ are already barred by deficit and omitting a pair mark gives shortage at an exact row. Width five was excluded by the exact broad profile. Therefore only the two exterior $X$ can choose a non-pair profile and they each select all four pair marks at width four.
+
+Each $C_i$ has exactly two old $X$, the two marks of its pair, and $q$ as a neighbor. Two more high neighbors are used generics and are chosen somewhere. They cannot be chosen at their own pair's row by independence, or at the other pair's row because it already has two crossings to this $C_i$ and zero high excess. Thus each $C_i$ needs two extra crossings in total at the two exterior marks, a combined high excess requirement at least four. Each exterior width-four row could supply at most two from high grade, so both require grade 62 with two grade elevens in addition to the four $X$. They cannot choose either paired $C$ since they select the pair marks, and no $P$ is used. This would give at least four used $C$, excluded by the weighted bound. Thus two $S$ are impossible.
+
+**Exact root cuts for the other profiles.**
+
+Fix labels $0,\ldots,5$ for the six $X$, with label 0 the chosen root mark, and give that row's selected $X$ the first consecutive labels starting at 1. Give fixed labels to the chosen generics $C,S$ or $C,R$ or $A,C,R$, to the other $R$ if present, and to the one passive. For one $S$ or mixed $R,S$ fix a $C,S$ root. For one or two $R$, if any broad $C,R$ occurs, choose that root. Otherwise all grade-nine uses are narrow, so choose an exact $A,C,R$ root and only allow grade-nine uses at width three. This covers any actual family. Exclusion of width five is used in the broad root modes only.
+
+For the mixed $R,S$ mode there are at least two used $C$. If only one is used, the $R$ cannot be broad with the same $C$ as the exact $S$ and must be narrow. At an exact $C,S$ row its omitted degree-two $R$ has both mates chosen and misses co-selected $C$, so at least one mate is an $X$ in the selected four. That owner's retained $R$ forces a narrow $A,C,R$ row. Because it is chosen at the exact $C,S$ row and shares the low-good $C$, its narrow must choose both $X$ outside the $C,S$ set, so co-selection in the two rows precludes any $X$ neighbor of $C$. Also $C$ misses $R,S$, so reaching five high neighbors requires adjacency to all other five generics, including the $A$ at the narrow. This is impossible. Thus the mixed screen can require another used $C$.
+
+Enumerate every root cut across its chosen six and eight omitted high vertices. The chosen $X$ have high degree two, and no $X$ may be adjacent to the passive. Omitted degree columns require exactly two crossings except for the sole weak column (degree target one) in a broad $C,R$ cut. The weak column cannot be the root mark. Each fixed chosen generic has prescribed high degree (five at $C$, three at $A,S$, two at $R$), so the generator fills the chosen generic rows to finish the column targets. At an exact $C,S$ root the passive column is necessarily $C,S$. The code sorts the interchangeable chosen $X$ rows and the untyped used generic columns in the same binary lexicographic direction. A row-major maximum under both relabeling families must have both sorted, since swapping an inverted pair of rows or columns increases it. Fixed roles remain fixed, and the weak column is sought at all admissible locations before sorting.
+
+There are no edges within the chosen set. Among omitted vertices any fixed degree-two $X,R$ is full except when it is the weak column. Hence all possible additional edges are among the untyped used generics, the passive, and the weak column if a fixed degree-two label. Exclude $q$--$X$ edges and edges whose endpoints already share a chosen neighbor. Test triangle-freeness and the exact specified high degrees after edge completion. The untyped used vertices are exactly among $A,D,T,C$, with high degrees three, four, or five. Degree five gets both $T$ and $C$. The passive gets any low count $0\le c(q)\le7$ with $6\le h(q)+c(q)\le10$, or $(h,c)=(5,6),(6,5)$, the two degree-eleven types. Its low count has no effect on the $X$ profiles because the passive is never chosen.
+
+In the shared five-mode generator, use the largest available passive low count to minimize its assumed old weight $w$ in the charge bound above. Discard a graph and choice of used labels if this optimistic budget is already negative before the nonnegative row charges. The mixed $R,S$ mode tests every typed graph. At each remaining typed high graph, enumerate the independent six-high choices at each $X$ that retain both its old high neighbors, avoid $q$ and itself, and match the chosen root when applicable. Check the raw high grade at least 60 and the high shortage and excess inequalities. The union of all its local domains at all $X$ must contain all seven used positives. The local domains and their union suffice for each exclusion.
+
+**Source-only replay evidence.**
+
+Run `python -BS Order67FourteenHighSixXSevenUsedMixedGradeNine.py` for mixed $R,S$. Run `python -BS Order67FourteenHighSixXSevenUsedOtherGradeNine.py` for the five other modes, or pass one mode name. The source SHA-256 hashes are `2d1bd961a95f384a0a33c0e58be717d37dac5dfe8ca78ca5eaddfa015f67b59e` and `c72263f28804728d67a6cccb65da033e005b5f326c4c8416d4bc71b064db2e32`, respectively. [Mixed replay](Order67FourteenHighSixXSevenUsedMixedGradeNine.py) · [Other grade-nine replays](Order67FourteenHighSixXSevenUsedOtherGradeNine.py)
+
+| Mode | Sorted-row cuts | Both row and column sorted | Typed | Typed labels tested at marks | All local | Union |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mixed $R,S$ | 15,645 | 1,067 | 3,536 | 3,536 | 0 | 0 |
+| One $S$ | 15,645 | 321 | 30,331 | 26,068 | 0 | 0 |
+| One $R$, broad | 48,450 | 956 | 158,943 | 124,366 | 0 | 0 |
+| One $R$, narrow | 113,960 | 7,217 | 91,258 | 85,344 | 831 | 0 |
+| Two $R$, broad | 48,450 | 3,234 | 78,908 | 77,743 | 0 | 0 |
+| Two $R$, narrow | 113,960 | 23,225 | 59,769 | 59,769 | 372 | 0 |
+
+Every replay passes its asserted counts. The union condition excludes all labels surviving individual tests in both narrow modes. Combined with the preceding argument for at least three, this proves that if exactly seven generic highs are used, each has grade at least ten.
+
 #### Restrictions with exactly seven $X$
 
 Keep fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree at most eleven. There are seven $X=(10,8)$, $m$ highs $Y=(11,7)$, and $g$ lower eights $V=(9,8),J=(8,8)$. A twelve at $X$ or $Y$ selects six highs, retains six original lows and all old highs, and has $\Delta+\sigma\le4$. Here $\sigma$ counts the shortage below two bare crossings summed over the unmarked high omissions. The high grade floors are 60 and 62. A thirteen with $t\le7$ highs and $r\ge5$ old lows requires $\Delta\le t-r-2\le0$. Its raw grade is at most 100, below the centered requirement at $Y$. At $X$ equality needs seven grade-ten zeros, although only six other $X$ are available. Therefore a thirteen chooses eight highs, retains five old lows and all old highs, and has $\Delta+\sigma\le1$, with high grade floors 75 and 77.

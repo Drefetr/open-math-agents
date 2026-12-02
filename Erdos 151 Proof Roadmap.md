@@ -103,7 +103,7 @@ Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would ha
 
 The other replay covers the three lists in which each mark chooses two or three others, with at most two marks choosing two. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py)
 
-At six $(10,8)$ highs with no other eight-spoke high, at least one of the eight other highs is omitted by all six marked terminals. If exactly seven are used, at most two of those have grade nine. Lean checks the lower grade bound for a selected high in a six-high terminal. [Terminal grade bound](Order67HighTerminals.lean) · [Mixed grade-nine replay](Order67FourteenHighSixXOneCMixedGradeNine.py) · [Two seven-spoke grade-nine highs](Order67FourteenHighSixXOneCTwoR.py)
+At six $(10,8)$ highs with no other eight-spoke high, at least one of the eight other highs is omitted by all six marked terminals. If exactly seven are used, each has grade at least ten. Lean checks the lower grade bound for a selected high in a six-high terminal. [Terminal grade bound](Order67HighTerminals.lean) · [Mixed grade-nine replay](Order67FourteenHighSixXOneCMixedGradeNine.py) · [Two seven-spoke grade-nine highs](Order67FourteenHighSixXOneCTwoR.py) · [One-passive grade-nine replays](Order67FourteenHighSixXSevenUsedOtherGradeNine.py)
 
 At six marks the sole-$(9,8)$ branch is excluded at every positive-deficit use count. [Four used with a passive mate](Order67FourteenHighSixXSoleVFourUsedSupports.py) · [Four used with a used or marked mate](Order67FourteenHighSixXSoleVFourUsedHigh.py) · [Five used](Order67FourteenHighSixXSoleVFiveUsedHigh.py) · [Six used](Order67FourteenHighSixXSoleVSixUsedHigh.py) · [Seven used](Order67FourteenHighSixXSoleVSevenUsedHigh.py)
 
