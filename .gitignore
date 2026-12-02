@@ -1,6 +1,12 @@
 /Erdos 151 Research References.docx
+
+# Local agent prompts, handoffs, and coordination
 /Erdos 151 Swarm Handoff.md
+/AGENTS.md
 /prompts/
+/handoffs/
+/coordination/
+
 /open-math-agents/
 /.oma/
 /.lake/
