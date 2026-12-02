@@ -22062,6 +22062,47 @@ Thus at ordinary independence thirteen every grade-ten high in the three-isolate
 python -BS Order67FourteenHighMaxTenThreeIsolates.py 13 --degree 5
 ```
 
+###### Excluding five low spokes at independence twelve
+
+Suppose a five-spoke grade-ten high $P=(10,5)$ occurs. Root the bare high graph at $P$ and allow any width of the maximum twelve and any number of grade-ten highs of type $D$.
+
+The bare root has five independent high neighbors, and all three $J$ are isolated in the bare high projection. Relabel the root 10, the five spokes 0 through 4 and the five other non-$J$ vertices 5 through 9. As in the thirteen replay, enumerate the triangle-free exterior graph up to isomorphism and the multiset of five independent exterior neighborhoods under its exact automorphisms. This is exhaustive and gives 65,130 rooted graphs. A non-$J$ high of bare high degree $h$ has $\max(0,6-h)\le c\le\min(7,10-h)$ if $4\le h\le5$, and $c\le\min(7,9-h)$ otherwise. The root fixes $c=5$. The optimistic global check uses all projected high supports that could be extended to order twelve, followed by one generic $J$ terminal and the marked root terminal. Use the same rank, raw and retained-spoke caps as in the four-spoke order-twelve replay. At this point the census has 65,002 global, 59,465 isolated and 30,065 marked projections.
+
+Monotone refinement uses the current upper low label for each unassigned high and discards a possible low label of a mark only when no option exists at these optimistic selected low sums. The refined set has 65 root/domain pairs and 69,124,096 theoretical products. Exact prefix recursion then tracks support sums, with every remaining unassigned entry at the maximum of its domain and each mark allowed the union of its exact per-type conditions until that mark is fixed. It checks all necessary constraints at fixed labels, except for allowing grade-six marks to remain unchecked. This visits 26,898 nodes and leaves 185 exact labels. No degree cap or global selection assumption particular to independence thirteen is needed.
+
+The directed witness check uses the same low-good types as the thirteen replay, $J,(9,6),(9,7),(10,5),(10,6)$, and only the raw bare-excess allowance. Expand the $J$ labels and consider one terminal per high of at least grade seven, including every $J$, and one maximum. At any terminal attaining $t=h+2m$ from a marked bare neighborhood all $m$ moves are old-low pair swaps retaining all old highs. Any other terminal which selects the mark and would select more than $m+s$ of the low-good entrants is incompatible, where $s$ is its remaining allowance after known high and centered excess. The reason is that the discarded lows are outside the second terminal, and at most one entrant on each such low can be afforded without counting extra excess. Check both directions and iterate pruning to a fixed point, deleting a choice if some other mark has no compatible choice. Every actual family must survive each simultaneous prune. Of the 185 complete labels, 178 already have an explicit impossible pair, six more fail at the fixed point, and one remains.
+
+**The final label**
+
+The bare high adjacency masks on $0,\ldots,10$, in the rooted order, are
+
+```text
+1120 1120 1408 1664 1792 3 3 12 20 24 31
+```
+
+The bare low degree labels are `6 6 6 6 6 7 7 7 7 7 5`. Write $p=10$ for the grade-ten mark and $J=\{11,12,13\}$ for the three isolated grade-eight highs. Then $0,\ldots,4$ have type $(9,6)$ and $5,\ldots,9$ are $R=(9,7)$. All fourteen highs are low-good. The type $P$ at $p$ is pure. The following domains suffice for the contradiction.
+
+| Mark | Terminal order | Selected highs | Remaining raw allowance | Number of moves |
+|---|---:|---|---:|---:|
+| 5 or 6 | 12 | $0,1,7,8,9$ and all $J$ | 1 | 3 |
+| 9 | 12 | $2,3,4,5,6$ and all $J$ | 0 | 3 |
+| 2 | 10 | $p,7,8,9$ and one of $5,6$ | 0 | 1 |
+| 2 | 12 | $0,1,7,8,9$ and all $J$ | 1 | 3 |
+
+The terminals at 5, 6, and 9 attain the bound $t=h+2m$, so each arises from three low-pair swaps of original lows, retaining all its old highs. Every entrant's ordinary edge to the discarded low is bare by low-goodness. Because the exact terminal at 9 chooses each of 5, 6 and all $J$, none of the three swaps at either 5 or 6 can pair two $J$. Thus each of 5 and 6 pairs the three $J$ bijectively with the entrants $7,8,9$. In particular its chosen pairing has a discarded low bare to 9, some $J$, and that mark (5 or 6).
+
+The witness low from the pair at 5 is an original old low at 9, since it sees 9 bare. The exact terminal at 9 chooses 5 and the paired $J$ and thus omits this low. Because all three losses at 9 are old lows in low-pair swaps, this witness is its discarded low in one of those swaps. The low has two known selected bare contacts and no further selected bare contact is possible at an omitted low in an exact terminal. All entrants are low-good, so the designated pair at 9 is exactly 5 and that $J$. Likewise another pair is 6 and some $J$. These two pairs (and their $J$) are distinct, as each swap has exactly two new entrants and no entrant is lost or repeated. The third pair at 9 must be 2 and the remaining $J$.
+
+A ten at 2 has one low-pair swap, with entrants 9 and one of 5, 6. Its discarded low would also be old at 9 and would have at least two selected bare contacts there, namely 2 and that entrant in $\{5,6\}$. The same distinct-pair argument would force 2 paired to 5 or 6, contradicting the three pairs already fixed at 9. Therefore 2 cannot use ten.
+
+At its alternative twelve, 2 drops its original high $p$ and retains 7, 8. The six new highs are $0,1,9$ and all $J$. The terminal attains $t=h+2m-1$, so all three moves add two highs, with exactly one original high dropped, and the two other moves discard original lows. The two entrants at the high swap are both ordinary neighbors of the removed $p$, hence bare neighbors because $p$ is pure. Only 0 and 1 are bare adjacent to $p$. The two low swaps therefore introduce 9 and all three $J$, with two $J$ in one of those swaps. Its discarded low is bare to 2 and those two $J$, all chosen by the exact terminal at 9. This is additional excess there, a contradiction. The fixed projection cannot arise.
+
+This excludes $P$ at independence twelve. Every grade-ten high in the three-isolate branch therefore has six low bare spokes. [Three-isolate replay](Order67FourteenHighMaxTenThreeIsolates.py)
+
+```text
+python -BS Order67FourteenHighMaxTenThreeIsolates.py 12 --degree 5
+```
+
 ###### Without a five-spoke grade-ten high, a maximum thirteen has at most eleven highs
 
 Suppose every grade-ten high is $D$ and a maximum thirteen has at least twelve highs. Keep its three $J$, write $S$ for its chosen non-$J$ highs and $O$ for the remaining non-$J$ highs. Then $|O|\le2$ and all $D$ are in $O$. Fix one $D$. Its eleven would require four other $D$, so it must use twelve with eight highs, retaining its four old high neighbors. If it selects three $J$, the other five highs must include a second $D$ by the raw floor $84+6$. The rest are in $S$ and miss that second $D$, so each has high degree at most one and grade at most eight. This gives $B\le20+24+10+4\cdot8=86$. Therefore the terminal selects two $J$ and six $R$. At least five of these $R$ lie in $S$.

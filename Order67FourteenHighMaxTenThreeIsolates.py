@@ -31,6 +31,18 @@ EXPECTED = {
               'pair-options': [(1, 4), (1, 3)]},
     (13, 5): {'roots': 65130, 'global': 6232, 'isolated': 4930, 'marked': 4342, 'refined': 29,
               'potential-labels': 30965760, 'nodes': 2158, 'local': 62, 'directed-exit': 62},
+    (12, 5): {'roots': 65130, 'global': 65002, 'isolated': 59465, 'marked': 30065, 'refined': 65,
+              'potential-labels': 69124096, 'nodes': 26898, 'local': 185, 'directed-exit': 178,
+              'arc-exit': 6, 'analytic-residue': 1},
+}
+
+RESIDUAL_HIGH = (1120, 1120, 1408, 1664, 1792, 3, 3, 12, 20, 24, 31)
+RESIDUAL_LOWS = (6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 5)
+RESIDUAL_TERMINALS = {
+    2: ((1952, 0, 1, 544), (1984, 0, 1, 576), (15235, 1, 3, 0)),
+    5: ((15235, 1, 3, 15232),),
+    6: ((15235, 1, 3, 15232),),
+    9: ((14460, 0, 3, 14436),),
 }
 
 
@@ -179,6 +191,21 @@ def incompatible_pair(mark, left, other_mark, right, low_good):
                    for a in left for b in right)
 
 
+def prune_witness_choices(options, low_good):
+    domains = dict(options)
+    while all(domains.values()):
+        revised = {
+            mark: tuple(row for row in choices if all(
+                not incompatible_pair(mark, (row,), other, candidates, low_good)
+                for other, candidates in domains.items() if other != mark))
+            for mark, choices in domains.items()
+        }
+        if revised == domains:
+            return revised
+        domains = revised
+    return {}
+
+
 def low_good_mask(degrees, lows):
     return mask(ISOLATES) | mask(v for v, (h, c) in enumerate(zip(degrees, lows))
                                 if (h + c, c) in LOW_GOOD_TYPES)
@@ -211,24 +238,36 @@ def verify_five_spoke(shape, domains, counts):
         options = tuple((mark, terminal_options(shape, lows, sums, mark)) for mark in marks)
         if not all(choices for _, choices in options):
             raise ValueError(f'Missing marked options in exact labeling {shape.adj}, {lows}')
-        if not any(incompatible_pair(mark, left, other, right, low_good)
-                   for (mark, left), (other, right) in combinations(options, 2)):
+        if any(incompatible_pair(mark, left, other, right, low_good)
+               for (mark, left), (other, right) in combinations(options, 2)):
+            counts['directed-exit'] += 1
+            continue
+        if shape.order == 13:
             raise ValueError(f'No directed exit for exact labeling {shape.adj}, {lows}')
-        counts['directed-exit'] += 1
+        live = prune_witness_choices(options, low_good)
+        if not live:
+            counts['arc-exit'] += 1
+            continue
+        # At twelve the last typed graph has a written discarded-low contradiction.
+        if shape.adj != RESIDUAL_HIGH or lows != RESIDUAL_LOWS or any(
+            live[mark] != rows for mark, rows in RESIDUAL_TERMINALS.items()
+        ):
+            raise ValueError(f'Unexpected analytic residue {shape.adj}, {lows}: {live}')
+        counts['analytic-residue'] += 1
 
 
 def replay(order, degree):
     counts = Counter({'refined': 0})
     pairs = []
     # At thirteen, the lower marked degree modes can use the earlier exclusions.
-    top_degree = degree if order == 13 else 8
+    top_degree = degree if order == 13 or degree == 5 else 8
     for adj in rooted_graphs(degree):
         counts['roots'] += 1
         degrees = tuple(row.bit_count() for row in adj)
         caps = low_caps(degrees, top_degree)
         if min(caps) < 0:
             continue
-        if degree == 5 and not possible_wide_maximum(adj, caps):
+        if order == 13 and degree == 5 and not possible_wide_maximum(adj, caps):
             continue
         shape = projected_shape(adj, order, caps, degree)
         top = shape.sums(caps)
@@ -264,6 +303,4 @@ if __name__ == '__main__':
     parser.add_argument('--degree', type=int, choices=(5, 6, 7, 8), default=8,
                         help='bare high degree of the grade-ten root')
     args = parser.parse_args()
-    if (args.order, args.degree) not in EXPECTED:
-        parser.error('degree five is currently available only at ordinary independence thirteen')
     print(json.dumps(replay(args.order, args.degree), sort_keys=True))
