@@ -241,13 +241,15 @@ def compatible(i, first, j, second):
             not (second.mask & (1<<i)) or common<=2+second.slack)
 
 
-def compatible_supports(domains):
+def compatible_supports(domains, *, admissible=None):
+    marks = range(len(domains))
+
     def search(current):
         current = list(current)
         changed = True
         while changed:
             changed = False
-            for i, j in permutations(X, 2):
+            for i, j in permutations(marks, 2):
                 old = current[i]
                 new = tuple(s for s in old if any(compatible(i,s,j,t) for t in current[j]))
                 if not new:
@@ -255,13 +257,15 @@ def compatible_supports(domains):
                 if len(new) < len(old):
                     current[i] = new
                     changed = True
-        branching = [i for i in X if len(current[i]) > 1]
+        if admissible is not None and not admissible(current):
+            return
+        branching = [i for i in marks if len(current[i]) > 1]
         if not branching:
             yield tuple(choices[0] for choices in current)
             return
         mark = min(branching, key=lambda v: len(current[v]))
         for choice in current[mark]:
-            narrowed = tuple((choice,) if i == mark else current[i] for i in X)
+            narrowed = tuple((choice,) if i == mark else current[i] for i in marks)
             yield from search(narrowed)
 
     yield from search(tuple(domains))

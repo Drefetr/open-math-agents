@@ -47,13 +47,14 @@ def crossing_balance(counts):
     return sum(max(0, 2-n) for n in counts), sum(max(0, n-2) for n in counts)
 
 
-def root_cuts(profile, counts):
+def root_cuts(profile, counts, *, v_marks=V, generic=GENERIC,
+              profiles=PROFILES, type_degree=TYPE_DEGREE):
     """Fix the root and enumerate cuts up to equal-label row/column permutations."""
-    x, z, types, shortage, excess = PROFILES[profile]
-    chosen = (*X[1:1+x], *V[:z], *GENERIC[:len(types)])
+    x, z, types, shortage, excess = profiles[profile]
+    chosen = (*X[1:1+x], *v_marks[:z], *generic[:len(types)])
     support = mask_of(chosen)
-    needs = (2,) * x + (1,) * z + tuple(TYPE_DEGREE[k] for k in types)
-    groups = ((0,), X[x+1:], V[z:], GENERIC[len(types):])
+    needs = (2,) * x + (1,) * z + tuple(type_degree[k] for k in types)
+    groups = ((0,), X[x+1:], v_marks[z:], generic[len(types):])
     columns = sum(groups, ())
     row_maps = make_row_maps('X'*x+'V'*z+types)
     options = tuple(tuple(mask_of(c) for c in combinations(range(6), n)) for n in range(4))
@@ -109,9 +110,9 @@ def root_cuts(profile, counts):
         yield from choose_columns(needs, ())
 
 
-def completions(adjacency, outside):
+def completions(adjacency, outside, *, v_marks=V):
     """Add only omitted–omitted edges, enforcing triangle freedom and fixed degrees."""
-    target = {**dict.fromkeys(X, 2), **dict.fromkeys(V, 1)}
+    target = {**dict.fromkeys(X, 2), **dict.fromkeys(v_marks, 1)}
     remaining = [target[v] - adjacency[v].bit_count() if v in target else -1
                  for v in range(SIZE)]
     edges = tuple((u, v) for u, v in combinations(outside, 2) if remaining[u] and remaining[v])

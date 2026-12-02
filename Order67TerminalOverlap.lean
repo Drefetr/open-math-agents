@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
 
@@ -9,6 +10,32 @@ namespace Erdos151.Order67
 
 open Finset
 open scoped BigOperators
+
+/-- The crossing count from each retained low covers twice its additional
+retention memberships and once its contacts to marks that do not retain it. -/
+theorem retained_spoke_overlap_bound {L : Type*} (retained : Finset L)
+    (memberships contacts : L → ℕ)
+    (hpositive : ∀ l ∈ retained, 1 ≤ memberships l)
+    (hsubset : ∀ l ∈ retained, memberships l ≤ contacts l) :
+    2 * (∑ l ∈ retained, (memberships l - 1)) + (∑ l ∈ retained, (contacts l - memberships l)) ≤
+      ∑ l ∈ retained, memberships l * (contacts l - 1) := by
+  rw [Nat.two_mul, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro l hl
+  have hp := hpositive l hl
+  have hc := hsubset l hl
+  by_cases hone : memberships l = 1
+  · simp [hone]
+  have hfactor : 1 ≤ contacts l - 1 := by omega
+  have hmul : memberships l - 1 ≤ (memberships l - 1) * (contacts l - 1) := by
+    simpa only [Nat.mul_one] using Nat.mul_le_mul_left (memberships l - 1) hfactor
+  have hsplit : (memberships l - 1) + 1 = memberships l := by omega
+  calc
+    _ = (memberships l - 1) + (contacts l - 1) := by omega
+    _ ≤ (memberships l - 1) * (contacts l - 1) + (contacts l - 1) :=
+      Nat.add_le_add_right hmul _
+    _ = ((memberships l - 1) + 1) * (contacts l - 1) := by rw [Nat.add_mul, Nat.one_mul]
+    _ = _ := congrArg (fun n => n * (contacts l - 1)) hsplit
 
 /-- In two independent supports, the crossing degree sums both count the
 edges between the two set differences. -/

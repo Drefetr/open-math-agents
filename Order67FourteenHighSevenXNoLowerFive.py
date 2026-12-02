@@ -47,15 +47,15 @@ def profile_table():
 TABLE = profile_table()
 
 
-def terminal_options(adjacency, degrees, mark, maximum_x, *, co_root_x=ROOT & X_MASK):
+def terminal_options(adjacency, degrees, mark, maximum_x, *, co_root_x=ROOT & X_MASK, x_mask=X_MASK, table=TABLE):
     old = adjacency[mark]
     blocked = old | (1 << mark)
     for v in vertices(old):
         blocked |= adjacency[v]
     available = ALL ^ blocked
-    available_x = tuple(vertices(available & X_MASK))
-    available_g = tuple(vertices(available & ~X_MASK))
-    old_x = (old & X_MASK).bit_count()
+    available_x = tuple(vertices(available & x_mask))
+    available_g = tuple(vertices(available & ~x_mask))
+    old_x = (old & x_mask).bit_count()
     for width in range(max(2, old_x), min(maximum_x, old_x + 4) + 1):
         for new_x in combinations(available_x, width - old_x):
             new_x_mask = mask_of(new_x)
@@ -72,8 +72,8 @@ def terminal_options(adjacency, degrees, mark, maximum_x, *, co_root_x=ROOT & X_
                 if any(adjacency[v] & new_g_mask for v in new_g):
                     continue
                 support = old | new_x_mask | new_g_mask
-                generic = tuple(vertices(support & ~X_MASK))
-                rows = TABLE.get((width, tuple(sorted(degrees[v] for v in generic))), ())
+                generic = tuple(vertices(support & ~x_mask))
+                rows = table.get((width, tuple(sorted(degrees[v] for v in generic))), ())
                 if not rows:
                     continue
                 crossing = tuple((adjacency[v] & support).bit_count()
@@ -88,18 +88,20 @@ def terminal_options(adjacency, degrees, mark, maximum_x, *, co_root_x=ROOT & X_
                         continue
                     for a_set, c_set in product(combinations(h3, a_count), combinations(h5, c_count)):
                         high = mask_of((*a_set, *c_set))
-                        yield Support(support, (support & X_MASK) | high,
+                        yield Support(support, (support & x_mask) | high,
                                             high, aliases ^ high, slack)
 
 
-def c_domains(degrees, supports):
+def c_domains(degrees, supports, *, fixed_lows=FIXED_LOWS):
+    marks = len(supports)
+    x_mask = (1 << marks) - 1
     used = high = low = 0
     for s in supports:
-        used |= s.mask & ~X_MASK
+        used |= s.mask & ~x_mask
         high |= s.c
         low |= s.q
-    result = [(8,)] * len(X)
-    for v in G:
+    result = [(8,)] * marks
+    for v in range(marks, len(degrees)):
         h = degrees[v]
         bit = 1 << v
         if high & bit:
@@ -107,7 +109,7 @@ def c_domains(degrees, supports):
         elif low & bit:
             result.append((6 if h == 3 else 5,))
         elif used & bit:
-            result.append((FIXED_LOWS[h],))
+            result.append((fixed_lows[h],))
         else:
             result.append(tuple(c for c in range(8) if 6 <= h+c <= 11 and (h+c < 11 or c == 6)))
     return result
@@ -119,7 +121,7 @@ class PureXProjection(Projection):
     def __init__(self, adjacency, lows, supports, single_witness):
         super().__init__(adjacency, lows, tuple(s.mask for s in supports))
         self.supports = supports
-        self.low_pure = X_MASK | mask_of(v for v in G if (self.h[v]+lows[v], lows[v]) in
+        self.low_pure = self.x_mask | mask_of(v for v in vertices(ALL ^ self.x_mask) if (self.h[v]+lows[v], lows[v]) in
                                         (KINDS['A'], KINDS['C']))
         self.single_witness = single_witness
         if not single_witness:
@@ -137,7 +139,7 @@ class PureXProjection(Projection):
                 return False
             if any((s.mask & highs).bit_count() > 2 + s.slack for s in supports):
                 return False
-            for i in vertices(highs & X_MASK & ~discarded):
+            for i in vertices(highs & self.x_mask & ~discarded):
                 s = supports[i]
                 if s.mask & highs or (saturated[i] & highs).bit_count() > s.slack:
                     return any(witness_can_fit(highs | pair, discarded | (1 << i)) for pair in x_pairs[i])
@@ -156,7 +158,7 @@ class PureXProjection(Projection):
             if any(s.mask & (1 << mark) and (s.mask & support & self.low_pure).bit_count() >
                    2 * moves - old_low_losses + s.slack for s in self.supports):
                 continue
-            if self.single_witness and mark not in X and moves and old_low_losses == moves:
+            if self.single_witness and mark >= len(self.supports) and moves and old_low_losses == moves:
                 @lru_cache(maxsize=None)
                 def pairable(unmatched):
                     if not unmatched:
@@ -178,8 +180,8 @@ class PureXProjection(Projection):
             positions = []
             for v in vertices(lost):
                 allowed = entrants & self.adj[v]
-                if v not in X:
-                    allowed |= entrants & ~X_MASK
+                if v >= len(self.supports):
+                    allowed |= entrants & ~self.x_mask
                 positions.extend((allowed, allowed))
             partners = [0] * len(positions)
 
@@ -202,6 +204,8 @@ class PureXProjection(Projection):
 
 def discarded_pairing(adjacency, supports, lows):
     """Ordered low witnesses. Selected supports have zero or one further excess unit."""
+    marks = range(len(supports))
+    x_mask = (1 << len(supports)) - 1
     chosen = tuple(s.mask for s in supports)
     slack = tuple(s.slack for s in supports)
     pure = 0
@@ -221,7 +225,7 @@ def discarded_pairing(adjacency, supports, lows):
 
     @lru_cache(maxsize=None)
     def requires(marks, low):
-        return mask_of(v for v in vertices(low & X_MASK & ~marks)
+        return mask_of(v for v in vertices(low & x_mask & ~marks)
                        if chosen[v] & low or (saturated[v] & low).bit_count() > slack[v])
 
     def merge(first, second):
@@ -313,14 +317,14 @@ def discarded_pairing(adjacency, supports, lows):
         current = list(current)
         while True:
             old = tuple(len(row) for row in current)
-            for i in X:
+            for i in marks:
                 current[i] = tuple(s for s in current[i] if all(
-                    any(compatible(i, s, j, t) for t in current[j]) for j in X if j != i))
+                    any(compatible(i, s, j, t) for t in current[j]) for j in marks if j != i))
                 if not current[i]:
                     return False
             if all(before == len(row) for before, row in zip(old, current)):
                 break
-        branch = min((i for i in X if len(current[i]) > 1),
+        branch = min((i for i in marks if len(current[i]) > 1),
                      key=lambda i: len(current[i]), default=None)
         if branch is None:
             return join(tuple(sorted(event for row in current for event in row[0])))

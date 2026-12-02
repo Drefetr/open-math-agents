@@ -18578,6 +18578,38 @@ If the maximum width is at most three, $F_X\ge40$ and there is at least one chos
 
 Let $a$ count the distinct selected $A$ and let $e_X$ count bare edges within $X$. Every old generic at $X$ is one of those $A$, so $3a+2e_X=16$. Since $3\le a\le5$, parity gives $a=4$. At a $3X+3A$ support the selected $A$ have nine crossings into the five omitted $X$. At most one further $X$ crossing fits into those five. The three selected $X$ have six old high slots, which can only go to that one crossing and the fourth $A$ of degree three. This contradiction excludes maximum width three or less.
 
+**Eight $X$ with no lower eight are impossible.** For the following profiles write $Q=(10,5)$, $F=(10,4)$, $R=(9,7)$ and $S=(9,6)$. With six highs chosen, the generic choices have average grade at least ten and their deficits sum to at most four. Distributing these deficits gives the complete support table.
+
+| Chosen $X$ | Other chosen highs |
+|---:|---|
+| 6 | None |
+| 5 | $A,D,Q,F,C$ |
+| 4 | $2A,A+D,A+Q,2D,A+C,C+R,C+D,C+S,2C$ |
+| 3 | $3A,2A+D,2A+C,A+C+R$ |
+| 2 | $4A$ |
+
+If the chosen high grade is $60+s$, then $E_H=s+\Delta+\sigma-4$ and the low allowance is $s-E_H$. The [no-lower replay](Order67FourteenHighEightXNoLowerNoY.py) uses every row of this table with $0\le E_H\le s$. It roots at a mark of greatest width, and when that width is four uses the exclusion of $C$ above. The cuts normalize permutations of equal-type rows and equal-degree columns, and the completions keep every $X$ at high degree two and forbid bare triangles. Every peer option retains both old high neighbors, has width at most the root width and passes the pure shared-choice test. The aliases at high degree three ($A$ or $S$) and five ($C$ or $Q$) must agree wherever chosen more than once.
+
+The replay tests incidence and foreign cover using the guaranteed $X$ exclusive count of each support. An optimistic terminal test raises unfixed low degrees, so the support grade can only rise and the deficit can only fall, while the marked grade and retention limits are kept fixed. At the $4X+2A$ root the search can also apply this test to a partial support assignment. If a generic is chosen in every remaining option at any one mark, its grade ten and high degree fix its low count. Use the minimum guaranteed exclusive count at each $X$ over the remaining options. Necessary generic existence, cover of these foreign lows, and the resulting minimum exclusive counts then give an incidence test for the whole partial assignment.
+
+There is a further necessary incidence test when all low allowances are zero. The eight marked terminals have 48 retained-low memberships. Let $d$ be the number of repeated memberships beyond the size of their union $U$, and $e$ the number of extra $X$ bare incidences to $U$ beyond those 48 memberships. Let $s_X$ be the sum, over the eight cuts, of shortages at omitted unmarked $X$. A low retained at $t$ marks with $h$ bare $X$ contacts consumes $t(h-1)$ shortage units, since every contact other than the current mark is omitted at a terminal retaining the low. This pays for at least $2(t-1)+(h-t)$, so $2d+e\le s_X$. For each pair of marks, their common retained lows are at most the smaller of the two directed shortages between them. Summing these minima also bounds $d$ from above, since a low with $t$ retained memberships contributes $\binom t2\ge t-1$ to the pair count. Any generic with no shortage at any cut has all its low spokes outside $U$. If their sum is $G_0$, the remaining $5+d$ lows must accommodate $G_0+16-e$ incidences, so $G_0\le9+s_X+3d$. The replay uses the upper bound on $d$ and the minimum possible $G_0$ for this test. [Retained-spoke inequality in Lean](Order67TerminalOverlap.lean)
+
+The remaining candidates undergo the ordered discarded-low witness and the exact generic terminal screen, including the covers and incidence bounds. All eleven root rows fail.
+
+| Root | Shortage | Normalized cuts | Completed high graphs | Joint support choices after any prefix pruning | Exact labels tested |
+|---|---:|---:|---:|---:|---:|
+| $6X$ | 4 | 147 | 875,394 | 9,075 | 532 |
+| $5X+A$ | 3 | 1,839 | 991,433 | 40,556 | 22,921 |
+| $5X+D$ | 2 | 1,168 | 239,643 | 931 | 1,930 |
+| $5X+F$ | 0 | 63 | 1,060 | 0 | 0 |
+| $5X+Q$ | 1 | 393 | 24,663 | 0 | 0 |
+| $5X+C$ | 1 | 393 | 24,663 | 0 | 0 |
+| $5X+C$ | 2 | 2,204 | 187,896 | 92 | 0 |
+| $4X+2A$ | 2 | 5,974 | 297,788 | 5,246 | 0 |
+| $4X+A+D$ | 1 | 5,258 | 107,392 | 2,078 | 26,479 |
+| $4X+A+Q$ | 0 | 1,041 | 8,428 | 123 | 0 |
+| $4X+2D$ | 0 | 778 | 7,139 | 1,667 | 0 |
+
 **The sole lower eight at eight $X$ cannot be $J$.** With one $J$ and no $Y$, the twelve profiles omitting $J$ are $6X$, $5X+A$, $5X+C$, $5X+D$, and $4X+2A$. The two shortage units on $J$ force deficit at most two. Choosing $J$ requires two grade elevens and gives only $3X+J+2C$, of deficit four, exact grade and zero shortage. Compare such a support with a hypothetical support omitting $J$. The first has exactly two crossings at every omitted high. The second sees $J$ in the support difference at shortage two and has at most one high excess, contradicting equal crossing totals. Thus if any mark chooses $J$, all do. Their exclusive count is 48 and the eight $X$, $J$ and two $C$ already have 84 low incidences, giving weight greater than 265. Hence all omit $J$.
 
 Suppose $a$ uses $6X$, choosing $U$ and omitting the other mark $s$. Each of the six chosen marks can choose at most two co-root $X$. Its only profile is $4X+2A$, with $a,s$ and two $X$ in $U$. The union $T$ of the old $U$ neighbors of $a,s$ has size two. Size four would leave a mark in $U\setminus T$ with only one eligible peer, and size three would force three marks to choose one another and share a third $X$ alongside $a,s$. The four remaining $U$ split into two pairs selecting the opposite pair, since any directed choice must have disjoint two-sets within these four.
@@ -18603,6 +18635,45 @@ The [sole-$J$ replay](Order67FourteenHighEightXSoleJ.py) enumerates high cuts fo
 | $4X+2A$ | 481 | 1,663 | 40 | 34 | 6 |
 
 With at most two chosen supports, each support's $X$ belong to the other support's group of marks, since no mark chooses itself. Both groups must have size four and both supports use $4X+2A$. Thus $F_X\ge40$. Every chosen $A$ has an old high outside $X$. A shared $A$ misses both $X$ groups by co-selection, and an unshared $A$ has exactly two crossings into the opposite support and its third neighbor outside the union. At $A$ the same raw and cover bounds exclude all orders except a six-high twelve. With six retained lows its cover is at most 39. With five it retains all old highs, including the non-$X$, and can choose at most five $X$, giving cover at most 38. Neither covers $F_X$. This excludes the sole $J$.
+
+**Eight $X$ with a sole $V$ are impossible.** First suppose a marked twelve has deficit four. It must choose $V,C$ and has zero shortage. In a comparison with any support omitting $V$, equality of crossings across the support differences requires an excess to offset the shortage at $V$. By grade and deficit, a support omitting $V$ with high excess must use $5X+C$ at shortage two or $4X+A+C$. Hence every $X$ chooses a $C$, has deficit at least two and has zero low allowance. The deficit-four mark gives $F_X\ge34$.
+
+At each $C$ the raw and cover bounds exclude thirteen and a twelve through five highs. A six-high twelve cannot choose $V$, which would need three grade elevens and exceed the cap five. If it omits $V$, the shortage one and two required grade elevens force $4X+2C$ with five retained old lows and zero low allowance. This terminal gives at least four exclusive lows. A bare eleven needs high grade 53. If it chooses $V$ it needs four grade elevens and has no $X$, so its cover is at most 32. Otherwise it needs three other $C$ and again gives at least four exclusive lows. A seven-high twelve at $C$ has one low swap and cover $23+2k$ with $k$ chosen $X$. It needs $k\ge6$, hence at least four old $X$.
+
+Call bare eleven and six-high twelve short terminals at $C$, and seven-high twelve long. A short $4X+2C$ cannot choose a long $C$ since they would share at least two $X$, which enter together in the single swap at the long terminal. Thus a six-high short would require at least three short $C$, of total weight at least 66 beyond the $72+4\cdot34$ from $X,V$ and the marked exclusive mass. All shorts therefore use bare eleven. Two shorts cannot be bare adjacent, since each needs at least two further old $C$, with disjoint choices by triangle-freeness and at most three available. A short thus requires three old longs. Any $X$ choosing a long has width at most three by the same one-swap overlap test. Its support chooses $V$ and has deficit at least three, or at least four if it retains two long $C$. The three longs would give at least twelve bare incidences with $X$, implying $\sum_X(\Delta-2)\ge12$ and $F_X\ge44$. The short and three longs have low incidence 24, giving weight above 265 even ignoring their own exclusive lows. With no short, every $X$ chooses a long and has deficit at least three, so $F_X\ge40$ exceeds the cover of every long. This excludes deficit four.
+
+For an $X$ cut write $\sigma_V(i)$ for the shortage at $V$ if omitted and zero if chosen. Among the six retained lows, the number with another high contact other than $V$ is at most $\sigma_i-\sigma_V(i)+\lambda_i=4-\Delta_i-\sigma_V(i)$, where $\lambda_i$ is the low allowance. The other nonexclusive retained lows see just their mark and $V$ among highs, so are distinct across marks and number at most eight. Thus
+
+\[
+ F_X\ge\max\left(16+\sum_i\Delta_i,\ 8+\sum_i(\Delta_i+\sigma_V(i))\right).
+\]
+
+The [sole-$V$ replay](Order67FourteenHighEightXSoleV.py) enumerates the thirteen remaining rows from high grade at least 60, deficit at most three, and $E_H=s+\Delta+\sigma-4$ between zero and $s$. It applies the pure shared-choice bound, label agreement and the aggregate lower bound on $F_X$. The first generic screen checks incidence and foreign cover for fixed-label probes at optimistic grades, then for exact labels. Any joint support admitting a label is tested for ordered discarded lows, using the general witness matcher when low allowance is one and the zero-excess matcher otherwise. At each resulting residual assignment all permissible labels are screened again with the generic move and low-witness restrictions described above. In these residual assignments no marked support chooses $V$, and its bare ordinary low edges are used in the generic move tests.
+
+| Root | Shortage | Normalized cuts | Completed high graphs | Joint assignments | Residual assignments |
+|---|---:|---:|---:|---:|---:|
+| $6X$ | 4 | 301 | 182,685 | 307 | 0 |
+| $5X+A$ | 3 | 3,028 | 161,776 | 597 | 2 |
+| $5X+C$ | 1 | 266 | 2,120 | 0 | 0 |
+| $5X+C$ | 2 | 2,389 | 27,481 | 0 | 0 |
+| $5X+D$ | 2 | 1,360 | 29,395 | 6 | 0 |
+| $5X+Q$ | 1 | 266 | 2,120 | 0 | 0 |
+| $4X+2A$ | 2 | 5,835 | 37,817 | 1,631 | 43 |
+| $4X+A+C$ | 1 | 5,164 | 11,505 | 76 | 0 |
+| $4X+A+D$ | 1 | 2,947 | 9,360 | 101 | 0 |
+| $4X+R+C$ | 1 | 1,461 | 4,190 | 0 | 0 |
+| $4X+V+C$ | 2 | 2,594 | 71,028 | 13 | 0 |
+| $3X+3A$ | 1 | 2,120 | 3,182 | 1,104 | 1 |
+| $3X+V+A+C$ | 1 | 6,401 | 29,815 | 220 | 0 |
+
+All 230 exact labels across the 46 residual assignments fail generic terminal existence. This excludes the sole $V$ and completes the case of exactly eight $X$.
+
+Run both replays from the repository root with Python 3.10 or later.
+
+~~~text
+python -B Order67FourteenHighEightXNoLowerNoY.py
+python -B Order67FourteenHighEightXSoleV.py
+~~~
 
 #### Restrictions with at least nine $X$
 
@@ -18631,6 +18702,70 @@ Thus at nine $X$ there is at most one $Y$. If there is one and $g=0$, it must us
 With $g=4$ and a sole $Y$, the $Y$ has no twelve. Its thirteen has cover at most 25 since it chooses at least three lowers. If all $X$ use thirteen they already give at least 36 exclusive lows. A twelve at $X$ choosing $z$ lowers must have exactly $z$ grade elevens and spend exactly $z$ deficit and $4-z$ shortage. Any chosen $J$ would need a further grade eleven and any omitted $J$ a further shortage. Thus all lowers are $V$, and the only twelve profiles are $6X$ and $4X+V+Y$. A deficit-one thirteen at the sole $Y$ would choose three $X$, four $V$ and one positive of grade eleven to reach 77, requiring another $Y$. Its deficit-zero thirteen therefore chooses five $X$ and three $V$, of exact grade 77. The omitted $V$ spends the sole shortage and has its one old high chosen. The other four omitted $X$ and the mark retain their full high degrees in the cut, so the cut is bipartite, with row degrees $(2,2,2,2,2,1,1,1)$ and column degrees $(4,2,2,2,2,1)$.
 
 The [four-$V$ replay at nine $X$](Order67FourteenHighNineXFourVSoleY.py) sorts the five chosen $X$ rows and fills the three $V$ rows from the remaining demands. In a thirteen at $X$, the deficit-zero profiles are $5X+3V$ and $4X+4V$, and the deficit-one profile is $3X+4V+Y$. At each option the replay tests independence, retention of both old highs and the grade and crossing bounds. Every selected type has only bare ordinary low edges. The resulting pairwise shared-choice bounds apply in both directions, with exclusive minima $2+\Delta$ and $4+\Delta$ through twelve and thirteen and the corresponding foreign covers. All 700 high cuts have individual options at each mark compatible with the sole $Y$, and none has a joint choice. This excludes the final four-lower case.
+
+**At nine $X$, a sole $Y$ cannot have three lower eights.** Write $Q$ for the remaining high, with $c(Q)\le7$. A twelve at $Y$ choosing $z$ lowers requires at least $z+2$ grade-eleven highs, so its deficit and shortage sum to at least $z+2+3-z=5$. Thus $Y$ has an eight-high thirteen of high grade at least 77 and $\Delta+\sigma\le1$. At each $X$ a seven-high thirteen would have to choose seven $X$ at zero shortage. The three omitted lowers prevent this, so every $X$ terminal is a six-high twelve or an eight-high thirteen.
+
+At deficit one $Y$ chooses all three lowers and $Q$. The remaining four choices are $X$, and grade 77 forces the lowers to be $V$ and $Q$ to have type $(10,7)$. Every omitted high has its full degree across the cut. At deficit zero at most one lower can be omitted. There are the following possibilities.
+
+- With $5X+3V$, the grade is 77, and the chosen highs supply thirteen crossings, four to $Y$. There is one short column of size one among the five other omissions. If it is $Q$, all other omitted highs have full degree across the cut and $h(Q)=1$. If it is an $X$, that $X$ must have its remaining edge to $Q$, the only other unsaturated omission. This gives $h(Q)=3$, and the extra edge may not complete a bare triangle.
+- With $6X$ and two lowers, the omitted lower is $V$ and spends the sole shortage. Grade allows either $2V$ or $V+J$ among the chosen highs. The chosen high degrees sum to fourteen or thirteen, respectively. Since $Y$, the three omitted $X$, and the omitted $V$ take eleven crossings in total, $Q$ has degree three or two. All the other omitted highs have full degree across the cut.
+
+The low excess at $Y$ is zero in all five scopes. For $6X+2V$ the grade is 78 and the third crossing to $Q$ consumes the one unit of excess. At other roots the grade is exactly 77. All typed highs have only bare ordinary low edges. This also holds for $Q$ if $(h(Q),c(Q))=(3,7)$. Appending a nonbare ordinary low to the bare ten at such a $Q$ would require a terminal in orders eleven through thirteen. At eleven or twelve its raw grade is at most 73 or 90, against the respective floors with centered excess of at least $74+8$ or $84+7$. At thirteen there are at most seven highs and at least five original lows. The marked cap forces zero deficit, so the raw grade is at most 100 against $95+6$.
+
+The [three-lower replay at nine $X$](Order67FourteenHighNineXThreeLowerSoleY.py) sorts equal-type chosen rows, tries the three-subset of columns for chosen $Q$, and fills the remaining column demands with the chosen $V$ rows. The case with an extra $X$ to $Q$ edge explicitly checks triangle-freeness. For omitted $Q$ every integer $c(Q)$ from $6-h(Q)$ through seven is admitted. Each marked $X$ option retains both old highs and satisfies the grade and crossing bounds. The search tests directed pure overlap and foreign cover at each mark using the exclusive minima $2+\Delta$ and $4+\Delta$ at twelve and thirteen. For the unresolved options during the search, the sum of their minimum exclusive counts bounds the remaining demand from below.
+
+| Root at $Y$ | High cuts | Exact labels | Labels with an option at every $X$ | Joint labels |
+|---|---:|---:|---:|---:|
+| Deficit one | 5,390 | 5,390 | 5,390 | 0 |
+| $5X+3V$, short $Q$ | 700 | 2,100 | 390 | 0 |
+| $5X+3V$, short $X$ | 605 | 3,025 | 160 | 0 |
+| $6X+2V$ | 700 | 3,500 | 700 | 0 |
+| $6X+V+J$ | 247 | 988 | 0 | 0 |
+
+Therefore a sole $Y$ at nine $X$ requires one or two lower eights.
+
+**At nine $X$, a sole $Y$ cannot have two lower eights.** A twelve with $z$ chosen lowers needs at least $2+z$ grade elevens. Each costs at least two deficits since the only $Y$ is the center. The omitted lowers add at least $2-z$ shortage, so the cap four fails. At thirteen the eight chosen highs have grade at least 77 and $\Delta+\sigma\le1$. At each $X$, as above, a seven-high thirteen would have to omit both lower eights at zero shortage. Thus only a six-high twelve or eight-high thirteen can occur at $X$.
+
+Suppose $Y$ chooses seven $X$ in $U$ and one lower. The omitted lower $w$ is a $V$ with one crossing, spending the sole shortage and leaving zero low excess. A thirteen at a mark in $U$ would choose at least seven zero-deficit highs, sharing at least four of the root's eight zero-deficit highs. Hence all marks in $U$ use twelve, and each can share at most two of these root highs. With outside $X$ named $a,b$, its only outside zeros are $a,b,w$. Therefore every such twelve has deficit at least one. At deficit one it chooses $a,b,w$, two $U$, and $Y$. Grade 60 forces the positive to be $Y$ and rules out sharing the root lower among the two shared zeros.
+
+Let $T$ be these deficit-one marks in $U$. They cannot choose one another since they already share $a,b,w,Y$ at zero low excess. Each chooses two $U$, giving $|T|\le5$. From $U$ the $Y$ receives at least $28-|T|$ foreign exclusive lows and from $a,b$ at least four more. Its cover 27 forces $|T|=5$, the other two marks $s,t$ in $U$ to have deficit two and $a,b$ both to use $6X$ at twelve. Each mark in $T$ chooses both $s,t$. The two $6X$ twelves cannot choose each other, so $a,b$ each choose six $U$.
+
+The four old high neighbors of $Y$ miss $s,t$ by co-selection. They cannot all lie in $T$ since each outside twelve chooses at least four $T$, giving high excess at the omitted $Y$. Thus the root lower is an old $V$ and $Y$ has three old $T$. The omitted $w$ also has its sole neighbor in $T$, by its one crossing and co-selection with $s,t$. All old highs at $s,t$ lie outside the independent root support and miss $Y,a,b,w$ by co-selection at $T$. Thus the two generics $P,Q$ are old at both $s,t$. Their deficit-two twelves force $c(P)=c(Q)=7$. There is no room for a further positive, and grade 60 forces both to be grade-ten $A$. Their third old highs cannot be each other by co-selection, or in $T$ by old-high retention there. The other possibilities are $Y,a,b$, whose old highs are all chosen at the root, and the two lower leaves with their old neighbors already fixed. This contradiction excludes the seven-$X$ root.
+
+At deficit zero the remaining choice is $6X$ and two lowers. At $6X+2V$ the high grade is 78 and the chosen high degrees sum to fourteen. Four crossings go to $Y$, so the five unmarked columns sum to ten and the high excess equals the shortage. Both are at most one. If they vanish, every column has two crossings and the low allowance is one. Otherwise one generic receives three crossings and one column receives one, leaving zero low allowance. If the short column is an $X$, its remaining edge must go to a generic, which may have either two or three crossings. The edge $PQ$ is optional in every case. Each new edge must avoid bare triangles.
+
+At $6X+V+J$ the high grade is 77 and the five unmarked columns sum to nine. Exactly one is short by one and the low allowance is zero. If it is a generic, normalize it as $P$. Otherwise the short $X$ needs an edge to a generic, normalized as $P$. In both cases $PQ$ is optional, subject to the same triangle check.
+
+At deficit one the root chooses $5X$, both lowers and a generic $P$ with seven spokes. Grade allows $2V$ with $b(P)=9$ or $10$, or $V+J$ with $b(P)=10$. The omitted $Y$ and four $X$ account for twelve crossings. The remaining column at $Q$ has size two, three or two, respectively, and there are no additional edges. The middle case spends its one unit of excess at $Q$. The low allowance is zero in all three cases.
+
+A generic can have grade eleven only with high degree five and six spokes, since high degree four and seven spokes would give a second $Y$. The degree-five case occurs when a generic with three crossings also takes both extra edges. This is type $C$, whose ordinary low edges are bare by the append argument above.
+
+The [two-lower replay at nine $X$](Order67FourteenHighNineXTwoLowerSoleY.py) sorts the chosen $X$ rows, chooses the crossings of a selected $P$, and fills the remaining demands with the $V$ rows. It tests the possible extra edges and all generic labels consistent with the known bounds. It applies the same terminal retention, grade, shortage, pure overlap and foreign cover tests as the three-lower replay. Every scope has zero joint choices.
+
+| Root at $Y$ | Completed high graphs | Exact labels | Labels with an option at every $X$ | Joint labels |
+|---|---:|---:|---:|---:|
+| $6X+2V$ | 1,763 | 35,030 | 345 | 0 |
+| $6X+2V$, short generic | 1,270 | 21,900 | 665 | 0 |
+| $6X+2V$, short $X$ adjacent to two-crossing generic | 984 | 24,600 | 118 | 0 |
+| $6X+2V$, short $X$ adjacent to three-crossing generic | 929 | 22,170 | 0 | 0 |
+| $6X+V+J$, short $P$ | 458 | 7,184 | 84 | 0 |
+| $6X+V+J$, short $X$ | 362 | 7,995 | 0 | 0 |
+| $5X+2V+P$, grade-nine $P$ | 5,170 | 20,680 | 6,136 | 0 |
+| $5X+2V+P$, grade-ten $P$ | 6,520 | 32,600 | 6,904 | 0 |
+| $5X+V+J+P$ | 2,260 | 9,040 | 384 | 0 |
+
+Thus a sole $Y$ at nine $X$ requires exactly one lower eight.
+
+Run the two nine-$X$ replays from the repository root with Python 3.10 or later.
+
+~~~text
+python -B Order67FourteenHighNineXTwoLowerSoleY.py
+python -B Order67FourteenHighNineXThreeLowerSoleY.py
+~~~
+
+**At nine $X$ with three lower eights, all three are $V$.** The previous exclusion gives $m=0$. At a twelve, write $z$ for the number of chosen lowers, $j$ for the chosen $J$, $j'$ for the omitted $J$, and $q$ for the number of chosen grade-eleven highs. Grade 60 requires $q\ge z+j$. Each grade eleven costs at least two deficits since there is no $Y$. Omission of the other lowers gives shortage at least $3-z+j'$. The cap four therefore gives $z+2j+j'\le1$. If a $J$ exists, every twelve omits it, has $z=q=0$ and chooses $6X$. There are at most three such twelves. With two or more $J$ there are no twelves.
+
+At least one mark must therefore use thirteen. Its eight highs include at least two lowers and its foreign cover is at most 26. With no twelves the eight foreign marks contribute at least 32 exclusive lows. With up to three twelves they contribute at least 26, forcing cover 26 and the profile $6X+V+J$. This omits one $V$, spending the sole shortage and leaving zero low excess. If a thirteen mark chooses another, their supports share at least three $X$ and the pure $J$. The chosen mark has only three low swaps, so the shared four contradict the zero allowance at the selecting mark. Thus no thirteen chooses another thirteen. Its six $X$ cannot all come from at most three twelves, excluding $J$.
 
 **Ten $X$ cannot coexist with four $Y$.** Let $d$ count the marks using $6X$ at twelve. If one such support chooses another such mark, their sets of six $X$ cover all ten by the overlap bound two. The choice is therefore reciprocal. Nonselection among these marks is also reciprocal and is transitive on distinct marks, since two supports omitting a common mark cannot cover all ten. Its components are cliques of size $\ell\le4$. Each mark in a clique selects the $d-\ell$ marks outside it. Those selected marks have both old highs in $X$ and send all their high edges to the four omitted $X$, giving $2(d-\ell)\le8$. Hence $d\le8$.
 
