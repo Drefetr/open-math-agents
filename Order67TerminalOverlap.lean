@@ -51,6 +51,40 @@ theorem card_marks_le_discarded_low_excess {H L : Type*} [DecidableEq H] [Decida
         omega
       · simp [Finset.not_nonempty_iff_eq_empty.mp hnonempty]
 
+/-- If every marked high uses a low with at least three chosen contacts,
+the marked highs number at most three times the discarded-low excess. -/
+theorem card_marks_le_three_mul_discarded_low_excess {H L : Type*}
+    [DecidableEq H] [DecidableEq L]
+    (marks chosen : Finset H) (lows : Finset L) (witness : H → L)
+    (contacts : L → Finset H) (hchosen : marks ⊆ chosen)
+    (hwitness : ∀ m ∈ marks, witness m ∈ lows ∧ m ∈ contacts (witness m) ∧
+      3 ≤ (contacts (witness m) ∩ chosen).card) :
+    marks.card ≤ 3 * ∑ l ∈ lows, ((contacts l ∩ chosen).card - 2) := by
+  have hmaps : ∀ m ∈ marks, witness m ∈ lows := fun m hm => (hwitness m hm).1
+  calc
+    marks.card = ∑ l ∈ lows, (marks.filter fun m => witness m = l).card :=
+      Finset.card_eq_sum_card_fiberwise hmaps
+    _ ≤ ∑ l ∈ lows, 3 * ((contacts l ∩ chosen).card - 2) := by
+      apply Finset.sum_le_sum
+      intro l _
+      let fiber := marks.filter fun m => witness m = l
+      change fiber.card ≤ 3 * ((contacts l ∩ chosen).card - 2)
+      by_cases hnonempty : fiber.Nonempty
+      · have hsubset : fiber ⊆ contacts l ∩ chosen := by
+          intro m hm
+          obtain ⟨hm, hml⟩ := Finset.mem_filter.mp hm
+          have hcontact := (hwitness m hm).2.1
+          rw [hml] at hcontact
+          exact Finset.mem_inter.mpr ⟨hcontact, hchosen hm⟩
+        obtain ⟨m, hm⟩ := hnonempty
+        obtain ⟨hm, hml⟩ := Finset.mem_filter.mp hm
+        have hthree := (hwitness m hm).2.2
+        rw [hml] at hthree
+        have hcard := Finset.card_le_card hsubset
+        omega
+      · simp [Finset.not_nonempty_iff_eq_empty.mp hnonempty]
+    _ = _ := (Finset.mul_sum _ _ _).symm
+
 /-- Each marked row contributes several distinct discarded-low witnesses.
 The cap on marked contacts of one low bounds how many rows can use it. -/
 theorem card_mul_le_capacity_mul_discarded_low_excess {H L : Type*}
