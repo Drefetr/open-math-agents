@@ -21926,6 +21926,24 @@ At this $D$ the bare ten fails raw. An eleven needs six highs and $d\ge z+2$ by 
 
 The maximum cannot choose the four retained old highs at $D$ because it chooses $D$. It cannot choose either of the two $R$ entrants because it already shares the two $J$ entrants, one per swap at $D$. Thus the four $R$ of the maximum and the six $R$ of the exact twelve partition the ten other non-$J$ highs. In particular a maximum thirteen of width eight is possible only in the branch with a unique grade-ten high of type $D$ and ten other non-$J$ highs of type $R$.
 
+###### Four-spoke grade-ten highs with three isolates
+
+At either independence, fix a grade-ten root with six bare high neighbors and four bare low spokes. Label the root 10, its independent high spokes 0 through 5, and the four other non-$J$ highs 6 through 9. The same rooted normalization as above gives 11,841 graphs from the seven triangle-free four-vertex outside graphs. At independence thirteen, the root rules out a global maximum of width eight by the preceding unique-$D$ conclusion. Thus the global probe uses width at least nine in that mode.
+
+The shared projection uses an optimistic grade-ten degree range from four through eight for the independence-twelve census. At independence thirteen use the already proved range four through six. Fix the root's low label at four. Iterate the same monotone label screen. In the surviving domains at either independence, restrict grade-ten degrees to four through six and enumerate exact labelings. At a partial assignment, each unassigned mark may use any of its remaining labels. Its support tests use the minimum required low-label sum per support across those labels, and unassigned selected vertices contribute their largest possible low label. Once a label is fixed, use only that mark's exact supported bounds. A failure at these upper sums excludes every completion of the partial assignment. The resulting exact checks leave five labelings at independence twelve and two at independence thirteen.
+
+In each labeling, compare the possible terminals at high labels 0 and 6, distinguishing the three $J$ when a support selects any. Use the low-good types $J$, $(9,6)$, $(9,7)$, $(10,5)$ and $(10,6)$. If a terminal at mark $q$ of grade $b$ and high degree $h$ attains $t=h+2m$ with $m=n-b$, every enlargement swaps one original low for two highs. A second terminal choosing $q$ omits these discarded lows. Each discarded low with two common low-good entrants sends at least three bare crossings to that second terminal, one to $q$ and two to the entrants. Hence the common low-good entrants number at most $m$ plus the second terminal's remaining raw excess allowance after the already charged high and centered excess. Check this implication in both directions whenever one terminal chooses the other's mark. Every pair fails. Thus with three isolates, grade ten requires five or six low bare neighbors at both independence values. [Three-isolate rooted replay](Order67FourteenHighMaxTenThreeIsolates.py)
+
+```text
+python -BS Order67FourteenHighMaxTenThreeIsolates.py 12 --degree 6
+python -BS Order67FourteenHighMaxTenThreeIsolates.py 13 --degree 6
+```
+
+| Independence | Rooted graphs | Global option | $J$ option | Root option | Refined domains | Candidate labels | Search nodes | Exact labels | Compatible pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 11,841 | 11,813 | 9,607 | 8,942 | 5 | 6,094,848 | 10,389 | 5 | 0 |
+| 13 | 11,841 | 1,662 | 1,000 | 1,000 | 2 | 2,949,120 | 252 | 2 | 0 |
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
