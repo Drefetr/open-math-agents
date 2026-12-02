@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Card
 
 /-! Shared-choice and discarded-low obstructions for the order-67 terminals. -/
@@ -36,6 +37,58 @@ theorem retained_spoke_overlap_bound {L : Type*} (retained : Finset L)
       Nat.add_le_add_right hmul _
     _ = ((memberships l - 1) + 1) * (contacts l - 1) := by rw [Nat.add_mul, Nat.one_mul]
     _ = _ := congrArg (fun n => n * (contacts l - 1)) hsplit
+
+/-- Repeated retention memberships are bounded by the sum of common-retained
+counts over unordered pairs of marks. A low outside every retained set adds zero. -/
+theorem retained_duplicates_le_pairwise_card {M L : Type*} [LinearOrder M] [DecidableEq L]
+    (marks : Finset M) (lows : Finset L) (retained : M → Finset L) :
+    (∑ l ∈ lows, ((marks.filter fun i => l ∈ retained i).card - 1)) ≤
+      ∑ i ∈ marks, ∑ j ∈ marks.filter (fun j => i < j), (retained i ∩ retained j).card := by
+  let common (l : L) (i j : M) : ℕ := if l ∈ retained i ∧ l ∈ retained j then 1 else 0
+  have pointwise (l : L) : (marks.filter fun i => l ∈ retained i).card - 1 ≤
+      ∑ i ∈ marks, ∑ j ∈ marks.filter (fun j => i < j), common l i j := by
+    let owners := marks.filter fun i => l ∈ retained i
+    change owners.card - 1 ≤ _
+    by_cases howners : owners.Nonempty
+    · let first := owners.min' howners
+      have hfirst : first ∈ owners := min'_mem owners howners
+      obtain ⟨hmark, hretained⟩ := mem_filter.mp hfirst
+      have herase : owners.erase first =
+          (marks.filter (fun j => first < j)).filter (fun j => l ∈ retained j) := by
+        ext j
+        constructor
+        · intro hj
+          obtain ⟨hjmark, hjretained⟩ := mem_filter.mp (mem_of_mem_erase hj)
+          exact mem_filter.mpr ⟨mem_filter.mpr
+            ⟨hjmark, min'_lt_of_mem_erase_min' owners howners hj⟩, hjretained⟩
+        · intro hj
+          obtain ⟨hjlt, hjretained⟩ := mem_filter.mp hj
+          obtain ⟨hjmark, hjlt⟩ := mem_filter.mp hjlt
+          exact mem_erase.mpr ⟨hjlt.ne.symm, mem_filter.mpr ⟨hjmark, hjretained⟩⟩
+      calc
+        _ = (owners.erase first).card := (card_erase_of_mem hfirst).symm
+        _ = ∑ j ∈ marks.filter (fun j => first < j), common l first j := by
+          simp only [herase, card_eq_sum_ones, sum_filter, common, hretained, true_and]
+        _ ≤ _ := single_le_sum
+          (f := fun i => ∑ j ∈ marks.filter (fun j => i < j), common l i j)
+          (fun _ _ => Nat.zero_le _) hmark
+    · simp [not_nonempty_iff_eq_empty.mp howners]
+  calc
+    _ ≤ ∑ l ∈ lows, ∑ i ∈ marks, ∑ j ∈ marks.filter (fun j => i < j), common l i j :=
+      sum_le_sum fun l _ => pointwise l
+    _ = ∑ i ∈ marks, ∑ l ∈ lows, ∑ j ∈ marks.filter (fun j => i < j), common l i j :=
+      sum_comm
+    _ = ∑ i ∈ marks, ∑ j ∈ marks.filter (fun j => i < j), ∑ l ∈ lows, common l i j :=
+      sum_congr rfl fun _ _ => sum_comm
+    _ ≤ _ := by
+      apply sum_le_sum
+      intro i _
+      apply sum_le_sum
+      intro j _
+      calc
+        _ = (lows.filter (fun l => l ∈ retained i ∧ l ∈ retained j)).card := by
+          simp only [common, card_eq_sum_ones, sum_filter]
+        _ ≤ _ := card_le_card fun _ hl => mem_inter.mpr (mem_filter.mp hl).2
 
 /-- In two independent supports, the crossing degree sums both count the
 edges between the two set differences. -/
