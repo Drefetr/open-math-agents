@@ -23304,6 +23304,32 @@ Now $s=0$ would leave capacity five for six crossings. If $s=1$, each group must
 
 Thus $j\le1$ for either $p=0$ or $p=1$ when a leaf exists. The earlier all-isolate exclusion already covers the branch with no leaf.
 
+#### Exact common-low replay for one pair at seven marks
+
+The rank replay enumerates the one-pair geometries and includes every isolate count. It uses the same optimistic low-label refinement, exact terminal tests and directed overlap as the eight-mark replay.
+
+| Stage | Count |
+|---|---:|
+| Geometries with one pair and a potential grade-ten label | 32,422 |
+| Allow the maximum XIII at optimistic labels | 31,992 |
+| Also allow the isolated terminal | 31,893 |
+| Also allow the leaf terminals | 1,551 |
+| Grade-ten roots tested | 6,910 |
+| Nonempty refined root-labelled domains | 29 |
+| Exact root-labelled rows tested | 236,175 |
+| Rows with every local option | 53 |
+| Distinct typed local rows | 33 |
+| Directed overlap survivors | 1 |
+| Common-low coverage survivors | 0 |
+
+Among the distinct local rows, 31 have no isolate and two have one. Only one one-isolate profile survives directed overlap. Number the seven nonmarks from zero. Its bare edges among nonmarks are $0$–$1$, $0$–$2$, $1$–$5$, $2$–$6$, $3$–$5$, $3$–$6$, $4$–$5$, and $4$–$6$. The daughter counts are $(0,0,0,2,2,0,0)$ and the low labels are $(7,7,7,6,6,6,6)$.
+
+For this profile the low-mask coverage test requires a common low for each of 59 compulsory high pairs. It visits 21 search nodes and has 24 exits for missing a compulsory pair. Thus every possible terminal family fails a necessary common-low condition. This excludes exactly one pair at seven marks. Together with the exclusions for two and three pairs, all seven-mark counterexamples in this branch have no bare pair. [One-pair replay](Order67FourteenHighMaxTenSevenSpokesOnePair.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSevenSpokesOnePair.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
