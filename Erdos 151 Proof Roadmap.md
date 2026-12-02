@@ -103,7 +103,7 @@ Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would ha
 
 The other replay covers the three lists in which each mark chooses two or three others, with at most two marks choosing two. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py)
 
-At six $(10,8)$ highs with no other eight-spoke high, four or five of the eight other highs occur in at least one marked terminal. With four used, every marked terminal chooses three or four of the six marks. With five used, none chooses all five peers. Lean checks the lower grade bound for a selected high in a six-high terminal. [Terminal grade bound](Order67HighTerminals.lean) · [Mixed grade-nine replay](Order67FourteenHighSixXOneCMixedGradeNine.py) · [Two seven-spoke grade-nine highs](Order67FourteenHighSixXOneCTwoR.py) · [One-passive grade-nine replays](Order67FourteenHighSixXSevenUsedOtherGradeNine.py) · [One-passive grade-ten replay](Order67FourteenHighSixXSevenUsedGradeTen.py) · [Two-passive grade-nine replay](Order67FourteenHighSixXSixUsedGradeNine.py) · [Two-passive grade-ten replay](Order67FourteenHighSixXSixUsedGradeTen.py)
+At six $(10,8)$ highs with no other eight-spoke high, exactly five of the eight other highs occur in at least one marked terminal. No marked terminal chooses all five of its peer marks. Lean checks the lower grade bound for a selected high in a six-high terminal. [Terminal grade bound](Order67HighTerminals.lean) · [Mixed grade-nine replay](Order67FourteenHighSixXOneCMixedGradeNine.py) · [Two seven-spoke grade-nine highs](Order67FourteenHighSixXOneCTwoR.py) · [One-passive grade-nine replays](Order67FourteenHighSixXSevenUsedOtherGradeNine.py) · [One-passive grade-ten replay](Order67FourteenHighSixXSevenUsedGradeTen.py) · [Two-passive grade-nine replay](Order67FourteenHighSixXSixUsedGradeNine.py) · [Two-passive grade-ten replay](Order67FourteenHighSixXSixUsedGradeTen.py) · [Four-used replay](Order67FourteenHighSixXFourUsed.py)
 
 At six marks the sole-$(9,8)$ branch is excluded at every positive-deficit use count. [Four used with a passive mate](Order67FourteenHighSixXSoleVFourUsedSupports.py) · [Four used with a used or marked mate](Order67FourteenHighSixXSoleVFourUsedHigh.py) · [Five used](Order67FourteenHighSixXSoleVFiveUsedHigh.py) · [Six used](Order67FourteenHighSixXSoleVSixUsedHigh.py) · [Seven used](Order67FourteenHighSixXSoleVSevenUsedHigh.py)
 
@@ -117,7 +117,7 @@ The written reductions continue through the remaining fourteen-high cases and th
 
 ### Fifteen-high frontier
 
-At ordinary independence nine, the maximum bare degree is exactly eight and the low induced graph has independence eight. Every grade-eight high has only bare incident edges and at most three low bare neighbors. [Retained-spoke replay](Order67FifteenHighNineRetainedSpokes.py)
+With fifteen highs, ordinary independence nine is excluded. The retained-spoke bounds exclude maximum bare degree eight and the ordinary incidence argument excludes all smaller maximum degrees. [Retained-spoke replay](Order67FifteenHighNineRetainedSpokes.py) · [Lean arithmetic](Order67PackingArithmetic.lean)
 
  Under the same order-67 packing hypotheses, every high has $b+c\le18$ at ordinary independence twelve. This uses the exclusion of types $(12,8)$, $(12,7)$ and $(11,8)$. At ordinary independence thirteen, the maximum bare degree is at least nine, and a high with eight bare low neighbors has bare degree at most eleven. [Fifteen-high proofs](<Erdos 151 Order 67 Proof.md#fifteen-high-vertices>)
 

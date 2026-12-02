@@ -407,4 +407,24 @@ theorem no_y_twelve_lower_eights
          (chosenLower = 1 ∧ deficit = 2 ∧ shortage = 2))) := by
   omega
 
+/-- A nine-set retaining seven spokes needs at least six high anchors when each
+grade-eight anchor is pure. The three counts are for bare degrees six through eight. -/
+theorem fifteen_high_retained_seven_needs_six {six seven eight : ℕ}
+    (hraw : 5 * (six + seven + eight) + 12 ≤ 6 * six + 7 * seven + 8 * eight)
+    (hcost : seven + 6 * eight ≤ 14) :
+    6 ≤ six + seven + eight := by
+  omega
+
+/-- A grade-seven anchor below the adjusted ordinary low-degree ceiling loses one
+unit of low incidence. Each remaining grade-seven anchor costs at least four units
+of adjusted ordinary degree. The raw, incidence and cost bounds are incompatible. -/
+theorem fifteen_high_retained_seven_impossible {six seven eight below spokes : ℕ}
+    (hraw : 5 * (six + seven + eight) + 12 ≤ 6 * six + 7 * seven + 8 * eight)
+    (hordinary : 15 * (six + seven + eight) + spokes + below ≤
+      49 + 10 * six + 7 * seven + 4 * eight)
+    (hcost : seven + 6 * eight ≤ 14)
+    (hsaturated : 4 * seven + 6 * eight ≤ 14 + 4 * below) : False := by
+  have hsize := fifteen_high_retained_seven_needs_six hraw hcost
+  omega
+
 end Erdos151.Order67
