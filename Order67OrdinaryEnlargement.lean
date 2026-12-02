@@ -134,33 +134,120 @@ theorem enlargement_chain_retains_lows {I J H L : Finset V} {m : ℕ}
     exact card_sdiff_add_card_eq_card hSub
   omega
 
+private theorem added_highs_card_add_old (I J H : Finset V) :
+    ((J \ I) ∩ H).card + (I ∩ H).card =
+      (J ∩ H).card + ((I ∩ H) \ J).card := by
+  let shared := I ∩ J ∩ H
+  have hSubI : shared ⊆ I ∩ H := by
+    intro v hv
+    simp only [shared, mem_inter] at hv ⊢
+    exact ⟨hv.1.1, hv.2⟩
+  have hSubJ : shared ⊆ J ∩ H := by
+    intro v hv
+    simp only [shared, mem_inter] at hv ⊢
+    exact ⟨hv.1.2, hv.2⟩
+  have hOld : (I ∩ H) \ shared = (I ∩ H) \ J := by
+    ext v
+    simp only [shared, mem_sdiff, mem_inter]
+    tauto
+  have hNew : (J ∩ H) \ shared = (J \ I) ∩ H := by
+    ext v
+    simp only [shared, mem_sdiff, mem_inter]
+    tauto
+  have hOldCount := card_sdiff_add_card_eq_card hSubI
+  have hNewCount := card_sdiff_add_card_eq_card hSubJ
+  rw [hOld] at hOldCount
+  rw [hNew] at hNewCount
+  omega
+
 /-- A lost high anchor reduces the possible net increase in the number of highs. -/
 theorem enlargement_chain_high_count {I J H : Finset V} {m : ℕ}
     (h : EnlargementChain I J m) :
     (J ∩ H).card + ((I ∩ H) \ J).card ≤ (I ∩ H).card + 2 * m := by
-  let shared := I ∩ J ∩ H
-  have hNew : ((J ∩ H) \ shared).card ≤ 2 * m := by
-    refine (card_le_card ?_).trans (enlargement_chain_bounds h).2.2
-    intro v hv
-    obtain ⟨hvJH, hvShared⟩ := mem_sdiff.mp hv
-    obtain ⟨hvJ, hvH⟩ := mem_inter.mp hvJH
-    exact mem_sdiff.mpr ⟨hvJ, fun hvI => hvShared (mem_inter.mpr ⟨mem_inter.mpr ⟨hvI, hvJ⟩, hvH⟩)⟩
-  have hSharedI : shared ⊆ I ∩ H := by
-    intro v hv
-    obtain ⟨hvIJ, hvH⟩ := mem_inter.mp hv
-    exact mem_inter.mpr ⟨(mem_inter.mp hvIJ).1, hvH⟩
-  have hSharedJ : shared ⊆ J ∩ H := by
-    intro v hv
-    obtain ⟨hvIJ, hvH⟩ := mem_inter.mp hv
-    exact mem_inter.mpr ⟨(mem_inter.mp hvIJ).2, hvH⟩
-  have hMissing : (I ∩ H) \ shared = (I ∩ H) \ J := by
-    ext v
-    simp only [shared, mem_sdiff, mem_inter]
-    tauto
-  have hI := card_sdiff_add_card_eq_card hSharedI
-  have hJ := card_sdiff_add_card_eq_card hSharedJ
-  rw [hMissing] at hI
+  have hCount := added_highs_card_add_old I J H
+  have hNew := (card_le_card (inter_subset_left : (J \ I) ∩ H ⊆ J \ I)).trans
+    (enlargement_chain_bounds h).2.2
   omega
+
+/-- Equality in the high-growth bound identifies all endpoint additions as
+highs and accounts for every removal, including lost old highs. -/
+theorem enlargement_chain_of_saturated_high_gain {I J H : Finset V} {m : ℕ}
+    (h : EnlargementChain I J m)
+    (hGain : (J ∩ H).card + ((I ∩ H) \ J).card = (I ∩ H).card + 2 * m) :
+    (J \ I).card = 2 * m ∧ (I \ J).card = m ∧ J \ I ⊆ H := by
+  have hHigh := added_highs_card_add_old I J H
+  have hNewHighCount : ((J \ I) ∩ H).card = 2 * m := by omega
+  obtain ⟨hSize, _, hNewBound⟩ := enlargement_chain_bounds h
+  have hAll : (J \ I) ∩ H = J \ I :=
+    eq_of_subset_of_card_le inter_subset_left (by omega)
+  have hNewCount : (J \ I).card = 2 * m := by rw [← hAll, hNewHighCount]
+  have hIJ := card_sdiff_add_card I J
+  have hJI := card_sdiff_add_card J I
+  rw [union_comm J I] at hJI
+  refine ⟨hNewCount, by omega, ?_⟩
+  rw [← hAll]
+  exact inter_subset_right
+
+/-- At the first step of a chain attaining the high-growth bound, the swap
+adds two distinct final highs and removes one permanently lost old anchor.
+The remaining chain also attains its high-growth bound. -/
+theorem enlargement_step_of_saturated_high_gain {I J K H : Finset V} {m : ℕ}
+    (hSize : J.card = I.card + 1) (hLost : (I \ J).card ≤ 1)
+    (hRest : EnlargementChain J K m)
+    (hGain : (K ∩ H).card + ((I ∩ H) \ K).card = (I ∩ H).card + 2 * (m + 1)) :
+    (I \ J).card = 1 ∧ (J \ I).card = 2 ∧
+      J \ I ⊆ (K \ I) ∩ H ∧ I \ J ⊆ I \ K ∧
+      (K ∩ H).card + ((J ∩ H) \ K).card = (J ∩ H).card + 2 * m := by
+  let first := (J \ I) ∩ H
+  let later := (K \ J) ∩ H
+  let final := (K \ I) ∩ H
+  have hFinal := added_highs_card_add_old I K H
+  have hC : final.card = 2 * (m + 1) := by
+    dsimp [final]
+    omega
+  have hCover : final ⊆ first ∪ later := by
+    intro v hv
+    obtain ⟨hvK, hvH⟩ := mem_inter.mp hv
+    obtain ⟨hvK, hvI⟩ := mem_sdiff.mp hvK
+    by_cases hvJ : v ∈ J
+    · exact mem_union_left _ (mem_inter.mpr ⟨mem_sdiff.mpr ⟨hvJ, hvI⟩, hvH⟩)
+    · exact mem_union_right _ (mem_inter.mpr ⟨mem_sdiff.mpr ⟨hvK, hvJ⟩, hvH⟩)
+  have hFirst : EnlargementChain I J 1 := .step hSize hLost (.refl J)
+  have hA : first.card ≤ 2 := (card_le_card (inter_subset_left : first ⊆ J \ I)).trans
+    (enlargement_chain_bounds hFirst).2.2
+  have hB : later.card ≤ 2 * m := (card_le_card (inter_subset_left : later ⊆ K \ J)).trans
+    (enlargement_chain_bounds hRest).2.2
+  have hCombined := (card_le_card hCover).trans (card_union_le first later)
+  have hACard : first.card = 2 := by omega
+  have hBCard : later.card = 2 * m := by omega
+  have hEqual : final = first ∪ later := eq_of_subset_of_card_le hCover (by
+    have hUnion := card_union_le first later
+    omega)
+  have hFirstCount := added_highs_card_add_old I J H
+  have hFirstGain : (J ∩ H).card + ((I ∩ H) \ J).card = (I ∩ H).card + 2 * 1 := by
+    change ((J \ I) ∩ H).card = 2 at hACard
+    omega
+  have hTailCount := added_highs_card_add_old J K H
+  have hTailGain : (K ∩ H).card + ((J ∩ H) \ K).card = (J ∩ H).card + 2 * m := by
+    change ((K \ J) ∩ H).card = 2 * m at hBCard
+    omega
+  obtain ⟨hFirstNew, hFirstLost, hFirstHigh⟩ :=
+    enlargement_chain_of_saturated_high_gain hFirst hFirstGain
+  obtain ⟨_, _, hTailHigh⟩ :=
+    enlargement_chain_of_saturated_high_gain hRest hTailGain
+  refine ⟨hFirstLost, by simpa using hFirstNew, ?_, ?_, hTailGain⟩
+  · intro v hv
+    have hvA : v ∈ first := mem_inter.mpr ⟨hv, hFirstHigh hv⟩
+    change v ∈ final
+    rw [hEqual]
+    exact mem_union_left later hvA
+  · intro v hv
+    obtain ⟨hvI, hvJ⟩ := mem_sdiff.mp hv
+    refine mem_sdiff.mpr ⟨hvI, fun hvK => ?_⟩
+    have hvAdded : v ∈ K \ J := mem_sdiff.mpr ⟨hvK, hvJ⟩
+    have hvB : v ∈ later := mem_inter.mpr ⟨hvAdded, hTailHigh hvAdded⟩
+    have hvC : v ∈ final := hEqual ▸ mem_union_right first hvB
+    exact (mem_sdiff.mp (mem_inter.mp hvC).1).2 hvI
 
 /-- A net gain of two highs per enlargement retains every old high and uses the
 entire removal allowance on old lows. All new vertices are high. -/
@@ -171,30 +258,9 @@ theorem enlargement_chain_of_full_high_gain {I J H : Finset V} {m : ℕ}
   have hHigh := enlargement_chain_high_count (H := H) h
   have hNoLost : ((I ∩ H) \ J).card = 0 := by omega
   have hKeep := sdiff_eq_empty_iff_subset.mp (card_eq_zero.mp hNoLost)
-  let addedHigh := (J \ I) ∩ H
-  have hDisjoint : Disjoint (I ∩ H) addedHigh := by
-    apply Finset.disjoint_left.mpr
-    intro v hv hadd
-    exact (mem_sdiff.mp (mem_inter.mp hadd).1).2 (mem_inter.mp hv).1
-  have hUnion : (I ∩ H) ∪ addedHigh = J ∩ H := by
-    ext v
-    have hvKeep (hv : v ∈ I ∧ v ∈ H) : v ∈ J := hKeep (mem_inter.mpr hv)
-    simp only [addedHigh, mem_union, mem_inter, mem_sdiff]
-    tauto
-  have hNewHigh := card_union_of_disjoint hDisjoint
-  rw [hUnion] at hNewHigh
-  obtain ⟨hSize, _, hAdded⟩ := enlargement_chain_bounds h
-  have hAllHigh : addedHigh = J \ I :=
-    eq_of_subset_of_card_le inter_subset_left (by omega)
-  have hAddedSize : (J \ I).card = 2 * m := by
-    rw [← hAllHigh]
-    omega
-  have hIJ := card_sdiff_add_card I J
-  have hJI := card_sdiff_add_card J I
-  rw [union_comm J I] at hJI
-  refine ⟨hKeep, by omega, ?_⟩
-  rw [← hAllHigh]
-  exact inter_subset_right
+  obtain ⟨_, hLost, hAddedHigh⟩ :=
+    enlargement_chain_of_saturated_high_gain (H := H) h (by omega)
+  exact ⟨hKeep, hLost, hAddedHigh⟩
 
 theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
     (hI : G.IsIndepSet I) :
