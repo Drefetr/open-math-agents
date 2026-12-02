@@ -23267,9 +23267,51 @@ If there is an $R$ in $S$, its XI has six grade-nine unmarked choices and can sh
 
 The eight vertices of $S$ must all have grade eight, each with one high edge, since $O$ needs at least eight crossings in total. Each member of $O$ gets exactly two, from disjoint pairs of $S$. At a mark XI the grade deficit bound forces at least four ninths among its $6-z$ unmarked choices. This requires all of $O$, which bars all of $S$. A width-seven XII would require at least five ninths and $O$ has only four. At width eight it needs at least two choices from $O$, since otherwise at least six grade-eight choices would exceed the deficit cap five. But choosing $q$ vertices of $O$ bars $2q$ members of $S$, giving $7-q\le8-2q$, or $q\le1$. Thus $t=10$ is excluded.
 
-At width eight the high cut has six vertices on each side. The lower and upper crossing bounds are both twelve, so every selected member of $S$ is $R$ and every member of $O$ has exactly two crossings. The cut is one of $C_{12}$, $C_4+C_8$, $C_6+C_6$, or $3C_4$. The widths eight and nine remain open in this branch.
+**Private and double-contact outsiders**
 
-At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
+Each outsider has a bare contact to $M$, since an outsider missing $M$ bare enlarges $M$ safely. Each member $a$ of $M$ has at most one bare-private outsider, since two with sole bare contact at $a$ share that bare neighbor, are ordinarily nonadjacent, and can replace $a$ safely. There are 54 outsiders and the capped sum of their bare contacts is $95$. Hence exactly 13 outsiders are bare private and each anchor $a$ of $M$ has its unique bare-private outsider $p_a$.
+
+**Support graph consequences**
+
+Construct a graph $F$ on $M$ with an edge $ab$ if an outsider has exactly two bare contacts into $M$, to $a$ and $b$. There is at most one such outsider for a given edge. Indeed, if there were two, they and $p_a$ share the bare neighbor $a$ and are therefore all ordinarily nonadjacent. None has a bare contact to $M\setminus\{a,b\}$. The three would replace $a,b$ safely, giving 14 vertices. Write $d_{ab}$ for the unique double-contact outsider for an edge of $F$.
+
+For each edge $ab$ of $F$, the private outsiders $p_a,p_b$ are ordinarily adjacent. Otherwise they and $d_{ab}$ are pairwise ordinarily nonadjacent, and again replace $a,b$ safely. In these replacements an ordinary independent set of new vertices may have ordinary nonbare contacts to the retained anchors. Such contacts cannot form triangles because both parts are ordinarily independent and the bare contacts between them are absent. Therefore $F$ is a subgraph of the ordinary graph on the distinct private outsiders, so $F$ is $K_4$-free.
+
+For any $F$-triangle $abc$, the vertex $p_a$ is ordinarily adjacent to $d_{bc}$. Otherwise $p_a,d_{ab},d_{bc},d_{ca}$ are ordinarily independent, since every other pair shares a bare neighbor, and they safely replace $a,b,c$. Each triangle at $a$ gives a different such double-contact neighbor of $p_a$. These neighbors are distinct from $a$ and from all the other bare-private outsiders. Thus
+\[
+d_G(p_a)\ge 1+d_F(a)+\#\{F\text{-triangles containing }a\}.
+\]
+
+**Width eight is impossible**
+
+Assume $t=8$. The six non-$J$ chosen highs each have bare high degree at most two, and the six omitted highs each receive at least two bare high contacts. The cut therefore has exactly twelve edges, every selected non-$J$ high is $(9,7)$, and every omitted high receives exactly two bare high contacts. The selected high bare grades sum to $6\cdot9+2\cdot8=70$. The five selected lows of bare degree at most five, the effective sum 95, and $E\ge0$ force every selected low to have bare degree five and all bare excess to vanish. Thus every outsider has at most two bare contacts, and the support graph has $d_F(a)=b(a)-1$ for every anchor.
+
+Write $U$ for the eight high anchors and $A$ for the five low anchors. The degree sum in $F$ over $U$ is $6\cdot8+2\cdot7=62$, while $A$ has degree sum 20. Therefore $e(F[U])\ge(62-20)/2=21$. Turán's theorem with its equality case gives $F[U]=K_{3,3,2}$, since this is the largest $K_4$-free graph on eight vertices. Every high anchor $a$ is in at least six triangles of $F[U]$. Its bare-private outsider consequently has ordinary degree at least $1+7+6=14$, contradicting the ambient degree cap 13. Thus a maximum thirteen-set in the two-isolate case cannot have width eight.
+
+**High graphs at width nine**
+
+Now $|S|=7$, $|O|=5$ and the cut has at least ten crossings. At least three members of $S$ must be $R$, since all other members have bare high degree at most one. Every member of $S$ of positive high degree is low-good. For an $R$ in $S$, its XI could choose at most two members of $S$ by overlap with $M$, so at least four of its six $R$ choices would lie in $O$. At least one would lie in $S$, with two distinct neighbors there to avoid in $O$. This is impossible.
+
+Its XII has six unmarked choices and grade deficit at most two. It shares both isolates with $M$ and can share at most one positive-degree member of $S$. It can also select at most one degree-zero member of $S$, since such a member has grade seven. Thus it chooses at least four from $O$. With four it must choose one degree-zero and one positive-degree member of $S$. The positive-degree member cannot have two neighbors in $O$, since only one of $O$ is omitted. But a grade-eight member together with a grade-seven member already exceeds the deficit cap. Consequently the XII chooses all five of $O$ and one grade-seven isolate of $S$. In particular $O$ is ordinarily independent and each of its members has grade nine.
+
+The cross-degree sum is at most twelve, since at the XII the five members of $O$ spend at most two units of total additional deficit $\sum_{u\in O}(h_u-2)$, and each $h_u\ge2$. Thus $S$ has seven columns of size at most two on the five members of $O$, at least one column empty, with ten through twelve crossings. Each member of $O$ receives at least two. At either isolated mark a width-seven XII would have grade deficit at most one and $\delta'+\sigma'\le1$. It would therefore omit every grade-seven column yet pay two shortage units at each of them. Such a XII is impossible.
+
+**Excluding width nine by the same support graph**
+
+For $t=9$, every bare-private outsider is a low, since every high in $O$ has at least two bare contacts to $M$. For a high anchor $a$, its private outsider $p_a$ must have another ordinary neighbor in $M$ besides $a$. Otherwise replacing $a$ by $p_a$ gives an ordinary independent thirteen of width eight, which was excluded. The extra neighbor lies in $M$ and is distinct from all the private and double-contact outsiders counted above. If $\tau_F(a)$ is the number of support triangles at $a$, then
+\[
+2+d_F(a)+\tau_F(a)\le13.
+\]
+
+Every bare low neighbor of a high anchor other than its private outsider has exactly two bare contacts to $M$, since there is no low excess. It gives a support edge. Hence $d_F(a)\ge7$ at the two isolates and $d_F(a)\ge6$ at the other seven high anchors. The ten through twelve crossings from the five omitted highs, each receiving at least two, force at least three of them to have exactly two contacts. Their support edges are also between high anchors and contribute at least six more degree units. The sum of support degrees over the nine high anchors is therefore at least $2\cdot7+7\cdot6+6=62$. The four low anchors have degree at most four each. The support subgraph on the high anchors has at least $(62-16)/2=23$ edges. It is $K_4$-free and each vertex lies in at most five of its triangles.
+
+There is no such nine-vertex graph. In a graph with these triangle bounds, a degree-seven vertex has seven incident edges, at most five edges among its neighbors and at most seven edges to its one nonneighbor from those neighbors, for at most nineteen edges. A degree-eight vertex allows at most thirteen edges. The edge count at least 23 therefore gives a vertex $v$ of degree six, with neighborhood $N_v$ and two nonneighbors $x,y$. There are at most five edges within $N_v$ and at most twelve from $N_v$ to $x,y$.
+
+If $xy$ is absent, all twelve crossings and five edges within $N_v$ are required. Some member of $N_v$ meets at least two others there. Each of these two edges belongs to three distinct triangles through $v,x,y$, exceeding the bound of five triangles at that member. If $xy$ is present, at least eleven crossings are required. With twelve, an edge within $N_v$ would give a $K_4$ with $x,y$, leaving too few edges. With eleven crossings all five edges within $N_v$ are required, and each must touch the unique member $u$ of $N_v$ that fails to see both $x,y$. Otherwise it would give a $K_4$ with $x,y$. Then $u$ has five neighbors in $N_v$, also sees $v$ and one of $x,y$, and has degree at least seven. This is impossible.
+
+Thus neither width is possible. At fourteen highs and ordinary independence thirteen, the maximum bare degree must be ten.
+
+At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve its maximum bare degree is nine or ten. At independence thirteen its maximum bare degree is ten. At either independence, a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
 
