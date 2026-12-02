@@ -21722,13 +21722,23 @@ For 194 exact labeled candidates, there are two grade-ten highs $p,q$ and a $(9,
 
 In the remaining two exact labels, both grade-ten marks have only exact thirteens, each choosing the other grade-ten high and all six $J$. Every $J$ option is a twelve choosing all five other $J$, or four other $J$ and a grade-ten high. In the former case either exact thirteen shares five low-good entrants; in the latter the opposite grade-ten mark's exact thirteen again shares five, four $J$ and the chosen pure grade-ten high. A $J$ twelve has just four swaps, so both cases fail. This completes the exclusion.
 
-##### Five isolated eight-spoke highs at independence twelve
+##### Grade-ten highs when there are five isolated eight-spoke highs
 
-Assume $g=5$ and ordinary independence twelve. A grade-ten high with six low spokes has four old high neighbors. Its bare ten fails the marked count $2g-3z\le C_n-r$. An eleven needs $z=2$ and $r=5$ by the same count, hence keeps all four old high neighbors. Its marked cap is ten and the three omitted $J$ cost six shortages. Each old high must have $c=7$, so each has grade at most nine since $(10,7)$ is excluded. The raw ceiling $55+4\cdot4+2\cdot3=77$ is below $74+7$.
+Assume $g=5$ and ordinary independence twelve or thirteen. A grade-ten high with six low spokes has four old high neighbors. Its bare ten fails the marked count $2g-3z\le C_n-r$. An eleven needs $z=2$ and $r=5$ by the same count, hence keeps all four old high neighbors. Its marked cap is ten and the three omitted $J$ cost six shortages. Each old high must have $c=7$, so each has grade at most nine since $(10,7)$ is excluded. The raw ceiling $55+4\cdot4+2\cdot3=77$ is below $74+7$.
 
 A twelve at this mark must choose $z=4$ by the count and have $t=8$, because at $t\le7$ the raw grade is at most $60+3\cdot5+4\cdot3=87$ against $84+6$. Thus it keeps all four old highs and retains $r=4$ through two low-pair swaps. Its raw grade must reach 90, so the old four highs have combined grade at least 38, including at least two grade-ten highs. The marked cap is eight, with at least two units spent on its omitted $J$. Every selected grade-ten high has deficit at least two and every other non-$J$ high has deficit at least one. The four old highs must therefore be exactly two $(10,6)$ and two $(9,7)$. The raw grade is 90 with all excess centered.
 
-Take an old $(10,6)$ neighbor of the original mark. Each of these two exact twelves chooses the other's mark, and their chosen four-subsets of the five $J$ intersect in at least three. All shared $J$ are low-good and entered the chosen mark's terminal through two swaps. A discarded low therefore sees both a pair of common $J$ and the chosen mark by bare edges, giving forbidden noncenter excess. Thus no $(10,6)$ occurs at $g=5$ and independence twelve.
+At thirteen the count for a $(10,6)$ mark forces $z=5,r=3$. The marked cap is $t-5$, already spent on the $t-5$ selected non-$J$ highs, so each such high has $c=7$ and grade at most nine. There are at most ten highs in the terminal, and its raw grade is at most $60+4t$ against $95+5$. Thus $t=10$, all five selected non-$J$ highs are $(9,7)$, the four original high neighbors are retained, and all excess is centered.
+
+If any $(10,6)$ uses a twelve, take one of its retained $(10,6)$ high neighbors. A thirteen at that neighbor cannot select a grade-ten high, so would lose one of its old highs despite $r=3$. Consequently the neighbor also uses an exact twelve, and the two terminals choose each other's marks. Their chosen four-subsets of the five $J$ intersect in at least three. All shared $J$ are low-good and entered the chosen mark's terminal through two swaps. A discarded low therefore sees both a pair of common $J$ and the chosen mark by bare edges, giving forbidden noncenter excess. This excludes a twelve at any $(10,6)$, and immediately excludes that type at ordinary independence twelve.
+
+Suppose a $(10,6)$ has the exact thirteen and take one of its retained $(9,7)$ neighbors as a new mark. For a terminal there let $d$ be the number of selected grade-ten highs. The non-$J$ deficits are at least $t-z+d$, so
+\[
+  10-3z+d\le C_n-r, \qquad B\le 5n+4t-z+d\le5n+5t-2z.
+\]
+Its bare nine has raw grade at most 55, below $52+7$. At ten, $r\ge6$ forces $z\ge1$ and $t\le4$, so $B\le68<63+6$. At eleven, $r\ge5$ forces $z\ge2$ and $t\le6$. Through five highs this gives $B\le76<74+5$. At six highs the raw bound $79-z+d$ requires $d\ge z$, and the marked count requires $3z\ge6+d$, so $z\ge3$. At twelve the count with $r\ge4$ forces $z\ge4$. Through seven highs $B\le87<84+4$, so the terminal has eight highs. In either case the high count grows by two at every step and the selected $J$ are all entrants in low-pair swaps. The exact thirteen at the $(10,6)$ selects this mark and all its chosen $J$. At least three common $J$ across two moves, or four across three moves, give the same forbidden low witness.
+
+At thirteen the count at $(9,7)$ forces $z=5,r=3,d=0$. Losing four of the original seven lows in four moves preserves both original high neighbors, including the $(10,6)$, so $d\ge1$. This contradiction excludes $(10,6)$ also at independence thirteen.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
