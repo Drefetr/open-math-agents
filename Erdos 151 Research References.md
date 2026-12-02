@@ -134,6 +134,10 @@ Ed721 uses star deletion, a census of 32-vertex remainders with two prescribed r
 
 The 30 November Ed721 handoff reports written proofs with external finite replays through order 66 and for the $H(n)=14$ branch from order 72 onward. The first remaining unrestricted case in that written program is order 67. The handoff also records a Lean certificate for a 66-vertex triangle-free graph with independence number 13. The first threshold-13 cases still awaiting end-to-end Lean assembly are orders 61–63. [Pinned research handoff](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/README.md) · [Merged order-64 split](https://github.com/lefttosolve2/open-math-agents/pull/96816)
 
+### Left to Solve R3.H2 neighborhood reduction
+
+The checked R3 reduction leaves a case with maximum degree below $H(n)$, no applicable small clique-preserving deletion, and an induced core in which each vertex has a link component that cannot be made bipartite by deleting at most one edge. The registered R3.H2.R1 split has a proved threshold-$9$-through-$12$ step and an open step for $H(n)\ge13$. This gives a route for using a future order-67 safe-set theorem in an upstream subgoal under explicit core assumptions. A second R3.H2 split has merged as PR 171823. [Registered R3.H2 statement and R1 split](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R3.H2) · [Merged R3.H2.R2 split](https://github.com/lefttosolve2/open-math-agents/pull/171823)
+
 ### Folkman existence in Lean
 
 The Lean formalization of Erdős 582 supplies a $K_4$-free graph in which every edge two-coloring has a monochromatic triangle. This obstructs the universal spanning triangle-free comparison that preserves every independent set on the same vertices.
