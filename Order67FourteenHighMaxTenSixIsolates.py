@@ -41,16 +41,19 @@ class Option(NamedTuple):
 
 
 class HighProjection:
-    def __init__(self, adj, order):
+    def __init__(self, adj, order, *, isolate_count=ISOLATES, upper_lows=None):
         self.adj = adj
         self.order = order
+        self.isolate_count = isolate_count
         self.degrees = tuple(row.bit_count() for row in adj)
-        self.caps = tuple(min(6 if h == 3 else 7, 10 - h) for h in self.degrees)
-        self.supports = tuple((s, tuple(vertices(s))) for s in independent_masks(adj, FULL))
+        self.caps = (upper_lows if upper_lows is not None else
+                     tuple(min(6 if h == 3 else 7, 10 - h) for h in self.degrees))
+        full = (1 << len(adj)) - 1
+        self.supports = tuple((s, tuple(vertices(s))) for s in independent_masks(adj, full))
         self.contexts = []
         for support, chosen in self.supports:
             crosses = tuple((row & support).bit_count() for row in adj)
-            omitted = tuple(vertices(FULL ^ support))
+            omitted = tuple(vertices(full ^ support))
             base = sum(self.degrees[v] - 5 for v in chosen)
             excess = sum(max(0, crosses[v] - 2) for v in omitted)
             shortage = sum(max(0, 2 - crosses[v]) for v in omitted)
@@ -72,9 +75,9 @@ class HighProjection:
             for support, count, base, excess, shortage, crosses, top in self.contexts:
                 e, q = excess, shortage
                 r = 0
-                other_isolates = ISOLATES
+                other_isolates = self.isolate_count
                 t_max = n
-                z_max = ISOLATES
+                z_max = self.isolate_count
                 if mark != MAXIMUM:
                     if mark is None:
                         kept = 0
@@ -105,10 +108,10 @@ class HighProjection:
                         options.append(Option(support, n, z, r, raw_floor, required))
         return tuple(options)
 
-    def refine(self, mark):
+    def refine(self, mark, *, forbidden_type=(7, 3)):
         domains = tuple((self.caps[i],) if i == mark else
                         tuple(c for c in range(max(0, 6 - h), self.caps[i] + 1)
-                              if (h, c) != (7, 3)) for i, h in enumerate(self.degrees))
+                              if (h, c) != forbidden_type) for i, h in enumerate(self.degrees))
         while True:
             sums = self.sums(tuple(map(max, domains)))
             if not self.possible(self.global_options, sums) or not self.possible(self.isolated_options, sums):

@@ -21622,7 +21622,7 @@ It enlarges within the low graph to an eight retaining at least six old spokes. 
 
 #### Isolated eight-spoke highs at maximum bare degree ten
 
-Assume the order-67 counterexample setup with fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree ten. By the existing envelope each high has at most eight low bare neighbors. Assume each high with eight low bare neighbors has type $J=(8,8)$, so in particular $(10,8)$ is absent and there is no $(9,8)$. Let $g$ count the $J$, whose bare high degree is zero. Write $(b,c)$ for (bare degree, low bare degree). We prove $g\le5$ in both independence cases.
+Assume the order-67 counterexample setup with fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree ten. By the existing envelope each high has at most eight low bare neighbors. Assume each high with eight low bare neighbors has type $J=(8,8)$, so in particular $(10,8)$ is absent and there is no $(9,8)$. Let $g$ count the $J$, whose bare high degree is zero. Write $(b,c)$ for (bare degree, low bare degree). We prove $g\le4$ in both independence cases.
 
 Use the existing local effective floors $52,63,74,84,95$ at orders nine through thirteen, and the order-eight ordinary excess budget two. We enlarge an independent bare neighborhood to a local terminal, with at most one append or private-pair swap per order increment. Each step loses at most one old member and gains at most two highs. For a terminal of order $n$ omitting the original mark, write $t$ for its selected highs, $r$ for retained original low spokes, $\Delta$ for the sum of $8-c$ over selected highs, and $\sigma$ for the sum of high crossing shortages relative to two at omitted unmarked highs. The marked bound is
 
@@ -21751,6 +21751,44 @@ The bare eight fails the ordinary excess budget. At nine the raw ceiling is 55 b
 At twelve, a support choosing $p$ has raw at most 82. With $q$ alone it could reach $84+2$ only by choosing $q$ of grade ten and seven other highs. At least three would be leaves missing $q$, but a grade-ten $q$ allows at most two. A support of only leaves and $J$ could reach $84+2$ after paying the excess at $p$ only with eight highs and all $k\ge4$ chosen leaves of grade nine. Then $q$ sees all $k$ and adds excess. At thirteen, a support containing $p$ has raw at most 87. With $q$ alone of grade at most eight it has raw at most 95. With $q$ of grade nine, reaching $95+1$ requires ten highs, including at least five leaves, which give excess at $p$. With $q$ of grade ten it can use at most two leaves and four $J$, giving raw at most 88. A support of only leaves and $J$ needs ten highs including at least six leaves, since through nine its adjusted ceiling is 94 before paying the marked center. At ten highs the adjusted ceiling before the marked center is 97. To reach $95+1$ at most one chosen leaf can have grade below nine. Thus $q$ would see at least five grade-nine leaves and contribute at least three excess, which is impossible.
 
 All $J$ therefore use exact elevens choosing both grade-ten highs and all other $J$. Two of them choose each other's marks. They share both low-good grade-ten highs and three low-good $J$, all entrants to the chosen mark across just three swaps. The directed witness contradicts zero noncenter excess. This excludes $c=3$ and leaves only $(10,4)$ and $(10,5)$ when $g=5$.
+
+##### Excluding five isolated eight-spoke highs
+
+With $g=5$ there are nine non-$J$ highs. Enumerate the 1,897 triangle-free bare graphs on these nine vertices as above. If $h$ denotes high bare degree, a low-spoke label $c$ must satisfy $c\le7$ and $6\le h+c\le10$. Grade ten requires $h=5$ or $6$ by the written reductions. Test each such vertex as a potential fixed grade-ten mark, then refine the other low-spoke domains using the same upper-label tests as for six $J$.
+
+In the support bounds, there are five $J$ available at non-$J$ marks and four at a $J$ mark. Use the maximum and marked rank tests through the given ordinary independence, with the exact high crossing counts on the nine non-$J$ vertices. At each surviving domain assignment, enumerate its exact labels and repeat the maximum and local tests before using directed compatibility.
+
+###### Directed swap compatibility
+
+Expand every admitted terminal profile into its full 14-high support by choosing arbitrary distinct physical $J$ labels in the prescribed count, excluding the mark when it is $J$. Marked terminal choices at grade at least seven were tested against the exact low-spoke labels. Include a domain for each of the five individual $J$ marks. Every real set of simultaneous marked choices would occur in these domains.
+
+For a projected option at mark $q$ with $t=h_q+2(n-b_q)$, all moves must be swaps introducing two highs and removing an original low. Indeed each move gains at most two highs, with any dropped high reducing the total. Equality requires that no high is dropped and no low introduced in any move, and the discarded lows are distinct. The new highs in this terminal are its high support minus the old bare high neighbors of $q$. Use this witness test only for such saturated high counts.
+
+If another mark $p$ chooses $q$, and their terminal choices share two low-good entrants from one swap at $q$, then that swap's original discarded low is bare to both entrants and to $q$. It is outside the independent support at $p$ and contributes one noncenter bare excess there. Thus if the raw bound on spare excess at $p$ is $\lambda$, a terminal at $q$ with $m_q$ low swaps can share at most $m_q+\lambda$ low-good entrants with the selecting terminal. The implementation takes $\lambda=L(S_p)-\text{raw_floor}(S_p)$ from the raw test before any additional excess. It uses only grade-ten highs and $J$ as low-good. [Lean shared-choice bound](Order67TerminalOverlap.lean) For nonsaturated move counts the terminal imposes no witness test on an incoming choice.
+
+For every two distinct marks and two options, test the bound in each direction in which the selecting option contains the other mark. Remove any option that has no compatible option at at least one other mark. Repeat simultaneous removal until stable or some mark has no remaining option. Every real terminal family would survive this process: its own options would provide compatible partners in every round. No assumption of sufficiency of pairwise compatibility is needed because no labeled candidate reaches a nonempty fixed point.
+
+The replay regenerates the graphs, labels and terminal options from source. It counts different choices of fixed grade-ten mark separately. Both independence values leave zero compatible labelings, so $g=5$ is impossible. [Five-isolate projection replay](Order67FourteenHighMaxTenFiveIsolates.py)
+
+```text
+python -BS Order67FourteenHighMaxTenFiveIsolates.py 12
+python -BS Order67FourteenHighMaxTenFiveIsolates.py 13
+```
+
+| Independence | Graphs | Grade-ten geometry | Global | $J$ | Marks | Marked probe | Refined | Exact labels | Global and $J$ | All local | Directed compatibility survivors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 1,897 | 446 | 446 | 354 | 464 | 231 | 13 | 811,008 | 112,233 | 207 | 0 |
+| 13 | 1,897 | 446 | 371 | 304 | 365 | 240 | 23 | 1,302,528 | 11,983 | 211 | 0 |
+
+##### Three or four isolated eight-spoke highs
+
+With $g\in\{3,4\}$, every grade-ten high has $c\ge g-1$. Otherwise such a high $p$ sees all but at most one of the other non-$J$ highs. In the case of one omitted high $q$, the neighbors of $p$ form a bare independent set, and each has grade at most eight unless it meets $q$, when it has grade at most nine. At a $J$ terminal there are at most three other $J$ available. The order-eight set and the next nine and ten fail as in the near-star at $g=5$. At eleven choosing $p$ gives raw at most 74. Choosing $q$ without $p$ gives raw at most 75 because all chosen leaves miss $q$. Choosing neither gives raw at most 75 after paying the excess at $p$. All fall below $74+3$.
+
+At twelve the corresponding bound with $p$ is 79. With $q$ alone, reaching $84+2$ requires eight highs, including at least four leaves. Their excess at $p$ defeats the bound. With neither $p$ nor $q$, after paying $p$ the bound through seven highs is 83. At eight highs it is 86, with at least five leaves. All must have grade nine and therefore meet $q$, which contributes further excess. At thirteen choosing $p$ gives raw at most 84. With $q$ alone, reaching $95+1$ requires ten highs, including at least six leaves. Their excess at $p$ defeats the raw ceiling 97. With neither, through nine highs the bound after paying $p$ is 94. At ten highs it is 97, with at least seven leaves, and reaching $95+1$ allows at most one chosen leaf below grade nine. The other leaves meet $q$ and give excess at least four. These bounds exclude all terminals. If there is no $q$, the only possible grade above eight is $p$, and a support choosing $p$ cannot add a leaf. The same bounds apply with $q$ absent.
+
+Suppose now $g=4$ and ordinary independence thirteen. Every maximum thirteen chooses all four $J$, since $Delta+sigmage t-z+2(4-z)$ and the global cap is $t-2$. The raw sum then needs $tge8$. At $t=8$ the four selected non-$J$ highs must have combined bare grade at least 38. At least two have grade ten, each with $c\le6$. The remaining deficit and shortage allowance above the four unit deficits is two. Hence the non-$J$ choices are exactly two $(10,6)$ and two $(9,7)$, with raw grade 95 and no excess.
+
+Take one such $(10,6)$ as a mark. Its bare ten fails raw. At eleven the count $8-3z\le9-r$ with $r\ge5$ forces $z=2$. Reaching $74+7$ then requires six highs and four grade-ten choices. Their deficit at least eight and the omitted $J$ shortage at least four exceed the marked allowance ten. At thirteen $8-3z\le-2-r$ needs $z\ge5$ because $r\ge3$, which fails. At twelve the count with $r\ge4$ needs $z\ge3$. Through seven highs the raw ceiling is $60+5\cdot7-2\cdot3=89<84+6$. Thus the terminal has eight highs and introduces at least three $J$ by two low-pair swaps. The maximum thirteen chooses the mark and all these $J$. Two common $J$ share a discarded low, giving forbidden excess at the maximum thirteen. Therefore every maximum thirteen at $g=4$ chooses all four $J$ and at least nine highs in total.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
@@ -21881,6 +21919,88 @@ The replay chooses one support per exact mark and intersects their allowed low m
 | Two joined outside centers | 1,383 | 75 | 233 | 600 |
 
 Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py --coverage`. All three graphs are excluded. Together with the preceding analytic exclusion and the twelve-eight-spoke case, this gives at most ten eight-spoke highs at maximum bare degree nine and ordinary independence thirteen.
+
+#### Ten eight-spoke highs at maximum bare degree nine
+
+Keep ordinary independence thirteen and maximum bare degree nine. Let $V=(9,8)$ be an eight-spoke bare high leaf and $J=(8,8)$ an eight-spoke bare high isolate. Suppose there are exactly ten highs of these types and four outside them. Every $V$ is pure. Each $J$ has only bare ordinary low edges by low independence at most eight.
+
+##### At least one leaf
+
+Use the same high projection as in the published eleven- and twelve-eight-spoke censuses. Normalize the triangle-free bare graph on the four outside highs, the counts of leaves attached to them, the count of paired leaves, and the count of isolates. There are 3,873 normalized shapes. Because the high grade increases and each selected deficit decreases with each outside low count, the largest label at all four outsiders simultaneously relaxes the maximum-XIII and leaf tests. It leaves 32 shapes. There are 7,808 exact label assignments on these shapes, with 83 eligible label positions which normalize to 62 typed residues.
+
+At a leaf use its exact XII or XIII, maintaining the one original high and respectively five or four old lows. At an isolate, the first two possible local ranks fail by raw grade. At each later rank enumerate $t\le2(n-8)$ and $16-n\le r\le n-t$, where $t$ counts chosen highs and $r$ old retained lows. Use the raw and marked allowances. If a terminal at mark $u$ chooses mark $v$, and the terminal at $v$ uses $m$ enlargements and retains $r$ old lows, common selected low-good highs number at most $2m-(8-r)+\lambda_u$. Each shared high is new at $v$, because the terminal at $u$ chooses $v$ and hence misses all of its bare high neighbors. At least $8-r$ moves discard distinct old lows; two shared choices in such a move overfill its witness at $u$ and spend one of its $\lambda_u$ excess units. Other moves introduce at most two shared choices.
+
+Using only the known low goodness of $V,J$, the simultaneous checks leave 19 residues. Test whether an initial nonbare-low append or independent-high append can reach a terminal at each outsider, using the count and retention bounds after the initial append. Where the hypothetical append is impossible, obtain low goodness or high purity respectively. At each $V$, a high append to its bare nine is impossible by the raw successors, and at any $J$ certified to admit no high append the same conclusion follows. A low-good high outside the bare neighborhood of a mark must meet an old bare low if it misses all old high neighbors ordinarily and its append is impossible. For each resulting compulsory pair use the existence of some common low mask of size at most five. At each terminal, reject individual low masks that exceed its allowed low excess. If every enlargement gains two highs and every entrant is low-good, an old low is discarded exactly when it sees chosen highs. Such a discarded low sees at least two, and a retained low's contacts to already saturated omissions spend excess. Intersect the possible masks over a simultaneous terminal family and a compatible maximal XIII. Six of the 19 residues pass this necessary screen.
+
+The two pure residues in the next table have all high grades nine, bare high independence eight and exact XII at all ten leaves. Initial high or low appends are impossible at every outsider, so all ordinary high and low edges at the fourteen highs are bare. The private-pair replay is the one used for twelve eight-spoke highs, now allowing every bare maximum high support of size eight. Every nonsingleton low mask incident to a leaf has multiplicity at most two. If such a mask has repeated copies, they cannot both be discarded at that mark because they would witness the same pair. An identical mask has the same chosen contacts at every copy. If none are discarded, each is a retained contact at another omitted high with capacity at most two. Every private pair at the bare nine forces an admitted XII retaining both its entrants. Three private highs would give an eleven retaining eight original neighbors and choosing four highs, whose raw bound and all later successor bounds fail. Activate every actual terminal needed for these private conditions.
+
+| Outside bare edges | Attachment counts | Paired leaves | Outside low counts | Variables | Clauses |
+|---|---|---:|---|---:|---:|
+| One edge | $(1,1,2,2)$ | 2 | $(7,7,7,7)$ | 414,036 | 1,334,349 |
+| Two adjacent edges | $(0,1,1,2)$ | 3 | $(7,7,7,7)$ | 383,331 | 1,240,652 |
+
+Both formulas are UNSAT in CaDiCaL 1.9.5 and Glucose 4.2.
+
+The other four leaf-bearing residues also have no $J$, so every marked high is a pure leaf. To gain further compulsory pairs, test each potential nonbare ordinary edge between outsiders $v,w$ by appending $w$ to the bare neighborhood of $v$, and vice versa. An edge is impossible if either append has no local successor. In each test the initial bare spokes and appended high are all present after the append. If the appended high is not present at the candidate terminal, one subsequent enlargement must have removed it, in addition to any losses of old highs. With $\ell$ total lost highs from this initial support the subsequent $m$ enlargements give high count at most $h(v)+1+2m-\ell$ and at least $c(v)-m+\ell$ old lows. A grade-six endpoint is tested in the opposite direction when possible, so failure of a mark-omitted probe is never used there.
+
+For a pair consisting of a leaf and a low-good high, known absence of ordinary edges to the leaf's old high mate leaves the same compulsory common-low argument. If a pair has one common physical low, the second high is ordinary private to that low at the bare nine of the leaf. Such private highs at the same low are ordinary independent because their edges to it are bare. Three private highs would enlarge to eleven with four highs and eight retained old bare neighbors, and all ensuing ranks fail raw as in the pure XII cases. A private pair instead starts a chain whose eventual XII or XIII must keep both entrants. The SAT encoding allows all such actual local supports simultaneously, enforcing the shared-choice conditions and the low-mask and weighted overfill constraints at each admitted support.
+
+Use the same physical low multiplicity test described below for the normalized all-isolate lanes. At a mark with some entrants of unresolved low goodness, require an old bare witness only for the known low-good entrants. The number of old lows seeing chosen highs is then bounded above by the number of dropped old lows. This uses equality and the retained-contact tests only when all entrants are low-good.
+
+| Outside bare edges | Attachment counts | Paired leaves | Outside low counts | Compulsory pairs | Variables | Clauses |
+|---|---|---:|---|---:|---:|---:|
+| None | $(2,2,2,2)$ | 1 | $(7,7,7,7)$ | 72 | 797,088 | 1,822,254 |
+| One edge | $(0,2,2,2)$ | 2 | $(7,6,7,7)$ | 56 | 301,528 | 674,456 |
+| Two adjacent edges | $(0,2,2,2)$ | 2 | $(7,6,6,7)$ | 54 | 350,068 | 791,104 |
+| Three-edge star | $(0,2,2,2)$ | 2 | $(6,6,6,6)$ | 44 | 225,726 | 506,935 |
+
+CaDiCaL 1.9.5 and Glucose 4.2 both return UNSAT for all four formulas and agree on the counts. All leaf-bearing residues are excluded.
+
+##### No leaves
+
+All ten eight-spoke highs are $J$. The outside graph is on four vertices. Every outside grade-nine high has high degree at least two because its low degree is at most seven. At most two outside grade-nine highs can be independent, since three would have at most one possible neighbor each. Starting at a $J$ bare eight, ranks nine and ten fail raw. At eleven the bound $55+3\cdot6+2=75$ is below 74 plus centered excess three. At twelve only eight highs with two grade-nine outsiders can meet 84 plus centered excess two. At thirteen only ten highs can meet 95 plus centered excess one. A terminal of order thirteen needs at least one grade-nine outsider. An independent support containing a grade-nine outsider can choose at most two outsiders because that vertex has at least two bare high neighbors among the four. If there is no independent grade-nine pair outside, all marks must use exact XIII with at least eight $J$ and zero slack. Any directed choice then shares at least six low-good $J$ across only five swaps, impossible.
+
+An independent outside grade-nine pair must have high degree two apiece and see the other two outsiders, forming a bare $C_4$. Any grade-nine outsider has only bare ordinary low edges. Its bare nine plus a hypothetical extra low gives successive high counts at most two, four, six and eight, below the centered raw floors. All $J$ are pure, because a hypothetical high append drops the maximum possible high count to seven at XII and nine at XIII. The low graph rules out an extra ordinary low. Every two $J$ share a bare low, and every $J$ and low-good outsider share a bare low, since an independent high append to the bare eight is impossible.
+
+A XIII with one outsider chooses nine $J$, has zero allowance, and cannot choose any mark. A chosen XII has a six-element $J$ part, hence shares at least five with such a root although it has four swaps, and a chosen XIII shares at least seven against five. Thus every terminal chooses the pair of one side of the $C_4$. At XII both members have grade nine. At XIII one has grade nine and the other has grade at least eight.
+
+If a side has an XIII mark, it has at most two marks in all. Its XIII has eight chosen $J$ and raw excess allowance at most one outside the center. At a same-side peer using XII or XIII, there are at least four common chosen $J$ along with the two common low-good outsiders. Six common choices exceed the corresponding directed allowance in either direction. The XIII mark therefore omits any same-side peer, and it omits only two $J$ including itself. It follows also that at most one side has XIII marks.
+
+When all XII marks choose the same side, their omitted $J$ sets have size four. If one such mark chooses another, the pair of low-good outsiders is common, so the two chosen $J$ sets intersect in exactly two. Their omitted sets are disjoint and the choice is reciprocal. Conversely disjoint omissions imply reciprocal choices. Mutual omission is an equivalence relation within any such side. If two marks each omit a third, their omitted sets intersect and they mutually omit one another. Each class has at most four marks and any two classes have disjoint representative omission sets, so there are at most two classes. Consequently there cannot be ten marks all using XII on the same side. When the other side is eligible at neither order, all ten marks would have to use the first side. The XII class bound and the bound in the presence of an XIII exclude that. This eliminates eight of the ten possible other-side labels. The common-low coverage replay also excludes the mixed $(7,7\mid6,7)$ labeling. It remains that all four outsiders have grade nine.
+
+###### Normalizing the last all-isolate labeling
+
+Suppose two XII marks using side $A$ choose one another. Their omitted $J$ sets are disjoint. For any low mask $M$ containing an outsider on side $A$, each of these two terminals allows at most one further chosen $J$ in $M$. Thus $M$ contains at most two $J$. A mask containing both outsiders of side $A$ contains no $J$. Both statements use only the zero raw slack of XII.
+
+No maximal XIII can choose a high from side $A$. To see this, let $K$ count its chosen $J$ and let $a$ count its chosen outsiders, necessarily all from the chosen side. The bare excess is at most $3(K+a)-30+a$. Write $k(M)$ for the number of its chosen $J$ in a physical low mask. The $K$ chosen $J$ have total $8K$ incidences across all low masks and every pair is covered. The count of covered pairs with multiplicity is $\sum_M\binom{k(M)}{2}$, with baseline $4K$ from $\sum_M k(M)/2$. A mask of $k=1$ loses half a unit relative to baseline. A mask of $k\ge3$ gains $\binom{k}{2}-k/2$ and pays at least $k-2$ excess. With a residual excess budget of one, the total gain is at most $1.5$, and with budget two it is at most four.
+
+Each selected outsider must meet every one of the $K$ chosen $J$ in some bare low and has seven low spokes. If it lies in side $A$, its lows have at most two $J$, so at least $K-7$ of its masks have two chosen $J$. These masks consume one excess each, and their contributions are baseline. For two selected outsiders they are disjoint, since a mask containing both outsiders has no $J$. Put $d$ for the total of their double-$J$ masks. At least $aK-2d$ of their masks have a single chosen $J$ and thus lose baseline.
+
+The raw floor requires $K+a\ge10$. For $a=1,K=9$ at least two double-$J$ masks already exceed slack one. For $a=1,K=10$, their at least three masks leave budget at most one, giving fewer than 45 pairs. For $a=2,K=8$ both required double-$J$ masks consume slack two, and at least twelve singleton-$J$ masks give at most 26 pairs, below 28. For $a=2,K=9$, the four required double masks leave budget at most one, and at least eight singleton-$J$ masks give at most $36-4+1.5<36$. For $a=2,K=10$, the six required double masks leave budget at most two, giving at most 44 pairs. This excludes every maximum using side $A$. A maximum using no outside high must choose all ten $J$ and have zero slack, also impossible because the 45 pairs would need more than 40 masks of at most two chosen $J$ per 80 incidences.
+
+Select a side with at least five marks. All its marks use XII. It has two mutual-omission classes and therefore cannot supply any outsider to the maximum XIII. The other side has only one omission class, since a second class would exclude its use in the maximum too. It has two, three or four marks. The first side then has classes with sizes $(4,2)$, $(3,3)$, $(4,3)$ or $(4,4)$. In the last lane the other side's two marks can both use XII, one XII and one XIII, or both XIII. A mark on the first side chooses every mark of its opposite omission class and none of its own. A mark on the second side omits all its own side's marks. The replay tests these six normalized cases.
+
+For these lanes enumerate nonempty bare high masks of size at most five, with a bounded number of physical copies. Each high's number of incidences is exactly its low bare degree. There are at most 53 nonempty masks, counting copies, and each compulsory pair has a witness. At each mark choose a terminal support and enforce the directed overlap inequalities. Each good high entrant of an exact rank has a bare edge to at least one dropped old low. Since every entrant in this branch is low-good, the old lows seeing chosen highs are precisely the dropped lows. Their number is exact and none has exactly one chosen contact. At omitted noncentral highs, impose the crossing bounds on contacts from retained old lows. The total low-vertex excess from all copies must fit the allowance. Choose a compatible maximum XIII on the second outside side and impose its own raw low-vertex excess limit. Actual graphs may have further restrictions from low-low edges, which are unused.
+
+Two copies of an identical mask cannot both be discarded at a fixed exact terminal with low-good entrants and allowance at most three. The copies would witness two disjoint entrant pairs and hence each give at least two excesses. A retained repeated mask is bounded by the corresponding remaining unmarked high contacts. A mask whose intersections alone give excess is bounded by the allowed excess divided by that increment. Take the most permissive bound over each mark's possible terminals, then the minimum of those bounds across the marks. Apply the same maximum-over-options rule at the independent XIII. These per-mask bounds preserve every actual copy and remove masks absent at every allowed option.
+
+| First-side classes | Second-side terminal orders | Masks after pre-screen | Physical copies allowed | Variables | Clauses |
+|---|---|---:|---:|---:|---:|
+| $4+2$ | $12,12,12,12$ | 171 | 290 | 54,792 | 120,287 |
+| $3+3$ | $12,12,12,12$ | 322 | 444 | 109,064 | 240,828 |
+| $4+3$ | $12,12,12$ | 277 | 404 | 106,634 | 234,695 |
+| $4+4$ | $12,12$ | 228 | 347 | 100,645 | 222,202 |
+| $4+4$ | $12,13$ | 162 | 281 | 54,768 | 118,598 |
+| $4+4$ | $13,13$ | 164 | 284 | 45,305 | 98,362 |
+
+CaDiCaL and Glucose both reject all six lanes. The no-leaf branch is therefore excluded by these checks. Together with the leaf checks and the bounds for eleven or more, this gives at most nine eight-spoke highs at maximum bare degree nine and ordinary independence thirteen.
+
+Run the replay with either solver. The high-family and common-low stages use the Python standard library. The SAT stages were checked with Python 3.13.4, python-sat 1.9.dev15, and six 1.17.0. The program regenerates the projections and formulas, verifies their sizes, and raises an error if a formula is satisfiable. [Replay source](order67_ten_eight_replay/replay.py)
+
+```text
+python -B order67_ten_eight_replay/replay.py --solver cadical195
+python -B order67_ten_eight_replay/replay.py --solver glucose42
+```
 
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 

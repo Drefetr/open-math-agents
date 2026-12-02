@@ -288,4 +288,48 @@ theorem no_saturated_third_discard {H L : Type*} [DecidableEq H] [DecidableEq L]
   have hcap := houtside l
   omega
 
+/-- A move can supply two shared choices. A move discarding an original low
+uses one slot by default, and consumes one unit of the allowance if it
+supplies two shared choices. -/
+theorem directed_terminal_overlap_bound {M H : Type*} [DecidableEq M]
+    (moves oldLowMoves : Finset M) (hOld : oldLowMoves ⊆ moves)
+    (shared : Finset H) (introducedAt : H → M)
+    (hAt : ∀ x ∈ shared, introducedAt x ∈ moves)
+    (hWidth : ∀ m ∈ moves, (shared.filter (fun x => introducedAt x = m)).card ≤ 2)
+    (allowance : ℕ)
+    (hDouble : (oldLowMoves.filter (fun m =>
+      2 ≤ (shared.filter (fun x => introducedAt x = m)).card)).card ≤ allowance) :
+    shared.card + oldLowMoves.card ≤ 2 * moves.card + allowance := by
+  let slots m := (shared.filter (fun x => introducedAt x = m)).card
+  let doubleUse := oldLowMoves.filter (fun m => 2 ≤ slots m)
+  have doubleSub : doubleUse ⊆ moves := fun _ hm => hOld (mem_filter.mp hm).1
+  have sumSlots : shared.card = ∑ m ∈ moves, slots m :=
+    card_eq_sum_card_fiberwise (fun x hx => hAt x hx)
+  have sumIndicator (s : Finset M) (h : s ⊆ moves) :
+      (∑ m ∈ moves, if m ∈ s then (1 : ℕ) else 0) = s.card := by
+    rw [← sum_filter]
+    have hfilter : moves.filter (· ∈ s) = s := by
+      ext x
+      simp only [mem_filter]
+      exact ⟨And.right, fun hx => ⟨h hx, hx⟩⟩
+    simp [hfilter]
+  have pointwise (m : M) (hm : m ∈ moves) :
+      slots m + (if m ∈ oldLowMoves then 1 else 0) ≤
+        2 + (if m ∈ doubleUse then 1 else 0) := by
+    have hslots : slots m ≤ 2 := hWidth m hm
+    by_cases hlow : m ∈ oldLowMoves
+    · by_cases hfull : 2 ≤ slots m
+      · have hdouble : m ∈ doubleUse := mem_filter.mpr ⟨hlow, hfull⟩
+        simp [hlow, hdouble, hslots]
+      · have hdouble : m ∉ doubleUse := fun h => hfull (mem_filter.mp h).2
+        simp only [if_pos hlow, if_neg hdouble, Nat.add_zero]
+        omega
+    · have hdouble : m ∉ doubleUse := fun h => hlow (mem_filter.mp h).1
+      simp [hlow, hdouble, hslots]
+  have hsum := sum_le_sum pointwise
+  rw [sum_add_distrib, sum_add_distrib, ← sumSlots, sumIndicator _ hOld,
+    sumIndicator _ doubleSub, sum_const_nat (fun _ _ => rfl)] at hsum
+  change doubleUse.card ≤ allowance at hDouble
+  omega
+
 end Erdos151.Order67
