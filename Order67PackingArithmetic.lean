@@ -427,4 +427,33 @@ theorem fifteen_high_retained_seven_impossible {six seven eight below spokes : �
   have hsize := fifteen_high_retained_seven_needs_six hraw hcost
   omega
 
+/-- Seven or more isolated eight-spoke highs restrict any grade-ten terminal
+to two possible low-spoke counts. The terminal order is ten plus the growth. -/
+theorem isolated_eight_spoke_grade_ten_cases
+    {isolates lowSpokes growth chosen retained : ℕ}
+    (many : 7 ≤ isolates)
+    (incidence : isolates ≤ lowSpokes + 3)
+    (spokes : lowSpokes ≤ 6)
+    (retention : lowSpokes ≤ retained + growth)
+    (entrants : chosen ≤ 2 * growth)
+    (budget :
+      (growth = 0 ∧ 2 * isolates + retained ≤ 15 + 3 * chosen) ∨
+      (growth = 1 ∧ 2 * isolates + retained ≤ 9 + 3 * chosen) ∨
+      (growth = 2 ∧ 2 * isolates + retained ≤ 4 + 3 * chosen) ∨
+      (growth = 3 ∧ 2 * isolates + retained + 2 ≤ 3 * chosen)) :
+    isolates = 7 ∧
+      ((lowSpokes = 4 ∧ (growth = 2 ∨ growth = 3)) ∨
+       (lowSpokes = 5 ∧ growth = 3)) := by
+  rcases budget with h | h | h | h <;> obtain ⟨rfl, h⟩ := h <;> omega
+
+/-- The exact twelve-terminal budget bounds the number of eight-spoke
+degree-nine highs that can be left out. -/
+theorem eight_spoke_twelve_choices
+    {leaves isolates chosen deficit shortage : ℕ}
+    (selected : 7 ≤ chosen + deficit)
+    (omitted : leaves + 2 * isolates ≤ 1 + chosen + shortage)
+    (budget : deficit + shortage ≤ 6) :
+    leaves + 2 * isolates ≤ 2 * chosen := by
+  omega
+
 end Erdos151.Order67
