@@ -107,6 +107,8 @@ At eight, both solvers exclude all 35 remaining leaf projections. The eight-isol
 
 At maximum bare degree nine and ordinary independence twelve or thirteen, at most six highs can have eight bare low neighbors if all such highs are bare high isolates. At seven, equality forces five outsiders into an ordinary five-cycle and two into a second private fiber. The resulting bare high degrees force a grade-nine outsider to be low-good, contradicting equality. [Seven-isolate exclusion](<Erdos 151 Order 67 Proof.md#at-most-six-eight-spoke-highs-if-all-are-bare-high-isolates>)
 
+At either of those independence values, exactly seven eight-spoke highs must all be bare high leaves. The case with one isolate reduces to three paths and an isolate, then fails on a shared low witness. [Seven-leaf equality case](<Erdos 151 Order 67 Proof.md#seven-eight-spoke-highs-must-all-be-bare-high-leaves>)
+
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
 The other replay covers the three lists in which each mark chooses two or three others, with at most two marks choosing two. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py)
