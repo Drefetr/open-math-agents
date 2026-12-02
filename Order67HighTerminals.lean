@@ -797,4 +797,37 @@ theorem four_choose_edge_between_nonneighbors {ι : Type*} [DecidableEq ι]
     · exact (hef.ne rfl).elim
   exact ⟨a, b, c, d, hset.symm, hab, hcd, hac, had, hbcbd.1, hbcbd.2⟩
 
+/-- In a six-high terminal of grade at least sixty and deficit at most four,
+every selected high has grade at least nine. Grade eleven requires two deficit units,
+and a high of grade at most eight has positive deficit. -/
+theorem terminal_grade_ge_nine_of_six_highs {V : Type*} [DecidableEq V]
+    (S : Finset V) (grade deficit : V → ℕ)
+    (hcard : S.card = 6) (hgrade : 60 ≤ ∑ v ∈ S, grade v)
+    (hcap : (∑ v ∈ S, deficit v) ≤ 4)
+    (hmax : ∀ v ∈ S, grade v ≤ 11)
+    (heleven : ∀ v ∈ S, grade v = 11 → 2 ≤ deficit v)
+    (hpositive : ∀ v ∈ S, grade v ≤ 8 → 1 ≤ deficit v) :
+    ∀ v ∈ S, 9 ≤ grade v := by
+  intro v hv
+  by_contra! hbad
+  have hlow : grade v ≤ 8 := by omega
+  have hdef := hpositive v hv hlow
+  have hgrades := sum_erase_add S grade hv
+  have hdeficits := sum_erase_add S deficit hv
+  have hrest : (S.erase v).card = 5 := by
+    rw [card_erase_of_mem hv, hcard]
+  have hbound : (∑ w ∈ S.erase v, 2 * grade w) ≤
+      ∑ w ∈ S.erase v, (20 + deficit w) := by
+    apply sum_le_sum
+    intro w hw
+    have hwS := mem_of_mem_erase hw
+    have hupper := hmax w hwS
+    by_cases h : grade w = 11
+    · have hpay := heleven w hwS h
+      omega
+    · omega
+  rw [← mul_sum, sum_add_distrib, sum_const, hrest] at hbound
+  simp only [nsmul_eq_mul] at hbound
+  omega
+
 end Erdos151.Order67

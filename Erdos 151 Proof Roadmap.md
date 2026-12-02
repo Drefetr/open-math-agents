@@ -99,7 +99,7 @@ At exactly fourteen highs the remaining ordinary independence numbers range from
 
 At five $(10,8)$ highs, every terminal at those marks has zero low-excess allowance. Three replays cover the last cases in which a mark chooses all four other $(10,8)$ highs. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
-At six $(10,8)$ highs with no other eight-spoke high, the eight other highs cannot all be chosen at grade at least ten across the six terminals. With a sole $(9,8)$ high, there is no $(11,5)$ high and at least four of the seven positive-deficit highs are chosen across the six terminals.
+At six $(10,8)$ highs with no other eight-spoke high, if all eight other highs are chosen across the six terminals, at least two have grade nine. Lean checks that each selected high has grade at least nine under the six-high terminal's grade and deficit bounds. [Terminal grade bound](Order67HighTerminals.lean) With a sole $(9,8)$ high, there is no $(11,5)$ high and at least four of the seven positive-deficit highs are chosen across the six terminals.
 
 Exactly eight $(10,8)$ highs are excluded. The last two branches, with no other eight-spoke high and with one of type $(9,8)$, fail their finite replays. [No-lower replay](Order67FourteenHighEightXNoLowerNoY.py) · [Sole-$(9,8)$ replay](Order67FourteenHighEightXSoleV.py)
 
