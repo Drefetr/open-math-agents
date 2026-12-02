@@ -17895,7 +17895,7 @@ Therefore a sole width-four support of low allowance one with one old X is impos
 
 **Low allowance one and two old $X$.**
 
-Use the standing hypotheses and weighted lower bound of `h14-five-x-width-four.md`. The sole width-four support at $a$ has allowance one, so is $4X+A_0+C_0$ with exact high cut. Suppose $a$ has two old X neighbors $b,c$; call the other X $d,e$. We exclude every such configuration, assuming the previously proved upper bound of two width-two marks.
+Use the standing hypotheses and the preceding weighted retained-low bound. The sole width-four support at $a$ has allowance one, so is $4X+A_0+C_0$ with exact high cut. Suppose $a$ has two old X neighbors $b,c$; call the other X $d,e$. We exclude every such configuration, assuming the previously proved upper bound of two width-two marks.
 
 Write W for the seven generics apart from $\{A_0,C_0\}$. The old neighbors $b,c$ each must choose $a$, and their other old highs $q_b,q_c$ are in W. If one uses width three, its X part is $a,d,e$. Its comparison to the wide mark goes in both directions: its own allowance is zero, so it shares at most two low-good highs with the wide support. As it already shares $d,e$, it cannot choose either $A_0,C_0$.
 
@@ -17940,6 +17940,62 @@ All active K are therefore A/D. The three $C_0$-mated K need at least three W ed
 Thus the one-width-four case with allowance one and two old X is entirely excluded.
 
 This exhausts the possible old $X$ counts when the sole width-four support has allowance one. Hence every surviving terminal at the five $X$ has zero low-excess allowance.
+
+##### No width-four mark has two old $X$
+
+Use the preceding support table, overlap bound and weighted retained-low budget. In particular every used generic belongs to the established XII deck, and all nine generics used with at most one grade-nine label is impossible. The sole width-four mark $a$ has two old bare neighbors $b,c$ in $X$. Its calculated allowance for low excess is zero by the preceding exclusions. Call the other X $d,e$, the two chosen generic positives at $a$ the pair G, and the seven remaining generics W. No G is old at an X: all four other X are co-selected with G at $a$, and $a$'s olds are $b,c$. There are no other bare X edges.
+
+Every width-three support chosen at $a$ must choose $a$ or else share three low-good X with $a$'s support. A width-three nonneighbor $d$ or $e$ cannot choose $a$: at most the other nonneighbor is then available in X. Thus $d,e$ are both width-two, and $b,c$ both width-three. Each of $b,c$ chooses $a,d,e$, and cannot choose any low-good positive in G (compares with $a$ sharing $d,e$ in either direction). Among G a width-three can choose only D or R, if present and grade/deficit in its row allow. Their other old positives $q_b,q_c$ are in W. Likewise the two old pairs $P_d,P_e$ lie in W and consist of As.
+
+A narrow at $d,e$ is inner if it chooses $a$ and the other nonneighbor, and outer if it chooses $b,c$, the only possibility if omitting $a$ by saturation of its two old highs. An outer narrow cannot choose a broad A since this would give its third common low-good high viewed from $a$; thus its As are entirely in W. An inner narrow must choose both $q_b,q_c$, to saturate the omitted $b,c$ alongside $a$. So any inner narrow makes both $q_b,q_c$ As.
+
+**Both inner.**
+
+The two narrows choose one another and share $a$, so their A quartets can share at most one. Both choose $q_b,q_c$, which are therefore a single $q=A$. The old As $P_d,P_e$ are disjoint by co-selection with the other's mark, and neither contains $q$ because the other narrow co-selects its owner with $q$. Put $K=P_d\cup P_e$. The two rows have respectively $P_d+q$ and $P_e+q$ and must use different fourth As, not found in the other's old pair. These fourth As lie among the two remaining $r,s\in W\setminus(K\cup\{q\})$ or broad A choices.
+
+At $b,c$ the positives consist of $q$ and two others from $\{r,s\}$ or eligible broad nongood D/R, since K is barred by choosing $d,e$. If G contains no A the two additional narrow As fill $r,s$, and all nine genera are used with at most one grade nine. If both are necessarily chosen at $b,c$ (G contains A but no D, hence offers neither D nor R), we again have all nine used and at most one grade-nine label. The only other broad pair containing A and offering D/R is $A+D$. In that case any use of both $r,s$ somewhere is ruled out by the same bound (at least one of them is A because there is only one broad A). A remaining assignment therefore has one narrow choosing the broad A and the other choosing $r=A$, has $s$ unchosen, and both $b,c$ choosing $q+r+D$.
+
+This broad D is omitted at both exact narrows. It misses the broad A by co-selection at $a$, and $q,r$ by co-selection at $b,c$. It has no X neighbors. Hence it must be bare to both $P_d$ and both $P_e$ to give the required two crossings in each narrow. This uses all four of its high edges. Now $r,s$ each miss every X because the old generic incidences are all at $P_d,P_e,q$, and each misses D. At the broad $A+D$ each has at most one crossing, using at least two shortages in total, above the sole shortage allowance.
+
+**One inner and one outer.**
+
+Name $d$ inner with X part $a,e$, $e$ outer with X part $b,c$. As above $P_d,P_e$ are disjoint, and at $e$'s exact cut the old pair $P_d$ is chosen to saturate omitted $d$, so the four A selected there are exactly $K=P_d\cup P_e$. It follows that $q_b,q_c$ miss K as labels (they are old to selected $b,c$). Write $T=W\setminus K$. Each broad generic is omitted at $e$ and has exactly two edges to K, since it misses X. Its other neighbors are among the three T, so $h\le5$ at both broad positives and P is absent from G.
+
+If $q_b,q_c$ are distinct then at the inner narrow the selected As are $P_d+q_b+q_c$. At the two exact cuts the difference sets are $\{a,e,q_b,q_c\}$, $\{b,c\}\cup P_e$, and the crossing graph has all degrees two, since common choices cannot supply crossings. Here $a$ meets $b,c$, $e$ meets both $P_e$, $q_b$ meets $b$, $q_c$ meets $c$. Thus each of $q_b,q_c$ meets one $P_e$, with these two endpoints distinct.
+
+The width-three positives at $b,c$ are chosen from T and eligible D/R in G. If G offers either D or R, it is $A+D,2D,C+R,$ or $C+D$ (P already excluded). In the first three it has zero high excess, so each K vertex has at most one broad neighbor at the wide cut (it has one old X). In the last the deficit is four and shortage zero, so each has at least one. In every case there are exactly four edges from G to K and hence each K has exactly one broad neighbor. As each K is A with one old X and no internal K edge, it has exactly one neighbor in T. The $P_e$ already use their slots on $q_b,q_c$. The third T vertex $t$, old to no X, needs two K crossings at $e$, hence is bare to both $P_d$. At $d$'s exact cut those two crossings saturate it, so it misses both $q_b,q_c$, giving $h(t)\le4$ (its only other possible edges go to G). Thus a broad R cannot enter a width-three row, as neither the two A $q_b,q_c$ nor $t$ can compensate its grade nine. If $t$ is used, its label cannot be R for the same reason, leaving at most one grade nine (from G) among all nine used. If $t$ is unchosen, any width-three must choose both $q_b,q_c$ and one broad D (or has no options). Such a D misses both $q_b,q_c$ by co-selection and has exactly two K neighbors, so cannot reach h4 with only $t$ available besides K. If G offers neither D nor R, $b,c$ must choose all T anyway, and $t$ cannot be grade nine alongside two As. This disposes of distinct $q_b,q_c$.
+
+If $q_b=q_c=q$, put $T=\{q,r,s\}$. If both $r,s$ are used, then all nine generics are used. A grade nine in $\{r,s\}$ needs the other of them to be C: no broad grade eleven can be chosen with $a,d,e$, and $q$ is A. Thus at most one grade nine occurs in T. For there to be at least two overall (necessary by the all-used bound), G contains a grade nine paired with C (P excluded) and T contains an R paired with C. The weighted baseline is at least $40+4\cdot7+7+14+14+1=104$, with the other broad grade nine contributing nonnegatively. Add at least three nonold deficits at $a$, whose old highs are X, contradiction.
+
+Otherwise one of $r,s$, say $s$, is unchosen. Each width-three positive triple must then be $q+r+g$ for a broad D or R $g$, since width-three admits at most one such nongood choice and cannot take a broad low-good. If $g=D$, it needs two neighbors outside K, but misses $q,r$ by co-selection and has only $s$ left. If $g=R$ then $r=C$ to compensate. At $e$'s exact cut $r$ has two K neighbors. It misses $q,g$ by co-selection, so only $s$ and the other broad positive are available to it outside K, insufficient for C's three extra neighbors. This also fails.
+
+**Both outer.**
+
+Both narrow X parts are $b,c$, and both positive A quartets include $K=P_d\cup P_e$ by saturation of the omitted other narrow; in particular their As are all W. They must have identical A quartets. Indeed if they differ with at least three common As, a singleton difference cannot have two crossings into the other difference. If they differ with exactly two common, each difference has size two, and the two exact cuts force all four crossing edges between the differences. All four differing As have no old X (the old pairs lie in the common part, $b,c$ are co-selected, and $a$ has only its X olds). Their two forced generic edges leave at most one possible wide crossing via G each, creating at least four shortages at the wide support. It permits at most two. This proves identity of the two outer narrows.
+
+Write N for their common four As, and T for $W\setminus N$ of size three. Edges are determined in exhaustive stages as follows.
+
+* X edges consist of $ab,ac$. The two old pairs $P_d,P_e$ lie in N, with possible overlap zero, one or two, normalized by relabeling N. The two remaining X old positives $q_b,q_c$ lie in T, normalized to be one common or two distinct T. No G has bare X neighbors.
+* Each broad positive has exactly two old edges to N (saturated at the outer narrow) and $h_g-2$ to T. Thus $h_g\le5$ and neither $A+P$ nor $R+P$ is available as the wide pair. Within G and within N there are no edges by co-selection. The two G--N rows may be sorted when the G types agree since those labels are interchangeable.
+* The N--T matrix has row demands $3-d_X-d_G$ because N are As and column demands $2-d_X$ because the two X in the narrow are $b,c$. All rows and columns are included. The G--T rows select their required number of distinct neighbors subject to triangle-freeness. Remaining T--T edges are arbitrary provided triangle-free. This is exhaustive for the bare graph and needs no ordinary nonbare edges.
+* At the wide profile compute actual high shortage/excess and require permitted allowance zero. The b/c supports both use $a,d,e$ as their X part and follow the width-three deck. For a selectable generic in T, bare high degree gives its only possible width-three type (h2 R, h3 A, h4 D, h5 C). Unused T labels are unnecessary. Check old retention, bare independence, high shortage/excess and low-good overlap with all chosen $a,d,e$ in both applicable directions. Those are only necessary checks. If all nine generics are used with at most one grade nine, apply the established weighted contradiction.
+* For the few remaining choices use the tracked `mixed_discarded_lows` necessary check. Each of the five marks has two swap slots and four high entrants, grouped in pairs. Each slot's discarded low is bare to its mark and any low-good entrants. Groups that denote a single low must have no conflicting bare neighbors, at most five forced bare neighbors, and at most two selected bare contacts at each support (all allowances zero). A group with a bare edge to a second mark must be assigned to one of its slots if that mark's retained lows are exclusive (deficit four), or if a chosen high at that second mark sees the low, by independence. The function requires the latter when some chosen X sees it and relaxes otherwise at $3X+3A$. At the wide $a$ any low group involving another producing mark already has a chosen X, since $a$ selects all other X. Thus the only relaxation at width-three AAA is safe. The function requires two different slots at each mark to refer to distinct lows.
+
+Run `python -BS Order67FourteenHighFiveXOneWideTwoOldX.py` from the repository root. SHA256 EC92EB7A5BCA19BA6351AA7364252E40D6B0F32ACCCD6A9ED8C2408D5F772257. The program reuses the discarded-low grouping check. [Replay](Order67FourteenHighFiveXOneWideTwoOldX.py). The counts are projected graphs, graphs satisfying the wide cut, graphs with b/c local options, choices eliminated by all-used charge, and choices eliminated by the group witness:
+
+| Wide pair | Graphs | Wide cut | b/c local | All-used failures | Witness failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AA | 3,549 | 504 | 10 | 0 | 10 |
+| AC | 68 | 0 | 0 | 0 | 0 |
+| AD | 1,815 | 48 | 12 | 12 | 0 |
+| CR | 30 | 0 | 0 | 0 | 0 |
+| CC | 19 | 0 | 0 | 0 | 0 |
+| CD | 59 | 0 | 0 | 0 | 0 |
+| CS | 68 | 0 | 0 | 0 | 0 |
+| DD | 525 | 0 | 0 | 0 | 0 |
+| AQ | 68 | 0 | 0 | 0 | 0 |
+
+All remaining choices fail. Together the two analytic branches and the both-outer replay exclude a sole zero-allowance width-four mark with two old X.
 
 #### Restrictions with exactly six $X$
 
