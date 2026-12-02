@@ -293,6 +293,47 @@ theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
   rw [hDegree]
   omega
 
+/-- In a thirteen-set with fourteen available highs, two eight-spoke choices pay
+for the floor 95. Any remaining choices pay for low contacts or high shortage. -/
+theorem thirteen_eight_spoke_choice_budget {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2) :
+    let selectedEight := ((I ∩ H).filter fun x => bareContacts G (univ \ H) x = 8).card
+    2 + (∑ y ∈ H \ I, bareContacts G (I \ H) y) ≤ selectedEight ∧
+      2 + (∑ y ∈ H \ I, (2 - bareContacts G (I ∩ H) y)) ≤ selectedEight := by
+  classical
+  let S := I ∩ H
+  let selectedEight := (S.filter fun x => bareContacts G (univ \ H) x = 8).card
+  change 2 + (∑ y ∈ H \ I, bareContacts G (I \ H) y) ≤ selectedEight ∧
+    2 + (∑ y ∈ H \ I, (2 - bareContacts G S y)) ≤ selectedEight
+  have hLowCard : (I \ H).card + S.card = 13 := by
+    exact (card_sdiff_add_card_inter I H).trans hSize
+  have hHighCard : (H \ I).card + S.card = 14 := by
+    simpa [S, inter_comm H I, hHigh] using card_sdiff_add_card_inter H I
+  have hSpokeSum : (∑ x ∈ S, bareContacts G (univ \ H) x) ≤ 7 * S.card + selectedEight := by
+    calc
+      _ ≤ ∑ x ∈ S, (7 + if bareContacts G (univ \ H) x = 8 then 1 else 0) := by
+        apply sum_le_sum
+        intro x hx
+        have h := hSpokes x hx
+        split <;> omega
+      _ = _ := by
+        rw [sum_add_distrib, ← sum_filter]
+        simp [selectedEight, Nat.mul_comm]
+  have hLowCap := effective_sum_add_low_contacts_to_highs_le hI hLow
+  have hMarked := bare_packing_marked_cap (∅ : Finset (Fin n)) hI hLow
+  simp only [notMem_empty, if_false] at hMarked
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ x ∈ S, bareContacts G (univ \ H) x) ≤ 7 * S.card + selectedEight at hSpokeSum
+  change _ ≤ 5 * (I \ H).card + (∑ x ∈ S, bareContacts G (univ \ H) x) +
+    2 * (H \ I).card at hLowCap
+  change (∑ x ∈ I, bareDegree G x) + (∑ y ∈ H \ I, (2 - bareContacts G S y)) ≤
+    5 * (I \ H).card + (∑ x ∈ S, bareContacts G (univ \ H) x) + 2 * (H \ I).card +
+      ∑ y ∈ univ \ I, (bareContacts G I y - 2) at hMarked
+  constructor <;> omega
+
 /-- The selected low vertices that were bare neighbors of the mark. -/
 noncomputable def bareRetainedLows (G : SimpleGraph (Fin n))
     (H I : Finset (Fin n)) (m : Fin n) : Finset (Fin n) := by
