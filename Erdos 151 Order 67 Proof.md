@@ -22953,6 +22953,57 @@ python -BS order67_ten_eight_replay/five_paired.py 12
 python -BS order67_ten_eight_replay/five_paired.py 13
 ```
 
+###### Excluding double mates among five attached leaves
+
+Suppose at least one outside mate has two attached leaves.
+
+Each leaf has a terminal of order twelve with seven grade-nine highs and five retained old lows. All excess is at its center, so its three swaps each drop an old low and add two highs. If a terminal chooses $k$ other leaves, then its $7-k$ other high choices spend at least $7-k$ deficit and the $4-k$ omitted unmarked leaves contribute at least $4-k$ shortage. The marked total is at most six, so $k\ge3$. A mate with at least three children would prevent its terminals from choosing more than two leaves. Thus each mate has one or two children. Write $d$ for the number of double mates, either one or two in this case.
+
+Each mate itself has grade nine because it is retained at its child’s terminal. After subtracting the $7-k$ mandatory outside deficit and $4-k$ leaf shortage, the excess deficit is at most $2k-5$. For a chosen grade-nine outside high its excess deficit is $7-c=h-2$, where $h$ is its full bare high degree. At a single mate its child’s terminal allows $k\le4$, hence $h\le5$. At a double mate it allows $k\le3$, hence $h\le3$. Within $W$ these are respectively degrees one through four and zero through one, since every mate has $c\le7$ and $h\ge2$.
+
+**Exhaustive cut generation**
+
+Root at a leaf of a double mate. Its terminal chooses the three leaves in other groups and omits its sibling, which sees their chosen mate. The four chosen $W$ consist of its old mate and three unassigned highs. All have high degree two, or exactly one has high degree three, because the omitted sibling leaves excess deficit at most one. Thus on the four-by-five $W$ cut the chosen degree sequence is $(0,2,2,2)$, with the root mate first, or one entry is increased by one. An omitted $W$ sees at most two chosen highs in the terminal. Each omitted mate already sees all of its attached leaves chosen by the rooted row. For $d=1$, the nominal omitted cut degrees are $(1,1,1,2,2)$, the three single mates followed by the two unassigned highs. For $d=2$ they are $(0,1,2,2,2)$, the other double mate, the single mate, and the three unassigned highs. The sum of these degrees is seven. If no chosen grade-nine high has degree three, the actual sum is six and exactly one nonzero omitted degree is lowered by one.
+
+The cut profiles and full labeled counts are in the table. Vertices with the same role are interchangeable on each side.
+
+| $d$ | Chosen cut degrees | Omitted cut degrees | Labeled cuts |
+|---:|---|---|---:|
+| 1 | $(0,2,2,2)$ | $(0,1,1,2,2)$ | 15 |
+| 1 | $(0,2,2,2)$ | $(1,1,1,1,2)$ | 36 |
+| 1 | $(1,2,2,2)$ | $(1,1,1,2,2)$ | 117 |
+| 1 | $(0,3,2,2)$ | $(1,1,1,2,2)$ | 31 |
+| 2 | $(0,2,2,2)$ | $(0,0,2,2,2)$ | 6 |
+| 2 | $(0,2,2,2)$ | $(0,1,1,2,2)$ | 15 |
+| 2 | $(1,2,2,2)$ | $(0,1,2,2,2)$ | 51 |
+| 2 | $(0,3,2,2)$ | $(0,1,2,2,2)$ | 12 |
+
+An independent enumeration chooses the neighbors in each row and then checks all five column degrees, reproducing these counts. The replay quotients cuts by relabelings preserving both the chosen side and the mate multiplicity. The chosen side is independent. Extend the cut by every triangle-free choice of omitted-side edges, preserving the mate degree bounds. After this extension it suffices to retain the mate multiplicities as vertex colors, dropping the chosen-side distinction. Any actual high graph has a double-root terminal that generated a representative, so the quotient loses no graph.
+
+**Joint maximum and low-mask checks**
+
+The replay applies the same type refinement, maximum and common-low tests as for the one-pair case. It first computes the optimistic marked domains with each outside low count as large as possible. A grade-nine subset must contain the mates, and the marked domains for that subset contain exactly the optimistic rows whose chosen highs have grade nine. Unchosen outside highs range over all types with total bare degree six through eight and low count at most seven. The grade-nine subset and exact types are taken up to role-preserving automorphisms.
+
+All leaves and grade-nine highs of high degree two are low-good. At independence twelve an ordinary nonbare low append at a grade-nine high of high degree three fails raw at widths three, five and seven in orders ten, eleven and twelve. At independence thirteen the only remaining append terminal has nine highs and retains all three old highs and at least three old lows. It has marked deficit plus outside shortage at most four. For $k$ chosen leaves this sum is at least $(9-k)+(5-k)$. Thus all five leaves are chosen, excluding every mate from the high support. In particular a grade-nine high of high degree three with a mate among its bare high neighbors is low-good. These are the initial certificates. The exact low-append probe can add more low-good vertices later.
+
+At marked rows choosing another mark, at most three common low-good entrants fit across the three old-low swaps because the receiving row has no excess allowance. At a maximum selecting a mark, the corresponding bound is three plus its available low excess. The replay tests all five marked supports and one maximum jointly. It repeats this after certifying low-goodness with the exact types. Finally it tests whether the required common bare-low pairs can all have an allowed low mask. No covered label remains.
+
+| Independence | Double mates | Cut representatives | Completed W graphs | Untyped local graphs | Joint grade-nine subsets | Typed joint with maximum | Exact joint | Covered |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 1 | 12 | 502 | 71 | 37 | 67 | 67 | 0 |
+| 12 | 2 | 8 | 191 | 38 | 7 | 9 | 9 | 0 |
+| 13 | 1 | 12 | 502 | 71 | 37 | 14 | 14 | 0 |
+| 13 | 2 | 8 | 191 | 38 | 21 | 71 | 2 | 0 |
+
+Both double-mate cases are excluded at each ordinary independence. An exact-five configuration now requires five distinct outside mates. [Double-mate replay](order67_ten_eight_replay/five_attached_doubles.py)
+
+```text
+python -BS order67_ten_eight_replay/five_attached_doubles.py 12 1
+python -BS order67_ten_eight_replay/five_attached_doubles.py 12 2
+python -BS order67_ten_eight_replay/five_attached_doubles.py 13 1
+python -BS order67_ten_eight_replay/five_attached_doubles.py 13 2
+```
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
