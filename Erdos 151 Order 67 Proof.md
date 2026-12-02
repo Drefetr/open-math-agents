@@ -19391,6 +19391,142 @@ From the workspace root run `python -BS Order67FourteenHighSixXSixUsedGradeNine.
 
 If exactly six other highs are used, their grades are at least ten and none is $P$.
 
+##### Exactly six used highs of grade ten or eleven
+
+Keep the same six-used scope. Write $q,r$ for the passives and use $w_v=\min(4,8-c(v))$ for their old weights. Each has no old $X$. With no grade nine used, every active is $A=(10,7),D=(10,6),T=(10,5)$ or $C=(11,6)$, by the prior exclusions of lower grades, deficit four and any used $P$. A width-five row has zero low allowance, excludes every other width at least four, and any width-three peer chooses its mark, as shown for the grade-nine case. The two passives may have an edge here.
+
+For a row let $\Delta$ be the selected deficit and $\sigma_Q$ the sum of the two passive shortages. With $X$ and the active labels marked, its retained cost is at least $8+\Delta+\sigma_Q$. An auxiliary active has own baseline $4,-1,-5,4$ respectively at $A,D,T,C$, and old weights of its high neighbors, excluding zero-deficit $X$. If an old high is lost, its four units of extra charge pay any assumed old weight at most four. Any deficit of a further chosen generic or any shortage at a passive raises this charge beyond its baseline and old weights unless already accounted for. The combined charge of this marked family is at most 106.
+
+**Adjacent passives.**
+
+Suppose $q,r$ are adjacent. Each selected positive can meet at most one passive, and $x$ selected positives cost at least $x$ deficit. Therefore $\Delta+\sigma_Q\ge x+(4-x)=4$. The row cap forces equality, so every positive is $A$ and each meets exactly one passive. Every row costs at least twelve. In particular all six active highs are $A$, each adjacent to exactly one passive. Let $k$ of them neighbor $q$, giving $h(q)=k+1$ and $h(r)=7-k$. The total charge lower bound is
+
+$$96+k w_q+(6-k)w_r +2 e_{mathrm{active}},$$
+
+where 96 counts $6\cdot12$ and $6\cdot4$, and each bare edge between two active $A$ contributes two old weights. For a passive of degree $h$, the minimum $w$ is at least one for $h\le3$, two for $h=4,5$ (the eleven at $h=4,c=7$ would be absent $Y$), three for $h=6$ and four for $h=7$. The only $k$ up to exchanging the passives is two: for $k=0,1,2,3$ the weight sums are at least $24,16,10,12$. Thus $h(q)=3,w_q=1$ and $h(r)=5,w_r=2$, forcing $q=(10,7)$ and $r=(11,6)$. There are no bare edges between active labels and every marked auxiliary charge is attained at equality. Each active $A$ has one passive mate and two old $X$.
+
+Take an active $A$ with old $q$. At its equality terminal no old high can be lost, since loss adds four, above its old weights zero or one. Hence it retains $q$ and cannot choose $r$, the only grade eleven. Bare ten and XI fail raw with at most three and five grade-at-most-ten highs, respectively, while XIII has base at least five. Equality at XII requires seven highs and five retained lows, all four entrants of deficit zero. Thus the support is $6X+q$. Omitted $r$ has one high crossing, to $q$, and its passive shortage one exceeds the equality budget. This contradiction excludes adjacent passives entirely (when a grade nine was used, they were already independent).
+
+**Isolated passive.**
+
+Now $q,r$ are independent. If $q$ is isolated then it contributes two shortages, so no width two or three is possible. A width-five would force all other widths at most three. Thus every row has width four and deficit two, hence uses two $A$. The other passive $r$ must have exactly two crossings in every row, so it mates all six active $A$. Its high degree is six and its weight at least three. Each $X$ contributes at least twelve, and each active $A$ contributes at least four plus its old $r$ weight. This gives at least $72+24+18>106$.
+
+**A pendant passive and all widths four.**
+
+Suppose $q$ has degree one, with sole mate $p$. A width-four row has zero allowance: if it has surplus grade then its deficit is at least three, and the omitted passive $q$ spends at least one shortage. Thus if all widths are four, choices on $X$ are reciprocal, and reciprocal omission pairs partition the six marks. The $X$ are independent because any two marks are co-selected at some third pair. All selected positives are old, so each of the six used labels has one or two old $X$ (it is selected with four $X$), and their total twelve makes each old at exactly two. Different pairs use disjoint positive labels, since they choose each other's marks and all positives are old. Thus each pair repeats its two old positives.
+
+The four rows outside the pair using $p$ have shortage two at $q$, so use two $A$ and both see $r$. Within the pair at $p$, the deficit is at most three. If there is a non-$A$ it is one $D$ or $C$ there, and both chosen generics must see $r$ to leave just the shortage one from $q$. Then $h(r)=6,w_r\ge3$, all $X$ cost twelve, and auxiliary cost is at least $5(4)-1+18+1=38$ (even if that non-$A$ is $D$), exceeding 106 combined. Therefore all active labels are $A$ and $h(r)\ge5$ ($r$ sees at least one at the $p$ pair). Degree six would cost at least $70+24+18+1>106$, counting at least eleven at the two $p$ rows. At degree five, the missing neighbor of $r$ is at the $p$ pair, where each row has exactly one crossing to each passive. Now all $X$ cost twelve and auxiliary cost at least $24+10+1$, so the total is at least 107. A pendant passive with all width four is impossible.
+
+**A pendant passive with a narrow row.**
+
+We can now assume a narrow row when $h(q)=1$ (width-five would require it). A width-two is impossible because it spends at least four deficits before the passive shortage one. Every width-three must choose the sole mate $p$, must use $AAA$ (deficit three), and must give $r$ exactly two crossings. In particular $p=A$.
+
+If there is a width-five at $a$, the other five rows all have width three and choose $a$. Its sole positive is $A$: a deficit of at least two would require both passives to meet that sole positive, but $q$ only sees $p=A$. All bare $X$ edges involve $a$ and there are one or two, since both old highs retained leave room for at most one old generic at the wide row. If there are two, $a$ has two old $X$ leaves and its four high entrants consist of its sole positive plus three other $X$. Its two low swaps pair two of those three $X$. The third of these marks at its width-three then chooses $a$ and both of the paired $X$ (it misses itself and cannot choose the two old $X$ leaves of $a$), making the shared bare low overfull. Thus $a$ has just one old $X$ $b$ and its sole positive $g$ is old. We have $g\ne p$ because the other rows choose both $a,p$. All active labels are $A$.
+
+At the other four $X$ besides $a,b$, the discarded pairs at $a$ partition these four into two pairs of low-good highs. A width-three peer choosing $a$ can choose at most one from each pair (or overfill the discarded low). Each of those four marks chooses its twin and a member of the opposite pair, so each appears somewhere in a width-three row containing $p$. Thus $p$ has at most one old $X$, namely $b$. At $a$, the chosen $g$ misses $q$ and must see $r$ or there would be passive shortage four. The whole shortage three is now spent at $q,r$, and omitted $p$ has exactly two crossings. Since it sees none of the four remaining $X$, these are to $b$ and $g$. With its $q$ mate this fills its high degree three, so $p$ misses $r$. Each of the other four used labels besides $p,g$ is selected only at width three, where it must see $r$ because $p$ misses $r$ and exact two crosses at $r$ are needed. The $r$ also sees $g$, so $h(r)\ge5$. Every $X$ costs twelve (at width five deficit one and passive shortage three, and at width three deficit three and shortage one), and the active $A$ have auxiliary charge at least $24+10+1$. Total at least 107, impossible.
+
+It remains to consider a pendant $q$ with no width five and at least one narrow. Width-four rows omitting $p$ need two $A$ with two crossings at $r$. Width-four rows choosing $p$ have either another $A$, or $C$ or $D$ if both positives see $r$. All these rows have zero low allowance, including $A+C$ because its deficit plus $q$ shortage is four.
+
+If $p$ misses $r$, every other used positive must see $r$: this follows at width three since the other two both must, at a broad omitting $p$ since both must, and at a broad with $p$ since it needs at least one $r$-neighbor. In fact all active positives are $A$ because any broad with a non-$A$ requires $p$ to see $r$. The five mates of $r$ cost at least ten old weights, and all $X$ cost twelve (including $p$ broads, each with passive shortages one and one). The total is again at least 107.
+
+If $p$ sees $r$, it cannot have a bare active mate: any other $r$-neighbor shares $r$, while an active nonneighbor of $r$ only appears alongside $p$. The latter claim holds at narrows by $q$ shortage and at any broad omitting $p$ by its exact two required crossings at $r$. Thus $p$ has two passive mates and one old $X$, say $u$. At a row omitting $p$, $q$'s shortage two and the chosen two $A$'s deficit two leave no other shortage. Yet omitted $p$'s only possible crossing is to $u$ because both passives are omitted. Thus all rows choose $p$ and no row chooses its old $X$ $u$.
+
+There are at most two width-four rows (any two share at least two $X$ and $p$, so mutually omit). A width-four at a mark other than $u$ must choose every other mark in $X\setminus\{u\}$. Some is narrow, and their supports share at least two $X$ and the common $p$, impossible at the chooser. If a width-four at $u$ is the only remaining broad possibility, it picks four narrow peers that each choose three from the same five $X\setminus\{u\}$, giving the same contradiction. Hence all rows are width three, choosing from $X\setminus\{u\}$. Among the five marks in this set, any asymmetric choice would share two $X$ and $p$ at the chooser (the omitting row picks all other three besides the two marks), impossible. Thus their selections are reciprocal. They cannot have degree three each on five marks since the sum of degrees would be odd.
+
+This excludes every pendant passive. The remaining grade-ten-only branch has two independent passives of high degrees at least two, neither chosen at the $X$ terminals.
+
+**Enumerating the generic graph and active labels.**
+
+Enumerate the 38 unlabeled triangle-free graphs on the six active generics via insertion of a new vertex whose neighbor subset is independent. The standard-library exact canonicalization is inherited from the seven-used replay: recursively refine colors using neighbor multisets and minimize the adjacency matrix under the remaining color-preserving permutations. Each skipped twin permutation is an automorphism. To each generic graph append two nonadjacent vertices, each attached to an independent active set of size at least two. Enumerate unordered pairs of sets (the passives initially interchangeable), and canonicalize under joint graph permutations preserving the two roles, active and passive. The proof uses only the standard-library generator. This gives 2,020 passive-attached shapes.
+
+For each shape assign the active type among $A,D,T,C$ with total high degree at least its prescribed generic degree. Use the difference $x_p$ as its old $X$ stubs. Their sum is even and at most twelve, since the six $X$ have high degree two. A used $T$ must be dual-adjacent to the passives: width five with deficit three leaves at least two passive shortages, so $T$ can only be selected in $4X+A+T$. That row has four selected deficits and requires both passives to see both positives. Type assignment is canonicalized under the same graph relabeling, now preserving actual active type and the passive role. The passive low labels are unresolved, so permuting them is harmless.
+
+For each passive of high degree $h$, take $0\le c\le7$ with $6\le h+c\le10$ or $(h,c)\in\{(5,6),(6,5)\}$. Its minimum old weight is $w=\min(4,8-\max c)$. Mark $X$ and the active generics, retaining charge ceiling 106. Use the initial charge $48+\sum_p(a_p+\sum_{v\sim p,\ v\notin X}\delta_v)$, where the active baselines $a_p$ are $4,-1,-5,4$ respectively and the passive deficits are the optimistic $w$ just described. The coefficient at an old high retained at an auxiliary mark is its assumed deficit, and losing such an old high increases the auxiliary base by at least four, enough to pay that weight. The remaining charges at $X$ are exactly lower bounded row by row by $\Delta+\sigma_Q$, the chosen generic deficit plus the shortages at the two unmarked passives. Negative remaining budget therefore discards a shape.
+
+The global $X$ exclusive-demand bound is $\sum_X F_i\ge12+\sum_X\Delta_i$, as each retained-six row can have at most $4-\Delta_i$ of its six lows nonexclusive. Use the cap $F_X\le\lfloor(265-48-\sum_{p\text{ active}}c_p-\sum_{q\text{ passive}}\min c_q)/4\rfloor$, which follows from total low spoke incidences plus four per exclusive low. Where the number of actual or possible grade elevens is at most two, also use $F_X\le\max(29,27+2x_C)$ at every active $C$. The grade-eleven count includes a possible $C$ or $P$ at either passive from its label domain. With at most one other eleven, bare XI at $C$ and XII through six highs fail raw ($81<74+9$, $91<84+8$). XIII through seven fails raw ($101<95+7$), and higher XIII has cover at most 29 by retaining $r\ge4$ old lows and $t\ge8$ highs, with foreign $X$ cover at most $65-5t-r+t$. A seven-high XII must retain all five old highs and five old lows and add at most two $X$, so cover is at most $23+2(x_C+2)$. This proves the optional cap.
+
+**Aggregate support and full high graph.**
+
+An aggregate row chooses one through four active positives, with the width filling out the total six. Require bare independence among these positives and use exact passive crossings (no passive has an $X$ mate). For an omitted active $p$, overestimate its possible $X$ crossings by $\min(x_p,\text{width})$ and use the resulting optimistic minimum shortage; its known generic-only crossings lower bound actual high excess. The row checks use $\Delta+\sigma\le4$ and $E_H\le\sum b-60$. A selected positive has at most $6-\text{width}$ old $X$; equality forces the current mark to be among them, so at most two can force this simultaneously.
+
+Enumerate multisets of six such rows in nondecreasing option order. Every active is used and occurs at least as often as its $x_p$. A forced-old choice cannot be forced more than $x_p$ times. Sum the weighted $\Delta+\sigma_Q$ and exclusive $\Delta$ bounds above. A width-five row has zero allowance even when it chooses $C$ by the necessary passive shortages. Since it selects all other $X$, no other row has width at least four and no width-three row shares a low-good chosen positive with it (it would share that positive and at least two $X$). It can be placed first in the multiset because of option order. These rules only remove impossible actual multisets.
+
+For each surviving aggregate shape, decode every arrangement of prescribed stubs along paths (including isolates) and cycles on the six degree-two $X$. All cycles have size at least four. An isolate's two attached active endpoints are distinct and not joined, and a length-two path cannot use one active vertex twice. Longer paths may repeat their attachments. Reversing each path and sorting the components exhausts all configurations up to labels. All passive labels stay outside $X$.
+
+At each high graph give every $X$ its local six-high domain, matching known generic eligibility and independence, checking both old highs retained, and verifying exact high shortage and excess bounds. The crossing test can include the root center since its two old highs are retained. For joint choices require all active positives used and match the retained budget and the exclusive cap. At each selected $X$ terminal of width $k$ and deficit $\Delta_i$, its foreign $X$ cover is at most $27+2k$ (30 low capacities minus six retained spokes, plus three ordinary residuals and two per chosen $X$), so $\sum_j\Delta_j\le17+2k+\Delta_i$. In both directions any chooser may share at most $2+\lambda$ known low-good highs from $X,A,C$ with the chosen $X$ mark's high support. Here $\lambda$ is its remaining low excess allowance, bounded by the raw and packed high cuts. The known low-edge property and two-swaps argument are the same as in the grade-nine case. The joint solver includes all these necessary tests without any assumption on ordinary low edges at $D,T$.
+
+**Exact passive labels and auxiliary screen.**
+
+For each remaining simultaneous $X$ family enumerate all passive low labels from their domains, independently. Apply the shared `Order67TerminalScreen.Projection.classify` with exact labels and fixed six $X$ supports. Its auxiliary checks use all bare-independent possible high supports of every terminal from the bare neighborhood at each mark with grade at least seven, with both the old high loss and retained low bounds. No such mark could be local at order eight or below, because at order eight it retains at least six of its original neighbors and thus centered ordinary excess at least four (above budget two). The shared screen relaxes by allowing terminal orders up to thirteen even if the true independence were twelve. It rejects if an auxiliary lacks a terminal, or if the weighted exclusive demand or foreign cover cannot fit. The source is the same established local check used in the earlier high projections.
+
+For the shared ordinary budget, every $X$ is fully pure here. A nonbare ordinary neighbor would append to its bare ten, starting XI with at most three highs, raw at most 73 against $74+8$. Its XII successor has at most five highs with raw at most 90 against $84+7$. Its XIII successor has at most seven highs and retains at least six original low spokes, contrary to its marked cap $t-r-2<0$. Hence the screen's intrinsic ordinary cost four per chosen $X$ is valid: three from degree ten against ordinary cap thirteen and one because a pure vertex's ordinary private fiber can hold at most one. No impurity assumption at other chosen highs is imposed.
+
+**Replay and residue.** Run `python -BS Order67FourteenHighSixXSixUsedGradeTen.py`. Add `--progress` to print the census during the run. Its SHA-256 is `3fd21fe129b383eb93fb4b248476310f93d0b5b6cf66a1ffa1eea8416d4168d9`. The checker shares structural move bounds across exact labelings and selects the fixed $X$ rows by their support. The independent reference enumeration gives the same counts. [Two-passive grade-ten replay](Order67FourteenHighSixXSixUsedGradeTen.py)
+
+| Stage | Count |
+| --- | ---: |
+| Generic shapes | 2,020 |
+| Typed shapes after the initial budget | 450,821 |
+| Shapes with a feasible aggregate | 239 |
+| Full high graphs examined | 28,941 |
+| Graphs with a nonempty local domain at every $X$ | 837 |
+| Joint $X$ families | 1,464 |
+| Exact label checks failing a terminal | 2,843 |
+| Exact label checks failing weighted incidence | 30,261 |
+| Exact label checks failing foreign cover | 1,530 |
+| Exact labels requiring the arguments below | 2,360 |
+
+**Excluding the width-four residue.**
+
+| Family | Labels |
+| --- | ---: |
+| Six width-three $AAA$, all active $A$ | 9 |
+| Width four throughout, 0 active $D$ | 675 |
+| Width four throughout, 1 active $D$ | 639 |
+| Width four throughout, 2 active $D$ | 980 |
+| Width four throughout, 3 active $D$ | 42 |
+| Width four throughout, 4 active $D$ | 15 |
+
+The replay checks the 2,360 labels on 159 distinct projected high graphs and 159 fixed high families. All active labels are $A=(10,7)$ or $D=(10,6)$. The nine width-three labels are on nine distinct bare graphs and excluded below. Here exclude the other 2,351 labels.
+
+**Common high geometry.**
+
+All width-four rows have grade 60, hence zero allowance. Choices between different $X$ marks are reciprocal, since an asymmetric choice would share three $X$ in the chooser's direction. The marks therefore form three reciprocal omission pairs. Any two marks are co-selected by some third pair, so there is no $X$--$X$ bare edge. Both chosen positives are old at each $X$. Each used positive has one or two old $X$ (it is chosen beside four $X$), and the sum twelve among six active highs makes each old at exactly two. Different omission pairs have disjoint generic pairs, because they choose one another's marks. The two marks of each pair thus repeat the same six-high support and own the same pair of actives.
+
+There is no active--active bare edge. Within a pair the actives are co-selected. At a row choosing a different pair, an omitted active already gets two crossings from its two old $X$, and its raw grade budget has no excess. Thus every active $A$ has one passive mate and each $D$ has both. The passives $q,r$ are independent and have no $X$ edges. In any marked $X$ row, the number of high crossings to the two passives is exactly the chosen generic deficit $\Delta$ ($A$ contributes one, $D$ two, and they each bring that many passive edges). Neither passive can be overfull. Hence passive shortage is $4-\Delta$ and each $X$ costs twelve in the retained budget marking $X$ and the six actives, giving base 72.
+
+**Neither passive has grade eleven.**
+
+With all high grades at most ten, an auxiliary at $A$ cannot stop at bare ten (raw at most 65 against $63+8$) or XI (raw at most 80 against $74+7$). Its XII own baseline is four before retained old weights, and XIII baseline at least five. At a mark of type $D$, bare ten has high grade at most 40 and raw at most 70 below $63+8$. Its XI and XII own baseline is zero, and XIII baseline at least one. These follow from $3r_L-t+f_n-5n-28$ at order $n$ with $t$ chosen highs and $r_L$ retained original lows, and from $r_L\ge c-(n-b)+\ell$, $t\le h+2(n-b)-\ell$ with $\ell$ lost old highs. Each loss increases this lower bound by four and can pay that old neighbor's assumed weight, at most four. A lost old $X$ has weight zero and thus leaves a surplus of at least four.
+
+Each $A$ costs at least two above base four and its old passive weight. If it loses its old passive, the selected $X$ and any other passive have no bare contact to that omitted passive. All crossings at it must come from new active positives, each of which costs at least as much deficit as its one possible edge to it. Together their new deficits and the shortage at the lost passive cost at least two, regardless of whether the old loss had exactly paid its weight. Any lost old $X$ is also sufficient as above.
+
+If instead this $A$ retains its old passive, and omits the other one, the other passive again has only new active contacts. New deficits and its shortage cost at least two. If it also chooses the other passive, its deficit is at least one. The only case with less than two surplus would need this passive of deficit one, no other new positive, and auxiliary base exactly four. With no eleventh, the latter is possible only at XII with seven highs, five retained original lows. Both moves replace an original low by two highs. The support is five $X$ (including its two old $X$) and two passives. At either old $X$ owner of this $A$, the width-four support chooses $A$ and all four $X$ outside the owner's pair. It shares the three new $X$ of the $A$ support. Three shared low-good entrants across two swaps force a discarded low overfull at that chooser, impossible at its zero allowance. Thus the $A$ surplus is at least two.
+
+Each $D$ costs at least one above base zero and its two old passive weights. A lost old $X$ pays that surplus, and loss of an old passive still incurs at least two in new deficits plus shortage at it, for the same reason (the other passive and $X$ do not reach it). Equality must retain both passives and the two old $X$. It needs XI with six highs and five retained original lows, or XII with eight highs and four retained original lows. Any positive new entrant costs extra deficit, so the new highs are all $X$. Every move is then an original-low high-pair swap. At either old $X$ owner, the chooser sees this $D$ and the two (at XI) or four (at XII) new $X$, beyond the one or two allowed shared low-good entrants at zero allowance. Equality is impossible.
+
+Writing $d$ for the number of active $D$ and $w_v=\min(4,8-c_v)$, the total charge is therefore at least
+
+$$72+(6-d)(4+2)+d(0+1)+h(q)w_q+h(r)w_r=108-5d+h(q)w_q+h(r)w_r.$$
+
+The passive high degrees each lie from two to six and sum to $6+d$, because every active $A$ contributes one and every $D$ contributes two. The minimum weight is at least one at degree two or three, two at degree four or five, and three at six, by the degree and label bounds. For $d=0,1,\ldots,6$ the minimum total passive old weight under these endpoints is respectively $6,11,13,18,20,28,36$. The displayed charge is always at least 108, exceeding 106.
+
+**An actual passive eleven.**
+
+The exact survivor table has just 45 such labels. Each has $d=2$; one passive has $(h,c)=(6,5)$, the type $P$ of grade eleven with weight three, and the other has $(h,c)=(2,5),(2,6)$ or $(2,7)$, giving grade at most nine and weight at least one. The checker asserts these three rows occur with multiplicity fifteen each. For either active $D$, bare ten keeps its two old $X$ and both passives. Its high grade is at most $20+11+9=40$, so raw at most 70 fails against $63+8$. Thus even here both $D$ have auxiliary base at least zero before old weights. The total charge is at least $72+4\cdot4+6\cdot3+2\cdot1=108$. This is impossible.
+
+The retained-low budget and the shared-swap bound exclude every all-width-four label.
+
+**Excluding the width-three residue.**
+
+In the nine width-three families, the six $X$ and six used $A$ partition into two blocks, each consisting of three $X$ and three $A$. Each $X$ has two old highs, both in its own $A$ block, and its marked twelve chooses its own three $A$ and all three opposite-block $X$. The three $X$ of a block miss distinct $A$ of their own block. The fixed six-high rows have grade 60, which leaves zero low excess. All $X$ and $A$ used here are low-good.
+
+At each $X$ the four new highs are its three opposite-block $X$ and the unique nonold $A$ in its own block. There are exactly two enlargements from its bare ten, keeping both old highs and six original lows. Consequently both moves are ordinary private-pair swaps, each removing an original bare low and introducing two of the four new highs. Low-good purity makes the removed low bare to both entrants. It cannot have a further contact to the final high support by zero low excess. Thus one discarded low sees two opposite-block $X$ and the other sees exactly one and the nonold $A$. The latter low cannot see another same-block $X$, since that $X$ is bare adjacent to the nonold $A$.
+
+Every low seeing a cross-block pair of $X$ must be discarded at each of the marks it sees, as each mark chooses the opposite block. Each such low therefore sees either one or two $X$ on each side. If it sees exactly one $X$ on one side, at each mark on the other side it is the discarded low carrying the nonold $A$. The preceding observation then forces it to see exactly one $X$ on the other side too. Hence the only possible sizes across the blocks are one and one, or two and two. Each of the three marks in either block is incident to exactly one of the second kind, since each mark has one discarded low seeing two opposite $X$. Those incidences come in pairs, a contradiction.
+
+This excludes exactly six used highs. Together with the previous bounds, four or five of the eight other highs must occur in the six marked terminals.
+
 ##### At least four of the eight other highs are used
 
 Keep the same six-$X$ scope and call a non-$X$ high passive if all six terminals omit it. Let $k$ be the number of used non-$X$ highs and $p=8-k$ the number of passives. Every passive misses all $X$ in the bare graph, since each terminal retains the old high neighbors of its mark. In a row choosing $g$ non-$X$ highs, write $d_Q(q)$ for the crossings from its support to passive $q$. Their total is at most the sum of the bare high degrees $h(v)=b(v)-c(v)$ of the $g$ choices. With $\sigma_Q$ the shortage at the passives,
