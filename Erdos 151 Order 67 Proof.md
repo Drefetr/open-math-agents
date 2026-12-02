@@ -22080,6 +22080,27 @@ There is consequently some $D$ with the second profile. Root at this $D$, whose 
 
 Up to permuting $W$, the multiplicities of the four rooted $D$ edges into $W$ are $(2,2,0,0)$, $(2,1,1,0)$ or $(1,1,1,1)$. The two other $R$ edges then respectively form a double edge between the two vertices with no root edge, a path of length two centered at the vertex with no root edge, or a matching. Those three fixed incidence bases and the optional triangle-free edges in $W$ exhaust the rooted bare high projections.
 
+###### Excluding a maximum thirteen of width eight
+
+Suppose a maximum thirteen selects eight highs. The preceding classification gives a unique $D=(10,6)$, ten $R=(9,7)$, and three $J=(8,8)$. All fourteen highs are pure by the preceding purity proofs. Write $A$ for the four $R$ in the maximum and $W$ for the six $R$ in the exact twelve at $D$. The two new members of $W$ there have two bare neighbors each in $A$. Their neighborhoods have intersection size zero, one, or two. In each case the four old $R$ have one bare edge each to $D$ and supply the remaining degrees at $A$. This exhausts the three high graphs. Relabel the $J$ so that the exact twelve at $D$ chooses the first two. The selected high supports of this twelve and the maximum are then fixed.
+
+Enumerate the other marked terminal options using the shared high projection and apply the directed overlap test. For any terminal attaining the full high growth $t=h+2m$ in $m$ moves, every move removes an old low and introduces two highs. Its retained lows are precisely the original low neighbors of the mark whose bare high masks are disjoint from the selected high support. Indeed all highs are low-good, so each discarded low has two bare edges to its two entrants. Every retained low misses the support. Thus the selected lows are known from their masks for each such terminal.
+
+In addition to the counted incidence conditions, use ordinary domination and private-slot capacity in those terminals. Every omitted high with zero high crossings must have a contact to at least one retained low. Its ordinary contacts are exactly its bare contacts, by purity. An omitted low of nonempty mask with no chosen high contact must have a retained low with disjoint mask available as an ordinary neighbor, since two lows sharing a bare high neighbor are ordinarily nonadjacent. An omitted high or low with one high contact and without even a possible retained low neighbor is forced to be private at its sole high anchor. At a pure high anchor a local terminal can have at most one ordinary private vertex. Two would be nonadjacent by their bare contacts and could replace the anchor to enlarge the terminal. Impose that capacity counting physical copies.
+
+The three formulas are UNSAT in CaDiCaL and Glucose. This excludes a maximum thirteen of width eight. In this three-isolate branch every maximum thirteen therefore selects nine, ten, or eleven highs. [Width-eight incidence replay](Order67FourteenHighMaxTenThreeIsolatesWidthEight.py)
+
+| Common neighbors in $A$ | Nonempty masks | Variables | Clauses |
+|---:|---:|---:|---:|
+| 2 | 166 | 121,165 | 247,744 |
+| 1 | 166 | 109,644 | 222,908 |
+| 0 | 168 | 108,297 | 219,680 |
+
+```text
+python -B Order67FourteenHighMaxTenThreeIsolatesWidthEight.py cadical195
+python -B Order67FourteenHighMaxTenThreeIsolatesWidthEight.py glucose42
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.

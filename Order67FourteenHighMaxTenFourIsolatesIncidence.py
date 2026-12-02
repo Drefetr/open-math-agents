@@ -1,7 +1,7 @@
 """Source-only terminal and low-incidence replay for four isolated eight-spoke highs."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import cache
 from itertools import combinations
 import json
@@ -161,9 +161,9 @@ def exact_residues(order, upper, exact, progress):
 
 
 class Formula:
-    def __init__(self, adj, lows, good, domains):
-        self.high = adj + (0,) * ISOLATE_COUNT
-        self.low = lows + (8,) * ISOLATE_COUNT
+    def __init__(self, adj, lows, good, domains, *, isolate_count=ISOLATE_COUNT):
+        self.high = adj + (0,) * isolate_count
+        self.low = lows + (8,) * isolate_count
         if good != FULL:
             raise ValueError(f'Non-low-good high in incidence residue: {adj}, lows {lows}')
         self.domains = domains
@@ -285,9 +285,55 @@ class Formula:
                     self.atmost(disjoint, allowed, active)
             self.equals(active_rows, 1)
 
-    def solve(self, method):
+    def add_pure_high_domination(self):
+        """Use exact selected lows in saturated rows with all highs pure."""
+        for mark, choices in self.domains.items():
+            if mark == MAXIMUM:
+                continue
+            for row in choices:
+                support, _, _, swapped = row
+                if not swapped:
+                    continue
+                active = self.ids.id(('row', mark, row))
+                retained = {m: copies for m, copies in self.low_copies.items()
+                            if m & (1 << mark) and not m & support}
+                slots = defaultdict(list)
+                for outsider in vertices(FULL & ~(support | (1 << mark))):
+                    crosses = self.high[outsider] & support
+                    if crosses.bit_count() >= 2:
+                        continue
+                    meets = tuple(copies[0] for m, copies in retained.items() if m & (1 << outsider))
+                    if crosses:
+                        slots[crosses].append((0, meets))
+                    else:
+                        self.add(meets, active)
+                for m, copies in self.low_copies.items():
+                    crosses = m & support
+                    if m in retained or crosses.bit_count() >= 2:
+                        continue
+                    # Lows sharing a bare high neighbor cannot be ordinarily adjacent.
+                    meets = tuple(other[0] for mask, other in retained.items() if not mask & m)
+                    if crosses:
+                        slots[crosses].extend((-x, meets) for x in copies)
+                    else:
+                        self.add((-copies[0], *meets), active)
+
+                for anchor, candidates in slots.items():
+                    if len(candidates) < 2:
+                        continue
+                    private = []
+                    for i, (absent, meets) in enumerate(candidates):
+                        indicator = self.ids.id(('forced private', mark, row, anchor, i))
+                        private.append(indicator)
+                        antecedent = (absent,) if absent else ()
+                        self.add((*antecedent, *meets, indicator), active)
+                    self.atmost(private, 1, active)
+
+    def solve(self, method, *, pure_highs=False):
         self.add_lows()
         self.add_rows()
+        if pure_highs:
+            self.add_pure_high_domination()
         with Solver(name=method, bootstrap_with=self.clauses) as solver:
             return solver.solve()
 
