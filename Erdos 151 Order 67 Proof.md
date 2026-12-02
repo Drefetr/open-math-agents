@@ -22961,6 +22961,119 @@ In the first partition let $X,Y,Z$ be the double mates and $E$ the unattached fo
 
 In the second partition every daughter row chooses both single mates and one double mate. Hence the two single mates miss each other and both double mates, since the daughter at each double mate retains that mate. The doubles also miss each other, since otherwise both would be $T$. If $q$ is a double, the two singles each have exactly one bare $W$ neighbor, by their required one edge to $A$ or $U$ at the $q$ row. The other double misses $A,U$ at that row and has no bare $W$ neighbors. Thus all three have grade nine, and a daughter at the other double has no $T$ to choose. It follows that $q$ is a single mate. The other single then has exactly one bare $W$ neighbor by the same count, and both double mates have none. All have grade nine. A daughter at each double mate chooses both singles and chooses the other source, sharing $q$, the other single mate of type $R$, $f$, and the isolate. With grade sum 28 at the three $W$, these rows have $\lambda=0$. Four shared low-good highs again exceed three swaps. This excludes $T$ at $j=1$.
 
+#### Joint terminal replay for eight eight-spoke highs
+
+Assume fourteen highs, ordinary independence thirteen, maximum bare degree ten and eight eight-spoke highs. At most one bare pair is possible by the written pair bound. The replay allows either zero or one pair and includes every isolate count with at least one leaf. It uses the same triangle-free high geometry, optimistic label refinement, and exact terminal tests as the nine-mark replay. With six nonmarks, the geometry records the bare graph on those vertices, the daughter counts modulo its automorphisms, and the number of paired leaves and isolates.
+
+| Stage | Count |
+|---|---:|
+| Geometries with a potential grade-ten label | 44,010 |
+| Allow an optimistic maximum XIII | 43,982 |
+| Also allow every isolated terminal | 43,918 |
+| Also allow every leaf terminal | 2,717 |
+| Grade-ten roots tested | 10,926 |
+| Nonempty refined root-labelled domains | 753 |
+| Exact root-labelled rows tested | 1,082,561 |
+| Rows with every local option | 2,482 |
+| Distinct typed local rows | 1,446 |
+| Directed overlap survivors | 9 |
+| Low-mask coverage survivors | 3 |
+
+The local rows split as follows. Every case with two or more isolates is already empty at local ranks. The directed overlap uses each row's available low excess and the number of old-low moves at the source. It eliminates every one-isolate row.
+
+| Bare pairs | Isolates | Distinct local rows | Directed overlap survivors | Low-mask coverage survivors |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 1,321 | 8 | 2 |
+| 0 | 1 | 32 | 0 | 0 |
+| 1 | 0 | 91 | 1 | 1 |
+| 1 | 1 | 2 | 0 | 0 |
+
+The low-mask test uses the same compulsory pair coverage and full-growth constraints as the nine-mark replay. Number the nonmarks zero through five. The three surviving necessary profiles are below. A row's compulsory pair count records how many high pairs require a common low, and survival at this stage gives a choice of possible masks without identifying their physical lows.
+
+| Bare edges among nonmarks | Daughter counts | Bare leaf pairs | Low labels | Compulsory pairs |
+|---|---|---:|---|---:|
+| $2$–$4$, $3$–$5$, $4$–$5$ | $(3,3,1,1,0,0)$ | 0 | $(7,7,7,7,7,7)$ | 65 |
+| $2$–$3$, $2$–$4$, $3$–$5$, $4$–$5$ | $(3,3,0,0,0,0)$ | 1 | $(7,7,7,7,7,7)$ | 72 |
+| $2$–$5$, $3$–$5$, $4$–$5$ | $(2,2,1,1,1,1)$ | 0 | $(7,7,7,7,7,6)$ | 32 |
+
+[Eight-mark replay](Order67FourteenHighMaxTenEightSpokes.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenEightSpokes.py
+```
+
+##### Excluding the eight-mark path profile
+
+Write $A,B,C,D,U,V$ for nonmark indices $0,1,2,3,4,5$. The only bare edges among them are the path $C-U-V-D$. The eight marked leaves consist of $X=\{a,b,c\}$ attached to $A$, $Y=\{d,e,f\}$ attached to $B$, and $g,h$ attached to $C,D$ respectively. There are no marked isolates or bare pairs of leaves. All six nonmarks have seven old low spokes. Thus $A,B$ have grade $(10,7)$ and the other four nonmarks have grade $(9,7)$.
+
+**Local supports**
+
+At each $(10,7)$ the rank bounds permit only full width-seven XII and full width-nine XIII. The XII would need two chosen grade tens, while only one is available. The XIII retains three old highs and four old lows. Its upper deficit-and-shortage cap is three, so it uses one or two nonmarks. With one it chooses all eight marks and either $U$ or $V$. With two it omits exactly one leaf and both chosen nonmarks must have seven low spokes. Those nonmarks cannot include the other triple mate, which would bar three leaves, and the omitted leaf must see its chosen mate because its shortage costs exactly one. Hence the omitted leaf is $g$ or $h$. The only supports are
+\[
+P=\{D,U,g\}\cup X\cup Y,\qquad Q=\{C,V,h\}\cup X\cup Y,\qquad \{U,g,h\}\cup X\cup Y,\qquad \{V,g,h\}\cup X\cup Y.
+\]
+The high sum is 81 in each case, giving raw sum 101 against centered floor 100. The other triple mate is omitted and sees its three daughters in the support. This charges at least one off-center high excess unit. There is therefore zero allowance for low excess at either triple mate.
+
+At a marked leaf, IX through XI and XII through width six fail by the eight-mark rank bounds. XIII through width seven fails raw; width-eight XIII would choose a grade ten and all seven other marks, incompatible with the three daughters of either grade ten. Full width-nine XIII must choose seven marks and retain the old mate, so is impossible at daughters of $A,B$. Thus each $x\in X$ uses a full XII retaining $A$. With at most three chosen nonmarks and required width seven it cannot choose $B$, which would leave only two available marked peers. Choosing only $A$ would leave just five peers for six slots. With two nonmarks it must choose all of $Y\cup\{g,h\}$, so its second nonmark is unattached, either $U$ or $V$. With three nonmarks, $U,V$ cannot both be chosen because of their bare edge, and $C,D$ cannot both be chosen because they bar both $g,h$. The remaining choices are $C,V$ or $D,U$ with $A$. Thus the possible supports are
+\[
+\{A,D,U,g\}\cup Y,\qquad \{A,C,V,h\}\cup Y,\qquad \{A,U,g,h\}\cup Y,\qquad \{A,V,g,h\}\cup Y.
+\]
+Each has high sum 63 and no allowance for off-center bare excess. The analogous statement for $Y$ interchanges $A,X$ with $B,Y$.
+
+All highs in these supports are low-good. This follows from the eight bare spokes at the eight leaves and purity of $(10,7)$. For completeness, an ordinary nonbare low at $(9,7)$ would append to its bare nine and create terminal width at most $2,4,6,8$ at X, XI, XII, XIII, respectively. The raw ceilings 60 and 75 exclude X and XI against 70 and 80. At XII at least five old lows remain, and at XIII at least four, so the deficit-and-shortage cap is at most $t-1$ and $t-6$, respectively. A nonmark source pays at least $8-t+2w$, where $t$ is width and $w$ the number of chosen nonmarks. Hence $w\le1$ at either rank, so at most one chosen high can have grade ten. Their raw ceilings 85 and 98 fail against centered floors 89 and 99.
+
+We use the directed overlap bound. In a full row all old highs persist and each move discards an old low and inserts two high entrants. Low-good entrants bare-see the discarded low. If another row chooses the source, its support cannot contain the source's old bare highs. Common low-good highs are therefore entrants. A discarded low seeing two such common entrants also sees the source, giving low excess in the receiving row. Thus a receiving row with zero low excess allowance can share at most one entrant per source swap. The full XIIs here have three swaps. A full XIII at a leaf has four.
+
+Each triple-mate XIII chooses every member of $X\cup Y$, so it shares the three opposite-group daughters of each such source. It must share no additional high with that source. The last two triple-mate options contain both $g,h$ and are impossible. If one triple mate uses $P$, each $X$ daughter must use support $\{A,C,V,h\}\cup Y$ and each $Y$ daughter must use support $\{B,C,V,h\}\cup X$. If it uses $Q$, the supports are instead $\{A,D,U,g\}\cup Y$ and $\{B,D,U,g\}\cup X$. The two triple mates must therefore agree. By reversing the path and exchanging $g,h$, assume they use $P$.
+
+The leaf $g$ cannot have a full XIII. It would choose all seven other marks and share all six of $X\cup Y$ with $P$, beyond four swaps. It must therefore use full XII. Because $P$ chooses $g$, its support has at most three common highs with $P$. It needs at least four marks, so must choose exactly four, including $h$, and can choose neither $D$ nor $U$. It retains $C$ and needs two more nonmarks. At most one of $A,B$ can fit because choosing both bars six marked leaves, so the remaining choices are $V$ and one of $A,B$. By exchanging $X,A$ with $Y,B$, assume the support at $g$ is $\{A,C,V,h\}\cup Y$.
+
+The leaf $h$ either has full XIII with support $P$, or it uses full XII. Its XII retains $D$. With just one chosen nonmark it selects at least five of $X\cup Y$, hence all three daughters of an omitted triple mate. Its centered raw allowance is zero at this high sum 63, so the triple mate's three crossings fail. With two nonmarks it cannot choose $A$ or $B$ alongside $D$, because fewer than five marks would fit. It cannot choose $V$ by its bare edge to $D$. If it chooses $C$, it loses $g$ and again selects at least five of $X\cup Y$, failing the same exact raw bound. With partner $U$, the only possibility at that exact grade selects $g$ and two daughters in each group. Finally with three nonmarks, $h$ needs one of $A,B$ because $V$ is barred and $C,U$ are bare-adjacent. It cannot choose both $A,B$. If it chooses $A$, its four marks are all of $Y$ and $g$. Any $x\in X$ then chooses the source $h$ and shares $A$ and all three of $Y$, contradicting its exact overlap cap of three. Choosing $B$ fails symmetrically. Thus the possible XII support at $h$ is exactly $\{D,U,g\}$ and two members of each of $X,Y$.
+
+**Discarded-low constraints**
+
+For each $x\in X$, its three full XII swaps pair the three entrants $Y$ with the three entrants $K=\{C,V,h\}$. Indeed, if one swap inserted two members of $K$, its discarded old low would bare-see both and the source $x$. Every row at $y\in Y$ chooses $x$ and all of $K$ and has allowance zero. Thus each swap must use exactly one of $K$ and one of $Y$. The rows at $y\in Y$ similarly pair their entrants $X$ with $K$.
+
+For $x\in X,y\in Y$, let $L_{xy}$ be the low discarded at $x$ that inserts $y$ and some $k\in K$. It sees $x,y,k$ bare. At the XII of $y$ this is an old low that sees the selected $x,k$, so it is discarded. The exact row at $y$ forbids a third bare crossing at this low, and both entrants of its insertion swap must see it bare. Its swap at $y$ therefore inserts exactly $x,k$. In the resulting array of lows, each row and column uses each $k\in K$ once. The nine lows are distinct: identifying entries from two different $Y$ columns would give at least three selected high crossings at one XII of an $X$ leaf, namely two different $Y$ and a member of $K$. Identifying entries in one column but different $X$ rows gives the corresponding contradiction at that $Y$ leaf.
+
+In particular there are three distinct old lows at $h$, the entries with channel $k=h$. They pair $X$ and $Y$ in a bijection. Each already sees its matched $x,y$ in $P$ and can see no third vertex of $P$ bare, since $P$ has zero low excess allowance. At the terminal for $h$, all selected highs lie in $P$. If exactly one endpoint of a matched pair is selected, its low must be discarded but cannot insert two high entrants, because it has just one bare high crossing to the support. If both endpoints are selected, the low is discarded and inserts exactly these two entrants. Thus the XII option at $h$ uses two of the matched pairs for two swaps, and the XIII option uses all three for three swaps. In either case the remaining swap inserts $U,g$ on a discarded old low $L$ of $h$. Hence $L$ bare-sees $h,U,g$.
+
+At $g$ this same $L$ is an old low, and it must be discarded because the row at $g$ chooses $h$. The three swaps at $g$ insert the six entrants $A,V,h$ and the three leaves $Y$, retaining $C$. Each swap inserts one of $Y$. Inserting two would make its discarded low see $g$ and two members of $Y$, all chosen in the exact terminal $P$. Since $L$ sees $h$ and the XII at $g$ has zero excess allowance, the swap at $L$ must insert $h$ and one member $y$ of $Y$. Now $L$ sees $U,g,y$ bare, all selected in $P$. This contradicts zero low excess allowance at $P$ and excludes the projection.
+
+##### Excluding the paired eight-mark cycle profile
+
+Assume the order-67 packing hypotheses, fourteen highs, ordinary independence thirteen, maximum bare degree ten and this projection. Its two grade-ten highs $A,B$ each have seven low bare neighbors and three daughter marks, denoted $\mathcal A,\mathcal B$. Its four other nonmarks are grade nine with seven low bare neighbors, forming a bare $C_4$. Its remaining marks form one bare pair. Call the two independent opposite pairs of the cycle its sides. Every high except $A,B$ has grade nine.
+
+**Purity and terminal ranks**
+
+The centers $A,B$ are pure. An extra ordinary neighbor misses the entire old bare neighborhood, since otherwise an incident bare edge would be in a triangle. Appending it to a center's bare ten permits at most $4,6,8$ highs at XI, XII, XIII. The raw upper bounds are $72,85,98$ since at most one other grade ten is available. The original bare neighborhood retains at least $10,9,8$ vertices in those respective orders, so the centered floors are $82,91,101$. The same calculation forbids appending the other center if it misses all old bare neighbors. The centers have no ordinary edges to one another's daughters by purity. Hence there must be a low bare to both centers, since otherwise the second center could append to the first center's bare ten.
+
+All highs are low-good, meaning all their ordinary low edges are bare. This holds for the centers by purity and for the marks by the eight-spoke rank bound. For any cycle high, a nonbare ordinary low append to its bare nine would give high widths at most $2,4,6,8$ at X through XIII. The raw bounds through XII, $60,73,86$, fail the centered floors. At XIII, retaining at least four old lows gives deficit plus shortage cap at most two. Its lower bound is $8-t+2w$, where $t$ is the width and $w$ counts nonmarks. Width at most seven fails raw even with both grade tens. At width eight the lower bound forces $w\le1$, with raw at most 98 against 99.
+
+In any saturated growth from a bare neighborhood, attaining width $h+2m$ after $m$ enlargements from $h$ old highs, each enlargement discards a distinct old low and adds two final highs. All those entrant incidences are bare by low-goodness. An old low with exactly one final high neighbor cannot be retained with that neighbor, and discarding it needs two entrants. At zero remaining off-center excess, each discarded low has exactly its two entrants as final high neighbors. Thus every entrant occurs at exactly one old low. A chooser selecting the source mark omits the source's old bare highs and discarded lows. The shared entrants occur across the $m$ discarded lows, and using two from the same low incurs one excess unit there because the chooser also selects the source. Thus it can share at most $m+\lambda$ low-good highs with the saturated terminal of that mark, where $\lambda$ is the chooser's remaining off-center excess allowance.
+
+The bare ten at a center gives raw at most 62 against the centered floor 71. At XI and XII the widths are at most five and seven, giving raw at most 76 and 89 against centered floors 81 and 90. At XIII, width at most eight gives raw at most 98 against 100. Its terminal is consequently a saturated width-nine XIII with four retained old lows. It cannot choose the other center, since that would forbid the three daughters of the other center and leave at most seven available highs. It chooses all six daughters, a cycle side and one paired endpoint. The raw value is at most 101 and the centered floor is 100. The omitted other center already has three high crossings from its daughters, so no excess remains elsewhere. Call the chosen side and endpoint for a center its two choices.
+
+Use the established eight-mark leaf ranks. An attached daughter has a saturated width-seven XII and at most three nonmarks. Its own center must be retained, and the only available marks are the three opposite daughters and at most one paired endpoint, so it needs all four such marks and exactly three nonmarks. The other nonmarks must be a cycle side. The raw value is at most 89 and the centered floor is 88. The opposite center sees its three daughters, spending the only off-center unit. This XII chooses its own center and shares all three opposite daughters with that center's XIII. The directed overlap bound of three therefore forces the complementary cycle side and the complementary paired endpoint to the two choices of its center.
+
+A paired endpoint has either saturated width-seven XII or saturated width-nine XIII. The possible width-eight XIII would require an unattached grade ten, of which there are none here. In a XII with zero or one nonmarks, choosing a center would leave too few daughters. Choosing only grade-nine highs leaves zero excess and at least one omitted center receives all three of its daughters. With two nonmarks it must choose a cycle side, the paired mate and exactly two daughters of each center. Keeping a center would leave too few marks, and three daughters of one center would overfill the zero allowance. With three nonmarks it chooses one center and a cycle side, the paired mate and all three opposite daughters. This row has zero remaining excess once the opposite center's three crossings have been charged. The width-nine XIII chooses a cycle side, the paired mate and all six daughters. Its raw excess allowance is at most three above the centered floor, of which two are spent at the centers, leaving at most one.
+
+**The center terminals**
+
+Every $a\in\mathcal A$ and $b\in\mathcal B$ must share a bare low. Indeed, $b$ ordinarily misses $A$ by purity. If $b$ has no common bare low with $a$, low-goodness implies it also misses all old lows at $a$. It would append to $a$'s bare nine. An initial high append cannot reach the forced saturated width-seven XII at $a$.
+
+A common low of $a,b$ is a discarded old low in both daughter XII. It cannot include a third daughter, nor any cycle vertex or paired endpoint selected in either center XIII, because those exact rows already choose $a,b$. It cannot include $A$ or $B$ by the bare edges to their daughters. In the XII at $a$, the common low must also contain one of the three external entrants, the two cycle vertices and the paired endpoint complementary to $A$'s choices. Its analogous role at $b$ requires an external entrant complementary to $B$'s choices. The three cross-daughter lows at a given daughter are distinct, since no low contains a third daughter. Each external entrant in the daughter's exact row can occur on only one discarded old low.
+
+If the two centers choose different cycle sides and different endpoints, there is no available external entrant at all. If they choose different sides but the same endpoint, all nine distinct cross-daughter lows must contain the complementary endpoint, which has only eight low spokes. If they choose the same side but different endpoints, there are only two allowed external entrants for the three lows at each daughter. Therefore the two centers choose the same side $S=\{s_1,s_2\}$ and the same endpoint $p$. Write $U$ for the opposite side and $q$ for the other endpoint. Every daughter XII chooses $U,q$.
+
+**The common low of the two centers**
+
+Suppose $p$ uses two nonmarks in XII or uses XIII. If it chooses $U$, it selects a daughter and shares with that daughter's XII both of $U$, the endpoint $q$ and at least two opposite daughters. The shared count is five for XII and six for XIII, exceeding three plus its allowance zero or one, respectively. If it chooses $S$, all its entrants are chosen in a center XIII together with $p$. A discarded old low of $p$ must see two entrants, giving three crossings to the center XIII via those entrants and $p$. Thus $p$ must use its three-nonmark XII. By symmetry let its chosen center be $A$. It chooses all of $\mathcal B$, and its overlap with the XIII at $A$ forces cycle side $U$. Its high support is precisely $\{A,q\}\cup\mathcal B\cup U$, with zero remaining off-center excess.
+
+Fix the compulsory common bare low of $A,B$. It cannot be retained at either center's XIII, since that would give another crossing at the omitted opposite center, which already has three high crossings. As a discarded low at $A$, it must see exactly two final entrants. Neither daughter group can meet it by bare triangle-freeness, so these two entrants are from $\{p,s_1,s_2\}$. If it contains $p$, it contains a vertex of $S$, barring both of $U$ by the cycle edges. The bare pair bars $q$. No daughter can meet it. It therefore sees exactly one final high in the XII at $p$, namely $A$. This is impossible for an old low of $p$ in saturated growth.
+
+Thus the common low pairs $s_1,s_2$ in the swaps at $A$. The other two discarded lows at $A$ pair the remaining entrants $p$ and the three daughters of $B$. One such low pairs two daughters of $B$. It then sees $A$ and those two daughters, all three chosen by the exact XII at $p$, contradicting zero off-center excess. This excludes the one-pair coverage survivor.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
