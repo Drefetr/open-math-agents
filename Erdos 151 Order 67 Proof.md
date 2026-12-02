@@ -22857,6 +22857,66 @@ python -B order67_ten_eight_replay/six_attached.py 13 leaves --solver cadical195
 python -B order67_ten_eight_replay/six_attached.py 13 leaves --solver glucose42
 ```
 
+##### Five eight-spoke highs must all be bare high leaves
+
+Assume the order-67 packing hypotheses, fourteen highs, maximum bare degree nine, and ordinary independence twelve or thirteen. Low independence is at most eight. A high with eight low bare neighbors is either a bare high leaf $V=(9,8)$ or a bare high isolate $J=(8,8)$. Write $W$ for the nine other highs. We show that if there are exactly five eight-spoke highs, all five must be leaves.
+
+###### A mixture of leaves and isolates
+
+Suppose there is a leaf and $j\ge1$ of the five marks are isolates. A leaf terminal is a twelve. A thirteen at a leaf would require six other eight-spoke highs, while it has only four peers. The twelve selects seven grade-nine highs including the old mate and retains five old lows. It has zero excess off the center. If it selects $k$ peer leaves, the selected deficit is at least $7-k$, and omitted unmarked leaves and isolates have shortage at least $4-j-k+2j$. The marked cap of six gives $2k\ge5+j$ with $k\le4-j$. Hence $j=1$ and $k=3$ at every leaf terminal.
+
+In this case each of the four leaf terminals chooses all other leaves and four $W$ of grade nine. The isolated mark costs two of the six cap units, so all four $W$ have seven low bare neighbors. They are low-good as grade-nine highs with two bare high neighbors. Two leaf terminals choose each other's marks and share the two remaining leaves. If they share two of their $W$, they share at least four low-good entrants across three swaps, overfilling one of the discarded old lows. Any shared $W$ is new at the terminal being tested, since the other terminal chooses that mark and so omits its old mate.
+
+The four sets of $W$ therefore have size four and pairwise intersection at most one. They have sixteen memberships on nine vertices, so the sum of the six pairwise intersections is at least seven. Indeed a vertex of multiplicity $m>0$ contributes $\binom m2\ge m-1$. This contradicts the bound six and excludes the mixture. [Lean duplicate-membership bound](Order67TerminalOverlap.lean#L131)
+
+###### Five isolates and the limit on low-good outsiders
+
+Suppose all five marks are $J$. Use $n$ for a terminal order, $t$ for its high count, $z$ for its chosen $J$, and $r$ for its retained old low bare neighbors at a marked high. Define $\delta'=\sum(7-c)$ over its chosen $W$ and $\sigma'$ as the shortage at omitted unmarked $W$. The marked packing inequality gives
+\[
+\delta'+\sigma'\le 5n+28-10+2\mu-\mathrm{floor}(n)-r+3z,
+\]
+where $\mu=1$ for a marked $J$ and $\mu=0$ for a mark in $W$. This uses one deficit per chosen $W$ before the additional deficit $\delta'$. Each unmarked omitted $J$ contributes two units of shortage and each chosen $J$ contributes zero deficit. The raw sum is at most $5n+4t-z$.
+
+For a $J$ mark, a thirteen retaining any $r\ge3$ is impossible. The right side is $-10-r+3z<0$ because $z\le4$. A twelve retaining $r\ge4$ requires $z\ge3$, so through width seven its raw sum is at most 85, below $84+2$. These restrictions apply to every enlargement chain from the bare eight. Each step removes at most one old vertex, so a terminal in the graph with the mark removed retains at least three ordinary contacts at that mark and is also terminal in the whole graph. The same retention argument applies when a first step is specified.
+
+The bare eight at each $J$ dominates the graph minus that mark. A missed low would give a low independent nine. A missed high would append to give a nine with one high, and successive widths at ten, eleven, and twelve are at most three, five, and seven. The nine through eleven fail raw bounds 49, 62, and 75 against their centered floors. The twelve and thirteen are excluded above. Also $J$ is pure. Its ordinary low edges are bare by low independence at most eight. Any nonbare high neighbor would append to its bare eight and fail the same test as the missed high.
+
+There is no nonadjacent private pair involving a low at any slot of this bare eight. Its swap gives a nine with at most one high and seven old lows. The same width and retention bounds exclude any ensuing terminal. There is no independent private triple either. Replacing its anchor makes a ten with at most three highs, retaining seven old lows, and again none of the widths can reach a terminal. Hence the private fibers are triangle-free, with no independent triple and no mixed nonadjacent pair or low-low nonadjacent pair. The established private-fiber weight bound is $q_x\le2+3d_x/5$, where $d_x$ counts the nonbare high holders at the low anchor $x$. [Lean private-fiber weight bound](Order67PackingArithmetic.lean)
+
+The eight low anchors each have ordinary degree at most twelve after deleting $J$. Domination of the 58 outsiders gives at least $116-96=20$ ordinary privates. Thus at least seven nonbare high holders are needed, since six would give at most $16+\lfloor18/5\rfloor=19$. The other four $J$ are low-good, so all these holders lie in $W$. It follows that at most two $W$ are low-good.
+
+###### Low-good types and the uniform isolated terminal
+
+Every grade-nine high with at most two bare high neighbors is low-good by the ordinary low-append raw bounds. A type $(8,7)$ or $(9,6)$ in $W$ is also low-good. For $(8,7)$ an ordinary nonbare low append gives a nine through width one and then tens and elevens of width at most three and five. The raw ceilings 49, 62 and 75 fail their centered floors. At twelve the append keeps at least four old low spokes, so $z\ge4$, and the raw ceiling through width seven is $88-4=84$, too small. At thirteen it retains at least three old lows and needs all five $J$. Width at most nine then has raw at most 96 against centered floor at least 97. For $(9,6)$ the ten through twelve of the append have widths at most three, five and seven, and raw ceilings 62, 75 and 88 below 70, 80 and 89. Its thirteen retains at least three old lows, needs all five $J$, and has width at most nine, again too small.
+
+A grade-nine high with four bare high neighbors, of type $(9,5)$, is low-good as well. An ordinary nonbare low append gives width at most four at ten and six at eleven, failing raw bounds 66 and 79. At twelve it retains at least three old lows, so $z\ge3$, and width at most eight gives raw at most 89 against centered floor 89. Equality requires $z=3$, width eight and all five selected $W$ of grade nine. The marked cap forces all five to have $c=7$. These five low-good highs exceed the upper bound two. At thirteen the append retains at least two old lows and needs all five $J$. Width at most nine fails raw, while width ten can afford at most one unit of grade deficit below nine among its five $W$, since the raw ceiling is 100 and the centered floor is at least 99. The cap allows at most one of the five to have $c<7$. At least three are therefore grade-nine with $c=7$, again too many.
+
+Consider the terminal at a $J$ mark. The original bare eight cannot be local, since its omitted mark has ordinary excess six against the ordinary slack two. A nine or ten from the bare eight has width at most two or four and raw at most 53 or 66, below the centered floors 57 and 67. An eleven has width at most six, $r\ge5$, and $z\ge2$ by the marked cap. Its raw ceiling $79-z$ and centered floor 77 require width six, $z=2$, and four $W$ all of grade nine. The cap $\delta'\le2$ permits at most one of those to have $c\le5$, giving at least three low-good highs. This is impossible. The order thirteen was excluded, so the terminal is a twelve with width eight, four retained lows and four old-low pair swaps.
+
+If $z=3$ at that twelve, $\delta'\le1$ and it chooses five $W$. At most one has $c<7$. Its raw ceiling 89 versus centered floor 86 permits at most one of grade at most seven. At least three have both $c=7$ and grade at least eight, so are low-good. Thus $z=4$ and every terminal chooses all other $J$ and four $W$. For these four $W$, their total grade deficit below nine is at most two, and $\delta'\le4$.
+
+Exactly two chosen $W$ are low-good at every such terminal, and they are the same two for every $J$. At most two are allowed globally. Call a high weak in this argument if it has a nonbare ordinary low edge. If at least three of the four were weak, a weak vertex of grade seven would force the others to have grade nine by the total grade deficit. Each weak grade nine has $c\le4$ and spends at least three in $\delta'$, so two such are impossible. If all weak vertices have grade eight or nine, at least one of the three has grade nine. Weak grade-eight highs have $c\le6$, so the three would spend at least $3+1+1=5$, also impossible. This proves the uniformity.
+
+###### The last low-good type
+
+A type $(8,6)$ in $W$ must be low-good. An ordinary nonbare low append gives a nine or ten with at most two or four highs, failing raw. At eleven its retained count is at least four, forcing $z\ge2$. Width at most six then gives raw at most 77, below the centered floor 78. At twelve it retains at least three old lows and needs $z\ge3$. Width at most seven fails raw, so there are eight highs. For $z=3$, the cap gives $\delta'=0$ and the centered floor 87 allows at most two units of grade deficit. Thus at least four of the five $W$ are low-good with $c=7$ and grade at least eight. For $z=4$, the allowance is $\delta'\le3$ and total grade deficit at most one. At least two of the four $W$ are weak, with at least one of grade nine. That grade-nine high costs at least three and the other weak high at least one, exceeding the cap.
+
+For $z=5$ the twelve at the append has exact raw degree 87 and zero excess off center. It chooses all five $J$ and three grade-nine $W$. Take a $J$ terminal, which chooses the four other $J$ and the two globally low-good $W$. The exact twelve chooses its mark and the four other $J$, so it cannot also select either of the two common low-good $W$. Otherwise there are five common low-good entrants across four swaps. Thus each of its three grade-nine $W$ must be weak, spending at least nine in $\delta'$, beyond the cap six.
+
+At thirteen the append retains at least two old lows, needs all five $J$, and has width at most ten. It cannot use width nine or smaller. Width ten permits at most one selected $W$ with $c<7$ and at most three units of grade deficit from its five $W$. Thus at least three of them have $c=7$ and grade at least eight, again impossible. This exhausts possible terminals and proves low-goodness of $(8,6)$.
+
+###### The isolated terminals cannot coexist
+
+Any two $J$ terminals choose each other's marks and share the other three $J$ and the two fixed low-good $W$. Each of these five is a low-good entrant, so at least one of the four discarded old lows forces excess in the receiving terminal. Every isolated terminal therefore needs at least one unit of off-center excess allowance. Its raw ceiling is $88-g$, where $g$ is the total grade deficit below nine on its four $W$, and the centered floor is 86. Consequently $g\le1$.
+
+The two weak $W$ chosen by each such terminal both have grade at least eight, and at least one has grade nine. A weak grade nine has $c\le4$ and spends at least three in $\delta'$. A weak grade eight has $c\le5$ by low-goodness of $(8,6)$ and $(8,7)$, so spends at least two. If both weak highs are grade nine their cost is still larger. Their total cost at least five contradicts $\delta'\le4$. Thus five isolates are impossible.
+
+Combining the isolate and mixed exclusions, every configuration with exactly five eight-spoke highs at maximum bare degree nine and either independence consists of five bare high leaves.
+
+###### Possible leaf pairs and outside mates
+
+Every leaf uses a twelve with at least three peer leaves, from the same cap at $j=0$. Two bare leaf pairs would leave one attached leaf whose terminal can select at most two peers, one per pair. Thus there is at most one bare leaf pair. If there is a pair, every attached leaf selects both other attached leaves and one of the paired endpoints. Its old mate is retained, so the three attached leaves have distinct outside mates. If there is no pair, a terminal at a leaf with $m$ leaves on its mate can select at most $5-m$ peers, hence $m\le2$.
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
