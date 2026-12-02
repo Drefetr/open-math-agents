@@ -18092,7 +18092,7 @@ This excludes the last possible width-four terminal. Every remaining five-$X$ te
 
 **Width two or three.**
 
-The only width lists, up to relabeling, are $(3,3,3,3,3)$, $(2,3,3,3,3)$ and $(2,2,3,3,3)$. A width-two mark uses $AAAA$ for its four positive choices, and a width-three mark uses one of $AAA,AAC,AAD,ACR$. All have zero low excess allowance. The replay classifies width lists separately. Lean proves that feasible column lists have a sorted replay trace, both for each type and for the loop across types with reserved slots and residual pair capacities. The concrete bridge takes support membership, encodes its five bits, and adds exactly one zero mask per passive. The canonical row permutations and the high-cut enumeration still require formal completeness proofs. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py) · [One-type column completeness](Order67MembershipReplay.lean) · [Outer type loop](Order67TypedMembershipReplay.lean) · [Support membership and passive padding](Order67SupportMembershipReplay.lean)
+The only width lists, up to relabeling, are $(3,3,3,3,3)$, $(2,3,3,3,3)$ and $(2,2,3,3,3)$. A width-two mark uses $AAAA$ for its four positive choices, and a width-three mark uses one of $AAA,AAC,AAD,ACR$. All have zero low excess allowance. The replay classifies width lists separately. Lean proves that feasible column lists have a sorted replay trace, both for each type and for the loop across types with reserved slots and residual pair capacities. The concrete bridge takes support membership, encodes its five bits, and adds exactly one zero mask per passive. Lean also constructs the lexicographically least row masks under width-preserving mark relabeling. The high-cut enumeration still requires a formal completeness proof. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py) · [One-type column completeness](Order67MembershipReplay.lean) · [Outer type loop](Order67TypedMembershipReplay.lean) · [Support membership and passive padding](Order67SupportMembershipReplay.lean) · [Canonical marked rows](Order67MarkedRowOrbit.lean)
 
 1. For each list, assign to each mark the indicated number of other $X$. Keep the lexicographically least representative under permutations preserving the width list. Fix the positive profile at each mark. Within each positive type, enumerate a sorted multiset of nonzero five-bit incidence columns, with total column count at most nine across the four types. Each bit represents selection at the corresponding mark. The column sums fill each profile quota, and all unfilled labels are passive. Each assignment is represented up to permutations within types and among passives. At a directed choice between marks, use the upper bound of two on common low-good choices, counting $X$ and the positive types $A,C$.
 2. For each incidence matrix, enumerate the triangle-free bare high cuts using the degree and crossing rules of the earlier no-$Y$ replay. Co-selected labels are nonadjacent, both old highs at each mark are selected and every omitted high has exactly two crossings at a width-two mark. At a width-three mark impose the corresponding profile's crossing bounds, including exact crossings at its center and the directed-difference equality with any width-two support. The degrees at $X$ and all used positives are exact. Edges between two passive highs affect none of these tests and are deferred.
@@ -19236,6 +19236,103 @@ Run `python -BS Order67FourteenHighSixXSevenUsedMixedGradeNine.py` for mixed $R,
 | Two $R$, narrow | 113,960 | 23,225 | 59,769 | 59,769 | 372 | 0 |
 
 Every replay passes its asserted counts. The union condition excludes all labels surviving individual tests in both narrow modes. Combined with the preceding argument for at least three, this proves that if exactly seven generic highs are used, each has grade at least ten.
+
+##### All seven used highs have grade ten
+
+The six marked $X$ twelves keep both old high neighbors and six old lows, and each chooses six highs. Of the eight positive-deficit generics, seven are used and the remaining $q$ is never chosen. In particular $q$ misses all $X$ in the bare high graph. Here no used grade nine exists. As before a selected generic cannot have grade at most eight, so every used generic has grade at least ten. The only possible degree-eleven types are $C=(11,6)$ and $P=(11,5)$. At grade ten the possible types are $A=(10,7)$, $D=(10,6)$ and $T=(10,5)$: deficit four cannot be used at width at most four (there is a second positive), or at width five (the passive gets at most one crossing).
+
+Write $h=h(q)$, $w=\min(4,8-c(q))$, and $e=e(X)$ for the number of bare $X$--$X$ edges. The one-passive weighted bound in the previous note marks all used generics and $X$ and charges independent of how often $q$ may be chosen at some other terminal. The coarse lower estimate $94+7\#C+13\#P+2\#T$ excludes a used $P$ and gives at most one used $C$.
+
+**The passive incidence correction excludes a used C.**
+
+If a row chooses $u_i$ generics of which $a_i$ are $q$-neighbors, then its passive high shortage is $\sigma_q(i)=\max(0,2-a_i)$. Thus the number $u_i-a_i$ of chosen nonneighbors of $q$ is at most $u_i-2+\sigma_q(i)$. Put $B=\sum_X(u_i-2)$. Every one of the $7-h$ nonneighbors is used, hence
+
+$$B+\sum_X \sigma_q(i)\ge7-h.$$
+
+There are $B+2e$ nonold choices since the total old generic incidences at $X$ are $12-2e$. Consequently the combined contribution of the passive shortages at $X$ and the nonold generic deficits is at least $7-h+2e$.
+
+If $C$ is used and $b(q)\ge10$, marking all eight generics gives baseline at least $48+7(7)+14=111$, contradicting the retained ceiling 106. So $b(q)\le9$. The baseline for marking $X$ and the seven used generics is at least $104+3\#T$ before the passive correction. That correction is at least $h(w-2)-\#T$, since only $T$ has deficit above two. By the previous inequality the total is at least
+
+$$111+2\#T+h(w-3)+2e.$$
+
+For $b(q)\le9$ we have $w\ge\min(4,\max(1,h-1))$. The term $h(w-3)$ is at least $-4$ for $h\le2$, at least $-3$ for $h=3$ and nonnegative for $h\ge4$, so this total is always above 106. There is no used $C$. There is no actual degree eleven at all: the only remaining possibility would be passive $q$ of that grade, and then all eight generics have grade at least ten and again violate the full marked baseline (at least 111).
+
+**Sharpened budget and auxiliary A equality.**
+
+The used types are now exactly among $A,D,T$, and all row high grades are 60. Hence no row has high or low excess. Each $D$ has weighted base at least eight without grade eleven, since its bare ten through four highs has raw at most 70 below $63+8$ and later orders have auxiliary baseline at least zero before old weights. Every used $T$ is a $q$-neighbor: a width-five use has deficit three and needs at least one crossing at $q$, and a width-four use must be $A,T$ of deficit four and needs two; narrower uses exceed the cap. Let $d_{\rm out}$ denote the number of used $D$ missing $q$, and $t$ the number of $T$.
+
+Put $\rho=\sum_{p\not\sim q}(\text{number of X rows selecting }p-1)$, summed over the used nonneighbors, and let $\eta$ be the sum of $\delta_p-1$ over chosen nonold generics. Let $\nu$ sum the nonnegative integer surcharges of used generic marks above their own baseline plus old generic weights. Since $a_i\le2$ in every row, the summed passive shortage and nonold deficit are exactly $7-h+\rho+2e+\eta$. The used baseline is $97+\#D+3t$ with passive correction $h(w-1)-\#\{D\sim q\}-2t$. Therefore
+
+$$104+d_{\rm out}+t+h(w-2)+2e+\rho+\eta+\nu\le106. \tag{*}$$
+
+At a used $A$, equality in its own charge bound requires a seven-high XII retaining all old highs and five old lows, with all four new highs of type $X$. In detail the bare ten and XI fail raw as they have at most three and five highs (raw $65$ and $80$, below $63+8$ and $74+7$); the XIII base is at least five. At XII the base four needs $r=5,t=7$, unless losing an old high spends its extra four units on a weight four. All active old weights are at most three. If the weight-four passive is lost, $(*)$ gives $h\le1$. If $q$ is old at $A$ in this case then its only high neighbor is the omitted mark $A$. Losing it would incur an additional passive shortage two, precluding equality. Thus all old highs are retained. A positive-deficit entrant also incurs a surcharge, so all four entrants must be $X$, via two distinct original-low swaps.
+
+Let $x_A$ be an $A$'s old $X$ count. If $x_A\ge3$, such an equality terminal needs at least seven $X$ and is impossible. At an old owner $X$ of width $k$, the owner chooses $A$, and its high support shares at least $x_A+4+k-6=x_A+k-2$ low-good $X$ with an equality terminal at $A$. The chooser has zero low allowance and the $A$ terminal uses two swaps, so the intersection may have at most two. In particular an $A$ old at any width-four or width-five owner incurs at least one surcharge. So does an $A$ with $x_A=2$ and a width-three old owner. These surcharge arguments also work with full marking when all types are $A,D$, since all old weights are then at most two.
+
+**No width-five row.**
+
+If the mark $a$ has width five, all other widths are at most three by the zero allowance overlap, and any width-three row chooses $a$ (omitting it would share three $X$ at the chooser $a$). All $X$ edges involve $a$, so $e$ is one or two. Every other $X$ is selected at $a$. Each omitted generic has at most two old $X$, since all its old $X$ are in that chosen set unless it is old at $a$, which would require its retention. The sole generic chosen at $a$ has old $X$ count one if $e=1$ (the mark $a$ itself), or zero if $e=2$. Thus every used label has at most two old $X$.
+
+Let $z$ count width-two rows. There are $16+z$ chosen generic occurrences, and at most 11 chosen $q$-neighbor occurrences (at most one at $a$ and two elsewhere), so $\rho\ge h+z-2$. Also the at most $2h$ old $X$ incidences at $q$-neighbors force at least $12-2e-2h$ choices of nonneighbors, hence $\rho\ge5-2e-h$.
+
+If $w\ge2$, then $(*)$ forces $e=1,\rho=0$. The old-incidence bound then gives $h\ge3$, but the occurrence bound $h\le2$. If $w=1$ and $h\le1$, the number of $q$-neighbor choices is at most $6h$, so $\rho\ge9-5h$ and $(*)$ fails. If $w=1,h=3$, then $q=A$ of grade ten, and full marking gives baseline at least 104 before nonold choices. Here there are $(4+z)+2e\ge6$ nonold choices, also impossible. The remaining possibility is $w=1,h=2$, with
+
+$$2e+\rho+d_{\rm out}+t+\eta+\nu\le4.$$
+
+For $e=2$ we have $\rho=0,z=0$, hence five width-three rows. The two bare neighbors of $a$ in $X$ are leaves of the star of all $X$ edges. The four entrants at $a$ are its chosen generic and the three $X$ other than $a$ and those two leaves. At least one of its two discarded-low swaps pairs two of those three $X$. At the third $X$ the width-three support chooses $a$ and cannot choose its two leaves or its own mark. It must choose both members of the pair, overfilling the paired discarded low at zero allowance.
+
+For $e=1$ we have $\rho\ge1$, and $\rho+d_{\rm out}+t+\eta+\nu\le2$, so $z\le2$. Total old generic incidences ten and old counts at most two imply at least three double-owner used labels. No $T$ is a double owner, since it can be used only at $a$. An $A$ that is a double owner has surcharge at least one unless both owners have width two. A double-owner $D$ outside $N(q)$ costs one in $d_{\rm out}$.
+
+- If $z=0$, at most one of the two $q$-neighbors is $D$. Two $D$ neighbors would make every width-three choice fail, because $AAA$ would see neither, while a deficit-four $AAD$ would see at most one. Thus at least two of the double owners incur a surcharge or outside-$D$ cost, exceeding the slack along with $\rho\ge1$.
+- If $z=1$, the exact width-two row makes both $q$-neighbors $A$, and every double-owner $A$ has an old width-three owner. All three doubles contribute, again too many.
+- If $z=2$, the bound $\rho\ge2$ leaves no other slack and forces all used labels to be $A$. The two width-two marks can account for at most two doubles with both owners of width two (four old positions altogether). At least one of the three doubles has an old width-three owner and positive surcharge.
+
+This eliminates width five.
+
+**At least one narrow, and h equal to two or three.**
+
+If all rows have width four, every choice between distinct $X$ marks is reciprocal (an asymmetric choice shares at least three $X$ at zero allowance). Their one-other omissions consequently form three reciprocal pairs. Any two $X$ are co-selected by some row in a third pair, proving $X$ is independent. All generic choices are old, every used label has old count one or two, and the sum twelve among seven labels gives five doubles. Then $\rho\ge5-h$ and every used $A$ has a surcharge. With $d_{\rm in}=\#\{D\sim q\}\le h$, $(*)$ gives the lower bound
+
+$$104+d_{\rm out}+t+h(w-2)+(5-h)+(7-\#D-t)\ge116+h(w-4).$$
+
+For $w$ equal to one, two or three the grade bound gives $h\le3,4,5$, respectively, making this at least 107, 108 or 111. For $w=4$ it is 116. This excludes all-width-four.
+
+There is thus a width-two or width-three row, and no width-five row. Let $s$ count width-three plus twice width-two. If $b(q)=10$, mark all fourteen highs. With no old $X$, the passive has at most seven high neighbors and hence $c(q)\ge3$. At $c(q)=3$ or $4$, its own baseline is at least $4c(q)-25$, by the retained-low and high-count bounds at orders ten through thirteen. Its old-incidence term at the other marks is $4(10-c(q))$, since its deficit is at least four and the old weight is capped at four. Its total coefficient is at least 15, giving $48+7\cdot7+15=112>106$. Thus $q$ must be $A,D$ or $T$ in the full-marking calculation. The base is $104+\#D+3\#T$, counting all eight generic highs, before nonold selections and surcharges. Thus $s+2e+\#D+3\#T\le2$, with $s\ge1$. We have $e=0$, at most one $D$ and no $T$, and at least four width-four marks. Their at least eight old generic incidences require at least four distinct labels (any label chosen at width four has at most two old $X$). At least three are $A$ with surcharge, contradicting the full marked bound. So $b(q)\le9$.
+
+The lower bound $w\ge\min(4,\max(1,h-1))$ now makes $(*)$ impossible for $h\ge4$, or for $h=3,w>2$. If $h=0$, every row has passive shortage two and no narrow row can fit its deficit at least three. If $h=1$, a narrow is width three, must choose the sole $q$-neighbor and must have profile $AAA$ to afford shortage one. So the sole mate is $A$, and every narrow selects it. At most two width-four rows can choose this $A$, since they pairwise have at least two common $X$ plus $A$ at zero allowance and must omit one another. Hence total $q$-neighbor choices are at most $s+2$, and $\rho\ge(12+s)-(s+2)-6=4$. Equation $(*)$ allows at most three when $h=1$. This excludes degree one.
+
+The remaining projections have $h=2$ or $h=3,w=2$, all rows of widths two to four and at least one narrow. The exact projection replay may use $w=1$ optimistically at $h=2$. Both modes still use only $A,D,T$ of grade ten for the seven used labels.
+
+**Enumerating the generic high graph.**
+
+First generate all unlabeled triangle-free graphs on seven vertices. Starting from the empty graph, insert a vertex with an arbitrary independent subset of existing vertices as its neighborhood. Every triangle-free graph has a predecessor under deletion of one vertex, and the deleted neighborhood is independent. For a relabeling-invariant key, start with degree (and any fixed distinguishing label), then refine each vertex's color using the multiset of neighbor colors, keeping old colors as the primary key. All isomorphisms preserve these colors. Take lexicographic minimum of the row masks over permutations within each final color class. The only skipped permutations are within a class of pairwise interchangeable twins, since each transposition there is an automorphism. The resulting atlas has 107 graphs. The numbers of graphs on one through seven vertices are $1,2,3,7,14,38,107$.
+
+Adjoin the distinguished passive to every independent subset of size $h$ and minimize under relabeling preserving this distinguished vertex. The passive is last by its initial color, which stays last under refinement. This covers every bare generic projection. For the seven used vertices assign high degrees $3,4,5$ as the respective types $A,D,T$. Each projected preexisting degree is a lower bound, and the difference $x_p$ is its number of old $X$. No $T$ is allowed outside the passive neighbors. If any $T$ exists, at least one active $A$ is adjacent to $q$, as above. The old stub total is even and at most twelve, and $e=(12-\sum_p x_p)/2$ because the six $X$ have total degree twelve. Remaining allowed surcharge is
+
+$$\ell=2-d_{\rm out}-t-h(w-2)-2e.$$
+
+Reject a negative $\ell$, or where the minimum $\rho\ge\sum_{p\not\sim q}\max(0,x_p-1)$ and at least one unit of $\nu$ at each $A$ with $x_A\ge3$ already exceed $\ell$. Retain one typed representative per isomorphism preserving passive and assigned degrees, using the same refinement and relabeling key. Permuting typed labels is harmless because all future components span every permitted placement of their old stubs.
+
+**Generic supports and exact $X$ cuts.**
+
+Generate candidate generic parts of each row with size two, three or four, independent in the known generic graph, and of low deficit at most four. Their width is $k=6-$size. Any selected generic must have $x_p\le6-k$, since none of its old $X$ can be chosen. Equality forces the mark to be an old $X$ at that generic, so at most two selected generics can have this equality. The passive receives exactly the number of its neighbors in the chosen generic part. It cannot get more than two in an exact-grade row. For another omitted generic, overestimate the number of chosen-$X$ crossings by $\min(k,x_p)$ and see that its projected minimum shortage fits the deficit cap; any known crossing count already above two is excluded. These are necessary tests.
+
+The aggregate multiset of six rows must contain a narrow, choose every used generic at least once and each label at least as many times as its $x_p$. The sum of forced-old occurrences for a label is at most $x_p$. An $A$ forced old at width $k$ with $x_A+k>4$ adds one to the minimum surcharge for that label, counted once alongside any $x_A\ge3$ surcharge. The number of nonneighbor occurrences at full aggregate equals $7-h+\rho$, so together with those charges cannot exceed $7-h+\ell$. At an intermediate multiset, include each nonneighbor's outstanding minimal use in that sum. At most two width-four rows choose a given $A$: any two such rows share $A$ and at least two $X$, hence cannot choose each other's marks at zero low allowance. Since a width-four mark can omit just one peer, no such family of size three exists. These tests depend on the multiset only. Sorted repetition of candidate indices enumerates all multisets.
+
+For every remaining typed graph, complete the six degree-two $X$ via paths, isolated vertices (paths of size one) and cycles of length at least four. Each path has its two missing-edge stubs assigned to the correct generic quota. The passive never receives one. Sorting components and putting their ends in fixed order loses at most the choice of labels of the $X$: a path's orientation may be reversed. An isolate must have two distinct nonadjacent external endpoints to avoid a bare triangle, and a path of size two must have distinct external endpoints. Paths of at least three vertices can use the same endpoint twice. These exhaust all degree-two bare shapes and possible triangles involving $X$.
+
+At each complete graph enumerate every six-high support with the candidate generic parts, and complete with any $k$ of the six $X$. Test bare independence, high target two (no excess), and deficit plus shortage at most four. For each omitted $X$ mark keep only supports containing both its old neighbors. The global crossing calculation including the mark is valid for such a support since the mark's two old neighbors give exactly target two (and it is omitted). Every actual marked family would now have a nonempty domain at every $X$. Both modes exclude every candidate through these individual domain tests.
+
+**Replay outputs.**
+
+Run `python -BS Order67FourteenHighSixXSevenUsedGradeTen.py` for both degrees, or pass `2` or `3`. Its SHA-256 is `db6bcddf195d4494567803c86da58279a1afe37e3c4c89ad967326f112bc059e`. [Grade-ten replay](Order67FourteenHighSixXSevenUsedGradeTen.py)
+
+| Passive high degree | Generic shapes | Typed | Feasible aggregate | Full X completions | All local |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 700 | 218 | 8 | 992 | 0 |
+| 3 | 527 | 54 | 4 | 414 | 0 |
+
+This excludes the grade-ten case with exactly seven used highs. Together with the previous grade-nine restrictions and the exclusion of eight used highs, at least two of the eight other highs are omitted by all six terminals when there is no further eight-spoke high.
 
 #### Restrictions with exactly seven $X$
 
