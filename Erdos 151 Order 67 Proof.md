@@ -23004,6 +23004,34 @@ python -BS order67_ten_eight_replay/five_attached_doubles.py 13 1
 python -BS order67_ten_eight_replay/five_attached_doubles.py 13 2
 ```
 
+###### Excluding five distinct outside mates
+
+Suppose the five leaves have five distinct mates. A marked twelve chooses three or four peer leaves. If every row chooses four, each keeps its own mate and chooses two of the four unassigned $W$. Every selected grade-nine unassigned high with bare high degree at most two is low-good. At degree three the same holds at independence twelve. At independence thirteen such a chosen high must have a bare neighbor among the mates. Otherwise it sees all three of the other unassigned highs bare and cannot be chosen alongside any of them. Its hypothetical ordinary nonbare low append would have to retain its three high neighbors and choose all five leaves at a thirteen, by the same packed bound as for double mates. The selected leaf of its old mate makes this impossible. Thus every degree-three unassigned high used in a four-peer row is also low-good.
+
+For a four-peer row, the three chosen $W$ spend at most three in excess deficit $\sum(7-c)$, after charging their mandatory deficit units. Two unassigned choices both of degree at least four would spend at least four in this excess deficit. Thus every row has a low-good unassigned choice. Two such rows choose each other's marks and already share three peer leaves, so their low-good unassigned choices must be distinct. Five distinct choices cannot fit among four unassigned highs. There is consequently a row with three peer leaves.
+
+Root at such a row. Its four chosen outside highs include its own mate and may include the mate of its omitted peer. If it retains only its own mate, the omitted peer has no high crossing, using the two shortage units left after the mandatory deficit four of the chosen $W$. Thus all four chosen $W$ have $c=7$ and all omitted $W$ have exactly two high crossings. The cut has chosen degrees $(1,2,2,2)$, with the mark's mate first. For the omitted side list the omitted peer's mate, the three chosen peers' mates and the one unassigned high. Its cut degrees are $(2,1,1,1,2)$.
+
+If the rooted row chooses both its own mate and that of its omitted peer, the omitted peer has one high crossing and there is one unit left for excess selected deficit and omitted $W$ shortage. The nominal chosen cut degrees are $(1,1,2,2)$ and the nominal omitted cut degrees are $(1,1,1,2,2)$, with the three chosen peers' mates first. Either one nonzero omitted degree is decreased by one, or one chosen degree increases by one. The two retained mate positions have different roles, so both are considered separately for the increase. In each case all edges outside the cut lie inside the five omitted vertices, and all omitted-side triangle-free completions are included subject to the mate degree bounds.
+
+The replay takes cut representatives under permutations preserving these roles and the rooted row. For each completion it keeps one representative per orbit of its cut stabilizer, then takes exact low labels up to the remaining stabilizer. The rooted four $W$ and all the mates have grade nine. All other vertices in $W$ range over the low labels consistent with grade six through nine and at most seven low bare spokes. Compare the local terminal domains against the general replay at joint labels. The joint screen keeps the specified root, all five marked twelves, and a maximum with their mutual overlap bounds. The common-low step then uses the broader domains containing every such joint family.
+
+| Independence | Mates in the root | Cut representatives | High graphs | Exact low labels after structural precheck | Locally admissible labels | Joint with maximum | Common-low survivors |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 1 | 6 | 399 | 20 | 11 | 2 | 0 |
+| 12 | 2 | 44 | 3,347 | 5,406 | 477 | 123 | 0 |
+| 13 | 1 | 6 | 399 | 20 | 11 | 2 | 0 |
+| 13 | 2 | 44 | 3,347 | 5,406 | 477 | 19 | 0 |
+
+This excludes five distinct mates and completes the exclusion of exactly five eight-spoke highs at either independence and maximum bare degree nine. Together with the exclusions of the larger counts at independence thirteen, there can be at most four eight-spoke highs at that independence and maximum bare degree. [Distinct-mate replay](order67_ten_eight_replay/five_attached_single.py)
+
+```text
+python -BS order67_ten_eight_replay/five_attached_single.py 12 1
+python -BS order67_ten_eight_replay/five_attached_single.py 12 2
+python -BS order67_ten_eight_replay/five_attached_single.py 13 1
+python -BS order67_ten_eight_replay/five_attached_single.py 13 2
+```
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
