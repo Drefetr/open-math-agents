@@ -22251,6 +22251,47 @@ python -B order67_ten_eight_replay/nine_eights.py --solver cadical195
 python -B order67_ten_eight_replay/nine_eights.py --solver glucose42
 ```
 
+#### Eight eight-spoke highs at maximum bare degree nine
+
+##### At least one leaf
+
+Assume fourteen highs, ordinary independence thirteen, maximum bare degree nine, and exactly eight eight-spoke highs, at least one an eight-spoke leaf. This scope uses the same mandatory rank, purity, directed overlap, common-low and private-pair facts as the published nine-eight-spoke leaf argument. There are now six outside highs. Use the six-vertex triangle-free atlas, quotient attachments by each outside graph's automorphisms, assign every allowed low label, then quotient the typed graph again. The outside labels are bounded as before by $0\le c\le7$ and $6\le h+c\le9$. The enumeration covers paired leaves as well as leaves with outside mates and possible bare-isolated marks.
+
+There are 47,641 canonical bare projections. The optimistic outside labels leave 275. Their 1,031,232 exact labels contain 1,187 accepting label positions, with 1,063 canonical typed residues. Of those, 1,036 have only leaves and 27 also have an eight-spoke isolate. Exactly 128 residues admit a family of terminals under the directed overlap conditions and the low-good tests. Common-low propagation permits 35 of those. All 35 have only leaf marks, so the targeted ordinary-high append and private-pair constraints apply to every residue, with six outside vertices. The counted formulas use the same cap on physical lows and the same marked and maximal support constraints as the nine-eight-spoke case. CaDiCaL and Glucose agree on the formula sizes and return UNSAT for all 35.
+
+Consequently, if there are eight eight-spoke highs at this frontier, all eight must be bare high isolates. [Eight-eight-spoke leaf replay](order67_ten_eight_replay/eight_leaves.py)
+
+```text
+python -B order67_ten_eight_replay/eight_leaves.py leaves --solver cadical195
+python -B order67_ten_eight_replay/eight_leaves.py leaves --solver glucose42
+```
+
+##### All eight are bare high isolates
+
+Suppose the eight eight-spoke highs are all $J=(8,8)$, with six other highs $W$. Each grade-nine $W$ has at least two bare high neighbors in $W$. Therefore at most four grade-nine highs can be selected independently. Whenever four are selected, all four meet both remaining $W$ by bare edges, contributing total excess at least four there.
+
+At a marked $J$, a terminal reached from the bare eight has $t\le2(n-8)$ chosen highs, centered excess at least $14-n$, and raw grade at most $5n+3t+d$, where $d\le4$ counts chosen grade-nine highs. The bare eight fails the ordinary excess budget. At nine the cap is 53 below $52+5$, and at ten it is 66 below $63+4$. At eleven reaching $74+3$ requires six highs and four grade-nine highs. Their further excess at the two omitted $W$ defeats that equality. At twelve through seven highs the raw cap is 85 below $84+2$. At thirteen through nine highs the cap is 96 against $95+1$, with equality possible only with four grade-nine highs. Their further excess defeats equality again. Thus any terminal must be a twelve with eight highs or a thirteen with ten highs.
+
+The bare eight at a fixed $u\in J$ dominates $G-u$. A missed low would form an independent set of nine lows. Appending a missed high would make nine with one high. Its successors at twelve or thirteen have at most seven or nine highs, respectively, which the raw argument excludes. The eight low anchors have ordinary degree at most twelve in $G-u$, since they formerly saw $u$. The 58 outsiders and degree sum at most 96 therefore require at least $116-96=20$ ordinary privates.
+
+There is no nonadjacent private pair involving a low. Swapping it would produce nine with at most one high and could not reach the required high width. There is also no independent private triple, which would produce ten with at most three highs and successors with at most seven or nine at twelve or thirteen. Every private fiber is triangle-free, since its common anchor and a triangle would give a $K_4$, and has ordinary independence at most two.
+
+Every $J$ is low-good. If an ordinary nonbare low were adjacent to it, that low would miss the bare eight and yield a low independent nine. In a private fiber at a low anchor, a low-good high holder has a bare edge to the anchor and is therefore ordinarily nonadjacent to all other holders. A fiber with two such high holders has no third holder by the mixed-pair and triple exclusions. With one low-good high holder there can be no lows, and the remaining high holders form a clique of size at most two. A gain above two then requires two high holders outside $J$. With no low-good holder and one private low, the high holders must all meet that low, hence are independent and number at most two. With two or more private lows, they form a clique and no high holder can meet both without creating a triangle in the fiber. With only highs outside $J$, a triangle-free fiber of independence at most two has size at most five.
+
+In all cases the surplus above two is at most three-fifths per high holder outside $J$. There are at most six such holders across all fibers. The upper private count is $16+\lfloor3\cdot6/5\rfloor=19$, contradicting the lower count 20. This excludes eight isolates. Including the leaf-bearing cases and the preceding bounds, at most seven highs can have eight low bare neighbors in this scope. [Lean private-fiber weight bound](Order67PackingArithmetic.lean)
+
+##### At most six eight-spoke highs if all are bare high isolates
+
+Assume maximum bare degree nine and ordinary independence twelve or thirteen, with every eight-spoke high a bare high isolate. The preceding arguments give at most eight at either independence. The eight-isolate count applies at independence twelve as well, where the order-thirteen terminal is unavailable. It remains to rule out exactly seven such isolates $J$.
+
+There are seven other highs $W$. In an independent high support with $a$ grade-nine choices, each of these choices sends at least two bare edges to the omitted $W$. Their bare excess away from the mark is at least $2a-2(7-a)$. If $a\ge4$ this gives $a-E_H\le2$, and if $a\le3$ we still have $a-E_H\le3$. The adjusted raw bound $5n+3t+3$ and the centered excess at least $14-n$ are the same as for eight isolates. From a marked bare eight, any terminal in the graph without its mark retains at least three original bare neighbors of the mark, so is also terminal in the whole graph. It must reach eight highs at twelve or ten highs at thirteen. Consequently the same domination and private-fiber bounds apply.
+
+Write $q_x$ for the private fiber size at a low anchor $x$, and $d_x$ for its number of high holders with an ordinary nonbare low edge. We have $\sum_x q_x\ge20$, each $q_x\le2+3d_x/5$, and $\sum_xd_x\le7$. The high holders in a fiber are triangle-free and have no independent triple, so $d_x\le5$. If all $d_x\le4$, integrality gives $q_x\le2+d_x/2$, hence $\sum_xq_x\le19$. Thus one fiber has $d_x=5$. It consists of five high holders with a nonbare low edge, and the other two such holders must belong to a single size-three fiber to supply the remaining unit above 19. In particular every member of $W$ is a high holder with a nonbare low edge and belongs to one of these two fibers. [Lean fiber equality](Order67PackingArithmetic.lean#L237)
+
+The five high holders in the first fiber form an ordinary five-cycle. Degree at least three gives three independent neighbors. Degree at most one gives at least three nonneighbors, two of which are nonadjacent and yield an independent triple with the vertex. Thus their graph is two-regular and triangle-free. No two high holders within either fiber can be bare-adjacent, since they share their ordinary low anchor. A grade-nine high in the five can have at most two bare high neighbors in the other fiber. A grade-nine high in the pair can also have at most two bare high neighbors, because its bare neighbors form an independent subset of the ordinary five-cycle.
+
+Any grade-nine high of bare high degree at most two is low-good here. A nonbare ordinary low neighbor would append to its bare nine. At orders ten through thirteen, this set and its successors have at most $2,4,6,8$ highs, respectively, giving raw ceilings $58,71,84,97$. The original grade-nine mark retains at least $9-(n-10)$ of its old bare neighbors, making any terminal outside the mark terminal in the whole graph. The centered floors are at least $70,80,89,99$, ruling out all ranks. Maximum bare degree nine guarantees at least one grade-nine high, contradicting the classification of all $W$ as having an ordinary nonbare low edge. Thus at most six eight-spoke highs are possible when all are bare high isolates.
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
@@ -22891,6 +22932,20 @@ Run `python -BS Order67FifteenHighFiveNinesThreeNeighbors.py` to check the proje
 
 The last three-neighbor case is excluded. A six-spoke grade-nine high cannot occur when exactly five highs have grade nine.
 
+#### Excluding five grade-nine choices at the unique six-spoke mark
+
+Use order 67, fifteen highs, ordinary independence ten and maximum bare grade nine. Exactly six highs have grade nine, of which only $a=(9,6)$ has six low bare spokes. Use the established $c\le7$, absence of $(9,7)$, purity of $a$ and $(9,5)$, and the local effective floors 52 and 63 at orders nine and ten. Denote ordinary and bare degrees by $d$ and $b$. A low-good high has no nonbare ordinary edge to any low.
+
+We exclude a terminal of the bare nine at $a$ choosing all five of its grade-nine peers $S$. These five are ordinarily independent. The normalized $a$-terminal keeps all three old high bare neighbors, which thus belong to $S$, and five of its six old low bare spokes. Write $x,y$ for the two new high entrants, and $\lambda$ for the discarded old low. The other nine highs form $W$. The raw bound is $B\le25+5\cdot9=70$ and the marked excess is six, so every other excess (high or low) totals at most one. Thus each member of $W$ has at most two bare contacts to $S$, except for at most one triple. In particular the total bare high degree of $S$ is at most $3+2\cdot9+1=22$. Each member of $S$ has high degree at least four, since none is $(9,6)$ or $(9,7)$.
+
+Every member of $S$ with $c\ge4$ is pure. Indeed it has at most one grade-nine bare high neighbor ($a$), and no possible nonbare ordinary grade-nine neighbor since $S$ is independent and $a$ pure. Appending a nonbare ordinary extra to its bare nine gives at most six highs, at most one of grade nine, and hence $B\le69<63+7$. An entrant $x$ or $y$ with $c\ge3$ is low-good: an extra ordinary low appended to its bare nine selects at most six highs, all lower grade, so $B\le68<63+7$. At most one of $x,y$ has $c\le2$, since both would need bare high degree at least seven each and the other three members of S at least four apiece, beyond 22. Thus at least one entrant is low-good.
+
+The bare nine at $a$ dominates because appending a missed outsider would give at most four highs and raw cap 66 against the centered seven. Every nonadjacent pair in any ordinary private fiber would give a ten after one swap. That ten chooses at least four grade-nine highs and retains the three old ones, so it must introduce at least one of $x,y$. Both $x,y$ are private to $\lambda$, so all other fibers are cliques. The low-good entrant at $\lambda$ sees that anchor bare, and therefore ordinarily misses every other holder there. The remaining holders form a clique since an independent triple in the fiber would replace $\lambda$ and give an independent eleven. Thus the special fiber holds at most three. If the three old high anchors were pure, the nine would have at most $5\cdot2+3+3=16$ ordinary privates. The ordinary degree-incidence lower bound is $45-3\cdot9=18$, from 58 outsiders, six low anchors of degree at most thirteen and centered ordinary excess at least seven. At least one old high is impure.
+
+Such an old high $E$ must have $c\le3$ by the purity result. Its high bare degree is at least six, while four more peers need four apiece. Therefore the total high degree of $S$ is exactly 22, $E=(9,3)$, and the other four peers are pure $(9,5)$. The nine W columns are exactly one triple and eight pairs. In particular both $x,y$ see $\lambda$ bare. Any third holder there would miss both ordinarily and give an independent private triple, so the fiber has exactly size two. The old impure high $E$ has exactly two ordinary extras: an extra edge has a triangle witness among the extras, while three ordinary extras include a nonadjacent pair (the link is triangle-free), which appends to its bare nine giving eleven. Consequently $d(E)=11$. The ordinary private count is at least $45-(11+9+9)=16$, and at most $12+2+2=16$ from six low slots, two pure old high slots, and the clique at $E$. The two ordinary privates of $E$ are adjacent, so both are its ordinary nonbare extras.
+
+An ordinary nonbare low at $E$ would append to its bare nine with six highs, at most one of grade nine, and $B\le69<63+7$. Both extras are thus highs in W, since $a$ is pure and $S$ independent. They are nonbare to $E$ and ordinarily miss the other two old members of $S$ by privacy, so their W masks lie within $\{x,y\}$. Every W column has at least two labels, forcing both masks equal to $\{x,y\}$. The common bare neighbor forbids their ordinary adjacency. This contradiction excludes the five-grade-nine terminal.
+
 #### Two six-spoke highs are impossible when exactly six highs have grade nine
 
 Use the order-67 assumptions with fifteen highs, ordinary independence ten and maximum bare degree nine. A high has bare degree at least six. Write $b,c,d$ for bare, low bare and ordinary degree and $\pi$ for purity. A pure high's incident ordinary edges are all bare. A high is low-good if all its ordinary edges to lows are bare. The initial bounds and the triangle exclusion give $c\le7$, exclude $(9,7)$ and show that $T=(9,6)$ and $R=(9,5)$ are pure. Denote $(9,4)$ by $D$ and $(9,3)$ by $E$. Use effective floors 52 at a local nine and 63 at a ten, the ordinary degree cap 13, and the ordinary independent-set enlargement moves that lose at most one old anchor.
@@ -22932,20 +22987,6 @@ Assume now $\theta=0$, so every $w\in W$ is a pair column into $S$. The mates mu
 ##### The remaining grade-nine high with three low spokes
 
 It remains that $S$ consists of three pure $R$ and one impure $E$. The latter has to be impure and be old at both $T$, since neither grade-eight mate has ordinary degree above ten. The two grade-eight mates $p,q$ are bare adjacent and have $c=6$, with respective high bare neighborhoods $\{a,q\}$ and $\{b,p\}$.
-#### Excluding five grade-nine choices at the unique six-spoke mark
-
-Use order 67, fifteen highs, ordinary independence ten and maximum bare grade nine. Exactly six highs have grade nine, of which only $a=(9,6)$ has six low bare spokes. Use the established $c\le7$, absence of $(9,7)$, purity of $a$ and $(9,5)$, and the local effective floors 52 and 63 at orders nine and ten. Denote ordinary and bare degrees by $d$ and $b$. A low-good high has no nonbare ordinary edge to any low.
-
-We exclude a terminal of the bare nine at $a$ choosing all five of its grade-nine peers $S$. These five are ordinarily independent. The normalized $a$-terminal keeps all three old high bare neighbors, which thus belong to $S$, and five of its six old low bare spokes. Write $x,y$ for the two new high entrants, and $\lambda$ for the discarded old low. The other nine highs form $W$. The raw bound is $B\le25+5\cdot9=70$ and the marked excess is six, so every other excess (high or low) totals at most one. Thus each member of $W$ has at most two bare contacts to $S$, except for at most one triple. In particular the total bare high degree of $S$ is at most $3+2\cdot9+1=22$. Each member of $S$ has high degree at least four, since none is $(9,6)$ or $(9,7)$.
-
-Every member of $S$ with $c\ge4$ is pure. Indeed it has at most one grade-nine bare high neighbor ($a$), and no possible nonbare ordinary grade-nine neighbor since $S$ is independent and $a$ pure. Appending a nonbare ordinary extra to its bare nine gives at most six highs, at most one of grade nine, and hence $B\le69<63+7$. An entrant $x$ or $y$ with $c\ge3$ is low-good: an extra ordinary low appended to its bare nine selects at most six highs, all lower grade, so $B\le68<63+7$. At most one of $x,y$ has $c\le2$, since both would need bare high degree at least seven each and the other three members of S at least four apiece, beyond 22. Thus at least one entrant is low-good.
-
-The bare nine at $a$ dominates because appending a missed outsider would give at most four highs and raw cap 66 against the centered seven. Every nonadjacent pair in any ordinary private fiber would give a ten after one swap. That ten chooses at least four grade-nine highs and retains the three old ones, so it must introduce at least one of $x,y$. Both $x,y$ are private to $\lambda$, so all other fibers are cliques. The low-good entrant at $\lambda$ sees that anchor bare, and therefore ordinarily misses every other holder there. The remaining holders form a clique since an independent triple in the fiber would replace $\lambda$ and give an independent eleven. Thus the special fiber holds at most three. If the three old high anchors were pure, the nine would have at most $5\cdot2+3+3=16$ ordinary privates. The ordinary degree-incidence lower bound is $45-3\cdot9=18$, from 58 outsiders, six low anchors of degree at most thirteen and centered ordinary excess at least seven. At least one old high is impure.
-
-Such an old high $E$ must have $c\le3$ by the purity result. Its high bare degree is at least six, while four more peers need four apiece. Therefore the total high degree of $S$ is exactly 22, $E=(9,3)$, and the other four peers are pure $(9,5)$. The nine W columns are exactly one triple and eight pairs. In particular both $x,y$ see $\lambda$ bare. Any third holder there would miss both ordinarily and give an independent private triple, so the fiber has exactly size two. The old impure high $E$ has exactly two ordinary extras: an extra edge has a triangle witness among the extras, while three ordinary extras include a nonadjacent pair (the link is triangle-free), which appends to its bare nine giving eleven. Consequently $d(E)=11$. The ordinary private count is at least $45-(11+9+9)=16$, and at most $12+2+2=16$ from six low slots, two pure old high slots, and the clique at $E$. The two ordinary privates of $E$ are adjacent, so both are its ordinary nonbare extras.
-
-An ordinary nonbare low at $E$ would append to its bare nine with six highs, at most one of grade nine, and $B\le69<63+7$. Both extras are thus highs in W, since $a$ is pure and $S$ independent. They are nonbare to $E$ and ordinarily miss the other two old members of $S$ by privacy, so their W masks lie within $\{x,y\}$. Every W column has at least two labels, forcing both masks equal to $\{x,y\}$. The common bare neighbor forbids their ordinary adjacency. This contradiction excludes the five-grade-nine terminal.
-
 
 Let $u,v$ be the two members of $S\setminus N_b(a)$. Both are pure $R$, and the unique private-pair swap at the bare nine of $a$ has entrants $u,v$. Its discarded low $\lambda$ is therefore bare to $a,u,v$.
 
@@ -22957,47 +22998,6 @@ A nonadjacent pair of low privates at any slot of $J$ would produce nine with at
 
 Together with the sparse-grade-nine bound, exactly six grade-nine highs permit at most one six-spoke degree-nine high. All steps above are analytic.
 
-### The bare-degree envelope at independence twelve
-
-Let $G$ be a $K_4$-free graph of order 67 with no safe fourteen-set, where a safe set contains no triangle and no ambient bare edge. Write $H$ for the fifteen vertices of bare degree at least six and $L$ for the 52 other vertices. For a high $u$, let $b_u$ be its bare degree and $c_u$ its number of low bare neighbors. Use the inherited global ordinary degree bound 13, $9\le\alpha(G)\le13$, and $c_u\le8$ from the predecessor concentration bound. A low has bare degree at most five. The local effective floors at orders eleven, twelve and thirteen are 74, 84 and 95. A local independent set is dominating and has clique ordinary private fibers. An independent set with no local certificate can enlarge by one, losing at most one old vertex and gaining at most two highs. Throughout, $b_u\le\alpha(G)$ because a bare neighborhood is ordinarily independent.
-
-For an independent set of order $n$ with $t$ highs write $B-E$ for its effective bare sum and $\Delta=\sum(8-c_i)$ for the selected high deficits. If an omitted marked high has $r$ selected old low neighbors, then
-\[
-B-E\le 5n+30+t-r-\Delta-\sigma ,
-\]
-where $\sigma$ sums the shortages below two high bare crossings at all omitted highs other than the mark. If additional excess occurs at a low outsider or beyond the high-only excess at another omitted high, it further decreases this cap. Indeed selected lows contribute at most $5(n-t)$, and selected highs give $8t-\Delta$ low incidences plus their high crossings. At the mark $m$, $d_H(m)-(d_H(m)+r-2)_+\le2-r$, and other omitted highs get at most their capped high crossings. The marked allowance before shortages is $D=5n+30+t-r-\Delta-f_n$. It bounds the number of retained old lows with any other bare high contact. The retained-low charge is therefore at least $2r-D$. The sum of these lower charges over any family of marked highs is at most $2|L|=104$ by the retained-low budget. Finally, if $F$ lows are exclusive to one high each, then
-\[
-\sum_{u\in H}c_u+4F\le260.
-\]
-Each such low uses just one of its five possible incidences to highs.
-
-#### No twelve-neighbor high with eight low spokes
-
-This preliminary exclusion holds at ordinary independence twelve or thirteen. If $b=13$, its bare thirteen is maximum and has $t=13-c$ and $r=c$. The cap gives $95\le108-2c$, so $c\le6$.
-
-Suppose $b=12,c=8$. Its bare twelve is local. At independence twelve this is automatic, and at thirteen any enlargement would have at most six highs and retain at least seven old lows, giving effective sum at most $95+6-7=94$. The bare twelve has $t=4,r=8$, and its cap permits $\Delta\le2$. Each possible grade thirteen costs at least two deficits, so the four highs have bare sum at most $4\cdot12+1=49$. Adding the eight low anchors gives $B\le89$, below $84+10$ with centered excess ten. This excludes $(12,8)$ and implies $c=8\Rightarrow b\le11$ at both independence values. Together these bounds give the preliminary envelope $b\le11+(8-c)$.
-
-#### No twelve-neighbor high with seven low spokes at independence twelve
-
-Assume now $\alpha(G)=12$. Let $P$ be the type $(12,7)$ and suppose $u\in P$. Its bare twelve chooses five highs and seven lows, with $\Delta+\sigma\le4$. The preliminary envelope gives $B\le35+5\cdot11+\Delta\le94$. To reach $84$ after centered excess ten, equality is necessary everywhere. Each chosen high satisfies $b=11+(8-c)$ and has grade at most twelve. Thus there are exactly four other $P$ and one $(11,8)$.
-
-The equality gives zero shortage and no off-center excess. Each of the nine omitted highs other than the mark has two high bare crossings, and therefore no bare contact to any of the seven selected old lows. Selected highs miss those lows by independence. Thus the seven lows are globally exclusive to $u$ among highs. The bare induced graph on $P$ is triangle-free and 4-regular, giving $|P|\ge8$ by Mantel. Its exclusive lows would number at least $7\cdot8=56>52$. Hence $b=12$ implies $c\le6$.
-
-#### No eleven-neighbor high with eight low spokes at independence twelve
-
-Write $Z$ for type $(11,8)$ and $W$ for type $(12,6)$. A bare eleven at $z\in Z$ has at most $40+3\cdot12=76$ raw grade and excess nine, so it is nonlocal. Its maximum twelve successor has $t\le5$, $r\ge7$, and centered excess at least eight. The marked cap gives $\Delta+\sigma\le6+t-r$. For $t\le4$ the preliminary envelope gives $B\le60+6t+\Delta\le59+7t\le87$, below $84+8$. Thus $t=5$, both new highs enter in one low-pair swap, all three old highs remain and $r=7$. The chosen high grade must reach $57$ and $\Delta\le4$. Each grade-twelve high costs at least two deficit units. Achieving grade 57 needs at least two of them, so the exact profile is
-\[
-2W+3Z .
-\]
-The raw sum is exactly $92$ and the center accounts for excess eight. With $\Delta=4$, no shortage is available. Each omitted high other than the mark has exactly two high bare crossings and has no bare edge to any selected low. The seven retained lows are exclusive to their marked $z$ across all highs. In particular the $Z$ count is at least four. If there were seven or more, the $Z$ and two present $W$ would use at least $7(8+4\cdot7)+2\cdot6=264$ units of the globally available 260. Thus the count is four, five or six.
-
-The $W$ are pure since their bare degree equals $\alpha(G)$. Each $Z$ is also pure. Any nonbare extra would append to its bare eleven to create a maximum twelve with at most four highs and $B\le40+4\cdot12=88$, below $84+9$. In a directed choice of a peer $Z$, two common chosen $Z/W$ at the two terminals would be two entrants at the chosen mark. There is only one low-pair swap there. Both entrants would be bare to its discarded old low, making three bare neighbors at the selecting terminal, since that terminal also selects the mark. This would give off-center excess. Thus any directed pair of $Z$ terminals shares at most one chosen $Z/W$.
-
-With four $Z$, every pair of distinct marks chooses each other and shares the other two $Z$, impossible. With five $Z$, any directed choice without reciprocity gives two triples sharing at least two members, since their union omits the first mark and has size at most four. Reciprocity would make an undirected 3-regular graph on five, impossible by parity. It follows that there are six $Z$.
-
-Each marked $Z$ pays at least 14 in the retained-low budget, since $D=0,r=7$. The terminal at a $W$ is its bare twelve retaining six old lows and choosing six highs. Its $D\le6$, so it pays at least six. Marking all $Z,W$ shows $84+6|W|\le104$. There are two or three $W$. Two are impossible because they would be shared at every directed $Z$ choice.
-
-If there are three $W$, every pair of $Z$ terminals shares at least one chosen $W$. Therefore a directed pair uses different $W$ pairs and chooses disjoint $Z$ triples. These triples are complementary in the six $Z$. The $Z$ split into two triples, with every mark choosing the other triple. Indeed choose a mark with chosen triple $B$ and set $A=Z\setminus B$. Its three selected marks must each choose $A$. Every mark there is therefore selected from $B$ and must choose $B$.
 #### Restrictions on the exact terminal of the unique six-spoke grade-nine high
 
 Assume order 67, fifteen highs, ordinary independence ten, maximum bare degree nine and exactly six grade-nine highs. If a six-spoke grade-nine high occurs, it is unique by the preceding exclusion. Let it be $a=(9,6)$. Its ten terminal selects four grade-nine peers $S$ and a grade-eight high $p$, keeping three old high spokes and five old low spokes. Its bare sum is 69 and all six excess units occur at $a$. The five chosen highs are ordinarily independent. The sixth grade-nine high is $b$, which misses the pure $a$ ordinarily because the terminal retains all old high spokes of $a$.
@@ -23165,6 +23165,47 @@ At $h_u=6$ the three omitted W pairs all have masks complementary to $u$. The gr
 
 Thus every remaining exact terminal of $a$ has $r\in\{2,3\}$, $j\in\{1,2\}$ and $1\le\theta\le r+j$, with $\theta\ge2$ when $(r,j)=(2,2)$.
 
+### The bare-degree envelope at independence twelve
+
+Let $G$ be a $K_4$-free graph of order 67 with no safe fourteen-set, where a safe set contains no triangle and no ambient bare edge. Write $H$ for the fifteen vertices of bare degree at least six and $L$ for the 52 other vertices. For a high $u$, let $b_u$ be its bare degree and $c_u$ its number of low bare neighbors. Use the inherited global ordinary degree bound 13, $9\le\alpha(G)\le13$, and $c_u\le8$ from the predecessor concentration bound. A low has bare degree at most five. The local effective floors at orders eleven, twelve and thirteen are 74, 84 and 95. A local independent set is dominating and has clique ordinary private fibers. An independent set with no local certificate can enlarge by one, losing at most one old vertex and gaining at most two highs. Throughout, $b_u\le\alpha(G)$ because a bare neighborhood is ordinarily independent.
+
+For an independent set of order $n$ with $t$ highs write $B-E$ for its effective bare sum and $\Delta=\sum(8-c_i)$ for the selected high deficits. If an omitted marked high has $r$ selected old low neighbors, then
+\[
+B-E\le 5n+30+t-r-\Delta-\sigma ,
+\]
+where $\sigma$ sums the shortages below two high bare crossings at all omitted highs other than the mark. If additional excess occurs at a low outsider or beyond the high-only excess at another omitted high, it further decreases this cap. Indeed selected lows contribute at most $5(n-t)$, and selected highs give $8t-\Delta$ low incidences plus their high crossings. At the mark $m$, $d_H(m)-(d_H(m)+r-2)_+\le2-r$, and other omitted highs get at most their capped high crossings. The marked allowance before shortages is $D=5n+30+t-r-\Delta-f_n$. It bounds the number of retained old lows with any other bare high contact. The retained-low charge is therefore at least $2r-D$. The sum of these lower charges over any family of marked highs is at most $2|L|=104$ by the retained-low budget. Finally, if $F$ lows are exclusive to one high each, then
+\[
+\sum_{u\in H}c_u+4F\le260.
+\]
+Each such low uses just one of its five possible incidences to highs.
+
+#### No twelve-neighbor high with eight low spokes
+
+This preliminary exclusion holds at ordinary independence twelve or thirteen. If $b=13$, its bare thirteen is maximum and has $t=13-c$ and $r=c$. The cap gives $95\le108-2c$, so $c\le6$.
+
+Suppose $b=12,c=8$. Its bare twelve is local. At independence twelve this is automatic, and at thirteen any enlargement would have at most six highs and retain at least seven old lows, giving effective sum at most $95+6-7=94$. The bare twelve has $t=4,r=8$, and its cap permits $\Delta\le2$. Each possible grade thirteen costs at least two deficits, so the four highs have bare sum at most $4\cdot12+1=49$. Adding the eight low anchors gives $B\le89$, below $84+10$ with centered excess ten. This excludes $(12,8)$ and implies $c=8\Rightarrow b\le11$ at both independence values. Together these bounds give the preliminary envelope $b\le11+(8-c)$.
+
+#### No twelve-neighbor high with seven low spokes at independence twelve
+
+Assume now $\alpha(G)=12$. Let $P$ be the type $(12,7)$ and suppose $u\in P$. Its bare twelve chooses five highs and seven lows, with $\Delta+\sigma\le4$. The preliminary envelope gives $B\le35+5\cdot11+\Delta\le94$. To reach $84$ after centered excess ten, equality is necessary everywhere. Each chosen high satisfies $b=11+(8-c)$ and has grade at most twelve. Thus there are exactly four other $P$ and one $(11,8)$.
+
+The equality gives zero shortage and no off-center excess. Each of the nine omitted highs other than the mark has two high bare crossings, and therefore no bare contact to any of the seven selected old lows. Selected highs miss those lows by independence. Thus the seven lows are globally exclusive to $u$ among highs. The bare induced graph on $P$ is triangle-free and 4-regular, giving $|P|\ge8$ by Mantel. Its exclusive lows would number at least $7\cdot8=56>52$. Hence $b=12$ implies $c\le6$.
+
+#### No eleven-neighbor high with eight low spokes at independence twelve
+
+Write $Z$ for type $(11,8)$ and $W$ for type $(12,6)$. A bare eleven at $z\in Z$ has at most $40+3\cdot12=76$ raw grade and excess nine, so it is nonlocal. Its maximum twelve successor has $t\le5$, $r\ge7$, and centered excess at least eight. The marked cap gives $\Delta+\sigma\le6+t-r$. For $t\le4$ the preliminary envelope gives $B\le60+6t+\Delta\le59+7t\le87$, below $84+8$. Thus $t=5$, both new highs enter in one low-pair swap, all three old highs remain and $r=7$. The chosen high grade must reach $57$ and $\Delta\le4$. Each grade-twelve high costs at least two deficit units. Achieving grade 57 needs at least two of them, so the exact profile is
+\[
+2W+3Z .
+\]
+The raw sum is exactly $92$ and the center accounts for excess eight. With $\Delta=4$, no shortage is available. Each omitted high other than the mark has exactly two high bare crossings and has no bare edge to any selected low. The seven retained lows are exclusive to their marked $z$ across all highs. In particular the $Z$ count is at least four. If there were seven or more, the $Z$ and two present $W$ would use at least $7(8+4\cdot7)+2\cdot6=264$ units of the globally available 260. Thus the count is four, five or six.
+
+The $W$ are pure since their bare degree equals $\alpha(G)$. Each $Z$ is also pure. Any nonbare extra would append to its bare eleven to create a maximum twelve with at most four highs and $B\le40+4\cdot12=88$, below $84+9$. In a directed choice of a peer $Z$, two common chosen $Z/W$ at the two terminals would be two entrants at the chosen mark. There is only one low-pair swap there. Both entrants would be bare to its discarded old low, making three bare neighbors at the selecting terminal, since that terminal also selects the mark. This would give off-center excess. Thus any directed pair of $Z$ terminals shares at most one chosen $Z/W$.
+
+With four $Z$, every pair of distinct marks chooses each other and shares the other two $Z$, impossible. With five $Z$, any directed choice without reciprocity gives two triples sharing at least two members, since their union omits the first mark and has size at most four. Reciprocity would make an undirected 3-regular graph on five, impossible by parity. It follows that there are six $Z$.
+
+Each marked $Z$ pays at least 14 in the retained-low budget, since $D=0,r=7$. The terminal at a $W$ is its bare twelve retaining six old lows and choosing six highs. Its $D\le6$, so it pays at least six. Marking all $Z,W$ shows $84+6|W|\le104$. There are two or three $W$. Two are impossible because they would be shared at every directed $Z$ choice.
+
+If there are three $W$, every pair of $Z$ terminals shares at least one chosen $W$. Therefore a directed pair uses different $W$ pairs and chooses disjoint $Z$ triples. These triples are complementary in the six $Z$. The $Z$ split into two triples, with every mark choosing the other triple. Indeed choose a mark with chosen triple $B$ and set $A=Z\setminus B$. Its three selected marks must each choose $A$. Every mark there is therefore selected from $B$ and must choose $B$.
 
 For a mark $x$, denote its omitted $W$ by $w_x$. If $z\ne x$ lies in the same triple as $x$, both terminals have the identical chosen $Z$ triple. The marked $z$ has three old high contacts, all in this selected triple or in its own selected $W$ pair. At $x$ it occurs as an unmarked omitted high and has exactly two selected high contacts. As the selected $Z$ triple is identical, the only missing old contact is $w_x$. Thus $z$ sees $w_x$ bare and misses its own omitted $w_z$. Therefore $w_x\ne w_z$. Within each triple all three omitted $W$ labels occur. This contradicts the requirement that across the two triples all directed pairs use different $W$ pairs. So there is no $Z$.
 

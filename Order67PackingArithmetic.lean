@@ -1,5 +1,7 @@
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Arithmetic for anchor sets at order 67
@@ -228,6 +230,66 @@ theorem eight_anchor_nonpure_private_contradiction {holders privates first secon
     (hfirst : first ≤ 13) (hsecond : second ≤ 13)
     (hincidence : 46 ≤ privates + first + second) : False := by
   omega
+
+/-- Seven high holders can supply twenty private vertices at eight anchors only
+if one fiber contains five such holders and the other surplus comes from a
+size-three fiber containing two. -/
+theorem eight_anchor_seven_holder_equality {ι : Type*} (anchors : Finset ι)
+    {privates holders : ι → ℕ} (hcard : anchors.card = 8)
+    (hprivates : 20 ≤ ∑ x ∈ anchors, privates x)
+    (hholders : (∑ x ∈ anchors, holders x) ≤ 7)
+    (hcap : ∀ x ∈ anchors, holders x ≤ 5)
+    (hweight : ∀ x ∈ anchors, 5 * privates x ≤ 10 + 3 * holders x) :
+    ∃ x ∈ anchors, ∃ y ∈ anchors, x ≠ y ∧
+      holders x = 5 ∧ privates x = 5 ∧ holders y = 2 ∧ privates y = 3 := by
+  classical
+  have sum_bound (s : Finset ι) (hs : s ⊆ anchors)
+      (hsmall : ∀ z ∈ s, holders z ≤ 4) :
+      2 * (∑ z ∈ s, privates z) ≤ 4 * s.card + ∑ z ∈ s, holders z := by
+    have hpoint (z : ι) (hz : z ∈ s) : 2 * privates z ≤ 4 + holders z := by
+      have hle := hsmall z hz
+      have hw := hweight z (hs hz)
+      interval_cases holders z <;> omega
+    calc
+      2 * (∑ z ∈ s, privates z) = ∑ z ∈ s, 2 * privates z :=
+        Finset.mul_sum s privates 2
+      _ ≤ ∑ z ∈ s, (4 + holders z) := Finset.sum_le_sum hpoint
+      _ = 4 * s.card + ∑ z ∈ s, holders z := by
+        simp [Finset.sum_add_distrib, Nat.mul_comm]
+  obtain ⟨x, hx, hfive⟩ : ∃ x ∈ anchors, holders x = 5 := by
+    by_contra! hnone
+    have hsmall (z : ι) (hz : z ∈ anchors) : holders z ≤ 4 := by
+      have := hcap z hz
+      have := hnone z hz
+      omega
+    have := sum_bound anchors (Finset.Subset.refl _) hsmall
+    omega
+  let rest := anchors.erase x
+  have hrest : rest ⊆ anchors := Finset.erase_subset _ _
+  have hrest_card : rest.card = 7 := by
+    simpa [rest, hcard] using Finset.card_erase_of_mem hx
+  have hrest_holders : (∑ z ∈ rest, holders z) ≤ 2 := by
+    have hsum := Finset.sum_erase_add _ holders hx
+    change (∑ z ∈ rest, holders z) + holders x = ∑ z ∈ anchors, holders z at hsum
+    omega
+  have hrest_privates : 20 ≤ (∑ z ∈ rest, privates z) + privates x := by
+    rw [Finset.sum_erase_add _ _ hx]
+    exact hprivates
+  have hholder (z : ι) (hz : z ∈ rest) : holders z ≤ 2 :=
+    (Finset.single_le_sum (fun z _ ↦ Nat.zero_le (holders z)) hz).trans hrest_holders
+  have hsum := sum_bound rest hrest (fun z hz ↦ (hholder z hz).trans (by decide))
+  have hprivate_x : privates x = 5 := by
+    have := hweight x hx
+    omega
+  obtain ⟨y, hy, hprivate_y⟩ : ∃ y ∈ rest, 2 < privates y := by
+    by_contra! hnone
+    have hcap_rest : (∑ z ∈ rest, privates z) ≤ 14 := by
+      simpa [hrest_card] using (Finset.sum_le_sum hnone)
+    omega
+  have hne : x ≠ y := (Finset.mem_erase.mp hy).1.symm
+  have hwy := hweight y (hrest hy)
+  have hhy := hholder y hy
+  exact ⟨x, hx, y, hrest hy, hne, hfive, hprivate_x, by omega, by omega⟩
 
 /-- Sixteen incidences on five outside highs exceed the squared-degree budget
 for eight degree-ten hubs with two outside neighbors each. -/

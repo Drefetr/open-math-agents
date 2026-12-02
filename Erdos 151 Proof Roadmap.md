@@ -101,7 +101,11 @@ At maximum bare degree ten and ordinary independence twelve or thirteen, at most
 
 At maximum bare degree nine and ordinary independence twelve, a grade-nine high with eight low bare neighbors allows at most one grade-eight high with eight low bare neighbors. If all eight-spoke highs have grade eight, there are at most eight of them. With one grade-eight eight-spoke high there are at most ten grade-nine eight-spoke highs. With no grade-eight eight-spoke highs, the grade-nine count cannot equal thirteen, and exactly twelve forces one of two bare high graphs. If all fourteen highs have grade nine and eight low spokes, any family of their marked terminals uses at least three distinct high supports, and exactly three forces minority sizes $(3,3,1)$ on the seven pairs. [Independence-twelve bounds](<Erdos 151 Order 67 Proof.md#eight-low-spokes-at-ordinary-independence-twelve>)
 
-At maximum bare degree nine and ordinary independence thirteen, at most eight highs have eight bare low neighbors. At nine, the final checks exclude thirteen leaf-bearing cases and seven bipartite all-isolate cases, and common-low coverage excludes four cycle labels. [Nine-eight-spoke proof](<Erdos 151 Order 67 Proof.md#nine-eight-spoke-highs-at-maximum-bare-degree-nine>) · [Replay](order67_ten_eight_replay/nine_eights.py)
+At maximum bare degree nine and ordinary independence thirteen, at most seven highs have eight bare low neighbors. At nine, the final checks exclude thirteen leaf-bearing cases and seven bipartite all-isolate cases, and common-low coverage excludes four cycle labels. [Nine-eight-spoke proof](<Erdos 151 Order 67 Proof.md#nine-eight-spoke-highs-at-maximum-bare-degree-nine>) · [Replay](order67_ten_eight_replay/nine_eights.py)
+
+At eight, both solvers exclude all 35 remaining leaf projections. The eight-isolate case fails a direct ordinary private-fiber count of 20 against 19. [Eight-eight-spoke proof](<Erdos 151 Order 67 Proof.md#eight-eight-spoke-highs-at-maximum-bare-degree-nine>) · [Replay](order67_ten_eight_replay/eight_leaves.py)
+
+At maximum bare degree nine and ordinary independence twelve or thirteen, at most six highs can have eight bare low neighbors if all such highs are bare high isolates. At seven, equality forces five outsiders into an ordinary five-cycle and two into a second private fiber. The resulting bare high degrees force a grade-nine outsider to be low-good, contradicting equality. [Seven-isolate exclusion](<Erdos 151 Order 67 Proof.md#at-most-six-eight-spoke-highs-if-all-are-bare-high-isolates>)
 
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
@@ -127,11 +131,11 @@ At ordinary independence ten, the maximum bare degree lies between eight and ten
 
 With exactly five grade-nine highs, the six-spoke type is excluded. The proof treats a grade-eight high neighbor and the case where all three high neighbors have grade nine. [Grade-eight mate exclusion](<Erdos 151 Order 67 Proof.md#one-six-spoke-grade-nine-high-with-two-old-grade-nine-high-neighbors>) · [Three-neighbor exclusion](<Erdos 151 Order 67 Proof.md#excluding-all-three-old-high-spokes-at-grade-nine>)
 
+With exactly six grade-nine highs and a unique six-spoke mark, the omitted grade-nine peer has one or two bare edges into the four chosen grade-nine peers. The eight other high masks have positive total shortage, and at least two units of shortage when both the old grade-nine spoke count and the omitted peer's crossing count equal two. [Exact terminal restrictions](<Erdos 151 Order 67 Proof.md#restrictions-on-the-exact-terminal-of-the-unique-six-spoke-grade-nine-high>)
+
 Under the same order-67 packing hypotheses, every high has $b+c\le18$ at ordinary independence twelve. This uses the exclusion of types $(12,8)$, $(12,7)$ and $(11,8)$. At ordinary independence thirteen, the maximum bare degree is at least nine, and a high with eight bare low neighbors has bare degree at most eleven. [Fifteen-high proofs](<Erdos 151 Order 67 Proof.md#fifteen-high-vertices>)
 
 For ordinary independence nine through thirteen, the low induced graph has independence seven or eight. At independence thirteen the arithmetic leaves two low-nine profiles, both excluded by the nineteen-vertex residual obstruction. [Low-independence arithmetic](Order67FifteenHighLowIndependentCheck.py) · [Residual obstruction](<Erdos 151 Order 67 Proof.md#a-nineteen-vertex-residual-obstruction>)
-
-With exactly six grade-nine highs and a unique six-spoke mark, the omitted grade-nine peer has one or two bare edges into the four chosen grade-nine peers. The eight other high masks have positive total shortage, and at least two units of shortage when both the old grade-nine spoke count and the omitted peer's crossing count equal two. [Exact terminal restrictions](<Erdos 151 Order 67 Proof.md#restrictions-on-the-exact-terminal-of-the-unique-six-spoke-grade-nine-high>)
 
 ## Left to Solve submission
 
