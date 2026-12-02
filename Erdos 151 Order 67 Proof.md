@@ -22195,6 +22195,204 @@ python -B Order67FourteenHighMaxTenThreeIsolatesSixSpoke.py cadical195
 python -B Order67FourteenHighMaxTenThreeIsolatesSixSpoke.py glucose42
 ```
 
+###### Width bounds for two isolated eight-spoke highs at maximum bare degree ten
+
+Assume the order-67 counterexample setup, with fourteen highs, ordinary independence thirteen, maximum bare degree ten, and all eight-spoke highs bare high isolates. The existing three-isolate exclusion and the thirteen-set packing floor force exactly two eight-spoke highs, denoted $J$. The grade and low-spoke count of an unmarked high are denoted $b,c$, and $h=b-c$ counts its bare high neighbors.
+
+For a maximum ordinary independent thirteen-set $M$, the packing upper bound $93+z$, where $z$ counts selected $J$, attains the lower floor 95. It follows that $M$ chooses both $J$, and all other chosen highs, denoted $S$, have $c=7$. An omitted high, denoted a member of $O$, has at least two bare contacts to the selected highs and none to a selected low. Every selected low has bare degree five, and no omitted low incurs bare excess. These assertions are equality conditions in the separate capped contact sums at omitted lows and at omitted highs. Write $t=2+|S|$ for the number of highs of $M$, so $|O|=14-t$.
+
+**The support graph and the lower width bound**
+
+Use the support graph $F$ of double-contact outsiders described below. [Support graph](#the-remaining-two-isolates-at-independence-thirteen) The saturated capped sum and safe-set condition give exactly one bare-private outsider $p_a$ at every anchor $a$ of $M$. All these outsiders are lows, since each omitted high has at least two contacts. Double-contact outsiders are unique for each unordered pair of anchors. The graph $F$ is $K_4$-free, and its degree and triangle count obey
+\[
+1+d_F(a)+\tau_F(a)\le 13.
+\]
+The degree contribution from low outsiders is seven at each $J$ and six at each member of $S$. Each member of $O$ with exactly two contacts adds two high-degree incidences in $F$. Write $k$ for the number of such omitted highs. Every selected low has $F$-degree four, since its bare degree is five, it has one private and all its remaining bare neighbors have exactly two contacts. Consequently, writing $U=S\cup J$, we have
+\[
+\sum_{a\in U} d_F(a)=6t+2+2k,\qquad
+e(F[U])\ge 5t-25+k .
+\]
+
+There are at least $2(14-t)$ crossings between $S$ and $O$ and at most $3(t-2)$, giving $t\ge7$. At equality of the width $t=7$, the crossing count is 14 or 15, so $k\ge6$ and $e(F[U])\ge16$. Turán's theorem on seven vertices forces $k=6$ and $F[U]=K_{3,2,2}$. Then all five members of $S$ have high degree three, and there is just one triple-contact omitted high and six double-contact omitted highs. Each selected high has support degree at least seven: degree seven at each $J$, and degree at least eight at each member of $S$, which loses at most one of its three high contacts from the support graph. A vertex in a size-two part of $K_{3,2,2}$ lies in six support triangles, a contradiction to its private outsider's ordinary degree at most thirteen. Thus $t\ge8$.
+
+At width eight, each high anchor's low $p_a$ must have a second ordinary neighbor in $M$, since otherwise replacing $a$ by $p_a$ gives a maximum ordinary independent set of width seven. This neighbor is distinct from all private and double-contact outsiders counted by $d_F(a)+\tau_F(a)$, giving $d_F(a)+\tau_F(a)\le11$. With $K=F[U]$, this implies $3T(K)\le38-2k$, where $T(K)$ is its total number of triangles. For a graph on eight vertices, each edge $xy$ lies in at least $d_K(x)+d_K(y)-8$ triangles. Summing gives
+\[
+3T(K)\ge\sum_{a\in U}d_K(a)^2-8e(K)\ge \frac{4e(K)^2}{8}-8e(K).
+\]
+If $k\ge5$ then $e(K)\ge20$ and the lower bound is at least 40, while the upper bound is at most 28. If $k=4$ then $e(K)\ge19$, and $e(K)\ge20$ is again impossible. At $e(K)=19$, the square sum is at least 182, with equality only at six degrees five and two degrees four. Hence both bounds on $3T(K)$ equal 30. Equality in the edge bound says that for every edge $xy$, the union of their two neighborhoods is all eight vertices. The complement therefore has no induced path on three vertices and is a disjoint union of cliques. The required degree-four vertices in $K$ would then have to lie in a complement clique of size four, although exactly two such vertices exist. Thus $k\le3$. There are at least fifteen crossings at width eight, forcing at least three members of $S$ to have $h=3$, hence type $T=(10,7)$.
+
+**A selected $(10,7)$ forces width at most nine**
+
+For marked local terminals use independent sets obtained from an initial bare neighborhood by appends or private-pair swaps. If a terminal has order $n$, $z$ chosen $J$'s and $r$ retained old lows, the cap for additional spoke deficits $\delta'=\sum(7-c)$ over non-$J$ selected highs and crossing shortage $\sigma$ over omitted unmarked non-$J$ highs is
+\[
+\delta'+\sigma\le
+\begin{cases}
+5n+24-\operatorname{floor}(n)-r+3z & \text{non-}J\text{ mark},\\
+5n+26-\operatorname{floor}(n)-r+3z & J\text{ mark}.
+\end{cases}
+\]
+This subtracts the selected non-$J$ unit deficit and a shortage of two for each omitted unmarked $J$. All bare-neighborhood chains used below retain original neighbors, so the original mark is omitted. The floors at nine through thirteen are $52,63,74,84,95$. The ceiling from width $w$ and grade deficits $G$ from ten at all selected highs is $5n+5w-G$, before centered and off-center excess.
+
+At a $T=(10,7)$, the bare ten and an eleven fail raw, with ceilings 65 and 80 and centered floors 71 and 81. A thirteen is impossible because the cap demands $r\le0$, but $r\ge4$. A twelve has $r\ge5$, needs $z=2$, and must have width seven: width six has raw at most 86, versus centered floor 90. At this width it retains all three old high neighbors and five old lows, then selects the two $J$'s and two new non-$J$ highs by two old-low pair swaps. Its five non-$J$ choices have total grade deficit at most one, and $\delta'+\sigma\le1$.
+
+The types $T=(10,7)$ and $R=(9,7)$ are low-good. For $T$, an ordinary nonbare low append to the bare ten followed by at most two enlargements cannot meet the raw and marked floors at grades eleven through thirteen. In detail, eleven has width at most three and raw at most 70 against 82. At twelve the cap forces both $J$, but width at most five gives raw at most 81 against 91. At thirteen a positive retained-low count violates the cap. For $R$, appending an extra low and then enlarging through orders ten and eleven gives widths at most two and four, so raw at most 60 and 75 against centered floors 70 and 80. At twelve $r\ge5$ forces $z=2$, and width at most six gives raw at most 86 against 89. At thirteen $r\ge4$ violates the cap. The isolates themselves are low-good since their eight bare lows admit no extra ordinary low by low independence at most eight.
+
+If a $T$ belongs to $S$, any shared non-$J$ high in its XII and $M$ must have $c=7$ and grade at least nine, hence be low-good. It is a new entrant in the $T$ row, since $M$ chooses the mark. The two shared low-good $J$'s already occupy the two discarded-low slots. There is no allowance for another common low-good entrant because $M$ has no low excess. Thus its five non-$J$ choices lie in $O$, implying $t\le9$.
+
+**Widths eleven through thirteen are impossible**
+
+For $t\ge11$, the preceding overlap restriction excludes all $T$ in $S$, so $S$ has high degree at most two, every grade-ten high lies in $O$, and $|O|\le3$. Suppose $a\in S$ is $R=(9,7)$. Write $q$ for the count from $O$ in its local terminal and $w$ for the number of chosen highs. Every chosen member of $S$ has high degree at most $\min(2,3-q)$, since all its high neighbors lie in $O$ and avoid the chosen $q$. Its grade deficit from ten is at least $1,2,3$ for $q\le1,q=2,q=3$, respectively. This also holds when $|O|<3$.
+
+The bare nine at $a$ fails raw. At order ten, width through three fails $B\le65<69$. Width four needs grade deficit at most one. If $q\le2$, its two or more choices outside $O$ each cost at least one, and if $q=3$, its remaining choice is either a $J$ costing two or a member of $S$ costing three. At XI, widths through four fail raw. Width five would need at least four grade-ten choices, of which there are at most three in $O$. At width six both old highs in $O$ are retained, so $q\ge2$. For $q=2$, the grade deficit is at least $2z+2(6-z-2)=8$, and for $q=3$ it is at least $2z+3(6-z-3)=9-z\ge7$. Both exceed the raw allowance six. At XII, $r\ge4$ forces $z=2$, and widths through six fail. At width seven at least one old high is retained, so $q\ge1$. The grade deficit is at least eight in each of the three possible $q$, exceeding allowance seven. At width eight both old highs are retained and $q=3$ exceeds the grade allowance twelve. If $q=2$, equality forces four selected members of $S$ of grade eight and both selected members of $O$ of grade ten. Each of those four $S$ vertices has a high neighbor in the remaining $O$, giving off-center excess, contrary to raw equality. XIII fails the cap. This excludes $R$ in $S$, so every vertex of $S$ has grade seven or eight and high degree zero or one.
+
+Probe a $J$ with width $w$ and $z\le1$ selected peer isolates. At any rank, if $q=3$ and the three selected members of $O$ comprise two grade-ten and a third of grade at least nine, they are all the omitted highs and are ordinarily independent. Their high edges therefore all go to $S$, of size at most nine and high degree at most one. Each of the grade-ten highs needs at least three such edges and the remaining ninth needs at least two. Two grade-ten highs of high degree at least four would need ten edges in total. Thus at least one of the grade-ten highs is $T$, but all its three old highs have grade at most eight. It cannot retain these in its necessary XII with its grade deficit bound one. We use this to exclude the all-three-$O$ patterns below.
+
+- IX has width at most two and raw at most 55 against 57. X needs width four and grade deficit at most three, so at least three $O$ must be selected since $J$ and $S$ cost at least two each. If $q=3,z=0$ the $S$ choice costs three (its high degree is zero), forcing all three $O$ to have grade ten. If $q=3,z=1$, the $J$ costs two, forcing at least two grade-ten $O$ and the third of grade at least nine. Neither is possible by the preceding observation.
+- XI has width at most six and centered floor 77. Width at most five fails since at least two choices outside $O$ cost at least four if width is five. At width six the grade deficit allowance is eight. If $q\le1$ the deficit is at least ten. For $q=2$, equality requires the two $O$ of grade ten and all $4-z$ choices from $S$ of grade eight. Each grade-eight choice must have one high neighbor to an omitted $O$, of which at most one remains. There are at least three such contacts, violating exactness. If $q=3$, the members of $S$ have high degree zero, costing $3(3-z)$; adding $2z$ gives $9-z$, requiring $z=1$ and all $O$ of grade ten. This is impossible.
+- XII requires $r\ge4$, hence $z=1$. Width through six fails raw with at most three choices from $O$, since width six has grade deficit at least six, against allowance four. At width seven its deficit allowance is nine. If $q\le2$ the deficit is at least ten, and if $q=3$ the three $S$ choices have high degree zero and cost nine alone, in addition to two for $J$. At width eight its combined grade and off-center excess allowance is fourteen. With $q=0$ the grade deficit exceeds fourteen. With $q=1$, equality requires all six selected $S$ to have grade eight, contributing six high crossings to at most two omitted $O$, impossible at zero excess. With $q=2$, let $d$ be the number of degree-zero members of the five selected $S$. The grade deficit alone is at least $12+d$, and the other $5-d$ choices each need a crossing to the sole possible omitted $O$. The combined cost is at least $12+d+\max(0,3-d)\ge15$. With $q=3$, the four $S$ choices have high degree zero and their grade deficit plus that of $J$ is fourteen, again requiring all three $O$ of grade ten.
+- XIII fails the retained-low cap because $z\le1$.
+
+**Excluding width eight**
+
+Suppose $M$ has width eight, so $|S|=|O|=6$. The support graph bound requires at least three members of $S$ of type $T=(10,7)$. The XII at each of those marks selects both isolates and five members of $O$, retaining the mark's three old high neighbors. Its five choices from $O$ have grade deficit from ten at most one, and $\delta'+\sigma\le1$.
+
+Every bare edge within $O$ has an endpoint at the one vertex omitted by such a XII. There is at least one edge, since the omitted vertex would otherwise have shortage two. If there are two or more edges, they all meet the same vertex and it must be omitted by every $T$ row at $S$. Each of these marks misses that omitted vertex, because it retains all its old high neighbors. Thus the row at one mark gives three high crossings to each of the other marks. At least two off-center units result, exceeding allowance one.
+
+Hence there is a unique edge $uv$ in $O$, and both endpoints occur as omissions in the rows at $T$ marks in $S$. Otherwise the same excess argument applies. The omitted endpoint always has shortage one, so each selected $O$ has $c=7$. Since both omissions occur, this holds for all of $O$. The endpoints have one internal edge and at least two crossings from $S$, so they both have high degree three and grade ten.
+
+The other four $O$ are selected in every such row and have grade nine or ten. If one has grade nine, it spends the entire grade allowance one. Two distinct $T$ marks with the same omission would then give three bare high crossings to each other's marks, causing forbidden excess. Each omission would have at most one mark, against at least three. Thus all six members of $O$ have type $T$. The endpoints get two crossings each and the four unpaired $O$ get three each, for sixteen crossings.
+
+Each omission can have at most two marks of type $T$ in $S$, since a row pays one unit of excess at every other mark with that same omission. Six vertices with at most three crossings each and sixteen in total therefore give exactly four $T$ and two $R$ in $S$. The two $T$ groups each have two members. In the row omitting $u$, its partner with that omission uses the full allowance of one. Thus each $T$ in the other group must see $u$, or it would receive three additional crossings. The same holds at $v$. Those two crossings exhaust each endpoint's neighbors in $S$, so both $R$ have their two high edges to unpaired members of $O$.
+
+Every unpaired $O$ is a $T$ whose own XII retains three old highs. Its grade allowance is one, so at most one of its neighbors in $S$ can be an $R$. The two $R$ supply four incidences to the four unpaired $O$, making exactly one at each. Therefore each unpaired mark has two old neighbors in $T$ and one in $R$.
+
+Consider the XII of an unpaired $O$ mark $x$. Every $T$ row at $S$ chooses $x$, and each has zero low excess because its one unit of off-center allowance is spent on the other mark with the same omission. The row at $x$ shares both isolates with those rows, already occupying its two discarded low slots. Its support therefore cannot choose any additional low-good high that is chosen by one of those rows. Their union contains all of $O$, all of type $T$ and low-good. Thus the five non-isolates in the XII at $x$ come from $S$. Its retained $R$ costs one grade unit, forcing all four $T$ of $S$ to enter as well. That same $R$ sees a second unpaired $O$, which already receives two crossings from the four chosen $T$. It gives excess beyond the allowance zero. This excludes width eight.
+
+**Restrictions at the two remaining widths**
+
+Every maximum thirteen-set now has width nine or ten. At width nine the private outsider of each high anchor must have a second ordinary neighbor in $M$, since a private swap would otherwise give width eight. Thus $d_F(a)+\tau_F(a)\le11$ at high anchors, whose support degrees are at least six. If $k\ge3$, the high support graph has at least $20+k\ge23$ edges on nine vertices and at most five triangles at each vertex. The nine-vertex argument below excludes this $K_4$-free graph. Hence at most two omitted highs have exactly two crossings. [Nine-vertex contradiction](#the-remaining-two-isolates-at-independence-thirteen)
+
+In fact neither remaining width allows $(10,7)$ anywhere. At width nine suppose a $T$ lies in $S$. Its XII chooses all five members of $O$, which are then ordinarily independent. Every other $T$ in $S$ gives one unit of off-center excess at that XII, because it has three bare edges to $O$. Hence there are at most two $T$ in $S$.
+
+With just one, the five choices from $O$ have at most one grade below ten and at most one low-spoke count below seven. Thus at least three are $T$. Each such mark in $O$ has all three of its old high neighbors in $S$ and must retain them with grade deficit at most one. It needs at least two old $T$ there, impossible with just one. With two $T$ in $S$, their rows use one excess unit at one another, so all of $O$ has grade ten and at least four are $T$. Each of those four must retain at least two old $T$ of $S$. Both $T$ of $S$ would need degree at least four in the bare high graph, contradicting their degree three. Thus width nine selects no $T$. At width ten, a selected $T$ was already ruled out by the overlap with $M$.
+
+At either width every omitted high has at least two bare neighbors in $S$, all of grade at most nine. A $T$ in $O$ would retain at least two such neighbors in its XII, contradicting grade deficit at most one. Hence each grade-ten high has at most six low bare neighbors. At width nine there are at least thirteen high crossings, because at most two of the five omitted highs have just two crossings. Since every member of $S$ has $c=7$ and high degree at most two, at least six of its seven members are $R=(9,7)$.
+
+#### Leaf purity and terminal widths at maximum bare degree ten
+
+Let there be fourteen highs, ordinary independence thirteen and maximum bare degree ten. Each eight-spoke leaf $V=(9,8)$ is pure and its bare nine dominates the graph after deleting the mark. In fact its eight bare lows dominate the lows, since a missed low would give nine independent lows. Suppose a high misses its bare nine ordinarily. Appending it gives a ten of width at most two. The ceilings 60 and 75 at X and XI fail the centered floors 70 and 80. At XII the chain retains at least six old lows and at least seven old vertices in total. Its width is at most six and its deficit $\Delta=\sum(8-c)$ satisfies $\Delta\le4+t-r\le t-2$. Each selected high has grade at most $9+(8-c)$ because $(10,8)$ is excluded. Hence the raw cap $60+4t+\Delta$ is at most 88, below centered floor 89. A XIII retains at least five old lows and six old vertices, so $\Delta\le t-7$ and $t\le8$. The raw cap is then at most 98, below centered floor 99. Thus even a missed high cannot append. An ordinary nonbare neighbor of $V$ would miss its entire bare neighborhood and give one of these excluded appends.
+
+The same bound makes $(10,7)$ pure. An extra ordinary neighbor appended to its bare ten gives an XI of width at most four, with raw at most 75 against 82. Its XII retains at least six old lows and has width at most six, again giving raw at most 88 against centered floor 91. Its XIII retains at least five old lows and has width at most eight, giving raw at most 98 against centered floor 101. At a $(10,6)$ the same calculation for an extra ordinary low has the same width bounds. The loss of one retained low in the estimate raises the raw ceilings at XII and XIII only to 89 and 99, respectively. Thus $(10,6)$ is low-good.
+
+Write $a$ for the number of eight-spoke leaves, $j$ for the number of eight-spoke isolates, and $m=a+j$. At a leaf terminal choosing $t$ highs, of which $w$ are not eight-spoke highs, the selected deficit and omitted high shortage obey
+\[
+\Delta+\sigma'\ge m-t-1+2w.
+\]
+Each such chosen unmarked high costs at least one unit, and each omitted eight-spoke high other than the mark costs at least one. The bound also holds with a larger cost of two at an omitted isolate.
+
+Starting from a leaf's bare nine, IX and X fail raw. Its XI would have width five and retain all old high neighbors and six old lows. It can choose at most one peer leaf and no isolate, since the raw cap requires at least four grade-ten highs and cannot afford any grade-eight choice. If $k$ is the chosen peer count, its cap eight requires $5-k+(a-1-k)+2j\le8$, so $a+2j\le6$. At XII, width at most five fails raw. Width six requires at least four grade-ten choices, hence $w\ge4$, while the retained-low cap is at most five. The displayed inequality implies $m\le4$. At XIII, widths through six fail raw. Width seven needs at least five grade-ten choices, already more than its deficit cap one. Width eight requires at least one grade-ten choice and has cap at most two, so $m\le9$. Thus for $m\ge10$ each leaf terminal is a full-width XII or XIII with its old mate retained.
+
+#### Excluding twelve or more eight-spoke highs at maximum bare degree ten
+
+Assume the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen and maximum bare degree ten. Each high with eight low bare neighbors is a leaf $V=(9,8)$ or isolate $J=(8,8)$ in the bare high graph. Write $m$ for their total count and $W$ for the other $14-m$ highs. Suppose $m=12$ or $13$. Then $W$ has at most two vertices, so some grade-ten $p\in W$ has an attached $V$, since it has at least three bare high neighbors.
+
+**Leaf ranks and mate counts**
+
+At a leaf mark, start from its bare nine and enlarge by single appends or private-pair swaps until local. At order $n$ the chain retains at least $18-n$ old vertices and at most $1+2(n-9)$ highs. The raw bound is $5n+4t+2$ at high width $t$, since all except the at most two members of $W$ have grade at most nine. The local floors with centered excess exclude IX through XI and XII of width at most six. A XII therefore selects seven highs and retains its old high mate and five old lows, with three old-low pair swaps.
+
+If a terminal chooses $w$ members of $W$, its selected deficit and unmarked omitted high shortage satisfy
+\[
+\Delta+\sigma'\ge m-t-1+2w .
+\]
+Every chosen member of $W$ costs at least one deficit, and every omitted unmarked eight-spoke high sends at most one high crossing, costing at least one shortage. The marked cap is $\Delta+\sigma'\le 5n+28+t-r-F(n)$, with $r$ retained original lows and effective floor $F(n)$.
+
+A XIII of width at most eight has $r\ge4$ and cap at most two, but the displayed lower bound is at least three. At width nine the cap is three, which excludes choosing any $W$ at either $m=12$ or $m=13$. Width nine uses four low-pair swaps and retains the old mate. Thus a leaf mated to $W$ must use XII. There its cap is six, and $t=7,w\ge1$ give lower bound $m-6$. This excludes $m=13$.
+
+For $m=12$, write $W=\{p,q\}$, with $p$ grade ten. At a leaf mated to a member of $W$, equality in the deficit and shortage estimates at its XII shows it chooses only its mate from $W$. This mate has $c=7$. All omitted unmarked eight-spoke highs must have shortage exactly one, hence are leaves whose mates are chosen. In particular the terminal selects every $J$, every leaf attached to the other member of $W$, and exactly one endpoint of each leaf pair.
+
+Let $\epsilon\in\{0,1\}$ indicate the bare edge $pq$, and let $d_p,d_q$ be their numbers of attached leaves. Since $p=(10,7)$, $d_p=3-\epsilon\ge2$. Let $s$ be the number of bare leaf pairs and $j$ the number of $J$. At a child of $p$, the six selected marks consist of $j+d_q+s$ vertices, and the full twelve marks satisfy $j+d_q+2s+d_p=12$. Therefore $s+d_p=6$. If $d_q=0$, the same equations give $j=d_p\ge2$. The seven selected highs at that XII have bare grade sum $64-j\le62$, whereas the five lows and centered excess four require at least 63. Hence $d_q>0$. Applying the preceding argument at a child of $q$ gives $c(q)=7$ and $s+d_q=6$. It follows that $d_p=d_q$, $j=0$, and both $p,q$ have grade ten.
+
+**The center XIII and discarded low witnesses**
+
+From the bare ten of $p$, the respective high widths at X through XIII are at most $3,5,7,9$. The raw bound is at most $5n+4t+1$, as $p$ is omitted and only $q$ can have grade ten. The chain retains at least $20-n$ old vertices, so the centered floors exclude X through XII and XIII through width eight. Its XIII therefore selects nine highs by three pair swaps, keeping its three old highs and four old lows.
+
+If $\epsilon=1$, the bare high graph has independence number eight. Its component on $p,q$ and their four leaves has independence four, and each of the four bare pairs contributes one. This contradicts width nine. Consequently $\epsilon=0$: there are two disjoint three-leaf stars and three disjoint leaf pairs. Any support choosing one of the centers has width at most seven, so the XIII at $p$ selects all six attached leaves and one endpoint of each pair. The four retained lows give raw at most 101, and the centered excess five at $p$ and excess one from the three high contacts at $q$ use the full allowance against floor 95. In particular this XIII has no bare excess at any low.
+
+For any child $v$ of $p$, its XII chooses $p$, all three children of $q$, and one endpoint of each internal pair. It has raw at most 89. Its centered excess four and the three high crossings at $q$ use all five allowed units, so it too has no excess at a low. Every eight-spoke leaf is low-good, meaning each of its ordinary low edges is bare. Otherwise the extra ordinary low and its eight bare low neighbors would form an independent low nine. Each of the three pair swaps at $v$ therefore introduces two highs that bare-see its discarded low. The XIII at $p$ chooses $v$ and shares all three children of $q$ with the XII at $v$. Because there is no low excess at this XIII, each discarded low at $v$ can witness at most one common high. There are only three such lows, so the two supports agree on no internal pair: the XII at $v$ chooses the opposite endpoint from the XIII at $p$ in each pair.
+
+Now consider the three discarded old lows at $p$, which introduce the six entrants in its XIII. They have bare contacts to their two entrants, all leaves and hence low-good. No such low can have two children of $q$ as its entrants, since the XII at every child of $p$ selects $p$ and both of those children. Thus each discarded low at $p$ witnesses one child $w$ of $q$ and one internal endpoint $e$.
+
+Take such a low $l$, bare adjacent to $p,w,e$. It cannot see another endpoint chosen at the XIII of $p$, because that support already selects $w,e$ and permits no low excess. It cannot see any opposite endpoint either, because the XII at a child of $p$ chooses $p,w$ and all opposite endpoints, again with no low excess. Also $l$ cannot ordinarily see a child of $p$: sharing the bare neighbor $p$ forbids that edge.
+
+At the XII of $w$ the opposite center $p$ has three selected high contacts, so $l$ cannot be retained there without exceeding its full raw allowance. It is therefore a discarded old low of $w$, and must witness two entrants. The possible entrants are the three children of $p$ and three internal endpoints, since $w$ retains its old high mate $q$. Yet $l$ can see none of those children and only the endpoint $e$ among all internal endpoints. This contradicts the requisite pair. Thus $m=12$ is excluded.
+
+The case $m=14$ has maximum bare degree at most nine. Together, the exclusions give at most eleven eight-spoke highs at maximum bare degree ten and ordinary independence thirteen. The all-isolate case is already stronger.
+
+#### Excluding eleven eight-spoke highs at maximum bare degree ten
+
+Assume the order-67 counterexample hypotheses, fourteen highs, independence thirteen and maximum bare degree ten. Each eight-spoke high has type $V=(9,8)$ or $J=(8,8)$. There are eleven such highs, at least one of type $V$, and three other highs $W$. The replay requires a support for a maximum thirteen-set and local terminal supports at the marked neighborhoods. Eight labelled high shapes pass these separate tests. No one of them admits a simultaneous family of supports.
+
+**Enumeration and local bounds**
+
+The bare graph restricted to $W$ is triangle-free. Generate it up to isomorphism by adding a vertex along an independent neighbor set and taking the canonical graph after insertion. A $V$ either has its unique bare high neighbor in $W$ or belongs to a bare pair with another $V$. A $J$ has no bare high neighbor. The complete geometry therefore consists of the graph on $W$, the number of attached leaves at each of its vertices up to its automorphisms, the number of leaf pairs, and the number of $J$. A grade-ten high must occur in $W$ and have at least three bare high neighbors.
+
+For a high of bare high degree $h$ in $W$, its low label $c$ ranges from $\max(0,6-h)$ to $\min(7,10-h)$. To require a grade-ten high, fix one eligible vertex at its upper label $10-h$. Vertex labels on $V$ and $J$ remain eight. The replay may count the same exact label at more than one grade-ten root, and deduplicates the final typed geometries.
+
+For each geometry, enumerate every subset of the bare high graph that is independent there. A true ordinary independent set has a high support among them. At a marked center of type $(b,c)$, an order-$n$ terminal follows its bare neighborhood in $m=n-b$ moves. If $k$ old high neighbors remain in its high support, then
+\[
+h-k\le m,\qquad
+t\le h+2m-(h-k),\qquad
+r\ge \max(0,c-m+h-k),
+\]
+where $t$ is its high count and $r$ the retained old low count. In fact each lost old high consumes a move and reduces the achievable net high gain by one. Any terminal considered at a vertex of grade at least seven omits its center, because at least $b-(13-b)\ge1$ of its original bare neighbors remains. The local floors are $52,63,74,84,95$ at orders IX through XIII. Below order nine, the degree bound of thirteen and at most two ordinarily private outsiders per anchor rule out local sets of size at most seven, and give an ordinary excess allowance only two at eight. The original center alone exceeds two if a marked chain of grade seven or eight reaches order eight.
+
+Test each terminal by the raw bound $5(n-t)+\sum_{\rm high\ selected}b_i$, charging at least $(k+r-2)_+$ at the center and excess above two from high crossings at other omissions. Also test selected deficit $\sum(8-c_i)$ and omitted unmarked high shortage $\sigma$ against the cap $5n+28+t-r-F(n)$. At a maximum thirteen there is no marked center. Count high crossings using the fixed bare high graph only. These relaxed bounds are necessary even when unused ordinary edges and low-neighborhood choices are unknown.
+
+At a fixed geometry, raising an unassigned low label at a vertex other than the center can only help a candidate selected support by raising raw grade and lowering deficit. Therefore first test maximum, isolated and leaf options with upper labels everywhere. Leaf vertices with the same mate are interchangeable for these individual tests, as are all paired leaves. Next fix a grade-ten vertex and refine the other domains: for a particular center label use that exact label in its rank test and the upper remaining labels for every possible chosen high. If no local option survives, remove the center label. Repeat until stable or a domain is empty. Grade-six centers need not pass an extra local test. Finally enumerate the remaining exact label tuples and require all the local options at once, still allowing each mark to choose independently.
+
+| Stage | Count |
+|---|---:|
+| Geometries allowing a grade-ten label | 959 |
+| Optimistic geometries allowing a maximum thirteen | 957 |
+| Also allowing all isolated marks | 957 |
+| Also allowing all leaf marks | 24 |
+| Choices of a fixed grade-ten root tested | 53 |
+| Nonempty refined root domains | 14 |
+| Exact labelled rows tested | 273 |
+| Labelled rows with every local option | 14 |
+| Distinct typed geometries | 8 |
+
+**Directed overlap**
+
+Call a high low-good if all its ordinary edges to lows are bare. All $V$ and $J$ are low-good, since an extra ordinary low appended to their eight bare low neighbors would give nine ordinarily independent lows. To certify additional low-good vertices of grade at least seven, test a nonbare ordinary low append to their bare neighborhood. It retains all original neighbors through the first append, then has only $n-b-1$ further moves. Repeat the necessary support bounds above with that smaller move count and charge the resulting centered excess and the other high-crossing excesses in the raw bound. If every candidate terminal fails, no extra ordinary low exists. The same locality exclusion at order eight applies if a grade-seven center's first append reaches order eight and retains all seven of its original neighbors.
+
+For a marked row of width $t$ at order $n$ starting from $(b,c)$, put $m=n-b$ and $d=\max(0,c-(n-t))$. At least $d$ distinct original lows are no longer present, so at least $d$ of its moves removed such a low. Suppose another row selects the first row's center and has residual low excess at most $\lambda$. Every low-good high that the rows share was introduced during the first row's chain, because the selecting row cannot contain any bare neighbor of its chosen center. After assigning each shared high to its last introduction, each move accounts for at most two. On the $d$ distinct original-low removal moves, use the last removal of each relevant low. If such a move accounts for two shared highs, both see that discarded low bare because they are low-good and the move was a private-pair swap. The selecting row also chooses the discarded low's own center. This forces one excess unit at that discarded low, distinct for the chosen moves. Thus the total shared low-good count is at most
+\[
+2m-d+\lambda .
+\]
+Lean checks the underlying count of assigned introductions and old-low removal moves. [Directed overlap lemma](Order67TerminalOverlap.lean#L411)
+
+For each ordered pair of rank choices, the replay tests this bound when the selecting row includes the other center. It derives $\lambda$ from raw slack after subtracting the centered lower bound and every omitted high's known crossing excess. A maximum thirteen may itself be the selecting row, but it has no center and thus is never the row whose center is selected. The search chooses one row per mark and one maximum row, removing incompatible rows at each step.
+
+| Edges on $W$ | Attached leaf counts | Leaf pairs | $J$ | Low labels on $W$ | Certified low-good highs | Search nodes | Surviving families |
+|---|---|---:|---:|---|---:|---:|---:|
+| None | $(1,3,3)$ | 2 | 0 | $(7,7,7)$ | 13 | 1 | 0 |
+| None | $(2,2,3)$ | 1 | 2 | $(7,7,7)$ | 14 | 1 | 0 |
+| None | $(2,2,3)$ | 2 | 0 | $(7,7,7)$ | 14 | 9 | 0 |
+| None | $(2,2,4)$ | 1 | 1 | $(7,7,6)$ | 14 | 1 | 0 |
+| None | $(2,3,3)$ | 1 | 1 | $(7,7,7)$ | 14 | 1 | 0 |
+| None | $(2,3,4)$ | 1 | 0 | $(7,7,6)$ | 14 | 1 | 0 |
+| None | $(3,3,3)$ | 1 | 0 | $(7,7,7)$ | 14 | 1 | 0 |
+| Edge on the last two | $(3,1,3)$ | 2 | 0 | $(7,7,6)$ | 14 | 1 | 0 |
+
+Run the standard-library replay with Python and the existing high-projection modules in the repository. Both the exact rank census and simultaneous overlap test are required. This excludes eleven eight-spoke highs at maximum bare degree ten and independence thirteen.
+
+[Eleven-mark replay](Order67FourteenHighMaxTenElevenEightSpokes.py)
+
+```text
+python -BS Order67FourteenHighMaxTenElevenEightSpokes.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
@@ -23275,7 +23473,7 @@ Each outsider has a bare contact to $M$, since an outsider missing $M$ bare enla
 
 Construct a graph $F$ on $M$ with an edge $ab$ if an outsider has exactly two bare contacts into $M$, to $a$ and $b$. There is at most one such outsider for a given edge. Indeed, if there were two, they and $p_a$ share the bare neighbor $a$ and are therefore all ordinarily nonadjacent. None has a bare contact to $M\setminus\{a,b\}$. The three would replace $a,b$ safely, giving 14 vertices. Write $d_{ab}$ for the unique double-contact outsider for an edge of $F$.
 
-For each edge $ab$ of $F$, the private outsiders $p_a,p_b$ are ordinarily adjacent. Otherwise they and $d_{ab}$ are pairwise ordinarily nonadjacent, and again replace $a,b$ safely. In these replacements an ordinary independent set of new vertices may have ordinary nonbare contacts to the retained anchors. Such contacts cannot form triangles because both parts are ordinarily independent and the bare contacts between them are absent. Therefore $F$ is a subgraph of the ordinary graph on the distinct private outsiders, so $F$ is $K_4$-free.
+For each edge $ab$ of $F$, the private outsiders $p_a,p_b$ are ordinarily adjacent. Otherwise they and $d_{ab}$ are pairwise ordinarily nonadjacent, and again replace $a,b$ safely. In these replacements an ordinary independent set of new vertices may have ordinary nonbare contacts to the retained anchors. Such contacts cannot form triangles because both parts are ordinarily independent and the bare contacts between them are absent. Therefore $F$ is a subgraph of the ordinary graph on the distinct private outsiders, so $F$ is $K_4$-free. Lean checks the safe replacements, the uniqueness of the private and double-contact outsiders, and the support-degree plus triangle bound used below. [Lean support graph](Order67SupportGraph.lean)
 
 For any $F$-triangle $abc$, the vertex $p_a$ is ordinarily adjacent to $d_{bc}$. Otherwise $p_a,d_{ab},d_{bc},d_{ca}$ are ordinarily independent, since every other pair shares a bare neighbor, and they safely replace $a,b,c$. Each triangle at $a$ gives a different such double-contact neighbor of $p_a$. These neighbors are distinct from $a$ and from all the other bare-private outsiders. Thus
 \[
@@ -24743,6 +24941,22 @@ The replay checks this census in the command below. This closes the remaining co
 ```text
 python -BS Order67FifteenHighShortageThree.py
 ```
+
+##### Two old ninths and maximal shortage with two crossings
+
+Take $(r,j,\theta)=(2,2,4)$. Let $N$ be the old grade-nine pair at $a$, $A=S\setminus N$, and $B$ the two bare neighbors of $b$ in $S$. The sum of the bare high degrees of $S$ is 16, making all four members pure of type $(9,5)$.
+
+The private bound at the bare nine of $a$ applies as in the one-crossing shortage-three case. The discarded low holds exactly the two members of $A$. Every other fiber is a clique because a permitted pair swap must retain the old highs and choose two new ninths, one of them in $A$. Each pure old high slot holds at most one. The private capacity of sixteen and the lower count $27-d(p)$ give $d(p)\ge11$. Thus the triangle-free extra link of $p$ contains a nonadjacent pair. Its ten retains the whole bare eight, and has at most two ninths since $S$ misses $p$ ordinarily. Width through five has raw cap 67 against centered floor 69, so $p$ has bare high degree at least four.
+
+The two contacts of $b$ to $S$ in the original exact ten leave $bp$ nonbare or absent. The bare high neighbors of $p$ are $a$ and at least three short columns. Shortage four therefore gives either four singleton columns or one empty and two singleton columns. In either case at most one short column is outside the bare neighborhood of $p$.
+
+Suppose $bp$ is ordinary nonbare. Write $Q$ for the bare high neighbors of $b$ other than $B$. By purity of $a$ and $S$, all of $Q$ lies in $W$. These neighbors miss $B$ bare and miss $p$ ordinarily because the edge from $b$ to each is bare. In particular none is an old spoke of $p$. At most one is a singleton, and all other masks in $Q$ must be the pair $S\setminus B$. No label has more than four column incidences across all $W$, so $|Q|\le4$.
+
+Appending $p$ to the bare nine at $b$ gives a ten with precisely two ninths, $h_b+1$ highs and raw cap $55+3h_b$, against centered floor 70. It fails if $h_b\le4$. If $h_b=5$, the three columns of $Q$ have at least five crossings into the two labels of $S\setminus B$. The resulting off-center excess exceeds the allowance zero. At $h_b=6$, four pair masks would give four excess units against allowance three. Hence $Q$ consists of three pairs and one singleton. This is possible only when $p$ has four bare high neighbors and the four short columns are all singletons. Three are old at $p$ and the fourth lies in $Q$.
+
+All of $Q$ ordinarily misses $p$, leaving only $b$ and the one remaining $W$ pair as possible high extras of $p$. A nonadjacent extra pair at $p$ must consist of two highs because width through five fails. It must use these two highs. The resulting six-high ten has two ninths and off-center allowance at most one. Its omitted $W$ are precisely $Q$. They avoid both labels of $B$, so each label of $B$ receives all four of its bare high contacts at this ten. This spends four off-center units, a contradiction.
+
+Thus $b,p$ are ordinarily nonadjacent. The remaining maximal-shortage configurations have four singleton columns, or one empty and two singleton columns, with at least three of the short columns old at $p$.
 
 ### The bare-degree envelope at independence twelve
 
