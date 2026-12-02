@@ -117,7 +117,9 @@ The written reductions continue through the remaining fourteen-high cases and th
 
 ### Fifteen-high frontier
 
-At ordinary independence nine, the maximum bare degree is at most eight. Under the same order-67 packing hypotheses, every high has $b+c\le18$ at ordinary independence twelve. This uses the exclusion of types $(12,8)$, $(12,7)$ and $(11,8)$. At ordinary independence thirteen, the maximum bare degree is at least nine, and a high with eight bare low neighbors has bare degree at most eleven. [Fifteen-high proofs](<Erdos 151 Order 67 Proof.md#fifteen-high-vertices>)
+At ordinary independence nine, the maximum bare degree is at most eight. Every grade-eight high has only bare incident edges and at most three low bare neighbors. If the low induced graph has independence seven, the maximum bare degree is at most seven. [Retained-spoke replay](Order67FifteenHighNineRetainedSpokes.py)
+
+ Under the same order-67 packing hypotheses, every high has $b+c\le18$ at ordinary independence twelve. This uses the exclusion of types $(12,8)$, $(12,7)$ and $(11,8)$. At ordinary independence thirteen, the maximum bare degree is at least nine, and a high with eight bare low neighbors has bare degree at most eleven. [Fifteen-high proofs](<Erdos 151 Order 67 Proof.md#fifteen-high-vertices>)
 
 For ordinary independence nine through thirteen, the low induced graph has independence seven or eight. At independence thirteen the arithmetic leaves two low-nine profiles, both excluded by the nineteen-vertex residual obstruction. [Low-independence arithmetic](Order67FifteenHighLowIndependentCheck.py) · [Residual obstruction](<Erdos 151 Order 67 Proof.md#a-nineteen-vertex-residual-obstruction>)
 
