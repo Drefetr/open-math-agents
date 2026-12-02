@@ -334,6 +334,68 @@ theorem thirteen_eight_spoke_choice_budget {I H : Finset (Fin n)}
       ∑ y ∈ univ \ I, (bareContacts G I y - 2) at hMarked
   constructor <;> omega
 
+/-- When each omitted eight-spoke high has at most one high crossing, a thirteen-set
+chooses at least half the marks plus one. At equality the omitted marks each have one
+high crossing and every other omitted high has at least two. -/
+theorem thirteen_eight_spoke_mark_bound {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2)
+    (hMark : ∀ y ∈ H \ I, bareContacts G (univ \ H) y = 8 →
+      bareContacts G (I ∩ H) y ≤ 1) :
+    let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+    M.card + 2 ≤ 2 * (I ∩ M).card ∧
+      (M.card + 2 = 2 * (I ∩ M).card → ∀ y ∈ H \ I,
+        if y ∈ M then bareContacts G (I ∩ H) y = 1 else 2 ≤ bareContacts G (I ∩ H) y) := by
+  classical
+  let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+  let Y := H \ I
+  let shortage (y : Fin n) := 2 - bareContacts G (I ∩ H) y
+  let charge (y : Fin n) : ℕ := if y ∈ M then 1 else 0
+  have hSelected : ((I ∩ H).filter fun y => bareContacts G (univ \ H) y = 8) = I ∩ M := by
+    ext y
+    simp only [M, mem_filter, mem_inter]
+    tauto
+  have hOmitted : Y.filter (· ∈ M) = M \ I := by
+    ext y
+    simp only [Y, M, mem_filter, mem_sdiff]
+    tauto
+  have hChargeSum : (∑ y ∈ Y, charge y) = (M \ I).card := by
+    unfold charge
+    rw [← sum_filter, hOmitted]
+    simp
+  have hPoint (y : Fin n) (hy : y ∈ Y) : charge y ≤ shortage y := by
+    by_cases hm : y ∈ M
+    · have hCross := hMark y hy (mem_filter.mp hm).2
+      simp only [charge, hm, if_true, shortage]
+      omega
+    · simp [charge, hm]
+  have hSlack : (M \ I).card + (∑ y ∈ Y, (shortage y - charge y)) = ∑ y ∈ Y, shortage y := by
+    rw [← hChargeSum, ← sum_add_distrib]
+    exact sum_congr rfl fun y hy => by have := hPoint y hy; omega
+  have hBudget := (thirteen_eight_spoke_choice_budget hI hSize hHigh hLow hSpokes hFloor).2
+  change 2 + (∑ y ∈ Y, shortage y) ≤
+    ((I ∩ H).filter fun y => bareContacts G (univ \ H) y = 8).card at hBudget
+  rw [hSelected] at hBudget
+  have hCard : (M \ I).card + (I ∩ M).card = M.card := by
+    simpa [inter_comm] using card_sdiff_add_card_inter M I
+  change M.card + 2 ≤ 2 * (I ∩ M).card ∧
+    (M.card + 2 = 2 * (I ∩ M).card → ∀ y ∈ Y,
+      if y ∈ M then bareContacts G (I ∩ H) y = 1 else 2 ≤ bareContacts G (I ∩ H) y)
+  refine ⟨by omega, ?_⟩
+  intro hEq y hy
+  have hSingle := single_le_sum (s := Y) (f := fun v => shortage v - charge v)
+    (fun _ _ => Nat.zero_le _) hy
+  have hExact : shortage y = charge y := by
+    have := hPoint y hy
+    omega
+  by_cases hm : y ∈ M
+  · simp only [shortage, charge, hm, if_true] at hExact
+    simpa only [hm, if_true] using (show bareContacts G (I ∩ H) y = 1 by omega)
+  · simp only [shortage, charge, hm, if_false] at hExact
+    simpa only [hm, if_false] using (show 2 ≤ bareContacts G (I ∩ H) y by omega)
+
 /-- The selected low vertices that were bare neighbors of the mark. -/
 noncomputable def bareRetainedLows (G : SimpleGraph (Fin n))
     (H I : Finset (Fin n)) (m : Fin n) : Finset (Fin n) := by

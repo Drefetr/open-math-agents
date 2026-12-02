@@ -23651,7 +23651,7 @@ At a maximum independent thirteen, write $k$ for the number of chosen marks, $z$
 \[
 \delta+\sigma_W\le 3k-14+\tau,\qquad \tau\le6-k.
 \]
-In particular $k\ge4$, excluding three bare pairs.
+In particular $k\ge4$, excluding three bare pairs. Lean checks the graph-level selection inequality and the crossing saturation when equality holds. [Lean marked-choice bound](Order67BarePacking.lean#L340)
 
 If the chosen nonmark grades sum to $g$, the raw bound is $65+4k-z+g-5w$. The total high crossings into the $8-w$ omitted nonmarks are $g-7w+\delta+k-z-\tau$. Their high excess is this crossing count minus $2(8-w)$ plus $\sigma_W$. After subtracting it and the floor 95, the remaining allowance for excess is at most $3k-14+\tau-\delta-\sigma_W$. Hence when $k=4$ every omitted mark is a leaf whose mate is chosen, all chosen nonmarks have seven low spokes, all omitted nonmarks have at least two high crossings, and the row has zero low excess. At two bare pairs a maximum therefore chooses exactly one endpoint of each pair and both unpaired marks.
 
@@ -23739,6 +23739,30 @@ Together with the written two-pair exclusion, this excludes two isolates at six 
 
 ```powershell
 python -BS Order67FourteenHighMaxTenSixSpokesTwoIsolates.py
+```
+
+##### Excluding a bare pair together with an isolate at six marks
+
+Here $p=j=1$, with three attached daughters. A $T$ uses full XII with three nonmarks. Its XIII requires all marks, and a two-nonmark XII would need five leaves, of which only four are mutually compatible. Its three-nonmark row chooses one paired endpoint and three unpaired marks. Without the isolate it chooses all three daughters, spends its cap exactly, and must choose at least two $T$ to reach grade sum 29 with seven-spoke nonmarks. Its raw surplus is $g-29$ for chosen nonmark grade sum $g$. Those nonmarks are unattached and send $g-21$ crossings, while the three daughters add three and the source takes three. The four other omitted nonmarks therefore spend $g-29$ on high excess. With the isolate, raw is exact since nonmark grade sum 30 is necessary. At most one chosen nonmark can have fewer than seven low spokes, so at least two are again $T$.
+
+Any two such $T$ rows share at least two unpaired marks, whether or not they choose the isolate. If one chooses the other's source and both choose the same paired endpoint, they share three low-good marks across two swaps at zero receiving low excess. Thus every $T$ chooses at least two other $T$ with the opposite pair representative. Both representative classes have at least two sources, giving at least four $T$.
+
+For each count four through eight, distinguish the $T$ in each atlas graph. Their daughter counts are $3-h_W$, where $h_W$ is the nonmark bare degree. Distribute the remaining daughters over the other nonmarks, then apply the raw and cap tests for a $T$ XII at the upper low labels. These require retention of all old highs, nonmark grade sum $29+z$ plus high excess, and chosen deficit plus high shortage at most six. No geometry has a local row at every $T$.
+
+| Number of $T$ | Geometry records | Local rows at every $T$ |
+|---|---:|---:|
+| Four | 32,123 | 0 |
+| Five | 9,000 | 0 |
+| Six | 1,565 | 0 |
+| Seven | 147 | 0 |
+| Eight | 0 | 0 |
+
+With $T$ absent, a four-nonmark leaf row fails grade sum 37 on seven-spoke nonmarks. Each attached leaf must choose three nonmarks because only four peer marks are compatible. These marks are both other daughters, the isolate, and one paired endpoint. The three daughters therefore have distinct singleton mates. In a maximum choosing five marks, all three daughters are chosen and no mate is chosen. The grade requirement on its $w$ nonmarks is $11+5w$ before high excess. Its cap $w+3$ includes one shortage for the omitted paired endpoint. With four marks a maximum chooses the isolate, one endpoint, and two daughters, while retaining the omitted daughter's mate by saturation. Its grade requirement is $15+5w$ and its cap $w+2$ includes two marked shortages. Each attached leaf needs nonmark grade sum 28 before high excess, and cap six includes the one omitted peer endpoint shortage.
+
+Enumerate all singleton placements on the same atlas without identifying equivalent choices. Of 18,502 placements allowing a grade-ten root at the upper labels, 10,501 allow a maximum. None also allow all three attached leaf rows. This excludes the coexistence of one pair and one isolate. The only remaining six-mark cases have no pair and at most one isolate, or one pair and no isolate. [Pair and isolate replay](Order67FourteenHighMaxTenSixSpokesPairIsolate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesPairIsolate.py
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
