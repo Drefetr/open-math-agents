@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Max
@@ -49,6 +50,55 @@ theorem card_marks_le_discarded_low_excess {H L : Type*} [DecidableEq H] [Decida
         have htwo' : 2 ≤ extra.card := htwo l hl hnonempty
         omega
       · simp [Finset.not_nonempty_iff_eq_empty.mp hnonempty]
+
+/-- Each marked row contributes several distinct discarded-low witnesses.
+The cap on marked contacts of one low bounds how many rows can use it. -/
+theorem card_mul_le_capacity_mul_discarded_low_excess {H L : Type*}
+    [DecidableEq H] [DecidableEq L]
+    (marks chosen : Finset H) (lows : Finset L) (witness : H → Finset L)
+    (contacts : L → Finset H) (perMark capacity : ℕ)
+    (hWitness : ∀ m ∈ marks, witness m ⊆ lows)
+    (hPerMark : ∀ m ∈ marks, perMark ≤ (witness m).card)
+    (hContact : ∀ m ∈ marks, ∀ l ∈ witness m,
+      m ∈ contacts l ∧ 3 ≤ (contacts l ∩ chosen).card)
+    (hCapacity : ∀ l ∈ lows, (contacts l ∩ marks).card ≤ capacity) :
+    marks.card * perMark ≤ capacity * ∑ l ∈ lows, ((contacts l ∩ chosen).card - 2) := by
+  let owners (l : L) := marks.filter fun m => l ∈ witness m
+  have hRow (m : H) (hm : m ∈ marks) :
+      (witness m).card = ∑ l ∈ lows, if l ∈ witness m then 1 else 0 := by
+    have heq : lows.filter (fun l => l ∈ witness m) = witness m := by
+      ext l
+      simp only [mem_filter]
+      exact ⟨And.right, fun hl => ⟨hWitness m hm hl, hl⟩⟩
+    calc
+      _ = (lows.filter (fun l => l ∈ witness m)).card := congrArg Finset.card heq.symm
+      _ = _ := by simp only [card_eq_sum_ones, sum_filter]
+  have hOwners (l : L) (hl : l ∈ lows) :
+      (owners l).card ≤ capacity * ((contacts l ∩ chosen).card - 2) := by
+    by_cases hAny : (owners l).Nonempty
+    · have hSub : owners l ⊆ contacts l ∩ marks := by
+        intro m hm
+        obtain ⟨hm, hw⟩ := mem_filter.mp hm
+        exact mem_inter.mpr ⟨(hContact m hm l hw).1, hm⟩
+      obtain ⟨m, hm⟩ := hAny
+      obtain ⟨hm, hw⟩ := mem_filter.mp hm
+      have hMore := (hContact m hm l hw).2
+      calc
+        _ ≤ capacity := (card_le_card hSub).trans (hCapacity l hl)
+        _ = capacity * 1 := (Nat.mul_one _).symm
+        _ ≤ _ := Nat.mul_le_mul_left _ (by omega)
+    · simp [not_nonempty_iff_eq_empty.mp hAny]
+  calc
+    marks.card * perMark = ∑ _m ∈ marks, perMark := by simp [Nat.mul_comm]
+    _ ≤ ∑ m ∈ marks, (witness m).card := sum_le_sum hPerMark
+    _ = ∑ m ∈ marks, ∑ l ∈ lows, if l ∈ witness m then 1 else 0 := sum_congr rfl hRow
+    _ = ∑ l ∈ lows, ∑ m ∈ marks, if l ∈ witness m then 1 else 0 := sum_comm
+    _ = ∑ l ∈ lows, (owners l).card := by
+      apply sum_congr rfl
+      intro l _
+      simp only [owners, card_eq_sum_ones, sum_filter]
+    _ ≤ ∑ l ∈ lows, capacity * ((contacts l ∩ chosen).card - 2) := sum_le_sum hOwners
+    _ = _ := (Finset.mul_sum _ _ _).symm
 
 /-- The crossing count from each retained low covers twice its additional
 retention memberships and once its contacts to marks that do not retain it. -/
