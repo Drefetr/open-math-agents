@@ -4,8 +4,8 @@ import RootedCertifiedLinkSeven
 namespace Erdos151.RootedColoring
 
 /-- The seven-neighbor hypothesis is discharged by the checked link certificate
-from the merged threshold-13 reduction. The swarm report records its source
-revision and how to build the `RootedCertifiedLinkSeven` module. -/
+from the merged threshold-13 reduction. `Erdos 151 Research Results.md`
+records its source revision and how to build `RootedCertifiedLinkSeven`. -/
 theorem exists_rooted_edge_coloring_certified {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (root : V) (hG : G.CliqueFree 4)
     (hdegree : ∀ x, G.degree x ≤ 8) (hedges : G.edgeFinset.card ≤ 28) :

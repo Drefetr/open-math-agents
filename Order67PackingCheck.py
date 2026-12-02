@@ -1,7 +1,8 @@
 """Replay the two-high order-67 packing checks with McKay's catalogue.
 
-Definitions, coverage premises, and mathematical use are in the swarm report.
-The packing inputs and graph6 catalogue are credited there to Ed721 and McKay.
+Erdos 151 Order 67 Proof.md records the definitions, coverage premises, and
+how the proof uses this replay. It credits the packing inputs and graph6
+catalogue to Ed721 and McKay.
 """
 
 import argparse
