@@ -18611,7 +18611,7 @@ Mark the $X$, the used positives and $V$, leaving the three passives unmarked. A
 3r-(5n+28+t-f_n)+\Delta+\sigma_Q,\qquad
 (f_9,f_{10},f_{11},f_{12},f_{13})=(52,63,74,84,95).
 \]
-The sum is at most 106. Each $X$ costs $8+\Delta+\sigma_Q$. At $A,C,V,D$ the respective baseline charges are $4,4,4,-1$ before adding the deficits of old non-$X$ highs. Use $r\ge c-(n-b)+\ell$ and $t\le h+2(n-b)-\ell$ when $\ell$ old highs are lost. At $A$ the first two orders fail raw, at $C$ bare eleven fails raw, and at $V$ bare nine and order ten fail raw. At $D$ order ten can be charged $-1$. Each lost old high adds at least four and pays its assumed deficit weight, which is at most four. For a passive the assumed deficit is $\max(1,h-2)$, since $c\le7,b\le10$. Its lower bound $c\ge\max(0,6-h)$ suffices in $\sum c+4F_X\le265$, where $F_X\ge12+\sum_X\Delta$.
+The sum is at most 106. Each $X$ costs $8+\Delta+\sigma_Q$. At $A,C,V,D$ the respective baseline charges are $4,4,4,-1$ before adding the deficits of old non-$X$ highs. Use $r\ge c-(n-b)+\ell$ and $t\le h+2(n-b)-\ell$ when $\ell$ old highs are lost. At $A$ the bare ten fails raw since its grade is at most 68 against $63+8$. At $V$ bare nine and order ten fail raw since their grades are at most 51 and 68 against $52+7$ and $63+6$. At $A,C,V$, substitute the retention and high-count bounds in the charge. At orders eleven, twelve and thirteen the respective pairs $(r_{\min},t_{\max})$ are $(6,5),(5,7),(4,9)$ before losing any old high, giving charges at least $4,4,5$. This includes the bare eleven at $C$. At $D$ order ten can be charged $-1$. Each lost old high adds at least four and pays its assumed deficit weight, which is at most four. For a passive the assumed deficit is $\max(1,h-2)$, since $c\le7,b\le10$. Its lower bound $c\ge\max(0,6-h)$ suffices in $\sum c+4F_X\le265$, where $F_X\ge12+\sum_X\Delta$.
 
 With at most two $C$, every $C$ fails bare XI and XII through at most six highs. The raw upper bounds 81 and 91 are below $74+9$ and $84+8$. At XIII through seven highs it retains at least four old lows and the cap $\Delta+\sigma\le t-r-2\le1$ bars another $C$, yielding raw at most 100 against $95+7$. At longer XIII the foreign $X$ cover is at most 29. A seven-high XII retains all five old highs and adds at most two new $X$. This has cover at most $23+2(x_C+2)$. Hence $F_X\le\max(29,27+2x_C)$.
 
@@ -18662,6 +18662,65 @@ Its seven-high XII must introduce $b_1$ or $b_2$. Otherwise the only candidates 
 Let $b$ be an introduced endpoint in $\{b_1,b_2\}$. Its swap at $A_a$ uses an old $A_a$-bare low $\ell$, also bare to $b$ by purity. The other entrant can be arbitrary. At $b$'s XII, $I_b$ omits $A_a$ with two chosen old neighbors $a_1,a_2$. Therefore $\ell$ cannot be retained at $b$ because its $A_a$ contact would overfill that omitted high at zero allowance. It is one of the two discarded old lows there. The four entrants at $b$ are $a_1,a_2,S,T$. The bare edges from $A_a$ to $a_1,a_2$ prevent either endpoint from sharing a bare neighbor with $A_a$. Thus $\ell$ witnesses $S,T$ and is bare to $b,S,T$. All three are chosen in $I_a$, again exceeding the zero low allowance. This excludes the unique label and closes the four-used case.
 
 The sole-$V$ case with six $X$ therefore requires at least five of its seven positive-deficit highs to be used.
+
+##### Five used positives with a sole $V$
+
+Use the local order-67 setting with fourteen highs, independence twelve or thirteen, maximum bare grade eleven, exactly six $X=(10,8)$, sole lower eight $V=(9,8)$ and no $Y$ or $P$. Choose one terminal at each $X$. Exactly five positive-deficit highs are used by these six terminals, leaving two passives $q,r$, which have no old $X$. Every $X$ terminal is a twelve selecting six highs and retaining both old highs and six old lows.
+
+**Profiles and passive geometry.**
+
+Write $A=(10,7),A'=(9,7),C=(11,6),D=(10,6)$. At a chosen high support its grade is $60+s$, its selected deficit is $\Delta=\sum(8-c_i)$, and its omitted high shortage and excess are $\sigma,E_H$. The necessary inequalities are $\Delta+\sigma\le4,\ E_H\le s$. The center has precisely two high crossings. Omitted $V$ costs at least one shortage.
+
+At width five the two passives each cost at least one shortage, so the sole positive has deficit one and grade at least ten, hence is $A$. It meets both passives and the mate of $V$ is chosen. The other widths give the following list.
+
+| Chosen $X$ | Other chosen highs | $\Delta$ | $s$ |
+|---:|---|---:|---:|
+| 5 | $A$ | 1 | 0 |
+| 4 | $2A$ | 2 | 0 |
+| 4 | $A+C$ | 3 | 1 |
+| 4 | $A+D$ | 3 | 0 |
+| 4 | $A'+C$ | 3 | 0 |
+| 4 | $V+C$ | 2 | 0 |
+| 3 | $3A$ | 3 | 0 |
+| 3 | $V+A+C$ | 3 | 0 |
+| 3 | $V+D+C$ | 4 | 0 |
+| 3 | $V+2C$ | 4 | 1 |
+| 2 | $V+2A+C$ | 4 | 0 |
+
+Indeed if $V$ is omitted there are at most three positive deficit units. Four selected positives would already exceed that cap. If $V$ is chosen, the grade loss of one requires a $C$, spending two deficits, so there are at most three chosen positives. These caps and grade 60 give the table. All rows have zero low excess. This is automatic for raw slack zero, and in both grade-61 profiles $\Delta+\sigma=4$. The ordinary low edges of $X,V,A,C$ are bare. For $A,C$, a nonbare ordinary low append to the bare neighborhood would force a XIII of at most seven highs and at least five retained old lows. The cap is then zero, making every selected high of grade at most ten. The resulting raw bound of 100 fails against at least $95+6$. For $A',D$, the replay permits both bare and nonbare ordinary low edges.
+
+At $4X+A'+C$ the omitted $V$ spends all shortage, so $A'$ mates both passives and has no other high edges. There is at most one used $A'$ because any second would be omitted at that row with two shortages. Every used $D$ mates at least one passive. At $4X+A+D$ it sees both, and at $3X+V+D+C$ the passive with no edge to $V$ must see $D$. If $V$ has a nonpassive mate, both passives see $D$.
+
+If $V$ has a nonpassive mate then $q,r$ are bare independent. At width five they share its chosen $A$. For the broad $4X+V+C$ row each sees $C$ because they need at least two crossings together. At any other row with two positive choices their total crossings are at least three. With three positive choices they have at least two each. In each case their chosen neighborhoods intersect. Both passive degrees are positive. An isolate would spend two shortages, plus at least one at the other passive in rows with a single positive. In the rows with two or more positives, the deficits and any omitted-$V$ shortage leave at most one for the passives.
+
+Suppose $V$ mates $q$. A support omitting $V$ has shortage two there, deficit at most two, and therefore must have profile $4X+2A$. It has no excess and no other shortage. For a support choosing $V$, the shortage outside the passives is at most one. This holds at width at most three by the deficit, and at width four because in $4X+V+C$ the two passives together can receive at most three crossings and spend at least one shortage. For two equal-size independent supports the number of bare crossings across their set differences is counted from either side. If one chooses $V$ and one omits it, the omitting support supplies at most two times the difference size minus two, but the choosing support supplies at least two times that size minus one. Neither passive is in either difference. This excludes a mixture.
+
+If every row omits $V$, all select $4X+2A$. A directed but nonreciprocal choice between two $X$ would share at least three chosen $X$, against the overlap bound two. Thus mutual omission pairs partition the six $X$. Rows in distinct pairs choose each other and share two $X$, so their $A$ choices are disjoint. Three pairs require at least six used $A$. This contradicts five. Consequently every row chooses $V$ in the passive-mate regime. There is no used $A'$. If $r$ were isolated, it would spend two shortages in every row, forcing all rows $4X+V+C$. Two such rows with a directed choice share $V$ and at least two $X$, again impossible. So $r$ has a nonempty used neighbor set, while $q$ already has its edge to $V$.
+
+If the passives are bare adjacent, each used positive can meet at most one. The deficit-four width-three rows then fail because the passives require four total crossings and have at most three. Hence all rows use $4X+V+C$, $3X+V+A+C$ or $2X+V+2A+C$. Each used positive meets exactly one passive, because in each row the needed passive crossings exhaust the maximum from $V$ and the selected positives. The passive shortage is respectively $2,1,0$, so each $X$ pays charge 12. If $k$ of the five used positives mate $q$, the passive high degrees are $k+2$ and $6-k$. Their deficit lower bounds are $\max(1,k-1)$ and $\max(1,3-k)$ since $b\le11,c\le7$. Mark the five used $A,C$ and $V$ too, each with baseline charge four and its old passive weights. This yields
+\[
+96+(k+1)\max(1,k-1)+(5-k)\max(1,3-k)\le106.
+\]
+Hence $k$ is one, two or three. This is the only special retained inequality needed by the generic adjacency generator.
+
+**Replaying the high projections.**
+
+Run `python -BS Order67FourteenHighSixXSoleVFiveUsedHigh.py <mode>` with `passive-edge`, `passive-independent`, or `nonpassive`. The source has SHA-256 `a19c966127f407eed902bf7e39b3c9beb162f1e48624a594377fc7a45fc0351d`. [Five-used replay](Order67FourteenHighSixXSoleVFiveUsedHigh.py) The modes correspond to the three geometries above. The five used labels are multisets, with **B** denoting $A'$. A nonpassive mate of $V$ is an $X$ or a distinguished used vertex. Distinguish $q$ from $r$ if $q$ is the mate of $V$. In the other geometry the passives can be permuted. Normalize the two passive-to-used subsets under permutations preserving used types and the distinguished mate, and include all triangle-free completions among used positives, normalized under the stabilizer of those subsets. Five triangle-free vertices have at most six edges. The remaining $X$ stubs at used positives and $V$ are fixed by their grades and low counts.
+
+The two passives admit every low count $0\le c\le7$ with $6\le h+c\le10$ or $(h,c)=(5,6)$, the sole remaining grade-eleven type $C$. Minimum passive labels and deficits are optimistic until exact labeling. The retained budget and covers are those in the four-used replay. A new used $A'$ has baseline $-1$ before adding its old weights. Its bare nine fails the raw bound $57<52+7$. At orders ten through thirteen the bounds $r\ge7-(n-9)$ and $t\le2+2(n-9)$ give a baseline of at least $-1$. Use minimum passive deficits truncated at four in charges for old neighbors, so dropping one old high pays its assumed weight. The special upper bound $F_X\le\max(29,27+2x_C)$ at a chosen $C$ is used only when the number of actual or possible grade elevens, including passives of high degree five, is at most two.
+
+At the generic stage use exact passive shortages and optimistic crossings from selected $X$ elsewhere, with one exact coupling for width five. A width-five row chooses every other $X$, so none can choose width four or five by the directed overlap bound. If a peer of width three chose the width-five $A$, they would share at least two $X$ and this $A$, also impossible. Each positive must occur, and old-stub requirements and the weighted exclusive demand apply to the six-row multiset. Complete each survivor with the degree-two path/cycle decoder on the six $X$, allowing all assignments of external path ends to the prescribed stubs. Use exact crossing budgets and directed overlap on the six joint rows.
+
+The passive-edge census is 419 normalized generic graphs, 296 with some candidate row, and no joint aggregate. The passive-independent census is 35,455 normalized generic graphs, 13,867 with a row, 29 aggregates, and 812 degree-two completions. No completion has a nonempty domain at every $X$. The nonpassive census is 44,761 generic graphs, 12,771 with a row, 38 aggregates, 1,790 completions and 23 simultaneous high-support survivors, all with five $A$'s. This leaves every $X$ omitting $V$, which therefore has a used mate by old-high retention. The exact labeling stage uses the auxiliary terminals and low witnesses from the four-used proof.
+
+
+**Exact labels and witnesses.**
+
+The nonpassive graphs give 575 choices for the passive labels. Mark the six $X$, five used $A$ and $V$ in the simultaneous terminal search. Enumerate all auxiliary terminals, with exact grade, deficit, high crossing excess, retained-low allowances and foreign $X$ cover, as in the four-used proof. The passive low counts are now exact in the weighted exclusive total. The directed overlap at a chosen auxiliary mark is bounded by $2(n-b)-(c-r)+\lambda$, where the selecting terminal has remaining allowance $\lambda$ and the chosen mark has order $n$ and retains $r$ old lows. The low-good highs are $X,V$ and all actual $A,C$, including any passive of those types.
+
+Of the 575 labelings, 417 have an empty auxiliary domain and eight pass the joint terminal tests. Four admit the exact discarded-low witness cover at the six $X$. Apply the same witness test at an auxiliary mark when it retains $c-(n-b)$ old lows, chooses $h+2(n-b)$ highs and all entrants are low-good. Pairs at different marks can share one physical low when its bare high neighborhood covers both requirements. Each auxiliary allowance bounds additional crossings. No labeling passes the auxiliary witness check. Each mode checks its counts and asserts that no candidate survives.
+
+This rules out exactly five used positives. The sole-$V$ case with six $X$ requires at least six of the seven positive-deficit highs to be used.
 
 ##### Six $X$ with no other eight-spoke high and all generics used
 

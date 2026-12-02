@@ -103,7 +103,7 @@ The other replay covers the three lists in which each mark chooses two or three 
 
 At six $(10,8)$ highs with no other eight-spoke high, at least one of the eight other highs is omitted by all six marked terminals. Lean checks the lower grade bound for a selected high in a six-high terminal. [Terminal grade bound](Order67HighTerminals.lean) ? [Mixed grade-nine replay](Order67FourteenHighSixXOneCMixedGradeNine.py) ? [Two seven-spoke grade-nine highs](Order67FourteenHighSixXOneCTwoR.py)
 
-With a sole $(9,8)$ high, there is no $(11,5)$ high and at least five of the seven positive-deficit highs are chosen across the six terminals. [Passive mate replay](Order67FourteenHighSixXSoleVFourUsedSupports.py) ? [Used or marked mate replay](Order67FourteenHighSixXSoleVFourUsedHigh.py)
+With a sole $(9,8)$ high, there is no $(11,5)$ high and at least six of the seven positive-deficit highs are chosen across the six terminals. [Four used with a passive mate](Order67FourteenHighSixXSoleVFourUsedSupports.py) ? [Four used with a used or marked mate](Order67FourteenHighSixXSoleVFourUsedHigh.py) ? [Five used](Order67FourteenHighSixXSoleVFiveUsedHigh.py)
 
 Exactly eight $(10,8)$ highs are excluded. The last two branches, with no other eight-spoke high and with one of type $(9,8)$, fail their finite replays. [No-lower replay](Order67FourteenHighEightXNoLowerNoY.py) · [Sole-$(9,8)$ replay](Order67FourteenHighEightXSoleV.py)
 
