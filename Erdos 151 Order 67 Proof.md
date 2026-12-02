@@ -23550,6 +23550,68 @@ At least one daughter of each triple mate chooses only $Y$, so her row chooses h
 
 A XII with its own triple mate and $P,Q$ chooses all three daughters of the opposite triple mate. The resulting excess requires grade sum at least 28 among the three nonmarks. Hence both $P,Q$ have grade nine and both triple mates have grade ten. At least four edges of the cut go to $P,Q$, so at most one goes to $M,N$. The triple mates also miss each other, since the one raw surplus unit at either relevant XII is spent on the three daughter crossings to the other mate. Thus at least one triple mate has bare high degree three, all from its daughters, and is $T$. Its XII requires two other grade tens, whereas $M,N$ are the only grade tens. This contradiction excludes the XIII. Every attached leaf at seven marks must therefore use full width-seven XII.
 
+##### Excluding grade-ten seven-spoke highs with seven attached marks
+
+Keep seven attached marks and write $T=(10,7)$. In the bare graph on the seven nonmarks, a $T$ of nonmark degree $h_W$ has exactly $3-h_W$ daughters. Enumerate the 107 triangle-free graphs on the nonmarks. Distinguish the non-$T$ vertices and distribute the remaining daughters among them so that the total is seven. Reject any daughter count outside zero through three, since every leaf XII retains its mate and omits at most three marks including its source. At a non-$T$ of high degree $h$, the low label ranges from $\max(0,6-h)$ through $\min(7,10-h)$, with upper label six when $h=3$. The counts allow repeated isomorphism classes when equivalent vertices are distinguished.
+
+At each $T$, enumerate all independent width-seven supports retaining its three old highs and choosing two or three nonmarks. With five retained old lows, the high grade sum must be at least 65 plus the high excess at omitted non-source highs. The chosen deficit plus high shortage at those omitted highs is at most six. Both $T$ ranks have zero low excess. Consequently two $T$ rows share at most two low-good highs whenever one chooses the other's source, since the chosen source has only two swaps. For this test it suffices to use the marks and the $T$ as low-good.
+
+| Number of $T$ | Geometry and label records | Local rows at every $T$ | Joint rows at every $T$ |
+|---|---:|---:|---:|
+| Six | 836 | 7 | 0 |
+| Seven | 14 | 5 | 3 |
+
+At three through five $T$, first test the upper low label at each distinguished nonmark. Raising a low label increases the raw sum and decreases the chosen deficit without changing the bare high crossings. It therefore only enlarges the allowed support list of each $T$. Use the fixed $T$ and marks as the low-good set at the upper labels. At the exact labels also count the established low-good types $(10,6)$ and $(9,7)$.
+
+| Stage | Three $T$ | Four $T$ | Five $T$ |
+|---|---:|---:|---:|
+| Geometries with distinguished nonmarks and daughter counts | 68,759 | 17,351 | 2,578 |
+| At the upper labels, local rows at every $T$ | 14 | 9 | 32 |
+| At the upper labels, joint rows at every $T$ | 0 | 3 | 3 |
+| Exact labels tested in the surviving geometries | 0 | 240 | 48 |
+| Exact labels with local rows at every $T$ | 0 | 48 | 21 |
+| Exact labels with joint rows at every $T$ | 0 | 0 | 3 |
+
+The three joint five-$T$ profiles all have low label seven at every nonmark. Each fails the shared family search with common-bare-low coverage. The adjacency masks and daughter counts are
+
+| Bare adjacency | Daughter counts |
+|---|---|
+| $(0,64,24,36,68,72,50)$ | $(2,1,1,1,1,1,0)$ |
+| $(2,1,24,36,68,72,48)$ | $(1,1,1,1,1,1,1)$ |
+| $(4,8,17,34,68,72,48)$ | $(1,1,1,1,1,1,1)$ |
+
+At seven $T$ the shared family search includes the absolute maximum thirteen and all local sources. It uses the general rank domains, which allow additional ranks beyond those proved here. One profile fails directed overlap. Each other profile fails common-bare-low coverage with 56 required pairs. The following records use bitmask adjacency on the seven nonmarks.
+
+| Bare adjacency | Daughter counts | Exclusion |
+|---|---|---|
+| $(2,65,24,36,68,72,50)$ | $(2,1,1,1,1,1,0)$ | Common-low coverage |
+| $(6,9,17,34,68,72,48)$ | $(1,1,1,1,1,1,1)$ | Directed overlap |
+| $(32,64,24,36,68,73,50)$ | $(2,2,1,1,1,0,0)$ | Common-low coverage |
+
+For the middle profile there is also a written exit. The nonmarks form a seven-cycle, each with one daughter. A maximum thirteen chooses $k\ge5$ marks and $w\le7-k$ nonmarks. Its raw ceiling $65+4k+5w$ reaches 95 only for $(k,w)=(5,2)$, with zero excess. The two chosen nonmarks have cycle distance three because distance two gives a crossing in excess of two at their common neighbor, which also has its daughter chosen. Label them $0,3$ in cycle order. Their $T$ XII rows cannot choose five marks, since the maximum would then share at least three marks against two swaps. They also cannot choose each other as their extra nonmark in three-nonmark rows, since the maximum would share that nonmark and at least two marks. Thus their nonmark triples are $\{1,4,6\}$ and $\{2,4,6\}$.
+
+At any mark chosen by the maximum, a leaf XII with $w'$ nonmarks, $m$ of them in $\{0,3\}$, shares at least $5-w'+2m$ low-good highs with the maximum. This is at most three, so $m=0$ and $w'\ge2$. The daughter of $5$ cannot use three nonmarks from the remaining cycle vertices, since her old mate bars $4,6$ and $1,2$ are adjacent. Her pair is thus $\{5,1\}$ or $\{5,2\}$. Both $T$ rows above choose this daughter. With the first pair her row shares $1$ and three marks with the $T$ row at $0$. With the second it shares $2$ and three marks with the row at $3$. Each exceeds the three leaf swaps in an exact $T$ receiver. This excludes the middle profile independently.
+
+**Exactly two $T$**
+
+A three-nonmark $T$ XII would need two other $T$, so both sources use two nonmarks. Two such rows share at least three of their five marks, so neither can choose the other's source. Each chooses two grade tens and the two omitted marks cost at least two shortages. With no $T$ among the choices, each chosen vertex costs at least two deficits. Cap six forces both choices to be $D=(10,6)$ and both omitted marks to be their daughters. At all other omitted nonmarks there is no shortage or excess, because the cap and the raw floor are both exact.
+
+Each $T$ has at least one daughter to retain three old highs while choosing two nonmarks. Each $T$ has at most two daughters, because all its daughters are chosen by the other row and yield at most two crossings there. The two sources are bare nonadjacent. For their two independent pairs of chosen $D$, require all old nonmark neighbors to be retained. For the first row, set the daughter counts at its source and two choices to $3-h_W$ and $4-h_W$, respectively. At every other nonmark the daughter count is two minus its crossings from the chosen pair. Test the same equations at the second row. Of 2,713 choices of retained pairs, the only output has adjacency $(64,40,48,66,68,70,57)$ and daughters $(1,2,2,1,1,0,0)$, with sources $3,4$ and respective pairs $\{1,6\},\{2,6\}$.
+
+At a daughter of $1$, the exact row at $4$ chooses her source. She cannot choose just one nonmark, since her six marks would share at least four marks with that row. If she chooses two nonmarks, she retains $1$ and has only $5$ or $6$ as an unattached partner. The bare edge from $1$ bars $5$. Choosing $6$ shares that low-good $D$ and three marks with the exact row at $4$, which exceeds the three leaf swaps. If she chooses three nonmarks, she still retains $1$. It bars $3,5$ by bare adjacency and $2$ because together they have four daughters. From the remaining $0,4,6$, the only independent pair is $\{0,4\}$, which would make the total daughter count four again. This excludes the last geometry. The replay also checks the leaf's empty support list after overlap with the exact row at $4$.
+
+**Exactly one $T$**
+
+The sole $T$ again must choose two $D$ and omit their two daughters. Its crossing equations determine the seven daughter counts from the bare nonmark graph, the source, and the chosen independent pair. The source retains all old highs, so it has at most two nonmark neighbors and one through three daughters. The replay checks all 113 configurations satisfying the cut and label bounds.
+
+In each configuration, keep the source and two $D$ labels fixed. Give the other nonmarks their allowed upper low labels. This can only enlarge the set of full leaf XII supports and increase the leaf's allowance for excess. Use the seven marks, the $T$, and the chosen $D$ as known low-good, based on their fixed labels. At each leaf, enumerate the independent width-seven supports retaining its mate, with one through three nonmarks. Its raw high sum must reach 63 plus the high excess at omitted non-source highs. Its chosen deficit and their high shortage must total at most six. The fixed $T$ row has two slots and zero low excess. Comparing each candidate in both directions with that row leaves four configurations in which every leaf has a local choice. In each of the four, directed overlap among the leaf rows excludes every joint choice.
+
+Thus in the seven-attached-mark case no grade-ten high has seven low spokes. [Grade-ten seven-spoke replay](Order67FourteenHighMaxTenSevenSpokesManyT.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSevenSpokesManyT.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
