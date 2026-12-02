@@ -1,8 +1,6 @@
 /Erdos 151 Research References.docx
 
 # Local agent prompts, handoffs, and coordination
-/Erdos 151 Swarm Handoff.md
-/Erdos 151 Swarm Report.md
 AGENTS.md
 [Pp]rompt.md
 [Pp]rompts.md
@@ -34,13 +32,31 @@ COORDINATION.txt
 [Aa]gent[-_ ][Pp]rompt*.txt
 [Aa]gent[-_ ][Hh]andoff*.md
 [Aa]gent[-_ ][Hh]andoff*.txt
+[Aa]gent[-_ ][Cc]oordination*.md
+[Aa]gent[-_ ][Cc]oordination*.txt
+[Aa]gent[-_ ][Tt]ranscript*.md
+[Aa]gent[-_ ][Tt]ranscript*.txt
+[Aa]gent[-_ ][Tt]ranscript*.jsonl
 [Ss]warm[-_ ][Pp]rompt*.md
 [Ss]warm[-_ ][Pp]rompt*.txt
 [Ss]warm[-_ ][Hh]andoff*.md
 [Ss]warm[-_ ][Hh]andoff*.txt
+[Ss]warm[-_ ][Cc]oordination*.md
+[Ss]warm[-_ ][Cc]oordination*.txt
+[Ss]warm[-_ ][Tt]ranscript*.md
+[Ss]warm[-_ ][Tt]ranscript*.txt
+[Ss]warm[-_ ][Tt]ranscript*.jsonl
 /Erdos 151 Swarm Prompt*.md
+/Erdos 151 Swarm Prompt*.txt
 /Erdos 151 Swarm Handoff*.md
+/Erdos 151 Swarm Handoff*.txt
 /Erdos 151 Swarm Coordination*.md
+/Erdos 151 Swarm Coordination*.txt
+/Erdos 151 Swarm Report*.md
+/Erdos 151 Swarm Report*.txt
+/Erdos 151 Swarm Transcript*.md
+/Erdos 151 Swarm Transcript*.txt
+/Erdos 151 Swarm Transcript*.jsonl
 [Pp]rompt/
 [Pp]rompts/
 [Hh]andoff/
@@ -53,6 +69,9 @@ agent-transcripts/
 agent-logs/
 swarm-prompts/
 swarm-handoffs/
+swarm-coordination/
+swarm-transcripts/
+swarm-logs/
 scratch/
 run-logs/
 /.agents/
