@@ -119,6 +119,8 @@ The written reductions continue through the remaining fourteen-high cases and th
 
 At ordinary independence nine, the maximum bare degree is at most eight. Under the same order-67 packing hypotheses, every high has $b+c\le18$ at ordinary independence twelve. This uses the exclusion of types $(12,8)$, $(12,7)$ and $(11,8)$. At ordinary independence thirteen, the maximum bare degree is at least nine, and a high with eight bare low neighbors has bare degree at most eleven. [Fifteen-high proofs](<Erdos 151 Order 67 Proof.md#fifteen-high-vertices>)
 
+For ordinary independence nine through thirteen, the low induced graph has independence seven or eight. At independence thirteen the arithmetic leaves two low-nine profiles, both excluded by the nineteen-vertex residual obstruction. [Low-independence arithmetic](Order67FifteenHighLowIndependentCheck.py) · [Residual obstruction](<Erdos 151 Order 67 Proof.md#a-nineteen-vertex-residual-obstruction>)
+
 ## Left to Solve submission
 
 The order-67 research addresses a finite part of the $K_4$-free variant. The threshold-at-least-fourteen step and its proposed split both quantify over all eligible orders. The research branch records the finite order-67 exclusions and their replays. [$K_4$-free variant](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four) · [Threshold-at-least-fourteen step](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H4) · [Proposed split](https://github.com/lefttosolve2/open-math-agents/pull/136371)

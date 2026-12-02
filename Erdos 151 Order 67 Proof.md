@@ -21468,3 +21468,76 @@ In this twelve let $k$ count chosen $U$. Its mate lies outside $U$, so $k\le8$. 
 If $z=11$, the only chosen outside high is the mate $p$ of $v$. Both unmarked omitted members of $U$ must have exactly one crossing and therefore must be other leaves mated to $p$, since $U$ is independent. Hence every mate of a leaf has at least three such neighbors. All four outside highs are mates because each has at least two neighbors in $U$ at a maximum thirteen. This would require at least twelve distinct leaves in $U$, impossible.
 
 If $z=10$, every member of $U$ is a leaf, and each of the five outside highs has exactly two leaf neighbors. A twelve at a leaf chooses its mate and the eight leaves of the other four mates. Its raw grade is at most 87, giving at most one unit of excess away from its center. Take two leaves at different mates. Their terminals choose each other's mark and share the six leaves of the other three mates. These six low-good highs are new at either chosen mark. Among four high-pair swaps, at least two pairs are fully shared. The two distinct discarded lows then each use one excess unit at the chooser, beyond one. This contradiction proves maximum bare degree at least nine.
+
+### Low independence at fifteen highs
+
+Any maximum low independent set of size $a$ dominates $L$ with clique ordinary private fibers, so $17a\ge2|L|=104$ and $a\ge7$. A low ten-set fails the residual degree budget. For ten low anchors, the bare residual has size $z\le17$ by $R(4,4)$ and the safe-set bound. Its ten bare private groups have sizes $p_i\le4$. Raw low bare degree is at most 50, giving $\sum p_i\ge64-2z$ and hence $z\ge12$. The residual has independence at most three. Its edge floor is at least the maximum of the minimum-degree estimate $d\ge z-9$ from $R(4,3)=9$ and one more than the balanced union of three cliques, since the ordinary extremal equality graph for that union contains $K_4$ at these orders. For a positive group $P_i$ the edge cost from the residual is at least $\max(0,z+1-R(4,5-p_i))$. Twice the residual edge floor plus all these group costs is at least $158,174,193,210,232,252$ for $z=12,\dots,17$, respectively, exceeding even the full residual ordinary degree budget $13z$. This excludes a low ten and therefore also any larger low independent set.
+
+At $\alpha(G)=9$ a low nine fails $B\le45<52$. At $\alpha(G)=10$ it would be local, since a ten successor has at most two highs and $B\le60<63$. At $\alpha(G)=11$, appending a missed high to a low nine gives ten with one high. Any eleven successor has at most three highs and $B\le73$, so that ten is local and fails $B\le56<63$. Thus a low-nine maximum in $L$ misses no high. At $\alpha(G)=12$, nine missed highs would contain an independent triple by $R(4,3)$, extending the low nine to a maximum twelve with $B\le81<84$. Thus at most eight highs miss a maximum low nine. For independence eleven and twelve the arithmetic check allows up to eleven missed highs and excludes a low nine. This gives the stated exclusion for the two smaller missed-high bounds.
+
+At ordinary independence thirteen, the preceding degree bounds give $b+c\le19$. At a maximum thirteen with $t$ highs, the deficit $\Delta_8=\sum(8-c)$ over those highs satisfies $\Delta_8\le t$. The raw sum is at most $65+6t+\Delta_8\le65+7t$, so $t\ge5$.
+
+Suppose $J$ is a maximum low nine. Let $M$ be the highs ordinarily missing $J$ and $m=|M|$. The arithmetic check excludes $m\le11$. At $m\ge12$, the graph on $M$ has independence three. An independent triple exists by $R(4,3)=9$, and an independent four-set would append to $J$ to form a maximum thirteen with only four highs.
+
+For an independent triple $T\subseteq M$, the set $J\cup T$ has order twelve. If it were local, raw grade at least 84 would need three grade-thirteen highs. Such a high has at least seven bare high neighbors by the degree bound on its low spokes. At most three highs lie outside $M$, so at least four of those neighbors in $M$ would be independent, impossible. Thus $J\cup T$ enlarges to thirteen. To reach five chosen highs, it removes one low and adds two highs. Neither entrant belongs to $M$, since it would give an independent four-set there with $T$. Hence $m\le13$.
+
+For $m=12,13$, let $R$ be the bare residual of $J$, of size $z\le24$, and let $p_i$ be the sizes of its nine bare private groups. The group size bound five and the raw upper bound 45 give $71-2z\le\sum p_i\le58-z$, so $z\ge13$. Each of the $z-m$ residual vertices ordinarily meeting $J$ consumes at least one ordinary incidence. A low with a unique ordinary neighbor in $J$ cannot see an anchor whose bare private group has size five. Such a low misses all five group members by bareness of their edges to the anchor. Replacing the anchor by the group and that low would make a safe fourteen. At each other anchor, at most two lows can be ordinarily private, and at most $15-m$ high vertices can be ordinarily private anywhere. The residual-to-anchor restriction therefore adds at least $\max(0,z-15-2\#\{i:p_i<5\})$ to the baseline $z-m$ incidences.
+
+The arithmetic uses the existing residual edge floors and group-crossing costs. For each $m$ it retains only $z=19$, 57 residual edges and group sizes $(2,3,4,4,4,4,4,4,4)$. The slacks are zero and one for $m=12$ and $13$ respectively. It also checks the six low-ten budget failures and the low-nine bound for at most eleven missed highs. Run `python -BS Order67FifteenHighLowIndependentCheck.py`. Its SHA-256 is `d8cfa3376dba5ec2d586af2789f236c1f8eefd8af5c857cb12fc510144b87a7c`. [Low-independence arithmetic](Order67FifteenHighLowIndependentCheck.py)
+
+#### A small density lemma
+
+A $K_4$-free graph $T$ with ordinary independence at most three and order $n$ has minimum degree at least $n-9$. Indeed the ordinary nonneighbors of any vertex cannot contain an independent triple and thus number at most eight by $R(4,3)=9$. In particular at order sixteen $e(T)\ge56$.
+
+We also have $e(T)\ge46$ at order fifteen. Suppose instead $e(T)=45$, which by the minimum degree bound makes $T$ 6-regular. For a nonadjacent pair $u,v$, let $\mu(u,v)$ count common neighbors. Their common nonneighbors among the other thirteen vertices have size $1+\mu(u,v)$ and form a clique, since a nonadjacent pair there would give independent four with $u,v$. Hence $\mu(u,v)\le2$. For an adjacent pair write $\lambda(u,v)$ for its common-neighbor count. Its common neighbors are independent by $K_4$-freeness, so $\lambda(u,v)\le3$.
+
+For each $u$, the number of length-two walks starting at $u$ and ending elsewhere is $6\cdot5=30$. There are eight nonneighbors of $u$, contributing at most sixteen to that sum. Hence the six-vertex neighborhood $N(u)$ spans at least seven edges. It cannot span eight or more. A nonbipartite triangle-free graph on six vertices contains a 5-cycle, whose remaining vertex has at most two neighbors on the cycle, so has at most seven edges. Thus at eight edges or more $N(u)$ would be bipartite, with parts of size three because $\alpha(T)\le3$. Each of the eight nonneighbors of $u$ must meet both independent parts. That asks for at least sixteen edges from $N(u)$ to those nonneighbors, whereas degree six gives at most $30-2\cdot8=14$. It follows that every neighborhood spans seven edges. The length-two walk count now forces $\mu(u,v)=2$ at every nonadjacent pair. In addition $\lambda(u,v)\ge1$ at every edge, since a zero would make $v$ isolated in the seven-edge triangle-free graph $N(u)$, contradicting the six-edge Mantel bound on the remaining five vertices.
+
+##### No edge with just one common neighbor
+
+Suppose adjacent $u,v$ have unique common neighbor $w$. Put
+\[
+U=N(u)\setminus\{v,w\},\qquad V=N(v)\setminus\{u,w\},\qquad
+Q=V(T)\setminus(\{u,v,w\}\cup U\cup V).
+\]
+The sets $U,V,Q$ are disjoint and each has four vertices.
+
+In the seven-edge link $N(u)$, the vertex $v$ has degree one. The link cannot contain a 5-cycle, because at seven edges the sixth vertex would have two cycle neighbors and every link degree would be at least two. Thus it is bipartite with parts of size three. Deleting $v$ leaves six edges between parts of sizes two and three, so those parts are complete to one another. Split $U$ into its two neighbors $U_1$ of $w$ and its two nonneighbors $U_2$ of $w$. Inside $U$ all four edges run between $U_1$ and $U_2$. The analogous partition holds for $V_1,V_2$. The degree of $w$ is already exhausted by $u,v,U_1,V_1$, so $w$ misses $Q$.
+
+For any $a\in U_1$, the nonedge $av$ has shared neighbors $u,w$, so $a$ has no neighbor in $V$. For $a\in U_2$ the same nonedge shares $u$ and needs exactly one more neighbor in $V$. Symmetry shows that the $U,V$ edges form a perfect matching between $U_2,V_2$.
+
+Each vertex of $Q$ misses $u,v,w$, and its two common neighbors with each of $u,v$ are respectively in $U,V$. It therefore has two neighbors in $Q$ and $Q$ is a four-cycle. The ordinary degree count also gives exactly two $Q$ neighbors for every vertex of $U\cup V$: a vertex in $U_1$ has four known neighbors $u,w,U_2$, while one in $U_2$ has four known neighbors $u,U_1$ and its matched vertex in $V_2$. The same holds across $V$. Opposite vertices of the four-cycle already have two common neighbors inside it, so cannot share a neighbor in $U\cup V$. Thus each vertex of $U\cup V$ has consecutive $Q$ neighbors, and any $Q$ vertex missing it has exactly one common neighbor with it inside $Q$.
+
+Every $q\in Q$ has a neighbor in $U_1$. Otherwise $q$ sees both $U_2$, and with any $a\in U_1$ would share these two neighbors and one in $Q$, contradicting $\mu(q,a)=2$. The two vertices of $U_1$ have four total contacts to $Q$, so each $q$ has exactly one.
+
+Take a matched edge $ab$ with $a\in U_2,b\in V_2$. Any $q\in Q$ missing $a$ shares one neighbor with it in $Q$ and its one $U_1$ neighbor. Therefore $q$ also misses $b$. The two matched vertices have equal two-element neighborhoods in $Q$. They are consecutive, so together with the matched edge they form a $K_4$. This contradiction excludes $\lambda=1$.
+
+##### No edge with three common neighbors
+
+Suppose an edge $uv$ has three common neighbors $C$. They are independent. There are two vertices $U$ adjacent to $u$ and not to $v$. Each $a\in U$ already shares $u$ with $v$, so by $\mu(a,v)=2$ it has at most one neighbor in $C$. Within $N(u)=\{v\}\cup C\cup U$ it also misses $v$ and can see at most one other vertex of $U$. Since $\lambda(u,a)\ge2$, it therefore sees precisely one member of $C$. Some member $c\in C$ misses both vertices of $U$. Inside $N(u)$ it then sees only $v$, giving $\lambda(u,c)=1$, impossible. So every adjacent pair would have $\lambda=2$, making each link have six edges instead of seven. This proves the order-fifteen bound $e(T)\ge46$.
+
+#### A nineteen-vertex residual obstruction
+
+Let $R$ be any $K_4$-free graph of order 19, ordinary independence at most four and at most 57 edges. It has no subset $T$ of at least fifteen vertices with ordinary independence at most three.
+
+If $|T|\ge16$, choose sixteen vertices of $T$. Their edge count is at least 56 by the first density bound. Thus among the three remaining vertices at most one edge exists within them or from them to the sixteen. One can choose two independent remaining vertices missing the whole sixteen: if the only edge is a crossing, choose the other two, and if the edge is internal choose a nonadjacent pair. The sixteen contain an independent triple by $R(4,3)=9$. This gives an independent five.
+
+Now let $|T|=15$, so $e(T)\ge46$, and let $S=R\setminus T$ have order four. At most eleven edges are incident to $S$. If $S$ has an independent triple, at least four vertices of $T$ miss the triple. They contain a nonadjacent pair by $K_4$-freeness, giving another independent five. Hence $\alpha(S)\le2$. Every nonadjacent pair in $S$ must jointly see at least seven vertices of $T$, otherwise the at least nine common nonneighbors in $T$ contain an independent triple by $R(4,3)$. In particular two disjoint nonadjacent pairs would need at least fourteen crossing edges.
+
+The graph of nonedges within $S$ is nonempty since $S$ is $K_4$-free, triangle-free since $\alpha(S)\le2$, and has no two disjoint edges. It is therefore a star of $k$ edges and possible isolates, with $1\le k\le3$. Let $x$ be its center. If a star leaf $y$ has no neighbor in $T$, then $T\cup\{x\}$ has independence at most three, since $y$ misses it. This sixteen-set would have at least 56 edges, but has at most $57-e(S)\le54$. Thus every star leaf has a crossing. The nonedge consisting of $x$ and one leaf needs at least seven crossings, and the other $k-1$ leaves require at least one each. Therefore
+\[
+e(T,S)\ge6+k.
+\]
+On the other hand $e(S)=6-k$ and $e(T)\ge46$, which give $e(T,S)\le57-46-(6-k)=5+k$. This contradiction proves the residual obstruction.
+
+#### Applying it to the low-nine profiles
+
+The bare residual $R$ has ordinary independence at most four, or an independent five in it would join $J$ safely. For a bare private group $P$ at an anchor, let $T_P$ be the residual vertices with no ordinary neighbor in $P$. Since $P$ is in a bare neighborhood, it is ordinarily independent. An independent set of size $6-|P|$ in $T_P$ would join $P$ and the eight other anchors to make a safe fourteen-set. Thus a group of size four has $|T_P|\le3$, a group of size three has $|T_P|\le8$ by $R(4,3)=9$, and the group of size two has $\alpha(T_P)\le3$.
+
+The seven size-four groups and the size-three group therefore cost at least $7\cdot16+11=123$ ordinary crossing edges from $R$. The residual degree budget is at most $13\cdot19$, and $19-m$ residual vertices have an ordinary anchor contact. Indeed all ordinary unseen highs are in $R$, and a low ordinarily missing $J$ would extend the maximum low nine. Hence the available budget after residual-to-anchor incidences is at most $12\cdot19+m$. The 57 residual edges use 114 of it. The crossing cost to the size-two group is at most
+\[
+12\cdot19+m-114-123=m-9\le4.
+\]
+Its untouched set $T_P$ has at least fifteen vertices and ordinary independence at most three. The nineteen-vertex obstruction excludes it.
+
+This excludes the two exact low-nine residuals. Thus the low induced graph has independence seven or eight for fifteen highs and ordinary independence nine through thirteen.
