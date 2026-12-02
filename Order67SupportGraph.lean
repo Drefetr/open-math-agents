@@ -373,11 +373,11 @@ theorem doubleContactSupport_cliqueFree {I : Finset (Fin n)} {k : ℕ}
 open Classical in
 /-- At a support vertex, all support neighbors' private outsiders and all
 opposite double-contact outsiders for support triangles are distinct ordinary
-neighbors of its own private outsider. The anchor itself contributes one more. -/
-theorem doubleContactSupport_degree_add_triangles_le {I : Finset (Fin n)}
+neighbors of its own private outsider. Selected anchors contribute their ordinary contacts. -/
+theorem doubleContactSupport_anchors_degree_add_triangles_le {I : Finset (Fin n)}
     (hNo14 : ∀ S, Safe G S → S.card ≤ 13) (hI : G.IsIndepSet I) (hcard : I.card = 13)
     (p : I → Fin n) (hp : ∀ a, bareSupport G I (p a) = {a.val}) (a : I) :
-    1 + (doubleContactSupport G I).degree a +
+    (I.filter (G.Adj (p a))).card + (doubleContactSupport G I).degree a +
         (((doubleContactSupport G I).cliqueFinset 3).filter fun T => a ∈ T).card ≤
       G.degree (p a) := by
   let F := doubleContactSupport G I
@@ -432,22 +432,25 @@ theorem doubleContactSupport_degree_add_triangles_le {I : Finset (Fin n)}
     have he := hDtwo (S := S)
     rw [h, hp b] at he
     simp at he
-  have hNot : a.val ∉ P ∪ D := by
-    intro h
+
+  let A := I.filter (G.Adj (p a))
+  have hADisj : Disjoint A (P ∪ D) := by
+    refine Finset.disjoint_left.mpr ?_
+    intro w hw h
+    have hwI := (mem_filter.mp hw).1
     rcases mem_union.mp h with hP | hD
     · obtain ⟨b, _, he⟩ := mem_image.mp hP
       have hb : b.val ∈ bareSupport G I (p b) := by rw [hp]; simp
-      exact outside_of_support_mem hI hb (he.symm ▸ a.property)
+      exact outside_of_support_mem hI hb (he.symm ▸ hwI)
     · obtain ⟨S, _, he⟩ := mem_image.mp hD
       obtain ⟨b, hb⟩ := card_pos.mp (show 0 < (bareSupport G I (d S)).card by
         rw [hDtwo]; omega)
-      exact outside_of_support_mem hI hb (he.symm ▸ a.property)
-  have hIncl : insert a.val (P ∪ D) ⊆ G.neighborFinset (p a) := by
+      exact outside_of_support_mem hI hb (he.symm ▸ hwI)
+  have hIncl : A ∪ (P ∪ D) ⊆ G.neighborFinset (p a) := by
     intro x hx
     apply (mem_neighborFinset G (p a) x).mpr
-    rcases mem_insert.mp hx with rfl | hx
-    · have ha : a.val ∈ bareSupport G I (p a) := by rw [hp]; simp
-      exact (mem_bareSupport.mp ha).2.1
+    rcases mem_union.mp hx with hA | hx
+    · exact (mem_filter.mp hA).2
     · rcases mem_union.mp hx with hP | hD
       · obtain ⟨b, hb, rfl⟩ := mem_image.mp hP
         obtain ⟨hne, y, hy⟩ := (mem_neighborFinset F a b).mp hb
@@ -456,9 +459,23 @@ theorem doubleContactSupport_degree_add_triangles_le {I : Finset (Fin n)}
       · obtain ⟨S, _, rfl⟩ := mem_image.mp hD
         exact (hd S).2
   have hb := card_le_card hIncl
-  rw [card_insert_of_notMem hNot, card_union_of_disjoint disjPD, hPsize, hDsize,
+  rw [card_union_of_disjoint hADisj, card_union_of_disjoint disjPD, hPsize, hDsize,
     G.card_neighborFinset_eq_degree] at hb
-  change 1 + F.degree a + T.card ≤ G.degree (p a)
+  change A.card + F.degree a + T.card ≤ G.degree (p a)
+  omega
+
+open Classical in
+/-- The bare anchor itself accounts for at least one ordinary anchor contact. -/
+theorem doubleContactSupport_degree_add_triangles_le {I : Finset (Fin n)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13) (hI : G.IsIndepSet I) (hcard : I.card = 13)
+    (p : I → Fin n) (hp : ∀ a, bareSupport G I (p a) = {a.val}) (a : I) :
+    1 + (doubleContactSupport G I).degree a +
+        (((doubleContactSupport G I).cliqueFinset 3).filter fun T => a ∈ T).card ≤
+      G.degree (p a) := by
+  have hBareAt : a.val ∈ bareSupport G I (p a) := by rw [hp]; simp
+  have hContact : 0 < (I.filter (G.Adj (p a))).card :=
+    card_pos.mpr ⟨a.val, mem_filter.mpr ⟨a.property, (mem_bareSupport.mp hBareAt).2.1⟩⟩
+  have hb := doubleContactSupport_anchors_degree_add_triangles_le hNo14 hI hcard p hp a
   omega
 
 end Erdos151.Order67

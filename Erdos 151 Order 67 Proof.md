@@ -22318,6 +22318,20 @@ A pairwise intersecting family of two-sets either has a common vertex or uses at
 python -IB Order67FourteenHighMaxTenTwoIsolatesWidthNine.py
 ```
 
+**Support restrictions at width ten**
+
+In the remaining all-isolate case every maximum has width ten. Its four omitted highs each have at least two crossings. Each high anchor's bare-private outsider is a low and must have another ordinary neighbor in the maximum. Otherwise swapping gives a smaller-width maximum, or omits an eight-spoke mark and fails the packing floor. Thus the support degree plus its triangle load is at most eleven at each high anchor. Lean checks the degree bound with all ordinary anchor contacts counted. [Ordinary anchor contacts](Order67SupportGraph.lean#L377)
+
+Let $K$ be the support graph induced on the ten high anchors and let $k$ count omitted highs with exactly two crossings. The degree sum of the high anchors is $62+2k$ and the three low anchors have support degree four. Hence $e(K)\ge25+k$. Each high anchor has support degree at least six, so lies in at most five triangles of $K$.
+
+Suppose $e(K)\ge28$. No vertex can have degree at least seven. For degree seven, the seven incident edges, at most five among its neighbors, at most fourteen crossings to its two nonneighbors, and at most one between the nonneighbors total at most 27. Degrees eight or nine give smaller bounds. The mean degree forces a vertex $v$ of degree six. Let $C$ be its six neighbors and $U$ its three nonneighbors. There are at most five edges within $C$, so the crossing count plus the number of edges within $U$ must be at least seventeen.
+
+A triangle in $U$ permits at most two crossings per member of $C$ by $K_4$-freeness, too few. If $U$ has no edge, at most one of the eighteen crossings may be missing, and there are at least four edges within $C$. Some member of $C$ has two neighbors there. Each such edge lies in triangles through $v$ and at least two members of $U$, exceeding five at that member. If $U$ is a path, at most three crossings are missing. Its center then lies in at least $12-2\cdot3=6$ triangles through the path edges and $C$, also impossible.
+
+The remaining $U$ has one edge $xy$ and at least sixteen crossings. With eighteen crossings there are no edges within $C$, since any such edge makes a $K_4$ with $x,y$. With seventeen crossings the same holds unless one vertex $u$ of $C$ misses $x$ or $y$. Then all edges within $C$ touch $u$, and there must be at least four. The vertex $u$ also sees $v$ and two members of $U$, giving degree at least seven. With sixteen crossings there must be five edges within $C$. If at most one vertex misses $x$ or $y$, all five edges touch it, and it also sees $v$ and at least one member of $U$, again giving degree seven. Otherwise two vertices each miss just one of $x,y$. All edges within $C$ touch one of these two vertices, so one of them sees at least two of the other four members of $C$. Each of those edges lies in triangles through $v$ and both of its neighbors in $U$, exceeding five. These contradictions prove $e(K)\le27$.
+
+It follows that $k\le2$. There are at least ten bare high crossings from the eight unmarked selected highs to the omitted highs. There is no $(10,7)$ anywhere in the branch, so the selected unmarked highs have seven low spokes and high degree at most two. At least two must have high degree two, that is, type $(9,7)$.
+
 #### Leaf purity and terminal widths at maximum bare degree ten
 
 Let there be fourteen highs, ordinary independence thirteen and maximum bare degree ten. Each eight-spoke leaf $V=(9,8)$ is pure and its bare nine dominates the graph after deleting the mark. In fact its eight bare lows dominate the lows, since a missed low would give nine independent lows. Suppose a high misses its bare nine ordinarily. Appending it gives a ten of width at most two. The ceilings 60 and 75 at X and XI fail the centered floors 70 and 80. At XII the chain retains at least six old lows and at least seven old vertices in total. Its width is at most six and its deficit $\Delta=\sum(8-c)$ satisfies $\Delta\le4+t-r\le t-2$. Each selected high has grade at most $9+(8-c)$ because $(10,8)$ is excluded. Hence the raw cap $60+4t+\Delta$ is at most 88, below centered floor 89. A XIII retains at least five old lows and six old vertices, so $\Delta\le t-7$ and $t\le8$. The raw cap is then at most 98, below centered floor 99. Thus even a missed high cannot append. An ordinary nonbare neighbor of $V$ would miss its entire bare neighborhood and give one of these excluded appends.
@@ -22357,6 +22371,20 @@ If $e=14$, every low anchor has four high neighbors, since $D\ge52$ leaves no ed
 This excludes width seven throughout the saturated two-mark case. Every maximum thirteen choosing exactly two eight-spoke highs has at least eight highs, whether the marks are isolates or leaves.
 
 At width eight in the same case, let $k$ be the number of omitted highs with exactly two crossings. The private outsider of any high anchor is low. If it were ordinarily private, replacing that high anchor would give width seven. This would either leave just one selected eight-spoke high, failing the packing floor, or keep both, contrary to the width-seven exclusion. Thus every high private has another ordinary anchor neighbor, and $d_F+\tau_F\le11$ there. The eight high anchors have support degree sum $50+2k$, and the five low anchors have degree four. The width-eight triangle count in the two-isolate argument depends only on these degree sums and the inequality $d_F+\tau_F\le11$. It gives $k\le3$ here as well. Consequently there are at least fifteen high crossings. If $\ell$ of the two marks are leaves, the other six selected highs send at most twelve crossings plus one for each selected $(10,7)$. Including the $\ell$ leaf crossings, at least $3-\ell$ selected highs must have type $(10,7)$. [Triangle count](#width-bounds-for-two-isolated-eight-spoke-highs-at-maximum-bare-degree-ten)
+
+If one of the two marks is a leaf, then the width is at most ten. Suppose instead $t\ge11$ and write $O$ for the at most three omitted highs. By saturation, all selected nonmarks have seven low spokes. Any selected grade-ten high is therefore a $(10,7)$. Its bare ten and XI fail raw. At XII, width through six fails by the bound $60+4w+\Delta$ on raw, since the deficit cap is $\Delta\le4+w-r\le w-1$ with $r\ge5$. Here $w$ is the terminal width. At XIII, $r\ge4$ gives $\Delta\le w-6$, requiring six zero-deficit choices, although there are only two marks. Thus its XII has width seven and retains all three old highs and five old lows. Its cap six requires both marks. Choosing zero would cost seven selected deficits, and choosing one would cost six selected deficits plus shortage at the omitted mark.
+
+If $t\ge12$, the selected $(10,7)$ is already impossible because all its three high neighbors must lie in $O$. If $t=11$, it must retain all three of $O$ in its XII beside both marks and two more selected nonmarks. Those two have no bare high neighbors, since all their possible neighbors lie in the chosen $O$. They have grade seven. Even with both marks grade nine and all three $O$ grade ten, the high sum is at most $18+30+14=62$, below the required 65. Thus every grade-ten high lies in $O$ when $t\ge11$.
+
+At a leaf this excludes XI and width-six XII because they need at least four grade-ten highs. XIII needs at least six zero-deficit choices at its full width nine, and the smaller widths fail as well with just two marks and at most three grade-ten choices. Hence it has a width-seven XII with its old mate, peer mark and six nonmarks of low-spoke count seven. The cap of six then gives zero shortage at every omitted nonmark. At least three selected nonmarks of $M$ are omitted at the leaf XII and need two high crossings from outside $M$, since $M$ is ordinarily independent. The XII must choose at least two from $O$. If it chooses exactly two, each of its four nonmarks from $M$ has at most one bare high neighbor, so their grades are at most eight. The high sum is at most $9+20+32=61$. If it chooses all three, the three nonmarks from $M$ have no bare high neighbor, so the high sum is at most $9+30+21=60$. Both are below 63.
+
+Width ten is also impossible in the saturated leaf case. Suppose $M$ has width ten. It selects eight nonmarks, leaving four omitted highs $O$. A leaf XII of width seven chooses its peer and six nonmarks of low-spoke count seven, with no shortage at any omitted nonmark. If it chooses $q$ from $O$, it omits $2+q$ of the eight nonmarks in $M$. Their required two crossings each must come from the chosen members of $O$. The leaf mark also retains its old mate, which lies in $O$ because $M$ chooses the leaf. Thus the $q$ chosen members of $O$ must supply at least $5+2q$ crossings despite having high degree at most three each. This is impossible for $q\le4$.
+
+A leaf XII of width six has retained-low cap at most five. Its peer must be chosen and every other chosen high has seven low spokes, using all five deficit units. The cap now forces retention of at least five but at most five old lows, so all three enlargements lose lows and retain the high mate. There is again no shortage at omitted nonmarks. The same count requires $7+2q$ crossings from the $q$ choices in $O$, also impossible. Smaller XII widths and all XIII widths have already failed for two marks. Thus a leaf needs XI of width five, with at least four grade-ten choices and the fifth of grade at least nine.
+
+If $M$ chooses a $T=(10,7)$, its width-seven XII retains its three old neighbors in $O$ and chooses both marks. If it chooses only those three from $O$, the two chosen nonmarks from $M$ can have high degrees at most one. Even with two grade-nine marks and three grade-ten choices, the high sum is at most $18+30+16=64$, below 65. Thus the XII chooses all four of $O$ and one nonmark of $M$. The latter has grade seven because it has no available high neighbor. Reaching 65 now forces both marks to have grade nine and every member of $O$ to have grade ten. The raw bound is exact after the center. A second $T$ selected by $M$ would be omitted in this XII and see its three old high neighbors in the chosen $O$, creating forbidden excess. Hence there is at most one selected $T$.
+
+The leaf XI cannot select that $T$, since it bars three of the four members of $O$, leaving too few grade-ten choices. Whether or not a selected $T$ exists, the XI must therefore select all four of $O$ as grade-ten highs. Its fifth choice must have grade at least nine. No nonmark in $M$ can qualify, since any such choice avoids all its possible high neighbors in $O$ and has grade seven. The peer mark would need to be a leaf, but its mate lies in the chosen $O$, forbidding the pair. This excludes width ten. Thus a saturated maximum with a leaf has width eight or nine.
 
 #### Excluding twelve or more eight-spoke highs at maximum bare degree ten
 
@@ -22457,6 +22485,55 @@ Run the standard-library replay with Python and the existing high-projection mod
 
 ```text
 python -BS Order67FourteenHighMaxTenElevenEightSpokes.py
+```
+
+#### Excluding ten eight-spoke highs at maximum bare degree ten
+
+Assume the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen, maximum bare degree ten, and exactly ten eight-spoke highs. If all are isolates the earlier all-isolate bound already excludes the case. Thus some is a leaf. Write $W$ for the four nonmarks.
+
+Use the high geometry, rank, low-goodness and directed overlap tests of the eleven-mark case, now generating the triangle-free graph on four vertices for $W$ and distributing ten marks. The total rank census is as follows.
+
+| Stage | Count |
+|---|---:|
+| Geometries with a potential grade-ten label | 3,707 |
+| With an optimistic maximum XIII | 3,691 |
+| Also with every isolated option | 3,691 |
+| Also with every leaf option | 169 |
+| Grade-ten roots tested | 484 |
+| Nonempty refined domains | 109 |
+| Exact root-labelled rows tested | 9,243 |
+| Rows passing all local rank tests | 218 |
+| Distinct typed rows | 132 |
+| Rows admitting a directed-overlap family | 2 |
+
+The two rows left have every outside label $c=7$ and no isolate. In one, $W$ has no edges, has attached leaf counts $(2,2,3,3)$, and has no leaf pair. In the other there is a bare edge joining the two outside vertices with one attached leaf each, the other two outside vertices each have three attached leaves, and the last two marks make a single bare leaf pair.
+
+**The row with an outside edge**
+
+The additional test uses possible physical low masks. A mask consists of its bare high neighbors, so it has at most five and is bare independent. It suffices to allow any such mask of size two through five. For a marked row with high support $S$ and residual low excess upper bound $\lambda$, a mask with more than $\lambda+2$ contacts to $S$ is impossible. At a full-growth row from $(b,c)$ with $h=b-c$, width $t=h+2(n-b)$ forces each move to replace an original low by two high entrants. If all the entrants are low-good, an incident mask with precisely one contact to the selected support is impossible: it cannot be retained and yet cannot witness its two entrants by bare edges.
+
+Some pairs of highs need a common bare low. For a high $x$ for which an independent high append to its bare neighborhood is impossible, take $y$ low-good and missing $x$ and its bare high neighbors bare. If $y$ has only bare ordinary high edges, or all old high neighbors of $x$ do, then $y$ ordinarily misses those old high neighbors. It also ordinarily misses the old lows at $x$ if there is no shared bare low, a contradiction. The replay certifies the independent-append exclusions and ordinary high purity by the same raw probe as low-goodness, with one extra high at the starting append before the remaining $n-b-1$ moves. A nonbare ordinary high edge at $x$ would give just such an independent append.
+
+During the row search, intersect the available low masks with those allowed at every chosen row. Reject if any compulsory pair loses all masks. This is a relaxation, since it does not require a consistent count of masks. It excludes the geometry with an outside edge.
+
+**The four disjoint stars**
+
+Call the two grade-ten centers $P,Q$ with three daughters each and call the two grade-nine centers $A,B$ with two daughters each. The four centers all have seven low bare spokes. Every mark is a leaf. They are all low-good by low independence eight. The centers $P,Q$ are low-good, since a low append to a $(10,7)$ bare ten has width at most seven at XIII and fails the raw and marked bounds. The centers $A,B=(9,7)$ are low-good as well. For an extra low at such a mark, X and XI fail raw, XII of width six would need at least five grade-ten choices although there are just two, and XIII through width seven fails raw. Its width-eight XIII would need both grade tens and six leaves to attain its centered floor 99. Those two grade tens cost the entire deficit cap two, leaving no shortage allowance for the other four omitted leaves. This is impossible.
+
+At $P$, the bare ten and all later local widths through XII are excluded by the raw bound $5n+4t+1$, since only $Q$ has grade ten besides the omitted mark. The maximum widths at X through XII are three, five and seven, and the centered floors are 71, 81 and 90. Thus $P$ has XIII of width nine, since eight gives raw at most 98 against centered floor 100. It retains all three old high neighbors and four old low spokes by three low-pair swaps. Its deficit and unmarked shortage cap three allows at most one chosen center because ten leaves give lower bound $10-9+2w$ with $w$ chosen centers. If it chooses a center, this must be $A$ or $B$, as choosing $Q$ bars three leaves and leaves width at most eight.
+
+A daughter $v$ of $P$ must use XII of width seven and retain $P$. The general width bounds for ten marks leave only full-width XII or full-width XIII. [Leaf terminal widths](#leaf-purity-and-terminal-widths-at-maximum-bare-degree-ten) A full XIII cannot choose $P$: its cap three allows at most one center, yet $P$ bars three leaves and the width is at most eight. The XII has at most two centers by the cap six and lower bound $10-7-1+2w$. If it chooses two, the second is $A$ or $B$, since $Q$ would bar its three daughters and cap the width at six. It then chooses every daughter of the two unchosen centers. The omitted $Q$ sees all three of its daughters, consuming the only off-center unit in this XII, so no low excess is available. If the XII chooses only $P$, it chooses six leaves.
+
+If $P$'s XIII chose no center, it would choose nine of the ten leaves, including $v$, and have low excess at most one. A XII at $v$ with one center shares at least five low-good choices with this XIII, exceeding the three swaps at $v$ plus the one low excess allowance of the selecting XIII. A XII at $v$ with two centers shares at least four low-good choices, but also chooses $P$ itself and has no low excess, exceeding the three slots at $P$. Thus $P$'s XIII must choose one of the grade-nine centers, say $A$, and all the leaves other than its two daughters. This XIII now has zero low excess, since $Q$ sees all three of its daughters, the only off-center unit. A XII of a child of $P$ choosing only $P$ would share at least four leaves with this XIII, exceeding the three swaps at the child. A XII choosing $P,A$ would share $A$ and all five of its leaf choices. Thus every child of $P$ chooses in its XII exactly $P,B$ and all daughters of $A,Q$, with zero low excess. The same statement holds with $P,Q$ interchanged, for either choice of the grade-nine center at $Q$'s XIII.
+
+Each of the three discarded original lows at $P$ witnesses two high entrants. The entrants are $A$, both of $B$'s daughters and all three of $Q$'s daughters. Since every child XII at $P$ chooses $P$ and all of $Q$'s daughters, no two $Q$ daughters can belong to one discarded low at $P$. Take one such discarded low $l$ witnessing a $Q$ daughter $w$ and one of $A$ or $B$'s daughters. It has no ordinary edge to a $P$ daughter, since both share the bare neighbor $P$.
+
+At $w$'s XII, all three of $P$'s daughters are selected, so $P$ has already spent the sole off-center excess unit. Hence the low $l$ cannot be retained at $w$. As a discarded original low it must witness two entrants at $w$, neither a daughter of $P$ by the preceding observation. If $Q$'s XIII chooses $A$, the remaining possible entrants at $w$ are $B$ and both $A$ daughters. But $P$'s child XII selects that whole set together with $P,w$, so $l$ sees none of it by zero low excess. If $Q$'s XIII chooses $B$, the remaining possible entrants at $w$ are $A$ and both $B$ daughters. All three are selected at $P$'s XIII together with $w$, so $l$ sees at most one of those three by zero low excess. These both contradict the two necessary witnesses at $w$. Thus the four disjoint stars are also excluded.
+
+[Ten-mark replay](Order67FourteenHighMaxTenTenEightSpokes.py)
+
+```text
+python -BS Order67FourteenHighMaxTenTenEightSpokes.py
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen

@@ -39,22 +39,23 @@ EXPECTED_FAMILIES = (
 )
 
 
-def allowed_geometries():
-    for graph in triangle_free_atlas(3):
+def allowed_geometries(mark_count=11):
+    outside_count = 14 - mark_count
+    for graph in triangle_free_atlas(outside_count):
         automorphisms = tuple(
             mapping
-            for mapping in permutations(range(3))
+            for mapping in permutations(range(outside_count))
             if all(
                 sum(1 << mapping[u] for u in vertices(graph[v])) == graph[mapping[v]]
-                for v in range(3)
+                for v in range(outside_count)
             )
         )
-        for pairs in range(6):
-            for attached in range(12 - 2 * pairs):
+        for pairs in range(mark_count // 2 + 1):
+            for attached in range(mark_count + 1 - 2 * pairs):
                 if not (pairs or attached):
                     continue
-                isolated = 11 - 2 * pairs - attached
-                for memberships in compositions(attached, 3):
+                isolated = mark_count - 2 * pairs - attached
+                for memberships in compositions(attached, outside_count):
                     if any(
                         tuple(memberships[i] for i in mapping) < memberships
                         for mapping in automorphisms
@@ -110,12 +111,13 @@ def screen_geometry(record, counts):
     graph, memberships, pairs, isolated, degrees = record
     counts["shapes"] += 1
     adj = explicit_adjacency(graph, memberships, pairs)
-    mark_lows = (8,) * (len(adj) - 3)
+    outside_count = len(graph)
+    mark_lows = (8,) * (len(adj) - outside_count)
     caps = tuple(min(7, 10 - h) for h in degrees)
     top = caps + mark_lows
     shape = HighProjection(adj, 13, isolate_count=isolated, upper_lows=top)
     first_leaves = tuple(
-        3 + sum(memberships[:i]) for i, x in enumerate(memberships) if x
+        outside_count + sum(memberships[:i]) for i, x in enumerate(memberships) if x
     )
     if pairs:
         first_leaves += (len(adj) - 2 * pairs,)
@@ -150,8 +152,8 @@ def screen_geometry(record, counts):
             yield graph, memberships, pairs, isolated, label
 
 
-def possible_extra_low(shape, mark, lows):
-    """Relax a nonbare ordinary low append and test all possible terminal ranks."""
+def possible_append(shape, mark, lows, *, high=False):
+    """Relax the identity of one independent append and test the terminal ranks."""
     h = shape.degrees[mark]
     c = lows[mark]
     for n in range(max(9, h + c + 1), 14):
@@ -160,7 +162,7 @@ def possible_extra_low(shape, mark, lows):
             if support & (1 << mark):
                 continue
             lost = h - crosses[mark]
-            if lost > moves or t > h + 2 * moves - lost:
+            if lost > moves or t > h + int(high) + 2 * moves - lost:
                 continue
             r = max(0, c - moves + lost)
             if r + t > n:
@@ -204,7 +206,7 @@ def overlap_search(record):
     low_good = sum(
         1 << i
         for i in range(14)
-        if grades[i] >= 7 and (lows[i] == 8 or not possible_extra_low(shape, i, lows))
+        if grades[i] >= 7 and (lows[i] == 8 or not possible_append(shape, i, lows))
     )
     sums = shape.sums(lows)
     options = [(i, row) for i in marks for row in rows_for(shape, i, lows, sums)]
