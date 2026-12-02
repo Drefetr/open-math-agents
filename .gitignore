@@ -1,26 +1,36 @@
 /Erdos 151 Research References.docx
 
 # Local agent prompts, handoffs, and coordination
-/Erdos 151 Swarm Report.md
-/prompt.md
-/PROMPT.md
-/prompts.md
-/PROMPTS.md
-/handoff.md
-/HANDOFF.md
-/handoffs.md
-/HANDOFFS.md
-/coordination.md
-/COORDINATION.md
 /Erdos 151 Swarm Handoff.md
-/AGENTS.md
-/prompts/
-/handoffs/
-/coordination/
+/Erdos 151 Swarm Report.md
+AGENTS.md
+[Pp]rompt.md
+[Pp]rompts.md
+PROMPT.md
+PROMPTS.md
+[Pp]rompt.txt
+[Pp]rompts.txt
+PROMPT.txt
+PROMPTS.txt
+[Hh]andoff.md
+[Hh]andoffs.md
+HANDOFF.md
+HANDOFFS.md
+[Hh]andoff.txt
+[Hh]andoffs.txt
+HANDOFF.txt
+HANDOFFS.txt
+[Cc]oordination.md
+COORDINATION.md
+[Cc]oordination.txt
+COORDINATION.txt
+prompts/
+handoffs/
+coordination/
+scratch/
+run-logs/
 /.agents/
 /.codex/
-/scratch/
-/run-logs/
 
 /open-math-agents/
 /.oma/
