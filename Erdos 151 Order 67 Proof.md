@@ -19060,6 +19060,120 @@ At these J XII every raw allowance for low excess is zero. The 54 retained low i
 
 Run the [sole-J replay](Order67FourteenHighNineXSoleJ.py) with `python -B Order67FourteenHighNineXSoleJ.py`. This excludes a sole J.
 
+**At nine $X$ there cannot be a sole $V$.** The case has no $Y$ and only one other eight-spoke high $V=(9,8)$. Write $A=(10,7)$, $A'=(9,7)$, $C=(11,6)$, $D=(10,6)$ and $T=(10,5)$. The earlier exclusions leave only $C$ as a grade eleven. The marked $X$ retain both old highs. At thirteen the seven-$X$ profile is impossible because it would omit $V$ at zero shortage.
+
+**Exhaustive XII profiles.**
+
+Here $\delta$ is the sum of $8-c$ over selected highs. A twelve needs grade at least 60 and $\delta+\sigma\le4$. An omitted $V$ contributes at least one to $\sigma$. A chosen $V$ costs one grade relative to $X$, so at least one $C$ is needed.
+
+| Status of $V$ | Deficit | High support |
+| --- | ---: | --- |
+| V omitted | 0 | $6X$ |
+| V omitted | 1 | $5X+A$ |
+| V omitted | 2 | $4X+2A,\ 5X+C,\ 5X+D$ |
+| V omitted | 3 | $3X+3A,\ 4X+A+C,\ 4X+A'+C,\ 4X+A+D,\ 5X+T$ |
+| V chosen | 2 | $4X+V+C$ |
+| V chosen | 3 | $3X+V+A+C$ |
+| V chosen | 4 | $2X+V+2A+C,\ 3X+V+2C,\ 3X+V+C+D$ |
+
+The only raw grade 61 supports are $5X+C,\ 4X+A+C,\ 3X+V+2C$; all others have grade 60. At deficit four there is no shortage and no low allowance. At a twelve choosing $k$ marked highs, the foreign exclusive cover is $27+2k$ and the local exclusive floor is $2+\delta$. There are at most three deficit-zero XII marks. Any two supports of six $X$ share at least three $X$, so neither can choose the other, and each such support omits just three $X$ in total.
+
+**Every XIII has deficit one.**
+
+In XIII, high grade is at least 75 and $\delta+\sigma\le1$. A deficit-zero XIII omitting $V$ uses $8X$. Then $V$ is omitted with shortage one, the high excess is five (selected high incidences sixteen and six omitted columns), and all its grade slack is spent there. Each of the eight co-root X must use XII because a directed XIII would share at least five X. Each child XII may choose at most two co-root eight-spoke highs and two outside eight-spoke highs (the mark and $V$), so has deficit at least two. Their demand is at least 32, exceeding cover 28.
+
+At a deficit-zero XIII choosing $V$, its support is $U_7+V$ and the other two X are $a,b$, including the mark. Every vertex of $U$ uses XII by overlap. Any XIII chooses at least six X, giving at least four common X, and either shares the chosen $V$ as well or uses $8X$. The root has low allowance $1-\sigma$ by the high-sum identity. If $\sigma=1$, each child can choose at most four eight-spoke highs and contributes at least four, a total 28 versus cover 27. If $\sigma=0$, each child can choose at most five eight-spoke highs. The only child of deficit below two is $L=5X+A$, taking both outside X $a,b$ and three co-root X. It has grade exactly 60. Under the two-low-swap rule, two of its three co-root entrants must occur at the same discarded low, spending the one root allowance. The foreign demand at $a$ needs at least three L, since the seven U contribute at least $28-\#L$ and $b$ contributes at least two, with cover 27. But any two such L use the same overfull low. On it the root sees exactly three chosen bare neighbors, which for each L consist of the L mark and its two co-root entrants. So the L choose one another and a common third U, in addition to both $a,b$. This is incompatible with their directed overlap bound two. Thus no deficit-zero XIII occurs.
+
+Every XIII consequently uses $6X+V+p$ with $c(p)=7$, $h(p)\in\{0,1,2,3\}$, shortage zero and low allowance zero. The selected high-incidence sum is $12+h(p)+h(V)$ and all excess $h(p)+h(V)$ is high-only. A directed XIII child would share at least three X and $V$, exceeding the allowance three. Hence all six co-root X use XII. They share at most two co-root eight-spoke highs and have only three outside $X$, so each has at most five eight-spoke highs. Let $L$ denote $5X+A$. The two foreign X outside the co-root group contribute at least four and the root cover is 26. Thus among its six co-root marks
+$$
+\#L\ge2+\#\{\delta=3\}+2\#\{\delta=4\}.
+$$
+Each L takes all three outside $X$ and two co-root X. The latter cannot themselves choose all three outside X. In particular they are not L and cannot have five $X$. This immediately narrows the co-root options for any rooted replay.
+
+**The unique thirteen.**
+
+There is at most one XIII. Otherwise at a root its six co-root XII contribute at least $24-\#L$, and its two foreign outside X contribute at least seven because one uses XIII. Cover 26 needs at least five L, whereas each L chooses two co-root non-L and hence at most four L are possible.
+
+The two outside $X$ other than the center cannot be the high mate of $V$. Such a mate $x$ would lie outside the root $U_6+V+p$, since it cannot be co-selected with V. It would retain V and have deficit at least two in its XII. The outside X mass is then at least six. Cover forces four L and two deficit-two children in U, with both children necessarily $M=4X+2A$ since each L chooses them and they cannot choose all three outside X. Equality at $x$ forces $N=4X+V+C$. Each L chooses all three outside X, while each M has two outside X (at most two co-root choices and cannot have all three outside). Thus a directed pair of type $L,M$ shares those two X and cannot share an A. This gives three distinct A and the C from $x$, exhausting the four generics. All six co-root X omit C, so none is its old neighbor. V also misses C (its sole mate is $x$). Consequently C has at most one crossing (via $p$) at the XIII, contradicting shortage zero.
+
+The mate of $V$ is therefore the center $a$ or an omitted generic. The [thirteen replay](Order67FourteenHighNineXSoleVThirteens.py) checks both. The three omitted $X$ have exactly two crossings each. If $h=h(p)$, the three omitted generics have sorted crossing demands of at least two that sum to $7+h$. The replay sorts the six pair rows of the chosen $X$, places the singleton $V$ row at the center or a generic, and completes the $h$ distinct columns at $p$. All further edges are among the omitted generics and are tested for triangles. At a selected generic the low degree is the maximal allowed at its high degree, except at degree five where $T$ and $C$ are both tested. Shared-choice tests count the known bare ordinary low contacts at $X,V,A,C$.
+
+For any set $S$ of XII marks, retained lows can contribute at most $4-\delta-\sigma_V$ contacts to omitted highs other than $V$ at each mark. Here $\sigma_V$ is the shortage when $V$ is omitted and zero otherwise. The only retained lows that have another high contact but none of this kind see exactly their own mark and $V$ among the highs. Each such low occurs once and uses a spoke of $V$. Writing $F_S$ for the total exclusive lows at marks in $S$ gives
+$$
+F_S\ge2|S|+\sum_{i\in S}\delta_i+
+     \max\left(0,\sum_{i\in S}\sigma_{V,i}-8\right).
+$$
+The first two terms alone come from the standard exclusive guarantee. For all eight foreign XII, cover 26 therefore requires $\sum\delta+\max(0,\sum\sigma_V-8)\le10$. This bound and pairwise overlaps are checked simultaneously. The root comparisons allow zero low excess at the XIII. Each XII uses its exact raw allowance and high crossing shortage and excess.
+
+| Mate of $V$ | $h(p)$ | High graphs | Labelings | Individual options | Joint choices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generic | 0 | 1,208 | 1,304 | 0 | 0 |
+| Generic | 1 | 9,202 | 11,772 | 0 | 0 |
+| Generic | 2 | 20,758 | 28,209 | 736 | 0 |
+| Generic | 3 | 18,419 | 29,189 | 29 | 0 |
+| Center | 0 | 255 | 266 | 0 | 0 |
+| Center | 1 | 1,763 | 2,119 | 0 | 0 |
+| Center | 2 | 3,540 | 4,587 | 90 | 0 |
+| Center | 3 | 2,863 | 4,252 | 8 | 0 |
+
+**The deficit-four twelve.** It chooses $V$ with shortage zero. Compare this support with another twelve by counting edges between the two equal-sized high support differences. Every column on the deficit-four side gets at least two crossings, whereas an exact-grade support gives each omitted high at most two. If the exact-grade support omits $V$, its column receives at most one, contradicting equality between the crossing totals. Therefore every support chooses $V$ or omits it at grade 61. Every support then chooses a $C$ and has deficit at least two. Counting the deficit-four mark gives $F_X\ge38$.
+
+At a chosen $C$, a twelve through at most five highs has raw grade at most 90 against at least $84+8$, since the terminal drops at most one old bare neighbor. A thirteen through seven or fewer highs has deficit allowance at most one since $r\ge4$. This excludes grade eleven from its choices and limits the raw grade to 100 against at least $95+7$, since the terminal drops at most two old bare neighbors. With eight or more highs its cover is at most 29. At a seven-high twelve the cover is at most 37. Thus each $C$ uses its bare eleven or a six-high twelve. Its bare eleven needs high grade at least 53 over five chosen highs, requiring three other $C$ and excluding $V$. Its cap eight and deficit at least six give at least four exclusive lows. At a six-high twelve the grade floor 62 would need three other $C$ to compensate a chosen $V$, exceeding the cap five. It therefore omits $V$, chooses at least two other $C$ and has deficit at least four with $r\ge5$. It again gives at least four exclusive lows. At least three $C$ must exist. Their low incidence and exclusive count with those of the $X$ exceed the weighted bound, since $80+18+4(38+12)>265$. This rules out deficit four.
+
+**The remaining twelves.**
+
+Use the following root modes in decreasing priority.
+$$
+\begin{array}{c|l}
+R&3X+V+A+C\\
+B&4X+A+C\\
+B9&4X+A'+C\\
+BD&4X+A+D\\
+AAA&3X+3A\\
+T&5X+T\\
+N&4X+V+C\\
+G&5X+C\\
+D&5X+D\\
+M&4X+2A\\
+L&5X+A.
+\end{array}
+$$
+A mode assumes every earlier profile absent and requires the indicated support at the distinguished root. The remaining $Z=6X$ profiles cannot account for all nine roots. The last L mode can require its A to be V's mate. Indeed at this stage V is never selected, so has no $X$ mate. If its generic mate $q$ is never chosen, $q$ has no X mate either. At Z the shortages of V and $q$ are both two. At L they are two and at least one. All omitted X thus have two high crossings at every mark and no bare excess allowance remains. This would require 54 distinct lows among 53 vertices. Hence V's mate is an A chosen at some L.
+
+[The twelve replay](Order67FourteenHighNineXSoleVTwelves.py) builds every root high graph up to relabeling. Fix ordered positions for the root, chosen X and generic types, and V. The columns at the root have total equal to the chosen high-degree sum. The root column is two. Each other X column is zero, one or two and these columns are sorted; if V is omitted, its column is zero or one. Generic omitted columns are sorted and may be zero through three (at most one high excess globally). The high deficit plus actual shortage is at most four and the high excess is at most the grade excess over 60. These tests apply exactly the necessary root bound.
+
+The chosen X rows are sorted pairs of columns and the other chosen high rows have distinct entries and their exact high degrees. Rows corresponding to the same generic type are sorted. Once the crossing matrix is filled, each omitted X needs its missing degree up to two and an omitted V up to one. Any further high edges incident to these must join an omitted vertex with a remaining degree requirement or an omitted generic. Choose all feasible sets of such edges for the constrained vertices in order, checking triangle-freeness including the edges between their new neighbors. Then remaining optional generic edges are tested in both states with the same triangle check. This includes any actual high graph because in the original order, the missing degree of the first constrained vertex is exactly met by its edges to still-open columns and generics, and no other high edges have been removed. B, B9, BD, AAA and T in particular omit V at deficit three, so V's sole degree is fully used across and all X columns must equal two.
+
+For every completion, an omitted generic high degree $h$ has at most one relevant low label except at $h=5$ when $c=5$ and $c=6$ are both possible (T/C). Using the maximal allowed low label for other omitted generics does not lose any selected type because the complete table at deficit at most three has a unique selected $c$ at those degrees. Never counting these optimistic labels in weighted incidence makes an actual unselected generic safe. At chosen root generics the types are fixed exactly. The total low incidence floor is $80+\sum_{\rm root\ generics}c+\sum_{\rm omitted\ generics}\max(0,6-h)$. Support enumeration uses known low-good vertices X,V,A,C only for overlap; additional low-good types can only make overlap stricter. It checks the type and root priority, both old bare highs, bare independence, high excess, high shortage and remaining low allowance. It applies the subset retained-low bound above at the whole X set and each foreign X set (cover $27+2k_X$ at each mark). Pruning uses separate minima for sums of unresolved deficits and unresolved V shortages, which give a lower bound for the increasing objective.
+
+Lastly, every actual assignment has some pair of marked roots sharing a retained low, because $9\cdot6>53$. Both roots omit one another and the high-only crossing at each other's mark is at most $1+\lambda$, where $\lambda$ is the entire available low-excess allowance. The shared low adds a contact at the other mark and contributes at least one unit of excess whenever that mark already has two high crossings. Lean checks this implication and the existence of the pair for marks with at most two bare high contacts. [Retained-low sharing criterion](Order67RetainedBudget.lean#L410)
+
+The replay asserts the following counts.
+
+| Root mode | High cuts | Labelings | Individual options at every mark | Joint choices | With reciprocal retained-low possibility |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R | 308,010 | 308,010 | 80 | 0 | 0 |
+| B | 59,425 | 59,425 | 0 | 0 | 0 |
+| B9 | 51,645 | 51,645 | 0 | 0 | 0 |
+| BD | 115,860 | 115,860 | 4,870 | 3,328 | 0 |
+| AAA | 74,445 | 74,445 | 8,895 | 34,080 | 0 |
+| T | 21,597 | 21,597 | 0 | 0 | 0 |
+| N | 294,051 | 323,229 | 0 | 0 | 0 |
+| G | 63,564 | 68,548 | 0 | 0 | 0 |
+| D | 116,884 | 123,238 | 510 | 342 | 0 |
+| M | 147,009 | 147,009 | 7,570 | 52,378 | 0 |
+| L | 70,770 | 79,812 | 12 | 72 | 0 |
+| **Total** | **1,323,260** | **1,372,818** | **21,937** | **90,200** | **0** |
+
+Run the two replays from the repository root.
+
+~~~text
+python -B Order67FourteenHighNineXSoleVThirteens.py
+python -B Order67FourteenHighNineXSoleVTwelves.py
+~~~
+
+This excludes the last additional eight-spoke high at nine $X$.
+
 **Ten $X$ cannot coexist with four $Y$.** Let $d$ count the marks using $6X$ at twelve. If one such support chooses another such mark, their sets of six $X$ cover all ten by the overlap bound two. The choice is therefore reciprocal. Nonselection among these marks is also reciprocal and is transitive on distinct marks, since two supports omitting a common mark cannot cover all ten. Its components are cliques of size $\ell\le4$. Each mark in a clique selects the $d-\ell$ marks outside it. Those selected marks have both old highs in $X$ and send all their high edges to the four omitted $X$, giving $2(d-\ell)\le8$. Hence $d\le8$.
 
 With four $Y$ all fourteen highs have specified types and $\sum c=108$. The $X$ provide at least $30-d$ exclusive lows and the $Y$ at least 16, giving $108+4(46-d)\le265$. Thus $d\ge7$. If $d=8$, all cliques have size four, and hence there are two. Each mark selects the other clique and both remaining $X$. Those two are independent and miss all eight clique marks. No clique mark has an old $Y$, so the two remaining $X$ and four $Y$ induce a bare triangle-free graph of degree sum $2\cdot2+4\cdot4=20$. Six vertices permit at most nine edges by Mantel's bound.
@@ -19087,7 +19201,7 @@ At $X$, the allowed terminal profiles give a contribution of at least $8+\Delta$
 \[
 8k+9m+m(k-9)=k(8+m)\le106.
 \]
-In particular at ten $X$ there are at most two $Y$, at eleven $X$ there is at most one, and at twelve or thirteen $X$ there are none. At fourteen $X$ the minimum 112 already contradicts 106. The Lean proof of this bound takes the local charge estimates and old-high retention as hypotheses. [Marked type bound](Order67RetainedBudget.lean#L199)
+In particular at ten $X$ there are at most two $Y$, at eleven $X$ there is at most one, and at twelve or thirteen $X$ there are none. At fourteen $X$ the minimum 112 already contradicts 106. Lean derives this bound from the terminal profiles, effective degree floors and old-high retention. [Marked type bound](Order67RetainedBudget.lean#L282)
 
 **At ten $X$ there is at most one $Y$.** Suppose there are two $Y$. A further grade eleven could only be $C=(11,6)$. It would have at least two old $X$ and thus add at least four deficits to those marks. A terminal at $C$ has order eleven, twelve or thirteen with at least six, five or four retained old lows and at most five, seven or nine highs, respectively. In the retained-low bound these give cost at least four at $C$. Together with the two unavoidable old $Y$ incidences to $X$, the marked family of ten $X$, two $Y$ and $C$ has total cost at least $80+2+4+18+4=108$. Thus there is no $C$. The two $Y$ cannot use twelve, since the high grade floor 62 would require two other grade elevens. Both use thirteen.
 
@@ -19121,6 +19235,90 @@ The $Y$ cover 26 gives $\sum_X\Delta+2N_{13}\le6$, where $N_{13}$ counts the $X$
 If $a=1$, the grade-eight $p$ cannot enter a twelve, even with the sole grade eleven. An old $X$ at $p$ would force $e=f=0$, hence $s\ge6$, while that $X$ would use thirteen to retain $p$, exceeding the cover. Thus $p$ has no old $X$ and $s\ge4$. Any thirteen choosing $p$ would pay another deficit beyond $s$ and add two for $N_{13}$, again exceeding six. So every $X$ omits $p$, paying at least one shortage there. A twelve additionally either omits $V$ or selects it with $Y$ for grade and pays one deficit. Each $X$ therefore costs at least ten. The $Y$ costs at least ten since it has deficit one, giving total at least 110.
 
 If $a=2$ and $p$ has an old $X$, then $e+f\le1$ and $s\ge6$, forcing all $X$ to use twelve and $\sum_X\Delta=s$. Each positive choice must then be old at its selecting mark. An old $X$ at $p$ lies outside the $Y$ support, because $p$ is chosen there. It cannot be old at $Y$, which keeps all four old highs. Yet a twelve selecting the grade-nine $p$ needs $Y$ for grade, paying a non-old deficit. If $a=2$ and $p$ has no old $X$, its old highs are $Y,q$ and $s\ge4$. It cannot enter a twelve alongside its old $Y$, and a thirteen choosing it again spends an additional deficit and two for $N_{13}$. Thus $p$ is omitted at every $X$. Its high crossings come precisely from selected $Y$ and $q$, each of deficit at least one. For every $X$ this gives $\Delta+\sigma_p\ge2$. Again the $X$ contribute at least 100 and the $Y$ at least ten. This excludes the last case with $Y$ at ten $X$.
+
+**At ten $X$ there is at most one extra eight-spoke high, of type $V$.** Keep the fourteen-high envelope and the preceding exclusion of $Y$. The other four highs have either positive deficit $8-c$ or are lower eights of type $V=(9,8)$ or $J=(8,8)$. Let $g$ count the lower eights. The only grade eleven is $C=(11,6)$, since $(11,5)$ cannot have an old $X$ and has too few other possible old highs.
+
+For the family of all ten $X$, the retained-low cost bound is 106. At a twelve the cost is at least $8+\Delta+\sigma_G$, and at an eight-high thirteen at least $9+\Delta+\sigma_G$, where $\sigma_G$ counts the shortages at omitted highs outside $X$. [Lean charge bound with unmarked shortages](Order67RetainedBudget.lean#L154) Both terminal orders retain both old high neighbors. A seven-high thirteen uses only $X$ with zero shortage, so it is unavailable whenever $g>0$. Write $T,N$ for the numbers of twelves and thirteens, with $T+N=10$. Each twelve provides at least $2+\Delta$ exclusive lows, and each thirteen at least $4+\Delta$. At a thirteen the other nine $X$ therefore need at least $36-2T$ exclusive lows, plus their deficits. The cover is $20+k$ if the thirteen chooses $k$ of the $X$.
+
+**Four lower eights.**
+
+At a twelve grade forces $6X$ because no grade eleven is available. Each omitted lower costs at least one shortage, so the cost is at least twelve. Each thirteen costs at least nine, giving $90+3T\le106$ and $T\le5$. Some thirteen exists, and it must choose at least three lowers because its cap is one. Its cover is at most 25, below $36-2T\ge26$.
+
+**Three lower eights with an isolate.**
+
+At most one grade eleven can compensate the grade loss from lower eights. A twelve cannot choose $J$ or two $V$. If it chooses one $V$ with $C$, the two omitted lowers include $J$ and give at least three shortage, while $C$ gives two deficit. If it chooses none it incurs at least four shortage. Thus a twelve costs at least twelve, and again $T\le5$. Every thirteen chooses at least two lowers, so has cover at most 26 and requires $T\ge5$. In the resulting five thirteens, none can choose all three lowers, since its cover would be at most 25. Thus each spends at least one shortage at an omitted lower. This adds five to the cost minimum $90+3\cdot5=105$, impossible.
+
+**Three lower eights, all leaves.**
+
+Every twelve costs at least eleven. It either omits all three leaves or selects exactly one with $C$, incurring deficit at least two and two leaf shortages. Hence $90+2T\le106$, so $N>0$. Each thirteen selects at least two leaves. Suppose some thirteen selects exactly two. Its omitted leaf spends the sole shortage, so the profile is $6X+2V$ with zero deficit. Its fourteen crossings give eight to the four omitted $X$ and one to the omitted leaf. The omitted generic $Q$ receives the remaining five, and has no other high neighbor since the other omissions are saturated. Thus $h(Q)=5$, $c(Q)\le6$, and at least three of its old highs are $X$: at most the two chosen leaves can be its leaf mates. These three old $X$ use twelve and supply at least six total deficit. They are foreign to the thirteen because it omits $Q$. Its cover 26 forces $36-2T+6\le26$, hence $T\ge8$. The retained cost lower bound $90+2T$ is then already at least 106, with another shortage at the leaf omitted by that thirteen.
+
+Therefore all thirteens select all three leaves and have cover at most 25, giving $T\ge6$. If one also selects the generic $Q$, it chooses $4X+3V+Q$ with $c(Q)=7$. Its grade needs $40+27+b(Q)\ge75$ and its high degree sum is $11+h(Q)$ against omitted capacity twelve. This forces $h(Q)=1$, $b(Q)=8$. The sole generic is no longer $C$. No twelve can select $Q$, and all twelves omit all leaves, so their generic and leaf shortages give cost at least twelve. The total $90+3T\ge108$ fails.
+
+Thus each thirteen chooses $5X+3V$ and omits $Q$. Its thirteen high crossings give at most ten to five omitted $X$, so at least three go to $Q$. If the shortage is zero, all omitted $X$ are saturated and $h(Q)=3$. Otherwise the sole shortage is at one omitted $X$. That vertex has one crossing and must have its other high edge to $Q$, so $Q$ has four crossings and total $h(Q)=5$. With $h(Q)=5$, it has $c\le6$ and at least two old $X$, requiring four additional foreign exclusives. Cover 25 then forces $T\ge8$, and at least two compulsory twelves at these old $X$ cost one extra each, beyond the base $90+2T$.
+
+If $h(Q)=3$ and $b(Q)\le9$, no twelve selects it for grade and every thirteen also omits it. Then all of its neighbors are leaves by old-high retention. In each twelve all leaves are omitted because there is no $C$. The three leaves each have shortage two since $Q$ is omitted, impossible. The last type is $Q=A=(10,7)$. All twelves omit the three leaves. Let $k$ be the number of leaf mates of $Q$. If $k\ge2$, omitting $Q$ at a twelve gives at least five shortage at the leaves, so every twelve selects $Q$ and costs at least twelve. This gives $90+3T\ge108$. If $k=0$, its three old $X$ provide at least three additional exclusive lows, forcing $T\ge7$ by cover 25. Their three deficits give cost at least $90+2T+3\ge107$. If $k=1$, the two old $X$ again force $T\ge7$, and the cost bound $90+2T+2$ forces equality. However any twelve omitting $Q$ spends an additional shortage at its leaf mate. Thus all twelves must choose $Q$, which exceeds the two deficit units available.
+
+**Two isolated lower eights.**
+
+A twelve choosing one $J$ would require both other generics of grade eleven, giving deficit four. Omission of the other $J$ would then exceed the cap; picking both $J$ cannot reach grade. Hence all twelves omit both, costing at least twelve. The thirteens choose both, so cover is at most 26 and $T\ge5$. The cost bound $90+3T\le106$ forces $T=5$, with at most one deficit unit beyond the resulting base 105. By old-high retention the two positive generics have at most one old $X$ incidence, so their total high degree is at most three after adding their optional mutual edge. At least four thirteens have deficit zero and choose $6X+2J$. They each send twelve crossings into four $X$ and the two generics, of total capacity at most eleven.
+
+**One isolated and one leaf lower eight.**
+
+A twelve costs at least eleven. If it omits both lowers, their total shortage is at least three. If it selects $V$, grade requires at least one $C$, giving deficit at least two while $J$ is omitted with shortage two. If it selects $J$, it requires two $C$ and omits $V$, exceeding the cap of four. Thus $T\le8$ by $90+2T\le106$ and some thirteen exists. Each of two hypothetical $C$ would have at least three old $X$ (the $J$ is isolated), giving at least twelve compulsory chosen deficit at twelves. No thirteen selects a $C$, so the cover at any thirteen would need at least $36-2T+12\ge32$ and is at most 27 because $J$ must be selected. Therefore at most one $C$ exists, and no twelve selects $J$.
+
+If a thirteen omits $V$, its shortage one forces deficit zero. The profile is $7X+J$, and the fourteen crossings give six to omitted $X$ and one to the omitted $V$. The two positives take seven, either split as $2,5$ or as $3,4$, since their shortages must be zero. All seven cross from $X$. The one with at least four crossings has $c\le6$, giving at least four more deficits beyond the seven compulsory old incidences. They are foreign at this thirteen because both positives are omitted. Cover 27 is below $36-2T+11$ for $T\le8$.
+
+Thus all thirteens choose both lower eights. If one has deficit zero, it chooses $6X+J+V$, sending thirteen high edges. At most eight go to omitted $X$, so the positives take at least five, of which at least four come from $X$. The compulsory deficits are all foreign at this root. Cover 26 yields $36-2T+4\le26$, or $T\ge7$. A twelve omitting $V$ costs at least $11+\Delta$, and a twelve selecting $V$ needs $C$ and costs at least $10+\Delta\ge11+\Delta/2$. Thirteens cost at least $9+\Delta$, so if $C$ is present, its at least three old $X$ contribute six deficits and give total cost at least $90+2T+3\ge107$. If $C$ is absent no twelve chooses $V$, and the stronger bound $90+2T+\sum\Delta\ge108$ follows from the four old incidences.
+
+In the only remaining case each thirteen has deficit one and chooses $5X+J+V+p$. The sum of costs is at least $90+2T+N=100+T$, so $T\le6$. But its cover 25 is below $36-2T+(N-1)=45-3T$ for $T\le6$. This excludes every pair of lowers containing $J$.
+
+**Two leaf lower eights.**
+
+Every twelve costs at least $10+\Delta/2$ using only the shortages at the leaves. If it selects $z$ leaves it spends $\Delta\ge2z$ for grade compensation by $C$ and has at least $2-z$ leaf shortages. This gives the bound. Every $C$ can be marked at cost at least four, independently of the other positive types. Its bare eleven has raw grade at most 82 (at most two other grade elevens) against $74+9$. At twelve it has $t\le7,r\ge5$, hence cost at least four. At thirteen it has $t\le9,r\ge4$, hence cost at least five. Marking $C$ leaves the shortages at the two leaves outside the marks.
+
+Two $C$ have at least six old $X$ incidences in total. Their high-degree sum is ten and they can use at most two leaf edges and one mutual edge. Thus they incur at least twelve compulsory deficits. If a thirteen exists, the deficit is foreign and needs cover at least $36-2T+12\ge30$, above 27 because at least one leaf is selected there. If all use twelve, cost from $X$ is at least $100+6=106$ and marking even one $C$ gives a contradiction. Thus there is at most one $C$.
+
+Some thirteen exists. If all marks use twelve and there is one $C$, its cost at least four permits only four deficit at $X$, by the bound $100+\sum\Delta/2+4$. Thus $C$ has exactly two old $X$ and mates to both leaves and the other positive. It cannot compensate a chosen leaf when bare to both. Consequently its old $X$ pay all four deficits on top of the base 100, which together with $C$ exceeds 106. If there is no $C$, twelves never choose a leaf, so no leaf can mate to an $X$ in an all-twelve assignment. If the leaves mate each other they cost four shortages at every twelve. If a leaf mates to a positive high, each twelve either chooses that positive (deficit at least one) or spends an additional shortage at the leaf. Either way each twelve costs at least eleven.
+
+Every thirteen selects both leaves. If it selects just one, the omitted leaf spends shortage one, so the profile is $7X+V$ at deficit zero. Its fifteen crossings give six to omitted $X$ and one to the omitted leaf. The two positives take eight, at least seven originating at $X$. One positive has at least four crossings and $c\le6$, of which at least three crossings are from $X$. Hence the old incidences at the omitted positives require at least ten foreign deficit units, above cover 27 since $36-2T+10\ge28$.
+
+**A deficit-zero thirteen.**
+
+The profile is $6X+2V$. The positive highs together receive at least six crossings, so there are at least four old $X$ incidences. These are foreign deficits, so cover 26 forces $T\ge7$.
+
+If $C$ has a leaf mate, every twelve costs at least eleven. Omitting both leaves either spends at least one extra shortage when $C$ is omitted, or pays deficit at least two for choosing $C$. The only leaf that could be chosen is a nonmate of $C$, and choosing it costs one fewer shortage but deficit at least two. Marking $C$ gives at least $90+2T+4\ge108$. If $C$ has no leaf mate, its at least four old $X$ supply eight foreign deficits, forcing $T\ge9$. The total including $C$ is at least $90+T+8/2+4\ge107$.
+
+Now suppose there is no $C$. Each twelve omits both leaves and spends cost at least $10+\Delta$, even ignoring shortages at the positive highs. Let $K$ count leaves having a positive mate. They cannot mate each other, since a thirteen selects both. If $K=0$, all six required positive crossings come from $X$, giving $T\ge8$. Any positive with four or more crossings would have $c\le6$ and at least four old $X$, giving at least ten compulsory deficits in total. If both have three crossings but one has another edge raising its high degree to four, there are at least nine compulsory deficits. Even without further edges, a positive with three crossings and $c\le6$ would give the same nine. Each possibility violates $90+T+\sum\Delta\le106$. The positives must both be $A=(10,7)$ with exactly three crossings each. Each can be marked at cost at least four: its bare ten and eleven fail raw bounds $65,80$, its twelve has $t\le7,r\ge5$, and its thirteen has $t\le9,r\ge4$. Thus $90+T+6+8>106$.
+
+If $K=1$, at least five positive crossings originate at $X$, so $T\ge8$. Each twelve costs at least eleven, by the shortage or deficit from the leaf with a positive mate, so equality forces $T=8$ and all marks at minimum. The positive with no leaf mate has a crossing from $X$ at the root, since its shortage is at most one. It must be chosen at that old $X$. It adds deficit on top of the cost of the leaf's mate at twelve, or adds deficit on top of cost nine at thirteen. Either is an extra cost, a contradiction.
+
+If $K=2$ and the leaves have distinct positive mates, both contribute shortage or deficit separately at each twelve, giving cost at least twelve and contradicting $T\ge7$. If the leaves have the same mate $p$, each twelve costs at least eleven. The case $T=8$ fails by the same reasoning as with $K=1$, because the other positive $q$ has an old $X$ and would add extra cost. The remaining case $T=7$ permits at most four foreign deficit units by cover 26. There are at least four old $X$–positive incidences, all foreign, so they give exactly four deficit. The positive crossings at the root must split as $3+3$. Indeed $p$ has at least two crossings from the leaves. Four or more crossings at either vertex force $c\le6$ and some old incidence at $X$, adding to the four deficits. Thus $q$ has three old $X$. A terminal at any of them must pay a deficit over its retained cost baseline eleven at twelve or nine at thirteen. At twelve the leaf-mate shortage or deficit still costs at least one in addition to the chosen $q$. These three extra costs give $90+2T+3\ge107$.
+
+**All thirteens with deficit one.**
+
+Every such terminal is $5X+2V+p$, with $a=h(p)\in[0,3]$ and $c(p)=7$. Its $12+a$ high crossings send ten into the five omitted $X$, and the remaining $2+a$ into the other positive $q$. There is no further edge at $q$, since all omitted $X$ are saturated. Thus $h(q)=2+a$. The cover 25 requires $45-3T\le25$ because the other $N-1$ thirteens give one extra exclusive each. Hence $T\ge7$. The baseline cost over the $X$ is 100, from cost ten at either order.
+
+If $C$ exists it is $q$. A leaf mate of $C$ makes each twelve cost at least eleven, as before, so the total exceeds 106. Without a leaf mate, $C$ has at least four old $X$, hence eight foreign deficits, already above cover 25 together with the bound $36-2T\ge18$.
+
+So there is no $C$ and every twelve omits the leaves. A leaf mated to a positive makes each twelve cost at least eleven, contradicting $T\ge7$. The leaves must both mate to $X$. If $a\le1$, the positive $p$ of grade at most eight cannot be chosen at twelve, and costs shortage at least one at every twelve, likewise impossible. If $a=3$, the omitted positive has high degree five and at most five spokes, with at least four old $X$. They all need twelve with deficit at least three, exceeding the six units beyond baseline 100.
+
+If $a=2$, the positive $p$ has grade nine and cannot be chosen at twelve. The omitted positive $q$ has high degree four and at most six spokes. At least $4-\epsilon$ of its neighbors are $X$, where $\epsilon$ indicates $pq$. They need twelve with deficit at least two, adding at least $2(4-\epsilon)$ beyond 100. Hence $\epsilon=1$ and exactly three twelves select $q$, with no further cost units available. Every other twelve omits $p,q$. The only neighbor of $p$ other than $q$ is an $X$, so it has shortage at least one in such a twelve, a contradiction. This excludes both lower leaves.
+
+**Sole isolated lower eight.**
+
+If there are two or more $C$, each has at least three old $X$ (the lower $J$ has no high edges). Any thirteen must choose $J$ and has cover at most 27. The at least twelve compulsory deficits are foreign, requiring $36-2T+12\ge30$. If all use twelve, the cost at each is at least $10+\Delta/2$: a twelve either omits $J$ at shortage two or chooses it only with deficit at least four, for grade compensation by two $C$. Thus X costs at least 106 and a $C$ contributes at least four more. As before, the $C$ mark excludes $J$ from the marked family and leaves the private shortage calculation unchanged.
+
+There is at most one $C$, so no twelve selects $J$ and each costs at least $10+\Delta$. If all use twelve, a $C$ has at least three old $X$ requiring deficit at least six. Marking it adds at least four to the base $100+6$. Thus in an all-twelve assignment there is no $C$. If a positive generic is unused, it has no old $X$, and its crossings into any support can come only from other positive highs. Its own shortage together with the deficits of those chosen positives is at least two. Then every twelve costs at least twelve, impossible. Thus all three positive generics have grade ten so as to occur. Their high degrees are at least three. A high degree $h\ge5$ gives at least $h-2$ old $X$ and requires at least $(h-2)^2\ge9$ deficits. If precisely one has degree four, their compulsory deficit is at least $14-6=8$: the two possible internal positive edges remove at most six. If two or more have degree four, their initial weighted count is at least nineteen and two internal edges remove at most eight. Thus all are $A$, which contribute at least four each on top of the base 100. Therefore some thirteen exists.
+
+A deficit-zero thirteen would be $7X+J$. Its fourteen crossings go at most six to omitted $X$ and at least eight to the three omitted positives, all from $X$. Its cover 27 forces $T\ge9$ from these eight foreign deficits, but then $90+T+8>106$. Thus every thirteen has deficit one and chooses $6X+J+p$, with $a=h(p)\in[0,3]$ and $c(p)=7$. Cover 26 forces $T\ge7$, since the other $N-1$ thirteens add one deficit each to $36-2T$. The baseline $X$ cost is 100, at least ten for both orders. A $C$ would have at least three old $X$, each necessarily a twelve with additional deficit at least two, and itself costs at least four. This exceeds 106. Thus there is no $C$.
+
+If $a\le1$, $p$ has grade at most eight and cannot be chosen at twelve. Its shortage at each twelve is at least one, contradicting $100+T\ge107$. If $a=3$, it is an $A$ with cost at least four when marked. The omitted positives have seven crossings altogether, so one has at least four crossings, at least three from $X$. Its $c\le6$ forces those old $X$ to use twelve with at least six extra deficit in total. Together with the marked $A$ this exceeds 106.
+
+Now $a=2$. The two omitted positives have six crossings altogether, each at least two by zero shortage. All omitted $X$ are saturated, so their only possible additional edge is a mutual edge. If the split is $3+3$ and they are adjacent, both have high degree four and at most six spokes. Each has at least two old $X$, meaning at least eight extra deficit at twelves. If they are nonadjacent, both have high degree three. Each has old $X$, hence cannot have $c\le6$: grade at most nine cannot be chosen at twelve and deficit at least two cannot be chosen at thirteen. Thus they are both $A$ and contribute at least eight when marked, beyond the base 100.
+
+For the split $2+4$, let $q$ have four crossings. It has at least three old $X$ and at most six spokes, adding at least six extra deficit at twelves. Since all six units beyond baseline 100 have been spent, $q$ has exactly three old $X$ and is bare-adjacent to $p$. Exactly three twelves choose $q$. At any of the other twelves, $p$ of grade nine and its mate $q$ are both omitted, so $p$ has at most one crossing, costing extra shortage. This contradicts equality and excludes the sole isolate.
+
+The remaining ten-$X$ cases have no extra eight-spoke high or one $V=(9,8)$.
 
 **At eleven $X$ there is no $Y$.** Only one $Y$ still needs to be excluded. Write $p,q$ for the other two highs. The only possible additional grade-eleven type is $C=(11,6)$. Smaller low degrees have been excluded, and $(11,5)$ would require six high neighbors outside $X$ because it cannot be bare to $X$.
 
