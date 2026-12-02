@@ -2,7 +2,7 @@
 
 ## Run record
 
-The mandate is to identify the next unresolved obligation for the $K_4$-free variant of Erdős Problem 151, audit a proof step, and verify its Lean or certificate representation. The coordinator reviews each dependency before it is used. The initial priority is threshold $H(n)=13$. [Swarm handoff](<Erdos 151 Swarm Handoff.md>)
+The mandate is to identify the next unresolved obligation for the $K_4$-free variant of Erdős Problem 151, audit a proof step, and verify its Lean or certificate representation. The coordinator reviews each dependency before it is used. The initial priority is threshold $H(n)=13$.
 
 Each external source is pinned individually. The coordinator reviews reports from up to three workers at a time and records each milestone in this ledger.
 
@@ -216,7 +216,7 @@ Once the bound on $R(3,8)$ is supplied, the generic exclusion can be applied to 
 
 ## Fourth cycle — the order-67 written frontier
 
-The investigation now starts from the community's written frontier. Ed721 reports proofs with finite replays through order 66 and for the $H=14$ branch at orders 72 and above. The next mathematical target is the safe 14-set at order 67. The earlier threshold-13 assembly remains a separate Lean task. [Pinned community handoff](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/README.md) · [Updated swarm instructions](<Erdos 151 Swarm Handoff.md>)
+The investigation now starts from the community's written frontier. Ed721 reports proofs with finite replays through order 66 and for the $H=14$ branch at orders 72 and above. The next mathematical target is the safe 14-set at order 67. The earlier threshold-13 assembly remains a separate Lean task. [Pinned community handoff](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/README.md)
 
 | Checkpoint | Result |
 |---|---|
