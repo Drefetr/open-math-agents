@@ -16711,6 +16711,16 @@ The driver checks each census count and regenerates the inputs to the
 saved integer weights. At ordinary independence twelve or thirteen,
 a degree-eleven high therefore needs at least five low bare neighbors.
 
+#### No seven-spoke grade-eleven high without $X$
+
+Keep fourteen highs and ordinary independence twelve or thirteen. Suppose $X=(10,8)$ is absent and some $Y=(11,7)$ is present. The terminal at a $Y$ retains all four old highs. The order-thirteen cap permits at most one deficit. Among eight chosen highs the seven choices of zero deficit have grade at most nine, so their sum is at most $7\cdot9+11=74<77$. Thus each $Y$ uses a twelve with six highs and retains six original lows.
+
+Its high grade must reach 62 with deficit at most four. With at most two grade-eleven anchors, attaining 62 would require exactly two and four grade tens. These cost at least six deficits because $X$ is absent. With three grade elevens, the other three grades must sum to at least 29, requiring at least two grade tens when the grade elevens are exactly three. That needs at least five deficits. Hence the only profile is $4Y+2V$, where $V=(9,8)$. It has exact grade 62 and deficit four. The chosen low grades sum to at most 30 and centered excess is eight, so all other high omissions have exactly two high crossings and no low contacts. Any additional eight-spoke high omitted at this terminal would have high degree at most one and contribute shortage. There are therefore exactly two $V$ and both occur at every $Y$ terminal.
+
+If a $V$ were bare to a $Y$ mark $y$, no $Y$ terminal could choose $y$ alongside that $V$. It follows that $y$ has no old $Y$, since the terminal of such a neighbor would retain $y$. Its own terminal has only the two $V$ available for its four old highs. This is impossible. Thus each $Y$ has all four old highs among the $Y$. Any high outside the $Y$ and the two $V$ must receive two crossings in each terminal, and they can come only from the $V$. Since each $V$ has high bare degree one, at most one high lies outside these classes. At least eleven $Y$ remain. Each contributes six globally exclusive retained lows by the exact cut, giving at least 66 distinct lows among 53. This excludes $Y$ and proves $b+c\le17$ in the no-$X$ case.
+
+The types $V=(9,8)$, $A=(10,7)$ and $C=(11,6)$ are pure in this envelope. For completeness, an ordinary extra neighbor appended to the bare neighborhood gives at most two, four or six chosen highs at orders ten, eleven and twelve for $V$. At orders ten and eleven the raw ceilings are 62 and 79 against 70 and 80, including the retained centered excess. At twelve it retains at least six low spokes. The marked deficit bound $4+t-r$ gives raw at most $60+4t+\Delta\le88$, below 89 with centered excess. A thirteen successor has at most eight highs and at least five retained lows, yielding $\Delta\le1$ and raw at most 98, below 99. For $A$ and $C$ the chains start at order eleven and twelve, respectively, with at most four and six highs. Their later high counts are bounded by six at twelve and eight at thirteen. Through each applicable order their retention bounds and centered excess are at least those just used for $V$. The same raw tests exclude every such append.
+
 #### Five low neighbors at degree eleven and independence twelve or thirteen
 
 Assume order 67, fourteen highs, ordinary independence twelve or thirteen, maximum bare degree eleven, and $p=(11,5)$. The exclusion of the smaller-spoke grade-eleven types is used in all label domains. Let $S$ be the six old high bare neighbors of $p$, and $W$ the other seven highs. Write $X=(10,8)$, $Y=(11,7)$, $V=(9,8)$, and use the terminal restrictions and purity of $X,Y$ above. The ambient envelope is $b+c\le18$, and a grade-eleven high has $c\ge5$.
@@ -16770,12 +16780,6 @@ forces at least $5+d$ exclusive lows at $x$.
 
 Every exact label exceeds the incidence capacity 265. Thus
 there is no old $X$ at a five-spoke grade-eleven mark.
-
-##### If $X$ is absent globally, there is no $Y$
-
-At a $Y$ thirteen the eight selected highs permit at most one deficit. Without $X$, the seven other zero-deficit grades are at most nine and the remaining grade at most eleven, for high sum at most 74, below 77. Thus every $Y$ would use its exact twelve, requiring six high anchors of sum at least 62 and deficit at most four. With at most two grade-eleven anchors, even taking two requires all four other grades to be ten, spending at least six total deficits when $X$ is absent. With three grade elevens, the remaining triple must sum to at least 29 and hence has at least two grade tens, whereas at most one deficit remains. The only possibility is four grade elevens and two $V$, with all four grade elevens equal to $Y$ by total deficit four. This gives $B=92,E=8$ and exhausts the deficit allowance. Every unmarked omission therefore needs two bare high crossings and can have no excess.
-
-At such a marked twelve, the omitted $p=(11,5)$ has no bare $Y$ neighbor by the old-$Y$ exclusion. Both chosen $V$ must supply its two stipulated crossings and thus see only $p$ among highs. Consequently the four old high neighbors of the mark are precisely the four chosen $Y$. Since this is true at every $Y$, there is no high bare edge from $Y$ to a non-$Y$. Every unmarked omission other than $p$ now needs two crossings from the chosen $Y$, hence is itself $Y$. This leaves just the two chosen $V$ as possible high bare neighbors of $p$, contradicting $h_p=6$. Thus no $Y$ exists when $X$ is absent globally, and the envelope is then $b+c\le17$.
 
 ##### No old $C=(11,6)$ without $X$
 
@@ -19664,6 +19668,45 @@ If a passive has high degree zero, it spends two shortages at every mark. Only w
 
 If two passives have high degree one, their combined shortage is always at least two. Again every row is $4X+2A$ and the same repeated-choice contradiction applies. Thus every passive degree is positive and at most one is one.
 
+##### Excluding the remaining five-used terminals
+
+**With a used grade-nine high.**
+
+With one or two $R$, choose a narrow $3X+A+C+R$ as root. Its support consists of three chosen $X$ of degree two and three named positives of degrees $3,5,2$. The other eight high columns receive exactly two crossings because $\Delta=4$ and grade is 60. The three passives miss $X$. In the two-$R$ mode the fixed second $R$ is an omitted column and already receives its two high edges. The chosen $R$ also misses the passives in that mode. In the one-$R$ mode both other active labels are untyped, and the chosen $R$ can have any number of passive neighbors allowed by degree two. Every passive takes two of the three root positives, hence any pair of passives already has a common neighbor and cannot have a bare edge.
+
+Enumerate the three two-neighbor $X$ rows and the two-neighbor $R$ row. Fill the $A$ row with size three subject to the remaining column demands, then fill the forced $C$ row of size five. The chosen $X$ rows are ordered by numeric mask. Right columns within each interchangeable family are also ordered by numeric masks: the two nonroot omitted $X$, the three passives, and the two untyped omitted positives in one-$R$ mode only. These simultaneous orderings are exhaustive: a lexicographically maximal adjacency rectangle, read with larger row/column labels first, cannot have either an interchangeable row inversion or an interchangeable column inversion. The duplicated labels can still have distinguished types, internal edges and terminal families after this ordering.
+
+Complete exact omitted bare edges among the untyped omitted active labels and passives, with no passive-pair edge. No omitted $X$ or fixed $R$ can receive another edge since it already has both crossings. The candidate completion may add an omitted edge only when it makes no triangle with the current partial graph. Assign each untyped active its type via its exact high degree: $A,D,T,C$ are allowed. The inclusion of $T$ is a relaxation because it has been excluded analytically above. Passive lows take every $0\le c\le7$ with $6\le h+c\le10$ or degree-eleven type $C,P$. These necessary domains use the earlier exclusion of grade-eleven types with four or fewer low spokes and of $Y$.
+
+For the retained-charge test use the same established base per used label $a_p$ as in the two-passive section: $4,-1,-5,4,-1$ respectively for $A,D,T,C,R$. Let $\delta_p=8-c(p)$ and take the smallest possible capped old-neighbor weight $w_q=\min(4,8-\max c(q))$ for each passive $q$. Write $x(p)$ for the number of old $X$ at a used generic. Start with cost $48+\sum_p(a_p+(h(p)-x(p))\delta_p)+\sum_q\sum_{p\sim q}(w_q-\delta_p)$. This pays used generics' old generic weights, then each $X$ row adds its full chosen deficits (including retained old generic neighbors) and the passive shortages. The cap for all marked $X$ and all used generics is 106. For $\sum\Delta$ also use $F_X\ge12+\sum\Delta$ and $F_X\le(265-48-\sum c_{\rm used}-\sum\min c_{\rm passive})/4$. A row of width $k$ and deficit $\Delta_i$ covers at most $27+2k$ foreign $X$ exclusive lows; it therefore gives the further cap $\sum\Delta\le17+2k+\Delta_i$.
+
+Each local support contains both old high neighbors of its mark, is bare independent, selects two or three used generics and achieves grade at least 60, sufficient deficit plus shortage and nonnegative raw excess allowance. Grade-nine labels are used only narrow. The union must include the five used labels. The joint search chooses one order-twelve support per $X$ with the complete used set, the total charge/exclusive bounds, and both directions of the low-good overlap inequality applied only to $X,A,C$. Each remaining family expands all exact passive labels, and the shared `Projection.classify` with foreign cover tests possible auxiliary marked terminal options at each high of grade at least seven. Its intrinsic ordinary penalty four per chosen $X$ is available by the full $X$ purity proof in the manuscript. This relaxation includes orders up to thirteen even if the actual independence is twelve.
+
+Run `python -BS Order67FourteenHighSixXFiveUsedNarrowNine.py` for both modes, or append `1` or `2`. The SHA-256 is `a35c88a9641894190efd281584cb508e52f456f47c994ac95fecf5f71f0d7649`. [Narrow grade-nine replay](Order67FourteenHighSixXFiveUsedNarrowNine.py)
+
+| Used $R$ | Sorted cuts | With sorted columns | Exact active types | Charge admitted | All local domains | Union covering all | Joint families | Reject terminal | Reject incidence | Exact survivors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5950 | 625 | 10720 | 10720 | 752 | 742 | 742 | 85258 | 1492 | 0 |
+| 2 | 370 | 196 | 936 | 936 | 117 | 117 | 117 | 14508 | 117 | 0 |
+
+**With no used grade-nine high.**
+
+Only $A,D,C$ remain as used positives. Generate the triangle-free atlas on five used generics by adjoining a vertex to each independent subset of each smaller graph. For each of these fourteen active shapes attach the three independent passives to nonempty independent active sets, with at most one singleton attachment. The three active subsets may repeat and are initially sorted since the passives are interchangeable. Canonicalize role-preservingly under relabeling of both the active and passive sets. This yields 2,092 bare graphs. As an independent generator check, taking the full eight-vertex triangle-free atlas and every three-element passive set satisfying the same constraints gives exactly the same canonical shape set.
+
+At each generic shape assign the used types by total high degree $3,4,5$ for $A,D,C$ respectively, at least their already assigned generic high degrees. The difference gives the number $x_p$ of old $X$ each used label owns. The total is even and at most twelve because all six $X$ have degree two. Preserve a representative per exact role- and type-preserving isomorphism class by taking the least type assignment under the generic shape's automorphisms. For each passive its low-domain is as in the narrow replay, except that it has high degree at most five and cannot be $P$. The initial weighted cost here uses $48+\sum_{p\text{ used}}(a_p+\sum_{v\sim p,\,v\notin X}w_v)$ with $w_v=\min(4,8-c(v))$ or the least permitted passive weight. Old $X$-to-generic deficits are paid only in the subsequent row costs. Use the same exclusive-demand cap as in the narrow replay.
+
+Before completing the $X$ high graph, try each two- or three-element bare-independent used positive set. A row of width $k$ omits $6-k$ of the $X$, so a selected positive cannot have $x_p>6-k$ and equality forces that positive to be old at the mark. More than two such forced positives is impossible. For each omitted used positive, the high crossings from selected $X$ cannot exceed $\min(x_p,k)$; this gives a safe minimum shortage. Estimate minimum high excess just from the known generic cut. With these bounds seek a six-row multiset covering every used label at least $\max(1,x_p)$ times and each label forced old at most $x_p$ times. The search can first choose a row at any still-undercovered label, since row order is immaterial and repetitions are allowed. It uses minimum remaining costs against both budgets before descending. The leaf tests coverage alone, and the later joint search checks the full charge and exclusive-demand bounds on actual assignments.
+
+To complete the $X$ high graph, use the established path-and-cycle decoder. The components induced within $X$ are isolated vertices, paths and triangle-free cycles. Each path uses two stubs to its two generic boundary labels, possibly the same for a path with at least three vertices; a singleton may not give two parallel edges and an adjacent pair may not close a triangle at a common boundary label. A cycle consumes no stubs. Count each whole component up to reversal, and sort the components to account for relabeling $X$. Passive stubs are zero. At each completed graph do the same exact individual row tests and joint directional overlap, retained budget and foreign-cover cap as in narrow mode. Then enumerate exact passive labels and apply the same shared auxiliary terminal/weighted incidence/foreign-cover probes.
+
+Run `python -BS Order67FourteenHighSixXFiveUsedGradeTen.py`. Add `--progress` for intermediate counts. The SHA-256 is `e08fe3bf21022e295eb567f1b007a359ae520100a983efc528ca2514a2044c88`. [Grade-ten and grade-eleven replay](Order67FourteenHighSixXFiveUsedGradeTen.py)
+
+| Generic shapes | Typed | Aggregate | High graph completions | Local | Joint | Reject terminal | Reject incidence | Reject cover | Exact survivors |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2092 | 146980 | 112 | 4308 | 303 | 290 | 30085 | 1586 | 4 | 0 |
+
+The replays exclude all five-used families, completing the case of precisely six $X$. Together with the other count exclusions, fourteen highs at ordinary independence twelve or thirteen have no $X=(10,8)$. The degree-eleven reduction required six $X$, so the maximum bare degree is at most ten.
+
 #### Restrictions with exactly seven $X$
 
 Keep fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree at most eleven. There are seven $X=(10,8)$, $m$ highs $Y=(11,7)$, and $g$ lower eights $V=(9,8),J=(8,8)$. A twelve at $X$ or $Y$ selects six highs, retains six original lows and all old highs, and has $\Delta+\sigma\le4$. Here $\sigma$ counts the shortage below two bare crossings summed over the unmarked high omissions. The high grade floors are 60 and 62. A thirteen with $t\le7$ highs and $r\ge5$ old lows requires $\Delta\le t-r-2\le0$. Its raw grade is at most 100, below the centered requirement at $Y$. At $X$ equality needs seven grade-ten zeros, although only six other $X$ are available. Therefore a thirteen chooses eight highs, retains five old lows and all old highs, and has $\Delta+\sigma\le1$, with high grade floors 75 and 77.
@@ -21669,7 +21712,7 @@ The replay chooses one support per exact mark and intersects their allowed low m
 
 Run `python -BS Order67FourteenHighThirteenDegreeNineManyEight.py --coverage`. All three graphs are excluded. Together with the preceding analytic exclusion and the twelve-eight-spoke case, this gives at most ten eight-spoke highs at maximum bare degree nine and ordinary independence thirteen.
 
-At exactly fourteen highs, a counterexample therefore has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence thirteen, that maximum bare degree is at most twelve.
+At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean
 
