@@ -19044,13 +19044,13 @@ A low retained at $u$ marks in $M$ gives $u(u-1)$ further bare contacts across t
 \[
 \sum_{m\in M}(2r_m-\sigma_{M,m}-\lambda_m)\le106.
 \]
-The same bound holds using $\sigma$ in place of $\sigma_M$. [Retained-spoke inequality in Lean](Order67TerminalOverlap.lean#L16)
+The same bound holds using $\sigma$ in place of $\sigma_M$. Lean checks the contact charges at each terminal and this signed sum for an arbitrary finite set of marked independent terminals. [Per-terminal charge](Order67BarePacking.lean#L315) · [Retained-low budget](Order67RetainedBudget.lean#L187)
 
 At $X$, the allowed terminal profiles give a contribution of at least $8+\Delta$. At $Y$, the twelve has deficit at least two and the thirteen retains five lows and has $\sigma+\lambda\le1$, so every $Y$ contributes at least nine. Each $Y$ has four old highs, at least $k-9$ of them $X$ when $k\ge9$. Each old $X$ must retain it and pay one deficit. With $k$ marks $X$ and $m$ marks $Y$, take all these marks in $M$. Then
 \[
 8k+9m+m(k-9)=k(8+m)\le106.
 \]
-In particular at ten $X$ there are at most two $Y$, at eleven $X$ there is at most one, and at twelve or thirteen $X$ there are none. At fourteen $X$ the minimum 112 already contradicts 106.
+In particular at ten $X$ there are at most two $Y$, at eleven $X$ there is at most one, and at twelve or thirteen $X$ there are none. At fourteen $X$ the minimum 112 already contradicts 106. The Lean proof of this bound takes the local charge estimates and old-high retention as hypotheses. [Marked type bound](Order67RetainedBudget.lean#L199)
 
 **At ten $X$ there is at most one $Y$.** Suppose there are two $Y$. A further grade eleven could only be $C=(11,6)$. It would have at least two old $X$ and thus add at least four deficits to those marks. A terminal at $C$ has order eleven, twelve or thirteen with at least six, five or four retained old lows and at most five, seven or nine highs, respectively. In the retained-low bound these give cost at least four at $C$. Together with the two unavoidable old $Y$ incidences to $X$, the marked family of ten $X$, two $Y$ and $C$ has total cost at least $80+2+4+18+4=108$. Thus there is no $C$. The two $Y$ cannot use twelve, since the high grade floor 62 would require two other grade elevens. Both use thirteen.
 

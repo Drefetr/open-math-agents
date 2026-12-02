@@ -1,6 +1,8 @@
-import Order67Reduction
+import Order67BareEdges
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Tactic.Tauto
 
 /-!
 # Effective bare-degree bounds
@@ -289,6 +291,152 @@ theorem bare_packing_marked_cap {I H : Finset (Fin n)} (M : Finset (Fin n))
     5 * L.card + (∑ x ∈ S, bareContacts G (univ \ H) x) + 2 * Y.card +
       ∑ y ∈ univ \ I, (bareContacts G I y - 2)
   rw [hDegree]
+  omega
+
+/-- The selected low vertices that were bare neighbors of the mark. -/
+noncomputable def bareRetainedLows (G : SimpleGraph (Fin n))
+    (H I : Finset (Fin n)) (m : Fin n) : Finset (Fin n) := by
+  classical
+  exact (I \ H).filter (Bare G m)
+
+/-- The excess after paying for the center and for the high crossings at every other high. -/
+noncomputable def bareRemainingExcess (G : SimpleGraph (Fin n))
+    (H I : Finset (Fin n)) (m : Fin n) : ℕ :=
+  (∑ j ∈ (univ \ I).erase m, (bareContacts G I j - 2)) -
+    ∑ j ∈ (H \ I).erase m, (bareContacts G (I ∩ H) j - 2)
+
+private theorem bareContacts_mono_finset {S T : Finset (Fin n)} (h : S ⊆ T) (v : Fin n) :
+    bareContacts G S v ≤ bareContacts G T v := by
+  classical
+  exact card_le_card (filter_subset_filter _ h)
+
+/-- Retained-low contacts to other marks use their own high-crossing shortages first.
+Any additional contacts use the remaining excess of the terminal. -/
+theorem sum_bareContacts_retained_le_shortage_add_remaining_excess
+    {I H M : Finset (Fin n)} {m : Fin n} (hI : G.IsIndepSet I) (hM : M ⊆ H) :
+    (∑ j ∈ M.erase m, bareContacts G (bareRetainedLows G H I m) j) ≤
+      (∑ j ∈ (M \ I).erase m, (2 - bareContacts G (I ∩ H) j)) +
+        bareRemainingExcess G H I m := by
+  classical
+  let R := bareRetainedLows G H I m
+  let S := I ∩ H
+  let U := (M \ I).erase m
+  let V := (H \ I).erase m
+  let O := (univ \ I).erase m
+  let full (j : Fin n) := bareContacts G I j - 2
+  let high (j : Fin n) := bareContacts G S j - 2
+  have hUV : U ⊆ V := by
+    intro j hj
+    obtain ⟨jne, hj⟩ := mem_erase.mp hj
+    obtain ⟨hjM, hjI⟩ := mem_sdiff.mp hj
+    exact mem_erase.mpr ⟨jne, mem_sdiff.mpr ⟨hM hjM, hjI⟩⟩
+  have hVO : V ⊆ O := by
+    intro j hj
+    obtain ⟨jne, hj⟩ := mem_erase.mp hj
+    exact mem_erase.mpr ⟨jne, mem_sdiff.mpr ⟨mem_univ j, (mem_sdiff.mp hj).2⟩⟩
+  have hSum : (∑ j ∈ U, bareContacts G R j) = ∑ j ∈ M.erase m, bareContacts G R j := by
+    apply sum_subset
+    · intro j hj
+      obtain ⟨jne, hj⟩ := mem_erase.mp hj
+      exact mem_erase.mpr ⟨jne, (mem_sdiff.mp hj).1⟩
+    · intro j hj hjU
+      obtain ⟨jne, hjM⟩ := mem_erase.mp hj
+      have hjI : j ∈ I := by
+        by_contra hOut
+        exact hjU (mem_erase.mpr ⟨jne, mem_sdiff.mpr ⟨hjM, hOut⟩⟩)
+      change (R.filter (Bare G j)).card = 0
+      rw [card_eq_zero, filter_eq_empty_iff]
+      intro x hx hxBare
+      have hxI : x ∈ I := (mem_sdiff.mp (mem_filter.mp hx).1).1
+      exact hI hjI hxI hxBare.1.ne hxBare.1
+  have hEach (j : Fin n) : bareContacts G R j ≤ (2 - bareContacts G S j) + (full j - high j) := by
+    have hSubset : R ⊆ I \ H := filter_subset _ _
+    have hMono := bareContacts_mono_finset (G := G) hSubset j
+    have hPart := bareContacts_partition (G := G) (I := I) (H := H) j
+    change bareContacts G (I \ H) j + bareContacts G S j = bareContacts G I j at hPart
+    dsimp [full, high]
+    omega
+  have hCharge := sum_le_sum (s := U) fun j _ => hEach j
+  rw [sum_add_distrib, hSum] at hCharge
+  have hHigh (j : Fin n) : high j ≤ full j :=
+    Nat.sub_le_sub_right (bareContacts_mono_finset inter_subset_left j) _
+  have hAdd : (∑ j ∈ V, high j) + (∑ j ∈ V, (full j - high j)) = ∑ j ∈ V, full j := by
+    rw [← sum_add_distrib]
+    exact sum_congr rfl fun j _ => by have := hHigh j; omega
+  have hDiff := sum_le_sum_of_subset_of_nonneg hUV
+    (f := fun j => full j - high j) (fun _ _ _ => Nat.zero_le _)
+  have hFull := sum_le_sum_of_subset_of_nonneg hVO (f := full) (fun _ _ _ => Nat.zero_le _)
+  change (∑ j ∈ M.erase m, bareContacts G R j) ≤ (∑ j ∈ U, (2 - bareContacts G S j)) +
+    ((∑ j ∈ O, full j) - (∑ j ∈ V, high j))
+  omega
+
+/-- The effective degree floor at a terminal bounds the sum of its retained spokes,
+chosen deficits, omitted high-crossing shortages and remaining excess. -/
+theorem bare_terminal_remaining_excess_cap {I H : Finset (Fin n)} {m : Fin n} {floor : ℕ}
+    (hI : G.IsIndepSet I) (hmH : m ∈ H) (hmI : m ∉ I)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : floor ≤ ∑ j ∈ univ \ I, min (bareContacts G I j) 2) :
+    floor + (bareRetainedLows G H I m).card +
+        (∑ x ∈ I ∩ H, (8 - bareContacts G (univ \ H) x)) +
+        (∑ j ∈ (H \ I).erase m, (2 - bareContacts G (I ∩ H) j)) +
+        bareRemainingExcess G H I m ≤ 5 * I.card + (I ∩ H).card + 2 * H.card := by
+  classical
+  let S := I ∩ H
+  let L := I \ H
+  let Y := H \ I
+  let U := Y.erase m
+  let O := (univ \ I).erase m
+  have hmY : m ∈ Y := mem_sdiff.mpr ⟨hmH, hmI⟩
+  have hmOut : m ∈ univ \ I := mem_sdiff.mpr ⟨mem_univ m, hmI⟩
+  have hYCard : U.card + 1 = Y.card := card_erase_add_one hmY
+  have hICard : L.card + S.card = I.card := card_sdiff_add_card_inter I H
+  have hHCard : Y.card + S.card = H.card := by
+    simpa [S, Y, inter_comm] using card_sdiff_add_card_inter H I
+  have hLowSum : (∑ x ∈ L, bareDegree G x) ≤ 5 * L.card := by
+    simpa [Nat.mul_comm] using (sum_le_sum (s := L) hLow)
+  have hSpokeSum : (∑ x ∈ S, bareContacts G (univ \ H) x) +
+      (∑ x ∈ S, (8 - bareContacts G (univ \ H) x)) = 8 * S.card := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ _x ∈ S, (8 : ℕ) := sum_congr rfl fun x hx => by have := hSpokes x hx; omega
+      _ = _ := by simp [Nat.mul_comm]
+  have hIS : I \ S = L := by
+    ext x
+    simp only [S, L, mem_sdiff, mem_inter]
+    tauto
+  have hDegree := sum_sdiff (f := bareDegree G) (show S ⊆ I from inter_subset_left)
+  rw [hIS, bareDegree_high_split (H := H) hI] at hDegree
+  change (∑ x ∈ L, bareDegree G x) +
+    ((∑ x ∈ S, bareContacts G (univ \ H) x) + ∑ j ∈ Y, bareContacts G S j) =
+      ∑ x ∈ I, bareDegree G x at hDegree
+  have hCross : (∑ j ∈ U, bareContacts G S j) +
+      (∑ j ∈ U, (2 - bareContacts G S j)) =
+        2 * U.card + ∑ j ∈ U, (bareContacts G S j - 2) :=
+    sum_bareContacts_add_shortage_eq_twice_card_add_excess S U
+  have hCrossAll : (∑ j ∈ U, bareContacts G S j) + bareContacts G S m =
+      ∑ j ∈ Y, bareContacts G S j := sum_erase_add Y (bareContacts G S) hmY
+  have hExcessAll : (∑ j ∈ O, (bareContacts G I j - 2)) + (bareContacts G I m - 2) =
+      ∑ j ∈ univ \ I, (bareContacts G I j - 2) :=
+    sum_erase_add (univ \ I) (fun j => bareContacts G I j - 2) hmOut
+  have hCenter := bareContacts_partition (G := G) (I := I) (H := H) m
+  change (bareRetainedLows G H I m).card + bareContacts G S m = bareContacts G I m at hCenter
+  have hExtra : (∑ j ∈ U, (bareContacts G S j - 2)) ≤ ∑ j ∈ O, (bareContacts G I j - 2) := by
+    calc
+      _ ≤ ∑ j ∈ U, (bareContacts G I j - 2) := sum_le_sum fun j _ =>
+        Nat.sub_le_sub_right (bareContacts_mono_finset inter_subset_left j) _
+      _ ≤ _ := by
+        apply sum_le_sum_of_subset_of_nonneg
+        · intro j hj
+          obtain ⟨jne, hj⟩ := mem_erase.mp hj
+          exact mem_erase.mpr ⟨jne, mem_sdiff.mpr ⟨mem_univ j, (mem_sdiff.mp hj).2⟩⟩
+        · exact fun _ _ _ => Nat.zero_le _
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change floor + (bareRetainedLows G H I m).card +
+    (∑ x ∈ S, (8 - bareContacts G (univ \ H) x)) +
+    (∑ j ∈ U, (2 - bareContacts G S j)) +
+    ((∑ j ∈ O, (bareContacts G I j - 2)) - ∑ j ∈ U, (bareContacts G S j - 2)) ≤
+      5 * I.card + S.card + 2 * H.card
   omega
 
 /-- If one mark uses all bare excess, every other outsider has at most two bare contacts. -/

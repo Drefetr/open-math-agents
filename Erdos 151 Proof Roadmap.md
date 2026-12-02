@@ -101,7 +101,7 @@ With exactly nine $(10,8)$ highs there is no $(11,7)$ high and there is at most 
 
 With ten $(10,8)$ highs there is at most one $(11,7)$ high. Eleven through fourteen $(10,8)$ highs are excluded. At eleven the replay reduces the final case to two $(10,7)$ highs and one $(10,6)$ high, which exceed the retained-low budget. Twelve through fourteen also have direct written exclusions. [Eleven-mark replay](Order67FourteenHighElevenX.py) · [Twelve-mark replay](Order67FourteenHighTwelveX.py) · [Thirteen-mark replay](Order67FourteenHighThirteenX.py) · [Fourteen-mark replay](Order67FourteenHighAllXIncidence.py)
 
-The written reductions continue through the remaining fourteen-high cases and the cases with more highs. The Lean files certify several reductions, including the crossing and pairwise bounds on repeated retention of low spokes, the four-choice overlap obstruction at seven marks and the forced third discarded low at eight marks. For a checked theorem at order 67, the finite enumerations also need a proved encoding, a completeness argument for the cases and a checked replay in Lean. [Terminal lemmas](Order67TerminalOverlap.lean)
+The written reductions continue through the remaining fourteen-high cases and the cases with more highs. Lean checks the graph-level retained-low budget and the bound $k(8+m)\le106$ from the local charge and retention hypotheses. The four-choice overlap obstruction at seven marks and the forced third discarded low at eight marks also check. For a checked theorem at order 67, the finite enumerations need a proved encoding, a completeness argument for the cases and a checked replay in Lean. [Retained-low budget](Order67RetainedBudget.lean) · [Terminal lemmas](Order67TerminalOverlap.lean)
 
 ## Left to Solve submission
 
