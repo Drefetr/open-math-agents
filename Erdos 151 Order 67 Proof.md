@@ -21333,6 +21333,56 @@ The bare residual of an independent eleven has at most eight vertices. Lean chec
 
 ## Fifteen high vertices
 
+### Maximum bare degree at independence nine
+
+Let $G$ be $K_4$-free of order 67 with no safe fourteen-set. Assume exactly fifteen highs $H$, the 52 lows $L$, ordinary independence nine, ambient maximum degree 13 and the effective floor $B-E\ge52$ at independent nine-sets. A high has bare degree $b\ge6$, $c$ counts its low bare neighbors, and $\ell$ counts its ordinary low neighbors. Every bare neighborhood is ordinarily independent, so $b\le9$. A degree-nine vertex is pure because any ordinary nonbare neighbor misses its bare neighborhood and would append to an independent ten. A pure anchor has at most one ordinary private outsider in any local set, as its ordinary neighbors are ordinarily independent.
+
+For an independent nine-set, let $D$ be the deficit of its ordinary degree sum from 117, let $O$ be the total ordinary excess above two at omitted vertices, and let $P$ be the count of pure anchors. The ordinary private count is $q=D+O-1$, and is at most $18-P$ since local private fibers are cliques in triangle-free links. Thus $D+O+P\le19$. All independent nine-sets are local since $\alpha(G)=9$.
+
+#### Low independence and spoke bounds
+
+A maximum low independent set of size $a$ dominates $L$ with clique ordinary private fibers, giving $17a\ge2|L|=104$. A low nine-set fails $B\le45<52$, so $\alpha(L)$ is seven or eight.
+
+Suppose first $\alpha(L)=7$. A maximum low seven-set $J$ has degree deficit $D_L$ in $L$, measured from 91, ordinary low excess $O_L$, and private count $D_L+O_L-1$, since the 45 low outsiders give $2\cdot45-91=-1$ in the degree identity. The fiber cap fourteen gives $D_L+O_L\le15$. Ordinary contacts from $J$ to highs consume $D_L$. If $J$ retains $r\ge5$ low bare neighbors of a high $u$, the distinct high contacts are at most $15-(r-1)=16-r$. At least $r-1\ge4$ highs miss $J$, including a nonadjacent pair by $K_4$-freeness. Appending the pair gives nine with $B\le53$ and $E_u\ge r-2\ge3$, impossible.
+
+If $J$ retains four spokes, the missed highs must form a clique of size at most three, because adding a nonadjacent pair gives nine with $B\le53$ and $E_u\ge2$. At least twelve highs meet $J$, including the repeated four contacts at $u$, requiring at least fifteen contacts. Thus $D_L=15$ and $O_L=0$. All seven private fibers are full ordinary clique pairs. If $u$ has a fifth low bare neighbor outside $J$, it has one or two ordinary contacts to $J$, none among the four retained spokes. With one, swap that anchor for it. With two, at one touched anchor choose one of its two private low vertices missing the fifth spoke, as otherwise the two privates, their anchor and the spoke form a $K_4$. Replace both touched anchors by the chosen private and the fifth spoke. Either operation gives a low seven retaining at least five, impossible.
+
+If $u$ has at least six spokes, choose six. They dominate $L$, since an extra low would form a seven retaining six. Their degree sum in $L$ is at most 72, giving at least $2\cdot46-72=20$ private lows. Some fiber contains a nonadjacent pair, whose swap makes a seven retaining at least five. Thus $c\le5$. For $c=5$, the missed low outsiders of the five spokes form a clique, since a nonadjacent pair would make seven retaining five. They cover at least 44 low outsiders with at most 60 contacts, so at least 28 are private. A fiber of at least six yields an independent triple by $R(3,3)=6$. Replacing one spoke by that triple yields a seven retaining four of a five-spoke high, already excluded. Hence $c\le4$ when $\alpha(L)=7$.
+
+Suppose instead $\alpha(L)=8$. Every low eight-set $J$ meets every high, since adding a missed high gives nine with $B\le49$. If $J$ retains $r\ge5$ low bare spokes of $u$, the high outsiders with exactly one ordinary contact to a given anchor form a clique. Replacing that anchor with any nonadjacent pair would give nine with $B\le53$ and $E_u\ge r-3\ge2$. Each such high sees every ordinary private low at the same anchor, because swapping that low in still gives a low eight meeting every high. Thus the high sole holders and low privates fit jointly in a clique of size at most two at each anchor. Let $q_L$ count low private outsiders and let $e$ count high contacts beyond one at each of the fourteen highs other than $u$. At least $14-e$ highs are sole holders. The 44 low outsiders and at least $r+14+e$ high contacts give
+\[
+104\ge88-q_L+r+14+e,\qquad q_L\ge r-2+e.
+\]
+At most $18-r-e$ vacant low-private slots remain, fewer than $14-e$. This excludes $r\ge5$. In particular $c\le7$. If $c=7$, its seven low bare spokes are local in $L$. An enlargement would retain at least six. Their 45 low outsiders require at least $90-14=76$ ordinary incidences, out of the ambient capacity 91. After the seven contacts to $u$, at most eight other highs are met. Two nonadjacent missed highs append to give nine with $B\le53$ and $E_u\ge5$, impossible. Hence $c\le6$ in this case.
+
+#### Degree-nine center and ordinary incidence
+
+Every grade-nine high has $c\le4$. Indeed $c\ge6$ allows at most three highs in its bare nine, giving $B\le57$ below $52+7$. At $c=5$ the four chosen highs need bare sum at least 34. If exactly two have grade nine, the other two must have grade eight. These four cost at least $5+5+3+3$ of the adjusted ordinary deficit, exceeding 19 after the centered ordinary excess seven. Three or more grade-nine anchors already have at least fifteen cost before that excess.
+
+The ordinary adjusted cost of a high of grade $b$ is its degree deficit plus one if pure. It is at least $2b-13$. At nine the cost is exactly five. A grade-eight high has either no ordinary extras or two adjacent extras. The extra link has independence at most one, and an ordinary nonbare neighbor requires a triangle witness among the extras. Its ordinary degree is at most ten and its cost at least three. At grade seven the extra link is triangle-free and has independence at most two, so has at most five vertices and gives cost at least one. At grade six the claimed bound is minus one and follows from the ambient degree bound.
+
+At any high bare spoke $s$ of a grade-nine center, $\ell_s\le22-2b_s$.
+
+- At grade nine use purity and $c\le4$.
+- At grade eight with $c\le4$, at most two ordinary extras give $\ell\le6$. With $c\ge5$, an extra low would append to the bare eight with at most three highs, giving $B\le57$ against $52+6$. Thus $\ell=c\le6$. At $c=6$ even an extra high gives at most three highs, so $(8,6)$ is pure.
+- At grade seven with $c\le3$, the bound follows from at most five extras. At $c=4$, a nonadjacent pair of extra lows would append to nine with three highs and force all their grades to be nine to meet $52+5$. They cost fifteen and the marked ordinary excess is seven, impossible. At $c\ge5$, a nonadjacent pair of extra lows appends with at most two highs and fails $B\le53<52+5$. Thus at $c\ge4$ the extra lows form a clique of size at most two, giving $\ell\le8$.
+- At grade six, $c\le5$ since $s$ has a high bare neighbor. At $c\le3$ the ordinary degree bound suffices. At $c=4$ or 5, an independent triple of extra lows appends to nine with at most two highs and fails $B\le53<52+4$. The extra lows form a triangle-free set of independence at most two, so there are at most five, giving $\ell\le10$.
+
+Take a grade-nine center $u$. Let $t\ge5$ count the highs in its bare nine and let $B_H$ be their bare grade sum. We need $B_H\ge14+5t$. The ordinary degree sum is at least $98+O+P$. The lows contribute at most $13(9-t)$. The chosen highs send $t$ edges to the center and at most $2(14-t)+O-7$ ordinary edges to the other omitted highs. Therefore
+\[
+14t-40\le\sum_{\text{chosen highs}}\ell_s-P
+\le22t-2B_H\le12t-28.
+\]
+This gives $t\le6$. Conversely, the chosen high adjusted costs are at least $2B_H-13t\ge28-3t$. With ordinary excess at least seven at $u$, they cannot exceed twelve, so $t\ge6$.
+
+At $t=6$, equality holds in the displayed low-incidence bounds, giving $B_H=44$, $P=0$ and $\ell_s=22-2b_s$ individually. The total bare sum is at most 59, so all bare excess is at $u$. No chosen high has grade nine, which would be pure. The sum of the six high adjusted ordinary costs is at most twelve, while their lower bounds $2b_s-13$ sum to ten. There are at most two units above those lower bounds.
+
+If a chosen grade-seven spoke has $\ell=8$, it has $c=3$ with five extra lows, or $c=6$ with two ordinary extra lows. In the latter case any extra high must be adjacent to both extra lows, since a nonadjacent high-low pair would append to nine with at most two highs and fail $B\le53<52+5$. But the two lows are adjacent, so an extra high adjacent to both would form a triangle in the ordinary link. Thus its ordinary degree is nine, costing four, three above its lower bound. This is impossible.
+
+If a chosen grade-six spoke has $\ell=10$, it has $c=5$ and five extra lows of independence at most two. Any extra high sees at most two of those lows because its neighbors there are independent in the ordinary link. It misses at least three, which contain a nonadjacent pair. This high and that pair would append to nine with at most two highs and fail $B\le53<52+4$. Hence there is no extra high and the ordinary degree is eleven. Its cost two is three above its lower bound of minus one. This too is impossible.
+
+The remaining six high spokes have two grades eight and four grades seven by $B_H=44$. The grade sevens all have $c=3$. The grade eights have $\ell=6$, so have $c=4$ with two extra lows or $c=6$ with none. The latter is pure and $P=0$, so both have $c=4$. Thus all six chosen highs have four bare high neighbors. Outside the hub they send eighteen bare edges into the eight other omitted highs. Those can receive at most sixteen edges because the bare excess is exhausted at $u$. This contradiction proves $b\le8$ at fifteen highs and ordinary independence nine.
+
 ### The bare-degree envelope at independence twelve
 
 Let $G$ be a $K_4$-free graph of order 67 with no safe fourteen-set, where a safe set contains no triangle and no ambient bare edge. Write $H$ for the fifteen vertices of bare degree at least six and $L$ for the 52 other vertices. For a high $u$, let $b_u$ be its bare degree and $c_u$ its number of low bare neighbors. Use the inherited global ordinary degree bound 13, $9\le\alpha(G)\le13$, and $c_u\le8$ from the predecessor concentration bound. A low has bare degree at most five. The local effective floors at orders eleven, twelve and thirteen are 74, 84 and 95. A local independent set is dominating and has clique ordinary private fibers. An independent set with no local certificate can enlarge by one, losing at most one old vertex and gaining at most two highs. Throughout, $b_u\le\alpha(G)$ because a bare neighborhood is ordinarily independent.
