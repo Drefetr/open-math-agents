@@ -222,6 +222,35 @@ theorem no_seven_four_choice_overlap {α : Type*} [Fintype α] [DecidableEq α]
   rw [horder] at hdiv
   omega
 
+/-- If a directed choice makes the two choice sets cover all marks, the
+omission set of a mark is its whole mutual-omission class. -/
+theorem mutual_omission_blocks {A : Type*} [Fintype A] [DecidableEq A]
+    (chosen : A → Finset A) (hSelf : ∀ a, a ∉ chosen a)
+    (hCover : ∀ {a b}, b ∈ chosen a → chosen a ∪ chosen b = univ)
+    (a b : A) : b ∈ univ \ chosen a ↔ univ \ chosen a = univ \ chosen b := by
+  let omitted (u : A) := univ \ chosen u
+  have hMem {u v : A} : v ∈ omitted u ↔ v ∉ chosen u := by simp [omitted]
+  have hReciprocal {u v : A} (hv : v ∈ chosen u) : u ∈ chosen v := by
+    have hu : u ∈ chosen u ∪ chosen v := by rw [hCover hv]; exact mem_univ _
+    exact (mem_union.mp hu).resolve_left (hSelf u)
+  have hSymm {u v : A} (hv : v ∈ omitted u) : u ∈ omitted v :=
+    hMem.mpr fun hu => hMem.mp hv (hReciprocal hu)
+  have hTrans {u v w : A} (hv : v ∈ omitted u) (hw : w ∈ omitted u) :
+      w ∈ omitted v := by
+    refine hMem.mpr fun hChoice => ?_
+    have hu : u ∈ chosen v ∪ chosen w := by rw [hCover hChoice]; exact mem_univ _
+    rcases mem_union.mp hu with hu | hu
+    · exact hMem.mp (hSymm hv) hu
+    · exact hMem.mp (hSymm hw) hu
+  change b ∈ omitted a ↔ omitted a = omitted b
+  constructor
+  · intro hb
+    ext u
+    exact ⟨hTrans hb, hTrans (hSymm hb)⟩
+  · intro h
+    rw [h]
+    exact hMem.mpr (hSelf b)
+
 private theorem three_contacts {H : Type*} [DecidableEq H] {T : Finset H}
     {x y z : H} (hx : x ∈ T) (hy : y ∈ T) (hz : z ∈ T)
     (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) : 3 ≤ T.card := by

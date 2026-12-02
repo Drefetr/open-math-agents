@@ -9,7 +9,7 @@ from pysat.solvers import Solver
 import Order67FourteenHighThirteenDegreeNineTwelveEightIncidence as prior
 from Order67FourteenHighThirteenDegreeNineManyEight import bits, independent_masks, members
 from Order67TerminalScreen import ALL, FLOOR
-from projection import H, MARKS, append_possible, necessary_options, support_parameters
+from projection import H, append_possible, known_good, necessary_options, support_parameters
 
 
 def solve_pure(residue, backend):
@@ -116,21 +116,20 @@ def can_append_target(params, neigh, c, v, w):
     return False
 
 
-def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *, private=False):
-    neigh, c, domains = necessary_options(residue)
+def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *,
+                  private=False, orders=(11, 12, 13)):
+    neigh, c, domains = necessary_options(residue, orders=orders)
     if domain_filter is not None:
         domains = {v: tuple(choice for choice in rows if domain_filter(v, choice))
                    for v, rows in domains.items()}
     parameters = tuple(support_parameters(neigh, c))
-    good_low = bits(v for v in H if v in MARKS or (neigh[v].bit_count() + c[v] >= 7 and
-                                                    not append_possible(parameters, neigh, c, v, high=False)))
-    good_high = bits(v for v in H if (v in MARKS and neigh[v]) or
-                    (neigh[v].bit_count() + c[v] >= 7 and not append_possible(parameters, neigh, c, v, high=True)))
+    good_low = known_good(neigh, c, parameters, domains, high=False)
+    good_high = known_good(neigh, c, parameters, domains, high=True)
     possible_nonbare_edges = set()
     if private:
-        if not all(neigh[v].bit_count() == 1 for v in MARKS):
+        if not all(neigh[v].bit_count() == 1 for v in domains):
             raise ValueError('Private-pair screen here requires only V marks')
-        for v, w in combinations(range(4), 2):
+        for v, w in combinations((v for v in H if v not in domains), 2):
             pair = (1 << v) | (1 << w)
             if pair & good_high or neigh[v] & (1 << w) or neigh[v] & neigh[w]:
                 continue
@@ -214,7 +213,7 @@ def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *, 
         conditional_count((id for row in copies.values() for id in row), 53)
 
         required = set()
-        for v in MARKS:
+        for v in domains:
             for w in members(good_low & ~(1 << v)):
                 if neigh[v] & (1 << w) or neigh[v] & neigh[w]:
                     continue
@@ -301,7 +300,7 @@ def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *, 
                 bounded_excess(contributions(support), allowance, active)
 
         if private:
-            for i in MARKS:
+            for i in domains:
                 for low, ids in copies.items():
                     if not low & (1 << i):
                         continue
@@ -314,7 +313,7 @@ def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *, 
                         slots = tuple(active for active, support, *_ in variants[i] if support & pair == pair)
                         clause((-ids[0], -p, -q, *slots))
 
-        for i, j in combinations(MARKS, 2):
+        for i, j in combinations(domains, 2):
             for left, s, _, _, a, bound in variants[i]:
                 for right, t, _, _, b, right_bound in variants[j]:
                     common = (s & t & good_low).bit_count()

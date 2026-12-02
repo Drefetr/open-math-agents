@@ -44,18 +44,20 @@ def _leaf_shapes():
                     isolates = 10 - 2 * pairs - total
                     shape = canonical(neighbors, attachments, pairs, isolates, (0,) * 4)[:4]
                     shapes.add(shape)
-    return sorted(shapes)
-
-
-def _leaf_census():
-    counts = Counter()
-    residues = set()
-    for core, attachments, pairs, isolates in _leaf_shapes():
-        counts["shapes"] += 1
-        neighbors = [set() for _ in range(4)]
+    for core, attachments, pairs, isolates in sorted(shapes):
+        neighbors = [set() for _ in attachments]
         for u, v in core:
             neighbors[u].add(v)
             neighbors[v].add(u)
+        yield neighbors, attachments, pairs, isolates
+
+
+def leaf_census(shapes):
+    """Expand allowed low-degree labels and keep the necessary high projections."""
+    counts = Counter()
+    residues = set()
+    for neighbors, attachments, pairs, isolates in shapes:
+        counts["shapes"] += 1
         high = tuple(len(row) + count for row, count in zip(neighbors, attachments))
         domains = tuple(range(max(0, 6 - h), min(7, 9 - h) + 1) for h in high)
         if not all(domains):
@@ -73,9 +75,7 @@ def _leaf_census():
             if all(options(rows, low, grades, pairs, attachments)):
                 counts["survivors"] += 1
                 residues.add(canonical(neighbors, attachments, pairs, isolates, low))
-    assert dict(counts) == {"shapes": 3873, "optimistic": 32, "labels": 7808, "survivors": 83}, counts
-    assert len(residues) == 62, len(residues)
-    return sorted(residues)
+    return dict(counts), sorted(residues)
 
 
 def support_parameters(neigh, c, *, sizes=range(14)):
@@ -92,28 +92,31 @@ def support_parameters(neigh, c, *, sizes=range(14)):
         yield support, t, grade, deficit, cut, excess, shortage, saturated
 
 
-def necessary_options(residue):
+def necessary_options(residue, *, orders=(11, 12, 13)):
     """Return the labeled graph and necessary terminal options at each mark."""
     neigh, c, _, _ = labeled_graph(residue)
     high = tuple(row.bit_count() for row in neigh)
-    assert all(c[v] == 8 and high[v] <= 1 for v in MARKS)
-    domains = {v: [] for v in MARKS}
+    marks = range(len(residue[1]), len(H))
+    assert all(c[v] == 8 and high[v] <= 1 for v in marks)
+    domains = {v: [] for v in marks}
     for support, t, grade, deficit, cut, excess, shortage, _ in support_parameters(
         neigh, c, sizes=range(6, 11)
     ):
         for mark, kept in cut.items():
-            if mark not in MARKS or kept != high[mark]:
+            if mark not in domains or kept != high[mark]:
                 continue
             if kept:
                 slots = ((12, 5),) if t == 7 else ((13, 4),) if t == 9 else ()
             else:
                 slots = (
                     (n, r)
-                    for n in range(11, 14)
+                    for n in orders
                     if t <= 2 * (n - 8)
                     for r in range(16 - n, min(8, n - t) + 1)
                 )
             for n, retained in slots:
+                if n not in orders:
+                    continue
                 centered = retained + kept - 2
                 raw = 5 * (n - t) + grade - FLOOR[n] - centered - excess
                 off_shortage = shortage - (2 - kept)
@@ -178,11 +181,11 @@ def _compatible_masks(variants, low_good):
     return compatible
 
 
-def _has_high_family(domains):
+def has_high_family(domains, low_good):
     variants, index = _family_index(domains)
     if not all(index.values()):
         return False
-    compatible = _compatible_masks(variants, MARK_MASK)
+    compatible = _compatible_masks(variants, low_good)
 
     def visit(remaining):
         if not remaining:
@@ -197,26 +200,29 @@ def _has_high_family(domains):
     return visit(index)
 
 
-def _has_low_cover(residue):
-    neigh, c, domains = necessary_options(residue)
+def known_good(neigh, c, parameters, marks, *, high):
+    """Return highs certified to have only bare edges into the requested part."""
+    return bits(
+        v for v in H
+        if (v in marks and (not high or neigh[v])) or
+        (c[v] + neigh[v].bit_count() >= 7 and
+         not append_possible(parameters, neigh, c, v, high=high))
+    )
+
+
+def has_low_cover(residue, *, orders=(11, 12, 13)):
+    neigh, c, domains = necessary_options(residue, orders=orders)
     variants, index = _family_index(domains)
     if not all(index.values()):
         return False
     parameters = tuple(support_parameters(neigh, c))
     grade = tuple(c[v] + neigh[v].bit_count() for v in H)
-    low_good = bits(
-        v for v in H
-        if v in MARKS or (grade[v] >= 7 and not append_possible(parameters, neigh, c, v, high=False))
-    )
-    high_good = bits(
-        v for v in H
-        if (v in MARKS and neigh[v]) or
-        (grade[v] >= 7 and not append_possible(parameters, neigh, c, v, high=True))
-    )
+    low_good = known_good(neigh, c, parameters, domains, high=False)
+    high_good = known_good(neigh, c, parameters, domains, high=True)
     lows = tuple(independent_masks(neigh, range(2, 6)))
     low_rows = tuple(bits(i for i, low in enumerate(lows) if low & (1 << v)) for v in H)
     required = set()
-    for v in MARKS:
+    for v in domains:
         for w in members(low_good & ~(1 << v)):
             if neigh[v] & (1 << w) or neigh[v] & neigh[w]:
                 continue
@@ -272,13 +278,16 @@ def _has_low_cover(residue):
 
 def leaf_cases():
     """Recompute and check the six leaf-bearing residues using their census IDs."""
+    census, residues = leaf_census(_leaf_shapes())
+    if census != {"shapes": 3873, "optimistic": 32, "labels": 7808, "survivors": 83} or len(residues) != 62:
+        raise ValueError(f'Unexpected ten-mark leaf census: {census}, {len(residues)} residues')
     joint = {}
-    for i, residue in enumerate(_leaf_census()):
+    for i, residue in enumerate(residues):
         _, _, domains = necessary_options(residue)
-        if _has_high_family(domains):
+        if has_high_family(domains, bits(domains)):
             joint[i] = residue
     assert len(joint) == 19, tuple(joint)
-    cases = {i: residue for i, residue in joint.items() if _has_low_cover(residue)}
+    cases = {i: residue for i, residue in joint.items() if has_low_cover(residue)}
     assert tuple(cases) == (12, 26, 27, 44, 48, 57), tuple(cases)
     return cases
 
@@ -288,8 +297,8 @@ def isolate_case():
     base = (C4, (0, 0, 0, 0), 0, 10)
     mixed = (*base, (7, 7, 6, 7))
     all_nine = (*base, (7, 7, 7, 7))
-    assert not _has_low_cover(mixed), mixed
-    assert _has_low_cover(all_nine), all_nine
+    assert not has_low_cover(mixed), mixed
+    assert has_low_cover(all_nine), all_nine
     return all_nine
 
 
