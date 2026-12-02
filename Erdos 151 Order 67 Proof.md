@@ -23498,6 +23498,28 @@ Thus every used partner is low-good. Rows at different double mates choose one a
 
 The remaining daughter partitions are $(2,2,1,1)$, $(2,1,1,1,1)$ and $(1,1,1,1,1,1)$. Every leaf uses either a two- or a three-nonmark XII.
 
+##### Exact replay for one isolate at seven marks
+
+The normalized seven-nonmark atlas supplies all bare graphs and daughter counts in the three remaining partitions. At a vertex of bare high degree three, cap its low label at six to exclude $(10,7)$. All other labels use the usual caps from the grade bound and the seven-spoke limit on nonmarks.
+
+First test the leaf XII at optimistic upper labels. For each mate, try each independent choice of $w=2$ or $3$ nonmarks including that mate, and either value $z$ for selection of $J$. The support omits $w+z-1$ leaves, including its source and every daughter of a chosen mate. When $w=3$ these are exactly the omitted daughters by the saturated shortage calculation. When $w=2$ there can be at most one further omission at an unchosen mate. Test each such possibility. It adds a second shortage unit at the omitted mark and removes a crossing from its mate. All other high crossings, raw ceilings and deficit caps follow from the chosen bare high support. Using the upper labels can only raise the raw ceiling and reduce the deficit.
+
+| Stage | Count |
+|---|---:|
+| Geometries in the three remaining daughter partitions | 11,616 |
+| Allow the optimistic leaf XII test | 35 |
+| Also allow the optimistic maximum and isolated rows | 35 |
+| Nonempty refined grade-ten root domains | 23 |
+| Root-labelled projections passing the local tests | 37 |
+| Distinct typed local projections | 23 |
+| Directed overlap survivors | 0 |
+
+After the preliminary filter, the exact rank stage uses the shared terminal tests with the low-label caps above. This stage allows any locally possible rank, which relaxes the analytic leaf restrictions. Its 23 distinct typed projections all fail directed overlap. Together with the grade-ten seven-spoke exclusion this finishes the one-isolate case. Thus any seven-mark counterexample in this branch has seven bare leaves and no bare pair. [One-isolate replay](Order67FourteenHighMaxTenSevenSpokesOneIsolate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSevenSpokesOneIsolate.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
