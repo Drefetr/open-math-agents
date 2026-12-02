@@ -17997,6 +17997,99 @@ Run `python -BS Order67FourteenHighFiveXOneWideTwoOldX.py` from the repository r
 
 All remaining choices fail. Together the two analytic branches and the both-outer replay exclude a sole zero-allowance width-four mark with two old X.
 
+##### A width-four mark with one old $X$ is impossible
+
+The sole width-four mark is $a$, with one old $X$, denoted $b$. Its two chosen generics G include its only old generic. The seven other generics are W. The remaining three X $u,w,v$ are nonneighbors of $a$. The previous reduction forces $u,w$ to be width-two and $b,v$ width-three. Each narrow chooses $a$ and one other nonneighbor, and both choose $q_b$, the second old high of the omitted $b$. Thus $q_b$ is A. At $v$ width-three chooses $a,u,w$, and at $b$ width-three chooses $a$ and two of $u,w,v$. No width-three row can choose a low-good broad positive, by shared-choice bound with the zero-allowance wide row (two X shared). The old pairs $P_u,P_w,P_v$ are all in W, because the nonneighbors are all co-selected with G at the wide row.
+
+**A narrow chooses the other narrow.**
+
+Then the three old pairs consist entirely of As and are pairwise disjoint. Indeed if $u$ chooses $w$, its exact narrow cut takes both $P_u,P_v$ and chooses $w$, which bars either pair from intersecting $P_w$. The narrow at $w$, whether choosing $u$ or $v$, saturates the omitted other and makes $P_u,P_v$ disjoint as well. All chosen generics in the two narrows are these old As (two pairs at each). Let $t$ be the seventh W, old to no X since the six old-positive labels are known and $q_b$ belongs to them.
+
+At $v$ the As $P_u,P_w$ are barred by selection of $u,w$. Its third positive with both $P_v$ may be the unused-slot $t$, or a broad D. Indeed broad A/C are low-good and barred, and a third R with two As fails grade 60. If $t$ is chosen at $v$, it must be A/C/D; all nine are used with at most one grade nine in G, impossible. Thus $v$ chooses broad D. Then G must be $A+D,2D,$ or $C+D$, all high-grade. If $t$ is chosen even at $b$, again all nine genera are used with at most one grade-nine high. Hence $t$ is unchosen, and the broad D chosen at $v$ is not old at $a$, since $v$ chooses $a$.
+
+If $u,w$ choose one another, their narrow rows choose $P_u+P_v$ and $P_w+P_v$ respectively. The omitted chosen-at-$v$ broad D has no X neighbors and misses $P_v$ by co-selection, so exact saturation at the narrows forces it to be bare to all four $P_u,P_w$, exhausting h4. The unused $t$ misses D and all X. At broad $2D$ or $C+D$ this fails saturation (deficit four). For the $A+D$ row, $q_b$ lies in the intersection $P_v$ of the narrow positives, so $b$ cannot select $v$; it must choose $a,u,w$ and the positives $P_v+D$ because $t$ is unchosen. Mark the five X and the eight used generics in the weighted retained-low budget. If one temporarily accounted for the usual $a_p+d_p h_p$ at each used generic, omitting $t$ changes each old contribution through an edge $pt$ by $\min(4,8-c_t)-d_p$. There is no change for an active-active edge. Every neighbor of $t$ is an A (it misses the sole D), so each correction is nonnegative. Ignore any additional shortcomings at $t$. The baseline of the used genera and X is at least $40+8\cdot7=96$. Add nonold deficits at $a$ of two, at $u,w$ two apiece, at $v$ two, and at $b$ three (its old $q_b$ is only one of the two $P_v$). This gives $107>106$.
+
+If just one of the narrows chooses the other, rename to $u$ choosing $w$ and $w$ choosing $v$. Their exact cuts choose $P_u+P_v$ and $P_w+P_u$, so $q_b\in P_u$. At $u$'s narrow, the omitted D misses $P_v$ and needs both $P_u$. At $w$'s narrow it then misses $P_w$ by saturation. At the wide cut it contributes a third crossing at $q_b$, whose two old X are $b,u$. This is impossible at grade exact $A+D$ and $2D$. For $C+D$ it uses the single high excess and all other W vertices must cross exactly twice. In particular D misses $P_v,P_w$, so C must meet both of both pairs to supplement their one old X each. It must meet $t$ as well, since $t$ has no old X and needs both broad choices. These are five W neighbors of C, on top of old $a$ (D is not old), impossible at h5. This completes the analytic case.
+
+**Both narrows choose v.**
+
+The two narrow X parts are $a,v$. They each choose all of $J=P_u\cup P_w\cup\{q_b\}$, because they retain their own pair, saturate the other omitted narrow, and supply the second crossing to the omitted $b$. All of J are As, so $|J|\le4$. The v-old pair $P_v$ lies in W outside the union of both narrow positive choices, since $v$ is co-selected in both. The only broad positive which could occur in a narrow is a nonold A (old is barred by selecting $a$).
+
+The following bounded replay exhausts the bare projection in this last scope.
+
+* Put the two $P_u,P_w$ into canonical positions in W by their overlap of zero, one or two. Enumerate the position of $q_b$ in their union or normalize it to the first unused position. Place $P_v$ into the first two W outside J, allowed by relabeling the remaining W. Choose the old positive at $a$ from G (one choice if the types agree) and each narrow's A quartet from J plus available W outside $P_v$ and, when eligible, a nonold broad A. The fixed bares at X are $ab$, $a$'s old positive, $bq_b$, and the three old W pairs. These are all bare edges at X.
+* For the three fixed supports (wide and two narrows), variable bare edges among the nine generics are allowed only when endpoints are not co-selected, and not sharing a fixed X neighbor. Test all those variable edges with the existing `edge_assignments` propagator and the triangle tests on three generics. Edges between two never chosen labels are included, so no degree possibilities are dropped. Use exact high degree at each selected A or typed broad generic, and the safe degree interval two to five at a $P_v$ vertex, which must occur in width-three. At either narrow every omitted vertex must get exactly two crossings. At the wide cut, necessary per-column bounds are $2-(4-\Delta)$ through $2+\text{raw high surplus}$. After completing any graph, compute its actual high shortage/excess and require valid zero low allowance at the wide support.
+* Enumerate $b$'s width-three with $a$ and two of $u,w,v$, and $v$'s with $a,u,w$, using the width-three deck, old retention, high crossings and bare independence. Labels for a generic not fixed by the three named supports are determined when used in width-three by its high degree (h2 R, h3 A, h4 D, h5 C); no assumption on unchosen low labels is made. Test directed pure overlap against every row when one mark selects another. In this branch there is no additional positive low allowance.
+* Apply `mixed_discarded_lows` from the tracked five-X narrow replay, with allowance zero at the wide mark (even for the hypothetical AC if it had options here). This enumerates the original low pairs at all marks and tests merging producing positions when a low must also be discarded at another mark. On the AAA width-three it relaxes the necessary discard condition to one forced by a chosen X. At the wide, every other mark is chosen, so any low incident to the wide mark and produced by another mark already has a chosen X there and must be discarded. At a narrow or a deficit-four width-three all its retained lows are exclusive, so every group bare to it from another high must be discarded. The replay tests only these necessary constraints and uses only low-good entrants to force bare edges.
+
+Run `python -BS Order67FourteenHighFiveXOneWideOneOldX.py`. SHA256 909E42221A0D38E80CB880D9D0219978AF51955800C84B846AB21EC74F41B286. The five counts are input shapes, completed graphs, wide-feasible graphs, graphs with individual local options at $b,v$, and choices rejected by low witness.
+
+| Wide pair | Input shapes | Completed graphs | Wide feasible | Local options | Witness failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AA | 113 | 2,136 | 2,136 | 20 | 20 |
+| AC | 152 | 1,120 | 198 | 0 | 0 |
+| AD | 152 | 540 | 540 | 8 | 8 |
+| CR | 78 | 0 | 0 | 0 | 0 |
+| CC | 39 | 0 | 0 | 0 | 0 |
+| CD | 78 | 0 | 0 | 0 | 0 |
+| CS | 78 | 0 | 0 | 0 | 0 |
+| DD | 39 | 0 | 0 | 0 | 0 |
+| AP | 152 | 0 | 0 | 0 | 0 |
+| RP | 78 | 0 | 0 | 0 | 0 |
+| AQ | 152 | 0 | 0 | 0 | 0 |
+
+Thus this branch also has no surviving choice and a sole zero-allowance width-four support with one old X cannot occur.
+
+##### A width-four mark without old $X$ is impossible
+
+The sole width-four mark $a$ has zero low-excess allowance and no old $X$. Its broad positive pair G is exactly its old pair. Let U be the four other X and W the seven other generics. The bare X graph is empty: U is co-selected and $a$ has no old X.
+
+Every U support chooses $a$. For width three, omitting $a$ would share three X in the wide support, above the allowance. A width-two omitting $a$ must choose both old genera of $a$ by exact saturation, hence both would be A, but it would then share two X and both As with the wide support. Since $a$ is chosen at every U, no U can choose any of G. Any W old to some U has at most two owners: three would include a width-three among them (at most two narrows), requiring that mark omit two U peers while selecting two of its three other U. If a W is shared old at two U, those U necessarily omit one another. Each U's old pair consists entirely of W.
+
+A narrow chooses $a$ and one target $v\in U$. At its exact cut every other U is omitted and must supply both old crossings. Thus the four chosen As include the union of the three old pairs of U other than $v$. In particular these old pairs are all A, and $P_v$ is private (disjoint from other old pairs) because it is barred by co-selection with $v$.
+
+**Exactly one narrow.**
+
+Let the narrow $u$ target $v$, with remaining width-three marks $w,z$. Since $|P_u\cup P_w\cup P_z|\le4$ for three pairs and any old has at most two owners, there are at least two shared labels. Each of $w,z$ can share with only one other U, since either chooses two U peers and omits just one. There are consequently just the possibilities of two identical old pairs (and a disjoint third), or a path of two sharing edges $w,u,z$ using one old high on each edge.
+
+In the path case $w,z$ must omit $u$ and choose each other and $v$. At either such cut, the omitted $u$ has only one crossing: one of its olds is retained, the other is barred by its other owner, who is chosen. Thus both are deficit-three AAA, and their pure triples are disjoint because they choose one another and share $a,v$. Yet both avoid $P_v$, leaving only five possible W for six distinct choices.
+
+If $P_w=P_z$, $w,z$ must choose $u,v$. The comparison toward $u$, which chooses $a,v$, then shares $a,v$ and both shared old As (included in the narrow $u$), impossible. If instead $P_u=P_w$, the remaining $z$ cannot choose $u$ because the narrow includes $a$ and both $P_z$ as part of its exact cut. Thus $z$ must choose $w,v$ alongside $a$. The omitted $u$ then has zero crossings, since its old pair is barred by $w$, too much shortage at width three. This excludes one narrow.
+
+**Exactly two narrows.**
+
+If the two narrows have the same target $v$, it is width-three (no narrow can choose itself). The other width-three $s$ has both its old As contained in each narrow's support, by exact saturation when omitting $s$. It therefore cannot choose either narrow, which would share $a$ and both those As in that directed comparison. This leaves only one U peer for two places.
+
+If the targets are different, their old pairs are both private. In either narrow, the old pair of the other target is required, disjoint from the two nontarget old pairs, so the latter must be identical to fit four As. All four old pairs are all-A since each mark is omitted by at least one narrow. If at least one target is narrow, there is a width-three nontarget $s$; it must omit its shared-old peer, so chooses both targets. Its comparison toward the narrow target shares $a$ and both $P_s$ (included at every narrow), impossible. This also covers mutual targeting by the two narrows.
+
+If both targets $v,t$ are width-three, each width-three choosing the other target plus a narrow would bar four old labels (the other private pair and the shared pair of the narrows), and so use all remaining three W. Its own two As are among those three, so its third positive cannot be grade nine. All seven W and the broad pair are used, with at most one grade nine, impossible. Thus both width-threes must choose both narrows. The width-three at $v$ then chooses the narrow whose target is $t$; it shares $a$ and both its own old As with that narrow, which must contain them to saturate the omitted $v$. Again impossible.
+
+**Four width-three U supports.**
+
+Only this case needs the bounded replay `h14-five-x-one-wide-zero-d0.py`. It builds the bare projection by choices and typed membership before optional edges.
+
+1. Select for each U two peers to accompany $a$, canonical under permutations of the four U. Every W old-owner set has size zero, one or two. A double owner set is permitted only for mutually omitted U. Fill the seven W labels by a sorted multiset of such owner sets with two old incidences at each U. Sorting permits relabeling W without loss. A complete actual old configuration must occur.
+2. At each U, choose its three W positive labels from the four-profile width-three deck, including both old labels, and excluding the olds of its chosen peers. The sole omitted other U must have both olds chosen if deficit is four, or at least one if it is AAA (maximum shortage one). Enumerate assignments of the three types in the profile to the three labels. All rows must agree on any shared generic type and pass both directions of the low-good overlap bound whenever applicable. No low-good positive at a U can be from G, and each U shares exactly two X with the wide row.
+3. For each broad pair in the deck, if all nine generics are used with at most one grade nine, apply the established retained contradiction. If all are used with more grade nine labels, apply the same weighted sum directly, including each nonold deficit at the four U. Complete the other generic graphs with the tracked `edge_assignments`. A variable bare edge requires no co-selection and no common old X owner (triangle). For three generics use the triangle constraint. Every chosen label has its exact bare high degree. At each row an outside column has necessary crossing range $2-(4-\Delta)$ through $2+\text{high grade surplus}$. Check total shortage and high excess on each completed graph and keep only those with true computed low allowance zero.
+4. Use the existing `mixed_discarded_lows` grouped-lows witness with allowance zero at all five supports. Its relaxation at AAA tests discard when a forced bare low contact is also seen by a chosen X. At the wide row all other marks are chosen, so any other producing mark gives that condition if the low also sees the wide mark. This is a necessary-only test, and it forces bare entrant incidence only for low-good types X/A/C.
+5. Assign every unchosen generic an exact label consistent with its bare high degree and the ambient bounds $0\le c\le7$, $6\le h+c\le11$, $h+2c\le17$. Chosen labels stay fixed. This range does not require any lower bound on low degree at grade eleven. In the retained-low test mark the five X and all used generics. Each X contributes at least $8+\Delta+\sigma_{\rm unmarked}$, where the latter is the total high shortage at the unused genera. Each used generic contributes its bound $a_p+\sum_{q\ \mathrm{old\ generic}}\min(4,8-c_q)$, using the exact label at every $q$, including unused. Reject if the sum exceeds 106. For all remaining labels run the existing `Projection.classify` with foreign cover enabled. It uses local terminal options at each eligible high, weighted low incidence including the certified exclusive lows, and the exclusive foreign cover. The actual graph supplies one such labeling and passes all necessary conditions.
+
+The script also offers independent deck-only checks for the analytic one- and two-narrow cases; no compatible typed decks exist there. The no-narrow numerical counts are given in the final replay receipt below.
+
+**Replay counts.**
+
+Source SHA256 is AB78E71559739308A6A6D966F4C58F069B3C0EBD902B3798868DAA03722983D2. Run `python -BS Order67FourteenHighFiveXOneWideNoOldX.py` from the repository root. The optional argument 0, 1 or 2 runs just that number of narrows. All rows have assertion-pinned counters.
+
+| Narrow marks in U | X choice patterns | Old-owner shapes | Consistent typed U decks | Bare cuts after broad and crossing checks | With grouped lows |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 6 | 14 | 16,059 | 308 | 292 |
+| 1 | 15 | 36 | 0 | 0 | 0 |
+| 2 | 24 | 102 | 0 | 0 | 0 |
+
+At zero narrows, pairing the U decks with the broad profiles yields 79,709 all-used rejections and 32,508 additional weighted nonold-charge rejections before high completion. The 308 bare cuts have 16 grouped-witness failures; the other 292 produce 6,036 labelings over the broader unused-label domains. Of these, 5,612 fail the marked retained budget, 192 the weighted low incidence check, and 232 a necessary terminal at some high. No labeling passes.
+
+This excludes the last possible width-four terminal. Every remaining five-$X$ terminal has width two or three and zero low-excess allowance.
+
 #### Restrictions with exactly six $X$
 
 Continue with fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree at most eleven. Let $m$ count $Y=(11,7)$ and $g$ count the lower eight-spoke highs $V,J$. The bounds through order twelve still apply: a twelve chooses six highs, keeps six old lows and has $\Delta+\sigma\le4$, with high grade floor 60 at $X$ and 62 at $Y$. At a thirteen with $t\le7$ highs and $r\ge5$ old lows the marked cap gives $\Delta\le t-r-2\le0$. Its raw grade is at most $65+4\cdot7+6=99$, since at most six zero-deficit choices have grade ten. It needs at least $95+5$. Thus a thirteen chooses eight highs, keeps five old lows and has $\Delta+\sigma\le1$, with floors 75 and 77. All old high neighbors are retained at both orders.
