@@ -107,6 +107,22 @@ def verify_pure_cases():
         print(*row)
 
 
+def verify_four_spoke_cap():
+    high_append = tuple(row for row in rows(c_limit=4) if row[0] + row[1] == 9)
+    assert high_append == ((5, 4, (73, 73, 83, 83, 84), 38, 0, 11),)
+    low_append = tuple(row for row in rows(c_limit=4, high_purity=True)
+                       if row[0] + row[1] == 8)
+    assert low_append == (
+        (5, 3, (64, 83, 83, 83, 83), 38, 0, 12),
+        (5, 3, (73, 73, 83, 83, 83), 38, 2, 11),
+        (5, 3, (73, 74, 83, 83, 83), 38, 0, 11),
+    )
+    assert not tuple(rows(c_limit=4, full_purity=True))
+    print("Retained-eight with c <= 4: one high append, three low appends after high purity,"
+          " and zero rows with full purity")
+
+
 if __name__ == "__main__":
     verify()
     verify_pure_cases()
+    verify_four_spoke_cap()
