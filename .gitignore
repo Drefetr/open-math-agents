@@ -24,9 +24,35 @@ HANDOFFS.txt
 COORDINATION.md
 [Cc]oordination.txt
 COORDINATION.txt
-prompts/
-handoffs/
-coordination/
+[Pp]rompt[-_ ]*.md
+[Pp]rompt[-_ ]*.txt
+[Hh]andoff[-_ ]*.md
+[Hh]andoff[-_ ]*.txt
+[Cc]oordination[-_ ]*.md
+[Cc]oordination[-_ ]*.txt
+[Aa]gent[-_ ][Pp]rompt*.md
+[Aa]gent[-_ ][Pp]rompt*.txt
+[Aa]gent[-_ ][Hh]andoff*.md
+[Aa]gent[-_ ][Hh]andoff*.txt
+[Ss]warm[-_ ][Pp]rompt*.md
+[Ss]warm[-_ ][Pp]rompt*.txt
+[Ss]warm[-_ ][Hh]andoff*.md
+[Ss]warm[-_ ][Hh]andoff*.txt
+/Erdos 151 Swarm Prompt*.md
+/Erdos 151 Swarm Handoff*.md
+/Erdos 151 Swarm Coordination*.md
+[Pp]rompt/
+[Pp]rompts/
+[Hh]andoff/
+[Hh]andoffs/
+[Cc]oordination/
+agent-prompts/
+agent-handoffs/
+agent-coordination/
+agent-transcripts/
+agent-logs/
+swarm-prompts/
+swarm-handoffs/
 scratch/
 run-logs/
 /.agents/
