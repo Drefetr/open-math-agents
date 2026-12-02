@@ -92,6 +92,15 @@ def support_parameters(neigh, c, *, sizes=range(14)):
         yield support, t, grade, deficit, cut, excess, shortage, saturated
 
 
+def maximum_options(parameters, order):
+    """Yield supports and low excess allowances at the requested maximum order."""
+    floor = FLOOR[order]
+    for support, t, grade, deficit, _, excess, shortage, _ in parameters:
+        slack = 5 * (order - t) + grade - floor - excess
+        if t <= order and slack >= 0 and deficit + shortage <= 5 * order + 28 + t - floor:
+            yield support, slack
+
+
 def necessary_options(residue, *, orders=(11, 12, 13)):
     """Return the labeled graph and necessary terminal options at each mark."""
     neigh, c, _, _ = labeled_graph(residue)
@@ -129,7 +138,7 @@ def necessary_options(residue, *, orders=(11, 12, 13)):
     return neigh, c, domains
 
 
-def append_possible(parameters, neigh, c, v, *, high):
+def append_possible(parameters, neigh, c, v, *, high, maximum_order=13):
     """Check whether an initial ordinary append can pass a terminal bound."""
     old_high = neigh[v].bit_count()
     grade_v = old_high + c[v]
@@ -140,7 +149,7 @@ def append_possible(parameters, neigh, c, v, *, high):
         lost = old_high - kept
         off_excess = excess - max(0, kept - 2)
         off_shortage = shortage - max(0, 2 - kept)
-        for n in range(max(9, grade_v + 1, t), 14):
+        for n in range(max(9, grade_v + 1, t), maximum_order + 1):
             moves = n - grade_v - 1
             if lost > moves or t > old_high + int(high) + 2 * moves - lost:
                 continue
@@ -200,25 +209,26 @@ def has_high_family(domains, low_good):
     return visit(index)
 
 
-def known_good(neigh, c, parameters, marks, *, high):
+def known_good(neigh, c, parameters, marks, *, high, maximum_order=13):
     """Return highs certified to have only bare edges into the requested part."""
     return bits(
         v for v in H
         if (v in marks and (not high or neigh[v])) or
         (c[v] + neigh[v].bit_count() >= 7 and
-         not append_possible(parameters, neigh, c, v, high=high))
+         not append_possible(parameters, neigh, c, v, high=high, maximum_order=maximum_order))
     )
 
 
-def has_low_cover(residue, *, orders=(11, 12, 13)):
+def has_low_cover(residue, *, orders=(11, 12, 13), maximum_order=13):
+    orders = tuple(n for n in orders if n <= maximum_order)
     neigh, c, domains = necessary_options(residue, orders=orders)
     variants, index = _family_index(domains)
     if not all(index.values()):
         return False
-    parameters = tuple(support_parameters(neigh, c))
+    parameters = tuple(support_parameters(neigh, c, sizes=range(maximum_order + 1)))
     grade = tuple(c[v] + neigh[v].bit_count() for v in H)
-    low_good = known_good(neigh, c, parameters, domains, high=False)
-    high_good = known_good(neigh, c, parameters, domains, high=True)
+    low_good = known_good(neigh, c, parameters, domains, high=False, maximum_order=maximum_order)
+    high_good = known_good(neigh, c, parameters, domains, high=True, maximum_order=maximum_order)
     lows = tuple(independent_masks(neigh, range(2, 6)))
     low_rows = tuple(bits(i for i, low in enumerate(lows) if low & (1 << v)) for v in H)
     required = set()
@@ -253,11 +263,8 @@ def has_low_cover(residue, *, orders=(11, 12, 13)):
             admitted.append(i)
         allowed_lows.append(bits(admitted))
 
-    maximums = set()
-    for support, t, bare, deficit, _, excess, shortage, _ in parameters:
-        slack = 65 + bare - 5 * t - 95 - excess
-        if slack >= 0 and deficit + shortage <= t - 2:
-            maximums.add(bits(i for i, low in enumerate(lows) if (low & support).bit_count() <= 2 + slack))
+    maximums = {bits(i for i, low in enumerate(lows) if (low & support).bit_count() <= 2 + slack)
+                for support, slack in maximum_options(parameters, maximum_order)}
     compatible = _compatible_masks(variants, low_good)
 
     def visit(remaining, possible):

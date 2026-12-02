@@ -9,7 +9,7 @@ from pysat.solvers import Solver
 import Order67FourteenHighThirteenDegreeNineTwelveEightIncidence as prior
 from Order67FourteenHighThirteenDegreeNineManyEight import bits, independent_masks, members
 from Order67TerminalScreen import ALL, FLOOR
-from projection import H, append_possible, known_good, necessary_options, support_parameters
+from projection import H, append_possible, known_good, maximum_options, necessary_options, support_parameters
 
 
 def solve_pure(residue, backend):
@@ -91,7 +91,7 @@ def solve_pure(residue, backend):
     return size
 
 
-def can_append_target(params, neigh, c, v, w):
+def can_append_target(params, neigh, c, v, w, *, maximum_order=13):
     h = neigh[v].bit_count()
     b = h + c[v]
     if b < 7:
@@ -103,7 +103,7 @@ def can_append_target(params, neigh, c, v, w):
         lost_high = h - kept_high + (w in cut)
         off_excess = excess - max(0, kept_high - 2)
         off_shortage = shortage - max(0, 2 - kept_high)
-        for n in range(max(9, b + 1, t), 14):
+        for n in range(max(9, b + 1, t), maximum_order + 1):
             moves = n - b - 1
             if lost_high > moves or t > h + 1 + 2 * moves - lost_high:
                 continue
@@ -117,14 +117,15 @@ def can_append_target(params, neigh, c, v, w):
 
 
 def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *,
-                  private=False, orders=(11, 12, 13)):
+                  private=False, orders=(11, 12, 13), maximum_order=13):
+    orders = tuple(n for n in orders if n <= maximum_order)
     neigh, c, domains = necessary_options(residue, orders=orders)
     if domain_filter is not None:
         domains = {v: tuple(choice for choice in rows if domain_filter(v, choice))
                    for v, rows in domains.items()}
-    parameters = tuple(support_parameters(neigh, c))
-    good_low = known_good(neigh, c, parameters, domains, high=False)
-    good_high = known_good(neigh, c, parameters, domains, high=True)
+    parameters = tuple(support_parameters(neigh, c, sizes=range(maximum_order + 1)))
+    good_low = known_good(neigh, c, parameters, domains, high=False, maximum_order=maximum_order)
+    good_high = known_good(neigh, c, parameters, domains, high=True, maximum_order=maximum_order)
     possible_nonbare_edges = set()
     if private:
         if not all(neigh[v].bit_count() == 1 for v in domains):
@@ -133,13 +134,12 @@ def solve_counted(residue, backend, domain_filter=None, maximum_filter=None, *,
             pair = (1 << v) | (1 << w)
             if pair & good_high or neigh[v] & (1 << w) or neigh[v] & neigh[w]:
                 continue
-            if can_append_target(parameters, neigh, c, v, w) and can_append_target(parameters, neigh, c, w, v):
+            if (can_append_target(parameters, neigh, c, v, w, maximum_order=maximum_order) and
+                can_append_target(parameters, neigh, c, w, v, maximum_order=maximum_order)):
                 possible_nonbare_edges.add((v, w))
     lows = tuple(independent_masks(neigh, range(1, 6)))
-    raw_max = tuple((support, 65 + grade - 5 * t - 95 - excess)
-                    for support, t, grade, deficit, _, excess, shortage, _ in parameters
-                    if (maximum_filter is None or maximum_filter(support)) and
-                    65 + grade - 5 * t >= 95 + excess and deficit + shortage <= t - 2)
+    raw_max = tuple((support, slack) for support, slack in maximum_options(parameters, maximum_order)
+                    if maximum_filter is None or maximum_filter(support))
     mark_checks = {}
     for v, choices in domains.items():
         h = neigh[v].bit_count()

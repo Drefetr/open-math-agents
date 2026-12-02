@@ -12,6 +12,44 @@ namespace Erdos151.Order67
 open Finset
 open scoped BigOperators
 
+/-- Each marked high supplies one unit of excess at a discarded low when that
+low also contacts two chosen highs outside the marked set. Witnesses may share
+the same low. -/
+theorem card_marks_le_discarded_low_excess {H L : Type*} [DecidableEq H] [DecidableEq L]
+    (marks chosen : Finset H) (lows : Finset L) (witness : H → L)
+    (contacts : L → Finset H) (hchosen : marks ⊆ chosen)
+    (hwitness : ∀ m ∈ marks, witness m ∈ lows ∧ m ∈ contacts (witness m))
+    (htwo : ∀ l ∈ lows, (marks.filter fun m => witness m = l).Nonempty →
+      2 ≤ ((contacts l ∩ chosen) \ marks).card) :
+    marks.card ≤ ∑ l ∈ lows, ((contacts l ∩ chosen).card - 2) := by
+  have hmaps : ∀ m ∈ marks, witness m ∈ lows := fun m hm => (hwitness m hm).1
+  calc
+    marks.card = ∑ l ∈ lows, (marks.filter fun m => witness m = l).card :=
+      Finset.card_eq_sum_card_fiberwise hmaps
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro l hl
+      let fiber := marks.filter fun m => witness m = l
+      change fiber.card ≤ (contacts l ∩ chosen).card - 2
+      by_cases hnonempty : fiber.Nonempty
+      · let extra := (contacts l ∩ chosen) \ marks
+        have hdisjoint : Disjoint fiber extra := by
+          rw [Finset.disjoint_left]
+          exact fun m hm he => (Finset.mem_sdiff.mp he).2 (Finset.mem_filter.mp hm).1
+        have hsubset : fiber ∪ extra ⊆ contacts l ∩ chosen := by
+          intro m hm
+          rcases Finset.mem_union.mp hm with hf | he
+          · obtain ⟨hm, hml⟩ := Finset.mem_filter.mp hf
+            have hcontact := (hwitness m hm).2
+            rw [hml] at hcontact
+            exact Finset.mem_inter.mpr ⟨hcontact, hchosen hm⟩
+          · exact (Finset.mem_sdiff.mp he).1
+        have hcard := Finset.card_le_card hsubset
+        rw [Finset.card_union_of_disjoint hdisjoint] at hcard
+        have htwo' : 2 ≤ extra.card := htwo l hl hnonempty
+        omega
+      · simp [Finset.not_nonempty_iff_eq_empty.mp hnonempty]
+
 /-- The crossing count from each retained low covers twice its additional
 retention memberships and once its contacts to marks that do not retain it. -/
 theorem retained_spoke_overlap_bound {L : Type*} (retained : Finset L)
