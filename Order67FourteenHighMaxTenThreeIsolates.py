@@ -29,6 +29,8 @@ EXPECTED = {
     (13, 6): {'roots': 11841, 'global': 1662, 'isolated': 1000, 'marked': 1000, 'refined': 2,
               'potential-labels': 2949120, 'nodes': 252, 'local': 2, 'directed-exit': 2,
               'pair-options': [(1, 4), (1, 3)]},
+    (13, 5): {'roots': 65130, 'global': 6232, 'isolated': 4930, 'marked': 4342, 'refined': 29,
+              'potential-labels': 30965760, 'nodes': 2158, 'local': 62, 'directed-exit': 62},
 }
 
 
@@ -51,13 +53,31 @@ def low_caps(degrees, top_degree):
     return tuple(min(7, (10 if 4 <= h <= top_degree else 9) - h) for h in degrees)
 
 
-def four_spoke_shape(adj, order, caps):
+def projected_shape(adj, order, caps, degree):
     shape = HighProjection(adj, order, isolate_count=ISOLATE_COUNT, upper_lows=caps)
-    if order == 13:
+    if order == 13 and degree <= 6:
         # A width-eight maximum forces a unique grade-ten high of type (10,6).
         shape.global_options = tuple(option for option in shape.global_options
                                      if option.support.bit_count() + option.z >= 9)
     return shape
+
+
+def possible_wide_maximum(adj, caps):
+    """At thirteen all three isolates are chosen and one deficit or shortage is allowed."""
+    eligible = tuple(v for v, cap in enumerate(caps) if cap >= 6)
+    for size in range(6, 11):
+        for chosen in combinations(eligible, size):
+            deficit = sum(7 - caps[v] for v in chosen)
+            if deficit > 1:
+                continue
+            support = mask(chosen)
+            if not independent(adj, support):
+                continue
+            shortage = sum(max(0, 2 - (row & support).bit_count()) for v, row in enumerate(adj)
+                           if not support & (1 << v))
+            if deficit + shortage <= 1:
+                return True
+    return False
 
 
 def minimum_low_sums(options):
@@ -124,25 +144,44 @@ class Terminal(NamedTuple):
     swapped: int
 
 
-def marked_terminals(shape, lows, sums, mark):
-    degree = shape.degrees[mark]
-    old = shape.adj[mark]
+def terminal_options(shape, lows, sums, mark):
+    if mark is None:
+        degree, grade, old = 0, shape.order, 0
+        patterns = shape.global_options
+    elif mark in ISOLATES:
+        degree, grade, old = 0, 8, 0
+        patterns = shape.isolated_options
+    else:
+        degree, old = shape.degrees[mark], shape.adj[mark]
+        grade = degree + lows[mark]
+        patterns = shape.patterns(mark, lows[mark])
+    available_isolates = tuple(v for v in ISOLATES if v != mark)
     choices = set()
-    for option in shape.available(shape.patterns(mark, lows[mark]), sums):
-        moves = option.n - degree - lows[mark]
+    for option in shape.available(patterns, sums):
+        moves = option.n - grade
         count = option.support.bit_count() + option.z
-        for isolates in combinations(ISOLATES, option.z):
+        for isolates in combinations(available_isolates, option.z):
             support = option.support | mask(isolates)
-            swapped = support & ~old if count == degree + 2 * moves else 0
+            swapped = support & ~old if mark is not None and count == degree + 2 * moves else 0
             choices.add(Terminal(support, sums[option.support] - option.raw_floor, moves, swapped))
     return tuple(sorted(choices))
 
 
 def witness_allows(mark, terminal, other, low_good):
-    if not other.support & (1 << mark):
+    if mark is None or not other.support & (1 << mark):
         return True
     common = (other.support & terminal.swapped & low_good).bit_count()
     return common <= terminal.moves + other.allowance
+
+
+def incompatible_pair(mark, left, other_mark, right, low_good):
+    return not any(witness_allows(mark, a, b, low_good) and witness_allows(other_mark, b, a, low_good)
+                   for a in left for b in right)
+
+
+def low_good_mask(degrees, lows):
+    return mask(ISOLATES) | mask(v for v, (h, c) in enumerate(zip(degrees, lows))
+                                if (h + c, c) in LOW_GOOD_TYPES)
 
 
 def verify_four_spoke(adj, degrees, order, domains, counts, pairs):
@@ -150,35 +189,48 @@ def verify_four_spoke(adj, degrees, order, domains, counts, pairs):
     domains = tuple(tuple(low for low in domain if low <= cap) for domain, cap in zip(domains, caps))
     if not all(domains):
         return
-    shape = four_spoke_shape(adj, order, caps)
+    shape = projected_shape(adj, order, caps, 6)
     for lows in exact_low_labels(shape, domains, counts):
         sums = shape.sums(lows)
-        low_good = mask(ISOLATES) | mask(v for v, (h, c) in enumerate(zip(degrees, lows))
-                                         if (h + c, c) in LOW_GOOD_TYPES)
-        left = marked_terminals(shape, lows, sums, 0)
-        right = marked_terminals(shape, lows, sums, 6)
+        low_good = low_good_mask(degrees, lows)
+        left = terminal_options(shape, lows, sums, 0)
+        right = terminal_options(shape, lows, sums, 6)
         if not left or not right:
             raise ValueError(f'Missing marked options in exact labeling {adj}, {lows}')
-        if any(witness_allows(0, a, b, low_good) and witness_allows(6, b, a, low_good)
-               for a in left for b in right):
+        if not incompatible_pair(0, left, 6, right, low_good):
             raise ValueError(f'Unexpected compatible terminals in exact labeling {adj}, {lows}')
         counts['directed-exit'] += 1
         pairs.append((len(left), len(right)))
+
+
+def verify_five_spoke(shape, domains, counts):
+    for lows in exact_low_labels(shape, domains, counts):
+        sums = shape.sums(lows)
+        low_good = low_good_mask(shape.degrees, lows)
+        marks = (None, *(v for v, (h, c) in enumerate(zip(shape.degrees, lows)) if h + c >= 7), *ISOLATES)
+        options = tuple((mark, terminal_options(shape, lows, sums, mark)) for mark in marks)
+        if not all(choices for _, choices in options):
+            raise ValueError(f'Missing marked options in exact labeling {shape.adj}, {lows}')
+        if not any(incompatible_pair(mark, left, other, right, low_good)
+                   for (mark, left), (other, right) in combinations(options, 2)):
+            raise ValueError(f'No directed exit for exact labeling {shape.adj}, {lows}')
+        counts['directed-exit'] += 1
 
 
 def replay(order, degree):
     counts = Counter({'refined': 0})
     pairs = []
     # At thirteen, the lower marked degree modes can use the earlier exclusions.
-    top_degree = {6: 6, 7: 7}.get(degree, 8) if order == 13 else 8
+    top_degree = degree if order == 13 else 8
     for adj in rooted_graphs(degree):
         counts['roots'] += 1
         degrees = tuple(row.bit_count() for row in adj)
         caps = low_caps(degrees, top_degree)
         if min(caps) < 0:
             continue
-        shape = (four_spoke_shape(adj, order, caps) if degree == 6 else
-                 HighProjection(adj, order, isolate_count=ISOLATE_COUNT, upper_lows=caps))
+        if degree == 5 and not possible_wide_maximum(adj, caps):
+            continue
+        shape = projected_shape(adj, order, caps, degree)
         top = shape.sums(caps)
         if shape.possible(shape.global_options, top):
             counts['global'] += 1
@@ -189,10 +241,13 @@ def replay(order, degree):
                     domains = shape.refine(ROOT, forbidden_type=None)
                     if domains:
                         counts['refined'] += 1
-                        if degree != 6:
+                        if degree > 6:
                             raise ValueError(f'Unexpected refined projection at order {order}: {adj}')
                         counts['potential-labels'] += prod(map(len, domains))
-                        verify_four_spoke(adj, degrees, order, domains, counts, pairs)
+                        if degree == 6:
+                            verify_four_spoke(adj, degrees, order, domains, counts, pairs)
+                        else:
+                            verify_five_spoke(shape, domains, counts)
         HighProjection.patterns.cache_clear()
     result = dict(counts)
     if degree == 6:
@@ -206,7 +261,9 @@ def replay(order, degree):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('order', type=int, choices=(12, 13))
-    parser.add_argument('--degree', type=int, choices=(6, 7, 8), default=8,
+    parser.add_argument('--degree', type=int, choices=(5, 6, 7, 8), default=8,
                         help='bare high degree of the grade-ten root')
     args = parser.parse_args()
+    if (args.order, args.degree) not in EXPECTED:
+        parser.error('degree five is currently available only at ordinary independence thirteen')
     print(json.dumps(replay(args.order, args.degree), sort_keys=True))

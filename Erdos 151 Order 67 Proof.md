@@ -22042,6 +22042,24 @@ Thus $O$ has two $P$, both using that exact twelve and seeing precisely one old 
 
 Thus whenever a five-spoke grade-ten high is present in this branch, every maximum thirteen has exactly nine or ten high vertices.
 
+###### Excluding five-spoke grade-ten highs at independence thirteen
+
+At ordinary independence thirteen, root at a hypothetical $P=(10,5)$, with five bare high spokes. The earlier width-eight classification excludes width eight in this branch. The replay uses the wider range nine through thirteen, so it needs only that classification and the preceding restrictions on types.
+
+In the rooted census the eleven non-$J$ highs form a triangle-free graph, with an independent five-set of spokes at the root and a five-vertex graph outside. For each exterior triangle-free graph up to isomorphism, enumerate multisets of five independent exterior neighborhoods, normalized under the exact automorphisms of the exterior. This gives 65,130 rooted graphs and covers all candidates by relabeling. Independently, the same count follows by averaging over the exterior automorphisms the coefficient of $x^5$ in $\prod_O (1-x^{|O|})^{-1}$, where $O$ ranges over their cycles on the independent exterior subsets.
+
+At bare high degree $h$ cap $c$ by $\min(7,10-h)$ for $4\le h\le5$ and by $\min(7,9-h)$ otherwise. At most one fixed-support entry can have cap six and the other chosen non-$J$ must have cap seven in any global support. For a candidate chosen set $S$ of six through ten non-$J$, the shortfall to two high crossings at other non-$J$ is known from the graph. With the optimistic low labels, failure of $\delta'+\sigma\le1$ discards that $S$. If no independent candidate set survives, the rooted graph is impossible. This is the same condition as the optimistic global projection at these widths: subtracting known high excess from the bare degree bound gives $65+9+2|S|-\delta'+2(11-|S|)-\sigma=96-\delta'-\sigma$, which must reach 95. The three chosen $J$ have no bare high edges, so are harmless in this check.
+
+Use the same marked and isolated terminal inequalities as in the four-spoke replay, with maximum order thirteen. At each optimistic rooted graph use the optimistic global and $J$ checks and the marked check at $P$ with $c=5$. Then refine each vertex's low-spoke domain monotonically and verify exact products with the shared support-sum thresholds. The wide census leaves 6,232 roots after the global test, 4,930 after the $J$ test, 4,342 after the rooted $P$ test, and 29 after monotone refinement. Their independent domain products total 30,965,760. Exact prefix pruning visits 2,158 partial assignments and leaves 62 complete typed projections.
+
+At every complete typed projection, choose one available terminal per mark and a global maximum. Distinguish all three $J$ when expanding chosen terminals, excluding a marked $J$ from its own terminal. Mark vertices of grades seven through ten and the three $J$, leaving grade six unchecked. For each mark attaining high-count saturation $t=h+2m$, all $m$ enlargements from its bare neighborhood are old-low swaps with two high entrants. For these entrants use only the low-good types $J,(9,6),(9,7),(10,5),(10,6)$. A terminal selecting that mark and more than $m+s$ of these entrants, where $s$ is its remaining raw bare-excess allowance, would give too much excess at the marked discarded lows. Test the inequality in both directions when both sides are marked, and only towards the global maximum when one side is the global maximum. The replay rejects each of the 62 complete labels by an explicit pair of marks or maximum and mark for which all terminal pairs fail. This necessary projection uses only the bare high graph and the one incompatible pair per labeling.
+
+Thus at ordinary independence thirteen every grade-ten high in the three-isolate branch is $(10,6)$. [Five-spoke rooted replay](Order67FourteenHighMaxTenThreeIsolates.py)
+
+```text
+python -BS Order67FourteenHighMaxTenThreeIsolates.py 13 --degree 5
+```
+
 ###### Without a five-spoke grade-ten high, a maximum thirteen has at most eleven highs
 
 Suppose every grade-ten high is $D$ and a maximum thirteen has at least twelve highs. Keep its three $J$, write $S$ for its chosen non-$J$ highs and $O$ for the remaining non-$J$ highs. Then $|O|\le2$ and all $D$ are in $O$. Fix one $D$. Its eleven would require four other $D$, so it must use twelve with eight highs, retaining its four old high neighbors. If it selects three $J$, the other five highs must include a second $D$ by the raw floor $84+6$. The rest are in $S$ and miss that second $D$, so each has high degree at most one and grade at most eight. This gives $B\le20+24+10+4\cdot8=86$. Therefore the terminal selects two $J$ and six $R$. At least five of these $R$ lie in $S$.
