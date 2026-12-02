@@ -22917,6 +22917,42 @@ Combining the isolate and mixed exclusions, every configuration with exactly fiv
 
 Every leaf uses a twelve with at least three peer leaves, from the same cap at $j=0$. Two bare leaf pairs would leave one attached leaf whose terminal can select at most two peers, one per pair. Thus there is at most one bare leaf pair. If there is a pair, every attached leaf selects both other attached leaves and one of the paired endpoints. Its old mate is retained, so the three attached leaves have distinct outside mates. If there is no pair, a terminal at a leaf with $m$ leaves on its mate can select at most $5-m$ peers, hence $m\le2$.
 
+###### Excluding the single bare leaf pair
+
+Suppose one bare pair remains and the other three leaves attach to distinct mates in $W$. Root at any of the three attached marks. Its twelve chooses the other two attached leaves, one of the paired leaves, its own mate and three unassigned highs in $W$. All four chosen $W$ have grade nine. They contribute at least four selected deficit units, and the omitted paired endpoint contributes one shortage unit, leaving at most one unit for additional selected deficit and high shortage at omitted $W$.
+
+Label the four chosen $W$ by $0,1,2,3$, with the root's mate at $0$, and the five omitted $W$ by $4,5,6,7,8$, with the other two mates at $4,5$. For the cut between them the nominal chosen degrees are $(1,2,2,2)$. The root's mate already uses one bare high edge on its own leaf. The nominal omitted degrees are $(1,1,2,2,2)$ because the other two mates already see a chosen leaf each. If all four chosen $W$ have seven low spokes, their cut degrees sum to seven and the nominal omitted degrees sum to eight. The one available shortage unit then means exactly one omitted degree is lowered by one, with no excess. If one chosen $W$ has six low spokes, its cut degree increases by one and all omitted degrees are exact. These exhaust the four cut profiles up to symmetry of the matched and unmatched positions on each side.
+
+Enumerate the bipartite cuts modulo the permutations preserving the role and side of each vertex. Every remaining bare edge lies inside the five omitted vertices. Enumerate all subsets of those edges preserving triangle-freeness and the degree bounds at the mates. At each attached mark its own mate is chosen and has at most one additional selected deficit unit, so its grade is nine and its high degree is two or three. The role-preserving census gives 464 different bare graphs on $W$. Use optimistic low labels first, then expand the exact choices of grade-nine membership and low counts modulo graph automorphisms preserving the mate roles. For a prescribed grade-nine subset, the high domains of the marked twelves depend only on that subset. The exact replay checks that relation at the surviving labels.
+
+In this branch a grade-nine high with at most three bare high neighbors is low-good. The usual initial nonbare low append at degree nine fails through twelve when the high degree is at most three. For high degree three, a thirteen must have width nine since width through eight has raw ceiling 97 against centered floor 99. It retains at least three old lows, so the selected deficit plus unmarked shortage is at most four. It can choose at most four of the five leaves due to their bare pair. Its other five choices therefore already spend at least five in selected deficit. This excludes the append.
+
+Require a joint family of the five marked twelves and an ordinary maximum at each independence. Use the directed overlap bound three between marked twelves and $3+\lambda(T)$ from a marked twelve to a maximum $T$ choosing its mark. In either comparison the receiving set omits the source mark's old mate, so the shared low-good highs are all entrants across three discarded old lows. For the ten surviving labels at twelve, use the same common-low check as above. It screens the possible low masks in a joint family and requires a possible old low shared by each forced pair of highs. None of the ten labels satisfies it.
+
+**A direct maximum argument at independence thirteen**
+
+For a maximum $T$ with $k$ chosen leaves, the five leaf vertices contribute shortage at least $5-k$ at the omitted leaves, and the other chosen highs spend at least one unit each in deficit. Thus $\lambda(T)\le2k-7$. The bare pair allows at most four chosen leaves, so the maximum chooses all three attached leaves and one endpoint of the pair. Its other chosen highs lie among the six unassigned $W$. Write $S_*$ for these choices, of size $s\ge4$ by the raw floor. At each attached mark the three unassigned choices of its twelve are low-good. With the paired endpoint agreeing with $T$, the twelve shares three leaves with $T$, and with the opposite endpoint it shares two. Two attached marks using the same endpoint also share two leaves with each other, so they share at most one of their unassigned choices.
+
+If $\lambda(T)=0$, the overlap bound forces all three attached marks to use the endpoint opposite to $T$, since a three-set among the six shares at least one member with $S_*$. Their three-sets must each contain two unchosen unassigned highs. This makes $s=4$ and gives two common unassigned choices to each pair of these rows, a contradiction. Thus $\lambda(T)=1$. If $s\ge5$, agreement with the maximum's endpoint is impossible and the three marks again use the opposite endpoint. Each shares at most two unassigned choices with the maximum. This gives $s=5$ with the sole omitted unassigned high in all three rows, so the other two choices must be disjoint across the three rows, exceeding the five available vertices. Hence $s=4$.
+
+Equality in the maximum budget forces every chosen unassigned high to have $c=7$, and every omitted $W$ to have at least two bare high crossings. In particular the two omitted unassigned highs $R,Q$ each have at least two neighbors in $S_*$. The three omitted mates each already have one crossing from their leaf and need at least one more from $S_*$. Thus the four chosen $W$ send at least seven edges out, with each of their high degrees at most two.
+
+Every attached row's unassigned three-set must use at least one of $R,Q$, by overlap with $T$. The three rows must use distinct three-sets, since identical ones share three low-good $W$ and the third attached leaf. A three-set using only one of $R,Q$ must use both of that vertex's nonneighbors in $S_*$, so there are at most two such sets. At least one row uses both $R,Q$. Their combined neighborhood in $S_*$ has size at most three. If either has three or more neighbors there, at most one three-set uses just one of them, and at most one uses both. This gives fewer than three choices.
+
+Both $R,Q$ therefore have two neighbors in $S_*$. If their neighborhoods are equal, any two admissible three-sets share at least two vertices. Indeed the single-omission choices use the same pair of nonneighbors, and any choice using both $R,Q$ takes one of those nonneighbors. Two of the three marks agree on the paired endpoint, so this is impossible. If the neighborhoods differ, their union has size three and all three possible three-sets contain its unique complement $w\in S_*$. At the three marked twelves this vertex coexists with each attached mate. It also misses $R,Q$ by construction, the rest of $S_*$ by independence, and all the leaves because it is unassigned. Its high degree is zero, contradicting the required seven crossings from the four vertices of $S_*$ of high degree at most two. This gives a direct exclusion at thirteen.
+
+| Ordinary independence | Rooted cuts | Role-preserving high graphs | Locally admissible graphs | Joint grade patterns | Exact joint labels | Common-low survivors |
+|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 26 | 464 | 10 | 8 | 10 | 0 |
+| 13 | 26 | 464 | 10 | 8 | 0 | 0 |
+
+Thus exactly five eight-spoke highs in this scope must all be bare high leaves attached to outside mates, with each such mate having at most two attached leaves. [Five-leaf paired replay](order67_ten_eight_replay/five_paired.py)
+
+```text
+python -BS order67_ten_eight_replay/five_paired.py 12
+python -BS order67_ten_eight_replay/five_paired.py 13
+```
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve or thirteen its maximum bare degree is nine or ten, and a high with eight low bare neighbors has bare degree at most nine.
 
 #### Marked packing inequality in Lean

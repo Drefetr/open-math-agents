@@ -111,7 +111,7 @@ At either independence, the seven-mark case reduces to bare high leaves with ord
 
 Exactly six eight-spoke highs are excluded at maximum bare degree nine and ordinary independence twelve or thirteen. The paired and mixed cases reduce the final case to six leaves with outside mates. For that case both solvers reject 18 formulas at independence twelve and 38 at thirteen, and four further labels at thirteen have written exclusions. [Attached-leaf proof](<Erdos 151 Order 67 Proof.md#excluding-six-leaves-attached-to-outside-mates>) · [Paired replay](order67_ten_eight_replay/six_paired.py) · [Attached replay](order67_ten_eight_replay/six_attached.py)
 
-At maximum bare degree nine, exactly five eight-spoke highs must all be bare high leaves at ordinary independence twelve or thirteen. At most one bare pair is possible, and with one pair the other three leaves have distinct outside mates. [Five-leaf reduction](<Erdos 151 Order 67 Proof.md#five-eight-spoke-highs-must-all-be-bare-high-leaves>)
+At maximum bare degree nine, exactly five eight-spoke highs must all be bare high leaves at ordinary independence twelve or thirteen. All five must attach to outside mates, with at most two leaves per mate. [Five-leaf reduction](<Erdos 151 Order 67 Proof.md#five-eight-spoke-highs-must-all-be-bare-high-leaves>) · [Paired replay](order67_ten_eight_replay/five_paired.py)
 
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
