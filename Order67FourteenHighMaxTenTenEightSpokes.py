@@ -108,7 +108,7 @@ def coverage_masks(shape, lows, grades, low_good, options):
 def overlap_search(record, *, coverage=False):
     graph, memberships, pairs, isolated, label = record
     adj = explicit_adjacency(graph, memberships, pairs) + (0,) * isolated
-    lows = label + (8,) * EIGHT_SPOKE_COUNT
+    lows = label + (8,) * (14 - len(label))
     shape = HighProjection(adj, 13, isolate_count=0, upper_lows=lows)
     grades = tuple(h + c for h, c in zip(shape.degrees, lows, strict=True))
     marks = (-1, *(i for i, grade in enumerate(grades) if grade >= 7))

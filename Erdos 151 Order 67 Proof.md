@@ -22618,6 +22618,57 @@ At $w$'s XII, all three of $P$'s daughters are selected, so $P$ has already spen
 python -BS Order67FourteenHighMaxTenTenEightSpokes.py
 ```
 
+#### Excluding nine eight-spoke highs at maximum bare degree ten
+
+Assume the order-67 packing hypotheses with fourteen highs, independence thirteen, maximum bare degree ten and exactly nine eight-spoke highs. These highs have type $V=(9,8)$ or $J=(8,8)$. If none is a leaf, the case lies in the earlier all-isolate exclusion. Write $W$ for the other five highs.
+
+**High rank, overlap and low coverage census**
+
+Use the same high geometry and local-rank tests as in the eleven- and ten-mark replays, with a triangle-free bare graph on five vertices for $W$. Each leaf has its sole bare high mate in $W$ or in a disjoint pair with another leaf. At each geometry label $W$ by low counts with $0\le c\le7$ and total bare grades between six and ten, with at least one exact grade ten. The unlabelled geometry normalizes the leaf attachment counts under automorphisms of the graph on $W$. The tests first consider the maximum and the marked local possibilities separately. They refine each label domain against optimistic unassigned grades, then test every remaining exact grade tuple.
+
+Use the directed overlap inequality and low-good certification from the eleven-mark replay. When one row selects the other's center, the shared low-good choices are bounded by the source row's slot count plus the selecting row's low excess allowance. Use the low-mask coverage test of the ten-mark replay: a compulsory high pair needs at least one available low mask. Every allowed mask is an independent set in the bare high graph of size at most five, subject to the slack and full-growth swap constraints at each selected terminal row.
+
+| Stage | Count |
+|---|---:|
+| Geometries with a potential grade-ten label | 13,296 |
+| Allow an optimistic maximum XIII | 13,213 |
+| Also allow every isolated terminal | 13,213 |
+| Also allow every leaf terminal | 744 |
+| Grade-ten roots tested | 2,510 |
+| Nonempty refined root-labelled domains | 334 |
+| Exact root-labelled rows tested | 111,055 |
+| Rows with every local option | 889 |
+| Distinct typed local rows | 538 |
+| Directed overlap survivors | 2 |
+| Low-mask coverage survivors | 1 |
+
+In the table of surviving directed sets, write the five attachment counts and low labels in order and identify the outside edges by indices zero through four. Both rows have no leaf pairs and no isolated marks.
+
+| Outside edges | Attachment counts | Low labels | Compulsory pairs | Coverage nodes | Coverage survivor |
+|---|---|---|---:|---:|---:|
+| $3$–$4$ | $(2,2,2,1,2)$ | $(7,7,7,7,7)$ | 44 | 16 | 1 |
+| $2$–$4$, $3$–$4$ | $(2,2,1,2,2)$ | $(7,7,7,6,6)$ | 40 | 62 | 0 |
+
+For the rejected row, the coverage search has 48 exits by unavailable masks and 17 overlap exits. The mask test only asks for the possibility of a common low for each compulsory pair, so its rejection does not require solving a physical low incidence problem.
+
+**Excluding the sole survivor**
+
+Write $P$ for the unique grade-ten high $(10,7)$, $Q$ for its outside bare neighbor of grade nine and with one attached leaf $q$, and $A,B,C$ for the three remaining outside $(9,7)$ highs, each with two attached leaves. The other two attached leaves belong to $P$.
+
+At a grade-ten $P$ as here, the bare ten and any XI fail raw. For XII its width is at most seven, but widths at most six fail the centered floor. A width-seven XII has five retained old lows and its high grade sum must be at least 65. With $P$ the sole grade ten, this is impossible. At XIII widths at most eight have raw at most 98, below the centered floor 100. Thus $P$ has full XIII of width nine, keeping the three old highs $Q$ and its two daughters, and four old low spokes. The marked cap $\Delta+\sigma'\le3$ allows at most one chosen nonmark: every chosen nonmark contributes one deficit and causes one omitted leaf, hence at least two units. The XIII therefore chooses $Q$ and every leaf except $q$. Its raw bound is 101 and it needs effective 95 with centered excess five, leaving at most one excess unit away from $P$ and thus at most one unit at any low.
+
+Now let $v$ be one of the six leaves attached to $A,B,C$. The bare nine and any X fail raw. A width-five XI or width-six XII would need at least four grade tens, whereas there is only one. A XIII of width at most seven fails the marked cap together with the centered raw floor. A XIII of width eight would need high grade sum at least 73 and cap at most two. Since there are nine leaves and the marked leaf is omitted, if it chooses $w$ nonmarks then the selected deficit and unmarked shortage are at least $2w$. It must choose exactly one nonmark, namely $P$ to supply a grade ten, and attain the cap two. This needs exactly four retained old lows, so all four moves remove old lows and its bare high mate in $\{A,B,C\}$ remains. That would be a second nonmark. A width-nine XIII retains the mate and has at most two nonmarks by its cap three. With only one nonmark, selecting the mate excludes both its daughters, more than the one omitted leaf. With two nonmarks, the other nonmark also excludes at least one daughter, more than the two omitted leaves. Thus all six leaves attached to $A,B,C$ use full width-seven XII.
+
+Each of these XII rows has cap six and selects at most two nonmarks, because with $w$ such choices it incurs $\Delta+\sigma'\ge9-7-1+2w=1+2w$. It therefore selects at least five leaves and shares at least four of them with $P$'s XIII. The three moves from the leaf's bare nine are old-low pair swaps. The shared leaves are all new entrants at $v$ and low-good, so some discarded original low sees two of these shared entrants bare. That low also bare-sees $v$ itself, which the XIII at $P$ chooses. It therefore contributes one unit of low excess to the XIII at $P$.
+
+The same reasoning applies to all six leaves of $A,B,C$ at once. Since the XIII at $P$ permits at most one unit of excess at lows, the physical low obtained for each of the six must be the same vertex. It would then bare-see all six leaves, contradicting the low bare-degree cap five. This excludes the final row, and hence nine eight-spoke highs at maximum bare degree ten and independence thirteen.
+
+[Nine-mark replay](Order67FourteenHighMaxTenNineEightSpokes.py)
+
+```text
+python -BS Order67FourteenHighMaxTenNineEightSpokes.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
