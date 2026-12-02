@@ -23121,7 +23121,13 @@ With $p,q$ first and $a,b$ second, the first low sees $F,p,q$ and consumes the o
 
 In the mixed case relabel within pairs so that $a,p$ enter first and $b,q$ second. The second low sees $F,b,q$ and misses $a,p$. It needs a second $S_P$ contact as an old low of $q$, so its exact mask is $\{F,b,q,k\}$ with $k\in\{c,d\}$. This consumes the one unit at $S_A$. The first low sees $F,a,p$ and needs another $S_P$ contact as an old low of $p$. It cannot see $c,d$ because this would be a second overloaded low at $S_A$. Its exact mask is $\{F,a,b,p\}$. At the row of $b$ both lows are discarded because they see the chosen $F$. The latter mask must introduce $F,p$, its only two contacts to $S_A$. The low with mask $\{F,b,q,k\}$ must be discarded earlier since it also sees $F$, and therefore introduces $q,k$. The third discarded low introduces the remaining pair in $\{c,d,e\}\setminus\{k\}$.
 
-The two-center terminal at $f$ leaves four combinations of the terminal supports at $c,d$ after relabeling. The ordered discarded lows at $F$ must have the contact sets above. The star profile remains open.
+**Excluding the star profile**
+
+In either nonmixed order, the low that inserts $a,b$ at $F$ sees $F,a,b$. It is old at $a$, and its contact to $F$ forces its discard in the XII at $a$. That swap requires a second contact to $S_A$ besides $F$. A bare contact to $A$ is forbidden by the bare edge $Aa$. Contacts to $c,d$ are forbidden by the exact $S_P$, which already contains $a,b$. Thus the second contact belongs to $\{p,q,e\}$. Every remaining support at $c$ or $d$ selects $K\cup\{e\}$, so the low has three contacts into an exact XII. This excludes both nonmixed orders.
+
+In the mixed order the first discarded low at $F$ has mask $\{F,a,b,p\}$, as forced above by the exact $S_P$ row and the one-unit excess allowance in $S_A$. Every remaining support at $c$ or $d$ contains $K$, so it contains all three contacts $a,b,p$ of that low. Each of those XII rows is exact. This rules out the mixed order and completes the exclusion of the star profile.
+
+The eight-mark replay and these three written profile exclusions rule out exactly eight eight-spoke highs when there are fourteen highs and ordinary independence thirteen. Together with the larger-count exclusions and the two-mark lower bound, any counterexample in that branch has between two and seven eight-spoke highs.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
