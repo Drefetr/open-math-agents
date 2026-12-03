@@ -1,4 +1,4 @@
-"""Necessary bare-low incidence conditions for the two-path, four-edge residue."""
+"""Necessary bare-low incidence conditions for the twelve-mark degree-nine residues."""
 
 from itertools import combinations
 from time import monotonic
@@ -13,6 +13,8 @@ A = (0, 1)
 LEAVES = tuple(range(2, 14))
 EDGES = ((0, 2), (0, 3), (1, 4), (1, 5),
          (6, 7), (8, 9), (10, 11), (12, 13))
+ONE_PATH = ((0, 1), (0, 2), (1, 3), (4, 5), (6, 7),
+            (8, 9), (10, 11), (12, 13))
 
 
 def mask(items):
@@ -23,7 +25,11 @@ def members(bits):
     return (i for i in HIGHS if bits & (1 << i))
 
 
-NEIGHBORS = tuple(mask(y if i == x else x for x, y in EDGES if i in (x, y)) for i in HIGHS)
+def neighbor_masks(edges):
+    return tuple(mask(y if i == x else x for x, y in edges if i in (x, y)) for i in HIGHS)
+
+
+NEIGHBORS = neighbor_masks(EDGES)
 MAXIMUM = mask((2, 3, 4, 5, 6, 8, 10, 12))
 
 
@@ -37,9 +43,10 @@ def independent_sets(sizes, neighbors=None):
 
 
 class Incidence:
-    def __init__(self, neighbors=None, leaves=None):
+    def __init__(self, neighbors=None, leaves=None, *, maximum=MAXIMUM):
         self.neighbors = NEIGHBORS if neighbors is None else neighbors
         self.leaves = LEAVES if leaves is None else leaves
+        self.maximum = maximum
         self.variables = IDPool()
         self.cnf = []
         self.supports = {i: {} for i in self.leaves}
@@ -78,7 +85,7 @@ class Incidence:
             self.cnf.extend([-later, earlier] for earlier, later in zip(copies, copies[1:]))
             for i in members(row):
                 self.incident[i].append((row, copies))
-            excess = (row & MAXIMUM).bit_count() - 2
+            excess = (row & self.maximum).bit_count() - 2
             if excess > 2:
                 self.cnf.append([-copies[0]])
             elif excess > 0:
@@ -142,11 +149,21 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("solver", nargs="?", choices=("cadical195", "glucose42"), default="cadical195")
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
+    parser.add_argument("--shape", choices=("two-paths", "one-path"), default="two-paths")
     args = parser.parse_args()
-    instance = Incidence()
+    if args.shape == "one-path" and args.independence != 12:
+        parser.error("the four-vertex path is tested at independence twelve")
+    neighbors = NEIGHBORS if args.shape == "two-paths" else neighbor_masks(ONE_PATH)
+    instance = Incidence(neighbors, maximum=MAXIMUM if args.independence == 13 else 0)
     supports = tuple(len(v) for v in instance.supports.values())
     size = instance.variables.top, len(instance.cnf)
-    if supports != (16,) * 4 + (60,) * 8 or size != (624601, 2194429):
+    expected = (624601, 2194429) if args.independence == 13 else (620925, 2185185)
+    expected_supports = (16,) * 4 + (60,) * 8
+    if args.shape == "one-path":
+        expected = (621459, 2166094)
+        expected_supports = (32,) * 2 + (48,) * 10
+    if supports != expected_supports or size != expected:
         raise ValueError(f"Unexpected support or formula size: {supports}, {size}")
     print("support counts:", supports, flush=True)
     print("variables, clauses:", *size, flush=True)

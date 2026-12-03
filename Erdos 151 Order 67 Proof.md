@@ -4,7 +4,7 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most eight highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most seven highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
 
 ## Inputs from the written frontier
 
@@ -25343,6 +25343,24 @@ Two typed geometries admit joint overlap. One has outside edges $2$â€“$4$, $3$â€
 python -BS Order67FourteenHighMaxTenNineEightSpokes.py --independence 12
 ```
 
+#### Eight eight-spoke highs at independence twelve and maximum bare degree ten
+
+Every leaf must use a full width-seven XII. An XI would require $a+2j\le6$ for $a$ leaves and $j$ isolates, and a width-six XII would require $a+j\le4$. Both contradict $a+j=8$. The full XII needs high grade at least $63+E_H$ and pays a selected deficit plus unmarked high shortage at most six. Retaining the leaf's mate means its own high shortage is one, so a grouped cut may use total shortage at most seven less the selected deficit. The group counts distinguish daughters at each nonmark, occupied bare pairs, and selected isolates. This optimistic test retains 2,502 of 47,163 shapes, including every possible leaf terminal shape.
+
+Using a maximum XII and the exact high rank domains leaves 909 local labels, or 548 after deduplication. Seven admit joint overlap. Six fail the low-mask coverage test. The last has five $(9,7)$ highs and one $(10,6)$ high $D$. Among the nonmarks, $D$ is bare-adjacent to three of the $(9,7)$ highs. Each of those three and $D$ has one daughter. The other two $(9,7)$ highs each have two daughters. There are no bare leaf pairs or isolated marks. [Eight-mark replay](Order67FourteenHighMaxTenEightSpokes.py)
+
+All fourteen highs are low-good in this shape. The low-append rank test excludes an extra ordinary low at every mark, and the high-append test also excludes any extra at $D$ or at a leaf. Thus the only possible ordinary high edges beyond the displayed bare graph are among the five $(9,7)$ highs. Each such edge is in a triangle on those five highs. A triangle with a low would violate low goodness. One with $D$ or a daughter would use one of their bare edges. The replay tests all $K_4$-free graphs on the five $(9,7)$ highs with every edge in a triangle, modulo the two interchangeable two-daughter centers and the three interchangeable arms at $D$. There are 24 such extensions. At each extension the high supports and low masks must be independent in the ordinary high graph, and a pair eligible for the common-low test must have neither an ordinary edge nor a common ordinary high neighbor. Only the empty extension and the triangle on both two-daughter centers and one arm at $D$ pass these tests.
+
+At either surviving extension require one compatible row at every mark and one maximum row. Masks count physical lows with nonempty bare high neighborhoods, including singletons. The multiplicities give exactly the prescribed spoke count at each high and use at most 53 lows. They must give a witness for every compulsory low pair. For rows with one or two units of available low excess, sum the charges $\max(0,|S\cap M|-2)$ over low masks $M$ with multiplicity, where $S$ is the chosen high support. A full-growth row removes one original low per move and introduces two highs. It therefore has exactly one discarded original low per move, and every new high has at least one discarded low witness. If a full-growth row has at most one unit of low excess, its retained lows can give at most $\lambda+\max(0,2-d)$ contacts at another omitted high, where $d$ is its known high crossing count and $\lambda$ is the row's remaining low excess allowance.
+
+The two resulting incidence formulas have 464 and 349 rank choices and 1,075 and 918 nonsingleton masks, respectively. Both formulas are unsatisfiable. This excludes eight marks and leaves at most seven eight-spoke highs at independence twelve and maximum bare degree ten. [Final incidence replay](Order67FourteenHighTwelveEightSpokeIncidence.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenEightSpokes.py --independence 12
+python -B Order67FourteenHighTwelveEightSpokeIncidence.py bare cadical195
+python -B Order67FourteenHighTwelveEightSpokeIncidence.py triangle glucose42
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
@@ -25368,6 +25386,22 @@ It remains that $a=8,j=2$ and every $V$ selects at least six $V$. There is at mo
 If $j=0$ and $a=12$, denote the two outside highs by $p,q$ and let $m$ count the bare pairs within $V$. If all twelve $V$ were paired internally, every $V$ terminal could choose at most six $V$ and would need at least one grade-nine outside high. Both outside highs would have at most one high bare neighbor and at most seven low bare neighbors, making their grades at most eight. Hence $12-2m>0$. Write $d_p,d_q$ for the numbers of $V$ with mates $p,q$, respectively. If $d_p>0$, the exact twelve at one of those leaves contains $p$ and at least six $V$, hence exactly six $V$. It can choose at most one endpoint from each internal pair and none of the $d_p$ leaves at $p$. Thus $6\le m+d_q=12-m-d_p$. This gives $d_p\le6-m$, which also holds if $d_p=0$. The same holds at $q$. Since $d_p+d_q=12-2m$, both equal $6-m>0$.
 
 At the terminal of a leaf mated to $p$, selecting six $V$ leaves five omitted unmarked $V$ and hence shortage at least five. The deficit of $p$ is therefore at most one. It has grade nine and at most seven low spokes, so it has exactly seven low spokes and bare high degree two. The same holds at $q$. If $d_p=d_q=1$, the leftover high edge at each joins $p$ to $q$, yielding one four-vertex path and five independent pairs in the bare high graph. If $d_p=d_q=2$, both high degrees are spent on leaves, yielding two three-vertex paths and four independent pairs.
+
+**Two three-vertex paths and four pairs.** The centers $(9,7)$ are pure at independence twelve. Appending an ordinary nonbare neighbor to a bare nine gives a ten with at most three highs, and through eleven and twelve gives at most five and seven highs. The raw ceilings $62,75,88$ miss the respective local floors plus centered excess $70,80,89$. Every leaf is already pure and has a seven-high terminal that retains its mate and uses all three low-pair swaps.
+
+Apply the low-incidence constraints for this geometry to its leaf terminals. Each compulsory nonmate pair with no common high neighbor needs a common bare low, since an append otherwise fails the degree bound. A unique common low makes the other high private to that low. Three such private highs would replace the low and give an eleven with four highs, whose possible twelve successor has at most six highs and too little raw grade. A private pair must be kept in some seven-high terminal because reaching seven highs requires all three moves to introduce two highs. These constraints and the marked swap constraints give 620,925 variables and 2,185,185 clauses. Both CaDiCaL and Glucose find the formula unsatisfiable. [Incidence replay](Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py)
+
+```powershell
+python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical195 --independence 12
+python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py glucose42 --independence 12
+```
+
+**Four-vertex path and five pairs.** The two $(9,7)$ centers are pure by the same append bounds, and the leaf terminals have the same full XII rank. The incidence formula has 621,459 variables and 2,166,094 clauses. Both CaDiCaL and Glucose find it unsatisfiable. Hence twelve eight-spoke highs at maximum bare degree nine and ordinary independence twelve are excluded. The case of one isolated eight-spoke mark already gives at most ten eight-spoke leaves. [Four-vertex-path replay](Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py)
+
+```powershell
+python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical195 --independence 12 --shape one-path
+python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py glucose42 --independence 12 --shape one-path
+```
 
 **All fourteen eight-spoke highs have grade nine.** Choose one exact twelve at each mark. Its seven high choices pick one endpoint from every bare pair, including the mate of the mark itself. A chosen nonmate high shares exactly one bare low with the mark. Its own swap supplies one shared low because it is pure. All three discarded lows have exactly two chosen high contacts, namely their own two distinct entrants, since the terminal has zero noncenter excess. No retained low has a chosen high contact.
 
@@ -25478,7 +25512,7 @@ For each nonadjacent pair with a leaf and no common bare high neighbor, there mu
 
 The formula has 624,601 variables and 2,194,429 clauses. Both CaDiCaL 1.9.5 and Glucose 4.2 report UNSAT using `python-sat==1.9.dev15`. This excludes twelve eight-spoke highs. At maximum bare degree nine and ordinary independence thirteen, at most eleven highs have eight low bare neighbors. [Incidence replay](Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py)
 
-Run `python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical195` or the same command with `glucose42`. The source has SHA-256 `b8790e274eae1ce3b5ff1aea26c155c2a1136b2c9d0797473c3fda26e26600eb`.
+Run `python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical195` or the same command with `glucose42`.
 
 **Low coverage in the other eleven-eight-spoke projections.** In either disjoint-center graph, the bare high graph has independence nine. Choosing a center eliminates at least two of its leaves, so every nine-high independent support avoids all centers. A leaf attached to a center retains its mate at its own terminal and cannot use thirteen. Hence the attached leaves use exact twelve.
 
