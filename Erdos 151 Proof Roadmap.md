@@ -91,6 +91,31 @@ Here `all_orders_bound` names the theorem to establish. For a negative result, u
 
 The finite cardinality encoding in Lean generates one clause per subset above the bound and proves exactly when those clauses hold. It provides a computable encoding for small variable groups in a future graph-to-formula proof. [Lean cardinality encoding](Order67CardinalityCNF.lean)
 
+For the larger incidence formulas, Lean now verifies the numbered sequential encoder used by the replay. An assignment satisfying the signed, guarded cardinality requests extends to all auxiliary variables while preserving the primary assignment. The LRAT theorem turns a checked proof for the emitted clauses into an exclusion of the original plain clauses and cardinality requests. Lean matched every DIMACS clause in all five one- and two-isolate formulas without $(10,7)$ highs, and accepted the two-isolate one-pair LRAT directly from the encoded blueprint. The remaining case-specific step is to construct the primary assignment and discharge its written graph constraints inside Lean. [Sequential counter](Order67SequentialCNF.lean) · [Batch extension](Order67SequentialBatch.lean) · [LRAT implication](Order67SequentialLRAT.lean) · [Replay checker](Order67SequentialReplay.lean)
+
+For example, export the request stream for the two-isolate one-pair case from a Python session at the repository root.
+
+```python
+import json
+from pathlib import Path
+from Order67FourteenHighMaxTenSixMarksTwoIsolatesNoT import SixMarkNoTProjection
+
+projection = SixMarkNoTProjection(1)
+blueprint = {
+    "base": projection.variables.top,
+    "plain": projection.clauses,
+    "requests": [
+        {"input": literals, "bound": bound, "guard": guard}
+        for literals, bound, guard in projection.cardinality
+    ],
+}
+Path(".local/two-isolate-one-pair.json").write_text(
+    json.dumps(blueprint), encoding="utf-8"
+)
+```
+
+In the repository's Lean environment, build the sequential modules and pass the JSON, DIMACS and optional LRAT to `lean -j1 --run Order67SequentialReplay.lean` in that order. The comparison checks the header, every ordered clause and the absence of trailing lines. With an LRAT file, the checker reads the trace against the formula built directly from the blueprint.
+
 ## 7. Order 67 working frontier
 
 The written proof and its finite replays give a safe fourteen-set for an order-67 graph with at most thirteen high vertices under the listed packing and Ramsey inputs. Here a high vertex has at least six bare neighbors, and a bare edge lies in no ambient triangle. An order-67 counterexample therefore has at least fourteen high vertices. The conditional result and replay instructions are in the [order-67 manuscript](<Erdos 151 Order 67 Proof.md>).
@@ -205,6 +230,8 @@ With zero eight-spoke highs, the case with no $(9,7)$ high is closed in the writ
 With zero marks, ordinary independence twelve and maximum bare degree nine, there can be no $(9,7)$ high. At three, the exact eleven supports force an excess contradiction. At four through nine, reserving exclusive lows gives smaller physical incidence sets. At eight, written bounds exclude width-eight twelves, and the replay checks 35 all-eleven profiles and the width-seven profile. At nine, written arguments exclude every twelve, and reserving one exclusive low at each mark leaves at most 44 actual lows for the 51 all-eleven profiles. At ten through fourteen, the all-eleven and mixed terminal profiles contribute 778 additional certificates, all accepted by Lean. Together with the no-$(9,7)$ and eight-spoke exclusions, this rules out maximum bare degree nine at ordinary independence twelve with fourteen highs. The graph-to-formula reductions are written arguments. [Three-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-three-seven-spoke-degree-nine-highs>) · [Four-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-four-seven-spoke-degree-nine-highs>) · [Five-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-five-seven-spoke-degree-nine-highs>) · [Six-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-six-seven-spoke-degree-nine-highs>) · [Seven-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-seven-seven-spoke-degree-nine-highs>) · [Eight-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-eight-seven-spoke-degree-nine-highs>) · [Nine-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-nine-seven-spoke-degree-nine-highs>) · [Ten-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-ten-seven-spoke-degree-nine-highs>) · [Eleven-center proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-eleven-seven-spoke-degree-nine-highs>) · [Twelve through fourteen](<Erdos 151 Order 67 Proof.md#twelve-through-fourteen-seven-spoke-degree-nine-highs>) · [Lean reduction](Order67FourSevenSpokeReduction.lean) · [LRAT replay](Order67FourSevenSpokeLRAT.lean)
 
 At ordinary independence twelve and maximum bare degree ten, exactly six eight-spoke highs allows at most one bare high isolate. With three or more isolates the terminal budget excludes $(10,7)$ highs, while a leaf terminal requires one. The earlier six-isolate argument covers the all-isolate profile. At two isolates the rank and parity reductions force a $(10,7)$ count of zero or eight, and one LRAT certificate excludes eight. The zero-count case has three unsatisfiable incidence profiles whose LRAT certificates check in Lean. The graph-level overlap bound now follows in Lean from actual chains of private-pair swaps. [Six-mark isolate bound](<Erdos 151 Order 67 Proof.md#six-eight-spoke-highs-have-at-most-two-isolates-at-independence-twelve>) · [Two-isolate exclusion](<Erdos 151 Order 67 Proof.md#excluding-the-two-isolate-profile-at-six-marks>) · [Lean overlap theorem](Order67GraphTerminalOverlap.lean)
+
+At one isolate, a written argument excludes two leaf pairs. The zero- and one-pair cases without $(10,7)$ are excluded by two Lean-checked LRAT certificates. With a $(10,7)$ high and zero or one pair, the written restrictions leave five through seven $(10,7)$ highs. In both cases the $(0,5)$ terminal rank is ruled out. [Two-pair exclusion](<Erdos 151 Order 67 Proof.md#one-isolate-and-two-leaf-pairs-at-six-marks>) · [Zero-count exclusion](<Erdos 151 Order 67 Proof.md#one-isolate-without-type-107>) · [One-pair restrictions](<Erdos 151 Order 67 Proof.md#one-isolate-and-one-leaf-pair-with-type-107>) · [Zero-pair restrictions](<Erdos 151 Order 67 Proof.md#one-isolate-and-no-leaf-pair-with-type-107>)
 
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 

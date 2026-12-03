@@ -121,6 +121,55 @@ theorem ten_six_append_twelve_width_seven_impossible
   · omega
   · omega
 
+/-- At one isolated eight-spoke mark and five leaf marks, a full
+width-seven XII at a leaf chooses `i` isolates and `k` of its four peer
+leaves. The omitted-mark shortages and selected nonmark deficits give the
+stated marked budget. -/
+theorem leaf_twelve_row_rank_at_one_isolate {i k : Nat}
+    (hi : i ≤ 1) (hk : k ≤ 4)
+    (hBudget : 13 ≤ 6 + 3 * i + 2 * k) :
+    (i = 0 ∧ k = 4) ∨ (i = 1 ∧ k = 2) ∨
+    (i = 1 ∧ k = 3) ∨ (i = 1 ∧ k = 4) := by
+  omega
+
+/-- If there is no `(10,7)` nonmark, each selected grade-ten nonmark adds
+one deficit. The raw floor gives `i ≤ s`. In particular a row selecting
+the isolated mark and two peer leaves is impossible without that type. -/
+theorem leaf_twelve_no_t_row_rank_at_one_isolate {i k s : Nat}
+    (hi : i ≤ 1) (hk : k ≤ 4) (hRaw : i ≤ s)
+    (hBudget : 13 + s ≤ 6 + 3 * i + 2 * k) :
+    (i = 0 ∧ k = 4) ∨ (i = 1 ∧ k = 3) ∨ (i = 1 ∧ k = 4) := by
+  omega
+
+/-- A `(10,6)` centered width-seven XII with one isolated and five leaf
+marks, absent `(10,7)` nonmarks, selects all five leaves, no isolate and
+exactly two grade-ten nonmarks. `s ≤ 7-i-k` is the nonmark capacity, the raw
+floor is `2+i ≤ s`, and the marked packing budget is seven. -/
+theorem ten_six_twelve_no_t_rank_at_one_isolate {i k s : Nat}
+    (hi : i ≤ 1) (hk : k ≤ 5) (hWidth : i + k ≤ 7)
+    (hTens : s ≤ 7 - i - k) (hRaw : 2 + i ≤ s)
+    (hBudget : 14 + s ≤ 3 * i + 2 * k + 7) :
+    i = 0 ∧ k = 5 ∧ s = 2 := by
+  omega
+
+/-- An independent append to the bare ten of a `(10,6)` center leaves
+at least five old low neighbors in a one-move XII successor, giving the
+stronger raw floor and marked budget six. A width-seven successor is then
+impossible in the no-`(10,7)` one-isolate setting. -/
+theorem ten_six_append_twelve_no_t_impossible_at_one_isolate {i k s : Nat}
+    (_hi : i ≤ 1) (hk : k ≤ 5) (hWidth : i + k ≤ 7)
+    (hTens : s ≤ 7 - i - k) (hRaw : 3 + i ≤ s)
+    (hBudget : 14 + s ≤ 3 * i + 2 * k + 6) : False := by
+  omega
+
+/-- The width-seven XII at a `(10,7)` center has three possible mark
+profiles at one isolate, subject to the raw and marked bounds shown. -/
+theorem ten_seven_twelve_rank_at_one_isolate {i k : Nat}
+    (hi : i ≤ 1) (hk : k ≤ 5) (hRaw : 2 * i + k ≤ 5)
+    (hBudget : 14 ≤ 6 + 3 * i + 2 * k) :
+    (i = 0 ∧ k = 4) ∨ (i = 0 ∧ k = 5) ∨ (i = 1 ∧ k = 3) := by
+  omega
+
 /-- With seven $(10,7)$ highs and one other nonmark, the degree and shortage
 counts force one leaf attachment to the seven and three to the nonmark. -/
 theorem leaf_attachments_at_seven_ten_seven_spoke

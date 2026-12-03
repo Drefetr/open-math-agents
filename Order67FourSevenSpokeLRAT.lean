@@ -89,6 +89,9 @@ private def sixMarksTwoIsolatesAllTProfiles : List (String × Nat) :=
 private def sixMarksTwoIsolatesNoTProfiles : List (String × Nat) :=
   [("six-marks-two-isolates-no-t", 3)]
 
+private def sixMarksOneIsolateNoTProfiles : List (String × Nat) :=
+  [("six-marks-one-isolate-no-t", 2)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
@@ -112,6 +115,7 @@ def main (args : List String) : IO Unit := do
     | ["--four-spoke-t", folder] => pure (folder, fourSpokeTProfiles)
     | ["--six-marks-two-isolates-all-t", folder] => pure (folder, sixMarksTwoIsolatesAllTProfiles)
     | ["--six-marks-two-isolates-no-t", folder] => pure (folder, sixMarksTwoIsolatesNoTProfiles)
+    | ["--six-marks-one-isolate-no-t", folder] => pure (folder, sixMarksOneIsolateNoTProfiles)
     | _ => throw (IO.userError "Expected an optional mark-count flag and a certificate directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0

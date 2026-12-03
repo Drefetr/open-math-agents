@@ -1,0 +1,72 @@
+{
+  "checkout_head": "39ea961235af616673983963620908f0054df572",
+  "sources": [
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksOneIsolateNoT.py",
+      "bytes": 11583,
+      "sha256": "662b26ebf810f821cda43f9e20243e15ea6246429f7925e24f9848b2188f2aa0",
+      "git_blob": "84b4fc18ecb1f3728f2539e232a0afa57a58aae9"
+    },
+    {
+      "file": "Order67FourteenHighDegreeNineFourSevenSpokes.py",
+      "bytes": 12754,
+      "sha256": "35284f7c435f902af3e8dde0899d4ba6c6f63a3a77dfc17f859d78a3b7a4653e",
+      "git_blob": "b152ccbab6640682ed4c5f15bf108151a6be14e2"
+    },
+    {
+      "file": "Order67FourSevenSpokeLRAT.lean",
+      "bytes": 6210,
+      "sha256": "24ae3859f20aa1772cee7ff15e9100fb335f124578ca673f68a8c7623b58aeb7",
+      "git_blob": "9962d634c0505d820d74e086e300c4f18a658d16"
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "python-sat": "1.9.dev15",
+    "cadical": "2.1.2",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "computed": 2,
+  "written": 1,
+  "formula_regeneration": "byte-for-byte from the listed sources",
+  "cases": [
+    {
+      "marked_pairs": 0,
+      "D_rows_included": true,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 355742,
+      "clauses": 746631,
+      "formula": {
+        "file": "six-marks-one-isolate-no-t-00.cnf",
+        "bytes": 18640072,
+        "sha256": "8470fa49e0ed9c5a294d5af2b95c6a394a9b9745c6467fb8e5b938b595c9151c"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-no-t-00.lrat",
+        "bytes": 1049064932,
+        "sha256": "4bb2b048af1cce3606405b296bbc0e28a3481d5477b3401105702b9b5dadc7ea"
+      }
+    },
+    {
+      "marked_pairs": 1,
+      "D_rows_included": false,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 46575,
+      "clauses": 98744,
+      "formula": {
+        "file": "six-marks-one-isolate-no-t-01.cnf",
+        "bytes": 2033097,
+        "sha256": "4e8e2554a02e03e848c77ea0173e4da059a9818e6bf499e9ff8738aa53dac569"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-no-t-01.lrat",
+        "bytes": 51695353,
+        "sha256": "45094baa4c5c559c3569033f5c97bf418131e8b954d483605e7353c35df3338d"
+      }
+    },
+    {
+      "marked_pairs": 2,
+      "exclusion": "written singleton leaf width bound"
+    }
+  ]
+}
