@@ -139,20 +139,19 @@ theorem ordinary_terminal_no_shared_old_of_three_high_crossings {I K H : Finset 
   change bareContacts G (K ∩ H) y + 1 ≤ bareContacts G K y at hCard
   omega
 
-/-- A pure vertex that cannot append to an independent old set has a bare
-neighbor in it. If it misses the old highs, that neighbor is low. -/
-theorem bare_shared_old_low_of_no_append {I H : Finset (Fin n)} {y : Fin n}
+/-- A low-good vertex that cannot append to an independent old set shares a
+bare low with its center whenever it misses the old highs ordinarily. -/
+theorem bare_shared_old_low_of_no_append_and_high_misses {I H : Finset (Fin n)} {y : Fin n}
     (hInd : G.IsIndepSet I) (hNoAppend : ¬ G.IsIndepSet (insert y I : Finset (Fin n)))
-    (hPure : ∀ z, G.Adj y z → Bare G y z)
-    (hMissHigh : ∀ z ∈ I ∩ H, ¬ Bare G y z) :
+    (hLowGood : ∀ z ∉ H, G.Adj y z → Bare G y z)
+    (hMissHigh : ∀ z ∈ I ∩ H, ¬ G.Adj y z) :
     ∃ a ∈ I, a ∉ H ∧ Bare G y a := by
   by_contra! hNoLow
   have hMiss (a : Fin n) (ha : a ∈ I) : ¬ G.Adj y a := by
     intro hAdj
-    have hBare := hPure a hAdj
     by_cases haHigh : a ∈ H
-    · exact hMissHigh a (mem_inter.mpr ⟨ha, haHigh⟩) hBare
-    · exact hNoLow a ha haHigh hBare
+    · exact hMissHigh a (mem_inter.mpr ⟨ha, haHigh⟩) hAdj
+    · exact hNoLow a ha haHigh (hLowGood a haHigh hAdj)
   apply hNoAppend
   intro u hu v hv hNe hAdj
   change u ∈ insert y I at hu
@@ -166,6 +165,20 @@ theorem bare_shared_old_low_of_no_append {I H : Finset (Fin n)} {y : Fin n}
     · subst v
       exact hMiss u huOld hAdj.symm
     · exact hInd huOld hvOld hNe hAdj
+
+/-- For a pure vertex an ordinary miss can be read from the bare high graph. -/
+theorem bare_shared_old_low_of_no_append {I H : Finset (Fin n)} {y : Fin n}
+    (hInd : G.IsIndepSet I) (hNoAppend : ¬ G.IsIndepSet (insert y I : Finset (Fin n)))
+    (hPure : ∀ z, G.Adj y z → Bare G y z)
+    (hMissHigh : ∀ z ∈ I ∩ H, ¬ Bare G y z) :
+    ∃ a ∈ I, a ∉ H ∧ Bare G y a :=
+  bare_shared_old_low_of_no_append_and_high_misses hInd hNoAppend (fun z _ => hPure z)
+    (fun z hz hAdj => hMissHigh z hz (hPure z hAdj))
+
+/-- Two vertices with a common bare neighbor are ordinarily nonadjacent. -/
+theorem ordinary_nonadjacent_of_common_bare_neighbor {w y z : Fin n}
+    (hwy : Bare G w y) (hwz : Bare G w z) : ¬ G.Adj y z :=
+  fun hyz => hwy.2 ⟨z, hwz.1.symm, hyz.symm⟩
 
 /-- An omitted pure vertex receiving three or more high crossings in an
 otherwise exact saturated two-swap row must meet one of its old highs. -/
@@ -260,5 +273,30 @@ theorem ordinary_terminal_forced_discard_pair_low_excess {I K H R : Finset (Fin 
   have hb : b ∈ (univ \ H) \ R := mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨mem_univ _, hbLow⟩, hbOut⟩
   have hExcess := single_le_sum (f := fun l => bareContacts G R l - 2) (fun _ _ => Nat.zero_le _) hb
   omega
+
+/-- The discarded-low obstruction applies to a low-good omitted high once
+its ordinary misses at all old highs have been established. Its common low
+with the source follows from the absence of an independent append. -/
+theorem ordinary_terminal_forced_discard_pair_low_excess_of_no_append
+    {I K H R : Finset (Fin n)} {x y u v : Fin n}
+    (hChain : OrdinaryEnlargementChain G I K 2)
+    (hGain : (K ∩ H).card = (I ∩ H).card + 4)
+    (hOld : ∀ l ∈ I, Bare G x l)
+    (hNoAppend : ¬ G.IsIndepSet (insert y I : Finset (Fin n)))
+    (hYGood : ∀ l ∉ H, G.Adj y l → Bare G y l)
+    (hHighMiss : ∀ l ∈ I ∩ H, ¬ G.Adj y l)
+    (hu : u ∈ K \ I) (hv : v ∈ K \ I) (huv : u ≠ v)
+    (hyu : Bare G y u) (hyv : Bare G y v) (hCap : bareContacts G K y ≤ 2)
+    (huGood : ∀ l ∉ H, G.Adj u l → Bare G u l)
+    (hvGood : ∀ l ∉ H, G.Adj v l → Bare G v l)
+    (hSourceOut : x ∉ K) (hReceiver : G.IsIndepSet R) (hxR : x ∈ R) (huR : u ∈ R) (hvR : v ∈ R) :
+    1 ≤ ∑ l ∈ (univ \ H) \ R, (bareContacts G R l - 2) := by
+  have hInd : G.IsIndepSet I := by
+    intro a ha b hb _ hab
+    exact (hOld a ha).2 ⟨b, (hOld b hb).1.symm, hab.symm⟩
+  obtain ⟨a, ha, _, hya⟩ := bare_shared_old_low_of_no_append_and_high_misses
+    hInd hNoAppend hYGood hHighMiss
+  exact ordinary_terminal_forced_discard_pair_low_excess hChain hGain hOld ha hya hu hv huv
+    hyu hyv hCap huGood hvGood hSourceOut hReceiver hxR huR hvR
 
 end Erdos151.Order67
