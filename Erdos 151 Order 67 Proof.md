@@ -4,6 +4,8 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most ten highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+
 ## Inputs from the written frontier
 
 Assume for contradiction $\beta(G)\le13$. The ambient degree bound is 13 since every open neighborhood is safe. The predecessor results give $9\le\alpha(G)\le13$. For maximum ordinary independent sets of sizes 10 through 13, the respective bare-degree sums are at least 54, 69, 82 and 95. A maximal ordinary independent nine-set has bare-degree sum at least 42 by the basic packing check. [Independence bound](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/notebook/ed151-independent-alpha9.md) · [Predecessor packing proof](https://github.com/Ed721/open-math-agents/blob/8c4952e8c7c9491a5db3fcabafb497442c21727d/research/erdos151/handoff/ed151-n67-bare-packing/README.md)
@@ -22416,7 +22418,7 @@ Consequently width ten is impossible when every eight-spoke high is a bare high 
 
 #### Leaf purity and terminal widths at maximum bare degree ten
 
-Let there be fourteen highs, ordinary independence thirteen and maximum bare degree ten. Each eight-spoke leaf $V=(9,8)$ is pure and its bare nine dominates the graph after deleting the mark. In fact its eight bare lows dominate the lows, since a missed low would give nine independent lows. Suppose a high misses its bare nine ordinarily. Appending it gives a ten of width at most two. The ceilings 60 and 75 at X and XI fail the centered floors 70 and 80. At XII the chain retains at least six old lows and at least seven old vertices in total. Its width is at most six and its deficit $\Delta=\sum(8-c)$ satisfies $\Delta\le4+t-r\le t-2$. Each selected high has grade at most $9+(8-c)$ because $(10,8)$ is excluded. Hence the raw cap $60+4t+\Delta$ is at most 88, below centered floor 89. A XIII retains at least five old lows and six old vertices, so $\Delta\le t-7$ and $t\le8$. The raw cap is then at most 98, below centered floor 99. Thus even a missed high cannot append. An ordinary nonbare neighbor of $V$ would miss its entire bare neighborhood and give one of these excluded appends.
+Let there be fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree ten. Each eight-spoke leaf $V=(9,8)$ is pure and its bare nine dominates the graph after deleting the mark. In fact its eight bare lows dominate the lows, since a missed low would give nine independent lows. Suppose a high misses its bare nine ordinarily. Appending it gives a ten of width at most two. The ceilings 60 and 75 at X and XI fail the centered floors 70 and 80. At XII the chain retains at least six old lows and at least seven old vertices in total. Its width is at most six and its deficit $\Delta=\sum(8-c)$ satisfies $\Delta\le4+t-r\le t-2$. Each selected high has grade at most $9+(8-c)$ because $(10,8)$ is excluded. Hence the raw cap $60+4t+\Delta$ is at most 88, below centered floor 89. A XIII retains at least five old lows and six old vertices, so $\Delta\le t-7$ and $t\le8$. The raw cap is then at most 98, below centered floor 99. Thus even a missed high cannot append. An ordinary nonbare neighbor of $V$ would miss its entire bare neighborhood and give one of these excluded appends.
 
 The same bound makes $(10,7)$ pure. An extra ordinary neighbor appended to its bare ten gives an XI of width at most four, with raw at most 75 against 82. Its XII retains at least six old lows and has width at most six, again giving raw at most 88 against centered floor 91. Its XIII retains at least five old lows and has width at most eight, giving raw at most 98 against centered floor 101. At a $(10,6)$ the same calculation for an extra ordinary low has the same width bounds. The loss of one retained low in the estimate raises the raw ceilings at XII and XIII only to 89 and 99, respectively. Thus $(10,6)$ is low-good.
 
@@ -22586,7 +22588,7 @@ The two-isolate exclusion and the three leaf profiles exhaust the two-mark case.
 
 #### Excluding twelve or more eight-spoke highs at maximum bare degree ten
 
-Assume the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen and maximum bare degree ten. Each high with eight low bare neighbors is a leaf $V=(9,8)$ or isolate $J=(8,8)$ in the bare high graph. Write $m$ for their total count and $W$ for the other $14-m$ highs. Suppose $m=12$ or $13$. Then $W$ has at most two vertices, so some grade-ten $p\in W$ has an attached $V$, since it has at least three bare high neighbors.
+Assume the order-67 packing hypotheses with fourteen highs, ordinary independence twelve or thirteen, and maximum bare degree ten. Each high with eight low bare neighbors is a leaf $V=(9,8)$ or isolate $J=(8,8)$ in the bare high graph. Write $m$ for their total count and $W$ for the other $14-m$ highs. Suppose $m=12$ or $13$. Then $W$ has at most two vertices, so some grade-ten $p\in W$ has an attached $V$, since it has at least three bare high neighbors.
 
 **Leaf ranks and mate counts**
 
@@ -22606,7 +22608,7 @@ Let $\epsilon\in\{0,1\}$ indicate the bare edge $pq$, and let $d_p,d_q$ be their
 
 **The center XIII and discarded low witnesses**
 
-From the bare ten of $p$, the respective high widths at X through XIII are at most $3,5,7,9$. The raw bound is at most $5n+4t+1$, as $p$ is omitted and only $q$ can have grade ten. The chain retains at least $20-n$ old vertices, so the centered floors exclude X through XII and XIII through width eight. Its XIII therefore selects nine highs by three pair swaps, keeping its three old highs and four old lows.
+From the bare ten of $p$, the respective high widths at X through XIII are at most $3,5,7,9$. The raw bound is at most $5n+4t+1$, as $p$ is omitted and only $q$ can have grade ten. The chain retains at least $20-n$ old vertices, so the centered floors exclude X through XII and XIII through width eight. This excludes independence twelve. At independence thirteen the terminal selects nine highs by three pair swaps, keeping its three old highs and four old lows.
 
 If $\epsilon=1$, the bare high graph has independence number eight. Its component on $p,q$ and their four leaves has independence four, and each of the four bare pairs contributes one. This contradicts width nine. Consequently $\epsilon=0$: there are two disjoint three-leaf stars and three disjoint leaf pairs. Any support choosing one of the centers has width at most seven, so the XIII at $p$ selects all six attached leaves and one endpoint of each pair. The four retained lows give raw at most 101, and the centered excess five at $p$ and excess one from the three high contacts at $q$ use the full allowance against floor 95. In particular this XIII has no bare excess at any low.
 
@@ -22618,7 +22620,7 @@ Take such a low $l$, bare adjacent to $p,w,e$. It cannot see another endpoint ch
 
 At the XII of $w$ the opposite center $p$ has three selected high contacts, so $l$ cannot be retained there without exceeding its full raw allowance. It is therefore a discarded old low of $w$, and must witness two entrants. The possible entrants are the three children of $p$ and three internal endpoints, since $w$ retains its old high mate $q$. Yet $l$ can see none of those children and only the endpoint $e$ among all internal endpoints. This contradicts the requisite pair. Thus $m=12$ is excluded.
 
-The case $m=14$ has maximum bare degree at most nine. Together, the exclusions give at most eleven eight-spoke highs at maximum bare degree ten and ordinary independence thirteen. The all-isolate case is already stronger.
+The case $m=14$ has maximum bare degree at most nine. Together, the exclusions give at most eleven eight-spoke highs at maximum bare degree ten and ordinary independence twelve or thirteen. The all-isolate case is already stronger.
 
 #### Excluding eleven eight-spoke highs at maximum bare degree ten
 
@@ -25311,6 +25313,16 @@ python -BS Order67FourteenHighMaxTenThreeSpokesDistinctMates.py --audit
 
 This closes ordinary independence thirteen with fourteen high vertices. The earlier degree exclusions leave maximum bare degree ten and the packing floor requires eight-spoke highs. All permitted counts and mate distributions at that degree are now excluded.
 
+#### Eleven eight-spoke highs at independence twelve and maximum bare degree ten
+
+Use the same triangle-free geometry and exact label domains as in the [eleven-mark replay for independence thirteen](#excluding-eleven-eight-spoke-highs-at-maximum-bare-degree-ten). The all-isolate case already gives at most three marks. The remaining shapes include an eight-spoke leaf and have a possible grade-ten label among their three nonmarks.
+
+Restrict every marked terminal to orders IX through XII and test a maximum twelve. All retention and crossing bounds from the independence-thirteen replay still apply. Of the 959 geometries, all pass the optimistic maximum and isolate tests, and just eleven admit optimistic terminals at every leaf. Across those eleven there are 22 choices of a fixed grade-ten vertex. At every choice the exact-center rank tests empty at least one domain before joint overlap is needed. Together with the exclusion of twelve or more marks, this gives at most ten eight-spoke highs at independence twelve and maximum bare degree ten. [Eleven-mark replay](Order67FourteenHighMaxTenElevenEightSpokes.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenElevenEightSpokes.py --independence 12
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
@@ -25339,7 +25351,7 @@ At the terminal of a leaf mated to $p$, selecting six $V$ leaves five omitted un
 
 **All fourteen eight-spoke highs have grade nine.** Choose one exact twelve at each mark. Its seven high choices pick one endpoint from every bare pair, including the mate of the mark itself. A chosen nonmate high shares exactly one bare low with the mark. Its own swap supplies one shared low because it is pure. All three discarded lows have exactly two chosen high contacts, namely their own two distinct entrants, since the terminal has zero noncenter excess. No retained low has a chosen high contact.
 
-There must be at least three distinct high supports in the family. One support cannot pick the required mates at both ends of any pair. If there are two supports, they must differ on every pair for the same reason, so they partition the fourteen highs into sets $P,Q$ of size seven. Each mark in one part chooses the whole other part. A physical low with bare contacts into both parts has exactly two contacts in each. Indeed at a mark in $P$ it is a discarded bare low witnessing two entrants in $Q$, and the reverse also holds. Such a mask accounts for four cross-part pairs, none of which is a bare high pair. All $7^2-7=42$ cross-part nonmate pairs have exactly one common low as above. These 42 pairs cannot be partitioned into counts of four.
+There must be at least three distinct high supports in the family. One support cannot pick the required mates at both ends of any pair. If there are two supports, they must differ on every pair for the same reason, so they partition the fourteen highs into sets $P,Q$ of size seven. Each mark in one part chooses the whole other part. A physical low with bare contacts into both parts has exactly two contacts in each. Indeed at a mark in $P$ it is a discarded bare low witnessing two entrants in $Q$, and the reverse also holds. Such a mask accounts for four cross-part pairs, none of which is a bare high pair. All $7^2-7=42$ cross-part nonmate pairs have exactly one common low as above. These 42 pairs cannot be partitioned into counts of four. [Lean cross-pair count](Order67TerminalOverlap.lean)
 
 If there are exactly three distinct supports, at each bare pair one orientation occurs once among the three supports and its opposite occurs twice. Record the index of the support with the minority orientation, and let $a_i$ count pairs of index $i$. The mark on the majority endpoint of a pair of index $i$ must use the support of index $i$, as only it chooses that mark's mate. For distinct indices $i,j$, if $a_j>0$, any mark using support $i$ chooses such a mark using support $j$. The two supports must then differ on at least four bare pairs. In fact any shared high is an entrant at the chosen mark, since its old mate is barred by choosing that mark. The three low-pair swaps and zero off-center allowance permit at most three such shared highs. For ${i,j,k}={1,2,3}$ the difference count is $7-a_k$. For every $k$ at least one of the other two indices has a positive count, since otherwise their supports would be identical. Thus $a_k\le3$ for all $k$, and $\sum_i a_i=7$ leaves only the multisets $(3,3,1)$ and $(3,2,2)$.
 
@@ -25350,6 +25362,21 @@ A physical low mask has size at most five and can contain at most one endpoint o
 Every nonmate pair shares a low. Otherwise the second high ordinarily misses the first mark's bare nine, because all marks are pure and it misses the first mark's mate. An append and its possible successors through twelve have raw caps 58, 71 and 84, below the respective floors with centered excess. If one mark chooses the other, there is exactly one common low, by the unique low witness of the nonmate entrant. For a pair with the second mark omitted, at most one shared low can be retained at the first mark because that other mark's mate is selected. Finally, every high transversal choosing one from each bare pair is ordinarily independent. Among the old eight lows of any high outside that transversal, at most five can miss all selected highs. Six would append to make an ordinary independent thirteen.
 
 The replay imposes these necessary constraints on the low masks. It allows singleton multiplicities and at most 53 nonempty masks, counting copies. Both solvers reject all 36 normalized families. Hence if a family uses exactly three high supports, their minority sizes are $(3,3,1)$. [Three-support replay](Order67FourteenHighTwelveAllLeafSupports.py)
+
+**Forced low masks in the $(3,3,1)$ profile.** Name the three supports $A,B,C$, with $C$ the minority on just one pair. Write $u_i,u_i'$ for the majority and minority endpoints on the three pairs with minority index $A$. Use $v_j,v_j'$ for the pairs with index $B$, and $w,w'$ for the pair with index $C$. Thus $u_i$ uses $A$, $v_j$ uses $B$, and $w$ uses $C$. In particular $A$ contains all $u_i',v_j,w$, $B$ contains all $u_i,v_j',w$, and $C$ contains all $u_i,v_j,w'$.
+
+At $w$ the six entrants are the three $u_i$ and three $v_j$. Each discarded low contains one of each, since two $v_j$ together with $w$ exceed the allowance at $A$, and two $u_i$ together with $w$ exceed it at $B$. Thus the three swaps give a matching. Relabel the $v_j$ so it joins equal indices. The discarded masks at $w$ are exactly $\{w,u_i,v_i\}$. The contact cap for $C$ bars any further member of $C$, and the contact caps for $A$ and $B$ bar every $u_i'$ and $v_j'$.
+
+Take $i\ne j$. The marks $u_i,v_j$ choose each other, so their unique common low is discarded in both terminals. It misses $w$ because the unique lows for $u_i,w$ and $v_j,w$ lie in the matching. Its two contacts into $C$ bar every further member of $C$. The second contacts into $A$ and $B$ are therefore some $u_k'$ with $k\ne i$ and some $v_\ell'$ with $\ell\ne j$. The mask is exactly $\{u_i,v_j,u_k',v_\ell'\}$. In each fixed row $i$, the two such lows use the two available $k$ once each, since no entrant appears in two swaps. In each fixed column $j$, they use the two available $\ell$ once each. This determines three exact three-element masks and the form of six exact four-element masks.
+
+The five retained lows at $w$ contain only $w$ and possibly one $u_i'$ and one $v_j'$. Each of these six minority endpoints occurs once among the retained lows: it needs a common low with $w$, and its selected mate leaves capacity for at most one such contact. If $z$ of the five masks contain both minority endpoints, then $1\le z\le3$, with $6-2z$ two-element masks and $z-1$ singleton masks. Each $u_i'$ using $B$ must lie in a three-element mask because its support contains $w$ and must have two contacts at a discarded low. Likewise each $v_j'$ using $A$ must lie in a three-element mask.
+
+The previous incidence test alone permits this profile. Both solvers find a feasible low-mask assignment in each of the 32 normalized families for $(3,3,1)$. Those assignments encode high contacts and the one-mark transversal tests. The ordinary edges among lows and the full safe-set constraints remain to be accounted for. [Three-support replay](Order67FourteenHighTwelveAllLeafSupports.py)
+
+```powershell
+python -B Order67FourteenHighTwelveAllLeafSupports.py cadical195 --profile 3-3-1
+python -B Order67FourteenHighTwelveAllLeafSupports.py glucose42 --profile 3-3-1
+```
 
 **If there is no $V$, then $j\le8$.** Suppose $j\ge9$. All eight-spoke highs have type $J$ and are bare-isolated among highs. In any independent set let $k$ count chosen $J$ and let $\delta=\sum(7-c)$ over the other chosen highs. The effective cap at order $n$ is
 \[

@@ -4,6 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Card
 
 /-! Shared-choice and discarded-low obstructions for the order-67 terminals. -/
@@ -567,5 +568,37 @@ theorem three_neighborhood_pair_unions_eq {V : Type*} [DecidableEq V]
       (union_subset subset_union_left hCoverC),
     Subset.antisymm (union_subset hCoverA subset_union_left)
       (union_subset subset_union_right hCoverC)⟩
+
+/-- If every required cross pair has a unique witness among low neighborhoods
+with two contacts on each side, the number of cross pairs is a multiple of four. -/
+theorem four_dvd_cross_pairs {H L : Type*} [DecidableEq H] [DecidableEq L]
+    (lows : Finset L) (required : Finset (H × H)) (left right : L → Finset H)
+    (hLeft : ∀ l ∈ lows, (left l).card = 2)
+    (hRight : ∀ l ∈ lows, (right l).card = 2)
+    (hSubset : ∀ l ∈ lows, (left l).product (right l) ⊆ required)
+    (hCover : ∀ p ∈ required, ∃! l, l ∈ lows ∧ p ∈ (left l).product (right l)) :
+    4 ∣ required.card := by
+  let covered : L → Finset (H × H) := fun l => (left l).product (right l)
+  have hUnion : lows.biUnion covered = required := by
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨l, hl, hin⟩ := mem_biUnion.mp hp
+      exact hSubset l hl hin
+    · intro hp
+      obtain ⟨l, ⟨hl, hin⟩, _⟩ := hCover p hp
+      exact mem_biUnion.mpr ⟨l, hl, hin⟩
+  have hDisjoint : (↑lows : Set L).PairwiseDisjoint covered := by
+    intro l hl k hk hne
+    apply disjoint_left.mpr
+    intro p hp hp'
+    have hRequired := hSubset l hl hp
+    obtain ⟨_, _, hUnique⟩ := hCover p hRequired
+    exact hne ((hUnique l ⟨hl, hp⟩).trans (hUnique k ⟨hk, hp'⟩).symm)
+  refine ⟨lows.card, ?_⟩
+  rw [← hUnion, card_biUnion hDisjoint]
+  have hCard (l : L) (hl : l ∈ lows) : (covered l).card = 4 := by
+    simp [covered, card_product, hLeft l hl, hRight l hl]
+  rw [sum_const_nat hCard, Nat.mul_comm]
 
 end Erdos151.Order67

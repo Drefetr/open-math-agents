@@ -1,5 +1,6 @@
 """High projection and directed overlap for eleven eight-spoke highs."""
 
+import argparse
 from collections import Counter
 from itertools import permutations, product
 from pathlib import Path
@@ -26,6 +27,13 @@ EXPECTED_COUNTS = {
     "refined": 14,
     "labels": 273,
     "local": 14,
+}
+EXPECTED_TWELVE = {
+    "shapes": 959,
+    "maximum": 959,
+    "isolates": 959,
+    "leaves": 11,
+    "grade_ten_roots": 22,
 }
 EXPECTED_FAMILIES = (
     ((0, 0, 0), (1, 3, 3), 2, 0, (7, 7, 7)),
@@ -107,7 +115,7 @@ def tight_domains(shape, domains, mark_lows, first_leaves):
         domains = res
 
 
-def screen_geometry(record, counts):
+def screen_geometry(record, counts, *, independence=13):
     graph, memberships, pairs, isolated, degrees = record
     counts["shapes"] += 1
     adj = explicit_adjacency(graph, memberships, pairs)
@@ -115,7 +123,7 @@ def screen_geometry(record, counts):
     mark_lows = (8,) * (len(adj) - outside_count)
     caps = tuple(min(7, 10 - h) for h in degrees)
     top = caps + mark_lows
-    shape = HighProjection(adj, 13, isolate_count=isolated, upper_lows=top)
+    shape = HighProjection(adj, independence, isolate_count=isolated, upper_lows=top)
     first_leaves = tuple(
         outside_count + sum(memberships[:i]) for i, x in enumerate(memberships) if x
     )
@@ -156,7 +164,7 @@ def possible_append(shape, mark, lows, *, high=False):
     """Relax the identity of one independent append and test the terminal ranks."""
     h = shape.degrees[mark]
     c = lows[mark]
-    for n in range(max(9, h + c + 1), 14):
+    for n in range(max(9, h + c + 1), shape.order + 1):
         moves = n - h - c - 1
         for support, t, base, excess, _, crosses, top in shape.contexts:
             if support & (1 << mark):
@@ -253,17 +261,19 @@ def overlap_search(record):
     return low_good.bit_count(), nodes, rejects, accepted
 
 
-def replay():
+def replay(independence):
     counts = Counter()
     seen = set()
     for geometry in allowed_geometries():
-        seen.update(screen_geometry(geometry, counts))
+        seen.update(screen_geometry(geometry, counts, independence=independence))
         HighProjection.patterns.cache_clear()
-    if dict(counts) != EXPECTED_COUNTS:
+    expected_counts = EXPECTED_TWELVE if independence == 12 else EXPECTED_COUNTS
+    expected_families = () if independence == 12 else EXPECTED_FAMILIES
+    if dict(counts) != expected_counts:
         raise ValueError(f"Unexpected rank census: {counts}")
-    if tuple(sorted(seen)) != EXPECTED_FAMILIES:
+    if tuple(sorted(seen)) != expected_families:
         raise ValueError(f"Unexpected typed projections: {seen}")
-    print("rank census:", dict(counts), flush=True)
+    print("rank census:", dict(counts), "unique typed:", len(seen), flush=True)
     for record in sorted(seen):
         distinct_good, nodes, rejects, accepted = overlap_search(record)
         print(record, (distinct_good, nodes, rejects, accepted), flush=True)
@@ -272,4 +282,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
+    replay(parser.parse_args().independence)

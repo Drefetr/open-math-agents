@@ -1,7 +1,8 @@
-"""Test the three-support (3,2,2) orientation case for fourteen pure eight-spoke leaves."""
+"""Check low-mask feasibility for three supports at fourteen pure eight-spoke leaves."""
 
 import argparse
 from itertools import combinations, product
+from math import prod
 
 from pysat.card import CardEnc
 from pysat.formula import IDPool
@@ -10,7 +11,7 @@ from pysat.solvers import Solver
 
 HIGHS = tuple(range(14))
 PAIRS = tuple((v, v + 1) for v in range(0, 14, 2))
-GROUP_SIZES = (3, 2, 2)
+PROFILES = {"3-2-2": (3, 2, 2), "3-3-1": (3, 3, 1)}
 
 
 def mask(vertices):
@@ -22,17 +23,17 @@ LOW_MASKS = tuple(mask(picks) for size in range(2, 6)
                   for pairs in combinations(PAIRS, size) for picks in product(*pairs))
 
 
-def support_families():
+def support_families(group_sizes):
     """Normalize endpoint labels and permute pairs within each minority group."""
-    groups = tuple(group for group, size in enumerate(GROUP_SIZES) for _ in range(size))
+    groups = tuple(group for group, size in enumerate(group_sizes) for _ in range(size))
     orientations = tuple(mask(2 * pair + int(group == minority)
                               for pair, minority in enumerate(groups))
-                         for group in range(len(GROUP_SIZES)))
-    for first_counts in product(*(range(size + 1) for size in GROUP_SIZES)):
+                         for group in range(len(group_sizes)))
+    for first_counts in product(*(range(size + 1) for size in group_sizes)):
         supports = []
         for pair, minority in enumerate(groups):
-            other_groups = tuple(group for group in range(len(GROUP_SIZES)) if group != minority)
-            offset = pair - sum(GROUP_SIZES[:minority])
+            other_groups = tuple(group for group in range(len(group_sizes)) if group != minority)
+            offset = pair - sum(group_sizes[:minority])
             other = other_groups[int(offset >= first_counts[minority])]
             supports.extend((orientations[minority], orientations[other]))
         yield tuple(supports)
@@ -80,19 +81,25 @@ def test_family(supports, solver):
     return solver.solve()
 
 
-def replay(backend):
+def replay(backend, profile):
+    group_sizes = PROFILES[profile]
+    expected = prod(size + 1 for size in group_sizes)
+    expected_sat = profile == "3-3-1"
     tested = 0
-    for supports in support_families():
+    for supports in support_families(group_sizes):
         with Solver(name=backend) as solver:
-            if test_family(supports, solver):
-                raise ValueError(f'Feasible low-mask projection for {supports}')
+            if test_family(supports, solver) != expected_sat:
+                raise ValueError(f'Unexpected low-mask feasibility for {supports}')
         tested += 1
-    if tested != 36:
-        raise ValueError(f'Expected 36 labeled families, found {tested}')
-    print(f'{backend} UNSAT on all {tested} support families')
+    if tested != expected:
+        raise ValueError(f'Expected {expected} labeled families, found {tested}')
+    outcome = "SAT" if expected_sat else "UNSAT"
+    print(f'{backend} {outcome} on all {tested} support families in profile {profile}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('solver', choices=('cadical195', 'glucose42'))
-    replay(parser.parse_args().solver)
+    parser.add_argument('--profile', choices=PROFILES, default='3-2-2')
+    args = parser.parse_args()
+    replay(args.solver, args.profile)
