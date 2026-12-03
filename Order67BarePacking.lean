@@ -403,6 +403,41 @@ theorem thirteen_eight_spoke_excess_budget {I H : Finset (Fin n)}
     (S.filter fun x => bareContacts G (univ \ H) x = 8).card
   omega
 
+/-- A discarded low witnessing two marked entrants spends excess on each
+grade-ten source it serves and at least one third per marked leaf it serves. -/
+theorem discarded_low_witness_excess {I M T L : Finset (Fin n)}
+    (hM : M ⊆ I) (hT : T ⊆ I) (hDisjoint : Disjoint M T)
+    (leafWitness tenWitness : Fin n → Finset (Fin n))
+    (hLeaf : ∀ x ∈ L, ∀ v ∈ leafWitness x, v ∈ M ∧ Bare G x v)
+    (hTen : ∀ x ∈ L, ∀ v ∈ tenWitness x, v ∈ T ∧ Bare G x v)
+    (hLeafMarks : ∀ x ∈ L, 0 < (leafWitness x).card → 3 ≤ bareContacts G M x)
+    (hTenMarks : ∀ x ∈ L, 0 < (tenWitness x).card → 2 ≤ bareContacts G M x) :
+    3 * (∑ x ∈ L, (tenWitness x).card) + (∑ x ∈ L, (leafWitness x).card) ≤
+      3 * ∑ x ∈ L, (bareContacts G I x - 2) := by
+  classical
+  simp only [mul_sum, ← sum_add_distrib]
+  apply sum_le_sum
+  intro x hx
+  have hLeafCard : (leafWitness x).card ≤ bareContacts G M x :=
+    card_le_card fun v hv => mem_filter.mpr (hLeaf x hx v hv)
+  have hTenCard : (tenWitness x).card ≤ bareContacts G T x :=
+    card_le_card fun v hv => mem_filter.mpr (hTen x hx v hv)
+  have hSeparate : Disjoint (M.filter (Bare G x)) (T.filter (Bare G x)) :=
+    hDisjoint.mono (filter_subset _ _) (filter_subset _ _)
+  have hUnion : M.filter (Bare G x) ∪ T.filter (Bare G x) ⊆ I.filter (Bare G x) :=
+    union_subset (filter_subset_filter _ hM) (filter_subset_filter _ hT)
+  have hContacts : bareContacts G M x + bareContacts G T x ≤ bareContacts G I x := by
+    have hCard := card_le_card hUnion
+    rw [card_union_of_disjoint hSeparate] at hCard
+    exact hCard
+  by_cases hL : 0 < (leafWitness x).card
+  · have := hLeafMarks x hx hL
+    omega
+  · by_cases hT' : 0 < (tenWitness x).card
+    · have := hTenMarks x hx hT'
+      omega
+    · omega
+
 /-- When each omitted eight-spoke high has at most one high crossing, a thirteen-set
 chooses at least half the marks plus one. At equality the omitted marks each have one
 high crossing and every other omitted high has at least two. -/

@@ -23942,7 +23942,7 @@ Every high in the final two profiles is a mark, $T$, $D$, or $R$, so all are low
 Thus every maximum thirteen at six attached marks chooses at least five marks. The checker uses `python-sat==1.9.dev15` and runs both solvers by default. [Four-mark replay](Order67FourteenHighMaxTenSixSpokesFourChosen.py)
 
 ```powershell
-python -BS Order67FourteenHighMaxTenSixSpokesFourChosen.py
+python -B Order67FourteenHighMaxTenSixSpokesFourChosen.py
 ```
 
 ##### A maximum choosing five of the six attached marks
@@ -24083,7 +24083,7 @@ Let $D_T,D_L$ be the sums of these minimum demands over the chosen $T$ and chose
 $$
 D_T+\left\lceil D_L/3\right\rceil\le\lambda.
 $$
-When $M$ chooses all six marks, every chosen $T$ is unattached. Its XII retains three old nonmarks and introduces four marks, so it contributes two to $D_T$. In particular a chosen $T$ at $\lambda=2$ forces $D_L=0$, and then every leaf XII chooses four nonmarks.
+Lean checks the weighted incidence sum as `discarded_low_witness_excess`. When $M$ chooses all six marks, every chosen $T$ is unattached. Its XII retains three old nonmarks and introduces four marks, so it contributes two to $D_T$. In particular a chosen $T$ at $\lambda=2$ forces $D_L=0$, and then every leaf XII chooses four nonmarks. [Lean witness count](Order67BarePacking.lean)
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
