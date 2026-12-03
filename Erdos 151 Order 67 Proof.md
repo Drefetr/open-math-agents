@@ -24167,6 +24167,30 @@ Together the two replays exclude any maximum choosing all six marks. Thus, in th
 python -B Order67FourteenHighMaxTenSixSpokesSixChosen.py --width 9
 ```
 
+##### Excluding width eight when five marks are chosen
+
+A width-eight maximum choosing five marks has three chosen nonmarks. Enumerate the triangle-free eight-nonmark atlas with the same omitted-daughter root as at width nine. Apply the maximum crossing cut at upper labels, require a full XII at each leaf, and test directed overlap with the fixed maximum and an optimistic joint leaf family. The grade and spokes bounds, the overlap monotonicity, and the daughter symmetries are the ones used at width nine.
+
+Group roots of the same nonmark graph and daughter counts for the local label search. For each exact label, test the maximum cut on its particular root. Retain full width-seven XII at every leaf and $T$. Require a compatible family first for the leaves with the fixed maximum and then for the other high terminals as well.
+
+| Stage | Width eight |
+|---|---:|
+| Rooted candidates before the omitted-nonmark cut | 983,161 |
+| Allow the maximum cut | 354,670 |
+| Allow each leaf XII at upper labels | 48,239 |
+| Also allow directed overlap with the maximum | 17,390 |
+| Admit a joint optimistic leaf family | 9,425 |
+| Rooted isomorphism classes | 8,874 |
+| Exact root and label pairs | 373 |
+| Pairs admitting a joint family for the leaves and maximum | 118 |
+| Pairs admitting a family for all required terminals | 0 |
+
+A graph satisfying the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen, and maximum bare degree ten cannot have exactly six eight-spoke highs. The pair and isolate exclusions force the six marked leaves to be attached. Every maximum thirteen then chooses four, five, or six marks, and the preceding arguments and replays exclude each choice. [Five-mark width-eight replay](Order67FourteenHighMaxTenSixSpokesFiveChosen.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenSixSpokesFiveChosen.py --width 8
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
