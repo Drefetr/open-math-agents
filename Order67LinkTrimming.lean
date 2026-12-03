@@ -15,6 +15,251 @@ open scoped Classical
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)}
 
+private theorem fewer_triangles_of_killed_edge {J : SimpleGraph (Fin n)} {a b c : Fin n}
+    (hSub : J ≤ G) (hab : G.Adj a b) (hac : G.Adj a c) (hbc : G.Adj b c)
+    (hKill : ¬ J.Adj a b) : (J.cliqueFinset 3).card < (G.cliqueFinset 3).card := by
+  classical
+  have hOld : {a, b, c} ∈ G.cliqueFinset 3 := mem_cliqueFinset_iff.mpr
+    (is3Clique_triple_iff.mpr ⟨hab, hac, hbc⟩)
+  have hNew : {a, b, c} ∉ J.cliqueFinset 3 := fun h =>
+    hKill (is3Clique_triple_iff.mp (mem_cliqueFinset_iff.mp h)).1
+  have hSubset : J.cliqueFinset 3 ⊆ G.cliqueFinset 3 := by
+    intro T hT
+    exact mem_cliqueFinset_iff.mpr ((mem_cliqueFinset_iff.mp hT).mono hSub)
+  refine card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hSubset, ?_⟩)
+  exact fun hEq => hNew (hEq.symm ▸ hOld)
+
+/-- A triangle touches a color when at least one of its three edges has that sign. -/
+def triangleHasColor (sign : Fin n → Fin n → Option Bool) (color : Bool) (a b c : Fin n) : Prop :=
+  sign a b = some color ∨ sign a c = some color ∨ sign b c = some color
+
+/-- If every touched triangle has both colors, deleting the false edges preserves
+all safe sets from the resulting graph. A false edge in a triangle gives strict descent. -/
+theorem trim_partial_edge_coloring (sign : Fin n → Fin n → Option Bool)
+    (hSymm : ∀ a b, sign a b = sign b a)
+    (hBare : ∀ a b, Bare G a b → sign a b ≠ some false)
+    (hMixed : ∀ a b c, G.Adj a b → G.Adj a c → G.Adj b c →
+      (triangleHasColor sign false a b c ↔ triangleHasColor sign true a b c))
+    (hTouched : ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ sign a b = some false) :
+    ∃ J : SimpleGraph (Fin n), J ≤ G ∧ (∀ S, Safe J S → Safe G S) ∧
+      (∀ a b, Bare G a b → Bare J a b) ∧ (∃ a b, Bare J a b ∧ ¬ Bare G a b) ∧
+      (J.cliqueFinset 3).card < (G.cliqueFinset 3).card := by
+  classical
+  let J : SimpleGraph (Fin n) := {
+    Adj := fun a b => G.Adj a b ∧ sign a b ≠ some false
+    symm.symm := fun a b h => ⟨h.1.symm, fun hRed => h.2 ((hSymm a b).trans hRed)⟩
+    loopless.irrefl := fun _ h => G.irrefl h.1 }
+  have hSub : J ≤ G := fun _ _ h => h.1
+  have hBlueBare {a b} (hab : G.Adj a b) (hBlue : sign a b = some true) : Bare J a b := by
+    have hNoRed : sign a b ≠ some false := by simp [hBlue]
+    refine ⟨⟨hab, hNoRed⟩, ?_⟩
+    rintro ⟨c, hca, hcb⟩
+    have hac := hca.symm
+    have hbc := hcb.symm
+    rcases (hMixed a b c hab (hSub hac) (hSub hbc)).mpr (Or.inl hBlue) with h | h | h
+    · exact hNoRed h
+    · exact hac.2 h
+    · exact hbc.2 h
+  have hRetain (a b) (hAB : Bare G a b) : Bare J a b :=
+    ⟨⟨hAB.1, hBare a b hAB⟩, fun ⟨c, hca, hcb⟩ => hAB.2 ⟨c, hSub hca, hSub hcb⟩⟩
+  have hLift (S) (hS : Safe J S) : Safe G S := by
+    constructor
+    · rintro a ha b hb c hc ⟨hab, hac, hbc⟩
+      by_cases hRed : triangleHasColor sign false a b c
+      · rcases (hMixed a b c hab hac hbc).mp hRed with h | h | h
+        · exact hS.2 a ha b hb (hBlueBare hab h)
+        · exact hS.2 a ha c hc (hBlueBare hac h)
+        · exact hS.2 b hb c hc (hBlueBare hbc h)
+      · exact hS.1 a ha b hb c hc ⟨⟨hab, fun h => hRed (Or.inl h)⟩,
+          ⟨hac, fun h => hRed (Or.inr (Or.inl h))⟩, ⟨hbc, fun h => hRed (Or.inr (Or.inr h))⟩⟩
+    · intro a ha b hb hAB
+      exact hS.2 a ha b hb (hRetain a b hAB)
+  obtain ⟨a, b, c, hab, hac, hbc, hRed⟩ := hTouched
+  refine ⟨J, hSub, hLift, hRetain, ?_, fewer_triangles_of_killed_edge hSub hab hac hbc (fun h => h.2 hRed)⟩
+  rcases (hMixed a b c hab hac hbc).mp (Or.inl hRed) with h | h | h
+  · exact ⟨a, b, hBlueBare hab h, fun hAB => hAB.2 ⟨c, hac.symm, hbc.symm⟩⟩
+  · exact ⟨a, c, hBlueBare hac h, fun hAC => hAC.2 ⟨b, hab.symm, hbc⟩⟩
+  · exact ⟨b, c, hBlueBare hbc h, fun hBC => hBC.2 ⟨a, hab, hac⟩⟩
+
+/-- Adding an edge between distinct vertices with no common neighbor preserves all
+old bare edges and creates a new bare edge. Safe sets still transfer to the host. -/
+theorem add_bare_edge {u v : Fin n} (hG : G.CliqueFree 4) (hNe : u ≠ v)
+    (hNonadj : ¬ G.Adj u v) (hCommon : ¬ ∃ w, G.Adj u w ∧ G.Adj v w) :
+    ∃ J : SimpleGraph (Fin n), J.CliqueFree 4 ∧ (∀ S, Safe J S → Safe G S) ∧
+      (∀ a b, Bare G a b → Bare J a b) ∧ Bare J u v ∧ ¬ Bare G u v := by
+  classical
+  let J : SimpleGraph (Fin n) := {
+    Adj := fun a b => G.Adj a b ∨ (a = u ∧ b = v) ∨ (a = v ∧ b = u)
+    symm.symm := by
+      rintro a b (h | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+      · exact Or.inl h.symm
+      · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+      · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
+    loopless.irrefl := by
+      rintro a (h | ⟨rfl, eq⟩ | ⟨rfl, eq⟩)
+      · exact G.irrefl h
+      · exact hNe eq
+      · exact hNe eq.symm }
+  have hOld : G ≤ J := fun _ _ h => Or.inl h
+  have hNoCommonJ : ¬ ∃ w, J.Adj u w ∧ J.Adj v w := by
+    rintro ⟨w, hu, hv⟩
+    rcases hu with hu | ⟨_, rfl⟩ | ⟨eq, _⟩
+    · rcases hv with hv | ⟨eq, _⟩ | ⟨_, rfl⟩
+      · exact hCommon ⟨w, hu, hv⟩
+      · exact hNe eq.symm
+      · exact G.irrefl hu
+    · exact J.irrefl hv
+    · exact hNe eq
+  have oldTriangleEdge {a b c} (hab : J.Adj a b) (hac : J.Adj a c) (hbc : J.Adj b c) :
+      G.Adj a b := by
+    rcases hab with hab | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hab
+    · exact (hNoCommonJ ⟨c, hac, hbc⟩).elim
+    · exact (hNoCommonJ ⟨c, hbc, hac⟩).elim
+  have hFreeJ : J.CliqueFree 4 := by
+    intro T hT
+    refine hG T ⟨?_, hT.card_eq⟩
+    intro a ha b hb hne
+    have hThird : ∃ c ∈ T, c ≠ a ∧ c ≠ b := by
+      by_contra! h
+      have hSub : T ⊆ {a, b} := by
+        intro c hc
+        by_cases eq : c = a
+        · exact mem_insert.mpr (Or.inl eq)
+        · exact mem_insert.mpr (Or.inr (mem_singleton.mpr (h c hc eq)))
+      have hCard := card_le_card hSub
+      simp [hT.card_eq, hne] at hCard
+    obtain ⟨c, hc, hca, hcb⟩ := hThird
+    exact oldTriangleEdge (hT.isClique ha hb hne)
+      (hT.isClique ha hc hca.symm) (hT.isClique hb hc hcb.symm)
+  have hRetain (a b) (hAB : Bare G a b) : Bare J a b := by
+    refine ⟨hOld hAB.1, ?_⟩
+    rintro ⟨w, hwa, hwb⟩
+    exact hAB.2 ⟨w, oldTriangleEdge hwa hwb (hOld hAB.1),
+      oldTriangleEdge hwb hwa (hOld hAB.1.symm)⟩
+  refine ⟨J, hFreeJ, ?_, hRetain, ?_, fun h => hNonadj h.1⟩
+  · exact fun _ hS => ⟨fun a ha b hb c hc h => hS.1 a ha b hb c hc
+        ⟨hOld h.1, hOld h.2.1, hOld h.2.2⟩,
+      fun a ha b hb h => hS.2 a ha b hb (hRetain a b h)⟩
+  · exact ⟨Or.inr (Or.inl ⟨rfl, rfl⟩), fun ⟨w, hwu, hwv⟩ =>
+      hNoCommonJ ⟨w, hwu.symm, hwv.symm⟩⟩
+
+/-- Choose a counterexample retaining every original bare edge, first maximizing
+bare pairs and then minimizing triangles. It has diameter at most two. -/
+theorem exists_bare_maximal_counterexample {k : ℕ} (hG : G.CliqueFree 4)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S) :
+    ∃ F : SimpleGraph (Fin n), F.CliqueFree 4 ∧ (¬ ∃ S, k ≤ S.card ∧ Safe F S) ∧
+      (∀ a b, Bare G a b → Bare F a b) ∧
+      (∀ a b, a ≠ b → ¬ F.Adj a b → ∃ w, F.Adj a w ∧ F.Adj b w) ∧
+      ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 → (¬ ∃ S, k ≤ S.card ∧ Safe J S) →
+        (∀ a b, Bare F a b → Bare J a b) →
+        (∀ a b, Bare J a b → Bare F a b) ∧ (F.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card := by
+  classical
+  let pairs (J : SimpleGraph (Fin n)) := (univ : Finset (Fin n × Fin n)).filter fun p => Bare J p.1 p.2
+  let largest := (univ : Finset (Fin n × Fin n)).card
+  let cost (J : SimpleGraph (Fin n)) := largest - (pairs J).card
+  let eligible (J : SimpleGraph (Fin n)) : Prop := J.CliqueFree 4 ∧
+    (¬ ∃ S, k ≤ S.card ∧ Safe J S) ∧ ∀ a b, Bare G a b → Bare J a b
+  let P (m : ℕ) : Prop := ∃ J, eligible J ∧ cost J = m
+  have hP : ∃ m, P m := ⟨_, G, ⟨hG, hNoSafe, fun _ _ h => h⟩, rfl⟩
+  let Q (t : ℕ) : Prop := ∃ J, eligible J ∧ cost J = Nat.find hP ∧ (J.cliqueFinset 3).card = t
+  have hQ : ∃ t, Q t := by
+    obtain ⟨J, hJ, hCost⟩ := Nat.find_spec hP
+    exact ⟨_, J, hJ, hCost, rfl⟩
+  obtain ⟨F, ⟨hF, hNoF, hGF⟩, hCostF, hTriF⟩ := Nat.find_spec hQ
+  have hOptimal (J : SimpleGraph (Fin n)) (hJ : J.CliqueFree 4)
+      (hNoJ : ¬ ∃ S, k ≤ S.card ∧ Safe J S) (hFJ : ∀ a b, Bare F a b → Bare J a b) :
+      (∀ a b, Bare J a b → Bare F a b) ∧ (F.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card := by
+    have hEligible : eligible J := ⟨hJ, hNoJ, fun a b h => hFJ a b (hGF a b h)⟩
+    have hPairs : pairs F ⊆ pairs J := by
+      intro p hp
+      exact mem_filter.mpr ⟨mem_univ _, hFJ p.1 p.2 (mem_filter.mp hp).2⟩
+    have hCard := card_le_card hPairs
+    have hMin : cost F ≤ cost J := by
+      rw [hCostF]
+      exact Nat.find_min' hP ⟨J, hEligible, rfl⟩
+    have hReverse : cost J ≤ cost F := Nat.sub_le_sub_left hCard largest
+    have hEqualCost := le_antisymm hReverse hMin
+    have hLeF : (pairs F).card ≤ largest := card_le_card (subset_univ _)
+    have hLeJ : (pairs J).card ≤ largest := card_le_card (subset_univ _)
+    have hEqualPairs : pairs F = pairs J := by
+      apply eq_of_subset_of_card_le hPairs
+      unfold cost at hEqualCost
+      omega
+    refine ⟨fun a b h => ?_, ?_⟩
+    · have hp : (a, b) ∈ pairs J := mem_filter.mpr ⟨mem_univ _, h⟩
+      rw [← hEqualPairs] at hp
+      exact (mem_filter.mp hp).2
+    · rw [hTriF]
+      exact Nat.find_min' hQ ⟨J, hEligible, hEqualCost.trans hCostF, rfl⟩
+  refine ⟨F, hF, hNoF, hGF, ?_, hOptimal⟩
+  intro a b hNe hNonadj
+  by_contra hCommon
+  obtain ⟨J, hJ, hTransfer, hFJ, hNew, hNotOld⟩ := add_bare_edge hF hNe hNonadj hCommon
+  have hNoJ : ¬ ∃ S, k ≤ S.card ∧ Safe J S := by
+    rintro ⟨S, hSize, hSafe⟩
+    exact hNoF ⟨S, hSize, hTransfer S hSafe⟩
+  exact hNotOld ((hOptimal J hJ hNoJ hFJ).1 a b hNew)
+
+/-- Keeping all bare edges cannot decrease the number of vertices of bare degree at least six. -/
+theorem highCount_le_of_bare_inclusion {F : SimpleGraph (Fin n)}
+    (hInc : ∀ a b, Bare G a b → Bare F a b) : highCount G ≤ highCount F := by
+  classical
+  unfold highCount
+  apply card_le_card
+  intro x hx
+  have hDegree : bareDegree G x ≤ bareDegree F x := by
+    unfold bareDegree
+    apply card_le_card
+    intro y hy
+    exact mem_filter.mpr ⟨mem_univ _, hInc x y (mem_filter.mp hy).2⟩
+  exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hx).2.trans hDegree⟩
+
+/-- In the selected representative, any supported-edge deletion that destroys
+a triangle yields a safe set at the target threshold. -/
+theorem safe_after_supported_deletion {k : ℕ} {J : SimpleGraph (Fin n)}
+    (hG : G.CliqueFree 4) (hSub : J ≤ G)
+    (hOptimal : ∀ F : SimpleGraph (Fin n), F.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe F S) → (∀ a b, Bare G a b → Bare F a b) →
+      (G.cliqueFinset 3).card ≤ (F.cliqueFinset 3).card)
+    (hKept : ∀ a b, Bare G a b → J.Adj a b)
+    (hKilled : ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ ¬ J.Adj a b) :
+    ∃ S, k ≤ S.card ∧ Safe J S := by
+  classical
+  by_contra hNoSafe
+  have hRetainedBare (a b) (h : Bare G a b) : Bare J a b :=
+    ⟨hKept a b h, fun ⟨u, hua, hub⟩ => h.2 ⟨u, hSub hua, hSub hub⟩⟩
+  obtain ⟨a, b, c, hab, hac, hbc, hKill⟩ := hKilled
+  exact (not_lt_of_ge (hOptimal J (hG.anti hSub) hNoSafe hRetainedBare))
+    (fewer_triangles_of_killed_edge hSub hab hac hbc hKill)
+
+private theorem triangle_minimal_no_descent {k : ℕ} (hG : G.CliqueFree 4)
+    (hMinimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
+    (hTrim : ∃ J : SimpleGraph (Fin n), J ≤ G ∧ (∀ S, Safe J S → Safe G S) ∧
+      (J.cliqueFinset 3).card < (G.cliqueFinset 3).card) : False := by
+  obtain ⟨J, hSub, hLift, hLess⟩ := hTrim
+  exact (not_lt_of_ge (hMinimal J (hG.anti hSub) (by
+    rintro ⟨S, hSize, hSafe⟩
+    exact hNoSafe ⟨S, hSize, hLift S hSafe⟩))) hLess
+
+/-- A counterexample with the fewest triangles admits no nonempty partial coloring
+whose touched triangles all contain both colors and whose red edges are supported. -/
+theorem no_partial_edge_coloring_of_triangle_minimal {k : ℕ} (hG : G.CliqueFree 4)
+    (hMinimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
+    (sign : Fin n → Fin n → Option Bool) (hSymm : ∀ a b, sign a b = sign b a)
+    (hBare : ∀ a b, Bare G a b → sign a b ≠ some false)
+    (hMixed : ∀ a b c, G.Adj a b → G.Adj a c → G.Adj b c →
+      (triangleHasColor sign false a b c ↔ triangleHasColor sign true a b c)) :
+    ¬ ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ sign a b = some false := by
+  intro hTouched
+  obtain ⟨J, hSub, hLift, _, _, hLess⟩ :=
+    trim_partial_edge_coloring sign hSymm hBare hMixed hTouched
+  exact triangle_minimal_no_descent hG hMinimal hNoSafe ⟨J, hSub, hLift, hLess⟩
+
 private def cutsSpoke (u : Fin n) (red : Finset (Fin n)) (a b : Fin n) : Prop :=
   (a = u ∧ b ∈ red) ∨ (b = u ∧ a ∈ red)
 
@@ -67,16 +312,7 @@ theorem trim_bipartite_link {root : Fin n} {red blue : Finset (Fin n)}
         exact hAB.2 ⟨w, hSub hwa, hSub hwb⟩
   obtain ⟨a, ha⟩ := hNonempty
   obtain ⟨hra, b, hrb, hab⟩ := hRed a ha
-  have hOld : {root, a, b} ∈ G.cliqueFinset 3 := mem_cliqueFinset_iff.mpr
-    (is3Clique_triple_iff.mpr ⟨hra, hrb, hab⟩)
-  have hNew : {root, a, b} ∉ J.cliqueFinset 3 := fun h =>
-    hTrim a ha (is3Clique_triple_iff.mp (mem_cliqueFinset_iff.mp h)).1
-  have hSubset : J.cliqueFinset 3 ⊆ G.cliqueFinset 3 := by
-    intro T hT
-    exact mem_cliqueFinset_iff.mpr ((mem_cliqueFinset_iff.mp hT).mono hSub)
-  refine ⟨J, hSub, hLift, card_lt_card
-    (Finset.ssubset_iff_subset_ne.mpr ⟨hSubset, ?_⟩)⟩
-  exact fun hEq => hNew (hEq.symm ▸ hOld)
+  exact ⟨J, hSub, hLift, fewer_triangles_of_killed_edge hSub hra hrb hab (hTrim a ha)⟩
 
 private def fourLink (a b c d e f : Bool) (i j : Fin 4) : Bool :=
   if i == j then false else
@@ -172,7 +408,7 @@ theorem bare_of_triangle_minimal_small_link {k : ℕ} {root : Fin n} (hG : G.Cli
     have hy := hNeighbor hxR hry hxy
     have hXY := hSeparated hxR hy hxy
     exact ⟨y, hRed.mpr ⟨hy, by cases hx : paint x <;> cases hyy : paint y <;> simp_all⟩⟩
-  obtain ⟨J, hSub, hLift, hLess⟩ := trim_bipartite_link hRedSome
+  refine triangle_minimal_no_descent hG hMinimal hNoSafe (trim_bipartite_link hRedSome
     (disjoint_left.mpr fun a ha hb => Bool.false_ne_true ((hRed.mp ha).2.symm.trans (hBlue.mp hb).2))
     (fun a ha => hSupported (hRed.mp ha).1)
     (fun b hb => (hR.mp (hBlue.mp hb).1).1)
@@ -185,10 +421,7 @@ theorem bare_of_triangle_minimal_small_link {k : ℕ} {root : Fin n} (hG : G.Cli
       intro b hb a hra hba
       have ha := hNeighbor (hBlue.mp hb).1 hra hba
       have hColor := hSeparated (hBlue.mp hb).1 ha hba
-      exact hRed.mpr ⟨ha, by simpa [(hBlue.mp hb).2] using hColor⟩)
-  exact (not_lt_of_ge (hMinimal J (hG.anti hSub) (by
-    rintro ⟨S, hSize, hSafe⟩
-    exact hNoSafe ⟨S, hSize, hLift S hSafe⟩))) hLess
+      exact hRed.mpr ⟨ha, by simpa [(hBlue.mp hb).2] using hColor⟩))
 
 /-- At any fixed order with no guaranteed safe set of size `k`, one can choose
 a counterexample in which bare degree at least `k - 5` implies purity. -/
