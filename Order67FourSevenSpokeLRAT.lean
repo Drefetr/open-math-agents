@@ -1,0 +1,61 @@
+import Std.Sat.CNF
+import Std.Tactic.BVDecide.LRAT
+import Std.Tactic.BVDecide.LRAT.Parser
+
+/-! Check the DIMACS and LRAT files exported by the four-mark incidence replay. -/
+
+open Std.Sat Std.Tactic.BVDecide.LRAT
+
+private def tokens (line : String) : List String :=
+  (line.trimAscii.toString.splitOn " ").filter fun part => !part.isEmpty
+
+private def parseClause (line : String) : Except String (CNF.Clause Nat) := do
+  let literals : List Int ← (tokens line).mapM fun token =>
+    match token.toInt? with
+    | some literal => pure literal
+    | none => throw "Invalid literal"
+  match literals.reverse with
+  | 0 :: reversed =>
+    if reversed.contains 0 then
+      throw "Unexpected zero within DIMACS clause"
+    else
+      return reversed.reverse.map fun lit => (lit.natAbs - 1, lit > 0)
+  | _ => throw "Missing DIMACS clause terminator"
+
+private def loadCNF (path : System.FilePath) : IO (CNF Nat) := do
+  let lines ← IO.FS.lines path
+  let some header := lines[0]? | throw (IO.userError "Missing DIMACS header")
+  let ["p", "cnf", vars, count] := tokens header
+    | throw (IO.userError "Invalid DIMACS header")
+  let some vars := vars.toNat? | throw (IO.userError "Invalid DIMACS variable count")
+  let some count := count.toNat? | throw (IO.userError "Invalid DIMACS clause count")
+  let mut clauses := #[]
+  for line in lines[1...*] do
+    if !line.trimAscii.isEmpty then
+      match parseClause line with
+      | .error msg => throw (IO.userError msg)
+      | .ok clause =>
+        if !clause.all (fun lit => lit.1 < vars) then
+          throw (IO.userError "DIMACS variable out of range")
+        clauses := clauses.push clause
+  if clauses.size != count then
+    throw (IO.userError "DIMACS clause count mismatch")
+  return ⟨clauses⟩
+
+private def profileCounts : List (String × Nat) :=
+  [("empty", 16), ("edge", 4), ("matching", 1), ("fork", 2), ("path", 1), ("cycle", 1)]
+
+def main (args : List String) : IO Unit := do
+  let [folder] := args | throw (IO.userError "Expected certificate directory")
+  let dir := System.FilePath.mk folder
+  let mut checked := 0
+  for (name, count) in profileCounts do
+    for index in [:count] do
+      let suffix := if index < 10 then s!"0{index}" else toString index
+      let stem := s!"{name}-{suffix}"
+      let formula ← loadCNF (dir / (stem ++ ".cnf"))
+      let proof ← loadLRATProof (dir / (stem ++ ".lrat"))
+      if !check proof formula then
+        throw (IO.userError s!"LRAT check failed for {stem}")
+      checked := checked + 1
+  IO.println s!"Lean LRAT checker accepted {checked} certificates"

@@ -26834,6 +26834,37 @@ A local eleven from $b$ has width six or seven. If it keeps $z'$, then $c(z')\le
 
 The triangle is excluded as well. Therefore in the zero-eight-spoke branch the number of $(9,7)$ highs is zero or at least four.
 
+##### Excluding exactly four seven-spoke degree-nine highs
+
+Suppose $q=4$. Every $R$ terminal from its bare nine is an eleven. A twelve of width seven would choose seven $R$, and a twelve of width eight would choose at least four while omitting the center. For each center $i$ fix one eleven, with six chosen highs $S_i$. It retains both old highs and five of the seven old lows, and all bare excess is at $i$. Every chosen high has grade nine. At least two are peer $R$, and the selected deficit $\delta=\sum_{v\in S_i}(7-c_v)$ is at most four.
+
+With two peers, the other four choices are $T=(9,6)$. With three peers, the three non-$R$ choices are all $T$ or two $T$ and one $(9,5)$. These profiles have $\delta=3$ or $4$. The selected highs send $12+\delta$ bare high crossings to eight omitted highs. Each receives at most two. Thus the eight counts are all two, except that a row with $\delta=3$ has exactly one omitted high receiving one. This gives a lower bound of four old lows exclusive to the center among all highs. There are five retained old lows, each bare to the center and missing $S_i$. At most one can also be bare to another omitted high, since all such additional contacts would have to fit into the single possible spare crossing slot. Lean also derives this result directly from the marked eleven's packing budget. [Lean exclusive-low and incidence reduction](Order67FourSevenSpokeReduction.lean)
+
+Reserve four such exclusive lows at each mark. These sixteen lows are distinct and each has only its mark as a bare high neighbor. After deletion, the remaining lows incident to some mark account for exactly three incidences per mark, hence there are at most twelve physical lows to record. Pad the list with empty masks. Each physical low's high mask has size at most five and cannot contain both ends of a bare high edge. For each center the two discarded old lows appear in this list, by the two full low swaps. With two peer $R$ their entrants are pure, so each discard has two bare contacts to $S_i$. A three-peer row may contain one $(9,5)$ entrant. Allow its swap edge to be nonbare and require at least one bare selected contact at each discard. Every $R$ or $T$ entrant still has a bare contact to its defining discard. At any low outside the terminal, at most two chosen highs can be bare to it. The high crossings and the contacts to the retained represented lows together also have cap two at each high other than the center.
+
+If row $j$ chooses mark $i$, at most two of the pure $R$ and $T$ choices can be shared by the two rows. Shared choices are entrants in row $i$, since they miss the selected $i$ in row $j$. If two shared pure entrants replaced the same old low, that low would also see $i$ and would give off-center excess in row $j$. The replay imposes this directed overlap bound. It also uses the no-append test at $R_i$. Any pure peer $R$ or selected $T$ either meets $i$ bare, has a common bare high neighbor with $i$, or shares a represented bare low with $i$. Otherwise it could append independently to the bare nine. A reserved exclusive low cannot witness a shared contact.
+
+The four marks induce a triangle-free graph of maximum degree two. There are six possible graphs up to relabeling. Only a vertex incident to every edge of this graph can have a three-peer row. For each graph the replay tests every subset of such vertices as three-peer sources. It sorts nonmarks by their row membership and adjacency to marks, and sorts physical low masks independently. These label choices preserve the projected incidences. GlueCard4, MiniCard and CaDiCaL all reject the resulting 25 formulas.
+
+| Graph on the four marks | Row profiles |
+|---|---:|
+| No edges | 16 |
+| One edge | 4 |
+| Two disjoint edges | 1 |
+| Two-edge path and an isolate | 2 |
+| Three-edge path | 1 |
+| Four-cycle | 1 |
+
+Thus the number of $(9,7)$ highs in the zero-eight-spoke branch is zero or at least five. CaDiCaL also generated LRAT traces for all 25 exported CNFs, and Lean's LRAT checker accepted them. An end-to-end Lean proof still needs to connect the graph reductions to the exported clauses. [Four-mark incidence replay](Order67FourteenHighDegreeNineFourSevenSpokes.py) · [LRAT replay](Order67FourSevenSpokeLRAT.lean)
+
+```powershell
+python -B Order67FourteenHighDegreeNineFourSevenSpokes.py --solver gluecard4
+python -B Order67FourteenHighDegreeNineFourSevenSpokes.py --solver minicard
+python -B Order67FourteenHighDegreeNineFourSevenSpokes.py --solver cadical195
+python -B Order67FourteenHighDegreeNineFourSevenSpokes.py --lrat-dir q4-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean q4-certificates
+```
+
 #### Marked packing inequality in Lean
 
 The graph-level inequality behind these deficit and retention arguments is formalized for an arbitrary finite graph and any chosen set of marks. For an ordinary independent set $I$, write $S$ for its selected highs, $L$ for its selected lows, $Y$ for the omitted highs, and $M$ for the marks. At each $y\in Y\cap M$ the cap charges its bare contacts to $L$. At each $y\in Y\setminus M$ it charges the positive part of two minus its bare contacts to $S$. The sum of the bare-degree total and these charges is bounded by $5|L|+\sum_{s\in S}c_s+2|Y|+E$, where $E$ is the total bare excess over two contacts per outsider. The theorem assumes a bare degree bound of five on each vertex of $L$. [Lean packing inequality](Order67BarePacking.lean)
