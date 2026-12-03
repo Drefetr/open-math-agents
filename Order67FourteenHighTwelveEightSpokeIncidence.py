@@ -20,19 +20,21 @@ EXPECTED = {
 }
 
 
-def incidence_formula(extra):
-    graph, attached, pairs, _, low_degrees = GEOMETRY
-    bare = explicit_adjacency(graph, attached, pairs)
-    low_degrees += (8,) * 8
-    ordinary = tuple(bare[i] | neighbors for i, neighbors in enumerate(extra)) + bare[5:]
-    choices = terminal_choices(GEOMETRY, independence=12, coverage=True, ordinary_adj=ordinary)
+def incidence_formula(record, extra=()):
+    graph, attached, pairs, isolates, low_degrees = record
+    bare = explicit_adjacency(graph, attached, pairs) + (0,) * isolates
+    low_degrees += (8,) * (14 - len(low_degrees))
+    ordinary = tuple(bare[i] | neighbors for i, neighbors in enumerate(extra)) + bare[len(extra):]
+    choices = terminal_choices(record, independence=12, coverage=True, ordinary_adj=ordinary)
     search = TerminalSearch(choices)
     domains = {
         mark: tuple(i for i in vertices(domain) if search.accepts_row(i))
         for mark, domain in search.domains.items()
     }
-    (center_row,) = domains[5]
-    mask_space = search.masks & choices.allows[center_row]
+    mask_space = search.masks
+    for domain in domains.values():
+        if len(domain) == 1:
+            mask_space &= choices.allows[domain[0]]
     pool = IDPool()
     clauses = []
 
@@ -119,7 +121,7 @@ def main():
     parser.add_argument("shape", choices=EXTRA_EDGES)
     parser.add_argument("solver", choices=("cadical195", "glucose42"))
     args = parser.parse_args()
-    clauses, variables, options, masks = incidence_formula(EXTRA_EDGES[args.shape])
+    clauses, variables, options, masks = incidence_formula(GEOMETRY, EXTRA_EDGES[args.shape])
     size = variables, len(clauses), options, masks
     if size != EXPECTED[args.shape]:
         raise ValueError(f"Unexpected incidence formula size: {size}")

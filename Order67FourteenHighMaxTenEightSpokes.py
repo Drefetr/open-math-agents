@@ -61,7 +61,7 @@ EXPECTED_TWELVE = {
 }
 EXPECTED_TWELVE_COVERAGE = (
     *EXPECTED_COVERAGE[2:7],
-    (False, 36, {"nodes": 7, "missing_low_pair": 1}),
+    (False, 36, {"nodes": 7, "missing_low_pair": 2}),
     EXPECTED_COVERAGE[-1],
 )
 

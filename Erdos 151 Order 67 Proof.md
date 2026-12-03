@@ -25403,6 +25403,22 @@ python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py cadical19
 python -B Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py glucose42 --independence 12 --shape one-path
 ```
 
+**Eleven eight-spoke highs.** The all-isolate case has at most eight marks, so there is a leaf and $j\le1$. Write $a=11-j$ for the number of leaves, $p$ for the number of bare leaf pairs, and $d_x$ for the number of daughters at each of the three nonmarks. Every leaf's exact XII chooses at least six leaves, by $2k\ge a+2j$. At most five disjoint pairs are available, so at least one leaf is a daughter. At a daughter of $x$ the exact XII chooses $x$ and exactly six leaves, giving
+
+\[
+d_x\le a-p-6,\qquad \sum_x d_x=a-2p .
+\]
+
+Its $a-7$ omitted unmarked leaves and $j$ omitted isolates use at least $a-7+2j=4+j$ shortage units. Thus a mate has grade nine and at least $6+j$ low spokes, giving high degree between two and $3-j$. These bounds force all three nonmarks to have daughters. For $j=0$, they leave $p=1,2,3,4$. At $p=1$ all three daughter counts are three. At $p=2,3,4$ the sum of the counts is seven, five, or three, exceeding twice the individual cap of three, two, or one, respectively. For $j=1$, the high-degree cap two and the count inequalities force $p=2$ and all three daughter counts equal two.
+
+The triangle-free graph on the three nonmarks and these degree bounds give seven geometries, up to relabeling. Four pass the high-rank, overlap, and common-low tests. In each passing geometry every nonmark has type $(9,7)$, except possibly one $(9,6)$. The $(9,7)$ highs are pure by the earlier append test. A nonbare low append at the $(9,6)$ also fails the raw ceilings $62,75,88$ at X through XII. Its other highs are pure, so it has no nonbare ordinary high neighbor. The sole isolate in the $j=1$ geometry is low-good and has no ordinary high neighbor by purity of the other highs. Thus the ordinary high graph equals the bare high graph in all four cases.
+
+Apply the eight-mark incidence constraints to these graphs with their exact labels and ordinary high edges. All four incidence formulas are unsatisfiable in Glucose. Together with the twelve- and thirteen-mark exclusions, this leaves at most ten eight-spoke highs or exactly fourteen at maximum bare degree nine and ordinary independence twelve. [Eleven-mark replay](Order67FourteenHighTwelveElevenDegreeNine.py)
+
+```powershell
+python -B Order67FourteenHighTwelveElevenDegreeNine.py glucose42
+```
+
 **All fourteen eight-spoke highs have grade nine.** Choose one exact twelve at each mark. Its seven high choices pick one endpoint from every bare pair, including the mate of the mark itself. A chosen nonmate high shares exactly one bare low with the mark. Its own swap supplies one shared low because it is pure. All three discarded lows have exactly two chosen high contacts, namely their own two distinct entrants, since the terminal has zero noncenter excess. No retained low has a chosen high contact.
 
 There must be at least three distinct high supports in the family. One support cannot pick the required mates at both ends of any pair. If there are two supports, they must differ on every pair for the same reason, so they partition the fourteen highs into sets $P,Q$ of size seven. Each mark in one part chooses the whole other part. A physical low with bare contacts into both parts has exactly two contacts in each. Indeed at a mark in $P$ it is a discarded bare low witnessing two entrants in $Q$, and the reverse also holds. Such a mask accounts for four cross-part pairs, none of which is a bare high pair. All $7^2-7=42$ cross-part nonmate pairs have exactly one common low as above. These 42 pairs cannot be partitioned into counts of four. [Lean cross-pair count](Order67TerminalOverlap.lean)
@@ -25430,6 +25446,18 @@ The previous incidence test alone permits this profile. Both solvers find a feas
 ```powershell
 python -B Order67FourteenHighTwelveAllLeafSupports.py cadical195 --profile 3-3-1
 python -B Order67FourteenHighTwelveAllLeafSupports.py glucose42 --profile 3-3-1
+```
+
+**Terminals forced by private pairs.** If two nonmate highs share exactly one common low, each is private to that low at the other's bare nine. A low cannot hold three such private highs. Replacing it by those highs would give an eleven with only four high vertices, and any twelve successor with at most six highs fails the centered floor. A private pair can both enter by a swap from the bare nine to ten. Any successor reaching a full width-seven XII must retain both entrants.
+
+For each normalized family, keep its chosen terminal at every mark and allow further activated terminal supports when a private pair requires one. Every activated support must obey exact low-witness incidence. It must also satisfy directed overlap against every activated support at another mark, including the original family. A feasible actual graph supplies such a family of activations, since each private-pair swap extends to a terminal. Of the 32 original $(3,3,1)$ families, both solvers reject 30 after this refinement. In the other two, every minority endpoint in one of the two three-pair groups uses the support of the other three-pair group. The two choices differ only by exchanging the groups at $w'$.
+
+In this last arrangement the six minority endpoints off $w,w'$ choose each other across their groups. Each must occur in one of the retained three-element masks at $w$, since a two-element mask would touch just $w$ in its chosen support. Therefore the retained triple masks give a matching between the two sets of three minority endpoints. The six forced four-element masks from the earlier calculation give all remaining cross pairs of minority endpoints, each once. The low-mask relaxation still permits both normalized families. It is also satisfiable when the support choices are free apart from the first support fixed by relabeling the seven pairs. [Private-pair replay](Order67FourteenHighTwelveAllLeafPrivatePairs.py)
+
+```powershell
+python -B Order67FourteenHighTwelveAllLeafPrivatePairs.py cadical195
+python -B Order67FourteenHighTwelveAllLeafPrivatePairs.py glucose42
+python -B Order67FourteenHighTwelveAllLeafPrivatePairs.py glucose42 --unrestricted
 ```
 
 **If there is no $V$, then $j\le8$.** Suppose $j\ge9$. All eight-spoke highs have type $J$ and are bare-isolated among highs. In any independent set let $k$ count chosen $J$ and let $\delta=\sum(7-c)$ over the other chosen highs. The effective cap at order $n$ is
