@@ -483,4 +483,28 @@ theorem directed_terminal_overlap_bound {M H : Type*} [DecidableEq M]
   change doubleUse.card ≤ allowance at hDouble
   omega
 
+/-- The common bare low required by vertices 4 and 12 cannot fit the forced
+terminal supports of the last five-mark double-mate geometry. `hit` records
+membership in its high neighborhood. -/
+theorem five_mark_double_mate_common_low_obstruction (hit : Fin 14 → ℕ)
+    (hBinary : ∀ i, hit i ≤ 1)
+    (hPair : hit 4 = 1 ∧ hit 12 = 1)
+    (hExcluded : hit 1 + hit 5 + hit 7 + hit 11 = 0)
+    (hSpokeSix : hit 6 = 1 → hit 2 + hit 3 + hit 13 = 0)
+    (hDoubleMate : 0 < hit 9 + hit 10 → hit 0 = 0)
+    (hTerminalFour : hit 1 + hit 6 + hit 7 + hit 9 + hit 10 + hit 11 + hit 12 = 2)
+    (hTerminalEight : hit 2 + hit 3 + hit 4 + hit 5 + hit 9 + hit 10 + hit 13 = 2)
+    (hTerminalNineOrTen : 0 < hit 9 + hit 10 →
+      hit 0 + hit 1 + hit 2 + hit 3 + hit 11 + hit 12 + hit 13 ≠ 1) : False := by
+  obtain ⟨hFour, hTwelve⟩ := hPair
+  have hNoSix : hit 6 = 0 := by
+    by_contra hNonzero
+    have hSix : hit 6 = 1 := by have := hBinary 6; omega
+    have := hSpokeSix hSix
+    omega
+  have hLeaf : 0 < hit 9 + hit 10 := by omega
+  have hNoMate := hDoubleMate hLeaf
+  have hNoSingle := hTerminalNineOrTen hLeaf
+  omega
+
 end Erdos151.Order67

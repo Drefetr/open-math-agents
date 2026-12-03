@@ -138,6 +138,8 @@ The 30 November Ed721 handoff reports written proofs with external finite replay
 
 The checked R3 reduction leaves a case with maximum degree below $H(n)$, no applicable small clique-preserving deletion, and an induced core in which each vertex has a link component that cannot be made bipartite by deleting at most one edge. The registered R3.H2.R1 split has a proved threshold-$9$-through-$12$ step and an open step for $H(n)\ge13$. This gives a route for using a future order-67 safe-set theorem in an upstream subgoal under explicit core assumptions. A second R3.H2 split has merged as PR 171823. [Registered R3.H2 statement and R1 split](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R3.H2) · [Merged R3.H2.R2 split](https://github.com/lefttosolve2/open-math-agents/pull/171823)
 
+The merged R2.H2.R2.H2.R1.H2.R3.H4.R1 split treats thresholds $H(n)\ge14$ using the ordinary degree plus the number of incident bare edges. Its second step retains the upper bound on ordinary degree and the edge in at least three triangles. It also requires a bare edge and a weighted-degree bound involving edges in each vertex link. The order-67 safe-set target would imply the $n=67$, $H(n)=14$ instance of this registered step. [Merged threshold-14 split](https://github.com/lefttosolve2/open-math-agents/pull/136371) · [Exact second step](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H4.R1.H2/agent.txt)
+
 ### Folkman existence in Lean
 
 The Lean formalization of Erdős 582 supplies a $K_4$-free graph in which every edge two-coloring has a monochromatic triangle. This obstructs the universal spanning triangle-free comparison that preserves every independent set on the same vertices.

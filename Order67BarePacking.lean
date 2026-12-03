@@ -431,6 +431,122 @@ theorem thirteen_eight_spoke_excess_budget {I H : Finset (Fin n)}
     (S.filter fun x => bareContacts G (univ \ H) x = 8).card
   omega
 
+/-- Separate the shortage of omitted eight-spoke highs from the rest of the
+thirteen-set budget. Each high crossing to an omitted mark refunds one unit. -/
+theorem thirteen_eight_spoke_budget_by_omitted_marks {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2)
+    (hMark : ∀ y ∈ H \ I, bareContacts G (univ \ H) y = 8 →
+      bareContacts G (I ∩ H) y ≤ 1) :
+    let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+    let S := I ∩ H
+    let Y := H \ I
+    let deficit := ∑ x ∈ S, (7 - bareContacts G (univ \ H) x)
+    let shortage := ∑ y ∈ Y \ M, (2 - bareContacts G S y)
+    let highExcess := ∑ y ∈ Y, (bareContacts G S y - 2)
+    let totalExcess := ∑ y ∈ univ \ I, (bareContacts G I y - 2)
+    2 + 2 * (M \ I).card + deficit + shortage + (totalExcess - highExcess) ≤
+      (I ∩ M).card + ∑ y ∈ M \ I, bareContacts G S y := by
+  classical
+  dsimp only
+  let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+  let S := I ∩ H
+  let Y := H \ I
+  let q (y : Fin n) := bareContacts G S y
+  have hSelected : (S.filter fun y => bareContacts G (univ \ H) y = 8) = I ∩ M := by
+    ext y
+    simp only [M, S, mem_filter, mem_inter]
+    tauto
+  have hSub : M \ I ⊆ Y := by
+    intro y hy
+    exact mem_sdiff.mpr ⟨(mem_filter.mp (mem_sdiff.mp hy).1).1, (mem_sdiff.mp hy).2⟩
+  have hRest : Y \ (M \ I) = Y \ M := by
+    ext y
+    simp only [Y, mem_sdiff]
+    tauto
+  have hSplit := sum_sdiff (f := fun y => 2 - q y) hSub
+  rw [hRest] at hSplit
+  have hMarks : (∑ y ∈ M \ I, (2 - q y)) + (∑ y ∈ M \ I, q y) = 2 * (M \ I).card := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ _y ∈ M \ I, (2 : ℕ) := by
+        apply sum_congr rfl
+        intro y hy
+        have hq := hMark y (hSub hy) (mem_filter.mp (mem_sdiff.mp hy).1).2
+        change q y ≤ 1 at hq
+        omega
+      _ = _ := by simp [Nat.mul_comm]
+  have hBudget := thirteen_eight_spoke_excess_budget hI hSize hHigh hLow hSpokes hFloor
+  change 2 + (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) + (∑ y ∈ Y, (2 - q y)) +
+    ((∑ y ∈ univ \ I, (bareContacts G I y - 2)) - ∑ y ∈ Y, (q y - 2)) ≤
+    (S.filter fun y => bareContacts G (univ \ H) y = 8).card at hBudget
+  rw [hSelected] at hBudget
+  change 2 + 2 * (M \ I).card + (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) +
+    (∑ y ∈ Y \ M, (2 - q y)) +
+    ((∑ y ∈ univ \ I, (bareContacts G I y - 2)) - ∑ y ∈ Y, (q y - 2)) ≤
+    (I ∩ M).card + ∑ y ∈ M \ I, q y
+  omega
+
+/-- When the thirteen-set chooses exactly half the marks plus one, each chosen
+nonmark has seven low spokes and all excess comes from high-only crossings. -/
+theorem thirteen_eight_spoke_saturated_budget {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2)
+    (hMark : ∀ y ∈ H \ I, bareContacts G (univ \ H) y = 8 →
+      bareContacts G (I ∩ H) y ≤ 1) :
+    let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+    M.card + 2 = 2 * (I ∩ M).card →
+      (∀ x ∈ (I ∩ H) \ M, bareContacts G (univ \ H) x = 7) ∧
+        (∑ y ∈ univ \ I, (bareContacts G I y - 2)) =
+          ∑ y ∈ H \ I, (bareContacts G (I ∩ H) y - 2) := by
+  classical
+  dsimp only
+  let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+  let S := I ∩ H
+  let Y := H \ I
+  let deficit := ∑ x ∈ S, (7 - bareContacts G (univ \ H) x)
+  let highExcess := ∑ y ∈ Y, (bareContacts G S y - 2)
+  let totalExcess := ∑ y ∈ univ \ I, (bareContacts G I y - 2)
+  intro hEquality
+  change M.card + 2 = 2 * (I ∩ M).card at hEquality
+  have hCard : (M \ I).card + (I ∩ M).card = M.card := by
+    simpa [inter_comm] using card_sdiff_add_card_inter M I
+  have hOmitted : (∑ y ∈ M \ I, bareContacts G S y) ≤ (M \ I).card := by
+    calc
+      _ ≤ ∑ _y ∈ M \ I, (1 : ℕ) := by
+        apply sum_le_sum
+        intro y hy
+        obtain ⟨hyM, hyI⟩ := mem_sdiff.mp hy
+        obtain ⟨hyH, hyEight⟩ := mem_filter.mp hyM
+        exact hMark y (mem_sdiff.mpr ⟨hyH, hyI⟩) hyEight
+      _ = _ := by simp
+  have hBudget := thirteen_eight_spoke_budget_by_omitted_marks hI hSize hHigh hLow hSpokes hFloor hMark
+  change 2 + 2 * (M \ I).card + deficit + (∑ y ∈ Y \ M, (2 - bareContacts G S y)) +
+    (totalExcess - highExcess) ≤ (I ∩ M).card + ∑ y ∈ M \ I, bareContacts G S y at hBudget
+  have hExcess : highExcess ≤ totalExcess := by
+    calc
+      _ ≤ ∑ y ∈ Y, (bareContacts G I y - 2) := sum_le_sum fun y _ =>
+        Nat.sub_le_sub_right (bareContacts_mono_finset inter_subset_left y) _
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+        (fun y hy => mem_sdiff.mpr ⟨mem_univ y, (mem_sdiff.mp hy).2⟩) (by omega)
+  constructor
+  · intro x hx
+    change x ∈ S \ M at hx
+    have hSelected := (mem_sdiff.mp hx).1
+    have hNotEight : bareContacts G (univ \ H) x ≠ 8 := fun h =>
+      (mem_sdiff.mp hx).2 (mem_filter.mpr ⟨(mem_inter.mp hSelected).2, h⟩)
+    have hSpoke := hSpokes x hSelected
+    have hOneDeficit : 7 - bareContacts G (univ \ H) x ≤ deficit :=
+      single_le_sum (f := fun y => 7 - bareContacts G (univ \ H) y)
+        (fun _ _ => Nat.zero_le _) hSelected
+    omega
+  · change totalExcess = highExcess
+    omega
+
 /-- A discarded low witnessing two marked entrants spends excess on each
 grade-ten source it serves and at least one third per marked leaf it serves. -/
 theorem discarded_low_witness_excess {I M T L : Finset (Fin n)}
