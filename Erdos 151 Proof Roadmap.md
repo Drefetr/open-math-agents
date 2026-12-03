@@ -126,7 +126,7 @@ Every maximum thirteen at six attached marks chooses five or six marks. At four 
 
 A maximum thirteen choosing five of the six attached marks has width eight. The written proof reduces the widths to eight and nine. At width nine, none of the 253 rooted cases has a label satisfying the local high ranks. [Five-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-five-of-the-six-attached-marks>) · [Width-nine replay](Order67FourteenHighMaxTenSixSpokesFiveChosen.py)
 
-A maximum thirteen choosing all six attached marks also has width eight or nine. The proof excludes four or more chosen nonmarks by the daughter partition of the omitted nonmarks, using the leaf and grade-ten rank bounds. [Six-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-all-six-attached-marks>)
+A maximum thirteen choosing all six attached marks has width nine. The width-eight replay reduces 2,473 rooted classes to five common-low profiles. The discarded-low count excludes three, and both solvers reject the remaining two. [Six-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-all-six-attached-marks>) · [Width-eight proof](<Erdos 151 Order 67 Proof.md#excluding-width-eight-when-all-six-marks-are-chosen>) · [Width-eight replay](Order67FourteenHighMaxTenSixSpokesSixChosen.py)
 
 Lean checks the excess budget for a maximum thirteen in terms of its selected eight-spoke highs and the allocation of that excess among discarded-low witnesses. The written argument supplies the witness demands from the swaps that introduce two marks from the maximum. [Crossing and witness bounds in Lean](Order67BarePacking.lean) · [Discarded-low counting proof](<Erdos 151 Order 67 Proof.md#counting-discarded-lows-at-the-remaining-maxima>)
 

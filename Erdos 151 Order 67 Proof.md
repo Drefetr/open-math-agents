@@ -24107,6 +24107,43 @@ D_T+\left\lceil D_L/3\right\rceil\le\lambda.
 $$
 Lean checks the weighted incidence sum as `discarded_low_witness_excess`. When $M$ chooses all six marks, every chosen $T$ is unattached. Its XII retains three old nonmarks and introduces four marks, so it contributes two to $D_T$. In particular a chosen $T$ at $\lambda=2$ forces $D_L=0$, and then every leaf XII chooses four nonmarks. [Lean witness count](Order67BarePacking.lean)
 
+##### Excluding width eight when all six marks are chosen
+
+For width eight, the maximum chooses all six marks and an independent pair of unattached nonmarks. Enumerate the eight-nonmark triangle-free atlas and the six daughters, keeping at most three daughters at a mate. At upper spoke labels, apply the maximum cut and test each leaf's full XII. If a chosen nonmark of high degree three cannot be a $T$ with a XII compatible with the maximum, its label spends at least one more spoke unit. Test directed overlaps with the maximum and then the minimum discarded-low demand from the leaf rows. Each lost shared low-good high costs at least one unit of the receiver's allowance.
+
+After the joint optimistic leaf test, split each chosen degree-three vertex into seven spokes or at most six. For a seven-spoke choice require a $T$ XII and reserve two excess units for its four newly chosen marks. Use each leaf's minimum demand over its eligible rows as a lower bound for the remaining excess required. Color the surviving rooted graphs by daughter counts and membership in the chosen pair. At exact labels, share the local rank search across rooted maxima of the same graph and daughter vector. Then test each maximum's exact crossing cut, overlap family, and common-low coverage with its root fixed.
+
+| Stage | Width eight |
+|---|---:|
+| Candidate unattached pairs | 451,574 |
+| Allow the maximum cut | 339,891 |
+| Allow each leaf XII at upper labels | 40,756 |
+| Allow upper-label $T$ rows or charge required spoke decreases | 37,470 |
+| Allow leaf overlap with the maximum | 13,083 |
+| Allow the necessary leaf witness demand | 6,233 |
+| Joint optimistic leaf rows | 5,127 |
+| Rooted classes after splitting the chosen types | 2,473 |
+| Exact local labels | 462 |
+| Exact joint families | 11 |
+| After compulsory common-low coverage | 5 |
+| After the combined discarded-low demand | 2 |
+| After low-incidence constraints | 0 |
+
+Three of the five common-low profiles have the same nonmark graph. Label its nonmarks $0$ through $7$. The double mate $0$ has no nonmark edges. The four singleton mates $1,2,3,4$ induce the edges between $1,2$ and between $3,4$. The unattached nonmarks $5,6,7$ induce the edges from $5$ to $6$ and $7$, and $6$ sees $1,3$ while $7$ sees $2,4$. The maximum chooses $6,7$, both $T$. Its excess allowance is four, exhausted by their four pair witnesses. Thus every leaf uses four nonmarks, choosing mates with three daughters in all. A singleton's leaf would need either two more singleton mates, impossible because any three singleton mates contain an edge, or the double mate and an independent pair of unattached nonmarks. The only such pair is $6,7$, and the retained singleton sees one of them.
+
+The other two profiles have only low-good highs. The low-mask encoding uses their low-good labels and bare spoke totals.
+
+| Chosen pair of nonmarks, numbered from zero | Variables | Clauses | Nonempty low masks | CaDiCaL 1.9.5 | Glucose 4.2 |
+|---|---:|---:|---:|---|---|
+| $\{5,6\}$ | 134,719 | 285,049 | 257 | UNSAT | UNSAT |
+| $\{4,7\}$ | 184,646 | 395,923 | 309 | UNSAT | UNSAT |
+
+A maximum choosing all six attached marks therefore has width nine. [Six-mark width-eight replay](Order67FourteenHighMaxTenSixSpokesSixChosen.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenSixSpokesSixChosen.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
