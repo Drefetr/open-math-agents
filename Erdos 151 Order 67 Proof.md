@@ -23945,6 +23945,130 @@ Thus every maximum thirteen at six attached marks chooses at least five marks. T
 python -BS Order67FourteenHighMaxTenSixSpokesFourChosen.py
 ```
 
+##### A maximum choosing five of the six attached marks
+
+Fix a maximum thirteen $M$ choosing five of the six attached marks and let $x$ be the omitted mark, with mate $X$. Write $S$ for the selected nonmarks, $w=|S|$, and $O=W\setminus S$. Write $\ell=1$ if $X\in S$, and $\ell=0$ otherwise. This is exactly the daughter total among $S$. Put $\delta=\sum_{s\in S}(7-c_s)$, and let $\sigma_W$ be the shortage to two high crossings at the omissions in $O$. The cap and raw grade give
+$$
+\delta+\sigma_W\le1+\ell,\qquad g_S\ge10+5w
+$$
+with $g_S$ the selected nonmark grade sum. Since $g_S\le10w$, this requires $w\ge2$. The raw excess allowance after the known high excess is at most
+$$
+\Lambda=1+\ell-\delta-\sigma_W.
+$$
+For a leaf XII with three nonmarks, the selected nonmark grade sum must reach 27, and the daughter total is at most two. For a four-nonmark XII the grade sum must reach 36, all selected nonmarks have $c=7$, and the daughter total is exactly three. In the latter row every omitted non-source mark has its mate selected. Every $T$ XII needs two other grade tens. Its two-nonmark XII chooses five leaves, two grade tens, and at most one daughter among the selected nonmarks. Its three-nonmark XII chooses four leaves, needs nonmark grade sum at least 29 and a selected daughter total $\ell_T$ of one or two, with extra deficit at most $\ell_T-1$.
+
+**Five or six selected nonmarks.**
+
+The five selected leaves need at least two mates in $O$, so $w\le6$. At $w=6$ the two omitted nonmarks have five or six daughters, hence at least one is a triple mate $A$. Its daughters must use four-nonmark XII, so $A$ has $c=7$ and is $T$, with no nonmark edges. Then every member of the independent $S$ can see only the other omitted nonmark within $W$, and has at most one daughter. All of $S$ has grade at most nine. Thus $A$ has only one other possible grade ten, but needs two.
+
+Suppose $w=5$. An unattached $T$ in $S$ would retain exactly its three old nonmark neighbors in its XII, which must be all of $O$, with daughter total five or six. This exceeds two. If the singleton $X\in S$ were $T$, it retains two neighbors in $O$. Any pair of the three omitted mates has daughter total at least two, since $O$ has five daughters and each mate has at most three. This excludes two-nonmark XII. Its three-nonmark XII cannot add the remaining $O$, whose three daughter counts sum to five. So its third choice is an unattached member of $S$. This choice must miss the two retained $O$ and has no edges within $S$, hence grade at most eight, too low for the required nonmark sum 29. Thus there is no selected $T$.
+
+The only possible selected grade ten is $X=D$ when $\ell=1$. In that case $X$ sees all of $O$. Any $T$ in $O$ must retain $X$, but cannot then choose a second grade ten since every other candidate lies in $O$ and sees $X$. If even $X$ is below grade ten, any $T$ in $O$ must choose both other $O$ of grade ten. For $\ell=0$ these have at least three daughters. For $\ell=1$ every $T$ must be the unique triple mate, since its two nonmark choices have at most two daughters between them. Both other mates are then non-$T$ grade tens, whose extra deficit at least two exceeds their three-nonmark cap. At two nonmarks their daughter count two exceeds the bound one. Thus there is no $T$ at all when $w=5$.
+
+A triple mate would require four-nonmark XII at its daughters, forcing it to be $T$. Hence at $\ell=0$ the counts in $O$ are $(2,2,2)$, and at $\ell=1$ they are $(2,2,1)$. Consider a daughter of a double mate $A$, with another double mate $B$. A three-nonmark XII chooses all four other daughters, and includes two unattached extras from $S$. It needs at least one grade-nine extra to reach 27. That extra has two high edges, hence is $R$, and sees both other members of $O$ because it misses $A$. The omitted $B$ already has both daughters selected, so it gives excess. Paying one unit would require both extras to be ninths and the mate of grade ten, in which case $B$ has four crossings and two units of excess. Thus all double-mate daughters use four nonmarks. At $\ell=0$ there are only even daughter counts, inconsistent with chosen daughter total three. At $\ell=1$, both $A,B$ have $c=7$ and no nonmark edges since there is no $T$. An unattached high of $S$ can see only the third omitted nonmark and has grade at most eight. A four-nonmark row needs two unattached ninths besides the double mate and one singleton, impossible.
+
+**Two selected nonmarks.**
+
+Suppose $w=2$. Both chosen nonmarks have grade ten by raw grade, and raw is exactly 95. A chosen $T$ would share at least three of its marked XII choices with $M$, which selects its source and has zero allowance against two swaps. Thus both chosen grade tens are non-$T$, with $\delta\ge2$. This forces $\ell=1$, $\delta=2$ and $\sigma_W=0$. Write $A=X$ for the selected singleton $D$ and $B$ for the selected unattached $D$. Their nonmark degrees are three and four. Every omitted nonmark $y$ has exact crossing count
+$$
+d_y+|N_b(y)\cap\{A,B\}|=2.
+$$
+In particular every unattached omitted nonmark sees both, a singleton sees exactly one, and a double misses both. There are no triples.
+
+Every leaf chosen by $M$ uses three or four nonmarks. At two it shares at least four marks with the exact receiver. At three it must choose $x$ and avoid any shared low-good nonmark, hence both $A,B$. At four it avoids both $D$ by the seven-spoke cap. It still chooses $x$, because omitting $x$ would leave a non-source omitted mark with no chosen mate at a cap-exact four-nonmark row.
+
+Let $r$ count double mates in $O$. There are $r+1$ unattached highs, $2-r$ singleton mates seeing $A$, and $3-r$ singleton mates seeing $B$. An unattached member of $O$ cannot see any other unattached member or any of the singletons, because they share a bare neighbor in $\{A,B\}$. Its possible additional bare neighbors are double mates. The singleton mates on each side are independent.
+
+**No double mate in $O$.**
+
+Write $C,D'$ for the singleton mates seeing $A$, $P,Q,R'$ for those seeing $B$, and $U$ for the lone unattached member. It sees only $A,B$. Every leaf row at a daughter in $O$ must choose $U$, either with two singleton mates at three nonmarks, or three at four nonmarks, by the daughter count.
+
+There is no $T$ in the $A$ group. Such a high would retain $A$ and an opposite singleton in XII. Their two daughters exceed the two-nonmark limit one. A three-nonmark XII would require a third unattached choice of $c=7$ because $A$ spends the extra deficit unit, but $B$ has six spokes and $U$ sees $A$. There is also no $T$ in the $B$ group. It retains $B$ and a singleton from the $A$ group. At three nonmarks the latter is at most grade nine with $c=7$, so a third $T$ is needed. No $T$ lies in the $A$ group, and every $B$ group singleton sees $B$. At two nonmarks the chosen pair is $B$ and a non-$T$ ten in the $A$ group. The other $A$ group singleton and $U$ then have just one crossing each, from its daughter and $B$, respectively. Their shortages add at least two, beyond the allowance of one once the two grade-ten deficits and chosen daughter count are accounted for.
+
+With no $T$, every four-nonmark leaf row would be exact raw grade. But it chooses $x,U$ and three singletons of which say $a$ see $A$. The omitted $A,B$ receive $2+a$ and $4-a$ crossings, giving two high excess units. Thus all leaf rows use three nonmarks. If a daughter in the $A$ group chooses both $A$ group singleton mates, then $A$ receives four crossings and $B$ only one. Paying the surplus at $A$ would require two grade tens and the grade-nine $U$, leaving no room for the shortage at $B$. Hence each such daughter chooses one singleton from each group.
+
+A grade-ten $B$-group singleton has at least three nonmark neighbors since it is not a $T$. It sees $B$ and must see both $A$-group singleton mates. Thus it cannot be chosen by a daughter in the $A$ group. To pay the excess at $A$ or $B$ in each of the $A$-group rows, both $C,D'$ must themselves have grade ten. Each has a nonneighbor partner in the $B$ group and must see at least two among its three members. So each is $D$ and has a unique such nonneighbor. Their daughters' rows then choose the respective nonneighbor and $U=R$, with the only surplus spent at $A$.
+
+If the two nonneighbors coincide, the two exact rows choose each other's source and share three marks and the low-good $U$, impossible. Otherwise call them $P,Q$ and call the remaining $B$-group mate $R'$. The two nonneighbors each see the other $A$-group mate and $B$, so are $(9,6)$ by their required grade nine in the corresponding row. The high $R'$ sees both $C,D'$ and cannot choose them. Its daughter XII chooses $U$ and one of $P,Q$. This requires $R'$ to have grade ten to pay the excess at $B$. Whichever of $P,Q$ is chosen also overfills the adjacent $A$-group mate, which sees its selected daughter together with $R'$ and that partner. This is impossible.
+
+**One double mate in $O$.**
+
+Write $E$ for the double mate, $C$ for the singleton seeing $A$, $P,Q$ for the singletons seeing $B$, and $U,V$ for the unattached highs. Any daughter of $E$ chooses both $U,V$ at three or four nonmarks by the daughter counts. Thus $E$ misses them, and $U,V$ see only $A,B$. A three-nonmark row needs $E$ grade ten and $U,V$ ninths to pay the excess at $A$ from its daughter $x$ and both $U,V$. A four-nonmark row adds a singleton. Since the total excess at $A,B$ is then two, this requires both $E$ and the chosen singleton to be $T$, with $U,V$ grade nine. In particular $U,V$ are $R$.
+
+The double mate $E$ cannot be $T$. If it were, it would have a unique old nonmark neighbor $Y$ in $\{C,P,Q\}$. Any such $Y$ adjacent to $E$ cannot be $T$. For $Y=C$ it would retain $A,E$, with daughter total three. For $Y=P$ or $Q$ it would retain $B,E$, with daughter total two, so a three-nonmark rank would need another unattached $c=7$ nonmark. Both $U,V$ are barred by $B$. Thus the two-nonmark row at $E$ would need $Y$ ten and $B$ the only possible unattached grade ten, since adding any singleton gives two daughters. This requires $Y=C$. But then $U,V$ each have just one crossing from $B$, against shortage at most one after the two grade-ten deficits. At three nonmarks, keeping $A,Y$ would require another unattached $c=7$ choice, barred by $A$. Keeping $B,Y$ forces $Y=C$. No second singleton in $O$ misses $B$, and $A$ together with $B$ would exceed the deficit cap. Without $A,B$, the only raw possibility is two singletons and one of $U,V$, since two unattached ninths and one ten fall short. That profile has raw grade at most the floor, but the two singleton selections and the unattached choice give an excess at $A$ or $B$, with $x$ selected. This excludes $E=T$.
+
+Therefore every daughter of $E$ uses three nonmarks, and $E$ is a non-$T$ ten with at least two nonmark neighbors among $C,P,Q$. At most one singleton can be $T$, since those adjacent to $E$ cannot. In a singleton's four-nonmark XII, the non-$T$ ten $E$ cannot be chosen, so it chooses all three singletons and one unattached high. It needs two raw units for the crossings at $A,B$ and therefore at least two $T$, impossible. At three nonmarks it cannot keep $E$ with its own mate by daughter count. Keeping both $U,V$ would give two units at $A,B$ against raw allowance at most one. Thus it keeps one unattached and two singleton mates. The two daughters of $E$ are selected, and at least one of those two singletons sees $E$. Together with an excess at $A$ or $B$, this requires both chosen singletons to be grade ten and exactly one to see $E$. All singleton mates are consequently grade ten. Each $B$-group neighbor of $E$ must be a non-$T$ ten with at least three nonmark neighbors, so must also see $C$. If $C$ were adjacent to $E$, this gives a triangle with one of the other neighbors of $E$. Therefore $E$ sees both $P,Q$, and $C$ is its unique singleton nonneighbor. The two daughters of $P,Q$ would have to choose that nonneighbor to keep exactly one selected neighbor of $E$, but they both have a bare edge to $C$. Contradiction.
+
+**Two double mates in $O$.**
+
+Write $E,F$ for the doubles, $C$ for the sole singleton seeing $B$, and $U,V,P$ for the unattached highs. No unattached member of $O$ can be $T$, because it would retain both $A,B$ in its three-nonmark XII, exceeding the deficit cap.
+
+At a daughter of $E$, a three-nonmark XII keeps $E$ and two unattached choices. Let $z$ count the chosen unattached highs adjacent to $F$. Since those choices miss $E$, their combined grade is at most $18+z$. The raw surplus is at most $1+z$. The omitted $A$ sees $x$ and both choices, giving one unit. The omitted $F$ sees both its selected daughters, its $z$ chosen unattached neighbors and a possible edge to $E$. Thus $E$ is grade ten, $EF$ is absent, and the extras would each need to be grade nine plus its indicator of adjacency to $F$. Because none can be $T$, both are $R$ missing $F$.
+
+At four nonmarks the daughter of $E$ keeps $E,C$ and two unattached choices. The raw surplus is at most $2+z$. The omitted $A,B$ each give one unit, and $F$ contributes at least $z$ with its two chosen daughters. Exactness of these bounds forces $E,C$ to be $T$ and $F$ to miss both. But $C$ also misses $E$ by independence of the support, leaving just $B$ as its nonmark neighbor and making grade ten impossible. Thus all double daughters use three nonmarks, both $E,F$ have grade ten, they miss each other, and at least two unattached $R$, named $U,V$, miss both. Their only neighbors are $A,B$.
+
+The singleton $C$ cannot be $T$ if it sees a double mate. It would retain $B$ and that double, so a two-nonmark rank fails the daughter cap. A three-nonmark rank needs a third unattached choice with $c=7$, but every unattached candidate sees $B$.
+
+If the remaining unattached $P$ misses $F$, then $F$ has only $C$ as a possible nonmark neighbor and must be $T$. At two nonmarks, it must choose $C$ and an unattached ten to keep the daughter total one. The only candidate is $B$, since $P$ then has at most three bare neighbors and cannot be $T$, and $C$ sees $B$. At three nonmarks $C$ must have at most six spokes, contribute a deficit and leave another chosen grade ten of type $T$. Only $E$ could supply it, but $E$ and $C$ already have three daughters. This fails. By symmetry $P$ sees both $E,F$.
+
+If $E$ is $T$, its only old nonmark neighbor is then $P$, so $C$ has grade at most nine, since it can see only $B,F$ and cannot be $T$ when it sees $F$. At two nonmarks a further grade ten would have to coexist with $P$, which sees $A,B,F$; no candidate remains. At three nonmarks $P$ must be $D$, given its four high neighbors, and the other two choices with $c=7$ must have two daughters between them. Outside $A,B,F$, which $P$ bars, only $C$ has a daughter. Thus $E$ is not $T$, and neither is $F$. Both are $D$ seeing $C,P$. Hence $C$ has four bare high neighbors and at most six low spokes, ruling out four nonmarks at its daughter. At three nonmarks its daughter keeps $C$ and two unattached highs. With $U,V$ there are two excess units at $A,B$ against raw allowance at most one. With $P$ and one $R$ the same two units are joined by an excess at the double mate with both daughters selected, since $P$ sees both doubles. The raw allowance is at most two. This closes the last case.
+
+Thus a maximum thirteen choosing five of the six attached marks has width eight or nine.
+
+##### A maximum choosing all six attached marks
+
+Let a maximum thirteen choose all six attached marks and an independent set $S$ of $w$ nonmarks. Write $O=W\setminus S$ for the omitted nonmarks. All six daughters have mates in $O$, and every mate has at most three daughters. The raw grade bound on $S$ is $g_S\ge6+5w$, so $w\ge2$, and at least two mates lie in $O$, so $w\le6$.
+
+Write $T=(10,7)$, $D=(10,6)$ and $R=(9,7)$, with the entries denoting bare grade and bare low spokes. Every leaf and $T$ has a full width-seven XII. A leaf with a double mate needs at least three nonmarks, since choosing five peer marks would choose its sister. With three nonmarks its row must choose all four peers outside its mate, so its two added nonmarks are unattached. The grade sum must reach 27. With four nonmarks all choices have seven low spokes, the chosen daughter total is exactly three, and the grade sum must reach 36. As a consequence a triple mate is $T$ and has no bare edges within $W$.
+
+A $T$ chooses two or three nonmarks in its XII, retains all its old nonmark neighbors, and requires two other grade tens among those choices. For two nonmarks its chosen daughter total is at most one. For three, the grade sum is at least 29 and the daughter total $d$ is one or two. Four chosen marks leave two omitted ones, of which $d$ have their mates among the choices. The cap gives $3+e+(4-d)+\sigma_W\le6$, where $e$ is the extra deficit beyond one per nonmark and $\sigma_W$ is the shortage at the omitted non-source nonmarks. Thus $d\ge1$. The spare at any leaf row for excess at omitted non-source highs is at most the grade sum of its chosen nonmarks minus nine times their number. In particular an omitted nonmark receiving $q$ bare crossings from the selected highs costs at least $\max(0,q-2)$ from that spare. Use these bounds below.
+
+**Six nonmarks.**
+
+The omitted nonmarks are two triple mates. Neither has a bare edge within $W$. Each member of $S$ is unattached and can see only $O$ within $W$, so none has grade ten. The two triples are $T$, each requiring two other tens.
+
+**Five nonmarks.**
+
+The daughter partition in $O$ is $(3,3,0)$, $(3,2,1)$ or $(2,2,2)$. In the first two, choose a triple $A$. Since $A$ has no nonmark edges, each member of $S$ has at most two such edges and hence grade at most nine. The two required grade tens in the XII at $A$ must be the other members of $O$. They have three daughters between them, exceeding the bound.
+
+In $(2,2,2)$, a $T$ in $S$ would retain all three members of $O$ in its XII, with six daughters. Thus no $T$ belongs to $S$, whose members have grade at most nine with at most three nonmark neighbors. A $T$ in $O$ would have to choose the other two doubles of grade ten together, with four daughters. In a three-nonmark row at a daughter of a double $A$, the two unattached choices are in $S$. At least one has grade nine to reach 27, and it sees both other doubles because it misses $A$ and there are only three omitted nonmarks. Their four daughters are all selected. The two excess units exceed the spare of at most one. Four nonmarks require exactly three daughters, impossible with even daughter counts.
+
+**Four nonmarks.**
+
+The daughter partition in $O$ is one of the following five.
+
+**Two triples and two unattached nonmarks.**
+
+Let $A,B$ be the triples and $X,Y$ the unattached vertices. All of $S$ has grade at most nine because $A,B$ have no nonmark edges. At $A$ the two other grade-ten choices must be $X,Y$, since the three daughters of $B$ bar its selection. A three-nonmark row now has zero chosen daughters, so the row chooses exactly the independent pair $X,Y$ of grade tens. Neither is $T$: its three retained nonmark neighbors would all lie in $S$, and an unattached $T$ with three nonmark choices needs a chosen daughter. Thus $X,Y$ are $D$, each seeing all four members of $S$.
+
+A daughter of $A$ can choose only three peer marks, so uses four nonmarks. The pair $X,Y$ is barred by the seven-spoke requirement. Hence the row chooses $A$ and three members of $S$. Each of $X,Y$ then receives three crossings, for two excess units against at most one spare.
+
+**A triple and three singletons.**
+
+Let $A$ be the triple. No member of $S$ can be $T$, since it would retain all three remaining members of $O$ and their daughter total would be three. Consequently $S$ has no grade ten. The two required grade tens at $A$ must be singleton mates. The two choices have two daughters, so the row uses three nonmarks. The third must be in $S$ to avoid a third daughter. It misses the two chosen singletons and $A$, so has at most one nonmark edge and grade at most eight, below the needed 29.
+
+**A triple, a double, a singleton and an unattached nonmark.**
+
+Let $A,B,C,P$ denote the four in that order. An unattached $T$ in $S$ would retain $B,C,P$ and their three daughters, so again all of $S$ has grade at most nine. The two required grade tens at $A$ lie in $\{B,C,P\}$ and cannot be $B,C$ with three daughters. If the row chooses three nonmarks, it cannot choose all three of $B,C,P$ and its added choice in $S$ misses both cochosen omitted nonmarks and $A$. It then has grade at most eight, below the needed 29. The two-nonmark choice must be $C,P$, since choosing $B,P$ would exceed one daughter.
+
+The choice $C,P$ has both grades ten at raw equality. Only the daughter of $C$ is omitted, because this row chooses five marks and misses the own daughters of any chosen mate. Therefore $B$ already receives two daughter crossings and must miss $C,P$. The pair $C,P$ is independent and $A$ has no nonmark edges, so $O$ is independent. All old nonmark neighbors of $P$ are unattached; this bars $P=T$ and gives $P=D$, seeing all of $S$. If $C$ were $T$ it would retain two neighbors from $S$, where no grade ten lies, and could not choose two grade tens. Thus $C$ also has at most six spokes.
+
+A daughter of $A$ chooses $A$ and three members of $S$ at its four-nonmark XII, because $P$ is barred by its spoke count and $B,C$ have their daughters chosen. The three chosen members send three crossings to $P$. To pay this excess, all three must have grade nine, and therefore each sees $P$ and one of $B,C$. No such crossing to $B$ is possible, as it would raise the total excess above the raw spare of one. They all see $C$, whose daughter is also chosen, again exceeding the allowance.
+
+**Three doubles and an unattached nonmark.**
+
+Let $A,B,C$ be the doubles and $P$ unattached. A $T$ in $S$ would retain three members of $O$, at least two of them doubles. A non-$T$ grade ten in $S$ must see all four members of $O$, so it is unusable as a leaf partner because it sees that leaf's mate. Each leaf has a three-nonmark XII since at four nonmarks there is no possible odd chosen daughter total. A daughter at $A$ chooses all four outside daughters and two unattached partners. If both partners lie in $S$, each grade-nine partner needs two neighbors in $\{B,C,P\}$, including at least one of $B,C$. Two grade nines give at least two excess units at $B,C$ against spare at most one, and a nine and an eight give excess against exact raw. Any lower grade sum fails.
+
+Thus every leaf row uses $P$ and one partner from $S$. It follows $P$ misses all three doubles and at least one member of $S$. If grade ten, $P$ would be $T$ with all its old neighbors unattached, which is impossible. Hence $P$ has grade at most nine. A partner in $S$ of a daughter of $A$ misses $A,P$ and sees only $B,C$. If grade nine, it overfills both doubles against spare at most one. If grade eight, it overfills one against exact raw. A lower grade again fails.
+
+**Two doubles and two singletons.**
+
+Let $A,B$ be the doubles and $C,D'$ the singletons. No $T$ can lie in $S$, since any three old nonmark neighbors have at least four daughters. A non-$T$ grade ten in $S$ sees all four omitted nonmarks, so is barred as a leaf partner. At a three-nonmark XII at a daughter of $A$, the added pair lies in $S$ and misses $A$. Each grade-nine partner has at least two edges into $\{B,C,D'\}$ and each grade-eight partner at least one. With the four outside daughters selected, only two additional crossings to $B,C,D'$ are free. Two grade nines give at least two excess units against spare at most one. A nine and an eight give excess at raw equality, and lower sums fail.
+
+The four-nonmark row must then choose $A$, one singleton, say $C$, and two partners from $S$. The partners have seven low spokes and miss $A,C$. If they send $r$ bare crossings to $B,D'$, their grades sum to $14+r$, and their only possible nonmark edges go to $B,D'$. With grades at most ten at $A,C$, the raw spare is at most $r-2$. The row chooses both daughters of $B$ and the daughter of $D'$, so at most one of the $r$ crossings is free. Thus the excess is at least $r-1$, exceeding the spare.
+
+Thus a maximum thirteen choosing all six attached marks also has width eight or nine.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
