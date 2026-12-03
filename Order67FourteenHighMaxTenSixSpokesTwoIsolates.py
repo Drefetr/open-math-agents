@@ -23,7 +23,7 @@ MARKS = FULL ^ NONMARKS
 
 
 @cache
-def mark_choices(pairs, isolate_count, maximum_nonmarks):
+def mark_choices(pairs, isolate_count, maximum_nonmarks, require_paired_endpoint=False):
     first_isolate = 14 - isolate_count
     pair = 3 << (first_isolate - 2)
     isolates = FULL ^ ((1 << first_isolate) - 1)
@@ -31,6 +31,7 @@ def mark_choices(pairs, isolate_count, maximum_nonmarks):
         (choice, choice.bit_count(), (choice & isolates).bit_count())
         for choice in range(0, 1 << 14, 1 << 8)
         if (not pairs or (choice & pair) != pair)
+        and (not require_paired_endpoint or choice & pair)
         and choice.bit_count() >= min(4, 7 - maximum_nonmarks)
     )
 
@@ -80,7 +81,7 @@ def geometries(atlas, pairs, isolate_count=2):
 
 
 def optimistic_rows(graph, adjacency, pairs, caps, degrees, counts, *, isolate_count=2,
-                    maximum_nonmarks=3):
+                    maximum_nonmarks=3, maximum_set_nonmarks=8, require_paired_endpoint=False):
     first_isolate = 14 - isolate_count
     leaves = tuple(range(8, first_isolate))
     attached = tuple(range(8, first_isolate - 2 * pairs))
@@ -92,13 +93,18 @@ def optimistic_rows(graph, adjacency, pairs, caps, degrees, counts, *, isolate_c
         barred = mask(j for j in attached if adjacency[j] & selected)
         grade = sum(degrees[i] + caps[i] for i in chosen)
         deficit = sum(8 - caps[i] for i in chosen)
-        for marks, count, isolates in mark_choices(pairs, isolate_count, maximum_nonmarks):
+        for marks, count, isolates in mark_choices(
+            pairs, isolate_count, maximum_nonmarks, require_paired_endpoint
+        ):
             if marks & barred:
                 continue
             t = width + count
             grade_sum = grade + 9 * count - isolates
             raw_maximum = grade_sum + 5 * (13 - t)
-            maximum = count >= 4 and t <= 13 and raw_maximum >= 95 and deficit <= t - 2
+            maximum = (
+                count >= 4 and width <= maximum_set_nonmarks
+                and t <= 13 and raw_maximum >= 95 and deficit <= t - 2
+            )
             leaf = t == 7 and 2 <= width <= maximum_nonmarks and grade_sum >= 63 and deficit <= 6
             if not (maximum or leaf):
                 continue
@@ -156,9 +162,10 @@ def passing_labels(shape, degrees, domains, representatives):
             yield label
 
 
-def rank_labels(adjacency, daughters, pairs, degrees, caps, counts, *, isolate_count=2):
+def rank_labels(adjacency, daughters, pairs, degrees, caps, counts, *, isolate_count=2,
+                projection_type=Projection, label_search=passing_labels):
     mark_lows = (8,) * (6 - isolate_count)
-    shape = Projection(adjacency, 13, isolate_count=isolate_count, upper_lows=caps + mark_lows)
+    shape = projection_type(adjacency, 13, isolate_count=isolate_count, upper_lows=caps + mark_lows)
     representatives = tuple(8 + sum(daughters[:i]) for i, d in enumerate(daughters) if d)
     if pairs:
         representatives += (len(adjacency) - 2 * pairs,)
@@ -177,9 +184,11 @@ def rank_labels(adjacency, daughters, pairs, degrees, caps, counts, *, isolate_c
                 continue
             counts["refined"] += 1
             counts["labels"] += prod(map(len, domains))
-            for label in passing_labels(shape, degrees, domains, representatives):
+            for label in label_search(shape, degrees, domains, representatives):
                 counts["local"] += 1
                 yield label
+    if projection_type is not Projection:
+        projection_type.patterns.cache_clear()
     Projection.patterns.cache_clear()
     HighProjection.patterns.cache_clear()
 

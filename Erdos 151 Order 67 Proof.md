@@ -23817,6 +23817,39 @@ At six marks there are now no isolates and at most one bare pair. [One-isolate r
 python -BS Order67FourteenHighMaxTenSixSpokesOneIsolate.py
 ```
 
+##### Excluding the last bare pair at six marks
+
+Suppose $p=1$ and $j=0$, with four daughters of nonmarks. A maximum XIII chooses four or five marks and exactly one paired endpoint. At four marks it must choose one endpoint since every omitted mark needs a crossing. At five marks it cannot fill the support with daughters alone. The maximum chooses at least two nonmarks by the raw bound. A $T$ uses full XII. With two nonmarks it chooses two grade tens, all four daughters and one paired endpoint, at exact raw. With three nonmarks it must choose one paired endpoint and three daughters, since leaving both pair endpoints wholly uncovered and paying at least three deficits exceeds cap six. If $d$ is the chosen nonmarks' daughter total, then $d\le1$ and their extra deficit plus omitted-nonmark shortage is at most $d$. The nonmark grade sum must be at least 29. In particular an unattached $T$ whose old high neighbors are all unattached keeps exactly those three nonmarks, each with seven spokes, and needs at least two other $T$.
+
+**Excluding a leaf XI.** A leaf XI would choose four independent $T$ in a set $S$ and one paired endpoint, and retain its old high mate. If the source is paired, its mate is that endpoint. If the source is attached, at least one endpoint must be selected since every omitted unmarked leaf needs its mate chosen. Thus the four $T$ cover all four daughters, and the four omitted nonmarks $O$ are unattached. There are $12-4=8$ bare crossings from $S$ to $O$. The exact cap forces two at each member of $O$. Two members of $O$ can meet only if their two-element neighborhoods in $S$ are complementary. Any $T$ in $O$ must retain its two old neighbors in $S$ and choose exactly one additional old neighbor in $O$. Its row omits only one daughter, so the two retained neighbors in $S$ cannot include a double or triple mate, or two singleton mates.
+
+- With four singleton mates in $S$, there is no $T$ in $O$. Each $T$ in $S$ keeps two members of $O$ in XII. At width two in the nonmarks it needs both to be grade ten. At width three it needs one $D$ and one $R$ alongside a $T$, by the grade sum and extra deficit bounds. Thus every member of $O$ is either $R$ or a grade ten, with at least one grade ten. A grade ten needs at least two neighbors in $O$ and each such neighbor must also be grade ten since an $R$ has just its two edges into $S$. These requirements force two complementary pairs of vertices inducing a complete bipartite graph, and all four are $D$. The two members of $S$ with the same old $D,D$ pair must each use the two-nonmark XII. One exact row contains the other's two old $D$ and its daughter, giving three crossings at the omitted source.
+- With two double mates in $S$, every $T$ in $O$ must see both unattached $S$. Its third neighbor in $O$ has the complementary neighborhood and needs seven low spokes as a retained choice in a row with no selected daughter mate. That neighbor has at most three high edges, two into $S$, so it serves only one such $T$. Each unattached $S$ needs at least two $T$ in $O$. They require two distinct complementary neighbors, leaving only two vertices of $O$ adjacent to either unattached $S$, which needs three.
+- With a triple mate and a singleton in $S$, every $O$ neighborhood misses the triple, which has no edge left after its three daughters. Complementary neighborhoods cannot occur, so $O$ has no internal edge and no $T$. An unattached $S$ then lacks the required $T$ choices.
+- With a double $A$, singletons $B,C$ and unattached $Z$ in $S$, the row at $Z$ retains three members of $O$, including two $T$. Those two miss one another and the third neighbor of $Z$ by triangle-freeness. Each requires an edge to the sole member $U$ of $O$ missing $Z$. Thus the two chosen $T$ have the same neighborhood in $S$, say $\{Z,B\}$, and $U$ has the complementary neighborhood $\{A,C\}$. Retention at either $T$ forces $U$ to be $D$ because it has at least four high edges and the cap allows only one further deficit. Its degree is exhausted, so the third old choice at $Z$ is $R$. The exact row at $Z$ selects three daughters. The two selected $T$ give $B$ its two crossings and force omission of its daughter. Both daughters of $A$ are chosen, so the selected $R$ misses both $A,B$. Each selected $T$ has its own XII retaining $Z,B,U$ and omitting the daughter of $B$. Its three chosen daughters are common to the exact $Z$ receiver, exceeding its two source slots.
+
+**Attachment bounds and replay.** Every leaf therefore uses full XII. Each such row chooses exactly one endpoint of the pair. This is retained at a paired source. At an attached source, omitting both endpoints would leave at most three marks available, forcing four nonmark deficits in addition to the four paired-endpoint shortages. Each row thus chooses at least two peer daughters, leaving at most two daughters per mate. A double mate forces four nonmarks at its daughter's row and thus has seven low spokes, giving it at most three high neighbors and at most one nonmark neighbor. In a maximum XIII at least three daughters are chosen, so at least two mothers are omitted and $w\le6$.
+
+The replay uses the eight-nonmark atlas, four daughters modulo automorphisms, and these gates on double mates. At upper labels it uses the prescribed widths and the required paired endpoint, retaining the leaf mate and excluding the source's own shortage. It tests the maximum and all six leaves jointly with just the marks known low-good. Exact label domains then require full XII at leaves and $T$, and use the nonmark support thresholds from the seven-mark replay. The final test includes all sources of grade at least seven and the known low-good $T,D,R$.
+
+| Stage | Count |
+|---|---:|
+| Geometries | 19,844 |
+| Maximum XIII at upper labels | 15,819 |
+| Joint maximum and leaf rows at upper labels | 1,032 |
+| Candidate grade-ten roots | 5,255 |
+| Nonempty refined root-labelled domains | 79 |
+| Label tuples in those domains | 4,496,500 |
+| Root-labelled local records | 85 |
+| Distinct local records | 14 |
+| Joint terminal families | 0 |
+
+Hence all six marks are attached leaves with mates among the nonmarks. [One-pair replay](Order67FourteenHighMaxTenSixSpokesOnePair.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesOnePair.py
+```
+
 ##### Excluding a grade-ten thirteen-terminal when all six marks are attached
 
 Suppose $p=j=0$ and a $T$ uses XIII. It chooses all six marks and three unattached nonmarks $S$ with seven low spokes. The grade sum is at least 26 and no chosen vertex is $T$, so the types are $R,R,R$ or $R,R,(8,7)$. The XIII has zero low excess. Its high excess away from its source is one in the first case and zero in the second.
@@ -23832,6 +23865,27 @@ The other $T$ at $B$ cannot use XII because there are only two grade tens. Its X
 If $S$ includes a weak $P=(8,7)$, that vertex has at most two nonbare ordinary low neighbors. Any two nonadjacent such neighbors could append together to its bare eight. That independent ten has width one, at most three and five through XII, and at most seven at XIII. The raw bounds fail through XII. The XIII keeps at least four old lows and hence has deficit at most $t-6$, giving raw at most 94 against 98. Thus the nonbare ordinary low neighbors of $P$ are pairwise adjacent, and its triangle-free link allows at most two.
 
 At a leaf XII choosing $P$, all three chosen marks come in distinct swaps, by overlap with the exact $T$ XIII. The swap introducing $P$ therefore pairs it with a mark. The discarded low is bare to the leaf source and its paired mark, and has a nonbare ordinary edge to $P$, since the $T$ XIII chooses all three at zero low excess. Such a low can serve at most two leaf rows because it sees at most two chosen marks. It cannot serve two daughters of one mate, since that would require them to choose each other. Thus at most four leaves can choose $P$, and at least one daughter of each triple mate omits it. A row omitting $P$ omits a triple mate in $W\setminus S$. One of that mate's daughters then has a row omitting a different triple mate. This forces two triple mates, at least one an omitted non-source in the exact $T$ XIII, which cannot receive three crossings. This completes the exclusion of $T$ XIII when all six marks are attached.
+
+##### Excluding leaf XI when all six marks are attached
+
+Suppose a leaf XI selects four $T$ in $S$ and one leaf. Its exact cap and mate retention cover all five omitted daughters with mates in $S$. The only other daughter is the chosen leaf, whose singleton mate belongs to the four omitted nonmarks $O$. Since the chosen $T$ are independent, the cut from $S$ to $O$ has row sums $3-d_i$, where $d_i$ is the daughter count at the chosen $T$. The singleton in $O$ receives one crossing from the chosen leaf and must receive one from $S$. The other three members of $O$ receive two each from $S$. The cut column sums are therefore $(1,2,2,2)$.
+
+Enumerate every cut with those row and column sums for each unordered daughter partition of five into four parts at most three. Allow edges in $O$ only between vertices with disjoint cut neighborhoods, and reject internal triangles. In each rooted graph, permute equal daughter counts in $S$ and the three unattached vertices of $O$ to form the symmetry orbits. Add the six marked leaves at their named mates. The replay uses the maximum XIII, full XII at the four fixed $T$, and either XI or XII at each of the six leaves. These rank checks use the bare-independent supports, raw floors, and marked caps with the old high neighbors retained at full width. They allow any terminal at each leaf compatible with the fixed high graph and labels.
+
+| Daughter partition in $S$ | Rooted geometries | Allow upper-label ranks | Exact labels tested | Fixed-source rank survivors |
+|---|---:|---:|---:|---:|
+| $(3,2,0,0)$ | 6 | 0 | 0 | 0 |
+| $(3,1,1,0)$ | 5 | 0 | 0 | 0 |
+| $(2,2,1,0)$ | 19 | 1 | 500 | 1 |
+| $(2,1,1,1)$ | 22 | 3 | 1,650 | 5 |
+
+Each surviving label has an unattached $T$ among $O$, so its XII must retain all three old high neighbors as its three nonmark choices. If those nonmarks have $d$ daughters and extra deficit $e=\sum(7-c_i)$, the cap gives $e+\sigma_W\le d-1$, because the two omitted marks spend $4-d$ shortages. Also $d\le2$ since its row omits two marks. The replay calculates $d=1,e=1$ in one record and $d=3$ in each of the other five. These are contradictions, so all leaves use full XII.
+
+Every mate now has at most three daughters. If it has three, its leaf row has at most three other marks available and must choose four nonmarks. The retained mate therefore has seven low spokes. The grade bound forces its three daughters to be its only bare high neighbors. [Rooted leaf replay](Order67FourteenHighMaxTenSixSpokesLeafEleven.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesLeafEleven.py
+```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 

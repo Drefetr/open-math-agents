@@ -84,29 +84,36 @@ class LeafProjection(HighProjection):
         return options
 
 
-def thresholds(groups):
+def thresholds(groups, nonmark_count):
     """Keep the weakest low-label inequality for each nonmark support."""
+    nonmarks = (1 << nonmark_count) - 1
     best = {}
     for group in groups:
         for row in group:
-            support = row.support & NONMARKS
-            need = row.required - 8 * (row.support >> 7).bit_count()
+            support = row.support & nonmarks
+            need = row.required - 8 * (row.support >> nonmark_count).bit_count()
             best[support] = min(need, best.get(support, need))
     return tuple(sorted(best.items(), key=lambda item: (item[1], item[0])))
 
 
 def supported_labels(shape, degrees, domains, leaf_representatives):
-    fixed = [thresholds((shape.global_options,))]
-    fixed.extend(thresholds((shape.patterns(i, 8),)) for i in leaf_representatives)
+    nonmark_count = len(domains)
+    fixed = [thresholds((shape.global_options,), nonmark_count)]
+    if shape.isolate_count:
+        fixed.append(thresholds((shape.isolated_options,), nonmark_count))
+    fixed.extend(thresholds((shape.patterns(i, 8),), nonmark_count)
+                 for i in leaf_representatives)
     exact = tuple(
         {
-            c: None if h + c == 6 else thresholds((shape.patterns(i, c),))
+            c: None if h + c == 6 else thresholds((shape.patterns(i, c),), nonmark_count)
             for c in domain
         }
         for i, (h, domain) in enumerate(zip(degrees, domains, strict=True))
     )
     current = [
-        None if None in options.values() else thresholds(shape.patterns(i, c) for c in options)
+        None if None in options.values() else thresholds(
+            (shape.patterns(i, c) for c in options), nonmark_count
+        )
         for i, options in enumerate(exact)
     ]
     order = sorted(
