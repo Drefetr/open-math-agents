@@ -25425,6 +25425,21 @@ Now take a leaf terminal. The eleven condition $a+2j\le6$ fails, and the width-s
 \]
 Thus $2(i+k)\ge6+j$. There are at most five eligible marks because the source is omitted, so $j=5$ fails. For $j=3$ or $j=4$ all five eligible marks must be chosen. Then $i=j\ge3$ and only two nonmarks are chosen, contradicting $i\le s\le2$. Hence at six marks at most two are isolates. [Lean terminal arithmetic](Order67SixEightSpokeRanks.lean)
 
+##### Two isolates at six marks exclude type $(10,7)$
+
+Suppose $j=2$ and $a=4$. At a $T=(10,7)$ terminal the rank argument still gives width seven. The bounds $2i+k\le5$ and $3i+2k\ge9$ with $i\le2$ and $k\le4$ force $i=1,k=3$. The three chosen nonmarks must have grade ten to attain the raw high-grade floor of $65$. The three nonmark deficits, the omitted isolate's two shortage units, and the omitted leaf's one shortage unit exhaust the marked allowance. Thus all three nonmarks are $T$, the omitted leaf sees its sole high neighbor, and each omitted nonmark other than the center receives at least two high crossings. The raw floor is exact, so there is no off-center excess.
+
+All three old high neighbors of a $T$ survive in this row. Thus a nonmark outside $T$ misses every $T$. Each such nonmark requires two crossings in any $T$ row, supplied only by the three chosen leaves of high degree one. There is therefore at most one nonmark outside $T$. Suppose there is exactly one, $w$. The seven $T$ have total high degree $21$, so the number of edges from them to leaves is odd. At least two leaves are attached to $w$, leaving room for at most two $T$ attachments. Thus exactly one leaf is attached to a $T$. The other three attach to $w$, since a bare pair would leave room for only one attachment to $w$.
+
+A leaf at $w$ retains $w$ in its own width-seven XII and can choose at most one peer leaf. Its cost is at least $14-3i-2k$ with $i\le2$ and $k\le1$, so the only possible row uses both isolates, one peer, and exactly spends the allowance of six. In particular all chosen nonmarks have seven low spokes. But $w$ has three high neighbors and is outside $T$, so it has at most six low spokes. This contradiction shows that if $T$ occurs, then all eight nonmarks are $T$.
+
+The replay for that profile requires one width-seven row at every leaf and every $T$. Each row retains the center's entire bare high neighborhood. With $D=2i+k$ and $E_H$ the off-center high excess, the raw constraint gives $D+E_H\le7$ at a leaf and $D+E_H\le5$ at a $T$. The marked cost is at most six in each row. The isolates are low-good because a nonbare low neighbor would miss all their eight bare lows, giving nine independent lows. The leaves and $T$ are pure. Consequently, when a receiving row chooses a source center, the number of common choices is at most the number of source swaps plus the receiver's remaining low excess allowance. There are three source swaps at a leaf and two at a $T$. This is the same discarded-low count as in the width-eight replay. Lean accepts the LRAT proof of the single formula. Together with the written exclusions this shows that two isolates at six marks exclude type $(10,7)$. [Six-mark replay](Order67FourteenHighMaxTenSixMarksAllT.py) · [Lean rank arithmetic](Order67SixEightSpokeRanks.lean) · [Case manifest](Order67FourteenHighMaxTenSixMarksAllT.manifest.json)
+
+```sh
+python -B Order67FourteenHighMaxTenSixMarksAllT.py --lrat-dir .local/six-mark-two-isolates-all-t-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --six-marks-two-isolates-all-t .local/six-mark-two-isolates-all-t-certificates
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
