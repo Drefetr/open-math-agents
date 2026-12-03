@@ -1,0 +1,86 @@
+{
+  "checkout_head": "99a363594c5ec4615ab5e5c870c70a49a5a333fa",
+  "sources": [
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksTwoIsolatesNoT.py",
+      "bytes": 10586,
+      "sha256": "09d7615d49d9c171149099df1faa7346b6d1f2795df4c1531b65f872395a5713",
+      "git_blob": "2d1adf4063ce87e73b1c228ed51c7413360d970f"
+    },
+    {
+      "file": "Order67FourteenHighDegreeNineFourSevenSpokes.py",
+      "bytes": 12754,
+      "sha256": "35284f7c435f902af3e8dde0899d4ba6c6f63a3a77dfc17f859d78a3b7a4653e",
+      "git_blob": "b152ccbab6640682ed4c5f15bf108151a6be14e2"
+    },
+    {
+      "file": "Order67FourSevenSpokeLRAT.lean",
+      "bytes": 6008,
+      "sha256": "62b427f0e6bbe9611613f77ac615ff0b6695d17d57db33d93c53b6aa6e9f5bd3",
+      "git_blob": "687bfb56c7382c3361813f64dab293236de3756c"
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "python-sat": "1.9.dev15",
+    "cadical": "2.1.2",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "computed": 3,
+  "written_only": 0,
+  "also_excluded_by_written_argument": [1, 2],
+  "formula_regeneration": "byte-for-byte from the listed sources",
+  "cases": [
+    {
+      "marked_pairs": 0,
+      "D_rows_included": true,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 312853,
+      "clauses": 661931,
+      "formula": {
+        "file": "six-marks-two-isolates-no-t-00.cnf",
+        "bytes": 16458264,
+        "sha256": "dabae7e1601546b2d6d4fc5198b28ba023248eed4b86bbb200f76f285061ebfd"
+      },
+      "proof": {
+        "file": "six-marks-two-isolates-no-t-00.lrat",
+        "bytes": 137190385,
+        "sha256": "7a3d714e66e250c6e664074efa37ebfc0d136f06741238ed1cc91795e9a09663"
+      }
+    },
+    {
+      "marked_pairs": 1,
+      "D_rows_included": false,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 33874,
+      "clauses": 71004,
+      "formula": {
+        "file": "six-marks-two-isolates-no-t-01.cnf",
+        "bytes": 1393236,
+        "sha256": "2aedd9798ac4597c5334055526d7c6be70d693538159a4442585decf0d9a291a"
+      },
+      "proof": {
+        "file": "six-marks-two-isolates-no-t-01.lrat",
+        "bytes": 4107355,
+        "sha256": "7ed3ae44f47f796575d8028447f074e65e5b0cc02627c8c1ab483c7716f91ce4"
+      }
+    },
+    {
+      "marked_pairs": 2,
+      "D_rows_included": false,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 33885,
+      "clauses": 71021,
+      "formula": {
+        "file": "six-marks-two-isolates-no-t-02.cnf",
+        "bytes": 1393538,
+        "sha256": "60d2ed0b85857ee3cb9e37991173387d0e061715da2b2ac1e22f981146998439"
+      },
+      "proof": {
+        "file": "six-marks-two-isolates-no-t-02.lrat",
+        "bytes": 385361,
+        "sha256": "acef6399ac2a557eadf0046d66f18af44f5cfb55d60b1a4cedf01df79b4dc2d4"
+      }
+    }
+  ]
+}

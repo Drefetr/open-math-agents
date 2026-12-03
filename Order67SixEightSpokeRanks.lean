@@ -38,6 +38,89 @@ theorem ten_seven_spoke_terminal_rank_at_two_isolates {isolates leaves : Nat}
     isolates = 1 ∧ leaves = 3 := by
   omega
 
+/-- A full width-seven XII row at a leaf `V = (9,8)` among six
+eight-spoke highs, with exactly two isolated marks. `i` counts the chosen
+isolates, `k` the chosen peer leaves, and `s` the chosen grade-ten nonmarks.
+The other three leaves exclude the center. The raw grade floor gives `i ≤ s`;
+without `(10,7)` highs, every grade-ten nonmark spends one deficit unit in
+addition to the unit spent by every nonmark. The bound `hBudget` combines
+these deficits with the omitted-mark shortages, namely `14 - 3*i - 2*k + s ≤ 6`,
+written without truncated subtraction. -/
+theorem leaf_twelve_row_rank_at_two_isolates
+    {i k s : Nat}
+    (hi : i ≤ 2) (hk : k ≤ 3)
+    (hWidth : i + k ≤ 7) (hTens : s ≤ 7 - i - k)
+    (hRaw : i ≤ s) (hBudget : 14 + s ≤ 6 + 3 * i + 2 * k) :
+    (i = 1 ∧ k = 3 ∧ s = 1) ∨
+    (i = 2 ∧ k = 2 ∧ s = 2) ∨
+    (i = 2 ∧ k = 3 ∧ s = 2) := by
+  omega
+
+/-- For each feasible row, the selected high grades total exactly 63 and
+no excess remains away from the center. `grade` is the selected-high grade
+sum, `low` is the selected-low raw contribution, `center` is the center's
+excess and `off` the remaining excess. The graph-to-count bridge must supply
+the grade ceiling `grade + i ≤ 63 + s`, low cap 25, center floor 4, and
+the order-twelve packing floor 84. -/
+theorem leaf_twelve_row_exact_grade_and_excess_at_two_isolates
+    {i k s grade low center off : Nat}
+    (hi : i ≤ 2) (hk : k ≤ 3)
+    (hWidth : i + k ≤ 7) (hTens : s ≤ 7 - i - k)
+    (hRaw : i ≤ s) (hBudget : 14 + s ≤ 6 + 3 * i + 2 * k)
+    (hGradeFloor : 63 ≤ grade) (hGradeCeiling : grade + i ≤ 63 + s)
+    (hLow : low ≤ 25) (hCenter : 4 ≤ center)
+    (hPacking : 84 + center + off ≤ grade + low) :
+    grade = 63 ∧ low = 25 ∧ center = 4 ∧ off = 0 := by
+  have hRanks := leaf_twelve_row_rank_at_two_isolates hi hk hWidth hTens hRaw hBudget
+  rcases hRanks with h | h | h <;> rcases h with ⟨rfl, rfl, rfl⟩ <;> omega
+
+/-- In the `(1,3)` and `(2,2)` rows the selected deficit and omitted-mark
+shortages exhaust the marked packing allowance. `deficit` sums the selected
+spoke deficits; `shortage` includes all unmarked omitted highs. The lower
+bounds shown are the nonmark and grade-ten costs and the omitted isolated
+marks and peer leaves, respectively. -/
+theorem leaf_twelve_tight_rows_at_two_isolates
+    {i k s deficit shortage : Nat}
+    (hi : i ≤ 2) (hk : k ≤ 3) (hWidth : i + k ≤ 7)
+    (hTens : s ≤ 7 - i - k) (hRaw : i ≤ s)
+    (hDeficit : 7 - i - k + s ≤ deficit)
+    (hShortage : 2 * (2 - i) + (3 - k) ≤ shortage)
+    (hBudget : deficit + shortage ≤ 6)
+    (hTight : (i = 1 ∧ k = 3) ∨ (i = 2 ∧ k = 2)) :
+    deficit = 7 - i - k + s ∧
+      shortage = 2 * (2 - i) + (3 - k) ∧ deficit + shortage = 6 := by
+  rcases hTight with h | h <;> rcases h with ⟨rfl, rfl⟩ <;> omega
+
+/-- A centered width-seven XII at a `(10,6)` high is impossible when
+the six eight-spoke marks are two isolates and four leaves and there is no
+`(10,7)` nonmark. Here `i`, `k`, and `s` count selected isolates, leaves,
+and grade-ten nonmarks. The raw bound uses at least four retained old low
+neighbors. The marked inequality combines the nonmark deficit, one extra
+deficit for each grade-ten nonmark, and omitted-mark shortages; the center
+is a nonmark, so all six marks count toward the shortage. The graph bridge
+must establish that the terminal has width seven and these raw and marked
+packing bounds. -/
+theorem ten_six_centered_twelve_width_seven_impossible
+    {i k s : Nat}
+    (_hi : i ≤ 2) (hk : k ≤ 4) (hWidth : i + k ≤ 7)
+    (hTens : s ≤ 7 - i - k) (hRaw : 2 + i ≤ s)
+    (hBudget : 15 + s ≤ 3 * i + 2 * k + 7) : False := by
+  omega
+
+/-- The same contradiction applies after an independent append to the
+bare ten of a `(10,6)` high. The single subsequent move retains at least
+five old low neighbors, giving the stronger raw floor `3 + i ≤ s` and the
+stronger marked budget six. The graph bridge must establish the validity
+of the appended independent set, the width-seven terminal, and these bounds. -/
+theorem ten_six_append_twelve_width_seven_impossible
+    {i k s : Nat}
+    (hi : i ≤ 2) (hk : k ≤ 4) (hWidth : i + k ≤ 7)
+    (hTens : s ≤ 7 - i - k) (hRaw : 3 + i ≤ s)
+    (hBudget : 15 + s ≤ 3 * i + 2 * k + 6) : False := by
+  apply ten_six_centered_twelve_width_seven_impossible hi hk hWidth hTens
+  · omega
+  · omega
+
 /-- With seven $(10,7)$ highs and one other nonmark, the degree and shortage
 counts force one leaf attachment to the seven and three to the nonmark. -/
 theorem leaf_attachments_at_seven_ten_seven_spoke

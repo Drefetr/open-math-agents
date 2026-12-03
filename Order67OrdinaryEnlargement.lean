@@ -35,10 +35,16 @@ private theorem indep_insert_of_misses {I : Finset V} {x : V}
     · exact hMiss u huI hAdj.symm
     · exact hI huI hvI hne hAdj
 
-/-- A failure of locality gives an independent set of order one greater after at most one removal. -/
-theorem exists_ordinary_enlargement {I : Finset V} (hI : G.IsIndepSet I)
+/-- An ordinary enlargement remembers the edges from a removed anchor to its replacements. -/
+structure OrdinaryEnlargementStep (G : SimpleGraph V) (I J : Finset V) : Prop where
+  size : J.card = I.card + 1
+  lost : (I \ J).card ≤ 1
+  replacement_adj : ∀ a ∈ I \ J, ∀ x ∈ J \ I, G.Adj x a
+
+/-- A failure of locality gives an independent append or a private-pair swap. -/
+theorem exists_ordinary_enlargement_step {I : Finset V} (hI : G.IsIndepSet I)
     (hNonlocal : ¬ OrdinaryLocal G I) :
-    ∃ J : Finset V, G.IsIndepSet J ∧ J.card = I.card + 1 ∧ (I \ J).card ≤ 1 := by
+    ∃ J : Finset V, G.IsIndepSet J ∧ OrdinaryEnlargementStep G I J := by
   classical
   by_cases hDom : ∀ x ∉ I, ∃ a ∈ I, G.Adj x a
   · have hPair : ∃ a ∈ I, ∃ x y, OrdinaryPrivateAt G I a x ∧
@@ -59,23 +65,39 @@ theorem exists_ordinary_enlargement {I : Finset V} (hI : G.IsIndepSet I)
     have hMissX : x ∉ insert y (I.erase a) := by
       simp [hxy, hx.1]
     have hMissY : y ∉ I.erase a := fun hyI => hy.1 (mem_of_mem_erase hyI)
-    refine ⟨J, hJ, ?_, ?_⟩
+    have hLost : I \ J ⊆ {a} := by
+      intro v hv
+      rw [mem_singleton]
+      by_contra hvne
+      obtain ⟨hvI, hvJ⟩ := mem_sdiff.mp hv
+      exact hvJ (mem_insert_of_mem (mem_insert_of_mem (mem_erase.mpr ⟨hvne, hvI⟩)))
+    refine ⟨J, hJ, ⟨?_, by simpa using card_le_card hLost, ?_⟩⟩
     · dsimp [J]
       rw [card_insert_of_notMem hMissX, card_insert_of_notMem hMissY, card_erase_of_mem ha]
       have hPos := card_pos.mpr ⟨a, ha⟩
       omega
-    · have hSub : I \ J ⊆ {a} := by
-        intro v hv
-        rw [mem_singleton]
-        by_contra hvne
-        obtain ⟨hvI, hvJ⟩ := mem_sdiff.mp hv
-        exact hvJ (mem_insert_of_mem (mem_insert_of_mem (mem_erase.mpr ⟨hvne, hvI⟩)))
-      simpa using card_le_card hSub
+    · intro v hv w hw
+      have hvEq := mem_singleton.mp (hLost hv)
+      subst v
+      obtain ⟨hwJ, hwI⟩ := mem_sdiff.mp hw
+      rcases mem_insert.mp hwJ with rfl | hwJ
+      · exact hx.2.1
+      rcases mem_insert.mp hwJ with rfl | hwJ
+      · exact hy.2.1
+      · exact (hwI (mem_of_mem_erase hwJ)).elim
   · push Not at hDom
     obtain ⟨x, hxI, hxMiss⟩ := hDom
-    refine ⟨insert x I, indep_insert_of_misses hI hxMiss, card_insert_of_notMem hxI, ?_⟩
-    rw [sdiff_eq_empty_iff_subset.mpr (subset_insert x I)]
-    simp
+    have hLost : I \ insert x I = ∅ := sdiff_eq_empty_iff_subset.mpr (subset_insert x I)
+    refine ⟨insert x I, indep_insert_of_misses hI hxMiss,
+      ⟨card_insert_of_notMem hxI, by simp [hLost], ?_⟩⟩
+    simp [hLost]
+
+/-- A failure of locality gives an independent set of order one greater after at most one removal. -/
+theorem exists_ordinary_enlargement {I : Finset V} (hI : G.IsIndepSet I)
+    (hNonlocal : ¬ OrdinaryLocal G I) :
+    ∃ J : Finset V, G.IsIndepSet J ∧ J.card = I.card + 1 ∧ (I \ J).card ≤ 1 := by
+  obtain ⟨J, hJ, hStep⟩ := exists_ordinary_enlargement_step hI hNonlocal
+  exact ⟨J, hJ, hStep.size, hStep.lost⟩
 
 /-- A chain records only the cardinality and removal bounds of each ordinary enlargement. -/
 inductive EnlargementChain : Finset V → Finset V → ℕ → Prop
@@ -83,6 +105,18 @@ inductive EnlargementChain : Finset V → Finset V → ℕ → Prop
   | step {I J K : Finset V} {m : ℕ} (size : J.card = I.card + 1)
       (lost : (I \ J).card ≤ 1) (rest : EnlargementChain J K m) :
       EnlargementChain I K (m + 1)
+
+/-- An ordinary chain retains the replacement edges at each step. -/
+inductive OrdinaryEnlargementChain (G : SimpleGraph V) : Finset V → Finset V → ℕ → Prop
+  | refl (I : Finset V) : OrdinaryEnlargementChain G I I 0
+  | step {I J K : Finset V} {m : ℕ} (enlarge : OrdinaryEnlargementStep G I J)
+      (rest : OrdinaryEnlargementChain G J K m) : OrdinaryEnlargementChain G I K (m + 1)
+
+theorem OrdinaryEnlargementChain.toEnlargementChain {I J : Finset V} {m : ℕ}
+    (h : OrdinaryEnlargementChain G I J m) : EnlargementChain I J m := by
+  induction h with
+  | refl I => exact .refl I
+  | step enlarge _ ih => exact .step enlarge.size enlarge.lost ih
 
 private theorem difference_card_triangle (I J K : Finset V) :
     (I \ K).card ≤ (I \ J).card + (J \ K).card := by
@@ -262,12 +296,12 @@ theorem enlargement_chain_of_full_high_gain {I J H : Finset V} {m : ℕ}
     enlargement_chain_of_saturated_high_gain (H := H) h (by omega)
   exact ⟨hKeep, hLost, hAddedHigh⟩
 
-theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
+theorem exists_ordinary_local_after_adjacency_enlargements [Fintype V] {I : Finset V}
     (hI : G.IsIndepSet I) :
-    ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ EnlargementChain I J m := by
+    ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ OrdinaryEnlargementChain G I J m := by
   classical
   suffices aux : ∀ k (S : Finset V), Fintype.card V - S.card = k → G.IsIndepSet S →
-      ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ EnlargementChain S J m by
+      ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ OrdinaryEnlargementChain G S J m by
     exact aux _ I rfl hI
   intro k
   induction k using Nat.strong_induction_on with
@@ -275,10 +309,17 @@ theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
     intro S hSize hS
     by_cases hLocal : OrdinaryLocal G S
     · exact ⟨S, 0, hS, hLocal, .refl S⟩
-    · obtain ⟨T, hT, hTSize, hLost⟩ := exists_ordinary_enlargement hS hLocal
+    · obtain ⟨T, hT, hStep⟩ := exists_ordinary_enlargement_step hS hLocal
+      have hTSize := hStep.size
       have hTBound := card_le_univ T
       have hLt : Fintype.card V - T.card < k := by omega
       obtain ⟨J, m, hJ, hJLocal, hChain⟩ := ih _ hLt T rfl hT
-      exact ⟨J, m + 1, hJ, hJLocal, .step hTSize hLost hChain⟩
+      exact ⟨J, m + 1, hJ, hJLocal, .step hStep hChain⟩
+
+theorem exists_ordinary_local_after_enlargements [Fintype V] {I : Finset V}
+    (hI : G.IsIndepSet I) :
+    ∃ J : Finset V, ∃ m : ℕ, G.IsIndepSet J ∧ OrdinaryLocal G J ∧ EnlargementChain I J m := by
+  obtain ⟨J, m, hJ, hLocal, hChain⟩ := exists_ordinary_local_after_adjacency_enlargements hI
+  exact ⟨J, m, hJ, hLocal, hChain.toEnlargementChain⟩
 
 end Erdos151.Order67

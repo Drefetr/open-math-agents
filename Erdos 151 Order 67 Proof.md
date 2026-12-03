@@ -25440,6 +25440,47 @@ python -B Order67FourteenHighMaxTenSixMarksAllT.py --lrat-dir .local/six-mark-tw
 lean -j1 --run Order67FourSevenSpokeLRAT.lean --six-marks-two-isolates-all-t .local/six-mark-two-isolates-all-t-certificates
 ```
 
+##### Excluding the two-isolate profile at six marks
+
+Keep two isolates and four leaves. By the preceding exclusion there is no $(10,7)$ high. Write $D=(10,6)$ and $R=(9,7)$. Every leaf has a width-seven XII whose three moves discard old lows, retain the old high mate, and add six highs. With $i$ chosen isolates, $k$ chosen peer leaves, and $s$ chosen grade-ten highs, the raw grade ceiling is $63-i+s$. The centered floor requires at least $63$ in chosen high grades. Each nonmark costs one deficit unit, each grade-ten choice costs a second, and the omitted isolates and peer leaves cost at least $2(2-i)+(3-k)$. Hence
+\[
+i\le s\le 7-i-k,\qquad 14-3i-2k+s\le6 .
+\]
+For $0\le i\le2$ and $0\le k\le3$ these inequalities leave exactly three ranks.
+
+| Chosen isolates | Chosen peer leaves | Chosen nonmarks |
+| ---: | ---: | --- |
+| 1 | 3 | One $D$ and two $R$ |
+| 2 | 2 | Two $D$ and one $R$ |
+| 2 | 3 | Two grade-ten highs with four to six low spokes each |
+
+In all three ranks $s=i$, so the raw grade sum is exactly $63$ and there is zero off-center excess. In the first two the marked lower bound is exactly six. The chosen nonmarks therefore pay only their compulsory deficits, giving $D$ and $R$ as listed. In the third both grade tens pay at least two deficit units, so each has at least four low spokes. Positive omitted high shortages are allowed in that rank. [Lean rank arithmetic](Order67SixEightSpokeRanks.lean)
+
+A $D$ is pure. An independent append to its bare ten starts an eleven of width at most five, whose raw ceiling $80$ fails against centered floor $82$. A XII descendant has width at most seven and keeps at least nine original neighbors, including five old lows. Through width six its raw ceiling is $90$, below centered floor $91$. At width seven it needs $s\ge3+i$ grade-ten highs and the marked cap on deficit plus off-center high shortage is at most six. In a $D$ row the center is a nonmark, so the same compulsory count is $15-3i-2k+s$, counting all omitted leaves. These inequalities require $i+k\ge6$, leaving only one nonmark choice and contradicting $s\ge3+i$.
+
+An $R$ is low-good. A nonbare low neighbor would append to its bare nine. Through X and XI the width ceilings two and four give raw ceilings $60$ and $75$, below the centered floors $70$ and $80$. At XII the width is at most six, at least seven original neighbors including five old lows survive, and the centered floor is $89$. Width six would require at least five grade-ten highs, whose deficits exceed the allowance of at most five.
+
+Starting from the bare ten of a $D$, rank X fails $70<71$. An XI of width at most five fails $80<81$. A width-six XI retains four original highs and five old lows, so it has raw cost at most four and marked cost at most ten. Here raw cost is the chosen grade deficit from ten plus the off-center high excess. At XII, widths through five fail raw. Width six needs six grade-ten choices against a deficit allowance of at most six. Width seven has $s\ge2+i$, marked allowance at most seven and cost at least $15-3i-2k+s$. This requires $i+k\ge5$, leaving at most two nonmarks and forcing $i=0$ by $s\ge2+i$, which contradicts $k\le4$. Thus the only XII is width eight. It retains four original highs and four old lows, with raw cost at most ten and marked cost at most eight.
+
+The directed shared-choice bound applies to $J,V,D,R$, with three source swaps for a leaf and one or two for a $D$. If the receiver chooses the source, the common low-good choices fit into that number of swaps plus the receiver's low excess allowance. Lean derives this inequality from an actual enlargement chain and the bare graph. Each step remembers adjacency to its removed anchor. Saturated high growth makes the removed anchors distinct, and a move adding two shared low-good highs charges bare excess at its own removed anchor. [Graph overlap theorem](Order67GraphTerminalOverlap.lean)
+
+**Leaf pairs.** With two pairs, take the two rows at the endpoints of one pair. With one pair, take the two rows at the unpaired leaves. In either case the two rows use the $(2,2)$ rank and choose each other's source. In the paired case a row retains its partner and cannot choose both endpoints of the other pair. In the unpaired case a row cannot choose both endpoints of the pair, so it chooses the other unpaired leaf. The unpaired leaves have distinct nonmark mates, since each row chooses its own mate and the other leaf.
+
+Write $S,U$ for the rows' nonmark triples. Each consists of two $D$ and one $R$, and all omitted nonmarks receive exactly two high crossings. In the one-pair case the only chosen leaf crossing to an omitted nonmark comes from the selected unpaired leaf to its own mate. That mate belongs to the opposite row's triple. Thus every nonmark in the opposite triple outside the current triple gets two crossings from the current triple, except possibly the opposite source's mate, which gets one. Every nonmark outside $S\cup U$ gets two crossings from each triple.
+
+Both rows choose both isolates, and the directed bound allows at most three common choices. If the rows choose the same paired leaf outside their two sources, they share no nonmark. Otherwise their union of high choices contains all four leaves and both isolates, and their nonmark triples share at most one vertex. A shared $D$ would then miss all six marks and at least four other nonmarks, leaving at most three neighbors for its high degree four. Thus the two $D$ pairs are disjoint.
+
+If the rows share their $R$, at least one of the three spare nonmarks misses it because its high degree is two. If the two $R$ differ, each spends its high degree on the other row's two crossings, which can include the edge to its own attached leaf. Therefore every spare nonmark misses both $R$. In either case a spare missing the $R$ sees both $D$ in each triple to reach two crossings. At least one of the first triple's two $D$ needs two neighbors in the opposite triple, since at most one can be the source's mate. The opposite triple has only one $R$, so there is an edge between the two $D$ pairs. The spare and that edge form a bare triangle. This excludes the cases with one or two leaf pairs. Lean verifies the spare-vertex contradiction from the two rows' exact contacts and degree bounds. [Lean paired-row argument](Order67TwoIsolatePairedRows.lean)
+
+**Incidence replay.** Use the three leaf ranks and one of the two guarded $D$ ranks at each $(10,6)$ vertex in the zero-pair case. The high graph is triangle-free, its degrees are $b-c$, and each row retains its center's bare high neighbors. A leaf row's omitted highs have at most two crossings away from its center. A single relabeling within each of the isolate, nonroot leaf and nonmark groups sorts membership and adjacency columns at one fixed root leaf. Lean accepts the LRAT certificates for all three pair counts. The one- and two-pair formulas use leaf rows alone and give certificate checks for the written exclusions above. [Two-isolate replay](Order67FourteenHighMaxTenSixMarksTwoIsolatesNoT.py) · [Case manifest](Order67FourteenHighMaxTenSixMarksTwoIsolatesNoT.manifest.json)
+
+```sh
+python -B Order67FourteenHighMaxTenSixMarksTwoIsolatesNoT.py --lrat-dir .local/six-mark-two-isolates-no-t-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --six-marks-two-isolates-no-t .local/six-mark-two-isolates-no-t-certificates
+```
+
+Together with the $(10,7)$ exclusion, this rules out exactly two isolates at six marks. Hence at ordinary independence twelve and maximum bare degree ten, six eight-spoke highs include at least five leaves.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
