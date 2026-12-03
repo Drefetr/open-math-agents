@@ -76,6 +76,29 @@ private theorem omitted_leaves_are_noncenter {V W S : Finset (Fin n)} {x : Fin n
   have hne : v ≠ x := fun he => (disjoint_left.mp hVW) hvV (he.symm ▸ hx)
   exact mem_erase.mpr ⟨hne, mem_sdiff.mpr ⟨mem_union_left _ hvV, hvS⟩⟩
 
+/-- The raw budget and the selected-nonmark and omitted-leaf charges
+force four or five leaves in a width-seven row. -/
+theorem six_leaf_ten_seven_rank_of_budgets {V W S : Finset (Fin n)} {x : Fin n}
+    (hV : V.card = 6) (hVW : Disjoint V W) (hx : x ∈ W)
+    (hSub : S ⊆ V ∪ W) (hWidth : S.card = 7)
+    (hLeafGrade : ∀ v ∈ V, bareDegree G v = 9)
+    (hLeafDegree : ∀ v ∈ V, bareContacts G (V ∪ W) v = 1)
+    (hNonmark : ∀ v ∈ W, bareContacts G (univ \ (V ∪ W)) v ≤ 7)
+    (hRaw : (∑ y ∈ S, (10 - bareDegree G y)) +
+      (∑ y ∈ ((V ∪ W) \ S).erase x, (bareContacts G S y - 2)) ≤ 5)
+    (hMarked : (∑ y ∈ S, (8 - bareContacts G (univ \ (V ∪ W)) y)) +
+      (∑ y ∈ ((V ∪ W) \ S).erase x, (2 - bareContacts G S y)) ≤ 6) :
+    (S ∩ V).card = 4 ∨ (S ∩ V).card = 5 := by
+  have hChosenLeaves := chosen_leaf_count_le_grade_deficit (S := S) hLeafGrade
+  have hChosenOthers := chosen_nonmark_count_le_deficit hSub hNonmark
+  have hOmittedLeaves := omitted_leaf_count_le_shortage hSub hLeafDegree
+  have hOmitted := sum_le_sum_of_subset_of_nonneg (f := fun y => 2 - bareContacts G S y)
+    (omitted_leaves_are_noncenter (S := S) hVW hx) (fun _ _ _ => Nat.zero_le _)
+  have hSelected := card_inter_add_card_sdiff S V
+  have hLeaf := card_sdiff_add_card_inter V S
+  rw [inter_comm V S] at hLeaf
+  omega
+
 /-- A nonmark with at most five low spokes cannot be selected in a
 four-leaf row. Its deficit and the two compulsory omitted-leaf shortages,
 together with the two other nonmark deficits, exceed six. -/
@@ -397,5 +420,32 @@ theorem six_leaf_ten_seven_small_residual_degree_bounds {V W S U : Finset (Fin n
         have hLow := (mem_filter.mp hy).2
         omega
       _ ≤ 1 := hCost
+
+open Classical in
+/-- When every leaf has a terminal retaining its old mate and choosing at
+least three leaves, no high can have more than three leaf mates. This
+applies when at most three `(10,7)` vertices make the leaf XI unavailable. -/
+theorem six_leaf_mate_cap_from_leaf_rows {V : Finset (Fin n)}
+    (rows : Fin n → Finset (Fin n)) (hV : V.card = 6)
+    (hInd : ∀ v ∈ V, G.IsIndepSet (rows v))
+    (hCount : ∀ v ∈ V, 3 ≤ (rows v ∩ V).card)
+    (hRetain : ∀ v ∈ V, ∀ w, Bare G v w → w ∈ rows v)
+    (w : Fin n) : bareContacts G V w ≤ 3 := by
+  let mates := V.filter (Bare G w)
+  by_contra! hMany
+  change 3 < mates.card at hMany
+  obtain ⟨v, hv⟩ := card_pos.mp (by omega : 0 < mates.card)
+  obtain ⟨hvV, hwv⟩ := mem_filter.mp hv
+  have hw := hRetain v hvV w (residual_bare_symm hwv)
+  have hDisjoint : Disjoint (rows v ∩ V) mates := by
+    apply Finset.disjoint_left.mpr
+    intro y hy hm
+    have hBare := (mem_filter.mp hm).2
+    exact hInd v hvV hw (mem_inter.mp hy).1 hBare.1.ne hBare.1
+  have hBound := card_le_card
+    (union_subset inter_subset_right (filter_subset _ _) : (rows v ∩ V) ∪ mates ⊆ V)
+  rw [card_union_of_disjoint hDisjoint, hV] at hBound
+  have hThree := hCount v hvV
+  omega
 
 end Erdos151.Order67

@@ -86,6 +86,43 @@ theorem ordinary_saturated_two_swap_pairs {I K H : Finset (Fin n)}
     · exact mem_union_left _ hzPair
     · exact mem_union_right _ hzPair
 
+/-- An old low meeting a vertex whose full contact allowance is filled by
+its chosen high contacts must be removed from the terminal. -/
+theorem ordinary_terminal_discard_of_filled_high_contacts {I K H : Finset (Fin n)}
+    {a y : Fin n} (ha : a ∈ I) (haLow : a ∉ H) (hya : Bare G y a)
+    (hCap : bareContacts G K y ≤ bareContacts G (K ∩ H) y) : a ∈ I \ K := by
+  classical
+  refine mem_sdiff.mpr ⟨ha, ?_⟩
+  intro haK
+  let S := (K ∩ H).filter (Bare G y)
+  have haOut : a ∉ S := fun hl => haLow (mem_inter.mp (mem_filter.mp hl).1).2
+  have hLarger : insert a S ⊆ K.filter (Bare G y) := by
+    intro z hz
+    rcases mem_insert.mp hz with rfl | hz
+    · exact mem_filter.mpr ⟨haK, hya⟩
+    · exact mem_filter.mpr ⟨(mem_inter.mp (mem_filter.mp hz).1).1, (mem_filter.mp hz).2⟩
+  have hCard := card_le_card hLarger
+  rw [card_insert_of_notMem haOut] at hCard
+  change bareContacts G (K ∩ H) y + 1 ≤ bareContacts G K y at hCard
+  omega
+
+/-- If only two high entrants can meet a discarded low, those two must be
+its replacement pair. Low-goodness at either entrant makes the edge bare. -/
+theorem ordinary_saturated_discard_pair_of_blockers {I K H P : Finset (Fin n)}
+    {m : Nat} {a : Fin n} (hChain : OrdinaryEnlargementChain G I K m)
+    (hGain : (K ∩ H).card = (I ∩ H).card + 2 * m) (ha : a ∈ I \ K)
+    (hP : P.card = 2) (hBlock : ∀ z ∈ K \ I, z ∉ P → ¬ G.Adj z a) :
+    ∀ z ∈ P, G.Adj z a := by
+  classical
+  obtain ⟨pair, hPair, _⟩ := ordinary_saturated_terminal_pairing hChain hGain
+  obtain ⟨hCard, hEntrants, hAdj⟩ := hPair a ha
+  have hSub : pair a ⊆ P := by
+    intro z hz
+    by_contra hzOut
+    exact hBlock z (hEntrants hz) hzOut (hAdj z hz)
+  have hEq := eq_of_subset_of_card_le hSub (by omega : P.card ≤ (pair a).card)
+  simpa only [hEq] using hAdj
+
 /-- In a saturated two-swap chain any three mutually distinct entrants
 missing the same original low force that low to survive the two swaps. -/
 theorem ordinary_terminal_retained_of_three_incompatible_entrants {I K H S : Finset (Fin n)}
@@ -128,16 +165,7 @@ theorem ordinary_terminal_no_shared_old_of_three_high_crossings {I K H : Finset 
     intro z hz hza
     exact (mem_filter.mp hz).2.2 ⟨a, hya.1.symm, hza.symm⟩
   have haK := ordinary_terminal_retained_of_three_incompatible_entrants hChain hGain ha hNew hThree hAvoid
-  have haOut : a ∉ S := fun hl => haLow (mem_inter.mp (mem_filter.mp hl).1).2
-  have hLarger : insert a S ⊆ K.filter (Bare G y) := by
-    intro z hz
-    rcases mem_insert.mp hz with rfl | hz
-    · exact mem_filter.mpr ⟨haK, hya⟩
-    · exact mem_filter.mpr ⟨(mem_inter.mp (mem_filter.mp hz).1).1, (mem_filter.mp hz).2⟩
-  have hCard := card_le_card hLarger
-  rw [card_insert_of_notMem haOut] at hCard
-  change bareContacts G (K ∩ H) y + 1 ≤ bareContacts G K y at hCard
-  omega
+  exact (mem_sdiff.mp (ordinary_terminal_discard_of_filled_high_contacts ha haLow hya hCap)).2 haK
 
 /-- A low-good vertex that cannot append to an independent old set shares a
 bare low with its center whenever it misses the old highs ordinarily. -/
