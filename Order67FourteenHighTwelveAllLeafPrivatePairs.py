@@ -36,6 +36,17 @@ class PrivatePairIncidence(Incidence):
         else:
             super().at_most(variables, bound, guard)
 
+    def require_all_terminals(self):
+        """Five missed old lows and a transversal containing the mate give a terminal XII."""
+        for i in HIGHS:
+            singleton = [self.variables.id(('single', i, k)) for k in range(8)]
+            for support in TRANSVERSALS:
+                if support & (1 << i):
+                    continue
+                missed = [v for mask, copies in self.incident[i] if not support & mask for v in copies]
+                option = self.supports[i].get(support)
+                self.at_most(missed + singleton, 4, None if option is None else -option)
+
     def build_supports(self):
         for i in HIGHS:
             for support in TRANSVERSALS:

@@ -62,11 +62,11 @@ def mark_domains(supports):
                        if not S & (1 << h) and all(not T & (1 << h) for T in close[r])) for h in HIGHS)
 
 
-def every_support_used(domains):
+def every_support_used(domains, support_count):
     states = {0}
     for domain in domains:
         states = {state | 1 << r for state in states for r in domain}
-    return 15 in states
+    return (1 << support_count) - 1 in states
 
 
 def pairings(remaining, edges):
@@ -84,7 +84,7 @@ def pairings(remaining, edges):
 def screen(supports, domains):
     masks = tuple(m for m in LOW_MASKS if all((m & S).bit_count() <= 2 for S in supports))
     allowed_pairs = {(h, r): None for h, domain in enumerate(domains) for r in domain}
-    while every_support_used(domains):
+    while every_support_used(domains, len(supports)):
         candidates = {key: set() for key in allowed_pairs}
         available = set()
         keep = []
@@ -122,27 +122,10 @@ def screen(supports, domains):
     return None
 
 
-class FourSupportIncidence(PrivatePairIncidence):
-    def __init__(self, supports, domains, masks, solver):
+class NativePairIncidence(PrivatePairIncidence):
+    def __init__(self, family, solver):
         self.solver = solver
-        self.family = (None,) * 14
-        self.allowed_masks = masks
-        Incidence.__init__(self, MATCHING, HIGHS, maximum=0)
-        used = [[] for _ in supports]
-        self.designated = {}
-        for h, domain in enumerate(domains):
-            choices = []
-            for r in domain:
-                option = self.supports[h].get(supports[r])
-                if option is not None:
-                    picked = self.variables.id(('designated', h, r))
-                    self.designated[h, r] = picked
-                    self.cnf.append([-picked, option])
-                    choices.append(picked)
-                    used[r].append(picked)
-            self.cnf.append(choices)
-            self.at_most(choices, 1)
-        self.cnf.extend(used)
+        super().__init__(family)
 
     def at_most(self, literals, bound, guard=None):
         if bound < 0:
@@ -197,6 +180,29 @@ class FourSupportIncidence(PrivatePairIncidence):
         self.at_most([-v for v in capacity], len(capacity) - (minimum_deficient or 3))
 
 
+class FourSupportIncidence(NativePairIncidence):
+    def __init__(self, supports, domains, masks, solver):
+        self.solver = solver
+        self.family = (None,) * 14
+        self.allowed_masks = masks
+        Incidence.__init__(self, MATCHING, HIGHS, maximum=0)
+        used = [[] for _ in supports]
+        self.designated = {}
+        for h, domain in enumerate(domains):
+            choices = []
+            for r in domain:
+                option = self.supports[h].get(supports[r])
+                if option is not None:
+                    picked = self.variables.id(('designated', h, r))
+                    self.designated[h, r] = picked
+                    self.cnf.append([-picked, option])
+                    choices.append(picked)
+                    used[r].append(picked)
+            self.cnf.append(choices)
+            self.at_most(choices, 1)
+        self.cnf.extend(used)
+
+
 def residual_limits():
     limits = {}
     for S in TRANSVERSALS:
@@ -206,7 +212,7 @@ def residual_limits():
     return limits
 
 
-def verify_witness(masks, terminals, designated):
+def verify_witness(masks, terminals, designated, *, supports=WITNESS_SUPPORTS):
     if len(masks) != 53 or any(not 0 <= m < 1 << 14 or
                                (m not in LOW_MASKS and m.bit_count() > 1) for m in masks):
         raise ValueError('Invalid physical low masks')
@@ -215,8 +221,8 @@ def verify_witness(masks, terminals, designated):
     incident = tuple(tuple(m for m in masks if m & (1 << i)) for i in HIGHS)
     if any(len(rows) != 8 for rows in incident):
         raise ValueError('Wrong eight-spoke degree')
-    if set(designated) != set(range(4)) or any(
-        WITNESS_SUPPORTS[r] not in terminals[i] for i, r in enumerate(designated)
+    if set(designated) != set(range(len(supports))) or any(
+        supports[r] not in terminals[i] for i, r in enumerate(designated)
     ):
         raise ValueError('Wrong designated support family')
     common = Counter(pair for m in masks for pair in combinations(tuple(vertices(m)), 2))
@@ -359,7 +365,7 @@ def replay():
     for columns, supports in configurations():
         counts['profiles'] += 1
         domains = mark_domains(supports)
-        if not every_support_used(domains):
+        if not every_support_used(domains, len(supports)):
             continue
         counts['overlap'] += 1
         screened = screen(supports, domains)
