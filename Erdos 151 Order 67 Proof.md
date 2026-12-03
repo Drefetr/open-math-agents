@@ -24141,7 +24141,30 @@ The other two profiles have only low-good highs. The low-mask encoding uses thei
 A maximum choosing all six attached marks therefore has width nine. [Six-mark width-eight replay](Order67FourteenHighMaxTenSixSpokesSixChosen.py)
 
 ```powershell
-python -B Order67FourteenHighMaxTenSixSpokesSixChosen.py
+python -B Order67FourteenHighMaxTenSixSpokesSixChosen.py --width 8
+```
+
+##### Excluding width nine when all six marks are chosen
+
+At width nine the maximum chooses all six marks and an independent triple of unattached nonmarks. Enumerate the same atlas and daughter counts, now rooting at that triple. The same cut, full XII ranks, directed overlaps, and discarded-low demand remain necessary. Split the chosen degree-three vertices by their spoke counts and restore each fixed maximum before testing its exact overlaps.
+
+| Stage | Width nine |
+|---|---:|
+| Candidate unattached triples | 145,684 |
+| Allow the maximum cut | 145,344 |
+| Allow each leaf XII at upper labels | 4,853 |
+| Allow upper-label $T$ rows or charge required spoke decreases | 4,842 |
+| Allow leaf overlap with the maximum | 4,685 |
+| Allow the necessary leaf witness demand | 3,625 |
+| Joint optimistic leaf rows | 2,402 |
+| Rooted classes after splitting the chosen types | 1,446 |
+| Exact local labels | 255 |
+| Exact joint families | 0 |
+
+Together the two replays exclude any maximum choosing all six marks. Thus, in the fully attached six-mark case, every maximum thirteen chooses five marks and has width eight. [Six-mark width-nine replay](Order67FourteenHighMaxTenSixSpokesSixChosen.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenSixSpokesSixChosen.py --width 9
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen

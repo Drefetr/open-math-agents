@@ -1,4 +1,4 @@
-"""Replay width eight for a maximum using six attached marks at order 67."""
+"""Replay widths eight and nine for maxima using six attached marks at order 67."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -25,24 +25,31 @@ LEAVES = tuple(range(SIZE, 14))
 MARK_LOWS = (8,) * 6
 GOOD_TYPES = ((9, 7), (10, 6), (10, 7))
 EXPECTED_OPTIMISTIC = {
-    "unattached_root": 451574,
-    "maximum_cut": 339891,
-    "leaf": 40756,
-    "selected_T": 37470,
-    "max_leaf": 13083,
-    "witness_load": 6233,
-    "joint": 5127,
+    8: {
+        "unattached_root": 451574, "maximum_cut": 339891, "leaf": 40756,
+        "selected_T": 37470, "max_leaf": 13083, "witness_load": 6233, "joint": 5127,
+    },
+    9: {
+        "unattached_root": 145684, "maximum_cut": 145344, "leaf": 4853,
+        "selected_T": 4842, "max_leaf": 4685, "witness_load": 3625, "joint": 2402,
+    },
 }
-EXPECTED_ROOTS = 2473
-EXPECTED_EXACT = {"seed": 2473, "local": 462, "joint": 11, "coverage": 5, "exact_witness": 2}
+EXPECTED_ROOTS = {8: 2473, 9: 1446}
+EXPECTED_EXACT = {
+    8: {"seed": 2473, "local": 462, "joint": 11, "coverage": 5, "exact_witness": 2},
+    9: {"seed": 1446, "local": 255},
+}
 FIRST = ((0, 0, 128, 128, 96, 144, 144, 108), (2, 2, 1, 1, 0, 0, 0, 0))
 SECOND = ((0, 68, 130, 80, 136, 192, 42, 52), (2, 1, 1, 1, 1, 0, 0, 0))
-EXPECTED_COVERAGE = (
-    ((*FIRST, 96), (7, 7, 7, 7, 7, 7, 7, 6), 23, True),
-    ((*FIRST, 144), (7, 7, 7, 7, 7, 7, 7, 6), 23, True),
-    *(((*SECOND, 192), (c,) + (7,) * 7, required, False)
-      for c, required in ((5, 44), (6, 44), (7, 52))),
-)
+EXPECTED_COVERAGE = {
+    8: (
+        ((*FIRST, 96), (7, 7, 7, 7, 7, 7, 7, 6), 23, True),
+        ((*FIRST, 144), (7, 7, 7, 7, 7, 7, 7, 6), 23, True),
+        *(((*SECOND, 192), (c,) + (7,) * 7, required, False)
+          for c, required in ((5, 44), (6, 44), (7, 52))),
+    ),
+    9: (),
+}
 EXPECTED_FORMULAS = {96: (134719, 285049, 257), 144: (184646, 395923, 309)}
 
 
@@ -167,7 +174,8 @@ def typed_feasible(graph, daughters, degrees, caps, girls, supports, selected, s
     return all(domains.values()) and has_high_family(domains, good)
 
 
-def optimistic_graph(graph):
+def optimistic_graph(task):
+    graph, nonmark_width = task
     stats = Counter()
     seeds = []
     supports = []
@@ -183,7 +191,7 @@ def optimistic_graph(graph):
         parents = mask(i for i, d in enumerate(daughters) if d)
         roots = []
         for support, chosen, _ in supports:
-            if len(chosen) != 2 or support & parents:
+            if len(chosen) != nonmark_width or support & parents:
                 continue
             stats["unattached_root"] += 1
             allowance = excess_budget(graph, daughters, support, caps)
@@ -393,7 +401,7 @@ def incidence(case, label, solver):
     return satisfiable, formula.ids.top, len(formula.clauses), len(formula.low_copies)
 
 
-def replay(workers, solvers):
+def replay(width, workers, solvers):
     atlas = triangle_free_atlas(SIZE)
     if len(atlas) != 410:
         raise ValueError(f"Unexpected atlas size {len(atlas)}")
@@ -402,16 +410,17 @@ def replay(workers, solvers):
     representatives = {}
     joint = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for index, (counts, cases) in enumerate(pool.map(optimistic_graph, atlas), 1):
+        tasks = ((graph, width - 6) for graph in atlas)
+        for index, (counts, cases) in enumerate(pool.map(optimistic_graph, tasks), 1):
             optimistic.update(counts)
             for graph, daughters, selected in cases:
                 colors = tuple((d, bool(selected & (1 << i))) for i, d in enumerate(daughters))
                 representatives.setdefault(canonical(graph, labels=colors), (graph, daughters, selected))
             if index % 100 == 0:
                 print(f"Scanned {index} of 410 atlas graphs", flush=True)
-        if optimistic != EXPECTED_OPTIMISTIC or len(representatives) != EXPECTED_ROOTS:
+        if optimistic != EXPECTED_OPTIMISTIC[width] or len(representatives) != EXPECTED_ROOTS[width]:
             raise ValueError(f"Unexpected optimistic census: {dict(optimistic)}, {len(representatives)} roots")
-        print(f"Optimistic width eight: {dict(optimistic)}, {len(representatives)} rooted geometries", flush=True)
+        print(f"Optimistic width {width}: {dict(optimistic)}, {len(representatives)} rooted geometries", flush=True)
         groups = defaultdict(list)
         for graph, daughters, selected in representatives.values():
             groups[graph, daughters].append(selected)
@@ -422,9 +431,9 @@ def replay(workers, solvers):
                 print(f"Scanned {index} of {len(groups)} grouped exact checks", flush=True)
     coverage = tuple(sorted((case, label, required, witness)
                             for case, label, covered, required, witness in joint if covered))
-    if exact != EXPECTED_EXACT or coverage != EXPECTED_COVERAGE:
+    if exact != EXPECTED_EXACT[width] or coverage != EXPECTED_COVERAGE[width]:
         raise ValueError(f"Unexpected exact census: {dict(exact)}, coverage {coverage}")
-    print(f"Exact width eight: {dict(exact)}", flush=True)
+    print(f"Exact width {width}: {dict(exact)}, {exact['joint']} joint", flush=True)
     for case, label, _, witness in coverage:
         if not witness:
             print(f"Combined witness bound excludes {case}, label {label}", flush=True)
@@ -433,13 +442,16 @@ def replay(workers, solvers):
             sat, *sizes = incidence(case, label, solver)
             if sat or tuple(sizes) != EXPECTED_FORMULAS[case[2]]:
                 raise ValueError((solver, case, label, sat, sizes))
-            print(f"{solver} width eight UNSAT, nonmark mask {case[2]}, "
+            print(f"{solver} width {width} UNSAT, nonmark mask {case[2]}, "
                   f"variables/clauses/masks {tuple(sizes)}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--width", type=int, choices=(8, 9), help="Check one width; the default checks both.")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--solver", choices=("cadical195", "glucose42"))
     args = parser.parse_args()
-    replay(args.workers, (args.solver,) if args.solver else ("cadical195", "glucose42"))
+    solvers = (args.solver,) if args.solver else ("cadical195", "glucose42")
+    for width in (args.width,) if args.width else (8, 9):
+        replay(width, args.workers, solvers)
