@@ -67,14 +67,13 @@ private theorem safe_union_independent_of_no_bare {A P : Finset (Fin n)}
     · exact hbare b hb a ha (support_bare_symm hab)
     · exact hP ha hb hab.1.ne hab.1
 
-/-- Independent outsiders whose bare supports lie in a set of deleted anchors
-cannot outnumber those anchors. -/
-theorem card_replacements_le_card_deleted {I D P : Finset (Fin n)}
-    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hI : G.IsIndepSet I) (hcard : I.card = 13)
+/-- Replacing deleted anchors by independent outsiders supported on those
+anchors stays within any upper bound on the size of a safe set. -/
+theorem card_replacements_add_card_le {I D P : Finset (Fin n)} {bound : ℕ}
+    (hBound : ∀ S, Safe G S → S.card ≤ bound) (hI : G.IsIndepSet I)
     (hDI : D ⊆ I) (hIP : Disjoint I P) (hP : G.IsIndepSet P)
     (hSupports : ∀ x ∈ P, bareSupport G I x ⊆ D) :
-    P.card ≤ D.card := by
+    P.card + I.card ≤ D.card + bound := by
   have hA : G.IsIndepSet (I \ D : Finset (Fin n)) := by
     intro x hx y hy hne
     exact hI (mem_sdiff.mp hx).1 (mem_sdiff.mp hy).1 hne
@@ -83,10 +82,72 @@ theorem card_replacements_le_card_deleted {I D P : Finset (Fin n)}
       intro a ha p hp hbare
       obtain ⟨haI, haD⟩ := mem_sdiff.mp ha
       exact haD (hSupports p hp (mem_bareSupport.mpr ⟨haI, support_bare_symm hbare⟩)))
-  have hb := hNo14 _ hSafe
+  have hb := hBound _ hSafe
   rw [card_union_of_disjoint (hIP.mono_left sdiff_subset)] at hb
   have hrest := card_sdiff_add_card_eq_card hDI
   omega
+
+/-- At an independent thirteen-set, independent outsiders whose bare
+supports lie in deleted anchors cannot outnumber those anchors. -/
+theorem card_replacements_le_card_deleted {I D P : Finset (Fin n)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 13)
+    (hDI : D ⊆ I) (hIP : Disjoint I P) (hP : G.IsIndepSet P)
+    (hSupports : ∀ x ∈ P, bareSupport G I x ⊆ D) :
+    P.card ≤ D.card := by
+  have h := card_replacements_add_card_le hNo14 hI hDI hIP hP hSupports
+  omega
+
+/-- An anchor of an independent twelve has at most two bare-private outsiders
+when every safe set has size at most thirteen. -/
+theorem barePrivate_card_le_two_of_independent_twelve {I P : Finset (Fin n)} {a : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12) (ha : a ∈ I)
+    (hPrivate : ∀ p ∈ P, bareSupport G I p = {a}) : P.card ≤ 2 := by
+  have hSupport : ∀ p ∈ P, a ∈ bareSupport G I p := by
+    intro p hp
+    simp [hPrivate p hp]
+  have hDisjoint : Disjoint I P :=
+    disjoint_left.mpr fun _ hxI hxP => outside_of_support_mem hI (hSupport _ hxP) hxI
+  have hIndependent : G.IsIndepSet P := by
+    intro p hp q hq _
+    exact support_nonadj (hSupport p hp) (hSupport q hq)
+  have h := card_replacements_add_card_le (D := {a}) hNo14 hI
+    (singleton_subset_iff.mpr ha) hDisjoint hIndependent
+    (fun p hp => by rw [hPrivate p hp])
+  rw [card_singleton, hcard] at h
+  omega
+
+/-- Two distinct outsiders with no bare support at an independent twelve
+must be ordinarily adjacent. Otherwise both can be added safely. -/
+theorem bareUncovered_adj_of_independent_twelve {I : Finset (Fin n)} {x y : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12)
+    (hx : x ∉ I) (hy : y ∉ I) (hne : x ≠ y)
+    (hxSupport : bareSupport G I x = ∅) (hySupport : bareSupport G I y = ∅) :
+    G.Adj x y := by
+  by_contra hAdj
+  have hIndependent : G.IsIndepSet ({x, y} : Finset (Fin n)) := by
+    intro u hu v hv hneUV hUV
+    simp only [mem_coe, mem_insert, mem_singleton] at hu hv
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
+    · exact hneUV rfl
+    · exact hAdj hUV
+    · exact hAdj hUV.symm
+    · exact hneUV rfl
+  have hDisjoint : Disjoint I ({x, y} : Finset (Fin n)) := by
+    apply Finset.disjoint_left.mpr
+    intro u huI hu
+    simp only [mem_insert, mem_singleton] at hu
+    rcases hu with rfl | rfl
+    · exact hx huI
+    · exact hy huI
+  have h := card_replacements_add_card_le (D := ∅) hNo14 hI
+    (empty_subset I) hDisjoint hIndependent (by
+      intro u hu
+      simp only [mem_insert, mem_singleton] at hu
+      rcases hu with rfl | rfl <;> simp [hxSupport, hySupport])
+  simp [hne, hcard] at h
 
 /-- There are no bare residual outsiders at an independent thirteen-set. -/
 theorem bareSupport_nonempty_of_independent_thirteen {I : Finset (Fin n)} {x : Fin n}

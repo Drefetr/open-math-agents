@@ -71,6 +71,16 @@ private def sevenSpokeLeafProfiles : List (String × Nat) := [("seven-spoke-leav
 
 private def sixSpokeLeafProfiles : List (String × Nat) := [("six-spoke-leaves", 47)]
 
+private def fiveSpokeLeafProfiles : List (String × Nat) := [("five-spoke-leaves", 28)]
+
+private def fourSpokeLeafProfiles : List (String × Nat) := [("four-spoke-leaves", 3)]
+
+private def widthSevenPTZProfiles : List (String × Nat) := [("width-seven-ptz", 1)]
+
+private def sixSpokeTProfiles : List (String × Nat) := [("six-spoke-t", 16)]
+
+private def fiveSpokeTProfiles : List (String × Nat) := [("five-spoke-t", 12)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
@@ -86,6 +96,11 @@ def main (args : List String) : IO Unit := do
     | ["--fourteen", folder] => pure (folder, fourteenMarkProfiles)
     | ["--seven-spoke-leaves", folder] => pure (folder, sevenSpokeLeafProfiles)
     | ["--six-spoke-leaves", folder] => pure (folder, sixSpokeLeafProfiles)
+    | ["--five-spoke-leaves", folder] => pure (folder, fiveSpokeLeafProfiles)
+    | ["--four-spoke-leaves", folder] => pure (folder, fourSpokeLeafProfiles)
+    | ["--width-seven-ptz", folder] => pure (folder, widthSevenPTZProfiles)
+    | ["--six-spoke-t", folder] => pure (folder, sixSpokeTProfiles)
+    | ["--five-spoke-t", folder] => pure (folder, fiveSpokeTProfiles)
     | _ => throw (IO.userError "Expected an optional mark-count flag and a certificate directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
