@@ -791,6 +791,68 @@ private theorem safe_union_of_no_cross_triangle {A B : Finset (Fin n)}
     · exact hbare b hbA a haB (bare_symm hab)
     · exact hB.2 a haB b hbB hab
 
+/-- Safe sets can be combined when all ordinary edges between them are absent. -/
+theorem safe_union_of_anticomplete {A B : Finset (Fin n)} (hA : Safe G A) (hB : Safe G B)
+    (hCross : ∀ a ∈ A, ∀ b ∈ B, ¬ G.Adj a b) : Safe G (A ∪ B) := by
+  refine safe_union_of_no_cross_triangle hA hB ?_ ?_ ?_
+  · intro a ha b hb hab
+    exact hCross a ha b hb hab.1
+  · intro a ha _ _ b hb hTriangle
+    exact hCross a ha b hb hTriangle.2.1
+  · intro b hb _ _ a ha hTriangle
+    exact hCross a ha b hb hTriangle.2.1.symm
+
+/-- An anticomplete safe continuation has the full remaining size budget. -/
+theorem no_safe_fourteen_anticomplete_budget {A B : Finset (Fin n)}
+    (hNoSafe : ¬ ∃ S, 14 ≤ S.card ∧ Safe G S) (hA : Safe G A) (hB : Safe G B)
+    (hDisjoint : Disjoint A B) (hCross : ∀ a ∈ A, ∀ b ∈ B, ¬ G.Adj a b) :
+    A.card + B.card ≤ 13 := by
+  by_contra! hLarge
+  apply hNoSafe
+  refine ⟨A ∪ B, ?_, safe_union_of_anticomplete hA hB hCross⟩
+  rw [card_union_of_disjoint hDisjoint]
+  omega
+
+/-- Safety in an induced subgraph persists when its vertices are mapped into the host. -/
+theorem safe_map_comap {r : ℕ} (e : Fin r ↪ Fin n) {S : Finset (Fin r)}
+    (hS : Safe (G.comap e) S) : Safe G (S.map e) := by
+  constructor
+  · intro a ha b hb c hc hTriangle
+    obtain ⟨x, hx, rfl⟩ := mem_map.mp ha
+    obtain ⟨y, hy, rfl⟩ := mem_map.mp hb
+    obtain ⟨z, hz, rfl⟩ := mem_map.mp hc
+    exact hS.1 x hx y hy z hz hTriangle
+  · intro a ha b hb hBare
+    obtain ⟨x, hx, rfl⟩ := mem_map.mp ha
+    obtain ⟨y, hy, rfl⟩ := mem_map.mp hb
+    apply hS.2 x hx y hy
+    refine ⟨hBare.1, ?_⟩
+    rintro ⟨z, hzx, hzy⟩
+    exact hBare.2 ⟨e z, hzx, hzy⟩
+
+/-- A uniform small-order safety theorem bounds the vertices anticomplete to a safe set. -/
+theorem card_lt_of_anticomplete_safe_threshold {A R : Finset (Fin n)} {r k : ℕ}
+    (hG : G.CliqueFree 4) (hNoSafe : ¬ ∃ S, 14 ≤ S.card ∧ Safe G S)
+    (hA : Safe G A) (hDisjoint : Disjoint A R)
+    (hCross : ∀ a ∈ A, ∀ b ∈ R, ¬ G.Adj a b) (hSize : 14 ≤ A.card + k)
+    (hSmall : ∀ Q : SimpleGraph (Fin r), Q.CliqueFree 4 →
+      ∃ S, k ≤ S.card ∧ Safe Q S) : R.card < r := by
+  classical
+  by_contra! hLarge
+  obtain ⟨R', hSub, hCard⟩ := exists_subset_card_eq hLarge
+  let e := (R'.orderEmbOfFin hCard).toEmbedding
+  have he (x : Fin r) : e x ∈ R := hSub (R'.orderEmbOfFin_mem hCard x)
+  obtain ⟨S, hCardS, hSafeS⟩ := hSmall (G.comap e)
+    (hG.comap (SimpleGraph.Embedding.comap e G).isContained)
+  have hMap : S.map e ⊆ R := by
+    intro a ha
+    obtain ⟨x, _, rfl⟩ := mem_map.mp ha
+    exact he x
+  have hBudget := no_safe_fourteen_anticomplete_budget hNoSafe hA (safe_map_comap e hSafeS)
+    (hDisjoint.mono_right hMap) (fun a ha b hb => hCross a ha b (hMap hb))
+  rw [card_map] at hBudget
+  omega
+
 private theorem safe_of_triangle_free_with_common_neighbor {R : Finset (Fin n)} {u : Fin n}
     (htriangle : G.CliqueFreeOn (R : Set (Fin n)) 3) (hlink : ∀ r ∈ R, G.Adj u r) :
     Safe G R := by

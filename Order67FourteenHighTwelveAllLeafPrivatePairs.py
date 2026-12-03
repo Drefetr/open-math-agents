@@ -126,12 +126,44 @@ def unrestricted(backend):
     print(backend, "SAT with unrestricted support choices", flush=True)
 
 
+def residual_replay(backend):
+    # Exchanging the two three-pair groups identifies the two survivors.
+    family = tuple(support_families((3, 3, 1)))[30]
+    model = PrivatePairIncidence(family)
+    incidence = list(model.rows.items())
+    incidence.extend(
+        (1 << v, tuple(model.variables.id(("single", v, i)) for i in range(8))) for v in HIGHS
+    )
+    bounds = {}
+    for support in TRANSVERSALS:
+        bounds[support] = 31
+        for v in HIGHS:
+            if support & (1 << v):
+                bounds[support ^ (1 << v)] = 26
+    for support, minimum in bounds.items():
+        contacted = [var for mask, row in incidence if mask & support for var in row]
+        model.cnf.extend(CardEnc.atleast(contacted, minimum, vpool=model.variables).clauses)
+    size = model.variables.top, len(model.cnf), len(bounds)
+    if size != (2668009, 5272593, 576):
+        raise ValueError(f"Unexpected residual formula: {size}")
+    print("variables, clauses, residual bounds:", *size, flush=True)
+    with Solver(name=backend, bootstrap_with=model.cnf) as solver:
+        model.cnf.clear()
+        if solver.solve():
+            raise ValueError(f"{backend} found a surviving incidence projection")
+    print(backend, "UNSAT with the six- and seven-high residual bounds", flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("solver", choices=("cadical195", "glucose42"))
-    parser.add_argument("--unrestricted", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--unrestricted", action="store_true")
+    modes.add_argument("--residual-bounds", action="store_true")
     args = parser.parse_args()
     if args.unrestricted:
         unrestricted(args.solver)
+    elif args.residual_bounds:
+        residual_replay(args.solver)
     else:
         replay(args.solver)

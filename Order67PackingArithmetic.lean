@@ -518,4 +518,28 @@ theorem eight_spoke_twelve_choices
     leaves + 2 * isolates ≤ 2 * chosen := by
   omega
 
+/-- The upper bound on daughters at each mate and the total of eleven marks
+force an attachment at each of the three nonmarks. -/
+theorem eleven_eight_spoke_daughter_counts {j p a b c : ℕ}
+    (hIsolates : j ≤ 1) (hTotal : 2 * p + a + b + c + j = 11)
+    (hAttached : 0 < a + b + c)
+    (hDegree : a + j ≤ 3 ∧ b + j ≤ 3 ∧ c + j ≤ 3)
+    (hFirst : 0 < a → a + p + j ≤ 5)
+    (hSecond : 0 < b → b + p + j ≤ 5)
+    (hThird : 0 < c → c + p + j ≤ 5) :
+    0 < a ∧ 0 < b ∧ 0 < c ∧
+      (j = 0 → 1 ≤ p ∧ p ≤ 4) ∧
+      (j = 1 → p = 2 ∧ a = 2 ∧ b = 2 ∧ c = 2) := by
+  by_cases ha : 0 < a <;> by_cases hb : 0 < b <;> by_cases hc : 0 < c <;>
+    simp [ha, hb, hc] at hFirst hSecond hThird <;> omega
+
+/-- Two triangle-free comparisons share the ambient bare edges of the residual. -/
+theorem residual_comparison_budget {order degree ordinary bare contact edgeFloor : ℕ}
+    (hOrdinary : 2 * ordinary ≤ degree * order)
+    (hBare : 2 * bare + contact ≤ 5 * order)
+    (hColor : 2 * edgeFloor ≤ ordinary + bare) :
+    4 * edgeFloor + contact ≤ (degree + 5) * order := by
+  rw [Nat.add_mul]
+  omega
+
 end Erdos151.Order67
