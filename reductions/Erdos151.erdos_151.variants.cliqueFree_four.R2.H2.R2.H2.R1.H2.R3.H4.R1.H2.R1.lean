@@ -17,6 +17,8 @@ namespace OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3
 
 open Finset SimpleGraph
 open scoped Classical
+open private neighborhoodLinks weightedDegree countIn Lone from
+  OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3_H4_R1
 
 /-- A large two-anchor exchange gives the required clique transversal bound. -/
 def H1 : Prop :=
@@ -59,8 +61,19 @@ theorem main : H1 → H2 →
       (∀ r ∈ R, G.Adj u r) →
       (∀ a ∈ I, ∀ r ∈ R, G.Adj a r → a = u ∨ a = v) →
       I.card + R.card < Erdos151.H n + 2
-  · exact reduced n hn G hK4 hdegree hshared hbare hbudget hsmall
-  push_neg at hsmall
+  · apply reduced n hn G hK4 hdegree hshared hbare ?_ hsmall
+    have weights : weightedDegree G = fun x =>
+        (univ.filter (G.Adj x)).card +
+          (univ.filter fun y => G.Adj x y ∧ ¬ ∃ z, G.Adj z x ∧ G.Adj z y).card := by
+      funext x
+      have loneFilters : (univ.filter (Lone G x)) =
+          (univ.filter fun y => G.Adj x y ∧ ¬ ∃ z, G.Adj z x ∧ G.Adj z y) := by
+        ext y
+        simp only [mem_filter, Lone]
+      simpa only [weightedDegree, countIn] using
+        congrArg (fun T : Finset (Fin n) => (univ.filter (G.Adj x)).card + T.card) loneFilters
+    simpa only [neighborhoodLinks, countIn, weights] using hbudget
+  push Not at hsmall
   obtain ⟨I, R, u, v, hI, hu, hv, hne, hIR, hlink, hsupport, hsize⟩ := hsmall
   exact exchange n (Erdos151.H n) G I R u v hI hu hv hne hIR hlink hsupport hsize
 
