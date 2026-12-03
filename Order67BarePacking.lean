@@ -671,6 +671,42 @@ theorem thirteen_eight_spoke_mark_bound {I H : Finset (Fin n)}
   · simp only [shortage, charge, hm, if_false] at hExact
     simpa only [hm, if_false] using (show 2 ≤ bareContacts G (I ∩ H) y by omega)
 
+/-- With exactly three eight-spoke highs available, a packed thirteen-set
+chooses all three and has one unit left for the three charges. -/
+theorem thirteen_three_eight_spoke_budget {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2)
+    (hMark : ∀ y ∈ H \ I, bareContacts G (univ \ H) y = 8 →
+      bareContacts G (I ∩ H) y ≤ 1) :
+    let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+    let S := I ∩ H
+    let Y := H \ I
+    let deficit := ∑ x ∈ S, (7 - bareContacts G (univ \ H) x)
+    let shortage := ∑ y ∈ Y, (2 - bareContacts G S y)
+    let highExcess := ∑ y ∈ Y, (bareContacts G S y - 2)
+    let totalExcess := ∑ y ∈ univ \ I, (bareContacts G I y - 2)
+    M.card = 3 → M ⊆ I ∧ deficit + shortage + (totalExcess - highExcess) ≤ 1 := by
+  classical
+  dsimp only
+  let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+  intro hCount
+  change M.card = 3 at hCount
+  have hBound := (thirteen_eight_spoke_mark_bound hI hSize hHigh hLow hSpokes hFloor hMark).1
+  change M.card + 2 ≤ 2 * (I ∩ M).card at hBound
+  have hChosen : I ∩ M = M := eq_of_subset_of_card_le inter_subset_right (by omega)
+  have hFilter : ((I ∩ H).filter fun y => bareContacts G (univ \ H) y = 8) = I ∩ M := by
+    ext y
+    simp only [M, mem_filter, mem_inter]
+    tauto
+  have hBudget := thirteen_eight_spoke_excess_budget hI hSize hHigh hLow hSpokes hFloor
+  dsimp only at hBudget
+  rw [hFilter, hChosen, hCount] at hBudget
+  refine ⟨?_, by omega⟩
+  change M ⊆ I
+  exact hChosen ▸ inter_subset_left
+
 /-- The selected low vertices that were bare neighbors of the mark. -/
 noncomputable def bareRetainedLows (G : SimpleGraph (Fin n))
     (H I : Finset (Fin n)) (m : Fin n) : Finset (Fin n) := by

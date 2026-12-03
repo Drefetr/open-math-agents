@@ -105,7 +105,7 @@ class Projection(HighProjection):
                                                         row.n, row.support, self.root_order, self.root))
 
 
-def optimistic_t_sources(adjacency, degrees, caps, forced):
+def optimistic_t_sources(adjacency, degrees, caps, forced, *, isolate_mask=1 << ISOLATE):
     remaining = set(forced)
     grades = tuple(h + c for h, c in zip(degrees, caps, strict=True))
     for chosen in independent_masks(adjacency, W):
@@ -132,11 +132,11 @@ def optimistic_t_sources(adjacency, degrees, caps, forced):
             crossings = tuple((adjacency[i] & support).bit_count() for i in vertices(FULL ^ support))
             shortage = sum(max(0, 2 - q) for q in crossings)
             excess = sum(max(0, q - 2) for q in crossings) - 1
-            if deficit + shortage <= 6 and grade - bool(marks & (1 << ISOLATE)) >= 65 + excess:
+            if deficit + shortage <= 6 and grade - (marks & isolate_mask).bit_count() >= 65 + excess:
                 remaining.difference_update(sources)
                 if not remaining:
                     return True
-    return False
+    return not remaining
 
 
 def exact(case, counts, audit=False):

@@ -507,4 +507,65 @@ theorem five_mark_double_mate_common_low_obstruction (hit : Fin 14 → ℕ)
   have hNoSingle := hTerminalNineOrTen hLeaf
   omega
 
+/-- Three neighborhoods with at least two vertices each, pairwise union size at
+most three, and empty triple intersection have the same pairwise union. -/
+theorem three_neighborhood_pair_unions_eq {V : Type*} [DecidableEq V]
+    {A B C : Finset V} (hA : 2 ≤ A.card) (hB : 2 ≤ B.card) (hC : 2 ≤ C.card)
+    (hAB : (A ∪ B).card ≤ 3) (hAC : (A ∪ C).card ≤ 3) (hBC : (B ∪ C).card ≤ 3)
+    (hNo : ∀ v ∈ A, v ∈ B → v ∈ C → False) :
+    A ∪ B = A ∪ C ∧ A ∪ B = B ∪ C := by
+  have card_le_two {X Y Z : Finset V} (hy : 2 ≤ Y.card) (hz : 2 ≤ Z.card)
+      (hxy : (X ∪ Y).card ≤ 3) (hxz : (X ∪ Z).card ≤ 3)
+      (hxyz : ∀ v ∈ X, v ∈ Y → v ∈ Z → False) : X.card ≤ 2 := by
+    by_contra hLarge
+    have hXY : X = X ∪ Y := eq_of_subset_of_card_le subset_union_left (by omega)
+    have hXZ : X = X ∪ Z := eq_of_subset_of_card_le subset_union_left (by omega)
+    have hY : Y ⊆ X := hXY.symm ▸ subset_union_right
+    have hZ : Z ⊆ X := hXZ.symm ▸ subset_union_right
+    have hDisjoint : Disjoint Y Z := disjoint_left.2 fun v hvY hvZ => hxyz v (hY hvY) hvY hvZ
+    have hBound := card_le_card (union_subset hY hZ)
+    have hXCard := card_le_card (show X ⊆ X ∪ Y from subset_union_left)
+    rw [card_union_of_disjoint hDisjoint] at hBound
+    omega
+  have hCardA : A.card = 2 := by have := card_le_two hB hC hAB hAC hNo; omega
+  have hCardB : B.card = 2 := by
+    have hBA : (B ∪ A).card ≤ 3 := by simpa [union_comm] using hAB
+    have := card_le_two hA hC hBA hBC (fun v hvB hvA hvC => hNo v hvA hvB hvC)
+    omega
+  have hCardC : C.card = 2 := by
+    have hCA : (C ∪ A).card ≤ 3 := by simpa [union_comm] using hAC
+    have hCB : (C ∪ B).card ≤ 3 := by simpa [union_comm] using hBC
+    have := card_le_two hA hB hCA hCB (fun v hvC hvA hvB => hNo v hvA hvB hvC)
+    omega
+  have meet {X Y : Finset V} (hx : X.card = 2) (hy : Y.card = 2)
+      (hxy : (X ∪ Y).card ≤ 3) : 1 ≤ (X ∩ Y).card := by
+    have := card_union_add_card_inter X Y
+    omega
+  have cover {X Y Z : Finset V} (hz : Z.card = 2)
+      (hzx : 1 ≤ (Z ∩ X).card) (hzy : 1 ≤ (Z ∩ Y).card)
+      (hxyz : ∀ v ∈ Z, v ∈ X → v ∈ Y → False) : Z ⊆ X ∪ Y := by
+    have hDisjoint : Disjoint (Z ∩ X) (Z ∩ Y) := by
+      apply disjoint_left.2
+      intro v hvX hvY
+      exact hxyz v (mem_inter.mp hvX).1 (mem_inter.mp hvX).2 (mem_inter.mp hvY).2
+    have hSub : (Z ∩ X) ∪ (Z ∩ Y) ⊆ Z := union_subset inter_subset_left inter_subset_left
+    have hEq : (Z ∩ X) ∪ (Z ∩ Y) = Z := eq_of_subset_of_card_le hSub (by
+      rw [card_union_of_disjoint hDisjoint]
+      omega)
+    rw [← hEq]
+    exact union_subset (inter_subset_right.trans subset_union_left)
+      (inter_subset_right.trans subset_union_right)
+  have hMeetAB := meet hCardA hCardB hAB
+  have hMeetAC := meet hCardA hCardC hAC
+  have hMeetBC := meet hCardB hCardC hBC
+  have hCoverA := cover hCardA hMeetAB hMeetAC hNo
+  have hCoverB := cover hCardB (by simpa [inter_comm] using hMeetAB) hMeetBC
+    (fun v hvB hvA hvC => hNo v hvA hvB hvC)
+  have hCoverC := cover hCardC (by simpa [inter_comm] using hMeetAC) (by simpa [inter_comm] using hMeetBC)
+    (fun v hvC hvA hvB => hNo v hvA hvB hvC)
+  exact ⟨Subset.antisymm (union_subset subset_union_left hCoverB)
+      (union_subset subset_union_left hCoverC),
+    Subset.antisymm (union_subset hCoverA subset_union_left)
+      (union_subset subset_union_right hCoverC)⟩
+
 end Erdos151.Order67

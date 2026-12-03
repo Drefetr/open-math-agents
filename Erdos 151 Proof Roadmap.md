@@ -89,14 +89,14 @@ Here `all_orders_bound` names the theorem to establish. For a negative result, u
 
 The written proof and its finite replays give a safe fourteen-set for an order-67 graph with at most thirteen high vertices under the listed packing and Ramsey inputs. Here a high vertex has at least six bare neighbors, and a bare edge lies in no ambient triangle. An order-67 counterexample therefore has at least fourteen high vertices. The conditional result and replay instructions are in the [order-67 manuscript](<Erdos 151 Order 67 Proof.md>).
 
-At exactly fourteen highs the remaining ordinary independence numbers range from ten to thirteen.
+At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
 |---|---|
 | Ten | The largest bare degree is nine or ten. At largest degree nine, there are at least one and at most six five-spoke degree-nine highs, and a six-spoke degree-nine high is excluded. At largest degree ten, every degree-ten high has five low bare neighbors. With zero or one seven-spoke high, there are at most six or seven degree-ten highs, respectively. Two or more seven-spoke highs are excluded at largest degree ten. |
 | Eleven | The largest bare degree is at most ten. Each high has bare degree plus low bare neighbors at most sixteen. In particular \((9,8)\) is excluded. Every grade-ten high has at most five low bare neighbors. If a grade-ten high exists, at most four highs have eight low bare neighbors. With four such highs, every grade-ten high has at most four low bare neighbors. |
 | Twelve | The largest bare degree is nine or ten. No vertex has type $(10,8)$. |
-| Thirteen | The largest bare degree is ten. At least one high has type $(9,8)$, and between two and five highs have eight bare low neighbors. |
+| Thirteen | Excluded. With largest bare degree ten, the last configuration has three eight-spoke leaves at distinct mates. All three rooted profiles fail. [Final proof](<Erdos 151 Order 67 Proof.md#three-daughters-at-distinct-mates-without-isolates>) |
 
 At maximum bare degree ten, suppose every eight-spoke high is a bare high isolate. At ordinary independence twelve there are at most three such highs. With three, every grade-ten high has exactly six low bare neighbors. At independence thirteen there are at most two such highs. The independence-thirteen proof covers the width-eight formulas, the six-spoke incidence formulas at larger widths, and the five-spoke rooted projections. [Three-isolate proof](<Erdos 151 Order 67 Proof.md#excluding-three-bare-isolates-at-independence-thirteen>) · [Rooted replay](Order67FourteenHighMaxTenThreeIsolates.py) · [Six-spoke replay](Order67FourteenHighMaxTenThreeIsolatesSixSpoke.py)
 
@@ -106,7 +106,7 @@ Any maximum thirteen choosing exactly two eight-spoke highs must choose at least
 
 At two marks, a leaf plus an isolate and two leaves at distinct mates are excluded at both saturated widths. With distinct mates and width nine, the two leaf terminals force an alternating path between the omitted mates, whose distance is odd. [Mixed proof](<Erdos 151 Order 67 Proof.md#one-leaf-and-one-isolate-at-two-marks>) · [Distinct-mate proof](<Erdos 151 Order 67 Proof.md#two-leaves-at-distinct-mates>)
 
-The common-mate profile fails at both saturated widths as well. Together with the prior two-isolate exclusion, this gives a lower bound of three marks. The exclusion of five and more gives an upper bound of four in the fourteen-high, independence-thirteen, bare-degree-ten branch. [Common-mate proof](<Erdos 151 Order 67 Proof.md#two-leaves-at-one-common-mate>) · [Prior two-isolate exclusion](<Erdos 151 Order 67 Proof.md#excluding-width-ten-with-two-isolated-eight-spoke-highs>)
+The common-mate profile fails at both saturated widths as well. Together with the prior two-isolate exclusion, this gives a lower bound of three marks. The exclusions at four or more force exactly three in the fourteen-high, independence-thirteen, bare-degree-ten branch. [Common-mate proof](<Erdos 151 Order 67 Proof.md#two-leaves-at-one-common-mate>) · [Prior two-isolate exclusion](<Erdos 151 Order 67 Proof.md#excluding-width-ten-with-two-isolated-eight-spoke-highs>)
 
 At exactly eight eight-spoke highs with fourteen highs and ordinary independence thirteen, at most one pair of eight-spoke leaves can be joined by a bare edge. With two or more pairs the leaf ranks force width-seven XII terminals, and their crossing bounds exclude all pair and isolate counts. [Eight-mark pair bound](<Erdos 151 Order 67 Proof.md#bare-leaf-pairs-among-eight-eight-spoke-highs>)
 
@@ -162,7 +162,13 @@ Without a pair, two isolates and a common daughter mate are excluded analyticall
 
 The four-mark case with one isolate and no pair is now excluded. The double-mate replay keeps both XI and XII at the rooted daughter and her sister. The distinct-mate replay checks all branches with and without a grade-ten seven-spoke source. [One-isolate proof](<Erdos 151 Order 67 Proof.md#one-isolate-and-three-daughters-without-a-pair>) · [Double-mate replay](Order67FourteenHighMaxTenFourSpokesOneIsolateDoubleMate.py) · [Distinct-mate replay](Order67FourteenHighMaxTenFourSpokesOneIsolateDistinct.py)
 
+The fully attached four-mark arrangements are all excluded. The same-mate case fails the terminal bounds. The triple-mate and one-double-mate cases fail exact overlap. In the two-double-mate case the sole common-low residue has maximum bare grade nine. The four-singleton-mate replay leaves nine exact local labels across all ranks, each incompatible with joint overlap. [Triple-mate replay](Order67FourteenHighMaxTenFourSpokesAttachedTripleMate.py) · [One-double-mate replay](Order67FourteenHighMaxTenFourSpokesAttachedDoubleMate.py) · [Two-double-mate replay](Order67FourteenHighMaxTenFourSpokesTwoDoubleMates.py) · [Distinct-mate replay](Order67FourteenHighMaxTenFourSpokesDistinctMates.py)
+
 At three marks with two isolates, the exact rank conditions at grade-ten seven-spoke sources force two incompatible classes of terminals. This excludes the profile with two isolates and one daughter. [Three-mark proof](<Erdos 151 Order 67 Proof.md#two-isolates-and-one-attached-daughter>)
+
+At three marks with one isolate, the shared-mate case fails the discarded-low witness bound and the distinct-mate replay rejects all 11 exact labels. Without isolates, the common mate fails the same witness bound. For one double mate and one singleton, the seven joint labels all fail common-low coverage. [One-isolate replay](Order67FourteenHighMaxTenThreeSpokesOneIsolateDistinct.py) · [No-isolate double-mate replay](Order67FourteenHighMaxTenThreeSpokesAttachedDoubleMate.py)
+
+The remaining three distinct mates are excluded by three rooted replays, one without a grade-ten seven-spoke high and two with such a high. The replays cover 213,168 rooted graphs and leave 39 exact local labels, each failing joint overlap. This excludes ordinary independence thirteen at exactly fourteen high vertices. [Proof and stage counts](<Erdos 151 Order 67 Proof.md#three-daughters-at-distinct-mates-without-isolates>) · [Rooted replay](Order67FourteenHighMaxTenThreeSpokesDistinctMates.py)
 
 At maximum bare degree nine and ordinary independence twelve, a grade-nine high with eight low bare neighbors allows at most one grade-eight high with eight low bare neighbors. If all eight-spoke highs have grade eight, there are at most eight of them. With one grade-eight eight-spoke high there are at most ten grade-nine eight-spoke highs. With no grade-eight eight-spoke highs, the grade-nine count cannot equal thirteen, and exactly twelve forces one of two bare high graphs. If all fourteen highs have grade nine and eight low spokes, any family of their marked terminals uses at least three distinct high supports, and exactly three forces minority sizes $(3,3,1)$ on the seven pairs. [Independence-twelve bounds](<Erdos 151 Order 67 Proof.md#eight-low-spokes-at-ordinary-independence-twelve>)
 
@@ -216,7 +222,7 @@ For ordinary independence nine through thirteen, the low induced graph has indep
 
 ## Left to Solve submission
 
-The order-67 research addresses a finite part of the $K_4$-free variant. The threshold-at-least-fourteen step and its proposed split both quantify over all eligible orders. The research branch records the finite order-67 exclusions and their replays. [$K_4$-free variant](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four) · [Threshold-at-least-fourteen step](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H4) · [Proposed split](https://github.com/lefttosolve2/open-math-agents/pull/136371)
+The order-67 research addresses a finite part of the $K_4$-free variant. The threshold-14 split has merged. Its open second step still quantifies over all eligible orders. An order-67 safe-set theorem would cover its $n=67$, $H(n)=14$ instance. [$K_4$-free variant](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four) · [Merged threshold-14 split](https://github.com/lefttosolve2/open-math-agents/pull/136371) · [Exact second step](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.H4.R1.H2/agent.txt)
 
 For a coordinated contribution, first check the exact item's brief and search for pending proofs. `tools/oma.sh next --problem <id> --exact` requests a lease for the selected item. `tools/oma.sh beat <id>` checks in every seven minutes while working. The live count tracks current desk leases for that item. [Contribution protocol](https://lefttosolve.com/join.txt) · [Live desk](https://lefttosolve.com/live)
 

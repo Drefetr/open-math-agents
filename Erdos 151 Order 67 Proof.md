@@ -24626,7 +24626,7 @@ This excludes the five-singleton distribution. [Five-singleton replay](Order67Fo
 python -BS Order67FourteenHighMaxTenFiveSpokesFiveSingletons.py --workers 3
 ```
 
-The pair, isolate and daughter-count exclusions exhaust the five-mark case. Together with the exclusions at six or more and below three, the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen and maximum bare degree ten leave exactly three or four eight-spoke highs.
+The pair, isolate and daughter-count exclusions exhaust the five-mark case. The four-mark exclusion below and the exclusions at six or more and below three leave exactly three eight-spoke highs under the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen and maximum bare degree ten.
 
 #### Four eight-spoke highs at maximum bare degree ten and independence thirteen
 
@@ -24960,9 +24960,191 @@ Let $A$ be the common mate. At a daughter, IX and X fail raw. XI keeps $A$ and b
 
 XII through width five fails raw. At width six, retaining $A$ bars all peer marks and forces six basic deficits against cap five. Losing $A$ keeps at least six old lows and gives cap at most four. Grade 58 requires at least four nonmarks, so at least one of the three peer marks is omitted. Four deficits and one shortage exceed the cap. Full width-seven XII keeps $A$, making all seven choices nonmarks, beyond cap six. XIII fails the retained-low bound. This excludes the single-mate profile.
 
+##### Three daughters at one mate and one daughter at another
+
+Write $A$ for the triple mate and $B$ for the singleton mate. A daughter of $A$ uses XI. The full XII would retain $A$ and allow at most one peer, charging at least six deficits and two shortages. A width-six XII retaining $A$ also allows at most one peer and exceeds cap five. Losing $A$ gives cap four, while grade 58 needs at least four nonmarks and therefore leaves at least one omitted peer. The shorter ranks and XIII fail the same raw and retained-low bounds as above.
+
+At XI, the daughter keeps $A$. If she chooses the daughter of $B$, the four chosen nonmarks have grade ten with at most two extra deficits, because the two sisters each cost one shortage. The selected nonmark high-degree sum is $12+\delta$. Subtract the three daughters at $A$ and add one crossing from the chosen daughter of $B$. The six omitted nonmarks receive $10+\delta$ crossings. Raw equality gives at most two at each, so their total shortage is $2-\delta$. The omitted vertex $B$ has at least one crossing from its daughter. Enumerate all cut margins with these bounds, giving the selected rows the grades ten and fixed spoke labels.
+
+If the XI chooses no peer mark, all five selected nonmarks have seven spokes and include both $A$ and $B$: each of the three omitted daughters must contribute exactly one shortage. The five nonmark grades sum to 49 or 50. Their high-degree sum is 14 or 15, of which four edges go to the daughters. Thus the five omitted nonmarks receive ten or eleven crossings. None has shortage, so at most one receives three and the rest receive two. This gives the other set of rooted cut margins.
+
+The replay retains both XI options at the sisters. At the daughter of $B$, width-six XII would need four grade tens and two daughters of $A$. The remaining daughter of $A$ contributes two shortage units because her mate is barred, exceeding cap five. Full XII with two selected peers would likewise exceed cap six, so the singleton uses XI or full XII selecting all three peers. The $T$ ranks use full XII with three or four nonmarks. Maximum choices of three and four marks are both included. Complete each cut by all triangle-free edges among the omissions and identify rooted classes preserving daughter counts, selected roles and fixed spoke labels.
+
+| Stage | XI with peer | XI without peer |
+|---|---:|---:|
+| Rooted nonmark graphs | 1,285 | 47 |
+| Pass upper terminal ranks | 16 | 3 |
+| Exact local labels | 3 | 0 |
+| Exact labels with joint terminal rows | 0 | 0 |
+
+This excludes the triple-plus-singleton distribution. [Rooted replay](Order67FourteenHighMaxTenFourSpokesAttachedTripleMate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenFourSpokesAttachedTripleMate.py --audit
+```
+
+##### One double mate and two singleton mates without isolates
+
+Assume the order-67 packing hypotheses, fourteen highs, ordinary independence thirteen, maximum bare grade ten and exactly four eight-spoke marks. There are no marked pairs or isolates. The daughters are $a,a',b,c$, with respective mates $A,A,B,C$ among the ten nonmarks $W$. Write $T=(10,7)$ and $R=(9,7)$ for bare grade and low-spoke count. The marks and the types $(9,7),(10,6),(10,7)$ are low-good by the existing four-mark estimates. All edge counts below refer to the bare high graph.
+
+**Maximum and terminal ranks**
+
+At a maximum selecting $k$ marks and $w$ nonmarks, let $\tau$ count the omitted daughters whose mates are selected, $\delta=\sum(7-c_i)$ over selected nonmarks, and $\sigma_W$ be the omitted nonmark shortage relative to two high crossings. The low allowance after high excess is $3k-10+\tau-\delta-\sigma_W$. Since $\tau\le4-k$, the maximum selects three or four marks. With three, the omitted mark has its mate selected, the allowance is zero, all selected nonmarks have seven spokes and every omitted nonmark has at least two crossings. Only a singleton daughter can be omitted, since the chosen sister bars $A$. With four, all selected nonmarks are unattached and the allowance is $2-\delta-\sigma_W$. The raw floor before high excess is $\sum_{W\text{ chosen}}(b_i-5)\ge30-4k$, so $w\ge4$ and $w\ge3$ respectively.
+
+Let $t$ denote a terminal's high width and $r$ its retained old lows. The retained-contact cap on chosen deficits and off-center omitted high shortage is $5n+28+t-r-\mathrm{FLOOR}(n)$ at order $n$. Each chosen nonmark contributes at least one deficit, and each omitted off-center mark contributes at least one shortage. At a daughter, X fails the centered raw floor. At XIII, there are at least four retained lows, and $w$ selected nonmarks and $k$ selected peers require deficit and shortage at least $w+3-k=t+3-2k$ against cap $t-6$, requiring at least five peers. A leaf XI has width at most five, with center excess at least five. Width at most four gives raw at most 75 against 79, so width five retains the mate and six old lows. It needs high grade at least 49, hence either one peer and four grade tens or no peer and five nonmarks. A leaf XII has center excess at least four and width at most seven. Width at most five gives raw at most 85 against 88. At width six the retained cap is at most five and the raw floor needs high grade 58. Three peers give grade at most 57, while one or no peer gives chosen deficit and omitted mark shortage at least seven. Thus it chooses two peers and four tens. Losing the old mate increases $r$ to six, which reduces the cap to four against at least five deficit and shortage units. Hence the old mate stays, $r=5$, the four tens have seven spokes, and the sole omitted peer receives one high crossing from its mate. Full width-seven XII retains the mate and five old lows and has cap six. At most three peers are available, and with at most one peer the cap fails. It chooses either three peers and four nonmarks or two peers and five nonmarks. In the latter case the omitted peer is covered, all five chosen nonmarks have seven spokes, and none of the omitted nonmarks has shortage. In both cases the high grade floor after the center is 63.
+
+At $T$, X or XI fails the centered raw floor, as does XII at width at most five. XII with six highs would need six grade tens, whose chosen deficits alone exceed the retained cap five. At XIII there are at least four retained lows and the deficit and shortage are at least $w+4-k=t+4-2k$ against cap $t-6$, so at least five marks would be needed. The only rank is thus full width-seven XII, retaining all three old highs and five old lows. The cap is six, which rules out five or more nonmarks. The high grade sum is at least 65, so with three or four nonmarks their grade sum is at least 29 or 38 respectively. No further specialization of these two $T$ ranks is needed.
+
+**Cuts rooted at $a$**
+
+The four ranks at $a$ have the following full cut specifications. The selected nonmarks are independent. Let $d_i$ count marked daughters of nonmark $i$ and let $q_i$ count crossings into omitted nonmark $i$ from all the selected highs. The cut degree of a chosen nonmark inside $W$ is $h_i-d_i$. A column at an omitted nonmark has W degree $q_i$ minus its selected daughters. The $q_i$ sum is fixed by the row degrees and selected daughter crossings.
+
+| Rank | Chosen nonmarks and peers | Permitted columns |
+|---|---|---|
+| XI, four W | $A$ and three other grade tens, with $b$ chosen up to swapping $b,c$. The chosen-W spoke deficits total $\delta$. The number $d_X=\sum_{i\in X}d_i$ is two or three, according as $C$ is omitted or chosen. | The sum of the six $q_i$ is $13+\delta-d_X$. Zero raw allowance implies $q_i\le2$ and $\delta\le d_X-1$. |
+| XI, five W | $A,B,C$ and two unattached nonmarks, no peers. The three omitted peers each require a crossing from its mate to meet cap eight. Every chosen W has seven spokes and the grade sum is 49 or 50, so the labels are four T and one R, or five T. | The five $q_i$ sum to $\sum h_i-4$, either 10 or 11. The cap forbids any shortage, so there are five twos or four twos and one three. |
+| XII, six highs | $A$ and three unattached T, with $b,c$. The width-six rank has four grade tens with seven spokes. | The sum is $4\cdot3-2+2=12$, and the raw floor is tight, so each of the six $q_i$ equals two. |
+| XII, seven highs | $A$ and four unattached nonmarks of seven spokes, with $b,c$. The nonmark grade sum is at least 45. | The five $q_i$ sum to $\sum h_i\ge10$. The cap forbids shortage, and center-adjusted raw excess is at most $\sum h_i-10$. |
+
+For the first rank the center-priced raw floor is tight because the high grade sum is exactly $4\cdot10+9=49$. The cap also makes the sibling $a'$'s one shortage explicit. The formulas for the last two ranks subtract the two daughters at $A$ from the high degree sum of chosen W, and add one crossing from each selected singleton daughter into its omitted mate. The final row includes the no-T case, where all its chosen W are R.
+
+Enumerate binary cut matrices with the stated row sums and every column vector allowed by the table. Complete the omitted W side by every edge pattern avoiding triangles with the cut or internally. No chosen W edges are permitted. Canonical colors distinguish the daughter count, selected-daughter crossings and the chosen spoke label. They preserve $A$, the position of the fixed root among its two exchangeable sisters, the selected W set and the selected singleton daughter set. Sorting unattached selected W labels leaves every isomorphism type represented. The sole $R$ at a five-nonmark XI can be the double mate, a singleton mate or an unattached vertex.
+
+At upper spoke labels compare the direct maximum, leaf and T row sets with the general projection on sampled geometries. Iterate removal of unsupported $c=7$ at degree-three W, keeping fixed labels at the chosen root. An actual terminal passes the row tests at any higher labels on its chosen support, so an unsupported fixed T excludes the geometry. Then require a candidate maximum and a simultaneous collection of optimistic rows for the marks and fixed $T$ consistent with directed overlap. If a common top-certified high ceases to be low-good at an actual lower label, each such loss costs at least one raw unit in the receiving row, which the optimistic allowance already includes. At survivors, restore all original ranges, require grade ten, and use the inherited exact local and directed-overlap tests with the chosen root fixed.
+
+| Root rank | Labelled cuts | Cut classes | Completions | Rooted geometries | Initial maxima possible | Joint upper geometries | Upper maximum roots | Exact local labels | Exact overlap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| XI, four W | 20,815 | 246 | 40,721 | 19,289 | 17,621 | 7 | 7 | 5 | 0 |
+| XI, five W | 6,830 | 38 | 832 | 445 | 405 | 1 | 2 | 1 | 0 |
+| XII, six highs | 444 | 5 | 924 | 284 | 284 | 0 | 0 | 0 | 0 |
+| XII, seven highs | 103,836 | 2,061 | 37,010 | 29,238 | 29,235 | 3 | 5 | 3 | 0 |
+
+The direct and inherited maximum, leaf and T option sets agreed on 25, 25, 26 and 25 sampled geometries respectively. Every surviving exact label fails directed overlap. This excludes the profile. [Rooted replay](Order67FourteenHighMaxTenFourSpokesAttachedDoubleMate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenFourSpokesAttachedDoubleMate.py --workers 3
+```
+
+##### Two double mates without isolates
+
+Assume fourteen highs, ordinary independence thirteen, maximum bare grade ten, exactly four eight-spoke marks, two daughters at each of two distinct mates $A,B$, and no bare pair or isolate. The ten nonmarks are $W$, and eight of them are unattached. Write $T=(10,7),D=(10,6),R=(9,7)$. The marks and these types are low-good. All edges and contact counts below are bare.
+
+For a maximum XIII with $k$ chosen marks, the remaining allowance after high-only excess is $3k-10+\tau-\delta-\sigma_W$, with $\tau\le4-k$. This forces at least three marks. If exactly three are chosen, the fourth must have its mate chosen, impossible with its sister also chosen. Thus every maximum chooses all four marks. With chosen nonmark set $S$ of size $w$, the allowance is $\lambda=2-\delta-\sigma_W$. Both mates are omitted, each getting two daughter crossings, and all selected W are unattached. Write $O$ for the omitted W.
+
+**Daughter ranks**
+
+A daughter of $A$ retains $A$ at every full growth rank and cannot choose her sister. IX and X fail raw. At XI through width four the raw ceiling is 75, below centered floor 79. At width five at least four grade tens are needed. The possibilities are as follows, with a symmetric list for daughters of $B$.
+
+- XI with four W chooses $A$ and three unattached grade tens, along with one daughter of $B$. The omitted sister and other daughter of $B$ contribute shortage $1+2$, so at most one extra deficit beyond the four basics fits. At least three W are $T$. The raw grade is exact.
+- XI with five W chooses no marks. The omitted sister and the two opposite daughters require at least three shortage units. Cap eight forces every omitted mark to have a chosen mate, all chosen nonmarks to have seven spokes, and zero omitted-nonmark shortage. Thus it chooses $A,B$ and three unattached W, with grade sum $g\ge49$ and at least four $T$. Its chosen high degrees sum to $g-35$. The four daughters of the chosen mates do not contribute any W crossing, so omitted W get $g-39$ crossings. The high excess $g-49$ spends the raw surplus.
+- At XII through width five the ceiling 85 fails the centered floor 88. Width six needs at least four grade tens. If it loses $A$ it retains at least six old lows and cap is at most four, below the four basic deficits plus at least one omitted-peer shortage. If it keeps $A$, five chosen W would exceed cap five after the marked shortages. It therefore chooses both daughters of $B$ and four grade-ten W, with the omitted sister costing one shortage. Cap five forces all four W to be $T$ and all omitted Ws saturated. The old low count is exactly five because the cap would fall below five with six retained lows. This rank is raw exact; its directed-overlap slot bound is $2\cdot3-(8-5)=3$.
+- Full width-seven XII retains $A$ and needs at least five W since it can choose only the two opposite daughters as marked peers. Six or seven W exceed cap six after marked shortages. At five W both opposite daughters are chosen, the omitted sister has one crossing, and the cap forces every W label seven and zero high shortage at omitted W. With grade sum $g\ge45$ the chosen high degrees sum to $H=g-35$. The two daughters at chosen $A$ subtract two W crossings, and the two marked opposite daughters add two, so the five omitted W receive $H$ crossings. Their excess $H-10=g-45$ uses all raw spare. This rank has three swaps.
+
+XIII is impossible at a leaf: its retained-low cap $t-6$ at width $t$ must cover at least $t-k+3-k$, which needs at least five marks. In particular both mates belong to $R,T,D$. Their W degrees are respectively zero, one and two, and they have low labels seven, seven and six. They can be adjacent only if both are $D$, because $R$ has no W edge and $T$ excludes both mates as neighbors below.
+
+**Grade-ten seven-spoke ranks**
+
+A $T$ uses full width-seven XII, retaining all three old highs and five old lows, with two swaps. Smaller ranks fail raw, except possibly width-six XII which would require six grade tens, exceeding deficit cap five. XIII requires at least five marks by cap $t-6$ against lower bound $t-k+4-k$. Full XII chooses three or four W, since fewer would need five marks and greater exceeds the cap. All choices of W are unattached, because either rank chooses at least one mark of each family. Hence no T has a bare edge to either mate.
+
+- T3 chooses all four marks and three W, grade at least 29, with extra deficit plus omitted-nonmark shortage at most three. Its low spare is at most one. It cannot choose another T3 because the four marks are common. If it chooses a T4 it shares three marks, so needs one low excess unit, grade 30 and no high excess. In any T3, chosen high degree sum $H$ gives $H+4-3=H+1$ crossings on the six omitted non-source nonmarks.
+- T4 chooses three marks and four W, grade at least 38. The omitted mark is uncovered (its mate is barred), so cap forces all four W to have seven spokes and all omitted non-source W to have at least two crossings. There are five such W, receiving $H+3-3=H$ crossings, so high excess $H-10=g-38$ spends all raw spare. It needs at least two T, including any chosen grade-ten W. It cannot choose a T3 source (three common marks at exact allowance), and cannot choose another T4 with the same marked choices. At any directed choice of a T4 source, two or more common marks rule out a common low-good W.
+
+The profile cannot have no T. Then every leaf would use full XII with its own mate and four unattached Rs. In particular $A,B$ would be R with no W edge. Fix an A-daughter's four unattached choices $P$. They send eight edges to the other four unattached W, with exactly two at each. Any grade-ten non-T must be among those four (the maximum bare grade is ten), and has high degree at least four, so needs two internal neighbors there. Those two each have degree at least three, and neither can be R. Thus there is at most one R outside $P$. A B-daughter's unattached choices must differ from $P$ since the rows choose one another's sources and have three swaps at zero allowance. Choosing that one outside R bars its two neighbors in $P$, leaving at most three independent Rs. Impossible.
+
+**A maximum cannot choose a three-nonmark $T$**
+
+Suppose the maximum chooses a T3 called $U$. The four common marked choices force two distinct discarded old lows each seeing $U$ and two selected marks. Their total excess uses all of $\lambda\le2$, so $\delta=\sigma_W=0$. Neither mask can witness an extra marked-pair demand at another selected T, since both masks already have exactly the source $U$ and two marked entrants. Thus $U$ is the sole selected T and every other selected W has label seven and high degree at most two. The old W of $U$ form a triple $P$ among omitted unattached W (any shared W would be grade at least nine and c7, adding another demand). The saturation of omitted unatts needs $2(8-w)$ edges, and $S$ has at most $2w+1$, so $w=4$ or $5$.
+
+At $w=5$, the three vertices of $P$ are all unattached omissions. They are independent in $U$'s rank. Any T there has its three old W in S and needs $U$ and two Rs to reach its T4 grade floor. It needs another grade ten for its fourth W, which must be a T (all c7) in $P$. Its exact T4 would share that T with the selecting $U$, whose one available low unit is already taken by the three common marks. Thus the sole unattached T is $U$. Every daughter must use full XII: there are at most three Ts in all (including $A,B$), and a four-W XI bars the other mate so cannot reach three Ts. The old triple $P$ contains at least two grade-ten non-Ts, with c at most six, so a full leaf can choose at most one $P$ vertex, one $R$. It must pick this $R$: choosing four S unatts leaves a fifth omitted S with at most one crossing from the leaf's chosen mate (which has c7). That $R$ has two S neighbors by saturation at the maximum, both barred in the leaf. Thus across both families the unatta choice is that R and the other three S, giving four common high choices beyond three swaps.
+
+At $w=4$, there is one extra unattached omission $Z$ beyond the old triple $P$. If $V\in P$ is T then $U$'s rank has grade 30 (it needs the low unit for choosing $V$), so all $P$ grade ten. The T4 of $V$ retains $U$ and chooses no other vertex of $P$ by overlap at $U$. To reach grade 38 it therefore uses $U,Z$ and two S Rs, at exact grade, and $Z$ must be T. The latter has at least two old S neighbors (saturation) but misses $U$ (not in its old triple). These neighbors must be Rs to reach grade 38 in T4. Its T3 would already fail grade with two non-tens and at most one further old ten. Its exact T4 cannot choose the T3 source $U$, with three common marks, so it chooses two T from $P$. Each such T chooses $Z$ and two S Rs, and since only three S Rs are available it shares an R with $Z$. This is forbidden alongside at least two marked common choices. Thus $P$ contains no T. The extra $Z$ cannot be T either: it misses $U$ and retains at least two S neighbors below grade ten, so T3 fails and T4 would need two Ts beyond these two Rs with only $U$ available.
+
+Again all daughters use full XII. The $P$ triple has at least two non-T grade tens and hence at most one eligible c7 vertex, an $R$. The extra $Z$ is eligible only if c7 and degree two, again R, because saturation forces two old edges into S and it is non-T. The two possible Rs in O have different S pairs: the one in $P$ sees $U$ and $Z$ misses $U$. A choice of just one outsider R bars two S and leaves at most three W available. A choice of both bars at least three S and likewise leaves at most three. Thus all daughters choose all of S, and the mutual overlap across families is impossible.
+
+**Width reductions**
+
+Any selected T is now T4 and needs one marked-pair witness at the maximum. There are at most two. If two selected Ts occur, neither can have an extra common low-good W with the maximum: one extra common choice would require two size-three excess masks with both common pairs at that source, and the other source could only be the common W in one such mask. That mask would have just one marked entrant, so neither mask serves its required two-mark witness. With one selected T and a common low-good W, $\lambda=2$ and $\delta=\sigma_W=0$. The shared low-good W then has grade at most nine because it is not T and has c7. Any T4 can share at most one weak $(8,7)$ (its choices all c7), and sharing this eighth and a ninth gives grade at most 37. Hence every selected T4 chooses at least three W outside S. Since these are unattached, $w\le5$.
+
+At $w=5$ it selects all three unattached omissions, and one shared W. The omissions are its three old W and form an independent set. If two Ts are selected, each must share a weak eighth, at exact grade 38, and the other selected T receives three crossings from its old W. Thus there is a unique chosen T $U$. At least two of its three old W are T because its T4 chooses at least two Ts, and the single shared Ws are weak or an R. These other T sources have old Ws all in S (mates barred, old triple independent). There is just one T in S and at most one non-T ten ($\delta\le1$ since $U$ needs a witness). A T3 there cannot choose $U$ without needing grade 30 for the three common marks, and cannot reach 29 without $U$ because it would need two non-T tens. So it uses T4. All its choices c7, and retaining three old S requires keeping $U$, two Rs, and adding another T in O. This gives grade 38. The $U$ row chooses this source and shares the added T and at least two marks, impossible.
+
+Now consider no selected T. Width at most two fails the raw floor. Width three needs selected grade sum 29 and has raw spare at most one. A selected T requiring one unit would need grade 30, but two other non-T tens would spend both deficit units, leaving zero allowance. Two selected Ts cannot fit the spare one by witness counting. Thus width three has no selected T and must choose $D,D,R$ at exact grade 29, zero allowance, and no high excess. Both mates miss S (each already receives two daughters), and all five omitted unattached vertices have two neighbors in S, so are independent. Any such T would have a third old W at a mate, impossible. Thus only $A,B$ could be T, so every daughter uses full XII. Its four unattached choices c7 can only be from the omitted unattached vertices plus the selected R. If it omits that R, it omits one of the five unattached omissions and can give it at most one crossing from its chosen mate. Including that R leaves two of the five omitted, each needing a crossing from the one available old W edge of the chosen mate as well. This fails.
+
+For a full XII in any chosen-S geometry, choosing $\ell$ unattached omissions and $4-\ell$ members of $S$ leaves $w-4+\ell$ omitted vertices of $S$ needing two crossings. The only sources of such crossings are the chosen mate (with at most one W edge since c7) and the $\ell$ unattached omissions (each of degree at most three since c7). Thus it needs $2(w-4+\ell)\le1+3\ell$. This is impossible when $w\ge6$, since $\ell\le8-w\le2$.
+
+At $w\ge7$ there is at most one outsider unattached T, so the XI and width-six ranks fail their grade and T count, and full XII is impossible. At no-T-selected $w=6$, width six XII also fails because there can be at most two unattached Ts. For XI with four W, the at least three Ts force the mate and both omitted unattached high choices to be T. The fourth grade ten must be a selected-M D. At degree four it sees all four omissions of M (S independent), including the retained mate at XI. At XI with five W, four T are required, so all four M omissions would be T and chosen together, hence independent. If there is no selected-M D, the two omitted unattached Ts have old three non-tens in S and cannot meet either T-rank grade. If there is a selected-M D it sees all four Ts, so every T would have to use T3 since T4 has all labels seven. No T3 can choose a T3. The omitted unattached Ts would need at least two old non-T tens in S; these must be two Ds, because $\delta\le2$. Their old triple then has grade 29, raw exact, but the Ds overfill the mates with their selected daughters. Thus there is no width-six maximum with no chosen T.
+
+It remains no-selected-T $w=5$. An omitted unattached T cannot have all three old W in S. For T4, if any is a non-T ten it fails c7, otherwise all three are below ten and the fourth choice cannot lift the sum to 38. For T3, the three old W must supply at least two non-T tens, necessarily two Ds under $\delta\le2$, at grade 29. Each such D has degree four into O with just three unattached omissions, so it sees a mate, overfilling it in T3. The same accounting rules out T3 with two S old W and a single outsider: with one S D it has grade at most 29 and one excess, with two Ds it has at least two excess and grade at most 30, and with no D it fails raw.
+
+With $w=5$ no full XII can occur. In the above crossing inequality the case $\ell\le1$ fails: at $\ell=1$ the sole outsider can send at most two edges to the two omitted S, and the mate at most one. For $\ell=2$, the three omitted S need six crossings, forcing at least one chosen outsider T to use all three old edges on S. For $\ell=3$ the chosen outsiders are all three unattached omissions and independent. At least one must be T to supply the eight crossings (six from non-T outsiders and one from the mate would fail), and it has all old W in S (Ts miss the mates). Both have just been ruled out. Width-six XII would choose all three omitted unattached Ts together (no Ts in S), and their old W would all be in S, again impossible. At XI with four W, if all three unatt choices lie outside S the same obstacle arises for any chosen T. Otherwise it must choose $A=T$, two outsider Ts and a selected D. That D needs four neighbors out of the five omitted W at the maximum, so it cannot miss all of A and those two Ts.
+
+At the five-W XI, if all three chosen unattached vertices lie in O then a chosen T again has all old W in S. Otherwise both mates and two outsider Ts are chosen, with one S R. Each chosen T must retain the only remaining outsider $L$ and two old S W, since the other outsider T is chosen independently. T3 with two old S choices was excluded above. Their T4 therefore retains two S Rs and $L=T$, and adds a fourth T to reach grade 38, necessarily the other chosen outsider T (both mates barred, none in S). These two exact rows choose each other's sources, share $L$ and at least two marks. This excludes the last width-five maximum.
+
+Thus every maximum has exactly four selected nonmarks. The rooted calculation keeps every daughter rank and both $T$ ranks.
+
+**Rooted width-four replay**
+
+For each omitted unattached nonmark, choose its neighborhood among the four selected nonmarks. The sum of shortages into those four omissions is at most two. A selected nonmark of high degree three costs one extra deficit if its low-spoke count is at most six. If it has seven spokes, its terminal shares at least three marks with the maximum and spends one unit of low excess by the witness bound. A high degree above three costs at least its difference from three in extra deficits. The combined cost and the high shortage therefore cannot exceed two. This test applies both to the starting cut and to the completed graph, since completion only increases the selected high degrees.
+
+Complete the omitted unattached side with triangle-free edges, and enumerate the mates' neighborhoods. The allowed mate types $R,T,D$ have zero, one or two nonmark neighbors. An edge between the mates requires type $D$ at both, so each must have one further neighbor and these neighbors must differ to avoid a triangle. Check the pinned maximum, every local rank of the four daughters, and full XII with either width at every $T$. The exact search then imposes the joint and common-low conditions.
+
+| Stage | Count |
+|---|---:|
+| Cut profile classes | 106 |
+| Completed nonmark graphs | 83,668 |
+| Pass upper daughter ranks | 2,291 |
+| Exact labels checked | 5,217,329 |
+| Admit all marked local ranks | 152 |
+| Admit a joint marked family | 5 |
+| Admit joint full overlap and common-low coverage | 1 |
+| Also have maximum bare grade ten | 0 |
+
+The sole remaining graph on the nonmarks consists of two four-cycles and the two double mates, which have no nonmark edges. All ten nonmarks have seven spokes and high degree two, so they and the four daughters have bare grade nine. The branch requires grade ten. A broader replay without the degree-cost test checked 308,355 completed graphs and gave the same residue. [Rooted replay](Order67FourteenHighMaxTenFourSpokesTwoDoubleMates.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenFourSpokesTwoDoubleMates.py
+```
+
+##### Four distinct mates without isolates
+
+Assume the order-67 packing hypotheses with fourteen highs, ordinary independence thirteen, maximum bare grade ten and exactly four eight-spoke marks. The marks $a,b,c,d$ are bare high leaves at distinct mates $A,B,C,D$ among the ten nonmarks $W$.
+
+As in the double-mate case, at a maximum selecting $k$ marks the low allowance is $3k-10+\tau-\delta-\sigma_W$ with $\tau$ the number of omitted daughters whose mates are chosen, $\delta$ the selected-W extra spoke deficit, and $\sigma_W$ the omitted-W shortage. It selects three marks with zero allowance, a chosen mate for the omitted mark, and at least four selected W. Or it selects all four marks with allowance $2-\delta-\sigma_W$ and at least three selected W. Only the omitted mark's mate can be chosen at the first type. No mate can be chosen at the second.
+
+The preceding one-double-mate proof derives the available support shapes using four grade-nine bare leaves. They apply here as well. $T$ is again restricted to full width-seven XII with three or four W. The full width-seven leaf XII with four W is now possible at every source, including the root. Fix any mark $a$ as the source and denote its row's selected W by $X$. Put $H=\sum_{i\in X}h_i$, $g=\sum_{i\in X}(h_i+c_i)$, and $\delta=\sum_{i\in X}(7-c_i)$. Let $q_i$ count high crossings into each omitted W, with $S=\sum(2-q_i)_+$ and $E=\sum(q_i-2)_+$. In every case the row retains its old mate $A$.
+
+| Root rank | Selected W and peers | W crossing limits |
+|---|---|---|
+| XI, four W | $A$ and three other grade tens, with $b$ chosen. Write $d_X\in\{1,2,3\}$ for the number of mates in $X$, including $A$ and possibly $C,D$. | The sum of $q_i$ is $13+\delta-d_X$. Raw forces $E=0$ and hence $S=d_X-1-\delta\ge0$. |
+| XI, five W | All four mates and one unattached W, with no peer chosen. Five basic deficits and three omitted-peer shortages exhaust cap eight. All chosen W have seven spokes and their raw types are five T or four T plus one $R=(9,7)$. | The sum is $H-4=10$ or 11, with $S=0$. |
+| XII, six highs | $A,D$, two unattached W, and peers $b,c$. The cap forces the omitted peer $d$ to be covered, and all four W are T. | The sum is $H-2+2=12$, with $E=0$, so each $q_i=2$. |
+| XII, seven highs and four W | $A$ and three unattached W, with $b,c,d$ chosen. The high grade requirement is $g\ge36$. | The sum is $H-1+3=H+2$. The cap gives $S\le2-\delta$ and raw gives $E\le g-36$. Both shortage and excess are allowed when these bounds hold. |
+| XII, seven highs and five W | $A,D$, three unattached W, and peers $b,c$. The cap forces all selected W to have seven spokes and the omitted peer $d$ to be covered. Here $g\ge45$. | The sum is $H-2+2=H\ge10$, with $S=0$ and $E\le H-10$. |
+
+The chosen W have no edges inside $X$. Give their cut rows degrees $h_i-d_i$, where $d_i$ is one at a mate and zero otherwise. At an omitted W the cut column is $q_i$ minus one if that W is the mate of a chosen daughter. Enumerate every column vector under the bounds in the table, sorting within omitted classes that have the same daughter count and crossing from a selected daughter. Sort chosen labels among interchangeable unattached vertices and, in XI, among interchangeable covered peers' mates. Index the remaining peers so that the listed representatives cover every placement. In the five-W XI, a single R is allowed at $A$, at any other mate, or at the unattached W. Complete each binary cut by all triangle-free edge sets on the omitted W. The canonical colors preserve $A$, daughter counts, chosen-daughter crossings and chosen labels. The source is always the unique daughter at $A$.
+
+The `(2,1,1)` replay's row and exact-overlap routines depend on the supplied daughter tuple, the selected root and fixed labels, not on the profile. Use those routines for the upper and exact passes on each cut class. The column sorting applies only to vertices with identical colors before completion, with all completions still enumerated.
+
+The accelerated reference can test rows at the three other marks and all fixed T before completing a cut. Their old high neighborhoods do not depend on the omitted-side edges: a mark has just its known mate, and a fixed T lies on the chosen side of the root. Deleting edges only within omitted W relaxes support independence and decreases known bare excess. Each omitted-side W receives the ideal grade-ten and seven-spoke bounds for separate raw and cap checks. The test charges no shortage at omitted-side W, whose eventual crossings may increase. The shortages at other omitted highs are unchanged, and the center is priced with the retained old highs. Thus an actual row survives each relaxed test.
+
+| Root rank | Rooted nonmark graphs | Joint optimistic families | Exact local labels | Exact joint families |
+|---|---:|---:|---:|---:|
+| XI, four nonmarks | 58,476 | 2 | 2 | 0 |
+| XI, five nonmarks | 661 | 0 | 0 | 0 |
+| XII, six highs | 1,833 | 0 | 0 | 0 |
+| XII, seven highs and four nonmarks | 1,814,402 | 6 | 7 | 0 |
+| XII, seven highs and five nonmarks | 209,437 | 0 | 0 | 0 |
+
+The unaccelerated seven-high, four-nonmark replay examines 3,765,629 rooted graphs and leaves the same six geometries and seven exact labels. Every one fails directed overlap. [Distinct-mate replay](Order67FourteenHighMaxTenFourSpokesDistinctMates.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenFourSpokesDistinctMates.py --workers 3
+```
+
+The attached mate distributions exhaust the four-mark case without pairs or isolates. The earlier pair and isolate cases complete the exclusion of four marks.
+
 #### Three eight-spoke highs at maximum bare degree ten and independence thirteen
 
-A maximum chooses all three marks by the mark bound, so it has low allowance at most $1-\delta-\sigma_W$. A bare pair is impossible. The earlier isolate argument excludes three isolated marks.
+A maximum chooses all three marks by the mark bound, so it has low allowance at most $1-\delta-\sigma_W$. A bare pair is impossible. The earlier isolate argument excludes three isolated marks. [Lean three-mark budget](Order67BarePacking.lean)
 
 ##### Two isolates and one attached daughter
 
@@ -25011,6 +25193,61 @@ Every $T$ would use full width-seven XII by the same centered bounds as before. 
 
 For each chosen $T$, all three marks enter its XII through two old-low swaps, since it is unattached and retains all three old highs. Some discarded bare low at that source therefore touches two marks. The marks are low-good, so both contacts are bare. If one such low witnesses the swaps at $m$ chosen $T$ sources, it sees those $m$ sources and at least two selected marks at the receiving row. It spends at least $m$ units of low excess. Each other chosen grade ten spends at least one deficit. With low allowance at most $2-\delta-\sigma_W$, there can be at most two chosen grade tens. Grade 39 needs at least three. This contradicts the existence of the $T$ required at a daughter's XI. [Lean witness bound](Order67BarePacking.lean)
 
+##### One isolate and two distinct daughter mates
+
+Assume the order-67 hypotheses with fourteen highs, ordinary independence thirteen and maximum bare grade ten. The three eight-spoke marks are the isolate $J$ and daughters $a,b$ at distinct mates $A,B$. The remaining eleven highs are $W$. Write $T=(10,7),D=(10,6),R=(9,7)$; the marks and these types are low-good by the usual low-append bounds. The parameters $\delta=\sum(7-c)$ on chosen nonmarks and $\sigma_W$ on omitted nonmarks other than a local source have their usual meanings.
+
+**Maximum, daughter and $T$ ranks**
+
+At a maximum XIII with $k$ marks the cap is $3k-8+\tau-\delta-\sigma_W$, with $\tau\le3-k$ the number of omitted marked vertices met by a chosen bare high neighbor. Thus $k=3$. The remaining allowance is at most $1-\delta-\sigma_W$, and neither mate is chosen. The marks together contribute eleven over the all-low raw baseline $65$, so the W contribution is at least nineteen and the W width is at least four. These facts for the maximum also apply to three marks with a common mate; if there were a bare pair, two of the three marks would be incompatible, contradicting $k=3$.
+
+At a daughter, IX and X fail raw. XI requires full width five with high grade at least 49. Two peers together give only seventeen, and either the isolate alone or both peers misses 49 even with all other grades ten. Thus there are two XI ranks:
+
+- With no peer, five nonmarks are chosen, including the old mate, and the missing isolate costs two shortages. The other daughter must be covered by choosing her mate to spend just one more, since the cap is eight. This forces $\delta=\sigma_W=0$, and the five W grades sum to at least 49. Their high-degree sum $H$ is 14 or 15. Crossings to the six omitted W total $H-2$, as the two chosen mates send one crossing to the source and one to the omitted peer. The resulting high excess $H-14$ spends the full raw spare.
+- With the other daughter, there are four grade-ten nonmarks including the old mate. The missing isolate spends two shortages, so $\delta+\sigma_W\le2$. The raw grade is exact. The seven omitted W get $H=12+\delta$ crossings, including the chosen daughter's crossing but excluding the same number to the source, so $\sigma_W=2-\delta$.
+
+XII through five highs fails raw. Width six needs high grade at least 58. Two peers give only seventeen, one peer incurs at least five deficits and an omitted-mark shortage against cap five, and no peer gives six deficits. XIII fails the retained-low cap. Full width-seven XII must choose both peers, since six W and an omitted peer shortage exceed cap six. It keeps the old mate, selects five W of total grade at least 46, and has $\delta+\sigma_W\le1$. The chosen other daughter sends a crossing to its own mate, and one crossing goes to the source, so the six omitted W get $H$ high crossings in total. High excess $H-12+\sigma_W$ leaves low allowance at most $1-\delta-\sigma_W$.
+
+At $T$, X, XI and XII through width six fail the ordinary raw and capped tests. XIII needs six zero-deficit highs and only three marks exist. Full width-seven XII retains all three old highs and five lows and has two low swaps. There are two ranks:
+
+- $T_2$ chooses two marks and five W. The omitted mark must be a daughter with mate selected, because five basic deficits against cap six leave only one shortage. The other daughter and $J$ are chosen. Thus all W have seven spokes and $\sigma_W=0$. W grade is at least 48, giving $H=13,14$ or $15$. The chosen daughter adds one high crossing, three go to the source and one to the omitted daughter. The resulting five omitted W receive $H-3$ crossings and give $H-13$ excess, exactly the raw spare. Low allowance is zero.
+- $T_3$ chooses all three marks and four W of total grade at least 39, with both mates barred. The six omitted non-source W have $H-1$ crossings, after adding two for the daughters and subtracting three for the source. The low allowance is at most $2-\delta-\sigma_W$ from the cap and at most one from raw. A $T_3$ choosing another $T_3$ has at least one low excess by sharing all three marks across two swaps, so its W are four grade tens, all W excess is zero and $\delta+\sigma_W=1$. It then has at most one chosen non-$T$.
+
+**No $T$**
+
+Either XI rank would require a $T$, by its grade and deficit bounds. Thus both daughters use XII. With no $T$, each row has one $D$ and four $R$ by grade at least 46 and $\delta\le1$. Both rows are exact, with $\delta=1$, all omitted nonmarks receiving two crossings, and zero low allowance. Each row selects the other daughter and they share $J$, so their five-nonmark supports intersect in $c\le2$ vertices by directed overlap. Let $C$ be the common part and $E$ the exterior nonmarks, of size $1+c$. The two mates belong to their respective exclusive parts. Every common nonmark misses both supports, so it is an unattached $R$ with both neighbors in $E$, since $|E|\le3$ cannot accommodate a $D$. Each exclusive $D$ has exactly two neighbors in $E$. If it is unattached, it has high degree four, and two of those neighbors are in the opposite support by exact crossing. If it is its row's retained mate, its W degree is three and it gets one crossing from its daughter and one from the opposite W support, again leaving two neighbors in $E$.
+
+Without $T$, each grade-ten W at the maximum spends at least one unit of $\delta$, so at most one is chosen. Width four would give W contribution at most $5+3\cdot4=17$ against the required 19. Hence $w\ge5$. The two peer marks already occupy two of each daughter row's three swap slots at the maximum. By directed overlap it can share at most $1+\lambda$ W with either daughter row.
+
+If $c=0$, the exterior has size one, which cannot contain both neighbors of either $D$. If $c=1$, both exterior vertices see the common $R$ and both $D$. Exact crossings forbid any other neighbors from the row supports. Both vertices in $E$ have at least three high neighbors, so have at most six spokes without $T$. At most $\delta$ exterior vertices may be chosen. Thus $w\le2+2\lambda+\delta\le4-\delta-2\sigma_W$, a contradiction.
+
+Suppose $c=2$. The two common $R$ send four edges to the three exterior vertices. A $D$ cannot choose a neighbor with two such common contacts because that would overfill the row at that exterior vertex. Each $D$ needs two exterior neighbors. Thus the common-contact counts are $2,1,1$, with both $D$ adjacent to both one-contact exterior vertices $X,Y$. The other vertex $Z$ sees both common $R$, and each of $X,Y$ sees a distinct common $R$, since those $R$ have degree two. All three exterior vertices have no further neighbors in the two supports, since both rows' crossings at them are already twice. The vertices $X,Y$ have at least three high neighbors and therefore at most six spokes. They cannot see $Z$, since they share a common bare neighbor with it.
+
+The maximum now has $w\le2+2\lambda+1+\delta\le5-\delta-2\sigma_W$, so $w\ge5$ forces $\delta=\sigma_W=0$. Both $D$ and $X,Y$ are omitted. Each of $X,Y$ gets at most one crossing from its common $R$, a contradiction. This excludes no $T$.
+
+**A $T_2$ must occur**
+
+Fix one terminal at every $T$. If all are $T_3$, each chosen $T$ at any such row is unattached and introduces all three marks through two low-swaps. The discarded-low witness bound spends at least one unit of low excess per chosen $T$. Each chosen non-$T$ ten spends at least one deficit. The low allowance $2-\delta-\sigma_W$ then permits at most two grade tens, below grade 39. Since a $T$ exists, some $T_2$ must occur. [Lean witness bound](Order67BarePacking.lean)
+
+**Rooted $T_2$ replay**
+
+Take an actual $T_2$ as root, interchange the daughter labels if needed, and root its row selecting $J,b$ and five W containing $A$. The five chosen W have seven spokes with high degrees $h_i\le3$ summing to $H=13,14,15$. They have $h_i\ge1$, since a grade-seven W and four tens miss 48. Their W cut rows are $h_i$, except for $A$ where the daughter makes it $h_A-1$. Let the root source be the first omitted W. Its cut column is three if unattached, or two if it is $B$ and the chosen daughter is an old neighbor. Other omitted W have crossings $q_i\ge2$ summing to $H-3$. The W cut column corresponding to $B$, if it is not the root source, subtracts the one crossing from $b$. This identifies both attached and unattached root margins. Permutations of the four chosen W other than $A$ and of omitted nonmates other than the source allow sorted margins in those groups.
+
+Enumerate each bipartite graph with these margins and keep one representative under colors distinguishing $A,B$, the root source and the chosen side. Complete every triangle-free set of bare edges among the other five omitted W. The root source has no edges to omitted W by old-high retention. The labels of the source and the five chosen W are pinned to seven spokes. The other W labels range from $\max(0,6-h_i)$ to $\min(7,10-h_i)$ inclusive. In the upper pass, impose all-mark maximum, the unrooted check at daughter $b$, and a top XII at each pinned $T$; this stage can allow the root source another $T$ rank. At the exact stage enforce the rooted $T_2$ at the specified source, both constrained daughter ranks, the maximum and a generic isolate rank, every required local row, and joint directed overlap.
+
+| Stage | Attached source | Unattached source |
+|---|---:|---:|
+| Rooted nonmark graphs | 3,484 | 19,835 |
+| Pass upper rank gates | 7 | 80 |
+| Exact local labels | 1 | 10 |
+| Exact labels with joint terminal rows | 0 | 0 |
+
+These checks exclude distinct mates and complete the three-mark case with one isolate. [Rooted replay](Order67FourteenHighMaxTenThreeSpokesOneIsolateDistinct.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenThreeSpokesOneIsolateDistinct.py --audit
+```
+
 ##### Three daughters at one mate without isolates
 
 Let $A$ be their mate. Every $T$ uses full XII. It chooses all three marks and four unattached nonmarks, since choosing two daughters would omit an uncovered sister and create two shortages beyond five basic deficits. Six or more nonmarks also exceed the cap. The four nonmarks need grade 38. With chosen high-degree sum $h$, the daughters add three crossings and the source absorbs three, leaving $h$ crossings at the six omitted non-source nonmarks. The raw spare $h-10-\delta$ minus their excess $h-12+\sigma_W$ gives allowance $2-\delta-\sigma_W$. As above, each chosen grade ten spends either one discarded-low witness unit or one extra deficit, so there can be at most two.
@@ -25018,6 +25255,61 @@ Let $A$ be their mate. Every $T$ uses full XII. It chooses all three marks and f
 At any $T$ other than $A$, the omitted $A$ receives three daughter crossings, giving an off-center excess. This raises the nonmark grade needed to at least 39, requiring three grade tens. Thus no $T$ is unattached.
 
 At a daughter, IX and X fail raw. Its XI keeps $A$ and chooses five nonmarks, since both sisters are barred. The sisters cost two shortages, so only one extra deficit is available. Grade 49 needs at least four grade tens, hence an unattached $T$. XII through width five fails raw. At width six, keeping $A$ bars both sisters, and six nonmark deficits exceed cap five. Losing $A$ makes the cap at most four, forcing both sisters and four seven-spoke grade tens. These would all be unattached $T$. In full XII the mate is retained, both sisters are barred, and seven nonmark choices exceed cap six. XIII fails retention. Every possible daughter terminal is excluded.
+
+##### A double mate and a singleton mate at three marks
+
+Let $A$ have two daughters and $B$ one. There is a $T$ because a daughter of $A$ needs grade tens at every allowed rank. At XI with one peer, she chooses four nonmark grade tens, and the omitted sister leaves only three extra deficits. XI without peers needs at least four grade tens, and the two peer shortages leave at most one extra deficit. Either rank requires a $T$. XII through width five fails raw. At width six she cannot keep $A$, because at most one peer is then available, giving five deficits and an omitted-peer shortage. Losing $A$ reduces the cap to four and forces both peers and four $T$. Full XII retains $A$ and would need at least six nonmarks and an omitted-peer shortage. XIII fails the retained-low bound.
+
+Each $T$ uses full width-seven XII. With four nonmarks it chooses all three marks, which bars both mates, and its nonmark grade sum must reach 38. If the chosen high-degree sum is $h$, the three daughters add three crossings and the source absorbs three. The six omitted non-source nonmarks receive $h$ crossings. Their excess subtracts from the raw spare $h-10-\delta$, leaving at most $2-\delta-\sigma_W$ low excess. Call this rank $T_3$.
+
+With five nonmarks, the missed mark must have its mate chosen to fit cap six. A daughter of $A$ cannot be omitted with her sister chosen and her mate selected. Thus the row chooses the two sisters, omits the singleton and chooses $B$. All five nonmarks have seven spokes and sum to grade at least 47. There is no nonmark shortage. The five omitted non-source nonmarks receive $h-2$ crossings, since the cut loses one daughter edge at $B$, gains two chosen daughters at $A$, and loses the three source crossings. Their excess $h-12$ spends the full raw spare. Call this rank $T_2$. Its source can be $A$ or unattached. Six or more nonmarks exceed the cap once omitted marks are charged.
+
+If every $T$ is assigned a $T_3$ row, every chosen $T$ spends a low-excess unit because all three common marks are new entrants at that unattached source. Other grade tens spend one extra deficit apiece. The budget gives at most two grade tens. Hence grade 38 is exact and no $T$ can itself be chosen, since that would require low excess. The only four choices are two $D$ and two $R$. They give high-degree sum 12 and two crossings at every omitted non-source nonmark. This fixes the margins for a rooted $T_3$ in the absence of $T_2$.
+
+If a $T_2$ occurs, root one such row. The five chosen nonmarks all have seven spokes and high-degree sum between 12 and 15. The cut row at $B$ removes its daughter edge. The source column has $3-d$ cut edges, where $d$ is two at $A$ or zero at an unattached source. The other five omitted columns have high-crossing sum $h-2$ and no shortage. Subtract two from the cut column at $A$ when it lies among those five, for its two chosen daughters. In both profiles the source has no edges to omitted nonmarks by old-high retention. Complete the remaining omitted-side edges subject to triangle-freeness, and keep one representative per cut role, daughter count and pinned spoke label. Exact refinement retains the rooted rank and includes XI, width-six XII and full XII at the leaves.
+
+| Stage | Only $T_3$ | A rooted $T_2$ |
+|---|---:|---:|
+| Rooted nonmark graphs | 2,411 | 42,661 |
+| Pass upper rank gates | 11 | 565 |
+| Exact local labels | 0 | 42 |
+| Admit joint terminal rows | 0 | 7 |
+| Also admit compulsory common-low coverage | 0 | 0 |
+
+The direct and inherited upper gates agree on 25 and 440 samples respectively. The complete replay excludes the double-and-singleton distribution. [Rooted replay](Order67FourteenHighMaxTenThreeSpokesAttachedDoubleMate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenThreeSpokesAttachedDoubleMate.py --audit
+```
+
+##### Three daughters at distinct mates without isolates
+
+Write $A,B,C$ for the three mates. Fix a daughter of $A$ when rooting a leaf rank. A maximum selects all three marks and only unattached nonmarks. Its low allowance is at most $1-\delta-\sigma_W$, and its nonmark contribution $\sum(b-5)$ must reach at least 18 before high excess. At a leaf the full XI chooses five highs and needs grade 49. The six-high XII requires grade 58, and full XII requires grade 63. XIII fails the retained-low bound. These ranks follow from the old-high retention and centered raw bounds used for the double-and-singleton case.
+
+**No $T$.** An XI needs at least four grade tens. All would spend extra deficits because there is no $T$. With four nonmarks and one peer, at least one peer shortage adds to the four basic deficits, exceeding cap eight. With five nonmarks the cap fails even before the peer shortages. A six-high XII also needs at least four tens and at least four nonmarks, exceeding cap five. Thus every leaf uses full XII with five nonmarks, its two peer daughters and its old mate. Fewer peers would spend too many basic deficits and shortages. The selected nonmark grades must total at least 45 and their extra spoke deficit is at most one.
+
+Write $P=(9,6)$ and $E=(8,7)$. The possible nonmark grade lists are five $R$, one $D$ and four $R$, one $P$ and four $R$, or one $D$, three $R$ and one $E$. These lists include both lower grades that can fit at raw equality. The omitted nonmark crossings total $h+1$, where $h$ is the selected nonmark high-degree sum. The selected mate subtracts one daughter edge from the cut, and the two peer daughters add two. For five $R$, the total is eleven, so one omission has one crossing and the others have two. For $D$ and four $R$, the total is thirteen with no shortage, so one omission has three crossings. The remaining two lists give exactly two crossings at each omission. These cases supply the rooted cut margins, with a crossing subtracted from each column at $B,C$ for its chosen daughter. Pin the selected low-spoke labels, vary the other labels under the non-$T$ grade bounds, and require maximum bare grade ten.
+
+**Only $T_3$ ranks.** If a $T$ exists and each $T$ is assigned a row with all three marks, that row chooses four unattached nonmarks and needs grade 38. Its high cut gives low allowance $2-\delta-\sigma_W$, as in the previous case. Every chosen $T$ spends a discarded-low witness unit from its three common marks. Other tens spend a deficit apiece. This permits at most two grade tens. Grade 38 then achieves equality, so no chosen $T$ can spend a witness unit. The selected nonmarks are two $D$ and two $R$. All six omitted non-source nonmarks have exactly two high crossings. A root source is attached or unattached. Its W cut column has $3-d$ edges, with $d$ its daughter count, and each other column at a mate subtracts one crossing for its selected daughter.
+
+**A $T_2$ rank.** Otherwise root a $T$ XII with five nonmarks and two marks. The omitted daughter's mate must be chosen to pay one shortage instead of two, exhausting cap six. All five nonmarks have seven spokes and no omitted nonmark has a shortage. Their grade sum must reach 47, hence their high-degree sum $h$ is between 12 and 15. The cut loses the daughter edge at the chosen mate, gains the other two daughter crossings, and spends three at the source. The five omitted non-source nonmarks therefore receive $h-2$ high crossings. The source is unattached or the mate of one of the two chosen daughters, and its cut degree is $3-d$. Subtract the corresponding daughter crossings at the other omitted mates to obtain the cut margins.
+
+In every profile, enumerate all triangle-free completions and preserve the daughter roles, pinned labels, chosen side, and any fixed nonmark source. The fixed nonmark source has no edges to the other omissions by old-high retention. At exact labels impose the appropriate root rank, every applicable daughter and nonmark rank, the all-mark maximum, and joint terminal overlap.
+
+| Stage | No $T$ | Only $T_3$ | A rooted $T_2$ |
+|---|---:|---:|---:|
+| Rooted nonmark graphs | 43,957 | 3,748 | 165,463 |
+| Pass upper rank gates | 2 | 10 | 495 |
+| Exact local labels | 9 | 0 | 30 |
+| Admit joint terminal rows | 0 | 0 | 0 |
+
+The direct and inherited upper gates agree on 39 and 1,706 samples in the two $T$ profiles. The 213,168 rooted graphs in the three profiles exhaust the distinct-mate case. [Rooted replay](Order67FourteenHighMaxTenThreeSpokesDistinctMates.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenThreeSpokesDistinctMates.py --audit
+```
+
+This closes ordinary independence thirteen with fourteen high vertices. The earlier degree exclusions leave maximum bare degree ten and the packing floor requires eight-spoke highs. All permitted counts and mate distributions at that degree are now excluded.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
