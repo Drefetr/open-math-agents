@@ -3,7 +3,7 @@ import Order67PrivateGroups
 import Order67BarePacking
 
 /-!
-# Support graphs of independent thirteen-sets
+# Support graphs of independent twelve- and thirteen-sets
 
 A double-contact outsider contributes an edge between its two bare anchors. Safe
 replacements give constraints on the private outsiders associated with edges and
@@ -213,6 +213,148 @@ private theorem quad_independent {w x y z : Fin n}
   · have hu' : u ∈ ({x,y,z} : Finset (Fin n)) := by simpa only [mem_insert, mem_singleton]
     have hv' : v ∈ ({x,y,z} : Finset (Fin n)) := by simpa only [mem_insert, mem_singleton]
     exact triangle_independent hxy hxz hyz hu' hv' hne hadj
+
+private theorem indep_insert_of_nonadj {P : Finset (Fin n)} {x : Fin n}
+    (hP : G.IsIndepSet P) (hAdj : ∀ y ∈ P, ¬ G.Adj x y) :
+    G.IsIndepSet (insert x P : Finset (Fin n)) := by
+  classical
+  intro u hu v hv hne huv
+  simp only [Finset.mem_coe, mem_insert] at hu hv
+  rcases hu with rfl | hu <;> rcases hv with rfl | hv
+  · exact hne rfl
+  · exact hAdj v hv huv
+  · exact hAdj u hu huv.symm
+  · exact hP hu hv hne huv
+
+/-- At an independent twelve, the supported independent outsiders can
+outnumber their deleted anchors by at most one. -/
+theorem card_supported_replacements_le_card_deleted_add_one {I D P : Finset (Fin n)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12) (hDI : D ⊆ I)
+    (hP : G.IsIndepSet P)
+    (hSupports : ∀ x ∈ P, (bareSupport G I x).Nonempty ∧ bareSupport G I x ⊆ D) :
+    P.card ≤ D.card + 1 := by
+  have hIP : Disjoint I P := disjoint_left.mpr fun _ hxI hxP => by
+    obtain ⟨_, ha⟩ := (hSupports _ hxP).1
+    exact outside_of_support_mem hI ha hxI
+  have h := card_replacements_add_card_le hNo14 hI hDI hIP hP
+    (fun x hx => (hSupports x hx).2)
+  omega
+
+/-- Two private outsiders at an anchor force uniqueness of each incident
+exact double-contact witness in the support graph of a twelve. -/
+theorem bareDouble_unique_at_two_privates_of_independent_twelve
+    {I : Finset (Fin n)} {a b p q x y : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12) (hab : a ≠ b) (hpq : p ≠ q)
+    (hp : bareSupport G I p = {a}) (hq : bareSupport G I q = {a})
+    (hx : bareSupport G I x = {a, b}) (hy : bareSupport G I y = {a, b}) : x = y := by
+  classical
+  by_contra hxy
+  have hap : a ∈ bareSupport G I p := by simp [hp]
+  have haq : a ∈ bareSupport G I q := by simp [hq]
+  have hax : a ∈ bareSupport G I x := by simp [hx]
+  have hay : a ∈ bareSupport G I y := by simp [hy]
+  have hbx : b ∈ bareSupport G I x := by simp [hx]
+  have hby : b ∈ bareSupport G I y := by simp [hy]
+  have hpx : p ≠ x := by intro h; simp [← h, hp, hab.symm] at hbx
+  have hpy : p ≠ y := by intro h; simp [← h, hp, hab.symm] at hby
+  have hqx : q ≠ x := by intro h; simp [← h, hq, hab.symm] at hbx
+  have hqy : q ≠ y := by intro h; simp [← h, hq, hab.symm] at hby
+  have h := card_supported_replacements_le_card_deleted_add_one
+    (D := {a, b}) (P := {p, q, x, y}) hNo14 hI hcard
+    (by simp [insert_subset_iff, (mem_bareSupport.mp hax).1, (mem_bareSupport.mp hbx).1])
+    (quad_independent (support_nonadj hap haq) (support_nonadj hap hax)
+      (support_nonadj hap hay) (support_nonadj haq hax)
+      (support_nonadj haq hay) (support_nonadj hax hay))
+    (by
+      intro v hv
+      simp only [mem_insert, mem_singleton] at hv
+      rcases hv with rfl | rfl | rfl | rfl <;> simp [hp, hq, hx, hy])
+  simp [hab, hpq, hpx, hpy, hqx, hqy, hxy] at h
+
+/-- A private outsider at a support neighbor hits the private pair at the
+first anchor. -/
+theorem adj_one_of_two_privates_of_bareDouble {I : Finset (Fin n)}
+    {a b p q r x : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12) (hab : a ≠ b) (hpq : p ≠ q)
+    (hp : bareSupport G I p = {a}) (hq : bareSupport G I q = {a})
+    (hr : bareSupport G I r = {b}) (hx : bareSupport G I x = {a, b}) :
+    G.Adj p r ∨ G.Adj q r := by
+  classical
+  by_contra! hAdj
+  have hap : a ∈ bareSupport G I p := by simp [hp]
+  have haq : a ∈ bareSupport G I q := by simp [hq]
+  have hbr : b ∈ bareSupport G I r := by simp [hr]
+  have hax : a ∈ bareSupport G I x := by simp [hx]
+  have hbx : b ∈ bareSupport G I x := by simp [hx]
+  have hpr : p ≠ r := by intro h; simp [← h, hp, hab.symm] at hbr
+  have hqr : q ≠ r := by intro h; simp [← h, hq, hab.symm] at hbr
+  have hpx : p ≠ x := by intro h; simp [← h, hp, hab.symm] at hbx
+  have hqx : q ≠ x := by intro h; simp [← h, hq, hab.symm] at hbx
+  have hrx : r ≠ x := by intro h; simp [← h, hr, hab] at hax
+  have h := card_supported_replacements_le_card_deleted_add_one
+    (D := {a, b}) (P := {p, q, r, x}) hNo14 hI hcard
+    (by simp [insert_subset_iff, (mem_bareSupport.mp hax).1, (mem_bareSupport.mp hbx).1])
+    (quad_independent (support_nonadj hap haq) hAdj.1 (support_nonadj hap hax)
+      hAdj.2 (support_nonadj haq hax) (support_nonadj hbr hbx))
+    (by
+      intro v hv
+      simp only [mem_insert, mem_singleton] at hv
+      rcases hv with rfl | rfl | rfl | rfl <;> simp [hp, hq, hr, hx])
+  simp [hab, hpq, hpr, hpx, hqr, hqx, hrx] at h
+
+/-- A support triangle forces its opposite witness to hit the private pair
+at an anchor. -/
+theorem adj_one_of_two_privates_opposite_bareDouble {I : Finset (Fin n)}
+    {a b c p q x y z : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hcard : I.card = 12)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hpq : p ≠ q)
+    (hp : bareSupport G I p = {a}) (hq : bareSupport G I q = {a})
+    (hx : bareSupport G I x = {a, b}) (hy : bareSupport G I y = {a, c})
+    (hz : bareSupport G I z = {b, c}) : G.Adj p z ∨ G.Adj q z := by
+  classical
+  by_contra! hAdj
+  have hap : a ∈ bareSupport G I p := by simp [hp]
+  have haq : a ∈ bareSupport G I q := by simp [hq]
+  have hax : a ∈ bareSupport G I x := by simp [hx]
+  have hay : a ∈ bareSupport G I y := by simp [hy]
+  have hbx : b ∈ bareSupport G I x := by simp [hx]
+  have hcy : c ∈ bareSupport G I y := by simp [hy]
+  have hbz : b ∈ bareSupport G I z := by simp [hz]
+  have hcz : c ∈ bareSupport G I z := by simp [hz]
+  have hpx : p ≠ x := by intro h; simp [← h, hp, hab.symm] at hbx
+  have hpy : p ≠ y := by intro h; simp [← h, hp, hac.symm] at hcy
+  have hpz : p ≠ z := by intro h; simp [h, hz, hab, hac] at hap
+  have hqx : q ≠ x := by intro h; simp [← h, hq, hab.symm] at hbx
+  have hqy : q ≠ y := by intro h; simp [← h, hq, hac.symm] at hcy
+  have hqz : q ≠ z := by intro h; simp [h, hz, hab, hac] at haq
+  have hxy : x ≠ y := by intro h; simp [h, hy, hab.symm, hbc] at hbx
+  have hxz : x ≠ z := by intro h; simp [h, hz, hab, hac] at hax
+  have hyz : y ≠ z := by intro h; simp [h, hz, hab, hac] at hay
+  have hIndependent : G.IsIndepSet ({p, q, x, y, z} : Finset (Fin n)) :=
+    indep_insert_of_nonadj
+      (quad_independent (support_nonadj haq hax) (support_nonadj haq hay) hAdj.2
+        (support_nonadj hax hay) (support_nonadj hbx hbz) (support_nonadj hcy hcz))
+      (by
+        intro v hv
+        simp only [mem_insert, mem_singleton] at hv
+        rcases hv with rfl | rfl | rfl | rfl
+        · exact support_nonadj hap haq
+        · exact support_nonadj hap hax
+        · exact support_nonadj hap hay
+        · exact hAdj.1)
+  have h := card_supported_replacements_le_card_deleted_add_one
+    (D := {a, b, c}) (P := {p, q, x, y, z}) hNo14 hI hcard
+    (by simp [insert_subset_iff, (mem_bareSupport.mp hax).1, (mem_bareSupport.mp hbx).1,
+      (mem_bareSupport.mp hcy).1]) hIndependent
+    (by
+      intro v hv
+      simp only [mem_insert, mem_singleton] at hv
+      rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [hp, hq, hx, hy, hz])
+  simp [hab, hac, hbc, hpq, hpx, hpy, hpz, hqx, hqy, hqz, hxy, hxz, hyz] at h
 
 /-- A pair of anchors has at most one double-contact outsider when one endpoint
 has a bare-private outsider. -/

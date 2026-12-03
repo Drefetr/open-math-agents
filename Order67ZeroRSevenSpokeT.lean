@@ -127,4 +127,51 @@ theorem four_selected_bare_crossing_contradiction_of_indep {n : ℕ}
   rw [hPartition]
   exact hNeighbors v hv
 
+
+/-- In an exact width-eight maximum containing four seven-spoke highs
+with no high bare neighbors, the four six-spoke highs must each send
+all three possible high bare crossings.  The graph-to-arithmetic projection
+must supply the crossing lower bound and the four pointwise upper bounds. -/
+theorem four_zero_mark_crossing_saturation {a b c d crossings : Nat}
+    (ha : a <= 3) (hb : b <= 3) (hc : c <= 3) (hd : d <= 3)
+    (hCrossings : 12 <= crossings) (hProjection : crossings <= a + b + c + d) :
+    a = 3 /\ b = 3 /\ c = 3 /\ d = 3 := by
+  omega
+
+/-- Arithmetic projection for a T-centered ten when all four seven-spoke
+highs have grade seven and no high bare neighbors. `u` counts selected
+marks, `ninths` selected grade-nine highs, and `deficit` and `shortage`
+are the usual marked packing charges. The raw bound uses 40 as the grade
+total of five grade-eight highs: ninths add at most one each, while each
+selected grade-seven mark subtracts one. Omitted marks each contribute
+exactly two shortage units; all nonmarks cost at least one deficit unit. -/
+theorem four_zero_mark_centered_ten_impossible
+    {u ninths deficit shortage : Nat}
+    (hMarks : u <= 4) (hSize : u + ninths <= 5)
+    (hRaw : 44 + u <= 40 + ninths)
+    (hDeficit : 5 <= deficit + u)
+    (hShortage : 2 * (4 - u) <= shortage)
+    (hBudget : deficit + shortage <= 10) : False := by
+  omega
+
+/-- At a T-centered eleven, at least three of the four seven-spoke highs
+are chosen. If all four are grade seven, the centered raw floor is
+incompatible with the seven available high places. The grade ceiling is
+56 + ninths - u, with u selected grade-seven marks. -/
+theorem four_zero_mark_centered_eleven_impossible {u ninths : Nat}
+    (hMarks : 3 <= u) (hSize : u + ninths <= 7)
+    (hRaw : 59 + u <= 56 + ninths) : False := by
+  omega
+
+/-- More generally, in any centered eleven the raw grade floor and
+seven high places permit at most one selected grade-seven mark when at
+least three seven-spoke marks are selected. `gradeSeven` may be less
+than the total number `marks` of selected seven-spoke highs. -/
+theorem centered_eleven_grade_seven_bound {marks gradeSeven ninths : Nat}
+    (hMarks : 3 <= marks)
+    (hSize : marks + ninths <= 7)
+    (hRaw : 59 + gradeSeven <= 56 + ninths) :
+    gradeSeven <= 1 /\ marks <= 4 := by
+  omega
+
 end Erdos151.Order67

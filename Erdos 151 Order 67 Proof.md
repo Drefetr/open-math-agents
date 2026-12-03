@@ -4,7 +4,7 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most six highs have eight low bare neighbors. At maximum bare degree nine there are no eight-spoke highs. Both restrictions use computational replays. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve, the maximum bare degree must be ten, and at most six highs have eight low bare neighbors. The exclusions use written graph arguments and computational replays. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
 
 ### Choosing a counterexample with fewer triangles
 
@@ -26997,7 +26997,36 @@ Every $T$ reaches a centered ten or eleven keeping its three old high neighbors.
 
 There are at least five ninths. With at most four, the centered tens are impossible because they need four ninths other than the center. Thus there must be exactly four ninths, and every $T$-centered eleven chooses all three others. If fewer than four ninths are $T$, only the $p=4$ ranks can occur, and their ninth triple requires at least one other $T$. Two $T$ rows therefore choose each other's centers and share the four $P$. Their zero off-center excess and two original-low swaps allow at most two common low-good choices, a contradiction. If all four ninths are $T$, they are independent since every pair is selected at another $T$ center. Each $T$ row then keeps three old highs outside $T$ and chooses at most one outside high that is neither $T$ nor $P$. This forces at least eight bare incidences with four marks of high degree at most one, also a contradiction.
 
-At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve its maximum bare degree is nine or ten. At independence thirteen its maximum bare degree is ten and at least one eight-spoke high is a bare high leaf. At either independence, a high with eight low bare neighbors has bare degree at most nine.
+##### The four-mark incidence replay
+
+Write $U=(7,7)$ and $V=(8,6)$, with $P=(8,7)$, $T=(9,6)$ and $Z=(9,5)$ as above. There is one row for each $T$ center and one row for a maximum twelve. On the fourteen high labels, fix the number of $T$ and $U$, choose the remaining types and the bare high edges, and require each row's chosen highs to be independent. The bare high graph is triangle-free and a vertex of type $(b,c)$ has high degree $b-c$. Within each of the $P$, nonroot $T$ and other nonmark groups, a single relabeling sorts the columns of maximum-set membership, membership in the root $T$ row and adjacency to its center.
+
+Every centered $T$ ten has width five and keeps five original lows. Every centered eleven has width seven and keeps four original lows. Indeed, a local nine from the bare nine fails the raw floor. The raw floors at ten and eleven require widths at least five and six. At width six an eleven would need all six chosen highs to be ninths and would retain at least four original lows. Its deficit of at least six exceeds the marked allowance of at most five. A twelve would retain at least three original lows and violate the width-eight identity. Thus each row keeps all three original highs, and each move replaces an original low with two highs.
+
+For a row write $D=\sum(9-b)$ over its chosen highs and $E_H=\sum (h_y-2)_+$ over omitted highs other than the center, where $h_y$ is the number of high crossings into the row. A ten has $D+E_H\le1$ from raw ceiling $70-D$ and centered floor $69$. An eleven has $D+E_H\le4$ from $83-D$ and centered floor $79$. Each omitted high has at most three crossings away from the center because the margin left after the compulsory grade deficit is at most one. The marked budgets for $\delta+\sigma$ are ten and five. At a ten there is at most one chosen mark. At an eleven there are three or four chosen marks and at least one chosen $T$. In particular the three-mark ranks also allow two $P$, one $U$ and four $T$.
+
+The row comparison counts shared low-good choices of types $P,T,Z,V$. Purity gives the property at $P$ and $T$. A nonbare low append at $Z$ fails the raw bounds at ten and eleven. At $V$, it fails the raw bounds at nine and ten. An eleven at $V$ has width at most six and raw floor at least $78$, so it needs width six and five ninths. It retains at least four old lows and pays at least five deficit units and three shortage units, above the marked allowance of five. A twelve at either $Z$ or $V$ retains at least three old lows and violates the width-eight identity.
+
+If a receiving row selects the source center, any common low-good high was added by a source swap. Each source swap that adds two such common highs gives a distinct low outsider with at least three bare contacts in the receiving row, since its lost anchor sees both additions and the source center bare. The common-choice count is therefore at most the number of source swaps plus the receiving row's allowance for excess at lows. A receiving $T$ row bounds this allowance by $1-D-E_H$ or $4-D-E_H$ at ten or eleven. The maximum twelve has allowance zero and accepts at most one common choice with a selected $T$ center's ten, or two with its eleven. Its high row selects all four marks and four six-spoke highs. It has $\sigma=0$ and $D+E_H=8$, with every omitted high included in the excess sum.
+
+The replay considers counts $1\le\#T\le10$ and $0\le\#U\le4$. Lean's LRAT checker accepts the 49 unsatisfiable projections. The one feasible high-incidence projection has ten $T$ and four $P$. These are necessary conditions from a graph, so each unsatisfiable projection excludes its graph profile. The remaining profile has a private-fiber contradiction below. The case manifest records exact formula and proof hashes for the Windows run. [Four-mark T replay](Order67FourteenHighDegreeNineFourSpokeT.py) · [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean) · [Case manifest](Order67FourteenHighDegreeNineFourSpokeT.manifest.json)
+
+```sh
+python -B Order67FourteenHighDegreeNineFourSpokeT.py --lrat-dir .local/four-spoke-t-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --four-spoke-t .local/four-spoke-t-certificates
+```
+
+##### Excluding four P and ten T
+
+The bare neighborhood of each $P$ and $T$ is an independent dominating set by the append bounds used for purity. Fix a $P$ and let $J$ be its bare eight. Its sole high neighbor is a $T$ because the four $P$ are all chosen in a maximum twelve. That neighbor has ordinary degree nine by purity. The ordinary degree sum on $J$ is at most $7\cdot13+9=100$. Every one of the 59 outsiders meets $J$. If $q$ of them meet $J$ once, the degree sum is $118-q$ plus the excess above two contacts at the outsiders. The center alone accounts for six units of that excess. Hence $q\ge24$.
+
+Each private fiber of $J$ has ordinary independence at most two. An independent triple could replace its anchor to give an independent ten of width at most four, retaining seven original neighbors and at least six original lows. If the ten were local its raw ceiling of $66$ would fall below the centered floor $68$. A local eleven reached from it has width at most six, at least six original contacts and at least five original lows. The marked cap gives $\delta\le4$, permitting at most four ninths. Its raw ceiling is $55+3\cdot6+4=77$ against centered floor $78$. A twelve retains at least four original lows, which is impossible by the width-eight identity. These bounds also cover a triple replacing the high anchor, which removes the sole original high.
+
+The low holders in each low anchor's private fiber form a clique. A nonadjacent pair would replace the anchor to give a nine of width one, keeping seven original neighbors and six original lows. At orders nine, ten and eleven a local descendant would have width at most one, three and five, respectively. The raw ceilings $49,62,75$ fall below the centered floors $57,67,77$. A twelve retains at least three original lows, again impossible.
+
+Every private fiber is contained in a triangle-free link. Thus its clique of low holders has size at most two. A high holder is pure, so its edge to the anchor is bare and it misses every other holder in the fiber. Two high holders therefore prevent a third holder, and one high holder allows at most two low holders. Each low anchor has at most three holders. The high anchor is pure, so its entire fiber is independent and has at most two holders. This gives $q\le7\cdot3+2=23$, contradicting the lower bound. Lean checks the contradiction from the independent dominating eight, the degree bounds, and the two private-fiber restrictions. [Lean private-fiber count](Order67PrivateGroups.lean)
+
+This excludes the remaining width-eight profile and completes the no-$(9,7)$ branch with independence twelve and maximum bare degree nine. At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At independence thirteen its maximum bare degree is ten and at least one eight-spoke high is a bare high leaf. At independence twelve or thirteen, a high with eight low bare neighbors has bare degree at most nine.
 
 #### Ranks with a seven-spoke degree-nine high and no eight-spoke highs
 
@@ -27327,7 +27356,7 @@ lean -j1 --run Order67FourSevenSpokeLRAT.lean --ten ten-mark-certificates
 | 13 | 33 | 66 | `--thirteen` |
 | 14 | 7 | 14 | `--fourteen` |
 
-Lean's LRAT checker accepts all 778 certificates in the table. Since the preceding cases exclude $1\le q\le9$ and there are only fourteen highs, the branch with ordinary independence twelve, maximum bare degree nine and no eight-spoke high requires $q=0$. The passage from graphs to the exported formulas is given by the written reductions. [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean)
+Lean's LRAT checker accepts all 778 certificates in the table. Since the preceding cases exclude $1\le q\le9$ and there are only fourteen highs, the branch with ordinary independence twelve, maximum bare degree nine and no eight-spoke high requires $q=0$. The four-mark replay and private-fiber argument exclude $q=0$ as well. Together with the eight-spoke exclusions, this eliminates maximum bare degree nine at ordinary independence twelve with fourteen highs. The written reductions connect graphs to the exported formulas. [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean)
 
 #### Marked packing inequality in Lean
 

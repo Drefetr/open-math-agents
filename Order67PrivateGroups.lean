@@ -71,17 +71,15 @@ theorem ordinary_private_card_add_degree_sum {I : Finset (Fin n)}
       simp [hOutsiders, Nat.mul_comm]
 
 open Classical in
-/-- Ordinary locality gives each anchor two private places, with one place at an
-anchor whose incident edges are all bare. -/
-theorem ordinary_private_budget_of_local {I P : Finset (Fin n)}
-    (hK4 : G.CliqueFree 4) (hLocal : OrdinaryLocal G I) (hSubset : P ⊆ I)
-    (hPure : ∀ a ∈ P, ∀ x, G.Adj a x → Bare G a x) :
-    ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card +
-      P.card ≤ 2 * I.card := by
+/-- Summing ordinary private fibers counts each one-contact outsider once. -/
+theorem sum_card_ordinary_private_fibers {I : Finset (Fin n)} :
+    (∑ a ∈ I, (((univ \ I).filter
+      (fun x => (I.filter (G.Adj x)).card = 1)).bipartiteAbove
+        (OrdinaryPrivateAt G I) a).card) =
+    ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card := by
   classical
   let F := (univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)
   let R (a x : Fin n) := OrdinaryPrivateAt G I a x
-  let slot (a : Fin n) := F.bipartiteAbove R a
   have hOne (x : Fin n) (hx : x ∈ F) : (I.bipartiteBelow R x).card = 1 := by
     have hxout := (mem_sdiff.mp (mem_filter.mp hx).1).2
     obtain ⟨a, ha⟩ := card_eq_one.mp (mem_filter.mp hx).2
@@ -102,10 +100,23 @@ theorem ordinary_private_budget_of_local {I P : Finset (Fin n)}
       have hm : y ∈ I.filter (G.Adj x) := mem_filter.mpr ⟨hy, hAdj⟩
       rw [ha] at hm
       exact hne (mem_singleton.mp hm)
-  have hCount : (∑ a ∈ I, (slot a).card) = F.card := by
-    change (∑ a ∈ I, (F.bipartiteAbove R a).card) = F.card
-    rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow,
-      sum_congr rfl hOne, sum_const, smul_eq_mul, mul_one]
+  change (∑ a ∈ I, (F.bipartiteAbove R a).card) = F.card
+  rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow,
+    sum_congr rfl hOne, sum_const, smul_eq_mul, mul_one]
+
+open Classical in
+/-- Ordinary locality gives each anchor two private places, with one place at an
+anchor whose incident edges are all bare. -/
+theorem ordinary_private_budget_of_local {I P : Finset (Fin n)}
+    (hK4 : G.CliqueFree 4) (hLocal : OrdinaryLocal G I) (hSubset : P ⊆ I)
+    (hPure : ∀ a ∈ P, ∀ x, G.Adj a x → Bare G a x) :
+    ((univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)).card +
+      P.card ≤ 2 * I.card := by
+  classical
+  let F := (univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)
+  let R (a x : Fin n) := OrdinaryPrivateAt G I a x
+  let slot (a : Fin n) := F.bipartiteAbove R a
+  have hCount : (∑ a ∈ I, (slot a).card) = F.card := sum_card_ordinary_private_fibers
   have hCap (a : Fin n) (ha : a ∈ I) : (slot a).card ≤ 2 := by
     by_contra! h
     obtain ⟨T, hT, hc⟩ := exists_subset_card_eq (show 3 ≤ (slot a).card by omega)
@@ -138,6 +149,110 @@ theorem ordinary_private_budget_of_local {I P : Finset (Fin n)}
   have hTotal := sum_le_sum (s := I) hSlot
   rw [sum_add_distrib, hCount, hIndicator] at hTotal
   simpa [F, Nat.mul_comm] using hTotal
+
+open Classical in
+/-- A dominating bare eight with a single pure high anchor cannot have both
+the triple exclusion in every private fiber and the low-pair exclusion in
+the low fibers. The retained-neighborhood arguments supply those exclusions. -/
+theorem bare_eight_private_fiber_contradiction {G : SimpleGraph (Fin 67)}
+    {I H : Finset (Fin 67)} {p t : Fin 67}
+    (hK4 : G.CliqueFree 4) (hI : G.IsIndepSet I) (hCard : I.card = 8)
+    (hDominates : ∀ x ∉ I, ∃ a ∈ I, G.Adj x a)
+    (hpOut : p ∉ I) (hpAdj : ∀ a ∈ I, G.Adj p a)
+    (ht : t ∈ I) (htHigh : t ∈ H) (htDegree : G.degree t ≤ 9)
+    (hDegree : ∀ a ∈ I, G.degree a ≤ 13)
+    (hPure : ∀ x ∈ H, ∀ y, G.Adj x y → Bare G x y)
+    (hNoTriple : ∀ a ∈ I, ∀ X : Finset (Fin 67), X.card = 3 →
+      (∀ x ∈ X, OrdinaryPrivateAt G I a x) → ¬ G.IsIndepSet X)
+    (hLowClique : ∀ a ∈ I.erase t, ∀ x, x ∉ H → ∀ y, y ∉ H →
+      OrdinaryPrivateAt G I a x → OrdinaryPrivateAt G I a y → x ≠ y → G.Adj x y) :
+    False := by
+  classical
+  let F := (univ \ I).filter (fun x => (I.filter (G.Adj x)).card = 1)
+  let slot (a : Fin 67) := F.bipartiteAbove (OrdinaryPrivateAt G I) a
+  have hPrivate (a x : Fin 67) (hx : x ∈ slot a) : OrdinaryPrivateAt G I a x :=
+    ((mem_bipartiteAbove _).mp hx).2
+  have hIndepCap (a : Fin 67) (ha : a ∈ I) (X : Finset (Fin 67))
+      (hX : X ⊆ slot a) (hIndep : G.IsIndepSet X) : X.card ≤ 2 := by
+    by_contra! h
+    obtain ⟨Y, hYX, hY⟩ := exists_subset_card_eq (show 3 ≤ X.card by omega)
+    exact hNoTriple a ha Y hY (fun x hx => hPrivate a x (hX (hYX hx)))
+      (fun x hx y hy => hIndep (hYX hx) (hYX hy))
+  have hHighCap : (slot t).card ≤ 2 := by
+    apply hIndepCap t ht _ Subset.rfl
+    intro x hx y hy _ hxy
+    have htx := (hPrivate t x hx).2.1
+    have hty := (hPrivate t y hy).2.1
+    exact (hPure t htHigh x htx.symm).2 ⟨y, hty, hxy.symm⟩
+  have hLowCap (a : Fin 67) (ha : a ∈ I.erase t) : (slot a).card ≤ 3 := by
+    let L := (slot a).filter (· ∉ H)
+    let K := (slot a).filter (· ∈ H)
+    have hL : L.card ≤ 2 := by
+      by_contra! h
+      obtain ⟨Y, hYL, hY⟩ := exists_subset_card_eq (show 3 ≤ L.card by omega)
+      have hTri : G.IsNClique 3 Y := ⟨by
+        intro x hx y hy hxy
+        obtain ⟨hxS, hxH⟩ := mem_filter.mp (hYL hx)
+        obtain ⟨hyS, hyH⟩ := mem_filter.mp (hYL hy)
+        exact hLowClique a ha x hxH y hyH (hPrivate a x hxS) (hPrivate a y hyS) hxy, hY⟩
+      exact hK4 _ (hTri.insert (a := a) (fun x hx =>
+        (hPrivate a x (mem_filter.mp (hYL hx)).1).2.1.symm))
+    by_cases hK : K.card ≤ 1
+    · have hSplit : L.card + K.card = (slot a).card := by
+        simpa [L, K, Nat.add_comm] using
+          (card_filter_add_card_filter_not (s := slot a) (p := fun x => x ∈ H))
+      omega
+    · obtain ⟨x, hx, y, hy, hxy⟩ := one_lt_card.mp (show 1 < K.card by omega)
+      have hIso (v w : Fin 67) (hv : v ∈ K) (hw : w ∈ slot a) : ¬ G.Adj v w := by
+        intro hadj
+        obtain ⟨hvS, hvH⟩ := mem_filter.mp hv
+        exact (hPure v hvH a (hPrivate a v hvS).2.1).2
+          ⟨w, hadj.symm, (hPrivate a w hw).2.1⟩
+      have hxS : x ∈ slot a := (mem_filter.mp hx).1
+      have hyS : y ∈ slot a := (mem_filter.mp hy).1
+      have hSub : slot a ⊆ {x, y} := by
+        intro z hz
+        by_contra hNot
+        have hzx : z ≠ x := fun h => hNot (by simp [h])
+        have hzy : z ≠ y := fun h => hNot (by simp [h])
+        have hxy' := hIso x y hx hyS
+        have hxz' := hIso x z hx hz
+        have hyz' := hIso y z hy hz
+        have hIndep : G.IsIndepSet ({x, y, z} : Finset (Fin 67)) := by
+          intro u hu v hv hne hadj
+          simp only [mem_coe, mem_insert, mem_singleton] at hu hv
+          rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl <;>
+            first
+            | exact hne rfl
+            | exact hxy' hadj
+            | exact hxy' hadj.symm
+            | exact hxz' hadj
+            | exact hxz' hadj.symm
+            | exact hyz' hadj
+            | exact hyz' hadj.symm
+        have hCap := hIndepCap a (mem_of_mem_erase ha) _ (by
+          simp [insert_subset_iff, hxS, hyS, hz]) hIndep
+        simp [hxy, hzx.symm, hzy.symm] at hCap
+      exact (card_le_card hSub).trans card_le_two |>.trans (by decide)
+  have hCount : (∑ a ∈ I, (slot a).card) = F.card := sum_card_ordinary_private_fibers
+  have hHolders := sum_le_sum (s := I.erase t) hLowCap
+  rw [sum_const, smul_eq_mul, card_erase_of_mem ht, hCard] at hHolders
+  have hHolderSplit := sum_erase_add I (fun a => (slot a).card) ht
+  rw [hCount] at hHolderSplit
+  have hDegrees := sum_le_sum (s := I.erase t)
+    (fun a ha => hDegree a (mem_of_mem_erase ha))
+  rw [sum_const, smul_eq_mul, card_erase_of_mem ht, hCard] at hDegrees
+  have hDegreeSplit := sum_erase_add I (fun a => G.degree a) ht
+  have hCenter : I.filter (G.Adj p) = I := filter_eq_self.mpr hpAdj
+  have hExcess : 6 ≤ ∑ x ∈ univ \ I, ((I.filter (G.Adj x)).card - 2) := by
+    have h := single_le_sum (f := fun x => (I.filter (G.Adj x)).card - 2)
+      (fun x (_ : x ∈ univ \ I) => Nat.zero_le _) (a := p) (by simp [hpOut])
+    simpa [hCenter, hCard] using h
+  have hLower := ordinary_private_card_add_degree_sum hI hDominates
+  change (∑ a ∈ I, G.degree a) + F.card =
+    2 * (67 - I.card) + ∑ x ∈ univ \ I, ((I.filter (G.Adj x)).card - 2) at hLower
+  rw [hCard] at hLower
+  omega
 
 open Classical in
 /-- An ordinary private-count bound forces low contacts at the selected highs. The
