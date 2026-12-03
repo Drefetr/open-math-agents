@@ -24399,6 +24399,31 @@ The upper checks use the rooted XI, both leaf ranks elsewhere, and full XII with
 python -B Order67FourteenHighMaxTenFiveSpokesTripleMate.py --audit
 ```
 
+##### The remaining one-isolate profiles without a pair
+
+At one isolate the remaining daughter distributions are $(2,1,1)$ and $(1,1,1,1)$. Use all 1,897 triangle-free nine-nonmark graphs and take the daughter placements up to nonmark automorphisms. At a maximum, allow four or five marks and use the omitted daughter's mate contribution in $\lambda=3k-12+\tau-\delta-\sigma_W$. The raw floor, including the chosen isolate if present, requires at least three nonmark choices. Use the general leaf ranks XI and XII. At a $T$, choosing only two nonmarks would select all five marks and need grade sum 21, so it uses three or four in XII. Use directed overlap with each retained maximum and among the leaf rows at upper labels.
+
+At each retained geometry, test the degree-three nonmarks with upper label seven. If a source has no full $T$ XII at the current upper labels, it cannot have seven spokes. Lower its upper label to six and repeat until no further decrease occurs. Each step is necessary: when the source has seven spokes its rank is fixed, and raising the other low labels only raises the available raw grade and lowers the chosen deficits. Then check that grade ten remains possible, a retained maximum still fits, and each leaf still has a rank.
+
+| Stage | One double mate | Four distinct mates |
+|---|---:|---:|
+| Daughter placements up to nonmark automorphisms | 242,621 | 123,812 |
+| Can reach maximum bare grade ten | 242,529 | 123,677 |
+| Admit all leaf ranks at upper labels | 7,355 | 16,638 |
+| Also admit a maximum | 7,355 | 15,683 |
+| Admit a joint optimistic leaf family with a maximum | 4,025 | 5,800 |
+| Candidate maximum roots in those geometries | 9,026 | 10,149 |
+| Geometries surviving the upper-label decreases | 9 | 6 |
+| Geometries with refined domains admitting grade ten | 8 | 4 |
+| Exact local labels | 9 | 4 |
+| Exact labels admitting any joint terminal family | 0 | 0 |
+
+Use the original exact label ranges at the surviving geometries, the retained maxima, and the full XII ranks at $T$. The isolate is tested with its generic centered ranks. Require a compatible family of all necessary terminals. Neither profile survives. Thus with exactly five eight-spoke marks all five are leaves attached to nonmarks. Each mate has at most two daughters, leaving distributions $(2,2,1)$, $(2,1,1,1)$ and $(1,1,1,1,1)$. [One-isolate replay](Order67FourteenHighMaxTenFiveSpokesOneIsolateMates.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenFiveSpokesOneIsolateMates.py --workers 2
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
