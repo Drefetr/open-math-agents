@@ -1,5 +1,6 @@
 """High projection and directed overlap for ten eight-spoke highs."""
 
+import argparse
 from collections import Counter
 from functools import cache
 from itertools import combinations
@@ -33,6 +34,16 @@ EXPECTED_COUNTS = {
     "refined": 109,
     "labels": 9243,
     "local": 218,
+}
+EXPECTED_TWELVE = {
+    "shapes": 3707,
+    "maximum": 3707,
+    "isolates": 3707,
+    "leaves": 94,
+    "grade_ten_roots": 259,
+    "refined": 5,
+    "labels": 352,
+    "local": 5,
 }
 EXPECTED_OVERLAP = (
     ((0, 0, 0, 0), (2, 2, 3, 3), 0, 0, (7, 7, 7, 7)),
@@ -105,11 +116,11 @@ def coverage_masks(shape, lows, grades, low_good, options):
     return (1 << len(masks)) - 1, allows, required
 
 
-def overlap_search(record, *, coverage=False, row_filter=None, low_good_types=()):
+def overlap_search(record, *, independence=13, coverage=False, row_filter=None, low_good_types=()):
     graph, memberships, pairs, isolated, label = record
     adj = explicit_adjacency(graph, memberships, pairs) + (0,) * isolated
     lows = label + (8,) * (14 - len(label))
-    shape = HighProjection(adj, 13, isolate_count=0, upper_lows=lows)
+    shape = HighProjection(adj, independence, isolate_count=0, upper_lows=lows)
     grades = tuple(h + c for h, c in zip(shape.degrees, lows, strict=True))
     marks = (-1, *(i for i, grade in enumerate(grades) if grade >= 7))
     low_good = sum(
@@ -177,21 +188,26 @@ def overlap_search(record, *, coverage=False, row_filter=None, low_good_types=()
     return accepted, len(required), dict(counts)
 
 
-def replay():
+def replay(independence):
     counts = Counter()
     seen = set()
     for geometry in allowed_geometries(EIGHT_SPOKE_COUNT):
-        seen.update(screen_geometry(geometry, counts))
+        seen.update(screen_geometry(geometry, counts, independence=independence))
         HighProjection.patterns.cache_clear()
-    if dict(counts) != EXPECTED_COUNTS:
+    expected_counts = EXPECTED_TWELVE if independence == 12 else EXPECTED_COUNTS
+    expected_typed = 4 if independence == 12 else 132
+    expected_overlap = () if independence == 12 else EXPECTED_OVERLAP
+    if dict(counts) != expected_counts:
         raise ValueError(f"Unexpected rank census: {counts}")
-    if len(seen) != 132:
+    if len(seen) != expected_typed:
         raise ValueError(f"Unexpected count of exact typed projections: {len(seen)}")
-    print("rank census:", dict(counts), flush=True)
-    after_overlap = tuple(case for case in sorted(seen) if overlap_search(case)[0])
-    if after_overlap != EXPECTED_OVERLAP:
+    print("rank census:", dict(counts), "unique typed:", len(seen), flush=True)
+    after_overlap = tuple(case for case in sorted(seen) if overlap_search(case, independence=independence)[0])
+    if after_overlap != expected_overlap:
         raise ValueError(f"Unexpected overlap projections: {after_overlap}")
     print("after overlap:", after_overlap, flush=True)
+    if not after_overlap:
+        return
     survives, required, stats = overlap_search(after_overlap[1], coverage=True)
     if survives or required != 73:
         raise ValueError(f"Unexpected linked-center coverage result: {survives}, {required}")
@@ -199,4 +215,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
+    replay(parser.parse_args().independence)

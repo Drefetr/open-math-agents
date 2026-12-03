@@ -848,6 +848,85 @@ theorem bare_terminal_remaining_excess_cap {I H : Finset (Fin n)} {m : Fin n} {f
       5 * I.card + S.card + 2 * H.card
   omega
 
+/-- At a seven-high order-twelve terminal of an eight-spoke mark, each
+selected nonmark costs twice in the combined deficit and shortage count. -/
+theorem twelve_eight_spoke_leaf_budget {I H : Finset (Fin n)} {m : Fin n}
+    (hI : G.IsIndepSet I) (hSize : I.card = 12) (hHigh : H.card = 14)
+    (hWidth : (I ∩ H).card = 7) (hmH : m ∈ H) (hmI : m ∉ I)
+    (hmSpokes : bareContacts G (univ \ H) m = 8)
+    (hRetained : 5 ≤ (bareRetainedLows G H I m).card)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 84 ≤ ∑ j ∈ univ \ I, min (bareContacts G I j) 2)
+    (hMark : ∀ y ∈ H \ I, bareContacts G (univ \ H) y = 8 →
+      bareContacts G (I ∩ H) y ≤ 1) :
+    let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+    let W := (I ∩ H) \ M
+    M.card + 2 * W.card ≤ 14 ∧
+      (M.card + 2 * W.card = 14 →
+        (∑ x ∈ I ∩ H, (8 - bareContacts G (univ \ H) x)) = W.card ∧
+        (∑ j ∈ (H \ I).erase m, (2 - bareContacts G (I ∩ H) j)) = ((M \ I).erase m).card ∧
+        bareRemainingExcess G H I m = 0) := by
+  classical
+  let M := H.filter fun y => bareContacts G (univ \ H) y = 8
+  let S := I ∩ H
+  let W := S \ M
+  let U := (H \ I).erase m
+  let O := (M \ I).erase m
+  let deficit (x : Fin n) := 8 - bareContacts G (univ \ H) x
+  let shortage (x : Fin n) := 2 - bareContacts G S x
+  have hmM : m ∈ M := mem_filter.mpr ⟨hmH, hmSpokes⟩
+  have hMS : M ⊆ H := filter_subset _ _
+  have hS : S ∩ M = M ∩ I := by
+    ext x
+    simp only [S, mem_inter]
+    exact ⟨fun ⟨⟨hi, _⟩, hm⟩ => ⟨hm, hi⟩, fun ⟨hm, hi⟩ => ⟨⟨hi, hMS hm⟩, hm⟩⟩
+  have hW : W.card + (M ∩ I).card = 7 := by
+    have h := card_sdiff_add_card_inter S M
+    rw [hS, hWidth] at h
+    exact h
+  have hO : O.card + 1 + (M ∩ I).card = M.card := by
+    rw [card_erase_add_one (mem_sdiff.mpr ⟨hmM, hmI⟩ : m ∈ M \ I)]
+    exact card_sdiff_add_card_inter M I
+  have hDeficit : W.card ≤ ∑ x ∈ S, deficit x := by
+    calc
+      W.card = ∑ _x ∈ W, (1 : ℕ) := by simp
+      _ ≤ ∑ x ∈ W, deficit x := by
+        apply sum_le_sum
+        intro x hx
+        obtain ⟨hxS, hxM⟩ := mem_sdiff.mp hx
+        have hne : bareContacts G (univ \ H) x ≠ 8 :=
+          fun h => hxM (mem_filter.mpr ⟨(mem_inter.mp hxS).2, h⟩)
+        have hle := hSpokes x hxS
+        change 1 ≤ 8 - bareContacts G (univ \ H) x
+        omega
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg sdiff_subset (fun _ _ _ => Nat.zero_le _)
+  have hShortage : O.card ≤ ∑ y ∈ U, shortage y := by
+    have hSub : O ⊆ U := by
+      intro x hx
+      obtain ⟨hne, hmem⟩ := mem_erase.mp hx
+      obtain ⟨hm, hi⟩ := mem_sdiff.mp hmem
+      exact mem_erase.mpr ⟨hne, mem_sdiff.mpr ⟨hMS hm, hi⟩⟩
+    calc
+      O.card = ∑ _y ∈ O, (1 : ℕ) := by simp
+      _ ≤ ∑ y ∈ O, shortage y := by
+        apply sum_le_sum
+        intro y hy
+        have hSpoke := (mem_filter.mp (mem_sdiff.mp (mem_erase.mp hy).2).1).2
+        have hle := hMark y (mem_erase.mp (hSub hy)).2 hSpoke
+        change bareContacts G S y ≤ 1 at hle
+        change 1 ≤ 2 - bareContacts G S y
+        omega
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg hSub (fun _ _ _ => Nat.zero_le _)
+  have hBudget := bare_terminal_remaining_excess_cap hI hmH hmI hLow hSpokes hFloor
+  rw [hSize, hWidth, hHigh] at hBudget
+  change 84 + (bareRetainedLows G H I m).card + (∑ x ∈ S, deficit x) +
+    (∑ y ∈ U, shortage y) + bareRemainingExcess G H I m ≤ 95 at hBudget
+  change M.card + 2 * W.card ≤ 14 ∧
+    (M.card + 2 * W.card = 14 → (∑ x ∈ S, deficit x) = W.card ∧
+      (∑ y ∈ U, shortage y) = O.card ∧ bareRemainingExcess G H I m = 0)
+  refine ⟨by omega, fun h => ⟨by omega, by omega, by omega⟩⟩
+
 /-- If one mark uses all bare excess, every other outsider has at most two bare contacts. -/
 theorem bareContacts_le_two_of_concentrated_excess {I : Finset (Fin n)} {mark v : Fin n}
     (hMark : mark ∉ I) (hOut : v ∉ I) (hDifferent : v ≠ mark)

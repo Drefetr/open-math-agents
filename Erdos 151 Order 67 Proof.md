@@ -4,7 +4,7 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most ten highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most eight highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
 
 ## Inputs from the written frontier
 
@@ -22602,7 +22602,7 @@ Every chosen member of $W$ costs at least one deficit, and every omitted unmarke
 
 A XIII of width at most eight has $r\ge4$ and cap at most two, but the displayed lower bound is at least three. At width nine the cap is three, which excludes choosing any $W$ at either $m=12$ or $m=13$. Width nine uses four low-pair swaps and retains the old mate. Thus a leaf mated to $W$ must use XII. There its cap is six, and $t=7,w\ge1$ give lower bound $m-6$. This excludes $m=13$.
 
-For $m=12$, write $W=\{p,q\}$, with $p$ grade ten. At a leaf mated to a member of $W$, equality in the deficit and shortage estimates at its XII shows it chooses only its mate from $W$. This mate has $c=7$. All omitted unmarked eight-spoke highs must have shortage exactly one, hence are leaves whose mates are chosen. In particular the terminal selects every $J$, every leaf attached to the other member of $W$, and exactly one endpoint of each leaf pair.
+For $m=12$, write $W=\{p,q\}$, with $p$ grade ten. At a leaf mated to a member of $W$, equality in the deficit and shortage estimates at its XII shows it chooses only its mate from $W$. This mate has $c=7$. All omitted unmarked eight-spoke highs must have shortage exactly one, hence are leaves whose mates are chosen. In particular the terminal selects every $J$, every leaf attached to the other member of $W$, and exactly one endpoint of each leaf pair. [Lean terminal budget](Order67BarePacking.lean)
 
 Let $\epsilon\in\{0,1\}$ indicate the bare edge $pq$, and let $d_p,d_q$ be their numbers of attached leaves. Since $p=(10,7)$, $d_p=3-\epsilon\ge2$. Let $s$ be the number of bare leaf pairs and $j$ the number of $J$. At a child of $p$, the six selected marks consist of $j+d_q+s$ vertices, and the full twelve marks satisfy $j+d_q+2s+d_p=12$. Therefore $s+d_p=6$. If $d_q=0$, the same equations give $j=d_p\ge2$. The seven selected highs at that XII have bare grade sum $64-j\le62$, whereas the five lows and centered excess four require at least 63. Hence $d_q>0$. Applying the preceding argument at a child of $q$ gives $c(q)=7$ and $s+d_q=6$. It follows that $d_p=d_q$, $j=0$, and both $p,q$ have grade ten.
 
@@ -25321,6 +25321,26 @@ Restrict every marked terminal to orders IX through XII and test a maximum twelv
 
 ```powershell
 python -BS Order67FourteenHighMaxTenElevenEightSpokes.py --independence 12
+```
+
+#### Ten eight-spoke highs at independence twelve and maximum bare degree ten
+
+The isolated-mark bound again ensures there is a leaf. Use the [ten-mark projection](#excluding-ten-eight-spoke-highs-at-maximum-bare-degree-ten) with four nonmarks, one maximum twelve and all marked ranks through XII. All 3,707 possible grade-ten geometries pass the upper maximum and isolate tests. Only 94 pass the upper leaf tests. The 259 fixed grade-ten choices leave five nonempty domains, and the 352 exact labelings leave five local hits, with four distinct geometries and labels after deduplication.
+
+For these four labels, choose one maximum and one terminal at each required high, applying the directed overlap bound with the available raw excess. The low-append purity test also stops at order twelve. None of the four labels admits a compatible family. This excludes ten marks and leaves at most nine eight-spoke highs at independence twelve and maximum bare degree ten. [Ten-mark replay](Order67FourteenHighMaxTenTenEightSpokes.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenTenEightSpokes.py --independence 12
+```
+
+#### Nine eight-spoke highs at independence twelve and maximum bare degree ten
+
+Use the [nine-mark high projection](#excluding-nine-eight-spoke-highs-at-maximum-bare-degree-ten) with one maximum twelve and all marked ranks through XII. Among 13,296 possible grade-ten geometries, 498 pass the upper leaf tests. From 1,678 fixed grade-ten choices, the replay leaves 60 nonempty domains and tests 19,477 exact labels. The 82 labels with a local option at every required mark give 58 distinct typed geometries.
+
+Two typed geometries admit joint overlap. One has outside edges $2$–$4$, $3$–$4$, no bare leaf pairs, and attachment counts $(2,2,1,2,2)$. The other has a five-cycle on the nonmarks, one attached leaf at each, and two bare leaf pairs. Their common-low replays check 40 and 64 compulsory pairs, respectively. In both geometries, every compatible branch of the terminal search loses all low masks for some compulsory pair. Thus independence twelve and maximum bare degree ten allow at most eight eight-spoke highs. [Nine-mark replay](Order67FourteenHighMaxTenNineEightSpokes.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenNineEightSpokes.py --independence 12
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
