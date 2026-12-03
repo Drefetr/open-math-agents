@@ -124,7 +124,7 @@ When all six marks are attached, the leaf and grade-ten seven-spoke terminals ar
 
 Every maximum thirteen at six attached marks chooses five or six marks. At four marks the written proof reduces the width to seven or eight. The rooted replay leaves one low-incidence formula at each width, and both solvers reject both formulas. [Maximum-set proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-four-of-the-six-attached-marks>) · [Four-mark replay](Order67FourteenHighMaxTenSixSpokesFourChosen.py)
 
-A maximum thirteen choosing five of the six attached marks has width eight or nine. The two-nonmark case forces two selected grade-ten six-spoke highs, and the proof excludes each of the three remaining daughter partitions. [Five-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-five-of-the-six-attached-marks>)
+A maximum thirteen choosing five of the six attached marks has width eight. The written proof reduces the widths to eight and nine. At width nine, none of the 253 rooted cases has a label satisfying the local high ranks. [Five-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-five-of-the-six-attached-marks>) · [Width-nine replay](Order67FourteenHighMaxTenSixSpokesFiveChosen.py)
 
 A maximum thirteen choosing all six attached marks also has width eight or nine. The proof excludes four or more chosen nonmarks by the daughter partition of the omitted nonmarks, using the leaf and grade-ten rank bounds. [Six-mark width proof](<Erdos 151 Order 67 Proof.md#a-maximum-choosing-all-six-attached-marks>)
 

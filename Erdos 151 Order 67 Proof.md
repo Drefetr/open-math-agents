@@ -24015,6 +24015,28 @@ If $E$ is $T$, its only old nonmark neighbor is then $P$, so $C$ has grade at mo
 
 Thus a maximum thirteen choosing five of the six attached marks has width eight or nine.
 
+**Width-nine replay.** For $w=4$, enumerate the triangle-free graphs on the eight nonmarks and each daughter-count vector with six daughters. Choose an independent four-set $S$ and the mate $X$ of the omitted mark. If $S$ contains a mate, it has only the omitted daughter, so $X$ is that mate. Permuting daughters of the same mate preserves all the bare high constraints. For $y\in O$, use the crossing count $d_y-\mathbf{1}_{y=X}+|N_b(y)\cap S|$ and the corresponding shortage in $\Lambda$. The upper spoke labels give a necessary bound for this fixed maximum. Counting all crossings to $O$ gives $g_S-(10+5w)=\Lambda+\sum_{y\in O}(d_y-\mathbf{1}_{y=X}+|N_b(y)\cap S|-2)_+$, so the allowance test also implies the raw grade floor.
+
+Test the full XII at all six leaves at upper labels and its directed overlap with the fixed maximum whenever the maximum selects the source. Test the optimistic family of six leaf rows with all the upper-label low-good types. Removing a shared low-good nonmark from this count by lowering its label costs at least one unit from the receiver's allowance. Thus the optimistic tests preserve any actual family. Identify equivalent roots by coloring each nonmark with its daughter count, membership in $S$, and whether it is $X$.
+
+| Stage | Width nine |
+|---|---:|
+| Rooted candidates before the omitted-nonmark cut | 130,616 |
+| Allow the maximum cut | 111,601 |
+| Allow each leaf XII at upper labels | 887 |
+| Also allow directed overlap with the maximum | 830 |
+| Joint optimistic leaf rows | 263 |
+| Rooted isomorphism classes | 253 |
+| Grade-ten anchors tested | 1,255 |
+| Anchor domains after refinement | 0 |
+| Exact local labels | 0 |
+
+For exact labels, pin each possible grade-ten witness in turn, use the fixed maximum throughout, and require a terminal at each high of grade at least seven. The leaves and every $T$ must use full width-seven XII. Every case fails these local ranks, so a maximum choosing five marks has width eight. The checker uses the same Python environment as the four-mark replay. [Five-mark width-nine replay](Order67FourteenHighMaxTenSixSpokesFiveChosen.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenSixSpokesFiveChosen.py
+```
+
 ##### A maximum choosing all six attached marks
 
 Let a maximum thirteen choose all six attached marks and an independent set $S$ of $w$ nonmarks. Write $O=W\setminus S$ for the omitted nonmarks. All six daughters have mates in $O$, and every mate has at most three daughters. The raw grade bound on $S$ is $g_S\ge6+5w$, so $w\ge2$, and at least two mates lie in $O$, so $w\le6$.
