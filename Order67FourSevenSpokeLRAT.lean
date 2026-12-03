@@ -2,7 +2,7 @@ import Std.Sat.CNF
 import Std.Tactic.BVDecide.LRAT
 import Std.Tactic.BVDecide.LRAT.Parser
 
-/-! Check the DIMACS and LRAT files exported by the four- and five-mark incidence replays. -/
+/-! Check the DIMACS and LRAT files exported by the marked incidence replays. -/
 
 open Std.Sat Std.Tactic.BVDecide.LRAT
 
@@ -49,11 +49,14 @@ private def fiveMarkProfiles : List (String × Nat) :=
   ["empty", "edge", "matching", "two-edge-path", "path-and-edge", "three-edge-path",
     "four-edge-path", "four-cycle", "five-cycle"].map fun name => (name, 1)
 
+private def sixMarkProfiles : List (String × Nat) := [("geometry", 14)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
     | ["--five", folder] => pure (folder, fiveMarkProfiles)
-    | _ => throw (IO.userError "Expected [--five] certificate-directory")
+    | ["--six", folder] => pure (folder, sixMarkProfiles)
+    | _ => throw (IO.userError "Expected [--five | --six] certificate-directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
   for (name, count) in profiles do
