@@ -8,17 +8,18 @@ open Finset SimpleGraph
 
 variable {n : ℕ} {G : SimpleGraph (Fin n)}
 
-/-- Five retained lows at a marked eleven have at most six bare contacts
-to the highs, so at least four have just the marked high as a contact. -/
-theorem four_exclusive_lows_of_marked_eleven {I H : Finset (Fin n)} {mark : Fin n}
+/-- A lower bound on the chosen high deficit limits how many of the five
+retained lows at a marked eleven can have a second bare high contact. -/
+theorem exclusive_lows_of_marked_eleven (deficitBound : ℕ)
+    {I H : Finset (Fin n)} {mark : Fin n}
     (hI : G.IsIndepSet I) (hICard : I.card = 11) (hHighCard : (I ∩ H).card = 6)
     (hHCard : H.card = 14) (hMark : mark ∈ H)
     (hOld : ∀ l ∈ I \ H, Bare G mark l)
     (hLow : ∀ l ∈ I \ H, bareDegree G l ≤ 5)
     (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 7)
-    (hDeficit : 3 ≤ ∑ x ∈ I ∩ H, (7 - bareContacts G (univ \ H) x))
+    (hDeficit : deficitBound ≤ ∑ x ∈ I ∩ H, (7 - bareContacts G (univ \ H) x))
     (hFloor : 74 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2) :
-    4 ≤ ((I \ H).filter (fun l => bareContacts G H l = 1)).card := by
+    1 + deficitBound ≤ ((I \ H).filter (fun l => bareContacts G H l = 1)).card := by
   classical
   let L := I \ H
   let S := I ∩ H
@@ -45,8 +46,8 @@ theorem four_exclusive_lows_of_marked_eleven {I H : Finset (Fin n)} {mark : Fin 
   change (∑ y ∈ univ \ I, min (bareContacts G I y) 2) +
       ∑ y ∈ Y, bareContacts G L y ≤
     5 * L.card + (∑ x ∈ S, bareContacts G (univ \ H) x) + 2 * Y.card at hBudget
-  have hDeficit' : 3 ≤ ∑ x ∈ S, (7 - bareContacts G (univ \ H) x) := hDeficit
-  have hTotal : (∑ l ∈ L, bareContacts G H l) ≤ 6 := by
+  have hDeficit' : deficitBound ≤ ∑ x ∈ S, (7 - bareContacts G (univ \ H) x) := hDeficit
+  have hTotal : deficitBound + (∑ l ∈ L, bareContacts G H l) ≤ 9 := by
     have hAll : (∑ y ∈ Y, bareContacts G L y) = ∑ y ∈ H, bareContacts G L y := by
       apply sum_subset sdiff_subset
       intro y hy hyOut
@@ -71,8 +72,8 @@ theorem four_exclusive_lows_of_marked_eleven {I H : Finset (Fin n)} {mark : Fin 
     · have hNot : bareContacts G H l ≠ 1 := h
       simp only [h, if_false]
       omega
-  have hCount : L.card + (L.filter fun l => ¬ oneContact l).card ≤ 6 := by
-    have hSum := (sum_le_sum (s := L) hPointwise).trans hTotal
+  have hCount : deficitBound + (L.card + (L.filter fun l => ¬ oneContact l).card) ≤ 9 := by
+    have hSum := (Nat.add_le_add_left (sum_le_sum (s := L) hPointwise) deficitBound).trans hTotal
     have hIndicators : (∑ l ∈ L, if oneContact l then (0 : ℕ) else 1) =
         (L.filter fun l => ¬ oneContact l).card := by
       calc
@@ -82,25 +83,39 @@ theorem four_exclusive_lows_of_marked_eleven {I H : Finset (Fin n)} {mark : Fin 
         _ = _ := by simp
     rwa [sum_add_distrib, sum_const, smul_eq_mul, mul_one, hIndicators] at hSum
   have hSplit := card_filter_add_card_filter_not (s := L) oneContact
-  change 4 ≤ (L.filter oneContact).card
+  change 1 + deficitBound ≤ (L.filter oneContact).card
   omega
 
+/-- A chosen high deficit of at least three leaves at least four exclusive
+old lows at the mark. -/
+theorem four_exclusive_lows_of_marked_eleven {I H : Finset (Fin n)} {mark : Fin n}
+    (hI : G.IsIndepSet I) (hICard : I.card = 11) (hHighCard : (I ∩ H).card = 6)
+    (hHCard : H.card = 14) (hMark : mark ∈ H)
+    (hOld : ∀ l ∈ I \ H, Bare G mark l)
+    (hLow : ∀ l ∈ I \ H, bareDegree G l ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 7)
+    (hDeficit : 3 ≤ ∑ x ∈ I ∩ H, (7 - bareContacts G (univ \ H) x))
+    (hFloor : 74 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2) :
+    4 ≤ ((I \ H).filter (fun l => bareContacts G H l = 1)).card :=
+  exclusive_lows_of_marked_eleven 3 hI hICard hHighCard hHCard
+    hMark hOld hLow hSpokes hDeficit hFloor
+
 open Classical in
-/-- Keep the lows touching a mark after reserving four exclusive lows for
-each mark. The surviving set has three incidences per mark, and every low
-touching a mark outside it has just one bare high contact. -/
-theorem exists_marked_incidence_remainder {H M : Finset (Fin n)}
+/-- Reserve the same number of exclusive lows at each seven-spoke mark.
+The remaining set preserves the exact incidence count at each mark. -/
+theorem exists_marked_incidence_remainder_with_reserve (reserve : ℕ)
+    {H M : Finset (Fin n)}
     (hM : M ⊆ H) (hOld : ∀ m ∈ M, bareContacts G (univ \ H) m = 7)
-    (hExclusive : ∀ m ∈ M, 4 ≤
+    (hExclusive : ∀ m ∈ M, reserve ≤
       (((univ \ H).filter (Bare G m)).filter (fun l => bareContacts G H l = 1)).card) :
-    ∃ kept : Finset (Fin n), kept ⊆ univ \ H ∧ kept.card ≤ 3 * M.card ∧
+    ∃ kept : Finset (Fin n), kept ⊆ univ \ H ∧ kept.card ≤ (7 - reserve) * M.card ∧
       (∀ l ∈ kept, ∃ m ∈ M, Bare G m l) ∧
-      (∀ m ∈ M, bareContacts G kept m = 3) ∧
+      (∀ m ∈ M, bareContacts G kept m = 7 - reserve) ∧
       ∀ l ∈ univ \ H, l ∉ kept → (∃ m ∈ M, Bare G m l) → bareContacts G H l = 1 := by
   classical
   let old (m : Fin n) := (univ \ H).filter (Bare G m)
   have hPick (m : Fin n) : ∃ chosen : Finset (Fin n), m ∈ M →
-      chosen ⊆ (old m).filter (fun l => bareContacts G H l = 1) ∧ chosen.card = 4 := by
+      chosen ⊆ (old m).filter (fun l => bareContacts G H l = 1) ∧ chosen.card = reserve := by
     by_cases hm : m ∈ M
     · obtain ⟨chosen, hSub, hCard⟩ := exists_subset_card_eq (hExclusive m hm)
       exact ⟨chosen, fun _ => ⟨hSub, hCard⟩⟩
@@ -132,12 +147,12 @@ theorem exists_marked_incidence_remainder {H M : Finset (Fin n)}
       obtain ⟨hOldA, hOne⟩ := mem_filter.mp ((hReserved a ha).1 hla)
       have he := hUnique (hM hm) (hM ha) hBare (mem_filter.mp hOldA).2 hOne
       exact hReservedNot (he.symm ▸ hla)
-  have hContacts (m : Fin n) (hm : m ∈ M) : bareContacts G kept m = 3 := by
+  have hContacts (m : Fin n) (hm : m ∈ M) : bareContacts G kept m = 7 - reserve := by
     have hSub : reserved m ⊆ old m := (hReserved m hm).1.trans (filter_subset _ _)
     have hOldCard : (old m).card = 7 := hOld m hm
-    change (kept.filter (Bare G m)).card = 3
+    change (kept.filter (Bare G m)).card = 7 - reserve
     rw [hFiber m hm, card_sdiff_of_subset hSub, hOldCard, (hReserved m hm).2]
-  have hSize : kept.card ≤ 3 * M.card := by
+  have hSize : kept.card ≤ (7 - reserve) * M.card := by
     have hWeighted (l : Fin n) (hl : l ∈ kept) : 1 ≤ bareContacts G M l := by
       obtain ⟨m, hm, hBare⟩ := (mem_filter.mp (mem_sdiff.mp hl).1).2
       exact card_pos.mpr ⟨m, mem_filter.mpr
@@ -146,7 +161,7 @@ theorem exists_marked_incidence_remainder {H M : Finset (Fin n)}
       kept.card = ∑ _l ∈ kept, (1 : ℕ) := by simp
       _ ≤ ∑ l ∈ kept, bareContacts G M l := sum_le_sum hWeighted
       _ = ∑ m ∈ M, bareContacts G kept m := sum_bareContacts_comm kept M
-      _ = 3 * M.card := by rw [sum_congr rfl hContacts]; simp [Nat.mul_comm]
+      _ = (7 - reserve) * M.card := by rw [sum_congr rfl hContacts]; simp [Nat.mul_comm]
   refine ⟨kept, fun _ hl => (mem_filter.mp (mem_sdiff.mp hl).1).1, hSize,
     fun _ hl => (mem_filter.mp (mem_sdiff.mp hl).1).2, hContacts, ?_⟩
   intro l hl hNot hTouch
@@ -156,5 +171,17 @@ theorem exists_marked_incidence_remainder {H M : Finset (Fin n)}
     exact hNot (mem_sdiff.mpr ⟨hAssociated, h⟩)
   obtain ⟨a, ha, hla⟩ := mem_biUnion.mp hOmitted
   exact (mem_filter.mp ((hReserved a ha).1 hla)).2
+
+open Classical in
+/-- Reserving four exclusive lows leaves three incidences at each mark. -/
+theorem exists_marked_incidence_remainder {H M : Finset (Fin n)}
+    (hM : M ⊆ H) (hOld : ∀ m ∈ M, bareContacts G (univ \ H) m = 7)
+    (hExclusive : ∀ m ∈ M, 4 ≤
+      (((univ \ H).filter (Bare G m)).filter (fun l => bareContacts G H l = 1)).card) :
+    ∃ kept : Finset (Fin n), kept ⊆ univ \ H ∧ kept.card ≤ 3 * M.card ∧
+      (∀ l ∈ kept, ∃ m ∈ M, Bare G m l) ∧
+      (∀ m ∈ M, bareContacts G kept m = 3) ∧
+      ∀ l ∈ univ \ H, l ∉ kept → (∃ m ∈ M, Bare G m l) → bareContacts G H l = 1 :=
+  exists_marked_incidence_remainder_with_reserve 4 hM hOld hExclusive
 
 end Erdos151.Order67

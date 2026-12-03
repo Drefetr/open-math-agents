@@ -2,7 +2,7 @@ import Std.Sat.CNF
 import Std.Tactic.BVDecide.LRAT
 import Std.Tactic.BVDecide.LRAT.Parser
 
-/-! Check the DIMACS and LRAT files exported by the four-mark incidence replay. -/
+/-! Check the DIMACS and LRAT files exported by the four- and five-mark incidence replays. -/
 
 open Std.Sat Std.Tactic.BVDecide.LRAT
 
@@ -42,14 +42,21 @@ private def loadCNF (path : System.FilePath) : IO (CNF Nat) := do
     throw (IO.userError "DIMACS clause count mismatch")
   return ⟨clauses⟩
 
-private def profileCounts : List (String × Nat) :=
+private def fourMarkProfiles : List (String × Nat) :=
   [("empty", 16), ("edge", 4), ("matching", 1), ("fork", 2), ("path", 1), ("cycle", 1)]
 
+private def fiveMarkProfiles : List (String × Nat) :=
+  ["empty", "edge", "matching", "two-edge-path", "path-and-edge", "three-edge-path",
+    "four-edge-path", "four-cycle", "five-cycle"].map fun name => (name, 1)
+
 def main (args : List String) : IO Unit := do
-  let [folder] := args | throw (IO.userError "Expected certificate directory")
+  let (folder, profiles) ← match args with
+    | [folder] => pure (folder, fourMarkProfiles)
+    | ["--five", folder] => pure (folder, fiveMarkProfiles)
+    | _ => throw (IO.userError "Expected [--five] certificate-directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
-  for (name, count) in profileCounts do
+  for (name, count) in profiles do
     for index in [:count] do
       let suffix := if index < 10 then s!"0{index}" else toString index
       let stem := s!"{name}-{suffix}"

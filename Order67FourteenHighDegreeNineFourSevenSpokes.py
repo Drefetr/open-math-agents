@@ -46,7 +46,7 @@ class Projection:
                 self.exactly(neighbors, 2)
             else:
                 self.at_most(neighbors, 9)
-                self.build_nonmark_flags(x, neighbors)
+                self.build_nonmark_flags(x, neighbors, [self.rows[i, x] for i in MARKS])
 
         for i in MARKS:
             self.build_row(i)
@@ -84,8 +84,7 @@ class Projection:
         self.clause(flag, -first, -second)
         return flag
 
-    def build_nonmark_flags(self, x, neighbors):
-        reaching = [self.rows[i, x] for i in MARKS]
+    def build_nonmark_flags(self, x, neighbors, reaching):
         chosen = self.variables.id(('chosen nonmark', x))
         self.clause(-chosen, *reaching)
         for row in reaching:
