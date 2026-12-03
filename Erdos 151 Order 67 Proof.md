@@ -24021,7 +24021,7 @@ Let a maximum thirteen choose all six attached marks and an independent set $S$ 
 
 Write $T=(10,7)$, $D=(10,6)$ and $R=(9,7)$, with the entries denoting bare grade and bare low spokes. Every leaf and $T$ has a full width-seven XII. A leaf with a double mate needs at least three nonmarks, since choosing five peer marks would choose its sister. With three nonmarks its row must choose all four peers outside its mate, so its two added nonmarks are unattached. The grade sum must reach 27. With four nonmarks all choices have seven low spokes, the chosen daughter total is exactly three, and the grade sum must reach 36. As a consequence a triple mate is $T$ and has no bare edges within $W$.
 
-A $T$ chooses two or three nonmarks in its XII, retains all its old nonmark neighbors, and requires two other grade tens among those choices. For two nonmarks its chosen daughter total is at most one. For three, the grade sum is at least 29 and the daughter total $d$ is one or two. Four chosen marks leave two omitted ones, of which $d$ have their mates among the choices. The cap gives $3+e+(4-d)+\sigma_W\le6$, where $e$ is the extra deficit beyond one per nonmark and $\sigma_W$ is the shortage at the omitted non-source nonmarks. Thus $d\ge1$. The spare at any leaf row for excess at omitted non-source highs is at most the grade sum of its chosen nonmarks minus nine times their number. In particular an omitted nonmark receiving $q$ bare crossings from the selected highs costs at least $\max(0,q-2)$ from that spare. Use these bounds below.
+A $T$ chooses two or three nonmarks in its XII, retains all its old nonmark neighbors, and requires two other grade tens among those choices. For two nonmarks its chosen daughter total is at most one. For three, the grade sum is at least 29 and the daughter total $d$ is one or two. Four chosen marks leave two omitted ones, of which $d$ have their mates among the choices. The cap gives $3+e+(4-d)+\sigma_W\le6$, where $e$ is the extra deficit beyond one per nonmark and $\sigma_W$ is the shortage at the omitted non-source nonmarks. Thus $d\ge1$. The spare at any leaf row for excess at omitted non-source highs is at most the grade sum of its chosen nonmarks minus nine times their number. In particular an omitted nonmark receiving $q$ bare crossings from the selected highs costs at least $\max(0,q-2)$ from that spare.
 
 **Six nonmarks.**
 
@@ -24068,6 +24068,22 @@ Let $A,B$ be the doubles and $C,D'$ the singletons. No $T$ can lie in $S$, since
 The four-nonmark row must then choose $A$, one singleton, say $C$, and two partners from $S$. The partners have seven low spokes and miss $A,C$. If they send $r$ bare crossings to $B,D'$, their grades sum to $14+r$, and their only possible nonmark edges go to $B,D'$. With grades at most ten at $A,C$, the raw spare is at most $r-2$. The row chooses both daughters of $B$ and the daughter of $D'$, so at most one of the $r$ crossings is free. Thus the excess is at least $r-1$, exceeding the spare.
 
 Thus a maximum thirteen choosing all six attached marks also has width eight or nine.
+
+##### Counting discarded lows at the remaining maxima
+
+Let a maximum thirteen $M$ choose $k$ attached marks, with $k=5$ or $6$, and let $S$ be its chosen nonmarks. Write $\ell$ for the daughter count at $S$, $\delta=\sum_{s\in S}(7-c_s)$, and $\sigma_W$ for the high-only crossing shortage at omitted nonmarks. The omitted marks contribute shortage $2(6-k)-\ell$. The selected spoke total is $7(k+|S|)+k-\delta$, the selected lows have bare grade sum at most $5(13-k-|S|)$, and each omitted high has two crossing slots. The order-thirteen floor 95 therefore allows at most
+$$
+\lambda = 3k-14+\ell-\delta-\sigma_W
+$$
+excess units beyond the high-only crossings. In particular every omitted low with at least three bare neighbors among the chosen highs charges its excess to $\lambda$. The general graph inequality underlying this budget is checked in Lean as `thirteen_eight_spoke_excess_budget`. [Lean crossing budget](Order67BarePacking.lean)
+
+For each marked or $T$ source chosen by $M$, fix its full XII. If the XII chooses $j$ of the marks of $M$, all $j$ are new entrants because no old high neighbor of the source can lie in $M$. The three swaps at a marked leaf, or two at a $T$, introduce at most two highs each. With $r$ swaps, at least $\max(0,j-r)$ distinct discarded old lows witness pairs of these marked entrants. Each such low has a bare edge to the source and to both marked entrants, since the marks are low-good. It lies outside $M$ because it sees the source.
+
+Let $D_T,D_L$ be the sums of these minimum demands over the chosen $T$ and chosen marked leaves, respectively. A witness low seeing $a$ chosen $T$ and $m$ chosen marks can serve at most $a$ demands from the $T$ sources if $m\ge2$, and at most $m$ demands from the marked leaves if $m\ge3$. For $m=2$ its excess covers the $a$ demands. For $m\ge3$ its excess is at least $a+m-2\ge a+m/3$, which covers both weighted counts. Summing over the lows gives
+$$
+D_T+\left\lceil D_L/3\right\rceil\le\lambda.
+$$
+When $M$ chooses all six marks, every chosen $T$ is unattached. Its XII retains three old nonmarks and introduces four marks, so it contributes two to $D_T$. In particular a chosen $T$ at $\lambda=2$ forces $D_L=0$, and then every leaf XII chooses four nonmarks.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 

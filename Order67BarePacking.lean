@@ -334,6 +334,75 @@ theorem thirteen_eight_spoke_choice_budget {I H : Finset (Fin n)}
       ∑ y ∈ univ \ I, (bareContacts G I y - 2) at hMarked
   constructor <;> omega
 
+private theorem bareContacts_mono_finset {S T : Finset (Fin n)} (h : S ⊆ T) (v : Fin n) :
+    bareContacts G S v ≤ bareContacts G T v := by
+  classical
+  exact card_le_card (filter_subset_filter _ h)
+
+/-- For a thirteen-set with fourteen available highs, each selected eight-spoke
+high beyond the first two pays for one unit of selected spoke deficit, omitted
+high shortage, or excess beyond the high-only crossings. -/
+theorem thirteen_eight_spoke_excess_budget {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2) :
+    let S := I ∩ H
+    let Y := H \ I
+    let selectedEight := (S.filter fun x => bareContacts G (univ \ H) x = 8).card
+    let deficit := ∑ x ∈ S, (7 - bareContacts G (univ \ H) x)
+    let shortage := ∑ y ∈ Y, (2 - bareContacts G S y)
+    let highExcess := ∑ y ∈ Y, (bareContacts G S y - 2)
+    let totalExcess := ∑ y ∈ univ \ I, (bareContacts G I y - 2)
+    2 + deficit + shortage + (totalExcess - highExcess) ≤ selectedEight := by
+  classical
+  dsimp only
+  let S := I ∩ H
+  let Y := H \ I
+  have hLowCard : (I \ H).card + S.card = 13 :=
+    (card_sdiff_add_card_inter I H).trans hSize
+  have hHighCard : Y.card + S.card = 14 := by
+    simpa [S, Y, inter_comm H I, hHigh] using card_sdiff_add_card_inter H I
+  have hLowSum : (∑ x ∈ I \ H, bareDegree G x) ≤ 5 * (I \ H).card := by
+    simpa [Nat.mul_comm] using (sum_le_sum (s := I \ H) hLow)
+  have hSpokeSum :
+      (∑ x ∈ S, bareContacts G (univ \ H) x) +
+        (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) =
+      7 * S.card + (S.filter fun x => bareContacts G (univ \ H) x = 8).card := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ x ∈ S, (7 + if bareContacts G (univ \ H) x = 8 then 1 else 0) := by
+        apply sum_congr rfl
+        intro x hx
+        have h := hSpokes x hx
+        split <;> omega
+      _ = _ := by rw [sum_add_distrib, ← sum_filter]; simp [Nat.mul_comm]
+  have hIS : I \ S = I \ H := by
+    ext x
+    simp only [S, mem_sdiff, mem_inter]
+    tauto
+  have hDegree := sum_sdiff (f := bareDegree G) (show S ⊆ I from inter_subset_left)
+  rw [hIS, bareDegree_high_split (H := H) hI] at hDegree
+  change (∑ x ∈ I \ H, bareDegree G x) +
+    ((∑ x ∈ S, bareContacts G (univ \ H) x) + ∑ y ∈ Y, bareContacts G S y) =
+      ∑ x ∈ I, bareDegree G x at hDegree
+  have hCross := sum_bareContacts_add_shortage_eq_twice_card_add_excess (G := G) S Y
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  have hExcess :
+      (∑ y ∈ Y, (bareContacts G S y - 2)) ≤
+        ∑ y ∈ univ \ I, (bareContacts G I y - 2) := by
+    calc
+      _ ≤ ∑ y ∈ Y, (bareContacts G I y - 2) := sum_le_sum fun y _ =>
+        Nat.sub_le_sub_right (bareContacts_mono_finset inter_subset_left y) _
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+        (fun y hy => mem_sdiff.mpr ⟨mem_univ y, (mem_sdiff.mp hy).2⟩) (by omega)
+  change 2 + (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) +
+    (∑ y ∈ Y, (2 - bareContacts G S y)) +
+    ((∑ y ∈ univ \ I, (bareContacts G I y - 2)) -
+      ∑ y ∈ Y, (bareContacts G S y - 2)) ≤
+    (S.filter fun x => bareContacts G (univ \ H) x = 8).card
+  omega
+
 /-- When each omitted eight-spoke high has at most one high crossing, a thirteen-set
 chooses at least half the marks plus one. At equality the omitted marks each have one
 high crossing and every other omitted high has at least two. -/
@@ -407,11 +476,6 @@ noncomputable def bareRemainingExcess (G : SimpleGraph (Fin n))
     (H I : Finset (Fin n)) (m : Fin n) : ℕ :=
   (∑ j ∈ (univ \ I).erase m, (bareContacts G I j - 2)) -
     ∑ j ∈ (H \ I).erase m, (bareContacts G (I ∩ H) j - 2)
-
-private theorem bareContacts_mono_finset {S T : Finset (Fin n)} (h : S ⊆ T) (v : Fin n) :
-    bareContacts G S v ≤ bareContacts G T v := by
-  classical
-  exact card_le_card (filter_subset_filter _ h)
 
 /-- Retained-low contacts to other marks use their own high-crossing shortages first.
 Any additional contacts use the remaining excess of the terminal. -/
