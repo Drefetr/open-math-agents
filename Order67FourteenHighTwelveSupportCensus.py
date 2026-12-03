@@ -1,4 +1,4 @@
-"""Census and necessary incidence tests for five and six designated supports."""
+"""Census and necessary incidence tests for five through seven designated supports."""
 
 import argparse
 from collections import Counter
@@ -16,8 +16,8 @@ from Order67TerminalScreen import vertices
 EXPECTED = {
     5: {'labelled': 116280, 'overlap': 5950, 'orbits': 83, 'pairing': 10},
     6: {'orbits': 20880, 'distinct': 15182, 'overlap': 514, 'pairing': 14},
+    7: {'orbits': 300122, 'distinct': 202043, 'overlap': 2396, 'pairing': 14},
 }
-EXPECTED_FEASIBLE = {5: [], 6: []}
 
 
 def normalized_side(mask, row_count):
@@ -27,15 +27,59 @@ def normalized_side(mask, row_count):
     return mask
 
 
-def canonical_columns(types, actions, prefix=(), start=0):
+def ordered_actions(types, actions):
+    positions = {mask: index for index, mask in enumerate(types)}
+    for action in actions:
+        forward = tuple(positions[action[mask]] for mask in types)
+        if all(i == j for i, j in enumerate(forward)):
+            continue
+        inverse = [0] * len(types)
+        for i, j in enumerate(forward):
+            inverse[j] = i
+        before = []
+        bits = 0
+        for position in inverse:
+            before.append(bits)
+            bits |= 1 << position
+        decreasing = sum(1 << i for i, j in enumerate(forward) if j < i)
+        yield forward, inverse, before, decreasing
+
+
+def allowed_children(prefix, actions, candidates):
+    """Remove columns whose insertion makes an image lexicographically smaller."""
+    for forward, inverse, before, decreasing in actions:
+        transformed = tuple(sorted(forward[i] for i in prefix))
+        if transformed == prefix:
+            candidates &= ~decreasing
+        else:
+            # The transformed prefix is larger. Only an earlier mapped
+            # insertion, or one tying at the first difference, can lower it.
+            difference = next(i for i, (a, b) in enumerate(zip(prefix, transformed)) if a != b)
+            threshold = prefix[difference]
+            candidates &= ~before[threshold]
+            tie = inverse[threshold]
+            if candidates & (1 << tie):
+                inserted = transformed[:difference] + (threshold,) + transformed[difference:]
+                if inserted[:-1] < prefix or inserted[:-1] == prefix and inserted[-1] < tie:
+                    candidates &= ~(1 << tie)
+        if not candidates:
+            break
+    return candidates
+
+
+def canonical_columns(types, actions):
     """Extend canonical prefixes in the sorted multiset order."""
-    if len(prefix) == 7:
-        yield prefix
-        return
-    for index in range(start, len(types)):
-        candidate = prefix + (types[index],)
-        if all(tuple(sorted(action[mask] for mask in candidate)) >= candidate for action in actions):
-            yield from canonical_columns(types, actions, candidate, index)
+    indexed = tuple(ordered_actions(types, actions))
+    all_types = (1 << len(types)) - 1
+
+    def walk(prefix=(), start=0):
+        if len(prefix) == 7:
+            yield tuple(types[i] for i in prefix)
+            return
+        for index in vertices(allowed_children(prefix, indexed, all_types & -(1 << start))):
+            yield from walk(prefix + (index,), index)
+
+    yield from walk()
 
 
 def configurations(row_count):
@@ -126,8 +170,7 @@ def main():
             feasible.append(index)
     if not args.screen_only:
         print('Feasible profiles:', feasible, flush=True)
-        expected = EXPECTED_FEASIBLE.get(args.supports)
-        if expected is not None and feasible != [i for i in expected if args.case in (None, i)]:
+        if feasible:
             raise ValueError(f'Unexpected feasible profiles with {args.supports} designated supports')
 
 
