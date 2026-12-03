@@ -20,16 +20,21 @@ from order67_ten_eight_replay.projection import has_high_family
 FULL = (1 << 14) - 1
 NONMARKS = (1 << 8) - 1
 MARKS = FULL ^ NONMARKS
-PAIR = (1 << 10) | (1 << 11)
-ISOLATES = (1 << 12) | (1 << 13)
-MARK_CHOICES = {
-    pairs: tuple(
-        (choice, choice.bit_count(), (choice & ISOLATES).bit_count())
+
+
+@cache
+def mark_choices(pairs, isolate_count, maximum_nonmarks):
+    first_isolate = 14 - isolate_count
+    pair = 3 << (first_isolate - 2)
+    isolates = FULL ^ ((1 << first_isolate) - 1)
+    return tuple(
+        (choice, choice.bit_count(), (choice & isolates).bit_count())
         for choice in range(0, 1 << 14, 1 << 8)
-        if (not pairs or (choice & PAIR) != PAIR) and choice.bit_count() >= 4
+        if (not pairs or (choice & pair) != pair)
+        and choice.bit_count() >= min(4, 7 - maximum_nonmarks)
     )
-    for pairs in (0, 1)
-}
+
+
 EXPECTED_COUNTS = {
     0: {
         "geometries": 57124, "top_maximum": 52931, "top_leaf": 3, "top_family": 3,
@@ -61,11 +66,11 @@ def automorphisms(graph):
             yield tuple(mapping)
 
 
-def geometries(atlas, pairs):
+def geometries(atlas, pairs, isolate_count=2):
     for graph in atlas:
         symmetry = tuple(automorphisms(graph))
         seen = set()
-        for daughters in compositions(4 - 2 * pairs, 8):
+        for daughters in compositions(6 - isolate_count - 2 * pairs, 8):
             if max(daughters) > 3 or daughters in seen:
                 continue
             seen.update(tuple(daughters[i] for i in mapping) for mapping in symmetry)
@@ -74,9 +79,11 @@ def geometries(atlas, pairs):
                 yield graph, daughters, pairs, degrees
 
 
-def optimistic_rows(graph, adjacency, pairs, caps, degrees, counts):
-    leaves = tuple(range(8, 12))
-    attached = tuple(range(8, 12 - 2 * pairs))
+def optimistic_rows(graph, adjacency, pairs, caps, degrees, counts, *, isolate_count=2,
+                    maximum_nonmarks=3):
+    first_isolate = 14 - isolate_count
+    leaves = tuple(range(8, first_isolate))
+    attached = tuple(range(8, first_isolate - 2 * pairs))
     leaf_rows = {i: [] for i in leaves}
     maximum_rows = []
     for selected in independent_masks(graph, NONMARKS):
@@ -85,14 +92,14 @@ def optimistic_rows(graph, adjacency, pairs, caps, degrees, counts):
         barred = mask(j for j in attached if adjacency[j] & selected)
         grade = sum(degrees[i] + caps[i] for i in chosen)
         deficit = sum(8 - caps[i] for i in chosen)
-        for marks, count, isolates in MARK_CHOICES[pairs]:
+        for marks, count, isolates in mark_choices(pairs, isolate_count, maximum_nonmarks):
             if marks & barred:
                 continue
             t = width + count
             grade_sum = grade + 9 * count - isolates
             raw_maximum = grade_sum + 5 * (13 - t)
-            maximum = t <= 13 and raw_maximum >= 95 and deficit <= t - 2
-            leaf = t == 7 and width in (2, 3) and grade_sum >= 63 and deficit <= 6
+            maximum = count >= 4 and t <= 13 and raw_maximum >= 95 and deficit <= t - 2
+            leaf = t == 7 and 2 <= width <= maximum_nonmarks and grade_sum >= 63 and deficit <= 6
             if not (maximum or leaf):
                 continue
             support = selected | marks
@@ -140,7 +147,7 @@ def passing_labels(shape, degrees, domains, representatives):
                   for c in domain if degrees[i] + c > 6)
     supports = {row.support: tuple(vertices(row.support)) for rows in groups for row in rows}
     for label in product(*domains):
-        lows = label + (8,) * 4
+        lows = label + (8,) * (len(shape.adj) - len(label))
         sums = {support: sum(lows[i] for i in chosen) for support, chosen in supports.items()}
         if basic_options(shape, sums, representatives) < 3:
             continue
@@ -149,12 +156,12 @@ def passing_labels(shape, degrees, domains, representatives):
             yield label
 
 
-def rank_labels(adjacency, daughters, pairs, degrees, caps, counts):
-    mark_lows = (8,) * 4
-    shape = Projection(adjacency, 13, isolate_count=2, upper_lows=caps + mark_lows)
+def rank_labels(adjacency, daughters, pairs, degrees, caps, counts, *, isolate_count=2):
+    mark_lows = (8,) * (6 - isolate_count)
+    shape = Projection(adjacency, 13, isolate_count=isolate_count, upper_lows=caps + mark_lows)
     representatives = tuple(8 + sum(daughters[:i]) for i, d in enumerate(daughters) if d)
     if pairs:
-        representatives += (10,)
+        representatives += (len(adjacency) - 2 * pairs,)
     if basic_options(shape, shape.sums(caps + mark_lows), representatives) == 3:
         counts["rank_geometries"] += 1
         for root, (h, c) in enumerate(zip(degrees, caps, strict=True)):
@@ -193,13 +200,16 @@ def rank_batch(records):
     return dict(counts), cases
 
 
-def family_case(case):
-    def row_filter(source, row):
-        if 8 <= source < 12:
-            return row.order == 12 and row.support.bit_count() == 7
-        return source < 12 or not case[2] or row.order <= 12
+def family_case(case, *, coverage=False, t_sources=()):
+    first_isolate = 14 - case[3]
 
-    return overlap_search(case, row_filter=row_filter, low_good_types=((9, 7), (10, 6)))[0]
+    def row_filter(source, row):
+        if 8 <= source < first_isolate or source in t_sources:
+            return row.order == 12 and row.support.bit_count() == 7
+        return source < first_isolate or not case[2] or row.order <= 12
+
+    return overlap_search(case, coverage=coverage, row_filter=row_filter,
+                          low_good_types=((9, 7), (10, 6), (10, 7)))[0]
 
 
 def replay(workers):

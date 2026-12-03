@@ -23765,6 +23765,74 @@ Enumerate all singleton placements on the same atlas without identifying equival
 python -BS Order67FourteenHighMaxTenSixSpokesPairIsolate.py
 ```
 
+##### Excluding a thirteen-terminal at grade ten with one isolate and no pair
+
+Assume $p=0$ and $j=1$. A $T$ XIII must choose all six marks and three unattached $R$ in a set $S$. It has zero low excess. Every leaf uses full XII. Its source is chosen by this XIII, so its row must share at most three marks across three swaps. Thus it chooses exactly three marks and four nonmarks. It cannot choose any $R$ in $S$, since the three common marks already fill its slots.
+
+The four-nonmark XII chooses the isolate and two other leaves, with exact cap and seven spokes on all chosen nonmarks. Its selected mates have the three omitted daughters, including the source. Its four nonmarks are therefore chosen from the five outside $S$, with five daughters in total, and the one omitted nonmark has two daughters. There must be two such double mates, since a daughter of a unique double mate could not omit a second one. The five nonmarks are two double mates $A,B$, a singleton mate $C$, and two unattached vertices $U,V$. A row at a daughter of $A$ then chooses $A,C,U,V$, and one at a daughter of $B$ chooses $B,C,U,V$. Every one of these five nonmarks has seven low spokes. The only possible bare edge among them is $AB$.
+
+The $T$ XIII has exact raw grade because $S$ consists of three $R$. Every omitted nonmark other than its source has exactly two chosen high crossings, and the source retains all three of its bare high neighbors. Thus the five nonmark grades are nine plus one at the source and plus one at each endpoint of $AB$ if it exists. If $AB$ is absent the sole grade ten must be chosen in both daughter rows to reach grade sum 37, so the source belongs to $C,U,V$. If $AB$ exists the same source restriction follows from the maximum grade ten.
+
+A daughter row at each double mate chooses the other's source and shares $J,C,U,V$. These are all low-good. With $AB$ absent the two rows are exact in raw grade. With $AB$ present the omitted double sees both its chosen daughters and the chosen double mate, spending the only raw surplus unit. In both cases the four common low-good vertices exceed three swaps at zero low allowance. Thus every $T$ uses full XII.
+
+##### The one-isolate census with no grade-ten seven-spoke high
+
+Keep $p=0,j=1$. Without $T$, a four-nonmark leaf XII needs four seven-spoke nonmarks of grade sum at least 37, which is impossible. Thus every leaf row chooses two or three nonmarks. Each occupied mate has at most three daughters. Use the eight-nonmark atlas and the same upper-label rank and overlap tests as in the two-isolate replay, with five daughters and one isolate. The maximum chooses at least four marks. The final rank replay allows every isolate terminal and checks every grade-ten root at its exact labels.
+
+| Stage | Count |
+|---|---:|
+| Normalized geometries after the daughter cap | 120,894 |
+| Maximum XIII at upper labels | 115,598 |
+| Also allow every leaf XII at upper labels | 87 |
+| Joint maximum and leaf rows at upper labels | 28 |
+| Candidate grade-ten roots in these geometries | 112 |
+| Nonempty refined root-labelled domains | 13 |
+| Exact labels tested | 281,600 |
+| Distinct local profiles | 6 |
+| Joint terminal profiles | 0 |
+
+Hence a remaining one-isolate case needs a $T$.
+
+##### Completing the one-isolate exclusion at six marks
+
+At one isolate and no pair, every $T$ and every leaf uses full XII. A two-nonmark row at $T$ chooses all five leaves and two grade tens at exact raw. It cannot choose another $T$, because the other row chooses at least three leaves, all shared with the exact receiver despite its two slots. The two grade tens are unattached since all daughters are chosen. Their deficits together are at least four, and the omitted isolate spends two shortages, so the choices are both $D$. The cap and raw floor are exact. Each omitted nonmark other than the source therefore has exactly two crossings.
+
+At a three-nonmark row omitting the isolate, the omitted daughter must have a chosen mate, the three nonmarks have seven spokes, and their daughter count is one. This follows since their minimum three deficits and the omitted-mark shortages spend the whole cap. The required grade sum of the three nonmarks is 29 or more, so the choices are $T,T,R$ or $T,T,T$. If their grade sum is $g$, the nonmark choices send $g-22$ crossings to omitted nonmarks. Four daughters add four crossings and the source receives three, leaving $g-21$ crossings at the four other omissions. Their excess $g-29$ spends the raw surplus. At a three-nonmark row choosing the isolate the grade sum must be 30 and raw is exact. Two omitted daughters cost at least two, and so the three nonmarks are $T,T,T$ or $T,T,D$. Thus every $T$ row has zero low allowance and every chosen vertex in one is low-good.
+
+If no $T$ uses two nonmarks, each chooses at least two other $T$. Three $T$ cannot suffice: each two of their rows would choose each other's sources, share the third $T$, and share at least two of their four selected marks. This exceeds two slots. There are therefore at least four $T$ in this lane. Distinguish them in each nonmark atlas graph, set their daughter counts to $3-h_W$ from nonmark degrees $h_W$, and distribute the remaining daughters over the other vertices. Apply the upper-label raw and cap tests restricted to three nonmarks, followed by directed overlap among the $T$ rows. The exact zero low allowance and known low-good choices justify counting their entire common support in this test.
+
+| $T$ count when all $T$ rows use three nonmarks | Geometry records | Feasible at each $T$ | Joint $T$ rows |
+|---|---:|---:|---:|
+| Four | 141,519 | 0 | 0 |
+| Five | 33,470 | 0 | 0 |
+| Six | 4,830 | 0 | 0 |
+| Seven | 387 | 1 | 0 |
+| Eight | 0 | 0 | 0 |
+
+If a $T$ uses two nonmarks, choose its source and the independent pair of unattached $D$ retaining all its old nonmark neighbors. The source has $3-h_W$ daughters. At any other omitted nonmark its daughter count is two minus its edges to the chosen pair, by the exact crossing identity. Check the five-daughter total and all possible assignments of the $T$ type among the other eligible nonmarks. This gives 633 distinct records before the initial rank test. Of these, 114 allow joint $T$ rows at the upper labels, and eight also allow joint maximum and leaf rows at those labels. In the exact rank search fix the known $T$ labels, refine the other domains and test all 102,400 label tuples in the nonempty domains. Sixteen distinct profiles pass the independent rank tests and none pass the joint terminal test. This excludes the last one-isolate case.
+
+At six marks there are now no isolates and at most one bare pair. [One-isolate replay](Order67FourteenHighMaxTenSixSpokesOneIsolate.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesOneIsolate.py
+```
+
+##### Excluding a grade-ten thirteen-terminal when all six marks are attached
+
+Suppose $p=j=0$ and a $T$ uses XIII. It chooses all six marks and three unattached nonmarks $S$ with seven low spokes. The grade sum is at least 26 and no chosen vertex is $T$, so the types are $R,R,R$ or $R,R,(8,7)$. The XIII has zero low excess. Its high excess away from its source is one in the first case and zero in the second.
+
+A leaf XI would choose four $T$ and one leaf, with all five omitted daughters having a chosen mate, including the source's retained mate. Its chosen nonmarks lie outside $S$. The sole chosen daughter has mate $Z$, the only nonmark outside $S$ and the four chosen $T$. The XI cap is exact, so every member of $S$ needs at least two crossings. This already excludes an unattached $(8,7)$ of high degree one. If all three are $R$, both neighbors of each are among the four chosen $T$, so they all miss $Z$. If $Z$ is an omitted non-source at the $T$ XIII, it then has just its chosen daughter crossing. If it is the $T$ source, the XIII fails to retain its two old nonmark neighbors. Thus every leaf uses full XII.
+
+The $T$ XIII chooses every leaf source and has zero low allowance. Directed overlap with it forces each leaf XII to choose only three marks and four nonmarks, and prevents it from choosing any $R$ in $S$. At each such XII the chosen nonmarks have exactly three daughters by cap saturation and mate retention. Thus any leaf row choosing all four nonmarks from $W\setminus S$ omits a triple mate there.
+
+If $S$ consists of three $R$, every leaf XII must omit a triple mate in $W\setminus S$. A daughter of that triple mate must retain it and omit another. Hence the five nonmarks outside $S$ are two triple mates $A,B$ and three unattached highs. Each daughter chooses her own mate, the three unattached highs, and the other triple's three daughters. All five nonmarks have seven low spokes, and their only possible internal edge is $AB$. At most one triple mate can be an omitted non-source in the $T$ XIII, since each has at least three high crossings and only one excess unit is available. The source, say $A$, has its three daughters as its entire bare high neighborhood. The one excess at $B$ then also bars extra high edges there. Thus $A,B$ are both $T$. Each unattached omission has exactly two high crossings and no edge inside $W\setminus S$, making it $R$. Every leaf XII spends its only raw surplus at the opposite triple mate.
+
+The other $T$ at $B$ cannot use XII because there are only two grade tens. Its XIII cannot choose any of the three unattached omissions of the XIII at $A$, since those occur in the exact three-mark comparisons with every leaf XII. So it has the same nonmark support $S$. The two pure $T$ must have a common bare low. Otherwise $B$ misses the bare ten at $A$ ordinarily and appends to it as an independent high, excluded by the same width bounds used for $T$ purity. The common low cannot be retained at the XIII at $A$, because $B$ already sees its three daughters. It cannot see a daughter of either $T$ by triangle-freeness with their bare parent edge. Thus its swap pairs two choices from $S$. The two remaining swaps introduce the third member of $S$ and the three daughters of $B$, so one discarded low sees $A$ and two daughters of $B$. All three are chosen at the exact XII of a daughter of $A$, a contradiction.
+
+If $S$ includes a weak $P=(8,7)$, that vertex has at most two nonbare ordinary low neighbors. Any two nonadjacent such neighbors could append together to its bare eight. That independent ten has width one, at most three and five through XII, and at most seven at XIII. The raw bounds fail through XII. The XIII keeps at least four old lows and hence has deficit at most $t-6$, giving raw at most 94 against 98. Thus the nonbare ordinary low neighbors of $P$ are pairwise adjacent, and its triangle-free link allows at most two.
+
+At a leaf XII choosing $P$, all three chosen marks come in distinct swaps, by overlap with the exact $T$ XIII. The swap introducing $P$ therefore pairs it with a mark. The discarded low is bare to the leaf source and its paired mark, and has a nonbare ordinary edge to $P$, since the $T$ XIII chooses all three at zero low excess. Such a low can serve at most two leaf rows because it sees at most two chosen marks. It cannot serve two daughters of one mate, since that would require them to choose each other. Thus at most four leaves can choose $P$, and at least one daughter of each triple mate omits it. A row omitting $P$ omits a triple mate in $W\setminus S$. One of that mate's daughters then has a row omitting a different triple mate. This forces two triple mates, at least one an omitted non-source in the exact $T$ XIII, which cannot receive three crossings. This completes the exclusion of $T$ XIII when all six marks are attached.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.

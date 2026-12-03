@@ -46,17 +46,19 @@ def center_possible(adjacency, caps, sources, source):
     return False
 
 
-def with_t_geometries(atlas, count):
+def with_t_geometries(atlas, count, daughter_total=3):
     for graph in atlas:
         degrees = tuple(row.bit_count() for row in graph)
         eligible = tuple(i for i in range(8) if degrees[i] <= 3)
         for sources in combinations(eligible, count):
             daughters = [3 - h if i in sources else 0 for i, h in enumerate(degrees)]
-            remaining = 3 - sum(daughters)
-            if remaining < 0 or (remaining and count == 8):
-                continue
             others = tuple(i for i in range(8) if i not in sources)
+            remaining = daughter_total - sum(daughters)
+            if remaining < 0 or remaining > 3 * len(others):
+                continue
             for assignment in compositions(remaining, len(others)) if others else ((),):
+                if any(d > 3 for d in assignment):
+                    continue
                 for i, d in zip(others, assignment, strict=True):
                     daughters[i] = d
                 high = tuple(h + d for h, d in zip(degrees, daughters, strict=True))
