@@ -41,4 +41,20 @@ theorem ramseyThirteen_affine_at_64 {d : ℕ} (hd : d ≤ 13) :
     230 + 7 * d ≤ d * d + ramseyThirteenEdgeFloor (63 - d) := by
   interval_cases d <;> decide
 
+/-- The bare high cut and the absence of grade-nine seven-spoke choices
+force an independent twelve to choose at least seven highs. -/
+theorem zero_marks_without_nine_seven_width {highs lowDeficit gradeDeficit : ℕ}
+    (hDeficit : lowDeficit ≤ 4) (hGrade : highs ≤ lowDeficit + gradeDeficit)
+    (hCut : 24 + gradeDeficit ≤ 4 * highs) :
+    7 ≤ highs ∧ (highs = 7 → 3 ≤ lowDeficit ∧ gradeDeficit ≤ 4) := by
+  omega
+
+/-- If every grade-nine choice spends at least two low-spoke deficit units,
+the raw floor requires at least eight highs. -/
+theorem zero_marks_without_nine_six_width {highs gradeNine lowDeficit : ℕ}
+    (hRaw : 84 ≤ 60 + 3 * highs + gradeNine)
+    (hCosts : 2 * gradeNine ≤ lowDeficit) (hDeficit : lowDeficit ≤ 4) :
+    8 ≤ highs := by
+  omega
+
 end Erdos151.Order67.DegreeNine

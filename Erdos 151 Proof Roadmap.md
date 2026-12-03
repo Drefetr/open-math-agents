@@ -196,6 +196,8 @@ At counts one through three, any eight-spoke high must be a bare high isolate. A
 
 At independence twelve and maximum bare degree nine, each isolated mark is pure and shares a bare low with every nonmark. A single mark and two marks with shared lows fail the ordinary private-fiber bound. Disjoint neighborhoods force two incompatible exact twelves, so both the one-mark and the two-mark cases are excluded. [Isolated-mark exclusions](<Erdos 151 Order 67 Proof.md#purity-with-one-or-two-isolated-marks-at-independence-twelve>)
 
+With zero marks and no $(9,7)$ high, all $(9,6)$ and $(8,7)$ highs are pure, and a maximum twelve chooses at least seven highs. At width seven the selected low-spoke deficit is three or four. If $(9,6)$ is also absent, the maximum width is at least eight. [Zero-mark bounds](<Erdos 151 Order 67 Proof.md#zero-eight-spoke-highs-without-type-97>) · [Lean width arithmetic](Order67DegreeNineCounts.lean)
+
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
 The other replay covers the three lists in which each mark chooses two or three others, with at most two marks choosing two. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py)
