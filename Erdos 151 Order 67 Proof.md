@@ -25410,6 +25410,21 @@ This excludes exactly seven marks. At fourteen highs, independence twelve and ma
 python -B Order67FourteenHighMaxTenSevenEightSpokes.py
 ```
 
+#### Six eight-spoke highs have at most two isolates at independence twelve
+
+Keep fourteen highs, ordinary independence twelve and maximum bare degree ten. Suppose exactly six highs have eight bare low neighbors. Write $j$ for the number of isolates $J=(8,8)$ and $a=6-j$ for the number of leaves $V=(9,8)$. The six-isolate case was excluded above. Suppose $j\ge3$, so there is at least one leaf.
+
+First exclude $T=(10,7)$. From its bare ten, the raw ceilings at ten and eleven are $65$ and $80$ against centered floors $71$ and $81$. A twelve retains at least eight old neighbors and has raw floor $90$. Width at most five fails. Width six would require six grade-ten choices, all with at most seven low spokes, so the deficit is at least six. At least five retained old lows leave marked allowance at most five at that width. Thus a $T$ reaches width seven and retains all three old highs and five old lows. Its chosen high grades sum to at least $65$, and its selected deficit plus off-center high shortage is at most six.
+
+Let $i$ and $k$ be the numbers of chosen isolates and leaves. The high grade sum is at most $70-2i-k$, so $2i+k\le5$. There are $7-i-k$ chosen nonmarks, each omitted isolate costs two shortage units, and each omitted leaf costs at least one. The combined deficit and shortage is at least $13+j-3i-2k$, requiring $3i+2k\ge7+j\ge10$. Since $k\le a\le3$ and $2i+k\le5$, the left side is at most nine. Hence there is no $T$.
+
+Now take a leaf terminal. The eleven condition $a+2j\le6$ fails, and the width-six twelve condition $a+j\le4$ fails. The remaining width-seven twelve retains the old mate and five old lows. The chosen high-grade sum is at least $63$, and the marked allowance is six. Write $i,k$ for its chosen isolates and leaves, and $s$ for its chosen grade-ten highs. The grade sum is at most $63-i+s$, giving $i\le s\le7-i-k$. Since $T$ is absent, each grade-ten choice has at most six low spokes and costs a second deficit unit. Counting the other omitted leaves as well as the omitted isolates gives
+\[
+\Delta+\sigma'\ge (7-i-k)+s+2(j-i)+(a-1-k)
+             \ge 12+j-2(i+k).
+\]
+Thus $2(i+k)\ge6+j$. There are at most five eligible marks because the source is omitted, so $j=5$ fails. For $j=3$ or $j=4$ all five eligible marks must be chosen. Then $i=j\ge3$ and only two nonmarks are chosen, contradicting $i\le s\le2$. Hence at six marks at most two are isolates. [Lean terminal arithmetic](Order67SixEightSpokeRanks.lean)
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
