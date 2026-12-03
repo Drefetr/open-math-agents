@@ -24424,6 +24424,33 @@ Use the original exact label ranges at the surviving geometries, the retained ma
 python -B Order67FourteenHighMaxTenFiveSpokesOneIsolateMates.py --workers 2
 ```
 
+##### Two double mates and a singleton mate without isolates
+
+Let the double mates be $A,B$, and let $C$ have the singleton daughter. Root a terminal at a daughter of $A$. In an XI, she keeps $A$ and chooses four grade-ten nonmarks and one other-family daughter. If that daughter belongs to $C$, the omission shortages force $B$ to be chosen. In fact the source's sister costs one shortage and two daughters of an unchosen $B$ would cost four beyond the four basic deficits. With both double mates chosen the three omitted peers cost three, leaving at most one extra deficit $\delta$. The selected nonmarks send $12+\delta-4$ W crossings and the daughter of $C$ adds one. Since raw is exact, the omitted columns have crossings $(1,2,2,2,2)$ if $\delta=0$, or all two if $\delta=1$. If the chosen peer belongs to $B$, then the source's sister costs one and the excluded sister of the chosen peer costs two. The cap forces the omitted daughter of $C$ to be covered. All four nonmarks are then $T$ and all omitted nonmarks receive two crossings.
+
+For XII the source chooses all three other-family daughters and $A$ with three unattached nonmarks. The omitted sister costs one shortage, giving $\delta+\sigma_W\le1$. If the four chosen nonmarks have total high degree $h$, their W cut subtracts two daughters and the three chosen daughters add three, for $h+1$ crossings. Their grade sum is $28+h-\delta$ and the nonmark floor is 36. Subtracting high excess gives the same allowance $1-\delta-\sigma_W$.
+
+Enumerate the four-by-five cuts from these conditions. At XI the choices are all $T$ or three $T$ and one $D$. At XII the labels are all seven spokes or one six-spoke label and three seven-spoke labels. Bound each cut row by its degree cap and enumerate every column profile with the permitted shortage, allowing high excess. Complete the omitted side with all triangle-free extensions and identify rooted graphs up to the daughter and label symmetries of each cut mode.
+
+| Stage | Count |
+|---|---:|
+| Rooted graphs across the XI and XII modes | 62,368 |
+| Allow a grade-ten high and an optimistic maximum | 62,360 |
+| Also allow all leaf ranks | 17,507 |
+| Also allow all forced $T$ rows | 2,754 |
+| Geometries admitting a joint optimistic family | 854 |
+| Maximum roots in those geometries | 1,551 |
+| Geometries with refined domains allowing grade ten | 52 |
+| Exact local labels | 104 |
+| Exact root and label pairs | 208 |
+| Exact pairs admitting all terminal overlaps simultaneously | 0 |
+
+Pin the XI or XII at the rooted daughter, check the allowed leaf and $T$ ranks, and let each maximum keep its own marked choices. The completed exact overlap test excludes this distribution. [Two doubles and a singleton replay](Order67FourteenHighMaxTenFiveSpokesTwoTwoOne.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenFiveSpokesTwoTwoOne.py --workers 2
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
