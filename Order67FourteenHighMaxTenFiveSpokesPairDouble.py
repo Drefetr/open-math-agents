@@ -41,8 +41,8 @@ EXPECTED_FAMILIES = (
 
 
 def bipartite_cuts(left, right):
-    """Enumerate cuts between the first four and last five vertices."""
-    graph = [0] * SIZE
+    """Enumerate cuts with the prescribed degrees on each side."""
+    graph = [0] * (len(left) + len(right))
 
     def visit(i, remaining):
         if i == len(left):
@@ -68,9 +68,9 @@ def bipartite_cuts(left, right):
     yield from visit(0, right)
 
 
-def finish_cuts(cut):
+def finish_cuts(cut, *, selected=4):
     """Add omitted-omitted bare edges subject to triangle freeness."""
-    omitted = tuple(range(4, SIZE))
+    omitted = tuple(range(selected, len(cut)))
     possible = tuple((i, j) for i, j in combinations(omitted, 2) if not cut[i] & cut[j])
     graph = list(cut)
 

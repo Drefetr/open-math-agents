@@ -582,6 +582,33 @@ theorem discarded_low_witness_excess {I M T L : Finset (Fin n)}
       omega
     · omega
 
+/-- Assigning each selected source a discarded low that touches two selected
+marks costs at least one unit of excess per source, even with repeated witnesses. -/
+theorem discarded_low_witness_card_le_excess {I M T L : Finset (Fin n)}
+    (hM : M ⊆ I) (hT : T ⊆ I) (hDisjoint : Disjoint M T)
+    (witness : Fin n → Fin n) (hLow : ∀ x ∈ T, witness x ∈ L)
+    (hBare : ∀ x ∈ T, Bare G (witness x) x)
+    (hMarks : ∀ x ∈ T, 2 ≤ bareContacts G M (witness x)) :
+    T.card ≤ ∑ y ∈ L, (bareContacts G I y - 2) := by
+  classical
+  let sources (y : Fin n) := T.filter fun x => witness x = y
+  have hCount : T.card = ∑ y ∈ L, (sources y).card :=
+    card_eq_sum_card_fiberwise hLow
+  have hSource : ∀ y ∈ L, ∀ x ∈ sources y, x ∈ T ∧ Bare G y x := by
+    intro y _ x hx
+    obtain ⟨hxT, hxWitness⟩ := mem_filter.mp hx
+    exact ⟨hxT, hxWitness ▸ hBare x hxT⟩
+  have hTouches : ∀ y ∈ L, 0 < (sources y).card → 2 ≤ bareContacts G M y := by
+    intro y _ hNonempty
+    obtain ⟨x, hx⟩ := card_pos.mp hNonempty
+    obtain ⟨hxT, hxWitness⟩ := mem_filter.mp hx
+    exact hxWitness ▸ hMarks x hxT
+  have hBudget := discarded_low_witness_excess (L := L) hM hT hDisjoint
+    (fun _ => ∅) sources (by simp) hSource (by simp) hTouches
+  simp only [card_empty, sum_const_zero, add_zero] at hBudget
+  rw [← hCount] at hBudget
+  omega
+
 /-- When each omitted eight-spoke high has at most one high crossing, a thirteen-set
 chooses at least half the marks plus one. At equality the omitted marks each have one
 high crossing and every other omitted high has at least two. -/
