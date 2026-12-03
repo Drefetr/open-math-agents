@@ -4,6 +4,101 @@ import Lean.Elab.Tactic.Omega
 
 namespace Erdos151.Order67
 
+/-- Zero isolates, six leaf marks: a width-five XI at a leaf has exactly
+one selected peer mark and four selected grade-ten nonmarks. `grade` is the
+chosen-high grade sum, `tens` counts chosen grade-ten highs, `deficit` is
+the selected spoke deficit and `shortage` is the omitted-high shortage.
+The graph bridge supplies the grade ceiling, one deficit per chosen
+nonmark, one shortage per omitted peer leaf, and the marked cap eight. -/
+theorem zero_isolate_leaf_eleven_profile
+    {k tens grade deficit shortage : Nat}
+    (hk : k ≤ 5) (hSlots : k + tens ≤ 5)
+    (hGradeFloor : 49 ≤ grade) (hGradeCeiling : grade ≤ 45 + tens)
+    (hDeficit : 5 ≤ deficit + k) (hShortage : 5 ≤ shortage + k)
+    (hBudget : deficit + shortage ≤ 8) :
+    k = 1 ∧ tens = 4 ∧ grade = 49 ∧ deficit = 4 ∧ shortage = 4 := by
+  omega
+
+/-- The high-grade equality at the preceding XI spends its raw ceiling at
+the center. `low`, `center`, and `off` are respectively selected-low raw
+grade, centered excess, and excess away from the center. -/
+theorem zero_isolate_leaf_eleven_raw_exact {grade low center off : Nat}
+    (hGrade : grade = 49) (hLow : low ≤ 30) (hCenter : 5 ≤ center)
+    (hPacking : 74 + center + off ≤ grade + low) :
+    low = 30 ∧ center = 5 ∧ off = 0 := by
+  omega
+
+/-- Four selected nonmarks, each with at most seven low spokes, spend
+the four-unit XI deficit exactly only when each has seven spokes. -/
+theorem zero_isolate_four_nonmarks_exact_spokes {c₁ c₂ c₃ c₄ : Nat}
+    (h₁ : c₁ ≤ 7) (h₂ : c₂ ≤ 7) (h₃ : c₃ ≤ 7) (h₄ : c₄ ≤ 7)
+    (hDeficit : (8 - c₁) + (8 - c₂) + (8 - c₃) + (8 - c₄) ≤ 4) :
+    c₁ = 7 ∧ c₂ = 7 ∧ c₃ = 7 ∧ c₄ = 7 := by
+  omega
+
+/-- With six leaf marks and no isolates, a width-seven XII at a leaf
+selects at least three of the five peer marks. The two inequalities project
+the selected nonmark deficits and omitted-peer shortages. -/
+theorem zero_isolate_leaf_twelve_peer_count {k deficit shortage : Nat}
+    (hk : k ≤ 5) (hDeficit : 7 ≤ deficit + k)
+    (hShortage : 5 ≤ shortage + k) (hBudget : deficit + shortage ≤ 6) :
+    3 ≤ k ∧ k ≤ 5 := by
+  omega
+
+/-- With six leaf marks and no isolates, a width-seven XII at a `(10,7)`
+center selects four or five marks. Every omitted mark costs a shortage unit
+and every selected nonmark a deficit unit; the center is a nonmark. -/
+theorem zero_isolate_ten_seven_twelve_peer_count {k tens grade deficit shortage : Nat}
+    (hk : k ≤ 6) (hDeficit : 7 ≤ deficit + k)
+    (hShortage : 6 ≤ shortage + k) (hBudget : deficit + shortage ≤ 6)
+    (hSlots : k + tens ≤ 7) (hGrade : 65 ≤ grade) (hGradeCap : grade ≤ 63 + tens) :
+    k = 4 ∨ k = 5 := by
+  omega
+
+/-- In the five-mark row, raw grade is exactly 65 and at most five total
+selected deficit units remain. Equivalently, beyond the two compulsory
+nonmark deficit units, at most three additional units may be spent. -/
+theorem zero_isolate_ten_seven_five_mark_exact
+    {grade low center off deficit shortage extra : Nat}
+    (hGradeFloor : 65 ≤ grade) (hGradeCap : grade ≤ 65)
+    (hLow : low ≤ 25) (hCenter : 6 ≤ center)
+    (hPacking : 84 + center + off ≤ grade + low)
+    (hShortage : 1 ≤ shortage) (hBudget : deficit + shortage ≤ 6)
+    (hExtra : extra + 2 ≤ deficit) :
+    grade = 65 ∧ low = 25 ∧ center = 6 ∧ off = 0 ∧
+      deficit ≤ 5 ∧ extra ≤ 3 := by
+  omega
+
+/-- A five-mark width-seven row whose high grade reaches 65 must choose
+two grade-ten nonmarks. -/
+theorem zero_isolate_five_mark_tens {tens grade : Nat}
+    (hSlots : tens ≤ 2) (hGrade : 65 ≤ grade) (hGradeCap : grade ≤ 63 + tens) :
+    tens = 2 ∧ grade = 65 := by
+  omega
+
+/-- The three nonmarks in a four-leaf `(10,7)` XII row, once graph
+projections classify them as `T=(10,7)`, `D=(10,6)`, `R=(9,7)`, or
+`Q=(9,6)`, have exactly the five profiles listed. The grade floor is 29,
+and at most one extra deficit beyond three compulsory units is available. -/
+theorem zero_isolate_ten_seven_four_mark_profiles {t d r q : Nat}
+    (hSize : t + d + r + q = 3)
+    (hGrade : 29 ≤ 10 * (t + d) + 9 * (r + q))
+    (hExtraDeficit : d + q ≤ 1) :
+    (t = 2 ∧ d = 0 ∧ r = 1 ∧ q = 0) ∨
+    (t = 2 ∧ d = 0 ∧ r = 0 ∧ q = 1) ∨
+    (t = 1 ∧ d = 1 ∧ r = 1 ∧ q = 0) ∨
+    (t = 3 ∧ d = 0 ∧ r = 0 ∧ q = 0) ∨
+    (t = 2 ∧ d = 1 ∧ r = 0 ∧ q = 0) := by
+  omega
+
+/-- At the `2T+D` four-mark row, the fourteen high crossings comprise
+three at the source, one at each omitted mark, at least two at each of four
+other omitted nonmarks, and high excess. Thus the high excess is one. -/
+theorem zero_isolate_two_t_d_crossing_excess {source marks other excess : Nat}
+    (hSource : source = 3) (hMarks : marks = 2) (hOther : other = 8)
+    (hCrossings : source + marks + other + excess = 14) : excess = 1 := by
+  omega
+
 /-- With at least three isolated marks, a full-width terminal from a
 $(10,7)$ high has incompatible raw grade and marked packing bounds. -/
 theorem ten_seven_spoke_terminal_impossible_at_six_marks
