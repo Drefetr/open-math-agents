@@ -1,4 +1,4 @@
-import Order67BareEdges
+import Order67BarePacking
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Prod
@@ -79,6 +79,100 @@ theorem complete_terminal_flag {old support : Finset (Fin n)} {mark : Fin n}
     change retained.card ≤ missed.card at hLower
     change missed.card = 5
     omega
+
+/-- The six entrants each have one bare witness among the old lows. Each of
+the three discarded lows accounts for two entrants, since it cannot see the
+mark's bare mate. -/
+theorem exact_discarded_low_witnesses {old support : Finset (Fin n)} {mark mate : Fin n}
+    (hOld : ∀ l ∈ old, Bare G mark l) (hMate : Bare G mark mate)
+    (hMateMem : mate ∈ support) (hOldCard : old.card = 8) (hSupportCard : support.card = 7)
+    (hMissedCard : (missedOldLows G old support).card = 5)
+    (hCoverage : ∀ x ∈ support.erase mate, ∃ l ∈ old, Bare G x l)
+    (hCap : ∀ l ∈ old \ missedOldLows G old support, bareContacts G support l ≤ 2) :
+    (∀ x ∈ support.erase mate, bareContacts G old x = 1) ∧
+      (∀ l ∈ old \ missedOldLows G old support, bareContacts G (support.erase mate) l = 2) := by
+  classical
+  let missed := missedOldLows G old support
+  let discarded := old \ missed
+  let entrants := support.erase mate
+  have hMissed : missed ⊆ old := fun _ hl => ((mem_missedOldLows G).1 hl).1
+  have hDiscardedCard : discarded.card = 3 := by
+    rw [card_sdiff_of_subset hMissed, hOldCard, hMissedCard]
+  have hEntrantsCard : entrants.card = 6 := by
+    rw [card_erase_of_mem hMateMem, hSupportCard]
+  have hMateMisses (l : Fin n) (hl : l ∈ old) : ¬ Bare G l mate := by
+    intro hBare
+    exact hMate.2 ⟨l, (hOld l hl).1.symm, hBare.1⟩
+  have hOldContacts (x : Fin n) (hx : x ∈ entrants) :
+      bareContacts G old x = bareContacts G discarded x := by
+    unfold bareContacts
+    congr 1
+    ext l
+    simp only [discarded, mem_filter, mem_sdiff]
+    refine ⟨fun ⟨hl, hBare⟩ => ⟨⟨hl, ?_⟩, hBare⟩,
+      fun ⟨⟨hl, _⟩, hBare⟩ => ⟨hl, hBare⟩⟩
+    exact fun hMiss => ((mem_missedOldLows G).1 hMiss).2 x (mem_of_mem_erase hx) hBare
+  have hEntrantCap (l : Fin n) (hl : l ∈ discarded) :
+      bareContacts G entrants l ≤ 2 := by
+    have hSame : bareContacts G entrants l = bareContacts G support l := by
+      unfold bareContacts
+      congr 1
+      ext x
+      simp only [entrants, mem_filter, mem_erase]
+      refine ⟨fun ⟨⟨_, hx⟩, hBare⟩ => ⟨hx, hBare⟩, fun ⟨hx, hBare⟩ => ⟨⟨?_, hx⟩, hBare⟩⟩
+      exact fun hEq => hMateMisses l (mem_sdiff.mp hl).1 (hEq ▸ hBare)
+    rw [hSame]
+    exact hCap l hl
+  have hOne (x : Fin n) (hx : x ∈ entrants) : 1 ≤ bareContacts G discarded x := by
+    rw [← hOldContacts x hx]
+    obtain ⟨l, hl, hBare⟩ := hCoverage x hx
+    exact card_pos.mpr ⟨l, mem_filter.mpr ⟨hl, hBare⟩⟩
+  have hLower : entrants.card ≤ ∑ x ∈ entrants, bareContacts G discarded x := by
+    simpa only [sum_const, smul_eq_mul, mul_one] using sum_le_sum hOne
+  have hUpper := sum_bareContacts_le_twice_card hEntrantCap
+  have hExact : (∑ x ∈ entrants, bareContacts G discarded x) = 6 := by omega
+  have hExact' : (∑ l ∈ discarded, bareContacts G entrants l) = 6 :=
+    (sum_bareContacts_comm entrants discarded).symm.trans hExact
+  constructor
+  · intro x hx
+    rw [hOldContacts x hx]
+    by_contra hNot
+    have hStrict : 1 < bareContacts G discarded x := by
+      have := hOne x hx
+      omega
+    have hSum := sum_lt_sum hOne ⟨x, hx, hStrict⟩
+    simp only [sum_const, smul_eq_mul, mul_one] at hSum
+    omega
+  · intro l hl
+    change bareContacts G entrants l = 2
+    by_contra hNot
+    have hStrict : bareContacts G entrants l < 2 := by
+      have := hEntrantCap l hl
+      omega
+    have hSum := sum_lt_sum hEntrantCap ⟨l, hl, hStrict⟩
+    simp only [sum_const, smul_eq_mul] at hSum
+    omega
+
+/-- A discarded low is outside the terminal and is different from its mark.
+When the mark accounts for all excess, the low has at most two support contacts. -/
+theorem discarded_low_contacts_le_two_of_concentrated_excess
+    {old support terminal : Finset (Fin n)} {mark : Fin n}
+    (hOld : ∀ l ∈ old, Bare G mark l) (hDisjoint : Disjoint support old)
+    (hTerminal : terminal = support ∪ missedOldLows G old support) (hMark : mark ∉ terminal)
+    (hExcess : (∑ y ∈ univ \ terminal, (bareContacts G terminal y - 2)) =
+      bareContacts G terminal mark - 2)
+    {l : Fin n} (hl : l ∈ old \ missedOldLows G old support) : bareContacts G support l ≤ 2 := by
+  classical
+  obtain ⟨hlOld, hlMissed⟩ := mem_sdiff.mp hl
+  have hlOut : l ∉ terminal := by
+    rw [hTerminal, mem_union]
+    exact fun h => h.elim (fun hSupport => disjoint_left.mp hDisjoint hSupport hlOld) hlMissed
+  have hlNe : l ≠ mark := fun h => G.irrefl (h ▸ (hOld l hlOld).1)
+  have hCap := bareContacts_le_two_of_concentrated_excess hMark hlOut hlNe hExcess
+  have hSub : support ⊆ terminal := by
+    rw [hTerminal]
+    exact subset_union_left
+  exact (card_le_card (filter_subset_filter _ hSub)).trans hCap
 
 /-- Label the selected side of a bare matching by the seven indices and its
 mates by the opposite Boolean. A distinguished pair can go first. -/

@@ -464,6 +464,8 @@ At fourteen highs, ordinary independence eleven and maximum bare degree nine, th
 
 At independence twelve with maximum bare degree nine, a degree-nine high with eight low bare spokes is pure, has a degree-nine high mate, and forces another high of its own type. Its terminal has seven highs, five retained lows, and all excess at the mark. [Eight-spoke terminal](<Erdos 151 Order 67 Proof.md#eight-spoke-degree-nine-highs-at-independence-twelve-or-thirteen>)
 
+For fourteen highs at ordinary independence twelve, the unrestricted matching formula excludes the last nonzero eight-spoke count at maximum bare degree nine. Both GlueCard4 and MiniCard return UNSAT. At maximum bare degree ten the seven-mark census screens 1,337 distinct rank labels and leaves none, so at most six highs have eight low bare neighbors. Lean checks the graph meaning of the terminal flags, the discarded-low counts and the matching normalization. The full computational exclusions still need checked certificates. [Matching replay](Order67FourteenHighTwelveAllLeafExact.py) · [Seven-mark replay](Order67FourteenHighMaxTenSevenEightSpokes.py) · [Lean lemmas](Order67TerminalFlags.lean)
+
 At independence thirteen and maximum bare degree nine, at most twelve of the fourteen highs can have eight low bare spokes. Cases with thirteen or fourteen eight-spoke highs fail the exact terminal counts in the bare matching and its possible single star. [Eight-spoke count](<Erdos 151 Order 67 Proof.md#at-most-twelve-eight-spoke-highs-when-independence-is-thirteen>)
 
 

@@ -4,7 +4,7 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most seven highs have eight low bare neighbors. At maximum bare degree nine there are zero or fourteen eight-spoke highs. With fourteen, their terminals need at least eight distinct high supports. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most six highs have eight low bare neighbors. At maximum bare degree nine there are no eight-spoke highs. Both restrictions use computational replays. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
 
 ### Choosing a counterexample with fewer triangles
 
@@ -25379,12 +25379,35 @@ All fourteen highs are low-good in this shape. The low-append rank test excludes
 
 At either surviving extension require one compatible row at every mark and one maximum row. Masks count physical lows with nonempty bare high neighborhoods, including singletons. The multiplicities give exactly the prescribed spoke count at each high and use at most 53 lows. They must give a witness for every compulsory low pair. For rows with one or two units of available low excess, sum the charges $\max(0,|S\cap M|-2)$ over low masks $M$ with multiplicity, where $S$ is the chosen high support. A full-growth row removes one original low per move and introduces two highs. It therefore has exactly one discarded original low per move, and every new high has at least one discarded low witness. If a full-growth row has at most one unit of low excess, its retained lows can give at most $\lambda+\max(0,2-d)$ contacts at another omitted high, where $d$ is its known high crossing count and $\lambda$ is the row's remaining low excess allowance.
 
-The two resulting incidence formulas have 464 and 349 rank choices and 1,075 and 918 nonsingleton masks, respectively. Both formulas are unsatisfiable. This excludes eight marks and leaves at most seven eight-spoke highs at independence twelve and maximum bare degree ten. [Final incidence replay](Order67FourteenHighTwelveEightSpokeIncidence.py)
+The two resulting incidence formulas have 464 and 349 rank choices and 1,075 and 918 nonsingleton masks, respectively. Both formulas are unsatisfiable. Together with the larger-count exclusions, this leaves at most seven eight-spoke highs at independence twelve and maximum bare degree ten. [Final incidence replay](Order67FourteenHighTwelveEightSpokeIncidence.py)
 
 ```powershell
 python -BS Order67FourteenHighMaxTenEightSpokes.py --independence 12
 python -B Order67FourteenHighTwelveEightSpokeIncidence.py bare cadical195
 python -B Order67FourteenHighTwelveEightSpokeIncidence.py triangle glucose42
+```
+
+#### Excluding seven eight-spoke highs at independence twelve and maximum bare degree ten
+
+Keep fourteen highs, ordinary independence twelve and maximum bare degree ten, and suppose exactly seven highs have eight low bare neighbors. The exclusion of $(10,8)$ gives each mark at most one bare high neighbor, and the all-isolate bound supplies at least one leaf. The leaf inequalities above still apply. An XI would require $a+2j\le6$, and a width-six XII would require $a+j\le4$. Thus every leaf uses a width-seven XII with its old mate and five old lows. The high grade is at least $63+E_H$, and the chosen deficit plus omitted shortage is at most seven when the leaf's own one-unit shortage is included.
+
+The census takes each triangle-free graph on the seven nonmarks. It attaches daughters up to automorphisms of that graph and adds the marked bare pairs and isolates. A grade-ten high must be an unmarked root with at least three bare high neighbors, since it has at most seven low spokes. The optimistic leaf screen sets each nonmark's low count to its individual upper bound $\min(7,10-h)$ for high bare degree $h$. Such a change relaxes both the raw grade lower bound and the deficit upper bound. For each possible grade-ten root, the exact rank screen fixes its low count at $10-h$, enumerates all remaining low counts and requires a maximum XII and a terminal at each leaf and each other source of bare degree at least seven.
+
+The last screen requires these rows to coexist with the same bare low masks. When a proposed pair of highs lacks a bare edge and a common bare high neighbor, it requires a common bare low only when the append tests also rule out an ordinary high edge and an ordinary common high neighbor, and the appending high is low-good. Allowing masks and supports that are independent in the bare high graph relaxes the constraints from ordinary high edges. Directed overlap bounds charge every low-good shared entrant to a swap slot or to excess. Thus the common-low screen remains necessary even before choosing the ordinary high extensions.
+
+| Stage | Count |
+|---|---:|
+| High geometries | 167,386 |
+| Passing the optimistic leaf screen | 9,819 |
+| Exact labels tested across rooted cases | 5,357,287 |
+| Locally admissible labels before deduplication | 2,230 |
+| Distinct locally admissible labels | 1,337 |
+| Joint common-low survivors | 0 |
+
+This excludes exactly seven marks. At fourteen highs, independence twelve and maximum bare degree ten, at most six highs have eight low bare neighbors. [Seven-mark replay](Order67FourteenHighMaxTenSevenEightSpokes.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenSevenEightSpokes.py
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
@@ -25568,7 +25591,7 @@ The two explicit four-support incidence assignments record where the earlier scr
 
 **Low adjacency from commuting swaps.** At a chosen leaf terminal let $C$ be its eight old lows, $R$ the five retained lows and $h$ its old high mate. Each of the three discarded lows accounts for exactly one pair of high entrants, with no entrant contacting any other old low. The swaps can therefore be performed in any order. Suppose an outside low $x$ misses both $R$ and $h$. Perform the swaps whose two entrants both miss $x$. For every unswapped pair, $x$ sees an entrant and cannot see that pair's old low, because the entrant's edge to it is bare. Thus $x$ appends after any number $m$ of such swaps. For $m=3$ it gives an independent thirteen. For $m\le2$, that append and its descendants through XII have at most $2n-19$ highs at order $n$ and retain at least $19-n$ old bare neighbors. The respective raw ceilings $54,67,80$ at orders ten, eleven, and twelve all fail their centered floors. It follows that $R$ ordinarily dominates every low outside $C$ that misses $h$.
 
-For any transversal containing the old mate, at most five of the eight old lows miss it, by ordinary independence twelve. If exactly five miss it, those five and the transversal form a maximum twelve. Its centered excess and raw sum force zero off-center excess. The six chosen nonmate highs each have a bare contact into the three discarded lows by common-low coverage, and each discard can have at most two selected contacts. This gives exactly one private pair per discard, so the twelve is a terminal obtainable by the three swaps. An incidence model can therefore require a row whenever its transversal misses five old lows, even if its private pair obligations can be witnessed by another row. [Lean terminal flag and matching normalization](Order67TerminalFlags.lean)
+For any transversal containing the old mate, at most five of the eight old lows miss it, by ordinary independence twelve. If exactly five miss it, those five and the transversal form a maximum twelve. Its centered excess and raw sum force zero off-center excess. The six chosen nonmate highs each have a bare contact into the three discarded lows by common-low coverage, and each discard can have at most two selected contacts. Lean double-counts these six contacts and checks that each entrant sees exactly one old low and each discard sees exactly two entrants. This gives exactly one private pair per discard, so the twelve is a terminal obtainable by the three swaps. An incidence model can therefore require a row whenever its transversal misses five old lows, even if its private pair obligations can be witnessed by another row. [Lean terminal flags, discarded-low witnesses and matching normalization](Order67TerminalFlags.lean)
 
 **Five designated supports are impossible.** Use the minority side of each nonconstant column to orient its bare pair. On five rows the minority has one or two elements, giving fifteen possible column types and $\binom{21}{7}=116280$ labelled multisets. Enforcing distinct supports, directed overlap and a designation using all five rows leaves 5,950 labelled multisets. Up to row permutation there are 83. The same high-pair coverage and entrant-pairing fixed point used for four rows leaves ten incidence profiles. For each profile the exact replay requires all terminal flags determined by five missed old lows, enforces the six- and seven-high residual bounds and counts at least six distinct eligible deficient lows. All ten formulas are unsatisfiable in both GlueCard4 and MiniCard. Thus the fourteen marks require at least six distinct designated supports. [Incidence replay](Order67FourteenHighTwelveSupportCensus.py)
 
@@ -25578,7 +25601,7 @@ For any transversal containing the old mate, at most five of the eight old lows 
 
 **Unrestricted fourteen-mark replay.** The reduction to a pure matching does not depend on the number of supports. At least one eight-spoke high has grade nine, since some vertex attains the maximum bare degree. Its exact twelve chooses seven grade-nine highs. Each of those has one distinct bare high mate outside the chosen set, since every high has eight low spokes and at most one bare high neighbor. These seven bare pairs cover all fourteen highs. To normalize, choose a mark as vertex zero and its mate as one. Orient and order the other six pairs so one witnessed terminal selects their even endpoints. The Lean matching lemma supplies this relabeling without a support-count hypothesis. [Lean matching normalization](Order67TerminalFlags.lean)
 
-The unrestricted model fixes just that one witnessed row. It counts all 53 physical low copies, including zero masks implicitly, and applies the nonmate pair cover, private-pair rows, all terminal flags, directed overlap, both residual bounds and the six distinct deficient-low certificates. Each condition was checked as necessary for a counterexample in this branch. The tracked encoder reproduced the first run's sequence of 450,376 clauses and 15,686 native cardinality constraints on 61,630 variables. GlueCard4 returned UNSAT. A separate MiniCard replay is in progress. The Lean lemmas check the terminal criterion and relabeling, and the whole formula still needs a checked SAT certificate. [Unrestricted incidence replay](Order67FourteenHighTwelveAllLeafExact.py)
+The unrestricted model fixes just that one witnessed row. It counts all 53 physical low copies, including zero masks implicitly, and applies the nonmate pair cover, private-pair rows, all terminal flags, directed overlap, both residual bounds and the six distinct deficient-low certificates. Each condition was checked as necessary for a counterexample in this branch. The tracked encoder reproduced the first run's sequence of 450,376 clauses and 15,686 native cardinality constraints on 61,630 variables. GlueCard4 and MiniCard both returned UNSAT. This excludes fourteen marks. Together with the small- and intermediate-count exclusions, it leaves zero eight-spoke highs at fourteen highs, independence twelve and maximum bare degree nine. Lean checks the terminal criterion, discarded-low accounting and matching relabeling. The whole formula still needs a checked SAT certificate. [Unrestricted incidence replay](Order67FourteenHighTwelveAllLeafExact.py)
 
 ```powershell
 python -B Order67FourteenHighTwelveFourSupports.py
