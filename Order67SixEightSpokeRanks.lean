@@ -180,4 +180,22 @@ theorem leaf_attachments_at_seven_ten_seven_spoke
     tenAttachments = 1 ∧ otherAttachments = 3 ∧ leafPairs = 0 := by
   omega
 
+/-- At one pair and seven T centers, the two endpoint classes have sizes three
+and four. The larger side has at most three incidences with singleton leaves
+and at most four incidences with the sole non-T nonmark. -/
+theorem seven_t_endpoint_class_sizes {small large crossing : Nat}
+    (hCount : small + large = 7) (hMin : 2 ≤ small) (hOrder : small ≤ large)
+    (hSmall : crossing ≤ 3 * small) (hLarge : 3 * large ≤ crossing + 7) :
+    small = 3 ∧ large = 4 := by
+  omega
+
+/-- If the sole non-T nonmark has no T neighbors, the balanced T cut places
+all three singleton attachments on the larger endpoint class. -/
+theorem seven_t_leaf_attachments_of_no_other_neighbors
+    {smallLeaves largeLeaves crossing : Nat}
+    (hSmall : crossing + smallLeaves = 9) (hLarge : crossing + largeLeaves = 12)
+    (hLeaves : smallLeaves + largeLeaves ≤ 3) :
+    smallLeaves = 0 ∧ largeLeaves = 3 := by
+  omega
+
 end Erdos151.Order67
