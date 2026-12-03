@@ -4,7 +4,15 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most seven highs have eight low bare neighbors. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve and maximum bare degree ten, at most seven highs have eight low bare neighbors. At maximum bare degree nine there are at most nine eight-spoke highs or all fourteen. In the latter case the fourteen terminals need at least four distinct high supports. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+
+### Choosing a counterexample with fewer triangles
+
+If a counterexample exists at order 67, choose one at that order with the fewest triangles. A set of signed triangle-supported edges is admissible when every triangle touching a signed edge contains a positive and a negative edge. Delete the negative edges. Each affected triangle contains a retained positive edge that has become bare. All previous bare edges remain, and unaffected triangles are unchanged. Safety transfers from the trimmed graph to the host. A nonempty admissible signing would therefore contradict the choice of counterexample. [Simultaneous edge deletion](https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85#file-k4-triangle-kernel-md)
+
+Each nontrivial component of a vertex link must contain an odd cycle. If it were bipartite, sign the spokes to its two sides differently. Every triangle touching these spokes would contain one spoke of each sign. The links are triangle-free, so any nonempty component after removing isolates needs at least five vertices. A vertex of bare degree at least nine has at most four other neighbors, since its ordinary degree is at most thirteen. It follows that every edge incident to such a vertex is bare. The argument applies to a representative chosen across all counterexamples at the order. Its high count can differ from the starting graph. [Lean trimming and purity](Order67LinkTrimming.lean)
+
+An impure vertex of bare degree eight has exactly five nonbare neighbors and they induce a five-cycle. Each of its five supported spokes is in exactly two triangles. Suppose two impure vertices $u,v$ of bare degree eight were joined by a supported edge. In the link cycle at $u$, the five triangles through $u$ form a cycle of triangles joined by shared spokes. The analogous cycle at $v$ meets it in the two triangles through $uv$, joined by that shared spoke. Removing the shared spoke from each cycle leaves two four-edge paths between those two triangles, with disjoint interiors. Sign the eight spokes on the resulting even cycle alternately. Every touched triangle contains both signs because each signed spoke has exactly its two incident triangles on the cycle. This is an admissible signing, a contradiction. Thus every nonbare neighbor of an impure vertex of bare degree eight has bare degree at most seven.
 
 ## Inputs from the written frontier
 
@@ -25419,6 +25427,16 @@ Apply the eight-mark incidence constraints to these graphs with their exact labe
 
 ```powershell
 python -B Order67FourteenHighTwelveElevenDegreeNine.py glucose42
+```
+
+**Ten eight-spoke highs.** At least one mark is a leaf, so at most one is an isolate. The four nonmarks induce a triangle-free bare high graph. Enumerate that graph up to isomorphism, the daughter counts up to its automorphisms, and the number of paired leaves. The normalized census has 2,050 geometries. At each one the nonmark low counts lie between $\max(0,6-h)$ and $\min(7,9-h)$, where $h$ is the bare high degree. Testing the upper label relaxes every grade lower bound and selected-deficit upper bound. At each leaf, the exact XII requires an independent seven-high support that contains its mate, has grade sum at least $63$ plus extra high crossings, and spends at most six units on selected deficit and centered high shortage. After this test and the rank-domain bounds, 25 geometries remain.
+
+Enumerate their 6,208 exact labels. Require a maximum XII row, a row at each leaf, and one at every nonmark of grade at least seven. This leaves 34 labels. Simultaneous row overlap and common-low coverage leave 23, all without an isolated mark. Every extra ordinary high edge would therefore join two nonmarks. At its endpoints the high-append test must permit a high append. If either endpoint excludes a low append, the edge must have a triangle witness among the highs. Reject triangles that contain a bare edge and reject $K_4$. Test terminal ranks and common-low coverage in each surviving ordinary high graph. In all 23 labels its sole surviving extension is the bare graph itself.
+
+Use physical low multiplicities as in the eight-mark incidence test. A low-good entrant in a full-growth row requires a discarded-low mask recording its bare contact. If at most one entrant lacks low goodness, each removed low is recorded because each full-growth move replaces it by two entrants. In that case the row requires exactly one discarded mask copy per move and the retained-low budget applies. With two or more entrants lacking low goodness, the recorded copies give a lower bound on discarded lows, so use only their upper capacity and the witnesses at low-good entrants. Glucose rejects all 23 incidence formulas. At maximum bare degree nine and ordinary independence twelve, there are at most nine eight-spoke highs or all fourteen. [Ten-mark census and incidence replay](Order67FourteenHighTwelveTenDegreeNine.py)
+
+```powershell
+python -B Order67FourteenHighTwelveTenDegreeNine.py glucose42
 ```
 
 **All fourteen eight-spoke highs have grade nine.** Choose one exact twelve at each mark. Its seven high choices pick one endpoint from every bare pair, including the mate of the mark itself. A chosen nonmate high shares exactly one bare low with the mark. Its own swap supplies one shared low because it is pure. All three discarded lows have exactly two chosen high contacts, namely their own two distinct entrants, since the terminal has zero noncenter excess. No retained low has a chosen high contact.

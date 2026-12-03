@@ -4,6 +4,12 @@ Started 30 November 2026
 
 This log records sources for the K₄-free case of Erdős Problem 151. The conjecture asks whether every such graph on n vertices has a set of at least H(n) vertices that contains no maximal clique of size two or more. Here H(n) is the independent-set size guaranteed in every triangle-free graph on n vertices.
 
+## Diameter-two and triangle-minimal counterexamples
+
+The upstream reduction merged on 2 December 2026. It separates two numerical Ramsey hypotheses from a graph hypothesis that combines diameter two, separator bounds, and witnesses after deletion of a triangle-supported edge. The accompanying research note gives a simultaneous deletion argument. If some triangle-supported edges receive two signs so that every triangle they touch contains both signs, deleting the first sign makes each touched triangle contain a bare edge of the second sign. Safety in the trimmed graph then transfers to the host. [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/171823) · [Triangle-kernel argument and exact checks](https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85#file-k4-triangle-kernel-md)
+
+The 18-vertex equality example in the same archive separates single-edge deletion from simultaneous deletion. Every individual supported-edge deletion increases its maximum safe-set size. Deleting a suitable group of four edges preserves that size and gives a triangle-free graph. The example disconfirms an unrestricted single-edge descent. [Equality example and verification](https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85#file-witness18-py)
+
 ## Order 53 and Ramsey data
 
 ### SanskarX10 and contributors · Partial progress on the K₄-free case of Erdős Problem 151 (2026)

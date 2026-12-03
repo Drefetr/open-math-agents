@@ -97,11 +97,19 @@ def incidence_formula(record, extra=()):
         if not row.full_growth:
             continue
         discarded = [k for k in incident[mark] if admitted & (1 << k) and choices.masks[k] & row.support]
-        exactly([x for k in discarded for x in copies[k]], row.slots, option)
-        for entrant in vertices(row.support & ~bare[mark]):
+        discarded_copies = [x for k in discarded for x in copies[k]]
+        entrants = row.support & ~bare[mark]
+        # Each removed low sees two entrants. With at most one weak entrant,
+        # at least one contact of every removed low is bare and recorded here.
+        few_weak_entrants = (entrants & ~choices.low_good).bit_count() <= 1
+        if few_weak_entrants:
+            exactly(discarded_copies, row.slots, option)
+        else:
+            at_most(discarded_copies, row.slots, option)
+        for entrant in vertices(entrants & choices.low_good):
             witnesses = [copies[k][0] for k in discarded if choices.masks[k] & (1 << entrant)]
             clauses.append([-option, *witnesses])
-        if row.low_excess > 1:
+        if row.low_excess > 1 or not few_weak_entrants:
             continue
         for peer in range(14):
             if peer == mark or row.support & (1 << peer):
