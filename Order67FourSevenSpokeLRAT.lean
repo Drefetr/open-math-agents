@@ -55,6 +55,8 @@ private def sevenMarkProfiles : List (String × Nat) := [("geometry", 22), ("six
 
 private def eightMarkProfiles : List (String × Nat) := [("geometry", 35), ("width-seven", 1)]
 
+private def nineMarkProfiles : List (String × Nat) := [("geometry", 51)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
@@ -62,7 +64,8 @@ def main (args : List String) : IO Unit := do
     | ["--six", folder] => pure (folder, sixMarkProfiles)
     | ["--seven", folder] => pure (folder, sevenMarkProfiles)
     | ["--eight", folder] => pure (folder, eightMarkProfiles)
-    | _ => throw (IO.userError "Expected [--five | --six | --seven | --eight] certificate-directory")
+    | ["--nine", folder] => pure (folder, nineMarkProfiles)
+    | _ => throw (IO.userError "Expected an optional mark-count flag and a certificate directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
   for (name, count) in profiles do

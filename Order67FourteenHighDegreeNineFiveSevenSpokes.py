@@ -25,11 +25,12 @@ GEOMETRIES = {
 
 
 class ElevenMarkIncidence(Projection):
-    def __init__(self, geometry, *, mark_count, reserve):
+    def __init__(self, geometry, *, mark_count, reserve, low_limit=None):
         self.marks = HIGHS[:mark_count]
         self.others = HIGHS[mark_count:]
         self.incidence_count = 7 - reserve
-        self.lows = tuple(range(mark_count * self.incidence_count))
+        slots = mark_count * self.incidence_count
+        self.lows = tuple(range(slots if low_limit is None else min(slots, low_limit)))
         self.clauses = []
         self.cardinality = []
         self.variables = IDPool()
