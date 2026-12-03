@@ -1,4 +1,4 @@
-"""Exclude nine or ten eight-spoke highs at independence twelve and maximum bare degree nine."""
+"""Replay the eight-, nine- and ten-mark incidence tests at maximum bare degree nine."""
 
 import argparse
 from collections import Counter
@@ -19,7 +19,12 @@ from Order67TerminalScreen import vertices
 
 
 # Geometries, narrowed geometries, exact labels tested, local labels, coverage labels, isolated labels.
-EXPECTED = {9: (8400, 79, 77312, 152, 43, 2), 10: (2050, 25, 6208, 34, 23, 0)}
+EXPECTED = {
+    8: (33175, 282, 1088000, 1024, 165, 0),
+    9: (8400, 79, 77312, 152, 43, 2),
+    10: (2050, 25, 6208, 34, 23, 0),
+}
+EIGHT_MARK_SURVIVOR = ((6, 9, 17, 34, 36, 24), (0,) * 6, 4, 0, (7,) * 6)
 
 
 def geometries(marks=10):
@@ -129,18 +134,26 @@ def ordinary_extensions(record):
         yield tuple(ordinary)
 
 
-def replay_ranks(workers, marks=10):
+def collect_rank_cases(marks, evaluate):
     counts, labels = Counter(), set()
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        for local_counts, local_labels in pool.map(rank_batch, chunks(geometries(marks), 48)):
-            counts.update(local_counts)
-            labels.update(local_labels)
-        ranked = sorted(labels)
-        survivors = tuple(record for record, passed in
-                          zip(ranked, pool.map(passes_coverage, ranked), strict=True) if passed)
-    print('Rank census:', dict(counts), 'local:', len(labels), 'coverage:', len(survivors), flush=True)
+    for local_counts, local_labels in evaluate(rank_batch, chunks(geometries(marks), 48)):
+        counts.update(local_counts)
+        labels.update(local_labels)
+    ranked = sorted(labels)
+    survivors = tuple(record for record, passed in
+                      zip(ranked, evaluate(passes_coverage, ranked), strict=True) if passed)
+    return counts, len(labels), survivors
+
+
+def replay_ranks(workers, marks=10):
+    if workers == 1:
+        counts, local_count, survivors = collect_rank_cases(marks, map)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            counts, local_count, survivors = collect_rank_cases(marks, pool.map)
+    print('Rank census:', dict(counts), 'local:', local_count, 'coverage:', len(survivors), flush=True)
     census = (counts['geometries'], counts['narrowed'], counts['exact labels tested'],
-              len(labels), len(survivors), sum(record[3] for record in survivors))
+              local_count, len(survivors), sum(record[3] for record in survivors))
     if census != EXPECTED[marks]:
         raise ValueError(f'Unexpected {marks}-mark rank census: {census}')
     for record in survivors:
@@ -153,7 +166,7 @@ def replay_ranks(workers, marks=10):
     return survivors
 
 
-def refute(index, record, backend):
+def refute(index, record, backend, *, expect_projection=False):
     with Solver(name=backend) as solver:
         native_at_most = solver.add_atmost if backend == 'minicard' else None
         clauses, variables, choices, masks = incidence_formula(record, native_at_most=native_at_most)
@@ -161,9 +174,10 @@ def refute(index, record, backend):
               variables, len(clauses), choices, masks, flush=True)
         solver.append_formula(clauses)
         clauses.clear()
-        if solver.solve():
-            raise ValueError(f'{backend} found an incidence projection for case {index}: {record}')
-    print(f'Case {index}: {backend} UNSAT', flush=True)
+        feasible = solver.solve()
+        if feasible != expect_projection:
+            raise ValueError(f'{backend} gave unexpected incidence feasibility for case {index}: {record}, {feasible}')
+    print(f'Case {index}: {backend} {"SAT" if feasible else "UNSAT"}', flush=True)
 
 
 def main():
@@ -177,11 +191,13 @@ def main():
     if args.case is not None and not 1 <= args.case <= EXPECTED[args.marks][4]:
         parser.error(f'case must be between 1 and {EXPECTED[args.marks][4]}')
     survivors = replay_ranks(args.workers, args.marks)
+    if args.marks == 8 and survivors[128] != EIGHT_MARK_SURVIVOR:
+        raise ValueError('Unexpected index for the eight-mark cycle projection')
     if args.ranks_only:
         return
     for index, record in enumerate(survivors, 1):
         if args.case is None or args.case == index:
-            refute(index, record, args.solver)
+            refute(index, record, args.solver, expect_projection=args.marks == 8 and index == 129)
 
 
 if __name__ == '__main__':
