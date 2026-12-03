@@ -1,4 +1,4 @@
-"""Exclude ten eight-spoke highs at independence twelve and maximum bare degree nine."""
+"""Exclude nine or ten eight-spoke highs at independence twelve and maximum bare degree nine."""
 
 import argparse
 from collections import Counter
@@ -16,6 +16,10 @@ from Order67FourteenHighSixXSevenUsedGradeTen import triangle_free_atlas
 from Order67FourteenHighThirteenDegreeNineManyEight import compositions, support_rows
 from Order67FourteenHighTwelveEightSpokeIncidence import incidence_formula
 from Order67TerminalScreen import vertices
+
+
+# Geometries, narrowed geometries, exact labels tested, local labels, coverage labels, isolated labels.
+EXPECTED = {9: (8400, 79, 77312, 152, 43, 2), 10: (2050, 25, 6208, 34, 23, 0)}
 
 
 def geometries(marks=10):
@@ -125,24 +129,23 @@ def ordinary_extensions(record):
         yield tuple(ordinary)
 
 
-def replay_ranks(workers):
+def replay_ranks(workers, marks=10):
     counts, labels = Counter(), set()
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for local_counts, local_labels in pool.map(rank_batch, chunks(geometries(), 48)):
+        for local_counts, local_labels in pool.map(rank_batch, chunks(geometries(marks), 48)):
             counts.update(local_counts)
             labels.update(local_labels)
         ranked = sorted(labels)
         survivors = tuple(record for record, passed in
                           zip(ranked, pool.map(passes_coverage, ranked), strict=True) if passed)
     print('Rank census:', dict(counts), 'local:', len(labels), 'coverage:', len(survivors), flush=True)
-    if (counts['geometries'], counts['narrowed'], counts['exact labels tested'],
-            len(labels), len(survivors)) != (2050, 25, 6208, 34, 23):
-        raise ValueError('Unexpected ten-mark rank census')
+    census = (counts['geometries'], counts['narrowed'], counts['exact labels tested'],
+              len(labels), len(survivors), sum(record[3] for record in survivors))
+    if census != EXPECTED[marks]:
+        raise ValueError(f'Unexpected {marks}-mark rank census: {census}')
     for record in survivors:
         graph, attached, pairs, isolated, _ = record
-        if isolated:
-            raise ValueError(f'An isolated eight-spoke mark survived: {record}')
-        bare = explicit_adjacency(graph, attached, pairs)
+        bare = explicit_adjacency(graph, attached, pairs) + (0,) * isolated
         possible = tuple(ordinary for ordinary in ordinary_extensions(record)
                          if overlap_search(record, independence=12, coverage=True, ordinary_adj=ordinary)[0])
         if possible != (bare,):
@@ -151,9 +154,12 @@ def replay_ranks(workers):
 
 
 def refute(index, record, backend):
-    clauses, variables, choices, masks = incidence_formula(record)
-    print(f'Case {index} variables, clauses, rows, masks:', variables, len(clauses), choices, masks, flush=True)
-    with Solver(name=backend, bootstrap_with=clauses) as solver:
+    with Solver(name=backend) as solver:
+        native_at_most = solver.add_atmost if backend == 'minicard' else None
+        clauses, variables, choices, masks = incidence_formula(record, native_at_most=native_at_most)
+        print(f'Case {index} variables, clauses, rows, masks:',
+              variables, len(clauses), choices, masks, flush=True)
+        solver.append_formula(clauses)
         clauses.clear()
         if solver.solve():
             raise ValueError(f'{backend} found an incidence projection for case {index}: {record}')
@@ -162,12 +168,15 @@ def refute(index, record, backend):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('solver', nargs='?', choices=('cadical195', 'glucose42'), default='glucose42')
-    parser.add_argument('--case', type=int, choices=range(1, 24))
+    parser.add_argument('solver', nargs='?', choices=('cadical195', 'glucose42', 'minicard'), default='glucose42')
+    parser.add_argument('--marks', type=int, choices=EXPECTED, default=10)
+    parser.add_argument('--case', type=int)
     parser.add_argument('--workers', type=int, choices=range(1, 5), default=2)
     parser.add_argument('--ranks-only', action='store_true')
     args = parser.parse_args()
-    survivors = replay_ranks(args.workers)
+    if args.case is not None and not 1 <= args.case <= EXPECTED[args.marks][4]:
+        parser.error(f'case must be between 1 and {EXPECTED[args.marks][4]}')
+    survivors = replay_ranks(args.workers, args.marks)
     if args.ranks_only:
         return
     for index, record in enumerate(survivors, 1):

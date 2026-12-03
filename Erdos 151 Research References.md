@@ -10,6 +10,10 @@ The upstream reduction merged on 2 December 2026. It separates two numerical Ram
 
 The 18-vertex equality example in the same archive separates single-edge deletion from simultaneous deletion. Every individual supported-edge deletion increases its maximum safe-set size. Deleting a suitable group of four edges preserves that size and gives a triangle-free graph. The example disconfirms an unrestricted single-edge descent. [Equality example and verification](https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85#file-witness18-py)
 
+### Triangle-Ramsey subgraphs at order 67
+
+Bikov proves that an edge-minimal $K_4$-free graph Ramsey for the triangle under two edge colors has minimum degree at least eight. Bikov and Nenov give the order lower bound of 21. The order-67 argument uses these with Goedgebeur and Radziszowski's lower bound of 334 edges in a triangle-free 67-vertex graph of independence at most thirteen. This forces a triangle-Ramsey subgraph on lows whenever the ordinary and bare edge budgets exclude the two triangle-free comparison graphs. [Bikov, Theorem 8.2](https://arxiv.org/pdf/1604.03716) · [Bikov–Nenov, Theorem 1.2](https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf) · [Goedgebeur–Radziszowski, Table 10](https://www.cs.rit.edu/~spr/PUBL/e3k12.pdf) · [Order-67 proof](<Erdos 151 Order 67 Proof.md#a-triangle-ramsey-core-lies-among-the-lows>)
+
 ## Order 53 and Ramsey data
 
 ### SanskarX10 and contributors · Partial progress on the K₄-free case of Erdős Problem 151 (2026)

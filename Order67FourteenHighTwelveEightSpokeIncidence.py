@@ -20,7 +20,7 @@ EXPECTED = {
 }
 
 
-def incidence_formula(record, extra=()):
+def incidence_formula(record, extra=(), *, native_at_most=None):
     graph, attached, pairs, isolates, low_degrees = record
     bare = explicit_adjacency(graph, attached, pairs) + (0,) * isolates
     low_degrees += (8,) * (14 - len(low_degrees))
@@ -39,12 +39,27 @@ def incidence_formula(record, extra=()):
     clauses = []
 
     def at_most(literals, bound, option=None):
+        if bound < 0:
+            clauses.append([] if option is None else [-option])
+            return
         if len(literals) <= bound:
+            return
+        if native_at_most is not None:
+            if option is None:
+                native_at_most(literals, bound)
+            else:
+                # The repeated guard raises the sum only when this row is active.
+                size = len(literals)
+                native_at_most(literals + [option] * (size - bound), size)
             return
         encoding = CardEnc.atmost(literals, bound, vpool=pool).clauses
         clauses.extend(encoding if option is None else ([-option, *row] for row in encoding))
 
     def exactly(literals, bound, option=None):
+        if native_at_most is not None:
+            at_most(literals, bound, option)
+            at_most([-x for x in literals], len(literals) - bound, option)
+            return
         encoding = CardEnc.equals(literals, bound, vpool=pool).clauses
         clauses.extend(encoding if option is None else ([-option, *row] for row in encoding))
 

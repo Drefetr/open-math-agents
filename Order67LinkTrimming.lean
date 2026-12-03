@@ -213,4 +213,31 @@ theorem exists_counterexample_with_pure_highs {k : ℕ}
         Erdos151.Pack_Clique151Pivot_good_neighborhood G hG u⟩
     omega
 
+/-- Core neighbors supported by ambient triangles are disjoint from the ambient bare neighbors. -/
+theorem bareDegree_add_supported_degree_le (C : SimpleGraph (Fin n)) (u : Fin n)
+    (hCore : ∀ v, C.Adj u v → G.Adj u v ∧ ¬ Bare G u v) :
+    bareDegree G u + C.degree u ≤ G.degree u := by
+  classical
+  let B := univ.filter (Bare G u)
+  let N := C.neighborFinset u
+  have hDisj : Disjoint B N := by
+    apply Finset.disjoint_left.mpr
+    intro v hB hN
+    exact (hCore v ((C.mem_neighborFinset u v).mp hN)).2 (mem_filter.mp hB).2
+  have hSub : B ∪ N ⊆ G.neighborFinset u := by
+    intro v hv
+    apply (G.mem_neighborFinset u v).mpr
+    rcases mem_union.mp hv with hB | hN
+    · exact (mem_filter.mp hB).2.1
+    · exact (hCore v ((C.mem_neighborFinset u v).mp hN)).1
+  have hCount := card_le_card hSub
+  rw [card_union_of_disjoint hDisj, G.card_neighborFinset_eq_degree] at hCount
+  simpa [B, N, bareDegree, C.card_neighborFinset_eq_degree] using hCount
+
+theorem core_vertex_is_low_of_degree_bound (C : SimpleGraph (Fin n)) (u : Fin n)
+    (hCore : ∀ v, C.Adj u v → G.Adj u v ∧ ¬ Bare G u v)
+    (hMin : 8 ≤ C.degree u) (hMax : G.degree u ≤ 13) : bareDegree G u ≤ 5 := by
+  have hCount := bareDegree_add_supported_degree_le C u hCore
+  omega
+
 end Erdos151.Order67
