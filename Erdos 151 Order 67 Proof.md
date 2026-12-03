@@ -24345,6 +24345,33 @@ For each pair of triples their cut has size $4+e$ in both directions, where $e$ 
 
 Thus five marks have no bare pair and at most one isolate. Mates have at most three daughters, or at most two if the isolate is present.
 
+##### Two double mates at one isolate without a pair
+
+Let the double mates be $A,B$ and let $J$ be the isolate. At either daughter's XI the chosen peer leaf would have to belong to the other mate. The source's sister has one crossing from its own mate, but the other mate's second daughter has none because her sister is chosen. Together with the omitted isolate the shortage is five, beyond cap eight after four basic nonmark deficits. Thus all leaves use XII. A three-nonmark XII would choose the source's sister, so each leaf uses four nonmarks with $J$ and both daughters of the other mate.
+
+At a maximum of four or five marks, the chosen marks include at least one daughter of each mate. Thus the chosen nonmarks are unattached and $\tau=0$. With four marks the excess allowance is zero and with five it is $3-\delta-\sigma_W$. The raw floor requires at least three nonmark choices in either case. When one daughter is omitted, her sister represents the same root by symmetry. Test both kinds of omitted mark, as well as choosing all five.
+
+At a leaf let $h$ be the high-degree sum on its four nonmark choices. Both daughters of the chosen mate consume crossings, while the two chosen daughters supply the same number to the other mate. Thus omitted nonmark crossings sum to $h$. The nonmark grade sum is $28+h-\delta$ and must reach $37$ plus the omitted-nonmark excess $h-10+\sigma_W$. The resulting allowance is $1-\delta-\sigma_W$.
+
+| Stage | Count |
+|---|---:|
+| Double-mate placements up to nonmark automorphisms | 41,085 |
+| Geometries allowing both attached XII rows | 741 |
+| Maximum roots for those geometries | 5,534 |
+| Roots admitting overlap with each leaf | 4,010 |
+| Roots admitting a joint optimistic leaf family | 2,536 |
+| Geometries containing those roots | 551 |
+| Refined geometries still allowing grade ten | 3 |
+| Exact local labels | 21 |
+| Exact root and label pairs | 29 |
+| Exact root and label pairs admitting a joint terminal family | 0 |
+
+Use both allowed full XII ranks at exact $T$, and generic ranks at the isolate. The local label search groups maxima of the same geometry. It then restores each fixed root and checks the directed overlaps with all required terminals. This excludes two double mates with one isolate and no pair. [Two-double-mate replay](Order67FourteenHighMaxTenFiveSpokesTwoDoubleMates.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenFiveSpokesTwoDoubleMates.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
