@@ -1,0 +1,1085 @@
+{
+  "evidence_kind": "computational_replay_and_differential_coverage_audit",
+  "inputs": [
+    {
+      "bytes": 7828,
+      "git_blob_sha1": "0761c162eef198c4525db0cd8fb16e3d7a1137da",
+      "path": "Order67ElevenAnchorCheck.py",
+      "sha256": "9d2ac6a909b74366f9423036721112404813277930b0c5dcf6e43121ecbf1461"
+    },
+    {
+      "bytes": 4604,
+      "git_blob_sha1": "2c6b57aa3b88402ebe9e8bc982dd42ba096289b8",
+      "path": "Order67FiveHighCheck.py",
+      "sha256": "e453e36c81076b96ab5b1b4efceea06d5cb0f5730a1c65b0d3956453bd90a76b"
+    },
+    {
+      "bytes": 2004,
+      "git_blob_sha1": "52c4619bd6959164e1af204e33997e77885bd2b4",
+      "path": "Order67FourHighCheck.py",
+      "sha256": "095b224aba9ac5623182de7b75d3f1d0411506c355cead407a2af86574d2e984"
+    },
+    {
+      "bytes": 7255,
+      "git_blob_sha1": "9823dc236e15353219b54639767662e431d2be78",
+      "path": "Order67PackingCheck.py",
+      "sha256": "efebb68b65b72d00e37e550ddbaee9dc1bbd1c5c635b4ae666684a093068b3c1"
+    },
+    {
+      "bytes": 4288,
+      "git_blob_sha1": "acd2a492af6d6cebac5adb7d7cac969f5a2c90b0",
+      "path": "Order67SaturatedCheck.py",
+      "sha256": "e0f50cb24fe5cd4e8b4148a0ef3222d1cc9c45beedfe5980d7242078664863c5"
+    },
+    {
+      "bytes": 2821,
+      "git_blob_sha1": "4f3271cf2f980fb11784b76bbca905bfa9bdf8ce",
+      "path": "Order67SevenHighCheck.py",
+      "sha256": "8dd4c2ec72a5fdb42c8bf89094ec490b55e0d99616f5162371a1bd4c993ac5a7"
+    },
+    {
+      "bytes": 3258,
+      "git_blob_sha1": "beed37b4b74e694507a61476b5e941fc0ef2480f",
+      "path": "Order67SixHighCheck.py",
+      "sha256": "fe00bfe4e380ccad353fc1a6a9f53111d4f6a9d40192d3e0becf41131b5d7b45"
+    },
+    {
+      "bytes": 7071,
+      "git_blob_sha1": "ad1674ad76ebd21bfc4f50c96dcd0cb6e28c3c59",
+      "path": "Order67ThreeHighCheck.py",
+      "sha256": "a070cc3d0e41671a72894f9f129dda4ddf3a29a6fa5c983bb7b03734ce725ac1"
+    }
+  ],
+  "is_lean_certificate": false,
+  "local_scan": {
+    "original_main_passed": true,
+    "profiles": [
+      {
+        "credit": 2,
+        "edges": 7,
+        "effective_sum": 71,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 4,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          1,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 5
+      },
+      {
+        "credit": 0,
+        "edges": 4,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          3,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 5
+      },
+      {
+        "credit": 2,
+        "edges": 5,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          1,
+          9
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 0,
+        "vertices": 5
+      },
+      {
+        "credit": 3,
+        "edges": 7,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          1,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 7,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          0,
+          2,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 7,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          1,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 3,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 7,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 6
+      },
+      {
+        "credit": 0,
+        "edges": 7,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          5,
+          6
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 8,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          1,
+          8
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 8,
+        "effective_sum": 72,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 2,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          0,
+          10
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 4
+      },
+      {
+        "credit": 0,
+        "edges": 2,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          2,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 4
+      },
+      {
+        "credit": 2,
+        "edges": 3,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          0,
+          10
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 0,
+        "vertices": 4
+      },
+      {
+        "credit": 0,
+        "edges": 3,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          2,
+          9
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 0,
+        "vertices": 4
+      },
+      {
+        "credit": 2,
+        "edges": 4,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          0,
+          1,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 5
+      },
+      {
+        "credit": 4,
+        "edges": 4,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 6,
+        "vertices": 5
+      },
+      {
+        "credit": 2,
+        "edges": 4,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          2,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 5,
+        "vertices": 5
+      },
+      {
+        "credit": 0,
+        "edges": 4,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          4,
+          7
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 4,
+        "vertices": 5
+      },
+      {
+        "credit": 2,
+        "edges": 5,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          0,
+          1,
+          9
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 0,
+        "vertices": 5
+      },
+      {
+        "credit": 4,
+        "edges": 5,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 1,
+        "private_group_histogram": [
+          0,
+          2,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 4,
+        "vertices": 5
+      },
+      {
+        "credit": 2,
+        "edges": 5,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          2,
+          8
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 3,
+        "vertices": 5
+      },
+      {
+        "credit": 0,
+        "edges": 5,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          4,
+          7
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 2,
+        "vertices": 5
+      },
+      {
+        "credit": 4,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 2,
+        "vertices": 5
+      },
+      {
+        "credit": 2,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          2,
+          8
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 1,
+        "vertices": 5
+      },
+      {
+        "credit": 0,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          4,
+          7
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 0,
+        "vertices": 5
+      },
+      {
+        "credit": 4,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 2,
+        "slack": 0,
+        "vertices": 5
+      },
+      {
+        "credit": 3,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          3,
+          0,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          2,
+          7
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 0,
+        "edges": 6,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          6,
+          5
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 4,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          2,
+          0,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 2,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          1,
+          1,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 4,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          0,
+          3,
+          7
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 3,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          3,
+          0,
+          8
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 7,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          2,
+          7
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 6,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 5,
+        "vertices": 6
+      },
+      {
+        "credit": 0,
+        "edges": 7,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          6,
+          5
+        ],
+        "residual_classes_scanned": 1,
+        "slack": 4,
+        "vertices": 6
+      },
+      {
+        "credit": 4,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          2,
+          0,
+          0,
+          9
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          1,
+          1,
+          8
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 2,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          0,
+          3,
+          7
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          3,
+          0,
+          8
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 5,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          2,
+          7
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 4,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 3,
+        "vertices": 6
+      },
+      {
+        "credit": 0,
+        "edges": 8,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          6,
+          5
+        ],
+        "residual_classes_scanned": 3,
+        "slack": 2,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 9,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          1,
+          1,
+          1,
+          8
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 9,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          3,
+          0,
+          8
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 3,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 9,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          2,
+          7
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 2,
+        "vertices": 6
+      },
+      {
+        "credit": 1,
+        "edges": 9,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 0,
+        "edges": 9,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          0,
+          6,
+          5
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 0,
+        "vertices": 6
+      },
+      {
+        "credit": 3,
+        "edges": 10,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          3,
+          0,
+          8
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 1,
+        "vertices": 6
+      },
+      {
+        "credit": 2,
+        "edges": 10,
+        "effective_sum": 73,
+        "local_survivor_occurrences": 0,
+        "private_group_histogram": [
+          0,
+          2,
+          2,
+          7
+        ],
+        "residual_classes_scanned": 4,
+        "slack": 0,
+        "vertices": 6
+      }
+    ],
+    "survivors": [
+      [
+        73,
+        5,
+        5,
+        [
+          0,
+          2,
+          0,
+          9
+        ],
+        [
+          31,
+          31
+        ],
+        45,
+        45
+      ]
+    ]
+  },
+  "mathematical_status": {
+    "at_most_thirteen_high_theorem": "not proved by this audit",
+    "external_catalogue_files_used": [],
+    "graph_to_numerical_profile_soundness": "not certified by this audit",
+    "last_survivor": "requires the graph-level erase-two/add-five lemma",
+    "ordinary_link_and_private_group_pruning_soundness": "not certified by this audit",
+    "residual_canonicalization": "exhaustively cross-checked at the listed ranges"
+  },
+  "pinned_commit": "bd98292575188b4356e04fbd81075f715d67d508",
+  "pinned_repository": "Drefetr/open-math-agents",
+  "profile_enumeration": {
+    "count": 52,
+    "effective_sum_counts": {
+      "71": 1,
+      "72": 10,
+      "73": 41
+    },
+    "exact_match": true,
+    "reference_method": "independent_histogram_enumeration"
+  },
+  "residual_coverage": {
+    "all_labelled_graphs_tested": 33856,
+    "fault_detection": [
+      {
+        "check": "omitting_a_residual_representative",
+        "rejected": true
+      },
+      {
+        "check": "duplicating_a_residual_isomorphism_class",
+        "rejected": true
+      }
+    ],
+    "method": "all labelled edge masks versus expanded canonical-representative orbits",
+    "orders": [
+      4,
+      5,
+      6
+    ],
+    "property": "K4-free and no independent triple",
+    "ranges": [
+      {
+        "edges": 2,
+        "isomorphism_class_count": 1,
+        "labelled_graph_count": 3,
+        "orbits": [
+          {
+            "canonical_edge_mask": 12,
+            "orbit_size": 3
+          }
+        ],
+        "vertices": 4
+      },
+      {
+        "edges": 3,
+        "isomorphism_class_count": 2,
+        "labelled_graph_count": 16,
+        "orbits": [
+          {
+            "canonical_edge_mask": 11,
+            "orbit_size": 4
+          },
+          {
+            "canonical_edge_mask": 13,
+            "orbit_size": 12
+          }
+        ],
+        "vertices": 4
+      },
+      {
+        "edges": 4,
+        "isomorphism_class_count": 1,
+        "labelled_graph_count": 10,
+        "orbits": [
+          {
+            "canonical_edge_mask": 184,
+            "orbit_size": 10
+          }
+        ],
+        "vertices": 5
+      },
+      {
+        "edges": 5,
+        "isomorphism_class_count": 2,
+        "labelled_graph_count": 72,
+        "orbits": [
+          {
+            "canonical_edge_mask": 185,
+            "orbit_size": 60
+          },
+          {
+            "canonical_edge_mask": 220,
+            "orbit_size": 12
+          }
+        ],
+        "vertices": 5
+      },
+      {
+        "edges": 6,
+        "isomorphism_class_count": 3,
+        "labelled_graph_count": 135,
+        "orbits": [
+          {
+            "canonical_edge_mask": 187,
+            "orbit_size": 60
+          },
+          {
+            "canonical_edge_mask": 207,
+            "orbit_size": 15
+          },
+          {
+            "canonical_edge_mask": 221,
+            "orbit_size": 60
+          }
+        ],
+        "vertices": 5
+      },
+      {
+        "edges": 7,
+        "isomorphism_class_count": 2,
+        "labelled_graph_count": 90,
+        "orbits": [
+          {
+            "canonical_edge_mask": 223,
+            "orbit_size": 60
+          },
+          {
+            "canonical_edge_mask": 254,
+            "orbit_size": 30
+          }
+        ],
+        "vertices": 5
+      },
+      {
+        "edges": 6,
+        "isomorphism_class_count": 1,
+        "labelled_graph_count": 10,
+        "orbits": [
+          {
+            "canonical_edge_mask": 5905,
+            "orbit_size": 10
+          }
+        ],
+        "vertices": 6
+      },
+      {
+        "edges": 7,
+        "isomorphism_class_count": 1,
+        "labelled_graph_count": 90,
+        "orbits": [
+          {
+            "canonical_edge_mask": 5907,
+            "orbit_size": 90
+          }
+        ],
+        "vertices": 6
+      },
+      {
+        "edges": 8,
+        "isomorphism_class_count": 3,
+        "labelled_graph_count": 540,
+        "orbits": [
+          {
+            "canonical_edge_mask": 5911,
+            "orbit_size": 180
+          },
+          {
+            "canonical_edge_mask": 5941,
+            "orbit_size": 180
+          },
+          {
+            "canonical_edge_mask": 5948,
+            "orbit_size": 180
+          }
+        ],
+        "vertices": 6
+      },
+      {
+        "edges": 9,
+        "isomorphism_class_count": 4,
+        "labelled_graph_count": 1140,
+        "orbits": [
+          {
+            "canonical_edge_mask": 5943,
+            "orbit_size": 360
+          },
+          {
+            "canonical_edge_mask": 5949,
+            "orbit_size": 360
+          },
+          {
+            "canonical_edge_mask": 6010,
+            "orbit_size": 360
+          },
+          {
+            "canonical_edge_mask": 7100,
+            "orbit_size": 60
+          }
+        ],
+        "vertices": 6
+      },
+      {
+        "edges": 10,
+        "isomorphism_class_count": 4,
+        "labelled_graph_count": 837,
+        "orbits": [
+          {
+            "canonical_edge_mask": 6011,
+            "orbit_size": 360
+          },
+          {
+            "canonical_edge_mask": 6654,
+            "orbit_size": 45
+          },
+          {
+            "canonical_edge_mask": 7071,
+            "orbit_size": 72
+          },
+          {
+            "canonical_edge_mask": 7101,
+            "orbit_size": 360
+          }
+        ],
+        "vertices": 6
+      }
+    ]
+  },
+  "schema_version": 1
+}

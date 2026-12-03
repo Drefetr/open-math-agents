@@ -1,0 +1,85 @@
+{
+  "audit_script": {
+    "path": "audit_eleven_anchor.py",
+    "sha256": "79f96f827cad2462a1b3fea46a5c9e88a2194e13443c66b6c3867bdc7981754c"
+  },
+  "check": "eleven_anchor_52_profile_replay",
+  "expected": {
+    "distinct_local_survivor_patterns": 1,
+    "labelled_graphs_tested": 33856,
+    "profiles": 52,
+    "residual_ranges": 11
+  },
+  "is_formal_proof_certificate": false,
+  "outputs": [
+    {
+      "path": "eleven_anchor_evidence.json",
+      "sha256": "f042ae502791c3d726ed2fb20b03f2afeb48e251fc4ad39cef2274fa0c18c0e2"
+    },
+    {
+      "path": "numerical_profiles.json",
+      "sha256": "5d7be373c50572dc8fc9223ca7751a6a7b22f6ed55d7e53da50f8677b965cfa1"
+    },
+    {
+      "path": "upstream_replay.log",
+      "sha256": "6fa092ccb04293a7bcf54fa382ddc53897f855e06ec15dc76a90a3ac41d9d7ac"
+    }
+  ],
+  "pinned_commit": "bd98292575188b4356e04fbd81075f715d67d508",
+  "schema_version": 1,
+  "source_inputs": [
+    {
+      "bytes": 7828,
+      "git_blob_sha1": "0761c162eef198c4525db0cd8fb16e3d7a1137da",
+      "path": "Order67ElevenAnchorCheck.py",
+      "sha256": "9d2ac6a909b74366f9423036721112404813277930b0c5dcf6e43121ecbf1461"
+    },
+    {
+      "bytes": 4604,
+      "git_blob_sha1": "2c6b57aa3b88402ebe9e8bc982dd42ba096289b8",
+      "path": "Order67FiveHighCheck.py",
+      "sha256": "e453e36c81076b96ab5b1b4efceea06d5cb0f5730a1c65b0d3956453bd90a76b"
+    },
+    {
+      "bytes": 2004,
+      "git_blob_sha1": "52c4619bd6959164e1af204e33997e77885bd2b4",
+      "path": "Order67FourHighCheck.py",
+      "sha256": "095b224aba9ac5623182de7b75d3f1d0411506c355cead407a2af86574d2e984"
+    },
+    {
+      "bytes": 7255,
+      "git_blob_sha1": "9823dc236e15353219b54639767662e431d2be78",
+      "path": "Order67PackingCheck.py",
+      "sha256": "efebb68b65b72d00e37e550ddbaee9dc1bbd1c5c635b4ae666684a093068b3c1"
+    },
+    {
+      "bytes": 4288,
+      "git_blob_sha1": "acd2a492af6d6cebac5adb7d7cac969f5a2c90b0",
+      "path": "Order67SaturatedCheck.py",
+      "sha256": "e0f50cb24fe5cd4e8b4148a0ef3222d1cc9c45beedfe5980d7242078664863c5"
+    },
+    {
+      "bytes": 2821,
+      "git_blob_sha1": "4f3271cf2f980fb11784b76bbca905bfa9bdf8ce",
+      "path": "Order67SevenHighCheck.py",
+      "sha256": "8dd4c2ec72a5fdb42c8bf89094ec490b55e0d99616f5162371a1bd4c993ac5a7"
+    },
+    {
+      "bytes": 3258,
+      "git_blob_sha1": "beed37b4b74e694507a61476b5e941fc0ef2480f",
+      "path": "Order67SixHighCheck.py",
+      "sha256": "fe00bfe4e380ccad353fc1a6a9f53111d4f6a9d40192d3e0becf41131b5d7b45"
+    },
+    {
+      "bytes": 7071,
+      "git_blob_sha1": "ad1674ad76ebd21bfc4f50c96dcd0cb6e28c3c59",
+      "path": "Order67ThreeHighCheck.py",
+      "sha256": "a070cc3d0e41671a72894f9f129dda4ddf3a29a6fa5c983bb7b03734ce725ac1"
+    }
+  ],
+  "unproved_bridges": [
+    "actual graph to numerical profile",
+    "necessity of all ordinary-link and private-group pruning rules",
+    "encoding of last survivor into the graph-level safe-set lemma"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reviewed_repository_commit": "bd98292575188b4356e04fbd81075f715d67d508",
+  "lean_version": "4.33.1",
+  "lean_linux_x86_64": {
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "formal_conjectures": {
+    "url": "https://github.com/google-deepmind/formal-conjectures.git",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "oma_reduction": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "6bef7974d2009fbeb8930fb7a6b84153e09656aa",
+    "path": "reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.lean",
+    "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6bef7974d2009fbeb8930fb7a6b84153e09656aa/reductions/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H2.R1.H2.R3.lean",
+    "sha256": "1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1",
+    "module": "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "default_targets": [
+    "Order67BoundedReduction",
+    "Order67ElevenTerminal",
+    "Order67ElevenAnchorProfiles"
+  ],
+  "audit_declarations": {
+    "Order67BoundedReduction": [
+      "Erdos151.Order67.safe_fourteen_of_exact_thirteen_independence_cases",
+      "Erdos151.Order67.safe_fourteen_of_highCount_le_thirteen_of_cases",
+      "Erdos151.Order67.transversal_le_53_of_highCount_le_thirteen_of_cases",
+      "Erdos151.Order67.highCount_ge_fourteen_of_no_safe_fourteen_of_cases"
+    ],
+    "Order67ElevenAnchorProfiles": [
+      "Erdos151.Order67.eleven_anchor_profiles_length",
+      "Erdos151.Order67.eleven_anchor_budget_le_73_profiles"
+    ],
+    "Order67ElevenTerminal": [
+      "Erdos151.Order67.safe_fourteen_of_eleven_residual_supported_on_two_anchors",
+      "Erdos151.Order67.safe_fourteen_of_eleven_two_full_links",
+      "Erdos151.Order67.no_eleven_two_full_links_of_no_safe_fourteen"
+    ]
+  },
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+}

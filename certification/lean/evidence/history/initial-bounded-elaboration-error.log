@@ -1,0 +1,28 @@
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:23:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:25:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:28:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:30:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:49:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:69:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:80:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

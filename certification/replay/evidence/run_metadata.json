@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/ca35a07eaeeb/open-math-agents/certification/replay/audit_eleven_anchor.py",
+    "--source-root",
+    "/workspace/scratch/ca35a07eaeeb/open-math-agents",
+    "--output-dir",
+    "/workspace/scratch/ca35a07eaeeb/open-math-agents/certification/replay/evidence"
+  ],
+  "python_implementation": "CPython",
+  "python_optimization": 0,
+  "python_version": "3.12.16",
+  "source_root": "/workspace/scratch/ca35a07eaeeb/open-math-agents"
+}

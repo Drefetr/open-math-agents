@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "started_at": "2026-12-02T19:01:41.339837+00:00",
+  "pins_sha256": "dfcc4dc63165a2e349c5ab9ace3e4763b3d71d36dd661091e5c253c09e6b6d17",
+  "harness_sha256": "a8c90b4c4cdd01bfaae28072dafcf81b197141c53ba80ab03bfd5b7a99e4c619",
+  "source_repository": "/workspace/scratch/ca35a07eaeeb/open-math-agents",
+  "compiled_modules": [
+    "Order67PackingArithmetic",
+    "Order67ElevenAnchorProfiles"
+  ],
+  "reused_modules": {},
+  "axioms": {
+    "Erdos151.Order67.eleven_anchor_profiles_length": [],
+    "Erdos151.Order67.eleven_anchor_budget_le_73_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "dependency_pins": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "targets": [
+    "Order67ElevenAnchorProfiles"
+  ],
+  "upstream_oma_commit": "6bef7974d2009fbeb8930fb7a6b84153e09656aa",
+  "upstream_oma_reduction_sha256": "1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1",
+  "source_dir": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/numeric-check/sources-uf1flfzx",
+  "object_dir": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/numeric-check/objects-pcf1c_2a",
+  "source_sha256": {
+    "Order67PackingArithmetic": "2e3ca6a7395b8cf6f09b9c99718d8c1018ec17e7eacf05132dbc575ef2d194f5",
+    "Order67ElevenAnchorProfiles": "e28d159471eb2d03fd27d6b1f0e0d0b3dfaa87ebd47f392b58e5eab33ce3bd24"
+  },
+  "reuse_report_sha256": {},
+  "output_sha256": {
+    "Order67PackingArithmetic": "15d28c23cd473eb5f255be2367e3edea45800d04500c0f773e532b6120988f06",
+    "Order67ElevenAnchorProfiles": "5e45645b317b4c33c03060593f5bf315ea8edd5d688a6bbb7620dbeadfe17b5f"
+  },
+  "interpretation": "Selected declarations compiled and use only the listed axioms. Explicit theorem hypotheses remain assumptions; this is not an unconditional proof of Erd\u0151s 151.",
+  "finished_at": "2026-12-02T19:03:25.018112+00:00",
+  "elapsed_seconds": 103.678,
+  "log_sha256": {
+    "Order67ElevenAnchorProfiles.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Order67PackingArithmetic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "axiom-audit.log": "90f483179816c2f6f72c15a2b783c646be4787ebb03a824cb56f5c692a10a168",
+    "lean-version.log": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+  }
+}

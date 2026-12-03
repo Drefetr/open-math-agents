@@ -1,0 +1,95 @@
+Erdos151.Order67.safe_fourteen_of_exact_thirteen_independence_cases
+  (smallIndep :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) → G.indepNum ≤ 9 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (middleIndep :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) →
+            10 ≤ G.indepNum → G.indepNum ≤ 12 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (topIndep :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) → G.indepNum = 13 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (G : SimpleGraph (Fin 67)) (hK4 : G.CliqueFree 4) (hCount : Erdos151.Order67.highCount G = 13)
+  (hDegree : ∀ (v : Fin 67), G.degree v ≤ 13) : ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S
+'Erdos151.Order67.safe_fourteen_of_exact_thirteen_independence_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.safe_fourteen_of_highCount_le_thirteen_of_cases
+  (low :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 → Erdos151.Order67.highCount G ≤ 12 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (thirteen :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (G : SimpleGraph (Fin 67)) (hK4 : G.CliqueFree 4) (hCount : Erdos151.Order67.highCount G ≤ 13) :
+  ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S
+'Erdos151.Order67.safe_fourteen_of_highCount_le_thirteen_of_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.transversal_le_53_of_highCount_le_thirteen_of_cases
+  (low :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 → Erdos151.Order67.highCount G ≤ 12 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (thirteen :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (G : SimpleGraph (Fin 67)) (hK4 : G.CliqueFree 4) (hCount : Erdos151.Order67.highCount G ≤ 13) :
+  G.cliqueTransversalNumber ≤ 53
+'Erdos151.Order67.transversal_le_53_of_highCount_le_thirteen_of_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.highCount_ge_fourteen_of_no_safe_fourteen_of_cases
+  (low :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 → Erdos151.Order67.highCount G ≤ 12 → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (thirteen :
+    ∀ (G : SimpleGraph (Fin 67)),
+      G.CliqueFree 4 →
+        Erdos151.Order67.highCount G = 13 →
+          (∀ (v : Fin 67), G.degree v ≤ 13) → ∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S)
+  (G : SimpleGraph (Fin 67)) (hK4 : G.CliqueFree 4) (hNoSafe : ¬∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S) :
+  14 ≤ Erdos151.Order67.highCount G
+'Erdos151.Order67.highCount_ge_fourteen_of_no_safe_fourteen_of_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.safe_fourteen_of_eleven_residual_supported_on_two_anchors {n : ℕ} {G : SimpleGraph (Fin n)}
+  {I R : Finset (Fin n)} {u v : Fin n} (hK4 : G.CliqueFree 4) (hI : G.IsIndepSet ↑I) (hIcard : I.card = 11) (hu : u ∈ I)
+  (hv : v ∈ I) (hne : u ≠ v) (hIR : Disjoint I R) (hRcard : R.card = 5) (hlink : ∀ r ∈ R, G.Adj u r)
+  (hsupport : ∀ a ∈ I, ∀ r ∈ R, G.Adj a r → a = u ∨ a = v) :
+  Erdos151.Order67.Safe G ((I.erase u).erase v ∪ R) ∧ ((I.erase u).erase v ∪ R).card = 14
+'Erdos151.Order67.safe_fourteen_of_eleven_residual_supported_on_two_anchors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.safe_fourteen_of_eleven_two_full_links {n : ℕ} {G : SimpleGraph (Fin n)} {I R : Finset (Fin n)}
+  {u v : Fin n} (hK4 : G.CliqueFree 4) (hI : G.IsIndepSet ↑I) (hIcard : I.card = 11) (hu : u ∈ I) (hv : v ∈ I)
+  (hne : u ≠ v) (hIR : Disjoint I R) (hRcard : R.card = 5) (hpattern : ∀ a ∈ I, ∀ r ∈ R, G.Adj a r ↔ a = u ∨ a = v) :
+  ∃ S, S.card = 14 ∧ Erdos151.Order67.Safe G S
+'Erdos151.Order67.safe_fourteen_of_eleven_two_full_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Order67.no_eleven_two_full_links_of_no_safe_fourteen {n : ℕ} {G : SimpleGraph (Fin n)} {I R : Finset (Fin n)}
+  {u v : Fin n} (hK4 : G.CliqueFree 4) (hI : G.IsIndepSet ↑I) (hIcard : I.card = 11) (hu : u ∈ I) (hv : v ∈ I)
+  (hne : u ≠ v) (hIR : Disjoint I R) (hRcard : R.card = 5) (hNoSafe : ¬∃ S, 14 ≤ S.card ∧ Erdos151.Order67.Safe G S) :
+  ¬∀ a ∈ I, ∀ r ∈ R, G.Adj a r ↔ a = u ∨ a = v
+'Erdos151.Order67.no_eleven_two_full_links_of_no_safe_fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos151.Order67.eleven_anchor_profiles_length : Erdos151.Order67.elevenAnchorProfiles.length = 52
+'Erdos151.Order67.eleven_anchor_profiles_length' does not depend on any axioms
+Erdos151.Order67.eleven_anchor_budget_le_73_profiles {z e c0 c1 c2 c3 : ℕ} (hz : z ≤ 8)
+  (hgroups : c0 + c1 + c2 + c3 = 11) (hprivate : Erdos151.Order67.tenAnchorPrivateCount c1 c2 c3 0 ≤ 56 - z)
+  (hedges : Erdos151.Order67.elevenAnchorResidualEdgeFloor z ≤ e)
+  (hbudget : 2 * e + (z - 3) * c2 + Erdos151.Order67.elevenSaturatedCost z e * c3 ≤ 12 * z)
+  (hcombined :
+    2 * e + (z - 3) * c2 + Erdos151.Order67.elevenSaturatedCost z e * c3 + z ≤ 12 * z + 2 * c0 + (2 - (z - 5)) * c1)
+  (heffective : 2 * (56 - z) - Erdos151.Order67.tenAnchorPrivateCount c1 c2 c3 0 ≤ 73) :
+  (z, e, c0, c1, c2, c3) ∈ Erdos151.Order67.elevenAnchorProfiles
+'Erdos151.Order67.eleven_anchor_budget_le_73_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]

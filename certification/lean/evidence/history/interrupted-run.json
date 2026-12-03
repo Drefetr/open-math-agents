@@ -1,0 +1,7 @@
+{
+  "status": "interrupted",
+  "recorded_at": "2026-12-02T19:15:13.335222+00:00",
+  "last_observed_step": "lake build FormalConjectures.ErdosProblems.\u00ab151\u00bb",
+  "tool_session": 67698,
+  "observation": "The tool service no longer had this process when the child agent resumed. No final report and no compiled or reused local proof objects were produced in this work directory. No proof result is claimed."
+}

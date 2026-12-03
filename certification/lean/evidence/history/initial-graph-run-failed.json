@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_at": "2026-12-02T18:35:28.838340+00:00",
+  "pins_sha256": "c47f068d46d0f92525114825b6f4603914a7eba8eea7a5e3426aa6d4ec84d53d",
+  "harness_sha256": "f5f20c5883cbd58cb78f5022707fd9b278c8f378edda5f18e0aeeb98e0561258",
+  "source_repository": "/workspace/scratch/ca35a07eaeeb/open-math-agents",
+  "compiled_modules": [
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3",
+    "Order67BareEdges",
+    "Order67Reduction"
+  ],
+  "axioms": {},
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "dependency_pins": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "targets": [
+    "Order67BoundedReduction",
+    "Order67ElevenTerminal"
+  ],
+  "source_sha256": {
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2": "0e0d36ccdcbf0daaa603c20ea4ef9b1cb9c246e4601db92203420ad45dffac67",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2": "cb30906c9374d67efa34fc8ea7283155a7588dd58777155cbd465b934e1c145d",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1": "ebc78a1fde2d1541c9838789b54d8a554c204e7655c4b0d05f6373106b773cd0",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3": "1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1",
+    "Order67BareEdges": "88033878ffe1e122b29ad137033949dbc61ea934425630b79d1f588ee8075d6f",
+    "Order67Reduction": "1d1f556b1a072f7d69104185fe3d0f1b31a71a3f67b3de6445e961022e5fddc7",
+    "Order67BoundedReduction": "ec36b842ff255322afefb12e5c45d4b98a3f8687e71f12d0b353c64c0b418aea",
+    "Order67ResidualDensity": "efb80d81c797ec5a91a3e04e7ae26182f56c14fd1007d25fc1d1696f5e452aa2",
+    "Order67OrdinaryEnlargement": "b466988793adc8a6f4388bdc73212bb2c539c71ec4775a896aa482d38e64640d",
+    "Order67PrivateGroups": "8e66a88096bdce6d8a027d20d41e50a24ed00ff9df4534f7bb7dc36a8565adf4",
+    "Order67ElevenTerminal": "476af2516a75e4d3bcbad798649f59c056e5a891016ff729d3238477bc90fca2"
+  },
+  "error": "Command exited 1; see /workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/logs/Order67BoundedReduction.log\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:23:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:25:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:28:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:30:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:49:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:69:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/scratch/ca35a07eaeeb/certification-staging/build/math-check/src/Order67BoundedReduction.lean:80:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype \u2191(G.neighborSet v)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n",
+  "finished_at": "2026-12-02T18:52:08.402815+00:00",
+  "elapsed_seconds": 999.565,
+  "log_sha256": {
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3.log": "3847530b69e41a1e6599584f5f354505f5fbc67ba81916fa44ec1115ed009f5f",
+    "Order67BareEdges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Order67BoundedReduction.log": "6d243d253533e5b47908c44b068e1ddf82cb31ad834793ae8c05464dc249a84a",
+    "Order67Reduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dependency-FormalConjectures.ErdosProblems.\u00ab151\u00bb.log": "b392b1143ad13eb57e20dded9fd93f23082b488a0363471c27b855df57160a70",
+    "lean-version.log": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+  }
+}

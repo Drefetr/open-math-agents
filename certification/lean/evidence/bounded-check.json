@@ -1,0 +1,96 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "dependency_pins": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "source_dir": "/workspace/scratch/ca35a07eaeeb/certification-staging/math/bounded-check/src",
+  "object_dir": "/workspace/scratch/ca35a07eaeeb/certification-staging/math/bounded-check/olean",
+  "source_sha256": {
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2": "0e0d36ccdcbf0daaa603c20ea4ef9b1cb9c246e4601db92203420ad45dffac67",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2": "cb30906c9374d67efa34fc8ea7283155a7588dd58777155cbd465b934e1c145d",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1": "ebc78a1fde2d1541c9838789b54d8a554c204e7655c4b0d05f6373106b773cd0",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3": "1199c8a1a89c9e39869a5d501088f5d1fa4adf80b08a9ee1ac6cf9238fe70fc1",
+    "Order67BareEdges": "88033878ffe1e122b29ad137033949dbc61ea934425630b79d1f588ee8075d6f",
+    "Order67Reduction": "1d1f556b1a072f7d69104185fe3d0f1b31a71a3f67b3de6445e961022e5fddc7",
+    "Order67BoundedReduction": "a422bb87c7bff4f9ef967c3e00d549a433f21a2e5dbe62caa581e93df1db4500"
+  },
+  "output_sha256": {
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2": "c05cb910eda25ecad6ebca8f8229aaad177161aec629366ec0536eeafe66118d",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2": "8bb1a818e9bd4794208088b09bce0de6de1c3c61e9504a65bf97650125cbeedb",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1": "e71744097c614774e230221f9c27e65c7b27656b4a09305fc226786c633beeaf",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3": "be92634e332c94330cbbfcfa43a0f0e4ab20d15f5b396104406a0f020b4c2721",
+    "Order67BareEdges": "f89463cedf43bf55c8c5539e035ffe76daed3ffffcafb9d9583339023f7b2ad7",
+    "Order67Reduction": "b7c2cfc95caa6e9e1e92123f4f5db2a05fa16fb6d7b75df22fbff8e93086e6e1",
+    "Order67BoundedReduction": "95e3dc1621460ffaf7a297f585bbbd7779b15b86f01c2988431d8ac0e1e832f5"
+  },
+  "compiled_modules": [
+    "Order67BoundedReduction"
+  ],
+  "reused_modules": {
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "Order67BareEdges": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "Order67Reduction": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json"
+  },
+  "axioms": {
+    "Erdos151.Order67.safe_fourteen_of_exact_thirteen_independence_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151.Order67.safe_fourteen_of_highCount_le_thirteen_of_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151.Order67.transversal_le_53_of_highCount_le_thirteen_of_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos151.Order67.highCount_ge_fourteen_of_no_safe_fourteen_of_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "started_at": "2026-12-02T19:00:31.440373+00:00",
+  "provenance": {
+    "checked_dependency_report": "/workspace/scratch/ca35a07eaeeb/certification-staging/build/dependency-check/report.json",
+    "checked_dependency_report_sha256": "9b442ca484ccffbafd73599dad0a191d8ef330239b85cb3577cd934cbdc16817",
+    "scope": "Six unchanged sources and compiled objects copied from the passing dependency report. Order67BoundedReduction was directly compiled after the Classical statement-elaboration correction, exit status zero, before this separate statement/axiom audit.",
+    "direct_compile_command": [
+      "lake",
+      "env",
+      "lean",
+      "--root=/workspace/scratch/ca35a07eaeeb/certification-staging/math",
+      "-o",
+      "/workspace/scratch/ca35a07eaeeb/certification-staging/math/Order67BoundedReduction.olean",
+      "/workspace/scratch/ca35a07eaeeb/certification-staging/math/Order67BoundedReduction.lean"
+    ],
+    "direct_compile_exit_code": 0,
+    "direct_compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "audit_source_sha256": "defffe9b37eab7ecb42cc77eaee92f4fd93960a9afae923996cdd128917de13f",
+  "interpretation": "All four bounded wrapper statements elaborate and their actual dependency axioms use only the allowed foundations. Their explicit case theorem parameters remain assumptions; this is not certification of the bounded manuscript case analyses.",
+  "finished_at": "2026-12-02T19:04:37.442364+00:00",
+  "elapsed_seconds": 246.002,
+  "log_sha256": {
+    "bounded-axiom-audit.log": "fc36432f754d6c070436e667857bdb6e759a2e71c0119e1affc87e555d8af1df",
+    "direct-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
