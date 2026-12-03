@@ -200,7 +200,7 @@ At independence twelve and maximum bare degree nine, each isolated mark is pure 
 
 With zero marks and no $(9,7)$ high, all $(9,6)$ and $(8,7)$ highs are pure, a maximum twelve chooses at least seven highs, and at most seven highs have seven low spokes. If $(9,6)$ is absent, the maximum width is at least eight. [Zero-mark bounds](<Erdos 151 Order 67 Proof.md#zero-eight-spoke-highs-without-type-97>) · [Lean width arithmetic](Order67DegreeNineCounts.lean)
 
-With zero marks and a $(9,7)$ high, there are at least three highs of that type. At exactly three they form an independent triple, each has a disjoint pair of $(9,6)$ high neighbors, and every terminal grown from one of their bare nines is an eleven with five retained lows exclusive to its center among highs. [Seven-spoke degree-nine ranks](<Erdos 151 Order 67 Proof.md#ranks-with-a-seven-spoke-degree-nine-high-and-no-eight-spoke-highs>)
+With zero marks and a $(9,7)$ high, there are at least four highs of that type. At three, the exact eleven supports reduce to path and triangle arrangements, which both violate the two-crossing or off-center excess bounds. [Seven-spoke degree-nine proof](<Erdos 151 Order 67 Proof.md#excluding-exactly-three-seven-spoke-degree-nine-highs>)
 
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
