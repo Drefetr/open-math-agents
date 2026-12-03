@@ -154,9 +154,13 @@ class FourSupportIncidence(PrivatePairIncidence):
                 size = len(literals)
                 self.solver.add_atmost(literals + [guard] * (size - bound), size)
 
-    def residual_bounds(self):
+    def physical_low_copies(self):
         incidence = list(self.rows.items())
         incidence.extend((1 << h, [self.variables.id(('single', h, i)) for i in range(8)]) for h in HIGHS)
+        return incidence
+
+    def residual_bounds(self):
+        incidence = self.physical_low_copies()
         for support, (maximum, limits) in residual_limits().items():
             contacted = [-v for m, row in incidence if m & support for v in row]
             self.at_most(contacted, len(contacted) - (53 - maximum))
@@ -168,12 +172,15 @@ class FourSupportIncidence(PrivatePairIncidence):
                 self.at_most(contacted, len(contacted) - (54 - r), smaller)
                 self.at_most(weighted_missed, cap, -smaller)
 
-    def require_deficit_capacity(self):
-        incidence = list(self.rows.items())
-        incidence.extend((1 << h, [self.variables.id(('single', h, i)) for i in range(8)]) for h in HIGHS)
-        zero = self.variables.id(('unretained', 0))
-        self.at_most([v for _, copies in incidence for v in copies], 52, zero)
-        capacity = [zero] * 3
+    def require_deficit_capacity(self, *, minimum_deficient=0):
+        incidence = self.physical_low_copies()
+        nonempty = [v for _, copies in incidence for v in copies]
+        zero_copies = [self.variables.id(('zero low copy', count))
+                       for count in range(1, max(1, minimum_deficient) + 1)]
+        for count, copy in enumerate(zero_copies, 1):
+            self.at_most(nonempty, 53 - count, copy)
+        self.cnf.extend([-later, earlier] for earlier, later in zip(zero_copies, zero_copies[1:]))
+        capacity = list(zero_copies) if minimum_deficient else zero_copies * 3
         for mask, copies in incidence:
             weight = 5 - mask.bit_count()
             if not weight:
@@ -186,8 +193,8 @@ class FourSupportIncidence(PrivatePairIncidence):
             for v in copies:
                 chosen = self.variables.id(('deficit copy', v))
                 self.cnf.extend(([-chosen, v], [-chosen, eligible]))
-                capacity.extend([chosen] * weight)
-        self.at_most([-v for v in capacity], len(capacity) - 3)
+                capacity.extend([chosen] * (1 if minimum_deficient else weight))
+        self.at_most([-v for v in capacity], len(capacity) - (minimum_deficient or 3))
 
 
 def residual_limits():
@@ -240,7 +247,11 @@ def verify_witness(masks, terminals, designated):
         missed = tuple(m for m in masks if not m & S)
         if len(missed) > maximum or sum(m.bit_count() for m in missed) > bounds.get(len(missed), 5 * len(missed)):
             raise ValueError('A six- or seven-high residual exceeds its budget')
-    return sum(5 - m.bit_count() for m in masks if all(
+    return sum(deficit_capacities(masks, terminals))
+
+
+def deficit_capacities(masks, terminals):
+    return tuple(5 - m.bit_count() for m in masks if all(
         not m & (1 << i) or all(m & S for S in rows) for i, rows in enumerate(terminals)
     ))
 
@@ -255,9 +266,7 @@ def verify_witnesses(supports, screened):
         model.residual_bounds()
         model.require_deficit_capacity()
         counts = Counter(WITNESS_MASKS)
-        physical = list(model.rows.items())
-        physical.extend((1 << h, tuple(model.variables.id(('single', h, i)) for i in range(8))) for h in HIGHS)
-        for mask, copies in physical:
+        for mask, copies in model.physical_low_copies():
             count = counts.pop(mask, 0)
             if count > len(copies):
                 raise ValueError(f'Too many copies of mask {mask}')
@@ -268,6 +277,36 @@ def verify_witnesses(supports, screened):
         if solver.solve():
             raise ValueError('The first fixed mask family admits the required deficit capacity')
     print('Verified both incidence witnesses. The first mask assignment fails the deficit test.', flush=True)
+
+
+def replay_deficient_lows():
+    supports = WITNESS_SUPPORTS
+    screened = screen(supports, mark_domains(supports))
+    if screened is None:
+        raise ValueError('The expected surviving column family failed the pairing screen')
+    with Solver(name='gluecard4') as solver:
+        model = FourSupportIncidence(supports, *screened, solver)
+        model.residual_bounds()
+        model.require_deficit_capacity(minimum_deficient=6)
+        solver.append_formula(model.cnf)
+        print('Testing six distinct deficient lows in the surviving four-support family.', flush=True)
+        if not solver.solve():
+            print('UNSAT with six distinct deficient lows.', flush=True)
+            return
+        active = {v for v in solver.get_model() if v > 0}
+        masks = [mask for mask, copies in model.physical_low_copies() for v in copies if v in active]
+        masks.extend([0] * (53 - len(masks)))
+        terminals = tuple(tuple(s for s, v in model.supports[h].items() if v in active) for h in HIGHS)
+        designated = tuple(next(r for (i, r), v in model.designated.items() if i == h and v in active)
+                           for h in HIGHS)
+        verify_witness(masks, terminals, designated)
+        eligible = sum(capacity > 0 for capacity in deficit_capacities(masks, terminals))
+        if eligible < 6:
+            raise ValueError('A surviving projection has fewer than six eligible low copies')
+        print('Feasible incidence projection with eligible low count', eligible, flush=True)
+        print('Masks:', tuple(masks), flush=True)
+        print('Active terminal supports:', terminals, flush=True)
+        print('Designated support indices:', designated, flush=True)
 
 
 def normalized_assignments(columns, domains):
@@ -340,9 +379,13 @@ def replay():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--witness-only', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--witness-only', action='store_true')
+    modes.add_argument('--six-deficient-lows', action='store_true')
     args = parser.parse_args()
     if args.witness_only:
         verify_witnesses(WITNESS_SUPPORTS, screen(WITNESS_SUPPORTS, mark_domains(WITNESS_SUPPORTS)))
+    elif args.six_deficient_lows:
+        replay_deficient_lows()
     else:
         replay()
