@@ -24201,7 +24201,7 @@ $$
 $$
 Thus $k\ge4$, so there is at most one bare pair of marks. With one pair, each maximum chooses one endpoint and all three unpaired marks. Its chosen nonmarks are unattached, $\tau=1$, and $\lambda=1-\delta-\sigma_W$. [Lean crossing budget](Order67BarePacking.lean)
 
-The marked-source cap for order $n$, width $t$, and $r$ retained old lows bounds the sum of the chosen spoke deficits and the omitted high shortages away from the source by $5n+28+t-r-F(n)$. At a leaf or a $T$, a XIII keeps at least four old lows, so this cap is at most $t-6$. At a leaf the chosen nonmarks and the other omitted marks already cost at least $w+4-k$. This requires five chosen marks from four peers. At a $T$ the corresponding cost is $w+5-k$, requiring at least six chosen marks. Thus neither source uses XIII.
+The marked-source cap for order $n$, width $t$, and $r$ retained old lows bounds the sum of the chosen spoke deficits and the omitted high shortages away from the source by $5n+28+t-r-F(n)$. At XIII the omitted source's retained lows also give a direct bound. The thirteen-set contact budget requires at least $r+2$ eight-spoke highs other than the source. Thus $r\le2$ for a marked source and $r\le3$ for a $T$. Growth from the bare set to XIII keeps at least three old lows at an isolate and at least four at a leaf or $T$. Hence these sources cannot use XIII. [Lean retained-contact bound](Order67BarePacking.lean)
 
 **Leaf ranks.** A leaf's IX and X fail the raw bound. Its XI must have full width five and keep the mate and six old lows. The centered floor 79 requires four grade tens and a fifth high of grade at least nine. Five nonmark choices cost at least five deficits and four non-source marked shortages, above cap eight. So it chooses four grade-ten nonmarks and one peer leaf, at raw equality. At least three of the four tens are $T$, since the four basic deficits and three omitted-mark shortages leave at most one extra deficit. A non-$T$ choice must be $D$.
 
@@ -24370,6 +24370,33 @@ Use both allowed full XII ranks at exact $T$, and generic ranks at the isolate. 
 
 ```powershell
 python -B Order67FourteenHighMaxTenFiveSpokesTwoDoubleMates.py
+```
+
+##### A triple mate without isolates and without a pair
+
+At a daughter of a triple mate $A$, only the two daughters outside that mate are eligible peer marks. Its terminal is XI. It chooses one of those daughters $b$, along with four grade-ten nonmarks including $A$. Denote the mate of $b$ by $B$. Its row is exact off-center, so each of the five omitted nonmarks receives at most two high crossings.
+
+If the daughter distribution is $(3,2)$, the sister of $b$ is omitted and uncovered. If the distribution is $(3,1,1)$, call the third mate $C$. When $C$ is omitted its daughter is uncovered. In both cases this uncovered mark and the two sisters at $A$ spend four shortage units. The four nonmark choices are all $T$, and all five omitted nonmarks receive exactly two high crossings. The nonmark cut has row sums $3-d_i$ and column sum one at $B$, two elsewhere, since $b$ adds one crossing at $B$.
+
+If $C$ is chosen, the covered daughter frees one deficit unit. The nonmark four-set has four daughters in all. With four $T$, the omitted nonmarks receive nine high crossings, counting the daughter $b$. There is one one-crossing omission, at either $B$ or an unattached nonmark. With one $D$ and three $T$, the sum is ten and all five omissions receive two. Enumerate these cuts and complete the omitted side subject to triangle-freeness. Keep the root and each daughter's role when identifying symmetric graphs, in particular the mate $B$ of the selected mark.
+
+| Stage | Count |
+|---|---:|
+| Enumerated cuts | 309 |
+| Rooted cut isomorphism classes | 20 |
+| Triangle-free completions of cut representatives | 306 |
+| Rooted graph isomorphism classes | 167 |
+| Maximum roots at upper labels | 1,311 |
+| Geometries allowing every leaf rank | 151 |
+| Geometries also allowing the forced $T$ ranks | 2 |
+| Geometries admitting a joint optimistic family | 1 |
+| Maximum roots in the joint optimistic geometry | 6 |
+| Admissible exact labels | 0 |
+
+The upper checks use the rooted XI, both leaf ranks elsewhere, and full XII with two through four nonmarks at each forced $T$. The exact refinement pins the grade-ten labels of the rooted XI and requires a maximum and the applicable local ranks. It excludes the remaining geometry. With the preceding daughter-count bound, every mate has at most two daughters when the five marks have no isolates and no pair. [Triple-mate replay](Order67FourteenHighMaxTenFiveSpokesTripleMate.py)
+
+```powershell
+python -B Order67FourteenHighMaxTenFiveSpokesTripleMate.py --audit
 ```
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen

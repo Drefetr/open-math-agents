@@ -334,6 +334,34 @@ theorem thirteen_eight_spoke_choice_budget {I H : Finset (Fin n)}
       ∑ y ∈ univ \ I, (bareContacts G I y - 2) at hMarked
   constructor <;> omega
 
+/-- A high outside a packed thirteen-set can retain low contacts only to the
+extent paid for by eight-spoke highs other than that source. -/
+theorem thirteen_retained_contacts_at_omitted_high {I H : Finset (Fin n)} {m : Fin n}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 14)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2)
+    (hmH : m ∈ H) (hmI : m ∉ I) :
+    2 + bareContacts G (I \ H) m ≤
+      ((H.erase m).filter fun x => bareContacts G (univ \ H) x = 8).card := by
+  classical
+  have hSource : m ∈ H \ I := mem_sdiff.mpr ⟨hmH, hmI⟩
+  have hContact :
+      bareContacts G (I \ H) m ≤ ∑ y ∈ H \ I, bareContacts G (I \ H) y :=
+    single_le_sum (fun _ _ => Nat.zero_le _) hSource
+  have hMany := (thirteen_eight_spoke_choice_budget hI hSize hHigh hLow hSpokes hFloor).1
+  change 2 + (∑ y ∈ H \ I, bareContacts G (I \ H) y) ≤
+    ((I ∩ H).filter fun x => bareContacts G (univ \ H) x = 8).card at hMany
+  have hSubset :
+      ((I ∩ H).filter fun x => bareContacts G (univ \ H) x = 8) ⊆
+        ((H.erase m).filter fun x => bareContacts G (univ \ H) x = 8) := by
+    intro x hx
+    obtain ⟨hxIH, hEight⟩ := mem_filter.mp hx
+    obtain ⟨hxI, hxH⟩ := mem_inter.mp hxIH
+    have hDifferent : x ≠ m := fun e => hmI (e ▸ hxI)
+    exact mem_filter.mpr ⟨mem_erase.mpr ⟨hDifferent, hxH⟩, hEight⟩
+  exact (Nat.add_le_add_left hContact 2).trans (hMany.trans (card_le_card hSubset))
+
 private theorem bareContacts_mono_finset {S T : Finset (Fin n)} (h : S ⊆ T) (v : Fin n) :
     bareContacts G S v ≤ bareContacts G T v := by
   classical
