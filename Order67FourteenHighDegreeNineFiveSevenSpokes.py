@@ -60,14 +60,17 @@ class ElevenMarkIncidence(Projection):
                 if x in self.others:
                     flag = self.both(('shared low-good', i, j, x), flag, self.degree_three[x])
                 common.append(flag)
-            for guard in (self.rows[i, j], self.rows[j, i]):
-                self.at_most(common, 2, guard)
+            self.at_most(common, self.swap_count(j), self.rows[i, j])
+            self.at_most(common, self.swap_count(i), self.rows[j, i])
 
         for x, y in zip(self.others, self.others[1:]):
             left = [self.rows[i, x] for i in self.marks] + [self.edge(i, x) for i in self.marks]
             right = [self.rows[i, y] for i in self.marks] + [self.edge(i, y) for i in self.marks]
             self.order_pair(('high prefix', x), left, right)
         self.marked_incidence()
+
+    def swap_count(self, mark):
+        return 2
 
     def build_eleven_row(self, i):
         self.clause(-self.rows[i, i])
@@ -129,7 +132,7 @@ class ElevenMarkIncidence(Projection):
                     self.clause(-mask[i], moved, -contact)
                 discarded.append(moved)
                 retained.append(self.both(('retained', i, j), mask[i], -moved))
-            self.exactly(discarded, 2)
+            self.exactly(discarded, self.swap_count(i))
             for x in HIGHS:
                 if x == i:
                     continue
