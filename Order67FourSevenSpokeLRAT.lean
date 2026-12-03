@@ -51,12 +51,15 @@ private def fiveMarkProfiles : List (String × Nat) :=
 
 private def sixMarkProfiles : List (String × Nat) := [("geometry", 14)]
 
+private def sevenMarkProfiles : List (String × Nat) := [("geometry", 22), ("six-peer", 1)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
     | ["--five", folder] => pure (folder, fiveMarkProfiles)
     | ["--six", folder] => pure (folder, sixMarkProfiles)
-    | _ => throw (IO.userError "Expected [--five | --six] certificate-directory")
+    | ["--seven", folder] => pure (folder, sevenMarkProfiles)
+    | _ => throw (IO.userError "Expected [--five | --six | --seven] certificate-directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
   for (name, count) in profiles do
