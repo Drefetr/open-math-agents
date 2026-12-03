@@ -57,6 +57,20 @@ private def eightMarkProfiles : List (String × Nat) := [("geometry", 35), ("wid
 
 private def nineMarkProfiles : List (String × Nat) := [("geometry", 51)]
 
+private def tenMarkProfiles : List (String × Nat) := [("eleven", 77), ("mixed", 77)]
+
+private def elevenMarkProfiles : List (String × Nat) := [("eleven", 110), ("mixed", 110)]
+
+private def twelveMarkProfiles : List (String × Nat) := [("eleven", 162), ("mixed", 162)]
+
+private def thirteenMarkProfiles : List (String × Nat) := [("eleven", 33), ("mixed", 33)]
+
+private def fourteenMarkProfiles : List (String × Nat) := [("eleven", 7), ("mixed", 7)]
+
+private def sevenSpokeLeafProfiles : List (String × Nat) := [("seven-spoke-leaves", 1)]
+
+private def sixSpokeLeafProfiles : List (String × Nat) := [("six-spoke-leaves", 47)]
+
 def main (args : List String) : IO Unit := do
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
@@ -65,6 +79,13 @@ def main (args : List String) : IO Unit := do
     | ["--seven", folder] => pure (folder, sevenMarkProfiles)
     | ["--eight", folder] => pure (folder, eightMarkProfiles)
     | ["--nine", folder] => pure (folder, nineMarkProfiles)
+    | ["--ten", folder] => pure (folder, tenMarkProfiles)
+    | ["--eleven", folder] => pure (folder, elevenMarkProfiles)
+    | ["--twelve", folder] => pure (folder, twelveMarkProfiles)
+    | ["--thirteen", folder] => pure (folder, thirteenMarkProfiles)
+    | ["--fourteen", folder] => pure (folder, fourteenMarkProfiles)
+    | ["--seven-spoke-leaves", folder] => pure (folder, sevenSpokeLeafProfiles)
+    | ["--six-spoke-leaves", folder] => pure (folder, sixSpokeLeafProfiles)
     | _ => throw (IO.userError "Expected an optional mark-count flag and a certificate directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0

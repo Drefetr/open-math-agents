@@ -26796,6 +26796,63 @@ Ninths cannot occur in both kinds of group, since a ninth double meets both sing
 
 If the sole ninth $w$ is a singleton, its three old neighbors in $W$ are $Z$ of deficit one, the other singleton of deficit at least two, and a double of deficit at least two. The last two have grade at most eight and at least three high neighbors each. At $w$'s bare nine the nine and ten fail raw, and width at most seven at eleven fails raw as well. Width eight at eleven retains all three old members of $W$, with $deltage5$, three old lows and at least three omitted $P$. Its effective cap fails. At twelve width at most nine has raw ceiling $87$ against centered floor $88$, while width ten keeps all three old members of $W$ and has $deltage5$. This leaves no terminal. Both cases contradict the existence of a ninth, excluding $g=8$ and proving $gle7$.
 
+##### The width-seven profiles and pure-center ranks
+
+In this zero-$(9,7)$ branch, write $m$ for the number of chosen $T=(9,6)$ in a maximum twelve. At every chosen high, the sum of its low deficit, twice its grade deficit and its indicator of type $T$ is at least two. A seven-spoke high has grade deficit at least one. A high with at most five spokes has low deficit at least two. A six-spoke high has low deficit one and either contributes the $T$ indicator or has positive grade deficit. Thus $2t\le\delta+2G+m$. At width seven the bounds $\delta\le4$ and $G\le4$ give $m\ge2$. In particular, at most one $T$ globally forces width at least eight. [Lean deficit and width bounds](Order67DegreeNineCounts.lean)
+
+The exact width-seven profiles follow by counting chosen seven-spoke highs. At $\delta=3$ there are four $P=(8,7)$ and three $T$, with $G=4$ and one missing high crossing. At $\delta=4$ there are three or four seven-spoke choices. With three, the profile is three $P$ and four $T$, with the option of replacing one $P$ by $(7,7)$ or one $T$ by $(8,6)$. With four, it is four $P$, two $T$ and one $(9,5)$. These $\delta=4$ cases allow no shortage. When $G=4$ all seven omitted highs have two crossings. When $G=3$ the crossings are $(3,2,2,2,2,2,2)$, using the entire raw excess allowance of one at the high with three. In every profile the five chosen lows must have bare degree five to reach the raw floor. At $\delta=4$ any bare contact from a chosen low to an omitted high would exceed the total excess allowance.
+
+The bound of seven seven-spoke highs also limits the terminal ranks from the bare neighborhoods of $P$ and $T$. A twelve from either center retains at least three old lows, so $\delta\le1$ and width at most nine. Width nine would choose at least eight seven-spoke highs. At width at most eight the raw sum is at most $60+3\cdot8+1=85$, since each ninth costs a unit of $\delta$. The centered raw floor is at least $88$ at $T$, which retains six old neighbors, and at least $86$ at $P$, which retains four. Thus neither bare neighborhood reaches a twelve.
+
+At $T$ the bare nine fails the raw bound. A ten needs width five, keeps all three old highs and needs at least four ninths. An eleven keeps at least four old lows, so $\delta\le5$. Through width six the raw floor would need six ninths, and width seven keeps all three old highs and needs at least three ninths. At $P$ the bare eight fails the raw bound. A nine needs width three and three ninths. A ten needs width five and at least two ninths. An eleven needs width six with at least four ninths or width seven with at least one. Only the width-six eleven can drop the old high. If it does, it retains at least five old lows, so $\delta\le4$ and the four necessary ninths force four $T$ and two $P$.
+
+##### Seven seven-spoke highs when type $(9,6)$ is absent
+
+Suppose $T$ is absent and $g=7$. Every ninth has deficit at least two. For each seven-spoke center, its seven low spokes $C$ dominate the low graph by the low-eight argument above. A low eight containing $C$ cannot be local by the private-fiber bound. Its nine fails raw. A ten retains at least five old lows and needs four ninths, giving $\delta\ge8$ and shortage at least six. An eleven retains at least four old lows and needs three ninths, giving cap at most $83-4-6=73$. A twelve retains at least three old lows, so $\delta\le1$ and there is no ninth. Its raw ceiling is $84$ against positive centered excess.
+
+The argument for two missed nonadjacent highs still applies. Their nine with $C$ fails raw, and the ten has width at most four and retains at least six old lows, so raw at most $66$ fails. The eleven would need four ninths with at least five old lows retained. The twelve with at least four old lows has $\delta=0$ and fails raw. The missed highs thus form a clique of size at most three. The 46 outside lows all meet $C$, and at least 17 ordinary high contacts meet $C$. If all private low fibers were cliques, the 46 outside lows would contribute at least 78 contacts, exceeding the total budget of 91 together with the high contacts. The private-pair swap gives a nonlocal low eight retaining six old lows.
+
+The nine from that low eight fails raw. A ten needs width four and at least three ninths. If it chooses $s$ outside highs, they cost $\delta\ge s+3$, and there are $2+s$ unmarked omitted seven-spoke highs, each costing at least one shortage. With $r\ge4$ the cap forces $s=3$, $r=4$, $\delta=6$ and $\sigma=5$. Its selected highs are one $P$ and three $(9,5)$, with raw sum $65$. At eleven, width at most four fails raw and width five would need five ninths. Width six needs at least two ninths, and $\delta\ge s+2$, $\sigma\ge s$ and $r\ge3$ force $s=2$, $r=3$, $\delta=4$ and $\sigma=2$. It selects four $P$ and two $(9,5)$, with raw sum $75$. A twelve has $r\ge2$ and $\delta\le2$, so width at most seven gives raw sum at most $82$. At width eight it must choose at least two outside highs. Thus $s=2$, $r=2$, $\delta=2$ and $\sigma=0$, and it chooses six $P$ and two $(8,6)$ with raw sum $84$.
+
+The selected high degrees into the bare high graph sum to 13, 12 and 10 in the three ranks. All these crossings are required by the omitted outside highs, which need two each, and the unmarked omitted seven-spoke highs, which need one each. Thus the center receives no high crossing. In another center's row any seven-spoke high is either chosen as a $P$ or has a crossing, so every seven-spoke high is $P$. Two such highs cannot be bare neighbors. The mate of the center could neither be chosen, since the center has no high crossing, nor omitted, since it would then lack the required crossing. All seven $P$ therefore have their unique bare high mate in the seven outside highs $W$.
+
+For $w\in W$, let $a(w)$ count its attached $P$, so $\sum_w a(w)=7$. For each $v\in W$ with $a(v)>0$, center a row at a $P$ attached to $v$. The chosen outside set $S$ is independent and omits $v$. The omitted $P$ other than the center are exactly the attachments of $S$. In the three ranks the size of $S$, its attachment total, and the bare high degree of each of its members are $(3,5,4)$, $(2,2,4)$ and $(2,0,2)$, respectively. At every omitted outside high $w$, the two-crossing condition reads
+\[
+|N_W(w)\cap S|+a(w)-\mathbf{1}[w=v]=2.
+\]
+
+The incidence formula gives each outside high seven ordered Boolean indicators for its attachment count and uses one guarded support for every positive attachment group. This is a projection of the triangle-free graph on $W$, the attachment counts, and the centered terminal rows. Both native solvers reject it, and Lean accepts its LRAT certificate. Consequently $g\le6$ when $T$ is absent. [Seven-spoke leaf replay](Order67FourteenHighDegreeNineSevenSpokeLeaves.py) · [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean)
+
+```sh
+python -B Order67FourteenHighDegreeNineSevenSpokeLeaves.py --lrat-dir seven-spoke-leaf-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --seven-spoke-leaves seven-spoke-leaf-certificates
+```
+
+##### Excluding six seven-spoke highs when type $(9,6)$ is absent
+
+With $T$ absent and $g=6$, the low-eight probe and the missed-high argument still give the private-pair swap for every seven-spoke center. In the probe containing all seven spokes, the ten with four ninths has cap at most $78-5-8-5=60$, and the other terminal exclusions use the same bounds as for $g=7$.
+
+After the swap, a ten has width four, $r=4$ and three ninths, since four ninths would cost $\delta\ge8$ and shortage at least five. Its remaining chosen high has grade eight by the raw bound. If that high were outside the seven-spoke set, the cap would pay $\delta\ge7$ and $\sigma\ge5$ with $r=4$, so it is $P$. Through width five, an eleven would require at least five ninths, violating its deficit bound. At width six it needs at least two ninths. With $s$ outside highs, it pays $\delta\ge s+2$ and $\sigma\ge s-1$, and $r\ge3$ forces $s=2$. Thus it selects four $P$ and two ninths, and the raw sum is $75$ with $r=3$. A twelve would need width eight, $r=2$ and $\delta\le2$, but it can choose only five other seven-spoke highs. These ten and eleven profiles allow at most one $(9,4)$ among their ninths, with all others $(9,5)$. Their raw sum leaves no high crossing at the center.
+
+Every $(9,5)$ in this branch is pure. A nonbare-neighbor append to its bare nine has width at most five, seven or nine at orders ten, eleven or twelve. The ten would need five ninths, while the eleven would need four. Their deficits violate the effective cap with at least five and four retained old lows, respectively, using the shortage from the six omitted seven-spoke highs in the ten. The twelve retains at least three old lows, so $\delta\le1$. Width nine would choose at least eight seven-spoke highs, and at smaller width the raw sum is at most $85$, below $89$.
+
+A $(9,4)$ is low-good. Appending a nonbare low to its bare nine gives the same width ceilings as above. The ten and eleven still require five and four ninths, with deficits at least ten and eight. Their caps fail with at least four and three old lows, using the six omitted seven-spoke highs in the ten. In a twelve, the two or more old lows give $\delta\le2$. Only six seven-spoke highs exist, so width is at most eight and there is at most one ninth, giving raw sum at most $85$ against the centered floor of $89$.
+
+In each centered ten or eleven, all subsequent swaps from the private-pair low eight lose an original spoke and gain two highs. The high width increases by two at every step, and $r=4$ or $3$ forces all dropped anchors to come from the six original spokes in the low eight. Every selected high is low-good, so both entrants at each swap see the dropped spoke by bare edges. If one terminal chooses another center, its shared high choices with that center's row number at most two or three, according to the other center's terminal order. Otherwise two shared highs would use the same dropped spoke, which would have three bare contacts in the choosing row.
+
+One outside graph can be excluded using a second probe. Suppose all six $P$ are split into two triples attached to adjacent outside highs $u,v$, and the remaining six outside highs have exactly the edges of $K_{2,4}$, with no edges to $u,v$. Write $x,y$ for the two degree-four vertices and $D$ for their four neighbors. If $x$ occurs as a chosen high in any centered row, it is a $(9,5)$. The members of $D$ have high degree two and at most six low spokes, hence grade at most eight. The bare nine of $x$ has raw sum at most $57$ against the centered floor of $59$.
+
+At ten or eleven at least three or two old highs of $x$ remain, so $y$ is omitted. Among the chosen highs at most one has grade nine, since only $u,v$ remain as candidates and they are adjacent. Up to width five at ten and width seven at eleven, the raw ceilings are $66$ and $77$, below the centered floors $69$ and $79$. At width six at ten and width eight at eleven all four old highs remain. Then $y$ has four bare contacts and excess at least two, lifting the floors to $71$ and $81$ against ceilings $69$ and $80$. A twelve retains at least two old lows, so $\delta\le2$, width is at most eight, and at most one ninth can be chosen. Its raw sum is at most $85$ against the centered floor of $88$. This forbids the outside graph whenever either degree-four vertex of the $K_{2,4}$ is chosen in a centered row.
+
+The bare graph on the six marks is a matching together with isolates. Record the number of marked edges, the number of grade-seven isolates, and the unordered sizes of the attachment groups of the remaining $P$. Each remaining $P$ has exactly one outside mate. Up to relabeling these give 30, 12, 4 and 1 profiles at zero, one, two and three marked edges. The high-only replay uses the centered row sizes, the degree and overlap conditions, and the guarded exclusion of the outside graph above at attachment partition $(3,3)$. [Six-seven-spoke replay](Order67FourteenHighDegreeNineSixSpokeLeaves.py)
+
+Gluecard4 and MiniCard reject all 47 profiles, and Lean accepts their LRAT certificates. Together with the exclusion at seven, this gives $g\le5$ when $T$ is absent.
+
+```sh
+python -B Order67FourteenHighDegreeNineSixSpokeLeaves.py --lrat-dir six-seven-spoke-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --six-spoke-leaves six-seven-spoke-certificates
+```
+
 At exactly fourteen highs, a counterexample has ordinary independence at least ten and maximum bare degree at least nine. At ordinary independence twelve its maximum bare degree is nine or ten. At independence thirteen its maximum bare degree is ten and at least one eight-spoke high is a bare high leaf. At either independence, a high with eight low bare neighbors has bare degree at most nine.
 
 #### Ranks with a seven-spoke degree-nine high and no eight-spoke highs
@@ -27078,6 +27135,55 @@ python -B Order67FourteenHighDegreeNineNineSevenSpokes.py --solver cadical195
 python -B Order67FourteenHighDegreeNineNineSevenSpokes.py --lrat-dir q9-certificates
 lean -j1 --run Order67FourSevenSpokeLRAT.lean --nine q9-certificates
 ```
+
+##### Excluding exactly ten seven-spoke degree-nine highs
+
+Suppose $q=10$. A twelve at an $R$ chooses every outside high with seven low spokes. Otherwise such a high would be omitted with at most one high crossing, contrary to $\sigma=0$. We first exclude four such outside highs in a branch with a twelve. The twelve has width eight and chooses all four outside highs and four $R$. Its four $R$ supply eight high crossings and its six omitted highs require twelve. Thus all four outside highs have type $Z=(8,7)$, and each has its unique high neighbor in $R$ since they are cochosen. The marked graph has eight edges.
+
+The four $Z$ are low-good. A nonbare low append at a $Z$ could only reach a width-seven twelve with at least six $R$, by the centered raw floor and $\delta=0$. Seven independent $R$ leave a cover of just three marks for the eight edges, impossible. With six independent $R$, their four omitted marks cover the eight edges and all have degree two in the marked graph. Every mark attached to a $Z$ therefore belongs to the chosen six. The seventh chosen high would have to be another $Z$, which is bare to one of those marks.
+
+Every twelve chooses the same four low-good $Z$, so any directed pair would share four entrants across three swaps. Thus the twelve sources mutually omit, and there are at most six of them. Every eleven spends its entire shortage allowance on the four $Z$, so it chooses six peers, and each $Z$ must have its high neighbor among those peers. If the $Z$ attach to at least three distinct marks, all elevens mutually omit by the shared-entrant bound of two. Since a six-peer row omits only three peers, there are at most four elevens.
+
+The case of exactly two attachment marks gives the same cap. Both marks are bare high isolates among $R$, each with two $Z$ neighbors, and necessarily use twelves. The other eight marks have both high neighbors marked. Each attachment mark must share a bare low with the other attachment mark and with every other mark, by purity and the no-append test, since it shares no high neighbor with any of them. Its four retained old lows are exclusive, leaving three lows to witness these contacts. If two elevens choose different supports, their union chooses both attachment marks and at least five other marks. A common low of the two attachment marks cannot contact any of those five, by the cap of two chosen high contacts in each eleven. Each of the other two old lows can see at most one additional mark in each support, so they cover at most four. Hence all elevens choose the same six marks and have at most four distinct centers.
+
+There are exactly four eleven sources $C$ and six twelve sources $D$. Each twelve chooses all of $C$, by mutual omission, and each eleven chooses all of $D$, by mutual omission or by the common-support conclusion. The six $D$ are independent and at most four of their fifteen pairs have a common bare high neighbor, since only the four $C$ can supply one, and each supplies at most one pair. The other at least eleven pairs need shared bare lows. Each such low represents at most one pair since any eleven chooses all of $D$. Every eleven has five retained lows exclusive among the marks, as every omitted mark other than the center has two high crossings and there is zero off-center excess. Every twelve has four exclusive retained lows. These $4\cdot5+6\cdot4=44$ lows are distinct and none is shared among $D$. That leaves at most nine lows for the required eleven pairs. This excludes four outside seven-spoke highs. [Lean pair-witness count](Order67SharedLowPairCount.lean)
+
+The remaining replay covers two branches for each marked graph. In the all-eleven branch it applies the previous incidence constraints. A $T=(9,6)$ is always low-good by the nonbare-low append bound. A nonbare high neighbor of a $T$ can only persist in a width-eight appendix with $\delta=0$, and is outside $R$ because $R$ is pure. It must therefore be an outside seven-spoke high. In the all-eleven branch these highs cannot be old high mates of an $R$, whose old mates are retained at grade nine. Hence the common-high and common-low clause at an $R$ for a $T$ stays valid even if $T$ has nonbare high neighbors.
+
+In the branch containing a twelve, each row has six, seven or eight high choices. Six is an eleven with two old-low swaps. Seven and eight are twelves with three old-low losses, and their shared outside choices are exactly the global outside seven-spoke set. The directed overlap counts shared low-good $R$ and $T$, using the source's swap count, because every marked terminal allows zero low excess away from its center. Its no-append clause at an $R$ for a $T$ allows an outside seven-spoke old high of that $R$ as a possible ordinary common neighbor. In a width-seven row all high entrants are pure and there are five high entrants over three losses, so each discard has a selected bare witness. In an eleven with two peers the four exterior choices are all $T$, so each discard has two. The other rows use only witnesses whose bare edges follow from low goodness.
+
+In either branch each center has an exclusive retained old low. For an eleven this follows from five retained old lows and at most four possible off-center high contacts. For a twelve all four retained old lows are exclusive. Removing one per center preserves all shared contacts and discard witnesses and leaves at most 43 physical lows. Each low records at most five high contacts. The marked graph has maximum degree two and no triangle, so its components are paths, including isolates, and cycles of length at least four. The 77 unordered component lists give the complete marked census. [Ten-mark incidence replay](Order67FourteenHighDegreeNineTenSevenSpokes.py)
+
+Gluecard4, MiniCard and CaDiCaL reject both profiles for all 77 geometries. Lean accepts the 154 exported certificates, excluding $q=10$. [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean)
+
+##### Excluding exactly eleven seven-spoke degree-nine highs
+
+Suppose $q=11$. The all-eleven and mixed incidence conditions above apply with eleven marked vertices and three outside highs. In particular, the bounds for $T$ use only the raw and excess bounds for the terminal ranks. The no-append clauses therefore have the same scope, including the allowance for a nonbare high neighbor of an old outside seven-spoke mate in the mixed branch. Four outside seven-spoke highs are already impossible by the outside set size. Reserving one exclusive retained low per center leaves at most 42 physical lows.
+
+There are 110 marked component lists. There are 56 with no cycle, 45 with one cycle, and nine with two cycles. Each list contributes an all-eleven formula and a formula with at least one twelve. [Eleven-mark incidence replay](Order67FourteenHighDegreeNineTenSevenSpokes.py)
+
+##### Twelve through fourteen seven-spoke degree-nine highs
+
+The same incidence conditions apply with at most two outside highs. The reserve leaves at most 41, 40 or 39 physical lows at twelve, thirteen or fourteen marks, respectively. For each marked geometry, the replay first drops the low variables and checks the high constraints alone. If those are satisfiable, it checks the full incidence constraints. An unsatisfiable formula in either form excludes the corresponding marked terminal profile.
+
+With twelve marks all 162 unordered component lists are tested. With thirteen marks the single outside high cannot supply both old high neighbors of a marked isolate. A marked path of order two would have both ends attached to the outside high, giving a bare triangle. Removing these two component types leaves 33 lists. With fourteen marks every marked vertex has both old high neighbors marked, so only the seven cycle lists remain. Each of these geometries has an all-eleven and a mixed profile. [High and low incidence replay](Order67FourteenHighDegreeNineTenSevenSpokes.py)
+
+The replay exports the two profiles for each geometry. To check a different marked count, use the corresponding `--marks` value and Lean flag. The pinned Lean toolchain can compile the checker with `lean -c` and `leanc -O2` for longer batches.
+
+```sh
+python -B Order67FourteenHighDegreeNineTenSevenSpokes.py --marks 10 --lrat-dir ten-mark-certificates
+lean -j1 --run Order67FourSevenSpokeLRAT.lean --ten ten-mark-certificates
+```
+
+| Marked count | Geometries | Certificates | Lean flag |
+| ---: | ---: | ---: | --- |
+| 10 | 77 | 154 | `--ten` |
+| 11 | 110 | 220 | `--eleven` |
+| 12 | 162 | 324 | `--twelve` |
+| 13 | 33 | 66 | `--thirteen` |
+| 14 | 7 | 14 | `--fourteen` |
+
+Lean's LRAT checker accepts all 778 certificates in the table. Since the preceding cases exclude $1\le q\le9$ and there are only fourteen highs, the branch with ordinary independence twelve, maximum bare degree nine and no eight-spoke high requires $q=0$. The passage from graphs to the exported formulas is given by the written reductions. [Lean LRAT checker](Order67FourSevenSpokeLRAT.lean)
 
 #### Marked packing inequality in Lean
 

@@ -25,7 +25,7 @@ GEOMETRIES = {
 
 
 class ElevenMarkIncidence(Projection):
-    def __init__(self, geometry, *, mark_count, reserve, low_limit=None):
+    def __init__(self, geometry, *, mark_count, reserve, low_limit=None, include_lows=True):
         self.marks = HIGHS[:mark_count]
         self.others = HIGHS[mark_count:]
         self.incidence_count = 7 - reserve
@@ -68,7 +68,8 @@ class ElevenMarkIncidence(Projection):
             left = [self.rows[i, x] for i in self.marks] + [self.edge(i, x) for i in self.marks]
             right = [self.rows[i, y] for i in self.marks] + [self.edge(i, y) for i in self.marks]
             self.order_pair(('high prefix', x), left, right)
-        self.marked_incidence()
+        if include_lows:
+            self.marked_incidence()
 
     def swap_count(self, mark):
         return 2

@@ -1,3 +1,5 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.IntervalCases
 
 /-! Finite arithmetic for the isolated-mark and deficient-low arguments. -/
@@ -47,6 +49,29 @@ theorem zero_marks_without_nine_seven_width {highs lowDeficit gradeDeficit : ℕ
     (hDeficit : lowDeficit ≤ 4) (hGrade : highs ≤ lowDeficit + gradeDeficit)
     (hCut : 24 + gradeDeficit ≤ 4 * highs) :
     7 ≤ highs ∧ (highs = 7 → 3 ≤ lowDeficit ∧ gradeDeficit ≤ 4) := by
+  omega
+
+/-- A high other than `(9,7)` and `(9,6)` pays at least two weighted
+deficit units. A `(9,6)` high pays one. -/
+theorem no_nine_seven_deficit_weight {b c : ℕ} (hb : b ≤ 9) (hc : c ≤ 7)
+    (hType : ¬ (b = 9 ∧ c = 7)) :
+    2 ≤ (7 - c) + 2 * (9 - b) + (if b = 9 ∧ c = 6 then 1 else 0) := by
+  split <;> omega
+
+/-- A width-seven independent twelve without `(9,7)` highs chooses at least
+two `(9,6)` highs. -/
+theorem zero_marks_width_seven_two_nine_six {ι : Type*} (S : Finset ι) (b c : ι → ℕ)
+    (hb : ∀ x ∈ S, b x ≤ 9) (hc : ∀ x ∈ S, c x ≤ 7)
+    (hType : ∀ x ∈ S, ¬ (b x = 9 ∧ c x = 7)) (hWidth : S.card = 7)
+    (hDeficit : (∑ x ∈ S, (7 - c x)) ≤ 4)
+    (hCut : 24 + (∑ x ∈ S, (9 - b x)) ≤ 4 * S.card) :
+    2 ≤ (S.filter fun x => b x = 9 ∧ c x = 6).card := by
+  have hSum := Finset.sum_le_sum fun x hx =>
+    no_nine_seven_deficit_weight (hb x hx) (hc x hx) (hType x hx)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+    Finset.sum_boole] at hSum
+  have hFourteen : (7 : ℕ) • (2 : ℕ) = 14 := by decide
+  simp [Finset.sum_const, hWidth, hFourteen] at hSum
   omega
 
 /-- If every grade-nine choice spends at least two low-spoke deficit units,
