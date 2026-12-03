@@ -23887,6 +23887,64 @@ Every mate now has at most three daughters. If it has three, its leaf row has at
 python -BS Order67FourteenHighMaxTenSixSpokesLeafEleven.py
 ```
 
+##### A maximum choosing four of the six attached marks
+
+Suppose $p=j=0$ and a maximum thirteen $M$ chooses four marks and a set $S$ of $w$ nonmarks. The two omitted daughters have mates in $S$, whose vertices all have seven low spokes. The four chosen daughters have mates outside $S$. The cap is exact and there is zero low allowance. The chosen nonmark grade sum must reach $14+5w$, so $w\ge3$. Since every mate has at most three daughters, at least two mates are outside $S$, and $w\le6$.
+
+If $M$ chooses a $T$, its XII with two nonmarks would share at least three marks across two swaps. Its three-nonmark XII instead shares at least two marks with $M$. Each of its nonmark choices has grade at least nine, since their grade sum is at least 29. Any such choice in $S$ would have seven spokes and be low-good, exceeding the two slots. Thus all three nonmark choices of that $T$ are outside $S$. At $w=6$ only two are available. At $w=5$ the three outside $S$ have four daughters between them, more than the two its XII can omit. Hence for $w\ge5$ the members of $S$ have grade at most nine.
+
+If $w=6$, at most two grade tens exist, since both are outside $S$. So there is no $T$, whose XII needs at least two other grade tens. The two omitted nonmarks have four daughters. Neither can be a triple mate, since the three-daughter bound above would make it $T$. Both are double mates. A three-nonmark XII at either one's daughter would choose all four peers outside its own mate, so both its other nonmarks would be unattached in $S$. Every unattached $R$ in $S$ sees both double mates because its two high edges go outside $S$. So neither added choice can have grade nine, and their grades with the mate sum to at most 26 against 27. Every double mate therefore uses four-nonmark leaf XII at its daughters, forcing seven low spokes and grade at most nine at both. There is then no grade ten.
+
+Now suppose $w=5$. The three nonmarks outside $S$ have four daughters, with partition $(3,1,0)$, $(2,2,0)$, or $(2,1,1)$.
+
+**A triple mate.** Write $A,B,C$ for the triple, singleton, and unattached nonmarks outside $S$. The triple mate $A$ is $T$ with no nonmark edges. Its daughter's XII chooses $A$ and three unattached partners, and chooses the daughter of $B$. If it chooses $C$, its two partners from $S$ miss $C$ and can each see only $B$. Raw grade sum 36 forces $C$ of grade ten and both partners of grade eight. The row is exact, but both partners and the chosen daughter cross to $B$. If it omits $C$, it needs at least two $R$ among the three unattached partners from $S$. Each such $R$ sees both $B,C$. The excess at $B$ then requires a raw unit, so all three partners are $R$. Now $C$ also receives three crossings and the single raw unit is exceeded.
+
+**Two double mates.** Write $A,B,C$ for the double, double, and unattached nonmarks outside $S$. If any $T$ existed, all three would have grade ten because a $T$ needs two other grade tens in its XII. An unattached $T$ at $C$ would retain both double mates as choices and omit four daughters, impossible. A $T$ at either double mate must choose the other double and $C$, hence uses three nonmarks since the other double has two daughters. The grade sum and one-extra-deficit cap force $C=D$, the other double to be $T$, and the third choice to be an unattached $R$ in $S$. That $R$ would have two neighbors outside $S$ but miss both the cochosen double and $C$. Thus $T$ is absent.
+
+A daughter XII at $A$ with three nonmarks chooses all four outside daughters and two unattached partners. If both partners are in $S$, one must be $R$ to reach grade sum 27, and it sees both $B,C$. The excess at $B$ demands one spare unit, requiring both partners to be $R$. Then $B$ has four crossings and the allowance one is exceeded. Thus such a XII chooses $C$ and a partner $P\in S$ of grade at most eight, since it misses $A,C$.
+
+If $A$ is grade ten, it has at most six low spokes and its daughter must use this three-nonmark row. If $C$ has grade at most nine, exact raw requires $C$ of grade nine and $P$ of grade eight. The only high neighbor of $P$ is $B$, giving excess there. Hence both $A,C$ are grade ten, and their deficit budget makes both $D$. This consumes the cap and leaves no omitted-nonmark shortage. The raw allowance is already spent at $B$ if $P$ has grade eight, and is zero if $P$ has grade seven. So both $A,C$ miss $B$. Since $C$ also misses $A,P$, its four nonmark neighbors are exactly $S\setminus\{P\}$.
+
+Each unattached member of $S\setminus\{P\}$ needs an edge to $A$ as well, to reach two crossings. The two daughter edges at $A$ leave just two nonmark edges, so $S\setminus\{P\}$ has two singleton mates and two unattached vertices $Y,Z$. The singleton mates already see $C$, and $Y,Z$ see $A,C$. All four have seven spokes and grade at most nine, exhausting their degrees. Thus $B$ can only see $P$ among the nonmarks. At a daughter XII of $B$ with three nonmarks, $C$ cannot accompany $Y$ or $Z$, and $C,P$ fail either raw if $P$ has grade seven or independence if $P$ has grade eight and sees $B$. The only remaining pair with enough grade is $Y,Z$, overfilling $A$ with its two daughters chosen. At four nonmarks, all four must have grade nine and seven spokes. The row needs a singleton mate and the two unattached ninths $Y,Z$ alongside $B$, again overfilling $A$. This excludes grade ten at $A$ and, by symmetry, at $B$.
+
+Then $C$ is grade ten. A three-nonmark row at either double using $C,P$ would need its own mate of grade nine and $P$ of grade eight at raw equality, with $P$ crossing to the omitted double. So both doubles require four-nonmark XII at their daughters. This forces them to have seven spokes and grade nine, hence no nonmark edges. Any unattached member of $S$ can now see only $C$ and has grade at most eight. A four-nonmark row bars $C$ by its low label and needs two unattached ninths, impossible.
+
+**A double and two singletons.** Write $A,B,C$ for those mates outside $S$. If any $T$ exists, again all three are grade ten. A singleton $T$ would choose the double and the other singleton and omit at least three daughters. The double cannot be $T$ either: its two required grade-ten choices are non-$T$, costing two extra deficits at three nonmarks, and their daughters are too many for two nonmarks. Hence $T$ is absent.
+
+At a three-nonmark XII at a daughter of $A$, the two unattached partners from $S$ must include an $R$, which sees both $B,C$. Both their daughters are chosen. Two $R$ overfill both $B,C$, beyond allowance one. Exactly one $R$ requires grade ten at $A$ and grade eight at the other choice at raw equality, but that eighth sees $B$ or $C$ and gives excess there. Thus $A$ occurs in four-nonmark XII, making it $R$ with no nonmark neighbors. Such a row needs another singleton mate and two unattached $R$ in $S$. Those two $R$ see both $B,C$, so its singleton choice is in $S$ and both $B,C$ have their daughters chosen. They are again overfilled at raw equality.
+
+This leaves only $w=3,4$ when a maximum chooses four marks. At $w=3$, the grade sum 29 on three seven-spoke nonmarks also forces at least two chosen $T$.
+
+**Rooted replay.** Enumerate the eight-nonmark triangle-free atlas with each independent chosen set $S$ of size three or four. Put two daughters at members of $S$ and four outside it. Each omitted nonmark $y$ requires $d_y+|N_W(y)\cap S|\ge2$, since all its daughters are selected. The grade floor on $S$ is equivalent to requiring nonmark degree sum at least $12-2w$ there. Every member of $S$ has seven spokes and hence bare high degree at most three.
+
+Use the upper low labels to test the raw, cap, and directed overlap bounds at every leaf and every forced $T$ in $S$. The fixed maximum is a zero-low-excess receiver. The marks and the grade-nine and grade-ten nonmarks in $S$ are known low-good. Identify equivalent rooted graphs by coloring each nonmark with its daughter count and its membership in $S$. At exact labels, test all required sources of grade at least seven, pin the seven spokes at $S$, and keep the same maximum throughout each test. The replay allows both XI and XII ranks at the leaves, which enlarges the ranks proved above.
+
+| Stage | Width seven | Width eight |
+|---|---:|---:|
+| Rooted maximum geometries | 3,868 | 81,366 |
+| Allow each leaf rank at upper labels | 2,142 | 15,519 |
+| Also allow each leaf's overlap with the maximum | 1,491 | 10,758 |
+| Also allow each forced $T$ and its overlap with the maximum | 67 | 1,875 |
+| Joint optimistic rows | 67 | 1,674 |
+| Rooted isomorphism classes | 27 | 592 |
+| Exact local labels | 11 | 35 |
+| Exact joint families | 2 | 1 |
+| After compulsory common-low coverage | 1 | 1 |
+| After shared low-incidence constraints | 0 | 0 |
+
+Every high in the final two profiles is a mark, $T$, $D$, or $R$, so all are low-good. Use the previously established low-mask incidence encoding on the same fixed maximum and terminal domains. Each nonempty set of bare high neighbors of a low is independent, has at most five members, and has multiplicity bounded by the available spokes. The encoding enforces each exact spoke count and at most 53 low vertices. At a full-growth terminal, it counts the old lows with support contacts and requires a discarded old low witnessing every entrant. It also checks the omitted-low excess budget and the bounds on retained crossings. Both formulas use low-goodness as their ordinary-edge input.
+
+| Width | Variables | Clauses | Nonempty mask types | CaDiCaL 1.9.5 | Glucose 4.2 |
+|---|---:|---:|---:|---|---|
+| Seven | 16,577 | 33,452 | 75 | UNSAT | UNSAT |
+| Eight | 103,907 | 217,336 | 154 | UNSAT | UNSAT |
+
+Thus every maximum thirteen at six attached marks chooses at least five marks. The checker uses `python-sat==1.9.dev15` and runs both solvers by default. [Four-mark replay](Order67FourteenHighMaxTenSixSpokesFourChosen.py)
+
+```powershell
+python -BS Order67FourteenHighMaxTenSixSpokesFourChosen.py
+```
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
