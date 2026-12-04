@@ -1,0 +1,3127 @@
+{
+  "scope": "Order 67, fourteen highs, independence 12, maximum bare degree 10, zero marks and no (10,7)",
+  "written_reduction": "A (10,6) center has a local XI or XII, and a XII retains four exclusive low spokes.",
+  "computed_exclusions": {
+    "11": {
+      "rooted_census": {
+        "margins": 22,
+        "rooted cuts": 5135,
+        "completed": 6320588,
+        "sorted cuts": 89853,
+        "D gate": 24565,
+        "rooted D gate": 3097,
+        "maximum": 3097,
+        "pinned": 30,
+        "refined": 28,
+        "local": 39,
+        "joint": 9,
+        "covered": 1
+      },
+      "fingerprints": {
+        "profiles": 19,
+        "representatives": 1,
+        "profile sha256": "7f4634fbc474905b3943680aec766cb2a680b46b7565d37fd24647ce8d3cb0a0",
+        "label sha256": "4351fd98a05426fa928987a0b1a0d1347df66e5e619bee4b08e861880d37ae30",
+        "representative sha256": "37389e2862fbedd2ab14da1dafcce927168a1eca92d0c5130ca79ac4f02a3bed"
+      },
+      "mask_outcomes": {
+        "empty-pool": 1
+      },
+      "mask_sha256": "b5a096a7d7132b2487d0653b426aab2f819b24654698f7bb9b23620823fdd244",
+      "representatives": 1
+    },
+    "12": {
+      "rooted_census": {
+        "margins": 5,
+        "sorted cuts": 560370,
+        "rooted cuts": 131,
+        "completed": 13041,
+        "D gate": 13041,
+        "rooted D gate": 7582,
+        "maximum": 7582,
+        "pinned": 201,
+        "refined": 201,
+        "local": 1238,
+        "joint": 1206,
+        "covered": 1204
+      },
+      "fingerprints": {
+        "profiles": 4,
+        "representatives": 903,
+        "profile sha256": "23358286e7640788de3c13aecd71882a15790343a0a63d0beffde3a475c62ced",
+        "label sha256": "5cf9b9c4afbb3f8224e3754073e134a92379f03cc2e23a531a8ae07d9ccf658e",
+        "representative sha256": "8e81b8e11c413c95955613aab8f10b9400a09680471bbef41fabe3d5d09268e5"
+      },
+      "mask_outcomes": {
+        "paired-exit": 7,
+        "empty-pool": 244,
+        "empty-row": 597,
+        "open": 55
+      },
+      "mask_sha256": "fece0aff42bd5a1b9bc967cda40af2bee932096cb67d4c971fb02c672a41e637",
+      "representatives": 903
+    }
+  },
+  "generator_revision": "fc02efeec95d6367ba8abf9ae120e0362e8f45c2",
+  "source_sha256_lf": {
+    "Order67FourteenHighMaxTenZeroMarkDRoots.py": "d5712a83bbb229d48614657c56bdbadd230296e8c2c02175b072bbc48f110e23",
+    "Order67FourteenHighMaxTenZeroMarkDIncidence.py": "866b46e6188218fabac09797e31bd4143d1191b2610c277e02460b2acfe9fcea",
+    "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74",
+    "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialIds.lean": "736fa821d83e55f20b6af1bdb22d69379746c1e484d8ea870ac3ce6dc8c23c76",
+    "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",
+    "Order67ActualLowMaskWitnesses.lean": "f938ca47d40976d180f6c0600d3398de23bb1a9c3b4ddb72fb4fc6206e96e90e",
+    "Order67ZeroMarkDExclusivity.lean": "58141f8b98f99691af7095a7d0bb47ba380f8667c3790fda363bfbc158eba9aa"
+  },
+  "toolchain": {
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "cadical": "2.1.2",
+    "python": "3.13.4",
+    "python-sat": "1.9.dev15"
+  },
+  "proof_generation": [
+    "cadical",
+    "-q",
+    "--lrat",
+    "case.cnf",
+    "case.lrat"
+  ],
+  "proof_check": [
+    "lean",
+    "-j1",
+    "--run",
+    "Order67SequentialReplay.lean",
+    "case.json",
+    "case.cnf",
+    "case.lrat"
+  ],
+  "cases": [
+    {
+      "id": "case-0006",
+      "index": 6,
+      "graph": [
+        0,
+        768,
+        768,
+        1280,
+        2304,
+        3072,
+        12288,
+        12288,
+        30,
+        6,
+        40,
+        48,
+        192,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 1192,
+      "clauses": 2182,
+      "artifacts": [
+        {
+          "file": "case-0006.json",
+          "sha256": "97aad51ad227366a113bdc5727ad7a7e1dcec258435f3e3ca6cc4f6581258b41",
+          "bytes": 3469
+        },
+        {
+          "file": "case-0006.cnf",
+          "sha256": "ca2a44fbba4c85ade99f30b5910845c2f92df806d4c52c1f88d78acfa3994266",
+          "bytes": 35154
+        },
+        {
+          "file": "case-0006.lrat",
+          "sha256": "574a3f068d74ec9b1e339e1185220e5c7734f5f4fdd5085fe4468f8f3856b55e",
+          "bytes": 2476
+        }
+      ]
+    },
+    {
+      "id": "case-0014",
+      "index": 14,
+      "graph": [
+        0,
+        768,
+        1280,
+        2304,
+        4352,
+        1536,
+        10240,
+        12288,
+        30,
+        34,
+        36,
+        72,
+        144,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 746,
+      "clauses": 1094,
+      "artifacts": [
+        {
+          "file": "case-0014.json",
+          "sha256": "b38a69653620c9761eaa98b7dddf8bc556b7015575756e283448a9ffab6ac3eb",
+          "bytes": 1403
+        },
+        {
+          "file": "case-0014.cnf",
+          "sha256": "604a9fe1fd3f7564630ea828a159e1f3294b3ec7912af9dcfc0b1d88d6a21826",
+          "bytes": 17903
+        },
+        {
+          "file": "case-0014.lrat",
+          "sha256": "90cb5521bc3029a7a6f90988ae57c197b254c1520ff157af25a93f03b20f0f4a",
+          "bytes": 1690
+        }
+      ]
+    },
+    {
+      "id": "case-0018",
+      "index": 18,
+      "graph": [
+        256,
+        256,
+        768,
+        768,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        12,
+        48,
+        48,
+        192,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 2062,
+      "clauses": 2959,
+      "artifacts": [
+        {
+          "file": "case-0018.json",
+          "sha256": "f5a16ca0949c40c9f5be1532652ccf5787f69362db0aa069a0317587c3bd2cd4",
+          "bytes": 3774
+        },
+        {
+          "file": "case-0018.cnf",
+          "sha256": "3e659437413a512bc881d9deba448babfd0f761eb4a81d6d72db0be031b30ca7",
+          "bytes": 52868
+        },
+        {
+          "file": "case-0018.lrat",
+          "sha256": "a3d32985c170b8c1becc94c7a507d8a7c28821cc5fa87a24dbffac31bf4059d7",
+          "bytes": 5952
+        }
+      ]
+    },
+    {
+      "id": "case-0050",
+      "index": 50,
+      "graph": [
+        256,
+        1024,
+        768,
+        768,
+        2304,
+        3072,
+        12288,
+        12288,
+        29,
+        12,
+        34,
+        48,
+        192,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 1306,
+      "clauses": 1758,
+      "artifacts": [
+        {
+          "file": "case-0050.json",
+          "sha256": "ba1cfad058d515bdccebf3b4baadd8bbd13ce5fe6df20baeeee1c46ff994485e",
+          "bytes": 2883
+        },
+        {
+          "file": "case-0050.cnf",
+          "sha256": "7f776eb73d60dfbac0fd7c2fe0094a1363dd9ff76def6be92ab560cb0b9cf441",
+          "bytes": 28853
+        },
+        {
+          "file": "case-0050.lrat",
+          "sha256": "a8d0ce6b9077180e32f9008f1264a05692f40d16e3aae998aa0366041315f7e9",
+          "bytes": 3468
+        }
+      ]
+    },
+    {
+      "id": "case-0062",
+      "index": 62,
+      "graph": [
+        256,
+        512,
+        1280,
+        2304,
+        4352,
+        1536,
+        10240,
+        12288,
+        29,
+        34,
+        36,
+        72,
+        144,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 750,
+      "clauses": 647,
+      "artifacts": [
+        {
+          "file": "case-0062.json",
+          "sha256": "41e13c1cf2039c9b24c9c788a1ec8c6003948b736e3e0e135649fbe65e20c822",
+          "bytes": 919
+        },
+        {
+          "file": "case-0062.cnf",
+          "sha256": "47584837fdffc184b317049318c94e537557e437d33916d1869f182a3f478759",
+          "bytes": 10548
+        },
+        {
+          "file": "case-0062.lrat",
+          "sha256": "c8ce0192a8924e7b9610a7a7035801f0274b05134c77bbb8c6a5833634caacb0",
+          "bytes": 1029
+        }
+      ]
+    },
+    {
+      "id": "case-0073",
+      "index": 73,
+      "graph": [
+        512,
+        512,
+        1280,
+        1280,
+        2304,
+        2304,
+        12288,
+        12288,
+        60,
+        3,
+        12,
+        48,
+        192,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 1369,
+      "clauses": 2280,
+      "artifacts": [
+        {
+          "file": "case-0073.json",
+          "sha256": "9fff581ce4cdd7415657ee6fe744a5a111407a43cf66b0feb804a49347e27165",
+          "bytes": 4526
+        },
+        {
+          "file": "case-0073.cnf",
+          "sha256": "8cd975512f1f27ac348837a229936ba4fad54c539dd58a042367c4ae53d42063",
+          "bytes": 36877
+        },
+        {
+          "file": "case-0073.lrat",
+          "sha256": "6f0f445e417513770a5d3225de2f28525f14732dfcae00093a02e94da9f525fc",
+          "bytes": 4509
+        }
+      ]
+    },
+    {
+      "id": "case-0105",
+      "index": 105,
+      "graph": [
+        512,
+        512,
+        1280,
+        2304,
+        4352,
+        8448,
+        3072,
+        12288,
+        60,
+        3,
+        68,
+        72,
+        144,
+        160
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 1053,
+      "clauses": 1802,
+      "artifacts": [
+        {
+          "file": "case-0105.json",
+          "sha256": "4f27062c8eaff453c7bd41faa31f1a531f7d4a96c2fe2b5b07daa66b5f3ad50c",
+          "bytes": 3609
+        },
+        {
+          "file": "case-0105.cnf",
+          "sha256": "077ff80f7fdac9ff986ba5e986ad84954dda5a3844e1d71939c57c617c6f3cf2",
+          "bytes": 28152
+        },
+        {
+          "file": "case-0105.lrat",
+          "sha256": "8864a127477887d05c73cbbd84f282786f5bae3b70dd56013d51c4c7a6507e95",
+          "bytes": 2779
+        }
+      ]
+    },
+    {
+      "id": "case-0118",
+      "index": 118,
+      "graph": [
+        512,
+        1024,
+        768,
+        1280,
+        2304,
+        4352,
+        10240,
+        12288,
+        60,
+        5,
+        10,
+        80,
+        160,
+        192
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 760,
+      "clauses": 1032,
+      "artifacts": [
+        {
+          "file": "case-0118.json",
+          "sha256": "9f1680b0c98a3b0d5c1083ec0b077edeba63375c467f6538a72e6e00557f6fdf",
+          "bytes": 2608
+        },
+        {
+          "file": "case-0118.cnf",
+          "sha256": "7b2aa58e0ac7ac957ea32318af5ac21cc671f5597cf7a9426c50a5532a004bfb",
+          "bytes": 15211
+        },
+        {
+          "file": "case-0118.lrat",
+          "sha256": "4097cb5fdce6c182b9bd7307d4e8ce1d55ed1ed656109cc054450e5b07048745",
+          "bytes": 3271
+        }
+      ]
+    },
+    {
+      "id": "case-0131",
+      "index": 131,
+      "graph": [
+        512,
+        1024,
+        768,
+        2304,
+        4352,
+        8448,
+        3072,
+        12288,
+        60,
+        5,
+        66,
+        72,
+        144,
+        160
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "variables": 785,
+      "clauses": 858,
+      "artifacts": [
+        {
+          "file": "case-0131.json",
+          "sha256": "6af429c8939dfea9088582fc878544dae0c40025fcc2bd660f9d635c17d50787",
+          "bytes": 1753
+        },
+        {
+          "file": "case-0131.cnf",
+          "sha256": "972cd9797561bc41f2945af92777069f5524a79ed3b3ecde510d192ded98cd6a",
+          "bytes": 13203
+        },
+        {
+          "file": "case-0131.lrat",
+          "sha256": "b1c3bf590638e7ad542df066b01979612fffcdefff38391f9ef0ed7a0f1e2d97",
+          "bytes": 1531
+        }
+      ]
+    },
+    {
+      "id": "case-0165",
+      "index": 165,
+      "graph": [
+        256,
+        768,
+        768,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        6,
+        48,
+        48,
+        192,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1531,
+      "clauses": 2440,
+      "artifacts": [
+        {
+          "file": "case-0165.json",
+          "sha256": "8e495fd47f3dc5f0937a870c48478679ceb80e2cd234a9d98166d534f090d827",
+          "bytes": 3143
+        },
+        {
+          "file": "case-0165.cnf",
+          "sha256": "e827e0cc7e7bd010ac6f47d29925c85ab9fdb5229661c1c2179f6b1c740a5bf5",
+          "bytes": 42164
+        },
+        {
+          "file": "case-0165.lrat",
+          "sha256": "7e92242a32be8103653c9f1207df9d75667fcd9216a7b12c64a950395d90f425",
+          "bytes": 4835
+        }
+      ]
+    },
+    {
+      "id": "case-0177",
+      "index": 177,
+      "graph": [
+        256,
+        768,
+        1280,
+        2304,
+        1536,
+        10240,
+        12288,
+        12288,
+        15,
+        18,
+        20,
+        40,
+        192,
+        224
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 573,
+      "clauses": 550,
+      "artifacts": [
+        {
+          "file": "case-0177.json",
+          "sha256": "0af842eef9a4c4f759c6ba8b9ddfe16541903710d0ffa41cdd33e54e0d4d0519",
+          "bytes": 880
+        },
+        {
+          "file": "case-0177.cnf",
+          "sha256": "244e7d1d944c109abc0b6c8a7dc8edb6908e8803ee57cbc2a0d132d0cd821f89",
+          "bytes": 8979
+        },
+        {
+          "file": "case-0177.lrat",
+          "sha256": "98bb83ba1dbd4898c7597ea3003f2bb1409f781128f5c81d9e3418e704876a84",
+          "bytes": 1573
+        }
+      ]
+    },
+    {
+      "id": "case-0186",
+      "index": 186,
+      "graph": [
+        256,
+        768,
+        1280,
+        8448,
+        2560,
+        3072,
+        12288,
+        12288,
+        15,
+        18,
+        36,
+        48,
+        192,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 579,
+      "clauses": 503,
+      "artifacts": [
+        {
+          "file": "case-0186.json",
+          "sha256": "9a390ff5c3890c385405cb4e23090ca93cb33a8bc5b6f2f2de87521b5eaac41f",
+          "bytes": 793
+        },
+        {
+          "file": "case-0186.cnf",
+          "sha256": "5e883f26a6e419403ee88485f51b54be7f1403aeb338201de4bd140f040871f4",
+          "bytes": 8172
+        },
+        {
+          "file": "case-0186.lrat",
+          "sha256": "f4a453eabe8f363677d2da638ff5151bfb5a36eb7775a0da681a275367ae83af",
+          "bytes": 1622
+        }
+      ]
+    },
+    {
+      "id": "case-0191",
+      "index": 191,
+      "graph": [
+        256,
+        768,
+        1280,
+        2304,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        18,
+        36,
+        72,
+        144,
+        224
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 660,
+      "clauses": 706,
+      "artifacts": [
+        {
+          "file": "case-0191.json",
+          "sha256": "432c31ba8c4ca9a64516f6dec300671edaab313f4984ba9263e13d977d8bf4c3",
+          "bytes": 1055
+        },
+        {
+          "file": "case-0191.cnf",
+          "sha256": "78b12abe6c0fe7e2a43751a6f6d00a7643e38aeb2c144b2032b46a7e67ebccd3",
+          "bytes": 11662
+        },
+        {
+          "file": "case-0191.lrat",
+          "sha256": "c73eddeed34eb49b1e5e4e69c7d854ca7226492ff7bbccbf6ce7124f0d8bfe63",
+          "bytes": 2387
+        }
+      ]
+    },
+    {
+      "id": "case-0195",
+      "index": 195,
+      "graph": [
+        256,
+        768,
+        1280,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        18,
+        36,
+        80,
+        160,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 2555,
+      "clauses": 5234,
+      "artifacts": [
+        {
+          "file": "case-0195.json",
+          "sha256": "536587eefd84e448b79840d096796511eb3dfd40862e15fe47ce4d66fdc3c40e",
+          "bytes": 4585
+        },
+        {
+          "file": "case-0195.cnf",
+          "sha256": "4968bfc6f492c63606953833195ca27f64de63f2b7abaf95d5128f5b3a4ad993",
+          "bytes": 95410
+        },
+        {
+          "file": "case-0195.lrat",
+          "sha256": "c42ed30b08aaa7d39158ea00db66ef367df3cb9b22181a8d389846c6ded1d8df",
+          "bytes": 60326
+        }
+      ]
+    },
+    {
+      "id": "case-0224",
+      "index": 224,
+      "graph": [
+        256,
+        8448,
+        8448,
+        8448,
+        1536,
+        1536,
+        6144,
+        6144,
+        15,
+        48,
+        48,
+        192,
+        192,
+        14
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1397,
+      "clauses": 2377,
+      "artifacts": [
+        {
+          "file": "case-0224.json",
+          "sha256": "0df01220b5507eaf60d1895f10924da4b3545cf1f8c8234c9286a8bf7c9037d8",
+          "bytes": 5570
+        },
+        {
+          "file": "case-0224.cnf",
+          "sha256": "19e1e16e3c17a47b94d8187fc75d092ef1c0289d74b98f51f918ecc03a4a6af9",
+          "bytes": 36148
+        },
+        {
+          "file": "case-0224.lrat",
+          "sha256": "5b5a5f0aada9246f159988ee0a44c226b42a4ffb1196894c264c720d315c4f76",
+          "bytes": 4962
+        }
+      ]
+    },
+    {
+      "id": "case-0244",
+      "index": 244,
+      "graph": [
+        512,
+        768,
+        1280,
+        2304,
+        8448,
+        3072,
+        12288,
+        12288,
+        30,
+        3,
+        36,
+        40,
+        192,
+        208
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 2596,
+      "clauses": 5224,
+      "artifacts": [
+        {
+          "file": "case-0244.json",
+          "sha256": "40bea6a853e44bc743c42a70f24661178796a45699a3aa8c96a32bb2449c4ad2",
+          "bytes": 4691
+        },
+        {
+          "file": "case-0244.cnf",
+          "sha256": "8b9fd920bd722c5ea6881640e938a99f4750f3ca95923e4b5fccbbb0fe184f60",
+          "bytes": 95527
+        },
+        {
+          "file": "case-0244.lrat",
+          "sha256": "fc4fac2c6617355c50dbbf53287cb02a789a669609f222d96e4b0b9b858a4ee3",
+          "bytes": 44912
+        }
+      ]
+    },
+    {
+      "id": "case-0254",
+      "index": 254,
+      "graph": [
+        512,
+        768,
+        1280,
+        2304,
+        8448,
+        5120,
+        10240,
+        12288,
+        30,
+        3,
+        36,
+        72,
+        160,
+        208
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1177,
+      "clauses": 2237,
+      "artifacts": [
+        {
+          "file": "case-0254.json",
+          "sha256": "fc96e215b72ce28df23fe7ca44986c644913cddc174754784a091d4f36e542fb",
+          "bytes": 3599
+        },
+        {
+          "file": "case-0254.cnf",
+          "sha256": "5ac20cd5de6f5d9bd54e4cd87595d851318d5a55e659080f2aec5b24ef528cb4",
+          "bytes": 36823
+        },
+        {
+          "file": "case-0254.lrat",
+          "sha256": "1fbefd94dc80dbd9a679548a1b34122874d8489d66ac41ab995477f2cc89c660",
+          "bytes": 53342
+        }
+      ]
+    },
+    {
+      "id": "case-0314",
+      "index": 314,
+      "graph": [
+        1024,
+        768,
+        768,
+        8448,
+        8448,
+        9216,
+        6144,
+        6144,
+        30,
+        6,
+        33,
+        192,
+        192,
+        56
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1956,
+      "clauses": 4132,
+      "artifacts": [
+        {
+          "file": "case-0314.json",
+          "sha256": "272a31487a56d46afe3352881c67827758c53ff1f4ec35202301532bab3e3263",
+          "bytes": 6982
+        },
+        {
+          "file": "case-0314.cnf",
+          "sha256": "6341e365cb40fdd0a0d2fdcc3684448c65d859c3827dde2e92c2e68d184d11a4",
+          "bytes": 70125
+        },
+        {
+          "file": "case-0314.lrat",
+          "sha256": "aa04ddc5793c7913af3c7ace3c7dd3a41d670f965ca767de902ee1307c134978",
+          "bytes": 18431
+        }
+      ]
+    },
+    {
+      "id": "case-0346",
+      "index": 346,
+      "graph": [
+        512,
+        1280,
+        2304,
+        4352,
+        8448,
+        1536,
+        10240,
+        12288,
+        30,
+        33,
+        34,
+        68,
+        136,
+        208
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 583,
+      "clauses": 494,
+      "artifacts": [
+        {
+          "file": "case-0346.json",
+          "sha256": "681cdd68bacb7fffef4d3d4065dcbc96c83e11debb2875d29af9acf5b25a3655",
+          "bytes": 769
+        },
+        {
+          "file": "case-0346.cnf",
+          "sha256": "d05d974ebbf009aa777efff75ea3c7943a3cfb5ed901ed4b34e7ac85e219b98d",
+          "bytes": 8097
+        },
+        {
+          "file": "case-0346.lrat",
+          "sha256": "de514ae08e592c913918b324ac424b56100d98e1af6455e1ec24132fbb887032",
+          "bytes": 1032
+        }
+      ]
+    },
+    {
+      "id": "case-0352",
+      "index": 352,
+      "graph": [
+        512,
+        1280,
+        2304,
+        8448,
+        8448,
+        1536,
+        6144,
+        12288,
+        30,
+        33,
+        34,
+        68,
+        192,
+        152
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 639,
+      "clauses": 720,
+      "artifacts": [
+        {
+          "file": "case-0352.json",
+          "sha256": "100c430a15f125c11ec841e37c548a0a277a7c8d92325cb0e7869eeffa4885d6",
+          "bytes": 1379
+        },
+        {
+          "file": "case-0352.cnf",
+          "sha256": "eb17bb8be9927806e3893c5f80df1f262657b2c0914154cf9f14e86bb93bd0f1",
+          "bytes": 11047
+        },
+        {
+          "file": "case-0352.lrat",
+          "sha256": "7f44aa089606528dd22f82e313c6388201a88f194106e3c9480bd8cfca7579aa",
+          "bytes": 2151
+        }
+      ]
+    },
+    {
+      "id": "case-0363",
+      "index": 363,
+      "graph": [
+        512,
+        1280,
+        2304,
+        4352,
+        8448,
+        8704,
+        3072,
+        12288,
+        30,
+        33,
+        66,
+        68,
+        136,
+        176
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 610,
+      "clauses": 539,
+      "artifacts": [
+        {
+          "file": "case-0363.json",
+          "sha256": "cfb5b1f2b9f48fea2bc04456c619a12702af74ae34780f2c5abc2a8ee98dbc9e",
+          "bytes": 796
+        },
+        {
+          "file": "case-0363.cnf",
+          "sha256": "a5b5d192032bce36345dc96472ea3aa7881fcb9df3be92cf0d7a2d720c1ec00a",
+          "bytes": 8844
+        },
+        {
+          "file": "case-0363.lrat",
+          "sha256": "10445d84c30365fe9d48247172802abdfcf69631bece39092133f92afd40b416",
+          "bytes": 1223
+        }
+      ]
+    },
+    {
+      "id": "case-0379",
+      "index": 379,
+      "graph": [
+        512,
+        1280,
+        2304,
+        8448,
+        8448,
+        8704,
+        5120,
+        6144,
+        30,
+        33,
+        66,
+        132,
+        192,
+        56
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 842,
+      "clauses": 1522,
+      "artifacts": [
+        {
+          "file": "case-0379.json",
+          "sha256": "510658c4599c145154e16fad9e1210ed9920fd0063fad657ff7870adf2c2092c",
+          "bytes": 3258
+        },
+        {
+          "file": "case-0379.cnf",
+          "sha256": "68b004e8f15cbd3017226b2e9ef41b72c38bb1b2ec882cf8b2e859f27bcb3e5b",
+          "bytes": 23601
+        },
+        {
+          "file": "case-0379.lrat",
+          "sha256": "b0709784c16ea7df7b2fe629eb8a4bedd1b26a7e070f689ed0f10de535afc943",
+          "bytes": 5258
+        }
+      ]
+    },
+    {
+      "id": "case-0403",
+      "index": 403,
+      "graph": [
+        8192,
+        768,
+        1280,
+        4352,
+        8448,
+        2560,
+        3072,
+        12288,
+        30,
+        34,
+        68,
+        96,
+        136,
+        145
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 660,
+      "clauses": 714,
+      "artifacts": [
+        {
+          "file": "case-0403.json",
+          "sha256": "88c8d6eb9e746cca2bca02f290acb917b32059eea003ec66ee424aecdd8a7a82",
+          "bytes": 1623
+        },
+        {
+          "file": "case-0403.cnf",
+          "sha256": "2df84fc174cabd72ce54947cfb5523743d96fe1d923d73925a6ffd4eeee3b8e2",
+          "bytes": 10829
+        },
+        {
+          "file": "case-0403.lrat",
+          "sha256": "2a7cc00be57420b5150cb8cbf9b2bdc2e69c1f95c561fc17a035a20d21c62d68",
+          "bytes": 1601
+        }
+      ]
+    },
+    {
+      "id": "case-0411",
+      "index": 411,
+      "graph": [
+        768,
+        768,
+        1280,
+        1280,
+        10240,
+        10240,
+        12288,
+        12288,
+        15,
+        3,
+        12,
+        48,
+        192,
+        240
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 976,
+      "clauses": 1475,
+      "artifacts": [
+        {
+          "file": "case-0411.json",
+          "sha256": "be318f98fddbab174126429ddd4bda9b13ff52583298cf6d9a670fb89bf5f7b4",
+          "bytes": 1775
+        },
+        {
+          "file": "case-0411.cnf",
+          "sha256": "d291952538676e93a7d06e0edbfb385b20247130ee83e94c2cec42fd86f3c079",
+          "bytes": 24371
+        },
+        {
+          "file": "case-0411.lrat",
+          "sha256": "52ba1e04617931a10866c62a997ff79a7ed51dfcfb91a9f9d388d27474ee6fe5",
+          "bytes": 2096
+        }
+      ]
+    },
+    {
+      "id": "case-0449",
+      "index": 449,
+      "graph": [
+        768,
+        768,
+        1280,
+        8448,
+        3072,
+        10240,
+        12288,
+        12288,
+        15,
+        3,
+        20,
+        48,
+        192,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 660,
+      "clauses": 1069,
+      "artifacts": [
+        {
+          "file": "case-0449.json",
+          "sha256": "bfd3ab30a56c2b8e18cab4b3a19b5cd60376b7e5a1b22a4bdf902d5a6b0e6d2d",
+          "bytes": 1468
+        },
+        {
+          "file": "case-0449.cnf",
+          "sha256": "94bfb8e731f018ce0b34039f2891bcc1adf68f320630582f083bd1952836199e",
+          "bytes": 17416
+        },
+        {
+          "file": "case-0449.lrat",
+          "sha256": "1e097b2d6d0d9d749eb9a9b08e758c3e2eb6d96c0c33584c3c171d854b6e444b",
+          "bytes": 1085
+        }
+      ]
+    },
+    {
+      "id": "case-0458",
+      "index": 458,
+      "graph": [
+        768,
+        768,
+        1280,
+        8448,
+        3072,
+        10240,
+        12288,
+        12288,
+        15,
+        3,
+        20,
+        48,
+        192,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 496,
+      "clauses": 724,
+      "artifacts": [
+        {
+          "file": "case-0458.json",
+          "sha256": "5497de34c986507a56c68ef0bec0ca8a0416880947fbcb896f0dd7d89abf8060",
+          "bytes": 1387
+        },
+        {
+          "file": "case-0458.cnf",
+          "sha256": "feb19e8ea7c5deff72a5e6eaeda9448016bf1bea9e2ba52cf3157c3317ce20b4",
+          "bytes": 11216
+        },
+        {
+          "file": "case-0458.lrat",
+          "sha256": "190d4c506d594021dbe460b60e45dc37b20eacc568a637b8b9910851ec1ae61e",
+          "bytes": 2030
+        }
+      ]
+    },
+    {
+      "id": "case-0482",
+      "index": 482,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 1074,
+      "clauses": 1838,
+      "artifacts": [
+        {
+          "file": "case-0482.json",
+          "sha256": "71d03c0931102a98d605ea22f1429a9f9142815b2ac76a96ab6757387be5a25a",
+          "bytes": 2865
+        },
+        {
+          "file": "case-0482.cnf",
+          "sha256": "33dd5573d90f2fb4c4509372aa4d745b9a3dc317bf81bd33d574206ccca60ac1",
+          "bytes": 29456
+        },
+        {
+          "file": "case-0482.lrat",
+          "sha256": "719133deca517a699dd6d361b76f7268dab590e67e4de1530cfa1b779d624587",
+          "bytes": 5095
+        }
+      ]
+    },
+    {
+      "id": "case-0487",
+      "index": 487,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1017,
+      "clauses": 2249,
+      "artifacts": [
+        {
+          "file": "case-0487.json",
+          "sha256": "703d0116a41fcfbcdc4324b4eed3c4859e0e011d657d5964610c2d6c81c48dfc",
+          "bytes": 4682
+        },
+        {
+          "file": "case-0487.cnf",
+          "sha256": "c43e5110f0f807aba6fae0adf4a9923788284268353cbc1d7c71c34625815781",
+          "bytes": 34238
+        },
+        {
+          "file": "case-0487.lrat",
+          "sha256": "ef388d8a182d02480214522e81fdbd221ca794c2e1408d5a350c79c93192e096",
+          "bytes": 7175
+        }
+      ]
+    },
+    {
+      "id": "case-0492",
+      "index": 492,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6,
+        7,
+        7,
+        6
+      ],
+      "variables": 947,
+      "clauses": 1830,
+      "artifacts": [
+        {
+          "file": "case-0492.json",
+          "sha256": "0e32ef8807137e2df5c4273dcc0919831c72c872a88f5effe9e4d317c06aff3f",
+          "bytes": 3393
+        },
+        {
+          "file": "case-0492.cnf",
+          "sha256": "75be599ba7a2c9dae3cfbf8335c47b1d7aba949d17d353e0a04ca4e40a94738d",
+          "bytes": 28908
+        },
+        {
+          "file": "case-0492.lrat",
+          "sha256": "8af183963bb92dd00dadce0c769964cd6ac5f6127c77bd2fb07c3fb61bf239c6",
+          "bytes": 5378
+        }
+      ]
+    },
+    {
+      "id": "case-0494",
+      "index": 494,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 1215,
+      "clauses": 2615,
+      "artifacts": [
+        {
+          "file": "case-0494.json",
+          "sha256": "9e9714d6170fc5efd84c81c2965ea5c1a400f59f15102b08143d86232b751a99",
+          "bytes": 4639
+        },
+        {
+          "file": "case-0494.cnf",
+          "sha256": "1af69997a7043383a951573b45488e663eb7e7feb4025642d8aa8a9f5a7be29d",
+          "bytes": 41961
+        },
+        {
+          "file": "case-0494.lrat",
+          "sha256": "20d2f9b0f3c3f4bf9734b89480621086619a97f3746f2ca1fbad45261cabbd87",
+          "bytes": 5991
+        }
+      ]
+    },
+    {
+      "id": "case-0495",
+      "index": 495,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1214,
+      "clauses": 2421,
+      "artifacts": [
+        {
+          "file": "case-0495.json",
+          "sha256": "49c7831744d2e92ada754fd0300e794c6d01838abce5504dc0a12835d86125d6",
+          "bytes": 4319
+        },
+        {
+          "file": "case-0495.cnf",
+          "sha256": "59c827ce02dadcfe14abeefca9e5880a206063fc249cebecb79ad378e98e0818",
+          "bytes": 38944
+        },
+        {
+          "file": "case-0495.lrat",
+          "sha256": "546c6192ff6235196571ce74ee9a88588b37f38b7456a2b108c723437728131e",
+          "bytes": 6543
+        }
+      ]
+    },
+    {
+      "id": "case-0515",
+      "index": 515,
+      "graph": [
+        768,
+        768,
+        8448,
+        8448,
+        3072,
+        5120,
+        10240,
+        12288,
+        15,
+        3,
+        48,
+        80,
+        160,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6,
+        7,
+        7,
+        6
+      ],
+      "variables": 379,
+      "clauses": 337,
+      "artifacts": [
+        {
+          "file": "case-0515.json",
+          "sha256": "d6912142850a5344160b224790d5a2c24b346e20f88a4bced44ee69596c1362f",
+          "bytes": 675
+        },
+        {
+          "file": "case-0515.cnf",
+          "sha256": "ad772a729713284db794e0404a1ac27fd6a5cb21a1506e7c86ec832c5de6be25",
+          "bytes": 5574
+        },
+        {
+          "file": "case-0515.lrat",
+          "sha256": "7796a42f053844147006feabbbdbd4fe8a88b727e33e3937ad4caea320e4f4c2",
+          "bytes": 503
+        }
+      ]
+    },
+    {
+      "id": "case-0524",
+      "index": 524,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        1536,
+        10240,
+        12288,
+        12288,
+        15,
+        17,
+        18,
+        36,
+        192,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 419,
+      "clauses": 469,
+      "artifacts": [
+        {
+          "file": "case-0524.json",
+          "sha256": "5a3b116442c17421f66ad44d6337f23f20269d1a3b857b085975fd9f048e9371",
+          "bytes": 763
+        },
+        {
+          "file": "case-0524.cnf",
+          "sha256": "e1c6c12ea64cc22917c99982a86042256c9e62ba82cda0ad827f07518a4e7572",
+          "bytes": 7629
+        },
+        {
+          "file": "case-0524.lrat",
+          "sha256": "7bb18a4541125d56ca6b72b75e9e79c66f203141abdd07f75f825de8b462d4fa",
+          "bytes": 950
+        }
+      ]
+    },
+    {
+      "id": "case-0552",
+      "index": 552,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        3072,
+        12288,
+        12288,
+        15,
+        17,
+        34,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 398,
+      "clauses": 411,
+      "artifacts": [
+        {
+          "file": "case-0552.json",
+          "sha256": "1a4b1bfd0b516da1ea239ac74bdb952ec6afa8cacaaa5a49586883309ef4d084",
+          "bytes": 687
+        },
+        {
+          "file": "case-0552.cnf",
+          "sha256": "7d92294bf7001ea34f103314215c2f533dcad7158a3d3269a6e9a0192a89813b",
+          "bytes": 6614
+        },
+        {
+          "file": "case-0552.lrat",
+          "sha256": "fbac4bd0966b35a09dfcbabd084f1d95d6e9c5ee2190e4dc16a68f183983b2bb",
+          "bytes": 629
+        }
+      ]
+    },
+    {
+      "id": "case-0560",
+      "index": 560,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        3072,
+        12288,
+        12288,
+        15,
+        17,
+        34,
+        48,
+        192,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "variables": 455,
+      "clauses": 539,
+      "artifacts": [
+        {
+          "file": "case-0560.json",
+          "sha256": "e7cb883c0a0e7562f4bc7d7aca442449a3420b641550bac7c20506af967139b3",
+          "bytes": 1009
+        },
+        {
+          "file": "case-0560.cnf",
+          "sha256": "7321d88e7af82fddcc3277cae93cff1731b8a91ea098503df37521f3ac052ad0",
+          "bytes": 8881
+        },
+        {
+          "file": "case-0560.lrat",
+          "sha256": "c87ee98a947bc3ab63d13bd115947ad4d2855d18577d22219eb55347f9d45008",
+          "bytes": 1992
+        }
+      ]
+    },
+    {
+      "id": "case-0566",
+      "index": 566,
+      "graph": [
+        768,
+        1280,
+        2304,
+        4352,
+        8704,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        136,
+        240
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 531,
+      "clauses": 605,
+      "artifacts": [
+        {
+          "file": "case-0566.json",
+          "sha256": "ac58528452464d695abea56b7856aa495eba22d1a9fe1abefd7ce4a5db8378df",
+          "bytes": 918
+        },
+        {
+          "file": "case-0566.cnf",
+          "sha256": "acfded35acc8640c10d4f76ce117b0065387da8e55a30e584dd0340c754f237d",
+          "bytes": 9875
+        },
+        {
+          "file": "case-0566.lrat",
+          "sha256": "2197729750bb2bb08935ad659de390c88ef1c11b77410b967d02211ea8996e7b",
+          "bytes": 790
+        }
+      ]
+    },
+    {
+      "id": "case-0575",
+      "index": 575,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        144,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 2390,
+      "clauses": 5218,
+      "artifacts": [
+        {
+          "file": "case-0575.json",
+          "sha256": "fa97238eb22f803393f9281667e5cb1550319921ad16f68db9dbb839155556a4",
+          "bytes": 5189
+        },
+        {
+          "file": "case-0575.cnf",
+          "sha256": "88e4cb2979a605e8ee8e2fcb23e07b3a891409a1be7e4c37eb99bffc07058050",
+          "bytes": 93835
+        },
+        {
+          "file": "case-0575.lrat",
+          "sha256": "f8c5e373f148a3ea39785f6ac2537540765dc0cdfefb481231523963a132c1f7",
+          "bytes": 7854
+        }
+      ]
+    },
+    {
+      "id": "case-0579",
+      "index": 579,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        144,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 318,
+      "clauses": 242,
+      "artifacts": [
+        {
+          "file": "case-0579.json",
+          "sha256": "29c2a833c88151b4008a5789fb14ef23e26c7a92936dae5f9dab863809c3c7f5",
+          "bytes": 471
+        },
+        {
+          "file": "case-0579.cnf",
+          "sha256": "0a0d34638fd45a690c9f6f49eabc767f5a5c3b094ad7526ea1caf2ad3c777489",
+          "bytes": 3925
+        },
+        {
+          "file": "case-0579.lrat",
+          "sha256": "bed91c348ad5765f633d5ff0f1a0d953ed25ca5cbf86c586d4ad1394d0331b0a",
+          "bytes": 601
+        }
+      ]
+    },
+    {
+      "id": "case-0583",
+      "index": 583,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        144,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6,
+        7,
+        7,
+        6
+      ],
+      "variables": 425,
+      "clauses": 453,
+      "artifacts": [
+        {
+          "file": "case-0583.json",
+          "sha256": "ba3f626020f290bd67b719e614820dd3321e72b36775d250b85d21d0fe435202",
+          "bytes": 852
+        },
+        {
+          "file": "case-0583.cnf",
+          "sha256": "92e2650f10fc2be0e65b4f38b1a4f354dcd4acf5ea20745900184690ed80a87e",
+          "bytes": 7632
+        },
+        {
+          "file": "case-0583.lrat",
+          "sha256": "1844ce9cc95ee91dfeca0c242f6e15350928f17eb2b145dac1133af6cf138678",
+          "bytes": 1545
+        }
+      ]
+    },
+    {
+      "id": "case-0585",
+      "index": 585,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        144,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 364,
+      "clauses": 356,
+      "artifacts": [
+        {
+          "file": "case-0585.json",
+          "sha256": "858f3df556b8405cbd683084f5c3daa5dce88c07112ac456e5cc6843f838223c",
+          "bytes": 663
+        },
+        {
+          "file": "case-0585.cnf",
+          "sha256": "c0d6b6a49609de78db40a5abf2c4a26ef2e0256a4f4d01ba7b568b7500f1433b",
+          "bytes": 5948
+        },
+        {
+          "file": "case-0585.lrat",
+          "sha256": "acf6f75ad377bf537aa803fc8aba788fbb967dcfcf6e446da975529540e70939",
+          "bytes": 931
+        }
+      ]
+    },
+    {
+      "id": "case-0586",
+      "index": 586,
+      "graph": [
+        768,
+        1280,
+        2304,
+        8448,
+        4608,
+        9216,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        68,
+        144,
+        232
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 440,
+      "clauses": 451,
+      "artifacts": [
+        {
+          "file": "case-0586.json",
+          "sha256": "e485f2629d463815ec9d8557a2c7cf154b75f9d69b4b9e694eba2ce8f21c8970",
+          "bytes": 739
+        },
+        {
+          "file": "case-0586.cnf",
+          "sha256": "86577ef2d4311d25aba462c76a3132a083b624728813f750b99fbf501a2bca46",
+          "bytes": 7549
+        },
+        {
+          "file": "case-0586.lrat",
+          "sha256": "bc0eac68397a79028d566ae5639c7e0b51b951d98dd139d6c91f4d4bb1bc140d",
+          "bytes": 790
+        }
+      ]
+    },
+    {
+      "id": "case-0590",
+      "index": 590,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        160,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 881,
+      "clauses": 1736,
+      "artifacts": [
+        {
+          "file": "case-0590.json",
+          "sha256": "7c9ce066a48f550b82fbbf197c9fd3eefba155cf5ee931834ee56d809d638dd5",
+          "bytes": 3083
+        },
+        {
+          "file": "case-0590.cnf",
+          "sha256": "dc7f750eacc6bc89a18b0e1e7569786583c87d885e1fd64773a7ed13f015863a",
+          "bytes": 28450
+        },
+        {
+          "file": "case-0590.lrat",
+          "sha256": "06ab8cb3146f56a36ff2cca19b79c093ee9942fabc33f8cd8b01543ed247ed08",
+          "bytes": 4713
+        }
+      ]
+    },
+    {
+      "id": "case-0595",
+      "index": 595,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        160,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 365,
+      "clauses": 308,
+      "artifacts": [
+        {
+          "file": "case-0595.json",
+          "sha256": "9ebbd3b414d9e90291565b42a2e80546b54e4c8b31a3f1ef3d41ba6c8f6af23d",
+          "bytes": 627
+        },
+        {
+          "file": "case-0595.cnf",
+          "sha256": "02d4e5bd3c0254d2315728904e57d7762472c6955641285e6ae5b3ee26dc3402",
+          "bytes": 5111
+        },
+        {
+          "file": "case-0595.lrat",
+          "sha256": "b516e2fe30f1ae0855ad7540ab2b30e1def2a5f572128e7c873fa2834f5f4649",
+          "bytes": 1322
+        }
+      ]
+    },
+    {
+      "id": "case-0598",
+      "index": 598,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        160,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "variables": 377,
+      "clauses": 338,
+      "artifacts": [
+        {
+          "file": "case-0598.json",
+          "sha256": "a2c30a725c57d93d90fb4205ca62089ed0e8dfa7d499e8444eb6f5b7e62d3469",
+          "bytes": 621
+        },
+        {
+          "file": "case-0598.cnf",
+          "sha256": "f779a8571543cf87aff6bd2dde3522c3bc7d3dc5f6745633ee72b949187dc51c",
+          "bytes": 5588
+        },
+        {
+          "file": "case-0598.lrat",
+          "sha256": "32d790fefb67135dac19c12393028eb64d52375e7fa0fbdacb4287c542b0e8c9",
+          "bytes": 587
+        }
+      ]
+    },
+    {
+      "id": "case-0599",
+      "index": 599,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        160,
+        204
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 488,
+      "clauses": 549,
+      "artifacts": [
+        {
+          "file": "case-0599.json",
+          "sha256": "15d79840549f19fb339080ed921f6bac32b4f5f5dab4a9cc556d16a159f792d9",
+          "bytes": 829
+        },
+        {
+          "file": "case-0599.cnf",
+          "sha256": "0e229eecd5361e4e8af4f21f5851f1ab1c02cc004939c74b7450e7bcea5c5432",
+          "bytes": 9171
+        },
+        {
+          "file": "case-0599.lrat",
+          "sha256": "634cc863357917846a3090195010488c95f6ff333b540fb26ac72fbd55252f57",
+          "bytes": 2052
+        }
+      ]
+    },
+    {
+      "id": "case-0617",
+      "index": 617,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        2560,
+        9216,
+        6144,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        192,
+        172
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "variables": 410,
+      "clauses": 419,
+      "artifacts": [
+        {
+          "file": "case-0617.json",
+          "sha256": "b91bda48a505801cb66c8ab6ef68913b58f3ff557ef0d5c07d536f5f0ee56fb4",
+          "bytes": 836
+        },
+        {
+          "file": "case-0617.cnf",
+          "sha256": "88d1275d9b9f690707ed3c533739e971d063b93bd0aeb2796f945385ebb9922f",
+          "bytes": 6935
+        },
+        {
+          "file": "case-0617.lrat",
+          "sha256": "30da520749f324eeb8ff040b5663636a553426be1bc1940ea3b66c09b93e08de",
+          "bytes": 879
+        }
+      ]
+    },
+    {
+      "id": "case-0631",
+      "index": 631,
+      "graph": [
+        768,
+        1280,
+        8448,
+        8448,
+        8704,
+        9216,
+        6144,
+        6144,
+        15,
+        17,
+        34,
+        192,
+        192,
+        60
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "variables": 461,
+      "clauses": 339,
+      "artifacts": [
+        {
+          "file": "case-0631.json",
+          "sha256": "e3b4f503a34648a9e623fac72200327a63a93f91af9ce210987f6a6911c7963d",
+          "bytes": 704
+        },
+        {
+          "file": "case-0631.cnf",
+          "sha256": "1afe4cdd7207e7051c55e6b17ee1a6e1a67dfb0d427ed14b6d4e0d1f44d9cf68",
+          "bytes": 5601
+        },
+        {
+          "file": "case-0631.lrat",
+          "sha256": "522c7b529a1dcc42bdac292daaa81838c62927921a351da9bba75002901fc169",
+          "bytes": 656
+        }
+      ]
+    },
+    {
+      "id": "case-0684",
+      "index": 684,
+      "graph": [
+        8448,
+        8448,
+        8448,
+        8448,
+        1536,
+        1536,
+        6144,
+        6144,
+        15,
+        48,
+        48,
+        192,
+        192,
+        15
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "variables": 1523,
+      "clauses": 2299,
+      "artifacts": [
+        {
+          "file": "case-0684.json",
+          "sha256": "a7c2d44363a896b27fd1429cf88be57cee2fb23a1ab638495ef5e1b938a8f80a",
+          "bytes": 2947
+        },
+        {
+          "file": "case-0684.cnf",
+          "sha256": "0fde747ba3710f6d5c4c7bad99b105b223d0e8c6c3fe3f04eb0c6d8957d43790",
+          "bytes": 39871
+        },
+        {
+          "file": "case-0684.lrat",
+          "sha256": "4957f7a2a20e5cd14046d20d85fe68fcd33ec66cf4b5a4bc7bd61c3d46512bc3",
+          "bytes": 4813
+        }
+      ]
+    },
+    {
+      "id": "case-0693",
+      "index": 693,
+      "graph": [
+        8448,
+        8448,
+        8448,
+        8448,
+        1536,
+        1536,
+        6144,
+        6144,
+        15,
+        48,
+        48,
+        192,
+        192,
+        15
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 980,
+      "clauses": 1284,
+      "artifacts": [
+        {
+          "file": "case-0693.json",
+          "sha256": "239af8ba29d486aa1ead6bfbd3651c0bcc213ec13be0a02bf3e334bc79bd2ec5",
+          "bytes": 1725
+        },
+        {
+          "file": "case-0693.cnf",
+          "sha256": "050dae47579dac8bd8fb0326883645b832ac4beb381d6d1bb80319dad64831a6",
+          "bytes": 20747
+        },
+        {
+          "file": "case-0693.lrat",
+          "sha256": "8f8a995d1932181174220ea2226765c14c5168f072a3b25c6fe25a5eff6f62c0",
+          "bytes": 835
+        }
+      ]
+    },
+    {
+      "id": "case-0694",
+      "index": 694,
+      "graph": [
+        8448,
+        8448,
+        8448,
+        8448,
+        1536,
+        1536,
+        6144,
+        6144,
+        15,
+        48,
+        48,
+        192,
+        192,
+        15
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6
+      ],
+      "variables": 1869,
+      "clauses": 4809,
+      "artifacts": [
+        {
+          "file": "case-0694.json",
+          "sha256": "5e5a39baabf169be436370f407c382e6afa4eb527f78aac7f1bca3ceb58b0676",
+          "bytes": 10785
+        },
+        {
+          "file": "case-0694.cnf",
+          "sha256": "0b07979c128ab30181f1c83da6e36e4fc9273d8386564eda78a0672fd67aa452",
+          "bytes": 74136
+        },
+        {
+          "file": "case-0694.lrat",
+          "sha256": "251b87ab7a9f0b01da9773dd4a97ca64d534e6fcc53a736d49da975e488b7b35",
+          "bytes": 5799
+        }
+      ]
+    },
+    {
+      "id": "case-0747",
+      "index": 747,
+      "graph": [
+        768,
+        768,
+        4352,
+        8448,
+        3072,
+        3072,
+        12288,
+        12288,
+        15,
+        3,
+        48,
+        48,
+        196,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 1102,
+      "clauses": 1791,
+      "artifacts": [
+        {
+          "file": "case-0747.json",
+          "sha256": "0d01c3bc8edead20c4624f26c1e3b9827eb59b461eff6631bfd5d59fc41bf435",
+          "bytes": 2877
+        },
+        {
+          "file": "case-0747.cnf",
+          "sha256": "a16e85be6c6f1a476663faba5e4b26148e4d8cf00ad01494379f2023d7f0f6d6",
+          "bytes": 28428
+        },
+        {
+          "file": "case-0747.lrat",
+          "sha256": "38b66e3f9e632c70d4cae5379685d2c5eabfba75c984ba8d5c9c9947338e261c",
+          "bytes": 4101
+        }
+      ]
+    },
+    {
+      "id": "case-0770",
+      "index": 770,
+      "graph": [
+        768,
+        768,
+        4352,
+        8448,
+        5120,
+        5120,
+        10240,
+        10240,
+        15,
+        3,
+        48,
+        192,
+        52,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 962,
+      "clauses": 1591,
+      "artifacts": [
+        {
+          "file": "case-0770.json",
+          "sha256": "0f8b6e17bdec9e420aadccf7d68d95f8cacd4bcb93c1e109f876f41edbf3c60f",
+          "bytes": 2629
+        },
+        {
+          "file": "case-0770.cnf",
+          "sha256": "84121e8b5efa771a6fe4eeecb43568b1316661601c43791d54910188de56bcc9",
+          "bytes": 24836
+        },
+        {
+          "file": "case-0770.lrat",
+          "sha256": "0e8e4683d47bebf1b1cdc326393771054e3ee5a2e6fdc0274bd4781db43b025b",
+          "bytes": 4074
+        }
+      ]
+    },
+    {
+      "id": "case-0795",
+      "index": 795,
+      "graph": [
+        768,
+        1280,
+        4352,
+        8448,
+        2560,
+        3072,
+        12288,
+        12288,
+        15,
+        17,
+        34,
+        48,
+        196,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 563,
+      "clauses": 539,
+      "artifacts": [
+        {
+          "file": "case-0795.json",
+          "sha256": "2b3ce4ff3890cb45274ddf4ab58d28c66846b5b212a31a9d9b33031dd0458ce4",
+          "bytes": 768
+        },
+        {
+          "file": "case-0795.cnf",
+          "sha256": "8ae81b30ff13c5873e4546263cbf53ff63bfc4bc236b3432e26a9fe2ae434484",
+          "bytes": 8759
+        },
+        {
+          "file": "case-0795.lrat",
+          "sha256": "b2e4ef45b06d2e4c332a3c19e64497e5f4c8accaec83874c9f6dda230fc6b788",
+          "bytes": 1709
+        }
+      ]
+    },
+    {
+      "id": "case-0812",
+      "index": 812,
+      "graph": [
+        768,
+        1280,
+        4352,
+        8448,
+        2560,
+        5120,
+        10240,
+        12288,
+        15,
+        17,
+        34,
+        80,
+        164,
+        200
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 491,
+      "clauses": 430,
+      "artifacts": [
+        {
+          "file": "case-0812.json",
+          "sha256": "43de4a6946330977818a879045cac76ee3072a349be3cf7695a1609cb50562ee",
+          "bytes": 723
+        },
+        {
+          "file": "case-0812.cnf",
+          "sha256": "98ea610b4862014201c7caf1d635c2eb68e4e203a271f1e4c3051a84e2b29b01",
+          "bytes": 6977
+        },
+        {
+          "file": "case-0812.lrat",
+          "sha256": "411c8a602efda65fd9b6b79a4559c108a397504c11aafde31af123362e51aca3",
+          "bytes": 1773
+        }
+      ]
+    },
+    {
+      "id": "case-0832",
+      "index": 832,
+      "graph": [
+        768,
+        1280,
+        4352,
+        8448,
+        4608,
+        9216,
+        6144,
+        10240,
+        15,
+        17,
+        34,
+        192,
+        84,
+        168
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variables": 473,
+      "clauses": 443,
+      "artifacts": [
+        {
+          "file": "case-0832.json",
+          "sha256": "bb4db53dcd7ae567a3de2fd6a80d9aaf0633d76d075b05cfab201d6ce1e0eb6e",
+          "bytes": 673
+        },
+        {
+          "file": "case-0832.cnf",
+          "sha256": "ef37a24232fa512812b3a16944680c5fdfa61e551223893aced9d3f85fae5a6b",
+          "bytes": 7164
+        },
+        {
+          "file": "case-0832.lrat",
+          "sha256": "0d4928353a0989a37a7a7224fcba7a87b7c9b663b410664208f97e9f0d9fe460",
+          "bytes": 864
+        }
+      ]
+    }
+  ]
+}
