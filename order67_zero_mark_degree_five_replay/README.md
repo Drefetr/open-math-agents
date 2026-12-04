@@ -36,6 +36,10 @@ lean -j1 --run Order67ArchivedFiveFormula.lean \
 
 Lean proves direct ambient exclusions for `case-db7d73212` and `case-e3bf6b627`. A zero-excess receiving terminal contains the center and the compulsory partners, making their common-low witnesses distinct. A second terminal can discard at most two old lows. Its remaining excess bounds the number of retained witnesses whose partners already have two selected-high contacts. [Second archived case](../Order67ZeroMarkDegreeFiveSecondArchive.lean) · [Third archived case](../Order67ZeroMarkDegreeFiveThirdArchive.lean)
 
+The 730- and 761-clause formulas also have kernel-checked refutations. Each proof checks consecutive RUP and deletion segments against explicit clause snapshots. The archive runners compare the explicit CNF and the generated sequential encoding with the archived DIMACS, and compare the reflected proof with the exact LRAT bytes and parsed actions. The generated-encoding comparison is a runtime check. [730-clause proof](../Order67ArchivedFiveDbFormula.lean) · [761-clause proof](../Order67ArchivedFiveE3Formula.lean) · [Segment exporter](../Order67ArchivedFiveSegments.py)
+
+With the case's built Lean modules on `LEAN_PATH`, run `lean -j1 --run Order67ArchivedFiveDbRun.lean CASE.json CASE.cnf CASE.lrat` for `db7d73212`, or use `Order67ArchivedFiveE3Run.lean` for `e3bf6b627`. To regenerate their snapshot modules, run `python -B Order67ArchivedFiveSegments.py Db CASE.cnf CASE.lrat OUTPUT` or substitute `E3` for the third case.
+
 Together with the [degree-six archive](../order67_zero_mark_no_d_replay/README.md) and the preceding reductions, this completes the computational exclusion of maximum bare degree ten in the fourteen-high branch at ordinary independence twelve. Kernel verification of the full rooted enumeration and every graph-to-incidence step remains open.
 
 The [rooted coverage pilot](coverage_pilot/README.md) reproduces the eight surviving orbits at the initial screens for outside topology 250 and verifies their propositional coverage by LRAT.

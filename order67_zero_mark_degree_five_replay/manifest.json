@@ -182,6 +182,11 @@
         "file": "Order67ZeroMarkDegreeFiveSecondArchive.lean",
         "theorem": "Erdos151.Order67.zero_mark_h5_second_archive_excluded"
       },
+      "lean_kernel_refutation": {
+        "file": "Order67ArchivedFiveDbFormula.lean",
+        "theorem": "Erdos151.Order67.ArchivedFiveDbFormula.formula_unsat",
+        "archive_checker": "Order67ArchivedFiveDbRun.lean"
+      },
       "artifacts": [
         {
           "file": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513.json",
@@ -243,6 +248,11 @@
       "lean_ambient_exclusion": {
         "file": "Order67ZeroMarkDegreeFiveThirdArchive.lean",
         "theorem": "Erdos151.Order67.zero_mark_h5_third_archive_excluded"
+      },
+      "lean_kernel_refutation": {
+        "file": "Order67ArchivedFiveE3Formula.lean",
+        "theorem": "Erdos151.Order67.ArchivedFiveE3Formula.formula_unsat",
+        "archive_checker": "Order67ArchivedFiveE3Run.lean"
       },
       "artifacts": [
         {
