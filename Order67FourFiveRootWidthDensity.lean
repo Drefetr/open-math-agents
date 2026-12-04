@@ -32,17 +32,22 @@ theorem four_four_seventeen_coarse_floor {G : SimpleGraph (Fin 17)} [DecidableRe
   omega
 
 open Classical in
-theorem four_five_root_width_budget_impossible {n s d count floor limit : Nat}
+theorem four_five_root_width_labeled_atlas {n s d count floor limit : Nat}
     {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4)
     (hGc : Gᶜ.CliqueFree 5) (v : Fin n) (hDeg : G.degree v = d) (hMin : ∀ x, d ≤ G.degree x)
     (hSide : (Gᶜ.neighborFinset v).card = s)
     (hSideEdges : floor ≤ (G.induce (Gᶜ.neighborFinset v : Set (Fin n))).edgeFinset.card)
     (hLimit : G.edgeFinset.card ≤ limit) (rows : Array (Array Nat))
     (hAtlas : ∀ B : SimpleGraph (Fin d), AtlasTriangleFree B →
-      ∃ Q, Q ∈ atlasGraphList (n := d) (m := count) rows ∧ Nonempty (B ≃g Q))
-    (hChecks : ∀ i : Fin count, let neighbors := rows[i.val]?.getD #[]
-      ∃ obstruction, fourFiveWidthObstructionCheck s d
-        (fourFiveRootWidthBudget d floor limit neighbors) neighbors obstruction = true) : False := by
+      ∃ Q, Q ∈ atlasGraphList (n := d) (m := count) rows ∧ Nonempty (B ≃g Q)) :
+    ∃ (i : Fin count) (eN : Fin d ↪ Fin n) (w : Fin d → Nat),
+      let neighbors := rows[i.val]?.getD #[]
+      univ.map eN = G.neighborFinset v ∧
+      (G.induce (G.neighborFinset v : Set (Fin n))).edgeFinset.card =
+        (atlasGraphOfRows (n := d) neighbors).edgeFinset.card ∧
+      (∀ j, G.degree (eN j) = 1 + residualRootNeighborDegree d neighbors j.val + w j) ∧
+      (∀ j k, G.Adj (eN j) (eN k) ↔ (atlasGraphOfRows neighbors).Adj j k) ∧
+      FourFiveRootWidthModel s d (fourFiveRootWidthBudget d floor limit neighbors) neighbors w := by
   let N := G.neighborFinset v
   let S := Gᶜ.neighborFinset v
   let e : Fin d ≃ N := (Fintype.equivFinOfCardEq (by
@@ -74,6 +79,42 @@ theorem four_five_root_width_budget_impossible {n s d count floor limit : Nat}
     change floor ≤ (G.induce (S : Set (Fin n))).edgeFinset.card at hSideEdges
     omega
   have hModel := four_five_root_labeled_width_model hG hGc v neighbors eS eN hS hN hIn hMin hBudget
+  exact ⟨i, eN, _, hN, hNearEdges.symm, residual_root_labeled_degree_split v neighbors eS eN hS hN hIn, hIn, hModel⟩
+
+open Classical in
+theorem four_five_root_width_atlas {n s d count floor limit : Nat}
+    {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4)
+    (hGc : Gᶜ.CliqueFree 5) (v : Fin n) (hDeg : G.degree v = d) (hMin : ∀ x, d ≤ G.degree x)
+    (hSide : (Gᶜ.neighborFinset v).card = s)
+    (hSideEdges : floor ≤ (G.induce (Gᶜ.neighborFinset v : Set (Fin n))).edgeFinset.card)
+    (hLimit : G.edgeFinset.card ≤ limit) (rows : Array (Array Nat))
+    (hAtlas : ∀ B : SimpleGraph (Fin d), AtlasTriangleFree B →
+      ∃ Q, Q ∈ atlasGraphList (n := d) (m := count) rows ∧ Nonempty (B ≃g Q)) :
+    ∃ (i : Fin count) (eN : Fin d ↪ Fin n) (w : Fin d → Nat),
+      let neighbors := rows[i.val]?.getD #[]
+      univ.map eN = G.neighborFinset v ∧
+      (G.induce (G.neighborFinset v : Set (Fin n))).edgeFinset.card =
+        (atlasGraphOfRows (n := d) neighbors).edgeFinset.card ∧
+      (∀ j, G.degree (eN j) = 1 + residualRootNeighborDegree d neighbors j.val + w j) ∧
+      FourFiveRootWidthModel s d (fourFiveRootWidthBudget d floor limit neighbors) neighbors w := by
+  obtain ⟨i, eN, w, hN, hNearEdges, hDegrees, _, hModel⟩ :=
+    four_five_root_width_labeled_atlas hG hGc v hDeg hMin hSide hSideEdges hLimit rows hAtlas
+  exact ⟨i, eN, w, hN, hNearEdges, hDegrees, hModel⟩
+
+open Classical in
+theorem four_five_root_width_budget_impossible {n s d count floor limit : Nat}
+    {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4)
+    (hGc : Gᶜ.CliqueFree 5) (v : Fin n) (hDeg : G.degree v = d) (hMin : ∀ x, d ≤ G.degree x)
+    (hSide : (Gᶜ.neighborFinset v).card = s)
+    (hSideEdges : floor ≤ (G.induce (Gᶜ.neighborFinset v : Set (Fin n))).edgeFinset.card)
+    (hLimit : G.edgeFinset.card ≤ limit) (rows : Array (Array Nat))
+    (hAtlas : ∀ B : SimpleGraph (Fin d), AtlasTriangleFree B →
+      ∃ Q, Q ∈ atlasGraphList (n := d) (m := count) rows ∧ Nonempty (B ≃g Q))
+    (hChecks : ∀ i : Fin count, let neighbors := rows[i.val]?.getD #[]
+      ∃ obstruction, fourFiveWidthObstructionCheck s d
+        (fourFiveRootWidthBudget d floor limit neighbors) neighbors obstruction = true) : False := by
+  obtain ⟨i, _, _, _, _, _, hModel⟩ :=
+    four_five_root_width_atlas hG hGc v hDeg hMin hSide hSideEdges hLimit rows hAtlas
   obtain ⟨obstruction, hChecked⟩ := hChecks i
   exact four_five_width_obstruction_excludes hModel obstruction hChecked
 

@@ -138,14 +138,13 @@ theorem residual_twenty_nine_edges_ge_166 {G : SimpleGraph (Fin 29)} [DecidableR
   omega
 
 open Classical in
-/-- Relabel the actual residue to apply a `(4,5)` density bound. -/
-theorem nine_anchor_actual_residue_edge_floor {n bound : Nat}
+/-- Relabel the actual residue as a graph with no four-clique or independent five-set. -/
+theorem nine_anchor_actual_residue_iso {n : Nat}
     {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
-    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = n)
-    (hEdges : ∀ (B : SimpleGraph (Fin n)) [DecidableRel B.Adj],
-      B.CliqueFree 4 → Bᶜ.CliqueFree 5 → bound ≤ B.edgeFinset.card) :
-    bound ≤ (G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))).edgeFinset.card := by
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = n) :
+    ∃ B : SimpleGraph (Fin n), B.CliqueFree 4 ∧ Bᶜ.CliqueFree 5 ∧
+      Nonempty (B ≃g G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))) := by
   let R := TwelveAnchorFloor.residue (G := G) I
   let e : Fin n ≃ R := (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hOrder)).symm
   let f : Fin n ↪ Fin 67 := e.toEmbedding.trans (Function.Embedding.subtype _)
@@ -167,7 +166,18 @@ theorem nine_anchor_actual_residue_edge_floor {n bound : Nat}
     have hSmall := nine_anchor_residue_independence_le_four hNo14 hI hSize hSub hInd
     rw [card_map, hS.2] at hSmall
     omega
-  have hIso : B ≃g G.induce (R : Set (Fin 67)) := Iso.comap e _
+  exact ⟨B, hCl, hCo, ⟨Iso.comap e _⟩⟩
+
+open Classical in
+/-- Relabel the actual residue to apply a `(4,5)` density bound. -/
+theorem nine_anchor_actual_residue_edge_floor {n bound : Nat}
+    {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = n)
+    (hEdges : ∀ (B : SimpleGraph (Fin n)) [DecidableRel B.Adj],
+      B.CliqueFree 4 → Bᶜ.CliqueFree 5 → bound ≤ B.edgeFinset.card) :
+    bound ≤ (G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))).edgeFinset.card := by
+  obtain ⟨B, hCl, hCo, ⟨hIso⟩⟩ := nine_anchor_actual_residue_iso hG hNo14 hI hSize hOrder
   exact (hEdges B hCl hCo).trans_eq hIso.card_edgeFinset_eq
 
 open Classical in

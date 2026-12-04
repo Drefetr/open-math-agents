@@ -99,6 +99,31 @@ private theorem triple_sum_cycle (f : V → V → V → Nat) :
   rw [sum_comm]
   exact sum_congr rfl fun _ _ => sum_comm
 
+/-- Every triangle contributes to the link edge counts at its three vertices. -/
+theorem three_dvd_sum_neighbor_edge_counts {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
+    3 ∣ ∑ x : Fin n, (G.induce (G.neighborFinset x : Set (Fin n))).edgeFinset.card := by
+  let first (x y z : Fin n) := if x.val < y.val ∧ x.val < z.val then triangleIndicator G x y z else 0
+  have hStep (x y z : Fin n) : triangleIndicator G x y z = first x y z + first y z x + first z x y := by
+    by_cases h : G.Adj x y ∧ G.Adj x z ∧ G.Adj y z
+    · obtain ⟨hxy, hxz, hyz⟩ := h
+      have hxy' : x.val ≠ y.val := fun h => G.irrefl ((Fin.ext h).symm ▸ hxy)
+      have hxz' : x.val ≠ z.val := fun h => G.irrefl ((Fin.ext h).symm ▸ hxz)
+      have hyz' : y.val ≠ z.val := fun h => G.irrefl ((Fin.ext h).symm ▸ hyz)
+      by_cases hx : x.val < y.val ∧ x.val < z.val <;>
+        by_cases hy : y.val < z.val ∧ y.val < x.val <;>
+        by_cases hz : z.val < x.val ∧ z.val < y.val <;>
+        simp only [first, triangleIndicator, hxy, hxz, hyz, hxy.symm, hxz.symm, hyz.symm,
+          hx, hy, hz, and_true, if_true, if_false] <;>
+        omega
+    · simp only [first, triangleIndicator, G.adj_comm y x, G.adj_comm z y, G.adj_comm z x,
+        and_comm, and_left_comm, and_assoc, h, if_false, ite_self, Nat.add_zero]
+  have hSum := congrArg (fun f : Fin n → Fin n → Fin n → Nat => ∑ x, ∑ y, ∑ z, f x y z)
+    (funext fun x => funext fun y => funext fun z => hStep x y z)
+  simp only [sum_triangles_at, ← mul_sum, sum_add_distrib] at hSum
+  rw [triple_sum_cycle first, triple_sum_cycle (fun x y z => first y z x), triple_sum_cycle first] at hSum
+  refine ⟨(∑ x : Fin n, (G.induce (G.neighborFinset x : Set (Fin n))).edgeFinset.card) / 3, ?_⟩
+  omega
+
 /-- At an ordered triple of distinct vertices, the three edges are
 monochromatic or have a unique ordinary-to-complement transition. -/
 theorem walker_triangle_and_contact_identity (G : SimpleGraph V) [DecidableRel G.Adj] :

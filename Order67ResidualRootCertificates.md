@@ -11,6 +11,8 @@ For a graph with no four-clique and no independent four-set, Lean proves the fol
 | 15 | 47 | 6 | 45 | 20 |
 | 15 | 48 | 6 | 45 | 139 |
 | 15 | 49 | 6 | 45 | 440 |
+| 15 | 50 | 6 | 45 | 1,124 |
+| 16 | 60 | 7 | 27 | 527 |
 
 The atlas counts at order 12 cover the degree-four root. The degree-three argument uses the eight nonneighbors and ordinary degree sums. The order-14 and order-15 bounds of 39 and 47 suffice for the ten-anchor profile theorem. [Degree-three argument](Order67ResidualDensityTwelveThree.lean) · [Profile arithmetic](Order67TenAnchorProfiles.lean)
 
@@ -27,3 +29,7 @@ An independent triple of root neighbors must meet every nonneighbor of the root.
 The order-15 bound of 49 excludes exactly 48 edges. The 440 crossing-width profiles reduce to 215 selected-row witnesses, 16 of which use independent triples. `python -B Order67ResidualTripleDensityCertificates.py --order 15 --check` reproduces the emitted source files. The Lean proofs compile on 4.33.1 with `-j1 -s 65536`. The bound supplies the last premise in Walker's calculation at order 24. [Graph reduction](Order67ResidualFifteenTripleModel.lean) · [Checked density theorem](Order67ResidualFifteenTripleCertificate.lean) · [Order-24 theorem](Order67NineAnchorDensityTwentyFourCertified.lean)
 
 The order-14 bound of 41 excludes 39 and 40 edges. The 256 crossing-width profiles reduce to 132 witnesses, 25 of which use independent triples. `python -B Order67ResidualTripleDensityCertificates.py --order 14 --check` reproduces the emitted sources. This bound supplies the nonneighbor density in the order-21 and order-22 calculations. [Fourteen-vertex theorem](Order67ResidualFourteenTripleCertificate.lean) · [Order-21 calculation](Order67FourFiveSparseMiddleDensity.lean) · [Order-22 calculation](Order67FourFiveDensityTwentyTwo.lean)
+
+The order-15 bound of 50 excludes exactly 49 edges. Relabeling the six root neighbors groups the 1,124 width profiles into 386 orbits. Existing checked witnesses cover 179 orbits, and the generator supplies 169 additional witnesses. Lean checks the witness index and relabeling used for each width profile. `python -B Order67ResidualTripleDensityCertificates.py --order 15 --edge-limit 49 --check` regenerates and checks the sources. [Relabeling proof](Order67ResidualRootOrbit.lean) · [Graph theorem](Order67ResidualFifteenFortyNineTripleCertificate.lean)
+
+The order-16 bound of 60 excludes at most 59 edges by reducing to a root of degree seven. The replay manifest records all 27 atlas pairs, 527 width profiles, and 160 checked witnesses. The bundle contains the pinned Lean sources, the source hashes and audit, and the portable emitters for the individual witness checks and the two bucket replacements. [Order-16 replay](order67_residual_sixteen_replay/README.md)

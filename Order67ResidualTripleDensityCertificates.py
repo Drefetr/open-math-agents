@@ -2,7 +2,7 @@
 
 import argparse
 from functools import cache
-from itertools import combinations, groupby
+from itertools import combinations, groupby, permutations
 import json
 
 from Order67ResidualRootCertificates import (
@@ -19,6 +19,7 @@ from Order67ResidualRootCertificates import (
 SIDE_SIZE = 8
 DENSITY_INTERVALS = {14: (39, 40), 15: (48, 48)}
 BUCKETED_PAIRS = {(15, 211, 20), (15, 211, 33)}
+BUCKETED_FORTY_NINE_SHARDS = {(211, 18, 4), (215, 19, 0)}
 BUCKET_SIZE = 6
 
 
@@ -122,26 +123,42 @@ def cut_case(outside, neighbors, widths):
     return tuple(rows), tuple(triples)
 
 
-def build_cases(levels, order):
-    degree = order - SIDE_SIZE - 1
+def density_interval(order, edge_limit):
     low, limit = DENSITY_INTERVALS[order]
+    if edge_limit is None or edge_limit == limit:
+        return low, limit
+    if order == 15 and edge_limit == 49:
+        return 49, 49
+    raise ValueError(
+        f"No density interval for order {order} and edge limit {edge_limit}"
+    )
+
+
+def crossing_widths(outside, neighbors, low, limit):
+    degree = len(neighbors)
+    base = (
+        degree
+        + SIDE_SIZE * (SIDE_SIZE - 1) // 2
+        - edge_count(outside)
+        + edge_count(neighbors)
+    )
+    for widths in width_vectors(SIDE_SIZE, neighbors, max(0, limit - base)):
+        if sum(widths) >= max(0, low - base) and all(
+            width <= 7 - row.bit_count() for width, row in zip(widths, neighbors)
+        ):
+            yield widths
+
+
+def build_cases(levels, order, edge_limit=None):
+    degree = order - SIDE_SIZE - 1
+    low, limit = density_interval(order, edge_limit)
     for i_s in allowed_indices(levels[SIDE_SIZE]):
         outside = levels[SIDE_SIZE][i_s]
         for i_n in allowed_indices(levels[degree]):
             neighbors = levels[degree][i_n]
-            base = (
-                degree
-                + SIDE_SIZE * (SIDE_SIZE - 1) // 2
-                - edge_count(outside)
-                + edge_count(neighbors)
-            )
             certificates = {}
             count = 0
-            for widths in width_vectors(SIDE_SIZE, neighbors, max(0, limit - base)):
-                if sum(widths) < max(0, low - base) or any(
-                    width > 7 - row.bit_count() for width, row in zip(widths, neighbors)
-                ):
-                    continue
+            for widths in crossing_widths(outside, neighbors, low, limit):
                 count += 1
                 rows, triples = cut_case(outside, neighbors, widths)
                 canonical = tuple(
@@ -149,6 +166,83 @@ def build_cases(levels, order):
                 )
                 certificates.setdefault((canonical, rows, triples), None)
             yield i_s, i_n, count, tuple(certificates)
+
+
+@cache
+def neighbor_automorphisms(neighbors):
+    degree = len(neighbors)
+    degrees = [row.bit_count() for row in neighbors]
+    pairs = [
+        (i, j, has_edge(neighbors, i, j)) for i, j in combinations(range(degree), 2)
+    ]
+    return tuple(
+        perm
+        for perm in permutations(range(degree))
+        if all(degrees[i] == degrees[perm[i]] for i in range(degree))
+        and all(
+            has_edge(neighbors, perm[i], perm[j]) == adjacent
+            for i, j, adjacent in pairs
+        )
+    )
+
+
+def select_forty_nine_witnesses(levels, previous_cases, cases):
+    """Reuse prior exclusions and cover the other width profiles up to relabeling."""
+    previous = {(s, n): witnesses for s, n, _, witnesses in previous_cases}
+    raw_count = 0
+    orbit_count = 0
+    reused_count = 0
+    selections = []
+    routes = {}
+
+    def matches(widths, witness):
+        checked, rows, _ = witness
+        return all(widths[i] == checked[i] for i in rows)
+
+    for s, n, count, witnesses in cases:
+        outside, neighbors = levels[8][s], levels[6][n]
+        perms = neighbor_automorphisms(tuple(neighbors))
+        orbits = {}
+        profiles = list(crossing_widths(outside, neighbors, 49, 49))
+        for widths in profiles:
+            images = {tuple(widths[i] for i in perm) for perm in perms}
+            orbits.setdefault(min(images), images)
+        missing = {
+            rep
+            for rep, images in orbits.items()
+            if not any(
+                matches(w, witness) for w in images for witness in previous[s, n]
+            )
+        }
+        raw_count += count
+        orbit_count += len(orbits)
+        reused_count += len(orbits) - len(missing)
+        covers = [
+            {rep for rep in missing if any(matches(w, witness) for w in orbits[rep])}
+            for witness in witnesses
+        ]
+        chosen = []
+        while missing:
+            i = max(
+                range(len(witnesses)), key=lambda index: len(covers[index] & missing)
+            )
+            used = covers[i] & missing
+            if not used:
+                raise ValueError(f"No witness covers the remaining orbits for {s}, {n}")
+            chosen.append(witnesses[i])
+            missing -= used
+        selections.append((s, n, count, chosen))
+        combined = (*previous[s, n], *chosen)
+        routes[s, n] = [
+            next(
+                (p, j)
+                for j, witness in enumerate(combined)
+                for p, perm in enumerate(perms)
+                if all(widths[perm[i]] == witness[0][i] for i in witness[1])
+            )
+            for widths in profiles
+        ]
+    return selections, (raw_count, orbit_count, reused_count), routes
 
 
 def lean_witness(witness):
@@ -234,9 +328,11 @@ def numeric_header(degree, description):
     ]
 
 
-def emit_bucket_witness(i_s, i_n, index, witness, options):
-    name = f"fifteenTripleWitness{i_s}_{i_n}_{index}"
-    module = f"Order67ResidualFifteenTripleS{i_s}N{i_n}Witness{index}"
+def emit_bucket_witness(i_s, i_n, index, witness, options, limit=48):
+    case = "FifteenFortyNine" if limit == 49 else "Fifteen"
+    case_word = case[0].lower() + case[1:]
+    name = f"{case_word}TripleWitness{i_s}_{i_n}_{index}"
+    module = f"Order67Residual{case}TripleS{i_s}N{i_n}Witness{index}"
     widths, rows, _ = witness
     domain = options[widths[rows[0]]]
     buckets = [domain[i : i + BUCKET_SIZE] for i in range(0, len(domain), BUCKET_SIZE)]
@@ -277,17 +373,26 @@ def emit_bucket_witness(i_s, i_n, index, witness, options):
     return ROOT / f"{module}.lean", "\n".join(lines).encode()
 
 
-def emit_numeric_shard(module, degree, i_s, i_n, name, witnesses):
+def emit_numeric_shard(module, degree, i_s, i_n, name, witnesses, parts=()):
     neighbors = f"(atlasLevel{degree}Rows[{i_n}]?.getD #[])"
     data = ",\n    ".join(map(lean_witness, witnesses))
-    lines = numeric_header(degree, "One batch of checked selected-row witnesses.")
+    lines = [f"import {part}" for part, _ in parts] + numeric_header(
+        degree, "One batch of checked selected-row witnesses."
+    )
+    proof = (
+        combine_checked_witnesses(
+            name, [(f"[{entry}]", f"{entry}_checked") for _, entry in parts]
+        )
+        if parts
+        else ["  decide +kernel"]
+    )
     lines += [
         f"abbrev {name} : List ResidualRootTripleWidthWitness := [{data}]",
         "",
         f"theorem {name}_checked :",
         f"    residualRootTripleWidthWitnessCheckWithOptions 8 {degree} {neighbors}",
         f"      residualRootCommon{i_s} residualRootTouching{i_s} residualRootWidthOptions{i_s} {name} = true := by",
-        "  decide +kernel",
+        *proof,
         "",
         "end Erdos151.Order67",
         "",
@@ -305,20 +410,63 @@ def combine_checked_witnesses(name, shards):
     ]
 
 
-def emit_sources(cases, order):
+def emit_forty_nine_permutations(level):
+    indices = allowed_indices(level)
+    for start in range(0, len(indices), 5):
+        lines = [
+            "import Order67ResidualRootOrbit",
+            "import Order67TriangleFreeAtlasEightLevel6",
+            "",
+            "/-! Checked relabelings of the six root neighbors. -/",
+            "namespace Erdos151.Order67",
+            "",
+            "set_option maxHeartbeats 0",
+            "set_option maxRecDepth 100000",
+            "",
+        ]
+        for i in indices[start : start + 5]:
+            names = ",\n    ".join(
+                f"ResidualRootOrbit.permutationOfArray #{list(perm)}"
+                for perm in neighbor_automorphisms(tuple(level[i]))
+            )
+            lines += [
+                f"abbrev fifteenFortyNinePermutations{i} : List (Fin 6 → Fin 6) := [{names}]",
+                "",
+                f"theorem fifteen_forty_nine_permutations{i}_checked :",
+                f"    fifteenFortyNinePermutations{i}.all",
+                f"      (ResidualRootOrbit.permCheck (atlasLevel6Rows[{i}]?.getD #[])) = true := by",
+                "  decide +kernel",
+                "",
+            ]
+        lines += ["end Erdos151.Order67", ""]
+        module = f"Order67ResidualFifteenFortyNinePermutations{start}"
+        yield ROOT / f"{module}.lean", "\n".join(lines).encode()
+
+
+def emit_sources(cases, order, edge_limit=None, orbit_routes=None):
     levels = json.loads(ATLAS.read_bytes())["levels"]
     degree = order - SIDE_SIZE - 1
     count_n = len(levels[degree])
-    _, limit = DENSITY_INTERVALS[order]
+    _, limit = density_interval(order, edge_limit)
     order_name = "Fourteen" if order == 14 else "Fifteen"
     order_word = order_name.lower()
-    prefix = f"Order67Residual{order_name}Triple"
-    candidate_widths = f"residual{order_name}TripleWidths"
-    witness_group = f"{order_word}TripleWitnesses"
-    cut_exclusion = f"residual_{order_word}_triple_cut_exclusion"
+    case_name = "FifteenFortyNine" if limit == 49 else order_name
+    case_word = "fifteen_forty_nine" if limit == 49 else order_word
+    prefix = f"Order67Residual{case_name}Triple"
+    model_module = (
+        f"{prefix}Model" if limit == 49 else "Order67ResidualFifteenTripleModel"
+    )
+    candidate_widths = f"residual{case_name}TripleWidths"
+    witness_group = f"{case_name[0].lower()}{case_name[1:]}TripleWitnesses"
+    cut_exclusion = f"residual_{case_word}_triple_cut_exclusion"
     atlas_good = f"residualAtlasGood{degree}"
-    weight_limit = 16 if order == 14 else 25
+    weight_limit = 16 if order == 14 else (14 if limit == 49 else 25)
     yield emit_width_options(levels)
+    orbit_modules = []
+    if limit == 49:
+        for path, source in emit_forty_nine_permutations(levels[degree]):
+            orbit_modules.append(path.stem)
+            yield path, source
     outside_indices = []
     for i_s, pairs in groupby(cases, key=lambda case: case[0]):
         outside_indices.append(i_s)
@@ -337,7 +485,7 @@ def emit_sources(cases, order):
                 neighbors = f"(atlasLevel{degree}Rows[{i_n}]?.getD #[])"
                 data = ",\n    ".join(map(lean_witness, witnesses))
                 proof = ["  decide +kernel"]
-                if (order, i_s, i_n) in BUCKETED_PAIRS:
+                if limit == 48 and (order, i_s, i_n) in BUCKETED_PAIRS:
                     options = width_options(levels[SIDE_SIZE][i_s])
                     names = []
                     for index, witness in enumerate(witnesses):
@@ -350,19 +498,40 @@ def emit_sources(cases, order):
                     proof = combine_checked_witnesses(
                         name, [(f"[{entry}]", f"{entry}_checked") for entry in names]
                     )
-                elif (order == 15 and i_s == 215 and part_index >= 2) or (
-                    order == 14 and len(witnesses) >= 7
+                elif (
+                    (limit == 48 and i_s == 215 and part_index >= 2)
+                    or (order == 14 and len(witnesses) >= 7)
+                    or (limit == 49 and len(witnesses) > 4)
                 ):
                     shards = []
                     for start in range(0, len(witnesses), 4):
                         entry = f"{name}Shard{start}"
+                        shard_witnesses = witnesses[start : start + 4]
+                        bucket_parts = []
+                        if (
+                            limit == 49
+                            and (i_s, i_n, start) in BUCKETED_FORTY_NINE_SHARDS
+                        ):
+                            options = width_options(levels[SIDE_SIZE][i_s])
+                            for index, witness in enumerate(shard_witnesses, start):
+                                path, source = emit_bucket_witness(
+                                    i_s, i_n, index, witness, options, limit
+                                )
+                                yield path, source
+                                bucket_parts.append(
+                                    (
+                                        path.stem,
+                                        f"fifteenFortyNineTripleWitness{i_s}_{i_n}_{index}",
+                                    )
+                                )
                         path, source = emit_numeric_shard(
                             f"{prefix}S{i_s}N{i_n}Shard{start}",
                             degree,
                             i_s,
                             i_n,
                             entry,
-                            witnesses[start : start + 4],
+                            shard_witnesses,
+                            bucket_parts,
                         )
                         yield path, source
                         lines.insert(0, f"import {path.stem}")
@@ -377,7 +546,7 @@ def emit_sources(cases, order):
                     [
                         f"abbrev {name} : List ResidualRootTripleWidthWitness := [{data}]",
                         "",
-                        f"theorem {order_word}_triple_witnesses_checked_{i_s}_{i_n} :",
+                        f"theorem {case_word}_triple_witnesses_checked_{i_s}_{i_n} :",
                         f"    residualRootTripleWidthWitnessCheckWithOptions 8 {degree} {neighbors}",
                         f"      residualRootCommon{i_s} residualRootTouching{i_s} residualRootWidthOptions{i_s} {name} = true := by",
                         *proof,
@@ -388,7 +557,8 @@ def emit_sources(cases, order):
             yield ROOT / f"{module}.lean", "\n".join(lines).encode()
 
         lines = [
-            "import Order67ResidualFifteenTripleModel",
+            f"import {model_module}",
+            *(f"import {part}" for part in orbit_modules),
             *(f"import {part}" for part in parts),
             "",
             "/-! Coverage and exclusion for one nonneighbor atlas graph. -/",
@@ -400,20 +570,37 @@ def emit_sources(cases, order):
         ]
         for _, i_n, _, _ in pairs:
             neighbors = f"(atlasLevel{degree}Rows[{i_n}]?.getD #[])"
-            lines.extend(
-                [
+            current = f"{witness_group}{i_s}_{i_n}"
+            if limit == 49:
+                previous = f"fifteenTripleWitnesses{i_s}_{i_n}"
+                lines += [
+                    f"private theorem combinedChecked{i_n} :",
+                    f"    residualRootTripleWidthWitnessCheckWithOptions 8 6 {neighbors}",
+                    f"      residualRootCommon{i_s} residualRootTouching{i_s} residualRootWidthOptions{i_s}",
+                    f"      ({previous} ++ {current}) = true := by",
+                    "  simp only [residualRootTripleWidthWitnessCheckWithOptions_append,",
+                    f"    fifteen_triple_witnesses_checked_{i_s}_{i_n}, {case_word}_triple_witnesses_checked_{i_s}_{i_n}, Bool.true_and]",
+                    "",
                     f"private theorem covered{i_n} :",
-                    f"    ({candidate_widths} {outside} {neighbors}).all",
-                    f"      (fun widths => residualRootTripleWidthCovered widths {witness_group}{i_s}_{i_n}) = true := by",
+                    f"    ResidualRootOrbit.widthRoutesCovered 6 fifteenFortyNinePermutations{i_n}",
+                    f"      ({previous} ++ {current}) ({candidate_widths} {outside} {neighbors})",
+                    f"      {orbit_routes[i_s, i_n]} = true := by",
                     "  decide +kernel",
                     "",
                 ]
-            )
+            else:
+                lines += [
+                    f"private theorem covered{i_n} :",
+                    f"    ({candidate_widths} {outside} {neighbors}).all",
+                    f"      (fun widths => residualRootTripleWidthCovered widths {current}) = true := by",
+                    "  decide +kernel",
+                    "",
+                ]
         neighbors = f"(atlasLevel{degree}Rows[iN.val]?.getD #[])"
         branches = " | ".join(["hIndex"] * len(pairs))
         lines.extend(
             [
-                f"theorem residual_{order_word}_triple_cuts_{i_s} (iN : Fin {count_n}) (hN : iN.val ∈ {atlas_good})",
+                f"theorem residual_{case_word}_triple_cuts_{i_s} (iN : Fin {count_n}) (hN : iN.val ∈ {atlas_good})",
                 "    {masks : Nat → Nat}",
                 f"    (model : ResidualRootCutModel 8 {degree} {outside} {neighbors}",
                 f"      (residualRootEdgeBudget 8 {degree} {outside} {neighbors} {limit}) masks)",
@@ -426,13 +613,19 @@ def emit_sources(cases, order):
             ]
         )
         for _, i_n, _, _ in pairs:
-            lines.extend(
-                [
+            if limit == 49:
+                lines += [
+                    "  · exact ResidualRootOrbit.covered_width_excluded_with_options model hCols",
+                    f"      residual_root_pair_tables_{i_s} residual_root_width_options_{i_s} _ _",
+                    f"      fifteen_forty_nine_permutations{i_n}_checked",
+                    f"      (ResidualRootOrbit.width_routes_covered_of_mem covered{i_n} hWidth) combinedChecked{i_n}",
+                ]
+            else:
+                lines += [
                     "  · exact residual_root_covered_width_witnesses_exclude_with_options model hCols",
                     f"      residual_root_pair_tables_{i_s} residual_root_width_options_{i_s} _",
-                    f"      (List.all_eq_true.mp covered{i_n} _ hWidth) {order_word}_triple_witnesses_checked_{i_s}_{i_n}",
+                    f"      (List.all_eq_true.mp covered{i_n} _ hWidth) {case_word}_triple_witnesses_checked_{i_s}_{i_n}",
                 ]
-            )
         lines += ["", "end Erdos151.Order67", ""]
         yield (
             ROOT / f"{prefix}S{i_s}.lean",
@@ -449,14 +642,14 @@ def emit_sources(cases, order):
         "open Finset SimpleGraph",
         "",
         "set_option maxRecDepth 100000 in",
-        f"theorem {cut_exclusion} : Residual{order_name}TripleCutExclusion := by",
-        f"  simp only [Residual{order_name}TripleCutExclusion, ResidualRootTripleCutExclusion]",
+        f"theorem {cut_exclusion} : Residual{case_name}TripleCutExclusion := by",
+        f"  simp only [Residual{case_name}TripleCutExclusion, ResidualRootTripleCutExclusion]",
         "  intro iS iN hS hN masks model hCols hWidth",
         "  simp only [residualAtlasGood8, List.mem_cons, List.not_mem_nil, or_false] at hS",
         f"  rcases hS with {branches}",
         "  all_goals simp only [hIndex] at model hCols hWidth",
         *[
-            f"  · exact residual_{order_word}_triple_cuts_{i_s} iN hN model hCols hWidth"
+            f"  · exact residual_{case_word}_triple_cuts_{i_s} iN hN model hCols hWidth"
             for i_s in outside_indices
         ],
         "",
@@ -476,6 +669,7 @@ def emit_sources(cases, order):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--order", type=int, choices=DENSITY_INTERVALS, default=15)
+    parser.add_argument("--edge-limit", type=int, choices=(40, 48, 49))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--emit-json", action="store_true", help="Emit the canonical witness data"
@@ -489,12 +683,24 @@ def main():
         help="Verify the checked-in Lean certificate files",
     )
     args = parser.parse_args()
+    try:
+        density_interval(args.order, args.edge_limit)
+    except ValueError as error:
+        parser.error(str(error))
     levels = json.loads(ATLAS.read_bytes())["levels"]
-    cases = list(build_cases(levels, args.order))
+    cases = list(build_cases(levels, args.order, args.edge_limit))
+    routes = None
+    if args.edge_limit == 49:
+        previous = list(build_cases(levels, 15))
+        cases, (raw, orbits, reused), routes = select_forty_nine_witnesses(
+            levels, previous, cases
+        )
+        if not args.emit_json:
+            print(f"{raw} widths in {orbits} orbits, {reused} with previous witnesses")
     if args.emit_json:
         print(json.dumps(cases, separators=(",", ":")))
     elif args.emit_lean or args.check:
-        for path, source in emit_sources(cases, args.order):
+        for path, source in emit_sources(cases, args.order, args.edge_limit, routes):
             write_or_check(path, source, args.check)
         print(
             f"{sum(case[2] for case in cases)} width profiles and {sum(len(case[3]) for case in cases)} witnesses"

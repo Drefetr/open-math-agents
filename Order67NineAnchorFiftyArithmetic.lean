@@ -64,6 +64,22 @@ private theorem anchor_affine_cost {z p q s c : Nat}
   have hLinks := Nat.mul_le_mul_left (linkWeight z) (Nat.add_le_add_right hs q)
   omega
 
+theorem nine_anchor_seventeen_private_score {V : Type*} [DecidableEq V] {I : Finset V}
+    (p q s c : V → Nat) {e ord : Nat} (hSize : I.card = 9)
+    (hOrd : 34 ≤ ord + ∑ a ∈ I, q a)
+    (hLinks : 34 ≤ (∑ a ∈ I, s a) + (∑ a ∈ I, q a))
+    (hBudget : 2 * e + ord + (∑ a ∈ I, c a) ≤ 221)
+    (hOccupied : ∀ a ∈ I, p a + q a ≤ 5 ∧ q a ≤ 2 ∧ s a ≤ q a + nineAnchorRemainderCap (p a + q a))
+    (hCross : ∀ a ∈ I, nineAnchorConditionedCross 17 (p a) (q a) ≤ c a) :
+    2 * e + 16 * (∑ a ∈ I, p a) ≤ 589 := by
+  have hPoint (a : V) (ha : a ∈ I) : 16 * p a + q a + 3 * (s a + q a) ≤ 56 + c a := by
+    obtain ⟨hP, hQ, hS⟩ := hOccupied a ha
+    have h := anchor_affine_cost (z := 17) (by decide) (by decide) hP hQ hS (hCross a ha)
+    simpa [slope, offset, linkWeight, penalty] using h
+  have hSums := sum_le_sum hPoint
+  simp only [Nat.mul_add, sum_add_distrib, ← mul_sum, sum_const, smul_eq_mul, hSize] at hSums
+  omega
+
 theorem nine_anchor_fifty_numeric_absurd {V : Type*} [DecidableEq V] {I : Finset V}
     (p q s c : V → Nat) {z e ord : Nat}
     (hSize : I.card = 9) (hLow : 15 ≤ z) (hHigh : z ≤ 26)
