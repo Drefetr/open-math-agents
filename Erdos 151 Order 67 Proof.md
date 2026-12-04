@@ -26069,6 +26069,44 @@ For the seven-high XII residue the nonmark masks are $(0,160,320,672,832,10,20,2
 
 Purity at $12$ and the no-append rank at $7$ force a bare low $\ell$ common to $7,12$. The row at $7$ chooses $12$, and the old highs $1,3,8$ of $7$ bar low contacts there. The second contact needed at that swap must be $6,10$ or $11$. If it is $6$, triangle-freeness bars $2,4,13$, and the daughter $12$ bars contact to her mate $5$. At $12$ either support chooses $7$ and needs a second contact. Contact to $10$ or $11$ would overfill the exact row at $7$, and contact to $9$ would overfill the exact row at $4$. Thus the second contact at $7$ has to be $a\in\{10,11\}$. The exact row at $8$ sees $7,a$ and forbids $2,4,13$. The row $R_0$ chooses $12$, but $\ell$ misses $0$ by the mate of $a$ and misses $1,3$ by its contact to $7$. It has just one contact into $R_0$, impossible at a discarded low with two low-good entrants. These arguments use the centered rows of the displayed labelings without a selected maximum.
 
+##### Four distinct daughter mates at independence twelve
+
+The five centered cut profiles at a daughter depend only on terminals through XII. Use the same cuts with the unrestricted XII maximum. The four smaller ranks give the following counts. Rooted six-high XII leaves two exact labelings, both failing high-row overlap. At five-W XI no root supports all the fixed $T$ rows. [Centered cut specifications](#four-distinct-mates-without-isolates) · [Replay of the four smaller ranks](Order67FourteenHighMaxTenFourSpokesTwelveDistinctMates.py)
+
+| Root rank | Rooted geometries | Upper joint families | Exact local labels | Exact high overlap |
+|---|---:|---:|---:|---:|
+| XI with four W | 58,476 | 16 | 16 | 1 |
+| XI with five W | 661 | 0 | 0 | 0 |
+| XII with six highs | 1,833 | 2 | 2 | 0 |
+| XII with seven highs and five W | 209,437 | 9 | 13 | 0 |
+
+The four-W XI residue with masks $(160,80,800,896,258,5,642,73,28,76)$ has daughters $10,11,12,13$ at $0,1,4,5$ and all spoke counts seven. The exact $T$ rows at $1,2,7$ are $U=\{2,3,4,6,10,11,13\}$, $S=\{5,7,8,9,10,11,12\}$, and $V=\{0,2,3,6,11,12,13\}$. The leaf $12$ must use the XI support $\{3,4,5,6,10\}$. Its other XI support shares four choices with $S$, and its two XII supports each share at least five with $V$. Both receivers choose $12$ and have zero low excess.
+
+The pure daughter $10$ misses the old highs $5,8,9$ of $2$. It must share a bare low $\ell$ with $2$ or append to that bare ten. At $S$ this low must be discarded, and its second contact beyond $10$ must be $7,11$ or $12$. If it is $11$, the exact $U$ already sees $2,10$, so the additional contact overfills it. If it is $7$, the row $V$ chooses $2$ and discards $\ell$. The old highs of $7$ bar $0,3,6$, the exact $U$ bars $11,13$, and $S$ bars $12$. Only $2$ remains. If the second contact in $S$ is $12$, the XI at $12$ chooses $10$. Its other choices $3,4,6$ are barred by $U$ and $5$ by the old edge to $2$. Either discarded low needs two bare contacts to low-good entrants, giving a contradiction. The independent CNF also rejects this labeling under compulsory common-low coverage.
+
+After excluding these four ranks, every leaf row has width seven with four W and all three peer daughters. It retains its own mate and chooses three unattached nonmarks. Begin with the 255,700 labeled cut matrices of this rank, with 30,842 colored cut classes. Before completing the omitted side, keep the fixed grades and spoke labels of the four chosen W, bound unknown grades by ten and unknown spokes by the upper envelope, and count only known shortages and excesses. Any eligible leaf row survives these weakened tests. Two leaf rows choose each other's sources and share two other daughters, so their common low-good W count is at most one plus each receiving allowance. Use only fixed low-good W in this partial-cut comparison. In the completed graph raising an exact chosen W label to its cap, when it creates a low-good choice, increases the receiving raw allowance by at least one. Thus the upper-label comparison also preserves exact families.
+
+After the leaf-family and fixed $T$ cut screens, complete the 14,495 remaining cut classes. This produces 2,673,225 completions and 1,812,858 rooted geometries up to the completed role-preserving keys. Of these, 205,457 have all optimistic four-W leaf rows and 9,637 have a compatible optimistic four-W leaf family. After the remaining centered rows and unrestricted maximum XII tests, there are two refined geometries with one exact label each. Neither exact label has a joint terminal family. A direct independent sample of 160 completed leaf-source row sets agrees with the generic XII projection. To reproduce the final rank, generate the cut JSONL and run the replay on it. For parallel execution use `--shards 4` and each `--shard` from 0 to 3, with distinct output files. [Cut generator](Order67FourteenHighMaxTenFourSpokesTwelveFourNonmarkCuts.py) · [Completion and exact replay](Order67FourteenHighMaxTenFourSpokesTwelveFourNonmarkReplay.py)
+
+The two residues have masks $(640,80,800,832,258,132,10,33,28,13)$ and $(640,208,800,832,258,132,10,35,28,13)$. The second adds edge $1,7$ and decreases the spokes at $1,7$ from seven to six. In both, daughters $10,11,12,13$ have mates $0,4,5,6$. The $T$ at $2$ retains $5,8,9$, so it omits the daughter $12$ of $5$. Its only choice of a fourth nonmark is $1$: the other mates are barred by daughters, $3$ sees $8,9$, and $7$ sees $5$. Its support is $\{1,5,8,9,10,11,13\}$. The omitted mate $4$ sees $1,8,11$, spending the sole excess unit. The leaf at $13$ retains mate $6$ and chooses the other three daughters. Bare adjacency to $6$ bars $1,3$. Among $2,7,8,9$ it must choose $7,8,9$, since $2$ sees both $8,9$. Thus the exact row at $2$ chooses $13$ and the rows share the four low-good choices $8,9,10,11$, exceeding the leaf's three swaps. This excludes both residues by a written overlap contradiction.
+
+##### Four-mark census at independence twelve
+
+| Isolates | Bare pairs | Daughter multiplicities | Exclusion |
+|---:|---:|---|---|
+| 2–4 | 0 | All | [Pair-free isolate proofs and replays](#four-marks-with-at-least-two-isolates-and-no-pair-at-independence-twelve) |
+| 2 | 1 | None | [Two-isolate paired proof](#four-eight-spoke-highs-with-one-bare-pair-and-two-isolates-at-independence-twelve) |
+| 1 | 1 | $(1)$ | [Paired isolate replay](#four-marks-with-one-bare-pair-one-isolate-and-one-daughter-at-independence-twelve) |
+| 1 | 0 | $(3)$ or $(2,1)$ | [One-isolate double-mate proof and replay](#four-marks-with-one-isolate-and-a-double-mate-at-independence-twelve) |
+| 1 | 0 | $(1,1,1)$ | [One-isolate distinct-mate replay](#four-marks-with-one-isolate-and-three-distinct-daughter-mates-at-independence-twelve) |
+| 0 | 2 | None | [Two-pair proof](#four-eight-spoke-highs-with-two-bare-pairs-at-independence-twelve) |
+| 0 | 1 | $(2)$ or $(1,1)$ | [Common-mate replay](#four-marks-with-one-bare-pair-and-a-common-daughter-mate-at-independence-twelve), [distinct-mate proof](#four-marks-with-one-bare-pair-and-distinct-daughter-mates-at-independence-twelve) |
+| 0 | 0 | $(4)$ or $(3,1)$ | [Single-mate and triple-mate proof and replay](#four-marks-with-a-triple-mate-and-no-isolate-or-pair-at-independence-twelve) |
+| 0 | 0 | $(2,2)$ or $(2,1,1)$ | [Two-double replay](#four-marks-at-two-double-mates-with-no-isolate-or-pair-at-independence-twelve), [one-double replay](#four-marks-at-one-double-mate-and-two-singleton-mates-at-independence-twelve) |
+| 0 | 0 | $(1,1,1,1)$ | [Four-distinct-mate proof and replays](#four-distinct-daughter-mates-at-independence-twelve) |
+
+Together with the five-mark census and the exclusions above five, these written arguments and finite replays give at most three eight-spoke highs at order 67 with fourteen highs, ordinary independence twelve, and maximum bare degree ten. Lean checks several of the graph reductions. The complete census and its reduction to the graph hypotheses still require formal verification.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
