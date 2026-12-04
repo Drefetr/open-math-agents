@@ -23,11 +23,15 @@ from Order67FourteenHighMaxTenThreeIsolatesSixSpoke import (
 from Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedD import receipt_records
 from Order67FourteenHighMaxTenZeroMarkDIncidence import ZeroMarkPresence
 from Order67FourteenHighMaxTenZeroMarkNoD import LOW_GOOD
-from Order67FourteenHighSixXSevenUsedGradeTen import canonical
 from Order67TerminalScreen import FLOOR, vertices
 
 P, R = (10, 5), (9, 7)
 EXPECTED = {
+    5: (
+        779,
+        "4c4a8dc281fb274af4784aad8965accf6490f139790e5898fd3d845b88ebc402",
+        {"paired-exit": 7, "empty-pool": 407, "empty-row": 91, "open": 3},
+    ),
     6: (
         140,
         "3c5ec8d91320044834adcb5d855a0bbf1e2e90545beffec9bc0eedeac3978779",
@@ -179,6 +183,65 @@ def case_id(graph, label):
     return f"case-{sha256(encoded).hexdigest()}"
 
 
+def connected_key(graph, label):
+    """Canonical typed adjacency via refinement and individualization."""
+    initial = {}
+    for v, (row, low) in enumerate(zip(graph, label, strict=True)):
+        color = (low, row.bit_count())
+        initial[color] = initial.get(color, 0) | (1 << v)
+
+    def visit(cells):
+        while True:
+            refined = []
+            for cell in cells:
+                if cell & (cell - 1) == 0:
+                    refined.append(cell)
+                    continue
+                groups = {}
+                for v in vertices(cell):
+                    signature = tuple((graph[v] & other).bit_count() for other in cells)
+                    groups[signature] = groups.get(signature, 0) | (1 << v)
+                refined.extend(groups[signature] for signature in sorted(groups))
+            if len(refined) == len(cells):
+                break
+            cells = tuple(refined)
+
+        target = min(
+            ((cell.bit_count(), i) for i, cell in enumerate(cells) if cell & (cell - 1)),
+            default=None,
+        )
+        if target is None:
+            order = tuple(cell.bit_length() - 1 for cell in cells)
+            columns = [0] * len(order)
+            for i, v in enumerate(order):
+                columns[v] = 1 << i
+            return (
+                tuple(sum(columns[w] for w in vertices(graph[v])) for v in order),
+                tuple(label[v] for v in order),
+            )
+
+        _, i = target
+        cell = cells[i]
+        open_seen = set()
+        closed_seen = set()
+        best = None
+        for v in vertices(cell):
+            bit = 1 << v
+            neighborhood = graph[v]
+            closed = neighborhood | bit
+            # Twins in this cell can be swapped while fixing every other vertex.
+            if neighborhood in open_seen or closed in closed_seen:
+                continue
+            open_seen.add(neighborhood)
+            closed_seen.add(closed)
+            key = visit(cells[:i] + (bit, cell ^ bit) + cells[i + 1 :])
+            if best is None or key < best:
+                best = key
+        return best
+
+    return visit(tuple(initial[color] for color in sorted(initial)))
+
+
 def component_key(graph, label):
     """Compare typed connected components instead of permuting across them."""
     remaining = set(range(len(graph)))
@@ -196,7 +259,7 @@ def component_key(graph, label):
         columns = {v: 1 << i for i, v in enumerate(component)}
         local_graph = tuple(sum(columns[w] for w in vertices(graph[v])) for v in component)
         local_label = tuple(label[v] for v in component)
-        keys.append(canonical(local_graph, labels=local_label))
+        keys.append(connected_key(local_graph, local_label))
     return tuple(sorted(keys))
 
 
@@ -221,7 +284,7 @@ def replay(receipts, peak, *, emit_formulas=None, manifest_path=None, require_co
         json.dumps(label, separators=(",", ":")) + "\n" for label in rooted
     )
     digest = sha256(encoded.encode("ascii")).hexdigest()
-    expected = EXPECTED.get(peak) if peak != 6 or require_complete else None
+    expected = EXPECTED.get(peak) if peak in (7, 8) or require_complete else None
     if require_complete and expected is None:
         raise ValueError(f"No complete degree-{peak} fingerprint is recorded")
     if expected is not None and (len(rooted), digest) != expected[:2]:

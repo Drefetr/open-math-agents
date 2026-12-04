@@ -34,6 +34,14 @@ CANDIDATE = ctypes.CFUNCTYPE(
     ctypes.c_int, ctypes.POINTER(ADJACENCY), ctypes.POINTER(DOMAINS)
 )
 LOW_GOOD = ((9, 7), (9, 6), (10, 5))
+ROOT_P_EXPECTED = {
+    "rooted": 888964871,
+    "max root": 517065146,
+    "maximum": 12459972,
+    "refined": 821,
+    "local": 2129,
+    "joint": 779,
+}
 EXPECTED = {
     6: {
         "rooted": 236963732,
@@ -295,11 +303,8 @@ def scan(peak, scan_group, first=0, stop=None, *, root_p=False):
         result = count_map(counts) + exact_counts
         emit(degree=peak, group=i, finished=result)
         totals.update(result)
-    if (
-        not root_p and len(indices) == len(groups)
-        and peak in EXPECTED
-        and totals != Counter(EXPECTED[peak])
-    ):
+    expected_totals = ROOT_P_EXPECTED if root_p else EXPECTED.get(peak)
+    if len(indices) == len(groups) and expected_totals is not None and totals != Counter(expected_totals):
         raise ValueError(("unexpected complete census", peak, totals))
     emit(degree=peak, finished=totals, groups=tuple(indices), **scope)
 
