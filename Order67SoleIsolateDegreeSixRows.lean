@@ -98,6 +98,14 @@ private theorem mem_supportsAvoiding {L : DegreeSixLabel} {x : Fin 14}
     have hNe : y ≠ x := fun he => hOut (he ▸ hy)
     simp [hNe]) hInd
 
+/-- The independent supports of a labeled bare high graph. -/
+def degreeSixSupports (L : DegreeSixLabel) : List (Finset (Fin 14)) :=
+  independentSupports L (List.finRange 14)
+
+theorem mem_degreeSixSupports {L : DegreeSixLabel} {S : Finset (Fin 14)}
+    (hInd : ∀ i ∈ S, ∀ j ∈ S, j ∉ L.neighbors i) : S ∈ degreeSixSupports L :=
+  mem_independentSupports L _ (fun v _ => List.mem_finRange v) hInd
+
 private def rowArithmetic (L : DegreeSixLabel) (x : Fin 14) (m : ℕ)
     (S : Finset (Fin 14)) : Prop :=
   2 ≤ L.crossings x S + m ∧ S.card ≤ L.crossings x S + 2 * m ∧

@@ -1,0 +1,56 @@
+{
+  "scope": "Topology 250, optimistic global and centered rooted high-support coverage",
+  "outside_masks": [28, 224, 225, 225, 225, 30, 30, 30],
+  "representatives": 8,
+  "checked_blockers": 62,
+  "base_checkout_at_packaging": "9ab17bad60ef1d7b99206febea121c6511d35570",
+  "generator_definition": "Erdos151.Order67.RootCoverageGroup250.formula250",
+  "ambient_exclusion": {
+    "file": "Order67RootCoverageGroup250Refinement.lean",
+    "theorem": "Erdos151.Order67.RootCoverageGroup250.no_ambient_of_checked_trace",
+    "representative_raw_checks": 8
+  },
+  "closed_ambient_exclusion": {
+    "file": "Order67RootCoverageGroup250Closed.lean",
+    "theorem": "Erdos151.Order67.RootCoverageGroup250.no_ambient",
+    "checked_mask_partitions": 62,
+    "representative_raw_checks": 8
+  },
+  "generator_source_sha256_lf": {
+    "Order67RootCoverageGroup250.lean": "e4f96cc834b696a2c89753f45b5d3ab701fe69b789cd5b7963fe9f97a82df6f9",
+    "Order67RootCoverageGates.lean": "1622c9223642b8ef84bec4c506ec9480407f2a5772c6f8c5f99087771c3a1c68",
+    "Order67RootMaskOrbit.lean": "71e77853194d383a273ef59709291cb3c049fa9ab171a517267b1e3b43100e48",
+    "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialIds.lean": "736fa821d83e55f20b6af1bdb22d69379746c1e484d8ea870ac3ce6dc8c23c76"
+  },
+  "tools": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_environment_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "solver": "CaDiCaL 2.1.2",
+    "solver_options": ["-q", "--lrat"],
+    "checker": "Std.Tactic.BVDecide.LRAT.check"
+  },
+  "result": "UNSAT, Std Lean accepted the binary LRAT against the compiled formula",
+  "dimacs": {
+    "variables": 5892,
+    "clauses": 13695,
+    "first_variable_id": 2
+  },
+  "artifacts": {
+    "ExportLeanCoverage.lean": {
+      "size_bytes": 1721,
+      "sha256": "c0568e25f6cebd041c3605d77e07eb530db07c3f2e3ac97fc397e23d108c4331"
+    },
+    "lean-coverage.cnf": {
+      "size_bytes": 230339,
+      "sha256": "edb3bedd2c62cf4de3326db2861daaaf3f70d421b49a83e02d51deb3874396cd"
+    },
+    "lean-coverage.lrat": {
+      "size_bytes": 153588,
+      "sha256": "0653365ac7beedc162a44379d901dd3d408521a1ba84d24513c3f2fdc2e160b8"
+    }
+  }
+}

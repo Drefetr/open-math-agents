@@ -4,6 +4,10 @@ The zero-mark degree-five branch roots at a five-spoke bare degree-ten high. Its
 
 The formula requires high degree at most five, a global independent XII support of width 6–12 with optimistic deficit and shortage at most four, and an independent support meeting one of the seven centered root ranks. Each blocker excludes one sorted image of a listed representative under a checked outside permutation. The native census and SAT model enumeration agree on eight surviving orbits out of 20,707 rooted graphs. The 62 blockers exhaust the screened formula. Lean's LRAT checker accepts the resulting refutation. The graph-to-CNF implication for the emitted formula and the subsequent refinement still need Lean proofs. [Global support theorem](../../Order67ZeroMarkGlobalRank.lean) · [Centered root ranks](../../Order67ZeroMarkPRootRank.lean) · [Receipt](receipt.json)
 
+The [Lean-compiled replay](lean_compiled/README.md) includes the ambient graph-to-formula proof for its own exact CNF and the raw-budget exclusions of all eight represented graphs.
+
+The [complete Lean exclusion](../../Order67RootCoverageGroup250Closed.lean) starts from an ambient graph at topology 250. Its global XII support forces at least four nonempty old masks, each confined to one side of the outside bipartite graph and disjoint from the other masks. Lean checks all 62 such sorted patterns against the representative table. The eight representative graphs then contradict the raw XII budget. [Global structure](../../Order67RootCoverageGroup250Certificate.lean) · [Checked mask partitions](../../Order67RootCoverageGroup250Partitions.lean)
+
 Run from the repository root with Python 3.13.4, PySAT `1.9.dev15`, and Lean `4.33.1`. The optional `--native` argument also compares every surviving orbit with the Rust scanner. Build the library from `Order67FourteenHighMaxTenZeroMarkNoD.rs` using `rustc +1.98.1 -O --crate-type cdylib`. The native case count and scanner revision come from the parent archive. [Generator](../../Order67ZeroMarkDegreeFiveCoveragePilot.py) · [Census manifest](../manifest.json)
 
 ```sh
