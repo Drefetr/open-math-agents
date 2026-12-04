@@ -2,6 +2,8 @@
 
 const WIDTH: usize = 14;
 const MAXIMUM: usize = WIDTH;
+const ROOT: usize = WIDTH - 1;
+const FULL: u16 = (1 << WIDTH) - 1;
 const FLOOR: [i16; 13] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 63, 74, 84];
 
 struct Support {
@@ -153,27 +155,150 @@ fn global_rank(
     false
 }
 
+fn root_p_extension(
+    adjacency: &[u16; WIDTH],
+    caps: &[i16; WIDTH],
+    chosen: u16,
+    mut eligible: u16,
+    additions: u32,
+    mut budget: i16,
+) -> bool {
+    if additions == 0 {
+        let mut omitted = FULL & !(chosen | (1 << ROOT));
+        while omitted != 0 {
+            let v = omitted.trailing_zeros() as usize;
+            omitted &= omitted - 1;
+            let crossings = (adjacency[v] & chosen).count_ones() as i16;
+            budget -= (2 - crossings).max(0);
+            if budget < 0 {
+                return false;
+            }
+        }
+        return true;
+    }
+    while eligible.count_ones() >= additions {
+        let v = eligible.trailing_zeros() as usize;
+        eligible &= eligible - 1;
+        let next_budget = budget - (7 - caps[v]);
+        if next_budget >= 0
+            && root_p_extension(
+                adjacency,
+                caps,
+                chosen | 1 << v,
+                eligible & !adjacency[v],
+                additions - 1,
+                next_budget,
+            )
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn root_p_from_old(
+    adjacency: &[u16; WIDTH],
+    caps: &[i16; WIDTH],
+    retained: u16,
+    mut eligible: u16,
+    ranks: &[(u32, i16)],
+) -> bool {
+    let mut remaining = retained;
+    let mut deficit = 0;
+    while remaining != 0 {
+        let v = remaining.trailing_zeros() as usize;
+        remaining &= remaining - 1;
+        if adjacency[v] & retained != 0 {
+            return false;
+        }
+        deficit += 7 - caps[v];
+        eligible &= !adjacency[v];
+    }
+    ranks.iter().any(|&(additions, budget)| {
+        deficit <= budget
+            && root_p_extension(
+                adjacency,
+                caps,
+                retained,
+                eligible,
+                additions,
+                budget - deficit,
+            )
+    })
+}
+
+fn root_p_rank(adjacency: &[u16; WIDTH], caps: &[i16; WIDTH]) -> bool {
+    let old = adjacency[ROOT];
+    let outside = FULL & !(old | (1 << ROOT));
+    // For an independent chosen set of width w with p old highs and r old
+    // lows retained, the off-center cut has 13 - w columns. The raw slack
+    // and marked slack are both 5 * order + 28 - floor - r - deficit - shortage.
+    // Each entry is (outside entrants, deficit + off-center shortage cap).
+    // With all five old highs, X has width five, XI widths six or seven,
+    // and XII widths eight or nine. With four old highs, XI has width six
+    // and XII width eight. The raw grade bound excludes the smaller widths;
+    // the XII retained-low budget excludes losing two old highs.
+    if root_p_from_old(
+        adjacency,
+        caps,
+        old,
+        outside,
+        &[(0, 10), (1, 5), (2, 5), (3, 1), (4, 1)],
+    ) {
+        return true;
+    }
+    let mut drop_options = old;
+    while drop_options != 0 {
+        let dropped = 1 << drop_options.trailing_zeros();
+        drop_options &= drop_options - 1;
+        if root_p_from_old(adjacency, caps, old ^ dropped, outside, &[(2, 4), (4, 0)]) {
+            return true;
+        }
+    }
+    false
+}
+
 #[no_mangle]
 /// The caller provides fourteen adjacency rows and fourteen writable domain bytes.
 pub unsafe extern "C" fn project(adjacency: *const [u16; WIDTH], output: *mut [u8; WIDTH]) -> i32 {
     if adjacency.is_null() || output.is_null() {
         return -1;
     }
-    project_graph(&*adjacency, &mut *output)
+    project_graph(&*adjacency, &mut *output, false)
 }
 
-fn project_graph(adjacency: &[u16; WIDTH], output: &mut [u8; WIDTH]) -> i32 {
+#[no_mangle]
+/// The distinguished maximum-high-degree vertex is fixed at `(10,5)`.
+pub unsafe extern "C" fn project_root_p(
+    adjacency: *const [u16; WIDTH],
+    output: *mut [u8; WIDTH],
+) -> i32 {
+    if adjacency.is_null() || output.is_null() {
+        return -1;
+    }
+    project_graph(&*adjacency, &mut *output, true)
+}
+
+fn project_graph(adjacency: &[u16; WIDTH], output: &mut [u8; WIDTH], root_p: bool) -> i32 {
     output.fill(0);
     let degree = adjacency.map(|mask| mask.count_ones() as i16);
-    if degree.iter().any(|&h| h > 10) {
+    if degree.iter().any(|&h| h > 10)
+        || (root_p && (degree[ROOT] != 5 || degree.iter().any(|&h| h > 5)))
+    {
         return -1;
     }
     let mut caps = degree.map(|h| if h < 5 { 7.min(9 - h) } else { 10 - h });
+    if root_p && !root_p_rank(adjacency, &caps) {
+        return 0;
+    }
     let grades = std::array::from_fn(|v| degree[v] + caps[v]);
     if !global_rank(adjacency, &grades, &caps, 0, (1 << WIDTH) - 1, 0, 0, 0) {
         return 0;
     }
     let mut domains = std::array::from_fn::<u8, WIDTH, _>(|v| {
+        if root_p && v == ROOT {
+            return 1 << 5;
+        }
         let mut labels = 0;
         for c in (6 - degree[v]).max(0)..=caps[v] {
             labels |= 1 << c;
@@ -228,6 +353,7 @@ struct Group<'a> {
     neighbors: &'a [u8],
     automorphisms: &'a [u8],
     peak: usize,
+    root_p: bool,
     progress: Progress,
     candidate: Candidate,
 }
@@ -287,7 +413,7 @@ impl Group<'_> {
             }
             counts[1] += 1;
             let mut domains = [0u8; WIDTH];
-            let stage = project_graph(&graph, &mut domains);
+            let stage = project_graph(&graph, &mut domains, self.root_p);
             if stage >= 1 {
                 counts[2] += 1;
             }
@@ -322,7 +448,61 @@ pub unsafe extern "C" fn scan_group(
     progress: Progress,
     candidate: Candidate,
 ) -> i32 {
+    scan_group_with_mode(
+        outside,
+        neighbors,
+        automorphisms,
+        depth,
+        neighbor_count,
+        map_count,
+        counts,
+        progress,
+        candidate,
+        false,
+    )
+}
+
+#[no_mangle]
+/// Scan degree-five outside groups with the distinguished vertex fixed at `(10,5)`.
+pub unsafe extern "C" fn scan_group_root_p(
+    outside: *const u8,
+    neighbors: *const u8,
+    automorphisms: *const u8,
+    depth: usize,
+    neighbor_count: usize,
+    map_count: usize,
+    counts: *mut [u64; 4],
+    progress: Progress,
+    candidate: Candidate,
+) -> i32 {
+    scan_group_with_mode(
+        outside,
+        neighbors,
+        automorphisms,
+        depth,
+        neighbor_count,
+        map_count,
+        counts,
+        progress,
+        candidate,
+        true,
+    )
+}
+
+unsafe fn scan_group_with_mode(
+    outside: *const u8,
+    neighbors: *const u8,
+    automorphisms: *const u8,
+    depth: usize,
+    neighbor_count: usize,
+    map_count: usize,
+    counts: *mut [u64; 4],
+    progress: Progress,
+    candidate: Candidate,
+    root_p: bool,
+) -> i32 {
     if !(5..=10).contains(&depth)
+        || (root_p && depth != 5)
         || outside.is_null()
         || neighbors.is_null()
         || automorphisms.is_null()
@@ -336,6 +516,7 @@ pub unsafe extern "C" fn scan_group(
         neighbors: std::slice::from_raw_parts(neighbors, neighbor_count),
         automorphisms: std::slice::from_raw_parts(automorphisms, map_count << outside_size),
         peak: depth,
+        root_p,
         progress,
         candidate,
     };

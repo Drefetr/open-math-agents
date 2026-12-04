@@ -3,6 +3,10 @@
 Compile the adjacent Rust source as a dynamic library with rustc -O --crate-type
 cdylib. Pass the library path to this replay. Outside groups consist of
 triangle-free graphs up to isomorphism and are checked against Burnside counts.
+
+The optional degree-five P-root replay fixes the chosen root at (10,5).
+Every surviving degree-five geometry has such a root after relabeling.
+In this mode the maximum counter counts cases passing both initial rank gates.
 """
 
 import argparse
@@ -66,15 +70,20 @@ def initial(graph):
     return degrees, caps
 
 
-def python_domains(graph):
+def python_domains(graph, *, root_p=False):
     degrees, caps = initial(graph)
+    if root_p and (degrees[ROOT] != 5 or max(degrees) != 5):
+        raise ValueError("The P-root projection requires a distinguished maximum high degree five")
     shape = HighProjection(graph, 12, isolate_count=0, upper_lows=caps)
     try:
-        if not shape.possible(shape.global_options, shape.sums(caps)):
+        top = shape.sums(caps)
+        if root_p and not shape.possible(shape.patterns(ROOT, 5), top):
+            return 0, ()
+        if not shape.possible(shape.global_options, top):
             return 0, ()
         labels = tuple(
-            tuple(range(max(0, 6 - h), c + 1))
-            for h, c in zip(degrees, caps, strict=True)
+            (5,) if root_p and v == ROOT else tuple(range(max(0, 6 - h), c + 1))
+            for v, (h, c) in enumerate(zip(degrees, caps, strict=True))
         )
         domains = tight_domains(shape, labels, (), ())
         if not domains or not any(
@@ -86,7 +95,9 @@ def python_domains(graph):
         HighProjection.patterns.cache_clear()
 
 
-def exact_labels(graph, domains):
+def exact_labels(graph, domains, *, root_p=False):
+    if root_p and domains[ROOT] != (5,):
+        raise ValueError("The P-root domain must contain exactly five spokes")
     degrees, caps = initial(graph)
     shape = HighProjection(graph, 12, isolate_count=0, upper_lows=caps)
     try:
@@ -102,12 +113,12 @@ def exact_labels(graph, domains):
         HighProjection.patterns.cache_clear()
 
 
-def load_native(path):
+def load_native(path, *, root_p=False):
     library = ctypes.CDLL(str(path.resolve()))
-    project = library.project
+    project = library.project_root_p if root_p else library.project
     project.argtypes = (ctypes.POINTER(ctypes.c_uint16), ctypes.POINTER(ctypes.c_uint8))
     project.restype = ctypes.c_int
-    scan_group = library.scan_group
+    scan_group = library.scan_group_root_p if root_p else library.scan_group
     scan_group.argtypes = (
         ctypes.POINTER(ctypes.c_uint8),
         ctypes.POINTER(ctypes.c_uint8),
@@ -142,25 +153,25 @@ def geometry(outside, spokes):
     return (*old, *tail, (1 << peak) - 1)
 
 
-def audit(project, peaks):
+def audit(project, peaks, *, root_p=False, first=0, stop=None):
     rng = Random(151)
     counts = Counter()
     for peak in peaks:
-        for outside in triangle_free_atlas(ROOT - peak):
+        for outside in triangle_free_atlas(ROOT - peak)[first:stop]:
             neighborhood = tuple(
                 mask for mask in range(1 << len(outside)) if independent(outside, mask)
             )
             for _ in range(5):
                 spokes = tuple(sorted(rng.choices(neighborhood, k=peak)))
                 graph = geometry(outside, spokes)
-                if max(row.bit_count() for row in graph) > 10:
+                if max(row.bit_count() for row in graph) > (5 if root_p else 10):
                     continue
                 actual = native_domains(project, graph)
-                expected = python_domains(graph)
+                expected = python_domains(graph, root_p=root_p)
                 if actual != expected:
                     raise ValueError(("domain mismatch", graph, actual, expected))
                 counts[actual[0]] += 1
-    emit(audit=counts)
+    emit(audit=counts, **({"root_p": True} if root_p else {}))
 
 
 def count_map(values):
@@ -214,12 +225,13 @@ def outside_orbits(graph, width):
     return orbits
 
 
-def scan(peak, scan_group, first=0, stop=None):
+def scan(peak, scan_group, first=0, stop=None, *, root_p=False):
     totals = Counter()
     groups = triangle_free_atlas(ROOT - peak)
     indices = range(len(groups))[first:stop]
     expected = {i: outside_orbits(groups[i], peak) for i in indices}
-    emit(degree=peak, total_groups=len(groups), root_counts=expected)
+    scope = {"root_p": True} if root_p else {}
+    emit(degree=peak, total_groups=len(groups), root_counts=expected, **scope)
     for i in indices:
         outside = groups[i]
         errors = []
@@ -234,9 +246,9 @@ def scan(peak, scan_group, first=0, stop=None):
             graph = tuple(columns.contents)
             domains = parse_domains(domain_mask.contents)
             try:
-                if python_domains(graph) != (2, domains):
+                if python_domains(graph, root_p=root_p) != (2, domains):
                     raise ValueError(("native candidate mismatch", graph, domains))
-                for row in exact_labels(graph, domains):
+                for row in exact_labels(graph, domains, root_p=root_p):
                     exact_counts["local"] += 1
                     exact_counts["joint"] += row["joint"]
                     emit(**row)
@@ -276,12 +288,12 @@ def scan(peak, scan_group, first=0, stop=None):
         emit(degree=peak, group=i, finished=result)
         totals.update(result)
     if (
-        len(indices) == len(groups)
+        not root_p and len(indices) == len(groups)
         and peak in EXPECTED
         and totals != Counter(EXPECTED[peak])
     ):
         raise ValueError(("unexpected complete census", peak, totals))
-    emit(degree=peak, finished=totals, groups=tuple(indices))
+    emit(degree=peak, finished=totals, groups=tuple(indices), **scope)
 
 
 def main():
@@ -293,17 +305,20 @@ def main():
     parser.add_argument("--group-start", type=int, default=0)
     parser.add_argument("--group-stop", type=int)
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--root-p", action="store_true", help="fix the degree-five root at (10,5)")
     args = parser.parse_args()
     if args.group_start < 0 or (
         args.group_stop is not None and args.group_stop <= args.group_start
     ):
         parser.error("Choose a nonempty range of outside groups")
-    project, scan_group = load_native(args.native)
+    if args.root_p and args.degree != [5]:
+        parser.error("--root-p requires --degree 5")
+    project, scan_group = load_native(args.native, root_p=args.root_p)
     if args.audit:
-        audit(project, args.degree)
+        audit(project, args.degree, root_p=args.root_p, first=args.group_start, stop=args.group_stop)
     else:
         for peak in args.degree:
-            scan(peak, scan_group, args.group_start, args.group_stop)
+            scan(peak, scan_group, args.group_start, args.group_stop, root_p=args.root_p)
 
 
 if __name__ == "__main__":

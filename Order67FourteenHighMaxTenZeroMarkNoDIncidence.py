@@ -7,7 +7,12 @@ from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 
-from Order67FourteenHighMaxTenOneIsolateDIncidence import witness_prune
+from Order67FourteenHighMaxTenOneIsolateDIncidence import (
+    encode_dimacs,
+    load_manifest,
+    verify_archive,
+    witness_prune,
+)
 from Order67FourteenHighMaxTenSixIsolates import HighProjection
 from Order67FourteenHighMaxTenTenEightSpokes import terminal_choices
 from Order67FourteenHighMaxTenThreeIsolatesSixSpoke import (
@@ -164,7 +169,20 @@ def projection_for(graph, label):
     return NoDIncidence(graph, label, paired, good, pure, high_good), facts
 
 
-def replay(receipts, peak):
+def case_id(graph, label):
+    encoded = json.dumps((graph, label), separators=(",", ":")).encode("ascii")
+    return f"case-{sha256(encoded).hexdigest()}"
+
+
+def write_formula(directory, name, blueprint):
+    encoded = json.dumps(blueprint, separators=(",", ":")) + "\n"
+    (directory / f"{name}.json").write_bytes(encoded.encode("ascii"))
+    dimacs = encode_dimacs(blueprint)
+    (directory / f"{name}.cnf").write_bytes(dimacs)
+    return sha256(dimacs).hexdigest()
+
+
+def replay(receipts, peak, *, emit_formulas=None, manifest_path=None):
     labels = [
         (tuple(row["graph"]), tuple(row["label"]))
         for receipt in receipts
@@ -184,6 +202,10 @@ def replay(receipts, peak):
         )
     counts = Counter()
     seen = set()
+    generated = set()
+    manifest = load_manifest(manifest_path) if manifest_path is not None else None
+    if emit_formulas is not None:
+        emit_formulas.mkdir(parents=True, exist_ok=True)
     for graph, label in rooted:
         key = canonical(graph, labels=label)
         if key in seen:
@@ -193,12 +215,23 @@ def replay(receipts, peak):
         outcome = (
             witness_prune(projection) if projection else dict(result="paired-exit")
         )
+        if outcome["result"] == "open" and (emit_formulas is not None or manifest is not None):
+            name = case_id(graph, label)
+            blueprint = projection.build_blueprint()
+            if manifest is not None:
+                cnf_digest = verify_archive(manifest_path.parent, name, blueprint, manifest)
+            else:
+                cnf_digest = write_formula(emit_formulas, name, blueprint)
+            generated.add(name)
+            outcome.update(case=name, dimacs_sha256=cnf_digest)
         counts[outcome["result"]] += 1
         print(
             json.dumps(dict(graph=graph, label=label, **facts, **outcome)), flush=True
         )
     if expected is not None and counts != Counter(expected[2]):
         raise ValueError(f"Unexpected degree-{peak} actual-low census: {counts}")
+    if manifest is not None and set(manifest) != generated:
+        raise ValueError("Manifest differs from the set of open cases in the receipt")
     print(
         json.dumps(dict(counts=counts, rooted=len(rooted), sha256=digest)), flush=True
     )
@@ -208,5 +241,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt", type=Path, nargs="+")
     parser.add_argument("--degree", type=int, choices=range(5, 11), required=True)
+    archive_mode = parser.add_mutually_exclusive_group()
+    archive_mode.add_argument("--emit-formulas", type=Path)
+    archive_mode.add_argument("--manifest", type=Path)
     args = parser.parse_args()
-    replay(args.receipt, args.degree)
+    replay(args.receipt, args.degree, emit_formulas=args.emit_formulas, manifest_path=args.manifest)
