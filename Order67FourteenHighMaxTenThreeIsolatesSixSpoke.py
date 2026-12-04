@@ -227,9 +227,9 @@ def paired_residues(counts, order=13):
 class RepresentedRows:
     """Necessary constraints on the union of the old-low witnesses and dominators."""
 
-    def __init__(self, adj, lows, domains, good, pure):
-        self.adj = adj + (0,) * len(ISOLATES)
-        self.lows = lows + (8,) * len(ISOLATES)
+    def __init__(self, adj, lows, domains, good, pure, *, isolate_count=len(ISOLATES)):
+        self.adj = adj + (0,) * isolate_count
+        self.lows = lows + (8,) * isolate_count
         self.good = good
         self.pure = pure
         self.domains = {mark: rows for mark, rows in domains.items()
@@ -254,13 +254,16 @@ class RepresentedRows:
                                         if (self.adj[v] & support).bit_count() >= 2)
         return self.saturation[key]
 
+    def retains_all_unhit(self, row):
+        return not row.support & ~self.good
+
     def copy_bound(self, mark, row, contacts, bound):
         chosen = contacts & row.support
         excess = max(0, chosen.bit_count() - 2)
         if row.complete and contacts & (1 << mark):
             if chosen:
                 bound = min(bound, sum(pair & self.good & ~contacts == 0 for pair in row.pairs))
-            elif not row.support & ~self.good:
+            elif self.retains_all_unhit(row):
                 excess += (contacts & self.saturated_highs(mark, row.support)).bit_count()
         return min(bound, row.allowance // excess) if excess else bound
 
@@ -336,7 +339,7 @@ class RepresentedRows:
                     self.add_pair_requirements(mark, row, active)
                     for v in self.domination_targets(mark, row):
                         self.clauses.append([-active, *(copy for contacts, copy in retained if contacts & (1 << v))])
-                    if not row.support & ~self.good:
+                    if self.retains_all_unhit(row):
                         saturated = self.saturated_highs(mark, row.support)
                         excess.extend(copy for contacts, copy in retained
                                       for _ in range((contacts & saturated).bit_count()))

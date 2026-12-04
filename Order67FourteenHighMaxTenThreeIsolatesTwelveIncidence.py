@@ -19,8 +19,9 @@ EXPECTED = {
 
 
 class FullIncidence(base.RepresentedRows):
-    def __init__(self, adj, lows, domains, good, pure, high_good, append_shape):
-        super().__init__(adj, lows, domains, good, pure)
+    def __init__(self, adj, lows, domains, good, pure, high_good, append_shape,
+                 *, isolate_count=len(base.ISOLATES)):
+        super().__init__(adj, lows, domains, good, pure, isolate_count=isolate_count)
         self.high_good = high_good
         self.append_shape = append_shape
         self.copies = {}
@@ -151,7 +152,7 @@ class FullIncidence(base.RepresentedRows):
             self.add_pair_requirements(mark, row, active)
             for v in self.domination_targets(mark, row):
                 self.clauses.append([-active, *(copy for contacts, copy in retained if contacts & (1 << v))])
-            if not row.support & ~self.good:
+            if self.retains_all_unhit(row):
                 saturated = self.saturated_highs(mark, row.support)
                 excess.extend(copy for contacts, copy in retained
                               for _ in range((contacts & saturated).bit_count()))
