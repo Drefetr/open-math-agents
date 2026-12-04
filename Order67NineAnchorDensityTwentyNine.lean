@@ -6,7 +6,8 @@ namespace Erdos151.Order67
 
 open Finset SimpleGraph
 
-private theorem root_nonneighbors_independence_three {n : Nat} {G : SimpleGraph (Fin n)}
+/-- An independent four in a root's nonneighbors would extend to five. -/
+theorem four_five_root_nonneighbors_independence_le_three {n : Nat} {G : SimpleGraph (Fin n)}
     [DecidableRel G.Adj] (hGc : Gᶜ.CliqueFree 5) (v : Fin n) {S : Finset (Fin n)}
     (hS : S ⊆ Gᶜ.neighborFinset v) (hInd : G.IsIndepSet S) : S.card ≤ 3 := by
   by_contra! h
@@ -18,7 +19,8 @@ private theorem root_nonneighbors_independence_three {n : Nat} {G : SimpleGraph 
 private theorem degree_at_least_eleven {G : SimpleGraph (Fin 29)} [DecidableRel G.Adj]
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin 29) : 11 ≤ G.degree v := by
   have h := clique_free_independence_three_card_le_seventeen hG
-    (T := Gᶜ.neighborFinset v) (fun _ hS hInd => root_nonneighbors_independence_three hGc v hS hInd)
+    (T := Gᶜ.neighborFinset v)
+    (fun _ hS hInd => four_five_root_nonneighbors_independence_le_three hGc v hS hInd)
   rw [Gᶜ.card_neighborFinset_eq_degree, G.degree_compl, Fintype.card_fin] at h
   omega
 
@@ -37,7 +39,7 @@ private theorem min_degree_nonadjacent_codegree_le_three {G : SimpleGraph (Fin 2
     have hCl := hT.insert (a := w) fun x hx => (Gᶜ.mem_neighborFinset _ _).mp (mem_inter.mp (hTW hx)).2
     have hSub : insert w T ⊆ S :=
       insert_subset hwS fun x hx => (mem_inter.mp (hTW hx)).1
-    have hSmall := root_nonneighbors_independence_three hGc v hSub
+    have hSmall := four_five_root_nonneighbors_independence_le_three hGc v hSub
       (by simpa only [isClique_compl] using hCl.1)
     rw [hCl.2] at hSmall
     omega
@@ -136,13 +138,17 @@ theorem residual_twenty_nine_edges_ge_166 {G : SimpleGraph (Fin 29)} [DecidableR
   omega
 
 open Classical in
-theorem nine_anchor_actual_twenty_nine_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+/-- Relabel the actual residue to apply a `(4,5)` density bound. -/
+theorem nine_anchor_actual_residue_edge_floor {n bound : Nat}
+    {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
-    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = 29) :
-    166 ≤ (G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))).edgeFinset.card := by
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = n)
+    (hEdges : ∀ (B : SimpleGraph (Fin n)) [DecidableRel B.Adj],
+      B.CliqueFree 4 → Bᶜ.CliqueFree 5 → bound ≤ B.edgeFinset.card) :
+    bound ≤ (G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))).edgeFinset.card := by
   let R := TwelveAnchorFloor.residue (G := G) I
-  let e : Fin 29 ≃ R := (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hOrder)).symm
-  let f : Fin 29 ↪ Fin 67 := e.toEmbedding.trans (Function.Embedding.subtype _)
+  let e : Fin n ≃ R := (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hOrder)).symm
+  let f : Fin n ↪ Fin 67 := e.toEmbedding.trans (Function.Embedding.subtype _)
   let B := (G.induce (R : Set (Fin 67))).comap e
   have hB : B = G.comap f := rfl
   have hCl : B.CliqueFree 4 := hG.comap (hB.symm ▸ (SimpleGraph.Embedding.comap f G).isContained)
@@ -162,6 +168,14 @@ theorem nine_anchor_actual_twenty_nine_density {G : SimpleGraph (Fin 67)} {I : F
     rw [card_map, hS.2] at hSmall
     omega
   have hIso : B ≃g G.induce (R : Set (Fin 67)) := Iso.comap e _
-  exact (residual_twenty_nine_edges_ge_166 hCl hCo).trans_eq hIso.card_edgeFinset_eq
+  exact (hEdges B hCl hCo).trans_eq hIso.card_edgeFinset_eq
+
+open Classical in
+theorem nine_anchor_actual_twenty_nine_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) (hOrder : (TwelveAnchorFloor.residue (G := G) I).card = 29) :
+    166 ≤ (G.induce (TwelveAnchorFloor.residue (G := G) I : Set (Fin 67))).edgeFinset.card :=
+  nine_anchor_actual_residue_edge_floor hG hNo14 hI hSize hOrder
+    (fun _ _ => residual_twenty_nine_edges_ge_166)
 
 end Erdos151.Order67

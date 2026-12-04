@@ -8,8 +8,11 @@ For a graph with no four-clique and no independent four-set, Lean proves the fol
 | 13 | 33 | 4 | 18 | 28 |
 | 14 | 39 | 5 | 27 | 6 |
 | 15 | 47 | 6 | 45 | 20 |
+| 15 | 48 | 6 | 45 | 139 |
 
 The atlas counts at order 12 cover the degree-four root. The degree-three argument uses the eight nonneighbors and ordinary degree sums. The order-14 and order-15 bounds of 39 and 47 suffice for the ten-anchor profile theorem. [Degree-three argument](Order67ResidualDensityTwelveThree.lean) · [Profile arithmetic](Order67TenAnchorProfiles.lean)
+
+The stronger order-15 bound checks 19, 119 and one width vectors at complementary nonneighbor atlas indices 211, 215 and 243 respectively. The 215 checks build in six separate Lean modules to keep the kernel reductions within the workstation memory limit. This bound supplies Walker's count for nine-anchor residues at orders 25 through 28. [Stronger cut coverage](Order67ResidualRootCutCoverageStronger.lean) · [Density theorem](Order67ResidualRootDensityStronger.lean) · [Walker count and edge floors](Order67NineAnchorLargeDensity.lean)
 
 At a minimum-degree root, the root neighborhood and the complement of the nonneighbor graph are triangle-free. The absence of four-cliques and independent four-sets in the original graph bounds independence in both triangle-free graphs. Lean assigns each side a representative from its triangle-free atlas. The root degree and both induced edge counts determine the remaining crossing-edge budget. [Atlas restrictions](Order67ResidualDensityRootAtlas.lean) · [Root-side labeling](Order67ResidualRootAtlasLabels.lean) · [Exact edge partition](Order67ResidualRootBudget.lean)
 

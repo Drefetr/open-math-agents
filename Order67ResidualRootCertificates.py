@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ATLAS = ROOT / "Order67TriangleFreeAtlasEightCertificate.json"
 ROOT_CUTS = ((7, 4, 25), (8, 4, 32), (8, 5, 38), (8, 6, 46))
+STRONGER_CUTS = ((8, 6, 47),)
 
 
 def has_edge(rows, left, right):
@@ -89,12 +90,12 @@ def selected_rows(outside_complement, neighbors, widths):
     raise ValueError(f"Unexpected feasible cut for width vector {widths}")
 
 
-def emit_group(outside_size, degree, limit, outside_index, levels):
+def emit_group(outside_size, degree, limit, outside_index, levels, suffix="", shards=None):
     outside = levels[outside_size][outside_index]
     neighbor_indices = allowed_indices(levels[degree])
     outside_edges = outside_size * (outside_size - 1) // 2 - edge_count(outside)
     order = outside_size + degree + 1
-    module_name = f"Order67ResidualRootCuts{order}S{outside_index}"
+    module_name = f"Order67ResidualRootCuts{order}S{outside_index}{suffix}"
     outside_term = f"(atlasLevel{outside_size}Rows[{outside_index}]?.getD #[])"
     neighbor_term = f"(atlasLevel{degree}Rows[i.val]?.getD #[])"
     body = [
@@ -110,6 +111,18 @@ def emit_group(outside_size, degree, limit, outside_index, levels):
         "",
     ]
     count = 0
+    shard_widths = 0
+    shard_proofs = []
+    shard_imports = []
+    cut_names = {}
+
+    def flush_shard():
+        name = f"{module_name}Part{len(shard_imports) + 1}"
+        src = "\n".join(body + shard_proofs + ["end Erdos151.Order67", ""]).encode()
+        shards.append((ROOT / f"{name}.lean", src))
+        shard_imports.append(f"import {name}")
+        shard_proofs.clear()
+
     for index in neighbor_indices:
         neighbors = levels[degree][index]
         budget = max(0, limit - degree - outside_edges - edge_count(neighbors))
@@ -118,8 +131,13 @@ def emit_group(outside_size, degree, limit, outside_index, levels):
         witnesses = [(list(widths), selected_rows(outside, neighbors, widths)) for widths in cases]
         evidence = ",\n      ".join(f"({widths}, {selection})" for widths, selection in witnesses)
         nterm = f"(atlasLevel{degree}Rows[{index}]?.getD #[])"
-        body.extend([
-            f"private theorem cut{index} :",
+        cut_name = (
+            f"cut{order}_{outside_index}_{index}{suffix.lower()}" if shards is not None else f"cut{index}"
+        )
+        cut_names[index] = cut_name
+        declaration = "theorem" if shards is not None else "private theorem"
+        proof = [
+            f"{declaration} {cut_name} :",
             f"    residualRootWidthCertificateCheck {outside_size} {degree} {outside_term}",
             f"      {nterm}",
             f"      (residualRootEdgeBudget {outside_size} {degree} {outside_term} {nterm} {limit})",
@@ -127,8 +145,19 @@ def emit_group(outside_size, degree, limit, outside_index, levels):
             f"      [{evidence}] = true := by",
             "  decide +kernel",
             "",
-        ])
-    header = (f"theorem residual_root_cuts_{order}_{outside_index} "
+        ]
+        if shards is None:
+            body.extend(proof)
+        else:
+            if shard_proofs and shard_widths + len(cases) > 20:
+                flush_shard()
+                shard_widths = 0
+            shard_proofs.extend(proof)
+            shard_widths += len(cases)
+    if shard_proofs:
+        flush_shard()
+    body[0:0] = shard_imports
+    header = (f"theorem residual_root_cuts_{order}_{outside_index}{suffix.lower()} "
               f"(i : Fin {len(levels[degree])}) (hi : i.val ∈ residualAtlasGood{degree})")
     branches = " | ".join(["hIndex"] * len(neighbor_indices))
     body.extend([
@@ -141,7 +170,7 @@ def emit_group(outside_size, degree, limit, outside_index, levels):
         f"  rcases hi with {branches}",
         "  all_goals simp only [hIndex] at model pairWidth",
         *[f"  · exact residual_root_width_certificate_excludes model pairWidth "
-          f"residual_root_pair_tables_{outside_index} _ cut{i}"
+          f"residual_root_pair_tables_{outside_index} _ {cut_names[i]}"
           for i in neighbor_indices],
         "",
         "end Erdos151.Order67",
@@ -211,20 +240,20 @@ def emit_pair_tables(levels):
     return ROOT / "Order67ResidualRootPairTables.lean", "\n".join(body).encode()
 
 
-def emit_coverage(levels):
+def emit_coverage(levels, cuts=ROOT_CUTS, suffix=""):
     body = [
-        f"import Order67ResidualRootCuts{s + d + 1}S{i}"
-        for s, d, _ in ROOT_CUTS for i in allowed_indices(levels[s])
+        f"import Order67ResidualRootCuts{s + d + 1}S{i}{suffix}"
+        for s, d, _ in cuts for i in allowed_indices(levels[s])
     ]
     body.extend(["", "/-! Compose the checked cuts for each residual order. -/", "namespace Erdos151.Order67", ""])
-    for size, degree, limit in ROOT_CUTS:
+    for size, degree, limit in cuts:
         order = size + degree + 1
         outside_indices = allowed_indices(levels[size])
         outside = f"(atlasLevel{size}Rows[iS.val]?.getD #[])"
         neighbors = f"(atlasLevel{degree}Rows[iN.val]?.getD #[])"
         branches = " | ".join(["hIndex"] * len(outside_indices))
         body.extend([
-            f"theorem residual_root_cut_coverage_{order} (iS : Fin {len(levels[size])}) "
+            f"theorem residual_root_cut_coverage_{order}{suffix.lower()} (iS : Fin {len(levels[size])}) "
             f"(iN : Fin {len(levels[degree])})",
             f"    (hS : iS.val ∈ residualAtlasGood{size}) (hN : iN.val ∈ residualAtlasGood{degree})",
             "    {masks : Nat → Nat}",
@@ -234,11 +263,12 @@ def emit_coverage(levels):
             f"  simp only [residualAtlasGood{size}, List.mem_cons, List.not_mem_nil, or_false] at hS",
             f"  rcases hS with {branches}",
             "  all_goals simp only [hIndex] at model",
-            *[f"  · exact residual_root_cuts_{order}_{index} iN hN model pairWidth" for index in outside_indices],
+            *[f"  · exact residual_root_cuts_{order}_{index}{suffix.lower()} iN hN model pairWidth"
+              for index in outside_indices],
             "",
         ])
     body.extend(["end Erdos151.Order67", ""])
-    return ROOT / "Order67ResidualRootCutCoverage.lean", "\n".join(body).encode()
+    return ROOT / f"Order67ResidualRootCutCoverage{suffix}.lean", "\n".join(body).encode()
 
 
 def write_or_check(path, source, check):
@@ -255,15 +285,24 @@ def main():
     args = parser.parse_args()
     levels = json.loads(ATLAS.read_bytes())["levels"]
     write_or_check(*emit_pair_tables(levels), args.check)
-    write_or_check(*emit_coverage(levels), args.check)
-    for outside_size, degree, limit in ROOT_CUTS:
-        total_widths = total_shapes = 0
-        for outside_index in allowed_indices(levels[outside_size]):
-            path, source, width_count, shape_count = emit_group(outside_size, degree, limit, outside_index, levels)
-            write_or_check(path, source, args.check)
-            total_widths += width_count
-            total_shapes += shape_count
-        print(f"Order {outside_size + degree + 1}, {total_shapes} shapes, {total_widths} width vectors")
+    for cuts, suffix in ((ROOT_CUTS, ""), (STRONGER_CUTS, "Stronger")):
+        write_or_check(*emit_coverage(levels, cuts, suffix), args.check)
+        for outside_size, degree, limit in cuts:
+            total_widths = total_shapes = 0
+            for outside_index in allowed_indices(levels[outside_size]):
+                shards = [] if suffix and outside_index == 215 else None
+                path, source, width_count, shape_count = emit_group(
+                    outside_size, degree, limit, outside_index, levels, suffix, shards
+                )
+                for shard in shards or ():
+                    write_or_check(*shard, args.check)
+                write_or_check(path, source, args.check)
+                total_widths += width_count
+                total_shapes += shape_count
+            print(
+                f"Order {outside_size + degree + 1}, edge limit {limit}, "
+                f"{total_shapes} shapes, {total_widths} width vectors"
+            )
 
 
 if __name__ == "__main__":

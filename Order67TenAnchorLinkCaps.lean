@@ -368,14 +368,15 @@ theorem ten_anchor_link_le_unique {I : Finset (Fin 67)} {a : Fin 67}
 def RamseyThreeFiveOnFourteen : Prop :=
   ∀ J : SimpleGraph (Fin 14), J.CliqueFree 3 → ¬ Jᶜ.CliqueFree 5
 
-theorem triangleFree_independentFour_card_le_thirteen {W : Finset (Fin 67)}
-    (hRamsey : RamseyThreeFiveOnFourteen) (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
+theorem triangleFree_independentFour_card_le_thirteen {n : Nat} {G : SimpleGraph (Fin n)}
+    {W : Finset (Fin n)}
+    (hRamsey : RamseyThreeFiveOnFourteen) (hTriangle : G.CliqueFreeOn (W : Set (Fin n)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 4) : W.card ≤ 13 := by
   classical
   by_contra! hLarge
   obtain ⟨S, hSW, hSize⟩ := exists_subset_card_eq (show 14 ≤ W.card by omega)
   let e : S ≃ Fin 14 := Fintype.equivFinOfCardEq (by simpa using hSize)
-  let f : Fin 14 ↪ Fin 67 := e.symm.toEmbedding.trans (Function.Embedding.subtype _)
+  let f : Fin 14 ↪ Fin n := e.symm.toEmbedding.trans (Function.Embedding.subtype _)
   have hTriangle14 : (G.comap f).CliqueFree 3 := by
     intro T hT
     have hTG := hT.map.mono (map_comap_le f G)

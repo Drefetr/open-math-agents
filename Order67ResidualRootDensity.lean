@@ -48,7 +48,9 @@ private theorem residual_root_edge_limit_false {n s d countS countN limit : Nat}
     (map_sideEmbedding eS) (map_sideEmbedding eN) hS hN hMin hLimit
   exact hCuts iS iN hGoodS hGoodN model pairWidth
 
-private theorem residual_root_eight_side_limit_false {n d countN limit : Nat} {G : SimpleGraph (Fin n)}
+/-- Apply a checked rooted cut certificate when the handshaking bound
+forces the minimum-degree root to have eight nonneighbors. -/
+theorem residual_root_eight_side_limit_false {n d countN limit : Nat} {G : SimpleGraph (Fin n)}
     [DecidableRel G.Adj] (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4)
     (hn : n = d + 9) (hLimit : G.edgeFinset.card ≤ limit) (hSmall : 2 * limit < n * (n - 9 + 1))
     {rowsN : Array (Array Nat)} {goodN : List Nat} (hCoverN : SideAtlas d countN rowsN goodN)
