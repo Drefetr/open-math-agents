@@ -118,7 +118,7 @@ structure ZeroMarkH5Ambient (G : SimpleGraph (Fin n)) (e : Fin 14 ↪ Fin n) : P
       (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)
 
 open Classical in
-private theorem ZeroMarkH5Ambient.grade {e : Fin 14 ↪ Fin n}
+theorem ZeroMarkH5Ambient.grade {e : Fin 14 ↪ Fin n}
     (h : ZeroMarkH5Ambient G e) (i : Fin 14) :
     bareDegree G (e i) = zeroMarkH5Label.grade i := by
   have hHigh := bareContacts_map_high_labels e zeroMarkH5Label.neighbors h.bare univ i
@@ -126,7 +126,7 @@ private theorem ZeroMarkH5Ambient.grade {e : Fin 14 ↪ Fin n}
   rw [univ_inter, h.spokes, hHigh, univ_inter] at hPart
   simpa [DegreeSixLabel.grade, Nat.add_comm, bareDegree, bareContacts] using hPart.symm
 
-private theorem ZeroMarkH5Ambient.old {e : Fin 14 ↪ Fin n}
+theorem ZeroMarkH5Ambient.old {e : Fin 14 ↪ Fin n}
     (h : ZeroMarkH5Ambient G e) (i : Fin 14) (z : Fin n) :
     z ∈ bareNeighborhood G (e i) ↔ Bare G (e i) z := by
   simp [bareNeighborhood]

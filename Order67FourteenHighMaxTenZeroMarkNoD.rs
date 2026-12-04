@@ -348,18 +348,73 @@ fn project_graph(adjacency: &[u16; WIDTH], output: &mut [u8; WIDTH], root_p: boo
 type Progress = extern "C" fn(*const [u64; 4]);
 type Candidate = extern "C" fn(*const [u16; WIDTH], *const [u8; WIDTH]) -> i32;
 
+fn smaller_empty_prefix(prefix: &[u8], remaining_rows: u8, column_blocks: &[u8]) -> bool {
+    if remaining_rows == 0 {
+        return false;
+    }
+    let target = u16::from(prefix[prefix.len() - remaining_rows.count_ones() as usize]);
+    let mut choices = remaining_rows;
+    let mut previous_row = None;
+    while choices != 0 {
+        let choice = choices.trailing_zeros() as usize;
+        choices &= choices - 1;
+        let row = prefix[choice];
+        if previous_row == Some(row) {
+            continue;
+        }
+        previous_row = Some(row);
+
+        let mut image = 0u16;
+        let mut offset = 0;
+        let mut next_blocks = [0u8; 8];
+        let mut block_count = 0;
+        for &block in column_blocks {
+            let ones = block & row;
+            let zeros = block ^ ones;
+            image |= ((1u16 << ones.count_ones()) - 1) << offset;
+            offset += block.count_ones();
+            for part in [ones, zeros] {
+                if part != 0 {
+                    next_blocks[block_count] = part;
+                    block_count += 1;
+                }
+            }
+        }
+        if image < target
+            || (image == target
+                && smaller_empty_prefix(
+                    prefix,
+                    remaining_rows ^ (1 << choice),
+                    &next_blocks[..block_count],
+                ))
+        {
+            return true;
+        }
+    }
+    false
+}
+
 struct Group<'a> {
     outside: &'a [u8],
     neighbors: &'a [u8],
     automorphisms: &'a [u8],
     peak: usize,
     root_p: bool,
+    empty_full_symmetry: bool,
     progress: Progress,
     candidate: Candidate,
 }
 
 impl Group<'_> {
     fn canonical(&self, prefix: &[u8]) -> bool {
+        // For each possible row order, the smallest next mask packs ones in
+        // the least significant bits of each block of columns still tied on
+        // earlier rows. Only equality with the prefix needs another step.
+        // Minimizing over row orders is equivalent to sorting the image of
+        // the row multiset under each column permutation.
+        if self.empty_full_symmetry {
+            return !smaller_empty_prefix(prefix, (1 << prefix.len()) - 1, &[u8::MAX]);
+        }
         let mut image = [0u8; WIDTH];
         let image = &mut image[..prefix.len()];
         for table in self.automorphisms.chunks_exact(1 << self.outside.len()) {
@@ -511,12 +566,16 @@ unsafe fn scan_group_with_mode(
         return -1;
     }
     let outside_size = WIDTH - 1 - depth;
+    let outside = std::slice::from_raw_parts(outside, outside_size);
     let group = Group {
-        outside: std::slice::from_raw_parts(outside, outside_size),
+        outside,
         neighbors: std::slice::from_raw_parts(neighbors, neighbor_count),
         automorphisms: std::slice::from_raw_parts(automorphisms, map_count << outside_size),
         peak: depth,
         root_p,
+        empty_full_symmetry: depth == 5
+            && map_count == 40_319
+            && outside.iter().all(|&row| row == 0),
         progress,
         candidate,
     };
