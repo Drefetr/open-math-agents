@@ -8,13 +8,14 @@ open Finset SimpleGraph TwelveAnchorFloor
 variable {G : SimpleGraph (Fin 67)}
 
 /-- A set of independence at most two in a four-clique-free graph has size at most eight. -/
-theorem card_le_eight_of_independent_two {T : Finset (Fin 67)} (hG : G.CliqueFree 4)
+theorem card_le_eight_of_independent_two {n : Nat} {G : SimpleGraph (Fin n)}
+    {T : Finset (Fin n)} (hG : G.CliqueFree 4)
     (hT : ∀ S ⊆ T, G.IsIndepSet S → S.card ≤ 2) : T.card ≤ 8 := by
   classical
   by_contra! hBig
   obtain ⟨W, hW, hNine⟩ := exists_subset_card_eq (show 9 ≤ T.card by omega)
   let e : Fin 9 ≃ W := (Fintype.equivFinOfCardEq (by simpa using hNine)).symm
-  let f : Fin 9 ↪ Fin 67 := e.toEmbedding.trans (Function.Embedding.subtype _)
+  let f : Fin 9 ↪ Fin n := e.toEmbedding.trans (Function.Embedding.subtype _)
   let B := G.comap f
   have hCl : B.CliqueFree 4 := hG.comap (SimpleGraph.Embedding.comap f G).isContained
   have hTri : Bᶜ.CliqueFree 3 := by
@@ -35,13 +36,14 @@ theorem card_le_eight_of_independent_two {T : Finset (Fin 67)} (hG : G.CliqueFre
   exact ramseyThreeFourOnNine Bᶜ hTri (by simpa only [compl_compl] using hCl)
 
 /-- A set of independence at most one in a four-clique-free graph has size at most three. -/
-theorem card_le_three_of_independent_one {T : Finset (Fin 67)} (hG : G.CliqueFree 4)
+theorem card_le_three_of_independent_one {n : Nat} {G : SimpleGraph (Fin n)}
+    {T : Finset (Fin n)} (hG : G.CliqueFree 4)
     (hT : ∀ S ⊆ T, G.IsIndepSet S → S.card ≤ 1) : T.card ≤ 3 := by
   classical
-  have hClique : G.IsClique (T : Set (Fin 67)) := by
+  have hClique : G.IsClique (T : Set (Fin n)) := by
     intro x hx y hy hne
     by_contra hMissing
-    let S : Finset (Fin 67) := {x, y}
+    let S : Finset (Fin n) := {x, y}
     have hInd : G.IsIndepSet S := by
       intro u hu v hv hUV hadj
       simp only [mem_coe, S, mem_insert, mem_singleton] at hu hv
