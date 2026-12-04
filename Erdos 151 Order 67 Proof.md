@@ -25815,13 +25815,127 @@ With no $T$, each leaf row chooses $D+3R$ among the nonmarks, as its high grade 
 
 ##### Five leaves with a triple mate and ordinary independence twelve
 
-When there are no isolates or bare leaf pairs, a daughter at a triple mate has only two available peers in a row keeping its old high. It must use XI with one selected leaf and four grade-ten nonmarks. The [rooted XI cuts](#a-triple-mate-without-isolates-and-without-a-pair) depend only on that local rank. Their 167 rooted graphs also enumerate the case with a maximum XII. With $k$ chosen marks and $w$ chosen nonmarks, let $\tau$ count omitted leaves with chosen mates. The maximum's marked cap is $w+k+4$, paying $w+\sum(7-c)$ on the chosen nonmarks and $2(5-k)-\tau+\sigma_W$ at the omissions. Equivalently, $\sum(7-c)+\sigma_W\le3k-6+\tau$. Its raw grade sum after high excess must reach 84.
+When there are no isolates or bare leaf pairs, a daughter at a triple mate has only two available peers in a row keeping its old high. It must use XI with one selected leaf and four grade-ten nonmarks. The [rooted XI cuts](#a-triple-mate-without-isolates-and-without-a-pair) depend only on that local rank. Their 167 rooted graphs also enumerate the case with a maximum XII. With $k$ chosen marks and $w$ chosen nonmarks, let $\tau$ count omitted leaves with chosen mates. The maximum's marked cap is $w+k+4$, paying $w+\sum(7-c)$ on the chosen nonmarks and $2(5-k)-\tau+\sigma_W$ at the omissions. Equivalently, $6+\sum(7-c)+\sigma_W\le3k+\tau$. Its raw grade sum after high excess must reach 84. [Lean leaf terminal ranks](Order67FiveMarkLeafRanks.lean) · [Lean maximum XII budget](Order67FiveMarksXiiBudget.lean)
 
 A direct subset enumeration agrees with the general XII projection on all 27,720 optimistic maximum options and 2,420 centered terminal options. All 167 rooted graphs admit an optimistic maximum XII, 151 also admit all leaf ranks, and two pass the forced $T$ ranks. One of those admits directed overlap, with 137 possible maximum roots. Its exact type domains are empty.
 
 Both forced-rank survivors can also be excluded using only centered rows. In both, write $w_0,\ldots,w_8$ for the nonmarks. The daughters of $w_0$ are the triple, and the other two leaves have mates $w_1,w_4$. In the first graph the bare nonmark edges are $14,15,26,27,28,36,37,38,46,57,58$, where $ij$ denotes $w_iw_j$. The rooted XI pins $w_1,w_2,w_3$ as $T$. The row at $w_1$ retains $w_4,w_5$ and its daughter. Selecting both $w_2,w_3$ would require omitting one of the three sisters with no chosen mate, spending two shortages in addition to the omitted daughter at $w_4$ and four selected deficits. Thus the row chooses one $y\in\{w_2,w_3\}$, all three sisters, and the daughter at $w_1$. The triple crossing at $w_0$ consumes its whole raw surplus. The row at $y$ retains $w_6,w_7,w_8$. The only extra nonmarks are $w_0,w_1$. Choosing $w_0$ bars the three sisters and leaves too few marks. Choosing $w_1$ requires every omitted leaf to have a chosen mate, but its own daughter is barred and the row cannot cover an omitted sister or the daughter at $w_4$. So it adds no nonmark and chooses four leaves. The other member of $\{w_2,w_3\}$ sees all three retained nonmarks, so the row cannot afford a second triple at $w_0$. It chooses both other daughters and two sisters. Three of these leaves are shared with the exact row at $w_1$, which chooses $y$, exceeding the two-swap overlap cap.
 
 In the second graph the bare nonmark edges are $15,16,24,27,28,36,37,38,46,57,58$. The rooted XI forces $w_1$ to be $T$. If $w_6$ were $T$, its row would keep $w_1,w_3,w_4$ and choose the three daughters of $w_0$. The daughters bar $w_0$, $w_4$ bars $w_2$, $w_1$ bars $w_5$, and $w_3$ bars $w_7,w_8$. There is no fourth compatible nonmark. Thus $w_6$ has grade at most nine. The row at $w_1$ keeps $w_5,w_6$ and its own daughter. Its only possible extra nonmarks are $w_0,w_2$, and $w_0$ would bar its three daughters, leaving only two eligible leaves. With just $w_5,w_6$, the nonmark grade sum is at most 19 and misses the floor 20 for a five-leaf row. Thus it must select $w_2$ and four leaves. Its nonmark grades total at most 29, so its raw sum is at most 90 and it has no off-center excess. Selecting all three sisters gives three crossings at $w_0$. Selecting two sisters and both other daughters gives three crossings at $w_4$, from its daughter and $w_2,w_6$. This eliminates the last graph and excludes a triple mate in this branch.
+
+##### Five marks with one isolate and two double mates at independence twelve
+
+Assume there is no bare leaf pair. The four daughters form two families of size two. A daughter's XI would keep its own mate and select one daughter of the other family, leaving its sister short by one contact and the other family's omitted daughter and the isolate each short by two. The four selected grade-ten highs add at least four deficits, exceeding the XI cap of eight. The XII keeps its own mate, the isolate and both daughters of the other family. Its four nonmark choices obey the centered raw floor and the marked cap of five.
+
+The double-mate attachment enumeration provides 41,085 unordered pairs of mates, up to automorphism of the 1,897 triangle-free nonmark skeletons. For the global maximum XII use $5(12-s)+\sum b-E_H\ge84$ at each high width $s$, where $E_H$ is the high crossing excess. The equivalent upper test is $\Delta+\sigma\le s+4$, with $\Delta=\sum(8-c)$ over chosen highs and $\sigma$ the total omitted high shortage. The 741 geometries with all optimistic leaf ranks pass the weaker mark overlap screen. Refinement leaves six geometries and 38 exact spoke labelings. Each fails the joint maximum and terminal row test. An independent labeled-subset audit reproduces the attachment count by Burnside's lemma and checks the leaf and type refinement counts. [Maximum XII replay](Order67FourteenHighMaxTenFiveSpokesTwelveIsolatedDoubleMates.py)
+
+##### Five leaves with two double mates and one singleton at independence twelve
+
+Assume there are no bare leaf pairs. Root a daughter of a double mate. The [centered cut enumeration](Order67FourteenHighMaxTenFiveSpokesTwoTwoOne.py) has 513 XI geometries. The replay with maximum XII leaves 25 optimistic joint families and two exact local labels, both failing exact overlap. A separate labeled-subset enumeration checks all rooted XI graphs and agrees on 79,625 maximum support options and 6,727 centered options. Thus every daughter of either double mate must use XII.
+
+The three XII profiles distinguish where the single permissible spoke deficit below seven is spent. Compute the global maximum with $\Delta+\sigma\le s+4$ at each width, and apply directed overlap with the maximum as a receiving row. The 61,855 rooted geometries leave 1,032 optimistic joint families, 67 refined geometries, and 211 exact local labels. Two labels pass directed overlap and both fail compulsory common-low coverage. An independent CNF encodes coverage at those two labels and gives another UNSAT replay. Run the XII replay with `--partition 221 --rank XII --coverage`. [Repeated-mate replay](Order67FourteenHighMaxTenFiveSpokesTwelveRepeatedMate.py)
+
+The two exact residues have the same typed high graph. Label the nonmarks $0,\ldots,8$ and the daughters $9,10$ at mate $0$, $11,12$ at mate $4$, and $13$ at mate $5$. In order $0$ through $8$, the nonmark adjacency masks are $(0,96,384,384,0,130,130,108,12)$, with bit $i$ denoting neighbor $i$. A double-mate daughter retains its own mate and chooses the three daughters of other families. Its three unattached choices are $\{1,2,3\}$ or $\{1,7,8\}$. The other independent possibility $\{2,3,6\}$ overfills high $7$. Choosing $\{1,7,8\}$ gives high $5$ one excess contact and requires type $D=(10,6)$ at $7$ and $R=(9,7)$ at $1,8$ and the retained mate. Choosing $\{1,2,3\}$ requires $R$ at all four selected nonmarks. Both rows have zero low excess. Opposite-family rows choose each other's daughters and cannot share an unattached triple, since the triple and daughter $13$ would exceed the directed overlap cap of three. Rename the mates so daughters $9,10$ choose $\{1,2,3\}$ and daughters $11,12$ choose $\{1,7,8\}$.
+
+The terminal at $7$ must use width-eight XII. A width-six XI or width-seven XII would need at least two other grade tens, and the graph permits at most one at $5$. The row at $7$ retains $2,3,5,6$ and adds a four-element independent subset of $\{0,4,9,10,11,12\}$. Only the four daughters fit. A discarded low cannot pair $9,10$, since it would then see them and $7$ in the exact row at $11$. Hence each of the two discarded lows pairs a daughter $a$ at mate $0$ with a daughter $b$ at mate $4$.
+
+Such a low must also be discarded at $a$, whose row chooses $b$. Every possible entrant at $a$ is low-good, so this low has at least two bare contacts to that row's chosen highs. Triangle-freeness bars its contacts to $0,2,3$ because it already meets $a,7$. The exact row at $b$ already sees the low at $a,7$, barring contacts to $1,13$. Apart from $b$, the only remaining contact is the other daughter at mate $4$. Thus each discarded low at $7$ sees both daughters at mate $4$. The first swap would introduce one of those daughters while the other discarded low is still present, violating independence of the intermediate set. [Lean ordered-swap obstruction](Order67OrderedSaturatedSwaps.lean)
+
+##### One double mate and three singleton mates at independence twelve
+
+With no isolate and no bare leaf pair, the [rooted XI cuts](Order67FourteenHighMaxTenFiveSpokesTwoOneOneOne.py) have 1,027 geometries. The direct subset audit agrees on 140,149 maximum and 15,889 centered row options. The maximum XII replay leaves 56 optimistic joint families and four exact local labels, all failing exact overlap. Either daughter may be rooted, so both daughters of the double mate would have to use XII.
+
+The three rooted XII profiles have 47,473 geometries, 1,747 optimistic joint families, 126 refined geometries and 237 exact local labels. Two exact labels satisfy high-row overlap, and neither satisfies compulsory common-low coverage. The independent orbit check verifies distinct keys for all 1,803 optimistic joint families across XI and XII. Run the replay with `--partition 2111 --rank XII --coverage`. [Repeated-mate replay](Order67FourteenHighMaxTenFiveSpokesTwelveRepeatedMate.py)
+
+The two residues have nonmark adjacency masks $(0,48,448,448,130,258,12,28,44)$, with bit $i$ denoting neighbor $i$. The double mate $0$ has daughters $9,10$ and carries six or seven low spokes. The singleton leaves $11,12,13$ have mates $4,5,6$ respectively. Nonmark $1$ is $R=(9,7)$ and nonmarks $2$ through $8$ are $T=(10,7)$.
+
+The $T$ at $4$ retains $1,7,11$. Its two retained nonmarks have grade sum 19, below the floor of 20 with five marks. A third nonmark can only be $0,6,8$. Choosing $0$ bars too many marks. The other choices give $U=\{1,6,7,9,10,11,12\}$ and $U'=\{1,7,8,9,10,11,13\}$, both with zero low excess. In the latter row, using $12$ instead of $13$ would overfill $5$. Four nonmarks would add two from $\{0,6,8\}$. The pair $0,6$ leaves only two compatible marks. The pair $0,8$ forces $11,12,13$ and gives a shortage at $6$. The pair $6,8$ omits $13$ and one of $9,10,12$, whose mates are unchosen. Both shortages exceed the remaining marked allowance. Every row at $8$ retains $2,3,5$ and selects $9,10,13$, since its only compatible fourth nonmark is $4$ or $0$, of which $0$ bars too many marks. Thus $U'$ chooses $8$ and shares three leaves with its row, exceeding the two-swap cap. The row at $4$ is $U$.
+
+Each daughter of $0$ chooses the three singleton leaves and retains $0$. Its other nonmarks are $\{1,2,3\}$ or $\{1,7,8\}$. The second variant shares $1,7,11,12$ with the exact $U$, which chooses both daughters of $0$. Thus they use the common support $S=\{0,1,2,3,11,12,13\}$.
+
+For the leaf at $12$, the only possible four-$T$ choice in XI is $\{2,3,4,5\}$. One leaf choice in $\{9,10,13\}$ leaves two unpaid shortages of two and one at the daughter of $4$. Its XII either takes $\{2,3,5\}$ with all other leaves, giving at most one low excess after high crossings, or $V=\{2,3,4,5,9,10,13\}$. With four nonmarks, $0$ bars its daughters and $6$ bars $2,3$ and $13$, leaving only the stated support. The symmetry exchanging $4,5$ and $11,12$ gives the same ranks at $11$. They cannot both choose the three-nonmark rank, which makes them choose each other and share at least five entries against three swaps and at most one low excess. Rename them if needed so $12$ uses $V$. The three-nonmark row at $8$ would choose $\{2,3,5,9,10,11,13\}$, with zero low excess after its crossing at $6$. It chooses $11$ and shares at least five choices with either row at $11$. Thus $8$ uses $V$ as well, with $6,7$ spending its two excess units.
+
+The leaf at $12$ is pure, with sole old high $5$, and ordinarily misses $1,7,11$. If it also missed the old lows at $4$, it would append to the bare ten there. The resulting XI has width at most four, and its XII width at most six. Their raw caps are 75 and 90, below the centered floors 82 and 91. Hence there is a bare low $\ell$ common to $4$ and $12$. Their rows choose each other's sources and have saturated swaps with low-good entrants. Each needs at least two bare contacts from $\ell$ to its chosen highs. The exact rows at $4$ and $8$ cap contacts into $U,V$ at two each. Types $T,R$ and the leaves are low-good by the bounds through XII. The mate $0$ is retained in $S$ and its spoke label plays no role in entrant purity.
+
+The contact in $U$ besides $12$ must be $6$ or a daughter of $0$, since $1,7,11$ are bare neighbors of $4$. A bare contact to $6$ would bar $2,3,13$ in $V$. The old high $5$ is barred by $12$. A second $V$ contact beyond $4$ would then be a daughter of $0$, giving three in $U$. Thus one daughter $a$ of $0$ supplies the second contact in both $U$ and $V$. In $S$, the low misses $2,3,13$ by the cap in $V$, misses $0$ because it sees $a$, and misses $1,11$ because it sees $4$. Its only contact to $S$ is $12$. The terminal at $a$ must discard $\ell$ because it chooses $12$, and the saturated swap requires two bare contacts to its low-good entrants. This contradiction covers both residual spoke labels.
+
+##### One bare pair and a double mate at independence twelve
+
+With no isolate, one bare pair and off-pair daughters at a double mate and a singleton, root a daughter at the double mate. At XII it could choose at most one paired endpoint and the singleton daughter, below the three marks required at that rank. The centered XI cuts enumerate 916 labeled cuts, 18 cut orbits and 125 rooted geometries. The direct and generic independence-twelve projections agree on all centered rows at their upper labels. Nine rooted geometries pass local row existence and seven pass the joint upper test including a maximum XII. Their exact spoke domains all become empty in two refinement passes. [Centered XI enumeration](Order67FourteenHighMaxTenFiveSpokesPairDouble.py) · [Maximum XII replay](Order67FourteenHighMaxTenFiveSpokesTwelvePairedDoubleMate.py)
+
+##### One isolate and one bare pair at independence twelve
+
+The argument for a common daughter mate uses the centered ranks through XII. A four-nonmark $T$ row would have to choose one daughter and the mate of the other. In the three-nonmark rank it must choose both daughters, the isolate and one paired endpoint. Its raw floor is 30, with no low excess. It cannot choose another $T$ because their rows share both daughters and the isolate, and three grade tens distinct from $T$ need at least six deficits, above the five units available after paying the omitted endpoint shortage. Thus no $T$ exists, XI is unavailable at a daughter, and XII would require more than its two eligible peer marks.
+
+For two distinct daughter mates, take 40,937 attachment orbits from the 1,897 nonmark skeletons. The 1,624 geometries with all optimistic leaf rows pass the marks-only overlap test. Under an unrestricted maximum XII, only four geometries have nonempty refined spoke domains with a grade ten still possible. Their eight exact local labels each fail the joint maximum and terminal row test. [Maximum XII replay](Order67FourteenHighMaxTenFiveSpokesTwelveIsolatedPair.py)
+
+##### One bare pair and three distinct mates at independence twelve
+
+With no isolate, one bare pair and three distinct daughter mates, adapt the triple attachment atlas to an unrestricted maximum XII. Of the 86,458 attachment orbits, 86,307 admit grade ten and 1,917 of those have all optimistic leaf rows. A joint upper centered and maximum family survives in 1,420 geometries. Seven have nonempty refined spoke domains. In each of the seven, every nonmark's grade is at most nine after refinement. An independent labeled-subset audit agrees with the maximum XII and centered rows at each of these geometries. The triple-mate alternative at one pair is excluded by its centered XI and XII ranks. [Distinct-mate replay](Order67FourteenHighMaxTenFiveSpokesTwelvePairedDistinctMates.py) · [Triple-mate written exclusion](#restrictions-on-a-bare-pair-at-five-marks)
+
+##### The other one-isolate mate profiles at independence twelve
+
+With no pair and one isolate, the remaining profiles after two double mates are $(2,1,1)$ and $(1,1,1,1)$. Begin at the largest permissible spoke label for each nonmark. If a degree-three nonmark with upper spoke count seven has no centered $T$ XII, lower its upper spokes to six. This is necessary because when that source is $T$, raising the other highs' spoke counts can only improve its raw floor and selected deficits. Iterate to stability and test grade ten and every leaf rank again. The final exact test uses an unrestricted maximum XII together with the applicable marks and other grade-ten and grade-nine terminal ranks.
+
+| Stage | One double mate | Four distinct mates |
+|---|---:|---:|
+| Attachment orbits | 242,621 | 123,812 |
+| Clipped upper leaf families | 21 | 47 |
+| Refined geometries allowing grade ten | 12 | 9 |
+| Exact local labels | 13 | 9 |
+| Exact joint labels | 0 | 0 |
+
+Burnside's formula independently reproduces the attachment counts on all 1,897 nonmark skeletons. A second rank replay on the skeletons with clipped upper families reproduces all 22 exact labels, and their fixed-label row formulas are UNSAT in CaDiCaL. Run the replay for each of `--profile 211` and `--profile 1111`. [Maximum XII replay](Order67FourteenHighMaxTenFiveSpokesTwelveIsolatedMates.py)
+
+##### Five distinct mates without an isolate or pair at independence twelve
+
+Take the five-element subsets of each nine-nonmark skeleton up to automorphism and attach one daughter to each chosen mate. Burnside's formula independently counts each orbit total. Start with the largest permissible spoke label at each nonmark. Retain the centered XI and XII leaf ranks, and repeatedly lower the upper label from seven to six at any degree-three source without a centered $T$ row. Only a grade-ten labeling with all leaf ranks can reach the joint maximum and terminal row tests.
+
+For a chosen set of high width $s$ in a maximum XII, use $5(12-s)+\sum b-E_H\ge84$. All compatible mark counts are tested. One chosen nonmark is possible in the upper test, and zero nonmarks give raw grade at most 80. Treat the maximum as a receiving row in the directed overlap check.
+
+| Stage | Count |
+|---|---:|
+| Attachment orbits | 123,812 |
+| Every leaf initially supported with grade ten possible | 16,232 |
+| Every leaf supported after clipping with grade ten possible | 1,017 |
+| Joint upper leaf and maximum family | 65 |
+| Refined geometries with exact spoke domains | 59 |
+| Exact local labels | 189 |
+| Exact joint labels | 0 |
+
+An independent replay rekeys all 65 upper geometries, reproduces the label reductions and row sets, and recovers the same 189 exact local labels. An ordinary CNF for each exact label gives UNSAT with CaDiCaL. These checks leave no common-low residue. [Maximum XII replay](Order67FourteenHighMaxTenFiveSpokesTwelveFiveSingletons.py)
+
+##### Five-mark census at independence twelve
+
+Write $j$ for the number of isolated marks and $p$ for the number of bare pairs among the marks. The mark graph has maximum degree one. Deleting its isolates and paired endpoints leaves the daughters. The cases below are exhaustive.
+
+| $j$ | $p$ | Daughter multiplicities | Exclusion |
+|---:|---:|---|---|
+| 5 | 0 | None | [Independence-twelve isolate replay](Order67FourteenHighMaxTenFiveIsolates.py) |
+| 2–4 | 0 | All | [Centered isolate and daughter counts](#at-most-two-isolates-at-five-marks) through [two-isolate contradiction](#excluding-two-isolates-without-a-pair) |
+| 2–3 | 1 | All | [Centered one-pair ranks](#restrictions-on-a-bare-pair-at-five-marks) |
+| 0–1 | 2 | All | [Centered two-pair ranks](#five-eight-spoke-highs-with-two-bare-pairs) |
+| 1 | 1 | $(2)$ or $(1,1)$ | [Centered and computational exclusion](#one-isolate-and-one-bare-pair-at-independence-twelve) |
+| 1 | 0 | $(4)$ or $(3,1)$ | [Centered daughter counts](#daughter-counts-at-five-marks-without-a-pair) |
+| 1 | 0 | $(2,2)$ | [Two-double replay](#five-marks-with-one-isolate-and-two-double-mates-at-independence-twelve) |
+| 1 | 0 | $(2,1,1)$ or $(1,1,1,1)$ | [Other one-isolate replays](#the-other-one-isolate-mate-profiles-at-independence-twelve) |
+| 0 | 1 | $(3)$, $(2,1)$ or $(1,1,1)$ | [Centered triple-mate exclusion](#restrictions-on-a-bare-pair-at-five-marks), [double-mate replay](#one-bare-pair-and-a-double-mate-at-independence-twelve), [distinct-mate replay](#one-bare-pair-and-three-distinct-mates-at-independence-twelve) |
+| 0 | 0 | $(5)$ or $(4,1)$ | [Centered daughter counts](#daughter-counts-at-five-marks-without-a-pair) |
+| 0 | 0 | $(3,2)$ or $(3,1,1)$ | [Triple-mate replay and contradictions](#five-leaves-with-a-triple-mate-and-ordinary-independence-twelve) |
+| 0 | 0 | $(2,2,1)$ or $(2,1,1,1)$ | [Two-double replay](#five-leaves-with-two-double-mates-and-one-singleton-at-independence-twelve), [one-double replay](#one-double-mate-and-three-singleton-mates-at-independence-twelve) |
+| 0 | 0 | $(1,1,1,1,1)$ | [Distinct-mate replay](#five-distinct-mates-without-an-isolate-or-pair-at-independence-twelve) |
+
+The reductions in the centered rank arguments use only terminals through XII, which are the only orders available here. The written and computational exclusions give at most four eight-spoke highs at order 67 with fourteen highs, ordinary independence twelve, and maximum bare degree ten. The Lean proofs cover individual graph reductions. The finite atlas exclusions have Python replays and still require checked certificates or Lean proofs of their enumeration and contradiction steps.
+
+##### Four eight-spoke highs with two bare pairs at independence twelve
+
+There are ten unattached nonmarks $W$. The local $T=(10,7)$ ranks still give a full width-seven XII. Width six would require six grade tens and spend at least six deficits against cap five. At width seven, at most two paired endpoints can be chosen, leaving at least five nonmark deficits and at least two omitted mark shortages against cap six. Thus there is no $T$.
+
+A leaf's IX and X fail the centered raw bounds. At XI it would need width five and retain its old paired mate. The selected high grades must sum to at least 49, requiring four grade-ten nonmarks. With no $T$, the four selected nonmarks would spend at least eight deficits, and the omitted other pair spends four shortages. At XII through width five the raw ceiling is 85 against 88, while at width six the floor requires at least four grade-ten nonmarks and their deficits exceed cap five. Thus each leaf uses full width-seven XII. At most two paired endpoints fit, and one endpoint would force six nonmark deficits and leave the other pair uncovered. Exactly two endpoints are chosen, including the old paired mate. The omitted off-source endpoint of the other pair spends one shortage, so the five selected nonmarks all have seven spokes. With no $T$, the raw grade floor of 63 forces all five nonmarks to have grade nine. Their rows have no off-center excess. In the bare graph on $W$, the selected nonmarks therefore have degree two, and each omitted nonmark has exactly two contacts into the selected five.
+
+Choose the two leaf rows at a paired pair. They choose each other's sources, and their selected five-sets $S,S'$ in $W$ are distinct. In fact their nonmarks are all $R=(9,7)$, which is low-good by the low-append bounds through XII. With identical five-sets the five common choices would exceed three swaps at zero low excess.
+
+Put $A=S\cap S'$, $B=S\setminus S'$, $C=S'\setminus S$, and $D=W\setminus(S\cup S')$. Each $b\in B$ has two neighbors in $S'$ and none in $A$, so its two neighbors lie in $C$. Each $c\in C$ similarly has its two neighbors in $B$. Distinctness and the equal set sizes imply $B$ and $C$ are nonempty and then each has size at least two. Hence $|A|\le3$. Every $d\in D$ has two neighbors in $A$ because it has two in $S$ and none in $B$. Any two such vertices share a neighbor in $A$, barring an edge between them by triangle-freeness. There are also no edges from $D$ to $B$ or $C$, whose degrees are exhausted. Thus every nonmark has exactly two high neighbors. With at most seven low spokes per nonmark, a bare grade ten is impossible. [Lean two-support degree theorem](Order67TwoExactFiveSupports.lean)
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
