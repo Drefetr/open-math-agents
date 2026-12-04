@@ -4,7 +4,7 @@ Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle an
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.
 
-With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve, the maximum bare degree must be ten, and at most five highs have eight low bare neighbors. The exclusions use written graph arguments and computational replays. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
+With exactly fourteen highs, a counterexample must have ordinary independence ten, eleven, or twelve. At independence twelve, the maximum bare degree must be ten, and at most two highs have eight low bare neighbors. The exclusions use written graph arguments and computational replays. [Fourteen-high frontier](<Erdos 151 Proof Roadmap.md#7-order-67-working-frontier>)
 
 ### Choosing a counterexample with fewer triangles
 
@@ -26247,6 +26247,8 @@ For two XI rows, partition the two four-element nonmark supports into their excl
 At $c=0$, all exterior vertices have at least four high neighbors, so every nonmark has at most six spokes. At a $D$ source, X and XI through width five fail raw. In width-six XI at least five old lows remain and the marked cap is at most ten. With one chosen mark the other five choices cost at least ten deficits and the omitted mark costs one shortage. With neither mark, six nonmark deficits of at least two each already exceed the cap. In a XII of width $t$, at least four old lows remain, so the marked cap is at most $t$. At most one chosen high is a mark, and the nonmark costs are at least $2(t-1)$. This forces $t\le2$, below the raw floor. The source has no terminal.
 
 With two XII rows, the common part $C$ and exterior $E$ have equal size at most three. The exclusive $R$ spend both high edges across the exclusive cut. Each common $R$ has both neighbors in $E$, and each exterior vertex sees exactly two members of $C$. If nonempty this bipartite graph is 2-regular with two or three vertices per side. Then every pair in $E$ shares a neighbor and there are no edges inside $E$. The empty case also has every nonmark of high degree two. All nonmarks then have grade at most nine, contradicting a maximum bare grade of ten. This excludes two paired marks.
+
+Lean extracts both terminal ranks and the directed overlap bound from ordinary enlargement chains. The graph theorem uses the local packing floors and the low-goodness premise for $D,R$, constructs the chains, and closes all three crossing cases. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Lean terminal ranks](Order67PairedLeafRanks.lean) · [Lean graph theorem](Order67PairedLeafGraph.lean)
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
