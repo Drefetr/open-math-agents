@@ -17,7 +17,8 @@
     "representative_raw_checks": 8
   },
   "generator_source_sha256_lf": {
-    "Order67RootCoverageGroup250.lean": "e4f96cc834b696a2c89753f45b5d3ab701fe69b789cd5b7963fe9f97a82df6f9",
+    "Order67RootCoverageGroup250.lean": "a4ba7ba2ea7ca85a24a68dbda900f9f866e25a822b49442bfac1c8d97f01fffb",
+    "Order67RootCoverageCircuit.lean": "37013428b5bc666bcc0b20935a9c825e9398aab14d8d556e04feb0f3a568e7c6",
     "Order67RootCoverageGates.lean": "1622c9223642b8ef84bec4c506ec9480407f2a5772c6f8c5f99087771c3a1c68",
     "Order67RootMaskOrbit.lean": "71e77853194d383a273ef59709291cb3c049fa9ab171a517267b1e3b43100e48",
     "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",

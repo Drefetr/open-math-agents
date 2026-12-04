@@ -16,7 +16,8 @@ $build = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $build | Out-Null
 $env:LEAN_PATH = $build + [IO.Path]::PathSeparator + $env:LEAN_PATH
 foreach ($module in @('Order67SequentialIds', 'Order67SequentialCNF', 'Order67SequentialBatch',
-                      'Order67RootCoverageGates', 'Order67RootMaskOrbit', 'Order67RootCoverageGroup250')) {
+                      'Order67RootCoverageGates', 'Order67RootMaskOrbit', 'Order67RootCoverageCircuit',
+                      'Order67RootCoverageGroup250')) {
     lean -j1 -o "$build/$module.olean" "$module.lean"
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $module" }
 }
