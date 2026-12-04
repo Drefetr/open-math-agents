@@ -21,7 +21,7 @@ def OrdinaryLocal (G : SimpleGraph V) (I : Finset V) : Prop :=
     ∀ a ∈ I, ∀ x y, OrdinaryPrivateAt G I a x → OrdinaryPrivateAt G I a y →
       x ≠ y → G.Adj x y
 
-private theorem indep_insert_of_misses {I : Finset V} {x : V}
+theorem indep_insert_of_misses {I : Finset V} {x : V}
     (hI : G.IsIndepSet I) (hMiss : ∀ a ∈ I, ¬ G.Adj x a) :
     G.IsIndepSet (↑(insert x I) : Set V) := by
   intro u hu v hv hne hAdj
