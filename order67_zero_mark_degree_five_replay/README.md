@@ -25,3 +25,5 @@ done
 To regenerate the full blueprints, substitute `--emit-formulas replays-full` for the manifest argument. Run `python -B -m order67_zero_mark_no_d_replay.reduce replays-full/CASE.json replays-reduced` with the pinned PySAT version to reproduce the reduced blueprints and DIMACS. CaDiCaL 2.1.2 produces the binary traces with `cadical -q --lrat CASE.cnf CASE.lrat`.
 
 Together with the [degree-six archive](../order67_zero_mark_no_d_replay/README.md) and the preceding reductions, this completes the computational exclusion of maximum bare degree ten in the fourteen-high branch at ordinary independence twelve. Kernel verification of the full rooted enumeration and every graph-to-incidence step remains open.
+
+The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.

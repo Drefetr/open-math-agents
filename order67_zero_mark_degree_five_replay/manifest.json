@@ -247,5 +247,45 @@
         }
       ]
     }
+  ],
+  "written_graph_exclusions": [
+    {
+      "scope": "First symbolic degree-five label, as an ambient graph",
+      "graph": [
+        8256,
+        8320,
+        12288,
+        12320,
+        12352,
+        200,
+        49,
+        34,
+        2560,
+        1280,
+        2560,
+        1280,
+        28,
+        31
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        5
+      ],
+      "lean_source": "Order67ZeroMarkDegreeFiveAmbient.lean",
+      "formula_theorem": "Erdos151.Order67.zero_mark_h5_first_formula_sat",
+      "lean_theorem": "Erdos151.Order67.zero_mark_h5_first_label_excluded"
+    }
   ]
 }
