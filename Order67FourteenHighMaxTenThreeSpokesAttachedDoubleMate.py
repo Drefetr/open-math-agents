@@ -11,7 +11,7 @@ from Order67FourteenHighMaxTenSevenSpokesAttached import supported_labels
 from Order67FourteenHighMaxTenSixIsolates import HighProjection
 from Order67FourteenHighMaxTenTenEightSpokes import overlap_search
 from Order67FourteenHighSixXSevenUsedGradeTen import canonical
-from Order67TerminalScreen import independent_masks, vertices
+from Order67TerminalScreen import FLOOR, independent_masks, vertices
 
 
 SIZE = 11
@@ -28,6 +28,10 @@ EXPECTED = {
            "rooted_graphs": 42661, "top": 565, "refined": 40, "local": 42, "joint": 7, "coverage": 0},
 }
 EXPECTED_AUDIT = {"no-t2": 25, "t2": 440}
+EXPECTED_TWELVE = {
+    "no-t2": {**EXPECTED["no-t2"], "top": 33},
+    "t2": {**EXPECTED["t2"], "top": 697, "refined": 74, "local": 76, "joint": 10},
+}
 
 
 def t3_margins():
@@ -101,9 +105,9 @@ def geometries(profile, counts):
                     yield graph, daughters, fixed, ((1 << width) - 1) | marks, choices
 
 
-def keep_rank(source, h, c, order, support, root_source, root, t2_choices):
+def keep_rank(source, h, c, order, support, root_source, root, t2_choices, independence=13):
     if source == -1:
-        return support & MARKS == MARKS
+        return independence == 12 or support & MARKS == MARKS
     if source == root_source:
         return (order, support) == (12, root)
     if source in LEAVES:
@@ -115,9 +119,9 @@ def keep_rank(source, h, c, order, support, root_source, root, t2_choices):
 
 
 class Projection(HighProjection):
-    def __init__(self, adj, caps, root_source, root, t2_choices):
+    def __init__(self, adj, caps, root_source, root, t2_choices, independence=13):
         self.root_source, self.root, self.t2_choices = root_source, root, t2_choices
-        super().__init__(adj, 13, isolate_count=0, upper_lows=caps + MARK_LOWS)
+        super().__init__(adj, independence, isolate_count=0, upper_lows=caps + MARK_LOWS)
 
     @cache
     def patterns(self, source, low):
@@ -125,19 +129,22 @@ class Projection(HighProjection):
         if source is None:
             return rows
         return tuple(row for row in rows if keep_rank(source, self.degrees[source], low, row.n, row.support,
-                                                        self.root_source, self.root, self.t2_choices))
+                                                        self.root_source, self.root, self.t2_choices, self.order))
 
 
-def upper_checks(adjacency, lows):
+def upper_checks(adjacency, lows, independence=13):
     grade = tuple(row.bit_count() + c for row, c in zip(adjacency, lows, strict=True))
     has_maximum = False
     missing = set(LEAVES)
+    floor = FLOOR[independence]
+    maximum_cap = 5 * independence + 28 - floor
     for support in independent_masks(adjacency, FULL):
         width = support.bit_count()
-        maximum = support & MARKS == MARKS and width <= 13
-        if width not in (5, 6, 7) and not maximum:
+        maximum = width <= independence and (independence == 12 or support & MARKS == MARKS)
+        leaf_width = width in (5, 6, 7)
+        if not leaf_width and not maximum:
             continue
-        sources = tuple(i for i in missing if not support & (1 << i)
+        sources = tuple(i for i in missing if leaf_width and not support & (1 << i)
                         and (width == 6 or not adjacency[i] & ~support))
         if (not maximum or has_maximum) and not sources:
             continue
@@ -147,7 +154,8 @@ def upper_checks(adjacency, lows):
         crossing = tuple((adjacency[i] & support).bit_count() for i in vertices(FULL ^ support))
         shortage = sum(max(0, 2 - q) for q in crossing)
         excess = sum(max(0, q - 2) for q in crossing)
-        if maximum and deficit - (width - 3) + shortage <= 1 and total_grade >= 95 - 5 * (13 - width) + excess:
+        if (maximum and deficit + shortage <= maximum_cap + width
+                and total_grade >= floor - 5 * (independence - width) + excess):
             has_maximum = True
         for i in sources:
             contact = (adjacency[i] & support).bit_count()
@@ -189,7 +197,7 @@ def fixed_t_checks(adjacency, lows, forced, t2_choices):
     return not missing
 
 
-def test(case, counts, audit=False):
+def test(case, counts, audit=False, independence=13):
     graph, daughters, fixed, root, t2_choices = case
     source = len(fixed)
     adjacency = explicit_adjacency(graph, daughters, 0)
@@ -199,10 +207,12 @@ def test(case, counts, audit=False):
     caps = fixed + (7,) + tuple(min(7, 10 - h) for h in degrees[source + 1:])
     lows = caps + MARK_LOWS
     forced = tuple(i for i, (h, c) in enumerate(zip(degrees[:source], fixed, strict=True)) if (h, c) == (3, 7))
-    top_ok = (not forced or fixed_t_checks(adjacency, lows, forced, t2_choices)) and upper_checks(adjacency, lows)
+    top_ok = (not forced or fixed_t_checks(adjacency, lows, forced, t2_choices)) and upper_checks(
+        adjacency, lows, independence
+    )
     if not top_ok and not audit:
         return
-    shape = Projection(adjacency, caps, source, root, t2_choices)
+    shape = Projection(adjacency, caps, source, root, t2_choices, independence)
     sums = shape.sums(lows)
     reference = shape.possible(shape.global_options, sums) and all(
         shape.possible(shape.patterns(i, 8), sums) for i in LEAVES
@@ -224,12 +234,13 @@ def test(case, counts, audit=False):
                 record = graph, daughters, 0, 0, label
 
                 def row_filter(i, row):
-                    return keep_rank(i, shape.degrees[i], lows[i], row.order, row.support, source, root, t2_choices)
+                    return keep_rank(i, shape.degrees[i], lows[i], row.order, row.support, source,
+                                     root, t2_choices, independence)
 
-                if overlap_search(record, row_filter=row_filter, low_good_types=GOOD_TYPES)[0]:
+                search = dict(independence=independence, row_filter=row_filter, low_good_types=GOOD_TYPES)
+                if overlap_search(record, **search)[0]:
                     counts["joint"] += 1
-                    covered, required, _ = overlap_search(record, coverage=True, row_filter=row_filter,
-                                                          low_good_types=GOOD_TYPES)
+                    covered, required, _ = overlap_search(record, coverage=True, **search)
                     counts["coverage"] += covered
                     if covered:
                         raise ValueError(f"Unexpected joint coverage for {record}, {required} required pairs")
@@ -237,14 +248,15 @@ def test(case, counts, audit=False):
     HighProjection.patterns.cache_clear()
 
 
-def replay(profile, audit):
+def replay(profile, audit, independence=13):
     counts = Counter()
     for case in geometries(profile, counts):
-        test(case, counts, audit=audit and counts["rooted_graphs"] % 97 == 1)
+        test(case, counts, audit=audit and counts["rooted_graphs"] % 97 == 1, independence=independence)
         if counts["rooted_graphs"] % 5000 == 0:
             print(profile, dict(counts), flush=True)
     audited = counts.pop("audited", 0)
-    if counts != EXPECTED[profile] or audited != (EXPECTED_AUDIT[profile] if audit else 0):
+    expected = EXPECTED_TWELVE if independence == 12 else EXPECTED
+    if counts != expected[profile] or audited != (EXPECTED_AUDIT[profile] if audit else 0):
         raise ValueError(f"Unexpected census {profile}: {counts}, audit count {audited}")
     print(profile, dict(counts), flush=True)
     if audit:
@@ -254,8 +266,9 @@ def replay(profile, audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("t2", "no-t2"), help="run only one root profile")
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
     parser.add_argument("--audit", action="store_true", help="also compare upper gates with the generic projection")
     args = parser.parse_args()
     profiles = (args.profile,) if args.profile else ("no-t2", "t2")
     for profile in profiles:
-        replay(profile, args.audit)
+        replay(profile, args.audit, args.independence)

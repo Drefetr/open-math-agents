@@ -32,6 +32,10 @@ EXPECTED = {
                    "completions": 27031, "rooted_graphs": 19835, "top": 80,
                    "refined": 10, "labels": 10},
 }
+EXPECTED_TWELVE = {
+    "attached": {**EXPECTED["attached"], "top": 8},
+    "unattached": {**EXPECTED["unattached"], "top": 130, "refined": 11, "labels": 11},
+}
 
 def margins(attached):
     mate_b = 5 if attached else 6
@@ -97,9 +101,9 @@ def geometries(attached, counts):
                     yield graph, memberships
 
 
-def keep_rank(source, h, c, order, support):
+def keep_rank(source, h, c, order, support, independence=13):
     if source == -1:
-        return support & MARKS == MARKS
+        return independence == 12 or support & MARKS == MARKS
     if source == ROOT_SOURCE:
         return (order, support) == (12, ROOT)
     if source == A:
@@ -121,11 +125,12 @@ class Projection(HighProjection):
         rows = super().patterns(source, c)
         if source is None:
             return rows
-        return tuple(row for row in rows if keep_rank(source, self.degrees[source], c, row.n, row.support))
+        return tuple(row for row in rows if keep_rank(source, self.degrees[source], c, row.n,
+                                                      row.support, self.order))
 
-def top_check(adjacency, caps, forced):
+def top_check(adjacency, caps, forced, independence=13):
     """Find independent upper supports for the maximum, the unrooted leaf and fixed Ts."""
-    maximum = False
+    maximum = independence == 12
     other_leaf = False
     missing = sum(1 << i for i in forced)
     grades = tuple(h.bit_count() + c for h, c in zip(adjacency, caps + MARK_LOWS, strict=True))
@@ -192,19 +197,19 @@ def top_check(adjacency, caps, forced):
             return True
     return False
 
-def scan(graph, memberships, counts, *, audit=False):
+def scan(graph, memberships, counts, *, audit=False, independence=13):
     adj = explicit_adjacency(graph, memberships, 0) + (0,)
     degrees = tuple(row.bit_count() for row in adj[:SIZE])
     caps = FIXED + tuple(min(7, 10 - h) for h in degrees[len(FIXED):])
     forced = tuple(i for i in range(len(FIXED)) if degrees[i] == 3)
-    top = top_check(adj, caps, forced)
+    top = top_check(adj, caps, forced, independence)
     if not (audit or top):
         return
-    shape = Projection(adj, 13, isolate_count=0, upper_lows=caps + MARK_LOWS)
+    shape = Projection(adj, independence, isolate_count=0, upper_lows=caps + MARK_LOWS)
     if audit:
         upper_lows = caps + MARK_LOWS
         sums = shape.sums(upper_lows)
-        reference = shape.possible(shape.global_options, sums) and all(
+        reference = (independence == 12 or shape.possible(shape.global_options, sums)) and all(
             shape.possible(shape.patterns(i, upper_lows[i]), sums) for i in (*forced, B)
         )
         if not shape.possible(shape.patterns(ROOT_SOURCE, 7), sums) or top != reference:
@@ -225,20 +230,22 @@ def scan(graph, memberships, counts, *, audit=False):
             lows = label + MARK_LOWS
 
             def row_filter(source, row):
-                return keep_rank(source, shape.degrees[source], lows[source], row.order, row.support)
+                return keep_rank(source, shape.degrees[source], lows[source], row.order, row.support, independence)
 
             record = graph, memberships, 0, 1, label
-            if overlap_search(record, row_filter=row_filter, low_good_types=GOOD_TYPES)[0]:
+            if overlap_search(record, independence=independence, row_filter=row_filter,
+                              low_good_types=GOOD_TYPES)[0]:
                 raise ValueError(f"Unexpected joint terminal family at {record}")
     Projection.patterns.cache_clear()
     HighProjection.patterns.cache_clear()
 
-def replay(kind, audit):
+def replay(kind, audit, independence=13):
     counts = Counter()
     for index, (graph, memberships) in enumerate(geometries(kind == "attached", counts)):
-        scan(graph, memberships, counts, audit=audit and index % 101 == 0)
+        scan(graph, memberships, counts, audit=audit and index % 101 == 0, independence=independence)
     audited = counts.pop("audited", 0)
-    if counts != EXPECTED[kind]:
+    expected = EXPECTED_TWELVE if independence == 12 else EXPECTED
+    if counts != expected[kind]:
         raise ValueError(f"Unexpected {kind} census {counts}")
     if audit and audited != (counts["rooted_graphs"] + 100) // 101:
         raise ValueError(f"Unexpected {kind} audit count {audited}")
@@ -250,7 +257,8 @@ def replay(kind, audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kind", choices=tuple(EXPECTED), help="run only one root profile")
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
     parser.add_argument("--audit", action="store_true", help="compare upper options with the generic projection")
     args = parser.parse_args()
     for kind in EXPECTED if args.kind is None else (args.kind,):
-        replay(kind, args.audit)
+        replay(kind, args.audit, args.independence)
