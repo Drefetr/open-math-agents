@@ -401,7 +401,9 @@ private theorem safe_union_of_independent {A P : Finset (Fin n)}
     · exact hbare b hb a ha (bare_symm hab)
     · exact hP ha hb hab.1.ne hab.1
 
-private theorem near_saturated_pair_absurd {I P : Finset (Fin n)} {i x y : Fin n}
+/-- Two bare-compatible outsiders with no common retained anchor can join
+a near-saturated private group after deleting its anchor. -/
+theorem near_saturated_pair_absurd {I P : Finset (Fin n)} {i x y : Fin n}
     (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hi : i ∈ I) (hsize : P.card = 13 - I.card) (hIP : Disjoint I P)
     (hI : G.IsIndepSet (I : Set (Fin n))) (hP : G.IsIndepSet (P : Set (Fin n)))
@@ -409,7 +411,8 @@ private theorem near_saturated_pair_absurd {I P : Finset (Fin n)} {i x y : Fin n
     (hxout : x ∉ I ∪ P) (hyout : y ∉ I ∪ P) (hne : x ≠ y)
     (hxP : ∀ p ∈ P, ¬ G.Adj x p) (hyP : ∀ p ∈ P, ¬ G.Adj y p)
     (hxI : ∀ j ∈ I.erase i, ¬ Bare G x j) (hyI : ∀ j ∈ I.erase i, ¬ Bare G y j)
-    (hxy : ¬ Bare G x y) (hguard : G.Adj x y → ∀ j ∈ I.erase i, ¬ G.Adj x j) : False := by
+    (hxy : ¬ Bare G x y)
+    (hguard : G.Adj x y → ∀ j ∈ I.erase i, ¬ (G.Adj x j ∧ G.Adj y j)) : False := by
   let B := I.erase i ∪ P
   have hA : G.IsIndepSet ((I.erase i : Finset (Fin n)) : Set (Fin n)) := by
     intro a ha b hb hab
@@ -437,8 +440,8 @@ private theorem near_saturated_pair_absurd {I P : Finset (Fin n)} {i x y : Fin n
     · rintro a ha b hb ⟨hxa, hxb, hab⟩
       rcases mem_insert.mp ha with rfl | haB <;> rcases mem_insert.mp hb with rfl | hbB
       · exact G.irrefl hab
-      · exact hguard hxa b (hanchor hxP hbB hxb) hxb
-      · exact hguard hxb a (hanchor hxP haB hxa) hxa
+      · exact hguard hxa b (hanchor hxP hbB hxb) ⟨hxb, hab⟩
+      · exact hguard hxb a (hanchor hxP haB hxa) ⟨hxa, hab.symm⟩
       · exact htriangle hxP a haB b hbB ⟨hxa, hxb, hab⟩
   have hsub : B ⊆ I ∪ P := union_subset_union_left (erase_subset i I)
   have hxB : x ∉ B := fun hx => hxout (hsub hx)
@@ -483,7 +486,7 @@ theorem near_saturated_untouched_card_le_two {I P T : Finset (Fin n)} {i x : Fin
   have hnotBare : ¬ Bare G x y := fun hb => hb.2 ⟨z, hclique hzT hx hzx, hclique hzT hyT hzy⟩
   exact near_saturated_pair_absurd hNo14 hi hsize hIP hI hP hprivate
     (hout hx) (hout hyT) hxy (hTP x hx) (hTP y hyT) (hTI x hx) (hTI y hyT)
-    hnotBare (fun _ => hxmiss)
+    hnotBare (fun _ j hj h => hxmiss j hj h.1)
 
 /-- A near-saturated group admits at most one ordinarily unique residual vertex. If a pair
 has an edge, the deleted anchor witnesses that it is nonbare. -/
@@ -504,7 +507,38 @@ theorem near_saturated_unique_card_le_one {I P U : Finset (Fin n)} {i : Fin n}
     fun j hj hb => (hunique u hu).2 j hj hb.1
   exact near_saturated_pair_absurd hNo14 hi hsize hIP hI hP hprivate
     (disjoint_left.mp hUout hx) (disjoint_left.mp hUout hy) hne
-    (hmiss hx) (hmiss hy) (hnonbare hx) (hnonbare hy) hnotBare (fun _ => (hunique x hx).2)
+    (hmiss hx) (hmiss hy) (hnonbare hx) (hnonbare hy) hnotBare
+      (fun _ j hj h => (hunique x hx).2 j hj h.1)
+
+/-- Every outsider with no bare anchor contact meets each saturated
+bare-private group by an ordinary edge. -/
+theorem saturated_private_residual_meets {I P : Finset (Fin n)} {i x : Fin n}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hi : i ∈ I) (hSize : P.card + I.card = 14) (hIP : Disjoint I P)
+    (hI : G.IsIndepSet I) (hP : G.IsIndepSet P)
+    (hPrivate : ∀ j ∈ I.erase i, ∀ p ∈ P, ¬ Bare G j p)
+    (hx : x ∉ I ∪ P) (hBare : ∀ j ∈ I, ¬ Bare G x j) :
+    ∃ p ∈ P, G.Adj x p := by
+  by_contra! hMiss
+  let A := I.erase i
+  have hA : G.IsIndepSet A := hI.mono (Finset.coe_subset.mpr (erase_subset i I))
+  have hSafe : Safe G (A ∪ P) := safe_union_of_independent hA hP hPrivate
+  have hOutside : x ∉ A ∪ P := fun h => hx (union_subset_union_left (erase_subset i I) h)
+  have hAdjacent {z : Fin n} (hz : z ∈ A ∪ P) (h : G.Adj x z) : z ∈ A :=
+    (mem_union.mp hz).resolve_right (fun hp => hMiss z hp h)
+  have hNew : Safe G (insert x (A ∪ P)) := by
+    apply safe_insert hSafe
+    · intro z hz h
+      exact hBare z (mem_of_mem_erase (hAdjacent hz h.1)) h
+    · rintro z hz w hw ⟨hxz, hxw, hzw⟩
+      exact hA (hAdjacent hz hxz) (hAdjacent hw hxw) hzw.ne hzw
+  have hBound := hNo14 _ hNew
+  have hCards : (A ∪ P).card = I.card - 1 + P.card := by
+    dsimp [A]
+    rw [card_union_of_disjoint (hIP.mono_left (erase_subset i I)), card_erase_of_mem hi]
+  rw [card_insert_of_notMem hOutside, hCards] at hBound
+  have := card_pos.mpr ⟨i, hi⟩
+  omega
 
 private theorem safe_of_independent {S : Finset (Fin n)}
     (hS : G.IsIndepSet (S : Set (Fin n))) : Safe G S := by
