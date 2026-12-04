@@ -327,4 +327,61 @@ theorem ordinary_terminal_forced_discard_pair_low_excess_of_no_append
   exact ordinary_terminal_forced_discard_pair_low_excess hChain hGain hOld ha hya hu hv huv
     hyu hyv hCap huGood hvGood hSourceOut hReceiver hxR huR hvR
 
+/-- If two of the four entrants cannot use a common old low whose marks
+are already saturated by high crossings, the other two entrants use it.
+A receiver choosing the source and those other entrants pays low excess. -/
+theorem ordinary_terminal_complement_pair_low_excess
+    {I K H R : Finset (Fin n)} {x y u v p q : Fin n}
+    (hChain : OrdinaryEnlargementChain G I K 2)
+    (hGain : (K ∩ H).card = (I ∩ H).card + 4)
+    (hOld : ∀ l ∈ I, Bare G x l)
+    (hNoAppend : ¬ G.IsIndepSet (insert y I : Finset (Fin n)))
+    (hYGood : ∀ l ∉ H, G.Adj y l → Bare G y l)
+    (hHighMiss : ∀ l ∈ I ∩ H, ¬ G.Adj y l)
+    (hu : u ∈ K \ I) (hv : v ∈ K \ I) (huv : u ≠ v)
+    (hyu : Bare G y u) (hyv : Bare G y v) (hCap : bareContacts G K y ≤ 2)
+    (hEntrants : K \ I ⊆ ({u, v, p, q} : Finset (Fin n)))
+    (hpq : p ≠ q) (hxp : x ≠ p) (hxq : x ≠ q)
+    (hpGood : ∀ l ∉ H, G.Adj p l → Bare G p l)
+    (hqGood : ∀ l ∉ H, G.Adj q l → Bare G q l)
+    (hReceiver : G.IsIndepSet R) (hxR : x ∈ R) (hpR : p ∈ R) (hqR : q ∈ R) :
+    1 ≤ ∑ l ∈ (univ \ H) \ R, (bareContacts G R l - 2) := by
+  classical
+  have hInd : G.IsIndepSet I := by
+    intro a ha b hb _ hab
+    exact (hOld a ha).2 ⟨b, (hOld b hb).1.symm, hab.symm⟩
+  obtain ⟨a, ha, haLow, hya⟩ :=
+    bare_shared_old_low_of_no_append_and_high_misses hInd hNoAppend hYGood hHighMiss
+  have haGone : a ∈ I \ K := by
+    refine mem_sdiff.mpr ⟨ha, ?_⟩
+    intro haK
+    have haU : a ≠ u := fun h => (mem_sdiff.mp hu).2 (h ▸ ha)
+    have haV : a ≠ v := fun h => (mem_sdiff.mp hv).2 (h ▸ ha)
+    have hThree := three_le_bare_contacts haK (mem_sdiff.mp hu).1 (mem_sdiff.mp hv).1
+      haU haV huv hya hyu hyv
+    omega
+  have hBlock (z : Fin n) (hz : z ∈ K \ I) (hzPair : z ∉ ({p, q} : Finset (Fin n))) :
+      ¬ G.Adj z a := by
+    have hzAll := hEntrants hz
+    rw [mem_insert, mem_insert] at hzAll
+    rcases hzAll with rfl | rfl | hzOther
+    · intro h
+      exact hyu.2 ⟨a, hya.1.symm, h.symm⟩
+    · intro h
+      exact hyv.2 ⟨a, hya.1.symm, h.symm⟩
+    · exact (hzPair hzOther).elim
+  have hPair := ordinary_saturated_discard_pair_of_blockers hChain hGain haGone
+    (show ({p, q} : Finset (Fin n)).card = 2 by simp [hpq]) hBlock
+  have hpa := hpGood a haLow (hPair p (by simp))
+  have hqa := hqGood a haLow (hPair q (by simp))
+  have hxa := hOld a ha
+  have haOut : a ∉ R := fun h => hReceiver hxR h hxa.1.ne hxa.1
+  have hThree := three_le_bare_contacts hxR hpR hqR hxp hxq hpq
+    (bare_symm hxa) (bare_symm hpa) (bare_symm hqa)
+  have haOutside : a ∈ (univ \ H) \ R :=
+    mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨mem_univ _, haLow⟩, haOut⟩
+  have hExcess := single_le_sum (f := fun l => bareContacts G R l - 2)
+    (fun _ _ => Nat.zero_le _) haOutside
+  omega
+
 end Erdos151.Order67
