@@ -62,7 +62,8 @@ theorem ten_anchor_untouched_independent_budget {I P S : Finset (Fin 67)} {a : F
     (fun _ hx _ hy _ _ h => hInd hx hy h.1.ne h.1)
 
 open Classical in
-private theorem bareNeighbors_independent (G : SimpleGraph (Fin 67)) (T : Finset (Fin 67)) (x : Fin 67) :
+/-- Bare neighbors of the same vertex are ordinary independent. -/
+theorem bareNeighbors_independent (G : SimpleGraph (Fin 67)) (T : Finset (Fin 67)) (x : Fin 67) :
     G.IsIndepSet (T.filter (Bare G x) : Finset (Fin 67)) := by
   classical
   intro y hy z hz _ hyz
