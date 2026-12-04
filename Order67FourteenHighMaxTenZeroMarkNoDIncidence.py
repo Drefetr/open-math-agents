@@ -179,6 +179,27 @@ def case_id(graph, label):
     return f"case-{sha256(encoded).hexdigest()}"
 
 
+def component_key(graph, label):
+    """Compare typed connected components instead of permuting across them."""
+    remaining = set(range(len(graph)))
+    keys = []
+    while remaining:
+        pending = [min(remaining)]
+        component = []
+        while pending:
+            v = pending.pop()
+            if v in remaining:
+                remaining.remove(v)
+                component.append(v)
+                pending.extend(vertices(graph[v]))
+        component.sort()
+        columns = {v: 1 << i for i, v in enumerate(component)}
+        local_graph = tuple(sum(columns[w] for w in vertices(graph[v])) for v in component)
+        local_label = tuple(label[v] for v in component)
+        keys.append(canonical(local_graph, labels=local_label))
+    return tuple(sorted(keys))
+
+
 def write_formula(directory, name, blueprint):
     encoded = json.dumps(blueprint, separators=(",", ":")) + "\n"
     (directory / f"{name}.json").write_bytes(encoded.encode("ascii"))
@@ -214,7 +235,7 @@ def replay(receipts, peak, *, emit_formulas=None, manifest_path=None, require_co
     if emit_formulas is not None:
         emit_formulas.mkdir(parents=True, exist_ok=True)
     for graph, label in rooted:
-        key = canonical(graph, labels=label)
+        key = component_key(graph, label)
         if key in seen:
             continue
         seen.add(key)
