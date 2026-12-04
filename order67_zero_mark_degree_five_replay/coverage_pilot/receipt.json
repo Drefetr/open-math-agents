@@ -1,0 +1,379 @@
+{
+  "group": 250,
+  "outside": [
+    28,
+    224,
+    225,
+    225,
+    225,
+    30,
+    30,
+    30
+  ],
+  "checked_automorphisms": 72,
+  "variables": 3029,
+  "necessary_clauses": 7112,
+  "image_blockers": 62,
+  "independent_solver": "glucose42 UNSAT",
+  "sha256": "f5b707c0c64cb97a24458105ebd8df5b9e5d47e4e45204831e688431e4baeffb",
+  "native_differential": {
+    "rooted_graphs": 20707,
+    "bounded_graphs": 716,
+    "rank_gate": 8
+  },
+  "native_archive": {
+    "degree": 5,
+    "group": 250,
+    "finished": {
+      "rooted": 20707,
+      "max root": 716,
+      "maximum": 8
+    }
+  },
+  "orbit_representatives": [
+    {
+      "representative": [
+        0,
+        4,
+        8,
+        16,
+        32
+      ],
+      "model_pattern": [
+        0,
+        4,
+        32,
+        64,
+        128
+      ],
+      "orbit_images": 6,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 2
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 2
+      }
+    },
+    {
+      "representative": [
+        0,
+        4,
+        8,
+        16,
+        96
+      ],
+      "model_pattern": [
+        0,
+        20,
+        32,
+        64,
+        128
+      ],
+      "orbit_images": 6,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 1
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 1
+      }
+    },
+    {
+      "representative": [
+        0,
+        4,
+        8,
+        16,
+        224
+      ],
+      "model_pattern": [
+        0,
+        28,
+        32,
+        64,
+        128
+      ],
+      "orbit_images": 2,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 4,
+        "shortage": 0
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 4,
+        "shortage": 0
+      }
+    },
+    {
+      "representative": [
+        0,
+        4,
+        8,
+        32,
+        64
+      ],
+      "model_pattern": [
+        0,
+        4,
+        16,
+        64,
+        128
+      ],
+      "orbit_images": 9,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 2
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 2
+      }
+    },
+    {
+      "representative": [
+        0,
+        4,
+        8,
+        32,
+        192
+      ],
+      "model_pattern": [
+        0,
+        4,
+        16,
+        64,
+        160
+      ],
+      "orbit_images": 18,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 1
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 1
+      }
+    },
+    {
+      "representative": [
+        0,
+        4,
+        24,
+        32,
+        192
+      ],
+      "model_pattern": [
+        0,
+        8,
+        20,
+        64,
+        160
+      ],
+      "orbit_images": 9,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 4,
+        "shortage": 0
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 4,
+        "shortage": 0
+      }
+    },
+    {
+      "representative": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "model_pattern": [
+        4,
+        16,
+        32,
+        64,
+        128
+      ],
+      "orbit_images": 6,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 1
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 2,
+        "shortage": 1
+      }
+    },
+    {
+      "representative": [
+        4,
+        8,
+        16,
+        32,
+        192
+      ],
+      "model_pattern": [
+        12,
+        16,
+        32,
+        64,
+        128
+      ],
+      "orbit_images": 6,
+      "global_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 0
+      },
+      "root_witness": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "deficit": 3,
+        "shortage": 0
+      }
+    }
+  ]
+}
