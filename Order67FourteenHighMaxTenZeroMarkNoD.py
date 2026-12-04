@@ -32,6 +32,14 @@ CANDIDATE = ctypes.CFUNCTYPE(
 )
 LOW_GOOD = ((9, 7), (9, 6), (10, 5))
 EXPECTED = {
+    7: {
+        "rooted": 34891042,
+        "max root": 34177523,
+        "maximum": 4157203,
+        "refined": 53,
+        "local": 154,
+        "joint": 94,
+    },
     8: {
         "rooted": 2912911,
         "max root": 2889172,

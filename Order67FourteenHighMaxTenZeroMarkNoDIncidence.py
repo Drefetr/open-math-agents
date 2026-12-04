@@ -22,7 +22,18 @@ from Order67FourteenHighSixXSevenUsedGradeTen import canonical
 from Order67TerminalScreen import FLOOR, vertices
 
 P, R = (10, 5), (9, 7)
-H8_LABEL_SHA256 = "1453425b2a425587cdea37c0251137ba4ecd3a923c00638accd5076ec05b0803"
+EXPECTED = {
+    7: (
+        94,
+        "7948125d7d01468c74aa2d866d2b260a6ba10d2a9462dbc407269b84c61459f6",
+        {"paired-exit": 67, "empty-pool": 1},
+    ),
+    8: (
+        6,
+        "1453425b2a425587cdea37c0251137ba4ecd3a923c00638accd5076ec05b0803",
+        {"paired-exit": 6},
+    ),
+}
 
 
 def append_possible(shape, source, high):
@@ -166,9 +177,10 @@ def replay(receipts, peak):
         json.dumps(label, separators=(",", ":")) + "\n" for label in rooted
     )
     digest = sha256(encoded.encode("ascii")).hexdigest()
-    if peak == 8 and (len(rooted) != 6 or digest != H8_LABEL_SHA256):
+    expected = EXPECTED.get(peak)
+    if expected is not None and (len(rooted), digest) != expected[:2]:
         raise ValueError(
-            "Degree-eight receipt does not contain the rooted survivor census"
+            f"Degree-{peak} receipt does not contain the rooted survivor census"
         )
     counts = Counter()
     seen = set()
@@ -185,8 +197,8 @@ def replay(receipts, peak):
         print(
             json.dumps(dict(graph=graph, label=label, **facts, **outcome)), flush=True
         )
-    if peak == 8 and counts != Counter({"paired-exit": 6}):
-        raise ValueError(f"Unexpected degree-eight actual-low census: {counts}")
+    if expected is not None and counts != Counter(expected[2]):
+        raise ValueError(f"Unexpected degree-{peak} actual-low census: {counts}")
     print(
         json.dumps(dict(counts=counts, rooted=len(rooted), sha256=digest)), flush=True
     )

@@ -582,7 +582,7 @@ def scan(path):
                     counts["joint"] += record["joint"]
                     if record["joint"]:
                         joint.add((tuple(record["graph"]), tuple(record["label"])))
-                        print(json.dumps(record), flush=True)
+                    print(json.dumps(record), flush=True)
         if observed != expected[index]:
             raise ValueError(
                 ("outside orbit count mismatch", index, observed, expected[index])

@@ -28,7 +28,11 @@ from Order67TerminalScreen import FLOOR, vertices
 P = (10, 5)
 V = (8, 7)
 JOINT_LABEL_SHA256 = "baed34862ef7bdaaf070971d143b18ebcd3057d14e3166933858145e0cbebe86"
-EXPECTED = {"empty-pool": 65, "empty-row": 21, "paired-exit": 5}
+EXACT_LABEL_SHA256 = "1b6d9ee9d563ec00ffb2014a3dd85ad3a03bd50c319edacbffd8a6d1e68692a8"
+EXPECTED = {
+    113: (JOINT_LABEL_SHA256, {"empty-pool": 62, "empty-row": 28, "paired-exit": 1}),
+    1172: (EXACT_LABEL_SHA256, {"empty-pool": 73, "empty-row": 28, "paired-exit": 421}),
+}
 
 
 class DegreeFiveIncidence(MinimalPresence):
@@ -70,7 +74,7 @@ def projection_for(graph, label):
     pure = MARK_BIT | sum(1 << v for v, kind in enumerate(kinds) if kind in (P, R))
     record = graph, (0,) * len(graph), 0, 1, label
     choices = terminal_choices(record, independence=12, low_good_types=KNOWN_LOW_GOOD)
-    good = choices.low_good | pure
+    good = pure | sum(1 << v for v, kind in enumerate(kinds) if kind in KNOWN_LOW_GOOD)
     costs = tuple(14 - b if pure & (1 << v) else 0 for v, (b, _) in enumerate(kinds))
     domains = {source: set() for source in choices.marks}
     for source, row in choices.options:
@@ -101,19 +105,17 @@ def projection_for(graph, label):
     return DegreeFiveIncidence(graph, label, paired, good, pure) if paired else None
 
 
-def labels_from(receipt):
+def labels_from(receipt, *, joint_only=True):
     labels = [
         (tuple(row["graph"]), tuple(row["label"]))
         for row in receipt_records(receipt)
-        if row.get("joint") is True
+        if "label" in row and (not joint_only or row.get("joint") is True)
     ]
     encoded = "".join(
         json.dumps(label, separators=(",", ":")) + "\n" for label in sorted(labels)
     )
-    if (
-        len(labels) != 113
-        or sha256(encoded.encode("ascii")).hexdigest() != JOINT_LABEL_SHA256
-    ):
+    expected = EXPECTED.get(len(labels))
+    if expected is None or sha256(encoded.encode("ascii")).hexdigest() != expected[0]:
         raise ValueError("Receipt does not contain the complete rooted survivor census")
     return labels
 
@@ -135,13 +137,20 @@ def main():
     parser.add_argument("receipt", type=Path)
     args = parser.parse_args()
     counts = Counter()
-    for record in outcomes(labels_from(args.receipt)):
+    labels = labels_from(args.receipt, joint_only=False)
+    digest, expected = EXPECTED[len(labels)]
+    degree_five = [
+        (graph, label)
+        for graph, label in labels
+        if max(row.bit_count() for row in graph) == 5
+    ]
+    for record in outcomes(degree_five):
         counts[record["result"]] += 1
         print(json.dumps(record), flush=True)
-    if counts != Counter(EXPECTED):
+    if counts != Counter(expected):
         raise ValueError(f"Unexpected actual-low census: {counts}")
     print(
-        json.dumps(dict(counts=counts, joint_label_sha256=JOINT_LABEL_SHA256)),
+        json.dumps(dict(counts=counts, rooted=len(labels), sha256=digest)),
         flush=True,
     )
 
