@@ -1,23 +1,30 @@
 {
   "scope": "Order 67, fourteen highs, ordinary independence 12, zero eight-spoke highs, maximum bare degree 10 and maximum bare high degree 6. No (10,6) or (10,7).",
-  "coverage": "One typed configuration whose menu and pool screen leaves an open incidence formula.",
-  "generator_revision": "2ecf20d8ec56ce32f4d70a628de725ba1176bbbe",
+  "coverage": "All 107 outside groups at maximum bare high degree six. Five distinct configurations require incidence formulas.",
+  "generator_revision": "47a2c4aefe06c1b3ed3f6a8ceb9ac815ee3216c4",
   "source_sha256_lf": {
     "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67FourteenHighMaxTenSevenSpokesAttached.py": "4f6b285367e5b3e54a35feeaec47c775b9a48e9b0f772712b8a503ee01e3ca53",
     "Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py": "5e5f67a004fa2405352a3eb481e98384bbb948cea939152b44d1d6359064ae58",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedD.py": "74e0d269a9dc4e3dfb956825db69fecce2afc15efb36244d316bbab7385a60d2",
     "Order67FourteenHighMaxTenTwoSpokesTwelveNoDMaskPruning.py": "5ea0f04656298e093daa9a1b150e2eb28934b028eee28cfa0110446540a542bf",
     "Order67FourteenHighMaxTenZeroMarkDIncidence.py": "866b46e6188218fabac09797e31bd4143d1191b2610c277e02460b2acfe9fcea",
-    "Order67FourteenHighMaxTenZeroMarkNoD.py": "748faf60d3cc8140364a763387bbab3adb0f2ed718ab483085b259d038de219a",
-    "Order67FourteenHighMaxTenZeroMarkNoDIncidence.py": "82d22f9d5e38978f7f2dbc717bde7b50a3dc26463834cc26f6b8cf0becc25e66",
+    "Order67FourteenHighMaxTenZeroMarkNoD.py": "ca1b67f3b49081a1a0756fa5ef28f1325f2469f5dec17502fb04f5aa3a5d4d4a",
+    "Order67FourteenHighMaxTenZeroMarkNoD.rs": "ae92f27ed3704ed8b825ec29745fdb3b67065213e5a755804ef743254f6b792c",
+    "Order67FourteenHighMaxTenZeroMarkNoDIncidence.py": "ab3406f0870d9dfa8861673288434c58cb445ecdee42180ca1b70b80ef501cde",
+    "Order67FourteenHighSixXSevenUsedGradeTen.py": "db6bcddf195d4494567803c86da58279a1afe37e3c4c89ad967326f112bc059e",
     "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
     "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
-    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74"
+    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74",
+    "order67_zero_mark_no_d_replay/reduce.py": "63ea5413c9fb2dbdf1791c0db4c73d776cac219f8409fa41ee15e611de019da8"
   },
   "toolchain": {
     "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
     "cadical": "2.1.2",
     "python": "3.13.4",
-    "python-sat": "1.9.dev15"
+    "python-sat": "1.9.dev15",
+    "rust": "1.98.1",
+    "reduction_solver": "CaDiCaL 1.9.5 via PySAT"
   },
   "proof_generation": [
     "cadical",
@@ -27,8 +34,8 @@
     "CASE.lrat"
   ],
   "receipt": {
-    "file": "h6-first-open.jsonl",
-    "sha256": "22dbb92a73ad4b9bc82127815db89ead3c087d84af61db81fbd763b05286bc4c"
+    "file": "h6-census.jsonl",
+    "sha256": "9fc64df923863eb67c62387fa71dbf3f72fed677098097a5b65eb4de6b18e038"
   },
   "written_exclusions": [
     {
@@ -39,23 +46,124 @@
   ],
   "cases": [
     {
-      "id": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae",
+      "id": "case-1c40d069c0406155f58c59e5df25c9b7c4a008444c156b578b99a13a9cbab112",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 6,
+      "graph": [
+        8256,
+        8256,
+        8320,
+        8320,
+        8448,
+        8704,
+        3,
+        12,
+        1040,
+        2080,
+        4352,
+        4608,
+        3072,
+        63
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        4
+      ],
+      "full_cnf_sha256": "1b870fd866adde997b4695866c3e963179d75fe84bdda7556b2859ebd7e7d9f7",
+      "cnf_variables": 416,
+      "cnf_clauses": 461,
+      "reduced": true,
       "artifacts": [
         {
-          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.cnf",
-          "sha256": "3d8c2b37fd6a3bbb328afd61bae51d3fc3007584d8ede365bd207c0b40f964ac"
+          "file": "case-1c40d069c0406155f58c59e5df25c9b7c4a008444c156b578b99a13a9cbab112.json",
+          "sha256": "bf085280a7d02eabca74ee28c3a6c544d18eabcb21d904b6a383d4a3ef17d68e",
+          "bytes": 727
         },
         {
-          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.json",
-          "sha256": "8b38a82f4f45271aa236fda2c96a0d979ae60745ffb36492c1b0589875226562"
+          "file": "case-1c40d069c0406155f58c59e5df25c9b7c4a008444c156b578b99a13a9cbab112.cnf",
+          "sha256": "06eb34dfb837ef0f216f274b5a912ca01dd1e30e68148313195b249588b68904",
+          "bytes": 7434
         },
         {
-          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.lrat",
-          "sha256": "9650929e8da0c760bd5007b4bbcdd81c63883800c1a191903f02868593623474"
+          "file": "case-1c40d069c0406155f58c59e5df25c9b7c4a008444c156b578b99a13a9cbab112.lrat",
+          "sha256": "60e8d61ce99e96d5fbbaa714434851c398f43469a2b65c7c193eb797cdf83857",
+          "bytes": 937
         }
-      ],
+      ]
+    },
+    {
+      "id": "case-a9d496fc1c1f60b219d4960bb8cdaacc68098078c5cccefdab051e03638010c8",
       "kind": "computed exclusion of one typed graph",
-      "cnf_clauses": 39063,
+      "rank": 6,
+      "graph": [
+        8256,
+        8256,
+        8320,
+        8320,
+        8448,
+        8448,
+        3,
+        12,
+        48,
+        3072,
+        4608,
+        4608,
+        3072,
+        63
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        4
+      ],
+      "full_cnf_sha256": "2f3bbd353e3c2354d993613ce8ca6d2c9bb793983070f35170fd7371c314a453",
+      "cnf_variables": 4096,
+      "cnf_clauses": 20394,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-a9d496fc1c1f60b219d4960bb8cdaacc68098078c5cccefdab051e03638010c8.json",
+          "sha256": "b1642fa3dac97d5db7d0cf40d21e53dd01f014ad34d150665e970e2dd616a000",
+          "bytes": 55516
+        },
+        {
+          "file": "case-a9d496fc1c1f60b219d4960bb8cdaacc68098078c5cccefdab051e03638010c8.cnf",
+          "sha256": "093d766201f2b694c6bfb0a7d6ea80633bf4c9b6993590b2d23d5833db84e733",
+          "bytes": 298603
+        },
+        {
+          "file": "case-a9d496fc1c1f60b219d4960bb8cdaacc68098078c5cccefdab051e03638010c8.lrat",
+          "sha256": "a981827557e936f1761d263d32b78cd5b262af098d33cd6678edf06a70dd06a7",
+          "bytes": 1060041
+        }
+      ]
+    },
+    {
+      "id": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae",
+      "kind": "computed exclusion of one typed graph",
       "rank": 6,
       "graph": [
         8256,
@@ -88,7 +196,167 @@
         7,
         7,
         4
+      ],
+      "full_cnf_sha256": "3d8c2b37fd6a3bbb328afd61bae51d3fc3007584d8ede365bd207c0b40f964ac",
+      "cnf_variables": 17530,
+      "cnf_clauses": 39063,
+      "reduced": false,
+      "artifacts": [
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.json",
+          "sha256": "8b38a82f4f45271aa236fda2c96a0d979ae60745ffb36492c1b0589875226562",
+          "bytes": 30315
+        },
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.cnf",
+          "sha256": "3d8c2b37fd6a3bbb328afd61bae51d3fc3007584d8ede365bd207c0b40f964ac",
+          "bytes": 705241
+        },
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.lrat",
+          "sha256": "9650929e8da0c760bd5007b4bbcdd81c63883800c1a191903f02868593623474",
+          "bytes": 1988
+        }
+      ]
+    },
+    {
+      "id": "case-b9c6281b1065e2d653464893f83efcf315ad120cccfc3cacee979115747fe944",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 6,
+      "graph": [
+        8256,
+        8256,
+        8320,
+        8320,
+        8448,
+        8704,
+        3,
+        12,
+        1040,
+        2080,
+        4352,
+        4608,
+        3072,
+        63
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        4
+      ],
+      "full_cnf_sha256": "5449513dcc8d260f3d0fedd5ef62e75ea1f7b281f9cff42b512ac2939db037f2",
+      "cnf_variables": 384,
+      "cnf_clauses": 358,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-b9c6281b1065e2d653464893f83efcf315ad120cccfc3cacee979115747fe944.json",
+          "sha256": "943dd902a3b9d8e199303e82861c6e86d84339502f778b684742456ead381e07",
+          "bytes": 428
+        },
+        {
+          "file": "case-b9c6281b1065e2d653464893f83efcf315ad120cccfc3cacee979115747fe944.cnf",
+          "sha256": "60adbed12e6acb76f1c038e542225efc682195c89a2adc85c2ae71c274926399",
+          "bytes": 5959
+        },
+        {
+          "file": "case-b9c6281b1065e2d653464893f83efcf315ad120cccfc3cacee979115747fe944.lrat",
+          "sha256": "b20103b97546433db0f14a659cff5c2b5a2e20864ff607a42e21d279795bbadb",
+          "bytes": 513
+        }
+      ]
+    },
+    {
+      "id": "case-d086dd72af9b9cfda275ed1d1b30d7014fcb2e5ef34e9826d3d377ad559c33d4",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 6,
+      "graph": [
+        8256,
+        8256,
+        8320,
+        8320,
+        8448,
+        8448,
+        3,
+        12,
+        48,
+        3072,
+        4608,
+        4608,
+        3072,
+        63
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        4
+      ],
+      "full_cnf_sha256": "de725726aaacf56055dd9906dacf35f7c3a7a1c796374b4f8deaf6c90dd3bc64",
+      "cnf_variables": 429,
+      "cnf_clauses": 373,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-d086dd72af9b9cfda275ed1d1b30d7014fcb2e5ef34e9826d3d377ad559c33d4.json",
+          "sha256": "e99a901fdf5f8defe9e20f42358474a75aec90cbb9ec2549190fce9ed4e8c6d1",
+          "bytes": 438
+        },
+        {
+          "file": "case-d086dd72af9b9cfda275ed1d1b30d7014fcb2e5ef34e9826d3d377ad559c33d4.cnf",
+          "sha256": "1b0e3c5bb7ebe0ca29ea2053be922cb512cdbaf139eeed41da1e4d2f7aa839e1",
+          "bytes": 6212
+        },
+        {
+          "file": "case-d086dd72af9b9cfda275ed1d1b30d7014fcb2e5ef34e9826d3d377ad559c33d4.lrat",
+          "sha256": "85c8b45f1822dbd90a88d9d34fc4babb8637dab09ce134d7db4a00b191141b5c",
+          "bytes": 516
+        }
       ]
     }
-  ]
+  ],
+  "census_generator_revision": "be16ae2f1e0aa43b2658de455e883b26963bf3e2",
+  "pilot_receipt": {
+    "file": "h6-first-open.jsonl",
+    "sha256": "22dbb92a73ad4b9bc82127815db89ead3c087d84af61db81fbd763b05286bc4c"
+  },
+  "census": {
+    "outside_groups": 107,
+    "rooted_counts": {
+      "rooted": 236963732,
+      "max root": 216668698,
+      "maximum": 23822123,
+      "refined": 67,
+      "local": 168,
+      "joint": 140
+    },
+    "joint_labels_sha256": "3c5ec8d91320044834adcb5d855a0bbf1e2e90545beffec9bc0eedeac3978779",
+    "incidence_outcomes": {
+      "paired-exit": 88,
+      "empty-pool": 14,
+      "empty-row": 5,
+      "open": 5
+    }
+  }
 }
