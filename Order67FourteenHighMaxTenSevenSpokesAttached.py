@@ -122,10 +122,28 @@ def supported_labels(shape, degrees, domains, leaf_representatives):
     )
     lows = [max(domain) for domain in domains]
 
+    # An optimistic threshold only merges supports from the corresponding
+    # exact options. None disables the test and contributes no support.
+    supports = {support for options in fixed for support, _ in options}
+    for by_low in exact:
+        for options in by_low.values():
+            if options is not None:
+                supports.update(support for support, _ in options)
+    sums = [0] * (1 << nonmark_count)
+    affected = [[] for _ in domains]
+    for support in supports:
+        for v in vertices(support):
+            sums[support] += lows[v]
+            affected[v].append(support)
+
+    def set_low(v, low):
+        delta = low - lows[v]
+        if delta:
+            for support in affected[v]:
+                sums[support] += delta
+            lows[v] = low
+
     def visit(depth):
-        sums = [0]
-        for c in lows:
-            sums += [subtotal + c for subtotal in sums]
         if any(options is not None and not any(sums[s] >= need for s, need in options)
                for options in (*fixed, *current)):
             return
@@ -134,12 +152,13 @@ def supported_labels(shape, degrees, domains, leaf_representatives):
             return
         i = order[depth]
         optimistic = current[i]
+        old_low = lows[i]
         for c in domains[i]:
-            lows[i] = c
+            set_low(i, c)
             current[i] = exact[i][c]
             yield from visit(depth + 1)
         current[i] = optimistic
-        lows[i] = max(domains[i])
+        set_low(i, old_low)
 
     yield from visit(0)
 

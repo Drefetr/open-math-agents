@@ -28,6 +28,11 @@ from Order67TerminalScreen import FLOOR, vertices
 
 P, R = (10, 5), (9, 7)
 EXPECTED = {
+    6: (
+        140,
+        "3c5ec8d91320044834adcb5d855a0bbf1e2e90545beffec9bc0eedeac3978779",
+        {"paired-exit": 88, "empty-pool": 14, "empty-row": 5, "open": 5},
+    ),
     7: (
         94,
         "7948125d7d01468c74aa2d866d2b260a6ba10d2a9462dbc407269b84c61459f6",
@@ -182,7 +187,7 @@ def write_formula(directory, name, blueprint):
     return sha256(dimacs).hexdigest()
 
 
-def replay(receipts, peak, *, emit_formulas=None, manifest_path=None):
+def replay(receipts, peak, *, emit_formulas=None, manifest_path=None, require_complete=False):
     labels = [
         (tuple(row["graph"]), tuple(row["label"]))
         for receipt in receipts
@@ -195,7 +200,9 @@ def replay(receipts, peak, *, emit_formulas=None, manifest_path=None):
         json.dumps(label, separators=(",", ":")) + "\n" for label in rooted
     )
     digest = sha256(encoded.encode("ascii")).hexdigest()
-    expected = EXPECTED.get(peak)
+    expected = EXPECTED.get(peak) if peak != 6 or require_complete else None
+    if require_complete and expected is None:
+        raise ValueError(f"No complete degree-{peak} fingerprint is recorded")
     if expected is not None and (len(rooted), digest) != expected[:2]:
         raise ValueError(
             f"Degree-{peak} receipt does not contain the rooted survivor census"
@@ -241,8 +248,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt", type=Path, nargs="+")
     parser.add_argument("--degree", type=int, choices=range(5, 11), required=True)
+    parser.add_argument("--complete", action="store_true", help="require the complete receipt")
     archive_mode = parser.add_mutually_exclusive_group()
     archive_mode.add_argument("--emit-formulas", type=Path)
     archive_mode.add_argument("--manifest", type=Path)
     args = parser.parse_args()
-    replay(args.receipt, args.degree, emit_formulas=args.emit_formulas, manifest_path=args.manifest)
+    replay(
+        args.receipt,
+        args.degree,
+        emit_formulas=args.emit_formulas,
+        manifest_path=args.manifest,
+        require_complete=args.complete,
+    )
