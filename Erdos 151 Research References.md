@@ -4,6 +4,10 @@ Started 30 November 2026
 
 This log records sources for the K₄-free case of Erdős Problem 151. The conjecture asks whether every such graph on n vertices has a set of at least H(n) vertices that contains no maximal clique of size two or more. Here H(n) is the independent-set size guaranteed in every triangle-free graph on n vertices.
 
+## Small Ramsey numbers in Lean
+
+Mayank Kejriwal's 1 December 2026 preprint gives a kernel-checked proof of $R(3,6)=18$ using smaller Ramsey bounds, with an argument adapted from Cariolaro's proof. The upper bound supplies the size-zero ordinary-link cap in the nine-anchor argument. The released code pins Lean and Mathlib 4.36.0. The local port of its upper bound uses our existing proofs of $R(3,4)\le9$ and $R(3,5)\le14$. It checks under Lean 4.33.1 with the three standard axioms. The released repository also records formal triangle-free minimum-edge bounds. [Kejriwal, §4.2–4.3](https://arxiv.org/html/2612.04412v1#S4) · [Pinned Lean upper-bound source](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/RamseyR36.lean) · [Cariolaro, *On the Ramsey number R(3,6)*](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf) · [Local port](Order67RamseyThreeSix.lean)
+
 ## Diameter-two and triangle-minimal counterexamples
 
 The upstream reduction merged on 2 December 2026. It separates two numerical Ramsey hypotheses from a graph hypothesis that combines diameter two, separator bounds, and witnesses after deletion of a triangle-supported edge. The accompanying research note gives a simultaneous deletion argument. If some triangle-supported edges receive two signs so that every triangle they touch contains both signs, deleting the first sign makes each touched triangle contain a bare edge of the second sign. Safety in the trimmed graph then transfers to the host. [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/171823) · [Triangle-kernel argument and exact checks](https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85#file-k4-triangle-kernel-md)
