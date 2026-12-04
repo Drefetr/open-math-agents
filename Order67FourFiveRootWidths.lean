@@ -1,3 +1,4 @@
+import Order67FourFiveWidthCheck
 import Order67NineAnchorLargeDensity
 import Order67ResidualDensityTwelveFourRootProjection
 
@@ -6,13 +7,6 @@ independent five-set. -/
 namespace Erdos151.Order67
 
 open Finset SimpleGraph
-
-/-- The maximum size of the common misses of two, three, or four
-independent root neighbors. -/
-def fourFiveCommonMissCap : Nat → Nat
-  | 2 => 8
-  | 3 => 3
-  | _ => 0
 
 open Classical in
 theorem four_five_independent_root_width {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]

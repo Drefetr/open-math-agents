@@ -148,7 +148,7 @@ def emit_sources(tables, order):
             imports.append(f"import {module}")
             entries = ",\n    ".join(map(lean_obstruction, block))
             lines = [
-                "import Order67FourFiveWidthDual",
+                "import Order67FourFiveWidthCheck",
                 f"import Order67TriangleFreeAtlasEightLevel{degree}",
                 "",
                 "/-! Checked width inequalities for a block of triangle-free atlas graphs. -/",

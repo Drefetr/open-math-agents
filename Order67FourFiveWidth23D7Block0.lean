@@ -1,4 +1,4 @@
-import Order67FourFiveWidthDual
+import Order67FourFiveWidthCheck
 import Order67TriangleFreeAtlasEightLevel7
 
 /-! Checked width inequalities for a block of triangle-free atlas graphs. -/
