@@ -291,4 +291,246 @@ theorem residual_root_sized_cut_model_searched {s d : Nat} {outside neighbors : 
     exact model.pairsOK i j hid hjd hne
   · simp
 
+/-- Put a smallest surviving domain first, breaking ties by row index. -/
+private def smallestDomainFirst : List (Nat × List Nat) → List (Nat × List Nat)
+  | [] => []
+  | row :: rest =>
+    match smallestDomainFirst rest with
+    | [] => [row]
+    | best :: tail =>
+      if row.2.length < best.2.length ∨
+          (row.2.length = best.2.length ∧ row.1 ≤ best.1) then row :: best :: tail
+      else best :: row :: tail
+
+private theorem smallestDomainFirst_perm (domains : List (Nat × List Nat)) :
+    (smallestDomainFirst domains).Perm domains := by
+  induction domains with
+  | nil => exact List.Perm.nil
+  | cons row rest ih =>
+    cases h : smallestDomainFirst rest with
+    | nil => simpa only [smallestDomainFirst, h] using ih.cons row
+    | cons best tail =>
+      have hCons : (row :: best :: tail).Perm (row :: rest) := by
+        simpa only [h] using ih.cons row
+      simp only [smallestDomainFirst, h]
+      split
+      · exact hCons
+      · exact (List.Perm.swap row best tail).trans hCons
+
+private def sizedSearchWith (pairOK : Nat → Nat → Nat → Nat → Bool) (accept : (Nat → Nat) → Bool) :
+    Nat → List (Nat × List Nat) → (Nat → Nat) → Bool
+  | 0, domains, assigned => domains.isEmpty && accept assigned
+  | _ + 1, [], assigned => accept assigned
+  | fuel + 1, (i, domain) :: rest, assigned =>
+    domain.any fun m =>
+      let next := prune pairOK i m rest
+      next.all (fun row => !row.2.isEmpty) &&
+        sizedSearchWith pairOK accept fuel (smallestDomainFirst next) (Function.update assigned i m)
+
+private theorem sizedSearchWith_complete
+    (pairOK : Nat → Nat → Nat → Nat → Bool) (accept : (Nat → Nat) → Bool) (masks : Nat → Nat)
+    (fuel : Nat) (domains : List (Nat × List Nat)) (assigned : Nat → Nat)
+    (hlen : domains.length ≤ fuel) (hDistinct : (domains.map Prod.fst).Nodup)
+    (hDomain : ∀ row ∈ domains, masks row.1 ∈ row.2)
+    (hPair : ∀ i ∈ domains.map Prod.fst, ∀ j ∈ domains.map Prod.fst, i ≠ j →
+      pairOK i j (masks i) (masks j) = true)
+    (hAccept : ∀ result, (∀ i ∈ domains.map Prod.fst, result i = masks i) →
+      (∀ i ∉ domains.map Prod.fst, result i = assigned i) → accept result = true) :
+    sizedSearchWith pairOK accept fuel domains assigned = true := by
+  induction fuel generalizing domains assigned with
+  | zero =>
+      have h : domains = [] := List.length_eq_zero_iff.mp (by omega)
+      subst domains
+      simpa [sizedSearchWith] using hAccept assigned (by simp) (by simp)
+  | succ fuel ih =>
+      cases domains with
+      | nil =>
+          exact hAccept assigned (by simp) (by simp)
+      | cons row rest =>
+          obtain ⟨i, domain⟩ := row
+          apply List.any_eq_true.mpr
+          refine ⟨masks i, hDomain (i, domain) (by simp), ?_⟩
+          let next := prune pairOK i (masks i) rest
+          have hIndices : next.map Prod.fst = rest.map Prod.fst := by
+            simp [next, prune, List.map_map, Function.comp_def]
+          let ordered := smallestDomainFirst next
+          have hOrdered : ordered.Perm next := smallestDomainFirst_perm next
+          have hMapped : (ordered.map Prod.fst).Perm (rest.map Prod.fst) := by
+            rw [← hIndices]
+            exact hOrdered.map Prod.fst
+          have hi : i ∉ rest.map Prod.fst := (List.nodup_cons.mp hDistinct).1
+          have hNextDomain : ∀ row ∈ next, masks row.1 ∈ row.2 := by
+            intro row hr
+            obtain ⟨⟨j, options⟩, hj, rfl⟩ := List.mem_map.mp hr
+            have hj' : j ∈ rest.map Prod.fst := List.mem_map.mpr ⟨(j, options), hj, rfl⟩
+            have hij : i ≠ j := fun he => hi (he.symm ▸ hj')
+            exact List.mem_filter.mpr ⟨hDomain (j, options) (by simp [hj]),
+              hPair i (by simp) j (by simp [hj']) hij⟩
+          change (next.all (fun row => !row.2.isEmpty) &&
+            sizedSearchWith pairOK accept fuel ordered (Function.update assigned i (masks i))) = true
+          simp only [Bool.and_eq_true]
+          constructor
+          · apply List.all_eq_true.mpr
+            intro row hr
+            have hFound := hNextDomain row hr
+            cases hDomain' : row.2 <;> simp_all
+          apply ih ordered (Function.update assigned i (masks i))
+          · rw [hOrdered.length_eq]
+            simp only [next, prune, List.length_map]
+            simpa using hlen
+          · exact hMapped.nodup_iff.mpr (List.nodup_cons.mp hDistinct).2
+          · intro row hr
+            exact hNextDomain row (hOrdered.mem_iff.mp hr)
+          · intro j hj k hk hne
+            exact hPair j (by simp [hMapped.mem_iff.mp hj]) k (by simp [hMapped.mem_iff.mp hk]) hne
+          · intro result hSame hElse
+            apply hAccept result
+            · intro j hj
+              simp only [List.map_cons, List.mem_cons] at hj
+              rcases hj with hji | hj
+              · subst j
+                simpa using hElse i (fun hm => hi (hMapped.mem_iff.mp hm))
+              · exact hSame j (hMapped.mem_iff.mpr hj)
+            · intro j hj
+              have hne : j ≠ i := fun he => hj (by simp [he])
+              have hj' : j ∉ ordered.map Prod.fst := fun hm =>
+                hj (by simp [hMapped.mem_iff.mp hm])
+              simpa [Function.update_of_ne hne] using hElse j hj'
+
+/-- Check prescribed-width rows with a further predicate on the completed
+selection, after pruning on the packed pair tables. -/
+def residualRootSizedCutCandidateWith (s d : Nat) (outside neighbors : Array Nat) (common touching : Nat)
+    (widths selected : List Nat) (accept : (Nat → Nat) → Bool) : Bool :=
+  sizedSearchWith (packedPair neighbors common touching) accept selected.length
+    (sizedDomains s d outside neighbors widths selected) (fun _ => 0)
+
+theorem residual_root_sized_cut_model_searched_with {s d : Nat} {outside neighbors : Array Nat}
+    {budget : Nat} {masks : Nat → Nat} {common touching : Nat}
+    (model : ResidualRootCutModel s d outside neighbors budget masks)
+    (hTables : ResidualRootPackedTablesValid s outside common touching)
+    (widths selected : List Nat) (hDistinct : selected.Nodup)
+    (hRows : ∀ i ∈ selected, i < d ∧ residualRootMaskCard s (masks i) = widths[i]?.getD 0)
+    (accept : (Nat → Nat) → Bool)
+    (hAccept : ∀ result, (∀ i ∈ selected, result i = masks i) → accept result = true) :
+    residualRootSizedCutCandidateWith s d outside neighbors common touching widths selected accept = true := by
+  have hFirst : (sizedDomains s d outside neighbors widths selected).map Prod.fst = selected := by
+    simp [sizedDomains, List.map_map, Function.comp_def]
+  unfold residualRootSizedCutCandidateWith
+  apply sizedSearchWith_complete (masks := masks)
+  · simp [sizedDomains]
+  · rwa [hFirst]
+  · intro row hr
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hr
+    obtain ⟨hid, hWidth⟩ := hRows i hi
+    apply List.mem_filter.mpr
+    refine ⟨List.mem_range.mpr (model.maskBound i hid), ?_⟩
+    simp [hWidth, model.rowsOK i hid]
+  · rw [hFirst]
+    intro i hi j hj hne
+    have hid := (hRows i hi).1
+    have hjd := (hRows j hj).1
+    rw [packedPair_eq hTables (model.maskBound i hid) (model.maskBound j hjd)]
+    exact model.pairsOK i j hid hjd hne
+  · intro result hSame _
+    exact hAccept result (by rwa [hFirst] at hSame)
+
+/-- The same width domains, precomputed once for each nonneighbor graph. -/
+def residualRootWidthOptions (s : Nat) (outside : Array Nat) (width : Nat) : List Nat :=
+  (List.range (2^s)).filter fun m =>
+    decide (residualRootMaskCard s m = width) &&
+      (residualRootOutsideTriangles s outside).all fun (a, b, c) =>
+        !(m.testBit a && m.testBit b && m.testBit c)
+
+def ResidualRootWidthOptionsValid (s : Nat) (outside : Array Nat) (options : Array (List Nat)) : Prop :=
+  ∀ w : Fin (s + 1), options[w.val]?.getD [] = residualRootWidthOptions s outside w.val
+
+private def lookupDomains (options : Array (List Nat)) (widths selected : List Nat) :
+    List (Nat × List Nat) :=
+  selected.map fun i => (i, options[widths[i]?.getD 0]?.getD [])
+
+def residualRootSizedCutCandidateWithOptions (neighbors : Array Nat) (common touching : Nat)
+    (options : Array (List Nat)) (widths selected : List Nat) (accept : (Nat → Nat) → Bool) : Bool :=
+  sizedSearchWith (packedPair neighbors common touching) accept selected.length
+    (lookupDomains options widths selected) (fun _ => 0)
+
+theorem residual_root_sized_cut_model_searched_with_options {s d : Nat} {outside neighbors : Array Nat}
+    {budget : Nat} {masks : Nat → Nat} {common touching : Nat} {options : Array (List Nat)}
+    (model : ResidualRootCutModel s d outside neighbors budget masks)
+    (hTables : ResidualRootPackedTablesValid s outside common touching)
+    (hOptions : ResidualRootWidthOptionsValid s outside options)
+    (widths selected : List Nat) (hDistinct : selected.Nodup)
+    (hRows : ∀ i ∈ selected, i < d ∧ residualRootMaskCard s (masks i) = widths[i]?.getD 0)
+    (accept : (Nat → Nat) → Bool)
+    (hAccept : ∀ result, (∀ i ∈ selected, result i = masks i) → accept result = true) :
+    residualRootSizedCutCandidateWithOptions neighbors common touching options widths selected accept = true := by
+  have hFirst : (lookupDomains options widths selected).map Prod.fst = selected := by
+    simp [lookupDomains, List.map_map, Function.comp_def]
+  unfold residualRootSizedCutCandidateWithOptions
+  apply sizedSearchWith_complete (masks := masks)
+  · simp [lookupDomains]
+  · rwa [hFirst]
+  · intro row hr
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hr
+    obtain ⟨hid, hWidth⟩ := hRows i hi
+    have hBound := model.maskBound i hid
+    have hRow := model.rowsOK i hid
+    simp only [residualRootRowCheck, Bool.and_eq_true] at hRow
+    change masks i ∈ options[widths[i]?.getD 0]?.getD []
+    rw [← hWidth, hOptions ⟨residualRootMaskCard s (masks i), Nat.lt_succ_of_le (residual_root_mask_card_le_size s _)⟩]
+    apply List.mem_filter.mpr
+    refine ⟨List.mem_range.mpr hBound, ?_⟩
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨True.intro, hRow.2⟩
+  · rw [hFirst]
+    intro i hi j hj hne
+    have hid := (hRows i hi).1
+    have hjd := (hRows j hj).1
+    rw [packedPair_eq hTables (model.maskBound i hid) (model.maskBound j hjd)]
+    exact model.pairsOK i j hid hjd hne
+  · intro result hSame _
+    exact hAccept result (by rwa [hFirst] at hSame)
+
+/-- Test one bucket of choices for the first row, with all other domains
+and later search steps unchanged. -/
+def residualRootSizedCutOptionsBucket (neighbors : Array Nat) (common touching : Nat)
+    (options : Array (List Nat)) (widths selected : List Nat) (accept : (Nat → Nat) → Bool)
+    (bucket : List Nat) : Bool :=
+  match lookupDomains options widths selected with
+  | [] => false
+  | (i, domain) :: rest => sizedSearchWith (packedPair neighbors common touching) accept selected.length
+      ((i, domain.filter bucket.contains) :: rest) (fun _ => 0)
+
+def residualRootOptionsBucketCoverage (options : Array (List Nat)) (widths selected : List Nat)
+    (buckets : List (List Nat)) : Bool :=
+  match selected with
+  | [] => false
+  | i :: _ => (options[widths[i]?.getD 0]?.getD []).all fun m =>
+      buckets.any fun bucket => bucket.contains m
+
+theorem residual_root_sized_cut_options_excluded_by_buckets {neighbors : Array Nat}
+    {common touching : Nat} {options : Array (List Nat)} {widths selected : List Nat}
+    {accept : (Nat → Nat) → Bool} {buckets : List (List Nat)}
+    (hCover : residualRootOptionsBucketCoverage options widths selected buckets = true)
+    (hBuckets : ∀ bucket ∈ buckets,
+      residualRootSizedCutOptionsBucket neighbors common touching options widths selected accept bucket = false) :
+    residualRootSizedCutCandidateWithOptions neighbors common touching options widths selected accept = false := by
+  apply Bool.eq_false_iff.mpr
+  intro hFound
+  cases selected with
+  | nil => simp [residualRootOptionsBucketCoverage] at hCover
+  | cons i rest =>
+      simp only [residualRootSizedCutCandidateWithOptions, lookupDomains, List.map_cons,
+        List.length_cons, sizedSearchWith, List.any_eq_true] at hFound
+      obtain ⟨m, hm, hSearch⟩ := hFound
+      simp only [residualRootOptionsBucketCoverage] at hCover
+      obtain ⟨bucket, hb, hmBucket⟩ := List.any_eq_true.mp (List.all_eq_true.mp hCover m hm)
+      have hRejected := hBuckets bucket hb
+      have hAccepted :
+          residualRootSizedCutOptionsBucket neighbors common touching options widths (i :: rest) accept bucket = true := by
+        simp only [residualRootSizedCutOptionsBucket, lookupDomains, List.map_cons,
+          List.length_cons, sizedSearchWith, List.any_eq_true]
+        exact ⟨m, List.mem_filter.mpr ⟨hm, hmBucket⟩, hSearch⟩
+      rw [hAccepted] at hRejected
+      contradiction
+
 end Erdos151.Order67

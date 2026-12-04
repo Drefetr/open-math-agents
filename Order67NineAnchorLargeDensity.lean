@@ -9,14 +9,16 @@ namespace Erdos151.Order67
 
 open Finset SimpleGraph
 
-private theorem four_five_independent_card_le_four {n : Nat} {G : SimpleGraph (Fin n)}
+/-- The complementary five-clique condition bounds every independent set. -/
+theorem four_five_independent_card_le_four {n : Nat} {G : SimpleGraph (Fin n)}
     (hGc : Gᶜ.CliqueFree 5) {T : Finset (Fin n)} (hT : G.IsIndepSet T) : T.card ≤ 4 := by
   by_contra! hLarge
   obtain ⟨U, hU, hCard⟩ := exists_subset_card_eq (show 5 ≤ T.card by omega)
   have h := hT.mono (coe_subset.mpr hU)
   exact hGc U ⟨by simpa only [isClique_compl] using h, hCard⟩
 
-private theorem four_five_degree_le_thirteen {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+/-- Each vertex link satisfies the `(3,5)` Ramsey constraints. -/
+theorem four_five_degree_le_thirteen {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) : G.degree v ≤ 13 := by
   rw [← G.card_neighborFinset_eq_degree]
   apply triangleFree_independentFour_card_le_thirteen ramseyThreeFiveOnFourteen
@@ -25,7 +27,8 @@ private theorem four_five_degree_le_thirteen {n : Nat} {G : SimpleGraph (Fin n)}
   · exact fun _ _ hInd => four_five_independent_card_le_four hGc hInd
 
 open Classical in
-private theorem four_five_neighbor_edge_cap {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+/-- Each link vertex has internal degree at most four. -/
+theorem four_five_neighbor_edge_cap {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) :
     (G.induce (G.neighborFinset v : Set (Fin n))).edgeFinset.card ≤ 2 * G.degree v := by
   let N := G.neighborFinset v
@@ -75,7 +78,8 @@ private theorem nonneighbor_floor_checked {s : Nat} (hFifteen : ResidualFifteenD
     omega
 
 open Classical in
-private theorem complement_induced_edges_total {V : Type*} [Fintype V] [DecidableEq V]
+/-- The two induced subgraphs account for every pair in the selected set. -/
+theorem complement_induced_edges_total {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) :
     2 * (G.induce (S : Set V)).edgeFinset.card + 2 * (Gᶜ.induce (S : Set V)).edgeFinset.card =
       S.card * (S.card - 1) := by
