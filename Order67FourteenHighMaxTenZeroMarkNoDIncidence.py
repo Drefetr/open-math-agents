@@ -1,0 +1,200 @@
+"""Replay actual-low conditions for zero-mark labels after excluding (10,6)."""
+
+import argparse
+import json
+from collections import Counter
+from hashlib import sha256
+from itertools import combinations
+from pathlib import Path
+
+from Order67FourteenHighMaxTenOneIsolateDIncidence import witness_prune
+from Order67FourteenHighMaxTenSixIsolates import HighProjection
+from Order67FourteenHighMaxTenTenEightSpokes import terminal_choices
+from Order67FourteenHighMaxTenThreeIsolatesSixSpoke import (
+    Paired,
+    low_pairings,
+    pair_domains,
+)
+from Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedD import receipt_records
+from Order67FourteenHighMaxTenZeroMarkDIncidence import ZeroMarkPresence
+from Order67FourteenHighMaxTenZeroMarkNoD import LOW_GOOD
+from Order67FourteenHighSixXSevenUsedGradeTen import canonical
+from Order67TerminalScreen import FLOOR, vertices
+
+P, R = (10, 5), (9, 7)
+H8_LABEL_SHA256 = "1453425b2a425587cdea37c0251137ba4ecd3a923c00638accd5076ec05b0803"
+
+
+def append_possible(shape, source, high):
+    h = shape.degrees[source]
+    c = shape.caps[source]
+    for order in range(max(9, h + c + 1), shape.order + 1):
+        moves = order - h - c - 1
+        for (
+            support,
+            width,
+            base,
+            excess,
+            shortage,
+            crosses,
+            spoke_sum,
+        ) in shape.contexts:
+            if support & 1 << source:
+                continue
+            kept = crosses[source]
+            lost = h - kept
+            if lost > moves or width > h + int(high) + 2 * moves - lost:
+                continue
+            r = max(0, c - moves + lost)
+            if width + r > order:
+                continue
+            e = excess - max(0, kept - 2) + max(0, kept + r - 2)
+            s = shortage - max(0, 2 - kept)
+            if (
+                FLOOR[order] + e <= 5 * order + base + spoke_sum
+                and FLOOR[order] + r + s + 7 * width <= 5 * order + 28 + spoke_sum
+            ):
+                return True
+    return False
+
+
+class NoDIncidence(ZeroMarkPresence):
+    def __init__(self, graph, label, domains, good, pure, high_good):
+        super().__init__(graph, label, domains, good, pure, frozenset())
+        self.high_good = high_good
+
+    def compulsory_pairs(self):
+        required = set()
+        for a in vertices(self.high_good):
+            for b in vertices(self.good & ~(1 << a) & ~self.adj[a]):
+                if self.adj[a] & self.adj[b]:
+                    continue
+                if all(
+                    self.pure & ((1 << z) | (1 << b)) or self.adj[z] & self.adj[b]
+                    for z in vertices(self.adj[a])
+                ):
+                    required.add(tuple(sorted((a, b))))
+        p_vertices = (
+            v
+            for v, (row, c) in enumerate(zip(self.adj, self.lows, strict=True))
+            if (row.bit_count() + c, c) == P
+        )
+        for a, b in combinations(p_vertices, 2):
+            if not (self.adj[a] & 1 << b or self.adj[a] & self.adj[b]):
+                required.add((a, b))
+        return tuple(sorted(required))
+
+
+def projection_for(graph, label):
+    kinds = tuple((row.bit_count() + c, c) for row, c in zip(graph, label, strict=True))
+    if (
+        len(graph) != 14
+        or max(b for b, c in kinds) != 10
+        or any(
+            not (6 <= b <= 10 and 0 <= c <= 7) or (b == 10 and c > 5) for b, c in kinds
+        )
+    ):
+        raise ValueError("Invalid grade or spoke count")
+    shape = HighProjection(graph, 12, isolate_count=0, upper_lows=label)
+    try:
+        high_good = sum(
+            1 << v
+            for v, (b, _) in enumerate(kinds)
+            if b >= 7 and not append_possible(shape, v, True)
+        )
+        low_good = sum(
+            1 << v
+            for v, (b, _) in enumerate(kinds)
+            if b >= 7 and not append_possible(shape, v, False)
+        )
+    finally:
+        HighProjection.patterns.cache_clear()
+    pure = (high_good & low_good) | sum(
+        1 << v for v, kind in enumerate(kinds) if kind in (P, R)
+    )
+    choices = terminal_choices(
+        (graph, (0,) * len(graph), 0, 0, label),
+        independence=12,
+        low_good_types=LOW_GOOD,
+    )
+    good = choices.low_good | low_good | pure
+    costs = tuple(14 - b if pure & (1 << v) else 0 for v, (b, _) in enumerate(kinds))
+    domains = {source: set() for source in choices.marks}
+    for source, row in choices.options:
+        support, order, bare_allowance, _, _ = row
+        width = support.bit_count()
+        raw = 5 * (order - width) + sum(kinds[v][0] for v in vertices(support))
+        known = raw - FLOOR[order] - bare_allowance
+        allowance = min(
+            bare_allowance,
+            17 * order - 134 - known - sum(costs[v] for v in vertices(support)),
+        )
+        if allowance < 0:
+            continue
+        old = graph[source] if source >= 0 else 0
+        lost = old & ~support
+        moves = order - kinds[source][0] if source >= 0 else 0
+        full = source >= 0 and width == old.bit_count() + 2 * moves - lost.bit_count()
+        if full:
+            for pairs in low_pairings(graph, pure, lost, support & ~old):
+                domains[source].add(
+                    Paired(support, allowance, True, tuple(sorted(pairs)))
+                )
+        else:
+            domains[source].add(Paired(support, allowance, False, ()))
+    paired = pair_domains({v: tuple(sorted(rows)) for v, rows in domains.items()}, good)
+    facts = dict(
+        pure=tuple(vertices(pure)),
+        low_good=tuple(vertices(good)),
+        high_good=tuple(vertices(high_good)),
+    )
+    if not paired:
+        return None, facts
+    return NoDIncidence(graph, label, paired, good, pure, high_good), facts
+
+
+def replay(receipts, peak):
+    labels = [
+        (tuple(row["graph"]), tuple(row["label"]))
+        for receipt in receipts
+        for row in receipt_records(receipt)
+        if row.get("joint") is True
+        and max(mask.bit_count() for mask in row["graph"]) == peak
+    ]
+    rooted = sorted(set(labels))
+    encoded = "".join(
+        json.dumps(label, separators=(",", ":")) + "\n" for label in rooted
+    )
+    digest = sha256(encoded.encode("ascii")).hexdigest()
+    if peak == 8 and (len(rooted) != 6 or digest != H8_LABEL_SHA256):
+        raise ValueError(
+            "Degree-eight receipt does not contain the rooted survivor census"
+        )
+    counts = Counter()
+    seen = set()
+    for graph, label in rooted:
+        key = canonical(graph, labels=label)
+        if key in seen:
+            continue
+        seen.add(key)
+        projection, facts = projection_for(graph, label)
+        outcome = (
+            witness_prune(projection) if projection else dict(result="paired-exit")
+        )
+        counts[outcome["result"]] += 1
+        print(
+            json.dumps(dict(graph=graph, label=label, **facts, **outcome)), flush=True
+        )
+    if peak == 8 and counts != Counter({"paired-exit": 6}):
+        raise ValueError(f"Unexpected degree-eight actual-low census: {counts}")
+    print(
+        json.dumps(dict(counts=counts, rooted=len(rooted), sha256=digest)), flush=True
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipt", type=Path, nargs="+")
+    parser.add_argument("--degree", type=int, choices=range(5, 11), required=True)
+    args = parser.parse_args()
+    replay(args.receipt, args.degree)

@@ -13,7 +13,7 @@ open Finset SimpleGraph
 
 variable {n : Nat} {G : SimpleGraph (Fin n)}
 
-private structure DegreeSixAmbient
+structure DegreeSixAmbient
     (G : SimpleGraph (Fin n)) (e : Fin 14 ↪ Fin n) (L : DegreeSixLabel) : Prop where
   bare : ∀ i j, j ∈ L.neighbors i ↔ Bare G (e i) (e j)
   spokes : ∀ i, bareContacts G (univ \ univ.map e) (e i) = L.spokes i
@@ -36,13 +36,13 @@ private theorem DegreeSixAmbient.grade {e : Fin 14 ↪ Fin n} {L : DegreeSixLabe
   rw [h.spokes, hHigh, univ_inter] at hPart
   simpa [DegreeSixLabel.grade, Nat.add_comm] using hPart.symm
 
-private theorem DegreeSixAmbient.old {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem DegreeSixAmbient.old {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L) (i j : Fin 14) :
     e j ∈ bareNeighborhood G (e i) ↔ j ∈ L.neighbors i := by
   classical
   simp [bareNeighborhood, h.bare]
 
-private theorem DegreeSixAmbient.oldHigh {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem DegreeSixAmbient.oldHigh {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L) (i : Fin 14) :
     (bareNeighborhood G (e i) ∩ univ.map e).card = (L.neighbors i).card := by
   classical
@@ -51,7 +51,7 @@ private theorem DegreeSixAmbient.oldHigh {e : Fin 14 ↪ Fin n} {L : DegreeSixLa
     rw [mem_highLabels, h.old]
   rw [← highLabels_map, hLabels, card_map]
 
-private theorem degreeSix_exists_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem degreeSix_exists_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L) (x : Fin 14)
     (hNine : L.grade x = 9) (hTwo : (L.neighbors x).card = 2)
     (hSpokes : ∀ i, L.spokes i ≤ 8) :
@@ -86,7 +86,7 @@ private theorem degreeSix_exists_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixL
   · simpa only [hI, DegreeSixLabel.excess, DegreeSixLabel.crossings, inter_comm] using hRaw
   · simpa only [hI, DegreeSixLabel.shortage, DegreeSixLabel.crossings, inter_comm] using hMarked
 
-private theorem degreeSix_exact_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem degreeSix_exact_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L) {x : Fin 14} {K : Finset (Fin n)}
     (hNine : L.grade x = 9)
     (hInd : G.IsIndepSet K) (hLocal : OrdinaryLocal G K)
@@ -164,7 +164,7 @@ private theorem DegreeSixAmbient.highBounds {e : Fin 14 ↪ Fin n} {L : DegreeSi
   rw [h.grade, h.spokes]
   exact hCaps i
 
-private theorem DegreeSixAmbient.nineLowGood {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem DegreeSixAmbient.nineLowGood {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L)
     (hCaps : ∀ i, L.grade i ≤ 10 ∧ L.spokes i ≤ 8 ∧ L.grade i ≤ 8 + (8 - L.spokes i))
     (x : Fin 14) (hNine : L.grade x = 9) (hWidth : (L.neighbors x).card ≤ 3) :
@@ -180,7 +180,7 @@ private theorem DegreeSixAmbient.nineLowGood {e : Fin 14 ↪ Fin n} {L : DegreeS
     (fun z hz => (hBound z hz).2.1) (fun z hz => (hBound z hz).2.2)
     h.maxIndependent (fun K hLocal => (h.floors K hLocal).2)
 
-private theorem DegreeSixAmbient.noAppendR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+theorem DegreeSixAmbient.noAppendR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L)
     (hCaps : ∀ i, L.grade i ≤ 10 ∧ L.spokes i ≤ 8 ∧ L.grade i ≤ 8 + (8 - L.spokes i))
     (x y : Fin 14) (hNine : L.grade x = 9) (hWidth : (L.neighbors x).card ≤ 2)

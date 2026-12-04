@@ -111,12 +111,12 @@ private instance (L : DegreeSixLabel) (x : Fin 14) (m : ℕ) (S : Finset (Fin 14
   unfold rowArithmetic
   infer_instance
 
-private def rowCheck (L : DegreeSixLabel) (x : Fin 14) (target : Finset (Fin 14)) : Bool :=
+def rowCheck (L : DegreeSixLabel) (x : Fin 14) (target : Finset (Fin 14)) : Bool :=
   ([0, 1, 2, 3] : List ℕ).all fun m =>
     (supportsAvoiding L x).all fun S =>
       decide (rowArithmetic L x m S → m = 2 ∧ S = target)
 
-private theorem rowCheck_sound {L : DegreeSixLabel} {x : Fin 14}
+theorem rowCheck_sound {L : DegreeSixLabel} {x : Fin 14}
     {m : ℕ} {S target : Finset (Fin 14)} (hCheck : rowCheck L x target = true)
     (hRow : DegreeSixRowCandidate L x m S) : m = 2 ∧ S = target := by
   have hm : m ∈ ([0, 1, 2, 3] : List ℕ) := by

@@ -26604,9 +26604,25 @@ Two distinct $P$ with neither a bare edge nor a common bare high have a common b
 
 The dominating bare eight at $J$ has at least twenty ordinary-private holders. At each anchor the low holders form a clique, since a nonadjacent pair would replace that anchor and create a low independent nine. $K_4$-freeness caps each low fiber at two, giving at most sixteen low holders and at least four high holders in total. An independent triple of holders at any one anchor is impossible. Replacing the anchor by that triple gives an independent ten, and the centered terminal budgets reduce its enlargement to a contradictory XI. [Lean high-holder count](Order67SoleIsolatePrivateCapacity.lean) · [Lean private triple exclusion](Order67SoleIsolatePrivateRank.lean)
 
+The rooted census fixes a $P$ and its five independent bare high neighbors. The seven other nonmarks induce one of 107 triangle-free graphs. Each root spoke has a neighborhood that is independent in that outside graph. Enumerate the five neighborhoods as a multiset up to the outside graph's automorphisms. The 107 individual orbit counts agree with Burnside's lemma and total 28,815,613. Centered rank cuts and domain refinement leave 255 graph candidates and 1,172 exact labeled records. The simultaneous terminal test leaves 113 rooted labels, giving 91 up to labeled isomorphism. The actual-low replay excludes five by terminal-pair compatibility, 65 by an empty compulsory low pool, and 21 by an empty source menu. This excludes the sole-isolate branch at maximum bare degree ten. [Degree-five rooted replay](Order67FourteenHighMaxTenOneIsolateNoDH5.py) · [Actual-low replay](Order67FourteenHighMaxTenOneIsolateNoDH5Incidence.py)
+
+Lean excludes the first degree-five label directly from the ambient graph. Its two exact XI terminals have zero off-center excess. A required shared low at the first terminal is discarded and cannot introduce either member of a specified pair. Both members therefore enter together through the other discarded low. That low has three bare contacts into the second XI, exceeding its budget. [Lean graph contradiction](Order67SoleIsolateDegreeFiveFirst.lean)
+
 ##### Five-spoke grade tens with zero marks
 
 With zero eight-spoke marks and no $(10,6)$ or $(10,7)$, $P=(10,5)$ is pure. A high append starts with six highs. At XI the retained five low spokes leave at most four extra deficit and shortage units beyond the six baseline deficits. The required high grade sum is 57, so at least three grade tens would be needed. Each has at least two extra deficits. At XII at least four old low spokes remain, leaving zero extra deficit and shortage. The width must be eight, with all six starting highs retained, at least seven $(9,7)$, and at most one $(8,7)$. A nonbare ordinary neighbor $y$ of $P$ cannot be $(9,7)$ by purity, so $y=(8,7)$. A triangle witness $z$ on $Py$ would also be $(8,7)$ by the same argument and low-goodness of $P$. The terminal after appending $y$ omits $z$ and requires two bare high crossings at $z$, which has only one bare high neighbor. The rank also excludes appending a second $P$. Consequently two distinct $P$ with neither a bare edge nor a common bare high must share a bare low. [Lean append, purity and shared-low theorems](Order67ZeroMarkPAppend.lean)
+
+##### Bounding the zero-mark maximum bare high degree
+
+Root the triangle-free bare high graph at a vertex of maximum bare high degree $h$. Its $h$ neighbors are independent. The remaining $13-h$ highs induce an outside graph, and each old neighbor can choose an independent mask of it. Enumerate the neighbor masks as a multiset under the outside automorphisms and compare each group's count with Burnside's lemma. For each rooted graph, require a maximum XII row and a centered terminal for every high of grade at least seven, with at least one grade ten of at most five low spokes.
+
+| Maximum bare high degree | Rooted graphs counted | Refined graph candidates | Joint labels |
+| --- | ---: | ---: | ---: |
+| 10 | 5,918 | 0 | 0 |
+| 9 | 150,040 | 0 | 0 |
+| 8 | 2,912,911 | 7 | 6 |
+
+The six labels at degree eight fail terminal-pair compatibility once the actual-low replay charges ordinary local budgets and uses the independent-append tests for low-goodness and purity. The degree-eight bound also reproduces the exact six rooted labels with the optimized replay. This leaves zero marks and $5le hle7$. [Rooted high-graph census](Order67FourteenHighMaxTenZeroMarkNoD.py) · [Actual-low replay](Order67FourteenHighMaxTenZeroMarkNoDIncidence.py)
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
