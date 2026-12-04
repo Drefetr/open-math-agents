@@ -1,0 +1,251 @@
+{
+  "scope": "Order 67, fourteen highs, ordinary independence 12, zero eight-spoke highs, maximum bare degree 10, centered maximum bare high degree 5. No (10,6) or (10,7).",
+  "coverage": "All 410 outside groups centered at a (10,5) high. Three distinct configurations require incidence formulas.",
+  "generator_revision": "6d088770ebe856b17254400be1aa8c32d627f267",
+  "centered_native_revisions": [
+    "2ecf20d8ec56ce32f4d70a628de725ba1176bbbe",
+    "40aa6f7f8d191d11162c695769e37f6d305cd541"
+  ],
+  "source_sha256_lf": {
+    "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67FourteenHighMaxTenSevenSpokesAttached.py": "4f6b285367e5b3e54a35feeaec47c775b9a48e9b0f772712b8a503ee01e3ca53",
+    "Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py": "5e5f67a004fa2405352a3eb481e98384bbb948cea939152b44d1d6359064ae58",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedD.py": "74e0d269a9dc4e3dfb956825db69fecce2afc15efb36244d316bbab7385a60d2",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveNoDMaskPruning.py": "5ea0f04656298e093daa9a1b150e2eb28934b028eee28cfa0110446540a542bf",
+    "Order67FourteenHighMaxTenZeroMarkDIncidence.py": "866b46e6188218fabac09797e31bd4143d1191b2610c277e02460b2acfe9fcea",
+    "Order67FourteenHighMaxTenZeroMarkNoD.py": "14baa10d6cde041e6af293696c8bf6d4ac1cb10526c6e3b70b4a0e62661de5f0",
+    "Order67FourteenHighMaxTenZeroMarkNoD.rs": "9268e6272cfef177be383d6a0bcd04ac75188765ca8fd6ae8122276a81f62d1c",
+    "Order67FourteenHighMaxTenZeroMarkNoDIncidence.py": "82cbd22e923160bda874c2b73d4e496761900ea703da47ff19d3ebf31925aa15",
+    "Order67FourteenHighSixXSevenUsedGradeTen.py": "db6bcddf195d4494567803c86da58279a1afe37e3c4c89ad967326f112bc059e",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
+    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74",
+    "Order67ZeroMarkPRootRank.lean": "3d122224023374bb73cd4ff32ce4d9e489152380a5be752e74d4958c7b28404d",
+    "Order67ZeroMarkRootLabel.lean": "65568e49472afc06b59ba8bedfb20baa5846b06b41c67e880ce1fff6b7c28d77",
+    "order67_zero_mark_no_d_replay/reduce.py": "63ea5413c9fb2dbdf1791c0db4c73d776cac219f8409fa41ee15e611de019da8"
+  },
+  "toolchain": {
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "rust": "1.98.1",
+    "python": "3.13.4",
+    "python-sat": "1.9.dev15",
+    "reduction_solver": "CaDiCaL 1.9.5 via PySAT",
+    "lrat_solver": "CaDiCaL 2.1.2"
+  },
+  "proof_generation": [
+    "cadical",
+    "-q",
+    "--lrat",
+    "CASE.cnf",
+    "CASE.lrat"
+  ],
+  "receipt": {
+    "file": "h5-census.jsonl",
+    "sha256": "fd22210e6bb9ace8f9fb3fc45563d60623d7594c5589d312500da3f836a0a881"
+  },
+  "census": {
+    "outside_groups": 410,
+    "rooted_counts": {
+      "rooted": 888964871,
+      "max root": 517065146,
+      "maximum": 12459972,
+      "refined": 821,
+      "local": 2129,
+      "joint": 779
+    },
+    "typed_configurations": 508,
+    "joint_labels_sha256": "4c4a8dc281fb274af4784aad8965accf6490f139790e5898fd3d845b88ebc402",
+    "incidence_outcomes": {
+      "empty-row": 91,
+      "empty-pool": 407,
+      "paired-exit": 7,
+      "open": 3
+    }
+  },
+  "checked_written_reductions": [
+    {
+      "file": "Order67ZeroMarkRootLabel.lean",
+      "theorem": "Erdos151.Order67.zero_mark_degree_five_root_label"
+    },
+    {
+      "file": "Order67ZeroMarkPRootRank.lean",
+      "theorem": "Erdos151.Order67.zero_mark_root_p_rank"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 5,
+      "graph": [
+        8224,
+        8224,
+        8256,
+        8320,
+        8448,
+        3,
+        516,
+        1032,
+        2064,
+        4160,
+        4224,
+        4352,
+        3584,
+        31
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        5
+      ],
+      "full_cnf_sha256": "bb31426e41d3acdd36ced716a0a57d81c9fc8d0b57b5beff2fe1b75cc9394652",
+      "cnf_variables": 415,
+      "cnf_clauses": 431,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9.json",
+          "sha256": "34072ab46de5b174554586c31a68cabab9d78a265257fd0281e694b61221207b",
+          "bytes": 679
+        },
+        {
+          "file": "case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9.cnf",
+          "sha256": "0dabab6e7aec3336bb67caef6adba14b5ca99f0938cd8dec8284894e9e7447ba",
+          "bytes": 6957
+        },
+        {
+          "file": "case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9.lrat",
+          "sha256": "808dd6de36aa9751f0b8a53c067700d58cb4be946502527f0f1cbda6090077e6",
+          "bytes": 858
+        }
+      ]
+    },
+    {
+      "id": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 5,
+      "graph": [
+        8224,
+        8256,
+        8320,
+        8448,
+        12288,
+        513,
+        514,
+        1028,
+        2056,
+        96,
+        4224,
+        4352,
+        3088,
+        31
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        5
+      ],
+      "full_cnf_sha256": "a29a5238e5d8d82ad916d5277c6df1ee2899f7451c45cb0116fcbefb85296e47",
+      "cnf_variables": 529,
+      "cnf_clauses": 730,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513.json",
+          "sha256": "acf3dd04811cad978b7ab4cb29e11a9057d8cf771fe2fce2d03771c2079c55d3",
+          "bytes": 1203
+        },
+        {
+          "file": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513.cnf",
+          "sha256": "4735968d9e3e0173c330ac740cc070f8b1a5a714b25f4929d8c00c125f46b5c9",
+          "bytes": 11807
+        },
+        {
+          "file": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513.lrat",
+          "sha256": "4cd2e1f69a0f0f4d618a6ebe811a2833f88300d03693e1754494eacd47ea3a56",
+          "bytes": 1379
+        }
+      ]
+    },
+    {
+      "id": "case-e3bf6b627d7b0823454b1e89e2789d23456de78b458e129ded743935635784b9",
+      "kind": "computed exclusion of one typed graph",
+      "rank": 5,
+      "graph": [
+        8224,
+        8320,
+        8448,
+        8704,
+        9216,
+        65,
+        32,
+        2050,
+        2052,
+        4104,
+        4112,
+        384,
+        1536,
+        31
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        5
+      ],
+      "full_cnf_sha256": "d55901f2d5d1f04fc4b242eb3fc51e01d8420897035404392225f28b3fd9a8b3",
+      "cnf_variables": 609,
+      "cnf_clauses": 761,
+      "reduced": true,
+      "artifacts": [
+        {
+          "file": "case-e3bf6b627d7b0823454b1e89e2789d23456de78b458e129ded743935635784b9.json",
+          "sha256": "6a104a6f2a04af8fd8079ec38b062d5561be3d1bd1a45ebb0b8587dbc88797fb",
+          "bytes": 1553
+        },
+        {
+          "file": "case-e3bf6b627d7b0823454b1e89e2789d23456de78b458e129ded743935635784b9.cnf",
+          "sha256": "397a4ae4e944276b66cccf881310afdba7271e457aae31c0f8d7982f40c189dc",
+          "bytes": 11642
+        },
+        {
+          "file": "case-e3bf6b627d7b0823454b1e89e2789d23456de78b458e129ded743935635784b9.lrat",
+          "sha256": "e3a2576c8a8f8f88b6af02bd31b394f1dfd2c53a2f58a554684216b363cc4428",
+          "bytes": 1545
+        }
+      ]
+    }
+  ]
+}
