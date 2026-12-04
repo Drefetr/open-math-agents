@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/cadical/build/cadical",
+    "--lrat",
+    "--no-witness",
+    "-t",
+    "1200",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-certificate/unrestricted.cnf",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-certificate/unrestricted.lrat"
+  ],
+  "solver_version": "3.1.0",
+  "solver_sha256": "db5c2351dd62bfd60b3106edd7a9c8a315f5eedee7752b425c6e354c859575aa",
+  "status": "incomplete",
+  "certificate_checked": false,
+  "returncode": 0,
+  "wall_seconds": 1201.4158444939999,
+  "proof_bytes": 262605943
+}

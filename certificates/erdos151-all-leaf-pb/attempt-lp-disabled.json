@@ -1,0 +1,40 @@
+{
+  "attempt": "lp-disabled-900-second-internal-limit",
+  "checked_research_formula_certificate": false,
+  "checker_invoked_on_this_partial_proof": false,
+  "checker_not_run_reason": "Solver reports TIMELIMIT; proof explicitly concludes NONE and contains no claimed UNSAT conclusion.",
+  "command": [
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/roundingsat-static",
+    "--lp=0",
+    "--time-limit=900",
+    "--proof-log=/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/unrestricted.pbp",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/unrestricted.opb"
+  ],
+  "elapsed_seconds": 911.8356195680003,
+  "exit_code": 4,
+  "input": {
+    "bytes": 45664556,
+    "filename": "unrestricted.opb",
+    "sha256": "c98071e545e95497c15983e93c15571b57b3d0cef2f721546a77d01f2c433229"
+  },
+  "limit": {
+    "seconds": 900,
+    "type": "solver-internal-time-limit"
+  },
+  "log": {
+    "bytes": 37611,
+    "filename": "solver-lp-disabled.log",
+    "sha256": "810192704353b1363a7cf9c562467605958b9dfab944ab5aa3d4420d277caeea"
+  },
+  "partial_proof_bytes": 386581012,
+  "partial_proof_filename": "unrestricted.pbp",
+  "partial_proof_in_repository": false,
+  "partial_proof_sha256": "8a57423aaf80e490ad9faff0134a7413dbee39639ea7af33c5a2deb67045417b",
+  "proof_status": "incomplete-no-unsat-conclusion-not-a-certificate",
+  "proof_tail": "1270 + x1277 + x1279 + x1281 + x1342 + x1348 + x1353 + s \np 309930 455705 + s 455703 + s x1441 2 * + x823 2 * + x1161 2 * + x1096 2 * + x1348 + x1431 + x1211 + x1205 + x1167 + x1072 + x909 + x865 + x943 + x990 + x1296 + x1396 + x1445 + x1451 + s \noutput NONE\nconclusion NONE\nend pseudo-Boolean proof\n",
+  "result": "TIMELIMIT",
+  "solver": {
+    "binary_sha256": "cf115250c7539000b39b950d53ddf9d1dfd4ca0d004caf52038a116e7efe3ed5",
+    "source_commit": "d4edbf7908a9bb951fd181940919e0f3ac7ab1ee"
+  }
+}

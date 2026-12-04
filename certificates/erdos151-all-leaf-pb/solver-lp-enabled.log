@@ -1,0 +1,13 @@
+c RoundingSat 2
+c branch HEAD
+c commit d4edbf7
+c Initializing LP
+c Finished initializing LP
+c #variables 61630 #constraints 464286
+c root LP status: -6
+c internal LP status: -6
+c #Conflicts:       1000 | #Constraints:     465285
+c #Conflicts:       2000 | #Constraints:     466285
+c internal LP status: -6
+c INPROCESSING
+c root LP status: -6

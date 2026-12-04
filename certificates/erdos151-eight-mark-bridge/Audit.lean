@@ -1,0 +1,20 @@
+import Order67EightMarkGraphBridge
+import Order67ResidualCardinality
+#check @Erdos151.Order67.EightMarkBridge.no_eight_mark_diameter_two_configuration
+#print axioms Erdos151.Order67.EightMarkBridge.no_eight_mark_diameter_two_configuration
+#check @Erdos151.Order67.EightMarkBridge.graph_terminal_assignment
+#print axioms Erdos151.Order67.EightMarkBridge.graph_terminal_assignment
+#check @Erdos151.Order67.EightMarkBridge.no_eight_mark_terminal_configuration
+#print axioms Erdos151.Order67.EightMarkBridge.no_eight_mark_terminal_configuration
+#check @Erdos151.Order67.bareContacts_low_le_remainingExcess_add_two
+#print axioms Erdos151.Order67.bareContacts_low_le_remainingExcess_add_two
+#check @Erdos151.Order67.ResidualCardinality.missed_le_residual_bound
+#print axioms Erdos151.Order67.ResidualCardinality.missed_le_residual_bound
+#check @Erdos151.Order67.ResidualCardinality.missed_lt_residual_of_strict_contact
+#print axioms Erdos151.Order67.ResidualCardinality.missed_lt_residual_of_strict_contact
+#check @Erdos151.Order67.ResidualCardinality.guarded_missed_le
+#print axioms Erdos151.Order67.ResidualCardinality.guarded_missed_le
+#check @Erdos151.Order67.ResidualCardinality.selected_missed_le
+#print axioms Erdos151.Order67.ResidualCardinality.selected_missed_le
+#check @Erdos151.Order67.ResidualCardinality.selected_missed_le_guarded
+#print axioms Erdos151.Order67.ResidualCardinality.selected_missed_le_guarded

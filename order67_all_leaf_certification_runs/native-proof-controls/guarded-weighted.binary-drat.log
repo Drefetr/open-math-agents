@@ -1,0 +1,8 @@
+c parsing input formula with 41 variables and 156 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c RUP check failed
+c failed at proof line 3 (modulo deletion errors)
+
+s NOT VERIFIED
+c verification time: 0.062 seconds

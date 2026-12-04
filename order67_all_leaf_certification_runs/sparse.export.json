@@ -1,0 +1,34 @@
+{
+  "profile": "unrestricted-fourteen-eight-spoke-highs",
+  "support_count_bound": null,
+  "normalized_first_support": 5462,
+  "native_formula": {
+    "variables": 61630,
+    "ordinary_clauses": 450376,
+    "native_cardinalities": 15686,
+    "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+    "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+    "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+  },
+  "encoding": "shared-binary-plus-sparse-residual-totalizers-v1",
+  "base_cnf_sha256": "60853064b74c669967ced832298328d1d8fd545593bcc91705afa67eed38273f",
+  "augmentation": {
+    "physical_nonempty_copies": 1006,
+    "total_nonempty_bound": 53,
+    "partitions": 576,
+    "added_bounds": 3328,
+    "physical_copy_list_sha256": "aebcb695429998fee6f3fb3fe432c59110e3998c435e36aa34fff9771a3ab299",
+    "partition_and_guard_map_sha256": "2ad220d04732f57eb8fa0253b2ac579aa12b184339b3e8aa4c3fe913fc8383f5",
+    "premise": "contacted + missed = total_nonempty <= 53",
+    "unguarded_implication": "contacted >= 53 - maximum implies missed <= maximum",
+    "guarded_implication": "guard implies contacted >= 54 - r, hence guard implies missed <= r - 1"
+  },
+  "cnf": {
+    "path": "unrestricted.cnf",
+    "variables": 2679958,
+    "clauses": 13074995,
+    "bytes": 320719437,
+    "sha256": "b12cf5a417ed1f63a110cbd598cb40d29d63f70c1f2ef883bfed2d5a1e237a64"
+  },
+  "export_seconds": 7.529558088000158
+}

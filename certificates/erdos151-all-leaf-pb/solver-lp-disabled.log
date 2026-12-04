@@ -1,0 +1,820 @@
+c RoundingSat 2
+c branch HEAD
+c commit d4edbf7
+c #variables 61630 #constraints 464286
+c #Conflicts:       1000 | #Constraints:     465285
+c #Conflicts:       2000 | #Constraints:     466285
+c INPROCESSING
+c #Conflicts:       3000 | #Constraints:     466141
+c #Conflicts:       4000 | #Constraints:     467141
+c INPROCESSING
+c #Conflicts:       5000 | #Constraints:     466552
+c #Conflicts:       6000 | #Constraints:     467552
+c INPROCESSING
+c #Conflicts:       7000 | #Constraints:     466563
+c #Conflicts:       8000 | #Constraints:     467563
+c #Conflicts:       9000 | #Constraints:     468563
+c INPROCESSING
+c #Conflicts:      10000 | #Constraints:     467262
+c #Conflicts:      11000 | #Constraints:     468262
+c #Conflicts:      12000 | #Constraints:     469262
+c INPROCESSING
+c #Conflicts:      13000 | #Constraints:     467728
+c #Conflicts:      14000 | #Constraints:     468728
+c #Conflicts:      15000 | #Constraints:     469728
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      16000 | #Constraints:     467976
+c #Conflicts:      17000 | #Constraints:     468976
+c #Conflicts:      18000 | #Constraints:     469976
+c INPROCESSING
+c #Conflicts:      19000 | #Constraints:     467983
+c #Conflicts:      20000 | #Constraints:     468983
+c #Conflicts:      21000 | #Constraints:     469983
+c INPROCESSING
+c #Conflicts:      22000 | #Constraints:     467782
+c #Conflicts:      23000 | #Constraints:     468782
+c #Conflicts:      24000 | #Constraints:     469782
+c #Conflicts:      25000 | #Constraints:     470782
+c INPROCESSING
+c #Conflicts:      26000 | #Constraints:     468375
+c #Conflicts:      27000 | #Constraints:     469375
+c #Conflicts:      28000 | #Constraints:     470375
+c #Conflicts:      29000 | #Constraints:     471375
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      30000 | #Constraints:     468783
+c #Conflicts:      31000 | #Constraints:     469783
+c #Conflicts:      32000 | #Constraints:     470783
+c #Conflicts:      33000 | #Constraints:     471783
+c INPROCESSING
+c #Conflicts:      34000 | #Constraints:     468988
+c #Conflicts:      35000 | #Constraints:     469988
+c #Conflicts:      36000 | #Constraints:     470988
+c #Conflicts:      37000 | #Constraints:     471988
+c INPROCESSING
+c #Conflicts:      38000 | #Constraints:     468990
+c #Conflicts:      39000 | #Constraints:     469990
+c #Conflicts:      40000 | #Constraints:     470990
+c #Conflicts:      41000 | #Constraints:     471990
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      42000 | #Constraints:     468784
+c #Conflicts:      43000 | #Constraints:     469784
+c #Conflicts:      44000 | #Constraints:     470784
+c #Conflicts:      45000 | #Constraints:     471784
+c #Conflicts:      46000 | #Constraints:     472784
+c INPROCESSING
+c #Conflicts:      47000 | #Constraints:     469382
+c #Conflicts:      48000 | #Constraints:     470382
+c #Conflicts:      49000 | #Constraints:     471382
+c #Conflicts:      50000 | #Constraints:     472382
+c #Conflicts:      51000 | #Constraints:     473382
+c INPROCESSING
+c #Conflicts:      52000 | #Constraints:     469799
+c #Conflicts:      53000 | #Constraints:     470799
+c #Conflicts:      54000 | #Constraints:     471799
+c #Conflicts:      55000 | #Constraints:     472799
+c #Conflicts:      56000 | #Constraints:     473799
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      57000 | #Constraints:     470002
+c #Conflicts:      58000 | #Constraints:     471002
+c #Conflicts:      59000 | #Constraints:     472002
+c #Conflicts:      60000 | #Constraints:     473002
+c #Conflicts:      61000 | #Constraints:     474002
+c INPROCESSING
+c #Conflicts:      62000 | #Constraints:     469996
+c #Conflicts:      63000 | #Constraints:     470996
+c #Conflicts:      64000 | #Constraints:     471996
+c #Conflicts:      65000 | #Constraints:     472996
+c #Conflicts:      66000 | #Constraints:     473996
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      67000 | #Constraints:     469794
+c #Conflicts:      68000 | #Constraints:     470794
+c #Conflicts:      69000 | #Constraints:     471794
+c #Conflicts:      70000 | #Constraints:     472794
+c #Conflicts:      71000 | #Constraints:     473794
+c #Conflicts:      72000 | #Constraints:     474794
+c INPROCESSING
+c #Conflicts:      73000 | #Constraints:     470408
+c #Conflicts:      74000 | #Constraints:     471408
+c #Conflicts:      75000 | #Constraints:     472408
+c #Conflicts:      76000 | #Constraints:     473408
+c #Conflicts:      77000 | #Constraints:     474408
+c #Conflicts:      78000 | #Constraints:     475408
+c INPROCESSING
+c #Conflicts:      79000 | #Constraints:     470807
+c #Conflicts:      80000 | #Constraints:     471807
+c #Conflicts:      81000 | #Constraints:     472807
+c #Conflicts:      82000 | #Constraints:     473807
+c #Conflicts:      83000 | #Constraints:     474807
+c #Conflicts:      84000 | #Constraints:     475807
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      85000 | #Constraints:     470997
+c #Conflicts:      86000 | #Constraints:     471997
+c #Conflicts:      87000 | #Constraints:     472997
+c #Conflicts:      88000 | #Constraints:     473997
+c #Conflicts:      89000 | #Constraints:     474997
+c #Conflicts:      90000 | #Constraints:     475997
+c INPROCESSING
+c #Conflicts:      91000 | #Constraints:     471013
+c #Conflicts:      92000 | #Constraints:     472013
+c #Conflicts:      93000 | #Constraints:     473013
+c #Conflicts:      94000 | #Constraints:     474013
+c #Conflicts:      95000 | #Constraints:     475013
+c #Conflicts:      96000 | #Constraints:     476013
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:      97000 | #Constraints:     470820
+c #Conflicts:      98000 | #Constraints:     471820
+c #Conflicts:      99000 | #Constraints:     472820
+c #Conflicts:     100000 | #Constraints:     473820
+c #Conflicts:     101000 | #Constraints:     474820
+c #Conflicts:     102000 | #Constraints:     475820
+c #Conflicts:     103000 | #Constraints:     476820
+c INPROCESSING
+c #Conflicts:     104000 | #Constraints:     471408
+c #Conflicts:     105000 | #Constraints:     472408
+c #Conflicts:     106000 | #Constraints:     473408
+c #Conflicts:     107000 | #Constraints:     474408
+c #Conflicts:     108000 | #Constraints:     475408
+c #Conflicts:     109000 | #Constraints:     476408
+c #Conflicts:     110000 | #Constraints:     477408
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     111000 | #Constraints:     471811
+c #Conflicts:     112000 | #Constraints:     472811
+c #Conflicts:     113000 | #Constraints:     473811
+c #Conflicts:     114000 | #Constraints:     474811
+c #Conflicts:     115000 | #Constraints:     475811
+c #Conflicts:     116000 | #Constraints:     476811
+c #Conflicts:     117000 | #Constraints:     477811
+c INPROCESSING
+c #Conflicts:     118000 | #Constraints:     472010
+c #Conflicts:     119000 | #Constraints:     473010
+c #Conflicts:     120000 | #Constraints:     474010
+c #Conflicts:     121000 | #Constraints:     475010
+c #Conflicts:     122000 | #Constraints:     476010
+c #Conflicts:     123000 | #Constraints:     477010
+c #Conflicts:     124000 | #Constraints:     478010
+c #Conflicts:     125000 | #Constraints:     479010
+c #Conflicts:     126000 | #Constraints:     480010
+c #Conflicts:     127000 | #Constraints:     481010
+c #Conflicts:     128000 | #Constraints:     482010
+c #Conflicts:     129000 | #Constraints:     483010
+c #Conflicts:     130000 | #Constraints:     484010
+c #Conflicts:     131000 | #Constraints:     485010
+c #Conflicts:     132000 | #Constraints:     486010
+c #Conflicts:     133000 | #Constraints:     487010
+c #Conflicts:     134000 | #Constraints:     488010
+c #Conflicts:     135000 | #Constraints:     489010
+c #Conflicts:     136000 | #Constraints:     490010
+c #Conflicts:     137000 | #Constraints:     491010
+c #Conflicts:     138000 | #Constraints:     492010
+c #Conflicts:     139000 | #Constraints:     493010
+c #Conflicts:     140000 | #Constraints:     494010
+c #Conflicts:     141000 | #Constraints:     495010
+c #Conflicts:     142000 | #Constraints:     496010
+c #Conflicts:     143000 | #Constraints:     497010
+c #Conflicts:     144000 | #Constraints:     498010
+c #Conflicts:     145000 | #Constraints:     499010
+c #Conflicts:     146000 | #Constraints:     500010
+c #Conflicts:     147000 | #Constraints:     501010
+c #Conflicts:     148000 | #Constraints:     502010
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     149000 | #Constraints:     483866
+c #Conflicts:     150000 | #Constraints:     484866
+c #Conflicts:     151000 | #Constraints:     485866
+c #Conflicts:     152000 | #Constraints:     486866
+c #Conflicts:     153000 | #Constraints:     487866
+c #Conflicts:     154000 | #Constraints:     488866
+c #Conflicts:     155000 | #Constraints:     489866
+c #Conflicts:     156000 | #Constraints:     490866
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     157000 | #Constraints:     478155
+c #Conflicts:     158000 | #Constraints:     479155
+c #Conflicts:     159000 | #Constraints:     480155
+c #Conflicts:     160000 | #Constraints:     481155
+c #Conflicts:     161000 | #Constraints:     482155
+c #Conflicts:     162000 | #Constraints:     483155
+c #Conflicts:     163000 | #Constraints:     484155
+c #Conflicts:     164000 | #Constraints:     485155
+c #Conflicts:     165000 | #Constraints:     486155
+c INPROCESSING
+c #Conflicts:     166000 | #Constraints:     476054
+c #Conflicts:     167000 | #Constraints:     477054
+c #Conflicts:     168000 | #Constraints:     478054
+c #Conflicts:     169000 | #Constraints:     479054
+c #Conflicts:     170000 | #Constraints:     480054
+c #Conflicts:     171000 | #Constraints:     481054
+c #Conflicts:     172000 | #Constraints:     482054
+c #Conflicts:     173000 | #Constraints:     483054
+c #Conflicts:     174000 | #Constraints:     484054
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     175000 | #Constraints:     475155
+c #Conflicts:     176000 | #Constraints:     476155
+c #Conflicts:     177000 | #Constraints:     477155
+c #Conflicts:     178000 | #Constraints:     478155
+c #Conflicts:     179000 | #Constraints:     479155
+c #Conflicts:     180000 | #Constraints:     480155
+c #Conflicts:     181000 | #Constraints:     481155
+c #Conflicts:     182000 | #Constraints:     482155
+c INPROCESSING
+c #Conflicts:     183000 | #Constraints:     473739
+c #Conflicts:     184000 | #Constraints:     474739
+c #Conflicts:     185000 | #Constraints:     475739
+c #Conflicts:     186000 | #Constraints:     476739
+c #Conflicts:     187000 | #Constraints:     477739
+c #Conflicts:     188000 | #Constraints:     478739
+c #Conflicts:     189000 | #Constraints:     479739
+c #Conflicts:     190000 | #Constraints:     480739
+c #Conflicts:     191000 | #Constraints:     481739
+c #Conflicts:     192000 | #Constraints:     482739
+c #Conflicts:     193000 | #Constraints:     483739
+c #Conflicts:     194000 | #Constraints:     484739
+c #Conflicts:     195000 | #Constraints:     485739
+c #Conflicts:     196000 | #Constraints:     486739
+c #Conflicts:     197000 | #Constraints:     487739
+c #Conflicts:     198000 | #Constraints:     488739
+c #Conflicts:     199000 | #Constraints:     489739
+c #Conflicts:     200000 | #Constraints:     490739
+c #Conflicts:     201000 | #Constraints:     491739
+c #Conflicts:     202000 | #Constraints:     492739
+c #Conflicts:     203000 | #Constraints:     493739
+c #Conflicts:     204000 | #Constraints:     494739
+c #Conflicts:     205000 | #Constraints:     495739
+c #Conflicts:     206000 | #Constraints:     496739
+c #Conflicts:     207000 | #Constraints:     497739
+c #Conflicts:     208000 | #Constraints:     498739
+c #Conflicts:     209000 | #Constraints:     499739
+c #Conflicts:     210000 | #Constraints:     500739
+c #Conflicts:     211000 | #Constraints:     501739
+c #Conflicts:     212000 | #Constraints:     502739
+c #Conflicts:     213000 | #Constraints:     503739
+c #Conflicts:     214000 | #Constraints:     504739
+c #Conflicts:     215000 | #Constraints:     505739
+c #Conflicts:     216000 | #Constraints:     506739
+c #Conflicts:     217000 | #Constraints:     507739
+c #Conflicts:     218000 | #Constraints:     508739
+c #Conflicts:     219000 | #Constraints:     509739
+c #Conflicts:     220000 | #Constraints:     510739
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     221000 | #Constraints:     488117
+c #Conflicts:     222000 | #Constraints:     489117
+c #Conflicts:     223000 | #Constraints:     490117
+c #Conflicts:     224000 | #Constraints:     491117
+c #Conflicts:     225000 | #Constraints:     492117
+c #Conflicts:     226000 | #Constraints:     493117
+c #Conflicts:     227000 | #Constraints:     494117
+c #Conflicts:     228000 | #Constraints:     495117
+c #Conflicts:     229000 | #Constraints:     496117
+c #Conflicts:     230000 | #Constraints:     497117
+c #Conflicts:     231000 | #Constraints:     498117
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     232000 | #Constraints:     482170
+c #Conflicts:     233000 | #Constraints:     483170
+c #Conflicts:     234000 | #Constraints:     484170
+c #Conflicts:     235000 | #Constraints:     485170
+c #Conflicts:     236000 | #Constraints:     486170
+c #Conflicts:     237000 | #Constraints:     487170
+c #Conflicts:     238000 | #Constraints:     488170
+c #Conflicts:     239000 | #Constraints:     489170
+c #Conflicts:     240000 | #Constraints:     490170
+c #Conflicts:     241000 | #Constraints:     491170
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     242000 | #Constraints:     478503
+c #Conflicts:     243000 | #Constraints:     479503
+c #Conflicts:     244000 | #Constraints:     480503
+c #Conflicts:     245000 | #Constraints:     481503
+c #Conflicts:     246000 | #Constraints:     482503
+c #Conflicts:     247000 | #Constraints:     483503
+c #Conflicts:     248000 | #Constraints:     484503
+c #Conflicts:     249000 | #Constraints:     485503
+c #Conflicts:     250000 | #Constraints:     486503
+c #Conflicts:     251000 | #Constraints:     487503
+c #Conflicts:     252000 | #Constraints:     488503
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     253000 | #Constraints:     476683
+c #Conflicts:     254000 | #Constraints:     477683
+c #Conflicts:     255000 | #Constraints:     478683
+c #Conflicts:     256000 | #Constraints:     479683
+c #Conflicts:     257000 | #Constraints:     480683
+c #Conflicts:     258000 | #Constraints:     481683
+c #Conflicts:     259000 | #Constraints:     482683
+c #Conflicts:     260000 | #Constraints:     483683
+c #Conflicts:     261000 | #Constraints:     484683
+c #Conflicts:     262000 | #Constraints:     485683
+c #Conflicts:     263000 | #Constraints:     486683
+c #Conflicts:     264000 | #Constraints:     487683
+c #Conflicts:     265000 | #Constraints:     488683
+c #Conflicts:     266000 | #Constraints:     489683
+c #Conflicts:     267000 | #Constraints:     490683
+c #Conflicts:     268000 | #Constraints:     491683
+c #Conflicts:     269000 | #Constraints:     492683
+c #Conflicts:     270000 | #Constraints:     493683
+c #Conflicts:     271000 | #Constraints:     494683
+c #Conflicts:     272000 | #Constraints:     495683
+c #Conflicts:     273000 | #Constraints:     496683
+c #Conflicts:     274000 | #Constraints:     497683
+c #Conflicts:     275000 | #Constraints:     498683
+c #Conflicts:     276000 | #Constraints:     499683
+c #Conflicts:     277000 | #Constraints:     500683
+c #Conflicts:     278000 | #Constraints:     501683
+c #Conflicts:     279000 | #Constraints:     502683
+c #Conflicts:     280000 | #Constraints:     503683
+c #Conflicts:     281000 | #Constraints:     504683
+c #Conflicts:     282000 | #Constraints:     505683
+c #Conflicts:     283000 | #Constraints:     506683
+c #Conflicts:     284000 | #Constraints:     507683
+c #Conflicts:     285000 | #Constraints:     508683
+c #Conflicts:     286000 | #Constraints:     509683
+c #Conflicts:     287000 | #Constraints:     510683
+c #Conflicts:     288000 | #Constraints:     511683
+c #Conflicts:     289000 | #Constraints:     512683
+c #Conflicts:     290000 | #Constraints:     513683
+c #Conflicts:     291000 | #Constraints:     514683
+c #Conflicts:     292000 | #Constraints:     515683
+c #Conflicts:     293000 | #Constraints:     516683
+c #Conflicts:     294000 | #Constraints:     517683
+c #Conflicts:     295000 | #Constraints:     518683
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     296000 | #Constraints:     492120
+c #Conflicts:     297000 | #Constraints:     493120
+c #Conflicts:     298000 | #Constraints:     494120
+c #Conflicts:     299000 | #Constraints:     495120
+c #Conflicts:     300000 | #Constraints:     496120
+c #Conflicts:     301000 | #Constraints:     497120
+c #Conflicts:     302000 | #Constraints:     498120
+c #Conflicts:     303000 | #Constraints:     499120
+c #Conflicts:     304000 | #Constraints:     500120
+c #Conflicts:     305000 | #Constraints:     501120
+c #Conflicts:     306000 | #Constraints:     502120
+c #Conflicts:     307000 | #Constraints:     503120
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     308000 | #Constraints:     484407
+c #Conflicts:     309000 | #Constraints:     485407
+c #Conflicts:     310000 | #Constraints:     486407
+c #Conflicts:     311000 | #Constraints:     487407
+c #Conflicts:     312000 | #Constraints:     488407
+c #Conflicts:     313000 | #Constraints:     489407
+c #Conflicts:     314000 | #Constraints:     490407
+c #Conflicts:     315000 | #Constraints:     491407
+c #Conflicts:     316000 | #Constraints:     492407
+c #Conflicts:     317000 | #Constraints:     493407
+c #Conflicts:     318000 | #Constraints:     494407
+c #Conflicts:     319000 | #Constraints:     495407
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     320000 | #Constraints:     480530
+c #Conflicts:     321000 | #Constraints:     481530
+c #Conflicts:     322000 | #Constraints:     482530
+c #Conflicts:     323000 | #Constraints:     483530
+c #Conflicts:     324000 | #Constraints:     484530
+c #Conflicts:     325000 | #Constraints:     485530
+c #Conflicts:     326000 | #Constraints:     486530
+c #Conflicts:     327000 | #Constraints:     487530
+c #Conflicts:     328000 | #Constraints:     488530
+c #Conflicts:     329000 | #Constraints:     489530
+c #Conflicts:     330000 | #Constraints:     490530
+c #Conflicts:     331000 | #Constraints:     491530
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     332000 | #Constraints:     478394
+c #Conflicts:     333000 | #Constraints:     479394
+c #Conflicts:     334000 | #Constraints:     480394
+c #Conflicts:     335000 | #Constraints:     481394
+c #Conflicts:     336000 | #Constraints:     482394
+c #Conflicts:     337000 | #Constraints:     483394
+c #Conflicts:     338000 | #Constraints:     484394
+c #Conflicts:     339000 | #Constraints:     485394
+c #Conflicts:     340000 | #Constraints:     486394
+c #Conflicts:     341000 | #Constraints:     487394
+c #Conflicts:     342000 | #Constraints:     488394
+c #Conflicts:     343000 | #Constraints:     489394
+c #Conflicts:     344000 | #Constraints:     490394
+c #Conflicts:     345000 | #Constraints:     491394
+c #Conflicts:     346000 | #Constraints:     492394
+c #Conflicts:     347000 | #Constraints:     493394
+c #Conflicts:     348000 | #Constraints:     494394
+c #Conflicts:     349000 | #Constraints:     495394
+c #Conflicts:     350000 | #Constraints:     496394
+c #Conflicts:     351000 | #Constraints:     497394
+c #Conflicts:     352000 | #Constraints:     498394
+c #Conflicts:     353000 | #Constraints:     499394
+c #Conflicts:     354000 | #Constraints:     500394
+c #Conflicts:     355000 | #Constraints:     501394
+c #Conflicts:     356000 | #Constraints:     502394
+c #Conflicts:     357000 | #Constraints:     503394
+c #Conflicts:     358000 | #Constraints:     504394
+c #Conflicts:     359000 | #Constraints:     505394
+c #Conflicts:     360000 | #Constraints:     506394
+c #Conflicts:     361000 | #Constraints:     507394
+c #Conflicts:     362000 | #Constraints:     508394
+c #Conflicts:     363000 | #Constraints:     509394
+c #Conflicts:     364000 | #Constraints:     510394
+c #Conflicts:     365000 | #Constraints:     511394
+c #Conflicts:     366000 | #Constraints:     512394
+c #Conflicts:     367000 | #Constraints:     513394
+c #Conflicts:     368000 | #Constraints:     514394
+c #Conflicts:     369000 | #Constraints:     515394
+c #Conflicts:     370000 | #Constraints:     516394
+c #Conflicts:     371000 | #Constraints:     517394
+c #Conflicts:     372000 | #Constraints:     518394
+c #Conflicts:     373000 | #Constraints:     519394
+c #Conflicts:     374000 | #Constraints:     520394
+c #Conflicts:     375000 | #Constraints:     521394
+c #Conflicts:     376000 | #Constraints:     522394
+c #Conflicts:     377000 | #Constraints:     523394
+c #Conflicts:     378000 | #Constraints:     524394
+c #Conflicts:     379000 | #Constraints:     525394
+c #Conflicts:     380000 | #Constraints:     526394
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     381000 | #Constraints:     495094
+c #Conflicts:     382000 | #Constraints:     496094
+c #Conflicts:     383000 | #Constraints:     497094
+c #Conflicts:     384000 | #Constraints:     498094
+c #Conflicts:     385000 | #Constraints:     499094
+c #Conflicts:     386000 | #Constraints:     500094
+c #Conflicts:     387000 | #Constraints:     501094
+c #Conflicts:     388000 | #Constraints:     502094
+c #Conflicts:     389000 | #Constraints:     503094
+c #Conflicts:     390000 | #Constraints:     504094
+c #Conflicts:     391000 | #Constraints:     505094
+c #Conflicts:     392000 | #Constraints:     506094
+c #Conflicts:     393000 | #Constraints:     507094
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     394000 | #Constraints:     485789
+c #Conflicts:     395000 | #Constraints:     486789
+c #Conflicts:     396000 | #Constraints:     487789
+c #Conflicts:     397000 | #Constraints:     488789
+c #Conflicts:     398000 | #Constraints:     489789
+c #Conflicts:     399000 | #Constraints:     490789
+c #Conflicts:     400000 | #Constraints:     491789
+c #Conflicts:     401000 | #Constraints:     492789
+c #Conflicts:     402000 | #Constraints:     493789
+c #Conflicts:     403000 | #Constraints:     494789
+c #Conflicts:     404000 | #Constraints:     495789
+c #Conflicts:     405000 | #Constraints:     496789
+c #Conflicts:     406000 | #Constraints:     497789
+c #Conflicts:     407000 | #Constraints:     498789
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     408000 | #Constraints:     480260
+c #Conflicts:     409000 | #Constraints:     481260
+c #Conflicts:     410000 | #Constraints:     482260
+c #Conflicts:     411000 | #Constraints:     483260
+c #Conflicts:     412000 | #Constraints:     484260
+c #Conflicts:     413000 | #Constraints:     485260
+c #Conflicts:     414000 | #Constraints:     486260
+c #Conflicts:     415000 | #Constraints:     487260
+c #Conflicts:     416000 | #Constraints:     488260
+c #Conflicts:     417000 | #Constraints:     489260
+c #Conflicts:     418000 | #Constraints:     490260
+c #Conflicts:     419000 | #Constraints:     491260
+c #Conflicts:     420000 | #Constraints:     492260
+c #Conflicts:     421000 | #Constraints:     493260
+c #Conflicts:     422000 | #Constraints:     494260
+c #Conflicts:     423000 | #Constraints:     495260
+c #Conflicts:     424000 | #Constraints:     496260
+c #Conflicts:     425000 | #Constraints:     497260
+c #Conflicts:     426000 | #Constraints:     498260
+c #Conflicts:     427000 | #Constraints:     499260
+c #Conflicts:     428000 | #Constraints:     500260
+c #Conflicts:     429000 | #Constraints:     501260
+c #Conflicts:     430000 | #Constraints:     502260
+c #Conflicts:     431000 | #Constraints:     503260
+c #Conflicts:     432000 | #Constraints:     504260
+c #Conflicts:     433000 | #Constraints:     505260
+c #Conflicts:     434000 | #Constraints:     506260
+c #Conflicts:     435000 | #Constraints:     507260
+c #Conflicts:     436000 | #Constraints:     508260
+c #Conflicts:     437000 | #Constraints:     509260
+c #Conflicts:     438000 | #Constraints:     510260
+c #Conflicts:     439000 | #Constraints:     511260
+c #Conflicts:     440000 | #Constraints:     512260
+c #Conflicts:     441000 | #Constraints:     513260
+c #Conflicts:     442000 | #Constraints:     514260
+c #Conflicts:     443000 | #Constraints:     515260
+c #Conflicts:     444000 | #Constraints:     516260
+c #Conflicts:     445000 | #Constraints:     517260
+c #Conflicts:     446000 | #Constraints:     518260
+c #Conflicts:     447000 | #Constraints:     519260
+c #Conflicts:     448000 | #Constraints:     520260
+c #Conflicts:     449000 | #Constraints:     521260
+c #Conflicts:     450000 | #Constraints:     522260
+c #Conflicts:     451000 | #Constraints:     523260
+c #Conflicts:     452000 | #Constraints:     524260
+c #Conflicts:     453000 | #Constraints:     525260
+c #Conflicts:     454000 | #Constraints:     526260
+c #Conflicts:     455000 | #Constraints:     527260
+c #Conflicts:     456000 | #Constraints:     528260
+c #Conflicts:     457000 | #Constraints:     529260
+c #Conflicts:     458000 | #Constraints:     530260
+c #Conflicts:     459000 | #Constraints:     531260
+c #Conflicts:     460000 | #Constraints:     532260
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     461000 | #Constraints:     498438
+c #Conflicts:     462000 | #Constraints:     499438
+c #Conflicts:     463000 | #Constraints:     500438
+c #Conflicts:     464000 | #Constraints:     501438
+c #Conflicts:     465000 | #Constraints:     502438
+c #Conflicts:     466000 | #Constraints:     503438
+c #Conflicts:     467000 | #Constraints:     504438
+c #Conflicts:     468000 | #Constraints:     505438
+c #Conflicts:     469000 | #Constraints:     506438
+c #Conflicts:     470000 | #Constraints:     507438
+c #Conflicts:     471000 | #Constraints:     508438
+c #Conflicts:     472000 | #Constraints:     509438
+c #Conflicts:     473000 | #Constraints:     510438
+c #Conflicts:     474000 | #Constraints:     511438
+c #Conflicts:     475000 | #Constraints:     512438
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     476000 | #Constraints:     488498
+c #Conflicts:     477000 | #Constraints:     489498
+c #Conflicts:     478000 | #Constraints:     490498
+c #Conflicts:     479000 | #Constraints:     491498
+c #Conflicts:     480000 | #Constraints:     492498
+c #Conflicts:     481000 | #Constraints:     493498
+c #Conflicts:     482000 | #Constraints:     494498
+c #Conflicts:     483000 | #Constraints:     495498
+c #Conflicts:     484000 | #Constraints:     496498
+c #Conflicts:     485000 | #Constraints:     497498
+c #Conflicts:     486000 | #Constraints:     498498
+c #Conflicts:     487000 | #Constraints:     499498
+c #Conflicts:     488000 | #Constraints:     500498
+c #Conflicts:     489000 | #Constraints:     501498
+c #Conflicts:     490000 | #Constraints:     502498
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     491000 | #Constraints:     483384
+c #Conflicts:     492000 | #Constraints:     484384
+c #Conflicts:     493000 | #Constraints:     485384
+c #Conflicts:     494000 | #Constraints:     486384
+c #Conflicts:     495000 | #Constraints:     487384
+c #Conflicts:     496000 | #Constraints:     488384
+c #Conflicts:     497000 | #Constraints:     489384
+c #Conflicts:     498000 | #Constraints:     490384
+c #Conflicts:     499000 | #Constraints:     491384
+c #Conflicts:     500000 | #Constraints:     492384
+c #Conflicts:     501000 | #Constraints:     493384
+c #Conflicts:     502000 | #Constraints:     494384
+c #Conflicts:     503000 | #Constraints:     495384
+c #Conflicts:     504000 | #Constraints:     496384
+c #Conflicts:     505000 | #Constraints:     497384
+c #Conflicts:     506000 | #Constraints:     498384
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     507000 | #Constraints:     481580
+c #Conflicts:     508000 | #Constraints:     482580
+c #Conflicts:     509000 | #Constraints:     483580
+c #Conflicts:     510000 | #Constraints:     484580
+c #Conflicts:     511000 | #Constraints:     485580
+c #Conflicts:     512000 | #Constraints:     486580
+c #Conflicts:     513000 | #Constraints:     487580
+c #Conflicts:     514000 | #Constraints:     488580
+c #Conflicts:     515000 | #Constraints:     489580
+c #Conflicts:     516000 | #Constraints:     490580
+c #Conflicts:     517000 | #Constraints:     491580
+c #Conflicts:     518000 | #Constraints:     492580
+c #Conflicts:     519000 | #Constraints:     493580
+c #Conflicts:     520000 | #Constraints:     494580
+c #Conflicts:     521000 | #Constraints:     495580
+c #Conflicts:     522000 | #Constraints:     496580
+c #Conflicts:     523000 | #Constraints:     497580
+c #Conflicts:     524000 | #Constraints:     498580
+c #Conflicts:     525000 | #Constraints:     499580
+c #Conflicts:     526000 | #Constraints:     500580
+c #Conflicts:     527000 | #Constraints:     501580
+c #Conflicts:     528000 | #Constraints:     502580
+c #Conflicts:     529000 | #Constraints:     503580
+c #Conflicts:     530000 | #Constraints:     504580
+c #Conflicts:     531000 | #Constraints:     505580
+c #Conflicts:     532000 | #Constraints:     506580
+c #Conflicts:     533000 | #Constraints:     507580
+c #Conflicts:     534000 | #Constraints:     508580
+c #Conflicts:     535000 | #Constraints:     509580
+c #Conflicts:     536000 | #Constraints:     510580
+c #Conflicts:     537000 | #Constraints:     511580
+c #Conflicts:     538000 | #Constraints:     512580
+c #Conflicts:     539000 | #Constraints:     513580
+c #Conflicts:     540000 | #Constraints:     514580
+c #Conflicts:     541000 | #Constraints:     515580
+c #Conflicts:     542000 | #Constraints:     516580
+c #Conflicts:     543000 | #Constraints:     517580
+c #Conflicts:     544000 | #Constraints:     518580
+c #Conflicts:     545000 | #Constraints:     519580
+c #Conflicts:     546000 | #Constraints:     520580
+c #Conflicts:     547000 | #Constraints:     521580
+c #Conflicts:     548000 | #Constraints:     522580
+c #Conflicts:     549000 | #Constraints:     523580
+c #Conflicts:     550000 | #Constraints:     524580
+c #Conflicts:     551000 | #Constraints:     525580
+c #Conflicts:     552000 | #Constraints:     526580
+c #Conflicts:     553000 | #Constraints:     527580
+c #Conflicts:     554000 | #Constraints:     528580
+c #Conflicts:     555000 | #Constraints:     529580
+c #Conflicts:     556000 | #Constraints:     530580
+c #Conflicts:     557000 | #Constraints:     531580
+c #Conflicts:     558000 | #Constraints:     532580
+c #Conflicts:     559000 | #Constraints:     533580
+c #Conflicts:     560000 | #Constraints:     534580
+c #Conflicts:     561000 | #Constraints:     535580
+c #Conflicts:     562000 | #Constraints:     536580
+c #Conflicts:     563000 | #Constraints:     537580
+c #Conflicts:     564000 | #Constraints:     538580
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     565000 | #Constraints:     501144
+c #Conflicts:     566000 | #Constraints:     502144
+c #Conflicts:     567000 | #Constraints:     503144
+c #Conflicts:     568000 | #Constraints:     504144
+c #Conflicts:     569000 | #Constraints:     505144
+c #Conflicts:     570000 | #Constraints:     506144
+c #Conflicts:     571000 | #Constraints:     507144
+c #Conflicts:     572000 | #Constraints:     508144
+c #Conflicts:     573000 | #Constraints:     509144
+c #Conflicts:     574000 | #Constraints:     510144
+c #Conflicts:     575000 | #Constraints:     511144
+c #Conflicts:     576000 | #Constraints:     512144
+c #Conflicts:     577000 | #Constraints:     513144
+c #Conflicts:     578000 | #Constraints:     514144
+c #Conflicts:     579000 | #Constraints:     515144
+c #Conflicts:     580000 | #Constraints:     516144
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     581000 | #Constraints:     489807
+c #Conflicts:     582000 | #Constraints:     490807
+c #Conflicts:     583000 | #Constraints:     491807
+c #Conflicts:     584000 | #Constraints:     492807
+c #Conflicts:     585000 | #Constraints:     493807
+c #Conflicts:     586000 | #Constraints:     494807
+c #Conflicts:     587000 | #Constraints:     495807
+c #Conflicts:     588000 | #Constraints:     496807
+c #Conflicts:     589000 | #Constraints:     497807
+c #Conflicts:     590000 | #Constraints:     498807
+c #Conflicts:     591000 | #Constraints:     499807
+c #Conflicts:     592000 | #Constraints:     500807
+c #Conflicts:     593000 | #Constraints:     501807
+c #Conflicts:     594000 | #Constraints:     502807
+c #Conflicts:     595000 | #Constraints:     503807
+c #Conflicts:     596000 | #Constraints:     504807
+c #Conflicts:     597000 | #Constraints:     505807
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     598000 | #Constraints:     484637
+c #Conflicts:     599000 | #Constraints:     485637
+c #Conflicts:     600000 | #Constraints:     486637
+c #Conflicts:     601000 | #Constraints:     487637
+c #Conflicts:     602000 | #Constraints:     488637
+c #Conflicts:     603000 | #Constraints:     489637
+c #Conflicts:     604000 | #Constraints:     490637
+c #Conflicts:     605000 | #Constraints:     491637
+c #Conflicts:     606000 | #Constraints:     492637
+c #Conflicts:     607000 | #Constraints:     493637
+c #Conflicts:     608000 | #Constraints:     494637
+c #Conflicts:     609000 | #Constraints:     495637
+c #Conflicts:     610000 | #Constraints:     496637
+c #Conflicts:     611000 | #Constraints:     497637
+c #Conflicts:     612000 | #Constraints:     498637
+c #Conflicts:     613000 | #Constraints:     499637
+c #Conflicts:     614000 | #Constraints:     500637
+c #Conflicts:     615000 | #Constraints:     501637
+c INPROCESSING
+c GARBAGE COLLECT
+c #Conflicts:     616000 | #Constraints:     482946
+c #Conflicts:     617000 | #Constraints:     483946
+c #Conflicts:     618000 | #Constraints:     484946
+c #Conflicts:     619000 | #Constraints:     485946
+c #Conflicts:     620000 | #Constraints:     486946
+c #Conflicts:     621000 | #Constraints:     487946
+c #Conflicts:     622000 | #Constraints:     488946
+c #Conflicts:     623000 | #Constraints:     489946
+c #Conflicts:     624000 | #Constraints:     490946
+c #Conflicts:     625000 | #Constraints:     491946
+c #Conflicts:     626000 | #Constraints:     492946
+c #Conflicts:     627000 | #Constraints:     493946
+c #Conflicts:     628000 | #Constraints:     494946
+c #Conflicts:     629000 | #Constraints:     495946
+c #Conflicts:     630000 | #Constraints:     496946
+c #Conflicts:     631000 | #Constraints:     497946
+c #Conflicts:     632000 | #Constraints:     498946
+c #Conflicts:     633000 | #Constraints:     499946
+c #Conflicts:     634000 | #Constraints:     500946
+c #Conflicts:     635000 | #Constraints:     501946
+c #Conflicts:     636000 | #Constraints:     502946
+c #Conflicts:     637000 | #Constraints:     503946
+c #Conflicts:     638000 | #Constraints:     504946
+c #Conflicts:     639000 | #Constraints:     505946
+c #Conflicts:     640000 | #Constraints:     506946
+c #Conflicts:     641000 | #Constraints:     507946
+c #Conflicts:     642000 | #Constraints:     508946
+c #Conflicts:     643000 | #Constraints:     509946
+c #Conflicts:     644000 | #Constraints:     510946
+c #Conflicts:     645000 | #Constraints:     511946
+c #Conflicts:     646000 | #Constraints:     512946
+c #Conflicts:     647000 | #Constraints:     513946
+c #Conflicts:     648000 | #Constraints:     514946
+c #Conflicts:     649000 | #Constraints:     515946
+c cpu time 900.004 s
+c deterministic time 96669503846 9.67e+10
+c optimization time 66.0968 s
+c total solve time 832.236 s
+c core-guided solve time 0 s
+c propagation time 687.139 s
+c conflict analysis time 192.224 s
+c propagations 770438697
+c resolve steps 19422463
+c decisions 2257762
+c conflicts 649212
+c restarts 1402
+c inprocessing phases 50
+c input clauses 448811
+c input cardinalities 1742
+c input general constraints 13733
+c input average constraint length 10.28
+c input average constraint degree 3.75
+c learned clauses 595934
+c learned cardinalities 571
+c learned general constraints 52706
+c learned average constraint length 300.07
+c learned average constraint degree 18870.39
+c watched constraints 51419
+c counting constraints 15020
+c gcd simplifications 810
+c detected cardinalities 7
+c weakened non-implied lits 6558960
+c weakened non-implying lits 4475
+c original variables 61630
+c clausal propagations 751155929
+c cardinality propagations 1525673
+c watched propagations 2958270
+c counting propagations 14173296
+c watch lookups 6960974372
+c watch backjump lookups 3242105959
+c watch checks 82567253192
+c propagation checks 1857428144
+c constraint additions 495705513
+c trail pops 773340206
+c formula constraints 464286
+c learned constraints 649211
+c bound constraints 0
+c core-guided constraints 0
+c encountered formula constraints 16673299
+c encountered learned constraints 3398376
+c encountered bound constraints 0
+c encountered core-guided constraints 0
+c LP total time 0 s
+c LP solve time 0 s
+c LP constraints added 0
+c LP constraints removed 0
+c LP pivots internal 0
+c LP pivots root 0
+c LP calls 0
+c LP optimalities 0
+c LP no pivot count 0
+c LP infeasibilities 0
+c LP valid Farkas constraints 0
+c LP learned Farkas constraints 0
+c LP basis resets 0
+c LP cycling count 0
+c LP singular count 0
+c LP no primal count 0
+c LP no farkas count 0
+c LP other issue count 0
+c LP Gomory cuts 0
+c LP learned cuts 0
+c LP deleted cuts 0
+c LP encountered Gomory constraints 0
+c LP encountered Farkas constraints 0
+c LP encountered learned Farkas constraints 0
+c CG auxiliary variables introduced 0
+c CG solutions found 0
+c CG cores constructed 0
+c CG core cardinality constraints returned 0
+c CG unit cores 0
+c CG single cores 0
+c CG blocks removed during cardinality reduction 0
+c CG first core best 0
+c CG decision core best 0
+c CG core reduction tie 0
+c CG core degree average 0.00
+c CG core slack average 0.00
+c CG core upper bound improvements 0
+s TIMELIMIT
+c time limit reached.

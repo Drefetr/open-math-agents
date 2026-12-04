@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Order67AllLeafCNF.py",
+    "sha256": "247801fb77494e509a9772316efc472c06d06503a14d4576048c71d7c4037e12",
+    "bytes": 13329
+  },
+  {
+    "path": "Order67AllLeafOPB.py",
+    "sha256": "c6f2d8ef9dd3eb0bd5b6c1cbf3f99d3cd1235705b903ababc2fc6a96aa1e4d00",
+    "bytes": 7821
+  },
+  {
+    "path": "Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py",
+    "sha256": "85b3146678cb5cfe19b1dfa655497da10f31e9f3fd39b644bced948777e3906b",
+    "bytes": 7909
+  },
+  {
+    "path": "Order67FourteenHighTwelveAllLeafExact.py",
+    "sha256": "d47382dd3054e92d794898bd3b0852ab56ab8b467e922e70c98966b7ad7a7af2",
+    "bytes": 1725
+  },
+  {
+    "path": "Order67FourteenHighTwelveAllLeafPrivatePairs.py",
+    "sha256": "1c14e4fc91ff653cf8e8038caa60e13567cf9f52e5407c74b1627842d9f88804",
+    "bytes": 8031
+  },
+  {
+    "path": "Order67FourteenHighTwelveAllLeafSupports.py",
+    "sha256": "59840aac378418ea5da3d2ed1062ccccee4955680b4b04995bed17a113e10c29",
+    "bytes": 4336
+  },
+  {
+    "path": "Order67FourteenHighTwelveFourSupports.py",
+    "sha256": "62bc2e851d876b80502ba1e4310bd44987bae319b7fe9abd24232b17bc07b2c4",
+    "bytes": 18622
+  },
+  {
+    "path": "Order67TerminalScreen.py",
+    "sha256": "5aba9adcdfdf98d3648c4dd4df745bfed793d7237aa65ef5ecf93d999e51a3d9",
+    "bytes": 8205
+  }
+]

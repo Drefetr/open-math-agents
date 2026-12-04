@@ -1,0 +1,45 @@
+{
+  "attempt": "lp-enabled-600-second-wall-limit",
+  "checked_research_formula_certificate": false,
+  "checker_invoked_on_this_partial_proof": false,
+  "checker_not_run_reason": "Hard wall deadline stopped the solver; partial proof has no UNSAT conclusion or end marker and ends within a derivation line.",
+  "command": [
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/roundingsat-static",
+    "--lp=1",
+    "--verbosity=2",
+    "--time-limit=600",
+    "--proof-log=/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/unrestricted-lp.pbp",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/unrestricted.opb"
+  ],
+  "elapsed_seconds": 600.0523258269995,
+  "exit_code": null,
+  "input": {
+    "bytes": 45664556,
+    "filename": "unrestricted.opb",
+    "sha256": "c98071e545e95497c15983e93c15571b57b3d0cef2f721546a77d01f2c433229"
+  },
+  "limit": {
+    "solver_internal_time_limit_seconds": 600,
+    "type": "Python subprocess.run timeout with process killed at wall deadline",
+    "wall_seconds": 600
+  },
+  "log": {
+    "bytes": 342,
+    "filename": "solver-lp-enabled.log",
+    "sha256": "8f43519f7582809bdeea0c62fe37e5fb5693eac8269f510b4b2163cedd7191ea"
+  },
+  "native_lp_initialization_observed": true,
+  "partial_proof_bytes": 2441216,
+  "partial_proof_filename": "unrestricted-lp.pbp",
+  "partial_proof_in_repository": false,
+  "partial_proof_sha256": "186ae5a4ed82a66f189ec1b4a25c56491cac5b77ef4ab01520c4668eb3691049",
+  "proof_status": "incomplete-no-conclusion-or-end-marker-not-a-certificate",
+  "proof_tail": "+ x991 + x976 + x951 + x779 + x1024 + x1428 + x1406 + x1383 + x1276 + x1368 + x1358 + x1335 + x1320 + x1297 + s \np 8 293325 + 291747 + s \np 474566 293235 + 293224 + s \np 474566 291652 + 291648 + s 8 + s 474568 + s 474567 + s 474096 + s 474563 + s 474333 + s \np 474227 172075 + 173009 + s 474475 + s 291762 + s 291760 + s 291743 + s 291724 + s 291721 + s 291717 + s 291708 + s 291704 + s 291685 + s 291682 + s 291651 + s 291563 + s 291558 + s 291555 + s 291548 + s 291534 + s 291532 + s 291530 + s 291527 + s 2915",
+  "result": "WALL_TIMEOUT",
+  "solver": {
+    "binary_sha256": "cf115250c7539000b39b950d53ddf9d1dfd4ca0d004caf52038a116e7efe3ed5",
+    "source_commit": "d4edbf7908a9bb951fd181940919e0f3ac7ab1ee"
+  },
+  "started_utc": "2026-12-03T20:03:00.509223+00:00",
+  "wall_timeout": true
+}

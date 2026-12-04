@@ -1,0 +1,25 @@
+c LRAT-TRIM Version 0.2.1-rc3 trims LRAT proofs
+c Copyright (c) 2023-2026 A. Biere, F. Pollitt, Univ. Freiburg
+c reading CNF and LRAT files and writing LRAT file
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.cnf'
+c found 'p cnf 56 94' header
+c parsed CNF with 94 added clauses
+c parsing original CNF took 0.00 seconds and needed 20 MB memory
+c reading proof from '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.lrat'
+c parsed original proof with 7 added and 3 deleted clauses
+c parsing original proof took 0.00 seconds and needed 20 MB memory
+c trimmed 94 original clauses in CNF to 51 clauses 54%
+c trimmed 7 added clauses in original proof to 7 clauses 100%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.00 seconds
+c writing proof to '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.trimmed.lrat'
+c trimmed 655 bytes to 345 bytes 53%
+c writing proof took 0.00 seconds
+s VERIFIED
+c checked 7 clauses 4752 per second
+c resolved 108 clauses 15.43 per checked clause
+c assigned 104 literals 14.86 per checked clause
+c maximum-resident-set-size of 20 MB
+c process-time of 0.00 seconds (442.25 %)
+c wall-clock-time of 0.00 seconds

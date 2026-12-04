@@ -1,0 +1,25 @@
+c LRAT-TRIM Version 0.2.1-rc3 trims LRAT proofs
+c Copyright (c) 2023-2026 A. Biere, F. Pollitt, Univ. Freiburg
+c reading CNF and LRAT files and writing LRAT file
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.cnf'
+c found 'p cnf 36 49' header
+c parsed CNF with 49 added clauses
+c parsing original CNF took 0.00 seconds and needed 20 MB memory
+c reading proof from '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.lrat'
+c parsed original proof with 27 added and 19 deleted clauses
+c parsing original proof took 0.00 seconds and needed 20 MB memory
+c trimmed 49 original clauses in CNF to 49 clauses 100%
+c trimmed 27 added clauses in original proof to 27 clauses 100%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.00 seconds
+c writing proof to '/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.trimmed.lrat'
+c trimmed 2277 bytes 2.2 KB to 921 bytes 40%
+c writing proof took 0.00 seconds
+s VERIFIED
+c checked 27 clauses 9401 per second
+c resolved 585 clauses 21.67 per checked clause
+c assigned 630 literals 23.33 per checked clause
+c maximum-resident-set-size of 20 MB
+c process-time of 0.00 seconds (277.75 %)
+c wall-clock-time of 0.00 seconds

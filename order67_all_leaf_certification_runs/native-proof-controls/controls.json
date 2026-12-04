@@ -1,0 +1,278 @@
+{
+  "scope": "small controls only; no full unrestricted native proof run",
+  "python_sat": "1.9.dev25",
+  "source_sha256": "45d834306e21740b5bae0d797e55eaa78b451c05c9db70c4f6bfaf7addf93df0",
+  "tools": {
+    "drat_trim": {
+      "path": "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+      "sha256": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74"
+    },
+    "lrat_trim": {
+      "path": "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/lrat-trim/lrat-trim",
+      "sha256": "25aba17f91972d914c06cb3c254313a1ebe0e4134ea0a9619f9bc0d87416eb80"
+    },
+    "lean_checker": {
+      "path": "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/seven-spoke-checker-build/checker",
+      "sha256": "eb640814fc9252a32342a7bcfc61a4872902aa56e747f7bef2fd7a3edbd057e9"
+    }
+  },
+  "controls": [
+    {
+      "name": "opposed-thresholds",
+      "native_satisfiable": false,
+      "native_seconds": 0.0001289120000000088,
+      "native_stats": {
+        "restarts": 1,
+        "conflicts": 20,
+        "decisions": 20,
+        "propagations": 68
+      },
+      "native_variables": 7,
+      "native_cardinalities": 2,
+      "ordinary_clauses": 0,
+      "encoding": {
+        "name": "pysat-seqcounter",
+        "variables": 31,
+        "clauses": 50,
+        "cnf_sha256": "980b1bfa9c61c206f72d409114215bda60e6f0545f37b232d519f1b70ddd7007",
+        "cnf_bytes": 479,
+        "drup_lines": 34,
+        "drup_sha256": "f779be8bda94ab03cf7b8ace8a18bc6252ecd40773262665ee5a61e6527de626",
+        "drup_bytes": 279
+      },
+      "drat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.drup",
+          "-U",
+          "-L",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.3326173790001121,
+        "log": "opposed-thresholds.drat-trim.log",
+        "log_sha256": "ed9f9be68c4266ffe7a6275704df4e84b964feebe23f19efcb1693a98351d180"
+      },
+      "lrat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/lrat-trim/lrat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.lrat",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.trimmed.lrat"
+        ],
+        "returncode": 20,
+        "wall_seconds": 0.002803777000735863,
+        "log": "opposed-thresholds.lrat-trim.log",
+        "log_sha256": "8eacf96f7647fc5b932d52d304ceba20022ce3bd58a153af271e0e7a8fcfb473"
+      },
+      "lean": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/seven-spoke-checker-build/checker",
+          "--pair",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.trimmed.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.01368146799995884,
+        "log": "opposed-thresholds.lean.log",
+        "log_sha256": "de3bc6394e5f7133b7a902856f1fd9089602b9bdfe4277b0a50f35a12e21b015"
+      },
+      "checked_control_refutation": true,
+      "normalized_lrat_sha256": "148edca29e4f8d5b4ba7192626291c6e719c8d4c5cce327f881303a0f7dc108f",
+      "normalized_lrat_bytes": 591,
+      "binary_comparison": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.binary.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/opposed-thresholds.drup",
+          "-U"
+        ],
+        "returncode": 1,
+        "wall_seconds": 0.28512590199989063,
+        "log": "opposed-thresholds.binary-drat.log",
+        "log_sha256": "148583bbee57c16ac6b14526464f01f4571a36473aee2309be73d74ee9512aee",
+        "variables": 31,
+        "clauses": 114,
+        "cnf_sha256": "d91d0aa8feae3ef69ebcebd0d7a67f92c5c6ac46231a00834821d831e2b1191d",
+        "verified": false
+      }
+    },
+    {
+      "name": "pigeonhole-five-four",
+      "native_satisfiable": false,
+      "native_seconds": 0.00014765899999999443,
+      "native_stats": {
+        "restarts": 1,
+        "conflicts": 27,
+        "decisions": 34,
+        "propagations": 289
+      },
+      "native_variables": 20,
+      "native_cardinalities": 4,
+      "ordinary_clauses": 5,
+      "encoding": {
+        "name": "pysat-seqcounter",
+        "variables": 36,
+        "clauses": 49,
+        "cnf_sha256": "da24808258f15c0feca6fabfdfcd158000de628646e23e3c8258604f01645a02",
+        "cnf_bytes": 471,
+        "drup_lines": 42,
+        "drup_sha256": "eb1e9cded187e43eaa1624b81581adddf8046497043460ac94f3154bc9c90fc6",
+        "drup_bytes": 542
+      },
+      "drat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.drup",
+          "-U",
+          "-L",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.401760878999994,
+        "log": "pigeonhole-five-four.drat-trim.log",
+        "log_sha256": "59ca61f92d18448732baee933522f361ec1d4a791c233f77280a31b99470737f"
+      },
+      "lrat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/lrat-trim/lrat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.lrat",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.trimmed.lrat"
+        ],
+        "returncode": 20,
+        "wall_seconds": 0.0036223830002199975,
+        "log": "pigeonhole-five-four.lrat-trim.log",
+        "log_sha256": "b83435eeceeb42406ac477d54169951ff1ee26689f90b1b269cd1532aac61b78"
+      },
+      "lean": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/seven-spoke-checker-build/checker",
+          "--pair",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.trimmed.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.009535203999803343,
+        "log": "pigeonhole-five-four.lean.log",
+        "log_sha256": "de3bc6394e5f7133b7a902856f1fd9089602b9bdfe4277b0a50f35a12e21b015"
+      },
+      "checked_control_refutation": true,
+      "normalized_lrat_sha256": "5694035a7e7c6078142ddcee12580ce7ae4dc1e12f67258d40e085ad30a5cd8f",
+      "normalized_lrat_bytes": 921,
+      "binary_comparison": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.binary.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/pigeonhole-five-four.drup",
+          "-U"
+        ],
+        "returncode": 1,
+        "wall_seconds": 0.2930922670002474,
+        "log": "pigeonhole-five-four.binary-drat.log",
+        "log_sha256": "a3fa79e2e08edf004fabb89d3631fb177100cb550afaa51567b99b7c04d34a91",
+        "variables": 52,
+        "clauses": 153,
+        "cnf_sha256": "6b4db3db02e868898a197dc4085726d79277dd008262b2a5f61ffa447d2caa08",
+        "verified": false
+      }
+    },
+    {
+      "name": "guarded-weighted",
+      "native_satisfiable": false,
+      "native_seconds": 0.00011385699999999499,
+      "native_stats": {
+        "restarts": 1,
+        "conflicts": 7,
+        "decisions": 8,
+        "propagations": 21
+      },
+      "native_variables": 6,
+      "native_cardinalities": 4,
+      "ordinary_clauses": 1,
+      "encoding": {
+        "name": "pysat-seqcounter",
+        "variables": 56,
+        "clauses": 94,
+        "cnf_sha256": "e2ea32ce0dab9108e5617189c22cb28e31bda417e40f803de5ed7a294c522b95",
+        "cnf_bytes": 924,
+        "drup_lines": 7,
+        "drup_sha256": "58e608fa2989fc1a01887e6eb8519715fc0a468532c8f7b8ccc50d0253d8574d",
+        "drup_bytes": 37
+      },
+      "drat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.drup",
+          "-U",
+          "-L",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.08240839199970651,
+        "log": "guarded-weighted.drat-trim.log",
+        "log_sha256": "110df4da2e3a91c3031153591d6037f4996418f893420469f7a0756b54e9e065"
+      },
+      "lrat_trim": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/lrat-trim/lrat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.lrat",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.trimmed.lrat"
+        ],
+        "returncode": 20,
+        "wall_seconds": 0.00229423200016754,
+        "log": "guarded-weighted.lrat-trim.log",
+        "log_sha256": "96b0868f4f080f5bc6932255ff084a03678804980855cf54994e153b46329c32"
+      },
+      "lean": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/seven-spoke-checker-build/checker",
+          "--pair",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.trimmed.lrat"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.006477649000771635,
+        "log": "guarded-weighted.lean.log",
+        "log_sha256": "de3bc6394e5f7133b7a902856f1fd9089602b9bdfe4277b0a50f35a12e21b015"
+      },
+      "checked_control_refutation": true,
+      "normalized_lrat_sha256": "0867b2dc332794ba511d2c30a8555bda88183d16ea8a6caf95b2f3e2c160cf0a",
+      "normalized_lrat_bytes": 345,
+      "binary_comparison": {
+        "command": [
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/drat-trim/drat-trim",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.binary.cnf",
+          "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/native-proof-controls/guarded-weighted.drup",
+          "-U"
+        ],
+        "returncode": 1,
+        "wall_seconds": 0.06582337700001517,
+        "log": "guarded-weighted.binary-drat.log",
+        "log_sha256": "f80b480e0b7e9f002ea323865d199c9cb95b3a2ab6d75a8a99053c3e58b5f25c",
+        "variables": 41,
+        "clauses": 156,
+        "cnf_sha256": "0615ebddfd86984ddcf15332500d0a0ddd62e57334faf3ca5202f7981f0d3b1f",
+        "verified": false
+      }
+    },
+    {
+      "name": "inactive-guards-satisfiable",
+      "native_satisfiable": true,
+      "native_seconds": 5.983100000001018e-05,
+      "native_stats": {
+        "restarts": 1,
+        "conflicts": 3,
+        "decisions": 11,
+        "propagations": 18
+      },
+      "native_variables": 6,
+      "native_cardinalities": 4,
+      "ordinary_clauses": 0
+    }
+  ]
+}

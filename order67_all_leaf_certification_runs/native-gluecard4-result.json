@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-03T19:50:28.514919+00:00",
+  "command": [
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/venv/bin/python",
+    "-u",
+    "Order67FourteenHighTwelveAllLeafExact.py",
+    "--solver",
+    "gluecard4"
+  ],
+  "python_sat_version": "1.9.dev25",
+  "exit_code": 0,
+  "result": "UNSAT",
+  "source": "captured terminal session 79172",
+  "output": [
+    "gluecard4: 61630 variables, 450376 clauses plus cardinality",
+    "gluecard4: UNSAT with complete terminals and six distinct deficient lows"
+  ],
+  "proof_certificate_generated": false,
+  "native_formula": {
+    "variables": 61630,
+    "ordinary_clauses": 450376,
+    "native_cardinalities": 15686,
+    "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+    "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+    "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+  }
+}

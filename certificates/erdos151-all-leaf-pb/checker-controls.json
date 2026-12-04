@@ -1,0 +1,41 @@
+[
+  {
+    "name": "valid",
+    "command": [
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/veripb-venv/bin/veripb",
+      "--requireUnsat",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-unsat.opb",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-unsat.pbp"
+    ],
+    "exit_code": 0,
+    "verified_unsatisfiable": true,
+    "expected_acceptance": true,
+    "log_sha256": "76fa9c50c3c1603322b83f27fa1b0f92be1f0bd1223d09f9ca2a70f6f9ed00bf"
+  },
+  {
+    "name": "altered-sat",
+    "command": [
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/veripb-venv/bin/veripb",
+      "--requireUnsat",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-altered-sat.opb",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-unsat.pbp"
+    ],
+    "exit_code": 5,
+    "verified_unsatisfiable": false,
+    "expected_acceptance": false,
+    "log_sha256": "1fe58a3803ca204456c7e4a8ce5f3d6c49a86c97c9aeee261b950b7f749f8e7c"
+  },
+  {
+    "name": "invalid-derivation",
+    "command": [
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/veripb-venv/bin/veripb",
+      "--requireUnsat",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-unsat.opb",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-pb/control-bad-proof.pbp"
+    ],
+    "exit_code": 5,
+    "verified_unsatisfiable": false,
+    "expected_acceptance": false,
+    "log_sha256": "3e8b9e0df26225618b8afae42e3f2f8f90891dec08993bb5ec4da58b42e8c3fe"
+  }
+]

@@ -1,0 +1,6 @@
+pseudo-Boolean proof version 2.0
+f 4
+rup >= 0 ;
+output NONE
+conclusion UNSAT : 1
+end pseudo-Boolean proof

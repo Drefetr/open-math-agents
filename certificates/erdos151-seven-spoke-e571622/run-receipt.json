@@ -1,0 +1,150 @@
+{
+  "checker_binary_sha256": "eb640814fc9252a32342a7bcfc61a4872902aa56e747f7bef2fd7a3edbd057e9",
+  "checker_source_sha256": "1463dcda5441d4e51f7c2dcd58409045035460e06e822e7fdec887bb6dc1843e",
+  "compressed_cnf_lrat_bytes": 1441084513,
+  "families": [
+    {
+      "all_cnf_regenerated_and_lrat_replayed": true,
+      "certificates": 154,
+      "compressed_cnf_lrat_bytes": 479671858,
+      "formula_modes": {
+        "full-incidence": 154
+      },
+      "geometries": 77,
+      "marks": 10
+    },
+    {
+      "all_cnf_regenerated_and_lrat_replayed": true,
+      "certificates": 220,
+      "compressed_cnf_lrat_bytes": 539372835,
+      "formula_modes": {
+        "full-incidence": 220
+      },
+      "geometries": 110,
+      "marks": 11
+    },
+    {
+      "all_cnf_regenerated_and_lrat_replayed": true,
+      "certificates": 324,
+      "compressed_cnf_lrat_bytes": 318801787,
+      "formula_modes": {
+        "full-incidence": 87,
+        "high-only": 237
+      },
+      "geometries": 162,
+      "marks": 12
+    },
+    {
+      "all_cnf_regenerated_and_lrat_replayed": true,
+      "certificates": 66,
+      "compressed_cnf_lrat_bytes": 52366758,
+      "formula_modes": {
+        "full-incidence": 14,
+        "high-only": 52
+      },
+      "geometries": 33,
+      "marks": 13
+    },
+    {
+      "all_cnf_regenerated_and_lrat_replayed": true,
+      "certificates": 14,
+      "compressed_cnf_lrat_bytes": 50871275,
+      "formula_modes": {
+        "full-incidence": 11,
+        "high-only": 3
+      },
+      "geometries": 7,
+      "marks": 14
+    }
+  ],
+  "formula_modes": {
+    "full-incidence": 486,
+    "high-only": 292
+  },
+  "generation_tool_commit": "7cb4a19b214c54e7997d35472a32b3587de74c6e",
+  "large_artifacts": "CNF/LRAT files and logs are delivered separately as one complete evidence package; the repository runner can regenerate them.",
+  "manifest": {
+    "bytes": 2608464,
+    "path": "manifest.json",
+    "sha256": "ea024925dc83665806b5cb8f04a8da81b4546f2c1abafd4fc954981738141a0c"
+  },
+  "negative_test_gate": {
+    "includes_real_solver_checker_mutations": true,
+    "result": "passed",
+    "suite": "test_order67_certificate_manifest.py",
+    "tests": 19
+  },
+  "post_replay_source_cache_audit": {
+    "all_cached_code_objects_match_fresh_pinned_source_compilation": true,
+    "files": [
+      {
+        "cache_sha256": "a437ea3a597ca9a14cd613587ec68bce89a7f9247db067dd9ca972cf6ae726dd",
+        "cached_code_equals_fresh_compilation": true,
+        "source": "Order67FourteenHighDegreeNineFiveSevenSpokes.py"
+      },
+      {
+        "cache_sha256": "3c4549ba6ed9a5a710d851f423819a21c69f47e57699a7885a994cc4c2144258",
+        "cached_code_equals_fresh_compilation": true,
+        "source": "Order67FourteenHighDegreeNineFourSevenSpokes.py"
+      },
+      {
+        "cache_sha256": "8b82466ff9bca2cd445fb17982f3c346ff271079a8d4f3434a13e940e43721d9",
+        "cached_code_equals_fresh_compilation": true,
+        "source": "Order67FourteenHighDegreeNineTenSevenSpokes.py"
+      }
+    ],
+    "subsequent_public_runner_hardening": "Compile verified source bytes directly; never load package bytecode caches."
+  },
+  "research_commit": "e571622c506979b9f7a4736a5a1ded5c94a5e06a",
+  "result": "778 exact regenerated incidence formulas with accepted executable Lean LRAT replays",
+  "runtime": {
+    "cadical": "3.1.0",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "python": "3.12.16",
+    "python_sat": "1.9.dev25",
+    "six": "1.17.0"
+  },
+  "standalone_graph_theorem": false,
+  "total_certificates": 778,
+  "uncompressed_cnf_lrat_bytes": 3992924831,
+  "unresolved_obligations": [
+    {
+      "description": "Predecessor packing, Ramsey and terminal-catalogue inputs; their application to actual graphs is not certified here.",
+      "id": "predecessors",
+      "status": "assumed-written-input"
+    },
+    {
+      "description": "Actual counterexample gives one enumerated marked graph and satisfies every exported clause, including symmetry normalization, terminal ranks, purity/low goodness and witness conditions.",
+      "id": "graph-encoding",
+      "status": "written-not-end-to-end-formalized"
+    },
+    {
+      "description": "Reserve one distinct exclusive retained low per mark, preserving required witnesses and leaving at most 53-q physical lows.",
+      "id": "exclusive-reserve",
+      "status": "written-with-supporting-Lean-lemmas"
+    },
+    {
+      "description": "For q=10 with a twelve, four outside seven-spoke highs are excluded by the shared-low pair count; mixed formulas assume at most three.",
+      "id": "ten-four-outside-seven-spoke",
+      "status": "analytically-excluded"
+    },
+    {
+      "description": "For q=13 an isolated mark cannot get two distinct outside neighbors; a two-vertex path forces a bare triangle. These component types are omitted.",
+      "id": "thirteen-components",
+      "status": "analytically-excluded"
+    },
+    {
+      "description": "For q=14 there are no outside highs, so every marked vertex has degree two; only cycles of length at least four are retained.",
+      "id": "fourteen-components",
+      "status": "analytically-excluded"
+    },
+    {
+      "description": "Counts q=1..9 and the eight-spoke exclusions are separate manuscript arguments/replays; this package does not certify them.",
+      "id": "other-counts",
+      "status": "outside-package-scope"
+    }
+  ],
+  "verification_completed_utc": "2026-12-03T19:36:49.587429+00:00",
+  "verification_started_utc": "2026-12-03T19:25:46.090871+00:00",
+  "verifier_source_sha256": "29738b82191be15407f78bee30b47a963b07d1288175785e28394757249c06e8"
+}

@@ -72,6 +72,13 @@ private def sevenSpokeLeafProfiles : List (String × Nat) := [("seven-spoke-leav
 private def sixSpokeLeafProfiles : List (String × Nat) := [("six-spoke-leaves", 47)]
 
 def main (args : List String) : IO Unit := do
+  if let ["--pair", formulaPath, proofPath] := args then
+    let formula ← loadCNF formulaPath
+    let proof ← loadLRATProof proofPath
+    if !check proof formula then
+      throw (IO.userError "LRAT check failed for the supplied formula/proof pair")
+    IO.println "Lean LRAT checker accepted 1 certificate"
+    return
   let (folder, profiles) ← match args with
     | [folder] => pure (folder, fourMarkProfiles)
     | ["--five", folder] => pure (folder, fiveMarkProfiles)
@@ -86,7 +93,7 @@ def main (args : List String) : IO Unit := do
     | ["--fourteen", folder] => pure (folder, fourteenMarkProfiles)
     | ["--seven-spoke-leaves", folder] => pure (folder, sevenSpokeLeafProfiles)
     | ["--six-spoke-leaves", folder] => pure (folder, sixSpokeLeafProfiles)
-    | _ => throw (IO.userError "Expected an optional mark-count flag and a certificate directory")
+    | _ => throw (IO.userError "Expected --pair CNF LRAT, or an optional mark-count flag and a certificate directory")
   let dir := System.FilePath.mk folder
   let mut checked := 0
   for (name, count) in profiles do

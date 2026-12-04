@@ -1,0 +1,89 @@
+@Erdos151.Order67.EightMarkBridge.no_eight_mark_diameter_two_configuration : ∀ {n : ℕ} {G : SimpleGraph (Fin n)}
+  (label : Fin 14 ↪ Fin n),
+  (∀ (x y : Fin 14),
+      Erdos151.Order67.Bare G (label x) (label y) ↔ y ∈ Erdos151.Order67.EightMarkBridge.highNeighbors x) →
+    (∀ (x : Fin 14),
+        Erdos151.Order67.bareDegree G (label x) =
+          (Erdos151.Order67.EightMarkBridge.highNeighbors x).card + Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+      (∀ (x : Fin 14),
+          Erdos151.Order67.bareContacts G (Finset.univ \ Erdos151.Order67.EightMarkBridge.highSet label) (label x) =
+            Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+        (∀ v ∉ Erdos151.Order67.EightMarkBridge.highSet label, Erdos151.Order67.bareDegree G v ≤ 5) →
+          ∀ (system : Erdos151.Order67.EightMarkBridge.TerminalSystem G label),
+            (∀ (a b : Fin n), a ≠ b → ¬G.Adj a b → ∃ v, G.Adj a v ∧ G.Adj b v) →
+              (∀ (v : Fin n), G.Adj (label 4) v → Erdos151.Order67.Bare G (label 4) v) →
+                (∀ (v : Fin n), G.Adj (label 8) v → Erdos151.Order67.Bare G (label 8) v) → False
+'Erdos151.Order67.EightMarkBridge.no_eight_mark_diameter_two_configuration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos151.Order67.EightMarkBridge.graph_terminal_assignment : ∀ {n : ℕ} {G : SimpleGraph (Fin n)}
+  (label : Fin 14 ↪ Fin n),
+  (∀ (x y : Fin 14),
+      Erdos151.Order67.Bare G (label x) (label y) ↔ y ∈ Erdos151.Order67.EightMarkBridge.highNeighbors x) →
+    (∀ (x : Fin 14),
+        Erdos151.Order67.bareDegree G (label x) =
+          (Erdos151.Order67.EightMarkBridge.highNeighbors x).card + Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+      (∀ (x : Fin 14),
+          Erdos151.Order67.bareContacts G (Finset.univ \ Erdos151.Order67.EightMarkBridge.highSet label) (label x) =
+            Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+        (∀ v ∉ Erdos151.Order67.EightMarkBridge.highSet label, Erdos151.Order67.bareDegree G v ≤ 5) →
+          ∀ (system : Erdos151.Order67.EightMarkBridge.TerminalSystem G label),
+            ∀ v ∉ Erdos151.Order67.EightMarkBridge.highSet label,
+              Erdos151.Order67.Bare G (label 4) v →
+                Erdos151.Order67.Bare G (label 8) v →
+                  Erdos151.Order67.eightMarkCoverageCore.covered
+                    (Erdos151.Order67.EightMarkBridge.assignment
+                      (fun i => Erdos151.Order67.EightMarkBridge.support label (system.sets i))
+                      (Erdos151.Order67.EightMarkBridge.lowNeighborhood label G v))
+'Erdos151.Order67.EightMarkBridge.graph_terminal_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos151.Order67.EightMarkBridge.no_eight_mark_terminal_configuration : ∀ {n : ℕ} {G : SimpleGraph (Fin n)}
+  (label : Fin 14 ↪ Fin n),
+  (∀ (x y : Fin 14),
+      Erdos151.Order67.Bare G (label x) (label y) ↔ y ∈ Erdos151.Order67.EightMarkBridge.highNeighbors x) →
+    (∀ (x : Fin 14),
+        Erdos151.Order67.bareDegree G (label x) =
+          (Erdos151.Order67.EightMarkBridge.highNeighbors x).card + Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+      (∀ (x : Fin 14),
+          Erdos151.Order67.bareContacts G (Finset.univ \ Erdos151.Order67.EightMarkBridge.highSet label) (label x) =
+            Erdos151.Order67.EightMarkBridge.lowSpokes x) →
+        (∀ v ∉ Erdos151.Order67.EightMarkBridge.highSet label, Erdos151.Order67.bareDegree G v ≤ 5) →
+          ∀ (system : Erdos151.Order67.EightMarkBridge.TerminalSystem G label),
+            (∃ v ∉ Erdos151.Order67.EightMarkBridge.highSet label,
+                Erdos151.Order67.Bare G (label 4) v ∧ Erdos151.Order67.Bare G (label 8) v) →
+              False
+'Erdos151.Order67.EightMarkBridge.no_eight_mark_terminal_configuration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos151.Order67.bareContacts_low_le_remainingExcess_add_two : ∀ {n : ℕ} {G : SimpleGraph (Fin n)}
+  {I H : Finset (Fin n)} {m l : Fin n},
+  G.IsIndepSet ↑I →
+    m ∈ H → l ∉ H → Erdos151.Order67.bareContacts G (I ∩ H) l ≤ Erdos151.Order67.bareRemainingExcess G H I m + 2
+'Erdos151.Order67.bareContacts_low_le_remainingExcess_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos151.Order67.ResidualCardinality.missed_le_residual_bound : ∀ {total contacted missed residual : ℕ},
+  contacted + missed ≤ total → total - residual ≤ contacted → missed ≤ residual
+'Erdos151.Order67.ResidualCardinality.missed_le_residual_bound' depends on axioms: [propext, Quot.sound]
+@Erdos151.Order67.ResidualCardinality.missed_lt_residual_of_strict_contact : ∀ {total contacted missed residual : ℕ},
+  contacted + missed ≤ total → total + 1 - residual ≤ contacted → missed + 1 ≤ residual
+'Erdos151.Order67.ResidualCardinality.missed_lt_residual_of_strict_contact' depends on axioms: [propext, Quot.sound]
+@Erdos151.Order67.ResidualCardinality.guarded_missed_le : ∀ {guard : Prop} {total contacted missed residual : ℕ},
+  contacted + missed ≤ total → (guard → total + 1 - residual ≤ contacted) → guard → missed ≤ residual - 1
+'Erdos151.Order67.ResidualCardinality.guarded_missed_le' depends on axioms: [propext, Quot.sound]
+@Erdos151.Order67.ResidualCardinality.selected_missed_le : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (contacted missed : Finset V) (selected : V → Bool),
+  Disjoint contacted missed →
+    ∀ {total residual : ℕ},
+      {v ∈ contacted ∪ missed | selected v = true}.card ≤ total →
+        total - residual ≤ {v ∈ contacted | selected v = true}.card → {v ∈ missed | selected v = true}.card ≤ residual
+'Erdos151.Order67.ResidualCardinality.selected_missed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos151.Order67.ResidualCardinality.selected_missed_le_guarded : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (contacted missed : Finset V) (selected : V → Bool),
+  Disjoint contacted missed →
+    ∀ {total residual : ℕ} {guard : Prop},
+      {v ∈ contacted ∪ missed | selected v = true}.card ≤ total →
+        (guard → total + 1 - residual ≤ {v ∈ contacted | selected v = true}.card) →
+          guard → {v ∈ missed | selected v = true}.card ≤ residual - 1
+'Erdos151.Order67.ResidualCardinality.selected_missed_le_guarded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

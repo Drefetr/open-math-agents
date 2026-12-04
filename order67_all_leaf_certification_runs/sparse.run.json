@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "base_revision": "e571622c506979b9f7a4736a5a1ded5c94a5e06a",
+  "started_utc": "2026-12-03T19:48:43.436264+00:00",
+  "source_sha256": {
+    "Order67AllLeafCNF.py": "247801fb77494e509a9772316efc472c06d06503a14d4576048c71d7c4037e12",
+    "Order67AllLeafCertificate.py": "e5e774c0786055d02d04685fd5268cee0a3a4667da4402a56746fba3e3506c8b",
+    "Order67AllLeafSparseCNF.py": "7702091563740586b007faaf473be58269af86719f0dc110a6404136dfe69669",
+    "Order67FourteenHighThirteenDegreeNineTwelveEightIncidence.py": "85b3146678cb5cfe19b1dfa655497da10f31e9f3fd39b644bced948777e3906b",
+    "Order67FourteenHighTwelveAllLeafExact.py": "d47382dd3054e92d794898bd3b0852ab56ab8b467e922e70c98966b7ad7a7af2",
+    "Order67FourteenHighTwelveAllLeafPrivatePairs.py": "1c14e4fc91ff653cf8e8038caa60e13567cf9f52e5407c74b1627842d9f88804",
+    "Order67FourteenHighTwelveAllLeafSupports.py": "59840aac378418ea5da3d2ed1062ccccee4955680b4b04995bed17a113e10c29",
+    "Order67FourteenHighTwelveFourSupports.py": "62bc2e851d876b80502ba1e4310bd44987bae319b7fe9abd24232b17bc07b2c4",
+    "Order67TerminalScreen.py": "5aba9adcdfdf98d3648c4dd4df745bfed793d7237aa65ef5ecf93d999e51a3d9"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "python_sat": "1.9.dev25"
+  },
+  "certificate_checked": false,
+  "status": "incomplete",
+  "encoding_self_test_assignments": 20690,
+  "export": {
+    "profile": "unrestricted-fourteen-eight-spoke-highs",
+    "support_count_bound": null,
+    "normalized_first_support": 5462,
+    "native_formula": {
+      "variables": 61630,
+      "ordinary_clauses": 450376,
+      "native_cardinalities": 15686,
+      "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+      "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+      "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+    },
+    "encoding": "shared-binary-plus-sparse-residual-totalizers-v1",
+    "base_cnf_sha256": "60853064b74c669967ced832298328d1d8fd545593bcc91705afa67eed38273f",
+    "augmentation": {
+      "physical_nonempty_copies": 1006,
+      "total_nonempty_bound": 53,
+      "partitions": 576,
+      "added_bounds": 3328,
+      "physical_copy_list_sha256": "aebcb695429998fee6f3fb3fe432c59110e3998c435e36aa34fff9771a3ab299",
+      "partition_and_guard_map_sha256": "2ad220d04732f57eb8fa0253b2ac579aa12b184339b3e8aa4c3fe913fc8383f5",
+      "premise": "contacted + missed = total_nonempty <= 53",
+      "unguarded_implication": "contacted >= 53 - maximum implies missed <= maximum",
+      "guarded_implication": "guard implies contacted >= 54 - r, hence guard implies missed <= r - 1"
+    },
+    "cnf": {
+      "path": "unrestricted.cnf",
+      "variables": 2679958,
+      "clauses": 13074995,
+      "bytes": 320719437,
+      "sha256": "b12cf5a417ed1f63a110cbd598cb40d29d63f70c1f2ef883bfed2d5a1e237a64"
+    },
+    "export_seconds": 7.529558088000158
+  },
+  "sparse_totalizer_self_test_assignments": 24704,
+  "solver": {
+    "command": [
+      "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/cadical/build/cadical",
+      "--lrat",
+      "--no-witness",
+      "-t",
+      "1200",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-sparse-certificate/unrestricted.cnf",
+      "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-sparse-certificate/unrestricted.lrat"
+    ],
+    "returncode": 0,
+    "wall_seconds": 1201.9219749459999,
+    "log": "cadical.log",
+    "log_sha256": "cd2b5597c2ff3fa44be4351379dc982a9a3214c0483b747e48c1f3340aa62c8c",
+    "executable": {
+      "path": "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/cadical/build/cadical",
+      "sha256": "db5c2351dd62bfd60b3106edd7a9c8a315f5eedee7752b425c6e354c859575aa",
+      "version": "3.1.0"
+    }
+  },
+  "completed_utc": "2026-12-03T20:08:50.277195+00:00"
+}

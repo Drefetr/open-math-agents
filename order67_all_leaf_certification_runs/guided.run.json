@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/ca35a07eaeeb/erdos151-sat-runtime/all-leaf-guided",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-guided-certificate/unrestricted.cnf",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-guided-certificate/unrestricted.lrat",
+    "/workspace/scratch/ca35a07eaeeb/erdos151-all-leaf-guided-certificate/mark-one-supports.txt",
+    "600",
+    "1000"
+  ],
+  "strategy": "temporary single-support assumptions, followed by solve with no assumptions",
+  "solver_version": "CaDiCaL 3.1.0",
+  "executable_sha256": "d497e019c989174856cb92fc2f8d29054db34b8f0e0d79fdf410b6762fa8b396",
+  "source_sha256": "74ab7837a7b126cb3f4940049ebd0b7f7d8cc426bf7cede81559ef51b0f23c41",
+  "status": "incomplete",
+  "certificate_checked": false,
+  "returncode": 255,
+  "wall_seconds": 612.2229633050001,
+  "proof_bytes": 209128716
+}

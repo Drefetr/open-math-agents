@@ -1,0 +1,35 @@
+{
+  "algebra_controls": 768,
+  "attempts": [
+    {
+      "elapsed_seconds": 911.8356195680003,
+      "lp_enabled": false,
+      "partial_proof_bytes": 386581012,
+      "partial_proof_sha256": "8a57423aaf80e490ad9faff0134a7413dbee39639ea7af33c5a2deb67045417b",
+      "proof_status": "incomplete-no-unsat-conclusion-not-a-certificate",
+      "receipt": "attempt-lp-disabled.json",
+      "result": "TIMELIMIT"
+    },
+    {
+      "elapsed_seconds": 600.0523258269995,
+      "lp_enabled": true,
+      "partial_proof_bytes": 2441216,
+      "partial_proof_sha256": "186ae5a4ed82a66f189ec1b4a25c56491cac5b77ef4ab01520c4668eb3691049",
+      "proof_status": "incomplete-no-conclusion-or-end-marker-not-a-certificate",
+      "receipt": "attempt-lp-enabled.json",
+      "result": "WALL_TIMEOUT"
+    }
+  ],
+  "checked_research_formula_certificate": false,
+  "full_pb_proof_status": "unresolved after two bounded attempts; neither produced a complete refutation",
+  "initial_solver_checkpoint_seconds": 900,
+  "input_sha256": "c98071e545e95497c15983e93c15571b57b3d0cef2f721546a77d01f2c433229",
+  "large_partial_proofs_in_repository": false,
+  "native_gluecard4_status": "independently reproduced UNSAT; no proof produced",
+  "opb_exact_round_trip": "passed for all 466062 constraints",
+  "recorded_utc": "2026-12-03T20:13:57.039432+00:00",
+  "remaining_requirement": "A complete refutation for this exact OPB input accepted by the pinned checker with --requireUnsat, exit 0, and s VERIFIED UNSATISFIABLE; this still would not formalize graph-to-formula correctness.",
+  "research_formula_checker_status": "not invoked on either incomplete partial proof; no checked research-formula PB certificate",
+  "scope": "Exact original unrestricted native formula; no support cap or added assumptions",
+  "veripb_controls": "genuine UNSAT accepted; altered SAT and broken derivation rejected"
+}

@@ -1,0 +1,240 @@
+{
+  "primary_sources": [
+    "https://veripb.org/",
+    "https://gitlab.com/MIAOresearch/software/roundingsat/-/blob/d4edbf7908a9bb951fd181940919e0f3ac7ab1ee/README.md",
+    "https://gitlab.com/MIAOresearch/software/roundingsat/-/blob/d4edbf7908a9bb951fd181940919e0f3ac7ab1ee/InputFormats.md",
+    "https://gitlab.com/MIAOresearch/software/VeriPB/-/blob/b0d55dc87b5aaf55b14747be564a8e9060c081f3/README.md"
+  ],
+  "roundingsat": {
+    "binary_sha256": "cf115250c7539000b39b950d53ddf9d1dfd4ca0d004caf52038a116e7efe3ed5",
+    "download_url": "https://gitlab.com/MIAOresearch/software/roundingsat/-/jobs/artifacts/master/raw/build/roundingsat?job=build-linux",
+    "embedded_commit": "d4edbf7",
+    "proof_format": "2.0",
+    "source_commit": "d4edbf7908a9bb951fd181940919e0f3ac7ab1ee",
+    "source_url": "https://gitlab.com/MIAOresearch/software/roundingsat"
+  },
+  "trust_boundary": "A successful VeriPB result would independently check a pseudo-Boolean UNSAT derivation. This is not a Lean LRAT replay, not a CakePB formal-kernel check, and not the graph-to-formula theorem.",
+  "veripb": {
+    "branch": "version2",
+    "build_status": "installed",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "dependencies": {
+      "Cython": "3.0.12",
+      "pybind11": "2.13.6",
+      "setuptools": "75.8.2",
+      "setuptools-git-versioning": "1.13.6"
+    },
+    "installed_files": [
+      [
+        "../../../bin/veripb",
+        "c591077d85f7b52894e60f29d21a05eeddb62ef406a77bd3eac6992010bda468"
+      ],
+      [
+        "veripb-2.3.0.dist-info/INSTALLER",
+        "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+      ],
+      [
+        "veripb-2.3.0.dist-info/LICENSE",
+        "d78cd6ac98c2554b08c70003db84636f1c82e5934d9e253cec6e32146eeb37e3"
+      ],
+      [
+        "veripb-2.3.0.dist-info/METADATA",
+        "34ccaf6b0659f1b771fa97fe8fb09871fffd1f725b6814c31bad7de7572e4366"
+      ],
+      [
+        "veripb-2.3.0.dist-info/RECORD",
+        "718e3016f7aaa4caf7c0e4ab81ba4b0f05fa5f5aebba7a94771740f1c5aa0238"
+      ],
+      [
+        "veripb-2.3.0.dist-info/REQUESTED",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "veripb-2.3.0.dist-info/WHEEL",
+        "b4e2e390a73c8d33924f6524bc657b34d95eec3620889272997cf4a51d799091"
+      ],
+      [
+        "veripb-2.3.0.dist-info/direct_url.json",
+        "34c413a00d06441a5587d0a0fd5d5f1b11bac5de200d0c5ca982851778cf8370"
+      ],
+      [
+        "veripb-2.3.0.dist-info/entry_points.txt",
+        "2a447d6fab0ccd5cbac9a453fb9e11a2b331d632b61304272ddb100ed05ae6c1"
+      ],
+      [
+        "veripb-2.3.0.dist-info/top_level.txt",
+        "159b8e79ece55e659870d4cf0328b86f85c3464cc717c5a215a7b5e671e50714"
+      ],
+      [
+        "veripb/__init__.py",
+        "24c26f022073a90cc2ff10967f8c9c9eefceb88617d9618d16579c8c3ec1daf8"
+      ],
+      [
+        "veripb/__main__.py",
+        "0377b597bcb611531fbaa7f6c3fcfc1ed29123e7c14b5484669d2e11d08be0cb"
+      ],
+      [
+        "veripb/autoproving.cpython-312-x86_64-linux-gnu.so",
+        "b0ea0fdac9acc0da4daa3918a4ae02bc4cf98091cad2be124d3d212f2da11ad6"
+      ],
+      [
+        "veripb/autoproving.py",
+        "c92e159e006313284735cf6d039e8c454b6653875376ba7d934146e93b3e9681"
+      ],
+      [
+        "veripb/constraints.cpython-312-x86_64-linux-gnu.so",
+        "fb70eb8634c86531ebf58115083efe4ff66f2638af6f222677a5f91b5af18302"
+      ],
+      [
+        "veripb/constraints.py",
+        "14affee331d763181b750daf845c2f22f330ffaada20e5af4fc67d9e97873dfa"
+      ],
+      [
+        "veripb/drat.py",
+        "8dbb29d67cf7d21dfcbbccabeefc1574f0c2ce6d25ffe62d733b1e5750fa99bc"
+      ],
+      [
+        "veripb/exceptions.py",
+        "7b08105f4ab23e16d17a0184a3c8e6c840b4dd328789b91fe48fb413f2e66c67"
+      ],
+      [
+        "veripb/optimized/__init__.py",
+        "f2ce7f55045eb732e67b3431874c19471f71198c14b0dfec762880bc22477a05"
+      ],
+      [
+        "veripb/optimized/pybindings.cpython-312-x86_64-linux-gnu.so",
+        "8c3b2aaf755cd3ae1ff9270506f378e158699e7fab23f31852af81f95bfe20b2"
+      ],
+      [
+        "veripb/order.cpython-312-x86_64-linux-gnu.so",
+        "8305c3e8bcfe3e62235e005422d0e36b148401f306159a2bf235ba8bd136dbbe"
+      ],
+      [
+        "veripb/order.py",
+        "a8760eb300837ffb49a782826aa8195493fef4a30c130ea58b3632b3fcd02dee"
+      ],
+      [
+        "veripb/parser.cpython-312-x86_64-linux-gnu.so",
+        "bc9d59f0e49ad9441f9a1bba4a77d1d3336b62f097335f5cc302e821c986500b"
+      ],
+      [
+        "veripb/parser.py",
+        "5582b53ee9e31182d7f498e6202739487c0ca5320a2b5af5cf39db9a7c22bc7e"
+      ],
+      [
+        "veripb/pbsolver.py",
+        "3878cb7f9d348d7feb65a2499267b295d32a6a7f2cfdf120bb21460da3fd5021"
+      ],
+      [
+        "veripb/printing.cpython-312-x86_64-linux-gnu.so",
+        "673f281f615dcc30fedccd1d020b3e294429b754df4305dd845adfc9ff975d2d"
+      ],
+      [
+        "veripb/printing.py",
+        "b77cc38313546a3bd63cb7408a0dea5ca41944b42b0cd69e1638aac3bf4b8662"
+      ],
+      [
+        "veripb/prooflogging.cpython-312-x86_64-linux-gnu.so",
+        "afffc5c89c8e6d7aba26ef6dd4b8b443f33e990d68892bcc3be90a1d3cb62ad0"
+      ],
+      [
+        "veripb/prooflogging.py",
+        "81e1a6d20df49116a99d8d5634f153c106ebba383fb671f094aedc1c6d556cb4"
+      ],
+      [
+        "veripb/rules.cpython-312-x86_64-linux-gnu.so",
+        "6cda76c2f2945c6ec3e5ef9125a1c6bcc7d4ff8a58773441422c6b49f9569b11"
+      ],
+      [
+        "veripb/rules.py",
+        "0dcbae2b2a151427e23d3172ffdb788fa227af0ba3d44259f1f069903cf3d31d"
+      ],
+      [
+        "veripb/rules_debug.py",
+        "17c8cdabe0024f707d7f0dee7f0be667fa0447d6e44203ad83c96f0ae0e96001"
+      ],
+      [
+        "veripb/rules_deletion.cpython-312-x86_64-linux-gnu.so",
+        "82bccc84745342c3978600d472e05cacd508351fc1fec50405b99fadf19783e0"
+      ],
+      [
+        "veripb/rules_deletion.py",
+        "37975f0bd4651a6c2d66929f63fd1377dd58a974b4f4bf881775f6130ce682b1"
+      ],
+      [
+        "veripb/rules_dominance.cpython-312-x86_64-linux-gnu.so",
+        "ce5c4bf6a7de69fd03b51fba9c46c7d7dc0b2dfb5ebad1cb27479d5f0bd7c808"
+      ],
+      [
+        "veripb/rules_dominance.py",
+        "abbf8794a24ec7d544cefbf6e1cca3144cec13718257d3d4692941fbf7993d6e"
+      ],
+      [
+        "veripb/rules_multigoal.cpython-312-x86_64-linux-gnu.so",
+        "4bcccbbd02b4da8a1080b87f3d17f001fd63aa5a5bcb6568c556963e8cebef54"
+      ],
+      [
+        "veripb/rules_multigoal.py",
+        "d4a311703f1aa7f647e80f66189e02acbe7ef723301e3102711c71b4c90430d0"
+      ],
+      [
+        "veripb/rules_objective.cpython-312-x86_64-linux-gnu.so",
+        "8509faa749eea2a7ea78331857023b919ce1107d67fe23836cbf13bb3e043b93"
+      ],
+      [
+        "veripb/rules_objective.py",
+        "8ee0c639edc2f6424f0c9cab9562faffe40ac0ba11b8de809775b78a14ea8175"
+      ],
+      [
+        "veripb/rules_output.cpython-312-x86_64-linux-gnu.so",
+        "bcb89d773bee07a559aa9dd505c7d64b9f70bb107f181e654745a4ace2bb48db"
+      ],
+      [
+        "veripb/rules_output.py",
+        "fe34bee9bd4ba9d442f035dab835de5cb8d9927c7226fef35cba5a77af36eca9"
+      ],
+      [
+        "veripb/rules_register.py",
+        "46afce967ca7fcaa2cf0854344a03e3884eaaaa06b6681b01a898d1114873cb6"
+      ],
+      [
+        "veripb/subgoal.cpython-312-x86_64-linux-gnu.so",
+        "cf58d9b89937faaf7ec0f6fb32de5dc8750bb3283ff3e3e768c115d653562c1f"
+      ],
+      [
+        "veripb/subgoal.py",
+        "43630a46e05178d4a3fb5b03af1d05cb35cb9d1f067437227613f548728564da"
+      ],
+      [
+        "veripb/substitution.cpython-312-x86_64-linux-gnu.so",
+        "eeb105cd917476e05e7293841ad848eea5f5e4b81a3cd2e329d0156bd9b9ce82"
+      ],
+      [
+        "veripb/substitution.py",
+        "be025621fc233d87c2f97cd0c696e07bef4ac59ec06918712efc4cfbb98555d0"
+      ],
+      [
+        "veripb/timed_function.py",
+        "1ae0ca6f7341b934eae20bbce9ace29aef5547ec43a72632e20a6b446d088eb0"
+      ],
+      [
+        "veripb/utils.py",
+        "90564bbed2e32d9d1e4beb5a10eb08e0d84c2b85cb7339fb18494cfcf4c48cc7"
+      ],
+      [
+        "veripb/verifier.cpython-312-x86_64-linux-gnu.so",
+        "b6c847ef86dffa7c82375d54fc1955e702aa740ae406e351de45e0e224716e09"
+      ],
+      [
+        "veripb/verifier.py",
+        "b130dbb33be5b49e3f2501a1e29a7c60093813a427a9ead75a5e3a0ee0580d22"
+      ]
+    ],
+    "installed_files_sha256": "9bdc0e4940c660f875aa6395233691959c9d07b864b3d0ce39c949e839df444f",
+    "installed_version": "2.3.0",
+    "python": "3.12.16",
+    "source_commit": "b0d55dc87b5aaf55b14747be564a8e9060c081f3",
+    "source_url": "https://gitlab.com/MIAOresearch/software/VeriPB",
+    "version": "2.3.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "algebra_controls": 768,
+  "exporter_sha256": "c6f2d8ef9dd3eb0bd5b6c1cbf3f99d3cd1235705b903ababc2fc6a96aa1e4d00",
+  "graph_to_formula_status": "written reduction, not formalized by this export",
+  "native_fingerprint": {
+    "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4",
+    "native_cardinalities": 15686,
+    "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+    "ordinary_clauses": 450376,
+    "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+    "variables": 61630
+  },
+  "opb": {
+    "additional_variables": 0,
+    "bytes": 45664556,
+    "constraints": 466062,
+    "exact_round_trip_checked": true,
+    "path": "unrestricted.opb",
+    "sha256": "c98071e545e95497c15983e93c15571b57b3d0cef2f721546a77d01f2c433229",
+    "variables": 61630
+  },
+  "proof_status": "not-yet-proved",
+  "recorder_sha256": "247801fb77494e509a9772316efc472c06d06503a14d4576048c71d7c4037e12",
+  "research_commit": "e571622c506979b9f7a4736a5a1ded5c94a5e06a",
+  "scope": "Exact unrestricted fourteen-eight-spoke native formula; no support cap or new assumptions"
+}

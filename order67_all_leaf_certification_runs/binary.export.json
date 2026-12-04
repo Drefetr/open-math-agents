@@ -1,0 +1,24 @@
+{
+  "profile": "unrestricted-fourteen-eight-spoke-highs",
+  "support_count_bound": null,
+  "normalized_first_support": 5462,
+  "native_formula": {
+    "variables": 61630,
+    "ordinary_clauses": 450376,
+    "native_cardinalities": 15686,
+    "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+    "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+    "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+  },
+  "encoding": "shared-equivalent-binary-adder-v1",
+  "cnf": {
+    "path": "unrestricted.cnf",
+    "variables": 2159762,
+    "clauses": 10276667,
+    "bytes": 248450197,
+    "sha256": "60853064b74c669967ced832298328d1d8fd545593bcc91705afa67eed38273f"
+  },
+  "shared_sums": 6532,
+  "shared_gates": 2098132,
+  "export_seconds": 24.535280589999957
+}

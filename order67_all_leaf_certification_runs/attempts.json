@@ -1,0 +1,134 @@
+{
+  "scope": "Unrestricted fourteen-eight-spoke formula: native UNSAT reproduced; no complete checked certificate from these attempts",
+  "research_revision": "e571622c506979b9f7a4736a5a1ded5c94a5e06a",
+  "checked_unrestricted_certificate": false,
+  "native_gluecard4_result": "UNSAT",
+  "native_gluecard4_proof_generated": false,
+  "attempts": [
+    {
+      "name": "binary",
+      "status": "incomplete",
+      "solver_result": "unknown-or-terminated",
+      "solver_returncode": 0,
+      "wall_seconds": 1201.4158444939999,
+      "maximum_resident_mb": 3333.18,
+      "formula": {
+        "file": "unrestricted.cnf",
+        "bytes": 248450197,
+        "sha256": "60853064b74c669967ced832298328d1d8fd545593bcc91705afa67eed38273f"
+      },
+      "encoding": "shared-equivalent-binary-adder-v1",
+      "partial_lrat": {
+        "file": "unrestricted.lrat",
+        "bytes": 262605943,
+        "sha256": "a7388fb4e09cddcffc694ae79aa2f42939abb26dbd2cc01ff3e7e47361d51bf9"
+      },
+      "proof_checked": false,
+      "certificate_checked": false,
+      "log": {
+        "file": "binary.log",
+        "bytes": 16317,
+        "sha256": "25d297e7a5d640e224634ebe865e868156c578b9268c9fe2b7a42efd4cf41b84"
+      },
+      "native_fingerprint": {
+        "variables": 61630,
+        "ordinary_clauses": 450376,
+        "native_cardinalities": 15686,
+        "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+        "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+        "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+      },
+      "support_count_bound": null,
+      "large_artifacts_committed": false
+    },
+    {
+      "name": "guided",
+      "status": "incomplete",
+      "solver_result": "unknown-or-terminated",
+      "solver_returncode": 255,
+      "wall_seconds": 612.2229633050001,
+      "maximum_resident_mb": null,
+      "formula": {
+        "file": "unrestricted.cnf",
+        "bytes": 248450197,
+        "sha256": "60853064b74c669967ced832298328d1d8fd545593bcc91705afa67eed38273f"
+      },
+      "encoding": "shared-equivalent-binary-adder-v1",
+      "partial_lrat": {
+        "file": "unrestricted.lrat",
+        "bytes": 209128716,
+        "sha256": "50639c5342abe59a3eb52bcff176459d47aa3b80f9c6b70f9f60ed9296555e48"
+      },
+      "proof_checked": false,
+      "certificate_checked": false,
+      "log": {
+        "file": "guided.log",
+        "bytes": 376,
+        "sha256": "0b855621e84a3aacdc1e769672f160a78d8860d54f3c30e959d2198093fbfa4e"
+      },
+      "native_fingerprint": {
+        "variables": 61630,
+        "ordinary_clauses": 450376,
+        "native_cardinalities": 15686,
+        "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+        "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+        "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+      },
+      "support_count_bound": null,
+      "large_artifacts_committed": false
+    },
+    {
+      "name": "sparse",
+      "status": "incomplete",
+      "solver_result": "unknown-or-terminated",
+      "solver_returncode": 0,
+      "wall_seconds": 1201.9219749459999,
+      "maximum_resident_mb": 3631.98,
+      "formula": {
+        "file": "unrestricted.cnf",
+        "bytes": 320719437,
+        "sha256": "b12cf5a417ed1f63a110cbd598cb40d29d63f70c1f2ef883bfed2d5a1e237a64"
+      },
+      "encoding": "shared-binary-plus-sparse-residual-totalizers-v1",
+      "partial_lrat": {
+        "file": "unrestricted.lrat",
+        "bytes": 266880288,
+        "sha256": "e8ba894d502a5357395205c0163a2c2beb65ce31494c55eff8da53dc601c0c82"
+      },
+      "proof_checked": false,
+      "certificate_checked": false,
+      "log": {
+        "file": "sparse.log",
+        "bytes": 13978,
+        "sha256": "cd2b5597c2ff3fa44be4351379dc982a9a3214c0483b747e48c1f3340aa62c8c"
+      },
+      "native_fingerprint": {
+        "variables": 61630,
+        "ordinary_clauses": 450376,
+        "native_cardinalities": 15686,
+        "ordinary_clauses_sha256": "8df4acc3ae40bffb14287f96d666b4221a11f2619611c62af70b30a0ef693df1",
+        "native_cardinalities_sha256": "4776bbe018a954bc088523d72abb3bfa653817b94c8023b5117904236c94a5d8",
+        "guarded_cardinalities_sha256": "d6139774888424d0d604dfcb5fbfb14f0cdd029f65b69b5b4d4fb548f34588b4"
+      },
+      "support_count_bound": null,
+      "large_artifacts_committed": false
+    }
+  ],
+  "native_logging_controls": {
+    "scope": "small controls only; not the unrestricted formula",
+    "unsat_controls_checked_by_drat_trim_lrat_trim_and_lean": 3,
+    "satisfiable_control_returned_sat": true,
+    "binary_counter_comparisons_verified": 0,
+    "drat_trim_git_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "drat_trim_build_command": "gcc -D_DEFAULT_SOURCE drat-trim.c -std=c99 -O2 -o drat-trim",
+    "lrat_trim_git_commit": "423194927df747528d5b7364806b5b77b2660c12",
+    "controls_receipt": {
+      "file": "controls.json",
+      "bytes": 12365,
+      "sha256": "21be3886ba420effa76ffd20c7bab18a13178e29817ea7f5de43d213262d2d79"
+    },
+    "full_shared_totalizer_clause_estimate": 64862248,
+    "full_native_proof_logging_attempted": false
+  },
+  "all_listed_attempts_stopped": true
+}
