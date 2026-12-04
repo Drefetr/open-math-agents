@@ -45,6 +45,22 @@ theorem ten_anchor_actual_conditioned_cross {G : SimpleGraph (Fin 67)} {I : Fins
 open Classical in
 /-- From a physical order-67 graph, the only remaining input to the
 arithmetic profile theorem is the density of its residue. -/
+theorem ten_anchor_actual_profiles_at_most_of_residue_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 62)
+    (hEdges : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
+      (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card) :
+    let R := residue (G := G) I
+    let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
+    (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62 ∧
+      TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
+        (c 0) (c 1) (c 2) (c 3) (c 4) :=
+  ten_anchor_actual_profiles_at_most_of_bounds hG hNo14 hI hLocal hSize hPack hEdges
+    (ten_anchor_actual_conditioned_links hG hNo14 hI hLocal hSize)
+    (ten_anchor_actual_conditioned_cross hG hNo14 hI hLocal hSize)
+
+open Classical in
 theorem ten_anchor_actual_profiles_of_residue_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
@@ -55,8 +71,6 @@ theorem ten_anchor_actual_profiles_of_residue_density {G : SimpleGraph (Fin 67)}
     let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
     TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
       (c 0) (c 1) (c 2) (c 3) (c 4) :=
-  ten_anchor_actual_profiles_of_bounds hG hNo14 hI hLocal hSize hPack hEdges
-    (ten_anchor_actual_conditioned_links hG hNo14 hI hLocal hSize)
-    (ten_anchor_actual_conditioned_cross hG hNo14 hI hLocal hSize)
+  (ten_anchor_actual_profiles_at_most_of_residue_density hG hNo14 hI hLocal hSize hPack.le hEdges).2
 
 end Erdos151.Order67

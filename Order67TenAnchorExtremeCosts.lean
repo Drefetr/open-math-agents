@@ -33,13 +33,17 @@ theorem ten_anchor_size_one_unique_cross_cost {I : Finset (Fin 67)} {a x : Fin 6
   omega
 
 open Classical in
-/-- A saturated private group touches every residue vertex. Each of its
-four vertices is the sole contact for at most two residue vertices. -/
-theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
+/-- The sole-contact fibers of a saturated group are disjoint cliques of
+size at most two. Every other residue vertex needs at least two contacts. -/
+theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
     (hSize : I.card = 10) (ha : a ∈ I) (hFour : (privateGroup (G := G) I a).card = 4) :
     let R := residue (G := G) I
-    max R.card (2 * R.card - 8) ≤ crossContacts (G := G) I R a := by
+    let P := privateGroup (G := G) I a
+    let fiber := fun p : Fin 67 => R.filter (fun x => P.filter (G.Adj x) = {p})
+    (∀ p ∈ P, G.IsClique (fiber p : Set (Fin 67)) ∧ (fiber p).card ≤ 2) ∧
+      R.card ≤ crossContacts (G := G) I R a ∧
+      2 * R.card ≤ crossContacts (G := G) I R a + ∑ p ∈ P, (fiber p).card := by
   classical
   let R := residue (G := G) I
   let P := privateGroup (G := G) I a
@@ -61,7 +65,7 @@ theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
       (singleton_subset_iff.mpr hxT) hInd
     rw [hP, card_singleton] at h
     omega
-  have hFiber (p : Fin 67) (hp : p ∈ P) : (fiber p).card ≤ 2 := by
+  have hFiber (p : Fin 67) (hp : p ∈ P) : G.IsClique (fiber p : Set (Fin 67)) ∧ (fiber p).card ≤ 2 := by
     have hCl : G.IsClique (fiber p : Set (Fin 67)) := by
       intro x hx y hy hne
       by_contra hMissing
@@ -82,6 +86,7 @@ theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
         (insert_subset (hT x hx) (singleton_subset_iff.mpr (hT y hy))) hInd
       rw [card_erase_of_mem hp, hP, show ({x, y} : Finset (Fin 67)).card = 2 by simp [hne]] at h
       omega
+    refine ⟨hCl, ?_⟩
     by_contra! hBig
     obtain ⟨K, hK, hc⟩ := exists_subset_card_eq (show 3 ≤ (fiber p).card by omega)
     have hTri : G.IsNClique 3 K := ⟨hCl.subset hK, hc⟩
@@ -107,10 +112,8 @@ theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
     apply Finset.disjoint_left.mpr
     intro x hp hq
     exact hn (singleton_inj.mp ((mem_filter.mp hp).2.symm.trans (mem_filter.mp hq).2))
-  have hScard : S.card ≤ 8 := by
-    rw [← hCover, card_biUnion hDis]
-    have h := sum_le_sum hFiber
-    simpa [hP] using h
+  have hScard : S.card = ∑ p ∈ P, (fiber p).card :=
+    (congrArg card hCover).symm.trans (card_biUnion hDis)
   have hSum₁ : R.card ≤ crossContacts (G := G) I R a := by simpa [crossContacts, R, neighbors, P] using sum_le_sum hPos
   have hSum₂ : 2 * R.card ≤ crossContacts (G := G) I R a + S.card := by
     have hSsum : S.card = ∑ x ∈ R, if (neighbors x).card = 1 then (1 : Nat) else 0 := by
@@ -122,6 +125,22 @@ theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
     have h2 : (∑ _x ∈ R, (2 : Nat)) = 2 * R.card := by simp [Nat.mul_comm]
     rw [← h2]
     exact sum_le_sum fun x hx => by have := hPos x hx; split <;> omega
+  exact ⟨hFiber, hSum₁, hScard ▸ hSum₂⟩
+
+theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
+    (hSize : I.card = 10) (ha : a ∈ I) (hFour : (privateGroup (G := G) I a).card = 4) :
+    let R := residue (G := G) I
+    max R.card (2 * R.card - 8) ≤ crossContacts (G := G) I R a := by
+  classical
+  let R := residue (G := G) I
+  let P := privateGroup (G := G) I a
+  let fiber := fun p : Fin 67 => R.filter (fun x => P.filter (G.Adj x) = {p})
+  obtain ⟨hFiber, hSum₁, hSum₂⟩ := ten_anchor_size_four_cross_ledger hG hNo14 hI hSize ha hFour
+  change R.card ≤ crossContacts (G := G) I R a at hSum₁
+  change 2 * R.card ≤ crossContacts (G := G) I R a + ∑ p ∈ P, (fiber p).card at hSum₂
+  have h := sum_le_sum (s := P) (fun p hp => (hFiber p hp).2)
+  have hBound : (∑ p ∈ P, (fiber p).card) ≤ 8 := by simpa [P, hFour] using h
   change max R.card (2 * R.card - 8) ≤ crossContacts (G := G) I R a
   exact max_le hSum₁ (by omega)
 

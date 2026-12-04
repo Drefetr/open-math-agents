@@ -5,27 +5,33 @@ namespace Erdos151.Order67
 
 open Finset SimpleGraph TwelveAnchorFloor
 
-private theorem eight_dense_of_independent_two {V : Type*} [Fintype V] [DecidableEq V]
+/-- With eight vertices and independence at most two, each vertex has at
+least four neighbors because its nonneighbors form a clique. -/
+theorem eight_degree_of_independent_two {V : Type*} [Fintype V] [DecidableEq V]
     (B : SimpleGraph V) [DecidableRel B.Adj] (hV : Fintype.card V = 8)
-    (hCl : B.CliqueFree 4) (hInd : ∀ S : Finset V, B.IsIndepSet S → S.card ≤ 2) :
-    16 ≤ B.edgeFinset.card := by
+    (hCl : B.CliqueFree 4) (hInd : ∀ S : Finset V, B.IsIndepSet S → S.card ≤ 2) (v : V) :
+    4 ≤ B.degree v := by
   have hTri : Bᶜ.CliqueFree 3 := by
     intro S hS
     have hi : B.IsIndepSet S := by simpa only [isClique_compl] using hS.1
     have hc := hInd S hi
     rw [hS.2] at hc
     omega
-  have hDegree (v : V) : 4 ≤ B.degree v := by
-    have hNeigh : B.IsClique (Bᶜ.neighborFinset v : Set V) := by
-      simpa only [← isClique_compl, compl_compl, coe_neighborFinset] using
-        Bᶜ.isIndepSet_neighborSet_of_triangleFree hTri v
-    have hBound : (Bᶜ.neighborFinset v).card ≤ 3 := by
-      by_contra! hBig
-      obtain ⟨S, hS, hFour⟩ := exists_subset_card_eq (show 4 ≤ (Bᶜ.neighborFinset v).card by omega)
-      exact hCl S ⟨hNeigh.subset hS, hFour⟩
-    rw [Bᶜ.card_neighborFinset_eq_degree, B.degree_compl, hV] at hBound
-    omega
-  have h := sum_le_sum (s := (univ : Finset V)) (fun v _ => hDegree v)
+  have hNeigh : B.IsClique (Bᶜ.neighborFinset v : Set V) := by
+    simpa only [← isClique_compl, compl_compl, coe_neighborFinset] using
+      Bᶜ.isIndepSet_neighborSet_of_triangleFree hTri v
+  have hBound : (Bᶜ.neighborFinset v).card ≤ 3 := by
+    by_contra! hBig
+    obtain ⟨S, hS, hFour⟩ := exists_subset_card_eq (show 4 ≤ (Bᶜ.neighborFinset v).card by omega)
+    exact hCl S ⟨hNeigh.subset hS, hFour⟩
+  rw [Bᶜ.card_neighborFinset_eq_degree, B.degree_compl, hV] at hBound
+  omega
+
+theorem eight_dense_of_independent_two {V : Type*} [Fintype V] [DecidableEq V]
+    (B : SimpleGraph V) [DecidableRel B.Adj] (hV : Fintype.card V = 8)
+    (hCl : B.CliqueFree 4) (hInd : ∀ S : Finset V, B.IsIndepSet S → S.card ≤ 2) :
+    16 ≤ B.edgeFinset.card := by
+  have h := sum_le_sum (s := (univ : Finset V)) (fun v _ => eight_degree_of_independent_two B hV hCl hInd v)
   rw [sum_const, smul_eq_mul, card_univ, hV, B.sum_degrees_eq_twice_card_edges] at h
   omega
 

@@ -55,16 +55,17 @@ def TenAnchorTightProfile (z e c0 c1 c2 c3 c4 : Nat) : Prop :=
 set_option maxHeartbeats 1200000 in
 /-- The weighted sum of the two budget inequalities retains the dependence
 between the ordinary-link cap and the cost of each possible unique count. -/
-theorem ten_anchor_effective_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Nat}
+theorem ten_anchor_effective_at_most_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Nat}
     (hz : z ≤ 17) (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
     (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
-    (hpack : 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 = 62)
+    (hpack : 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 ≤ 62)
     (hedges : tenAnchorCatalogueFloor z ≤ e)
     (hcontacts : 2 * z ≤ 13 * c0 + 8 * c1 + 5 * c2 + 2 * c3)
     (hcost : 2 * e + 9 * z ≤ tenAnchorWeightedScore false z c0 c1 c2 c3 c4)
     (hjoint : 2 * e + 11 * z ≤ tenAnchorWeightedScore true z c0 c1 c2 c3 c4) :
-    TenAnchorTightProfile z e c0 c1 c2 c3 c4 := by
-  have hlinear : 2 * (57 - z) = 62 + tenAnchorPrivateCount c1 c2 c3 c4 := by omega
+    2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 = 62 ∧
+      TenAnchorTightProfile z e c0 c1 c2 c3 c4 := by
+  have hlinear : 2 * (57 - z) ≤ 62 + tenAnchorPrivateCount c1 c2 c3 c4 := by omega
   clear hpack
   interval_cases z <;>
     norm_num [tenAnchorWeightedScore, tenAnchorConditionedScore, tenAnchorConditionedLinks,
@@ -74,5 +75,16 @@ theorem ten_anchor_effective_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Nat}
   all_goals
     have h4 : c4 ≤ 10 := by omega
     interval_cases c4 <;> omega
+
+theorem ten_anchor_effective_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Nat}
+    (hz : z ≤ 17) (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
+    (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
+    (hpack : 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 = 62)
+    (hedges : tenAnchorCatalogueFloor z ≤ e)
+    (hcontacts : 2 * z ≤ 13 * c0 + 8 * c1 + 5 * c2 + 2 * c3)
+    (hcost : 2 * e + 9 * z ≤ tenAnchorWeightedScore false z c0 c1 c2 c3 c4)
+    (hjoint : 2 * e + 11 * z ≤ tenAnchorWeightedScore true z c0 c1 c2 c3 c4) :
+    TenAnchorTightProfile z e c0 c1 c2 c3 c4 :=
+  (ten_anchor_effective_at_most_sixty_two_profiles hz hgroups hprivate hpack.le hedges hcontacts hcost hjoint).2
 
 end Erdos151.Order67

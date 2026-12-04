@@ -9,41 +9,80 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-/-- Count the internal residue edges by summing their two endpoints. -/
-theorem residue_internal_degree_sum (G : SimpleGraph (Fin 67)) (R : Finset (Fin 67)) :
-    (∑ x ∈ R, (R.filter (G.Adj x)).card) = 2 * (G.induce (R : Set (Fin 67))).edgeFinset.card := by
+/-- The induced degree counts exactly the neighbors retained in the subset. -/
+theorem induced_degree_eq_card_filter {V : Type*} [DecidableEq V] (G : SimpleGraph V) (R : Finset V) (x : R) :
+    (G.induce (R : Set V)).degree x = (R.filter (G.Adj x.val)).card := by
   classical
-  let B := G.induce (R : Set (Fin 67))
-  have hDegree (x : R) : B.degree x = (R.filter (G.Adj x.val)).card := by
-    have hMap : (B.neighborFinset x).map (Function.Embedding.subtype (fun y => y ∈ R)) = R.filter (G.Adj x.val) := by
-      ext y
-      constructor
-      · intro hy
-        obtain ⟨a, ha, rfl⟩ := mem_map.mp hy
-        exact mem_filter.mpr ⟨a.property, (B.mem_neighborFinset _ _).mp ha⟩
-      · intro hy
-        obtain ⟨hyR, hxy⟩ := mem_filter.mp hy
-        exact mem_map.mpr ⟨⟨y, hyR⟩, (B.mem_neighborFinset _ _).mpr hxy, rfl⟩
-    rw [← B.card_neighborFinset_eq_degree, ← hMap, card_map]
+  let B := G.induce (R : Set V)
+  have hMap : (B.neighborFinset x).map (Function.Embedding.subtype (fun y => y ∈ R)) = R.filter (G.Adj x.val) := by
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨a, ha, rfl⟩ := mem_map.mp hy
+      exact mem_filter.mpr ⟨a.property, (B.mem_neighborFinset _ _).mp ha⟩
+    · intro hy
+      obtain ⟨hyR, hxy⟩ := mem_filter.mp hy
+      exact mem_map.mpr ⟨⟨y, hyR⟩, (B.mem_neighborFinset _ _).mpr hxy, rfl⟩
+  change B.degree x = _
+  rw [← B.card_neighborFinset_eq_degree, ← hMap, card_map]
+
+open Classical in
+/-- Count the internal residue edges by summing their two endpoints. -/
+theorem residue_internal_degree_sum {V : Type*} [DecidableEq V] (G : SimpleGraph V) (R : Finset V) :
+    (∑ x ∈ R, (R.filter (G.Adj x)).card) = 2 * (G.induce (R : Set V)).edgeFinset.card := by
+  classical
+  let B := G.induce (R : Set V)
   calc
     _ = ∑ x : R, (R.filter (G.Adj x.val)).card := (Finset.sum_coe_sort R _).symm
-    _ = ∑ x : R, B.degree x := sum_congr rfl fun x _ => (hDegree x).symm
+    _ = ∑ x : R, B.degree x := sum_congr rfl fun x _ => (induced_degree_eq_card_filter G R x).symm
     _ = _ := B.sum_degrees_eq_twice_card_edges
 
 open Classical in
-theorem ten_anchor_sum_ordinary_links {G : SimpleGraph (Fin 67)} (I R : Finset (Fin 67)) :
-    (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) = ∑ a ∈ I, (R.filter (G.Adj a)).card := by
+/-- Both sums count the same incidences across the two sets. -/
+theorem sum_induced_cross_contacts_comm {G : SimpleGraph (Fin 67)} (I R : Finset (Fin 67)) :
+    (∑ x ∈ R, (I.filter (G.Adj x)).card) = ∑ a ∈ I, (R.filter (G.Adj a)).card := by
   classical
   have hCount (S : Finset (Fin 67)) (x : Fin 67) : (S.filter (G.Adj x)).card =
       ∑ a ∈ S, if G.Adj x a then (1 : Nat) else 0 := by
     rw [← sum_filter]
     simp
+  simp_rw [hCount]
+  rw [sum_comm]
+  simp only [G.adj_comm]
+
+open Classical in
+theorem ten_anchor_sum_ordinary_links {G : SimpleGraph (Fin 67)} (I R : Finset (Fin 67)) :
+    (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) = ∑ a ∈ I, (R.filter (G.Adj a)).card := by
+  classical
   have hOrd (x : Fin 67) : ordinaryNeighbors (G := G) I x = I.filter (G.Adj x) := by
     ext a
     simp [mem_ordinaryNeighbors]
-  simp_rw [hOrd, hCount]
-  rw [sum_comm]
-  simp only [G.adj_comm]
+  simpa only [hOrd] using (sum_induced_cross_contacts_comm (G := G) I R)
+
+open Classical in
+/-- An induced edge lies in one part of the partition or crosses the cut. -/
+theorem residue_induced_edge_partition {G : SimpleGraph (Fin 67)} {R T : Finset (Fin 67)} (hT : T ⊆ R) :
+    let S := R \ T
+    (G.induce (R : Set (Fin 67))).edgeFinset.card =
+      (G.induce (T : Set (Fin 67))).edgeFinset.card + (G.induce (S : Set (Fin 67))).edgeFinset.card +
+      ∑ x ∈ S, (T.filter (G.Adj x)).card := by
+  classical
+  let S := R \ T
+  have hJoin : T ∪ S = R := union_sdiff_of_subset hT
+  have hDis : Disjoint T S := Finset.disjoint_left.mpr fun _ ht hs => (mem_sdiff.mp hs).2 ht
+  have hRow (x : Fin 67) : (R.filter (G.Adj x)).card = (T.filter (G.Adj x)).card + (S.filter (G.Adj x)).card := by
+    rw [← hJoin, filter_union, card_union_of_disjoint (hDis.mono (filter_subset _ _) (filter_subset _ _))]
+  have hSplit (f : Fin 67 → Nat) : (∑ x ∈ R, f x) = (∑ x ∈ T, f x) + ∑ x ∈ S, f x := by
+    rw [← hJoin, sum_union hDis]
+  have hCount := residue_internal_degree_sum G R
+  rw [hSplit] at hCount
+  simp_rw [hRow] at hCount
+  rw [sum_add_distrib, sum_add_distrib, residue_internal_degree_sum G T, residue_internal_degree_sum G S,
+    sum_induced_cross_contacts_comm S T] at hCount
+  change (G.induce (R : Set (Fin 67))).edgeFinset.card =
+    (G.induce (T : Set (Fin 67))).edgeFinset.card + (G.induce (S : Set (Fin 67))).edgeFinset.card +
+    ∑ x ∈ S, (T.filter (G.Adj x)).card
+  omega
 
 noncomputable def tenAnchorPrivateSize (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) (a : Fin 67) : Fin 5 :=
   ⟨min (privateGroup (G := G) I a).card 4, (min_le_right _ _).trans_lt (by decide)⟩
@@ -96,10 +135,10 @@ theorem ten_anchor_residue_order_bound {G : SimpleGraph (Fin 67)} {I : Finset (F
 open Classical in
 /-- The actual degree and incidence counts give the numerical profile once
 the per-anchor link caps, cross costs, and residual density are supplied. -/
-theorem ten_anchor_actual_profiles_of_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+theorem ten_anchor_actual_profiles_at_most_of_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
-    (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62)
+    (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 62)
     (hEdges : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
       (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
     (hLinks : ∀ a ∈ I,
@@ -112,8 +151,9 @@ theorem ten_anchor_actual_profiles_of_bounds {G : SimpleGraph (Fin 67)} {I : Fin
       tenAnchorConditionedCost R.card (tenAnchorPrivateSize G I a) q ≤ crossContacts (G := G) I R a) :
     let R := residue (G := G) I
     let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
-    TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
-      (c 0) (c 1) (c 2) (c 3) (c 4) := by
+    (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62 ∧
+      TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
+        (c 0) (c 1) (c 2) (c 3) (c 4) := by
   classical
   let R := residue (G := G) I
   let p := tenAnchorPrivateSize G I
@@ -140,16 +180,39 @@ theorem ten_anchor_actual_profiles_of_bounds {G : SimpleGraph (Fin 67)} {I : Fin
       exact mem_filter.mpr ⟨(mem_filter.mp hx).1, by rw [(mem_filter.mp hx).2]; decide⟩
     exact (card_le_card hSub).trans_eq hCoverEq
   have hPacking := effective_sum_add_bare_private_count (G := G) I
-  rw [hPack, ← hSizes, hCoverEq] at hPacking
-  have hEffective : 2 * (57 - R.card) - (∑ a ∈ I, (p a).val) = 62 := by omega
+  rw [← hSizes, hCoverEq] at hPacking
+  have hEffective : 2 * (57 - R.card) - (∑ a ∈ I, (p a).val) =
+      ∑ x ∈ univ \ I, min (bareContacts G I x) 2 := by omega
   have hBudget := residue_degree_budget_counting (I := I) hDegree
   change (∑ x ∈ R, (R.filter (G.Adj x)).card) + ordinary + cross ≤ 13 * R.card at hBudget
   rw [residue_internal_degree_sum] at hBudget
   have hCap : ordinary ≤ ∑ a ∈ I, (tenAnchorConditionedLinks (p a))[q a]?.getD 0 := by
     rw [show ordinary = _ from ten_anchor_sum_ordinary_links I R]
     exact sum_le_sum fun a ha => (hLinks a ha).2
-  exact ten_anchor_profiles_of_group_budgets I p q (z := R.card)
-    (ten_anchor_residue_order_bound hG hNo14 hI hSize) hSize hSizesBound hEffective hEdges
+  obtain ⟨hExact, hProfile⟩ := ten_anchor_profiles_at_most_of_group_budgets I p q (z := R.card)
+    (ten_anchor_residue_order_bound hG hNo14 hI hSize) hSize hSizesBound (hEffective.trans_le hPack) hEdges
     (fun a ha => (hLinks a ha).1) (ordinary_residue_contacts hLocal).2 hCap (sum_le_sum hCross) hBudget
+  exact ⟨hEffective.symm.trans hExact, hProfile⟩
+
+open Classical in
+theorem ten_anchor_actual_profiles_of_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62)
+    (hEdges : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
+      (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
+    (hLinks : ∀ a ∈ I,
+      let caps := tenAnchorConditionedLinks (tenAnchorPrivateSize G I a)
+      let q := (ordinaryUnique (G := G) I (residue (G := G) I) a).card
+      q < caps.length ∧ ((residue (G := G) I).filter (G.Adj a)).card ≤ caps[q]?.getD 0)
+    (hCross : ∀ a ∈ I,
+      let R := residue (G := G) I
+      let q := (ordinaryUnique (G := G) I R a).card
+      tenAnchorConditionedCost R.card (tenAnchorPrivateSize G I a) q ≤ crossContacts (G := G) I R a) :
+    let R := residue (G := G) I
+    let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
+    TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
+      (c 0) (c 1) (c 2) (c 3) (c 4) :=
+  (ten_anchor_actual_profiles_at_most_of_bounds hG hNo14 hI hLocal hSize hPack.le hEdges hLinks hCross).2
 
 end Erdos151.Order67

@@ -34,7 +34,8 @@ theorem card_le_eight_of_independent_two {T : Finset (Fin 67)} (hG : G.CliqueFre
     omega
   exact ramseyThreeFourOnNine Bᶜ hTri (by simpa only [compl_compl] using hCl)
 
-private theorem card_le_three_of_independent_one {T : Finset (Fin 67)} (hG : G.CliqueFree 4)
+/-- A set of independence at most one in a four-clique-free graph has size at most three. -/
+theorem card_le_three_of_independent_one {T : Finset (Fin 67)} (hG : G.CliqueFree 4)
     (hT : ∀ S ⊆ T, G.IsIndepSet S → S.card ≤ 1) : T.card ≤ 3 := by
   classical
   have hClique : G.IsClique (T : Set (Fin 67)) := by

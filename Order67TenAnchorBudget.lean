@@ -60,10 +60,10 @@ private theorem tenAnchor_link_with_unique (p : Fin 5) (q : Nat)
 
 /-- The conditioned caps and cross costs give all seven arithmetic profiles
 from an ordinary incidence lower bound and the residue degree budget. -/
-theorem ten_anchor_profiles_of_group_budgets {ι : Type*} (I : Finset ι) (p : ι → Fin 5) (q : ι → Nat)
+theorem ten_anchor_profiles_at_most_of_group_budgets {ι : Type*} (I : Finset ι) (p : ι → Fin 5) (q : ι → Nat)
     {z e ordinary cross : Nat} (hz : z ≤ 17) (hI : I.card = 10)
     (hPrivate : (∑ a ∈ I, (p a).val) ≤ 57 - z)
-    (hPack : 2 * (57 - z) - (∑ a ∈ I, (p a).val) = 62)
+    (hPack : 2 * (57 - z) - (∑ a ∈ I, (p a).val) ≤ 62)
     (hEdges : tenAnchorCatalogueFloor z ≤ e)
     (hUnique : ∀ a ∈ I, q a < (tenAnchorConditionedLinks (p a)).length)
     (hOrdinary : 2 * z ≤ ordinary + ∑ a ∈ I, q a)
@@ -71,7 +71,7 @@ theorem ten_anchor_profiles_of_group_budgets {ι : Type*} (I : Finset ι) (p : �
     (hCross : (∑ a ∈ I, tenAnchorConditionedCost z (p a) (q a)) ≤ cross)
     (hBudget : 2 * e + ordinary + cross ≤ 13 * z) :
     let c := tenAnchorGroupCount I p
-    TenAnchorTightProfile z e (c 0) (c 1) (c 2) (c 3) (c 4) := by
+    2 * (57 - z) - (∑ a ∈ I, (p a).val) = 62 ∧ TenAnchorTightProfile z e (c 0) (c 1) (c 2) (c 3) (c 4) := by
   let c := tenAnchorGroupCount I p
   have hCount : c 0 + c 1 + c 2 + c 3 + c 4 = 10 := by
     simpa [c, hI] using (sum_group_weights I p (fun _ => 1)).symm
@@ -94,7 +94,23 @@ theorem ten_anchor_profiles_of_group_budgets {ι : Type*} (I : Finset ι) (p : �
   have hSimple := hScores false
   have hJoint := hScores true
   simp only [Bool.false_eq_true, if_false, if_true, add_zero, c] at hSimple hJoint
-  refine ten_anchor_effective_sixty_two_profiles hz hCount (hSizes ▸ hPrivate) (hSizes ▸ hPack)
-    hEdges hContacts ?_ ?_ <;> omega
+  rw [hSizes]
+  refine ten_anchor_effective_at_most_sixty_two_profiles hz hCount (hSizes ▸ hPrivate) (hSizes ▸ hPack)
+    hEdges hContacts ?_ ?_ <;> dsimp only [c] <;> omega
+
+theorem ten_anchor_profiles_of_group_budgets {ι : Type*} (I : Finset ι) (p : ι → Fin 5) (q : ι → Nat)
+    {z e ordinary cross : Nat} (hz : z ≤ 17) (hI : I.card = 10)
+    (hPrivate : (∑ a ∈ I, (p a).val) ≤ 57 - z)
+    (hPack : 2 * (57 - z) - (∑ a ∈ I, (p a).val) = 62)
+    (hEdges : tenAnchorCatalogueFloor z ≤ e)
+    (hUnique : ∀ a ∈ I, q a < (tenAnchorConditionedLinks (p a)).length)
+    (hOrdinary : 2 * z ≤ ordinary + ∑ a ∈ I, q a)
+    (hLink : ordinary ≤ ∑ a ∈ I, (tenAnchorConditionedLinks (p a))[q a]?.getD 0)
+    (hCross : (∑ a ∈ I, tenAnchorConditionedCost z (p a) (q a)) ≤ cross)
+    (hBudget : 2 * e + ordinary + cross ≤ 13 * z) :
+    let c := tenAnchorGroupCount I p
+    TenAnchorTightProfile z e (c 0) (c 1) (c 2) (c 3) (c 4) :=
+  (ten_anchor_profiles_at_most_of_group_budgets I p q hz hI hPrivate hPack.le hEdges
+    hUnique hOrdinary hLink hCross hBudget).2
 
 end Erdos151.Order67
