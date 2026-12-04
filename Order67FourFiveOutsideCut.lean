@@ -7,7 +7,8 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-private theorem independent_pair_of_four_le {n : Nat} {G : SimpleGraph (Fin n)} (hG : G.CliqueFree 4)
+/-- At least four vertices in a four-clique-free graph contain an independent pair. -/
+theorem independent_pair_of_four_le {n : Nat} {G : SimpleGraph (Fin n)} (hG : G.CliqueFree 4)
     {S : Finset (Fin n)} (hS : 4 ≤ S.card) :
     ∃ P ⊆ S, P.card = 2 ∧ G.IsIndepSet P := by
   obtain ⟨T, hTS, hT⟩ := exists_subset_card_eq hS
