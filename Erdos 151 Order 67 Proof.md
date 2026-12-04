@@ -26250,11 +26250,40 @@ With two XII rows, the common part $C$ and exterior $E$ have equal size at most 
 
 Lean extracts both terminal ranks and the directed overlap bound from ordinary enlargement chains. The graph theorem uses the local packing floors and the low-goodness premise for $D,R$, constructs the chains, and closes all three crossing cases. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Lean terminal ranks](Order67PairedLeafRanks.lean) · [Lean graph theorem](Order67PairedLeafGraph.lean)
 
+##### Two daughters at one common mate
+
+Let the two marks $a,b$ have common mate $A$. The daughter terminals must be XI with five nonmarks including $A$. A XII through width five fails raw. With width six, keeping $A$ bars the sister and needs six nonmarks, above cap five. Losing $A$ keeps at least six old lows and lowers the cap to four, though at least five nonmarks are needed. Width seven keeps $A$ and requires seven nonmarks against cap six.
+
+In the XI, the five chosen nonmarks have total grade $g=49$ or $50$. The omitted sister costs one shortage. If $\delta$ is their spoke deficit below seven, and $\sigma$ is the omitted-nonmark shortage, then $\delta+\sigma\le2$. The chosen nonmark cut has $g-37+\delta$ edges, since the mate sends two edges to the daughters. Its high excess is at most $g-49$. In particular each of the seven omitted columns has width at most three. At least two chosen nonmarks are $T=(10,7)$, since the row needs at least four grade tens and only two can pay an extra deficit.
+
+Every $T$ uses a width-seven XII with both marks and five nonmarks. It omits $A$, which bars either daughter. This applies also when $A$ is a $T$ source and already has both daughters among its old highs. The five nonmarks must total at least 47 in grade and the selected extra deficit plus omitted-nonmark shortage is at most one. Enumerate the 25 root profiles of the five chosen grades and spoke counts up to permutations fixing $A$. For each admissible cut, complete its omitted side with all triangle-free edge patterns. The optimistic gates retain every pinned $T$ option under upper-spoke and bare-independence tests. At exact labels impose all required local rows, an unrestricted maximum XII, directed overlap, and compulsory common-low coverage.
+
+Only five labeled roots remain. Each has seven spokes at all twelve nonmarks, $A=0$ with no nonmark neighbor, and the root XI on nonmarks $\{0,1,2,3,4\}$. This root is exact. In all five labels the high types are the two daughters and $R=(9,7),T=(10,7)$, which are low-good. A nonbare ordinary low append at a daughter or $T$ fails the centered raw bounds. At $R$ the only possible append terminal would have width six at XII and high grade at least 59. Choosing both daughters has grade ceiling 58. Choosing one bars $A$ and costs five nonmark deficits and two shortages, beyond cap five. Choosing neither costs six deficits.
+
+The following supports list only the nonmarks. Each $T$ row also chooses both daughters. The short menu checks are in the [discarded-low replay](Order67FourteenHighMaxTenTwoSpokesTwelveCommonMateDiscard.py).
+
+| Rooted labels | $T$ source | Its forced nonmark support | New nonmark pair | Exact receiving $T_1$ support |
+|---|---:|---|---|---|
+| 19, 20, 21 | 6 | $\{1,2,5,10,11\}$ | $\{10,11\}$ | $\{3,4,6,7,8\}$ |
+| 52 | 5 | $\{1,6,9,10,11\}$ | $\{10,11\}$ | $\{3,4,5,7,8\}$ |
+| 64 | 7 | $\{1,3,6,9,10\}$ | $\{9,10\}$ | $\{2,4,5,7,8\}$ or $\{2,5,7,8,11\}$ |
+
+For labels 19 and 21 the receiving $T_1$ menu is already unique. Its alternative in label 20 chooses $T_7$, whose two possible rows introduce 11 and both daughters. Three shared entrants exceed two slots at that exact $T_1$. In these three labels the alternative at $T_6$ chooses $T_1$ and shares four entrants with it, beyond two slots plus one allowance. The remaining table rows follow from local packing.
+
+In each line the two daughters are entrants at the displayed source, which the exact $T_1$ row chooses. The daughters cannot enter in one pair, since the discarded low would then see the source and both marks at $T_1$. Thus the source discards an original low $\mu$ to introduce $a$ and a member $x$ of the displayed new nonmark pair. The low $\mu$ is bare to the source, $a$ and $x$.
+
+At the root XI of $a$, $\mu$ is old. It misses $A$ ordinarily through $a$. The bare high neighbors of the displayed source and $x$ also force ordinary misses at every other root choice, except possibly 2 in label 52. With at most one possible chosen high contact, $\mu$ cannot be a discarded low in a full pair swap and must be retained. In labels 19–21 the source already has two root high crossings through 1,2. In label 52 the high $x$ has two through 3,4. In label 64 the source has two through 1,3. The retained $\mu$ adds a third bare contact at that high. This contradicts the root's exactness in every label.
+
+```text
+python -BS Order67FourteenHighMaxTenTwoSpokesTwelveCommonMate.py
+python -BS Order67FourteenHighMaxTenTwoSpokesTwelveCommonMateDiscard.py
+```
+
 ##### Two marks with distinct daughter mates and no seven-spoke grade ten
 
 Write $a,b$ for the daughters with mates $A,B$, and assume there is no $T=(10,7)$. At either daughter the XI must keep its mate. Choosing five nonmarks without the peer needs at least four grade tens and costs at least nine deficits. It therefore chooses the peer and four $D=(10,6)$, spending the full deficit cap eight. A width-six XII without the peer fails the deficit cap, and one with the peer can only choose five seven-spoke nonmarks. Their total grade with the peer is at most 54 against 58. A full width-seven XII chooses the peer and six $R=(9,7)$, also at equality. Both ranks have exactly two high crossings at each omitted nonmark, including the crossing from the chosen peer to its mate.
 
-If one daughter uses XI and the other XII, their nonmark supports of four $D$ and six $R$ are disjoint and include their respective mates. The cut count is $12-1$ from the six $R$ and $8-1$ from the four $D$, since each chosen peer contributes one crossing to the opposite mate. If both use XII, directed overlap bounds their support intersection by three. The exclusive $R$ exhaust their high neighbors in the opposite row, counting the daughter crossing at a mate. Thus each common $R$ has both nonmark neighbors in the exterior, and each exterior vertex sees two common $R$. Any two exterior vertices share such a neighbor and cannot be adjacent. Every nonmark has high degree at most two, including the daughter edge at a mate. This contradicts the maximum grade ten.
+If one daughter uses XI and the other XII, their nonmark supports of four $D$ and six $R$ are disjoint and include their respective mates. The XI forces the cut between the supports to have $12-1=11$ edges, while the XII forces $8-1=7$ edges in the same cut. In each count the chosen peer contributes one crossing to the opposite mate. If both use XII, directed overlap bounds their support intersection by three. The exclusive $R$ exhaust their high neighbors in the opposite row, counting the daughter crossing at a mate. Thus each common $R$ has both nonmark neighbors in the exterior, and each exterior vertex sees two common $R$. Any two exterior vertices share such a neighbor and cannot be adjacent. Every nonmark has high degree at most two, including the daughter edge at a mate. This contradicts the maximum grade ten.
 
 If both use XI, write $C$ for the intersection, $E$ for the exterior, and $c=|C|\le2$. Both mates lie in exclusive parts. Their cut degree to the opposite exclusive part is one and every other exclusive vertex has cut degree two. Each exclusive vertex has two neighbors in $E$, and every member of $C$ has four neighbors there. Each exterior vertex must see two vertices in each row.
 
@@ -26264,6 +26293,18 @@ If both use XI, write $C$ for the intersection, $E$ for the exterior, and $c=|C|
 
 The distinct-mate profile therefore requires a $T$.
 
+##### Two marks with distinct daughter mates and a seven-spoke grade ten
+
+Every $T$ has a full width-seven XII with both daughters, barring their mates. Its five nonmark grades total at least $47+E$, with $E$ the off-center high excess. The selected extra spoke deficit $\delta$ and omitted nonmark shortage $\sigma$ satisfy $\delta+\sigma\le1$. Thus the row chooses at least two grade tens, at most one with fewer than seven spokes. It follows that some unattached $T$ is available as a root even if an attached $T$ also occurs.
+
+The five chosen nonmarks have high degree sum $g-35+\delta$. Their cut and the two chosen daughters give $g-36+\delta$ high crossings into the six omitted non-source nonmarks after deducting the three center crossings. Sort the six column counts within mate and nonmate roles, with $E\le g-47$ and $\sigma\le1-\delta$. Subtract the chosen daughter crossing from a mate column to obtain the nonmark cut. The center column has three edges if unattached, two if a mate. Complete the omitted nonmark interiors subject to bare triangle-freeness and retention of all old center highs. Preserve the root, chosen side, pinned low spokes and mate roles in the quotient.
+
+The 21 selected type profiles give 1,165 unattached-root cuts and 399,174 triangle-free completions. In 429 cases all optimistic $T$ rows and an unrestricted maximum XII are possible, but at least one daughter's centered menu is empty in each. The attached audit covers another 259 cuts and 40,706 completions and reaches one such rejection. The direct and generic calculations agree on all 860 daughter menus at this stage and 450 sampled $T$ gate rounds. This excludes the distinct-mate profile. [Distinct-mate replay](Order67FourteenHighMaxTenTwoSpokesTwelveDistinctMates.py)
+
+```text
+python -BS Order67FourteenHighMaxTenTwoSpokesTwelveDistinctMates.py --kind both
+```
+
 ##### Two marks with an isolate and a daughter
 
 Write $J$ for the isolate, $a$ for the daughter, and $A$ for her mate. At $a$, XI through width four fails raw. A width-five XI cannot choose $J$, since the high grade sum would be at most 48 against 49. Thus it chooses five nonmarks including $A$, with grade sum $g\ge49$ and at most one unit of extra deficit plus omitted-nonmark shortage, since $J$ spends two shortages. Its nonmark cut has $g-36+\delta$ edges, with high excess at most $g-49$.
@@ -26271,6 +26312,40 @@ Write $J$ for the isolate, $a$ for the daughter, and $A$ for her mate. At $a$, X
 A XII through width five fails raw. At width six it must choose $J$ to fit the cap. Losing $A$ would allow only four deficits, so the five nonmarks include $A$ and have seven spokes. Their grade sum must reach 50, so all are $T$. All seven omitted nonmarks have two high crossings. At width seven it must choose $J$ and six seven-spoke nonmarks including $A$, with grade sum at least 55. There is no nonmark shortage. The six omitted nonmarks receive $g-43$ high crossings, with excess $g-55$. In all three ranks some selected nonmark has type $T$.
 
 Every $T$ chooses both marks, five nonmarks with grade sum at least 48, and retains all three old high neighbors. It omits $A$. The extra chosen deficit, omitted-nonmark shortage, and low excess sum to at most one, by counting the one daughter crossing to $A$ and the three crossings to the center. These give the centered cuts for a rooted census.
+
+The centered daughter ranks have respectively 10, one and 34 type profiles. Normalize the selected types and cut columns and complete all omitted-side triangle-free graphs. Keep the root daughter row and test an unrestricted maximum XII. Of the completions, twelve rooted XI and 27 rooted width-seven XII graphs pass the pinned $T$ gates, and no exact domains remain. The width-six rank has no optimistic survivors. The direct $T$ gates match the generic projection on 266 sampled completions. [Isolate and daughter replay](Order67FourteenHighMaxTenTwoSpokesTwelveIsolateDaughter.py)
+
+| Daughter rank | Rooted cuts | Completions after partial pruning | Optimistic roots | Nonempty refined domains |
+|---|---:|---:|---:|---:|
+| XI | 197 | 22,632 | 12 | 0 |
+| Width-six XII | 5 | 499 | 0 | 0 |
+| Width-seven XII | 3,744 | 38,983 | 27 | 0 |
+
+```text
+python -BS Order67FourteenHighMaxTenTwoSpokesTwelveIsolateDaughter.py --audit
+```
+
+##### Two isolated marks with a seven-spoke grade ten
+
+Root at a $T$. Its full XII chooses both isolates and five nonmarks whose grades sum to $g\ge49$. The extra chosen deficit $\delta$ and omitted-nonmark shortage satisfy $\delta+\sigma\le1$. There are just five type lists, since $g$ is 49 or 50. They are four $T$ and one $(9,7)$, three $T$ and one each of $(10,6),(9,7)$, four $T$ and one $(9,6)$, five $T$, or four $T$ and one $(10,6)$. The chosen nonmark cut has degree sum $g-35+\delta$, with three crossings to the center. The six other omitted columns therefore sum to $g-38+\delta$, with excess at most $g-49$ and shortage at most $1-\delta$.
+
+The five cut families give 214 rooted cuts and 16,026 completions after the partial deficit test. Twenty rooted graphs pass the optimistic $T$ check, and three exact labels remain. All three fail directed overlap with the unrestricted maximum XII. The direct checks agree with the generic projection on 66 sampled completions. [Isolated $T$ replay](Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedT.py)
+
+```text
+python -BS Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedT.py --audit
+```
+
+##### Two isolated marks without a seven-spoke grade ten
+
+Write $J_1,J_2$ for the isolates and assume no $T$. A $(9,7)$ or $(10,6)$ high admits no independent high append to its bare neighborhood. At $(9,7)$, X fails raw, and an appended XI would need five grade tens, costing ten spoke deficits against a cap of eight. At $(10,6)$ an appended XI fails raw. For either type an appended XII through width six fails raw or the marked cap. Width seven retains at least five old lows, so cap six requires both isolates and permits at most one extra deficit on five nonmarks. Without $T$ their grade sum is at most 46, below the respective floors 48 and 50. The same bounds exclude a low append. In particular $R=(9,7)$ and $D=(10,6)$ are pure.
+
+An independent high append at an isolate fails IX and X. In XI it must use full width five, with at least six retained old lows and high grade at least 48. Omitting the peer isolate would need at least three grade tens among five nonmarks and spend two shortages, beyond cap eight. Choosing the peer forces four $D$ at equality. In XII the marked cap is at most $t-1$ at width $t$, since at least five old lows are retained. It must choose the peer, and every nonmark has seven spokes. Raw forces full width seven and six $R$. The appended high survives in either rank. An ordinary nonbare high neighbor of an isolate could therefore only be the other isolate, since all the possible nonmark entrants are pure. The low independence bound makes both isolates low-good, so neither a low nor a nonmark high can witness a triangle on that edge. Hence both isolates are pure. Each must share a bare low with each $R$ and $D$, since the isolate would otherwise append to that nonmark's bare neighborhood.
+
+The two isolates share a bare low. Otherwise each can append the other, giving exact XI or XII rows of the preceding form. Their shared nonmarks have at most two swap slots from an XI source and three from a XII source, since the initial append is the peer isolate. Both ranks have exactly two high crossings at every omitted nonmark. Mixed ranks contradict the cut count of twelve versus eight. Two XII rows force every nonmark high degree to be two by the same exclusive-cut and exterior argument as at the paired marks, contradicting maximum grade ten. Two XI rows have intersection at most two, and a positive intersection gives the same triangle contradictions as in the paired case. In the disjoint case all nonmarks have at most six spokes. At a $D$, XII then fails the marked cap of at most its width $t$, since the nonmark deficits are at least $2(t-2)$ and the raw bound needs $t\ge6$. Its XI of width six must choose both isolates. It retains all four old highs and introduces the two isolates together in one original-low swap, giving a shared bare low after all.
+
+If $q$ is the number of common bare lows of the isolates, every row choosing both isolates and $p$ pure $R,D$ satisfies $p+q\le8+\lambda$, where $\lambda$ is its low-excess allowance. Each of the $p$ choices meets a bare low of each isolate. A low seeing one isolate supplies at most one such nonmark contact plus its excess, and a low seeing both supplies twice its excess to this count. The total is at most $2(8-q)+2\lambda$ and at least $2p$.
+
+At a $D$ source, X and XI through width five fail raw. Its width-six XI retains all four old highs. With one isolate it selects three $D$ and two $R$ at equality, since the nonmark grade floor is 48 and the other isolate spends two shortages. With both isolates its four old highs are grade ten, of high-degree sum at most 18. Their cut has that sum minus four edges into the seven remaining nonmarks, with no high excess. An XI with neither isolate would need six nonmarks and at least two grade tens, exceeding cap ten after four isolate shortages. At XII, width six would need six grade tens and fails the deficit cap. Width seven must choose both isolates but then needs grade sum 49 among five nonmarks, costing too many deficits. Width eight retains all four old highs, chooses both isolates and six nonmarks of grade sum $g\ge54$, and has extra deficit $\delta$ plus shortage $\sigma$ at most two. The nonmark cut into the five omitted non-source nonmarks has size $g-46+\delta$, and the low allowance is at most $2-\delta-\sigma$. At least four selected nonmarks are $D,R$. If the low allowance is positive, $g\ge55$ and $\delta\le1$, so the choices are one $D$ and five $R$. Both the two-isolate XI and the XII therefore imply $q\le4$. At $q\ge5$ every $D$ must use the exact one-isolate XI.
 
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
