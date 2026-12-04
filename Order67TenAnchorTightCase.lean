@@ -12,16 +12,14 @@ open Finset SimpleGraph TwelveAnchorFloor Std.Tactic.BVDecide.LRAT
 open Classical in
 /-- The two size-two groups and eight size-three groups force six ordinary
 unique vertices incident to ambient bare edges in the tight residue. -/
-theorem ten_anchor_tight_case_excluded_of_checked_traces {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+theorem ten_anchor_tight_case_excluded_of_bare_bound {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
     (hR : (residue (G := G) I).card = 12)
     (hEdges : (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card = 26)
     (hGroups : ∀ a ∈ I, (privateGroup (G := G) I a).card = 2 ∨ (privateGroup (G := G) I a).card = 3)
     (hTwo : (I.filter fun a => (privateGroup (G := G) I a).card = 2).card = 2)
-    (traces : Bool → Nat → Array IntAction)
-    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
-      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) : False := by
+    (hBound : TenResidueBareBound) : False := by
   classical
   let R := residue (G := G) I
   let P := privateGroup (G := G) I
@@ -127,7 +125,21 @@ theorem ten_anchor_tight_case_excluded_of_checked_traces {G : SimpleGraph (Fin 6
       rw [hp3, if_neg (by decide : (3 : Nat) ≠ 2)] at hC
       omega
     exact ten_anchor_size_three_tight_unique_has_bare_partner hNo14 hI hSize ha hp3 hR hC10 hxQ
-  exact ten_anchor_twelve_residue_excluded_of_ambient_bare_incidence hG hNo14 hI hSize hR hEdges
-    hU hSix hBare traces hChecked
+  exact ten_anchor_twelve_residue_excluded_of_bare_bound hG hNo14 hI hSize hR hEdges
+    hU hSix hBare hBound
+
+open Classical in
+theorem ten_anchor_tight_case_excluded_of_checked_traces {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hR : (residue (G := G) I).card = 12)
+    (hEdges : (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card = 26)
+    (hGroups : ∀ a ∈ I, (privateGroup (G := G) I a).card = 2 ∨ (privateGroup (G := G) I a).card = 3)
+    (hTwo : (I.filter fun a => (privateGroup (G := G) I a).card = 2).card = 2)
+    (traces : Bool → Nat → Array IntAction)
+    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
+      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) : False :=
+  ten_anchor_tight_case_excluded_of_bare_bound hG hNo14 hI hLocal hSize hR hEdges hGroups hTwo
+    (ten_residue_bare_bound_of_checked_traces traces hChecked)
 
 end Erdos151.Order67

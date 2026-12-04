@@ -1,6 +1,7 @@
 import Order67TenAnchorRemainingProfiles
 import Order67TenAnchorNineCase
 import Order67TenAnchorElevenCases
+import Order67TenAnchorDensity
 
 /-! The ten-anchor packing floor from the residue density bounds and checked traces. -/
 namespace Erdos151.Order67
@@ -8,21 +9,19 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor Std.Tactic.BVDecide.LRAT
 
 open Classical in
-/-- The stated density floor and checked tight-residue traces give the
-effective floor of 63 at any ordinary local independent ten-set. -/
-theorem effective_floor_at_local_ten_of_residue_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+/-- The density bound and the restriction on bare endpoints in a tight
+residue give an effective floor of 63 at any ordinary local ten-set. -/
+theorem effective_floor_at_local_ten_of_residue_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
-    (hDensity : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
+    (hDensity : tenAnchorProfileFloor (residue (G := G) I).card ≤
       (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
-    (traces : Bool → Nat → Array IntAction)
-    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
-      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) :
+    (hBound : TenResidueBareBound) :
     63 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 := by
   classical
   by_contra! hSmall
-  obtain ⟨_, hProfile⟩ := ten_anchor_budget_at_most_sixty_two_remaining_profiles
-    hG hNo14 hI hLocal hSize (by omega) hDensity traces hChecked
+  obtain ⟨_, hProfile⟩ := ten_anchor_remaining_profiles_of_bare_bound
+    hG hNo14 hI hLocal hSize (by omega) hDensity hBound
   let R := residue (G := G) I
   let e := (G.induce (R : Set (Fin 67))).edgeFinset.card
   let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
@@ -53,5 +52,31 @@ theorem effective_floor_at_local_ten_of_residue_density {G : SimpleGraph (Fin 67
     exact eleven hR hE h0 h1 (Or.inl ⟨h2, h3, h4⟩)
   · obtain ⟨hR, hE, h0, h1, h2, h3, h4⟩ := h11b
     exact eleven hR hE h0 h1 (Or.inr ⟨h2, h3, h4⟩)
+
+open Classical in
+theorem effective_floor_at_local_ten_of_residue_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hDensity : tenAnchorProfileFloor (residue (G := G) I).card ≤
+      (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
+    (traces : Bool → Nat → Array IntAction)
+    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
+      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) :
+    63 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 :=
+  effective_floor_at_local_ten_of_residue_bounds hG hNo14 hI hLocal hSize hDensity
+    (ten_residue_bare_bound_of_checked_traces traces hChecked)
+
+open Classical in
+/-- It suffices to prove the density inputs on graphs of orders twelve through fifteen. -/
+theorem effective_floor_at_local_ten_of_mid_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hMid : TenAnchorMidDensity)
+    (traces : Bool → Nat → Array IntAction)
+    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
+      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) :
+    63 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 :=
+  effective_floor_at_local_ten_of_residue_density hG hNo14 hI hLocal hSize
+    (ten_anchor_actual_density_from_mid_sizes hG hNo14 hI hSize hMid) traces hChecked
 
 end Erdos151.Order67

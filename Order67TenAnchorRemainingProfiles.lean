@@ -24,15 +24,13 @@ private theorem ten_anchor_only_size_pair {G : SimpleGraph (Fin 67)} {I : Finset
   exact h.imp (congrArg Fin.val) (congrArg Fin.val)
 
 open Classical in
-theorem ten_anchor_budget_at_most_sixty_two_remaining_profiles {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+theorem ten_anchor_remaining_profiles_of_bare_bound {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
     (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 62)
-    (hDensity : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
+    (hDensity : tenAnchorProfileFloor (residue (G := G) I).card ≤
       (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
-    (traces : Bool → Nat → Array IntAction)
-    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
-      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) :
+    (hBound : TenResidueBareBound) :
     let R := residue (G := G) I
     let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
     (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62 ∧
@@ -99,7 +97,25 @@ theorem ten_anchor_budget_at_most_sixty_two_remaining_profiles {G : SimpleGraph 
       ten_anchor_only_size_pair hNo14 hI hSize 2 3 hOnly ha
     have hTwo : (I.filter fun a => p a = 2).card = 2 :=
       (ten_anchor_group_count_eq_physical hNo14 hI hSize (2 : Fin 5)).symm.trans h2
-    exact (ten_anchor_tight_case_excluded_of_checked_traces hG hNo14 hI hLocal hSize hOrder hEdges
-      hGroups hTwo traces hChecked).elim
+    exact (ten_anchor_tight_case_excluded_of_bare_bound hG hNo14 hI hLocal hSize hOrder hEdges
+      hGroups hTwo hBound).elim
+
+open Classical in
+theorem ten_anchor_budget_at_most_sixty_two_remaining_profiles {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
+    (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 62)
+    (hDensity : tenAnchorProfileFloor (residue (G := G) I).card ≤
+      (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card)
+    (traces : Bool → Nat → Array IntAction)
+    (hChecked : ∀ paths code, code ∈ tenResidueBaseCodes paths →
+      check (traces paths code) (TenResidueFormula.fixedBaseFormula paths (residueBaseAdj code))) :
+    let R := residue (G := G) I
+    let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
+    (∑ x ∈ univ \ I, min (bareContacts G I x) 2) = 62 ∧
+      TenAnchorNineOrElevenProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
+        (c 0) (c 1) (c 2) (c 3) (c 4) :=
+  ten_anchor_remaining_profiles_of_bare_bound hG hNo14 hI hLocal hSize hPack hDensity
+    (ten_residue_bare_bound_of_checked_traces traces hChecked)
 
 end Erdos151.Order67

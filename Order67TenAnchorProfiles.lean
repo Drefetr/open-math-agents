@@ -43,6 +43,16 @@ def tenAnchorCatalogueFloor : Nat → Nat
   | 15 => 50
   | z => tenAnchorResidualEdgeFloor z
 
+/-- The profile exclusion only needs 39 and 47 edges at orders 14 and 15. -/
+def tenAnchorProfileFloor : Nat → Nat
+  | 14 => 39
+  | 15 => 47
+  | z => tenAnchorCatalogueFloor z
+
+theorem ten_anchor_profile_floor_le_catalogue (z : Nat) : tenAnchorProfileFloor z ≤ tenAnchorCatalogueFloor z := by
+  unfold tenAnchorProfileFloor
+  split <;> first | decide | exact le_rfl
+
 /-- The seven profiles that pass the conditioned link and cross-edge budgets. -/
 def TenAnchorTightProfile (z e c0 c1 c2 c3 c4 : Nat) : Prop :=
   (z = 9 ∧ e = 9 ∧ c0 = 1 ∧ c1 = 0 ∧ c2 = 1 ∧ c3 = 0 ∧ c4 = 8) ∨
@@ -59,7 +69,7 @@ theorem ten_anchor_effective_at_most_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Na
     (hz : z ≤ 17) (hgroups : c0 + c1 + c2 + c3 + c4 = 10)
     (hprivate : tenAnchorPrivateCount c1 c2 c3 c4 ≤ 57 - z)
     (hpack : 2 * (57 - z) - tenAnchorPrivateCount c1 c2 c3 c4 ≤ 62)
-    (hedges : tenAnchorCatalogueFloor z ≤ e)
+    (hedges : tenAnchorProfileFloor z ≤ e)
     (hcontacts : 2 * z ≤ 13 * c0 + 8 * c1 + 5 * c2 + 2 * c3)
     (hcost : 2 * e + 9 * z ≤ tenAnchorWeightedScore false z c0 c1 c2 c3 c4)
     (hjoint : 2 * e + 11 * z ≤ tenAnchorWeightedScore true z c0 c1 c2 c3 c4) :
@@ -69,7 +79,7 @@ theorem ten_anchor_effective_at_most_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Na
   clear hpack
   interval_cases z <;>
     norm_num [tenAnchorWeightedScore, tenAnchorConditionedScore, tenAnchorConditionedLinks,
-      tenAnchorConditionedCost, List.zipIdx, tenAnchorCatalogueFloor,
+      tenAnchorConditionedCost, List.zipIdx, tenAnchorProfileFloor, tenAnchorCatalogueFloor,
       tenAnchorResidualEdgeFloor, tenAnchorPrivateCount, TenAnchorTightProfile, Nat.max_def] at * <;>
     try omega
   all_goals
@@ -85,6 +95,7 @@ theorem ten_anchor_effective_sixty_two_profiles {z e c0 c1 c2 c3 c4 : Nat}
     (hcost : 2 * e + 9 * z ≤ tenAnchorWeightedScore false z c0 c1 c2 c3 c4)
     (hjoint : 2 * e + 11 * z ≤ tenAnchorWeightedScore true z c0 c1 c2 c3 c4) :
     TenAnchorTightProfile z e c0 c1 c2 c3 c4 :=
-  (ten_anchor_effective_at_most_sixty_two_profiles hz hgroups hprivate hpack.le hedges hcontacts hcost hjoint).2
+  (ten_anchor_effective_at_most_sixty_two_profiles hz hgroups hprivate hpack.le
+    ((ten_anchor_profile_floor_le_catalogue z).trans hedges) hcontacts hcost hjoint).2
 
 end Erdos151.Order67

@@ -49,7 +49,7 @@ theorem ten_anchor_actual_profiles_at_most_of_residue_density {G : SimpleGraph (
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 10)
     (hPack : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 62)
-    (hEdges : tenAnchorCatalogueFloor (residue (G := G) I).card ≤
+    (hEdges : tenAnchorProfileFloor (residue (G := G) I).card ≤
       (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card) :
     let R := residue (G := G) I
     let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
@@ -71,6 +71,7 @@ theorem ten_anchor_actual_profiles_of_residue_density {G : SimpleGraph (Fin 67)}
     let c := tenAnchorGroupCount I (tenAnchorPrivateSize G I)
     TenAnchorTightProfile R.card (G.induce (R : Set (Fin 67))).edgeFinset.card
       (c 0) (c 1) (c 2) (c 3) (c 4) :=
-  (ten_anchor_actual_profiles_at_most_of_residue_density hG hNo14 hI hLocal hSize hPack.le hEdges).2
+  (ten_anchor_actual_profiles_at_most_of_residue_density hG hNo14 hI hLocal hSize hPack.le
+    ((ten_anchor_profile_floor_le_catalogue _).trans hEdges)).2
 
 end Erdos151.Order67

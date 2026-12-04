@@ -64,7 +64,7 @@ theorem ten_anchor_profiles_at_most_of_group_budgets {ι : Type*} (I : Finset ι
     {z e ordinary cross : Nat} (hz : z ≤ 17) (hI : I.card = 10)
     (hPrivate : (∑ a ∈ I, (p a).val) ≤ 57 - z)
     (hPack : 2 * (57 - z) - (∑ a ∈ I, (p a).val) ≤ 62)
-    (hEdges : tenAnchorCatalogueFloor z ≤ e)
+    (hEdges : tenAnchorProfileFloor z ≤ e)
     (hUnique : ∀ a ∈ I, q a < (tenAnchorConditionedLinks (p a)).length)
     (hOrdinary : 2 * z ≤ ordinary + ∑ a ∈ I, q a)
     (hLink : ordinary ≤ ∑ a ∈ I, (tenAnchorConditionedLinks (p a))[q a]?.getD 0)
@@ -110,7 +110,8 @@ theorem ten_anchor_profiles_of_group_budgets {ι : Type*} (I : Finset ι) (p : �
     (hBudget : 2 * e + ordinary + cross ≤ 13 * z) :
     let c := tenAnchorGroupCount I p
     TenAnchorTightProfile z e (c 0) (c 1) (c 2) (c 3) (c 4) :=
-  (ten_anchor_profiles_at_most_of_group_budgets I p q hz hI hPrivate hPack.le hEdges
+  (ten_anchor_profiles_at_most_of_group_budgets I p q hz hI hPrivate hPack.le
+    ((ten_anchor_profile_floor_le_catalogue z).trans hEdges)
     hUnique hOrdinary hLink hCross hBudget).2
 
 end Erdos151.Order67

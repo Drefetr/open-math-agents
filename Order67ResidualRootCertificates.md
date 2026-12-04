@@ -1,0 +1,18 @@
+# Rooted residue density certificates
+
+For a graph with no four-clique and no independent four-set, Lean proves the following density bounds used in the local ten-anchor argument. [Graph-level statements](Order67ResidualRootDensity.lean)
+
+| Order | Lower edge bound | Root degrees examined | Atlas pairs | Crossing-width vectors |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 26 | 3 and 4 | 54 | 9 |
+| 13 | 33 | 4 | 18 | 28 |
+| 14 | 39 | 5 | 27 | 6 |
+| 15 | 47 | 6 | 45 | 20 |
+
+The atlas counts at order 12 cover the degree-four root. The degree-three argument uses the eight nonneighbors and ordinary degree sums. The order-14 and order-15 bounds of 39 and 47 suffice for the ten-anchor profile theorem. [Degree-three argument](Order67ResidualDensityTwelveThree.lean) · [Profile arithmetic](Order67TenAnchorProfiles.lean)
+
+At a minimum-degree root, the root neighborhood and the complement of the nonneighbor graph are triangle-free. The absence of four-cliques and independent four-sets in the original graph bounds independence in both triangle-free graphs. Lean assigns each side a representative from its triangle-free atlas. The root degree and both induced edge counts determine the remaining crossing-edge budget. [Atlas restrictions](Order67ResidualDensityRootAtlas.lean) · [Root-side labeling](Order67ResidualRootAtlasLabels.lean) · [Exact edge partition](Order67ResidualRootBudget.lean)
+
+Each row records the cross-neighbors of one root neighbor. Its width must meet the minimum-degree requirement. The common misses of a nonadjacent pair of root neighbors form a clique, so their combined row widths are at least the size of the nonneighbor side minus three. Lean enumerates all vectors meeting these necessary bounds and the available crossing budget. For each vector the certificate selects rows whose clique and independence constraints have no simultaneous completion. The packed lookup tables are verified against the graph-derived pair tests. [Graph-to-cut projection](Order67ResidualDensityTwelveFourRootProjection.lean) · [Width search and soundness](Order67ResidualRootWidths.lean) · [Packed tables](Order67ResidualRootPairTables.lean)
+
+The Python generator takes the checked atlas data and emits the selected row sets. `python -B Order67ResidualRootCertificates.py --check` compares the generated sources with the checkout. Lean checks the tables and each finite exclusion with kernel reduction. The graph-level theorem composes the finite exclusions with the labeling and degree arguments. [Generator](Order67ResidualRootCertificates.py) · [Atlas coverage](Order67TriangleFreeAtlasEightComplete.lean) · [Combined cut coverage](Order67ResidualRootCutCoverage.lean)

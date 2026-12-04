@@ -125,6 +125,24 @@ private theorem order_le_degree_add_nine (hRamsey : RamseyThreeFourOnNine)
   rw [G.degree_compl v, Fintype.card_fin] at hd
   omega
 
+theorem residual_degree_at_least_order_sub_nine (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4)
+    (v : Fin n) : n - 9 ≤ G.degree v := by
+  have h := order_le_degree_add_nine ramseyThreeFourOnNine hG hGc v
+  omega
+
+/-- A sparse residue must attain the Ramsey minimum degree. -/
+theorem residual_sparse_attains_min_degree (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4)
+    (hSparse : 2 * G.edgeFinset.card < n * (n - 9 + 1)) :
+    ∃ v, G.degree v = n - 9 := by
+  by_contra! hMissing
+  have h (v : Fin n) (hv : v ∈ (univ : Finset (Fin n))) : n - 9 + 1 ≤ G.degree v := by
+    have hmin := residual_degree_at_least_order_sub_nine hG hGc v
+    have hne := hMissing v
+    omega
+  have hsum := sum_le_sum h
+  rw [sum_const, smul_eq_mul, card_univ, Fintype.card_fin, G.sum_degrees_eq_twice_card_edges] at hsum
+  omega
+
 /-- The two bounds from the nine-vertex Ramsey theorem give the order
 bound for a graph with neither a four-clique nor an independent four. -/
 theorem residual_order_le_seventeen (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4) : n ≤ 17 := by
