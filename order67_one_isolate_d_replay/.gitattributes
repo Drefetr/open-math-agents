@@ -1,0 +1,4 @@
+*.json text eol=lf
+*.cnf text eol=lf
+*.lrat -text
+*.lrat.gz -text

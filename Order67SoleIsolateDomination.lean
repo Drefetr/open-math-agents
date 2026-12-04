@@ -52,7 +52,7 @@ theorem sole_isolate_bare_eight_dominates
     exact mem_sdiff.mpr ⟨mem_univ _, fun hzH => by
       have : z ∈ N x ∩ H := mem_inter.mpr ⟨hz, hzH⟩
       rw [hOldHigh] at this
-      simpa using this⟩
+      simp at this⟩
   have hDeficit : ∀ v ∈ H,
       bareDegree G v ≤ 8 + (8 - bareContacts G (univ \ H) v) := by
     have hMarkGrade (v : Fin n) (hv : v ∈ H)
@@ -147,9 +147,27 @@ theorem sole_isolate_bare_eight_dominates
       · intro hzH
         have h := mem_inter.mpr ⟨hzOld, hzH⟩
         rw [hOldHigh] at h
-        simpa using h
+        simp at h
     have hBound := hLowMax _ hSubset hAppend
     rw [card_insert_of_notMem hyOld, hNCard x, hEight] at hBound
     omega
+
+/-- A low-good high shares a bare low with an isolated mark whose bare
+neighborhood dominates ordinarily. -/
+theorem sole_isolate_common_bare_low {H : Finset (Fin n)} {x y : Fin n}
+    (hIso : bareContacts G H x = 0) (hy : y ∈ H)
+    (hDom : ∀ v ∉ bareNeighborhood G x, ∃ z ∈ bareNeighborhood G x, G.Adj v z)
+    (hGood : ∀ z ∉ H, G.Adj y z → Bare G y z) :
+    ∃ z ∉ H, Bare G x z ∧ Bare G y z := by
+  classical
+  have hEmpty : H.filter (Bare G x) = ∅ := card_eq_zero.mp hIso
+  have hLow (z : Fin n) (hz : z ∈ bareNeighborhood G x) : z ∉ H := by
+    intro hzH
+    have hzBare : Bare G x z := (mem_filter.mp hz).2
+    have h := mem_filter.mpr ⟨hzH, hzBare⟩
+    rw [hEmpty] at h
+    simp at h
+  obtain ⟨z, hz, hyz⟩ := hDom y (fun hyN => hLow y hyN hy)
+  exact ⟨z, hLow z hz, (mem_filter.mp hz).2, hGood z (hLow z hz) hyz⟩
 
 end Erdos151.Order67

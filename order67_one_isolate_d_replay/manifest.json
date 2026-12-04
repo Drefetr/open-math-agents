@@ -1,0 +1,934 @@
+{
+  "scope": "Order 67, 14 highs, independence 12, maximum bare degree 10, one isolated mark and no (10,7)",
+  "written_reduction": "If a (10,6) high exists, some (10,6) terminal chooses the isolate.",
+  "rooted_census": {
+    "counts": {
+      "XI0": {
+        "margins": 1,
+        "sorted cuts": 581,
+        "rooted cuts": 28,
+        "completed": 6203,
+        "D menus audited": 34,
+        "D gate labeled": 28,
+        "D gate rooted": 28,
+        "upper maximum": 28,
+        "upper isolate": 28,
+        "upper pinned": 28,
+        "refined": 28,
+        "refined expanded audits": 28,
+        "local": 30,
+        "joint": 28,
+        "covered": 28,
+        "failed pinned D": 6175,
+        "optional D deletions": 112
+      },
+      "XI1": {
+        "margins": 18,
+        "sorted cuts": 10107,
+        "rooted cuts": 779,
+        "completed": 693877,
+        "D menus audited": 4344,
+        "failed pinned D": 693857,
+        "optional D deletions": 2682,
+        "D gate labeled": 20,
+        "D gate rooted": 7,
+        "upper maximum": 7,
+        "upper isolate": 7
+      },
+      "XII": {
+        "margins": 11,
+        "sorted cuts": 119647,
+        "rooted cuts": 454,
+        "completed": 23395,
+        "D menus audited": 58,
+        "D gate labeled": 14683,
+        "D gate rooted": 9248,
+        "upper maximum": 9248,
+        "upper isolate": 9248,
+        "upper pinned": 907,
+        "refined": 872,
+        "refined expanded audits": 872,
+        "local": 1259,
+        "joint": 563,
+        "covered": 558,
+        "failed pinned D": 8712,
+        "optional D deletions": 22155
+      }
+    },
+    "XII representatives": 528,
+    "fingerprints": {
+      "profile counts": "9ec21eea7d04a7cf6a45e42d580f7f3a9a496b55b99f9877cfb906facd62183f",
+      "ordered labels": "4096d7105af115cc6dd7c1447f5538247319f9c1b620fc88373778ac86ed420c",
+      "ordered XII representatives": "9771e4a567a0d990d3b36655697069f08b870a041fc94771cb1bcbb51212d7e0"
+    }
+  },
+  "mask_pruning": {
+    "outcomes": {
+      "empty-pool": 337,
+      "empty-row": 173,
+      "open": 15,
+      "paired-exit": 3
+    },
+    "sha256": "dabd6e3f0fb748fd3b838d4ae22c031a20f961d4a96dd3252044df714c0c7234"
+  },
+  "root_generator_revision": "226c1034825aceaf772b6f2f2a8c703ff23a7f72",
+  "source_sha256_lf": {
+    "Order67FourteenHighMaxTenOneIsolateDRoots.py": "1d0a00fbe3d9718b52e3fac4196c7395dad5e13b048e8bd3e5db113dfb627941",
+    "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67SequentialIds.lean": "736fa821d83e55f20b6af1bdb22d69379746c1e484d8ea870ac3ce6dc8c23c76",
+    "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
+    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74"
+  },
+  "toolchain": {
+    "python": "Python 3.13.4",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "cadical": "2.1.2",
+    "python-sat": "1.9.dev15"
+  },
+  "proof_generation": [
+    "cadical",
+    "-q",
+    "--lrat",
+    "case.cnf",
+    "case.lrat"
+  ],
+  "proof_check": [
+    "lean",
+    "-j1",
+    "--run",
+    "Order67SequentialReplay.lean",
+    "case.json",
+    "case.cnf",
+    "case.lrat"
+  ],
+  "cases": [
+    {
+      "id": "case-018",
+      "index": 18,
+      "graph": [
+        384,
+        384,
+        640,
+        1152,
+        1536,
+        6144,
+        6144,
+        15,
+        3,
+        20,
+        24,
+        96,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 784,
+      "variables": 1246,
+      "clauses": 2533,
+      "artifacts": [
+        {
+          "file": "case-018.json",
+          "sha256": "13b8e880c548536c53a4ae46a33e3ab49eff1bcb5de1f2de1691067d8047d3da",
+          "bytes": 6562
+        },
+        {
+          "file": "case-018.cnf",
+          "sha256": "666a120e2669532083d8128f87ce71d2f9a73730d2c9f7069c04627c518bf843",
+          "bytes": 36475
+        },
+        {
+          "file": "case-018.lrat",
+          "sha256": "87ff8eb1fb44c7462c77c2d7c0f2c2666355e52030a857c793f06fbf61d7fd6e",
+          "bytes": 3430
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-034",
+      "index": 34,
+      "graph": [
+        640,
+        384,
+        384,
+        1152,
+        1536,
+        6144,
+        6144,
+        15,
+        6,
+        17,
+        24,
+        96,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 783,
+      "variables": 1437,
+      "clauses": 3305,
+      "artifacts": [
+        {
+          "file": "case-034.json",
+          "sha256": "9e0ce516b781bfea4d36bcd5b64c9875b55bd482dac2a602b8b0ce43132ad1f7",
+          "bytes": 8351
+        },
+        {
+          "file": "case-034.cnf",
+          "sha256": "e43518f9d7d4839ca3096b2fae337a220c821729e1cf5df09ed13ea3241ddba8",
+          "bytes": 48827
+        },
+        {
+          "file": "case-034.lrat",
+          "sha256": "62c9aed5888d7d16b33bdb442efd5f116d01170476eface2d6180d4a7658ac3e",
+          "bytes": 5627
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-057",
+      "index": 57,
+      "graph": [
+        384,
+        640,
+        1152,
+        2176,
+        768,
+        5120,
+        6144,
+        15,
+        17,
+        18,
+        36,
+        72,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 607,
+      "variables": 1063,
+      "clauses": 2380,
+      "artifacts": [
+        {
+          "file": "case-057.json",
+          "sha256": "50c1f84f2078704fc1e94344e7c1f143b44e9680d808e3641fe63d823e36e8d3",
+          "bytes": 6149
+        },
+        {
+          "file": "case-057.cnf",
+          "sha256": "4aff18e9729c0cfaf852c5282ae61179663758e246f0b70b55f551b742f86c17",
+          "bytes": 33860
+        },
+        {
+          "file": "case-057.lrat",
+          "sha256": "3da035493c87a40025fff8e57f83710b32b2b8a3f56ceb75d7f9a9b8539e9226",
+          "bytes": 3799
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-067",
+      "index": 67,
+      "graph": [
+        384,
+        640,
+        1152,
+        2176,
+        4352,
+        1536,
+        6144,
+        15,
+        17,
+        34,
+        36,
+        72,
+        80
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 612,
+      "variables": 1038,
+      "clauses": 2251,
+      "artifacts": [
+        {
+          "file": "case-067.json",
+          "sha256": "ad739d673f8fd0f3168d840be2580848c4fce675ebb2e969f985bd33f7082d4e",
+          "bytes": 5755
+        },
+        {
+          "file": "case-067.cnf",
+          "sha256": "79cdaa4580d4e465ee081847abfc801ab66c1810cdf3787a878a2bb1a0065196",
+          "bytes": 31842
+        },
+        {
+          "file": "case-067.lrat",
+          "sha256": "a4498d0fb429926cbb6a100b80fdfbcc94a84fdb1ff0f3e35339447ab472e13c",
+          "bytes": 3119
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-075",
+      "index": 75,
+      "graph": [
+        768,
+        384,
+        640,
+        1152,
+        1152,
+        6144,
+        6144,
+        30,
+        3,
+        5,
+        24,
+        96,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 770,
+      "variables": 1408,
+      "clauses": 3308,
+      "artifacts": [
+        {
+          "file": "case-075.json",
+          "sha256": "4b0c9a55c37f2eac37352d0f470cc139661bb44b9d554c81d2dce3d584871367",
+          "bytes": 8214
+        },
+        {
+          "file": "case-075.cnf",
+          "sha256": "1c36b4432e0ff3b6cec27b7d24f1e7aa7132e16c2d63bb5312bbf37176620bce",
+          "bytes": 48428
+        },
+        {
+          "file": "case-075.lrat",
+          "sha256": "51188aee966bcbdff2382800e969650fdbd3cfe99ab3ad7a62b5060d8ae77baa",
+          "bytes": 2918
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-082",
+      "index": 82,
+      "graph": [
+        768,
+        384,
+        640,
+        1152,
+        2176,
+        5120,
+        6144,
+        30,
+        3,
+        5,
+        40,
+        80,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 579,
+      "variables": 975,
+      "clauses": 2038,
+      "artifacts": [
+        {
+          "file": "case-082.json",
+          "sha256": "3e04527a91cc0935e3c8b5598ca922dc63614d409bb54077b51d7581dcec203b",
+          "bytes": 5199
+        },
+        {
+          "file": "case-082.cnf",
+          "sha256": "31e4ca82c24f90b1343edab422419559f7ef1ed1be264016e9b6e9121005c1ce",
+          "bytes": 28848
+        },
+        {
+          "file": "case-082.lrat",
+          "sha256": "ff940410287e4884ccf2e534a7da7fb6bf07eb9b81a56b8af6ded9feda76cf16",
+          "bytes": 3035
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-091",
+      "index": 91,
+      "graph": [
+        1280,
+        384,
+        640,
+        640,
+        2176,
+        5120,
+        6144,
+        30,
+        3,
+        12,
+        33,
+        80,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 601,
+      "variables": 1159,
+      "clauses": 2660,
+      "artifacts": [
+        {
+          "file": "case-091.json",
+          "sha256": "ce33e646e04532fd85ffad9a9e6aaaec0e057755ac4ea75b95415ad8002f5dd1",
+          "bytes": 6599
+        },
+        {
+          "file": "case-091.cnf",
+          "sha256": "3f2e08a64fa163cf23379541b716b58ab7551c42f26febf20cf75bd87f5bbbd2",
+          "bytes": 39013
+        },
+        {
+          "file": "case-091.lrat",
+          "sha256": "7055e31b4379e0f562c8e2add6813648dcc8c05f69516775f2f003a28b712377",
+          "bytes": 12454
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-103",
+      "index": 103,
+      "graph": [
+        768,
+        384,
+        1152,
+        2176,
+        4224,
+        1536,
+        6144,
+        30,
+        3,
+        33,
+        36,
+        72,
+        80
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 577,
+      "variables": 997,
+      "clauses": 2246,
+      "artifacts": [
+        {
+          "file": "case-103.json",
+          "sha256": "df132afefb1e211c0ea370205289b18fd44268dee6785e0d16a775dc24300932",
+          "bytes": 5762
+        },
+        {
+          "file": "case-103.cnf",
+          "sha256": "741d8caa0620e2636d9d99089969b343e17f60610e25e21c0ed5b6ece7421d26",
+          "bytes": 31551
+        },
+        {
+          "file": "case-103.lrat",
+          "sha256": "ad844899a6325464f3380bab210ad282faa91f8f32c74a483c68cb6ac1a76b4f",
+          "bytes": 1750
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-111",
+      "index": 111,
+      "graph": [
+        3072,
+        384,
+        384,
+        640,
+        640,
+        5120,
+        6144,
+        30,
+        6,
+        24,
+        33,
+        65,
+        96
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 730,
+      "variables": 1078,
+      "clauses": 872,
+      "artifacts": [
+        {
+          "file": "case-111.json",
+          "sha256": "dd48313660e134cbf09a2c2d5e151931aa1b6e30e24c21e3016b1fedc442c400",
+          "bytes": 1020
+        },
+        {
+          "file": "case-111.cnf",
+          "sha256": "ecd8b242b861424253d98173c4b73596ba42a6bc134fdad12391622658993bd0",
+          "bytes": 15098
+        },
+        {
+          "file": "case-111.lrat",
+          "sha256": "f4305a766e87051dfc9782cd3bacd46396ff6b94bcdb013a1ddd6a849a3d7bc7",
+          "bytes": 5466
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-117",
+      "index": 117,
+      "graph": [
+        1536,
+        384,
+        384,
+        2176,
+        4224,
+        1536,
+        6144,
+        30,
+        6,
+        33,
+        33,
+        72,
+        80
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 736,
+      "variables": 1282,
+      "clauses": 3005,
+      "artifacts": [
+        {
+          "file": "case-117.json",
+          "sha256": "e57d89ee147078eea6a2687a8a6fddf0479b293fbc756d9921b823e0ab70ad5d",
+          "bytes": 7800
+        },
+        {
+          "file": "case-117.cnf",
+          "sha256": "54ccaa436ad297020b7b0690a653ccd03e5de1903cc69f3e06d61470d426aeb5",
+          "bytes": 43311
+        },
+        {
+          "file": "case-117.lrat",
+          "sha256": "d430a45c76e2683756b3cfa0666f3297a9d5d534b629676fe49c80c2a7cdca34",
+          "bytes": 3497
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-124",
+      "index": 124,
+      "graph": [
+        2560,
+        384,
+        384,
+        1152,
+        4224,
+        1536,
+        6144,
+        30,
+        6,
+        33,
+        40,
+        65,
+        80
+      ],
+      "label": [
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 594,
+      "variables": 9441,
+      "clauses": 28082,
+      "artifacts": [
+        {
+          "file": "case-124.json",
+          "sha256": "a175bfe1dea4743feaebf4ddbfe2e04f26ff8df1589bd2b739d811182fb79631",
+          "bytes": 43437
+        },
+        {
+          "file": "case-124.cnf",
+          "sha256": "813800926094388eaf9fe4bbdf89976104ef863d8ae8fea2b17743ff00869ff7",
+          "bytes": 476818
+        },
+        {
+          "file": "case-124.lrat",
+          "sha256": "906996b8a8f9e5bb8e80625322e95b53b6a99743d2e6f81bc206354696c1a6b8",
+          "bytes": 43070
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-461",
+      "index": 461,
+      "graph": [
+        384,
+        384,
+        640,
+        640,
+        3072,
+        5120,
+        6144,
+        15,
+        3,
+        12,
+        48,
+        80,
+        96
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 1144,
+      "variables": 2092,
+      "clauses": 2713,
+      "artifacts": [
+        {
+          "file": "case-461.json",
+          "sha256": "b7b5a2ebc7daebc34684dac53080afc7265f356ad2706d3e2aec58ad8d0a5e99",
+          "bytes": 3647
+        },
+        {
+          "file": "case-461.cnf",
+          "sha256": "3306c37195fb252fe7e0b1893d84afe0b1693d2bbf7d02c1c4badecafe3151c1",
+          "bytes": 48497
+        },
+        {
+          "file": "case-461.lrat",
+          "sha256": "64f5eaa4ae6d8099b8988c33b74695f887aa282b3db2cfde93abc1d60872f5fe",
+          "bytes": 8710
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-467",
+      "index": 467,
+      "graph": [
+        384,
+        384,
+        640,
+        1152,
+        1536,
+        6144,
+        6144,
+        15,
+        3,
+        20,
+        24,
+        96,
+        96
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 1180,
+      "variables": 3695,
+      "clauses": 10521,
+      "artifacts": [
+        {
+          "file": "case-467.json",
+          "sha256": "d893d2ef9a3d652cebf77b0f910ce48b0d706efdd5237a58ad96d841e1320b6e",
+          "bytes": 23116
+        },
+        {
+          "file": "case-467.cnf",
+          "sha256": "152d1f66d3f357ab69cf1e4323625ac5b26d7c61af98e3f24925f2e792c7baff",
+          "bytes": 167984
+        },
+        {
+          "file": "case-467.lrat",
+          "sha256": "71c2be7354743e3e4ea88a5f56a25261be01392992528a30088752cf85834d99",
+          "bytes": 98846
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-474",
+      "index": 474,
+      "graph": [
+        384,
+        384,
+        640,
+        1152,
+        2560,
+        5120,
+        6144,
+        15,
+        3,
+        20,
+        40,
+        80,
+        96
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 948,
+      "variables": 2729,
+      "clauses": 9747,
+      "artifacts": [
+        {
+          "file": "case-474.json",
+          "sha256": "0e2eefdb45139e4b827593ca70cbf37474576af651bbadd0bf555888057e0d19",
+          "bytes": 26270
+        },
+        {
+          "file": "case-474.cnf",
+          "sha256": "91f3107bd1577adaeb79c6424eac78987828f0a2f31d637d06c83c7c73f40b2c",
+          "bytes": 146462
+        },
+        {
+          "file": "case-474.lrat",
+          "sha256": "de9c4e5a6ccc479ef87113dc846aa602519491e497b7ddb4f1366a7da81fc529",
+          "bytes": 47077
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    },
+    {
+      "id": "case-482",
+      "index": 482,
+      "graph": [
+        384,
+        640,
+        1152,
+        2176,
+        768,
+        5120,
+        6144,
+        15,
+        17,
+        18,
+        36,
+        72,
+        96
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "primary_variables": 901,
+      "variables": 35231,
+      "clauses": 90476,
+      "artifacts": [
+        {
+          "file": "case-482.json",
+          "sha256": "058946679950c87e5e3e842b4ffe2eba211aee70782f86ed81e9f6a336ef384e",
+          "bytes": 102379
+        },
+        {
+          "file": "case-482.cnf",
+          "sha256": "9af57c159903189b9357d730ef29e741b8ba39d275c384f746daeafbd0fa524e",
+          "bytes": 1751744
+        },
+        {
+          "file": "case-482.lrat.gz",
+          "sha256": "3ea2aae0962059dac685ff3e821f6a288da3142c55e5b143a1ee7f9e9bb542c9",
+          "bytes": 12707916,
+          "uncompressed_sha256": "6cfd255bdfbcb81f51fc1793c65dded1942175fc338b917b8da124045cfaf54d"
+        }
+      ],
+      "proof_check": "Lean accepted the LRAT proof of the encoded blueprint"
+    }
+  ]
+}
