@@ -95,4 +95,28 @@ theorem nine_anchor_unique_forced_neighbors_independent {G : SimpleGraph (Fin 67
     simp only [mem_insert, mem_singleton] at hv
     rcases hv with rfl | rfl | rfl <;> assumption))
 
+open Classical in
+/-- A residue vertex is a candidate for ordinary uniqueness if its forced neighbors are independent. -/
+noncomputable def nineAnchorUniqueCandidates (G : SimpleGraph (Fin 67)) (R : Finset (Fin 67)) :
+    Finset (Fin 67) :=
+  R.filter fun x => ∀ y ∈ R, ∀ z ∈ R,
+    NineAnchorForcedEdge G R x y → NineAnchorForcedEdge G R x z → ¬ G.Adj y z
+
+open Classical in
+theorem nine_anchor_ordinary_unique_sum_le_candidates {G : SimpleGraph (Fin 67)}
+    {I : Finset (Fin 67)} (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) :
+    let R := residue (G := G) I
+    (∑ a ∈ I, (ordinaryUnique (G := G) I R a).card) ≤ (nineAnchorUniqueCandidates G R).card := by
+  dsimp only
+  rw [ordinaryUnique_card_sum]
+  apply card_le_card
+  intro x hx
+  obtain ⟨hxR, hxOne⟩ := mem_filter.mp hx
+  obtain ⟨a, ha⟩ := card_eq_one.mp hxOne
+  have hxUnique : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a :=
+    mem_filter.mpr ⟨hxR, ha⟩
+  exact mem_filter.mpr ⟨hxR, fun _ hy _ hz hxy hxz =>
+    nine_anchor_unique_forced_neighbors_independent hG hNo14 hI hSize hxUnique hy hz hxy hxz⟩
+
 end Erdos151.Order67
