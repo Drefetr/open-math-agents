@@ -9,10 +9,9 @@ open Finset SimpleGraph
 
 variable {n : Nat} {G : SimpleGraph (Fin n)}
 
-/-- A bare nine of high width at most three or a bare ten of high width
-at most five has no nonbare ordinary low neighbor under the isolated-mark
-grade bound. -/
-theorem isolated_large_high_low_good {I H : Finset (Fin n)} {x : Fin n}
+/-- A bare nine of high width at most three or a bare ten of high width at
+most five cannot be enlarged by independently adjoining a low vertex. -/
+theorem isolated_large_high_no_low_append {I H : Finset (Fin n)} {x y : Fin n}
     (hH : H.card = 14) (hx : x ∈ H)
     (hSize : (I.card = 9 ∧ (I ∩ H).card ≤ 3) ∨ (I.card = 10 ∧ (I ∩ H).card ≤ 5))
     (hOld : ∀ z, z ∈ I ↔ Bare G x z)
@@ -24,25 +23,11 @@ theorem isolated_large_high_low_good {I H : Finset (Fin n)} {x : Fin n}
     (hFloor : ∀ S : Finset (Fin n), OrdinaryLocal G S →
       let effective := ∑ z ∈ univ \ S, min (bareContacts G S z) 2
       (S.card = 10 → 63 ≤ effective) ∧ (S.card = 11 → 74 ≤ effective) ∧
-        (S.card = 12 → 84 ≤ effective)) :
-    ∀ y ∉ H, G.Adj x y → Bare G x y := by
+        (S.card = 12 → 84 ≤ effective))
+    (hyH : y ∉ H) (hyI : y ∉ I) :
+    ¬ G.IsIndepSet (insert y I : Finset (Fin n)) := by
   classical
-  intro y hyH hyAdj
-  by_contra hyBare
-  have hyI : y ∉ I := fun hy => hyBare ((hOld y).mp hy)
-  have hAppend : G.IsIndepSet (insert y I : Finset (Fin n)) := by
-    intro u hu v hv hne huv
-    change u ∈ insert y I at hu
-    change v ∈ insert y I at hv
-    rcases mem_insert.mp hu with hEq | hu
-    · subst u
-      rcases mem_insert.mp hv with hEq | hv
-      · exact hne hEq.symm
-      · exact ((hOld v).mp hv).2 ⟨y, hyAdj.symm, huv⟩
-    · rcases mem_insert.mp hv with hEq | hv
-      · subst v
-        exact ((hOld u).mp hu).2 ⟨y, hyAdj.symm, huv.symm⟩
-      · exact ((hOld u).mp hu).2 ⟨v, ((hOld v).mp hv).1.symm, huv.symm⟩
+  intro hAppend
   obtain ⟨K, k, hInd, hLocal, hChain⟩ := exists_ordinary_local_after_adjacency_enlargements hAppend
   obtain ⟨hKCard, hLoss, _⟩ := enlargement_chain_bounds hChain.toEnlargementChain
   rw [card_insert_of_notMem hyI] at hKCard
@@ -117,5 +102,40 @@ theorem isolated_large_high_low_good {I H : Finset (Fin n)} {x : Fin n}
   have hRanks : K.card = 10 ∨ K.card = 11 ∨ K.card = 12 := by omega
   rcases hSize with ⟨hI, hOldWidth⟩ | ⟨hI, hOldWidth⟩ <;>
     rcases hRanks with h | h | h <;> simp [F, h] at hRaw hMarked <;> omega
+
+/-- A bare nine of high width at most three or a bare ten of high width
+at most five has no nonbare ordinary low neighbor under the grade bound. -/
+theorem isolated_large_high_low_good {I H : Finset (Fin n)} {x : Fin n}
+    (hH : H.card = 14) (hx : x ∈ H)
+    (hSize : (I.card = 9 ∧ (I ∩ H).card ≤ 3) ∨ (I.card = 10 ∧ (I ∩ H).card ≤ 5))
+    (hOld : ∀ z, z ∈ I ↔ Bare G x z)
+    (hHigh : ∀ z ∈ H, bareDegree G z ≤ 10)
+    (hLow : ∀ z ∉ H, bareDegree G z ≤ 5)
+    (hSpokes : ∀ z ∈ H, bareContacts G (univ \ H) z ≤ 8)
+    (hGradeDeficit : ∀ z ∈ H, bareDegree G z ≤ 8 + (8 - bareContacts G (univ \ H) z))
+    (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
+    (hFloor : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+      let effective := ∑ z ∈ univ \ S, min (bareContacts G S z) 2
+      (S.card = 10 → 63 ≤ effective) ∧ (S.card = 11 → 74 ≤ effective) ∧
+        (S.card = 12 → 84 ≤ effective)) :
+    ∀ y ∉ H, G.Adj x y → Bare G x y := by
+  classical
+  intro y hyH hyAdj
+  by_contra hyBare
+  have hyI : y ∉ I := fun hy => hyBare ((hOld y).mp hy)
+  apply isolated_large_high_no_low_append
+    hH hx hSize hOld hHigh hLow hSpokes hGradeDeficit hMax hFloor hyH hyI
+  intro u hu v hv hne huv
+  change u ∈ insert y I at hu
+  change v ∈ insert y I at hv
+  rcases mem_insert.mp hu with hEq | hu
+  · subst u
+    rcases mem_insert.mp hv with hEq | hv
+    · exact hne hEq.symm
+    · exact ((hOld v).mp hv).2 ⟨y, hyAdj.symm, huv⟩
+  · rcases mem_insert.mp hv with hEq | hv
+    · subst v
+      exact ((hOld u).mp hu).2 ⟨y, hyAdj.symm, huv.symm⟩
+    · exact ((hOld u).mp hu).2 ⟨v, ((hOld v).mp hv).1.symm, huv.symm⟩
 
 end Erdos151.Order67

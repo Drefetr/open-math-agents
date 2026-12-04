@@ -13,8 +13,7 @@ from pathlib import Path
 from random import Random
 
 from Order67FourteenHighMaxTenElevenEightSpokes import tight_domains
-from Order67FourteenHighMaxTenFourIsolates import automorphism_tables
-from Order67FourteenHighMaxTenOneIsolateNoD import orbit_count
+from Order67FourteenHighMaxTenOneIsolateNoD import fixed_multisets
 from Order67FourteenHighMaxTenSevenSpokesAttached import supported_labels
 from Order67FourteenHighMaxTenSixIsolates import HighProjection
 from Order67FourteenHighMaxTenTenEightSpokes import overlap_search
@@ -170,11 +169,56 @@ def count_map(values):
     )
 
 
+def outside_automorphism_tables(graph):
+    """Extend bijections that preserve degrees and already assigned edges."""
+    size = len(graph)
+    degrees = tuple(row.bit_count() for row in graph)
+    allowed = tuple(
+        tuple(w for w, other in enumerate(degrees) if d == other) for d in degrees
+    )
+    order = sorted(range(size), key=lambda i: (len(allowed[i]), -degrees[i], i))
+    image = [0] * size
+
+    def visit(depth, used):
+        if depth == size:
+            mapped = [0] * (1 << size)
+            for mask in range(1, len(mapped)):
+                low = mask & -mask
+                mapped[mask] = mapped[mask ^ low] | (1 << image[low.bit_length() - 1])
+            yield tuple(mapped)
+            return
+        v = order[depth]
+        for w in allowed[v]:
+            if used & (1 << w):
+                continue
+            if any(
+                bool(graph[v] & (1 << u)) != bool(graph[w] & (1 << image[u]))
+                for u in order[:depth]
+            ):
+                continue
+            image[v] = w
+            yield from visit(depth + 1, used | (1 << w))
+
+    yield from visit(0, 0)
+
+
+def outside_orbits(graph, width):
+    masks = tuple(mask for mask in range(1 << len(graph)) if independent(graph, mask))
+    fixed, group_order = 0, 0
+    for table in outside_automorphism_tables(graph):
+        fixed += fixed_multisets(masks, table, width)
+        group_order += 1
+    orbits, remainder = divmod(fixed, group_order)
+    if remainder:
+        raise ValueError(("nonintegral orbit count", graph, width))
+    return orbits
+
+
 def scan(peak, scan_group, first=0, stop=None):
     totals = Counter()
     groups = triangle_free_atlas(ROOT - peak)
     indices = range(len(groups))[first:stop]
-    expected = {i: orbit_count(groups[i], peak) for i in indices}
+    expected = {i: outside_orbits(groups[i], peak) for i in indices}
     emit(degree=peak, total_groups=len(groups), root_counts=expected)
     for i in indices:
         outside = groups[i]
@@ -201,7 +245,10 @@ def scan(peak, scan_group, first=0, stop=None):
                 return -1
             return 0
 
-        maps = tuple(automorphism_tables(outside))
+        identity = tuple(range(1 << len(outside)))
+        maps = tuple(
+            table for table in outside_automorphism_tables(outside) if table != identity
+        )
         neighbors = tuple(
             mask for mask in range(1 << len(outside)) if independent(outside, mask)
         )

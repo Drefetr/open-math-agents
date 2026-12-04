@@ -144,4 +144,32 @@ theorem zero_mark_ten_terminal_high_width
     have hCap : e ≤ h - 4 := by omega
     exact zero_mark_xii_root_width_bound hWidth hhHi hRetain hgFloor hg hq hCap
 
+/-- The centered budgets at a five-spoke grade ten restrict its terminal
+width and the number of selected grade tens. Here `p` is the retained old
+high count, `e` the excess spoke deficit above the zero-mark baseline, and
+`s` the total shortage at omitted noncenter highs. -/
+theorem zero_mark_five_spoke_ten_terminal_shape {m p w g q e s : Nat}
+    (hRetained : 5 ≤ p + m) (hp : p ≤ 5) (hChosen : p ≤ w)
+    (hGrowth : w ≤ p + 2 * m)
+    (hGrade : g ≤ 9 * w + q) (hDeficit : 2 * q ≤ e)
+    (hX : m = 0 → 21 + 5 * w ≤ g)
+    (hXI : m = 1 → 26 + 5 * w ≤ g ∧ e + s ≤ p)
+    (hXII : m = 2 → 30 + 5 * w ≤ g ∧ e + s + 4 ≤ p) :
+    (m = 0 → w = 5 ∧ 1 ≤ q) ∧
+      (m = 1 → (w = 6 ∨ w = 7) ∧
+        (w = 6 → q = 2 ∧ (p = 4 → e = 4 ∧ s = 0)) ∧ (w = 7 → p = 5)) ∧
+      (m = 2 → (w = 8 ∨ w = 9) ∧ q = 0 ∧ 4 ≤ p ∧ (w = 9 → p = 5)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro hm
+    have hLower := hX hm
+    omega
+  · intro hm
+    obtain ⟨hLower, hCap⟩ := hXI hm
+    refine ⟨by omega, ?_, by omega⟩
+    intro hw
+    exact ⟨by omega, by intro hpFour; omega⟩
+  · intro hm
+    obtain ⟨hLower, hCap⟩ := hXII hm
+    exact ⟨by omega, by omega, by omega, by omega⟩
+
 end Erdos151.Order67
