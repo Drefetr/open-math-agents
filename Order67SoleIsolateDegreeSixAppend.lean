@@ -161,7 +161,7 @@ theorem degreeSixSecond_lowGood (e : Fin 14 ↪ Fin n)
     (hSpoke : ∀ i, bareContacts G (univ \ univ.map e) (e i) = degreeSixSecond.spokes i)
     (hLow : ∀ z ∉ univ.map e, bareDegree G z ≤ 5)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
-    (hFloor : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloor : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
       (K.card = 10 → 63 ≤ pack) ∧ (K.card = 11 → 74 ≤ pack) ∧
         (K.card = 12 → 84 ≤ pack))
@@ -189,7 +189,7 @@ theorem degreeSixSecond_lowGood (e : Fin 14 ↪ Fin n)
   have hNine : 9 ≤ degreeSixSecond.grade x := by rcases hx with rfl | rfl <;> decide
   have hSpokes : ∀ i, degreeSixSecond.spokes i ≤ 8 := by decide
   have hCandidate := degreeSix_lowAppendCandidate_of_chain e degreeSixSecond
-    hBare hSpoke hSpokes hLow hNine hyH hyOld hInd (hMax K hInd) hChain (hFloor K hLocal)
+    hBare hSpoke hSpokes hLow hNine hyH hyOld hInd (hMax K hInd) hChain (hFloor K hInd hLocal)
   rcases hx with rfl | rfl
   · exact degreeSixSecond_noLowAppend7 hCandidate
   · exact degreeSixSecond_noLowAppend8 hCandidate

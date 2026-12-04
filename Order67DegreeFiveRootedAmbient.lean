@@ -95,7 +95,7 @@ theorem degree_five_rooted_ambient (e : Fin 14 ↪ Fin n)
     (hRoot : ∀ i : Fin 14, Bare G (e 13) (e i) ↔ i.val < 5)
     (hLow : ∀ z ∉ univ.map e, bareDegree G z ≤ 5)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
-    (hFloors : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloors : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
       (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
         (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)) :
@@ -115,7 +115,7 @@ theorem degree_five_rooted_ambient_exists
     (hSpokes : bareContacts G (univ \ H) x ≤ 5)
     (hLow : ∀ z ∉ H, bareDegree G z ≤ 5)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
-    (hFloors : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloors : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
       (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
         (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)) :

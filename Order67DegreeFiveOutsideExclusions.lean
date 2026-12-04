@@ -73,7 +73,7 @@ theorem degree_five_outside251_impossible
     (fun i hi => by
       rw [hA.spokes]
       exact hNoTD (f.symm i) ((hG i).symm.trans ((hA.labelGrade i).symm.trans hi)))
-    ((hA.floors K hLocal).2.2.2 hSize)
+    ((hA.floors K hInd hLocal).2.2.2 hSize)
 
 /-- An actual maximum-degree-ten center in the degree-five branch supplies
 a triangle-free outside graph that avoids the first excluded topologies. -/
@@ -86,7 +86,7 @@ theorem degree_five_actual_outside_restrictions
     (hNoTD : ∀ v ∈ H, bareDegree G v = 10 → bareContacts G (univ \ H) v ≤ 5)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hMax : ∀ J : Finset (Fin n), G.IsIndepSet J → J.card ≤ 12)
-    (hFloors : ∀ J : Finset (Fin n), OrdinaryLocal G J →
+    (hFloors : ∀ J : Finset (Fin n), G.IsIndepSet J → OrdinaryLocal G J →
       let pack := ∑ z ∈ univ \ J, min (bareContacts G J z) 2
       (J.card = 9 → 52 ≤ pack) ∧ (J.card = 10 → 63 ≤ pack) ∧
         (J.card = 11 → 74 ≤ pack) ∧ (J.card = 12 → 84 ≤ pack))

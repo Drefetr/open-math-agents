@@ -300,9 +300,9 @@ theorem sole_isolate_five_spoke_ten_high_append
       omega
   have hGradeDef := isolated_mark_grade_le_spoke_deficit hHigh hSpokes hMarkGrade hNoT
   have hPLow := isolated_large_high_low_good hH hx (Or.inr ⟨hI, hIHigh.le⟩)
-    hOld hHigh hLow hSpokes hGradeDef hMax (fun K hK => (hFloor K hK).2)
+    hOld hHigh hLow hSpokes hGradeDef hMax (fun K _ hK => (hFloor K hK).2)
   have hJDom := sole_isolate_bare_eight_dominates hH hj hjGrade hjIso hLow hHigh
-    hSpokes hNonmark hNoT hMax hLowMax hFloor
+    hSpokes hNonmark hNoT hMax hLowMax (fun K _ hLocal => hFloor K hLocal)
   have hyJ : y ≠ j := by
     intro he
     subst y
@@ -456,9 +456,9 @@ theorem sole_isolate_five_spoke_ten_pure
       omega
   have hGradeDef := isolated_mark_grade_le_spoke_deficit hHigh hSpokes hMarkGrade hNoT
   have hPLow := isolated_large_high_low_good hH hx (Or.inr ⟨hI, hIHigh.le⟩)
-    hOld hHigh hLow hSpokes hGradeDef hMax (fun K hK => (hFloor K hK).2)
+    hOld hHigh hLow hSpokes hGradeDef hMax (fun K _ hK => (hFloor K hK).2)
   have hJPure := sole_isolate_pure_without_ten_seven hH hj hjGrade hjIso hLow hHigh
-    hSpokes hNonmark hNoT hMax hLowMax hFloor
+    hSpokes hNonmark hNoT hMax hLowMax (fun K _ hLocal => hFloor K hLocal)
   have hJMiss (v : Fin n) (hvH : v ∈ H) : ¬ G.Adj j v := by
     intro h
     have hPos : 0 < bareContacts G H j := card_pos.mpr ⟨v, mem_filter.mpr ⟨hvH, hJPure v h⟩⟩
@@ -474,7 +474,7 @@ theorem sole_isolate_five_spoke_ten_pure
       omega
     exact isolated_spoke_center_pure hH hvH (Or.inl ⟨hvGrade, hOldCount.le⟩)
       (fun u => by simp) hHigh hLow hSpokes hGradeDef hMax
-        (fun K hK => (hFloor K hK).2)
+        (fun K _ hK => (hFloor K hK).2)
   have hTerminal (v : Fin n) (hvH : v ∈ H) (hvAdj : G.Adj x v) (hvNonbare : ¬ Bare G x v) :
       ∃ K : Finset (Fin n), G.IsIndepSet K ∧ OrdinaryLocal G K ∧
         OrdinaryEnlargementChain G (insert v I) K 1 ∧ K.card = 12 ∧ (K ∩ H).card = 8 ∧

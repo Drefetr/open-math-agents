@@ -19,7 +19,7 @@ structure DegreeSixAmbient
   spokes : ∀ i, bareContacts G (univ \ univ.map e) (e i) = L.spokes i
   lowDegree : ∀ z ∉ univ.map e, bareDegree G z ≤ 5
   maxIndependent : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12
-  floors : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+  floors : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
     let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
     (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
       (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)
@@ -71,7 +71,7 @@ theorem degreeSix_exists_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
   have hMax := h.maxIndependent K hInd
   have hm : m ≤ 3 := by omega
   have hFloor : degreeSixFloor m ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hLocal
+    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hInd hLocal
     have hMoves : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 := by omega
     rcases hMoves with rfl | rfl | rfl | rfl
     · exact h9 (by omega)
@@ -119,7 +119,7 @@ theorem degreeSix_exact_terminal {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     obtain ⟨hzK, hEdge⟩ := mem_filter.mp hz
     exact hInd hx hzK hEdge.1.ne hEdge.1
   have hHX : e x ∈ H := mem_map.mpr ⟨x, mem_univ x, rfl⟩
-  have hFloor := (h.floors K hLocal).2.2.1 hK
+  have hFloor := (h.floors K hInd hLocal).2.2.1 hK
   have hSelected : (highLabels e K).map e = K ∩ H := highLabels_map e K
   have hHigh : (K ∩ H).card = 6 := by
     simpa only [← hSelected, card_map] using hWidth
@@ -178,7 +178,7 @@ theorem DegreeSixAmbient.nineLowGood {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (fun z => by simp [bareNeighborhood])
     (fun z hz => (hBound z hz).1) h.lowDegree
     (fun z hz => (hBound z hz).2.1) (fun z hz => (hBound z hz).2.2)
-    h.maxIndependent (fun K hLocal => (h.floors K hLocal).2)
+    h.maxIndependent (fun K hInd hLocal => (h.floors K hInd hLocal).2)
 
 theorem DegreeSixAmbient.noAppendR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L)
@@ -195,7 +195,7 @@ theorem DegreeSixAmbient.noAppendR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (fun z hz => (mem_filter.mp hz).2)
     (fun z hz => (hBound z hz).1) h.lowDegree
     (fun z hz => (hBound z hz).2.1) (fun z hz => (hBound z hz).2.2)
-    h.maxIndependent (fun K hLocal => (h.floors K hLocal).2)
+    h.maxIndependent (fun K hInd hLocal => (h.floors K hInd hLocal).2)
 
 private theorem DegreeSixAmbient.pureR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
     (h : DegreeSixAmbient G e L)
@@ -211,7 +211,7 @@ private theorem DegreeSixAmbient.pureR {e : Fin 14 ↪ Fin n} {L : DegreeSixLabe
     (fun z => by simp [bareNeighborhood])
     (fun z hz => (hBound z hz).1) h.lowDegree
     (fun z hz => (hBound z hz).2.1) (fun z hz => (hBound z hz).2.2)
-    h.maxIndependent (fun K hLocal => (h.floors K hLocal).2)
+    h.maxIndependent (fun K hInd hLocal => (h.floors K hInd hLocal).2)
 
 /-- The first degree-six label is impossible in the ambient graph.
 Both exact XI supports are obtained from ordinary local terminals. -/
@@ -220,7 +220,7 @@ theorem sole_isolate_degree_six_first_excluded (e : Fin 14 ↪ Fin n)
     (hSpokes : ∀ i, bareContacts G (univ \ univ.map e) (e i) = degreeSixFirst.spokes i)
     (hLow : ∀ z ∉ univ.map e, bareDegree G z ≤ 5)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
-    (hFloors : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloors : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
       (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
         (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)) : False := by
@@ -364,7 +364,7 @@ theorem sole_isolate_degree_six_second_excluded (e : Fin 14 ↪ Fin n)
     (hLow : ∀ z ∉ univ.map e, bareDegree G z ≤ 5)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
     (hLowMax : ∀ K : Finset (Fin n), K ⊆ univ \ univ.map e → G.IsIndepSet K → K.card ≤ 8)
-    (hFloors : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloors : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
       (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
         (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)) : False := by
@@ -394,8 +394,8 @@ theorem sole_isolate_degree_six_second_excluded (e : Fin 14 ↪ Fin n)
     hIso hLow (fun z hz => (hBound z hz).1) (fun z hz => (hBound z hz).2.1)
     hOther hTen hMax hLowMax hFloors
   exact degreeSixSecond_contradiction e h
-    (degreeSixSecond_lowGood e hBare hSpokes hLow hMax (fun K hK => (hFloors K hK).2) 7 (Or.inl rfl))
-    (degreeSixSecond_lowGood e hBare hSpokes hLow hMax (fun K hK => (hFloors K hK).2) 8 (Or.inr rfl))
+    (degreeSixSecond_lowGood e hBare hSpokes hLow hMax (fun K hInd hK => (hFloors K hInd hK).2) 7 (Or.inl rfl))
+    (degreeSixSecond_lowGood e hBare hSpokes hLow hMax (fun K hInd hK => (hFloors K hInd hK).2) 8 (Or.inr rfl))
     (fun z _ hz => hPureJ z hz)
 
 /-- Recover the ambient grade of a labeled high. -/

@@ -256,7 +256,7 @@ private theorem ZeroMarkDXIAmbient.pureR {e : Fin 14 ↪ Fin n} (h : ZeroMarkDXI
     (Or.inl ⟨hI, (h.oldHigh i).trans_le hTwo⟩)
     (fun v => by simp [bareNeighborhood]) (fun v hv => (h.highBounds v hv).1) h.lowDegree
     (fun v hv => (h.highBounds v hv).2.1.trans (by decide))
-    h.grade_deficit h.maxIndependent h.floors
+    h.grade_deficit h.maxIndependent (fun K _ hLocal => h.floors K hLocal)
 
 open Classical in
 /-- The single zero-mark D-XI label is impossible in the ambient graph.
@@ -379,7 +379,7 @@ theorem zero_mark_degree_ten_XI_label_excluded (e : Fin 14 ↪ Fin n)
   have hGood0 := isolated_large_high_low_good hH (hMember 0)
     (Or.inl ⟨(h.grade 0).trans (by decide), (h.oldHigh 0).trans_le (by decide)⟩)
     (fun z => by simp) (fun z hz => (h.highBounds z hz).1) hLow
-    (fun z hz => (h.highBounds z hz).2.1.trans (by decide)) h.grade_deficit hMax hFloors
+    (fun z hz => (h.highBounds z hz).2.1.trans (by decide)) h.grade_deficit hMax (fun K _ hLocal => hFloors K hLocal)
   have hExcess := ordinary_terminal_complement_pair_low_excess hChainK hGain
     (fun z hz => (mem_filter.mp hz).2) hNoAppend hGood0 hMiss
     (hNew 7 (by decide) (by decide)) (hNew 8 (by decide) (by decide))

@@ -184,7 +184,7 @@ theorem ambient_witnesses
   have hm : m ≤ 2 := by have := h.maxIndependent T hTInd; omega
   have hTFloor : (if m = 0 then 63 else if m = 1 then 74 else 84) ≤
       ∑ z ∈ univ \ T, min (bareContacts G T z) 2 := by
-    obtain ⟨_, h10, h11, h12⟩ := h.floors T hTLocal
+    obtain ⟨_, h10, h11, h12⟩ := h.floors T hTInd hTLocal
     have hMoves : m = 0 ∨ m = 1 ∨ m = 2 := by omega
     rcases hMoves with rfl | rfl | rfl
     · simpa using h10 (by omega)
@@ -205,7 +205,7 @@ theorem ambient_witnesses
     h.lowDegree bounds.degree (fun i => (h.labelGrade i).le.trans (bounds.grade i))
     (fun i => (hSpoke i).le.trans (bounds.zeroMark i))
     (fun i hi => (hSpoke i).le.trans (bounds.noTD i ((h.labelGrade i).symm.trans hi)))
-    ((h.floors K hKLocal).2.2.2 hKSize)).1
+    ((h.floors K hKInd hKLocal).2.2.2 hKSize)).1
   refine ⟨T, r, ⟨bounds.degree, ambient_independent_rows B h, hSorted, ?_, hGlobal.widthLower,
     hGlobal.widthUpper, ?_, hOmit, hROld, hROutside, hRCost⟩⟩
   · intro side i hi j hj

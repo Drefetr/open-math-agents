@@ -50,7 +50,7 @@ theorem degreeSix_global_cap_raw_budget {L : DegreeSixLabel} (h : DegreeSixAmbie
         omega
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg
         (sdiff_subset_sdiff_left K (subset_univ H)) (fun _ _ _ => Nat.zero_le _)
-  have hFloor := (h.floors K hLocal).2.2.2 hSize
+  have hFloor := (h.floors K hInd hLocal).2.2.2 hSize
   have hSum := bareDegree_sum_eq_effective_add_excess hInd
   have hSplit := sum_sdiff (f := bareDegree G) (show K ∩ H ⊆ K from inter_subset_left)
   rw [sdiff_inter_self_left, ← hSelected, sum_map] at hSplit

@@ -26,7 +26,7 @@ theorem sole_isolate_bare_eight_dominates
     (hNoT : ∀ v ∈ H, bareDegree G v = 10 → bareContacts G (univ \ H) v ≤ 6)
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
     (hLowMax : ∀ S : Finset (Fin n), S ⊆ univ \ H → G.IsIndepSet S → S.card ≤ 8)
-    (hFloors : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloors : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       let pack := ∑ v ∈ univ \ S, min (bareContacts G S v) 2
       (S.card = 9 → 52 ≤ pack) ∧ (S.card = 10 → 63 ≤ pack) ∧
       (S.card = 11 → 74 ≤ pack) ∧ (S.card = 12 → 84 ≤ pack)) :
@@ -136,7 +136,7 @@ theorem sole_isolate_bare_eight_dominates
           exact hBare.2 ⟨v, hVBare.1.symm, huv.symm⟩
     have hNoAppend := isolated_spoke_center_no_append hH hyH hxNotNy hShape
       (fun z hz => (hOld y z).mp hz) hHigh hLow hSpokes hDeficit hMax
-      (fun S hS => ⟨(hFloors S hS).2.1, (hFloors S hS).2.2.1, (hFloors S hS).2.2.2⟩)
+      (fun S hInd hS => ⟨(hFloors S hInd hS).2.1, (hFloors S hInd hS).2.2.1, (hFloors S hInd hS).2.2.2⟩)
     exact hNoAppend hAppendBack
   · have hSubset : insert y (N x) ⊆ univ \ H := by
       intro z hz

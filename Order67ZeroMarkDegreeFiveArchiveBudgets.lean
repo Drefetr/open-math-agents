@@ -85,7 +85,7 @@ theorem degreeSix_terminal_low_charges {L : DegreeSixLabel} (h : DegreeSixAmbien
   dsimp only
   obtain ⟨hSize, hxOut, hCenter⟩ := archived_center_geometry h hNine hm hInd hChain
   have hFloor : degreeSixFloor m ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hLocal
+    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hInd hLocal
     have hMoves : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 := by omega
     rcases hMoves with rfl | rfl | rfl | rfl
     · exact h9 (by omega)
@@ -121,7 +121,7 @@ theorem zero_mark_h5_archive_source5_zero_excess
   have hSpent : 92 ≤ 84 + (bareContacts G K (e 5) - 2) +
       ∑ z ∈ (univ.map e \ K).erase (e 5), (bareContacts G (K ∩ univ.map e) z - 2) := by omega
   exact (terminal_caps_of_spent_high_budget hInd (mem_map.mpr ⟨5, mem_univ _, rfl⟩) hOut
-    ((h.floors K hLocal).2.2.2 hK) hRawCap hSpent).1
+    ((h.floors K hInd hLocal).2.2.2 hK) hRawCap hSpent).1
 
 /-- The forced XI at source 10 leaves only one unit shared by omitted-low
 excess and retained-low contacts to the saturated omitted highs. -/
@@ -166,7 +166,7 @@ theorem zero_mark_h5_archive_source10_low_budget
     (∑ l ∈ K \ H, bareContacts G (U.filter fun z => 2 ≤ bareContacts G (K ∩ H) z) l) ≤ _ at hExcess
   rw [hSat] at hExcess
   have hRawEq := bareDegree_sum_eq_effective_add_excess hInd
-  have hFloor := (h.floors K hLocal).2.2.1 hK
+  have hFloor := (h.floors K hInd hLocal).2.2.1 hK
   refine ⟨hAll, ?_⟩
   change (∑ z ∈ (univ \ H) \ K, (bareContacts G K z - 2)) +
     (∑ l ∈ K \ H, bareContacts G U l) ≤ 1

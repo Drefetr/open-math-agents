@@ -61,7 +61,7 @@ theorem exists_labelled_local_raw_candidate {L U : DegreeSixLabel} (h : DegreeSi
   have hMax := h.maxIndependent K hInd
   have hm : m < 13 - grade := by omega
   have hFloor : degreeSixFloor (grade + m - 9) ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hLocal
+    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hInd hLocal
     have hRanks : grade + m = 9 ∨ grade + m = 10 ∨ grade + m = 11 ∨ grade + m = 12 := by omega
     rcases hRanks with hs | hs | hs | hs
     · simpa [hs, degreeSixFloor] using h9 (hSize.trans hs)

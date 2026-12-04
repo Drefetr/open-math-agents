@@ -139,7 +139,7 @@ theorem sole_isolate_degree_five_first_excluded (e : Fin 14 ↪ Fin n)
       (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
         (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack)) : False := by
   obtain ⟨assignment, hSat⟩ := sole_isolate_degree_five_first_formula_sat e
-    ⟨hBare, hSpokes, hLow, hMax, hFloors⟩
+    ⟨hBare, hSpokes, hLow, hMax, fun K _ hLocal => hFloors K hLocal⟩
   exact degreeFiveFirstCNF_unsat assignment hSat
 
 end Erdos151.Order67

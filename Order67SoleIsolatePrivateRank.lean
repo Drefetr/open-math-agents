@@ -495,7 +495,7 @@ theorem sole_isolate_private_triple_local_xi_impossible
           omega
     have hPure := isolated_spoke_center_pure hH haH hShape hOldN
       hHigh hLow hSpokes hGradeDeficit hMax
-      (fun Q hQ => ⟨(hFloors Q hQ).2.1, (hFloors Q hQ).2.2.1, (hFloors Q hQ).2.2.2⟩)
+      (fun Q _ hQ => ⟨(hFloors Q hQ).2.1, (hFloors Q hQ).2.2.1, (hFloors Q hQ).2.2.2⟩)
     exact hPure p (hAAdj a ha)
   have hTotalUpper : (∑ z ∈ J, bareDegree G z) ≤ 78 := by
     have hLow30 : (∑ z ∈ J \ H, bareDegree G z) ≤ 5 * (J \ H).card := hLowSum

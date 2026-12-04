@@ -24,7 +24,7 @@ theorem sole_isolate_high_append_type
     (hUnique : ∀ v ∈ H, v ≠ x → bareContacts G (univ \ H) v ≤ 7)
     (hNoT : ∀ v ∈ H, bareDegree G v = 10 → bareContacts G (univ \ H) v ≤ 6)
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
-    (hFloors : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloors : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       let pack := ∑ v ∈ univ \ S, min (bareContacts G S v) 2
       (S.card = 9 → 52 ≤ pack) ∧ (S.card = 10 → 63 ≤ pack) ∧
       (S.card = 11 → 74 ≤ pack) ∧ (S.card = 12 → 84 ≤ pack)) :
@@ -131,7 +131,7 @@ theorem sole_isolate_pure_without_ten_seven
     (hNoT : ∀ v ∈ H, bareDegree G v = 10 → bareContacts G (univ \ H) v ≤ 6)
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
     (hLowMax : ∀ S : Finset (Fin n), S ⊆ univ \ H → G.IsIndepSet S → S.card ≤ 8)
-    (hFloors : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloors : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       let pack := ∑ v ∈ univ \ S, min (bareContacts G S v) 2
       (S.card = 9 → 52 ≤ pack) ∧ (S.card = 10 → 63 ≤ pack) ∧
         (S.card = 11 → 74 ≤ pack) ∧ (S.card = 12 → 84 ≤ pack)) :
@@ -184,7 +184,7 @@ theorem sole_isolate_pure_without_ten_seven
       · exact Or.inl ⟨hB, by omega⟩
       · exact Or.inr ⟨hB, by omega⟩
     have hPure := isolated_spoke_center_pure hH hyH hShape (hOld y)
-      hHigh hLow hSpokes hDeficit hMax (fun S hS => (hFloors S hS).2)
+      hHigh hLow hSpokes hDeficit hMax (fun S hInd hS => (hFloors S hInd hS).2)
     have hBack := hPure x hy.symm
     exact hNotBare ⟨hBack.1.symm, fun ⟨z, hxz, hyz⟩ => hBack.2 ⟨z, hyz, hxz⟩⟩
   · have hSub : insert y (N x) ⊆ univ \ H := by

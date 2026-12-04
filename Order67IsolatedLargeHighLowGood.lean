@@ -20,7 +20,7 @@ theorem isolated_large_high_no_low_append {I H : Finset (Fin n)} {x y : Fin n}
     (hSpokes : ∀ z ∈ H, bareContacts G (univ \ H) z ≤ 8)
     (hGradeDeficit : ∀ z ∈ H, bareDegree G z ≤ 8 + (8 - bareContacts G (univ \ H) z))
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
-    (hFloor : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloor : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       let effective := ∑ z ∈ univ \ S, min (bareContacts G S z) 2
       (S.card = 10 → 63 ≤ effective) ∧ (S.card = 11 → 74 ≤ effective) ∧
         (S.card = 12 → 84 ≤ effective))
@@ -35,7 +35,7 @@ theorem isolated_large_high_no_low_append {I H : Finset (Fin n)} {x y : Fin n}
   have hKMin : 10 ≤ K.card := by rcases hSize with ⟨h, _⟩ | ⟨h, _⟩ <;> omega
   let F := if K.card = 10 then 63 else if K.card = 11 then 74 else 84
   have hF : F ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h10, h11, h12⟩ := hFloor K hLocal
+    obtain ⟨h10, h11, h12⟩ := hFloor K hInd hLocal
     have hRanks : K.card = 10 ∨ K.card = 11 ∨ K.card = 12 := by omega
     rcases hRanks with h | h | h
     · simpa [F, h] using h10 h
@@ -114,7 +114,7 @@ theorem isolated_large_high_low_good {I H : Finset (Fin n)} {x : Fin n}
     (hSpokes : ∀ z ∈ H, bareContacts G (univ \ H) z ≤ 8)
     (hGradeDeficit : ∀ z ∈ H, bareDegree G z ≤ 8 + (8 - bareContacts G (univ \ H) z))
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
-    (hFloor : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloor : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       let effective := ∑ z ∈ univ \ S, min (bareContacts G S z) 2
       (S.card = 10 → 63 ≤ effective) ∧ (S.card = 11 → 74 ≤ effective) ∧
         (S.card = 12 → 84 ≤ effective)) :

@@ -22,7 +22,7 @@ theorem isolated_mark_append_projection
     (hChain : OrdinaryEnlargementChain G (insert y I) K k)
     (hInd : G.IsIndepSet K) (hLocal : OrdinaryLocal G K)
     (hMax : ∀ S : Finset (Fin n), G.IsIndepSet S → S.card ≤ 12)
-    (hFloor : ∀ S : Finset (Fin n), OrdinaryLocal G S →
+    (hFloor : ∀ S : Finset (Fin n), G.IsIndepSet S → OrdinaryLocal G S →
       (S.card = 9 → 52 ≤ ∑ z ∈ univ \ S, min (bareContacts G S z) 2) ∧
       (S.card = 10 → 63 ≤ ∑ z ∈ univ \ S, min (bareContacts G S z) 2) ∧
       (S.card = 11 → 74 ≤ ∑ z ∈ univ \ S, min (bareContacts G S z) 2) ∧
@@ -57,7 +57,7 @@ theorem isolated_mark_append_projection
   let S := K ∩ H
   let F := if k = 0 then 52 else if k = 1 then 63 else if k = 2 then 74 else 84
   have hF : F ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h9, h10, h11, h12⟩ := hFloor K hLocal
+    obtain ⟨h9, h10, h11, h12⟩ := hFloor K hInd hLocal
     have hc : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
     rcases hc with h | h | h | h
     · simpa [F, hKCard, h] using h9 (by omega)

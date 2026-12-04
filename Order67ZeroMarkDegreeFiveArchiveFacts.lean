@@ -37,7 +37,7 @@ theorem zero_mark_h5_archive_low_good (h : DegreeSixAmbient G e zeroMarkH5Archiv
     exact isolated_large_high_low_good (by simp) (mem_map.mpr ⟨13, mem_univ _, rfl⟩)
       (Or.inr ⟨hSize, hWidth⟩) (fun v => by simp [I, bareNeighborhood])
       (fun v hv => (hCaps v hv).1) h.lowDegree (fun v hv => (hCaps v hv).2.1)
-      (fun v hv => (hCaps v hv).2.2) h.maxIndependent (fun K hK => (h.floors K hK).2) y hy hAdj
+      (fun v hv => (hCaps v hv).2.2) h.maxIndependent (fun K hInd hK => (h.floors K hInd hK).2) y hy hAdj
   · have hType : ∀ j : Fin 14, j ≠ 13 →
         zeroMarkH5ArchiveLabel.grade j = 9 ∧ (zeroMarkH5ArchiveLabel.neighbors j).card ≤ 3 := by
       decide +kernel

@@ -66,7 +66,7 @@ theorem zero_mark_h5_common_low_zero_seven
     exact ((h.old 0 u).mp hu).2 ⟨v, ((h.old 0 v).mp hv).1.symm, huv.symm⟩
   have hPure7 : ∀ z, G.Adj (e 7) z → Bare G (e 7) z :=
     isolated_spoke_center_pure hH (hMember 7) (Or.inl ⟨hSize7, hWidth7⟩)
-      (h.old 7) hHigh hLow hSpokes hDeficit h.maxIndependent hFloor
+      (h.old 7) hHigh hLow hSpokes hDeficit h.maxIndependent (fun K _ hLocal => hFloor K hLocal)
   have h7Out : e 7 ∉ I 0 := by
     intro he
     have hb := (h.old 0 (e 7)).mp he
@@ -76,7 +76,7 @@ theorem zero_mark_h5_common_low_zero_seven
   have hNoAppend : ¬ G.IsIndepSet (insert (e 7) (I 0) : Finset (Fin n)) :=
     isolated_spoke_center_no_append hH (hMember 0) h7Out
       (Or.inl ⟨hSize0, hWidth0⟩) (fun z hz => (h.old 0 z).mp hz)
-      hHigh hLow hSpokes hDeficit h.maxIndependent hFloor
+      hHigh hLow hSpokes hDeficit h.maxIndependent (fun K _ hLocal => hFloor K hLocal)
   have hNoCommon : zeroMarkH5Label.neighbors 0 ∩ zeroMarkH5Label.neighbors 7 = ∅ := by decide
   have hMissHigh : ∀ z ∈ I 0 ∩ H, ¬ Bare G (e 7) z := by
     intro z hz hb

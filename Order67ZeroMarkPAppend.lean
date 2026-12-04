@@ -253,7 +253,7 @@ theorem zero_mark_five_spoke_ten_pure
     (fun v hv he => by have := hNoMark v hv; omega)
     (fun v hv hg => (hNoTD v hv hg).trans (by decide))
   have hPLow := isolated_large_high_low_good hH hx (Or.inr ⟨hI, hIHigh.le⟩)
-    hOld hHigh hLow hSpokes hGradeDef hMax hFloor
+    hOld hHigh hLow hSpokes hGradeDef hMax (fun K _ hLocal => hFloor K hLocal)
   have hR (v : Fin n) (hvH : v ∈ H) (hvGrade : bareDegree G v = 9)
       (hvSpoke : bareContacts G (univ \ H) v = 7) : ∀ u, G.Adj v u → Bare G v u := by
     have hOldCount : (bareNeighborhood G v ∩ H).card = 2 := by
@@ -263,7 +263,7 @@ theorem zero_mark_five_spoke_ten_pure
       change 7 + bareContacts G H v = bareDegree G v at hPart
       omega
     exact isolated_spoke_center_pure hH hvH (Or.inl ⟨hvGrade, hOldCount.le⟩)
-      (fun u => by simp) hHigh hLow hSpokes hGradeDef hMax hFloor
+      (fun u => by simp) hHigh hLow hSpokes hGradeDef hMax (fun K _ hLocal => hFloor K hLocal)
   have hTerminal (v : Fin n) (hvH : v ∈ H) (hvAdj : G.Adj x v) (hvNonbare : ¬ Bare G x v) :
       ∃ K : Finset (Fin n), G.IsIndepSet K ∧ v ∈ K ∧
         bareDegree G v = 8 ∧ bareContacts G (univ \ H) v = 7 ∧

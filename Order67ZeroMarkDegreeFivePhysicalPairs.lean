@@ -46,7 +46,7 @@ theorem ZeroMarkH5Ambient.low_good (h : ZeroMarkH5Ambient G e)
     fin_cases j <;> decide
   exact isolated_large_high_low_good (by simp [H]) (mem_map.mpr ⟨i, mem_univ _, rfl⟩)
     hSize (h.old i) hHigh h.lowDegree hSpokes hDeficit h.maxIndependent
-    (fun K hK => (h.floors K hK).2) y hy hAdj
+    (fun K _ hK => (h.floors K hK).2) y hy hAdj
 
 /-- A local terminal at source 12 has an actual pairing of its discarded
 lows. No replacement pair can comprise labels 8 and 10, as source 9 would
