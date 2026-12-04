@@ -178,6 +178,10 @@
       "cnf_variables": 529,
       "cnf_clauses": 730,
       "reduced": true,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeFiveSecondArchive.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h5_second_archive_excluded"
+      },
       "artifacts": [
         {
           "file": "case-db7d73212e20c1c957fdf644f8edb045f2edd2b0ad3358224d78ca8efcac2513.json",
@@ -236,6 +240,10 @@
       "cnf_variables": 609,
       "cnf_clauses": 761,
       "reduced": true,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeFiveThirdArchive.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h5_third_archive_excluded"
+      },
       "artifacts": [
         {
           "file": "case-e3bf6b627d7b0823454b1e89e2789d23456de78b458e129ded743935635784b9.json",

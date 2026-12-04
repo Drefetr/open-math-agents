@@ -68,6 +68,40 @@ private theorem archived_projected_excess {L : DegreeSixLabel} (h : DegreeSixAmb
   rw [← hMap, bareContacts_map_high_labels e L.neighbors h.bare S j]
   simp [DegreeSixLabel.crossings, S, inter_comm]
 
+/-- The raw degree budget bounds omitted-low excess and retained contacts
+after the center and the projected high excess are paid. -/
+theorem degreeSix_terminal_low_charges {L : DegreeSixLabel} (h : DegreeSixAmbient G e L)
+    {x : Fin 14} {m : Nat} {K : Finset (Fin n)} (hNine : L.grade x = 9) (hm : m ≤ 3)
+    (hInd : G.IsIndepSet K) (hLocal : OrdinaryLocal G K)
+    (hChain : OrdinaryEnlargementChain G (bareNeighborhood G (e x)) K m) :
+    let H := (univ : Finset (Fin 14)).map e
+    let U := ((H \ K).erase (e x)).filter fun z => 2 ≤ bareContacts G (K ∩ H) z
+    let S := highLabels e K
+    (∑ l ∈ (univ \ H) \ K, (bareContacts G K l - 2)) +
+      (∑ l ∈ K \ H, bareContacts G U l) ≤
+        (5 * (9 + m - S.card) + ∑ i ∈ S, L.grade i) -
+          (degreeSixFloor m + (9 - m - 2) + L.excess x S) := by
+  classical
+  dsimp only
+  obtain ⟨hSize, hxOut, hCenter⟩ := archived_center_geometry h hNine hm hInd hChain
+  have hFloor : degreeSixFloor m ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
+    obtain ⟨h9, h10, h11, h12⟩ := h.floors K hLocal
+    have hMoves : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 := by omega
+    rcases hMoves with rfl | rfl | rfl | rfl
+    · exact h9 (by omega)
+    · exact h10 (by omega)
+    · exact h11 (by omega)
+    · exact h12 (by omega)
+  have hRaw := archived_degree_sum_bound h K
+  rw [hSize] at hRaw
+  have hProjected := archived_projected_excess h x K
+  have hExcess := terminal_excess_with_retained_low_charges
+    hInd (mem_map.mpr ⟨x, mem_univ _, rfl⟩ : e x ∈ univ.map e) hxOut
+  dsimp only at hExcess
+  rw [hProjected] at hExcess
+  have hRawEq := bareDegree_sum_eq_effective_add_excess hInd
+  omega
+
 /-- The forced XII at source 5 has zero aggregate omitted-low excess. -/
 theorem zero_mark_h5_archive_source5_zero_excess
     (h : DegreeSixAmbient G e zeroMarkH5ArchiveLabel) {K : Finset (Fin n)}

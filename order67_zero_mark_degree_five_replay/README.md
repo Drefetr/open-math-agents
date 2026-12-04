@@ -34,6 +34,8 @@ lean -j1 --run Order67ArchivedFiveFormula.lean \
 
 [Ambient graph-to-formula theorem](../Order67ZeroMarkDegreeFiveArchiveAmbient.lean) · [Kernel refutation](../Order67ArchivedFiveFormula.lean)
 
+Lean proves direct ambient exclusions for `case-db7d73212` and `case-e3bf6b627`. A zero-excess receiving terminal contains the center and the compulsory partners, making their common-low witnesses distinct. A second terminal can discard at most two old lows. Its remaining excess bounds the number of retained witnesses whose partners already have two selected-high contacts. [Second archived case](../Order67ZeroMarkDegreeFiveSecondArchive.lean) · [Third archived case](../Order67ZeroMarkDegreeFiveThirdArchive.lean)
+
 Together with the [degree-six archive](../order67_zero_mark_no_d_replay/README.md) and the preceding reductions, this completes the computational exclusion of maximum bare degree ten in the fourteen-high branch at ordinary independence twelve. Kernel verification of the full rooted enumeration and every graph-to-incidence step remains open.
 
 The [rooted coverage pilot](coverage_pilot/README.md) reproduces the eight surviving orbits at the initial screens for outside topology 250 and verifies their propositional coverage by LRAT.

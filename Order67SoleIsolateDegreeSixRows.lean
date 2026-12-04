@@ -111,14 +111,18 @@ private instance (L : DegreeSixLabel) (x : Fin 14) (m : ℕ) (S : Finset (Fin 14
   unfold rowArithmetic
   infer_instance
 
-def rowCheck (L : DegreeSixLabel) (x : Fin 14) (target : Finset (Fin 14)) : Bool :=
+/-- Check every independent labeled support at a grade-nine, width-two center. -/
+def degreeSixMenuCheck (L : DegreeSixLabel) (x : Fin 14)
+    (accept : ℕ → Finset (Fin 14) → Prop) [DecidableRel accept] : Bool :=
   ([0, 1, 2, 3] : List ℕ).all fun m =>
     (supportsAvoiding L x).all fun S =>
-      decide (rowArithmetic L x m S → m = 2 ∧ S = target)
+      decide (rowArithmetic L x m S → accept m S)
 
-theorem rowCheck_sound {L : DegreeSixLabel} {x : Fin 14}
-    {m : ℕ} {S target : Finset (Fin 14)} (hCheck : rowCheck L x target = true)
-    (hRow : DegreeSixRowCandidate L x m S) : m = 2 ∧ S = target := by
+/-- A checked menu contains the projection of any actual candidate. -/
+theorem degreeSixMenuCheck_sound {L : DegreeSixLabel} {x : Fin 14}
+    {m : ℕ} {S : Finset (Fin 14)} {accept : ℕ → Finset (Fin 14) → Prop} [DecidableRel accept]
+    (hCheck : degreeSixMenuCheck L x accept = true) (hRow : DegreeSixRowCandidate L x m S) :
+    accept m S := by
   have hm : m ∈ ([0, 1, 2, 3] : List ℕ) := by
     have := hRow.moves
     simp
@@ -126,6 +130,14 @@ theorem rowCheck_sound {L : DegreeSixLabel} {x : Fin 14}
   have hMem := mem_supportsAvoiding hRow.center_omitted hRow.independent
   have hAll := List.all_eq_true.mp (List.all_eq_true.mp hCheck m hm) S hMem
   exact (of_decide_eq_true hAll) ⟨hRow.retains, hRow.width, hRow.raw, hRow.marked⟩
+
+def rowCheck (L : DegreeSixLabel) (x : Fin 14) (target : Finset (Fin 14)) : Bool :=
+  degreeSixMenuCheck L x (fun m S => m = 2 ∧ S = target)
+
+theorem rowCheck_sound {L : DegreeSixLabel} {x : Fin 14}
+    {m : ℕ} {S target : Finset (Fin 14)} (hCheck : rowCheck L x target = true)
+    (hRow : DegreeSixRowCandidate L x m S) : m = 2 ∧ S = target :=
+  degreeSixMenuCheck_sound hCheck hRow
 
 set_option maxRecDepth 6000 in
 set_option maxHeartbeats 0 in
