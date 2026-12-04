@@ -26027,6 +26027,48 @@ At $t=6$, a split two and four would make all four larger-class supports identic
 
 At $t=7$ every row needs three opposite $T$ and the sole non-$T$, giving classes of size three and four. The identical rows in the larger class incur three sibling excess units, above the raw spare of at most two. At $t=8$ four chosen $T$ leave both mate shortages. All cases are excluded by the centered rows.
 
+##### Four marks with one bare pair, one isolate and one daughter at independence twelve
+
+The centered ranks force a $T$. Indeed the daughter XI requires four grade tens including at least three $T$, and its full XII uses five seven-spoke nonmarks of grade sum at least 46. Each $T$ has a full XII with the isolate $J$, the daughter $z$, one pair endpoint and four unattached nonmarks. With $D,R,P$ as above, the grade floor of 39 and extra deficit cap one give $4T,3T+D,3T+R,3T+P,2T+D+R$. They have zero low excess. The grade-39 profiles are raw exact. The degree sum in $3T+D$ spends its extra unit on high crossings. In $4T$ the source cannot be the mate $A$, whose two old W neighbors are non-$T$. The omitted $A$ then receives just its daughter's crossing, forcing an excess elsewhere. No unattached $T$ can have a bare edge to $A$ by retention. [Centered rank details](#one-bare-pair-one-isolate-and-one-daughter)
+
+Classify the unattached $T$ rows by their chosen endpoint. Any directed choice requires the opposite endpoint and forbids a shared low-good nonmark because $J,z$ already exhaust two swaps. Every row chooses at least two unattached $T$ from the opposite class. With exactly four unattached $T$, each class of two selects both opposite $T$ and a $D,R$ pair. The two pairs within a class must differ to avoid an identical raw-exact support. Thus each class needs at least three distinct fillers, and their sets are disjoint, but only five unattached non-$T$ exist. With five unattached $T$, the size-three class likewise has three distinct $D,R$ pairs. A size-two class row choosing two opposite $T$ needs a $D,R$ pair avoiding at least three fillers used at those two sources, out of only four available. It therefore chooses all three opposite $T$ and one filler. That filler must be outside all three larger-class pairs. This would give three distinct $D,R$ pairs on only three vertices, impossible. Hence at least six unattached $T$ exist.
+
+Root a row at any unattached $T$. The chosen W have no internal bare edges, and the source receives exactly three W crossings. In $4T$ the omitted $A$ has one contact, one other omission has three, and three have two. In $3T+D$, $A$ has two and one other omission has three. In $3T+R$ one of the five omissions has one, and in $3T+P$ or $2T+D+R$ all have two. Subtract the crossing from $z$ at $A$ for the W cut column there. These five profiles generate 682 rooted graphs. Monotone centered $T$ propagation leaves 476 with fewer than six possible unattached $T$, and the other 206 lose a fixed $T$ row. The direct and generic centered projection agree on all 3,638 candidate $T$ sources at upper labels. [Centered rooted replay](Order67FourteenHighMaxTenFourSpokesTwelvePairedIsolate.py)
+
+##### Four marks at two double mates with no isolate or pair at independence twelve
+
+Without $T$, each daughter needs a full XII with her own mate, both other-family daughters and four unattached $R$. Both mates are $R$ with no W neighbors. Fix a daughter's four unattached choices. They give two crossings to each of the four other unattached nonmarks. A grade-ten nonmark must be among those omissions and have at least four bare high neighbors. It must therefore see at least two other omissions, which then also fail type $R$. There is at most one $R$ outside the chosen four. A row in the other family must select this extra $R$, since the four common choices would exceed the three swaps at zero allowance. But the extra $R$ sees two of the original four, leaving at most three compatible $R$. [Centered ranks](#two-double-mates-without-isolates)
+
+If there is a $T$, root a full XII at one. It chooses three or four unattached nonmarks. With three it chooses all four daughters. Its W grade sum is at least 29, and its extra deficit plus omitted W shortage is at most three. With four it chooses three daughters, all chosen W have seven spokes, and its W grade sum is at least 38. Every omitted W has at least two crossings. The source has three crossings and retains all its old highs. To compute a W cut column subtract the selected daughter incidences, including those at the source if it is a mate. The raw grade surplus bounds the sum of off-source excesses. These constraints enumerate both source types at both widths, followed by triangle-free completions.
+
+| Nonmark choices at the root | Source | Rooted graphs | With leaf and fixed $T$ rows | With refined domains |
+|---:|---|---:|---:|---:|
+| 3 | Unattached | 18,497 | 225 | 61 |
+| 3 | Mate | 6,005 | 104 | 15 |
+| 4 | Unattached | 527 | 0 | 0 |
+| 4 | Mate | 49 | 0 | 0 |
+
+The 76 refined geometries all fail a joint marks-only overlap test with a maximum XII. An independent replay matches all centered and maximum row sets at these geometries and finds no joint family. Run `--width 3` and `--width 4`, each with and without `--attached`. [Centered rooted replay](Order67FourteenHighMaxTenFourSpokesTwelveTwoDoubleMates.py)
+
+##### Four marks at one double mate and two singleton mates at independence twelve
+
+Use the four centered cut profiles rooted at a daughter of the double mate. The unrestricted maximum XII gives the following census. Independent CNFs reject the 35 exact labels that fail high overlap and both remaining labels after adding compulsory common-low coverage. [Centered rank and cut details](#one-double-mate-and-two-singleton-mates-without-isolates) · [Maximum XII replay](Order67FourteenHighMaxTenFourSpokesTwelveAttachedDoubleMate.py)
+
+| Root rank | Rooted graphs | Joint upper families | Exact local labels | Exact high overlap |
+|---|---:|---:|---:|---:|
+| XI with four W | 19,289 | 17 | 16 | 0 |
+| XI with five W | 445 | 1 | 1 | 1 |
+| XII with six highs | 284 | 0 | 0 | 0 |
+| XII with seven highs | 29,238 | 12 | 20 | 1 |
+
+For the five-W XI residue the nonmark masks are $(0,96,384,608,896,138,266,52,84,24)$, with all ten spoke counts seven. The daughters $10,11$ have mate $0$, and $12,13$ have mates $1,2$. The exact $T$ rows at $3$ and $7$ are $V=\{2,5,6,9,10,11,12\}$ and $S=\{2,4,5,6,10,11,12\}$. The only possible row at $2$ consistent with the directed choice in $V$ is $U=\{1,3,7,8,10,11,13\}$. Its other two ranks would share at least three low-good choices with $V$. The daughters at $0$ both have XI on $\{0,1,2,3,4\}$.
+
+The daughter $12$ misses the old highs at $3$ by purity and must share a bare low $\ell$ with $3$, since otherwise it would append to that bare ten. The row $V$ chooses $12$, so $\ell$ is discarded at $3$ and must have a second contact into $V$. Triangle-freeness bars the old highs $5,6,9$ of $3$, leaving $2,10,11$. If it contacts $2$, the exact $S$ already sees $2,12$ and bars $10,11$. Then $U$ chooses $3$, so $\ell$ is discarded at $2$, while its only contact into $U$ is $3$. In fact $7,8,13$ are old highs at $2$ and $1$ is the mate of $12$. If the second contact into $V$ is a daughter $a$ of $0$, her XI chooses $3$ and must discard $\ell$. The mate edges at $a,12$ bar $0,1$, and $S$ already sees $a,12$ and bars $2,4$. This again gives just one contact into her terminal. In each case the saturated swap requires two bare contacts to low-good entrants.
+
+For the seven-high XII residue the nonmark masks are $(0,160,320,672,832,10,20,266,148,24)$, again all with seven spokes. The daughters of $0$ are $10,11$, and $12,13$ have mates $5,6$. The two daughters at $0$ have the exact row $R_0=\{0,1,2,3,4,12,13\}$. The exact $T$ rows at $7,8,4$ are $\{1,3,6,8,10,11,12\}$, $\{2,4,5,7,10,11,13\}$ and $\{1,6,8,9,10,11,12\}$. The leaf $12$ can choose $\{2,4,5,7,10,11,13\}$ or $\{2,5,7,9,10,11,13\}$.
+
+Purity at $12$ and the no-append rank at $7$ force a bare low $\ell$ common to $7,12$. The row at $7$ chooses $12$, and the old highs $1,3,8$ of $7$ bar low contacts there. The second contact needed at that swap must be $6,10$ or $11$. If it is $6$, triangle-freeness bars $2,4,13$, and the daughter $12$ bars contact to her mate $5$. At $12$ either support chooses $7$ and needs a second contact. Contact to $10$ or $11$ would overfill the exact row at $7$, and contact to $9$ would overfill the exact row at $4$. Thus the second contact at $7$ has to be $a\in\{10,11\}$. The exact row at $8$ sees $7,a$ and forbids $2,4,13$. The row $R_0$ chooses $12$, but $\ell$ misses $0$ by the mate of $a$ and misses $1,3$ by its contact to $7$. It has just one contact into $R_0$, impossible at a discarded low with two low-good entrants. These arguments use the centered rows of the displayed labelings without a selected maximum.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.
