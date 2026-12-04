@@ -1,0 +1,94 @@
+{
+  "scope": "Order 67, fourteen highs, ordinary independence 12, zero eight-spoke highs, maximum bare degree 10 and maximum bare high degree 6. No (10,6) or (10,7).",
+  "coverage": "One typed configuration whose menu and pool screen leaves an open incidence formula.",
+  "generator_revision": "2ecf20d8ec56ce32f4d70a628de725ba1176bbbe",
+  "source_sha256_lf": {
+    "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py": "5e5f67a004fa2405352a3eb481e98384bbb948cea939152b44d1d6359064ae58",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveNoDMaskPruning.py": "5ea0f04656298e093daa9a1b150e2eb28934b028eee28cfa0110446540a542bf",
+    "Order67FourteenHighMaxTenZeroMarkDIncidence.py": "866b46e6188218fabac09797e31bd4143d1191b2610c277e02460b2acfe9fcea",
+    "Order67FourteenHighMaxTenZeroMarkNoD.py": "748faf60d3cc8140364a763387bbab3adb0f2ed718ab483085b259d038de219a",
+    "Order67FourteenHighMaxTenZeroMarkNoDIncidence.py": "82d22f9d5e38978f7f2dbc717bde7b50a3dc26463834cc26f6b8cf0becc25e66",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
+    "Order67SequentialReplay.lean": "be16cbd22e10e6f285055081b3676d3a0f9fda15dcf6305f9221c5f6ca17ea74"
+  },
+  "toolchain": {
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "cadical": "2.1.2",
+    "python": "3.13.4",
+    "python-sat": "1.9.dev15"
+  },
+  "proof_generation": [
+    "cadical",
+    "-q",
+    "--lrat",
+    "CASE.cnf",
+    "CASE.lrat"
+  ],
+  "receipt": {
+    "file": "h6-first-open.jsonl",
+    "sha256": "22dbb92a73ad4b9bc82127815db89ead3c087d84af61db81fbd763b05286bc4c"
+  },
+  "written_exclusions": [
+    {
+      "scope": "All grade tens have at most four low spokes and each has a width-six XI",
+      "lean_source": "Order67ZeroMarkAllWidthSixXI.lean",
+      "lean_theorem": "Erdos151.Order67.zero_mark_all_width_six_xi_impossible"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae",
+      "artifacts": [
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.cnf",
+          "sha256": "3d8c2b37fd6a3bbb328afd61bae51d3fc3007584d8ede365bd207c0b40f964ac"
+        },
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.json",
+          "sha256": "8b38a82f4f45271aa236fda2c96a0d979ae60745ffb36492c1b0589875226562"
+        },
+        {
+          "file": "case-b543f25ee6c61d50f316c98aecf45f8386a5aaf257f5376c01fb580a42698fae.lrat",
+          "sha256": "9650929e8da0c760bd5007b4bbcdd81c63883800c1a191903f02868593623474"
+        }
+      ],
+      "kind": "computed exclusion of one typed graph",
+      "cnf_clauses": 39063,
+      "rank": 6,
+      "graph": [
+        8256,
+        8256,
+        8320,
+        8448,
+        8704,
+        9216,
+        3,
+        2052,
+        2056,
+        4112,
+        4128,
+        384,
+        1536,
+        63
+      ],
+      "label": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        4
+      ]
+    }
+  ]
+}
