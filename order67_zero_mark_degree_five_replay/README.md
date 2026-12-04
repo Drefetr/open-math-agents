@@ -46,4 +46,6 @@ The [rooted coverage pilot](coverage_pilot/README.md) reproduces the eight survi
 
 The [physical outside-graph theorem](../Order67DegreeFiveOutsideExclusions.lean) reconstructs the rooted high graph at an actual bare degree-ten center. It proves that the outside graph is triangle-free, has maximum degree at most five, and avoids topologies 250 and 251 up to isomorphism.
 
+For topology 249, the two optimistic support screens leave 79 rooted orbits. Lean checks the 414 relabeling witnesses in the catalogue, and its verified LRAT checker accepts the exact 14,037-clause coverage refutation. The raw-cut table records a local spoke-cap reduction sequence for each of the 79 representatives. [Coverage replay](coverage_group_249/lean_compiled/README.md) · [Raw-cut table](coverage_group_249/raw-cases.json)
+
 The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.

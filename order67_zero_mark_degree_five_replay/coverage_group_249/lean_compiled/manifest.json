@@ -1,0 +1,58 @@
+{
+  "scope": "Outside topology 249, zero-mark degree-five optimistic global XII and centered root support coverage",
+  "outside_masks": [24, 224, 224, 225, 225, 30, 30, 30],
+  "representatives": 79,
+  "checked_blockers": 414,
+  "generator_definition": "Erdos151.Order67.RootCoverageGroup249.formula249",
+  "coverage_theorem": "Erdos151.Order67.RootCoverageGroup249.represented_of_formula249_unsat",
+  "raw_mask_alignment": "Erdos151.Order67.RootCoverageGroup249.representative_mask_matches",
+  "runtime_replay_theorem": "group249_represented_of_checked",
+  "generator_source_sha256_lf": {
+    "Order67RootCoverageGroup249.lean": "8a41f4238a36317c2fc50469c8c32b9d4baf13039671abbc5d8cfd15789d337b",
+    "Order67RootCoverageGroup249RawData.lean": "ff1140c35f1fbb2c4d6fa3cfce3a2ded3d474b6b33a0b383258f5c86ce6e632e",
+    "Order67SoleIsolateDegreeSixRows.lean": "35fe6abcc7e8353c69087486f521dbcf18bb4d0f5ad295cd6d0e2789d43f1e20",
+    "Order67RootCoverageCircuit.lean": "37013428b5bc666bcc0b20935a9c825e9398aab14d8d556e04feb0f3a568e7c6",
+    "Order67RootCoverageGates.lean": "1622c9223642b8ef84bec4c506ec9480407f2a5772c6f8c5f99087771c3a1c68",
+    "Order67RootMaskOrbit.lean": "71e77853194d383a273ef59709291cb3c049fa9ab171a517267b1e3b43100e48",
+    "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialIds.lean": "736fa821d83e55f20b6af1bdb22d69379746c1e484d8ea870ac3ce6dc8c23c76"
+  },
+  "raw_case_manifest_sha256_lf": "47e14ba0ab254f5e3c82ddf7fe769a90c34fc741398c76b1ac1479082104ec6e",
+  "tools": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_environment_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "solver": "CaDiCaL 2.1.2",
+    "solver_options": ["-q", "--lrat"],
+    "checker": "Std.Tactic.BVDecide.LRAT.check"
+  },
+  "result": "UNSAT; runtime execution of Lean's verified Std LRAT checker accepted the archived trace against formula249",
+  "dimacs": {
+    "variables": 5892,
+    "clauses": 14037,
+    "first_used_variable_id": 2
+  },
+  "trace_statistics": {
+    "rup_additions": 22189,
+    "empty_additions": 1,
+    "deletion_actions": 10250,
+    "dependency_cone_initial_clauses": 4529,
+    "dependency_cone_derived_clauses": 10595
+  },
+  "artifacts": {
+    "ExportLeanCoverage.lean": {
+      "size_bytes": 1735,
+      "sha256": "2778c856c4e66a8c9a83418fdbe212b2d4b60a500273d9aa193b426200ac914d"
+    },
+    "coverage.cnf": {
+      "size_bytes": 272578,
+      "sha256": "f4a96e3c6b44120a41c420d17732a802f2ff93e58747eabd238af94ceaffbe90"
+    },
+    "coverage.lrat": {
+      "size_bytes": 1015491,
+      "sha256": "99f2e1f3e87b542b1c707dbf548f134e0406070d33896e6bddd59e598dd7519a"
+    }
+  }
+}
