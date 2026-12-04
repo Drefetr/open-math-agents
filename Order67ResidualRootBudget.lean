@@ -39,6 +39,23 @@ theorem residual_root_neighbor_degree (v x : V) (hx : G.Adj v x) :
   rw [← G.card_neighborFinset_eq_degree, hNeigh, card_insert_of_notMem hRoot, card_union_of_disjoint hDis]
   simp [N, S, Nat.add_comm, Nat.add_left_comm]
 
+/-- A nonneighbor of the root has all its neighbors in the two sides. -/
+theorem residual_root_nonneighbor_degree (v x : V) (hx : ¬ G.Adj v x) :
+    G.degree x = ((G.neighborFinset v).filter (G.Adj x)).card +
+      ((Gᶜ.neighborFinset v).filter (G.Adj x)).card := by
+  let N := G.neighborFinset v
+  let S := Gᶜ.neighborFinset v
+  have hxv : ¬ G.Adj x v := fun h => hx h.symm
+  have hNeigh : G.neighborFinset x = (N.filter (G.Adj x)) ∪ (S.filter (G.Adj x)) := by
+    ext y
+    by_cases hy : y = v
+    · subst y
+      simp [hxv]
+    · by_cases hNear : G.Adj v y <;>
+        simp [N, S, G.compl_adj, hNear, Ne.symm hy]
+  have hDis := (root_side_disjoint G v).mono (filter_subset (G.Adj x) N) (filter_subset (G.Adj x) S)
+  rw [← G.card_neighborFinset_eq_degree, hNeigh, card_union_of_disjoint hDis]
+
 /-- The edge budget is the exact sum of the two induced edge counts, the
 root degree, and the cut between the neighbors and nonneighbors. -/
 theorem residual_root_edge_partition (v : V) :

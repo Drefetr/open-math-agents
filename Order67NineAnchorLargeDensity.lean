@@ -28,17 +28,23 @@ theorem four_five_degree_le_thirteen {n : Nat} {G : SimpleGraph (Fin n)} [Decida
 
 open Classical in
 /-- Each link vertex has internal degree at most four. -/
+theorem four_five_neighbor_degree_cap {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) {x : Fin n}
+    (hx : x ∈ G.neighborFinset v) : ((G.neighborFinset v).filter (G.Adj x)).card ≤ 4 := by
+  apply four_five_independent_card_le_four hGc
+  intro y hy z hz _ hAdj
+  obtain ⟨hyN, hxy⟩ := mem_filter.mp hy
+  obtain ⟨hzN, hxz⟩ := mem_filter.mp hz
+  exact residual_neighbor_triple_triangle_free hG ((G.mem_neighborFinset _ _).mp hx)
+    ((G.mem_neighborFinset _ _).mp hyN) ((G.mem_neighborFinset _ _).mp hzN) ⟨hxy, hxz, hAdj⟩
+
+open Classical in
 theorem four_five_neighbor_edge_cap {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) :
     (G.induce (G.neighborFinset v : Set (Fin n))).edgeFinset.card ≤ 2 * G.degree v := by
   let N := G.neighborFinset v
-  have hPoint (x : Fin n) (hx : x ∈ N) : (N.filter (G.Adj x)).card ≤ 4 := by
-    apply four_five_independent_card_le_four hGc
-    intro y hy z hz _ hAdj
-    obtain ⟨hyN, hxy⟩ := mem_filter.mp hy
-    obtain ⟨hzN, hxz⟩ := mem_filter.mp hz
-    exact residual_neighbor_triple_triangle_free hG ((G.mem_neighborFinset _ _).mp hx)
-      ((G.mem_neighborFinset _ _).mp hyN) ((G.mem_neighborFinset _ _).mp hzN) ⟨hxy, hxz, hAdj⟩
+  have hPoint (x : Fin n) (hx : x ∈ N) : (N.filter (G.Adj x)).card ≤ 4 :=
+    four_five_neighbor_degree_cap hG hGc v hx
   have hSum := sum_le_sum hPoint
   rw [residue_internal_degree_sum, sum_const, smul_eq_mul, G.card_neighborFinset_eq_degree] at hSum
   change (G.induce (N : Set (Fin n))).edgeFinset.card ≤ 2 * G.degree v
