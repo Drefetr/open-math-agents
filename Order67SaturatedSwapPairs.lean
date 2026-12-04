@@ -11,9 +11,9 @@ variable {n : Nat} {G : SimpleGraph (Fin n)}
 open Classical in
 /-- In a chain that saturates the high-gain bound, every permanently
 discarded original anchor has two replacement vertices, and these pairs
-partition the final new vertices. The strengthened equality permits old
-highs that might have been lost; saturation itself rules that out. -/
-private theorem saturated_chain_pairing {I K H : Finset (Fin n)} {m : Nat}
+partition the final new vertices. The equality charges each lost old high
+against the net increase, so the result also covers high replacements. -/
+theorem ordinary_saturated_high_gain_pairing {I K H : Finset (Fin n)} {m : Nat}
     (hChain : OrdinaryEnlargementChain G I K m)
     (hSat : (K ∩ H).card + ((I ∩ H) \ K).card = (I ∩ H).card + 2 * m) :
     ∃ pair : Fin n → Finset (Fin n),
@@ -105,7 +105,7 @@ theorem ordinary_saturated_terminal_pairing {I K H : Finset (Fin n)} {m : Nat}
       ∀ z ∈ K \ I, ∃! l : Fin n, l ∈ I \ K ∧ z ∈ pair l := by
   have hKeep := (enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain).1
   have hEmpty : (I ∩ H) \ K = ∅ := sdiff_eq_empty_iff_subset.mpr hKeep
-  apply saturated_chain_pairing (H := H) hChain
+  apply ordinary_saturated_high_gain_pairing (H := H) hChain
   simpa only [hEmpty, card_empty, Nat.add_zero] using hGain
 
 end Erdos151.Order67
