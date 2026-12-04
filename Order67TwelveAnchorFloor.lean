@@ -130,13 +130,12 @@ noncomputable def crossContacts (I R : Finset (Fin 67)) (a : Fin 67) : Nat := by
   exact ∑ x ∈ R, ((privateGroup (G := G) I a).filter (G.Adj x)).card
 
 open Classical in
-/-- The residual degree sum pays for its clique edges, all ordinary anchor
+/-- The residual degree sum pays for its internal edges, all ordinary anchor
 contacts, and contacts to the disjoint private groups. -/
-theorem residue_degree_budget {I : Finset (Fin 67)}
-    (hDegree : ∀ x, G.degree x ≤ 13)
-    (hClique : G.IsClique (residue (G := G) I : Set (Fin 67))) :
+theorem residue_degree_budget_counting {I : Finset (Fin 67)}
+    (hDegree : ∀ x, G.degree x ≤ 13) :
     let R := residue (G := G) I
-    R.card * (R.card - 1) + (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) +
+    (∑ x ∈ R, (R.filter (G.Adj x)).card) + (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) +
       (∑ a ∈ I, crossContacts (G := G) I R a) ≤ 13 * R.card := by
   classical
   let R := residue (G := G) I
@@ -154,13 +153,8 @@ theorem residue_degree_budget {I : Finset (Fin 67)}
     obtain ⟨a, _, ha⟩ := mem_biUnion.mp hy
     exact Finset.disjoint_left.mp (residue_disjoint_privateGroup (G := G) I a) hx ha
   have hStep (x : Fin 67) (hx : x ∈ R) :
-      (R.card - 1) + (ordinaryNeighbors (G := G) I x).card +
+      (R.filter (G.Adj x)).card + (ordinaryNeighbors (G := G) I x).card +
         (∑ a ∈ I, ((P a).filter (G.Adj x)).card) ≤ G.degree x := by
-    have hR : R.filter (G.Adj x) = R.erase x := by
-      ext y
-      simp only [mem_filter, mem_erase]
-      exact ⟨fun ⟨hy, hxy⟩ => ⟨hxy.ne.symm, hy⟩,
-        fun ⟨hney, hy⟩ => ⟨hy, hClique hx hy hney.symm⟩⟩
     have hI : I.filter (G.Adj x) = ordinaryNeighbors (G := G) I x := by
       ext y
       simp [mem_ordinaryNeighbors]
@@ -171,22 +165,49 @@ theorem residue_degree_budget {I : Finset (Fin 67)}
     let T := ((R ∪ I) ∪ Q).filter (G.Adj x)
     have hSub : T ⊆ G.neighborFinset x :=
       fun y hy => (G.mem_neighborFinset x y).mpr (mem_filter.mp hy).2
-    have hCard : T.card = (R.card - 1) + (ordinaryNeighbors (G := G) I x).card +
+    have hCard : T.card = (R.filter (G.Adj x)).card + (ordinaryNeighbors (G := G) I x).card +
         (∑ a ∈ I, ((P a).filter (G.Adj x)).card) := by
       have hBothQ : Disjoint (R ∪ I) Q := Finset.disjoint_union_left.mpr ⟨hRQ, hIQ⟩
       rw [show T = ((R ∪ I) ∪ Q).filter (G.Adj x) by rfl, filter_union,
         card_union_of_disjoint (hBothQ.mono (filter_subset _ _) (filter_subset _ _)),
         filter_union, card_union_of_disjoint (hIR.symm.mono (filter_subset _ _) (filter_subset _ _)),
-        hR, hI, hQ, card_erase_of_mem hx]
+        hI, hQ]
     rw [← hCard, ← G.card_neighborFinset_eq_degree]
     exact card_le_card hSub
   have hLow := sum_le_sum hStep
-  simp only [sum_add_distrib, sum_const, smul_eq_mul] at hLow
+  simp only [sum_add_distrib] at hLow
   have hCross :
       (∑ x ∈ R, ∑ a ∈ I, ((P a).filter (G.Adj x)).card) =
         ∑ a ∈ I, crossContacts (G := G) I R a := sum_comm
   rw [hCross] at hLow
   exact hLow.trans (by simpa [Nat.mul_comm] using sum_le_sum (s := R) (fun x _ => hDegree x))
+
+open Classical in
+/-- In a clique residue each vertex contributes one internal contact to
+every other residue vertex. -/
+theorem residue_degree_budget {I : Finset (Fin 67)}
+    (hDegree : ∀ x, G.degree x ≤ 13)
+    (hClique : G.IsClique (residue (G := G) I : Set (Fin 67))) :
+    let R := residue (G := G) I
+    R.card * (R.card - 1) + (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) +
+      (∑ a ∈ I, crossContacts (G := G) I R a) ≤ 13 * R.card := by
+  classical
+  let R := residue (G := G) I
+  have hR (x : Fin 67) (hx : x ∈ R) : (R.filter (G.Adj x)).card = R.card - 1 := by
+    have hFilter : R.filter (G.Adj x) = R.erase x := by
+      ext y
+      simp only [mem_filter, mem_erase]
+      exact ⟨fun ⟨hy, hxy⟩ => ⟨hxy.ne.symm, hy⟩,
+        fun ⟨hney, hy⟩ => ⟨hy, hClique hx hy hney.symm⟩⟩
+    rw [hFilter, card_erase_of_mem hx]
+  have hSum : (∑ x ∈ R, (R.filter (G.Adj x)).card) = R.card * (R.card - 1) := by
+    calc
+      _ = ∑ _x ∈ R, (R.card - 1) := sum_congr rfl hR
+      _ = _ := by simp
+  have hBudget := residue_degree_budget_counting (I := I) hDegree
+  change (∑ x ∈ R, (R.filter (G.Adj x)).card) + (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) +
+    (∑ a ∈ I, crossContacts (G := G) I R a) ≤ 13 * R.card at hBudget
+  rwa [hSum] at hBudget
 
 private theorem unique_privateAt {I : Finset (Fin 67)} {a x : Fin 67}
     (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) :
@@ -306,7 +327,7 @@ private theorem near_group_cross_two {I : Finset (Fin 67)} {a x : Fin 67}
   have hTwo : (R.erase x).card = 2 := by rw [card_erase_of_mem hxR, hCard]
   exact hTwo.ge.trans ((card_le_card hSub).trans (count_contacted_le_cross a))
 
-private theorem ordinary_residue_contacts {I : Finset (Fin 67)} (hLocal : OrdinaryLocal G I) :
+theorem ordinary_residue_contacts {I : Finset (Fin 67)} (hLocal : OrdinaryLocal G I) :
     let R := residue (G := G) I
     R.card ≤ ∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card ∧
       2 * R.card ≤ (∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card) +

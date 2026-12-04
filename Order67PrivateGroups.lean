@@ -357,7 +357,8 @@ theorem ordinary_low_contacts_lower_bound {I H : Finset (Fin n)} {mark : Fin n}
 private theorem bare_symm {x y : Fin n} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
 
-private theorem safe_insert {B : Finset (Fin n)} {v : Fin n} (hB : Safe G B)
+/-- Add a vertex if it introduces neither a bare edge nor a triangle. -/
+theorem safe_insert {B : Finset (Fin n)} {v : Fin n} (hB : Safe G B)
     (hbare : ∀ u ∈ B, ¬ Bare G v u)
     (htriangle : ∀ x ∈ B, ∀ y ∈ B, ¬ (G.Adj v x ∧ G.Adj v y ∧ G.Adj x y)) :
     Safe G (insert v B) := by
@@ -380,7 +381,8 @@ private theorem safe_insert {B : Finset (Fin n)} {v : Fin n} (hB : Safe G B)
     · exact hbare a haB (bare_symm hab)
     · exact hB.2 a haB b hbB hab
 
-private theorem safe_union_of_independent {A P : Finset (Fin n)}
+/-- Two independent sets have a safe union if their cross edges are nonbare. -/
+theorem safe_union_of_independent {A P : Finset (Fin n)}
     (hA : G.IsIndepSet (A : Set (Fin n))) (hP : G.IsIndepSet (P : Set (Fin n)))
     (hbare : ∀ u ∈ A, ∀ p ∈ P, ¬ Bare G u p) : Safe G (A ∪ P) := by
   constructor
@@ -540,7 +542,8 @@ theorem saturated_private_residual_meets {I P : Finset (Fin n)} {i x : Fin n}
   have := card_pos.mpr ⟨i, hi⟩
   omega
 
-private theorem safe_of_independent {S : Finset (Fin n)}
+/-- Every ordinary independent set is safe. -/
+theorem safe_of_independent {S : Finset (Fin n)}
     (hS : G.IsIndepSet (S : Set (Fin n))) : Safe G S := by
   constructor
   · rintro a ha b hb _ _ ⟨hab, _, _⟩
@@ -915,7 +918,8 @@ theorem star_leaf_bare_contact_lower_bound {exclusive covered : ℕ}
     26 ≤ exclusive - 8 + (50 - covered) := by
   omega
 
-private theorem safe_union_of_no_cross_triangle {A B : Finset (Fin n)}
+/-- Combine safe sets by checking bare edges and triangles that cross between them. -/
+theorem safe_union_of_no_cross_triangle {A B : Finset (Fin n)}
     (hA : Safe G A) (hB : Safe G B)
     (hbare : ∀ a ∈ A, ∀ b ∈ B, ¬ Bare G a b)
     (hAAB : ∀ a ∈ A, ∀ a' ∈ A, ∀ b ∈ B, ¬ (G.Adj a a' ∧ G.Adj a b ∧ G.Adj a' b))

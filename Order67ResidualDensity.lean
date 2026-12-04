@@ -125,6 +125,15 @@ private theorem order_le_degree_add_nine (hRamsey : RamseyThreeFourOnNine)
   rw [G.degree_compl v, Fintype.card_fin] at hd
   omega
 
+/-- The two bounds from the nine-vertex Ramsey theorem give the order
+bound for a graph with neither a four-clique nor an independent four. -/
+theorem residual_order_le_seventeen (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4) : n ≤ 17 := by
+  by_contra! hLarge
+  let v : Fin n := ⟨0, by omega⟩
+  have hUpper := degree_le_eight ramseyThreeFourOnNine hG hGc v
+  have hLower := order_le_degree_add_nine ramseyThreeFourOnNine hG hGc v
+  omega
+
 /-- The common neighbors of an adjacent pair in a `(4,4)` graph are independent. -/
 private theorem degree_sum_le_neighbor_union_add_three (hG : G.CliqueFree 4)
     (hGc : Gᶜ.CliqueFree 4) {u v : Fin n} (huv : G.Adj u v) :
@@ -346,10 +355,10 @@ theorem residual_edges_ge_38 {G : SimpleGraph (Fin 14)} [DecidableRel G.Adj]
       omega)
   omega
 
-private theorem internal_degree_ge_four {v x : Fin n} (hG : G.CliqueFree 4)
-    (hGc : Gᶜ.CliqueFree 4) (hS : (Gᶜ.neighborFinset v).card = 8)
+private theorem nonneighbor_internal_degree {v x : Fin n} (hG : G.CliqueFree 4)
+    (hGc : Gᶜ.CliqueFree 4)
     (hx : x ∈ Gᶜ.neighborFinset v) :
-    4 ≤ (G.neighborFinset x ∩ Gᶜ.neighborFinset v).card := by
+    (Gᶜ.neighborFinset v).card ≤ (G.neighborFinset x ∩ Gᶜ.neighborFinset v).card + 4 := by
   let S := Gᶜ.neighborFinset v
   let A := G.neighborFinset x ∩ S
   let B := Gᶜ.neighborFinset x ∩ S
@@ -381,8 +390,14 @@ private theorem internal_degree_ge_four {v x : Fin n} (hG : G.CliqueFree 4)
         ⟨(Gᶜ.mem_neighborFinset _ _).mpr ((G.compl_adj _ _).mpr ⟨Ne.symm heq, hadj⟩), hy⟩)
   have h := (card_mono hc).trans (card_insert_le x (A ∪ B))
   have hun := card_union_le A B
-  change S.card = 8 at hS
-  change 4 ≤ A.card
+  change S.card ≤ A.card + 4
+  omega
+
+private theorem internal_degree_ge_four {v x : Fin n} (hG : G.CliqueFree 4)
+    (hGc : Gᶜ.CliqueFree 4) (hS : (Gᶜ.neighborFinset v).card = 8)
+    (hx : x ∈ Gᶜ.neighborFinset v) :
+    4 ≤ (G.neighborFinset x ∩ Gᶜ.neighborFinset v).card := by
+  have h := nonneighbor_internal_degree hG hGc hx
   omega
 
 private theorem sum_member_one (S : Finset (Fin n)) :
@@ -580,6 +595,49 @@ theorem residual_edges_ge_24 {G : SimpleGraph (Fin 12)} [DecidableRel G.Adj]
     · exact (G.compl_adj _ _).mpr ⟨hxy.symm, fun hadj => hn hadj.symm⟩
   have hWcap : W.card ≤ 3 := clique_card_le hG.cliqueFreeOn hW (Set.subset_univ _)
   omega
+
+/-- A degree-one vertex has eight nonneighbors with internal degree at
+least four. If the minimum degree is two, seven nonneighbors still have
+internal degree at least three, which suffices for the ten-vertex floor. -/
+theorem residual_edges_ge_14_of_order_ten {G : SimpleGraph (Fin 10)} [DecidableRel G.Adj]
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 4) : 14 ≤ G.edgeFinset.card := by
+  have hmin (v) := order_le_degree_add_nine ramseyThreeFourOnNine hG hGc v
+  by_cases hOne : ∃ v, G.degree v = 1
+  · obtain ⟨v, hd⟩ := hOne
+    let S := Gᶜ.neighborFinset v
+    have hS : S.card = 8 := by simp [S, G.degree_compl, hd]
+    have hsum := two_mul_edges_ge_partition (G := G) S 4 1
+      (fun w hw => by
+        have hint : (G.neighborFinset w ∩ S).card ≤ (G.neighborFinset w).card := card_mono inter_subset_left
+        exact (internal_degree_ge_four hG hGc hS hw).trans (by simpa using hint))
+      (fun w _ => by have := hmin w; omega)
+    omega
+  · have hMinTwo (w : Fin 10) : 2 ≤ G.degree w := by
+      have h := hmin w
+      have hn : G.degree w ≠ 1 := fun he => hOne ⟨w, he⟩
+      omega
+    by_cases hTwo : ∃ v, G.degree v = 2
+    · obtain ⟨v, hd⟩ := hTwo
+      let S := Gᶜ.neighborFinset v
+      have hS : S.card = 7 := by simp [S, G.degree_compl, hd]
+      have hsum := two_mul_edges_ge_partition (G := G) S 3 2
+        (fun w hw => by
+          have hInternal := nonneighbor_internal_degree hG hGc hw
+          change S.card ≤ (G.neighborFinset w ∩ S).card + 4 at hInternal
+          have hCard : (G.neighborFinset w ∩ S).card ≤ G.degree w := by
+            rw [← G.card_neighborFinset_eq_degree]
+            exact card_mono inter_subset_left
+          omega)
+        (fun w _ => hMinTwo w)
+      omega
+    · have hsum := two_mul_edges_ge_partition (G := G) (univ : Finset (Fin 10)) 3 0
+        (fun w _ => by
+          have h := hMinTwo w
+          have hn : G.degree w ≠ 2 := fun he => hTwo ⟨w, he⟩
+          omega)
+        (fun _ _ => Nat.zero_le _)
+      simp at hsum
+      omega
 
 /-- The same degree and common-neighbor counts give an edge floor at order eleven. -/
 theorem residual_edges_ge_19 {G : SimpleGraph (Fin 11)} [DecidableRel G.Adj]
