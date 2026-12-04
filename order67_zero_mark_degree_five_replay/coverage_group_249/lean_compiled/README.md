@@ -54,3 +54,5 @@ foreach ($module in $manifest.ambient.build_order) {
 lean -j1 --run "$package/../CheckAmbientReplay.lean" "$package/coverage.lrat"
 if ($LASTEXITCODE -ne 0) { throw 'Ambient replay failed' }
 ```
+
+Separate kernel proof stages check the raw cuts for representatives 0 and 55. Representative 55 uses the grade-ten cut. [Selected kernel replays](../kernel_raw/README.md)
