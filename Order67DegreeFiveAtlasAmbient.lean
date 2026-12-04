@@ -31,7 +31,10 @@ theorem degree_five_ambient_has_atlas_candidate
   obtain ⟨i, hIso⟩ := every_triangle_free_fin8_is_atlas_representative B hTriangle
   change Nonempty (B ≃g degreeFiveAtlasOutside i) at hIso
   refine ⟨i, degree_five_initial_atlas_candidate (degree_five_outside_degree_at_most_five h hDegree)
-    ?_ ?_ ?_ ?_ ?_ hIso, hIso⟩
+    ?_ ?_ ?_ ?_ ?_ ?_ hIso, hIso⟩
+  · rintro ⟨f⟩
+    exact RootCoverageGroup106.no_ambient_of_outside_iso f (hLabel.symm ▸ h) bounds
+      (hLabel.symm ▸ hRoot) hInd hLocal hSize
   · rintro ⟨f⟩
     exact degree_five_outside250_impossible f h hDegree hGrade hMark hNoTD hRoot hInd hLocal hSize
   · rintro ⟨f⟩
