@@ -44,4 +44,6 @@ Together with the [degree-six archive](../order67_zero_mark_no_d_replay/README.m
 
 The [rooted coverage pilot](coverage_pilot/README.md) reproduces the eight surviving orbits at the initial screens for outside topology 250 and verifies their propositional coverage by LRAT.
 
+The [physical outside-graph theorem](../Order67DegreeFiveOutsideExclusions.lean) reconstructs the rooted high graph at an actual bare degree-ten center. It proves that the outside graph is triangle-free, has maximum degree at most five, and avoids topologies 250 and 251 up to isomorphism.
+
 The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.
