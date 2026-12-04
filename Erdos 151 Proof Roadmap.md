@@ -253,6 +253,8 @@ The four-distinct-mate distribution has five centered ranks. The four smaller re
 
 At three marks and independence twelve, both profiles with a bare pair are excluded. With an isolated third mark, the non-$T$ case gives two exact leaf supports and no possible grade-ten terminal. When $T$ is present, the two endpoint classes exclude every $T$ count. With a daughter as the third mark, the rooted XI replay checks 469,276 triangle-free labeled completions, each losing a necessary $T$ row. [Paired-isolate proof](<Erdos 151 Order 67 Proof.md#three-marks-with-one-bare-pair-and-one-isolate-at-independence-twelve>) · [Paired-daughter replay](Order67FourteenHighMaxTenThreeSpokesTwelvePairedDaughter.py)
 
+The pair-free profile with one isolate and two daughters sharing a mate also has a written exclusion. The daughters force a grade-ten high of type $T=(10,7)$. Every terminal at $T$ then chooses all three marks and at least three grade-ten highs. Their spoke deficits and low witnesses exceed the terminal's allowance. [Common-mate proof](<Erdos 151 Order 67 Proof.md#three-marks-with-one-isolate-and-a-common-daughter-mate-at-independence-twelve>)
+
 Exactly five $(10,8)$ highs are excluded. Every terminal at those marks would have zero low-excess allowance. Three replays cover the cases with a mark choosing all four others. [No old neighbor](Order67FourteenHighFiveXOneWideNoOldX.py) · [One old neighbor](Order67FourteenHighFiveXOneWideOneOldX.py) · [Two old neighbors](Order67FourteenHighFiveXOneWideTwoOldX.py)
 
 The other replay covers the three lists in which each mark chooses two or three others, with at most two marks choosing two. [Width-two and width-three replay](Order67FourteenHighFiveXNarrow.py)
