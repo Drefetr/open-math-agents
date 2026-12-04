@@ -7,9 +7,9 @@ open Finset SimpleGraph TwelveAnchorFloor
 
 variable {G : SimpleGraph (Fin 67)}
 
-theorem ten_anchor_size_three_untouched_pair {I : Finset (Fin 67)} {a x y : Fin 67}
-    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
-    (hThree : (privateGroup (G := G) I a).card = 3)
+theorem local_anchor_near_saturated_untouched_pair {I : Finset (Fin 67)} {a x y : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (ha : a ∈ I)
+    (hSize : (privateGroup (G := G) I a).card + I.card = 13)
     (hx : x ∈ tenAnchorUntouched G I (privateGroup (G := G) I a))
     (hy : y ∈ tenAnchorUntouched G I (privateGroup (G := G) I a)) (hne : x ≠ y) :
     Bare G x y ∨ ∃ i ∈ I.erase a, G.Adj x i ∧ G.Adj y i := by
@@ -31,6 +31,14 @@ theorem ten_anchor_size_three_untouched_pair {I : Finset (Fin 67)} {a x y : Fin 
     (fun j hj => residue_misses_anchors hxR j (mem_of_mem_erase hj))
     (fun j hj => residue_misses_anchors hyR j (mem_of_mem_erase hj)) hBare
     (fun _ j hj h => hCommon ⟨j, hj, h⟩)
+
+theorem ten_anchor_size_three_untouched_pair {I : Finset (Fin 67)} {a x y : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hThree : (privateGroup (G := G) I a).card = 3)
+    (hx : x ∈ tenAnchorUntouched G I (privateGroup (G := G) I a))
+    (hy : y ∈ tenAnchorUntouched G I (privateGroup (G := G) I a)) (hne : x ≠ y) :
+    Bare G x y ∨ ∃ i ∈ I.erase a, G.Adj x i ∧ G.Adj y i :=
+  local_anchor_near_saturated_untouched_pair hNo14 hI ha (by omega) hx hy hne
 
 open Classical in
 theorem ten_anchor_size_three_link_subset_untouched {I : Finset (Fin 67)} (a : Fin 67) :
