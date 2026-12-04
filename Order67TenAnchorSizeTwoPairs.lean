@@ -109,10 +109,10 @@ private theorem safe_three_of_unique_pair {x y z : Fin 67}
 
 /-- The two bare-neighbor classes and the ordinary common-neighbor class
 account for at most three vertices other than the two uniques. -/
-theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y : Fin 67}
+theorem local_anchor_two_uniques_cross_cost_of_near_saturation {I : Finset (Fin 67)} {a x y : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
-    (hLocal : OrdinaryLocal G I) (hSize : I.card = 10) (ha : a ∈ I)
-    (hTwo : (privateGroup (G := G) I a).card = 2)
+    (hLocal : OrdinaryLocal G I) (ha : a ∈ I)
+    (hSize : (privateGroup (G := G) I a).card + I.card = 12)
     (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a)
     (hy : y ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hne : x ≠ y) :
     let R := residue (G := G) I
@@ -129,8 +129,11 @@ theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y 
   have hxy := two_uniques_adjacent hLocal ha hx hy hne
   have hNonbare : ¬ Bare G x y := fun h => h.2 ⟨a, (unique_anchor_contact hx).symm, (unique_anchor_contact hy).symm⟩
   have hReverse : ¬ Bare G y x := fun h => h.2 ⟨a, (unique_anchor_contact hy).symm, (unique_anchor_contact hx).symm⟩
-  have hInd := ten_anchor_size_two_untouched_independent_bound hNo14 hI hSize ha hTwo
-  change ∀ S ⊆ T, G.IsIndepSet S → S.card ≤ 2 at hInd
+  have hInd (S : Finset (Fin 67)) (hS : S ⊆ T) (hIndep : G.IsIndepSet S) : S.card ≤ 2 := by
+    have h := local_anchor_untouched_independent_budget hNo14 hI ha Subset.rfl hS hIndep
+    change P.card + S.card + I.card ≤ 14 at h
+    change P.card + I.card = 12 at hSize
+    omega
   have hA : A.card ≤ 1 := bare_class_le_one hInd hyT hxy hNonbare
   have hB : B.card ≤ 1 := bare_class_le_one hInd hxT hxy.symm hReverse
   have hCInd : G.IsIndepSet C := common_set_independent hG hxy
@@ -156,7 +159,7 @@ theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y 
     have hCommon : ¬ (G.Adj x z ∧ G.Adj y z) := fun h => hNC (mem_filter.mpr ⟨hz, h⟩)
     let W : Finset (Fin 67) := {x, y, z}
     have hWT : W ⊆ T := insert_subset hxT (insert_subset hyT (singleton_subset_iff.mpr hz))
-    have hW := ten_anchor_untouched_safe_budget hNo14 hI hSize ha (P := P) Subset.rfl hWT
+    have hW := local_anchor_untouched_safe_budget hNo14 hI ha (P := P) Subset.rfl hWT
       (safe_three_of_unique_pair hNonbare hxz hyz hCommon) (by
         intro u hu v hv i hi
         rintro ⟨huv, hui, hvi⟩
@@ -169,8 +172,8 @@ theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y 
         · exact ordinary_unique_misses_retained hy i hi hvi
         · exact G.irrefl huv)
     have hCard : W.card = 3 := by simp [W, hne, Ne.symm hzx, Ne.symm hzy]
-    have hPC : P.card = 2 := hTwo
-    rw [hCard, hPC] at hW
+    rw [hCard] at hW
+    change P.card + I.card = 12 at hSize
     omega
   have hUpper := (card_le_card hCover).trans (card_union_le _ _)
   have hPair : ({x, y} : Finset (Fin 67)).card = 2 := by simp [hne]
@@ -179,5 +182,16 @@ theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y 
   change R.card ≤ T.card + crossContacts (G := G) I R a at hSpend
   change R.card - 5 ≤ crossContacts (G := G) I R a
   omega
+
+theorem ten_anchor_size_two_two_uniques_cross_cost {I : Finset (Fin 67)} {a x y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
+    (hLocal : OrdinaryLocal G I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hTwo : (privateGroup (G := G) I a).card = 2)
+    (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a)
+    (hy : y ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hne : x ≠ y) :
+    let R := residue (G := G) I
+    R.card - 5 ≤ crossContacts (G := G) I R a :=
+  local_anchor_two_uniques_cross_cost_of_near_saturation hG hNo14 hI hLocal ha
+    (by omega) hx hy hne
 
 end Erdos151.Order67

@@ -99,14 +99,19 @@ theorem ten_anchor_private_size_eq {G : SimpleGraph (Fin 67)} {I : Finset (Fin 6
   rw [hSize] at h
   exact min_eq_left h
 
-theorem ten_anchor_residue_independent_bound {G : SimpleGraph (Fin 67)} {I J : Finset (Fin 67)}
-    (hNo14 : ∀ S, Safe G S → S.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10)
-    (hJ : J ⊆ residue (G := G) I) (hInd : G.IsIndepSet J) : J.card ≤ 3 := by
+theorem local_anchor_residue_independent_budget {G : SimpleGraph (Fin 67)} {I J : Finset (Fin 67)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13) (hI : G.IsIndepSet I)
+    (hJ : J ⊆ residue (G := G) I) (hInd : G.IsIndepSet J) : I.card + J.card ≤ 13 := by
   have hSafe := safe_union_of_independent hI hInd (G := G) (fun a ha x hx h =>
     residue_misses_anchors (hJ hx) a ha ⟨h.1.symm, fun ⟨z, hzx, hza⟩ => h.2 ⟨z, hza, hzx⟩⟩)
   have hDis : Disjoint I J := disjoint_left.mpr fun _ hx hy => (mem_residue.mp (hJ hy)).1 hx
   have h := hNo14 _ hSafe
-  rw [card_union_of_disjoint hDis, hSize] at h
+  rwa [card_union_of_disjoint hDis] at h
+
+theorem ten_anchor_residue_independent_bound {G : SimpleGraph (Fin 67)} {I J : Finset (Fin 67)}
+    (hNo14 : ∀ S, Safe G S → S.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10)
+    (hJ : J ⊆ residue (G := G) I) (hInd : G.IsIndepSet J) : J.card ≤ 3 := by
+  have h := local_anchor_residue_independent_budget hNo14 hI hJ hInd
   omega
 
 /-- The order bound for the actual residue follows from the nine-vertex

@@ -35,9 +35,9 @@ theorem ten_anchor_size_one_unique_cross_cost {I : Finset (Fin 67)} {a x : Fin 6
 open Classical in
 /-- The sole-contact fibers of a saturated group are disjoint cliques of
 size at most two. Every other residue vertex needs at least two contacts. -/
-theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
+theorem local_anchor_saturated_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
-    (hSize : I.card = 10) (ha : a ∈ I) (hFour : (privateGroup (G := G) I a).card = 4) :
+    (ha : a ∈ I) (hSaturated : (privateGroup (G := G) I a).card + I.card = 14) :
     let R := residue (G := G) I
     let P := privateGroup (G := G) I a
     let fiber := fun p : Fin 67 => R.filter (fun x => P.filter (G.Adj x) = {p})
@@ -49,7 +49,7 @@ theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
   let P := privateGroup (G := G) I a
   let neighbors := fun x => P.filter (G.Adj x)
   let fiber := fun p : Fin 67 => R.filter (fun x => neighbors x = {p})
-  have hP : P.card = 4 := hFour
+  have hP : P.card + I.card = 14 := hSaturated
   have hPos (x : Fin 67) (hx : x ∈ R) : 1 ≤ (neighbors x).card := by
     by_contra! hNone
     have hEmpty : neighbors x = ∅ := card_eq_zero.mp (by omega)
@@ -61,9 +61,9 @@ theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
       intro u hu v hv hne
       simp only [mem_coe, mem_singleton] at hu hv
       exact (hne (hu.trans hv.symm)).elim
-    have h := ten_anchor_untouched_independent_budget hNo14 hI hSize ha (P := P) Subset.rfl
+    have h := local_anchor_untouched_independent_budget hNo14 hI ha (P := P) Subset.rfl
       (singleton_subset_iff.mpr hxT) hInd
-    rw [hP, card_singleton] at h
+    rw [card_singleton] at h
     omega
   have hFiber (p : Fin 67) (hp : p ∈ P) : G.IsClique (fiber p : Set (Fin 67)) ∧ (fiber p).card ≤ 2 := by
     have hCl : G.IsClique (fiber p : Set (Fin 67)) := by
@@ -82,9 +82,10 @@ theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
         · exact hMissing huv
         · exact hMissing huv.symm
         · exact hNe rfl
-      have h := ten_anchor_untouched_independent_budget hNo14 hI hSize ha (erase_subset _ _)
+      have h := local_anchor_untouched_independent_budget hNo14 hI ha (erase_subset _ _)
         (insert_subset (hT x hx) (singleton_subset_iff.mpr (hT y hy))) hInd
-      rw [card_erase_of_mem hp, hP, show ({x, y} : Finset (Fin 67)).card = 2 by simp [hne]] at h
+      have hPositive : 0 < P.card := card_pos.mpr ⟨p, hp⟩
+      rw [card_erase_of_mem hp, show ({x, y} : Finset (Fin 67)).card = 2 by simp [hne]] at h
       omega
     refine ⟨hCl, ?_⟩
     by_contra! hBig
@@ -126,6 +127,18 @@ theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
     rw [← h2]
     exact sum_le_sum fun x hx => by have := hPos x hx; split <;> omega
   exact ⟨hFiber, hSum₁, hScard ▸ hSum₂⟩
+
+open Classical in
+theorem ten_anchor_size_four_cross_ledger {I : Finset (Fin 67)} {a : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)
+    (hSize : I.card = 10) (ha : a ∈ I) (hFour : (privateGroup (G := G) I a).card = 4) :
+    let R := residue (G := G) I
+    let P := privateGroup (G := G) I a
+    let fiber := fun p : Fin 67 => R.filter (fun x => P.filter (G.Adj x) = {p})
+    (∀ p ∈ P, G.IsClique (fiber p : Set (Fin 67)) ∧ (fiber p).card ≤ 2) ∧
+      R.card ≤ crossContacts (G := G) I R a ∧
+      2 * R.card ≤ crossContacts (G := G) I R a + ∑ p ∈ P, (fiber p).card :=
+  local_anchor_saturated_cross_ledger hG hNo14 hI ha (by omega)
 
 theorem ten_anchor_size_four_cross_cost {I : Finset (Fin 67)} {a : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I)

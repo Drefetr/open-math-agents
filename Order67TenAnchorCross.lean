@@ -19,11 +19,11 @@ theorem mem_tenAnchorUntouched {I P : Finset (Fin 67)} {x : Fin 67} :
 
 /-- A safe piece of the untouched residue can join any subfamily of the
 private group if no retained anchor closes a triangle on that piece. -/
-theorem ten_anchor_untouched_safe_budget {I P S : Finset (Fin 67)} {a : Fin 67}
-    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+theorem local_anchor_untouched_safe_budget {I P S : Finset (Fin 67)} {a : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (ha : a ∈ I)
     (hP : P ⊆ privateGroup (G := G) I a) (hS : S ⊆ tenAnchorUntouched G I P) (hSafe : Safe G S)
     (hPair : ∀ x ∈ S, ∀ y ∈ S, ∀ i ∈ I.erase a, ¬ (G.Adj x y ∧ G.Adj x i ∧ G.Adj y i)) :
-    P.card + S.card ≤ 4 := by
+    P.card + S.card + I.card ≤ 14 := by
   classical
   let A := I.erase a
   have hA : G.IsIndepSet A := hI.mono (Finset.coe_subset.mpr (erase_subset _ _))
@@ -50,8 +50,24 @@ theorem ten_anchor_untouched_safe_budget {I P S : Finset (Fin 67)} {a : Fin 67}
     · exact (mem_residue.mp hxR).1 (mem_of_mem_erase hxA)
     · exact Finset.disjoint_left.mp (residue_disjoint_privateGroup I a) hxR (hP hxP)
   have hCap := hNo14 _ hCombined
-  rw [card_union_of_disjoint hDisjoint, card_union_of_disjoint hAP, show A.card = 9 by
-    simp [A, card_erase_of_mem ha, hSize]] at hCap
+  rw [card_union_of_disjoint hDisjoint, card_union_of_disjoint hAP, show A.card = I.card - 1 by
+    simp [A, card_erase_of_mem ha]] at hCap
+  have hPositive : 0 < I.card := card_pos.mpr ⟨a, ha⟩
+  omega
+
+theorem local_anchor_untouched_independent_budget {I P S : Finset (Fin 67)} {a : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (ha : a ∈ I)
+    (hP : P ⊆ privateGroup (G := G) I a) (hS : S ⊆ tenAnchorUntouched G I P) (hInd : G.IsIndepSet S) :
+    P.card + S.card + I.card ≤ 14 :=
+  local_anchor_untouched_safe_budget hNo14 hI ha hP hS (safe_of_independent hInd)
+    (fun _ hx _ hy _ _ h => hInd hx hy h.1.ne h.1)
+
+theorem ten_anchor_untouched_safe_budget {I P S : Finset (Fin 67)} {a : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hP : P ⊆ privateGroup (G := G) I a) (hS : S ⊆ tenAnchorUntouched G I P) (hSafe : Safe G S)
+    (hPair : ∀ x ∈ S, ∀ y ∈ S, ∀ i ∈ I.erase a, ¬ (G.Adj x y ∧ G.Adj x i ∧ G.Adj y i)) :
+    P.card + S.card ≤ 4 := by
+  have h := local_anchor_untouched_safe_budget hNo14 hI ha hP hS hSafe hPair
   omega
 
 theorem ten_anchor_untouched_independent_budget {I P S : Finset (Fin 67)} {a : Fin 67}
@@ -90,15 +106,15 @@ theorem ten_anchor_unique_is_untouched {I : Finset (Fin 67)} {a x : Fin 67}
 open Classical in
 /-- A unique vertex and its bare neighbors account for a bounded part of
 the untouched set. Every independent set in the remainder can join it. -/
-theorem ten_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
-    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+theorem local_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (ha : a ∈ I)
     (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) :
     let P := privateGroup (G := G) I a
     let T := tenAnchorUntouched G I P
     let B := T.filter (Bare G x)
     let W := T \ insert x B
-    T.card = W.card + B.card + 1 ∧ P.card + B.card ≤ 4 ∧
-      ∀ J ⊆ W, G.IsIndepSet J → P.card + J.card ≤ 3 := by
+    T.card = W.card + B.card + 1 ∧ P.card + B.card + I.card ≤ 14 ∧
+      ∀ J ⊆ W, G.IsIndepSet J → P.card + J.card + I.card ≤ 13 := by
   classical
   let P := privateGroup (G := G) I a
   let T := tenAnchorUntouched G I P
@@ -108,7 +124,7 @@ theorem ten_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
   have hxB : x ∉ B := fun h => G.irrefl (mem_filter.mp h).2.1
   have hCards := card_sdiff_add_card_eq_card (insert_subset hxT (filter_subset (Bare G x) T))
   rw [card_insert_of_notMem hxB] at hCards
-  refine ⟨by simpa [W, Nat.add_assoc] using hCards.symm, ten_anchor_untouched_independent_budget hNo14 hI hSize ha Subset.rfl
+  refine ⟨by simpa [W, Nat.add_assoc] using hCards.symm, local_anchor_untouched_independent_budget hNo14 hI ha Subset.rfl
     (filter_subset _ _) (bareNeighbors_independent G T x), ?_⟩
   intro J hJ hIndep
   have hxJ : x ∉ J := fun h => (mem_sdiff.mp (hJ h)).2 (mem_insert_self _ _)
@@ -116,7 +132,7 @@ theorem ten_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
   have hSafe : Safe G (insert x J) := safe_insert (safe_of_independent hIndep)
     (fun y hy h => (mem_sdiff.mp (hJ hy)).2 (mem_insert_of_mem (mem_filter.mpr ⟨hJT hy, h⟩)))
     (fun y hy z hz h => hIndep hy hz h.2.2.ne h.2.2)
-  have hCap := ten_anchor_untouched_safe_budget hNo14 hI hSize ha (P := P) Subset.rfl
+  have hCap := local_anchor_untouched_safe_budget hNo14 hI ha (P := P) Subset.rfl
     (insert_subset hxT hJT) hSafe (by
       intro y hy z hz i hi
       rintro ⟨hyz, hyi, hzi⟩
@@ -126,9 +142,22 @@ theorem ten_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
       · exact ordinary_unique_misses_retained hx i hi hzi
       exact hIndep hy hz hyz.ne hyz)
   rw [card_insert_of_notMem hxJ] at hCap
-  change P.card + (J.card + 1) ≤ 4 at hCap
-  change P.card + J.card ≤ 3
+  change P.card + (J.card + 1) + I.card ≤ 14 at hCap
+  change P.card + J.card + I.card ≤ 13
   omega
+
+open Classical in
+theorem ten_anchor_untouched_unique_split {I : Finset (Fin 67)} {a x : Fin 67}
+    (hNo14 : ∀ K, Safe G K → K.card ≤ 13) (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) :
+    let P := privateGroup (G := G) I a
+    let T := tenAnchorUntouched G I P
+    let B := T.filter (Bare G x)
+    let W := T \ insert x B
+    T.card = W.card + B.card + 1 ∧ P.card + B.card ≤ 4 ∧
+      ∀ J ⊆ W, G.IsIndepSet J → P.card + J.card ≤ 3 := by
+  obtain ⟨hCard, hBare, hRemain⟩ := local_anchor_untouched_unique_split hNo14 hI ha hx
+  exact ⟨hCard, by omega, fun J hJ hInd => by have h := hRemain J hJ hInd; omega⟩
 
 /-- Each touched residue vertex accounts for at least one cross edge. -/
 theorem ten_anchor_untouched_add_cross {I : Finset (Fin 67)} (a : Fin 67) :

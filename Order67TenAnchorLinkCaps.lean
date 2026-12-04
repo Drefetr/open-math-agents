@@ -17,7 +17,7 @@ noncomputable def tenAnchorLink (I : Finset (Fin 67)) (a : Fin 67) : Finset (Fin
 private theorem tenAnchorBareReverse {x y : Fin 67} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
 
-private theorem tenAnchorUniqueLink {I : Finset (Fin 67)} {a : Fin 67} (_ha : a ∈ I) :
+theorem tenAnchorUniqueLink {I : Finset (Fin 67)} {a : Fin 67} (_ha : a ∈ I) :
     ordinaryUnique (G := G) I (residue (G := G) I) a ⊆ tenAnchorLink (G := G) I a := by
   classical
   intro x hx
@@ -61,15 +61,15 @@ theorem ten_anchor_link_triangle_free {I : Finset (Fin 67)} {a : Fin 67}
   intro x hx
   exact (mem_filter.mp (hS hx)).2
 
-/-- Every independent subset of the link outside its ordinary-unique fiber
-fits, together with that fiber and the bare private group, in four slots. -/
-theorem ten_anchor_link_independent_budget {I J : Finset (Fin 67)} {a : Fin 67}
+/-- An independent subset of an anchor link fits together with its unique
+fiber, the bare private group, and the other anchors. -/
+theorem local_anchor_link_independent_budget {I J : Finset (Fin 67)} {a : Fin 67}
     (hClique : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hI : G.IsIndepSet I) (ha : a ∈ I)
     (hJSub : J ⊆ tenAnchorLink (G := G) I a \ ordinaryUnique (G := G) I (residue (G := G) I) a)
     (hJ : G.IsIndepSet J) :
     J.card + (privateGroup (G := G) I a).card +
-      (ordinaryUnique (G := G) I (residue (G := G) I) a).card ≤ 4 := by
+      (ordinaryUnique (G := G) I (residue (G := G) I) a).card + I.card ≤ 14 := by
   classical
   let P := privateGroup (G := G) I a
   let R := residue (G := G) I
@@ -108,11 +108,23 @@ theorem ten_anchor_link_independent_budget {I J : Finset (Fin 67)} {a : Fin 67}
     exact (mem_sdiff.mp (hJSub hxJ)).2 hxU
   have hBound := hNo14 _ hSafe
   rw [card_union_of_disjoint hAll, card_union_of_disjoint hIP,
-    card_union_of_disjoint hUJ, card_erase_of_mem ha, hSize] at hBound
-  change J.card + P.card + U.card ≤ 4
+    card_union_of_disjoint hUJ, card_erase_of_mem ha] at hBound
+  have hPositive : 0 < I.card := card_pos.mpr ⟨a, ha⟩
+  change J.card + P.card + U.card + I.card ≤ 14
   omega
 
-private theorem triangleFree_independentThree_card_le_eight {W : Finset (Fin 67)}
+/-- The safe extension budget leaves four slots on a ten-anchor link. -/
+theorem ten_anchor_link_independent_budget {I J : Finset (Fin 67)} {a : Fin 67}
+    (hClique : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hSize : I.card = 10) (ha : a ∈ I)
+    (hJSub : J ⊆ tenAnchorLink (G := G) I a \ ordinaryUnique (G := G) I (residue (G := G) I) a)
+    (hJ : G.IsIndepSet J) :
+    J.card + (privateGroup (G := G) I a).card +
+      (ordinaryUnique (G := G) I (residue (G := G) I) a).card ≤ 4 := by
+  have h := local_anchor_link_independent_budget hClique hNo14 hI ha hJSub hJ
+  omega
+
+theorem triangleFree_independentThree_card_le_eight {W : Finset (Fin 67)}
     (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 3) : W.card ≤ 8 := by
   classical
@@ -173,7 +185,7 @@ theorem ten_anchor_link_le_unique_add_eight {I : Finset (Fin 67)} {a : Fin 67}
   change A.card ≤ U.card + 8
   omega
 
-private theorem triangleFree_independentTwo_card_le_five {W : Finset (Fin 67)}
+theorem triangleFree_independentTwo_card_le_five {W : Finset (Fin 67)}
     (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 2) : W.card ≤ 5 := by
   classical
@@ -356,7 +368,7 @@ theorem ten_anchor_link_le_unique {I : Finset (Fin 67)} {a : Fin 67}
 def RamseyThreeFiveOnFourteen : Prop :=
   ∀ J : SimpleGraph (Fin 14), J.CliqueFree 3 → ¬ Jᶜ.CliqueFree 5
 
-private theorem triangleFree_independentFour_card_le_thirteen {W : Finset (Fin 67)}
+theorem triangleFree_independentFour_card_le_thirteen {W : Finset (Fin 67)}
     (hRamsey : RamseyThreeFiveOnFourteen) (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 4) : W.card ≤ 13 := by
   classical
