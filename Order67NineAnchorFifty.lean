@@ -1,4 +1,4 @@
-import Order67NineAnchorFiftyArithmetic
+import Order67NineAnchorFiftySparseArithmetic
 import Order67NineAnchorDensityFifteen
 import Order67NineAnchorDensitySeventeenEighteen
 import Order67NineAnchorTighterOrderBound
@@ -13,10 +13,14 @@ def NineAnchorFiftyMidDensity : Prop :=
   ∀ (n : Nat), 19 ≤ n → n ≤ 24 → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
     G.CliqueFree 4 → Gᶜ.CliqueFree 5 → nineAnchorFiftyEdgeFloor n ≤ G.edgeFinset.card
 
+def NineAnchorFiftySparseMidDensity : Prop :=
+  ∀ (n : Nat), 19 ≤ n → n ≤ 24 → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
+    G.CliqueFree 4 → Gᶜ.CliqueFree 5 → nineAnchorFiftySparseEdgeFloor n ≤ G.edgeFinset.card
+
 private theorem nine_anchor_fifty_density {n : Nat} (hLow : 15 ≤ n) (hHigh : n ≤ 26)
-    (hFifteen : ResidualFifteenDensity48) (hMid : NineAnchorFiftyMidDensity)
+    (hFifteen : ResidualFifteenDensity48) (hMid : NineAnchorFiftySparseMidDensity)
     (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) : nineAnchorFiftyEdgeFloor n ≤ G.edgeFinset.card := by
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) : nineAnchorFiftySparseEdgeFloor n ≤ G.edgeFinset.card := by
   by_cases hSmall : n ≤ 18
   · interval_cases n
     · exact (show 8 ≤ 27 by decide).trans (residual_fifteen_four_five_edges_ge_27 hG hGc)
@@ -32,11 +36,11 @@ private theorem nine_anchor_fifty_density {n : Nat} (hLow : 15 ≤ n) (hHigh : n
 open Classical in
 /-- A residue-order bound and the stated middle-order density inputs
 suffice for the effective sum of any local independent nine-set. -/
-theorem effective_floor_at_local_nine_ge_fifty_of_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+theorem effective_floor_at_local_nine_ge_fifty_of_sparse_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
     (hHigh : (residue (G := G) I).card ≤ 26) (hFifteen : ResidualFifteenDensity48)
-    (hMid : NineAnchorFiftyMidDensity) :
+    (hMid : NineAnchorFiftySparseMidDensity) :
     50 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 := by
   let R := residue (G := G) I
   let p (a : Fin 67) := (privateGroup (G := G) I a).card
@@ -47,7 +51,7 @@ theorem effective_floor_at_local_nine_ge_fifty_of_bounds {G : SimpleGraph (Fin 6
   let edges := (G.induce (R : Set (Fin 67))).edgeFinset.card
   by_contra! hLess
   have hLow := nine_anchor_residue_order_ge_fifteen hG hNo14 hI hLocal hSize (by omega)
-  have hDensity : nineAnchorFiftyEdgeFloor R.card ≤ edges :=
+  have hDensity : nineAnchorFiftySparseEdgeFloor R.card ≤ edges :=
     nine_anchor_actual_residue_edge_floor hG hNo14 hI hSize rfl
       (nine_anchor_fifty_density hLow hHigh hFifteen hMid)
   have hCensus := local_anchor_packing_census (G := G) I
@@ -64,10 +68,35 @@ theorem effective_floor_at_local_nine_ge_fifty_of_bounds {G : SimpleGraph (Fin 6
   have hLinks : 2 * R.card ≤ (∑ a ∈ I, s a) + (∑ a ∈ I, q a) := by
     unfold ord at hOrd
     rwa [ten_anchor_sum_ordinary_links I R] at hOrd
-  exact nine_anchor_fifty_numeric_absurd p q s c hSize hLow hHigh hPack hOrd hLinks hBudget
+  exact nine_anchor_fifty_numeric_absurd_with_sparse_cross p q s c hSize hLow hHigh hPack hOrd hLinks hBudget
     (fun _ hi => nine_anchor_conditioned_link_cap hG hNo14 hI hLocal hSize hi)
     (fun i hi => nine_anchor_actual_conditioned_cross hG hNo14 hI hLocal hSize hi)
+    (fun hOrderLow hOrderHigh hEdgeCap _ hi hp =>
+      nine_anchor_sparse_size_two_cross hG hNo14 hI hSize hi hOrderLow hOrderHigh hEdgeCap hp)
     hDensity
+
+theorem effective_floor_at_local_nine_ge_fifty_of_bounds {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
+    (hHigh : (residue (G := G) I).card ≤ 26) (hFifteen : ResidualFifteenDensity48)
+    (hMid : NineAnchorFiftyMidDensity) :
+    50 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 := by
+  apply effective_floor_at_local_nine_ge_fifty_of_sparse_bounds hG hNo14 hI hLocal hSize hHigh hFifteen
+  intro n hLow hUp B _ hB hBc
+  have h := hMid n hLow hUp B hB hBc
+  interval_cases n <;> norm_num [nineAnchorFiftySparseEdgeFloor, nineAnchorFiftyEdgeFloor] at h ⊢ <;> omega
+
+open Classical in
+theorem effective_floor_at_local_nine_ge_fifty_of_sparse_mid_density {G : SimpleGraph (Fin 67)}
+    {I : Finset (Fin 67)} (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
+    (hMid : NineAnchorFiftySparseMidDensity) :
+    50 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2 := by
+  by_contra! hLess
+  have hHigh := nine_anchor_residue_order_le_twenty_six hG hNo14 hI hLocal hSize (by omega)
+  have hFloor := effective_floor_at_local_nine_ge_fifty_of_sparse_bounds hG hNo14 hI hLocal hSize
+    hHigh (fun _ _ => residual_fifteen_edges_ge_48) hMid
+  omega
 
 open Classical in
 theorem effective_floor_at_local_nine_ge_fifty_of_mid_density {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
