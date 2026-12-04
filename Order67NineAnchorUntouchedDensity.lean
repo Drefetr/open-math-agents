@@ -7,7 +7,7 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-private theorem induced_four_four_edge_floor {n k floor : Nat}
+theorem induced_four_four_edge_floor {n k floor : Nat}
     {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4)
     {Q : Finset (Fin n)} (hQ : Q.card = k)
     (hInd : ∀ J ⊆ Q, G.IsIndepSet J → J.card ≤ 3)

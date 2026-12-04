@@ -9,19 +9,17 @@ namespace Erdos151.Order67
 open Finset SimpleGraph
 
 open Classical in
-theorem four_five_independent_root_width {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
-    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) {P : Finset (Fin n)}
-    (hP : P ⊆ G.neighborFinset v) (hInd : G.IsIndepSet P)
+theorem four_five_independent_cut_width {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+    (hG : G.CliqueFree 4) {R P S : Finset (Fin n)}
+    (hR : ∀ J ⊆ R, G.IsIndepSet J → J.card ≤ 4)
+    (hPR : P ⊆ R) (hSR : S ⊆ R) (hPS : Disjoint P S) (hInd : G.IsIndepSet P)
     (hLow : 2 ≤ P.card) (hHigh : P.card ≤ 4) :
-    let S := Gᶜ.neighborFinset v
     S.card - fourFiveCommonMissCap P.card ≤ ∑ i ∈ P, (S.filter (G.Adj i)).card := by
-  let S := Gᶜ.neighborFinset v
   let M := S.filter fun y => ∀ i ∈ P, ¬ G.Adj i y
   have hMiss (J : Finset (Fin n)) (hJ : J ⊆ M) (hJInd : G.IsIndepSet J) :
       P.card + J.card ≤ 4 := by
-    have hDis : Disjoint P J := disjoint_left.mpr fun x hx hxJ =>
-      ((G.compl_adj _ _).mp ((Gᶜ.mem_neighborFinset _ _).mp (mem_filter.mp (hJ hxJ)).1)).2
-        ((G.mem_neighborFinset _ _).mp (hP hx))
+    have hJS : J ⊆ S := hJ.trans (filter_subset _ _)
+    have hDis : Disjoint P J := hPS.mono_right hJS
     have hUnion : G.IsIndepSet (P ∪ J : Finset (Fin n)) := by
       intro x hx y hy hne hAdj
       rcases mem_union.mp hx with hxP | hxJ <;> rcases mem_union.mp hy with hyP | hyJ
@@ -29,7 +27,7 @@ theorem four_five_independent_root_width {n : Nat} {G : SimpleGraph (Fin n)} [De
       · exact (mem_filter.mp (hJ hyJ)).2 x hxP hAdj
       · exact (mem_filter.mp (hJ hxJ)).2 y hyP hAdj.symm
       · exact hJInd hxJ hyJ hne hAdj
-    simpa only [card_union_of_disjoint hDis] using four_five_independent_card_le_four hGc hUnion
+    simpa only [card_union_of_disjoint hDis] using hR _ (union_subset hPR (hJS.trans hSR)) hUnion
   have hCap : M.card ≤ fourFiveCommonMissCap P.card := by
     interval_cases hp : P.card <;> simp only [fourFiveCommonMissCap]
     · exact card_le_eight_of_independent_two hG (fun J hJ hJInd => by have h := hMiss J hJ hJInd; omega)
@@ -52,6 +50,19 @@ theorem four_five_independent_root_width {n : Nat} {G : SimpleGraph (Fin n)} [De
   change (S \ M).card + M.card = S.card at hSplit
   change S.card - fourFiveCommonMissCap P.card ≤ ∑ i ∈ P, (S.filter (G.Adj i)).card
   omega
+
+open Classical in
+theorem four_five_independent_root_width {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (v : Fin n) {P : Finset (Fin n)}
+    (hP : P ⊆ G.neighborFinset v) (hInd : G.IsIndepSet P)
+    (hLow : 2 ≤ P.card) (hHigh : P.card ≤ 4) :
+    let S := Gᶜ.neighborFinset v
+    S.card - fourFiveCommonMissCap P.card ≤ ∑ i ∈ P, (S.filter (G.Adj i)).card := by
+  have hDis : Disjoint P (Gᶜ.neighborFinset v) := Finset.disjoint_left.mpr fun x hx hxS =>
+    ((G.compl_adj _ _).mp ((Gᶜ.mem_neighborFinset _ _).mp hxS)).2
+      ((G.mem_neighborFinset _ _).mp (hP hx))
+  exact four_five_independent_cut_width hG (R := univ)
+    (fun _ _ => four_five_independent_card_le_four hGc) (subset_univ _) (subset_univ _) hDis hInd hLow hHigh
 
 /-- The necessary width and weighted subset conditions supplied by an
 actual minimum-degree root. -/
