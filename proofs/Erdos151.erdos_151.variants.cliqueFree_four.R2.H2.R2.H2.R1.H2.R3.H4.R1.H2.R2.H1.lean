@@ -2586,9 +2586,20 @@ theorem paired_eight_spoke_highs_impossible
 
 end Erdos151.PairedEightSpoke
 
+open Finset SimpleGraph Erdos151.PairedEightSpoke in
 theorem OMA.solution : OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3_H4_R1_H2_R2.H1 := by
   classical
-  exact fun _n _G _H _a _b hH ha hb hPair hMarkGrade hMarkSpokes hLow hHigh hSpokes
-      hNonmark hTen hIndMax hLocalFloor =>
-    Erdos151.PairedEightSpoke.paired_eight_spoke_highs_impossible hH ha hb hPair
-      hMarkGrade hMarkSpokes hLow hHigh hSpokes hNonmark hTen hIndMax hLocalFloor
+  intro n G
+  dsimp only
+  intro H a b hH ha hb hPair hMarkGrade hMarkSpokes hLow hHigh hSpokes
+    hNonmark hTen hIndMax hLocalFloor
+  have contacts_eq (K : Finset (Fin n)) (x : Fin n)
+      (d : DecidablePred (fun y => G.Adj x y ∧ ¬ ∃ w, G.Adj w x ∧ G.Adj w y)) :
+      (@Finset.filter _ _ d K).card = bareContacts G K x := by
+    unfold bareContacts
+    apply congrArg Finset.card
+    ext y
+    simp only [Finset.mem_filter, Bare]
+  simp only [contacts_eq] at hMarkGrade hMarkSpokes hLow hHigh hSpokes hNonmark hTen hLocalFloor
+  exact paired_eight_spoke_highs_impossible hH ha hb hPair hMarkGrade hMarkSpokes hLow
+    hHigh hSpokes hNonmark hTen hIndMax hLocalFloor
