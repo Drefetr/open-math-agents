@@ -50,4 +50,6 @@ For topology 249, the two optimistic support screens leave 79 rooted orbits. Lea
 
 Topology 306 has 59 surviving rooted orbits and 399 checked labeled images. The ambient exclusion theorems for 249 and 306 take LRAT and raw-cut acceptance as premises. Lean replayed both archived traces and all 138 raw-cut sequences. [Topology 249 ambient replay](coverage_group_249/lean_compiled/README.md#compose-with-the-ambient-exclusion) · [Topology 306 catalogue and ambient replay](coverage_group_306/README.md)
 
+For topology 409, Lean derives the permitted global XII supports from the complete bipartite shape. The local budget at each singly attached old high forces a smaller spoke cap, after which the global budget contradicts the column capacities. The direct ambient theorem uses only standard Lean axioms. [Written proof](../Order67RootCoverageGroup409.md) · [Ambient theorem](../Order67RootCoverageGroup409.lean)
+
 The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.
