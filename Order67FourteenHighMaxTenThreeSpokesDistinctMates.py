@@ -27,6 +27,11 @@ EXPECTED = {
            "rooted_graphs": 165463, "top": 495, "refined": 30, "local": 30},
 }
 EXPECTED_AUDIT = {"no-t": 0, "no-t2": 39, "t2": 1706}
+EXPECTED_TWELVE = {
+    "no-t": {**EXPECTED["no-t"], "top": 51, "refined": 4},
+    "no-t2": {**EXPECTED["no-t2"], "top": 95},
+    "t2": {**EXPECTED["t2"], "top": 846},
+}
 
 
 def t3_margins():
@@ -122,9 +127,9 @@ def no_t_geometries(counts):
                             yield graph, fixed
 
 
-def no_t_rank(source, order, support):
+def no_t_rank(source, order, support, independence=13):
     if source == -1:
-        return support & MARKS == MARKS
+        return independence == 12 or support & MARKS == MARKS
     if source == SIZE:
         return (order, support) == (12, NO_T_ROOT)
     if source in LEAVES:
@@ -138,19 +143,20 @@ class NoTProjection(HighProjection):
         rows = super().patterns(source, low)
         if source is None:
             return rows
-        return tuple(row for row in rows if no_t_rank(source, row.n, row.support))
+        return tuple(row for row in rows if no_t_rank(source, row.n, row.support, self.order))
 
 
-def no_t_test(graph, fixed, counts):
+def no_t_test(graph, fixed, counts, independence=13):
     adjacency = explicit_adjacency(graph, NO_T_DAUGHTERS, 0)
     degrees = tuple(row.bit_count() for row in adjacency[:SIZE])
     if max(degrees) > 10:
         return
     caps = fixed + tuple(min(6 if h == 3 else 7, 10 - h) for h in degrees[len(fixed):])
     lows = caps + MARK_LOWS
-    if max(h + c for h, c in zip(degrees, caps, strict=True)) < 10 or not upper_checks(adjacency, lows):
+    if (max(h + c for h, c in zip(degrees, caps, strict=True)) < 10
+            or not upper_checks(adjacency, lows, independence)):
         return
-    shape = NoTProjection(adjacency, 13, isolate_count=0, upper_lows=lows)
+    shape = NoTProjection(adjacency, independence, isolate_count=0, upper_lows=lows)
     sums = shape.sums(lows)
     if shape.possible(shape.global_options, sums) and all(shape.possible(shape.patterns(i, 8), sums) for i in LEAVES):
         counts["top"] += 1
@@ -166,12 +172,12 @@ def no_t_test(graph, fixed, counts):
                 record = graph, NO_T_DAUGHTERS, 0, 0, label
 
                 def row_filter(source, row):
-                    return no_t_rank(source, row.order, row.support)
+                    return no_t_rank(source, row.order, row.support, independence)
 
-                if overlap_search(record, row_filter=row_filter, low_good_types=GOOD_TYPES)[0]:
+                search = dict(independence=independence, row_filter=row_filter, low_good_types=GOOD_TYPES)
+                if overlap_search(record, **search)[0]:
                     counts["joint"] += 1
-                    covered, required, _ = overlap_search(record, coverage=True, row_filter=row_filter,
-                                                          low_good_types=GOOD_TYPES)
+                    covered, required, _ = overlap_search(record, coverage=True, **search)
                     counts["coverage"] += covered
                     if covered:
                         raise ValueError(f"Unexpected joint coverage for {record}, {required} required pairs")
@@ -179,20 +185,21 @@ def no_t_test(graph, fixed, counts):
     HighProjection.patterns.cache_clear()
 
 
-def replay(profile, audit):
+def replay(profile, audit, independence=13):
     counts = Counter()
     if profile == "no-t":
         for graph, fixed in no_t_geometries(counts):
-            no_t_test(graph, fixed, counts)
+            no_t_test(graph, fixed, counts, independence=independence)
     else:
         for case in geometries(profile, counts):
-            test(case, counts, audit=audit and counts["rooted_graphs"] % 97 == 1)
+            test(case, counts, audit=audit and counts["rooted_graphs"] % 97 == 1, independence=independence)
             if counts["rooted_graphs"] % 10000 == 0:
                 print(profile, counts["rooted_graphs"], "rooted graphs", flush=True)
     audited = counts.pop("audited", 0)
-    if counts != EXPECTED[profile] or audited != (EXPECTED_AUDIT[profile] if audit else 0):
+    expected = EXPECTED_TWELVE if independence == 12 else EXPECTED
+    if counts != expected[profile] or audited != (EXPECTED_AUDIT[profile] if audit else 0):
         raise ValueError(f"Unexpected {profile} census {counts}, audit count {audited}")
-    print(profile, dict(counts), "zero joint", flush=True)
+    print(profile, dict(counts), flush=True)
     if audited:
         print(f"Direct and inherited source gates agree on {audited} samples", flush=True)
 
@@ -200,8 +207,9 @@ def replay(profile, audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("no-t", "no-t2", "t2"), help="run only one root profile")
+    parser.add_argument("--independence", type=int, choices=(12, 13), default=13)
     parser.add_argument("--audit", action="store_true", help="also compare the T rank gates with the generic projection")
     args = parser.parse_args()
     profiles = (args.profile,) if args.profile else ("no-t", "no-t2", "t2")
     for profile in profiles:
-        replay(profile, args.audit)
+        replay(profile, args.audit, args.independence)

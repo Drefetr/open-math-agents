@@ -26198,6 +26198,56 @@ python -BS Order67FourteenHighMaxTenThreeSpokesOneIsolateDistinct.py --independe
 python -BS Order67FourteenHighMaxTenThreeSpokesAttachedDoubleMate.py --independence 12 --audit
 ```
 
+##### Three isolated marks at independence twelve
+
+The earlier [grade-ten classification](#excluding-five-low-spokes-at-independence-twelve) leaves only $D=(10,6)$ at grade ten. The [exact root twelve](#an-exact-two-isolate-twelve-at-a-six-spoke-grade-ten-root) then gives the same 55 rooted bare high graphs as at independence thirteen. Require a maximum XII with any support allowed by its raw and capped packing bounds. Nine rooted graphs have nonempty refined label domains, with 2,432 products and 63 exact labels passing the first local checks. The count-only overlap leaves 45 labels. Labeled swap pairs leave 39, and the represented-low formula rejects 16.
+
+For the remaining labels, represent every nonempty bare low mask. Each mask is bare independent with at most five entries. There are at most 53 copies in total, with exactly the required spoke count at each high. The formula chooses one remaining terminal row at each relevant source and charges the same witness, domination, and excess bounds as the [represented-low replay](#excluding-three-bare-isolates-at-independence-thirteen). For a maximum XII with $t$ highs, at most $53-(12-t)$ copies can meet its high support, since it needs $12-t$ lows missing that support.
+
+Require a common bare low for a pair when its high noncontacts ensure that the second high would otherwise append to the first high's bare neighborhood. Check the impossibility of that specific append by retaining the entrant's identity in the high insertion and loss bounds, then applying raw and capped packing at each possible order through XII. Independently, a bare independent set of low-good highs is ordinarily independent if at most one of them can have a nonbare ordinary high edge. Among the low masks missing such a high set, masks containing a fixed high form an ordinary independent family. So do masks containing at least two vertices of a fixed triple, since they intersect pairwise. The family can have at most twelve minus the size of the high set in physical copies.
+
+For a complete row whose chosen highs are all low-good, the original lows bare-missing its support are precisely the retained lows. Each omitted nonempty low with no chosen high contact needs an ordinary neighbor among these. It cannot be ordinarily adjacent to a low with an intersecting bare mask. A low with one chosen high contact and a pure omitted high with one crossing can therefore be forced private at their sole high anchor if no retained neighbor is possible. At a pure anchor the private capacity is one. These constraints use the exact masks and still relax the unknown low-low edges.
+
+Fourteen labels lose every mask for a compulsory common pair. The same exits have a direct low witness proof. The high whose only high neighbors are the two new $R$ at the root needs a common low with the root $D$. Its two high crossings already saturate it, so this common low must be a root discard. A contact from the discard to either new $R$ would form a triangle, so the discard introduced the two selected isolates. The constrained row at high 0 sees the four selected contacts consisting of the common pair and both isolates, exceeding its allowance of at most one. The nine other labels are unsatisfiable in the full incidence formulas. Their formulas and graph encoding still require verification in Lean. [Three-isolate XII replay](Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py)
+
+```text
+python -BS Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py --solver cadical195
+```
+
+##### Three marks with three distinct daughter mates at independence twelve
+
+Use the [three centered cut profiles](#three-daughters-at-distinct-mates-without-isolates). Each cut follows from the marked row alone, including the two-$D$, two-$R$ support when all $T$ choose three marks. The optimistic and exact tests use an unrestricted maximum XII. Direct and generic upper tests agree at the 1,745 sampled $T$ roots.
+
+| Root profile | Rooted graphs | Optimistic gates | Exact labels | Joint rows |
+|---|---:|---:|---:|---:|
+| No $T$ | 43,957 | 51 | 9 | 0 |
+| Every $T$ chooses three marks | 3,748 | 95 | 0 | 0 |
+| A $T$ choosing two marks | 165,463 | 846 | 30 | 0 |
+
+This rules out the last three-mark distribution. With the higher-count exclusions, the order-67 branch with fourteen highs, ordinary independence twelve, and maximum bare grade ten has at most two eight-spoke highs. The computational cases use the counted replays, and the shared $(10,7)$ rank lemma is Lean-checked. [Three-distinct-mate replay](Order67FourteenHighMaxTenThreeSpokesDistinctMates.py) · [Lean terminal ranks](Order67ThreeMarkTenSevenRanks.lean)
+
+```text
+python -BS Order67FourteenHighMaxTenThreeSpokesDistinctMates.py --independence 12 --audit
+```
+
+#### Two eight-spoke highs at independence twelve and maximum bare degree ten
+
+##### Two marks joined by a bare edge
+
+Write $W$ for the twelve nonmarks and let the two marks be bare mates. A $T=(10,7)$ can use only width-seven XII, by the raw ceilings and the marked cap through width six. Choosing at most one mark would spend at least six nonmark deficits and one omitted-mark shortage against cap six. So $T$ would choose both marks, impossible on their bare edge.
+
+At either mark, IX and X fail raw, and XI must use five highs and retain its old mate. The four nonmarks have grade sum 40, and the marked cap eight forces each to be $D=(10,6)$. Raw equality and cap equality give exactly two high crossings at every omitted nonmark. In XII through width five the raw bound fails. At width six, losing the mate tightens the cap to four and would need six nonmarks. Keeping it makes the other five choices seven-spoke, of grade at most nine without $T$, and their grade sum cannot reach the raw floor. Width seven retains the mate and forces six seven-spoke nonmarks. Raw equality makes every one $R=(9,7)$, and each omitted nonmark gets exactly two high crossings.
+
+The selected $D$ and $R$ are low-good. A nonbare low append at $D$ gives XI of width four and XII of width at most six, below their centered raw floors. At $R$ a nonbare low append fails raw through XI. At XII its width is at most six and it retains at least five old lows. Raw requires width six with at least five grade tens, and without $T$ these cost at least ten deficits against marked cap five. The two marks choose one another in all ranks, so two XI supports intersect in at most two nonmarks, and two XII supports in at most three.
+
+A mixed XI and XII would have disjoint nonmark supports $U,S$ of four $D$ and six $R$. The $R$ each have two crossings to $U$, giving twelve edges. The $D$ each have two crossings to $S$, giving eight edges in the same cut.
+
+For two XI rows, partition the two four-element nonmark supports into their exclusive parts $A,B$, common part $C$ of size $c\le2$, and exterior $E$ of size $4+c$. The cut between $A,B$ is 2-regular. Every vertex of $C$ has all four neighbors in $E$. Every vertex of $E$ needs two contacts in each support. At $c=1$, one exterior vertex misses $C$ and needs two neighbors in each exclusive part. These include the endpoints of an edge because the cut is $K_{3,3}$ minus a matching. At $c=2$, the cut is $K_{2,2}$, so any exterior vertex missing a member of $C$ would make a triangle in the same way. All six would then see both members of $C$, exceeding degree four.
+
+At $c=0$, all exterior vertices have at least four high neighbors, so every nonmark has at most six spokes. At a $D$ source, X and XI through width five fail raw. In width-six XI at least five old lows remain and the marked cap is at most ten. With one chosen mark the other five choices cost at least ten deficits and the omitted mark costs one shortage. With neither mark, six nonmark deficits of at least two each already exceed the cap. In a XII of width $t$, at least four old lows remain, so the marked cap is at most $t$. At most one chosen high is a mark, and the nonmark costs are at least $2(t-1)$. This forces $t\le2$, below the raw floor. The source has no terminal.
+
+With two XII rows, the common part $C$ and exterior $E$ have equal size at most three. The exclusive $R$ spend both high edges across the exclusive cut. Each common $R$ has both neighbors in $E$, and each exterior vertex sees exactly two members of $C$. If nonempty this bipartite graph is 2-regular with two or three vertices per side. Then every pair in $E$ shares a neighbor and there are no edges inside $E$. The empty case also has every nonmark of high degree two. All nonmarks then have grade at most nine, contradicting a maximum bare grade of ten. This excludes two paired marks.
+
 #### Eight-spoke degree-nine highs at independence twelve or thirteen
 
 Suppose the maximum bare degree is nine and a high $v$ has eight low bare spokes. It has bare degree eight or nine. Consider the degree-nine case $V_8=(9,8)$, with one high bare mate. Its bare nine and the next two orders have at most one, three and five highs, giving raw bounds 49, 62 and 75. The respective centered excesses are at least seven, six and five. All fail the local floors. At order twelve, at most six highs also fail $B\le84$ against centered excess at least four. A twelve terminal therefore has seven highs and exactly five retained low spokes, retaining the old high mate. It requires $B=88$, every selected high of degree nine, and all excess four at $v$.

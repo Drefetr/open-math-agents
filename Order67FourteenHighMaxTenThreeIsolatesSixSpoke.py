@@ -103,14 +103,15 @@ def ordinary_domains(shape, lows):
         yield mark, tuple(sorted(choices))
 
 
-def exact_residues(counts):
+def exact_residues(counts, order=13):
     for adj in rooted_cuts():
         counts['roots'] += 1
         degrees = tuple(row.bit_count() for row in adj)
         caps = low_caps(degrees, 4)
-        shape = RootedProjection(adj, 13, isolate_count=len(ISOLATES), upper_lows=caps)
-        shape.global_options = tuple(row for row in shape.global_options
-                                     if row.support.bit_count() + row.z >= 9)
+        shape = RootedProjection(adj, order, isolate_count=len(ISOLATES), upper_lows=caps)
+        if order == 13:
+            shape.global_options = tuple(row for row in shape.global_options
+                                         if row.support.bit_count() + row.z >= 9)
         top = shape.sums(caps)
         if shape.possible(shape.global_options, top):
             counts['global'] += 1
@@ -212,8 +213,8 @@ def pure_mask(adj, lows):
                                 if (row.bit_count() + c, c) in {(9, 7), (10, 6)})
 
 
-def paired_residues(counts):
-    for adj, lows, choices, good in exact_residues(counts):
+def paired_residues(counts, order=13):
+    for adj, lows, choices, good in exact_residues(counts, order):
         pure = pure_mask(adj, lows)
         domains = {mark: paired_options(adj, pure, mark, rows) for mark, rows in choices.items()}
         counts['expanded'] += sum(map(len, domains.values()))
