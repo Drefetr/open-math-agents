@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict, deque
 from functools import cache
 from hashlib import sha256
+from itertools import groupby
 import json
 from pathlib import Path
 import sys
@@ -118,7 +119,41 @@ def clause_bytes(clause):
     return (" ".join(map(str, (*clause, 0))) + "\n").encode("ascii")
 
 
-def pilot_data(root, labels, data):
+def reducer_group(item):
+    index, (_, tag) = item
+    if tag[0] in {"someRow", "globalPool"}:
+        return tag[0], index
+    return tag[0], tag[2]
+
+
+def reduce_formula(tagged_clauses, base):
+    from pysat.solvers import Solver
+
+    groups = [
+        [clause for _, (clause, _) in entries]
+        for _, entries in groupby(enumerate(tagged_clauses), key=reducer_group)
+    ]
+
+    def core(clause_groups):
+        activation = dict(enumerate(clause_groups, base + 1))
+        with Solver(name="cadical195") as solver:
+            for selector, clauses in activation.items():
+                for clause in clauses:
+                    solver.add_clause([-selector, *clause])
+            if solver.solve(assumptions=list(activation)):
+                raise ValueError("The activated witness formula is satisfiable")
+            selected = set(solver.get_core())
+        return [clause for selector in activation if selector in selected
+                for clause in activation[selector]]
+
+    clauses = core([[clause] for clause in core(groups)])
+    with Solver(name="glucose42", bootstrap_with=clauses) as solver:
+        if solver.solve():
+            raise ValueError("The reduced witness formula is satisfiable")
+    return [tuple(clause) for clause in clauses]
+
+
+def pilot_data(root, labels, data, verify_reduction=False):
     blueprint = json.loads(root.with_suffix(".json").read_text(encoding="utf-8"))
     raw = root.with_suffix(".cnf").read_bytes()
     digest = sha256(raw).hexdigest()
@@ -196,6 +231,8 @@ def pilot_data(root, labels, data):
         tuple(dense[abs(lit)] if lit > 0 else -dense[abs(lit)] for lit in clause)
         for clause in blueprint["plain"]
     ]
+    if verify_reduction and reduce_formula(tagged_full(), len(originals)) != archived_clauses:
+        raise ValueError("The regenerated solver core differs from the archived reduction")
     needed = set(archived_clauses)
     available = defaultdict(deque)
     full_hash = sha256()
@@ -576,6 +613,8 @@ def main (args : List String) : IO Unit := do
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare with the generated Lean source")
+    parser.add_argument("--verify-reduction", action="store_true",
+                        help="reproduce the archived clause reduction using PySAT")
     catalogue_mode = parser.add_mutually_exclusive_group()
     catalogue_mode.add_argument("--verify-projection", action="store_true",
                                 help="recompute the catalogue using the repository graph modules")
@@ -592,7 +631,7 @@ def main():
         elif catalogue.read_bytes() != recomputed:
             raise ValueError("The archived catalogue differs from the graph projection")
     catalogue_raw = catalogue.read_bytes()
-    data = pilot_data(root, labels, json.loads(catalogue_raw))
+    data = pilot_data(root, labels, json.loads(catalogue_raw), args.verify_reduction)
     trace = root.with_suffix(".lrat").read_bytes()
     lean = render(data, trace).encode("utf-8")
     output = HERE / "Order67H5PilotClauseCheck.lean"
