@@ -398,4 +398,17 @@ theorem sole_isolate_degree_six_second_excluded (e : Fin 14 ↪ Fin n)
     (degreeSixSecond_lowGood e hBare hSpokes hLow hMax (fun K hK => (hFloors K hK).2) 8 (Or.inr rfl))
     (fun z _ hz => hPureJ z hz)
 
+/-- Recover the ambient grade of a labeled high. -/
+theorem DegreeSixAmbient.labelGrade {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+    (h : DegreeSixAmbient G e L) (i : Fin 14) : bareDegree G (e i) = L.grade i :=
+  h.grade i
+
+/-- A seven-spoke grade nine is pure under the isolated-mark grade cap. -/
+theorem DegreeSixAmbient.sevenSpokePure {e : Fin 14 ↪ Fin n} {L : DegreeSixLabel}
+    (h : DegreeSixAmbient G e L)
+    (hCaps : ∀ i, L.grade i ≤ 10 ∧ L.spokes i ≤ 8 ∧ L.grade i ≤ 8 + (8 - L.spokes i))
+    (i : Fin 14) (hNine : L.grade i = 9) (hWidth : (L.neighbors i).card ≤ 2) :
+    ∀ y, G.Adj (e i) y → Bare G (e i) y :=
+  h.pureR hCaps i hNine hWidth
+
 end Erdos151.Order67

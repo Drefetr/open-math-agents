@@ -113,6 +113,13 @@
       "cnf_variables": 415,
       "cnf_clauses": 431,
       "reduced": true,
+      "lean_graph_to_formula": {
+        "file": "Order67ZeroMarkDegreeFiveArchiveAmbient.lean",
+        "satisfiability_theorem": "Erdos151.Order67.zero_mark_h5_archive_formula_sat",
+        "exclusion_theorem": "Erdos151.Order67.zero_mark_h5_archive_label_excluded",
+        "refutation_file": "Order67ArchivedFiveFormula.lean",
+        "refutation_theorem": "Erdos151.Order67.ArchivedFiveFormula.formula_unsat"
+      },
       "artifacts": [
         {
           "file": "case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9.json",

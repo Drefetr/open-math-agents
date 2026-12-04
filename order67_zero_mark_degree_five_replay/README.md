@@ -24,6 +24,16 @@ done
 
 To regenerate the full blueprints, substitute `--emit-formulas replays-full` for the manifest argument. Run `python -B -m order67_zero_mark_no_d_replay.reduce replays-full/CASE.json replays-reduced` with the pinned PySAT version to reproduce the reduced blueprints and DIMACS. CaDiCaL 2.1.2 produces the binary traces with `cadical -q --lrat CASE.cnf CASE.lrat`.
 
+For `case-360b36b6`, Lean derives a satisfying assignment to the exact archived 431-clause formula from an ambient realization of the labeled graph. Four required shared lows supply the four mask-pool clauses. At source 10 the two discarded old lows account for the first counter, and one remaining unit of excess accounts for the second. A kernel-checked refutation supplies the contradiction. The same Lean source compares the reflected formula and trace with the three archived files.
+
+```sh
+case_path=order67_zero_mark_degree_five_replay/case-360b36b6ac1b03a5cf8994ca98fe2e2c528089adca81e917f90d56441f554db9
+lean -j1 --run Order67ArchivedFiveFormula.lean \
+  "$case_path.json" "$case_path.cnf" "$case_path.lrat"
+```
+
+[Ambient graph-to-formula theorem](../Order67ZeroMarkDegreeFiveArchiveAmbient.lean) · [Kernel refutation](../Order67ArchivedFiveFormula.lean)
+
 Together with the [degree-six archive](../order67_zero_mark_no_d_replay/README.md) and the preceding reductions, this completes the computational exclusion of maximum bare degree ten in the fourteen-high branch at ordinary independence twelve. Kernel verification of the full rooted enumeration and every graph-to-incidence step remains open.
 
 The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.
