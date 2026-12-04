@@ -9,6 +9,7 @@ For a graph with no four-clique and no independent four-set, Lean proves the fol
 | 14 | 39 | 5 | 27 | 6 |
 | 15 | 47 | 6 | 45 | 20 |
 | 15 | 48 | 6 | 45 | 139 |
+| 15 | 49 | 6 | 45 | 440 |
 
 The atlas counts at order 12 cover the degree-four root. The degree-three argument uses the eight nonneighbors and ordinary degree sums. The order-14 and order-15 bounds of 39 and 47 suffice for the ten-anchor profile theorem. [Degree-three argument](Order67ResidualDensityTwelveThree.lean) · [Profile arithmetic](Order67TenAnchorProfiles.lean)
 
@@ -21,3 +22,5 @@ Each row records the cross-neighbors of one root neighbor. Its width must meet t
 The Python generator takes the checked atlas data and emits the selected row sets. `python -B Order67ResidualRootCertificates.py --check` compares the generated sources with the checkout. Lean checks the tables and each finite exclusion with kernel reduction. The graph-level theorem composes the finite exclusions with the labeling and degree arguments. [Generator](Order67ResidualRootCertificates.py) · [Atlas coverage](Order67TriangleFreeAtlasEightComplete.lean) · [Combined cut coverage](Order67ResidualRootCutCoverage.lean)
 
 An independent triple of root neighbors must meet every nonneighbor of the root. Lean projects this condition from an actual cut and checks selected triples together with the pair constraints. The checker can reorder the remaining rows by the number of surviving masks. For a large check, separate proofs can exclude buckets of first-row masks, with a coverage proof linking them to the full domain. [Physical triple constraint](Order67ResidualRootTriplePhysical.lean) · [Width checker and bucket coverage](Order67ResidualRootTripleWidths.lean) · [Checked width domains](Order67ResidualRootPackedWidthOptions.lean)
+
+The order-15 bound of 49 excludes exactly 48 edges. The 440 crossing-width profiles reduce to 215 selected-row witnesses, 16 of which use independent triples. `python -B Order67ResidualTripleDensityCertificates.py --order 15 --check` reproduces the emitted source files. The Lean proofs compile on 4.33.1 with `-j1 -s 65536`. The bound supplies the last premise in Walker's calculation at order 24. [Graph reduction](Order67ResidualFifteenTripleModel.lean) · [Checked density theorem](Order67ResidualFifteenTripleCertificate.lean) · [Order-24 theorem](Order67NineAnchorDensityTwentyFourCertified.lean)
