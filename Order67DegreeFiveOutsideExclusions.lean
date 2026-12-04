@@ -1,6 +1,7 @@
 import Order67DegreeFiveRootedAmbient
 import Order67HighAmbientIso
 import Order67RootCoverageGroup250Closed
+import Order67RootCoverageGroup250Outside
 import Order67RootCoverageGroup251
 
 /-! Apply the first two topology exclusions to the physical outside graph. -/

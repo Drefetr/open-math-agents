@@ -48,4 +48,6 @@ The [physical outside-graph theorem](../Order67DegreeFiveOutsideExclusions.lean)
 
 For topology 249, the two optimistic support screens leave 79 rooted orbits. Lean checks the 414 relabeling witnesses in the catalogue, and its verified LRAT checker accepts the exact 14,037-clause coverage refutation. The raw-cut table records a local spoke-cap reduction sequence for each of the 79 representatives. [Coverage replay](coverage_group_249/lean_compiled/README.md) · [Raw-cut table](coverage_group_249/raw-cases.json)
 
+Topology 306 has 59 surviving rooted orbits and 399 checked labeled images. The ambient exclusion theorems for 249 and 306 take LRAT and raw-cut acceptance as premises. Lean replayed both archived traces and all 138 raw-cut sequences. [Topology 249 ambient replay](coverage_group_249/lean_compiled/README.md#compose-with-the-ambient-exclusion) · [Topology 306 catalogue and ambient replay](coverage_group_306/README.md)
+
 The manifest also records the [separate ambient proof](../Order67ZeroMarkDegreeFiveAmbient.lean) for the first symbolic degree-five label. Lean verifies its graph-to-formula step and the contradiction.

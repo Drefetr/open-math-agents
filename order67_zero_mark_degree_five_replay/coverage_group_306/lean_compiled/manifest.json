@@ -1,0 +1,175 @@
+{
+  "scope": "Outside topology 306, zero-mark degree-five branch with a five-spoke grade-ten root",
+  "outside_masks": [
+    50,
+    193,
+    56,
+    196,
+    197,
+    197,
+    58,
+    58
+  ],
+  "census": {
+    "rooted": 47639,
+    "degree_legal": 3553,
+    "optimistic": 59
+  },
+  "representatives": 59,
+  "checked_blockers": 399,
+  "generator_definition": "Erdos151.Order67.RootCoverageGroup306.formula306",
+  "coverage_theorem": "Erdos151.Order67.RootCoverageGroup306.represented_of_formula306_unsat",
+  "raw_mask_alignment": "Erdos151.Order67.RootCoverageGroup306.representative_mask_matches",
+  "runtime_replay_theorem": "group306_represented_of_checked",
+  "generator_source_sha256_lf": {
+    "Order67SequentialIds.lean": "736fa821d83e55f20b6af1bdb22d69379746c1e484d8ea870ac3ce6dc8c23c76",
+    "Order67SequentialCNF.lean": "a16a5194a8eb8b5ee9e6603aae4d0fe3fb4613eff541257f87f07ef335600ad8",
+    "Order67SequentialBatch.lean": "dcdfa0b8073bf52e54589b5ec9f3f50a3aaa9524da9ec34a9bbf71f21f0ddafe",
+    "Order67RootCoverageGates.lean": "1622c9223642b8ef84bec4c506ec9480407f2a5772c6f8c5f99087771c3a1c68",
+    "Order67RootMaskOrbit.lean": "71e77853194d383a273ef59709291cb3c049fa9ab171a517267b1e3b43100e48",
+    "Order67RootCoverageCircuit.lean": "37013428b5bc666bcc0b20935a9c825e9398aab14d8d556e04feb0f3a568e7c6",
+    "Order67SoleIsolateDegreeSixRows.lean": "35fe6abcc7e8353c69087486f521dbcf18bb4d0f5ad295cd6d0e2789d43f1e20",
+    "Order67RootCoverageGroup306RawData.lean": "4f0bd64dacb1cd9f8b201ea4653ca91a5f5e9df68480bb2404fc6652378e04e1",
+    "Order67RootCoverageGroup306.lean": "29bfb0e7e0e984aea80e742e4040c6a8fe50ad95de93b57843e6a6737cba6195"
+  },
+  "tools": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_environment_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "solver": "CaDiCaL 2.1.2",
+    "solver_options": [
+      "-q",
+      "--lrat"
+    ],
+    "checker": "Std.Tactic.BVDecide.LRAT.check",
+    "python": "3.13.4"
+  },
+  "result": "UNSAT; runtime execution of Lean's verified Std LRAT checker accepted the archived trace against formula306",
+  "dimacs": {
+    "variables": 5892,
+    "clauses": 14022,
+    "first_used_variable_id": 2
+  },
+  "trace_statistics": {
+    "proof_bytes": 362094,
+    "actions": {
+      ".addRup": 5989,
+      ".del": 3323,
+      ".addEmpty": 1
+    },
+    "deleted_id_occurrences": 7739,
+    "dependency_initial": 2257,
+    "dependency_derived": 2787,
+    "max_used_hints": 313,
+    "used_hint_occurrences": 86741,
+    "terminal_hints": 3
+  },
+  "artifacts": {
+    "ExportLeanCoverage.lean": {
+      "size_bytes": 1735,
+      "sha256": "4a9924d5a4eae249332bd6bf7712f19da672e6705688db6951b1d66c61f78ef7"
+    },
+    "coverage.cnf": {
+      "size_bytes": 270890,
+      "sha256": "1b21df101d2d3bbc588faa277541101334d741face1d2d73c4b6d654d27572b0"
+    },
+    "coverage.lrat": {
+      "size_bytes": 362094,
+      "sha256": "b62bcf51bb91fc5123590a9471b362dd676ac82652cc11262fc3ffddb04a8311"
+    }
+  },
+  "catalogue_inputs": {
+    "raw-cases.json": {
+      "size_bytes": 35901,
+      "sha256": "d69a2f8af5c61ee7029ac55ca04fd3ad30141226608df53c0f96de7eb56f777a"
+    },
+    "orbits.json": {
+      "size_bytes": 18990,
+      "sha256": "28e3ad390942e9d5f6ccd49c680bb05b1e77dd90c74eebfe582c85d6a3320157"
+    },
+    "replay_catalogue.py": {
+      "size_bytes": 8001,
+      "sha256": "e5dc11de1d5ce0b8d2a5baf625210b129503fd5c250d2179b81040d44ef5dfac"
+    }
+  },
+  "ambient": {
+    "theorem": "Erdos151.Order67.RootCoverageGroup306.outside_impossible_of_checked_trace",
+    "raw_checker": "Erdos151.Order67.spokeRawCutsCheck",
+    "result": "Lean runtime accepted the trace and all 59 raw-cut replays",
+    "additional_source_sha256_lf": {
+      "Order67BareEdges.lean": "88033878ffe1e122b29ad137033949dbc61ea934425630b79d1f588ee8075d6f",
+      "Order67BarePacking.lean": "66a598b766b56ac54d972b2f0ddf6803e730fae99ab06d1e91bf8e3500fad054",
+      "Order67Reduction.lean": "1d1f556b1a072f7d69104185fe3d0f1b31a71a3f67b3de6445e961022e5fddc7",
+      "Order67OrdinaryEnlargement.lean": "4f2c3531d9973644d6bf711a8ce8dddb57aba3f45ffd039ff7e6d3f35897dc0e",
+      "Order67GraphTerminalOverlap.lean": "b945b0d64cd5c6cb82ab76cdf21cf1676e1dbf33d8dd82320e6e58da8b4cfc5a",
+      "Order67LeafDomination.lean": "01e46b62573d64340ceae5127af96b0abe9aae9a90dcc88ad51f0ffd2179c189",
+      "Order67HighRowProjection.lean": "f47fa908140a193ed8c0e60455918f933525ee692b504b237e9fdad41baa7e04",
+      "Order67HighLabelProjection.lean": "ef93f749d975d29acb292a9d816b05de65f515c67bba2f48d24e908d3e8cea6d",
+      "Order67ZeroMarkRootLabel.lean": "65568e49472afc06b59ba8bedfb20baa5846b06b41c67e880ce1fff6b7c28d77",
+      "Order67ZeroMarkRootGeometry.lean": "c7ec40be28898135287d4eb71c6efe009fb364f7b85e120d4af9cd02cf24c004",
+      "Order67IsolatedSpokePurity.lean": "cff1d9626d375338393ce6832e36a3a1de56724c1e6e785cf08d74ab1cfd5fc9",
+      "Order67IsolatedMarkAppendRanks.lean": "0c353de46c9cd4d66fed5dcf0296e653e1f226e620c785f487245b9414330340",
+      "Order67SoleIsolateNoTenSeven.lean": "5b0a2a3e3b6f37e18a6395e534f5963d32290d535b7422e29b1e2b5b9d475c95",
+      "Order67SoleIsolateDomination.lean": "e7a837e8b8678a980d29fb2d29102032061815ba67dca3a87c26b3739541fb6b",
+      "Order67SoleIsolateDegreeSixAppend.lean": "999a8c1eedff759ea1ffd6ddfa40c10bdcbfad06c0a1045a219d65b9f328ed0a",
+      "Order67IsolatedLargeHighLowGood.lean": "47e9bfb369cd03142b2032c701db758eaf49dac624cb939132b7f1064e3a230c",
+      "Order67SaturatedSwapPairs.lean": "8b161d8eb704b8ba69b767b57ea4fb664b55b8fc05449fdd59a1ab6ae81d4206",
+      "Order67DiscardedLowPairs.lean": "f271bf9bf9777aeac372faa8449041785fa47b9da417a5aa281c8bdf3be2adde",
+      "Order67SoleIsolateDegreeSixAmbient.lean": "78e697426872f4819df1ddb06aabb6071e17a004694edf64029a601971678852",
+      "Order67HighAmbientIso.lean": "db3cf4b4f48de5fa322253b81c69ac98e62cf1e4913db6f3c4eb72d8dc5a532c",
+      "Order67ZeroMarkGlobalRank.lean": "11c8ef97f35e3da53f8a3b4e4709cdd9fbf9fa8fd0a2b3b3a67bcbe8b9e84041",
+      "Order67ZeroMarkHighRanks.lean": "f15b7e671fab8d100bf9dd3bdaf9980f64a8292953c1162df661e1997ed19337",
+      "Order67ZeroMarkPRootRank.lean": "3d122224023374bb73cd4ff32ce4d9e489152380a5be752e74d4958c7b28404d",
+      "Order67RootCoverageAmbient.lean": "868c3782caeea840567ea58bc927515ffb3bf96c1476d2ecd5bc84c3106a6202",
+      "Order67DegreeFiveRootedAmbient.lean": "2205cd33eb0a8791615bcf2b672700b2bbe3bffdc056e296b8424308de5ab047",
+      "Order67HighMaskCode.lean": "1fc775b60fce369eb3f1e903d968e9989788d0c041901e33536f9c5e3b443497",
+      "Order67LabelledGlobalRaw.lean": "bde99ee4efe69e445ab8a0be06aa13676dee0495565e86b79efa23432291717d",
+      "Order67LabelledRawScreen.lean": "14a48952e5b66d2f9362f4f23f2fbae45cd0e17e3d8feb4de65997fc60771f92",
+      "Order67PackedRawScreen.lean": "0ff9e0eb134cee2f7c0066212e596b145c532e7dfde9705ac0cab2afa1dc5233",
+      "Order67SpokeRawCuts.lean": "909001a22b674f18c7e566ca2b58ab445d184d83a053c068e4b14a1ca7ba511e",
+      "order67_zero_mark_degree_five_replay/coverage_group_306/CheckAmbientReplay.lean": "6c0e357620ffd97011dbaf2de1b298eff4df2dc5e90225bce827ff5b402fe30e"
+    },
+    "build_order": [
+      "Order67BareEdges",
+      "Order67BarePacking",
+      "Order67Reduction",
+      "Order67OrdinaryEnlargement",
+      "Order67GraphTerminalOverlap",
+      "Order67LeafDomination",
+      "Order67HighRowProjection",
+      "Order67HighLabelProjection",
+      "Order67ZeroMarkRootLabel",
+      "Order67ZeroMarkRootGeometry",
+      "Order67SequentialIds",
+      "Order67SequentialCNF",
+      "Order67SequentialBatch",
+      "Order67RootCoverageGates",
+      "Order67RootMaskOrbit",
+      "Order67RootCoverageCircuit",
+      "Order67SoleIsolateDegreeSixRows",
+      "Order67IsolatedSpokePurity",
+      "Order67IsolatedMarkAppendRanks",
+      "Order67SoleIsolateNoTenSeven",
+      "Order67SoleIsolateDomination",
+      "Order67SoleIsolateDegreeSixAppend",
+      "Order67IsolatedLargeHighLowGood",
+      "Order67SaturatedSwapPairs",
+      "Order67DiscardedLowPairs",
+      "Order67SoleIsolateDegreeSixAmbient",
+      "Order67HighAmbientIso",
+      "Order67ZeroMarkGlobalRank",
+      "Order67ZeroMarkHighRanks",
+      "Order67ZeroMarkPRootRank",
+      "Order67RootCoverageAmbient",
+      "Order67DegreeFiveRootedAmbient",
+      "Order67RootCoverageGroup306RawData",
+      "Order67RootCoverageGroup306",
+      "Order67HighMaskCode",
+      "Order67LabelledGlobalRaw",
+      "Order67LabelledRawScreen",
+      "Order67PackedRawScreen",
+      "Order67SpokeRawCuts"
+    ]
+  }
+}

@@ -38,7 +38,7 @@ structure ZeroMarkGlobalSupport (neighbors : Fin 14 → Finset (Fin 14))
 
 /-- Independent high rows count every high edge from the selected side
 to the omitted side once. -/
-private theorem zero_mark_global_high_cut (neighbors : Fin 14 → Finset (Fin 14))
+theorem zero_mark_global_high_cut (neighbors : Fin 14 → Finset (Fin 14))
     (S : Finset (Fin 14)) (hSymm : ∀ i j, j ∈ neighbors i ↔ i ∈ neighbors j)
     (hIndependent : ∀ i ∈ S, ∀ j ∈ S, j ∉ neighbors i) :
     (∑ i ∈ S, (neighbors i).card) = ∑ j ∈ univ \ S, (S ∩ neighbors j).card := by

@@ -1,5 +1,5 @@
 import Order67ZeroMarkRootGeometry
-import Order67RootCoverageGroup250Outside
+import Order67RootCoverageAmbient
 
 /-! The rooted model of the actual bare high graph at a degree-five center. -/
 namespace Erdos151.Order67
@@ -86,7 +86,7 @@ theorem degree_five_rooted_adj (e : Fin 14 ↪ Fin n)
   · rfl
 
 noncomputable def degreeFiveRootedLabel (G : SimpleGraph (Fin n)) (e : Fin 14 ↪ Fin n) : DegreeSixLabel :=
-  RootCoverageGroup250.outsideDegreeSixLabel (degreeFiveOutsideGraph G e) (degreeFiveCrossRows G e)
+  RootCoverageAmbient.degreeSixLabel (degreeFiveOutsideGraph G e) (degreeFiveCrossRows G e)
     (fun i => bareContacts G (univ \ univ.map e) (e i))
 
 /-- Label the high graph through the rooted construction without changing
@@ -103,9 +103,9 @@ theorem degree_five_rooted_ambient (e : Fin 14 ↪ Fin n)
   classical
   refine ⟨?_, fun _ => rfl, hLow, hMax, hFloors⟩
   intro i j
-  change j ∈ (RootCoverageGroup250.outsideDegreeSixLabel (degreeFiveOutsideGraph G e) (degreeFiveCrossRows G e)
+  change j ∈ (RootCoverageAmbient.degreeSixLabel (degreeFiveOutsideGraph G e) (degreeFiveCrossRows G e)
     (fun i => bareContacts G (univ \ univ.map e) (e i))).neighbors i ↔ Bare G (e i) (e j)
-  rw [RootCoverageGroup250.outsideDegreeSixLabel_neighbors]
+  rw [RootCoverageAmbient.mem_degreeSixLabel_neighbors]
   exact degree_five_rooted_adj e hRoot i j
 
 /-- Obtain the rooted model directly at a physical bare degree-ten center. -/
