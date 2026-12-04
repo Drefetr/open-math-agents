@@ -3,6 +3,7 @@ import Order67RootCoverageGroup249
 import Order67RootCoverageGroup250
 import Order67RootCoverageGroup251
 import Order67RootCoverageGroup306
+import Order67RootCoverageGroup398Closed
 import Order67RootCoverageGroup408
 import Order67RootCoverageGroup409
 
@@ -36,6 +37,10 @@ theorem degreeFiveAtlasOutside_306 : degreeFiveAtlasOutside 306 = RootCoverageGr
   degreeFiveAtlasOutside_eq (rows := #[50, 193, 56, 196, 197, 197, 58, 58])
     (by decide +kernel) (by decide +kernel)
 
+theorem degreeFiveAtlasOutside_398 : degreeFiveAtlasOutside 398 = RootCoverageGroup398.outside :=
+  degreeFiveAtlasOutside_eq (rows := #[128, 224, 224, 224, 224, 30, 30, 31])
+    (by decide +kernel) (by decide +kernel)
+
 theorem degreeFiveAtlasOutside_408 : degreeFiveAtlasOutside 408 = RootCoverageGroup408.outside :=
   degreeFiveAtlasOutside_eq (rows := #[192, 224, 224, 224, 224, 30, 31, 31])
     (by decide +kernel) (by decide +kernel)
@@ -46,13 +51,13 @@ theorem degreeFiveAtlasOutside_409 : degreeFiveAtlasOutside 409 = RootCoverageGr
 
 /-- The indices excluded by the outside degree bound or a closed topology argument. -/
 def degreeFiveFirstExcludedAtlasIndices : Finset (Fin 410) :=
-  degreeFiveHighDegreeAtlasIndices ∪ {250, 251, 408, 409}
+  degreeFiveHighDegreeAtlasIndices ∪ {250, 251, 398, 408, 409}
 
 theorem degreeFiveFirstExcludedAtlasIndices_card :
-    degreeFiveFirstExcludedAtlasIndices.card = 12 := by decide +kernel
+    degreeFiveFirstExcludedAtlasIndices.card = 13 := by decide +kernel
 
 theorem degreeFiveInitialAtlasCandidates_card :
-    (univ \ degreeFiveFirstExcludedAtlasIndices).card = 398 := by
+    (univ \ degreeFiveFirstExcludedAtlasIndices).card = 397 := by
   simp [card_sdiff, degreeFiveFirstExcludedAtlasIndices_card]
 
 theorem degree_five_initial_atlas_candidate
@@ -60,6 +65,7 @@ theorem degree_five_initial_atlas_candidate
     (hBound : ∀ i, (univ.filter (B.Adj i)).card ≤ 5)
     (h250 : ¬ Nonempty (B ≃g RootCoverageGroup250.outside))
     (h251 : ¬ Nonempty (B ≃g RootCoverageGroup251.outside))
+    (h398 : ¬ Nonempty (B ≃g RootCoverageGroup398.outside))
     (h408 : ¬ Nonempty (B ≃g RootCoverageGroup408.outside))
     (h409 : ¬ Nonempty (B ≃g RootCoverageGroup409.outside))
     {i : Fin 410} (hIso : Nonempty (B ≃g degreeFiveAtlasOutside i)) :
@@ -69,9 +75,10 @@ theorem degree_five_initial_atlas_candidate
   rcases mem_union.mp hExcluded with hHigh | hSmall
   · exact degree_five_atlas_high_degree_not_iso B hBound hHigh hIso
   · simp only [mem_insert, mem_singleton] at hSmall
-    rcases hSmall with rfl | rfl | rfl | rfl
+    rcases hSmall with rfl | rfl | rfl | rfl | rfl
     · exact h250 (degreeFiveAtlasOutside_250 ▸ hIso)
     · exact h251 (degreeFiveAtlasOutside_251 ▸ hIso)
+    · exact h398 (degreeFiveAtlasOutside_398 ▸ hIso)
     · exact h408 (degreeFiveAtlasOutside_408 ▸ hIso)
     · exact h409 (degreeFiveAtlasOutside_409 ▸ hIso)
 
