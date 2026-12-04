@@ -26248,7 +26248,7 @@ At $c=0$, all exterior vertices have at least four high neighbors, so every nonm
 
 With two XII rows, the common part $C$ and exterior $E$ have equal size at most three. The exclusive $R$ spend both high edges across the exclusive cut. Each common $R$ has both neighbors in $E$, and each exterior vertex sees exactly two members of $C$. If nonempty this bipartite graph is 2-regular with two or three vertices per side. Then every pair in $E$ shares a neighbor and there are no edges inside $E$. The empty case also has every nonmark of high degree two. All nonmarks then have grade at most nine, contradicting a maximum bare grade of ten. This excludes two paired marks.
 
-Lean extracts both terminal ranks and the directed overlap bound from ordinary enlargement chains. The graph theorem uses the local packing floors and the low-goodness premise for $D,R$, constructs the chains, and closes all three crossing cases. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Lean terminal ranks](Order67PairedLeafRanks.lean) · [Lean graph theorem](Order67PairedLeafGraph.lean)
+Lean constructs the ordinary enlargement chains, derives low-goodness for $D,R$ from the local packing floors, and uses the terminal ranks and directed overlap bound to close all three crossing cases. Its axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. [Lean low-goodness](Order67PairedLowGood.lean) · [Lean graph theorem](Order67PairedLeafGraph.lean)
 
 ##### Two daughters at one common mate
 

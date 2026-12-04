@@ -1,6 +1,7 @@
 import Order67AtMostTwoMarkTenSevenRanks
 import Order67PairedDTerminal
 import Order67PairedLeafEndpoints
+import Order67PairedLowGood
 
 /-! The graph-level exclusion of two paired eight-spoke highs. -/
 
@@ -9,8 +10,8 @@ namespace Erdos151.Order67
 open Finset SimpleGraph
 
 /-- The two paired marks are impossible under the order-67 grade, spoke,
-local packing, and low-goodness hypotheses. The centered terminals are
-constructed by ordinary enlargement in the ambient graph. -/
+and local packing hypotheses. The centered terminals are constructed by
+ordinary enlargement in the ambient graph. -/
 theorem paired_eight_spoke_highs_impossible
     {n : Nat} {G : SimpleGraph (Fin n)} {H : Finset (Fin n)} {a b : Fin n}
     (hH : H.card = 14) (ha : a ∈ H) (hb : b ∈ H) (hPair : Bare G a b)
@@ -23,11 +24,7 @@ theorem paired_eight_spoke_highs_impossible
     (hTen : ∃ z ∈ H \ {a, b}, bareDegree G z = 10)
     (hIndMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
     (hLocalFloor : ∀ K : Finset (Fin n), OrdinaryLocal G K → ∀ j : Nat, K.card = 9 + j →
-      pairedLeafFloor j ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2)
-    (hLowGood : ∀ z ∈ H \ {a, b},
-      ((bareDegree G z = 10 ∧ bareContacts G (univ \ H) z = 6) ∨
-       (bareDegree G z = 9 ∧ bareContacts G (univ \ H) z = 7)) →
-      ∀ l ∉ H, G.Adj z l → Bare G z l) : False := by
+      pairedLeafFloor j ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) : False := by
   classical
   let M : Finset (Fin n) := {a, b}
   let N (x : Fin n) := univ.filter (Bare G x)
@@ -123,6 +120,26 @@ theorem paired_eight_spoke_highs_impossible
     obtain ⟨_, _, _, _, hChosen, _, _⟩ := hRank
     have hBound := hSelected K hK
     omega
+  have hLowGood : ∀ z ∈ H \ M,
+      ((bareDegree G z = 10 ∧ bareContacts G (univ \ H) z = 6) ∨
+       (bareDegree G z = 9 ∧ bareContacts G (univ \ H) z = 7)) →
+      ∀ l ∉ H, G.Adj z l → Bare G z l := by
+    intro z hz hType
+    have hOld : ∀ y, y ∈ N z ↔ Bare G z y := by simp [N]
+    have hParts := card_inter_add_card_sdiff (N z) H
+    rw [hNSize, hNLow] at hParts
+    rcases hType with ⟨hGrade, hSpoke⟩ | ⟨hGrade, hSpoke⟩
+    · have hWidth : (N z ∩ H).card ≤ 4 := by omega
+      apply paired_d_low_good (mem_sdiff.mp hz).1 ((hNSize z).trans hGrade)
+        hWidth hOld hHigh hLow hIndMax
+      intro K _ hLocal hSize
+      rcases hSize with hXI | hXII
+      · simpa [hXI, pairedLeafFloor] using hLocalFloor K hLocal 2 hXI
+      · simpa [hXII, pairedLeafFloor] using hLocalFloor K hLocal 3 hXII
+    · have hWidth : (N z ∩ H).card = 2 := by omega
+      exact paired_r_low_good hH hMCard hMSub hz ((hNSize z).trans hGrade)
+        hWidth hOld hHigh hLow hMarkGrade hMarkHigh hSpokes hNonmark hNoTenSeven
+        hIndMax hSelected hTenFloors
   have hNoSixSpokeCore : (∀ z ∈ H \ M, bareContacts G (univ \ H) z ≤ 6) →
       ∀ z ∈ H \ M, bareDegree G z = 10 → bareContacts G (univ \ H) z = 6 → False := by
     intro hAll z hz hzTen hzSpokes
