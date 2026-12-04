@@ -1,0 +1,87 @@
+{
+  "scope": "Order 67, fourteen highs, ordinary independence 12, one eight-spoke isolate, maximum bare degree 10, maximum bare high degree 5, no (10,6) or (10,7).",
+  "generator_revision": "b89dd8b686c91754713feb2224925915d060edb4",
+  "source_sha256_lf": {
+    "Order67FourteenHighMaxTenElevenEightSpokes.py": "92f944f5ba7096d45e430b91e93a45717827abd89fc5a3da3b057eaf2f72a4f5",
+    "Order67FourteenHighMaxTenFiveSpokesPairDouble.py": "28c524aa32d9dd5c05098b3067f027cdd6d522dd41cba07bd9f66551a595b731",
+    "Order67FourteenHighMaxTenFourIsolates.py": "968703538d1b5a6c7b77c28e6b280210ffe9986c53c3d06e8a518653c4832184",
+    "Order67FourteenHighMaxTenFourIsolatesIncidence.py": "cb09e4dc1646360cdea2f5737f27aa67c317df52842b246c50eedf0ef0b0cc12",
+    "Order67FourteenHighMaxTenNineEightSpokes.py": "6ea3a579ed95517eddfefc8c464f7fd12619286aa22b09d21af3cfad19635c6e",
+    "Order67FourteenHighMaxTenOneIsolateDIncidence.py": "61c51e391c6140ed5caab325abce1434a2fb1351c23781c747a83bd57f3103f3",
+    "Order67FourteenHighMaxTenOneIsolateDRoots.py": "1d0a00fbe3d9718b52e3fac4196c7395dad5e13b048e8bd3e5db113dfb627941",
+    "Order67FourteenHighMaxTenOneIsolateNoDH5Incidence.py": "de45865dc5545a75eefd1a35cd72284ed1da6695971af7afdfa49189df289f7e",
+    "Order67FourteenHighMaxTenSevenSpokesAttached.py": "73b3c7c51737b63d1ecc95d3e8e4d828d5dd6cf7184d7004679d3d92682c6d2a",
+    "Order67FourteenHighMaxTenSevenSpokesManyT.py": "522d2e05a8324c80e01325227dde8a4eab634359ab5d210912af13800a24d2b2",
+    "Order67FourteenHighMaxTenSixIsolates.py": "788c9658f9ea673ee4b4959d52c3ab6a0a0ac97374504e4fcd0f28779d3503cf",
+    "Order67FourteenHighMaxTenTenEightSpokes.py": "15f84b417a1dfd8b88c4b6b0ce5855f63182000855c0dc13ded1a9a251798c5d",
+    "Order67FourteenHighMaxTenThreeIsolates.py": "7bffdea9fe3f8dd100c0bc0ada97aafe0beca5a2cc23b761f7aa834a72733016",
+    "Order67FourteenHighMaxTenThreeIsolatesSixSpoke.py": "bd59ae59d66c1d46284b065f37fed8f8490644d70114cb006aadf98f40aba3e4",
+    "Order67FourteenHighMaxTenThreeIsolatesTwelveIncidence.py": "5e5f67a004fa2405352a3eb481e98384bbb948cea939152b44d1d6359064ae58",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedD.py": "74e0d269a9dc4e3dfb956825db69fecce2afc15efb36244d316bbab7385a60d2",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedDDiscard.py": "8b89f61bfe588e5b6cee5d690fd30e60fdb0312a21f678e361e822f8f475a18d",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveIsolatedDIncidence.py": "9b0ea800335c805dcc4965725cf6fdd4ec57336a9bf8d32710781e53749cd248",
+    "Order67FourteenHighMaxTenTwoSpokesTwelveNoDMaskPruning.py": "5ea0f04656298e093daa9a1b150e2eb28934b028eee28cfa0110446540a542bf",
+    "Order67FourteenHighSixXSevenUsedGradeTen.py": "db6bcddf195d4494567803c86da58279a1afe37e3c4c89ad967326f112bc059e",
+    "Order67FourteenHighThirteenDegreeNineManyEight.py": "2186402a5a8b4d3718e6cae25420e8c93c0432431a8d68b8b2b28589039dc7f6",
+    "Order67MaskWitnessCNF.lean": "44605d870d62885768d27d01917f4484945c3ebaafcd9d446507f03f49a10ade",
+    "Order67MaskWitnessCNFCheck.lean": "758382de4051e8d29cc9e05c7730496e594d696888c2d9508e05d48f1201a0f1",
+    "Order67MaskWitnessPruning.lean": "52eeafcca1c0598c46f9d8be1cbb0a524d146c3ce641d6b6e2e9bbfb6a432ea6",
+    "Order67SequentialLRAT.lean": "e4a885467fbcde26e76b23a5054b92f6667674d6770dfbcc0aeaeab98a154c47",
+    "Order67SoleIsolateDegreeFiveFirst.lean": "7df7da02f236ff33b74b9235af0a59cf3de81a62cd79565b4248de28019df1ac",
+    "Order67TerminalScreen.py": "5aba9adcdfdf98d3648c4dd4df745bfed793d7237aa65ef5ecf93d999e51a3d9",
+    "order67_one_isolate_h5_pilot/.gitattributes": "5c74e524410f5a6227fc38eeec197132ef2e2d91dce5005f4be1e785e2cfdeee",
+    "order67_one_isolate_h5_pilot/RupReplay.lean": "2a54d22a5c4ca2d8a0d0c0d786b73e141e53772419603785d0fd253042d8ac97",
+    "order67_one_isolate_h5_pilot/export.py": "4e77df42ebb89e48737eb9722b396af00d5c2f8aa005364b64e83ceea8414b9e"
+  },
+  "toolchain": {
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "python": "3.13.4",
+    "python-sat": "1.9.dev15",
+    "clause_core_solver": "CaDiCaL 1.9.5",
+    "independent_clause_core_solver": "Glucose 4.2.1",
+    "lrat_solver": "CaDiCaL 2.1.2"
+  },
+  "proof_generation": [
+    "cadical",
+    "-q",
+    "--lrat",
+    "case-001.cnf",
+    "case-001.lrat"
+  ],
+  "computed_exclusions": [
+    {
+      "case": "case-001",
+      "scope": "Compatible realization of the fixed pre-pair finite projection.",
+      "mask_count": 746,
+      "row_count": 410,
+      "source_count": 15,
+      "full_clause_count": 124504,
+      "full_ordered_clauses_sha256": "e2a9228437d8c37690c0cfc1721149d2482ea61396bae1dd943d81dd22391c7b",
+      "reduced_clause_count": 246,
+      "reduced_variable_count": 168,
+      "lrat_actions": {
+        "rup": 119,
+        "delete": 90,
+        "empty": 1
+      },
+      "lean_theorem": "Erdos151.Order67.H5PilotClauseCheck.no_compatible_realization"
+    }
+  ],
+  "written_exclusions": [
+    {
+      "case": "case-001",
+      "scope": "Separate ambient graph proof for the same label through a two-clause formula.",
+      "lean_source": "Order67SoleIsolateDegreeFiveFirst.lean",
+      "lean_theorem": "Erdos151.Order67.sole_isolate_degree_five_first_excluded"
+    }
+  ],
+  "artifact_sha256": {
+    "Order67H5PilotClauseCheck.lean": "d59c694af2141ee6c92310817a9f2f7c8d0e23303668c211ff67b69f088e2862",
+    "case-001.catalogue.json": "0ffe133555302f29b6974194aa7dd6308bcbf08a52c59fabd4f8213e243cce94",
+    "case-001.cnf": "3506a6b79997f92b31a90d6db8c83b77ecef900532cd94b7c8e7c5df084d1c44",
+    "case-001.json": "bb289ced3973d3f86147f8ac04fb3b2c85d79a04f649ed1733ac34b9f5a7e008",
+    "case-001.labels.json": "6446606ff622c735ce096479a9bc6867803769ce5523d856862569ef2b8bf546",
+    "case-001.lrat": "91f11bb2669971c0d00c6149627987065d9317cb3611a147513dfdc09d566556"
+  }
+}
