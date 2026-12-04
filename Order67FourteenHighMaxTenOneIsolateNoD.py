@@ -2,8 +2,8 @@
 
 Build the adjacent Rust source as a dynamic library with rustc -O --crate-type
 cdylib, then pass its path with --native. Run --audit and --degree 6 7 8 9 10.
-The two joint labels are inputs to a separate actual-low exclusion, not a
-proof of that exclusion. All arithmetic and overlap tests are necessary cuts.
+The two joint labels feed the Lean graph exclusions. All arithmetic and
+overlap tests are necessary cuts.
 """
 
 import argparse
