@@ -58,12 +58,14 @@ theorem zero_mark_h5_source12_physical_pairs (h : ZeroMarkH5Ambient G e) :
       G.IsIndepSet K ∧ OrdinaryLocal G K ∧ OrdinaryEnlargementChain G I K m ∧
       ActualLowMaskPairing G I K H H pair ∧
       (∀ l ∈ I \ K, l ∉ H) ∧
+      (m, highLabels e K) ∈ h5Source12Rows ∧
+      K \ I = ((highLabels e K) \ zeroMarkH5Label.neighbors 12).map e ∧
       (∀ l ∈ I \ K, ¬ (e 8 ∈ pair l ∧ e 10 ∈ pair l)) := by
   classical
   dsimp only
   let I := bareNeighborhood G (e 12)
   let H := (univ : Finset (Fin 14)).map e
-  obtain ⟨K, m, hInd, hLocal, hChain, _, hRetained, hWidth⟩ := zero_mark_h5_source12_terminal h
+  obtain ⟨K, m, hInd, hLocal, hChain, hRows, hRetained, hWidth⟩ := zero_mark_h5_source12_terminal h
   have hGain : (K ∩ H).card = (I ∩ H).card + 2 * m := by
     have hOldCard := congrArg Finset.card (highLabels_map e I)
     have hNewCard := congrArg Finset.card (highLabels_map e K)
@@ -74,7 +76,22 @@ theorem zero_mark_h5_source12_physical_pairs (h : ZeroMarkH5Ambient G e) :
     unfold DegreeSixLabel.crossings at hWidth
     rw [inter_eq_left.mpr hRetained, hNewCard, hOldCard] at hWidth
     exact hWidth
-  have hKeep := (enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain).1
+  obtain ⟨hKeep, _, hNewHigh⟩ :=
+    enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain
+  have hEntrants : K \ I = ((highLabels e K) \ zeroMarkH5Label.neighbors 12).map e := by
+    rw [← h.old_labels 12]
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨i, _, rfl⟩ := mem_map.mp (hNewHigh hz)
+      obtain ⟨hiK, hiI⟩ := mem_sdiff.mp hz
+      exact mem_map.mpr ⟨i, mem_sdiff.mpr ⟨(mem_highLabels e K i).mpr hiK,
+        fun hi => hiI ((mem_highLabels e I i).mp hi)⟩, rfl⟩
+    · intro hz
+      obtain ⟨i, hi, rfl⟩ := mem_map.mp hz
+      obtain ⟨hiK, hiI⟩ := mem_sdiff.mp hi
+      exact mem_sdiff.mpr ⟨(mem_highLabels e K i).mp hiK,
+        fun hi => hiI ((mem_highLabels e I i).mpr hi)⟩
   have hDiscardLow (l : Fin n) (hl : l ∈ I \ K) : l ∉ H := by
     intro hlH
     exact (mem_sdiff.mp hl).2 (hKeep (mem_inter.mpr ⟨(mem_sdiff.mp hl).1, hlH⟩))
@@ -89,7 +106,7 @@ theorem zero_mark_h5_source12_physical_pairs (h : ZeroMarkH5Ambient G e) :
       rcases hRows9 with ⟨_, hSupport⟩ | ⟨_, hSupport⟩ <;> rw [hSupport] <;>
         rcases hj with rfl | rfl | rfl <;> decide
     exact mem_inter.mpr ⟨(mem_highLabels e K9 j).mp hLabel, mem_map.mpr ⟨j, mem_univ j, rfl⟩⟩
-  refine ⟨K, m, pair, hInd, hLocal, hChain, hPair, hDiscardLow, ?_⟩
+  refine ⟨K, m, pair, hInd, hLocal, hChain, hPair, hDiscardLow, hRows, hEntrants, ?_⟩
   intro l hl hPairMembers
   exact zero_mark_degree_five_exceptional_pair_conflict hPair hInd9 hZero9
     (mem_inter.mp (hSelected 12 (by decide))).2 (fun z hz => (h.old 12 z).mp hz)

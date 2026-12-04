@@ -309,7 +309,8 @@ private theorem h5_mem_supportsAvoiding12 {S : Finset (Fin 14)}
     have hNe : y ≠ 12 := fun he => hOut (he ▸ hy)
     simp [hNe]) hInd
 
-private def h5Source12Rows : List (Nat × Finset (Fin 14)) :=
+/-- The ten raw and marked terminal candidates at source 12. -/
+def h5Source12Rows : List (Nat × Finset (Fin 14)) :=
   [ (1, {2, 3, 4, 7, 8}), (1, {2, 3, 4, 7, 9}), (1, {2, 3, 4, 7, 10}),
     (1, {2, 3, 4, 8, 10}), (1, {2, 3, 4, 7, 11}), (1, {2, 3, 4, 9, 11}),
     (2, {0, 1, 2, 3, 4, 8, 10}), (2, {0, 2, 3, 4, 7, 8, 10}),
