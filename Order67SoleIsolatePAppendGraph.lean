@@ -1,6 +1,7 @@
 import Order67IsolatedLargeHighLowGood
 import Order67SoleIsolateDomination
 import Order67SoleIsolatePAppend
+import Order67DiscardedLowPairs
 
 /-! The ambient high-append rank at a sole-isolate five-spoke grade ten. -/
 
@@ -551,5 +552,45 @@ theorem sole_isolate_five_spoke_ten_pure
       · exact ((hOld v).mp (mem_inter.mp hvOld).1).2 ⟨z, hzx, hvBare.1⟩
   change 2 ≤ bareContacts G S z at hTwo
   omega
+
+open Classical in
+/-- Two five-spoke grade tens with no bare edge or common bare high
+neighbor have a common bare low in the sole-isolate branch. -/
+theorem sole_isolate_five_spoke_tens_share_bare_low
+    {H : Finset (Fin n)} {x y j : Fin n}
+    (hH : H.card = 14) (hx : x ∈ H) (hy : y ∈ H) (hj : j ∈ H)
+    (hxGrade : bareDegree G x = 10) (hxSpoke : bareContacts G (univ \ H) x = 5)
+    (hyGrade : bareDegree G y = 10) (hySpoke : bareContacts G (univ \ H) y = 5)
+    (hjGrade : bareDegree G j = 8) (hjIso : bareContacts G H j = 0)
+    (hHigh : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hNonmark : ∀ v ∈ H, v ≠ j → bareContacts G (univ \ H) v ≤ 7)
+    (hNoTD : ∀ v ∈ H, bareDegree G v = 10 → bareContacts G (univ \ H) v ≤ 5)
+    (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
+    (hLowMax : ∀ K : Finset (Fin n), K ⊆ univ \ H → G.IsIndepSet K → K.card ≤ 8)
+    (hFloor : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+      let pack := ∑ z ∈ univ \ K, min (bareContacts G K z) 2
+      (K.card = 9 → 52 ≤ pack) ∧ (K.card = 10 → 63 ≤ pack) ∧
+        (K.card = 11 → 74 ≤ pack) ∧ (K.card = 12 → 84 ≤ pack))
+    (hMiss : ¬ Bare G x y)
+    (hHighMiss : ∀ v ∈ H, Bare G x v → ¬ Bare G y v) :
+    ∃ l ∉ H, Bare G x l ∧ Bare G y l := by
+  let I := bareNeighborhood G x
+  have hOld (v : Fin n) : v ∈ I ↔ Bare G x v := by simp [I, bareNeighborhood]
+  have hyOut : y ∉ I := fun hyI => hMiss ((hOld y).mp hyI)
+  have hInd : G.IsIndepSet I := by
+    intro u hu v hv _ huv
+    exact ((hOld u).mp hu).2 ⟨v, ((hOld v).mp hv).1.symm, huv.symm⟩
+  have hPure := sole_isolate_five_spoke_ten_pure hH hy hj hyGrade hySpoke hjGrade hjIso
+    hHigh hLow hNonmark hNoTD hMax hLowMax hFloor
+  have hNoAppend : ¬ G.IsIndepSet (insert y I : Finset (Fin n)) := by
+    intro hAppend
+    obtain ⟨K, _, _, _, _, _, _, _, hGrade, _⟩ :=
+      sole_isolate_five_spoke_ten_high_append hH hx hj hy hxGrade hxSpoke hjGrade hjIso
+        hHigh hLow hNonmark hNoTD hMax hLowMax hFloor hyOut hAppend
+    omega
+  obtain ⟨l, hlI, hlH, hyl⟩ := bare_shared_old_low_of_no_append hInd hNoAppend hPure
+    (fun v hv => hHighMiss v (mem_inter.mp hv).2 ((hOld v).mp (mem_inter.mp hv).1))
+  exact ⟨l, hlH, (hOld l).mp hlI, hyl⟩
 
 end Erdos151.Order67
