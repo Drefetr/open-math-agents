@@ -7,12 +7,12 @@ namespace Erdos151.Order67
 /-- Once selected and omitted high counts are recorded explicitly, the
 reduced packing inequality yields the additive form of the XII deficit bound. -/
 theorem five_marks_xii_budget_arithmetic
-    (k o delta sigma tau : Nat)
-    (hOmitted : k + o = 5)
+    (k m o delta sigma tau : Nat)
+    (hOmitted : k + o = m)
     (hTau : tau <= o)
     (hBudget : 84 + 2 * o + sigma + delta <=
       88 + k + tau) :
-    delta + sigma + 6 <= 3 * k + tau /\ tau <= 5 - k /\ k >= 1 := by
+    2 * m + delta + sigma <= 4 + 3 * k + tau /\ tau <= m - k := by
   omega
 
 /-- At exactly one selected mark, the five-mark budget forces at least three
@@ -32,13 +32,13 @@ open Finset SimpleGraph
 
 variable {n : Nat} {G : SimpleGraph (Fin n)}
 
-/-- The global XII marked budget for five eight-spoke marks. Here `tau` is
-the total number of contacts from omitted marks to selected highs; no mate is
-chosen for an isolated omitted mark. -/
-theorem five_marks_xii_budget
+/-- The global XII marked budget for an arbitrary collection of eight-spoke
+marks. `tau` counts selected-high contacts from omitted marks, so isolated
+marks require no mate choice. -/
+theorem twelve_eight_spoke_budget_by_omitted_marks
     {I H M : Finset (Fin n)}
     (hI : G.IsIndepSet I) (hIsize : I.card = 12) (hHsize : H.card = 14)
-    (hMsub : M ⊆ H) (hMsize : M.card = 5)
+    (hMsub : M ⊆ H)
     (hLow : ∀ z ∈ I \ H, bareDegree G z ≤ 5)
     (hFloor : 84 ≤ ∑ z ∈ univ \ I, min (bareContacts G I z) 2)
     (hMarkSpokes : ∀ z ∈ I ∩ H, z ∈ M → bareContacts G (univ \ H) z = 8)
@@ -50,7 +50,7 @@ theorem five_marks_xii_budget
     let delta := ∑ z ∈ W, (7 - bareContacts G (univ \ H) z)
     let sigma := ∑ z ∈ H \ (M ∪ S), (2 - bareContacts G S z)
     let tau := ∑ z ∈ M \ I, bareContacts G S z
-    6 + delta + sigma ≤ 3 * k + tau ∧ tau ≤ 5 - k ∧ k ≥ 1 := by
+    2 * M.card + delta + sigma ≤ 4 + 3 * k + tau ∧ tau ≤ M.card - k := by
   classical
   let S := I ∩ H
   let W := S \ M
@@ -109,7 +109,7 @@ theorem five_marks_xii_budget
         intro z hz
         exact hPoint z hz
       _ = _ := by simp [Nat.mul_comm]
-  have hBOcard : B.card + k = 5 := by
+  have hBOcard : B.card + k = M.card := by
     have h := card_sdiff_add_card_inter M I
     rw [inter_comm M I] at h
     have hA : A.card = (I ∩ M).card := by
@@ -121,7 +121,7 @@ theorem five_marks_xii_budget
         exact ⟨hi, hm⟩
       · rintro ⟨hi, hm⟩
         exact ⟨⟨hi, hMsub hm⟩, hm⟩
-    rw [← hA, hMsize] at h
+    rw [← hA] at h
     dsimp [k]
     omega
   have hSelectedSplit : A ∪ W = S := by
@@ -189,10 +189,58 @@ theorem five_marks_xii_budget
           exact mem_sdiff.mpr ⟨hMsub (mem_sdiff.mp hz).1, (mem_sdiff.mp hz).2⟩
         exact hOmittedMarkCap z hzY (mem_sdiff.mp hz).1
       _ = _ := by simp
-  have hBOcard' : k + B.card = 5 := by omega
-  have hArith := five_marks_xii_budget_arithmetic k B.card delta sigma tau
+  have hBOcard' : k + B.card = M.card := by omega
+  have hArith := five_marks_xii_budget_arithmetic k M.card B.card delta sigma tau
     hBOcard' hTauLe hArithmetic
-  change 6 + delta + sigma ≤ 3 * k + tau ∧ tau ≤ 5 - k ∧ k ≥ 1
-  omega
+  change 2 * M.card + delta + sigma ≤ 4 + 3 * k + tau ∧ tau ≤ M.card - k
+  exact hArith
+
+/-- Five eight-spoke marks specialize the arbitrary-mark budget and imply
+that at least one mark is selected. -/
+theorem five_marks_xii_budget
+    {I H M : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hIsize : I.card = 12) (hHsize : H.card = 14)
+    (hMsub : M ⊆ H) (hMsize : M.card = 5)
+    (hLow : ∀ z ∈ I \ H, bareDegree G z ≤ 5)
+    (hFloor : 84 ≤ ∑ z ∈ univ \ I, min (bareContacts G I z) 2)
+    (hMarkSpokes : ∀ z ∈ I ∩ H, z ∈ M → bareContacts G (univ \ H) z = 8)
+    (hNonmarkSpokes : ∀ z ∈ I ∩ H, z ∉ M → bareContacts G (univ \ H) z ≤ 7)
+    (hOmittedMarkCap : ∀ z ∈ H \ I, z ∈ M → bareContacts G (I ∩ H) z ≤ 1) :
+    let S := I ∩ H
+    let W := S \ M
+    let k := (S ∩ M).card
+    let delta := ∑ z ∈ W, (7 - bareContacts G (univ \ H) z)
+    let sigma := ∑ z ∈ H \ (M ∪ S), (2 - bareContacts G S z)
+    let tau := ∑ z ∈ M \ I, bareContacts G S z
+    6 + delta + sigma ≤ 3 * k + tau ∧ tau ≤ 5 - k ∧ k ≥ 1 := by
+  classical
+  have hGen := twelve_eight_spoke_budget_by_omitted_marks
+    hI hIsize hHsize hMsub hLow hFloor hMarkSpokes hNonmarkSpokes hOmittedMarkCap
+  dsimp only at hGen
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- The four-mark specialization has the additive deficit bound used in the
+next exact-high branch. -/
+theorem four_marks_xii_budget
+    {I H M : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hIsize : I.card = 12) (hHsize : H.card = 14)
+    (hMsub : M ⊆ H) (hMsize : M.card = 4)
+    (hLow : ∀ z ∈ I \ H, bareDegree G z ≤ 5)
+    (hFloor : 84 ≤ ∑ z ∈ univ \ I, min (bareContacts G I z) 2)
+    (hMarkSpokes : ∀ z ∈ I ∩ H, z ∈ M → bareContacts G (univ \ H) z = 8)
+    (hNonmarkSpokes : ∀ z ∈ I ∩ H, z ∉ M → bareContacts G (univ \ H) z ≤ 7)
+    (hOmittedMarkCap : ∀ z ∈ H \ I, z ∈ M → bareContacts G (I ∩ H) z ≤ 1) :
+    let S := I ∩ H
+    let W := S \ M
+    let k := (S ∩ M).card
+    let delta := ∑ z ∈ W, (7 - bareContacts G (univ \ H) z)
+    let sigma := ∑ z ∈ H \ (M ∪ S), (2 - bareContacts G S z)
+    let tau := ∑ z ∈ M \ I, bareContacts G S z
+    4 + delta + sigma ≤ 3 * k + tau ∧ tau ≤ 4 - k := by
+  classical
+  have hGen := twelve_eight_spoke_budget_by_omitted_marks
+    hI hIsize hHsize hMsub hLow hFloor hMarkSpokes hNonmarkSpokes hOmittedMarkCap
+  dsimp only at hGen
+  refine ⟨?_, ?_⟩ <;> omega
 
 end Erdos151.Order67
