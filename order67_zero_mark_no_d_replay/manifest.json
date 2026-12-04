@@ -84,6 +84,10 @@
       "full_cnf_sha256": "1b870fd866adde997b4695866c3e963179d75fe84bdda7556b2859ebd7e7d9f7",
       "cnf_variables": 416,
       "cnf_clauses": 461,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeSixArchivePath.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h6_archive_path_seven_excluded"
+      },
       "reduced": true,
       "artifacts": [
         {
@@ -142,6 +146,10 @@
       "full_cnf_sha256": "2f3bbd353e3c2354d993613ce8ca6d2c9bb793983070f35170fd7371c314a453",
       "cnf_variables": 4096,
       "cnf_clauses": 20394,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeSixArchiveAllCycle.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h6_archive_all_cycle_excluded"
+      },
       "reduced": true,
       "artifacts": [
         {
@@ -200,6 +208,10 @@
       "full_cnf_sha256": "3d8c2b37fd6a3bbb328afd61bae51d3fc3007584d8ede365bd207c0b40f964ac",
       "cnf_variables": 17530,
       "cnf_clauses": 39063,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeSixArchiveMiddle.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h6_archive_middle_excluded"
+      },
       "reduced": false,
       "artifacts": [
         {
@@ -258,6 +270,10 @@
       "full_cnf_sha256": "5449513dcc8d260f3d0fedd5ef62e75ea1f7b281f9cff42b512ac2939db037f2",
       "cnf_variables": 384,
       "cnf_clauses": 358,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeSixArchivePath.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h6_archive_path_six_excluded"
+      },
       "reduced": true,
       "artifacts": [
         {
@@ -316,6 +332,10 @@
       "full_cnf_sha256": "de725726aaacf56055dd9906dacf35f7c3a7a1c796374b4f8deaf6c90dd3bc64",
       "cnf_variables": 429,
       "cnf_clauses": 373,
+      "lean_ambient_exclusion": {
+        "file": "Order67ZeroMarkDegreeSixArchiveCycle.lean",
+        "theorem": "Erdos151.Order67.zero_mark_h6_archive_cycle_excluded"
+      },
       "reduced": true,
       "artifacts": [
         {

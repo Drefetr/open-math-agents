@@ -76,8 +76,55 @@ theorem compulsory_partners_le_discard_and_retained_budgets
   have hSplit := card_sdiff_add_card_inter W K
   omega
 
-/-- A two-swap terminal has two disjoint replacement pairs. A zero-excess
-receiver containing its center must miss an entrant from each pair. -/
+/-- Every pair of a saturated terminal must have an entrant outside a
+zero-excess receiver that contains the center. These entrants are distinct. -/
+theorem saturated_receiver_missing_ge_moves
+    {I K H R : Finset (Fin n)} {x : Fin n} {m : Nat}
+    (hChain : OrdinaryEnlargementChain G I K m)
+    (hGain : (K ∩ H).card = (I ∩ H).card + 2 * m)
+    (hOld : ∀ l ∈ I, Bare G x l) (hx : x ∈ R ∩ H) (hxNew : x ∉ K \ I)
+    (hGood : ∀ z ∈ K \ I, ∀ l ∉ H, G.Adj z l → Bare G z l)
+    (hInd : G.IsIndepSet R)
+    (hZero : (∑ l ∈ (univ \ H) \ R, (bareContacts G R l - 2)) = 0) :
+    m ≤ ((K \ I) \ R).card := by
+  classical
+  obtain ⟨hKeep, hDiscard, hAllHigh⟩ := enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain
+  obtain ⟨pair, hPair, hUnique⟩ := ordinary_saturated_terminal_pairing hChain hGain
+  have hMissing (l : ↥(I \ K)) : ∃ z ∈ pair l, z ∉ R := by
+    by_contra hNone
+    push Not at hNone
+    obtain ⟨hCard, hNew, hAdj⟩ := hPair l l.property
+    have hl := mem_sdiff.mp l.property
+    have hLow : l.val ∉ H := fun he => hl.2 (hKeep (mem_inter.mpr ⟨hl.1, he⟩))
+    apply zero_omitted_low_excess_excludes_three_mask_contacts (T := insert x (pair l)) hInd hZero hLow
+    · intro z hz
+      rcases mem_insert.mp hz with rfl | hz
+      · exact hx
+      · exact mem_inter.mpr ⟨hNone z hz, hAllHigh (hNew hz)⟩
+    · intro z hz
+      rcases mem_insert.mp hz with rfl | hz
+      · exact mem_bareHighMask.mpr ⟨(mem_inter.mp hx).2, compulsory_budget_bare_reverse (hOld l hl.1)⟩
+      · exact mem_bareHighMask.mpr ⟨hAllHigh (hNew hz),
+          compulsory_budget_bare_reverse (hGood z (hNew hz) l hLow (hAdj z hz))⟩
+    · rw [card_insert_of_notMem (fun hz => hxNew (hNew hz)), hCard]
+  choose miss hMissPair hMissR using hMissing
+  have hMissNew (l : ↥(I \ K)) : miss l ∈ K \ I := (hPair l l.property).2.1 (hMissPair l)
+  have hInj : Function.Injective miss := by
+    intro a b hab
+    apply Subtype.ext
+    exact (hUnique (miss a) (hMissNew a)).unique
+      ⟨a.property, hMissPair a⟩ ⟨b.property, hab.symm ▸ hMissPair b⟩
+  have hSubset : (I \ K).attach.image miss ⊆ (K \ I) \ R := by
+    intro z hz
+    obtain ⟨l, _, rfl⟩ := mem_image.mp hz
+    exact mem_sdiff.mpr ⟨hMissNew l, hMissR l⟩
+  calc
+    m = ((I \ K).attach.image miss).card := by
+      rw [card_image_of_injective _ hInj, card_attach, hDiscard]
+    _ ≤ _ := card_le_card hSubset
+
+/-- A two-swap terminal has two disjoint replacement pairs. Its center
+cannot belong to a zero-excess receiver that misses at most one entrant. -/
 theorem saturated_two_swap_receiver_must_miss_two
     {I K H R : Finset (Fin n)} {x y : Fin n}
     (hChain : OrdinaryEnlargementChain G I K 2)
@@ -87,38 +134,12 @@ theorem saturated_two_swap_receiver_must_miss_two
     (hGood : ∀ z ∈ K \ I, ∀ l ∉ H, G.Adj z l → Bare G z l)
     (hInd : G.IsIndepSet R)
     (hZero : (∑ l ∈ (univ \ H) \ R, (bareContacts G R l - 2)) = 0) : False := by
-  classical
-  obtain ⟨a, b, haH, hbH, hab, hDiscard, P, Q, hpCard, hqCard, hDisjoint, hNew, hpAdj, hqAdj⟩ :=
-    ordinary_saturated_two_swap_pairs hChain hGain
-  have hAllHigh := (enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain).2.2
-  have hPairImpossible {l : Fin n} {W : Finset (Fin n)} (hl : l ∈ I) (hlH : l ∉ H)
-      (hW : W ⊆ K \ I) (hCard : W.card = 2) (hAdj : ∀ z ∈ W, G.Adj z l)
-      (hSelected : W ⊆ R) : False := by
-    apply zero_omitted_low_excess_excludes_three_mask_contacts (T := insert x W) hInd hZero hlH
-    · intro z hz
-      rcases mem_insert.mp hz with rfl | hz
-      · exact hx
-      · exact mem_inter.mpr ⟨hSelected hz, hAllHigh (hW hz)⟩
-    · intro z hz
-      rcases mem_insert.mp hz with rfl | hz
-      · exact mem_bareHighMask.mpr ⟨(mem_inter.mp hx).2, compulsory_budget_bare_reverse (hOld l hl)⟩
-      · exact mem_bareHighMask.mpr ⟨hAllHigh (hW hz),
-          compulsory_budget_bare_reverse (hGood z (hW hz) l hlH (hAdj z hz))⟩
-    · rw [card_insert_of_notMem (fun hz => hxNew (hW hz)), hCard]
-  have hpSub : P ⊆ K \ I := hNew ▸ subset_union_left
-  have hqSub : Q ⊆ K \ I := hNew ▸ subset_union_right
-  have haI : a ∈ I := (mem_sdiff.mp (show a ∈ I \ K by simp [hDiscard])).1
-  have hbI : b ∈ I := (mem_sdiff.mp (show b ∈ I \ K by simp [hDiscard])).1
-  by_cases hyP : y ∈ P
-  · apply hPairImpossible hbI hbH hqSub hqCard hqAdj
-    intro z hz
-    by_contra hzR
-    have hzY := hMiss z (hqSub hz) hzR
-    exact disjoint_left.mp hDisjoint hyP (hzY ▸ hz)
-  · apply hPairImpossible haI haH hpSub hpCard hpAdj
-    intro z hz
-    by_contra hzR
-    have hzY := hMiss z (hpSub hz) hzR
-    exact hyP (hzY ▸ hz)
+  have hCount := saturated_receiver_missing_ge_moves hChain hGain hOld hx hxNew hGood hInd hZero
+  have hCap : ((K \ I) \ R).card ≤ 1 := by
+    calc
+      _ ≤ ({y} : Finset (Fin n)).card := card_le_card fun z hz =>
+        mem_singleton.mpr (hMiss z (mem_sdiff.mp hz).1 (mem_sdiff.mp hz).2)
+      _ = 1 := card_singleton _
+  omega
 
 end Erdos151.Order67

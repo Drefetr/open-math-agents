@@ -23,6 +23,58 @@ theorem degreeSix_zero_excess_of_slack_zero {L : DegreeSixLabel} (h : DegreeSixA
   rw [hSupport, hSlack] at hCost
   omega
 
+/-- Project the distinct missed entrants from a saturated swap chain to
+the label sets of a zero-excess receiver. -/
+theorem degreeSix_zero_receiver_requires_missed_entrants {L : DegreeSixLabel}
+    (h : DegreeSixAmbient G e L)
+    (hCaps : ∀ i, L.grade i ≤ 10 ∧ L.spokes i ≤ 8 ∧ L.grade i ≤ 8 + (8 - L.spokes i))
+    {x : Fin 14} {m : Nat} {K R : Finset (Fin n)} {S T : Finset (Fin 14)}
+    (hIndR : G.IsIndepSet R) (hChain : OrdinaryEnlargementChain G (bareNeighborhood G (e x)) K m)
+    (hS : highLabels e K = S) (hT : highLabels e R = T)
+    (hWidth : S.card = (L.neighbors x).card + 2 * m) (hxS : x ∉ S) (hxT : x ∈ T)
+    (hData : ∀ i ∈ S, i ∉ L.neighbors x → L.grade i = 9 ∧ (L.neighbors i).card ≤ 3)
+    (hZero : (∑ l ∈ (univ \ univ.map e) \ R, (bareContacts G R l - 2)) = 0) :
+    m ≤ ((S \ L.neighbors x) \ T).card := by
+  classical
+  let H := (univ : Finset (Fin 14)).map e
+  let I := bareNeighborhood G (e x)
+  have hGain : (K ∩ H).card = (I ∩ H).card + 2 * m := by
+    rw [← highLabels_map, card_map, hS, h.oldHigh]
+    exact hWidth
+  have hNew := (enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain).2.2
+  have hCenterR : e x ∈ R := (mem_highLabels e R x).mp (hT.symm ▸ hxT)
+  have hCenterNew : e x ∉ K \ I := fun hxNew =>
+    hxS (hS ▸ (mem_highLabels e K x).mpr (mem_sdiff.mp hxNew).1)
+  have hGood (z : Fin n) (hz : z ∈ K \ I) (l : Fin n) (hl : l ∉ H) (hAdj : G.Adj z l) :
+      Bare G z l := by
+    obtain ⟨i, _, rfl⟩ := mem_map.mp (hNew hz)
+    obtain ⟨hiK, hiI⟩ := mem_sdiff.mp hz
+    obtain ⟨hiNine, hiWidth⟩ := hData i (hS ▸ (mem_highLabels e K i).mpr hiK)
+      (fun hi => hiI ((h.old x i).mpr hi))
+    exact h.nineLowGood hCaps i hiNine hiWidth l hl hAdj
+  have hCount := saturated_receiver_missing_ge_moves hChain hGain
+    (fun l hl => (mem_filter.mp hl).2)
+    (mem_inter.mpr ⟨hCenterR, mem_map.mpr ⟨x, mem_univ _, rfl⟩⟩)
+    hCenterNew hGood hIndR hZero
+  have hMap : ((K \ I) \ R) = ((S \ L.neighbors x) \ T).map e := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨hzNew, hzR⟩ := mem_sdiff.mp hz
+      obtain ⟨i, _, rfl⟩ := mem_map.mp (hNew hzNew)
+      obtain ⟨hiK, hiI⟩ := mem_sdiff.mp hzNew
+      exact mem_map.mpr ⟨i, mem_sdiff.mpr ⟨mem_sdiff.mpr
+        ⟨hS ▸ (mem_highLabels e K i).mpr hiK, fun hi => hiI ((h.old x i).mpr hi)⟩,
+        fun hi => hzR ((mem_highLabels e R i).mp (hT.symm ▸ hi))⟩, rfl⟩
+    · intro hz
+      obtain ⟨i, hi, rfl⟩ := mem_map.mp hz
+      obtain ⟨hiS, hiT⟩ := mem_sdiff.mp hi
+      obtain ⟨hiKS, hiIS⟩ := mem_sdiff.mp hiS
+      exact mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨(mem_highLabels e K i).mp (hS.symm ▸ hiKS),
+        fun hi => hiIS ((h.old x i).mp hi)⟩, fun hi => hiT (hT ▸ (mem_highLabels e R i).mpr hi)⟩
+  rw [hMap, card_map] at hCount
+  exact hCount
+
 /-- The old center and all but one entrant of a saturated XI cannot be in
 a receiver with zero omitted-low excess. -/
 theorem degreeSix_zero_receiver_blocks_saturated_terminal {L : DegreeSixLabel}
@@ -34,29 +86,16 @@ theorem degreeSix_zero_receiver_blocks_saturated_terminal {L : DegreeSixLabel}
     (hWidth : S.card = (L.neighbors x).card + 4) (hxS : x ∉ S) (hxT : x ∈ T)
     (hData : ∀ i ∈ S, i ∉ L.neighbors x → (i ∉ T → i = y) ∧ L.grade i = 9 ∧ (L.neighbors i).card ≤ 3)
     (hZero : (∑ l ∈ (univ \ univ.map e) \ R, (bareContacts G R l - 2)) = 0) : False := by
-  classical
-  let H := (univ : Finset (Fin 14)).map e
-  let I := bareNeighborhood G (e x)
-  have hGain : (K ∩ H).card = (I ∩ H).card + 4 := by
-    rw [← highLabels_map, card_map, hS, h.oldHigh]
-    exact hWidth
-  have hNew := (enlargement_chain_of_full_high_gain hChain.toEnlargementChain hGain).2.2
-  have hEntrantLabels (i : Fin 14) (hi : e i ∈ K \ I) := hData i
-    (hS ▸ (mem_highLabels e K i).mpr (mem_sdiff.mp hi).1)
-    (fun ho => (mem_sdiff.mp hi).2 ((h.old x i).mpr ho))
-  have hCenterR : e x ∈ R := (mem_highLabels e R x).mp (hT.symm ▸ hxT)
-  apply saturated_two_swap_receiver_must_miss_two (y := e y) hChain hGain
-    (fun l hl => (mem_filter.mp hl).2) (mem_inter.mpr ⟨hCenterR, mem_map.mpr ⟨x, mem_univ _, rfl⟩⟩) ?_ ?_ ?_ hIndR hZero
-  · intro hxNew
-    have hx := (mem_highLabels e K x).mpr (mem_sdiff.mp hxNew).1
-    exact hxS (hS ▸ hx)
-  · intro z hz hzR
-    obtain ⟨i, _, rfl⟩ := mem_map.mp (hNew hz)
-    have hiT : i ∉ T := fun hi => hzR ((mem_highLabels e R i).mp (hT.symm ▸ hi))
-    exact congrArg e ((hEntrantLabels i hz).1 hiT)
-  · intro z hz l hlH hAdj
-    obtain ⟨i, _, rfl⟩ := mem_map.mp (hNew hz)
-    exact h.nineLowGood hCaps i (hEntrantLabels i hz).2.1 (hEntrantLabels i hz).2.2 l hlH hAdj
+  have hCount := degreeSix_zero_receiver_requires_missed_entrants h hCaps hIndR hChain hS hT
+    hWidth hxS hxT (fun i hi hOld => (hData i hi hOld).2) hZero
+  have hCap : ((S \ L.neighbors x) \ T).card ≤ 1 := by
+    calc
+      _ ≤ ({y} : Finset (Fin 14)).card := card_le_card fun i hi => by
+        obtain ⟨hiNew, hiT⟩ := mem_sdiff.mp hi
+        obtain ⟨hiS, hiOld⟩ := mem_sdiff.mp hiNew
+        exact mem_singleton.mpr ((hData i hiS hiOld).1 hiT)
+      _ = 1 := card_singleton _
+  omega
 
 /-- A source with a two-swap terminal cannot have more compulsory partners
 in a zero-excess receiver than its discard count plus retained budget. -/
