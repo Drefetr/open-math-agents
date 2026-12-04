@@ -207,7 +207,7 @@ theorem paired_r_low_good
     (hNoT : ∀ z ∈ H \ M, bareDegree G z = 10 → bareContacts G (univ \ H) z ≤ 6)
     (hMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
     (hSelected : ∀ K : Finset (Fin n), G.IsIndepSet K → ((K ∩ H) ∩ M).card ≤ 1)
-    (hFloor : ∀ K : Finset (Fin n), OrdinaryLocal G K →
+    (hFloor : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
       (K.card = 10 → 63 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) ∧
       (K.card = 11 → 74 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) ∧
       (K.card = 12 → 84 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2)) :
@@ -258,7 +258,7 @@ theorem paired_r_low_good
   have hKLow : (K \ H).card = 9 + (k + 1) - S.card := by omega
   have hF : (if k + 1 = 1 then 63 else if k + 1 = 2 then 74 else 84) ≤
       ∑ z ∈ univ \ K, min (bareContacts G K z) 2 := by
-    obtain ⟨h10, h11, h12⟩ := hFloor K hLocal
+    obtain ⟨h10, h11, h12⟩ := hFloor K hInd hLocal
     have hk : k = 0 ∨ k = 1 ∨ k = 2 := by omega
     rcases hk with rfl | rfl | rfl
     · simpa using h10 (by omega)

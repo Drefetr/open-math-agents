@@ -23,7 +23,8 @@ theorem paired_eight_spoke_highs_impossible
     (hNonmark : ∀ z ∈ H \ {a, b}, bareContacts G (univ \ H) z ≤ 7)
     (hTen : ∃ z ∈ H \ {a, b}, bareDegree G z = 10)
     (hIndMax : ∀ K : Finset (Fin n), G.IsIndepSet K → K.card ≤ 12)
-    (hLocalFloor : ∀ K : Finset (Fin n), OrdinaryLocal G K → ∀ j : Nat, K.card = 9 + j →
+    (hLocalFloor : ∀ K : Finset (Fin n), G.IsIndepSet K → OrdinaryLocal G K →
+      ∀ j : Nat, K.card = 9 + j →
       pairedLeafFloor j ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) : False := by
   classical
   let M : Finset (Fin n) := {a, b}
@@ -94,17 +95,17 @@ theorem paired_eight_spoke_highs_impossible
     · exact (hK hxK hyK hPair.1.ne hPair.1).elim
     · exact (hK hyK hxK hPair.1.ne hPair.1).elim
     · rfl
-  have hTenFloors (K : Finset (Fin n)) (hK : OrdinaryLocal G K) :
+  have hTenFloors (K : Finset (Fin n)) (hInd : G.IsIndepSet K) (hK : OrdinaryLocal G K) :
       (K.card = 10 → 63 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) ∧
       (K.card = 11 → 74 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) ∧
       (K.card = 12 → 84 ≤ ∑ z ∈ univ \ K, min (bareContacts G K z) 2) := by
     refine ⟨?_, ?_, ?_⟩
     · intro h
-      exact hLocalFloor K hK 1 h
+      exact hLocalFloor K hInd hK 1 h
     · intro h
-      exact hLocalFloor K hK 2 h
+      exact hLocalFloor K hInd hK 2 h
     · intro h
-      exact hLocalFloor K hK 3 h
+      exact hLocalFloor K hInd hK 3 h
   have hNoTenSeven : ∀ z ∈ H \ M, bareDegree G z = 10 →
       bareContacts G (univ \ H) z ≤ 6 := by
     intro z hz hzTen
@@ -116,7 +117,7 @@ theorem paired_eight_spoke_highs_impossible
       hH hMCard.le hMSub (mem_sdiff.mp hz).1 (mem_sdiff.mp hz).2
       ((hNSize z).trans hzTen) ((hNLow z).trans hzSpokes) (hNOld z)
       hChain hK (hIndMax K hK) hLow hHigh (fun x hx => (hMarkGrade x hx).le)
-      hMarkHigh hSpokes hNonmark (hTenFloors K hLocal)
+      hMarkHigh hSpokes hNonmark (hTenFloors K hK hLocal)
     obtain ⟨_, _, _, _, hChosen, _, _⟩ := hRank
     have hBound := hSelected K hK
     omega
@@ -132,10 +133,10 @@ theorem paired_eight_spoke_highs_impossible
     · have hWidth : (N z ∩ H).card ≤ 4 := by omega
       apply paired_d_low_good (mem_sdiff.mp hz).1 ((hNSize z).trans hGrade)
         hWidth hOld hHigh hLow hIndMax
-      intro K _ hLocal hSize
+      intro K hInd hLocal hSize
       rcases hSize with hXI | hXII
-      · simpa [hXI, pairedLeafFloor] using hLocalFloor K hLocal 2 hXI
-      · simpa [hXII, pairedLeafFloor] using hLocalFloor K hLocal 3 hXII
+      · simpa [hXI, pairedLeafFloor] using hLocalFloor K hInd hLocal 2 hXI
+      · simpa [hXII, pairedLeafFloor] using hLocalFloor K hInd hLocal 3 hXII
     · have hWidth : (N z ∩ H).card = 2 := by omega
       exact paired_r_low_good hH hMCard hMSub hz ((hNSize z).trans hGrade)
         hWidth hOld hHigh hLow hMarkGrade hMarkHigh hSpokes hNonmark hNoTenSeven
@@ -147,7 +148,7 @@ theorem paired_eight_spoke_highs_impossible
     exact paired_d_terminal_impossible hH hMCard hMSub (mem_sdiff.mp hz).1 (mem_sdiff.mp hz).2
       ((hNSize z).trans hzTen) ((hNLow z).trans hzSpokes) (hNOld z)
       hChain hK (hIndMax K hK) hLow hHigh hMarkHigh hSpokes hAll
-      (hSelected K hK) (hTenFloors K hLocal)
+      (hSelected K hK) (hTenFloors K hK hLocal)
   obtain ⟨K, m, hK, hKLocal, hKChain⟩ := exists_ordinary_local_after_adjacency_enlargements (hNInd a)
   obtain ⟨L, k, hL, hLLocal, hLChain⟩ := exists_ordinary_local_after_adjacency_enlargements (hNInd b)
   have hNineA := (hNSize a).trans (hMarkGrade a haM)
@@ -160,6 +161,6 @@ theorem paired_eight_spoke_highs_impossible
     (hNOld a) (hNOld b) hKChain hLChain hK hL (hIndMax K hK) (hIndMax L hL)
     hLow hHigh (hMarkGrade a haM) (hMarkGrade b hbM) hSpokes hNonmark
     hNoTenSeven hNoMarkContact hTen hNoSixSpokeCore hLowGood
-    (hLocalFloor K hKLocal m hSizeK) (hLocalFloor L hLLocal k hSizeL)
+    (hLocalFloor K hK hKLocal m hSizeK) (hLocalFloor L hL hLLocal k hSizeL)
 
 end Erdos151.Order67
