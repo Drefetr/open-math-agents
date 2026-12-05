@@ -25,7 +25,7 @@ private theorem support_eq (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) (x :
 
 private theorem residue_eq (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) :
     ((univ \ I).filter fun x => support G I x = ∅) = residue (G := G) I := by
-  unfold residue
+  unfold Erdos151.Order67.TwelveAnchorFloor.residue
   exact Finset.filter_congr fun x _ => by rw [support_eq]
 
 private theorem effective_eq (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) :
