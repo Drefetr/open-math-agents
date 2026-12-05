@@ -32,6 +32,34 @@ $$2W+q+(p-2)+2(a-k-1)\le 10r+22+3j+k$$
 
 and excludes all local stopping ranks up to eleven. With at least seven isolates, at most four other highs can contribute bare high crossings. If the row selects $s$ such highs and omits $y$, the crossing gain satisfies $2s+y\min(2,s)\le3s+2$. It gives effective caps at most 48, 60, and 72 at nine, ten, and eleven. The initial eight is nonlocal because the center contributes at least six units of excess against the ordinary allowance of two. Hence no eight-spoke high exists. [Few isolates](Order67ElevenHighTwelveSmallEightTerminal.lean) · [Many isolates](Order67ElevenHighTwelveIsolatedRows.lean) · [Checked seven-spoke cap](Order67ElevenHighElevenEightExit.lean)
 
+## The grade-ten bounds at seven spokes
+
+With $c\le7$, a maximum eleven-set requires a seven-spoke high. At any bare grade-eleven neighborhood the marked cap gives $c\le3$. Starting from full bare neighborhoods excludes grade ten with six or seven spokes and grade nine with seven spokes, giving $b+c\le15$. At grade eleven, the other omitted highs cannot get enough crossings if the center has two or three spokes. With one spoke the bare high graph is a spanning star. The star excludes every independent nine-set with at most two highs by following its enlargement chain. A seven-spoke leaf and its bare high neighbor give an eight-set whose possible enlargements have at most two highs, so it would be ordinary local. Its centered excess contradicts the local rank-eight allowance. This leaves $b\le10$. [Seven-spoke grade bounds](Order67ElevenHighElevenSevenGrades.lean)
+
+The combined bound with $s=15$ rules out $(10,5)$ from its full bare neighborhood. Every maximum eleven-set has width at least six, so no grade-ten high belongs to one. The marked cap at a maximum eleven-set then requires at least three selected seven-spoke highs. [Maximum rows](Order67ElevenHighElevenSevenRows.lean)
+
+A grade-ten high with four spokes has a local bare ten. The six chosen highs have grade at most nine, since two grade-ten highs cannot share a bare edge when each has at least six bare high neighbors. The raw and marked caps force a chosen $(9,6)$ high. A bare neighbor of grade ten at a $(9,6)$ high forces a second such neighbor. This follows by comparing the bare rank-nine floor with its possible equality successor at rank ten. At the four-spoke grade-ten neighborhood, the raw excess allows just one other grade-ten high, which must also have four spokes. The two centers' contact bounds require a seven-spoke high in each bare neighborhood, yet the second center has no seven-spoke neighbor. Thus grade ten has at most three spokes. [Four-spoke exclusion](Order67ElevenHighElevenNoFourSpokeTen.lean)
+
+If there were two grade-ten highs, their bare high neighborhoods would each contain at least seven of the other nine highs. The two neighborhoods would share at least five vertices, none seven-spoke. A maximum eleven-set has at most three chosen highs below seven spokes by its marked deficit cap, so it would have width $j\le7$. Its raw sum is at most $58+3j$. The two omitted grade-ten centers get at least $2j-4$ bare contacts from its high anchors, losing at least $2j-8$ in excess. Hence its effective sum is at most $66+j\le73$. There is at most one grade-ten high. [Grade-ten uniqueness](Order67ElevenHighElevenTenUnique.lean)
+
+## Closing the last retained-low chain
+
+A $(9,6)$ high would have a bare nine that fails the local floor. Its chain could end only at a ten-set with five highs, all with $b+c=15$. Its raw and marked bounds require four $(9,6)$ highs and one $(8,7)$ high, with all centered excess at the original hub. The four selected $(9,6)$ highs send twelve bare high contacts to omitted highs. The hub takes three. Each of the five other omissions takes at most two, and at least two of them are seven-spoke highs, which can take only one each. This gives at most eleven contacts and excludes $(9,6)$. [Grade-nine exclusion](Order67ElevenHighElevenNoNineSix.lean)
+
+Fix a seven-spoke high and let $C$ be its bare low seven. If $C$ cannot enlarge inside the lows, induced locality and clique private fibers force every anchor to have twelve ordinary low neighbors and only the hub as a high neighbor. Two nonadjacent highs distinct from the hub can then join $C$, giving a nine-set of width two that retains all seven spokes. Its possible local terminals at ranks nine, ten and eleven each fail their floor. Thus the low seven enlarges to a low eight retaining at least six spokes. [Low-seven enlargement](Order67ElevenHighElevenLowSeven.lean)
+
+Start the final chain at this low eight. The ordinary excess excludes a local eight. At rank nine, width at most two, at most one grade-ten high, and centered excess at least three give an effective cap of 51. At rank ten, all chosen highs satisfy $2b+c\le23$ after the exclusions of high-spoke grade ten and $(9,6)$. Combining twice the raw cap with the marked cap gives
+
+$$3W+q+2(p-2)\le15r+22+6j.$$
+
+With $q,p\ge4$ and $j\le4$, the rank-ten floor would give $197\le196$. At rank eleven, retaining at least three spokes forces all chosen highs to have seven spokes. Their bare degrees are at most eight, giving a raw cap of 73. This completes the contradiction. [Final chain](Order67ElevenHighElevenSevenExit.lean)
+
+## Full Lean replay
+
+The public theorem is `Erdos151.Order67.transversal_le_53_of_eleven_highs_of_independence_eleven`. Its Lean 4.33.1 axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. The final source has SHA-256 `65630072fc4b22ac5c70c1c262095294d84be3c4868dc471bb5c25ee70e338e6` over UTF-8 with LF endings. [Full graph theorem](Order67ElevenHighElevenComplete.lean)
+
+After the initial reduction modules, build `NoFourSpokeTen`, `NoNineSix`, `TenUnique`, `LowSeven`, `SevenExit`, and `Complete`. Each has prefix `Order67ElevenHighEleven`.
+
 Lean also checks that with $c\le7$ every high has $b\le10$ and $b+c\le15$. A grade-ten high then has at most four spokes and cannot belong to a maximum eleven-set. Every maximum eleven-set selects at least six highs, and there are at least three seven-spoke highs. The low graph has independence at most eight. [Checked grade bounds](Order67ElevenHighElevenSevenGrades.lean) · [Checked maximum-row bounds](Order67ElevenHighElevenSevenRows.lean)
 
 The replay uses Lean 4.33.1 and the pinned Mathlib. The seven-spoke theorem and the grade and maximum-row bounds use only the standard Lean axioms. After the shared independence-twelve packing modules, build the modules ending in Initial, Isolation, EightGrades, EightExit, SevenGrades, and SevenRows, all with prefix Order67ElevenHighEleven. [Toolchain pins](Erdos%20151%20Research%20Results.md)
