@@ -78,8 +78,8 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos151_erdos_151_variants_cliqueFree
   intro boundary extract excluded G hK4 _ _ hNo14
   dsimp only
   intro I hI hLocal hSize
-  by_contra! hLow
-  have h51 := Nat.le_of_lt_succ hLow
+  by_contra hLow
+  have h51 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hLow)
   obtain ⟨hOrder, hEdges⟩ := boundary G hK4 hNo14 I hI hSize hLocal h51
   obtain ⟨i, ⟨x, hCover⟩ | hCover⟩ := extract G hK4 hNo14 I hI hSize hLocal h51 hOrder hEdges
   · exact (excluded i).1 x hCover
