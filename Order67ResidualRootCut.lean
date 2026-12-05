@@ -448,6 +448,33 @@ private def lookupDomains (options : Array (List Nat)) (widths selected : List N
     List (Nat × List Nat) :=
   selected.map fun i => (i, options[widths[i]?.getD 0]?.getD [])
 
+/-- Run the same width-domain search with a caller-supplied pair predicate. -/
+def residualRootSelectedRowsSearch (options : Array (List Nat)) (widths selected : List Nat)
+    (pairOK : Nat → Nat → Nat → Nat → Bool) (accept : (Nat → Nat) → Bool) : Bool :=
+  sizedSearchWith pairOK accept selected.length (lookupDomains options widths selected) (fun _ => 0)
+
+/-- Any genuine assignment on the selected rows is explored if it satisfies
+the supplied domain, pair, and leaf tests. -/
+theorem residual_root_selected_rows_search_complete {options : Array (List Nat)}
+    {widths selected : List Nat} {pairOK : Nat → Nat → Nat → Nat → Bool}
+    {accept : (Nat → Nat) → Bool} (masks : Nat → Nat) (hDistinct : selected.Nodup)
+    (hDomain : ∀ i ∈ selected, masks i ∈ options[widths[i]?.getD 0]?.getD [])
+    (hPair : ∀ i ∈ selected, ∀ j ∈ selected, i ≠ j → pairOK i j (masks i) (masks j) = true)
+    (hAccept : ∀ result, (∀ i ∈ selected, result i = masks i) → accept result = true) :
+    residualRootSelectedRowsSearch options widths selected pairOK accept = true := by
+  have hFirst : (lookupDomains options widths selected).map Prod.fst = selected := by
+    simp [lookupDomains, List.map_map, Function.comp_def]
+  unfold residualRootSelectedRowsSearch
+  apply sizedSearchWith_complete (masks := masks)
+  · simp [lookupDomains]
+  · simpa only [hFirst] using hDistinct
+  · intro row hr
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hr
+    exact hDomain i hi
+  · simpa only [hFirst] using hPair
+  · intro result hSame _
+    exact hAccept result (by simpa only [hFirst] using hSame)
+
 def residualRootSizedCutCandidateWithOptions (neighbors : Array Nat) (common touching : Nat)
     (options : Array (List Nat)) (widths selected : List Nat) (accept : (Nat → Nat) → Bool) : Bool :=
   sizedSearchWith (packedPair neighbors common touching) accept selected.length
@@ -506,6 +533,37 @@ def residualRootOptionsBucketCoverage (options : Array (List Nat)) (widths selec
   | [] => false
   | i :: _ => (options[widths[i]?.getD 0]?.getD []).all fun m =>
       buckets.any fun bucket => bucket.contains m
+
+/-- Search the selected rows with the first domain restricted to one checked bucket. -/
+def residualRootSelectedRowsBucket (options : Array (List Nat)) (widths selected : List Nat)
+    (pairOK : Nat → Nat → Nat → Nat → Bool) (accept : (Nat → Nat) → Bool) (bucket : List Nat) : Bool :=
+  match lookupDomains options widths selected with
+  | [] => false
+  | (i, domain) :: rest => sizedSearchWith pairOK accept selected.length
+      ((i, domain.filter bucket.contains) :: rest) (fun _ => 0)
+
+theorem residual_root_selected_rows_excluded_by_buckets {options : Array (List Nat)} {widths selected : List Nat}
+    {pairOK : Nat → Nat → Nat → Nat → Bool} {accept : (Nat → Nat) → Bool} {buckets : List (List Nat)}
+    (hCover : residualRootOptionsBucketCoverage options widths selected buckets = true)
+    (hBuckets : ∀ bucket ∈ buckets, residualRootSelectedRowsBucket options widths selected pairOK accept bucket = false) :
+    residualRootSelectedRowsSearch options widths selected pairOK accept = false := by
+  apply Bool.eq_false_iff.mpr
+  intro hFound
+  cases selected with
+  | nil => simp [residualRootOptionsBucketCoverage] at hCover
+  | cons i rest =>
+      simp only [residualRootSelectedRowsSearch, lookupDomains, List.map_cons,
+        List.length_cons, sizedSearchWith, List.any_eq_true] at hFound
+      obtain ⟨m, hm, hSearch⟩ := hFound
+      simp only [residualRootOptionsBucketCoverage] at hCover
+      obtain ⟨bucket, hb, hmBucket⟩ := List.any_eq_true.mp (List.all_eq_true.mp hCover m hm)
+      have hRejected := hBuckets bucket hb
+      have hAccepted : residualRootSelectedRowsBucket options widths (i :: rest) pairOK accept bucket = true := by
+        simp only [residualRootSelectedRowsBucket, lookupDomains, List.map_cons,
+          List.length_cons, sizedSearchWith, List.any_eq_true]
+        exact ⟨m, List.mem_filter.mpr ⟨hm, hmBucket⟩, hSearch⟩
+      rw [hAccepted] at hRejected
+      contradiction
 
 theorem residual_root_sized_cut_options_excluded_by_buckets {neighbors : Array Nat}
     {common touching : Nat} {options : Array (List Nat)} {widths selected : List Nat}
