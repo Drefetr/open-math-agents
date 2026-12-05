@@ -12,10 +12,14 @@ If a maximum nine-set of high width $j$ retains $r\ge2$ bare neighbors at a hub,
 
 With bare degree at most seven, the first private-fiber count gives $c\le3$ at each grade-seven high. A second count gives $c\le2$. The raw and marked budgets then bound the excess of every independent nine-set by two. The checked grade-seven criterion excludes every remaining grade-seven high, and the shared all-six theorem gives the contradiction. [First spoke reduction](Order67TwelveHighNineGradeSevenSmall.lean) · [Grade-seven contradiction](Order67TwelveHighNineGradeSeven.lean)
 
+## Independence ten
+
+The checked low-independence bound gives $c\le8$. At exactly twelve highs, a seven-spoke high has $b\le8$, and a high of bare degree nine with six spokes has a pure ordinary neighborhood. In a maximum ten-set of high width at most four retaining at least six bare low neighbors of an omitted high, at most one selected high can have a nonbare ordinary edge. [Checked foundation](Order67TwelveHighTenInitialFoundation.lean) · [Checked retained rows](Order67TwelveHighTenInitialRows.lean)
+
 ## Initial upper-rank reductions
 
 Assuming the eight-spoke cap, Lean checks that a grade-thirteen high has at most three spokes and a grade-twelve high has at most five. At independence thirteen every maximum independent set contains at least six eight-spoke highs. A local eleven-set of high width at most four cannot retain seven bare neighbors at a hub. [Checked upper-rank reductions](Order67TwelveHighUpperInitial.lean)
 
 ## Lean replay
 
-Use Lean 4.33.1 and the pinned Mathlib with the order-67 packing floors on `LEAN_PATH`. Build `Order67ElevenHighNineGradeEightBudget` before `Order67TwelveHighNineGradeEight`, and `Order67TwelveHighNineGradeSevenSmall` before `Order67TwelveHighNineGradeSeven`. Then build `Order67TwelveHighNineComplete`. The upper-rank module `Order67TwelveHighUpperInitial` uses the separate shared upper-grade bounds. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>)
+Use Lean 4.33.1 and the pinned Mathlib with the order-67 packing floors on `LEAN_PATH`. Build `Order67ElevenHighNineGradeEightBudget` before `Order67TwelveHighNineGradeEight`, and `Order67TwelveHighNineGradeSevenSmall` before `Order67TwelveHighNineGradeSeven`. Then build `Order67TwelveHighNineComplete`. For independence ten build `Order67TwelveHighTenInitialFoundation` before `Order67TwelveHighTenInitialRows`. The upper-rank module `Order67TwelveHighUpperInitial` uses the separate shared upper-grade bounds. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>)
