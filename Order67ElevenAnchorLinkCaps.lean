@@ -7,7 +7,7 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 variable {G : SimpleGraph (Fin 67)}
 
-private theorem triangleFree_independentThree_card_le_eight {W : Finset (Fin 67)}
+private theorem elevenLink_triangleFree_independentThree_card_le_eight {W : Finset (Fin 67)}
     (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 3) : W.card ≤ 8 := by
   classical
@@ -40,7 +40,7 @@ private theorem triangleFree_independentThree_card_le_eight {W : Finset (Fin 67)
     omega
   exact ramseyThreeFourOnNine (G.comap f) hTriangle9 hNoFour
 
-private theorem triangleFree_independentTwo_card_le_five {W : Finset (Fin 67)}
+private theorem elevenLink_triangleFree_independentTwo_card_le_five {W : Finset (Fin 67)}
     (hTriangle : G.CliqueFreeOn (W : Set (Fin 67)) 3)
     (hSmall : ∀ J ⊆ W, G.IsIndepSet J → J.card ≤ 2) : W.card ≤ 5 := by
   classical
@@ -129,13 +129,13 @@ theorem eleven_anchor_link_caps {I : Finset (Fin 67)} {a : Fin 67}
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro hp
     change P.card = 0 at hp
-    apply triangleFree_independentThree_card_le_eight hTriangle
+    apply elevenLink_triangleFree_independentThree_card_le_eight hTriangle
     intro J hJ hInd
     have h := hSmall J hJ hInd
     omega
   · intro hp
     change P.card = 1 at hp
-    apply triangleFree_independentTwo_card_le_five hTriangle
+    apply elevenLink_triangleFree_independentTwo_card_le_five hTriangle
     intro J hJ hInd
     have h := hSmall J hJ hInd
     omega
