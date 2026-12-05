@@ -1,0 +1,60 @@
+{
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "parameters": {
+    "batch": 48
+  },
+  "modules": [
+    "Order67TriangleFreeTwelveLowAtlasS211Data",
+    "Order67TriangleFreeTwelveLowAtlasS211Witness00",
+    "Order67TriangleFreeTwelveLowAtlasS211Search",
+    "Order67TriangleFreeTwelveLowAtlasS211",
+    "Order67TriangleFreeTwelveLowAtlasS215Data",
+    "Order67TriangleFreeTwelveLowAtlasS215Search",
+    "Order67TriangleFreeTwelveLowAtlasS215",
+    "Order67TriangleFreeTwelveLowAtlasS243Data",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness00",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness01",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness02",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness03",
+    "Order67TriangleFreeTwelveLowAtlasS243Search",
+    "Order67TriangleFreeTwelveLowAtlasS243",
+    "Order67TriangleFreeTwelveLowAtlas"
+  ],
+  "cases": {
+    "211": 36,
+    "215": 0,
+    "243": 192
+  },
+  "source_sha256_lf": {
+    "Order67TriangleFreeTwelveLowAtlasCertificates.py": "49679801b671b3a04f88ccaaa3e1b34bcea2444f749fe757a7c9f8f5db98fa7f",
+    "Order67TriangleFreeTwelveLowAtlasCheck.lean": "e37f8c4c89bc8ee032b56b7e1499ba28b426be03d3ef29b30d25a000a9b5df83",
+    "Order67TriangleFreeTwelveLowAtlasData.lean": "71f6ef87c8b0c0c1136279b596c14b4bed0a2cbe458a88aa440f245bee02fdff",
+    "Order67TriangleFreeTwelveLowAtlasPhysical.lean": "0ebf9a5e87e777358a3fd77f40d0460a8edcc4fe0f320d7f38ed1c5680ecaf58",
+    "Order67TriangleFreeTwelveLowAtlasSemantics.lean": "c89c908016a095feacf7b24964aa5044a9515282b79608575046f263ce6e2f14",
+    "Order67TriangleFreeTwelveLowAtlasWitnesses.lean": "31dfbdef997ca2cd65c1f0910a5a9ffef9210eee03a22d7ce950a42eb9ce6e09",
+    "Order67TriangleFreeAtlasEightCertificate.json": "34af8f1489e88c26150dfe9b5522899722be075e136aaaf44cd0dcbe198104c3",
+    "Order67PackingCheck.py": "efebb68b65b72d00e37e550ddbaee9dc1bbd1c5c635b4ae666684a093068b3c1",
+    "Order67ResidualRootCertificates.py": "dce553b360745cdcd0bf3015b7e0a95ad6e69bfe73fc77c1a90a3eb5c6039872"
+  },
+  "sha256": {
+    "Order67TriangleFreeTwelveLowAtlasS211Data.lean": "130c9df75697bebc4c5dbe58414d769d0935f5721e8a3b9ded92ea1958dd76c8",
+    "Order67TriangleFreeTwelveLowAtlasS211Witness00.lean": "73fc860ba379be20e37206348a7b0d1dfdd74fc1744baef7b852baa61082e662",
+    "Order67TriangleFreeTwelveLowAtlasS211Search.lean": "17df0a114ef8815de215592f8d284ce38dd1dd8a91ea632816d75fe65a9918f1",
+    "Order67TriangleFreeTwelveLowAtlasS211.lean": "023aea23d4e6f59673e585b030e693ad593f0fce705e1f61daa5f8ae8ae5f8ec",
+    "Order67TriangleFreeTwelveLowAtlasS215Data.lean": "b3508413f6e76fd699c44298ce6a9163689190a7d34064bc9bf6c5a5bf857ab4",
+    "Order67TriangleFreeTwelveLowAtlasS215Search.lean": "b8525a1eeac42190a540195eb47cc1e658840a8ec89f2ba54ab3c2b21e0c924d",
+    "Order67TriangleFreeTwelveLowAtlasS215.lean": "938a4caad12c081c75ac11a99c3745608f0bc12f82ac1f37eab0713adac74ff1",
+    "Order67TriangleFreeTwelveLowAtlasS243Data.lean": "861fbf306385aaf06d2fd041a742ec698589006a995cdcaf19964ba7062ae924",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness00.lean": "d037d0e4f1bb9f32902d1defede12918b79ad40fe928580a559db12bdd868727",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness01.lean": "c9fa669c8d99ecd76e35d6f17b2ac120e6dc2f9bcdfbff29f272604f52dced7c",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness02.lean": "a2bc9f0c89424ba2d3236074976f514e435915fdc42f58622f5fc22e6f66ee61",
+    "Order67TriangleFreeTwelveLowAtlasS243Witness03.lean": "12f2f14e0fbd520ab07969a0dabda49f4d749d026ecd9a4f6a84988b81cd870b",
+    "Order67TriangleFreeTwelveLowAtlasS243Search.lean": "4e3d18f06a2cde3acb042094dd8ae121b307803b1e097bdaa1182c092b2aa97f",
+    "Order67TriangleFreeTwelveLowAtlasS243.lean": "f1244b96d0f513da081ab1b2d1b15bd79d3d955648f9bc1906fce41fc5834e12",
+    "Order67TriangleFreeTwelveLowAtlas.lean": "5eaa7335acd3fa2f91b62b96d78abc80128b4ebc55bccfea715787286a7ef3f1"
+  }
+}

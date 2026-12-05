@@ -47,6 +47,22 @@ def residualTwelveAtlasRowCheck (s d : Nat) (outside neighbors : Array Nat)
       decide (∀ x, ∃ a, f a = x) &&
       decide (∀ a b, B.Adj (f a) (f b) ↔ H.Adj a b)
 
+/-- An isomorphism witness is independent of the structural exits used by other rows. -/
+theorem residual_twelve_atlas_iso_sound {s d : Nat} (outside neighbors : Array Nat)
+    (graphs : List (Array Nat)) (masks : List Nat) (target : Nat) (images : Array Nat)
+    (hChecked : residualTwelveAtlasRowCheck s d outside neighbors graphs ⟨masks, .iso target images⟩ = true) :
+    ∃ B ∈ residualTwelveAtlasGraphs graphs,
+      Nonempty (residualRootGraph s d outside neighbors (fun i => masks[i]?.getD 0) ≃g B) := by
+  simp only [residualTwelveAtlasRowCheck, Bool.and_eq_true, decide_eq_true_eq] at hChecked
+  obtain ⟨⟨⟨hIndex, hInj⟩, hSurj⟩, hAdj⟩ := hChecked
+  let B : SimpleGraph (Fin 12) := atlasGraphOfRows (graphs[target]?.getD #[])
+  have hB : B ∈ residualTwelveAtlasGraphs graphs := by
+    apply List.mem_map.mpr
+    exact ⟨graphs[target], List.getElem_mem hIndex, by simp [B, List.getElem?_eq_getElem hIndex]⟩
+  have hi : Function.Injective (twelveTargetImage (s := s) (d := d) images) := fun {_ _} he => hInj _ _ he
+  let e := Equiv.ofBijective (twelveTargetImage (s := s) (d := d) images) ⟨hi, hSurj⟩
+  exact ⟨B, hB, ⟨⟨e, fun {a b} => hAdj a b⟩⟩⟩
+
 theorem residual_twelve_atlas_row_sound {s d : Nat} (outside neighbors : Array Nat)
     (graphs : List (Array Nat)) (row : ResidualTwelveAtlasRow s d)
     (hChecked : residualTwelveAtlasRowCheck s d outside neighbors graphs row = true) :
@@ -65,15 +81,7 @@ theorem residual_twelve_atlas_row_sound {s d : Nat} (outside neighbors : Array N
     simp only [residualTwelveAtlasRowCheck, decide_eq_true_eq] at hChecked
     exact (hInd Q hChecked).elim
   | iso target images =>
-    simp only [residualTwelveAtlasRowCheck, Bool.and_eq_true, decide_eq_true_eq] at hChecked
-    obtain ⟨⟨⟨hIndex, hInj⟩, hSurj⟩, hAdj⟩ := hChecked
-    let B : SimpleGraph (Fin 12) := atlasGraphOfRows (graphs[target]?.getD #[])
-    have hB : B ∈ residualTwelveAtlasGraphs graphs := by
-      apply List.mem_map.mpr
-      exact ⟨graphs[target], List.getElem_mem hIndex, by simp [B, List.getElem?_eq_getElem hIndex]⟩
-    have hi : Function.Injective (twelveTargetImage (s := s) (d := d) images) := fun {_ _} he => hInj _ _ he
-    let e := Equiv.ofBijective (twelveTargetImage (s := s) (d := d) images) ⟨hi, hSurj⟩
-    exact ⟨B, hB, ⟨⟨e, fun {a b} => hAdj a b⟩⟩⟩
+    exact residual_twelve_atlas_iso_sound outside neighbors graphs row target images hChecked
 
 theorem residual_twelve_atlas_width_sound {s d budget : Nat} {outside neighbors : Array Nat}
     {common touching : Nat} {widths : List Nat} {masks : Nat → Nat}
