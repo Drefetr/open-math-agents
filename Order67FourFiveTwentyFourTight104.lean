@@ -51,7 +51,9 @@ private theorem d6_exceptional_lower_sum_104 :
 private theorem twentyfour_exterior17_edges_eq68 {G : SimpleGraph (Fin 24)}
     [DecidableRel G.Adj] (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5)
     (v : Fin 24) (hSide : (Gᶜ.neighborFinset v).card = 17) :
-    (G.induce (Gᶜ.neighborFinset v : Set (Fin 24))).edgeFinset.card = 68 := by
+    (G.induce (Gᶜ.neighborFinset v : Set (Fin 24))).edgeFinset.card = 68 ∧
+    ∀ z ∈ Gᶜ.neighborFinset v,
+      ((Gᶜ.neighborFinset v).filter (G.Adj z)).card = 8 := by
   let S := Gᶜ.neighborFinset v
   let e : Fin 17 ≃ S :=
     (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_coe] using hSide)).symm
@@ -78,8 +80,15 @@ private theorem twentyfour_exterior17_edges_eq68 {G : SimpleGraph (Fin 24)}
   simp only [hDegree, sum_const, smul_eq_mul, card_univ, Fintype.card_fin] at hSum
   have hIso : B ≃g G.induce (S : Set (Fin 24)) := Iso.comap e _
   have hBedge : B.edgeFinset.card = 68 := by omega
-  rw [← hIso.card_edgeFinset_eq]
-  exact hBedge
+  have hEdge : (G.induce (S : Set (Fin 24))).edgeFinset.card = 68 := by
+    rw [← hIso.card_edgeFinset_eq]
+    exact hBedge
+  refine ⟨hEdge, ?_⟩
+  intro z hz
+  let i := hIso.symm ⟨z, hz⟩
+  have hd := hIso.degree_eq i
+  rw [hIso.apply_symm_apply, induced_degree_eq_card_filter] at hd
+  exact hd.trans (hDegree i)
 
 /-- If a minimum-degree-six vertex is chosen, its 17-vertex exterior has at
 least 68 edges, its root-neighbor link is the two-edge matching at atlas index
@@ -91,6 +100,8 @@ theorem twentyfour_d6_root_profile_at_104 {G : SimpleGraph (Fin 24)}
     ∃ eN : Fin 6 ↪ Fin 24, ∃ w : Fin 6 → Nat,
       univ.map eN = G.neighborFinset v ∧
       (G.induce (Gᶜ.neighborFinset v : Set (Fin 24))).edgeFinset.card = 68 ∧
+      (∀ z ∈ Gᶜ.neighborFinset v,
+        ((Gᶜ.neighborFinset v).filter (G.Adj z)).card = 8) ∧
       (G.induce (G.neighborFinset v : Set (Fin 24))).edgeFinset.card = 2 ∧
       (∀ j k, G.Adj (eN j) (eN k) ↔
         (atlasGraphOfRows (n := 6) #[0, 0, 8, 4, 32, 16]).Adj j k) ∧
@@ -100,7 +111,7 @@ theorem twentyfour_d6_root_profile_at_104 {G : SimpleGraph (Fin 24)}
       (∑ j : Fin 6, w j) ≤ 28 ∧ (∑ j : Fin 6, w j) - 26 ≤ 2 := by
   have hSide : (Gᶜ.neighborFinset v).card = 17 := by
     rw [Gᶜ.card_neighborFinset_eq_degree, G.degree_compl, Fintype.card_fin, hv]
-  have hFarExact := twentyfour_exterior17_edges_eq68 hG hGc v hSide
+  have ⟨hFarExact, hFarDegree⟩ := twentyfour_exterior17_edges_eq68 hG hGc v hSide
   have hFloor : 68 ≤ (G.induce (Gᶜ.neighborFinset v : Set (Fin 24))).edgeFinset.card := by
     omega
   obtain ⟨i, eN, w, hN, hNear, hDegrees, hAdj, hModel⟩ :=
@@ -126,7 +137,8 @@ theorem twentyfour_d6_root_profile_at_104 {G : SimpleGraph (Fin 24)}
       rw [d6_exceptional_lower_sum_104] at hLower
       have hUpper := hModel'.total
       omega
-    refine ⟨eN, w, hN, hFarExact, ?_, ?_, ?_, hLow, ⟨hModel'.total, hSlack⟩⟩
+    refine ⟨eN, w, hN, hFarExact, hFarDegree, ?_, ?_, ?_, hLow,
+      ⟨hModel'.total, hSlack⟩⟩
     · calc
         (G.induce (G.neighborFinset v : Set (Fin 24))).edgeFinset.card =
             (atlasGraphOfRows (n := 6) (atlasLevel6Rows[i.val]?.getD #[])).edgeFinset.card := hNear
@@ -154,7 +166,7 @@ theorem twentyfour_d6_root_exterior_cross_budget_at_104 {G : SimpleGraph (Fin 24
       (∑ j : Fin 6, w j) ≤ 28 ∧
       (G.induce (Gᶜ.neighborFinset v : Set (Fin 24))).edgeFinset.card - 68 +
         ((∑ j : Fin 6, w j) - 26) ≤ 2 := by
-  obtain ⟨eN, w, hN, hFarExact, hLink, hAdj, hDegrees, hLow, hUpper, _⟩ :=
+  obtain ⟨eN, w, hN, hFarExact, _, hLink, hAdj, hDegrees, hLow, hUpper, _⟩ :=
     twentyfour_d6_root_profile_at_104 hG hGc hEdges hMin v hv
   have hSide : (Gᶜ.neighborFinset v).card = 17 := by
     rw [Gᶜ.card_neighborFinset_eq_degree, G.degree_compl, Fintype.card_fin, hv]

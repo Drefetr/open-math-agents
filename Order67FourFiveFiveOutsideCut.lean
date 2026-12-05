@@ -6,7 +6,7 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-private theorem five_cut_pairs_or_triple {n : Nat} {G : SimpleGraph (Fin n)} {S : Finset (Fin n)}
+theorem five_cut_pairs_or_triple {n : Nat} {G : SimpleGraph (Fin n)} {S : Finset (Fin n)}
     (hG : G.CliqueFree 4) (hS : S.card = 5) :
     (∃ P ⊆ S, ∃ Q ⊆ S, P.card = 2 ∧ Q.card = 2 ∧ Disjoint P Q ∧ G.IsIndepSet P ∧ G.IsIndepSet Q) ∨
     ∃ J ⊆ S, J.card = 3 ∧ G.IsIndepSet J := by
