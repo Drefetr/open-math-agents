@@ -2,7 +2,7 @@
 
 Suppose $G$ is $K_4$-free on 67 vertices, has exactly nine highs and has no safe fourteen-set. Let $a$ be its ordinary independence number. Write $b(u)$ for bare degree and $c(u)$ for bare low degree. At rank $r$, an ordinary independent set with $j$ highs has raw cap $5(r-j)+aj$. If all selected highs have $c\le d$, its effective cap is $5r+18+(d-7)j$. For an omitted high $u$, this cap drops by the number of chosen bare low neighbors of $u$. Reaching this cap also requires all selected highs to have exactly $d$ bare low neighbors. The effective floors at ordinary local ranks nine through thirteen are $52,63,74,84,95$. [Checked contact inequality](Order67BarePacking.lean) · [Checked enlargement](Order67OrdinaryEnlargement.lean)
 
-Lean verifies the independence-twelve and independence-thirteen exclusions as `NineHighUpper.Context.twelve_impossible` and `NineHighUpper.Context.thirteen_impossible`. Both axiom audits report `propext`, `Classical.choice`, and `Quot.sound`. The independence-eleven section records a written argument. [Checked rank twelve](Order67NineHighTwelve.lean) · [Checked rank thirteen](Order67NineHighUpperRanks.lean) · [Rank support](Order67NineHighRankSupport.lean)
+Lean verifies the independence-eleven, independence-twelve, and independence-thirteen exclusions as `NineHighUpper.Context.eleven_impossible`, `twelve_impossible`, and `thirteen_impossible`. Each axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Checked rank eleven](Order67NineHighElevenClose.lean) · [Checked rank twelve](Order67NineHighTwelve.lean) · [Checked rank thirteen](Order67NineHighUpperRanks.lean) · [Rank support](Order67NineHighRankSupport.lean)
 
 ## Independence twelve
 
