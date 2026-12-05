@@ -1,0 +1,9 @@
+# Packing reductions toward thirteen and fourteen highs
+
+The order-67 Lean theorem covers up to eleven highs. A high is a vertex of bare degree at least six. The written proof covers twelve and thirteen highs under its predecessor inputs, and the fourteen-high analysis has further cases. Here the graph is $K_4$-free on 67 vertices and has no safe fourteen-set. [Checked eleven-high theorem](Order67AtMostElevenHigh.lean) · [Written twelve- and thirteen-high conclusions](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>)
+
+## Retained bare contacts at independence nine
+
+Let $I$ be a maximum independent nine-set of high width $j$, the number of highs it contains, and let $u$ be an omitted vertex with $r$ bare contacts into $I$. Write $B_H$ for the sum of bare degrees of the selected highs. For an anchor of bare degree $b$, its ordinary degree deficit below thirteen plus one if it has bare degree nine is at least $2b-13$. At bare degree seven the triangle-free link of ordinary nonbare neighbors has independence at most two, so there are at most five such neighbors. At bare degree eight this link is a clique of size at most two. At bare degree nine the ordinary neighborhood is pure and its ordinary private fiber has capacity one.
+
+For $r\ge2$, the ordinary local budget gives $2B_H-13j+(r-2)\le19$. The effective floor of 52 and the raw low degree bound give $B_H\ge5+5j+r$. Combining them yields $3r\le3j+11$, hence $r\le j+3$. The same conclusion holds at $r<2$. In particular the bare neighborhood of any vertex of bare degree nine selects at least six highs. The Lean theorem uses the floor and the graph hypotheses, with a bare-degree cap of five on the lows. [Checked ordinary cost and width bound](Order67ManyHighNineOrdinary.lean)

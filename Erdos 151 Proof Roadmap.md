@@ -134,6 +134,8 @@ At independence ten, Lean bounds every high to six bare low neighbors. If a six-
 
 At independence nine, Lean bounds each high to six bare low neighbors. It excludes bare degrees nine, eight and seven using retained independent sets and ordinary private fibers. When all highs have bare degree six, an eight-set assembled from a bare neighborhood and its private vertices forces each high to have at most two bare low neighbors, too few for the final nine-set packing floor. [Independence-nine proof and replay](Order67ElevenHighNineViaFloors.md)
 
+At independence nine, the retained bare contacts from a maximum nine-set of high width $j$ to an omitted vertex are at most $j+3$. The ordinary cost inequality proves this uniformly over the number of highs. A bare-degree-nine hub must have at least six high bare neighbors, strengthening the width-five threshold used in the written cases. [Checked shared reduction](Order67ManyHighViaFloors.md)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
