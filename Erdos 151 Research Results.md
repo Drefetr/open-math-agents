@@ -341,7 +341,7 @@ The new graph arguments use the established effective nine-anchor floor of 51 an
 
 Lean checks the deficit arithmetic for the four-spoke degree-nine obstruction and the incompatible ordinary low-degree bounds when seven bare neighbors are retained. These lemmas take the graph bounds as hypotheses. [Packing arithmetic](Order67PackingArithmetic.lean)
 
-With eleven highs and ordinary independence thirteen, a shorter written argument derives the eight-spoke bound and uses an isolated-eight contact count to finish the branch. The checked first stage bounds bare low neighbors by ten and shows that every ten-spoke high has bare grade ten. [Written independence-thirteen exclusion](Order67ElevenHighThirteenViaFloors.md) · [Checked first stage](Order67ElevenHighThirteenInitial.lean)
+With eleven highs and ordinary independence thirteen, Lean proves the transversal bound of 53 from the verified packing floors. Eight-spoke highs have no bare high neighbors, so all bare high crossings are confined to at most three other highs. This gives the raw cap that closes the last enlargement chain. At independence twelve, Lean bounds every high to at most eight bare low neighbors and bounds the sum of each high's bare degree and bare low degree by seventeen. [Checked independence-thirteen theorem](Order67ElevenHighThirteenComplete.lean) · [Proof and replay](Order67ElevenHighThirteenViaFloors.md) · [Checked independence-twelve reduction](Order67ElevenHighTwelveAfterEight.lean)
 
 ## Effective nine-anchor floor of 52
 

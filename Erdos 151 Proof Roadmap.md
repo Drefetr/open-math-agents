@@ -126,7 +126,7 @@ With exactly eight highs, the independence-nine branch reduces to an exhaustive 
 
 At exactly ten highs, the independence-nine argument uses the contact ledger under varying deletions of highs. The independence-ten proof derives six private five-cycles. The upper ranks use marked contact floors and retained bare neighborhoods. [Checked nine](Order67TenHighNineComplete.lean) · [Checked ten](Order67TenHighTenComplete.lean) · [Checked eleven](Order67TenHighElevenComplete.lean) · [Checked twelve](Order67TenHighTwelveTerminal.lean) · [Checked thirteen](Order67TenHighThirteenFinish.lean)
 
-At exactly eleven highs and ordinary independence thirteen, the new written proof derives the eight-spoke bound from the verified floors and closes a retained-neighborhood chain. Lean verifies its first step to at most ten bare low neighbors and rules out a bare high neighbor at a ten-spoke high. [Written proof](Order67ElevenHighThirteenViaFloors.md) · [Checked initial reduction](Order67ElevenHighThirteenInitial.lean)
+At exactly eleven highs and ordinary independence thirteen, Lean proves the same safe fourteen-set and transversal bound of 53. The proof derives the eight-spoke bound, isolates eight-spoke vertices in the bare high graph, and closes a retained-neighborhood chain. At independence twelve, Lean bounds every high to at most eight bare low neighbors and proves that each maximum independent set chooses at least two such highs. [Checked independence-thirteen theorem](Order67ElevenHighThirteenComplete.lean) · [Proof and replay](Order67ElevenHighThirteenViaFloors.md) · [Independence-twelve reduction](Order67ElevenHighTwelveSpokes.md)
 
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 

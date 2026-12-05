@@ -2,7 +2,7 @@
 
 Suppose $G$ is $K_4$-free on 67 vertices, has no safe fourteen-set, and has ordinary independence number 13. Let $H$ be the eleven vertices of bare degree at least six. For a high $v$, write $b(v)$ for its bare degree, $c(v)$ for its number of bare low neighbors, and $d(v)=b(v)-c(v)$ for its number of bare high neighbors. Ordinary degrees are at most 13 since an ordinary neighborhood is triangle-free and each edge in it lies in a triangle through the center. Bare neighborhoods are ordinary independent.
 
-This written proof derives the eight-spoke bound using the verified local packing floors. Lean checks the first stage, which proves $c\le10$ and shows that a ten-spoke high has bare grade ten. The rest of the graph argument is being formalized. [Checked first stage](Order67ElevenHighThirteenInitial.lean) · [Previous eleven-high argument](Erdos%20151%20Order%2067%20Proof.md#excluding-ordinary-independence-thirteen)
+Lean checks the full exclusion of this case. The proof derives the eight-spoke bound using the verified local packing floors, isolates the eight-spoke highs in the bare high graph, and follows a final retained-neighborhood chain. [Checked transversal theorem](Order67ElevenHighThirteenComplete.lean) · [Previous eleven-high argument](Erdos%20151%20Order%2067%20Proof.md#excluding-ordinary-independence-thirteen)
 
 ## Contact bounds and enlargement
 
@@ -99,8 +99,14 @@ $$W\le5(8+m)+3k+2h+(g-h)\min(2,h)-(q-2).$$
 
 For $h=0,1,2,3$ we have $2h+(g-h)\min(2,h)\le3h+1$. Using $k+h\le2m$ and $q\ge8-m$, the cap is $35+12m$. For $m=1,2,3,4$ this gives $47,59,71,83$, below each ordinary local floor. At $m=5$ the thirteen-set retains at least three bare lows of the omitted center, which was already excluded. This contradiction rules out ordinary independence thirteen with exactly eleven highs.
 
-## Lean entry points
+Lean obtains the same four caps from the raw degree sum. The eight-spoke highs have grade eight. Any other high can have grade nine only if it is bare to both other non-eight-spoke highs, so at most one grade-nine high can belong to an independent set. Thus its raw sum is at most $5(8+m)+3(k+h)+1$. The center contributes excess at least $6-m$. [Checked terminal](Order67ElevenHighThirteenRawTerminal.lean)
+
+## Lean replay
+
+The public theorem is `Erdos151.Order67.transversal_le_53_of_eleven_highs_of_independence_thirteen`. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound` in Lean 4.33.1 with the pinned Mathlib. The final source has SHA-256 `58fe05d000cafe96203908fd0b51a47be5a120d206c5830337827ae34fe120f9` over UTF-8 with LF endings. [Public theorem](Order67ElevenHighThirteenComplete.lean) · [Toolchain pins](Erdos%20151%20Research%20Results.md)
+
+After the [local floor modules](#contact-bounds-and-enlargement) and shared ten-high modules [TwelveInitial](Order67TenHighTwelveInitial.lean) and [TwelveGradeCaps](Order67TenHighTwelveGradeCaps.lean), build the modules prefixed `Order67ElevenHighThirteen` in the order `Initial`, `Nine`, `AfterNine`, `Reroot`, `EightSpokes`, `Finish`, `Isolation`, `RawTerminal`, and `Complete`.
 
 The marked cap is a singleton specialization of `bare_packing_marked_cap`, canceling `bareDegree_sum_eq_effective_add_excess`. Its crossing inequality follows by summing $2\le e+(2-e)_+$. `spoke_sum_add_shortfall` can collect the selected deficits. The specialization in `TenHighThirteen.Context.marked_spoke_budget` serves as a template, with the number of highs kept explicit for this branch. [Bare packing](Order67BarePacking.lean) · [Marked budget template](Order67TenHighThirteenRigidity.lean) · [Spoke deficits](Order67TenHighTwelveSpokes.lean)
 
-Use `exists_ordinary_local_after_enlargements`, `enlargement_chain_bounds`, and `enlargement_chain_high_count` for each chain and its equality cases. The short proof that the last bare low eight is nonlocal uses `ordinary_local_deficit_private_excess_bound` with no pure anchors charged. The two useful intermediate interfaces are the eight-spoke upper bound and the absence of bare high neighbors at eight spokes. The final cap needs only the latter, which is weaker than ordinary isolation. [Enlargement](Order67OrdinaryEnlargement.lean) · [Local excess](Order67OrdinaryTerminalBudget.lean)
+The formal checks use `exists_ordinary_local_after_enlargements`, `enlargement_chain_bounds`, and `enlargement_chain_high_count` for each chain and its equality cases. The proof that the last bare low eight is nonlocal uses `ordinary_local_deficit_private_excess_bound` with no pure anchors charged. The terminal argument uses the absence of bare high neighbors at eight spokes. [Enlargement](Order67OrdinaryEnlargement.lean) · [Local excess](Order67OrdinaryTerminalBudget.lean)
