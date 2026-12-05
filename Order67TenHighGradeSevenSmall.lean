@@ -11,15 +11,17 @@ noncomputable section
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-private theorem Context.nine_small_width_four_impossible_with_marked_excess (c : Context G H)
+private theorem nine_small_width_four_impossible_with_marked_excess
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 7)
     {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI9 : I.card = 9)
     (hWidth : (I ∩ H).card ≤ 4) {u : Fin 67} (huI : u ∉ I)
     (hKeep : 5 ≤ bareContacts G I u) : False := by
-  have hFloor := effective_floor_at_local_nine c.fourFree c.no14 hI
+  have hFloor := effective_floor_at_local_nine hG hNo14 hI
     (ordinary_local_of_maximum_independent hI (hI9.trans hAlpha.symm)) hI9
   have hRaw := bareDegree_sum_eq_effective_add_excess hI
-  have hCap := independent_bare_sum_high_low_cap c.lowGrade (I := I)
+  have hCap := independent_bare_sum_high_low_cap hLowGrade (I := I)
     (fun x hx => hGrade x (mem_inter.mp hx).2)
   have hPart := card_sdiff_add_card_inter I H
   have hCharge := single_le_sum (s := univ \ I) (f := fun v => bareContacts G I v - 2)
@@ -27,9 +29,13 @@ private theorem Context.nine_small_width_four_impossible_with_marked_excess (c :
   omega
 
 open Classical in
-private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G H)
+private theorem nine_grade_seven_small_spokes_impossible
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card ≤ 11) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hDegree : ∀ v, G.degree v ≤ 13)
     (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 7)
     {u : Fin 67} (hu : u ∈ H) (hu7 : bareDegree G u = 7)
+    (hMin : 57 ≤ (lows H).card + bareContacts G H u)
     (hu3 : bareContacts G H u ≤ 3)
     (hSmall : bareContacts G H u ≤ 2 ∨
       ∀ v ∈ H, bareDegree G v = 7 → 3 ≤ bareContacts G H v) : False := by
@@ -80,10 +86,10 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
     have hI9 : I.card = 9 := by omega
     have hW := card_le_card (show I ∩ H ⊆ K ∩ H from inter_subset_inter hIK (Subset.refl H))
     rw [hKHigh, hWidth] at hW
-    have hFloor := effective_floor_at_local_nine c.fourFree c.no14 hI
+    have hFloor := effective_floor_at_local_nine hG hNo14 hI
       (ordinary_local_of_maximum_independent hI (hI9.trans hAlpha.symm)) hI9
     have hRaw := bareDegree_sum_eq_effective_add_excess hI
-    have hCap := independent_bare_sum_high_low_cap c.lowGrade (I := I)
+    have hCap := independent_bare_sum_high_low_cap hLowGrade (I := I)
       (fun v hv => hGrade v (mem_inter.mp hv).2)
     have hPart := card_sdiff_add_card_inter I H
     omega
@@ -94,9 +100,10 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
     have hPriv : (oneContact G A (K \ A)).card ≤ 14 := by
       rw [← sum_fiber_sizes]
       simpa [hA7] using
-        (sum_le_sum (s := A) fun a ha => fiber_card_le_two c.fourFree (hFib a ha))
-    have hLow := c.low_size
-    have hKSize := (card_le_card (show lows H ⊆ K from subset_union_left))
+        (sum_le_sum (s := A) fun a ha => fiber_card_le_two hG (hFib a ha))
+    have hDisj : Disjoint (lows H) S := disjoint_left.mpr
+      (fun v hvL hvS => (mem_sdiff.mp hvL).2 (hSH hvS))
+    have hKSize : K.card = (lows H).card + S.card := card_union_of_disjoint hDisj
     have hTerm (v : Fin 67) (hv : v ∈ A) : ordinaryContacts G K v ≤ 12 := by
       have hvu := (mem_filter.mp hv).2.1.symm
       have hOut : 0 < ordinaryContacts G (insert u W) v :=
@@ -104,7 +111,7 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
       have hSplit := ordinary_degree_high_low_partition G (insert u W) v
       rw [← hK] at hSplit
       change ordinaryContacts G K v + ordinaryContacts G (insert u W) v = G.degree v at hSplit
-      have hMaxDegree := c.degree v
+      have hMaxDegree := hDegree v
       omega
     have hTotal : (∑ v ∈ A, ordinaryContacts G K v) ≤ 84 := by
       simpa [hA7] using (sum_le_sum hTerm)
@@ -146,7 +153,8 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
       (card_le_card (show A \ P ⊆ A \ I from fun x hx =>
         mem_sdiff.mpr ⟨(mem_sdiff.mp hx).1, fun h => (mem_sdiff.mp hx).2 (mem_insert_of_mem h)⟩)).trans hLostI
     obtain ⟨huP, hRetain⟩ := hKeep hP hLostP
-    exact c.nine_small_width_four_impossible_with_marked_excess hAlpha hGrade (I := P) hP hP9
+    exact nine_small_width_four_impossible_with_marked_excess hG hNo14 hLowGrade
+      hAlpha hGrade (I := P) hP hP9
       (by omega) huP hRetain
   have hSwapLost {I : Finset (Fin 67)} {a : Fin 67} (h : J.erase a ⊆ I) :
       (A \ I).card ≤ 2 := by
@@ -185,10 +193,12 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
     obtain ⟨huP, hRetain⟩ := hKeep hP
       (hSwapLost (fun v hv => mem_insert_of_mem (mem_insert_of_mem hv)))
     rcases hSmall with hTwo | hPeers
-    · exact c.nine_small_width_four_impossible_with_marked_excess hAlpha hGrade (I := P) hP hP9
+    · exact nine_small_width_four_impossible_with_marked_excess hG hNo14 hLowGrade
+        hAlpha hGrade (I := P) hP hP9
         (by omega) huP hRetain
-    · exact c.nine_width_five_impossible_near_three_high_spokes hAlpha hGrade hPeers
-        (I := P) hP hP9 (by omega) hu huP hu3 hRetain
+    · exact nine_width_five_impossible_near_three_high_spokes_of_at_most_eleven
+        hG hNo14 hH hLowGrade hAlpha hGrade hPeers (I := P) hP hP9 (by omega)
+        hu huP hu3 hRetain
   have hCross (a : Fin 67) (ha : a ∈ J) (x : Fin 67) (hx : x ∈ fiber G J (K \ J) a)
       (y : Fin 67) (hy : y ∈ fiber G J W a) : G.Adj x y := by
     let P := insert x (J.erase a)
@@ -211,26 +221,38 @@ private theorem Context.nine_grade_seven_small_spokes_impossible (c : Context G 
     have hCount := card_le_card hSub
     change (A ∩ J).card ≤ ordinaryContacts G J u at hCount
     omega
-  exact induced_eight_five_center_contacts_impossible_of_complete_slots c.fourFree
-    (fun v _ => c.degree v) hJ hJK hJ8 hMax huW hK (by omega : 5 ≤ ordinaryContacts G J u)
+  exact induced_eight_five_center_contacts_impossible_of_complete_slots hG
+    (fun v _ => hDegree v) hJ hJK hJ8 hMax huW hK (by omega : 5 ≤ ordinaryContacts G J u)
     (hMeet J hJK hJ hJ8 (by omega))
     hHighFib hCross
 
 open Classical in
-theorem Context.nine_grade_seven_spokes_le_three (c : Context G H)
+theorem nine_grade_seven_spokes_le_three_of_at_most_eleven
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card ≤ 11) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hDegree : ∀ v, G.degree v ≤ 13)
     (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 7)
+    (hMin : ∀ v ∈ H, bareDegree G v = 7 → 57 ≤ (lows H).card + bareContacts G H v)
     {u : Fin 67} (hu : u ∈ H) (hu7 : bareDegree G u = 7) : spokes G H u ≤ 3 := by
   have hPeers (v : Fin 67) (hv : v ∈ H) (hv7 : bareDegree G v = 7) :
       3 ≤ bareContacts G H v := by
     by_contra! hSmall
-    exact c.nine_grade_seven_small_spokes_impossible hAlpha hGrade hv hv7
-      (by omega) (Or.inl (by omega))
+    exact nine_grade_seven_small_spokes_impossible hG hNo14 hH hLowGrade hDegree
+      hAlpha hGrade hv hv7 (hMin v hv hv7) (by omega) (Or.inl (by omega))
   have hFour : 4 ≤ bareContacts G H u := by
     by_contra! hSmall
-    exact c.nine_grade_seven_small_spokes_impossible hAlpha hGrade hu hu7
-      (by omega) (Or.inr hPeers)
+    exact nine_grade_seven_small_spokes_impossible hG hNo14 hH hLowGrade hDegree
+      hAlpha hGrade hu hu7 (hMin u hu hu7) (by omega) (Or.inr hPeers)
   have hSplit := bare_grade_spoke_partition (G := G) (H := H) u
   omega
+
+open Classical in
+theorem Context.nine_grade_seven_spokes_le_three (c : Context G H)
+    (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 7)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : bareDegree G u = 7) : spokes G H u ≤ 3 :=
+  nine_grade_seven_spokes_le_three_of_at_most_eleven c.fourFree c.no14
+    (by rw [c.ten]; decide) c.lowGrade c.degree hAlpha hGrade
+    (fun _ _ _ => by rw [c.low_size]; omega) hu hu7
 
 open Classical in
 theorem Context.nine_bare_grade_le_six_of_bare_grade_le_seven (c : Context G H)
@@ -240,6 +262,7 @@ theorem Context.nine_bare_grade_le_six_of_bare_grade_le_seven (c : Context G H)
   c.nine_bare_grade_le_six_of_three_spoke_grade_seven hAlpha hGrade hSpoke
     (fun _v hv hv7 => c.nine_grade_seven_spokes_le_three hAlpha hGrade hv hv7) hu
 
+#print axioms nine_grade_seven_spokes_le_three_of_at_most_eleven
 #print axioms Context.nine_bare_grade_le_six_of_bare_grade_le_seven
 
 end
