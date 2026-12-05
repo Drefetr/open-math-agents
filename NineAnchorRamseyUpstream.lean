@@ -23,7 +23,7 @@ private theorem support_eq (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) (x :
 
 private theorem residue_eq (G : SimpleGraph (Fin 67)) (I : Finset (Fin 67)) :
     ((univ \ I).filter fun x => support G I x = ∅) = residue (G := G) I := by
-  unfold residue
+  unfold Erdos151.Order67.TwelveAnchorFloor.residue
   exact Finset.filter_congr fun x _ => by rw [support_eq]
 
 theorem contact_cover_from_ramsey_minimum : OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3_H4_R1_H2_R2_H2_R1_H2_R1_H1_R1.H2 := by
