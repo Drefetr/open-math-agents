@@ -347,6 +347,8 @@ Lean also proves the transversal bound of 53 at eleven highs and ordinary indepe
 
 At eleven highs and ordinary independence eleven, Lean proves the transversal bound of 53. The argument combines raw and marked contact bounds to exclude eight-spoke highs. It proves there is at most one grade-ten high and excludes the grade-nine six-spoke type. A bare low seven then enlarges to a low eight whose final chain fails each local floor. [Checked independence-eleven theorem](Order67ElevenHighElevenComplete.lean) · [Proof and replay](Order67ElevenHighElevenViaFloors.md)
 
+At eleven highs and ordinary independence ten, Lean rules out eight-spoke highs and bare degree ten. The proof uses the checked local floors and bounds the ordinary private fibers of a seven-spoke high's retained neighborhood. [Checked seven-spoke cap](Order67ElevenHighTenGradeBounds.lean) · [Checked bare degree cap](Order67ElevenHighTenSevenNeighbor.lean) · [Proof and replay](Order67ElevenHighTenViaFloors.md)
+
 ## Effective nine-anchor floor of 52
 
 Lean proves the floor of **52** for every ordinary local independent nine-set in a four-clique-free graph on 67 vertices with no safe fourteen-set. The final proof excludes the exact 18-vertex, 49-edge residue using the actual anchor contacts. The axiom audit reports `propext`, `Classical.choice` and `Quot.sound`. The checked minimum size of an unrestricted 18-vertex graph with no four-clique or independent five-set remains between 49 and 50 edges. [Lean floor theorem](Order67NineAnchorVerifiedFloor.lean) · [Direct exclusion](#direct-exclusion-under-the-nine-anchor-hypotheses)

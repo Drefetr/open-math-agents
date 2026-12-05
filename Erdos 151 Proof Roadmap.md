@@ -130,6 +130,8 @@ At exactly eleven highs and ordinary independence eleven, twelve, or thirteen, L
 
 The independence-eleven proof bounds every high to seven bare low neighbors, proves at most one high has bare degree ten, and rules out bare degree nine with six spokes. The resulting contact bounds close the final enlargement chain. Ordinary independence nine and ten remain to be checked at exactly eleven highs. [Independence-eleven proof and replay](Order67ElevenHighElevenViaFloors.md)
 
+At independence ten with eleven highs, Lean bounds every high to seven bare low neighbors and bare degree at most nine. The seven-spoke neighbor bound covers both grades nine and ten through a single private-fiber count. [Independence-ten reductions](Order67ElevenHighTenViaFloors.md)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
