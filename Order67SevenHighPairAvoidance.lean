@@ -76,13 +76,13 @@ private theorem twice_deleted_independent_eight_contacts {G : SimpleGraph (Fin 6
 open Classical in
 /-- Six bare neighbors supply pair avoidance once their high part is small
 enough that adding the second omitted high cannot reach the effective floor. -/
-theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 67)}
+theorem high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 67)}
     {H C : Finset (Fin 67)} {u v : Fin 67} (hG : G.CliqueFree 4)
-    (hDegree : ∀ x, G.degree x ≤ 13) (hH : H.card = 7) (hu : u ∈ H) (hv : v ∈ H)
-    (huv : u ≠ v) (hNoBare : ¬ Bare G u v) (hC6 : C.card = 6)
+    (hDegree : ∀ x, G.degree x ≤ 13) (hH : H.card ≤ 8) (hu : u ∈ H) (hv : v ∈ H)
+    (huv : u ≠ v) (hvC : v ∉ C) (hC6 : C.card = 6)
     (hNeighbors : ∀ a ∈ C, Bare G u a) (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
     (hGrades : ((∀ x ∈ H, bareDegree G x ≤ 7) ∧ (C ∩ H).card ≤ 3) ∨
-      ((∀ x ∈ H, bareDegree G x ≤ 8) ∧ 1 ≤ (C ∩ H).card ∧ (C ∩ H).card ≤ 2))
+      (H.card ≤ 7 ∧ (∀ x ∈ H, bareDegree G x ≤ 8) ∧ 1 ≤ (C ∩ H).card ∧ (C ∩ H).card ≤ 2))
     (hFloor : ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 9 →
       52 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2) :
     ∃ I : Finset (Fin 67), G.IsIndepSet I ∧ I.card = 9 ∧ u ∉ I ∧ v ∉ I := by
@@ -103,24 +103,29 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
     · have hAdj := (hNeighbors x hx).1
       rw [hxU] at hAdj
       exact G.irrefl hAdj
-    · have hBare := hNeighbors x hx
-      rw [mem_singleton.mp hxV] at hBare
-      exact hNoBare hBare
+    · exact hvC ((mem_singleton.mp hxV) ▸ hx)
   have hC : G.IsIndepSet C :=
     (bareNeighbors_independent G univ u).mono (coe_subset.mpr fun x hx =>
       mem_filter.mpr ⟨mem_univ x, hNeighbors x hx⟩)
   let O := K \ C
   let t := (C ∩ H).card
   let W := if t = 0 then O else O \ H
+  let Wide := t = 1 ∧ H.card = 8
+  let V := if Wide then O else W
+  have hK65 : K.card = 65 := by simp [K, card_sdiff, card_pair huv]
+  have hO59 : O.card = 59 := by simp [O, card_sdiff_of_subset hCK, hK65, hC6]
   have hWO : W ⊆ O := by
     dsimp [W]
     split
     · exact Subset.rfl
     · exact sdiff_subset
-  have hW55 : 55 ≤ W.card := by
+  have hWV : W ⊆ V := by
+    by_cases hWide : Wide <;> simp [V, hWide, hWO]
+  have hVO : V ⊆ O := by
+    by_cases hWide : Wide <;> simp [V, hWide, hWO]
+  have hWSize : 54 ≤ W.card ∧ (¬ Wide → 55 ≤ W.card) := by
     by_cases ht : t = 0
-    · have hK65 : K.card = 65 := by simp [K, card_sdiff, card_pair huv]
-      simp [W, O, ht, card_sdiff_of_subset hCK, hK65, hC6]
+    · simp [W, ht, hO59]
     · let L := univ \ H
       have hW : W = L \ C := by
         rw [show W = O \ H by simp [W, ht]]
@@ -133,17 +138,21 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
           rintro (rfl | rfl)
           · exact h.1 hu
           · exact h.1 hv
-      have hL : L.card = 60 := by simp [L, card_sdiff, hH]
+      have hL : L.card + H.card = 67 := by
+        simpa [L] using card_sdiff_add_card_inter (univ : Finset (Fin 67)) H
       have hPart := card_sdiff_add_card_inter L C
       have hInt : L ∩ C = C \ H := by
         ext x
         simp [L, and_comm]
-      rw [← hW, hL, hInt] at hPart
+      rw [← hW, hInt] at hPart
       have htPart := card_sdiff_add_card_inter C H
       change (C \ H).card + t = C.card at htPart
-      omega
+      exact ⟨by omega, fun hNot => by
+        change ¬ (t = 1 ∧ H.card = 8) at hNot
+        omega⟩
   have hBlocked {J : Finset (Fin 67)} (hJ : G.IsIndepSet J) (hJ8 : J.card = 8)
-      (hJK : J ⊆ K) (hNew : J \ C ⊆ W) (hKeep : 5 ≤ (C ∩ J).card)
+      (hJK : J ⊆ K) (hJWidth : (J ∩ H).card ≤ if t = 0 ∨ Wide then 3 else t)
+      (hKeep : 5 ≤ (C ∩ J).card)
       (hLoss : 6 ≤ (C ∩ J).card + ∑ x ∈ K \ J, (ordinaryContacts G J x - 2)) : False := by
     have hBudget := twice_deleted_independent_eight_contacts hG hDegree huv hJ hJ8 hJK hMax
     have hRetained : (C ∩ J).card ≤ bareContacts G J u := card_le_card (by
@@ -182,9 +191,25 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
         · exact mem_insert_self _ _
         · exact mem_insert_of_mem (mem_inter.mpr ⟨hxJ, hxH⟩)
       exact (card_le_card hSub).trans (card_insert_le _ _)
-    have hJWidth : (J ∩ H).card ≤ if t = 0 then 3 else t := by
-      split
-      · rename_i ht
+    rcases hGrades with ⟨hMax7, ht3⟩ | ⟨hH7, hMax8, ht1, ht2⟩
+    · have hCap := independent_bare_sum_high_low_cap (I := I) hLow
+        (fun x hx => hMax7 x (mem_inter.mp hx).2)
+      change t ≤ 3 at ht3
+      split at hJWidth <;> omega
+    · have hCap := independent_bare_sum_high_low_cap (I := I) hLow
+        (fun x hx => hMax8 x (mem_inter.mp hx).2)
+      change 1 ≤ t at ht1
+      change t ≤ 2 at ht2
+      have hNoWide : ¬ (t = 0 ∨ Wide) := by
+        change ¬ (t = 0 ∨ (t = 1 ∧ H.card = 8))
+        omega
+      rw [if_neg hNoWide] at hJWidth
+      omega
+  have hWidthFromLowNew {J : Finset (Fin 67)} (hJ8 : J.card = 8)
+      (hNew : J \ C ⊆ W) (hKeep : 5 ≤ (C ∩ J).card) :
+      (J ∩ H).card ≤ if t = 0 ∨ Wide then 3 else t := by
+      by_cases ht : t = 0
+      · rw [if_pos (Or.inl ht)]
         have hSub : J ∩ H ⊆ J \ C := by
           intro x hx
           obtain ⟨hxJ, hxH⟩ := mem_inter.mp hx
@@ -196,7 +221,10 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
         have hs := card_sdiff_add_card_inter J C
         rw [inter_comm J C] at hs
         omega
-      · rename_i ht
+      · have hT3 : t ≤ 3 := by
+          rcases hGrades with ⟨_, ht3⟩ | ⟨_, _, _, ht2⟩
+          · exact ht3
+          · exact ht2.trans (by decide)
         have hSub : J ∩ H ⊆ C ∩ H := by
           intro x hx
           obtain ⟨hxJ, hxH⟩ := mem_inter.mp hx
@@ -205,20 +233,13 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
           have hxW := hNew (mem_sdiff.mpr ⟨hxJ, hxC⟩)
           rw [show W = O \ H by simp [W, ht]] at hxW
           exact (mem_sdiff.mp hxW).2 hxH
-        exact card_le_card hSub
-    rcases hGrades with ⟨hMax7, ht3⟩ | ⟨hMax8, ht1, ht2⟩
-    · have hCap := independent_bare_sum_high_low_cap (I := I) hLow
-        (fun x hx => hMax7 x (mem_inter.mp hx).2)
-      change t ≤ 3 at ht3
-      split at hJWidth <;> omega
-    · have hCap := independent_bare_sum_high_low_cap (I := I) hLow
-        (fun x hx => hMax8 x (mem_inter.mp hx).2)
-      change 1 ≤ t at ht1
-      change t ≤ 2 at ht2
-      split at hJWidth <;> omega
+        have hWidth : (J ∩ H).card ≤ t := card_le_card hSub
+        split <;> omega
   let Hit := W.filter fun x => 0 < ordinaryContacts G C x
-  let Miss := W \ Hit
+  let HitV := V.filter fun x => 0 < ordinaryContacts G C x
+  let Miss := V \ HitV
   have hHitW : Hit ⊆ W := filter_subset _ _
+  have hHitV : Hit ⊆ HitV := filter_subset_filter _ hWV
   have hUnhit (x : Fin 67) (hx : x ∈ Miss) (a : Fin 67) (ha : a ∈ C) : ¬ G.Adj x a := by
     intro hxa
     have hPositive : 0 < ordinaryContacts G C x := card_pos.mpr ⟨a, mem_filter.mpr ⟨ha, hxa⟩⟩
@@ -226,10 +247,10 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
   have hMissClique : G.IsClique (Miss : Set (Fin 67)) := by
     intro x hx y hy hxy
     by_contra hNonedge
-    have hxW := (mem_sdiff.mp hx).1
-    have hyW := (mem_sdiff.mp hy).1
-    have hxO := mem_sdiff.mp (hWO hxW)
-    have hyO := mem_sdiff.mp (hWO hyW)
+    have hxV := (mem_sdiff.mp hx).1
+    have hyV := (mem_sdiff.mp hy).1
+    have hxO := mem_sdiff.mp (hVO hxV)
+    have hyO := mem_sdiff.mp (hVO hyV)
     let J := insert x (insert y C)
     have hY : G.IsIndepSet (insert y C : Finset (Fin 67)) := indep_insert_of_misses hC (hUnhit y hy)
     have hJ : G.IsIndepSet J := indep_insert_of_misses hY (by
@@ -242,27 +263,61 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
       rw [show J = insert x (insert y C) by rfl, card_insert_of_notMem hxNew,
         card_insert_of_notMem hyO.2, hC6]
     have hJK : J ⊆ K := insert_subset hxO.1 (insert_subset hyO.1 hCK)
-    have hNew : J \ C ⊆ W := by
+    have hNew : J \ C ⊆ V := by
       intro a ha
       obtain ⟨haJ, haC⟩ := mem_sdiff.mp ha
       rcases mem_insert.mp haJ with rfl | haY
-      · exact hxW
+      · exact hxV
       · rcases mem_insert.mp haY with rfl | haOld
-        · exact hyW
+        · exact hyV
         · exact (haC haOld).elim
     have hKeep : (C ∩ J).card = 6 := by
       have hSub : C ⊆ J := (subset_insert y C).trans (subset_insert x (insert y C))
       rw [inter_eq_left.mpr hSub, hC6]
-    exact hBlocked hJ hJ8 hJK hNew (by omega) (by omega)
+    have hWidth : (J ∩ H).card ≤ if t = 0 ∨ Wide then 3 else t := by
+      by_cases hWide : Wide
+      · rw [if_pos (Or.inr hWide)]
+        have hSub : J ∩ H ⊆ insert x (insert y (C ∩ H)) := by
+          intro v hv
+          obtain ⟨hvJ, hvH⟩ := mem_inter.mp hv
+          rcases mem_insert.mp hvJ with rfl | hvJ
+          · exact mem_insert_self _ _
+          · rcases mem_insert.mp hvJ with rfl | hvC
+            · exact mem_insert_of_mem (mem_insert_self _ _)
+            · exact mem_insert_of_mem (mem_insert_of_mem (mem_inter.mpr ⟨hvC, hvH⟩))
+        have hCard := card_le_card hSub
+        have hInsert1 := card_insert_le x (insert y (C ∩ H))
+        have hInsert2 := card_insert_le y (C ∩ H)
+        have ht1 : (C ∩ H).card = 1 := hWide.1
+        omega
+      · have hV : V = W := by simp [V, hWide]
+        exact hWidthFromLowNew hJ8 (hV ▸ hNew) (by omega)
+    exact hBlocked hJ hJ8 hJK hWidth (by omega) (by omega)
   have hMiss3 : Miss.card ≤ 3 := by
     by_contra! hBig
     obtain ⟨S, hS, hS4⟩ := exists_subset_card_eq (show 4 ≤ Miss.card by omega)
     exact hG S ⟨hMissClique.subset (coe_subset.mpr hS), hS4⟩
-  have hHitSize : 52 ≤ Hit.card := by
+  have hWideMiss : W \ Hit ⊆ Miss := by
+    intro x hx
+    obtain ⟨hxW, hxNot⟩ := mem_sdiff.mp hx
+    refine mem_sdiff.mpr ⟨hWV hxW, fun hxHit => ?_⟩
+    exact hxNot (mem_filter.mpr ⟨hxW, (mem_filter.mp hxHit).2⟩)
+  have hDominated : 103 ≤ Hit.card + HitV.card := by
+    have hLowMiss := (card_le_card hWideMiss).trans hMiss3
     have hCount := card_sdiff_add_card_inter W Hit
     rw [inter_eq_right.mpr hHitW] at hCount
-    change Miss.card + Hit.card = W.card at hCount
-    omega
+    by_cases hWide : Wide
+    · have hV : V.card = 59 := by simp [V, hWide, hO59]
+      have hDom := card_sdiff_add_card_inter V HitV
+      rw [inter_eq_right.mpr (filter_subset _ _), hV] at hDom
+      change Miss.card + HitV.card = 59 at hDom
+      have := hWSize.1
+      omega
+    · have hV : V = W := by simp [V, hWide]
+      have hHitEq : HitV = Hit := by simp only [HitV, Hit, hV]
+      rw [hHitEq]
+      have := hWSize.2 hWide
+      omega
   have hFiberCap (a : Fin 67) (ha : a ∈ C) : (fiber G C Hit a).card ≤ 5 := by
     let F := fiber G C Hit a
     have hFOut (x : Fin 67) (hx : x ∈ F) : x ∈ W ∧ x ∉ C := by
@@ -317,7 +372,7 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
         simpa [hT3] using card_le_card hSub
       have hExcess := single_le_sum (s := K \ J) (f := fun x => ordinaryContacts G J x - 2)
         (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨hCK ha, haJ⟩)
-      exact hBlocked hJ hJ8 hJK hNew hRetained (by omega)
+      exact hBlocked hJ hJ8 hJK (hWidthFromLowNew hJ8 hNew hRetained) hRetained (by omega)
     exact triangleFree_independentTwo_card_le_five hTriangle hSmall
   have hPrivate : (oneContact G C Hit).card ≤ 30 := by
     rw [← sum_fiber_sizes]
@@ -329,26 +384,48 @@ theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 
   have hTotal := sum_le_sum (s := Hit) hEach
   simp only [sum_const, smul_eq_mul, sum_add_distrib, ← sum_filter, mul_one] at hTotal
   change Hit.card * 2 ≤ (∑ x ∈ Hit, ordinaryContacts G C x) + (oneContact G C Hit).card at hTotal
-  have hDegreeCap (a : Fin 67) (ha : a ∈ C) : ordinaryContacts G Hit a ≤ 12 := by
+  have hDegreeCap (a : Fin 67) (ha : a ∈ C) : ordinaryContacts G HitV a ≤ 12 := by
     have hNu : u ∈ G.neighborFinset a := (G.mem_neighborFinset _ _).mpr (hNeighbors a ha).1.symm
-    have hSub : Hit.filter (G.Adj a) ⊆ (G.neighborFinset a).erase u := by
+    have hSub : HitV.filter (G.Adj a) ⊆ (G.neighborFinset a).erase u := by
       intro x hx
       obtain ⟨hxHit, hax⟩ := mem_filter.mp hx
-      have hxK := (mem_sdiff.mp (hWO (hHitW hxHit))).1
+      have hxK := (mem_sdiff.mp (hVO (mem_filter.mp hxHit).1)).1
       refine mem_erase.mpr ⟨?_, (G.mem_neighborFinset _ _).mpr hax⟩
       intro heq
       exact (mem_sdiff.mp hxK).2 (heq.symm ▸ mem_insert_self _ _)
     have hBound := card_le_card hSub
     rw [card_erase_of_mem hNu, G.card_neighborFinset_eq_degree] at hBound
-    change (Hit.filter (G.Adj a)).card ≤ 12
+    change (HitV.filter (G.Adj a)).card ≤ 12
     have := hDegree a
     omega
-  have hCap : (∑ a ∈ C, ordinaryContacts G Hit a) ≤ 72 := by
+  have hCap : (∑ a ∈ C, ordinaryContacts G HitV a) ≤ 72 := by
     simpa [hC6] using (sum_le_sum (s := C) hDegreeCap)
-  have hCross : (∑ x ∈ Hit, ordinaryContacts G C x) = ∑ a ∈ C, ordinaryContacts G Hit a :=
-    sum_induced_cross_contacts_comm C Hit
-  rw [hCross] at hTotal
+  have hCross : (∑ x ∈ HitV, ordinaryContacts G C x) = ∑ a ∈ C, ordinaryContacts G HitV a :=
+    sum_induced_cross_contacts_comm C HitV
+  have hExtra : (HitV \ Hit).card ≤ ∑ x ∈ HitV \ Hit, ordinaryContacts G C x := by
+    simpa using (sum_le_sum (s := HitV \ Hit) fun x hx =>
+      Nat.succ_le_of_lt (show 0 < ordinaryContacts G C x from (mem_filter.mp (mem_sdiff.mp hx).1).2))
+  have hSplit := sum_sdiff (f := ordinaryContacts G C) hHitV
+  have hCount := card_sdiff_add_card_inter HitV Hit
+  rw [inter_eq_right.mpr hHitV] at hCount
   omega
+
+#print axioms high_pair_avoidable_from_six_bare_neighbors
+
+open Classical in
+theorem seven_high_pair_avoidable_from_six_bare_neighbors {G : SimpleGraph (Fin 67)}
+    {H C : Finset (Fin 67)} {u v : Fin 67} (hG : G.CliqueFree 4)
+    (hDegree : ∀ x, G.degree x ≤ 13) (hH : H.card = 7) (hu : u ∈ H) (hv : v ∈ H)
+    (huv : u ≠ v) (hNoBare : ¬ Bare G u v) (hC6 : C.card = 6)
+    (hNeighbors : ∀ a ∈ C, Bare G u a) (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hGrades : ((∀ x ∈ H, bareDegree G x ≤ 7) ∧ (C ∩ H).card ≤ 3) ∨
+      ((∀ x ∈ H, bareDegree G x ≤ 8) ∧ 1 ≤ (C ∩ H).card ∧ (C ∩ H).card ≤ 2))
+    (hFloor : ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 9 →
+      52 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2) :
+    ∃ I : Finset (Fin 67), G.IsIndepSet I ∧ I.card = 9 ∧ u ∉ I ∧ v ∉ I :=
+  high_pair_avoidable_from_six_bare_neighbors hG hDegree (by omega) hu hv huv
+    (fun hvC => hNoBare (hNeighbors v hvC)) hC6 hNeighbors hLow
+    (hGrades.imp id (fun h => ⟨hH.le, h⟩)) hFloor
 
 #print axioms seven_high_pair_avoidable_from_six_bare_neighbors
 
