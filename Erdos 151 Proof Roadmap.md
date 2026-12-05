@@ -136,6 +136,8 @@ At independence nine, Lean bounds each high to six bare low neighbors. It exclud
 
 At independence nine, the retained bare contacts from a maximum nine-set of high width $j$ to an omitted vertex are at most $j+3$. The ordinary cost inequality proves this uniformly over the number of highs. A bare-degree-nine hub must have at least six high bare neighbors, strengthening the width-five threshold used in the written cases. [Checked shared reduction](Order67ManyHighViaFloors.md)
 
+With at most fourteen highs and at most six bare low neighbors per high, Lean excludes bare degree nine at independence nine. The ordinary low-degree cost at the high bare neighbors of a grade-nine hub forces the hub to have at most five high bare neighbors, contradicting the checked lower bound of six. [Checked grade-nine proof](Order67ManyHighNineGradeNine.lean)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
