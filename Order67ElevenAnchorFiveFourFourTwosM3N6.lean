@@ -1,0 +1,15 @@
+import Order67ElevenAnchorTwoPrefixRecords
+import Order67ElevenAnchorFiveFourChoices
+
+/-! One bounded ordered mask-pair check. -/
+
+namespace Erdos151.Order67
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 65536 in
+theorem eleven_five_four_four_twos_m3_n6 :
+    elevenTwoPrefixRecordCandidates elevenFiveFourAtlasRows 2 3 2 6
+      ([2,2] ++ List.replicate 7 3) = [] := by
+  decide +kernel
+
+end Erdos151.Order67
