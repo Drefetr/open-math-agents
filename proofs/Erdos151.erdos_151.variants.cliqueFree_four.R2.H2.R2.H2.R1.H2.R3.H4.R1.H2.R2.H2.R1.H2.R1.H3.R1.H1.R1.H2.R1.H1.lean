@@ -532,7 +532,7 @@ theorem OMA.solution : OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R
   have hPhysical := eleven_anchor_nine_saturated_residue_le_four hG bound hI hLocal hSize
     hNine ⟨b, hb, hTwo⟩
   convert hPhysical using 1
-  unfold residue bareSupport Bare
+  unfold Erdos151.FiveFiveTwoActivePort.TwelveAnchorFloor.residue bareSupport Bare
   congr
   funext x
   congr
