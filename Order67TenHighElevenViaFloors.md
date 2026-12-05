@@ -63,4 +63,8 @@ Call two such highs $y,z$ and let $a=c(y)$ and $d=c(z)$. Their bare high neighbo
 
 Now $c\le6$ at every high. A maximum eleven has width $j\ge4$, so its effective cap is at most $75-j\le71$, contradicting floor 74.
 
-This is a written argument. The corresponding Lean graph theorem is pending. [Independence twelve](Order67TenHighTwelveViaFloors.md) · [Independence thirteen](Order67TenHighThirteenViaFloors.md)
+## Lean replay
+
+Lean checks `Erdos151.Order67.TenHighThirteen.Context.eleven_impossible`, with axiom audit `propext`, `Classical.choice`, and `Quot.sound`. [Checked graph theorem](Order67TenHighElevenComplete.lean)
+
+Build `Order67TenHighElevenRanks` and `Order67TenHighElevenGradeBounds`, then `Order67TenHighElevenRigidity` and `Order67TenHighElevenEightSpokeExit`. With the shared `Order67TenHighSevenSpokeGrades` and `Order67TenHighSevenSpokeExit` built, compile `Order67TenHighElevenComplete`. Its SHA-256 over UTF-8 with LF endings is `c37da450264db8d252410120abde34d6af29996dd00925c03d9b01672ffb6c64`. [Independence twelve](Order67TenHighTwelveViaFloors.md) · [Independence thirteen](Order67TenHighThirteenViaFloors.md)

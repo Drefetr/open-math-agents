@@ -333,11 +333,15 @@ In the remaining independence-nine branch, bare degree nine must occur at least 
 
 ## Closure of the ten-high case
 
+Lean proves that every $K_4$-free graph on 67 vertices with at most ten highs has a safe fourteen-set and a clique transversal of size at most 53. The final axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. The last checked branch was exactly ten highs at ordinary independence eleven. [Checked transversal theorem](Order67AtMostTenHigh.lean) · [Independence-eleven graph theorem](Order67TenHighElevenComplete.lean) · [Independence-eleven proof and replay](Order67TenHighElevenViaFloors.md)
+
 The written proof now excludes order-67 counterexamples with at most ten highs under the stated predecessor inputs. The final branch had ordinary independence nine. The ordinary degree deficit and private-fiber count exclude every degree-nine hub. The remaining degree-eight hubs are excluded by comparing the ordinary low-neighbor count with the bare-contact budget after extending or swapping within their bare neighborhoods. The earlier exclusion at maximum bare degree seven finishes the case. [Completed ten-high proof](<Erdos 151 Order 67 Proof.md#closing-ordinary-independence-nine>)
 
 The new graph arguments use the established effective nine-anchor floor of 51 and require no additional catalogue rows. The previous marked replay remains a separate check of the one-hub and nonadjacent two-hub cases. Eleven highs is the next case in the order-67 proof. [Nine-anchor replay](Order67NineAnchorCheck.py) · [Earlier marked replay](Order67MarkedNineCheck.py)
 
 Lean checks the deficit arithmetic for the four-spoke degree-nine obstruction and the incompatible ordinary low-degree bounds when seven bare neighbors are retained. These lemmas take the graph bounds as hypotheses. [Packing arithmetic](Order67PackingArithmetic.lean)
+
+With eleven highs and ordinary independence thirteen, a shorter written argument derives the eight-spoke bound and uses an isolated-eight contact count to finish the branch. The checked first stage bounds bare low neighbors by ten and shows that every ten-spoke high has bare grade ten. [Written independence-thirteen exclusion](Order67ElevenHighThirteenViaFloors.md) · [Checked first stage](Order67ElevenHighThirteenInitial.lean)
 
 ## Effective nine-anchor floor of 52
 
