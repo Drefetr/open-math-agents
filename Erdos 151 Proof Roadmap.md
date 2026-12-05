@@ -132,7 +132,7 @@ The independence-eleven proof bounds every high to seven bare low neighbors, pro
 
 At independence ten, Lean bounds every high to six bare low neighbors. If a six-spoke high exists, its ordinary private fibers force at most three of the four bare-degree-eight highs required in a maximum independent set. If every high has at most five spokes, the ordinary and marked contact budgets exclude bare degree nine, leaving too few bare contacts in any maximum independent set. Ordinary independence nine is the remaining case at exactly eleven highs. [Independence-ten proof and replay](Order67ElevenHighTenViaFloors.md)
 
-At independence nine, Lean now bounds each high to six bare low neighbors. An ordinary enlargement from a low eight-set preserves enough of its bare contacts to violate the local nine-set floor whenever it starts with at least five. [Independence-nine reductions](Order67ElevenHighNineViaFloors.md)
+At independence nine, Lean now bounds each high to six bare low neighbors and bare degree at most eight. A grade-nine high needs at least five bare high neighbors. Induced private fibers rule out a six-spoke neighbor, and the resulting ordinary low-degree sum violates the marked contact bound. [Independence-nine reductions](Order67ElevenHighNineViaFloors.md)
 
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 

@@ -355,7 +355,7 @@ Lean proves the floor of **52** for every ordinary local independent nine-set in
 
 The new replay excludes effective sum 51 for every maximal independent nine-set with clique ordinary private fibers under the order-67 counterexample hypotheses. Joint link and cross-edge bounds reduce 199 initial profiles to 36. Nine complete rows of the pinned Ramsey archive eliminate 33, and the proof handles the two other edge counts by a component argument and one-edge augmentation. The bound applies to each qualifying nine-set. [Written bound](<Erdos 151 Order 67 Proof.md#the-effective-nine-anchor-bound-of-52>) · [Replay](Order67NineAnchor52Check.py)
 
-At exactly eleven highs and ordinary independence nine, Lean proves that each high has at most six bare low neighbors, and that every independent low eight-set retains at most four bare neighbors of any high. The proof needs the effective nine-set floor and the ordinary local eight-set budget. The written proof also derives low independence eight. [Checked initial restrictions](Order67ElevenHighNineViaFloors.md) · [Written eleven-high restrictions](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
+At exactly eleven highs and ordinary independence nine, Lean proves that each high has at most six bare low neighbors and bare degree at most eight. Every independent low eight-set retains at most four bare neighbors of a high. The grade-nine exclusion combines an induced private-fiber count with a marked bound on ordinary low degree. The written proof also derives low independence eight. [Checked restrictions](Order67ElevenHighNineViaFloors.md) · [Written eleven-high restrictions](<Erdos 151 Order 67 Proof.md#first-restrictions-for-eleven-highs>)
 
 ## Closure of the eleven-high case
 
