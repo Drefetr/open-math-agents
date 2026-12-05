@@ -15,6 +15,14 @@ private theorem coverage56_6_0 :
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_0) [2, 2, 2, 2] = true := by
   decide +kernel
 
+/-- The already checked row catalogue for exact width case `56_6_0`. -/
+abbrev exactTwelveAtlasRows56_6_0 := catalogue56_6_0
+
+theorem exactTwelveAtlasCoverage56_6_0 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_0) [2, 2, 2, 2] = true :=
+  coverage56_6_0
+
 theorem width56_6_0 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 2, 2, 2] = true := by
   apply checkWidth_of_catalogue _ _ _ _ _ _ _ catalogue56_6_0 coverage56_6_0
@@ -27,6 +35,14 @@ private theorem coverage56_6_1 :
     checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_1) [2, 2, 3, 1] = true := by
   decide +kernel
+
+/-- The already checked row catalogue for exact width case `56_6_1`. -/
+abbrev exactTwelveAtlasRows56_6_1 := catalogue56_6_1
+
+theorem exactTwelveAtlasCoverage56_6_1 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_1) [2, 2, 3, 1] = true :=
+  coverage56_6_1
 
 theorem width56_6_1 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 2, 3, 1] = true := by
@@ -41,6 +57,14 @@ private theorem coverage56_6_2 :
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_2) [2, 2, 4, 0] = true := by
   decide +kernel
 
+/-- The already checked row catalogue for exact width case `56_6_2`. -/
+abbrev exactTwelveAtlasRows56_6_2 := catalogue56_6_2
+
+theorem exactTwelveAtlasCoverage56_6_2 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_2) [2, 2, 4, 0] = true :=
+  coverage56_6_2
+
 theorem width56_6_2 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 2, 4, 0] = true := by
   apply checkWidth_of_catalogue _ _ _ _ _ _ _ catalogue56_6_2 coverage56_6_2
@@ -53,6 +77,14 @@ private theorem coverage56_6_3 :
     checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_3) [2, 3, 2, 1] = true := by
   decide +kernel
+
+/-- The already checked row catalogue for exact width case `56_6_3`. -/
+abbrev exactTwelveAtlasRows56_6_3 := catalogue56_6_3
+
+theorem exactTwelveAtlasCoverage56_6_3 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_3) [2, 3, 2, 1] = true :=
+  coverage56_6_3
 
 theorem width56_6_3 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 3, 2, 1] = true := by
@@ -204,6 +236,14 @@ private theorem coverage56_6_4 :
     checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_4) [2, 3, 3, 0] = true := by
   decide +kernel
+
+/-- The already checked row catalogue for exact width case `56_6_4`. -/
+abbrev exactTwelveAtlasRows56_6_4 := catalogue56_6_4
+
+theorem exactTwelveAtlasCoverage56_6_4 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_4) [2, 3, 3, 0] = true :=
+  coverage56_6_4
 
 theorem width56_6_4 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 3, 3, 0] = true := by

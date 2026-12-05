@@ -15,6 +15,14 @@ private theorem coverage56_6_5 :
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_5) [2, 4, 2, 0] = true := by
   decide +kernel
 
+/-- The already checked row catalogue for exact width case `56_6_5`. -/
+abbrev exactTwelveAtlasRows56_6_5 := catalogue56_6_5
+
+theorem exactTwelveAtlasCoverage56_6_5 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_5) [2, 4, 2, 0] = true :=
+  coverage56_6_5
+
 theorem width56_6_5 :
     checkAt 56 6 packedCommon56 packedTouching56 [2, 4, 2, 0] = true := by
   apply checkWidth_of_catalogue _ _ _ _ _ _ _ catalogue56_6_5 coverage56_6_5
@@ -27,6 +35,14 @@ private theorem coverage56_6_6 :
     checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_6) [3, 2, 2, 1] = true := by
   decide +kernel
+
+/-- The already checked row catalogue for exact width case `56_6_6`. -/
+abbrev exactTwelveAtlasRows56_6_6 := catalogue56_6_6
+
+theorem exactTwelveAtlasCoverage56_6_6 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_6) [3, 2, 2, 1] = true :=
+  coverage56_6_6
 
 theorem width56_6_6 :
     checkAt 56 6 packedCommon56 packedTouching56 [3, 2, 2, 1] = true := by
@@ -178,6 +194,14 @@ private theorem coverage56_6_7 :
     checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
       packedCommon56 packedTouching56 (inCatalogue 4 catalogue56_6_7) [3, 2, 3, 0] = true := by
   decide +kernel
+
+/-- The already checked row catalogue for exact width case `56_6_7`. -/
+abbrev exactTwelveAtlasRows56_6_7 := catalogue56_6_7
+
+theorem exactTwelveAtlasCoverage56_6_7 :
+    checkWidth 7 4 (atlasLevel7Rows[56]?.getD #[]) (atlasLevel4Rows[6]?.getD #[])
+      packedCommon56 packedTouching56 (inCatalogue 4 exactTwelveAtlasRows56_6_7) [3, 2, 3, 0] = true :=
+  coverage56_6_7
 
 theorem width56_6_7 :
     checkAt 56 6 packedCommon56 packedTouching56 [3, 2, 3, 0] = true := by
