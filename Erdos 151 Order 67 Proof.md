@@ -400,6 +400,8 @@ Run the [five-high verifier](Order67FiveHighCheck.py) with the path to the pinne
 
 ## Exactly six high vertices
 
+A shorter proof uses the effective floors at ordinary local ranks nine through thirteen. In the independence-nine branch, every high can be avoided and every maximum nine would have to omit two highs that together cover all edges in the high graph. The capped contacts force both omitted highs to have a neighbor among the four selected highs, making the required family of covers impossible. [Direct six-high proof](Order67SixHighViaFloors.md)
+
 With exactly six highs, the concentration bound still gives $c_u\le8$. An independent $a$-set can have effective bare sum at most $5(a-j)+8j+(6-j)\min(j,2)\le5a+18$, where $j$ is its high count. The lower bounds of 80 and 95 at ordinary independence 12 and 13 therefore exclude both values. It remains to consider independence nine, ten and eleven.
 
 ### More constraints on private groups
