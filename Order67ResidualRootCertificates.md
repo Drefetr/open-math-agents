@@ -37,3 +37,5 @@ The order-16 bound of 60 excludes at most 59 edges by reducing to a root of degr
 ## The order-18 minimum for $(4,5)$ graphs
 
 A graph on 18 vertices with no four-clique and no independent five-set has at least 50 edges, and a checked graph attains 50. The previous lower bound of 49 reduces the proof to excluding exactly 49 edges. The root argument leaves two exterior densities, 26 and 27 edges. Checked rooted-cut certificates rule out both. The 26-edge replay covers 280 projections across eight exterior labels, with its exact sources and hashes in the replay archive. [Exact minimum](Order67FourFiveEighteenExactMinimum.lean) · [26-edge replay](order67_eighteen_edge49_far26_replay/README.md) · [27-edge exclusion](Order67FourFiveEighteenEdge49Far27Verified.lean)
+
+The exact minimum directly gives the effective floor of 52 for a nine-anchor set with an 18-vertex residue. The packing upper bound of 49 edges at effective sum at most 51 contradicts the 50-edge minimum for that residue. [Checked residue corollary](Order67FourFiveEighteenExactMinimum.lean)
