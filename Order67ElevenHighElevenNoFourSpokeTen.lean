@@ -56,8 +56,8 @@ private theorem Context.marked_with_deficit_no_four (c : Context G H)
 open Classical in
 /-- A grade-nine six-spoke high with at most one grade-ten bare neighbor
 has a saturated local ten retaining all three of its high bare neighbors. -/
-theorem Context.eleven_type_a_ten_profile_of_at_most_one_grade_ten_neighbor
-    (c : Context G H) (hAlpha : G.indepNum = 11)
+theorem Context.type_a_ten_profile_of_at_most_one_grade_ten_neighbor
+    (c : Context G H) (hAlpha : G.indepNum ≤ 11)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
     (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
@@ -205,6 +205,26 @@ theorem Context.eleven_type_a_ten_profile_of_at_most_one_grade_ten_neighbor
   exact ⟨I, hI, hI10, hS5, hRetain, hTypes, hA4, hC1, huI, hPC, hE⟩
 
 open Classical in
+theorem Context.eleven_type_a_ten_profile_of_at_most_one_grade_ten_neighbor
+    (c : Context G H) (hAlpha : G.indepNum = 11)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
+    (hTenSpokes : ∀ v ∈ H, bareDegree G v = 10 → spokes G H v ≤ 4)
+    {u : Fin 67} (hu : u ∈ H) (h9 : bareDegree G u = 9) (h6 : spokes G H u = 6)
+    (hAtMostOne : (H.filter (fun v => Bare G u v ∧ bareDegree G v = 10)).card ≤ 1) :
+    ∃ I : Finset (Fin 67), G.IsIndepSet I ∧ I.card = 10 ∧ (I ∩ H).card = 5 ∧
+      H.filter (Bare G u) ⊆ I ∩ H ∧
+      (∀ v ∈ I ∩ H, bareDegree G v = 9 ∧ spokes G H v = 6 ∨
+          bareDegree G v = 8 ∧ spokes G H v = 7) ∧
+      ((I ∩ H).filter (fun v => bareDegree G v = 9 ∧ spokes G H v = 6)).card = 4 ∧
+      ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)).card = 1 ∧
+      u ∉ I ∧ bareContacts G I u = 8 ∧
+      (∑ w ∈ univ \ I, (bareContacts G I w - 2)) = 6 :=
+  c.type_a_ten_profile_of_at_most_one_grade_ten_neighbor hAlpha.le hGrade hSpokes
+    hGradeSum hTenSpokes hu h9 h6 hAtMostOne
+
+open Classical in
 theorem Context.eleven_type_a_two_grade_ten_bare_neighbors_of_one
     (c : Context G H) (hAlpha : G.indepNum = 11)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
@@ -222,6 +242,7 @@ theorem Context.eleven_type_a_two_grade_ten_bare_neighbors_of_one
   omega
 
 #print axioms Context.eleven_type_a_ten_profile_of_at_most_one_grade_ten_neighbor
+#print axioms Context.type_a_ten_profile_of_at_most_one_grade_ten_neighbor
 
 open Classical in
 private theorem grade_ten_not_bare_adjacent_no_four

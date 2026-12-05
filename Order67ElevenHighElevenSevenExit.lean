@@ -8,8 +8,8 @@ open Finset SimpleGraph AtMostFiveHigh
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-theorem Context.eleven_impossible_of_final_grade_bounds (c : Context G H)
-    (hAlpha : G.indepNum = 11)
+theorem Context.impossible_of_final_grade_bounds_of_indep_le_eleven (c : Context G H)
+    (hAlpha : G.indepNum ≤ 11)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
     (hSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
@@ -22,7 +22,7 @@ theorem Context.eleven_impossible_of_final_grade_bounds (c : Context G H)
   have hC7 : C.card = 7 := hu7
   have hCL : C ⊆ lows H := filter_subset _ _
   obtain ⟨J, hJL, hJ, hJSize, hLost⟩ :=
-    c.eleven_low_seven_enlarges hAlpha hSpokes hGrade hSum hu hu7
+    c.low_seven_enlarges_of_indep_le_eleven hAlpha hSpokes hGrade hSum hu hu7
   change J.card = C.card + 1 at hJSize
   change (C \ J).card ≤ 1 at hLost
   have hJ8 : J.card = 8 := by omega
@@ -113,6 +113,20 @@ theorem Context.eleven_impossible_of_final_grade_bounds (c : Context G H)
     rw [sum_add_distrib, sum_const, smul_eq_mul] at hGradeSum
     omega
 
+open Classical in
+theorem Context.eleven_impossible_of_final_grade_bounds (c : Context G H)
+    (hAlpha : G.indepNum = 11)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
+    (hTenSpokes : ∀ v ∈ H, bareDegree G v = 10 → spokes G H v ≤ 3)
+    (hTenCount : (H.filter fun v => bareDegree G v = 10).card ≤ 1)
+    (hNoA : ∀ v ∈ H, bareDegree G v = 9 → spokes G H v ≠ 6)
+    (hSeven : ∃ v ∈ H, spokes G H v = 7) : False :=
+  c.impossible_of_final_grade_bounds_of_indep_le_eleven hAlpha.le hSpokes hGrade hSum
+    hTenSpokes hTenCount hNoA hSeven
+
+#print axioms Context.impossible_of_final_grade_bounds_of_indep_le_eleven
 #print axioms Context.eleven_impossible_of_final_grade_bounds
 
 end Erdos151.Order67.ElevenHighThirteen

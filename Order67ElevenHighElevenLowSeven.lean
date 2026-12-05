@@ -9,8 +9,8 @@ open Finset SimpleGraph AtMostFiveHigh
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-theorem Context.eleven_no_nine_with_seven_low_contacts_and_two_highs (c : Context G H)
-    (hAlpha : G.indepNum = 11) (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
+theorem Context.no_nine_with_seven_low_contacts_and_two_highs (c : Context G H)
+    (hAlpha : G.indepNum ≤ 11) (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
     (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
     {u : Fin 67} (hu : u ∈ H) {J : Finset (Fin 67)} (hJ : G.IsIndepSet J)
@@ -68,7 +68,7 @@ theorem Context.eleven_no_nine_with_seven_low_contacts_and_two_highs (c : Contex
     omega
 
 open Classical in
-theorem Context.eleven_low_seven_enlarges (c : Context G H) (hAlpha : G.indepNum = 11)
+theorem Context.low_seven_enlarges_of_indep_le_eleven (c : Context G H) (hAlpha : G.indepNum ≤ 11)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
     (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
     {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7) :
@@ -135,9 +135,29 @@ theorem Context.eleven_low_seven_enlarges (c : Context G H) (hAlpha : G.indepNum
       mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_insert_of_mem (mem_insert_of_mem hv),
         (mem_sdiff.mp (hCL hv)).2⟩, (mem_filter.mp hv).2⟩
     exact hC7.ge.trans (card_le_card hSub)
-  exact c.eleven_no_nine_with_seven_low_contacts_and_two_highs hAlpha hSpokes hGrade
+  exact c.no_nine_with_seven_low_contacts_and_two_highs hAlpha hSpokes hGrade
     hGradeSum hu hJ hJ9 hJWidth hRetain
 
+open Classical in
+theorem Context.eleven_no_nine_with_seven_low_contacts_and_two_highs (c : Context G H)
+    (hAlpha : G.indepNum = 11) (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
+    {u : Fin 67} (hu : u ∈ H) {J : Finset (Fin 67)} (hJ : G.IsIndepSet J)
+    (hJ9 : J.card = 9) (hJWidth : (J ∩ H).card ≤ 2)
+    (hJRetain : 7 ≤ bareContacts G (J \ H) u) : False :=
+  c.no_nine_with_seven_low_contacts_and_two_highs hAlpha.le hSpokes hGrade hGradeSum
+    hu hJ hJ9 hJWidth hJRetain
+
+open Classical in
+theorem Context.eleven_low_seven_enlarges (c : Context G H) (hAlpha : G.indepNum = 11)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hGradeSum : ∀ v ∈ H, bareDegree G v + spokes G H v ≤ 15)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7) :
+    enlargesIn G ((lows H).filter (Bare G u)) (lows H) :=
+  c.low_seven_enlarges_of_indep_le_eleven hAlpha.le hSpokes hGrade hGradeSum hu hu7
+
+#print axioms Context.low_seven_enlarges_of_indep_le_eleven
 #print axioms Context.eleven_low_seven_enlarges
 
 end Erdos151.Order67.ElevenHighThirteen
