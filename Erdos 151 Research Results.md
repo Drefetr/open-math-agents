@@ -387,7 +387,7 @@ The pinned Lean environment checks that each outsider of an independent thirteen
 
 ## Closure of the twelve-high case
 
-The written proof excludes all five independence numbers at exactly twelve highs under the predecessor inputs. An order-67 counterexample must have at least thirteen vertices of bare degree at least six. The pinned Lean environment also checks the general bare-private capacity and the residual bound for independent twelve-sets. End-to-end formalization of the case analysis remains to be done. [Case conclusion](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>) · [Lean contact bounds](Order67PrivateGroups.lean)
+The written proof excludes all five independence numbers at exactly twelve highs under the predecessor inputs. The written order-67 argument therefore requires at least thirteen vertices of bare degree at least six in a counterexample. Lean covers the full independence-nine branch and the listed reductions at higher ranks. [Written conclusion](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>) · [Lean results and replay](Order67TwelveHighViaFloors.md)
 
 ## Thirteen-high exclusion
 
