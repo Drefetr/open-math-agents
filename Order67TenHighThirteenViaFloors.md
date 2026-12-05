@@ -32,4 +32,8 @@ With $c\le8$, the maximum-thirteen cap $85+j$ forces $j=10$ and every selected h
 
 Take the bare low eight of any high. Its eight-set is ordinary nonlocal because the center contributes six units of ordinary excess and the rank-eight allowance is two. Its enlargements to nine, ten, and eleven have raw caps $51,62,73$. The twelve successor has raw cap at most 84 and retains at least four of the starting lows, so centered excess of at least two rules out locality. The maximum thirteen successor retains at least three of those lows. It omits the center and selects at most nine highs, giving raw cap 92. This contradicts floor 95 and excludes independence thirteen with ten highs.
 
-This is a written argument. The corresponding graph-level Lean theorem is in progress.
+## Lean replay
+
+Lean checks `Erdos151.Order67.TenHighThirteen.Context.thirteen_impossible` in the pinned Lean 4.33.1 environment. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Checked graph theorem](Order67TenHighThirteenFinish.lean)
+
+Build the modules prefixed `Order67TenHighThirteen` in the order `Support`, `Rigidity`, `Spokes`, `NineRigidity`, `Degree`, `Eleven`, `LowNine`, and `Finish`. The final source has SHA-256 `f68d49fb1281abc814a6345c37ed7ef169715957e0a8700fa47115690fb38814` over UTF-8 with LF endings.

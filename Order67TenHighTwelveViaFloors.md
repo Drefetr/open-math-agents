@@ -32,4 +32,8 @@ The bare ten of $x$ has width four and retains six bare lows, giving effective c
 
 The eleven successor of that ten has width $j\le6$ and retains $q\ge5$. Its floor would require $S\ge7j+q-1$. Using $b+c\le16$, its raw sum less centered loss is at most $58+4j-2q\le72$. The maximum twelve successor has width at most eight and retains at least four lows, so its effective cap is at most 84. Equality requires eight chosen eight-spoke highs, all bare-isolated among the highs, while the one unmarked omitted high needs two bare contacts. Hence $c\le7$. The final maximum-twelve cap is then 80, below floor 84.
 
-This is a written argument. The rank-thirteen argument for ten highs is recorded separately. [Ten-high independence-thirteen argument](Order67TenHighThirteenViaFloors.md)
+## Lean replay
+
+Lean checks `Erdos151.Order67.ten_highs_independence_twelve_impossible` in the pinned Lean 4.33.1 environment. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. The argument uses the verified local floors and no new solver input. [Checked graph theorem](Order67TenHighTwelveTerminal.lean)
+
+Build `Order67TenHighThirteenSupport` and `Order67TenHighThirteenRigidity` first. Continue with the modules prefixed `Order67TenHighTwelve` in the order `Initial`, `Spokes`, `GradeCaps`, `Rigidity`, `GradeTen`, and `Terminal`. The terminal source has SHA-256 `b62e313671aafe0f0141dd073cafbffcfa40c7ebb0fd253fc854d21504a9317a` over UTF-8 with LF endings. [Ten-high independence-thirteen argument](Order67TenHighThirteenViaFloors.md)
