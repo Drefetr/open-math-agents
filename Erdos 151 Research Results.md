@@ -305,6 +305,8 @@ Lean verifies that the maximum bare degree is at most seven in this branch under
 
 At nine highs and ordinary independence thirteen, Lean excludes the whole branch. The proof uses the effective floors through rank thirteen and follows the bare neighborhoods through ordinary enlargements. [Checked rank thirteen](Order67NineHighUpperRanks.lean) · [Written upper-rank arguments](Order67NineHighUpperRanksViaFloors.md)
 
+At nine highs and ordinary independence ten, Lean bounds each high's bare low degree by six and every bare degree by nine. It also checks that every ordinary edge at a grade-nine vertex is bare. [Spoke and grade bounds](Order67NineHighTenSpokes.lean) · [Written independence-ten argument](Order67NineHighTenViaFloors.md)
+
 The eleven-anchor lower bound also increases to 73 by direct enumeration of residual graphs of orders five and six, their ordinary links to the anchors and the private-group patterns. The replay excludes every one of the eleven profiles at effective sum at most 72. It uses the full $13z$ degree budget and asks only for safety with known ambient triangle witnesses. Run `python -B Order67ElevenAnchorCheck.py`. This refinement has a Python replay and a written soundness argument. [Eleven-anchor verifier](Order67ElevenAnchorCheck.py)
 
 ## Closure of the nine-high case
