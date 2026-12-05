@@ -122,6 +122,8 @@ The written proof and its finite replays give a safe fourteen-set for an order-6
 
 Lean proves the safe fourteen-set and the equivalent transversal bound of 53 at order 67 when there are at most seven highs. At independence nine the seven-high proof uses an exhaustive kernel check of 107 triangle-free high graphs. The higher independence ranks use the effective contact floors and retained bare neighborhoods. [Checked seven-high theorem](Order67AtMostSevenHigh.lean) · [Independence nine](Order67SevenHighNineViaFloors.md) · [Independence ten through thirteen](Order67SevenHighHigherRanksViaFloors.md)
 
+With exactly eight highs, Lean also excludes ordinary independence ten through thirteen. The independence-nine branch uses a separate projection on the bare high graph. [Independence ten](Order67EightHighTen.lean) · [Independence eleven](Order67EightHighEleven.lean) · [Independence twelve and thirteen](Order67EightHighUpperRanks.lean) · [Written higher-rank proof](Order67EightHighHigherRanksViaFloors.md)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
