@@ -2,7 +2,7 @@ import Order67AtMostFiveHighCommon
 import Order67ElevenHighThirteenInitial
 import Order67TenAnchorLinkCaps
 
-/-! At independence nine, eleven highs of bare degree at most six are impossible. -/
+/-! At independence nine, at most fourteen highs of bare degree at most six are impossible. -/
 namespace Erdos151.Order67.ElevenHighThirteen
 
 open Finset SimpleGraph AtMostFiveHigh
@@ -18,15 +18,17 @@ private theorem outside_of_positive_bare_contacts {I : Finset (Fin 67)} {u : Fin
   exact hI hu hvI huv.1.ne huv.1
 
 open Classical in
-private theorem Context.nine_no_eight_retaining_five_with_two_lows (c : Context G H)
+private theorem nine_no_eight_retaining_five_with_two_lows
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hDegree : ∀ v, G.degree v ≤ 13) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6)
     {I : Finset (Fin 67)} {u : Fin 67} (hI : G.IsIndepSet I) (hI8 : I.card = 8)
     (hRetain : 5 ≤ bareContacts G I u) (hLow : 2 ≤ (I \ H).card) : False := by
   have huI := outside_of_positive_bare_contacts hI (by omega : 0 < bareContacts G I u)
   have hNonlocal : ¬ OrdinaryLocal G I := by
     intro hLocal
-    have hOrd := ordinary_local_deficit_private_excess_bound (P := ∅) c.fourFree
-      hI hLocal (empty_subset _) (by simp) (fun v _ => c.degree v)
+    have hOrd := ordinary_local_deficit_private_excess_bound (P := ∅) hG
+      hI hLocal (empty_subset _) (by simp) (fun v _ => hDegree v)
     have hCharge := single_le_sum (s := univ \ I) (f := fun v => bareContacts G I v - 2)
       (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, huI⟩)
     omega
@@ -48,12 +50,12 @@ private theorem Context.nine_no_eight_retaining_five_with_two_lows (c : Context 
     mem_sdiff.mpr ⟨(mem_inter.mp hv).2, (mem_sdiff.mp (mem_inter.mp hv).1).2⟩
   have hLowCard := card_le_card hLowSub
   have huJ := outside_of_positive_bare_contacts hJ (by omega : 0 < bareContacts G J u)
-  have hFloor := effective_floor_at_local_nine c.fourFree c.no14 hJ
+  have hFloor := effective_floor_at_local_nine hG hNo14 hJ
     (ordinary_local_of_maximum_independent hJ (hJ9.trans hAlpha.symm)) hJ9
   change 52 ≤ effective G J at hFloor
   have hRaw := bareDegree_sum_eq_effective_add_excess hJ
   change (∑ v ∈ J, bareDegree G v) = effective G J + _ at hRaw
-  have hCap := independent_bare_sum_high_low_cap c.lowGrade (I := J)
+  have hCap := independent_bare_sum_high_low_cap hLowGrade (I := J)
     (fun v hv => hGrade v (mem_inter.mp hv).2)
   have hPart := card_sdiff_add_card_inter J H
   have hCharge := single_le_sum (s := univ \ J) (f := fun v => bareContacts G J v - 2)
@@ -61,15 +63,18 @@ private theorem Context.nine_no_eight_retaining_five_with_two_lows (c : Context 
   omega
 
 open Classical in
-private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
-    (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6)
+private theorem nine_spokes_le_two_of_grade_six
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hDegree : ∀ v, G.degree v ≤ 13) (hAlpha : G.indepNum = 9)
+    (hHighGrade : ∀ v ∈ H, 6 ≤ bareDegree G v)
+    (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6)
     {u : Fin 67} (hu : u ∈ H) : spokes G H u ≤ 2 := by
   by_contra! hLarge
   let A := (univ : Finset (Fin 67)).filter (Bare G u)
   let U := (univ \ insert u A).filter fun x => ordinaryContacts G A x = 0
   let K := univ \ insert u U
   have hA : G.IsIndepSet A := bareNeighbors_independent G univ u
-  have hA6 : A.card = 6 := le_antisymm (hGrade u hu) (c.highGrade u hu)
+  have hA6 : A.card = 6 := le_antisymm (hGrade u hu) (hHighGrade u hu)
   have hOld (v : Fin 67) (hv : v ∈ A) : Bare G u v := (mem_filter.mp hv).2
   have hALeq : (A \ H).card = spokes G H u := by
     change (A \ H).card = ((lows H).filter (Bare G u)).card
@@ -83,8 +88,8 @@ private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
       mem_filter.mpr ⟨(mem_inter.mp hv).2, hOld v (mem_inter.mp hv).1⟩
     have hKeep := card_le_card hSub
     change _ ≤ bareContacts G J u at hKeep
-    exact c.nine_no_eight_retaining_five_with_two_lows hAlpha hGrade (u := u) hJ hJ8
-      (by omega) hLow
+    exact nine_no_eight_retaining_five_with_two_lows hG hNo14 hDegree hLowGrade
+      hAlpha hGrade (u := u) hJ hJ8 (by omega) hLow
   have hUMiss (x : Fin 67) (hx : x ∈ U) (a : Fin 67) (ha : a ∈ A) : ¬ G.Adj x a := by
     intro hxa
     have hZero := (mem_filter.mp hx).2
@@ -113,7 +118,7 @@ private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
   have hU3 : U.card ≤ 3 := by
     by_contra! hBig
     obtain ⟨Q, hQU, hQ4⟩ := exists_subset_card_eq (show 4 ≤ U.card by omega)
-    exact c.fourFree Q ⟨hUClique.subset (coe_subset.mpr hQU), hQ4⟩
+    exact hG Q ⟨hUClique.subset (coe_subset.mpr hQU), hQ4⟩
   have hAK : A ⊆ K := by
     intro x hx
     refine mem_sdiff.mpr ⟨mem_univ _, ?_⟩
@@ -138,7 +143,7 @@ private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
     let F := fiber G A (K \ A) a
     have hTri : G.CliqueFreeOn (F : Set (Fin 67)) 3 := by
       intro T hTF hTC
-      exact c.fourFree _ (hTC.insert (a := a) fun v hv => (fiber_contact (hTF hv)).2.symm)
+      exact hG _ (hTC.insert (a := a) fun v hv => (fiber_contact (hTF hv)).2.symm)
     apply triangleFree_independentTwo_card_le_five hTri
     intro T hTF hT
     by_contra! hBig
@@ -181,7 +186,7 @@ private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
       card_pos.mpr ⟨u, mem_filter.mpr ⟨mem_insert_self _ _, (hOld a ha).1.symm⟩⟩
     have hSplit := ordinary_degree_high_low_partition G (insert u U) a
     change ordinaryContacts G K a + ordinaryContacts G (insert u U) a = G.degree a at hSplit
-    have := c.degree a
+    have := hDegree a
     omega
   have hTotal : (∑ a ∈ A, ordinaryContacts G K a) ≤ 72 := by
     simpa [hA6] using sum_le_sum (s := A) hEach
@@ -189,24 +194,44 @@ private theorem Context.nine_spokes_le_two_of_grade_six (c : Context G H)
   omega
 
 open Classical in
-theorem Context.nine_impossible_of_bare_grade_le_six (c : Context G H)
-    (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6) : False := by
+theorem nine_impossible_of_bare_grade_le_six_of_at_most_fourteen_highs
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hHMax : H.card ≤ 14) (hAlpha : G.indepNum = 9)
+    (hHighGrade : ∀ v ∈ H, 6 ≤ bareDegree G v)
+    (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6) :
+    False := by
+  have hDegree (v : Fin 67) : G.degree v ≤ 13 := by
+    simpa using hNo14 (G.neighborFinset v) (Erdos151.Pack_Clique151Pivot_good_neighborhood G hG v)
   obtain ⟨I, hI⟩ := G.exists_isNIndepSet_indepNum
   have hI9 := hI.card_eq.trans hAlpha
   have hInd := hI.isIndepSet
-  have hFloor := effective_floor_at_local_nine c.fourFree c.no14 hInd
+  have hFloor := effective_floor_at_local_nine hG hNo14 hInd
     (ordinary_local_of_maximum_independent hInd hI.card_eq) hI9
   change 52 ≤ effective G I at hFloor
-  have hPack := c.effective_rank_cap hInd
-    (fun v hv => c.nine_spokes_le_two_of_grade_six hAlpha hGrade (mem_inter.mp hv).2)
+  have hPack := effective_sum_add_low_contacts_to_highs_le (H := H) hInd
+    (fun v hv => hLowGrade v (mem_sdiff.mp hv).2)
+  change effective G I + _ ≤ 5 * (I \ H).card +
+    (∑ v ∈ I ∩ H, spokes G H v) + 2 * (H \ I).card at hPack
+  have hSpokeSum : (∑ v ∈ I ∩ H, spokes G H v) ≤ 2 * (I ∩ H).card := by
+    simpa [Nat.mul_comm] using (sum_le_sum (s := I ∩ H) fun v hv =>
+      nine_spokes_le_two_of_grade_six hG hNo14 hDegree hAlpha hHighGrade hLowGrade hGrade
+        (mem_inter.mp hv).2)
   have hRaw := bareDegree_sum_eq_effective_add_excess hInd
   change (∑ v ∈ I, bareDegree G v) = effective G I + _ at hRaw
-  have hCap := independent_bare_sum_high_low_cap c.lowGrade (I := I)
+  have hCap := independent_bare_sum_high_low_cap hLowGrade (I := I)
     (fun v hv => hGrade v (mem_inter.mp hv).2)
   have hPart := card_sdiff_add_card_inter I H
-  have hHigh := c.high_partition I
+  have hHigh : (H \ I).card + (I ∩ H).card = H.card := by
+    rw [inter_comm I H, card_sdiff_add_card_inter]
   omega
 
+open Classical in
+theorem Context.nine_impossible_of_bare_grade_le_six (c : Context G H)
+    (hAlpha : G.indepNum = 9) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 6) : False :=
+  nine_impossible_of_bare_grade_le_six_of_at_most_fourteen_highs c.fourFree c.no14
+    (c.eleven.le.trans (by decide)) hAlpha c.highGrade c.lowGrade hGrade
+
+#print axioms nine_impossible_of_bare_grade_le_six_of_at_most_fourteen_highs
 #print axioms Context.nine_impossible_of_bare_grade_le_six
 
 end Erdos151.Order67.ElevenHighThirteen

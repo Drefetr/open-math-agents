@@ -138,6 +138,10 @@ At independence nine, the retained bare contacts from a maximum nine-set of high
 
 At eleven through fourteen highs and independence nine, the checked low-spoke bound gives each high at most six bare low neighbors. This supplies the hypothesis of the shared grade-nine exclusion. The ordinary low-degree cost at the high bare neighbors of a grade-nine hub forces the hub to have at most five high bare neighbors, contradicting the checked lower bound of six. [Checked proof and reductions](Order67ManyHighViaFloors.md)
 
+The combined independence-nine theorem forces maximum bare degree seven or eight. A grade-eight high has at most five bare low neighbors. The remaining branches at twelve through fourteen highs have maximum grade seven or have a grade-eight high with at most five bare low neighbors. [Checked graph reduction](Order67ManyHighNineReduction.lean)
+
+For up to fourteen highs, under the eight-spoke cap and ordinary independence at most thirteen, Lean checks the degree-plus-spoke bound of eighteen. At ordinary independence thirteen every maximum set selects at least six highs, including at least four eight-spoke highs with thirteen highs overall or two with fourteen. The low-nine bound gives at most eight missed highs under the same cap. [Checked grade bounds](Order67ManyHighUpperGrades.lean) · [Checked low-nine bound](Order67ManyHighUpperGradesLowNine.lean)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |

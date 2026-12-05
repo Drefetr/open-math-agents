@@ -19,3 +19,27 @@ Seven bare low neighbors of a high would therefore dominate the lows with clique
 If a high has at least four low bare spokes, an independent set of extra ordinary low neighbors cannot enlarge its bare neighborhood directly to nine. The new nine-set would have high width $b-c$ and retain $b$ bare contacts, contrary to $b\le b-c+3$. Together with the small extra-neighbor link bounds and the six-spoke cap, this gives $\ell+2b\le22$ for each bare high neighbor of a hub, where $\ell$ is its ordinary low degree, $b$ its bare degree and $c$ its bare low degree.
 
 For a grade-nine hub with $t$ high bare neighbors the raw floor after centered excess seven gives $B_H\ge14+5t$. Thus the ordinary low degree sum is at most $12t-28$. The ordinary budget requires at least $14t-10-2h$ when there are $h$ highs. For $h\le14$ these inequalities give $t\le5$, while the retained-contact bound requires $t\ge6$. [Checked grade-nine exclusion](Order67ManyHighNineGradeNine.lean)
+
+## Grade-eight highs with six spokes
+
+Once bare degree is at most eight, a six-spoke grade-eight hub has a bare eight with two high anchors. A free extension would retain eight bare contacts at too small a width. A nonadjacent private-pair swap would retain seven and require four selected highs all of bare degree eight. Each must be impure by the ordinary cost budget.
+
+The two entrants can have at most one private vertex apiece. Two privates at one entrant, together with the other entrant, would give an independent triple in the old private fiber: both privates meet the same two adjacent vertices, so any edge between them would form a $K_4$. That triple would replace the old anchor to give independence ten. The maximum nine-set after the swap therefore has at most sixteen private outsiders. Its four selected highs must each have ordinary low degree five, which forces three bare low neighbors and a nonbare ordinary low edge. Appending such an extra low to an old high's bare eight yields a new nine-set containing the pure hub. Its ordinary cost exceeds the budget of nineteen. [Checked private-pair count](Order67ManyHighNineEightSixSwap.lean) · [Checked grade-eight six-spoke exclusion](Order67ManyHighNineEightSix.lean)
+
+## Final grade-six branch
+
+At ordinary independence nine, the all-grade-six contradiction extends through fourteen highs. An independent eight retaining five bare neighbors and two lows would have to enlarge, and its successor retains four bare neighbors and at least one low, which fails floor 52. A bare six with three lows would otherwise force an uncovered clique of at most three and private fibers of size at most five. The induced incidence count contradicts those capacities. Thus each high has at most two low bare neighbors. A maximum nine then needs at least seven highs by the raw floor, while the effective cap is at most $73-5j$ at width $j$. [Checked all-six exclusion](Order67ElevenHighNineGradeSix.lean) · [Combined independence-nine reduction](Order67ManyHighNineReduction.lean)
+
+## Upper-rank grade bounds with an eight-spoke cap
+
+For up to fourteen highs, independence number at most thirteen, and at most eight bare low neighbors per high, Lean checks $b+c\le18$ at each high. A grade-thirteen high has at most five bare low neighbors, and the grade-thirteen highs form an ordinary independent set. The bare neighborhoods for the types $(b,c)=(12,8),(12,7),(11,8)$ either fail the local floor or require an enlargement whose retained low spokes and high degrees fail the next floor. [Checked upper-rank envelope](Order67ManyHighUpperGrades.lean)
+
+At ordinary independence thirteen, the same hypotheses force every maximum independent set to select at least six highs. If it selects $k$ eight-spoke highs, the marked bound gives $30\le2h+k$. In particular it selects at least four eight-spoke highs with thirteen highs overall and at least two with fourteen. [Checked maximum-set bounds](Order67ManyHighUpperGrades.lean)
+
+With the same eight-spoke cap, any independent low nine misses at most eight highs. Nine missed highs would supply an independent triple and hence a local twelve containing the original nine. The floor 84 requires all three appended highs to have bare degree thirteen. One of them has at least eight bare high neighbors, at most five outside the missed set. Three of those missed bare neighbors form an independent triple of grades at most twelve, giving a second local twelve with raw sum at most 81. At independence twelve the original twelve was already maximum and has raw sum at most 81. [Checked missed-high bound](Order67ManyHighUpperGradesLowNine.lean)
+
+## Lean replay
+
+The graph-level independence-nine reduction and the conditional upper-rank bounds use Lean 4.33.1 and the pinned Mathlib. Their axiom audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](Erdos%20151%20Research%20Results.md)
+
+With the existing order-67 dependencies on `LEAN_PATH`, rebuild the generalized eleven-high modules ending in `NineInitial` and `NineGradeSix`. Build `Order67ManyHighNineOrdinary` before `Order67ManyHighNineGradeNine`. Build `Order67ManyHighNineEightSixSwap` and then `Order67ManyHighNineEightSix`. These modules feed `Order67ManyHighNineReduction`. Build `Order67ManyHighUpperGrades` before `Order67ManyHighUpperGradesLowNine` for the separate upper-rank branch.
