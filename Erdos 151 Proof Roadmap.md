@@ -128,6 +128,8 @@ At exactly ten highs, the independence-nine argument uses the contact ledger und
 
 At exactly eleven highs and ordinary independence twelve or thirteen, Lean proves the same safe fourteen-set and transversal bound of 53. The two proofs derive the eight-spoke bound and isolate the eight-spoke highs in the bare high graph. At independence twelve, tightened grade bounds close the cases with at most six eight-spoke highs, and the seven-high case closes by counting ordinary private fibers. [Checked independence-twelve theorem](Order67ElevenHighTwelveComplete.lean) · [Independence-twelve proof and replay](Order67ElevenHighTwelveSpokes.md) · [Checked independence-thirteen theorem](Order67ElevenHighThirteenComplete.lean)
 
+At independence eleven with eleven highs, Lean proves at most seven bare low neighbors at every high. The largest bare degree is ten, each high's bare degree plus its low bare degree is at most fifteen, and the low graph has independence at most eight. The proof derives these restrictions directly from the checked local floors. [Proof and replay](Order67ElevenHighElevenViaFloors.md)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |

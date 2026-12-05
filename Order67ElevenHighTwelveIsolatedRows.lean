@@ -40,19 +40,21 @@ private theorem three_other_high_crossing_cap {s y : Nat} (h : y + s ≤ 3) :
   have hSmall : s ≤ 3 := by omega
   interval_cases s <;> simp <;> omega
 
-private theorem four_other_high_crossing_cap {s y : Nat} (h : y + s = 4) :
+private theorem four_other_high_crossing_cap {s y : Nat} (h : y + s ≤ 4) :
     2 * s + y * min 2 s ≤ 3 * s + 2 := by
   have hSmall : s ≤ 4 := by omega
   interval_cases s <;> simp <;> omega
 
 open Classical in
-theorem Context.twelve_impossible_of_at_least_eight_isolated_eight_spoke_highs
-    (c : Context G H) (hAlpha : G.indepNum = 12)
+theorem Context.impossible_of_many_isolated_eight_spoke_highs
+    (c : Context G H) (hAlpha : G.indepNum ≤ 12)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
     (hIsolated : ∀ v ∈ H, spokes G H v = 8 → ∀ w ∈ H, ¬ Bare G v w)
-    (hCount : 8 ≤ (H.filter fun v => spokes G H v = 8).card) : False := by
+    (hCount : 7 ≤ (H.filter fun v => spokes G H v = 8).card)
+    (hMax : G.indepNum ≤ 11 ∨ 8 ≤ (H.filter fun v => spokes G H v = 8).card) : False := by
   let A := H.filter fun v => spokes G H v = 8
-  obtain ⟨u, huA⟩ := card_pos.mp (show 0 < A.card by change 8 ≤ A.card at hCount; omega)
+  change 7 ≤ A.card at hCount
+  obtain ⟨u, huA⟩ := card_pos.mp (show 0 < A.card by omega)
   obtain ⟨hu, hu8⟩ := mem_filter.mp huA
   let C := (lows H).filter (Bare G u)
   have hC : C.card = 8 := hu8
@@ -83,17 +85,39 @@ theorem Context.twelve_impossible_of_at_least_eight_isolated_eight_spoke_highs
   obtain ⟨hParts, hOther, _⟩ := isolated_cut_counts (H := H) (A := A) (I := I)
     (filter_subset _ _) huA huI
   have hEleven := c.eleven
-  have hOtherCap : ((H \ I) \ A).card + (I ∩ (H \ A)).card ≤ 3 := by
-    change 8 ≤ A.card at hCount
-    omega
-  have hCross := three_other_high_crossing_cap hOtherCap
+  have hOtherCap : ((H \ I) \ A).card + (I ∩ (H \ A)).card ≤ 4 := by omega
+  have hCross := four_other_high_crossing_cap hOtherCap
   change effective G I + bareContacts G (I \ H) u ≤
     5 * I.card + 3 * (I ∩ A).card + 2 * (I ∩ (H \ A)).card + 2 +
       ((H \ I) \ A).card * min 2 (I ∩ (H \ A)).card at hMark
   have hFloor := c.local_rank_floor hI hLocal hMin (by omega)
   have hCases : I.card = 9 ∨ I.card = 10 ∨ I.card = 11 ∨ I.card = 12 := by omega
-  rcases hCases with h | h | h | h <;> simp [rankFloor, h] at hFloor <;> omega
+  rcases hCases with h | h | h | h
+  · simp [rankFloor, h] at hFloor
+    omega
+  · simp [rankFloor, h] at hFloor
+    omega
+  · simp [rankFloor, h] at hFloor
+    omega
+  · simp [rankFloor, h] at hFloor
+    have hOtherThree : ((H \ I) \ A).card + (I ∩ (H \ A)).card ≤ 3 := by
+      rcases hMax with hSmall | hEight
+      · omega
+      · change 8 ≤ A.card at hEight
+        omega
+    have hCrossThree := three_other_high_crossing_cap hOtherThree
+    omega
 
+open Classical in
+theorem Context.twelve_impossible_of_at_least_eight_isolated_eight_spoke_highs
+    (c : Context G H) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hIsolated : ∀ v ∈ H, spokes G H v = 8 → ∀ w ∈ H, ¬ Bare G v w)
+    (hCount : 8 ≤ (H.filter fun v => spokes G H v = 8).card) : False :=
+  c.impossible_of_many_isolated_eight_spoke_highs hAlpha.le hSpokes hIsolated
+    ((by decide : 7 ≤ 8).trans hCount) (Or.inr hCount)
+
+#print axioms Context.impossible_of_many_isolated_eight_spoke_highs
 #print axioms Context.twelve_impossible_of_at_least_eight_isolated_eight_spoke_highs
 
 open Classical in
@@ -143,7 +167,7 @@ theorem Context.twelve_no_near_row_of_seven_isolated (c : Context G H)
     have := c.eleven
     change A.card = 7 at hCount
     omega
-  have hCross := four_other_high_crossing_cap hOtherExact
+  have hCross := four_other_high_crossing_cap hOtherExact.le
   change effective G I + bareContacts G (I \ H) u ≤
     5 * I.card + 3 * (I ∩ A).card + 2 * (I ∩ (H \ A)).card + 2 +
       ((H \ I) \ A).card * min 2 (I ∩ (H \ A)).card at hMark

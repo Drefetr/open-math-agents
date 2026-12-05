@@ -8,18 +8,18 @@ open Finset SimpleGraph
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-theorem Context.twelve_impossible_of_few_isolated_eights_and_low_grade_sum
-    (c : Context G H) (hAlpha : G.indepNum = 12)
+theorem Context.impossible_of_few_isolated_eights_and_low_grade_sum
+    (c : Context G H) (hAlpha : G.indepNum ≤ 12)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
     (hIsolated : ∀ v ∈ H, spokes G H v = 8 → ∀ w ∈ H, ¬ Bare G v w)
     (hGrade8 : ∀ v ∈ H, spokes G H v = 8 → bareDegree G v = 8)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
     (hSum : ∀ v ∈ H, spokes G H v ≠ 8 → bareDegree G v + spokes G H v ≤ 15)
     (hFew : (H.filter fun v => spokes G H v = 8).card ≤ 6)
-    (hMany : 2 ≤ (H.filter fun v => spokes G H v = 8).card) : False := by
+    (hMany : 1 ≤ (H.filter fun v => spokes G H v = 8).card) : False := by
   let A := H.filter fun v => spokes G H v = 8
   change A.card ≤ 6 at hFew
-  change 2 ≤ A.card at hMany
+  change 1 ≤ A.card at hMany
   obtain ⟨u, huA⟩ := card_pos.mp (show 0 < A.card by omega)
   obtain ⟨hu, hu8⟩ := mem_filter.mp huA
   let C := (lows H).filter (Bare G u)
@@ -128,6 +128,20 @@ theorem Context.twelve_impossible_of_few_isolated_eights_and_low_grade_sum
   · simp [rankFloor, h] at hFloor
     omega
 
+open Classical in
+theorem Context.twelve_impossible_of_few_isolated_eights_and_low_grade_sum
+    (c : Context G H) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hIsolated : ∀ v ∈ H, spokes G H v = 8 → ∀ w ∈ H, ¬ Bare G v w)
+    (hGrade8 : ∀ v ∈ H, spokes G H v = 8 → bareDegree G v = 8)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 10)
+    (hSum : ∀ v ∈ H, spokes G H v ≠ 8 → bareDegree G v + spokes G H v ≤ 15)
+    (hFew : (H.filter fun v => spokes G H v = 8).card ≤ 6)
+    (hMany : 2 ≤ (H.filter fun v => spokes G H v = 8).card) : False :=
+  c.impossible_of_few_isolated_eights_and_low_grade_sum hAlpha.le hSpokes hIsolated
+    hGrade8 hGrade hSum hFew ((by decide : 1 ≤ 2).trans hMany)
+
+#print axioms Context.impossible_of_few_isolated_eights_and_low_grade_sum
 #print axioms Context.twelve_impossible_of_few_isolated_eights_and_low_grade_sum
 
 end Erdos151.Order67.ElevenHighThirteen
