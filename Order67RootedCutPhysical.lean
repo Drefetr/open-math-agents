@@ -54,7 +54,7 @@ private theorem cut_assignment_entry {n d s : Nat} (G : SimpleGraph (Fin n)) [De
     Nat.mul_add_mod, Nat.mod_eq_of_lt j.isLt, dif_pos i.isLt, dif_pos j.isLt, Fin.eta]
 
 open Classical in
-theorem no_physical_rooted_cut_with_checked_refutation {n d s minDegree : Nat}
+theorem no_physical_rooted_cut_of_unsat {n d s minDegree : Nat}
     {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5)
     (v : Fin n) {eN : Fin d ↪ Fin n} {eS : Fin s ↪ Fin n}
     (hN : univ.map eN = G.neighborFinset v) (hS : univ.map eS = Gᶜ.neighborFinset v)
@@ -62,8 +62,8 @@ theorem no_physical_rooted_cut_with_checked_refutation {n d s minDegree : Nat}
     (hNearRows : ∀ i j, G.Adj (eN i) (eN j) ↔ (atlasGraphOfRows near).Adj i j)
     (hFarRows : ∀ i j, G.Adj (eS i) (eS j) ↔ (atlasGraphOfRows far).Adj i j)
     (hWidths : ∀ i : Fin d, ((Gᶜ.neighborFinset v).filter (G.Adj (eN i))).card = widths[i.val]?.getD 0)
-    (hMin : ∀ j : Fin s, minDegree ≤ G.degree (eS j)) (trace : Array IntAction)
-    (hTrace : check trace (zeroIndexed (rootedCutFormula (d := d) (s := s) near far widths minDegree patterns))) :
+    (hMin : ∀ j : Fin s, minDegree ≤ G.degree (eS j))
+    (hUnsat : (zeroIndexed (rootedCutFormula (d := d) (s := s) near far widths minDegree patterns)).Unsat) :
     False := by
   have hNear (i : Fin d) : G.Adj v (eN i) := by
     apply (G.mem_neighborFinset _ _).mp
@@ -139,6 +139,20 @@ theorem no_physical_rooted_cut_with_checked_refutation {n d s minDegree : Nat}
       rw [cut_assignment_entry, decide_eq_true_eq, G.adj_comm]
     rw [← hExt, hCross, Nat.add_comm, ← residual_root_nonneighbor_degree G v (eS jj) (hFar jj).2]
     exact hMin jj
-  exact no_rooted_cut_with_checked_refutation hHG hHGc a hFit hRow hCol trace hTrace
+  exact no_rooted_cut_of_unsat hHG hHGc a hFit hRow hCol hUnsat
+
+open Classical in
+theorem no_physical_rooted_cut_with_checked_refutation {n d s minDegree : Nat}
+    {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5)
+    (v : Fin n) {eN : Fin d ↪ Fin n} {eS : Fin s ↪ Fin n}
+    (hN : univ.map eN = G.neighborFinset v) (hS : univ.map eS = Gᶜ.neighborFinset v)
+    {near far : Array Nat} {widths : List Nat} {patterns : List (Bool × Finset (Fin (1 + d + s)))}
+    (hNearRows : ∀ i j, G.Adj (eN i) (eN j) ↔ (atlasGraphOfRows near).Adj i j)
+    (hFarRows : ∀ i j, G.Adj (eS i) (eS j) ↔ (atlasGraphOfRows far).Adj i j)
+    (hWidths : ∀ i : Fin d, ((Gᶜ.neighborFinset v).filter (G.Adj (eN i))).card = widths[i.val]?.getD 0)
+    (hMin : ∀ j : Fin s, minDegree ≤ G.degree (eS j)) (trace : Array IntAction)
+    (hTrace : check trace (zeroIndexed (rootedCutFormula (d := d) (s := s) near far widths minDegree patterns))) :
+    False :=
+  no_physical_rooted_cut_of_unsat hG hGc v hN hS hNearRows hFarRows hWidths hMin (check_sound trace _ hTrace)
 
 end Erdos151.Order67

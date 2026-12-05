@@ -4,9 +4,9 @@
   "source_sha256_lf": {
     "Order67FourFiveEighteenCertificates.py": "d2e625bc5f2a48f214167a1fba77def017831ed5f2b08925b4ca3bea7b9bcdae",
     "Order67FourFiveEighteenCertificateExport.lean": "d0b16639f6ed47bb821df8d0c763c2de9bbea3ef3bd53be903eb5f0f7a24a40f",
-    "Order67FourFiveEighteenCNF.lean": "a411db87f8769ebd30e11ead0b958608ad91bd9bc815cae1042556ec5d10d173",
-    "Order67GraphProjectionCNF.lean": "86a80ffaa1ac9e204a2bd099a6cb35802b160791822378572dfd89a665ebe705",
-    "Order67RootedCutCNF.lean": "137cc10d69b4f60b1673fc8e45da11121fdf26c5c4fc04451ad3d5106a53c601",
+    "Order67FourFiveEighteenCNF.lean": "662900a18e35f4e638f81a87aa46ba7c5b6f5512a3e308257a2db77279595708",
+    "Order67GraphProjectionCNF.lean": "c3f341db52dc082f0985c405b39d29006fc92462b492469b40571ff17fe96491",
+    "Order67RootedCutCNF.lean": "cf2aa0fdf3f45375523a51e18e454f0f2c70af873df990e859ca557fb49719dc",
     "Order67ResidualTwelveExactAtlasData.lean": "b4f8f65e927e0282010e7c835d4e344dd23622375ce43217d93940ff3fa8be86"
   },
   "cases": [

@@ -52,19 +52,28 @@ private theorem tight_twelve_exterior_labeling {G : SimpleGraph (Fin 18)} [Decid
     simpa [eS, f] using congrArg Subtype.val hi
 
 open Classical in
-theorem residual_eighteen_edges_ge_49_of_checked_cuts {G : SimpleGraph (Fin 18)} [DecidableRel G.Adj]
+theorem residual_eighteen_edges_ge_49_of_unsat_cuts {G : SimpleGraph (Fin 18)} [DecidableRel G.Adj]
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5)
-    (hChecks : ∀ far ∈ residualTwelveExactAtlasRows, ∀ widths ∈ eighteenCutWidths,
-      ∃ trace, check trace (eighteenCutFormula far widths)) : 49 ≤ G.edgeFinset.card := by
+    (hUnsat : ∀ far ∈ residualTwelveExactAtlasRows, ∀ widths ∈ eighteenCutWidths,
+      (eighteenCutFormula far widths).Unsat) : 49 ≤ G.edgeFinset.card := by
   by_contra! hSmall
   have hFloor := residual_eighteen_edges_ge_48 hG hGc
   have hEdges : G.edgeFinset.card = 48 := by omega
   obtain ⟨v, _, hCard, hExterior, widths, hWidths, eN, hN, hNear, hCross⟩ :=
     four_five_eighteen_edge48_normalized_root hG hGc hEdges
   obtain ⟨far, hFar, eS, hS, hFarRows⟩ := tight_twelve_exterior_labeling hG hGc v hCard hExterior
-  obtain ⟨trace, hTrace⟩ := hChecks far hFar widths hWidths
   have hMin := four_five_eighteen_sparse_degree_ge_five hG hGc hEdges.le
-  exact no_physical_rooted_cut_with_checked_refutation hG hGc v hN hS hNear hFarRows hCross
-    (fun j => hMin (eS j)) trace hTrace
+  exact no_physical_rooted_cut_of_unsat hG hGc v hN hS hNear hFarRows hCross
+    (fun j => hMin (eS j)) (hUnsat far hFar widths hWidths)
+
+open Classical in
+theorem residual_eighteen_edges_ge_49_of_checked_cuts {G : SimpleGraph (Fin 18)} [DecidableRel G.Adj]
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5)
+    (hChecks : ∀ far ∈ residualTwelveExactAtlasRows, ∀ widths ∈ eighteenCutWidths,
+      ∃ trace, check trace (eighteenCutFormula far widths)) : 49 ≤ G.edgeFinset.card := by
+  apply residual_eighteen_edges_ge_49_of_unsat_cuts hG hGc
+  intro far hFar widths hWidths
+  obtain ⟨trace, hTrace⟩ := hChecks far hFar widths hWidths
+  exact check_sound trace _ hTrace
 
 end Erdos151.Order67

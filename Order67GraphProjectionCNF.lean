@@ -70,28 +70,39 @@ private theorem forbidden_edge_clause_variables {want : Bool} {edges : List Proj
         · exact List.mem_cons_self
         · exact List.mem_cons_of_mem _ (ih hTail hRest)
 
+private def projectedVertices {n : Nat} (K : Finset (Fin n)) : List (Fin n) :=
+  (List.finRange n).filter fun i => decide (i ∈ K)
+
+private theorem mem_projected_vertices {n : Nat} {K : Finset (Fin n)} {i : Fin n} :
+    i ∈ projectedVertices K ↔ i ∈ K := by
+  simp [projectedVertices]
+
 private def projectedPairs {n : Nat} (K : Finset (Fin n)) : List (Fin n × Fin n) :=
-  let vertices := K.sort (· ≤ ·)
+  let vertices := projectedVertices K
   vertices.flatMap fun i => (vertices.filter fun j => decide (i < j)).map fun j => (i, j)
 
 private theorem projected_pairs_mem {n : Nat} {K : Finset (Fin n)} {i j : Fin n}
     (hi : i ∈ K) (hj : j ∈ K) (hij : i < j) : (i, j) ∈ projectedPairs K := by
   apply List.mem_flatMap.mpr
-  refine ⟨i, by simpa only [Finset.mem_sort] using hi, List.mem_map.mpr ⟨j, ?_, rfl⟩⟩
-  exact List.mem_filter.mpr ⟨by simpa only [Finset.mem_sort] using hj, decide_eq_true_eq.mpr hij⟩
+  refine ⟨i, mem_projected_vertices.mpr hi, List.mem_map.mpr ⟨j, ?_, rfl⟩⟩
+  exact List.mem_filter.mpr ⟨mem_projected_vertices.mpr hj, decide_eq_true_eq.mpr hij⟩
+
+def projectedForbiddenClauseList {n : Nat} (edge : Fin n → Fin n → ProjectedGraphEdge)
+    (cases : List (Bool × Finset (Fin n))) : List (CNF.Clause Nat) :=
+  cases.filterMap fun (want, K) =>
+    if K.card = (if want then 4 else 5) then
+      forbiddenEdgeClause want ((projectedPairs K).map fun pair => edge pair.1 pair.2)
+    else none
 
 def projectedForbiddenClauses {n : Nat} (edge : Fin n → Fin n → ProjectedGraphEdge)
     (cases : List (Bool × Finset (Fin n))) : CNF Nat :=
-  ⟨(cases.filterMap fun (want, K) =>
-    if K.card = (if want then 4 else 5) then
-      forbiddenEdgeClause want ((projectedPairs K).map fun pair => edge pair.1 pair.2)
-    else none).toArray⟩
+  ⟨(projectedForbiddenClauseList edge cases).toArray⟩
 
 theorem projected_forbidden_clause_variable {n : Nat} {edge : Fin n → Fin n → ProjectedGraphEdge}
     {cases : List (Bool × Finset (Fin n))} {c : CNF.Clause Nat} {l : Literal Nat}
     (hc : c ∈ (projectedForbiddenClauses edge cases).clauses) (hl : l ∈ c) :
     ∃ i j, edge i j = .crossing l.1 := by
-  simp only [projectedForbiddenClauses, List.mem_toArray, List.mem_filterMap] at hc
+  simp only [projectedForbiddenClauses, projectedForbiddenClauseList, List.mem_toArray, List.mem_filterMap] at hc
   obtain ⟨⟨want, K⟩, _, hClause⟩ := hc
   change (if K.card = (if want then 4 else 5) then
       forbiddenEdgeClause want ((projectedPairs K).map fun pair => edge pair.1 pair.2) else none) = some c at hClause
@@ -110,7 +121,7 @@ theorem projected_forbidden_clauses_sat {n : Nat} {G : SimpleGraph (Fin n)}
   unfold CNF.Sat CNF.eval
   rw [Array.all_eq_true_iff_forall_mem]
   intro c hc
-  simp only [projectedForbiddenClauses, List.mem_toArray, List.mem_filterMap] at hc
+  simp only [projectedForbiddenClauses, projectedForbiddenClauseList, List.mem_toArray, List.mem_filterMap] at hc
   obtain ⟨⟨want, K⟩, _, hClause⟩ := hc
   change (if K.card = (if want then 4 else 5) then
       forbiddenEdgeClause want ((projectedPairs K).map fun pair => edge pair.1 pair.2) else none) = some c at hClause

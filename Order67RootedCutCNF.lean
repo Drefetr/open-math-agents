@@ -116,6 +116,35 @@ private theorem rooted_cut_requests_valid {a : Nat → Bool} {d s minDegree : Na
   · exact lower_request_valid (Nat.sub_le_iff_le_add.mpr (by
       simpa [Nat.add_comm] using hCol j (List.mem_range.mp hj)))
 
+/-- A rooted graph fit extends to a satisfying assignment of the exact
+zero-indexed formula, so any proof of its unsatisfiability rules out the cut. -/
+theorem no_rooted_cut_of_unsat {d s minDegree : Nat} {near far : Array Nat} {widths : List Nat}
+    {patterns : List (Bool × Finset (Fin (1 + d + s)))} {G : SimpleGraph (Fin (1 + d + s))}
+    (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (a : Nat → Bool)
+    (hFit : ∀ i j, i < j → (G.Adj i j ↔ (rootedCutEdge (d := d) (s := s) near far i j).value a = true))
+    (hRow : ∀ i < d, (rootedCutRow s i).countP a = widths[i]?.getD 0)
+    (hCol : ∀ j < s, minDegree ≤ residualRootNeighborDegree s far j + (rootedCutColumn d s j).countP a)
+    (hUnsat : (zeroIndexed (rootedCutFormula near far widths minDegree patterns)).Unsat) : False := by
+  let edge := rootedCutEdge (d := d) (s := s) near far
+  let plain := projectedForbiddenClauses edge patterns
+  let requests := rootedCutRequests d s minDegree far widths
+  have hVars (c : CNF.Clause Nat) (hc : c ∈ plain.clauses)
+      (l : Literal Nat) (hl : l ∈ c) : 0 < l.1 ∧ l.1 ≤ d * s := by
+    obtain ⟨i, j, h⟩ := projected_forbidden_clause_variable hc hl
+    exact rooted_cut_crossing_bounds h
+  have hRequests := rooted_cut_requests_bounds d s minDegree far widths
+  obtain ⟨extended, _, hSat⟩ := plainAndSequential_sat plain requests (d * s) (d * s) a le_rfl
+    (projected_forbidden_clauses_sat hG hGc edge a hFit patterns)
+    (fun _ hc _ hl => (hVars _ hc _ hl).2) (fun _ hr => (hRequests _ hr).1)
+    (rooted_cut_requests_valid hRow hCol)
+  have hIndexed : (zeroIndexed (rootedCutFormula near far widths minDegree patterns)).Sat
+      (fun v => extended (v + 1)) :=
+    zeroIndexed_sat _ extended
+      (fun _ hc _ hl => plainAndSequential_vars_pos plain requests (d * s)
+        (fun _ hc _ hl => (hVars _ hc _ hl).1) (fun _ hr => (hRequests _ hr).2) hc hl) hSat
+  have hFalse := hUnsat (fun v => extended (v + 1))
+  simp [CNF.Sat, hFalse] at hIndexed
+
 theorem no_rooted_cut_with_checked_refutation {d s minDegree : Nat} {near far : Array Nat} {widths : List Nat}
     {patterns : List (Bool × Finset (Fin (1 + d + s)))} {G : SimpleGraph (Fin (1 + d + s))}
     (hG : G.CliqueFree 4) (hGc : Gᶜ.CliqueFree 5) (a : Nat → Bool)
@@ -123,15 +152,7 @@ theorem no_rooted_cut_with_checked_refutation {d s minDegree : Nat} {near far : 
     (hRow : ∀ i < d, (rootedCutRow s i).countP a = widths[i]?.getD 0)
     (hCol : ∀ j < s, minDegree ≤ residualRootNeighborDegree s far j + (rootedCutColumn d s j).countP a)
     (trace : Array IntAction)
-    (hTrace : check trace (zeroIndexed (rootedCutFormula near far widths minDegree patterns))) : False := by
-  let edge := rootedCutEdge (d := d) (s := s) near far
-  have hVars (c : CNF.Clause Nat) (hc : c ∈ (projectedForbiddenClauses edge patterns).clauses)
-      (l : Literal Nat) (hl : l ∈ c) : 0 < l.1 ∧ l.1 ≤ d * s := by
-    obtain ⟨i, j, h⟩ := projected_forbidden_clause_variable hc hl
-    exact rooted_cut_crossing_bounds h
-  have hRequests := rooted_cut_requests_bounds d s minDegree far widths
-  exact (no_incidence_blueprint_model_of_lrat _ _ (d * s) trace (fun _ hc _ hl => (hVars _ hc _ hl).2)
-      (fun _ hr => (hRequests _ hr).1) (fun _ hc _ hl => (hVars _ hc _ hl).1) (fun _ hr => (hRequests _ hr).2) hTrace)
-    ⟨a, projected_forbidden_clauses_sat hG hGc edge a hFit patterns, rooted_cut_requests_valid hRow hCol⟩
+    (hTrace : check trace (zeroIndexed (rootedCutFormula near far widths minDegree patterns))) : False :=
+  no_rooted_cut_of_unsat hG hGc a hFit hRow hCol (check_sound trace _ hTrace)
 
 end Erdos151.Order67
