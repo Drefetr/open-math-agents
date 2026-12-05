@@ -301,7 +301,7 @@ An ordinary anchor link has a sharper size bound when it contains vertices ordin
 
 ## Nine highs at independence nine
 
-Lean verifies that the maximum bare degree is at most seven in this branch under the checked six-low-spoke bound and local nine-floor of 52. It checks coverage of the 1,897 triangle-free high graphs and excludes each graph's projected profiles. The graph-level composition awaits six-low triple avoidance. [Grade theorem](Order67NineHighNineGrades.lean) · [Atlas coverage](Order67TriangleFreeAtlasNineComplete.lean) · [Finite exclusion](Order67NineHighCut.lean) · [Written reduction and replay](Order67NineHighNineViaFloors.md)
+Lean proves this branch impossible. The checked grade bound and six-low triple-avoidance theorem supply the graph-level hypotheses for the 1,897-representative triangle-free atlas and the complete finite profile exclusion. [Graph theorem](Order67NineHighNineComplete.lean) · [Triple avoidance](Order67NineHighTripleAvoidance.lean) · [Written reduction and replay](Order67NineHighNineViaFloors.md)
 
 At nine highs and ordinary independence ten through thirteen, Lean excludes all four branches. The independence-ten proof combines the six-spoke bound with the geometric grade exclusions and the exact profile of a maximum ten. The upper ranks use the effective floors through rank thirteen and follow the bare neighborhoods through ordinary enlargements. [Checked rank ten](Order67NineHighTenComplete.lean) · [Checked rank eleven](Order67NineHighElevenClose.lean) · [Checked rank twelve](Order67NineHighTwelve.lean) · [Checked rank thirteen](Order67NineHighUpperRanks.lean)
 
@@ -311,9 +311,9 @@ The eleven-anchor lower bound also increases to 73 by direct enumeration of resi
 
 ## Closure of the nine-high case
 
-The written proof now excludes order-67 counterexamples with up to nine highs under the stated predecessor inputs. At nine highs, ordinary independence thirteen is excluded by the packing comparison. The new graph arguments exclude nine, ten, eleven and twelve. [Nine-high proof](<Erdos 151 Order 67 Proof.md#closing-the-nine-high-case>)
+Lean proves that every $K_4$-free graph on 67 vertices with at most nine highs has a safe fourteen-set and a clique transversal of size at most 53. The theorem uses only `propext`, `Classical.choice`, and `Quot.sound`. The remaining order-67 counterexamples must have at least ten highs. [Checked safe-set and transversal theorems](Order67AtMostNineHigh.lean)
 
-- At independence nine the effective bound of 51 and the counts of ordinary private fibers give bare degree at most six. The avoidance argument then excludes the entire high graph.
+- At independence nine the effective floor of 52 and the ordinary private-fiber bounds give bare degree at most seven. Avoidance and retained-neighborhood inequalities exclude every high profile in the atlas.
 - At independence ten, the patterns with eight low bare neighbors give incompatible sole-contact groups or force a maximal nine-set below 51. The lower packing bounds then exclude bare degree ten, seven low bare neighbors, and finally six low bare neighbors.
 - At independence eleven and twelve, the retained low bare neighbors limit the possible extensions and private pair replacements. The resulting private-fiber counts contradict the effective packing bounds.
 

@@ -44,7 +44,7 @@ Each required avoidance needs a candidate disjoint from its omitted vertices. A 
 
 The labeled enumeration tests 2,348,413 spoke assignments. In order, singleton avoidance excludes 1,672,483, pair avoidance excludes 591,127, and triple avoidance excludes 84,175. The grade-seven retention test excludes the remaining 628. This calculation uses both triple-avoidance conditions above. Among the 1,897 canonical representatives, its direct tests exclude 1,845 and leave 52 colored cases.
 
-The finite exclusion also succeeds when triple avoidance is required only for a center with six bare lows. The canonical enumeration considers 166,893 exact spoke assignments after the optimistic singleton and pair tests. Singleton avoidance excludes 119,310, pair avoidance excludes 41,295, and six-low triple avoidance excludes 5,857. The grade-seven retention test excludes the remaining 431. The Lean profile replay uses this weaker triple condition. The graph-level composition awaits the six-low triple-avoidance theorem.
+The finite exclusion also succeeds when triple avoidance is required only for a center with six bare lows. The canonical enumeration considers 166,893 exact spoke assignments after the optimistic singleton and pair tests. Singleton avoidance excludes 119,310, pair avoidance excludes 41,295, and six-low triple avoidance excludes 5,857. The grade-seven retention test excludes the remaining 431. The Lean profile replay uses this weaker triple condition, supplied by the checked graph lemma. [Six-low triple avoidance](Order67NineHighTripleAvoidance.lean)
 
 ## Lean replay
 
@@ -52,9 +52,13 @@ The insertion checker labels a minimum-degree vertex last. The proof lifts an is
 
 Lean verifies `nine_high_atlas_projected_profile_impossible` for all 1,897 representative graphs. Its replay uses 1,608 direct obstructions and 289 colored certificates with 699 leaves. The axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Finite exclusion](Order67NineHighCut.lean) · [Graph-to-profile proof](Order67NineHighCutPhysical.lean)
 
+The composition `nine_highs_independence_nine_impossible` discharges all graph-to-profile inputs. The final theorem `transversal_le_53_of_at_most_nine_highs` combines this branch with the checked rank-ten through rank-thirteen arguments and the at-most-eight theorem. Both declarations have the same standard axiom audit as the profile theorem. [Independence-nine graph theorem](Order67NineHighNineComplete.lean) · [At-most-nine transversal theorem](Order67AtMostNineHigh.lean)
+
 Run `python -B Order67TriangleFreeAtlasNine.py --replay-sources --check` to compare the atlas tables and generated proof shards. Run `python -B Order67NineHighCutCheck.py --check` to compare the profile certificates. The replay used Python 3.13.4 and Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with the repository's pinned Mathlib environment. The numeric shards use `decide +kernel`. [Atlas generator](Order67TriangleFreeAtlasNine.py) · [Profile generator](Order67NineHighCutCheck.py)
 
 For a fresh profile build, compile `Order67TriangleFreeAtlasNineLevel9` and the four handwritten modules `Order67NineHighCutModel`, `Order67NineHighCutPacked`, `Order67NineHighCutScan`, and `Order67NineHighCutCore`. Then follow the generated build order from `python -B Order67NineHighCutCheck.py --list-modules`.
+
+With the atlas and finite exclusions built, compile `Order67NineHighTripleAvoidance`, `Order67NineHighNine`, and `Order67NineHighNineComplete` in dependency order. Build `Order67AtMostNineHigh` after the higher-rank exclusions it imports.
 
 | Source | SHA-256 over UTF-8 text with LF line endings |
 | --- | --- |
@@ -62,3 +66,6 @@ For a fresh profile build, compile `Order67TriangleFreeAtlasNineLevel9` and the 
 | `Order67TriangleFreeAtlasNineLevel9.lean` | `9984f5c215ac005cea268a372277d45b3e11fc3cad90ebe5123d71e5e7e981e0` |
 | `Order67NineHighCutCheck.py` | `0b015eb6e7a334fd3c2f343cca57304878abff70709c77008306ac71075c8704` |
 | `Order67NineHighCut.lean` | `c06073c77456561610edfaf9d98b787b4c5072b77735dfe44073c0e72ff453c1` |
+| `Order67NineHighTripleAvoidance.lean` | `f95d59add7000a4e42d35b8ff94d301c43d8790f4bd8203cc169c9cd4a53427c` |
+| `Order67NineHighNineComplete.lean` | `ae54dd3d68fb8185aec8810bd84a1eb8db0ebab052e0970c3b4a06911911c950` |
+| `Order67AtMostNineHigh.lean` | `10f7b76eb1683c8db2af2931f31a943b16448701e91f8adf68bd98ba709085b3` |
