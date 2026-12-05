@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "r44_12.g6.gz": "4cc7e477d544808d260c61422fe7017dd57d683ac7cc56262dbe991f8463e18f",
+    "rooted_evidence": "08cbee7cdb0b984d8e33a8d3161c90ab85855dcee256d07846bd362f9cd6cb02",
+    "Order67TriangleFreeAtlasEightCertificate.json": "34af8f1489e88c26150dfe9b5522899722be075e136aaaf44cd0dcbe198104c3"
+  },
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "python": "3.13.4"
+  },
+  "rooted_checks": {
+    "widths": 152,
+    "nonempty_side_pairs": 32,
+    "empty_side_pairs": 31,
+    "pair_completions": 16442,
+    "column_degree_exits": 4628,
+    "independent_triple_exits": 3184,
+    "isomorphic_completions": 8630,
+    "isomorphism_witnesses": 542,
+    "target_labels": 177
+  },
+  "proof": {
+    "declaration": "Erdos151.Order67.residual_twelve_twenty_seven_atlas",
+    "ambient_exclusion": "Erdos151.Order67.eighteen_edge49_far27_excluded",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "support_sources": {
+    "Order67ResidualTwelveExactAtlasTwentySevenKernelSearch.lean": "e602a8391dfba163fcc0388492ba0ff8f5fe621bf1e5365ce207433196ba9191",
+    "Order67ResidualTwelveExactAtlasTwentySevenIsoCheck.lean": "fbd5b40526ac003738dc0c1a188e5e1bc04ea267aa510446cb2b819d5a4944dd",
+    "Order67ResidualTwelveExactAtlasTwentySevenPhysical.lean": "7225792eb401201b3d7e82284d9624acfd04d258f59d6837626e43750e91ae09",
+    "Order67ResidualTwelveExactAtlasTwentySevenKernelBridge.lean": "ef15bdead742c43f6dec043421d8853800cc81736a2ec532074198cf25cb3e1e",
+    "Order67ResidualTwelveExactAtlasTwentySevenIsoSound.lean": "810f4f6f61adba7bf2902d6622a6af7937b453c4c5ffe1fe0ec915b6947a02cc",
+    "Order67ResidualTwelveExactAtlasTwentySevenCertificates.py": "70dc7573107476e9bba60e7a1adf3fad70c586a8cb22998a94eee4ceab6b5230",
+    "Order67ResidualTwelveExactAtlasTwentySevenLiftCertificates.py": "3aa3047b61ee8e0d85680c28ea8c15b1267b88f8830d55f283a133ceec3ea413",
+    "Order67FourFiveEighteenEdge49Far27Verified.lean": "a8a7e1d2fbfb35f7908155b2cb109979d13e900cad8747e400a0cfb7ff193513"
+  }
+}
