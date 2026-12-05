@@ -90,12 +90,12 @@ open Finset SimpleGraph
 open Classical in
 /-- A grade-nine center among nine highs has a bare high neighbor with six
 low spokes. -/
-theorem nine_high_grade_nine_has_six_spoke_peer {G : SimpleGraph (Fin 67)}
-    {H : Finset (Fin 67)} {u : Fin 67} (hH9 : H.card = 9) (hAlpha : G.indepNum = 9)
+theorem nine_high_grade_nine_has_six_spoke_peer_of_cap {G : SimpleGraph (Fin 67)}
+    {H : Finset (Fin 67)} {u : Fin 67} (hH9 : H.card = 9) (hGrade : ∀ v, bareDegree G v ≤ 9)
     (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
     (hSpokes : ∀ x ∈ H, bareContacts G (univ \ H) x ≤ 6)
-    (hFloor : ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 9 →
-      52 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2)
+    (hFloor : 52 ≤ ∑ x ∈ univ \ (univ.filter (Bare G u)),
+      min (bareContacts G (univ.filter (Bare G u)) x) 2)
     (hu9 : bareDegree G u = 9) :
     ∃ p ∈ H, Bare G u p ∧ bareContacts G (univ \ H) p = 6 := by
   let B := univ.filter (Bare G u)
@@ -113,10 +113,10 @@ theorem nine_high_grade_nine_has_six_spoke_peer {G : SimpleGraph (Fin 67)}
   have hCharge := single_le_sum (f := fun x => bareContacts G B x - 2)
     (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, huB⟩)
   rw [hContact] at hCharge
-  have hFloorB := hFloor B hB hB9
+  have hFloorB : 52 ≤ ∑ x ∈ univ \ B, min (bareContacts G B x) 2 := hFloor
   have hRaw := bareDegree_sum_eq_effective_add_excess hB
   have hRawCap := independent_bare_sum_high_low_cap hLow (I := B) (r := 9)
-    (fun v _ => (bare_degree_le_independence_number G v).trans_eq hAlpha)
+    (fun v _ => hGrade v)
   have hPart := card_sdiff_add_card_inter B H
   change (∑ v ∈ B, bareDegree G v) ≤ 5 * (B \ H).card + 9 * S.card at hRawCap
   change (B \ H).card + S.card = B.card at hPart
@@ -145,6 +145,18 @@ theorem nine_high_grade_nine_has_six_spoke_peer {G : SimpleGraph (Fin 67)}
   have hSum5 : (∑ v ∈ S, bareContacts G (univ \ H) v) ≤ 5 * S.card := by
     simpa [Nat.mul_comm] using (sum_le_sum (s := S) hEach)
   omega
+
+theorem nine_high_grade_nine_has_six_spoke_peer {G : SimpleGraph (Fin 67)}
+    {H : Finset (Fin 67)} {u : Fin 67} (hH9 : H.card = 9) (hAlpha : G.indepNum = 9)
+    (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ H, bareContacts G (univ \ H) x ≤ 6)
+    (hFloor : ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 9 →
+      52 ≤ ∑ x ∈ univ \ I, min (bareContacts G I x) 2)
+    (hu9 : bareDegree G u = 9) :
+    ∃ p ∈ H, Bare G u p ∧ bareContacts G (univ \ H) p = 6 :=
+  nine_high_grade_nine_has_six_spoke_peer_of_cap hH9
+    (fun v => (bare_degree_le_independence_number G v).trans_eq hAlpha) hLow hSpokes
+    (hFloor _ (bareNeighbors_independent G univ u) hu9) hu9
 
 end Erdos151.Order67
 
@@ -310,11 +322,11 @@ namespace Erdos151.Order67
 open Finset SimpleGraph AtMostFiveHigh
 
 open Classical in
-/-- Saturated low fibers and two valid singleton rotations contradict
-independence nine when eight excluded highs use at most thirteen contacts. -/
-theorem induced_eight_59_singleton_rotation_impossible
+/-- Saturated low fibers and two valid singleton rotations give an independent
+fourteen-set when eight excluded highs use at most thirteen contacts. -/
+theorem induced_eight_59_singleton_rotation_impossible_of_indep_le_thirteen
     {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)} {u p : Fin 67}
-    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
+    (hG : G.CliqueFree 4) (hAlpha : G.indepNum ≤ 13)
     (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8) (huJ : u ∈ J)
     (hDis : Disjoint D K) (hD8 : D.card = 8)
     (hCenter : (fiber G J (K \ J) u).card = 1)
@@ -380,8 +392,25 @@ theorem induced_eight_59_singleton_rotation_impossible
     dsimp [U]
     rw [card_union_of_disjoint hUSplit, card_erase_of_mem huJ, hJ8]
   have hBound := hU.card_le_indepNum
-  rw [hAlpha] at hBound
   omega
+
+open Classical in
+theorem induced_eight_59_singleton_rotation_impossible
+    {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)} {u p : Fin 67}
+    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
+    (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8) (huJ : u ∈ J)
+    (hDis : Disjoint D K) (hD8 : D.card = 8)
+    (hCenter : (fiber G J (K \ J) u).card = 1)
+    (hFull : ∀ a ∈ J.erase u, (fiber G J (K \ J) a).card = 2)
+    (hFib : ∀ a ∈ J, G.IsClique (fiber G J (K \ J) a : Set (Fin 67)))
+    (hMeet : ∀ v ∈ D, 0 < ordinaryContacts G J v)
+    (hTotal : (∑ v ∈ D, ordinaryContacts G J v) ≤ 13)
+    (hpD : p ∈ D) (hpSix : 6 ≤ ordinaryContacts G J p)
+    (hSeeLow : ∀ a ∈ J.erase u, ∀ v ∈ fiber G J D a,
+      ∀ x ∈ fiber G J (K \ J) a, G.Adj v x)
+    (hSeeCenter : ∀ v ∈ fiber G J D u, ∀ x ∈ fiber G J (K \ J) u, G.Adj v x) : False :=
+  induced_eight_59_singleton_rotation_impossible_of_indep_le_thirteen hG (by omega)
+    hJ hJK hJ8 huJ hDis hD8 hCenter hFull hFib hMeet hTotal hpD hpSix hSeeLow hSeeCenter
 
 end Erdos151.Order67
 
@@ -726,9 +755,10 @@ open Finset SimpleGraph AtMostFiveHigh
 open Classical in
 /-- In the nine-high grade-eight induced row, private and singleton
 counts satisfy q+s≤19. -/
-theorem induced_eight_59_private_singleton_cap
+theorem induced_eight_59_private_singleton_cap_of_no_triple_replacement
     {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)}
-    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
+    (hG : G.CliqueFree 4)
+    (hNoThree : ∀ a ∈ J, ∀ T ⊆ D, T.card = 3 → G.IsIndepSet (J.erase a ∪ T : Finset (Fin 67)) → False)
     (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8)
     (hDis : Disjoint D K)
     (hMax : ∀ T ⊆ K, G.IsIndepSet T → T.card ≤ 8)
@@ -753,28 +783,23 @@ theorem induced_eight_59_private_singleton_cap
   have hQSmall (a : Fin 67) (ha : a ∈ J) :
       ∀ T ⊆ Q a, G.IsIndepSet T → T.card ≤ 2 := by
     intro T hTQ hT
-    let U := J.erase a ∪ T
-    have hUT : Disjoint (J.erase a) T := Finset.disjoint_left.mpr (by
-      intro x hxJ hxT
-      have hxD := (mem_filter.mp (hTQ hxT)).1
-      exact (Finset.disjoint_left.mp hDis) hxD (hJK (mem_of_mem_erase hxJ)))
+    by_contra! hLarge
+    obtain ⟨R, hRT, hR3⟩ := exists_subset_card_eq (show 3 ≤ T.card by omega)
+    have hRQ := hRT.trans hTQ
+    have hR := hT.mono (coe_subset.mpr hRT)
+    let U := J.erase a ∪ R
     have hU : G.IsIndepSet U := by
       intro x hx y hy hxy hEdge
       rcases mem_union.mp hx with hx | hx <;> rcases mem_union.mp hy with hy | hy
       · exact hJ (mem_of_mem_erase hx) (mem_of_mem_erase hy) hxy hEdge
-      · have hyQ := hTQ hy
+      · have hyQ := hRQ hy
         have hyOut : y ∉ J := fun hyJ => (Finset.disjoint_left.mp hDis) (mem_filter.mp hyQ).1 (hJK hyJ)
         exact (fiber_private hyQ hyOut).2.2 x (mem_of_mem_erase hx) (ne_of_mem_erase hx) hEdge.symm
-      · have hxQ := hTQ hx
+      · have hxQ := hRQ hx
         have hxOut : x ∉ J := fun hxJ => (Finset.disjoint_left.mp hDis) (mem_filter.mp hxQ).1 (hJK hxJ)
         exact (fiber_private hxQ hxOut).2.2 y (mem_of_mem_erase hy) (ne_of_mem_erase hy) hEdge
-      · exact hT hx hy hxy hEdge
-    have hUSize : U.card = 7 + T.card := by
-      dsimp [U]
-      rw [card_union_of_disjoint hUT, card_erase_of_mem ha, hJ8]
-    have hBound := hU.card_le_indepNum
-    rw [hAlpha] at hBound
-    omega
+      · exact hR hx hy hxy hEdge
+    exact hNoThree a ha R (fun x hx => (mem_filter.mp (hRQ hx)).1) hR3 hU
   have hQTri (a : Fin 67) (ha : a ∈ J) : G.CliqueFreeOn (Q a : Set (Fin 67)) 3 := by
     intro T hTQ hTri
     exact hG _ (hTri.insert (a := a) fun x hx => (fiber_contact (hTQ hx)).2.symm)
@@ -821,6 +846,27 @@ theorem induced_eight_59_private_singleton_cap
   rw [sum_fiber_sizes G J (K \ J), sum_fiber_sizes G J D, hECount] at hWeightedSum
   rw [sum_fiber_sizes G J (K \ J), hECount] at hEmptySum
   simp only [sum_const, smul_eq_mul, hJ8] at hWeightedSum hEmptySum
+  omega
+
+open Classical in
+theorem induced_eight_59_private_singleton_cap
+    {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
+    (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8)
+    (hDis : Disjoint D K)
+    (hMax : ∀ T ⊆ K, G.IsIndepSet T → T.card ≤ 8)
+    (hMeet : ∀ T ⊆ K, G.IsIndepSet T → T.card = 8 →
+      ∀ v ∈ D, 0 < ordinaryContacts G T v)
+    (hQ : 14 ≤ (oneContact G J (K \ J)).card) :
+    (oneContact G J (K \ J)).card + (oneContact G J D).card ≤ 19 := by
+  refine induced_eight_59_private_singleton_cap_of_no_triple_replacement hG ?_
+    hJ hJK hJ8 hDis hMax hMeet hQ
+  intro a ha T hTD hT3 hT
+  have hDT : Disjoint (J.erase a) T := disjoint_left.mpr fun _ hx hy =>
+    (disjoint_left.mp hDis) (hTD hy) (hJK (mem_of_mem_erase hx))
+  have hSize : (J.erase a ∪ T).card = 10 := by
+    rw [card_union_of_disjoint hDT, card_erase_of_mem ha, hJ8, hT3]
+  have hBound := hT.card_le_indepNum
   omega
 
 end Erdos151.Order67
@@ -876,23 +922,17 @@ open Finset SimpleGraph AtMostFiveHigh
 open Classical in
 /-- The grade-eight private and high-contact ledgers are incompatible once
 one excluded high has six contacts. -/
-theorem induced_eight_59_private_singleton_conflict
+theorem induced_eight_59_private_singleton_conflict_of_cap
     {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)} {p : Fin 67}
-    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
-    (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8)
-    (hDis : Disjoint D K) (hD8 : D.card = 8)
-    (hMax : ∀ T ⊆ K, G.IsIndepSet T → T.card ≤ 8)
-    (hMeet : ∀ T ⊆ K, G.IsIndepSet T → T.card = 8 →
-      ∀ v ∈ D, 0 < ordinaryContacts G T v)
-    (hQ : 14 ≤ (oneContact G J (K \ J)).card)
+    (hD8 : D.card = 8) (hMeet : ∀ v ∈ D, 0 < ordinaryContacts G J v)
+    (hCap : (oneContact G J (K \ J)).card + (oneContact G J D).card ≤ 19)
     (hTotal : (∑ v ∈ D, ordinaryContacts G J v) + 1 ≤ (oneContact G J (K \ J)).card)
     (hpD : p ∈ D) (hpSix : 6 ≤ ordinaryContacts G J p) : False := by
   let S := oneContact G J D
-  have hCap := induced_eight_59_private_singleton_cap hG hAlpha hJ hJK hJ8 hDis hMax hMeet hQ
   change (oneContact G J (K \ J)).card + S.card ≤ 19 at hCap
   have hEach (v : Fin 67) (hv : v ∈ D.erase p) :
       2 ≤ ordinaryContacts G J v + (if ordinaryContacts G J v = 1 then 1 else 0) := by
-    have hPositive := hMeet J hJK hJ hJ8 v (mem_of_mem_erase hv)
+    have hPositive := hMeet v (mem_of_mem_erase hv)
     split <;> omega
   have hOthers := sum_le_sum (s := D.erase p) hEach
   simp only [sum_const, smul_eq_mul, sum_add_distrib, ← sum_filter, mul_one] at hOthers
@@ -906,6 +946,21 @@ theorem induced_eight_59_private_singleton_conflict
   rw [card_erase_of_mem hpD, hD8, hFiltered] at hOthers
   have hTotalSplit := sum_erase_add D (ordinaryContacts G J) hpD
   omega
+
+open Classical in
+theorem induced_eight_59_private_singleton_conflict
+    {G : SimpleGraph (Fin 67)} {K J D : Finset (Fin 67)} {p : Fin 67}
+    (hG : G.CliqueFree 4) (hAlpha : G.indepNum = 9)
+    (hJ : G.IsIndepSet J) (hJK : J ⊆ K) (hJ8 : J.card = 8)
+    (hDis : Disjoint D K) (hD8 : D.card = 8)
+    (hMax : ∀ T ⊆ K, G.IsIndepSet T → T.card ≤ 8)
+    (hMeet : ∀ T ⊆ K, G.IsIndepSet T → T.card = 8 →
+      ∀ v ∈ D, 0 < ordinaryContacts G T v)
+    (hQ : 14 ≤ (oneContact G J (K \ J)).card)
+    (hTotal : (∑ v ∈ D, ordinaryContacts G J v) + 1 ≤ (oneContact G J (K \ J)).card)
+    (hpD : p ∈ D) (hpSix : 6 ≤ ordinaryContacts G J p) : False := by
+  have hCap := induced_eight_59_private_singleton_cap hG hAlpha hJ hJK hJ8 hDis hMax hMeet hQ
+  exact induced_eight_59_private_singleton_conflict_of_cap hD8 (hMeet J hJK hJ hJ8) hCap hTotal hpD hpSix
 
 end Erdos151.Order67
 

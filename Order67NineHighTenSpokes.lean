@@ -317,9 +317,9 @@ theorem Context.grade_le_nine_of_six_spokes (c : Context G H)
   omega
 
 open Classical in
-theorem Context.grade_nine_is_pure_of_six_spokes (c : Context G H)
+theorem Context.grade_nine_bare_neighborhood_is_local (c : Context G H)
     (hSpokes : ∀ u ∈ H, spokes G H u ≤ 6) {u : Fin 67} (hu9 : bareDegree G u = 9) :
-    ∀ v, G.Adj u v → Bare G u v := by
+    OrdinaryLocal G (univ.filter (Bare G u)) := by
   let C := univ.filter (Bare G u)
   have hC : G.IsIndepSet C := bareNeighbors_independent G univ u
   have hC9 : C.card = 9 := hu9
@@ -327,29 +327,35 @@ theorem Context.grade_nine_is_pure_of_six_spokes (c : Context G H)
     by_contra hOut
     have hLow := c.lowGrade u hOut
     omega
-  have hLocal : OrdinaryLocal G C := by
-    by_contra hNonlocal
-    obtain ⟨I, hI, hStep⟩ := exists_ordinary_enlargement_step hC hNonlocal
-    have hI10 : I.card = 10 := by have := hStep.size; omega
-    have hKeep := hStep.lost
-    have hPartC := card_sdiff_add_card_inter C I
-    have hRetain : 8 ≤ (C ∩ I).card := by omega
-    obtain ⟨v, hv⟩ := card_pos.mp (show 0 < (C ∩ I).card by omega)
-    have huI : u ∉ I := by
-      intro huI
-      have huv := (mem_filter.mp (mem_inter.mp hv).1).2.1
-      exact hI huI (mem_inter.mp hv).2 huv.ne huv
-    have hContacts : (C ∩ I).card ≤ bareContacts G I u := card_le_card (by
-      intro x hx
-      exact mem_filter.mpr ⟨(mem_inter.mp hx).2, (mem_filter.mp (mem_inter.mp hx).1).2⟩)
-    have hSplit := bareContacts_partition (G := G) (I := I) (H := H) u
-    have hHighCap : bareContacts G (I ∩ H) u ≤ (I ∩ H).card := card_filter_le _ _
-    have hCharge := single_le_sum (s := H \ I) (f := fun x => bareContacts G (I \ H) x)
-      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨hu, huI⟩)
-    have hFloor := c.maximum_ten_budget (s := 6) hI hI10 hSpokes
-    have hPart := card_sdiff_add_card_inter I H
-    have hHigh := c.high_partition I
-    omega
+  by_contra hNonlocal
+  obtain ⟨I, hI, hStep⟩ := exists_ordinary_enlargement_step hC hNonlocal
+  have hI10 : I.card = 10 := by have := hStep.size; omega
+  have hKeep := hStep.lost
+  have hPartC := card_sdiff_add_card_inter C I
+  have hRetain : 8 ≤ (C ∩ I).card := by omega
+  obtain ⟨v, hv⟩ := card_pos.mp (show 0 < (C ∩ I).card by omega)
+  have huI : u ∉ I := by
+    intro huI
+    have huv := (mem_filter.mp (mem_inter.mp hv).1).2.1
+    exact hI huI (mem_inter.mp hv).2 huv.ne huv
+  have hContacts : (C ∩ I).card ≤ bareContacts G I u := card_le_card (by
+    intro x hx
+    exact mem_filter.mpr ⟨(mem_inter.mp hx).2, (mem_filter.mp (mem_inter.mp hx).1).2⟩)
+  have hSplit := bareContacts_partition (G := G) (I := I) (H := H) u
+  have hHighCap : bareContacts G (I ∩ H) u ≤ (I ∩ H).card := card_filter_le _ _
+  have hCharge := single_le_sum (s := H \ I) (f := fun x => bareContacts G (I \ H) x)
+    (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨hu, huI⟩)
+  have hFloor := c.maximum_ten_budget (s := 6) hI hI10 hSpokes
+  have hPart := card_sdiff_add_card_inter I H
+  have hHigh := c.high_partition I
+  omega
+
+open Classical in
+theorem Context.grade_nine_is_pure_of_six_spokes (c : Context G H)
+    (hSpokes : ∀ u ∈ H, spokes G H u ≤ 6) {u : Fin 67} (hu9 : bareDegree G u = 9) :
+    ∀ v, G.Adj u v → Bare G u v := by
+  let C := univ.filter (Bare G u)
+  have hLocal : OrdinaryLocal G C := c.grade_nine_bare_neighborhood_is_local hSpokes hu9
   intro v huv
   by_contra hNot
   have hvC : v ∉ C := fun h => hNot (mem_filter.mp h).2

@@ -2,7 +2,7 @@
 
 Suppose $G$ is $K_4$-free on 67 vertices, has exactly nine highs and has no safe fourteen-set. Assume $\alpha(G)=10$. There are 58 lows. Write $b(u)$ for bare degree and $c(u)$ for bare low degree. Every maximum ten chooses at least three highs by the raw cap at width two, so a low nine would be local and fail floor 52. Thus low independence is at most eight and $c\le8$. We use the checked local floors 52 and 63 and the effective contact bound throughout. For an independent rank-$r$ set of width $j$, if each chosen high has $c\le d$, the effective cap is $5r+18+(d-7)j$. A marked omitted high with $q$ retained bare lows costs a further $q$ units. [Contact inequality](Order67BarePacking.lean) · [Checked enlargement](Order67OrdinaryEnlargement.lean)
 
-Lean verifies $c\le6$, $b\le9$, and the purity of every grade-nine vertex in this branch. Both reductions and the purity theorem use only `propext`, `Classical.choice`, and `Quot.sound`. The last two sections develop the remaining grade exclusions. [Checked spoke and grade bounds](Order67NineHighTenSpokes.lean) · [Support lemmas](Order67NineHighTenSupport.lean)
+Lean verifies the full exclusion as `nine_highs_independence_ten_impossible`. Its proof uses the six-spoke bound, the geometric grade exclusions, and the retained-neighborhood contradiction for a maximum ten. The axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Checked exclusion](Order67NineHighTenComplete.lean) · [Spoke bounds](Order67NineHighTenSpokes.lean) · [Grade exclusions](Order67NineHighTenGrades.lean) · [Terminal argument](Order67NineHighTenTerminal.lean)
 
 ## Reducing the low spokes
 
