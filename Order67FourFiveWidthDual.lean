@@ -5,7 +5,7 @@ namespace Erdos151.Order67
 
 open Finset SimpleGraph
 
-private theorem independent_of_check {d : Nat} {neighbors : Array Nat} {P : Finset (Fin d)}
+theorem four_five_width_independent_of_check {d : Nat} {neighbors : Array Nat} {P : Finset (Fin d)}
     (hChecked : fourFiveWidthIndependentCheck neighbors P = true) : (atlasGraphOfRows (n := d) neighbors).IsIndepSet P := by
   intro i hi j hj _ hAdj
   change i ∈ P at hi
@@ -15,7 +15,7 @@ private theorem independent_of_check {d : Nat} {neighbors : Array Nat} {P : Fins
   have hEdge := (residualRootAdj_iff neighbors i j).mpr hAdj
   simp [hi, hj, hEdge] at hPair
 
-private theorem width_floor_of_check {s d budget : Nat} {neighbors : Array Nat} {w : Fin d → Nat}
+theorem four_five_width_floor_of_check {s d budget : Nat} {neighbors : Array Nat} {w : Fin d → Nat}
     (model : FourFiveRootWidthModel s d budget neighbors w) {P : Finset (Fin d)}
     (hChecked : fourFiveWidthIndependentCheck neighbors P = true) : fourFiveWidthLowerFloor s d neighbors P ≤ ∑ i ∈ P, w i := by
   unfold fourFiveWidthLowerFloor
@@ -23,7 +23,7 @@ private theorem width_floor_of_check {s d budget : Nat} {neighbors : Array Nat} 
   · exact sum_le_sum fun i _ => model.rowLower i
   split
   · rename_i hCard
-    exact model.independent P (independent_of_check hChecked) hCard.1 hCard.2
+    exact model.independent P (four_five_width_independent_of_check hChecked) hCard.1 hCard.2
   · exact Nat.zero_le _
 
 private theorem sum_map_le {α : Type*} (terms : List α) (lo hi : α → Nat)
@@ -58,7 +58,7 @@ theorem four_five_width_certificate_excludes {s d budget : Nat} {neighbors : Arr
   obtain ⟨⟨hSets, hCoeffs⟩, hExceed⟩ := hChecked
   have hLower := sum_map_le certificate.lower (fun (a, P) => a * fourFiveWidthLowerFloor s d neighbors P)
     (fun (a, P) => a * ∑ i ∈ P, w i) (fun (a, P) hMem =>
-      Nat.mul_le_mul_left a (width_floor_of_check model (List.all_eq_true.mp hSets (a, P) hMem)))
+      Nat.mul_le_mul_left a (four_five_width_floor_of_check model (List.all_eq_true.mp hSets (a, P) hMem)))
   rw [sum_weighted_widths] at hLower
   have hUpper : (∑ i : Fin d, fourFiveWidthLowerWeightAt certificate.lower i * w i) ≤
       ∑ i : Fin d, (certificate.scale * w i + certificate.upper[i.val]?.getD 0 *
@@ -82,7 +82,7 @@ theorem four_five_width_obstruction_excludes {s d budget : Nat} {neighbors : Arr
   cases obstruction with
   | independent P =>
       simp only [fourFiveWidthObstructionCheck, Bool.and_eq_true, decide_eq_true_eq] at hChecked
-      have h := model.independenceBound P (independent_of_check hChecked.1)
+      have h := model.independenceBound P (four_five_width_independent_of_check hChecked.1)
       omega
   | width certificate =>
       exact four_five_width_certificate_excludes model certificate hChecked
