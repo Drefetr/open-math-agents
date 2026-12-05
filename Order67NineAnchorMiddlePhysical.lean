@@ -9,10 +9,11 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-theorem nine_anchor_middle_budget_inputs {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+theorem nine_anchor_middle_budget_inputs_of_cap {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    {effectiveLimit : Nat}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
-    (hEff : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 50) :
+    (hEff : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ effectiveLimit) :
     let R := residue (G := G) I
     let z := R.card
     let e := (G.induce (R : Set (Fin 67))).edgeFinset.card
@@ -20,7 +21,7 @@ theorem nine_anchor_middle_budget_inputs {G : SimpleGraph (Fin 67)} {I : Finset 
     let q (a : Fin 67) := (ordinaryUnique (G := G) I R a).card
     let c (a : Fin 67) := crossContacts (G := G) I R a
     let ord := ∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card
-    (66 ≤ (∑ a ∈ I, p a) + 2 * z) ∧ (2 * z ≤ ord + ∑ a ∈ I, q a) ∧
+    (116 ≤ effectiveLimit + (∑ a ∈ I, p a) + 2 * z) ∧ (2 * z ≤ ord + ∑ a ∈ I, q a) ∧
     (2 * e + ord + (∑ a ∈ I, c a) ≤ 13 * z) ∧
     (∀ a ∈ I, p a + q a ≤ 5 ∧ q a ≤ 2) ∧
     (∀ a ∈ I, nineAnchorConditionedCross z (p a) (q a) ≤ c a) := by
@@ -43,6 +44,28 @@ theorem nine_anchor_middle_budget_inputs {G : SimpleGraph (Fin 67)} {I : Finset 
     exact ⟨h.1, h.2.1⟩
   · intro a ha
     exact nine_anchor_actual_conditioned_cross hG hNo14 hI hLocal hSize ha
+
+open Classical in
+theorem nine_anchor_middle_budget_inputs {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
+    (hEff : (∑ x ∈ univ \ I, min (bareContacts G I x) 2) ≤ 50) :
+    let R := residue (G := G) I
+    let z := R.card
+    let e := (G.induce (R : Set (Fin 67))).edgeFinset.card
+    let p (a : Fin 67) := (privateGroup (G := G) I a).card
+    let q (a : Fin 67) := (ordinaryUnique (G := G) I R a).card
+    let c (a : Fin 67) := crossContacts (G := G) I R a
+    let ord := ∑ x ∈ R, (ordinaryNeighbors (G := G) I x).card
+    (66 ≤ (∑ a ∈ I, p a) + 2 * z) ∧ (2 * z ≤ ord + ∑ a ∈ I, q a) ∧
+    (2 * e + ord + (∑ a ∈ I, c a) ≤ 13 * z) ∧
+    (∀ a ∈ I, p a + q a ≤ 5 ∧ q a ≤ 2) ∧
+    (∀ a ∈ I, nineAnchorConditionedCross z (p a) (q a) ≤ c a) := by
+  dsimp only
+  obtain ⟨hPack, hRest⟩ := nine_anchor_middle_budget_inputs_of_cap hG hNo14 hI hLocal hSize hEff
+  change 116 ≤ 50 + (∑ a ∈ I, (privateGroup (G := G) I a).card) +
+    2 * (residue (G := G) I).card at hPack
+  exact ⟨by omega, hRest⟩
 
 open Classical in
 theorem nine_anchor_physical_min_degree {n d : Nat} {G : SimpleGraph (Fin 67)} {I : Finset (Fin 67)}
