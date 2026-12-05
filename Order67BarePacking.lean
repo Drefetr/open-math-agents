@@ -172,6 +172,42 @@ theorem bareDegree_sum_eq_effective_add_excess {I : Finset (Fin n)} (hI : G.IsIn
   intro y _
   omega
 
+/-- The effective sum charges each omitted high at most two of its contacts
+to selected highs. Contacts to selected lows are paid from their bare degrees. -/
+theorem effective_sum_le_capped_high_contacts {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) :
+    (∑ y ∈ univ \ I, min (bareContacts G I y) 2) ≤
+      (∑ x ∈ I \ H, bareDegree G x) +
+      (∑ x ∈ I ∩ H, bareContacts G (univ \ H) x) +
+      ∑ y ∈ H \ I, min (bareContacts G (I ∩ H) y) 2 := by
+  classical
+  have hDegree := sum_sdiff (f := bareDegree G) (show I ∩ H ⊆ I from inter_subset_left)
+  have hDiff : I \ (I ∩ H) = I \ H := by
+    ext x
+    simp only [mem_sdiff, mem_inter]
+    tauto
+  rw [hDiff, bareDegree_high_split hI, bareDegree_sum_eq_effective_add_excess hI] at hDegree
+  have hExcess : (∑ y ∈ H \ I, (bareContacts G (I ∩ H) y - 2)) ≤
+      ∑ y ∈ univ \ I, (bareContacts G I y - 2) := by
+    calc
+      _ ≤ ∑ y ∈ H \ I, (bareContacts G I y - 2) := by
+        apply sum_le_sum
+        intro y _
+        have hPartition := bareContacts_partition (I := I) (H := H) (G := G) y
+        omega
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+        (fun x hx => mem_sdiff.mpr ⟨mem_univ x, (mem_sdiff.mp hx).2⟩)
+        (fun _ _ _ => Nat.zero_le _)
+  have hCut : (∑ y ∈ H \ I, bareContacts G (I ∩ H) y) =
+      (∑ y ∈ H \ I, min (bareContacts G (I ∩ H) y) 2) +
+      ∑ y ∈ H \ I, (bareContacts G (I ∩ H) y - 2) := by
+    rw [← sum_add_distrib]
+    apply sum_congr rfl
+    intro y _
+    omega
+  rw [hCut] at hDegree
+  omega
+
 /-- The capped contact sum plus the number of one-contact outsiders is twice the
 number of outsiders with a bare contact. -/
 theorem effective_sum_add_bare_private_count (I : Finset (Fin n)) :
