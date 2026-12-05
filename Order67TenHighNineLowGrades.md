@@ -24,7 +24,7 @@ For $t\ge2$, all outsiders in $K$ are low, so some private fiber contains a nona
 
 Every grade-seven high now has at most three bare lows. If an independent nine chooses $j$ highs including $k$ of grade seven, its raw cap is $45+j+k$. Its effective cap is $65-j-3k$, obtained by allowing six low spokes for each selected grade-six high, three for each selected grade-seven high, and at most two bare contacts at each omitted high. If its bare excess is at least three, floor 52 gives $j+k\ge10$ and $j+3k\le13$. These imply $k=1$ and $j=9$, since $j\le9$. The single selected grade-seven high needs at least four omitted highs for its bare high neighbors, while only one high is omitted. Therefore every independent nine has bare excess at most two.
 
-The bare seven at any grade-seven center must enlarge because $17\cdot7<2\cdot67$. Its eight successor retains at least six old bare neighbors and cannot be local because it has bare excess at least four against allowance two. The resulting nine retains at least five bare neighbors and has excess at least three, a contradiction. Thus all highs have grade six.
+The bare seven at any grade-seven center must enlarge because $17\cdot7<2\cdot67$. Its eight successor retains at least six old bare neighbors and cannot be local because it has bare excess at least four against allowance two. The resulting nine retains at least five bare neighbors and has excess at least three, a contradiction. Thus all highs have grade six. Lean checks this section with the stated grade and spoke bounds. [Checked grade-seven exit](Order67TenHighGradeSeven.lean)
 
 ## Nonbare pairs can be avoided when all highs have grade six
 
