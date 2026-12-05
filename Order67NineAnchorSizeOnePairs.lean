@@ -1,20 +1,24 @@
 import Order67TenAnchorSizeTwoPairs
 
-/-! Two ordinary uniques constrain the residue untouched by a size-one private group. -/
+/-! Two ordinary uniques constrain the residue untouched by a small private group. -/
 namespace Erdos151.Order67
 
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
+private theorem nine_anchor_two_uniques_cross_of_small_size {G : SimpleGraph (Fin 67)}
     {I : Finset (Fin 67)} {a x y : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
-    (ha : a ∈ I) (hP : (privateGroup (G := G) I a).card = 1)
+    (ha : a ∈ I) (hP : (privateGroup (G := G) I a).card = 1 ∨ (privateGroup (G := G) I a).card = 2)
     (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a)
     (hy : y ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hne : x ≠ y) :
-    (residue (G := G) I).card - 17 ≤ crossContacts (G := G) I (residue (G := G) I) a := by
+    let p := (privateGroup (G := G) I a).card
+    (residue (G := G) I).card - (if p = 1 then 17 else 10) ≤
+      crossContacts (G := G) I (residue (G := G) I) a := by
   let P := privateGroup (G := G) I a
+  change P.card = 1 ∨ P.card = 2 at hP
+  change (residue (G := G) I).card - (if P.card = 1 then 17 else 10) ≤ _
   let T := tenAnchorUntouched G I P
   let A := T.filter (Bare G x)
   let B := T.filter (Bare G y)
@@ -27,20 +31,11 @@ theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
     h.2 ⟨a, (unique_anchor_contact hx).symm, (unique_anchor_contact hy).symm⟩
   have hReverse : ¬ Bare G y x := fun h =>
     h.2 ⟨a, (unique_anchor_contact hy).symm, (unique_anchor_contact hx).symm⟩
-  have hInd (J : Finset (Fin 67)) (hJT : J ⊆ T) (hJ : G.IsIndepSet J) : J.card ≤ 4 := by
+  have hInd (J : Finset (Fin 67)) (hJT : J ⊆ T) (hJ : G.IsIndepSet J) : J.card + P.card ≤ 5 := by
     have h := local_anchor_untouched_independent_budget hNo14 hI ha Subset.rfl hJT hJ
+    change P.card + J.card + I.card ≤ 14 at h
     omega
-  have hA : A.card ≤ 3 := by
-    have hyA : y ∉ A := fun h => hNonbare (mem_filter.mp h).2
-    have hi : G.IsIndepSet (insert y A : Finset (Fin 67)) := by
-      rw [coe_insert]
-      exact (bareNeighbors_independent G T x).insert (fun z hz _ =>
-        ⟨fun h => (mem_filter.mp hz).2.2 ⟨y, hxy.symm, h⟩,
-          fun h => (mem_filter.mp hz).2.2 ⟨y, hxy.symm, h.symm⟩⟩)
-    have h := hInd _ (insert_subset hyT (filter_subset _ _)) hi
-    rw [card_insert_of_notMem hyA] at h
-    omega
-  have hB : B.card ≤ 3 := by
+  have hB : B.card + P.card ≤ 4 := by
     have hxB : x ∉ B := fun h => hReverse (mem_filter.mp h).2
     have hi : G.IsIndepSet (insert x B : Finset (Fin 67)) := by
       rw [coe_insert]
@@ -51,7 +46,7 @@ theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
     rw [card_insert_of_notMem hxB] at h
     omega
   have hC := common_set_independent hG (T := T) hxy
-  have hSide (u : Fin 67) (hu : u = x ∨ u = y) : (T.filter (Bare G u)).card + C.card ≤ 4 := by
+  have hSide (u : Fin 67) (hu : u = x ∨ u = y) : (T.filter (Bare G u)).card + C.card + P.card ≤ 5 := by
     let D := T.filter (Bare G u)
     have hContact (v : Fin 67) (hv : v ∈ C) : G.Adj u v := by
       obtain ⟨_, hvx, hvy⟩ := mem_filter.mp hv
@@ -74,10 +69,9 @@ theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
       · exact hC hp hr hne hpr
     have h := hInd _ (union_subset (filter_subset _ _) (filter_subset _ _)) hDC
     rwa [card_union_of_disjoint hDis] at h
-  have hAC : A.card + C.card ≤ 4 := hSide x (Or.inl rfl)
-  have hBC : B.card + C.card ≤ 4 := hSide y (Or.inr rfl)
-  have hExtra : A.card + B.card + C.card ≤ 7 := by omega
-  have hW (J : Finset (Fin 67)) (hJW : J ⊆ W) (hJ : G.IsIndepSet J) : J.card ≤ 2 := by
+  have hAC : A.card + C.card + P.card ≤ 5 := hSide x (Or.inl rfl)
+  have hExtra : A.card + B.card + C.card + 2 * P.card ≤ 9 := by omega
+  have hW (J : Finset (Fin 67)) (hJW : J ⊆ W) (hJ : G.IsIndepSet J) : J.card + P.card ≤ 3 := by
     have hJT : J ⊆ T := hJW.trans sdiff_subset
     have hMiss (z : Fin 67) (hz : z ∈ J) : z ≠ x ∧ z ≠ y ∧
         ¬ Bare G x z ∧ ¬ Bare G y z ∧ ¬ (G.Adj x z ∧ G.Adj y z) := by
@@ -123,10 +117,14 @@ theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
     rw [card_insert_of_notMem (show x ∉ insert y J by simp [hne, hxJ]),
       card_insert_of_notMem hyJ] at h
     change P.card + (J.card + 1 + 1) + I.card ≤ 14 at h
-    change P.card = 1 at hP
     omega
-  have hWC := card_le_eight_of_independent_two hG hW
-  have hT : T.card ≤ 17 := by
+  have hWC : W.card ≤ if P.card = 1 then 8 else 3 := by
+    by_cases hp : P.card = 1
+    · rw [if_pos hp]
+      exact card_le_eight_of_independent_two hG (fun J hj hJI => by have h := hW J hj hJI; omega)
+    · rw [if_neg hp]
+      exact card_le_three_of_independent_one hG (fun J hj hJI => by have h := hW J hj hJI; omega)
+  have hT : T.card ≤ if P.card = 1 then 17 else 10 := by
     have hCover : T ⊆ W ∪ (({x, y} : Finset (Fin 67)) ∪ (A ∪ B ∪ C)) := by
       intro z hz
       by_cases hm : z ∈ ({x, y} : Finset (Fin 67)) ∪ (A ∪ B ∪ C)
@@ -137,9 +135,29 @@ theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
     have hAB := card_union_le A B
     have hABC := card_union_le (A ∪ B) C
     rw [show ({x, y} : Finset (Fin 67)).card = 2 by simp [hne]] at hh
-    omega
+    by_cases hp : P.card = 1 <;> simp [hp] at hWC ⊢ <;> omega
   have hSpend := ten_anchor_untouched_add_cross (G := G) (I := I) a
   change (residue (G := G) I).card ≤ T.card + _ at hSpend
   omega
+
+theorem nine_anchor_size_one_two_uniques_cross {G : SimpleGraph (Fin 67)}
+    {I : Finset (Fin 67)} {a x y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
+    (ha : a ∈ I) (hP : (privateGroup (G := G) I a).card = 1)
+    (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a)
+    (hy : y ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hne : x ≠ y) :
+    (residue (G := G) I).card - 17 ≤ crossContacts (G := G) I (residue (G := G) I) a := by
+  simpa [hP] using nine_anchor_two_uniques_cross_of_small_size hG hNo14 hI hLocal hSize ha (Or.inl hP) hx hy hne
+
+theorem nine_anchor_size_two_two_uniques_cross {G : SimpleGraph (Fin 67)}
+    {I : Finset (Fin 67)} {a x y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hSize : I.card = 9)
+    (ha : a ∈ I) (hP : (privateGroup (G := G) I a).card = 2)
+    (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a)
+    (hy : y ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hne : x ≠ y) :
+    (residue (G := G) I).card - 10 ≤ crossContacts (G := G) I (residue (G := G) I) a := by
+  simpa [hP] using nine_anchor_two_uniques_cross_of_small_size hG hNo14 hI hLocal hSize ha (Or.inr hP) hx hy hne
 
 end Erdos151.Order67

@@ -130,6 +130,53 @@ theorem four_five_four_outside_edge_floor {n : Nat} {G : SimpleGraph (Fin n)}
     omega
 
 open Classical in
+theorem four_five_four_outside_edge_floor_of_min_four {n : Nat} {G : SimpleGraph (Fin n)}
+    [DecidableRel G.Adj] {R Q : Finset (Fin n)}
+    (hG : G.CliqueFree 4) (hQR : Q ⊆ R) (hQ : 13 ≤ Q.card) (hS : (R \ Q).card = 4)
+    (hInd : ∀ J ⊆ R, G.IsIndepSet J → J.card ≤ 4)
+    (hMin : ∀ x ∈ R, 4 ≤ (R.filter (G.Adj x)).card) :
+    (G.induce (Q : Set (Fin n))).edgeFinset.card + 12 ≤
+      (G.induce (R : Set (Fin n))).edgeFinset.card := by
+  let S := R \ Q
+  let w (x : Fin n) := (Q.filter (G.Adj x)).card
+  let near := (G.induce (S : Set (Fin n))).edgeFinset.card
+  have hUnion : Q ∪ S = R := union_sdiff_of_subset hQR
+  have hDis : Disjoint Q S := Finset.disjoint_left.mpr fun _ hq hs => (mem_sdiff.mp hs).2 hq
+  have hPart := residue_induced_edge_partition (G := G) hQR
+  change (G.induce (R : Set (Fin n))).edgeFinset.card =
+    (G.induce (Q : Set (Fin n))).edgeFinset.card + near + ∑ x ∈ S, w x at hPart
+  change S.card = 4 at hS
+  have hDegree (x : Fin n) (hx : x ∈ S) : 4 ≤ w x + (S.filter (G.Adj x)).card := by
+    have h := hMin x (sdiff_subset hx)
+    rwa [← hUnion, filter_union, card_union_of_disjoint (hDis.mono (filter_subset _ _) (filter_subset _ _))] at h
+  have hSum := sum_le_sum hDegree
+  rw [sum_const, smul_eq_mul, hS, sum_add_distrib, residue_internal_degree_sum] at hSum
+  change 4 * 4 ≤ (∑ x ∈ S, w x) + 2 * near at hSum
+  by_cases hNear : near ≤ 4
+  · omega
+  obtain ⟨P, hPS, hP, hPI⟩ := independent_pair_of_four_le hG (S := S) (by omega)
+  have hWidth := four_five_independent_cut_width hG hInd (hPS.trans sdiff_subset) hQR
+    (hDis.symm.mono_left hPS) hPI (by omega) (by omega)
+  rw [hP, show fourFiveCommonMissCap 2 = 8 by rfl] at hWidth
+  change Q.card - 8 ≤ ∑ x ∈ P, w x at hWidth
+  let T := S \ P
+  have hT : T.card = 2 := by change (S \ P).card = 2; rw [card_sdiff_of_subset hPS, hS, hP]
+  have hEach (x : Fin n) (hx : x ∈ T) : 1 ≤ w x := by
+    have hxS := sdiff_subset hx
+    have hSub : S.filter (G.Adj x) ⊆ S.erase x := fun y hy =>
+      mem_erase.mpr ⟨(mem_filter.mp hy).2.ne.symm, (mem_filter.mp hy).1⟩
+    have hCard := card_le_card hSub
+    rw [card_erase_of_mem hxS, hS] at hCard
+    have h := hDegree x hxS
+    omega
+  have hW := sum_le_sum hEach
+  rw [sum_const, smul_eq_mul, hT] at hW
+  have hPDis : Disjoint P T := Finset.disjoint_left.mpr fun _ hp ht => (mem_sdiff.mp ht).2 hp
+  have hSplit : (∑ x ∈ S, w x) = (∑ x ∈ P, w x) + ∑ x ∈ T, w x := by
+    rw [← union_sdiff_of_subset hPS, sum_union hPDis]
+  omega
+
+open Classical in
 theorem nine_anchor_size_two_cross_of_four_outside {k floor limit : Nat}
     {G : SimpleGraph (Fin 67)} [DecidableRel G.Adj] {I : Finset (Fin 67)} {a : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)

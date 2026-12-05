@@ -67,12 +67,12 @@ private theorem five_cut_pairs_or_triple {n : Nat} {G : SimpleGraph (Fin n)} {S 
       independent_pair_of_not_adj hxu, independent_pair_of_not_adj hyv⟩
 
 open Classical in
-theorem four_five_five_outside_edge_floor {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+theorem four_five_five_outside_edge_floor_of_min_five {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
     {R Q : Finset (Fin n)} (hG : G.CliqueFree 4) (hQR : Q ⊆ R)
-    (hQ : 17 ≤ Q.card) (hS : (R \ Q).card = 5)
+    (hQ : 14 ≤ Q.card) (hS : (R \ Q).card = 5)
     (hInd : ∀ J ⊆ R, G.IsIndepSet J → J.card ≤ 4)
     (hMin : ∀ x ∈ R, 5 ≤ (R.filter (G.Adj x)).card) :
-    (G.induce (Q : Set (Fin n))).edgeFinset.card + 20 ≤
+    (G.induce (Q : Set (Fin n))).edgeFinset.card + (if Q.card = 14 then 19 else 20) ≤
       (G.induce (R : Set (Fin n))).edgeFinset.card := by
   let S := R \ Q
   let w (x : Fin n) := (Q.filter (G.Adj x)).card
@@ -90,7 +90,24 @@ theorem four_five_five_outside_edge_floor {n : Nat} {G : SimpleGraph (Fin n)} [D
   rw [sum_const, smul_eq_mul, hS, sum_add_distrib, residue_internal_degree_sum] at hSum
   change 5 * 5 ≤ (∑ x ∈ S, w x) + 2 * near at hSum
   by_cases hNear : near ≤ 5
-  · omega
+  · split <;> omega
+  have hOne (x : Fin n) (hx : x ∈ S) : 1 ≤ w x := by
+    have hSub : S.filter (G.Adj x) ⊆ S.erase x := fun y hy =>
+      mem_erase.mpr ⟨(mem_filter.mp hy).2.ne.symm, (mem_filter.mp hy).1⟩
+    have hCard := card_le_card hSub
+    rw [card_erase_of_mem hx, hS] at hCard
+    have h := hDegree x hx
+    omega
+  have hRest (P : Finset (Fin n)) (hPS : P ⊆ S) :
+      (∑ x ∈ P, w x) + (5 - P.card) ≤ ∑ x ∈ S, w x := by
+    let C := S \ P
+    have hC : C.card = 5 - P.card := card_sdiff_of_subset hPS |>.trans (by rw [hS])
+    have hCDis : Disjoint P C := Finset.disjoint_left.mpr fun _ hp hc => (mem_sdiff.mp hc).2 hp
+    have hSum := sum_le_sum (s := C) (fun x hx => hOne x (sdiff_subset hx))
+    rw [sum_const, smul_eq_mul, mul_one, hC] at hSum
+    have hSplit : (∑ x ∈ S, w x) = (∑ x ∈ P, w x) + ∑ x ∈ C, w x := by
+      rw [← union_sdiff_of_subset hPS, sum_union hCDis]
+    omega
   have hWidth {P : Finset (Fin n)} (hPS : P ⊆ S) (hPI : G.IsIndepSet P)
       (hPlo : 2 ≤ P.card) (hPhi : P.card ≤ 4) :
       Q.card - fourFiveCommonMissCap P.card ≤ ∑ x ∈ P, w x :=
@@ -102,13 +119,25 @@ theorem four_five_five_outside_edge_floor {n : Nat} {G : SimpleGraph (Fin n)} [D
     have ht := hWidth hTS hTI (by omega) (by omega)
     rw [hP, show fourFiveCommonMissCap 2 = 8 by rfl] at hp
     rw [hT, show fourFiveCommonMissCap 2 = 8 by rfl] at ht
-    have h := sum_le_sum_of_subset_of_nonneg (f := w) (union_subset hPS hTS) (fun _ _ _ => Nat.zero_le _)
-    rw [sum_union hPT] at h
-    omega
+    have h := hRest (P ∪ T) (union_subset hPS hTS)
+    rw [sum_union hPT, card_union_of_disjoint hPT, hP, hT] at h
+    split <;> omega
   · have hj := hWidth hJS hJI (by omega) (by omega)
     rw [hJ, show fourFiveCommonMissCap 3 = 3 by rfl] at hj
-    have h := hj.trans (sum_le_sum_of_subset_of_nonneg hJS (fun _ _ _ => Nat.zero_le _))
-    omega
+    have h := hRest J hJS
+    rw [hJ] at h
+    split <;> omega
+
+open Classical in
+theorem four_five_five_outside_edge_floor {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
+    {R Q : Finset (Fin n)} (hG : G.CliqueFree 4) (hQR : Q ⊆ R)
+    (hQ : 17 ≤ Q.card) (hS : (R \ Q).card = 5)
+    (hInd : ∀ J ⊆ R, G.IsIndepSet J → J.card ≤ 4)
+    (hMin : ∀ x ∈ R, 5 ≤ (R.filter (G.Adj x)).card) :
+    (G.induce (Q : Set (Fin n))).edgeFinset.card + 20 ≤
+      (G.induce (R : Set (Fin n))).edgeFinset.card := by
+  have h := four_five_five_outside_edge_floor_of_min_five hG hQR (by omega) hS hInd hMin
+  rwa [if_neg (show Q.card ≠ 14 by omega)] at h
 
 open Classical in
 theorem nine_anchor_twenty_two_size_two_cross_at_least_six {G : SimpleGraph (Fin 67)}
