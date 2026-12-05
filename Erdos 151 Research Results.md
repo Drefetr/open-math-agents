@@ -293,9 +293,15 @@ Run `python -B Order67SevenHighCheck.py` for the ten- and eleven-anchor replays 
 
 ## Closure of the eight-high case
 
+Lean verifies that every $K_4$-free graph on 67 vertices with at most eight highs has a safe fourteen-set and a clique transversal of size at most 53. A high is a vertex with at least six bare neighbors. The proof at ordinary independence nine checks all 410 triangle-free high-graph representatives. The final axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Graph theorem](Order67AtMostEightHigh.lean) · [Independence-nine certificates and replay](Order67EightHighNineViaFloors.md)
+
 The written proof now excludes order-67 counterexamples with up to eight highs under the stated predecessor inputs. At eight highs the low graph has independence at most eight. The packing bound excludes ordinary independence thirteen, and ordinary contact counts exclude eleven and twelve. At independence ten the maximum sets in the case with at most six low bare neighbors at every high have a two-regular bare crossing on the eight highs. The ordinary degree and private-fiber counts exclude that crossing. If a high has seven low bare neighbors, it is isolated among the highs and private-fiber capacities exclude that case too. [Eight-high proof](<Erdos 151 Order 67 Proof.md#closing-the-eight-high-case>)
 
 An ordinary anchor link has a sharper size bound when it contains vertices ordinarily unique to its anchor. Together with the sharpened size-two cross costs at residual orders 19 and 20, this excludes all 23 effective-budget-50 profiles left by the previous calculation. Run `python -B Order67NineAnchorCheck.py` to replay the new lower bound of 51. For independence nine, the degree-deficit arguments first bound bare degrees by seven. The stronger packing bound and the private-fiber arguments exclude the remaining degree-seven cases. The pair-avoidance proof then excludes the all-degree-six case. [Nine-anchor verifier](Order67NineAnchorCheck.py)
+
+## Nine highs at independence nine
+
+Lean verifies that the maximum bare degree is at most seven in this branch under the checked six-low-spoke bound and local nine-floor of 52. The resulting finite projection yields zero survivors in the labeled enumeration. The Lean coverage and final exclusion are in progress. [Grade theorem](Order67NineHighNineGrades.lean) · [Written reduction and enumeration counts](Order67NineHighNineViaFloors.md)
 
 The eleven-anchor lower bound also increases to 73 by direct enumeration of residual graphs of orders five and six, their ordinary links to the anchors and the private-group patterns. The replay excludes every one of the eleven profiles at effective sum at most 72. It uses the full $13z$ degree budget and asks only for safety with known ambient triangle witnesses. Run `python -B Order67ElevenAnchorCheck.py`. This refinement has a Python replay and a written soundness argument. [Eleven-anchor verifier](Order67ElevenAnchorCheck.py)
 
