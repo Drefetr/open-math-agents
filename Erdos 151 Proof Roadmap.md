@@ -120,7 +120,7 @@ In the repository's Lean environment, build the sequential modules and pass the 
 
 The written proof and its finite replays give a safe fourteen-set for an order-67 graph with at most thirteen high vertices under the listed packing and Ramsey inputs. Here a high vertex has at least six bare neighbors, and a bare edge lies in no ambient triangle. An order-67 counterexample therefore has at least fourteen high vertices. The conditional result and replay instructions are in the [order-67 manuscript](<Erdos 151 Order 67 Proof.md>).
 
-Lean proves the safe fourteen-set and the equivalent transversal bound of 53 at order 67 when there are at most five highs. It also excludes exactly six highs at ordinary independence nine. These proofs use the effective contact floors and the checked ordinary independence lower bound of nine. [Checked five-high theorem](Order67AtMostFiveHigh.lean) · [Checked six-high independence-nine theorem](Order67SixHighNine.lean) · [Written six-high proof](Order67SixHighViaFloors.md)
+Lean proves the safe fourteen-set and the equivalent transversal bound of 53 at order 67 when there are at most six highs. The proof uses the effective contact floors and the checked ordinary independence lower bound of nine. [Checked six-high theorem](Order67AtMostSixHigh.lean) · [Written six-high proof](Order67SixHighViaFloors.md)
 
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
