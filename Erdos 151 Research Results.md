@@ -301,7 +301,7 @@ An ordinary anchor link has a sharper size bound when it contains vertices ordin
 
 ## Nine highs at independence nine
 
-Lean verifies that the maximum bare degree is at most seven in this branch under the checked six-low-spoke bound and local nine-floor of 52. The resulting finite projection yields zero survivors in the labeled enumeration. The Lean coverage and final exclusion are in progress. [Grade theorem](Order67NineHighNineGrades.lean) · [Written reduction and enumeration counts](Order67NineHighNineViaFloors.md)
+Lean verifies that the maximum bare degree is at most seven in this branch under the checked six-low-spoke bound and local nine-floor of 52. It checks coverage of the 1,897 triangle-free high graphs and excludes each graph's projected profiles. The graph-level composition awaits six-low triple avoidance. [Grade theorem](Order67NineHighNineGrades.lean) · [Atlas coverage](Order67TriangleFreeAtlasNineComplete.lean) · [Finite exclusion](Order67NineHighCut.lean) · [Written reduction and replay](Order67NineHighNineViaFloors.md)
 
 At nine highs and ordinary independence twelve or thirteen, Lean excludes both branches. The proofs use the effective floors through rank thirteen and follow the bare neighborhoods through ordinary enlargements. [Checked rank twelve](Order67NineHighTwelve.lean) · [Checked rank thirteen](Order67NineHighUpperRanks.lean) · [Written upper-rank arguments](Order67NineHighUpperRanksViaFloors.md)
 

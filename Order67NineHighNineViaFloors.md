@@ -44,4 +44,21 @@ Each required avoidance needs a candidate disjoint from its omitted vertices. A 
 
 The labeled enumeration tests 2,348,413 spoke assignments. In order, singleton avoidance excludes 1,672,483, pair avoidance excludes 591,127, and triple avoidance excludes 84,175. The grade-seven retention test excludes the remaining 628. This calculation uses both triple-avoidance conditions above. Among the 1,897 canonical representatives, its direct tests exclude 1,845 and leave 52 colored cases.
 
-The finite exclusion also succeeds when triple avoidance is required only for a center with six bare lows. The canonical enumeration considers 166,893 exact spoke assignments after the optimistic singleton and pair tests. Singleton avoidance excludes 119,310, pair avoidance excludes 41,295, and six-low triple avoidance excludes 5,857. The grade-seven retention test excludes the remaining 431. The Lean replay uses this weaker triple condition. The proof-level atlas coverage, arithmetic replay and final composition are in progress.
+The finite exclusion also succeeds when triple avoidance is required only for a center with six bare lows. The canonical enumeration considers 166,893 exact spoke assignments after the optimistic singleton and pair tests. Singleton avoidance excludes 119,310, pair avoidance excludes 41,295, and six-low triple avoidance excludes 5,857. The grade-seven retention test excludes the remaining 431. The Lean profile replay uses this weaker triple condition. The graph-level composition awaits the six-low triple-avoidance theorem.
+
+## Lean replay
+
+The insertion checker labels a minimum-degree vertex last. The proof lifts an isomorphism of the first eight vertices while keeping the last label fixed. Of the 24,149 independent neighborhood insertions, 4,930 insert a minimum-degree vertex. Those witnesses yield the same 1,897 representatives. For the other masks the replay checks either an internal edge or a vertex of smaller degree than the added vertex. Lean verifies `every_triangle_free_fin9_is_atlas_representative` with the usual three axioms. [Checked atlas coverage](Order67TriangleFreeAtlasNineComplete.lean) · [Minimum-degree induction](Order67TriangleFreeAtlasCoverage.lean) · [Packed isomorphism checker](Order67TriangleFreeAtlasNinePacked.lean) · [Root-degree replay](Order67TriangleFreeAtlasNineMinRoot.lean)
+
+Lean verifies `nine_high_atlas_projected_profile_impossible` for all 1,897 representative graphs. Its replay uses 1,608 direct obstructions and 289 colored certificates with 699 leaves. The axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Finite exclusion](Order67NineHighCut.lean) · [Graph-to-profile proof](Order67NineHighCutPhysical.lean)
+
+Run `python -B Order67TriangleFreeAtlasNine.py --replay-sources --check` to compare the atlas tables and generated proof shards. Run `python -B Order67NineHighCutCheck.py --check` to compare the profile certificates. The replay used Python 3.13.4 and Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with the repository's pinned Mathlib environment. The numeric shards use `decide +kernel`. [Atlas generator](Order67TriangleFreeAtlasNine.py) · [Profile generator](Order67NineHighCutCheck.py)
+
+For a fresh profile build, compile `Order67TriangleFreeAtlasNineLevel9` and the four handwritten modules `Order67NineHighCutModel`, `Order67NineHighCutPacked`, `Order67NineHighCutScan`, and `Order67NineHighCutCore`. Then follow the generated build order from `python -B Order67NineHighCutCheck.py --list-modules`.
+
+| Source | SHA-256 over UTF-8 text with LF line endings |
+| --- | --- |
+| `Order67TriangleFreeAtlasNine.py` | `e86f1764993eaebe408acd6459a5c695688c792556c04b4ac5fc325b0bca6d45` |
+| `Order67TriangleFreeAtlasNineLevel9.lean` | `9984f5c215ac005cea268a372277d45b3e11fc3cad90ebe5123d71e5e7e981e0` |
+| `Order67NineHighCutCheck.py` | `0b015eb6e7a334fd3c2f343cca57304878abff70709c77008306ac71075c8704` |
+| `Order67NineHighCut.lean` | `c06073c77456561610edfaf9d98b787b4c5072b77735dfe44073c0e72ff453c1` |
