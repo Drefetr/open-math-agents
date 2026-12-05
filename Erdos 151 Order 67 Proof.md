@@ -382,6 +382,8 @@ As before, $A$ has at least 28 ordinary unique outsiders and each private fiber 
 
 ### Closing the five-high case
 
+The checked local floors give a shorter argument covering every ordinary independence number at five highs. [Five-high proof from the effective floors](Order67FiveHighViaFloors.md)
+
 All five highs now have bare degree six. Any high pair $\{u,v\}$ without an ambient bare edge is avoidable by a maximum nine-set. To see this, suppose $K=G-\{u,v\}$ has independence eight and take all six bare neighbors of $u$ as $C$ in $K$. At most three of them are high. A nonadjacent pair of low outsiders missing $C$ would extend it to an independent eight-set and use all six deficit units at $u$, so $v$ is missed. Appending $v$ gives a maximum nine-set with at most four highs, $B\le49$ and $E\ge4$. Thus low outsiders missing $C$ form a clique of size at most three. At least 53 low outsiders see $C$ and there are at most 72 contacts. At least 34 low outsiders are ordinary unique. Some private fiber has at least six low vertices, including an independent triple. Replace the anchor by that triple to get an independent eight-set with five bare contacts to $u$. The omitted anchor sees the triple, leaving deficit at most five, so $v$ is missed. Appending it again gives $B\le49$ and now $E\ge3$, contradiction.
 
 If the high graph has an ordinary edge $xy$, the three complementary highs contain a nonbare pair, since bare edges are triangle-free. Avoid that pair. Every maximum nine-set left has at most two highs since $x,y$ are adjacent, giving $B\le47$, which the restricted residual maximizer cannot satisfy.
