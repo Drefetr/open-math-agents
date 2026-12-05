@@ -514,5 +514,25 @@ theorem OMA.solution : OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R
   have bound (K : Finset (Fin 67)) (hSafe : Safe G K) : K.card ≤ 13 := by
     by_contra! hLarge
     exact hNo ⟨K, by omega, (Erdos151.Pack_Clique151Pivot_good_iff_free hG K).mp hSafe⟩
-  exact eleven_anchor_nine_saturated_residue_le_four hG bound hI hLocal hSize
-    hProfile.1 hProfile.2
+  have hNine : (I.filter fun t => (privateGroup (G := G) I t).card = 3).card = 9 := by
+    convert hProfile.1 using 1
+    unfold privateGroup bareSupport Bare
+    congr
+    funext a
+    congr
+    funext x
+    congr
+  obtain ⟨b, hb, hbTwo⟩ := hProfile.2
+  have hTwo : (privateGroup (G := G) I b).card = 2 := by
+    convert hbTwo using 1
+    unfold privateGroup bareSupport Bare
+    congr
+    funext x
+    congr
+  have hPhysical := eleven_anchor_nine_saturated_residue_le_four hG bound hI hLocal hSize
+    hNine ⟨b, hb, hTwo⟩
+  convert hPhysical using 1
+  unfold residue bareSupport Bare
+  congr
+  funext x
+  congr

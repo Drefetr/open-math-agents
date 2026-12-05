@@ -55,7 +55,7 @@ theorem main : H1 → H2 → OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R
   let p (a : Fin 67) := ((univ \ I).filter (fun x => I.filter (bare x) = {a})).card
   by_cases h : (I.filter (fun a => p a = 3)).card = 9 ∧ ∃ b ∈ I, p b = 2
   · have hSmall := small G hG hNo I hI hLocal hSize hCut h
-    omega
+    exact (by decide : ¬ 5 ≤ 4) (hFive.ge.trans hSmall)
   · exact remaining G hG hNo I hI hLocal hSize hCut hFive hEdges h
 
 end OMA.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3_H4_R1_H2_R2_H2_R1_H2_R1_H3_R1_H1_R1_H2_R1
