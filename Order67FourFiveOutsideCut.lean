@@ -90,6 +90,30 @@ theorem four_five_cut_degree_budget {n s d : Nat} {G : SimpleGraph (Fin n)} [Dec
   omega
 
 open Classical in
+theorem four_four_subset_card_lt_of_pair_cut {n z k floor d limit : Nat}
+    {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] {R T : Finset (Fin n)}
+    (hG : G.CliqueFree 4) (hTR : T ⊆ R)
+    (hOrder : R.card = z) (hLimit : (G.induce (R : Set (Fin n))).edgeFinset.card ≤ limit)
+    (hIndR : ∀ J ⊆ R, G.IsIndepSet J → J.card ≤ 4)
+    (hIndT : ∀ J ⊆ T, G.IsIndepSet J → J.card ≤ 3) (hEnough : 6 ≤ z - k)
+    (hMin : ∀ x ∈ R, d ≤ (R.filter (G.Adj x)).card)
+    (hFloor : ∀ (B : SimpleGraph (Fin k)) [DecidableRel B.Adj],
+      B.CliqueFree 4 → Bᶜ.CliqueFree 4 → floor ≤ B.edgeFinset.card)
+    (hGap : 2 * limit < 2 * floor + (z - k) * d + 2 * (k - 8) + (z - k - 4) * (d + 1 - (z - k))) :
+    T.card < k := by
+  by_contra! hLarge
+  obtain ⟨Q, hQT, hQ⟩ := exists_subset_card_eq hLarge
+  have hQR := hQT.trans hTR
+  have hOutside : (R \ Q).card = z - k := by rw [card_sdiff_of_subset hQR, hOrder, hQ]
+  have hE := induced_four_four_edge_floor hG hQ (fun J hJ => hIndT J (hJ.trans hQT)) hFloor
+  have hCut := four_five_cut_degree_budget hG hQR hOutside hEnough hIndR hMin
+  rw [hQ] at hCut
+  change 2 * (G.induce (Q : Set (Fin n))).edgeFinset.card + (z - k) * d +
+    2 * (k - 8) + (z - k - 4) * (d + 1 - (z - k)) ≤
+      2 * (G.induce (R : Set (Fin n))).edgeFinset.card at hCut
+  omega
+
+open Classical in
 theorem nine_anchor_size_two_cross_of_pair_cut {z k floor d limit : Nat}
     {G : SimpleGraph (Fin 67)} [DecidableRel G.Adj] {I : Finset (Fin 67)} {a : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
@@ -102,27 +126,45 @@ theorem nine_anchor_size_two_cross_of_pair_cut {z k floor d limit : Nat}
       B.CliqueFree 4 → Bᶜ.CliqueFree 4 → floor ≤ B.edgeFinset.card)
     (hGap : 2 * limit < 2 * floor + (z - k) * d + 2 * (k - 8) + (z - k - 4) * (d + 1 - (z - k))) :
     z + 1 - k ≤ crossContacts (G := G) I (residue (G := G) I) a := by
-  let R := residue (G := G) I
   let T := tenAnchorUntouched G I (privateGroup (G := G) I a)
-  have hSpend := ten_anchor_untouched_add_cross (G := G) (I := I) a
-  change R.card ≤ T.card + crossContacts (G := G) I R a at hSpend
-  change R.card = z at hOrder
-  change (G.induce (R : Set (Fin 67))).edgeFinset.card ≤ limit at hLimit
-  change z + 1 - k ≤ crossContacts (G := G) I R a
-  by_contra! hLow
-  obtain ⟨Q, hQT, hQ⟩ := exists_subset_card_eq (show k ≤ T.card by omega)
-  have hQR : Q ⊆ R := fun _ hq => (mem_tenAnchorUntouched.mp (hQT hq)).1
-  have hOutside : (R \ Q).card = z - k := by rw [card_sdiff_of_subset hQR, hOrder, hQ]
-  have hSmall (J : Finset (Fin 67)) (hJ : J ⊆ Q) (hInd : G.IsIndepSet J) : J.card ≤ 3 := by
-    have h := local_anchor_untouched_independent_budget hNo14 hI ha Subset.rfl (hJ.trans hQT) hInd
+  have hTR : T ⊆ residue (G := G) I := fun _ ht => (mem_tenAnchorUntouched.mp ht).1
+  have hInd (J : Finset (Fin 67)) (hJ : J ⊆ T) (hJI : G.IsIndepSet J) : J.card ≤ 3 := by
+    have h := local_anchor_untouched_independent_budget hNo14 hI ha Subset.rfl hJ hJI
     omega
-  have hE := induced_four_four_edge_floor hG hQ hSmall hFloor
-  have hCut := four_five_cut_degree_budget hG hQR hOutside hEnough
-    (fun _ => nine_anchor_residue_independence_le_four hNo14 hI hSize) hMin
-  rw [hQ] at hCut
-  change 2 * (G.induce (Q : Set (Fin 67))).edgeFinset.card + (z - k) * d +
-    2 * (k - 8) + (z - k - 4) * (d + 1 - (z - k)) ≤
-      2 * (G.induce (R : Set (Fin 67))).edgeFinset.card at hCut
+  have hSmall := four_four_subset_card_lt_of_pair_cut hG hTR hOrder hLimit
+    (fun _ => nine_anchor_residue_independence_le_four hNo14 hI hSize) hInd hEnough hMin hFloor hGap
+  have hSpend := ten_anchor_untouched_add_cross (G := G) (I := I) a
+  change (residue (G := G) I).card ≤ T.card + _ at hSpend
+  omega
+
+open Classical in
+theorem nine_anchor_size_one_unique_cross_of_pair_cut {z k floor d limit : Nat}
+    {G : SimpleGraph (Fin 67)} [DecidableRel G.Adj] {I : Finset (Fin 67)} {a x : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hI : G.IsIndepSet I) (hSize : I.card = 9) (ha : a ∈ I)
+    (hOrder : (residue (G := G) I).card = z)
+    (hLimit : (G.induce (residue (G := G) I : Set (Fin 67))).edgeFinset.card ≤ limit)
+    (hP : (privateGroup (G := G) I a).card = 1)
+    (hx : x ∈ ordinaryUnique (G := G) I (residue (G := G) I) a) (hEnough : 6 ≤ z - k)
+    (hMin : ∀ y ∈ residue (G := G) I, d ≤ ((residue (G := G) I).filter (G.Adj y)).card)
+    (hFloor : ∀ (B : SimpleGraph (Fin k)) [DecidableRel B.Adj],
+      B.CliqueFree 4 → Bᶜ.CliqueFree 4 → floor ≤ B.edgeFinset.card)
+    (hGap : 2 * limit < 2 * floor + (z - k) * d + 2 * (k - 8) + (z - k - 4) * (d + 1 - (z - k))) :
+    z - (k + 4) ≤ crossContacts (G := G) I (residue (G := G) I) a := by
+  let T := tenAnchorUntouched G I (privateGroup (G := G) I a)
+  let B := T.filter (Bare G x)
+  let W := T \ insert x B
+  obtain ⟨hT, hB, hRemaining⟩ := local_anchor_untouched_unique_split hNo14 hI ha hx
+  change T.card = W.card + B.card + 1 at hT
+  change (privateGroup (G := G) I a).card + B.card + I.card ≤ 14 at hB
+  have hSub : W ⊆ residue (G := G) I := fun _ hy => (mem_tenAnchorUntouched.mp (sdiff_subset hy)).1
+  have hInd (J : Finset (Fin 67)) (hJ : J ⊆ W) (hJInd : G.IsIndepSet J) : J.card ≤ 3 := by
+    have h := hRemaining J hJ hJInd
+    omega
+  have hSmall := four_four_subset_card_lt_of_pair_cut hG hSub hOrder hLimit
+    (fun _ => nine_anchor_residue_independence_le_four hNo14 hI hSize) hInd hEnough hMin hFloor hGap
+  have hSpend := ten_anchor_untouched_add_cross (G := G) (I := I) a
+  change (residue (G := G) I).card ≤ T.card + _ at hSpend
   omega
 
 end Erdos151.Order67

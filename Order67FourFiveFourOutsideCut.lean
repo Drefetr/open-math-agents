@@ -6,7 +6,7 @@ namespace Erdos151.Order67
 open Finset SimpleGraph TwelveAnchorFloor
 
 open Classical in
-private theorem independent_pair {V : Type*} [DecidableEq V] {G : SimpleGraph V} {x y : V}
+theorem independent_pair_of_not_adj {V : Type*} [DecidableEq V] {G : SimpleGraph V} {x y : V}
     (h : ¬ G.Adj x y) : G.IsIndepSet ({x, y} : Finset V) := by
   intro u hu v hv hne huv
   simp only [mem_coe, mem_insert, mem_singleton] at hu hv
@@ -22,11 +22,14 @@ private theorem two_independent_pairs_of_small_four {G : SimpleGraph (Fin 4)} [D
     ∃ P Q : Finset (Fin 4), P.card = 2 ∧ Q.card = 2 ∧ Disjoint P Q ∧
       G.IsIndepSet P ∧ G.IsIndepSet Q := by
   by_cases h₀ : ¬ G.Adj 0 1 ∧ ¬ G.Adj 2 3
-  · exact ⟨{0, 1}, {2, 3}, by decide, by decide, by decide, independent_pair h₀.1, independent_pair h₀.2⟩
+  · exact ⟨{0, 1}, {2, 3}, by decide, by decide, by decide,
+      independent_pair_of_not_adj h₀.1, independent_pair_of_not_adj h₀.2⟩
   by_cases h₁ : ¬ G.Adj 0 2 ∧ ¬ G.Adj 1 3
-  · exact ⟨{0, 2}, {1, 3}, by decide, by decide, by decide, independent_pair h₁.1, independent_pair h₁.2⟩
+  · exact ⟨{0, 2}, {1, 3}, by decide, by decide, by decide,
+      independent_pair_of_not_adj h₁.1, independent_pair_of_not_adj h₁.2⟩
   by_cases h₂ : ¬ G.Adj 0 3 ∧ ¬ G.Adj 1 2
-  · exact ⟨{0, 3}, {1, 2}, by decide, by decide, by decide, independent_pair h₂.1, independent_pair h₂.2⟩
+  · exact ⟨{0, 3}, {1, 2}, by decide, by decide, by decide,
+      independent_pair_of_not_adj h₂.1, independent_pair_of_not_adj h₂.2⟩
   let A : Finset (Sym2 (Fin 4)) := {s(0, 1), s(2, 3)}
   let B : Finset (Sym2 (Fin 4)) := {s(0, 2), s(1, 3)}
   let C : Finset (Sym2 (Fin 4)) := {s(0, 3), s(1, 2)}
