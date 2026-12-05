@@ -56,4 +56,8 @@ Choose a high $p$ whose removal leaves the highs independent. The cover bound pr
 
 Take a low eight $J$ retaining at least five of $C$. It and each private-holder rotation meet the omitted highs because appending a missed high would give a nine with at most two highs. Fix one triple $T\subset W$. The ledger yields two nonadjacent sole holders at an anchor of $J$. Choose another triple from $W$ that avoids these two holders. They now survive and can replace their sole anchor to form an independent nine in the induced graph, whose six surviving highs forbid such a set.
 
-This is a written proof under the bare-grade-seven cap. It adapts the low-grade branch of the manuscript by using floor 52 to strengthen the high-width and deletion constraints. [Manuscript independence-nine proof](<Erdos 151 Order 67 Proof.md#closing-ordinary-independence-nine>)
+## Lean replay
+
+Lean checks `Erdos151.Order67.TenHighThirteen.Context.nine_impossible` by combining the grade-seven cap with the argument above. Its axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`. [Checked graph theorem](Order67TenHighNineComplete.lean) · [Manuscript independence-nine proof](<Erdos 151 Order 67 Proof.md#closing-ordinary-independence-nine>)
+
+With the ten-high grade-seven cap built, compile the modules prefixed `Order67TenHighGradeSeven` in the order `Fibers`, `Retention`, `Centers`, and `Small`. Continue with `Order67TenHighGradeSix` modules `Deletions`, `RetainedEight`, `FinishClassification`, and `Finish`. Then compile `Order67TenHighNineComplete`. Its SHA-256 over UTF-8 with LF endings is `85409d83d9faee45a57b7f126e62f525519f4767afde25d49716dffa8012b246`.
