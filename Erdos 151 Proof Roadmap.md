@@ -124,6 +124,8 @@ Lean proves the safe fourteen-set and the equivalent transversal bound of 53 at 
 
 With exactly eight highs, the independence-nine branch reduces to an exhaustive kernel check of 410 triangle-free high graphs and 21 colored certificates. The higher independence ranks use effective contact floors and retained bare neighborhoods. [Independence nine](Order67EightHighNine.lean) · [Certificate replay](Order67EightHighNineViaFloors.md) · [Independence ten](Order67EightHighTen.lean) · [Independence eleven](Order67EightHighEleven.lean) · [Independence twelve and thirteen](Order67EightHighUpperRanks.lean)
 
+With exactly ten highs, Lean excludes ordinary independence twelve and thirteen. At independence ten it bounds each high by seven bare low neighbors. For independence nine, the written proof uses the floor of 52 to shorten the grade arguments and the final induced-graph deletions. [Checked twelve](Order67TenHighTwelveTerminal.lean) · [Checked thirteen](Order67TenHighThirteenFinish.lean) · [Checked seven-spoke cap](Order67TenHighTenSpokes.lean) · [Written low-grade finish](Order67TenHighNineLowGrades.md)
+
 At exactly fourteen highs the remaining ordinary independence numbers range from ten to twelve.
 
 | Independence | Verified restrictions |
