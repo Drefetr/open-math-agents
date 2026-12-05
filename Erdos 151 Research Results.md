@@ -367,6 +367,8 @@ At independence ten, local maximality and the packing bounds force a six-spoke h
 
 ## Progress at twelve highs
 
+At ordinary independence nine, Lean checks the exclusion of bare degree eight at exactly twelve highs. A retained bare eight would require a free extension or a swap that loses at least two ordinary private vertices. The marked contact budget excludes both. For the upper ranks, Lean verifies the first degree and width bounds under an eight-spoke cap. [Checked reductions and replay](Order67TwelveHighViaFloors.md)
+
 The proof excludes ordinary independence nine at exactly twelve highs. When the low graph has independence seven, the missed high five-cycle exceeds its available bare contacts. The remaining low seven-set counts force ordinary low-to-high incidences to number at least 36 and at most 24. At low independence eight, the effective nine-anchor floor of 52 and ordinary private-fiber bounds eliminate bare degrees nine through six. The graph arguments use the existing packing floor. [Twelve-high proof](<Erdos 151 Order 67 Proof.md#closing-independence-nine-with-twelve-highs>)
 
 At ordinary independence thirteen, the high graph reductions leave six, seven or eight eight-spoke highs. The private-fiber capacities exclude six and seven. At eight, the bare-private budget rules out four three-vertex stars at the high vertices. This closes independence thirteen. [Independence-thirteen proof](<Erdos 151 Order 67 Proof.md#independence-twelve-or-thirteen-with-twelve-highs>)

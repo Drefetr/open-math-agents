@@ -12,14 +12,17 @@ variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
 /-- A retained center pays its excess from the bare sum of a maximum nine. -/
-theorem Context.nine_grade_eight_centered_width_cap (c : Context G H)
-    (hAlpha : G.indepNum = 9) (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8) {I : Finset (Fin 67)} {u : Fin 67} {r : Nat}
+theorem nine_grade_eight_centered_width_cap_of_low_grade
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hAlpha : G.indepNum = 9) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8) {I : Finset (Fin 67)} {u : Fin 67} {r : Nat}
     (hI : G.IsIndepSet I) (hI9 : I.card = 9) (huI : u ∉ I)
     (hContact : r ≤ bareContacts G I u) : 52 + (r - 2) ≤ 45 + 3 * (I ∩ H).card := by
-  have hFloor := c.nine_floor hAlpha hI hI9
+  have hFloor : 52 ≤ effective G I := effective_floor_at_local_nine hG hNo14 hI
+    (ordinary_local_of_maximum_independent hI (hI9.trans hAlpha.symm)) hI9
   have hRaw := bareDegree_sum_eq_effective_add_excess hI
   change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
-  have hCap := independent_bare_sum_high_low_cap c.lowGrade (I := I) (r := 8)
+  have hCap := independent_bare_sum_high_low_cap hLow (I := I) (r := 8)
     (fun v hv => hGradeAll v (mem_inter.mp hv).2)
   have hPart := card_sdiff_add_card_inter I H
   have hCharge := single_le_sum (f := fun v => bareContacts G I v - 2)
@@ -27,8 +30,19 @@ theorem Context.nine_grade_eight_centered_width_cap (c : Context G H)
   omega
 
 open Classical in
-private theorem Context.nine_extra_low_extension_cap (c : Context G H)
+theorem Context.nine_grade_eight_centered_width_cap (c : Context G H)
     (hAlpha : G.indepNum = 9) (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
+    {I : Finset (Fin 67)} {u : Fin 67} {r : Nat}
+    (hI : G.IsIndepSet I) (hI9 : I.card = 9) (huI : u ∉ I)
+    (hContact : r ≤ bareContacts G I u) : 52 + (r - 2) ≤ 45 + 3 * (I ∩ H).card :=
+  nine_grade_eight_centered_width_cap_of_low_grade c.fourFree c.no14 hAlpha c.lowGrade
+    hGradeAll hI hI9 huI hContact
+
+open Classical in
+private theorem nine_extra_low_extension_cap
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hAlpha : G.indepNum = 9) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
     {u : Fin 67} {T : Finset (Fin 67)}
     (hExtra : ∀ v ∈ T, G.Adj u v ∧ ¬ Bare G u v) (hTL : T ⊆ lows H)
     (hT : G.IsIndepSet T) (hSize : bareDegree G u + T.card = 9) :
@@ -58,15 +72,18 @@ private theorem Context.nine_extra_low_extension_cap (c : Context G H)
     · exact fun ⟨hxB, hxH⟩ => ⟨Or.inl hxB, hxH⟩
   have hWidth := nine_bare_neighborhood_width (G := G) (H := H) u
   change (B ∩ H).card + spokes G H u = bareDegree G u at hWidth
-  have hBound := c.nine_grade_eight_centered_width_cap hAlpha hGradeAll hI hI9 huI hContact
+  have hBound := nine_grade_eight_centered_width_cap_of_low_grade hG hNo14 hAlpha hLow
+    hGradeAll hI hI9 huI hContact
   rw [hHigh] at hBound
   omega
 
 open Classical in
 /-- A grade-six or grade-seven high has ordinary low degree at most eleven
 or eight, respectively. -/
-theorem Context.nine_ordinary_low_degree_of_grade_six_or_seven (c : Context G H)
-    (hAlpha : G.indepNum = 9) (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
+theorem nine_ordinary_low_degree_of_grade_six_or_seven_of_grade_le_eight
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hAlpha : G.indepNum = 9) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 6) {u : Fin 67} (hGrade : 6 ≤ bareDegree G u ∧ bareDegree G u ≤ 7) :
     ordinaryContacts G (lows H) u ≤ 5 + 3 * (8 - bareDegree G u) := by
   let E := (lows H).filter fun v => G.Adj u v ∧ ¬ Bare G u v
@@ -84,20 +101,23 @@ theorem Context.nine_ordinary_low_degree_of_grade_six_or_seven (c : Context G H)
   have hEL : E ⊆ lows H := filter_subset _ _
   have hTri : G.CliqueFreeOn (E : Set (Fin 67)) 3 := by
     intro T hTE hTC
-    exact c.fourFree _ (hTC.insert (a := u) fun v hv => (hE v (hTE hv)).1)
+    exact hG _ (hTC.insert (a := u) fun v hv => (hE v (hTE hv)).1)
   have hGradeCases : bareDegree G u = 6 ∨ bareDegree G u = 7 := by omega
   rcases hGradeCases with h6 | h7
   · by_cases hSmall : spokes G H u ≤ 2
     · have hSum := ordinary_low_contacts_add_bare_degree_le (G := G) (H := H) u
       change ordinaryContacts G (lows H) u + bareDegree G u ≤
         spokes G H u + G.degree u at hSum
-      have := c.degree u
+      have hDegree : G.degree u ≤ 13 := by
+        simpa using hNo14 (G.neighborFinset u)
+          (Erdos151.Pack_Clique151Pivot_good_neighborhood G hG u)
       omega
     · have hNoTriple (T : Finset (Fin 67)) (hTE : T ⊆ E) (hT : G.IsIndepSet T) : T.card ≤ 2 := by
         by_contra! hBig
         obtain ⟨R, hRT, hR3⟩ := exists_subset_card_eq (show 3 ≤ T.card by omega)
         have hRE := hRT.trans hTE
-        have hBound := c.nine_extra_low_extension_cap hAlpha hGradeAll (fun v hv => hE v (hRE hv))
+        have hBound := nine_extra_low_extension_cap hG hNo14 hAlpha hLow hGradeAll
+          (fun v hv => hE v (hRE hv))
           (hRE.trans hEL) (hT.mono (coe_subset.mpr hRT)) (by omega)
         omega
       have hE5 := triangleFree_independentTwo_card_le_five hTri hNoTriple
@@ -134,7 +154,8 @@ theorem Context.nine_ordinary_low_degree_of_grade_six_or_seven (c : Context G H)
           intro z hz
           rw [mem_singleton.mp hz]
           exact hMiss)
-        have hBound := c.nine_extra_low_extension_cap hAlpha hGradeAll (fun v hv => hE v (hTE hv))
+        have hBound := nine_extra_low_extension_cap hG hNo14 hAlpha hLow hGradeAll
+          (fun v hv => hE v (hTE hv))
           (hTE.trans hEL) hT (by omega)
         omega
       have hE2 : E.card ≤ 2 := by
@@ -145,9 +166,18 @@ theorem Context.nine_ordinary_low_degree_of_grade_six_or_seven (c : Context G H)
       have hSpokeCap : spokes G H u ≤ 6 := by
         by_cases hu : u ∈ H
         · exact hSpokes u hu
-        · have := c.lowGrade u hu
+        · have := hLow u hu
           omega
       omega
+
+open Classical in
+theorem Context.nine_ordinary_low_degree_of_grade_six_or_seven (c : Context G H)
+    (hAlpha : G.indepNum = 9) (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 6) {u : Fin 67}
+    (hGrade : 6 ≤ bareDegree G u ∧ bareDegree G u ≤ 7) :
+    ordinaryContacts G (lows H) u ≤ 5 + 3 * (8 - bareDegree G u) :=
+  nine_ordinary_low_degree_of_grade_six_or_seven_of_grade_le_eight c.fourFree c.no14
+    hAlpha c.lowGrade hGradeAll hSpokes hGrade
 
 open Classical in
 theorem Context.nine_centered_grade_deficit_bound (c : Context G H)
