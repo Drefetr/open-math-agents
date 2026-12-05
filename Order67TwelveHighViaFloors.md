@@ -4,6 +4,8 @@ A high is a vertex of bare degree at least six. Write $b$ for its bare degree an
 
 ## Independence nine
 
+Lean proves that at exactly twelve highs and ordinary independence nine, a $K_4$-free graph on 67 vertices has a safe fourteen-set. Equivalently, its clique transversal number is at most 53. [Checked graph theorem](Order67TwelveHighNineComplete.lean)
+
 The shared reductions give $b\le8$ and $c\le6$ at each high. Lean now proves $b\le7$ for twelve highs. The ordinary low degrees at the selected highs fit a common budget across the remaining grades. When $b=8$ and $c=5$, the ordinary neighborhood is pure. This supplies the same ordinary low-degree cap as the smaller spoke counts. [Shared bounds](Order67ManyHighViaFloors.md) · [Grade-eight exclusion](Order67TwelveHighNineGradeEight.lean)
 
 If a maximum nine-set of high width $j$ retains $r\ge2$ bare neighbors at a hub, let $q$ count the retained bare low neighbors and $p$ be the loss of private vertices from the general cap of eighteen. The packing floor, ordinary low-degree cap and marked contact budget imply $4r+p\le28$. The bare eight at a grade-eight hub is too concentrated to be local. A free extension retains all eight bare neighbors. A private-pair replacement retains seven, but the pair structure gives $p\ge2$. Both options contradict the inequality. [Checked private-pair bound](Order67ManyHighNineEightSixSwap.lean) · [Checked packing argument](Order67TwelveHighNineGradeEight.lean)
@@ -16,4 +18,4 @@ Assuming the eight-spoke cap, Lean checks that a grade-thirteen high has at most
 
 ## Lean replay
 
-Use Lean 4.33.1 and the pinned Mathlib with the order-67 packing floors on `LEAN_PATH`. Build `Order67ElevenHighNineGradeEightBudget` before `Order67TwelveHighNineGradeEight`, and `Order67TwelveHighNineGradeSevenSmall` before `Order67TwelveHighNineGradeSeven`. The upper-rank module `Order67TwelveHighUpperInitial` uses the separate shared upper-grade bounds. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>)
+Use Lean 4.33.1 and the pinned Mathlib with the order-67 packing floors on `LEAN_PATH`. Build `Order67ElevenHighNineGradeEightBudget` before `Order67TwelveHighNineGradeEight`, and `Order67TwelveHighNineGradeSevenSmall` before `Order67TwelveHighNineGradeSeven`. Then build `Order67TwelveHighNineComplete`. The upper-rank module `Order67TwelveHighUpperInitial` uses the separate shared upper-grade bounds. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>)
