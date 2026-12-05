@@ -57,8 +57,8 @@ theorem independent_nine_retaining_bare_seven {G : SimpleGraph (Fin 67)} {u : Fi
   exact ⟨I, hI, by omega, huI, hOld, hNew⟩
 
 open Classical in
-private theorem eight_high_pair_avoidance {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
-    {u v : Fin 67} (hG : G.CliqueFree 4) (hH : H.card = 8)
+theorem high_pair_avoidance_of_spokes {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    {u v : Fin 67} (hG : G.CliqueFree 4) (hH : H.card ≤ 9)
     (hDegree : ∀ x, G.degree x ≤ 13) (huH : u ∈ H) (hvH : v ∈ H) (huv : u ≠ v)
     (hHigh : ∀ x ∈ H, 6 ≤ bareDegree G x ∧ bareDegree G x ≤ 7)
     (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
@@ -94,7 +94,7 @@ private theorem eight_high_pair_avoidance {G : SimpleGraph (Fin 67)} {H : Finset
       rw [AtMostFiveHigh.low_inter_empty hNLow, card_empty]
       decide
   obtain ⟨C, hC6, hCB, hvC, hWidth⟩ := hWitness
-  exact high_pair_avoidable_from_six_bare_neighbors hG hDegree hH.le huH hvH huv hvC hC6
+  exact nine_or_fewer_high_pair_avoidable_from_six_bare_neighbors hG hDegree hH huH hvH huv hvC hC6
     (fun x hx => (mem_filter.mp (hCB hx)).2) hLow (Or.inl ⟨fun x hx => (hHigh x hx).2, hWidth⟩) hFloor
 
 open Classical in
@@ -120,13 +120,13 @@ theorem eight_highs_independence_nine_impossible {G : SimpleGraph (Fin 67)} {H :
     (fun _ _ => independent_nine_retaining_bare_seven hG hDegree)
   intro u hu v hv huv hPair
   rcases hPair with ⟨hNonbare, hu3 | hv3⟩ | ⟨hu6, _⟩
-  · exact eight_high_pair_avoidance hG hH hDegree hu hv huv hGrade hLow (Or.inl ⟨hNonbare, hu3⟩) hFloor
+  · exact high_pair_avoidance_of_spokes hG (by omega) hDegree hu hv huv hGrade hLow (Or.inl ⟨hNonbare, hu3⟩) hFloor
   · have hReverse : ¬ Bare G v u := fun h =>
       hNonbare ⟨h.1.symm, fun ⟨z, hz1, hz2⟩ => h.2 ⟨z, hz2, hz1⟩⟩
-    obtain ⟨I, hI, hI9, hvI, huI⟩ := eight_high_pair_avoidance hG hH hDegree hv hu huv.symm
+    obtain ⟨I, hI, hI9, hvI, huI⟩ := high_pair_avoidance_of_spokes hG (by omega) hDegree hv hu huv.symm
       hGrade hLow (Or.inl ⟨hReverse, hv3⟩) hFloor
     exact ⟨I, hI, hI9, huI, hvI⟩
-  · exact eight_high_pair_avoidance hG hH hDegree hu hv huv hGrade hLow (Or.inr hu6) hFloor
+  · exact high_pair_avoidance_of_spokes hG (by omega) hDegree hu hv huv hGrade hLow (Or.inr hu6) hFloor
 
 #print axioms eight_highs_independence_nine_impossible
 
