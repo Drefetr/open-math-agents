@@ -30,6 +30,8 @@ The remaining multiple-seven-spoke case fails. A low eight-set retaining six spo
 
 If the unique seven-spoke high has a bare high neighbor, that neighbor has bare degree at most seven. Lean also proves that a six-spoke high of bare degree eight has no nonbare ordinary edge to a low. [Checked sole-neighbor bounds](Order67TwelveHighTenSevenSoleMate.lean)
 
+In the unique seven-spoke branch, the ten-set reached from a six-spoke grade-nine high retains all three of its bare high neighbors. The geometry forces purity at grade nine and five spokes, and at grade nine and three or four spokes when the six-spoke grade-nine type is absent. [Checked rotation](Order67TwelveHighTenSevenSoleRotation.lean) · [Checked purity](Order67TwelveHighTenSevenSolePurity.lean)
+
 ## Independence eleven
 
 Lean verifies the initial degree bounds. Each high has at most eight spokes. A seven-spoke high has bare degree at most nine, and a grade-eleven high has at most five spokes. The sum $b+c$ is at most sixteen except at $(b,c)=(9,8)$, where it is seventeen. The proof adds the raw bare-degree cap and the marked packing budget. This accounts for the same retained bare neighbors in both inequalities. [Checked independence-eleven bounds](Order67TwelveHighElevenInitial.lean)
@@ -64,11 +66,15 @@ When at least six highs have eight spokes, the retained twelve-set analysis give
 
 At independence twelve without any eight-spoke high, each maximum twelve-set selects only seven-spoke highs and retains zero bare low neighbors at every omitted high. Lean uses this to exclude bare degree twelve, bound seven-spoke highs by bare degree nine, and give $c\le4$ at bare degree eleven and $c\le5$ at bare degree ten. [Checked zero-eight-spoke reductions](Order67TwelveHighTwelveNoEight.lean)
 
+Under the stronger shared bounds, Lean shows that every maximum twelve-set selects exactly the seven-spoke highs, with at least eight of them. A grade-eight seven-spoke high has a pure ordinary neighborhood. A grade-eleven high has at most two spokes. [Checked support and degree reductions](Order67TwelveHighTwelveNoEightSeven.lean)
+
 At independence twelve with one to five eight-spoke highs, all ordinary neighbors of every eight-spoke high are its eight bare low neighbors. An extra neighbor would produce a nine-set whose ten- and eleven-set successors retain too many bare low neighbors for their width. For six or seven eight-spoke highs, the refined crossing budget forces ordinary isolation directly. The checked private-holder inequality then excludes those two counts. [Checked one-to-five isolation](Order67TwelveHighTwelveSmallEightInitial.lean) · [Checked six-or-seven isolation](Order67TwelveHighUpperSmallIsolation.lean) · [Checked isolated-case contradiction](Order67TwelveHighUpperIsolatedClose.lean)
 
 For one to five isolated eight-spoke highs, Lean excludes bare degree twelve and restricts bare degree eleven to at most two isolates and three spokes. Bare degree ten has at most five spokes, reduced to four when there are five isolates. [Checked small-count grade caps](Order67TwelveHighTwelveSmallEightGrades.lean)
 
 For these same small counts, Lean checks the final private-holder contradiction under the additional assumption that every seven-spoke high has bare degree at most eight. The retained nine-set test permits at most three exceptional holders. The resulting capacity is nineteen, while the bare low eight requires twenty. [Checked conditional contradiction](Order67TwelveHighUpperRankTwelveSmallClose.lean)
+
+A grade-nine seven-spoke high in this small-count branch forces exactly four eight-spoke highs. Its bare neighborhood enlarges to a maximum twelve-set containing all four isolates and four bare low neighbors of the hub. The sum of excess bare contacts at all omitted vertices is exactly four. [Checked saturated profile](Order67TwelveHighTwelveSmallEightNineSeven.lean)
 
 The graph endpoint at independence twelve proves a safe fourteen-set if at least six highs have eight spokes. At exactly eight, an ordinary high edge between the eight-spoke class and the other highs forces a saturated retained twelve-set and grade nine at every high. The final count excludes both possible high-neighborhood structures. The case with ordinary isolation uses the same private-holder bound as at six or seven. [Checked graph-level theorem](Order67TwelveHighUpperRankTwelveEight.lean)
 
@@ -89,5 +95,7 @@ For independence eleven build the modules ending in `ElevenInitial`, `ElevenIsol
 Build `Order67TwelveHighSevenElevenFour` and `Order67TwelveHighSevenSpokeFinish` after the shared profile module.
 
 Build `Order67LowBareConcentration` against the existing nine-anchor residual density modules. Build the upper-rank modules ending in `UpperInitial`, `UpperEightTen`, `UpperLargeDegrees`, `UpperRefinedBudget`, `UpperRetained`, `UpperGradeTen`, `UpperIsolation`, `UpperSmallIsolation`, `UpperPrivateHolders`, `UpperIsolatedClose`, `UpperEightStars`, `UpperComplete` and `UpperRankTwelveEight` in order. At independence twelve build `Order67TwelveHighTwelveNoEight` after `Order67TwelveHighUpperInitial`. Build `Order67TwelveHighTwelveSmallEightInitial` after `Order67TwelveHighUpperRefinedBudget` and `Order67TwelveHighTwelveNoEight`, then build `Order67TwelveHighTwelveSmallEightGrades` after `Order67TwelveHighUpperIsolation` and `Order67TwelveHighUpperRankTwelveSmallClose` after the grade caps.
+
+Build `Order67TwelveHighTenSevenSoleRotation` and `Order67TwelveHighTenSevenSolePurity` after `Order67TwelveHighTenSevenSoleMate`. Build `Order67TwelveHighTwelveSmallEightNineSeven` after the small-count grade caps and `Order67TwelveHighTwelveNoEightSeven` after the initial zero-eight-spoke reductions and refined budget.
 
 Build `Order67LowNineResidualBudget` with the existing sixteen-vertex replay module on the import path. Build `Order67TwelveHighUpperLowIndependence` after that budget and `Order67TwelveHighUpperLargeDegrees`. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>) · [Sixteen-vertex replay](order67_residual_sixteen_replay/README.md)
