@@ -22,6 +22,8 @@ With at most seven spokes, a high of bare degree eight and seven spokes has a pu
 
 A seven-spoke high cannot have a bare neighbor of degree ten. If a degree-ten high exists in the seven-spoke branch, the seven-spoke high is unique and every degree-ten high has at most four spokes. Its bare ten-neighborhood has an exact crossing count at the other omitted highs. [Checked mate exclusion](Order67TwelveHighTenSevenMate.lean) · [Checked degree-ten profile](Order67TwelveHighTenSevenDegreeTen.lean)
 
+The case where a degree-ten high and a seven-spoke high coexist is impossible. The sole bare high neighbor of the seven-spoke high belongs to the degree-ten hub's bare neighborhood and must have six spokes. The pure-neighbor cases fail the private-fiber and retained-width budgets. An impure neighbor would have two ordinary nonbare neighbors, whose retained ten-sets force one of those sets to select the degree-ten hub together with one of its own bare neighbors. [Checked impure-mate exclusion](Order67TwelveHighTenSevenImpure.lean) · [Checked conditional grade-nine cap](Order67TwelveHighTenSevenComplete.lean)
+
 ## Independence eleven
 
 Lean verifies the initial degree bounds. Each high has at most eight spokes. A seven-spoke high has bare degree at most nine, and a grade-eleven high has at most five spokes. The sum $b+c$ is at most sixteen except at $(b,c)=(9,8)$, where it is seventeen. The proof adds the raw bare-degree cap and the marked packing budget. This accounts for the same retained bare neighbors in both inequalities. [Checked independence-eleven bounds](Order67TwelveHighElevenInitial.lean)
@@ -54,7 +56,7 @@ At independence twelve with one to five eight-spoke highs, all ordinary neighbor
 
 Use Lean 4.33.1 and the pinned Mathlib with the order-67 packing floors on `LEAN_PATH`. Build `Order67ElevenHighNineGradeEightBudget` before `Order67TwelveHighNineGradeEight`, and `Order67TwelveHighNineGradeSevenSmall` before `Order67TwelveHighNineGradeSeven`. Then build `Order67TwelveHighNineComplete`.
 
-For independence ten build the modules ending in `TenInitialFoundation`, `TenInitialRows`, `TenInitial`, `TenSevenGeometry`, `TenSevenMate` and `TenSevenDegreeTen` in order. For independence eleven build the modules ending in `ElevenInitial`, `ElevenIsolates`, `ElevenIsolatedBudget`, `ElevenIsolatedGrades`, `ElevenIsolatedRanks` and `ElevenIsolatedClose` in order.
+For independence ten build the modules ending in `TenInitialFoundation`, `TenInitialRows`, `TenInitial`, `TenSevenGeometry`, `TenSevenMate`, `TenSevenDegreeTen`, `TenSevenImpure` and `TenSevenComplete` in order. For independence eleven build the modules ending in `ElevenInitial`, `ElevenIsolates`, `ElevenIsolatedBudget`, `ElevenIsolatedGrades`, `ElevenIsolatedRanks` and `ElevenIsolatedClose` in order.
 
 Build `Order67LowBareConcentration` against the existing nine-anchor residual density modules. Build the upper-rank modules ending in `UpperInitial`, `UpperEightTen`, `UpperLargeDegrees`, `UpperRefinedBudget`, `UpperRetained`, `UpperGradeTen`, `UpperIsolation`, `UpperSmallIsolation`, `UpperPrivateHolders` and `UpperIsolatedClose` in order. At independence twelve build `Order67TwelveHighTwelveNoEight` after `Order67TwelveHighUpperInitial`, and build `Order67TwelveHighTwelveSmallEightInitial` after `Order67TwelveHighUpperRefinedBudget` and `Order67TwelveHighTwelveNoEight`.
 
