@@ -371,6 +371,8 @@ At ordinary independence nine and exactly twelve highs, Lean proves the safe fou
 
 At ordinary independence ten and exactly twelve highs, Lean proves that every high has at most seven bare low neighbors. The ordinary private-fiber counts exclude eight spokes. A separate concentration argument proves the eight-spoke cap without an independence-rank assumption, which supplies the premise of the upper-rank bounds. [Checked seven-spoke cap](Order67TwelveHighTenInitial.lean) · [Checked concentration theorem](Order67LowBareConcentration.lean)
 
+At ordinary independence thirteen and exactly twelve highs, Lean proves a safe fourteen-set and the transversal bound of 53. The final mixed case forces four disjoint stars on the high vertices and contradicts the contact budget of the five low anchors in a maximum set. The same development proves the safe fourteen-set at independence twelve whenever the number of eight-spoke highs is six, seven, or at least nine. [Checked graph theorems](Order67TwelveHighUpperComplete.lean) · [Proof and replay](Order67TwelveHighViaFloors.md)
+
 The proof excludes ordinary independence nine at exactly twelve highs. When the low graph has independence seven, the missed high five-cycle exceeds its available bare contacts. The remaining low seven-set counts force ordinary low-to-high incidences to number at least 36 and at most 24. At low independence eight, the effective nine-anchor floor of 52 and ordinary private-fiber bounds eliminate bare degrees nine through six. The graph arguments use the existing packing floor. [Twelve-high proof](<Erdos 151 Order 67 Proof.md#closing-independence-nine-with-twelve-highs>)
 
 At ordinary independence thirteen, the high graph reductions leave six, seven or eight eight-spoke highs. The private-fiber capacities exclude six and seven. At eight, the bare-private budget rules out four three-vertex stars at the high vertices. This closes independence thirteen. [Independence-thirteen proof](<Erdos 151 Order 67 Proof.md#independence-twelve-or-thirteen-with-twelve-highs>)
@@ -387,7 +389,7 @@ The pinned Lean environment checks that each outsider of an independent thirteen
 
 ## Closure of the twelve-high case
 
-The written proof excludes all five independence numbers at exactly twelve highs under the predecessor inputs. The written order-67 argument therefore requires at least thirteen vertices of bare degree at least six in a counterexample. Lean covers the full independence-nine branch and the listed reductions at higher ranks. [Written conclusion](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>) · [Lean results and replay](Order67TwelveHighViaFloors.md)
+The written proof excludes all five independence numbers at exactly twelve highs under the predecessor inputs. The written order-67 argument therefore requires at least thirteen vertices of bare degree at least six in a counterexample. Lean covers the full independence-nine and independence-thirteen branches and the listed reductions at the intervening ranks. [Written conclusion](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>) · [Lean results and replay](Order67TwelveHighViaFloors.md)
 
 ## Thirteen-high exclusion
 
