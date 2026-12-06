@@ -12,7 +12,7 @@ noncomputable section
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-private theorem ten_width_three_impossible_of_grade_le_nine
+theorem ten_width_three_impossible_of_grade_le_nine
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hAlpha : G.indepNum = 10) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 9) {I : Finset (Fin 67)}
@@ -27,7 +27,7 @@ private theorem ten_width_three_impossible_of_grade_le_nine
   omega
 
 open Classical in
-private theorem ten_low_eight_meets_high_of_grade_le_nine
+theorem ten_low_eight_meets_high_of_grade_le_nine
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hAlpha : G.indepNum = 10) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 9) {J : Finset (Fin 67)} {x : Fin 67}
@@ -64,6 +64,81 @@ private theorem ten_low_eight_meets_high_of_grade_le_nine
   have hCap := independent_bare_sum_high_low_cap (I := I) (r := 9) hLowGrade
     (fun v hv => hGrade v (mem_inter.mp hv).2)
   have hPart := card_sdiff_add_card_inter I H
+  omega
+
+open Classical in
+theorem ten_low_eight_high_holder_pair_enlarges
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hAlpha : G.indepNum = 10) (hLowGrade : ∀ w ∉ H, bareDegree G w ≤ 5)
+    (hGrade : ∀ w ∈ H, bareDegree G w ≤ 9)
+    {J : Finset (Fin 67)} {v a x y : Fin 67}
+    (hJ : G.IsIndepSet J) (hJ8 : J.card = 8) (hJL : J ⊆ lows H)
+    (hRetain : 6 ≤ bareContacts G J v) (ha : a ∈ J)
+    (hxH : x ∈ H) (hyH : y ∈ H)
+    (hx : OrdinaryPrivateAt G J a x) (hy : OrdinaryPrivateAt G J a y)
+    (hxy : x ≠ y) (hMiss : ¬ G.Adj x y) :
+    ∃ I : Finset (Fin 67), G.IsIndepSet I ∧ I.card = 10 ∧ (I ∩ H).card = 4 ∧
+      x ∈ I ∩ H ∧ y ∈ I ∩ H ∧ 4 ≤ bareContacts G (I \ H) v ∧
+      (¬ Bare G v a → 5 ≤ bareContacts G (I \ H) v) := by
+  let C := J.filter (Bare G v)
+  have hC6 : 6 ≤ C.card := hRetain
+  let K := insert x (insert y (J.erase a))
+  obtain ⟨hK, hSize⟩ := swap_two hJ ha hx hy hxy hMiss
+  change G.IsIndepSet K at hK
+  change K.card = J.card + 1 at hSize
+  have hK9 : K.card = 9 := by omega
+  have hKSub : K ∩ H ⊆ {x, y} := by
+    intro z hz
+    obtain ⟨hzK, hzH⟩ := mem_inter.mp hz
+    rcases mem_insert.mp hzK with rfl | hzK
+    · exact mem_insert_self _ _
+    rcases mem_insert.mp hzK with rfl | hzJ
+    · exact mem_insert_of_mem (mem_singleton_self _)
+    · exact ((mem_sdiff.mp (hJL (mem_of_mem_erase hzJ))).2 hzH).elim
+  have hKWidth : (K ∩ H).card ≤ 2 := by simpa [hxy] using card_le_card hKSub
+  have hSub : C.erase a ⊆ (K \ H).filter (Bare G v) := by
+    intro z hz
+    obtain ⟨hza, hzC⟩ := mem_erase.mp hz
+    obtain ⟨hzJ, hzBare⟩ := mem_filter.mp hzC
+    exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_insert_of_mem (mem_insert_of_mem
+      (mem_erase.mpr ⟨hza, hzJ⟩)), (mem_sdiff.mp (hJL hzJ)).2⟩, hzBare⟩
+  have hKept : (C.erase a).card ≤ bareContacts G (K \ H) v := card_le_card hSub
+  have hCErase := pred_card_le_card_erase (s := C) (a := a)
+  have hQK : 5 ≤ bareContacts G (K \ H) v := by omega
+  have hvK := omitted_of_positive_low_contacts hK
+    (by omega : 0 < bareContacts G (K \ H) v)
+  have hNoLocal : ¬ OrdinaryLocal G K := by
+    intro hLocal
+    have hFloor : 52 ≤ effective G K := effective_floor_at_local_nine hG hNo14 hK hLocal hK9
+    have hRaw := bareDegree_sum_eq_effective_add_excess hK
+    change (∑ z ∈ K, bareDegree G z) = effective G K + _ at hRaw
+    have hCap := independent_bare_sum_high_low_cap (I := K) (r := 9) hLowGrade
+      (fun z hz => hGrade z (mem_inter.mp hz).2)
+    have hPart := card_sdiff_add_card_inter K H
+    have hSplit := bareContacts_partition (I := K) (H := H) (G := G) v
+    have hCharge := single_le_sum (s := univ \ K) (f := fun z => bareContacts G K z - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvK⟩)
+    omega
+  obtain ⟨I, hI, hStep⟩ := exists_ordinary_enlargement_step hK hNoLocal
+  have hI10 : I.card = 10 := by rw [hStep.size, hK9]
+  have hIWidth := step_high_bound (H := H) hStep
+  have hLoss := low_contacts_drop_at_most_one (H := H) v hStep
+  have hI4 : (I ∩ H).card = 4 := by
+    by_contra! hNot
+    exact ten_width_three_impossible_of_grade_le_nine hG hNo14 hAlpha hLowGrade hGrade
+      hI hI10 (by omega)
+  have hChain : EnlargementChain K I 1 := .step hStep.size hStep.lost (.refl I)
+  have hCount := enlargement_chain_high_count (H := H) hChain
+  have hNone : ((K ∩ H) \ I).card = 0 := by omega
+  have hKeepHigh := sdiff_eq_empty_iff_subset.mp (card_eq_zero.mp hNone)
+  have hxI : x ∈ I ∩ H := mem_inter.mpr
+    ⟨hKeepHigh (mem_inter.mpr ⟨mem_insert_self _ _, hxH⟩), hxH⟩
+  have hyI : y ∈ I ∩ H := mem_inter.mpr
+    ⟨hKeepHigh (mem_inter.mpr ⟨mem_insert_of_mem (mem_insert_self _ _), hyH⟩), hyH⟩
+  refine ⟨I, hI, hI10, hI4, hxI, hyI, by omega, ?_⟩
+  intro haNot
+  have haC : a ∉ C := fun h => haNot (mem_filter.mp h).2
+  rw [erase_eq_of_notMem haC] at hKept
   omega
 
 open Classical in
@@ -136,64 +211,16 @@ private theorem ten_multiple_seven_spoke_low_eight_impossible
       (Pure x ∨ Pure y) ∧
       (¬ Pure x → bareDegree G x = 9 ∧ spokes G H x = 4) ∧
       (¬ Pure y → bareDegree G y = 9 ∧ spokes G H y = 4) := by
-    let K := insert x (insert y (J.erase a))
-    obtain ⟨hK, hSize⟩ := swap_two hJ ha (hPU hx) (hPU hy) hxy hMiss
-    change G.IsIndepSet K at hK
-    change K.card = J.card + 1 at hSize
-    have hK9 : K.card = 9 := by omega
-    have hKSub : K ∩ H ⊆ {x, y} := by
-      intro z hz
-      obtain ⟨hzK, hzH⟩ := mem_inter.mp hz
-      rcases mem_insert.mp hzK with rfl | hzK
-      · exact mem_insert_self _ _
-      rcases mem_insert.mp hzK with rfl | hzJ
-      · exact mem_insert_of_mem (mem_singleton_self _)
-      · exact ((mem_sdiff.mp (hJL (mem_of_mem_erase hzJ))).2 hzH).elim
-    have hKWidth : (K ∩ H).card ≤ 2 := by simpa [hxy] using card_le_card hKSub
-    have hSub : C.erase a ⊆ (K \ H).filter (Bare G v) := by
-      intro z hz
-      obtain ⟨hza, hzC⟩ := mem_erase.mp hz
-      obtain ⟨hzJ, hzBare⟩ := mem_filter.mp hzC
-      exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_insert_of_mem (mem_insert_of_mem
-        (mem_erase.mpr ⟨hza, hzJ⟩)), (mem_sdiff.mp (hJL hzJ)).2⟩, hzBare⟩
-    have hKept : (C.erase a).card ≤ bareContacts G (K \ H) v := card_le_card hSub
-    have hCErase := pred_card_le_card_erase (s := C) (a := a)
-    have hQK : 5 ≤ bareContacts G (K \ H) v := by omega
-    have hvK := omitted_of_positive_low_contacts hK
-      (by omega : 0 < bareContacts G (K \ H) v)
-    have hNoLocal : ¬ OrdinaryLocal G K := by
-      intro hLocal
-      have hFloor : 52 ≤ effective G K := effective_floor_at_local_nine hG hNo14 hK hLocal hK9
-      have hRaw := bareDegree_sum_eq_effective_add_excess hK
-      change (∑ z ∈ K, bareDegree G z) = effective G K + _ at hRaw
-      have hCap := independent_bare_sum_high_low_cap (I := K) (r := 9) hLowGrade
-        (fun z hz => hGrade z (mem_inter.mp hz).2)
-      have hPart := card_sdiff_add_card_inter K H
-      have hSplit := bareContacts_partition (I := K) (H := H) (G := G) v
-      have hCharge := single_le_sum (s := univ \ K) (f := fun z => bareContacts G K z - 2)
-        (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvK⟩)
-      omega
-    obtain ⟨I, hI, hStep⟩ := exists_ordinary_enlargement_step hK hNoLocal
-    have hI10 : I.card = 10 := by rw [hStep.size, hK9]
-    have hIWidth := step_high_bound (H := H) hStep
-    have hLoss := low_contacts_drop_at_most_one (H := H) v hStep
-    obtain ⟨hI4, hQ4, hM2, hImpure, hPurePair⟩ :=
+    obtain ⟨I, hI, hI10, hI4, hxI, hyI, hLow, hIf⟩ :=
+      ten_low_eight_high_holder_pair_enlarges hG hNo14 hAlpha hLowGrade hGrade
+        hJ hJ8 hJL hRetain ha (hUH hx) (hUH hy) (hPU hx) (hPU hy) hxy hMiss
+    obtain ⟨_, hQ4, hM2, hImpure, hPurePair⟩ :=
       ten_multiple_seven_spoke_width_four_profile hG hNo14 hAlpha hLowGrade hH hSpokes hGrade
-        hMany hI hI10 hv hv7 (by omega) (by omega : 4 ≤ bareContacts G (I \ H) v)
+        hMany hI hI10 hv hv7 (by omega) hLow
     have haBare : Bare G v a := by
       by_contra hNot
-      have haC : a ∉ C := fun h => hNot (mem_filter.mp h).2
-      have hNoLoss : C.erase a = C := erase_eq_of_notMem haC
-      rw [hNoLoss] at hKept
+      have hMore := hIf hNot
       omega
-    have hChain : EnlargementChain K I 1 := .step hStep.size hStep.lost (.refl I)
-    have hCount := enlargement_chain_high_count (H := H) hChain
-    have hNone : ((K ∩ H) \ I).card = 0 := by omega
-    have hKeepHigh := sdiff_eq_empty_iff_subset.mp (card_eq_zero.mp hNone)
-    have hxI : x ∈ I ∩ H := mem_inter.mpr
-      ⟨hKeepHigh (mem_inter.mpr ⟨mem_insert_self _ _, hUH hx⟩), hUH hx⟩
-    have hyI : y ∈ I ∩ H := mem_inter.mpr
-      ⟨hKeepHigh (mem_inter.mpr ⟨mem_insert_of_mem (mem_insert_self _ _), hUH hy⟩), hUH hy⟩
     exact ⟨haBare, hM2, hPurePair x hxI y hyI hxy, hImpure x hxI, hImpure y hyI⟩
   have hNoTriple (a : Fin 67) (ha : a ∈ J) (T : Finset (Fin 67)) (hTSub : T ⊆ U a)
       (hT3 : T.card = 3) : ¬ G.IsIndepSet T := by
@@ -330,17 +357,13 @@ private theorem twelve_high_independent_triple_of_nine (hG : G.CliqueFree 4)
   omega
 
 open Classical in
-theorem ten_twelve_high_at_most_one_seven_spoke_high_of_grade_le_nine
+theorem ten_twelve_high_seven_spoke_impossible_of_retained_low_eights_impossible
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hAlpha : G.indepNum = 10) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5) (hH : H.card = 12)
-    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 9) :
-    (H.filter (fun v => spokes G H v = 7)).card ≤ 1 := by
-  by_contra! hMany
-  let M := H.filter (fun v => spokes G H v = 7)
-  obtain ⟨v, hvM⟩ := card_pos.mp (show 0 < M.card by
-    change 1 < M.card at hMany
-    omega)
-  obtain ⟨hv, hv7⟩ := mem_filter.mp hvM
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 9) {v : Fin 67}
+    (hv : v ∈ H) (hv7 : spokes G H v = 7)
+    (hExclude : ∀ {J : Finset (Fin 67)}, G.IsIndepSet J → J.card = 8 → J ⊆ lows H →
+      6 ≤ bareContacts G J v → False) : False := by
   let C := (lows H).filter (Bare G v)
   let W := lows H \ C
   have hC7 : C.card = 7 := hv7
@@ -354,8 +377,7 @@ theorem ten_twelve_high_at_most_one_seven_spoke_high_of_grade_le_nine
     have hSub : C ∩ J ⊆ J.filter (Bare G v) := fun w hw =>
       mem_filter.mpr ⟨(mem_inter.mp hw).2, hOld w (mem_inter.mp hw).1⟩
     have hKeep : (C ∩ J).card ≤ bareContacts G J v := card_le_card hSub
-    exact ten_multiple_seven_spoke_low_eight_impossible hG hNo14 hAlpha hLowGrade hH hSpokes
-      hGrade (by omega) hv hv7 hJ hJ8 hJL (by omega)
+    exact hExclude hJ hJ8 hJL (by omega)
   obtain ⟨hDom, hClique⟩ := induced_local_of_no_enlargement hC hCL hNo
   have hPrivate : (oneContact G C W).card ≤ 14 := by
     rw [← sum_fiber_sizes]
@@ -427,6 +449,23 @@ theorem ten_twelve_high_at_most_one_seven_spoke_high_of_grade_le_nine
     hI hI10 ((card_le_card hISub).trans_eq hT3)
 
 open Classical in
+theorem ten_twelve_high_at_most_one_seven_spoke_high_of_grade_le_nine
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hAlpha : G.indepNum = 10) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5) (hH : H.card = 12)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 7) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 9) :
+    (H.filter (fun v => spokes G H v = 7)).card ≤ 1 := by
+  by_contra! hMany
+  let M := H.filter (fun v => spokes G H v = 7)
+  obtain ⟨v, hvM⟩ := card_pos.mp (show 0 < M.card by
+    change 1 < M.card at hMany
+    omega)
+  obtain ⟨hv, hv7⟩ := mem_filter.mp hvM
+  exact ten_twelve_high_seven_spoke_impossible_of_retained_low_eights_impossible
+    hG hNo14 hAlpha hLowGrade hH hGrade hv hv7 fun hJ hJ8 hJL hRetain =>
+      ten_multiple_seven_spoke_low_eight_impossible hG hNo14 hAlpha hLowGrade hH hSpokes
+        hGrade (by omega) hv hv7 hJ hJ8 hJL hRetain
+
+open Classical in
 theorem ten_twelve_high_at_most_one_seven_spoke_high
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hAlpha : G.indepNum = 10) (hLowGrade : ∀ v ∉ H, bareDegree G v ≤ 5) (hH : H.card = 12)
@@ -442,6 +481,8 @@ theorem ten_twelve_high_at_most_one_seven_spoke_high
   omega
 
 #print axioms ten_twelve_high_at_most_one_seven_spoke_high
+#print axioms ten_low_eight_high_holder_pair_enlarges
+#print axioms ten_twelve_high_seven_spoke_impossible_of_retained_low_eights_impossible
 
 end
 end Erdos151.Order67.ElevenHighThirteen
