@@ -30,7 +30,9 @@ theorem grade_eight_pair_types_thirteen
     ((insert x (insert y (((univ : Finset (Fin 67)).filter (Bare G u)).erase a))) ∩ H).card = 6 ∧
       (∀ v ∈ (insert x (insert y (((univ : Finset (Fin 67)).filter (Bare G u)).erase a))) ∩ H,
         bareDegree G v = 7) ∧
-      bareContacts G ((insert x (insert y (((univ : Finset (Fin 67)).filter (Bare G u)).erase a))) \ H) u = 1 := by
+      bareContacts G ((insert x (insert y (((univ : Finset (Fin 67)).filter (Bare G u)).erase a))) \ H) u = 1 ∧
+      2 ≤ (((insert x (insert y (((univ : Finset (Fin 67)).filter (Bare G u)).erase a))) ∩ H).filter
+        (fun v => spokes G H v = 6)).card := by
   classical
   let A := (univ : Finset (Fin 67)).filter (Bare G u)
   change a ∈ A at ha
@@ -185,11 +187,173 @@ theorem grade_eight_pair_types_thirteen
   have hLit : (insert x (insert y (A.erase a)) ∩ H).card = 6 := by
     simpa [S, J, A] using hS6
   have hq1 : q = 1 := by omega
-  refine ⟨?_, ?_, ?_⟩
+  have hLowCard : (J \ H).card = 3 := by
+    have hc := hPartJ
+    rw [hJ9] at hc
+    have hS6' : (J ∩ H).card = 6 := by simpa [S] using hS6
+    omega
+  have hSumHigh7 : (∑ v ∈ J ∩ H, bareDegree G v) = 7 * (J ∩ H).card := by
+    calc
+      (∑ v ∈ J ∩ H, bareDegree G v) = ∑ _v ∈ J ∩ H, (7 : Nat) :=
+        sum_congr rfl (fun v hv => by
+          rw [hball v (by simpa [S] using hv)])
+      _ = 7 * (J ∩ H).card := by rw [sum_const, smul_eq_mul, Nat.mul_comm]
+  have hBexact : (∑ v ∈ J, bareDegree G v) = 57 := by
+    rw [hSumHigh7] at hSplitJ
+    rw [hLowCard] at hSumLowJ
+    have hS6' : (J ∩ H).card = 6 := by simpa [S] using hS6
+    rw [hS6'] at hSplitJ
+    omega
+  have hEff52 : effective G J = 52 := by omega
+  have hExcess5 : (∑ v ∈ univ \ J, (bareContacts G J v - 2)) = 5 := by omega
+  have huMem : u ∈ univ \ J := mem_sdiff.mpr ⟨mem_univ _, huJ⟩
+  have hTermU : bareContacts G J u - 2 = 5 := by rw [hr7]
+  have hEraseZero : (∑ v ∈ (univ \ J).erase u, (bareContacts G J v - 2)) = 0 := by
+    have hSE := sum_erase_add (univ \ J) (fun v => bareContacts G J v - 2) huMem
+    omega
+  have hZero (v : Fin 67) (hv : v ∈ (univ \ J).erase u) :
+      bareContacts G J v - 2 = 0 := by
+    by_contra hne
+    have hpos : 0 < bareContacts G J v - 2 := Nat.pos_of_ne_zero hne
+    have hle := single_le_sum (s := (univ \ J).erase u)
+      (f := fun v => bareContacts G J v - 2) (fun _ _ => Nat.zero_le _) hv
+    omega
+  let W := H \ insert u S
+  have huNotS : u ∉ S := fun h => huJ (mem_inter.mp h).1
+  have hW6 : W.card = 6 := by
+    have hUSsub : insert u S ⊆ H := insert_subset hu inter_subset_right
+    have hPartW := card_sdiff_add_card_eq_card hUSsub
+    rw [card_insert_of_notMem huNotS, hH] at hPartW
+    change W.card + (S.card + 1) = 13 at hPartW
+    omega
+  have hWcap (w : Fin 67) (hw : w ∈ W) : bareContacts G J w ≤ 2 := by
+    have hwH := (mem_sdiff.mp hw).1
+    have hwNot := (mem_sdiff.mp hw).2
+    have hwu : w ≠ u := fun h => hwNot (h ▸ mem_insert_self _ _)
+    have hwJ : w ∉ J := fun hJmem =>
+      hwNot (mem_insert_of_mem (mem_inter.mpr ⟨hJmem, hwH⟩))
+    have := hZero w (mem_erase.mpr ⟨hwu, mem_sdiff.mpr ⟨mem_univ _, hwJ⟩⟩)
+    omega
+  have hSatS (v : Fin 67) (hv : v ∈ S) :
+      ordinaryContacts G (lows H) v = 5 + 3 * (8 - bareDegree G v) :=
+    hSat v (by simpa [S, J, A] using hv)
+  have hvH (v : Fin 67) (hv : v ∈ S) : v ∈ H := by
+    have hv' : v ∈ J ∩ H := by simpa [S] using hv
+    exact (mem_inter.mp hv').2
+  have hType (v : Fin 67) (hv : v ∈ S) :
+      (spokes G H v = 3 ∧
+        ((lows H).filter (fun w => G.Adj v w ∧ ¬ Bare G v w)).card = 5) ∨
+      (spokes G H v = 6 ∧
+        ((lows H).filter (fun w => G.Adj v w ∧ ¬ Bare G v w)).card = 2) := by
+    have hsat8 : ordinaryContacts G (lows H) v = 8 := by
+      have h := hSatS v hv
+      have := hball v hv
+      omega
+    exact grade_seven_saturates_types hG hNo14 hAlpha hLow hGrade
+      hu (hvH v hv) (hBareSpoke v hv) (hball v hv) hsat8
+  have hcTypes (v : Fin 67) (hv : v ∈ S) : spokes G H v = 3 ∨ spokes G H v = 6 := by
+    rcases hType v hv with h | h <;> omega
+  have hCH (v : Fin 67) (hv : v ∈ S) : bareContacts G H v = 7 - spokes G H v := by
+    have hsplit := bare_grade_spoke_split (G := G) (H := H) v
+    change bareDegree G v = spokes G H v + bareContacts G H v at hsplit
+    have := hball v hv
+    omega
+  have hIndS : G.IsIndepSet S := by
+    intro x hx y hy hxy hadj
+    exact hJ (mem_inter.mp hx).1 (mem_inter.mp hy).1 hxy hadj
+  have hSumUS : (∑ w ∈ insert u S, bareContacts G S w) = 6 := by
+    rw [sum_insert huNotS]
+    have hSu : bareContacts G S u = S.card := hEq
+    have hSzero : (∑ w ∈ S, bareContacts G S w) = 0 := by
+      have hEach (w : Fin 67) (hw : w ∈ S) : bareContacts G S w = 0 := by
+        have hempty : S.filter (Bare G w) = ∅ := by
+          rw [filter_eq_empty_iff]
+          intro x hx hBare
+          by_cases hxw : x = w
+          · subst x; exact hBare.1.ne rfl
+          · exact hIndS hx hw hxw hBare.1.symm
+        change (S.filter (Bare G w)).card = 0
+        rw [hempty, card_empty]
+      calc (∑ w ∈ S, bareContacts G S w) = ∑ _w ∈ S, (0 : Nat) :=
+            sum_congr rfl hEach
+        _ = 0 := by simp
+    omega
+  have hUnionH : insert u S ∪ W = H := by
+    ext w
+    constructor
+    · intro h
+      rcases mem_union.mp h with h | h
+      · exact insert_subset hu inter_subset_right h
+      · exact (mem_sdiff.mp h).1
+    · intro h
+      by_cases hw : w ∈ insert u S
+      · exact mem_union_left _ hw
+      · exact mem_union_right _ (mem_sdiff.mpr ⟨h, hw⟩)
+  have hDisj : Disjoint (insert u S) W := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hxW
+    exact (mem_sdiff.mp hxW).2 hx
+  have hSumSplit : (∑ w ∈ H, bareContacts G S w) =
+      (∑ w ∈ insert u S, bareContacts G S w) + ∑ w ∈ W, bareContacts G S w := by
+    rw [← hUnionH, sum_union hDisj]
+  have hc7 (v : Fin 67) (hv : v ∈ S) : spokes G H v ≤ 7 := by
+    have hsplit := bare_grade_spoke_split (G := G) (H := H) v
+    change bareDegree G v = spokes G H v + bareContacts G H v at hsplit
+    have := hball v hv
+    omega
+  have hSum7c : (∑ v ∈ S, (7 - spokes G H v)) =
+      7 * S.card - ∑ v ∈ S, spokes G H v := by
+    rw [Finset.sum_tsub_distrib S (f := fun _ => (7 : Nat))
+      (g := fun v => spokes G H v) (fun v hv => hc7 v hv)]
+    rw [sum_const, smul_eq_mul, Nat.mul_comm]
+  have hSumCH : (∑ v ∈ S, bareContacts G H v) = ∑ v ∈ S, (7 - spokes G H v) :=
+    sum_congr rfl (fun v hv => hCH v hv)
+  have hSumW : (∑ w ∈ W, bareContacts G S w) =
+      42 - (∑ v ∈ S, spokes G H v) - 6 := by
+    have hCommH := sum_bareContacts_comm (G := G) S H
+    rw [hSumCH] at hCommH
+    rw [hSumSplit, hSumUS] at hCommH
+    rw [hSum7c] at hCommH
+    have hS6' : S.card = 6 := hS6
+    omega
+  let Tsel := S.filter (fun v => spokes G H v = 6)
+  have hCsum : (∑ v ∈ S, spokes G H v) = 3 * S.card + 3 * Tsel.card := by
+    calc
+      (∑ v ∈ S, spokes G H v) =
+          ∑ v ∈ S, (3 + if spokes G H v = 6 then 3 else 0) :=
+        sum_congr rfl (fun v hv => by
+          rcases hcTypes v hv with h | h
+          · rw [h]; simp
+          · rw [h]; simp)
+      _ = 3 * S.card + 3 * Tsel.card := by
+        rw [sum_add_distrib, sum_const, smul_eq_mul, ← sum_filter, sum_const, smul_eq_mul]
+        have hT : Tsel = S.filter (fun v => spokes G H v = 6) := rfl
+        have hTcard : Tsel.card = (S.filter (fun v => spokes G H v = 6)).card :=
+          congrArg Finset.card hT
+        omega
+  have hUpperW : (∑ w ∈ W, bareContacts G S w) ≤ 2 * W.card := by
+    have hle : (∑ w ∈ W, bareContacts G S w) ≤ ∑ _w ∈ W, (2 : Nat) := by
+      apply sum_le_sum
+      intro w hw
+      have hcap := hWcap w hw
+      have hle2 : bareContacts G S w ≤ bareContacts G J w := by
+        apply card_le_card
+        apply filter_subset_filter
+        intro x hx
+        exact (mem_inter.mp hx).1
+      omega
+    simpa [sum_const, smul_eq_mul, Nat.mul_comm] using hle
+  have hk : 2 ≤ Tsel.card := by
+    rw [hW6] at hUpperW
+    rw [hCsum] at hSumW
+    have hS6' : S.card = 6 := hS6
+    omega
+  refine ⟨?_, ?_, ?_, ?_⟩
   · exact hLit
   · intro v hv
     exact hball v (by simpa [S, J, A] using hv)
   · simpa [q, J, A] using hq1
+  · simpa [Tsel, S, J, A] using hk
 
 #print axioms grade_eight_pair_types_thirteen
 
