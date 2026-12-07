@@ -39,7 +39,7 @@ theorem Context.nine_grade_eight_centered_width_cap (c : Context G H)
     hGradeAll hI hI9 huI hContact
 
 open Classical in
-private theorem nine_extra_low_extension_cap
+theorem nine_extra_low_extension_cap
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hAlpha : G.indepNum = 9) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hGradeAll : ∀ v ∈ H, bareDegree G v ≤ 8)
