@@ -45,7 +45,7 @@ def main() -> None:
             values.append(base.lean_obstruction(("width", cert)))
         data = f"middleWidthObstructions_{key}"
         neighbors = f"atlasLevel{d}Rows[i.val]?.getD #[]"
-        pieces += [f"private def {data} : Array (FourFiveWidthObstruction {d}) := #[",
+        pieces += [f"def {data} : Array (FourFiveWidthObstruction {d}) := #[",
                    "    " + ",\n    ".join(values), "]", "",
                    f"theorem {key}_width_checks : ∀ i : Fin {len(rows_at_level)},",
                    f"    let neighbors := {neighbors}",

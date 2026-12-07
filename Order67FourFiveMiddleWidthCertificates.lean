@@ -11,7 +11,7 @@ open Finset SimpleGraph
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-private def middleWidthObstructions_n21_d3 : Array (FourFiveWidthObstruction 3) := #[
+def middleWidthObstructions_n21_d3 : Array (FourFiveWidthObstruction 3) := #[
     .width ⟨1, [(1, {0, 1, 2})], #[0, 0, 0]⟩,
     .width ⟨1, [(1, {2}), (1, {0, 1})], #[0, 0, 0]⟩,
     .width ⟨1, [(1, {2}), (1, {0, 1})], #[0, 0, 0]⟩
@@ -30,7 +30,7 @@ theorem n21_d3_width_obstruction (i : Fin 3) :
       (fourFiveRootWidthBudget 3 68 76 neighbors) neighbors o = true := by
   exact ⟨middleWidthObstructions_n21_d3[i.val]?.getD (.independent ∅), n21_d3_width_checks i⟩
 
-private def middleWidthObstructions_n21_d4 : Array (FourFiveWidthObstruction 4) := #[
+def middleWidthObstructions_n21_d4 : Array (FourFiveWidthObstruction 4) := #[
     .width ⟨3, [(1, {0, 1, 2}), (1, {0, 1, 3}), (1, {0, 2, 3}), (1, {1, 2, 3})], #[0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {0, 3}), (1, {1, 2})], #[0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {0, 3}), (1, {1, 2})], #[0, 0, 0, 0]⟩,
@@ -53,7 +53,7 @@ theorem n21_d4_width_obstruction (i : Fin 7) :
       (fourFiveRootWidthBudget 4 60 76 neighbors) neighbors o = true := by
   exact ⟨middleWidthObstructions_n21_d4[i.val]?.getD (.independent ∅), n21_d4_width_checks i⟩
 
-private def middleWidthObstructions_n21_d5 : Array (FourFiveWidthObstruction 5) := #[
+def middleWidthObstructions_n21_d5 : Array (FourFiveWidthObstruction 5) := #[
     .independent {0, 1, 2, 3, 4},
     .width ⟨2, [(1, {4}), (1, {0, 1, 3}), (1, {0, 2, 4}), (1, {1, 2, 3})], #[0, 0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {2, 3}), (1, {0, 1, 4})], #[0, 0, 0, 0, 0]⟩,
@@ -83,7 +83,7 @@ theorem n21_d5_width_obstruction (i : Fin 14) :
       (fourFiveRootWidthBudget 5 50 74 neighbors) neighbors o = true := by
   exact ⟨middleWidthObstructions_n21_d5[i.val]?.getD (.independent ∅), n21_d5_width_checks i⟩
 
-private def middleWidthObstructions_n22_d4 : Array (FourFiveWidthObstruction 4) := #[
+def middleWidthObstructions_n22_d4 : Array (FourFiveWidthObstruction 4) := #[
     .width ⟨3, [(1, {0, 1, 2}), (1, {0, 1, 3}), (1, {0, 2, 3}), (1, {1, 2, 3})], #[0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {0, 3}), (1, {1, 2})], #[0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {0, 3}), (1, {1, 2})], #[0, 0, 0, 0]⟩,
@@ -106,7 +106,7 @@ theorem n22_d4_width_obstruction (i : Fin 7) :
       (fourFiveRootWidthBudget 4 68 84 neighbors) neighbors o = true := by
   exact ⟨middleWidthObstructions_n22_d4[i.val]?.getD (.independent ∅), n22_d4_width_checks i⟩
 
-private def middleWidthObstructions_n22_d5 : Array (FourFiveWidthObstruction 5) := #[
+def middleWidthObstructions_n22_d5 : Array (FourFiveWidthObstruction 5) := #[
     .independent {0, 1, 2, 3, 4},
     .width ⟨2, [(1, {4}), (1, {0, 1, 4}), (1, {0, 2, 3}), (1, {1, 2, 3})], #[0, 0, 0, 0, 0]⟩,
     .width ⟨1, [(1, {2, 3}), (1, {0, 1, 4})], #[0, 0, 0, 0, 0]⟩,

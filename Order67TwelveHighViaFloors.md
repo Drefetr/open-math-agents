@@ -92,6 +92,8 @@ In the saturated profile, the eight nonisolated highs each require four exclusiv
 
 The graph endpoint at independence twelve proves a safe fourteen-set if at least six highs have eight spokes. At exactly eight, an ordinary high edge between the eight-spoke class and the other highs forces a saturated retained twelve-set and grade nine at every high. The final count excludes both possible high-neighborhood structures. The case with ordinary isolation uses the same private-holder bound as at six or seven. [Checked graph-level theorem](Order67TwelveHighUpperRankTwelveEight.lean)
 
+Lean proves the safe fourteen-set and the transversal bound of 53 at ordinary independence twelve and exactly twelve highs. The graph-level proof joins the zero and positive eight-spoke cases. [Checked positive-count theorem](Order67TwelveHighTwelvePositiveEight.lean) · [Checked independence-twelve theorem](Order67TwelveHighTwelveComplete.lean)
+
 ## Independence thirteen
 
 Lean proves that at exactly twelve highs and ordinary independence thirteen, a $K_4$-free graph on 67 vertices has a safe fourteen-set and clique transversal number at most 53. [Checked graph theorem](Order67TwelveHighUpperComplete.lean)
@@ -115,5 +117,7 @@ Build `Order67TwelveHighTenSevenSoleRotation`, `Order67TwelveHighTenSevenSolePur
 Build `Order67TwelveHighTenSevenSoleClose` after `Order67TwelveHighTenSevenSoleRows` and `Order67TwelveHighTenSevenMultipleClose`. Build `Order67TwelveHighTenSixBudget` after the independence-ten initial bounds. The no-eight-spoke deductions at independence twelve build in `Order67TwelveHighTwelveNoEightStart` after the shared seven-spoke bounds. Build `Order67TwelveHighTwelveNoEightMixedWeights` before `Order67TwelveHighTwelveNoEightMixed` and after `Order67ElevenHighTenSevenNeighbor`.
 
 Build `Order67TwelveHighTwelveNoEightAllSeven` after `Order67TwelveHighTwelveNoEightSeven`. Build `Order67TwelveHighTwelveSmallEightSaturated` after `Order67TwelveHighTwelveExclusiveSupply` and the small-count saturated profile.
+
+Build `Order67TwelveHighTwelvePositiveEight` after the saturated-profile exclusion and the two graph-level private-holder closures. Then build `Order67TwelveHighTwelveComplete` after the positive-count theorem, the all-seven-spoke closure, the mixed-case closure and the zero-eight-spoke grade bounds.
 
 Build `Order67LowNineResidualBudget` with the existing sixteen-vertex replay module on the import path. Build `Order67TwelveHighUpperLowIndependence` after that budget and `Order67TwelveHighUpperLargeDegrees`. The theorem audits report `propext`, `Classical.choice` and `Quot.sound`. [Toolchain pins](<Erdos 151 Research Results.md>) · [Sixteen-vertex replay](order67_residual_sixteen_replay/README.md)
