@@ -22,8 +22,9 @@ theorem nine_saturates_thirteen_of_tight_budget
     {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I)
     (hr : bareContacts G I u = 7)
     (hTight : (I ∩ H).card + bareContacts G (I \ H) u = 7) :
-    ∀ v ∈ I ∩ H,
-      ordinaryContacts G (lows H) v = 5 + 3 * (8 - bareDegree G v) := by
+    (∀ v ∈ I ∩ H,
+        ordinaryContacts G (lows H) v = 5 + 3 * (8 - bareDegree G v)) ∧
+      (∑ v ∈ I ∩ H, (8 - bareDegree G v)) = 3 * (I ∩ H).card - 12 := by
   classical
   let S := I ∩ H
   let F := ∑ v ∈ S, (8 - bareDegree G v)
@@ -69,17 +70,26 @@ theorem nine_saturates_thirteen_of_tight_budget
     have : (∑ v ∈ S, 3 * (8 - bareDegree G v)) = 3 * F := by
       rw [← mul_sum]
     omega
-  intro v hv
-  by_contra hne
-  have hlt : ordinaryContacts G (lows H) v < 5 + 3 * (8 - bareDegree G v) :=
-    lt_of_le_of_ne (hOrdLow v (mem_inter.mp hv).2) hne
-  have hStrict : (∑ x ∈ S, ordinaryContacts G (lows H) x) <
+  have hSumOrdLe : (∑ x ∈ S, ordinaryContacts G (lows H) x) ≤
       ∑ x ∈ S, (5 + 3 * (8 - bareDegree G x)) :=
-    sum_lt_sum (fun x hx => hOrdLow x (mem_inter.mp hx).2) ⟨v, hv, hlt⟩
-  have hSucc : (∑ x ∈ S, ordinaryContacts G (lows H) x) + 1 ≤
-      ∑ x ∈ S, (5 + 3 * (8 - bareDegree G x)) := Nat.succ_le_of_lt hStrict
-  change S.card + q = 7 at hTight
-  omega
+    sum_le_sum (fun x hx => hOrdLow x (mem_inter.mp hx).2)
+  have hFge : 3 * S.card - 12 ≤ F := by
+    change S.card + q = 7 at hTight
+    omega
+  have hFeq : F = 3 * S.card - 12 := le_antisymm hFbound hFge
+  have hSat : ∀ v ∈ S, ordinaryContacts G (lows H) v = 5 + 3 * (8 - bareDegree G v) := by
+    intro v hv
+    by_contra hne
+    have hlt : ordinaryContacts G (lows H) v < 5 + 3 * (8 - bareDegree G v) :=
+      lt_of_le_of_ne (hOrdLow v (mem_inter.mp hv).2) hne
+    have hStrict : (∑ x ∈ S, ordinaryContacts G (lows H) x) <
+        ∑ x ∈ S, (5 + 3 * (8 - bareDegree G x)) :=
+      sum_lt_sum (fun x hx => hOrdLow x (mem_inter.mp hx).2) ⟨v, hv, hlt⟩
+    have hSucc : (∑ x ∈ S, ordinaryContacts G (lows H) x) + 1 ≤
+        ∑ x ∈ S, (5 + 3 * (8 - bareDegree G x)) := Nat.succ_le_of_lt hStrict
+    change S.card + q = 7 at hTight
+    omega
+  exact ⟨by simpa [S] using hSat, by simpa [S, F] using hFeq⟩
 
 #print axioms nine_saturates_thirteen_of_tight_budget
 
