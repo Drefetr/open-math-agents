@@ -9,7 +9,7 @@ open Finset SimpleGraph AtMostFiveHigh
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-private theorem nine_retained_width_thirteen_highs
+theorem nine_retained_width_thirteen_highs
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
     (hH : H.card = 13) (hAlpha : G.indepNum = 9)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 8)
