@@ -151,6 +151,38 @@ theorem Context.bare_chain_budgets (c : Context G H) {I : Finset (Fin 67)}
   exact ⟨by omega, by omega⟩
 
 open Classical in
+/-- A multi-step enlargement chain is impossible once the floor table at its
+endpoint exceeds the linear budget obtained from the high-growth bound.  This is
+the reusable form of the slope argument: the endpoint's high width grows by at
+most `2m`, so the raw budget grows by at most `7m` in the endpoint cardinality. -/
+theorem Context.no_chain_of_floor_table (c : Context G H)
+    {I₀ I : Finset (Fin 67)} {m : ℕ} (floor : ℕ → ℕ)
+    (hI : G.IsIndepSet I) (hChain : EnlargementChain I₀ I m)
+    (hLookup : floor (I₀.card + m) ≤ effective G I)
+    (hExceeds : 5 * (I₀.card + m) + 2 * H.card + ((I₀ ∩ H).card + 2 * m) <
+      floor (I₀.card + m)) : False := by
+  have hBudget := c.unmarked_budget hI
+  have hHigh := enlargement_chain_high_count (H := H) hChain
+  have hSize := (enlargement_chain_bounds hChain).1
+  omega
+
+open Classical in
+/-- The bare-row specialization of the chain-exclusion lemma, with the start
+cardinality and high width computed from `bareDegree` and `bareContacts`. -/
+theorem Context.no_bare_chain_of_floor_table (c : Context G H)
+    {u : Fin 67} {I : Finset (Fin 67)} {m : ℕ} (floor : ℕ → ℕ)
+    (hI : G.IsIndepSet I) (hChain : EnlargementChain (bareRow G u) I m)
+    (hLookup : floor (bareDegree G u + m) ≤ effective G I)
+    (hExceeds : 5 * (bareDegree G u + m) + 2 * H.card +
+      (bareContacts G H u + 2 * m) < floor (bareDegree G u + m)) : False := by
+  have hStart : (bareRow G u).card = bareDegree G u := bare_row_card u
+  have hWidth : (bareRow G u ∩ H).card = bareContacts G H u :=
+    (bare_row_cut (G := G) (H := H) u).2
+  refine c.no_chain_of_floor_table floor hI hChain ?_ ?_
+  · simpa [hStart] using hLookup
+  · simpa [hStart, hWidth] using hExceeds
+
+open Classical in
 theorem Context.grade_thirteen_spokes_le_five (c : Context G H) {u : Fin 67}
     (hu : u ∈ H) (hu13 : bareDegree G u = 13) : spokes G H u ≤ 5 := by
   let I := bareRow G u

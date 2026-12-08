@@ -9,16 +9,19 @@ open Finset SimpleGraph AtMostFiveHigh
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-theorem nine_retained_width_thirteen_highs
+/-- The retained-width inequality is linear in the high count: the coefficient of
+`H.card` is exactly two.  This is the parametric form of the `h = 13` budget,
+valid simultaneously for the `h = 14` and `h = 15` frontier. -/
+theorem nine_retained_width_of_card
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
-    (hH : H.card = 13) (hAlpha : G.indepNum = 9)
+    (hAlpha : G.indepNum = 9)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 8)
     (hOrdLow : ∀ v ∈ H, ordinaryContacts G (lows H) v ≤ 5 + 3 * (8 - bareDegree G v))
     {I : Finset (Fin 67)} {u : Fin 67} {r p : Nat}
     (hI : G.IsIndepSet I) (hI9 : I.card = 9) (hu : u ∈ H) (huI : u ∉ I)
     (hr : 2 ≤ r) (hKeep : r ≤ bareContacts G I u)
     (hPrivate : (oneContact G I (univ \ I)).card + p ≤ 18) :
-    4 * r + p ≤ 30 := by
+    4 * r + p ≤ 4 + 2 * H.card := by
   let S := I ∩ H
   let F := ∑ v ∈ S, (8 - bareDegree G v)
   let q := bareContacts G (I \ H) u
@@ -31,9 +34,9 @@ theorem nine_retained_width_thirteen_highs
   have hQ : q ≤ ordinaryContacts G (I \ H) u := bare_contacts_le_ordinary_contacts _ _
   have hOrd := ordinary_low_contacts_lower_bound hI hLocal.1 (fun v _ => hDegree v)
     hu huI hQ (show (oneContact G I (univ \ I)).card + p ≤ 2 * I.card by rwa [hI9])
-  rw [hH, hI9] at hOrd
+  rw [hI9] at hOrd
   change 2 * 67 + 15 * S.card + p + q ≤
-    (∑ v ∈ S, ordinaryContacts G (lows H) v) + 17 * 9 + 2 * 13 at hOrd
+    (∑ v ∈ S, ordinaryContacts G (lows H) v) + 17 * 9 + 2 * H.card at hOrd
   have hPart := card_sdiff_add_card_inter I H
   change (I \ H).card + S.card = I.card at hPart
   have hBarePart := bareContacts_partition (I := I) (H := H) (G := G) u
@@ -58,6 +61,21 @@ theorem nine_retained_width_thirteen_highs
   have hUpper := sum_le_sum (s := S) (fun v hv => hOrdLow v (mem_inter.mp hv).2)
   rw [sum_add_distrib, sum_const, smul_eq_mul, ← mul_sum] at hUpper
   change (∑ v ∈ S, ordinaryContacts G (lows H) v) ≤ S.card * 5 + 3 * F at hUpper
+  omega
+
+open Classical in
+theorem nine_retained_width_thirteen_highs
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 9)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ v ∈ H, bareDegree G v ≤ 8)
+    (hOrdLow : ∀ v ∈ H, ordinaryContacts G (lows H) v ≤ 5 + 3 * (8 - bareDegree G v))
+    {I : Finset (Fin 67)} {u : Fin 67} {r p : Nat}
+    (hI : G.IsIndepSet I) (hI9 : I.card = 9) (hu : u ∈ H) (huI : u ∉ I)
+    (hr : 2 ≤ r) (hKeep : r ≤ bareContacts G I u)
+    (hPrivate : (oneContact G I (univ \ I)).card + p ≤ 18) :
+    4 * r + p ≤ 30 := by
+  have := nine_retained_width_of_card hG hNo14 hAlpha hLow hGrade hOrdLow
+    hI hI9 hu huI hr hKeep hPrivate
   omega
 
 #print axioms nine_retained_width_thirteen_highs

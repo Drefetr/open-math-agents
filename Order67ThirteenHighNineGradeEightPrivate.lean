@@ -8,23 +8,23 @@ open Finset SimpleGraph AtMostFiveHigh
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-/-- With at most sixteen private outsiders the retained budget improves by two:
-`|I∩H| + r_L + 3r ≤ 28`. -/
-theorem nine_retained_thirteen_budget_private
+/-- Parametric retained budget with the two-unit private penalty: slope two in
+the high count. -/
+theorem nine_retained_budget_private_of_card
     (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
-    (hH : H.card = 13) (hAlpha : G.indepNum = 9)
+    (hAlpha : G.indepNum = 9)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hGrade : ∀ v ∈ H, bareDegree G v ≤ 8)
     (hOrdLow : ∀ v ∈ H, ordinaryContacts G (lows H) v ≤ 5 + 3 * (8 - bareDegree G v))
     {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI9 : I.card = 9)
     (hPriv16 : (oneContact G I (univ \ I)).card ≤ 16)
     {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
-    (I ∩ H).card + bareContacts G (I \ H) u + 3 * bareContacts G I u ≤ 28 := by
+    (I ∩ H).card + bareContacts G (I \ H) u + 3 * bareContacts G I u ≤ 2 + 2 * H.card := by
   classical
   let S := I ∩ H
   let F := ∑ v ∈ S, (8 - bareDegree G v)
   let q := bareContacts G (I \ H) u
-  change S.card + q + 3 * bareContacts G I u ≤ 28
+  change S.card + q + 3 * bareContacts G I u ≤ 2 + 2 * H.card
   have hDegree (v : Fin 67) : G.degree v ≤ 13 := by
     simpa using hNo14 (G.neighborFinset v)
       (Erdos151.Pack_Clique151Pivot_good_neighborhood G hG v)
@@ -37,9 +37,9 @@ theorem nine_retained_thirteen_budget_private
     omega
   have hL := ordinary_low_contacts_lower_bound hI hLocal.1 (fun v _ => hDegree v)
     hu huI hQ hPrivate
-  rw [hH, hI9] at hL
+  rw [hI9] at hL
   change 2 * 67 + 15 * S.card + 2 + q ≤
-    (∑ v ∈ S, ordinaryContacts G (lows H) v) + 17 * 9 + 2 * 13 at hL
+    (∑ v ∈ S, ordinaryContacts G (lows H) v) + 17 * 9 + 2 * H.card at hL
   have hPart := card_sdiff_add_card_inter I H
   change (I \ H).card + S.card = I.card at hPart
   have hBarePart := bareContacts_partition (I := I) (H := H) (G := G) u
@@ -63,6 +63,23 @@ theorem nine_retained_thirteen_budget_private
   have hUpper := sum_le_sum (s := S) (fun v hv => hOrdLow v (mem_inter.mp hv).2)
   rw [sum_add_distrib, sum_const, smul_eq_mul, ← mul_sum] at hUpper
   change (∑ v ∈ S, ordinaryContacts G (lows H) v) ≤ S.card * 5 + 3 * F at hUpper
+  omega
+
+open Classical in
+/-- With at most sixteen private outsiders the retained budget improves by two:
+`|I∩H| + r_L + 3r ≤ 28`. -/
+theorem nine_retained_thirteen_budget_private
+    (hG : G.CliqueFree 4) (hNo14 : ∀ T, Safe G T → T.card ≤ 13)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 9)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 8)
+    (hOrdLow : ∀ v ∈ H, ordinaryContacts G (lows H) v ≤ 5 + 3 * (8 - bareDegree G v))
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI9 : I.card = 9)
+    (hPriv16 : (oneContact G I (univ \ I)).card ≤ 16)
+    {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    (I ∩ H).card + bareContacts G (I \ H) u + 3 * bareContacts G I u ≤ 28 := by
+  have := nine_retained_budget_private_of_card hG hNo14 hAlpha hLow hGrade hOrdLow
+    hI hI9 hPriv16 hu huI
   omega
 
 #print axioms nine_retained_thirteen_budget_private

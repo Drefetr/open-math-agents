@@ -244,6 +244,21 @@ private theorem triangle_minimal_no_descent {k : ℕ} (hG : G.CliqueFree 4)
     rintro ⟨S, hSize, hSafe⟩
     exact hNoSafe ⟨S, hSize, hLift S hSafe⟩))) hLess
 
+/-- The bare-maximal optimality condition gives the same descent obstruction,
+provided the trimming retains every old bare edge. -/
+private theorem no_descent_of_bare_optimal {k : ℕ} (hG : G.CliqueFree 4)
+    (hOptimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (∀ a b, Bare G a b → Bare J a b) →
+      (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
+    (hTrim : ∃ J : SimpleGraph (Fin n), J ≤ G ∧ (∀ S, Safe J S → Safe G S) ∧
+      (∀ a b, Bare G a b → Bare J a b) ∧
+      (J.cliqueFinset 3).card < (G.cliqueFinset 3).card) : False := by
+  obtain ⟨J, hSub, hLift, hBare, hLess⟩ := hTrim
+  exact (not_lt_of_ge (hOptimal J (hG.anti hSub) (by
+    rintro ⟨S, hSize, hSafe⟩
+    exact hNoSafe ⟨S, hSize, hLift S hSafe⟩) hBare)) hLess
+
 /-- A counterexample with the fewest triangles admits no nonempty partial coloring
 whose touched triangles all contain both colors and whose red edges are supported. -/
 theorem no_partial_edge_coloring_of_triangle_minimal {k : ℕ} (hG : G.CliqueFree 4)
@@ -260,6 +275,22 @@ theorem no_partial_edge_coloring_of_triangle_minimal {k : ℕ} (hG : G.CliqueFre
     trim_partial_edge_coloring sign hSymm hBare hMixed hTouched
   exact triangle_minimal_no_descent hG hMinimal hNoSafe ⟨J, hSub, hLift, hLess⟩
 
+/-- The bare-maximal analogue: no admissible signing with a signed triangle. -/
+theorem no_partial_edge_coloring_of_bare_maximal {k : ℕ} (hG : G.CliqueFree 4)
+    (hOptimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (∀ a b, Bare G a b → Bare J a b) →
+      (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
+    (sign : Fin n → Fin n → Option Bool) (hSymm : ∀ a b, sign a b = sign b a)
+    (hBare : ∀ a b, Bare G a b → sign a b ≠ some false)
+    (hMixed : ∀ a b c, G.Adj a b → G.Adj a c → G.Adj b c →
+      (triangleHasColor sign false a b c ↔ triangleHasColor sign true a b c)) :
+    ¬ ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ sign a b = some false := by
+  intro hTouched
+  obtain ⟨J, hSub, hLift, hRetain, _, hLess⟩ :=
+    trim_partial_edge_coloring sign hSymm hBare hMixed hTouched
+  exact no_descent_of_bare_optimal hG hOptimal hNoSafe ⟨J, hSub, hLift, hRetain, hLess⟩
+
 private def cutsSpoke (u : Fin n) (red : Finset (Fin n)) (a b : Fin n) : Prop :=
   (a = u ∧ b ∈ red) ∨ (b = u ∧ a ∈ red)
 
@@ -270,14 +301,15 @@ private def trimSpokes (G : SimpleGraph (Fin n)) (u : Fin n) (red : Finset (Fin 
   loopless.irrefl _ h := G.irrefl h.1
 
 /-- A bipartite part of the non-isolated link permits a strict decrease in triangle count
-with every safe set in the trimmed graph still safe in the host. -/
-theorem trim_bipartite_link {root : Fin n} {red blue : Finset (Fin n)}
+with every safe set in the trimmed graph still safe in the host, while retaining every old bare edge. -/
+theorem trim_bipartite_link_retaining_bare {root : Fin n} {red blue : Finset (Fin n)}
     (hNonempty : red.Nonempty) (hDisjoint : Disjoint red blue)
     (hRed : ∀ x ∈ red, G.Adj root x ∧ ∃ y, G.Adj root y ∧ G.Adj x y)
     (hBlue : ∀ y ∈ blue, G.Adj root y)
     (hRedBlue : ∀ x ∈ red, ∀ y, G.Adj root y → G.Adj x y → y ∈ blue)
     (hBlueRed : ∀ y ∈ blue, ∀ x, G.Adj root x → G.Adj y x → x ∈ red) :
     ∃ J : SimpleGraph (Fin n), J ≤ G ∧ (∀ S, Safe J S → Safe G S) ∧
+      (∀ a b, Bare G a b → Bare J a b) ∧
       (J.cliqueFinset 3).card < (G.cliqueFinset 3).card := by
   classical
   let J := trimSpokes G root red
@@ -290,6 +322,15 @@ theorem trim_bipartite_link {root : Fin n} {red blue : Finset (Fin n)}
       · exact (hBlue y hy).ne eq.symm
     · rintro ⟨x, hx, hxy⟩
       exact hTrim x (hBlueRed y hy x (hSub hx).symm (hSub hxy).symm) hx.symm
+  have hRetain (a b) (hAB : Bare G a b) : Bare J a b := by
+    refine ⟨⟨hAB.1, ?_⟩, ?_⟩
+    · rintro (⟨rfl, hbred⟩ | ⟨rfl, hared⟩)
+      · obtain ⟨y, hry, hby⟩ := (hRed b hbred).2
+        exact hAB.2 ⟨y, hry.symm, hby.symm⟩
+      · obtain ⟨y, hry, hay⟩ := (hRed a hared).2
+        exact hAB.2 ⟨y, hay.symm, hry.symm⟩
+    · rintro ⟨c, hca, hcb⟩
+      exact hAB.2 ⟨c, hca.1, hcb.1⟩
   have hLift (S) (hS : Safe J S) : Safe G S := by
     have noCutTriangle {a b c} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S)
         (hac : G.Adj a c) (hbc : G.Adj b c) (hcut : cutsSpoke root red a b) : False := by
@@ -312,7 +353,22 @@ theorem trim_bipartite_link {root : Fin n} {red blue : Finset (Fin n)}
         exact hAB.2 ⟨w, hSub hwa, hSub hwb⟩
   obtain ⟨a, ha⟩ := hNonempty
   obtain ⟨hra, b, hrb, hab⟩ := hRed a ha
-  exact ⟨J, hSub, hLift, fewer_triangles_of_killed_edge hSub hra hrb hab (hTrim a ha)⟩
+  exact ⟨J, hSub, hLift, hRetain,
+    fewer_triangles_of_killed_edge hSub hra hrb hab (hTrim a ha)⟩
+
+/-- A bipartite part of the non-isolated link permits a strict decrease in triangle count
+with every safe set in the trimmed graph still safe in the host. -/
+theorem trim_bipartite_link {root : Fin n} {red blue : Finset (Fin n)}
+    (hNonempty : red.Nonempty) (hDisjoint : Disjoint red blue)
+    (hRed : ∀ x ∈ red, G.Adj root x ∧ ∃ y, G.Adj root y ∧ G.Adj x y)
+    (hBlue : ∀ y ∈ blue, G.Adj root y)
+    (hRedBlue : ∀ x ∈ red, ∀ y, G.Adj root y → G.Adj x y → y ∈ blue)
+    (hBlueRed : ∀ y ∈ blue, ∀ x, G.Adj root x → G.Adj y x → x ∈ red) :
+    ∃ J : SimpleGraph (Fin n), J ≤ G ∧ (∀ S, Safe J S → Safe G S) ∧
+      (J.cliqueFinset 3).card < (G.cliqueFinset 3).card := by
+  obtain ⟨J, hSub, hLift, _, hLess⟩ :=
+    trim_bipartite_link_retaining_bare hNonempty hDisjoint hRed hBlue hRedBlue hBlueRed
+  exact ⟨J, hSub, hLift, hLess⟩
 
 private def fourLink (a b c d e f : Bool) (i j : Fin 4) : Bool :=
   if i == j then false else
@@ -346,11 +402,12 @@ private theorem color_of_cliqueFree_four_vertices (F : SimpleGraph (Fin 4)) (hF 
     exact hF _ (is3Clique_triple_iff.mpr ⟨(heq x y).mp h.1, (heq x z).mp h.2.1, (heq y z).mp h.2.2⟩))
   exact ⟨color, fun x y h => hColor x y ((heq x y).mpr h)⟩
 
-/-- In a triangle-minimal counterexample, a vertex with at most four nonbare
-neighbors has only bare incident edges. -/
-theorem bare_of_triangle_minimal_small_link {k : ℕ} {root : Fin n} (hG : G.CliqueFree 4)
-    (hMinimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
-      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+/-- The bare-maximal version of the small-link purity theorem: only trims that
+retain all old bare edges are needed for the optimality contradiction. -/
+theorem bare_of_bare_maximal_small_link {k : ℕ} {root : Fin n} (hG : G.CliqueFree 4)
+    (hOptimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (∀ a b, Bare G a b → Bare J a b) →
+      (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
     (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
     (hDegree : G.degree root ≤ bareDegree G root + 4) :
     ∀ x, G.Adj root x → Bare G root x := by
@@ -408,20 +465,31 @@ theorem bare_of_triangle_minimal_small_link {k : ℕ} {root : Fin n} (hG : G.Cli
     have hy := hNeighbor hxR hry hxy
     have hXY := hSeparated hxR hy hxy
     exact ⟨y, hRed.mpr ⟨hy, by cases hx : paint x <;> cases hyy : paint y <;> simp_all⟩⟩
-  refine triangle_minimal_no_descent hG hMinimal hNoSafe (trim_bipartite_link hRedSome
-    (disjoint_left.mpr fun a ha hb => Bool.false_ne_true ((hRed.mp ha).2.symm.trans (hBlue.mp hb).2))
-    (fun a ha => hSupported (hRed.mp ha).1)
-    (fun b hb => (hR.mp (hBlue.mp hb).1).1)
-    (by
-      intro a ha b hrb hab
-      have hb := hNeighbor (hRed.mp ha).1 hrb hab
-      have hColor := hSeparated (hRed.mp ha).1 hb hab
-      exact hBlue.mpr ⟨hb, by simpa [(hRed.mp ha).2] using hColor⟩)
-    (by
-      intro b hb a hra hba
-      have ha := hNeighbor (hBlue.mp hb).1 hra hba
-      have hColor := hSeparated (hBlue.mp hb).1 ha hba
-      exact hRed.mpr ⟨ha, by simpa [(hBlue.mp hb).2] using hColor⟩))
+  exact no_descent_of_bare_optimal hG hOptimal hNoSafe
+    (trim_bipartite_link_retaining_bare hRedSome
+      (disjoint_left.mpr fun a ha hb => Bool.false_ne_true ((hRed.mp ha).2.symm.trans (hBlue.mp hb).2))
+      (fun a ha => hSupported (hRed.mp ha).1)
+      (fun b hb => (hR.mp (hBlue.mp hb).1).1)
+      (by
+        intro a ha b hrb hab
+        have hb := hNeighbor (hRed.mp ha).1 hrb hab
+        have hColor := hSeparated (hRed.mp ha).1 hb hab
+        exact hBlue.mpr ⟨hb, by simpa [(hRed.mp ha).2] using hColor⟩)
+      (by
+        intro b hb a hra hba
+        have ha := hNeighbor (hBlue.mp hb).1 hra hba
+        have hColor := hSeparated (hBlue.mp hb).1 ha hba
+        exact hRed.mpr ⟨ha, by simpa [(hBlue.mp hb).2] using hColor⟩))
+
+/-- In a triangle-minimal counterexample, a vertex with at most four nonbare
+neighbors has only bare incident edges. -/
+theorem bare_of_triangle_minimal_small_link {k : ℕ} {root : Fin n} (hG : G.CliqueFree 4)
+    (hMinimal : ∀ J : SimpleGraph (Fin n), J.CliqueFree 4 →
+      (¬ ∃ S, k ≤ S.card ∧ Safe J S) → (G.cliqueFinset 3).card ≤ (J.cliqueFinset 3).card)
+    (hNoSafe : ¬ ∃ S, k ≤ S.card ∧ Safe G S)
+    (hDegree : G.degree root ≤ bareDegree G root + 4) :
+    ∀ x, G.Adj root x → Bare G root x :=
+  bare_of_bare_maximal_small_link hG (fun J hJ hNoJ _ => hMinimal J hJ hNoJ) hNoSafe hDegree
 
 /-- At any fixed order with no guaranteed safe set of size `k`, one can choose
 a counterexample in which bare degree at least `k - 5` implies purity. -/
