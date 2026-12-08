@@ -467,6 +467,74 @@ theorem thirteen_eight_spoke_excess_budget {I H : Finset (Fin n)}
     (S.filter fun x => bareContacts G (univ \ H) x = 8).card
   omega
 
+/-- The thirteen-high analogue of `thirteen_eight_spoke_excess_budget`: with
+thirteen available highs the baseline constant is four. -/
+theorem thirteen_high_eight_spoke_excess_budget {I H : Finset (Fin n)}
+    (hI : G.IsIndepSet I) (hSize : I.card = 13) (hHigh : H.card = 13)
+    (hLow : ∀ x ∈ I \ H, bareDegree G x ≤ 5)
+    (hSpokes : ∀ x ∈ I ∩ H, bareContacts G (univ \ H) x ≤ 8)
+    (hFloor : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2) :
+    let S := I ∩ H
+    let Y := H \ I
+    let selectedEight := (S.filter fun x => bareContacts G (univ \ H) x = 8).card
+    let deficit := ∑ x ∈ S, (7 - bareContacts G (univ \ H) x)
+    let shortage := ∑ y ∈ Y, (2 - bareContacts G S y)
+    let highExcess := ∑ y ∈ Y, (bareContacts G S y - 2)
+    let totalExcess := ∑ y ∈ univ \ I, (bareContacts G I y - 2)
+    4 + deficit + shortage + (totalExcess - highExcess) ≤ selectedEight := by
+  classical
+  dsimp only
+  let S := I ∩ H
+  let Y := H \ I
+  have hLowCard : (I \ H).card + S.card = 13 :=
+    (card_sdiff_add_card_inter I H).trans hSize
+  have hHighCard : Y.card + S.card = 13 := by
+    simpa [S, Y, inter_comm H I, hHigh] using card_sdiff_add_card_inter H I
+  have hLowSum : (∑ x ∈ I \ H, bareDegree G x) ≤ 5 * (I \ H).card := by
+    simpa [Nat.mul_comm] using (sum_le_sum (s := I \ H) hLow)
+  have hSpokeSum :
+      (∑ x ∈ S, bareContacts G (univ \ H) x) +
+        (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) =
+      7 * S.card + (S.filter fun x => bareContacts G (univ \ H) x = 8).card := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ x ∈ S, (7 + if bareContacts G (univ \ H) x = 8 then 1 else 0) := by
+        apply sum_congr rfl
+        intro x hx
+        have h := hSpokes x hx
+        split <;> omega
+      _ = _ := by rw [sum_add_distrib, ← sum_filter]; simp [Nat.mul_comm]
+  have hIS : I \ S = I \ H := by
+    ext x
+    simp only [S, mem_sdiff, mem_inter]
+    tauto
+  have hDegree := sum_sdiff (f := bareDegree G) (show S ⊆ I from inter_subset_left)
+  rw [hIS, bareDegree_high_split (H := H) hI] at hDegree
+  change (∑ x ∈ I \ H, bareDegree G x) +
+    ((∑ x ∈ S, bareContacts G (univ \ H) x) + ∑ y ∈ Y, bareContacts G S y) =
+      ∑ x ∈ I, bareDegree G x at hDegree
+  have hCross := sum_bareContacts_add_shortage_eq_twice_card_add_excess (G := G) S Y
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  have hExcess :
+      (∑ y ∈ Y, (bareContacts G S y - 2)) ≤
+        ∑ y ∈ univ \ I, (bareContacts G I y - 2) := by
+    calc
+      _ ≤ ∑ y ∈ Y, (bareContacts G I y - 2) := sum_le_sum fun y _ =>
+        Nat.sub_le_sub_right (bareContacts_mono_finset inter_subset_left y) _
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+        (fun y hy => mem_sdiff.mpr ⟨mem_univ y, (mem_sdiff.mp hy).2⟩) (by omega)
+  have hEff := hRaw
+  change (∑ x ∈ I, bareDegree G x) =
+    (∑ y ∈ univ \ I, min (bareContacts G I y) 2) +
+      ∑ y ∈ univ \ I, (bareContacts G I y - 2) at hEff
+  have hEffLower : 95 ≤ ∑ y ∈ univ \ I, min (bareContacts G I y) 2 := hFloor
+  change 4 + (∑ x ∈ S, (7 - bareContacts G (univ \ H) x)) +
+    (∑ y ∈ Y, (2 - bareContacts G S y)) +
+    ((∑ y ∈ univ \ I, (bareContacts G I y - 2)) -
+      ∑ y ∈ Y, (bareContacts G S y - 2)) ≤
+    (S.filter fun x => bareContacts G (univ \ H) x = 8).card
+  omega
+
 /-- Separate the shortage of omitted eight-spoke highs from the rest of the
 thirteen-set budget. Each high crossing to an omitted mark refunds one unit. -/
 theorem thirteen_eight_spoke_budget_by_omitted_marks {I H : Finset (Fin n)}
