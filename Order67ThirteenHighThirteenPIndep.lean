@@ -92,4 +92,55 @@ theorem F_ge_six_p_of_indep_le_four
 #print axioms six_le_exclusiveLows_of_indep_le_four
 #print axioms F_ge_six_p_of_indep_le_four
 
+open Classical in
+/-- The outgoing high contacts of `P` total twice the cardinality minus the
+internal bare contacts. -/
+theorem sum_dOut_eq_internal :
+    (∑ u ∈ eightTenHighs G H, bareContacts G (H \ eightTenHighs G H) u) =
+      2 * (eightTenHighs G H).card -
+        ∑ u ∈ eightTenHighs G H, bareContacts G (eightTenHighs G H) u := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hout : ∀ u ∈ P, bareContacts G (H \ P) u = 2 - bareContacts G P u :=
+    fun u hu => P_out_eq_two_sub (G := G) (H := H) (u := u) hu
+  have hterm2 : ∀ u ∈ P, bareContacts G P u ≤ 2 := by
+    intro u hu
+    have hle : bareContacts G P u ≤ bareContacts G H u := by
+      apply card_le_card
+      intro x hx
+      exact mem_filter.mpr ⟨hPsubH (mem_filter.mp hx).1, (mem_filter.mp hx).2⟩
+    have := P_high_contacts_eq_two (G := G) (H := H) (u := u) hu
+    omega
+  rw [sum_congr rfl hout]
+  rw [Finset.sum_tsub_distrib (s := P) (f := fun _ => 2)
+    (g := fun u => bareContacts G P u) hterm2]
+  rw [sum_const, smul_eq_mul, Nat.mul_comm]
+
+open Classical in
+/-- A bound on the internal bare contacts of `P` bounds `F` from below. -/
+theorem F_ge_of_internal_le
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {c : ℕ}
+    (hInt : (∑ u ∈ eightTenHighs G H, bareContacts G (eightTenHighs G H) u) ≤ c) :
+    4 * (eightTenHighs G H).card + (2 * (eightTenHighs G H).card - c) ≤
+      (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  classical
+  let P := eightTenHighs G H
+  have hFge : 4 * P.card + ∑ u ∈ P, bareContacts G (H \ P) u ≤
+      (exclusiveLowSet G H P).card :=
+    P_exclusive_ge_four_p_add_dOut hG hNo14 hH hLow hSpokes hAlpha hQ
+  have hsum := sum_dOut_eq_internal (G := G) (H := H)
+  change (∑ u ∈ P, bareContacts G (H \ P) u) =
+    2 * P.card - ∑ u ∈ P, bareContacts G P u at hsum
+  change (∑ u ∈ P, bareContacts G P u) ≤ c at hInt
+  change 4 * P.card + (2 * P.card - c) ≤ (exclusiveLowSet G H P).card
+  omega
+
+#print axioms sum_dOut_eq_internal
+#print axioms F_ge_of_internal_le
+
 end Erdos151.Order67.ThirteenHighThirteen
