@@ -281,6 +281,7 @@ structure SevenElevenThirteenTerminal (G : SimpleGraph (Fin 67)) (H : Finset (Fi
   types : I ∩ H ⊆ eightTenHighs G H ∪ sevenElevenHighs G H
   countP : (I ∩ eightTenHighs G H).card = 4
   countQ : (I ∩ sevenElevenHighs G H).card = 2
+  shortageZero : markedShortage G H I u = 0
   exclusiveCount : 6 ≤ (exclusiveLows G H u).card
 
 open Classical in
@@ -410,7 +411,7 @@ theorem seven_eleven_thirteen_terminal
       rw [sum_congr rfl hEach1, sum_const, smul_eq_mul, mul_one]
     omega
   have hExcl := exclusive_lows_ge_of_retained_minus_capacity (H := H) (I := I) (u := u) hI
-  refine ⟨I, hI, hLocal, hI12, hWidth, hRetain6, hOldHigh, hTypes, by omega, by omega, by omega⟩
+  refine ⟨I, hI, hLocal, hI12, hWidth, hRetain6, hOldHigh, hTypes, by omega, by omega, hShort0, by omega⟩
 
 #print axioms seven_eleven_thirteen_terminal
 
