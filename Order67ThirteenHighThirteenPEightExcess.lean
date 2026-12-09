@@ -101,4 +101,33 @@ theorem outsiderExcess_le_one_of_B_le
 #print axioms outsiderExcess_eq_zero_of_B_le
 #print axioms outsiderExcess_le_one_of_B_le
 
+open Classical in
+/-- A maximum set with six highs has high bare-degree sum at least `60`. -/
+theorem high_sum_ge_sixty
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    (hw : (I ∩ H).card = 6) :
+    60 ≤ ∑ v ∈ I ∩ H, bareDegree G v := by
+  classical
+  have hB := thirteen_thirteen_bare_sum_ge hG hNo14 hI hI13
+  have hsplit := Finset.sum_sdiff (f := fun v => bareDegree G v)
+    (show I ∩ H ⊆ I from inter_subset_left)
+  have hLI : (I \ H).card = 7 := by
+    have := card_sdiff_add_card_inter I H
+    omega
+  have hlow : (∑ v ∈ I \ H, bareDegree G v) ≤ 35 := by
+    have hEach : ∀ v ∈ I \ H, bareDegree G v ≤ 5 := fun v hv => hLow v (mem_sdiff.mp hv).2
+    have hsum := sum_le_sum hEach
+    rw [sum_const, smul_eq_mul, hLI] at hsum
+    exact hsum
+  have hdiff : I \ (I ∩ H) = I \ H := by
+    ext x
+    simp only [mem_sdiff, mem_inter]
+    tauto
+  rw [hdiff] at hsplit
+  omega
+
+#print axioms high_sum_ge_sixty
+
 end Erdos151.Order67.ThirteenHighThirteen
