@@ -1,0 +1,95 @@
+import Order67ThirteenHighThirteenPEightDone
+
+/-!
+# The deficit forced by the independence of `G[P]`
+
+For `u ∈ P`, the terminal's selected `P`-set `I_u ∩ P` is independent and
+contains the `P`-neighbours of `u`.  Since a terminal with six highs and high
+bare-degree sum at least `60` selects at least `6 - Δ_u` members of `P`, we get
+`6 - Δ_u ≤ |I_u ∩ P|`.
+
+Consequently, if every independent subset of `P` has at most four vertices,
+then every `Δ_u ≥ 2` and `F ≥ 6|P|`.
+-/
+
+namespace Erdos151.Order67.ThirteenHighThirteen
+
+open Finset SimpleGraph
+open Erdos151.Order67.ElevenHighThirteen (lows spokes effective)
+open Erdos151.Order67.ManyHigh (bareRow bare_row_cut spokeDeficit markedShortage)
+open Erdos151.Order67.TwelveHighUpper (bare_row_card bare_row_independent
+  eightTenHighs exclusiveLows)
+
+variable {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+
+open Classical in
+/-- An independent terminal at `u ∈ P` contains an independent subset of `P`
+of size at least `6 - Δ`. -/
+theorem terminal_selected_P_card
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} (_hu : u ∈ eightTenHighs G H)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu) :
+    6 - spokeDeficit G H Iu ≤ (Iu ∩ eightTenHighs G H).card :=
+  selected_P_card_ge_six_sub_deficit hG hNo14 hH hLow hSpokes hAlpha hQ
+    T.independent T.width T.highSum
+
+open Classical in
+/-- If every independent subset of `P` has at most four vertices, then every
+`(10,8)` high owns at least six exclusive lows. -/
+theorem six_le_exclusiveLows_of_indep_le_four
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hIndep4 : ∀ J : Finset (Fin 67), G.IsIndepSet J → J ⊆ eightTenHighs G H → J.card ≤ 4) :
+    ∀ u ∈ eightTenHighs G H, 6 ≤ (exclusiveLows G H u).card := by
+  classical
+  intro u hu
+  obtain ⟨Iu, T⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hu
+  have hex := T.exclusiveCount
+  have hsel := terminal_selected_P_card hG hNo14 hH hLow hSpokes hAlpha hQ hu T
+  have hindep : G.IsIndepSet (Iu ∩ eightTenHighs G H) := by
+    intro a ha b hb hne hab
+    have ha' : a ∈ Iu ∩ eightTenHighs G H := by simpa using ha
+    have hb' : b ∈ Iu ∩ eightTenHighs G H := by simpa using hb
+    exact T.independent (mem_inter.mp ha').1 (mem_inter.mp hb').1 hne hab
+  have hle4 : (Iu ∩ eightTenHighs G H).card ≤ 4 := by
+    have hindep' : G.IsIndepSet ((Iu ∩ eightTenHighs G H : Finset (Fin 67)) : Set (Fin 67)) := by
+      rw [Finset.coe_inter]
+      exact hindep
+    exact hIndep4 (Iu ∩ eightTenHighs G H) hindep' inter_subset_right
+  have hΔ : 2 ≤ spokeDeficit G H Iu := by
+    have hs : 6 - spokeDeficit G H Iu ≤ (Iu ∩ eightTenHighs G H).card := hsel
+    omega
+  omega
+
+open Classical in
+/-- If every independent subset of `P` has at most four vertices then
+`F ≥ 6|P|`. -/
+theorem F_ge_six_p_of_indep_le_four
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hIndep4 : ∀ J : Finset (Fin 67), G.IsIndepSet J → J ⊆ eightTenHighs G H → J.card ≤ 4) :
+    6 * (eightTenHighs G H).card ≤
+      (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  classical
+  have hPsubH : (eightTenHighs G H) ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hper := six_le_exclusiveLows_of_indep_le_four hG hNo14 hH hLow hSpokes hAlpha hQ hIndep4
+  have hsum : 6 * (eightTenHighs G H).card ≤
+      ∑ u ∈ eightTenHighs G H, (exclusiveLows G H u).card := by
+    have h := sum_le_sum hper
+    rw [sum_const, smul_eq_mul] at h
+    omega
+  have hunion := sum_exclusiveLows_le_exclusiveLowSet (G := G) (H := H) (X := eightTenHighs G H) hPsubH
+  exact hsum.trans hunion
+
+#print axioms terminal_selected_P_card
+#print axioms six_le_exclusiveLows_of_indep_le_four
+#print axioms F_ge_six_p_of_indep_le_four
+
+end Erdos151.Order67.ThirteenHighThirteen
