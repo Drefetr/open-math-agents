@@ -171,7 +171,62 @@ theorem P_six_F_ge_34_of_internal_le_two
   have hp6' : (eightTenHighs G H).card = 6 := hp6
   omega
 
+open Classical in
+/-- A uniform bound `k` on independent subsets of `P` forces every `(10,8)` high
+to own at least `10 - k` exclusive lows. -/
+theorem exclusiveLows_ge_of_indep_le
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {k : ℕ} (hk : k ≤ 6)
+    (hIndep : ∀ J : Finset (Fin 67), G.IsIndepSet J → J ⊆ eightTenHighs G H → J.card ≤ k) :
+    ∀ u ∈ eightTenHighs G H, 10 - k ≤ (exclusiveLows G H u).card := by
+  classical
+  intro u hu
+  obtain ⟨Iu, T⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hu
+  have hex := T.exclusiveCount
+  have hsel := terminal_selected_P_card hG hNo14 hH hLow hSpokes hAlpha hQ hu T
+  have hindep : G.IsIndepSet (Iu ∩ eightTenHighs G H) := by
+    intro a ha b hb hne hab
+    have ha' : a ∈ Iu ∩ eightTenHighs G H := by simpa using ha
+    have hb' : b ∈ Iu ∩ eightTenHighs G H := by simpa using hb
+    exact T.independent (mem_inter.mp ha').1 (mem_inter.mp hb').1 hne hab
+  have hindep' : G.IsIndepSet ((Iu ∩ eightTenHighs G H : Finset (Fin 67)) : Set (Fin 67)) := by
+    rw [Finset.coe_inter]
+    exact hindep
+  have hle := hIndep (Iu ∩ eightTenHighs G H) hindep' inter_subset_right
+  have hΔ : 6 - k ≤ spokeDeficit G H Iu := by
+    have hs : 6 - spokeDeficit G H Iu ≤ (Iu ∩ eightTenHighs G H).card := hsel
+    omega
+  omega
+
+open Classical in
+/-- `F ≥ (10 - k)|P|` from a bound `k` on independent subsets of `P`. -/
+theorem F_ge_of_indep_le
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {k : ℕ} (hk : k ≤ 6)
+    (hIndep : ∀ J : Finset (Fin 67), G.IsIndepSet J → J ⊆ eightTenHighs G H → J.card ≤ k) :
+    (10 - k) * (eightTenHighs G H).card ≤
+      (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  classical
+  have hPsubH : (eightTenHighs G H) ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hper := exclusiveLows_ge_of_indep_le hG hNo14 hH hLow hSpokes hAlpha hQ hk hIndep
+  have hsum : (10 - k) * (eightTenHighs G H).card ≤
+      ∑ u ∈ eightTenHighs G H, (exclusiveLows G H u).card := by
+    have h := sum_le_sum hper
+    rw [sum_const, smul_eq_mul] at h
+    rw [Nat.mul_comm (eightTenHighs G H).card (10 - k)] at h
+    exact h
+  exact hsum.trans
+    (sum_exclusiveLows_le_exclusiveLowSet (G := G) (H := H) (X := eightTenHighs G H) hPsubH)
+
 #print axioms P_seven_F_ge_38_of_internal_le_four
 #print axioms P_six_F_ge_34_of_internal_le_two
+#print axioms exclusiveLows_ge_of_indep_le
+#print axioms F_ge_of_indep_le
 
 end Erdos151.Order67.ThirteenHighThirteen
