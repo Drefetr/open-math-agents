@@ -230,4 +230,158 @@ theorem P_card_le_eight
 #print axioms exclusive_lowSet_P_card_le_41
 #print axioms P_card_le_eight
 
+open Classical in
+/-- Six independent members of `P` send at least `24 - 2|P|` bare high contacts
+out of `P`. -/
+theorem six_selected_out_ge
+    {I0 : Finset (Fin 67)} (hI0 : G.IsIndepSet I0)
+    (hS6 : (I0 ∩ eightTenHighs G H).card = 6) :
+    24 - 2 * (eightTenHighs G H).card ≤
+      ∑ u ∈ I0 ∩ eightTenHighs G H,
+        bareContacts G (H \ eightTenHighs G H) u := by
+  classical
+  let P := eightTenHighs G H
+  let S := I0 ∩ P
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hSsubP : S ⊆ P := inter_subset_right
+  have hSsubH : S ⊆ H := hSsubP.trans hPsubH
+  have hS6' : S.card = 6 := hS6
+  have hcontacts : (∑ u ∈ S, bareContacts G H u) = 12 := by
+    have hEach : ∀ u ∈ S, bareContacts G H u = 2 := by
+      intro u hu
+      exact P_high_contacts_eq_two (hSsubP hu)
+    rw [sum_congr rfl hEach, sum_const, smul_eq_mul, hS6']
+  have hswapH : (∑ u ∈ S, bareContacts G H u) = ∑ v ∈ H, bareContacts G S v :=
+    sum_bareContacts_comm S H
+  have hsplitH := Finset.sum_sdiff (f := fun v => bareContacts G S v) hPsubH
+  have hsplitP := Finset.sum_sdiff (f := fun v => bareContacts G S v) hSsubP
+  have hSzero : (∑ v ∈ S, bareContacts G S v) = 0 := by
+    apply sum_eq_zero
+    intro v hv
+    have hvI : v ∈ I0 := (mem_inter.mp hv).1
+    apply card_eq_zero.mpr
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro x hx
+    obtain ⟨hxS, hxv⟩ := mem_filter.mp hx
+    have hxI : x ∈ I0 := (mem_inter.mp hxS).1
+    exact hI0 hvI hxI hxv.1.ne hxv.1
+  have hPle2 : (∑ v ∈ P \ S, bareContacts G S v) ≤ ∑ v ∈ P \ S, 2 := by
+    apply sum_le_sum
+    intro v hv
+    have hvP : v ∈ P := (mem_sdiff.mp hv).1
+    calc bareContacts G S v ≤ bareContacts G H v :=
+          card_le_card (fun x hx =>
+            mem_filter.mpr ⟨hSsubH (mem_filter.mp hx).1, (mem_filter.mp hx).2⟩)
+      _ = 2 := P_high_contacts_eq_two hvP
+  have hPcard : (P \ S).card = P.card - 6 := by
+    rw [card_sdiff_of_subset hSsubP, hS6']
+  have hPge6 : 6 ≤ P.card := by
+    rw [← hS6']
+    exact card_le_card hSsubP
+  have hP2 : (∑ v ∈ P \ S, (2 : ℕ)) = 2 * (P.card - 6) := by
+    rw [sum_const, smul_eq_mul, hPcard, Nat.mul_comm]
+  have hOutGe : 24 - 2 * P.card ≤ ∑ v ∈ H \ P, bareContacts G S v := by
+    have hH12 : (∑ v ∈ H, bareContacts G S v) = 12 := by
+      rw [← hswapH, hcontacts]
+    have hP0 : (∑ v ∈ P, bareContacts G S v) = ∑ v ∈ P \ S, bareContacts G S v := by
+      rw [← hsplitP, hSzero, Nat.add_zero]
+    rw [hP0, hH12] at hsplitH
+    omega
+  have hswapOut : (∑ u ∈ S, bareContacts G (H \ P) u) =
+      ∑ v ∈ H \ P, bareContacts G S v :=
+    sum_bareContacts_comm S (H \ P)
+  rw [hswapOut]
+  exact hOutGe
+
+open Classical in
+/-- With eight members of `P`, the exclusive lows of `P` number at least `40`. -/
+theorem P_eight_exclusive_ge_forty
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp8 : (eightTenHighs G H).card = 8) :
+    40 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hp8' : P.card = 8 := hp8
+  change 40 ≤ (exclusiveLowSet G H P).card
+  have hFge : 4 * P.card + ∑ u ∈ P, bareContacts G (H \ P) u ≤
+      (exclusiveLowSet G H P).card :=
+    P_exclusive_ge_four_p_add_dOut hG hNo14 hH hLow hSpokes hAlpha hQ
+  have hterm : ∀ u ∈ P, ∃ I : Finset (Fin 67), EightTenThirteenTerminal G H u I :=
+    fun u hu => eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hu
+  choose I hTI using hterm
+  have hUnion := sum_exclusiveLows_le_exclusiveLowSet (G := G) (H := H) (X := P) hPsubH
+  by_cases hall : ∀ (u : Fin 67) (hu : u ∈ P), 1 ≤ spokeDeficit G H (I u hu)
+  · have h5per : ∀ u ∈ P, 5 ≤ (exclusiveLows G H u).card := by
+      intro u hu
+      have hex := (hTI u hu).exclusiveCount
+      have hd := hall u hu
+      omega
+    have h5sum : 5 * P.card ≤ ∑ u ∈ P, (exclusiveLows G H u).card := by
+      have := sum_le_sum h5per
+      rw [sum_const, smul_eq_mul] at this
+      omega
+    have : 5 * P.card ≤ (exclusiveLowSet G H P).card := h5sum.trans hUnion
+    omega
+  · push Not at hall
+    obtain ⟨u0, hu0, hdelta0⟩ := hall
+    have hD0 : spokeDeficit G H (I u0 hu0) = 0 := by omega
+    let S := I u0 hu0 ∩ P
+    have hSsubP : S ⊆ P := inter_subset_right
+    have hSle : S.card ≤ 6 := by
+      rw [← (hTI u0 hu0).width]
+      exact card_le_card (show S ⊆ I u0 hu0 ∩ H from inter_subset_inter_left hPsubH)
+    have hsel := selected_P_card_ge_six_sub_deficit hG hNo14 hH hLow hSpokes hAlpha hQ
+      (hTI u0 hu0).independent (hTI u0 hu0).width (hTI u0 hu0).highSum
+    have hS6 : S.card = 6 := by
+      have hge : 6 ≤ S.card := by
+        have := hsel
+        rw [hD0] at this
+        simpa only [S] using this
+      omega
+    have hout := six_selected_out_ge (G := G) (H := H) (I0 := I u0 hu0)
+      (hTI u0 hu0).independent hS6
+    have hout' : 24 - 2 * P.card ≤ ∑ u ∈ S, bareContacts G (H \ P) u := hout
+    have hPge : 24 - 2 * P.card ≤ ∑ u ∈ P, bareContacts G (H \ P) u := by
+      have hsub := sum_le_sum_of_subset_of_nonneg (f := fun u => bareContacts G (H \ P) u)
+        hSsubP (fun _ _ _ => Nat.zero_le _)
+      omega
+    have : 40 ≤ (exclusiveLowSet G H P).card := by
+      have := hFge
+      omega
+    exact this
+
+open Classical in
+/-- With eight members of `P`, every maximum thirteen-set has exactly six highs. -/
+theorem P_eight_width_six
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp8 : (eightTenHighs G H).card = 8)
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI13 : I.card = 13) :
+    (I ∩ H).card = 6 := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hFge : 40 ≤ (exclusiveLowSet G H P).card :=
+    P_eight_exclusive_ge_forty hG hNo14 hH hLow hSpokes hAlpha hQ hp8
+  have hprof := thirteen_thirteen_profile hG hNo14 hH hAlpha hLow hSpokes hI hI13
+  have ht6 : 6 ≤ (I ∩ H).card := hprof.2.1
+  have hf13 : (I ∩ H).card ≤ 13 := (card_le_card inter_subset_right).trans_eq hH
+  have hFbound := exclusive_low_card_le (H := H) (X := P) hNo14 hLow hPsubH hI hI13
+  have hXInter : (P ∩ I).card ≤ (I ∩ H).card := by
+    apply card_le_card
+    intro v hv
+    exact mem_inter.mpr ⟨(mem_inter.mp hv).2, hPsubH (mem_inter.mp hv).1⟩
+  change (I ∩ H).card = 6
+  omega
+
+#print axioms six_selected_out_ge
+#print axioms P_eight_exclusive_ge_forty
+#print axioms P_eight_width_six
+
 end Erdos151.Order67.ThirteenHighThirteen
