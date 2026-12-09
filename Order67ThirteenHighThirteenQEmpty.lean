@@ -35,7 +35,7 @@ private theorem bare_symm_q {x y : Fin 67} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨v, hvy, hvx⟩ => h.2 ⟨v, hvx, hvy⟩⟩
 
 /-- Bare-contact counts add over a disjoint union of target sets. -/
-private theorem bareContacts_union_disjoint {A B : Finset (Fin 67)} (hAB : Disjoint A B)
+theorem bareContacts_union_disjoint {A B : Finset (Fin 67)} (hAB : Disjoint A B)
     (v : Fin 67) :
     bareContacts G (A ∪ B) v = bareContacts G A v + bareContacts G B v := by
   classical
