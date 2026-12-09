@@ -384,4 +384,29 @@ theorem P_eight_width_six
 #print axioms P_eight_exclusive_ge_forty
 #print axioms P_eight_width_six
 
+open Classical in
+/-- With eight members of `P`, every maximum thirteen-set selects at least five
+members of `P`.  This is the capacity bound `F ≤ 35 + i` together with `F ≥ 40`. -/
+theorem P_eight_selected_ge_five
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp8 : (eightTenHighs G H).card = 8)
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI13 : I.card = 13) :
+    5 ≤ (I ∩ eightTenHighs G H).card := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hw : (I ∩ H).card = 6 := P_eight_width_six hG hNo14 hH hLow hSpokes hAlpha hQ hp8 hI hI13
+  have hFge : 40 ≤ (exclusiveLowSet G H P).card :=
+    P_eight_exclusive_ge_forty hG hNo14 hH hLow hSpokes hAlpha hQ hp8
+  have hFbound := exclusive_low_card_le (H := H) (X := P) hNo14 hLow hPsubH hI hI13
+  rw [hw] at hFbound
+  change 5 ≤ (I ∩ P).card
+  have hi : (P ∩ I).card = (I ∩ P).card := congrArg Finset.card (inter_comm P I)
+  omega
+
+#print axioms P_eight_selected_ge_five
+
 end Erdos151.Order67.ThirteenHighThirteen
