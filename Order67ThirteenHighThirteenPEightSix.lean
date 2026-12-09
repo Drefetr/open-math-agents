@@ -204,4 +204,80 @@ theorem i_six_E_zero
 #print axioms sum_bareDegree_eq_sum_contacts
 #print axioms i_six_E_zero
 
+open Classical in
+/-- A `P` high has eight low bare spokes. -/
+theorem P_spokes_eq_eight {u : Fin 67} (hu : u ∈ eightTenHighs G H) :
+    spokes G H u = 8 :=
+  (mem_filter.mp hu).2.1
+
+open Classical in
+/-- With six selected `P` highs, the selected high spokes total `48`. -/
+theorem i_six_d
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp8 : (eightTenHighs G H).card = 8)
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    (hi6 : (I ∩ eightTenHighs G H).card = 6) :
+    (∑ v ∈ I ∩ H, spokes G H v) = 48 := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hw : (I ∩ H).card = 6 := P_eight_width_six hG hNo14 hH hLow hSpokes hAlpha hQ hp8 hI hI13
+  have hIH : I ∩ H = I ∩ P := by
+    have hi6' : (I ∩ P).card = 6 := hi6
+    apply Subset.antisymm
+    · intro x hx
+      by_contra hxNot
+      have hsub : I ∩ P ⊆ I ∩ H := inter_subset_inter_left hPsubH
+      have hle := card_le_card hsub
+      have hlt : (I ∩ P).card < (I ∩ H).card := by
+        apply Finset.card_lt_card
+        refine ⟨hsub, ?_⟩
+        intro hcontra
+        exact hxNot (hcontra hx)
+      omega
+    · exact inter_subset_inter_left hPsubH
+  rw [hIH]
+  have hEach : ∀ v ∈ I ∩ P, spokes G H v = 8 := by
+    intro v hv
+    exact P_spokes_eq_eight (mem_inter.mp hv).2
+  rw [sum_congr rfl hEach, sum_const, smul_eq_mul, hi6]
+
+open Classical in
+/-- With six selected `P` highs, the two omitted members contribute at least
+`8` exclusive lows. -/
+theorem i_six_F0_ge
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hp8 : (eightTenHighs G H).card = 8)
+    {I : Finset (Fin 67)}
+    (hi6 : (I ∩ eightTenHighs G H).card = 6) :
+    8 ≤ ∑ p ∈ (eightTenHighs G H) \ I, (exclusiveLows G H p).card := by
+  classical
+  let P := eightTenHighs G H
+  have hOcard : (P \ I).card = 2 := by
+    have hp8' : P.card = 8 := hp8
+    have hPeq : P \ I = P \ (I ∩ P) := by
+      ext x
+      simp only [mem_sdiff, mem_inter]
+      tauto
+    rw [hPeq, card_sdiff_of_subset (show I ∩ P ⊆ P from inter_subset_right)]
+    have : (I ∩ P).card = 6 := hi6
+    omega
+  have hEach : ∀ p ∈ P \ I, 4 ≤ (exclusiveLows G H p).card := by
+    intro p hp
+    obtain ⟨I', T⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le
+      (mem_sdiff.mp hp).1
+    exact (Nat.le_add_right 4 (spokeDeficit G H I')).trans T.exclusiveCount
+  have hsum := sum_le_sum hEach
+  rw [sum_const, smul_eq_mul, hOcard] at hsum
+  omega
+
+#print axioms P_spokes_eq_eight
+#print axioms i_six_d
+#print axioms i_six_F0_ge
+
 end Erdos151.Order67.ThirteenHighThirteen
