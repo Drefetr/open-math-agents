@@ -229,4 +229,82 @@ theorem F_ge_of_indep_le
 #print axioms exclusiveLows_ge_of_indep_le
 #print axioms F_ge_of_indep_le
 
+open Classical in
+/-- The outgoing high count of a `P` high is bounded by the terminal deficit. -/
+theorem dOut_le_deficit_of_terminal
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} (hu : u ∈ eightTenHighs G H)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu) :
+    bareContacts G (H \ eightTenHighs G H) u ≤ spokeDeficit G H Iu := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hnonP := nonP_card_le_spokeDeficit hG hNo14 hH hLow hSpokes hAlpha hQ
+    T.independent T.width T.highSum
+  have hsub : (H \ P).filter (Bare G u) ⊆ (Iu ∩ H) \ P := by
+    intro x hx
+    obtain ⟨hxHP, hxB⟩ := mem_filter.mp hx
+    have hxH := (mem_sdiff.mp hxHP).1
+    have hxNotP := (mem_sdiff.mp hxHP).2
+    exact mem_sdiff.mpr ⟨T.oldHighs (mem_filter.mpr ⟨hxH, hxB⟩), hxNotP⟩
+  have hle := card_le_card hsub
+  have hA := card_sdiff_add_card_inter (Iu ∩ H) P
+  have hInter : (Iu ∩ H) ∩ P = Iu ∩ P := by
+    ext x
+    simp only [mem_inter]
+    tauto
+  have hPP : Iu ∩ P = Iu ∩ eightTenHighs G H := rfl
+  rw [hInter, hPP] at hA
+  change ((H \ P).filter (Bare G u)).card ≤ spokeDeficit G H Iu
+  omega
+
+open Classical in
+/-- If every terminal at `u` selects at most `b u` members of `P`, then
+`Δ_u ≥ max(d_out u, 6 - b u)` and the exclusive lows dominate
+`4|P| + Σ max(d_out, 6 - b)`. -/
+theorem F_ge_four_p_add_sum_max
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (b : Fin 67 → ℕ)
+    (hb : ∀ (u : Fin 67) (hu : u ∈ eightTenHighs G H) (Iu : Finset (Fin 67)),
+      EightTenThirteenTerminal G H u Iu → (Iu ∩ eightTenHighs G H).card ≤ b u) :
+    4 * (eightTenHighs G H).card +
+        ∑ u ∈ eightTenHighs G H,
+          max (bareContacts G (H \ eightTenHighs G H) u) (6 - b u) ≤
+      (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hterm : ∀ u ∈ P, ∃ I : Finset (Fin 67), EightTenThirteenTerminal G H u I :=
+    fun u hu => eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hu
+  choose I hTI using hterm
+  have hper : ∀ u ∈ P, 4 + max (bareContacts G (H \ P) u) (6 - b u) ≤
+      (exclusiveLows G H u).card := by
+    intro u hu
+    have hex := (hTI u hu).exclusiveCount
+    have hsel := terminal_selected_P_card hG hNo14 hH hLow hSpokes hAlpha hQ hu (hTI u hu)
+    have hd := dOut_le_deficit_of_terminal hG hNo14 hH hLow hSpokes hAlpha hQ hu (hTI u hu)
+    have hd' : bareContacts G (H \ P) u ≤ spokeDeficit G H (I u hu) := hd
+    have hbu := hb u hu (I u hu) (hTI u hu)
+    have hΔ : max (bareContacts G (H \ P) u) (6 - b u) ≤ spokeDeficit G H (I u hu) := by
+      have hsel' : 6 - spokeDeficit G H (I u hu) ≤ b u := le_trans hsel hbu
+      omega
+    omega
+  have hsum : 4 * P.card + ∑ u ∈ P, max (bareContacts G (H \ P) u) (6 - b u) ≤
+      ∑ u ∈ P, (exclusiveLows G H u).card := by
+    have h := sum_le_sum hper
+    rw [sum_add_distrib, sum_const, smul_eq_mul] at h
+    omega
+  have hunion := sum_exclusiveLows_le_exclusiveLowSet (G := G) (H := H) (X := P) hPsubH
+  have := hsum.trans hunion
+  simpa only [P] using this
+
+#print axioms dOut_le_deficit_of_terminal
+#print axioms F_ge_four_p_add_sum_max
+
 end Erdos151.Order67.ThirteenHighThirteen
