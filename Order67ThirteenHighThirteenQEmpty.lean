@@ -44,7 +44,7 @@ private theorem bareContacts_union_disjoint {A B : Finset (Fin 67)} (hAB : Disjo
   exact hAB.mono (filter_subset _ _) (filter_subset _ _)
 
 /-- Exclusive lows of distinct highs are disjoint. -/
-private theorem exclusiveLows_disjoint {u v : Fin 67} (huv : u ≠ v)
+theorem exclusiveLows_disjoint {u v : Fin 67} (huv : u ≠ v)
     (_huH : u ∈ H) (hvH : v ∈ H) :
     Disjoint (exclusiveLows G H u) (exclusiveLows G H v) := by
   classical
@@ -54,7 +54,7 @@ private theorem exclusiveLows_disjoint {u v : Fin 67} (huv : u ≠ v)
   obtain ⟨-, hxv, -⟩ := mem_filter.mp hy
   exact huv (huniq v hvH hxv).symm
 
-private theorem exclusiveLows_subset_exclusiveLowSet {u : Fin 67} (huX : u ∈ X) :
+theorem exclusiveLows_subset_exclusiveLowSet {u : Fin 67} (huX : u ∈ X) :
     exclusiveLows G H u ⊆ exclusiveLowSet G H X := by
   classical
   intro x hx
@@ -77,6 +77,22 @@ theorem sum_exclusiveLows_le_exclusiveLowSet (hXH : X ⊆ H) :
     exact exclusiveLows_subset_exclusiveLowSet huX hxu
   rw [← hYcard]
   exact card_le_card hYsub
+
+open Classical in
+/-- The exclusive lows of a family are the disjoint union of the exclusive lows of
+its individual highs. -/
+theorem exclusiveLowSet_eq_biUnion (_hXH : X ⊆ H) :
+    exclusiveLowSet G H X = X.biUnion (fun u => exclusiveLows G H u) := by
+  classical
+  ext x
+  rw [mem_biUnion]
+  constructor
+  · intro hx
+    obtain ⟨hxH, u, huX, hux, huniq⟩ := mem_exclusiveLowSet.mp hx
+    exact ⟨u, huX, mem_filter.mpr
+      ⟨mem_sdiff.mpr ⟨mem_univ x, hxH⟩, hux, huniq⟩⟩
+  · rintro ⟨u, huX, hxu⟩
+    exact exclusiveLows_subset_exclusiveLowSet huX hxu
 
 open Classical in
 /-- The family `P ∪ Q` owns at least `4|P| + 6|Q|` exclusive lows. -/
