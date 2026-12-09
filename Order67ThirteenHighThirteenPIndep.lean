@@ -143,4 +143,35 @@ theorem F_ge_of_internal_le
 #print axioms sum_dOut_eq_internal
 #print axioms F_ge_of_internal_le
 
+open Classical in
+/-- At seven `P` highs with at most two internal bare edges, `F ≥ 38`. -/
+theorem P_seven_F_ge_38_of_internal_le_four
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp7 : (eightTenHighs G H).card = 7)
+    (hInt : (∑ u ∈ eightTenHighs G H, bareContacts G (eightTenHighs G H) u) ≤ 4) :
+    38 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  have h := F_ge_of_internal_le hG hNo14 hH hLow hSpokes hAlpha hQ hInt
+  have hp7' : (eightTenHighs G H).card = 7 := hp7
+  omega
+
+open Classical in
+/-- At six `P` highs with at most one internal bare edge, `F ≥ 34`. -/
+theorem P_six_F_ge_34_of_internal_le_two
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp6 : (eightTenHighs G H).card = 6)
+    (hInt : (∑ u ∈ eightTenHighs G H, bareContacts G (eightTenHighs G H) u) ≤ 2) :
+    34 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card := by
+  have h := F_ge_of_internal_le hG hNo14 hH hLow hSpokes hAlpha hQ hInt
+  have hp6' : (eightTenHighs G H).card = 6 := hp6
+  omega
+
+#print axioms P_seven_F_ge_38_of_internal_le_four
+#print axioms P_six_F_ge_34_of_internal_le_two
+
 end Erdos151.Order67.ThirteenHighThirteen
