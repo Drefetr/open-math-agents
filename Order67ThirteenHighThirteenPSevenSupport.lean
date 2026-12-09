@@ -853,11 +853,97 @@ theorem isolated_terminal_other_contacts_two
   rw [hsumErase] at hsplit
   omega
 
+open Classical in
+/-- An omitted `P`-vertex must have all of its `P`-neighbours selected: the
+terminal gives it two selected high contacts, and it has only
+`2 - deg_P(q)` high neighbours outside `P`. -/
+theorem isolated_terminal_P_neighbours_selected
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} (huP : u ∈ eightTenHighs G H)
+    (hIso : ∀ v ∈ eightTenHighs G H, ¬ Bare G u v)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
+    {q : Fin 67} (hqP : q ∈ eightTenHighs G H) (hqNotI : q ∉ Iu) (hqNeU : q ≠ u) :
+    bareContacts G (eightTenHighs G H) q ≤
+      bareContacts G (Iu ∩ eightTenHighs G H) q := by
+  classical
+  let P := eightTenHighs G H
+  have hPsubH : P ⊆ H := fun v hv => (mem_filter.mp hv).1
+  have hqH : q ∈ H := hPsubH hqP
+  have hdle2 : bareContacts G P q ≤ 2 := by
+    have hle : bareContacts G P q ≤ bareContacts G H q := by
+      apply card_le_card
+      intro x hx
+      exact mem_filter.mpr ⟨hPsubH (mem_filter.mp hx).1, (mem_filter.mp hx).2⟩
+    have h2 := P_high_contacts_eq_two (G := G) (H := H) hqP
+    omega
+  have hqerase : q ∈ (H \ Iu).erase u :=
+    mem_erase.mpr ⟨hqNeU, mem_sdiff.mpr ⟨hqH, hqNotI⟩⟩
+  have hcontact2 := isolated_terminal_other_contacts_two
+    hG hNo14 hH hLow hSpokes hAlpha hQ huP hIso T q hqerase
+  have hsub : (Iu ∩ H).filter (Bare G q) ⊆
+      ((Iu ∩ P) ∪ (H \ P)).filter (Bare G q) := by
+    intro x hx
+    obtain ⟨hxIH, hxB⟩ := mem_filter.mp hx
+    have hxH : x ∈ H := (mem_inter.mp hxIH).2
+    by_cases hxP : x ∈ P
+    · exact mem_filter.mpr ⟨mem_union_left _
+        (mem_inter.mpr ⟨(mem_inter.mp hxIH).1, hxP⟩), hxB⟩
+    · exact mem_filter.mpr ⟨mem_union_right _
+        (mem_sdiff.mpr ⟨hxH, hxP⟩), hxB⟩
+  have hupper1 : bareContacts G (Iu ∩ H) q ≤
+      bareContacts G ((Iu ∩ P) ∪ (H \ P)) q := by
+    change ((Iu ∩ H).filter (Bare G q)).card ≤
+      (((Iu ∩ P) ∪ (H \ P)).filter (Bare G q)).card
+    exact card_le_card hsub
+  have hdisj : Disjoint (Iu ∩ P) (H \ P) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hx'
+    exact (mem_sdiff.mp hx').2 (mem_inter.mp hx).2
+  have husplit : bareContacts G ((Iu ∩ P) ∪ (H \ P)) q =
+      bareContacts G (Iu ∩ P) q + bareContacts G (H \ P) q :=
+    bareContacts_union_disjoint (G := G) hdisj q
+  have hout : bareContacts G (H \ P) q = 2 - bareContacts G P q :=
+    P_out_eq_two_sub (G := G) (H := H) (u := q) hqP
+  have hselLe : bareContacts G (Iu ∩ P) q ≤ bareContacts G P q := by
+    apply card_le_card
+    intro x hx
+    exact mem_filter.mpr ⟨(mem_inter.mp (mem_filter.mp hx).1).2, (mem_filter.mp hx).2⟩
+  have hupper : bareContacts G (Iu ∩ H) q ≤
+      bareContacts G (Iu ∩ P) q + (2 - bareContacts G P q) := by
+    calc bareContacts G (Iu ∩ H) q
+        ≤ bareContacts G ((Iu ∩ P) ∪ (H \ P)) q := hupper1
+      _ = bareContacts G (Iu ∩ P) q + bareContacts G (H \ P) q := husplit
+      _ = bareContacts G (Iu ∩ P) q + (2 - bareContacts G P q) := by rw [hout]
+  change bareContacts G P q ≤ bareContacts G (Iu ∩ P) q
+  omega
+
+open Classical in
+/-- If a terminal at an isolated hub `u` selects another isolated hub `v`, then
+the two exterior pairs are disjoint. -/
+theorem isolated_exterior_pairs_disjoint
+    {u v : Fin 67} (huP : u ∈ eightTenHighs G H)
+    (hIsoU : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
+    (hvIu : v ∈ Iu) :
+    Disjoint (H.filter (Bare G u)) (H.filter (Bare G v)) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro w hwu hwv
+  have hwIH := T.oldHighs hwu
+  have hwI : w ∈ Iu := (mem_inter.mp hwIH).1
+  have hwBv : Bare G v w := (mem_filter.mp hwv).2
+  exact T.independent hwI hvIu hwBv.1.ne' hwBv.1.symm
+
 #print axioms isolated_high_neighbours_outside
 #print axioms isolated_terminal_exterior
 #print axioms exterior_pair_arith
 #print axioms isolated_terminal_pair_profile
 #print axioms isolated_terminal_shortage_zero
 #print axioms isolated_terminal_other_contacts_two
+#print axioms isolated_terminal_P_neighbours_selected
+#print axioms isolated_exterior_pairs_disjoint
 
 end Erdos151.Order67.ThirteenHighThirteen
