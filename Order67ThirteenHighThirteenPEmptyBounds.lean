@@ -52,6 +52,24 @@ theorem noP_eight_spoke_grade_le_nine
 #print axioms noP_eight_spoke_grade_le_nine
 
 open Classical in
+/-- With `P` empty, an eight-spoke high has at most one high bare contact. -/
+theorem noP_eight_spoke_high_contacts_le_one
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    {v : Fin 67} (hvH : v ∈ H) (hv8 : spokes G H v = 8) :
+    bareContacts G H v ≤ 1 := by
+  have hb := noP_eight_spoke_grade_le_nine hG hNo14 hH hLow hSpokes hAlpha hP hvH hv8
+  have hCut := (bare_row_cut (G := G) (H := H) v).1
+  have hCut2 := (bare_row_cut (G := G) (H := H) v).2
+  change (bareRow G v ∩ H).card + spokes G H v = bareDegree G v at hCut
+  change (bareRow G v ∩ H).card = bareContacts G H v at hCut2
+  omega
+
+#print axioms noP_eight_spoke_high_contacts_le_one
+
+open Classical in
 /-- Every maximum thirteen-set has at least seven highs when `P` is empty. -/
 theorem noP_width_ge_seven
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
