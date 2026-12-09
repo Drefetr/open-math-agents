@@ -92,4 +92,41 @@ theorem S_contacts_eq_omitted
 #print axioms P_contacts_split
 #print axioms S_contacts_eq_omitted
 
+open Classical in
+/-- A vertex of a two-element set has a single bare contact exactly when it is
+bare-adjacent to the other member. -/
+theorem bareContacts_pair_left {a b : Fin 67} (_hab : a ≠ b) :
+    bareContacts G ({a, b} : Finset (Fin 67)) a = if Bare G a b then 1 else 0 := by
+  classical
+  change (({a, b} : Finset (Fin 67)).filter (Bare G a)).card = if Bare G a b then 1 else 0
+  have haa : ¬ Bare G a a := fun h => h.1.ne rfl
+  rw [show ({a, b} : Finset (Fin 67)) = insert a {b} from rfl, Finset.filter_insert,
+    if_neg haa, Finset.filter_singleton]
+  by_cases h : Bare G a b <;> simp [h]
+
+open Classical in
+/-- Symmetric form of `bareContacts_pair_left`. -/
+theorem bareContacts_pair_right {a b : Fin 67} (hab : a ≠ b) :
+    bareContacts G ({a, b} : Finset (Fin 67)) b = if Bare G b a then 1 else 0 := by
+  classical
+  have h := bareContacts_pair_left (G := G) (a := b) (b := a) hab.symm
+  rwa [show ({b, a} : Finset (Fin 67)) = {a, b} from by
+    ext x; simp only [mem_insert, mem_singleton]; tauto] at h
+
+open Classical in
+/-- The total internal bare contacts of a two-element set is even. -/
+theorem sum_pair_contacts_even {a b : Fin 67} (hab : a ≠ b) :
+    (∑ u ∈ ({a, b} : Finset (Fin 67)), bareContacts G ({a, b}) u) =
+      2 * (if Bare G a b then 1 else 0) := by
+  classical
+  rw [Finset.sum_pair hab, bareContacts_pair_left (G := G) hab,
+    bareContacts_pair_right (G := G) hab]
+  by_cases h : Bare G a b
+  · rw [if_pos h, if_pos (bare_symm_omitted h)]
+  · rw [if_neg h, if_neg (fun hh => h (bare_symm_omitted hh))]
+
+#print axioms bareContacts_pair_left
+#print axioms bareContacts_pair_right
+#print axioms sum_pair_contacts_even
+
 end Erdos151.Order67.ThirteenHighThirteen
