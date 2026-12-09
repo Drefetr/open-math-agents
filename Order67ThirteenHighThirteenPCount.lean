@@ -202,9 +202,27 @@ theorem P_card_le_ten
   have hFge := four_p_le_exclusive_lowSet_P hG hNo14 hH hLow hSpokes hAlpha hQ
   omega
 
+open Classical in
+/-- An order-twelve `P` terminal selects at least four members of `P`. -/
+theorem eight_ten_terminal_selects_four_P
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} {I : Finset (Fin 67)}
+    (T : EightTenThirteenTerminal G H u I) :
+    4 ≤ (I ∩ eightTenHighs G H).card := by
+  have hDelta : spokeDeficit G H I ≤ 2 := by
+    have := T.budget
+    omega
+  have hsel := selected_P_card_ge_six_sub_deficit hG hNo14 hH hLow hSpokes hAlpha hQ
+    T.independent T.width T.highSum
+  omega
+
 #print axioms nonP_high_sum_le_seventeen
 #print axioms nonP_card_le_spokeDeficit
 #print axioms selected_P_card_ge_six_sub_deficit
+#print axioms eight_ten_terminal_selects_four_P
 #print axioms four_p_le_exclusive_lowSet_P
 #print axioms P_card_le_ten
 
