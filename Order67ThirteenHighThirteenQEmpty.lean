@@ -62,7 +62,7 @@ private theorem exclusiveLows_subset_exclusiveLowSet {u : Fin 67} (huX : u ∈ X
   exact mem_exclusiveLowSet.mpr ⟨(mem_sdiff.mp hxLow).2, u, huX, hxu, huniq⟩
 
 /-- The exclusive lows of the members of `X` number at most the exclusive lows of `X`. -/
-private theorem sum_exclusiveLows_le_exclusiveLowSet (hXH : X ⊆ H) :
+theorem sum_exclusiveLows_le_exclusiveLowSet (hXH : X ⊆ H) :
     (∑ u ∈ X, (exclusiveLows G H u).card) ≤ (exclusiveLowSet G H X).card := by
   classical
   let Y := X.biUnion (fun u => exclusiveLows G H u)
