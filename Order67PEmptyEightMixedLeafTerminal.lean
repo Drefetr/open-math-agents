@@ -211,4 +211,39 @@ theorem noP_eight_bare_mixed_leaf_terminal
 
 #print axioms noP_eight_bare_mixed_leaf_terminal
 
+open Classical in
+theorem bare_mixed_local_twelve_no_excess_off_root
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {u v : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hJ : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (h12 : J.card = 12)
+    (huJ : u ∉ J) (hv : v ∈ J ∩ H) (huv : Bare G u v)
+    (hRetain : 5 ≤ bareContacts G (J \ H) u)
+    (hRaw : (∑ x ∈ J, bareDegree G x) ≤ 88) :
+    ∀ y, y ≠ u → bareContacts G J y ≤ 2 := by
+  have hFloor : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal h12
+  have hRoot : 6 ≤ bareContacts G J u := by
+    have hSub : insert v ((J \ H).filter (Bare G u)) ⊆ J.filter (Bare G u) := by
+      intro x hx
+      rcases mem_insert.mp hx with rfl | hx
+      · exact mem_filter.mpr ⟨(mem_inter.mp hv).1,huv⟩
+      · obtain ⟨hxJH,hux⟩ := mem_filter.mp hx
+        exact mem_filter.mpr ⟨(mem_sdiff.mp hxJH).1,hux⟩
+    have hle := card_le_card hSub
+    rw [card_insert_of_notMem (fun h => (mem_sdiff.mp (mem_filter.mp h).1).2
+      (mem_inter.mp hv).2)] at hle
+    change bareContacts G (J \ H) u + 1 ≤ bareContacts G J u at hle
+    omega
+  intro y hy
+  by_cases hyJ : y ∈ J
+  · have hEmpty : J.filter (Bare G y) = ∅ := eq_empty_iff_forall_notMem.mpr fun z hz =>
+      hJ hyJ (mem_filter.mp hz).1 (mem_filter.mp hz).2.1.ne (mem_filter.mp hz).2.1
+    change (J.filter (Bare G y)).card ≤ 2
+    simp [hEmpty]
+  · have hEx := effective_sum_add_two_excess_le_bare_sum hJ huJ hyJ hy.symm
+    change effective G J + (bareContacts G J u - 2) +
+      (bareContacts G J y - 2) ≤ _ at hEx
+    omega
+
+#print axioms bare_mixed_local_twelve_no_excess_off_root
+
 end Erdos151.Order67.ThirteenHighThirteen
