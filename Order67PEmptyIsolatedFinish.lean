@@ -15,7 +15,7 @@ theorem isolated_eight_spoke_near_set_false
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hAlpha : G.indepNum = 13)
-    (hCap : ∀ J : Finset (Fin 67), G.IsIndepSet J → u ∉ J →
+    (hCap : ∀ J : Finset (Fin 67), G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
       effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2)
     (hI : G.IsIndepSet I) (hSize : 9 ≤ I.card)
     (hWidth : (I ∩ H).card + 17 ≤ 2 * I.card)
@@ -39,7 +39,7 @@ theorem isolated_eight_spoke_near_set_false
     omega
   have hTop := hJ.card_le_indepNum.trans_eq hAlpha
   have huJ := omitted_of_positive_low_contacts hJ (by omega : 0 < bareContacts G (J \ H) u)
-  have hb := hCap J hJ huJ
+  have hb := hCap J hJ huJ (by omega)
   have hRank : J.card = 9 ∨ J.card = 10 ∨ J.card = 11 ∨ J.card = 12 ∨ J.card = 13 := by omega
   rcases hRank with h | h | h | h | h
   · have hf : 52 ≤ effective G J := effective_floor_at_local_nine hG hNo14 hJ hLocal h
@@ -63,7 +63,7 @@ theorem isolated_eight_spoke_contradiction_of_marked_cap
     (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
     (hCap : ∀ u ∈ H, spokes G H u = 8 → ∀ J : Finset (Fin 67),
-      G.IsIndepSet J → u ∉ J →
+      G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
       effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2) :
     False := by
   let U := H.filter fun y => spokes G H y = 8

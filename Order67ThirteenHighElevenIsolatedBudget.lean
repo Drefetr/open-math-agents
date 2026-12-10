@@ -178,6 +178,165 @@ theorem rank_eleven_six_eights_no_bare_degree_ten
   change 6 ≤ (isolates G H).card at hMany
   omega
 
+open Classical in
+/-- At least six eight-spoke highs force global bare degree at most nine. -/
+theorem rank_eleven_six_eights_bare_degree_le_nine
+    {v : Fin 67} (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : 6 ≤ (isolates G H).card) : bareDegree G v ≤ 9 := by
+  by_cases hvH : v ∈ H
+  · have hb := (bare_degree_le_independence_number G v).trans (le_of_eq hAlpha)
+    by_cases h11 : bareDegree G v = 11
+    · exact (rank_eleven_six_eights_no_bare_degree_eleven c hH hAlpha hMany hvH h11).elim
+    · by_cases h10 : bareDegree G v = 10
+      · exact (rank_eleven_six_eights_no_bare_degree_ten c hH hAlpha hMany hvH h10).elim
+      · omega
+  · have h := c.lowGrade v hvH
+    omega
+
+open Classical in
+/-- Each isolated eight-spoke high has bare degree exactly eight. -/
+theorem rank_eleven_six_eights_grade_eight
+    {v : Fin 67} (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : 6 ≤ (isolates G H).card) (hv : v ∈ isolates G H) : bareDegree G v = 8 := by
+  have hvH := (mem_filter.mp hv).1
+  have hv8 := (mem_filter.mp hv).2
+  have hZero : bareContacts G H v = 0 := by
+    unfold bareContacts
+    apply card_eq_zero.mpr
+    apply eq_empty_iff_forall_notMem.mpr
+    intro w hw
+    exact rank_eleven_six_eights_ordinary_high_isolation c hH hAlpha hvH hv8
+      (mem_filter.mp hw).1 hMany (mem_filter.mp hw).2.1
+  have hCut := (ManyHigh.bare_row_cut (G := G) (H := H) v).1
+  have hCut2 := (ManyHigh.bare_row_cut (G := G) (H := H) v).2
+  change (ManyHigh.bareRow G v ∩ H).card + spokes G H v = bareDegree G v at hCut
+  change (ManyHigh.bareRow G v ∩ H).card = bareContacts G H v at hCut2
+  omega
+
+open Classical in
+/-- Raw sum with the exact one-unit discount at each selected isolate. -/
+theorem rank_eleven_six_eights_raw_discount
+    {I : Finset (Fin 67)} (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : 6 ≤ (isolates G H).card) :
+    (∑ v ∈ I, bareDegree G v) + (I ∩ isolates G H).card ≤ 5 * I.card + 4 * (I ∩ H).card := by
+  classical
+  let S := I ∩ H
+  let U := isolates G H
+  have hEach : ∀ v ∈ S, bareDegree G v + (if v ∈ U then 1 else 0) ≤ 9 := by
+    intro v hv
+    by_cases hvU : v ∈ U
+    · have h := rank_eleven_six_eights_grade_eight c hH hAlpha hMany hvU
+      simp [hvU, h]
+    · have h := rank_eleven_six_eights_bare_degree_le_nine (v := v) c hH hAlpha hMany
+      simpa [hvU] using h
+  have hHigh := sum_le_sum hEach
+  rw [sum_add_distrib, sum_const, smul_eq_mul, ← sum_filter] at hHigh
+  have hFilter : S.filter (fun v => v ∈ U) = I ∩ U := by
+    ext v
+    simp only [S, U, isolates, mem_filter, mem_inter]
+    tauto
+  rw [hFilter] at hHigh
+  simp only [sum_const, smul_eq_mul, mul_one] at hHigh
+  have hLow := sum_le_sum (s := I \ H) (fun v hv => c.lowGrade v (mem_sdiff.mp hv).2)
+  rw [sum_const, smul_eq_mul] at hLow
+  have hPart := sum_sdiff (f := fun v => bareDegree G v) (show I ∩ H ⊆ I from inter_subset_left)
+  rw [sdiff_inter_self_left] at hPart
+  change (∑ v ∈ I \ H, bareDegree G v) + (∑ v ∈ S, bareDegree G v) = _ at hPart
+  have hCards := card_sdiff_add_card_inter I H
+  change (I \ H).card + S.card = I.card at hCards
+  change (∑ v ∈ I, bareDegree G v) + (I ∩ U).card ≤ 5 * I.card + 4 * S.card
+  omega
+
+open Classical in
+/-- Six isolates exclude a maximum eleven-set retaining five spokes with at most six highs. -/
+theorem rank_eleven_six_eights_no_max_six_highs_five_retained
+    {I : Finset (Fin 67)} {u : Fin 67} (c : ManyHigh.Context G H)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 11) (hMany : 6 ≤ (isolates G H).card)
+    (huU : u ∈ isolates G H) (hI : G.IsIndepSet I) (hI11 : I.card = 11)
+    (hWidth : (I ∩ H).card ≤ 6) (hRet : 5 ≤ bareContacts G (I \ H) u) : False := by
+  have huH := (mem_filter.mp huU).1
+  have huI := TwelveHighUpper.omitted_of_positive_low_contacts hI (by omega : 0 < bareContacts G (I \ H) u)
+  have hLocal := ordinary_local_of_maximum_independent hI (hI11.trans hAlpha.symm)
+  have hFloor : 74 ≤ effective G I := effective_floor_at_local_eleven c.fourFree c.no14 hI hLocal hI11
+  have hBudget := rank_eleven_six_eights_isolated_marked_budget c hH hAlpha hMany hI (mem_sdiff.mpr ⟨huH, huI⟩)
+  rw [hI11, if_pos huU] at hBudget
+  have hUpper := rank_eleven_six_eights_raw_discount (I := I) c hH hAlpha hMany
+  rw [hI11] at hUpper
+  have hAll : bareContacts G (I \ H) u ≤ bareContacts G I u := card_le_card (filter_subset_filter _ sdiff_subset)
+  have hEx : 3 ≤ ∑ v ∈ univ \ I, (bareContacts G I v - 2) := by
+    have h := single_le_sum (s := univ \ I) (f := fun v => bareContacts G I v - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, huI⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ v ∈ I, bareDegree G v) = effective G I + _ at hRaw
+  omega
+
+open Classical in
+/-- Six isolates exclude a ten-set retaining six spokes with at most four highs. -/
+theorem rank_eleven_six_eights_no_ten_four_highs_six_retained
+    {I : Finset (Fin 67)} {u : Fin 67} (c : ManyHigh.Context G H)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 11) (hMany : 6 ≤ (isolates G H).card)
+    (huU : u ∈ isolates G H) (hI : G.IsIndepSet I) (hI10 : I.card = 10)
+    (hWidth : (I ∩ H).card ≤ 4) (hRet : 6 ≤ bareContacts G (I \ H) u) : False := by
+  have huH := (mem_filter.mp huU).1
+  have huI := TwelveHighUpper.omitted_of_positive_low_contacts hI (by omega : 0 < bareContacts G (I \ H) u)
+  have hLocal : OrdinaryLocal G I := by
+    by_contra hNot
+    obtain ⟨J, hJ, hStep⟩ := exists_ordinary_enlargement_step hI hNot
+    have hJ11 : J.card = 11 := by rw [hStep.size, hI10]
+    have hDrop := TwelveHighUpper.low_contacts_drop_at_most_one (H := H) u hStep
+    have hChain : EnlargementChain I J 1 := .step hStep.size hStep.lost (.refl J)
+    have hJWidth := enlargement_chain_high_count (H := H) hChain
+    exact rank_eleven_six_eights_no_max_six_highs_five_retained c hH hAlpha hMany huU hJ hJ11
+      (by omega) (by omega)
+  have hFloor : 63 ≤ effective G I := effective_floor_at_local_ten c.fourFree c.no14 hI hLocal hI10
+  have hUpper := rank_eleven_six_eights_raw_discount (I := I) c hH hAlpha hMany
+  rw [hI10] at hUpper
+  have hAll : bareContacts G (I \ H) u ≤ bareContacts G I u := card_le_card (filter_subset_filter _ sdiff_subset)
+  have hEx : 4 ≤ ∑ v ∈ univ \ I, (bareContacts G I v - 2) := by
+    have h := single_le_sum (s := univ \ I) (f := fun v => bareContacts G I v - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, huI⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ v ∈ I, bareDegree G v) = effective G I + _ at hRaw
+  omega
+
+open Classical in
+/-- Six isolates exclude a nine-set retaining seven spokes with at most two highs. -/
+theorem rank_eleven_six_eights_no_nine_two_highs_seven_retained
+    {I : Finset (Fin 67)} {u : Fin 67} (c : ManyHigh.Context G H)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 11) (hMany : 6 ≤ (isolates G H).card)
+    (huU : u ∈ isolates G H) (hI : G.IsIndepSet I) (hI9 : I.card = 9)
+    (hWidth : (I ∩ H).card ≤ 2) (hRet : 7 ≤ bareContacts G (I \ H) u) : False := by
+  have huH := (mem_filter.mp huU).1
+  have huI := TwelveHighUpper.omitted_of_positive_low_contacts hI (by omega : 0 < bareContacts G (I \ H) u)
+  have hLocal : OrdinaryLocal G I := by
+    by_contra hNot
+    obtain ⟨J, hJ, hStep⟩ := exists_ordinary_enlargement_step hI hNot
+    have hJ10 : J.card = 10 := by rw [hStep.size, hI9]
+    have hDrop := TwelveHighUpper.low_contacts_drop_at_most_one (H := H) u hStep
+    have hChain : EnlargementChain I J 1 := .step hStep.size hStep.lost (.refl J)
+    have hJWidth := enlargement_chain_high_count (H := H) hChain
+    exact rank_eleven_six_eights_no_ten_four_highs_six_retained c hH hAlpha hMany huU hJ hJ10
+      (by omega) (by omega)
+  have hFloor : 52 ≤ effective G I := effective_floor_at_local_nine c.fourFree c.no14 hI hLocal hI9
+  have hUpper := rank_eleven_six_eights_raw_discount (I := I) c hH hAlpha hMany
+  rw [hI9] at hUpper
+  have hAll : bareContacts G (I \ H) u ≤ bareContacts G I u := card_le_card (filter_subset_filter _ sdiff_subset)
+  have hEx : 5 ≤ ∑ v ∈ univ \ I, (bareContacts G I v - 2) := by
+    have h := single_le_sum (s := univ \ I) (f := fun v => bareContacts G I v - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, huI⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ v ∈ I, bareDegree G v) = effective G I + _ at hRaw
+  omega
+
+#print axioms rank_eleven_six_eights_raw_discount
+#print axioms rank_eleven_six_eights_no_max_six_highs_five_retained
+#print axioms rank_eleven_six_eights_no_ten_four_highs_six_retained
+#print axioms rank_eleven_six_eights_no_nine_two_highs_seven_retained
+#print axioms rank_eleven_six_eights_bare_degree_le_nine
+#print axioms rank_eleven_six_eights_grade_eight
 #print axioms rank_eleven_six_eights_no_bare_degree_ten
 #print axioms rank_eleven_six_eights_no_bare_degree_eleven
 #print axioms rank_eleven_six_eights_isolated_marked_budget
