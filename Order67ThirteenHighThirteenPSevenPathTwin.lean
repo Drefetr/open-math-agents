@@ -292,7 +292,7 @@ theorem path_two_first_kinds_impossible
 open Classical in
 /-- A selected isolate whose exterior pair equals that of the hub contradicts
 independence. -/
-private theorem path_selected_self_disjoint
+theorem path_selected_self_disjoint
     {u z : Fin 67} (huP : u ∈ eightTenHighs G H)
     (hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w)
     {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
