@@ -254,6 +254,124 @@ theorem rank_twelve_eleven_zero_no_eleven_width_six
     · have hCap := rank_twelve_eleven_zero_two_omitted_effective_cap c hH hSpokes huH hu11 hu0 hwH hwu hLeaf hI huI hwI
       omega
 
+open Classical in
+/-- When the exceptional high is selected and the hub omitted, the raw sum is
+at most 5n + 3t + 3. -/
+theorem rank_twelve_eleven_zero_exception_selected_raw_cap
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u w : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu0 : spokes G H u = 0)
+    (hwH : w ∈ H) (hLeaf : ∀ x ∈ H, x ≠ u → x ≠ w → Bare G u x)
+    (huI : u ∉ I) (hwI : w ∈ I) :
+    (∑ x ∈ I, bareDegree G x) ≤ 5 * I.card + 3 * (I ∩ H).card + 3 := by
+  classical
+  let S := I ∩ H
+  have hwS : w ∈ S := mem_inter.mpr ⟨hwI, hwH⟩
+  have hEach : ∀ x ∈ S, bareDegree G x ≤ 8 + (if x = w then 3 else 0) := by
+    intro x hx
+    have hxH := (mem_inter.mp hx).2
+    by_cases hxw : x = w
+    · subst x
+      have hb := rank_twelve_no_eight_bare_degree_le_eleven c hH hAlpha hSpokes hwH
+      simp only [ite_true]
+      omega
+    · have hxu : x ≠ u := fun e => huI (e ▸ (mem_inter.mp hx).1)
+      have h := rank_twelve_eleven_zero_neighbor_grade_le_eight c hH hAlpha hSpokes huH hu11 hu0 hxH
+        (hLeaf x hxH hxu hxw)
+      simp only [if_neg hxw, add_zero]
+      exact h
+  have hHigh := sum_le_sum hEach
+  rw [sum_add_distrib, sum_const, smul_eq_mul] at hHigh
+  have hIte : (∑ x ∈ S, (if x = w then 3 else 0 : ℕ)) = 3 := by simp [hwS]
+  rw [hIte] at hHigh
+  have hLow := sum_le_sum (s := I \ H) (fun x hx => c.lowGrade x (mem_sdiff.mp hx).2)
+  rw [sum_const, smul_eq_mul] at hLow
+  have hCards := card_sdiff_add_card_inter I H
+  change (I \ H).card + S.card = I.card at hCards
+  have hPart := sum_sdiff (f := fun x => bareDegree G x) (show I ∩ H ⊆ I from inter_subset_left)
+  rw [sdiff_inter_self_left] at hPart
+  change (∑ x ∈ I \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hPart
+  change (∑ x ∈ I, bareDegree G x) ≤ 5 * I.card + 3 * S.card + 3
+  omega
+
+open Classical in
+/-- An (11,0) hub excludes every independent ten-set with at most four highs
+and at least five total bare contacts to an omitted center. -/
+theorem rank_twelve_eleven_zero_no_ten_width_four_retaining_five
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu0 : spokes G H u = 0)
+    (hI : G.IsIndepSet I) (hI10 : I.card = 10) (hWidth : (I ∩ H).card ≤ 4)
+    (hvI : v ∉ I) (hRet : 5 ≤ bareContacts G I v) : False := by
+  obtain ⟨w, hwH, hwu, hwNot, hLeaf⟩ := rank_twelve_eleven_zero_unique_exceptional_high hH huH hu11 hu0
+  have hLocal : OrdinaryLocal G I := by
+    by_contra hNot
+    obtain ⟨J, hJ, hStep⟩ := exists_ordinary_enlargement_step hI hNot
+    have hJ11 : J.card = 11 := by rw [hStep.size, hI10]
+    have hChain : EnlargementChain I J 1 := .step hStep.size hStep.lost (.refl J)
+    have hWidthJ := enlargement_chain_high_count (H := H) hChain
+    exact rank_twelve_eleven_zero_no_eleven_width_six c hH hAlpha hSpokes huH hu11 hu0 hJ hJ11 (by omega)
+  have hFloor : 63 ≤ effective G I := effective_floor_at_local_ten c.fourFree c.no14 hI hLocal hI10
+  have hEx : 3 ≤ ∑ x ∈ univ \ I, (bareContacts G I x - 2) := by
+    have h := single_le_sum (s := univ \ I) (f := fun x => bareContacts G I x - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvI⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
+  by_cases huI : u ∈ I
+  · have hSmall := rank_twelve_eleven_zero_containing_set_width_le_two hH huH hu11 hu0 hI huI
+    have hUpper := independent_bare_sum_high_low_cap c.lowGrade (I := I) (r := 11)
+      (fun x hx => rank_twelve_no_eight_bare_degree_le_eleven c hH hAlpha hSpokes (mem_inter.mp hx).2)
+    have hCards := card_sdiff_add_card_inter I H
+    omega
+  · by_cases hwI : w ∈ I
+    · have hCap := rank_twelve_eleven_zero_exception_selected_effective_cap c hSpokes huH hwH hwu hLeaf hI huI hwI
+      have hwCap := rank_twelve_no_eight_bare_degree_le_eleven c hH hAlpha hSpokes hwH
+      have hRawCap := rank_twelve_eleven_zero_exception_selected_raw_cap c hH hAlpha hSpokes huH hu11 hu0 hwH hLeaf huI hwI
+      omega
+    · have hCap := rank_twelve_eleven_zero_two_omitted_effective_cap c hH hSpokes huH hu11 hu0 hwH hwu hLeaf hI huI hwI
+      omega
+
+open Classical in
+/-- An (11,0) hub excludes any independent nine-set with at most two highs
+that retains eight total bare contacts to an omitted center. -/
+theorem rank_twelve_eleven_zero_no_nine_width_two_retaining_eight
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu0 : spokes G H u = 0)
+    (hI : G.IsIndepSet I) (hI9 : I.card = 9) (hWidth : (I ∩ H).card ≤ 2)
+    (hvI : v ∉ I) (hRet : 8 ≤ bareContacts G I v) : False := by
+  have hLocal : OrdinaryLocal G I := by
+    by_contra hNot
+    obtain ⟨J, hJ, hStep⟩ := exists_ordinary_enlargement_step hI hNot
+    have hJ10 : J.card = 10 := by rw [hStep.size, hI9]
+    have hDrop := TwelveHighUpper.low_contacts_drop_at_most_one (H := ∅) v hStep
+    simp only [sdiff_empty] at hDrop
+    have hJRet : 5 ≤ bareContacts G J v := by omega
+    have hvJ := TwelveHighUpper.omitted_of_positive_low_contacts (H := ∅) hJ
+      (by simpa only [sdiff_empty] using (show 0 < bareContacts G J v by omega))
+    have hChain : EnlargementChain I J 1 := .step hStep.size hStep.lost (.refl J)
+    have hJWidth := enlargement_chain_high_count (H := H) hChain
+    exact rank_twelve_eleven_zero_no_ten_width_four_retaining_five c hH hAlpha hSpokes
+      huH hu11 hu0 hJ hJ10 (by omega) hvJ hJRet
+  have hFloor : 52 ≤ effective G I := effective_floor_at_local_nine c.fourFree c.no14 hI hLocal hI9
+  have hEx : 6 ≤ ∑ x ∈ univ \ I, (bareContacts G I x - 2) := by
+    have h := single_le_sum (s := univ \ I) (f := fun x => bareContacts G I x - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvI⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
+  have hUpper := independent_bare_sum_high_low_cap c.lowGrade (I := I) (r := 11)
+    (fun x hx => rank_twelve_no_eight_bare_degree_le_eleven c hH hAlpha hSpokes (mem_inter.mp hx).2)
+  have hCards := card_sdiff_add_card_inter I H
+  omega
+
+#print axioms rank_twelve_eleven_zero_no_nine_width_two_retaining_eight
+#print axioms rank_twelve_eleven_zero_no_ten_width_four_retaining_five
+#print axioms rank_twelve_eleven_zero_exception_selected_raw_cap
 #print axioms rank_twelve_eleven_zero_maximum_width_ge_ten
 #print axioms rank_twelve_eleven_zero_no_eleven_width_six
 #print axioms rank_twelve_eleven_zero_exception_selected_effective_cap
