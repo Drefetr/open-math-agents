@@ -89,8 +89,8 @@ theorem thirteen_ten_mge3_sum44_selected_delta_ge_eight
     simpa [Finset.sum_const, smul_eq_mul, hcard] using hs
   have hsplit := Finset.sum_erase_add (K ∩ H) (fun x => 7 - spokes G H x) hw
   have hwterm : 7 - spokes G H w = 0 := by rw [hw7]
-  rw [← hsplit, hwterm] at hrest
-  omega
+  rw [← hsplit, hwterm]
+  exact hrest
 
 #print axioms thirteen_ten_mge3_sum44_selected_delta_ge_eight
 
