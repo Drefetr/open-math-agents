@@ -1,4 +1,5 @@
 import Order67PEmptySevenMixedIsolateTerminal
+import Order67PEmptyEightMixedZeroPairTerminalShape
 
 /-! Terminal shapes when all six centers have one hub leaf. -/
 
@@ -102,4 +103,40 @@ theorem noP_seven_mixed_isolate_all_single_terminal
       Or.inr ⟨h5,a,b,hab,hAB,by omega,by omega,hSat⟩⟩
 
 #print axioms noP_seven_mixed_isolate_all_single_terminal
+
+
+open Classical in
+/-- At full capacity each discarded low that meets the isolate also meets another hub. -/
+theorem six_hubs_through_three_discarded_lows
+    {G : SimpleGraph (Fin 67)} {L C : Finset (Fin 67)} {z : Fin 67}
+    (hL : L.card = 6) (hC : C.card = 3) (hz : z ∈ L)
+    (hEach : ∀ x ∈ L, 0 < bareContacts G C x)
+    (hCap : ∀ y ∈ C, bareContacts G L y ≤ 2) :
+    ∃ y ∈ C, ∃ v ∈ L.erase z, Bare G z y ∧ Bare G y v := by
+  have hLower : 6 ≤ ∑ x ∈ L, bareContacts G C x := by
+    calc
+      6 = ∑ x ∈ L, (1 : ℕ) := by simp [hL]
+      _ ≤ ∑ x ∈ L, bareContacts G C x := sum_le_sum fun x hx => hEach x hx
+  rw [sum_bareContacts_comm] at hLower
+  obtain ⟨y,hy⟩ := card_pos.mp (hEach z hz)
+  obtain ⟨hyC,hzy⟩ := mem_filter.mp hy
+  have hRest : (∑ x ∈ C.erase y, bareContacts G L x) ≤ 4 := by
+    calc
+      _ ≤ ∑ x ∈ C.erase y, (2 : ℕ) := sum_le_sum fun x hx => hCap x (mem_erase.mp hx).2
+      _ = 4 := by rw [sum_const,card_erase_of_mem hyC,hC]; decide
+  have hSum := sum_erase_add C (fun x => bareContacts G L x) hyC
+  have hy2 : bareContacts G L y = 2 := by have := hCap y hyC; omega
+  have hyz : Bare G y z := ⟨hzy.1.symm,fun ⟨w,hwy,hwz⟩ => hzy.2 ⟨w,hwz,hwy⟩⟩
+  let N := L.filter (Bare G y)
+  have hzN : z ∈ N := mem_filter.mpr ⟨hz,hyz⟩
+  have hPos : 0 < (N.erase z).card := by
+    rw [card_erase_of_mem hzN]
+    change 0 < bareContacts G L y - 1
+    omega
+  obtain ⟨v,hv⟩ := card_pos.mp hPos
+  obtain ⟨hvz,hvN⟩ := mem_erase.mp hv
+  obtain ⟨hvL,hyv⟩ := mem_filter.mp hvN
+  exact ⟨y,hyC,v,mem_erase.mpr ⟨hvz,hvL⟩,hzy,hyv⟩
+
+#print axioms six_hubs_through_three_discarded_lows
 end Erdos151.Order67.ThirteenHighThirteen
