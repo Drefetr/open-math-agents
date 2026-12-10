@@ -87,7 +87,6 @@ theorem noP_eight_mixed_nine_seven_pure_of_low_triple
   have hWidth := enlargement_chain_high_count (H := H) hChain
   have hRankEq : J.card = 10 + m := by omega
   have hWidth' : (J ∩ H).card ≤ 3 + 2 * m := by
-    change (J ∩ H).card ≤ _
     omega
   have hRetain : 7 ≤ bareContacts G (J \ H) u + m := by
     have hPart := card_sdiff_add_card_inter (B \ H) J
