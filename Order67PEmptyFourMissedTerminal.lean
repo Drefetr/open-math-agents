@@ -1,3 +1,4 @@
+import Order67PEmptyFourWidthSixImpossible
 import Order67PEmptyFourRawBudget
 import Order67PEmptyFourTenSevenTerminal
 
@@ -104,4 +105,41 @@ theorem noP_four_missed_high_terminal
     omega
 
 #print axioms noP_four_missed_high_terminal
+open Classical in
+theorem noP_four_missed_high_exact_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 4)
+    {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8) (hv : v ∈ H)
+    (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
+    let U := H.filter fun y => spokes G H y = 8
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧ u ∉ J ∧
+      ((J.card = 11 ∧ (J ∩ H).card = 5 ∧ bareContacts G (J \ H) u = 6 ∧
+        (if Bare G u v then 79 else 78) ≤ (∑ x ∈ J, bareDegree G x) ∧
+        (∑ x ∈ J ∩ H, (7 - spokes G H x)) + 2 ≤ 2 * (J ∩ U).card) ∨
+      (J.card = 12 ∧ (J ∩ H).card = 7 ∧
+        bareContacts G (J \ H) u = 5 ∧ (J ∩ U).card = 3 ∧
+        (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
+        (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) = 0)) := by
+  intro U
+  obtain ⟨J,hJ,hLoc,hvJ,huJ,h⟩ :=
+    noP_four_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount hu hu8 hv hMiss
+  refine ⟨J,hJ,hLoc,hvJ,huJ,?_⟩
+  rcases h with h | ⟨hn,ht6,ht7,hr,hk,hD⟩
+  · exact Or.inl h
+  · change (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
+      (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) = 0 at hD
+    have hd : (∑ x ∈ J ∩ H, (7 - spokes G H x)) = 0 := by omega
+    have hS : (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y -
+      (if y ∈ U then 1 else 0))) = 0 := by omega
+    have ht : (J ∩ H).card = 7 := by
+      by_contra he
+      exact noP_four_width_six_impossible hG hNo14 hH hLow hSpokes hAlpha hP hCount hu hu8
+        hJ huJ hn hLoc (by omega) hr.ge hd hk hS
+    exact Or.inr ⟨hn,ht,hr,hk,hD⟩
+
+#print axioms noP_four_missed_high_exact_terminal
 end Erdos151.Order67.ThirteenHighThirteen
