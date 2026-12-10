@@ -92,19 +92,21 @@ theorem noP_raw_upper_from_grade_bounds
   exact ⟨hRawSoft,hRawHard⟩
 
 open Classical in
-theorem noP_six_eighter_no_eleven_six
+theorem noP_six_eighter_no_large_grade_with_sum_seventeen
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
     (hCount : (H.filter (fun y => spokes G H y = 8)).card = 6)
-    {u : Fin 67} (hu : u ∈ H) (hu6 : spokes G H u = 6) :
-    bareDegree G u ≠ 11 := by
-  intro hu11
+    {u : Fin 67} (hu : u ∈ H)
+    (hGrade : bareDegree G u = 11 ∨ bareDegree G u = 12)
+    (hSum : bareDegree G u + spokes G H u = 17) :
+    False := by
+  have hu11 : 11 ≤ bareDegree G u := by omega
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
-  have hA11 : A.card = 11 := (bare_row_card u).trans hu11
+  have hA : A.card = bareDegree G u := bare_row_card u
   have hCut := (bare_row_cut (G := G) (H := H) u).1
   change (A ∩ H).card + spokes G H u = bareDegree G u at hCut
   obtain ⟨J,m,hJ,hLocal,hChain⟩ := exists_ordinary_local_after_enlargements (bare_row_independent (G := G) u)
@@ -117,11 +119,11 @@ theorem noP_six_eighter_no_eleven_six
   let δ := ∑ x ∈ S, (7 - spokes G H x)
   have hTop := hJ.card_le_indepNum.trans_eq hAlpha
   have hWidth := enlargement_chain_high_count (H := H) hChain
-  have hSL : S.card ≤ 5 + 2 * m := by change (J ∩ H).card ≤ _; omega
-  have hR : 6 ≤ r + m := by
+  have hSL : S.card + spokes G H u ≤ bareDegree G u + 2 * m := by change (J ∩ H).card + spokes G H u ≤ _; omega
+  have hR : spokes G H u ≤ r + m := by
     let C := A \ H
     have hPart := card_sdiff_add_card_inter A H
-    have hC6 : C.card = 6 := by change (A \ H).card = 6; omega
+    have hC : C.card = spokes G H u := by change (A \ H).card = _; omega
     have hLoss : (C \ J).card ≤ m :=
       (card_le_card (sdiff_subset_sdiff_left J (sdiff_subset : C ⊆ A))).trans hLost
     have hPartC := card_sdiff_add_card_inter C J
@@ -132,7 +134,7 @@ theorem noP_six_eighter_no_eleven_six
       exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨hxJ,hxH⟩,(mem_filter.mp hxA).2⟩
     have hLe : (C ∩ J).card ≤ r := card_le_card hSub
     omega
-  have hAllR : 11 ≤ bareContacts G J u + m := by
+  have hAllR : bareDegree G u ≤ bareContacts G J u + m := by
     have hPart := card_sdiff_add_card_inter A J
     have hSub : A ∩ J ⊆ J.filter (Bare G u) := by
       intro x hx
@@ -155,7 +157,7 @@ theorem noP_six_eighter_no_eleven_six
     hG hNo14 hH hLow hSpokes hAlpha hP
   change B + k ≤ 5 * J.card + 5 * S.card + δ at hRawSoft
   change B + 3 * k ≤ 5 * J.card + 7 * S.card at hRawHard
-  change S.card ≤ 5 + 2 * m at hSL
+
   have hRank : J.card = 11 ∨ J.card = 12 ∨ J.card = 13 := by omega
   rcases hRank with h | h | h
   · have hf := effective_floor_at_local_eleven hG hNo14 hJ hLocal h
@@ -171,6 +173,35 @@ theorem noP_six_eighter_no_eleven_six
     have hm := hMark 95 hf
     omega
 
+open Classical in
+theorem noP_six_eighter_no_eleven_six
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 6)
+    {u : Fin 67} (hu : u ∈ H) (hu6 : spokes G H u = 6) :
+    bareDegree G u ≠ 11 := fun hb =>
+  noP_six_eighter_no_large_grade_with_sum_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
+    hCount hu (Or.inl hb) (by omega)
+
+open Classical in
+theorem noP_six_eighter_grade_twelve_spokes_le_four
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 6)
+    {u : Fin 67} (hu : u ∈ H) (hb : bareDegree G u = 12) :
+    spokes G H u ≤ 4 := by
+  have h17 := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP hu
+  by_contra! h
+  exact noP_six_eighter_no_large_grade_with_sum_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
+    hCount hu (Or.inr hb) (by omega)
+
 #print axioms noP_remaining_eight_spoke_hub_counts
 #print axioms noP_six_eighter_no_eleven_six
+#print axioms noP_six_eighter_grade_twelve_spokes_le_four
 end Erdos151.Order67.ThirteenHighThirteen
