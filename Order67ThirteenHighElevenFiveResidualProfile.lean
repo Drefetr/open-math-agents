@@ -72,10 +72,10 @@ theorem rank_eleven_five_eights_total_grade_spoke_sum_le_two_hundred
     calc
       _ ≤ ∑ x ∈ H \ U, (15 : ℕ) := sum_le_sum hOuterEach
       _ = 120 := by simp [hOuterCard]
-  have hSplit : (∑ x ∈ H \ U, f x) + ∑ x ∈ H ∩ U, f x = ∑ x ∈ H, f x :=
+  have hSplit : (∑ x ∈ H \ U, f x) + ∑ x ∈ U, f x = ∑ x ∈ H, f x :=
     sum_sdiff (f := f) hUsub
   have hTotal : (∑ x ∈ H, f x) ≤ 200 := by
-    rw [← hSplit, inter_eq_right.mpr hUsub, hUsum]
+    rw [← hSplit, hUsum]
     omega
   simpa [f] using hTotal
 

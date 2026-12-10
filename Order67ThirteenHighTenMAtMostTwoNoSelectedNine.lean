@@ -50,22 +50,17 @@ theorem thirteen_ten_mle2_no_selected_all_nine_implies_m_le_one
     have hxH := (mem_inter.mp hxT).2
     have hzb := thirteen_ten_seven_spoke_grade_le_eight hG hNo14 hAlpha hLow hB hzH hz7
     have hx9 := hAllNine x hxT
-    have hsplit := bare_grade_spoke_split (G := G) (H := H) z
+    have hs := bare_grade_spoke_split (G := G) (H := H) z
     by_cases hz8 : bareDegree G z = 8
     · exact thirteen_ten_grade_eight_mate_impossible
         hG hNo14 hAlpha hLow hB hH hzH hxH hz7 hz8 hzx hx9
     · have hz7b : bareDegree G z = 7 := by omega
-      have hzContacts : bareContacts G H z = 0 := by
-        have hs := bare_grade_spoke_split (G := G) (H := H) z
-        omega
       have hTsub : T.filter (Bare G z) ⊆ H.filter (Bare G z) := by
         intro y hy
         exact mem_filter.mpr ⟨(mem_inter.mp (mem_filter.mp hy).1).2, (mem_filter.mp hy).2⟩
       have hcard : (T.filter (Bare G z)).card ≤ (H.filter (Bare G z)).card := card_le_card hTsub
-      have hHzero : (H.filter (Bare G z)).card = 0 := by
-        simpa [bareContacts] using hzContacts
-      have hzero : (T.filter (Bare G z)).card = 0 := by omega
-      exact (Nat.ne_of_gt hpos') hzero
+      have hContact : bareContacts G T z ≤ bareContacts G H z := by simpa [bareContacts] using hcard
+      omega
   have hEach : ∀ z ∈ M, 2 ≤ 2 - bareContacts G T z := by
     intro z hz
     rw [hZero z hz]
