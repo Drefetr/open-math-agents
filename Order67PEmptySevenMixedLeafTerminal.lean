@@ -9,7 +9,7 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_seven_bare_mixed_leaf_terminal
+theorem noP_seven_bare_mixed_leaf_terminal_with_isolate_deficit
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -31,7 +31,10 @@ theorem noP_seven_bare_mixed_leaf_terminal
       ((J ∩ U).card = 5 ∨ (J ∩ U).card = 6) ∧ Z.card ≤ 1 ∧
       ((J ∩ U).card = 5 → (∑ x ∈ J, bareDegree G x) ≤
         88 + ∑ x ∈ J ∩ H, (7 - spokes G H x)) ∧
-      (Z.Nonempty → (∑ x ∈ J, bareDegree G x) = 88) := by
+      (Z.Nonempty → (∑ x ∈ J, bareDegree G x) = 88) ∧
+      ((J ∩ U).card = 5 → Z.Nonempty →
+        (∑ x ∈ J ∩ H, (7 - spokes G H x)) = (J ∩ Z).card) ∧
+      ((J ∩ U).card = 6 → Z ⊆ J) := by
   let U := H.filter fun y => spokes G H y = 8
   let Z := U.filter (fun y => bareContacts G H y = 0)
   obtain ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack⟩ :=
@@ -172,7 +175,7 @@ theorem noP_seven_bare_mixed_leaf_terminal
       omega
     · rw [if_neg (by omega : K.card ≠ 5)] at hRawCap
       omega
-  refine ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack9,h88,h89,hKcases,hOne,?_,?_⟩
+  refine ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack9,h88,h89,hKcases,hOne,?_,?_,?_,?_⟩
   · intro hk5
     change K.card = 5 at hk5
     rw [if_pos hk5] at hRawCap
@@ -187,6 +190,50 @@ theorem noP_seven_bare_mixed_leaf_terminal
       omega
     · rw [if_neg (by omega : K.card ≠ 5)] at hRawCap
       omega
+  · intro hk5 hZpos
+    change K.card = 5 at hk5
+    change Z.Nonempty at hZpos
+    have hZcard := card_pos.mpr hZpos
+    rw [if_pos hk5] at hRawCap
+    change δ = (J ∩ Z).card
+    omega
+  · intro hk6
+    change K.card = 6 at hk6
+    change Z ⊆ J
+    apply sdiff_eq_empty_iff_subset.mp
+    apply card_eq_zero.mp
+    omega
+
+#print axioms noP_seven_bare_mixed_leaf_terminal_with_isolate_deficit
+
+open Classical in
+theorem noP_seven_bare_mixed_leaf_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 7)
+    {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (hv : v ∈ H) (hv8 : spokes G H v ≠ 8) (huv : Bare G u v) :
+    let U := H.filter fun y => spokes G H y = 8
+    let Z := U.filter (fun y => bareContacts G H y = 0)
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧ u ∉ J ∧
+      J.card = 12 ∧ (J ∩ H).card = 7 ∧ bareContacts G (J \ H) u = 5 ∧
+      (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
+        (∑ y ∈ (H \ J).erase u,
+          (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + 9 ≤
+        2 * (J ∩ U).card ∧
+      88 ≤ (∑ x ∈ J, bareDegree G x) ∧
+      (∑ x ∈ J, bareDegree G x) ≤ 89 ∧
+      ((J ∩ U).card = 5 ∨ (J ∩ U).card = 6) ∧ Z.card ≤ 1 ∧
+      ((J ∩ U).card = 5 → (∑ x ∈ J, bareDegree G x) ≤
+        88 + ∑ x ∈ J ∩ H, (7 - spokes G H x)) ∧
+      (Z.Nonempty → (∑ x ∈ J, bareDegree G x) = 88) := by
+  obtain ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hZ,hDef,hIso,_,_⟩ :=
+    noP_seven_bare_mixed_leaf_terminal_with_isolate_deficit hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount hu hu8 hv hv8 huv
+  exact ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hZ,hDef,hIso⟩
 
 #print axioms noP_seven_bare_mixed_leaf_terminal
 
