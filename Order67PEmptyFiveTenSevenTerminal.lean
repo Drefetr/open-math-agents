@@ -11,7 +11,7 @@ open TwelveHighUpper (eightTenHighs effective_add_center_excess_le_raw
   bare_row_card bare_row_independent omitted_of_positive_low_contacts)
 
 open Classical in
-theorem noP_five_ten_seven_terminal
+theorem noP_five_ten_seven_terminal_with_local
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -20,7 +20,7 @@ theorem noP_five_ten_seven_terminal
     (hCount : (H.filter (fun y => spokes G H y = 8)).card = 5)
     {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7)
     (hb : bareDegree G u = 10) :
-    ∃ (J : Finset (Fin 67)) (m : ℕ), G.IsIndepSet J ∧
+    ∃ (J : Finset (Fin 67)) (m : ℕ), G.IsIndepSet J ∧ OrdinaryLocal G J ∧
       EnlargementChain (bareRow G u) J m ∧ J.card = 12 ∧ (J ∩ H).card = 7 ∧
       ((J ∩ H.filter (fun y => spokes G H y = 8)).card = 4 ∨
         (J ∩ H.filter (fun y => spokes G H y = 8)).card = 5) ∧
@@ -140,7 +140,7 @@ theorem noP_five_ten_seven_terminal
       (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) ≤
       5 * J.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * k at hFull
     simp only [hu7,show (7 : ℕ) ≠ 8 by decide,if_false] at hFull
-    refine ⟨J,m,hJ,hChain,h,ht,hk,hr,hbJ,hKeep,?_⟩
+    refine ⟨J,m,hJ,hLocal,hChain,h,ht,hk,hr,hbJ,hKeep,?_⟩
     change δ + bareRemainingExcess G H J u +
       (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) +
       8 ≤ 2 * k
@@ -149,5 +149,30 @@ theorem noP_five_ten_seven_terminal
     have hm := hMark 95 hf
     omega
 
+open Classical in
+theorem noP_five_ten_seven_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 5)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7)
+    (hb : bareDegree G u = 10) :
+    ∃ (J : Finset (Fin 67)) (m : ℕ), G.IsIndepSet J ∧
+      EnlargementChain (bareRow G u) J m ∧ J.card = 12 ∧ (J ∩ H).card = 7 ∧
+      ((J ∩ H.filter (fun y => spokes G H y = 8)).card = 4 ∨
+        (J ∩ H.filter (fun y => spokes G H y = 8)).card = 5) ∧
+      bareContacts G (J \ H) u = 5 ∧ 90 ≤ (∑ x ∈ J, bareDegree G x) ∧
+      (bareRow G u ∩ H ⊆ J) ∧
+      ((∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
+        (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y -
+          (if y ∈ H.filter (fun z => spokes G H z = 8) then 1 else 0))) + 8 ≤
+        2 * (J ∩ H.filter (fun y => spokes G H y = 8)).card) := by
+  obtain ⟨J,m,hJ,_hLocal,hChain,hSize,hWidth,hk,hRet,hRaw,hKeep,hSlack⟩ :=
+    noP_five_ten_seven_terminal_with_local hG hNo14 hH hLow hSpokes hAlpha hP hCount hu hu7 hb
+  exact ⟨J,m,hJ,hChain,hSize,hWidth,hk,hRet,hRaw,hKeep,hSlack⟩
+
+#print axioms noP_five_ten_seven_terminal_with_local
 #print axioms noP_five_ten_seven_terminal
 end Erdos151.Order67.ThirteenHighThirteen
