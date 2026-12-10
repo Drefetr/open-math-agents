@@ -264,6 +264,32 @@ theorem noP_ten_eight_spoke_low_purity
     hG hNo14 hH hLow hSpokes hAlpha hP hAind hA9 hALow huH hu8 (by omega) hRet
   omega
 
+open Classical in
+/-- In the remaining a=9 equality profile, all outsider excess is at the
+centre, so every other outsider has at most two bare contacts. -/
+theorem noP_purity_survivor_other_outsider_cap
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u z : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅) (hI : G.IsIndepSet I)
+    (huH : u ∈ H) (hu8 : spokes G H u = 8) (huI : u ∉ I)
+    (hA : 9 ≤ (H.filter fun x => spokes G H x = 8).card)
+    (hSize : I.card = 13) (hWidth : (I ∩ H).card ≤ 8)
+    (hRet : 4 ≤ bareContacts G (I \ H) u)
+    (hzI : z ∉ I) (hzu : z ≠ u) : bareContacts G I z ≤ 2 := by
+  have hS := noP_low_purity_maximum_successor_survivor hG hNo14 hH hLow hSpokes hAlpha hP
+    hI huH hu8 huI hA hSize hWidth hRet
+  have hCenter : bareContacts G I u = 4 := hS.2.2.2.2.1
+  have hEff : effective G I = 95 := hS.2.2.2.2.2.2.1
+  have hRaw : (∑ v ∈ I, bareDegree G v) = 97 := hS.2.2.2.2.2.2.2
+  have hSplit := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ v ∈ I, bareDegree G v) = effective G I +
+    ∑ v ∈ univ \ I, (bareContacts G I v - 2) at hSplit
+  have hEx : (∑ v ∈ univ \ I, (bareContacts G I v - 2)) = bareContacts G I u - 2 := by omega
+  exact bareContacts_le_two_of_concentrated_excess huI hzI hzu hEx
+
+#print axioms noP_purity_survivor_other_outsider_cap
 #print axioms noP_ten_eight_spoke_low_purity
 #print axioms noP_low_nine_retaining_eight_terminal
 #print axioms noP_low_purity_maximum_successor_survivor
