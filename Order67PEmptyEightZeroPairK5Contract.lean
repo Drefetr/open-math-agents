@@ -74,4 +74,106 @@ theorem zero_pair_nonbare_single_centers_k5_row_excluded
 
 #print axioms zero_pair_nonbare_single_centers_k5_row_excluded
 
+open Classical in
+theorem zero_pair_k5_omitted_hub_has_selected_nonhub_parent
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {x z : Fin 67}
+    (hJ : G.IsIndepSet J) (hxOmit : x ∉ J)
+    (hNoPair : ∀ u ∈ H.filter (fun y => spokes G H y = 8),
+      ∀ v ∈ H.filter (fun y => spokes G H y = 8), u ≠ v → ¬ Bare G u v)
+    (hk5 : (J ∩ H.filter (fun y => spokes G H y = 8)).card = 5)
+    (hSlack : (∑ y ∈ J ∩ H, (7 - spokes G H y)) +
+        bareRemainingExcess G H J x +
+        (∑ y ∈ (H \ J).erase x,
+          (2 - bareContacts G (J ∩ H) y -
+            (if y ∈ H.filter (fun w => spokes G H w = 8) then 1 else 0))) + 10 ≤
+        2 * (J ∩ H.filter (fun y => spokes G H y = 8)).card)
+    (hzU : z ∈ H.filter (fun y => spokes G H y = 8))
+    (hzOmit : z ∉ J) (hzNeX : z ≠ x) :
+    ∃ c, c ∈ J ∩ H ∧ c ∉ H.filter (fun y => spokes G H y = 8) ∧ Bare G c z := by
+  let U := H.filter fun y => spokes G H y = 8
+  let S := J ∩ H
+  let W := (H \ J).erase x
+  let shortage (y : Fin 67) :=
+    2 - bareContacts G S y - (if y ∈ U then 1 else 0)
+  have hSumZero : (∑ y ∈ W, shortage y) = 0 := by
+    have hs := hSlack
+    change (∑ y ∈ S, (7 - spokes G H y)) + bareRemainingExcess G H J x +
+      (∑ y ∈ W, shortage y) + 10 ≤ 2 * (J ∩ U).card at hs
+    rw [hk5] at hs
+    omega
+  have hzW : z ∈ W := by
+    refine mem_erase.mpr ⟨?_, mem_sdiff.mpr ⟨(mem_filter.mp hzU).1, hzOmit⟩⟩
+    intro heq
+    exact hzNeX heq
+  have hzShort : shortage z = 0 := by
+    have hle := Finset.single_le_sum (fun y hy => Nat.zero_le (shortage y)) hzW
+    omega
+  have hzContactPos : 0 < bareContacts G S z := by
+    by_contra hnot
+    have hc0 : bareContacts G S z = 0 := Nat.eq_zero_of_not_pos hnot
+    have hzU' : z ∈ U := by simpa [U] using hzU
+    have h := hzShort
+    simp [shortage, hzU', hc0] at h
+  have hContactSet : 0 < (S.filter (Bare G z)).card := by
+    simpa [bareContacts] using hzContactPos
+  obtain ⟨c, hcS⟩ := Finset.card_pos.mp hContactSet
+  have hcJ : c ∈ J := (mem_inter.mp (mem_filter.mp hcS).1).1
+  have hcH : c ∈ H := (mem_inter.mp (mem_filter.mp hcS).1).2
+  have hczBare : Bare G c z := by
+    exact ⟨(mem_filter.mp hcS).2.1.symm, by
+      rintro ⟨w, hwc, hwz⟩
+      exact (mem_filter.mp hcS).2.2 ⟨w, hwz, hwc⟩⟩
+  have hcNotU : c ∉ U := by
+    intro hcU
+    have hczNe : c ≠ z := by
+      intro heq
+      exact hzOmit (heq ▸ hcJ)
+    exact hNoPair c hcU z hzU hczNe hczBare
+  exact ⟨c, mem_inter.mpr ⟨hcJ, hcH⟩, hcNotU, hczBare⟩
+
+#print axioms zero_pair_k5_omitted_hub_has_selected_nonhub_parent
+
+open Classical in
+theorem zero_pair_k5_omitted_hub_forces_its_parent_selected
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {x z p : Fin 67}
+    (hJ : G.IsIndepSet J) (hxOmit : x ∉ J)
+    (hNoPair : ∀ u ∈ H.filter (fun y => spokes G H y = 8),
+      ∀ v ∈ H.filter (fun y => spokes G H y = 8), u ≠ v → ¬ Bare G u v)
+    (hOne : bareContacts G H z = 1)
+    (hk5 : (J ∩ H.filter (fun y => spokes G H y = 8)).card = 5)
+    (hSlack : (∑ y ∈ J ∩ H, (7 - spokes G H y)) +
+        bareRemainingExcess G H J x +
+        (∑ y ∈ (H \ J).erase x,
+          (2 - bareContacts G (J ∩ H) y -
+            (if y ∈ H.filter (fun w => spokes G H w = 8) then 1 else 0))) + 10 ≤
+        2 * (J ∩ H.filter (fun y => spokes G H y = 8)).card)
+    (hzU : z ∈ H.filter (fun y => spokes G H y = 8))
+    (hzOmit : z ∉ J) (hzNeX : z ≠ x)
+    (hpH : p ∈ H) (hpNotU : p ∉ H.filter (fun y => spokes G H y = 8))
+    (hpz : Bare G p z) : p ∈ J := by
+  obtain ⟨c, hcS, hcNotU, hcz⟩ := zero_pair_k5_omitted_hub_has_selected_nonhub_parent
+    hJ hxOmit hNoPair hk5 hSlack hzU hzOmit hzNeX
+  have hUnique : c = p := by
+    by_contra hcp
+    have hBareSymm {u v : Fin 67} (h : Bare G u v) : Bare G v u :=
+      ⟨h.1.symm, by rintro ⟨w, hwv, hwu⟩; exact h.2 ⟨w, hwu, hwv⟩⟩
+    have hpBare : Bare G z p := hBareSymm hpz
+    have hcBare : Bare G z c := hBareSymm hcz
+    have hpH' : p ∈ H := hpH
+    have hcH : c ∈ H := (mem_inter.mp hcS).2
+    have hSub : ({p, c} : Finset (Fin 67)) ⊆ H.filter (Bare G z) := by
+      intro y hy
+      simp only [mem_insert, mem_singleton] at hy
+      rcases hy with rfl | rfl
+      · exact mem_filter.mpr ⟨hpH', hpBare⟩
+      · exact mem_filter.mpr ⟨hcH, hcBare⟩
+    have hPair : ({p, c} : Finset (Fin 67)).card = 2 := by simp [Ne.symm hcp]
+    have hLe := card_le_card hSub
+    change ({p, c} : Finset (Fin 67)).card ≤ bareContacts G H z at hLe
+    rw [hOne, hPair] at hLe
+    omega
+  exact hUnique ▸ (mem_inter.mp hcS).1
+
+#print axioms zero_pair_k5_omitted_hub_forces_its_parent_selected
+
 end Erdos151.Order67.ThirteenHighThirteen
