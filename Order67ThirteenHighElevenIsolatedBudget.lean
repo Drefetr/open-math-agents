@@ -13,9 +13,9 @@ noncomputable def sevenDeficit (G : SimpleGraph (Fin 67)) (H I : Finset (Fin 67)
   ∑ v ∈ I ∩ H, (7 - spokes G H v)
 theorem isolates_subset : isolates G H ⊆ H := filter_subset _ _
 open Classical in
-theorem rank_eleven_six_eights_isolated_marked_budget (c : ManyHigh.Context G H)
-    (hH : H.card = 13) (hAlpha : G.indepNum = 11)
-    (hMany : 6 ≤ (isolates G H).card) {I : Finset (Fin 67)} {u : Fin 67}
+theorem rank_eleven_isolated_marked_budget (c : ManyHigh.Context G H)
+    (hH : H.card = 13)
+    (hIso : ∀ v ∈ isolates G H, ∀ w ∈ H, ¬ G.Adj v w) {I : Finset (Fin 67)} {u : Fin 67}
     (hI : G.IsIndepSet I) (hu : u ∈ H \ I) :
     effective G I + bareContacts G (I \ H) u + sevenDeficit G H I + 2 * (isolates G H).card ≤
       5 * I.card + 26 + 3 * (I ∩ isolates G H).card +
@@ -44,9 +44,8 @@ theorem rank_eleven_six_eights_isolated_marked_budget (c : ManyHigh.Context G H)
     change (S.filter (Bare G v)).card = 0
     rw [card_eq_zero]
     exact eq_empty_iff_forall_notMem.mpr fun w hw =>
-      rank_eleven_six_eights_ordinary_high_isolation c hH hAlpha
-        (mem_filter.mp (mem_inter.mp hv).2).1 (mem_filter.mp (mem_inter.mp hv).2).2
-        (mem_inter.mp (mem_filter.mp hw).1).2 hMany (mem_filter.mp hw).2.1
+      hIso v (mem_inter.mp hv).2 w
+        (mem_inter.mp (mem_filter.mp hw).1).2 (mem_filter.mp hw).2.1
   have hLoss := sum_le_sum (s := U ∩ A) (f := fun _ => 2)
     (g := fun v => 2 - bareContacts G S v) (fun v hv => by simp [hNone v hv])
   rw [sum_const, smul_eq_mul] at hLoss
@@ -73,6 +72,18 @@ theorem rank_eleven_six_eights_isolated_marked_budget (c : ManyHigh.Context G H)
     rw [erase_eq_of_notMem hNot] at hCharge
     rw [if_neg huA]
     omega
+
+open Classical in
+theorem rank_eleven_six_eights_isolated_marked_budget (c : ManyHigh.Context G H)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : 6 ≤ (isolates G H).card) {I : Finset (Fin 67)} {u : Fin 67}
+    (hI : G.IsIndepSet I) (hu : u ∈ H \ I) :
+    effective G I + bareContacts G (I \ H) u + sevenDeficit G H I + 2 * (isolates G H).card ≤
+      5 * I.card + 26 + 3 * (I ∩ isolates G H).card +
+        (if u ∈ isolates G H then 2 else 0) :=
+  rank_eleven_isolated_marked_budget c hH
+    (fun v hv w hw => rank_eleven_six_eights_ordinary_high_isolation c hH hAlpha
+      (mem_filter.mp hv).1 (mem_filter.mp hv).2 hw hMany) hI hu
 
 open Classical in
 /-- Six isolated eight-spoke highs exclude bare degree eleven. -/
