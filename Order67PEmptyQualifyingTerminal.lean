@@ -12,7 +12,7 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs effective_add_center_excess_le_raw)
 
 open Classical in
-theorem noP_eight_spoke_qualifying_terminal
+theorem noP_eight_spoke_qualifying_terminal_with_width
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -25,7 +25,8 @@ theorem noP_eight_spoke_qualifying_terminal
     (hvH : v ∈ H) (huv : G.Adj u v) :
     let U := H.filter fun y => spokes G H y = 8
     ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧
-      (J.card = 12 ∨ J.card = 13) ∧
+      (J.card = 12 ∨ J.card = 13) ∧ (J ∩ H).card + 17 ≤ 2 * J.card ∧
+      17 ≤ J.card + bareContacts G (J \ H) u ∧
       11 ≤ (J ∩ U).card + bareContacts G (J \ H) u := by
   let U := H.filter fun y => spokes G H y = 8
   obtain ⟨J, hJ, hLocal, hvJ, huJ, hn10, hn13, ht, hr⟩ :=
@@ -56,12 +57,33 @@ theorem noP_eight_spoke_qualifying_terminal
     omega
   · have hFloor : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal h
     have hM := hMark 84 hFloor
-    exact ⟨J, hJ, hLocal, hvJ, Or.inl h, by change 11 ≤ k + r; omega⟩
+    exact ⟨J, hJ, hLocal, hvJ, Or.inl h, ht, hr, by change 11 ≤ k + r; omega⟩
   · have hFloor : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ h
     have hM := hMark 95 hFloor
-    exact ⟨J, hJ, hLocal, hvJ, Or.inr h, by change 11 ≤ k + r; omega⟩
+    exact ⟨J, hJ, hLocal, hvJ, Or.inr h, ht, hr, by change 11 ≤ k + r; omega⟩
 
-#print axioms noP_eight_spoke_qualifying_terminal
+#print axioms noP_eight_spoke_qualifying_terminal_with_width
+
+open Classical in
+theorem noP_eight_spoke_qualifying_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 11)
+    (hNear : ∀ v ∈ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10)
+    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    {u v : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8)
+    (hvH : v ∈ H) (huv : G.Adj u v) :
+    let U := H.filter fun y => spokes G H y = 8
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧
+      (J.card = 12 ∨ J.card = 13) ∧
+      11 ≤ (J ∩ U).card + bareContacts G (J \ H) u := by
+  obtain ⟨J,hJ,hLocal,hvJ,hSize,_,_,hRetain⟩ :=
+    noP_eight_spoke_qualifying_terminal_with_width hG hNo14 hH hLow hSpokes hAlpha hP
+      hGrade hNear hCount huH hu8 hvH huv
+  exact ⟨J,hJ,hLocal,hvJ,hSize,hRetain⟩
 
 open Classical in
 theorem noP_exclude_nine_selected_hubs_of_grade_caps_and_low_purity
