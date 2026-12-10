@@ -40,16 +40,18 @@ private theorem eight_spoke_raw_with_isolate_count
   rwa [Nat.mul_comm K.card 9] at hle
 
 open Classical in
-theorem noP_eight_mixed_six_raw_add_selected_isolates_le
+theorem noP_eight_mixed_six_raw_add_selected_isolates_le_of_grade
     {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
     (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
-    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 10)
+    {g : ℕ}
+    (hGrade : ∀ x ∈ (J ∩ H) \ (J ∩ H.filter (fun y => spokes G H y = 8)),
+      bareDegree G x ≤ g)
     (hUgrade : ∀ x ∈ H, spokes G H x = 8 → bareDegree G x ≤ 9)
     (hn : J.card = 12) (ht : (J ∩ H).card = 7)
     (hk : (J ∩ H.filter (fun y => spokes G H y = 8)).card = 6) :
     let U := H.filter fun y => spokes G H y = 8
     let Z := U.filter (fun y => bareContacts G H y = 0)
-    (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 89 := by
+    (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 79 + g := by
   let U := H.filter fun y => spokes G H y = 8
   let Z := U.filter (fun y => bareContacts G H y = 0)
   let K := J ∩ U
@@ -61,7 +63,7 @@ theorem noP_eight_mixed_six_raw_add_selected_isolates_le
   have hSumK := eight_spoke_raw_with_isolate_count (J := J) hUgrade
   change (∑ x ∈ K, bareDegree G x) + (J ∩ Z).card ≤ 9 * K.card at hSumK
   have hRest := sum_le_sum (s := S \ K)
-    (fun x hx => hGrade x (mem_inter.mp (mem_sdiff.mp hx).1).2)
+    (fun x hx => hGrade x hx)
   have hL := sum_le_sum (s := J \ H) (fun x hx => hLow x (mem_sdiff.mp hx).2)
   rw [sum_const,smul_eq_mul] at hRest hL
   have hPart := card_sdiff_add_card_eq_card hKS
@@ -71,8 +73,24 @@ theorem noP_eight_mixed_six_raw_add_selected_isolates_le
   have hSplitL := sum_sdiff (f := bareDegree G) (show S ⊆ J from inter_subset_left)
   change (∑ x ∈ J \ (J ∩ H), bareDegree G x) + _ = _ at hSplitL
   rw [sdiff_inter_self_left] at hSplitL
-  change (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 89
+  have hRestCard : (S \ K).card = 1 := by omega
+  rw [hRestCard,one_mul] at hRest
+  change (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 79 + g
   omega
+
+open Classical in
+theorem noP_eight_mixed_six_raw_add_selected_isolates_le
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
+    (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 10)
+    (hUgrade : ∀ x ∈ H, spokes G H x = 8 → bareDegree G x ≤ 9)
+    (hn : J.card = 12) (ht : (J ∩ H).card = 7)
+    (hk : (J ∩ H.filter (fun y => spokes G H y = 8)).card = 6) :
+    let U := H.filter fun y => spokes G H y = 8
+    let Z := U.filter (fun y => bareContacts G H y = 0)
+    (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 89 :=
+  noP_eight_mixed_six_raw_add_selected_isolates_le_of_grade hLow
+    (fun x hx => hGrade x (mem_inter.mp (mem_sdiff.mp hx).1).2) hUgrade hn ht hk
 
 #print axioms noP_eight_mixed_six_raw_add_selected_isolates_le
 
