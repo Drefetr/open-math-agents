@@ -34,7 +34,8 @@ theorem noP_seven_mixed_ten_seven_terminal
       (∀ y ∈ (H \ J).erase u,
         (if spokes G H y = 8 then 1 else 2) ≤ bareContacts G (J ∩ H) y) ∧
       (∀ x ∈ J ∩ H, if spokes G H x = 8 then bareDegree G x = 9
-        else bareDegree G x = 10 ∧ spokes G H x = 7) := by
+        else bareDegree G x = 10 ∧ spokes G H x = 7) ∧
+      (∀ y ∉ J, y ≠ u → bareContacts G J y ≤ 2) := by
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
   have hA10 : A.card = 10 := (bare_row_card u).trans hb
@@ -160,21 +161,32 @@ theorem noP_seven_mixed_ten_seven_terminal
         smul_eq_mul, mul_one]
       omega
     have hGrade := (sum_eq_sum_iff_of_le hEach).mp hEq
-    refine ⟨J,m,hJ,hChain,h,ht,hk,hr,hd,hbJ,hKeep,by omega,hSat,?_⟩
-    intro x hx
-    have hg := hGrade x hx
-    have hdx := single_le_sum (s := S) (f := fun y => 7 - spokes G H y)
-      (fun _ _ => Nat.zero_le _) hx
-    change 7 - spokes G H x ≤ δ at hdx
-    have hcap := hSpokes x (mem_inter.mp hx).2
-    by_cases hx8 : spokes G H x = 8
-    · have hxU : x ∈ U := mem_filter.mpr ⟨(mem_inter.mp hx).2,hx8⟩
-      simp only [hx8,if_true]
-      simp only [if_pos hxU] at hg
+    refine ⟨J,m,hJ,hChain,h,ht,hk,hr,hd,hbJ,hKeep,by omega,hSat,?_,?_⟩
+    · intro x hx
+      have hg := hGrade x hx
+      have hdx := single_le_sum (s := S) (f := fun y => 7 - spokes G H y)
+        (fun _ _ => Nat.zero_le _) hx
+      change 7 - spokes G H x ≤ δ at hdx
+      have hcap := hSpokes x (mem_inter.mp hx).2
+      by_cases hx8 : spokes G H x = 8
+      · have hxU : x ∈ U := mem_filter.mpr ⟨(mem_inter.mp hx).2,hx8⟩
+        simp only [hx8,if_true]
+        simp only [if_pos hxU] at hg
+        omega
+      · have hxU : x ∉ U := fun hm => hx8 (mem_filter.mp hm).2
+        simp only [if_neg hx8,if_neg hxU,add_zero] at hg ⊢
+        exact ⟨hg,by omega⟩
+    · intro y hy hyu
+      let e (z : Fin 67) := bareContacts G J z - 2
+      let O : Finset (Fin 67) := univ \ J
+      have hPart := sum_erase_add O e (show u ∈ O from mem_sdiff.mpr ⟨mem_univ _,huJ⟩)
+      have hRawEq := bareDegree_sum_eq_effective_add_excess hJ
+      change B = effective G J + ∑ z ∈ O, e z at hRawEq
+      have hSum := single_le_sum (s := O.erase u) (f := e) (fun _ _ => Nat.zero_le _)
+        (mem_erase.mpr ⟨hyu,mem_sdiff.mpr ⟨mem_univ _,hy⟩⟩)
+      change bareContacts G J y - 2 ≤ _ at hSum
+      change _ + (bareContacts G J u - 2) = _ at hPart
       omega
-    · have hxU : x ∉ U := fun hm => hx8 (mem_filter.mp hm).2
-      simp only [if_neg hx8,if_neg hxU,add_zero] at hg ⊢
-      exact ⟨hg,by omega⟩
   · have hCap := noP_seven_mixed_maximum_retains_at_most_two
       hG hNo14 hH hLow hSpokes hAlpha hP hCount hv hv8 hw hw8 hvw hJ h hu huJ
     change r ≤ 2 at hCap
