@@ -477,8 +477,7 @@ private theorem bad_card_le_four
 
 open Classical in
 /-- The three-low graph statement at seven `(10,8)` highs. -/
-theorem P_seven_three_low
-    (hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
+theorem P_seven_three_low_direct
     (hP : (eightTenHighs G H).card = 7)
     (hindep5 : ∀ J : Finset (Fin 67), G.IsIndepSet (J : Set (Fin 67)) →
       J ⊆ eightTenHighs G H → J.card ≤ 5)
@@ -506,12 +505,11 @@ theorem P_seven_three_low
 
 open Classical in
 /-- At seven `(10,8)` highs, the exclusive lows number at least `38`. -/
-theorem P_seven_F_ge_38
+theorem P_seven_F_ge_38_direct
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hQ : sevenElevenHighs G H = ∅)
-    (hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
     (hP : (eightTenHighs G H).card = 7)
     (hindep5 : ∀ J : Finset (Fin 67), G.IsIndepSet (J : Set (Fin 67)) →
       J ⊆ eightTenHighs G H → J.card ≤ 5) :
@@ -522,7 +520,7 @@ theorem P_seven_F_ge_38
   · exact P_seven_F_ge_38_of_internal_le_four hG hNo14 hH hLow hSpokes hAlpha hQ hP hInt
   · have hsum : 5 ≤ ∑ u ∈ P, bareContacts G P u := by omega
     obtain ⟨T, hTsub, hTcard, hTgood⟩ :=
-      P_seven_three_low hPure hP hindep5 hsum
+      P_seven_three_low_direct hP hindep5 hsum
     let b : Fin 67 → ℕ := fun u => if u ∈ T then 4 else 5
     apply P_seven_F_ge_38_of_three_low hG hNo14 hH hLow hSpokes hAlpha hQ hP b
     · intro u huP Iu TU
@@ -554,7 +552,35 @@ theorem P_seven_F_ge_38
         have : b u = 4 := by simp [b, hu]
         rw [this]⟩
 
-#print axioms P_seven_three_low
+open Classical in
+theorem P_seven_three_low
+    (_hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
+    (hP : (eightTenHighs G H).card = 7)
+    (hindep5 : ∀ J : Finset (Fin 67), G.IsIndepSet (J : Set (Fin 67)) →
+      J ⊆ eightTenHighs G H → J.card ≤ 5)
+    (hsum : 5 ≤ ∑ u ∈ eightTenHighs G H,
+      bareContacts G (eightTenHighs G H) u) :
+    ∃ T : Finset (Fin 67), T ⊆ eightTenHighs G H ∧ T.card = 3 ∧
+      ∀ u ∈ T, ∀ J : Finset (Fin 67), J ⊆ eightTenHighs G H →
+        G.IsIndepSet (J : Set (Fin 67)) →
+        (eightTenHighs G H).filter (Bare G u) ⊆ J → u ∉ J → J.card ≤ 4 :=
+  P_seven_three_low_direct hP hindep5 hsum
+
+open Classical in
+theorem P_seven_F_ge_38
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (_hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
+    (hP : (eightTenHighs G H).card = 7)
+    (hindep5 : ∀ J : Finset (Fin 67), G.IsIndepSet (J : Set (Fin 67)) →
+      J ⊆ eightTenHighs G H → J.card ≤ 5) :
+    38 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card :=
+  P_seven_F_ge_38_direct hG hNo14 hH hLow hSpokes hAlpha hQ hP hindep5
+
+#print axioms P_seven_three_low_direct
+#print axioms P_seven_F_ge_38_direct
 #print axioms P_seven_F_ge_38
 
 end Erdos151.Order67.ThirteenHighThirteen

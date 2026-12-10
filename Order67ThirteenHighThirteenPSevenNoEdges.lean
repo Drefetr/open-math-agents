@@ -30,11 +30,10 @@ variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 open Classical in
 /-- Seven `(10,8)` highs whose induced graph is edgeless contradict the
 exclusive-low cap. -/
-theorem P_seven_no_edges_impossible
+theorem P_seven_no_edges_impossible_direct
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
-    (hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
     (hp7 : (eightTenHighs G H).card = 7)
     (hEdgeless : ∀ u ∈ eightTenHighs G H, ∀ v ∈ eightTenHighs G H, ¬ G.Adj u v) :
     False := by
@@ -46,10 +45,10 @@ theorem P_seven_no_edges_impossible
   -- Every hub owns at least six exclusive lows.
   have hper : ∀ u ∈ P, 6 ≤ (exclusiveLows G H u).card := by
     intro u hu
-    -- Purity upgrades the ordinary edgelessness to bare edgelessness on `P`.
+    -- Every bare edge is an ordinary edge.
     have hIso : ∀ v ∈ P, ¬ Bare G u v := by
       intro v hv hBare
-      exact hEdgeless u hu v hv ((P_adj_iff_bare hPure hu).mpr hBare)
+      exact hEdgeless u hu v hv hBare.1
     obtain ⟨Iu, T⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hu
     -- The two high bare neighbours of `u` are selected outside `P`.
     have hNout : H.filter (Bare G u) ⊆ H \ P :=
@@ -92,6 +91,17 @@ theorem P_seven_no_edges_impossible
     have h := exclusive_lowSet_P_card_le_41 hG hNo14 hH hLow hSpokes hAlpha
     simpa only [P] using h
   omega
+
+open Classical in
+theorem P_seven_no_edges_impossible
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (_hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
+    (hp7 : (eightTenHighs G H).card = 7)
+    (hEdgeless : ∀ u ∈ eightTenHighs G H, ∀ v ∈ eightTenHighs G H, ¬ G.Adj u v) :
+    False :=
+  P_seven_no_edges_impossible_direct hG hNo14 hH hLow hSpokes hAlpha hp7 hEdgeless
 
 #print axioms P_seven_no_edges_impossible
 

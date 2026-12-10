@@ -141,12 +141,11 @@ theorem internal_contacts_le_four_of_indep_six
 
 open Classical in
 /-- At seven `(10,8)` highs the exclusive lows number at least `38`. -/
-theorem P_seven_F_ge_38_unconditional
+theorem P_seven_F_ge_38_unconditional_direct
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hQ : sevenElevenHighs G H = ∅)
-    (hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
     (hp7 : (eightTenHighs G H).card = 7) :
     38 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card := by
   classical
@@ -176,9 +175,20 @@ theorem P_seven_F_ge_38_unconditional
         intro x hx y hy hxy hadj
         exact hJind (hKsub hx) (hKsub hy) hxy hadj
       exact h6 ⟨K, hKind, hKsub.trans hJsub, hKcard⟩
-    exact P_seven_F_ge_38 hG hNo14 hH hLow hSpokes hAlpha hQ hPure hp7 hindep5
+    exact P_seven_F_ge_38_direct hG hNo14 hH hLow hSpokes hAlpha hQ hp7 hindep5
 
 #print axioms internal_contacts_le_four_of_indep_six
+open Classical in
+theorem P_seven_F_ge_38_unconditional
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (_hPure : ∀ u, 9 ≤ bareDegree G u → PureAt G u)
+    (hp7 : (eightTenHighs G H).card = 7) :
+    38 ≤ (exclusiveLowSet G H (eightTenHighs G H)).card :=
+  P_seven_F_ge_38_unconditional_direct hG hNo14 hH hLow hSpokes hAlpha hQ hp7
+
 #print axioms P_seven_F_ge_38_unconditional
 
 end Erdos151.Order67.ThirteenHighThirteen
