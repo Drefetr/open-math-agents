@@ -6,11 +6,11 @@ import Order67PEmptyQualifyingTerminal
 namespace Erdos151.Order67.ThirteenHighThirteen
 
 open Finset SimpleGraph
-open ElevenHighThirteen (spokes effective)
+open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_eight_spoke_isolated_of_no_mixed_edges
+theorem noP_eight_spoke_highs_meet_spokes_of_no_mixed_edges
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -20,8 +20,10 @@ theorem noP_eight_spoke_isolated_of_no_mixed_edges
     (hCountMax : (H.filter (fun y => spokes G H y = 8)).card ≤ 10)
     (hNoMixed : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H,
       spokes G H v ≠ 8 → ¬ G.Adj u v) :
-    ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v := by
-  intro u hu hu8 v hv huv
+    ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H,
+      ∃ x ∈ (lows H).filter (Bare G u), G.Adj v x := by
+  intro u hu hu8 v hv
+  by_contra! hMiss
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   have huU : u ∈ U := mem_filter.mpr ⟨hu,hu8⟩
@@ -29,8 +31,8 @@ theorem noP_eight_spoke_isolated_of_no_mixed_edges
     hG hNo14 hH hLow hSpokes hAlpha hP hCount
   obtain ⟨J,hJ,hLocal,hvJ,hSize,ht,hr,_⟩ :=
     noP_eight_spoke_qualifying_terminal_with_width hG hNo14 hH hLow hSpokes hAlpha hP
-      hGrade hNear hCount hu hu8 hv huv
-  have huJ : u ∉ J := fun h => hJ h hvJ huv.ne huv
+      hGrade hNear hCount hu hu8 hv hMiss
+  have huJ := TwelveHighUpper.omitted_of_positive_low_contacts hJ (by omega : 0 < bareContacts G (J \ H) u)
   let S := J ∩ H
   let Y := (H \ J).erase u
   let k := (J ∩ U).card
@@ -102,6 +104,25 @@ theorem noP_eight_spoke_isolated_of_no_mixed_edges
     have hb := hBudget 95 hf
     have hs : s = 0 ∨ s = 1 := by omega
     rcases hs with hs | hs <;> simp [hs, Nat.mul_comm] at hb <;> omega
+
+#print axioms noP_eight_spoke_highs_meet_spokes_of_no_mixed_edges
+
+open Classical in
+theorem noP_eight_spoke_isolated_of_no_mixed_edges
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hCountMax : (H.filter (fun y => spokes G H y = 8)).card ≤ 10)
+    (hNoMixed : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H,
+      spokes G H v ≠ 8 → ¬ G.Adj u v) :
+    ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v := by
+  intro u hu hu8 v hv huv
+  obtain ⟨x,hx,hvx⟩ := noP_eight_spoke_highs_meet_spokes_of_no_mixed_edges
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount hCountMax hNoMixed u hu hu8 v hv
+  exact (mem_filter.mp hx).2.2 ⟨v,huv.symm,hvx⟩
 
 #print axioms noP_eight_spoke_isolated_of_no_mixed_edges
 

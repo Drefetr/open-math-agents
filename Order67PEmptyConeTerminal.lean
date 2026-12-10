@@ -10,14 +10,14 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs omitted_of_positive_low_contacts effective_add_center_excess_le_raw)
 
 open Classical in
-theorem noP_eight_spoke_cone_terminal_keeps_high
+theorem noP_eight_spoke_cone_terminal_of_misses
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
     {u v : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8)
-    (hvH : v ∈ H) (huv : G.Adj u v) :
+    (hvH : v ∈ H) (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
     ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧
       v ∈ J ∧ u ∉ J ∧ 10 ≤ J.card ∧ J.card ≤ 13 ∧
       (J ∩ H).card + 17 ≤ 2 * J.card ∧
@@ -32,8 +32,7 @@ theorem noP_eight_spoke_cone_terminal_keeps_high
   have hCInd : G.IsIndepSet C := by
     intro x hx y hy _ hxy
     exact (mem_filter.mp hx).2.2 ⟨y, (mem_filter.mp hy).2.1.symm, hxy.symm⟩
-  have hAInd : G.IsIndepSet A := indep_insert_of_misses hCInd
-    (fun x hx hvx => (mem_filter.mp hx).2.2 ⟨v, huv.symm, hvx⟩)
+  have hAInd : G.IsIndepSet A := indep_insert_of_misses hCInd hMiss
   obtain ⟨J, m, hJ, hLocal, hChain⟩ := exists_ordinary_local_after_enlargements hAInd
   obtain ⟨hSize, hLost, _⟩ := enlargement_chain_bounds hChain
   have hTop : J.card ≤ 13 := hJ.card_le_indepNum.trans_eq hAlpha
@@ -98,7 +97,24 @@ theorem noP_eight_spoke_cone_terminal_keeps_high
       omega
   exact ⟨J, hJ, hLocal, hvJ, huJ, hn10, hTop, by omega, by omega⟩
 
-#print axioms noP_eight_spoke_cone_terminal_keeps_high
+#print axioms noP_eight_spoke_cone_terminal_of_misses
+
+open Classical in
+theorem noP_eight_spoke_cone_terminal_keeps_high
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    {u v : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8)
+    (hvH : v ∈ H) (huv : G.Adj u v) :
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧
+      v ∈ J ∧ u ∉ J ∧ 10 ≤ J.card ∧ J.card ≤ 13 ∧
+      (J ∩ H).card + 17 ≤ 2 * J.card ∧
+      17 ≤ J.card + bareContacts G (J \ H) u := by
+  apply noP_eight_spoke_cone_terminal_of_misses hG hNo14 hH hLow hSpokes hAlpha hP huH hu8 hvH
+  intro x hx hvx
+  exact (mem_filter.mp hx).2.2 ⟨v,huv.symm,hvx⟩
 
 open Classical in
 theorem cone_terminal_raw_ge_floor_add_retained

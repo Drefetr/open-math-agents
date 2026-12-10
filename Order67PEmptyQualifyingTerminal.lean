@@ -22,7 +22,7 @@ theorem noP_eight_spoke_qualifying_terminal_with_width
     (hNear : ∀ v ∈ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10)
     (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
     {u v : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8)
-    (hvH : v ∈ H) (huv : G.Adj u v) :
+    (hvH : v ∈ H) (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
     let U := H.filter fun y => spokes G H y = 8
     ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧
       (J.card = 12 ∨ J.card = 13) ∧ (J ∩ H).card + 17 ≤ 2 * J.card ∧
@@ -30,7 +30,7 @@ theorem noP_eight_spoke_qualifying_terminal_with_width
       11 ≤ (J ∩ U).card + bareContacts G (J \ H) u := by
   let U := H.filter fun y => spokes G H y = 8
   obtain ⟨J, hJ, hLocal, hvJ, huJ, hn10, hn13, ht, hr⟩ :=
-    noP_eight_spoke_cone_terminal_keeps_high hG hNo14 hH hLow hSpokes hAlpha hP huH hu8 hvH huv
+    noP_eight_spoke_cone_terminal_of_misses hG hNo14 hH hLow hSpokes hAlpha hP huH hu8 hvH hMiss
   have hRaw := noP_double_raw_grade_budget (I := J) hG hNo14 hH hLow hSpokes hAlpha hP hGrade hNear
   let k := (J ∩ U).card
   let r := bareContacts G (J \ H) u
@@ -82,7 +82,8 @@ theorem noP_eight_spoke_qualifying_terminal
       11 ≤ (J ∩ U).card + bareContacts G (J \ H) u := by
   obtain ⟨J,hJ,hLocal,hvJ,hSize,_,_,hRetain⟩ :=
     noP_eight_spoke_qualifying_terminal_with_width hG hNo14 hH hLow hSpokes hAlpha hP
-      hGrade hNear hCount huH hu8 hvH huv
+      hGrade hNear hCount huH hu8 hvH
+      (fun x hx hvx => (mem_filter.mp hx).2.2 ⟨v,huv.symm,hvx⟩)
   exact ⟨J,hJ,hLocal,hvJ,hSize,hRetain⟩
 
 open Classical in
