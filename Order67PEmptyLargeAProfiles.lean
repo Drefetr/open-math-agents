@@ -1,5 +1,6 @@
 import Order67PEmptyLowPuritySuccessors
 import Order67PEmptyGradeCaps
+import Order67PEmptyNoMixedIsolation
 
 /-! The first local profile exclusion for the large eight-spoke class. -/
 
@@ -10,6 +11,7 @@ open Erdos151.Order67.ElevenHighThirteen (spokes effective)
 open Erdos151.Order67 (bareRemainingExcess)
 open Erdos151.Order67.ManyHigh (spokeDeficit)
 open Erdos151.Order67.TwelveHighUpper (eightTenHighs)
+open Erdos151.Order67.ElevenHighThirteen (lows)
 
 variable {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
 
@@ -437,5 +439,383 @@ theorem noP_large_eight_spoke_no_mixed_high_edge
     exact hvNot8 (mem_filter.mp hvU).2
 
 #print axioms noP_large_eight_spoke_no_mixed_high_edge
+
+/-- If all eight-spoke highs are isolated in the high graph and at most four
+highs are outside that class, an independent set pays at most the low baseline,
+three extra units per selected high, and the residual two-bin X term. -/
+theorem noP_isolated_eight_spoke_effective_cap
+    (hH : H.card = 13)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hI : G.IsIndepSet I)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v)
+    (hXcard : (H \ H.filter (fun v => spokes G H v = 8)).card ≤ 4) :
+    let U := H.filter (fun v => spokes G H v = 8)
+    let X := H \ U
+    let t := (I ∩ H).card
+    let s := (I ∩ X).card
+    effective G I ≤ 5 * I.card + 3 * t + (X.card - s) * min 2 s - s := by
+  classical
+  dsimp only
+  let U := H.filter (fun v => spokes G H v = 8)
+  let X := H \ U
+  let S := I ∩ H
+  let K := I ∩ U
+  let Z := I ∩ X
+  let Y := H \ I
+  let t := S.card
+  let s := Z.card
+  let x := (X \ I).card
+  have hUsub : U ⊆ H := filter_subset _ _
+  have hXsub : X ⊆ H := sdiff_subset
+  have hKZ : S = K ∪ Z := by
+    ext z
+    simp only [S, K, Z, X, U, mem_inter, mem_union, mem_sdiff, mem_filter]
+    tauto
+  have hDisj : Disjoint K Z := by
+    apply Finset.disjoint_left.mpr
+    intro z hzK hzZ
+    exact (mem_sdiff.mp (mem_inter.mp hzZ).2).2 (mem_inter.mp hzK).2
+  have hKt : K.card + Z.card = t := by
+    change K.card + Z.card = S.card
+    calc
+      K.card + Z.card = (K ∪ Z).card := (card_union_of_disjoint hDisj).symm
+      _ = S.card := by rw [← hKZ]
+  have hXpart : x + s = X.card := by
+    have hp := card_sdiff_add_card_inter X I
+    rw [inter_comm X I] at hp
+    change x + s = X.card at hp
+    exact hp
+  have hXcard' : X.card ≤ 4 := by simpa [U] using hXcard
+  have hLowSum : (∑ z ∈ I \ H, bareDegree G z) ≤ 5 * (I \ H).card := by
+    calc
+      _ ≤ ∑ z ∈ I \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro z hz
+        exact hLow z (mem_sdiff.mp hz).2
+      _ = _ := by simp [Nat.mul_comm]
+  have hSelectedHigh :
+      (∑ z ∈ S, bareContacts G (univ \ H) z) ≤ 7 * t + K.card := by
+    calc
+      _ ≤ ∑ z ∈ S, (7 + if z ∈ U then 1 else 0) := by
+        apply sum_le_sum
+        intro z hz
+        have hzH := (mem_inter.mp hz).2
+        by_cases hzU : z ∈ U
+        · have hz8 := (mem_filter.mp hzU).2
+          have : bareContacts G (univ \ H) z = 8 := by
+            simpa [spokes, lows] using hz8
+          rw [this, if_pos hzU]
+        · have hNot8 : spokes G H z ≠ 8 := by
+            intro hz8
+            exact hzU (mem_filter.mpr ⟨hzH, hz8⟩)
+          have hzSp := hSpokes z hzH
+          have : bareContacts G (univ \ H) z = spokes G H z := by
+            simp [spokes, lows]
+          rw [this]
+          simp [hzU]
+          omega
+      _ = 7 * t + K.card := by
+        have hCount : (∑ z ∈ S, if z ∈ U then (1 : ℕ) else 0) = K.card := by
+          rw [← sum_filter]
+          have hFilt : S.filter (fun z => z ∈ U) = K := by
+            ext z
+            simp only [Finset.mem_filter, S, K, Finset.mem_inter]
+            constructor
+            · rintro ⟨⟨hzI, hzH⟩, hzU⟩
+              exact ⟨hzI, hzU⟩
+            · rintro ⟨hzI, hzU⟩
+              exact ⟨⟨hzI, hUsub hzU⟩, hzU⟩
+          rw [hFilt]
+          simp
+        rw [sum_add_distrib, sum_const, hCount]
+        simp [t, Nat.mul_comm]
+  have hOmittedPoint (y : Fin 67) (hy : y ∈ Y) :
+      min (bareContacts G S y) 2 ≤ if y ∈ X then min 2 s else 0 := by
+    have hyH := (mem_sdiff.mp hy).1
+    have hyI := (mem_sdiff.mp hy).2
+    by_cases hyX : y ∈ X
+    · have hSub : S.filter (Bare G y) ⊆ Z := by
+        intro z hz
+        have hzS := (mem_filter.mp hz).1
+        have hzBare := (mem_filter.mp hz).2
+        have hzH := (mem_inter.mp hzS).2
+        have hzI := (mem_inter.mp hzS).1
+        have hzX : z ∈ X := by
+          by_contra hzNotX
+          have hzU : z ∈ U := by
+            by_contra hzNotU
+            exact hzNotX (mem_sdiff.mpr ⟨hzH, hzNotU⟩)
+          have hAdj := hIso z hzH (mem_filter.mp hzU).2 y hyH (G.ne_of_adj hzBare.1)
+          exact hAdj hzBare.1.symm
+        exact mem_inter.mpr ⟨hzI, hzX⟩
+      have hContact : bareContacts G S y ≤ s := by
+        unfold bareContacts
+        exact card_le_card hSub
+      simp [hyX]
+      omega
+    · have hContactZero : bareContacts G S y = 0 := by
+        unfold bareContacts
+        apply card_eq_zero.mpr
+        apply Finset.filter_eq_empty_iff.mpr
+        intro z hzS hzBare
+        have hzH := (mem_inter.mp hzS).2
+        by_cases hzU : z ∈ U
+        · have hNo := hIso z hzH (mem_filter.mp hzU).2 y hyH (G.ne_of_adj hzBare.1)
+          exact hNo hzBare.1.symm
+        · have hyU : y ∈ U := by
+            by_contra hyNotU
+            exact hyX (mem_sdiff.mpr ⟨hyH, hyNotU⟩)
+          have hNo := hIso y hyH (mem_filter.mp hyU).2 z hzH (G.ne_of_adj hzBare.1).symm
+          exact hNo hzBare.1
+      simp [hyX, hContactZero]
+  have hOmitted :
+      (∑ y ∈ Y, min (bareContacts G S y) 2) ≤ x * min 2 s := by
+    have hSub : Y ∩ X = X \ I := by
+      ext y
+      simp only [Y, mem_inter, mem_sdiff]
+      constructor
+      · rintro ⟨⟨hyH,hyI⟩,hyX⟩
+        exact ⟨hyX,hyI⟩
+      · rintro ⟨hyX,hyI⟩
+        exact ⟨⟨hXsub hyX,hyI⟩,hyX⟩
+    calc
+      _ ≤ ∑ y ∈ Y, (if y ∈ X then min 2 s else 0) := by
+        apply sum_le_sum
+        intro y hy
+        exact hOmittedPoint y hy
+      _ = ∑ y ∈ Y ∩ X, min 2 s := by
+        rw [← sum_filter]
+        congr 1
+      _ = x * min 2 s := by rw [hSub]; simp [x, Nat.mul_comm]
+  have hEff := effective_sum_le_capped_high_contacts (G := G) (H := H) hI
+  have hParts : (I \ H).card + t = I.card := by
+    simpa [S, t] using card_sdiff_add_card_inter I H
+  have hEff' : effective G I ≤
+      (∑ z ∈ I \ H, bareDegree G z) +
+        (∑ z ∈ S, bareContacts G (univ \ H) z) +
+        (∑ y ∈ H \ I, min (bareContacts G S y) 2) := by
+    simpa [effective, S] using hEff
+  have hBound : effective G I ≤ 5 * (I \ H).card + (7 * t + K.card) + x * min 2 s := by
+    calc
+      effective G I ≤
+        (∑ z ∈ I \ H, bareDegree G z) +
+          (∑ z ∈ S, bareContacts G (univ \ H) z) +
+          (∑ y ∈ H \ I, min (bareContacts G S y) 2) := hEff'
+      _ ≤ 5 * (I \ H).card + (7 * t + K.card) + x * min 2 s := by
+          have hOmitted' : (∑ y ∈ H \ I, min (bareContacts G S y) 2) ≤ x * min 2 s := by
+            have hY : H \ I = Y := rfl
+            rw [hY]
+            exact hOmitted
+          omega
+  have hKT : K.card ≤ t := by omega
+  have hEq : X.card - s = x := by omega
+  have hTarget : effective G I ≤
+      5 * I.card + 3 * t + x * min 2 s - s := by
+    have hKrel : K.card = t - s := by omega
+    have hn : (I \ H).card = I.card - t := by omega
+    rw [hn, hKrel] at hBound
+    omega
+  rw [← hEq] at hTarget
+  simpa [U, X, S, K, Z, t, s, x] using hTarget
+
+/-- Mark the omitted eight-spoke center: its retained contacts can be added
+to the isolated effective cap, with the same residual contribution from X. -/
+theorem noP_isolated_eight_spoke_marked_cap
+    (hH : H.card = 13)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hI : G.IsIndepSet I)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v)
+    (hXcard : (H \ H.filter (fun v => spokes G H v = 8)).card ≤ 4)
+    {u : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8) (huI : u ∉ I) :
+    let U := H.filter (fun v => spokes G H v = 8)
+    let X := H \ U
+    let t := (I ∩ H).card
+    let s := (I ∩ X).card
+    effective G I + bareContacts G (I \ H) u ≤
+      5 * I.card + 3 * t + 2 + (X.card - s) * min 2 s - s := by
+  classical
+  let U := H.filter (fun v => spokes G H v = 8)
+  let X := H \ U
+  let S := I ∩ H
+  let Z := I ∩ X
+  let Y := (H \ I).erase u
+  let r := bareContacts G (I \ H) u
+  let s := Z.card
+  let t := S.card
+  let x := (X \ I).card
+  have hXsub : X ⊆ H := sdiff_subset
+  have hU : u ∈ U := mem_filter.mpr ⟨huH,hu8⟩
+  have hCenter : (bareRetainedLows G H I u).card = r := by
+    simp [bareRetainedLows, r, bareContacts]
+  have hCap := bare_terminal_remaining_excess_cap hI huH huI
+    (fun z hz => hLow z (mem_sdiff.mp hz).2)
+    (fun z hz => hSpokes z (mem_inter.mp hz).2) (le_refl (effective G I))
+  let deficits (z : Fin 67) := 8 - spokes G H z
+  have hSpokeDef : (∑ z ∈ S, spokes G H z) + (∑ z ∈ S, deficits z) = 8 * t := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ z ∈ S, (8 : ℕ) := sum_congr rfl (fun z hz => by
+        have hsp := hSpokes z (mem_inter.mp hz).2
+        simp only [deficits]
+        omega)
+      _ = _ := by simp [t, Nat.mul_comm]
+  have hYcard : Y.card + t + 1 = 13 := by
+    have hY : (H \ I).card + S.card = H.card := by
+      simpa [S, inter_comm] using card_sdiff_add_card_inter H I
+    have huY : u ∈ H \ I := mem_sdiff.mpr ⟨huH,huI⟩
+    have hy := card_erase_add_one huY
+    dsimp [Y, t]
+    omega
+  have hAllContact :
+      (∑ y ∈ Y, (2 - bareContacts G S y)) +
+        (∑ y ∈ Y, min (bareContacts G S y) 2) = 2 * Y.card := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ y ∈ Y, (2 : ℕ) := sum_congr rfl (fun y _ => by omega)
+      _ = _ := by simp [Nat.mul_comm]
+  have hOmitted : (∑ y ∈ Y, min (bareContacts G S y) 2) ≤ x * min 2 s := by
+    have hPoint (y : Fin 67) (hy : y ∈ Y) :
+        min (bareContacts G S y) 2 ≤ if y ∈ X then min 2 s else 0 := by
+      have hyH := (mem_sdiff.mp (mem_erase.mp hy).2).1
+      have hyI := (mem_sdiff.mp (mem_erase.mp hy).2).2
+      by_cases hyX : y ∈ X
+      · have hSub : S.filter (Bare G y) ⊆ Z := by
+          intro z hz
+          have hzS := (mem_filter.mp hz).1
+          have hzBare := (mem_filter.mp hz).2
+          have hzH := (mem_inter.mp hzS).2
+          have hzI := (mem_inter.mp hzS).1
+          have hzX : z ∈ X := by
+            by_contra hzNotX
+            have hzU : z ∈ U := by
+              by_contra hzNotU
+              exact hzNotX (mem_sdiff.mpr ⟨hzH,hzNotU⟩)
+            exact hIso z hzH (mem_filter.mp hzU).2 y hyH (G.ne_of_adj hzBare.1) hzBare.1.symm
+          exact mem_inter.mpr ⟨hzI,hzX⟩
+        have hC : bareContacts G S y ≤ s := by
+          unfold bareContacts
+          exact card_le_card hSub
+        simp [hyX]
+        omega
+      · have hZero : bareContacts G S y = 0 := by
+          unfold bareContacts
+          apply card_eq_zero.mpr
+          apply Finset.filter_eq_empty_iff.mpr
+          intro z hzS hzBare
+          have hzH := (mem_inter.mp hzS).2
+          by_cases hzU : z ∈ U
+          · exact hIso z hzH (mem_filter.mp hzU).2 y hyH
+              (G.ne_of_adj hzBare.1) hzBare.1.symm
+          · have hyU : y ∈ U := by
+              by_contra hyNotU
+              exact hyX (mem_sdiff.mpr ⟨hyH,hyNotU⟩)
+            exact hIso y hyH (mem_filter.mp hyU).2 z hzH
+              (G.ne_of_adj hzBare.1).symm hzBare.1
+        simp [hyX,hZero]
+    have hYX : Y ∩ X = X \ I := by
+      ext y
+      simp only [Y, mem_inter, mem_erase, mem_sdiff]
+      constructor
+      · rintro ⟨⟨hyu,hyH,hyI⟩,hyX⟩
+        exact ⟨hyX,hyI⟩
+      · rintro ⟨hyX,hyI⟩
+        have hyu : y ≠ u := by
+          intro heq
+          subst y
+          exact (mem_sdiff.mp hyX).2 hU
+        exact ⟨⟨hyu,hXsub hyX,hyI⟩,hyX⟩
+    calc
+      _ ≤ ∑ y ∈ Y, (if y ∈ X then min 2 s else 0) := by
+        apply sum_le_sum
+        intro y hy
+        exact hPoint y hy
+      _ = ∑ y ∈ Y ∩ X, min 2 s := by
+        rw [← sum_filter]
+        have hFilt : Y.filter (fun y => y ∈ X) = Y ∩ X := by
+          ext y
+          simp
+        rw [hFilt]
+      _ = x * min 2 s := by rw [hYX]; simp [x, Nat.mul_comm]
+  have hXcard' : X.card ≤ 4 := by simpa [U] using hXcard
+  have hs : s ≤ X.card := by
+    dsimp [s,Z]
+    exact card_le_card inter_subset_right
+  have hXcross :
+      (∑ y ∈ Y, min (bareContacts G S y) 2) ≤ x * min 2 s := hOmitted
+  have hCap' := hCap
+  rw [hCenter] at hCap'
+  have hCap'' : effective G I + r + (∑ z ∈ S, deficits z) +
+      (∑ y ∈ Y, (2 - bareContacts G S y)) + bareRemainingExcess G H I u ≤
+      5 * I.card + t + 26 := by
+    simpa [deficits,spokes,lows,Y,S,t,hH] using hCap'
+  have hCapRearranged : effective G I + r ≤
+      5 * I.card - 5 * t + (∑ z ∈ S, spokes G H z) + 2 +
+        (∑ y ∈ Y, min (bareContacts G S y) 2) := by
+    have hSum := hSpokeDef
+    have hContact := hAllContact
+    have hCard := hYcard
+    have hMain := hCap''
+    omega
+  have hSumSpokes : (∑ z ∈ S, spokes G H z) ≤ 7 * t + (I ∩ U).card := by
+    calc
+      _ ≤ ∑ z ∈ S, (7 + if z ∈ U then 1 else 0) := by
+        apply sum_le_sum
+        intro z hz
+        by_cases hzU : z ∈ U
+        · have hz8 := (mem_filter.mp hzU).2
+          simp [hzU]
+          omega
+        · have hzH := (mem_inter.mp hz).2
+          have hzNot8 : spokes G H z ≠ 8 := by
+            intro h
+            exact hzU (mem_filter.mpr ⟨hzH,h⟩)
+          have := hSpokes z hzH
+          simp [hzU]
+          omega
+      _ = 7 * t + (I ∩ U).card := by
+        have hCount : (∑ z ∈ S, if z ∈ U then (1 : ℕ) else 0) = (I ∩ U).card := by
+          rw [← sum_filter]
+          have hFilt : S.filter (fun z => z ∈ U) = I ∩ U := by
+            ext z
+            simp only [Finset.mem_filter, S, Finset.mem_inter]
+            constructor
+            · rintro ⟨⟨hzI,hzH⟩,hzU⟩
+              exact ⟨hzI,hzU⟩
+            · rintro ⟨hzI,hzU⟩
+              exact ⟨⟨hzI,(mem_filter.mp hzU).1⟩,hzU⟩
+          rw [hFilt]
+          simp
+        rw [sum_add_distrib, sum_const, hCount]
+        simp [t, Nat.mul_comm]
+  have hCapFinal : effective G I + r ≤
+      5 * I.card + 3 * t + 2 + x * min 2 s - s := by
+    have hPart : (I ∩ U).card + Z.card = t := by
+      have hDis : Disjoint (I ∩ U) Z := by
+        apply Finset.disjoint_left.mpr
+        intro z hzU hzX
+        exact (mem_sdiff.mp (mem_inter.mp hzX).2).2 (mem_inter.mp hzU).2
+      have hUnion : S = (I ∩ U) ∪ Z := by
+        ext z
+        simp only [S,Z,X,U,mem_inter,mem_union,mem_sdiff,mem_filter]
+        tauto
+      change (I ∩ U).card + Z.card = S.card
+      calc
+        _ = ((I ∩ U) ∪ Z).card := (card_union_of_disjoint hDis).symm
+        _ = S.card := by rw [← hUnion]
+    have hn : (I \ H).card + t = I.card := by
+      simpa [S,t] using card_sdiff_add_card_inter I H
+    have h0 := hCapRearranged
+    omega
+  have hEq : X.card - s = x := by
+    have hp := card_sdiff_add_card_inter X I
+    rw [inter_comm X I] at hp
+    dsimp [x,s,Z]
+    omega
+  rw [← hEq] at hCapFinal
+  simpa [U,X,S,Z,t,s,x,r] using hCapFinal
+
+#print axioms noP_isolated_eight_spoke_marked_cap
 
 end Erdos151.Order67.ThirteenHighThirteen
