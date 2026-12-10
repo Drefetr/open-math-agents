@@ -30,7 +30,8 @@ theorem noP_seven_mixed_isolate_terminal_profile
         ((J ∩ U).card = 5 ∧ z ∈ J ∧
           ∃ a b, a ≠ b ∧ J ∩ X = {a,b} ∧ bareDegree G a = 10 ∧
             spokes G H a = 6 ∧ bareDegree G b = 9 ∧ spokes G H b = 7 ∧
-              ∀ y ∈ X \ J, bareContacts G (J ∩ H) y = 2)) := by
+              (∀ y ∈ X \ J, bareContacts G (J ∩ H) y = 2) ∧
+              (∀ y ∈ (U \ J).erase u, 1 ≤ bareContacts G (J ∩ H) y))) := by
   intro U X z hz hz0 u hu p hp hup
   let Z := U.filter fun x => bareContacts G H x = 0
   have hZ : Z.card = 1 := by
@@ -65,24 +66,33 @@ theorem noP_seven_mixed_isolate_terminal_profile
       obtain ⟨a,b,hab,hAB,ha10,ha6,hb9,hb7⟩ :=
         noP_seven_mixed_five_selected_isolate_grades hG hNo14 hH hLow hSpokes hAlpha hP
           hCount huH hu8 hpH hp8 hup hn ht h88 (mem_inter.mpr ⟨hzJ,hz⟩) hz0 h5 hDef.le
-      refine ⟨h5,hzJ,a,b,hab,hAB,ha10,ha6,hb9,hb7,?_⟩
-      intro y hy
-      obtain ⟨hyX,hyJ⟩ := mem_sdiff.mp hy
-      obtain ⟨hyH,hyU⟩ := mem_sdiff.mp hyX
-      have hyu : y ≠ u := fun he => hyU (he ▸ hu)
       let W := (H \ J).erase u
       let d (x : Fin 67) := 2 - bareContacts G (J ∩ H) x - (if x ∈ U then 1 else 0)
-      have hyW : y ∈ W := mem_erase.mpr ⟨hyu,mem_sdiff.mpr ⟨hyH,hyJ⟩⟩
-      have hShort := single_le_sum (s := W) (f := d) (fun _ _ => Nat.zero_le _) hyW
-      change d y ≤ ∑ x ∈ W, d x at hShort
-      have hyD : d y = 2 - bareContacts G (J ∩ H) y := by simp [d,hyU]
-      rw [hyD] at hShort
       change _ + _ + (∑ x ∈ W, d x) + 9 ≤ 2 * (J ∩ U).card at hBudget
       rw [hDef,h5] at hBudget
-      have hMono : bareContacts G (J ∩ H) y ≤ bareContacts G J y :=
-        card_le_card (filter_subset_filter _ inter_subset_left)
-      have := hCap y hyu
-      omega
+      have hZero (y : Fin 67) (hy : y ∈ W) : d y = 0 := by
+        have hShort := single_le_sum (s := W) (f := d) (fun _ _ => Nat.zero_le _) hy
+        omega
+      refine ⟨h5,hzJ,a,b,hab,hAB,ha10,ha6,hb9,hb7,?_,?_⟩
+      · intro y hy
+        obtain ⟨hyX,hyJ⟩ := mem_sdiff.mp hy
+        obtain ⟨hyH,hyU⟩ := mem_sdiff.mp hyX
+        have hyu : y ≠ u := fun he => hyU (he ▸ hu)
+        have hyW : y ∈ W := mem_erase.mpr ⟨hyu,mem_sdiff.mpr ⟨hyH,hyJ⟩⟩
+        have hShort := hZero y hyW
+        simp only [d,if_neg hyU,Nat.sub_zero] at hShort
+        have hMono : bareContacts G (J ∩ H) y ≤ bareContacts G J y :=
+          card_le_card (filter_subset_filter _ inter_subset_left)
+        have := hCap y hyu
+        omega
+      · intro y hy
+        obtain ⟨hyu,hy⟩ := mem_erase.mp hy
+        obtain ⟨hyU,hyJ⟩ := mem_sdiff.mp hy
+        have hyW : y ∈ W := mem_erase.mpr
+          ⟨hyu,mem_sdiff.mpr ⟨(mem_filter.mp hyU).1,hyJ⟩⟩
+        have hShort := hZero y hyW
+        simp only [d,if_pos hyU] at hShort
+        omega
     · right; left
       have hEmpty : J ∩ Z = ∅ := by
         rw [hZEq]
@@ -143,7 +153,7 @@ theorem noP_seven_mixed_isolate_double_terminal
     omega
   have hEqual (h5 : (J ∩ U).card = 5) : U \ J = U.filter (Bare G p) :=
     (eq_of_subset_of_card_le hLeaves (by change (U \ J).card ≤ bareContacts G U p; omega)).symm
-  rcases hCase with ⟨h6,_⟩ | ⟨h5,hzJ,_⟩ | ⟨h5,hzJ,a,b,hab,hAB,ha10,ha6,hb9,hb7,hSat⟩
+  rcases hCase with ⟨h6,_⟩ | ⟨h5,hzJ,_⟩ | ⟨h5,hzJ,a,b,hab,hAB,ha10,ha6,hb9,hb7,hSat,_⟩
   · change (J ∩ U).card = 6 at h6
     omega
   · exact False.elim (hzNo ((hEqual h5) ▸ mem_sdiff.mpr ⟨hz,hzJ⟩))
