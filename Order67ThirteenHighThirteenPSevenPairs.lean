@@ -171,9 +171,27 @@ theorem three_disjoint_sets_meet_two
   have := card_le_card hsub
   omega
 
+open Classical in
+/-- Three isolates whose terminals select one another, with all three exterior
+pairs meeting the same two-element set, are impossible. -/
+theorem three_isolates_forced_pairs_impossible
+    {u1 u2 u3 : Fin 67} {I1 I2 I3 : Finset (Fin 67)}
+    (T1 : EightTenThirteenTerminal G H u1 I1)
+    (T2 : EightTenThirteenTerminal G H u2 I2)
+    (h12 : u2 ∈ I1) (h13 : u3 ∈ I1) (h23 : u3 ∈ I2)
+    {E : Finset (Fin 67)} (hE : E.card ≤ 2)
+    (hm1 : ((H.filter (Bare G u1)) ∩ E).Nonempty)
+    (hm2 : ((H.filter (Bare G u2)) ∩ E).Nonempty)
+    (hm3 : ((H.filter (Bare G u3)) ∩ E).Nonempty) :
+    False := by
+  obtain ⟨hd12, hd13, hd23⟩ :=
+    three_hub_pairs_pairwise_disjoint (I3 := I3) T1 T2 h12 h13 h23
+  exact three_disjoint_sets_meet_two hE hd12 hd13 hd23 hm1 hm2 hm3
+
 #print axioms terminal_pairs_disjoint_of_selected
 #print axioms three_hub_pairs_pairwise_disjoint
 #print axioms selected_isolates_of_alpha_two
+#print axioms three_isolates_forced_pairs_impossible
 #print axioms three_disjoint_sets_meet_two
 
 end Erdos151.Order67.ThirteenHighThirteen
