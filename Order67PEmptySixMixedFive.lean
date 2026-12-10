@@ -21,7 +21,11 @@ theorem noP_six_bare_mixed_five_exception_bound
     (hr : bareContacts G (J \ H) u = 5) :
     let U := H.filter fun y => spokes G H y = 8
     (J ∩ U).card = 5 →
-    (U.filter (fun y => bareDegree G y = 8)).card ≤ 2 := by
+    (U.filter (fun y => bareDegree G y = 8)).card ≤ 2 ∧
+      ((∑ x ∈ J, bareDegree G x) + (U.filter (fun y => bareDegree G y = 8)).card ≤ 90) ∧
+      ((∑ x ∈ J, bareDegree G x) + (U.filter (fun y => bareDegree G y = 8)).card = 90 →
+        (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 2 →
+        ∀ x ∈ J ∩ (H \ U), bareDegree G x = 10 ∧ spokes G H x = 6) := by
   intro U hk
   let E := U.filter fun y => bareDegree G y = 8
   let S := J ∩ H
@@ -80,8 +84,52 @@ theorem noP_six_bare_mixed_five_exception_bound
   have hf : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal hn
   have hDown := cone_terminal_raw_ge_floor_add_retained hJ huJ hv huv hf
   change 84 + (bareContacts G (J \ H) u - 1) ≤ B at hDown
-  change E.card ≤ 2
-  omega
+  have hCap : E.card ≤ 2 := by omega
+  have hRaw : B + E.card ≤ 90 := by omega
+  refine ⟨hCap,hRaw,?_⟩
+  intro hSat hDef x hx
+  change B + E.card = 90 at hSat
+  have hSumEq :
+      (∑ x ∈ S, (bareDegree G x + (if x ∈ E then 1 else 0) + (if x ∈ U then 1 else 0))) =
+        ∑ _x ∈ S, 10 := by
+    rw [sum_add_distrib,sum_add_distrib,← sum_filter,← sum_filter,hSF,hSU,
+      sum_const,sum_const,sum_const,smul_eq_mul,smul_eq_mul,smul_eq_mul,mul_one,mul_one,hk]
+    omega
+  have hExact := (sum_eq_sum_iff_of_le hEach).mp hSumEq
+  let X := H \ U
+  have hxX : x ∈ J ∩ X := hx
+  have hT2 : (J ∩ X).card = 2 := by
+    have hPart := card_sdiff_add_card_inter (J ∩ H) U
+    have hEq : J ∩ H ∩ U = J ∩ U := by
+      ext z
+      simp only [mem_inter]
+      exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,(mem_filter.mp h.2).1⟩,h.2⟩⟩
+    have hDiff : (J ∩ H) \ U = J ∩ X := by ext z; simp [X,and_assoc]
+    rw [hEq,hDiff,hk] at hPart
+    change (J ∩ X).card + 5 = S.card at hPart
+    omega
+  have hXgrade (y : Fin 67) (hy : y ∈ J ∩ X) :
+      y ∈ S ∧ bareDegree G y = 10 ∧ spokes G H y ≤ 6 := by
+    obtain ⟨hyJ,hyX⟩ := mem_inter.mp hy
+    obtain ⟨hyH,hyU⟩ := mem_sdiff.mp hyX
+    have hyE : y ∉ E := fun h => hyU (mem_filter.mp h).1
+    have hyS : y ∈ S := mem_inter.mpr ⟨hyJ,hyH⟩
+    have hy10 : bareDegree G y = 10 := by simpa [hyU,hyE] using hExact y hyS
+    have hn7 : spokes G H y ≠ 7 := fun h => noP_six_no_ten_seven hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount hyH h hy10
+    have hn8 : spokes G H y ≠ 8 := fun h => hyU (mem_filter.mpr ⟨hyH,h⟩)
+    exact ⟨hyS,hy10,by have := hSpokes y hyH; omega⟩
+  have hOther : 0 < ((J ∩ X).erase x).card := by rw [card_erase_of_mem hxX,hT2]; decide
+  obtain ⟨y,hy⟩ := card_pos.mp hOther
+  obtain ⟨hyx,hyX⟩ := mem_erase.mp hy
+  obtain ⟨hxS,hx10,hx6⟩ := hXgrade x hxX
+  obtain ⟨hyS,_,hy6⟩ := hXgrade y hyX
+  have hSub : ({y,x} : Finset (Fin 67)) ⊆ S := insert_subset hyS (singleton_subset_iff.mpr hxS)
+  have hTwo := sum_le_sum_of_subset_of_nonneg hSub (fun _ _ _ => Nat.zero_le _)
+    (f := fun z => 7 - spokes G H z)
+  rw [sum_insert (by simp [hyx]),sum_singleton] at hTwo
+  change (∑ z ∈ S, (7 - spokes G H z)) ≤ 2 at hDef
+  exact ⟨hx10,by omega⟩
 
 #print axioms noP_six_bare_mixed_five_exception_bound
 end Erdos151.Order67.ThirteenHighThirteen
