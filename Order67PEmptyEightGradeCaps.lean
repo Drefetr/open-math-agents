@@ -86,19 +86,19 @@ private theorem noP_grade_eleven_four_U_neighbors_false
     omega
 
 open Classical in
-theorem noP_grade_caps_of_eight_eight_spoke_highs
+theorem noP_grade_caps_of_eight_spoke_count_ge_seven
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : 8 ≤ (H.filter (fun y => spokes G H y = 8)).card) :
+    (hCount : 7 ≤ (H.filter (fun y => spokes G H y = 8)).card) :
     (∀ u ∈ H, bareDegree G u ≤ 11) ∧
       ∀ u ∈ H, 6 ≤ spokes G H u → bareDegree G u ≤ 10 := by
   have hGrade (u : Fin 67) (hu : u ∈ H) : bareDegree G u ≤ 11 := by
     have hTop := (bare_degree_le_independence_number G u).trans_eq hAlpha
     have h13 := noP_bare_grade_ne_thirteen hG hNo14 hH hLow hSpokes hAlpha hP hu
-    have h12 := noP_bare_grade_ne_twelve_of_eight_spoke_count_ge_eight
+    have h12 := noP_bare_grade_ne_twelve_of_eight_spoke_count_ge_seven
       hG hNo14 hH hLow hSpokes hAlpha hP hCount hu
     omega
   refine ⟨hGrade, ?_⟩
@@ -150,12 +150,13 @@ theorem noP_grade_caps_of_eight_eight_spoke_highs
     omega
   have hCenter := effective_add_center_excess_le_raw (H := (∅ : Finset (Fin 67))) hJ huJ
   simp only [sdiff_empty] at hCenter
-  have hCountU : 8 ≤ U.card := hCount
+  have hCountU : 7 ≤ U.card := hCount
+  let δ := ∑ x ∈ S, (7 - spokes G H x)
   have hMark (f : ℕ) (hf : f ≤ effective G J) :
-      f + U.card + r ≤ 5 * J.card + 26 + 2 * k := by
+      f + U.card + r + δ ≤ 5 * J.card + 26 + 2 * k := by
     have hm := noP_marked_non_eight_spoke_budget hG hNo14 hH hLow hSpokes hAlpha hP hJ
       hu (by omega : spokes G H u ≠ 8) huJ hf
-    change f + U.card + r + _ + _ ≤ 5 * J.card + 26 + 2 * k at hm
+    change f + U.card + r + δ + _ ≤ 5 * J.card + 26 + 2 * k at hm
     omega
   have hU9 (x : Fin 67) (hx : x ∈ J ∩ U) : bareDegree G x ≤ 9 := by
     obtain ⟨hxH,hx8⟩ := mem_filter.mp (mem_inter.mp hx).2
@@ -187,7 +188,10 @@ theorem noP_grade_caps_of_eight_eight_spoke_highs
     have := hMark 74 hf
     omega
   · have hf : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal h
-    have := hMark 84 hf
+    have hm := hMark 84 hf
+    have hAdjusted := noP_raw_sum_selected_U_discount (I := J)
+      hG hNo14 hH hLow hSpokes hAlpha hP
+    change (∑ x ∈ J, bareDegree G x) + k ≤ 5 * J.card + 5 * S.card + δ at hAdjusted
     omega
   · have hf : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ h
     have hm := hMark 95 hf
@@ -225,6 +229,20 @@ theorem noP_grade_caps_of_eight_eight_spoke_highs
     exact noP_grade_eleven_four_U_neighbors_false hG hNo14 hH hLow hSpokes
       hAlpha hP hp.1 hu hc6 hAU
 
+open Classical in
+theorem noP_grade_caps_of_eight_eight_spoke_highs
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : 8 ≤ (H.filter fun y => spokes G H y = 8).card) :
+    (∀ v ∈ H, bareDegree G v ≤ 11) ∧
+      (∀ v ∈ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10) :=
+  noP_grade_caps_of_eight_spoke_count_ge_seven hG hNo14 hH hLow
+    hSpokes hAlpha hP (by omega)
+
+#print axioms noP_grade_caps_of_eight_spoke_count_ge_seven
 #print axioms noP_grade_caps_of_eight_eight_spoke_highs
 
 end Erdos151.Order67.ThirteenHighThirteen
