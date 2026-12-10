@@ -33,7 +33,10 @@ theorem noP_seven_mixed_star_terminal
       (∑ x ∈ J ∩ X, bareContacts G U x) + (Z \ J).card + (J ∩ U).card ≤ 7 ∧
       (Z.Nonempty → (∑ x ∈ J, bareDegree G x) = 88 ∧
         ∀ a ∉ H, bareContacts G J a ≤ 2) ∧
-      ((J ∩ U).card = 5 → ∀ a ∉ H, bareContacts G J a ≤ 2) := by
+      ((J ∩ U).card = 5 → ∀ a ∉ H, bareContacts G J a ≤ 2) ∧
+      (∀ a ∉ H, 2 < bareContacts G J a →
+        (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
+          bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u) := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   let Z := U.filter fun y => bareContacts G H y = 0
@@ -73,7 +76,45 @@ theorem noP_seven_mixed_star_terminal
         (show a ∈ (univ \ H : Finset (Fin 67)) from mem_sdiff.mpr ⟨mem_univ _,ha⟩)
       change bareContacts G J a - 2 ≤ _ at hPoint
       omega
-  refine ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hCols,?_,hExceptionalCap,hCapFive⟩
+  have hSpill (a : Fin 67) (ha : a ∉ H) (hgt : 2 < bareContacts G J a) :
+      (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
+        bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u := by
+    have hk6 := hk.resolve_left (fun h => (not_le_of_gt hgt) (hCapFive h a ha))
+    change (J ∩ U).card = 6 at hk6
+    have hRaw : (∑ x ∈ J, bareDegree G x) = 89 := by
+      by_contra hn89
+      exact (not_le_of_gt hgt) (bare_mixed_local_twelve_no_excess_off_root hG hNo14 hJ hLocal hn
+        huJ (mem_inter.mpr ⟨hvJ,hv⟩) huv hr.ge (by omega) a (fun he => ha (he ▸ hu)))
+    have hOne : (J ∩ X).card = 1 := by omega
+    have hvX : v ∈ X := mem_sdiff.mpr ⟨hv,fun h => hv8 (mem_filter.mp h).2⟩
+    have hJS : J ∩ X = {v} := (eq_of_subset_of_card_le
+      (singleton_subset_iff.mpr (mem_inter.mpr ⟨hvJ,hvX⟩))
+      (by rw [hOne,card_singleton])).symm
+    have hEq : (J ∩ H) \ (J ∩ U) = J ∩ X := by
+      ext z
+      simp only [X,mem_sdiff,mem_inter]
+      tauto
+    have hSum := noP_eight_mixed_six_raw_add_selected_isolates_le_of_grade (g := bareDegree G v)
+      hLow (fun x hx => by
+        change x ∈ (J ∩ H) \ (J ∩ U) at hx
+        rw [hEq,hJS] at hx
+        obtain rfl := mem_singleton.mp hx
+        exact le_rfl)
+      (fun _ hx hx8 => noP_eight_spoke_grade_le_nine hG hNo14 hH hLow hSpokes hAlpha hP hx hx8)
+      hn ht hk6
+    have hv11 := (noP_grade_caps_of_eight_spoke_count_ge_seven
+      hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge).1 v hv
+    have hvNot11 := noP_seven_or_eight_bare_grade_ne_eleven hG hNo14 hH hLow
+      hSpokes hAlpha hP hCount.ge (by omega) hv
+    let e (x : Fin 67) := bareContacts G J x - 2
+    have hh := low_excess_le_remaining_at_high (u := u) hJ hu
+    change (∑ x ∈ (univ \ H : Finset (Fin 67)), e x) ≤ _ at hh
+    have hPoint := single_le_sum (f := e) (fun _ _ => Nat.zero_le _)
+      (show a ∈ (univ \ H : Finset (Fin 67)) from mem_sdiff.mpr ⟨mem_univ _,ha⟩)
+    change bareContacts G J a - 2 ≤ _ at hPoint
+    exact ⟨hk6,hRaw,by omega,by omega⟩
+  refine ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hCols,?_,
+    hExceptionalCap,hCapFive,hSpill⟩
   have hSum := sum_bareContacts_comm (G := G) (J ∩ X) U
   change _ + (Z \ J).card + (J ∩ U).card ≤ 7
   rw [hSum]
@@ -136,7 +177,7 @@ theorem noP_seven_mixed_double_has_inactive_center
   obtain ⟨huU,hvu⟩ := mem_filter.mp hu
   obtain ⟨huH,hu8⟩ := mem_filter.mp huU
   have huv : Bare G u v := ⟨hvu.1.symm,fun ⟨a,hau,hav⟩ => hvu.2 ⟨a,hav,hau⟩⟩
-  obtain ⟨J,_,_,hvJ,_,_,_,_,_,_,_,hk,hWidth,hCountLeaves,_,_⟩ :=
+  obtain ⟨J,_,_,hvJ,_,_,_,_,_,_,_,hk,hWidth,hCountLeaves,_,_,_⟩ :=
     noP_seven_mixed_star_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       huH hu8 hv hv8 huv
   change (J ∩ U).card = 5 ∨ (J ∩ U).card = 6 at hk
@@ -199,7 +240,7 @@ theorem noP_seven_mixed_double_terminal_omits_just_its_leaves
       ∀ a ∉ H, bareContacts G J a ≤ 2 := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
-  obtain ⟨J,hJ,_,hvJ,huJ,_,_,hr,_,_,_,hk,_,hCost,_,hCap⟩ :=
+  obtain ⟨J,hJ,_,hvJ,huJ,_,_,hr,_,_,_,hk,_,hCost,_,hCap,_⟩ :=
     noP_seven_mixed_star_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       hu hu8 hv hv8 huv
   have hV : v ∈ J ∩ X := mem_inter.mpr ⟨hvJ,mem_sdiff.mpr
