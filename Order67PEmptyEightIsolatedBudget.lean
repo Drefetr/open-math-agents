@@ -53,24 +53,24 @@ theorem noP_eight_isolated_effective_budget
 #print axioms noP_eight_isolated_effective_budget
 
 open Classical in
-theorem noP_eight_isolated_marked_budget
+theorem noP_isolated_marked_budget_by_count
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
     (hI : G.IsIndepSet I) {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    let U := H.filter fun y => spokes G H y = 8
     effective G I + bareContacts G (I \ H) u + (∑ x ∈ I ∩ H, (7 - spokes G H x)) ≤
-      5 * I.card + 10 + 3 * (I ∩ H.filter (fun y => spokes G H y = 8)).card +
+      5 * I.card + 2 * (13 - U.card) + 3 * (I ∩ U).card +
         (if spokes G H u = 8 then 2 else 0) := by
   let U := H.filter fun y => spokes G H y = 8
   let V := (U \ I).erase u
   let W := (H \ I).erase u
   let S := I ∩ H
   let q (y : Fin 67) := 2 - bareContacts G S y - (if y ∈ U then 1 else 0)
-  have hU : U.card = 8 := hCount
+  have hU : U.card ≤ 13 := (card_le_card (show U ⊆ H from filter_subset _ _)).trans_eq hH
   have hV : V ⊆ W := by
     intro y hy
     obtain ⟨hne,hy⟩ := mem_erase.mp hy
@@ -107,12 +107,32 @@ theorem noP_eight_isolated_marked_budget
   change effective G I + U.card + bareContacts G (I \ H) u +
     (∑ x ∈ I ∩ H, (7 - spokes G H x)) + _ + (∑ y ∈ W, q y) ≤
       5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card at hMain
-  change _ ≤ 5 * I.card + 10 + 3 * (I ∩ U).card + (if spokes G H u = 8 then 2 else 0)
+  change _ ≤ 5 * I.card + 2 * (13 - U.card) + 3 * (I ∩ U).card +
+    (if spokes G H u = 8 then 2 else 0)
   by_cases hu8 : spokes G H u = 8
   · simp only [if_pos hu8] at hVcard hMain ⊢
     omega
   · simp only [if_neg hu8] at hVcard hMain ⊢
     omega
+
+#print axioms noP_isolated_marked_budget_by_count
+
+open Classical in
+theorem noP_eight_isolated_marked_budget
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hI : G.IsIndepSet I) {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    effective G I + bareContacts G (I \ H) u + (∑ x ∈ I ∩ H, (7 - spokes G H x)) ≤
+      5 * I.card + 10 + 3 * (I ∩ H.filter (fun y => spokes G H y = 8)).card +
+        (if spokes G H u = 8 then 2 else 0) := by
+  have h := noP_isolated_marked_budget_by_count hG hNo14 hH hLow hSpokes hAlpha hP hIso hI hu huI
+  simp only [hCount] at h
+  exact h
 
 #print axioms noP_eight_isolated_marked_budget
 
