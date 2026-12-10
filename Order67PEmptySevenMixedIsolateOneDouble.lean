@@ -154,4 +154,97 @@ theorem noP_seven_mixed_isolate_single_terminal_omissions
   omega
 
 #print axioms noP_seven_mixed_isolate_single_terminal_omissions
+
+
+open Classical in
+theorem noP_seven_mixed_isolate_one_double_impossible
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    ∀ z ∈ U, bareContacts G H z = 0 →
+    ∀ p ∈ X, bareContacts G U p = 2 →
+    (X.filter (fun y => bareContacts G U y = 1)).card = 4 → False := by
+  intro U X z hz hz0 p hp hp2 hFour
+  obtain ⟨q,hq,_,hq0,s,hs,hs1,hsp,hsq⟩ :=
+    noP_seven_mixed_isolate_one_double_single_contact hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount z hz hz0 p hp hp2 hFour
+  have hRev {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
+    ⟨h.1.symm,fun ⟨c,hcb,hca⟩ => h.2 ⟨c,hca,hcb⟩⟩
+  change bareContacts G U s = 1 at hs1
+  have hsPos : 0 < bareContacts G U s := by omega
+  obtain ⟨u,hu⟩ := card_pos.mp hsPos
+  obtain ⟨huU,hsu⟩ := mem_filter.mp hu
+  obtain ⟨J,_,_,hsJ,huJ,_,_,_,_,hCap,hCases⟩ :=
+    noP_seven_mixed_isolate_terminal_profile hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount z hz hz0 u huU s hs (hRev hsu)
+  rcases hCases with ⟨h6,_⟩ | ⟨h5,hzJ,_⟩ | ⟨h5,_,a,b,hab,hAB,_,_,_,_,hExact,hMin⟩
+  · exact noP_seven_mixed_isolate_single_terminal_omissions hG hNo14 hH hLow
+      hSpokes hAlpha hP hCount z hz hz0 u huU s hs (hRev hsu) p hp hp2 hsp
+      J hsJ huJ hCap (Or.inl (Nat.le_of_eq h6.symm))
+  · exact noP_seven_mixed_isolate_single_terminal_omissions hG hNo14 hH hLow
+      hSpokes hAlpha hP hCount z hz hz0 u huU s hs (hRev hsu) p hp hp2 hsp
+      J hsJ huJ hCap (Or.inr ⟨h5,hzJ⟩)
+  have hUH : U ⊆ H := filter_subset _ _
+  have hsXJ : s ∈ J ∩ X := mem_inter.mpr ⟨hsJ,hs⟩
+  have hSX : (J ∩ X).card = 2 := by rw [hAB]; simp [hab]
+  have hqEmpty : U.filter (Bare G q) = ∅ := card_eq_zero.mp hq0
+  have hsOnly : U.filter (Bare G s) = {u} :=
+    (eq_of_subset_of_card_le (singleton_subset_iff.mpr hu) (by rw [card_singleton]; exact hs1.le)).symm
+  have hPart := card_sdiff_add_card_inter U J
+  rw [inter_comm U J,show U.card = 7 from hCount] at hPart
+  have huOut : u ∈ U \ J := mem_sdiff.mpr ⟨huU,huJ⟩
+  have hErase : ((U \ J).erase u).card = 1 := by
+    rw [card_erase_of_mem huOut]
+    change (J ∩ U).card = 5 at h5
+    omega
+  have hqJ : q ∉ J := by
+    intro hqJ
+    have hsqNe : s ≠ q := fun he => (by decide : (1 : ℕ) ≠ 0) (hs1.symm.trans (he.symm ▸ hq0))
+    have hPair : ({s,q} : Finset (Fin 67)) = J ∩ X := by
+      apply eq_of_subset_of_card_le
+      · intro x hx
+        rcases mem_insert.mp hx with rfl | hx
+        · exact hsXJ
+        · obtain rfl := mem_singleton.mp hx
+          exact mem_inter.mpr ⟨hqJ,hq⟩
+      · simp [hSX,hsqNe]
+    obtain ⟨w,hw⟩ := card_pos.mp (show 0 < ((U \ J).erase u).card by omega)
+    obtain ⟨hwu,hwOut⟩ := mem_erase.mp hw
+    have hwU := (mem_sdiff.mp hwOut).1
+    have hPos := hMin w hw
+    obtain ⟨x,hx⟩ := card_pos.mp hPos
+    obtain ⟨hxJH,hwx⟩ := mem_filter.mp hx
+    obtain ⟨hxJ,hxH⟩ := mem_inter.mp hxJH
+    by_cases hxU : x ∈ U
+    · exact noP_seven_mixed_no_internal_bare_pair hG hNo14 hH hLow hSpokes hAlpha hP
+        hCount (hUH hwU) (mem_filter.mp hwU).2 hxH (mem_filter.mp hxU).2 hwx
+    have hxPair : x ∈ ({s,q} : Finset (Fin 67)) := hPair.symm ▸
+      mem_inter.mpr ⟨hxJ,mem_sdiff.mpr ⟨hxH,hxU⟩⟩
+    rcases mem_insert.mp hxPair with rfl | hx
+    · have hh : w ∈ U.filter (Bare G x) := mem_filter.mpr ⟨hwU,hRev hwx⟩
+      rw [hsOnly] at hh
+      exact hwu (mem_singleton.mp hh)
+    · obtain rfl := mem_singleton.mp hx
+      have hh : w ∈ U.filter (Bare G x) := mem_filter.mpr ⟨hwU,hRev hwx⟩
+      simp [hqEmpty] at hh
+  have hSub : (J ∩ H).filter (Bare G q) ⊆ (J ∩ X).erase s := by
+    intro x hx
+    obtain ⟨hxJH,hqx⟩ := mem_filter.mp hx
+    obtain ⟨hxJ,hxH⟩ := mem_inter.mp hxJH
+    refine mem_erase.mpr ⟨fun he => hsq (he ▸ hRev hqx),mem_inter.mpr ⟨hxJ,?_⟩⟩
+    refine mem_sdiff.mpr ⟨hxH,fun hxU => ?_⟩
+    have hh : x ∈ U.filter (Bare G q) := mem_filter.mpr ⟨hxU,hqx⟩
+    simp [hqEmpty] at hh
+  have hBound := card_le_card hSub
+  rw [card_erase_of_mem hsXJ,hSX] at hBound
+  change bareContacts G (J ∩ H) q ≤ 2 - 1 at hBound
+  have hTwo := hExact q (mem_sdiff.mpr ⟨hq,hqJ⟩)
+  omega
+
+#print axioms noP_seven_mixed_isolate_one_double_impossible
 end Erdos151.Order67.ThirteenHighThirteen
