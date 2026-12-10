@@ -56,19 +56,19 @@ theorem isolated_eight_spoke_near_set_false
 #print axioms isolated_eight_spoke_near_set_false
 
 open Classical in
-theorem isolated_eight_spoke_contradiction_of_marked_cap
+theorem isolated_eight_spoke_contradiction_of_near_exclusion
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hH : H.card = 13) (hAlpha : G.indepNum = 13)
-    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hH : H.card = 13)
+    (hCount : 7 ≤ (H.filter (fun y => spokes G H y = 8)).card)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
-    (hCap : ∀ u ∈ H, spokes G H u = 8 → ∀ J : Finset (Fin 67),
-      G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
-      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2) :
+    (hNear : ∀ u ∈ H, spokes G H u = 8 → ∀ J : Finset (Fin 67),
+      G.IsIndepSet J → 9 ≤ J.card → (J ∩ H).card + 17 ≤ 2 * J.card →
+      16 ≤ J.card + bareContacts G (J \ H) u → False) :
     False := by
   let U := H.filter fun y => spokes G H y = 8
   have hUsub : U ⊆ H := filter_subset _ _
-  have hUcount : 9 ≤ U.card := hCount
+  have hUcount : 7 ≤ U.card := hCount
   have hOther : (H \ U).card ≤ 6 := by
     rw [card_sdiff_of_subset hUsub,hH]
     omega
@@ -98,7 +98,7 @@ theorem isolated_eight_spoke_contradiction_of_marked_cap
       obtain ⟨hyL,huy⟩ := mem_filter.mp hy
       exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_insert_of_mem hy,(mem_sdiff.mp hyL).2⟩,huy⟩
     have hr : C.card ≤ bareContacts G (I \ H) u := card_le_card hSub
-    exact isolated_eight_spoke_near_set_false hG hNo14 hAlpha (hCap u huH hu8) hI
+    exact hNear u huH hu8 I hI
       (by omega) (by rw [hEmpty,hI9]; decide) (by omega)
   obtain ⟨u,hu⟩ := card_pos.mp (by omega : 0 < U.card)
   obtain ⟨huH,hu8⟩ := mem_filter.mp hu
@@ -121,12 +121,30 @@ theorem isolated_eight_spoke_contradiction_of_marked_cap
     (fun x hx => (mem_filter.mp hx).2.1)
   · intro J hJ hSize hWidth hKeep
     have := retained J
-    exact isolated_eight_spoke_near_set_false hG hNo14 hAlpha (hCap u huH hu8)
+    exact hNear u huH hu8 J
       hJ (by omega) (by omega) (by omega)
   · intro J hJ hSize hWidth hKeep
     have := retained J
-    exact isolated_eight_spoke_near_set_false hG hNo14 hAlpha (hCap u huH hu8)
+    exact hNear u huH hu8 J
       hJ (by omega) (by omega) (by omega)
+
+#print axioms isolated_eight_spoke_contradiction_of_near_exclusion
+
+open Classical in
+theorem isolated_eight_spoke_contradiction_of_marked_cap
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 13)
+    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hCap : ∀ u ∈ H, spokes G H u = 8 → ∀ J : Finset (Fin 67),
+      G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
+      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2) :
+    False := by
+  apply isolated_eight_spoke_contradiction_of_near_exclusion hG hNo14 hH (by omega) hIso
+  intro u hu hu8 J hJ hSize hWidth hRetained
+  exact isolated_eight_spoke_near_set_false hG hNo14 hAlpha (hCap u hu hu8)
+    hJ hSize hWidth hRetained
 
 #print axioms isolated_eight_spoke_contradiction_of_marked_cap
 
