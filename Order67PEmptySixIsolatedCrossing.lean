@@ -9,7 +9,7 @@ open ElevenHighThirteen (spokes effective)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_six_isolated_marked_crossing_budget
+theorem noP_six_isolated_marked_crossing_core
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -17,16 +17,14 @@ theorem noP_six_isolated_marked_crossing_budget
     (hP : eightTenHighs G H = ∅)
     (hCount : (H.filter fun y => spokes G H y = 8).card = 6)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
-    (hGrade : ∀ x, bareDegree G x ≤ 9)
     (hI : G.IsIndepSet I) {u : Fin 67} (hu : u ∈ H)
     (hu8 : spokes G H u = 8) (huI : u ∉ I) :
     let X := H \ H.filter (fun y => spokes G H y = 8)
     let s := (I ∩ X).card
     let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
     let C := ∑ y ∈ X \ I, min (bareContacts G (I ∩ H) y) 2
-    (effective G I + bareContacts G (I \ H) u + s + δ ≤
-      5 * I.card + 3 * (I ∩ H).card + 2 + C) ∧
-      C ≤ min ((7 - s) * min 2 s) (s + 2 * δ) := by
+    effective G I + bareContacts G (I \ H) u + s + δ ≤
+      5 * I.card + 3 * (I ∩ H).card + 2 + C := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   let S := I ∩ H
@@ -108,6 +106,41 @@ theorem noP_six_isolated_marked_crossing_budget
   rw [hUnion,sum_union hDis,hV] at hMain
   have hBase : effective G I + r + T.card + δ ≤ 5 * I.card + 3 * S.card + 2 + C := by
     omega
+  exact hBase
+
+open Classical in
+theorem noP_six_isolated_marked_crossing_budget
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 6)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hGrade : ∀ x, bareDegree G x ≤ 9)
+    (hI : G.IsIndepSet I) {u : Fin 67} (hu : u ∈ H)
+    (hu8 : spokes G H u = 8) (huI : u ∉ I) :
+    let X := H \ H.filter (fun y => spokes G H y = 8)
+    let s := (I ∩ X).card
+    let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
+    let C := ∑ y ∈ X \ I, min (bareContacts G (I ∩ H) y) 2
+    (effective G I + bareContacts G (I \ H) u + s + δ ≤
+      5 * I.card + 3 * (I ∩ H).card + 2 + C) ∧
+      C ≤ min ((7 - s) * min 2 s) (s + 2 * δ) := by
+  let U := H.filter fun y => spokes G H y = 8
+  let X := H \ U
+  let S := I ∩ H
+  let T := I ∩ X
+  let Y := X \ I
+  let δ := ∑ x ∈ S, (7 - spokes G H x)
+  let C := ∑ y ∈ Y, min (bareContacts G S y) 2
+  have hX : X.card = 7 := by
+    change (H \ U).card = 7
+    rw [card_sdiff_of_subset (show U ⊆ H from filter_subset _ _),hH,show U.card = 6 from hCount]
+  have hPartY : Y.card + T.card = X.card := by
+    simpa only [Y,T,inter_comm X I] using card_sdiff_add_card_inter X I
+  have hBase := noP_six_isolated_marked_crossing_core hG hNo14 hH hLow hSpokes hAlpha hP hCount
+    hIso hI hu hu8 huI
   change _ ∧ C ≤ min ((7 - T.card) * min 2 T.card) (T.card + 2 * δ)
   refine ⟨hBase,?_⟩
   have hContact (y : Fin 67) (hy : y ∈ Y) :
@@ -157,6 +190,7 @@ theorem noP_six_isolated_marked_crossing_budget
     change _ ≤ δ at hDef
     omega
 
+#print axioms noP_six_isolated_marked_crossing_core
 #print axioms noP_six_isolated_marked_crossing_budget
 
 end Erdos151.Order67.ThirteenHighThirteen
