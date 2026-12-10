@@ -12,15 +12,17 @@ open TwelveHighUpper (eightTenHighs effective_add_center_excess_le_raw
   bare_row_card bare_row_independent omitted_of_positive_low_contacts)
 
 open Classical in
-theorem noP_eight_mixed_seven_spoke_grade_ne_ten
+private theorem noP_eight_seven_spoke_grade_ne_ten_aux
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
     (hCount : (H.filter (fun y => spokes G H y = 8)).card = 8)
-    (hTriple : ∃ y ∉ H, 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y)
-    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7) : bareDegree G u ≠ 10 := by
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7)
+    (hBranch : (∃ y ∉ H, 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y) ∨
+      bareRow G u ∩ H.filter (fun x => spokes G H x = 8) = ∅) :
+    bareDegree G u ≠ 10 := by
   intro hb
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
@@ -29,7 +31,8 @@ theorem noP_eight_mixed_seven_spoke_grade_ne_ten
   have hCut := (bare_row_cut (G := G) (H := H) u).1
   change (A ∩ H).card + spokes G H u = bareDegree G u at hCut
   obtain ⟨J,m,hJ,hLocal,hChain⟩ := exists_ordinary_local_after_enlargements hAI
-  obtain ⟨hSize,hLost,_⟩ := enlargement_chain_bounds hChain
+  change EnlargementChain A J m at hChain
+  obtain ⟨hSize,hLost,hGain⟩ := enlargement_chain_bounds hChain
   let S := J ∩ H
   let r := bareContacts G (J \ H) u
   let k := (J ∩ U).card
@@ -86,13 +89,61 @@ theorem noP_eight_mixed_seven_spoke_grade_ne_ten
   · have hf : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal h
     have := hMark 84 hf
     omega
-  · obtain ⟨y,hy,hy3⟩ := hTriple
-    have hCap := noP_eight_no_maximum_retaining_four_of_low_triple
-      hG hNo14 hH hLow hSpokes hAlpha hP hCount hy hy3 hJ h hu huJ
-    change r ≤ 3 at hCap
-    omega
+  · rcases hBranch with ⟨y,hy,hy3⟩ | hEmpty
+    · have hCap := noP_eight_no_maximum_retaining_four_of_low_triple
+        hG hNo14 hH hLow hSpokes hAlpha hP hCount hy hy3 hJ h hu huJ
+      change r ≤ 3 at hCap
+      omega
+    · have hSub : J ∩ U ⊆ J \ A := by
+        intro x hx
+        obtain ⟨hxJ,hxU⟩ := mem_inter.mp hx
+        refine mem_sdiff.mpr ⟨hxJ,?_⟩
+        intro hxA
+        have he : x ∈ A ∩ U := mem_inter.mpr ⟨hxA,hxU⟩
+        have hEmpty' : A ∩ U = ∅ := hEmpty
+        rw [hEmpty'] at he
+        exact notMem_empty x he
+      have hK : k ≤ (J \ A).card := card_le_card hSub
+      have hf := effective_floor_at_independent_thirteen hNo14 hJ h
+      have := hMark 95 hf
+      omega
+
+open Classical in
+theorem noP_eight_mixed_seven_spoke_grade_ne_ten
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hTriple : ∃ y ∉ H, 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7) : bareDegree G u ≠ 10 :=
+  noP_eight_seven_spoke_grade_ne_ten_aux hG hNo14 hH hLow hSpokes hAlpha
+    hP hCount hu hu7 (Or.inl hTriple)
 
 #print axioms noP_eight_mixed_seven_spoke_grade_ne_ten
+
+open Classical in
+theorem noP_eight_no_mixed_seven_spoke_grade_ne_ten
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hNoMixed : ∀ x ∈ H, spokes G H x = 8 →
+      ∀ y ∈ H, spokes G H y ≠ 8 → ¬ G.Adj x y)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7) : bareDegree G u ≠ 10 := by
+  apply noP_eight_seven_spoke_grade_ne_ten_aux hG hNo14 hH hLow hSpokes hAlpha
+    hP hCount hu hu7
+  right
+  apply eq_empty_iff_forall_notMem.mpr
+  intro v hv
+  obtain ⟨hvA,hvU⟩ := mem_inter.mp hv
+  obtain ⟨hvH,hv8⟩ := mem_filter.mp hvU
+  exact hNoMixed v hvH hv8 u hu (by omega) (mem_filter.mp hvA).2.1.symm
+
+#print axioms noP_eight_no_mixed_seven_spoke_grade_ne_ten
 
 open Classical in
 theorem noP_eight_grade_eleven_low_and_U_row_counts
