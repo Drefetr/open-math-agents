@@ -31,6 +31,67 @@ theorem noP_remaining_eight_spoke_hub_counts
   omega
 
 open Classical in
+theorem noP_raw_upper_from_grade_bounds
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅) :
+    let U := H.filter fun y => spokes G H y = 8
+    let S := J ∩ H
+    let k := (J ∩ U).card
+    let B := ∑ x ∈ J, bareDegree G x
+    let δ := ∑ x ∈ S, (7 - spokes G H x)
+    B + k ≤ 5 * J.card + 5 * S.card + δ ∧
+      B + 3 * k ≤ 5 * J.card + 7 * S.card := by
+  intro U S k B δ
+  have hGrade (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 12 := by
+    have hLe := (bare_degree_le_independence_number G x).trans_eq hAlpha
+    have hNe := noP_bare_grade_ne_thirteen hG hNo14 hH hLow hSpokes hAlpha hP (mem_inter.mp hx).2
+    omega
+  have hS9 (x : Fin 67) (hx : x ∈ S) :
+      bareDegree G x + (if x ∈ U then 1 else 0) ≤ 10 + (7 - spokes G H x) := by
+    have h17 := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
+      (mem_inter.mp hx).2
+    by_cases hxU : x ∈ U
+    · have h8 := (mem_filter.mp hxU).2
+      simp only [hxU,if_true]
+      omega
+    · simp only [hxU,if_false]
+      omega
+  have hSU : S.filter (fun x => x ∈ U) = J ∩ U := by
+    ext x
+    simp only [S,mem_filter,mem_inter]
+    exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,(mem_filter.mp h.2).1⟩,h.2⟩⟩
+  have hIndicator (d : ℕ) : (∑ x ∈ S, (if x ∈ U then d else 0)) = k * d := by
+    rw [← sum_filter,hSU,sum_const,smul_eq_mul]
+  have hHigh := sum_le_sum hS9
+  rw [sum_add_distrib,sum_add_distrib,hIndicator,sum_const,smul_eq_mul] at hHigh
+  change (∑ x ∈ S, bareDegree G x) + k * 1 ≤ S.card * 10 + δ at hHigh
+  have hHard (x : Fin 67) (hx : x ∈ S) :
+      bareDegree G x + (if x ∈ U then 3 else 0) ≤ 12 := by
+    split
+    · have hxU : x ∈ U := by assumption
+      have hx8 := (mem_filter.mp hxU).2
+      have h17 := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
+        (mem_inter.mp hx).2
+      omega
+    · simpa using hGrade x hx
+  have hHighHard := sum_le_sum hHard
+  rw [sum_add_distrib,hIndicator,sum_const,smul_eq_mul] at hHighHard
+  have hLowSum := sum_le_sum (s := J \ H) (fun x hx => hLow x (mem_sdiff.mp hx).2)
+  rw [sum_const,smul_eq_mul] at hLowSum
+  have hPart := card_sdiff_add_card_inter J H
+  change (J \ H).card + S.card = J.card at hPart
+  have hRaw := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
+  rw [sdiff_inter_self_left] at hRaw
+  change (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = B at hRaw
+  change (∑ x ∈ S, bareDegree G x) + k * 3 ≤ S.card * 12 at hHighHard
+  have hRawSoft : B + k ≤ 5 * J.card + 5 * S.card + δ := by omega
+  have hRawHard : B + 3 * k ≤ 5 * J.card + 7 * S.card := by omega
+  exact ⟨hRawSoft,hRawHard⟩
+
+open Classical in
 theorem noP_six_eighter_no_eleven_six
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -90,50 +151,10 @@ theorem noP_six_eighter_no_eleven_six
     have hU6 : U.card = 6 := hCount
     omega
   have hK : k ≤ 6 := (card_le_card inter_subset_right).trans_eq hCount
-  have hGrade (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 12 := by
-    have hLe := (bare_degree_le_independence_number G x).trans_eq hAlpha
-    have hNe := noP_bare_grade_ne_thirteen hG hNo14 hH hLow hSpokes hAlpha hP (mem_inter.mp hx).2
-    omega
-  have hS9 (x : Fin 67) (hx : x ∈ S) :
-      bareDegree G x + (if x ∈ U then 1 else 0) ≤ 10 + (7 - spokes G H x) := by
-    have h17 := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
-      (mem_inter.mp hx).2
-    by_cases hxU : x ∈ U
-    · have h8 := (mem_filter.mp hxU).2
-      simp only [hxU,if_true]
-      omega
-    · simp only [hxU,if_false]
-      omega
-  have hSU : S.filter (fun x => x ∈ U) = J ∩ U := by
-    ext x
-    simp only [S,mem_filter,mem_inter]
-    exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,(mem_filter.mp h.2).1⟩,h.2⟩⟩
-  have hIndicator (d : ℕ) : (∑ x ∈ S, (if x ∈ U then d else 0)) = k * d := by
-    rw [← sum_filter,hSU,sum_const,smul_eq_mul]
-  have hHigh := sum_le_sum hS9
-  rw [sum_add_distrib,sum_add_distrib,hIndicator,sum_const,smul_eq_mul] at hHigh
-  change (∑ x ∈ S, bareDegree G x) + k * 1 ≤ S.card * 10 + δ at hHigh
-  have hHard (x : Fin 67) (hx : x ∈ S) :
-      bareDegree G x + (if x ∈ U then 3 else 0) ≤ 12 := by
-    split
-    · have hxU : x ∈ U := by assumption
-      have hx8 := (mem_filter.mp hxU).2
-      have h17 := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP
-        (mem_inter.mp hx).2
-      omega
-    · simpa using hGrade x hx
-  have hHighHard := sum_le_sum hHard
-  rw [sum_add_distrib,hIndicator,sum_const,smul_eq_mul] at hHighHard
-  have hLowSum := sum_le_sum (s := J \ H) (fun x hx => hLow x (mem_sdiff.mp hx).2)
-  rw [sum_const,smul_eq_mul] at hLowSum
-  have hPart := card_sdiff_add_card_inter J H
-  change (J \ H).card + S.card = J.card at hPart
-  have hRaw := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
-  rw [sdiff_inter_self_left] at hRaw
-  change (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = B at hRaw
-  change (∑ x ∈ S, bareDegree G x) + k * 3 ≤ S.card * 12 at hHighHard
-  have hRawSoft : B + k ≤ 5 * J.card + 5 * S.card + δ := by omega
-  have hRawHard : B + 3 * k ≤ 5 * J.card + 7 * S.card := by omega
+  obtain ⟨hRawSoft,hRawHard⟩ := noP_raw_upper_from_grade_bounds (J := J)
+    hG hNo14 hH hLow hSpokes hAlpha hP
+  change B + k ≤ 5 * J.card + 5 * S.card + δ at hRawSoft
+  change B + 3 * k ≤ 5 * J.card + 7 * S.card at hRawHard
   change S.card ≤ 5 + 2 * m at hSL
   have hRank : J.card = 11 ∨ J.card = 12 ∨ J.card = 13 := by omega
   rcases hRank with h | h | h
