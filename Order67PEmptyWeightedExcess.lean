@@ -51,4 +51,33 @@ theorem sum_spoke_excess_le_weighted {ι κ : Type*}
 
 #print axioms sum_spoke_excess_le_weighted
 
+open Classical in
+theorem card_le_three_mul_excess_of_spoke_witness {ι κ : Type*}
+    (M : Finset ι) (L : Finset κ) (spoke : ι → κ → Prop) (d : κ → ℕ)
+    (hCap : ∀ y ∈ L, (M.filter (fun u => spoke u y)).card ≤ d y)
+    (hWitness : ∀ u ∈ M, ∃ y ∈ L, spoke u y ∧ 3 ≤ d y) :
+    M.card ≤ 3 * (∑ y ∈ L, (d y - 2)) := by
+  have hEach (u : ι) (hu : u ∈ M) :
+      1 ≤ ∑ y ∈ L, (if spoke u y ∧ 3 ≤ d y then 1 else 0 : ℕ) := by
+    obtain ⟨y, hy, huy, hd⟩ := hWitness u hu
+    have hOne := single_le_sum
+      (f := fun y => if spoke u y ∧ 3 ≤ d y then (1 : ℕ) else 0)
+      (fun _ _ => Nat.zero_le _) hy
+    simpa [huy, hd] using hOne
+  have hSum := sum_le_sum hEach
+  rw [sum_const, smul_eq_mul, mul_one, sum_comm] at hSum
+  have hBound : (∑ y ∈ L, ∑ u ∈ M, (if spoke u y ∧ 3 ≤ d y then 1 else 0 : ℕ)) ≤
+      ∑ y ∈ L, 3 * (d y - 2) := by
+    apply sum_le_sum
+    intro y hy
+    by_cases hd : 3 ≤ d y
+    · simp only [hd, and_true]
+      rw [← sum_filter, sum_const, smul_eq_mul, mul_one]
+      exact (hCap y hy).trans (by omega)
+    · simp [hd]
+  rw [← mul_sum] at hBound
+  exact hSum.trans hBound
+
+#print axioms card_le_three_mul_excess_of_spoke_witness
+
 end Erdos151.Order67.ThirteenHighThirteen
