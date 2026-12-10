@@ -5,6 +5,8 @@ import Order67ThirteenHighTenMAtMostTwoStart
 namespace Erdos151.Order67.ElevenHighThirteen
 
 open Finset SimpleGraph
+open Erdos151.Order67.ManyHigh (spokeDeficit markedShortage)
+open Erdos151.Order67.ManyHigh (spokeDeficit markedShortage)
 
 noncomputable section
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
@@ -27,7 +29,10 @@ theorem thirteen_ten_mle2_successor_selected_seven_profile
       (∀ x ∈ K ∩ H, x ≠ w → bareDegree G x = 9) ∧
       (∀ x ∈ K ∩ H, spokes G H x = 7 → x = w) ∧
       4 ≤ ∑ x ∈ (K ∩ H).erase w, (7 - spokes G H x) ∧
-      ((H.filter (fun x => spokes G H x = 7)) \ K).card ≤ 1 := by
+      ((H.filter (fun x => spokes G H x = 7)) \ K).card ≤ 1 ∧
+      2 * ((H.filter (fun x => spokes G H x = 7)).card - 1) ≤ markedShortage G H K v ∧
+      (∑ x ∈ (K ∩ H), (7 - spokes G H x)) +
+        2 * ((H.filter (fun x => spokes G H x = 7)).card - 1) ≤ 8 := by
   have hSevenB : ∀ x ∈ K ∩ H, spokes G H x = 7 → bareDegree G x ≤ 8 := by
     intro x hx hx7
     exact thirteen_ten_seven_spoke_grade_le_eight hG hNo14 hAlpha hLow hB
@@ -79,7 +84,21 @@ theorem thirteen_ten_mle2_successor_selected_seven_profile
     rw [hSelEq] at hSplit
     simp at hSplit
     omega
-  exact ⟨w, hw, hw7, hwb, hOther, hOnly, hRest, by simpa [M] using hOmitted⟩
+  have hShort := thirteen_ten_six_spoke_unique_selected_shortage
+    hG hNo14 hAlpha hLow hB hH hK hK10 hv hv6 hWidth hKeep hw hw7 hwb hOther
+  have hCap := thirteen_ten_six_spoke_deficit_cap hG hNo14 hAlpha hLow hH
+    hK hK10 hv hWidth hKeep
+  have hSpokeEq := thirteen_ten_spokeDeficit_eq_delta7 hSpokes (K := K)
+  have hSpokeLower : (∑ x ∈ (K ∩ H), (7 - spokes G H x)) + 5 ≤ spokeDeficit G H K := by
+    rw [hSpokeEq, hWidth]
+  have hBudget : (∑ x ∈ (K ∩ H), (7 - spokes G H x)) +
+      markedShortage G H K v ≤ 8 := by omega
+  have hShortM : 2 * (M.card - 1) ≤ markedShortage G H K v := by simpa [M] using hShort
+  have hCombined : (∑ x ∈ (K ∩ H), (7 - spokes G H x)) +
+      2 * (M.card - 1) ≤ 8 := by omega
+  exact ⟨w, hw, hw7, hwb, hOther, hOnly, hRest,
+    (by simpa [M] using hOmitted), (by simpa [M] using hShort),
+    (by simpa [M] using hCombined)⟩
 
 #print axioms thirteen_ten_mle2_successor_selected_seven_profile
 
