@@ -137,4 +137,91 @@ theorem noP_eight_isolated_seven_spoke_degree_le_eight
 
 #print axioms noP_eight_isolated_seven_spoke_degree_le_eight
 
+open Classical in
+theorem noP_eight_isolated_maximum_retains_at_most_two
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    {u : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8) (huI : u ∉ I) :
+    bareContacts G (I \ H) u ≤ 2 := by
+  let U := H.filter fun y => spokes G H y = 8
+  let S := I ∩ H
+  let r := bareContacts G (I \ H) u
+  let δ := ∑ x ∈ S, (7 - spokes G H x)
+  have hU : U.card = 8 := hCount
+  have hk : (I ∩ U).card ≤ 7 := by
+    have hs : I ∩ U ⊆ U.erase u := by
+      intro x hx
+      obtain ⟨hxI,hxU⟩ := mem_inter.mp hx
+      exact mem_erase.mpr ⟨fun h => huI (h ▸ hxI),hxU⟩
+    have hLe := card_le_card hs
+    rw [card_erase_of_mem (mem_filter.mpr ⟨hu,hu8⟩ : u ∈ U),hU] at hLe
+    exact hLe
+  by_contra! hR
+  change 2 < r at hR
+  have hMark := noP_eight_isolated_marked_budget hG hNo14 hH hLow hSpokes
+    hAlpha hP hCount hIso hI hu huI
+  rw [if_pos hu8] at hMark
+  change effective G I + r + δ ≤ 5 * I.card + 10 + 3 * (I ∩ U).card + 2 at hMark
+  have hFloor : 95 ≤ effective G I := effective_floor_at_independent_thirteen hNo14 hI hI13
+  have hZero : δ = 0 := by omega
+  have hGrade := noP_eight_isolated_bare_degree_le_nine hG hNo14 hH hLow
+    hSpokes hAlpha hP hCount hIso
+  have hEach (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 8 := by
+    have hxH := (mem_inter.mp hx).2
+    have hDef := single_le_sum (f := fun x => 7 - spokes G H x)
+      (fun _ _ => Nat.zero_le _) hx
+    change 7 - spokes G H x ≤ δ at hDef
+    by_cases hx8 : spokes G H x = 8
+    · have hNo : bareContacts G H x = 0 := by
+        apply card_eq_zero.mpr
+        exact eq_empty_iff_forall_notMem.mpr fun y hy =>
+          hIso x hxH hx8 y (mem_filter.mp hy).1 (mem_filter.mp hy).2.1
+      have hCut := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
+      omega
+    · have hx7 : spokes G H x = 7 := by have := hSpokes x hxH; omega
+      exact noP_eight_isolated_seven_spoke_degree_le_eight hG hNo14 hH hLow
+        hSpokes hAlpha hP hCount hIso hxH hx7
+  let c : ManyHigh.Context G H := ⟨hG,hNo14,by omega,hLow,hSpokes⟩
+  have hRaw := c.raw_partition_bound I
+  change (∑ x ∈ I, bareDegree G x) ≤ 5 * (I \ H).card + ∑ x ∈ S, bareDegree G x at hRaw
+  have hHigh := sum_le_sum hEach
+  rw [sum_const,smul_eq_mul] at hHigh
+  have hPart := card_sdiff_add_card_inter I H
+  change (I \ H).card + S.card = I.card at hPart
+  have hrLe : r ≤ (I \ H).card := card_filter_le _ _
+  have hEx := effective_add_center_excess_le_raw (H := H) hI huI
+  change effective G I + (r - 2) ≤ _ at hEx
+  omega
+
+#print axioms noP_eight_isolated_maximum_retains_at_most_two
+
+open Classical in
+theorem noP_eight_isolated_X_high_contacts_le
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    {x : Fin 67} (hx : x ∈ H) (hx8 : spokes G H x ≠ 8) :
+    bareContacts G H x ≤ 1 + 2 * (7 - spokes G H x) := by
+  have hGrade := noP_eight_isolated_bare_degree_le_nine hG hNo14 hH hLow
+    hSpokes hAlpha hP hCount hIso x
+  have hCut := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
+  have hSp := hSpokes x hx
+  by_cases hx7 : spokes G H x = 7
+  · have := noP_eight_isolated_seven_spoke_degree_le_eight hG hNo14 hH hLow
+      hSpokes hAlpha hP hCount hIso hx hx7
+    omega
+  · omega
+
+#print axioms noP_eight_isolated_X_high_contacts_le
+
 end Erdos151.Order67.ThirteenHighThirteen

@@ -53,6 +53,70 @@ theorem noP_eight_isolated_effective_budget
 #print axioms noP_eight_isolated_effective_budget
 
 open Classical in
+theorem noP_eight_isolated_marked_budget
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hI : G.IsIndepSet I) {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    effective G I + bareContacts G (I \ H) u + (∑ x ∈ I ∩ H, (7 - spokes G H x)) ≤
+      5 * I.card + 10 + 3 * (I ∩ H.filter (fun y => spokes G H y = 8)).card +
+        (if spokes G H u = 8 then 2 else 0) := by
+  let U := H.filter fun y => spokes G H y = 8
+  let V := (U \ I).erase u
+  let W := (H \ I).erase u
+  let S := I ∩ H
+  let q (y : Fin 67) := 2 - bareContacts G S y - (if y ∈ U then 1 else 0)
+  have hU : U.card = 8 := hCount
+  have hV : V ⊆ W := by
+    intro y hy
+    obtain ⟨hne,hy⟩ := mem_erase.mp hy
+    obtain ⟨hyU,hyI⟩ := mem_sdiff.mp hy
+    obtain ⟨hyH,hy8⟩ := mem_filter.mp hyU
+    exact mem_erase.mpr ⟨hne,mem_sdiff.mpr ⟨hyH,hyI⟩⟩
+  have hEach (y : Fin 67) (hy : y ∈ V) : q y = 1 := by
+    have hyU := (mem_sdiff.mp (mem_erase.mp hy).2).1
+    obtain ⟨hyH,hy8⟩ := mem_filter.mp hyU
+    have hz : bareContacts G S y = 0 := by
+      apply card_eq_zero.mpr
+      exact eq_empty_iff_forall_notMem.mpr (fun z hz =>
+        hIso y hyH hy8 z (mem_inter.mp (mem_filter.mp hz).1).2 (mem_filter.mp hz).2.1)
+    simp [q,hyU,hz]
+  have hSum : (∑ y ∈ V, q y) = V.card := by
+    rw [sum_congr rfl hEach,sum_const,smul_eq_mul,mul_one]
+  have hLe := sum_le_sum_of_subset_of_nonneg hV (f := q) (fun _ _ _ => Nat.zero_le _)
+  have hPart := card_sdiff_add_card_inter U I
+  rw [inter_comm U I] at hPart
+  have hVcard : V.card + (I ∩ U).card +
+      (if spokes G H u = 8 then 1 else 0) = U.card := by
+    change ((U \ I).erase u).card + (I ∩ U).card +
+      (if spokes G H u = 8 then 1 else 0) = U.card
+    by_cases hu8 : spokes G H u = 8
+    · have huV : u ∈ U \ I := mem_sdiff.mpr ⟨mem_filter.mpr ⟨hu,hu8⟩,huI⟩
+      rw [card_erase_of_mem huV,if_pos hu8]
+      have := card_pos.mpr ⟨u,huV⟩
+      omega
+    · have huV : u ∉ U \ I := fun h => hu8 (mem_filter.mp (mem_sdiff.mp h).1).2
+      rw [erase_eq_of_notMem huV,if_neg hu8]
+      omega
+  have hMain := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes
+    hAlpha hP hI hu huI (le_refl (effective G I))
+  change effective G I + U.card + bareContacts G (I \ H) u +
+    (∑ x ∈ I ∩ H, (7 - spokes G H x)) + _ + (∑ y ∈ W, q y) ≤
+      5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card at hMain
+  change _ ≤ 5 * I.card + 10 + 3 * (I ∩ U).card + (if spokes G H u = 8 then 2 else 0)
+  by_cases hu8 : spokes G H u = 8
+  · simp only [if_pos hu8] at hVcard hMain ⊢
+    omega
+  · simp only [if_neg hu8] at hVcard hMain ⊢
+    omega
+
+#print axioms noP_eight_isolated_marked_budget
+
+open Classical in
 theorem noP_eight_isolated_marked_X_budget
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -65,39 +129,8 @@ theorem noP_eight_isolated_marked_X_budget
     (hu8 : spokes G H u ≠ 8) (huI : u ∉ I) :
     effective G I + bareContacts G (I \ H) u + (∑ x ∈ I ∩ H, (7 - spokes G H x)) ≤
       5 * I.card + 10 + 3 * (I ∩ H.filter (fun y => spokes G H y = 8)).card := by
-  let U := H.filter fun y => spokes G H y = 8
-  let V := U \ I
-  let W := (H \ I).erase u
-  let S := I ∩ H
-  let q (y : Fin 67) := 2 - bareContacts G S y - (if y ∈ U then 1 else 0)
-  have hU : U.card = 8 := hCount
-  have hV : V ⊆ W := by
-    intro y hy
-    obtain ⟨hyU,hyI⟩ := mem_sdiff.mp hy
-    obtain ⟨hyH,hy8⟩ := mem_filter.mp hyU
-    exact mem_erase.mpr ⟨fun he => hu8 (he ▸ hy8),mem_sdiff.mpr ⟨hyH,hyI⟩⟩
-  have hEach (y : Fin 67) (hy : y ∈ V) : q y = 1 := by
-    have hyU := (mem_sdiff.mp hy).1
-    obtain ⟨hyH,hy8⟩ := mem_filter.mp hyU
-    have hz : bareContacts G S y = 0 := by
-      apply card_eq_zero.mpr
-      exact eq_empty_iff_forall_notMem.mpr (fun z hz =>
-        hIso y hyH hy8 z (mem_inter.mp (mem_filter.mp hz).1).2 (mem_filter.mp hz).2.1)
-    simp [q,hyU,hz]
-  have hSum : (∑ y ∈ V, q y) = V.card := by
-    rw [sum_congr rfl hEach,sum_const,smul_eq_mul,mul_one]
-  have hLe := sum_le_sum_of_subset_of_nonneg hV (f := q) (fun _ _ _ => Nat.zero_le _)
-  have hPart := card_sdiff_add_card_inter U I
-  rw [inter_comm U I] at hPart
-  change V.card + (I ∩ U).card = U.card at hPart
-  have hMain := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes
-    hAlpha hP hI hu huI (le_refl (effective G I))
-  rw [if_neg hu8] at hMain
-  change effective G I + U.card + bareContacts G (I \ H) u +
-    (∑ x ∈ I ∩ H, (7 - spokes G H x)) + _ + (∑ y ∈ W, q y) ≤
-      5 * I.card + 26 + 0 + 2 * (I ∩ U).card at hMain
-  change _ ≤ 5 * I.card + 10 + 3 * (I ∩ U).card
-  omega
+  simpa only [if_neg hu8,add_zero] using
+    noP_eight_isolated_marked_budget hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso hI hu huI
 
 #print axioms noP_eight_isolated_marked_X_budget
 
