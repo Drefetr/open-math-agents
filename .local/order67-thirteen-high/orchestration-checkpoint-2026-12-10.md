@@ -126,3 +126,5 @@ Rank10 structural m=3 closed by thirteen_ten_six_spoke_root_impossible_of_m_ge_t
 Rank12 witness locality checked at 27276a8f2. A (9,7) high bare adjacent to a degree-12 high has a local bare nine-row. The proof excludes the one-step ten and two-step eleven successors under the original rank12 no-eight-spoke assumptions. Standard axioms only. The degree-12 contradiction from the local row and the zero-spoke case remain.
 
 05 a=8 no-mixed row bound also checked. noP_eight_no_mixed_seven_spoke_grade_ne_ten uses the common marked-row proof and observes that its initial bare row selects no U, so a maximum successor acquires at most six U. All five declarations in the module compiled with standard axioms. Next no-mixed step is high isolation: in a marked 12 terminal k=5,6,7, the omitted X need more capped contacts than the selected X can supply. The rank10 deficit-sum rewrite was corrected and verified at 738bfae72.
+
+Rank12 local (9,7) witness concentration checked. Its second high bare neighbor also has degree 12, and all seven excess units lie at the witness. Next use shared-neighbor counting and disjointness, then handle zero low spokes.

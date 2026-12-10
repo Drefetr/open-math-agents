@@ -236,6 +236,68 @@ theorem rank_twelve_nine_seven_bare_row_local_of_degree_twelve_neighbor
   exact rank_twelve_no_local_ten_three_highs_six_low_eight_total c hH hAlpha hSpokes hvH hK hKLocal hK10
     hKWidth3 hKRet hKAll
 
+open Classical in
+/-- In the local bare nine-row of a (9,7) witness, the second high bare
+neighbor also has degree twelve and all excess is concentrated at the witness. -/
+theorem rank_twelve_nine_seven_second_neighbor_twelve_concentrated
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u v q : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ w ∈ H, spokes G H w ≤ 7) (huH : u ∈ H) (hu12 : bareDegree G u = 12)
+    (hvH : v ∈ H) (hv9 : bareDegree G v = 9) (hv7 : spokes G H v = 7)
+    (hqH : q ∈ H) (hqu : q ≠ u) (huv : Bare G u v) (hvq : Bare G v q) :
+    bareDegree G q = 12 ∧
+      (∑ x ∈ univ \ bareRow G v, (bareContacts G (bareRow G v) x - 2)) = 7 := by
+  classical
+  let B := bareRow G v
+  have hB : G.IsIndepSet B := bare_row_independent v
+  have hB9 : B.card = 9 := (bare_row_card v).trans hv9
+  have hvB : v ∉ B := fun h => (mem_filter.mp h).2.1.ne rfl
+  have hLocal := rank_twelve_nine_seven_bare_row_local_of_degree_twelve_neighbor
+    c hH hAlpha hSpokes huH hu12 hvH hv9 hv7 huv
+  change OrdinaryLocal G B at hLocal
+  have hFloor : 52 ≤ effective G B := effective_floor_at_local_nine c.fourFree c.no14 hB hLocal hB9
+  have hWidth : (B ∩ H).card = 2 := by
+    have hCut := (bare_row_cut (G := G) (H := H) v).1
+    change (B ∩ H).card + spokes G H v = bareDegree G v at hCut
+    omega
+  have hvu : Bare G v u := ⟨huv.1.symm, fun ⟨z, hvz, huz⟩ => huv.2 ⟨z, huz, hvz⟩⟩
+  have huMem : u ∈ B ∩ H := mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _, hvu⟩, huH⟩
+  have hqMem : q ∈ B ∩ H := mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _, hvq⟩, hqH⟩
+  have hPairSub : ({u, q} : Finset (Fin 67)) ⊆ B ∩ H := by
+    intro x hx
+    simp only [mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact huMem
+    · exact hqMem
+  have hPairCard : ({u, q} : Finset (Fin 67)).card = 2 := by simp [hqu, Ne.symm hqu]
+  have hPair : B ∩ H = {u, q} := by
+    symm
+    apply eq_of_subset_of_card_le hPairSub
+    omega
+  have hLow := sum_le_sum (s := B \ H) (fun x hx => c.lowGrade x (mem_sdiff.mp hx).2)
+  rw [sum_const, smul_eq_mul] at hLow
+  have hCards := card_sdiff_add_card_inter B H
+  rw [hB9, hWidth] at hCards
+  have hPart := sum_sdiff (f := fun x => bareDegree G x) (show B ∩ H ⊆ B from inter_subset_left)
+  rw [sdiff_inter_self_left, hPair, sum_pair (Ne.symm hqu), hu12] at hPart
+  have hCenter : bareContacts G B v = 9 := by
+    change (B.filter (Bare G v)).card = 9
+    have hEq : B.filter (Bare G v) = B := by
+      apply filter_eq_self.mpr
+      intro x hx
+      exact (mem_filter.mp hx).2
+    rw [hEq, hB9]
+  have hEx : 7 ≤ ∑ x ∈ univ \ B, (bareContacts G B x - 2) := by
+    have h := single_le_sum (s := univ \ B) (f := fun x => bareContacts G B x - 2)
+      (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvB⟩)
+    omega
+  have hRaw := bareDegree_sum_eq_effective_add_excess hB
+  change (∑ x ∈ B, bareDegree G x) = effective G B + _ at hRaw
+  have hqCap := (bare_degree_le_independence_number G q).trans (le_of_eq hAlpha)
+  change bareDegree G q = 12 ∧ (∑ x ∈ univ \ B, (bareContacts G B x - 2)) = 7
+  omega
+
+#print axioms rank_twelve_nine_seven_second_neighbor_twelve_concentrated
 #print axioms rank_twelve_degree_twelve_containing_set_width_le_three
 #print axioms rank_twelve_nine_seven_bare_row_local_of_degree_twelve_neighbor
 #print axioms rank_twelve_no_local_ten_three_highs_six_low_eight_total
