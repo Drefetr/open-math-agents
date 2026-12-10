@@ -126,7 +126,7 @@ theorem noP_six_isolated_near_nine_at_most_one_impure
     noP_six_isolated_near_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso
       hGrade hu hu8 hI (by omega) (by omega) (by omega)
   rw [hn] at hChain
-  have hh := enlargement_chain_high_count (H := H) hChain
+  have hh := enlargement_chain_high_count (H := H) hChain.toEnlargementChain
   have hLost : ((I ∩ H) \ J).card = 0 := by omega
   have hRetained : I ∩ H ⊆ J ∩ H := by
     intro x hx

@@ -28,9 +28,10 @@ theorem noP_six_isolated_near_terminal
       (J ∩ H).card + 2 * I.card ≤ (I ∩ H).card + 2 * J.card ∧
       bareContacts G (J \ H) u = 4 ∧
       (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 3 ∧ (∑ x ∈ J, bareDegree G x) ≥ 86 ∧
-      EnlargementChain I J (12 - I.card) := by
+      OrdinaryEnlargementChain G I J (12 - I.card) := by
   intro U
-  obtain ⟨J,m,hJ,hLocal,hChain⟩ := exists_ordinary_local_after_enlargements hI
+  obtain ⟨J,m,hJ,hLocal,hOrd⟩ := exists_ordinary_local_after_adjacency_enlargements hI
+  have hChain := hOrd.toEnlargementChain
   obtain ⟨hJSize,hLost,_⟩ := enlargement_chain_bounds hChain
   have hJWidth := enlargement_chain_high_count (H := H) hChain
   let A := (I \ H).filter (Bare G u)
@@ -114,7 +115,7 @@ theorem noP_six_isolated_near_terminal
     norm_num at hO
     have hd : δ ≤ 3 := by omega
     have hm3 : m = 12 - I.card := by omega
-    exact ⟨J,hJ,hLocal,huJ,h,ht,by omega,hWidth',by omega,hd,by omega,hm3 ▸ hChain⟩
+    exact ⟨J,hJ,hLocal,huJ,h,ht,by omega,hWidth',by omega,hd,by omega,hm3 ▸ hOrd⟩
   · have hf : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ h
     by_cases ht : S.card ≤ 8
     · omega
