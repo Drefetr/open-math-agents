@@ -207,22 +207,21 @@ theorem noP_eight_mixed_edge_forces_low_triple
 #print axioms noP_eight_mixed_edge_forces_low_triple
 
 open Classical in
-theorem noP_eight_no_maximum_retaining_four_of_low_triple
+theorem noP_maximum_retained_spokes_le_count_sub_five_of_low_triple
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
     {y : Fin 67} (hy : y ∉ H)
     (hy3 : 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y)
     (hI : G.IsIndepSet I) (hI13 : I.card = 13)
     {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
-    bareContacts G (I \ H) u ≤ 3 := by
+    bareContacts G (I \ H) u ≤ (H.filter (fun x => spokes G H x = 8)).card - 5 := by
   let U := H.filter fun x => spokes G H x = 8
-  have hU : U.card = 8 := hCount
   have hK : (I ∩ U).card ≤ U.card := card_le_card inter_subset_right
   by_contra! hr
+  change U.card - 5 < bareContacts G (I \ H) u at hr
   have hF := effective_floor_at_independent_thirteen hNo14 hI hI13
   have hMark := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes
     hAlpha hP hI hu huI hF
@@ -236,6 +235,7 @@ theorem noP_eight_no_maximum_retaining_four_of_low_triple
       exact mem_erase.mpr ⟨fun h => huI (h ▸ hxI),hxU⟩
     have hLe := card_le_card hs
     rw [card_erase_of_mem (mem_filter.mpr ⟨hu,hu8⟩ : u ∈ U)] at hLe
+    change (I ∩ U).card ≤ U.card - 1 at hLe
     omega
   · rw [if_neg hu8] at hMark
     have hAll : I ∩ U = U :=
@@ -250,6 +250,25 @@ theorem noP_eight_no_maximum_retaining_four_of_low_triple
       (fun _ _ => Nat.zero_le _) hyL
     have hEx := low_excess_le_remaining_at_high hI hu
     omega
+
+#print axioms noP_maximum_retained_spokes_le_count_sub_five_of_low_triple
+
+open Classical in
+theorem noP_eight_no_maximum_retaining_four_of_low_triple
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    {y : Fin 67} (hy : y ∉ H)
+    (hy3 : 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    bareContacts G (I \ H) u ≤ 3 := by
+  have hCap := noP_maximum_retained_spokes_le_count_sub_five_of_low_triple
+    hG hNo14 hH hLow hSpokes hAlpha hP hy hy3 hI hI13 hu huI
+  omega
 
 #print axioms noP_eight_no_maximum_retaining_four_of_low_triple
 
@@ -285,5 +304,26 @@ theorem noP_seven_no_maximum_retaining_four
     omega
 
 #print axioms noP_seven_no_maximum_retaining_four
+
+open Classical in
+theorem noP_seven_mixed_maximum_retains_at_most_two
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 7)
+    {v w : Fin 67} (hv : v ∈ H) (hv8 : spokes G H v = 8)
+    (hw : w ∈ H) (hw8 : spokes G H w ≠ 8) (hvw : G.Adj v w)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    bareContacts G (I \ H) u ≤ 2 := by
+  obtain ⟨y,hy,hy3⟩ := noP_seven_or_eight_mixed_edge_forces_low_triple
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge (by omega) hv hv8 hw hw8 hvw
+  have hCap := noP_maximum_retained_spokes_le_count_sub_five_of_low_triple
+    hG hNo14 hH hLow hSpokes hAlpha hP hy hy3 hI hI13 hu huI
+  omega
+
+#print axioms noP_seven_mixed_maximum_retains_at_most_two
 
 end Erdos151.Order67.ThirteenHighThirteen

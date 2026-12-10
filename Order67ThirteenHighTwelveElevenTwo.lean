@@ -337,7 +337,7 @@ theorem rank_twelve_eleven_two_local_ten_other_highs_budget
   change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
   change S.card = 4 at hWidth
   rw [hI10] at hCards
-  change 28 ≤ ∑ x ∈ S.erase u, bareDegree G x ∧ _
+  change 28 ≤ ∑ x ∈ S.erase u, bareDegree G x ∧ (∑ x ∈ S.erase u, (7 - spokes G H x)) ≤ 2
   omega
 
 #print axioms rank_twelve_eleven_two_local_ten_other_highs_budget
