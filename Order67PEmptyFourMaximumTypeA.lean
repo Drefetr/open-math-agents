@@ -10,7 +10,7 @@ open ElevenHighThirteen (spokes effective)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_four_maximum_type_a_crossing_bound
+theorem noP_four_maximum_type_a_crossing_bound_exact
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -22,10 +22,12 @@ theorem noP_four_maximum_type_a_crossing_bound
     let X := H \ U
     let T := I ∩ X
     let A := T.filter fun x => bareDegree G x = 10
-    3 ≤ T.card ∧ 2 * (9 - T.card) ≤ 4 + 2 * T.card + A.card := by
+    3 ≤ T.card ∧ 2 * (9 - T.card) ≤
+      (∑ x ∈ U, bareContacts G (H \ I) x) + 2 * T.card + A.card := by
   intro U X T A
   let S := I ∩ H
   let Y := H \ I
+  change 3 ≤ T.card ∧ 2 * (9 - T.card) ≤ (∑ x ∈ U, bareContacts G Y x) + 2 * T.card + A.card
   obtain ⟨hIall,hd,_,_⟩ := noP_four_hubs_maximum_equality hG hNo14 hH hLow hSpokes hAlpha hP
     hCount hI hI13
   change U ⊆ I at hIall
@@ -59,15 +61,9 @@ theorem noP_four_maximum_type_a_crossing_bound
     · have hxA : x ∉ A := fun h => hx10 (mem_filter.mp h).2
       rw [if_neg hxA]
       omega
-  have hUCap (x : Fin 67) (hx : x ∈ U) : bareContacts G Y x ≤ 1 :=
-    (card_le_card (filter_subset_filter _ sdiff_subset)).trans
-      (noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP
-        (mem_filter.mp hx).1 (mem_filter.mp hx).2)
   have hSumT := sum_le_sum hXCap
   have he : T.filter (fun x => x ∈ A) = A := by ext x; simp [A]
   rw [sum_add_distrib,sum_const,smul_eq_mul,←sum_filter,he,sum_const,smul_eq_mul,mul_one] at hSumT
-  have hSumU := sum_le_sum hUCap
-  rw [sum_const,smul_eq_mul,mul_one,show U.card = 4 from hCount] at hSumU
   have hSumSplit := sum_sdiff (f := fun x => bareContacts G Y x) hUS
   rw [hSU] at hSumSplit
   have hLo := sum_le_sum (s := Y) (f := fun _ => 2) (g := fun x => bareContacts G S x)
@@ -75,5 +71,32 @@ theorem noP_four_maximum_type_a_crossing_bound
   rw [sum_const,smul_eq_mul,sum_bareContacts_comm Y S,hY] at hLo
   constructor <;> omega
 
+open Classical in
+theorem noP_four_maximum_type_a_crossing_bound
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 4)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    let T := I ∩ X
+    let A := T.filter fun x => bareDegree G x = 10
+    3 ≤ T.card ∧ 2 * (9 - T.card) ≤ 4 + 2 * T.card + A.card := by
+  intro U X T A
+  obtain ⟨hWidth,hBound⟩ := noP_four_maximum_type_a_crossing_bound_exact
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount hI hI13
+  change 2 * (9 - T.card) ≤ (∑ x ∈ U, bareContacts G (H \ I) x) + 2 * T.card + A.card at hBound
+  have hCap (x : Fin 67) (hx : x ∈ U) : bareContacts G (H \ I) x ≤ 1 :=
+    (card_le_card (filter_subset_filter _ sdiff_subset)).trans
+      (noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP
+        (mem_filter.mp hx).1 (mem_filter.mp hx).2)
+  have hSum := sum_le_sum hCap
+  rw [sum_const,smul_eq_mul,mul_one,show U.card = 4 from hCount] at hSum
+  exact ⟨hWidth,by omega⟩
+
+#print axioms noP_four_maximum_type_a_crossing_bound_exact
 #print axioms noP_four_maximum_type_a_crossing_bound
 end Erdos151.Order67.ThirteenHighThirteen
