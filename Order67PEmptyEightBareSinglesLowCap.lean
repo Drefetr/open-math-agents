@@ -72,7 +72,7 @@ theorem noP_eight_bare_singles_leaf_low_cap
         (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
           (∑ y ∈ (H \ J).erase u, (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + 10 ≤
           2 * (J ∩ U).card ∧
-        (∀ x ∉ H, bareContacts G J x ≤ 2) := by
+        (∀ x ∉ H, bareContacts G J x ≤ 2) ∧ 88 ≤ ∑ x ∈ J, bareDegree G x := by
   intro U X hOne hNoPair ha hb hab ha1 hb1 hD u hu p hp hup
   obtain ⟨huH,hu8⟩ := mem_filter.mp hu
   obtain ⟨hpH,hpU⟩ := mem_sdiff.mp hp
@@ -82,7 +82,7 @@ theorem noP_eight_bare_singles_leaf_low_cap
   obtain ⟨J,hJ,hLoc,hpJ,huJ,hn,ht,hr,hBudget,hRaw,hCases⟩ :=
     noP_eight_bare_mixed_leaf_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount huH hu8 hpH hp8 hup
   have hk : (J ∩ U).card = 5 ∨ (J ∩ U).card = 6 := hCases.imp And.left And.left
-  refine ⟨J,hJ,hpJ,huJ,hn,ht,hr,hk,hBudget,?_⟩
+  refine ⟨J,hJ,hpJ,huJ,hn,ht,hr,hk,hBudget,?_,hRaw⟩
   have hLowCap (h : (∑ x ∈ J, bareDegree G x) ≤ 88) (x : Fin 67) (hx : x ∉ H) :
       bareContacts G J x ≤ 2 :=
     bare_mixed_local_twelve_no_excess_off_root hG hNo14 hJ hLoc hn huJ (mem_inter.mpr ⟨hpJ,hpH⟩)
