@@ -560,7 +560,7 @@ theorem path_isolate_fiber_card
 
 open Classical in
 /-- Bare adjacency is symmetric. -/
-private theorem bare_symm_twin {x y : Fin 67} (h : Bare G x y) : Bare G y x :=
+theorem bare_symm_twin {x y : Fin 67} (h : Bare G x y) : Bare G y x :=
   ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
 
 open Classical in

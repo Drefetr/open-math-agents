@@ -34,6 +34,7 @@ theorem path_twin_groups
       pathIsolates G H a b v = {u, j, k, l} ∧
       u ≠ j ∧ u ≠ k ∧ u ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧
       H.filter (Bare G u) = {r, s} ∧ H.filter (Bare G k) = {t, m} ∧
+      H.filter (Bare G l) = H.filter (Bare G k) ∧
       r ≠ s ∧ t ≠ m ∧
       IsRHigh G H r ∧ IsRHigh G H s ∧ IsRHigh G H t ∧ IsRHigh G H m ∧
       Disjoint ({r, s} : Finset (Fin 67)) ({t, m} : Finset (Fin 67)) := by
@@ -175,7 +176,7 @@ theorem path_twin_groups
     rw [← hfilterU, ← hfilterK]
     exact hdisj
   exact ⟨u, j, k, l, r, s, t, m, hS_eq, huNej, hku.symm, hlu.symm, hkj.symm, hlj.symm, hkl,
-    hfilterU, hfilterK, hrs, htm, hrR, hsR, htR, hmR, hdisjPairs⟩
+    hfilterU, hfilterK, hfilterL, hrs, htm, hrR, hsR, htR, hmR, hdisjPairs⟩
 
 #print axioms path_twin_groups
 
