@@ -51,3 +51,9 @@ Latest verified alpha=10 work: thirteen_ten_nine_six_pure (Order67ThirteenHighTe
 
 Prompt 04 Terra verified six_P_two_edges_force_three_vertex_path: two incident edges force every internal bare edge to be one of those two. All others are isolates. This and matching exclusion give the classification ingredients; explicit exhaustiveness wrapper and single-edge/P3 contradictions remain. Prompt 00 overall and final fresh audit remain open. No changes published.
 Commit checkpoint: Terra finished six_P_internal_bare_edge_classification, the exhaustive six-hub split into edgeless, one edge or P3. Luna proved the edgeless terminal partner and disjoint twin-class structure, and separately proved the empty-P missing-spoke clique and sole ordinary high-neighbor corollary. All three worker modules compiled with standard axioms only. The shape exclusions, remaining empty-P counts and the full alpha 10–12 endpoints are still open.
+
+## Round 2 continuation
+
+Reconciled branch at 829a9d367 and repeated the seven-hub Lean check (exit 0, exact declared hypotheses and only propext, Classical.choice, Quot.sound). Prompt 03 is retired. Erdos151-Codex-Round2.md was not present in the checkout, including ignored files, or found in Desktop, Downloads or Documents. Requested its location and continued with the prior checkpoint and manuscript.
+
+Lead checked Order67SixPEdgelessExterior.lean, six_P_edgeless_exterior_is_R (exit 0, same three axioms). Every high bare neighbor of an edgeless six-P hub is (10,7): its twin supplies a second bare high incidence, eliminating the one-contact Z profile from the terminal pair. Next derive the seventh exterior vertex adjacency and original-graph purity of these R vertices. Luna is working on the single-edge contradiction and the independent alpha=10 slot bridge; Terra is working on empty-P counting. No final-cutoff claim.
