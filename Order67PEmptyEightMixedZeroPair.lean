@@ -9,17 +9,17 @@ open Finset SimpleGraph
 open ElevenHighThirteen (spokes)
 
 open Classical in
-theorem noP_eight_zero_pair_incidence_forces_no_hub_pair
+theorem noP_eight_paired_hubs_card
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hH : H.card = 13)
     (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
     (hOne : ∀ u ∈ H.filter (fun y => spokes G H y = 8),
       bareContacts G H u = 1)
-    {m : ℕ} (hm : m = 0)
+    {m : ℕ}
     (hInc : 2 * m + (∑ x ∈ H \ H.filter (fun y => spokes G H y = 8),
       bareContacts G (H.filter (fun y => spokes G H y = 8)) x) = 8) :
-    ∀ a ∈ H.filter (fun y => spokes G H y = 8),
-      ∀ b ∈ H.filter (fun y => spokes G H y = 8), ¬ Bare G a b := by
+    let U := H.filter (fun y => spokes G H y = 8)
+    (U.filter (fun u => bareContacts G U u = 1)).card = 2 * m := by
   classical
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
@@ -72,9 +72,26 @@ theorem noP_eight_zero_pair_incidence_forces_no_hub_pair
         rw [hPsum, ← hLeaf]
       _ = U.card := hSumPartition
       _ = 8 := hUcard
+  change 2 * m + (∑ x ∈ X, bareContacts G U x) = 8 at hInc
+  change Pairs.card = 2 * m
+  omega
+
+open Classical in
+theorem noP_eight_zero_pair_incidence_forces_no_hub_pair
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hH : H.card = 13)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hOne : ∀ u ∈ H.filter (fun y => spokes G H y = 8), bareContacts G H u = 1)
+    {m : ℕ} (hm : m = 0)
+    (hInc : 2 * m + (∑ x ∈ H \ H.filter (fun y => spokes G H y = 8),
+      bareContacts G (H.filter (fun y => spokes G H y = 8)) x) = 8) :
+    ∀ a ∈ H.filter (fun y => spokes G H y = 8),
+      ∀ b ∈ H.filter (fun y => spokes G H y = 8), ¬ Bare G a b := by
+  let U := H.filter (fun y => spokes G H y = 8)
+  let Pairs := U.filter (fun u => bareContacts G U u = 1)
+  have hUH : U ⊆ H := filter_subset _ _
   have hPairsZero : Pairs.card = 0 := by
-    change 2 * m + (∑ x ∈ X, bareContacts G U x) = 8 at hInc
-    rw [hm] at hInc
+    have h : Pairs.card = 2 * m := noP_eight_paired_hubs_card hH hCount hOne hInc
     omega
   intro a ha b hb hab
   have haPair : a ∈ Pairs := by
@@ -90,6 +107,7 @@ theorem noP_eight_zero_pair_incidence_forces_no_hub_pair
   have hPos : 0 < Pairs.card := card_pos.mpr ⟨a, haPair⟩
   omega
 
+#print axioms noP_eight_paired_hubs_card
 #print axioms noP_eight_zero_pair_incidence_forces_no_hub_pair
 
 end Erdos151.Order67.ThirteenHighThirteen

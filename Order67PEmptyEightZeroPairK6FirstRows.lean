@@ -129,10 +129,10 @@ theorem zero_pair_k6_first_d_terminal_shape_from_named_profile
     {G : SimpleGraph (Fin 67)} {H J L : Finset (Fin 67)}
     {d a e x D E A : Fin 67}
     (hUdecomp : H.filter (fun z => spokes G H z = 8) = {d, a, e, x} ∪ L)
-    (hUcard : (H.filter (fun z => spokes G H z = 8)).card = 8)
     (hdNeA : d ≠ a) (hdNeE : d ≠ e) (hdNeX : d ≠ x)
     (haNeE : a ≠ e) (haNeX : a ≠ x) (heNeX : e ≠ x)
     (hLavoid : ∀ y ∈ L, y ≠ d ∧ y ≠ a ∧ y ≠ e ∧ y ≠ x)
+    (hUcard : (H.filter (fun z => spokes G H z = 8)).card = 8)
     (hdOmit : d ∉ J) (haOmit : a ∉ J)
     (hDsel : D ∈ J ∩ H) (hDout : D ∉ H.filter (fun z => spokes G H z = 8))
     (hE : E ∈ H) (hEout : E ∉ H.filter (fun z => spokes G H z = 8))
@@ -224,4 +224,109 @@ theorem zero_pair_k6_named_omitted_pair_exact
   exact subset_antisymm hReverse hPair
 
 #print axioms zero_pair_k6_named_omitted_pair_exact
+
+open Classical in
+theorem zero_pair_k6_first_d_forces_e_selected
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
+    {d e D E : Fin 67}
+    (hDsel : D ∈ J ∩ H) (hDout : D ∉ H.filter (fun z => spokes G H z = 8))
+    (hdU : d ∈ H.filter (fun z => spokes G H z = 8))
+    (heU : e ∈ H.filter (fun z => spokes G H z = 8))
+    (hUcard : (H.filter (fun z => spokes G H z = 8)).card = 8)
+    (hdOmit : d ∉ J) (hde : d ≠ e) (heH : E ∈ H) (heOut : E ∉ H.filter (fun z => spokes G H z = 8))
+    (heJ : E ∉ J) (hEneD : E ≠ D) (hDE : ¬ Bare G D E)
+    (hEfiber : (H.filter (fun z => spokes G H z = 8)).filter (Bare G E) = {e})
+    (hLeafFiber : H.filter (Bare G e) = {E})
+    (hJH : (J ∩ H).card = 7)
+    (hk6 : (J ∩ H.filter (fun z => spokes G H z = 8)).card = 6)
+    (hSlack : (∑ y ∈ J ∩ H, (7 - spokes G H y)) + bareRemainingExcess G H J d +
+      (∑ y ∈ (H \ J).erase d,
+        (2 - bareContacts G (J ∩ H) y -
+          (if y ∈ H.filter (fun z => spokes G H z = 8) then 1 else 0))) + 10 ≤
+      2 * (J ∩ H.filter (fun z => spokes G H z = 8)).card) : e ∈ J := by
+  by_contra heOmit
+  let U := H.filter fun z => spokes G H z = 8
+  have hRows := zero_pair_k6_first_d_center_and_E_rows
+    (G := G) (H := H) (J := J) (U := U) (D := D) (E := E) (e := e)
+    rfl (by simpa [U] using hUcard) (by simp [U]) hJH (by simpa [U] using hk6)
+    hDsel (by simpa [U] using hDout) heH (by simpa [U] using heOut) heJ hEneD hDE
+    (by simpa [U] using hEfiber) hLeafFiber
+  have hEzero : bareContacts G (J ∩ H) E = 0 := by
+    rw [hRows.2.1]
+    simp [heOmit]
+  have heZero : bareContacts G (J ∩ H) e = 0 := hRows.2.2 heOmit
+  let W := (H \ J).erase d
+  let shortage (y : Fin 67) :=
+    2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0)
+  have hEne : E ≠ d := by
+    intro h
+    subst E
+    exact heOut (by simpa [U] using hdU)
+  have hed : e ≠ d := by
+    intro h
+    exact hde h.symm
+  have hEW : E ∈ W := mem_erase.mpr ⟨hEne, mem_sdiff.mpr ⟨heH, heJ⟩⟩
+  have hedW : e ∈ W := mem_erase.mpr ⟨hed, mem_sdiff.mpr ⟨(mem_filter.mp heU).1, heOmit⟩⟩
+  have hEshort : shortage E = 2 := by
+    have hEnotU : E ∉ U := by simpa [U] using heOut
+    simp [shortage, hEzero, hEnotU]
+  have heU' : e ∈ U := by simpa [U] using heU
+  have heshort : shortage e = 1 := by simp [shortage, heZero, heU']
+  have hPairSub : ({E, e} : Finset (Fin 67)) ⊆ W := by
+    intro y hy
+    simp only [mem_insert, mem_singleton] at hy
+    rcases hy with rfl | rfl
+    · exact hEW
+    · exact hedW
+  have hEne : E ≠ e := by
+    intro h
+    subst E
+    exact heOut (by simpa [U] using heU)
+  have hPairSum : shortage E + shortage e ≤ ∑ y ∈ W, shortage y := by
+    have hsum := sum_le_sum_of_subset_of_nonneg (f := shortage) hPairSub
+      (fun _ _ _ => Nat.zero_le _)
+    simpa [hEne, add_comm, add_left_comm, add_assoc] using hsum
+  have hSlack' := hSlack
+  rw [hk6] at hSlack'
+  have hUpper : (∑ y ∈ W, shortage y) ≤ 2 := by
+    change (∑ y ∈ J ∩ H, (7 - spokes G H y)) + bareRemainingExcess G H J d +
+      (∑ y ∈ W, shortage y) + 10 ≤ 12 at hSlack'
+    omega
+  rw [hEshort, heshort] at hPairSum
+  omega
+
+#print axioms zero_pair_k6_first_d_forces_e_selected
+
+
+open TwelveHighUpper (eightTenHighs)
+open Classical in
+open ElevenHighThirteen (lows)
+theorem zero_pair_first_d_missed_terminal_exists
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {d D : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun z => spokes G H z = 8)).card = 8)
+    (hdH : d ∈ H) (hd8 : spokes G H d = 8)
+    (hDH : D ∈ H) (hDd : Bare G D d) :
+    let U := H.filter (fun z => spokes G H z = 8)
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧
+      D ∈ J ∧ d ∉ J ∧ J.card = 12 ∧ (J ∩ H).card = 7 ∧
+      bareContacts G (J \ H) d = 5 ∧
+      (∑ y ∈ J ∩ H, (7 - spokes G H y)) + bareRemainingExcess G H J d +
+        (∑ y ∈ (H \ J).erase d,
+          (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + 10 ≤
+        2 * (J ∩ U).card := by
+  have hMiss : ∀ y ∈ (lows H).filter (Bare G d), ¬ G.Adj D y := by
+    intro y hy hDy
+    have hdAdj : G.Adj d y := (mem_filter.mp hy).2.1
+    exact hDd.2 ⟨y, hDy, hdAdj⟩
+  obtain ⟨J, hJ, hLocal, hDJ, hdOmit, hCard, hS7, hSelected, hSlack⟩ :=
+    noP_eight_missed_high_terminal (u := d) (v := D) hG hNo14 hH hLow hSpokes hAlpha hP hCount
+      hdH hd8 hDH hMiss
+  exact ⟨J, hJ, hLocal, hDJ, hdOmit, hCard, hS7, hSelected, hSlack⟩
+
+#print axioms zero_pair_first_d_missed_terminal_exists
+
 end Erdos151.Order67.ThirteenHighThirteen
