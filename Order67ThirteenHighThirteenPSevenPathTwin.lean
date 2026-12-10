@@ -143,4 +143,157 @@ theorem path_second_kind_exists_twin
 #print axioms path_first_kind_no_twin
 #print axioms path_second_kind_exists_twin
 
+/- ## The endpoint exterior neighbours -/
+
+/-- The unique exterior high neighbour of the endpoint `a`. -/
+noncomputable def pathWA (C : PathThreeConfig G H a b v) : Fin 67 :=
+  Classical.choose (path_endpoint_exterior (G := G) (H := H) C C.aP
+    (path_endpoint_P_filter C))
+
+theorem pathWA_mem (C : PathThreeConfig G H a b v) :
+    pathWA C ∈ H \ eightTenHighs G H :=
+  (Classical.choose_spec (path_endpoint_exterior (G := G) (H := H) C C.aP
+    (path_endpoint_P_filter C))).1
+
+theorem pathWA_bare (C : PathThreeConfig G H a b v) : Bare G a (pathWA C) :=
+  (Classical.choose_spec (path_endpoint_exterior (G := G) (H := H) C C.aP
+    (path_endpoint_P_filter C))).2.1
+
+theorem pathWA_unique (C : PathThreeConfig G H a b v) {x : Fin 67}
+    (hx : x ∈ H \ eightTenHighs G H) (hB : Bare G a x) : x = pathWA C :=
+  (Classical.choose_spec (path_endpoint_exterior (G := G) (H := H) C C.aP
+    (path_endpoint_P_filter C))).2.2 x hx hB
+
+open Classical in
+/-- A first-kind terminal selects the endpoint exterior neighbour `w_a` of `a`. -/
+theorem path_first_kind_contains_wA
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} (huS : u ∈ pathIsolates G H a b v)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
+    (hvIu : v ∈ Iu) :
+    pathWA C ∈ H.filter (Bare G u) := by
+  classical
+  have huP : u ∈ eightTenHighs G H := pathIsolates_subset a b v huS
+  have hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w := pathIsolates_iso C huS
+  obtain ⟨hua, hub, huv⟩ := pathIsolates_not_mem (G := G) (H := H) huS
+  rcases path_isolate_dichotomy C hG hNo14 hH hLow hSpokes hAlpha hQ huP hua huv hub hIso T
+    with hleft | hright
+  · obtain ⟨-, haNot, -, -⟩ := hleft
+    have haH : a ∈ H := (mem_filter.mp C.aP).1
+    have haErase : a ∈ (H \ Iu).erase u :=
+      mem_erase.mpr ⟨Ne.symm hua, mem_sdiff.mpr ⟨haH, haNot⟩⟩
+    have hcontA : bareContacts G (Iu ∩ H) a = 2 :=
+      isolated_terminal_other_contacts_two hG hNo14 hH hLow hSpokes hAlpha hQ
+        huP hIso T a haErase
+    have hcontA' : ((Iu ∩ H).filter (Bare G a)).card = 2 := hcontA
+    have hsub : (Iu ∩ H).filter (Bare G a) ⊆ ({v, pathWA C} : Finset (Fin 67)) := by
+      intro x hx
+      obtain ⟨hxIH, hax⟩ := mem_filter.mp hx
+      have hxH : x ∈ H := (mem_inter.mp hxIH).2
+      by_cases hxP : x ∈ eightTenHighs G H
+      · have hxE : x ∈ (eightTenHighs G H).filter (Bare G a) := mem_filter.mpr ⟨hxP, hax⟩
+        rw [path_endpoint_P_filter C] at hxE
+        have hxv : x = v := mem_singleton.mp hxE
+        rw [hxv]; simp
+      · have hxout : x ∈ H \ eightTenHighs G H := mem_sdiff.mpr ⟨hxH, hxP⟩
+        have hxu : x = pathWA C := pathWA_unique C hxout hax
+        rw [hxu]; simp
+    have hvw : v ≠ pathWA C := by
+      intro h
+      exact (mem_sdiff.mp (pathWA_mem C)).2 (h ▸ C.vP)
+    have hseteq : (Iu ∩ H).filter (Bare G a) = ({v, pathWA C} : Finset (Fin 67)) := by
+      refine eq_of_subset_of_card_le hsub ?_
+      rw [card_pair hvw, hcontA']
+    have hwaIn : pathWA C ∈ Iu := by
+      have hmem : pathWA C ∈ (Iu ∩ H).filter (Bare G a) := by rw [hseteq]; simp
+      exact (mem_inter.mp (mem_filter.mp hmem).1).1
+    have hwIH : pathWA C ∈ Iu ∩ H :=
+      mem_inter.mpr ⟨hwaIn, (mem_sdiff.mp (pathWA_mem C)).1⟩
+    obtain ⟨hXeq, -, -⟩ :=
+      isolated_terminal_exterior hG hNo14 hH hLow hSpokes hAlpha hQ huP hIso T
+    rw [← hXeq]
+    exact mem_sdiff.mpr ⟨hwIH, (mem_sdiff.mp (pathWA_mem C)).2⟩
+  · exact absurd hvIu hright.1
+
+open Classical in
+/-- A second-kind terminal never contains `w_a`: the endpoint `a` is selected and
+is bare-adjacent to `w_a`. -/
+theorem path_second_kind_avoids_wA
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    {u : Fin 67} (huS : u ∈ pathIsolates G H a b v)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
+    (hvN : v ∉ Iu) :
+    pathWA C ∉ H.filter (Bare G u) := by
+  classical
+  have huP : u ∈ eightTenHighs G H := pathIsolates_subset a b v huS
+  have hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w := pathIsolates_iso C huS
+  obtain ⟨hua, hub, huv⟩ := pathIsolates_not_mem (G := G) (H := H) huS
+  rcases path_isolate_dichotomy C hG hNo14 hH hLow hSpokes hAlpha hQ huP hua huv hub hIso T
+    with hleft | hright
+  · exact absurd hleft.1 hvN
+  · obtain ⟨-, haIn, -, -⟩ := hright
+    intro hw
+    have hwIH : pathWA C ∈ Iu ∩ H := T.oldHighs hw
+    have hwIu : pathWA C ∈ Iu := (mem_inter.mp hwIH).1
+    have haNe : a ≠ pathWA C := by
+      intro h
+      exact (mem_sdiff.mp (pathWA_mem C)).2 (h ▸ C.aP)
+    exact T.independent haIn hwIu haNe (pathWA_bare C).1
+
+open Classical in
+/-- Two distinct first-kind isolates cannot exist: their terminals select each
+other, forcing disjoint exterior pairs, yet both contain `w_a`. -/
+theorem path_two_first_kinds_impossible
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp7 : (eightTenHighs G H).card = 7)
+    {u w : Fin 67} (huS : u ∈ pathIsolates G H a b v)
+    (hwS : w ∈ pathIsolates G H a b v) (huw : u ≠ w)
+    {Iu Iw : Finset (Fin 67)}
+    (Tu : EightTenThirteenTerminal G H u Iu)
+    (Tw : EightTenThirteenTerminal G H w Iw)
+    (huF : v ∈ Iu) (hwF : v ∈ Iw) : False := by
+  classical
+  have huP : u ∈ eightTenHighs G H := pathIsolates_subset a b v huS
+  have hIso : ∀ z ∈ eightTenHighs G H, ¬ Bare G u z := pathIsolates_iso C huS
+  have huNotI : u ∉ Iu := eightTen_hub_not_mem Tu
+  have hScard : (pathIsolates G H a b v).card = 4 := pathIsolates_card C hp7
+  obtain ⟨hua, hub, huv⟩ := pathIsolates_not_mem (G := G) (H := H) huS
+  obtain ⟨-, -, -, hcardS⟩ := (path_isolate_dichotomy C hG hNo14 hH hLow hSpokes hAlpha hQ
+    huP hua huv hub hIso Tu).resolve_right (fun h => h.1 huF)
+  have hsub : Iu ∩ pathIsolates G H a b v ⊆ (pathIsolates G H a b v).erase u := by
+    intro x hx
+    obtain ⟨hxI, hxS⟩ := mem_inter.mp hx
+    exact mem_erase.mpr ⟨fun hxu => huNotI (hxu ▸ hxI), hxS⟩
+  have heqS : Iu ∩ pathIsolates G H a b v = (pathIsolates G H a b v).erase u :=
+    eq_of_subset_of_card_le hsub (by rw [card_erase_of_mem huS, hScard, hcardS])
+  have hwIu : w ∈ Iu := by
+    have hmem : w ∈ Iu ∩ pathIsolates G H a b v := by
+      rw [heqS]; exact mem_erase.mpr ⟨Ne.symm huw, hwS⟩
+    exact (mem_inter.mp hmem).1
+  have hdisj := isolated_exterior_pairs_disjoint (G := G) (H := H) huP hIso Tu hwIu
+  have hwaU : pathWA C ∈ H.filter (Bare G u) :=
+    path_first_kind_contains_wA C hG hNo14 hH hLow hSpokes hAlpha hQ huS Tu huF
+  have hwaW : pathWA C ∈ H.filter (Bare G w) :=
+    path_first_kind_contains_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hwS Tw hwF
+  exact (Finset.disjoint_left.mp hdisj) hwaU hwaW
+
+#print axioms pathWA_mem
+#print axioms pathWA_bare
+#print axioms pathWA_unique
+#print axioms path_first_kind_contains_wA
+#print axioms path_second_kind_avoids_wA
+#print axioms path_two_first_kinds_impossible
+
 end Erdos151.Order67.ThirteenHighThirteen
