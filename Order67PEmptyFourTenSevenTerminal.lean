@@ -11,7 +11,7 @@ open TwelveHighUpper (eightTenHighs effective_add_center_excess_le_raw
   bare_row_card bare_row_independent omitted_of_positive_low_contacts)
 
 open Classical in
-theorem noP_four_ten_seven_terminal
+theorem noP_four_ten_seven_terminal_with_floor
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -25,7 +25,7 @@ theorem noP_four_ten_seven_terminal
       H.filter (fun y => spokes G H y = 8) ⊆ J ∧
       bareContacts G (J \ H) u = 5 ∧
       90 ≤ (∑ x ∈ J, bareDegree G x) ∧
-      (bareRow G u ∩ H ⊆ J) ∧ (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 1 := by
+      (bareRow G u ∩ H ⊆ J) ∧ (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 1 ∧ 84 ≤ effective G J := by
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
   have hA10 : A.card = 10 := (bare_row_card u).trans hb
@@ -107,12 +107,35 @@ theorem noP_four_ten_seven_terminal
       apply card_eq_zero.mp
       omega
     refine ⟨J,m,hJ,hChain,h,ht,hUall,by omega,by omega,hKeep,?_⟩
+    refine ⟨?_,hf⟩
     change δ ≤ 1
     omega
   · have hMax := noP_few_hubs_maximum_retains_at_most_one hG hNo14 hH hLow hSpokes hAlpha hP
       (by omega : U.card ≤ 5) hJ h hu huJ
     change r ≤ 1 at hMax
     omega
+
+open Classical in
+theorem noP_four_ten_seven_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 4)
+    {u : Fin 67} (hu : u ∈ H) (hu7 : spokes G H u = 7)
+    (hb : bareDegree G u = 10) :
+    ∃ (J : Finset (Fin 67)) (m : ℕ), G.IsIndepSet J ∧
+      EnlargementChain (bareRow G u) J m ∧ J.card = 12 ∧ (J ∩ H).card = 7 ∧
+      H.filter (fun y => spokes G H y = 8) ⊆ J ∧
+      bareContacts G (J \ H) u = 5 ∧
+      90 ≤ (∑ x ∈ J, bareDegree G x) ∧
+      (bareRow G u ∩ H ⊆ J) ∧ (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 1 := by
+  obtain ⟨J,m,hJ,hChain,hn,ht,hU,hr,hRaw,hKeep,hd,_⟩ :=
+    noP_four_ten_seven_terminal_with_floor hG hNo14 hH hLow hSpokes hAlpha hP hCount hu hu7 hb
+  exact ⟨J,m,hJ,hChain,hn,ht,hU,hr,hRaw,hKeep,hd⟩
+
+#print axioms noP_four_ten_seven_terminal_with_floor
 
 #print axioms noP_four_ten_seven_terminal
 
