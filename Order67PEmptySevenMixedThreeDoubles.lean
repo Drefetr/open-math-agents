@@ -169,4 +169,39 @@ theorem noP_seven_mixed_no_222100
 
 #print axioms noP_seven_mixed_no_222100
 
+open Classical in
+theorem noP_seven_mixed_isolate_free_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    let n (i : ℕ) := (X.filter fun x => bareContacts G U x = i).card
+    (U.filter fun x => bareContacts G H x = 0).card = 0 →
+    n 0 = 1 ∧ n 1 = 3 ∧ n 2 = 2 := by
+  intro U X n hZ
+  have h := noP_seven_mixed_exact_leaf_profiles hG hNo14 hH hLow hSpokes
+    hAlpha hP hCount
+  change ((U.filter fun x => bareContacts G H x = 0).card = 0 ∧ _) ∨
+    ((U.filter fun x => bareContacts G H x = 0).card = 1 ∧ _) at h
+  rcases h with ⟨_,h⟩ | ⟨h,_⟩
+  · change (n 0 = 0 ∧ n 1 = 5 ∧ n 2 = 1) ∨ (n 0 = 1 ∧ n 1 = 3 ∧ n 2 = 2) ∨
+      (n 0 = 2 ∧ n 1 = 1 ∧ n 2 = 3) at h
+    rcases h with ⟨h0,_,h2⟩ | h | ⟨_,h1,h2⟩
+    · have hPos : (X.filter fun x => bareContacts G U x = 2).Nonempty :=
+        card_pos.mp (by change 0 < n 2; omega)
+      have hNeg := noP_seven_mixed_no_211111 hG hNo14 hH hLow hSpokes hAlpha hP hCount hPos
+      have hh := card_pos.mpr hNeg
+      change 0 < n 0 at hh
+      omega
+    · exact h
+    · exact False.elim (noP_seven_mixed_no_222100 hG hNo14 hH hLow hSpokes hAlpha hP hCount
+        h2 (card_pos.mp (by change 0 < n 1; omega)))
+  · omega
+
+#print axioms noP_seven_mixed_isolate_free_profile
+
 end Erdos151.Order67.ThirteenHighThirteen
