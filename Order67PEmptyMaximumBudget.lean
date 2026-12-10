@@ -113,4 +113,46 @@ theorem maximum_raw_sum_ge_ninety_five_add_low_excess
 
 #print axioms maximum_raw_sum_ge_ninety_five_add_low_excess
 
+open Classical in
+theorem low_excess_le_remaining_at_high
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
+    (hI : G.IsIndepSet I) (huH : u ∈ H) :
+    (∑ y ∈ lows H, (bareContacts G I y - 2)) ≤ bareRemainingExcess G H I u := by
+  let L := lows H
+  let Y := (H \ I).erase u
+  let e (y : Fin 67) := bareContacts G I y - 2
+  have hZero : ∑ y ∈ L ∩ I, e y = 0 := by
+    apply sum_eq_zero
+    intro y hy
+    have hyI := (mem_inter.mp hy).2
+    have hEmpty : I.filter (Bare G y) = ∅ := eq_empty_iff_forall_notMem.mpr fun x hx => by
+      obtain ⟨hxI,hyx⟩ := mem_filter.mp hx
+      exact hI hyI hxI hyx.1.ne hyx.1
+    simp [e,bareContacts,hEmpty]
+  have hLow := sum_sdiff (f := e) (show L ∩ I ⊆ L from inter_subset_left)
+  rw [sdiff_inter_self_left,hZero,add_zero] at hLow
+  have hPartition : (univ \ I).erase u = (L \ I) ∪ Y := by
+    ext x
+    simp only [L,Y,mem_erase,mem_sdiff,mem_union,mem_univ,true_and]
+    constructor
+    · intro ⟨hxu,hxI⟩
+      by_cases hxH : x ∈ H
+      · exact Or.inr ⟨hxu,hxH,hxI⟩
+      · exact Or.inl ⟨hxH,hxI⟩
+    · rintro (⟨hxH,hxI⟩ | ⟨hxu,_,hxI⟩)
+      · exact ⟨fun he => hxH (he.symm ▸ huH),hxI⟩
+      · exact ⟨hxu,hxI⟩
+  have hDis : Disjoint (L \ I) Y := Finset.disjoint_left.mpr fun x hx hy =>
+    (mem_sdiff.mp (mem_sdiff.mp hx).1).2 (mem_sdiff.mp (mem_erase.mp hy).2).1
+  have hHighEx : (∑ y ∈ Y, (bareContacts G (I ∩ H) y - 2)) ≤ ∑ y ∈ Y, e y := by
+    apply sum_le_sum
+    intro y _
+    exact Nat.sub_le_sub_right (card_le_card (filter_subset_filter _ inter_subset_left)) _
+  change (∑ y ∈ L, e y) ≤ (∑ y ∈ (univ \ I).erase u, e y) -
+    ∑ y ∈ Y, (bareContacts G (I ∩ H) y - 2)
+  rw [hPartition,sum_union hDis,hLow]
+  omega
+
+#print axioms low_excess_le_remaining_at_high
+
 end Erdos151.Order67.ThirteenHighThirteen
