@@ -34,6 +34,7 @@ theorem noP_five_mixed_one_exceptional_noA_terminal
       bareDegree G d = 10 ∧ spokes G H d = 6 ∧
       (∀ x ∈ (J ∩ H) \ (J ∩ (H.filter fun y => spokes G H y = 8)), x ≠ d →
         bareDegree G x = 9 ∧ spokes G H x = 7) ∧
+      bareContacts G (J \ H) u = 5 ∧
       (∀ y ∉ J, y ≠ u → bareContacts G J y ≤ 2) := by
   let U := H.filter fun y => spokes G H y = 8
   obtain ⟨J, hJ, hLocal, hpJ, huNotJ, hJ12, hWidth, hRet, hK4,
@@ -348,7 +349,7 @@ theorem noP_five_mixed_one_exceptional_noA_terminal
       (f := fun x => bareContacts G J x - 2) hPairSub (fun _ _ _ => Nat.zero_le _)
     rw [hPairSum] at hSubSum
     omega
-  refine ⟨J, d, hJ, hLocal, hpJ, huNotJ, hJ12, hWidth, hK4, hdY, hd10, hd6, ?_, hNoOffroot⟩
+  refine ⟨J, d, hJ, hLocal, hpJ, huNotJ, hJ12, hWidth, hK4, hdY, hd10, hd6, ?_, hRet, hNoOffroot⟩
   intro x hx hxd
   have hxY : x ∈ Y := by simpa [Y, S, K, U] using hx
   exact ⟨hOtherGrade x hxY hxd, hOtherSpoke x hxY hxd⟩
