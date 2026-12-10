@@ -250,3 +250,7 @@ Rank12 (11,2) CLOSED in ElevenTwoFinish, with NearNine as a checked dependency. 
 05 a=7 low-excess terminal checked: when the inactive center has zero U contacts, the selected grade-ten parent has exactly six spokes and is bare to that center. Independently, MixedSpillHighCap checks that raw≤89 and positive remaining excess imply every unmarked omitted high has at most two selected high bare contacts. The two selected leaves of any other double already saturate that center; next extract the exceptional parent's two remaining singleton edges, then close the common omission pair.
 
 Rank12 (11,3) forced second hub checked in ElevenThreeSecondHub. Rank11 with five isolates now has b=10 implying c≤4 in FiveNoDegreeTen and its terminal dependency. Standard axioms.
+
+05 a=7 exact exceptional singleton row checked in SevenMixedSingletonExceptional: a terminal with low excess forces its grade-ten six-spoke center bare to every other non-double center. Double crossings are excluded by the high cap and both selected leaves. Next choose the singleton outside the common omitted pair, forcing its exceptional row; a second exceptional row is impossible by the bare triangle at the inactive center. Then eliminate the two possible companions of either good terminal by two shortage units.
+
+Rank12 (11,3) linked triples and maximum width verified; at most two of the six (10,6) and at most seven highs can be selected. Rank11 five-isolate exact marked contact budget checked. Standard axioms.

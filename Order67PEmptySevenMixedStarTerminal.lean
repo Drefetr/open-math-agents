@@ -1,4 +1,5 @@
 import Order67PEmptySevenMixedProfiles
+import Order67PEmptyMixedSpillHighCap
 
 /-! Selected center leaf counts in seven-hub mixed terminals. -/
 
@@ -37,7 +38,8 @@ theorem noP_seven_mixed_star_terminal
       (∀ a ∉ H, 2 < bareContacts G J a →
         (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
           bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u ∧
-          ∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r) := by
+          (∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r) ∧
+          ∀ r ∈ X, bareContacts G U r = 2 → ¬ Bare G v r) := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   let Z := U.filter fun y => bareContacts G H y = 0
@@ -80,7 +82,8 @@ theorem noP_seven_mixed_star_terminal
   have hSpill (a : Fin 67) (ha : a ∉ H) (hgt : 2 < bareContacts G J a) :
       (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
         bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u ∧
-        ∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r := by
+        (∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r) ∧
+        ∀ r ∈ X, bareContacts G U r = 2 → ¬ Bare G v r := by
     have hk6 := hk.resolve_left (fun h => (not_le_of_gt hgt) (hCapFive h a ha))
     change (J ∩ U).card = 6 at hk6
     have hRaw : (∑ x ∈ J, bareDegree G x) = 89 := by
@@ -116,7 +119,44 @@ theorem noP_seven_mixed_star_terminal
     change bareContacts G J a - 2 ≤ _ at hPoint
     have hv10 : bareDegree G v = 10 := by omega
     have hRem : 0 < bareRemainingExcess G H J u := by omega
-    refine ⟨hk6,hRaw,hv10,hRem,?_⟩
+    refine ⟨hk6,hRaw,hv10,hRem,?_,?_⟩
+    swap
+    · intro r hrX hr2 hvr
+      have hrH := (mem_sdiff.mp hrX).1
+      have hrJ : r ∉ J := fun h => hJ hvJ h hvr.1.ne hvr.1
+      have hru : r ≠ u := fun he => (mem_sdiff.mp hrX).2 (he ▸ mem_filter.mpr ⟨hu,hu8⟩)
+      have hCapR := mixed_local_twelve_positive_remaining_excess_bounds_high_crossings
+        hG hNo14 hJ hLocal hn huJ (mem_inter.mpr ⟨hvJ,hv⟩) huv hr.ge hRaw.le hRem
+        r (mem_erase.mpr ⟨hru,mem_sdiff.mpr ⟨hrH,hrJ⟩⟩)
+      have hO : U \ J = {u} := by
+        have hh := card_sdiff_add_card_inter U J
+        rw [inter_comm U J,hk6,hU7] at hh
+        exact (eq_of_subset_of_card_le (singleton_subset_iff.mpr (mem_sdiff.mpr
+          ⟨mem_filter.mpr ⟨hu,hu8⟩,huJ⟩)) (by
+            rw [card_singleton]
+            change (U \ J).card ≤ 1
+            omega)).symm
+      have hLeaf (x : Fin 67) (hx : x ∈ U.filter (Bare G r)) :
+          x ∈ (J ∩ H).filter (Bare G r) := by
+        obtain ⟨hxU,hrx⟩ := mem_filter.mp hx
+        refine mem_filter.mpr ⟨mem_inter.mpr ⟨?_,(mem_filter.mp hxU).1⟩,hrx⟩
+        by_contra hxJ
+        have he : x ∈ U \ J := mem_sdiff.mpr ⟨hxU,hxJ⟩
+        rw [hO] at he
+        have heu := mem_singleton.mp he
+        subst x
+        exact hvr.1.ne ((noP_eight_spoke_bare_high_mate_unique_ordinary hG hNo14 hH hLow
+          hSpokes hAlpha hP hu hu8 hv huv r hrH hrx.1.symm).symm)
+      have hSub : insert v (U.filter (Bare G r)) ⊆ (J ∩ H).filter (Bare G r) :=
+        insert_subset (mem_filter.mpr ⟨mem_inter.mpr ⟨hvJ,hv⟩,
+          ⟨hvr.1.symm,fun ⟨z,hzr,hzv⟩ => hvr.2 ⟨z,hzv,hzr⟩⟩⟩) hLeaf
+      have hCount := card_le_card hSub
+      have hvOut : v ∉ U.filter (Bare G r) := fun h =>
+        hv8 (mem_filter.mp (mem_filter.mp h).1).2
+      rw [card_insert_of_notMem hvOut] at hCount
+      change bareContacts G U r + 1 ≤ bareContacts G (J ∩ H) r at hCount
+      change bareContacts G U r = 2 at hr2
+      omega
     intro r hr hr0
     have hrH := (mem_sdiff.mp hr).1
     have hrU := (mem_sdiff.mp hr).2
