@@ -113,13 +113,14 @@ theorem noP_eight_missed_high_terminal
 #print axioms noP_eight_missed_high_terminal
 
 open Classical in
-theorem noP_eight_mixed_edge_forces_low_triple
+theorem noP_seven_or_eight_mixed_edge_forces_low_triple
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hCount : 7 ≤ (H.filter fun y => spokes G H y = 8).card)
+    (hCountUpper : (H.filter fun y => spokes G H y = 8).card ≤ 8)
     {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8)
     (hv : v ∈ H) (hv8 : spokes G H v ≠ 8) (huv : G.Adj u v) :
     ∃ y ∉ H, 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y := by
@@ -130,10 +131,11 @@ theorem noP_eight_mixed_edge_forces_low_triple
   have hMiss (x : Fin 67) (hx : x ∈ C) : ¬ G.Adj v x :=
     fun h => (mem_filter.mp hx).2.2 ⟨v,huv.symm,h⟩
   obtain ⟨J,hJ,_,hvJ,huJ,_,_,hr,hSlack⟩ :=
-    noP_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP
-      hCount hu hu8 hv hMiss
+    noP_seven_or_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP
+      hCount hCountUpper hu hu8 hv hMiss
   have hK : 5 ≤ (J ∩ U).card := by
-    change _ + _ + _ + 10 ≤ 2 * (J ∩ U).card at hSlack
+    change _ + _ + _ + U.card + 2 ≤ 2 * (J ∩ U).card at hSlack
+    have hU7 : 7 ≤ U.card := hCount
     omega
   let D := C \ J
   have hD : D.card = 3 := by
@@ -185,6 +187,22 @@ theorem noP_eight_mixed_edge_forces_low_triple
   have hUpper := sum_le_sum hAtMost
   rw [sum_const,smul_eq_mul,mul_one,hD] at hUpper
   omega
+
+#print axioms noP_seven_or_eight_mixed_edge_forces_low_triple
+
+open Classical in
+theorem noP_eight_mixed_edge_forces_low_triple
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (hv : v ∈ H) (hv8 : spokes G H v ≠ 8) (huv : G.Adj u v) :
+    ∃ y ∉ H, 3 ≤ bareContacts G (H.filter fun x => spokes G H x = 8) y :=
+  noP_seven_or_eight_mixed_edge_forces_low_triple hG hNo14 hH hLow
+    hSpokes hAlpha hP (by omega) hCount.le hu hu8 hv hv8 huv
 
 #print axioms noP_eight_mixed_edge_forces_low_triple
 
