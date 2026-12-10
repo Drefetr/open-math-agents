@@ -36,7 +36,8 @@ theorem noP_seven_mixed_star_terminal
       ((J ∩ U).card = 5 → ∀ a ∉ H, bareContacts G J a ≤ 2) ∧
       (∀ a ∉ H, 2 < bareContacts G J a →
         (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
-          bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u) := by
+          bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u ∧
+          ∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r) := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   let Z := U.filter fun y => bareContacts G H y = 0
@@ -78,7 +79,8 @@ theorem noP_seven_mixed_star_terminal
       omega
   have hSpill (a : Fin 67) (ha : a ∉ H) (hgt : 2 < bareContacts G J a) :
       (J ∩ U).card = 6 ∧ (∑ x ∈ J, bareDegree G x) = 89 ∧
-        bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u := by
+        bareDegree G v = 10 ∧ 0 < bareRemainingExcess G H J u ∧
+        ∀ r ∈ X, bareContacts G U r = 0 → spokes G H v = 6 ∧ Bare G v r := by
     have hk6 := hk.resolve_left (fun h => (not_le_of_gt hgt) (hCapFive h a ha))
     change (J ∩ U).card = 6 at hk6
     have hRaw : (∑ x ∈ J, bareDegree G x) = 89 := by
@@ -112,7 +114,62 @@ theorem noP_seven_mixed_star_terminal
     have hPoint := single_le_sum (f := e) (fun _ _ => Nat.zero_le _)
       (show a ∈ (univ \ H : Finset (Fin 67)) from mem_sdiff.mpr ⟨mem_univ _,ha⟩)
     change bareContacts G J a - 2 ≤ _ at hPoint
-    exact ⟨hk6,hRaw,by omega,by omega⟩
+    have hv10 : bareDegree G v = 10 := by omega
+    have hRem : 0 < bareRemainingExcess G H J u := by omega
+    refine ⟨hk6,hRaw,hv10,hRem,?_⟩
+    intro r hr hr0
+    have hrH := (mem_sdiff.mp hr).1
+    have hrU := (mem_sdiff.mp hr).2
+    have hrNe : r ≠ v := by
+      intro he
+      subst r
+      have hRev : Bare G v u := ⟨huv.1.symm,fun ⟨z,hzv,hzu⟩ => huv.2 ⟨z,hzu,hzv⟩⟩
+      have hh : 0 < bareContacts G U v := card_pos.mpr
+        ⟨u,mem_filter.mpr ⟨mem_filter.mpr ⟨hu,hu8⟩,hRev⟩⟩
+      omega
+    have hrJ : r ∉ J := by
+      intro h
+      have hh : r ∈ J ∩ X := mem_inter.mpr ⟨h,hr⟩
+      rw [hJS] at hh
+      exact hrNe (mem_singleton.mp hh)
+    have hrO : r ∈ (H \ J).erase u := mem_erase.mpr
+      ⟨fun he => hrU (he ▸ mem_filter.mpr ⟨hu,hu8⟩),mem_sdiff.mpr ⟨hrH,hrJ⟩⟩
+    have hrFilter : (J ∩ H).filter (Bare G r) ⊆ {v} := by
+      intro x hx
+      obtain ⟨hxS,hrx⟩ := mem_filter.mp hx
+      obtain ⟨hxJ,hxH⟩ := mem_inter.mp hxS
+      have hxU : x ∉ U := fun h => by
+        have hh : 0 < bareContacts G U r := card_pos.mpr ⟨x,mem_filter.mpr ⟨h,hrx⟩⟩
+        omega
+      have hh : x ∈ J ∩ X := mem_inter.mpr ⟨hxJ,mem_sdiff.mpr ⟨hxH,hxU⟩⟩
+      rw [hJS] at hh
+      exact hh
+    have hrCap := card_le_card hrFilter
+    rw [card_singleton] at hrCap
+    change bareContacts G (J ∩ H) r ≤ 1 at hrCap
+    let d (x : Fin 67) := 2 - bareContacts G (J ∩ H) x - (if x ∈ U then 1 else 0)
+    let δ := ∑ x ∈ J ∩ H, (7 - spokes G H x)
+    have hShort := single_le_sum (s := (H \ J).erase u) (f := d) (fun _ _ => Nat.zero_le _) hrO
+    change d r ≤ ∑ x ∈ (H \ J).erase u, d x at hShort
+    have hAtR : d r = 2 - bareContacts G (J ∩ H) r := by simp [d,hrU]
+    rw [hAtR] at hShort
+    have hd := single_le_sum (s := J ∩ H) (f := fun x => 7 - spokes G H x)
+      (fun _ _ => Nat.zero_le _) (mem_inter.mpr ⟨hvJ,hv⟩)
+    change 7 - spokes G H v ≤ δ at hd
+    have hMarked := hBudget
+    change δ + bareRemainingExcess G H J u + (∑ x ∈ (H \ J).erase u, d x) + 9 ≤
+      2 * (J ∩ U).card at hMarked
+    rw [hk6] at hMarked
+    have hvNot7 : spokes G H v ≠ 7 := fun h =>
+      noP_seven_mixed_grade_ten_seven_impossible hG hNo14 hH hLow hSpokes hAlpha hP
+        hCount hu hu8 hv hv8 huv.1 hv h hv10
+    have hv6 : spokes G H v = 6 := by have := hSpokes v hv; omega
+    have hrPos : 0 < bareContacts G (J ∩ H) r := by omega
+    obtain ⟨x,hx⟩ := card_pos.mp hrPos
+    have he := mem_singleton.mp (hrFilter hx)
+    subst x
+    have hrp := (mem_filter.mp hx).2
+    exact ⟨hv6,⟨hrp.1.symm,fun ⟨z,hzv,hzr⟩ => hrp.2 ⟨z,hzr,hzv⟩⟩⟩
   refine ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hCols,?_,
     hExceptionalCap,hCapFive,hSpill⟩
   have hSum := sum_bareContacts_comm (G := G) (J ∩ X) U
