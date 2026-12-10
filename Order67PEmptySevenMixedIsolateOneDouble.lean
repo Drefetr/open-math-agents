@@ -157,7 +157,7 @@ theorem noP_seven_mixed_isolate_single_terminal_omissions
 
 
 open Classical in
-theorem noP_seven_mixed_isolate_one_double_impossible
+theorem noP_seven_mixed_isolate_singleton_double_inactive_impossible
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -168,11 +168,9 @@ theorem noP_seven_mixed_isolate_one_double_impossible
     let X := H \ U
     ∀ z ∈ U, bareContacts G H z = 0 →
     ∀ p ∈ X, bareContacts G U p = 2 →
-    (X.filter (fun y => bareContacts G U y = 1)).card = 4 → False := by
-  intro U X z hz hz0 p hp hp2 hFour
-  obtain ⟨q,hq,_,hq0,s,hs,hs1,hsp,hsq⟩ :=
-    noP_seven_mixed_isolate_one_double_single_contact hG hNo14 hH hLow hSpokes
-      hAlpha hP hCount z hz hz0 p hp hp2 hFour
+    ∀ q ∈ X, bareContacts G U q = 0 →
+    ∀ s ∈ X, bareContacts G U s = 1 → Bare G s p → ¬ Bare G s q → False := by
+  intro U X z hz hz0 p hp hp2 q hq hq0 s hs hs1 hsp hsq
   have hRev {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
     ⟨h.1.symm,fun ⟨c,hcb,hca⟩ => h.2 ⟨c,hca,hcb⟩⟩
   change bareContacts G U s = 1 at hs1
@@ -246,5 +244,24 @@ theorem noP_seven_mixed_isolate_one_double_impossible
   have hTwo := hExact q (mem_sdiff.mpr ⟨hq,hqJ⟩)
   omega
 
+open Classical in
+theorem noP_seven_mixed_isolate_one_double_impossible
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    ∀ z ∈ U, bareContacts G H z = 0 →
+    ∀ p ∈ X, bareContacts G U p = 2 →
+    (X.filter (fun y => bareContacts G U y = 1)).card = 4 → False := by
+  intro U X z hz hz0 p hp hp2 hFour
+  obtain ⟨q,hq,_,hq0,s,hs,hs1,hsp,hsq⟩ :=
+    noP_seven_mixed_isolate_one_double_single_contact hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount z hz hz0 p hp hp2 hFour
+  exact noP_seven_mixed_isolate_singleton_double_inactive_impossible hG hNo14 hH hLow
+    hSpokes hAlpha hP hCount z hz hz0 p hp hp2 q hq hq0 s hs hs1 hsp hsq
 #print axioms noP_seven_mixed_isolate_one_double_impossible
 end Erdos151.Order67.ThirteenHighThirteen
