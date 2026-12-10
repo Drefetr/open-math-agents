@@ -1,4 +1,5 @@
 import Order67PEmptyMaximumBudget
+import Order67PEmptySpokeOverlap
 import Order67PEmptyWeightedExcess
 import Order67ThirteenHighThirteenPSevenSupport
 
@@ -77,5 +78,70 @@ theorem noP_nine_selected_eight_spoke_hubs_contradiction
   omega
 
 #print axioms noP_nine_selected_eight_spoke_hubs_contradiction
+
+open Classical in
+theorem selected_spoke_excess_count
+    {G : SimpleGraph (Fin 67)} {I H M : Finset (Fin 67)}
+    (hM : M ⊆ I) {q : ℕ}
+    (hSpoke : ∀ u ∈ M, q ≤
+      ∑ y ∈ (lows H).filter (Bare G u), (bareContacts G I y - 2)) :
+    M.card * q ≤ ∑ y ∈ lows H, bareContacts G I y * (bareContacts G I y - 2) := by
+  have hEach (y : Fin 67) (_ : y ∈ lows H) :
+      (M.filter (fun u => Bare G u y)).card ≤ bareContacts G I y := by
+    apply card_le_card
+    intro u hu
+    obtain ⟨huM, huy⟩ := mem_filter.mp hu
+    exact mem_filter.mpr ⟨hM huM, huy.1.symm, fun ⟨z, hzy, hzu⟩ => huy.2 ⟨z, hzu, hzy⟩⟩
+  have hSum := sum_le_sum hSpoke
+  rw [sum_const, smul_eq_mul] at hSum
+  exact hSum.trans (sum_spoke_excess_le_weighted M (lows H) (fun u y => Bare G u y)
+    (bareContacts G I) hEach)
+
+#print axioms selected_spoke_excess_count
+
+open Classical in
+theorem noP_nine_selected_hubs_of_qualifying_terminals
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : TwelveHighUpper.eightTenHighs G H = ∅)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    (hAll : ∀ x ∈ I ∩ H, spokes G H x = 8)
+    (hWidth : (I ∩ H).card = 9)
+    (hTotal : (H.filter (fun y => spokes G H y = 8)).card = 9)
+    (hPure : ∀ x ∈ H, spokes G H x = 8 → ∀ y ∉ H, G.Adj x y → Bare G x y)
+    (hTerminal : ∀ {u v : Fin 67}, u ∈ I ∩ H → v ∈ H → Bare G u v →
+      ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ v ∈ J ∧
+        11 ≤ (J ∩ H.filter (fun x => spokes G H x = 8)).card +
+          (((lows H).filter (Bare G u)) ∩ J).card) :
+    False := by
+  let U := H.filter fun x => spokes G H x = 8
+  have hK : (I ∩ U).card = 9 := by
+    have hEq : I ∩ U = I ∩ H := by
+      ext x
+      simp only [U, mem_inter, mem_filter]
+      exact ⟨fun ⟨hxI,hxH,_⟩ => ⟨hxI,hxH⟩,
+        fun ⟨hxI,hxH⟩ => ⟨hxI,hxH,hAll x (mem_inter.mpr ⟨hxI,hxH⟩)⟩⟩
+    rw [hEq, hWidth]
+  apply noP_nine_selected_eight_spoke_hubs_contradiction
+    hG hNo14 hH hLow hSpokes hAlpha hP hI hI13 hAll hWidth hTotal
+  rw [Nat.mul_comm]
+  apply selected_spoke_excess_count (fun x hx => (mem_inter.mp (mem_filter.mp hx).1).1)
+  intro u hu
+  obtain ⟨huIH, hPositive⟩ := mem_filter.mp hu
+  obtain ⟨v, hv⟩ := card_pos.mp hPositive
+  obtain ⟨hvH, huv⟩ := mem_filter.mp hv
+  obtain ⟨J, hJ, hvJ, hJBound⟩ := hTerminal huIH hvH huv
+  have huJ : u ∉ J := fun h => hJ h hvJ huv.1.ne huv.1
+  have hOverlap := noP_overlap_of_low_purity hG hNo14 hH hLow hSpokes hAlpha hP
+    hI hJ (mem_inter.mp huIH).2 (hAll u huIH) (mem_inter.mp huIH).1 huJ hvH hvJ huv hPure
+  change (I ∩ U).card + (J ∩ U).card + (((lows H).filter (Bare G u)) ∩ J).card ≤
+    U.card + 8 + ∑ y ∈ (lows H).filter (Bare G u), (bareContacts G I y - 2) at hOverlap
+  change 11 ≤ (J ∩ U).card + (((lows H).filter (Bare G u)) ∩ J).card at hJBound
+  have hU9 : U.card = 9 := hTotal
+  omega
+
+#print axioms noP_nine_selected_hubs_of_qualifying_terminals
 
 end Erdos151.Order67.ThirteenHighThirteen
