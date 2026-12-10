@@ -14,18 +14,22 @@ open TwelveHighUpper
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
 open Classical in
-theorem no_eleven_with_eight_retained_spokes
+theorem no_eleven_retaining_seven_low_eight_total
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum ≤ 13)
     {J : Finset (Fin 67)} {u : Fin 67} (hu : u ∈ H)
     (hJ : G.IsIndepSet J) (hJ11 : J.card = 11)
-    (hWidth : (J ∩ H).card ≤ 3) (hRetain : 8 ≤ bareContacts G (J \ H) u) : False := by
+    (hWidth : (J ∩ H).card ≤ 3) (hRetain : 7 ≤ bareContacts G (J \ H) u)
+    (hTotal : 8 ≤ bareContacts G J u) : False := by
   have huJ := omitted_of_positive_low_contacts hJ (by omega : 0 < bareContacts G (J \ H) u)
+  have centerBound {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (huI : u ∉ I) :
+      effective G I + (bareContacts G I u - 2) ≤ ∑ v ∈ I, bareDegree G v := by
+    simpa using effective_add_center_excess_le_raw (H := (∅ : Finset (Fin 67))) hI huI
   by_cases hLocal : OrdinaryLocal G J
   · have hFloor := effective_floor_at_local_eleven hG hNo14 hJ hLocal hJ11
     change 74 ≤ effective G J at hFloor
-    have hRaw := effective_add_center_excess_le_raw (H := H) hJ huJ
+    have hRaw := centerBound hJ huJ
     have hCap := independent_bare_sum_high_low_cap hLow (I := J) (r := 13)
       (fun v _ => (bare_degree_le_independence_number G v).trans hAlpha)
     have hPart := card_sdiff_add_card_inter J H
@@ -34,16 +38,30 @@ theorem no_eleven_with_eight_retained_spokes
   have hK12 : K.card = 12 := by have := hStep.size; omega
   have hKWidth := step_high_bound (H := H) hStep
   have hKKeep := low_contacts_drop_at_most_one (H := H) u hStep
-  have hKeep : 7 ≤ bareContacts G (K \ H) u := by omega
+  have hKeep : 6 ≤ bareContacts G (K \ H) u := by omega
+  have hDrop : bareContacts G J u - 1 ≤ bareContacts G K u := by
+    simpa using low_contacts_drop_at_most_one (H := (∅ : Finset (Fin 67))) u hStep
   obtain ⟨hKLocal, hBudget⟩ := twelve_local_and_budget_of_width_six_retaining_six
     hG hNo14 hH hLow hSpokes hu hK hK12 (by omega) (by omega)
   have huK := omitted_of_positive_low_contacts hK (by omega : 0 < bareContacts G (K \ H) u)
   have hFloor := effective_floor_at_local_twelve hG hNo14 hK hKLocal hK12
   change 84 ≤ effective G K at hFloor
-  have hRaw := effective_add_center_excess_le_raw (H := H) hK huK
+  have hRaw := centerBound hK huK
   have hCap := raw_deficit_budget_thirteen hG hNo14 hH hLow hSpokes hAlpha K
   omega
 
+open Classical in
+theorem no_eleven_with_eight_retained_spokes
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum ≤ 13)
+    {J : Finset (Fin 67)} {u : Fin 67} (hu : u ∈ H)
+    (hJ : G.IsIndepSet J) (hJ11 : J.card = 11)
+    (hWidth : (J ∩ H).card ≤ 3) (hRetain : 8 ≤ bareContacts G (J \ H) u) : False := by
+  have hMono : bareContacts G (J \ H) u ≤ bareContacts G J u :=
+    card_le_card (filter_subset_filter _ sdiff_subset)
+  exact no_eleven_retaining_seven_low_eight_total hG hNo14 hH hLow hSpokes hAlpha
+    hu hJ hJ11 hWidth (by omega) (by omega)
 open Classical in
 theorem eight_ten_bare_row_dominates
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -147,5 +165,48 @@ theorem eight_spokes_meet_independent_high_triple
 #print axioms no_eleven_with_eight_retained_spokes
 #print axioms eight_ten_bare_row_dominates
 #print axioms eight_ten_pure_direct
+
+open Classical in
+theorem ten_seven_low_neighbor_bare
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum ≤ 13)
+    {u x : Fin 67} (hu : u ∈ H) (hb : bareDegree G u = 10) (hc : spokes G H u = 7)
+    (hx : x ∉ H) (hux : G.Adj u x) : Bare G u x := by
+  by_contra hBare
+  let B := bareRow G u
+  let J := insert x B
+  have hxB : x ∉ B := fun h => hBare (mem_filter.mp h).2
+  have hJ : G.IsIndepSet J := indep_insert_of_misses (bare_row_independent u) fun y hy hxy =>
+    (mem_filter.mp hy).2.2 ⟨x, hux.symm, hxy⟩
+  have hB10 : B.card = 10 := (bare_row_card u).trans hb
+  have hJ11 : J.card = 11 := by
+    change (insert x B).card = 11
+    rw [card_insert_of_notMem hxB, hB10]
+  have hCut := (ManyHigh.bare_row_cut (G := G) (H := H) u).1
+  change (B ∩ H).card + spokes G H u = bareDegree G u at hCut
+  have hWidth : (J ∩ H).card ≤ 3 := by
+    have hSub : J ∩ H ⊆ B ∩ H := by
+      intro y hy
+      obtain ⟨hyJ, hyH⟩ := mem_inter.mp hy
+      rcases mem_insert.mp hyJ with rfl | hyB
+      · exact (hx hyH).elim
+      · exact mem_inter.mpr ⟨hyB, hyH⟩
+    have := card_le_card hSub
+    omega
+  have hSub : B ⊆ J.filter (Bare G u) := fun y hy =>
+    mem_filter.mpr ⟨mem_insert_of_mem hy, (mem_filter.mp hy).2⟩
+  have hTotal : B.card ≤ bareContacts G J u := card_le_card hSub
+  have hSubLow : B \ H ⊆ (J \ H).filter (Bare G u) := by
+    intro y hy
+    obtain ⟨hyB, hyH⟩ := mem_sdiff.mp hy
+    exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_insert_of_mem hyB, hyH⟩, (mem_filter.mp hyB).2⟩
+  have hRetain : (B \ H).card ≤ bareContacts G (J \ H) u := card_le_card hSubLow
+  have hPart := card_sdiff_add_card_inter B H
+  exact no_eleven_retaining_seven_low_eight_total hG hNo14 hH hLow hSpokes hAlpha
+    hu hJ hJ11 hWidth (by omega) (by omega)
+
+#print axioms no_eleven_retaining_seven_low_eight_total
+#print axioms ten_seven_low_neighbor_bare
 
 end Erdos151.Order67.ThirteenHighThirteen
