@@ -4,7 +4,7 @@ import Order67PEmptySevenMixedLeafTerminal
 
 namespace Erdos151.Order67.ThirteenHighThirteen
 open Finset SimpleGraph
-open ElevenHighThirteen (spokes lows)
+open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs)
 
 private theorem pair_bare_symm {G : SimpleGraph (Fin 67)} {a b : Fin 67} (h : Bare G a b) :
@@ -52,7 +52,8 @@ theorem noP_seven_mixed_pair_leaf_terminal
       J.card = 12 ∧ (J ∩ H).card = 7 ∧ bareContacts G (J \ H) u = 5 ∧
       v ∈ J ∧ z ∈ X ∧ z ≠ v ∧ (J ∩ X) = {v,z} ∧
       t ∈ ({p,q} : Finset (Fin 67)) ∧ t ≠ u ∧ U \ J = {u,t} ∧
-      U.filter (Bare G v) = {u} ∧ U.filter (Bare G z) = ∅ := by
+      U.filter (Bare G v) = {u} ∧ U.filter (Bare G z) = ∅ ∧
+      (∀ a ∉ H, bareContacts G J a ≤ 2) := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   have hU7 : U.card = 7 := hCount
@@ -81,7 +82,7 @@ theorem noP_seven_mixed_pair_leaf_terminal
     intro he
     subst q
     exact hvU ((hUnique u p v huU hp hv (pair_bare_symm hpq) huv) ▸ hpU)
-  obtain ⟨J,hJ,hLoc,hvJ,huJ,h12,hWidth,hr,_,_,_,hk,_⟩ :=
+  obtain ⟨J,hJ,hLoc,hvJ,huJ,h12,hWidth,hr,hSlack,_,h89,hk,_,hDefRaw⟩ :=
     noP_seven_bare_mixed_leaf_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       hu hu8 hv hv8 huv
   obtain ⟨t,htPair,htU,htu,htJ⟩ :
@@ -146,7 +147,35 @@ theorem noP_seven_mixed_pair_leaf_terminal
     have he := mem_singleton.mp (hLeafSub z hzSel ha)
     subst a
     exact hzv (hUnique u z v huU hzH hv (pair_bare_symm (mem_filter.mp ha).2) huv)
-  exact ⟨J,z,t,hJ,hLoc,h12,hWidth,hr,hvJ,hzX,hzv,hSel,htPair,htu,hO,hvLeaf,hzLeaf⟩
+  have hRem : bareRemainingExcess G H J u = 0 := by
+    by_cases h88 : (∑ a ∈ J, bareDegree G a) ≤ 88
+    · have hf : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLoc h12
+      let O : Finset (Fin 67) := univ \ J
+      let e (a : Fin 67) := bareContacts G J a - 2
+      have hPart := sum_erase_add O e (show u ∈ O from mem_sdiff.mpr ⟨mem_univ _,huJ⟩)
+      have hRaw := bareDegree_sum_eq_effective_add_excess hJ
+      change _ = effective G J + ∑ a ∈ O, e a at hRaw
+      have hCross := bareContacts_partition (G := G) (I := J) (H := H) u
+      have hHigh : 1 ≤ bareContacts G (J ∩ H) u :=
+        card_pos.mpr ⟨v,mem_filter.mpr ⟨mem_inter.mpr ⟨hvJ,hv⟩,huv⟩⟩
+      change (∑ a ∈ O.erase u, e a) + (bareContacts G J u - 2) = _ at hPart
+      have he : (∑ a ∈ O.erase u, e a) = 0 := by omega
+      unfold bareRemainingExcess
+      change (∑ a ∈ O.erase u, e a) - _ = 0
+      rw [he,Nat.zero_sub]
+    · have hh := hDefRaw hk5
+      change _ + bareRemainingExcess G H J u + _ + 9 ≤ 2 * (J ∩ U).card at hSlack
+      rw [hk5] at hSlack
+      omega
+  have hCap (a : Fin 67) (ha : a ∉ H) : bareContacts G J a ≤ 2 := by
+    let e (b : Fin 67) := bareContacts G J b - 2
+    have hh := low_excess_le_remaining_at_high (u := u) hJ hu
+    change (∑ b ∈ lows H, e b) ≤ _ at hh
+    have hPoint := single_le_sum (f := e) (fun _ _ => Nat.zero_le _)
+      (show a ∈ lows H from mem_sdiff.mpr ⟨mem_univ _,ha⟩)
+    change bareContacts G J a - 2 ≤ _ at hPoint
+    omega
+  exact ⟨J,z,t,hJ,hLoc,h12,hWidth,hr,hvJ,hzX,hzv,hSel,htPair,htu,hO,hvLeaf,hzLeaf,hCap⟩
 
 #print axioms noP_seven_mixed_pair_leaf_terminal
 

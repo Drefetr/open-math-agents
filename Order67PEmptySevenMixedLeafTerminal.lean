@@ -28,7 +28,9 @@ theorem noP_seven_bare_mixed_leaf_terminal
         2 * (J ∩ U).card ∧
       88 ≤ (∑ x ∈ J, bareDegree G x) ∧
       (∑ x ∈ J, bareDegree G x) ≤ 89 ∧
-      ((J ∩ U).card = 5 ∨ (J ∩ U).card = 6) ∧ Z.card ≤ 1 := by
+      ((J ∩ U).card = 5 ∨ (J ∩ U).card = 6) ∧ Z.card ≤ 1 ∧
+      ((J ∩ U).card = 5 → (∑ x ∈ J, bareDegree G x) ≤
+        88 + ∑ x ∈ J ∩ H, (7 - spokes G H x)) := by
   let U := H.filter fun y => spokes G H y = 8
   let Z := U.filter (fun y => bareContacts G H y = 0)
   obtain ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack⟩ :=
@@ -169,7 +171,12 @@ theorem noP_seven_bare_mixed_leaf_terminal
       omega
     · rw [if_neg (by omega : K.card ≠ 5)] at hRawCap
       omega
-  exact ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack9,h88,h89,hKcases,hOne⟩
+  refine ⟨J,hJ,hLocal,hvJ,huJ,h12,ht,hr,hSlack9,h88,h89,hKcases,hOne,?_⟩
+  intro hk5
+  change K.card = 5 at hk5
+  rw [if_pos hk5] at hRawCap
+  change B ≤ 88 + δ
+  omega
 
 #print axioms noP_seven_bare_mixed_leaf_terminal
 
@@ -193,7 +200,7 @@ theorem noP_seven_mixed_isolates_and_pairs
   obtain ⟨huH,hu8⟩ := mem_filter.mp hu
   obtain ⟨hvH,hvU⟩ := mem_sdiff.mp hv
   have hv8 : spokes G H v ≠ 8 := fun he => hvU (mem_filter.mpr ⟨hvH,he⟩)
-  obtain ⟨J,hJ,_,_,huJ,_,_,_,_,_,_,hk,hZ⟩ :=
+  obtain ⟨J,hJ,_,_,huJ,_,_,_,_,_,_,hk,hZ,_⟩ :=
     noP_seven_bare_mixed_leaf_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       huH hu8 hvH hv8 huv
   have hRev {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
