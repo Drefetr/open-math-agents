@@ -1,4 +1,5 @@
 import Order67PEmptyEightIsolatedGrade
+import Order67ThirteenHighThirteenPSevenSupport
 
 /-! Refined crossing accounting for near-spoke sets in the isolated branch. -/
 
@@ -215,5 +216,97 @@ theorem noP_eight_isolated_local_twelve_crossing_profile
     (by omega) (by omega) (by omega) hCross
 
 #print axioms noP_eight_isolated_local_twelve_crossing_profile
+
+open Classical in
+theorem noP_eight_isolated_local_twelve_common_hubs
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v)
+    (hI : G.IsIndepSet I) (hLocal : OrdinaryLocal G I) (hI12 : I.card = 12)
+    (ht : (I ∩ H).card ≤ 8) {u : Fin 67} (hu : u ∈ H)
+    (hu8 : spokes G H u = 8) (huI : u ∉ I)
+    (hr : 4 ≤ bareContacts G (I \ H) u) :
+    ∃ p ∈ H, ∃ q ∈ H, p ≠ q ∧ bareDegree G p = 9 ∧ bareDegree G q = 9 ∧
+      spokes G H p = 6 ∧ spokes G H q = 6 ∧
+      (H.filter (Bare G p)) = (H.filter (Bare G q)) := by
+  let U := H.filter fun y => spokes G H y = 8
+  let X := H \ U
+  let S := I ∩ H
+  let T := I ∩ X
+  let Y := X \ I
+  let δ := ∑ x ∈ S, (7 - spokes G H x)
+  let f (y : Fin 67) := min (bareContacts G S y) 2
+  obtain ⟨_,hT2,_,hδ,hC,_⟩ := noP_eight_isolated_local_twelve_crossing_profile
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso hI hLocal hI12 ht hu hu8 huI hr
+  change (∑ y ∈ Y, f y) = 6 at hC
+  change δ = 2 at hδ
+  have hU : U.card = 8 := hCount
+  have hX : X.card = 5 := by
+    change (H \ U).card = 5
+    rw [card_sdiff_of_subset (show U ⊆ H from filter_subset _ _),hH,hU]
+  have hPart : Y.card + T.card = X.card := by
+    simpa only [Y,T,inter_comm X I] using card_sdiff_add_card_inter X I
+  have hT : T.card = 2 := hT2
+  have hY : Y.card = 3 := by omega
+  have hEach (y : Fin 67) (hy : y ∈ Y) : T ⊆ S.filter (Bare G y) := by
+    have hSingle := sum_erase_add Y f hy
+    have hOther := sum_le_sum (s := Y.erase y) (fun z _ => min_le_right (bareContacts G S z) 2)
+    change (∑ z ∈ Y.erase y, f z) ≤ _ at hOther
+    rw [sum_const,smul_eq_mul,card_erase_of_mem hy,hY] at hOther
+    have hTwo : 2 ≤ (S.filter (Bare G y)).card := by
+      change 2 ≤ bareContacts G S y
+      have hf : f y ≤ bareContacts G S y := min_le_left _ _
+      omega
+    have hSub : S.filter (Bare G y) ⊆ T := by
+      intro z hz
+      obtain ⟨hzS,hyz⟩ := mem_filter.mp hz
+      obtain ⟨hzI,hzH⟩ := mem_inter.mp hzS
+      have hyH := (mem_sdiff.mp (mem_sdiff.mp hy).1).1
+      have hzU : z ∉ U := fun h => hIso z hzH (mem_filter.mp h).2 y hyH hyz.1.symm
+      exact mem_inter.mpr ⟨hzI,mem_sdiff.mpr ⟨hzH,hzU⟩⟩
+    rw [eq_of_subset_of_card_le hSub (by omega)]
+  obtain ⟨p,q,hpq,hPair⟩ := card_eq_two.mp hT
+  have hp : p ∈ T := by rw [hPair]; simp
+  have hq : q ∈ T := by rw [hPair]; simp
+  have hTS : T ⊆ S := fun x hx =>
+    mem_inter.mpr ⟨(mem_inter.mp hx).1,(mem_sdiff.mp (mem_inter.mp hx).2).1⟩
+  have hpH := (mem_inter.mp (hTS hp)).2
+  have hqH := (mem_inter.mp (hTS hq)).2
+  have hRows (x : Fin 67) (hx : x ∈ T) : Y ⊆ H.filter (Bare G x) := by
+    intro y hy
+    have hyH := (mem_sdiff.mp (mem_sdiff.mp hy).1).1
+    have hyx := (mem_filter.mp (hEach y hy hx)).2
+    exact mem_filter.mpr ⟨hyH,hyx.1.symm,fun ⟨z,hzx,hzy⟩ => hyx.2 ⟨z,hzy,hzx⟩⟩
+  have hGrade := noP_eight_isolated_bare_degree_le_nine
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso
+  have hUpper (x : Fin 67) (hx : x ∈ T) : spokes G H x ≤ 6 := by
+    have hCut := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
+    have hLe := card_le_card (hRows x hx)
+    change Y.card ≤ bareContacts G H x at hLe
+    have := hGrade x
+    omega
+  have hBoth := add_le_sum (s := S) (f := fun x => 7 - spokes G H x)
+    (fun _ _ => Nat.zero_le _) (hTS hp) (hTS hq) hpq
+  change 7 - spokes G H p + (7 - spokes G H q) ≤ δ at hBoth
+  have hp6 : spokes G H p = 6 := by have := hUpper p hp; have := hUpper q hq; omega
+  have hq6 : spokes G H q = 6 := by have := hUpper p hp; have := hUpper q hq; omega
+  have hExact (x : Fin 67) (hx : x ∈ T) (hx6 : spokes G H x = 6) :
+      bareDegree G x = 9 ∧ Y = H.filter (Bare G x) := by
+    have hCut := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
+    have hLe := card_le_card (hRows x hx)
+    change Y.card ≤ bareContacts G H x at hLe
+    have := hGrade x
+    exact ⟨by omega,eq_of_subset_of_card_le (hRows x hx) (by
+      change bareContacts G H x ≤ Y.card
+      omega)⟩
+  obtain ⟨hp9,hpY⟩ := hExact p hp hp6
+  obtain ⟨hq9,hqY⟩ := hExact q hq hq6
+  exact ⟨p,hpH,q,hqH,hpq,hp9,hq9,hp6,hq6,hpY.symm.trans hqY⟩
+
+#print axioms noP_eight_isolated_local_twelve_common_hubs
 
 end Erdos151.Order67.ThirteenHighThirteen
