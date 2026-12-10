@@ -1,7 +1,7 @@
 import Order67PEmptyNoGradeThirteen
 import Order67PEmptyMaximumBudget
 
-/-! Exclude grade twelve when at least nine highs have eight low spokes. -/
+/-! Exclude grade twelve in the large eight-spoke classes. -/
 
 namespace Erdos151.Order67.ThirteenHighThirteen
 
@@ -11,19 +11,19 @@ open ManyHigh (bareRow bare_row_cut)
 open TwelveHighUpper (eightTenHighs bare_row_card bare_row_independent)
 
 open Classical in
-theorem noP_bare_grade_ne_twelve_of_nine_eight_spoke_highs
+theorem noP_bare_grade_ne_twelve_of_eight_spoke_count_ge_eight
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hCount : 8 ≤ (H.filter (fun y => spokes G H y = 8)).card)
     {u : Fin 67} (hu : u ∈ H) : bareDegree G u ≠ 12 := by
   intro hb
   let c := spokes G H u
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
-  have ha : 9 ≤ U.card := hCount
+  have ha : 8 ≤ U.card := hCount
   have hc5 : c ≤ 5 := by
     have h := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP hu
     change bareDegree G u + c ≤ 17 at h
@@ -155,6 +155,19 @@ theorem noP_bare_grade_ne_twelve_of_nine_eight_spoke_highs
     change 7 ≤ S.card at hw
     omega
 
+open Classical in
+theorem noP_bare_grade_ne_twelve_of_nine_eight_spoke_highs
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : 9 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    {u : Fin 67} (hu : u ∈ H) : bareDegree G u ≠ 12 :=
+  noP_bare_grade_ne_twelve_of_eight_spoke_count_ge_eight
+    hG hNo14 hH hLow hSpokes hAlpha hP (by omega) hu
+
+#print axioms noP_bare_grade_ne_twelve_of_eight_spoke_count_ge_eight
 #print axioms noP_bare_grade_ne_twelve_of_nine_eight_spoke_highs
 
 end Erdos151.Order67.ThirteenHighThirteen
