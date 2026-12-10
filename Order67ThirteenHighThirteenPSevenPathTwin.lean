@@ -105,7 +105,7 @@ theorem path_second_kind_exists_twin
     {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
     (hvN : v ∉ Iu) :
     ∃ j ∈ pathIsolates G H a b v,
-      j ≠ u ∧ H.filter (Bare G j) = H.filter (Bare G u) := by
+      j ≠ u ∧ j ∉ Iu ∧ H.filter (Bare G j) = H.filter (Bare G u) := by
   classical
   have huP : u ∈ eightTenHighs G H := pathIsolates_subset a b v huS
   have hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w := pathIsolates_iso C huS
@@ -135,7 +135,7 @@ theorem path_second_kind_exists_twin
     obtain ⟨hja, hjb, hjv⟩ := pathIsolates_not_mem (G := G) (H := H) hjS
     have hfilter := path_second_kind_twin C hG hNo14 hH hLow hSpokes hAlpha hQ
       huP hua huv hub hIso hjP hja hjv hjb T hjNotI hju
-    exact ⟨j, hjS, hju, hfilter⟩
+    exact ⟨j, hjS, hju, hjNotI, hfilter⟩
 
 #print axioms pathIsolates_subset
 #print axioms pathIsolates_not_mem
@@ -289,11 +289,188 @@ theorem path_two_first_kinds_impossible
     path_first_kind_contains_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hwS Tw hwF
   exact (Finset.disjoint_left.mp hdisj) hwaU hwaW
 
+open Classical in
+/-- A selected isolate whose exterior pair equals that of the hub contradicts
+independence. -/
+private theorem path_selected_self_disjoint
+    {u z : Fin 67} (huP : u ∈ eightTenHighs G H)
+    (hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w)
+    {Iu : Finset (Fin 67)} (T : EightTenThirteenTerminal G H u Iu)
+    (hzIu : z ∈ Iu) (heq : H.filter (Bare G z) = H.filter (Bare G u)) : False := by
+  classical
+  have hdisj := isolated_exterior_pairs_disjoint (G := G) (H := H) huP hIso T hzIu
+  rw [heq] at hdisj
+  have hempty : H.filter (Bare G u) = ∅ :=
+    (Finset.disjoint_self_iff_empty _).mp hdisj
+  have hcard : (H.filter (Bare G u)).card = 2 := P_high_contacts_eq_two huP
+  rw [hempty] at hcard
+  exact absurd hcard (by simp)
+
+open Classical in
+/-- No isolate can have a first-kind terminal: the other three isolates would
+have to pair among themselves, which is impossible on three elements. -/
+theorem path_first_kind_impossible
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp7 : (eightTenHighs G H).card = 7)
+    {f : Fin 67} (hfS : f ∈ pathIsolates G H a b v)
+    {If : Finset (Fin 67)} (Tf : EightTenThirteenTerminal G H f If)
+    (hfF : v ∈ If) : False := by
+  classical
+  let S := pathIsolates G H a b v
+  have hSsub : S ⊆ eightTenHighs G H := fun u hu => pathIsolates_subset a b v hu
+  have hScard : S.card = 4 := pathIsolates_card C hp7
+  have hfP : f ∈ eightTenHighs G H := hSsub hfS
+  have hwaF : pathWA C ∈ H.filter (Bare G f) :=
+    path_first_kind_contains_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hfS Tf hfF
+  have hTcard : (S.erase f).card = 3 := by rw [card_erase_of_mem hfS, hScard]
+  obtain ⟨x, y, z, hxy, hxz, hyz, hTeq⟩ := card_eq_three.mp hTcard
+  have hS4 : S = ({f, x, y, z} : Finset (Fin 67)) := by
+    have h := insert_erase hfS
+    rw [hTeq] at h
+    exact h.symm
+  have hxT : x ∈ S.erase f := by rw [hTeq]; simp
+  have hyT : y ∈ S.erase f := by rw [hTeq]; simp
+  have hzT : z ∈ S.erase f := by rw [hTeq]; simp
+  have hxS : x ∈ S := (mem_erase.mp hxT).2
+  have hyS : y ∈ S := (mem_erase.mp hyT).2
+  have hzS : z ∈ S := (mem_erase.mp hzT).2
+  have hxf : x ≠ f := (mem_erase.mp hxT).1
+  have hyf : y ≠ f := (mem_erase.mp hyT).1
+  have hzf : z ≠ f := (mem_erase.mp hzT).1
+  have hxP : x ∈ eightTenHighs G H := hSsub hxS
+  have hyP : y ∈ eightTenHighs G H := hSsub hyS
+  have hzP : z ∈ eightTenHighs G H := hSsub hzS
+  have hxIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G x w := pathIsolates_iso C hxS
+  have hyIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G y w := pathIsolates_iso C hyS
+  have hzIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G z w := pathIsolates_iso C hzS
+  obtain ⟨Ix, Tx⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hxP
+  obtain ⟨Iy, Ty⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hyP
+  obtain ⟨Iz, Tz⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le hzP
+  have hxN : v ∉ Ix := by
+    intro hvx
+    exact path_two_first_kinds_impossible C hG hNo14 hH hLow hSpokes hAlpha hQ hp7
+      hfS hxS (Ne.symm hxf) Tf Tx hfF hvx
+  have hyN : v ∉ Iy := by
+    intro hvy
+    exact path_two_first_kinds_impossible C hG hNo14 hH hLow hSpokes hAlpha hQ hp7
+      hfS hyS (Ne.symm hyf) Tf Ty hfF hvy
+  have hzN : v ∉ Iz := by
+    intro hvz
+    exact path_two_first_kinds_impossible C hG hNo14 hH hLow hSpokes hAlpha hQ hp7
+      hfS hzS (Ne.symm hzf) Tf Tz hfF hvz
+  obtain ⟨jx, hjxS, hjxne, hjxNotI, hjxeq⟩ :=
+    path_second_kind_exists_twin C hG hNo14 hH hLow hSpokes hAlpha hQ hp7 hxS Tx hxN
+  obtain ⟨jy, hjyS, hjyne, hjyNotI, hjyeq⟩ :=
+    path_second_kind_exists_twin C hG hNo14 hH hLow hSpokes hAlpha hQ hp7 hyS Ty hyN
+  obtain ⟨jz, hjzS, hjzne, hjzNotI, hjzeq⟩ :=
+    path_second_kind_exists_twin C hG hNo14 hH hLow hSpokes hAlpha hQ hp7 hzS Tz hzN
+  have hjxf : jx ≠ f := by
+    intro h
+    have hwaX : pathWA C ∉ H.filter (Bare G x) :=
+      path_second_kind_avoids_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hxS Tx hxN
+    rw [h] at hjxeq
+    exact hwaX (hjxeq ▸ hwaF)
+  have hjyf : jy ≠ f := by
+    intro h
+    have hwaY : pathWA C ∉ H.filter (Bare G y) :=
+      path_second_kind_avoids_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hyS Ty hyN
+    rw [h] at hjyeq
+    exact hwaY (hjyeq ▸ hwaF)
+  have hjzf : jz ≠ f := by
+    intro h
+    have hwaZ : pathWA C ∉ H.filter (Bare G z) :=
+      path_second_kind_avoids_wA C hG hNo14 hH hLow hSpokes hAlpha hQ hzS Tz hzN
+    rw [h] at hjzeq
+    exact hwaZ (hjzeq ▸ hwaF)
+  have memYZ : ∀ j : Fin 67, j ∈ S → j ≠ x → j ≠ f → (j = y ∨ j = z) := by
+    intro j hjS hjx hjf
+    have hmem : j ∈ ({f, x, y, z} : Finset (Fin 67)) := by rw [← hS4]; exact hjS
+    simp only [mem_insert, mem_singleton] at hmem
+    rcases hmem with h | h | h | h
+    · exact absurd h hjf
+    · exact absurd h hjx
+    · exact Or.inl h
+    · exact Or.inr h
+  have memXY : ∀ j : Fin 67, j ∈ S → j ≠ z → j ≠ f → (j = x ∨ j = y) := by
+    intro j hjS hjz hjf
+    have hmem : j ∈ ({f, x, y, z} : Finset (Fin 67)) := by rw [← hS4]; exact hjS
+    simp only [mem_insert, mem_singleton] at hmem
+    rcases hmem with h | h | h | h
+    · exact absurd h hjf
+    · exact Or.inl h
+    · exact Or.inr h
+    · exact absurd h hjz
+  have memXZ : ∀ j : Fin 67, j ∈ S → j ≠ y → j ≠ f → (j = x ∨ j = z) := by
+    intro j hjS hjy hjf
+    have hmem : j ∈ ({f, x, y, z} : Finset (Fin 67)) := by rw [← hS4]; exact hjS
+    simp only [mem_insert, mem_singleton] at hmem
+    rcases hmem with h | h | h | h
+    · exact absurd h hjf
+    · exact Or.inl h
+    · exact absurd h hjy
+    · exact Or.inr h
+  have hxNotIx : x ∉ Ix := eightTen_hub_not_mem Tx
+  obtain ⟨hxa, hxb, hxv⟩ := pathIsolates_not_mem (G := G) (H := H) hxS
+  have hxdcard : (Ix ∩ S).card = 2 := by
+    rcases path_isolate_dichotomy C hG hNo14 hH hLow hSpokes hAlpha hQ hxP hxa hxv hxb hxIso Tx
+      with hleft | hright
+    · exact absurd hleft.1 hxN
+    · exact hright.2.2.2
+  have hDxcard : (S \ Ix).card = 2 := by
+    have hpart := card_sdiff_add_card_inter S Ix
+    have hinter : S ∩ Ix = Ix ∩ S := inter_comm _ _
+    rw [hinter, hxdcard, hScard] at hpart
+    omega
+  have hxpair : ({x, jx} : Finset (Fin 67)) = S \ Ix := by
+    apply eq_of_subset_of_card_le
+    · intro a ha
+      simp only [mem_insert, mem_singleton] at ha
+      rcases ha with rfl | rfl
+      · exact mem_sdiff.mpr ⟨hxS, hxNotIx⟩
+      · exact mem_sdiff.mpr ⟨hjxS, hjxNotI⟩
+    · rw [hDxcard, card_pair (Ne.symm hjxne)]
+  rcases memYZ jx hjxS hjxne hjxf with hjxy | hjxz
+  · have hxpair' : ({x, y} : Finset (Fin 67)) = S \ Ix := by rw [← hjxy]; exact hxpair
+    have hzNotD : z ∉ S \ Ix := by
+      rw [← hxpair']
+      simp only [mem_insert, mem_singleton]
+      exact not_or.mpr ⟨hxz.symm, hyz.symm⟩
+    have hzIx : z ∈ Ix := by
+      by_contra hz
+      exact hzNotD (mem_sdiff.mpr ⟨hzS, hz⟩)
+    have hyx : H.filter (Bare G y) = H.filter (Bare G x) := by
+      rw [← hjxy]; exact hjxeq
+    have hzx : H.filter (Bare G z) = H.filter (Bare G x) := by
+      rcases memXY jz hjzS hjzne hjzf with hjzx | hjzy
+      · rw [hjzx] at hjzeq; exact hjzeq.symm
+      · rw [hjzy] at hjzeq; exact hjzeq.symm.trans hyx
+    exact path_selected_self_disjoint hxP hxIso Tx hzIx hzx
+  · have hxpair' : ({x, z} : Finset (Fin 67)) = S \ Ix := by rw [← hjxz]; exact hxpair
+    have hyNotD : y ∉ S \ Ix := by
+      rw [← hxpair']
+      simp only [mem_insert, mem_singleton]
+      exact not_or.mpr ⟨Ne.symm hxy, hyz⟩
+    have hyIx : y ∈ Ix := by
+      by_contra hy
+      exact hyNotD (mem_sdiff.mpr ⟨hyS, hy⟩)
+    have hzx : H.filter (Bare G z) = H.filter (Bare G x) := by
+      rw [← hjxz]; exact hjxeq
+    have hyx : H.filter (Bare G y) = H.filter (Bare G x) := by
+      rcases memXZ jy hjyS hjyne hjyf with hjyx | hjyz
+      · rw [hjyx] at hjyeq; exact hjyeq.symm
+      · rw [hjyz] at hjyeq; exact hjyeq.symm.trans hzx
+    exact path_selected_self_disjoint hxP hxIso Tx hyIx hyx
+
 #print axioms pathWA_mem
 #print axioms pathWA_bare
 #print axioms pathWA_unique
 #print axioms path_first_kind_contains_wA
 #print axioms path_second_kind_avoids_wA
 #print axioms path_two_first_kinds_impossible
+#print axioms path_first_kind_impossible
 
 end Erdos151.Order67.ThirteenHighThirteen
