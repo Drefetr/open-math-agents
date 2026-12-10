@@ -465,6 +465,162 @@ theorem path_first_kind_impossible
       · rw [hjyz] at hjyeq; exact hjyeq.symm.trans hzx
     exact path_selected_self_disjoint hxP hxIso Tx hyIx hyx
 
+open Classical in
+/-- Each isolate has a unique twin inside the four-isolate set: exactly one other
+isolate shares its exterior pair. -/
+theorem path_isolate_twin_unique
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp7 : (eightTenHighs G H).card = 7)
+    {u : Fin 67} (huS : u ∈ pathIsolates G H a b v) :
+    ∃ j : Fin 67, j ∈ pathIsolates G H a b v ∧ j ≠ u ∧
+      H.filter (Bare G j) = H.filter (Bare G u) ∧
+      ∀ w ∈ pathIsolates G H a b v,
+        H.filter (Bare G w) = H.filter (Bare G u) → w = u ∨ w = j := by
+  classical
+  let S := pathIsolates G H a b v
+  have hSsub : S ⊆ eightTenHighs G H := fun x hx => pathIsolates_subset a b v hx
+  have hScard : S.card = 4 := pathIsolates_card C hp7
+  have huP : u ∈ eightTenHighs G H := hSsub huS
+  have hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w := pathIsolates_iso C huS
+  obtain ⟨Iu, Tu⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le huP
+  have hvN : v ∉ Iu := by
+    intro hv
+    exact path_first_kind_impossible C hG hNo14 hH hLow hSpokes hAlpha hQ hp7 huS Tu hv
+  obtain ⟨hua, hub, huv⟩ := pathIsolates_not_mem (G := G) (H := H) huS
+  have hcardS : (Iu ∩ S).card = 2 := by
+    rcases path_isolate_dichotomy C hG hNo14 hH hLow hSpokes hAlpha hQ
+      huP hua huv hub hIso Tu with hleft | hright
+    · exact absurd hleft.1 hvN
+    · exact hright.2.2.2
+  have huNotI : u ∉ Iu := eightTen_hub_not_mem Tu
+  have hDcard : (S \ Iu).card = 2 := by
+    have hpart := card_sdiff_add_card_inter S Iu
+    have hinter : S ∩ Iu = Iu ∩ S := inter_comm _ _
+    rw [hinter, hcardS, hScard] at hpart
+    omega
+  have huD : u ∈ S \ Iu := mem_sdiff.mpr ⟨huS, huNotI⟩
+  have hErase : ((S \ Iu).erase u).card = 1 := by
+    rw [card_erase_of_mem huD, hDcard]
+  obtain ⟨j, hjEq⟩ := card_eq_one.mp hErase
+  have hjmem : j ∈ (S \ Iu).erase u := by rw [hjEq]; simp
+  have hju : j ≠ u := (mem_erase.mp hjmem).1
+  have hjD : j ∈ S \ Iu := (mem_erase.mp hjmem).2
+  have hjS : j ∈ S := (mem_sdiff.mp hjD).1
+  have hjNotI : j ∉ Iu := (mem_sdiff.mp hjD).2
+  have hjP : j ∈ eightTenHighs G H := hSsub hjS
+  obtain ⟨hja, hjb, hjv⟩ := pathIsolates_not_mem (G := G) (H := H) hjS
+  have hjfilter : H.filter (Bare G j) = H.filter (Bare G u) :=
+    path_second_kind_twin C hG hNo14 hH hLow hSpokes hAlpha hQ
+      huP hua huv hub hIso hjP hja hjv hjb Tu hjNotI hju
+  refine ⟨j, hjS, hju, hjfilter, ?_⟩
+  intro w hwS hgw
+  by_cases hwu : w = u
+  · exact Or.inl hwu
+  · right
+    have hwNotI : w ∉ Iu := by
+      intro hwI
+      exact path_selected_self_disjoint huP hIso Tu hwI hgw
+    have hwD : w ∈ S \ Iu := mem_sdiff.mpr ⟨hwS, hwNotI⟩
+    have hwErase : w ∈ (S \ Iu).erase u := mem_erase.mpr ⟨hwu, hwD⟩
+    rw [hjEq] at hwErase
+    exact mem_singleton.mp hwErase
+
+open Classical in
+/-- The fiber of the exterior-pair map over an isolate has exactly two members. -/
+theorem path_isolate_fiber_card
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (hp7 : (eightTenHighs G H).card = 7)
+    {u : Fin 67} (huS : u ∈ pathIsolates G H a b v) :
+    ((pathIsolates G H a b v).filter
+      (fun w => H.filter (Bare G w) = H.filter (Bare G u))).card = 2 := by
+  classical
+  obtain ⟨j, hjS, hju, hjfilter, huniq⟩ :=
+    path_isolate_twin_unique C hG hNo14 hH hLow hSpokes hAlpha hQ hp7 huS
+  have hset : (pathIsolates G H a b v).filter
+      (fun w => H.filter (Bare G w) = H.filter (Bare G u)) = {u, j} := by
+    ext w
+    simp only [mem_filter, mem_insert, mem_singleton]
+    constructor
+    · rintro ⟨hwS, hgw⟩
+      rcases huniq w hwS hgw with rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    · rintro (rfl | rfl)
+      · exact ⟨huS, rfl⟩
+      · exact ⟨hjS, hjfilter⟩
+  rw [hset, card_pair (Ne.symm hju)]
+
+open Classical in
+/-- Bare adjacency is symmetric. -/
+private theorem bare_symm_twin {x y : Fin 67} (h : Bare G x y) : Bare G y x :=
+  ⟨h.1.symm, fun ⟨w, hwy, hwx⟩ => h.2 ⟨w, hwx, hwy⟩⟩
+
+open Classical in
+/-- A twin pair of isolates has an `R,R` exterior pair: a pair containing a `Z`
+would have only one high bare contact, but both isolates of the twin group are
+bare to it. -/
+theorem path_twin_pair_RR
+    (C : PathThreeConfig G H a b v)
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hQ : sevenElevenHighs G H = ∅)
+    (_hp7 : (eightTenHighs G H).card = 7)
+    {u j : Fin 67} (huS : u ∈ pathIsolates G H a b v)
+    (hjS : j ∈ pathIsolates G H a b v) (hju : j ≠ u)
+    (hfilter : H.filter (Bare G j) = H.filter (Bare G u)) :
+    ∃ x y : Fin 67, H.filter (Bare G u) = {x, y} ∧ x ≠ y ∧
+      IsRHigh G H x ∧ IsRHigh G H y := by
+  classical
+  have huP : u ∈ eightTenHighs G H := pathIsolates_subset a b v huS
+  have hjP : j ∈ eightTenHighs G H := pathIsolates_subset a b v hjS
+  have hIso : ∀ w ∈ eightTenHighs G H, ¬ Bare G u w := pathIsolates_iso C huS
+  obtain ⟨Iu, Tu⟩ := eight_ten_thirteen_terminal hG hNo14 hH hLow hSpokes hAlpha.le huP
+  obtain ⟨hXeq, -, -⟩ :=
+    isolated_terminal_exterior hG hNo14 hH hLow hSpokes hAlpha hQ huP hIso Tu
+  obtain ⟨⟨x, y, hXpair, hxy, hprof⟩, -⟩ :=
+    isolated_terminal_pair_profile hG hNo14 hH hLow hSpokes hAlpha hQ huP hIso Tu
+  have hpairEq : H.filter (Bare G u) = {x, y} := hXeq.symm.trans hXpair
+  have hZcontra : ∀ z : Fin 67, IsZHigh G H z → (z = x ∨ z = y) → False := by
+    intro z hz hzx
+    have hzu : z ∈ H.filter (Bare G u) := by
+      rw [hpairEq]
+      simp only [mem_insert, mem_singleton]
+      rcases hzx with rfl | rfl <;> simp
+    have hzj : z ∈ H.filter (Bare G j) := by
+      rw [hfilter]; exact hzu
+    have hufilt : u ∈ H.filter (Bare G z) :=
+      mem_filter.mpr ⟨(mem_filter.mp huP).1, bare_symm_twin (mem_filter.mp hzu).2⟩
+    have hjfilt : j ∈ H.filter (Bare G z) :=
+      mem_filter.mpr ⟨(mem_filter.mp hjP).1, bare_symm_twin (mem_filter.mp hzj).2⟩
+    have hsub : ({u, j} : Finset (Fin 67)) ⊆ H.filter (Bare G z) := by
+      intro w hw
+      rcases mem_insert.mp hw with rfl | hw
+      · exact hufilt
+      · rw [mem_singleton.mp hw]; exact hjfilt
+    have h2 : 2 ≤ (H.filter (Bare G z)).card := by
+      have hle := card_le_card hsub
+      rwa [card_pair (Ne.symm hju)] at hle
+    have h1 : (H.filter (Bare G z)).card = 1 := by
+      obtain ⟨hbd, hsp⟩ := hz
+      have hc := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) z
+      unfold bareContacts at hc
+      rw [hbd, hsp] at hc
+      simpa using hc
+    omega
+  rcases hprof with hRR | hTZ | hZT
+  · exact ⟨x, y, hpairEq, hxy, hRR.1, hRR.2⟩
+  · exact (hZcontra y hTZ.2 (Or.inr rfl)).elim
+  · exact (hZcontra x hZT.1 (Or.inl rfl)).elim
+
 #print axioms pathWA_mem
 #print axioms pathWA_bare
 #print axioms pathWA_unique
@@ -472,5 +628,8 @@ theorem path_first_kind_impossible
 #print axioms path_second_kind_avoids_wA
 #print axioms path_two_first_kinds_impossible
 #print axioms path_first_kind_impossible
+#print axioms path_isolate_twin_unique
+#print axioms path_isolate_fiber_card
+#print axioms path_twin_pair_RR
 
 end Erdos151.Order67.ThirteenHighThirteen
