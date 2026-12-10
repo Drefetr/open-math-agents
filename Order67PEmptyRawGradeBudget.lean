@@ -9,14 +9,14 @@ open ElevenHighThirteen (spokes)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_double_raw_grade_budget
+theorem noP_double_raw_grade_budget_of_selected_caps
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 11)
-    (hNear : ∀ v ∈ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10) :
+    (hGrade : ∀ v ∈ I ∩ H, bareDegree G v ≤ 11)
+    (hNear : ∀ v ∈ I ∩ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10) :
     let U := H.filter fun x => spokes G H x = 8
     let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
     2 * (∑ x ∈ I, bareDegree G x) + 2 * (I ∩ U).card ≤
@@ -33,9 +33,9 @@ theorem noP_double_raw_grade_budget
       omega
     · rw [if_neg hU, mul_zero, add_zero]
       by_cases hs : 6 ≤ spokes G H x
-      · have := hNear x hxH hs
+      · have := hNear x hx hs
         omega
-      · have := hGrade x hxH
+      · have := hGrade x hx
         omega
   have hSum := sum_le_sum hHigh
   have hSel : S.filter (fun x => x ∈ U) = I ∩ U := by
@@ -55,6 +55,23 @@ theorem noP_double_raw_grade_budget
   change 2 * (∑ x ∈ I, bareDegree G x) + 2 * (I ∩ U).card ≤
     10 * I.card + 10 * S.card + ∑ x ∈ S, (7 - spokes G H x)
   omega
+
+open Classical in
+theorem noP_double_raw_grade_budget
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hGrade : ∀ v ∈ H, bareDegree G v ≤ 11)
+    (hNear : ∀ v ∈ H, 6 ≤ spokes G H v → bareDegree G v ≤ 10) :
+    let U := H.filter fun x => spokes G H x = 8
+    let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
+    2 * (∑ x ∈ I, bareDegree G x) + 2 * (I ∩ U).card ≤
+      10 * I.card + 10 * (I ∩ H).card + δ :=
+  noP_double_raw_grade_budget_of_selected_caps hG hNo14 hH hLow hSpokes hAlpha hP
+    (fun x hx => hGrade x (mem_inter.mp hx).2)
+    (fun x hx => hNear x (mem_inter.mp hx).2)
 
 #print axioms noP_double_raw_grade_budget
 
