@@ -27,7 +27,8 @@ theorem noP_six_isolated_near_terminal
       J.card = 12 ∧ (J ∩ H).card = 8 ∧ (J ∩ U).card = 5 ∧
       (J ∩ H).card + 2 * I.card ≤ (I ∩ H).card + 2 * J.card ∧
       bareContacts G (J \ H) u = 4 ∧
-      (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 3 ∧ (∑ x ∈ J, bareDegree G x) ≥ 86 := by
+      (∑ x ∈ J ∩ H, (7 - spokes G H x)) ≤ 3 ∧ (∑ x ∈ J, bareDegree G x) ≥ 86 ∧
+      EnlargementChain I J (12 - I.card) := by
   intro U
   obtain ⟨J,m,hJ,hLocal,hChain⟩ := exists_ordinary_local_after_enlargements hI
   obtain ⟨hJSize,hLost,_⟩ := enlargement_chain_bounds hChain
@@ -112,7 +113,8 @@ theorem noP_six_isolated_near_terminal
     rw [he] at hO
     norm_num at hO
     have hd : δ ≤ 3 := by omega
-    exact ⟨J,hJ,hLocal,huJ,h,ht,by omega,hWidth',by omega,hd,by omega⟩
+    have hm3 : m = 12 - I.card := by omega
+    exact ⟨J,hJ,hLocal,huJ,h,ht,by omega,hWidth',by omega,hd,by omega,hm3 ▸ hChain⟩
   · have hf : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ h
     by_cases ht : S.card ≤ 8
     · omega
@@ -155,7 +157,7 @@ theorem noP_six_isolated_low_eight_meets_high
   have hSub : I ⊆ K \ H := fun x hx => mem_sdiff.mpr ⟨mem_insert_of_mem hx,hIL x hx⟩
   have hMono : bareContacts G I u ≤ bareContacts G (K \ H) u :=
     card_le_card (filter_subset_filter _ hSub)
-  obtain ⟨J,_,_,_,h12,h8,_,hGain,_,_,_⟩ :=
+  obtain ⟨J,_,_,_,h12,h8,_,hGain,_,_,_,_⟩ :=
     noP_six_isolated_near_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso
       hGrade hu hu8 hK (by omega) (by omega) (by omega)
   omega
