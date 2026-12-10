@@ -12,7 +12,7 @@ open TwelveHighUpper (eightTenHighs bare_row_card bare_row_independent
   omitted_of_positive_low_contacts effective_add_center_excess_le_raw)
 
 open Classical in
-private theorem isolated_raw_with_selected_U_discount
+theorem isolated_raw_with_selected_U_discount
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5) (hGrade : ∀ u, bareDegree G u ≤ 9)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v) :
