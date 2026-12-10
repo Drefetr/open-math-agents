@@ -161,18 +161,20 @@ theorem rank_eleven_five_eights_no_local_ten_width_four_six_retained
       have hb := (bare_degree_le_independence_number G x).trans (le_of_eq hAlpha)
       have hLow := hEachLower x hx
       by_cases hb11 : bareDegree G x = 11
-        · have hc := thirteen_high_eleven_grade_eleven_spokes_le_five c hH hAlpha
-            ((mem_inter.mp (mem_sdiff.mp hx).1).2) hb11
-          omega
+      · have hxS := (mem_sdiff.mp hx).1
+        have hc := thirteen_high_eleven_grade_eleven_spokes_le_five c hH hAlpha
+          (mem_inter.mp hxS).2 hb11
+        omega
       · have hb10 : bareDegree G x = 10 := by omega
+        have hxS := (mem_sdiff.mp hx).1
         have hc := rank_eleven_five_eights_degree_ten_spokes_le_four c hH hAlpha hMany
-          ((mem_sdiff.mp hx).1).2 hb10
+          (mem_inter.mp hxS).2 hb10
         omega
     have h := sum_le_sum hEachDelta
     rw [sum_const, smul_eq_mul, hS0Card] at h
     have hDsub : (∑ x ∈ S0, (7 - spokes G H x)) ≤ δ := by
       unfold δ S0 S
-      exact sum_le_sum_of_subset_of_nonneg sdiff_subset (fun _ _ => Nat.zero_le _)
+      exact sum_le_sum_of_subset_of_nonneg sdiff_subset (fun _ _ _ => Nat.zero_le _)
     omega
   have hOsubset : O ⊆ Y := by
     intro q hq
@@ -218,10 +220,13 @@ theorem rank_eleven_five_eights_no_local_ten_width_four_six_retained
   have hMark := rank_eleven_marked_budget_with_shortages c hH hAlpha hI hpH hpI hFloor
   have hpNot8 : spokes G H p ≠ 8 := by omega
   simp only [hpNot8] at hMark
-  have hBudget : 68 + bareContacts G (I \ H) p + δ +
+  have hBudgetFull : 68 + bareContacts G (I \ H) p + δ + bareRemainingExcess G H I p +
       (∑ y ∈ Y, (2 - bareContacts G S y - (if y ∈ U then 1 else 0))) ≤
       76 + 2 * T.card := by
-    simpa [U, S, T, δ, Y, hU5, hTset] using hMark
+    simpa [U, S, T, δ, Y, hU5, hI10, hTset] using hMark
+  have hBudget : 68 + bareContacts G (I \ H) p + δ +
+      (∑ y ∈ Y, (2 - bareContacts G S y - (if y ∈ U then 1 else 0))) ≤
+      76 + 2 * T.card := by omega
   have hK : T.card ≤ 2 := by
     exact hSelectedT
   by_cases hk0 : T.card = 0
@@ -235,5 +240,26 @@ theorem rank_eleven_five_eights_no_local_ten_width_four_six_retained
       omega
 
 #print axioms rank_eleven_five_eights_no_local_ten_width_four_six_retained
+
+/-- Therefore the ordinary first successor of any (9,7) bare row is also
+nonlocal; both successive enlargements are available. -/
+theorem rank_eleven_five_eights_nine_seven_ten_successor_not_local
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {p : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : (H.filter fun y => spokes G H y = 8).card = 5)
+    (hpH : p ∈ H) (hp9 : bareDegree G p = 9) (hp7 : spokes G H p = 7) :
+    ∃ K : Finset (Fin 67), G.IsIndepSet K ∧ K.card = 10 ∧
+      6 ≤ bareContacts G (K \ H) p ∧
+      (K ∩ H.filter fun y => spokes G H y = 8).card ≤ 2 ∧ ¬ OrdinaryLocal G K := by
+  obtain ⟨K, hK, hK10, hRet, hSelected, hLocalWidth⟩ :=
+    rank_eleven_five_eights_nine_seven_successor_local_profile
+      c hH hAlpha hMany hpH hp9 hp7
+  refine ⟨K, hK, hK10, hRet, hSelected, ?_⟩
+  intro hLocal
+  have hWidth := hLocalWidth hLocal
+  exact rank_eleven_five_eights_no_local_ten_width_four_six_retained
+    c hH hAlpha hMany hpH hp7 hK hK10 hLocal hWidth hRet hSelected
+
+#print axioms rank_eleven_five_eights_nine_seven_ten_successor_not_local
 
 end Erdos151.Order67
