@@ -80,4 +80,78 @@ theorem noP_seven_mixed_isolate_one_double_single_contact
   omega
 
 #print axioms noP_seven_mixed_isolate_one_double_single_contact
+
+open Classical in
+/-- Selecting both leaves and a neighboring singleton exceeds the double's contact cap. -/
+theorem noP_seven_mixed_isolate_single_terminal_omissions
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    ∀ z ∈ U, bareContacts G H z = 0 →
+    ∀ u ∈ U, ∀ s ∈ X, Bare G u s →
+    ∀ p ∈ X, bareContacts G U p = 2 → Bare G s p →
+    ∀ J : Finset (Fin 67), s ∈ J → u ∉ J →
+      (∀ a ≠ u, bareContacts G J a ≤ 2) →
+      (6 ≤ (J ∩ U).card ∨ ((J ∩ U).card = 5 ∧ z ∉ J)) → False := by
+  intro U X z hz hz0 u hu s hs hus p hp hp2 hsp J hsJ huJ hCap hCases
+  have hUH : U ⊆ H := filter_subset _ _
+  have hRev {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
+    ⟨h.1.symm,fun ⟨c,hcb,hca⟩ => h.2 ⟨c,hca,hcb⟩⟩
+  have hpu : ¬ Bare G p u := fun h =>
+    hsp.1.ne (noP_eight_spoke_bare_high_mate_unique_ordinary hG hNo14 hH hLow
+      hSpokes hAlpha hP (hUH hu) (mem_filter.mp hu).2 (mem_sdiff.mp hs).1 hus
+      p (mem_sdiff.mp hp).1 h.1.symm).symm
+  have hpz : ¬ Bare G p z := fun h => by
+    have hh : 0 < bareContacts G H z := card_pos.mpr
+      ⟨p,mem_filter.mpr ⟨(mem_sdiff.mp hp).1,hRev h⟩⟩
+    omega
+  have huz : u ≠ z := fun he => by
+    have hh : 0 < bareContacts G H z := card_pos.mpr
+      ⟨s,mem_filter.mpr ⟨(mem_sdiff.mp hs).1,he ▸ hus⟩⟩
+    omega
+  have hPart := card_sdiff_add_card_inter U J
+  rw [inter_comm U J,show U.card = 7 from hCount] at hPart
+  have huOut : u ∈ U \ J := mem_sdiff.mpr ⟨hu,huJ⟩
+  have hOut : U \ J ⊆ ({u,z} : Finset (Fin 67)) := by
+    rcases hCases with h6 | ⟨h5,hzJ⟩
+    · have hEq : ({u} : Finset (Fin 67)) = U \ J :=
+        eq_of_subset_of_card_le (singleton_subset_iff.mpr huOut) (by simpa using
+          (show (U \ J).card ≤ 1 by omega))
+      intro x hx
+      rw [← hEq] at hx
+      obtain rfl := mem_singleton.mp hx
+      simp
+    · have hEq : ({u,z} : Finset (Fin 67)) = U \ J := by
+        apply eq_of_subset_of_card_le
+        · intro x hx
+          rcases mem_insert.mp hx with rfl | hx
+          · exact huOut
+          · obtain rfl := mem_singleton.mp hx
+            exact mem_sdiff.mpr ⟨hz,hzJ⟩
+        · simpa [huz] using (show (U \ J).card ≤ 2 by omega)
+      exact hEq.ge
+  have hSub : insert s (U.filter (Bare G p)) ⊆ J.filter (Bare G p) := by
+    intro x hx
+    rcases mem_insert.mp hx with rfl | hx
+    · exact mem_filter.mpr ⟨hsJ,hRev hsp⟩
+    · obtain ⟨hxU,hpx⟩ := mem_filter.mp hx
+      refine mem_filter.mpr ⟨?_,hpx⟩
+      by_contra hxJ
+      rcases mem_insert.mp (hOut (mem_sdiff.mpr ⟨hxU,hxJ⟩)) with rfl | he
+      · exact hpu hpx
+      · obtain rfl := mem_singleton.mp he
+        exact hpz hpx
+  have hNot : s ∉ U.filter (Bare G p) := fun h => (mem_sdiff.mp hs).2 (mem_filter.mp h).1
+  have hThree := card_le_card hSub
+  rw [card_insert_of_notMem hNot] at hThree
+  change bareContacts G U p + 1 ≤ bareContacts G J p at hThree
+  have hBound := hCap p (fun he => (mem_sdiff.mp hp).2 (he.symm ▸ hu))
+  omega
+
+#print axioms noP_seven_mixed_isolate_single_terminal_omissions
 end Erdos151.Order67.ThirteenHighThirteen
