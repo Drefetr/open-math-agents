@@ -448,8 +448,7 @@ theorem noP_isolated_eight_spoke_effective_cap
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hI : G.IsIndepSet I)
-    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v)
-    (hXcard : (H \ H.filter (fun v => spokes G H v = 8)).card ≤ 4) :
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v) :
     let U := H.filter (fun v => spokes G H v = 8)
     let X := H \ U
     let t := (I ∩ H).card
@@ -486,7 +485,6 @@ theorem noP_isolated_eight_spoke_effective_cap
     rw [inter_comm X I] at hp
     change x + s = X.card at hp
     exact hp
-  have hXcard' : X.card ≤ 4 := by simpa [U] using hXcard
   have hLowSum : (∑ z ∈ I \ H, bareDegree G z) ≤ 5 * (I \ H).card := by
     calc
       _ ≤ ∑ z ∈ I \ H, (5 : ℕ) := by
@@ -618,6 +616,8 @@ theorem noP_isolated_eight_spoke_effective_cap
     omega
   rw [← hEq] at hTarget
   simpa [U, X, S, K, Z, t, s, x] using hTarget
+
+#print axioms noP_isolated_eight_spoke_effective_cap
 
 /-- Mark the omitted eight-spoke center: its retained contacts can be added
 to the isolated effective cap, with the same residual contribution from X. -/
