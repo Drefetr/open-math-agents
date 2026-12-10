@@ -104,7 +104,8 @@ theorem noP_seven_mixed_ten_seven_graph
     let U := H.filter fun x => spokes G H x = 8
     let A := H.filter fun x => bareDegree G x = 10 ∧ spokes G H x = 7
     (∀ x ∈ A, bareContacts G U x = 1 ∧ bareContacts G A x = 2) ∧
-    (∀ x ∈ U, bareContacts G H x = 1 ∧ ∀ y ∈ U, ¬ Bare G x y) := by
+    (∀ x ∈ U, bareContacts G H x = 1 ∧ ∀ y ∈ U, ¬ Bare G x y) ∧
+    A.card = 5 := by
   let U := H.filter fun x => spokes G H x = 8
   let A := H.filter fun x => bareDegree G x = 10 ∧ spokes G H x = 7
   let L (x : Fin 67) := U.filter (Bare G x)
@@ -120,16 +121,17 @@ theorem noP_seven_mixed_ten_seven_graph
         (∀ y ∈ (H \ J).erase x,
           (if spokes G H y = 8 then 1 else 2) ≤ bareContacts G (J ∩ H) y) ∧
         (∀ y ∈ J ∩ H, if spokes G H y = 8 then bareDegree G y = 9
-          else bareDegree G y = 10 ∧ spokes G H y = 7) := by
+          else bareDegree G y = 10 ∧ spokes G H y = 7) ∧
+        (∀ y ∉ J, y ≠ x → bareContacts G J y ≤ 2) := by
     obtain ⟨hxH,hx10,hx7⟩ := mem_filter.mp hx
-    obtain ⟨J,m,hJ,_,_,hW,hK,_,_,_,hRet,_,hSat,hGrade,_⟩ :=
+    obtain ⟨J,m,hJ,_,_,hW,hK,_,_,_,hRet,_,hSat,hGrade,hExcess⟩ :=
       noP_seven_mixed_ten_seven_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
         hv hv8 hw hw8 hvw hxH hx7 hx10
-    exact ⟨J,hJ,hW,hK,hRet,hSat,hGrade⟩
+    exact ⟨J,hJ,hW,hK,hRet,hSat,hGrade,hExcess⟩
   have hD (x : Fin 67) (hx : x ∈ A) : D x ⊆ A ∧ (L x).Nonempty ∧
       (L x).card + (D x).card = 3 := by
     obtain ⟨hxH,hx10,hx7⟩ := mem_filter.mp hx
-    obtain ⟨J,_,hW,hK,hRet,_,hGrade⟩ := hTerminal x hx
+    obtain ⟨J,_,hW,hK,hRet,_,hGrade,_⟩ := hTerminal x hx
     have hCover : D x ⊆ (J ∩ H) \ U := by
       intro y hy
       obtain ⟨hyH,hyU⟩ := mem_sdiff.mp (mem_filter.mp hy).1
@@ -197,7 +199,7 @@ theorem noP_seven_mixed_ten_seven_graph
     change (L x).card ≤ 2 at hCap
     obtain ⟨y,hy⟩ := card_pos.mp (by omega : 0 < (D x).card)
     have hyA := (hD x hx).1 hy
-    obtain ⟨J,hJ,hW,hK,hRet,_,hGrade⟩ := hTerminal y hyA
+    obtain ⟨J,hJ,hW,hK,hRet,_,hGrade,_⟩ := hTerminal y hyA
     have hxJ := hRet (mem_inter.mpr ⟨mem_filter.mpr
       ⟨mem_univ _,bare_symm_cycle (mem_filter.mp hy).2⟩,(mem_filter.mp hx).1⟩)
     have hX : x ∈ (J ∩ H) \ U := mem_sdiff.mpr ⟨mem_inter.mpr ⟨hxJ,(mem_filter.mp hx).1⟩,
@@ -215,8 +217,7 @@ theorem noP_seven_mixed_ten_seven_graph
     have hn : spokes G H z ≠ 8 := fun he => hzU (mem_filter.mpr ⟨(mem_inter.mp hzH).2,he⟩)
     have hzA : z ∈ A := mem_filter.mpr ⟨(mem_inter.mp hzH).2,by simpa [hn] using hGrade z hzH⟩
     exact (hSelected y hyA J hJ hK x hx hxJ z hzA (mem_inter.mp hzH).1 hzx.symm).1
-  refine ⟨?_,?_⟩
-  · intro x hx
+  have hADeg (x : Fin 67) (hx : x ∈ A) : bareContacts G U x = 1 ∧ bareContacts G A x = 2 := by
     have hEq : A.filter (Bare G x) = D x := by
       ext z
       constructor
@@ -231,8 +232,9 @@ theorem noP_seven_mixed_ten_seven_graph
     have := (hD x hx).2.2
     have := hOne x hx
     omega
+  refine ⟨hADeg,?_,?_⟩
   · let huA : u ∈ A := mem_filter.mpr ⟨hu,hb,hu7⟩
-    obtain ⟨J,hJ,hW,hK,_,hSat,hGrade⟩ := hTerminal u huA
+    obtain ⟨J,hJ,hW,hK,_,hSat,hGrade,_⟩ := hTerminal u huA
     intro x hx
     have hxH := hU hx
     have hx8 := (mem_filter.mp hx).2
@@ -291,6 +293,89 @@ theorem noP_seven_mixed_ten_seven_graph
     by_cases hxJ : x ∈ J
     · exact hBad y x hy hx (bare_symm_cycle hxy) (fun hyJ => hJ hxJ hyJ hxy.1.ne hxy.1)
     · exact hBad x y hx hy hxy hxJ
+  · apply bare_two_regular_card_five (⟨u,mem_filter.mpr ⟨hu,hb,hu7⟩⟩ : A.Nonempty)
+      (fun x hx => (hADeg x hx).2)
+    intro x hx b hb hbx hxb
+    obtain ⟨J,hJ,hW,hK,hRet,hSat,_,hExcess⟩ := hTerminal x hx
+    let N := A.filter (Bare G x)
+    let S := J ∩ H
+    have hN2 : N.card = 2 := (hADeg x hx).2
+    have hSU : S ∩ U = J ∩ U := by
+      ext a
+      simp only [S,mem_inter]
+      exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,hU h.2⟩,h.2⟩⟩
+    have hAS (a : Fin 67) (ha : a ∈ A) : a ∉ U := by
+      intro hh
+      have := (mem_filter.mp ha).2.2
+      have := (mem_filter.mp hh).2
+      omega
+    have hNsub : N ⊆ S \ U := by
+      intro a ha
+      obtain ⟨haA,hxa⟩ := mem_filter.mp ha
+      have haH := (mem_filter.mp haA).1
+      exact mem_sdiff.mpr ⟨mem_inter.mpr ⟨hRet
+        (mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hxa⟩,haH⟩),haH⟩,hAS a haA⟩
+    have hPart := card_sdiff_add_card_inter S U
+    change S.card = 7 at hW
+    rw [hSU,hW,hK] at hPart
+    have hNS : N = S \ U := eq_of_subset_of_card_le hNsub (by omega)
+    have hbJ : b ∉ J := by
+      intro hh
+      have h : b ∈ S \ U := mem_sdiff.mpr ⟨mem_inter.mpr ⟨hh,(mem_filter.mp hb).1⟩,hAS b hb⟩
+      rw [← hNS] at h
+      exact hxb (mem_filter.mp h).2
+    obtain ⟨p,q,hpq,hPQ⟩ := card_eq_two.mp hN2
+    have hp : p ∈ N := by rw [hPQ]; simp
+    have hq : q ∈ N := by rw [hPQ]; simp
+    have hpJ := (mem_inter.mp (mem_sdiff.mp (hNsub hp)).1).1
+    have hqJ := (mem_inter.mp (mem_sdiff.mp (hNsub hq)).1).1
+    have hpA := (mem_filter.mp hp).1
+    have hqA := (mem_filter.mp hq).1
+    have hbN : b ∉ N := fun h => hxb (mem_filter.mp h).2
+    have hbp : b ≠ p := fun h => hbN (h ▸ hp)
+    have hbq : b ≠ q := fun h => hbN (h ▸ hq)
+    have hLP := (hSelected x hx J hJ hK p hpA hpJ q hqA hqJ hpq).2.2
+    have hLb : L b ⊆ J ∩ U := by
+      intro a ha
+      have haU := (mem_filter.mp ha).1
+      refine mem_inter.mpr ⟨?_,haU⟩
+      by_contra han
+      have haPQ : a ∈ L p ∪ L q := by rw [hLP]; exact mem_sdiff.mpr ⟨haU,han⟩
+      rcases mem_union.mp haPQ with h | h
+      · exact (Finset.disjoint_left.mp
+          (hDisLeaf (mem_filter.mp hb).1 (mem_filter.mp hpA).1 hbp)) ha h
+      · exact (Finset.disjoint_left.mp
+          (hDisLeaf (mem_filter.mp hb).1 (mem_filter.mp hqA).1 hbq)) ha h
+    have hBLeaf : bareContacts G (J ∩ U) b = 1 := by
+      have he : (J ∩ U).filter (Bare G b) = L b := by
+        apply Subset.antisymm
+        · intro a ha
+          exact mem_filter.mpr ⟨(mem_inter.mp (mem_filter.mp ha).1).2,(mem_filter.mp ha).2⟩
+        · intro a ha
+          exact mem_filter.mpr ⟨hLb ha,(mem_filter.mp ha).2⟩
+      change ((J ∩ U).filter (Bare G b)).card = 1
+      rw [he,hOne b hb]
+    have hSatB := hSat b (mem_erase.mpr ⟨hbx,mem_sdiff.mpr ⟨(mem_filter.mp hb).1,hbJ⟩⟩)
+    simp only [if_neg (show spokes G H b ≠ 8 from fun he =>
+      hAS b hb (mem_filter.mpr ⟨(mem_filter.mp hb).1,he⟩))] at hSatB
+    have hUpper : bareContacts G S b ≤ 2 :=
+      (card_le_card (filter_subset_filter _ inter_subset_left)).trans (hExcess b hbJ hbx)
+    have hSplit := card_sdiff_add_card_inter (S.filter (Bare G b)) U
+    have hP1 : (S.filter (Bare G b)) \ U = N.filter (Bare G b) := by
+      rw [hNS]
+      ext a
+      simp only [mem_sdiff,mem_filter]
+      tauto
+    have hP2 : (S.filter (Bare G b)) ∩ U = (J ∩ U).filter (Bare G b) := by
+      ext a
+      simp only [S,mem_inter,mem_filter]
+      exact ⟨fun h => ⟨⟨h.1.1.1,h.2⟩,h.1.2⟩,
+        fun h => ⟨⟨⟨h.1.1,hU h.1.2⟩,h.2⟩,h.1.2⟩⟩
+    rw [hP1,hP2] at hSplit
+    change bareContacts G N b + bareContacts G (J ∩ U) b = bareContacts G S b at hSplit
+    change 2 ≤ bareContacts G S b at hSatB
+    change bareContacts G N b = 1
+    omega
 
 #print axioms noP_seven_mixed_ten_seven_graph
 #print axioms bare_two_regular_card_five
