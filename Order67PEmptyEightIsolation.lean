@@ -10,13 +10,14 @@ open ElevenHighThirteen (spokes lows)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
-theorem noP_eight_no_mixed_implies_isolated
+theorem noP_seven_or_eight_no_mixed_implies_isolated
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hCount : 7 ≤ (H.filter fun y => spokes G H y = 8).card)
+    (hCountUpper : (H.filter fun y => spokes G H y = 8).card ≤ 8)
     (hNoMixed : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H,
       spokes G H v ≠ 8 → ¬ G.Adj u v) :
     ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v := by
@@ -24,13 +25,15 @@ theorem noP_eight_no_mixed_implies_isolated
   by_cases hv8 : spokes G H v = 8
   · let U := H.filter fun y => spokes G H y = 8
     let X := H \ U
-    have hU : U.card = 8 := hCount
+    have hU : 7 ≤ U.card := hCount
+    have hA : U.card ≤ 8 := hCountUpper
     have hUH : U ⊆ H := filter_subset _ _
-    have hX : X.card = 5 := by
-      change (H \ U).card = 5
-      rw [card_sdiff_of_subset hUH,hH,hU]
+    have hX : X.card + U.card = 13 := by
+      have h := card_sdiff_add_card_eq_card hUH
+      change X.card + U.card = H.card at h
+      omega
     obtain ⟨J,_,_,_,huJ,_,ht,_,hSlack⟩ :=
-      noP_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
+      noP_seven_or_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount hCountUpper
         hu hu8 hv (fun x hx hvx => (mem_filter.mp hx).2.2 ⟨v,huv.symm,hvx⟩)
     let S := J ∩ H
     let T := J ∩ X
@@ -40,7 +43,7 @@ theorem noP_eight_no_mixed_implies_isolated
     let d := ∑ x ∈ S, (7 - spokes G H x)
     let k := (J ∩ U).card
     have hS7 : S.card = 7 := ht
-    change d + _ + (∑ y ∈ W, q y) + 10 ≤ 2 * k at hSlack
+    change d + _ + (∑ y ∈ W, q y) + U.card + 2 ≤ 2 * k at hSlack
     have hT : S \ U = T := by
       ext x
       simp only [S,T,X,mem_inter,mem_sdiff]
@@ -87,9 +90,12 @@ theorem noP_eight_no_mixed_implies_isolated
       omega
     have hCases : k = 5 ∨ k = 6 ∨ k = 7 := by omega
     rcases hCases with h5 | h6 | h7
-    · obtain ⟨hGrade,_⟩ := noP_grade_caps_of_eight_eight_spoke_highs
-        hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge
-      have hEach (x : Fin 67) (hx : x ∈ T) : bareContacts G Y x ≤ 2 := by
+    · let b := if U.card = 8 then 2 else 3
+      obtain ⟨hGrade,hNear⟩ := noP_grade_caps_of_eight_spoke_count_ge_seven
+        hG hNo14 hH hLow hSpokes hAlpha hP hCount
+      have hTS : T ⊆ S := fun x hx => (mem_sdiff.mp (hT.symm ▸ hx)).1
+      have hEach (x : Fin 67) (hx : x ∈ T) :
+          bareContacts G Y x ≤ b + (7 - spokes G H x) := by
         have hxS := (mem_sdiff.mp (hT.symm ▸ hx)).1
         have hxH := (mem_inter.mp hxS).2
         have hxU := (mem_sdiff.mp (hT.symm ▸ hx)).2
@@ -97,20 +103,35 @@ theorem noP_eight_no_mixed_implies_isolated
         have hDef := single_le_sum (f := fun y => 7 - spokes G H y)
           (fun _ _ => Nat.zero_le _) hxS
         change 7 - spokes G H x ≤ d at hDef
-        have hx7 : spokes G H x = 7 := by have := hSpokes x hxH; omega
-        have h10 := noP_eight_no_mixed_seven_spoke_grade_ne_ten
-          hG hNo14 hH hLow hSpokes hAlpha hP hCount hNoMixed hxH hx7
-        have h11 := noP_eight_bare_grade_ne_eleven hG hNo14 hH hLow hSpokes hAlpha hP hCount hxH
-        have hB := hGrade x hxH
         have hCut := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
         have hSub : Y ⊆ H := fun y hy => (mem_sdiff.mp (mem_sdiff.mp hy).1).1
         have hLe : bareContacts G Y x ≤ bareContacts G H x :=
           card_le_card (filter_subset_filter (Bare G x) hSub)
-        omega
+        by_cases he : U.card = 8
+        · have h8 : (H.filter fun y => spokes G H y = 8).card = 8 := he
+          have hx7 : spokes G H x = 7 := by have := hSpokes x hxH; omega
+          have h10 := noP_eight_no_mixed_seven_spoke_grade_ne_ten
+            hG hNo14 hH hLow hSpokes hAlpha hP h8 hNoMixed hxH hx7
+          have h11 := noP_eight_bare_grade_ne_eleven hG hNo14 hH hLow hSpokes hAlpha hP h8 hxH
+          have hB := hGrade x hxH
+          simp only [b,if_pos he]
+          omega
+        · have hB := hNear x hxH (by omega)
+          simp only [b,if_neg he]
+          omega
       have hSum := sum_le_sum hEach
-      rw [sum_const,smul_eq_mul] at hSum
+      rw [sum_add_distrib,sum_const,smul_eq_mul] at hSum
+      have hDef := sum_le_sum_of_subset_of_nonneg hTS
+        (f := fun x => 7 - spokes G H x) (fun _ _ _ => Nat.zero_le _)
+      change _ ≤ d at hDef
       rw [sum_bareContacts_comm] at hBound
-      omega
+      have ht2 : T.card = 2 := by omega
+      rw [ht2] at hSum
+      by_cases he : U.card = 8
+      · simp only [b,if_pos he] at hSum
+        omega
+      · simp only [b,if_neg he] at hSum
+        omega
     · have hEach (y : Fin 67) (_ : y ∈ Y) : bareContacts G T y ≤ 1 :=
         (card_filter_le _ _).trans (by omega)
       have hSum := sum_le_sum hEach
@@ -122,6 +143,22 @@ theorem noP_eight_no_mixed_implies_isolated
       rw [sum_const,smul_eq_mul,mul_zero] at hSum
       omega
   · exact hNoMixed u hu hu8 v hv hv8 huv
+
+#print axioms noP_seven_or_eight_no_mixed_implies_isolated
+
+open Classical in
+theorem noP_eight_no_mixed_implies_isolated
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hNoMixed : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H,
+      spokes G H v ≠ 8 → ¬ G.Adj u v) :
+    ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, ¬ G.Adj u v :=
+  noP_seven_or_eight_no_mixed_implies_isolated hG hNo14 hH hLow
+    hSpokes hAlpha hP (by omega) hCount.le hNoMixed
 
 #print axioms noP_eight_no_mixed_implies_isolated
 

@@ -146,21 +146,24 @@ theorem noP_eight_no_mixed_seven_spoke_grade_ne_ten
 #print axioms noP_eight_no_mixed_seven_spoke_grade_ne_ten
 
 open Classical in
-theorem noP_eight_grade_eleven_low_and_U_row_counts
+theorem noP_seven_or_eight_grade_eleven_row_counts
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 8)
+    (hCount : 7 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hCountUpper : (H.filter (fun y => spokes G H y = 8)).card ≤ 8)
     {u : Fin 67} (hu : u ∈ H) (hb : bareDegree G u = 11) :
-    spokes G H u = 5 ∧ (bareRow G u ∩ H.filter (fun y => spokes G H y = 8)).card = 2 := by
+    let U := H.filter fun y => spokes G H y = 8
+    U.card ≤ spokes G H u + 3 ∧ (bareRow G u ∩ U).card + 6 = U.card := by
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
-  have hU : U.card = 8 := hCount
+  have hU : 7 ≤ U.card := hCount
+  have hUpper : U.card ≤ 8 := hCountUpper
   have hUH : U ⊆ H := filter_subset _ _
-  obtain ⟨_,hNear⟩ := noP_grade_caps_of_eight_eight_spoke_highs
-    hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge
+  obtain ⟨_,hNear⟩ := noP_grade_caps_of_eight_spoke_count_ge_seven
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount
   have hSp : spokes G H u ≤ 5 := by
     by_contra! h
     have := hNear u hu (by omega)
@@ -172,7 +175,7 @@ theorem noP_eight_grade_eleven_low_and_U_row_counts
     obtain ⟨hxA,hxH⟩ := mem_inter.mp hxAH
     exact mem_erase.mpr ⟨(mem_filter.mp hxA).2.1.ne.symm,mem_sdiff.mpr ⟨hxH,hxU⟩⟩
   have hOut := card_le_card hOutside
-  rw [card_erase_of_mem huX,card_sdiff_of_subset hUH,hH,hU] at hOut
+  rw [card_erase_of_mem huX,card_sdiff_of_subset hUH,hH] at hOut
   have hCut := (bare_row_cut (G := G) (H := H) u).1
   change (A ∩ H).card + spokes G H u = bareDegree G u at hCut
   have hPart := card_sdiff_add_card_inter (A ∩ H) U
@@ -181,13 +184,13 @@ theorem noP_eight_grade_eleven_low_and_U_row_counts
     simp only [U,mem_filter,mem_inter]
     tauto
   rw [hInt] at hPart
-  have hAU : 2 ≤ (A ∩ U).card := by omega
+  have hAU : U.card ≤ (A ∩ U).card + 6 := by omega
   obtain ⟨v,hv⟩ := card_pos.mp (by omega : 0 < (A ∩ U).card)
   obtain ⟨hvA,hvU⟩ := mem_inter.mp hv
   obtain ⟨hvH,hv8⟩ := mem_filter.mp hvU
   have huv : Bare G u v := (mem_filter.mp hvA).2
   obtain ⟨J,hJ,_,huJ,_,_,_,_,hSlack⟩ :=
-    noP_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
+    noP_seven_or_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount hCountUpper
       hvH hv8 hu (fun x hx hux => (mem_filter.mp hx).2.2 ⟨u,huv.1,hux⟩)
   have hJS : J ∩ U ⊆ U \ (A ∩ U) := by
     intro x hx
@@ -197,38 +200,64 @@ theorem noP_eight_grade_eleven_low_and_U_row_counts
     have hadj := (mem_filter.mp (mem_inter.mp hxA).1).2.1
     exact hJ huJ hxJ hadj.ne hadj
   have hJSLe := card_le_card hJS
-  rw [card_sdiff_of_subset inter_subset_right,hU] at hJSLe
+  rw [card_sdiff_of_subset inter_subset_right] at hJSLe
+  change (J ∩ U).card ≤ U.card - (A ∩ U).card at hJSLe
   have hDef := single_le_sum (s := J ∩ H) (f := fun x => 7 - spokes G H x)
     (fun _ _ => Nat.zero_le _) (mem_inter.mpr ⟨huJ,hu⟩)
-  change (∑ x ∈ J ∩ H, (7 - spokes G H x)) + _ + _ + 10 ≤ 2 * (J ∩ U).card at hSlack
-  change spokes G H u = 5 ∧ (A ∩ U).card = 2
+  change (∑ x ∈ J ∩ H, (7 - spokes G H x)) + _ + _ + U.card + 2 ≤ 2 * (J ∩ U).card at hSlack
+  change U.card ≤ spokes G H u + 3 ∧ (A ∩ U).card + 6 = U.card
   omega
 
-#print axioms noP_eight_grade_eleven_low_and_U_row_counts
+#print axioms noP_seven_or_eight_grade_eleven_row_counts
 
 open Classical in
-theorem noP_eight_bare_grade_ne_eleven
+theorem noP_eight_grade_eleven_low_and_U_row_counts
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
     (hCount : (H.filter (fun y => spokes G H y = 8)).card = 8)
+    {u : Fin 67} (hu : u ∈ H) (hb : bareDegree G u = 11) :
+    spokes G H u = 5 ∧ (bareRow G u ∩ H.filter (fun y => spokes G H y = 8)).card = 2 := by
+  obtain ⟨hc,hU⟩ := noP_seven_or_eight_grade_eleven_row_counts
+    hG hNo14 hH hLow hSpokes hAlpha hP (by omega) hCount.le hu hb
+  have hCap := (noP_grade_caps_of_eight_eight_spoke_highs
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge).2
+  have hSp : spokes G H u ≤ 5 := by
+    by_contra! h
+    have := hCap u hu (by omega)
+    omega
+  omega
+
+#print axioms noP_eight_grade_eleven_low_and_U_row_counts
+
+open Classical in
+theorem noP_seven_or_eight_bare_grade_ne_eleven
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : 7 ≤ (H.filter (fun y => spokes G H y = 8)).card)
+    (hCountUpper : (H.filter (fun y => spokes G H y = 8)).card ≤ 8)
     {u : Fin 67} (hu : u ∈ H) : bareDegree G u ≠ 11 := by
   intro hb
   let U := H.filter fun y => spokes G H y = 8
   let A := bareRow G u
   let C := A \ H
-  have hU : U.card = 8 := hCount
-  obtain ⟨hc,hAU⟩ := noP_eight_grade_eleven_low_and_U_row_counts hG hNo14 hH hLow
-    hSpokes hAlpha hP hCount hu hb
+  have hU : 7 ≤ U.card := hCount
+  have hUpper : U.card ≤ 8 := hCountUpper
+  obtain ⟨hc,hAU⟩ := noP_seven_or_eight_grade_eleven_row_counts hG hNo14 hH hLow
+    hSpokes hAlpha hP hCount hCountUpper hu hb
+  change U.card ≤ spokes G H u + 3 at hc
   have hA11 := (bare_row_card u).trans hb
-  have hC : C.card = 5 := by
+  have hC : U.card ≤ C.card + 3 := by
     have hCut := (bare_row_cut (G := G) (H := H) u).1
     have hPart := card_sdiff_add_card_inter A H
     change (A ∩ H).card + spokes G H u = bareDegree G u at hCut
     change A.card = 11 at hA11
-    change (A \ H).card = 5
+    change U.card ≤ (A \ H).card + 3
     omega
   obtain ⟨J,m,hJ,hLocal,hChain⟩ := exists_ordinary_local_after_enlargements
     (bare_row_independent (G := G) u)
@@ -237,7 +266,7 @@ theorem noP_eight_bare_grade_ne_eleven
   have hTop := hJ.card_le_indepNum.trans_eq hAlpha
   let r := bareContacts G (J \ H) u
   let k := (J ∩ U).card
-  have hR : 5 ≤ r + m := by
+  have hR : U.card ≤ r + m + 3 := by
     have hLoss : (C \ J).card ≤ m :=
       (card_le_card (sdiff_subset_sdiff_left J (sdiff_subset : C ⊆ A))).trans hLost
     have hPart := card_sdiff_add_card_inter C J
@@ -248,7 +277,7 @@ theorem noP_eight_bare_grade_ne_eleven
       exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨hxJ,hxH⟩,(mem_filter.mp hxA).2⟩
     have hLe : (C ∩ J).card ≤ r := card_le_card hSub
     omega
-  have hK : k ≤ 2 + 2 * m := by
+  have hK : k + 6 ≤ U.card + 2 * m := by
     have hSub : J ∩ U ⊆ (A ∩ U) ∪ (J \ A) := by
       intro x hx
       obtain ⟨hxJ,hxU⟩ := mem_inter.mp hx
@@ -257,12 +286,13 @@ theorem noP_eight_bare_grade_ne_eleven
       · exact mem_union_right _ (mem_sdiff.mpr ⟨hxJ,hxA⟩)
     have hLe : k ≤ (A ∩ U).card + (J \ A).card :=
       (card_le_card hSub).trans (card_union_le _ _)
-    change (A ∩ U).card = 2 at hAU
+    change (A ∩ U).card + 6 = U.card at hAU
     omega
   change A.card = 11 at hA11
   have huJ := omitted_of_positive_low_contacts hJ (by omega : 0 < r)
   have hMark (f : ℕ) (hf : f ≤ effective G J) :
-      f + 8 + r ≤ 5 * J.card + 26 + 2 * k := by
+      f + U.card + r ≤ 5 * J.card + 26 + 2 * k := by
+    have hEnv := noP_grade_add_spokes_le_seventeen hG hNo14 hH hLow hSpokes hAlpha hP hu
     have hm := noP_marked_non_eight_spoke_budget hG hNo14 hH hLow hSpokes hAlpha
       hP hJ hu (by omega : spokes G H u ≠ 8) huJ hf
     change f + U.card + r + _ + _ ≤ 5 * J.card + 26 + 2 * k at hm
@@ -275,6 +305,20 @@ theorem noP_eight_bare_grade_ne_eleven
     omega
   · have := hMark 95 (effective_floor_at_independent_thirteen hNo14 hJ hn)
     omega
+
+#print axioms noP_seven_or_eight_bare_grade_ne_eleven
+
+open Classical in
+theorem noP_eight_bare_grade_ne_eleven
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 8)
+    {u : Fin 67} (hu : u ∈ H) : bareDegree G u ≠ 11 :=
+  noP_seven_or_eight_bare_grade_ne_eleven hG hNo14 hH hLow hSpokes hAlpha
+    hP (by omega) hCount.le hu
 
 #print axioms noP_eight_bare_grade_ne_eleven
 
