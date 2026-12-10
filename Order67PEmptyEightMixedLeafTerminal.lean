@@ -10,6 +10,73 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
+private theorem eight_spoke_raw_with_isolate_count
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
+    (hUgrade : ∀ x ∈ H, spokes G H x = 8 → bareDegree G x ≤ 9) :
+    let U := H.filter fun y => spokes G H y = 8
+    let Z := U.filter (fun y => bareContacts G H y = 0)
+    (∑ x ∈ J ∩ U, bareDegree G x) + (J ∩ Z).card ≤ 9 * (J ∩ U).card := by
+  let U := H.filter fun y => spokes G H y = 8
+  let Z := U.filter (fun y => bareContacts G H y = 0)
+  let K := J ∩ U
+  change (∑ x ∈ K, bareDegree G x) + (J ∩ Z).card ≤ 9 * K.card
+  have hEach (x : Fin 67) (hx : x ∈ K) :
+      bareDegree G x + (if x ∈ Z then 1 else 0) ≤ 9 := by
+    obtain ⟨hxH,hx8⟩ := mem_filter.mp (mem_inter.mp hx).2
+    have hb := hUgrade x hxH hx8
+    have hc := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
+    by_cases hz : x ∈ Z
+    · have hz0 := (mem_filter.mp hz).2
+      simp only [if_pos hz]
+      omega
+    · simpa [hz] using hb
+  have hFilt : K.filter (fun x => x ∈ Z) = J ∩ Z := by
+    ext x
+    simp only [K,Z,mem_inter,mem_filter]
+    tauto
+  have hle := sum_le_sum hEach
+  rw [sum_add_distrib,← sum_filter,hFilt,sum_const,sum_const,
+    smul_eq_mul,smul_eq_mul,mul_one] at hle
+  rwa [Nat.mul_comm K.card 9] at hle
+
+open Classical in
+theorem noP_eight_mixed_six_raw_add_selected_isolates_le
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)}
+    (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 10)
+    (hUgrade : ∀ x ∈ H, spokes G H x = 8 → bareDegree G x ≤ 9)
+    (hn : J.card = 12) (ht : (J ∩ H).card = 7)
+    (hk : (J ∩ H.filter (fun y => spokes G H y = 8)).card = 6) :
+    let U := H.filter fun y => spokes G H y = 8
+    let Z := U.filter (fun y => bareContacts G H y = 0)
+    (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 89 := by
+  let U := H.filter fun y => spokes G H y = 8
+  let Z := U.filter (fun y => bareContacts G H y = 0)
+  let K := J ∩ U
+  let S := J ∩ H
+  have hK : K.card = 6 := hk
+  have hS : S.card = 7 := ht
+  have hKS : K ⊆ S := fun x hx =>
+    mem_inter.mpr ⟨(mem_inter.mp hx).1,(mem_filter.mp (mem_inter.mp hx).2).1⟩
+  have hSumK := eight_spoke_raw_with_isolate_count (J := J) hUgrade
+  change (∑ x ∈ K, bareDegree G x) + (J ∩ Z).card ≤ 9 * K.card at hSumK
+  have hRest := sum_le_sum (s := S \ K)
+    (fun x hx => hGrade x (mem_inter.mp (mem_sdiff.mp hx).1).2)
+  have hL := sum_le_sum (s := J \ H) (fun x hx => hLow x (mem_sdiff.mp hx).2)
+  rw [sum_const,smul_eq_mul] at hRest hL
+  have hPart := card_sdiff_add_card_eq_card hKS
+  have hPartL := card_sdiff_add_card_inter J H
+  change (J \ H).card + S.card = J.card at hPartL
+  have hSplit := sum_sdiff (f := bareDegree G) hKS
+  have hSplitL := sum_sdiff (f := bareDegree G) (show S ⊆ J from inter_subset_left)
+  change (∑ x ∈ J \ (J ∩ H), bareDegree G x) + _ = _ at hSplitL
+  rw [sdiff_inter_self_left] at hSplitL
+  change (∑ x ∈ J, bareDegree G x) + (J ∩ Z).card ≤ 89
+  omega
+
+#print axioms noP_eight_mixed_six_raw_add_selected_isolates_le
+
+open Classical in
 theorem noP_eight_bare_mixed_leaf_terminal
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -74,24 +141,8 @@ theorem noP_eight_bare_mixed_leaf_terminal
   change (∑ x ∈ J \ (J ∩ H), bareDegree G x) + _ = B at hSplitL
   rw [sdiff_inter_self_left] at hSplitL
   have hSumK : (∑ x ∈ K, bareDegree G x) + (J ∩ Z).card ≤ 9 * K.card := by
-    have hEach (x : Fin 67) (hx : x ∈ K) :
-        bareDegree G x + (if x ∈ Z then 1 else 0) ≤ 9 := by
-      obtain ⟨hxH,hx8⟩ := mem_filter.mp (mem_inter.mp hx).2
-      have hb := hSeven x hxH (by omega)
-      have hc := bareContacts_H_eq_degree_sub_spokes (G := G) (H := H) x
-      by_cases hz : x ∈ Z
-      · have hz0 := (mem_filter.mp hz).2
-        simp only [if_pos hz]
-        omega
-      · simpa [hz] using hb
-    have hFilt : K.filter (fun x => x ∈ Z) = J ∩ Z := by
-      ext x
-      simp only [K,Z,mem_inter,mem_filter]
-      tauto
-    have hle := sum_le_sum hEach
-    rw [sum_add_distrib,← sum_filter,hFilt,sum_const,sum_const,
-      smul_eq_mul,smul_eq_mul,mul_one] at hle
-    rwa [Nat.mul_comm K.card 9] at hle
+    exact eight_spoke_raw_with_isolate_count
+      (fun x hx hx8 => hSeven x hx (by omega))
   have hNoZ : u ∉ Z := by
     intro h
     have hz := (mem_filter.mp h).2
