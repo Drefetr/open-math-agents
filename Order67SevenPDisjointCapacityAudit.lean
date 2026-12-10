@@ -13,6 +13,28 @@ private theorem reverse_bare_capacity {G : SimpleGraph (Fin 67)} {x y : Fin 67}
   ⟨h.1.symm, fun ⟨z, hzy, hzx⟩ => h.2 ⟨z, hzx, hzy⟩⟩
 
 open Classical in
+theorem nonexclusive_spoke_of_disjoint_high_pairs
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, ElevenHighThirteen.spokes G H v ≤ 8)
+    (hAlpha : G.indepNum ≤ 13)
+    {u x : Fin 67} (hu : u ∈ eightTenHighs G H) (hx : x ∈ eightTenHighs G H)
+    (hxu : x ≠ u) (hxRow : x ∉ bareRow G u)
+    (hDisj : Disjoint (H.filter (Bare G u)) (H.filter (Bare G x))) :
+    ∃ y ∈ (bareRow G u \ H) \ exclusiveLows G H u, Bare G x y := by
+  obtain ⟨y, hy, hxy⟩ := eight_ten_bare_row_dominates hG hNo14 hH hLow hSpokes hAlpha hu hxRow
+  have hux := (mem_filter.mp hy).2
+  have hxyBare := eight_ten_pure_direct hG hNo14 hH hLow hSpokes hAlpha hx y hxy
+  have hyH : y ∉ H := fun hyH =>
+    disjoint_left.mp hDisj (mem_filter.mpr ⟨hyH, hux⟩) (mem_filter.mpr ⟨hyH, hxyBare⟩)
+  have hyE : y ∉ exclusiveLows G H u := fun hyE =>
+    hxu ((mem_filter.mp hyE).2.2 x (mem_filter.mp hx).1 hxyBare)
+  exact ⟨y, mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨hy, hyH⟩, hyE⟩, hxyBare⟩
+
+#print axioms nonexclusive_spoke_of_disjoint_high_pairs
+
+open Classical in
 /-- Conditional pointwise zero-excess capacity yields the proposed step 5.
 `A` may be the filtered set of all selected P vertices whose high bare rows
 are disjoint from that of `u`. -/
@@ -46,25 +68,12 @@ theorem disjoint_high_pairs_capacity
     intro x hx
     have hxI := (mem_inter.mp (hA hx)).1
     have hxP := (mem_inter.mp (hA hx)).2
-    have hxH := (mem_filter.mp hxP).1
     have hxu := hUne x hx
     have hxRow : x ∉ bareRow G u := by
       intro hxrow
       exact hI huI hxI hxu.symm (mem_filter.mp hxrow).2.1
-    obtain ⟨y, hyRow, hxy⟩ := eight_ten_bare_row_dominates
-      hG hNo14 hH hLow hSpokes hAlpha huP hxRow
-    have hxyBare := eight_ten_pure_direct hG hNo14 hH hLow hSpokes hAlpha hxP y hxy
-    have hyH : y ∉ H := by
-      intro hyH
-      have hurow : y ∈ H.filter (Bare G u) := mem_filter.mpr ⟨hyH, (mem_filter.mp hyRow).2⟩
-      have hxrow : y ∈ H.filter (Bare G x) := mem_filter.mpr ⟨hyH, hxyBare⟩
-      exact (Finset.disjoint_left.mp (hPairs x hx)) hurow hxrow
-    have hyC : y ∈ C := mem_sdiff.mpr ⟨hyRow, hyH⟩
-    have hyE : y ∉ E := by
-      intro hyE
-      have hEq := (mem_filter.mp hyE).2.2 x hxH hxyBare
-      exact hxu hEq
-    exact ⟨y, mem_sdiff.mpr ⟨hyC, hyE⟩, hxyBare⟩
+    exact nonexclusive_spoke_of_disjoint_high_pairs hG hNo14 hH hLow hSpokes hAlpha
+      huP hxP hxu hxRow (hPairs x hx)
   have hAll : ∀ x, ∃ y, x ∈ A → y ∈ C \ E ∧ Bare G x y := by
     intro x
     by_cases hx : x ∈ A
