@@ -33,7 +33,8 @@ theorem path_twin_groups
     ∃ u j k l r s t m : Fin 67,
       pathIsolates G H a b v = {u, j, k, l} ∧
       u ≠ j ∧ u ≠ k ∧ u ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧
-      H.filter (Bare G u) = {r, s} ∧ H.filter (Bare G k) = {t, m} ∧
+      H.filter (Bare G u) = {r, s} ∧ H.filter (Bare G j) = H.filter (Bare G u) ∧
+      H.filter (Bare G k) = {t, m} ∧
       H.filter (Bare G l) = H.filter (Bare G k) ∧
       r ≠ s ∧ t ≠ m ∧
       IsRHigh G H r ∧ IsRHigh G H s ∧ IsRHigh G H t ∧ IsRHigh G H m ∧
@@ -176,7 +177,7 @@ theorem path_twin_groups
     rw [← hfilterU, ← hfilterK]
     exact hdisj
   exact ⟨u, j, k, l, r, s, t, m, hS_eq, huNej, hku.symm, hlu.symm, hkj.symm, hlj.symm, hkl,
-    hfilterU, hfilterK, hfilterL, hrs, htm, hrR, hsR, htR, hmR, hdisjPairs⟩
+    hfilterU, hjfilter, hfilterK, hfilterL, hrs, htm, hrR, hsR, htR, hmR, hdisjPairs⟩
 
 #print axioms path_twin_groups
 
