@@ -7,6 +7,7 @@ open Finset SimpleGraph
 open ElevenHighThirteen (spokes)
 open TwelveHighUpper (eightTenHighs)
 
+set_option maxHeartbeats 800000 in
 open Classical in
 theorem noP_seven_mixed_star_terminal
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
@@ -29,12 +30,15 @@ theorem noP_seven_mixed_star_terminal
       88 ≤ (∑ x ∈ J, bareDegree G x) ∧ (∑ x ∈ J, bareDegree G x) ≤ 89 ∧
       ((J ∩ U).card = 5 ∨ (J ∩ U).card = 6) ∧
       (J ∩ X).card + (J ∩ U).card = 7 ∧
-      (∑ x ∈ J ∩ X, bareContacts G U x) + (Z \ J).card + (J ∩ U).card ≤ 7 := by
+      (∑ x ∈ J ∩ X, bareContacts G U x) + (Z \ J).card + (J ∩ U).card ≤ 7 ∧
+      (Z.Nonempty → (∑ x ∈ J, bareDegree G x) = 88 ∧
+        ∀ a ∉ H, bareContacts G J a ≤ 2) ∧
+      ((J ∩ U).card = 5 → ∀ a ∉ H, bareContacts G J a ≤ 2) := by
   let U := H.filter fun y => spokes G H y = 8
   let X := H \ U
   let Z := U.filter fun y => bareContacts G H y = 0
   have hU7 : U.card = 7 := hCount
-  obtain ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,_,_⟩ :=
+  obtain ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,_,hDefRaw,hExceptional⟩ :=
     noP_seven_bare_mixed_leaf_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       hu hu8 hv hv8 huv
   have hCols := card_sdiff_add_card_inter (J ∩ H) U
@@ -46,7 +50,30 @@ theorem noP_seven_mixed_star_terminal
     simp only [U,mem_filter,mem_inter]
     tauto
   rw [hX,hU,ht] at hCols
-  refine ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hCols,?_⟩
+  have hExceptionalCap (hz : Z.Nonempty) :
+      (∑ x ∈ J, bareDegree G x) = 88 ∧ ∀ a ∉ H, bareContacts G J a ≤ 2 := by
+    have hRaw := hExceptional hz
+    exact ⟨hRaw,fun a ha =>
+      bare_mixed_local_twelve_no_excess_off_root hG hNo14 hJ hLocal hn huJ
+        (mem_inter.mpr ⟨hvJ,hv⟩) huv hr.ge hRaw.le a (fun he => ha (he ▸ hu))⟩
+  have hCapFive (hk5 : (J ∩ U).card = 5) (a : Fin 67) (ha : a ∉ H) :
+      bareContacts G J a ≤ 2 := by
+    by_cases hRaw : (∑ x ∈ J, bareDegree G x) ≤ 88
+    · exact bare_mixed_local_twelve_no_excess_off_root hG hNo14 hJ hLocal hn huJ
+        (mem_inter.mpr ⟨hvJ,hv⟩) huv hr.ge hRaw a (fun he => ha (he ▸ hu))
+    · have hRawDef := hDefRaw hk5
+      have hSlack := hBudget
+      change _ + bareRemainingExcess G H J u + _ + 9 ≤ 2 * (J ∩ U).card at hSlack
+      rw [hk5] at hSlack
+      have hRem : bareRemainingExcess G H J u = 0 := by omega
+      let e (b : Fin 67) := bareContacts G J b - 2
+      have hLow := low_excess_le_remaining_at_high (u := u) hJ hu
+      change (∑ b ∈ (univ \ H : Finset (Fin 67)), e b) ≤ _ at hLow
+      have hPoint := single_le_sum (f := e) (fun _ _ => Nat.zero_le _)
+        (show a ∈ (univ \ H : Finset (Fin 67)) from mem_sdiff.mpr ⟨mem_univ _,ha⟩)
+      change bareContacts G J a - 2 ≤ _ at hPoint
+      omega
+  refine ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hBudget,h88,h89,hk,hCols,?_,hExceptionalCap,hCapFive⟩
   have hSum := sum_bareContacts_comm (G := G) (J ∩ X) U
   change _ + (Z \ J).card + (J ∩ U).card ≤ 7
   rw [hSum]
@@ -109,7 +136,7 @@ theorem noP_seven_mixed_double_has_inactive_center
   obtain ⟨huU,hvu⟩ := mem_filter.mp hu
   obtain ⟨huH,hu8⟩ := mem_filter.mp huU
   have huv : Bare G u v := ⟨hvu.1.symm,fun ⟨a,hau,hav⟩ => hvu.2 ⟨a,hav,hau⟩⟩
-  obtain ⟨J,_,_,hvJ,_,_,_,_,_,_,_,hk,hWidth,hCountLeaves⟩ :=
+  obtain ⟨J,_,_,hvJ,_,_,_,_,_,_,_,hk,hWidth,hCountLeaves,_,_⟩ :=
     noP_seven_mixed_star_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       huH hu8 hv hv8 huv
   change (J ∩ U).card = 5 ∨ (J ∩ U).card = 6 at hk
@@ -154,5 +181,45 @@ theorem noP_seven_mixed_no_211111
   exact ⟨z,mem_filter.mpr ⟨hz,hz0⟩⟩
 
 #print axioms noP_seven_mixed_no_211111
+
+open Classical in
+theorem noP_seven_mixed_double_terminal_omits_just_its_leaves
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7)
+    {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (hv : v ∈ H) (hv8 : spokes G H v ≠ 8) (huv : Bare G u v)
+    (hv2 : bareContacts G (H.filter (fun y => spokes G H y = 8)) v = 2) :
+    let U := H.filter fun y => spokes G H y = 8
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ v ∈ J ∧ u ∉ J ∧
+      bareContacts G (J \ H) u = 5 ∧ U \ J = U.filter (Bare G v) ∧
+      ∀ a ∉ H, bareContacts G J a ≤ 2 := by
+  let U := H.filter fun y => spokes G H y = 8
+  let X := H \ U
+  obtain ⟨J,hJ,_,hvJ,huJ,_,_,hr,_,_,_,hk,_,hCost,_,hCap⟩ :=
+    noP_seven_mixed_star_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
+      hu hu8 hv hv8 huv
+  have hV : v ∈ J ∩ X := mem_inter.mpr ⟨hvJ,mem_sdiff.mpr
+    ⟨hv,fun h => hv8 (mem_filter.mp h).2⟩⟩
+  have hPoint := single_le_sum (s := J ∩ X) (f := fun x => bareContacts G U x)
+    (fun _ _ => Nat.zero_le _) hV
+  change bareContacts G U v = 2 at hv2
+  change (J ∩ U).card = 5 ∨ (J ∩ U).card = 6 at hk
+  change (∑ x ∈ J ∩ X, bareContacts G U x) + _ + (J ∩ U).card ≤ 7 at hCost
+  have hk5 : (J ∩ U).card = 5 := by omega
+  have hSub : U.filter (Bare G v) ⊆ U \ J := by
+    intro a ha
+    obtain ⟨haU,hva⟩ := mem_filter.mp ha
+    exact mem_sdiff.mpr ⟨haU,fun haJ => hJ hvJ haJ hva.1.ne hva.1⟩
+  have hCard := card_sdiff_add_card_inter U J
+  rw [inter_comm U J,hk5,show U.card = 7 from hCount] at hCard
+  have hEq : U \ J = U.filter (Bare G v) :=
+    (eq_of_subset_of_card_le hSub (by change (U \ J).card ≤ bareContacts G U v; omega)).symm
+  exact ⟨J,hJ,hvJ,huJ,hr,hEq,hCap hk5⟩
+
+#print axioms noP_seven_mixed_double_terminal_omits_just_its_leaves
 
 end Erdos151.Order67.ThirteenHighThirteen

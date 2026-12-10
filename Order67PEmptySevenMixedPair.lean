@@ -82,7 +82,7 @@ theorem noP_seven_mixed_pair_leaf_terminal
     intro he
     subst q
     exact hvU ((hUnique u p v huU hp hv (pair_bare_symm hpq) huv) ▸ hpU)
-  obtain ⟨J,hJ,hLoc,hvJ,huJ,h12,hWidth,hr,hSlack,_,h89,hk,_,hDefRaw⟩ :=
+  obtain ⟨J,hJ,hLoc,hvJ,huJ,h12,hWidth,hr,hSlack,_,h89,hk,_,hDefRaw,_⟩ :=
     noP_seven_bare_mixed_leaf_terminal hG hNo14 hH hLow hSpokes hAlpha hP hCount
       hu hu8 hv hv8 huv
   obtain ⟨t,htPair,htU,htu,htJ⟩ :
