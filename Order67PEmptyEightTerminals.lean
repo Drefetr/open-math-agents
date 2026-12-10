@@ -2,7 +2,7 @@ import Order67PEmptyEightGradeCaps
 import Order67PEmptyRawGradeBudget
 import Order67PEmptyLowIndependence
 
-/-! Exact terminals of the eight-spoke cone when the spoke class has size eight. -/
+/-! Exact terminals of the eight-spoke cone when the spoke class has size seven or eight. -/
 
 namespace Erdos151.Order67.ThirteenHighThirteen
 
@@ -11,13 +11,14 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs effective_add_center_excess_le_raw)
 
 open Classical in
-theorem noP_eight_missed_high_terminal
+theorem noP_seven_or_eight_missed_high_terminal
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
     (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    (hCount : 7 ≤ (H.filter fun y => spokes G H y = 8).card)
+    (hCountUpper : (H.filter fun y => spokes G H y = 8).card ≤ 8)
     {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8) (hv : v ∈ H)
     (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
     let U := H.filter fun y => spokes G H y = 8
@@ -25,12 +26,13 @@ theorem noP_eight_missed_high_terminal
       J.card = 12 ∧ (J ∩ H).card = 7 ∧ bareContacts G (J \ H) u = 5 ∧
       (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
         (∑ y ∈ (H \ J).erase u,
-          (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + 10 ≤
+          (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + U.card + 2 ≤
         2 * (J ∩ U).card := by
   let U := H.filter fun y => spokes G H y = 8
-  have hU8 : U.card = 8 := hCount
-  obtain ⟨hGrade,hNear⟩ := noP_grade_caps_of_eight_eight_spoke_highs
-    hG hNo14 hH hLow hSpokes hAlpha hP hCount.ge
+  have hU7 : 7 ≤ U.card := hCount
+  have hU8 : U.card ≤ 8 := hCountUpper
+  obtain ⟨hGrade,hNear⟩ := noP_grade_caps_of_eight_spoke_count_ge_seven
+    hG hNo14 hH hLow hSpokes hAlpha hP hCount
   obtain ⟨J,hJ,hLocal,hvJ,huJ,hn10,hn13,ht,hr⟩ :=
     noP_eight_spoke_cone_terminal_of_misses hG hNo14 hH hLow hSpokes hAlpha hP hu hu8 hv hMiss
   let k := (J ∩ U).card
@@ -44,20 +46,21 @@ theorem noP_eight_missed_high_terminal
   change 17 ≤ J.card + r at hr
   have hk : k ≤ t := card_le_card (fun x hx =>
     mem_inter.mpr ⟨(mem_inter.mp hx).1,(mem_filter.mp (mem_inter.mp hx).2).1⟩)
-  have hk7 : k ≤ 7 := by
+  have hkU : k + 1 ≤ U.card := by
     have hs : J ∩ U ⊆ U.erase u := by
       intro x hx
       obtain ⟨hxJ,hxU⟩ := mem_inter.mp hx
       exact mem_erase.mpr ⟨fun h => huJ (h ▸ hxJ),hxU⟩
     have hLe := card_le_card hs
-    rw [card_erase_of_mem (mem_filter.mpr ⟨hu,hu8⟩ : u ∈ U),hU8] at hLe
-    exact hLe
+    rw [card_erase_of_mem (mem_filter.mpr ⟨hu,hu8⟩ : u ∈ U)] at hLe
+    change k ≤ U.card - 1 at hLe
+    omega
   have hRaw := noP_double_raw_grade_budget (I := J) hG hNo14 hH hLow hSpokes hAlpha hP hGrade hNear
   change 2 * B + 2 * k ≤ 10 * J.card + 10 * t + δ at hRaw
   have hCenter := effective_add_center_excess_le_raw (H := H) hJ huJ
   change effective G J + (r - 2) ≤ B at hCenter
   have hMark (f : ℕ) (hf : f ≤ effective G J) :
-      f + 8 + r + δ + E + D ≤ 5 * J.card + 27 + 2 * k := by
+      f + U.card + r + δ + E + D ≤ 5 * J.card + 27 + 2 * k := by
     have hm := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes hAlpha hP
       hJ hu huJ hf
     rw [if_pos hu8] at hm
@@ -76,10 +79,36 @@ theorem noP_eight_missed_high_terminal
     have hPart := card_sdiff_add_card_inter J H
     change (J \ H).card + t = J.card at hPart
     have hrLe : r ≤ (J \ H).card := card_filter_le _ _
-    exact ⟨J,hJ,hLocal,hvJ,huJ,hn,by omega,by omega,by change δ + E + D + 10 ≤ 2*k; omega⟩
+    exact ⟨J,hJ,hLocal,hvJ,huJ,hn,by omega,by omega,
+      by change δ + E + D + U.card + 2 ≤ 2*k; omega⟩
   · have hf : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ hn
     have := hMark 95 hf
     omega
+
+#print axioms noP_seven_or_eight_missed_high_terminal
+
+open Classical in
+theorem noP_eight_missed_high_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 8)
+    {u v : Fin 67} (hu : u ∈ H) (hu8 : spokes G H u = 8) (hv : v ∈ H)
+    (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
+    let U := H.filter fun y => spokes G H y = 8
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ v ∈ J ∧ u ∉ J ∧
+      J.card = 12 ∧ (J ∩ H).card = 7 ∧ bareContacts G (J \ H) u = 5 ∧
+      (∑ x ∈ J ∩ H, (7 - spokes G H x)) + bareRemainingExcess G H J u +
+        (∑ y ∈ (H \ J).erase u,
+          (2 - bareContacts G (J ∩ H) y - (if y ∈ U then 1 else 0))) + 10 ≤
+        2 * (J ∩ U).card := by
+  obtain ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,hSlack⟩ :=
+    noP_seven_or_eight_missed_high_terminal hG hNo14 hH hLow
+      hSpokes hAlpha hP (by omega) hCount.le hu hu8 hv hMiss
+  rw [hCount] at hSlack
+  exact ⟨J,hJ,hLocal,hvJ,huJ,hn,ht,hr,by omega⟩
 
 #print axioms noP_eight_missed_high_terminal
 
@@ -205,5 +234,38 @@ theorem noP_eight_no_maximum_retaining_four_of_low_triple
     omega
 
 #print axioms noP_eight_no_maximum_retaining_four_of_low_triple
+
+open Classical in
+theorem noP_seven_no_maximum_retaining_four
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter fun y => spokes G H y = 8).card = 7)
+    (hI : G.IsIndepSet I) (hI13 : I.card = 13)
+    {u : Fin 67} (hu : u ∈ H) (huI : u ∉ I) :
+    bareContacts G (I \ H) u ≤ 3 := by
+  let U := H.filter fun y => spokes G H y = 8
+  have hU : U.card = 7 := hCount
+  have hK : (I ∩ U).card ≤ U.card := card_le_card inter_subset_right
+  have hFloor : 95 ≤ effective G I := effective_floor_at_independent_thirteen hNo14 hI hI13
+  have hMark := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes
+    hAlpha hP hI hu huI hFloor
+  change 95 + U.card + bareContacts G (I \ H) u + _ + _ + _ ≤
+    5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card at hMark
+  by_cases hu8 : spokes G H u = 8
+  · rw [if_pos hu8] at hMark
+    have hs : I ∩ U ⊆ U.erase u := by
+      intro x hx
+      obtain ⟨hxI,hxU⟩ := mem_inter.mp hx
+      exact mem_erase.mpr ⟨fun h => huI (h ▸ hxI),hxU⟩
+    have hLe := card_le_card hs
+    rw [card_erase_of_mem (mem_filter.mpr ⟨hu,hu8⟩ : u ∈ U)] at hLe
+    omega
+  · rw [if_neg hu8] at hMark
+    omega
+
+#print axioms noP_seven_no_maximum_retaining_four
 
 end Erdos151.Order67.ThirteenHighThirteen

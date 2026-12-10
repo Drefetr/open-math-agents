@@ -274,6 +274,44 @@ theorem rank_twelve_eleven_one_has_eight_seven_neighbor
   change (bareRow G v ∩ H).card = bareContacts G H v at hCut2
   exact ⟨v, hvH, huv, by omega, hv7⟩
 
+open Classical in
+/-- A grade-nine high bare neighbor of an (11,1) hub has exactly six low
+spokes and three high bare contacts. -/
+theorem rank_twelve_eleven_one_grade_nine_neighbor_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu1 : spokes G H u = 1)
+    (hvH : v ∈ H) (huv : Bare G u v) (hv9 : bareDegree G v = 9) :
+    spokes G H v = 6 ∧ bareContacts G H v = 3 := by
+  let B := bareRow G u
+  have hB : G.IsIndepSet B := bare_row_independent u
+  have hvB : v ∈ B := mem_filter.mpr ⟨mem_univ _, huv⟩
+  have hWidth : (B ∩ H).card = 10 := by
+    have hCut := (bare_row_cut (G := G) (H := H) u).1
+    change (B ∩ H).card + spokes G H u = bareDegree G u at hCut
+    omega
+  have hOutside : (H \ B).card = 3 := by
+    have h := card_sdiff_add_card_inter H B
+    rw [inter_comm H B, hWidth, hH] at h
+    omega
+  have hSub : H.filter (Bare G v) ⊆ H \ B := by
+    intro x hx
+    have hvx := (mem_filter.mp hx).2.1
+    have hxB : x ∉ B := fun hxB => hB hvB hxB hvx.ne hvx
+    exact mem_sdiff.mpr ⟨(mem_filter.mp hx).1, hxB⟩
+  have hHigh := card_le_card hSub
+  change bareContacts G H v ≤ (H \ B).card at hHigh
+  have hCut := (bare_row_cut (G := G) (H := H) v).1
+  have hCut2 := (bare_row_cut (G := G) (H := H) v).2
+  change (bareRow G v ∩ H).card + spokes G H v = bareDegree G v at hCut
+  change (bareRow G v ∩ H).card = bareContacts G H v at hCut2
+  have hs := hSpokes v hvH
+  have hNot7 : spokes G H v ≠ 7 := fun h7 =>
+    rank_twelve_eleven_one_no_nine_seven_neighbor c hH hAlpha hSpokes huH hu11 hu1 hvH hv9 h7 huv
+  omega
+
+#print axioms rank_twelve_eleven_one_grade_nine_neighbor_profile
 #print axioms rank_twelve_eleven_one_has_eight_seven_neighbor
 #print axioms rank_twelve_eleven_one_neighbor_grade_le_nine
 #print axioms rank_twelve_eleven_one_no_nine_seven_neighbor
