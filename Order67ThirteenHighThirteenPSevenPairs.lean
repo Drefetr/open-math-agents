@@ -54,6 +54,79 @@ theorem three_hub_pairs_pairwise_disjoint
     terminal_pairs_disjoint_of_selected T2 h23⟩
 
 open Classical in
+/-- If the non-isolate part of `P` has independence number at most two, then a
+terminal at an isolated hub selects every other isolated hub. -/
+theorem selected_isolates_of_alpha_two
+    {Q : Finset (Fin 67)} {u v w : Fin 67} {Iu : Finset (Fin 67)}
+    (T : EightTenThirteenTerminal G H u Iu)
+    (hP : eightTenHighs G H = Q ∪ {u, v, w})
+    (hQ2 : ∀ J : Finset (Fin 67), J ⊆ Q →
+      G.IsIndepSet (J : Set (Fin 67)) → J.card ≤ 2)
+    (hvw : v ≠ w)
+    (huIu : u ∉ Iu)
+    (hS4 : (Iu ∩ eightTenHighs G H).card = 4) :
+    v ∈ Iu ∧ w ∈ Iu := by
+  classical
+  let P := eightTenHighs G H
+  let S := Iu ∩ P
+  have hSind : G.IsIndepSet (S : Set (Fin 67)) := by
+    intro x hx y hy hxy hadj
+    exact T.independent (mem_inter.mp hx).1 (mem_inter.mp hy).1 hxy hadj
+  have hSsub : S ⊆ Q ∪ ({v, w} : Finset (Fin 67)) := by
+    intro x hx
+    have hxP : x ∈ P := (mem_inter.mp hx).2
+    have hxI : x ∈ Iu := (mem_inter.mp hx).1
+    have hxP' : x ∈ Q ∪ {u, v, w} := by
+      rw [← hP]; exact hxP
+    rcases mem_union.mp hxP' with hxQ | hxUVW
+    · exact mem_union_left _ hxQ
+    · have hxu : x ≠ u := fun h => huIu (h ▸ hxI)
+      have : x ∈ ({v, w} : Finset (Fin 67)) := by
+        rcases mem_insert.mp hxUVW with rfl | hxVW
+        · exact absurd rfl hxu
+        · exact hxVW
+      exact mem_union_right _ this
+  have hSQle : (S ∩ Q).card ≤ 2 := by
+    apply hQ2 (S ∩ Q) inter_subset_right
+    intro x hx y hy hxy hadj
+    exact hSind (mem_inter.mp hx).1 (mem_inter.mp hy).1 hxy hadj
+  have hSVle : (S ∩ ({v, w} : Finset (Fin 67))).card ≤ 2 := by
+    have hsub : S ∩ ({v, w} : Finset (Fin 67)) ⊆ ({v, w} : Finset (Fin 67)) :=
+      inter_subset_right
+    have hle := card_le_card hsub
+    rw [show ({v, w} : Finset (Fin 67)).card = 2 from card_pair hvw] at hle
+    exact hle
+  have hunion : (S ∩ Q) ∪ (S ∩ ({v, w} : Finset (Fin 67))) = S := by
+    apply Finset.Subset.antisymm
+    · intro x hx
+      simp only [Finset.mem_union, Finset.mem_inter] at hx
+      rcases hx with hx | hx
+      · exact hx.1
+      · exact hx.1
+    · intro x hx
+      have hx' := hSsub hx
+      simp only [Finset.mem_union] at hx'
+      rcases hx' with hxQ | hxVW
+      · exact mem_union_left _ (mem_inter.mpr ⟨hx, hxQ⟩)
+      · exact mem_union_right _ (mem_inter.mpr ⟨hx, hxVW⟩)
+  have hcardUnion : ((S ∩ Q) ∪ (S ∩ ({v, w} : Finset (Fin 67)))).card ≤
+      (S ∩ Q).card + (S ∩ ({v, w} : Finset (Fin 67))).card :=
+    card_union_le _ _
+  rw [hunion, hS4] at hcardUnion
+  have hSV2 : (S ∩ ({v, w} : Finset (Fin 67))).card = 2 := by omega
+  have hVWsub : ({v, w} : Finset (Fin 67)) ⊆ S := by
+    have hEq : S ∩ ({v, w} : Finset (Fin 67)) = ({v, w} : Finset (Fin 67)) := by
+      apply eq_of_subset_of_card_le inter_subset_right
+      rw [show ({v, w} : Finset (Fin 67)).card = 2 from card_pair hvw]
+      omega
+    intro x hx
+    have : x ∈ S ∩ ({v, w} : Finset (Fin 67)) := by rw [hEq]; exact hx
+    exact (mem_inter.mp this).1
+  constructor
+  · exact (mem_inter.mp (hVWsub (by simp))).1
+  · exact (mem_inter.mp (hVWsub (by simp))).1
+
+open Classical in
 /-- Three pairwise disjoint sets cannot all meet a set of cardinality at most
 two. -/
 theorem three_disjoint_sets_meet_two
@@ -100,6 +173,7 @@ theorem three_disjoint_sets_meet_two
 
 #print axioms terminal_pairs_disjoint_of_selected
 #print axioms three_hub_pairs_pairwise_disjoint
+#print axioms selected_isolates_of_alpha_two
 #print axioms three_disjoint_sets_meet_two
 
 end Erdos151.Order67.ThirteenHighThirteen
