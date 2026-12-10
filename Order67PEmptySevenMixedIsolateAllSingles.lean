@@ -27,7 +27,7 @@ theorem noP_seven_mixed_isolate_all_single_terminal
       (((J ∩ U).card = 6 ∧ U \ J = {u} ∧ 3 ≤ bareContacts G X p) ∨
         ((J ∩ U).card = 5 ∧ ∃ a b, a ≠ b ∧ J ∩ X = {a,b} ∧
           bareContacts G X a = 3 ∧ bareContacts G X b = 1 ∧
-          ∀ y ∈ X \ J, bareContacts G (J ∩ H) y = 2)) := by
+          ∀ y ∈ X \ J, bareContacts G ({a,b} : Finset (Fin 67)) y = 1)) := by
   intro U X hSingle z hz hz0 u hu p hp hup
   obtain ⟨J,hJ,hLocal,hpJ,huJ,hn,ht,hLow5,_,hCap,hCases⟩ :=
     noP_seven_mixed_isolate_terminal_profile hG hNo14 hH hLow hSpokes
@@ -99,8 +99,61 @@ theorem noP_seven_mixed_isolate_all_single_terminal
     have hbX : b ∈ X := (mem_inter.mp (hAB ▸ (by simp : b ∈ ({a,b} : Finset (Fin 67))))).2
     have hRa := hXZ a haX
     have hRb := hXZ b hbX
-    exact ⟨J,hJ,hLocal,hpJ,huJ,hzJ,hn,ht,hLow5,hCap,
-      Or.inr ⟨h5,a,b,hab,hAB,by omega,by omega,hSat⟩⟩
+    have hMate (c : Fin 67) (hc : c ∈ X) :
+        ∃ w ∈ U, Bare G w c := by
+      obtain ⟨w,hw⟩ := card_pos.mp (show 0 < bareContacts G U c by
+        rw [hSingle c hc]; decide)
+      exact ⟨w,(mem_filter.mp hw).1,hRev (mem_filter.mp hw).2⟩
+    obtain ⟨v,hv,hva⟩ := hMate a haX
+    obtain ⟨w,hw,hwb⟩ := hMate b hbX
+    have hUniq (r : Fin 67) (hr : r ∈ U) (c d : Fin 67) (hc : c ∈ X) (hd : d ∈ X)
+        (hrc : Bare G r c) (hrd : Bare G r d) : d = c :=
+      noP_eight_spoke_bare_high_mate_unique_ordinary hG hNo14 hH hLow hSpokes hAlpha hP
+        (hUH hr) (mem_filter.mp hr).2 (mem_sdiff.mp hc).1 hrc d (mem_sdiff.mp hd).1 hrd.1
+    have hvw : v ≠ w := fun he => hab (hUniq v hv a b haX hbX hva (he.symm ▸ hwb)).symm
+    have haJ := (mem_inter.mp (hAB ▸ (by simp : a ∈ ({a,b} : Finset (Fin 67))))).1
+    have hbJ := (mem_inter.mp (hAB ▸ (by simp : b ∈ ({a,b} : Finset (Fin 67))))).1
+    have hvOut : v ∈ U \ J := mem_sdiff.mpr ⟨hv,fun he => hJ he haJ hva.1.ne hva.1⟩
+    have hwOut : w ∈ U \ J := mem_sdiff.mpr ⟨hw,fun he => hJ he hbJ hwb.1.ne hwb.1⟩
+    have hOut : U \ J = ({v,w} : Finset (Fin 67)) := by
+      symm
+      apply eq_of_subset_of_card_le
+      · intro x hx
+        rcases mem_insert.mp hx with rfl | hx
+        · exact hvOut
+        · obtain rfl := mem_singleton.mp hx
+          exact hwOut
+      · rw [card_pair hvw]
+        change (J ∩ U).card = 5 at h5
+        omega
+    have hXEq : (J ∩ H) \ U = J ∩ X := by ext x; simp [X,and_assoc]
+    have hUEq : J ∩ H ∩ U = J ∩ U := by
+      ext x
+      simp only [mem_inter]
+      exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,hUH h.2⟩,h.2⟩⟩
+    refine ⟨J,hJ,hLocal,hpJ,huJ,hzJ,hn,ht,hLow5,hCap,
+      Or.inr ⟨h5,a,b,hab,hAB,by omega,by omega,?_⟩⟩
+    intro y hy
+    obtain ⟨hyX,hyJ⟩ := mem_sdiff.mp hy
+    have hOne : bareContacts G (J ∩ U) y = 1 := by
+      have hEq : (J ∩ U).filter (Bare G y) = U.filter (Bare G y) := by
+        apply Subset.antisymm (filter_subset_filter _ inter_subset_right)
+        intro x hx
+        obtain ⟨hxU,hyx⟩ := mem_filter.mp hx
+        refine mem_filter.mpr ⟨mem_inter.mpr ⟨?_,hxU⟩,hyx⟩
+        by_contra hxJ
+        have hxOut : x ∈ U \ J := mem_sdiff.mpr ⟨hxU,hxJ⟩
+        rw [hOut] at hxOut
+        rcases mem_insert.mp hxOut with rfl | hx
+        · exact hyJ ((hUniq x hv a y haX hyX hva (hRev hyx)).symm ▸ haJ)
+        · obtain rfl := mem_singleton.mp hx
+          exact hyJ ((hUniq x hw b y hbX hyX hwb (hRev hyx)).symm ▸ hbJ)
+      change ((J ∩ U).filter (Bare G y)).card = 1
+      rw [hEq]
+      exact hSingle y hyX
+    have hSplit := bareContacts_partition (G := G) (I := J ∩ H) (H := U) y
+    rw [hXEq,hAB,hUEq,hOne,hSat y hy] at hSplit
+    omega
 
 #print axioms noP_seven_mixed_isolate_all_single_terminal
 
