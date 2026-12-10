@@ -1,4 +1,5 @@
 import Order67PEmptyEightMixedGrade
+import Order67BarePacking
 
 /-! A mixed ordinary edge forces a mixed bare edge. -/
 
@@ -7,6 +8,7 @@ namespace Erdos151.Order67.ThirteenHighThirteen
 open Finset SimpleGraph
 open ElevenHighThirteen (spokes lows)
 open TwelveHighUpper (eightTenHighs)
+open Erdos151.Order67
 
 open Classical in
 theorem noP_eight_ordinary_mixed_forces_bare_mixed
@@ -259,5 +261,230 @@ theorem eight_mixed_leaf_profile_arithmetic
 
 #print axioms eight_mixed_leaf_pairs_le_two
 #print axioms eight_mixed_leaf_profile_arithmetic
+
+/-- A matching of the eight-spoke hubs contributes an even number of hubs;
+the other hubs are counted once at their mixed leaf centers. -/
+theorem eight_spoke_pair_leaf_incidence
+    {G : SimpleGraph (Fin 67)} {H U X : Finset (Fin 67)}
+    (hUH : U ⊆ H) (hX : X = H \ U) (hUcard : U.card = 8)
+    (hUdegree : ∀ u ∈ U, bareContacts G H u = 1) :
+    ∃ m : ℕ, 2 * m + (∑ x ∈ X, bareContacts G U x) = 8 := by
+  classical
+  let P := U.filter (fun u => bareContacts G U u = 1)
+  let V := {u // u ∈ P}
+  have hPart (u : Fin 67) (hu : u ∈ U) :
+      bareContacts G U u + bareContacts G X u = 1 := by
+    have h := bareContacts_partition (G := G) (I := H) (H := U) u
+    rw [inter_eq_right.mpr hUH,← hX] at h
+    have ht := hUdegree u hu
+    omega
+  have hOneU (u : Fin 67) (hu : u ∈ U) : bareContacts G U u ≤ 1 := by
+    have := hPart u hu
+    omega
+  have hSym : Std.Symm (fun a b : V => Bare G a.val b.val) := by
+    refine ⟨?_⟩
+    intro a b hab
+    refine ⟨hab.1.symm,?_⟩
+    rintro ⟨w,hwb,hwa⟩
+    exact hab.2 ⟨w,hwa,hwb⟩
+  have hIrrefl : Std.Irrefl (fun a b : V => Bare G a.val b.val) := by
+    refine ⟨?_⟩
+    intro a hab
+    exact hab.1.ne rfl
+  have hUnique : ∀ a : V, ∃! b : V, Bare G a.val b.val := by
+    intro a
+    have haP := a.property
+    have haCount : bareContacts G U a.val = 1 := (mem_filter.mp haP).2
+    obtain ⟨b,hb⟩ := card_eq_one.mp haCount
+    have hbMem : b ∈ U.filter (Bare G a.val) := by rw [hb]; simp
+    obtain ⟨hbU,hBare⟩ := mem_filter.mp hbMem
+    have hRev : Bare G b a.val := ⟨hBare.1.symm,by
+      rintro ⟨w,hwa,hwb⟩
+      exact hBare.2 ⟨w,hwb,hwa⟩⟩
+    have hbCount : bareContacts G U b = 1 := by
+      have haU := (mem_filter.mp a.property).1
+      have hpos : 0 < bareContacts G U b := by
+        apply card_pos.mpr
+        exact ⟨a.val,mem_filter.mpr ⟨haU,hRev⟩⟩
+      have := hOneU b hbU
+      omega
+    have hbP : b ∈ P := mem_filter.mpr ⟨hbU,hbCount⟩
+    refine ⟨⟨b,hbP⟩,hBare,?_⟩
+    intro c hc
+    apply Subtype.ext
+    have hcP := c.property
+    have hcU := (mem_filter.mp hcP).1
+    have hcMem : c.val ∈ U.filter (Bare G a.val) := mem_filter.mpr ⟨hcU,hc⟩
+    rw [hb] at hcMem
+    exact mem_singleton.mp hcMem
+  have hEven := even_card_of_unique_symmetric_partner
+    (fun a b : V => Bare G a.val b.val) hSym hIrrefl hUnique
+  obtain ⟨m,hm⟩ := hEven
+  have hPcard : P.card = 2 * m := by
+    simpa [V,two_mul] using hm
+  have hPsum : (∑ u ∈ U, bareContacts G U u) = P.card := by
+    calc
+      _ = ∑ u ∈ U, (if u ∈ P then 1 else 0) := by
+        apply sum_congr rfl
+        intro u hu
+        by_cases hp : u ∈ P
+        · simp [hp,(mem_filter.mp hp).2]
+        · have hne : bareContacts G U u ≠ 1 := by
+            intro he
+            exact hp (mem_filter.mpr ⟨hu,he⟩)
+          have hz : bareContacts G U u = 0 := by
+            have := hOneU u hu
+            omega
+          simp [hp,hz]
+      _ = P.card := by
+        have hPsub : P ⊆ U := filter_subset _ _
+        simp [inter_eq_right.mpr hPsub]
+  have hSumPartition :
+      (∑ u ∈ U, bareContacts G U u) + (∑ u ∈ U, bareContacts G X u) = U.card := by
+    calc
+      _ = ∑ u ∈ U, (bareContacts G U u + bareContacts G X u) := by
+        rw [sum_add_distrib]
+      _ = ∑ u ∈ U, (1 : ℕ) := by
+        apply sum_congr rfl
+        intro u hu
+        exact hPart u hu
+      _ = U.card := by simp
+  have hLeaf := sum_bareContacts_comm (G := G) X U
+  have hTotal : P.card + (∑ x ∈ X, bareContacts G U x) = U.card := by
+    rw [hPsum,← hLeaf] at hSumPartition
+    exact hSumPartition
+  refine ⟨m,?_⟩
+  rw [hPcard] at hTotal
+  rw [hUcard] at hTotal
+  exact hTotal
+
+#print axioms eight_spoke_pair_leaf_incidence
+
+set_option maxHeartbeats 1000000
+/-- Convert the bare-leaf incidences and the terminal pair bound into the
+three possible center-count profiles. -/
+theorem eight_spoke_center_profile_counts
+    {G : SimpleGraph (Fin 67)} {U X : Finset (Fin 67)} {m : ℕ}
+    (hXcard : X.card = 5)
+    (hInc : 2 * m + (∑ x ∈ X, bareContacts G U x) = 8)
+    (hm : m ≤ 2)
+    (hLeafBound : ∀ x ∈ X, bareContacts G U x ≤ 2) :
+    let N0 := X.filter (fun x => bareContacts G U x = 0)
+    let N1 := X.filter (fun x => bareContacts G U x = 1)
+    let N2 := X.filter (fun x => bareContacts G U x = 2)
+    (m = 0 ∧ ((N0.card = 1 ∧ N1.card = 0 ∧ N2.card = 4) ∨
+        (N0.card = 0 ∧ N1.card = 2 ∧ N2.card = 3))) ∨
+    (m = 1 ∧ ((N0.card = 2 ∧ N1.card = 0 ∧ N2.card = 3) ∨
+        (N0.card = 1 ∧ N1.card = 2 ∧ N2.card = 2) ∨
+        (N0.card = 0 ∧ N1.card = 4 ∧ N2.card = 1))) ∨
+    (m = 2 ∧ ((N0.card = 3 ∧ N1.card = 0 ∧ N2.card = 2) ∨
+        (N0.card = 2 ∧ N1.card = 2 ∧ N2.card = 1) ∨
+        (N0.card = 1 ∧ N1.card = 4 ∧ N2.card = 0))) := by
+  classical
+  let N0 := X.filter (fun x => bareContacts G U x = 0)
+  let N1 := X.filter (fun x => bareContacts G U x = 1)
+  let N2 := X.filter (fun x => bareContacts G U x = 2)
+  have hParts (x : Fin 67) (hx : x ∈ X) :
+      (if x ∈ N0 then 1 else 0) + (if x ∈ N1 then 1 else 0) +
+        (if x ∈ N2 then 1 else 0) = 1 := by
+    have h := hLeafBound x hx
+    by_cases h0 : bareContacts G U x = 0
+    · simp [N0,N1,N2,hx,h0]
+    · by_cases h1 : bareContacts G U x = 1
+      · simp [N0,N1,N2,hx,h0,h1]
+      · have h2 : bareContacts G U x = 2 := by omega
+        simp [N0,N1,N2,hx,h0,h1,h2]
+  have hCount : N0.card + N1.card + N2.card = 5 := by
+    have hCover : (N0 ∪ N1) ∪ N2 = X := by
+      ext x
+      simp only [mem_union]
+      constructor
+      · intro h
+        rcases h with h | h
+        · rcases h with h0 | h1
+          · simp only [N0,mem_filter] at h0
+            exact h0.1
+          · simp only [N1,mem_filter] at h1
+            exact h1.1
+        · simp only [N2,mem_filter] at h
+          exact h.1
+      · intro hx
+        have h := hLeafBound x hx
+        by_cases h0 : bareContacts G U x = 0
+        · exact Or.inl (Or.inl (mem_filter.mpr ⟨hx,h0⟩))
+        · by_cases h1 : bareContacts G U x = 1
+          · exact Or.inl (Or.inr (mem_filter.mpr ⟨hx,h1⟩))
+          · have h2 : bareContacts G U x = 2 := by omega
+            exact Or.inr (mem_filter.mpr ⟨hx,h2⟩)
+    have h01 : Disjoint N0 N1 := by
+      apply Finset.disjoint_left.mpr
+      intro x hx0 hx1
+      simp only [N0,mem_filter] at hx0
+      simp only [N1,mem_filter] at hx1
+      have h0 := hx0.2
+      have h1 := hx1.2
+      omega
+    have h02 : Disjoint (N0 ∪ N1) N2 := by
+      apply Finset.disjoint_left.mpr
+      intro x hx hx2
+      rcases mem_union.mp hx with hx0 | hx1
+      · simp only [N0,mem_filter] at hx0
+        simp only [N2,mem_filter] at hx2
+        have h0 := hx0.2
+        have h2 := hx2.2
+        omega
+      · simp only [N1,mem_filter] at hx1
+        simp only [N2,mem_filter] at hx2
+        have h1 := hx1.2
+        have h2 := hx2.2
+        omega
+    have hCard01 := card_union_of_disjoint h01
+    have hCardAll := card_union_of_disjoint h02
+    rw [← hCover] at hXcard
+    rw [hCardAll,hCard01] at hXcard
+    exact hXcard
+  have hWeights (x : Fin 67) (hx : x ∈ X) :
+      bareContacts G U x =
+        (if x ∈ N1 then 1 else 0) + 2 * (if x ∈ N2 then 1 else 0) := by
+    have h := hLeafBound x hx
+    by_cases h0 : bareContacts G U x = 0
+    · simp [N0,N1,N2,hx,h0]
+    · by_cases h1 : bareContacts G U x = 1
+      · simp [N0,N1,N2,hx,h0,h1]
+      · have h2 : bareContacts G U x = 2 := by omega
+        simp [N0,N1,N2,hx,h0,h1,h2]
+  have hWeightSum :
+      (∑ x ∈ X, bareContacts G U x) = N1.card + 2 * N2.card := by
+    calc
+      _ = ∑ x ∈ X, ((if x ∈ N1 then 1 else 0) +
+          2 * (if x ∈ N2 then 1 else 0)) := by
+        apply sum_congr rfl
+        intro x hx
+        exact hWeights x hx
+      _ = _ := by
+        rw [sum_add_distrib]
+        have hN1 : X.filter (fun x => x ∈ N1) = N1 := by
+          ext x
+          simp [N1]
+        have hN2 : X.filter (fun x => x ∈ N2) = N2 := by
+          ext x
+          simp [N2]
+        have hS1 : (∑ x ∈ X, (if x ∈ N1 then (1 : ℕ) else 0)) = N1.card := by
+          rw [← sum_filter]
+          rw [hN1]
+          simp
+        have hS2 : (∑ x ∈ X, 2 * (if x ∈ N2 then (1 : ℕ) else 0)) = 2 * N2.card := by
+          simp only [mul_ite, mul_one, mul_zero]
+          rw [← sum_filter]
+          rw [hN2]
+          simp
+          omega
+        rw [hS1,hS2]
+  have hProf := eight_mixed_leaf_profile_arithmetic hm hCount (by
+    rw [hWeightSum] at hInc
+    simpa [Nat.add_assoc] using hInc)
+  simpa [N0,N1,N2] using hProf
+
+#print axioms eight_spoke_center_profile_counts
 
 end Erdos151.Order67.ThirteenHighThirteen
