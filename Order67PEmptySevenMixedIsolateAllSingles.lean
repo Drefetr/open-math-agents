@@ -1,0 +1,105 @@
+import Order67PEmptySevenMixedIsolateTerminal
+
+/-! Terminal shapes when all six centers have one hub leaf. -/
+
+namespace Erdos151.Order67.ThirteenHighThirteen
+open Finset SimpleGraph
+open ElevenHighThirteen (spokes)
+open TwelveHighUpper (eightTenHighs)
+
+open Classical in
+theorem noP_seven_mixed_isolate_all_single_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 7) :
+    let U := H.filter fun y => spokes G H y = 8
+    let X := H \ U
+    (∀ x ∈ X, bareContacts G U x = 1) →
+    ∀ z ∈ U, bareContacts G H z = 0 →
+    ∀ u ∈ U, ∀ p ∈ X, Bare G u p →
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ p ∈ J ∧ u ∉ J ∧
+      z ∈ J ∧ J.card = 12 ∧ (J ∩ H).card = 7 ∧ bareContacts G (J \ H) u = 5 ∧
+      (∀ a ≠ u, bareContacts G J a ≤ 2) ∧
+      (((J ∩ U).card = 6 ∧ U \ J = {u} ∧ 3 ≤ bareContacts G X p) ∨
+        ((J ∩ U).card = 5 ∧ ∃ a b, a ≠ b ∧ J ∩ X = {a,b} ∧
+          bareContacts G X a = 3 ∧ bareContacts G X b = 1 ∧
+          ∀ y ∈ X \ J, bareContacts G (J ∩ H) y = 2)) := by
+  intro U X hSingle z hz hz0 u hu p hp hup
+  obtain ⟨J,hJ,hLocal,hpJ,huJ,hn,ht,hLow5,_,hCap,hCases⟩ :=
+    noP_seven_mixed_isolate_terminal_profile hG hNo14 hH hLow hSpokes
+      hAlpha hP hCount z hz hz0 u hu p hp hup
+  have hUH : U ⊆ H := filter_subset _ _
+  have huOut : u ∈ U \ J := mem_sdiff.mpr ⟨hu,huJ⟩
+  have hPart := card_sdiff_add_card_inter U J
+  rw [inter_comm U J, show U.card = 7 from hCount] at hPart
+  have hRev {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
+    ⟨h.1.symm,fun ⟨c,hcb,hca⟩ => h.2 ⟨c,hca,hcb⟩⟩
+  have hXZ (a : Fin 67) (ha : a ∈ X) :
+      bareContacts G X a + 1 + spokes G H a = bareDegree G a := by
+    have hh := bareContacts_partition (G := G) (I := H) (H := U) a
+    rw [inter_eq_right.mpr hUH] at hh
+    change bareContacts G X a + bareContacts G U a = bareContacts G H a at hh
+    obtain ⟨hc,he⟩ := ManyHigh.bare_row_cut (G := G) (H := H) a
+    have hOne := hSingle a ha
+    omega
+  rcases hCases with ⟨h6,hzJ,hb,hc⟩ | ⟨h5,hzJ,_⟩ | ⟨h5,hzJ,a,b,hab,hAB,ha10,ha6,hb9,hb7,hSat,_⟩
+  · refine ⟨J,hJ,hLocal,hpJ,huJ,hzJ,hn,ht,hLow5,hCap,Or.inl ⟨h6,?_,?_⟩⟩
+    · exact (eq_of_subset_of_card_le (singleton_subset_iff.mpr huOut)
+        (by rw [card_singleton]; change (J ∩ U).card = 6 at h6; omega)).symm
+    · have hh := hXZ p hp
+      omega
+  · exfalso
+    have huz : u ≠ z := fun he => by
+      have hh : 0 < bareContacts G H z := card_pos.mpr
+        ⟨p,mem_filter.mpr ⟨(mem_sdiff.mp hp).1,he ▸ hup⟩⟩
+      omega
+    have hOut : U \ J = ({u,z} : Finset (Fin 67)) := by
+      symm
+      apply eq_of_subset_of_card_le
+      · intro x hx
+        rcases mem_insert.mp hx with rfl | hx
+        · exact huOut
+        · obtain rfl := mem_singleton.mp hx
+          exact mem_sdiff.mpr ⟨hz,hzJ⟩
+      · rw [card_pair huz]
+        change (J ∩ U).card = 5 at h5
+        omega
+    have hOnly : J ∩ X ⊆ {p} := by
+      intro x hx
+      obtain ⟨hxJ,hxX⟩ := mem_inter.mp hx
+      have hxPos : 0 < bareContacts G U x := by rw [hSingle x hxX]; decide
+      obtain ⟨v,hv⟩ := card_pos.mp hxPos
+      obtain ⟨hvU,hxv⟩ := mem_filter.mp hv
+      have hvOut : v ∈ U \ J := mem_sdiff.mpr ⟨hvU,fun hvJ => hJ hxJ hvJ hxv.1.ne hxv.1⟩
+      rw [hOut] at hvOut
+      rcases mem_insert.mp hvOut with rfl | hv
+      · exact mem_singleton.mpr (noP_eight_spoke_bare_high_mate_unique_ordinary hG hNo14
+          hH hLow hSpokes hAlpha hP (hUH hu) (mem_filter.mp hu).2 (mem_sdiff.mp hp).1
+          hup x (mem_sdiff.mp hxX).1 hxv.1.symm)
+      · obtain rfl := mem_singleton.mp hv
+        have hh : 0 < bareContacts G H v := card_pos.mpr
+          ⟨x,mem_filter.mpr ⟨(mem_sdiff.mp hxX).1,hRev hxv⟩⟩
+        omega
+    have hWidth := card_le_card hOnly
+    rw [card_singleton] at hWidth
+    have hXEq : (J ∩ H) \ U = J ∩ X := by ext x; simp [X,and_assoc]
+    have hUEq : J ∩ H ∩ U = J ∩ U := by
+      ext x
+      simp only [mem_inter]
+      exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,hUH h.2⟩,h.2⟩⟩
+    have hSplit := card_sdiff_add_card_inter (J ∩ H) U
+    rw [hXEq,hUEq] at hSplit
+    change (J ∩ U).card = 5 at h5
+    omega
+  · have haX : a ∈ X := (mem_inter.mp (hAB ▸ (by simp : a ∈ ({a,b} : Finset (Fin 67))))).2
+    have hbX : b ∈ X := (mem_inter.mp (hAB ▸ (by simp : b ∈ ({a,b} : Finset (Fin 67))))).2
+    have hRa := hXZ a haX
+    have hRb := hXZ b hbX
+    exact ⟨J,hJ,hLocal,hpJ,huJ,hzJ,hn,ht,hLow5,hCap,
+      Or.inr ⟨h5,a,b,hab,hAB,by omega,by omega,hSat⟩⟩
+
+#print axioms noP_seven_mixed_isolate_all_single_terminal
+end Erdos151.Order67.ThirteenHighThirteen
