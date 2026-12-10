@@ -299,8 +299,8 @@ theorem zero_pair_k6_first_d_forces_e_selected
 
 
 open TwelveHighUpper (eightTenHighs)
-open Classical in
 open ElevenHighThirteen (lows)
+open Classical in
 theorem zero_pair_first_d_missed_terminal_exists
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {d D : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -321,7 +321,7 @@ theorem zero_pair_first_d_missed_terminal_exists
   have hMiss : ∀ y ∈ (lows H).filter (Bare G d), ¬ G.Adj D y := by
     intro y hy hDy
     have hdAdj : G.Adj d y := (mem_filter.mp hy).2.1
-    exact hDd.2 ⟨y, hDy, hdAdj⟩
+    exact hDd.2 ⟨y, hDy.symm, hdAdj.symm⟩
   obtain ⟨J, hJ, hLocal, hDJ, hdOmit, hCard, hS7, hSelected, hSlack⟩ :=
     noP_eight_missed_high_terminal (u := d) (v := D) hG hNo14 hH hLow hSpokes hAlpha hP hCount
       hdH hd8 hDH hMiss
