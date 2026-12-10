@@ -264,6 +264,107 @@ theorem rank_twelve_eleven_one_no_eleven_width_six_single_external
   change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
   omega
 
+open Classical in
+/-- A narrow eleven retaining five low contacts is impossible if it selects an
+external high and all selected external highs have grade at most nine. -/
+theorem rank_twelve_eleven_one_no_narrow_eleven_low_external_grades
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u q v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ z ∈ H, spokes G H z ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu1 : spokes G H u = 1)
+    (hvH : v ∈ H) (hI : G.IsIndepSet I) (hI11 : I.card = 11)
+    (hWidth : (I ∩ H).card ≤ 6) (huI : u ∉ I) (hqI : q ∈ I) (hqH : q ∈ H)
+    (hqB : q ∉ bareRow G u)
+    (hGrade : ∀ x ∈ I ∩ H, x ∉ bareRow G u → bareDegree G x ≤ 9)
+    (hRet : 5 ≤ bareContacts G (I \ H) v) : False := by
+  let S := I ∩ H
+  let B := bareRow G u
+  have huB : u ∉ B := fun h => (mem_filter.mp h).2.1.ne rfl
+  have hWidthB : (B ∩ H).card = 10 := by
+    have hCut := (bare_row_cut (G := G) (H := H) u).1
+    change (B ∩ H).card + spokes G H u = bareDegree G u at hCut
+    omega
+  have hOutside : (H \ B).card = 3 := by
+    have h := card_sdiff_add_card_inter H B
+    rw [inter_comm H B, hWidthB, hH] at h
+    omega
+  have hExt : (S.filter (· ∉ B)).card ≤ 2 := by
+    have hSub : S.filter (· ∉ B) ⊆ (H \ B).erase u := by
+      intro x hx
+      have hxS := (mem_filter.mp hx).1
+      have hxB := (mem_filter.mp hx).2
+      have hxu : x ≠ u := fun e => huI (e ▸ (mem_inter.mp hxS).1)
+      exact mem_erase.mpr ⟨hxu, mem_sdiff.mpr ⟨(mem_inter.mp hxS).2, hxB⟩⟩
+    have h := card_le_card hSub
+    rw [card_erase_of_mem (mem_sdiff.mpr ⟨huH, huB⟩), hOutside] at h
+    omega
+  have hEach : ∀ x ∈ S, bareDegree G x ≤ 8 + (if x ∉ B then 1 else 0) := by
+    intro x hx
+    by_cases hxB : x ∈ B
+    · have hux : Bare G u x := (mem_filter.mp hxB).2
+      have hb := rank_twelve_eleven_one_row_grade_le_eight_with_external_high c hH hAlpha hSpokes
+        huH hu11 hu1 hI hqI hqH hqB (mem_inter.mp hx).1 (mem_inter.mp hx).2 hux
+      simp only [not_false_eq_true, not_true_eq_false, hxB, ite_false, add_zero]
+      exact hb
+    · have hb := hGrade x hx hxB
+      simp only [hxB, not_false_eq_true, ite_true]
+      exact hb
+  have hHigh := sum_le_sum hEach
+  rw [sum_add_distrib, sum_const, smul_eq_mul, ← sum_filter] at hHigh
+  simp only [sum_const, smul_eq_mul, mul_one] at hHigh
+  have hLow := sum_le_sum (s := I \ H) (fun x hx => c.lowGrade x (mem_sdiff.mp hx).2)
+  rw [sum_const, smul_eq_mul] at hLow
+  have hCards := card_sdiff_add_card_inter I H
+  change (I \ H).card + S.card = I.card at hCards
+  have hPart := sum_sdiff (f := fun x => bareDegree G x) (show I ∩ H ⊆ I from inter_subset_left)
+  rw [sdiff_inter_self_left] at hPart
+  change (∑ x ∈ I \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hPart
+  have hvI := TwelveHighUpper.omitted_of_positive_low_contacts hI (by omega : 0 < bareContacts G (I \ H) v)
+  have hLocal : OrdinaryLocal G I := retained_contacts_local_of_successor_cap hvH hI (k := 2) (by omega)
+    (fun J hJ hJsize hvJ => thirteen_high_twelve_retained_contacts_le_two c hH hAlpha hSpokes hJ (by omega) hvJ)
+  have hFloor : 74 ≤ effective G I := effective_floor_at_local_eleven c.fourFree c.no14 hI hLocal hI11
+  have hContacts := bareContacts_partition (I := I) (H := H) (G := G) v
+  have hEx := single_le_sum (s := univ \ I) (f := fun x => bareContacts G I x - 2)
+    (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _, hvI⟩)
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
+  change S.card ≤ 6 at hWidth
+  rw [hI11] at hCards
+  omega
+
+open Classical in
+/-- Every width-six eleven retaining five low contacts must select an external
+high of grade at least ten. -/
+theorem rank_twelve_eleven_one_narrow_eleven_forces_external_ten
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSpokes : ∀ z ∈ H, spokes G H z ≤ 7)
+    (huH : u ∈ H) (hu11 : bareDegree G u = 11) (hu1 : spokes G H u = 1)
+    (hvH : v ∈ H) (hI : G.IsIndepSet I) (hI11 : I.card = 11)
+    (hWidth : (I ∩ H).card ≤ 6) (hRet : 5 ≤ bareContacts G (I \ H) v) :
+    ∃ q ∈ I ∩ H, q ∉ bareRow G u ∧ 10 ≤ bareDegree G q := by
+  by_contra! hNone
+  have huI : u ∉ I := rank_twelve_eleven_retaining_five_omits_eleven_one
+    c hH hAlpha hSpokes huH hu1 hvH hI hI11 hRet
+  have hSome : ∃ q ∈ I ∩ H, q ∉ bareRow G u := by
+    by_contra! hn
+    have hSelected : I ∩ H ⊆ bareRow G u := by
+      intro x hx
+      exact hn x hx
+    have hLocal : OrdinaryLocal G I := retained_contacts_local_of_successor_cap hvH hI (k := 2) (by omega)
+      (fun J hJ hJsize hvJ => thirteen_high_twelve_retained_contacts_le_two c hH hAlpha hSpokes hJ (by omega) hvJ)
+    exact rank_twelve_eleven_one_no_local_eleven_width_six_from_row c hH hSpokes hu11 hu1
+      hI hLocal hI11 hWidth hSelected
+  obtain ⟨q, hq, hqB⟩ := hSome
+  have hGrade : ∀ x ∈ I ∩ H, x ∉ bareRow G u → bareDegree G x ≤ 9 := by
+    intro x hx hxB
+    have h := hNone x hx hxB
+    omega
+  exact rank_twelve_eleven_one_no_narrow_eleven_low_external_grades c hH hAlpha hSpokes huH hu11 hu1
+    hvH hI hI11 hWidth huI (mem_inter.mp hq).1 (mem_inter.mp hq).2 hqB hGrade hRet
+
+#print axioms rank_twelve_eleven_one_narrow_eleven_forces_external_ten
+#print axioms rank_twelve_eleven_one_no_narrow_eleven_low_external_grades
 #print axioms rank_twelve_eleven_one_single_external_raw_cap
 #print axioms rank_twelve_eleven_one_no_eleven_width_six_single_external
 #print axioms rank_twelve_eleven_one_row_grade_le_eight_with_external_high
