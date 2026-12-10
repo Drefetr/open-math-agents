@@ -11,7 +11,7 @@ open Classical in
 /-- For any independent set and any valid effective floor, an omitted
  eight-spoke high incurs its retained spokes and every other omitted U high
  incurs at least one shortage. -/
-private theorem noP_marked_budget_core
+theorem noP_marked_budget_with_shortages
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67} {floor : ℕ}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
@@ -21,7 +21,8 @@ private theorem noP_marked_budget_core
     (hFloor : floor ≤ effective G I) :
     let U := H.filter fun y => spokes G H y = 8
     let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
-    floor + U.card + bareContacts G (I \ H) u + δ + bareRemainingExcess G H I u ≤
+    floor + U.card + bareContacts G (I \ H) u + δ + bareRemainingExcess G H I u +
+      (∑ y ∈ (H \ I).erase u, (2 - bareContacts G (I ∩ H) y - (if y ∈ U then 1 else 0))) ≤
       5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card := by
   classical
   let U := H.filter fun y => spokes G H y = 8
@@ -30,23 +31,27 @@ private theorem noP_marked_budget_core
   let Y := (H \ I).erase u
   let d (x : Fin 67) := 7 - spokes G H x
   let D (x : Fin 67) := 8 - spokes G H x
-  have hOsub : O ⊆ Y := by
-    intro y hy
-    obtain ⟨hne, hy⟩ := mem_erase.mp hy
-    exact mem_erase.mpr ⟨hne, mem_sdiff.mpr ⟨(mem_filter.mp (mem_sdiff.mp hy).1).1, (mem_sdiff.mp hy).2⟩⟩
-  have hShort : O.card ≤ ∑ y ∈ Y, (2 - bareContacts G S y) := by
-    calc
-      O.card = ∑ _y ∈ O, (1 : ℕ) := by simp
-      _ ≤ ∑ y ∈ O, (2 - bareContacts G S y) := by
-        apply sum_le_sum
-        intro y hy
-        have hyU := (mem_sdiff.mp (mem_erase.mp hy).2).1
-        have hOne := noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP
-          (mem_filter.mp hyU).1 (mem_filter.mp hyU).2
+  let q (y : Fin 67) := 2 - bareContacts G S y
+  let cut (y : Fin 67) := if y ∈ U then 1 else 0
+  have hO : Y.filter (fun y => y ∈ U) = O := by
+    ext y
+    simp only [Y, O, U, mem_filter, mem_erase, mem_sdiff]
+    tauto
+  have hShort : O.card + (∑ y ∈ Y, (q y - cut y)) = ∑ y ∈ Y, q y := by
+    have hPoint (y : Fin 67) (hy : y ∈ Y) : cut y + (q y - cut y) = q y := by
+      by_cases hyU : y ∈ U
+      · obtain ⟨hyH, hy8⟩ := mem_filter.mp hyU
+        have hOne := noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP hyH hy8
         have hMono : bareContacts G S y ≤ bareContacts G H y :=
           card_le_card (filter_subset_filter _ inter_subset_right)
+        simp only [cut, if_pos hyU, q]
         omega
-      _ ≤ _ := sum_le_sum_of_subset_of_nonneg hOsub (fun _ _ _ => Nat.zero_le _)
+      · simp [cut, hyU]
+    have h := sum_congr rfl hPoint
+    rw [sum_add_distrib] at h
+    unfold cut at h
+    rw [← sum_filter, hO, sum_const, smul_eq_mul, mul_one] at h
+    exact h
   have hDef : (∑ x ∈ S, D x) + (I ∩ U).card = S.card + ∑ x ∈ S, d x := by
     have hEq (x : Fin 67) (hx : x ∈ S) :
         D x + (if x ∈ U then 1 else 0) = 1 + d x := by
@@ -83,8 +88,11 @@ private theorem noP_marked_budget_core
       (∑ y ∈ Y, (2 - bareContacts G S y)) + bareRemainingExcess G H I u ≤
         5 * I.card + S.card + 2 * H.card at hBudget
   rw [hH] at hBudget
+  change floor + bareContacts G (I \ H) u + (∑ x ∈ S, D x) +
+      (∑ y ∈ Y, q y) + bareRemainingExcess G H I u ≤ 5 * I.card + S.card + 26 at hBudget
   change floor + U.card + bareContacts G (I \ H) u + (∑ x ∈ S, d x) +
-    bareRemainingExcess G H I u ≤ 5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card
+    bareRemainingExcess G H I u + (∑ y ∈ Y, (q y - cut y)) ≤
+      5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card
   omega
 
 open Classical in
@@ -103,7 +111,10 @@ theorem noP_marked_eight_spoke_budget
     let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
     floor + U.card + bareContacts G (I \ H) u + δ + bareRemainingExcess G H I u ≤
       5 * I.card + 27 + 2 * (I ∩ U).card := by
-  simpa [hu8] using noP_marked_budget_core hG hNo14 hH hLow hSpokes hAlpha hP hI huH huI hFloor
+  have hm := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes hAlpha hP hI huH huI hFloor
+  simp only [hu8, if_pos] at hm
+  dsimp only
+  omega
 
 open Classical in
 /-- For any independent set and any valid effective floor, a non-eight-spoke
@@ -121,9 +132,13 @@ theorem noP_marked_non_eight_spoke_budget
     let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
     floor + U.card + bareContacts G (I \ H) u + δ + bareRemainingExcess G H I u ≤
       5 * I.card + 26 + 2 * (I ∩ U).card := by
-  simpa [hu8] using noP_marked_budget_core hG hNo14 hH hLow hSpokes hAlpha hP hI huH huI hFloor
+  have hm := noP_marked_budget_with_shortages hG hNo14 hH hLow hSpokes hAlpha hP hI huH huI hFloor
+  simp only [hu8, if_neg, not_false_eq_true, add_zero] at hm
+  dsimp only
+  omega
 
 #print axioms noP_marked_non_eight_spoke_budget
 
 #print axioms noP_marked_eight_spoke_budget
+#print axioms noP_marked_budget_with_shortages
 end Erdos151.Order67.ThirteenHighThirteen
