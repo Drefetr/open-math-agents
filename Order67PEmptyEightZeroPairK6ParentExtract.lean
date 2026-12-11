@@ -211,6 +211,11 @@ theorem zero_pair_nonbare_single_centers_second_terminal_contradiction
     (hK5Excluded : ∀ J : Finset (Fin 67),
       G.IsIndepSet J → OrdinaryLocal G J → A ∈ J → x ∉ J → J.card = 12 →
       (J ∩ H).card = 7 → bareContacts G (J \ H) x = 5 →
+      (∑ y ∈ J ∩ H, (7 - spokes G H y)) + bareRemainingExcess G H J x +
+        (∑ y ∈ (H \ J).erase x,
+          (2 - bareContacts G (J ∩ H) y -
+            (if y ∈ H.filter (fun z => spokes G H z = 8) then 1 else 0))) + 10 ≤
+        2 * (J ∩ H.filter (fun z => spokes G H z = 8)).card →
       (J ∩ H.filter (fun z => spokes G H z = 8)).card ≠ 5) :
     False := by
   have hxH : x ∈ H := (mem_filter.mp (show x ∈ H.filter (fun z => spokes G H z = 8) from by
@@ -232,7 +237,7 @@ theorem zero_pair_nonbare_single_centers_second_terminal_contradiction
   obtain ⟨Jx, hJx, hLocalx, hAxJ, hxOmit, hJxCard, hSxCard, hSelectedX, hSlackX⟩ :=
     noP_eight_missed_high_terminal hG hNo14 hH hLow hSpokes hAlpha hP hUcard
       hxH hx8 hAH hMiss
-  have hK5x := hK5Excluded Jx hJx hLocalx hAxJ hxOmit hJxCard hSxCard hSelectedX
+  have hK5x := hK5Excluded Jx hJx hLocalx hAxJ hxOmit hJxCard hSxCard hSelectedX hSlackX
   have hK6x := zero_pair_parent_missed_high_terminal_has_six_hubs
     hUcard hxH hx8 haH ha8 hAx hAa hxa hAH hAoutside
     ⟨hJx, hLocalx, hAxJ, hxOmit, hJxCard, hSxCard, hSelectedX, hSlackX⟩ hK5x

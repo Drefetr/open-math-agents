@@ -166,13 +166,13 @@ theorem rank_eleven_ten_six_pure
   exact thirteen_high_eleven_no_maximum_six_low_spokes c hH hAlpha huH hI hI11 hWidth hRet hTotal
 
 open Classical in
-theorem rank_eleven_four_eights_no_local_ten_three_highs_seven_retained
+theorem rank_eleven_two_or_more_eights_no_local_ten_three_highs_seven_retained
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (huH : u ∈ H) (hu8 : spokes G H u = 8) (hI : G.IsIndepSet I) (hI10 : I.card = 10)
     (hLocal : OrdinaryLocal G I)
     (hWidth : (I ∩ H).card ≤ 3) (hRet : 7 ≤ bareContacts G (I \ H) u)
-    (hMany : 4 ≤ (H.filter fun y => spokes G H y = 8).card) : False := by
+    (hMany : 2 ≤ (H.filter fun y => spokes G H y = 8).card) : False := by
   classical
   let U := H.filter fun y => spokes G H y = 8
   let S := I ∩ H
@@ -242,16 +242,16 @@ theorem rank_eleven_four_eights_no_local_ten_three_highs_seven_retained
   have hMark := rank_eleven_marked_budget_with_shortages c hH hAlpha hI huH huI hFloor
   simp only [hu8, if_pos] at hMark
   change 63 + U.card + bareContacts G (I \ H) u + δ + _ + _ ≤ 5 * I.card + 26 + 1 + 2 * k at hMark
-  change 4 ≤ U.card at hMany
+  change 2 ≤ U.card at hMany
   omega
 
 open Classical in
-/-- At four or more eight-spoke highs, a high missing the spokes of u is
+/-- At two or more eight-spoke highs, a high missing the spokes of u is
 retained in a maximum eleven-set with five highs and six retained spokes. -/
-theorem rank_eleven_four_eights_missed_high_terminal
+theorem rank_eleven_two_or_more_eights_missed_high_terminal
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u v : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
-    (hMany : 4 ≤ (H.filter fun y => spokes G H y = 8).card)
+    (hMany : 2 ≤ (H.filter fun y => spokes G H y = 8).card)
     (huH : u ∈ H) (hu8 : spokes G H u = 8) (hvH : v ∈ H) (hvu : v ≠ u)
     (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
     ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ J.card = 11 ∧ v ∈ J ∧
@@ -305,7 +305,7 @@ theorem rank_eleven_four_eights_missed_high_terminal
   have hKWidth := enlargement_chain_high_count (H := H) hChain1
   have hKRet : 7 ≤ bareContacts G (K \ H) u := by omega
   have hKNot : ¬ OrdinaryLocal G K := fun hLocal =>
-    rank_eleven_four_eights_no_local_ten_three_highs_seven_retained c hH hAlpha huH hu8 hK hK10 hLocal
+    rank_eleven_two_or_more_eights_no_local_ten_three_highs_seven_retained c hH hAlpha huH hu8 hK hK10 hLocal
       (by omega) hKRet hMany
   obtain ⟨J, hJ, hStep2⟩ := exists_ordinary_enlargement_step hK hKNot
   have hJ11 : J.card = 11 := by rw [hStep2.size, hK10]
@@ -328,6 +328,30 @@ theorem rank_eleven_four_eights_missed_high_terminal
     change bareContacts G (J \ H) u ≤ (J \ H).card at h
     omega
   exact ⟨J, hJ, hJ11, hvJ, hFive, by omega⟩
+
+open Classical in
+
+theorem rank_eleven_four_eights_no_local_ten_three_highs_seven_retained
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (huH : u ∈ H) (hu8 : spokes G H u = 8) (hI : G.IsIndepSet I) (hI10 : I.card = 10)
+    (hLocal : OrdinaryLocal G I)
+    (hWidth : (I ∩ H).card ≤ 3) (hRet : 7 ≤ bareContacts G (I \ H) u)
+    (hMany : 4 ≤ (H.filter fun y => spokes G H y = 8).card) : False := by
+  exact rank_eleven_two_or_more_eights_no_local_ten_three_highs_seven_retained
+    c hH hAlpha huH hu8 hI hI10 hLocal hWidth hRet (by omega)
+
+open Classical in
+theorem rank_eleven_four_eights_missed_high_terminal
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hMany : 4 ≤ (H.filter fun y => spokes G H y = 8).card)
+    (huH : u ∈ H) (hu8 : spokes G H u = 8) (hvH : v ∈ H) (hvu : v ≠ u)
+    (hMiss : ∀ x ∈ (lows H).filter (Bare G u), ¬ G.Adj v x) :
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ J.card = 11 ∧ v ∈ J ∧
+      (J ∩ H).card = 5 ∧ bareContacts G (J \ H) u = 6 := by
+  exact rank_eleven_two_or_more_eights_missed_high_terminal
+    c hH hAlpha (by omega) huH hu8 hvH hvu hMiss
 
 open Classical in
 theorem rank_eleven_five_eights_no_local_ten_three_highs_seven_retained
