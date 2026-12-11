@@ -1,7 +1,7 @@
 import Order67ThirteenHighElevenOneSmallContacts
 import Order67ThirteenHighElevenOneTenSixRows
 
-/-! The residual highs for a two-spoke grade-eleven star. -/
+/-! The residual highs for a small-spoke grade-eleven star. -/
 namespace Erdos151.Order67
 open Finset SimpleGraph
 open ElevenHighThirteen (spokes effective)
@@ -12,7 +12,7 @@ theorem rank_eleven_one_eight_small_W_high_contact_bound
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {p x : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hOne : (isolates G H).card = 1) (hp : p ∈ H) (hp11 : bareDegree G p = 11)
-    (hp2 : spokes G H p = 2)
+    (hpSmall : spokes G H p ≤ 2)
     (hNoA : ∀ v ∈ H.filter (Bare G p), ¬
       (bareDegree G v = 9 ∧ spokes G H v = 7))
     (hxW : x ∈ (H \ insert p (isolates G H)) \ H.filter (Bare G p)) :
@@ -72,24 +72,21 @@ theorem rank_eleven_one_eight_small_W_high_contact_bound
           · exact mem_sdiff.mpr ⟨hyH, fun h => (mem_insert.mp h).elim hyP hyU⟩
         have hyW' : y ∈ W := mem_sdiff.mpr ⟨hyX, hyS⟩
         exact (hyW hyW').elim
-  have hDcard : D.card ≤ 3 := by
+  have hDcard : D.card ≤ 5 - spokes G H p := by
     have hPart := card_sdiff_add_card_inter S L
     have hLsubset : L ⊆ S := hLsub
     have hIntersect : S ∩ L = L := inter_eq_right.mpr hLsubset
     rw [hIntersect] at hPart
     change D.card + L.card = S.card at hPart
-    have hScard' : S.card = 9 := by
-      change S.card + spokes G H p = 11 at hScard
-      rw [hp2] at hScard
-      omega
-    rw [hScard'] at hPart
+    change S.card + spokes G H p = 11 at hScard
     omega
-  have hWcard' : W.card = 2 := by
+  have hWcard' : W.card = spokes G H p := by
     change W.card = spokes G H p at hWcard
-    rw [hp2] at hWcard
     exact hWcard
-  have hEraseCard : (W.erase x).card = 1 := by
+  have hEraseCard : (W.erase x).card + 1 = spokes G H p := by
+    have hWpos : 0 < W.card := card_pos.mpr ⟨x, hxW⟩
     rw [card_erase_of_mem hxW, hWcard']
+    omega
   have hCard := (card_le_card hSubset).trans (card_union_le D (W.erase x))
   have hBound : bareContacts G H x ≤ 4 := by
     change (H.filter (Bare G x)).card ≤ 4
@@ -105,13 +102,13 @@ theorem rank_eleven_one_eight_small_W_grade_ten_cap
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {p : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hOne : (isolates G H).card = 1) (hp : p ∈ H) (hp11 : bareDegree G p = 11)
-    (hp2 : spokes G H p = 2)
+    (hpSmall : spokes G H p ≤ 2)
     (hNoA : ∀ v ∈ H.filter (Bare G p), ¬
       (bareDegree G v = 9 ∧ spokes G H v = 7)) :
     ∀ x ∈ (H \ insert p (isolates G H)) \ H.filter (Bare G p), bareDegree G x ≤ 10 := by
   intro x hxW
   obtain ⟨_, _, _, _, _, hContacts⟩ :=
-    rank_eleven_one_eight_small_W_high_contact_bound c hH hAlpha hOne hp hp11 hp2 hNoA hxW
+    rank_eleven_one_eight_small_W_high_contact_bound c hH hAlpha hOne hp hp11 hpSmall hNoA hxW
   have hxH : x ∈ H := (mem_sdiff.mp (mem_sdiff.mp hxW).1).1
   obtain ⟨hCut, hCutEq⟩ := ManyHigh.bare_row_cut (G := G) (H := H) x
   rw [hCutEq] at hCut
@@ -130,16 +127,16 @@ theorem rank_eleven_one_eight_small_W_grade_cap
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {p : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hOne : (isolates G H).card = 1) (hp : p ∈ H) (hp11 : bareDegree G p = 11)
-    (hp2 : spokes G H p = 2)
+    (hpSmall : spokes G H p ≤ 2)
     (hNoA : ∀ v ∈ H.filter (Bare G p), ¬
       (bareDegree G v = 9 ∧ spokes G H v = 7)) :
     ∀ x ∈ (H \ insert p (isolates G H)) \ H.filter (Bare G p), bareDegree G x ≤ 9 := by
   intro x hxW
-  have hWcap := rank_eleven_one_eight_small_W_grade_ten_cap c hH hAlpha hOne hp hp11 hp2 hNoA x hxW
+  have hWcap := rank_eleven_one_eight_small_W_grade_ten_cap c hH hAlpha hOne hp hp11 hpSmall hNoA x hxW
   by_contra hNot
   have hx10 : bareDegree G x = 10 := by omega
   obtain ⟨L, hLsub, hLcard, hLproperties, hHighSub, hContacts⟩ :=
-    rank_eleven_one_eight_small_W_high_contact_bound c hH hAlpha hOne hp hp11 hp2 hNoA hxW
+    rank_eleven_one_eight_small_W_high_contact_bound c hH hAlpha hOne hp hp11 hpSmall hNoA hxW
   let U := isolates G H
   let S := H.filter (Bare G p)
   let W := (H \ insert p U) \ S
@@ -202,13 +199,15 @@ theorem rank_eleven_one_eight_small_W_grade_cap
       have h := card_le_card (show hR ⊆ W.erase x by
         dsimp [hR]
         exact inter_subset_right)
-      have hWcard : W.card = 2 := by
+      have hWpos : 0 < W.card := card_pos.mpr ⟨x, hxW⟩
+      have hWcard : W.card = spokes G H p := by
         obtain ⟨_, _, _, hCard, _, _⟩ :=
           rank_eleven_one_eight_grade_eleven_high_split c hH hAlpha hOne hp hp11
         change W.card = spokes G H p at hCard
-        rw [hp2] at hCard
         exact hCard
-      have hErase : (W.erase x).card = 1 := by rw [card_erase_of_mem hxW, hWcard]
+      have hErase : (W.erase x).card + 1 = spokes G H p := by
+        rw [card_erase_of_mem hxW, hWcard]
+        omega
       omega
     have hInter : hQ ∩ (W.erase x) = hR := by simpa [hR]
     let hZ := hQ \ hR
@@ -231,7 +230,7 @@ theorem rank_eleven_one_eight_small_W_grade_cap
     have hRsum : (∑ y ∈ hR, bareDegree G y) ≤ 10 * hR.card := by
       have h := sum_le_sum (s := hR) (fun y hy => by
         have hyP : y ∈ W.erase x := by simpa [hR] using (mem_inter.mp hy).2
-        exact rank_eleven_one_eight_small_W_grade_ten_cap c hH hAlpha hOne hp hp11 hp2 hNoA
+        exact rank_eleven_one_eight_small_W_grade_ten_cap c hH hAlpha hOne hp hp11 hpSmall hNoA
           y (mem_of_mem_erase hyP))
       simpa [Nat.mul_comm] using h
     have hZsubset : hZ ⊆ D := by
@@ -287,11 +286,10 @@ theorem rank_eleven_one_eight_small_W_grade_cap
       obtain ⟨hyJH, hyType⟩ := mem_filter.mp hy
       exact hAllTen y (mem_inter.mp hyJH).2 hyType.1
     have hCardThree := hThree
-    have hWcard : W.card = 2 := by
+    have hWcard : W.card = spokes G H p := by
       obtain ⟨_, _, _, hCard, _, _⟩ :=
         rank_eleven_one_eight_grade_eleven_high_split c hH hAlpha hOne hp hp11
       change W.card = spokes G H p at hCard
-      rw [hp2] at hCard
       exact hCard
     have hImpossible := card_le_card hPsubset
     omega
