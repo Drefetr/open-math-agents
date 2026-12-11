@@ -535,3 +535,7 @@ Fresh exact-type audit AuditOneIsolateFinal.lean passed for rank_eleven_one_eigh
 ### Rank 12 with ten type-(9,7) highs
 
 Terra verified rank_twelve_no_eight_ten_a_adjacent_tens_impossible. Two adjacent grade-ten highs force the third high outside A to touch a grade-ten high and an A high. The A high has at least four exclusive lows and touches no grade-ten high, which adds a term to the saturated exclusive-low budget 44 and yields a contradiction. Only propext, Classical.choice and Quot.sound occur transitively. Two nonadjacent grade-ten highs and the single grade-ten case remain under investigation.
+
+### Rank 10 local Y and rank 11 unique four-spoke hub
+
+Luna checked two arithmetic-to-graph support declarations in Order67ThirteenHighTenLunaSelectedCenter.lean. A four-high set with grades eight or nine, sum at least 34, and at most two grade-nine vertices has exactly two of each. Under the stated purity and ordinary-budget hypotheses its grade-eight vertices have ordinary degree at least eleven. The local Y terminal constructor and derivation of these premises remain open. The rank 11 unique grade-eleven four-spoke hub branch now has a checked saturated successor off the hub and a checked capped-column surplus lemma in ZeroUniqueFourTerminal and ZeroUniqueFourColumns. Both report only standard axioms and the unique-hub contradiction remains open.
