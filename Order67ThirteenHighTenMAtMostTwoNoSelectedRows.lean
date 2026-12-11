@@ -31,8 +31,11 @@ theorem thirteen_ten_mle2_no_selected_two_mark_row_totals
       (∀ z ∈ H.filter (fun x => spokes G H x = 7),
         bareContacts G (K ∩ H) z ≤ 1) ∧
       14 ≤ ∑ x ∈ K ∩ H, bareContacts G H x ∧
-      (∑ x ∈ K ∩ H, bareContacts G H x) ≤ 15 := by
+      (∑ x ∈ K ∩ H, bareContacts G H x) ≤ 15 ∧
+      12 ≤ ∑ z ∈ (H \ K) \ (H.filter (fun x => spokes G H x = 7)),
+        bareContacts G (K ∩ H) z := by
   let T := K ∩ H
+  let M := H.filter (fun x => spokes G H x = 7)
   obtain ⟨w,hw,hwb,hOther,hMarkContacts,hDeltaLo,hDeltaHi⟩ :=
     thirteen_ten_mle2_no_selected_two_mark_profile
       hG hNo14 hAlpha hLow hB hH hSpokes hK hK10 hv hv6 hWidth hKeep hSum hNoSel hm
@@ -126,7 +129,51 @@ theorem thirteen_ten_mle2_no_selected_two_mark_row_totals
       omega
     · have : (∑ x ∈ T, bareContacts G H x) = 15 := by omega
       omega
-  exact ⟨w,hw,hwb,hOther,hSpokeFiveSix,hWContact,hOtherContact,hMarkContacts,hTotal⟩
+  have hMsub : M ⊆ H \ K := by
+    intro z hz
+    have hzH := (mem_filter.mp hz).1
+    have hz7 := (mem_filter.mp hz).2
+    have hzK : z ∉ K := by
+      intro hzKin
+      exact hNoSel z (mem_inter.mpr ⟨hzKin,hzH⟩) hz7
+    exact mem_sdiff.mpr ⟨hzH,hzK⟩
+  have hSameRows : (∑ x ∈ T, bareContacts G (H \ K) x) =
+      (∑ x ∈ T, bareContacts G H x) := by
+    apply sum_congr rfl
+    intro x hx
+    have hxK := (mem_inter.mp hx).1
+    have hFilter : H.filter (Bare G x) = (H \ K).filter (Bare G x) := by
+      ext y
+      simp only [mem_filter, mem_sdiff]
+      constructor
+      · rintro ⟨hyH,hxy⟩
+        refine ⟨⟨hyH,?_⟩,hxy⟩
+        intro hyK
+        have hne : x ≠ y := hxy.1.ne
+        exact hK hxK hyK hne hxy.1
+      · rintro ⟨⟨hyH,_⟩,hxy⟩
+        exact ⟨hyH,hxy⟩
+    simp [bareContacts,hFilter]
+  have hSwap := sum_bareContacts_comm (G := G) T (H \ K)
+  have hTotalOutside : 14 ≤ ∑ z ∈ H \ K, bareContacts G T z := by
+    calc
+      _ ≤ ∑ x ∈ T, bareContacts G H x := hTotal.1
+      _ = ∑ x ∈ T, bareContacts G (H \ K) x := hSameRows.symm
+      _ = _ := hSwap
+  have hMsum : (∑ z ∈ M, bareContacts G T z) ≤ 2 := by
+    calc
+      _ ≤ ∑ _ ∈ M, (1 : ℕ) := sum_le_sum (by
+        intro z hz
+        exact hMarkContacts z hz)
+      _ = M.card := by simp
+      _ = 2 := by simpa [M] using hm
+  have hSplitRows := sum_sdiff (f := fun z => bareContacts G T z) hMsub
+  change (∑ z ∈ (H \ K) \ M, bareContacts G T z) +
+      (∑ z ∈ M, bareContacts G T z) =
+        ∑ z ∈ H \ K, bareContacts G T z at hSplitRows
+  have hResidual : 12 ≤ ∑ z ∈ (H \ K) \ M, bareContacts G T z := by omega
+  exact ⟨w,hw,hwb,hOther,hSpokeFiveSix,hWContact,hOtherContact,hMarkContacts,hTotal.1,hTotal.2,
+    hResidual⟩
 
 #print axioms thirteen_ten_mle2_no_selected_two_mark_row_totals
 
