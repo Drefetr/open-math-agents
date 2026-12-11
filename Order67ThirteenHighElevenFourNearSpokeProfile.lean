@@ -28,6 +28,7 @@ theorem rank_eleven_four_near_spoke_profile
       (∀ x ∈ S, x ∉ U →
         (bareDegree G x = 10 → spokes G H x = 4) ∧
         (bareDegree G x = 9 → spokes G H x = 6)) ∧
+      (∀ x ∈ S, x ∉ U → bareDegree G x = 10 ∨ bareDegree G x = 9) ∧
       (∀ x ∈ (H \ J).erase u, x ∉ U → 2 ≤ bareContacts G S x) := by
   classical
   intro U S
@@ -300,7 +301,44 @@ theorem rank_eleven_four_near_spoke_profile
   have hSV3 : (S ∩ U).card = 3 := by rw [hSU]; exact hV3
   have hp' : (S.filter fun x => bareDegree G x = 10).card = 1 := by simpa [p] using hp
   have hq' : (S.filter fun x => bareDegree G x = 9).card = 2 := by simpa [q] using hq
-  exact ⟨hSV3,hX3,hp',hq',hRows.1,hRows.2,hOmittedContact⟩
+  have hPsub : S.filter (fun x => bareDegree G x = 10) ⊆ S \ U := by
+    intro x hx
+    have hxS := (mem_filter.mp hx).1
+    have hxNotU : x ∉ U := by
+      intro hxU
+      have hx8 := hRows.1 x hxS hxU
+      have hx10 := (mem_filter.mp hx).2
+      omega
+    exact mem_sdiff.mpr ⟨hxS,hxNotU⟩
+  have hQsub : S.filter (fun x => bareDegree G x = 9) ⊆ S \ U := by
+    intro x hx
+    have hxS := (mem_filter.mp hx).1
+    have hxNotU : x ∉ U := by
+      intro hxU
+      have hx8 := hRows.1 x hxS hxU
+      have hx9 := (mem_filter.mp hx).2
+      omega
+    exact mem_sdiff.mpr ⟨hxS,hxNotU⟩
+  have hPQdisj : Disjoint (S.filter (fun x => bareDegree G x = 10))
+      (S.filter (fun x => bareDegree G x = 9)) := by
+    refine disjoint_left.mpr ?_
+    intro x hxP hxQ
+    have h10 := (mem_filter.mp hxP).2
+    have h9 := (mem_filter.mp hxQ).2
+    omega
+  have hClassUnion :
+      (S.filter (fun x => bareDegree G x = 10)) ∪
+        (S.filter (fun x => bareDegree G x = 9)) = S \ U := by
+    apply eq_of_subset_of_card_le (Finset.union_subset hPsub hQsub)
+    rw [card_union_of_disjoint hPQdisj, hp', hq', hX3]
+  have hClass (x : Fin 67) (hx : x ∈ S) (hxU : x ∉ U) :
+      bareDegree G x = 10 ∨ bareDegree G x = 9 := by
+    have hxUnion : x ∈ S \ U := mem_sdiff.mpr ⟨hx,hxU⟩
+    rw [← hClassUnion] at hxUnion
+    rcases mem_union.mp hxUnion with hxP | hxQ
+    · exact Or.inl (mem_filter.mp hxP).2
+    · exact Or.inr (mem_filter.mp hxQ).2
+  exact ⟨hSV3,hX3,hp',hq',hRows.1,hRows.2,hClass,hOmittedContact⟩
 
 #print axioms rank_eleven_four_near_spoke_profile
 
