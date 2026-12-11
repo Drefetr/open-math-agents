@@ -12,6 +12,28 @@ open Erdos151.Order67.ManyHigh (bareRow)
 noncomputable section
 variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
 
+private theorem bareContacts_low_high_split (I : Finset (Fin 67)) (z : Fin 67) :
+    bareContacts G I z = bareContacts G (I \ H) z + bareContacts G (I ∩ H) z := by
+  classical
+  let L := (I \ H).filter (Bare G z)
+  let U := (I ∩ H).filter (Bare G z)
+  have hUnion : L ∪ U = I.filter (Bare G z) := by
+    ext x
+    simp only [Finset.mem_union, L, U, Finset.mem_filter,
+      Finset.mem_sdiff, Finset.mem_inter]
+    constructor
+    · rintro (⟨⟨hxI, _⟩, hBare⟩ | ⟨⟨hxI, _⟩, hBare⟩) <;> exact ⟨hxI, hBare⟩
+    · rintro ⟨hxI, hBare⟩
+      by_cases hxH : x ∈ H
+      · exact Or.inr ⟨⟨hxI, hxH⟩, hBare⟩
+      · exact Or.inl ⟨⟨hxI, hxH⟩, hBare⟩
+  have hDisjoint : Disjoint L U := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    exact (mem_sdiff.mp (mem_filter.mp hx).1).2 (mem_inter.mp (mem_filter.mp hy).1).2
+  unfold bareContacts
+  rw [← hUnion, card_union_of_disjoint hDisjoint]
+
 open Classical in
 theorem thirteen_ten_mle2_no_selected_pinned_second_terminal
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
@@ -31,18 +53,27 @@ theorem thirteen_ten_mle2_no_selected_pinned_second_terminal
         EnlargementChain (bareRow G z) J m ∧
         ((m = 1 ∨ m = 2) ∧ 8 - m ≤ bareContacts G J z ∧
           7 - m ≤ bareContacts G (J \ H) z ∧
-          (w ∈ J ∨ (J ∩ H).card ≤ 2 * m)) := by
+          (w ∈ J ∨ (J ∩ H).card ≤ 2 * m) ∧
+          (spokes G H w = 5 ∨ spokes G H w = 6) ∧
+          (w ∈ J → 7 - m ≤ bareContacts G (J \ H) z) ∧
+          (w ∉ J → 8 - m ≤ bareContacts G (J \ H) z)) := by
   obtain ⟨z, hzM, w, hwT, hz8, hzw, hw8⟩ :=
     thirteen_ten_mle2_no_selected_mark_mate_pinned
       hG hNo14 hAlpha hLow hB hH hSpokes hK hK10 hv hv6 hWidth hKeep hSum hNoSel hm
   have hzH := (mem_filter.mp hzM).1
   have hz7 := (mem_filter.mp hzM).2
+  have hwSpoke : spokes G H w = 5 ∨ spokes G H w = 6 := by
+    obtain ⟨_, _, _, _, hFiveSix, _, _, _, _, _, _⟩ :=
+      thirteen_ten_mle2_no_selected_two_mark_row_totals
+        hG hNo14 hAlpha hLow hB hH hSpokes hK hK10 hv hv6 hWidth hKeep hSum hNoSel hm
+    exact hFiveSix w hwT
   obtain ⟨J, m, hJ, hLocal, hChain, hmCase, hARetain, hCRetain, hWidthJ⟩ :=
     thirteen_ten_seven_spoke_grade_eight_second_terminal
       hG hNo14 hAlpha hLow hzH hz7 hz8
   by_cases hwJ : w ∈ J
   · exact ⟨z, hzM, w, hwT, J, m, hz8, hzw, hw8, hJ, hLocal, hChain,
-      hmCase, hARetain, hCRetain, Or.inl hwJ⟩
+      hmCase, hARetain, hCRetain, Or.inl hwJ, hwSpoke,
+      (fun _ => hCRetain), (fun h => (h.elim hwJ))⟩
   · let A := bareRow G z
     have hAHigh : (A ∩ H).card = 1 := by
       have hCut := bare_grade_spoke_split (G := G) (H := H) z
@@ -75,8 +106,28 @@ theorem thirteen_ten_mle2_no_selected_pinned_second_terminal
       exact mem_sdiff.mpr ⟨hxJ, hxA⟩
     have hWidthDrop : (J ∩ H).card ≤ 2 * m :=
       (card_le_card hSub).trans hAdded
+    have hNoHighContact : bareContacts G (J ∩ H) z = 0 := by
+      have hEmpty : (J ∩ H).filter (Bare G z) = ∅ := by
+        ext x
+        constructor
+        · intro hx
+          have hxJ := (mem_inter.mp (mem_filter.mp hx).1).1
+          have hxH := (mem_inter.mp (mem_filter.mp hx).1).2
+          have hxA : x ∈ A := mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hx).2⟩
+          have hxPair : x ∈ A ∩ H := mem_inter.mpr ⟨hxA, hxH⟩
+          have hxa : x = a := by simpa [hAeq] using hxPair
+          have hwIn : w ∈ J := by simpa [hxa, hwa] using hxJ
+          exact (hwJ hwIn).elim
+        · intro hx
+          exact False.elim (by simpa using hx)
+      simpa [bareContacts] using hEmpty
+    have hLowStrong : 8 - m ≤ bareContacts G (J \ H) z := by
+      have hSplit := bareContacts_low_high_split (G := G) (H := H) J z
+      rw [hNoHighContact, add_zero] at hSplit
+      omega
     exact ⟨z, hzM, w, hwT, J, m, hz8, hzw, hw8, hJ, hLocal, hChain,
-      hmCase, hARetain, hCRetain, Or.inr hWidthDrop⟩
+      hmCase, hARetain, hCRetain, Or.inr hWidthDrop, hwSpoke,
+      (fun h => hCRetain), (fun _ => hLowStrong)⟩
 
 #print axioms thirteen_ten_mle2_no_selected_pinned_second_terminal
 
