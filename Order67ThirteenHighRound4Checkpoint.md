@@ -87,3 +87,13 @@ The audited cached `Mod.lean` build passed with 110 transitive axiom reports, al
 - `rank_eleven_all_old_any_two_cut_vertices_have_grade_nine` places a grade-nine vertex in each pair of the three matched cut vertices. Each pair shares an old high spoke and the result applies the genuine local-ten support at that spoke. Rank ten work continues on the omitted mark and old low contacts in the selected-mate chain.
 
 The cached `Mod.lean` build passed with 114 transitive axiom reports, all using only `propext`, `Classical.choice` and `Quot.sound`. The isolated source rebuild has completed support-screen replay A and continues with replay B in the twelve-high dependencies.
+
+## Completion of the count-eight pair branch
+
+- `rank_twelve_no_p_eight_no_pairs` rules out every bare pair among the eight eight-spoke highs. The final one-pair profile had two doubles, two singles and one inactive center. Four actual mixed probes constrain which of eight required highs each discarded low can meet. The kernel-checked finite mask bound shows that three discarded lows cannot cover the eight highs.
+- `rank_twelve_no_p_eight_four_stars_impossible` rules out the four-double-star profile at zero pairs. The only remaining count-eight leaf sizes are `2,2,2,1,1`. A subsequent local check rules out that profile when the two single centers lack a bare edge. The bare-edge case is in progress.
+- With independence twelve, no eight-spoke high, no `(9,7)` high and the exact width-eleven four-spoke support with `z ≤ 4`, `rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_nine_impossible` excludes an ordinary-local nine-set retaining six low bare neighbors of a selected `(8,7)` vertex. The raw sum is too small whether the original grade-ten hub is retained or omitted.
+- With independence eleven and the all-old pure `(9,6)` row, `rank_eleven_all_old_grade_nine_cut_vertex_contacts_holder` requires a bare contact from each grade-nine matched cut vertex to one of the six private holders.
+- With independence ten, `thirteen_ten_deficient_mate_mark_one_low_swap_profile_round4` constructs an actual width-six maximum independent successor from the deficient-mate row when the omitted pure `(8,7)` mark has exactly one old-low contact. The successor has raw grade sum 72 and exactly seven root contacts. If the mark's unique bare high neighbor is different from the old mate, it becomes a three-contact omitted high and the remaining excess outside it and the root is at most three.
+
+The cached `Mod.lean` build passed with 119 transitive axiom reports, all using only `propext`, `Classical.choice` and `Quot.sound`. The source-only rebuild has entered support-screen replay E.

@@ -282,9 +282,9 @@ theorem rank_eleven_all_old_grade_nine_cut_vertex_contacts_holder
     by_cases hxd : x = d
     · subst x
       exact hxBare.1.ne rfl
-      · have hdx : d ≠ x := fun he => hxd he.symm
-        obtain ⟨s,hs,hds,hxs⟩ := rank_eleven_all_old_two_cut_vertices_share_spoke
-          (d₁ := d) (d₂ := x) c hH hAlpha hSp hGrade hu hu9 hu6 hPure hAllSix hdx hdD hx
+    · have hdx : d ≠ x := fun he => hxd he.symm
+      obtain ⟨s,hs,hds,hxs⟩ := rank_eleven_all_old_two_cut_vertices_share_spoke
+        (d₁ := d) (d₂ := x) c hH hAlpha hSp hGrade hu hu9 hu6 hPure hAllSix hdx hdD hx
       rcases hxBare with ⟨_,hNo⟩
       exact hNo ⟨s,hds.1,hxs.1⟩
   have huNotBare : ¬ Bare G d u := by
