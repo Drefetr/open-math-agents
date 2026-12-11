@@ -555,3 +555,7 @@ Six-spoke modules now verify the retained maximum-eleven cost 4r + (total bare c
 ### Original-graph integration
 
 Order67AtMostThirteenHighReduction now imports the unconditional independence-thirteen exclusion and supplies safe_fourteen_at_thirteen_cutoff_of_middle_rank_exclusions and transversal_at_thirteen_cutoff_of_middle_rank_exclusions. Both compile and report only propext, Classical.choice and Quot.sound in their transitive proof dependencies. The remaining original-graph exclusion input consists exactly of ranks ten, eleven and twelve. AuditResidualProgress also freshly checked the exact types of the rank-eleven grade lower bound and rank-twelve unique grade-ten condition at ten A.
+
+### Rank 12 unique grade-ten high and ten A, external pair
+
+Terra verified that the two remaining highs outside A and the unique grade-ten hub have no bare neighbors in A. An active external high could only have type (8,7) or (9,6), since active (9,5) is excluded. Degree parity forbids two active external highs. If either is inactive, the marked terminal profiles force the other inactive as well. The next remaining case is the interaction of this inactive pair with the ten A highs and the grade-ten hub's low spokes. The supporting modules report standard axioms only.
