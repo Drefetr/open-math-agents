@@ -543,3 +543,7 @@ Luna checked two arithmetic-to-graph support declarations in Order67ThirteenHigh
 ### Rank 12 unique grade-ten high with ten type-(9,7) highs
 
 Terra verified rank_twelve_no_eight_ten_a_unique_grade_ten, excluding both adjacent and nonadjacent pairs of grade-ten highs when ten A vertices exist. The nonadjacent branch forces |Q|≥8 plus the number of grade-ten highs missing the remaining high q. If q meets either grade-ten high it meets A and has at least five low spokes, contradicting the strengthened low budget. If q misses both, the cap 49 fails directly. The next obligation is excluding the unique grade-ten high in this count branch.
+
+### Rank 11 high degree at least nine
+
+The checked rank_eleven_exists_high_grade_at_least_nine eliminates the entire grade-at-most-eight branch. At six spokes, the maximum-eleven ledger produces five pure grade-eight highs, and the weighted private-holder bound contradicts their anchor degrees. At seven spokes, the low row's ordinary incidences leave two nonadjacent highs missing the row, giving a forbidden width-two independent nine-set. The same checkpoint verifies the six-spoke maximum-eleven marked budget, locality and purity at grade ten, purity of (9,6) under the pointwise cap grade ≤ 9 + (6 - spokes), and locality of a ten successor from a grade-nine row with at least four low spokes. These support declarations all report propext, Classical.choice and Quot.sound only. The remaining rank-eleven branches have maximum grade nine, ten, or eleven and at most eleven type-(9,7) highs.
