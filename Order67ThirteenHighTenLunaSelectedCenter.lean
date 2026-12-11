@@ -1,5 +1,8 @@
 import Mathlib
 import Order67BareEdges
+import Order67ThirteenHighTenInitial
+import Order67TwelveHighUpperInitial
+import Order67NineAnchorVerifiedFloor
 
 /-! Finite low-count split for the four high spokes of a local `(9,5)` center.
 
@@ -12,7 +15,83 @@ namespace Erdos151.Order67.ElevenHighThirteen
 
 open Finset
 
-/-! The next lemma formalizes the first grade-count consequence at a local
+open Erdos151.Order67.ManyHigh (bareRow)
+open Erdos151.Order67.TwelveHighUpper (bare_row_card bare_row_independent)
+open Erdos151.Order67 (bareDegree_sum_eq_effective_add_excess)
+
+private theorem luna_bare_symm {G : SimpleGraph (Fin 67)} {x y : Fin 67}
+    (h : Erdos151.Order67.Bare G x y) : Erdos151.Order67.Bare G y x := by
+  refine ⟨h.1.symm, ?_⟩
+  rintro ⟨z, hzx, hzy⟩
+  exact h.2 ⟨z, hzy, hzx⟩
+
+/- This is the graph-level start of the local-Y branch: the existing rank-ten
+local-nine floor and marked center excess force high spokes of total grade at
+least 34. The witness is the actual bare row of the named `(9,5)` high. -/
+
+open Classical in
+theorem thirteen_ten_local_y_high_spoke_sum_ge_34
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    {y : Fin 67} (hyGrade : bareDegree G y = 9)
+    (hySpokes : spokes G H y = 5)
+    (hLocal : OrdinaryLocal G (bareRow G y)) :
+    ∃ S : Finset (Fin 67), S ⊆ H ∧ S.card = 4 ∧
+      34 ≤ ∑ x ∈ S, bareDegree G x := by
+  let A := bareRow G y
+  let S := A ∩ H
+  have hAcard : A.card = 9 := (bare_row_card y).trans hyGrade
+  have hAind : G.IsIndepSet A := bare_row_independent y
+  have hCenterAbsent : y ∉ A := by
+    intro hyA
+    exact (Finset.mem_filter.mp hyA).2.1.ne rfl
+  have hCenterContacts : bareContacts G A y = 9 := by
+    have hFilter : A.filter (Erdos151.Order67.Bare G y) = A := by
+      apply filter_eq_self.mpr
+      intro x hx
+      exact (mem_filter.mp hx).2
+    change (A.filter (Erdos151.Order67.Bare G y)).card = 9
+    rw [hFilter, hAcard]
+  have hFloor : 52 ≤
+      (∑ z ∈ univ \ A, min (bareContacts G A z) 2) :=
+    Erdos151.Order67.effective_floor_at_local_nine hG hNo14 hAind hLocal hAcard
+  have hRaw := bareDegree_sum_eq_effective_add_excess hAind
+  have hCenterExcess :
+      7 ≤ ∑ z ∈ univ \ A, (bareContacts G A z - 2) := by
+    have hOne := single_le_sum (s := univ \ A)
+      (f := fun z => bareContacts G A z - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ y, hCenterAbsent⟩)
+    rw [hCenterContacts] at hOne
+    exact hOne
+  have hRawLower : 59 ≤ ∑ x ∈ A, bareDegree G x := by
+    rw [bareDegree_sum_eq_effective_add_excess hAind]
+    omega
+  have hCut := Erdos151.Order67.ManyHigh.bare_row_cut (G := G) (H := H) y
+  have hCut' : S.card + spokes G H y = bareDegree G y := by
+    simpa [S, A] using hCut.1
+  have hScard : S.card = 4 := by
+    rw [hyGrade, hySpokes] at hCut'
+    omega
+  have hLowCard : (A \ H).card = 5 := by
+    have hPart := card_sdiff_add_card_inter A H
+    have hScard' : (A ∩ H).card = 4 := by simpa [S] using hScard
+    rw [hAcard, hScard'] at hPart
+    omega
+  have hLowSum : (∑ x ∈ A \ H, bareDegree G x) ≤ 25 := by
+    have h := sum_le_sum (s := A \ H)
+      (fun x hx => hLow x (mem_sdiff.mp hx).2)
+    simpa [Nat.mul_comm, hLowCard] using h
+  have hSplit := sum_sdiff (f := bareDegree G) (show S ⊆ A from inter_subset_left)
+  have hSplit' : (∑ x ∈ A \ H, bareDegree G x) +
+      (∑ x ∈ S, bareDegree G x) = ∑ x ∈ A, bareDegree G x := by
+    simpa [S, sdiff_inter_self_left, add_comm] using hSplit
+  refine ⟨S, inter_subset_right, hScard, ?_⟩
+  omega
+
+#print axioms thirteen_ten_local_y_high_spoke_sum_ge_34
+
+/- The next lemma formalizes the first grade-count consequence at a local
 `Y` center. Its premises make explicit the graph reductions needed upstream:
 the four high spokes, grades in `{8,9}`, their sum floor, and the ordinary
 budget bound of at most two degree-nine spokes. -/
@@ -65,7 +144,7 @@ theorem thirteen_ten_local_y_high_spokes_two_nines
 
 #print axioms thirteen_ten_local_y_high_spokes_two_nines
 
-/-! A second part of the same local-center reduction: once the two grade-nine
+/- A second part of the same local-center reduction: once the two grade-nine
 spokes are pure and the centered ordinary budget is at most nineteen, the two
 grade-eight spokes each have ordinary degree at least eleven. -/
 
@@ -122,6 +201,38 @@ theorem thirteen_ten_local_y_grade_eight_spokes_degree_ge_eleven
   omega
 
 #print axioms thirteen_ten_local_y_grade_eight_spokes_degree_ge_eleven
+
+/- A pure grade-nine subset spends five units per spoke in the centered
+ordinary budget, so there can be at most two such spokes. -/
+
+open Classical in
+theorem thirteen_ten_local_y_grade_nine_count_le_two
+    {G : SimpleGraph (Fin 67)} {S : Finset (Fin 67)}
+    (hPureNine : ∀ x ∈ S, bareDegree G x = 9 → G.degree x = 9)
+    (hBudget :
+      7 + (S.filter (fun x => bareDegree G x = 9)).card +
+        (∑ x ∈ S, (13 - G.degree x)) ≤ 19) :
+    (S.filter (fun x => bareDegree G x = 9)).card ≤ 2 := by
+  classical
+  let N := S.filter (fun x => bareDegree G x = 9)
+  have hNsub : N ⊆ S := filter_subset _ _
+  have hEach : ∀ x ∈ N, 13 - G.degree x = 4 := by
+    intro x hx
+    have hxS := (mem_filter.mp hx).1
+    have hx9 := (mem_filter.mp hx).2
+    rw [hPureNine x hxS hx9]
+  have hNsum : (∑ x ∈ N, (13 - G.degree x)) = 4 * N.card := by
+    rw [sum_congr rfl hEach]
+    simp [Nat.mul_comm]
+  have hSumLower : 4 * N.card ≤ ∑ x ∈ S, (13 - G.degree x) := by
+    rw [← hNsum]
+    exact sum_le_sum_of_subset_of_nonneg hNsub (fun _ _ _ => Nat.zero_le _)
+  change 7 + N.card + (∑ x ∈ S, (13 - G.degree x)) ≤ 19 at hBudget
+  have hBudget' : 7 + N.card + 4 * N.card ≤ 19 := by omega
+  change N.card ≤ 2
+  omega
+
+#print axioms thirteen_ten_local_y_grade_nine_count_le_two
 
 theorem thirteen_ten_selected_center_spoke_low_profiles
     {cp cq ca cb : ℕ}
