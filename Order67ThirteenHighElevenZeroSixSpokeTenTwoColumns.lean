@@ -40,4 +40,19 @@ theorem rank_eleven_six_spoke_ten_two_columns
   exact ⟨hCol,hFew,hK9⟩
 
 #print axioms rank_eleven_six_spoke_ten_two_columns
+
+open Classical in
+theorem rank_eleven_six_spoke_ten_le_two_no_grade_ten_mate
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u v : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 6)
+    (hu : u ∈ H) (hu2 : spokes G H u ≤ 2)
+    (hv : v ∈ H) (hv10 : bareDegree G v = 10) (huv : Bare G u v) : False := by
+  have hvu : Bare G v u := ⟨huv.1.symm,fun ⟨x,hxv,hxu⟩ => huv.2 ⟨x,hxu,hxv⟩⟩
+  have huR : u ∈ bareRow G v ∩ H := mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hvu⟩,hu⟩
+  have hD := rank_eleven_six_spoke_ten_row_deficit c hH hAlpha hSp hv hv10
+  have hU := single_le_sum (f := fun x => 6 - spokes G H x) (fun _ _ => Nat.zero_le _) huR
+  omega
+
+#print axioms rank_eleven_six_spoke_ten_le_two_no_grade_ten_mate
 end Erdos151.Order67
