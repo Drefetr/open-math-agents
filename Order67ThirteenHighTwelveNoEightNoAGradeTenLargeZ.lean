@@ -1074,6 +1074,141 @@ theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_crossing_profile
     exact hRsub (mem_filter.mpr ⟨hxX, hpx⟩)
   exact ⟨hRCard, hKExact, hZExact, hRsub', hYNoBare⟩
 
+open Classical in
+/-- The width-eleven, four-spoke crossing count is between five and six even
+without a bound on the number of selected `(8,7)` vertices. -/
+theorem rank_twelve_no_eight_noA_width_eleven_four_spoke_crossing_bounds_any_z
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hNoA : ∀ v ∈ H, bareDegree G v = 9 → spokes G H v ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hWidth : (I ∩ H).card = 11) (hpH : p ∈ H)
+    (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4) :
+    5 ≤ ((I ∩ H).filter (Bare G p)).card ∧
+      ((I ∩ H).filter (Bare G p)).card ≤ 6 := by
+  let X := I ∩ H
+  let Y := H \ X
+  have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+  have hSelectedGrade := hBudget.2.2 (by simpa [X] using (show 9 ≤ (I ∩ H).card by omega))
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have hb := hSelectedGrade p hpX
+    omega
+  have hpY : p ∈ Y := mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hYCard : Y.card = 2 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hWidth] at h
+    simpa [Y, hH] using h
+  have hHContacts : bareContacts G H p = 6 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hPartition : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    rw [inter_eq_right.mpr (show X ⊆ H from inter_subset_right)] at hPart
+    simpa [Y, X] using hPart
+  have hYAtMostOne : bareContacts G Y p ≤ 1 := by
+    let N := Y.filter (Bare G p)
+    have hNsub : N ⊆ Y.erase p := by
+      intro q hq
+      have hqY := (mem_filter.mp hq).1
+      have hqNe : q ≠ p := by
+        intro h
+        subst q
+        exact G.irrefl (mem_filter.mp hq).2.1
+      exact mem_erase.mpr ⟨hqNe, hqY⟩
+    have hErase : (Y.erase p).card = 1 := by simp [hpY, hYCard]
+    have hCard : N.card ≤ 1 := by
+      calc
+        N.card ≤ (Y.erase p).card := card_le_card hNsub
+        _ = 1 := hErase
+    change (Y.filter (Bare G p)).card ≤ 1
+    simpa [N] using hCard
+  have hCounts : ((I ∩ H).filter (Bare G p)).card = bareContacts G X p := rfl
+  constructor
+  · rw [hCounts]
+    rw [hHContacts] at hPartition
+    omega
+  · rw [hCounts]
+    rw [hHContacts] at hPartition
+    omega
+
+open Classical in
+/-- Every selected `(8,7)` vertex has its sole high bare neighbor among the
+two omitted highs.  Apart from the six crossings available at p, all such
+selected V vertices therefore cross to the other omitted high. -/
+theorem rank_twelve_no_eight_noA_width_eleven_four_spoke_V_crossing_transfer
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hNoA : ∀ v ∈ H, bareDegree G v = 9 → spokes G H v ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hWidth : (I ∩ H).card = 11) (hpH : p ∈ H)
+    (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4) :
+    ∃ q ∈ (H \ (I ∩ H)).erase p,
+      ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)).card ≤
+        ((I ∩ H).filter (Bare G p)).card +
+          bareContacts G ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)) q := by
+  let X := I ∩ H
+  let Y := H \ X
+  let Z := X.filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)
+  let R := X.filter (Bare G p)
+  have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have hb := hBudget.2.2 (by simpa [X] using (show 9 ≤ (I ∩ H).card by omega)) p hpX
+    omega
+  have hpY : p ∈ Y := mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hYCard : Y.card = 2 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hWidth] at h
+    simpa [Y, hH] using h
+  have hErase : (Y.erase p).card = 1 := by simp [hpY, hYCard]
+  obtain ⟨q, hqSet⟩ := Finset.card_eq_one.mp hErase
+  have hqErase : q ∈ Y.erase p := by rw [hqSet]; simp
+  have hCover : Z ⊆ R ∪ Z.filter (Bare G q) := by
+    intro x hxZ
+    have hxX := (mem_filter.mp hxZ).1
+    have hxH := (mem_inter.mp hxX).2
+    have hxV := (mem_filter.mp hxZ).2
+    have hxRow : bareContacts G H x = 1 := by
+      obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+      rw [hEq] at hCut
+      omega
+    by_cases hpx : Bare G p x
+    · exact mem_union.mpr (Or.inl (mem_filter.mpr ⟨hxX, hpx⟩))
+    · have hRowCard : (H.filter (Bare G x)).card = 1 := by
+        change bareContacts G H x = 1
+        exact hxRow
+      obtain ⟨y, hySet⟩ := Finset.card_eq_one.mp hRowCard
+      have hyRow : y ∈ H.filter (Bare G x) := by rw [hySet]; simp
+      have hyH := (mem_filter.mp hyRow).1
+      have hxy := (mem_filter.mp hyRow).2
+      have hyNotX : y ∉ X := by
+        intro hyX
+        have hxI := (mem_inter.mp hxX).1
+        have hyI := (mem_inter.mp hyX).1
+        have hAdj := hxy.1
+        exact hI hxI hyI hAdj.ne hAdj
+      have hyY : y ∈ Y := mem_sdiff.mpr ⟨hyH, hyNotX⟩
+      have hyp : y ≠ p := by
+        intro heq
+        subst y
+        exact hpx (rank_twelve_no_eight_noA_large_z_bare_symm hxy)
+      have hyErase : y ∈ Y.erase p := mem_erase.mpr ⟨hyp, hyY⟩
+      have hyq : y = q := by rw [hqSet] at hyErase; simpa using hyErase
+      subst y
+      have hqx := rank_twelve_no_eight_noA_large_z_bare_symm hxy
+      exact mem_union.mpr (Or.inr (mem_filter.mpr ⟨hxZ, hqx⟩))
+  have hCount : Z.card ≤ R.card + (Z.filter (Bare G q)).card := by
+    calc
+      Z.card ≤ (R ∪ Z.filter (Bare G q)).card := card_le_card hCover
+      _ ≤ R.card + (Z.filter (Bare G q)).card := card_union_le _ _
+  have hContact : (Z.filter (Bare G q)).card = bareContacts G Z q := rfl
+  refine ⟨q, hqErase, ?_⟩
+  simpa [X, Z, R, hContact] using hCount
+
 
 open Classical in
 /-- Crossing conservation for a width-ten hub with four high spokes.  The two
