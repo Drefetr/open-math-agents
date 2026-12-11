@@ -1,0 +1,75 @@
+import Order67ThirteenHighTwelveNoPSevenConeEleven
+
+/-! A maximum cone terminal at seven marked highs has exactly seven high anchors. -/
+namespace Erdos151.Order67
+
+open Finset SimpleGraph
+open ElevenHighThirteen (spokes effective)
+open TwelveHighUpper (eightTenHighs omitted_of_positive_low_contacts)
+
+open Classical in
+theorem rank_twelve_no_p_seven_cone_maximum_width
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hP : eightTenHighs G H = ∅) (h7 : (H.filter fun y => spokes G H y = 8).card = 7)
+    (huH : u ∈ H) (hu8 : spokes G H u = 8) (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hR : 5 ≤ bareContacts G (I \ H) u) :
+    (I ∩ H).card = 7 ∧ bareContacts G (I \ H) u = 5 := by
+  let U := H.filter fun y => spokes G H y = 8
+  let S := I ∩ H
+  let T := I ∩ U
+  let E := S \ T
+  let δ := ∑ x ∈ S, (7 - spokes G H x)
+  have hTS : T ⊆ S := inter_subset_inter_left (show U ⊆ H from filter_subset _ _)
+  have hk := card_le_card hTS
+  have huI := omitted_of_positive_low_contacts hI (by omega : 0 < bareContacts G (I \ H) u)
+  have hFloor : 84 ≤ effective G I := effective_floor_at_local_twelve ctx.fourFree ctx.no14 hI
+    (ordinary_local_of_maximum_independent hI (hI12.trans hAlpha.symm)) hI12
+  have hRaw := bareDegree_sum_eq_effective_add_excess hI
+  change (∑ x ∈ I, bareDegree G x) = effective G I + _ at hRaw
+  have hEx := single_le_sum (s := univ \ I) (f := fun x => bareContacts G I x - 2)
+    (fun _ _ => Nat.zero_le _) (mem_sdiff.mpr ⟨mem_univ _,huI⟩)
+  have hCross := bareContacts_partition (G := G) (I := I) (H := H) u
+  have hNeed : 87 ≤ ∑ x ∈ I, bareDegree G x := by omega
+  have hRcap : bareContacts G (I \ H) u ≤ (I \ H).card := card_le_card (filter_subset _ _)
+  have hSize := card_sdiff_add_card_inter I H
+  change (I \ H).card + S.card = I.card at hSize
+  have hS7 : S.card ≤ 7 := by omega
+  have hMark := rank_twelve_no_p_marked_crossing_budget ctx hH hAlpha hP hI huH huI hFloor
+  change 84 + U.card + bareContacts G (I \ H) u + δ + _ + _ ≤ 5 * I.card + 26 +
+    (if spokes G H u = 8 then 1 else 0) + 2 * T.card at hMark
+  rw [if_pos hu8,hI12,show U.card = 7 from h7] at hMark
+  have hD : δ + 9 ≤ 2 * T.card := by omega
+  have hS : S.card = 7 := by
+    by_contra hS
+    have hk6 : T.card ≤ 6 := by omega
+    have hTgrade (x : Fin 67) (hx : x ∈ T) : bareDegree G x ≤ 9 := by
+      obtain ⟨hxH,hx8⟩ := mem_filter.mp (mem_inter.mp hx).2
+      have h := rank_twelve_no_p_high_grade_cap ctx hH hAlpha hP hxH
+      omega
+    have hTsum := sum_le_sum hTgrade
+    rw [sum_const,smul_eq_mul] at hTsum
+    have hEcard := card_sdiff_add_card_inter S T
+    rw [inter_eq_right.mpr hTS] at hEcard
+    change E.card + T.card = S.card at hEcard
+    have hSum := sum_sdiff (f := bareDegree G) hTS
+    change (∑ x ∈ E, bareDegree G x) + (∑ x ∈ T, bareDegree G x) = ∑ x ∈ S, bareDegree G x at hSum
+    have hB := ctx.raw_partition_bound I
+    change (∑ x ∈ I, bareDegree G x) ≤ 5 * (I \ H).card + ∑ x ∈ S, bareDegree G x at hB
+    rcases (show T.card = 5 ∨ T.card = 6 by omega) with h5 | h6
+    · have hEgrade (x : Fin 67) (hx : x ∈ E) : bareDegree G x ≤ 10 := by
+        have hxS := (mem_sdiff.mp hx).1
+        have h := single_le_sum (s := S) (f := fun x => 7 - spokes G H x) (fun _ _ => Nat.zero_le _) hxS
+        change _ ≤ δ at h
+        exact rank_twelve_no_p_seven_grade_le_ten_of_spokes_ge_six ctx hH hAlpha hP h7.ge
+          (mem_inter.mp hxS).2 (by omega)
+      have h := sum_le_sum hEgrade
+      rw [sum_const,smul_eq_mul] at h
+      omega
+    · have hE0 : E = ∅ := card_eq_zero.mp (by omega)
+      rw [hE0,sum_empty,zero_add] at hSum
+      omega
+  exact ⟨hS,by omega⟩
+
+#print axioms rank_twelve_no_p_seven_cone_maximum_width
+end Erdos151.Order67

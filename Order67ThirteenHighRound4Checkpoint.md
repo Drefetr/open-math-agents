@@ -106,3 +106,54 @@ The cached `Mod.lean` build passed with 119 transitive axiom reports, all using 
 - At independence ten, the one-old-low width-six successor either repairs the old mate to exactly two or three contacts, or gives the other mate a full column while the old mate retains at most two total contacts. With two old-low contacts the checked width-six nine-row has raw grade 67 and exactly six root contacts. Its original ten-set is a certified reversing enlargement, so that enlargement leaves the original obstruction in place.
 
 The cached `Mod.lean` build passed with 127 transitive axiom reports using only `propext`, `Classical.choice` and `Quot.sound`. The source-only run has passed the twelve-high support screens and is building the twelve-high rank-twelve dependencies. The final cutoff still depends on the remaining cases at independence ten, eleven and twelve.
+
+## Seven-mark topology and six-mark cone
+
+- With thirteen highs, ordinary independence twelve, no (10,8) high
+  and exactly seven eight-spoke highs, Lean bounds every bare grade by
+  ten and excludes (10,7) and inactive (10,6) highs. It constructs a
+  genuine order-twelve, width-seven probe for a bare mixed edge and shows
+  that some such edge exists. Every internal bare pair of eight-spoke
+  highs is impossible. The probe retains five low spokes and selects
+  five or six marked highs. The unresolved count-seven profiles have
+  at most one marked high without a bare high neighbor. If all
+  marked highs have a bare high neighbor, the leaf profile with one
+  double center and five single centers is impossible.
+- At exactly six eight-spoke highs under the same original hypotheses,
+  the (11,6) high is impossible. Starting from the eight low spokes
+  and a high that misses them, an actual enlargement chain stops either
+  at order eleven and width five or at order twelve and width seven.
+  A bare mixed edge forces the order-twelve terminal with five retained
+  low spokes. The grade-twelve exclusion uses that same terminal.
+- In the all-grade-nine branch with low spoke cap seven, a six-high
+  independent support with selected spoke deficit two and at most two
+  bare contacts per omitted high gives exactly two such contacts at
+  each omitted high. The omitted high-only degree at each vertex equals
+  its deficiency relative to seven low spokes. The seven-A and nine-A
+  incidence exclusions still require high-shape coverage.
+- With ordinary independence eleven in the matched all-old (9,6)
+  profile, some grade-nine cut vertex has at least five spokes. If its
+  spoke count is six, it admits an actual ordinary-local ten-set with its
+  unique holder, both old high contacts and exactly five of its six
+  original low contacts. All three cut vertices ordinarily miss the six
+  original low spokes of the parent center. The composition of those
+  supports remains open.
+- At ordinary independence ten, the actual two-old-low deficient-mate
+  branch with selected mark and raw sum 73 now forces an additional
+  entrant meeting an old low and missing the root and the mark. A bare
+  crossing requires a grade-five low entrant bare to the original row
+  vertex and leaves at most one additional excess unit. A nonbare crossing
+  requires a common ordinary neighbor outside both anchor sets that misses
+  the root and the mark. Both alternatives still need an exclusion.
+- In the no-A width-eleven four-spoke branch at ordinary independence
+  twelve and at most four selected (8,7) highs, both local-ten and both
+  local-eleven successors are impossible. At order twelve, retaining
+  the original hub is impossible. Dropping it and retaining at least
+  five low contacts would require nine grade-eight high anchors, but
+  there are at most seven available. The remaining case keeps exactly
+  four low contacts in the dropped-hub terminal.
+
+The cached `Mod.lean` build passed with 148 transitive axiom reports,
+all limited to `propext`, `Classical.choice` and `Quot.sound`.
+The isolated project-source rebuild has reached the thirteen-high
+rank-nine dependencies. The unconditional cutoff remains open.

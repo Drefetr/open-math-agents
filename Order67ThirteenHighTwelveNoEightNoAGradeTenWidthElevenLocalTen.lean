@@ -413,6 +413,135 @@ theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_ten_impo
   have hRawLower : 67 ≤ ∑ x ∈ J, bareDegree G x := by rw [hRaw]; omega
   omega
 
+open Classical in
+theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_ten_dropped_p_impossible
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hWidth : (I ∩ H).card = 11)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hJInd : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (hJ10 : J.card = 10)
+    (hJHigh : (J ∩ H).card ≤ 5) (hpNotJ : p ∉ J) (hv : v ∉ J)
+    (hRetained : 5 ≤ bareContacts G (J \ H) v) : False := by
+  let X := I ∩ H
+  let Y := H \ X
+  let S := J ∩ H
+  have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+  have hSelectedGrade : ∀ x ∈ X, bareDegree G x ≤ 9 := by
+    intro x hx
+    exact hBudget.2.2 (by simpa [X] using (show 9 ≤ (I ∩ H).card by omega)) x hx
+  have hXHighContacts (x : Fin 67) (hx : x ∈ X) : bareContacts G H x ≤ 2 := by
+    let N := H.filter (Bare G x)
+    have hNsub : N ⊆ Y := by
+      intro y hy
+      have hyH := (mem_filter.mp hy).1
+      have hyAdj := (mem_filter.mp hy).2
+      have hyNotX : y ∉ X := by
+        intro hyX
+        exact hI (mem_inter.mp hx).1 (mem_inter.mp hyX).1 hyAdj.1.ne hyAdj.1
+      exact mem_sdiff.mpr ⟨hyH, hyNotX⟩
+    have hYcard : Y.card = 2 := by
+      have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+      rw [hWidth] at h
+      simpa [Y, hH] using h
+    calc
+      bareContacts G H x = N.card := rfl
+      _ ≤ Y.card := card_le_card hNsub
+      _ = 2 := hYcard
+  have hXGrade (x : Fin 67) (hx : x ∈ X) : bareDegree G x ≤ 8 := by
+    have hxH := (mem_inter.mp hx).2
+    have hRow : bareDegree G x = bareContacts G H x + spokes G H x := by
+      obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+      rw [hEq] at hCut
+      omega
+    have hsp := hSp x hxH
+    have hc := hXHighContacts x hx
+    by_contra! h
+    have hcases : bareDegree G x = 9 ∨ bareDegree G x = 10 := by omega
+    rcases hcases with h9 | h10
+    · have hc7 : spokes G H x = 7 := by rw [hRow] at h9; omega
+      exact hNoA x hxH h9 hc7
+    · have hSelected := hSelectedGrade x hx
+      omega
+  have hqExists : ∃ q, Y.erase p = {q} := by
+    have hpNotX : p ∉ X := by
+      intro hpX
+      have hb := hSelectedGrade p hpX
+      omega
+    have hYcard : Y.card = 2 := by
+      have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+      rw [hWidth] at h
+      simpa [Y, hH] using h
+    have hpY : p ∈ Y := mem_sdiff.mpr ⟨hpH, hpNotX⟩
+    have hErase : (Y.erase p).card = 1 := by simp [hpY, hYcard]
+    obtain ⟨q, hq⟩ := Finset.card_eq_one.mp hErase
+    exact ⟨q, hq⟩
+  obtain ⟨q, hqSet⟩ := hqExists
+  have hqErase : q ∈ Y.erase p := by rw [hqSet]; simp
+  have hqGrade : bareDegree G q ≤ 8 :=
+    rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_other_omitted_grade_le_eight
+      ctx hH hAlpha hSp hNoA hI hI12 hWidth hz hpH hp10 hc4 q hqErase
+  have hLowSum : (∑ x ∈ J \ H, bareDegree G x) ≤ 5 * (J \ H).card := by
+    calc
+      _ ≤ ∑ x ∈ J \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact ctx.lowGrade x (mem_sdiff.mp hx).2
+      _ = 5 * (J \ H).card := by simp [Nat.mul_comm]
+  have hHighCard : S.card ≤ 5 := by simpa [S] using hJHigh
+  have hCard : (J \ H).card + S.card = 10 := by
+    have h := card_sdiff_add_card_inter J H
+    simpa [S, hJ10] using h
+  have hHighSum : (∑ x ∈ S, bareDegree G x) ≤ 8 * S.card := by
+    calc
+      _ ≤ ∑ x ∈ S, (8 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        have hxJ : x ∈ J := (mem_inter.mp hx).1
+        by_cases hxX : x ∈ X
+        · exact hXGrade x hxX
+        · have hxH : x ∈ H := (mem_inter.mp hx).2
+          have hxY : x ∈ Y := mem_sdiff.mpr ⟨hxH, hxX⟩
+          have hxErase : x ∈ Y.erase p := mem_erase.mpr ⟨by intro h; subst x; exact hpNotJ hxJ, hxY⟩
+          have hxq : x = q := by
+            have hxmem : x ∈ ({q} : Finset (Fin 67)) := by rw [← hqSet]; exact hxErase
+            exact Finset.mem_singleton.mp hxmem
+          simpa [hxq] using hqGrade
+      _ = 8 * S.card := by simp [Nat.mul_comm]
+  have hRawUpper : (∑ x ∈ J, bareDegree G x) ≤ 65 := by
+    have hSplit := sum_sdiff (f := bareDegree G) (show S ⊆ J from inter_subset_left)
+    change (∑ x ∈ J \ S, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hSplit
+    have hJS : J \ S = J \ H := by
+      ext x
+      simp [S, and_comm]
+    rw [hJS] at hSplit
+    calc
+      _ = (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := hSplit.symm
+      _ ≤ 5 * (J \ H).card + 8 * S.card := add_le_add hLowSum hHighSum
+      _ ≤ 65 := by omega
+  have hFloor : 63 ≤ effective G J := effective_floor_at_local_ten
+    ctx.fourFree ctx.no14 hJInd hLocal hJ10
+  change 63 ≤ ∑ x ∈ univ \ J, min (bareContacts G J x) 2 at hFloor
+  have hRaw := bareDegree_sum_eq_effective_add_excess hJInd
+  change (∑ x ∈ J, bareDegree G x) =
+    (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) at hRaw
+  have hExcess : 3 ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have hPart := bareContacts_partition (G := G) (I := J) (H := H) v
+    change bareContacts G (J \ H) v + bareContacts G S v = bareContacts G J v at hPart
+    have hLow : 5 ≤ bareContacts G J v := by omega
+    have hTerm : 3 ≤ bareContacts G J v - 2 := by omega
+    have hOne := single_le_sum (s := univ \ J)
+      (f := fun x => bareContacts G J x - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ _, hv⟩)
+    exact hTerm.trans hOne
+  have hRawLower : 66 ≤ ∑ x ∈ J, bareDegree G x := by rw [hRaw]; omega
+  omega
+
 end Erdos151.Order67
 
 #print axioms Erdos151.Order67.rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_ten_impossible
+#print axioms Erdos151.Order67.rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_ten_dropped_p_impossible
