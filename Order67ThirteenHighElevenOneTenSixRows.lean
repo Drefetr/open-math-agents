@@ -8,7 +8,7 @@ open ElevenHighThirteen (spokes effective)
 open ManyHigh (bareRow bare_row_cut)
 
 open Classical in
-theorem rank_eleven_one_eight_ten_six_successor_rows
+theorem rank_eleven_one_eight_ten_six_successor_profile
     {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {u : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hOne : (isolates G H).card = 1) (huH : u ∈ H)
@@ -17,7 +17,11 @@ theorem rank_eleven_one_eight_ten_six_successor_rows
     (J ∩ H).card = 6 ∧ (J ∩ isolates G H).card = 1 ∧ bareContacts G (J \ H) u = 5 ∧
       H.filter (Bare G u) ⊆ J ∧
       ((J ∩ H).filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card = 3 ∧
-      ∀ x ∈ J ∩ H, bareDegree G x ≤ 10 := by
+      (∀ x ∈ J ∩ H, bareDegree G x ≤ 10) ∧ sevenDeficit G H J = 3 ∧
+      (∑ x ∈ J, bareDegree G x) = 81 ∧
+      ∀ x ∈ (J ∩ H) \ isolates G H,
+        (bareDegree G x = 9 ∧ spokes G H x = 7) ∨
+        (bareDegree G x = 10 ∧ spokes G H x = 6) := by
   let A := bareRow G u
   let U := isolates G H
   let S := J ∩ H
@@ -192,7 +196,33 @@ theorem rank_eleven_one_eight_ten_six_successor_rows
         congr 1
         ext x
         exact ⟨fun h => (mem_filter.mp h).2,fun h => mem_filter.mpr ⟨hPT h,h⟩⟩
-  exact ⟨hS6,hV1,hr5,hRetain,hSumD.symm.trans hTD,hNoEleven⟩
+  refine ⟨hS6,hV1,hr5,hRetain,hSumD.symm.trans hTD,hNoEleven,hδ,hB,?_⟩
+  intro x hx
+  have hxH := (mem_inter.mp (mem_sdiff.mp hx).1).2
+  have hSp := c.spokesCap x hxH
+  have hNot8 : spokes G H x ≠ 8 := fun h => (mem_sdiff.mp hx).2 (mem_filter.mpr ⟨hxH,h⟩)
+  have h1 := hDc x hx
+  have he := hExact x hx
+  change 7 - spokes G H x ≤ 1 at h1
+  change bareDegree G x = 9 + (7 - spokes G H x) at he
+  omega
+
+#print axioms rank_eleven_one_eight_ten_six_successor_profile
+
+open Classical in
+theorem rank_eleven_one_eight_ten_six_successor_rows
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {u : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hOne : (isolates G H).card = 1) (huH : u ∈ H)
+    (hu10 : bareDegree G u = 10) (hu6 : spokes G H u = 6)
+    (hJ : G.IsIndepSet J) (hStep : EnlargementChain (bareRow G u) J 1) :
+    (J ∩ H).card = 6 ∧ (J ∩ isolates G H).card = 1 ∧ bareContacts G (J \ H) u = 5 ∧
+      H.filter (Bare G u) ⊆ J ∧
+      ((J ∩ H).filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card = 3 ∧
+      ∀ x ∈ J ∩ H, bareDegree G x ≤ 10 := by
+  obtain ⟨h1,h2,h3,h4,h5,h6,_,_,_⟩ := rank_eleven_one_eight_ten_six_successor_profile
+    c hH hAlpha hOne huH hu10 hu6 hJ hStep
+  exact ⟨h1,h2,h3,h4,h5,h6⟩
 
 #print axioms rank_eleven_one_eight_ten_six_successor_rows
 end Erdos151.Order67
