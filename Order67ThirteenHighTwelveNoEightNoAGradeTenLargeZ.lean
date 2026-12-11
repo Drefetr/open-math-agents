@@ -907,6 +907,175 @@ theorem rank_twelve_no_eight_noA_z_four_five_crossing_neighbor_impossible
   omega
 
 open Classical in
+/-- At width eleven, a grade-ten high vertex with four spokes has exactly six
+selected bare crossings.  Those crossings exhaust the two deficit vertices
+and all four selected exceptional `(8,7)` vertices. -/
+theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_crossing_profile
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hNoA : ∀ v ∈ H, bareDegree G v = 9 → spokes G H v ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hWidth : (I ∩ H).card = 11)
+    (hz : ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4) :
+    let X := I ∩ H
+    let Y := H \ X
+    let K := X.filter (fun v => spokes G H v < 7)
+    let Z := X.filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)
+    let R := X.filter (Bare G p)
+    R.card = 6 ∧ K.card = 2 ∧ Z.card = 4 ∧
+      (∀ x ∈ X, Bare G p x → x ∈ K ∪ Z) ∧
+      (∀ q ∈ Y, q ≠ p → ¬ Bare G p q) := by
+  dsimp
+  let X := I ∩ H
+  let Y := H \ X
+  let K := X.filter (fun v => spokes G H v < 7)
+  let Z := X.filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)
+  let R := X.filter (Bare G p)
+  have hCross := rank_twelve_no_eight_noA_large_z_grade_ten_selected_crossing_profile
+    ctx hH hAlpha hSp hNoA hI hI12 (by omega) (by simpa [X] using hz) hpH hp10
+  have hDef : (∑ v ∈ X, (7 - spokes G H v)) ≤ 2 := by
+    simpa [X] using rank_twelve_maximum_selected_deficit_le_two ctx hH hAlpha hSp hI hI12
+  have hZCard : Z.card ≤ 4 := by simpa [X, Z] using hz
+  have hKCard : K.card ≤ 2 := by
+    have hSub : K ⊆ X := filter_subset _ _
+    have hKSum : (∑ v ∈ K, (7 - spokes G H v)) ≤ ∑ v ∈ X, (7 - spokes G H v) := by
+      have hSplit := sum_sdiff (f := fun v => 7 - spokes G H v) hSub
+      omega
+    calc
+      K.card = ∑ v ∈ K, (1 : ℕ) := by simp
+      _ ≤ ∑ v ∈ K, (7 - spokes G H v) := by
+        apply sum_le_sum
+        intro v hv
+        have hlt := (mem_filter.mp hv).2
+        have hle := hSp v (mem_inter.mp (mem_filter.mp hv).1).2
+        omega
+      _ ≤ ∑ v ∈ X, (7 - spokes G H v) := hKSum
+      _ ≤ 2 := hDef
+  have hKZDisj : Disjoint K Z := by
+    apply Finset.disjoint_left.mpr
+    intro x hxK hxZ
+    have hk := (mem_filter.mp hxK).2
+    have hz' := (mem_filter.mp hxZ).2.2
+    omega
+  have hYCard : Y.card = 2 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hWidth] at h
+    simpa [Y, hH] using h
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have hb := (rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12).2.2
+      (by simpa [X] using (show 9 ≤ (I ∩ H).card by omega)) p hpX
+    omega
+  have hpY : p ∈ Y := mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hRowP : bareContacts G H p + spokes G H p = 10 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hHContacts : bareContacts G H p = 6 := by omega
+  have hPartition : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    rw [inter_eq_right.mpr (show X ⊆ H from inter_subset_right)] at hPart
+    simpa [Y, X] using hPart
+  have hRLower : 5 ≤ R.card := by
+    have h := hCross.1
+    rw [hWidth] at h
+    norm_num at h
+    change 5 ≤ bareContacts G X p
+    simpa [X] using h
+  have hRUpper : R.card ≤ 6 := by
+    change bareContacts G X p ≤ 6
+    simpa [X] using hCross.2
+  have hRCard : R.card = 6 := by
+    by_contra hneq
+    have hR5 : R.card = 5 := by omega
+    have hYContacts : bareContacts G Y p = 1 := by
+      have hCounts : R.card = bareContacts G X p := rfl
+      have hPartition' : bareContacts G Y p + R.card = 6 := by
+        rw [← hCounts, hHContacts] at hPartition
+        exact hPartition
+      omega
+    have hNCard : (Y.filter (Bare G p)).card = 1 := by
+      change bareContacts G Y p = 1
+      exact hYContacts
+    obtain ⟨q, hq⟩ := Finset.card_eq_one.mp hNCard
+    have hqN : q ∈ Y.filter (Bare G p) := by rw [hq]; simp
+    have hqY : q ∈ Y := (mem_filter.mp hqN).1
+    have hpq : Bare G p q := (mem_filter.mp hqN).2
+    have hqNe : q ≠ p := by
+      intro h
+      subst q
+      exact G.irrefl hpq.1
+    have hqErase : q ∈ Y.erase p := mem_erase.mpr ⟨hqNe, hqY⟩
+    exact rank_twelve_no_eight_noA_z_four_five_crossing_neighbor_impossible
+      ctx hH hAlpha hSp hNoA hI hI12 (Or.inr hWidth) hz hpH hp10 hR5 hqErase hpq
+  have hRegular (x : Fin 67) (hxX : x ∈ X) (hxK : x ∉ K) (hxZ : x ∉ Z) :
+      bareContacts G H x = 0 := by
+    have hxH := (mem_inter.mp hxX).2
+    have hsp7 : spokes G H x = 7 := by
+      have hnlt : ¬ spokes G H x < 7 := by
+        intro hlt
+        exact hxK (mem_filter.mpr ⟨hxX, hlt⟩)
+      have hs := hSp x hxH
+      omega
+    have hGrade := rank_twelve_no_eight_high_grade_le_ten ctx hH hAlpha hSp hxH
+    have hb7 : bareDegree G x ≤ 7 := by
+      by_contra! hb
+      have hcases : bareDegree G x = 8 ∨ bareDegree G x = 9 ∨ bareDegree G x = 10 := by omega
+      rcases hcases with hb8 | hb9 | hb10
+      · exact hxZ (mem_filter.mpr ⟨hxX, hb8, hsp7⟩)
+      · exact hNoA x hxH hb9 hsp7
+      · have hc5 := rank_twelve_no_eight_grade_ten_spokes_le_five ctx hH hAlpha hSp hxH hb10
+        omega
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+    rw [hEq] at hCut
+    omega
+  have hRsub : R ⊆ K ∪ Z := by
+    intro x hx
+    have hxX := (mem_filter.mp hx).1
+    by_cases hxK : x ∈ K
+    · exact mem_union.mpr (Or.inl hxK)
+    · by_cases hxZ : x ∈ Z
+      · exact mem_union.mpr (Or.inr hxZ)
+      · have hz0 := hRegular x hxX hxK hxZ
+        have hpx := (mem_filter.mp hx).2
+        have hxp := rank_twelve_no_eight_noA_large_z_bare_symm hpx
+        have hpRow : p ∈ H.filter (Bare G x) := mem_filter.mpr ⟨hpH, hxp⟩
+        have hpos : 0 < bareContacts G H x := by
+          change 0 < (H.filter (Bare G x)).card
+          exact card_pos.mpr ⟨p, hpRow⟩
+        omega
+  have hECard : (K ∪ Z).card ≤ 6 := by
+    rw [card_union_of_disjoint hKZDisj]
+    omega
+  have hEeqR : K ∪ Z = R := (Finset.eq_of_subset_of_card_le hRsub (by rw [hRCard]; exact hECard)).symm
+  have hKZSum : K.card + Z.card = 6 := by
+    have hEq := congrArg Finset.card hEeqR
+    rw [card_union_of_disjoint hKZDisj] at hEq
+    omega
+  have hKExact : K.card = 2 := by omega
+  have hZExact : Z.card = 4 := by omega
+  have hYContactsZero : bareContacts G Y p = 0 := by
+    have hCount : bareContacts G X p = R.card := rfl
+    have hPartition' : bareContacts G Y p + R.card = 6 := by
+      rw [hCount, hHContacts] at hPartition
+      exact hPartition
+    omega
+  have hYNoBare : ∀ q ∈ Y, q ≠ p → ¬ Bare G p q := by
+    intro q hqY hqNe hpq
+    have hN : q ∈ Y.filter (Bare G p) := mem_filter.mpr ⟨hqY, hpq⟩
+    have : 0 < bareContacts G Y p := by
+      change 0 < (Y.filter (Bare G p)).card
+      exact card_pos.mpr ⟨q, hN⟩
+    omega
+  have hRsub' : ∀ x ∈ X, Bare G p x → x ∈ K ∪ Z := by
+    intro x hxX hpx
+    exact hRsub (mem_filter.mpr ⟨hxX, hpx⟩)
+  exact ⟨hRCard, hKExact, hZExact, hRsub', hYNoBare⟩
+
+
+open Classical in
 /-- Crossing conservation for a width-ten hub with four high spokes.  The two
 omitted highs are both adjacent to the hub; the marked budget forces the two
 selected supports outside its neighborhood to supply both crossings to each. -/
@@ -2001,6 +2170,563 @@ theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_te
       omega
 
 open Classical in
+/-- The crossing profile bounds the raw degree of a local eleven containing p.
+by raw degree 65: only the two selected six-spoke anchors can exceed grade 7. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_eleven_raw_cap
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hJeleven : J.card = 11)
+    (hJHigh : (J ∩ H).card ≤ 7) (hpJ : p ∈ J) :
+    (∑ x ∈ J, bareDegree G x) ≤ 74 := by
+  let X := I ∩ H
+  let Z := X.filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)
+  let K := X.filter (fun x => spokes G H x < 7)
+  let Y := H \ X
+  let S := J ∩ H
+  have hGeom := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_crossing_profile
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hKcard : K.card = 2 := by simpa [X, K] using hGeom.1
+  have hZcard : Z.card = 4 := by simpa [X, Z] using hGeom.2.1
+  have hRcard' : (X.filter (Bare G p)).card = 4 := by simpa [X] using hRcard
+  have hZsubR : Z ⊆ X.filter (Bare G p) := by
+    simpa [X, Z, K, Y] using
+      rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_all_V_in_hub
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hZ_eq_R : Z = X.filter (Bare G p) :=
+    Finset.eq_of_subset_of_card_le hZsubR (by rw [hZcard, hRcard'])
+  have hR_eq_Z : X.filter (Bare G p) = Z := hZ_eq_R.symm
+  have hDef : (∑ x ∈ X, (7 - spokes G H x)) ≤ 2 :=
+    rank_twelve_maximum_selected_deficit_le_two ctx hH hAlpha hSp hI hI12
+  have hKDef : (∑ x ∈ K, (7 - spokes G H x)) ≤ 2 := by
+    have hSub : K ⊆ X := filter_subset _ _
+    have hSplit := sum_sdiff (f := fun x => 7 - spokes G H x) hSub
+    omega
+  have hKSp (x : Fin 67) (hx : x ∈ K) : spokes G H x = 6 := by
+    have hxlt := (mem_filter.mp hx).2
+    have hSpokeCap := hSp x (mem_inter.mp (mem_filter.mp hx).1).2
+    have hOther : ∑ y ∈ K.erase x, (7 - spokes G H y) ≥ 1 := by
+      have hCardErase : (K.erase x).card = 1 := by
+        rw [Finset.card_erase_of_mem hx, hKcard]
+      have hsum1 : (∑ y ∈ K.erase x, (1 : ℕ)) = 1 := by simp [hCardErase]
+      have hsumle : (∑ y ∈ K.erase x, (1 : ℕ)) ≤
+          ∑ y ∈ K.erase x, (7 - spokes G H y) := by
+        apply sum_le_sum
+        intro y hy
+        have hyK : y ∈ K := (Finset.mem_erase.mp hy).2
+        have hylt := (mem_filter.mp hyK).2
+        have hycap := hSp y (mem_inter.mp (mem_filter.mp hyK).1).2
+        omega
+      rw [← hsum1]
+      exact hsumle
+    have hOne : 1 ≤ 7 - spokes G H x := by omega
+    have hSplit := sum_erase_add (s := K) (f := fun y => 7 - spokes G H y) hx
+    omega
+  have hXgrade (x : Fin 67) (hx : x ∈ X) : bareDegree G x ≤ 9 := by
+    have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+    exact hBudget.2.2 (by simp [X, hWidth] : 9 ≤ X.card) x hx
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have hpGrade := hXgrade p hpX
+    omega
+  have hYcard : Y.card = 3 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hH, hWidth] at h
+    simpa [Y] using h
+  have hpY : p ∈ Y := Finset.mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hPHigh : bareContacts G H p = 6 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hPX : bareContacts G X p = 4 := by
+    change (X.filter (Bare G p)).card = 4
+    exact hRcard'
+  have hPY : bareContacts G Y p = 2 := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    have hSub : X ⊆ H := inter_subset_right
+    have hPart' : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+      simpa [Y, inter_eq_right.mpr hSub] using hPart
+    rw [hPHigh, hPX] at hPart'
+    omega
+  have hPAllY : ∀ q ∈ Y.erase p, Bare G p q := by
+    intro q hq
+    have hFilterSub : Y.filter (Bare G p) ⊆ Y.erase p := by
+      intro y hy
+      have hyY := (mem_filter.mp hy).1
+      have hyBare := (mem_filter.mp hy).2
+      have hyNe : y ≠ p := by
+        intro hEq
+        subst y
+        exact hyBare.1.ne rfl
+      exact Finset.mem_erase.mpr ⟨hyNe, hyY⟩
+    have hFilterCard : (Y.filter (Bare G p)).card = 2 := by
+      change bareContacts G Y p = 2
+      exact hPY
+    have hEraseCard : (Y.erase p).card = 2 := by
+      rw [Finset.card_erase_of_mem hpY, hYcard]
+    have hFilterEq : Y.filter (Bare G p) = Y.erase p :=
+      Finset.eq_of_subset_of_card_le hFilterSub (by rw [hFilterCard, hEraseCard])
+    have hqMem : q ∈ Y.filter (Bare G p) := by simpa [hFilterEq] using hq
+    exact (mem_filter.mp hqMem).2
+  have hKgrade (x : Fin 67) (hx : x ∈ K) : bareDegree G x ≤ 8 := by
+    have hxX := (mem_filter.mp hx).1
+    have hxH := (mem_inter.mp hxX).2
+    have hxSp := hKSp x hx
+    have hRow : bareContacts G H x ≤ 2 := by
+      let N := H.filter (Bare G x)
+      have hNsub : N ⊆ Y.erase p := by
+        intro y hy
+        have hyH := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        have hyX : y ∉ X := by
+          intro hyX
+          exact hI (mem_inter.mp hxX).1 (mem_inter.mp hyX).1 hyBare.1.ne hyBare.1
+        have hyNeP : y ≠ p := by
+          intro hyp
+          subst y
+          have hpR : x ∈ X.filter (Bare G p) :=
+            mem_filter.mpr ⟨hxX, ⟨hyBare.1.symm, by
+              intro ⟨w, hwx, hwp⟩
+              exact hyBare.2 ⟨w, hwp, hwx⟩⟩⟩
+          have hpZ : x ∈ Z := by simpa [hR_eq_Z] using hpR
+          have hdisj : Disjoint K Z := by
+            apply Finset.disjoint_left.mpr
+            intro y hyK hyZ
+            have hlt := (mem_filter.mp hyK).2
+            have hseven := (mem_filter.mp hyZ).2.2
+            omega
+          exact (Finset.disjoint_left.mp hdisj) hx hpZ
+        exact Finset.mem_erase.mpr ⟨hyNeP, Finset.mem_sdiff.mpr ⟨hyH, hyX⟩⟩
+      have hYerase : (Y.erase p).card = 2 := by
+        rw [Finset.card_erase_of_mem hpY, hYcard]
+      change N.card ≤ 2
+      calc
+        N.card ≤ (Y.erase p).card := Finset.card_le_card hNsub
+        _ = 2 := hYerase
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+    rw [hEq] at hCut
+    omega
+  have hpS : p ∈ S := mem_inter.mpr ⟨hpJ, hpH⟩
+  have hOtherGrade (x : Fin 67) (hx : x ∈ S \ {p}) : bareDegree G x ≤ 8 := by
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNeP : x ≠ p := by simpa using (mem_sdiff.mp hx).2
+    by_cases hxY : x ∈ Y
+    · have hxBare := hPAllY x (Finset.mem_erase.mpr ⟨hxNeP, hxY⟩)
+      exact False.elim (hJInd hpJ hxJ hxBare.1.ne hxBare.1)
+    · have hxX : x ∈ X := by
+        by_contra hxX
+        exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+      by_cases hxK : x ∈ K
+      · exact hKgrade x hxK
+      · by_cases hxZ : x ∈ Z
+        · have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+          have hpBare := (mem_filter.mp hxR).2
+          exact False.elim (hJInd hpJ hxJ hpBare.1.ne hpBare.1)
+        · have hxSp7 : spokes G H x = 7 := by
+            have hxNotLt : ¬ spokes G H x < 7 := by
+              intro hlt
+              exact hxK (mem_filter.mpr ⟨hxX, hlt⟩)
+            have hxCap := hSp x hxH
+            omega
+          have hxGrade := hXgrade x hxX
+          by_contra! hb
+          have hCases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+          rcases hCases with hb8 | hb9
+          · exact hxZ (mem_filter.mpr ⟨hxX, hb8, hxSp7⟩)
+          · exact hNoA x hxH hb9 hxSp7
+  let D := (S \ {p}) ∩ K
+  let U := (S \ {p}) \ K
+  have hDsub : D ⊆ S \ {p} := inter_subset_left
+  have hDcard : D.card ≤ 2 := by
+    calc
+      D.card ≤ K.card := card_le_card (inter_subset_right)
+      _ = 2 := hKcard
+  have hDsum : (∑ x ∈ D, bareDegree G x) ≤ 8 * D.card := by
+    calc
+      _ ≤ ∑ x ∈ D, (8 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hKgrade x (mem_inter.mp hx).2
+      _ = 8 * D.card := by simp [Nat.mul_comm]
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 7 * U.card := by
+    calc
+      _ ≤ ∑ x ∈ U, (7 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        have hxU := (mem_sdiff.mp hx).1
+        have hxNotK := (mem_sdiff.mp hx).2
+        have hxS := mem_sdiff.mp hxU
+        have hxRest : x ∈ S \ {p} := hxU
+        have hxGrade8 := hOtherGrade x hxRest
+        have hxZ : x ∉ Z := by
+          intro hxZ
+          have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+          have hpBare := (mem_filter.mp hxR).2
+          exact hJInd hpJ (mem_inter.mp (mem_sdiff.mp hxRest).1).1 hpBare.1.ne hpBare.1
+        have hxX : x ∈ X := by
+          have hxH := (mem_inter.mp (mem_sdiff.mp hxRest).1).2
+          have hxY : x ∉ Y := by
+            intro hxY
+            have hxNeP := (mem_sdiff.mp hxRest).2
+            have hxBare := hPAllY x (Finset.mem_erase.mpr ⟨by simpa using hxNeP, hxY⟩)
+            exact hJInd hpJ (mem_inter.mp (mem_sdiff.mp hxRest).1).1 hxBare.1.ne hxBare.1
+          by_contra hxX
+          exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+        have hxSp7 : spokes G H x = 7 := by
+          have hxNotLt : ¬ spokes G H x < 7 := by
+            intro hlt
+            exact hxNotK (mem_filter.mpr ⟨hxX, hlt⟩)
+          have hxCap := hSp x (mem_inter.mp hxX).2
+          omega
+        have hxGrade := hXgrade x hxX
+        by_contra! hb
+        have hCases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+        rcases hCases with hb8 | hb9
+        · exact hxZ (mem_filter.mpr ⟨hxX, hb8, hxSp7⟩)
+        · exact hNoA x (mem_inter.mp hxX).2 hb9 hxSp7
+      _ = 7 * U.card := by simp [Nat.mul_comm]
+  have hRestSplit : (∑ x ∈ D, bareDegree G x) + (∑ x ∈ U, bareDegree G x) =
+      ∑ x ∈ S \ {p}, bareDegree G x := by
+    have h := sum_sdiff (f := bareDegree G) hDsub
+    have h' : (∑ x ∈ U, bareDegree G x) + (∑ x ∈ D, bareDegree G x) =
+        ∑ x ∈ S \ {p}, bareDegree G x := by
+      simpa [D, U, inter_comm, inter_left_comm, inter_assoc] using h
+    omega
+  have hRestCard : D.card + U.card = (S \ {p}).card := by
+    have h := card_sdiff_add_card_inter (S \ {p}) K
+    dsimp [D, U]
+    simpa [inter_comm, inter_left_comm, inter_assoc] using h
+  have hRestSum : (∑ x ∈ S \ {p}, bareDegree G x) ≤ 7 * (S \ {p}).card + 2 := by
+    rw [← hRestSplit]
+    rw [← hRestCard]
+    calc
+      _ ≤ 8 * D.card + 7 * U.card := add_le_add hDsum hUsum
+      _ = 7 * (D.card + U.card) + D.card := by omega
+      _ ≤ 7 * (D.card + U.card) + 2 := by omega
+  have hRestCardP : (S \ {p}).card = S.card - 1 := by
+    have h := card_sdiff_add_card_inter S ({p} : Finset (Fin 67))
+    have hi : (S ∩ ({p} : Finset (Fin 67))).card = 1 := by simp [hpS]
+    rw [hi] at h
+    omega
+  have hHighSum : (∑ x ∈ S, bareDegree G x) ≤ 10 + 7 * (S.card - 1) + 2 := by
+    have hSplit := sum_sdiff (f := bareDegree G) (show ({p} : Finset (Fin 67)) ⊆ S from by simp [hpS])
+    have hSum : (∑ x ∈ S \ {p}, bareDegree G x) + bareDegree G p =
+        ∑ x ∈ S, bareDegree G x := by simpa using hSplit
+    rw [← hSum, hp10]
+    rw [hRestCardP] at hRestSum
+    omega
+  have hLowSum : (∑ x ∈ J \ H, bareDegree G x) ≤ 5 * (J \ H).card := by
+    calc
+      _ ≤ ∑ x ∈ J \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact ctx.lowGrade x (mem_sdiff.mp hx).2
+      _ = 5 * (J \ H).card := by simp [Nat.mul_comm]
+  have hCard : (J \ H).card + S.card = 11 := by
+    have h := card_sdiff_add_card_inter J H
+    simpa [S, hJeleven] using h
+  have hSmin : 1 ≤ S.card := card_pos.mpr ⟨p, hpS⟩
+  have hSmax : S.card ≤ 7 := hJHigh
+  have hSplit := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
+  change (∑ x ∈ J \ (J ∩ H), bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hSplit
+  rw [sdiff_inter_self_left] at hSplit
+  calc
+    _ = (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := hSplit.symm
+    _ ≤ 5 * (J \ H).card + (10 + 7 * (S.card - 1) + 2) := add_le_add hLowSum hHighSum
+    _ = 5 * (11 - S.card) + (10 + 7 * (S.card - 1) + 2) := by
+      have hLowCard : (J \ H).card = 11 - S.card := by omega
+      rw [hLowCard]
+    _ ≤ 74 := by
+      omega
+
+
+open Classical in
+/-- The crossing profile bounds the raw degree of a local twelve containing p.
+by raw degree 65: only the two selected six-spoke anchors can exceed grade 7. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_twelve_raw_cap
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hJtwelve : J.card = 12)
+    (hJHigh : (J ∩ H).card ≤ 9) (hpJ : p ∈ J) :
+    (∑ x ∈ J, bareDegree G x) ≤ 83 := by
+  let X := I ∩ H
+  let Z := X.filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)
+  let K := X.filter (fun x => spokes G H x < 7)
+  let Y := H \ X
+  let S := J ∩ H
+  have hGeom := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_crossing_profile
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hKcard : K.card = 2 := by simpa [X, K] using hGeom.1
+  have hZcard : Z.card = 4 := by simpa [X, Z] using hGeom.2.1
+  have hRcard' : (X.filter (Bare G p)).card = 4 := by simpa [X] using hRcard
+  have hZsubR : Z ⊆ X.filter (Bare G p) := by
+    simpa [X, Z, K, Y] using
+      rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_all_V_in_hub
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hZ_eq_R : Z = X.filter (Bare G p) :=
+    Finset.eq_of_subset_of_card_le hZsubR (by rw [hZcard, hRcard'])
+  have hR_eq_Z : X.filter (Bare G p) = Z := hZ_eq_R.symm
+  have hDef : (∑ x ∈ X, (7 - spokes G H x)) ≤ 2 :=
+    rank_twelve_maximum_selected_deficit_le_two ctx hH hAlpha hSp hI hI12
+  have hKDef : (∑ x ∈ K, (7 - spokes G H x)) ≤ 2 := by
+    have hSub : K ⊆ X := filter_subset _ _
+    have hSplit := sum_sdiff (f := fun x => 7 - spokes G H x) hSub
+    omega
+  have hKSp (x : Fin 67) (hx : x ∈ K) : spokes G H x = 6 := by
+    have hxlt := (mem_filter.mp hx).2
+    have hSpokeCap := hSp x (mem_inter.mp (mem_filter.mp hx).1).2
+    have hOther : ∑ y ∈ K.erase x, (7 - spokes G H y) ≥ 1 := by
+      have hCardErase : (K.erase x).card = 1 := by
+        rw [Finset.card_erase_of_mem hx, hKcard]
+      have hsum1 : (∑ y ∈ K.erase x, (1 : ℕ)) = 1 := by simp [hCardErase]
+      have hsumle : (∑ y ∈ K.erase x, (1 : ℕ)) ≤
+          ∑ y ∈ K.erase x, (7 - spokes G H y) := by
+        apply sum_le_sum
+        intro y hy
+        have hyK : y ∈ K := (Finset.mem_erase.mp hy).2
+        have hylt := (mem_filter.mp hyK).2
+        have hycap := hSp y (mem_inter.mp (mem_filter.mp hyK).1).2
+        omega
+      rw [← hsum1]
+      exact hsumle
+    have hOne : 1 ≤ 7 - spokes G H x := by omega
+    have hSplit := sum_erase_add (s := K) (f := fun y => 7 - spokes G H y) hx
+    omega
+  have hXgrade (x : Fin 67) (hx : x ∈ X) : bareDegree G x ≤ 9 := by
+    have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+    exact hBudget.2.2 (by simp [X, hWidth] : 9 ≤ X.card) x hx
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have hpGrade := hXgrade p hpX
+    omega
+  have hYcard : Y.card = 3 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hH, hWidth] at h
+    simpa [Y] using h
+  have hpY : p ∈ Y := Finset.mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hPHigh : bareContacts G H p = 6 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hPX : bareContacts G X p = 4 := by
+    change (X.filter (Bare G p)).card = 4
+    exact hRcard'
+  have hPY : bareContacts G Y p = 2 := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    have hSub : X ⊆ H := inter_subset_right
+    have hPart' : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+      simpa [Y, inter_eq_right.mpr hSub] using hPart
+    rw [hPHigh, hPX] at hPart'
+    omega
+  have hPAllY : ∀ q ∈ Y.erase p, Bare G p q := by
+    intro q hq
+    have hFilterSub : Y.filter (Bare G p) ⊆ Y.erase p := by
+      intro y hy
+      have hyY := (mem_filter.mp hy).1
+      have hyBare := (mem_filter.mp hy).2
+      have hyNe : y ≠ p := by
+        intro hEq
+        subst y
+        exact hyBare.1.ne rfl
+      exact Finset.mem_erase.mpr ⟨hyNe, hyY⟩
+    have hFilterCard : (Y.filter (Bare G p)).card = 2 := by
+      change bareContacts G Y p = 2
+      exact hPY
+    have hEraseCard : (Y.erase p).card = 2 := by
+      rw [Finset.card_erase_of_mem hpY, hYcard]
+    have hFilterEq : Y.filter (Bare G p) = Y.erase p :=
+      Finset.eq_of_subset_of_card_le hFilterSub (by rw [hFilterCard, hEraseCard])
+    have hqMem : q ∈ Y.filter (Bare G p) := by simpa [hFilterEq] using hq
+    exact (mem_filter.mp hqMem).2
+  have hKgrade (x : Fin 67) (hx : x ∈ K) : bareDegree G x ≤ 8 := by
+    have hxX := (mem_filter.mp hx).1
+    have hxH := (mem_inter.mp hxX).2
+    have hxSp := hKSp x hx
+    have hRow : bareContacts G H x ≤ 2 := by
+      let N := H.filter (Bare G x)
+      have hNsub : N ⊆ Y.erase p := by
+        intro y hy
+        have hyH := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        have hyX : y ∉ X := by
+          intro hyX
+          exact hI (mem_inter.mp hxX).1 (mem_inter.mp hyX).1 hyBare.1.ne hyBare.1
+        have hyNeP : y ≠ p := by
+          intro hyp
+          subst y
+          have hpR : x ∈ X.filter (Bare G p) :=
+            mem_filter.mpr ⟨hxX, ⟨hyBare.1.symm, by
+              intro ⟨w, hwx, hwp⟩
+              exact hyBare.2 ⟨w, hwp, hwx⟩⟩⟩
+          have hpZ : x ∈ Z := by simpa [hR_eq_Z] using hpR
+          have hdisj : Disjoint K Z := by
+            apply Finset.disjoint_left.mpr
+            intro y hyK hyZ
+            have hlt := (mem_filter.mp hyK).2
+            have hseven := (mem_filter.mp hyZ).2.2
+            omega
+          exact (Finset.disjoint_left.mp hdisj) hx hpZ
+        exact Finset.mem_erase.mpr ⟨hyNeP, Finset.mem_sdiff.mpr ⟨hyH, hyX⟩⟩
+      have hYerase : (Y.erase p).card = 2 := by
+        rw [Finset.card_erase_of_mem hpY, hYcard]
+      change N.card ≤ 2
+      calc
+        N.card ≤ (Y.erase p).card := Finset.card_le_card hNsub
+        _ = 2 := hYerase
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+    rw [hEq] at hCut
+    omega
+  have hpS : p ∈ S := mem_inter.mpr ⟨hpJ, hpH⟩
+  have hOtherGrade (x : Fin 67) (hx : x ∈ S \ {p}) : bareDegree G x ≤ 8 := by
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNeP : x ≠ p := by simpa using (mem_sdiff.mp hx).2
+    by_cases hxY : x ∈ Y
+    · have hxBare := hPAllY x (Finset.mem_erase.mpr ⟨hxNeP, hxY⟩)
+      exact False.elim (hJInd hpJ hxJ hxBare.1.ne hxBare.1)
+    · have hxX : x ∈ X := by
+        by_contra hxX
+        exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+      by_cases hxK : x ∈ K
+      · exact hKgrade x hxK
+      · by_cases hxZ : x ∈ Z
+        · have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+          have hpBare := (mem_filter.mp hxR).2
+          exact False.elim (hJInd hpJ hxJ hpBare.1.ne hpBare.1)
+        · have hxSp7 : spokes G H x = 7 := by
+            have hxNotLt : ¬ spokes G H x < 7 := by
+              intro hlt
+              exact hxK (mem_filter.mpr ⟨hxX, hlt⟩)
+            have hxCap := hSp x hxH
+            omega
+          have hxGrade := hXgrade x hxX
+          by_contra! hb
+          have hCases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+          rcases hCases with hb8 | hb9
+          · exact hxZ (mem_filter.mpr ⟨hxX, hb8, hxSp7⟩)
+          · exact hNoA x hxH hb9 hxSp7
+  let D := (S \ {p}) ∩ K
+  let U := (S \ {p}) \ K
+  have hDsub : D ⊆ S \ {p} := inter_subset_left
+  have hDcard : D.card ≤ 2 := by
+    calc
+      D.card ≤ K.card := card_le_card (inter_subset_right)
+      _ = 2 := hKcard
+  have hDsum : (∑ x ∈ D, bareDegree G x) ≤ 8 * D.card := by
+    calc
+      _ ≤ ∑ x ∈ D, (8 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hKgrade x (mem_inter.mp hx).2
+      _ = 8 * D.card := by simp [Nat.mul_comm]
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 7 * U.card := by
+    calc
+      _ ≤ ∑ x ∈ U, (7 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        have hxU := (mem_sdiff.mp hx).1
+        have hxNotK := (mem_sdiff.mp hx).2
+        have hxS := mem_sdiff.mp hxU
+        have hxRest : x ∈ S \ {p} := hxU
+        have hxGrade8 := hOtherGrade x hxRest
+        have hxZ : x ∉ Z := by
+          intro hxZ
+          have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+          have hpBare := (mem_filter.mp hxR).2
+          exact hJInd hpJ (mem_inter.mp (mem_sdiff.mp hxRest).1).1 hpBare.1.ne hpBare.1
+        have hxX : x ∈ X := by
+          have hxH := (mem_inter.mp (mem_sdiff.mp hxRest).1).2
+          have hxY : x ∉ Y := by
+            intro hxY
+            have hxNeP := (mem_sdiff.mp hxRest).2
+            have hxBare := hPAllY x (Finset.mem_erase.mpr ⟨by simpa using hxNeP, hxY⟩)
+            exact hJInd hpJ (mem_inter.mp (mem_sdiff.mp hxRest).1).1 hxBare.1.ne hxBare.1
+          by_contra hxX
+          exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+        have hxSp7 : spokes G H x = 7 := by
+          have hxNotLt : ¬ spokes G H x < 7 := by
+            intro hlt
+            exact hxNotK (mem_filter.mpr ⟨hxX, hlt⟩)
+          have hxCap := hSp x (mem_inter.mp hxX).2
+          omega
+        have hxGrade := hXgrade x hxX
+        by_contra! hb
+        have hCases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+        rcases hCases with hb8 | hb9
+        · exact hxZ (mem_filter.mpr ⟨hxX, hb8, hxSp7⟩)
+        · exact hNoA x (mem_inter.mp hxX).2 hb9 hxSp7
+      _ = 7 * U.card := by simp [Nat.mul_comm]
+  have hRestSplit : (∑ x ∈ D, bareDegree G x) + (∑ x ∈ U, bareDegree G x) =
+      ∑ x ∈ S \ {p}, bareDegree G x := by
+    have h := sum_sdiff (f := bareDegree G) hDsub
+    have h' : (∑ x ∈ U, bareDegree G x) + (∑ x ∈ D, bareDegree G x) =
+        ∑ x ∈ S \ {p}, bareDegree G x := by
+      simpa [D, U, inter_comm, inter_left_comm, inter_assoc] using h
+    omega
+  have hRestCard : D.card + U.card = (S \ {p}).card := by
+    have h := card_sdiff_add_card_inter (S \ {p}) K
+    dsimp [D, U]
+    simpa [inter_comm, inter_left_comm, inter_assoc] using h
+  have hRestSum : (∑ x ∈ S \ {p}, bareDegree G x) ≤ 7 * (S \ {p}).card + 2 := by
+    rw [← hRestSplit]
+    rw [← hRestCard]
+    calc
+      _ ≤ 8 * D.card + 7 * U.card := add_le_add hDsum hUsum
+      _ = 7 * (D.card + U.card) + D.card := by omega
+      _ ≤ 7 * (D.card + U.card) + 2 := by omega
+  have hRestCardP : (S \ {p}).card = S.card - 1 := by
+    have h := card_sdiff_add_card_inter S ({p} : Finset (Fin 67))
+    have hi : (S ∩ ({p} : Finset (Fin 67))).card = 1 := by simp [hpS]
+    rw [hi] at h
+    omega
+  have hHighSum : (∑ x ∈ S, bareDegree G x) ≤ 10 + 7 * (S.card - 1) + 2 := by
+    have hSplit := sum_sdiff (f := bareDegree G) (show ({p} : Finset (Fin 67)) ⊆ S from by simp [hpS])
+    have hSum : (∑ x ∈ S \ {p}, bareDegree G x) + bareDegree G p =
+        ∑ x ∈ S, bareDegree G x := by simpa using hSplit
+    rw [← hSum, hp10]
+    rw [hRestCardP] at hRestSum
+    omega
+  have hLowSum : (∑ x ∈ J \ H, bareDegree G x) ≤ 5 * (J \ H).card := by
+    calc
+      _ ≤ ∑ x ∈ J \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact ctx.lowGrade x (mem_sdiff.mp hx).2
+      _ = 5 * (J \ H).card := by simp [Nat.mul_comm]
+  have hCard : (J \ H).card + S.card = 12 := by
+    have h := card_sdiff_add_card_inter J H
+    simpa [S, hJtwelve] using h
+  have hSmin : 1 ≤ S.card := card_pos.mpr ⟨p, hpS⟩
+  have hSmax : S.card ≤ 9 := hJHigh
+  have hSplit := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
+  change (∑ x ∈ J \ (J ∩ H), bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hSplit
+  rw [sdiff_inter_self_left] at hSplit
+  calc
+    _ = (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := hSplit.symm
+    _ ≤ 5 * (J \ H).card + (10 + 7 * (S.card - 1) + 2) := add_le_add hLowSum hHighSum
+    _ = 5 * (12 - S.card) + (10 + 7 * (S.card - 1) + 2) := by
+      have hLowCard : (J \ H).card = 12 - S.card := by omega
+      rw [hLowCard]
+    _ ≤ 83 := by
+      omega
+
+open Classical in
 theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_ten_impossible
     {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
     (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
@@ -2884,6 +3610,1319 @@ theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_ten
   have hRawLower : 66 ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
       ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
   omega
+open Classical in
+/-- In the width-ten four-spoke profile, dropping p from a local eleven still
+forces raw degree 56 and then a second omitted high contributes extra excess. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_eleven_impossible
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (hJ11 : J.card = 11)
+    (hJHigh : (J ∩ H).card ≤ 7) (hpNotJ : p ∉ J) (hvNotJ : v ∉ J)
+    (hRetained : 4 ≤ bareContacts G (J \ H) v) (hvZ : v ∈ (I ∩ H).filter
+      (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)) (hpv : Bare G p v) : False := by
+  let X := I ∩ H
+  let Z := X.filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)
+  let K := X.filter (fun x => spokes G H x < 7)
+  let Y := H \ X
+  let Q := Y.erase p
+  let S := J ∩ H
+  have hGeom := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_crossing_profile
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hKcard : K.card = 2 := by simpa [X, K] using hGeom.1
+  have hZcard : Z.card = 4 := by simpa [X, Z] using hGeom.2.1
+  have hRcard' : (X.filter (Bare G p)).card = 4 := by simpa [X] using hRcard
+  have hZsubR : Z ⊆ X.filter (Bare G p) := by
+    simpa [X, Z, K, Y] using
+      rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_all_V_in_hub
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hZ_eq_R : Z = X.filter (Bare G p) :=
+    Finset.eq_of_subset_of_card_le hZsubR (by rw [hZcard, hRcard'])
+  have hR_eq_Z : X.filter (Bare G p) = Z := hZ_eq_R.symm
+  have hKZDisj : Disjoint K Z := by
+    apply Finset.disjoint_left.mpr
+    intro x hxK hxZ
+    have hxlt := (mem_filter.mp hxK).2
+    have hx7 := (mem_filter.mp hxZ).2.2
+    omega
+  have hDef : (∑ x ∈ X, (7 - spokes G H x)) ≤ 2 :=
+    rank_twelve_maximum_selected_deficit_le_two ctx hH hAlpha hSp hI hI12
+  have hKDef : (∑ x ∈ K, (7 - spokes G H x)) ≤ 2 := by
+    have hSub : K ⊆ X := filter_subset _ _
+    have hSplit := sum_sdiff (f := fun x => 7 - spokes G H x) hSub
+    omega
+  have hKSp (x : Fin 67) (hx : x ∈ K) : spokes G H x = 6 := by
+    have hxlt := (mem_filter.mp hx).2
+    have hxcap := hSp x (mem_inter.mp (mem_filter.mp hx).1).2
+    have hOther : ∑ y ∈ K.erase x, (7 - spokes G H y) ≥ 1 := by
+      have hErase : (K.erase x).card = 1 := by
+        rw [Finset.card_erase_of_mem hx, hKcard]
+      have hOneSum : (∑ y ∈ K.erase x, (1 : ℕ)) = 1 := by simp [hErase]
+      have hLe : (∑ y ∈ K.erase x, (1 : ℕ)) ≤
+          ∑ y ∈ K.erase x, (7 - spokes G H y) := by
+        apply sum_le_sum
+        intro y hy
+        have hyK := (Finset.mem_erase.mp hy).2
+        have hylt := (mem_filter.mp hyK).2
+        have hycap := hSp y (mem_inter.mp (mem_filter.mp hyK).1).2
+        omega
+      rw [← hOneSum]
+      exact hLe
+    have hOne : 1 ≤ 7 - spokes G H x := by omega
+    have hSplit := sum_erase_add (s := K) (f := fun y => 7 - spokes G H y) hx
+    omega
+  have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+  have hXgrade (x : Fin 67) (hx : x ∈ X) : bareDegree G x ≤ 9 :=
+    hBudget.2.2 (by simp [X, hWidth] : 9 ≤ X.card) x hx
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have h := hXgrade p hpX
+    omega
+  have hYcard : Y.card = 3 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hH, hWidth] at h
+    simpa [Y] using h
+  have hpY : p ∈ Y := Finset.mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hQcard : Q.card = 2 := by
+    rw [Finset.card_erase_of_mem hpY, hYcard]
+  have hPHigh : bareContacts G H p = 6 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hPX : bareContacts G X p = 4 := by
+    change (X.filter (Bare G p)).card = 4
+    exact hRcard'
+  have hPY : bareContacts G Y p = 2 := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    have hSub : X ⊆ H := inter_subset_right
+    have hPart' : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+      simpa [Y, inter_eq_right.mpr hSub] using hPart
+    rw [hPHigh, hPX] at hPart'
+    omega
+  have hPAllQ : ∀ q ∈ Q, Bare G p q := by
+    intro q hq
+    have hFilterSub : Y.filter (Bare G p) ⊆ Q := by
+      intro y hy
+      have hyY := (mem_filter.mp hy).1
+      have hyBare := (mem_filter.mp hy).2
+      have hyNe : y ≠ p := by
+        intro heq
+        subst y
+        exact hyBare.1.ne rfl
+      exact Finset.mem_erase.mpr ⟨hyNe, hyY⟩
+    have hFilterCard : (Y.filter (Bare G p)).card = 2 := by
+      change bareContacts G Y p = 2
+      exact hPY
+    have hFilterEq : Y.filter (Bare G p) = Q :=
+      Finset.eq_of_subset_of_card_le hFilterSub (by rw [hFilterCard, hQcard])
+    have hqMem : q ∈ Y.filter (Bare G p) := by simpa [Q, hFilterEq] using hq
+    exact (mem_filter.mp hqMem).2
+  have hPContactQ : bareContacts G Q p = 2 := by
+    change (Q.filter (Bare G p)).card = 2
+    have hEq : Q.filter (Bare G p) = Q := by
+      apply Finset.Subset.antisymm
+      · exact filter_subset _ _
+      · intro q hq
+        exact mem_filter.mpr ⟨hq, hPAllQ q hq⟩
+    rw [hEq, hQcard]
+  have hKgrade (x : Fin 67) (hx : x ∈ K) : bareDegree G x ≤ 8 := by
+    have hxX := (mem_filter.mp hx).1
+    have hxH := (mem_inter.mp hxX).2
+    have hxSp := hKSp x hx
+    have hRow : bareContacts G H x ≤ 2 := by
+      let N := H.filter (Bare G x)
+      have hNsub : N ⊆ Q := by
+        intro y hy
+        have hyH := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        have hyX : y ∉ X := by
+          intro hyX
+          exact hI (mem_inter.mp hxX).1 (mem_inter.mp hyX).1 hyBare.1.ne hyBare.1
+        have hyNeP : y ≠ p := by
+          intro hyp
+          subst y
+          have hpR : x ∈ X.filter (Bare G p) :=
+            mem_filter.mpr ⟨hxX, ⟨hyBare.1.symm, by
+              intro ⟨w, hwx, hwp⟩
+              exact hyBare.2 ⟨w, hwp, hwx⟩⟩⟩
+          have hpZ : x ∈ Z := by simpa [hR_eq_Z] using hpR
+          exact (Finset.disjoint_left.mp hKZDisj) hx hpZ
+        exact Finset.mem_erase.mpr ⟨hyNeP, Finset.mem_sdiff.mpr ⟨hyH, hyX⟩⟩
+      have hNcard : N.card ≤ 2 := by
+        calc
+          N.card ≤ Q.card := Finset.card_le_card hNsub
+          _ = 2 := hQcard
+      change N.card ≤ 2
+      exact hNcard
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+    rw [hEq] at hCut
+    omega
+  have hRegularGrade (x : Fin 67) (hx : x ∈ X) (hxK : x ∉ K) (hxZ : x ∉ Z) :
+      bareDegree G x ≤ 7 := by
+    have hxH := (mem_inter.mp hx).2
+    have hxSp : spokes G H x = 7 := by
+      have hxNotLt : ¬ spokes G H x < 7 := by
+        intro hlt
+        exact hxK (mem_filter.mpr ⟨hx, hlt⟩)
+      have hxCap := hSp x hxH
+      omega
+    have hxGrade := hXgrade x hx
+    by_contra! hbad
+    have hcases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+    rcases hcases with hb8 | hb9
+    · exact hxZ (mem_filter.mpr ⟨hx, hb8, hxSp⟩)
+    · exact hNoA x hxH hb9 hxSp
+  have hQHigh (q : Fin 67) (hq : q ∈ Q) : bareDegree G q ≤ 9 := by
+    have hContactsX : bareContacts G X q = 2 := by
+      have h := hGeom.2.2.2.1 q hq
+      simpa [X, Y, Q] using h
+    have hContactsY : bareContacts G Y q ≤ 1 := by
+      let N := Y.filter (Bare G q)
+      have hNsub : N ⊆ ({p} : Finset (Fin 67)) := by
+        intro y hy
+        have hyY := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        by_cases hyp : y = p
+        · simpa [hyp] using (Finset.mem_singleton_self p)
+        · have hyQ : y ∈ Q := Finset.mem_erase.mpr ⟨by
+            intro hyEq
+            subst y
+            exact hyp rfl, hyY⟩
+          have hqp : Bare G q p := by
+            have hqp0 := hPAllQ q hq
+            refine ⟨hqp0.1.symm, ?_⟩
+            rintro ⟨w, hwq, hwp⟩
+            exact hqp0.2 ⟨w, hwp, hwq⟩
+          have hypBare := hPAllQ y hyQ
+          exact False.elim (hqp.2 ⟨y, hyBare.1.symm, hypBare.1.symm⟩)
+      have hNcard : N.card ≤ 1 := by
+        calc
+          N.card ≤ ({p} : Finset (Fin 67)).card := Finset.card_le_card hNsub
+          _ = 1 := by simp
+      change N.card ≤ 1
+      exact hNcard
+    have hContactsH : bareContacts G H q ≤ 3 := by
+      have hPart := bareContacts_partition (G := G) (I := H) (H := X) q
+      have hSub : X ⊆ H := inter_subset_right
+      have hPart' : bareContacts G Y q + bareContacts G X q = bareContacts G H q := by
+        simpa [Y, inter_eq_right.mpr hSub] using hPart
+      omega
+    have hGrade := rank_twelve_no_eight_high_grade_le_ten ctx hH hAlpha hSp (mem_sdiff.mp
+      (Finset.mem_erase.mp hq).2).1
+    by_contra! h10
+    have hb10 : bareDegree G q = 10 := by omega
+    have hc5 := rank_twelve_no_eight_grade_ten_spokes_le_five ctx hH hAlpha hSp
+      (mem_sdiff.mp (Finset.mem_erase.mp hq).2).1 hb10
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) q
+    rw [hEq] at hCut
+    omega
+  have hpS : p ∉ S := by
+    intro hpS
+    exact hpNotJ (mem_inter.mp hpS).1
+  have hSgrade (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 9 := by
+    have hxH := (mem_inter.mp hx).2
+    by_cases hxQ : x ∈ Q
+    · exact hQHigh x hxQ
+    · have hxX : x ∈ X := by
+        have hxY : x ∉ Y := by
+          intro hxY
+          have hxP := hpY
+          have hxNotP : x ≠ p := by
+            intro hEq
+            subst x
+            exact hpS (mem_inter.mpr ⟨(mem_inter.mp hx).1, hpH⟩)
+          have hxQ' : x ∈ Q := Finset.mem_erase.mpr ⟨hxNotP, hxY⟩
+          exact hxQ hxQ'
+        by_contra hxX
+        exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+      by_cases hxK : x ∈ K
+      · exact le_trans (hKgrade x hxK) (by omega)
+      · by_cases hxZ : x ∈ Z
+        · have hx8 := (mem_filter.mp hxZ).2.1
+          omega
+        · exact le_trans (hRegularGrade x hxX hxK hxZ) (by omega)
+  let D := S ∩ Q
+  let U := S \ Q
+  have hSgradeU (x : Fin 67) (hx : x ∈ U) : bareDegree G x ≤ 8 := by
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNotQ := (mem_sdiff.mp hx).2
+    have hxX : x ∈ X := by
+      by_contra hxNotX
+      have hxY : x ∈ Y := Finset.mem_sdiff.mpr ⟨hxH, hxNotX⟩
+      have hxNotP : x ≠ p := by
+        intro hEq
+        subst x
+        exact hpNotJ hxJ
+      exact hxNotQ (Finset.mem_erase.mpr ⟨hxNotP, hxY⟩)
+    by_cases hxK : x ∈ K
+    · exact hKgrade x hxK
+    · by_cases hxZ : x ∈ Z
+      · have hx8 := (mem_filter.mp hxZ).2.1
+        omega
+      · exact le_trans (hRegularGrade x hxX hxK hxZ) (by omega)
+  have hDcard : D.card ≤ 2 := by
+    calc
+      D.card ≤ Q.card := card_le_card inter_subset_right
+      _ = 2 := hQcard
+  have hDsum : (∑ x ∈ D, bareDegree G x) ≤ 9 * D.card := by
+    calc
+      _ ≤ ∑ x ∈ D, (9 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hQHigh x (mem_inter.mp hx).2
+      _ = 9 * D.card := by simp [Nat.mul_comm]
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 8 * U.card := by
+    calc
+      _ ≤ ∑ x ∈ U, (8 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hSgradeU x hx
+      _ = 8 * U.card := by simp [Nat.mul_comm]
+  have hSplit : (∑ x ∈ D, bareDegree G x) + (∑ x ∈ U, bareDegree G x) =
+      ∑ x ∈ S, bareDegree G x := by
+    have h := sum_sdiff (f := bareDegree G) (show D ⊆ S from inter_subset_left)
+    have h' : (∑ x ∈ U, bareDegree G x) + (∑ x ∈ D, bareDegree G x) =
+        ∑ x ∈ S, bareDegree G x := by simpa [D, U, inter_comm] using h
+    omega
+  have hCard : D.card + U.card = S.card := by
+    have h := card_sdiff_add_card_inter S Q
+    dsimp [D, U]
+    simpa [inter_comm] using h
+  have hHighSum : (∑ x ∈ S, bareDegree G x) ≤ 8 * S.card + 2 := by
+    rw [← hSplit, ← hCard]
+    calc
+      _ ≤ 9 * D.card + 8 * U.card := add_le_add hDsum hUsum
+      _ = 8 * (D.card + U.card) + D.card := by omega
+      _ ≤ 8 * (D.card + U.card) + 2 := by omega
+  have hLowSum : (∑ x ∈ J \ H, bareDegree G x) ≤ 5 * (J \ H).card := by
+    calc
+      _ ≤ ∑ x ∈ J \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact ctx.lowGrade x (mem_sdiff.mp hx).2
+      _ = 5 * (J \ H).card := by simp [Nat.mul_comm]
+  have hCardJ : (J \ H).card + S.card = 11 := by
+    have h := card_sdiff_add_card_inter J H
+    simpa [S, hJ11] using h
+  have hSle : S.card ≤ 7 := by simpa [S] using hJHigh
+  have hLowCard : (J \ H).card = 11 - S.card := by omega
+  have hSplitJ : (∑ x ∈ J, bareDegree G x) =
+      (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := by
+    have hs := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
+    simpa [S, sdiff_inter_self_left] using hs.symm
+  have hRawUpperFormula : (∑ x ∈ J, bareDegree G x) ≤ 57 + 3 * S.card := by
+    calc
+      _ = (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := hSplitJ
+      _ ≤ 5 * (J \ H).card + (8 * S.card + 2) := add_le_add hLowSum hHighSum
+      _ = 5 * (11 - S.card) + (8 * S.card + 2) := by rw [hLowCard]
+      _ = 57 + 3 * S.card := by omega
+  have hRawUpper : (∑ x ∈ J, bareDegree G x) ≤ 78 := by omega
+  have hMarked : 4 ≤ bareContacts G J v := by
+    have hp := bareContacts_partition (G := G) (I := J) (H := H) v
+    change bareContacts G (J \ H) v + bareContacts G (J ∩ H) v = bareContacts G J v at hp
+    omega
+  have hFloor : 74 ≤ effective G J :=
+    effective_floor_at_local_eleven ctx.fourFree ctx.no14 hJInd hLocal hJ11
+  change 74 ≤ ∑ x ∈ univ \ J, min (bareContacts G J x) 2 at hFloor
+  have hRawEq := bareDegree_sum_eq_effective_add_excess hJInd
+  change (∑ x ∈ J, bareDegree G x) =
+    (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) at hRawEq
+  have hExV : 2 ≤ bareContacts G J v - 2 := by omega
+  have hExSet : 2 ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have hOne := single_le_sum (s := univ \ J)
+      (f := fun x => bareContacts G J x - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ _, hvNotJ⟩)
+    omega
+  have hRawLower : 76 ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
+  have hRawLowerJ : 76 ≤ ∑ x ∈ J, bareDegree G x := by omega
+  have hSCard : S.card = 7 := by omega
+  have hLowMax : (∑ x ∈ J \ H, bareDegree G x) ≤ 20 := by
+    calc
+      _ ≤ 5 * (J \ H).card := hLowSum
+      _ = 20 := by simp [hLowCard, hSCard]
+  have hHighLower : 56 ≤ ∑ x ∈ S, bareDegree G x := by omega
+  have hUX : U ⊆ X := by
+    intro x hx
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNotQ := (mem_sdiff.mp hx).2
+    by_contra hxNotX
+    have hxY : x ∈ Y := Finset.mem_sdiff.mpr ⟨hxH, hxNotX⟩
+    have hxNotP : x ≠ p := by
+      intro heq
+      subst x
+      exact hpNotJ hxJ
+    exact hxNotQ (Finset.mem_erase.mpr ⟨hxNotP, hxY⟩)
+  have sum_grade8_cap (A : Finset (Fin 67)) (hA : ∀ x ∈ A, bareDegree G x ≤ 8)
+      (n : ℕ) (hCount : (A.filter (fun x => bareDegree G x = 8)).card ≤ n) :
+      (∑ x ∈ A, bareDegree G x) ≤ 7 * A.card + n := by
+    let W := A.filter (fun x => bareDegree G x = 8)
+    have hWsub : W ⊆ A := filter_subset _ _
+    have hCount' : W.card ≤ n := by simpa [W] using hCount
+    have hRestGrade (x : Fin 67) (hx : x ∈ A \ W) : bareDegree G x ≤ 7 := by
+      have hxA := (mem_sdiff.mp hx).1
+      have hxNotW := (mem_sdiff.mp hx).2
+      have hxNot8 : bareDegree G x ≠ 8 := by
+        intro h8
+        exact hxNotW (mem_filter.mpr ⟨hxA, h8⟩)
+      have hxgrade := hA x hxA
+      omega
+    have hSplit := sum_sdiff (f := bareDegree G) (show W ⊆ A from hWsub)
+    have hCardSplit := card_sdiff_add_card_inter A W
+    have hCardSplit' : (A \ W).card + W.card = A.card := by
+      simpa [inter_eq_right.mpr hWsub] using hCardSplit
+    calc
+      _ = (∑ x ∈ W, bareDegree G x) + (∑ x ∈ A \ W, bareDegree G x) := by omega
+      _ ≤ (∑ x ∈ W, (8 : ℕ)) + (∑ x ∈ A \ W, (7 : ℕ)) := by
+        apply add_le_add
+        · apply sum_le_sum
+          intro x hx
+          rw [(mem_filter.mp hx).2]
+        · apply sum_le_sum
+          intro x hx
+          exact hRestGrade x hx
+      _ = 8 * W.card + 7 * (A \ W).card := by simp [Nat.mul_comm]
+      _ = 7 * A.card + W.card := by omega
+      _ ≤ 7 * A.card + n := by omega
+  have hQtoK (q : Fin 67) (hq : q ∈ Q) : X.filter (Bare G q) = K := by
+    have hSub : X.filter (Bare G q) ⊆ K := by
+      intro x hx
+      have hER := hGeom.2.2.2.2.2 q hq hx
+      have hE := (Finset.mem_sdiff.mp hER).1
+      have hNotR := (Finset.mem_sdiff.mp hER).2
+      rcases Finset.mem_union.mp hE with hxK | hxZ
+      · exact hxK
+      · have hxZ' : x ∈ Z := by simpa [X, Z] using hxZ
+        have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ'
+        exact False.elim (hNotR hxR)
+    have hCard : (X.filter (Bare G q)).card = 2 := by
+      change bareContacts G X q = 2
+      exact hGeom.2.2.2.1 q hq
+    exact Finset.eq_of_subset_of_card_le hSub (by rw [hCard, hKcard])
+  have hCardD : D.card ≤ 2 := by
+    calc
+      D.card ≤ Q.card := card_le_card inter_subset_right
+      _ = 2 := hQcard
+  have hD0 : D.card = 0 → False := by
+    intro hd
+    have hUcard : U.card = 7 := by rw [hSCard, hd] at hCard; omega
+    have hWsub : (U.filter (fun x => bareDegree G x = 8)) ⊆ K ∪ Z := by
+      intro x hx
+      have hxU := (mem_filter.mp hx).1
+      have hxX := hUX hxU
+      have hx8 := (mem_filter.mp hx).2
+      by_cases hxK : x ∈ K
+      · exact Finset.mem_union.mpr (Or.inl hxK)
+      · by_cases hxZ : x ∈ Z
+        · exact Finset.mem_union.mpr (Or.inr hxZ)
+        · have hlt := hRegularGrade x hxX hxK hxZ
+          omega
+    have hWcard : (U.filter (fun x => bareDegree G x = 8)).card ≤ 6 := by
+      calc
+        _ ≤ (K ∪ Z).card := card_le_card hWsub
+        _ = 6 := by simp [card_union_of_disjoint hKZDisj, hKcard, hZcard]
+    have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+    have hUsum0 := sum_grade8_cap U hUgrade 6 hWcard
+    have hDsum0 : (∑ x ∈ D, bareDegree G x) = 0 := by
+      have h := hDsum
+      rw [hd] at h
+      omega
+    have hHigh := hSplit.symm
+    omega
+  have hD1 : D.card = 1 → False := by
+    intro hd
+    obtain ⟨q, hqD⟩ := card_pos.mp (by rw [hd]; norm_num : 0 < D.card)
+    have hqQ : q ∈ Q := (mem_inter.mp hqD).2
+    have hqS : q ∈ S := (mem_inter.mp hqD).1
+    have hDisjUK : Disjoint U K := by
+      apply Finset.disjoint_left.mpr
+      intro x hxU hxK
+      have hxFilter : x ∈ X.filter (Bare G q) := by rw [hQtoK q hqQ]; exact hxK
+      have hxBare := (mem_filter.mp hxFilter).2
+      exact hJInd (mem_inter.mp hqS).1 (mem_inter.mp (mem_sdiff.mp hxU).1).1 hxBare.1.ne hxBare.1
+    have hWsub : (U.filter (fun x => bareDegree G x = 8)) ⊆ Z := by
+      intro x hx
+      have hxU := (mem_filter.mp hx).1
+      have hxX := hUX hxU
+      have hx8 := (mem_filter.mp hx).2
+      have hxNotK : x ∉ K := by
+        intro hxK
+        exact (Finset.disjoint_left.mp hDisjUK) hxU hxK
+      by_cases hxZ : x ∈ Z
+      · exact hxZ
+      · have hlt := hRegularGrade x hxX hxNotK hxZ
+        omega
+    have hWcard : (U.filter (fun x => bareDegree G x = 8)).card ≤ 4 := by
+      calc
+        _ ≤ Z.card := card_le_card hWsub
+        _ = 4 := hZcard
+    have hUcard : U.card = 6 := by rw [hSCard, hd] at hCard; omega
+    have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+    have hUsumTight : (∑ x ∈ U, bareDegree G x) ≤ 46 := by
+      have hW := sum_grade8_cap U hUgrade 4 hWcard
+      calc
+        _ ≤ 7 * U.card + 4 := hW
+        _ = 46 := by simp [hUcard]
+    have hDsum1 : (∑ x ∈ D, bareDegree G x) ≤ 9 := by
+      calc
+        _ ≤ 9 * D.card := hDsum
+        _ = 9 := by simp [hd]
+    have hHigh := hSplit.symm
+    omega
+  have hDcardEq : D.card = 2 := by
+    by_contra hnot
+    have hCases : D.card = 0 ∨ D.card = 1 := by omega
+    rcases hCases with hd | hd
+    · exact False.elim (hD0 hd)
+    · exact False.elim (hD1 hd)
+  have hDEqQ : D = Q := by
+    apply Finset.eq_of_subset_of_card_le (show D ⊆ Q from inter_subset_right)
+    rw [hDcardEq, hQcard]
+  have hQsubS : Q ⊆ S := by rw [← hDEqQ]; exact inter_subset_left
+  have hUcard : U.card = 5 := by rw [hSCard, hDcardEq] at hCard; omega
+  have hUKdisj : Disjoint U K := by
+    apply Finset.disjoint_left.mpr
+    intro x hxU hxK
+    obtain ⟨q, hqQ⟩ := card_pos.mp (by rw [hQcard]; norm_num : 0 < Q.card)
+    have hxFilter : x ∈ X.filter (Bare G q) := by rw [hQtoK q hqQ]; exact hxK
+    have hxBare := (mem_filter.mp hxFilter).2
+    exact hJInd (mem_inter.mp (hQsubS hqQ)).1 (mem_inter.mp (mem_sdiff.mp hxU).1).1 hxBare.1.ne hxBare.1
+  let W := U.filter (fun x => bareDegree G x = 8)
+  have hWsubZ : W ⊆ Z := by
+    intro x hx
+    have hxU := (mem_filter.mp hx).1
+    have hxX := hUX hxU
+    have hx8 := (mem_filter.mp hx).2
+    have hxNotK : x ∉ K := by intro hxK; exact (Finset.disjoint_left.mp hUKdisj) hxU hxK
+    by_cases hxZ : x ∈ Z
+    · exact hxZ
+    · have hlt := hRegularGrade x hxX hxNotK hxZ
+      omega
+  have hzCard : W.card ≤ 4 := by
+    calc
+      _ ≤ Z.card := card_le_card hWsubZ
+      _ = 4 := hZcard
+  have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 35 + W.card := by
+    have h := sum_grade8_cap U hUgrade W.card (by simp [W])
+    simpa [hUcard, Nat.mul_comm] using h
+  have hHighUpper : (∑ x ∈ S, bareDegree G x) ≤ 53 + W.card := by
+    have hDupper : (∑ x ∈ D, bareDegree G x) ≤ 18 := by
+      calc
+        _ ≤ 9 * D.card := hDsum
+        _ = 18 := by simp [hDcardEq]
+    have hSplitHigh := hSplit
+    omega
+  have hpNeV : p ≠ v := by
+    intro heq
+    subst v
+    exact hpNotX ((mem_filter.mp hvZ).1)
+  have hPContacts : 2 + W.card ≤ bareContacts G J p := by
+    let P := Q ∪ W
+    have hDisj : Disjoint Q W := by
+      apply Finset.disjoint_left.mpr
+      intro x hxQ hxW
+      have hxW' := (mem_filter.mp hxW).1
+      have hxX := hUX hxW'
+      have hxY := (mem_erase.mp hxQ).2
+      exact (mem_sdiff.mp hxY).2 hxX
+    have hPsub : P ⊆ J.filter (Bare G p) := by
+      intro x hx
+      rcases Finset.mem_union.mp hx with hxQ | hxW
+      · exact mem_filter.mpr ⟨(mem_inter.mp (hQsubS hxQ)).1, hPAllQ x hxQ⟩
+      · have hxU := (mem_filter.mp hxW).1
+        have hxS := (mem_sdiff.mp hxU).1
+        have hxZ : x ∈ Z := hWsubZ hxW
+        have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+        exact mem_filter.mpr ⟨(mem_inter.mp hxS).1, (mem_filter.mp hxR).2⟩
+    have hPcard : P.card = 2 + W.card := by
+      simp [P, hDisj, hQcard, Nat.add_comm]
+    change 2 + W.card ≤ (J.filter (Bare G p)).card
+    rw [← hPcard]
+    exact card_le_card hPsub
+  have hExP : W.card ≤ bareContacts G J p - 2 := by omega
+  have hExPair : 2 + W.card ≤ ∑ x ∈ insert p ({v} : Finset (Fin 67)),
+      (bareContacts G J x - 2) := by
+    have hpvNe : p ≠ v := hpNeV
+    simp [hpvNe]
+    omega
+  have hPairSub : insert p ({v} : Finset (Fin 67)) ⊆ univ \ J := by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with rfl | hxv
+    · exact Finset.mem_sdiff.mpr ⟨mem_univ _, hpNotJ⟩
+    · have heq : x = v := by simpa using hxv
+      subst x
+      exact Finset.mem_sdiff.mpr ⟨mem_univ _, hvNotJ⟩
+  have hExAll : 2 + W.card ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have h := sum_le_sum_of_subset_of_nonneg (s := insert p ({v} : Finset (Fin 67)))
+      (t := univ \ J) (f := fun x => bareContacts G J x - 2) hPairSub
+      (by intros; exact Nat.zero_le _)
+    exact le_trans hExPair h
+  have hRawLowerW : 76 + W.card ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
+  have hRawUpperW : (∑ x ∈ J, bareDegree G x) ≤ 73 + W.card := by
+    rw [hSplitJ]
+    omega
+  omega
+open Classical in
+/-- In the width-ten four-spoke profile, dropping p from a local eleven still
+forces raw degree 56 and then a second omitted high contributes extra excess. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_twelve_impossible
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (hJ12 : J.card = 12)
+    (hJHigh : (J ∩ H).card ≤ 9) (hpNotJ : p ∉ J) (hvNotJ : v ∉ J)
+    (hRetained : 3 ≤ bareContacts G (J \ H) v) (hvZ : v ∈ (I ∩ H).filter
+      (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)) (hpv : Bare G p v) : False := by
+  let X := I ∩ H
+  let Z := X.filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)
+  let K := X.filter (fun x => spokes G H x < 7)
+  let Y := H \ X
+  let Q := Y.erase p
+  let S := J ∩ H
+  have hGeom := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_crossing_profile
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hKcard : K.card = 2 := by simpa [X, K] using hGeom.1
+  have hZcard : Z.card = 4 := by simpa [X, Z] using hGeom.2.1
+  have hRcard' : (X.filter (Bare G p)).card = 4 := by simpa [X] using hRcard
+  have hZsubR : Z ⊆ X.filter (Bare G p) := by
+    simpa [X, Z, K, Y] using
+      rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_all_V_in_hub
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  have hZ_eq_R : Z = X.filter (Bare G p) :=
+    Finset.eq_of_subset_of_card_le hZsubR (by rw [hZcard, hRcard'])
+  have hR_eq_Z : X.filter (Bare G p) = Z := hZ_eq_R.symm
+  have hKZDisj : Disjoint K Z := by
+    apply Finset.disjoint_left.mpr
+    intro x hxK hxZ
+    have hxlt := (mem_filter.mp hxK).2
+    have hx7 := (mem_filter.mp hxZ).2.2
+    omega
+  have hDef : (∑ x ∈ X, (7 - spokes G H x)) ≤ 2 :=
+    rank_twelve_maximum_selected_deficit_le_two ctx hH hAlpha hSp hI hI12
+  have hKDef : (∑ x ∈ K, (7 - spokes G H x)) ≤ 2 := by
+    have hSub : K ⊆ X := filter_subset _ _
+    have hSplit := sum_sdiff (f := fun x => 7 - spokes G H x) hSub
+    omega
+  have hKSp (x : Fin 67) (hx : x ∈ K) : spokes G H x = 6 := by
+    have hxlt := (mem_filter.mp hx).2
+    have hxcap := hSp x (mem_inter.mp (mem_filter.mp hx).1).2
+    have hOther : ∑ y ∈ K.erase x, (7 - spokes G H y) ≥ 1 := by
+      have hErase : (K.erase x).card = 1 := by
+        rw [Finset.card_erase_of_mem hx, hKcard]
+      have hOneSum : (∑ y ∈ K.erase x, (1 : ℕ)) = 1 := by simp [hErase]
+      have hLe : (∑ y ∈ K.erase x, (1 : ℕ)) ≤
+          ∑ y ∈ K.erase x, (7 - spokes G H y) := by
+        apply sum_le_sum
+        intro y hy
+        have hyK := (Finset.mem_erase.mp hy).2
+        have hylt := (mem_filter.mp hyK).2
+        have hycap := hSp y (mem_inter.mp (mem_filter.mp hyK).1).2
+        omega
+      rw [← hOneSum]
+      exact hLe
+    have hOne : 1 ≤ 7 - spokes G H x := by omega
+    have hSplit := sum_erase_add (s := K) (f := fun y => 7 - spokes G H y) hx
+    omega
+  have hBudget := rank_twelve_no_eight_noA_maximum_budget ctx hH hAlpha hSp hNoA hI hI12
+  have hXgrade (x : Fin 67) (hx : x ∈ X) : bareDegree G x ≤ 9 :=
+    hBudget.2.2 (by simp [X, hWidth] : 9 ≤ X.card) x hx
+  have hpNotX : p ∉ X := by
+    intro hpX
+    have h := hXgrade p hpX
+    omega
+  have hYcard : Y.card = 3 := by
+    have h := card_sdiff_of_subset (show X ⊆ H from inter_subset_right)
+    rw [hH, hWidth] at h
+    simpa [Y] using h
+  have hpY : p ∈ Y := Finset.mem_sdiff.mpr ⟨hpH, hpNotX⟩
+  have hQcard : Q.card = 2 := by
+    rw [Finset.card_erase_of_mem hpY, hYcard]
+  have hPHigh : bareContacts G H p = 6 := by
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) p
+    rw [hEq] at hCut
+    omega
+  have hPX : bareContacts G X p = 4 := by
+    change (X.filter (Bare G p)).card = 4
+    exact hRcard'
+  have hPY : bareContacts G Y p = 2 := by
+    have hPart := bareContacts_partition (G := G) (I := H) (H := X) p
+    have hSub : X ⊆ H := inter_subset_right
+    have hPart' : bareContacts G Y p + bareContacts G X p = bareContacts G H p := by
+      simpa [Y, inter_eq_right.mpr hSub] using hPart
+    rw [hPHigh, hPX] at hPart'
+    omega
+  have hPAllQ : ∀ q ∈ Q, Bare G p q := by
+    intro q hq
+    have hFilterSub : Y.filter (Bare G p) ⊆ Q := by
+      intro y hy
+      have hyY := (mem_filter.mp hy).1
+      have hyBare := (mem_filter.mp hy).2
+      have hyNe : y ≠ p := by
+        intro heq
+        subst y
+        exact hyBare.1.ne rfl
+      exact Finset.mem_erase.mpr ⟨hyNe, hyY⟩
+    have hFilterCard : (Y.filter (Bare G p)).card = 2 := by
+      change bareContacts G Y p = 2
+      exact hPY
+    have hFilterEq : Y.filter (Bare G p) = Q :=
+      Finset.eq_of_subset_of_card_le hFilterSub (by rw [hFilterCard, hQcard])
+    have hqMem : q ∈ Y.filter (Bare G p) := by simpa [Q, hFilterEq] using hq
+    exact (mem_filter.mp hqMem).2
+  have hPContactQ : bareContacts G Q p = 2 := by
+    change (Q.filter (Bare G p)).card = 2
+    have hEq : Q.filter (Bare G p) = Q := by
+      apply Finset.Subset.antisymm
+      · exact filter_subset _ _
+      · intro q hq
+        exact mem_filter.mpr ⟨hq, hPAllQ q hq⟩
+    rw [hEq, hQcard]
+  have hKgrade (x : Fin 67) (hx : x ∈ K) : bareDegree G x ≤ 8 := by
+    have hxX := (mem_filter.mp hx).1
+    have hxH := (mem_inter.mp hxX).2
+    have hxSp := hKSp x hx
+    have hRow : bareContacts G H x ≤ 2 := by
+      let N := H.filter (Bare G x)
+      have hNsub : N ⊆ Q := by
+        intro y hy
+        have hyH := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        have hyX : y ∉ X := by
+          intro hyX
+          exact hI (mem_inter.mp hxX).1 (mem_inter.mp hyX).1 hyBare.1.ne hyBare.1
+        have hyNeP : y ≠ p := by
+          intro hyp
+          subst y
+          have hpR : x ∈ X.filter (Bare G p) :=
+            mem_filter.mpr ⟨hxX, ⟨hyBare.1.symm, by
+              intro ⟨w, hwx, hwp⟩
+              exact hyBare.2 ⟨w, hwp, hwx⟩⟩⟩
+          have hpZ : x ∈ Z := by simpa [hR_eq_Z] using hpR
+          exact (Finset.disjoint_left.mp hKZDisj) hx hpZ
+        exact Finset.mem_erase.mpr ⟨hyNeP, Finset.mem_sdiff.mpr ⟨hyH, hyX⟩⟩
+      have hNcard : N.card ≤ 2 := by
+        calc
+          N.card ≤ Q.card := Finset.card_le_card hNsub
+          _ = 2 := hQcard
+      change N.card ≤ 2
+      exact hNcard
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) x
+    rw [hEq] at hCut
+    omega
+  have hRegularGrade (x : Fin 67) (hx : x ∈ X) (hxK : x ∉ K) (hxZ : x ∉ Z) :
+      bareDegree G x ≤ 7 := by
+    have hxH := (mem_inter.mp hx).2
+    have hxSp : spokes G H x = 7 := by
+      have hxNotLt : ¬ spokes G H x < 7 := by
+        intro hlt
+        exact hxK (mem_filter.mpr ⟨hx, hlt⟩)
+      have hxCap := hSp x hxH
+      omega
+    have hxGrade := hXgrade x hx
+    by_contra! hbad
+    have hcases : bareDegree G x = 8 ∨ bareDegree G x = 9 := by omega
+    rcases hcases with hb8 | hb9
+    · exact hxZ (mem_filter.mpr ⟨hx, hb8, hxSp⟩)
+    · exact hNoA x hxH hb9 hxSp
+  have hQHigh (q : Fin 67) (hq : q ∈ Q) : bareDegree G q ≤ 9 := by
+    have hContactsX : bareContacts G X q = 2 := by
+      have h := hGeom.2.2.2.1 q hq
+      simpa [X, Y, Q] using h
+    have hContactsY : bareContacts G Y q ≤ 1 := by
+      let N := Y.filter (Bare G q)
+      have hNsub : N ⊆ ({p} : Finset (Fin 67)) := by
+        intro y hy
+        have hyY := (mem_filter.mp hy).1
+        have hyBare := (mem_filter.mp hy).2
+        by_cases hyp : y = p
+        · simpa [hyp] using (Finset.mem_singleton_self p)
+        · have hyQ : y ∈ Q := Finset.mem_erase.mpr ⟨by
+            intro hyEq
+            subst y
+            exact hyp rfl, hyY⟩
+          have hqp : Bare G q p := by
+            have hqp0 := hPAllQ q hq
+            refine ⟨hqp0.1.symm, ?_⟩
+            rintro ⟨w, hwq, hwp⟩
+            exact hqp0.2 ⟨w, hwp, hwq⟩
+          have hypBare := hPAllQ y hyQ
+          exact False.elim (hqp.2 ⟨y, hyBare.1.symm, hypBare.1.symm⟩)
+      have hNcard : N.card ≤ 1 := by
+        calc
+          N.card ≤ ({p} : Finset (Fin 67)).card := Finset.card_le_card hNsub
+          _ = 1 := by simp
+      change N.card ≤ 1
+      exact hNcard
+    have hContactsH : bareContacts G H q ≤ 3 := by
+      have hPart := bareContacts_partition (G := G) (I := H) (H := X) q
+      have hSub : X ⊆ H := inter_subset_right
+      have hPart' : bareContacts G Y q + bareContacts G X q = bareContacts G H q := by
+        simpa [Y, inter_eq_right.mpr hSub] using hPart
+      omega
+    have hGrade := rank_twelve_no_eight_high_grade_le_ten ctx hH hAlpha hSp (mem_sdiff.mp
+      (Finset.mem_erase.mp hq).2).1
+    by_contra! h10
+    have hb10 : bareDegree G q = 10 := by omega
+    have hc5 := rank_twelve_no_eight_grade_ten_spokes_le_five ctx hH hAlpha hSp
+      (mem_sdiff.mp (Finset.mem_erase.mp hq).2).1 hb10
+    obtain ⟨hCut, hEq⟩ := bare_row_cut (G := G) (H := H) q
+    rw [hEq] at hCut
+    omega
+  have hpS : p ∉ S := by
+    intro hpS
+    exact hpNotJ (mem_inter.mp hpS).1
+  have hSgrade (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 9 := by
+    have hxH := (mem_inter.mp hx).2
+    by_cases hxQ : x ∈ Q
+    · exact hQHigh x hxQ
+    · have hxX : x ∈ X := by
+        have hxY : x ∉ Y := by
+          intro hxY
+          have hxP := hpY
+          have hxNotP : x ≠ p := by
+            intro hEq
+            subst x
+            exact hpS (mem_inter.mpr ⟨(mem_inter.mp hx).1, hpH⟩)
+          have hxQ' : x ∈ Q := Finset.mem_erase.mpr ⟨hxNotP, hxY⟩
+          exact hxQ hxQ'
+        by_contra hxX
+        exact hxY (Finset.mem_sdiff.mpr ⟨hxH, hxX⟩)
+      by_cases hxK : x ∈ K
+      · exact le_trans (hKgrade x hxK) (by omega)
+      · by_cases hxZ : x ∈ Z
+        · have hx8 := (mem_filter.mp hxZ).2.1
+          omega
+        · exact le_trans (hRegularGrade x hxX hxK hxZ) (by omega)
+  let D := S ∩ Q
+  let U := S \ Q
+  have hSgradeU (x : Fin 67) (hx : x ∈ U) : bareDegree G x ≤ 8 := by
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNotQ := (mem_sdiff.mp hx).2
+    have hxX : x ∈ X := by
+      by_contra hxNotX
+      have hxY : x ∈ Y := Finset.mem_sdiff.mpr ⟨hxH, hxNotX⟩
+      have hxNotP : x ≠ p := by
+        intro hEq
+        subst x
+        exact hpNotJ hxJ
+      exact hxNotQ (Finset.mem_erase.mpr ⟨hxNotP, hxY⟩)
+    by_cases hxK : x ∈ K
+    · exact hKgrade x hxK
+    · by_cases hxZ : x ∈ Z
+      · have hx8 := (mem_filter.mp hxZ).2.1
+        omega
+      · exact le_trans (hRegularGrade x hxX hxK hxZ) (by omega)
+  have hDcard : D.card ≤ 2 := by
+    calc
+      D.card ≤ Q.card := card_le_card inter_subset_right
+      _ = 2 := hQcard
+  have hDsum : (∑ x ∈ D, bareDegree G x) ≤ 9 * D.card := by
+    calc
+      _ ≤ ∑ x ∈ D, (9 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hQHigh x (mem_inter.mp hx).2
+      _ = 9 * D.card := by simp [Nat.mul_comm]
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 8 * U.card := by
+    calc
+      _ ≤ ∑ x ∈ U, (8 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact hSgradeU x hx
+      _ = 8 * U.card := by simp [Nat.mul_comm]
+  have hSplit : (∑ x ∈ D, bareDegree G x) + (∑ x ∈ U, bareDegree G x) =
+      ∑ x ∈ S, bareDegree G x := by
+    have h := sum_sdiff (f := bareDegree G) (show D ⊆ S from inter_subset_left)
+    have h' : (∑ x ∈ U, bareDegree G x) + (∑ x ∈ D, bareDegree G x) =
+        ∑ x ∈ S, bareDegree G x := by simpa [D, U, inter_comm] using h
+    omega
+  have hCard : D.card + U.card = S.card := by
+    have h := card_sdiff_add_card_inter S Q
+    dsimp [D, U]
+    simpa [inter_comm] using h
+  have hHighSum : (∑ x ∈ S, bareDegree G x) ≤ 8 * S.card + 2 := by
+    rw [← hSplit, ← hCard]
+    calc
+      _ ≤ 9 * D.card + 8 * U.card := add_le_add hDsum hUsum
+      _ = 8 * (D.card + U.card) + D.card := by omega
+      _ ≤ 8 * (D.card + U.card) + 2 := by omega
+  have hLowSum : (∑ x ∈ J \ H, bareDegree G x) ≤ 5 * (J \ H).card := by
+    calc
+      _ ≤ ∑ x ∈ J \ H, (5 : ℕ) := by
+        apply sum_le_sum
+        intro x hx
+        exact ctx.lowGrade x (mem_sdiff.mp hx).2
+      _ = 5 * (J \ H).card := by simp [Nat.mul_comm]
+  have hCardJ : (J \ H).card + S.card = 12 := by
+    have h := card_sdiff_add_card_inter J H
+    simpa [S, hJ12] using h
+  have hSle : S.card ≤ 9 := by simpa [S] using hJHigh
+  have hLowCard : (J \ H).card = 12 - S.card := by omega
+  have hSplitJ : (∑ x ∈ J, bareDegree G x) =
+      (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := by
+    have hs := sum_sdiff (f := bareDegree G) (show J ∩ H ⊆ J from inter_subset_left)
+    simpa [S, sdiff_inter_self_left] using hs.symm
+  have hRawUpperFormula : (∑ x ∈ J, bareDegree G x) ≤ 62 + 3 * S.card := by
+    calc
+      _ = (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := hSplitJ
+      _ ≤ 5 * (J \ H).card + (8 * S.card + 2) := add_le_add hLowSum hHighSum
+      _ = 5 * (12 - S.card) + (8 * S.card + 2) := by rw [hLowCard]
+      _ = 62 + 3 * S.card := by omega
+  have hRawUpper : (∑ x ∈ J, bareDegree G x) ≤ 89 := by omega
+  have hMarked : 3 ≤ bareContacts G J v := by
+    have hp := bareContacts_partition (G := G) (I := J) (H := H) v
+    change bareContacts G (J \ H) v + bareContacts G (J ∩ H) v = bareContacts G J v at hp
+    omega
+  have hFloor : 84 ≤ effective G J :=
+    effective_floor_at_local_twelve ctx.fourFree ctx.no14 hJInd hLocal hJ12
+  change 84 ≤ ∑ x ∈ univ \ J, min (bareContacts G J x) 2 at hFloor
+  have hRawEq := bareDegree_sum_eq_effective_add_excess hJInd
+  change (∑ x ∈ J, bareDegree G x) =
+    (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) at hRawEq
+  have hExV : 1 ≤ bareContacts G J v - 2 := by omega
+  have hExSet : 1 ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have hOne := single_le_sum (s := univ \ J)
+      (f := fun x => bareContacts G J x - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ _, hvNotJ⟩)
+    omega
+  have hRawLower : 85 ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
+  have hRawLowerJ : 85 ≤ ∑ x ∈ J, bareDegree G x := by omega
+  have hUX : U ⊆ X := by
+    intro x hx
+    have hxS := (mem_sdiff.mp hx).1
+    have hxJ := (mem_inter.mp hxS).1
+    have hxH := (mem_inter.mp hxS).2
+    have hxNotQ := (mem_sdiff.mp hx).2
+    by_contra hxNotX
+    have hxY : x ∈ Y := Finset.mem_sdiff.mpr ⟨hxH, hxNotX⟩
+    have hxNotP : x ≠ p := by
+      intro heq
+      subst x
+      exact hpNotJ hxJ
+    exact hxNotQ (Finset.mem_erase.mpr ⟨hxNotP, hxY⟩)
+  have sum_grade8_cap (A : Finset (Fin 67)) (hA : ∀ x ∈ A, bareDegree G x ≤ 8)
+      (n : ℕ) (hCount : (A.filter (fun x => bareDegree G x = 8)).card ≤ n) :
+      (∑ x ∈ A, bareDegree G x) ≤ 7 * A.card + n := by
+    let W := A.filter (fun x => bareDegree G x = 8)
+    have hWsub : W ⊆ A := filter_subset _ _
+    have hCount' : W.card ≤ n := by simpa [W] using hCount
+    have hRestGrade (x : Fin 67) (hx : x ∈ A \ W) : bareDegree G x ≤ 7 := by
+      have hxA := (mem_sdiff.mp hx).1
+      have hxNotW := (mem_sdiff.mp hx).2
+      have hxNot8 : bareDegree G x ≠ 8 := by
+        intro h8
+        exact hxNotW (mem_filter.mpr ⟨hxA, h8⟩)
+      have hxgrade := hA x hxA
+      omega
+    have hSplit := sum_sdiff (f := bareDegree G) (show W ⊆ A from hWsub)
+    have hCardSplit := card_sdiff_add_card_inter A W
+    have hCardSplit' : (A \ W).card + W.card = A.card := by
+      simpa [inter_eq_right.mpr hWsub] using hCardSplit
+    calc
+      _ = (∑ x ∈ W, bareDegree G x) + (∑ x ∈ A \ W, bareDegree G x) := by omega
+      _ ≤ (∑ x ∈ W, (8 : ℕ)) + (∑ x ∈ A \ W, (7 : ℕ)) := by
+        apply add_le_add
+        · apply sum_le_sum
+          intro x hx
+          rw [(mem_filter.mp hx).2]
+        · apply sum_le_sum
+          intro x hx
+          exact hRestGrade x hx
+      _ = 8 * W.card + 7 * (A \ W).card := by simp [Nat.mul_comm]
+      _ = 7 * A.card + W.card := by omega
+      _ ≤ 7 * A.card + n := by omega
+  have hQtoK (q : Fin 67) (hq : q ∈ Q) : X.filter (Bare G q) = K := by
+    have hSub : X.filter (Bare G q) ⊆ K := by
+      intro x hx
+      have hER := hGeom.2.2.2.2.2 q hq hx
+      have hE := (Finset.mem_sdiff.mp hER).1
+      have hNotR := (Finset.mem_sdiff.mp hER).2
+      rcases Finset.mem_union.mp hE with hxK | hxZ
+      · exact hxK
+      · have hxZ' : x ∈ Z := by simpa [X, Z] using hxZ
+        have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ'
+        exact False.elim (hNotR hxR)
+    have hCard : (X.filter (Bare G q)).card = 2 := by
+      change bareContacts G X q = 2
+      exact hGeom.2.2.2.1 q hq
+    exact Finset.eq_of_subset_of_card_le hSub (by rw [hCard, hKcard])
+  have hCardD : D.card ≤ 2 := by
+    calc
+      D.card ≤ Q.card := card_le_card inter_subset_right
+      _ = 2 := hQcard
+  have hD0 : D.card = 0 → False := by
+    intro hd
+    have hUcard : U.card = S.card := by rw [hd] at hCard; omega
+    have hWsub : (U.filter (fun x => bareDegree G x = 8)) ⊆ K ∪ Z := by
+      intro x hx
+      have hxU := (mem_filter.mp hx).1
+      have hxX := hUX hxU
+      have hx8 := (mem_filter.mp hx).2
+      by_cases hxK : x ∈ K
+      · exact Finset.mem_union.mpr (Or.inl hxK)
+      · by_cases hxZ : x ∈ Z
+        · exact Finset.mem_union.mpr (Or.inr hxZ)
+        · have hlt := hRegularGrade x hxX hxK hxZ
+          omega
+    have hWcard : (U.filter (fun x => bareDegree G x = 8)).card ≤ 6 := by
+      calc
+        _ ≤ (K ∪ Z).card := card_le_card hWsub
+        _ = 6 := by simp [card_union_of_disjoint hKZDisj, hKcard, hZcard]
+    have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+    have hUsum0 := sum_grade8_cap U hUgrade 6 hWcard
+    have hDsum0 : (∑ x ∈ D, bareDegree G x) = 0 := by
+      have h := hDsum
+      rw [hd] at h
+      omega
+    have hHigh := hSplit.symm
+    omega
+  have hD1 : D.card = 1 → False := by
+    intro hd
+    obtain ⟨q, hqD⟩ := card_pos.mp (by rw [hd]; norm_num : 0 < D.card)
+    have hqQ : q ∈ Q := (mem_inter.mp hqD).2
+    have hqS : q ∈ S := (mem_inter.mp hqD).1
+    have hDisjUK : Disjoint U K := by
+      apply Finset.disjoint_left.mpr
+      intro x hxU hxK
+      have hxFilter : x ∈ X.filter (Bare G q) := by rw [hQtoK q hqQ]; exact hxK
+      have hxBare := (mem_filter.mp hxFilter).2
+      exact hJInd (mem_inter.mp hqS).1 (mem_inter.mp (mem_sdiff.mp hxU).1).1 hxBare.1.ne hxBare.1
+    have hWsub : (U.filter (fun x => bareDegree G x = 8)) ⊆ Z := by
+      intro x hx
+      have hxU := (mem_filter.mp hx).1
+      have hxX := hUX hxU
+      have hx8 := (mem_filter.mp hx).2
+      have hxNotK : x ∉ K := by
+        intro hxK
+        exact (Finset.disjoint_left.mp hDisjUK) hxU hxK
+      by_cases hxZ : x ∈ Z
+      · exact hxZ
+      · have hlt := hRegularGrade x hxX hxNotK hxZ
+        omega
+    have hWcard : (U.filter (fun x => bareDegree G x = 8)).card ≤ 4 := by
+      calc
+        _ ≤ Z.card := card_le_card hWsub
+        _ = 4 := hZcard
+    have hUcard : U.card + 1 = S.card := by rw [hd] at hCard; omega
+    have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+    have hUsumTight : (∑ x ∈ U, bareDegree G x) ≤ 7 * S.card - 3 := by
+      have hW := sum_grade8_cap U hUgrade 4 hWcard
+      calc
+        _ ≤ 7 * U.card + 4 := hW
+        _ = 7 * S.card - 3 := by omega
+    have hDsum1 : (∑ x ∈ D, bareDegree G x) ≤ 9 := by
+      calc
+        _ ≤ 9 * D.card := hDsum
+        _ = 9 := by simp [hd]
+    have hHigh := hSplit.symm
+    omega
+  have hDcardEq : D.card = 2 := by
+    by_contra hnot
+    have hCases : D.card = 0 ∨ D.card = 1 := by omega
+    rcases hCases with hd | hd
+    · exact False.elim (hD0 hd)
+    · exact False.elim (hD1 hd)
+  have hDEqQ : D = Q := by
+    apply Finset.eq_of_subset_of_card_le (show D ⊆ Q from inter_subset_right)
+    rw [hDcardEq, hQcard]
+  have hQsubS : Q ⊆ S := by rw [← hDEqQ]; exact inter_subset_left
+  have hUcard : U.card + 2 = S.card := by rw [hDcardEq] at hCard; omega
+  have hUKdisj : Disjoint U K := by
+    apply Finset.disjoint_left.mpr
+    intro x hxU hxK
+    obtain ⟨q, hqQ⟩ := card_pos.mp (by rw [hQcard]; norm_num : 0 < Q.card)
+    have hxFilter : x ∈ X.filter (Bare G q) := by rw [hQtoK q hqQ]; exact hxK
+    have hxBare := (mem_filter.mp hxFilter).2
+    exact hJInd (mem_inter.mp (hQsubS hqQ)).1 (mem_inter.mp (mem_sdiff.mp hxU).1).1 hxBare.1.ne hxBare.1
+  let W := U.filter (fun x => bareDegree G x = 8)
+  have hWsubZ : W ⊆ Z := by
+    intro x hx
+    have hxU := (mem_filter.mp hx).1
+    have hxX := hUX hxU
+    have hx8 := (mem_filter.mp hx).2
+    have hxNotK : x ∉ K := by intro hxK; exact (Finset.disjoint_left.mp hUKdisj) hxU hxK
+    by_cases hxZ : x ∈ Z
+    · exact hxZ
+    · have hlt := hRegularGrade x hxX hxNotK hxZ
+      omega
+  have hzCard : W.card ≤ 4 := by
+    calc
+      _ ≤ Z.card := card_le_card hWsubZ
+      _ = 4 := hZcard
+  have hUgrade : ∀ x ∈ U, bareDegree G x ≤ 8 := hSgradeU
+  have hUsum : (∑ x ∈ U, bareDegree G x) ≤ 7 * S.card - 14 + W.card := by
+    have h := sum_grade8_cap U hUgrade W.card (by simp [W])
+    omega
+  have hHighUpper : (∑ x ∈ S, bareDegree G x) ≤ 4 + 7 * S.card + W.card := by
+    have hDupper : (∑ x ∈ D, bareDegree G x) ≤ 18 := by
+      calc
+        _ ≤ 9 * D.card := hDsum
+        _ = 18 := by simp [hDcardEq]
+    have hSplitHigh := hSplit
+    omega
+  have hpNeV : p ≠ v := by
+    intro heq
+    subst v
+    exact hpNotX ((mem_filter.mp hvZ).1)
+  have hPContacts : 2 + W.card ≤ bareContacts G J p := by
+    let P := Q ∪ W
+    have hDisj : Disjoint Q W := by
+      apply Finset.disjoint_left.mpr
+      intro x hxQ hxW
+      have hxW' := (mem_filter.mp hxW).1
+      have hxX := hUX hxW'
+      have hxY := (mem_erase.mp hxQ).2
+      exact (mem_sdiff.mp hxY).2 hxX
+    have hPsub : P ⊆ J.filter (Bare G p) := by
+      intro x hx
+      rcases Finset.mem_union.mp hx with hxQ | hxW
+      · exact mem_filter.mpr ⟨(mem_inter.mp (hQsubS hxQ)).1, hPAllQ x hxQ⟩
+      · have hxU := (mem_filter.mp hxW).1
+        have hxS := (mem_sdiff.mp hxU).1
+        have hxZ : x ∈ Z := hWsubZ hxW
+        have hxR : x ∈ X.filter (Bare G p) := by simpa [hR_eq_Z] using hxZ
+        exact mem_filter.mpr ⟨(mem_inter.mp hxS).1, (mem_filter.mp hxR).2⟩
+    have hPcard : P.card = 2 + W.card := by
+      simp [P, hDisj, hQcard, Nat.add_comm]
+    change 2 + W.card ≤ (J.filter (Bare G p)).card
+    rw [← hPcard]
+    exact card_le_card hPsub
+  have hExP : W.card ≤ bareContacts G J p - 2 := by omega
+  have hExPair : 1 + W.card ≤ ∑ x ∈ insert p ({v} : Finset (Fin 67)),
+      (bareContacts G J x - 2) := by
+    have hpvNe : p ≠ v := hpNeV
+    simp [hpvNe]
+    omega
+  have hPairSub : insert p ({v} : Finset (Fin 67)) ⊆ univ \ J := by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with rfl | hxv
+    · exact Finset.mem_sdiff.mpr ⟨mem_univ _, hpNotJ⟩
+    · have heq : x = v := by simpa using hxv
+      subst x
+      exact Finset.mem_sdiff.mpr ⟨mem_univ _, hvNotJ⟩
+  have hExAll : 1 + W.card ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have h := sum_le_sum_of_subset_of_nonneg (s := insert p ({v} : Finset (Fin 67)))
+      (t := univ \ J) (f := fun x => bareContacts G J x - 2) hPairSub
+      (by intros; exact Nat.zero_le _)
+    exact le_trans hExPair h
+  have hRawLowerW : 76 + W.card ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
+  have hRawUpperW : (∑ x ∈ J, bareDegree G x) ≤ 73 + W.card := by
+    rw [hSplitJ]
+    omega
+  omega
+open Classical in
+/-- If p is retained in an order-eleven V-leaf successor, the two selected
+six-spoke anchors are the only highs besides p that can reach degree eight.
+The raw cap 74 conflicts with the local floor and the marked leaf excess. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_eleven_impossible
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (hJ11 : J.card = 11)
+    (hJHigh : (J ∩ H).card ≤ 7) (hpJ : p ∈ J) (hvNotJ : v ∉ J)
+    (hRetained : 4 ≤ bareContacts G (J \ H) v) (hpv : Bare G p v) : False := by
+  have hRaw := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_eleven_raw_cap
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hJ11 hJHigh hpJ
+  have hPart := bareContacts_partition (G := G) (I := J) (H := H) v
+  change bareContacts G (J \ H) v + bareContacts G (J ∩ H) v = bareContacts G J v at hPart
+  have hpBare : Bare G v p := by
+    refine ⟨hpv.1.symm, ?_⟩
+    rintro ⟨w, hwv, hwp⟩
+    exact hpv.2 ⟨w, hwp, hwv⟩
+  have hpContact : 1 ≤ bareContacts G (J ∩ H) v := by
+    have hpMem : p ∈ (J ∩ H).filter (Bare G v) :=
+      mem_filter.mpr ⟨mem_inter.mpr ⟨hpJ, hpH⟩, hpBare⟩
+    have hpPos : 0 < ((J ∩ H).filter (Bare G v)).card := card_pos.mpr ⟨p, hpMem⟩
+    simpa [bareContacts] using hpPos
+  have hMarked : 5 ≤ bareContacts G J v := by omega
+  have hFloor : 74 ≤ effective G J :=
+    effective_floor_at_local_eleven ctx.fourFree ctx.no14 hJInd hLocal hJ11
+  change 74 ≤ ∑ x ∈ univ \ J, min (bareContacts G J x) 2 at hFloor
+  have hRawEq := bareDegree_sum_eq_effective_add_excess hJInd
+  change (∑ x ∈ J, bareDegree G x) =
+    (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) at hRawEq
+  have hExV : 3 ≤ bareContacts G J v - 2 := by omega
+  have hEx : 3 ≤ ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by
+    have hOne := single_le_sum (s := univ \ J)
+      (f := fun x => bareContacts G J x - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ _, hvNotJ⟩)
+    omega
+  have hRawLower : 77 ≤ (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) := by omega
+  omega
+
+open Classical in
+/-- The same K/Z crossing cap rules out retaining p in an order-twelve V-leaf
+successor, even before using the extra excess forced at v. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_twelve_impossible
+    {G : SimpleGraph (Fin 67)} {H I J : Finset (Fin 67)} {p v : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hNoA : ∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4)
+    (hJInd : G.IsIndepSet J) (hLocal : OrdinaryLocal G J) (hJ12 : J.card = 12)
+    (hJHigh : (J ∩ H).card ≤ 9) (hpJ : p ∈ J) : False := by
+  have hRaw := rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_twelve_raw_cap
+    ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hJ12 hJHigh hpJ
+  have hFloor : 84 ≤ effective G J :=
+    effective_floor_at_local_twelve ctx.fourFree ctx.no14 hJInd hLocal hJ12
+  have hRawEq := bareDegree_sum_eq_effective_add_excess hJInd
+  change (∑ x ∈ J, bareDegree G x) =
+    (∑ x ∈ univ \ J, min (bareContacts G J x) 2) +
+      ∑ x ∈ univ \ J, (bareContacts G J x - 2) at hRawEq
+  change 84 ≤ ∑ x ∈ univ \ J, min (bareContacts G J x) 2 at hFloor
+  omega
+
+open Classical in
+/-- The z=4 width-ten V-leaf chain has no local endpoint of order 9–12.
+When p is omitted at order ten, its retained starting high anchor sharpens
+the chain's high-width bound by one. -/
+theorem rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_V_successor_impossible
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {p : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hSp : ∀ v ∈ H, spokes G H v ≤ 7)
+    (hNoA : ∀ v ∈ H, bareDegree G v = 9 → spokes G H v ≠ 7)
+    (hI : G.IsIndepSet I) (hI12 : I.card = 12)
+    (hz : ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)).card ≤ 4)
+    (hpH : p ∈ H) (hp10 : bareDegree G p = 10) (hc4 : spokes G H p = 4)
+    (hWidth : (I ∩ H).card = 10)
+    (hRcard : ((I ∩ H).filter (Bare G p)).card = 4) : False := by
+  obtain ⟨v, hvZ, hRest⟩ :=
+    rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_V_leaf_successor
+      ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard
+  obtain ⟨J, m, hpv, hJInd, hLocal, hChain, hJCard, hm4, hJHigh,
+    hmPos, hRetained, hvNotJ⟩ := hRest
+  let B := ManyHigh.bareRow G v
+  have hv8 : bareDegree G v = 8 := (mem_filter.mp hvZ).2.1
+  have hv7 : spokes G H v = 7 := (mem_filter.mp hvZ).2.2
+  have hpv' : Bare G v p := by
+    refine ⟨hpv.1.symm, ?_⟩
+    rintro ⟨w, hwv, hwp⟩
+    exact hpv.2 ⟨w, hwp, hwv⟩
+  have hpB : p ∈ B := by
+    exact mem_filter.mpr ⟨mem_univ _, hpv'⟩
+  have hBHighCard : (B ∩ H).card = 1 := by
+    obtain ⟨hCut, _⟩ := bare_row_cut (G := G) (H := H) v
+    change (B ∩ H).card + spokes G H v = bareDegree G v at hCut
+    omega
+  have hpBHigh : p ∈ B ∩ H := mem_inter.mpr ⟨hpB, hpH⟩
+  have hBHighSub : B ∩ H ⊆ ({p} : Finset (Fin 67)) := by
+    intro x hx
+    by_contra hxp
+    have hxne : x ≠ p := by simpa using hxp
+    have hPair : ({p, x} : Finset (Fin 67)) ⊆ B ∩ H := by
+      intro y hy
+      rcases Finset.mem_insert.mp hy with hyP | hyX
+      · simpa [hyP] using hpBHigh
+      · have hyX' : y = x := Finset.mem_singleton.mp hyX
+        subst y
+        exact hx
+    have hPairCard : ({p, x} : Finset (Fin 67)).card = 2 := by simp [Ne.symm hxne]
+    have hCardLe := Finset.card_le_card hPair
+    rw [hBHighCard] at hCardLe
+    omega
+  have hBHighEq : B ∩ H = {p} :=
+    Finset.eq_of_subset_of_card_le hBHighSub (by rw [hBHighCard]; simp)
+  have hmCases : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 := by omega
+  rcases hmCases with hm | hm | hm | hm
+  · subst m
+    have hJ9 : J.card = 9 := by simpa using hJCard
+    have hJHigh' : (J ∩ H).card ≤ 3 := by simpa using hJHigh
+    have hRetained' : 6 ≤ bareContacts G (J \ H) v := by simpa using hRetained
+    by_cases hpJ : p ∈ J
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_nine_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hvZ hpv
+        hJInd hLocal hJ9 hJHigh' hpJ hvNotJ hRetained'
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_nine_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ9 hJHigh' hpJ hvNotJ hRetained' hvZ hpv
+  · subst m
+    have hJ10 : J.card = 10 := by simpa using hJCard
+    have hJHigh' : (J ∩ H).card ≤ 5 := by simpa using hJHigh
+    have hRetained' : 5 ≤ bareContacts G (J \ H) v := by simpa using hRetained
+    by_cases hpJ : p ∈ J
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_ten_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ10 hJHigh' hpJ hvNotJ hRetained' hpv
+    · have hHighNewSub : J ∩ H ⊆ J \ B := by
+        intro x hx
+        apply Finset.mem_sdiff.mpr
+        refine ⟨(mem_inter.mp hx).1, ?_⟩
+        intro hxB
+        have hxBHigh : x ∈ B ∩ H := mem_inter.mpr ⟨hxB, (mem_inter.mp hx).2⟩
+        have hxP : x = p := by
+          have hxSingleton : x ∈ ({p} : Finset (Fin 67)) := hBHighSub hxBHigh
+          exact Finset.mem_singleton.mp hxSingleton
+        subst x
+        exact hpJ (mem_inter.mp hx).1
+      have hChainBounds := enlargement_chain_bounds hChain
+      have hJHigh4 : (J ∩ H).card ≤ 4 := by
+        calc
+          _ ≤ (J \ B).card := card_le_card hHighNewSub
+          _ ≤ 2 * 2 := hChainBounds.2.2
+          _ = 4 := by norm_num
+      exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_ten_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ10 hJHigh4 hpJ hvNotJ hRetained' hvZ hpv
+  · subst m
+    have hJ11 : J.card = 11 := by simpa using hJCard
+    have hJHigh' : (J ∩ H).card ≤ 7 := by simpa using hJHigh
+    have hRetained' : 4 ≤ bareContacts G (J \ H) v := by simpa using hRetained
+    by_cases hpJ : p ∈ J
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_eleven_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ11 hJHigh' hpJ hvNotJ hRetained' hpv
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_eleven_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ11 hJHigh' hpJ hvNotJ hRetained' hvZ hpv
+  · subst m
+    have hJ12 : J.card = 12 := by simpa using hJCard
+    have hJHigh' : (J ∩ H).card ≤ 9 := by simpa using hJHigh
+    have hRetained' : 3 ≤ bareContacts G (J \ H) v := by simpa using hRetained
+    by_cases hpJ : p ∈ J
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_retained_p_local_twelve_impossible
+        (v := v)
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ12 hJHigh' hpJ
+    · exact rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_twelve_impossible
+        ctx hH hAlpha hSp hNoA hI hI12 hz hpH hp10 hc4 hWidth hRcard hJInd hLocal
+        hJ12 hJHigh' hpJ hvNotJ hRetained' hvZ hpv
+
 open Classical in
 theorem rank_twelve_no_eight_noA_full_width_ten_high_selected_geometry
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {p : Fin 67}
@@ -3912,3 +5951,5 @@ end Erdos151.Order67
 #print axioms Erdos151.Order67.rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_nine_impossible
 
 #print axioms Erdos151.Order67.rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_ten_impossible
+
+#print axioms Erdos151.Order67.rank_twelve_no_eight_noA_z_four_width_ten_four_spoke_dropped_p_local_eleven_impossible
