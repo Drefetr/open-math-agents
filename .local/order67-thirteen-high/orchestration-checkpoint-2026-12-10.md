@@ -551,3 +551,7 @@ The checked rank_eleven_exists_high_grade_at_least_nine eliminates the entire gr
 ### Rank 11 six-spoke grade-ten cut and rank 10 local Y inputs
 
 Six-spoke modules now verify the retained maximum-eleven cost 4r + (total bare contacts - 2) ≤ 9, the marked local grade-ten deficit cap three and the necessary grade-ten mate of a (10,5). The bare cut needs capped W incidences at least 2c+1+deficit, and the ordinary cut needs adjusted low incidences at least 14|S|-52. Narrow starts and the nonbare low link bounds are checked. The two-spoke minimum at grade ten is being assembled using the deficient-neighbor low-purity test and these cut budgets. Luna also checked the graph-level rank 10 local-Y high-degree sum ≥34 and the two-nines upper bound from the centered ordinary budget. Local Y existence remains open. Luna checked the independent unique-four hub terminal blocker for rank 11, with its precise graph geometry premises.
+
+### Original-graph integration
+
+Order67AtMostThirteenHighReduction now imports the unconditional independence-thirteen exclusion and supplies safe_fourteen_at_thirteen_cutoff_of_middle_rank_exclusions and transversal_at_thirteen_cutoff_of_middle_rank_exclusions. Both compile and report only propext, Classical.choice and Quot.sound in their transitive proof dependencies. The remaining original-graph exclusion input consists exactly of ranks ten, eleven and twelve. AuditResidualProgress also freshly checked the exact types of the rank-eleven grade lower bound and rank-twelve unique grade-ten condition at ten A.
