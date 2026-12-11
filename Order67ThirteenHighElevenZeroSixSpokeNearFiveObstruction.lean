@@ -6,16 +6,19 @@ open Finset SimpleGraph
 open ElevenHighThirteen (spokes effective)
 
 open Classical in
-private theorem two_domination_forces_excess
+theorem independent_high_supports_shortage_excess_bound
     {G : SimpleGraph (Fin 67)} {H I U : Finset (Fin 67)}
-    (hI : G.IsIndepSet I) (hU : G.IsIndepSet U) (hUH : U ⊆ H)
-    (hDom : ∀ x ∈ H \ U, 2 ≤ bareContacts G U x) :
-    2 * (I ∩ H).card ≤ 2 * U.card + ∑ x ∈ univ \ I, (bareContacts G I x - 2) := by
+    (hI : G.IsIndepSet I) (hU : G.IsIndepSet U) (hUH : U ⊆ H) :
+    2 * (I ∩ H).card ≤ 2 * U.card + (∑ x ∈ univ \ I, (bareContacts G I x - 2)) +
+      ∑ x ∈ H \ U, (2 - bareContacts G U x) := by
   let S := I ∩ H
   let E := ∑ x ∈ univ \ I, (bareContacts G I x - 2)
   have hLower := sum_le_sum (s := S \ U) (f := fun _ => 2)
-    (fun x hx => hDom x (mem_sdiff.mpr ⟨(mem_inter.mp (mem_sdiff.mp hx).1).2,(mem_sdiff.mp hx).2⟩))
-  rw [sum_const,smul_eq_mul] at hLower
+    (g := fun x => bareContacts G U x + (2 - bareContacts G U x)) (fun x _ => by omega)
+  rw [sum_const,smul_eq_mul,sum_add_distrib] at hLower
+  have hSD : S \ U ⊆ H \ U := sdiff_subset_sdiff_left U inter_subset_right
+  have hShort := sum_le_sum_of_subset_of_nonneg hSD (f := fun x => 2 - bareContacts G U x)
+    (fun _ _ _ => Nat.zero_le _)
   have hZero {A B : Finset (Fin 67)} (hA : G.IsIndepSet A) (hB : B ⊆ A)
       {x : Fin 67} (hx : x ∈ A) : bareContacts G B x = 0 := by
     apply card_eq_zero.mpr
@@ -45,7 +48,7 @@ private theorem two_domination_forces_excess
   have hPart := card_sdiff_add_card_inter S U
   have hPartU := card_sdiff_add_card_inter U S
   rw [inter_comm U S] at hPartU
-  change 2 * S.card ≤ 2 * U.card + E
+  change 2 * S.card ≤ 2 * U.card + E + ∑ x ∈ H \ U, (2 - bareContacts G U x)
   omega
 
 open Classical in
@@ -72,7 +75,10 @@ theorem rank_eleven_six_spoke_no_nine_six_near_five_ten_impossible
     obtain ⟨hxH,hxU⟩ := mem_sdiff.mp hx
     have hxJ : x ∉ J := fun h => hxU (mem_inter.mpr ⟨h,hxH⟩)
     exact (hTwo x (mem_sdiff.mpr ⟨hxH,hxJ⟩)).ge
-  have hE := two_domination_forces_excess hI.1 hU inter_subset_right hDom
+  have hE := independent_high_supports_shortage_excess_bound hI.1 hU inter_subset_right
+  have hShort : (∑ x ∈ H \ U, (2 - bareContacts G U x)) = 0 :=
+    sum_eq_zero (fun x hx => Nat.sub_eq_zero_of_le (hDom x hx))
+  rw [hShort,add_zero] at hE
   change 2 * S.card ≤ 2 * U.card + E at hE
   change U.card = 5 at hU5
   have hRaw := bareDegree_sum_eq_effective_add_excess hI.1

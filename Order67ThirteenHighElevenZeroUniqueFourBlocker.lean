@@ -79,26 +79,12 @@ theorem rank_eleven_zero_unique_four_no_D_from_local_spoke
     (hUnique : ∀ x ∈ H, x ≠ p → bareDegree G x ≤ 10)
     (hsJ : s ∈ S) (hUsub : U ⊆ W) (hU3 : U.card = 3)
     (hBareSU : ∀ x ∈ U, Bare G s x)
-    (hDcount : 2 ≤ (U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card)
-    (hColumn : (W.filter (fun x => 3 ≤ bareContacts G S x)).card ≤ 1) : False := by
+    (hDcount : 1 ≤ (U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card) : False := by
   let D := U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)
-  let B := W.filter (fun x => 3 ≤ bareContacts G S x)
-  have hChoose : ∃ w ∈ D, bareContacts G S w ≤ 2 := by
-    by_contra hNo
-    have hSub : D ⊆ B := by
-      intro w hw
-      have hwU := (mem_filter.mp hw).1
-      have hwW := hUsub hwU
-      have hwlarge : 3 ≤ bareContacts G S w := by
-        by_contra h
-        apply hNo
-        exact ⟨w, hw, by omega⟩
-      exact mem_filter.mpr ⟨hwW, hwlarge⟩
-    have hDle : D.card ≤ B.card := card_le_card hSub
-    change (U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card ≤
-      (W.filter (fun x => 3 ≤ bareContacts G S x)).card at hDle
+  have hDpos : 0 < D.card := by
+    change 1 ≤ D.card at hDcount
     omega
-  obtain ⟨w, hwD, hwcontact⟩ := hChoose
+  obtain ⟨w, hwD⟩ := card_pos.mp hDpos
   have hwU : w ∈ U := (mem_filter.mp hwD).1
   have hwW : w ∈ W := hUsub hwU
   have hwH : w ∈ H := by
