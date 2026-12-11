@@ -539,3 +539,7 @@ Terra verified rank_twelve_no_eight_ten_a_adjacent_tens_impossible. Two adjacent
 ### Rank 10 local Y and rank 11 unique four-spoke hub
 
 Luna checked two arithmetic-to-graph support declarations in Order67ThirteenHighTenLunaSelectedCenter.lean. A four-high set with grades eight or nine, sum at least 34, and at most two grade-nine vertices has exactly two of each. Under the stated purity and ordinary-budget hypotheses its grade-eight vertices have ordinary degree at least eleven. The local Y terminal constructor and derivation of these premises remain open. The rank 11 unique grade-eleven four-spoke hub branch now has a checked saturated successor off the hub and a checked capped-column surplus lemma in ZeroUniqueFourTerminal and ZeroUniqueFourColumns. Both report only standard axioms and the unique-hub contradiction remains open.
+
+### Rank 12 unique grade-ten high with ten type-(9,7) highs
+
+Terra verified rank_twelve_no_eight_ten_a_unique_grade_ten, excluding both adjacent and nonadjacent pairs of grade-ten highs when ten A vertices exist. The nonadjacent branch forces |Q|≥8 plus the number of grade-ten highs missing the remaining high q. If q meets either grade-ten high it meets A and has at least five low spokes, contradicting the strengthened low budget. If q misses both, the cap 49 fails directly. The next obligation is excluding the unique grade-ten high in this count branch.
