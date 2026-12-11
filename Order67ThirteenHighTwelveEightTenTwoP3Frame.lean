@@ -16,23 +16,28 @@ structure EightTenTwoP3Frame (G : SimpleGraph (Fin 67)) (H : Finset (Fin 67)) wh
     bareContacts G (eightTenHighs G H) x = 0
 
 open Classical in
-theorem eight_ten_two_p3_frame_of_profile
-    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k : ℕ}
+theorem two_p3_isolate_frame_of_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k n : ℕ}
     (size : Fin k → ℕ) (cycle : Fin k → Bool)
     (e : (Σ c : Fin k, Fin (size c)) ≃ ↥(eightTenHighs G H))
-    (hTotal : (∑ c, size c) = 8)
+    (hTotal : (∑ c, size c) = 6 + n) (hn : n ≤ 2)
     (hAdj : ∀ c (i j : Fin (size c)), i < j →
         (Bare G (e ⟨c,i⟩).val (e ⟨c,j⟩).val ↔
           j.val = i.val + 1 ∨ (cycle c = true ∧ i.val = 0 ∧ j.val + 1 = size c)))
     (hSep : ∀ c d (i : Fin (size c)) (j : Fin (size d)), c ≠ d → ¬ Bare G (e ⟨c,i⟩).val (e ⟨d,j⟩).val)
-    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm eightTenTwoP3TwoIsolates) :
+    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm
+      ((3,false) :: (3,false) :: List.replicate n (1,false))) :
     Nonempty (EightTenTwoP3Frame G H) := by
   let P := eightTenHighs G H
-  have hk : k = 4 := by simpa [eightTenTwoP3TwoIsolates] using hShape.length_eq
+  have hk : k = n + 2 := by simpa [Nat.add_assoc] using hShape.length_eq
   have hType (c : Fin k) : (size c = 3 ∧ cycle c = false) ∨ (size c = 1 ∧ cycle c = false) := by
     have h := hShape.mem_iff.mp (List.mem_ofFn.mpr ⟨c,rfl⟩)
-    simpa [eightTenTwoP3TwoIsolates,Prod.mk.injEq] using h
-  have hHas : (3,false) ∈ List.ofFn (fun j => (size j,cycle j)) := hShape.mem_iff.mpr (by simp [eightTenTwoP3TwoIsolates])
+    rcases List.mem_cons.mp h with h | h
+    · exact Or.inl (Prod.mk.inj h)
+    · rcases List.mem_cons.mp h with h | h
+      · exact Or.inl (Prod.mk.inj h)
+      · exact Or.inr (Prod.mk.inj (List.eq_of_mem_replicate h))
+  have hHas : (3,false) ∈ List.ofFn (fun j => (size j,cycle j)) := hShape.mem_iff.mpr (by simp)
   obtain ⟨c,hc⟩ := List.mem_ofFn.mp hHas
   have hc3 : size c = 3 := congrArg Prod.fst hc
   have hcF : cycle c = false := congrArg Prod.snd hc
@@ -106,6 +111,20 @@ theorem eight_ten_two_p3_frame_of_profile
         omega
       · exact hJ.1
     exact hxEq ▸ eight_ten_singleton_component_isolated e hSep hj1 i
+
+open Classical in
+theorem eight_ten_two_p3_frame_of_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k : ℕ}
+    (size : Fin k → ℕ) (cycle : Fin k → Bool)
+    (e : (Σ c : Fin k, Fin (size c)) ≃ ↥(eightTenHighs G H))
+    (hTotal : (∑ c, size c) = 8)
+    (hAdj : ∀ c (i j : Fin (size c)), i < j →
+        (Bare G (e ⟨c,i⟩).val (e ⟨c,j⟩).val ↔
+          j.val = i.val + 1 ∨ (cycle c = true ∧ i.val = 0 ∧ j.val + 1 = size c)))
+    (hSep : ∀ c d (i : Fin (size c)) (j : Fin (size d)), c ≠ d → ¬ Bare G (e ⟨c,i⟩).val (e ⟨d,j⟩).val)
+    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm eightTenTwoP3TwoIsolates) :
+    Nonempty (EightTenTwoP3Frame G H) :=
+  two_p3_isolate_frame_of_profile (n := 2) size cycle e hTotal (by decide) hAdj hSep hShape
 
 #print axioms eight_ten_two_p3_frame_of_profile
 end Erdos151.Order67.RankTwelveCrossing

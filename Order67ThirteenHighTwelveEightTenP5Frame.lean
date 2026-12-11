@@ -37,23 +37,24 @@ theorem eight_ten_singleton_component_isolated
   · exact hSep c d i j hcd hb
 
 open Classical in
-theorem eight_ten_p5_frame_of_profile
-    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k : ℕ}
+theorem five_path_isolate_frame_of_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k n : ℕ}
     (size : Fin k → ℕ) (cycle : Fin k → Bool)
     (e : (Σ c : Fin k, Fin (size c)) ≃ ↥(eightTenHighs G H))
-    (hTotal : (∑ c, size c) = 8)
+    (hTotal : (∑ c, size c) ≤ 9)
     (hAdj : ∀ c (i j : Fin (size c)), i < j →
         (Bare G (e ⟨c,i⟩).val (e ⟨c,j⟩).val ↔
           j.val = i.val + 1 ∨ (cycle c = true ∧ i.val = 0 ∧ j.val + 1 = size c)))
     (hSep : ∀ c d (i : Fin (size c)) (j : Fin (size d)), c ≠ d → ¬ Bare G (e ⟨c,i⟩).val (e ⟨d,j⟩).val)
-    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm eightTenP5ThreeIsolates) :
+    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm ((5,false) :: List.replicate n (1,false))) :
     Nonempty (EightTenP5Frame G H) := by
   let P := eightTenHighs G H
   have hType (c : Fin k) : size c = 5 ∨ size c = 1 := by
     have h := hShape.mem_iff.mp (List.mem_ofFn.mpr ⟨c,rfl⟩)
-    simp only [eightTenP5ThreeIsolates,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
-    tauto
-  have hHas : (5,false) ∈ List.ofFn (fun j => (size j,cycle j)) := hShape.mem_iff.mpr (by simp [eightTenP5ThreeIsolates])
+    rcases List.mem_cons.mp h with h | h
+    · exact Or.inl (congrArg Prod.fst h)
+    · exact Or.inr (congrArg Prod.fst (List.eq_of_mem_replicate h))
+  have hHas : (5,false) ∈ List.ofFn (fun j => (size j,cycle j)) := hShape.mem_iff.mpr (by simp)
   obtain ⟨c,hc⟩ := List.mem_ofFn.mp hHas
   have hc5 : size c = 5 := congrArg Prod.fst hc
   have hcF : cycle c = false := congrArg Prod.snd hc
@@ -62,7 +63,7 @@ theorem eight_ten_p5_frame_of_profile
     · have hSub : ({c,d} : Finset (Fin k)) ⊆ univ := subset_univ _
       have h := sum_le_sum_of_subset_of_nonneg (f := size) hSub (fun _ _ _ => Nat.zero_le _)
       have hcD : c ∉ ({d} : Finset (Fin k)) := fun h => hd (mem_singleton.mp h).symm
-      rw [sum_insert hcD,sum_singleton,hTotal,hc5,hd5] at h
+      rw [sum_insert hcD,sum_singleton,hc5,hd5] at h
       omega
     · exact hd1
   let vertex : Fin 5 ↪ Fin 67 :=
@@ -90,6 +91,20 @@ theorem eight_ten_p5_frame_of_profile
       change (e ⟨c,Fin.cast hc5.symm (Fin.cast hc5 i)⟩).val = x
       simpa only [Fin.cast_cast,Fin.cast_refl,id_eq] using hxEq
     exact hxEq ▸ eight_ten_singleton_component_isolated e hSep (hRest d hdc) i
+
+open Classical in
+theorem eight_ten_p5_frame_of_profile
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {k : ℕ}
+    (size : Fin k → ℕ) (cycle : Fin k → Bool)
+    (e : (Σ c : Fin k, Fin (size c)) ≃ ↥(eightTenHighs G H))
+    (hTotal : (∑ c, size c) = 8)
+    (hAdj : ∀ c (i j : Fin (size c)), i < j →
+        (Bare G (e ⟨c,i⟩).val (e ⟨c,j⟩).val ↔
+          j.val = i.val + 1 ∨ (cycle c = true ∧ i.val = 0 ∧ j.val + 1 = size c)))
+    (hSep : ∀ c d (i : Fin (size c)) (j : Fin (size d)), c ≠ d → ¬ Bare G (e ⟨c,i⟩).val (e ⟨d,j⟩).val)
+    (hShape : (List.ofFn (fun j => (size j,cycle j))).Perm eightTenP5ThreeIsolates) :
+    Nonempty (EightTenP5Frame G H) :=
+  five_path_isolate_frame_of_profile (n := 3) size cycle e (by omega) hAdj hSep hShape
 
 #print axioms eight_ten_p5_frame_of_profile
 end Erdos151.Order67.RankTwelveCrossing

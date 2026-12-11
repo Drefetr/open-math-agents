@@ -9,6 +9,31 @@ open ManyHigh (spokeDeficit)
 open TwelveHighUpper (eightTenHighs)
 
 open Classical in
+theorem rank_twelve_eight_ten_terminal_grade_cap
+    {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {x : Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
+    (hNoQ : ∀ t ∈ H, bareDegree G t = 11 → spokes G H t ≠ 7)
+    (hDef : spokeDeficit G H J ≤ 2) (hx : x ∈ J ∩ H) :
+    bareDegree G x ≤ 9 + (8 - spokes G H x) + (if x ∈ eightTenHighs G H then 1 else 0) := by
+  have hxH := (mem_inter.mp hx).2
+  have hc := ctx.spokesCap x hxH
+  have hb := (bare_degree_le_independence_number G x).trans hAlpha.le
+  have hw := single_le_sum (s := J ∩ H) (f := fun t => 8 - spokes G H t) (fun _ _ => Nat.zero_le _) hx
+  change 8 - spokes G H x ≤ spokeDeficit G H J at hw
+  have h18 := ctx.grade_add_spokes_le_eighteen (hAlpha ▸ (by decide : 12 ≤ 13)) hxH
+  by_cases hxP : x ∈ eightTenHighs G H
+  · obtain ⟨_,hx8,hx10⟩ := mem_filter.mp hxP
+    simp [hx10,hx8,hxP]
+  · have hNo : ¬ (bareDegree G x = 10 ∧ spokes G H x = 8) :=
+      fun ⟨hx10,hx8⟩ => hxP (mem_filter.mpr ⟨hxH,hx8,hx10⟩)
+    have hNo11 : ¬ (bareDegree G x = 11 ∧ spokes G H x = 7) := fun ⟨h1,h2⟩ => hNoQ x hxH h1 h2
+    have hNo12 : bareDegree G x ≠ 12 := fun h => by
+      have hh := rank_twelve_eight_degree_twelve_spokes_le_five ctx hH hAlpha hxH h
+      omega
+    simp only [if_neg hxP,add_zero]
+    omega
+
+open Classical in
 theorem rank_twelve_eight_ten_terminal_p_count
     {G : SimpleGraph (Fin 67)} {H J : Finset (Fin 67)} {v : Fin 67}
     (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 12)
@@ -27,24 +52,8 @@ theorem rank_twelve_eight_ten_terminal_p_count
   have hBudget := ctx.marked_budget hJ (mem_sdiff.mpr ⟨hvH,hvJ⟩)
   rw [hH,hJ12,hJ6] at hBudget
   have hDef : spokeDeficit G H J ≤ 2 := by omega
-  have hS (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 9 + w x + isP x := by
-    have hxH := (mem_inter.mp hx).2
-    have hc := ctx.spokesCap x hxH
-    have hb := (bare_degree_le_independence_number G x).trans hAlpha.le
-    have hw := single_le_sum (s := S) (f := w) (fun _ _ => Nat.zero_le _) hx
-    change 8 - spokes G H x ≤ spokeDeficit G H J at hw
-    have h18 := ctx.grade_add_spokes_le_eighteen (hAlpha ▸ (by decide : 12 ≤ 13)) hxH
-    by_cases hxP : x ∈ P
-    · obtain ⟨_,hx8,hx10⟩ := mem_filter.mp hxP
-      simp [hx10, hx8, isP, hxP, w]
-    · have hNo : ¬ (bareDegree G x = 10 ∧ spokes G H x = 8) :=
-        fun ⟨hx10,hx8⟩ => hxP (mem_filter.mpr ⟨hxH,hx8,hx10⟩)
-      have hNo11 : ¬ (bareDegree G x = 11 ∧ spokes G H x = 7) := fun ⟨h1,h2⟩ => hNoQ x hxH h1 h2
-      have hNo12 : bareDegree G x ≠ 12 := fun h => by
-        have hh := rank_twelve_eight_degree_twelve_spokes_le_five ctx hH hAlpha hxH h
-        omega
-      simp only [w,isP,if_neg hxP,add_zero]
-      omega
+  have hS (x : Fin 67) (hx : x ∈ S) : bareDegree G x ≤ 9 + w x + isP x :=
+    rank_twelve_eight_ten_terminal_grade_cap ctx hH hAlpha hNoQ hDef hx
   have hs : (∑ x ∈ S, isP x) = (J ∩ P).card := by
     have hP : P ⊆ H := filter_subset _ _
     have he : S.filter (fun x => x ∈ P) = J ∩ P := by

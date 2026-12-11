@@ -621,13 +621,12 @@ theorem noP_isolated_eight_spoke_effective_cap
 
 /-- Mark the omitted eight-spoke center: its retained contacts can be added
 to the isolated effective cap, with the same residual contribution from X. -/
-theorem noP_isolated_eight_spoke_marked_cap
+theorem isolated_eight_spoke_marked_cap
     (hH : H.card = 13)
     (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
     (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
     (hI : G.IsIndepSet I)
     (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v)
-    (hXcard : (H \ H.filter (fun v => spokes G H v = 8)).card ≤ 4)
     {u : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8) (huI : u ∉ I) :
     let U := H.filter (fun v => spokes G H v = 8)
     let X := H \ U
@@ -738,7 +737,6 @@ theorem noP_isolated_eight_spoke_marked_cap
           simp
         rw [hFilt]
       _ = x * min 2 s := by rw [hYX]; simp [x, Nat.mul_comm]
-  have hXcard' : X.card ≤ 4 := by simpa [U] using hXcard
   have hs : s ≤ X.card := by
     dsimp [s,Z]
     exact card_le_card inter_subset_right
@@ -815,6 +813,23 @@ theorem noP_isolated_eight_spoke_marked_cap
     omega
   rw [← hEq] at hCapFinal
   simpa [U,X,S,Z,t,s,x,r] using hCapFinal
+
+open Classical in
+theorem noP_isolated_eight_spoke_marked_cap
+    (hH : H.card = 13)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hI : G.IsIndepSet I)
+    (hIso : ∀ u ∈ H, spokes G H u = 8 → ∀ v ∈ H, v ≠ u → ¬ G.Adj u v)
+    (_hXcard : (H \ H.filter (fun v => spokes G H v = 8)).card ≤ 4)
+    {u : Fin 67} (huH : u ∈ H) (hu8 : spokes G H u = 8) (huI : u ∉ I) :
+    let U := H.filter (fun v => spokes G H v = 8)
+    let X := H \ U
+    let t := (I ∩ H).card
+    let s := (I ∩ X).card
+    effective G I + bareContacts G (I \ H) u ≤
+      5 * I.card + 3 * t + 2 + (X.card - s) * min 2 s - s :=
+  isolated_eight_spoke_marked_cap hH hSpokes hLow hI hIso huH hu8 huI
 
 #print axioms noP_isolated_eight_spoke_marked_cap
 

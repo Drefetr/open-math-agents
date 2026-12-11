@@ -1,0 +1,132 @@
+import Order67ThirteenHighTenSelectedMateDeltaFiveAddedNineFullRound4
+import Order67ThirteenHighTenMAtMostTwoNoSelectedRootNeighborsRound4
+import Order67ThirteenHighTenSelectedMateGradeNineRowNoMarkRound4
+/-! An added grade-nine full column has only the two old marks' mates available outside the retained row. -/
+namespace Erdos151.Order67.ElevenHighThirteen
+open Finset SimpleGraph
+open Erdos151.Order67.ManyHigh (bareRow)
+noncomputable section
+variable {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+private theorem flip_bare_five_full_nine {a b : Fin 67} (h : Bare G a b) : Bare G b a :=
+  ⟨h.1.symm,fun ⟨q,hqb,hqa⟩ => h.2 ⟨q,hqa,hqb⟩⟩
+open Classical in
+theorem thirteen_ten_delta_five_actual_successor_outside_highs_round4
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 10) (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 9) (hH : H.card = 13)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    {K : Finset (Fin 67)} (hK : G.IsIndepSet K) (hK10 : K.card = 10)
+    {v w z u y p : Fin 67} (hv : v ∈ H \ K) (hv9 : bareDegree G v = 9) (hv6 : spokes G H v = 6)
+    (hWidth : (K ∩ H).card = 5) (hKeep : 5 ≤ bareContacts G (K \ H) v)
+    (hKeep8 : 8 ≤ bareContacts G K v) (hw : w ∈ K ∩ H)
+    (hw8 : bareDegree G w = 8) (hw7 : spokes G H w = 7)
+    (hOther : ∀ t ∈ K ∩ H, t ≠ w → bareDegree G t = 9)
+    (hDelta : (∑ t ∈ K ∩ H, (7 - spokes G H t)) = 5)
+    (hz : z ∈ (H.filter (fun t => spokes G H t = 7)) \ K)
+    (hzContact : bareContacts G (K ∩ H) z = 0)
+    (hu : u ∈ ((H \ K).erase v).erase z) (hwu : Bare G w u)
+    (huContact : bareContacts G (K ∩ H) u = 1) (huGrade : bareDegree G u ≤ 8)
+    (hy : y ∈ (K ∩ H).erase w) (hy5 : spokes G H y = 5)
+    (hNoVY : ¬ G.Adj v y)
+    {J : Finset (Fin 67)} (hJ : G.IsIndepSet J)
+    (hRowsub : (bareRow G y ∩ H) ⊆ J)
+    (hp : p ∈ (((H \ K).erase v).erase z).erase u) (hpJ : p ∈ J)
+    (hpNotRow : p ∉ bareRow G y) (hp9 : bareDegree G p = 9) :
+    ∀ t ∈ H, t ∉ K → t ∉ J → t = v ∨ t = z ∨ t = u := by
+  let T := K ∩ H
+  let R := bareRow G y ∩ H
+  let O := H \ K
+  have hyT := mem_of_mem_erase hy
+  have hy9 := hOther y hyT (mem_erase.mp hy).1
+  have hvK := (mem_sdiff.mp hv).2
+  have hzH := (mem_filter.mp (mem_sdiff.mp hz).1).1
+  have hz7 := (mem_filter.mp (mem_sdiff.mp hz).1).2
+  have hzK := (mem_sdiff.mp hz).2
+  have huOuter := (mem_erase.mp hu).2
+  have huHout := (mem_erase.mp huOuter).2
+  have huH := (mem_sdiff.mp huHout).1
+  have huv := (mem_erase.mp huOuter).1
+  have huzne := (mem_erase.mp hu).1
+  have hzv : z ≠ v := by intro he; subst z; omega
+  have hpOuter := (mem_erase.mp hp).2
+  have hpOuter' := (mem_erase.mp hpOuter).2
+  have hpHout := (mem_erase.mp hpOuter').2
+  have hpH := (mem_sdiff.mp hpHout).1
+  have hpK := (mem_sdiff.mp hpHout).2
+  have hpv := (mem_erase.mp hpOuter').1
+  have hpz := (mem_erase.mp hpOuter).1
+  have hpu := (mem_erase.mp hp).1
+  have hR4 : R.card = 4 := by
+    have hh := (Erdos151.Order67.ManyHigh.bare_row_cut (G := G) (H := H) y).1
+    change R.card + spokes G H y = bareDegree G y at hh
+    omega
+  have hRsub : R ⊆ O := by
+    intro r hr
+    have hrA := (mem_inter.mp hr).1
+    have hrH := (mem_inter.mp hr).2
+    have hyr := (mem_filter.mp hrA).2
+    have hrK : r ∉ K := by
+      intro hrK
+      exact hK (mem_inter.mp hyT).1 hrK hyr.1.ne hyr.1
+    exact mem_sdiff.mpr ⟨hrH,hrK⟩
+  have hO8 : O.card = 8 := by
+    have hh := card_sdiff_add_card_inter H K
+    rw [inter_comm H K,hWidth,hH] at hh
+    change O.card + 5 = 13 at hh
+    omega
+  have hOR4 : (O \ R).card = 4 := by
+    have hh := card_sdiff_add_card_inter O R
+    rw [inter_eq_right.mpr hRsub,hO8,hR4] at hh
+    omega
+  have hvR : v ∉ R := by
+    intro hvR
+    exact hNoVY (mem_filter.mp (mem_inter.mp hvR).1).2.1.symm
+  have hzR : z ∉ R := by
+    intro hzR
+    have hyz := (mem_filter.mp (mem_inter.mp hzR).1).2
+    have hyF : y ∈ T.filter (Bare G z) := mem_filter.mpr ⟨hyT,flip_bare_five_full_nine hyz⟩
+    have hh : 0 < bareContacts G T z := card_pos.mpr ⟨y,hyF⟩
+    change bareContacts G T z = 0 at hzContact
+    omega
+  let Pu := T.filter (Bare G u)
+  have hwPu : w ∈ Pu := mem_filter.mpr ⟨hw,flip_bare_five_full_nine hwu⟩
+  have huR : u ∉ R := by
+    intro huR
+    have hyu := (mem_filter.mp (mem_inter.mp huR).1).2
+    have hyPu : y ∈ Pu := mem_filter.mpr ⟨hyT,flip_bare_five_full_nine hyu⟩
+    have hh : 1 < Pu.card := one_lt_card.mpr ⟨w,hwPu,y,hyPu,(mem_erase.mp hy).1.symm⟩
+    change Pu.card = 1 at huContact
+    omega
+  have hvOR : v ∈ O \ R := mem_sdiff.mpr ⟨hv,hvR⟩
+  have hzORv : z ∈ (O \ R).erase v :=
+    mem_erase.mpr ⟨hzv,mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨hzH,hzK⟩,hzR⟩⟩
+  have huORvz : u ∈ ((O \ R).erase v).erase z :=
+    mem_erase.mpr ⟨huzne,mem_erase.mpr ⟨huv,mem_sdiff.mpr ⟨huHout,huR⟩⟩⟩
+  let C := (((O \ R).erase v).erase z).erase u
+  have hC1 : C.card = 1 := by
+    change ((((O \ R).erase v).erase z).erase u).card = 1
+    rw [card_erase_of_mem huORvz,card_erase_of_mem hzORv,card_erase_of_mem hvOR,hOR4]
+  have hpR : p ∉ R := fun he => hpNotRow (mem_inter.mp he).1
+  have hpC : p ∈ C := mem_erase.mpr ⟨hpu,mem_erase.mpr ⟨hpz,mem_erase.mpr
+    ⟨hpv,mem_sdiff.mpr ⟨hpHout,hpR⟩⟩⟩⟩
+  obtain ⟨p',hCeq⟩ := card_eq_one.mp hC1
+  have hpEq : p = p' := by rw [hCeq] at hpC; exact mem_singleton.mp hpC
+  have hCeqp : C = {p} := by rw [hCeq,hpEq]
+  intro t htH htK htJ
+  by_cases htv : t = v
+  · exact Or.inl htv
+  by_cases htz : t = z
+  · exact Or.inr (Or.inl htz)
+  by_cases htu : t = u
+  · exact Or.inr (Or.inr htu)
+  have htR : t ∉ R := fun ht => htJ (hRowsub ht)
+  have htC : t ∈ C := mem_erase.mpr ⟨ htu,mem_erase.mpr ⟨ htz,mem_erase.mpr
+    ⟨ htv,mem_sdiff.mpr ⟨ mem_sdiff.mpr ⟨ htH,htK⟩,htR⟩⟩⟩⟩
+  rw [hCeqp] at htC
+  have he := mem_singleton.mp htC
+  subst t
+  exact False.elim (htJ hpJ)
+
+#print axioms thirteen_ten_delta_five_actual_successor_outside_highs_round4
+end
+end Erdos151.Order67.ElevenHighThirteen

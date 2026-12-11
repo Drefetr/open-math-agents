@@ -11,12 +11,13 @@ open ElevenHighThirteen (spokes lows effective)
 open TwelveHighUpper (eightTenHighs omitted_of_positive_low_contacts)
 
 open Classical in
-theorem isolated_eight_spoke_near_set_false
+theorem isolated_eight_spoke_near_set_false_with_cap
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hAlpha : G.indepNum = 13)
+    (hAlpha : G.indepNum ≤ 13)
+    (extra : ℕ) (hExtra : extra ≤ 4) (hExtra13 : G.indepNum = 13 → extra ≤ 2)
     (hCap : ∀ J : Finset (Fin 67), G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
-      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2)
+      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + extra)
     (hI : G.IsIndepSet I) (hSize : 9 ≤ I.card)
     (hWidth : (I ∩ H).card + 17 ≤ 2 * I.card)
     (hRetained : 16 ≤ I.card + bareContacts G (I \ H) u) :
@@ -37,7 +38,7 @@ theorem isolated_eight_spoke_near_set_false
     have hLe : (C ∩ J).card ≤ bareContacts G (J \ H) u := card_le_card hSub
     have hCcard : C.card = bareContacts G (I \ H) u := rfl
     omega
-  have hTop := hJ.card_le_indepNum.trans_eq hAlpha
+  have hTop := hJ.card_le_indepNum.trans hAlpha
   have huJ := omitted_of_positive_low_contacts hJ (by omega : 0 < bareContacts G (J \ H) u)
   have hb := hCap J hJ huJ (by omega)
   have hRank : J.card = 9 ∨ J.card = 10 ∨ J.card = 11 ∨ J.card = 12 ∨ J.card = 13 := by omega
@@ -51,7 +52,34 @@ theorem isolated_eight_spoke_near_set_false
   · have hf : 84 ≤ effective G J := effective_floor_at_local_twelve hG hNo14 hJ hLocal h
     omega
   · have hf : 95 ≤ effective G J := effective_floor_at_independent_thirteen hNo14 hJ h
+    have hInd := hJ.card_le_indepNum
+    have h13 := hExtra13 (by omega)
     omega
+
+open Classical in
+theorem isolated_eight_spoke_near_set_false_at_most_thirteen
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum ≤ 13)
+    (hCap : ∀ J : Finset (Fin 67), G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
+      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2)
+    (hI : G.IsIndepSet I) (hSize : 9 ≤ I.card)
+    (hWidth : (I ∩ H).card + 17 ≤ 2 * I.card)
+    (hRetained : 16 ≤ I.card + bareContacts G (I \ H) u) : False :=
+  isolated_eight_spoke_near_set_false_with_cap hG hNo14 hAlpha 2 (by decide) (fun _ => le_rfl)
+    hCap hI hSize hWidth hRetained
+
+open Classical in
+theorem isolated_eight_spoke_near_set_false
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 13)
+    (hCap : ∀ J : Finset (Fin 67), G.IsIndepSet J → u ∉ J → 2 ≤ bareContacts G (J \ H) u →
+      effective G J + (bareContacts G (J \ H) u - 2) ≤ 5 * J.card + 3 * (J ∩ H).card + 2)
+    (hI : G.IsIndepSet I) (hSize : 9 ≤ I.card)
+    (hWidth : (I ∩ H).card + 17 ≤ 2 * I.card)
+    (hRetained : 16 ≤ I.card + bareContacts G (I \ H) u) : False :=
+  isolated_eight_spoke_near_set_false_at_most_thirteen hG hNo14 hAlpha.le hCap hI hSize hWidth hRetained
 
 #print axioms isolated_eight_spoke_near_set_false
 

@@ -11,12 +11,11 @@ open Classical in
 /-- For any independent set and any valid effective floor, an omitted
  eight-spoke high incurs its retained spokes and every other omitted U high
  incurs at least one shortage. -/
-theorem noP_marked_budget_with_shortages
+theorem marked_budget_with_eight_spoke_shortages
     {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67} {floor : ℕ}
-    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
-    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
-    (hP : eightTenHighs G H = ∅) (hI : G.IsIndepSet I)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8)
+    (hUcap : ∀ v ∈ H, spokes G H v = 8 → bareContacts G H v ≤ 1) (hI : G.IsIndepSet I)
     (huH : u ∈ H) (huI : u ∉ I)
     (hFloor : floor ≤ effective G I) :
     let U := H.filter fun y => spokes G H y = 8
@@ -41,7 +40,7 @@ theorem noP_marked_budget_with_shortages
     have hPoint (y : Fin 67) (hy : y ∈ Y) : cut y + (q y - cut y) = q y := by
       by_cases hyU : y ∈ U
       · obtain ⟨hyH, hy8⟩ := mem_filter.mp hyU
-        have hOne := noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP hyH hy8
+        have hOne := hUcap y hyH hy8
         have hMono : bareContacts G S y ≤ bareContacts G H y :=
           card_le_card (filter_subset_filter _ inter_subset_right)
         simp only [cut, if_pos hyU, q]
@@ -94,6 +93,24 @@ theorem noP_marked_budget_with_shortages
     bareRemainingExcess G H I u + (∑ y ∈ Y, (q y - cut y)) ≤
       5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card
   omega
+
+open Classical in
+theorem noP_marked_budget_with_shortages
+    {G : SimpleGraph (Fin 67)} {H I : Finset (Fin 67)} {u : Fin 67} {floor : ℕ}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅) (hI : G.IsIndepSet I)
+    (huH : u ∈ H) (huI : u ∉ I)
+    (hFloor : floor ≤ effective G I) :
+    let U := H.filter fun y => spokes G H y = 8
+    let δ := ∑ x ∈ I ∩ H, (7 - spokes G H x)
+    floor + U.card + bareContacts G (I \ H) u + δ + bareRemainingExcess G H I u +
+      (∑ y ∈ (H \ I).erase u, (2 - bareContacts G (I ∩ H) y - (if y ∈ U then 1 else 0))) ≤
+      5 * I.card + 26 + (if spokes G H u = 8 then 1 else 0) + 2 * (I ∩ U).card :=
+  marked_budget_with_eight_spoke_shortages hH hLow hSpokes
+    (fun x hx hs => noP_eight_spoke_high_contacts_le_one hG hNo14 hH hLow hSpokes hAlpha hP hx hs)
+    hI huH huI hFloor
 
 open Classical in
 /-- For any independent set and any valid effective floor, an omitted
