@@ -17,7 +17,7 @@ private theorem six_isolated_holder_slot_bound
     (hClique : G.IsClique (fiber G C L a : Set (Fin 67)))
     (hCross : ∀ x ∈ fiber G C H a, ∀ y ∈ fiber G C L a, G.Adj x y)
     (hPair : ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
-      v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w)
+      v ≠ w → ¬ G.Adj v w → Bare G v a ∨ Bare G w a)
     (hF3 : (fiber G C H a).card ≤ 3) :
     let P := fiber G C L a
     let F := fiber G C H a
@@ -43,8 +43,8 @@ private theorem six_isolated_holder_slot_bound
         four_clique_absurd hG (fiber_contact hv).2.symm (fiber_contact hw).2.symm
           h (fiber_contact hx).2 (hCross v hv x hx).symm (hCross w hw x hx).symm
       rcases hPair v hv w hw hvw hNo with hPure | hPure
-      · exact (hPure a (fiber_contact hv).2).2 ⟨x,(hCross v hv x hx).symm,(fiber_contact hx).2⟩
-      · exact (hPure a (fiber_contact hw).2).2 ⟨x,(hCross w hw x hx).symm,(fiber_contact hx).2⟩
+      · exact hPure.2 ⟨x,(hCross v hv x hx).symm,(fiber_contact hx).2⟩
+      · exact hPure.2 ⟨x,(hCross w hw x hx).symm,(fiber_contact hx).2⟩
     omega
   change F.card ≤ 3 at hF3
   have hP0 : P.card = 0 := by omega
@@ -55,10 +55,12 @@ private theorem six_isolated_holder_slot_bound
 
 
 open Classical in
-theorem eight_spoke_holder_configuration
+theorem eight_spoke_holder_configuration_of_good_contact
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
     (hH : H.card = 13) (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (good : Fin 67 → Fin 67 → Prop)
+    (hGood : ∀ a x, good a x → G.Adj x a → Bare G x a)
     (hGeometry :
       let C := (lows H).filter (Bare G u)
       (¬ AtMostFiveHigh.enlargesIn G C (lows H)) ∧
@@ -66,14 +68,14 @@ theorem eight_spoke_holder_configuration
         7 ≤ (C ∩ J).card → 0 < ordinaryContacts G J v) ∧
       (∀ a ∈ C, ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False) ∧
       (∀ a ∈ C, ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
-        v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w)) :
+        v ≠ w → ¬ G.Adj v w → good a v ∨ good a w)) :
     let C := (lows H).filter (Bare G u)
     let F := fiber G C H
     (C.filter (fun a => (F a).card = 3)).card = 4 ∧
     (∀ x ∈ H.erase u, ordinaryContacts G C x = 1) ∧
     (∀ a ∈ C, (F a).card = 0 ∨ (F a).card = 3) ∧
     (∀ a ∈ C, (F a).card = 3 →
-      ∃ p ∈ F a, PureAt G p ∧ G.IsClique ((F a).erase p : Set (Fin 67))) := by
+      ∃ p ∈ F a, good a p ∧ G.IsClique ((F a).erase p : Set (Fin 67))) := by
   intro C F
   let W := lows H \ C
   let P := fiber G C W
@@ -84,13 +86,18 @@ theorem eight_spoke_holder_configuration
     exact (mem_filter.mp ha).2.2 ⟨b,(mem_filter.mp hb).2.1.symm,hab.symm⟩
   obtain ⟨hNoLow,hMeet,hNoTriple,hPair⟩ := hGeometry
   obtain ⟨hDomLow,hClique⟩ := induced_local_of_no_enlargement hC hCL hNoLow
-  have hShape (a : Fin 67) (ha : a ∈ C) := six_isolated_high_holder_fibre hG (hNoTriple a ha) (hPair a ha)
+  have hShape (a : Fin 67) (ha : a ∈ C) := holder_fibre_of_good_anchor_contact hG (good a)
+    (fun x hx h => hGood a x h (fiber_contact hx).2) (hNoTriple a ha) (hPair a ha)
   have hSlots (a : Fin 67) (ha : a ∈ C) :
       (F a).card ≤ 3 ∧ (P a).card + (F a).card ≤ 2 + (if (F a).card = 3 then 1 else 0) := by
     have hh := hShape a ha
-    refine ⟨hh.1,six_isolated_holder_slot_bound hG (hClique a ha) ?_ (hPair a ha) hh.1⟩
-    intro x hx y hy
-    exact low_holder_seen hC hCL hC8 ha hx hy (hMeet x (mem_filter.mp hx).1)
+    refine ⟨hh.1,six_isolated_holder_slot_bound hG (hClique a ha) ?_ ?_ hh.1⟩
+    · intro x hx y hy
+      exact low_holder_seen hC hCL hC8 ha hx hy (hMeet x (mem_filter.mp hx).1)
+    · intro x hx y hy hne hn
+      exact (hPair a ha x hx y hy hne hn).elim
+        (fun h => Or.inl (hGood a x h (fiber_contact hx).2))
+        (fun h => Or.inr (hGood a y h (fiber_contact hy).2))
   have hCenter : ∀ x ∈ C, G.Adj u x := fun x hx => (mem_filter.mp hx).2.1
   have huC : u ∉ C := fun h => (mem_sdiff.mp (hCL h)).2 hu
   have hDom (x : Fin 67) (hx : x ∉ C) : ∃ a ∈ C, G.Adj x a := by
@@ -139,6 +146,30 @@ theorem eight_spoke_holder_configuration
   have hh : x ∈ oneContact G C H := hFull.symm ▸ hx
   exact (mem_filter.mp hh).2
 
+open Classical in
+theorem eight_spoke_holder_configuration
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (hGeometry :
+      let C := (lows H).filter (Bare G u)
+      (¬ AtMostFiveHigh.enlargesIn G C (lows H)) ∧
+      (∀ v ∈ H, ∀ J ⊆ lows H, G.IsIndepSet J → J.card = 8 →
+        7 ≤ (C ∩ J).card → 0 < ordinaryContacts G J v) ∧
+      (∀ a ∈ C, ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False) ∧
+      (∀ a ∈ C, ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
+        v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w)) :
+    let C := (lows H).filter (Bare G u)
+    let F := fiber G C H
+    (C.filter (fun a => (F a).card = 3)).card = 4 ∧
+    (∀ x ∈ H.erase u, ordinaryContacts G C x = 1) ∧
+    (∀ a ∈ C, (F a).card = 0 ∨ (F a).card = 3) ∧
+    (∀ a ∈ C, (F a).card = 3 →
+      ∃ p ∈ F a, PureAt G p ∧ G.IsClique ((F a).erase p : Set (Fin 67))) :=
+  eight_spoke_holder_configuration_of_good_contact hG hNo14 hH hu hu8
+    (fun _ x => PureAt G x) (fun a _ h ha => h a ha) hGeometry
+
+#print axioms eight_spoke_holder_configuration_of_good_contact
 #print axioms eight_spoke_holder_configuration
 
 open Classical in

@@ -144,15 +144,16 @@ theorem noP_six_isolated_holder_geometry
 
 
 open Classical in
-theorem six_isolated_high_holder_fibre
+theorem holder_fibre_of_good_anchor_contact
     {G : SimpleGraph (Fin 67)} {H C : Finset (Fin 67)} {a : Fin 67}
-    (hG : G.CliqueFree 4)
+    (hG : G.CliqueFree 4) (good : Fin 67 → Prop)
+    (hGood : ∀ x ∈ fiber G C H a, good x → Bare G x a)
     (hNoTriple : ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False)
     (hPair : ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
-      v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w) :
+      v ≠ w → ¬ G.Adj v w → good v ∨ good w) :
     let F := fiber G C H a
     F.card ≤ 3 ∧ (F.card = 3 →
-      ∃ p ∈ F, PureAt G p ∧ G.IsClique (F.erase p : Set (Fin 67))) := by
+      ∃ p ∈ F, good p ∧ G.IsClique (F.erase p : Set (Fin 67))) := by
   intro F
   by_cases hSmall : F.card ≤ 2
   · exact ⟨by omega,fun h => False.elim (by omega)⟩
@@ -164,13 +165,13 @@ theorem six_isolated_high_holder_fibre
     intro v hv w hw hne
     exact h v hv w hw hne
   obtain ⟨v,hv,w,hw,hvw,hn⟩ := hMiss
-  have hPure : ∃ p ∈ F, PureAt G p := by
+  have hPure : ∃ p ∈ F, good p := by
     rcases hPair v hv w hw hvw hn with hp | hp
     · exact ⟨v,hv,hp⟩
     · exact ⟨w,hw,hp⟩
   obtain ⟨p,hp,hpPure⟩ := hPure
   have hpMiss (x : Fin 67) (hx : x ∈ F) : ¬ G.Adj p x := fun h =>
-    (hpPure a (fiber_contact hp).2).2 ⟨x,h.symm,(fiber_contact hx).2⟩
+    (hGood p hp hpPure).2 ⟨x,h.symm,(fiber_contact hx).2⟩
   have hClique : G.IsClique (F.erase p : Set (Fin 67)) := by
     intro x hx y hy hxy
     by_contra hNot
@@ -195,5 +196,19 @@ theorem six_isolated_high_holder_fibre
   rw [card_erase_of_mem hp] at hRest
   exact ⟨by omega,fun _ => ⟨p,hp,hpPure,hClique⟩⟩
 
+open Classical in
+theorem six_isolated_high_holder_fibre
+    {G : SimpleGraph (Fin 67)} {H C : Finset (Fin 67)} {a : Fin 67}
+    (hG : G.CliqueFree 4)
+    (hNoTriple : ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False)
+    (hPair : ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
+      v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w) :
+    let F := fiber G C H a
+    F.card ≤ 3 ∧ (F.card = 3 →
+      ∃ p ∈ F, PureAt G p ∧ G.IsClique (F.erase p : Set (Fin 67))) :=
+  holder_fibre_of_good_anchor_contact hG (PureAt G)
+    (fun x hx h => h a (fiber_contact hx).2) hNoTriple hPair
+
+#print axioms holder_fibre_of_good_anchor_contact
 #print axioms six_isolated_high_holder_fibre
 end Erdos151.Order67.ThirteenHighThirteen
