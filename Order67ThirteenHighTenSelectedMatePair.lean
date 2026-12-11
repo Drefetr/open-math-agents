@@ -457,7 +457,8 @@ theorem thirteen_ten_selected_mate_bare_eight_width_five_exact
         (∑ x ∈ K ∩ H, bareDegree G x) ≤ 9 * (K ∩ H).card ∧
         ((∑ x ∈ K ∩ H, (7 - spokes G H x)) +
           Erdos151.Order67.ManyHigh.markedShortage G H K u ≤ 13 - spokes G H u) ∧
-        ((K ∩ H).card = 5 → (∑ x ∈ K ∩ H, bareDegree G x) = 44) := by
+        ((K ∩ H).card = 5 → (∑ x ∈ K ∩ H, bareDegree G x) = 44) ∧
+        ((K ∩ H).card = 5 → ∀ x ∈ (K ∩ H).erase w, bareDegree G x = 9) := by
   obtain ⟨T, hTsub, hTcard, hTind, hKInd, hK10, huK, hwK, hContacts,
       hLowContacts, hWidth, hGrade, hUpper, hMarked⟩ :=
     thirteen_ten_selected_mate_bare_eight_width_floor
@@ -480,10 +481,48 @@ theorem thirteen_ten_selected_mate_bare_eight_width_five_exact
       simpa [add_comm] using hSplit.symm
     have hLower := hGrade
     rw [hFive] at hLower
-    rw [hSplit', hWbare]
+    have hTotalUpper : (∑ x ∈ K ∩ H, bareDegree G x) ≤ 44 := by
+      rw [hSplit', hWbare]
+      omega
+    have hLower' : 44 ≤
+        (∑ x ∈ K ∩ H, bareDegree G x) := by simpa [K] using hLower
+    have hUpper' :
+        (∑ x ∈ K ∩ H, bareDegree G x) ≤ 44 := by simpa [K] using hTotalUpper
+    omega
+  have hOthers : (K ∩ H).card = 5 →
+      ∀ x ∈ (K ∩ H).erase w, bareDegree G x = 9 := by
+    intro hFive x hx
+    have hEraseCard : ((K ∩ H).erase w).card = 4 := by
+      rw [card_erase_of_mem hW]
+      omega
+    have hSumExact := hExact hFive
+    have hSplit := sum_erase_add (K ∩ H) (fun x => bareDegree G x) hW
+    have hSumErased :
+        (∑ y ∈ (K ∩ H).erase w, bareDegree G y) = 36 := by
+      have hSplit' : (∑ y ∈ K ∩ H, bareDegree G y) =
+          bareDegree G w + ∑ y ∈ (K ∩ H).erase w, bareDegree G y := by
+        simpa [add_comm] using hSplit.symm
+      rw [hSumExact, hWbare] at hSplit'
+      omega
+    have hxH : x ∈ H := (mem_inter.mp (mem_of_mem_erase hx)).2
+    have hRestCard : (((K ∩ H).erase w).erase x).card = 3 := by
+      rw [card_erase_of_mem hx, hEraseCard]
+    have hRestUpper :
+        (∑ y ∈ ((K ∩ H).erase w).erase x, bareDegree G y) ≤ 9 * 3 := by
+      have h := sum_le_sum (s := ((K ∩ H).erase w).erase x)
+        (fun y hy => hHighGrade y
+          ((mem_inter.mp (mem_of_mem_erase (mem_of_mem_erase hy))).2))
+      simpa [Nat.mul_comm, hRestCard] using h
+    have hSplitX := sum_erase_add ((K ∩ H).erase w)
+      (fun y => bareDegree G y) hx
+    have hSplitX' :
+        (∑ y ∈ (K ∩ H).erase w, bareDegree G y) =
+          bareDegree G x + ∑ y ∈ ((K ∩ H).erase w).erase x, bareDegree G y := by
+      simpa [add_comm] using hSplitX.symm
+    have hxUpper := hHighGrade x hxH
     omega
   refine ⟨T, hTsub, hTcard, hTind, hKInd, hK10, huK, hwK, hContacts,
-    hLowContacts, hWidth, hGrade, hUpper, hMarked, hExact⟩
+    hLowContacts, hWidth, hGrade, hUpper, hMarked, hExact, hOthers⟩
 
 #print axioms thirteen_ten_selected_mate_bare_eight_width_five_exact
 
