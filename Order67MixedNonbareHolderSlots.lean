@@ -98,4 +98,43 @@ theorem mixed_nonbare_holder_slots
   omega
 
 #print axioms mixed_nonbare_holder_slots
+open Classical in
+theorem mixed_holder_slots_linear_of_high_cap
+    {G : SimpleGraph (Fin 67)} {C L H : Finset (Fin 67)} {a : Fin 67}
+    (hG : G.CliqueFree 4)
+    (hClique : G.IsClique (fiber G C L a : Set (Fin 67)))
+    (hCross : ∀ x ∈ fiber G C H a, ∀ y ∈ fiber G C L a, G.Adj x y)
+    (hNoTriple : ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False)
+    (hFour : (fiber G C H a).card ≤ 4) :
+    let P := fiber G C L a
+    let Q := fiber G C H a
+    2 * (P.card + Q.card) ≤ 4 + Q.card := by
+  intro P Q
+  change Q.card ≤ 4 at hFour
+  have hP2 : P.card ≤ 2 := fiber_card_le_two hG hClique
+  have hSmall (T : Finset (Fin 67)) (hT : T ⊆ Q) (hTI : G.IsIndepSet T) : T.card ≤ 2 := by
+    by_contra! h
+    obtain ⟨D,hD,hD3⟩ := exists_subset_card_eq (s := T) (n := 3) (by omega)
+    exact hNoTriple D (hD.trans hT) hD3 (fun x hx y hy => hTI (hD hx) (hD hy))
+  by_cases hFull : P.card = 2
+  · have hQ0 : Q.card = 0 := by
+      by_contra! h
+      obtain ⟨v,hv⟩ := card_pos.mp (show 0 < Q.card by omega)
+      obtain ⟨x,y,hxy,hEq⟩ := card_eq_two.mp hFull
+      have hx : x ∈ P := hEq.symm ▸ (by simp : x ∈ ({x,y} : Finset (Fin 67)))
+      have hy : y ∈ P := hEq.symm ▸ (by simp : y ∈ ({x,y} : Finset (Fin 67)))
+      exact four_clique_absurd hG (fiber_contact hx).2.symm (fiber_contact hy).2.symm
+        (hClique hx hy hxy) (fiber_contact hv).2 (hCross v hv x hx) (hCross v hv y hy)
+    omega
+  by_cases hSingle : P.card = 1
+  · obtain ⟨z,hz⟩ := card_pos.mp (show 0 < P.card by omega)
+    have hInd : G.IsIndepSet Q := by
+      intro x hx y hy hxy hadj
+      exact four_clique_absurd hG (fiber_contact hx).2.symm (fiber_contact hy).2.symm
+        hadj (fiber_contact hz).2 (hCross x hx z hz).symm (hCross y hy z hz).symm
+    have hQ2 := hSmall Q Subset.rfl hInd
+    omega
+  have hP0 : P.card = 0 := by omega
+  omega
+
 end Erdos151.Order67
