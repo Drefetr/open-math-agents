@@ -424,7 +424,8 @@ theorem thirteen_ten_nonlocal_y_enlargement_profile
     (hyGrade : bareDegree G y = 9) (hySpokes : spokes G H y = 5)
     (hNonlocal : ¬ OrdinaryLocal G (bareRow G y)) :
     ∃ K : Finset (Fin 67), G.IsIndepSet K ∧ K.card = 10 ∧ OrdinaryLocal G K ∧
-      y ∉ K ∧ 5 ≤ (K ∩ H).card ∧ (K ∩ H).card ≤ 6 ∧
+      y ∉ K ∧ 3 ≤ bareContacts G (K ∩ H) y ∧
+      5 ≤ (K ∩ H).card ∧ (K ∩ H).card ≤ 6 ∧
       69 - 5 * (10 - (K ∩ H).card) ≤ ∑ x ∈ K ∩ H, bareDegree G x := by
   classical
   let A := bareRow G y
@@ -456,6 +457,27 @@ theorem thirteen_ten_nonlocal_y_enlargement_profile
     have hCut := (Erdos151.Order67.ManyHigh.bare_row_cut (G := G) (H := H) y).1
     change (A ∩ H).card + spokes G H y = bareDegree G y at hCut
     omega
+  have hALow : (A \ H).card = 5 := by
+    have h := card_sdiff_add_card_inter A H
+    rw [hAcard, hAhigh] at h
+    omega
+  have hRetainedOldHigh : 3 ≤ ((A ∩ K) ∩ H).card := by
+    have hParts := card_sdiff_add_card_inter (A ∩ K) H
+    have hLowPart : ((A ∩ K) \ H).card ≤ 5 := by
+      have hsub : (A ∩ K) \ H ⊆ A \ H := by
+        intro x hx
+        exact mem_sdiff.mpr ⟨(mem_inter.mp (mem_sdiff.mp hx).1).1, (mem_sdiff.mp hx).2⟩
+      exact (card_le_card hsub).trans (le_of_eq hALow)
+    omega
+  have hRetainedContacts : 3 ≤ bareContacts G (K ∩ H) y := by
+    have hsub : ((A ∩ K) ∩ H) ⊆ (K ∩ H).filter (Bare G y) := by
+      intro x hx
+      have hxA : x ∈ A := (mem_inter.mp (mem_inter.mp hx).1).1
+      have hxK : x ∈ K := (mem_inter.mp (mem_inter.mp hx).1).2
+      have hxH : x ∈ H := (mem_inter.mp hx).2
+      exact mem_filter.mpr ⟨mem_inter.mpr ⟨hxK, hxH⟩, (mem_filter.mp hxA).2⟩
+    change 3 ≤ ((K ∩ H).filter (Bare G y)).card
+    exact hRetainedOldHigh.trans (card_le_card hsub)
   let t := (K ∩ H).card
   have hWidthU : t ≤ 6 := by
     have hstepWidth := AtMostFiveHigh.step_high_bound (H := H) hStep
@@ -514,12 +536,294 @@ theorem thirteen_ten_nonlocal_y_enlargement_profile
       omega
     have : 69 ≤ 9 * t + 5 * (K \ H).card := le_trans hRawLower hRawUpper
     omega
-  refine ⟨K, hK, hKcard, hKlocal, hyK, ?_, hWidthU, ?_⟩
+  refine ⟨K, hK, hKcard, hKlocal, hyK, hRetainedContacts, ?_, hWidthU, ?_⟩
   · dsimp [t] at hWidthL
     exact hWidthL
   · exact hHighSumLower
 
 #print axioms thirteen_ten_nonlocal_y_enlargement_profile
+
+/-- A five-high support at a nonlocal Y must contain at least four grade-nine
+anchors once its raw high sum reaches 44. -/
+theorem thirteen_ten_nonlocal_y_five_high_four_nines
+    {G : SimpleGraph (Fin 67)} {S : Finset (Fin 67)}
+    (hCard : S.card = 5) (hUpper : ∀ x ∈ S, bareDegree G x ≤ 9)
+    (hSum : 44 ≤ ∑ x ∈ S, bareDegree G x) :
+    4 ≤ (S.filter (fun x => bareDegree G x = 9)).card := by
+  classical
+  let N := S.filter (fun x => bareDegree G x = 9)
+  let M := S.filter (fun x => bareDegree G x ≠ 9)
+  have hDefEq :
+      (∑ x ∈ S, (9 - bareDegree G x)) + (∑ x ∈ S, bareDegree G x) = 45 := by
+    rw [← Finset.sum_add_distrib]
+    calc
+      (∑ x ∈ S, ((9 - bareDegree G x) + bareDegree G x)) =
+          ∑ x ∈ S, 9 := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        exact Nat.sub_add_cancel (hUpper x hx)
+      _ = 45 := by simp [hCard, Nat.mul_comm]
+  have hDef : ∑ x ∈ S, (9 - bareDegree G x) ≤ 1 := by omega
+  have hMsum : M.card ≤ ∑ x ∈ M, (9 - bareDegree G x) := by
+    calc
+      M.card = ∑ x ∈ M, 1 := by simp [M]
+      _ ≤ ∑ x ∈ M, (9 - bareDegree G x) := by
+        apply Finset.sum_le_sum
+        intro x hx
+        have hxM := (Finset.mem_filter.mp hx).2
+        have hdeg := hUpper x (Finset.mem_filter.mp hx).1
+        omega
+  have hMsub : M ⊆ S := by intro x hx; exact (Finset.mem_filter.mp hx).1
+  have hMle : ∑ x ∈ M, (9 - bareDegree G x) ≤ ∑ x ∈ S, (9 - bareDegree G x) :=
+    Finset.sum_le_sum_of_subset_of_nonneg hMsub (fun _ _ _ => Nat.zero_le _)
+  have hMcard : M.card ≤ 1 := hMsum.trans (hMle.trans hDef)
+  have hUnion : N ∪ M = S := by
+    ext x
+    simp only [N, M, mem_union, mem_filter]
+    tauto
+  have hDisjoint : Disjoint N M := by
+    apply Finset.disjoint_left.mpr
+    intro x hxN hxM
+    exact (Finset.mem_filter.mp hxM).2 ((Finset.mem_filter.mp hxN).2)
+  have hCardSplit : N.card + M.card = 5 := by
+    calc
+      N.card + M.card = (N ∪ M).card := (Finset.card_union_of_disjoint hDisjoint).symm
+      _ = S.card := by rw [hUnion]
+      _ = 5 := hCard
+  change 4 ≤ N.card
+  omega
+
+#print axioms thirteen_ten_nonlocal_y_five_high_four_nines
+
+/-- The nonlocal probe's five-high branch is confined to four old grade-nine
+anchors; the other branch has six highs. -/
+theorem thirteen_ten_nonlocal_y_profile_cases
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 10) (hLow : ∀ x ∉ H, bareDegree G x ≤ 5)
+    (hHigh : ∀ x ∈ H, bareDegree G x ≤ 9)
+    (hyGrade : bareDegree G y = 9) (hySpokes : spokes G H y = 5)
+    (hNonlocal : ¬ OrdinaryLocal G (bareRow G y)) :
+    ∃ K : Finset (Fin 67), G.IsIndepSet K ∧ K.card = 10 ∧ OrdinaryLocal G K ∧
+      y ∉ K ∧ 3 ≤ bareContacts G (K ∩ H) y ∧
+      ((K ∩ H).card = 5 ∧ 4 ≤ ((K ∩ H).filter (fun x => bareDegree G x = 9)).card ∨
+       (K ∩ H).card = 6) := by
+  obtain ⟨K, hK, hKcard, hLocal, hyK, hOldHighs, hWidthL, hWidthU, hHighSum⟩ :=
+    thirteen_ten_nonlocal_y_enlargement_profile hG hNo14 hAlpha hLow hHigh
+      hyGrade hySpokes hNonlocal
+  refine ⟨K, hK, hKcard, hLocal, hyK, hOldHighs, ?_⟩
+  by_cases hFive : (K ∩ H).card = 5
+  · left
+    refine ⟨hFive, ?_⟩
+    have hSum44 : 44 ≤ ∑ x ∈ K ∩ H, bareDegree G x := by
+      rw [hFive] at hHighSum
+      norm_num at hHighSum ⊢
+      omega
+    exact thirteen_ten_nonlocal_y_five_high_four_nines hFive
+      (fun x hx => hHigh x (mem_inter.mp hx).2) hSum44
+  · right
+    omega
+
+#print axioms thirteen_ten_nonlocal_y_profile_cases
+
+/-- Two independent supports with exact two-crossing counts away from their
+marked centers satisfy the crossing balance used in the uniform-nonlocal
+argument. -/
+theorem thirteen_ten_nonlocal_support_size_balance
+    {G : SimpleGraph (Fin 67)} {H U V : Finset (Fin 67)} {y z : Fin 67}
+    (hU : U ⊆ H) (hV : V ⊆ H)
+    (hUind : G.IsIndepSet U) (hVind : G.IsIndepSet V)
+    (hyU : y ∉ U) (hzV : z ∉ V)
+    (hUcross : ∀ x ∈ H \ U, bareContacts G U x = if x = y then 4 else 2)
+    (hVcross : ∀ x ∈ H \ V, bareContacts G V x = if x = z then 4 else 2) :
+    U.card + (if z ∈ U then 1 else 0) = V.card + (if y ∈ V then 1 else 0) := by
+  classical
+  let A := U \ V
+  let B := V \ U
+  have hVcontact (x : Fin 67) (hxU : x ∈ U) : bareContacts G V x = bareContacts G B x := by
+    have hfilter : V.filter (Bare G x) = B.filter (Bare G x) := by
+      ext q
+      simp only [mem_filter, mem_sdiff, B]
+      constructor
+      · rintro ⟨hqV, hbare⟩
+        by_cases hqU : q ∈ U
+        · exact False.elim (hUind hxU hqU hbare.1.ne hbare.1)
+        · exact ⟨⟨hqV, hqU⟩, hbare⟩
+      · rintro ⟨⟨hqV, hqU⟩, hbare⟩
+        exact ⟨hqV, hbare⟩
+    change (V.filter (Bare G x)).card = (B.filter (Bare G x)).card
+    rw [hfilter]
+  have hUcontact (x : Fin 67) (hxV : x ∈ V) : bareContacts G U x = bareContacts G A x := by
+    have hfilter : U.filter (Bare G x) = A.filter (Bare G x) := by
+      ext q
+      simp only [mem_filter, mem_sdiff, A]
+      constructor
+      · rintro ⟨hqU, hbare⟩
+        by_cases hqV : q ∈ V
+        · exact False.elim (hVind hxV hqV hbare.1.ne hbare.1)
+        · exact ⟨⟨hqU, hqV⟩, hbare⟩
+      · rintro ⟨⟨hqU, hqV⟩, hbare⟩
+        exact ⟨hqU, hbare⟩
+    change (U.filter (Bare G x)).card = (A.filter (Bare G x)).card
+    rw [hfilter]
+  have hCross :
+      (∑ x ∈ A, bareContacts G V x) = ∑ x ∈ B, bareContacts G U x := by
+    calc
+      _ = ∑ x ∈ A, bareContacts G B x := by
+        apply sum_congr rfl
+        intro x hx
+        exact hVcontact x (mem_sdiff.mp (by simpa [A] using hx)).1
+      _ = ∑ x ∈ B, bareContacts G A x := sum_bareContacts_comm A B
+      _ = _ := by
+        apply sum_congr rfl
+        intro x hx
+        exact (hUcontact x (mem_sdiff.mp (by simpa [B] using hx)).1).symm
+  have hLeft :
+      (∑ x ∈ A, bareContacts G V x) =
+        2 * A.card + (if z ∈ A then 2 else 0) := by
+    calc
+      _ = ∑ x ∈ A, (2 + (if x = z then 2 else 0)) := by
+        apply sum_congr rfl
+        intro x hx
+        have hxH : x ∈ H := hU (mem_sdiff.mp (by simpa [A] using hx)).1
+        have hxV : x ∈ H \ V := mem_sdiff.mpr ⟨hxH, (mem_sdiff.mp (by simpa [A] using hx)).2⟩
+        rw [hVcross x hxV]
+        by_cases hxz : x = z <;> simp [hxz]
+      _ = 2 * A.card + (if z ∈ A then 2 else 0) := by
+        simp [Finset.sum_add_distrib, Nat.mul_comm]
+  have hRight :
+      (∑ x ∈ B, bareContacts G U x) =
+        2 * B.card + (if y ∈ B then 2 else 0) := by
+    calc
+      _ = ∑ x ∈ B, (2 + (if x = y then 2 else 0)) := by
+        apply sum_congr rfl
+        intro x hx
+        have hxH : x ∈ H := hV (mem_sdiff.mp (by simpa [B] using hx)).1
+        have hxU : x ∈ H \ U := mem_sdiff.mpr ⟨hxH, (mem_sdiff.mp (by simpa [B] using hx)).2⟩
+        rw [hUcross x hxU]
+        by_cases hxy : x = y <;> simp [hxy]
+      _ = 2 * B.card + (if y ∈ B then 2 else 0) := by
+        simp [Finset.sum_add_distrib, Nat.mul_comm]
+  have hCardU : A.card + (U ∩ V).card = U.card := by
+    have h := card_sdiff_add_card_inter U V
+    simpa [A, inter_comm] using h
+  have hCardV : B.card + (U ∩ V).card = V.card := by
+    have h := card_sdiff_add_card_inter V U
+    simpa [B, inter_comm] using h
+  have hzA : z ∈ A ↔ z ∈ U := by simp [A, hzV]
+  have hyB : y ∈ B ↔ y ∈ V := by simp [B, hyU]
+  rw [hLeft, hRight] at hCross
+  by_cases hzU : z ∈ U <;> by_cases hyV : y ∈ V <;>
+    simp [hzA, hyB, hzU, hyV] at hCross ⊢ <;> omega
+
+#print axioms thirteen_ten_nonlocal_support_size_balance
+
+/-- If a nonlocal Y has a lower-grade high bare mate, purity and the
+nonlocal-ten profile hold simultaneously. -/
+theorem thirteen_ten_nonlocal_y_low_mate_bridge
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {y w : Fin 67}
+    (c : Erdos151.Order67.ManyHigh.Context G H) (hH : H.card = 13)
+    (hAlpha : G.indepNum = 10) (hSp : ∀ x ∈ H, spokes G H x ≤ 6)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    (hyH : y ∈ H) (hyGrade : bareDegree G y = 9) (hySpokes : spokes G H y = 5)
+    (hwH : w ∈ H) (hyw : Bare G y w) (hwGrade : bareDegree G w ≤ 8)
+    (hNonlocal : ¬ OrdinaryLocal G (bareRow G y)) :
+    (∀ v, G.Adj y v → Bare G y v) ∧
+      ∃ K : Finset (Fin 67), G.IsIndepSet K ∧ K.card = 10 ∧ OrdinaryLocal G K ∧
+        y ∉ K ∧ 3 ≤ bareContacts G (K ∩ H) y ∧
+        ((K ∩ H).card = 5 ∧
+          4 ≤ ((K ∩ H).filter (fun x => bareDegree G x = 9)).card ∨
+         (K ∩ H).card = 6) := by
+  refine ⟨?_, ?_⟩
+  · exact thirteen_ten_y_with_low_grade_bare_mate_is_pure c hH hAlpha hSp hGrade
+      hyH hyGrade hySpokes hwH hyw hwGrade
+  · exact thirteen_ten_nonlocal_y_profile_cases c.fourFree c.no14 hAlpha c.lowGrade
+      hGrade hyGrade hySpokes hNonlocal
+
+#print axioms thirteen_ten_nonlocal_y_low_mate_bridge
+
+/-- A local ten-row with raw sum at most 69 exhausts the six units at a
+marked outsider with eight contacts; every other outsider has at most two. -/
+theorem thirteen_ten_local_ten_marked_excess_saturation
+    {G : SimpleGraph (Fin 67)} {K : Finset (Fin 67)} {y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hK : G.IsIndepSet K) (hKlocal : OrdinaryLocal G K) (hKcard : K.card = 10)
+    (hyK : y ∉ K) (hyContacts : bareContacts G K y = 8)
+    (hRaw : (∑ x ∈ K, bareDegree G x) ≤ 69) :
+    effective G K = 63 ∧
+      ∀ x ∈ univ \ K, x ≠ y → bareContacts G K x ≤ 2 := by
+  classical
+  let U := univ \ K
+  let ex := fun x => bareContacts G K x - 2
+  have hyU : y ∈ U := mem_sdiff.mpr ⟨mem_univ _, hyK⟩
+  have hRawEq :
+      (∑ x ∈ K, bareDegree G x) = effective G K + ∑ x ∈ U, ex x := by
+    have h := bareDegree_sum_eq_effective_add_excess hK
+    change (∑ x ∈ K, bareDegree G x) =
+      effective G K + ∑ x ∈ U, ex x at h
+    exact h
+  have hFloor := effective_floor_at_local_ten hG hNo14 hK hKlocal hKcard
+  change 63 ≤ effective G K at hFloor
+  have hYEx : ex y = 6 := by simp [ex, hyContacts]
+  have hExcess : (∑ x ∈ U, ex x) = 6 := by
+    have hYle : 6 ≤ ∑ x ∈ U, ex x := by
+      have h := single_le_sum (s := U) (f := ex) (fun _ _ => Nat.zero_le _) hyU
+      simpa [hYEx] using h
+    have hRawBound : effective G K + ∑ x ∈ U, ex x ≤ 69 := by
+      rw [hRawEq] at hRaw
+      exact hRaw
+    have hUpper : ∑ x ∈ U, ex x ≤ 6 := by omega
+    omega
+  have hRest : (∑ x ∈ U.erase y, ex x) = 0 := by
+    have hErase := sum_erase_add U ex hyU
+    rw [hExcess, hYEx] at hErase
+    omega
+  refine ⟨?_, ?_⟩
+  · rw [hRawEq, hExcess] at hRaw
+    omega
+  · intro x hxU hxy
+    have hxErase : x ∈ U.erase y := mem_erase.mpr ⟨hxy, hxU⟩
+    have hOne := single_le_sum (s := U.erase y) (f := ex)
+      (fun _ _ => Nat.zero_le _) hxErase
+    rw [hRest] at hOne
+    have : ex x = 0 := by omega
+    dsimp [ex] at this
+    omega
+
+#print axioms thirteen_ten_local_ten_marked_excess_saturation
+
+/-- A saturated marked crossing count forces exactly two contacts at every
+other member. -/
+theorem luna_exact_two_unmarked_contacts
+    {α : Type*} [DecidableEq α] (S : Finset α) (y : α) (c : α → ℕ)
+    (hy : y ∈ S) (hMark : c y = 4)
+    (hCap : ∀ x ∈ S, x ≠ y → c x ≤ 2)
+    (hTotal : (∑ x ∈ S, c x) = 2 * S.card + 2) :
+    ∀ x ∈ S, x ≠ y → c x = 2 := by
+  classical
+  have hRest : (∑ x ∈ S.erase y, c x) = 2 * (S.erase y).card := by
+    have hErase := sum_erase_add S c hy
+    rw [hMark, hTotal] at hErase
+    have hCardY := card_erase_of_mem hy
+    omega
+  intro x hx hxy
+  have hxRest : x ∈ S.erase y := mem_erase.mpr ⟨hxy, hx⟩
+  have hOthers :
+      (∑ z ∈ (S.erase y).erase x, c z) ≤ 2 * ((S.erase y).erase x).card := by
+    have h := sum_le_sum (s := (S.erase y).erase x)
+      (fun z hz => hCap z (mem_of_mem_erase (mem_of_mem_erase hz))
+        (ne_of_mem_erase (mem_of_mem_erase hz)))
+    simpa [Nat.mul_comm] using h
+  have hErase := sum_erase_add (S.erase y) c hxRest
+  rw [hRest] at hErase
+  have hCardErase : ((S.erase y).erase x).card + 1 = (S.erase y).card := by
+    rw [card_erase_of_mem hxRest]
+    have hPos : 0 < (S.erase y).card := card_pos.mpr ⟨x, hxRest⟩
+    omega
+  have hPoint := hCap x hx hxy
+  omega
+
+#print axioms luna_exact_two_unmarked_contacts
 
 theorem thirteen_ten_selected_center_spoke_low_profiles
     {cp cq ca cb : ℕ}

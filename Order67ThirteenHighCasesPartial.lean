@@ -10,12 +10,12 @@ The `highCount <= 12` obligation is discharged by
 `indepNum <= 9` obligation is discharged by
 `safe_fourteen_of_thirteen_highs_of_independence_nine`.
 
-Thus the order-67 clique-transversal bound follows from the three remaining
-obligations: at least fourteen highs, the middle independence range
-`10 <= alpha <= 12` at thirteen highs, and the top case `alpha = 13`.
-Using `Order67NormalForm`, the remaining obligations may assume the
-bare-maximal, triangle-minimal normal form (`DiameterTwo G`, purity at
-`9 <= bareDegree G u`, and absence of an admissible partial edge coloring).
+This module retains the older reduction interfaces.
+`Order67AtMostThirteenHighReduction` discharges `alpha = 13` in the original
+graph and reduces the thirteen-high cutoff to ranks 10, 11 and 12.
+The normal-form interface below applies to the unrestricted order-67 bound.
+Normalisation can increase the high count, so the original-graph cutoff uses
+the separate reduction.
 -/
 
 namespace Erdos151.Order67

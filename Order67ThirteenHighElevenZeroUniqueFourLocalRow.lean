@@ -7,11 +7,11 @@ open ElevenHighThirteen (spokes effective)
 open ManyHigh (bareRow bare_row_cut)
 
 open Classical in
-theorem rank_eleven_zero_unique_four_local_row_has_two_D
+theorem rank_eleven_zero_unique_low_spoke_local_row_has_two_D
     {G : SimpleGraph (Fin 67)} {H A U : Finset (Fin 67)} {p s : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hZero : (isolates G H).card = 0) (hpH : p ∈ H) (hsH : s ∈ H)
-    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p = 4)
+    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p ≤ 4)
     (hs10 : bareDegree G s = 10) (hs6 : spokes G H s = 6)
     (hUnique : ∀ x ∈ H, x ≠ p → bareDegree G x ≤ 10)
     (hArow : A = bareRow G s) (hLocal : OrdinaryLocal G A)
@@ -124,9 +124,9 @@ theorem rank_eleven_zero_unique_four_local_row_has_two_D
   have hsNotIso : s ∉ I := by rw [hIempty]; simp
   have hMarked := rank_eleven_isolated_marked_budget c hH hIso hAindep
     (mem_sdiff.mpr ⟨hsH, hsA⟩)
-  have hDef : sevenDeficit G H A = 3 + ∑ x ∈ U, (7 - spokes G H x) := by
+  have hDef : sevenDeficit G H A = (7 - spokes G H p) + ∑ x ∈ U, (7 - spokes G H x) := by
     change (∑ x ∈ A ∩ H, (7 - spokes G H x)) = _
-    rw [hSupport, sum_insert hpU, hp4]
+    rw [hSupport, sum_insert hpU]
   change effective G A + bareContacts G (A \ H) s + sevenDeficit G H A +
       2 * I.card ≤ 5 * A.card + 26 + 3 * (A ∩ I).card +
         (if s ∈ I then 2 else 0) at hMarked
@@ -190,6 +190,23 @@ theorem rank_eleven_zero_unique_four_local_row_has_two_D
     rw [hEq]
     exact hEcard
   exact ⟨hUgrades, hDcard⟩
+
+#print axioms rank_eleven_zero_unique_low_spoke_local_row_has_two_D
+
+open Classical in
+theorem rank_eleven_zero_unique_four_local_row_has_two_D
+    {G : SimpleGraph (Fin 67)} {H A U : Finset (Fin 67)} {p s : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hZero : (isolates G H).card = 0) (hpH : p ∈ H) (hsH : s ∈ H)
+    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p = 4)
+    (hs10 : bareDegree G s = 10) (hs6 : spokes G H s = 6)
+    (hUnique : ∀ x ∈ H, x ≠ p → bareDegree G x ≤ 10)
+    (hArow : A = bareRow G s) (hLocal : OrdinaryLocal G A)
+    (hSupport : A ∩ H = insert p U) (hpU : p ∉ U) (hU3 : U.card = 3) :
+    (∀ x ∈ U, bareDegree G x = 10) ∧
+      2 ≤ (U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card :=
+  rank_eleven_zero_unique_low_spoke_local_row_has_two_D
+    c hH hAlpha hZero hpH hsH hp11 (Nat.le_of_eq hp4) hs10 hs6 hUnique hArow hLocal hSupport hpU hU3
 
 #print axioms rank_eleven_zero_unique_four_local_row_has_two_D
 

@@ -7,15 +7,14 @@ open ElevenHighThirteen (spokes effective)
 open ManyHigh (bareRow bare_row_cut)
 
 open Classical in
-theorem rank_eleven_zero_unique_four_center_profile
+theorem rank_eleven_zero_grade_eleven_center_profile
     {G : SimpleGraph (Fin 67)} {H S : Finset (Fin 67)} {p : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
     (hZero : (isolates G H).card = 0) (hpH : p ∈ H)
-    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p = 4)
-    (hSrow : S = H.filter (Bare G p)) (hS7 : S.card = 7)
+    (hp11 : bareDegree G p = 11)
     (hBhigh : bareRow G p ∩ H = S) :
-    sevenDeficit G H (bareRow G p) ≤ 3 ∧
-      63 ≤ ∑ x ∈ S, bareDegree G x := by
+    sevenDeficit G H (bareRow G p) + spokes G H p ≤ 7 ∧
+      83 ≤ 5 * spokes G H p + ∑ x ∈ S, bareDegree G x := by
   let B := bareRow G p
   let I := isolates G H
   have hIempty : I = ∅ := card_eq_zero.mp hZero
@@ -25,10 +24,11 @@ theorem rank_eleven_zero_unique_four_center_profile
     intro h
     exact (mem_filter.mp h).2.1.ne rfl
   have hBhigh' : B ∩ H = S := by simpa [B] using hBhigh
-  have hBlowcard : (B \ H).card = 4 := by
+  have hBlowcard : (B \ H).card = spokes G H p := by
     have hh := card_sdiff_add_card_inter B H
     change (B \ H).card + (B ∩ H).card = B.card at hh
-    rw [hBhigh', hS7, hBcard] at hh
+    have hCut := (bare_row_cut (G := G) (H := H) p).1
+    change (B ∩ H).card + spokes G H p = bareDegree G p at hCut
     omega
   have hLocal : OrdinaryLocal G B :=
     ordinary_local_of_maximum_independent hBInd (hBcard.trans hAlpha.symm)
@@ -40,7 +40,7 @@ theorem rank_eleven_zero_unique_four_center_profile
       ext x
       simp [B, bareRow]
     rw [hFilter, hBcard]
-  have hLowContact : bareContacts G (B \ H) p = 4 := by
+  have hLowContact : bareContacts G (B \ H) p = spokes G H p := by
     have hEq : bareContacts G (B \ H) p = spokes G H p := by
       unfold bareContacts spokes ElevenHighThirteen.lows
       congr 1
@@ -60,13 +60,13 @@ theorem rank_eleven_zero_unique_four_center_profile
       exact hEx
     rw [hRaw]
     omega
-  have hLowRaw : (∑ x ∈ B \ H, bareDegree G x) ≤ 20 := by
+  have hLowRaw : (∑ x ∈ B \ H, bareDegree G x) ≤ 5 * spokes G H p := by
     have h := sum_le_sum (s := B \ H) (fun x hx => c.lowGrade x (mem_sdiff.mp hx).2)
     simpa [hBlowcard, sum_const, smul_eq_mul, Nat.mul_comm] using h
   have hRawSplit := sum_sdiff (f := bareDegree G) (inter_subset_left : B ∩ H ⊆ B)
   rw [sdiff_inter_self_left] at hRawSplit
   change (∑ x ∈ B \ H, bareDegree G x) + (∑ x ∈ B ∩ H, bareDegree G x) = _ at hRawSplit
-  have hSsum : 63 ≤ ∑ x ∈ S, bareDegree G x := by
+  have hSsum : 83 ≤ 5 * spokes G H p + ∑ x ∈ S, bareDegree G x := by
     rw [hBhigh'] at hRawSplit
     omega
   have hIso : ∀ x ∈ isolates G H, ∀ y ∈ H, ¬ G.Adj x y := by
@@ -79,14 +79,30 @@ theorem rank_eleven_zero_unique_four_center_profile
     (mem_sdiff.mpr ⟨hpH, hpB⟩)
   have hDef : sevenDeficit G H B = sevenDeficit G H (B ∩ H) := by
     simp [sevenDeficit]
-  have hMarked' : effective G B + 4 + sevenDeficit G H B ≤ 81 := by
+  have hMarked' : effective G B + spokes G H p + sevenDeficit G H B ≤ 81 := by
     change effective G B + bareContacts G (B \ H) p + sevenDeficit G H B +
       2 * I.card ≤ 5 * B.card + 26 + 3 * (B ∩ I).card +
         (if p ∈ I then 2 else 0) at hMarked
     rw [hBcard, hIempty, hLowContact] at hMarked
     simpa [hIempty] using hMarked
-  have hDelta : sevenDeficit G H B ≤ 3 := by omega
+  have hDelta : sevenDeficit G H B + spokes G H p ≤ 7 := by omega
   exact ⟨hDelta, hSsum⟩
+
+#print axioms rank_eleven_zero_grade_eleven_center_profile
+
+open Classical in
+theorem rank_eleven_zero_unique_four_center_profile
+    {G : SimpleGraph (Fin 67)} {H S : Finset (Fin 67)} {p : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hZero : (isolates G H).card = 0) (hpH : p ∈ H)
+    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p = 4)
+    (hSrow : S = H.filter (Bare G p)) (hS7 : S.card = 7)
+    (hBhigh : bareRow G p ∩ H = S) :
+    sevenDeficit G H (bareRow G p) ≤ 3 ∧
+      63 ≤ ∑ x ∈ S, bareDegree G x := by
+  have h := rank_eleven_zero_grade_eleven_center_profile c hH hAlpha hZero hpH hp11 hBhigh
+  rw [hp4] at h
+  exact ⟨by omega,by omega⟩
 
 #print axioms rank_eleven_zero_unique_four_center_profile
 

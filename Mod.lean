@@ -9,15 +9,21 @@ import Order67ThirteenHighThirteenPSevenPathUnused
 import Order67ThirteenHighThirteenPSevenPathEndpoints
 import Order67ThirteenHighThirteenPSevenPathTerminal
 import Order67ThirteenHighThirteenPSevenPathSixSet
+import Order67AtMostThirteenHighReduction
 
 /-!
-# Check module for the six `(10,8)` high branch and seven-`P` edge exclusions
+# Checks for the thirteen-high cutoff
 
-This module re-exports the verified floor and width results at `|P| = 6`, the
-exclusion of an edgeless induced graph on seven `(10,8)` highs, the exclusion of
-a single edge plus five isolates, and the structural reduction of the path-three
-case to two `R,R` twin groups with two unused outside vertices.
+Check the original-graph independence-thirteen exclusion and the resulting
+cutoff reduction. Retain the earlier checks on six and seven `(10,8)` highs.
 -/
+
+#check Erdos151.Order67.thirteen_high_independence_thirteen_impossible
+#print axioms Erdos151.Order67.thirteen_high_independence_thirteen_impossible
+#check Erdos151.Order67.safe_fourteen_at_thirteen_cutoff_of_middle_rank_exclusions
+#print axioms Erdos151.Order67.safe_fourteen_at_thirteen_cutoff_of_middle_rank_exclusions
+#check Erdos151.Order67.transversal_at_thirteen_cutoff_of_middle_rank_exclusions
+#print axioms Erdos151.Order67.transversal_at_thirteen_cutoff_of_middle_rank_exclusions
 
 namespace Erdos151.Order67.ThirteenHighThirteen
 

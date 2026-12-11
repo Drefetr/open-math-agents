@@ -1,5 +1,6 @@
 import Order67ThirteenHighElevenZeroUniqueFourGraphDemand
 import Order67ThirteenHighElevenIsolatedBudget
+import Order67ThirteenHighElevenZeroUniqueFourASpoke
 
 /-! The unique four-spoke hub's own maximum row realizes the full column profile. -/
 namespace Erdos151.Order67
@@ -131,4 +132,54 @@ theorem rank_eleven_zero_unique_four_hub_row_column_profile
   simpa [S, W] using hProf
 
 #print axioms rank_eleven_zero_unique_four_hub_row_column_profile
+
+open Classical in
+theorem rank_eleven_zero_unique_four_hub_row_has_A_spoke
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {p : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hZero : (isolates G H).card = 0) (hpH : p ∈ H)
+    (hp11 : bareDegree G p = 11) (hp4 : spokes G H p = 4) :
+    ∃ s ∈ H.filter (Bare G p), bareDegree G s = 9 ∧ spokes G H s = 7 := by
+  let S := H.filter (Bare G p)
+  let B := bareRow G p
+  have hpS : p ∉ S := by
+    intro hp
+    exact (mem_filter.mp hp).2.1.ne rfl
+  have hS7 : S.card = 7 := by
+    obtain ⟨hCut, hRow⟩ := ManyHigh.bare_row_cut (G := G) (H := H) p
+    rw [hRow] at hCut
+    change bareContacts G H p + spokes G H p = bareDegree G p at hCut
+    have hContact : bareContacts G H p = S.card := by
+      change (H.filter (Bare G p)).card = S.card
+      rfl
+    rw [hContact, hp11, hp4] at hCut
+    omega
+  have hBhigh : B ∩ H = S := by
+    ext x
+    simp [B, S, bareRow, and_comm]
+  obtain ⟨hDelta, hSum⟩ := rank_eleven_zero_unique_four_center_profile
+    c hH hAlpha hZero hpH hp11 hp4 rfl hS7 hBhigh
+  have hDeltaS : (∑ s ∈ S, (7 - spokes G H s)) ≤ 3 := by
+    unfold sevenDeficit at hDelta
+    rw [hBhigh] at hDelta
+    exact hDelta
+  have hSpoke : ∀ s ∈ S, spokes G H s ≤ 7 := by
+    intro s hs
+    have hsH := (mem_filter.mp hs).1
+    have hc := c.spokesCap s hsH
+    have hc8 : spokes G H s ≠ 8 := by
+      intro hc8
+      have hm : s ∈ isolates G H := by
+        change s ∈ H.filter (fun x => spokes G H x = 8)
+        exact mem_filter.mpr ⟨hsH, hc8⟩
+      have : (isolates G H).card > 0 := card_pos.mpr ⟨s, hm⟩
+      omega
+    omega
+  have hPoint : ∀ s ∈ S, bareDegree G s ≤ 9 + (7 - spokes G H s) := by
+    intro s hs
+    exact rank_eleven_pointwise_raw_deficit_cap c hH hAlpha (mem_filter.mp hs).1
+  exact rank_eleven_zero_unique_four_exists_A_spoke S (bareDegree G) (spokes G H)
+    hS7 hSpoke hPoint hDeltaS hSum
+
+#print axioms rank_eleven_zero_unique_four_hub_row_has_A_spoke
 end Erdos151.Order67
