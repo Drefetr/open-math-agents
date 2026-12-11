@@ -531,3 +531,7 @@ Rank twelve has verified that A plus grade ten forces a P–A bare edge and 7≤
 ### Rank 11 unconditional eight-spoke exclusion
 
 Fresh exact-type audit AuditOneIsolateFinal.lean passed for rank_eleven_one_eight_impossible and rank_eleven_eight_spoke_highs_empty. The final leaf module and Luna's generalized local terminal jointly close the unique eight-spoke case. All rank 11 configurations therefore have zero eight-spoke highs. The checked rank_eleven_zero_eights_a_count_le_eleven combines the all-A, zero-edge and nonzero-edge cases. Each audit reports only propext, Classical.choice and Quot.sound. The unconditional rank 10 through 12 exclusions remain open.
+
+### Rank 12 with ten type-(9,7) highs
+
+Terra verified rank_twelve_no_eight_ten_a_adjacent_tens_impossible. Two adjacent grade-ten highs force the third high outside A to touch a grade-ten high and an A high. The A high has at least four exclusive lows and touches no grade-ten high, which adds a term to the saturated exclusive-low budget 44 and yields a contradiction. Only propext, Classical.choice and Quot.sound occur transitively. Two nonadjacent grade-ten highs and the single grade-ten case remain under investigation.
