@@ -295,10 +295,10 @@ theorem thirteen_ten_selected_mate_successor_terminal_slack
     (hH : H.card = 13) (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
     {K : Finset (Fin 67)} (hK : G.IsIndepSet K) (hK10 : K.card = 10)
     {u : Fin 67} (hu : u ∈ H \ K)
-    (hRetained : bareContacts G K u = 8)
+    {b : ℕ} (hb : 2 ≤ b) (hRetained : bareContacts G K u = b)
     (hLowRetained : bareContacts G (K \ H) u = spokes G H u) :
     63 ≤ effective G K ∧
-      69 ≤ ∑ x ∈ K, bareDegree G x ∧
+      61 + b ≤ ∑ x ∈ K, bareDegree G x ∧
       (∑ x ∈ K ∩ H, (7 - spokes G H x)) +
         Erdos151.Order67.ManyHigh.markedShortage G H K u ≤ 13 - spokes G H u := by
   let ctx : Erdos151.Order67.ManyHigh.Context G H :=
@@ -308,8 +308,8 @@ theorem thirteen_ten_selected_mate_successor_terminal_slack
   have hEff : 63 ≤ effective G K := by simpa [effective] using hFloor
   have hCenter := Erdos151.Order67.TwelveHighEleven.centered_excess hK (mem_sdiff.mp hu).2
   rw [hRetained] at hCenter
-  have hRaw : 69 ≤ ∑ x ∈ K, bareDegree G x := by
-    have hRaw' : 63 + (8 - 2) ≤ ∑ x ∈ K, bareDegree G x := le_trans (by omega) hCenter
+  have hRaw : 61 + b ≤ ∑ x ∈ K, bareDegree G x := by
+    have hRaw' : 63 + (b - 2) ≤ ∑ x ∈ K, bareDegree G x := le_trans (by omega) hCenter
     omega
   have hMarked := ctx.marked_budget hK hu
   have hBudget :
@@ -374,11 +374,97 @@ theorem thirteen_ten_selected_mate_bare_eight_full_successor
     exact mem_filter.mpr ⟨mem_univ _, hUW⟩
   have hSlack := thirteen_ten_selected_mate_successor_terminal_slack
     hG hNo14 hAlpha hLow hH hSpokes hKInd hK10 (mem_sdiff.mpr ⟨hu, huK⟩)
-    hContacts hLowContacts
-  rcases hSlack with ⟨_, hRaw, hMarked⟩
+    (b := 8) (by omega) hContacts hLowContacts
+  rcases hSlack with ⟨_, hRaw', hMarked⟩
+  have hRaw : 69 ≤ ∑ x ∈ Erdos151.Order67.ManyHigh.bareRow G u ∪ T, bareDegree G x := by
+    simpa using hRaw'
   refine ⟨T, hTSub, hTCard, hTInd, hKInd, hK10, huK, hwK, hContacts, hLowContacts,
     hWidth, hRaw, hMarked⟩
 
 #print axioms thirteen_ten_selected_mate_bare_eight_full_successor
+
+open Classical in
+theorem thirteen_ten_selected_mate_row_plus_nonbare_retains_low_spokes
+    {H : Finset (Fin 67)} {u : Fin 67} {T : Finset (Fin 67)}
+    (hSub : T ⊆ Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u) :
+    let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+    bareContacts G (K \ H) u = spokes G H u := by
+  classical
+  let B := Erdos151.Order67.ManyHigh.bareRow G u
+  let K := B ∪ T
+  have hLowT : (T \ H).filter (Bare G u) = ∅ := by
+    apply filter_eq_empty_iff.mpr
+    intro x hx hxu
+    exact (mem_filter.mp (hSub (mem_sdiff.mp hx).1)).2 hxu
+  have hLowB : bareContacts G (B \ H) u = spokes G H u := by
+    rw [bareContacts, spokes, lows]
+    have hEq : (B \ H).filter (Bare G u) = (univ \ H).filter (Bare G u) := by
+      ext x
+      simp only [mem_filter, mem_sdiff, mem_univ, true_and, B,
+        Erdos151.Order67.ManyHigh.bareRow]
+      tauto
+    rw [hEq]
+    rfl
+  have hDiff : (B ∪ T) \ H = (B \ H) ∪ (T \ H) := by
+    ext x
+    simp only [mem_sdiff, mem_union]
+    tauto
+  change (((B ∪ T) \ H).filter (Bare G u)).card = spokes G H u
+  rw [hDiff, filter_union, hLowT, union_empty]
+  simpa [bareContacts] using hLowB
+
+#print axioms thirteen_ten_selected_mate_row_plus_nonbare_retains_low_spokes
+
+open Classical in
+theorem thirteen_ten_selected_mate_bare_seven_triple_terminal
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 10) {H : Finset (Fin 67)}
+    (hLow : ∀ x, x ∉ H → bareDegree G x ≤ 5) (hH : H.card = 13)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    {u w : Fin 67} (hu : u ∈ H) (hDegree : 11 ≤ G.degree u)
+    (hBare : bareDegree G u = 7) (hUW : Bare G u w) :
+    (∃ T : Finset (Fin 67),
+      T ⊆ Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u ∧
+      T.card = 3 ∧ G.IsIndepSet T ∧
+      let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+      G.IsIndepSet K ∧ K.card = 10 ∧ w ∈ K ∧ u ∉ K ∧
+        bareContacts G (K \ H) u = spokes G H u ∧
+        68 ≤ ∑ x ∈ K, bareDegree G x ∧
+        (∑ x ∈ K ∩ H, (7 - spokes G H x)) +
+          Erdos151.Order67.ManyHigh.markedShortage G H K u ≤ 13 - spokes G H u) ∨
+    (Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u).card ≤ 5 := by
+  have hSplit := thirteen_ten_selected_mate_bare_seven_link_split
+    hG hAlpha hDegree hBare hUW
+  rcases hSplit with hTriple | hSmall
+  · rcases hTriple with ⟨T, hTSub, hT3, hTInd, hKInd, hK10, hwK, huK⟩
+    left
+    have hKrow : bareContacts G (Erdos151.Order67.ManyHigh.bareRow G u ∪ T) u = 7 := by
+      have hNoBareT : T.filter (Bare G u) = ∅ := by
+        apply filter_eq_empty_iff.mpr
+        intro x hx hxu
+        exact (mem_filter.mp (hTSub hx)).2 hxu
+      rw [bareContacts, filter_union]
+      have hB : (Erdos151.Order67.ManyHigh.bareRow G u).filter (Bare G u) =
+          Erdos151.Order67.ManyHigh.bareRow G u := by
+        apply filter_eq_self.mpr
+        intro x hx
+        exact (mem_filter.mp hx).2
+      rw [hB, hNoBareT, union_empty]
+      calc
+        (Erdos151.Order67.ManyHigh.bareRow G u).card = bareDegree G u := rfl
+        _ = 7 := hBare
+    have hLowK := thirteen_ten_selected_mate_row_plus_nonbare_retains_low_spokes
+      (H := H) hTSub
+    have hSlack := thirteen_ten_selected_mate_successor_terminal_slack
+      hG hNo14 hAlpha hLow hH hSpokes hKInd hK10 (mem_sdiff.mpr ⟨hu, huK⟩)
+      (b := 7) (by omega) hKrow hLowK
+    rcases hSlack with ⟨_, hRaw, hMarked⟩
+    refine ⟨T, hTSub, hT3, hTInd, ?_⟩
+    dsimp only
+    refine ⟨hKInd, hK10, hwK, huK, hLowK, ?_, hMarked⟩
+    omega
+  · exact Or.inr hSmall
+
+#print axioms thirteen_ten_selected_mate_bare_seven_triple_terminal
 
 end Erdos151.Order67.ElevenHighThirteen
