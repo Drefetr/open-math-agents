@@ -587,3 +587,7 @@ The independent unique grade-eleven four-spoke branch now has the checked no-D-f
 ### Rank 11 atlas lifting and rank 12 nine A
 
 The physical atlas bridges now check for both maximum width six and width seven, conditional only on their explicit finite cover certificates. They transfer the mixed-pair triples, contact caps, deficit endpoints and edge incidences to the existing checked order-six/seven triangle-free atlas. Each short weighted cover contradicts the available crossing capacity by double counting. Luna is assembling the kernel certificate checks. Terra checked that exactly nine A allows at most two grade-ten highs, using existence of a bare edge among three grade-ten highs, the sharp adjacent-pair exclusive-low allowance 44 and exterior high incidence. The two-P/two-D K2,2 reduction is still a research hypothesis, while the pure A-terminal zero-off-center-excess lemma is checked.
+
+### Rank 12 exterior square endpoint
+
+Terra checked the original-graph nine-A two-P/two-D exterior square contradiction, using an actual pure terminal through a D neighbor, the contact cap of each omitted P, and the six-selected-high support bound. The separate step forcing that square from the two-P/two-D hypotheses remains under investigation. The terminal selecting either P is checked to select exactly five A and no other exterior high in this branch.
