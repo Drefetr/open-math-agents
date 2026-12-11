@@ -3,6 +3,7 @@ import Order67ThirteenHighElevenZeroUniqueFourTerminal
 /-! A saturated successor cannot coexist with the local D-triple at a spoke. -/
 namespace Erdos151.Order67
 open Finset SimpleGraph
+open ElevenHighThirteen (spokes)
 
 open Classical in
 theorem rank_eleven_zero_unique_four_terminal_blocks_spoke
@@ -94,13 +95,15 @@ theorem rank_eleven_zero_unique_four_no_D_from_local_spoke
         exact ⟨w, hw, by omega⟩
       exact mem_filter.mpr ⟨hwW, hwlarge⟩
     have hDle : D.card ≤ B.card := card_le_card hSub
+    change (U.filter (fun x => bareDegree G x = 10 ∧ spokes G H x = 6)).card ≤
+      (W.filter (fun x => 3 ≤ bareContacts G S x)).card at hDle
     omega
   obtain ⟨w, hwD, hwcontact⟩ := hChoose
   have hwU : w ∈ U := (mem_filter.mp hwD).1
   have hwW : w ∈ W := hUsub hwU
   have hwH : w ∈ H := by
     rw [hSplit]
-    exact Or.inr hwW
+    exact Finset.mem_union.mpr (Or.inr hwW)
   have hw10 : bareDegree G w = 10 := (mem_filter.mp hwD).2.1
   have hw6 : spokes G H w = 6 := (mem_filter.mp hwD).2.2
   have hNotBare : ¬ Bare G w p := by
@@ -121,19 +124,22 @@ theorem rank_eleven_zero_unique_four_no_D_from_local_spoke
     rcases hxType with ⟨hx9, _⟩ | ⟨hx10, _⟩ <;> omega
   have hpJ : p ∉ J := by
     intro hpJ
-    have hpType := hJgrade p (mem_inter.mpr ⟨hpJ, by rw [hSplit]; exact mem_union_left _ (mem_insert_self p S)⟩)
+    have hpH : p ∈ H := by
+      rw [hSplit]
+      exact Finset.mem_union.mpr (Or.inl (mem_insert_self p S))
+    have hpType := hJgrade p (mem_inter.mpr ⟨hpJ, hpH⟩)
     omega
   have hpne : p ≠ w := by
     intro heq
     subst w
     exact hpW (hUsub hwU)
+  have hpH : p ∈ H := by
+    rw [hSplit]
+    exact Finset.mem_union.mpr (Or.inl (mem_insert_self p S))
+  have hpIso : p ∉ isolates G H := by rw [hIsoEmpty]; simp
   have hpCrossMem : p ∈ ((H \ isolates G H) \ J).erase w := by
     apply mem_erase.mpr
-    refine ⟨hpne, mem_sdiff.mpr ?_⟩
-    constructor
-    · rw [hIsoEmpty]
-      exact ⟨by rw [hSplit]; exact mem_union_left _ (mem_insert_self p S), by simp⟩
-    · exact hpJ
+    exact ⟨hpne, mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨hpH, hpIso⟩, hpJ⟩⟩
   have hCrossP := hCross p hpCrossMem
   have hAtP : bareContacts G (J ∩ H) p = 2 := by
     simpa [hIsoEmpty] using hCrossP

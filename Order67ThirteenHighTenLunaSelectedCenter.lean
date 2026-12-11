@@ -3,6 +3,9 @@ import Order67BareEdges
 import Order67ThirteenHighTenInitial
 import Order67TwelveHighUpperInitial
 import Order67NineAnchorVerifiedFloor
+import Order67PrivateGroups
+import Order67NormalForm
+import Order67AtMostFiveHighCommon
 
 /-! Finite low-count split for the four high spokes of a local `(9,5)` center.
 
@@ -18,6 +21,7 @@ open Finset
 open Erdos151.Order67.ManyHigh (bareRow)
 open Erdos151.Order67.TwelveHighUpper (bare_row_card bare_row_independent)
 open Erdos151.Order67 (bareDegree_sum_eq_effective_add_excess)
+open Erdos151.Order67.AtMostFiveHigh (ordinaryContacts oneContact)
 
 private theorem luna_bare_symm {G : SimpleGraph (Fin 67)} {x y : Fin 67}
     (h : Erdos151.Order67.Bare G x y) : Erdos151.Order67.Bare G y x := by
@@ -90,6 +94,84 @@ theorem thirteen_ten_local_y_high_spoke_sum_ge_34
   omega
 
 #print axioms thirteen_ten_local_y_high_spoke_sum_ge_34
+
+/- The ordinary private-fiber ledger on the actual local nine gives the
+centered degree-deficit budget used by the subsequent spoke analysis. -/
+
+open Classical in
+theorem thirteen_ten_local_y_centered_ordinary_budget
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {y : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ K, Safe G K → K.card ≤ 13)
+    (hyGrade : bareDegree G y = 9) (hySpokes : spokes G H y = 5)
+    (hLocal : OrdinaryLocal G (bareRow G y))
+    (hPureSpokes : ∀ x ∈ (bareRow G y ∩ H),
+      bareDegree G x = 9 → PureAt G x) :
+    let A := bareRow G y
+    let S := A ∩ H
+    7 + (S.filter (fun x => bareDegree G x = 9)).card +
+      (∑ x ∈ A, (13 - G.degree x)) ≤ 19 := by
+  classical
+  intro A S
+  let P := A.filter (PureAt G)
+  let F := oneContact G A (univ \ A)
+  let E := ∑ x ∈ univ \ A, (ordinaryContacts G A x - 2)
+  have hAcard : A.card = 9 := (bare_row_card y).trans hyGrade
+  have hAind : G.IsIndepSet A := bare_row_independent y
+  have hNoSafe : ¬ ∃ K : Finset (Fin 67), 14 ≤ K.card ∧ Safe G K := by
+    rintro ⟨K, hK, hSafe⟩
+    have h := hNo14 K hSafe
+    omega
+  have hDegreeCap (x : Fin 67) : G.degree x ≤ 13 :=
+    degree_le_thirteen_of_no_safe_fourteen hG hNoSafe x
+  have hPriv := ordinary_private_budget_of_local (P := P) hG hLocal
+    (filter_subset _ _) (fun x hx z hAdj => (mem_filter.mp hx).2 z hAdj)
+  change F.card + P.card ≤ 2 * A.card at hPriv
+  have hLedger := ordinary_private_card_add_degree_sum hAind hLocal.1
+  change (∑ x ∈ A, G.degree x) + F.card =
+    2 * (67 - A.card) + E at hLedger
+  have hDefSum : (∑ x ∈ A, G.degree x) +
+      (∑ x ∈ A, (13 - G.degree x)) = 13 * A.card := by
+    rw [← sum_add_distrib]
+    calc
+      (∑ x ∈ A, (G.degree x + (13 - G.degree x))) =
+          ∑ x ∈ A, (13 : ℕ) := sum_congr rfl (fun x hx => by
+            exact Nat.add_sub_of_le (hDegreeCap x))
+      _ = 13 * A.card := by simp [Nat.mul_comm]
+  have hDefBudget : (∑ x ∈ A, (13 - G.degree x)) + P.card + E ≤ 19 := by
+    rw [hAcard] at hLedger hDefSum hPriv
+    omega
+  have hCenterAbsent : y ∉ A := by
+    intro hyA
+    exact (mem_filter.mp hyA).2.1.ne rfl
+  have hCenterContacts : ordinaryContacts G A y = 9 := by
+    change (A.filter (G.Adj y)).card = 9
+    have hFilter : A.filter (G.Adj y) = A := by
+      apply filter_eq_self.mpr
+      intro x hx
+      exact (mem_filter.mp hx).2.1
+    rw [hFilter, hAcard]
+  have hCenterExcess : 7 ≤ E := by
+    have hOne := single_le_sum (s := univ \ A)
+      (f := fun x => ordinaryContacts G A x - 2) (fun _ _ => Nat.zero_le _)
+      (mem_sdiff.mpr ⟨mem_univ y, hCenterAbsent⟩)
+    rw [hCenterContacts] at hOne
+    exact hOne
+  have hNsubset : S.filter (fun x => bareDegree G x = 9) ⊆ P := by
+    intro x hx
+    have hxS := (mem_filter.mp hx).1
+    have hxA : x ∈ A := (mem_inter.mp hxS).1
+    have hxH : x ∈ H := (mem_inter.mp hxS).2
+    have hxPure : PureAt G x := hPureSpokes x (mem_inter.mpr ⟨hxA, hxH⟩)
+      (mem_filter.mp hx).2
+    exact mem_filter.mpr ⟨hxA, hxPure⟩
+  have hNcard : (S.filter (fun x => bareDegree G x = 9)).card ≤ P.card :=
+    card_le_card hNsubset
+  have hScenter : 7 + (S.filter (fun x => bareDegree G x = 9)).card +
+      (∑ x ∈ A, (13 - G.degree x)) ≤ 19 := by
+    omega
+  exact hScenter
+
+#print axioms thirteen_ten_local_y_centered_ordinary_budget
 
 /- The next lemma formalizes the first grade-count consequence at a local
 `Y` center. Its premises make explicit the graph reductions needed upstream:
