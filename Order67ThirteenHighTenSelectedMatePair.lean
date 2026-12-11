@@ -384,6 +384,110 @@ theorem thirteen_ten_selected_mate_bare_eight_full_successor
 #print axioms thirteen_ten_selected_mate_bare_eight_full_successor
 
 open Classical in
+theorem thirteen_ten_selected_mate_bare_eight_width_floor
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 10) {H : Finset (Fin 67)}
+    (hLow : ∀ x, x ∉ H → bareDegree G x ≤ 5) (hH : H.card = 13)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hHighGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    {u w : Fin 67} (hu : u ∈ H) (hw : w ∈ H)
+    (hUdegree : 11 ≤ G.degree u) (hUbare : bareDegree G u = 8)
+    (hUW : Bare G u w) :
+    ∃ T : Finset (Fin 67),
+      T ⊆ Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u ∧
+      T.card = 2 ∧ G.IsIndepSet T ∧
+      let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+      G.IsIndepSet K ∧ K.card = 10 ∧ u ∉ K ∧ w ∈ K ∧
+        bareContacts G K u = 8 ∧
+        bareContacts G (K \ H) u = spokes G H u ∧
+        5 ≤ (K ∩ H).card ∧
+        19 + 5 * (K ∩ H).card ≤ ∑ x ∈ K ∩ H, bareDegree G x ∧
+        (∑ x ∈ K ∩ H, bareDegree G x) ≤ 9 * (K ∩ H).card ∧
+        (∑ x ∈ K ∩ H, (7 - spokes G H x)) +
+          Erdos151.Order67.ManyHigh.markedShortage G H K u ≤ 13 - spokes G H u := by
+  obtain ⟨T, hTSub, hTCard, hTInd, hKInd, hK10, huK, hwK, hContacts,
+      hLowContacts, hWidth, hRaw, hMarked⟩ :=
+    thirteen_ten_selected_mate_bare_eight_full_successor
+      hG hNo14 hAlpha hLow hH hSpokes hu hw hUdegree hUbare hUW
+  let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+  have hLowSum : (∑ x ∈ K \ H, bareDegree G x) ≤ 5 * (K \ H).card := by
+    simpa [Nat.mul_comm] using
+      (sum_le_sum (s := K \ H) fun x hx => hLow x (mem_sdiff.mp hx).2)
+  have hHighSum : (∑ x ∈ K ∩ H, bareDegree G x) ≤ 9 * (K ∩ H).card := by
+    simpa [Nat.mul_comm] using
+      (sum_le_sum (s := K ∩ H) fun x hx => hHighGrade x (mem_inter.mp hx).2)
+  have hSplit := sum_sdiff (f := bareDegree G) (show K ∩ H ⊆ K from inter_subset_left)
+  change (∑ x ∈ K \ (K ∩ H), bareDegree G x) +
+      (∑ x ∈ K ∩ H, bareDegree G x) = ∑ x ∈ K, bareDegree G x at hSplit
+  rw [sdiff_inter_self_left] at hSplit
+  have hCards := card_sdiff_add_card_inter K H
+  have hRaw' : 69 ≤ (∑ x ∈ K \ H, bareDegree G x) +
+      (∑ x ∈ K ∩ H, bareDegree G x) := by
+    rw [← hSplit] at hRaw
+    exact hRaw
+  have hKcard' : K.card = 10 := by simpa [K] using hK10
+  have hCards' : (K \ H).card + (K ∩ H).card = 10 := by omega
+  have hGradeSum : 19 + 5 * (K ∩ H).card ≤ ∑ x ∈ K ∩ H, bareDegree G x := by
+    omega
+  have hWidth' : 5 ≤ (K ∩ H).card := by omega
+  refine ⟨T, hTSub, hTCard, hTInd, hKInd, hK10, huK, hwK, hContacts,
+    hLowContacts, hWidth', hGradeSum, hHighSum, hMarked⟩
+
+#print axioms thirteen_ten_selected_mate_bare_eight_width_floor
+
+open Classical in
+theorem thirteen_ten_selected_mate_bare_eight_width_five_exact
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hAlpha : G.indepNum = 10) {H : Finset (Fin 67)}
+    (hLow : ∀ x, x ∉ H → bareDegree G x ≤ 5) (hH : H.card = 13)
+    (hSpokes : ∀ x ∈ H, spokes G H x ≤ 7)
+    (hHighGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    {u w : Fin 67} (hu : u ∈ H) (hw : w ∈ H)
+    (hUdegree : 11 ≤ G.degree u) (hUbare : bareDegree G u = 8)
+    (hWbare : bareDegree G w = 8) (hUW : Bare G u w) :
+    ∃ T : Finset (Fin 67),
+      T ⊆ Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u ∧
+      T.card = 2 ∧ G.IsIndepSet T ∧
+      let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+      G.IsIndepSet K ∧ K.card = 10 ∧ u ∉ K ∧ w ∈ K ∧
+        bareContacts G K u = 8 ∧
+        bareContacts G (K \ H) u = spokes G H u ∧
+        5 ≤ (K ∩ H).card ∧
+        19 + 5 * (K ∩ H).card ≤ ∑ x ∈ K ∩ H, bareDegree G x ∧
+        (∑ x ∈ K ∩ H, bareDegree G x) ≤ 9 * (K ∩ H).card ∧
+        ((∑ x ∈ K ∩ H, (7 - spokes G H x)) +
+          Erdos151.Order67.ManyHigh.markedShortage G H K u ≤ 13 - spokes G H u) ∧
+        ((K ∩ H).card = 5 → (∑ x ∈ K ∩ H, bareDegree G x) = 44) := by
+  obtain ⟨T, hTsub, hTcard, hTind, hKInd, hK10, huK, hwK, hContacts,
+      hLowContacts, hWidth, hGrade, hUpper, hMarked⟩ :=
+    thirteen_ten_selected_mate_bare_eight_width_floor
+      hG hNo14 hAlpha hLow hH hSpokes hHighGrade hu hw hUdegree hUbare hUW
+  let K := Erdos151.Order67.ManyHigh.bareRow G u ∪ T
+  have hW : w ∈ K ∩ H := mem_inter.mpr ⟨hwK, hw⟩
+  have hExact : (K ∩ H).card = 5 →
+      (∑ x ∈ K ∩ H, bareDegree G x) = 44 := by
+    intro hFive
+    have hEraseCard : ((K ∩ H).erase w).card = 4 := by
+      rw [card_erase_of_mem hW]
+      omega
+    have hEraseUpper : (∑ x ∈ (K ∩ H).erase w, bareDegree G x) ≤ 9 * 4 := by
+      have h := sum_le_sum (s := (K ∩ H).erase w) (fun x hx =>
+        hHighGrade x ((mem_inter.mp (mem_of_mem_erase hx)).2))
+      simpa [Nat.mul_comm, hEraseCard] using h
+    have hSplit := sum_erase_add (K ∩ H) (fun x => bareDegree G x) hW
+    have hSplit' : (∑ x ∈ K ∩ H, bareDegree G x) =
+        bareDegree G w + ∑ x ∈ (K ∩ H).erase w, bareDegree G x := by
+      simpa [add_comm] using hSplit.symm
+    have hLower := hGrade
+    rw [hFive] at hLower
+    rw [hSplit', hWbare]
+    omega
+  refine ⟨T, hTsub, hTcard, hTind, hKInd, hK10, huK, hwK, hContacts,
+    hLowContacts, hWidth, hGrade, hUpper, hMarked, hExact⟩
+
+#print axioms thirteen_ten_selected_mate_bare_eight_width_five_exact
+
+open Classical in
 theorem thirteen_ten_selected_mate_row_plus_nonbare_retains_low_spokes
     {H : Finset (Fin 67)} {u : Fin 67} {T : Finset (Fin 67)}
     (hSub : T ⊆ Erdos151.Order67.TwelveHighEleven.nonbareOrdinary G u) :

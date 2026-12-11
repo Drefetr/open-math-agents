@@ -55,16 +55,18 @@ private theorem six_isolated_holder_slot_bound
 
 
 open Classical in
-theorem noP_six_isolated_holder_configuration
+theorem eight_spoke_holder_configuration
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
     (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
-    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
-    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
-    (hP : eightTenHighs G H = ∅)
-    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 6)
-    (hIso : ∀ x ∈ H, spokes G H x = 8 → ∀ y ∈ H, ¬ G.Adj x y)
-    (hGrade : ∀ x, bareDegree G x ≤ 9)
-    (hu : u ∈ H) (hu8 : spokes G H u = 8) :
+    (hH : H.card = 13) (hu : u ∈ H) (hu8 : spokes G H u = 8)
+    (hGeometry :
+      let C := (lows H).filter (Bare G u)
+      (¬ AtMostFiveHigh.enlargesIn G C (lows H)) ∧
+      (∀ v ∈ H, ∀ J ⊆ lows H, G.IsIndepSet J → J.card = 8 →
+        7 ≤ (C ∩ J).card → 0 < ordinaryContacts G J v) ∧
+      (∀ a ∈ C, ∀ T ⊆ fiber G C H a, T.card = 3 → G.IsIndepSet T → False) ∧
+      (∀ a ∈ C, ∀ v ∈ fiber G C H a, ∀ w ∈ fiber G C H a,
+        v ≠ w → ¬ G.Adj v w → PureAt G v ∨ PureAt G w)) :
     let C := (lows H).filter (Bare G u)
     let F := fiber G C H
     (C.filter (fun a => (F a).card = 3)).card = 4 ∧
@@ -80,8 +82,7 @@ theorem noP_six_isolated_holder_configuration
   have hC : G.IsIndepSet C := by
     intro a ha b hb _ hab
     exact (mem_filter.mp ha).2.2 ⟨b,(mem_filter.mp hb).2.1.symm,hab.symm⟩
-  obtain ⟨hNoLow,hMeet,hNoTriple,hPair⟩ := noP_six_isolated_holder_geometry hG hNo14 hH hLow
-    hSpokes hAlpha hP hCount hIso hGrade hu hu8
+  obtain ⟨hNoLow,hMeet,hNoTriple,hPair⟩ := hGeometry
   obtain ⟨hDomLow,hClique⟩ := induced_local_of_no_enlargement hC hCL hNoLow
   have hShape (a : Fin 67) (ha : a ∈ C) := six_isolated_high_holder_fibre hG (hNoTriple a ha) (hPair a ha)
   have hSlots (a : Fin 67) (ha : a ∈ C) :
@@ -137,6 +138,29 @@ theorem noP_six_isolated_holder_configuration
   intro x hx
   have hh : x ∈ oneContact G C H := hFull.symm ▸ hx
   exact (mem_filter.mp hh).2
+
+#print axioms eight_spoke_holder_configuration
+
+open Classical in
+theorem noP_six_isolated_holder_configuration
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
+    (hG : G.CliqueFree 4) (hNo14 : ∀ S, Safe G S → S.card ≤ 13)
+    (hH : H.card = 13) (hLow : ∀ v ∉ H, bareDegree G v ≤ 5)
+    (hSpokes : ∀ v ∈ H, spokes G H v ≤ 8) (hAlpha : G.indepNum = 13)
+    (hP : eightTenHighs G H = ∅)
+    (hCount : (H.filter (fun y => spokes G H y = 8)).card = 6)
+    (hIso : ∀ x ∈ H, spokes G H x = 8 → ∀ y ∈ H, ¬ G.Adj x y)
+    (hGrade : ∀ x, bareDegree G x ≤ 9)
+    (hu : u ∈ H) (hu8 : spokes G H u = 8) :
+    let C := (lows H).filter (Bare G u)
+    let F := fiber G C H
+    (C.filter (fun a => (F a).card = 3)).card = 4 ∧
+    (∀ x ∈ H.erase u, ordinaryContacts G C x = 1) ∧
+    (∀ a ∈ C, (F a).card = 0 ∨ (F a).card = 3) ∧
+    (∀ a ∈ C, (F a).card = 3 →
+      ∃ p ∈ F a, PureAt G p ∧ G.IsClique ((F a).erase p : Set (Fin 67))) :=
+  eight_spoke_holder_configuration hG hNo14 hH hu hu8
+    (noP_six_isolated_holder_geometry hG hNo14 hH hLow hSpokes hAlpha hP hCount hIso hGrade hu hu8)
 
 #print axioms noP_six_isolated_holder_configuration
 end Erdos151.Order67.ThirteenHighThirteen
