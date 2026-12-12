@@ -5,6 +5,7 @@ The output includes every constant exported in each project's module data,
 including private helpers and generated declarations.
 """
 import argparse
+import graphlib
 import re
 import subprocess
 from pathlib import Path
@@ -29,6 +30,28 @@ if args.include:
 targets = sorted(modules - {"Mod", ""})
 if not targets or not all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in targets):
     parser.error("Expected a nonempty list of valid Lean module names")
+
+# Verify the checked-in import structure even when the compiler uses existing
+# object files. A stale object can retain an older module's dependency list.
+imports = {}
+pending = ["Mod", *targets]
+while pending:
+    module = pending.pop()
+    if module in imports:
+        continue
+    path = root.joinpath(*module.split(".")).with_suffix(".lean")
+    dependencies = []
+    if path.is_file():
+        dependencies = re.findall(
+            r"(?m)^(?:public )?import (Order67\w+)", path.read_text("utf-8-sig")
+        )
+    imports[module] = dependencies
+    pending.extend(dependencies)
+try:
+    tuple(graphlib.TopologicalSorter(imports).static_order())
+except graphlib.CycleError as error:
+    raise SystemExit("Cycle in project source imports: " + " -> ".join(error.args[1])) from error
+
 source = "import Mod\nimport Lean.Util.CollectAxioms\n\n"
 source += "open Lean Elab Command\nset_option maxRecDepth 16000\nset_option maxHeartbeats 0\n\nrun_cmd do\n"
 source += '  let requested := "'+" ".join(targets)+'".splitOn " "\n'
