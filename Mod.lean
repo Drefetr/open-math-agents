@@ -1,3 +1,17 @@
+import Order67ThirteenHighPrivatePoolCutoff
+import Order67ThirteenHighElevenLowWord101Block00
+import Order67ThirteenHighElevenBatchFiveSingleWeight
+import Order67ThirteenHighElevenBatchFiveGradeTenLastShape
+import Order67ThirteenHighTwelveGradeElevenRootFamily
+import Order67ThirteenHighTwelveWideFloorMenu
+import Order67ThirteenHighTwelveSeventeenFortyOneDouble
+import Order67ThirteenHighTwelvePacked4Core1
+import Order67ThirteenHighTwelveTally5Core10
+import Order67ThirteenHighTwelveNineConeBatch0004
+import Order67ThirteenHighTwelveNineConeBatch0005
+import Order67ThirteenHighTwelveNineConeBatch0006
+import Order67ThirteenHighTwelveNineConeBatch0007
+import Order67ThirteenHighTwelveNineConeBatch0008
 import Order67ThirteenHighSplitReservoirCutoff
 import Order67ThirteenHighTwelveSeventeenReservoirDegrees
 import Order67ThirteenHighTwelveIndependentFourReservoirHighBudget
@@ -1512,3 +1526,98 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.AfterIsolation.three_marks_unique_high_half_eighteen_owned_lows
 #print axioms Erdos151.Order67.RankTwelveSupport.independent_high_subset_with_all_marks
 #print axioms Erdos151.Order67.RankTwelveSupport.wide_marked_incidence_cut
+#print axioms Erdos151.Order67.RankElevenLowIncidence.actual_low_mask
+#print axioms Erdos151.Order67.RankElevenLowIncidence.retained_mask_contains_root
+#print axioms Erdos151.Order67.RankElevenLowIncidence.actual_retained_contact_budget
+#print axioms Erdos151.Order67.RankElevenLowIncidence.actual_grade_nine_probe
+#print axioms Erdos151.Order67.RankElevenLastShape.grade_ten_needs_four_highs
+#print axioms Erdos151.Order67.RankElevenLastShape.centre_no_eleven
+#print axioms Erdos151.Order67.RankElevenLastShape.centre_spokes
+#print axioms Erdos151.Order67.RankElevenLastShape.spoke_without_nine_x_centre_present
+#print axioms Erdos151.Order67.RankElevenLastShape.spoke_without_nine_x_centre_absent
+#print axioms Erdos151.Order67.RankElevenLastShape.nine_x_needs_width_six
+#print axioms Erdos151.Order67.RankElevenLastShape.nine_x_equality
+#print axioms Erdos151.Order67.RankElevenLastShape.nine_x_exact_spokes
+#print axioms Erdos151.Order67.RankElevenLastShape.spoke_nonbare_extra_impossible
+#print axioms Erdos151.Order67.RankElevenLastShape.centre_ordinary_contradiction
+#print axioms Erdos151.Order67.RankElevenLowIncidence.remaining_slots
+#print axioms Erdos151.Order67.RankElevenLowIncidence.retained_score
+#print axioms Erdos151.Order67.RankElevenLowIncidence.incidence_budget
+#print axioms Erdos151.Order67.RankElevenSingle.single_weight
+#print axioms Erdos151.Order67.RankElevenSingle.successor_width
+#print axioms Erdos151.Order67.RankElevenSingle.no_private_triple
+#print axioms Erdos151.Order67.RankElevenSingle.three_pure_impossible
+#print axioms Erdos151.Order67.RankElevenSingle.old_eight_required_degree
+#print axioms Erdos151.Order67.RankElevenLastShape.local_bare_ten_pure_nines_at_most_five
+#print axioms Erdos151.Order67.RankElevenLowIncidence.actual_grade_nine_certificate_row
+#print axioms Erdos151.Order67.RankElevenLowWord.graph101_scores
+#print axioms Erdos151.Order67.RankElevenLowWord.graph101_block_0
+#print axioms Erdos151.Order67.rank_eleven_exact_six_hub_cycle_impossible
+#print axioms Erdos151.Order67.RankElevenLowIncidence.mask_incidence_sum
+#print axioms Erdos151.Order67.RankElevenLowIncidence.original_weighted_low_budget
+#print axioms Erdos151.Order67.RankElevenLowIncidence.original_strict_low_certificate_impossible
+#print axioms Erdos151.Order67.rank_twelve_original_private_pool_cuts
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_private_pool_cuts
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_private_pool_cuts
+#print axioms Erdos151.Order67.RankTwelveSupport.eleven_menu_covers
+#print axioms Erdos151.Order67.RankTwelveSupport.eleven_group_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.few_marks_grade_eleven_requires_trace_survivor
+#print axioms Erdos151.Order67.RankTwelveSupport.nine_block_4_5_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.nine_block_5_6_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.nine_block_6_7_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.nine_block_7_8_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.nine_block_8_10_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part0_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part3_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part4_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part5_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part7_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_1_part8_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_10_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.marked_3_0_0_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.marked_3_0_1_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.marked_3_0_2_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.marked_3_2176_0_covered
+#print axioms Erdos151.Order67.Reservoir.pool_bound
+#print axioms Erdos151.Order67.Reservoir.no_shared_seventeen
+#print axioms Erdos151.Order67.Reservoir.no_regular_three_marks
+#print axioms Erdos151.Order67.Reservoir.no_regular_marks_from_split
+#print axioms Erdos151.Order67.AfterIsolation.seventeen_nonadjacent_bare_neighbor_union
+#print axioms Erdos151.Order67.AfterIsolation.seventeen_bare_isolated_form_clique
+#print axioms Erdos151.Order67.SafeFiveSeventeen.local_degree_sum
+#print axioms Erdos151.Order67.SafeFiveSeventeen.degree_four_count
+#print axioms Erdos151.Order67.SafeFiveSeventeen.four_root_edge_ledger
+#print axioms Erdos151.Order67.SafeFiveSeventeen.degree_four_has_no_bare_edges
+#print axioms Erdos151.Order67.SafeFiveSeventeen.forty_two_degree_four_ring
+#print axioms Erdos151.Order67.SafeFiveSeventeen.low_two_exterior_neighbors
+#print axioms Erdos151.Order67.SafeFiveSeventeen.exterior_low_contacts_at_most_two
+#print axioms Erdos151.Order67.SafeFiveSeventeen.exterior_counts
+#print axioms Erdos151.Order67.SafeFiveSeventeen.forty_one_cannot_have_one_double
+#print axioms Erdos151.Order67.SafeFiveSeventeen.forty_one_low_triangle
+#print axioms Erdos151.Order67.SafeFiveSeventeen.forty_one_outside_unique_triangle
+#print axioms Erdos151.Order67.SafeFiveSeventeen.exterior_low_adjacency_iff
+#print axioms Erdos151.Order67.SafeFiveSeventeen.exterior_zero_closed
+#print axioms Erdos151.Order67.SafeFiveSeventeen.independent_le_four
+#print axioms Erdos151.Order67.SafeFiveSeventeen.degree_four_or_five
+#print axioms Erdos151.Order67.SafeFiveSeventeen.edge_cases
+#print axioms Erdos151.Order67.safe_five_seventeen_model_of_reservoir
+#print axioms Erdos151.Order67.SafeFiveSeventeen.triangle_of_nonbare_edge
+#print axioms Erdos151.Order67.SafeFiveSeventeen.triangle_edge_not_bare
+#print axioms Erdos151.Order67.SafeFiveSeventeen.unique_triangle_off_isolate
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_10_covered
+#print axioms Erdos151.Order67.rank_twelve_original_three_marks_high_width_le_ten
+#print axioms Erdos151.Order67.RankTwelveSupport.marked_core_3_all_rejected
+#print axioms Erdos151.Order67.RankTwelveSupport.three_marks_no_grade_ten_three_spokes
+#print axioms Erdos151.Order67.RankTwelveSupport.wide_zero_menu_covers
+#print axioms Erdos151.Order67.RankTwelveSupport.wide_floor_group_covered
+#print axioms Erdos151.Order67.AfterIsolation.positive_wide_terminal_grade_sum
+#print axioms Erdos151.Order67.AfterIsolation.original_few_marks_eleven_highs_omit_two_pure_elevens
+#print axioms Erdos151.Order67.AfterIsolation.marked_row_cannot_avoid_two_high_columns
+#print axioms Erdos151.Order67.AfterIsolation.positive_wide_pair_in_every_marked_terminal
+#print axioms Erdos151.Order67.rank_eleven_original_physical_low_cuts
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_weighted_low_cuts
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_weighted_low_cuts
