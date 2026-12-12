@@ -4,6 +4,7 @@ import Order67ThirteenHighElevenTenExtra
 import Order67ThirteenHighElevenZeroSixSpokeMatchedCutBridge
 import Order67ThirteenHighElevenGradeLowerBound
 import Order67ThirteenHighElevenZeroSixSpokeThreeNineSixImpossible
+import Order67ThirteenHighElevenExceptionServedHubTerminal
 
 /-! The grade and contact restrictions available to the consuming independence-eleven branch. -/
 namespace Erdos151.Order67
@@ -20,6 +21,12 @@ def RankElevenRemainingProfiles (G : SimpleGraph (Fin 67)) : Prop :=
       4 ≤ (H.filter (fun v => bareDegree G v = 9 ∧ spokes G H v = 6)).card ∧
       ∀ u ∈ H, bareDegree G u = 9 → spokes G H u = 6 →
         ∃ v ∈ bareRow G u ∩ H, bareDegree G v ≤ 8 ∨ spokes G H v ≤ 4) ∧
+    ((∀ v ∈ H, spokes G H v ≤ 6) → (∀ v ∈ H, bareDegree G v = 9) →
+      ∀ p ∈ H, spokes G H p = 6 →
+        ∃ q ∈ bareRow G p ∩ H, (spokes G H q = 3 ∨ spokes G H q = 4) ∧
+          (∀ x ∈ bareRow G p ∩ H, x ≠ q → 5 ≤ spokes G H x) ∧
+          (spokes G H q = 3 → ∀ x ∈ bareRow G p ∩ H, x ≠ q → spokes G H x = 6) ∧
+          (spokes G H q = 4 → ∃ x ∈ bareRow G p ∩ H, x ≠ q ∧ spokes G H x = 6)) ∧
     ∀ x ∈ H, bareDegree G x = 10 →
       (spokes G H x = 5 → (∀ v, G.Adj x v → Bare G x v) ∧
         ((∃ y ∈ H, Bare G x y ∧ bareDegree G y = 10) ∨
@@ -43,6 +50,8 @@ theorem rank_eleven_original_remaining_profiles {G : SimpleGraph (Fin 67)}
     thirteen_high_rank_eleven_all_grade_nine_a_count_le_ten hG hHigh hNo hAlpha,
     (fun h6 h9 => ⟨rank_eleven_grade_nine_six_spokes_at_least_four ctx hH hAlpha h6 h9,
       rank_eleven_original_nine_six_has_exceptional_high_neighbour hG hHigh hNo hAlpha h6 h9⟩),
+    (fun h6 h9 _ hp hsp => rank_eleven_all_grade_nine_nine_six_hub_exception_structure
+      ctx hH hAlpha h6 h9 hp hsp),
     rank_eleven_original_grade_ten_neighbours hG hHigh hNo hAlpha⟩
   intro v hv
   change spokes G H v ≤ 7

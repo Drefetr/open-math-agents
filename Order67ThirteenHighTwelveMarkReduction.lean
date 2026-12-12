@@ -3,7 +3,8 @@ import Order67ThirteenHighTwelveAtMostThreeMarks
 import Order67ThirteenHighTwelveElevenThreeImpossible
 import Order67ThirteenHighTwelveHighEdge
 import Order67ThirteenHighTwelveFourLeafGraph
-import Order67ThirteenHighTwelveSmallCutOriginal
+import Order67ThirteenHighTwelveThreeOmitted
+import Order67ThirteenHighTwelveWidthEightCore
 import Order67ThirteenHighTwelveLeafReplayFirst
 import Order67ThirteenHighTwelveMaximumCore
 import Order67ThirteenHighTwelveThreeMarksTwelveLowOrdinary
@@ -23,10 +24,14 @@ def RankTwelveMarkCases (G : SimpleGraph (Fin 67)) : Prop :=
       ¬ (k = 5 ∧ p = RankTwelveSupport.firstReplayParents) ∧
       RankTwelveSupport.Feasible (fourLeafFinGraph (atlasGraphAtNine k) p)) ∧
     (∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
-      2 ≤ r ∧ r ≤ 5 ∧ B ∈ RankTwelveSupport.smallCoreList r ∧ Monotone m ∧
+      3 ≤ r ∧ r ≤ 5 ∧ B ∈ RankTwelveSupport.smallCoreList r ∧ Monotone m ∧
       (∀ j, m j < 2^r) ∧ RankTwelveSupport.CutPossible hw B m) ∧
     ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 12 →
-      8 ≤ (I ∩ H).card ∧ 2 ≤ (H \ I).card ∧ (H \ I).card ≤ 5 ∧
+      8 ≤ (I ∩ H).card ∧ 3 ≤ (H \ I).card ∧ (H \ I).card ≤ 5 ∧
+      ((I ∩ H).card = 8 →
+        (∃ x ∈ H \ I, ∃ y ∈ H \ I, bareDegree G x = 10 ∧ Bare G x y) ∧
+        ((∀ x ∈ H \ I, bareContacts G (H \ I) x ≤ 2) →
+          ∃ T ⊆ H \ I, G.IsIndepSet T ∧ T.card = 3)) ∧
       ((I ∩ H).filter (fun x => 2 ≤ bareContacts G H x)).card ≤ 2 ∧
       (∀ x ∈ I ∩ H, bareDegree G x ≤ 9 ∧ bareContacts G H x ≤ 4) ∧
       4 ≤ ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ∧
@@ -71,11 +76,12 @@ theorem rank_twelve_original_mark_cases {G : SimpleGraph (Fin 67)}
     have transport (F : SimpleGraph (Fin 13)) (D E : DecidableRel F.Adj) :
         @RankTwelveSupport.Feasible F D → @RankTwelveSupport.Feasible F E := Subsingleton.elim D E ▸ id
     refine Or.inl ⟨hZero,ht,ha,⟨k,p,hMon,hSep,transport _ _ _ hFeas⟩,
-      RankTwelveSupport.small_cut_of_original hG hHigh hNo14 hAlpha h7,?_⟩
+      RankTwelveSupport.three_to_five_cut_of_original hG hHigh hNo14 hAlpha h7,?_⟩
     intro I hI hn
     obtain ⟨hw,hO,hE,hC,_⟩ := rank_twelve_no_mark_maximum_core ctx hH hAlpha h7 ha hI hn
-    exact ⟨hw,rank_twelve_no_mark_maximum_omits_two_highs hG hHigh hNo14 hAlpha hI hn h7,
-      hO,hE,hC,rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7 I hI hn,
+    exact ⟨hw,(RankTwelveSupport.rank_twelve_zero_mark_maximum_omits_three_highs hG hHigh hNo14 hAlpha hI hn h7).1,
+      hO,rank_twelve_width_eight_sparse_core_has_triple hG hHigh hNo14 hAlpha hI hn h7,
+      hE,hC,rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7 I hI hn,
       rank_twelve_no_mark_four_leaf_graph hG hHigh hNo14 hAlpha hI hn h7⟩
   · have hPos : 1 ≤ M.card := by omega
     have h := AfterIsolation.original_graph_after_isolation hG hHigh hNo14 hAlpha hPos

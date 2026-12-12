@@ -291,7 +291,7 @@ theorem grade_nine_shape445_forces_label12_ten
   obtain ⟨J, hJ, hLocal, hJcard, hiJ, hSupport, hCaps⟩ :=
     grade_nine_shape445_original_support ctx hH hAlpha hHigh hImage hAdj i hi hiH hiGrade
   have h12all : ∀ j : Fin 13, j.val < 6 →
-      (⟨12, by decide⟩ : Fin 13) ∈ targetSupport445 j := by decide
+      (⟨12, by decide⟩ : Fin 13) ∈ targetSupport445 j := by decide +revert
   have h12 := h12all i hi
   have h := hCaps ⟨12, by decide⟩ h12
   simpa [atlasCap445477] using h
@@ -307,7 +307,7 @@ theorem grade_nine_shape477_forces_label12_ten
   obtain ⟨J, hJ, hLocal, hJcard, hiJ, hSupport, hCaps⟩ :=
     grade_nine_shape477_original_support ctx hH hAlpha hHigh hImage hAdj i hi hiH hiGrade
   have h12all : ∀ j : Fin 13, j.val < 6 →
-      (⟨12, by decide⟩ : Fin 13) ∈ targetSupport477 j := by decide
+      (⟨12, by decide⟩ : Fin 13) ∈ targetSupport477 j := by decide +revert
   have h12 := h12all i hi
   have h := hCaps ⟨12, by decide⟩ h12
   simpa [atlasCap445477] using h

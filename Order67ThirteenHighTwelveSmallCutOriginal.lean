@@ -2,7 +2,7 @@ import Order67ThirteenHighTwelveMaximumCutLabels
 import Order67ThirteenHighTwelveFourLeafObligations
 import Order67ThirteenHighTwelveOneVertexCover
 
-/-! Every zero-mark maximum has a labelled omitted graph on one to five vertices. -/
+/-! Every zero-mark maximum has a labelled omitted graph on two to five vertices. -/
 namespace Erdos151.Order67.RankTwelveSupport
 open Finset SimpleGraph
 open ElevenHighThirteen (spokes)
@@ -41,13 +41,16 @@ def CutPossible {r w : ℕ} (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w �
       MaxWindowOn F cap S ∧ 4 ≤ (S.filter (fun i => contacts F univ i = 1 ∧ 8 ≤ cap i)).card ∧
       ∀ i, 7 ≤ grade i → BareWindow F cap i (grade i))
 
-theorem small_cut_of_original {G : SimpleGraph (Fin 67)}
+theorem labelled_small_cut_of_given_maximum {G : SimpleGraph (Fin 67)}
     (hG : G.CliqueFree 4) (hCount : highCount G = 13)
-    (hNo : ∀ T, Safe G T → T.card ≤ 13) (hAlpha : G.indepNum = 12) :
+    (hNo : ∀ T, Safe G T → T.card ≤ 13) (hAlpha : G.indepNum = 12)
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hn : I.card = 12) :
     let H := (univ : Finset (Fin 67)).filter (fun x => 6 ≤ bareDegree G x)
     (∀ x ∈ H, spokes G H x ≤ 7) →
     ∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
+      r = (H \ I).card ∧ w = (I ∩ H).card ∧
       2 ≤ r ∧ r ≤ 5 ∧ B ∈ smallCoreList r ∧ Monotone m ∧ (∀ j, m j < 2^r) ∧
+      (∃ o : Fin r ↪ Fin 67, univ.map o = H \ I ∧ ∀ i j, B.Adj i j ↔ Bare G (o i) (o j)) ∧
       CutPossible hw B m := by
   intro H hSp
   have hH : H.card = 13 := hCount
@@ -55,9 +58,6 @@ theorem small_cut_of_original {G : SimpleGraph (Fin 67)}
     by_contra! hh
     exact hx (mem_filter.mpr ⟨mem_univ _,hh⟩)
   have ctx : ManyHigh.Context G H := ⟨hG,hNo,by omega,hLow,fun v hv => (hSp v hv).trans (by decide)⟩
-  obtain ⟨I,hMax⟩ := G.exists_isNIndepSet_indepNum
-  have hI := hMax.isIndepSet
-  have hn : I.card = 12 := hMax.card_eq.trans hAlpha
   obtain ⟨hTen,hNoA⟩ := rank_twelve_no_eight_weighted_grade_ten_no_nine_seven hG hCount hNo hAlpha hSp
   obtain ⟨hW,hR,hE,hSel,_⟩ := rank_twelve_no_mark_maximum_core ctx hH hAlpha hSp hNoA hI hn
   let r := (H \ I).card
@@ -105,7 +105,8 @@ theorem small_cut_of_original {G : SimpleGraph (Fin 67)}
   have hTriangle : AtlasTriangleFree F := by
     intro i j l hij hjl hli
     exact ((hAdj i j).mp hij).2 ⟨e l,((hAdj l i).mp hli).1,((hAdj j l).mp hjl).1.symm⟩
-  refine ⟨r,w,hw,k.val,m,hr,hR,k.property,hMono,hBound,hTriangle,(fun j => bareDegree G (e j)),?_,⟨z,hx10⟩,?_,?_,?_⟩
+  refine ⟨r,w,hw,k.val,m,rfl,rfl,hr,hR,k.property,hMono,hBound,⟨o,ho,hB⟩,hTriangle,
+    (fun j => bareDegree G (e j)),?_,⟨z,hx10⟩,?_,?_,?_⟩
   · intro i
     change 6 ≤ bareDegree G (e i) ∧ contacts F univ i ≤ bareDegree G (e i) ∧ _
     rw [hDeg]
@@ -126,6 +127,37 @@ theorem small_cut_of_original {G : SimpleGraph (Fin 67)}
       bare_window_of_original ctx hH hAlpha (fun y hy => Nat.le_trans (by decide : 5 ≤ 6) (mem_filter.mp hy).2)
         hSp hFour hImage hAdj hCap⟩
 
+theorem small_cut_of_given_maximum {G : SimpleGraph (Fin 67)}
+    (hG : G.CliqueFree 4) (hCount : highCount G = 13)
+    (hNo : ∀ T, Safe G T → T.card ≤ 13) (hAlpha : G.indepNum = 12)
+    {I : Finset (Fin 67)} (hI : G.IsIndepSet I) (hn : I.card = 12) :
+    let H := (univ : Finset (Fin 67)).filter (fun x => 6 ≤ bareDegree G x)
+    (∀ x ∈ H, spokes G H x ≤ 7) →
+    ∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
+      r = (H \ I).card ∧ w = (I ∩ H).card ∧
+      2 ≤ r ∧ r ≤ 5 ∧ B ∈ smallCoreList r ∧ Monotone m ∧ (∀ j, m j < 2^r) ∧
+      CutPossible hw B m := by
+  intro H hSp
+  obtain ⟨r,w,hw,B,m,he,he',hr,ht,hB,hm,hb,_,hp⟩ :=
+    labelled_small_cut_of_given_maximum hG hCount hNo hAlpha hI hn hSp
+  exact ⟨r,w,hw,B,m,he,he',hr,ht,hB,hm,hb,hp⟩
+
+theorem small_cut_of_original {G : SimpleGraph (Fin 67)}
+    (hG : G.CliqueFree 4) (hCount : highCount G = 13)
+    (hNo : ∀ T, Safe G T → T.card ≤ 13) (hAlpha : G.indepNum = 12) :
+    let H := (univ : Finset (Fin 67)).filter (fun x => 6 ≤ bareDegree G x)
+    (∀ x ∈ H, spokes G H x ≤ 7) →
+    ∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
+      2 ≤ r ∧ r ≤ 5 ∧ B ∈ smallCoreList r ∧ Monotone m ∧ (∀ j, m j < 2^r) ∧
+      CutPossible hw B m := by
+  intro H hSp
+  obtain ⟨I,hMax⟩ := G.exists_isNIndepSet_indepNum
+  obtain ⟨r,w,hw,B,m,_,_,h⟩ := small_cut_of_given_maximum hG hCount hNo hAlpha
+    hMax.isIndepSet (hMax.card_eq.trans hAlpha) hSp
+  exact ⟨r,w,hw,B,m,h⟩
+
 #print axioms small_core_coverage
+#print axioms labelled_small_cut_of_given_maximum
+#print axioms small_cut_of_given_maximum
 #print axioms small_cut_of_original
 end Erdos151.Order67.RankTwelveSupport
