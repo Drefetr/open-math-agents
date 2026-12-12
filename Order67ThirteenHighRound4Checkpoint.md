@@ -298,3 +298,82 @@ and `Quot.sound`. The isolated project-source rebuild is ongoing.
 The independent pinned normalization certificate also passed, and its
 remaining numeric screens are outside the weighted proof. The
 unconditional cutoff remains open.
+
+## Generalisation 02 and the five-mark bound
+
+`thirteen_high_rank_twelve_eight_spoke_count_le_five` proves the count
+bound for a `K4`-free graph on `Fin 67` with exactly thirteen high
+vertices, no safe fourteen-set and ordinary independence twelve. The
+marks are precisely the highs with eight low bare neighbors. This
+original-graph theorem applies `SixReduction.at_most_five_of_zero_one`
+to the checked exclusions `rank_twelve_no_p_six_exclude_zero` and
+`rank_twelve_no_p_six_exclude_one`. The earlier count-six argument
+supplies the bare mixed edge and excludes two exceptional marks.
+
+With no exceptional marks, the marks are bare-independent and each
+has one unmarked bare neighbor. The checked leaf classification has
+four possibilities. Each is excluded by its original-graph theorem.
+
+- `rank_twelve_no_p_six_zero_no_six_single_leaf_centers`
+- `rank_twelve_no_p_six_zero_one_double_centers_impossible`
+- `rank_twelve_no_p_six_zero_two_double_centers_impossible`
+- `rank_twelve_no_p_six_zero_three_double_centers_impossible`
+
+Independently, the supplied discarded-spoke argument checks for two
+distinct double centers under the high grade-nine cap. Its two actual
+double terminals give seven pure selected highs in the second, bare
+contacts only to the original two leaves from the five retained lows,
+and zero excess at the three discarded lows. The checked profile
+arguments establish the grade caps required in the two-double and
+three-double cases. The one-double profile uses its separate proof.
+
+At exactly five marks, `rank_twelve_no_p_five_excludes_grade_twelve`
+excludes a high of bare degree twelve. The next two checked
+declarations, `rank_twelve_no_p_five_eleven_six_terminal` and
+`rank_twelve_no_p_five_excludes_eleven_six`, force a saturated actual
+maximum twelve-set at any `(11,6)` high and then exclude that type by
+counting distinct marked leaves across the three required hubs. These
+statements use the ordinary independence-twelve, thirteen-high setup,
+the absence of a two-high-spoke hub, and exactly five marks.
+
+`rank_twelve_no_p_five_global_grade_cap` proves a global bare-degree
+cap of ten under those hypotheses. The charged raw bound eliminates
+each possible terminal at a marked bare leaf of a degree-eleven high.
+With no such leaf, the actual bare eleven-set and its possible
+twelve-set successor both fail the marked effective budget.
+
+`thirteen_high_rank_twelve_grade_ten_or_isolated_marked_rows` consumes
+the five-mark bound. Under the same original-graph hypotheses, there
+is a high of bare degree at least ten, or every mark is ordinarily
+isolated among the highs and its eight low bare neighbors meet every
+high. With the global grade-nine cap, the proof uses two actual
+width-seven, order-twelve terminals. Mutual selection of their roots
+would force each probe's deficit to be strictly greater than the
+other's. The width-free terminal incidence identity and the
+discarded-low capacity bound handle arbitrary selected and discarded
+low sets.
+
+The rank-twelve no-eight-spoke branch still has the no-A width-eleven
+two-, three- and four-spoke cases at five selected `(8,7)` highs, as
+well as larger selected counts and narrower widths. With one through
+five eight-spoke marks, the higher grades and the isolated families
+remain. Rank eleven still has the eleven-A width-seven crossing and
+other grade-nine and grade-ten profiles. Rank ten still has the
+width-five no-selected-mark two-step case and width-seven successor
+profiles. The independent weighted proof has superseded the numerical
+seven-A screens, which are preserved as a separate certificate route.
+
+`rank_twelve_no_eight_noA_width_eleven_z_five_two_spoke_low_fiber`
+sharpens the two-spoke case. The omitted degree-ten high contacts all
+five selected `(8,7)` highs and has seven selected high bare neighbors.
+Its omitted counterpart has exactly one high bare neighbor, namely that
+degree-ten high. The low-fiber successor still requires an exclusion.
+
+The bundle's 18 inputs match their SHA256 manifest, and
+`python -B lab/replay.py --check` passes its identity, high projection,
+two-anchor, double and transfer checks. The rank-eleven matched-cut
+bridge has also passed a project-source rebuild. The cached `Mod.lean`
+aggregate passed 235 transitive axiom reports, all within `propext`,
+`Classical.choice` and `Quot.sound`. The remaining isolated source
+targets and the full cutoff build are in progress. Ordinary independence
+ten, eleven and twelve retain open cases.

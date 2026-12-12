@@ -32,6 +32,9 @@ theorem rank_twelve_no_eight_noA_width_eleven_z_five_small_spokes_other_omitted_
     2 ≤ spokes G H p ∧
       7 - spokes G H p ≤ bareContacts G ((I ∩ H).filter
         (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)) p ∧
+      (9 - spokes G H p ≤ bareContacts G (I ∩ H) p ∧
+        bareContacts G (I ∩ H) p ≤ 2 + bareContacts G
+          ((I ∩ H).filter (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)) p) ∧
       ∀ q ∈ (H \ (I ∩ H)).erase p,
         bareContacts G ((I ∩ H).filter
           (fun v => bareDegree G v = 8 ∧ spokes G H v = 7)) q ≤ spokes G H p - 2 ∧
@@ -138,17 +141,24 @@ theorem rank_twelve_no_eight_noA_width_eleven_z_five_small_spokes_other_omitted_
     have h := bareContacts_partition (G := G) (I := H) (H := X) p
     rw [inter_eq_right.mpr (show X ⊆ H from inter_subset_right)] at h
     simpa [Y, X, Nat.add_comm] using h
+  have hRCount : R.card = bareContacts G X p := rfl
   have hRlo : 9 - spokes G H p ≤ R.card := by
     have hRCount : R.card = bareContacts G X p := rfl
     rw [← hPartitionP] at hProw
     rw [← hRCount] at hProw
     omega
+  have hRloX : 9 - spokes G H p ≤ bareContacts G X p := by
+    rw [← hRCount]
+    exact hRlo
   have hpZ : bareContacts G Z p = (Z.filter (Bare G p)).card := rfl
   have hRUpper : R.card ≤ K.card + bareContacts G Z p := by
     calc
       R.card ≤ (K ∪ Z.filter (Bare G p)).card := card_le_card hRsub
       _ ≤ K.card + (Z.filter (Bare G p)).card := card_union_le _ _
       _ = K.card + bareContacts G Z p := by rw [hpZ]
+  have hRUpperX : bareContacts G X p ≤ K.card + bareContacts G Z p := by
+    rw [← hRCount]
+    exact hRUpper
   have hPZLower : 7 - spokes G H p ≤ bareContacts G Z p := by omega
   have hcLower : 2 ≤ spokes G H p := by
     have hpZle : bareContacts G Z p ≤ Z.card := by
@@ -213,49 +223,54 @@ theorem rank_twelve_no_eight_noA_width_eleven_z_five_small_spokes_other_omitted_
   · exact hcLower
   · constructor
     · simpa [Z, X] using hPZLower
-    · intro q' hq'Erase
-      have hqEq : q' = q := by
-        rw [hqEraseSet] at hq'Erase
-        exact mem_singleton.mp hq'Erase
-      subst q'
-      constructor
-      · exact hQZUpper
+    · constructor
       · constructor
-        · exact hQH
-        · by_contra! hgt
-          have hq10 : bareDegree G q = 10 := by
-            have hqGrade := rank_twelve_no_eight_high_grade_le_ten ctx hH hAlpha hSp (mem_sdiff.mp hqY).1
-            omega
-          have hqSp5 : spokes G H q = 5 := by
-            have hrow : bareContacts G H q + spokes G H q = bareDegree G q := by
-              obtain ⟨hcut, hEq⟩ := bare_row_cut (G := G) (H := H) q
-              rw [hEq] at hcut
+        · exact hRloX
+        · have h := le_trans hRUpperX (Nat.add_le_add_right hKCard _)
+          simpa [X, Z] using h
+      · intro q' hq'Erase
+        have hqEq : q' = q := by
+          rw [hqEraseSet] at hq'Erase
+          exact mem_singleton.mp hq'Erase
+        subst q'
+        constructor
+        · exact hQZUpper
+        · constructor
+          · exact hQH
+          · by_contra! hgt
+            have hq10 : bareDegree G q = 10 := by
+              have hqGrade := rank_twelve_no_eight_high_grade_le_ten ctx hH hAlpha hSp (mem_sdiff.mp hqY).1
               omega
-            have hsp5 := rank_twelve_no_eight_grade_ten_spokes_le_five ctx hH hAlpha hSp (mem_sdiff.mp hqY).1 hq10
-            omega
-          obtain ⟨r, hrH, hr10, hqr⟩ :=
-            rank_twelve_no_eight_noA_grade_ten_five_has_grade_ten_mate
-              ctx hH hAlpha hSp hNoA (mem_sdiff.mp hqY).1 hq10 hqSp5
-          have hrNotX : r ∉ X := by
-            intro hrX
-            have hrSelected := hSelectedGrade r hrX
-            omega
-          have hrY : r ∈ Y := mem_sdiff.mpr ⟨hrH, hrNotX⟩
-          have hrNeqQ : r ≠ q := by intro heq; subst r; exact G.irrefl hqr.1
-          have hYeraseQ : (Y.erase q).card = 1 := by simp [hqY, hYCard]
-          have hpInEraseQ : p ∈ Y.erase q := mem_erase.mpr ⟨(mem_erase.mp hqErase).1.symm, hpY⟩
-          obtain ⟨s, hs⟩ := Finset.card_eq_one.mp hYeraseQ
-          have hsP : s = p := by
-            have : p ∈ ({s} : Finset (Fin 67)) := by simpa [hs] using hpInEraseQ
-            exact (mem_singleton.mp this).symm
-          have hrEraseQ : r ∈ Y.erase q := mem_erase.mpr ⟨hrNeqQ, hrY⟩
-          have hrp : r = p := by
-            have : r ∈ ({s} : Finset (Fin 67)) := by simpa [hs] using hrEraseQ
-            simpa [hsP] using (mem_singleton.mp this)
-          subst r
-          have hpq : Bare G p q := z_five_other_bare_symm hqr
-          exact rank_twelve_no_eight_noA_width_eleven_z_five_adjacent_grade_tens_impossible
-            ctx hH hAlpha hSp hNoA hI hI12 hWidth hzTop hpH hp10 (mem_sdiff.mp hqY).1 hq10 hpq
+            have hqSp5 : spokes G H q = 5 := by
+              have hrow : bareContacts G H q + spokes G H q = bareDegree G q := by
+                obtain ⟨hcut, hEq⟩ := bare_row_cut (G := G) (H := H) q
+                rw [hEq] at hcut
+                omega
+              have hsp5 := rank_twelve_no_eight_grade_ten_spokes_le_five ctx hH hAlpha hSp (mem_sdiff.mp hqY).1 hq10
+              omega
+            obtain ⟨r, hrH, hr10, hqr⟩ :=
+              rank_twelve_no_eight_noA_grade_ten_five_has_grade_ten_mate
+                ctx hH hAlpha hSp hNoA (mem_sdiff.mp hqY).1 hq10 hqSp5
+            have hrNotX : r ∉ X := by
+              intro hrX
+              have hrSelected := hSelectedGrade r hrX
+              omega
+            have hrY : r ∈ Y := mem_sdiff.mpr ⟨hrH, hrNotX⟩
+            have hrNeqQ : r ≠ q := by intro heq; subst r; exact G.irrefl hqr.1
+            have hYeraseQ : (Y.erase q).card = 1 := by simp [hqY, hYCard]
+            have hpInEraseQ : p ∈ Y.erase q := mem_erase.mpr ⟨(mem_erase.mp hqErase).1.symm, hpY⟩
+            obtain ⟨s, hs⟩ := Finset.card_eq_one.mp hYeraseQ
+            have hsP : s = p := by
+              have : p ∈ ({s} : Finset (Fin 67)) := by simpa [hs] using hpInEraseQ
+              exact (mem_singleton.mp this).symm
+            have hrEraseQ : r ∈ Y.erase q := mem_erase.mpr ⟨hrNeqQ, hrY⟩
+            have hrp : r = p := by
+              have : r ∈ ({s} : Finset (Fin 67)) := by simpa [hs] using hrEraseQ
+              simpa [hsP] using (mem_singleton.mp this)
+            subst r
+            have hpq : Bare G p q := z_five_other_bare_symm hqr
+            exact rank_twelve_no_eight_noA_width_eleven_z_five_adjacent_grade_tens_impossible
+              ctx hH hAlpha hSp hNoA hI hI12 hWidth hzTop hpH hp10 (mem_sdiff.mp hqY).1 hq10 hpq
 
 #print axioms rank_twelve_no_eight_noA_width_eleven_z_five_small_spokes_other_omitted_grade_le_nine
 
