@@ -16,6 +16,7 @@ parser.add_argument("--revision", default="HEAD")
 parser.add_argument("--include", type=Path, help="Additional module names, one per line")
 parser.add_argument("--output-dir", type=Path, default=Path(".local/order67-thirteen-high/round4-lead"))
 parser.add_argument("--lean", type=Path, default=Path("open-math-agents/.oma/toolchain/bin/lean.exe"))
+parser.add_argument("--source-only", action="store_true", help="Check source resolution and acyclicity, then exit")
 args = parser.parse_args()
 
 root = Path.cwd()
@@ -33,24 +34,38 @@ if not targets or not all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in targets):
 
 # Verify the checked-in import structure even when the compiler uses existing
 # object files. A stale object can retain an older module's dependency list.
+replays = subprocess.check_output(["git", "ls-files", "-z", "--", "order67_*/*.lean"]).decode("utf8").split("\0")
+build = root / ".local/order67-thirteen-high/cutoff-build"
+source_dirs = [
+    root,
+    root / "order67_seventeen_triangle_free_twelve_replay/extension",
+    root / "order67_residual_sixteen_replay/Lean",
+    root / "order67_eighteen_edge49_far27_replay/Lean",
+    root / "order67_eighteen_edge49_far27_atlas_replay/Lean",
+    build / "eighteen-rup-sources",
+    *sorted((build / "far26-sources").glob("**/")),
+    *sorted({(root / path).parent for path in replays if path}),
+]
 imports = {}
 pending = ["Mod", *targets]
 while pending:
     module = pending.pop()
     if module in imports:
         continue
-    path = root.joinpath(*module.split(".")).with_suffix(".lean")
-    dependencies = []
-    if path.is_file():
-        dependencies = re.findall(
-            r"(?m)^(?:public )?import (Order67\w+)", path.read_text("utf-8-sig")
-        )
+    suffix = Path(*module.split(".")).with_suffix(".lean")
+    path = next((directory / suffix for directory in source_dirs if (directory / suffix).is_file()), None)
+    if path is None:
+        raise SystemExit(f"Missing project source for {module}")
+    dependencies = re.findall(r"(?m)^(?:public )?import\s+(Order67[\w.]*)\b", path.read_text("utf-8-sig"))
     imports[module] = dependencies
     pending.extend(dependencies)
 try:
     tuple(graphlib.TopologicalSorter(imports).static_order())
 except graphlib.CycleError as error:
     raise SystemExit("Cycle in project source imports: " + " -> ".join(error.args[1])) from error
+print(f"Resolved {len(imports)} project source modules in acyclic order.", flush=True)
+if args.source_only:
+    raise SystemExit(0)
 
 source = "import Mod\nimport Lean.Util.CollectAxioms\n\n"
 source += "open Lean Elab Command\nset_option maxRecDepth 16000\nset_option maxHeartbeats 0\n\nrun_cmd do\n"
