@@ -2,7 +2,7 @@ import Order67ThirteenHighTwelveElevenTwoImpossible
 import Order67ThirteenHighTwelveAtMostThreeMarks
 import Order67ThirteenHighTwelveElevenThreeImpossible
 import Order67ThirteenHighTwelveHighEdge
-import Order67ThirteenHighTwelveWeightedNoAOriginal
+import Order67ThirteenHighTwelveFourLeafGraph
 
 /-! Remaining original-graph cases at independence twelve after the four- and five-mark exclusions. -/
 namespace Erdos151.Order67
@@ -16,7 +16,12 @@ def RankTwelveMarkCases (G : SimpleGraph (Fin 67)) : Prop :=
   (m = 0 ∧ (∃ x ∈ H, bareDegree G x = 10) ∧
     (∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7) ∧
     ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 12 →
-      4 ≤ ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card) ∨
+      4 ≤ ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ∧
+      ∃ (k : Fin 1897) (parent : Fin 4 → Fin 9) (e : (Fin 9 ⊕ Fin 4) ↪ Fin 67),
+        univ.map e = H ∧
+        (∀ i j, (fourLeafGraph (atlasGraphAtNine k) parent).Adj i j ↔ Bare G (e i) (e j)) ∧
+        ∀ a, e (.inr a) ∈ I ∧ bareDegree G (e (.inr a)) = 8 ∧
+          spokes G H (e (.inr a)) = 7 ∧ e (.inl (parent a)) ∉ I) ∨
   (1 ≤ m ∧ m ≤ 3 ∧ AfterIsolation.Conclusion G H ∧
     (∀ x ∈ H, bareDegree G x ≤ 9 + (7 - spokes G H x)) ∧
     (m = 3 → ∀ x ∈ H, bareDegree G x ≤ 10) ∧
@@ -43,7 +48,9 @@ theorem rank_twelve_original_mark_cases {G : SimpleGraph (Fin 67)}
       have hp := card_pos.mpr ⟨x,hm⟩
       omega
     have ⟨ht,ha⟩ := rank_twelve_no_eight_weighted_grade_ten_no_nine_seven hG hHigh hNo14 hAlpha h7
-    exact Or.inl ⟨hZero,ht,ha,rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7⟩
+    exact Or.inl ⟨hZero,ht,ha,fun I hI hn =>
+      ⟨rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7 I hI hn,
+       rank_twelve_no_mark_four_leaf_graph hG hHigh hNo14 hAlpha hI hn h7⟩⟩
   · have hPos : 1 ≤ M.card := by omega
     have h := AfterIsolation.original_graph_after_isolation hG hHigh hNo14 hAlpha hPos
     refine Or.inr ⟨hPos,thirteen_high_rank_twelve_eight_spoke_count_le_three hG hHigh hNo14 hAlpha,h,
