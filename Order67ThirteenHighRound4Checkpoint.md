@@ -511,3 +511,45 @@ The cached aggregate `Mod.lean` passed 289 transitive axiom reports,
 with only `propext`, `Classical.choice` and `Quot.sound`. This run
 uses the pinned toolchain and the local project caches. The full
 isolated source rebuild and the unconditional cutoff remain open.
+
+## Five-mark terminal crossing and grade-ten caps
+
+`SevenSpokes.no_adjacent_inactive_ten_seven_roots` constructs the
+genuine local order-twelve, width-seven endpoint of each adjacent
+inactive `(10,7)` root and proves those roots incompatible by a
+common-mark count. It takes thirteen highs, independence twelve,
+the ambient context and emptiness of the `(10,8)` population.
+`SevenSpokes.ten_seven_no_full_five_mark_endpoint` rules out a
+`(10,7)` endpoint selecting all five marks. It uses an actual bare
+edge to a marked high and the exclusion of `(11,6)`. The proof
+constructs the marked companion endpoint, retains the original root
+there, and bounds the common marks on the two discarded spokes.
+The global upper-grade argument is still being connected to these
+local contradictions.
+
+At independence ten, `RankTenJoint.initial_high_caps` gives the
+high-grade ceiling used at the beginning of the search. An actual
+grade-ten bare row is a maximum independent ten-set. Its effective
+floor and eight units of root excess force at least five high
+neighbours. `RankTenJoint.degree_refinement` updates the ordinary
+degree and low-contact ceilings by checked triangle-free Ramsey
+bounds on the nonbare link and its low part. Those independent-set
+upper bounds need proof at each accepted lowering.
+
+`RankTenJoint.mixed_probe_root_inputs` derives all three rooted
+inequalities for a genuine mixed start, using a bound on the
+retained high extras. `RankTenJoint.maximum_ten_probe` constructs
+the mandatory weighted order-ten support. `RankTenJoint.nine_six_requires_old_eight_with_degree_eleven`
+checks the pure-nine private-count restriction on the actual bare
+row. With thirteen highs, independence ten, all high grades at
+most nine and every grade-nine high pure, a `(9,6)` high needs a
+bare high neighbour of grade eight and ordinary degree at least
+eleven. `IndependentIntervalAudit.sound_interval_grade_lowering`
+verifies that a cap reduction checks every removed grade. Its
+completeness premise is specific to the local test. The verified
+catalogue cover and full joint iteration are still required.
+
+The pinned cached `Mod.lean` build passed 299 transitive axiom
+reports. Each report uses only `propext`, `Classical.choice` and
+`Quot.sound`. The isolated source rebuild and the final cutoff are
+still open.
