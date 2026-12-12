@@ -424,3 +424,37 @@ All 14 inputs matched the Generalisation 03 manifest and
 262 transitive axiom reports, limited to `propext`, `Classical.choice`
 and `Quot.sound`. The project-source rebuilds and the unconditional
 cutoff remain open.
+
+## One-mark crossing and Generalisation 04 replay
+
+The actual `AfterIsolation.one_mark_no_ten_six` theorem now closes the
+one-mark complementary-supported branch under bare isolation and the
+Section 2 and Section 4 grade bounds. `AfterIsolation.several_marks_conclusion`
+supplies the grade tradeoff at three or more marks once the pointwise
+bound, bare isolation and row domination are available. Its weighted
+near-marked consequence forces three marks for any actual enlargement
+from a narrow near-marked independent set. For a different count, every
+independent low eight retaining seven marked spokes dominates all
+highs. `Endpoint.low_capacity_with_private_sets` gives the exact low
+pool budget used in the separate two-mark route.
+
+`rank_eleven_eleven_a_exception_spokes_eq_six` and
+`rank_eleven_eleven_a_width_seven_crossing` are integrated. Given eleven
+grade-nine seven-spoke highs and two grade-nine exceptions whose spoke
+counts are at most six, both exceptions have exactly six spokes and
+have no bare edge to each other. There is an actual ordinary-local
+eleven-set with seven highs and bare contact counts at least six and
+three at those exceptions. The contradiction from that set is open.
+
+Generalisation 04 proposes a separate rank-ten exclusion. All 37
+manifest entries passed. The low-degree arithmetic replay and the
+three named grade-ten diagnostics passed. The independent GNU MinGW
+terminal replay reproduced 992 supplied joint candidates, 930 mixed
+survivors and zero final survivors. A fresh native catalogue regeneration
+matched both reference hashes at orders ten and thirteen. The
+relabelling coverage, sound cap-lowering rules and graph-level
+consumers remain proof obligations.
+
+This cached aggregate passed 272 transitive axiom reports, limited to
+`propext`, `Classical.choice` and `Quot.sound`. The full project-source
+rebuild and unconditional cutoff remain open.
