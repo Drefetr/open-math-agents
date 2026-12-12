@@ -4,6 +4,7 @@ import Order67ThirteenHighTwelveElevenThreeImpossible
 import Order67ThirteenHighTwelveHighEdge
 import Order67ThirteenHighTwelveFourLeafGraph
 import Order67ThirteenHighTwelveSmallCutOriginal
+import Order67ThirteenHighTwelveLeafReplayFirst
 import Order67ThirteenHighTwelveMaximumCore
 import Order67ThirteenHighTwelveThreeMarksTwelveLowOrdinary
 
@@ -19,6 +20,7 @@ def RankTwelveMarkCases (G : SimpleGraph (Fin 67)) : Prop :=
   (m = 0 ∧ (∃ x ∈ H, bareDegree G x = 10) ∧
     (∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7) ∧
     (∃ (k : Fin 1897) (p : Fin 4 → Fin 9), Monotone p ∧
+      ¬ (k = 5 ∧ p = RankTwelveSupport.firstReplayParents) ∧
       RankTwelveSupport.Feasible (fourLeafFinGraph (atlasGraphAtNine k) p)) ∧
     (∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
       2 ≤ r ∧ r ≤ 5 ∧ B ∈ RankTwelveSupport.smallCoreList r ∧ Monotone m ∧
@@ -64,7 +66,11 @@ theorem rank_twelve_original_mark_cases {G : SimpleGraph (Fin 67)}
       have hp := card_pos.mpr ⟨x,hm⟩
       omega
     have ⟨ht,ha⟩ := rank_twelve_no_eight_weighted_grade_ten_no_nine_seven hG hHigh hNo14 hAlpha h7
-    refine Or.inl ⟨hZero,ht,ha,RankTwelveSupport.four_leaf_feasible_of_original hG hHigh hNo14 hAlpha h7,
+    obtain ⟨k,p,hMon,hSep,hFeas⟩ :=
+      RankTwelveSupport.four_leaf_avoids_first_of_original hG hHigh hNo14 hAlpha h7
+    have transport (F : SimpleGraph (Fin 13)) (D E : DecidableRel F.Adj) :
+        @RankTwelveSupport.Feasible F D → @RankTwelveSupport.Feasible F E := Subsingleton.elim D E ▸ id
+    refine Or.inl ⟨hZero,ht,ha,⟨k,p,hMon,hSep,transport _ _ _ hFeas⟩,
       RankTwelveSupport.small_cut_of_original hG hHigh hNo14 hAlpha h7,?_⟩
     intro I hI hn
     obtain ⟨hw,hO,hE,hC,_⟩ := rank_twelve_no_mark_maximum_core ctx hH hAlpha h7 ha hI hn

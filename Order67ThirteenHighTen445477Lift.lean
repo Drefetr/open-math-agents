@@ -63,7 +63,7 @@ theorem grade_nine_bare_row_not_local
     (hAdj : ∀ i j, F.Adj i j ↔ Bare G (e i) (e j))
     (i : Fin 13) (hiH : e i ∈ H) (hiGrade : bareDegree G (e i) = 9)
     (hRowCard : (highNeighbors F i).card = 3)
-    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) = 28)
+    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) ≤ 28)
     (hCap : ∀ j, bareDegree G (e j) ≤ atlasCap445477 j) :
     ¬ OrdinaryLocal G (bareRow G (e i)) := by
   classical
@@ -147,7 +147,7 @@ theorem grade_nine_bare_row_not_local
   have hSumUpper : (∑ j ∈ S, bareDegree G (e j)) ≤ 28 := by
     change (∑ j ∈ selectedLabels e I, bareDegree G (e j)) ≤ 28
     rw [hLabels]
-    exact (sum_le_sum (fun j _ => hCap j)).trans_eq hRowCap
+    exact (sum_le_sum (fun j _ => hCap j)).trans hRowCap
   omega
 
 theorem grade_nine_actual_local_ten_endpoint
@@ -159,7 +159,7 @@ theorem grade_nine_actual_local_ten_endpoint
     (hAdj : ∀ i j, F.Adj i j ↔ Bare G (e i) (e j))
     (i : Fin 13) (hiH : e i ∈ H) (hiGrade : bareDegree G (e i) = 9)
     (hRowCard : (highNeighbors F i).card = 3)
-    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) = 28)
+    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) ≤ 28)
     (hCap : ∀ j, bareDegree G (e j) ≤ atlasCap445477 j)
     (hCapBudget : ∀ S : Finset (Fin 13),
       (∑ j ∈ S, atlasCap445477 j) ≤ 9 * S.card + 1) :
@@ -287,17 +287,19 @@ theorem endpoint_selected_support_and_caps
     (hBareRoot : 8 ≤ bareContacts G J (e i))
     (hWide : (J ∩ H).card ≤ 5)
     (hOutside : excess F i (selectedLabels e J) ≤ 2)
-    (hTargetOutside : excess F i targetSupport = 2)
     (hCap : ∀ j, bareDegree G (e j) ≤ atlasCap445477 j)
     (hCapBudget : ∀ S : Finset (Fin 13),
       (∑ j ∈ S, atlasCap445477 j) ≤ 9 * S.card + 1)
     (hProfile : ∀ a b : Fin 13,
       a ∈ pairPool F i → b ∈ pairPool F i → a ≠ b → ¬ F.Adj a b →
       excess F i (selectedLabels e J) ≤ 2 →
+      44 + excess F i (selectedLabels e J) ≤
+        (∑ j ∈ selectedLabels e J, atlasCap445477 j) →
       selectedLabels e J = highNeighbors F i ∪ insert a ({b} : Finset (Fin 13)) →
       insert a ({b} : Finset (Fin 13)) = targetPair)
     (hTarget : highNeighbors F i ∪ targetPair = targetSupport)
-    (hTargetCap : (∑ j ∈ targetSupport, atlasCap445477 j) = 46) :
+    (hTargetCap : (∑ j ∈ targetSupport, atlasCap445477 j) =
+      44 + excess F i targetSupport) :
     selectedLabels e J = targetSupport ∧
       ∀ j ∈ targetSupport, bareDegree G (e j) = atlasCap445477 j := by
   classical
@@ -423,11 +425,48 @@ theorem endpoint_selected_support_and_caps
       · exact hUSub hzU
       · exact (mem_sdiff.mp hzDiff).1
   have hSrepr : S = U ∪ insert a ({b} : Finset (Fin 13)) := by rw [hSdecomp,hPair]
-  have hPairResult := hProfile a b hPairPoolA hPairPoolB hab hNoEdge (by simpa [S] using hOutside) hSrepr
+  have hRoot : e i ∈ H \ J := mem_sdiff.mpr ⟨hRootInH,hiJ⟩
+  have hFloorRaw : 5 * J.card + 13 ≤ effective G J :=
+    (local_nine_or_ten_floors ctx hJ hLocal).2 hJcard
+  have hRawForPair := raw_joint_root ctx hHigh hJ hRoot hFloorRaw hBareRoot
+  rw [show max 2 (bareContacts G (J ∩ H) (e i)) = 3 by rw [hRetained]; omega] at hRawForPair
+  have hExSplitForPair := labeled_outside_excess_split hImage hAdj J i hiJ hSUContacts
+  have hTotalExcessForPair : bareHighExcess G H J =
+      excess F i (selectedLabels e J) + 1 := by rw [hExSplitForPair]
+  have hBonusLowerForPair : 18 + bareHighExcess G H J ≤ gradeBonus G H J := by
+    have hFloorRel : 13 + bareHighExcess G H J + (8 - 3) ≤ gradeBonus G H J := by omega
+    omega
+  have hBonusLabelsForPair : gradeBonus G H J =
+      ∑ j ∈ S, (bareDegree G (e j) - 5) := by
+    simpa [S] using labeled_grade_bonus (G := G) hImage J
+  have hDegreeEqForPair : gradeBonus G H J + 5 * S.card =
+      ∑ j ∈ S, bareDegree G (e j) := by
+    rw [hBonusLabelsForPair]
+    calc
+      _ = (∑ j ∈ S, (bareDegree G (e j) - 5)) + ∑ _j ∈ S, (5 : Nat) := by simp [Nat.mul_comm]
+      _ = ∑ j ∈ S, (bareDegree G (e j) - 5 + 5) := by rw [sum_add_distrib]
+      _ = _ := by
+        apply sum_congr rfl
+        intro j hj
+        exact Nat.sub_add_cancel (hHigh (e j) (by
+          rw [← hImage]
+          exact mem_map.mpr ⟨j, mem_univ _, rfl⟩))
+  have hDegreeLowerForPair : 44 + excess F i (selectedLabels e J) ≤
+      ∑ j ∈ S, bareDegree G (e j) := by
+    rw [hSCard] at hDegreeEqForPair
+    omega
+  have hDegreeUpperForPair : (∑ j ∈ S, bareDegree G (e j)) ≤
+      (∑ j ∈ S, atlasCap445477 j) := sum_le_sum (fun j _ => hCap j)
+  have hCapLowerForPair : 44 + excess F i (selectedLabels e J) ≤
+      (∑ j ∈ selectedLabels e J, atlasCap445477 j) := by
+    simpa [S] using hDegreeLowerForPair.trans hDegreeUpperForPair
+  have hPairResult := hProfile a b hPairPoolA hPairPoolB hab hNoEdge
+    (by simpa [S] using hOutside) (by simpa using hCapLowerForPair) hSrepr
   have hSelected : S = targetSupport := by rw [hSrepr,hPairResult,hTarget]
-  have hOutsideEq : excess F i S = 2 := by simpa [hSelected,S] using hTargetOutside
+  have hOutsideEq : excess F i S = excess F i targetSupport := by simpa [hSelected,S]
   have hExSplit := labeled_outside_excess_split hImage hAdj J i hiJ hSUContacts
-  have hTotalExcess : 3 ≤ bareHighExcess G H J := by rw [hExSplit,hOutsideEq]
+  have hTotalExcess : bareHighExcess G H J = excess F i targetSupport + 1 := by
+    rw [hExSplit,hOutsideEq]
   have hRoot : e i ∈ H \ J := mem_sdiff.mpr ⟨hRootInH,hiJ⟩
   have hFloor : 63 ≤ effective G J := by
     have hF := (local_nine_or_ten_floors ctx hJ hLocal).2 hJcard
@@ -443,7 +482,7 @@ theorem endpoint_selected_support_and_caps
     exact (local_nine_or_ten_floors ctx hJ hLocal).2 hJcard
   have hRaw := raw_joint_root ctx hHigh hJ hRoot hFloorRaw hBareRoot
   rw [show max 2 (bareContacts G (J ∩ H) (e i)) = 3 by rw [hRetained]; omega] at hRaw
-  have hBonus : 21 ≤ gradeBonus G H J := by
+  have hBonusLower : 18 + bareHighExcess G H J ≤ gradeBonus G H J := by
     have hFloorRel : 13 + bareHighExcess G H J + (8 - 3) ≤ gradeBonus G H J := by omega
     omega
   have hBonusLabels : gradeBonus G H J =
@@ -461,10 +500,12 @@ theorem endpoint_selected_support_and_caps
         exact Nat.sub_add_cancel (hHigh (e j) (by
           rw [← hImage]
           exact mem_map.mpr ⟨j, mem_univ _, rfl⟩))
-  have hDegreeLower : 46 ≤ ∑ j ∈ S, bareDegree G (e j) := by
+  have hDegreeLower : 44 + excess F i targetSupport ≤
+      ∑ j ∈ S, bareDegree G (e j) := by
     rw [hSCard] at hDegreeEq
     omega
-  have hTargetCapS : (∑ j ∈ S, atlasCap445477 j) = 46 := by
+  have hTargetCapS : (∑ j ∈ S, atlasCap445477 j) =
+      44 + excess F i targetSupport := by
     rw [hSelected]
     exact hTargetCap
   have hDegreeUpper : (∑ j ∈ S, bareDegree G (e j)) ≤
@@ -499,18 +540,20 @@ theorem grade_nine_graph_selected_support
     (i : Fin 13) (hiH : e i ∈ H) (hiGrade : bareDegree G (e i) = 9)
     (targetPair targetSupport : Finset (Fin 13))
     (hRowCard : (highNeighbors F i).card = 3)
-    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) = 28)
+    (hRowCap : (∑ j ∈ highNeighbors F i, atlasCap445477 j) ≤ 28)
     (hCap : ∀ j, bareDegree G (e j) ≤ atlasCap445477 j)
     (hCapBudget : ∀ S : Finset (Fin 13),
       (∑ j ∈ S, atlasCap445477 j) ≤ 9 * S.card + 1)
     (hProfile : ∀ J : Finset (Fin 67), ∀ a b : Fin 13,
       a ∈ pairPool F i → b ∈ pairPool F i → a ≠ b → ¬ F.Adj a b →
       excess F i (selectedLabels e J) ≤ 2 →
+      44 + excess F i (selectedLabels e J) ≤
+        (∑ j ∈ selectedLabels e J, atlasCap445477 j) →
       selectedLabels e J = highNeighbors F i ∪ insert a ({b} : Finset (Fin 13)) →
       insert a ({b} : Finset (Fin 13)) = targetPair)
     (hTarget : highNeighbors F i ∪ targetPair = targetSupport)
-    (hTargetCap : (∑ j ∈ targetSupport, atlasCap445477 j) = 46)
-    (hTargetOutside : excess F i targetSupport = 2) :
+    (hTargetCap : (∑ j ∈ targetSupport, atlasCap445477 j) =
+      44 + excess F i targetSupport) :
     ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ J.card = 10 ∧
       e i ∉ J ∧ selectedLabels e J = targetSupport ∧
       ∀ j ∈ targetSupport, bareDegree G (e j) = atlasCap445477 j := by
@@ -566,7 +609,7 @@ theorem grade_nine_graph_selected_support
   have hWide : (J ∩ H).card ≤ 5 := by rw [hJHCard]
   have hResult := endpoint_selected_support_and_caps ctx hAlpha hHigh hImage hAdj i
     targetPair targetSupport hRowCard hiH hiJ hRootH hRetained hJ hLocal hJcard hBareJ
-    hWide hOutside hTargetOutside hCap hCapBudget (hProfile J) hTarget hTargetCap
+    hWide hOutside hCap hCapBudget (hProfile J) hTarget hTargetCap
   refine ⟨J,hJ,hLocal,hJcard,hiJ,?_,?_⟩
   · exact hResult.1
   · exact hResult.2
