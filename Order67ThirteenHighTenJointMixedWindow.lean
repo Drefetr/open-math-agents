@@ -18,14 +18,15 @@ theorem weighted_mixed_probe_under_caps (ctx : ManyHigh.Context G H) (hH : H.car
     (lo hi : Fin 67 → ℕ) (d l : Fin 67 → ℕ → ℕ)
     (hGrades : ∀ y ∈ H, lo y ≤ bareDegree G y ∧ bareDegree G y ≤ hi y)
     (hDegree : ∀ y ∈ H, G.degree y - purity G y ≤ d y (bareDegree G y))
-    (hLow : ∀ y ∈ H, ordinaryContacts G (lows H) y - purity G y ≤ l y (bareDegree G y)) :
+    (hLow : ∀ y ∈ H, ordinaryContacts G (lows H) y - purity G y ≤ l y (bareDegree G y))
+    (lowOnly : Bool := false) (hLowOnly : lowOnly = true → K ⊆ lows H := by simp) :
     ∃ (J : Finset (Fin 67)) (u f : ℕ), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ x ∉ J ∧
       ((J.card = 9 ∧ f = 7) ∨ (J.card = 10 ∧ f = 13)) ∧
       let a := bareDegree G x
       let j := a + K.card
       let S := J ∩ H
       let t := bareContacts G S x
-      let w := (impureEligibleExtras G H J x lo hi d).card
+      let w := if lowOnly then 0 else (impureEligibleExtras G H J x lo hi d).card
       let q := j - u - t - min w K.card
       let E := bareHighExcess G H J
       let needed := f + E + ((a - u) - max 2 t)
@@ -39,9 +40,14 @@ theorem weighted_mixed_probe_under_caps (ctx : ManyHigh.Context G H) (hH : H.car
     mixed_probe_root_inputs ctx hH hAlpha hHigh hxH hK hExtra hStart
   let S := J ∩ H
   let t := bareContacts G S x
-  let w := (impureEligibleExtras G H J x lo hi d).card
-  have hw : ((K ∩ J) ∩ H).card ≤ w := card_le_card (retained_extras_fit_impure_caps hF hImp
-    (fun y hy => hGrades y (mem_inter.mp hy).2) (fun y hy => hDegree y (mem_inter.mp hy).2))
+  let w := if lowOnly then 0 else (impureEligibleExtras G H J x lo hi d).card
+  have hw : ((K ∩ J) ∩ H).card ≤ w := by
+    cases lowOnly
+    · exact card_le_card (retained_extras_fit_impure_caps hF hImp
+        (fun y hy => hGrades y (mem_inter.mp hy).2) (fun y hy => hDegree y (mem_inter.mp hy).2))
+    · have hEmpty : (K ∩ J) ∩ H = ∅ := eq_empty_iff_forall_notMem.mpr (fun y hy =>
+        (mem_sdiff.mp (hLowOnly rfl (mem_inter.mp (mem_inter.mp hy).1).1)).2 (mem_inter.mp hy).2)
+      simp [w,hEmpty]
   obtain ⟨hWidth,_,hRaw,hOrd,hLowCost⟩ := hBounds w hw
   refine ⟨J,u,f,hJ,hLoc,hxJ,hCase,hSize,hCross,hWidth,?_⟩
   intro W

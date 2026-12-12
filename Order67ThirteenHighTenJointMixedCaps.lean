@@ -40,6 +40,28 @@ theorem raw_upper_with_impure_extras {ceiling impureCeiling : Fin 67 → ℕ}
 #print axioms retained_extras_fit_impure_caps
 #print axioms raw_upper_with_impure_extras
 
+/-- Largest grade compatible with an ordinary nonbare edge. -/
+def impureGradeCeiling (lo hi : ℕ) (degreeCap : ℕ → ℕ) : ℕ :=
+  ((Icc lo hi).filter (fun b => b + 2 ≤ degreeCap b)).sup id
+
+theorem raw_upper_with_retained_impure_grades {floor ceiling : Fin 67 → ℕ}
+    {degreeCap : Fin 67 → ℕ → ℕ}
+    (hF : F ⊆ J ∩ H)
+    (hGrades : ∀ y ∈ J ∩ H, floor y ≤ bareDegree G y ∧ bareDegree G y ≤ ceiling y)
+    (hDegree : ∀ y ∈ J ∩ H, G.degree y - purity G y ≤ degreeCap y (bareDegree G y))
+    (hImp : ∀ y ∈ F, ¬ PureAt G y ∧ bareDegree G y + 2 ≤ G.degree y) :
+    gradeBonus G H J ≤ (∑ y ∈ (J ∩ H) \ F, (ceiling y - 5)) +
+      ∑ y ∈ F, (impureGradeCeiling (floor y) (ceiling y) (degreeCap y) - 5) := by
+  apply raw_upper_with_impure_extras hF (fun y hy => (hGrades y hy).2)
+  intro y hy
+  obtain ⟨hNotPure,hExtra⟩ := hImp y hy
+  have hD := hDegree y (hF hy)
+  rw [purity,if_neg hNotPure,Nat.sub_zero] at hD
+  apply le_sup (f := id)
+  exact mem_filter.mpr ⟨mem_Icc.mpr (hGrades y (hF hy)),hExtra.trans hD⟩
+
+#print axioms raw_upper_with_retained_impure_grades
+
 /-- The same grade supplies both terms of the weighted high-anchor score. -/
 def anchorScore (grades : Finset ℕ) (contactCap : ℕ → ℕ) (w : ℕ) : ℕ :=
   grades.sup (fun b => w * (b - 5) + contactCap b)

@@ -139,6 +139,13 @@ import Order67ThirteenHighTenSelectedMateDeltaFivePrivateMateNoHighRound4
 import Order67ThirteenHighTenSelectedMateDeltaFiveSuccessorMustInsertMarkRound4
 import Order67ThirteenHighTenSelectedMateFiveSpokeMarkSwapSaturationRound4
 import Order67ThirteenHighTenSelectedMateDeltaFiveMarkSuccessorSaturatedRound4
+import Order67ThirteenHighTenLowDegreeRowsOriginal
+import Order67ThirteenHighElevenTenExtra
+import Order67ThirteenHighTwelveMarkFreeSupport
+import Order67ThirteenHighTen481670
+import Order67ThirteenHighTenJointShapeOriginal
+import Order67ThirteenHighTenJointMixedDegreeReplay
+import Order67ThirteenHighTenJointImpureRaw
 import Order67ThirteenHighTenSelectedMateDeltaFiveOriginalWSelectedCommonClassCallerRound4
 
 /-!
@@ -611,3 +618,73 @@ namespace Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.ElevenHighThirteen.thirteen_ten_mle2_no_selected_private_nonbare_caller_round4
 
 end Erdos151.Order67.ThirteenHighThirteen
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.first_row
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_ten_eight
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.eight_six_old_anchors
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.second_row
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_ten_seven
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.third_row
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_local_nine_eight
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.fourth_row
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_ten_six
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_local_nine_seven
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.no_seven_five_maximum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_one_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_two_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_three_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_four_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_one_aggregate
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_two_aggregate
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_three_aggregate
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.initial_row_four_aggregate
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.row_one_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.row_two_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.row_three_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.row_four_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.row_four_degree_sum
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.ten_root_eight_impossible
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.ten_root_seven_impossible
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.nine_root_eight_impossible
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.ten_root_six_impossible
+#print axioms Erdos151.Order67.RankTenLowDegreeLuna.nine_root_seven_impossible
+#print axioms Erdos151.Order67.RankTenJoint.grade_eight_impossible_of_vertex_bounds
+#print axioms Erdos151.Order67.RankTenJoint.thirteen_high_rank_ten_has_grade_at_least_eight
+#print axioms Erdos151.Order67.rank_eleven_nine_retained_four_low_width_at_least_seven
+#print axioms Erdos151.Order67.rank_eleven_grade_ten_four_low_or_five_pure
+#print axioms Erdos151.Order67.rank_eleven_maximum_a_contact_bound
+#print axioms Erdos151.Order67.rank_eleven_nine_retained_four_low_requires_two_a
+#print axioms Erdos151.Order67.rank_eleven_nonlocal_ten_five_has_two_selected_a
+#print axioms Erdos151.Order67.rank_eleven_ten_five_has_ten_mate_or_two_a
+#print axioms Erdos151.Order67.rank_eleven_ten_nonbare_neighbour_a_cost
+#print axioms Erdos151.Order67.rank_eleven_original_grade_ten_neighbours
+#print axioms Erdos151.Order67.LocalEndpoint.Endpoint.isolated_budget_all
+#print axioms Erdos151.Order67.LocalEndpoint.Endpoint.mark_free_eleven_terminal
+#print axioms Erdos151.Order67.LocalEndpoint.Endpoint.mark_free_eleven_low_root_impossible
+#print axioms Erdos151.Order67.AfterIsolation.high_neighbours_and_marks
+#print axioms Erdos151.Order67.AfterIsolation.four_marks_high_neighbour_eleven_impossible
+#print axioms Erdos151.Order67.AfterIsolation.four_marks_grade_ten_pure
+#print axioms Erdos151.Order67.AfterIsolation.four_marks_original_grade_ten_pure
+#print axioms Erdos151.Order67.RankTenJoint.raw_upper_with_retained_impure_grades
+#print axioms Erdos151.Order67.RankTenJoint.any_maximum_window_true_of_original
+#print axioms Erdos151.Order67.RankTenJoint.nonbare_independence_cap_of_rejected_mixed_windows
+#print axioms Erdos151.Order67.RankTenJoint.nonbare_low_independence_cap_of_rejected_mixed_windows
+#print axioms Erdos151.Order67.RankTenJoint.anyMixedWindow_complete
+#print axioms Erdos151.Order67.RankTenJoint.no_mixed_window_of_check_false
+#print axioms Erdos151.Order67.RankTenJoint.low_link_cap_of_rejected_mixed_window_checks
+#print axioms Erdos151.Order67.RankTenJoint.degree_refinement_of_checked_mixed_intervals
+#print axioms Erdos151.Order67.RankTenJoint.check_mixed_degree_step_sound
+#print axioms Erdos151.Order67.RankTenJoint.replay_mixed_degree_steps_sound
+#print axioms Erdos151.Order67.RankTenJoint.initial_shape_caps_valid
+#print axioms Erdos151.Order67.RankTenJoint.ShapeCaps.Valid.on_original
+#print axioms Erdos151.Order67.RankTenJoint.ShapeCaps.Valid.maximum_window
+#print axioms Erdos151.Order67.RankTenJoint.ShapeCaps.Valid.bare_start_mixed_window
+#print axioms Erdos151.Order67.RankTenJoint.grade_le_eight_of_private_nine_check
+#print axioms Erdos151.Order67.RankTenJoint.apply_shape_step_sound
+#print axioms Erdos151.Order67.RankTenJoint.replay_shape_steps_sound
+#print axioms Erdos151.Order67.RankTenJoint.grade_eight_of_checked_shape
+#print axioms Erdos151.Order67.RankTenJoint.original_grade_le_eight_of_atlas_joint_replay
+#print axioms Erdos151.Order67.RankTenJoint.required_impure_extra_raw_bound
+#print axioms Erdos151.Order67.RankTenJoint.actual_mixed_probe_with_impure_raw_bound
+#print axioms Erdos151.Order67.AfterIsolation.four_marks_eleven_old_highs_survive
+#print axioms Erdos151.Order67.RankTenJoint.shape481670_no_grade_nine_low_center
+#print axioms Erdos151.Order67.RankTenJoint.shape481670_no_grade_ten
