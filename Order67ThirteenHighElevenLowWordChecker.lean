@@ -38,7 +38,7 @@ def rowAllowed (c : Certificate) (s i n : Nat) : Bool :=
 def costValid (c : Certificate) (i : Nat) (p : RowCost) : Bool :=
   let s := p.support
   let n := p.order
-  let paid := (p.costs.map (fun (j,a) => a*(2-contacts c s j))).sum
+  let paid : Nat := (p.costs.map (fun (j,a) => a*(2-contacts c s j))).sum
   let k := p.costs.foldl (fun t v => max t v.2) 0
   let slack := 4*pop13 s-allowance c s i n
   decide (c.credit i ≤ (Int.ofNat (p.beta*retainedCount c s i n)) - paid - (k*slack : Nat)) &&
