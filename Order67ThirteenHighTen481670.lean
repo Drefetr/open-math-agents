@@ -666,6 +666,7 @@ theorem shape481670_no_grade_ten
         rw [hCapSumExact] at h
         omega
       omega
+
     · have : 51 ≤ 50 := by
         have h := hGradeSum.trans hCapSum
         have hi12 : i.val = 12 := by
@@ -689,6 +690,16 @@ theorem shape481670_no_grade_ten
         omega
       omega
 
+theorem shape481670_no_grade_ten_in_H
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {e : Fin 13 ↪ Fin 67}
+    (ctx : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 10)
+    (hHigh : ∀ y ∈ H, 5 ≤ bareDegree G y) (hImage : Finset.univ.map e = H)
+    (hAdj : ∀ i j, Shape481670.Adj i j ↔ Bare G (e i) (e j)) :
+    ∀ x ∈ H, bareDegree G x ≠ 10 := by
+  intro x hx hx10
+  rw [← hImage] at hx
+  obtain ⟨i,hi,rfl⟩ := mem_map.mp hx
+  exact shape481670_no_grade_ten ctx hH hAlpha hHigh hImage hAdj i hx10
 open Classical in
 private theorem shape481670_bare_degree_le_degree
     {G : SimpleGraph (Fin 67)} (y : Fin 67) : bareDegree G y ≤ G.degree y := by
@@ -703,5 +714,6 @@ private theorem shape481670_bare_degree_le_degree
 
 #print axioms shape481670_no_grade_nine_low_center
 #print axioms shape481670_no_grade_ten
+#print axioms shape481670_no_grade_ten_in_H
 
 end Erdos151.Order67.RankTenJoint

@@ -1,4 +1,4 @@
-import Order67ThirteenHighTenJointMixedProjection
+import Order67ThirteenHighTenJointRawLabels
 import Order67ThirteenHighTenJointDegreeRefinement
 
 /-! Necessary mixed-probe inequalities on a labelled thirteen-high shape. -/
@@ -19,7 +19,8 @@ def MixedWindowBoundsOn (F : SimpleGraph (Fin 13)) [DecidableRel F.Adj]
     let E := ∑ y ∈ univ \ S, ((S.filter (F.Adj y)).card - 2)
     let needed := f + E + ((a - u) - max 2 t)
     (univ.filter (F.Adj i)).card ≤ t + u ∧ S.card ≤ t + 2 * u + min w (j - a) ∧
-    ∀ W ∈ Icc 1 4,
+    S.card ≤ n ∧ MixedRawOn F S i lo hi d (S.card - t - 2 * u) needed ∧
+    ∀ W ∈ Icc 0 4,
       W * needed + 13 * S.card + 134 + E + ((j - u) - max 2 t) ≤
         (∑ y ∈ S, anchorScore (Icc (lo y) (hi y)) (d y) W) + 17 * n ∧
       W * needed + 15 * S.card + 108 + q ≤
@@ -44,8 +45,8 @@ theorem mixed_window_of_actual_start {G : SimpleGraph (Fin 67)} {H K : Finset (F
     (lowOnly : Bool := false) (hLowOnly : lowOnly = true → K ⊆ lows H := by simp) :
     MixedWindowOn F (lo ∘ e) (hi ∘ e) (d ∘ e) (l ∘ e) i (bareDegree G (e i)) (bareDegree G (e i) + K.card) lowOnly := by
   have hiH : e i ∈ H := hImage ▸ mem_map.mpr ⟨i,mem_univ _,rfl⟩
-  obtain ⟨J,u,f,hJ,hLoc,hxJ,hCase,hSize,hCross,hWidth,hScores⟩ :=
-    weighted_mixed_probe_under_caps ctx hH hAlpha hHigh hiH hK hExtra hStart lo hi d l hGrades hDegree hLow lowOnly hLowOnly
+  obtain ⟨J,u,f,hJ,hLoc,hxJ,hCase,hSize,hCross,hWidth,⟨T,hEligible,hCount,hNeeded⟩,hScores⟩ :=
+    weighted_mixed_probe_with_impure_subset ctx hH hAlpha hHigh hiH hK hExtra hStart lo hi d l hGrades hDegree hLow lowOnly hLowOnly
   let S := selectedLabels e J
   let x := e i
   obtain ⟨hInd,hS⟩ := labeled_selected_shape hImage hAdj hJ
@@ -66,6 +67,7 @@ theorem mixed_window_of_actual_start {G : SimpleGraph (Fin 67)} {H K : Finset (F
   have hLsum (W : ℕ) : (∑ y ∈ S, anchorScore (Icc (lo (e y)) (hi (e y))) (l (e y)) W) =
       ∑ y ∈ J ∩ H, anchorScore (Icc (lo y) (hi y)) (l y) W := by
     rw [← selectedLabels_map (J := J) hImage,sum_map]
+  have hRaw := mixed_raw_of_selected_extras hImage hAdj i lo hi d hEligible hCount hNeeded
   refine ⟨S,J.card,u,f,hInd,hiO,hCase,?_⟩
   unfold MixedWindowBoundsOn
   refine ⟨hSize,?_⟩
@@ -75,7 +77,7 @@ theorem mixed_window_of_actual_start {G : SimpleGraph (Fin 67)} {H K : Finset (F
   change bareContacts G H x ≤ bareContacts G (J ∩ H) x + u ∧ _
   have hSplit' : bareDegree G (e i) + K.card - bareDegree G (e i) = K.card := hSplit
   rw [hSplit']
-  exact ⟨hCross,hWidth,fun W _ => by simpa only [Function.comp_apply,hDsum W,hLsum W] using hScores W⟩
+  exact ⟨hCross,hWidth,card_le_card inter_subset_left,hRaw,fun W _ => by simpa only [Function.comp_apply,hDsum W,hLsum W] using hScores W⟩
 
 #print axioms mixed_window_of_actual_start
 
