@@ -3,6 +3,9 @@ import Order67ThirteenHighTwelveAtMostThreeMarks
 import Order67ThirteenHighTwelveElevenThreeImpossible
 import Order67ThirteenHighTwelveHighEdge
 import Order67ThirteenHighTwelveFourLeafGraph
+import Order67ThirteenHighTwelveSmallCutOriginal
+import Order67ThirteenHighTwelveMaximumCore
+import Order67ThirteenHighTwelveThreeMarksTwelveLowOrdinary
 
 /-! Remaining original-graph cases at independence twelve after the four- and five-mark exclusions. -/
 namespace Erdos151.Order67
@@ -15,7 +18,15 @@ def RankTwelveMarkCases (G : SimpleGraph (Fin 67)) : Prop :=
   let m := (H.filter (fun x => spokes G H x = 8)).card
   (m = 0 ∧ (∃ x ∈ H, bareDegree G x = 10) ∧
     (∀ x ∈ H, bareDegree G x = 9 → spokes G H x ≠ 7) ∧
+    (∃ (k : Fin 1897) (p : Fin 4 → Fin 9), Monotone p ∧
+      RankTwelveSupport.Feasible (fourLeafFinGraph (atlasGraphAtNine k) p)) ∧
+    (∃ (r w : ℕ) (hw : r+w=13) (B : SimpleGraph (Fin r)) (m : Fin w → ℕ),
+      2 ≤ r ∧ r ≤ 5 ∧ B ∈ RankTwelveSupport.smallCoreList r ∧ Monotone m ∧
+      (∀ j, m j < 2^r) ∧ RankTwelveSupport.CutPossible hw B m) ∧
     ∀ I : Finset (Fin 67), G.IsIndepSet I → I.card = 12 →
+      8 ≤ (I ∩ H).card ∧ 2 ≤ (H \ I).card ∧ (H \ I).card ≤ 5 ∧
+      ((I ∩ H).filter (fun x => 2 ≤ bareContacts G H x)).card ≤ 2 ∧
+      (∀ x ∈ I ∩ H, bareDegree G x ≤ 9 ∧ bareContacts G H x ≤ 4) ∧
       4 ≤ ((I ∩ H).filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)).card ∧
       ∃ (k : Fin 1897) (parent : Fin 4 → Fin 9) (e : (Fin 9 ⊕ Fin 4) ↪ Fin 67),
         univ.map e = H ∧
@@ -25,6 +36,11 @@ def RankTwelveMarkCases (G : SimpleGraph (Fin 67)) : Prop :=
   (1 ≤ m ∧ m ≤ 3 ∧ AfterIsolation.Conclusion G H ∧
     (∀ x ∈ H, bareDegree G x ≤ 9 + (7 - spokes G H x)) ∧
     (m = 3 → ∀ x ∈ H, bareDegree G x ≤ 10) ∧
+    (m = 3 → (∀ z ∈ H, spokes G H z ≠ 8 → bareDegree G z = 9 ∧ spokes G H z = 7) →
+      ∀ x ∈ H, spokes G H x ≠ 8 → ∃ e : LocalEndpoint.Endpoint G H (ManyHigh.bareRow G x),
+        e.J.card = 12 ∧ e.width = 8 ∧ ∃ D : Finset (Fin 67), D ⊆ ElevenHighThirteen.lows H ∧
+          12 ≤ D.card ∧ (∀ l ∈ D, ∀ z ∈ e.J ∩ H, ¬ G.Adj z l) ∧
+          ∀ T ⊆ D, G.IsIndepSet T → T.card ≤ 4) ∧
     ∀ x ∈ H, bareDegree G x = 11 →
       2 * m + spokes G H x ≤ 9 ∧
       (2 < 2 * m + spokes G H x → ∀ y, G.Adj x y → Bare G x y))
@@ -48,9 +64,13 @@ theorem rank_twelve_original_mark_cases {G : SimpleGraph (Fin 67)}
       have hp := card_pos.mpr ⟨x,hm⟩
       omega
     have ⟨ht,ha⟩ := rank_twelve_no_eight_weighted_grade_ten_no_nine_seven hG hHigh hNo14 hAlpha h7
-    exact Or.inl ⟨hZero,ht,ha,fun I hI hn =>
-      ⟨rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7 I hI hn,
-       rank_twelve_no_mark_four_leaf_graph hG hHigh hNo14 hAlpha hI hn h7⟩⟩
+    refine Or.inl ⟨hZero,ht,ha,RankTwelveSupport.four_leaf_feasible_of_original hG hHigh hNo14 hAlpha h7,
+      RankTwelveSupport.small_cut_of_original hG hHigh hNo14 hAlpha h7,?_⟩
+    intro I hI hn
+    obtain ⟨hw,hO,hE,hC,_⟩ := rank_twelve_no_mark_maximum_core ctx hH hAlpha h7 ha hI hn
+    exact ⟨hw,rank_twelve_no_mark_maximum_omits_two_highs hG hHigh hNo14 hAlpha hI hn h7,
+      hO,hE,hC,rank_twelve_no_eight_original_maximum_four_eight_seven hG hHigh hNo14 hAlpha h7 I hI hn,
+      rank_twelve_no_mark_four_leaf_graph hG hHigh hNo14 hAlpha hI hn h7⟩
   · have hPos : 1 ≤ M.card := by omega
     have h := AfterIsolation.original_graph_after_isolation hG hHigh hNo14 hAlpha hPos
     refine Or.inr ⟨hPos,thirteen_high_rank_twelve_eight_spoke_count_le_three hG hHigh hNo14 hAlpha,h,
@@ -73,8 +93,12 @@ theorem rank_twelve_original_mark_cases {G : SimpleGraph (Fin 67)}
       · exact AfterIsolation.three_marks_no_eleven_two ctx hH hAlpha
           (RankTwelveCrossing.thirteen_high_rank_twelve_eight_ten_empty hG hHigh hNo14 hAlpha) h hm hx hb h2
       · exact AfterIsolation.three_marks_no_eleven_three ctx hH hAlpha h hm hx hb h3
-    · intro x hx hb
-      exact AfterIsolation.grade_eleven_spokes_and_purity ctx hH hAlpha h hx hb
+    · constructor
+      · intro hm hRows x hx hc
+        exact AfterIsolation.three_marks_all_nine_seven_ordinary_twelve_low_reservoir ctx hH hAlpha
+          (RankTwelveCrossing.thirteen_high_rank_twelve_eight_ten_empty hG hHigh hNo14 hAlpha) h hm hRows hx hc
+      · intro x hx hb
+        exact AfterIsolation.grade_eleven_spokes_and_purity ctx hH hAlpha h hx hb
 
 #print axioms rank_twelve_original_mark_cases
 end Erdos151.Order67
