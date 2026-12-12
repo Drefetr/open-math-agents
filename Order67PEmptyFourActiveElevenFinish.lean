@@ -171,7 +171,7 @@ theorem noP_four_no_active_eleven
   · have hFour : ({v,a,q₁,q₂} : Finset (Fin 67)).card = 4 := by
       simp [hav.symm,hvq₁,hvq₂,haq₁,haq₂,hq]
     have hK5 : K.card = 5 := by omega
-    exact noP_four_five_inactive_no_type_a hG hNo14 hH hLow hSpokes hAlpha hP hCount hK5 a haH ha10 ha7
+    exact noP_four_five_inactive_no_type_a hG hNo14 hH hLow hSpokes hAlpha hP hCount hK5.le a haH ha10 ha7
   have hK6 : K.card = 6 := by
     have hThree : ({v,a,q₁,q₂} : Finset (Fin 67)).card = 3 := by
       rw [←hq]

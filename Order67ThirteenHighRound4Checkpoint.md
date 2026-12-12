@@ -618,5 +618,48 @@ full labelled catalogue cover and rejection of all relevant shapes
 remain separate proof obligations.
 
 The pinned cached aggregate passed 328 transitive axiom reports,
-with only `propext`, `Classical.choice` and `Quot.sound`. An isolated
-source rebuild of the full project closure is still running.
+with only `propext`, `Classical.choice` and `Quot.sound`. Revision
+`720ff2fa1eb04f4e9c9a06ce48620728b50979ca` was pushed to the
+research branch.
+
+The isolated source rebuild surfaced an older caller mismatch in
+`Order67PEmptyFourActiveElevenFinish.lean`. The exclusion it calls
+accepts an inactive-set cardinality at most five. The caller now
+passes the inequality from its exact cardinality. The resumed source
+rebuild checked `noP_four_no_active_eleven` with the three allowed
+axioms and continued through the dependent rank-thirteen modules.
+
+Under a grade-seven ceiling at rank ten, the checked
+`nine_width_le_three_impossible_of_grade_seven` rules out a narrow
+nine. Its local case violates the effective floor and its nonlocal
+case gives a width-at-most-five maximum ten with insufficient raw
+degree. Hence a width-at-most-one eight is local. Such an eight
+cannot retain five root spokes. With four retained spokes, the root
+spends the full ordinary excess and every anchor has exactly two
+adjacent private vertices. In
+`low_eight_four_spokes_of_six_impossible`, a fifth root spoke can
+replace one or two anchors, using those private pairs and
+`K₄`-freeness. The replacement eight still has width at most one.
+All these statements concern actual independent sets.
+
+`low_seven_five_spokes_of_six_impossible` derives a contradiction
+from a low seven retaining five spokes of a six-spoke root. It
+needs at least 80 ordinary incidences into the low set and at least
+14 into the highs. The total degree of the seven is at most 91.
+`grade_seven_spokes_le_five` then tests a root's actual six spokes.
+Their low incidence bound is 96 against a maximum of 90, including
+the private-fibre allowance. Finally,
+`RankTenJoint.original_grade_seven_impossible` closes the
+original rank-ten graph under the explicit high grade-seven
+ceiling. The derivation of that ceiling from the grade-eight
+population remains open.
+
+`grade_seven_cap_of_retained_root_exclusions` applies the two
+remaining endpoint exclusions to the actual bare row of a grade-eight
+high. Its hypotheses rule out a local nine retaining seven neighbours
+and a ten retaining six. The pinned cached aggregate checked all ten
+new rank-ten declarations and their imports, with 338 transitive
+reports restricted to `propext`, `Classical.choice` and `Quot.sound`.
+The isolated project-source build also checked the four-mark
+rank-thirteen exclusion after the older caller repair and has proceeded
+to the top-rank count assembly.
