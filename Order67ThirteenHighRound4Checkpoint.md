@@ -377,3 +377,50 @@ aggregate passed 235 transitive axiom reports, all within `propext`,
 `Classical.choice` and `Quot.sound`. The remaining isolated source
 targets and the full cutoff build are in progress. Ordinary independence
 ten, eleven and twelve retain open cases.
+
+## Generalisation 03 graph reductions
+
+- `LocalEndpoint.Endpoint` records the actual ordinary local independent
+  endpoint and its adjacency-preserving enlargement chain. The checked
+  bounds retain the low row, total contacts and high width. The exact
+  incidence identity separately accounts for omitted-low excess and
+  each omitted high's contact shortage. Tightness identifies two bare
+  high contacts at each other omitted high and at most one high bare
+  neighbor at each selected low.
+- `ordinary_enlargement_full_high_gain_new_has_lost_low` proves from the
+  actual history that a newly selected high has an ordinary edge to an
+  original discarded low. `AfterIsolation.common_mark_capacity` bounds
+  shared marked highs through those lows using marked low purity.
+- `AfterIsolation.ten_six_endpoint` forces all marks and all old high
+  neighbors into the actual endpoint of a `(10,6)` high, with zero low
+  excess. `AfterIsolation.ten_six_remaining_counts` leaves only the
+  two- or three-mark, width-eight twelve-set branch when there are at
+  least two marks. `AfterIsolation.three_marks_no_ten_six` and
+  `AfterIsolation.four_or_more_marks_no_ten_six` exclude their respective
+  profiles under bare isolation and the pointwise grade and equality
+  bounds from Generalisation 03. The three-mark argument derives its
+  own grade-ten cap and at most two grade-ten highs before applying
+  `AfterIsolation.nine_seven_endpoint` to an actual old spoke.
+- `AfterIsolation.one_mark_ten_six_support` gives an ordinarily
+  independent five-vertex support on the unmarked highs, with three
+  grade-ten and two grade-nine anchors. Every other omitted unmarked
+  high has exactly two bare contacts into the support. The complementary
+  support contradiction and the two-mark private-low count remain open.
+- `AfterIsolation.original_graph_future_probe_bound_of_goal` is the
+  original-graph consumer at an explicit one through five marks. Its
+  `AfterIsolation.Goal` premise remains open.
+- At rank ten, the rooted two-step branch forces second ordinary
+  anchors in each of its two maximum rows. When the omitted mark has no
+  ordinary neighbor in the old low row, every nonbare neighbor of its
+  mate needs another ordinary anchor in that row. The checked original
+  caller is `thirteen_ten_mle2_no_selected_private_nonbare_caller_round4`.
+- At rank eleven, the separate eleven-A worker has checked the cap lift
+  to exactly six spokes at both exception highs and a genuine local
+  width-seven eleven-set with contacts at least six and three to those
+  exceptions. Its low crossing is still being investigated.
+
+All 14 inputs matched the Generalisation 03 manifest and
+`python -B lab/replay.py --check` passed. The cached aggregate checked
+262 transitive axiom reports, limited to `propext`, `Classical.choice`
+and `Quot.sound`. The project-source rebuilds and the unconditional
+cutoff remain open.
