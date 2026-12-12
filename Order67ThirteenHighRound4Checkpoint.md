@@ -553,3 +553,32 @@ The pinned cached `Mod.lean` build passed 299 transitive axiom
 reports. Each report uses only `propext`, `Classical.choice` and
 `Quot.sound`. The isolated source rebuild and the final cutoff are
 still open.
+
+## Eleven-A exclusion and verified bare-window lowering
+
+`rank_eleven_eleven_a_impossible` excludes the all-grade-nine,
+eleven-seven-spoke profile. The genuine width-seven eleven-set has
+at least six bare contacts to one six-spoke exception, and at most
+three are high contacts. At least three selected low spokes therefore
+contribute at least four bare incidences each to omitted highs. The
+effective floor is 74, and the low-degree, spoke and omitted-high
+allowances total only 81. The twelve incidences exceed the remaining
+seven. The original-graph caller
+`thirteen_high_rank_eleven_all_grade_nine_a_count_le_ten` uses the
+previous eight-spoke exclusion and rules out eleven and all larger
+counts when all thirteen high grades equal nine.
+
+At independence ten, `RankTenJoint.bare_window_of_actual_grade`
+projects a genuine bare probe to a labelled high shape, preserving
+the exact high excess. `anyBareWindow_complete` verifies that the
+Boolean check accepts such a witness. `lowerBareIfRejected_sound`
+eliminates all rejected grades in an interval, and
+`replayBareLowerings_sound` composes verified lowerings. For the
+three-leaf star test, Lean's `decide` confirms the stated grade-nine
+window and the absence of any grade-ten window. This checks the
+nonmonotone grade behaviour without importing a solver result.
+Whole-catalogue coverage and the full mixed and weighted computation
+remain open.
+
+The pinned cached aggregate passed 312 transitive axiom reports,
+with only `propext`, `Classical.choice` and `Quot.sound`.
