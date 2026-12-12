@@ -255,3 +255,46 @@ The cached aggregate passed 177 transitive axiom reports, limited to
 `propext`, `Classical.choice` and `Quot.sound`. The isolated
 project-source rebuild has reached the independence-thirteen mixed
 count-seven profiles. The unconditional cutoff remains open.
+
+## Generalisation 01
+
+- `rank_twelve_no_eight_weighted_grade_ten_no_nine_seven` closes both
+  the seven-A and nine-A all-grade-nine branches in the original graph.
+  Its hypotheses are `K4`-freeness, thirteen highs, no safe set of
+  cardinality fourteen, ordinary independence twelve and high spokes at
+  most seven. It uses actual incidence probes and the actual maximum
+  twelve-set. The existing checked exterior theorem supplies the two
+  high types, and the weighted proof replaces the outstanding residual
+  high-graph shape checks. With `a` seven-spoke highs and total
+  selected deficit `D`, the maximum-set crossing and shared low pool
+  give `72a + 5D ≤ 534`. At `a = 7` a genuine zero-deficit probe
+  then forces `D ≥ 10`. At `a = 9` the bound fails directly.
+- `rank_twelve_no_eight_original_maximum_four_eight_seven` consumes
+  that caller and the checked small-`z` exclusion. Every independent
+  twelve-set in the no-eight-spoke branch contains at least four
+  selected `(8,7)` highs. At width eleven with exactly five selected
+  `(8,7)` highs, an omitted degree-ten high has two through four spokes
+  and the other omitted high has bare degree at most nine.
+- `rank_eleven_all_old_nine_six_matched_cut_impossible` closes the
+  all-old matched profile with all three old high neighbors pure and
+  `(9,6)`. Under high grade at most nine and high spokes at most six,
+  `rank_eleven_original_nine_six_has_exceptional_high_neighbour` gives
+  each `(9,6)` high a bare high neighbor of grade at most eight or with
+  at most four spokes. The proof uses a genuine private pair swap,
+  distinct omitted vertices with eight and three bare contacts, and
+  effective floor 63. The caps remain hypotheses of the consumer.
+- `rank_twelve_no_p_six_mixed_no_isolates_round4` combines the one- and
+  two-exception contradictions. A counterexample in the six-mark
+  regime must have a bare mixed edge, and every marked high has one
+  high bare neighbor. The remaining zero-exception leaf profiles are
+  being checked separately.
+
+The independent bundle replay passed with `python -B lab/replay.py
+--check`. The prefixed weighted modules, the two original-graph
+consumers and the cached aggregate were checked with Lean 4.33.1 at
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. The cached aggregate has
+200 transitive axiom reports, all within `propext`, `Classical.choice`
+and `Quot.sound`. The isolated project-source rebuild is ongoing.
+The independent pinned normalization certificate also passed, and its
+remaining numeric screens are outside the weighted proof. The
+unconditional cutoff remains open.
