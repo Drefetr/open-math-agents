@@ -1,0 +1,71 @@
+"""Audit changed Lean modules against an already compiled Mod import closure.
+
+Run from the repository root with LEAN_PATH set to that build's object paths.
+The output includes every constant exported in each project's module data,
+including private helpers and generated declarations.
+"""
+import argparse
+import re
+import subprocess
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--base", default="5b657996285b5811cb51332d53d73f34ed164f16")
+parser.add_argument("--revision", default="HEAD")
+parser.add_argument("--include", type=Path, help="Additional module names, one per line")
+parser.add_argument("--output-dir", type=Path, default=Path(".local/order67-thirteen-high/round4-lead"))
+parser.add_argument("--lean", type=Path, default=Path("open-math-agents/.oma/toolchain/bin/lean.exe"))
+args = parser.parse_args()
+
+root = Path.cwd()
+out = args.output_dir.resolve()
+out.mkdir(parents=True, exist_ok=True)
+paths = subprocess.check_output(
+    ["git", "diff", "--diff-filter=ACMRT", "--name-only", "-z", args.base, args.revision, "--", "*.lean"]
+).decode("utf8").split("\0")
+modules = {name[:-5].replace("/", ".") for name in paths if name}
+if args.include:
+    modules.update(args.include.read_text("utf-8-sig").splitlines())
+targets = sorted(modules - {"Mod", ""})
+if not targets or not all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in targets):
+    parser.error("Expected a nonempty list of valid Lean module names")
+source = "import Mod\nimport Lean.Util.CollectAxioms\n\n"
+source += "open Lean Elab Command\nset_option maxRecDepth 16000\nset_option maxHeartbeats 0\n\nrun_cmd do\n"
+source += '  let requested := "'+" ".join(targets)+'".splitOn " "\n'
+source += """  let env ← getEnv
+  let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let mut checked := 0
+  for label in requested do
+    let mod := label.toName
+    let some idx := env.getModuleIdx? mod | throwError "Audit module missing: {mod}"
+    let data := env.header.moduleData[idx.toNat]!
+    IO.println s!"MODULE {mod} {data.constNames.size}"
+    for decl in data.constNames do
+      let uses ← collectAxioms decl
+      for ax in uses do
+        unless allowed.contains ax do
+          throwError "Undeclared audit dependency: {decl} uses {ax}"
+      IO.println s!"CONSTANT {decl} {uses}"
+      checked := checked + 1
+  IO.println s!"VERIFIED {requested.length} modules and {checked} constants"
+"""
+src = out / "DeltaAudit.lean"
+log = out / "DeltaAudit.log"
+src.write_text(source, encoding="utf8")
+with log.open("wb") as stream:
+    result = subprocess.run(
+        [str(args.lean.resolve()), "-j1", f"--root={root}", str(src)],
+        stdout=stream, stderr=subprocess.STDOUT,
+    )
+report = log.read_text("utf8")
+blocks = re.findall(r"(?m)^MODULE (\S+) (\d+)$", report)
+count = sum(int(n) for _, n in blocks)
+verified = (
+    result.returncode == 0
+    and [name for name, _ in blocks] == targets
+    and sum(line.startswith("CONSTANT ") for line in report.splitlines()) == count
+    and f"VERIFIED {len(targets)} modules and {count} constants" in report.splitlines()
+)
+if not verified:
+    raise SystemExit(f"Audit failed. See {log}\n{report[-1200:]}")
+print(f"Verified {len(targets)} modules and {count} constants. Full report in {log}")
