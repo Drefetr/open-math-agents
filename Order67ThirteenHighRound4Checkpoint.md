@@ -191,3 +191,37 @@ The cached `Mod.lean` build passed with 156 transitive axiom reports,
 all limited to `propext`, `Classical.choice` and `Quot.sound`.
 The isolated project-source rebuild passed the six-center kernel
 obstruction and is building its independence-thirteen consumers.
+
+## Six-mark degree and terminal exclusions
+
+- `rank_twelve_no_p_six_excludes_ten_seven_round4` excludes a bare
+  degree-ten, seven-spoke high at independence twelve with thirteen
+  highs, exactly six eight-spoke highs, and no two-high-spoke hub.
+  The genuine terminal constraints force two inactive, bare-adjacent
+  degree-ten, six-spoke highs. Their disjoint sets of three additional
+  bare neighbors would need six vertices among the five other unmarked
+  highs. Every missed-high enlargement in this regime now reaches a
+  maximum independent set of width seven with five retained low spokes.
+- In the same six-mark regime, an actual bare mixed terminal with four
+  selected marks has deficit zero and raw bare sum 88, and all six marks
+  have one high bare neighbor. The absence of a bare mixed edge forces
+  every mark to be ordinarily isolated among the highs and excludes
+  every bare degree-ten high. The remaining count-six profiles still
+  require an exclusion.
+- At ordinary independence twelve with no eight-spoke or (9,7) high,
+  the width-eleven four-spoke probe gives an exact split of the high bare
+  neighbors of the selected (8,7) highs between the two omitted highs.
+  With at most five such selected highs, the two omitted highs cannot
+  both have bare degree ten and be bare adjacent.
+- At ordinary independence eleven in the matched all-old (9,6) cut,
+  distinct cut vertices have no bare edge. A six-spoke, grade-nine cut
+  probe needs two distinct low dominators. A five-spoke, grade-nine cut
+  vertex has two bare contacts in each high side and two one-anchor
+  private holders. The low contacts between these probes remain open.
+
+The cached `Mod.lean` build passed with 169 transitive axiom reports,
+all limited to `propext`, `Classical.choice` and `Quot.sound`. The
+isolated project-source rebuild continues through the independence-thirteen
+dependencies. The seven-A graph reduction has been checked conditional
+on its finite certificates, which are still being checked. The
+unconditional cutoff remains open.
