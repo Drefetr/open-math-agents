@@ -157,3 +157,37 @@ The cached `Mod.lean` build passed with 148 transitive axiom reports,
 all limited to `propext`, `Classical.choice` and `Quot.sound`.
 The isolated project-source rebuild has reached the thirteen-high
 rank-nine dependencies. The unconditional cutoff remains open.
+
+## Exclusion of every count-seven profile
+
+- thirteen_high_rank_twelve_eight_spoke_count_le_six gives the original
+  graph bound of six eight-spoke highs at independence twelve. For
+  exactly seven marks, the selected mixed probes exclude every
+  internal bare pair. With no exceptional vertex, the two-double
+  profile forces incompatible singleton omissions. With one exceptional
+  vertex, the one-, two-, and three-double profiles are impossible by
+  the selected center and exterior crossing constraints. The final
+  all-single-center branch uses genuine terminals and the kernel-checked
+  six-center graph obstruction.
+- rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_successor_impossible
+  excludes the exact no-A width-eleven, four-spoke branch with at most
+  four selected (8,7) highs. The original profile yields an actual
+  enlarged ordinary-local V-leaf set at order nine through twelve.
+  Dropping the old hub uses one removal in the chain, so at order
+  twelve at least four of the original low spokes remain. The sharp
+  raw bound excludes this final case.
+- At exactly six eight-spoke highs, every high has bare degree at most
+  ten. A (10,7) high with one marked bare leaf has a unique bare
+  (10,7) neighbor with one marked leaf. The actual saturated terminal
+  also contains a (10,6) high with zero bare contacts to the six
+  marked highs. The count-six branch remains under investigation.
+- At independence eleven in the all-old (9,6) profile, the genuine
+  ten-vertex probe at a six-spoke matched cut vertex must dominate
+  at least three of the original center's low spokes through selected
+  low anchors. Those three cannot be private anchors of any selected
+  holder. The matched-cut profile remains open.
+
+The cached `Mod.lean` build passed with 156 transitive axiom reports,
+all limited to `propext`, `Classical.choice` and `Quot.sound`.
+The isolated project-source rebuild passed the six-center kernel
+obstruction and is building its independence-thirteen consumers.

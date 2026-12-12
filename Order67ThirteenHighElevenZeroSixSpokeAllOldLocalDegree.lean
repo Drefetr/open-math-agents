@@ -634,6 +634,234 @@ theorem rank_eleven_all_old_cut_vertex_avoids_center_lows
   omega
 
 open Classical in
+theorem rank_eleven_all_old_grade_nine_six_probe_dominates_center_lows
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u d : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 6)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    (hu : u ∈ H) (hu9 : bareDegree G u = 9) (hu6 : spokes G H u = 6)
+    (hPure : ∀ x ∈ bareRow G u ∩ H, PureAt G x ∧ bareDegree G x = 9)
+    (hAllSix : ∀ x ∈ bareRow G u ∩ H, spokes G H x = 6)
+    (hd : d ∈ ((H \ bareRow G u).erase u) \ ((H \ bareRow G u).erase u).filter
+      (fun x => ∃ a ∈ bareRow G u \ H, OrdinaryPrivateAt G (bareRow G u) a x))
+    (hd9 : bareDegree G d = 9) (hd6 : spokes G H d = 6) :
+    let A := bareRow G u
+    let L := A \ H
+    let S := A ∩ H
+    let W := (H \ A).erase u
+    let R := W.filter (fun x => ∃ a ∈ L, OrdinaryPrivateAt G A a x)
+    let D := W \ R
+    ∃ (J : Finset (Fin 67)) (r : Fin 67),
+      r ∈ R ∧ Bare G d r ∧ G.IsIndepSet J ∧ OrdinaryLocal G J ∧
+      (J ∩ H).card = 5 ∧ bareRow G d ∩ H ⊆ J ∧ r ∈ J ∧
+      (J \ H).card = 5 ∧
+      ∀ a ∈ L,
+        (∃ x ∈ J ∩ R, ∃ b ∈ L, OrdinaryPrivateAt G A b x ∧ a = b) ∨
+        (∃ z ∈ J \ H, G.Adj a z) := by
+  dsimp
+  let A := bareRow G u
+  let L := A \ H
+  let S := A ∩ H
+  let W := (H \ A).erase u
+  let R := W.filter (fun x => ∃ a ∈ L, OrdinaryPrivateAt G A a x)
+  let D := W \ R
+  obtain ⟨r,hrR,J,hrBare,hJ,hLocal,hStep,hWidth,hRet,hrJ,_,hLowSub,hJLowCard,_,_,_⟩ :=
+    rank_eleven_all_old_grade_nine_six_cut_vertex_probe c hH hAlpha hSp hGrade
+      hu hu9 hu6 hPure hAllSix hd hd9 hd6
+  have hNoLowD : ∀ x ∈ D, ∀ a ∈ L, ¬ G.Adj x a := by
+    intro x hx a ha hAdj
+    have h := rank_eleven_all_old_cut_vertex_avoids_center_lows c hH hAlpha
+      hSp hGrade hu hu9 hu6 hPure hAllSix hx
+    exact h a ha hAdj
+  have hAind : G.IsIndepSet A := TwelveHighUpper.bare_row_independent u
+  have huNotJ : u ∉ J := by
+    intro huJ
+    have hCut := rank_eleven_all_old_nine_six_matched_coholder_cut
+      c hH hAlpha hSp hGrade hu hu9 hu6 hPure hAllSix
+    have hSContact : bareContacts G S d = 2 := by
+      simpa [A,S,W,R,D] using hCut.2.2.1 d (by simpa [A,S,W,R,D] using hd)
+    have hPos : 0 < (S.filter (Bare G d)).card := by
+      have : (S.filter (Bare G d)).card = 2 := by simpa [bareContacts] using hSContact
+      omega
+    obtain ⟨s,hsBare⟩ := card_pos.mp hPos
+    have hsS : s ∈ S := (mem_filter.mp hsBare).1
+    have hsBareD : Bare G d s := (mem_filter.mp hsBare).2
+    have hsJ : s ∈ J := hRet (mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hsBareD⟩,
+      (mem_inter.mp hsS).2⟩)
+    have hus : Bare G u s := (mem_filter.mp (mem_inter.mp hsS).1).2
+    have hNe : u ≠ s := by intro he; subst s; exact hus.1.ne rfl
+    exact hJ huJ hsJ hNe hus.1
+  have hNotJ (a : Fin 67) (ha : a ∈ L) : a ∉ J := by
+    intro haJ
+    have haH : a ∉ H := (mem_sdiff.mp ha).2
+    have haLowJ : a ∈ J \ H := mem_sdiff.mpr ⟨haJ,haH⟩
+    have haRowD : a ∈ bareRow G d \ H := hLowSub haLowJ
+    have hBare : Bare G d a := (mem_filter.mp (mem_sdiff.mp haRowD).1).2
+    exact hNoLowD d (by simpa [A,L,S,W,R,D] using hd) a ha hBare.1
+  have hDom : ∀ a ∈ L,
+      (∃ x ∈ J ∩ R, ∃ b ∈ L, OrdinaryPrivateAt G A b x ∧ a = b) ∨
+      (∃ z ∈ J \ H, G.Adj a z) := by
+    intro a ha
+    obtain ⟨x,hxJ,hAdj⟩ := hLocal.1 a (hNotJ a ha)
+    by_cases hxH : x ∈ H
+    · have hxJH : x ∈ J ∩ H := mem_inter.mpr ⟨hxJ,hxH⟩
+      by_cases hxA : x ∈ A
+      · have hxS : x ∈ S := mem_inter.mpr ⟨hxA,hxH⟩
+        exfalso
+        have haA : a ∈ A := (mem_sdiff.mp ha).1
+        have hne : a ≠ x := by intro hh; subst x; exact (mem_sdiff.mp ha).2 hxH
+        exact hAind haA hxA hne hAdj
+      · by_cases hxu : x = u
+        · subst x
+          exact False.elim (huNotJ hxJ)
+        · have hxHA : x ∈ H \ A := mem_sdiff.mpr ⟨hxH,hxA⟩
+          have hxW : x ∈ W := mem_erase.mpr ⟨hxu,hxHA⟩
+          by_cases hxR : x ∈ R
+          · have hxRShape : ∃ b ∈ L, OrdinaryPrivateAt G A b x := (mem_filter.mp hxR).2
+            obtain ⟨b,hb,hPriv⟩ := hxRShape
+            by_cases hba : b = a
+            · exact Or.inl ⟨x,mem_inter.mpr ⟨hxJ,hxR⟩,b,hb,hPriv,hba.symm⟩
+            · have hNoAdj : ¬ G.Adj x a := hPriv.2.2 a (mem_sdiff.mp ha).1 (fun hab => hba hab.symm)
+              exact False.elim (hNoAdj hAdj.symm)
+          · have hxD : x ∈ D := mem_sdiff.mpr ⟨hxW,hxR⟩
+            exact False.elim (hNoLowD x hxD a ha hAdj.symm)
+    · exact Or.inr ⟨x,mem_sdiff.mpr ⟨hxJ,hxH⟩,hAdj⟩
+  exact ⟨J,r,hrR,hrBare,hJ,hLocal,hWidth,hRet,hrJ,hJLowCard,hDom⟩
+
+open Classical in
+theorem rank_eleven_all_old_grade_nine_six_probe_covers_three_lows_outside_selected_holders
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u d : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 6)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    (hu : u ∈ H) (hu9 : bareDegree G u = 9) (hu6 : spokes G H u = 6)
+    (hPure : ∀ x ∈ bareRow G u ∩ H, PureAt G x ∧ bareDegree G x = 9)
+    (hAllSix : ∀ x ∈ bareRow G u ∩ H, spokes G H x = 6)
+    (hd : d ∈ ((H \ bareRow G u).erase u) \ ((H \ bareRow G u).erase u).filter
+      (fun x => ∃ a ∈ bareRow G u \ H, OrdinaryPrivateAt G (bareRow G u) a x))
+    (hd9 : bareDegree G d = 9) (hd6 : spokes G H d = 6) :
+    ∃ (J : Finset (Fin 67)) (r : Fin 67),
+      G.IsIndepSet J ∧ OrdinaryLocal G J ∧
+      let A := bareRow G u
+      let L := A \ H
+      let R := ((H \ A).erase u).filter (fun x => ∃ a ∈ L, OrdinaryPrivateAt G A a x)
+      let T := L.filter (fun a => ∃ x ∈ J ∩ R, OrdinaryPrivateAt G A a x)
+      T.card ≤ 3 ∧
+      3 ≤ (L \ T).card ∧
+      ∀ a ∈ L \ T, ∃ z ∈ J \ H, G.Adj a z := by
+  let A := bareRow G u
+  let L := A \ H
+  let R := ((H \ A).erase u).filter (fun x => ∃ a ∈ L, OrdinaryPrivateAt G A a x)
+  obtain ⟨J,r,hrR,hrBare,hJ,hLocal,hWidth,hRet,hrJ,hJLowCard,hDom⟩ :=
+    rank_eleven_all_old_grade_nine_six_probe_dominates_center_lows
+      c hH hAlpha hSp hGrade hu hu9 hu6 hPure hAllSix hd hd9 hd6
+  let T := L.filter (fun a => ∃ x ∈ J ∩ R, OrdinaryPrivateAt G A a x)
+  have hProbeH : r ∈ H := by
+    have hrW : r ∈ (H \ A).erase u := (mem_filter.mp hrR).1
+    exact (mem_sdiff.mp (mem_erase.mp hrW).2).1
+  have hBcard : (bareRow G d ∩ H).card = 3 := by
+    have h := (ManyHigh.bare_row_cut (G := G) (H := H) d).1
+    change (bareRow G d ∩ H).card + spokes G H d = bareDegree G d at h
+    rw [hd6,hd9] at h
+    omega
+  have hRcontacts : bareContacts G R d = 1 := by
+    have h := rank_eleven_all_old_grade_nine_cut_holder_spoke_identity
+      c hH hAlpha hSp hGrade hu hu9 hu6 hPure hAllSix hd hd9
+    change bareContacts G R d + spokes G H d = 7 at h
+    rw [hd6] at h
+    omega
+  have hRfilterCard : (R.filter (Bare G d)).card = 1 := by
+    simpa [bareContacts] using hRcontacts
+  have hrFilt : r ∈ R.filter (Bare G d) := mem_filter.mpr ⟨hrR,hrBare⟩
+  have hJrow : bareRow G d ∩ H ⊆ J := hRet
+  have hExtraCard : ((J ∩ H) \ (bareRow G d ∩ H)).card = 2 := by
+    have hSub : bareRow G d ∩ H ⊆ J ∩ H := by
+      intro x hx
+      exact mem_inter.mpr ⟨hJrow hx,(mem_inter.mp hx).2⟩
+    have hSplit := card_sdiff_add_card_eq_card hSub
+    rw [hWidth,hBcard] at hSplit
+    omega
+  have hrB : r ∈ bareRow G d ∩ H := by
+    exact mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hrBare⟩,hProbeH⟩
+  have hrNotExtra : r ∉ (J ∩ H) \ (bareRow G d ∩ H) := by
+    intro hh
+    exact (mem_sdiff.mp hh).2 hrB
+  have hJRSsub : J ∩ R ⊆ insert r ((J ∩ H) \ (bareRow G d ∩ H)) := by
+    intro x hx
+    have hxJ : x ∈ J := (mem_inter.mp hx).1
+    have hxR : x ∈ R := (mem_inter.mp hx).2
+    have hxW : x ∈ (H \ A).erase u := (mem_filter.mp hxR).1
+    have hxH : x ∈ H := (mem_sdiff.mp (mem_erase.mp hxW).2).1
+    by_cases hxB : x ∈ bareRow G d ∩ H
+    · have hxFilt : x ∈ R.filter (Bare G d) := by
+        exact mem_filter.mpr ⟨hxR,(mem_filter.mp (mem_inter.mp hxB).1).2⟩
+      obtain ⟨y,hy⟩ := card_eq_one.mp hRfilterCard
+      have hyR : y = r := by
+        have : r ∈ ({y} : Finset (Fin 67)) := by simpa [hy] using hrFilt
+        have hEq : r = y := by
+          change r ∈ ({y} : Finset (Fin 67)) at this
+          exact mem_singleton.mp this
+        exact hEq.symm
+      have hxy : x = y := by
+        have : x ∈ ({y} : Finset (Fin 67)) := by simpa [hy] using hxFilt
+        simpa using this
+      rw [hxy,hyR]
+      exact mem_insert.mpr (Or.inl rfl)
+    · exact mem_insert.mpr (Or.inr (mem_sdiff.mpr
+        ⟨mem_inter.mpr ⟨hxJ,hxH⟩,hxB⟩))
+  have hJRcard : (J ∩ R).card ≤ 3 := by
+    have hsub := card_le_card hJRSsub
+    rw [card_insert_of_notMem hrNotExtra,hExtraCard] at hsub
+    omega
+  have hTcard : T.card ≤ 3 := by
+    let f : {a // a ∈ T} → Fin 67 := fun a =>
+      Classical.choose ((mem_filter.mp a.property).2)
+    have hfMap : ∀ a ∈ T.attach, f a ∈ J ∩ R := by
+      intro a ha
+      exact (Classical.choose_spec ((mem_filter.mp a.property).2)).1
+    have hfInj : Set.InjOn f (T.attach : Set {a // a ∈ T}) := by
+      intro a ha b hb hab
+      apply Subtype.ext
+      by_contra hne
+      have hfa := Classical.choose_spec ((mem_filter.mp a.property).2)
+      have hfb := Classical.choose_spec ((mem_filter.mp b.property).2)
+      have hPrivA : OrdinaryPrivateAt G A a.val (f a) := hfa.2
+      have hPrivB : OrdinaryPrivateAt G A b.val (f b) := hfb.2
+      have hbA : b.val ∈ A := (mem_sdiff.mp (mem_filter.mp b.property).1).1
+      have hNo : ¬ G.Adj (f a) b.val :=
+        hPrivA.2.2 b.val hbA (fun he => hne he.symm)
+      rw [← hab] at hPrivB
+      exact hNo hPrivB.2.1
+    have hInjCard := card_le_card_of_injOn f hfMap hfInj
+    rw [card_attach] at hInjCard
+    exact hInjCard.trans hJRcard
+  have hSCard : (A ∩ H).card = 3 := by
+    have h := (ManyHigh.bare_row_cut (G := G) (H := H) u).1
+    change (A ∩ H).card + spokes G H u = bareDegree G u at h
+    rw [hu6,hu9] at h
+    omega
+  have hLcard : L.card = 6 := by
+    have h := card_sdiff_add_card_inter A H
+    change L.card + (A ∩ H).card = A.card at h
+    have hA : A.card = 9 := (TwelveHighUpper.bare_row_card u).trans hu9
+    rw [hSCard,hA] at h
+    omega
+  have hTsub : T ⊆ L := filter_subset _ _
+  have hSplit := card_sdiff_add_card_eq_card hTsub
+  have hOutsideCount : 3 ≤ (L \ T).card := by
+    rw [hLcard] at hSplit
+    omega
+  have hOutsideCover : ∀ a ∈ L \ T, ∃ z ∈ J \ H, G.Adj a z := by
+    intro a ha
+    have haL : a ∈ L := (mem_sdiff.mp ha).1
+    have haNotT : a ∉ T := (mem_sdiff.mp ha).2
+    rcases hDom a haL with ⟨x,hx,b,hb,hpriv,hEq⟩ | hLow
+    · have hPrivA : OrdinaryPrivateAt G A a x := by simpa [hEq.symm] using hpriv
+      exact False.elim (haNotT (mem_filter.mpr ⟨haL,⟨x,hx,hPrivA⟩⟩))
+    · exact hLow
+  exact ⟨J,r,hJ,hLocal,hTcard,hOutsideCount,hOutsideCover⟩
+
+open Classical in
 theorem rank_eleven_all_old_at_least_two_grade_nine_cut_vertices
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)

@@ -344,8 +344,24 @@ theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_twelve_d
       (mem_sdiff.mpr ⟨mem_univ _, hv⟩)
     exact hTerm.trans hOne
   have hRawLower : 86 ≤ ∑ x ∈ J, bareDegree G x := by rw [hRaw]; omega
+  have hRawSplit : (∑ x ∈ J, bareDegree G x) =
+      (∑ x ∈ J \ H, bareDegree G x) + (∑ x ∈ S, bareDegree G x) := by
+    have hSplit := sum_sdiff (f := bareDegree G) (show S ⊆ J from inter_subset_left)
+    have hJS : J \ S = J \ H := by
+      ext x
+      simp [S, and_comm]
+    change (∑ x ∈ J \ S, bareDegree G x) + (∑ x ∈ S, bareDegree G x) = _ at hSplit
+    rw [hJS] at hSplit
+    exact hSplit.symm
+  have hRawBound : (∑ x ∈ J, bareDegree G x) ≤ 5 * (J \ H).card + 8 * S.card := by
+    rw [hRawSplit]
+    exact add_le_add hLowSum hHighSum
   have hSCard : S.card = 9 := by omega
-  have hHighLower : 71 ≤ ∑ x ∈ S, bareDegree G x := by omega
+  have hHighLower : 71 ≤ ∑ x ∈ S, bareDegree G x := by
+    rw [hRawSplit] at hRawLower
+    have hLow := hLowSum
+    rw [hSCard] at hCard
+    omega
   let K := X.filter (fun x => spokes G H x < 7)
   let Z := X.filter (fun x => bareDegree G x = 8 ∧ spokes G H x = 7)
   let R := X.filter (Bare G p)
@@ -415,7 +431,10 @@ theorem rank_twelve_no_eight_noA_z_four_width_eleven_four_spoke_V_local_twelve_d
   have hEightCard : (S.filter (fun x => bareDegree G x = 8)).card ≤ 7 := by
     calc
       _ ≤ ((K ∪ Z) ∪ {q}).card := card_le_card hGradeEightSubset
-      _ ≤ 6 + 1 := by simp [hEcard]
+      _ ≤ 6 + 1 := by
+        calc
+          _ ≤ (K ∪ Z).card + ({q} : Finset (Fin 67)).card := card_union_le _ _
+          _ = 6 + 1 := by simp [hEcard]
       _ = 7 := by omega
   have hHighUpper : (∑ x ∈ S, bareDegree G x) ≤ 7 * S.card + 7 := by
     calc
