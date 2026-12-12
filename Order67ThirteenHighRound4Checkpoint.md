@@ -225,3 +225,33 @@ isolated project-source rebuild continues through the independence-thirteen
 dependencies. The seven-A graph reduction has been checked conditional
 on its finite certificates, which are still being checked. The
 unconditional cutoff remains open.
+
+## Bare mixed edges and exceptional marks at count six
+
+- `rank_twelve_no_p_six_has_bare_mixed_edge` proves that a counterexample
+  with thirteen highs, ordinary independence twelve, exactly six
+  eight-spoke highs and no two-high-spoke hub has a bare edge from a
+  marked to an unmarked high. Its proof excludes the ordinarily isolated
+  grade-nine branch by counting one-anchor private holders at a genuine
+  eight-spoke row and crossing through a saturated swap.
+- `rank_twelve_no_p_six_two_isolates_mixed_impossible_round4` excludes
+  exactly two exceptional marks, meaning marks with zero high bare
+  neighbors, in that same setup with a bare mixed edge. The actual
+  width-seven terminals force two unmarked anchors in the first terminal
+  to be selected with a different active high in the second. The second
+  terminal has only two unmarked slots. The one- and zero-exception
+  profiles remain in progress.
+- At independence twelve, the no-eight and no-(9,7) width-eleven probe
+  with at most five selected (8,7) highs forces every degree-ten high to
+  have at most four low spokes. If there are exactly five selected (8,7)
+  highs and a four-spoke hub, the other omitted high has bare degree at
+  most nine.
+- At independence eleven in the matched all-old (9,6) cut, a grade-nine
+  five-spoke cut row either is ordinary-local with effective sum from 52
+  through 54 or grows to an actual local ten-set. The successor retains
+  at least four low spokes and at least three of its four high contacts.
+
+The cached aggregate passed 177 transitive axiom reports, limited to
+`propext`, `Classical.choice` and `Quot.sound`. The isolated
+project-source rebuild has reached the independence-thirteen mixed
+count-seven profiles. The unconditional cutoff remains open.

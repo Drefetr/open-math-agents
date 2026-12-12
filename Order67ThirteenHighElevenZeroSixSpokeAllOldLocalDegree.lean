@@ -1057,6 +1057,76 @@ theorem rank_eleven_all_old_grade_nine_five_cut_vertex_exact_contact_split
   exact ⟨hSContacts,hRContacts,by omega⟩
 
 open Classical in
+theorem rank_eleven_all_old_grade_nine_five_cut_vertex_nonlocal_probe
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u d : Fin 67}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hSp : ∀ x ∈ H, spokes G H x ≤ 6)
+    (hGrade : ∀ x ∈ H, bareDegree G x ≤ 9)
+    (hu : u ∈ H) (hu9 : bareDegree G u = 9) (hu6 : spokes G H u = 6)
+    (hPure : ∀ x ∈ bareRow G u ∩ H, PureAt G x ∧ bareDegree G x = 9)
+    (hAllSix : ∀ x ∈ bareRow G u ∩ H, spokes G H x = 6)
+    (hd : d ∈ ((H \ bareRow G u).erase u) \ ((H \ bareRow G u).erase u).filter
+      (fun x => ∃ a ∈ bareRow G u \ H, OrdinaryPrivateAt G (bareRow G u) a x))
+    (hd9 : bareDegree G d = 9) (hd5 : spokes G H d = 5)
+    (hNotLocal : ¬ OrdinaryLocal G (bareRow G d)) :
+    ∃ J : Finset (Fin 67), G.IsIndepSet J ∧ OrdinaryLocal G J ∧ J.card = 10 ∧
+      (J ∩ H).card ≤ 6 ∧ 4 ≤ bareContacts G (J \ H) d ∧
+      3 ≤ ((J ∩ H) ∩ (bareRow G d ∩ H)).card := by
+  let A := bareRow G d
+  have hdH : d ∈ H := by
+    have hdD : d ∈ ((H \ bareRow G u).erase u) \
+        (((H \ bareRow G u).erase u).filter
+          (fun x => ∃ a ∈ bareRow G u \ H, OrdinaryPrivateAt G (bareRow G u) a x)) := hd
+    have hdW : d ∈ (H \ bareRow G u).erase u := (mem_sdiff.mp hdD).1
+    exact (mem_sdiff.mp (mem_erase.mp hdW).2).1
+  have hAInd : G.IsIndepSet A := TwelveHighUpper.bare_row_independent d
+  have hACard : A.card = 9 := (TwelveHighUpper.bare_row_card d).trans hd9
+  have hAHigh : (A ∩ H).card = 4 := by
+    have hRow := (ManyHigh.bare_row_cut (G := G) (H := H) d).1
+    change (A ∩ H).card + spokes G H d = bareDegree G d at hRow
+    rw [hd5,hd9] at hRow
+    omega
+  have hLowCard : (A \ H).card = 5 := by
+    have hPart := card_sdiff_add_card_inter A H
+    omega
+  have hLowContacts : bareContacts G (A \ H) d = 5 := by
+    change ((A \ H).filter (Bare G d)).card = 5
+    rw [(filter_eq_self (s := A \ H)).mpr (fun x hx => (mem_filter.mp (mem_sdiff.mp hx).1).2),hLowCard]
+  have hDef : ∀ x ∈ H, bareDegree G x ≤ 9 + (6 - spokes G H x) := by
+    intro x hx
+    have hsp := hSp x hx
+    have hgr := hGrade x hx
+    omega
+  obtain ⟨J,hJ,hStep⟩ := exists_ordinary_enlargement_step hAInd hNotLocal
+  have hJCard : J.card = 10 := by rw [hStep.size,hACard]
+  have hRetainedLows := rank_eleven_six_spoke_retained_low_contacts
+    (G := G) (H := H) (u := d) 1 hStep.lost
+  have hLowJ : 4 ≤ bareContacts G (J \ H) d := by
+    rw [hLowContacts] at hRetainedLows
+    omega
+  have hdNotJ : d ∉ J := TwelveHighUpper.omitted_of_positive_low_contacts hJ
+    (by omega : 0 < bareContacts G (J \ H) d)
+  have hLocal := rank_eleven_six_spoke_ten_local_of_four_retained_lows
+    c hH hAlpha hSp hDef hdH hJ hJCard hLowJ
+  have hChain : EnlargementChain A J 1 := .step hStep.size hStep.lost (.refl J)
+  have hWidth := enlargement_chain_high_count (H := H) hChain
+  have hJWidth : (J ∩ H).card ≤ 6 := by rw [hAHigh] at hWidth; omega
+  have hOriginal := card_inter_add_card_sdiff (A ∩ H) J
+  have hLostHighSub : (A ∩ H) \ J ⊆ A \ J := by
+    intro x hx
+    exact mem_sdiff.mpr ⟨(mem_inter.mp (mem_sdiff.mp hx).1).1,(mem_sdiff.mp hx).2⟩
+  have hLostHigh : ((A ∩ H) \ J).card ≤ 1 := (card_le_card hLostHighSub).trans hStep.lost
+  have hKeepHigh : 3 ≤ ((A ∩ H) ∩ J).card := by
+    change ((A ∩ H) ∩ J).card + ((A ∩ H) \ J).card = (A ∩ H).card at hOriginal
+    rw [hAHigh] at hOriginal
+    omega
+  have hKeepHigh' : 3 ≤ ((J ∩ H) ∩ (A ∩ H)).card := by
+    have hEq : ((A ∩ H) ∩ J) = ((J ∩ H) ∩ (A ∩ H)) := by ext x; simp [and_assoc, and_left_comm, and_comm]
+    rw [← hEq]
+    exact hKeepHigh
+  exact ⟨J,hJ,hLocal,hJCard,hJWidth,hLowJ,hKeepHigh'⟩
+
+open Classical in
 theorem rank_eleven_all_old_at_least_two_grade_nine_cut_vertices
     {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)} {u : Fin 67}
     (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
