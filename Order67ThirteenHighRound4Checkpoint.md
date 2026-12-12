@@ -458,3 +458,56 @@ consumers remain proof obligations.
 This cached aggregate passed 272 transitive axiom reports, limited to
 `propext`, `Classical.choice` and `Quot.sound`. The full project-source
 rebuild and unconditional cutoff remain open.
+
+## Joint rank-ten graph bounds and the rank-twelve assembly
+
+`RankTenJoint.raw_joint_root`, `ordinary_joint_root` and
+`low_cost_bound_root` verify the three simultaneous charges on an
+actual ordinary-local independent set. They distinguish the root's
+retained bare contacts, retained ordinary contacts, and ordinary
+contacts to selected lows. The high-excess charge pays the baseline
+root contribution once. `rooted_weighted_scores` then combines the
+terms using a common grade at each selected high. It takes pointwise
+upper scores and the three root contact lower bounds. The ordinary
+degree and low-contact caps are proved from the ambient graph.
+
+`RankTenJoint.actual_mixed_probe` starts with a real bare row and an
+independent set of actual nonbare neighbours, with at least seven
+starting vertices in total. At independence ten it builds a genuine
+ordinary enlargement chain ending at order nine or ten. It identifies
+the retained high extras and proves their impurity, ordinary degree
+at least their bare grade plus two, and the high-width and retained
+contact bounds. `excluded_grade_of_no_bare_window` transfers a sound
+rejection of every actual bare-row window to exclusion of that grade.
+It takes that rejection as a premise. `exists_admissible_extension`
+checks the minimum-degree deletion rule for an actual triangle-free
+graph. The existing `triangle_free_atlas_coverage_step_of_minimum_degree`
+provides the outer cover induction once the per-insertion
+isomorphism checks are proved. The thirteen-vertex cover, iteration
+of the finite cap checks and complete rejection remain open.
+
+`RankTenJoint.nine_six_private_pair_geometry` checks that a nonadjacent
+pair of genuine ordinary private vertices at a bare `(9,6)` row must
+consist of two high vertices and replace a low anchor. The three
+retained highs and the pair have total grade at least 44, under the
+grade-nine upper bound at independence ten. The fibre caps and final
+private-count test are a separate graph proof in progress.
+
+At independence twelve, `gen03_marks_ordinary_isolated_and_rows_dominate`
+checks ordinary isolation and row domination from the explicit
+pointwise cap, with no `(10,8)` high. Under the same cap, four or five
+marks force every high to have grade at most ten.
+`AfterIsolation.goal_of_pointwise_and_two_marks` builds the actual
+consumer from the pointwise cap and a two-mark boundary exclusion.
+It applies the checked one-mark and three-or-more-mark arguments.
+Both input declarations are still under construction. Luna has
+checked the adjacent inactive `(10,7)` pair contradiction for two
+genuine order-twelve, width-seven endpoints. Terra has checked
+that the four retained old highs in the two-mark branch each
+have at least three private lows. The remaining outside probe
+contribution is being derived from the real graph.
+
+The cached aggregate `Mod.lean` passed 289 transitive axiom reports,
+with only `propext`, `Classical.choice` and `Quot.sound`. This run
+uses the pinned toolchain and the local project caches. The full
+isolated source rebuild and the unconditional cutoff remain open.
