@@ -219,4 +219,19 @@ theorem nine_six_requires_old_eight_with_degree_eleven (ctx : ManyHigh.Context G
     exact ⟨a,ha,haEq,by omega⟩
 
 #print axioms nine_six_requires_old_eight_with_degree_eleven
+
+theorem nine_six_requires_old_eight_with_adjusted_degree_eleven (ctx : ManyHigh.Context G H)
+    (hH : H.card = 13) (hAlpha : G.indepNum = 10)
+    (hTop : ∀ y ∈ H, bareDegree G y ≤ 9)
+    (hPure : ∀ y ∈ H, bareDegree G y = 9 → PureAt G y)
+    (hxH : x ∈ H) (hx9 : bareDegree G x = 9) (hx6 : spokes G H x = 6) :
+    ∃ a ∈ bareRow G x ∩ H, bareDegree G a = 8 ∧ 11 ≤ G.degree a - purity G a := by
+  obtain ⟨a,ha,ha8,hD⟩ := nine_six_requires_old_eight_with_degree_eleven ctx hH hAlpha hTop hPure hxH hx9 hx6
+  have hN : ¬ PureAt G a := by
+    intro hp
+    have he := ordinary_degree_eq_bare_of_pure hp
+    omega
+  exact ⟨a,ha,ha8,by simpa [purity,hN] using hD⟩
+
+#print axioms nine_six_requires_old_eight_with_adjusted_degree_eleven
 end Erdos151.Order67.RankTenJoint

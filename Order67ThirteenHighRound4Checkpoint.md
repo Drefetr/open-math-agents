@@ -582,3 +582,41 @@ remain open.
 
 The pinned cached aggregate passed 312 transitive axiom reports,
 with only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Original rank-twelve consumer and a checked mixed degree step
+
+`SevenSpokes.original_graph_pointwise_grade_spoke_cap` checks
+`b ≤ 9 + (7 − c)` at every high in the original rank-twelve graph.
+The hypotheses are `K₄`-freeness, exactly thirteen highs, no safe
+fourteen-set and independence twelve. The proof derives emptiness
+of the `(10,8)` population and the five-mark bound, then excludes
+the `(11,6)` and `(10,7)` equality cases on genuine endpoints.
+
+`AfterIsolation.two_marks_original_no_ten_six` closes the two-mark
+boundary with the explicit pointwise grade cap. Its proof derives
+the mark isolation and equality properties, constructs the actual
+old and outside probes and counts the disjoint private lows.
+`AfterIsolation.verified_goal`, `original_graph_after_isolation`
+and `original_graph_future_probe_bound` supply the pointwise cap
+and apply the boundary exclusions for all positive mark counts.
+The original graph then has ordinary isolated marks, each marked
+low row meets every high, and each high has `b ≤ 11`, with
+`b + c ≤ 15` whenever `b ≥ 10`. These structural restrictions are
+available for the remaining positive-mark contradiction. The
+zero-mark no-A grade-ten branches remain open.
+
+At rank ten, `RankTenJoint.mixed_window_of_actual_start` transfers
+weighted bounds of an actual mixed probe to a labelled high
+graph. It checks the eligibility of every retained high extra
+against grade-dependent degree caps.
+`degree_refinement_of_checked_mixed_interval` turns rejection of
+every longer mixed start in a finite interval into a new ordinary
+degree cap via checked triangle-free Ramsey bounds. The proof
+retains each actual grade and independent extra set until the
+test has rejected its entire interval. The mixed cap composition,
+full labelled catalogue cover and rejection of all relevant shapes
+remain separate proof obligations.
+
+The pinned cached aggregate passed 328 transitive axiom reports,
+with only `propext`, `Classical.choice` and `Quot.sound`. An isolated
+source rebuild of the full project closure is still running.
