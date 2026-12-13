@@ -1,3 +1,11 @@
+import Order67ThirteenHighWidthCutoff
+import Order67ThirteenHighElevenSlack
+import Order67ThirteenHighElevenSevenMissed
+import Order67ThirteenHighTenSelectedNineColumnTerra
+import Order67ThirteenHighElevenSlackConsequences
+import Order67Generalisation12ElementaryChildFloorLuna
+import Order67Generalisation12ChildHighCapLuna
+import Order67ThirteenHighTenGrade25RowsTerra
 import Order67ThirteenHighTenEqualityColumnsConsumeTerra
 import Order67ThirteenHighSixSpokeCutoff
 import Order67ThirteenHighTenExteriorFourColumnsTerra
@@ -4157,3 +4165,39 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.no_seven_grade_nine_filter
 #print axioms Erdos151.Order67.rank_eleven_six_spoke_maximum
 #print axioms Erdos151.Order67.rank_eleven_six_spoke_ten
+#print axioms Erdos151.Order67.Generalisation12.Luna.g12_child_order_ge_55_of_grade_cap10
+#print axioms Erdos151.Order67.Generalisation12.Luna.graph_edges_eq_forbidden_add_marked
+#print axioms Erdos151.Order67.Generalisation12.Luna.scaledPotential_100_31_eq_69_edges_add_31_forbidden
+#print axioms Erdos151.Order67.Generalisation12.Luna.scaledPotential_100_31_ge_69_edge_floor
+#print axioms Erdos151.Order67.Generalisation12.Luna.scaledPotential_100_31_eq_edges_forbidden_degree_sum
+#print axioms Erdos151.Order67.Generalisation12.Luna.scaledPotential_100_31_ge_joint_edge_and_forbidden_degree_floors
+#print axioms Erdos151.Order67.Generalisation12.Luna.g12_edge_thresholds_cover_listed_floors
+#print axioms Erdos151.Order67.Generalisation12.Luna.highCount_rootDeletion_le_sub_one
+#print axioms Erdos151.Order67.Generalisation12.Luna.high_root_child_has_high_cap12
+#print axioms Erdos151.Order67.RankTenJoint.grade_nine_thin_high_neighbours_large
+#print axioms Erdos151.Order67.FourHigh.row_subset
+#print axioms Erdos151.Order67.FourHigh.adjacent_complementary
+#print axioms Erdos151.Order67.FourHigh.complementary_degree_bounds
+#print axioms Erdos151.Order67.RankTenJoint.grade_nine_two_row_neighbours_impossible
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_selected_grade_nine_column
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_grade25_rows
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_high_excess_not_ten
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_exterior_nine
+#print axioms Erdos151.Order67.FourHigh.odd_overlap
+#print axioms Erdos151.Order67.FourHigh.five_high_overlap_floor
+#print axioms Erdos151.Order67.FourHigh.grade_of_thin
+#print axioms Erdos151.Order67.FourHigh.exclude_four_pattern
+#print axioms Erdos151.Order67.ElevenSlack.grade_budget
+#print axioms Erdos151.Order67.ElevenSlack.capacity
+#print axioms Erdos151.Order67.ElevenSlack.maximum_budget
+#print axioms Erdos151.Order67.ElevenSlack.ten_five_budget
+#print axioms Erdos151.Order67.ElevenSlack.cross_budget
+#print axioms Erdos151.Order67.ElevenSlack.maximum_cross_budget
+#print axioms Erdos151.Order67.ElevenSlack.tight_four
+#print axioms Erdos151.Order67.ElevenSlack.retained_cost
+#print axioms Erdos151.Order67.ElevenSlack.eleven_low_cap
+#print axioms Erdos151.Order67.ElevenSlack.ten_low_cap
+#print axioms Erdos151.Order67.rank_eleven_original_width_five
+#print axioms Erdos151.Order67.ElevenSlack.seven_missed
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_width
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_width
