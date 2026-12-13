@@ -1,4 +1,5 @@
 import Order67ThirteenHighNineGradeCutoff
+import Order67ThirteenHighTenNineThreeImpossible
 import Order67ThirteenHighTenFiveTwoBareTenTerra
 import Order67ThirteenHighTenNoFiveStrongRowOriginalTerra
 import Order67Generalisation12Q55ProfileCompressionLuna
@@ -4458,6 +4459,31 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.TenSlack.one_private_flag
 #print axioms Erdos151.Order67.TenSlack.actual_private_row
 #print axioms Erdos151.Order67.TenSlack.NineRow.two_swap
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_column
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_bound
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_private
+#print axioms Erdos151.Order67.TenSlack.NineRow.low_mate_bound
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_sum
+#print axioms Erdos151.Order67.TenSlack.NineRow.rich
+#print axioms Erdos151.Order67.TenSlack.NineRow.odd
+#print axioms Erdos151.Order67.TenSlack.NineRow.three_swap
+#print axioms Erdos151.Order67.TenSlack.NineRow.no_excess
+#print axioms Erdos151.Order67.TenSlack.NineRow.mark_spokes
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_loss
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_common
+#print axioms Erdos151.Order67.TenSlack.NineRow.mate_sparse
+#print axioms Erdos151.Order67.TenSlack.NineRow.low_clique
+#print axioms Erdos151.Order67.TenSlack.NineRow.shared
+#print axioms Erdos151.Order67.TenSlack.NineRow.no_high_triple
+#print axioms Erdos151.Order67.TenSlack.NineRow.slot_sum
+#print axioms Erdos151.Order67.TenSlack.NineRow.balance
+#print axioms Erdos151.Order67.TenSlack.NineRow.pair_pure
+#print axioms Erdos151.Order67.TenSlack.NineRow.other_high
+#print axioms Erdos151.Order67.TenSlack.NineRow.other_private
+#print axioms Erdos151.Order67.TenSlack.NineRow.other_low
+#print axioms Erdos151.Order67.TenSlack.NineRow.other_column
+#print axioms Erdos151.Order67.TenSlack.NineRow.impossible
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_nine_at_least_four
 #print axioms Erdos151.Order67.TenSlack.nine_grade_nine_width
 #print axioms Erdos151.Order67.TenSlack.five_second
 #print axioms Erdos151.Order67.TenSlack.five_pair_overlap

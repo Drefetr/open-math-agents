@@ -2,6 +2,20 @@
 
 ## Current checkpoint, 14 December 2026
 
+### Grade-nine three-contact rows eliminated
+
+The seventeen `Nine*` modules added after `c28c05f95` now compile with the pinned compiler, together with the already tracked `NineTwoSwap`. They give `NineRow.mate_column`, `mate_sum`, `rich`, `odd`, `three_swap`, `low_mate_bound`, `no_excess`, `mark_spokes`, `mate_loss`, `mate_sparse`, `low_clique`, `shared`, `no_high_triple`, `slot_sum`, `balance`, `pair_pure`, `other_column`, `NineRow.impossible` and the headline `rank_ten_original_nine_at_least_four`. In the original rank-ten counterexample every grade-nine vertex has at least four bare high contacts. This eliminates the three-contact grade-nine branch that `RankTenNineGrade` and `nine_three_endpoint` were built around, so the remaining grade-nine problem has four or more high contacts. `NineRow.impossible` is the contradiction for a nine-row of width five with three high contacts.
+
+The chain is imported through `Order67ThirteenHighTenNineThreeImpossible` in `Mod.lean`, and all 25 new declarations have direct `#print axioms` entries. The pinned incremental aggregate passed 3,614 named transitive reports. The changed-module audit checked 63,621 constants in all 3,129 changed modules since `5b657996`, with only `propext`, `Classical.choice` and `Quot.sound`. The expanded import check resolved 6,029 local sources. The two elaboration errors in `NineBalance` and `NineThreeImpossible` were repaired before this freeze.
+
+Commands used for this freeze were `round4-lead/recheck-mod.ps1`, `python -B round4-lead/verify-aggregate.py family14` and `python -B Order67ThirteenHighRound4ModuleAudit.py --include .local/order67-thirteen-high/generalisation10-lead/family14-modules.txt --output-dir .local/order67-thirteen-high/generalisation10-lead/family14-all-constants`. The first two script paths are relative to `.local/order67-thirteen-high`.
+
+### After c28c05f95, retained grade-nine probe
+
+Remote HEAD verified against the local commit. New direct checks in TenSlack give `NineRow.mate_column`, `NineRow.mate_sum`, `NineRow.rich`, `NineRow.odd`, `NineRow.three_swap`, `NineRow.low_mate_bound`. For an independent ten J of width five retaining eight contacts of an exterior high x with d=3, under the grade-nine ceiling and the established row bounds, the five highs have grade sum exactly 44. Four have grade nine and the other has grade eight, at least seven ordinary low neighbours, and one, three or five bare high neighbours. Their total U of ordinary low contacts is 31 or 32. If S is their total low spoke count, 64+S≤3U. The three-contact root now has a sharply restricted enlargement.
+
+Next use D equal to 20 minus the sum of the five high mate counts. Each mate is an exterior low with a bare selected high and one other selected contact. Each selected low i with a private neighbour has independent mates. Two nonadjacent mates at i force both directed slots between their distinct bare high anchors to be absent, by the checked three-swap. Thus three independent mates cost six slots. With D≤5 this bounds mates at i by two if there is a private neighbour and by four otherwise. The retained grade sum 44 leaves no bare excess elsewhere, so the improved spoke estimate should give S≤20+2(U−28)−D. Since S≥27, this forces U=32, D≤1 and the unique grade-eight neighbour to have eight ordinary low contacts. Analysis of that last equality is in progress. The three-contact local nine endpoint is closed by the preceding section; the larger-contact endpoints are separate open routes.
+
 ### Audited grade-ten exclusion at independence ten
 
 The pinned incremental aggregate passed 3,589 named transitive reports. The changed-module audit passed for 63,491 constants in all 3,112 changed modules since `5b657996`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. The expanded import check resolved 6,012 local sources. The two lower-rank contradictions are still needed and the clean build remains separate.
