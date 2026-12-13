@@ -46,6 +46,13 @@ source_dirs = [
     *sorted((build / "far26-sources").glob("**/")),
     *sorted({(root / path).parent for path in replays if path}),
 ]
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def is_project_source(name):
+    suffix = Path(*name.split(".")).with_suffix(".lean")
+    return any((directory / suffix).is_file() for directory in source_dirs)
+
 imports = {}
 pending = ["Mod", *targets]
 while pending:
@@ -56,7 +63,11 @@ while pending:
     path = next((directory / suffix for directory in source_dirs if (directory / suffix).is_file()), None)
     if path is None:
         raise SystemExit(f"Missing project source for {module}")
-    dependencies = re.findall(r"(?m)^(?:public )?import\s+(Order67[\w.]*)\b", path.read_text("utf-8-sig"))
+    names = re.findall(r"(?m)^(?:public )?import\s+([\w.]+)\b", path.read_text("utf-8-sig"))
+    dependencies = [
+        name for name in names
+        if name.startswith("Order67") or is_project_source(name)
+    ]
     imports[module] = dependencies
     pending.extend(dependencies)
 try:

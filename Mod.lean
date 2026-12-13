@@ -1,3 +1,9 @@
+import Order67ThirteenHighNoncolourableCutoff
+import Order67ThirteenHighTwelveSuppliedDrop108Impossible
+import Order67ThirteenHighTenExteriorHistogramSum
+import Order67Generalisation13DefectAccounts
+import Order67Generalisation13PoolCapacity
+import Order67ThirteenHighTenExteriorPivotEndpoint
 import Order67ThirteenHighDominatedRootCutoff
 import Order67Generalisation12Population
 import Order67ThirteenHighTenExteriorHistogramCoverage
@@ -3670,3 +3676,80 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.original_counterexample_ordinary_bounds
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_dominated_root
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_dominated_root
+#print axioms Erdos151.Order67.TriangleFloor.degree_inequality
+#print axioms Erdos151.Order67.TriangleFloor.has_pair_of_degree
+#print axioms Erdos151.Order67.G14.ordinary_degree_split
+#print axioms Erdos151.Order67.G14.colourable_degree_floor
+#print axioms Erdos151.Order67.TriangleFloor.rank_1_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_2_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_3_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_4_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_5_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_6_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_7_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_8_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_9_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_10_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_11_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_12_verified
+#print axioms Erdos151.Order67.TriangleFloor.rank_13_verified
+#print axioms Erdos151.Order67.TriangleFloor.elementary_lookups
+#print axioms Erdos151.Order67.EightExterior.histogram_dot
+#print axioms Erdos151.Order67.EightExterior.eight_grade_twenty_six_impossible
+#print axioms Erdos151.Order67.TriangleFloor.rank_covers
+#print axioms Erdos151.Order67.TriangleFloor.verified_row_bound
+#print axioms Erdos151.Order67.TriangleFloor.rank_valid_row
+#print axioms Erdos151.Order67.G13.pool_degree_defects
+#print axioms Erdos151.Order67.G13.lower_of_defect_accounts
+#print axioms Erdos151.Order67.G13.degree_thirteen_dominating_contacts_lower
+#print axioms Erdos151.Order67.G13.capacity_of_meeting_pool
+#print axioms Erdos151.Order67.G13.contact_deficit_partition
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_7936
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_7680
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_7424
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_7168
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_6912
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_6656
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_6400
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_6144
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_5888
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_5632
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_5376
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_5120
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_4864
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_4608
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_4352
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_4096
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_3840
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_3584
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_3328
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_3072
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_2816
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_2560
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_2304
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_2048
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_1792
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_1536
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_1280
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_1024
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_768
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_512
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_256
+#print axioms Erdos151.Order67.RankTwelveProfile.drop_108_0
+#print axioms Erdos151.Order67.RankTwelveProfile.all_profile108_drop_rows
+#print axioms Erdos151.Order67.TriangleFloor.degree_bounds
+#print axioms Erdos151.Order67.TriangleFloor.physical_degree_deletion
+#print axioms Erdos151.Order67.TriangleFloor.elementary_triangle_floors
+#print axioms Erdos151.Order67.TriangleFloor.triangle_free_order_sixty_seven_edges_ge_318
+#print axioms Erdos151.Order67.G14.noncolourable_of_grade_at_most_ten
+#print axioms Erdos151.Order67.G14.rank_ten_eleven_original_noncolourable
+#print axioms Erdos151.Order67.G13.outside_card
+#print axioms Erdos151.Order67.G13.degree_thirteen_dominates
+#print axioms Erdos151.Order67.G13.degree_thirteen_eight_low_impossible
+#print axioms Erdos151.Order67.G13.rank_twelve_dominated_degree_at_most_twelve
+#print axioms Erdos151.Order67.RankTenJoint.exterior_nine_start
+#print axioms Erdos151.Order67.RankTenJoint.at_most_two_contact_nine_start_terminal
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_pivot_endpoint
+#print axioms Erdos151.Order67.RankTwelveProfile.rank_twelve_original_supplied_108_impossible
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_noncolourable
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_noncolourable
