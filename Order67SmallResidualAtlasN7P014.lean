@@ -1,0 +1,20 @@
+import Order67SmallResidualAtlasData
+namespace Erdos151.Order67.ResidualAtlas
+set_option maxRecDepth 64000
+set_option maxHeartbeats 0
+private def dat14_0 : Array Nat := #[1081, 14943667377321782345972, 1193, 2825392758815976030516, 1113, 5325464761023894028596, 1353, 4936932186424111464876, 1081, 7834183674459644920116, 1193, 7298655719082801430956, 1673, 7444027692893298885636, 1673, 16704869679747291087996, 1081, 10351549499236917281076, 1353, 9658247078815518098436, 1113, 9807950952590463828396, 1353, 16861124179946038756476, 1081, 250, 1801, 250, 1801, 250, 1801, 59]
+private theorem r14_0 : insertionInterval 7 (reps7[14]?.getD #[]) reps8 0 32 :=
+  interval_of_certificate 7 _ _ 0 dat14_0 (by decide +kernel)
+private def dat14_32 : Array Nat := #[1081, 12721377400162540945716, 1193, 12020004388477437412356, 1113, 378, 1673, 378, 1081, 12316705754087766458796, 1193, 17017919112043352425596, 1673, 378, 1673, 59, 1081, 12464347119934877238276, 1424, 1424, 1113, 378, 1424, 59, 1081, 250, 1424, 59, 250, 59, 59, 59]
+private theorem r14_32 : insertionInterval 7 (reps7[14]?.getD #[]) reps8 32 64 :=
+  interval_of_certificate 7 _ _ 32 dat14_32 (by decide +kernel)
+private def dat14_64 : Array Nat := #[1081, 14943667377321782346036, 1193, 698, 1113, 14529299622049147323396, 1353, 698, 1081, 14677413865858672428036, 1193, 698, 1632, 1632, 1632, 59, 1081, 14824920123716820042156, 1353, 698, 1113, 17175254476152920671356, 1353, 59, 1081, 250, 250, 59, 1632, 59, 59, 59]
+private theorem r14_64 : insertionInterval 7 (reps7[14]?.getD #[]) reps8 64 96 :=
+  interval_of_certificate 7 _ _ 64 dat14_64 (by decide +kernel)
+private def dat14_96 : Array Nat := #[1081, 14971951392555432706476, 1193, 698, 1113, 378, 378, 59, 1081, 17323368719966456579196, 1193, 59, 1632, 59, 59, 59, 1081, 17462261843569226581116, 1424, 59, 1113, 59, 59, 59, 1081, 59, 59, 59, 59, 59, 59, 59]
+private theorem r14_96 : insertionInterval 7 (reps7[14]?.getD #[]) reps8 96 128 :=
+  interval_of_certificate 7 _ _ 96 dat14_96 (by decide +kernel)
+private theorem p14 : familyInterval 7 reps7 reps8 14 15 := singleton_family (join_interval (join_interval r14_0 r14_32) (join_interval r14_64 r14_96))
+theorem residual_extension_7_14 : familyInterval 7 reps7 reps8 14 15 := p14
+#print axioms residual_extension_7_14
+end Erdos151.Order67.ResidualAtlas

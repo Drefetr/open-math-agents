@@ -1,0 +1,28 @@
+import Order67SmallResidualAtlasN6P000
+import Order67SmallResidualAtlasN6P003
+import Order67SmallResidualAtlasN6P006
+import Order67SmallResidualAtlasN6P009
+import Order67SmallResidualAtlasN6P012
+import Order67SmallResidualAtlasN6P015
+import Order67SmallResidualAtlasN6P018
+import Order67SmallResidualAtlasN6P021
+import Order67SmallResidualAtlasN6P024
+import Order67SmallResidualAtlasN6P027
+import Order67SmallResidualAtlasN6P030
+import Order67SmallResidualAtlasN6P033
+import Order67SmallResidualAtlasN6P036
+import Order67SmallResidualAtlasN6P039
+import Order67SmallResidualAtlasN6P042
+import Order67SmallResidualAtlasN6P045
+import Order67SmallResidualAtlasN6P048
+import Order67SmallResidualAtlasN6P051
+import Order67SmallResidualAtlasN6P054
+import Order67SmallResidualAtlasN6P057
+import Order67SmallResidualAtlasN6P060
+import Order67SmallResidualAtlasN6P063
+import Order67SmallResidualAtlasN6P066
+import Order67SmallResidualAtlasN6P069
+namespace Erdos151.Order67.ResidualAtlas
+theorem residual_level_6_all : familyInterval 6 reps6 reps7 0 reps6.size := (join_family (join_family (join_family (join_family residual_extension_6_0 (join_family residual_extension_6_3 residual_extension_6_6)) (join_family residual_extension_6_9 (join_family residual_extension_6_12 residual_extension_6_15))) (join_family (join_family residual_extension_6_18 (join_family residual_extension_6_21 residual_extension_6_24)) (join_family residual_extension_6_27 (join_family residual_extension_6_30 residual_extension_6_33)))) (join_family (join_family (join_family residual_extension_6_36 (join_family residual_extension_6_39 residual_extension_6_42)) (join_family residual_extension_6_45 (join_family residual_extension_6_48 residual_extension_6_51))) (join_family (join_family residual_extension_6_54 (join_family residual_extension_6_57 residual_extension_6_60)) (join_family residual_extension_6_63 (join_family residual_extension_6_66 residual_extension_6_69)))))
+#print axioms residual_level_6_all
+end Erdos151.Order67.ResidualAtlas
