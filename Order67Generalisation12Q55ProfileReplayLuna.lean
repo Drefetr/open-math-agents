@@ -9,14 +9,14 @@ namespace Erdos151.Order67.Generalisation12.Luna
 open Finset
 open scoped BigOperators
 
-private structure Q55LinkProfile where
+structure Q55LinkProfile where
   h : Nat
   den : Nat
   cost : Nat
   weights : List Nat
   deriving DecidableEq, Repr
 
-private def q55CertifiedProfiles : List Q55LinkProfile := [
+def q55CertifiedProfiles : List Q55LinkProfile := [
   { h := 2, den := 2, cost := 0, weights := [0, 2] },
   { h := 3, den := 2, cost := 0, weights := [0, 1, 1] },
   { h := 4, den := 2, cost := 0, weights := [0, 0, 2] },

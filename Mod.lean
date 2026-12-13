@@ -1,3 +1,12 @@
+import Order67ThirteenHighNineGradeCutoff
+import Order67ThirteenHighTenFiveTwoBareTenTerra
+import Order67ThirteenHighTenNoFiveStrongRowOriginalTerra
+import Order67Generalisation12Q55ProfileCompressionLuna
+import Order67Generalisation12Q55CoverageStepLuna
+import Order67ThirteenHighTenGeneralSlack
+import Order67ThirteenHighTenMaxNineLocalNineTerra
+import Order67ThirteenHighTenNineMixedCap
+import Order67ThirteenHighTenNineTwoSwap
 import Order67ThirteenHighNeighbourProfilesCutoff
 import Order67ThirteenHighTenSixProfile
 import Order67ThirteenHighElevenAllNineNoLeafMantelLuna
@@ -4385,3 +4394,93 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.rank_ten_original_neighbour_profiles
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_neighbour_profiles
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_neighbour_profiles
+#print axioms Erdos151.Order67.Generalisation12.Luna.added_completion_edge_inside_root_link
+#print axioms Erdos151.Order67.Generalisation12.Luna.completion_agrees_off_root_link
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_link_independent_of_triangle_free
+#print axioms Erdos151.Order67.Generalisation12.Luna.exists_maximal_triangle_free_extension
+#print axioms Erdos151.Order67.Generalisation12.Luna.exists_maximal_triangle_free_rows_extension
+#print axioms Erdos151.Order67.Generalisation12.Luna.rootSplitEquiv
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_insertion_iso_of_completion
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_insertion_congr
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_insertion_replace_completion
+#print axioms Erdos151.Order67.Generalisation12.Luna.maximal_graph_covered_by_root_completion
+#print axioms Erdos151.Order67.TenSlack.private_scalar
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_00_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_01_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_02_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_03_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_04_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_05_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_06_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_07_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_08_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_09_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_10_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_11_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_12_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_chunk_13_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_distributions_marginals_and_graphs_checked
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_raw_profiles_are_in_the_468_table
+#print axioms Erdos151.Order67.Generalisation12.Luna.q55_each_of_the_468_profiles_has_a_raw_link
+#print axioms Erdos151.Order67.RankTenJoint.five_high_two_low_swap_impossible
+#print axioms Erdos151.Order67.RankTenJoint.five_high_shared_anchor_pair_impossible
+#print axioms Erdos151.Order67.RankTenJoint.five_high_two_bare_lows_at_most_ten
+#print axioms Erdos151.Order67.RankTenJoint.five_high_anchor_other_high_at_most_four
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_high_seven_two_weight_row
+#print axioms Erdos151.Order67.RankTenJoint.nine_four_many_low_forces_five_ten
+#print axioms Erdos151.Order67.RankTenJoint.four_contact_rich_forces_five_ten
+#print axioms Erdos151.Order67.RankTenJoint.no_five_ten_strong_high_row
+#print axioms Erdos151.Order67.TenSlack.five_grade_ten_low_equality_profile
+#print axioms Erdos151.Order67.RankTenJoint.max_nine_local_nine_bonus_le_eighteen
+#print axioms Erdos151.Order67.RankTenJoint.original_no_five_ten_strong_high_row
+#print axioms Erdos151.Order67.TenSlack.retained_grade_cost
+#print axioms Erdos151.Order67.TenSlack.replace_private_high
+#print axioms Erdos151.Order67.TenSlack.private_high_cost
+#print axioms Erdos151.Order67.TenSlack.private_pair_cost
+#print axioms Erdos151.Order67.TenSlack.four_retained_high
+#print axioms Erdos151.Order67.TenSlack.four_nine_tens
+#print axioms Erdos151.Order67.TenSlack.mem_private_lows
+#print axioms Erdos151.Order67.TenSlack.fibre_cap
+#print axioms Erdos151.Order67.TenSlack.fibre_two_extra
+#print axioms Erdos151.Order67.TenSlack.two_fibres_exchange
+#print axioms Erdos151.Order67.TenSlack.nine_three_endpoint
+#print axioms Erdos151.Order67.TenSlack.nine_three_no_private
+#print axioms Erdos151.Order67.RankTenJoint.seven_pivot_high_excess_le_eight
+#print axioms Erdos151.Order67.TenSlack.five_overlap
+#print axioms Erdos151.Order67.TenSlack.adjacent_disjoint_high
+#print axioms Erdos151.Order67.TenSlack.private_choice
+#print axioms Erdos151.Order67.TenSlack.mixed_swap
+#print axioms Erdos151.Order67.TenSlack.four_nine_seed_saturates
+#print axioms Erdos151.Order67.TenSlack.fibre_surplus
+#print axioms Erdos151.Order67.TenSlack.general_slack
+#print axioms Erdos151.Order67.TenSlack.fibre_coverage
+#print axioms Erdos151.Order67.TenSlack.high_fibre_coverage
+#print axioms Erdos151.Order67.TenSlack.one_private_flag
+#print axioms Erdos151.Order67.TenSlack.actual_private_row
+#print axioms Erdos151.Order67.TenSlack.NineRow.two_swap
+#print axioms Erdos151.Order67.TenSlack.nine_grade_nine_width
+#print axioms Erdos151.Order67.TenSlack.five_second
+#print axioms Erdos151.Order67.TenSlack.five_pair_overlap
+#print axioms Erdos151.Order67.TenSlack.five_no_triple
+#print axioms Erdos151.Order67.RankTenJoint.four_plus_eight_exterior_degree_le_four
+#print axioms Erdos151.Order67.TenSlack.no_six_five_five
+#print axioms Erdos151.Order67.TenSlack.five_costly
+#print axioms Erdos151.Order67.TenSlack.mixed_double
+#print axioms Erdos151.Order67.TenSlack.nine_mixed_cap
+#print axioms Erdos151.Order67.TenSlack.nine_mixed_common_private
+#print axioms Erdos151.Order67.RankTenJoint.four_plus_eight_original_exterior_degree_le_four
+#print axioms Erdos151.Order67.TenSlack.private_degree_budget
+#print axioms Erdos151.Order67.TenSlack.six_five_equality
+#print axioms Erdos151.Order67.TenSlack.five_strict_coverage
+#print axioms Erdos151.Order67.TenSlack.five_spoke_injection
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_nine_low_cap
+#print axioms Erdos151.Order67.TenSlack.private_contradiction
+#print axioms Erdos151.Order67.TenSlack.five_only_five
+#print axioms Erdos151.Order67.TenSlack.five_cycle_profile
+#print axioms Erdos151.Order67.TenSlack.rank_ten_from_no_five
+#print axioms Erdos151.Order67.TenSlack.five_cycle_impossible
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_no_five
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_no_grade_ten
+#print axioms Erdos151.Order67.rank_ten_original_nine_grade
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_nine_grade
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_nine_grade
