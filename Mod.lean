@@ -1,3 +1,14 @@
+import Order67ThirteenHighTwelveDiscard122Original
+import Order67ThirteenHighTwelveDiscard122RefinementsOriginal
+import Order67ThirteenHighTenEightNeighbourFourContactGrades
+import Order67OrdinaryMissedSetTransfer
+import Order67Generalisation10ScalarThirteen
+import Order67ThirteenHighTwelveHighMaximumMask
+import Order67ThirteenHighOrdinaryWidthCoverage
+import Order67EightVertexSafeFive
+import Order67OrdinaryMissedSetRecursion
+import Order67ElevenRankOrdinaryMissedBounds
+import Order67ThirteenHighCertifiedDiscardCutoff
 import Order67ThirteenHighMarkedDiscardCutoff
 import Order67ThirteenHighElevenFiniteRootedRowCuts
 import Order67ThirteenHighTwelveTwoMarkTenCapacity
@@ -2847,3 +2858,69 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.rank_twelve_original_marked_discard_cuts
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_marked_discard
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_marked_discard
+#print axioms Erdos151.Order67.Scalar.allPairs_inequality
+#print axioms Erdos151.Order67.Scalar.hasPair_of_witness
+#print axioms Erdos151.Order67.Scalar.rank_1_verified
+#print axioms Erdos151.Order67.Scalar.rank_2_verified
+#print axioms Erdos151.Order67.Scalar.rank_3_verified
+#print axioms Erdos151.Order67.Scalar.rank_4_verified
+#print axioms Erdos151.Order67.Scalar.rank_5_verified
+#print axioms Erdos151.Order67.Scalar.rank_6_verified
+#print axioms Erdos151.Order67.Scalar.rank_7_verified
+#print axioms Erdos151.Order67.Scalar.rank_8_verified
+#print axioms Erdos151.Order67.Scalar.rank_9_verified
+#print axioms Erdos151.Order67.Scalar.rank_10_verified
+#print axioms Erdos151.Order67.Scalar.rank_11_verified
+#print axioms Erdos151.Order67.Scalar.rank_12_verified
+#print axioms Erdos151.Order67.Scalar.rank_13_verified
+#print axioms Erdos151.Order67.Scalar.final_lookup
+#print axioms Erdos151.Order67.Scalar.verified_row_bound
+#print axioms Erdos151.Order67.Scalar.rank_valid_row
+#print axioms Erdos151.Order67.Scalar.rank_covers
+#print axioms Erdos151.Order67.Scalar.scalar_through_thirteen
+#print axioms Erdos151.Order67.ordinary_missed_set_of_residual_exclusion
+#print axioms Erdos151.Order67.ordinary_missed_set_le_eight_of_rank_gap_two
+#print axioms Erdos151.Order67.low_ordinary_coverage_of_missed_bound
+#print axioms Erdos151.Order67.residual_order_cap_of_first_exclusion
+#print axioms Erdos151.Order67.residual_order_degree_interval
+#print axioms Erdos151.Order67.residual_order_cap_step
+#print axioms Erdos151.Order67.residual_order_cap_odd_step
+#print axioms Erdos151.Order67.eight_vertices_independence_two_safe_five
+#print axioms Erdos151.Order67.rank_eleven_nine_independent_missed_at_most_seven
+#print axioms Erdos151.Order67.residual_cap_two_four_seven
+#print axioms Erdos151.Order67.residual_cap_three_five_twelve
+#print axioms Erdos151.Order67.residual_cap_four_six_nineteen
+#print axioms Erdos151.Order67.residual_cap_five_seven_twenty_six
+#print axioms Erdos151.Order67.residual_cap_six_eight_thirty_five
+#print axioms Erdos151.Order67.rank_eleven_original_ordinary_missed_bounds
+#print axioms Erdos151.Order67.RankTwelveSupport.high_maximum_block_sound
+#print axioms Erdos151.Order67.RankTwelveSupport.high_maximum_interval_join
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_7936
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_7680
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_7424
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_7168
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_6912
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_6656
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_6400
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_6144
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_5888
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_5632
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_5376
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_5120
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_4864
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_4608
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_4352
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_4096
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_3840
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_3584
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_122_from_3328
+#print axioms Erdos151.Order67.RankTwelveProfile.profile_122_discard_scan
+#print axioms Erdos151.Order67.original_high_support_two_below_ordinary_coverage
+#print axioms Erdos151.Order67.rank_ten_original_eight_high_pivot_ordinary_coverage
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_top_score_four_contact_grades
+#print axioms Erdos151.Order67.RankTwelveProfile.original_supplied_123_via_122_impossible
+#print axioms Erdos151.Order67.RankTwelveProfile.original_supplied_124_via_122_impossible
+#print axioms Erdos151.Order67.RankTwelveProfile.original_supplied_discard_122_impossible
+#print axioms Erdos151.Order67.rank_twelve_original_certified_discard_cuts
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_certified_discard
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_certified_discard
