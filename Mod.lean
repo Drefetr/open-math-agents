@@ -1,3 +1,27 @@
+import Order67ThirteenHighTenEqualityColumnsConsumeTerra
+import Order67ThirteenHighSixSpokeCutoff
+import Order67ThirteenHighTenExteriorFourColumnsTerra
+import Order67ThirteenHighTenExteriorSelectedColumnTerra
+import Order67ThirteenHighTenPivotChargesRetainTerra
+import Order67ThirteenHighTenEqualityChargesTerra
+import Order67ThirteenHighSaturatedCutoff
+import Order67Generalisation13SwapPhysical
+import Order67Generalisation13SwapLabels
+import Order67ThirteenHighTenEqualityColumnsVerifiedTerra
+import Order67ThirteenHighTenPivotThreeGradeShapesTerra
+import Order67ThirteenHighTenSelectedColumnOverloadTerra
+import Order67ThirteenHighTenEqualityOriginal
+import Order67Generalisation13SevenAnchors
+import Order67Generalisation12AggregateLuna
+import Order67ThirteenHighElevenSixHubC4CommonTerminalLuna
+import Order67ThirteenHighElevenSixHubP3PairShapeLuna
+import Order67ThirteenHighElevenSixSpokeConsequences
+import Order67Generalisation13SwapContradiction
+import Order67Generalisation13SwapRepresented
+import Order67Generalisation12PhysicalBridgeLuna
+import Order67Generalisation13SwapMissing
+import Order67Generalisation13SwapClean
+import Order67Generalisation13SwapExchange
 import Order67ThirteenHighCriticalContactsCutoff
 import Order67Generalisation14SixtyOne
 import Order67Generalisation12LinkLedger
@@ -4042,3 +4066,94 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.original_critical_contact_cuts
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_critical_contacts
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_critical_contacts
+#print axioms Erdos151.Order67.EightExterior.terminal_eight_structure
+#print axioms Erdos151.Order67.EightExterior.absent_pivot_score
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_2_3
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_2_2
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_2_1
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_2_0
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_1_3
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_1_2
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_1_1
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.block_1_0
+#print axioms Erdos151.Order67.saturated_counterexample
+#print axioms Erdos151.Order67.EightExterior.equality_rows
+#print axioms Erdos151.Order67.Generalisation12.Luna.sum_neighbor_deficit_eq_degree_weighted_sum
+#print axioms Erdos151.Order67.Generalisation12.Luna.sum_scaled_degree_deficit_eq_twice_potential
+#print axioms Erdos151.Order67.Generalisation12.Luna.sum_g12_root_score200_nonneg
+#print axioms Erdos151.Order67.Generalisation12.Luna.actual_link_same_retained_profile
+#print axioms Erdos151.Order67.Generalisation12.Luna.actual_link_child_same_retained_profile
+#print axioms Erdos151.Order67.Generalisation12.Luna.compact_joint_link_term_of_actual_child
+#print axioms Erdos151.Order67.Generalisation12.Luna.sum_g12_root_score200_nonneg_of_actual_root_data
+#print axioms Erdos151.Order67.rank_eleven_exact_six_c4_fiber_common_terminal_luna
+#print axioms Erdos151.Order67.six_vertex_degree_one_two_independent_four_shape_luna
+#print axioms Erdos151.Order67.rank_eleven_exact_six_c3_exception_p3_pair_shape_luna
+#print axioms Erdos151.Order67.RankTenJoint.grade_ten_selected_column_overload
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_selected_grade_ten_column
+#print axioms Erdos151.Order67.G13.Swap.Basis.at_anchor
+#print axioms Erdos151.Order67.G13.Swap.Root.anchor_bounds
+#print axioms Erdos151.Order67.G13.Swap.census
+#print axioms Erdos151.Order67.G13.physical_anchor_degree_budget
+#print axioms Erdos151.Order67.G13.near_equality_accounts
+#print axioms Erdos151.Order67.G13.near_equality_private_pool
+#print axioms Erdos151.Order67.G13.Swap.private_misses
+#print axioms Erdos151.Order67.G13.Swap.Basis.exchange_basis
+#print axioms Erdos151.Order67.G13.Swap.score_after_exchange
+#print axioms Erdos151.Order67.G13.Swap.labels_cover
+#print axioms Erdos151.Order67.G13.Swap.clean_anchor
+#print axioms Erdos151.Order67.G13.Swap.fibre_base_extensions
+#print axioms Erdos151.Order67.G13.Swap.fibre_card_le_two
+#print axioms Erdos151.Order67.G13.Swap.fibre_nonbare_has_common_S_neighbor
+#print axioms Erdos151.Order67.G13.Swap.fibre_card_le_inner
+#print axioms Erdos151.Order67.RankTenJoint.three_vertices_sort_by_grade
+#print axioms Erdos151.Order67.RankTenJoint.sorted_three_grade_shapes
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.selected_block_true
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.column_witness_false
+#print axioms Erdos151.Order67.G13.Swap.missed_avoids
+#print axioms Erdos151.Order67.G13.Swap.exchange_labels
+#print axioms Erdos151.Order67.RankTenJoint.EqualityColumns.four_columns_impossible
+#print axioms Erdos151.Order67.G13.Swap.private_forces_gap
+#print axioms Erdos151.Order67.G13.Swap.private_touches_private
+#print axioms Erdos151.Order67.G13.Swap.not_full
+#print axioms Erdos151.Order67.G13.Swap.strict_shared
+#print axioms Erdos151.Order67.G13.Swap.group_unique
+#print axioms Erdos151.Order67.G13.saturated_missing_contact_gain
+#print axioms Erdos151.Order67.G13.marked_contact_budget
+#print axioms Erdos151.Order67.G13.saturated_missing_marked_deficit
+#print axioms Erdos151.Order67.G13.saturated_missing_spokes_and_marks
+#print axioms Erdos151.Order67.G13.saturated_seven_dominates
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_pivot_two_charges_retain
+#print axioms Erdos151.Order67.G13.Swap.gap_exists
+#print axioms Erdos151.Order67.G13.Swap.gap_unique
+#print axioms Erdos151.Order67.G13.Swap.private_at_gap
+#print axioms Erdos151.Order67.G13.Swap.get_private
+#print axioms Erdos151.Order67.G13.Swap.bare_of_avoids
+#print axioms Erdos151.Order67.G13.Swap.only_one_avoids
+#print axioms Erdos151.Order67.G13.Swap.some_avoids
+#print axioms Erdos151.Order67.G13.Swap.swap_contradiction
+#print axioms Erdos151.Order67.G13.seven_spoke_repairs
+#print axioms Erdos151.Order67.G13.original_nine_seven_repairs
+#print axioms Erdos151.Order67.G13.Swap.positive_score
+#print axioms Erdos151.Order67.G13.Swap.original_nine_seven_basis
+#print axioms Erdos151.Order67.RankTenJoint.eight_equality_original_rows
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_terminal_high_grade_floor
+#print axioms Erdos151.Order67.RankTenJoint.eight_thin_row_charge_sums
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_excess_columns
+#print axioms Erdos151.Order67.G13.Swap.represented_count
+#print axioms Erdos151.Order67.G13.Swap.represented_bounds
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_selected_three_grade_shapes
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_four_columns
+#print axioms Erdos151.Order67.G13.Swap.pair_adjacent
+#print axioms Erdos151.Order67.G13.Swap.no_pair
+#print axioms Erdos151.Order67.G13.Swap.rules_of_fibre_facts
+#print axioms Erdos151.Order67.G13.Swap.nine_seven_of_fibre_facts
+#print axioms Erdos151.Order67.G13.Swap.physical_fibre_facts
+#print axioms Erdos151.Order67.G13.Swap.original_nine_seven_impossible
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_saturated
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_saturated
+#print axioms Erdos151.Order67.original_six_spokes_above_eight
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_six_spoke
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_six_spoke
+#print axioms Erdos151.Order67.no_seven_grade_nine_filter
+#print axioms Erdos151.Order67.rank_eleven_six_spoke_maximum
+#print axioms Erdos151.Order67.rank_eleven_six_spoke_ten
