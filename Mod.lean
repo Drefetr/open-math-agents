@@ -1,3 +1,13 @@
+import Order67ThirteenHighPositiveMarkCasesCutoff
+import Order67ThirteenHighTwelveCycleTenSingleEight
+import Order67ThirteenHighTwelveCycleTenPairedSupports
+import Order67ThirteenHighTwelveOneRealizedRowAtLeastSixteen
+import Order67ThirteenHighTwelveMixedPureSupportSixteenImpossible
+import Order67ThirteenHighTwelveTwoMarksSaturatedPrivate
+import Order67ThirteenHighTenNinePivotWidth
+import Order67ThirteenHighTenThreeHighTriangles
+import Order67ThirteenHighTenImpureNeighbourTriangle
+import Order67ThirteenHighTenGradeNineCapLowPurity
 import Order67ThirteenHighProofCatalogueCutoff
 import Order67ThirteenHighElevenRootedNineSevenSortedRowsLuna
 import Order67ThirteenHighElevenGradeTenTerminalPropagation
@@ -2070,3 +2080,78 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.AfterIsolation.selected_pure_shared_capacity
 #print axioms Erdos151.Order67.AfterIsolation.three_marks_six_spokes_nine_low_pure
 #print axioms Erdos151.Order67.AfterIsolation.rank_twelve_original_three_marks_small_unmarked_degree
+#print axioms Erdos151.Order67.Reservoir.pool_sixteen_no_four_independent_neighbors
+#print axioms Erdos151.Order67.Reservoir.pool_sixteen_has_independent_four
+#print axioms Erdos151.Order67.Reservoir.pool_four_anchor_bare_at_most_two
+#print axioms Erdos151.Order67.Reservoir.pool_sixteen_impossible
+#print axioms Erdos151.Order67.Reservoir.pool_bound_fifteen
+#print axioms Erdos151.Order67.Reservoir.anticomplete_eight_pool_bound_fifteen
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_12_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_4_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_5_1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part7_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part5_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part4_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part3_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_part0_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part7_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part5_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part4_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part3_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_part0_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part10_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part9_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part8_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part7_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part5_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part4_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part3_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part1_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_part0_checked
+#print axioms Erdos151.Order67.Reservoir.thirteen_high_eight_support_missed_lows_at_most_fifteen
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_6_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_2_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.packed_4_0_checked
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_12_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_6_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_4_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_3_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_2_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_5_1_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_4_6_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_4_2_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_4_1_covered
+#print axioms Erdos151.Order67.RankTwelveSupport.tally_4_0_covered
+#print axioms Erdos151.Order67.RankTenJoint.three_high_triangle_witnesses_le_seven
+#print axioms Erdos151.Order67.RankTenJoint.impure_low_pure_neighbour_triangle
+#print axioms Erdos151.Order67.RankTenJoint.grade_nine_cap_two_high_nonbare_low_extra_budget
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_grade_nine_cap_low_purity
+#print axioms Erdos151.Order67.RankTenJoint.nine_pivot_nonedgeless_nonbare_low_extra_budget
+#print axioms Erdos151.Order67.RankTenJoint.nine_pivot_nonedgeless_low_score
+#print axioms Erdos151.Order67.RankTwelveSupport.four_core_actual_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.five_core_actual_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.cut_possible_omits_five
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_zero_mark_maximum_omits_five_highs
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_zero_marks_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_exists_eight_spoke_high
+#print axioms Erdos151.Order67.AfterIsolation.one_realized_row_at_least_sixteen
+#print axioms Erdos151.Order67.AfterIsolation.mixed_two_regular_pure_support_omitted_nines_impossible
+#print axioms Erdos151.Order67.AfterIsolation.two_marks_eight_high_support_forces_four_private
+#print axioms Erdos151.Order67.AfterIsolation.exists_regular_cycle_support
+#print axioms Erdos151.Order67.AfterIsolation.rank_twelve_original_cycle_ten_not_single_eight
+#print axioms Erdos151.Order67.rank_ten_original_star_cuts
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_star_cuts
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_star_cuts
+#print axioms Erdos151.Order67.rank_twelve_original_positive_mark_cases
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_positive_mark_cases
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_positive_mark_cases
