@@ -1,0 +1,31 @@
+import Order67ThirteenHighTwelveFloorReplayBuckets
+import Order67ThirteenHighTwelveWideThreeM3C3204Block000
+import Order67ThirteenHighTwelveWideThreeM3C3204Block001
+import Order67ThirteenHighTwelveWideThreeM3C3204Block002
+import Order67ThirteenHighTwelveWideThreeM3C3204Block003
+import Order67ThirteenHighTwelveWideThreeM3C3204Block004
+import Order67ThirteenHighTwelveWideThreeM3C3204Block005
+import Order67ThirteenHighTwelveWideThreeM3C3204Block006
+import Order67ThirteenHighTwelveWideThreeM3C3204Block007
+import Order67ThirteenHighTwelveWideThreeM3C3204Block008
+import Order67ThirteenHighTwelveWideThreeM3C3204Block009
+import Order67ThirteenHighTwelveWideThreeM3C3204Block010
+import Order67ThirteenHighTwelveWideThreeM3C3204Block011
+import Order67ThirteenHighTwelveWideThreeM3C3204Block012
+
+namespace Erdos151.Order67.RankTwelveSupport
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+def wide_three_floor_m3_c3204_blocks := [wide_three_floor_m3_c3204_block0, wide_three_floor_m3_c3204_block1, wide_three_floor_m3_c3204_block2, wide_three_floor_m3_c3204_block3, wide_three_floor_m3_c3204_block4, wide_three_floor_m3_c3204_block5, wide_three_floor_m3_c3204_block6, wide_three_floor_m3_c3204_block7, wide_three_floor_m3_c3204_block8, wide_three_floor_m3_c3204_block9, wide_three_floor_m3_c3204_block10, wide_three_floor_m3_c3204_block11, wide_three_floor_m3_c3204_block12]
+theorem wide_three_floor_m3_c3204_found : wideZeroMenus 3 3 3204 (bucketFound wide_three_floor_m3_c3204_blocks (fun k => k%13)) = true := by decide +kernel
+theorem wide_three_floor_m3_c3204_checks : wide_three_floor_m3_c3204_blocks.all (fun b => b.all (fun z => floorReplayComputation 3 3 3204 z.1 z.2)) = true := by
+  simp only [wide_three_floor_m3_c3204_blocks, List.all_cons, List.all_nil, wide_three_floor_m3_c3204_block0_checked, wide_three_floor_m3_c3204_block1_checked, wide_three_floor_m3_c3204_block2_checked, wide_three_floor_m3_c3204_block3_checked, wide_three_floor_m3_c3204_block4_checked, wide_three_floor_m3_c3204_block5_checked, wide_three_floor_m3_c3204_block6_checked, wide_three_floor_m3_c3204_block7_checked, wide_three_floor_m3_c3204_block8_checked, wide_three_floor_m3_c3204_block9_checked, wide_three_floor_m3_c3204_block10_checked, wide_three_floor_m3_c3204_block11_checked, wide_three_floor_m3_c3204_block12_checked, Bool.true_and]
+theorem wide_three_floor_m3_c3204_covered {rows : List Nat} (hr : WideMarkedRows 3 3 3204 rows) :
+    ∃ tr, positiveFloorTraceRejected (packedCutRows 3 3204 (packMasks rows)) ((2^3-1) <<< 3) tr = true :=
+  wide_floor_bucket_covered wide_three_floor_m3_c3204_blocks _ wide_three_floor_m3_c3204_found (List.all_eq_true.mp wide_three_floor_m3_c3204_checks) hr
+#print axioms wide_three_floor_m3_c3204_found
+#print axioms wide_three_floor_m3_c3204_checks
+#print axioms wide_three_floor_m3_c3204_covered
+
+end Erdos151.Order67.RankTwelveSupport
