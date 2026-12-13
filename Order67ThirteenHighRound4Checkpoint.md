@@ -2,6 +2,43 @@
 
 ## Current checkpoint, 14 December 2026
 
+### Audited exclusion of eight high contacts at grade ten
+
+The pinned incremental aggregate passed 3,455 named transitive reports. The changed-module audit passed for 62,639 constants in all 3,033 changed modules since `5b657996`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. The expanded import check resolved 5,933 local sources. The two lower-rank contradictions are still needed and the clean build remains separate.
+
+Commands used for this freeze were `round4-lead/recheck-mod.ps1`, `python -B round4-lead/verify-aggregate.py family11` and `python -B Order67ThirteenHighRound4ModuleAudit.py --include .local/order67-thirteen-high/generalisation10-lead/family11-modules.txt --output-dir .local/order67-thirteen-high/generalisation10-lead/family11-all-constants`. The first two script paths are relative to `.local/order67-thirteen-high`.
+
+
+### Consumer checked
+
+The pinned incremental compiler passed both `safe_fourteen_of_thirteen_high_remaining_seven_high` and `transversal_of_thirteen_high_remaining_seven_high`. Their two remaining inputs are rank-ten and rank-eleven contradiction proofs under the counterexample assumptions and the additional cuts in `Order67ThirteenHighSevenHighCutoff.lean`. The new `RankTenSevenHigh` bound is derived internally. The clean reconstruction targets the earlier two-rank theorem, not this incremental consumer.
+
+### Original rank-ten eight-contact branch closed
+
+`TenSlack.eight_impossible` and `TenSlack.rank_ten_original_grade_ten_high_contacts_le_seven` passed the pinned Lean compiler with only propext, Classical.choice and Quot.sound. For a graph on Fin 67 the hypotheses are clique-free at four, exactly thirteen high vertices, a cap of thirteen on every safe set and independence ten. Every grade-ten x then has at most seven high bare neighbours. Together with the earlier grade-five lower bound on the number of high neighbours this leaves five, six and seven. The case without a grade-ten vertex has maximum grade nine. Rank eleven is still open and rank twelve is closed.
+
+The checked combination uses `RankTenJoint.eight_pivot_grade_sum_le_twenty_two` (Terra), `TenSlack.eight_seven_trigger` and the original weight bound. At E ≤ 6, `TenSlack.six_excess_impossible` selects the second high neighbour of the seven. Its grade-nine row sees the omitted vertex and another pivot neighbour. Any width-five enlargement keeping those three highs incurs extra excess at x by `nine_blocked_triple`. Otherwise E ≥ 7 forces B=22, E=7 and D≤17 and `thin_exchange_impossible` applies.
+
+The independent G12 q55 semantic transfer now derives the bare edge cap 179 from the child profile. It still assumes the two affine bounds at slopes 30 and 35. The rank-eleven Mantel count checks under the abstract triangle-free hub partition and nonhub degree bounds, with transfer to the original high graph still in progress.
+
+### Exchanges below bonus 23
+
+The original-graph `TenSlack.eight_seven_trigger` checks under just the counterexample assumptions at rank ten, given a grade-ten x with eight high contacts. A row with d=4 and either g=8 with seven ordinary low contacts or g=9 with six would yield an independent ten retaining the entire row by `four_seed`, impossible by `four_cap`. Outside those rows and the seven trigger, the pointwise inequality 11(g−5)+5l ≤ 60+3d is kernel-checked by `EightExterior.trigger_scan` and `trigger_ok`. Summation contradicts B ≥ 15+E and D ≤ 10+E with E ≥ 6. The exchange forces every d ≤ 3.
+
+`TenSlack.thin_exchange_impossible` has passed Lean for E ≤ 7, D ≤ 17, B ≥ 22, adjusted low sum ≥ 60, physical no-pivot rows and every d ≤ 3. Two degree-three rows force the omitted vertex to have two selected and two pivot contacts. Its loss at least one lets `nine_costly_triple` force four distinct grade-eight neighbours against the upper bound three. Terra's `RankTenJoint.grade23_profile_terminal_impossible` also passed. The remaining E ≤ 6 case has checked `TenSlack.selected_star` and `nine_blocked_triple`. Their graph transfer and the combined seven-high ceiling are in compilation. No unconditional rank-ten contradiction follows from a ceiling alone.
+
+### Checked grade-23 profile and next exchange
+
+The canonical pinned checks passed for `TenSlack.grade23_profile` and `grade23_columns`. In the original rank-ten graph (four-clique free, thirteen highs and safe cap thirteen), let x have grade ten and eight high contacts P, and assume their grade bonus is at least 23. There is exactly one (high contacts, grade) pair (1,8), four (2,7) and three (3,9). The four sevens have at least nine low ordinary contacts after the purity deduction. D is exactly 18 and every exterior high has at least two contacts into P. `selected_grade_bounds` and `selected_grade_eq` checked for the four-high independent ten containing x. Terra is connecting the equality and partition lemmas.
+
+At bonus 22 the new `EightExterior.grade22_thin_data` needs D ≤ 17, low sum at least 60, no-pivot physical rows and all high-contact counts at most three. It forces at least two degree-three rows, a seven exchange and at most three degree-two rows of grade at least eight. `TenSlack.nine_costly_triple` now excludes a degree-three high of grade nine adjacent by bare edges to three distinct highs with losses at least 3, 1 and 1, where the first two have grades at most seven and eight and high-contact counts at least two. Work continues on using that result twice at the omitted high. The branch with four or more contacts needs a different argument.
+
+Luna twelve reports `q55_floor_from_two_affine_rows` checked, conditional on m ≤ e, e − m ≤ 179 and affine floors 22001 and 21410 at slopes 30 and 35. These last two are still semantic obligations. Luna eleven is proving the degree identities needed by the Mantel reduction.
+
+### Post-publication proof frontier
+
+Remote HEAD verified at `6bff0a8a152ee70480c9a43b21259fe48a32033c`. The new local `EightExterior.point_scan` is kernel-decided with no axioms. `point_ok` and `grade23_thin` passed the pinned compiler. If the eight-high bonus is 23, every selected high has at most three high contacts by the two physical exchange bounds and the pivot exclusions. The next obligations are the exact 1/4/3 degree histogram and its original-graph transfer. Terra is proving the omitted-high geometry, and the lead is checking the grade bounds on the other three selected highs. The equality case needs at least two contacts per exterior column, since grades 8,9,10 with degrees 1,3,5 otherwise pass the sum test. Luna eleven reports a checked Mantel count with exceptional cases remaining. Luna twelve continues the child-floor bridge.
+
 ### Audited grade-seven exchange and eight-high budget
 
 The pinned incremental aggregate passed 3,399 named transitive reports. The changed-module audit passed for 62,357 constants in all 2,997 changed modules since `5b657996`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. The expanded import check resolved 5,897 local sources. The two lower-rank contradictions are still needed and the clean build remains separate.
@@ -747,7 +784,7 @@ At 11:11 NZDT, both new original-graph exclusions had passed. `RankElevenLowWord
 
 The full Batch 5 and Batch 6 native replays completed. In Batch 5 the true natural free slots change 687 row upper bounds across 76 profiles and change 81 root minima when compared with signed free slots. The supplied weights have strict exact scores on all 130 profiles across 79 graphs. They use 6,571 probe rows and 60,507 possible low masks summed across profiles. Graph 101 now has a Lean original caller. The second selected numerical profile is graph 43 with twelve grade-nine highs. It requires 60 against 54 and has twelve admissible root rows. Batch 6 independently recovered 134 positive profiles, 159 leaves and 25 splits; the native results remain computational evidence.
 
-The unconditional cutoff is open. At most twelve highs and independence nine and thirteen are resolved. The remaining cases concern a K₄-free graph on 67 vertices with exactly thirteen highs, independence ten, eleven or twelve, and every safe set of size at most thirteen. The detailed entries below give the successive exclusions since `5b657996285b5811cb51332d53d73f34ed164f16`. Published revision `2d6e7a69010325eafe3ff881f93842cec60cd49a` passed 835 named reports. The subsequent audit of every constant from the 1,168 changed Lean modules passed for all 14,531. The current aggregate passed 3,399 of 3,399 named transitive reports. Its module-wide audit passed for all 62,357 constants in 2,997 changed project modules. This was an incremental build on pinned Lean 4.33.1. The separate source rebuild is still running.
+The unconditional cutoff is open. At most twelve highs and independence nine and thirteen are resolved. The remaining cases concern a K₄-free graph on 67 vertices with exactly thirteen highs, independence ten, eleven or twelve, and every safe set of size at most thirteen. The detailed entries below give the successive exclusions since `5b657996285b5811cb51332d53d73f34ed164f16`. Published revision `2d6e7a69010325eafe3ff881f93842cec60cd49a` passed 835 named reports. The subsequent audit of every constant from the 1,168 changed Lean modules passed for all 14,531. The current aggregate passed 3,455 of 3,455 named transitive reports. Its module-wide audit passed for all 62,639 constants in 3,033 changed project modules. This was an incremental build on pinned Lean 4.33.1. The separate source rebuild is still running.
 
 **Current proof frontier.** At independence ten, the maximum bare grade is nine or ten. Every grade-ten high has at most eight bare high neighbours. At eleven, every high has grade at most ten and at most seven spokes. The checked 130-profile catalogue applies to labelled high graphs under the grade-nine ceiling. At twelve, the number of eight-spoke highs is one, two or three. At each count some unmarked high has bare high degree different from two. Independent sets contain at most ten highs. With three marks, a grade-ten high has four or five spokes. Under the grade-nine ceiling, every independent twelve-set contains at least seven highs.
 
