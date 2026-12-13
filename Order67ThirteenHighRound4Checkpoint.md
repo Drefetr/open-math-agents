@@ -1,6 +1,39 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
-## Current checkpoint, 13 December 2026
+## Current checkpoint, 14 December 2026
+
+### Audited bonus bound and low-spoke restrictions
+
+The pinned incremental aggregate passed 3,369 named transitive reports. The changed-module audit passed for 62,188 constants in all 2,978 changed modules since `5b657996`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. The expanded import check resolved 5,878 local sources. The two lower-rank contradictions are still needed and the clean build remains separate.
+
+Commands used for this freeze were `round4-lead/recheck-mod.ps1`, `python -B round4-lead/verify-aggregate.py family9` and `python -B Order67ThirteenHighRound4ModuleAudit.py --include .local/order67-thirteen-high/generalisation10-lead/family9-modules.txt --output-dir .local/order67-thirteen-high/generalisation10-lead/family9-all-constants`. The first two script paths are relative to `.local/order67-thirteen-high`.
+
+
+### Seven-spoke refinements
+
+`ElevenSlack.seven_companion_paid` and `seven_marked_types` passed. For a grade-eight high with seven low spokes, any nonbare neighbour either has grade eight and at least six low spokes or grade nine and exactly five. The forced local ten retains the companion, and its four highs have total grade at least 38. The grade-ten option contradicts the marked-neighbour bound. The grade-nine six-spoke option contradicts purity.
+
+Under the additional hypothesis that all high grades are at most nine, `no_ten_six_retained` gives at most five selected low contacts on every independent ten, `no_ten_nine_seven` gives at most six on each independent nine and `no_ten_seven_missed` proves the common missed set of seven low spokes is a clique of size at most three. These results use the original graph, thirteen highs, safe cap thirteen, rank eleven and the proved six-spoke restriction above grade eight.
+
+Terra is investigating a surviving scalar row at E=9, B=24, D=19. The row includes two highs with exactly two high bare neighbours, grade seven and ten ordinary low neighbours after the purity adjustment. The graph implication required to discard it remains open. The scalar row is not evidence of a counterexample.
+
+### Sharp rank-ten pivot and broader purity conclusion
+
+`RankTenJoint.rank_ten_original_eight_twenty_four` now checks. On a rank-ten counterexample with grade-ten x, eight high contacts P and bare row J, write B for the sum of grade minus five over P, E for high-column excess and D for the sum of high bare degrees over P. Lean gives B ≤ 24, E ≤ 9, D ≤ 19 and B at least 15 + E + the total grade deficit from five on the two selected lows. At E = 9 both lows have grade five, B = 24 and the full excess is eleven. The centre contributes eight to full excess and six to high-column excess. Terra is testing the equality case, with no solver result used in the proof.
+
+`ElevenSlack.seven_enlarge` forces an independent nine-set containing seven low spokes to have exactly two highs and admit a one-step enlargement into a local ten with four highs, retaining six low spokes. `seven_companion_high` and `seven_marked_high` imply that all extensions of the bare row of an (8,7) high, including its marked neighbours, are high. `six_retained_profile` bounds the total deficit from grade ten on the four highs by two if at least seven contacts are retained and the exterior budget is at most twelve. In this case all selected lows have grade five.
+
+`rank_eleven_original_retention`, `safe_fourteen_of_thirteen_high_remaining_retention` and `transversal_of_thirteen_high_remaining_retention` passed direct transitive checks. The reductions still have both rank contradictions as inputs. Luna's all-grade-nine exceptional-neighbour corollary and `Generalisation12.Luna.q55_root_deletion_child_high_cap12` also passed. The latter requires the labelled deletion, root degree, order and marked-link size inequalities in its statement. The potential estimate at that cap has yet to be supplied.
+
+### Remote head and continuing investigations
+
+The research branch was verified at `2bf867c6d3bdb3e690e51849c476631cba7441a1`. This is the audited width-five and excess-nine reduction. The full report counts 62,049 constants in 2,954 changed modules and the aggregate has 3,337 named checks. The separate reconstruction of the earlier two-rank result resumed after the audit. Neither remaining rank has been excluded.
+
+Post-freeze, Terra's `RankTenJoint.eight_pivot_grade_sum_le_twenty_four` has checked under the same rank-ten assumptions and an exterior excess cap of ten supplied by the existing reduction. The eight finite blocks check without axioms. The grade-nine missing-column guard removes the two earlier countermodels. The combined caller in progress keeps the centre's two extra units of excess over the high-column count.
+
+At rank eleven Luna's `rank_eleven_grade_nine_six_spoke_pure_of_cut` uses the new ten-set locality and retention inequality. An extra ordinary neighbour gives a local ten with nine retained contacts and six low contacts. Twice the effective floor plus nine plus four times six is 159, exceeding the 158 cap. No all-six assumption remains. `ElevenSlack.seven_marked_pair` and `seven_grade_eight_degree` imply that an (8,7) high has at most two marked neighbours, adjacent when both present. These results passed direct reports after the freeze.
+
+## Checkpoint, 13 December 2026
 
 ### Audited width and exterior bounds
 
@@ -691,7 +724,7 @@ At 11:11 NZDT, both new original-graph exclusions had passed. `RankElevenLowWord
 
 The full Batch 5 and Batch 6 native replays completed. In Batch 5 the true natural free slots change 687 row upper bounds across 76 profiles and change 81 root minima when compared with signed free slots. The supplied weights have strict exact scores on all 130 profiles across 79 graphs. They use 6,571 probe rows and 60,507 possible low masks summed across profiles. Graph 101 now has a Lean original caller. The second selected numerical profile is graph 43 with twelve grade-nine highs. It requires 60 against 54 and has twelve admissible root rows. Batch 6 independently recovered 134 positive profiles, 159 leaves and 25 splits; the native results remain computational evidence.
 
-The unconditional cutoff is open. At most twelve highs and independence nine and thirteen are resolved. The remaining cases concern a K₄-free graph on 67 vertices with exactly thirteen highs, independence ten, eleven or twelve, and every safe set of size at most thirteen. The detailed entries below give the successive exclusions since `5b657996285b5811cb51332d53d73f34ed164f16`. Published revision `2d6e7a69010325eafe3ff881f93842cec60cd49a` passed 835 named reports. The subsequent audit of every constant from the 1,168 changed Lean modules passed for all 14,531. The current aggregate passed 3,337 of 3,337 named transitive reports. Its module-wide audit passed for all 62,049 constants in 2,954 changed project modules. This was an incremental build on pinned Lean 4.33.1. The separate source rebuild is still running.
+The unconditional cutoff is open. At most twelve highs and independence nine and thirteen are resolved. The remaining cases concern a K₄-free graph on 67 vertices with exactly thirteen highs, independence ten, eleven or twelve, and every safe set of size at most thirteen. The detailed entries below give the successive exclusions since `5b657996285b5811cb51332d53d73f34ed164f16`. Published revision `2d6e7a69010325eafe3ff881f93842cec60cd49a` passed 835 named reports. The subsequent audit of every constant from the 1,168 changed Lean modules passed for all 14,531. The current aggregate passed 3,369 of 3,369 named transitive reports. Its module-wide audit passed for all 62,188 constants in 2,978 changed project modules. This was an incremental build on pinned Lean 4.33.1. The separate source rebuild is still running.
 
 **Current proof frontier.** At independence ten, the maximum bare grade is nine or ten. Every grade-ten high has at most eight bare high neighbours. At eleven, every high has grade at most ten and at most seven spokes. The checked 130-profile catalogue applies to labelled high graphs under the grade-nine ceiling. At twelve, the number of eight-spoke highs is one, two or three. At each count some unmarked high has bare high degree different from two. Independent sets contain at most ten highs. With three marks, a grade-ten high has four or five spokes. Under the grade-nine ceiling, every independent twelve-set contains at least seven highs.
 
