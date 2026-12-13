@@ -1,6 +1,6 @@
 import Order67ThirteenHighNeighbourProfilesCutoff
 import Order67ThirteenHighTenNoGradeTen
-import Order67ThirteenHighTenNineThreeEndpoint
+import Order67ThirteenHighTenNineThreeImpossible
 
 /-! At independence ten only the maximum-grade-nine problem remains. -/
 namespace Erdos151.Order67
@@ -24,12 +24,9 @@ theorem rank_ten_original_nine_grade {G : SimpleGraph (Fin 67)}
   obtain ⟨rows,cap⟩ := rank_ten_original_no_grade_ten hG hc hn ha
   refine ⟨rows,cap,?_⟩
   intro y gy dy
-  have hH : H.card=13 := hc
-  have low (v : Fin 67) (hv : v∉H) : bareDegree G v≤5 := by
-    by_contra! h
-    exact hv (mem_filter.mpr ⟨mem_univ _,h⟩)
-  have c : ManyHigh.Context G H := ⟨hG,hn,by omega,low,fun v _ => bare_low_spokes_le_eight hG hn low v⟩
-  exact nine_three_endpoint c ha cap (mem_filter.mpr ⟨mem_univ _,by omega⟩) gy dy
+  have hFourAll := rank_ten_original_nine_at_least_four hG hc hn ha
+  change ∀ x, bareDegree G x=9 → 4≤bareContacts G H x at hFourAll
+  exact absurd dy (by have := hFourAll y gy; omega)
 
 #print axioms rank_ten_original_nine_grade
 

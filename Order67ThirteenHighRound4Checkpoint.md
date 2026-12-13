@@ -2,6 +2,16 @@
 
 ## Current checkpoint, 14 December 2026
 
+### Four-contact grade-nine profile and non-bare cap
+
+`Order67ThirteenHighTenNineFourExact` and `Order67ThirteenHighTenNineNonbare` now compile with the pinned compiler. At independence ten, a grade-nine high with exactly four high bare contacts has exactly five ordinary low contacts, all of them bare: `rank_ten_original_nine_four_exact` gives `ordinaryContacts G (lows H) x = 5`, `spokes G H x = 5`, `(bareRow G x ∩ H).card = 4` and `(bareRow G x \ H).card = 5`. The low part of its bare row and its low-neighbour set therefore coincide, so `nonbareOrdinary G x` contains no low vertex (`four_contact_no_nonbare_low`).
+
+The non-bare neighbourhood of any grade-nine vertex is controlled independently of the contact count: `grade_nine_nonbare_clique` proves it is a clique with at most two vertices, because two non-adjacent non-bare neighbours together with the nine-vertex bare row would be an independent eleven-set. Consequently `grade_nine_degree_le_eleven` gives `G.degree x ≤ 11`. In the original rank-ten counterexample `rank_ten_original_nine_four_nonbare` combines this with the four-contact profile: all non-bare neighbours of such a vertex are high, they form a clique of size at most two, and the local degree is at most eleven. The four-contact branch therefore has at most two ordinary-high neighbours and needs no larger local search.
+
+`rank_ten_original_nine_grade` now derives its grade-nine clause directly from `rank_ten_original_nine_at_least_four`, so the three-contact endpoint construction is vacuous and no longer used by the cutoff consumer. The pinned aggregate reports `expected 3620 present 3620 missing [] bad [] errors []`. The expanded import check resolves 6,031 local sources. The changed-module audit passed for 63,638 constants in 3,131 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+
+Commands used were `round4-lead/recheck-mod.ps1`, `python -B round4-lead/verify-aggregate.py` and `python -B Order67ThirteenHighRound4ModuleAudit.py --include .local/order67-thirteen-high/generalisation10-lead/family15-modules.txt --output-dir .local/order67-thirteen-high/generalisation10-lead/family15-all-constants`. The first two script paths are relative to `.local/order67-thirteen-high`.
+
 ### Grade-nine three-contact rows eliminated
 
 The seventeen `Nine*` modules added after `c28c05f95` now compile with the pinned compiler, together with the already tracked `NineTwoSwap`. They give `NineRow.mate_column`, `mate_sum`, `rich`, `odd`, `three_swap`, `low_mate_bound`, `no_excess`, `mark_spokes`, `mate_loss`, `mate_sparse`, `low_clique`, `shared`, `no_high_triple`, `slot_sum`, `balance`, `pair_pure`, `other_column`, `NineRow.impossible` and the headline `rank_ten_original_nine_at_least_four`. In the original rank-ten counterexample every grade-nine vertex has at least four bare high contacts. This eliminates the three-contact grade-nine branch that `RankTenNineGrade` and `nine_three_endpoint` were built around, so the remaining grade-nine problem has four or more high contacts. `NineRow.impossible` is the contradiction for a nine-row of width five with three high contacts.
