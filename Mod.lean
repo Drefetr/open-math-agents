@@ -1,3 +1,15 @@
+import Order67ThirteenHighTightPivotCutoff
+import Order67ThirteenHighTwelveTwoMarkSupplied110To115Original
+import Order67ThirteenHighTenTwoContactFiveCycle
+import Order67Generalisation10ScalarGraphReduction
+import Order67SmallResidualAtlasSound
+import Order67Generalisation12CompactStages
+import Order67Generalisation08Order25Parity
+import Order67Generalisation09TriangleMultiplicityLuna
+import Order67Generalisation09RegularTriangleBoundLuna
+import Order67Generalisation09LinkCyclesLuna
+import Order67Generalisation10RootLunaLedger
+import Order67SmallResidualAtlasGraph
 import Order67ThirteenHighTwelveDiscard122Original
 import Order67ThirteenHighTwelveDiscard122RefinementsOriginal
 import Order67ThirteenHighTenEightNeighbourFourContactGrades
@@ -2924,3 +2936,151 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.rank_twelve_original_certified_discard_cuts
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_certified_discard
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_certified_discard
+#print axioms Erdos151.Order67.ResidualAtlas.interval_of_certificate
+#print axioms Erdos151.Order67.ResidualAtlas.join_interval
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.degree_le_of_activeMaximal
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.exists_active_maximum
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.active_has_neighbor_in_maximum
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.active_complement_edges_bound
+#print axioms Erdos151.Order67.G12.score_bound_of_scan
+#print axioms Erdos151.Order67.G12.global_bound_of_scan
+#print axioms Erdos151.Order67.ResidualAtlas.singleton_family
+#print axioms Erdos151.Order67.ResidualAtlas.join_family
+#print axioms Erdos151.Order67.G12.first_stage_rows
+#print axioms Erdos151.Order67.G12.fourteen_stage_rows
+#print axioms Erdos151.Order67.G12.fifteen_stage_rows
+#print axioms Erdos151.Order67.G12.first_stage_highs
+#print axioms Erdos151.Order67.G12.fourteen_stage_highs
+#print axioms Erdos151.Order67.G12.fifteen_stage_highs
+#print axioms Erdos151.Order67.G12.first_stage_low_maximum
+#print axioms Erdos151.Order67.G12.first_stage_high_maximum
+#print axioms Erdos151.Order67.G12.fourteen_stage_low_maximum
+#print axioms Erdos151.Order67.G12.fourteen_stage_high_maximum
+#print axioms Erdos151.Order67.G12.fifteen_stage_low_maximum
+#print axioms Erdos151.Order67.G12.fifteen_stage_high_maximum
+#print axioms Erdos151.Order67.G12.fifteen_without_pure_eleven
+#print axioms Erdos151.Order67.G12.fifteen_without_pure_twelve
+#print axioms Erdos151.Generalisation08.deleted_degree_le
+#print axioms Erdos151.Generalisation08.deleted_degree_plus_one_le
+#print axioms Erdos151.Generalisation08.order25_impossible_of_order24_base
+#print axioms Erdos151.Generalisation08.neighborhood_safe_of_four_free
+#print axioms Erdos151.Generalisation08.safeSet_iff_project_safe
+#print axioms Erdos151.Generalisation08.independentSet_iff_project_indep
+#print axioms Erdos151.Generalisation08.order25_impossible_of_project_profile
+#print axioms Erdos151.Generalisation09.safe_insert_independent_contacts
+#print axioms Erdos151.Generalisation09.active_nonedge_has_some_second_common
+#print axioms Erdos151.Generalisation09.second_common_lies_in_root_neighborhood
+#print axioms Erdos151.Generalisation09.active_nonedge_has_neighbour_in_root_neighborhood
+#print axioms Erdos151.Generalisation09.repeated_adjacent_rows_impossible
+#print axioms Erdos151.Order67.ResidualAtlas.model_of_embedding
+#print axioms Erdos151.Order67.ResidualAtlas.atlas_mask_representation
+#print axioms Erdos151.Order67.ResidualAtlas.covers_step
+#print axioms Erdos151.Generalisation09.regular_edge_common_neighbor_card_le_two
+#print axioms Erdos151.Generalisation09.edge_common_neighbor_card_le_two
+#print axioms Erdos151.Order67.residual_cap_one_any_three
+#print axioms Erdos151.Order67.residual_cap_two_three_six
+#print axioms Erdos151.Order67.residual_three_four_ten_degree
+#print axioms Erdos151.Order67.ResidualAtlas.iso_of_check
+#print axioms Erdos151.Order67.ResidualAtlas.witness_check_sound
+#print axioms Erdos151.Generalisation09.neighborhood_no_four_cycle
+#print axioms Erdos151.Generalisation09.neighborhood_no_five_cycle
+#print axioms Erdos151.Generalisation09.neighborhood_no_simple_three_path
+#print axioms Erdos151.Order67.ResidualAtlas.covers_of_family_interval
+#print axioms Erdos151.Order67.ResidualAtlas.covers_first
+#print axioms Erdos151.Order67.ResidualAtlas.residual_cap_three_four_of_last
+#print axioms Erdos151.Order67.RankTwelveProfile.profile_118_discard_static
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_profile_118_matches
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.root_deletion_edge_identity
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.root_no_bare_on_retained
+#print axioms Erdos151.Order67.Generalisation10.RootLuna.root_no_triangle_on_retained
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_7936
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_7680
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_7424
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_7168
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_6912
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_6656
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_6400
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_6144
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_5888
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_5632
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_5376
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_5120
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_4864
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_4608
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_4352
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_4096
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_3840
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_3584
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_3328
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_3072
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_2816
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_2560
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_2304
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_2048
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_1792
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_1536
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_1280
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_1024
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_768
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_512
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_256
+#print axioms Erdos151.Order67.RankTwelveProfile.discard_118_from_0
+#print axioms Erdos151.Order67.RankTwelveSupport.orbit_record_sound
+#print axioms Erdos151.Order67.RankTwelveSupport.orbit_interval_join
+#print axioms Erdos151.Order67.RankTwelveProfile.profile_118_discard_scan
+#print axioms Erdos151.Order67.RankTwelveSupport.orbit_block_sound
+#print axioms Erdos151.Order67.Generalisation10.symmetric_neighbor_degree_sum
+#print axioms Erdos151.Order67.Generalisation10.scalar_row_sum
+#print axioms Erdos151.Order67.Generalisation10.simple_graph_scalar_sum
+#print axioms Erdos151.Order67.Scalar.graph_order_and_edges_of_retained_root_deletion
+#print axioms Erdos151.Order67.AfterIsolation.four_highs_two_edges_independence_at_most_two
+#print axioms Erdos151.Order67.AfterIsolation.four_highs_two_bare_edges_independence_at_most_two
+#print axioms Erdos151.Order67.AfterIsolation.degree_two_high_spoke_bounds
+#print axioms Erdos151.Order67.AfterIsolation.high_five_grade_ten_at_most_five_spokes
+#print axioms Erdos151.Order67.AfterIsolation.five_two_two_selected_spokes_at_least_sixty_four
+#print axioms Erdos151.Order67.AfterIsolation.width_nine_raw_ninety_three_six_grade_nines
+#print axioms Erdos151.Order67.AfterIsolation.width_nine_raw_ninety_three_selected_at_least_eight
+#print axioms Erdos151.Order67.AfterIsolation.two_parts_six_grade_nines
+#print axioms Erdos151.Order67.AfterIsolation.grade_nine_propagates_four_high_path
+#print axioms Erdos151.Order67.AfterIsolation.grade_nine_propagates_four_high_cycle_from_one
+#print axioms Erdos151.Order67.AfterIsolation.two_hubs_two_marks_one_high_grade_sum
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_raw_forces_selected_nine
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_width_six_retains_highs
+#print axioms Erdos151.Order67.AfterIsolation.endpoint_raw_omitted_high_set_low_floor
+#print axioms Erdos151.Order67.AfterIsolation.bare_ten_common_mate_omitted
+#print axioms Erdos151.Order67.AfterIsolation.bare_ten_root_and_common_mate_omitted
+#print axioms Erdos151.Order67.AfterIsolation.five_two_two_selected_grade_spoke_demand
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_propagates_old_high_grade
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_six_high_exact_split
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_ten_root_terminal_profile
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_two_hubs_two_marks_propagation
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_ten_root_support_terminal_profile
+#print axioms Erdos151.Order67.AfterIsolation.bare_nine_eleven_two_hubs_marks_grade_propagation
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_shape_ten_root_terminal_profile
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_shape_cycle_root_propagates
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_shape_cycle_all_nine
+#print axioms Erdos151.Order67.RankTenJoint.eight_row_slack_ledger
+#print axioms Erdos151.Order67.RankTenJoint.eight_row_grade_ledger_impossible
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_top_score_two_contact_low_sets
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_two_contact_grade_seven_cycle_degrees
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_top_score_two_contact_probe
+#print axioms Erdos151.Order67.RankTenJoint.two_contact_nine_start_terminal
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_neighbours_top_score_second_ten
+#print axioms Erdos151.Order67.RankTenJoint.eight_excess_two_contact_probe
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_neighbour_grades_le_twenty_six
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_neighbours_high_excess_le_eleven
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_shape_nine_root_five_private
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_ten_root_saturated_endpoint_impossible
+#print axioms Erdos151.Order67.AfterIsolation.two_hub_four_cycle_grade_ten_impossible
+#print axioms Erdos151.Order67.RankTwelveProfile.two_hub_labelled_original_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.high_maximum_eligible_of_physical
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_original_four_or_more_neighbours_need_survivor
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_original_three_marks_subcubic_of_maximum_interval
+#print axioms Erdos151.Order67.RankTwelveProfile.original_supplied_profiles_110_to_115_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.max_mark_trace_survives_relabelling
+#print axioms Erdos151.Order67.RankTwelveProfile.original_supplied_discard_118_impossible
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_original_three_marks_at_most_six_of_seven_orbits
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_original_maximum_root_orbit_survivor
+#print axioms Erdos151.Order67.RankTwelveSupport.rank_twelve_original_three_mark_maximum_degree_spectrum
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_tight_pivot
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_tight_pivot
