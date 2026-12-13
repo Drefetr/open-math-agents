@@ -1,3 +1,9 @@
+import Order67ThirteenHighExchangeCutoff
+import Order67ThirteenHighTenSixRowCap
+import Order67ThirteenHighTenSevenZero
+import Order67ThirteenHighTenNineTwoSevens
+import Order67ThirteenHighElevenAllNineHubCountLuna
+import Order67Generalisation12H13Q55BudgetLuna
 import Order67ThirteenHighRetentionCutoff
 import Order67ThirteenHighElevenNoTenSeven
 import Order67ThirteenHighElevenSevenPaid
@@ -4238,3 +4244,33 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.rank_eleven_original_retention
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_retention
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_retention
+#print axioms Erdos151.Order67.G12.Luna.thirteen_q55_stage_rows
+#print axioms Erdos151.Order67.G12.Luna.thirteen_q55_stage_highs
+#print axioms Erdos151.Order67.G12.Luna.thirteen_q55_stage_global_bound
+#print axioms Erdos151.Order67.G12.Luna.thirteen_q55_stage_nonnegative_impossible
+#print axioms Erdos151.Order67.EightExterior.grade24_rows_from_seven_cap
+#print axioms Erdos151.Order67.all_nine_hub_internal_degree_one_two
+#print axioms Erdos151.Order67.bare_two_regular_independent_seven_card_le_three
+#print axioms Erdos151.Order67.exact_seven_regular_hubs_have_no_c3_exception
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_grade24_rows
+#print axioms Erdos151.Order67.TenSlack.seven_seed
+#print axioms Erdos151.Order67.TenSlack.retained_raw
+#print axioms Erdos151.Order67.TenSlack.seven_exchange
+#print axioms Erdos151.Order67.TenSlack.six_exchange
+#print axioms Erdos151.Order67.TenSlack.grade_budget
+#print axioms Erdos151.Order67.TenSlack.capacity
+#print axioms Erdos151.Order67.TenSlack.cross_budget
+#print axioms Erdos151.Order67.TenSlack.nine_two_sevens
+#print axioms Erdos151.Order67.TenSlack.narrow
+#print axioms Erdos151.Order67.TenSlack.column_sum
+#print axioms Erdos151.Order67.TenSlack.no_pivot
+#print axioms Erdos151.Order67.TenSlack.other_column
+#print axioms Erdos151.Order67.TenSlack.seven_row_cap
+#print axioms Erdos151.Order67.TenSlack.seven_zero
+#print axioms Erdos151.Order67.TenSlack.six_columns
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_grade_sum_le_twenty_three
+#print axioms Erdos151.Order67.TenSlack.six_row_cap
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_twenty_three
+#print axioms Erdos151.Order67.rank_eleven_original_no_ten
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_exchange
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_exchange
