@@ -1,3 +1,23 @@
+import Order67ThirteenHighTwoRanksCutoff
+import Order67Generalisation14ColourableCutoff
+import Order67Generalisation13PoolLowerAssembly
+import Order67Generalisation13SevenSpokeAdapter
+import Order67Generalisation13LabelledChildBudget
+import Order67ThirteenHighTwelveVerifiedLeafOriginal
+import Order67ThirteenHighTenExteriorHistogramTerminal
+import Order67Generalisation14CoreTriangles
+import Order67Generalisation12DeletionLuna
+import Order67Generalisation12DegreeTwoLink
+import Order67ThirteenHighTenExteriorBudgetOriginal
+import Order67Generalisation12DegreeTwoFloor
+import Order67Generalisation12SaturatedLinkFloor
+import Order67Generalisation12LinkReach
+import Order67Generalisation12OriginalLabels
+import Order67Generalisation12PruneLuna
+import Order67Generalisation12SelectionBudgetLuna
+import Order67ThirteenHighTenExteriorHistogramOriginal
+import Order67Generalisation14MarkedDegreeNine
+import Order67ThirteenHighTenExteriorPivotFullLedgerTerra
 import Order67ThirteenHighNoncolourableCutoff
 import Order67ThirteenHighTwelveSuppliedDrop108Impossible
 import Order67ThirteenHighTenExteriorHistogramSum
@@ -3753,3 +3773,209 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.RankTwelveProfile.rank_twelve_original_supplied_108_impossible
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_noncolourable
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_noncolourable
+#print axioms Erdos151.Order67.Generalisation12.Luna.safe_induced_lift
+#print axioms Erdos151.Order67.Generalisation12.Luna.forbidden_degree_le_of_induce
+#print axioms Erdos151.Order67.Generalisation12.Luna.highCount_induce_le
+#print axioms Erdos151.Order67.LinkBounds.diameter_two_of_maximal
+#print axioms Erdos151.Order67.LinkBounds.degree_two_sides
+#print axioms Erdos151.Order67.Generalisation12.Luna.sum_root_selected_cost_le_marked_degree
+#print axioms Erdos151.Order67.Generalisation12.Luna.safe_prune_iff
+#print axioms Erdos151.Order67.Generalisation12.Luna.forbidden_degree_prune_eq
+#print axioms Erdos151.Order67.Generalisation12.Luna.marked_edges_pruned_witnessed
+#print axioms Erdos151.Order67.Generalisation12.Luna.safe_root_insert_of_marked_independent_neighbors
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_deletion_child_safe_cap
+#print axioms Erdos151.Order67.LinkBounds.two_step_degree_bound
+#print axioms Erdos151.Order67.LinkBounds.triangle_free_link_degrees
+#print axioms Erdos151.Order67.LinkBounds.link_floor_of_minimum_degree
+#print axioms DegreeEight.triangleEdgeColorable_of_max_degree_eight
+#print axioms Erdos151.Order67.G11Core.pentagon_palette
+#print axioms Erdos151.Order67.G11Core.good_of_proper_five
+#print axioms Erdos151.Order67.G11Core.no_adj_on_common_pair
+#print axioms Erdos151.Order67.G11Core.colourable_of_triangle_and_two_exceptions
+#print axioms Erdos151.Order67.Generalisation12.Luna.label_original_safe
+#print axioms Erdos151.Order67.Generalisation12.Luna.forbidden_degree_of_original
+#print axioms Erdos151.Order67.Generalisation12.Luna.original_high_count
+#print axioms Erdos151.Order67.Generalisation12.Luna.pruned_forbidden_iff_bare
+#print axioms Erdos151.Order67.Generalisation12.Luna.pruned_ordinary_safe_iff
+#print axioms Erdos151.Order67.Generalisation12.Luna.pruned_high_count_eq
+#print axioms Erdos151.Order67.Generalisation12.Luna.highCount_induce_plus_removed
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_deletion_high_budget
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_deletion_order
+#print axioms Erdos151.Order67.G14.goodEdgeColoring_of_degree_eight
+#print axioms Erdos151.Order67.G11Core.active_of_adj
+#print axioms Erdos151.Order67.G11Core.fourteen_active_of_uncolourable
+#print axioms Erdos151.Order67.EightExterior.has_terminal_of_physical_ledger
+#print axioms Erdos151.Order67.G13.independent_addable_union
+#print axioms Erdos151.Order67.G13.missed_group_count
+#print axioms Erdos151.Order67.LinkBounds.induced_edges_of_complete_sides
+#print axioms Erdos151.Order67.LinkBounds.degree_two_link_edge_floor
+#print axioms Erdos151.Order67.Generalisation12.Luna.edge_delete_balance
+#print axioms Erdos151.Order67.Generalisation12.Luna.edge_card_induce_insert
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_degree_eq_support_add_tail
+#print axioms Erdos151.Order67.Generalisation12.Luna.root_deleted_edge_balance
+#print axioms Erdos151.Order67.LinkBounds.degree_two_squared_floor
+#print axioms Erdos151.Order67.LinkBounds.leaf_forces_universal
+#print axioms Erdos151.Order67.LinkBounds.nonlinear_saturated_link_floor
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_140_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_141_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_135_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_136_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_137_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_138_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_139_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_130_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_131_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_132_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_133_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_134_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_125_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_126_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_127_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_128_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_129_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_120_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_121_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_122_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_123_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_124_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_115_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_116_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_117_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_118_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_119_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_110_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_111_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_112_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_113_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_114_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_105_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_106_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_107_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_108_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_109_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_100_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_101_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_102_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_103_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_104_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_95_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_96_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_97_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_98_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_99_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_90_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_91_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_92_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_93_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_94_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_85_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_86_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_87_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_88_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_89_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_80_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_81_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_82_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_83_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_84_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_75_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_76_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_77_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_78_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_79_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_70_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_71_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_72_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_73_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_74_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_65_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_66_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_67_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_68_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_69_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_60_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_61_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_62_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_63_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_64_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_55_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_56_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_57_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_58_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_59_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_50_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_51_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_52_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_53_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_54_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_45_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_46_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_47_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_48_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_49_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_40_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_41_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_42_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_43_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_44_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_35_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_36_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_37_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_38_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_39_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_30_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_31_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_32_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_33_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_34_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_25_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_26_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_27_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_28_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.rooted_grade_leaf_29_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.all_142_rooted_grade_transports
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_selected_high_crossing
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_selected_grade_crossings
+#print axioms Erdos151.Order67.G14.rank_ten_eleven_nine_marked_at_low
+#print axioms Erdos151.Order67.G14.marked_degree_at_least_nine_of_grade_cap
+#print axioms Erdos151.Order67.G14.exists_minimal_uncolourable_core
+#print axioms Erdos151.Order67.G14.rank_ten_eleven_low_ramsey_core
+#print axioms Erdos151.Order67.G14.two_triangles_of_minimal
+#print axioms Erdos151.Order67.G14.rank_ten_eleven_fourteen_low_ramsey_core
+#print axioms Erdos151.Order67.G14.edge_count_of_ramsey_core
+#print axioms Erdos151.Order67.G14.rank_ten_eleven_original_marked_core_size
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_physical_row
+#print axioms Erdos151.Order67.G13.seven_low_spokes_of_small_lower
+#print axioms Erdos151.Order67.G13.original_rank_twelve_impossible_of_small_lower
+#print axioms Erdos151.Order67.G13.addable_of_zero_eligible
+#print axioms Erdos151.Order67.G13.contacts_lower_of_private_pool
+#print axioms Erdos151.Order67.G13.exists_max_addable_pool_private_bound
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_selected_incidence
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_adjacent_contact_bound
+#print axioms Erdos151.Order67.RankTenJoint.eight_terminal_raw_charged
+#print axioms Erdos151.Order67.RankTenJoint.eight_terminal_selected_high_grades
+#print axioms Erdos151.Order67.G13.dominated_small_lower
+#print axioms Erdos151.Order67.G13.seven_low_spokes
+#print axioms Erdos151.Order67.G13.rank_twelve_original_impossible
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_grade_incidence_budget
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_row_actual_miss
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_row_charge
+#print axioms Erdos151.Order67.RankTenJoint.eight_terminal_actual_grade_budget
+#print axioms Erdos151.Order67.RankTenJoint.eight_pivot_grades_of_exterior_terminals
+#print axioms Erdos151.Order67.RankTenJoint.eight_terminal_exterior_charge_budget
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_pivot_charge_budget
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_pivot_two_charge_budgets
+#print axioms Erdos151.Order67.RankTenJoint.eight_exterior_pivot_full_ledger
+#print axioms Erdos151.Order67.RankTenJoint.rank_ten_original_eight_exterior_budget
+#print axioms Erdos151.Order67.G14.rank_twelve_original_noncolourable
+#print axioms Erdos151.Order67.G14.safe_fourteen_of_colourable_at_most_thirteen_high
+#print axioms Erdos151.Order67.G14.transversal_of_colourable_at_most_thirteen_high
+#print axioms Erdos151.Order67.G14.original_counterexample_large_marked_core
+#print axioms Erdos151.Order67.RankTwelveProfile.checked_rooted_leaf_realizes_supplied_profile
+#print axioms Erdos151.Order67.RankTwelveProfile.original_grade_trace_valid
+#print axioms Erdos151.Order67.RankTwelveProfile.original_rooted_grade_box_has_profile
+#print axioms Erdos151.Order67.RankTwelveProfile.original_grade_box_has_supplied_profile
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_low_core
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_low_core
+#print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_two_ranks
+#print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_two_ranks
