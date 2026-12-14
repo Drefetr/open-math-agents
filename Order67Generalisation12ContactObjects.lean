@@ -26,7 +26,7 @@ noncomputable def contactB (G : SimpleGraph (Fin n)) (v x : Fin n) : ℕ := by
 
 /-- Common neighbours of the root and the outsider. -/
 noncomputable def commonNeighbours (G : SimpleGraph (Fin n)) (v x : Fin n) : Finset (Fin n) :=
-  G.neighborFinset v ∩ G.neighborFinset x
+  univ.filter fun z => G.Adj v z ∧ G.Adj x z
 
 /-- Nonisolated common neighbours, i.e. `U(v,x)`. -/
 noncomputable def contactU (G : SimpleGraph (Fin n)) (v x : Fin n) : ℕ := by

@@ -47,7 +47,9 @@ where `t_y` is the number of high bare neighbours. The proof counts the ordered 
 
 `Order67Generalisation12ContactObjects` fixes the per-root contact objects: `contactB` (forbidden contacts into `N(v)`), `commonNeighbours`, `contactU` (nonisolated common neighbours), and `contactLambda2 = min 4 (2B + U)` (twice the clipped `λ`).  It records the clipping bounds `contactLambda2 ≤ 2B + U` and `contactLambda2 ≤ 4`.
 
-The pinned aggregate reports `expected 3634 present 3634 missing [] bad [] errors []`. The expanded import check resolves 6,040 local sources. The changed-module audit passed for 63,714 constants in 3,140 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12ContactIncidence` adds the markedness bridge for the contact incidence: if `y` is a common neighbour of the root `v` and outsider `x`, and `z` is another common neighbour adjacent to `y`, then both `v` and `x` are marked neighbours of `y`.  This is `not_bare_of_common`, `common_witness_marked` and `contactU_witness_marked`, the structural fact that turns `contactU` into the per-vertex distance-two count in the marked link.
+
+The pinned aggregate reports `expected 3637 present 3637 missing [] bad [] errors []`. The expanded import check resolves 6,041 local sources. The changed-module audit passed for 63,722 constants in 3,141 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
