@@ -58,6 +58,7 @@ import Order67Generalisation12AggregateLuna
 import Order67Generalisation12EIdentity
 import Order67Generalisation12GlobalArithmetic
 import Order67Generalisation12ContactCount
+import Order67Generalisation12NonedgeCount
 import Order67ThirteenHighElevenSixHubC4CommonTerminalLuna
 import Order67ThirteenHighElevenSixHubP3PairShapeLuna
 import Order67ThirteenHighElevenSixSpokeConsequences
@@ -3384,6 +3385,7 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.G12.sum_highIncidence_eq_zero
 #print axioms Erdos151.Order67.G12.g12_global_nonneg_of_score_bounds
 #print axioms Erdos151.Order67.G12.sum_bareContacts_neighborFinset_eq
+#print axioms Erdos151.Order67.G12.card_edgeFinset_add_card_compl_edgeFinset
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_28
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_27
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_26

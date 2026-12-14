@@ -25,7 +25,13 @@ This isolates the remaining graph content to exactly the two counting inequaliti
 
 The proof expands the bare contacts into the forbidden link, swaps the root and outsider sums, and evaluates the remaining root sum on a bare edge `xy` as the link `(N y) \ {x}` of size `d_y − 1`.
 
-The pinned aggregate reports `expected 3626 present 3626 missing [] bad [] errors []`. The expanded import check resolves 6,035 local sources. The changed-module audit passed for 63,678 constants in 3,135 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12NonedgeCount` supplies the marked-link base: for a finite simple graph `F`,
+
+`#F.edgeFinset + #Fᶜ.edgeFinset = (Fintype.card V).choose 2`.
+
+Thus the saturated-link term `C(h,2) − m` is the complement-edge count of the link, which is where the useful marked contacts (distance-two pairs) live.
+
+The pinned aggregate reports `expected 3627 present 3627 missing [] bad [] errors []`. The expanded import check resolves 6,036 local sources. The changed-module audit passed for 63,685 constants in 3,136 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
