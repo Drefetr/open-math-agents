@@ -2,6 +2,19 @@
 
 ## Current checkpoint, 14 December 2026
 
+### Generalisation route: G12 high-incidence identity
+
+The assembly target is now the generalisation route (G11-G15) rather than the rank-by-rank `excludeTen`/`excludeEleven` split. It proves safe-cap-13 order bounds uniformly in the high count, so `highCount = 13` is covered by the same argument as the higher-cap cases.
+
+`Order67Generalisation12EIdentity` formalises the first of the three global G12 score identities. With `H` the set of vertices of bare degree at least six, `t_v` the number of high bare neighbours of `v`, and `i_v b_v` the bare degree at a high and zero at a low, it proves
+
+- `sum_highBareContacts_eq_sum_highDegreeIndicator`: `∑_v t_v = ∑_{v high} bareDegree G v`, by counting the ordered bare incidences with a high endpoint from either end;
+- `sum_highIncidence_eq_zero`: `∑_v (t_v - i_v b_v) = 0`.
+
+The same file supplies `highSet`, `highBareContacts`, `highDegreeIndicator` and `highIncidence`, matching the `E_v` of the G12 weighted count. The remaining two global inequalities are `∑ C_v ≥ -2H(H-1)` and `∑ D_v ≥ -2H(H-1)`; once those and the local physical-to-stage score bridge are formalised, `G12.no_nonnegative_population_of_main_stage` and `G12.Luna.thirteen_q55_stage_nonnegative_impossible` give the H≤13 contradiction, bypassing the rank-ten/eleven exclusions.
+
+The pinned aggregate reports `expected 3624 present 3624 missing [] bad [] errors []`. The expanded import check resolves 6,033 local sources. The changed-module audit passed for 63,667 constants in 3,133 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### Tight four-contact grade-nine profile
 
 `Order67ThirteenHighTenNineFourTight` compiles with the pinned compiler. In the original rank-ten counterexample, take a grade-nine high `x` with `bareContacts G H x = 4` and a non-bare adjacent high `y`. The set `J = bareRow G x ∪ {y}` is an independent ten, and `rank_ten_original_nine_four_tight` proves `(J∩H).card = 5`, `∑ v∈J∩H, bareDegree G v = 45`, and `bareDegree G v = 9` for every `v ∈ J∩H`. It also proves that every `v ∈ J\H` has `bareDegree G v = 5`, that `effective G J = 63`, and that every exterior `z ≠ x` has `bareContacts G J z ≤ 2`.

@@ -55,6 +55,7 @@ import Order67ThirteenHighTenSelectedColumnOverloadTerra
 import Order67ThirteenHighTenEqualityOriginal
 import Order67Generalisation13SevenAnchors
 import Order67Generalisation12AggregateLuna
+import Order67Generalisation12EIdentity
 import Order67ThirteenHighElevenSixHubC4CommonTerminalLuna
 import Order67ThirteenHighElevenSixHubP3PairShapeLuna
 import Order67ThirteenHighElevenSixSpokeConsequences
@@ -3377,6 +3378,8 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.EightExterior.all_eight_exterior_histograms
 #print axioms Erdos151.Order67.G12.population_bound_of_scans
 #print axioms Erdos151.Order67.G12.no_nonnegative_population_of_main_stage
+#print axioms Erdos151.Order67.G12.sum_highBareContacts_eq_sum_highDegreeIndicator
+#print axioms Erdos151.Order67.G12.sum_highIncidence_eq_zero
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_28
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_27
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_26
