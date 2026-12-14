@@ -1,3 +1,4 @@
+import Order67Generalisation12ActualChildAggregate
 import Order67Generalisation12ContactScoreClosed
 import Order67Generalisation12TriangleBound
 import Order67Generalisation12ChargeLower
@@ -4563,3 +4564,7 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.G12.order67_contact_score_bounds_closed
 #print axioms Erdos151.Order67.G12.order67_population_score_nonneg
 #print axioms Erdos151.Order67.G12.degree_le_thirteen_of_safe_cap
+
+#print axioms Erdos151.Order67.Generalisation12.Luna.exists_actual_child_aggregate_nonneg
+#print axioms Erdos151.Order67.Generalisation12.Luna.exists_actual_child_aggregate_nonneg_of_edge_floors
+#print axioms Erdos151.Order67.Generalisation12.Luna.g12_potential_floor_of_edge_floor
