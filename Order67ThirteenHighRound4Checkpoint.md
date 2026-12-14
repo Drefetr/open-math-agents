@@ -43,7 +43,9 @@ The proof embeds the distance-two pairs into the ordered nonedges and uses `Simp
 
 where `t_y` is the number of high bare neighbours. The proof counts the ordered distinct high pairs as `H(H−1)`, identifies the bare-adjacent ordered pairs with `∑_{y high} t_y` by a fiber count over the first coordinate, and embeds the nonadjacent pairs into the complement of the bare pairs.
 
-The pinned aggregate reports `expected 3630 present 3630 missing [] bad [] errors []`. The expanded import check resolves 6,038 local sources. The changed-module audit passed for 63,706 constants in 3,138 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12ScoreAssembly` performs the final `C`/`D` arithmetic.  Given the contact double count `Λ ≤ F + M − P + 2P₂` with `P₂ ≤ H(H−1)`, the per-root bound `L ≤ Λ`, and `C = F + M − L − P` (and the same shape for `D`), it proves `∑C, ∑D ≥ −2H(H−1)`.  The remaining graph input is exactly the contact double count; the numerical stage and the population scan are already sealed.
+
+The pinned aggregate reports `expected 3632 present 3632 missing [] bad [] errors []`. The expanded import check resolves 6,039 local sources. The changed-module audit passed for 63,708 constants in 3,139 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
