@@ -2,6 +2,18 @@
 
 ## Current checkpoint, 14 December 2026
 
+### Tight four-contact grade-nine profile
+
+`Order67ThirteenHighTenNineFourTight` compiles with the pinned compiler. In the original rank-ten counterexample, take a grade-nine high `x` with `bareContacts G H x = 4` and a non-bare adjacent high `y`. The set `J = bareRow G x ∪ {y}` is an independent ten, and `rank_ten_original_nine_four_tight` proves `(J∩H).card = 5`, `∑ v∈J∩H, bareDegree G v = 45`, and `bareDegree G v = 9` for every `v ∈ J∩H`. It also proves that every `v ∈ J\H` has `bareDegree G v = 5`, that `effective G J = 63`, and that every exterior `z ≠ x` has `bareContacts G J z ≤ 2`.
+
+The proof applies `retained_grade_cost` to `J` for the lower bound on the selected high grades and the grade-nine ceiling for the matching upper bound. The raw bare-degree identity and the effective floor then give the total `70`: `x` is exterior to `J` with all nine bare contacts retained, so its excess term is exactly `9-2=7`, which saturates the total together with the grade bounds on the five selected highs and five selected lows.
+
+`rank_ten_original_nine_four_triangle` records the structural consequence. The two non-bare neighbours of `x` and `y` coincide in a non-bare triangle `x,y,w`; `w` is high, each of `x` and `y` has degree `11`, and each non-bare neighbourhood has exactly two vertices. The tight profile is arithmetically saturated, so excluding this branch still needs a global structural argument.
+
+The pinned aggregate reports `expected 3622 present 3622 missing [] bad [] errors []`. The expanded import check resolves 6,032 local sources. The changed-module audit passed for 63,661 constants in 3,132 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+
+Commands used were `round4-lead/recheck-mod.ps1`, `python -B round4-lead/verify-aggregate.py`, and `python -B Order67ThirteenHighRound4ModuleAudit.py --include .local/order67-thirteen-high/generalisation10-lead/family16-modules.txt --output-dir .local/order67-thirteen-high/generalisation10-lead/family16-all-constants`.
+
 ### Four-contact grade-nine profile and non-bare cap
 
 `Order67ThirteenHighTenNineFourExact` and `Order67ThirteenHighTenNineNonbare` now compile with the pinned compiler. At independence ten, a grade-nine high with exactly four high bare contacts has exactly five ordinary low contacts, all of them bare: `rank_ten_original_nine_four_exact` gives `ordinaryContacts G (lows H) x = 5`, `spokes G H x = 5`, `(bareRow G x ∩ H).card = 4` and `(bareRow G x \ H).card = 5`. The low part of its bare row and its low-neighbour set therefore coincide, so `nonbareOrdinary G x` contains no low vertex (`four_contact_no_nonbare_low`).

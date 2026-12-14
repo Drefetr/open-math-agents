@@ -1,6 +1,7 @@
 import Order67ThirteenHighNineGradeCutoff
 import Order67ThirteenHighTenNineThreeImpossible
 import Order67ThirteenHighTenNineNonbare
+import Order67ThirteenHighTenNineFourTight
 import Order67ThirteenHighTenFiveTwoBareTenTerra
 import Order67ThirteenHighTenNoFiveStrongRowOriginalTerra
 import Order67Generalisation12Q55ProfileCompressionLuna
@@ -4491,6 +4492,8 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.TenSlack.grade_nine_degree_le_eleven
 #print axioms Erdos151.Order67.TenSlack.four_contact_no_nonbare_low
 #print axioms Erdos151.Order67.TenSlack.rank_ten_original_nine_four_nonbare
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_nine_four_tight
+#print axioms Erdos151.Order67.TenSlack.rank_ten_original_nine_four_triangle
 #print axioms Erdos151.Order67.TenSlack.nine_grade_nine_width
 #print axioms Erdos151.Order67.TenSlack.five_second
 #print axioms Erdos151.Order67.TenSlack.five_pair_overlap
