@@ -19,7 +19,13 @@ The same file supplies `highSet`, `highBareContacts`, `highDegreeIndicator` and 
 
 This isolates the remaining graph content to exactly the two counting inequalities for `C` and `D`; the stage scan and `no_nonnegative_population_of_main_stage` then supply the H≤13 contradiction.
 
-The pinned aggregate reports `expected 3625 present 3625 missing [] bad [] errors []`. The expanded import check resolves 6,034 local sources. The changed-module audit passed for 63,668 constants in 3,134 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12ContactCount` formalises the forbidden half of the `C` count. With `X_v = univ \ insert v (N v)` the outsiders of a root, it proves
+
+`∑_v ∑_{x∈X_v} bareContacts G (N v) x = ∑_y (d_y − 1) · bareDegree G y`.
+
+The proof expands the bare contacts into the forbidden link, swaps the root and outsider sums, and evaluates the remaining root sum on a bare edge `xy` as the link `(N y) \ {x}` of size `d_y − 1`.
+
+The pinned aggregate reports `expected 3626 present 3626 missing [] bad [] errors []`. The expanded import check resolves 6,035 local sources. The changed-module audit passed for 63,678 constants in 3,135 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
