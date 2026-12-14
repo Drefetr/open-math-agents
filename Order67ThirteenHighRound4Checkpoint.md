@@ -11,9 +11,15 @@ The assembly target is now the generalisation route (G11-G15) rather than the ra
 - `sum_highBareContacts_eq_sum_highDegreeIndicator`: `∑_v t_v = ∑_{v high} bareDegree G v`, by counting the ordered bare incidences with a high endpoint from either end;
 - `sum_highIncidence_eq_zero`: `∑_v (t_v - i_v b_v) = 0`.
 
-The same file supplies `highSet`, `highBareContacts`, `highDegreeIndicator` and `highIncidence`, matching the `E_v` of the G12 weighted count. The remaining two global inequalities are `∑ C_v ≥ -2H(H-1)` and `∑ D_v ≥ -2H(H-1)`; once those and the local physical-to-stage score bridge are formalised, `G12.no_nonnegative_population_of_main_stage` and `G12.Luna.thirteen_q55_stage_nonnegative_impossible` give the H≤13 contradiction, bypassing the rank-ten/eleven exclusions.
+The same file supplies `highSet`, `highBareContacts`, `highDegreeIndicator` and `highIncidence`, matching the `E_v` of the G12 weighted count.
 
-The pinned aggregate reports `expected 3624 present 3624 missing [] bad [] errors []`. The expanded import check resolves 6,033 local sources. The changed-module audit passed for 63,667 constants in 3,133 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12GlobalArithmetic` formalises the arithmetic step that consumes the three global inequalities. For the stage coefficients `a=2`, `c=2`, `g=7`, `ell=28`, if the local score decomposes as `z_v = 2 r_v + 200 C_v + 700 D_v + 5600 E_v`, then `0 ≤ ∑ r`, `∑ C ≥ -2H(H-1)`, `∑ D ≥ -2H(H-1)` and `∑ E = 0` imply
+
+`0 ≤ ∑ z + 3600 H(H-1)`.
+
+This isolates the remaining graph content to exactly the two counting inequalities for `C` and `D`; the stage scan and `no_nonnegative_population_of_main_stage` then supply the H≤13 contradiction.
+
+The pinned aggregate reports `expected 3625 present 3625 missing [] bad [] errors []`. The expanded import check resolves 6,034 local sources. The changed-module audit passed for 63,668 constants in 3,134 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
