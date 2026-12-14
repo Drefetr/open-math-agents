@@ -31,7 +31,13 @@ The proof expands the bare contacts into the forbidden link, swaps the root and 
 
 Thus the saturated-link term `C(h,2) − m` is the complement-edge count of the link, which is where the useful marked contacts (distance-two pairs) live.
 
-The pinned aggregate reports `expected 3627 present 3627 missing [] bad [] errors []`. The expanded import check resolves 6,036 local sources. The changed-module audit passed for 63,685 constants in 3,136 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12DistanceTwo` closes the marked-link bound. With `distTwoPairs F` the orderered distinct nonadjacent pairs having a common neighbour in `F`, it proves
+
+`#(distTwoPairs F) ≤ 2 * #Fᶜ.edgeFinset`.
+
+The proof embeds the distance-two pairs into the ordered nonedges and uses `SimpleGraph.two_mul_card_edgeFinset` for the complement graph. After halving the ordered count, the useful marked contacts are bounded by `C(h,2) − m`.
+
+The pinned aggregate reports `expected 3628 present 3628 missing [] bad [] errors []`. The expanded import check resolves 6,037 local sources. The changed-module audit passed for 63,693 constants in 3,137 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
