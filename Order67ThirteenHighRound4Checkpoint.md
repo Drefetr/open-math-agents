@@ -49,7 +49,9 @@ where `t_y` is the number of high bare neighbours. The proof counts the ordered 
 
 `Order67Generalisation12ContactIncidence` adds the markedness bridge for the contact incidence: if `y` is a common neighbour of the root `v` and outsider `x`, and `z` is another common neighbour adjacent to `y`, then both `v` and `x` are marked neighbours of `y`.  This is `not_bare_of_common`, `common_witness_marked` and `contactU_witness_marked`, the structural fact that turns `contactU` into the per-vertex distance-two count in the marked link.
 
-The pinned aggregate reports `expected 3637 present 3637 missing [] bad [] errors []`. The expanded import check resolves 6,041 local sources. The changed-module audit passed for 63,722 constants in 3,141 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12ContactBijection` formalises the cyclic incidence bijection.  With `contactLeftSet` the rooted triples `(v,x,y)` and `contactRightSet` the per-link triples `(y,v,x)`, the swap `(v,x,y) ↦ (y,v,x)` is a bijection, so `#contactLeftSet = #contactRightSet`.  The witness `z` makes the two non-bare conditions automatic (`not_bare_of_common`).  The remaining step is the fiberwise identification of the two triple sets with `∑_v∑_{x∈X_v} contactU v x` and `∑_y #(distTwoOrdered y)`.
+
+The pinned aggregate reports `expected 3639 present 3639 missing [] bad [] errors []`. The expanded import check resolves 6,042 local sources. The changed-module audit passed for 63,735 constants in 3,142 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
