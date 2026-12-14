@@ -1,3 +1,4 @@
+import Order67Generalisation12ContactScoreClosed
 import Order67Generalisation12TriangleBound
 import Order67Generalisation12ChargeLower
 import Order67ThirteenHighNineGradeCutoff
@@ -4558,3 +4559,7 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.G12.charge_total_bound
 #print axioms Erdos151.Order67.G12.pointwise_charge_bound
 #print axioms Erdos151.Order67.G12.triangle_free_card_le_privateCap
+
+#print axioms Erdos151.Order67.G12.order67_contact_score_bounds_closed
+#print axioms Erdos151.Order67.G12.order67_population_score_nonneg
+#print axioms Erdos151.Order67.G12.degree_le_thirteen_of_safe_cap
