@@ -16,9 +16,8 @@ open scoped Classical
 variable {n : ℕ} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
 
 /-- The marked-neighbour link of a vertex: neighbours that are not bare. -/
-noncomputable def markedNbrs (G : SimpleGraph (Fin n)) (y : Fin n) : Finset (Fin n) := by
-  classical
-  exact univ.filter fun z => G.Adj y z ∧ ¬ Bare G y z
+noncomputable def markedNbrs (G : SimpleGraph (Fin n)) (y : Fin n) : Finset (Fin n) :=
+  univ.filter fun z => G.Adj y z ∧ ¬ Bare G y z
 
 /-- A common neighbour of a vertex and two adjacent vertices is non-bare. -/
 theorem not_bare_of_common {y v z : Fin n}

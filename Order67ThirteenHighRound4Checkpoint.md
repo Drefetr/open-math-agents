@@ -51,7 +51,11 @@ where `t_y` is the number of high bare neighbours. The proof counts the ordered 
 
 `Order67Generalisation12ContactBijection` formalises the cyclic incidence bijection.  With `contactLeftSet` the rooted triples `(v,x,y)` and `contactRightSet` the per-link triples `(y,v,x)`, the swap `(v,x,y) ↦ (y,v,x)` is a bijection, so `#contactLeftSet = #contactRightSet`.  The witness `z` makes the two non-bare conditions automatic (`not_bare_of_common`).  The remaining step is the fiberwise identification of the two triple sets with `∑_v∑_{x∈X_v} contactU v x` and `∑_y #(distTwoOrdered y)`.
 
-The pinned aggregate reports `expected 3639 present 3639 missing [] bad [] errors []`. The expanded import check resolves 6,042 local sources. The changed-module audit passed for 63,735 constants in 3,142 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+`Order67Generalisation12ContactFiber` completes that identification.  It defines the explicit outsider set and the ordered distance-two link set, proves each rooted fiber has cardinality `contactU v x`, each per-link fiber has cardinality `#(distTwoOrdered y)`, and concludes the incidence identity
+
+`∑_v ∑_{x∈X_v} contactU v x = ∑_y #(distTwoOrdered y)`.
+
+The pinned aggregate reports `expected 3642 present 3642 missing [] bad [] errors []`. The expanded import check resolves 6,043 local sources. The changed-module audit passed for 63,752 constants in 3,143 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 

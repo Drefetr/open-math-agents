@@ -10,14 +10,13 @@ namespace Erdos151.Order67.G12
 open Finset SimpleGraph
 open scoped Classical
 
-variable {n : ℕ} {G : SimpleGraph (Fin n)}
+variable {n : ℕ} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
 
 /-- Rooted contact triples `(v,x,y)`: `x` is an outsider for `v`, `y` is a
 common neighbour, and some common neighbour `z` is adjacent to `y`. -/
 noncomputable def contactLeftSet (G : SimpleGraph (Fin n)) :
-    Finset (Fin n × Fin n × Fin n) := by
-  classical
-  exact univ.filter fun t =>
+    Finset (Fin n × Fin n × Fin n) :=
+  univ.filter fun t =>
     t.2.1 ≠ t.1 ∧ ¬ G.Adj t.1 t.2.1 ∧
       G.Adj t.1 t.2.2 ∧ G.Adj t.2.1 t.2.2 ∧
       ∃ z, G.Adj t.1 z ∧ G.Adj t.2.1 z ∧ G.Adj t.2.2 z
@@ -25,9 +24,8 @@ noncomputable def contactLeftSet (G : SimpleGraph (Fin n)) :
 /-- Per-link triples `(y,v,x)`: `v,x` are marked neighbours of `y` at distance
 two in the marked link. -/
 noncomputable def contactRightSet (G : SimpleGraph (Fin n)) :
-    Finset (Fin n × Fin n × Fin n) := by
-  classical
-  exact univ.filter fun t =>
+    Finset (Fin n × Fin n × Fin n) :=
+  univ.filter fun t =>
     G.Adj t.1 t.2.1 ∧ ¬ Bare G t.1 t.2.1 ∧
       G.Adj t.1 t.2.2 ∧ ¬ Bare G t.1 t.2.2 ∧
       t.2.1 ≠ t.2.2 ∧ ¬ G.Adj t.2.1 t.2.2 ∧

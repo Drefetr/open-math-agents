@@ -29,9 +29,8 @@ noncomputable def commonNeighbours (G : SimpleGraph (Fin n)) (v x : Fin n) : Fin
   univ.filter fun z => G.Adj v z ∧ G.Adj x z
 
 /-- Nonisolated common neighbours, i.e. `U(v,x)`. -/
-noncomputable def contactU (G : SimpleGraph (Fin n)) (v x : Fin n) : ℕ := by
-  classical
-  exact ((commonNeighbours G v x).filter
+noncomputable def contactU (G : SimpleGraph (Fin n)) (v x : Fin n) : ℕ :=
+  ((commonNeighbours G v x).filter
     fun y => ∃ z ∈ commonNeighbours G v x, G.Adj y z).card
 
 /-- Twice the clipped contact `λ(v,x)`. -/

@@ -65,6 +65,7 @@ import Order67Generalisation12ScoreAssembly
 import Order67Generalisation12ContactObjects
 import Order67Generalisation12ContactIncidence
 import Order67Generalisation12ContactBijection
+import Order67Generalisation12ContactFiber
 import Order67ThirteenHighElevenSixHubC4CommonTerminalLuna
 import Order67ThirteenHighElevenSixHubP3PairShapeLuna
 import Order67ThirteenHighElevenSixSpokeConsequences
@@ -3404,6 +3405,9 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.G12.contactU_witness_marked
 #print axioms Erdos151.Order67.G12.contactLeftSet_swap_iff
 #print axioms Erdos151.Order67.G12.card_contactLeftSet_eq_rightSet
+#print axioms Erdos151.Order67.G12.card_contactLeftSet_eq_sum
+#print axioms Erdos151.Order67.G12.card_contactRightSet_eq_sum
+#print axioms Erdos151.Order67.G12.contactU_incidence
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_28
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_27
 #print axioms Erdos151.Order67.ResidualAtlas.residual_extension_9_26
