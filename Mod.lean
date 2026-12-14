@@ -1,3 +1,5 @@
+import Order67Generalisation12TriangleBound
+import Order67Generalisation12ChargeLower
 import Order67ThirteenHighNineGradeCutoff
 import Order67ThirteenHighTenNineThreeImpossible
 import Order67ThirteenHighTenNineNonbare
@@ -4551,3 +4553,8 @@ end Erdos151.Order67.ThirteenHighThirteen
 #print axioms Erdos151.Order67.rank_ten_original_nine_grade
 #print axioms Erdos151.Order67.safe_fourteen_of_thirteen_high_remaining_nine_grade
 #print axioms Erdos151.Order67.transversal_of_thirteen_high_remaining_nine_grade
+
+#print axioms Erdos151.Order67.G12.contactFloor_le_lambdaSum
+#print axioms Erdos151.Order67.G12.charge_total_bound
+#print axioms Erdos151.Order67.G12.pointwise_charge_bound
+#print axioms Erdos151.Order67.G12.triangle_free_card_le_privateCap
