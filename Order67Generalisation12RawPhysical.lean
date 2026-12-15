@@ -85,7 +85,7 @@ theorem physical_exclusion (hn : P.n = n) (hs : 5 ≤ P.s) (ha : 0 ≤ P.a)
       qmin ≤ P.n-1-d+k ∧ (P.n-1-d+k = qmin → 6 ≤ b) ∧
         rawScore P d b k m w ≤ if 6 ≤ b then hi else lo)
     (neg : ∀ H : Nat, H ≤ 13 → (n : Int)*lo + (H : Int)*(hi-lo) < 0)
-    (ceiling : Ceiling (P.s-1) qmax) (floors : WeightedRows P qmin qmax)
+    (ceiling : Ceiling (P.s-1) qmax ∨ qmax = n-1) (floors : WeightedRows P qmin qmax)
     (h4 : G.CliqueFree 4) (cap : ∀ T, Erdos151.Order67.Safe G T → T.card ≤ P.s)
     (hc : Erdos151.Order67.highCount G ≤ 13) (hb : ∀ v, bareDegree G v ≤ 10) : False := by
   let X := fun v => Classical.choice (shared_root_exists G v P.s h4 cap)
@@ -107,7 +107,6 @@ theorem physical_exclusion (hn : P.n = n) (hs : 5 ≤ P.s) (ha : 0 ≤ P.a)
     have eq : Fintype.card {x // x ∈ R v} = P.n - 1 - G.degree v + (X v).I.card := by
       rw [Fintype.card_coe, hn]
       exact (X v).order_eq
-    have up := ceiling (J v) cls
     have hd : G.degree v ≤ P.s := by
       simpa using cap _ (Erdos151.Pack_Clique151Pivot_good_neighborhood G h4 v)
     have part := original_partition G v
@@ -117,6 +116,16 @@ theorem physical_exclusion (hn : P.n = n) (hs : 5 ≤ P.s) (ha : 0 ≤ P.a)
       rw [Fintype.card_fin] at hk
       have he := marked_original_card G v
       omega
+    have up : Fintype.card {x // x ∈ R v} ≤ qmax := by
+      rcases ceiling with bound | hmax
+      · exact bound (J v) cls
+      · rw [Fintype.card_coe,hmax]
+        have hcard := card_le_univ (G.neighborFinset v)
+        rw [card_neighborFinset_eq_degree, Fintype.card_fin] at hcard
+        have hlt := G.degree_lt_card_verts v
+        rw [Fintype.card_fin] at hlt
+        rw [show (R v).card = n-1-G.degree v+(X v).I.card from (X v).order_eq]
+        omega
     obtain ⟨low,high,bound⟩ := scan hd (by omega : bareDegree G v ≤ G.degree v)
       (hb v) hk (X v).lookup (eq ▸ up)
     refine ⟨?_,bound⟩

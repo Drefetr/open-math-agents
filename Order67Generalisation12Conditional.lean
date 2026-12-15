@@ -44,7 +44,7 @@ theorem exclude60 (ceiling : Ceiling 11 52) (rows : WeightedRows rawStage60 48 5
     (hc : Erdos151.Order67.highCount G ≤ 13) (hb : ∀ v, bareDegree G v ≤ 10) : False :=
   physical_exclusion rawStage60 G rfl (by decide) (by decide) (by decide)
     48 52 (-23760) 85892 (fun hd hb' h10 hk hp hq => raw_row60 hd hb' h10 hk hp hq)
-    (by intro H hH; omega) ceiling rows h4 cap hc hb
+    (by intro H hH; omega) (Or.inl ceiling) rows h4 cap hc hb
 
 theorem ceiling59 (ceiling : Ceiling 11 52) (rows : WeightedRows rawStage60 48 52) :
     Ceiling 12 59 := by
@@ -57,7 +57,7 @@ theorem exclude67 (ceiling : Ceiling 12 59) (rows : WeightedRows rawStage67 55 5
     (hc : Erdos151.Order67.highCount G ≤ 13) (hb : ∀ v, bareDegree G v ≤ 10) : False :=
   physical_exclusion rawStage67 G rfl (by decide) (by decide) (by decide)
     55 59 (-15904) 66054 (fun hd hb' h10 hk hp hq => raw_row67 hd hb' h10 hk hp hq)
-    (by intro H hH; omega) ceiling rows h4 cap hc hb
+    (by intro H hH; omega) (Or.inl ceiling) rows h4 cap hc hb
 
 end Generalisation12.Luna
 open Generalisation12.Luna (Ceiling WeightedRows exclude67 ceiling59)

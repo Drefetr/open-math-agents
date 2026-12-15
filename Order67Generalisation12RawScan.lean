@@ -16,7 +16,7 @@ def rawStage60 : Stage :=
   ⟨13, 12, 60, 31, 3, 10, 0, 0, #[0, 16726, 17018, 19339, 20757, 21751], false, false⟩
 
 def rawFloor (A : Stage) (q : Nat) : Int :=
-  A.floors[q - childBase A]?.getD 0
+  A.floors[min q (childMax A) - childBase A]?.getD 0
 
 def rawScore (A : Stage) (d b k m w : Nat) : Int :=
   let h : Int := ↑(d - b)
@@ -78,24 +78,24 @@ theorem raw_row60 {d b k m w : Nat} (hd : d ≤ 12) (hb : b ≤ d) (hb10 : b ≤
 
 /-- Allow the extra orders reached by the elementary G11 calculation. -/
 def wideStage67 : Stage :=
-  ⟨13, 13, 67, 31, 11, 36, 0, 0, #[0, 0, 21550, 22750, 24060, 25160, 26200, 28350, 26880], false, false⟩
+  ⟨13, 13, 67, 31, 11, 36, 0, 0, #[0, 0, 21550, 22750, 24060, 25160, 26200, 28350], false, false⟩
 
 def wideStage60 : Stage :=
   { rawStage60 with floors := #[0, 16726, 17018, 19339, 20757, 21751, 23882] }
 
-private theorem wide67 : checkRaw wideStage67 55 61 (-78884) 325339 = true := by decide
-private theorem wide60 : checkRaw wideStage60 48 53 (-23760) 85892 = true := by decide
+private theorem wide67 : checkRaw wideStage67 55 66 (-78884) 325339 = true := by decide
+private theorem wide60 : checkRaw wideStage60 48 59 (-23760) 85892 = true := by decide
 
 theorem wide_row67 {d b k m w : Nat} (hd : d ≤ 13) (hb : b ≤ d) (hb10 : b ≤ 10)
     (hk : k ≤ d - b) (hp : linkProfile (d - b) k = some (m, w))
-    (hq : 66 - d + k ≤ 61) :
+    (hq : 66 - d + k ≤ 66) :
     55 ≤ 66 - d + k ∧ (66 - d + k = 55 → 6 ≤ b) ∧
       rawScore wideStage67 d b k m w ≤ if 6 ≤ b then 325339 else -78884 :=
   raw_row_of_scan wide67 hd hb hb10 hk hp hq
 
 theorem wide_row60 {d b k m w : Nat} (hd : d ≤ 12) (hb : b ≤ d) (hb10 : b ≤ 10)
     (hk : k ≤ d - b) (hp : linkProfile (d - b) k = some (m, w))
-    (hq : 59 - d + k ≤ 53) :
+    (hq : 59 - d + k ≤ 59) :
     48 ≤ 59 - d + k ∧ (59 - d + k = 48 → 6 ≤ b) ∧
       rawScore wideStage60 d b k m w ≤ if 6 ≤ b then 85892 else -23760 :=
   raw_row_of_scan wide60 hd hb hb10 hk hp hq
