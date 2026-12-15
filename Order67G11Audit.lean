@@ -9,6 +9,7 @@ import Order67G11TwentyOneTables
 import Order67G11TwentyOneColour
 import Order67G11PoolPath
 import Order67G11AnchorRoot
+import Order67G11AnchorEquality
 import Order67G11ActiveFourContacts
 import Order67G11TwentyTwoColour
 import Order67G11DynamicCount
@@ -84,6 +85,11 @@ open Erdos151.Order67
 #check G11Core.dynamicCount_le
 #check G11Core.internal_loss
 #check G11Core.pool_energy_drop
+#check G11.six_anchor_equality
+#check G11Core.Critical.excess_four_of_max_nine
+#check G11Core.Critical.excess_four_of_twenty_one
+#check G11Core.Excess.high_total
+#check G11Core.Critical.eighty_six
 #check G11Core.pool_lower
 #check G11Core.pool_step
 #check G11Core.residualW_width_lower
@@ -163,6 +169,11 @@ open Erdos151.Order67
 #print axioms G11Core.dynamicCount_le
 #print axioms G11Core.internal_loss
 #print axioms G11Core.pool_energy_drop
+#print axioms G11.six_anchor_equality
+#print axioms G11Core.Critical.excess_four_of_max_nine
+#print axioms G11Core.Critical.excess_four_of_twenty_one
+#print axioms G11Core.Excess.high_total
+#print axioms G11Core.Critical.eighty_six
 #print axioms G11Core.pool_lower
 #print axioms G11Core.pool_step
 #print axioms G11Core.residualW_width_lower
