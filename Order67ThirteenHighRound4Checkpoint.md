@@ -1,6 +1,56 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
-## Current checkpoint, 14 December 2026
+## 15 December 2026 — conditional G12 integration
+
+Proof revision `c586f5ca4c6f5ddb0baa65e832604bd343f333e1`, based on `d4cfde3b34a08982a958e00cdf6e038f507f012d`.
+
+**The unconditional cutoff remains twelve highs.** Rank twelve is excluded at thirteen highs. Ranks ten and eleven supply the common bare-degree ceiling ten in the new conditional argument. The latter still allows grade ten. No G15 cutoff follows.
+
+### Original graph theorems
+
+Each theorem below takes an original K4-free graph on Fin 67 with at most thirteen highs. The conclusions are a safe set of size at least fourteen and, for the transversal counterparts, clique transversal number at most 53.
+
+* `safe_fourteen_thirteen_high_of_weighted_rows` uses the cap-12 order ceiling 59 and row A.
+* `safe_fourteen_thirteen_high_two_stage` and `transversal_thirteen_high_two_stage` use the cap-11 order ceiling 52 and rows A and B. The graph theorem `exclude60` and the restriction theorem `ceiling59` prove the intermediate cap-12 ceiling. Alternatively `ceiling59_of_wide` uses only row C.
+* `safe_fourteen_thirteen_high_wide` and `transversal_thirteen_high_wide` use only row D on reduced graphs. This is the shortest current list of graph premises in this approach.
+
+In all cases the graph class consists of finite labelled K4-free graphs with the indicated safe cap, at most thirteen vertices of forbidden degree at least six, and forbidden degrees at most ten. A ceiling bounds the order of every graph in the class. Each row bounds **100e − 31M** from below in increasing order, with at most twelve highs required of the graph at the first order only. Reduced graphs have a triangle witness on every marked edge. The adapter `weightedRows_of_reduced` allows each weighted input to be proved only on reduced graphs.
+
+| Row | Safe cap | Orders | Required floors |
+|---|---:|---|---|
+| A | 12 | 55–59 | 20461, 22748, 24081, 25519, 26704 |
+| B | 11 | 48–52 | 16726, 17018, 19339, 20757, 21751 |
+| C | 11 | 48–53 | 16726, 17018, 19339, 20757, 21751, 23882 |
+| D | 12 | 55–60 | 21550, 22750, 24060, 25160, 26200, 28350 |
+
+The wide scan includes every child order through 66. For a child larger than 60, restrict to any 60 vertices, preserving both labels and the safe, high and forbidden degree caps. The identity 100e − 31M = 69e + 31B shows that restriction cannot increase the potential. Thus 28350 also applies at orders 61–66. The same argument extends C through 59. Neither wide scan requires an order exclusion. None of these arrays is asserted as an unconditional graph theorem.
+
+### How the sums connect
+
+`SharedRoot` keeps the saturation witness, maximum independent set, embedding and selected image, the same graph reindexed onto the marked neighbours, and the true deletion order, safe-cap drop, high loss and both profile inequalities. The zero-link case uses the empty set. A triangle witness rules out marked degree one.
+
+`physical_exclusion` fixes one such family. The deletion aggregate uses its actual residual bound. The contact sum uses the reindexed extensions, via the generalized local charge floor, clipping bounded by the raw contact count and `raw_all_le`. Hence the total contact contribution is nonnegative without the high-pair correction. The joint comparison uses 138a ≤ 200c and replaces the two link terms together. The finite row checks need no local contact test, either high-contact score or arbitrary retained-set floor. For at most thirteen highs the population maxima are −114 for A, −124 for B and C, and −30329 for D.
+
+Restriction preserves both labels. Each unwitnessed marked edge removed subtracts exactly 69 from the potential. The inherited forbidden-edge cap at order 55 with twelve highs is 167. This cap alone does not sharpen the old two-coordinate adapter, as e = 254, M = 113 already gives 21897 within the cap.
+
+### Remaining semantic work
+
+The replay in `Order67Generalisation12ElementaryReplay.py` feeds the 468 checked-in Lean profiles to the G11 elementary integer verifier, checks its full transcript, then compares the K = 13, forbidden cap = 10 entries to A, C and D. At cap twelve the six numerical entries are 21876, 23125, 24401, 25746, 27174, 28678. At cap eleven the first exclusion is 54, which explains the extra order in C. This replay uses the elementary branch and does not require the published-input tables. It does not prove these bounds on graphs.
+
+The companion `Order67Generalisation12Reachable.tsv` gives the conservative predecessor list for D in the elementary K = 13, forbidden cap = 10 replay. Each finite value is a certificate target for 100e − uM at the stated weight u. The six targets use weight 31. Other rows keep all slope inputs to the joint integer projection and every positive support entry. An excluded order accounts for omitted supports at or above that order. The list can overcount where the verifier returns early. It omits the separate triangle-free recurrence and catalogue construction.
+
+To close the wide endpoint, prove row D. The open G11 obligations include completeness and transport for maximal triangle-free links, semantic validity of the distributions in the weighted recurrence, the colourable and noncolourable branches with their elementary base bounds, and induction through the needed predecessor rows. No published theorem, catalogue coverage assertion or numerical replay was installed as a Lean axiom.
+
+### Verification scope
+
+Lean 4.33.1 compiled the changed proof files against cached imports. The transitive axiom audit passed for 116,501 constants in 5,222 imported Order67 modules with the allowed set `propext`, `Classical.choice` and `Quot.sound`. The separate source-only import check resolved 6,062 project sources including Mod and the changed targets. The full source dependency closure has **not** been rebuilt. The theorem hypotheses above remain open regardless of the axiom report.
+
+`Order67Generalisation12Verification.txt.gz` records the proof revision, source and log hashes, build commands, exact theorem types, imported module counts and the numerical replay. Its SHA256 is `d2a66977e66cbc71040ba92e1a10d2f0000e773cc8ff02890e816c4f953e2e62`.
+
+The historical Round 4 module artifact ends with 3,112 modules and 63,491 constants. The direct checkpoint artifact covers 65 project sources and 97 reports. The historical claim of 3,143 modules and 63,752 constants was not supported by that stored artifact. The new imported-module audit has a different scope.
+
+
+## Historical checkpoint, 14 December 2026
 
 ### Generalisation route: G12 high-incidence identity
 
@@ -55,7 +105,7 @@ where `t_y` is the number of high bare neighbours. The proof counts the ordered 
 
 `∑_v ∑_{x∈X_v} contactU v x = ∑_y #(distTwoOrdered y)`.
 
-The pinned aggregate reports `expected 3642 present 3642 missing [] bad [] errors []`. The expanded import check resolves 6,043 local sources. The changed-module audit passed for 63,752 constants in 3,143 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
+The pinned aggregate reports `expected 3642 present 3642 missing [] bad [] errors []`. The expanded import check resolves 6,043 local sources. The stored changed-module audit covers 63,491 constants in 3,112 modules, with only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Tight four-contact grade-nine profile
 
