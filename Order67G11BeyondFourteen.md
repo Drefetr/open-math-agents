@@ -258,3 +258,23 @@ tar -xzf Order67G11TwentyOneVerification.tar.gz -C .local/g11-record21
 python -B Order67G11Rebuild.py --revision bdedb6d498364fbd642b2709cbe7f05be0accc2f --target Order67G11Audit --out .local/g11-recheck21 --reductions .local/g11-record21
 python -B Order67G11Evidence.py --build .local/g11-recheck21 --archive .local/g11-recheck21.tar.gz --replay
 ```
+
+## Frozen verification through twenty-two highs
+
+The [verification archive](Order67G11TwentyTwoVerification.tar.gz) records Git revision `7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559`. The Lean 4.33.1 build continued from earlier targets. The build script matched source, import, object and log hashes before reusing any project object. The audit covered 392 imported project modules and 12,766 declarations. The 28 exact types include both original-graph conclusions for every cutoff from 13 through 22 and the eight conditional and closed stage signatures. The only reported axioms for the endpoints were `propext`, `Classical.choice` and `Quot.sound`. All 32 archived arithmetic logs matched a fresh replay.
+
+| File | SHA-256 |
+|---|---|
+| Archive | `90b3697c061e6ccb9f1a060987110b50fc4e337f442f0b4a1ac4cde871b687c6` |
+| manifest.json | `afcbe8a4d4cf37475d19727bb5a8c8cb16e0d6dbf75bc68f6a214aedbc353b69` |
+| logs/Order67G11Audit.log | `b6720587b1b9cf93ba72fe4940d9835e2759981377af023c356f471c67d266e8` |
+
+The first command checks the archive and reruns the arithmetic. The remaining commands give a fresh source build with the [library prerequisites](Order67G11Proof.md#reproduction) and archived reductions.
+
+```powershell
+python -B Order67G11Evidence.py --archive Order67G11TwentyTwoVerification.tar.gz --replay
+New-Item -ItemType Directory -Force .local/g11-record22
+tar -xzf Order67G11TwentyTwoVerification.tar.gz -C .local/g11-record22
+python -B Order67G11Rebuild.py --revision 7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559 --target Order67G11Audit --out .local/g11-recheck22 --reductions .local/g11-record22
+python -B Order67G11Evidence.py --build .local/g11-recheck22 --archive .local/g11-recheck22.tar.gz --replay
+```
