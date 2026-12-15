@@ -12,7 +12,7 @@ open scoped Classical
 
 def flag {n : Nat} (A : Finset (Fin n)) (v : Fin n) : Bool := decide (v ∈ A)
 
-private theorem flag_supplement_le {n : Nat} (G : SimpleGraph (Fin n))
+theorem flag_supplement_le {n : Nat} (G : SimpleGraph (Fin n))
     (A : Finset (Fin n)) (hA : ∀ v ∈ A, 8 ≤ (markedNbrs G v ∩ A).card)
     (v : Fin n) (l : Nat) :
     (∑ y ∈ markedNbrs G v, if flag A v && !flag A y then l else 0) ≤
@@ -36,7 +36,7 @@ variable {n s K : Nat} (G : SimpleGraph (Fin n)) (X : ∀ v, SharedRoot G v s)
   (A : Finset (Fin n)) (Q : Bool → Quotes)
     (supplement : Nat → Nat → Nat → Nat) (P : Bool → Nat → Nat → Nat)
 
-private theorem flag_price_le (hd : ∀ y, G.degree y ≤ 13) (v y : Fin n) :
+theorem flag_price_le (hd : ∀ y, G.degree y ≤ 13) (v y : Fin n) :
     markedPrice G X y v ≤ 26 := by
   have part := original_partition G y
   have dy := hd y

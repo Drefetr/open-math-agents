@@ -39,6 +39,13 @@ open Erdos151.Order67
 #check transversal_of_at_most_seventeen_high
 #check safe_fourteen_of_at_most_eighteen_high
 #check transversal_of_at_most_eighteen_high
+#check safe_fourteen_of_at_most_nineteen_high
+#check transversal_of_at_most_nineteen_high
+#check G11.Nineteen.marked_noncolourable
+#check G11.Nineteen.priced
+#check G11.Nineteen.choose_region
+#check G11.Band.exclude
+#check G11.lifted67
 #check G11.Eighteen.marked_noncolourable
 #check G11.Seventeen.exclude60
 #check G11.Sixteen.exclude60
@@ -59,6 +66,13 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_seventeen_high
 #print axioms safe_fourteen_of_at_most_eighteen_high
 #print axioms transversal_of_at_most_eighteen_high
+#print axioms safe_fourteen_of_at_most_nineteen_high
+#print axioms transversal_of_at_most_nineteen_high
+#print axioms G11.Nineteen.marked_noncolourable
+#print axioms G11.Nineteen.priced
+#print axioms G11.Nineteen.choose_region
+#print axioms G11.Band.exclude
+#print axioms G11.lifted67
 #print axioms G11.Eighteen.marked_noncolourable
 #print axioms G11.Seventeen.exclude60
 #print axioms G11.Sixteen.exclude60
