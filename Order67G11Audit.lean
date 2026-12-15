@@ -1,0 +1,43 @@
+import Order67G11Ceilings
+import Lean.Util.CollectAxioms
+
+/-! Check every declaration in the project modules and the upstream
+reductions imported by the rank-free proof, including private declarations. -/
+open Lean Elab Command
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+
+run_cmd do
+  let env ← getEnv
+  let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let mut checked := 0
+  let mut modules := 0
+  for mod in env.header.moduleNames do
+    unless ["Order67", "ResidualComparison", "RootedSpokeExtension", "OMAReductions."].any
+        (fun prefixName => mod.toString.startsWith prefixName) do continue
+    let some idx := env.getModuleIdx? mod | throwError "Missing module {mod}"
+    let data := env.header.moduleData[idx.toNat]!
+    IO.println s!"MODULE {mod} {data.constNames.size}"
+    modules := modules + 1
+    for decl in data.constNames do
+      for ax in ← collectAxioms decl do
+        unless allowed.contains ax do
+          throwError "Unexpected axiom {ax} in {decl}"
+      checked := checked + 1
+  IO.println s!"VERIFIED {modules} modules and {checked} constants"
+
+open Erdos151.Order67
+#check safe_fourteen_of_at_most_thirteen_high
+#check transversal_of_at_most_thirteen_high
+#check safe_fourteen_of_at_most_fourteen_high
+#check transversal_of_at_most_fourteen_high
+#check G11.ceiling52
+#check G11.ceiling59
+#check G11.wide_weighted
+#print axioms safe_fourteen_of_at_most_thirteen_high
+#print axioms transversal_of_at_most_thirteen_high
+#print axioms safe_fourteen_of_at_most_fourteen_high
+#print axioms transversal_of_at_most_fourteen_high
+#print axioms G11.ceiling52
+#print axioms G11.ceiling59
+#print axioms G11.wide_weighted

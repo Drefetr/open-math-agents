@@ -1,4 +1,4 @@
-import Order67Generalisation12CompactCheck
+import Order67G11StrongContact
 import Order67G11TriangleValues
 
 /-! An integer verifier for one weighted column at each safe cap.
@@ -42,11 +42,9 @@ structure Dual where
   deletion : Nat
   deriving Inhabited
 
-def contactStage (s n : Nat) : Stage := { firstStage with s, n }
-
 def chargeBound (s n d b m : Nat) : Int :=
   let h := d-b
-  2 * (Int.ofNat ((d-1)*b + (h*(h-1)/2 - m))) - contactFloor (contactStage s n) d b
+  2 * (Int.ofNat ((d-1)*b + (h*(h-1)/2 - m))) - strongContactFloorAt n s d b
 
 def tailBound (h k : Nat) : Nat :=
   (k*(h-k) - k*((h-2)/k+1))/2
@@ -62,7 +60,7 @@ def rhs (a : Dual) (j d b : Nat) : Int :=
   a.scale * (100 * (d : Int) - j * (Int.ofNat (d-b)))
 
 def checkAt (p : Table) (a : Dual) (s n j d b k : Nat) : Bool :=
-  if p.supports (n-1-d+k) then
+  if p.supports (n-1-d+k) = true ∧ (9 ≤ d-b → 4 ≤ k) then
     match linkProfile (d-b) k with
     | none => true
     | some (m,_) =>
@@ -109,14 +107,14 @@ def checkTable (p T : Table) (H D s : Nat) (duals : List Dual) : Bool :=
 theorem endpoints {p : Table} {a : Dual} {D s n j d b k m w : Nat}
     (scan : scanDual p a D s n j = true)
     (hd : d ≤ s) (hb : b ≤ d) (hD : b ≤ D) (hk : k ≤ d-b)
-    (profile : linkProfile (d-b) k = some (m,w)) (hq : p.supports (n-1-d+k) = true) :
+    (cut : 9 ≤ d-b → 4 ≤ k) (profile : linkProfile (d-b) k = some (m,w)) (hq : p.supports (n-1-d+k) = true) :
     score p a s n d b k m 0 ≤ rhs a j d b ∧
     score p a s n d b k m (d-b) ≤ rhs a j d b := by
   have get {z : Nat} {f : Nat → Bool} {i : Nat} (h : (List.range (z+1)).all f = true)
       (hi : i ≤ z) : f i = true :=
     List.all_eq_true.mp h _ (List.mem_range.mpr (Nat.lt_succ_of_le hi))
   have h := get (get (get scan hd) (Nat.le_min.mpr ⟨hb,hD⟩)) hk
-  simpa only [checkAt,hq,if_true,profile,decide_eq_true_eq] using h
+  simpa only [checkAt,if_pos (And.intro hq cut),profile,decide_eq_true_eq] using h
 
 theorem row_of_check {p T : Table} {H D s : Nat} {duals : List Dual}
     (ok : checkTable p T H D s duals = true)

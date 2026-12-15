@@ -12,9 +12,9 @@ variable {p : Table} {a : Dual} {H D s n j d b k m w y : Nat}
 /-- The two endpoints dominate every intermediate value of the received count. -/
 theorem score_le (scan : scanDual p a D s n j = true)
     (hd : d ≤ s) (hb : b ≤ d) (hD : b ≤ D) (hk : k ≤ d-b) (hy : y ≤ d-b)
-    (profile : G12.linkProfile (d-b) k = some (m,w)) (hq : p.supports (n-1-d+k) = true) :
+    (cut : 9 ≤ d-b → 4 ≤ k) (profile : G12.linkProfile (d-b) k = some (m,w)) (hq : p.supports (n-1-d+k) = true) :
     score p a s n d b k m y ≤ rhs a j d b := by
-  obtain ⟨lo,hi⟩ := endpoints scan hd hb hD hk profile hq
+  obtain ⟨lo,hi⟩ := endpoints scan hd hb hD hk cut profile hq
   let slope := 2 * (a.deletion : Int) * (100*(d : Int) - p.j*Int.ofNat (d-b)) - a.balance
   have affine (i : Nat) : score p a s n d b k m i =
       score p a s n d b k m 0 + (i : Int) * slope := by

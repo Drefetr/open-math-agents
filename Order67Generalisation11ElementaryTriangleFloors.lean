@@ -1,5 +1,6 @@
 import Order67Generalisation11TriangleDeletion
-import Order67Generalisation11TriangleData
+import Order67G11TriangleValues
+import Mathlib.Tactic.IntervalCases
 import Order67Generalisation11TriangleInduction
 
 /-! Elementary triangle-free density inputs, obtained at every admissible order. -/
@@ -53,9 +54,8 @@ private theorem physical_row (s : Nat) (prev : List Nat) (old : Scalar.Covers (F
     have hnum := degree_inequality hall (degree_bounds G hG hc v) hf
     omega
 
-theorem elementary_triangle_floors :
-    Scalar.Covers (Feasible 11) floors11 ∧ Scalar.Covers (Feasible 12) floors12 ∧
-      Scalar.Covers (Feasible 13) floors13 := by
+theorem all_triangle_ranks {s : Nat} (hs : s ≤ 13) :
+    Scalar.Covers (Feasible s) (G11.triangleRow s) := by
   have h1 : Scalar.Covers (Feasible 1) floors1 := rank_covers (physical_row 0 [0] zero_covers) rank_1_verified
   have h2 : Scalar.Covers (Feasible 2) floors2 := rank_covers (physical_row 1 floors1 h1) rank_2_verified
   have h3 : Scalar.Covers (Feasible 3) floors3 := rank_covers (physical_row 2 floors2 h2) rank_3_verified
@@ -69,7 +69,27 @@ theorem elementary_triangle_floors :
   have h11 : Scalar.Covers (Feasible 11) floors11 := rank_covers (physical_row 10 floors10 h10) rank_11_verified
   have h12 : Scalar.Covers (Feasible 12) floors12 := rank_covers (physical_row 11 floors11 h11) rank_12_verified
   have h13 : Scalar.Covers (Feasible 13) floors13 := rank_covers (physical_row 12 floors12 h12) rank_13_verified
-  exact ⟨h11,h12,h13⟩
+  interval_cases s <;> intro n E h
+  · exact zero_covers h
+  · exact h1 h
+  · exact h2 h
+  · exact h3 h
+  · exact h4 h
+  · exact h5 h
+  · exact h6 h
+  · exact h7 h
+  · exact h8 h
+  · exact h9 h
+  · exact h10 h
+  · exact h11 h
+  · exact h12 h
+  · exact h13 h
+
+theorem elementary_triangle_floors :
+    Scalar.Covers (Feasible 11) floors11 ∧ Scalar.Covers (Feasible 12) floors12 ∧
+      Scalar.Covers (Feasible 13) floors13 :=
+  ⟨all_triangle_ranks (by decide : 11 ≤ 13), all_triangle_ranks (by decide : 12 ≤ 13),
+    all_triangle_ranks (le_refl 13)⟩
 
 theorem triangle_free_order_sixty_seven_edges_ge_318 (G : SimpleGraph (Fin 67))
     (hG : G.CliqueFree 3) (hI : ∀ T : Finset (Fin 67), G.IsIndepSet T → T.card≤13) :
@@ -79,6 +99,7 @@ theorem triangle_free_order_sixty_seven_edges_ge_318 (G : SimpleGraph (Fin 67))
   rw [elementary_lookups.1] at he
   exact Option.some.inj he ▸ hE
 
+#print axioms all_triangle_ranks
 #print axioms elementary_triangle_floors
 #print axioms triangle_free_order_sixty_seven_edges_ge_318
 end Erdos151.Order67.TriangleFloor

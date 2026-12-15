@@ -21,7 +21,7 @@ theorem checked_row_sound {H D s n j : Nat} {p : Table} {a : Dual} {goal : Optio
   have hd : G.degree v ≤ s := by
     simpa using cap _ (Erdos151.Pack_Clique151Pivot_good_neighborhood G h4 v)
   obtain ⟨pop,scan⟩ := ok.2.resolve_left (by omega)
-  exact checkTotal_sound pop (physical_bound G hu prev scan h4 cap hH hD (Or.inr core))
+  exact checkTotal_sound pop (physical_bound G hs hu prev scan h4 cap hH hD (Or.inr core))
 
 /-- One induction step. The predecessor is a theorem on all labelled graphs,
 so each application sees its own physical child without recomputing labels. -/

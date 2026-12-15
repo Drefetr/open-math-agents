@@ -1,32 +1,48 @@
 import Order67G11Bounds
-import Order67Generalisation12Wide
+import Order67G11Top
+import Order67G11TopData
 
-/-! The original order-67 safe set and transversal statements. -/
+/-! Unconditional safe-set and transversal bounds at order 67.
+Both certificates work directly on the original graph with bare degree up to 13. -/
 namespace Erdos151.Order67
-open Finset SimpleGraph G12
-open Generalisation12.Luna (ReducedRows)
+open Finset SimpleGraph G11
 open scoped Classical
-
-theorem G11.wide_rows : ReducedRows wideStage67 55 60 := by
-  intro V _ _ L _ _ cls _ lo hi _
-  have price := (G11.table12_sound L cls.1 cls.2.1 cls.2.2.1 (fun v => (cls.2.2.2 v).trans (by decide))).2
-  refine le_trans ?_ price
-  generalize Fintype.card V = n at lo hi ⊢
-  interval_cases n <;> decide +kernel
 
 theorem safe_fourteen_of_at_most_thirteen_high
     {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 13) :
-    ∃ T, 14 ≤ T.card ∧ Erdos151.Order67.Safe G T :=
-  safe_fourteen_thirteen_high_wide G11.wide_rows h4 hc
+    ∃ T, 14 ≤ T.card ∧ Safe G T := by
+  by_contra miss
+  have cap (T) (hT : Safe G T) : T.card ≤ 13 :=
+    Nat.le_of_lt_succ (lt_of_not_ge fun h => miss ⟨T,h,hT⟩)
+  exact top_exclusion G table31 top13 verified_top13
+    (table31_sound.restrict (by decide) le_rfl) h4 cap hc
 
 theorem transversal_of_at_most_thirteen_high
     {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 13) :
     G.cliqueTransversalNumber ≤ 53 :=
-  transversal_thirteen_high_wide G11.wide_rows h4 hc
+  (exists_safe_iff_transversal_le (k := 14) h4 (by decide)).mp
+    (safe_fourteen_of_at_most_thirteen_high h4 hc)
 
-#print axioms G11.wide_rows
+theorem safe_fourteen_of_at_most_fourteen_high
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 14) :
+    ∃ T, 14 ≤ T.card ∧ Safe G T := by
+  by_contra miss
+  have cap (T) (hT : Safe G T) : T.card ≤ 13 :=
+    Nat.le_of_lt_succ (lt_of_not_ge fun h => miss ⟨T,h,hT⟩)
+  exact top_exclusion G table12 top14 verified_top14 table12_sound h4 cap hc
+
+theorem transversal_of_at_most_fourteen_high
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 14) :
+    G.cliqueTransversalNumber ≤ 53 :=
+  (exists_safe_iff_transversal_le (k := 14) h4 (by decide)).mp
+    (safe_fourteen_of_at_most_fourteen_high h4 hc)
+
 #check safe_fourteen_of_at_most_thirteen_high
 #check transversal_of_at_most_thirteen_high
+#check safe_fourteen_of_at_most_fourteen_high
+#check transversal_of_at_most_fourteen_high
 #print axioms safe_fourteen_of_at_most_thirteen_high
 #print axioms transversal_of_at_most_thirteen_high
+#print axioms safe_fourteen_of_at_most_fourteen_high
+#print axioms transversal_of_at_most_fourteen_high
 end Erdos151.Order67

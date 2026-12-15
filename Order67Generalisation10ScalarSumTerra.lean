@@ -1,4 +1,5 @@
-import Order67FourFiveRootWidthDensity
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Tactic.Linarith
 
 /-! Generic finite summation for Generalisation 10's scalar row. -/
 namespace Erdos151.Order67.Generalisation10
