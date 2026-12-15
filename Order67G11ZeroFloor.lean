@@ -5,6 +5,7 @@ import Order67G11ZeroPrism
 import Order67G11ZeroHorizontal
 import Order67G11PureSmall
 import Order67G11TwentyFourFloor
+import Order67G11CoreCharge
 
 /-! The two strengthened contact bounds. The finite reduction is used only
 on six through eight outsiders. Its two possible residual configurations
