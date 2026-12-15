@@ -1,5 +1,7 @@
 import Order67G11
 import Order67G11Live
+import Order67G11CoreSix
+import Order67G11LeafPaymentAverage
 import Order67G11ResidualWeight
 import Order67G11TwentyTables
 import Order67G11RemovalBound
@@ -64,6 +66,35 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_one_high
 #check safe_fourteen_of_at_most_twenty_two_high
 #check transversal_of_at_most_twenty_two_high
+#check safe_fourteen_of_at_most_twenty_three_high
+#check transversal_of_at_most_twenty_three_high
+#check G11.TwentyThree.one_requirement
+#check G11.TwentyThree.exclude67
+#check G11.TwentyThree.coversA
+#check G11.TwentyThree.coversC
+#check G11.TwentyThree.coversD
+#check G11.TwentyThree.coversE
+#check G11.TwentyThree.marked_noncolourable
+#check G11.TwentyThree.priced
+#check G11.TwentyThree.small_child
+#check G11.Pure.ledger
+#check G11.pure_allowance
+#check G11.mixed_clipped_remaining
+#check G11Core.Flow.all_covered
+#check G11Core.Flow.first_reach
+#check G11Core.Flow.solve_le
+#check G11Core.Flow.paid_of_sweep
+#check G11Core.live_minimum_eight
+#check G11Core.live_drop_eight
+#check G11Core.live_dense_eight
+#check G11Core.Critical.no_all_light_diamond
+#check G11Core.Critical.excess_six
+#check G11Core.Critical.eighty_seven
+#check G11Core.Critical.excess_eight
+#check G11Core.Critical.eighty_eight
+#check G11Core.Critical.excess_density
+#check G11Core.leaf_pool_step
+#check G11Core.residualW_leaf_lower
 #check G11.TwentyTwo.one_requirement
 #check G11.TwentyTwo.exclude67
 #check G11.TwentyTwo.coversA
@@ -204,6 +235,35 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_one_high
 #print axioms safe_fourteen_of_at_most_twenty_two_high
 #print axioms transversal_of_at_most_twenty_two_high
+#print axioms safe_fourteen_of_at_most_twenty_three_high
+#print axioms transversal_of_at_most_twenty_three_high
+#print axioms G11.TwentyThree.one_requirement
+#print axioms G11.TwentyThree.exclude67
+#print axioms G11.TwentyThree.coversA
+#print axioms G11.TwentyThree.coversC
+#print axioms G11.TwentyThree.coversD
+#print axioms G11.TwentyThree.coversE
+#print axioms G11.TwentyThree.marked_noncolourable
+#print axioms G11.TwentyThree.priced
+#print axioms G11.TwentyThree.small_child
+#print axioms G11.Pure.ledger
+#print axioms G11.pure_allowance
+#print axioms G11.mixed_clipped_remaining
+#print axioms G11Core.Flow.all_covered
+#print axioms G11Core.Flow.first_reach
+#print axioms G11Core.Flow.solve_le
+#print axioms G11Core.Flow.paid_of_sweep
+#print axioms G11Core.live_minimum_eight
+#print axioms G11Core.live_drop_eight
+#print axioms G11Core.live_dense_eight
+#print axioms G11Core.Critical.no_all_light_diamond
+#print axioms G11Core.Critical.excess_six
+#print axioms G11Core.Critical.eighty_seven
+#print axioms G11Core.Critical.excess_eight
+#print axioms G11Core.Critical.eighty_eight
+#print axioms G11Core.Critical.excess_density
+#print axioms G11Core.leaf_pool_step
+#print axioms G11Core.residualW_leaf_lower
 #print axioms G11.TwentyTwo.one_requirement
 #print axioms G11.TwentyTwo.exclude67
 #print axioms G11.TwentyTwo.coversA

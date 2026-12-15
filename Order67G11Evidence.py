@@ -38,7 +38,9 @@ REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCe
            "CoreSize", "CoreSizeEight", "CoreSizeNine", "TwentyTables", "RemovalCheck",
            "TwentyColour", "TwentyVerify", "TwentyOneColour", "TwentyOneTables",
            "PoolCheck", "TwentyOneVerify", "CoreSizeTen", "TwentyTwoColour", "CoreExcess",
-           "TwentyTwoTables", "DynamicCheck", "TwentyTwoVerify", "Stages"]
+           "TwentyTwoTables", "DynamicCheck", "TwentyTwoVerify", "Stages",
+           "CoreDiamond", "CoreEight", "TwentyThreeColour", "TwentyThreeTables",
+           "TwentyThreeVerify", "FlowCheck", "FlowRender"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
