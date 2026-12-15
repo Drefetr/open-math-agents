@@ -10,7 +10,7 @@ q = 66 − d + k,                 H' ≤ H − i − a.
 
 The arguments below all use the same retained set for the contact, deletion and incidence estimates at a root. They keep the term in forbidden edges in every weighted recurrence. Each checked table is turned into a theorem about all labelled graphs in its stated domain. In particular, a child need not itself have come from any particular parent.
 
-The [twenty-three-high theorem](#twenty-three-highs) has just the original graph hypotheses. The proof proceeds by induction on the high count starting from the fourteen-high result. The [critical graph argument](Order67G11CriticalCore.md) is independent of the order-67 assumptions.
+Both the [twenty-three-high theorem](#twenty-three-highs) and the [twenty-four-high extension](Order67G11TwentyFour.md) have just the original graph hypotheses. The proof proceeds by induction on the high count starting from the fourteen-high result. The [critical graph argument](Order67G11CriticalCore.md) is independent of the order-67 assumptions.
 
 ## Changes through nineteen highs
 

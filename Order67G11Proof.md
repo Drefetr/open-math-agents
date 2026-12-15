@@ -1,6 +1,6 @@
 # Erdős 151 at order 67
 
-See also the [two-stage argument and rank audit](Order67G11Stages.md) and the [extensions through twenty-three high vertices](Order67G11BeyondFourteen.md#twenty-three-highs).
+See also the [two-stage argument and rank audit](Order67G11Stages.md) and the [proofs through twenty-three high vertices](Order67G11BeyondFourteen.md#twenty-three-highs) and the [twenty-four-high extension](Order67G11TwentyFour.md).
 
 ## The thirteen-high theorem
 

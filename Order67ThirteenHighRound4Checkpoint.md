@@ -1,5 +1,11 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
+## 16 December 2026 NZDT — twenty-four high vertices
+
+At `f74588564e61fbe4ecdfd76a6ebc85f7c5fa7ce6` the [safe-set and transversal theorems](Order67G11TwentyFour.lean) take just K₄-freeness and at most 24 highs. The [proof guide](Order67G11TwentyFour.md) explains the stronger contact bounds, the two comparison cases and the five alternatives for the deletion argument. This is a separate rank-free argument. It uses no G15 assumption.
+
+The two final declarations and 28 supporting declarations passed a combined Lean check with precompiled imports. The independent arithmetic replays covered all 125 population cases and 3,110,625 initial tuples. The complete source build and transitive audit through 24 are tracked separately.
+
 ## 16 December 2026 NZDT — two-stage verification and the twenty-three-high theorem
 
 The [two-stage reduction](Order67G11Stages.md) now supplies every one of its lower-order graph inputs. At `32d55c7008328d008651f45adb7cc8a115186fe9` its [clean build and audit](Order67G11StagesVerification.tar.gz) covered 149 imported project modules and 4,545 declarations. It checked twelve signatures and four arithmetic replays. The original K₄-free and high-count hypotheses suffice in both final conclusions. The optional rank-based proof used a cached environment with [known differences from the source inventory](Order67G11Stages.md#reconstructing-the-rank-inputs).
