@@ -17,7 +17,7 @@ FIRST = {8: 14, 9: 23, 10: 30, 11: 40, 12: 53}
 EXCLUDED = {8: 36, 9: 42, 10: 48, 11: 55}
 
 
-def verify(data, caps=CAPS, active=ACTIVE):
+def verify(data, caps=CAPS, active=ACTIVE, excluded=EXCLUDED):
     assert WEIGHT == {8: 50, 9: 46, 10: 43, 11: 40, 12: 33}
     keys = [(max(caps), s) for s in range(8, 12)] + [(k, 12) for k in caps]
     assert set(data) == {f"{k}_{s}" for k, s in keys}
@@ -25,7 +25,7 @@ def verify(data, caps=CAPS, active=ACTIVE):
     done = {}
     for cap, s in keys:
         rows = data[f"{cap}_{s}"]
-        assert [row["n"] for row in rows] == list(range(FIRST[s], EXCLUDED.get(s, 60) + 1))
+        assert [row["n"] for row in rows] == list(range(FIRST[s], excluded.get(s, 60) + 1))
         # Prices below the start are zero by nonnegativity, exactly as in Table.price.
         if s != 12:
             done.update({(s, n): 0 for n in range(FIRST[s])})
@@ -37,9 +37,9 @@ def verify(data, caps=CAPS, active=ACTIVE):
             assert all(len(pair) == 2 and all(type(x) is int for x in pair)
                        for pair in row.get("U", []))
             assert target is None or (type(target) is int and target >= 0)
-            assert (target is None) == (n == EXCLUDED.get(s))
+            assert (target is None) == (n == excluded.get(s))
             colourable(s, n, target, tri[s], WEIGHT[s], cap)
-            trials, impossible = noncolourable(row, done, cap, EXCLUDED, active)
+            trials, impossible = noncolourable(row, done, cap, excluded, active)
             count += trials
             skipped += impossible
             if s != 12:

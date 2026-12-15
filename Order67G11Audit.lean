@@ -9,7 +9,7 @@ import Order67G11TwentyOneTables
 import Order67G11TwentyOneColour
 import Order67G11PoolPath
 import Order67G11AnchorRoot
-import Order67G11AnchorEquality
+import Order67G11MarkedAnchor
 import Order67G11ActiveFourContacts
 import Order67G11TwentyTwoColour
 import Order67G11DynamicCount
@@ -60,6 +60,24 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_high
 #check safe_fourteen_of_at_most_twenty_one_high
 #check transversal_of_at_most_twenty_one_high
+#check safe_fourteen_of_at_most_twenty_two_high
+#check transversal_of_at_most_twenty_two_high
+#check G11.TwentyTwo.one_requirement
+#check G11.TwentyTwo.exclude67
+#check G11.TwentyTwo.coversA
+#check G11.TwentyTwo.coversB
+#check G11.TwentyTwo.coversC
+#check G11.TwentyTwo.coversD
+#check G11.TwentyTwo.coversE
+#check G11.TwentyTwo.table22_sound
+#check G11.marked_anchor_limits
+#check G11Core.Dynamic.solve_le
+#check G11Core.Dynamic.alternatives
+#check G11Core.Dynamic.checked_of_guided
+#check G11Core.Dynamic.verifiedA
+#check G11Core.Dynamic.verifiedB
+#check G11Core.Dynamic.verifiedC
+#check G11Core.Dynamic.verifiedD
 #check G11Core.pool_bound
 #check G11.TwentyOne.one_requirement
 #check G11.TwentyOne.exclude67
@@ -144,6 +162,24 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_high
 #print axioms safe_fourteen_of_at_most_twenty_one_high
 #print axioms transversal_of_at_most_twenty_one_high
+#print axioms safe_fourteen_of_at_most_twenty_two_high
+#print axioms transversal_of_at_most_twenty_two_high
+#print axioms G11.TwentyTwo.one_requirement
+#print axioms G11.TwentyTwo.exclude67
+#print axioms G11.TwentyTwo.coversA
+#print axioms G11.TwentyTwo.coversB
+#print axioms G11.TwentyTwo.coversC
+#print axioms G11.TwentyTwo.coversD
+#print axioms G11.TwentyTwo.coversE
+#print axioms G11.TwentyTwo.table22_sound
+#print axioms G11.marked_anchor_limits
+#print axioms G11Core.Dynamic.solve_le
+#print axioms G11Core.Dynamic.alternatives
+#print axioms G11Core.Dynamic.checked_of_guided
+#print axioms G11Core.Dynamic.verifiedA
+#print axioms G11Core.Dynamic.verifiedB
+#print axioms G11Core.Dynamic.verifiedC
+#print axioms G11Core.Dynamic.verifiedD
 #print axioms G11Core.pool_bound
 #print axioms G11.TwentyOne.one_requirement
 #print axioms G11.TwentyOne.exclude67
