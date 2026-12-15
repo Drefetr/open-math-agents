@@ -12,7 +12,7 @@ Both endpoint declarations passed Lean using precompiled imports. All 53 arithme
 
 At `f74588564e61fbe4ecdfd76a6ebc85f7c5fa7ce6` the [safe-set and transversal theorems](Order67G11TwentyFour.lean) take just K₄-freeness and at most 24 highs. The [proof guide](Order67G11TwentyFour.md) explains the stronger contact bounds, the two comparison cases and the five alternatives for the deletion argument. This is a separate rank-free argument. It uses no G15 assumption.
 
-The two final declarations and 28 supporting declarations passed a combined Lean check with precompiled imports. The independent arithmetic replays covered all 125 population cases and 3,110,625 initial tuples. The complete source build and transitive audit through 24 are tracked separately.
+The [frozen audit through 24 highs](Order67G11TwentyFourVerification.tar.gz) covered 576 imported project modules and 22,389 declarations. It checked 32 exact signatures, and all 45 independent arithmetic replays passed. These replays include all 125 population cases and 3,110,625 initial tuples.
 
 ## 16 December 2026 NZDT — two-stage verification and the twenty-three-high theorem
 

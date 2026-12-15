@@ -88,3 +88,23 @@ python -B Order67G11TwentyFourVerify.py
 python -B Order67G11TideCheck.py
 python -B Order67G11TideRender.py
 ```
+
+## Frozen verification through twenty-four highs
+
+The [verification archive](Order67G11TwentyFourVerification.tar.gz) records Git revision `f74588564e61fbe4ecdfd76a6ebc85f7c5fa7ce6`. Lean 4.33.1 compiled all 577 project sources, including the audit driver, in an initially empty output directory. After an interruption, the build script checked the hashes of sources, imports, objects and logs before continuing in the same directory. The audit covered 576 imported project modules and 22,389 declarations. The 32 exact types include both original-graph conclusions for every cutoff from 13 through 24 and the eight conditional and closed stage signatures. The only reported axioms for the endpoints were `propext`, `Classical.choice` and `Quot.sound`. All 45 archived arithmetic logs matched a fresh replay.
+
+| File | SHA-256 |
+|---|---|
+| Archive | `7e1bed369bb64b6ff6f81d9460dd2f38dce62817f47c8e7fd8fbb9351781119c` |
+| manifest.json | `eed2ba4e020b9a250da249a2e403b5a14ebed0f3f0331ca0477a3e85671a28c1` |
+| logs/Order67G11Audit.log | `4b81a40b34fb29dc017076ea67bbfa52ad4fec856faeb711b4f5a59dc0e8a7c3` |
+
+The first command checks the archive and reruns the arithmetic. The remaining commands give a fresh source build with the [library prerequisites](Order67G11Proof.md#reproduction) and archived reductions.
+
+```powershell
+python -B Order67G11Evidence.py --archive Order67G11TwentyFourVerification.tar.gz --sha256 7e1bed369bb64b6ff6f81d9460dd2f38dce62817f47c8e7fd8fbb9351781119c --replay
+New-Item -ItemType Directory -Force .local/g11-record24
+tar -xzf Order67G11TwentyFourVerification.tar.gz -C .local/g11-record24
+python -B Order67G11Rebuild.py --revision f74588564e61fbe4ecdfd76a6ebc85f7c5fa7ce6 --target Order67G11Audit --out .local/g11-recheck24 --reductions .local/g11-record24
+python -B Order67G11Evidence.py --build .local/g11-recheck24 --archive .local/g11-recheck24.tar.gz --replay
+```
