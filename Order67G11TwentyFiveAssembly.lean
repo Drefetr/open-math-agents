@@ -40,7 +40,8 @@ theorem exclude_of_coverage
   have hx : (Band.heavySet G).card ≤ 25 :=
     (card_le_card (Band.heavy_subset G)).trans hc.le
   obtain ⟨T,valid,neg⟩ := coverage r hr _ hx
-  exact exclude G X h4 cap hc (contact_lower G h4 cap spare hc) ne valid req neg
+  exact exclude (K:=standard) G X h4 cap hc (contact_lower G h4 cap spare hc) ne valid
+    (ordinary_width G h4 cap) req neg
 
 #print axioms preserve_spare
 #print axioms exclude_of_coverage

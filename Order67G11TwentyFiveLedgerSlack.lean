@@ -7,7 +7,7 @@ namespace Erdos151.Order67.G11.TwentyFive
 open Finset SimpleGraph G12 Generalisation12.Luna Erdos151.Order67.G11.Pure
 open scoped Classical
 
-variable (G : SimpleGraph (Fin 67))
+variable {K : Nat} (G : SimpleGraph (Fin 67))
 
 noncomputable def lowSlack (v : Fin 67) : Nat :=
   if bareDegree G v < 6 then clipSlack G v else 0
@@ -15,9 +15,9 @@ noncomputable def lowSlack (v : Fin 67) : Nat :=
 private noncomputable def lowMiss (x : (Fin 67)) :=
   (highSet G)ᶜ \ (((highSet G)ᶜ).filter (Bare G x))
 
-private theorem lowMiss_card (hc : Erdos151.Order67.highCount G = 25) (x : (Fin 67)) :
-    (lowMiss G x).card = 42 - (bareDegree G x - highBareContacts G x) := by
-  have h : (highSet G).card = 25 := hc
+private theorem lowMiss_card (hc : Erdos151.Order67.highCount G = K) (x : (Fin 67)) :
+    (lowMiss G x).card = 67 - K - (bareDegree G x - highBareContacts G x) := by
+  have h : (highSet G).card = K := hc
   have split : ((highSet G)ᶜ).filter (Bare G x) =
       (univ.filter (Bare G x)) \ ((highSet G).filter (Bare G x)) := by
     ext v
@@ -57,10 +57,10 @@ private theorem paths (x : (Fin 67)) : (∑ v ∈ lowMiss G x, contactB G v x) �
   exact (card_le_card (filter_subset_filter _ (show lowMiss G x ⊆ (highSet G)ᶜ from
     sdiff_subset))).trans (low_degree G y)
 
-theorem low_allowance (hc : Erdos151.Order67.highCount G = 25) (c beta : (Fin 67) → Nat)
+theorem low_allowance (hc : Erdos151.Order67.highCount G = K) (c beta : (Fin 67) → Nat)
     (pure : ∀ x, 0 < beta x → 6 ≤ bareDegree G x ∧ G.degree x = bareDegree G x)
     (cost : ∀ v x, bareDegree G v < 6 → beta x ≤ c v) :
-    (∑ x, beta x * (4 * (42 - (bareDegree G x - highBareContacts G x)))) ≤
+    (∑ x, beta x * (4 * (67 - K - (bareDegree G x - highBareContacts G x)))) ≤
       (∑ v, c v * lowSlack G v) +
       ∑ x, ∑ y ∈ univ.filter (Bare G x), 2 * beta x * (G.degree y - highBareContacts G y) := by
   let pay (v x : (Fin 67)) := if bareDegree G v < 6 ∧ x ∈ outsiderSet G v ∩ highSet G then
@@ -109,8 +109,8 @@ theorem low_allowance (hc : Erdos151.Order67.highCount G = 25) (c beta : (Fin 67
 variable (A : Finset (Fin 67)) (L : Band.System) (R : Rebate)
 
 theorem low_sum (ok : checkPairs L R = true) (hd : ∀ y, G.degree y ≤ 13)
-    (hc : Erdos151.Order67.highCount G = 25) :
-    (∑ v, Int.ofNat (beta G A R v * (4*(42-(bareDegree G v-highBareContacts G v))))) ≤
+    (hc : Erdos151.Order67.highCount G = K) :
+    (∑ v, Int.ofNat (beta G A R v * (4*(67-K-(bareDegree G v-highBareContacts G v))))) ≤
     (∑ v, Int.ofNat ((paidRate G A L v).q.clipped * lowSlack G v)) +
     ∑ v, ∑ y ∈ univ.filter (Bare G v),
       Int.ofNat (2*beta G A R v*(G.degree y-highBareContacts G y)) := by

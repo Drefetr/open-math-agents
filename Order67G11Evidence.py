@@ -47,6 +47,12 @@ TWENTY_FOUR_REPLAYS = ["ZeroAtlas", "ZeroPrices", "TwentyFourColour",
                        "TwentyFourVerify", "TideCheck", "TideRender"]
 TWENTY_FIVE_REPLAYS = ["PairVerify", "TenRootFinite", "ElevenRootFinite", "ElevenRootFiniteFive",
                        "SurgeCheck", "SurgeRender", "TwentyFiveVerify", "TwentyFiveColour"]
+FRONTIER_TYPES = {
+    "twenty_six_high_one_heavy": (26, "(he : (G11.Band.heavySet G).card ≤ 1)"),
+    "twenty_nine_high_width": (29, "(hw : ∀ (v : Fin 67), G.degree v + bareDegree G v ≤ 21)"),
+    "twenty_nine_high_local": (29, "(hl : ∀ (v : Fin 67), ∀ I ⊆ G.neighborFinset v, G.IsIndepSet ↑I → I.card ≤ 10)"),
+    "twenty_nine_high_indepNum_ten": (29, "(ha : G.indepNum ≤ 10)"),
+}
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -66,6 +72,14 @@ def identify(manifest, audit):
     require(manifest.get("audit") == total and total in audit.splitlines(), "Incorrect audit count")
     flat = " ".join(audit.split())
     types = []
+
+    def verify_type(name, expected):
+        printed = re.search(r"^" + re.escape(name) + r" [^\n]*(?:\n [^\n]*)*", audit, flags=re.M)
+        require(printed and " ".join(printed.group().split()) == expected, f"Changed signature for {name}")
+        report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
+        require(report in flat, f"Unexpected axiom report for {name}")
+        types.append(expected)
+
     for k, word in enumerate(WORDS, 13):
         for title, result in (("safe_fourteen", "∃ T, 14 ≤ T.card ∧ Safe G T"),
                               ("transversal", "G.cliqueTransversalNumber ≤ 53")):
@@ -76,11 +90,7 @@ def identify(manifest, audit):
             if k > 14 and owner not in modules:
                 require(name not in flat, f"Unexpected endpoint outside {owner}")
                 continue
-            printed = re.search(r"^" + re.escape(name) + r" [^\n]*(?:\n [^\n]*)*", audit, flags=re.M)
-            require(printed and " ".join(printed.group().split()) == expected, f"Changed signature for {name}")
-            report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
-            require(report in flat, f"Unexpected axiom report for {name}")
-            types.append(expected)
+            verify_type(name, expected)
     if manifest["target"] == STAGES or "Order67G11TwoStage" in modules:
         graph = " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 13) : "
         for word, premises in STAGE_TYPES.items():
@@ -88,11 +98,19 @@ def identify(manifest, audit):
                                   ("transversal", "G.cliqueTransversalNumber ≤ 53")):
                 name = f"Erdos151.Order67.{title}_thirteen_high_{word}"
                 expected = name + premises + graph + result
-                printed = re.search(r"^" + re.escape(name) + r" [^\n]*(?:\n [^\n]*)*", audit, flags=re.M)
-                require(printed and " ".join(printed.group().split()) == expected, f"Changed signature for {name}")
-                report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
-                require(report in flat, f"Unexpected axiom report for {name}")
-                types.append(expected)
+                verify_type(name, expected)
+    frontier = {}
+    if "Order67G11Frontier" in modules:
+        frontier.update(FRONTIER_TYPES)
+    if "Order67G11Double" in modules:
+        frontier["twenty_six_high_two_heavy"] = (26, "(he : (G11.Band.heavySet G).card ≤ 2)")
+    if frontier:
+        for tag, (k, premise) in frontier.items():
+            graph = " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) " + f"(hc : highCount G ≤ {k}) "
+            for title, result in (("safe_fourteen", "∃ T, 14 ≤ T.card ∧ Safe G T"),
+                                  ("transversal", "G.cliqueTransversalNumber ≤ 53")):
+                name = f"Erdos151.Order67.{title}_of_at_most_{tag}"
+                verify_type(name, f"{name}{graph}{premise} : {result}")
     return types
 
 
@@ -105,6 +123,11 @@ def frozen_inputs(revision):
 def replay_list(sources):
     if STAGES in sources:
         return STAGE_REPLAYS
+    if "Order67G11Frontier" in sources:
+        checks = REPLAYS + TWENTY_FOUR_REPLAYS + TWENTY_FIVE_REPLAYS + ["FrontierVerify"]
+        if "Order67G11Double" in sources:
+            checks.append("DoubleVerify")
+        return checks
     if "Order67G11TwentyFive" in sources:
         return REPLAYS + TWENTY_FOUR_REPLAYS + TWENTY_FIVE_REPLAYS
     if "Order67G11TwentyFour" in sources:
@@ -116,7 +139,7 @@ def replays(inputs, sources):
     """Run the pinned replay code and tables without any working-tree imports."""
     if "Order67G11TwentyFive" in sources:
         require(all(f"Order67G11{tag}.py" in inputs for tag in replay_list(sources)),
-                "Missing a required numerical replay at the twenty-five-high cutoff")
+                "Missing a required numerical replay for this high-count bound")
     logs = {}
     env = dict(os.environ, PYTHONUTF8="1", PYTHONPATH="", PYTHONNOUSERSITE="1",
                PYTHONOPTIMIZE="")

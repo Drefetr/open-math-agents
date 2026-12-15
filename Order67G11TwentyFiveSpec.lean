@@ -34,17 +34,17 @@ structure Offer where
   odd : Nat
   miss : Int
 
-def population (T : Offer) (r : Requirement) (x : Nat) : Int :=
-  Band.population T.base 25 x 21 - (T.scale : Int)*r.target - 8*(T.outside : Int) +
+def population (T : Offer) (r : Requirement) (x : Nat) (K : Budget := standard) : Int :=
+  Band.population T.base K.highs x 21 - (T.scale : Int)*r.target - 8*(T.outside : Int) +
     T.tri*(r.triCap : Int) + T.odd*(r.oddCap : Int)
 
 def supplement (L : Band.System) (a : Nat) : Bool :=
   Pure.indexed fun f j b t => decide (f = true → a ≤ (L.rates f j b t).extra)
 
-def score (T : Offer) (r : Requirement) (f : Bool) (d b k t m y : Nat) : Int :=
+def score (T : Offer) (r : Requirement) (f : Bool) (d b k t m y : Nat) (K : Budget := standard) : Int :=
   let M := TwentyFour.minLink (d-b) k m
   T.base.balance * ((k : Int)-y) +
-    charge T.base.L T.rebate f d b t +
+    charge T.base.L T.rebate f d b t K +
     Int.ofNat (mixedCost (T.base.L.prices f) d b k M (TwentyFour.shift b t)) +
     (T.scale : Int) * r.row.localCost f d b k -
     (T.tri : Int) * Pair.Shape.triangle.weight b - (T.odd : Int) * Pair.Shape.odd.weight b +

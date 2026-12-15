@@ -23,7 +23,7 @@ import Order67G11PairLower
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
-reductions imported by the rank-free proof, including private declarations. -/
+reductions imported by the original-graph proofs, including private declarations. -/
 open Lean Elab Command
 set_option maxHeartbeats 0
 set_option maxRecDepth 16000
@@ -72,6 +72,60 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_three_high
 #check safe_fourteen_of_at_most_twenty_four_high
 #check transversal_of_at_most_twenty_four_high
+#check safe_fourteen_of_at_most_twenty_six_high_one_heavy
+#check transversal_of_at_most_twenty_six_high_one_heavy
+#check safe_fourteen_of_at_most_twenty_six_high_two_heavy
+#check transversal_of_at_most_twenty_six_high_two_heavy
+#check G11.Double.exclude26
+#check G11.Double.coverage
+#check G11.Double.colour_coverage
+#check G11.Double.exclude_of_coverage
+#check G11.Double.Colour.exclude
+#check G11.Double.exclude
+#check G11.Double.actual_eligible
+#check G11.Double.small_requirement
+#check G11.Double.conditions
+#check G11.Double.ledger_extra
+#check G11.Double.total_missed
+#check G11.Frontier.ten_debit
+#check G11.Frontier.ten_clip
+#check G11.Frontier.bad_cap
+#check G11.Double.supply
+#check G11.unclipped_price_bound
+#check G11.Three.next_floor
+#check G11.Three.Repairs.budget
+#check G11.Three.contact_floor
+#check G11.Three.exists_assignment_four
+#check G11.Three.Assignment.of_next
+#check G11.Frontier.path_bound
+#check G11.TwentyFive.sum_local
+#check G11.TwentyFive.lower_of_ledger
+#check G11.Frontier.large_requirement
+#check safe_fourteen_of_at_most_twenty_nine_high_width
+#check transversal_of_at_most_twenty_nine_high_width
+#check safe_fourteen_of_at_most_twenty_nine_high_local
+#check transversal_of_at_most_twenty_nine_high_local
+#check safe_fourteen_of_at_most_twenty_nine_high_indepNum_ten
+#check transversal_of_at_most_twenty_nine_high_indepNum_ten
+#check G11.Frontier.exclude26
+#check G11.Frontier.Rank.exclude29
+#check G11.Frontier.coverage
+#check G11.Frontier.colour_coverage
+#check G11.Frontier.Rank.coverage
+#check G11.Frontier.Rank.colour_coverage
+#check G11.Frontier.one_requirement
+#check G11.Frontier.marked_noncolourable
+#check G11.Frontier.exclude_of_coverage
+#check G11.Frontier.contact_one
+#check G11.Frontier.contact_rank
+#check G11.Frontier.local_width
+#check G11.Frontier.ten_one
+#check G11.Frontier.ten_none
+#check G11.Frontier.ten_bound
+#check G11.PureAnchor.Ten.Root.contact_gain
+#check G11.TwentyFive.Valid.fewer
+#check G11.TwentyFive.Colour.Valid.fewer
+#check G11.Frontier.no_heavy
 #check safe_fourteen_of_at_most_twenty_five_high
 #check transversal_of_at_most_twenty_five_high
 #check G11.TwentyFive.exclude67
@@ -294,6 +348,60 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_three_high
 #print axioms safe_fourteen_of_at_most_twenty_four_high
 #print axioms transversal_of_at_most_twenty_four_high
+#print axioms safe_fourteen_of_at_most_twenty_six_high_one_heavy
+#print axioms transversal_of_at_most_twenty_six_high_one_heavy
+#print axioms safe_fourteen_of_at_most_twenty_six_high_two_heavy
+#print axioms transversal_of_at_most_twenty_six_high_two_heavy
+#print axioms G11.Double.exclude26
+#print axioms G11.Double.coverage
+#print axioms G11.Double.colour_coverage
+#print axioms G11.Double.exclude_of_coverage
+#print axioms G11.Double.Colour.exclude
+#print axioms G11.Double.exclude
+#print axioms G11.Double.actual_eligible
+#print axioms G11.Double.small_requirement
+#print axioms G11.Double.conditions
+#print axioms G11.Double.ledger_extra
+#print axioms G11.Double.total_missed
+#print axioms G11.Frontier.ten_debit
+#print axioms G11.Frontier.ten_clip
+#print axioms G11.Frontier.bad_cap
+#print axioms G11.Double.supply
+#print axioms G11.unclipped_price_bound
+#print axioms G11.Three.next_floor
+#print axioms G11.Three.Repairs.budget
+#print axioms G11.Three.contact_floor
+#print axioms G11.Three.exists_assignment_four
+#print axioms G11.Three.Assignment.of_next
+#print axioms G11.Frontier.path_bound
+#print axioms G11.TwentyFive.sum_local
+#print axioms G11.TwentyFive.lower_of_ledger
+#print axioms G11.Frontier.large_requirement
+#print axioms safe_fourteen_of_at_most_twenty_nine_high_width
+#print axioms transversal_of_at_most_twenty_nine_high_width
+#print axioms safe_fourteen_of_at_most_twenty_nine_high_local
+#print axioms transversal_of_at_most_twenty_nine_high_local
+#print axioms safe_fourteen_of_at_most_twenty_nine_high_indepNum_ten
+#print axioms transversal_of_at_most_twenty_nine_high_indepNum_ten
+#print axioms G11.Frontier.exclude26
+#print axioms G11.Frontier.Rank.exclude29
+#print axioms G11.Frontier.coverage
+#print axioms G11.Frontier.colour_coverage
+#print axioms G11.Frontier.Rank.coverage
+#print axioms G11.Frontier.Rank.colour_coverage
+#print axioms G11.Frontier.one_requirement
+#print axioms G11.Frontier.marked_noncolourable
+#print axioms G11.Frontier.exclude_of_coverage
+#print axioms G11.Frontier.contact_one
+#print axioms G11.Frontier.contact_rank
+#print axioms G11.Frontier.local_width
+#print axioms G11.Frontier.ten_one
+#print axioms G11.Frontier.ten_none
+#print axioms G11.Frontier.ten_bound
+#print axioms G11.PureAnchor.Ten.Root.contact_gain
+#print axioms G11.TwentyFive.Valid.fewer
+#print axioms G11.TwentyFive.Colour.Valid.fewer
+#print axioms G11.Frontier.no_heavy
 #print axioms safe_fourteen_of_at_most_twenty_five_high
 #print axioms transversal_of_at_most_twenty_five_high
 #print axioms G11.TwentyFive.exclude67

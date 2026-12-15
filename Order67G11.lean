@@ -11,11 +11,15 @@ import Order67G11TwentyTwo
 import Order67G11TwentyThree
 import Order67G11TwentyFour
 import Order67G11TwentyFive
+import Order67G11Frontier
+import Order67G11Double
 import Order67G11CoreExcess
 import Order67G11CoreSizeEighteen
 import Order67G11CoreCut
 
-/-! Public rank-free Erdős 151 order-67 results. The original-graph
-bounds for at most twenty-five high vertices and the earlier cutoffs
-are in the namespace Erdos151.Order67. Import Order67G11Audit separately
-to run the per-declaration transitive axiom check. -/
+/-! Public Erdős 151 order-67 results. The original-graph
+bounds through 25 highs are unconditional at the stated high counts.
+At 26 highs a further result allows up to two vertices of bare degree above ten.
+Through 29 highs the degree plus bare degree may total at most 21 locally.
+There are also corollaries for local and global independence number at most ten.
+Import Order67G11Audit separately for the transitive axiom check. -/

@@ -10,17 +10,17 @@ open scoped Classical
 open Band
 open TwentyFour (shift)
 
-variable (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
+variable {K : Budget} (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
     (A : Finset (Fin 67)) (L : Band.System)
 
-theorem spend (v : Fin 67) (hL : floor (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
+theorem spend (v : Fin 67) (hL : K.raw (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
       (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) ∧
-      clipped (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
+      K.clip (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
       (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) + clipSlack G v) :
     let d := G.degree v
     let b := bareDegree G v
     let t := highBareContacts G v
-    floor d b t + (clipped d b t - floor d b t) + lowSlack G v ≤
+    K.raw d b t + (K.clip d b t - K.raw d b t) + lowSlack G v ≤
       (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) +
       ∑ x ∈ outsiderSet G v ∩ highSet G, (4 - contactLambda2 G v x) := by
   dsimp only
@@ -28,36 +28,39 @@ theorem spend (v : Fin 67) (hL : floor (G.degree v) (bareDegree G v) (highBareCo
   unfold lowSlack
   split
   · next lo =>
-    rw [low_eq lo]
+    rw [K.low_eq lo]
     omega
   · omega
 
-theorem gap (hd : ∀ y, G.degree y ≤ 13) (hc : Erdos151.Order67.highCount G ≤ 25)
+theorem gap (hd : ∀ y, G.degree y ≤ 13) (hc : Erdos151.Order67.highCount G ≤ K.highs)
     (hA : ∀ v ∈ A, 8 ≤ (markedNbrs G v ∩ A).card)
     (v : Fin 67) (p : Rate) (a : Nat) (ha : flag A v = true → a ≤ p.extra)
     (mark : ∀ (g : Bool) {z u : Nat}, z ≤ 26 → u ≤ 13 →
       p.q.raw*(z : Int) + p.q.clipped*((z : Int)-2*u) ≤
         allowance p (flag A v) g + Int.ofNat (L.prices g z u))
-    (hL : floor (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
-      (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) ∧
-      clipped (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
-      (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) + clipSlack G v) :
+    (hpay :
     let d := G.degree v
     let b := bareDegree G v
     let t := highBareContacts G v
-    let ell := floor d b t
+    K.raw d b t + (K.clip d b t - K.raw d b t) + lowSlack G v ≤
+      (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) +
+      ∑ x ∈ outsiderSet G v ∩ highSet G, (4 - contactLambda2 G v x)) :
+    let d := G.degree v
+    let b := bareDegree G v
+    let t := highBareContacts G v
+    let ell := K.raw d b t
     let f := flag A v
     p.q.raw*((rawSupply G X v : Int)-ell) +
       ((t : Int)*p.q.upperH + Int.ofNat (b-t)*p.q.upperL) +
       Int.ofNat (p.q.clipped * lowSlack G v) + Int.ofNat (a * surplus G A v) ≤
-      rootQuote p.q 25 d b t ell - Int.ofNat (p.q.clipped * (clipped d b t - ell)) +
+      rootQuote p.q K.highs d b t ell - Int.ofNat (p.q.clipped * (K.clip d b t - ell)) +
       Int.ofNat (if f then (d-b-8)*p.extra else 0) +
       (∑ y ∈ univ.filter (Bare G v), mixedOwed p.q b (bareDegree G y) (highBareContacts G y)) +
       ∑ y ∈ markedNbrs G v, Int.ofNat (L.prices (flag A y) (markedPrice G X y v)
         (shift (bareDegree G y) (highBareContacts G y))) := by
   intro d b t ell f
   have clip := Int.ofNat_le.mpr (Nat.mul_le_mul_left p.q.clipped
-    ((Nat.add_le_add_right (spend G v hL) _).trans (TwentyFour.Clip.mixed_clipped_remaining G X hc v)))
+    ((Nat.add_le_add_right hpay _).trans (TwentyFour.Clip.mixed_clipped_remaining G X hc v)))
   have marks := sum_le_sum (s := markedNbrs G v) (fun y _ =>
     mark (flag A y)
       (flag_price_le G X hd v y) (show shift (bareDegree G y) (highBareContacts G y) ≤ 13 from Nat.min_le_left _ _))
@@ -72,15 +75,15 @@ theorem gap (hd : ∀ y, G.degree y ≤ 13) (hc : Erdos151.Order67.highCount G �
   linarith only [clip,marks,extra]
 
 
-theorem correction (v : Fin 67) (p : Rate)
+theorem correction (priced : K.priceGuard L = 0) (v : Fin 67) (p : Rate)
     (fee : heavyFee L (bareDegree G v) ≤ p.q.raw)
-    (hL : floor (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
+    (hL : K.raw (G.degree v) (bareDegree G v) (highBareContacts G v) ≤
       ∑ x ∈ coverOutsiders G v, contactLambda2 G v x) :
     let d := G.degree v
     let b := bareDegree G v
     let t := highBareContacts G v
     let r := bareInto G (heavySet G) v
-    let ell := floor d b t
+    let ell := K.raw d b t
     L.mu * TwentyFour.rawCorrection G X v + Int.ofNat r*(p.upperX-p.q.upperH) ≤
       p.q.raw*((rawSupply G X v : Int)-ell) + coverChange L p b t := by
   intro d b t r ell
@@ -89,11 +92,18 @@ theorem correction (v : Fin 67) (p : Rate)
     sub_nonneg.mpr (Int.ofNat_le.mpr (hL.trans (mixed_raw G X v)))
   have use := mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr fee) gap
   have ch := changeAt_le L p b (heavy_count_le G v)
+  by_cases zero : L.mu = 0
+  · have nonneg := mul_nonneg (Int.natCast_nonneg p.q.raw) gap
+    simp only [changeAt,zero,Nat.cast_zero,zero_mul,add_zero,zero_add,Int.ofNat_eq_natCast,r] at ch ⊢
+    exact ch.trans (le_add_of_nonneg_left nonneg)
+  have full := K.full_of_price priced zero
   have hv : v ∈ heavySet G ↔ 11 ≤ b := by simp [heavySet,b]
   simp only [TwentyFour.rawCorrection,changeAt,heavyFee,hv] at ch use ⊢
   by_cases h : 11 ≤ b
   · have eq : ell = TwentyFour.floor (G.degree v) (bareDegree G v) := by
-      unfold ell floor
+      unfold ell Budget.raw
+      rw [if_pos full]
+      unfold floor
       rw [if_neg (by omega)]
     simp only [h,eq,if_true,Int.ofNat_eq_natCast,Nat.cast_add] at use ch ⊢
     dsimp only [r] at use ch ⊢

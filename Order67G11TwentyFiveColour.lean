@@ -21,8 +21,9 @@ theorem marked_noncolourable (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4)
     exact mem_filter.mpr ⟨mem_univ _,le_trans (by decide : 6 ≤ 11) (mem_filter.mp hv).2⟩
   obtain ⟨T,ok,bad⟩ := Colour.coverage (s := Pair.limit 67 E .square) small fit.lower
     (by rintro rfl; decide +kernel) (by rintro rfl; decide +kernel)
-  have lo := Colour.lower G X T h4 cap hc spare ok good fit
-  have hi := Colour.upper G X T h4 cap hc spare ok
+  have lo := Colour.lower (K:=standard) G X T h4 cap hc (contact_lower G h4 cap spare hc) ok good fit
+  have hi := Colour.upper (K:=standard) G X T h4 cap hc (contact_lower G h4 cap spare hc) ok
+    (ordinary_width G h4 cap)
   unfold Colour.population at bad
   omega
 
