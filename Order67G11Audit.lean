@@ -5,6 +5,9 @@ import Order67G11TwentyTables
 import Order67G11RemovalBound
 import Order67G11RemovalCaps
 import Order67G11TriangleSevenCoverage
+import Order67G11TwentyOneTables
+import Order67G11TwentyOneColour
+import Order67G11PoolPath
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -57,6 +60,12 @@ open Erdos151.Order67
 #check G11.Twenty.coversC
 #check G11.Twenty.coversD
 #check G11.Twenty.coversE
+#check G11Core.pool_lower
+#check G11Core.pool_step
+#check G11Core.residualW_width_lower
+#check G11Core.offers_cancellation
+#check G11.TwentyOne.marked_noncolourable
+#check G11.TwentyOne.table21_sound
 #check G11Core.liveEnergy_drop
 #check G11Core.eligible_drop
 #check G11Core.liveWeight_drop
@@ -111,6 +120,12 @@ open Erdos151.Order67
 #print axioms G11.Twenty.coversC
 #print axioms G11.Twenty.coversD
 #print axioms G11.Twenty.coversE
+#print axioms G11Core.pool_lower
+#print axioms G11Core.pool_step
+#print axioms G11Core.residualW_width_lower
+#print axioms G11Core.offers_cancellation
+#print axioms G11.TwentyOne.marked_noncolourable
+#print axioms G11.TwentyOne.table21_sound
 #print axioms G11Core.liveEnergy_drop
 #print axioms G11Core.eligible_drop
 #print axioms G11Core.liveWeight_drop
