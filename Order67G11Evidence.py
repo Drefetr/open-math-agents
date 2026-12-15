@@ -20,6 +20,16 @@ import tempfile
 from Order67G11Rebuild import ROOT, digest, git, snapshot
 
 DRIVER = "Order67G11Audit"
+STAGES = "Order67Generalisation12ConditionalAudit"
+STAGE_REPLAYS = ["Verify", "TriangleLift", "TwentyTables", "Stages"]
+STAGE_TYPES = {
+    "two_stage": (" (ceiling : Generalisation12.Luna.Ceiling 11 52)"
+                  " (rows11 : Generalisation12.Luna.WeightedRows G12.rawStage60 48 52)"
+                  " (rows12 : Generalisation12.Luna.WeightedRows G12.rawStage67 55 59)"),
+    "via_two_stage": "",
+    "wide": " (floors : Generalisation12.Luna.ReducedRows G12.wideStage67 55 60)",
+    "via_wide": "",
+}
 WORDS = ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
          "nineteen", "twenty", "twenty_one", "twenty_two", "twenty_three"]
 REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCeiling",
@@ -42,7 +52,7 @@ def identify(manifest, audit):
     inventory = re.findall(r"^MODULE (\S+) (\d+)$", audit, flags=re.M)
     modules = manifest["modules"]
     names = {m for m, _ in inventory}
-    require(len(names) == len(inventory) and names == set(modules) - {DRIVER},
+    require(len(names) == len(inventory) and names == set(modules) - {manifest["target"]},
             "Mismatch between the transitive audit and the compiled source inventory")
     total = f"VERIFIED {len(inventory)} modules and {sum(int(c) for _, c in inventory)} constants"
     require(manifest.get("audit") == total and total in audit.splitlines(), "Incorrect audit count")
@@ -63,6 +73,18 @@ def identify(manifest, audit):
             report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
             require(report in flat, f"Unexpected axiom report for {name}")
             types.append(expected)
+    if manifest["target"] == STAGES:
+        graph = " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 13) : "
+        for word, premises in STAGE_TYPES.items():
+            for title, result in (("safe_fourteen", "∃ T, 14 ≤ T.card ∧ Safe G T"),
+                                  ("transversal", "G.cliqueTransversalNumber ≤ 53")):
+                name = f"Erdos151.Order67.{title}_thirteen_high_{word}"
+                expected = name + premises + graph + result
+                printed = re.search(r"^" + re.escape(name) + r" [^\n]*(?:\n [^\n]*)*", audit, flags=re.M)
+                require(printed and " ".join(printed.group().split()) == expected, f"Changed signature for {name}")
+                report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
+                require(report in flat, f"Unexpected axiom report for {name}")
+                types.append(expected)
     return types
 
 
@@ -70,6 +92,10 @@ def frozen_inputs(revision):
     paths = git("ls-tree", "--name-only", revision).decode("utf-8").splitlines()
     return {p: git("show", f"{revision}:{p}") for p in paths
             if re.fullmatch(r"Order67G11\w*\.(?:py|json)", p)}
+
+
+def replay_list(sources):
+    return STAGE_REPLAYS if STAGES in sources else REPLAYS
 
 
 def replays(inputs, sources):
@@ -84,11 +110,13 @@ def replays(inputs, sources):
         for path, data in sources.values():
             if len(path.parts) == 1:
                 (root / path).write_bytes(data)
-        for tag in REPLAYS:
+        for tag in replay_list(sources):
             name = f"Order67G11{tag}.py"
             if name not in inputs:
                 continue
             additional = ["--check"] if tag == "Render" and b"--check" in inputs[name] else []
+            if tag == "Verify" and STAGES in sources:
+                additional = ["Order67G11Certificate.json"]
             args = ["-B", name, *additional]
             print("python", *args, flush=True)
             proc = subprocess.run([sys.executable, *args], env=env, cwd=tmp,
@@ -108,8 +136,8 @@ def replays(inputs, sources):
 def closure(manifest, reductions):
     rev = manifest["revision"]
     require(re.fullmatch(r"[0-9a-f]{40}", rev), "Expected a full commit hash")
-    require(manifest["target"] == DRIVER, "Need a completed Order67G11Audit build")
-    sources, deps = snapshot(rev, reductions, DRIVER)
+    require(manifest["target"] in (DRIVER, STAGES), "Expected an approved audit target")
+    sources, deps = snapshot(rev, reductions, manifest["target"])
     require(set(sources) == set(manifest["modules"]), "Source set differs from the pinned tree")
     # Recompute the input closure keys recursively in build order.
     version = {k: manifest[k] for k in ("version", "formal_revision", "official_problem_sha256",
@@ -132,7 +160,7 @@ def inspect(manifest, files):
         log = files[f"logs/{name}.log"]
         require(digest(log) == ent["log"], f"Log mismatch at {name}")
         require(b"sorryAx" not in log and b"error:" not in log, f"Invalid log for {name}")
-    return identify(manifest, files[f"logs/{DRIVER}.log"].decode("utf-8-sig").replace("\r", ""))
+    return identify(manifest, files[f"logs/{manifest['target']}.log"].decode("utf-8-sig").replace("\r", ""))
 
 
 def collect(build, out):
@@ -156,7 +184,7 @@ def collect(build, out):
         "inputs": {name: digest(data) for name, data in inputs.items()},
         "python": sys.version,
         "rebuild": (f'python -B Order67G11Rebuild.py --revision {m["revision"]} '
-                    f'--target {DRIVER} --out .local/g11-release --reductions <archive_directory>'),
+                    f'--target {m["target"]} --out .local/g11-release --reductions <archive_directory>'),
         "lean_invocation": "lean -j1 -s65536 --root=<src> -o <obj>/<module>.olean <src>/<module>.lean",
         "search_path": ["<obj>", "<formal>/.lake/build/lib/lean",
                         "<formal>/.lake/packages/*/.lake/build/lib/lean"],
@@ -194,7 +222,7 @@ def check(archive, replay):
         sources = closure(m, root)
     inputs = frozen_inputs(m["revision"])
     require(info["inputs"] == {k: digest(v) for k, v in inputs.items()}, "Replay input mismatch")
-    expected = {f"replays/{s}.log" for s in REPLAYS if f"Order67G11{s}.py" in inputs}
+    expected = {f"replays/{s}.log" for s in replay_list(sources) if f"Order67G11{s}.py" in inputs}
     logs = {k: v for k, v in files.items() if k.startswith("replays/")}
     require(set(logs) == expected, "Missing replay output")
     if replay:
@@ -202,7 +230,7 @@ def check(archive, replay):
     print(m["revision"], m["audit"])
     print(len(info["endpoint_types"]), "endpoint signatures,", len(logs), "arithmetic logs")
     print("Manifest SHA256", digest(files["manifest.json"]))
-    print("Audit SHA256", digest(files[f"logs/{DRIVER}.log"]))
+    print("Audit SHA256", digest(files[f"logs/{m['target']}.log"]))
     print("Archive SHA256", digest(archive.read_bytes()))
 
 
