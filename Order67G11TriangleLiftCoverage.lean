@@ -6,7 +6,7 @@ namespace Erdos151.Order67.G11
 open TriangleFloor Finset SimpleGraph
 open scoped Classical
 
-private theorem lifted_inputs (s : Nat) (prev : List Nat) (old : Scalar.Covers (Feasible s) prev) :
+theorem lifted_inputs (s : Nat) (prev : List Nat) (old : Scalar.Covers (Feasible s) prev) :
     RowInputs (Feasible (s+1)) (s+1) prev := by
   constructor
   · intro n E m h hm

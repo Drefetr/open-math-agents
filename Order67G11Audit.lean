@@ -4,6 +4,7 @@ import Order67G11ResidualWeight
 import Order67G11TwentyTables
 import Order67G11RemovalBound
 import Order67G11RemovalCaps
+import Order67G11TriangleSevenCoverage
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -64,6 +65,9 @@ open Erdos151.Order67
 #check G11.Nineteen.priced
 #check G11.Nineteen.choose_region
 #check G11.Band.exclude
+#check G11.TriangleSeven.lift826
+#check G11.TriangleSeven.lift8
+#check G11.TriangleSeven.seven67
 #check G11.lifted67
 #check G11.Eighteen.marked_noncolourable
 #check G11.Seventeen.exclude60
@@ -105,6 +109,9 @@ open Erdos151.Order67
 #print axioms G11.Nineteen.priced
 #print axioms G11.Nineteen.choose_region
 #print axioms G11.Band.exclude
+#print axioms G11.TriangleSeven.lift826
+#print axioms G11.TriangleSeven.lift8
+#print axioms G11.TriangleSeven.seven67
 #print axioms G11.lifted67
 #print axioms G11.Eighteen.marked_noncolourable
 #print axioms G11.Seventeen.exclude60
