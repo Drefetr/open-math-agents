@@ -20,7 +20,7 @@ def triangle_rows():
     """Check each Lean elementary witness, including the first impossible order."""
     src = (ROOT / "Order67Generalisation11TriangleData.lean").read_text("utf-8-sig")
     out = {0: [0]}
-    for s in range(1, 13):
+    for s in range(1, 14):
         prev, row = out[s - 1], [0]
         block = src.split(f"def rows{s} : List Row := [", 1)[1].split("]", 1)[0]
         triples = re.findall(r"⟨(none|some \d+),(\d+),(\d+)⟩", block)
