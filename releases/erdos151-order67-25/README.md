@@ -50,7 +50,7 @@ The archived 23-high evidence does not certify the 25-high endpoints or their ch
 | --- | --- |
 | [VERIFICATION.md](VERIFICATION.md) | Exact frozen rebuild, evidence collection and acceptance procedure |
 | [ORCHESTRATOR.md](ORCHESTRATOR.md) | Focused handoff for completing the remaining verification and packaging |
-| [UPSTREAM.md](UPSTREAM.md) | Target eligibility, proof export and upstream checker requirements |
+| [UPSTREAM.md](UPSTREAM.md) | Research-PR precedents and the separate automated proof-submission requirements |
 | [manifest.json](manifest.json) | Machine-readable source pins, theorem scope and verification status |
 | [export-baseline.json](export-baseline.json) | Measured raw source inventory of the earlier audited proof |
 
@@ -60,7 +60,7 @@ The existing tools already support the 25-high milestone. A successful verificat
 
 For this frozen release, complete or recover a source-matching project rebuild and transitive audit, publish its archive and digests, and update the evidence status.
 
-For an official upstream contribution, identify an eligible exact target, prepare a self-contained export within upstream's limits, and run the upstream checker. This preparation does not assign a new target or reduction slot.
+For sharing this partial result upstream, prepare a focused research PR following the existing merged `research/` precedents, with reproducible sources and an explicit evidence boundary. The full order-67 result is not a prerequisite. An automatically checked proof submission is a separate route that requires an eligible exact target and a checker-compatible export; this preparation does not assign a target or reduction slot.
 
 For the unrestricted order-67 theorem, the remaining mathematical cases begin at **26 highs**. Completing those cases is a separate research task. This milestone does not assert the unrestricted order-67 result or the all-orders Erdős 151 conjecture.
 
