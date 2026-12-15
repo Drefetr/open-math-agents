@@ -9,7 +9,7 @@ open scoped Classical
 
 variable {n : Nat} (G : SimpleGraph (Fin n))
 
-private theorem mixed_paid_sum (v : Fin n) (q : Quote) :
+theorem mixed_paid_sum (v : Fin n) (q : Quote) :
     (∑ y ∈ univ.filter (Bare G v), mixedPaid q (bareDegree G y)) =
       (highBareContacts G v : Int)*q.upperH + Int.ofNat (bareDegree G v-highBareContacts G v)*q.upperL := by
   let B := univ.filter (Bare G v)
