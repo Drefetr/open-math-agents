@@ -1,7 +1,7 @@
-"""Replay the G11 fixed-weight integer bounds and order-67 clipped contact scans.
+"""Independent integer replay of both fixed-weight certificates.
 
-Run python Order67G11Verify.py [certificate.json]. This standard-library check
-tests finite inequalities and all predecessor indices, not graph semantics.
+Run python Order67G11Verify.py to check both files, or pass named JSON files.
+The Lean proofs separately connect each comparison to the graph definitions.
 """
 
 import argparse
@@ -11,9 +11,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-WEIGHT = {8: 50, 9: 45, 10: 42, 11: 39, 12: 37}
-EXCLUDED = {8: 35, 9: 41, 10: 48, 11: 55, 12: 61}
+WEIGHTS = {14: [50, 45, 42, 39, 37], 15: [50, 46, 43, 39, 32]}
 LEGACY = [21550, 22750, 24060, 25160, 26200, 28350]
+LINK = {(7, 4): 9, (8, 5): 11, (8, 4): 12}
 
 
 def triangle_rows():
@@ -53,7 +53,7 @@ def contacts(s, n, d, b):
     for j in range(1, s + 2):
         z = caps[-1] + j + 1
         caps.append(z - (j*z) % 2)
-    budget = max(2*(s + (2 + (j > 1) if s >= 9 else 4))*(s + 1 - d - j) + 2*b*j + (d-b)*caps[j]
+    budget = max(2*(s + 2 + (j > 1))*(s + 1 - d - j) + 2*b*j + (d-b)*caps[j]
                  for j in range(1, s + 2 - d))
     return natural(4*natural(n - 1 - d) - budget)
 
@@ -75,7 +75,7 @@ def profiles(s, n):
                     yield d, b, k, delta, low, charge - 2*low
 
 
-def colourable(s, n, target, triangle, weight, H=14):
+def colourable(s, n, target, triangle, weight, H):
     if n >= len(triangle):
         return
     t = triangle[n]
@@ -87,132 +87,161 @@ def colourable(s, n, target, triangle, weight, H=14):
         assert target <= 100*t + (100 - 2*weight)*natural(t - bare), (s, n)
 
 
-def noncolourable(row, done):
+def check_dual(row, done, weights, high_limit, degree_limit=13):
     s, n, j = row["s"], row["n"], row["j"]
-    # A noncolourable core has some marked degree at least nine.
-    if s == 8:
+    if s == 8:  # Every noncolourable core has a vertex of marked degree ≥9.
         return 0, 0
-    scale, base, Y = row["scale"], row["base"], row["Y"]
-    H, core, C = row["H"], row["core"], row["C"]
+    scale, base, y_cost = row["scale"], row["base"], row["Y"]
+    high, core, contact = row["H"], row["core"], row["C"]
     assert row["core9"] == row["totalH"] == 0
-    assert min(scale, H, core, C) >= 0 and len(row["U"]) <= 1
-    u, a = row["U"][0] if row["U"] else (WEIGHT[s-1], 0)
-    assert u == WEIGHT[s-1] and a >= 0
+    assert min(scale, high, core, contact) >= 0 and len(row["U"]) <= 1
+    u, a = row["U"][0] if row["U"] else (weights[s-1], 0)
+    assert u == weights[s-1] and a >= 0
     cases = skipped = 0
     for d, b, k, delta, _, charge in profiles(s, n):
         h = d - b
-        if h >= 9 and k <= 3:
+        if b > degree_limit or (h >= 9 and k <= 3):
             continue
         q = natural(n - 1 - d) + k
-        if q >= EXCLUDED[s-1]:
-            assert done[s-1, EXCLUDED[s-1]] is None
+        f = price(done, s-1, q)
+        if f is None:
             skipped += 1
             continue
-        # A zero deletion coefficient does not consume a predecessor.
-        f = done[s-1, q] if a else 0
-        assert f is not None
-        t = h-k
-        w = natural(k*t - k*delta)//2
+        w = natural(k*(h-k) - k*delta)//2
         for y in range(h + 1):
-            deletion = (n - 2*d + 2*y)*(100*d - u*h) - 2*f + 2*(100-u)*(w-k)
-            rhs = base - H*(b >= 6) + core*(h >= 8) + C*charge + Y*(k-y) + a*deletion
-            assert scale*(100*d - j*h) >= rhs, (s, n, d, b, k, y)
+            deletion = (n-2*d+2*y)*(100*d-u*h) - 2*f + 2*(100-u)*(w-k)
+            rhs = (base - high*(b >= 6) + core*(h >= 8) + contact*charge
+                   + y_cost*(k-y) + a*deletion)
+            assert scale*(100*d-j*h) >= rhs, (s, n, d, b, k, y)
             cases += 1
-    total = n*base - 14*H + 15*core
+    total = n*base - high_limit*high + 15*core
     if scale == 0:
         assert total > 0, (s, n, "no contradiction")
     else:
-        assert row["floor"] is not None and total > 2*scale*(row["floor"] - 1), (s, n)
+        assert row["floor"] is not None and total > 2*scale*(row["floor"]-1), (s, n)
     return cases, skipped
 
 
-def top_scan(done, K, u, c, g, e, balance, lo, hi):
-    """Check the actual top eligibility filter and every received count."""
-    assert done[12, 61] is None
-    floors = [done[12, n] for n in range(53, 61)]
-    print(f"Cap-12 floors P{u} at 53..60", floors)
-    if u == 31:
-        assert all(x >= y for x, y in zip(floors[2:], LEGACY))
-        print("Surplus over the six legacy floors", [x-y for x,y in zip(floors[2:], LEGACY)])
+def price(done, s, n):
+    """A missing small row costs zero. Only a proved exclusion skips a child."""
+    first, stop = done[s]
+    if n < first:
+        return 0
+    if n >= stop:
+        assert done[s, stop] is None
+        return None
+    return done[s, n]
+
+
+def top(done, n, s, K, u, c, g, e, balance, mark, lo, hi, sharp):
+    """Check every local score, including all received counts, and sum by high count."""
+    assert mark == 2*(s-2) or (sharp and (n, s, mark) == (67, 13, 16) and 4*c >= 2*g)
     best = [None, None]
     cases = 0
-    for d, b, k, delta, low, charge in profiles(13, 67):
-        h = d-b
-        q = 66-d+k
-        if q > 60:
+    for d, b, k, delta, low, charge in profiles(s, n):
+        q = n - 1 - d + k
+        f = price(done, s-1, q)
+        if f is None:
             continue
-        assert 53 <= q
-        w = natural(k*(h-k) - k*delta)//2
-        ell = contacts(13, 67, d, b)
+        h = d - b
+        if sharp:
+            charge -= 2*natural(LINK.get((h, k), low)-low)
+        w = natural(k*(h-k)-k*delta)//2
+        ell = contacts(s, n, d, b)
         i = int(b >= 6)
         for t in range(b+1):
-            if ell > 2*(4*(b-t) + 12*t + 11*h):
+            if ell > 2*(4*(b-t)+(s-1)*t+(s-2)*h):
                 continue
             W = t*(t-1+2*i)
             C = charge - 2*W
-            D = 2*(t*(b-1)-W) + i*(22*h-ell)
+            D = 2*(t*(b-1)-W) + i*(mark*h-ell)
             E = t - i*b
             for y in range(h+1):
-                r = ((67-2*d+2*y)*(100*d-u*h)
-                     - 2*done[12, q] + 2*(100-u)*(w-k))
+                r = (n-2*d+2*y)*(100*d-u*h) - 2*f + 2*(100-u)*(w-k)
                 z = r + c*C + g*D + e*E + balance*(k-y)
-                assert z <= (hi if i else lo), (K, d, b, k, t, y)
+                assert z <= (hi if i else lo), (n, K, d, b, k, t, y)
                 if best[i] is None or z > best[i]:
                     best[i] = z
                 cases += 1
-
-    def population(l, h):
-        return max((67-i)*l + i*h + 4*i*(i-1)*(c+g) for i in range(K+1))
-
-    assert population(*best) <= population(lo, hi) < 0
-    print(f"H<={K} top scores", cases, "exact low/high maxima", best,
-          "certified bounds", [lo, hi])
-    print("Population bound from exact maxima", population(*best),
-          "from certified bounds", population(lo, hi))
+    total = max((n-i)*lo+i*hi+4*i*(i-1)*(c+g) for i in range(K+1))
+    assert best == [lo, hi] and total < 0
+    print(f"n={n}, H<={K}: {cases} scores, maxima {best}, population bound {total}")
+    done[s, n] = None
 
 
-def verify_rows(rows, tri, weights, done):
+def verify_rows(rows, triangle, weights, done, high_limit, orders):
     cases = skipped = 0
-    for row in rows:
-        s, n, f = row["s"], row["n"], row["floor"]
-        assert (s, n) not in done and s in weights and row["j"] == weights[s]
-        assert n > s and (f is None) == (EXCLUDED[s] == n)
-        assert f is None or (type(f) is int and f >= 0)
-        assert all(type(value) is int for key, value in row.items() if key not in {"floor", "U"})
-        assert all(type(v) is int for pair in row.get("U", []) for v in pair)
-        colourable(s, n, f, tri[s], weights[s])
-        tested, omitted = noncolourable(row, done)
-        cases += tested
-        skipped += omitted
-        done[s, n] = f
-    for s, n in EXCLUDED.items():
-        assert done[s, n] is None
-    print("Verified rows", len(rows), "integer local scores", cases,
-          "profiles using predecessor exclusions", skipped)
+    for s in sorted({row["s"] for row in rows}):
+        stage = [row for row in rows if row["s"] == s]
+        stop = orders[str(s)] + 1
+        first = stage[0]["n"]
+        closed = not (s == 12 and high_limit == 15)
+        assert [row["n"] for row in stage] == list(range(first, stop+int(closed)))
+        done[s] = (first, stop)
+        for row in stage:
+            n, f = row["n"], row["floor"]
+            assert (s, n) not in done and row["j"] == weights[s]
+            assert n > s and (f is None) == (n == stop)
+            assert f is None or (type(f) is int and f >= 0)
+            assert all(type(value) is int for key, value in row.items() if key not in {"floor", "U"})
+            assert all(type(v) is int for pair in row.get("U", []) for v in pair)
+            colourable(s, n, f, triangle[s], weights[s], high_limit)
+            tested, omitted = check_dual(row, done, weights, high_limit)
+            cases += tested
+            skipped += omitted
+            done[s, n] = f
+    print(f"{len(rows)} rows, {cases} scores, {skipped} profiles using predecessor exclusions")
+
+
+def degree_ten_cuts(done, weights):
+    for s, n, K, base, high, contact, balance in (
+            (11, 53, 13, 10100, 40900, 433, 1732),
+            (12, 60, 14, 11000, 46000, 430, 1880)):
+        row = dict(s=s, n=n, j=31, floor=None, scale=0, base=base, H=high, core=0,
+                   C=contact, Y=balance, U=[[weights[s-1], 1]], core9=0, totalH=0)
+        cases, _ = check_dual(row, done, weights, K, degree_limit=10)
+        print(f"Degree-ten exclusion n={n}, H<={K}: {cases} scores, total {n*base-K*high}")
+
+
+def verify(path, triangle):
+    data = path.read_bytes()
+    print(path.name, sha256(data).hexdigest())
+    obj = json.loads(data)
+    high = 14 if "rows31" in obj else 15
+    assert obj["weights"] == WEIGHTS[high]
+    assert obj["orders"] == {"8": 34, "9": 40, "10": 47, "11": 54, "12": 60 if high == 14 else 59}
+    weights = dict(enumerate(obj["weights"], 8))
+    done = {}
+    assert len(obj["rows"]) == (93 if high == 14 else 91)
+    verify_rows(obj["rows"], triangle, weights, done, high, obj["orders"])
+    if high == 14:
+        degree_ten_cuts(done, weights)
+        top(done, 67, 13, 14, 37, 460, 370, 360, 2000, 22, -9066, -9379, False)
+        prior = {key: v for key, v in done.items() if (key[0] if isinstance(key, tuple) else key) < 12}
+        assert [row["n"] for row in obj["rows31"]] == list(range(53, 62))
+        assert all(row["s"] == 12 for row in obj["rows31"])
+        verify_rows(obj["rows31"], triangle, {**weights, 12: 31}, prior, high, obj["orders"])
+        floors = [prior[12, n] for n in range(55, 61)]
+        assert all(x >= y for x, y in zip(floors, LEGACY))
+        print("P31 at 55..60", floors, "surpluses", [x-y for x, y in zip(floors, LEGACY)])
+        top(prior, 67, 13, 13, 31, 444, 318, 503, 2104, 22, -8125, -6763, False)
+    else:
+        top(done, 60, 12, 15, 39, 409, 325, 3268, 1854, 20, -3594, -31966, True)
+        print("P32 at 53..59", [done[12, n] for n in range(53, 60)])
+        top(done, 67, 13, 15, 32, 548, 325, 3668, 2046, 16, -6060, -28394, True)
 
 
 def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("certificate", type=Path, nargs="?", default=ROOT / "Order67G11Certificate.json")
+    parser.add_argument("certificates", type=Path, nargs="*")
     args = parser.parse_args()
-    data = args.certificate.read_bytes()
-    print(args.certificate.name, sha256(data).hexdigest())
-    obj = json.loads(data)
-    assert obj["weights"] == list(WEIGHT.values())
-    assert obj["orders"] == {str(s): n-1 for s, n in EXCLUDED.items()}
-    tri = triangle_rows()
-    assert len(tri[3]) == 9
-    done = {}
-    assert len(obj["rows"]) == 93
-    verify_rows(obj["rows"], tri, WEIGHT, done)
-    top_scan(done, 14, 37, 460, 370, 360, 2000, -9066, -9379)
-    prior = {key: value for key, value in done.items() if key[0] < 12}
-    assert [row["n"] for row in obj["rows31"]] == list(range(53, 62))
-    assert all(row["s"] == 12 for row in obj["rows31"])
-    verify_rows(obj["rows31"], tri, {**WEIGHT, 12: 31}, prior)
-    top_scan(prior, 13, 31, 444, 318, 503, 2104, -8125, -6763)
+    triangle = triangle_rows()
+    assert len(triangle[3]) == 9
+    for path in args.certificates or [ROOT / "Order67G11Certificate.json",
+                                      ROOT / "Order67G11FifteenCertificate.json"]:
+        verify(path, triangle)
 
 
 if __name__ == "__main__":

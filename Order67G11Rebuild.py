@@ -112,8 +112,19 @@ def main():
                                   if k not in ("revision", "target", "modules")}, sort_keys=True).encode())
     def record():
         temp = base / "manifest.tmp"
-        temp.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
-        temp.replace(base / "manifest.json")
+        # Windows readers can hold a short-lived handle across the atomic rename.
+        pending = {k: v for k, v in old.items() if k in sources}
+        pending.update(manifest["modules"])
+        temp.write_text(json.dumps({**manifest, "modules": pending}, indent=2, ensure_ascii=False)
+                        + "\n", encoding="utf8")
+        for attempt in range(60):
+            try:
+                temp.replace(base / "manifest.json")
+                break
+            except PermissionError:
+                if attempt == 59:
+                    raise
+                time.sleep(0.25)
     oldfile = base / "manifest.json"
     old = json.loads(oldfile.read_bytes())["modules"] if args.resume and oldfile.exists() else {}
     for index, (name, (rel, data)) in enumerate(sources.items(), 1):
@@ -142,16 +153,11 @@ def main():
              "log": digest(log.read_bytes())}
         manifest["modules"][name] = m
         if proc.returncode:
-            # Keep the subsequent unaffected cache records for the next checked resume.
-            for other, item in old.items():
-                if other in sources:
-                    manifest["modules"].setdefault(other, item)
             record()
             sys.stdout.buffer.write(log.read_bytes()[-5000:])
             raise SystemExit(f"Lean failed on {name}")
         m["object"] = digest(out.read_bytes())
-        if not args.resume:
-            record()
+        record()
     if args.target.endswith("Audit"):
         audit = (logs / (args.target + ".log")).read_text("utf-8-sig")
         audited = dict(re.findall(r"(?m)^MODULE ([^ ]+) (\d+)", audit))
