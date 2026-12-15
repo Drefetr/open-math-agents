@@ -43,13 +43,44 @@ The [arithmetic replay](Order67G11Stages.py) computes the following maxima. The 
 | 60, 12 wide | 48–59 | 207 | −23,760 | 85,892 | −124 |
 | 67, 13 wide | 55–66 | 261 | −78,884 | 325,339 | −30,329 |
 
-The [wide endpoint](Order67G11WideClosed.lean) uses `G11.wide_weighted`. The four scans replace the older price targets. The order-47 and order-53/54 rows in the initial proposal are unnecessary. The old order-55 inputs are also [proved separately](Order67G11Q55Historical.lean). With H ≤ 12 and forbidden degree at most ten, B ≤ 167. Since P₃₃ ≥ 21,920 and P₃₇ ≥ 20,955 for that same child, M ≥ 78 and hence P₃₀ ≥ 22,154, P₃₅ ≥ 21,438 and P₃₁ ≥ 22,076. No claim about the unused historical targets at 56–59 is required.
+The [wide endpoint](Order67G11WideClosed.lean) uses `G11.wide_weighted`. The four scans replace the older price targets. In these two narrow stages the first cap-eleven child has order 48, and the first cap-twelve child has order 55. The direct induction still prices orders 53 and 54, and the wide first stage also prices order 53 at cap eleven. The old order-55 inputs are also [proved separately](Order67G11Q55Historical.lean). With H ≤ 12 and forbidden degree at most ten, B ≤ 167. Since P₃₃ ≥ 21,920 and P₃₇ ≥ 20,955 for that same child, M ≥ 78 and hence P₃₀ ≥ 22,154, P₃₅ ≥ 21,438 and P₃₁ ≥ 22,076. No claim about the unused historical targets at 56–59 is required.
+
+## Frozen verification of the two stages
+
+The [archive](Order67G11StagesVerification.tar.gz) records proof revision `32d55c7008328d008651f45adb7cc8a115186fe9`. Lean 4.33.1 compiled the 149 imported project modules and the [driver](Order67Generalisation12ConditionalAudit.lean) in a new output directory. The transitive axiom check covered 4,545 declarations. All 12 endpoint types matched the expected signatures, including the lower-order parameters in the conditional declarations. The only reported axioms for the endpoints were `propext`, `Classical.choice` and `Quot.sound`. Four separate Python replays checked the numerical data.
+
+| File | SHA-256 |
+|---|---|
+| Archive | `432f2bbca3071c287a1adfead082c11fc2db195efbcbf338c64753e242760356` |
+| manifest.json | `b4b5056875cd4cba9f09833e8444825c53a2e2fcd3d2a8c04c3aeddc0c7c6482` |
+| logs/Order67Generalisation12ConditionalAudit.log | `1da066fcafb09ab9f1bb416657495509b1277201aa8afbb93b7b0499f8af0b3f` |
+
+The first command verifies the archived inputs, logs, signatures and replays. The other commands rebuild the pinned project sources using the [library prerequisites](Order67G11Proof.md#reproduction) and the archived upstream reductions.
+
+```powershell
+python -B Order67G11Evidence.py --archive Order67G11StagesVerification.tar.gz --replay
+New-Item -ItemType Directory -Force .local/g11-record-stages
+tar -xzf Order67G11StagesVerification.tar.gz -C .local/g11-record-stages
+python -B Order67G11Rebuild.py --revision 32d55c7008328d008651f45adb7cc8a115186fe9 --target Order67Generalisation12ConditionalAudit --out .local/g11-recheck-stages --reductions .local/g11-record-stages
+python -B Order67G11Evidence.py --build .local/g11-recheck-stages --archive .local/g11-recheck-stages.tar.gz --replay
+```
 
 ## Supplementary rank check
 
-The [rank audit](Order67G11RankAudit.lean) prints the original two-rank requirements, the rank-eleven degree theorem, the new conditional signature and the two unconditional endpoints via ranks. The [supplementary archive](Order67G11RankVerification.tar.gz) records source revision `7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559` and the exact commands, compiler wrapper, five recompiled sources' hashes and five logs. It used cached older imports. The check of the loaded environment covered 5,262 imported modules and 117,516 declarations. Only `propext`, `Classical.choice` and `Quot.sound` were allowed. These counts describe the loaded environment and do not establish a revision-matched source rebuild of the historical rank tree.
+The [rank audit](Order67G11RankAudit.lean) prints the original two-rank requirements, the rank-eleven degree theorem, the new conditional signature and the two unconditional endpoints via ranks. The [supplementary archive](Order67G11RankVerification.tar.gz) records source revision `7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559` and the exact commands, compiler wrapper, five recompiled sources' hashes and five logs. It used cached older imports. The audit's module-name filter covered 5,262 imported modules and 117,516 declarations. Only `propext`, `Classical.choice` and `Quot.sound` were allowed. These counts describe the loaded environment and do not establish a revision-matched source rebuild of the historical rank tree.
 
 | File | SHA-256 |
 |---|---|
 | Supplementary archive | `6e363ae0213b7b4f1c7ac9270e5e3b50c46e8cb0e3a464dcc01cc75f7edacc1f` |
 | Order67G11RankAudit.log | `02dc3a65138f4fb051e6f155e52d7879c5e3a7de8395233e69e887456c4fdcda` |
+
+### Reconstructing the rank inputs
+
+Run `python -B Order67G11RankSources.py` to verify the [reconstructed inventory](Order67G11RankSources.py). An optional `--out <new-directory>` writes the inventory and the Lean sources. This requires both the proof revision and Git commit `ab885d105579e67f297e95169add61f58f2ac509` containing the archived rank logs. The reconstruction uses the four upstream reductions archived in the direct thirteen-high proof as candidate inputs. It regenerates 80 replay modules using blocks of 64, checks the generated assembly against Git, and follows the imports from the driver.
+
+The resulting inventory contains 5,342 project sources including the driver. Its SHA-256 is `7db8f8e9972f59b2c0ca66f8970a5cc0502929ed466d05c33b02839975c7adc7`. Two details matter for interpreting the archived check.
+
+* The old prefix filter left out 32 `AtlasCoverageStep` modules and 47 `AtlasRawStep` modules.
+* The archived listing puts `Order67ThirteenHighElevenUniqueThreeSpokeHubTenFinish` before its import `Order67ThirteenHighElevenUniqueThreeSpokeHubTenSelected`. That order differs from the pinned source dependencies.
+
+Consequently the supplementary check reports what Lean found in the loaded environment. Establishing the historical rank route from those exact sources would require a separate rebuild. The rank-free proof and the two physical stages have their own independent source builds.

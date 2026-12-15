@@ -1,5 +1,7 @@
 # Packing reductions toward thirteen and fourteen highs
 
+> **Update, 16 December 2026 NZDT.** The [original-graph Lean proof](Order67G11TwentyThree.lean) now reaches 23 high vertices. The [direct proof through fourteen](Order67G11Proof.md), [two physical stages at thirteen](Order67G11Stages.md) and [extension guide](Order67G11BeyondFourteen.md) give the statements and verification records. The earlier argument below retains its original assumptions and cutoff.
+
 The order-67 Lean theorem covers up to eleven highs. A high is a vertex of bare degree at least six. The written proof covers twelve and thirteen highs under its predecessor inputs, and the fourteen-high analysis has further cases. Here the graph is $K_4$-free on 67 vertices and has no safe fourteen-set. [Checked eleven-high theorem](Order67AtMostElevenHigh.lean) · [Written twelve- and thirteen-high conclusions](<Erdos 151 Order 67 Proof.md#conclusion-for-twelve-highs>)
 
 ## Retained bare contacts at independence nine

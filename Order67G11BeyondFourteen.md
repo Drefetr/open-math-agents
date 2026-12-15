@@ -10,9 +10,11 @@ q = 66 − d + k,                 H' ≤ H − i − a.
 
 The arguments below all use the same retained set for the contact, deletion and incidence estimates at a root. They keep the term in forbidden edges in every weighted recurrence. Each checked table is turned into a theorem about all labelled graphs in its stated domain. In particular, a child need not itself have come from any particular parent.
 
+The [twenty-three-high theorem](#twenty-three-highs) has just the original graph hypotheses. The proof proceeds by induction on the high count starting from the fourteen-high result. The [critical graph argument](Order67G11CriticalCore.md) is independent of the order-67 assumptions.
+
 ## Changes through nineteen highs
 
-| Maximum highs | Main additional step | Strict upper bound on the final score |
+| Maximum highs | Main additional step | Upper bound on the final score |
 |---:|---|---:|
 | [15](Order67G11Fifteen.lean) | Sharper link bounds and an ordered incidence count | −7,710 |
 | [16](Order67G11Sixteen.lean) | Price each end of a bare edge jointly and account for low vertices meeting high vertices on marked edges | −1,696 |
@@ -131,6 +133,101 @@ If T < 78, the first path has length at most seven and the second, when used, at
 ```
 
 The [independent calculation](Order67G11PoolCheck.py) tests the four nontrivial bounds at 3,783,703 integer cases, including equality in each. The [graph scores](Order67G11TwentyOnePhysical.lean) include the star correction and charge only the vertices of A for T, E, u and δ. [Twelve certificates](Order67G11TwentyOneCases.lean) cover all 110 combinations of a lower bound and a heavy count. The largest upper bound is −2,332.
+
+## Twenty-two highs
+
+The [twenty-two-high proof](Order67G11TwentyTwo.lean) uses the preceding endpoint when H < 22. At H = 22 the [colourable contradiction](Order67G11TwentyTwoColour.lean) uses triangle-free comparison graphs. In the remaining case every critical support has [at least 21 vertices](Order67G11CoreSizeTwentyOne.lean). The initial live count t lies between 21 and 45. Continue to use W*, T, E, u and δ as in the twenty-one-high proof.
+
+Two local constraints help the [population calculation](Order67G11TwentyTwoScan.lean). First, [at least three](Order67G11ActiveFourContacts.lean) of the five bare neighbours of a live vertex with h = 8 and b = 5 are high. Second, among the b bare neighbours of any root there are [at most six lows when b+k ≥ 11, and at most five when b+k ≥ 13](Order67G11AnchorRoot.lean). The independent set here consists of the b bare neighbours and the same k marked neighbours retained in the child calculation.
+
+The deletion proof now [chooses a rule at each step](Order67G11DynamicPath.lean). In the current live set of size l, let e be the internal marked excess and let a = min(u,e). At least the following [numbers of vertices](Order67G11DynamicCount.lean) have r or more neighbours of current internal marked degree eight.
+
+| r | Lower bound |
+|---|---|
+| 0 | l |
+| 1 | max(l−⌊(8a+e)/8⌋, ⌈(8l−8a)/13⌉) |
+| 2 | max(l−⌊(8a+e)/7⌋, ⌈(7l−8a)/12⌉) |
+
+For a positive candidate count K use the same price as in the twenty-one-high proof at step p. At least r+1 vertices leave the live set. If exactly c leave and another live vertex remains, e falls by at least max(8, 8c−2⌊c²/3⌋) for c < 21 and at least two otherwise. The [recursion](Order67G11DynamicSolve.lean) maximizes over r and minimizes over the compatible losses and termination. The induction proves that the price and the loss bound apply to the same vertex. A branch that terminates uses the triangle-free comparison on the actual remaining set.
+
+The [cover](Order67G11DynamicCover.lean) splits u into 1–4, 5–10, 11–18 and 19–45. The [replay](Order67G11DynamicCheck.py) counts 2,028,835 integer points with T ≤ 74. In all cases at least one inequality below holds.
+
+```text
+14W* + 12T              + 7δ ≥ 18266
+ 9W* +  7T + 2E +  4u + 7δ ≥ 11803
+12W* +  9T + 8E + 11u + 9δ ≥ 15900
+ 9W* +  9T + 9E + 23u + 7δ ≥ 12458
+                         T ≥ 75
+```
+
+[Fourteen certificates](Order67G11TwentyTwoCases.lean) cover five inequalities and 23 possible heavy counts X. In the displayed order the largest upper bounds on the score are −5,738, −6,175, −2,263, −5,539 and −1,512. Each contradicts the [physical lower bound](Order67G11TwentyTwoPhysical.lean).
+
+## Twenty-three highs
+
+[The proof](Order67G11TwentyThree.lean) gives the following two declarations in `Erdos151.Order67`.
+
+```lean
+safe_fourteen_of_at_most_twenty_three_high
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 23) :
+    ∃ T, 14 ≤ T.card ∧ Safe G T
+
+transversal_of_at_most_twenty_three_high
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 23) :
+    G.cliqueTransversalNumber ≤ 53
+```
+
+The case H < 23 follows from the preceding proof. At H = 23 the argument splits according to the existence of a good colouring. It has no numerical, rank or catalogue premises and does not use the conditional G15 proposal. The remaining range for an order-67 counterexample starts at 24 high vertices.
+
+### Colouring, child orders and contacts
+
+The refined [triangle-free estimates](Order67G11TriangleTwelveCoverage.lean) give T₁₂(57) ≥ 240, T₁₂(58) ≥ 252 and T₁₃(67) ≥ 326. With a good colouring the comparison graphs give W* ≥ 1,304. The [colourable case](Order67G11TwentyThreeColour.lean) combines this inequality with the two degree deficiencies, contact bounds and a deletion sum on the colourable children. The upper bound falls 1,389,885 below the required minimum.
+
+In the other case retain the original labels on restriction. For a deletion losing at least j = i+a high vertices the [proved weight-33 table](Order67G11TwentyThreeTables.lean) covers budget max(13,23−j). For j ≥ 6 the child order is below 60, for j from 3 to 5 it is below 62, and otherwise it is below 63. The order cap and weighted price apply to the same child. The [twelve-neighbour argument](Order67G11AnchorTwelve.lean) also reduces the allowed number of low bare neighbours to five whenever b+k ≥ 12. In the exceptional equality case two private neighbours would have to protect 23 outsiders but can protect at most 22 between them.
+
+For a low root v and a high outsider x the clipped charge λ₂(v,x) is at most four. If all edges at x are bare then λ₂(v,x) is at most twice the number of common neighbours. For this x the number of low outsiders is 44−(b−a). Summing over them bounds four times their number by
+
+* the sum of unused allowances 4−λ₂(v,x), and
+* twice the sum of d(y)−a(y) over the bare neighbours y of x.
+
+The [weighted form](Order67G11PureSlack.lean) charges each unused allowance at most its coefficient at v. The [contact sum](Order67G11PureLedger.lean) charges the second term on the corresponding bare edge. This handles the dependence between the two ends of that edge.
+
+### Tracking the live graph
+
+The [critical graph proof](Order67G11CriticalCore.md) gives at least 21 active vertices, excess at least eight and at least 88 edges. A live set can be the union of many such supports. The [bounds on this union](Order67G11FlowLegal.lean) use the actual internal marked edges. At step p let l be the current live count, e its internal marked excess and D the sum of 5 minus the residual bare degree over its vertices. As before u bounds the number of vertices initially live with original marked degree at least nine. While the set is nonempty and the initial energy T is below 78 the proof uses
+
+```text
+21 ≤ l ≤ 44,     l+e+9p ≤ 91,     e even,     8 ≤ e ≤ D ≤ 5l,
+e ≤ 5u,          2l ≤ 10u+e,      14l ≤ 48e.
+```
+
+Initially D = δ and e ≤ E. Equality e = E is not assumed. The lower bound on e comes from a critical support. The upper bound by E also allows edges to vertices outside the live set.
+
+A vertex of marked degree two belongs to exactly one triangle. On the terminal colourable graph one can [choose representatives](Order67G11LeafSelect.lean) for the surviving triangles of this kind and [adjust both comparisons](Order67G11LeafPaint.lean) consistently with the star correction. The resulting [width inequality](Order67G11LeafWidth.lean) allows a further two thirds per such vertex. Write W′ = W* − (2/3)·|{h = 2}|. Lean works with 3W′ throughout the graph comparison.
+
+For a chosen live vertex let q be a lower bound on its current internal marked degree minus eight and let y be five minus its residual bare degree. Here q denotes the excess at the chosen vertex only. For 0 ≤ q ≤ y ≤ 5 the [step](Order67G11LeafPayment.lean) pays at least 36−4y+q in units of W′. If c vertices leave the live set and some remain, then
+
+```text
+D′ ≤ D+5−2y,
+e′ ≤ e − 8                                      if c ≥ 21,
+e′ ≤ e − max(8+q, 8c+2q−2⌊c²/3⌋)              if c < 21.
+```
+
+The [choice rule](Order67G11FlowSpec.lean) can use the candidate counts for r = 1 or 2 from the preceding proof. This guarantees c ≥ r+1 and allows q = 0 as the lower bound. Alternatively, a linear inequality in the sums of q and y excludes the possibility that every vertex fails the required step. The latter rule works with c ≥ 1. Both rules must allow immediate termination. The proof checks each possible continuation against the [ranges of losses](Order67G11FlowWin.lean).
+
+### How the finite certificate implies the theorem
+
+1. A [state bound](Order67G11FlowWin.lean) belongs to a family closed under the choice rule. An induction on the actual remaining vertex set proves the [deletion bound](Order67G11FlowPath.lean) for any such family. Each deletion strictly reduces that set. On termination the triangle-free comparison is applied to the remaining graph.
+2. The [subdivision proof](Order67G11FlowCover.lean) verifies an initial bound over the full interval of legal internal excesses e ≤ E. It uses [the integer certificate](Order67G11Flow.json), rendered as Lean terms. The [Python replay](Order67G11FlowCheck.py) independently checks 1,902,595 possible initial tuples (t,E,δ,u), 498 certified starting boxes and 1,696 stored continuation bounds. The [renderer](Order67G11FlowRender.py) checks agreement with the Lean sources. No search program is needed to check a choice.
+3. The [initial graph bound](Order67G11Flow.lean) gives 3v ≤ 3W′ for the certified value v. The [reduction](Order67G11TwentyThreeReduction.lean) then supplies at least one of the following inequalities, including the case T ≥ 78 which needs no deletion.
+
+```text
+25W′ + 14T +  9E + 12u + 19δ ≥ 32778
+22W′ + 17T + 12E + 17u + 12δ ≥ 29181
+23W′ + 14T + 24E + 25u + 13δ ≥ 30837
+                           T ≥ 78
+```
+
+4. The [physical sum](Order67G11TwentyThreePhysical.lean) uses this same live set, retained family and alternative. [Thirteen certificates](Order67G11TwentyThreeCases.lean) cover all 96 combinations of the four alternatives and X from 0 through 23. In the displayed order, the [largest certified upper bounds](Order67G11TwentyThreeVerify.py) are −37,490, −26,945, −199,178 and −92,866. The resulting contradiction excludes H = 23.
 
 ## Frozen verification through twenty-one highs
 

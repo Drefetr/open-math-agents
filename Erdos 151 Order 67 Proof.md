@@ -1,5 +1,7 @@
 # Order 67 bounds by independence and high count
 
+> **Update, 16 December 2026 NZDT.** The [original-graph Lean proof](Order67G11TwentyThree.lean) now reaches 23 high vertices. The [direct proof through fourteen](Order67G11Proof.md), [two physical stages at thirteen](Order67G11Stages.md) and [extension guide](Order67G11BeyondFourteen.md) give the statements and verification records. The earlier argument below retains its original assumptions and cutoff.
+
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
 **Result.** Under the published packing and Ramsey catalogue inputs below, a $K_4$-free graph on 67 vertices with at most thirteen high vertices has a safe fourteen-set and clique transversal number at most 53. Equivalently, an order-67 counterexample to the safe-set bound must have at least fourteen high vertices. The proof uses written arguments and finite replays. It holds for either outcome of the $H(67)=14$ test.

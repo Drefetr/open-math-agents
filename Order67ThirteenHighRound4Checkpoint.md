@@ -1,10 +1,12 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
-## 15 December 2026 — verified through twenty-one highs
+## 16 December 2026 NZDT — two-stage verification and the twenty-three-high theorem
 
-The [extension guide](Order67G11BeyondFourteen.md) and [frozen audit](Order67G11TwentyOneVerification.tar.gz) cover the unconditional original-graph theorems through 21 highs at `bdedb6d498364fbd642b2709cbe7f05be0accc2f`. The audit checked 304 imported modules and 7,702 declarations. The 18 endpoints have only the original K₄-free and high-count hypotheses. The 25 arithmetic logs are recorded separately. The [22-high proof](Order67G11TwentyTwo.lean) at `7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559` passed a combined Lean check using precompiled imports. Its frozen build is tracked separately.
+The [two-stage reduction](Order67G11Stages.md) now supplies every one of its lower-order graph inputs. At `32d55c7008328d008651f45adb7cc8a115186fe9` its [clean build and audit](Order67G11StagesVerification.tar.gz) covered 149 imported project modules and 4,545 declarations. It checked twelve signatures and four arithmetic replays. The original K₄-free and high-count hypotheses suffice in both final conclusions. The optional rank-based proof used a cached environment with [known differences from the source inventory](Order67G11Stages.md#reconstructing-the-rank-inputs).
 
-The [two-stage proof](Order67G11Stages.md) now supplies every lower-order graph input of the conditional thirteen-high argument. The independent rank-based check used cached older imports. Neither the rank-free proof nor the two-stage reduction depends on the proposed G15 argument.
+The [extension guide](Order67G11BeyondFourteen.md) describes the [22-high](Order67G11TwentyTwo.lean) and [23-high](Order67G11TwentyThree.lean) theorems. Both passed a combined Lean check with precompiled imports. Their revision-matched source builds are being checked separately. The latter proof at `a636665edd9e88b9f605a73c51fa80fb5a94bba5` uses the [21-vertex and 88-edge core proof](Order67G11CriticalCore.md) and a verified deletion argument. The conditional G15 proposal remains separate.
+
+The [frozen audit through 21 highs](Order67G11TwentyOneVerification.tar.gz) at `bdedb6d498364fbd642b2709cbe7f05be0accc2f` covers 304 imported modules and 7,702 declarations. The archive includes 18 endpoint types and 25 arithmetic logs.
 
 ## 15 December 2026 — unconditional thirteen and fourteen
 
