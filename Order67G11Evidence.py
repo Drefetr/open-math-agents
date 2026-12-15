@@ -3,7 +3,8 @@
 Use --build on the output directory of Order67G11Rebuild.py to collect a
 new archive. With no --build, read an existing archive and check all source
 and log hashes against its Git tree. Pass --replay to rerun the frozen
-Python checks, which need only the standard library.
+Python checks, which need only the standard library. Supply --sha256 from
+an independent source to check the archive before opening it.
 """
 import argparse
 import gzip
@@ -31,7 +32,7 @@ STAGE_TYPES = {
     "via_wide": "",
 }
 WORDS = ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
-         "nineteen", "twenty", "twenty_one", "twenty_two", "twenty_three"]
+         "nineteen", "twenty", "twenty_one", "twenty_two", "twenty_three", "twenty_four"]
 REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCeiling",
            "SeventeenVerify", "EighteenTables", "EighteenColour", "EighteenVerify",
            "TriangleLift", "TriangleSeven", "NineteenTables", "NineteenColour", "NineteenVerify",
@@ -41,6 +42,8 @@ REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCe
            "TwentyTwoTables", "DynamicCheck", "TwentyTwoVerify", "Stages",
            "CoreDiamond", "CoreEight", "TwentyThreeColour", "TwentyThreeTables",
            "TwentyThreeVerify", "FlowCheck", "FlowRender"]
+TWENTY_FOUR_REPLAYS = ["ZeroAtlas", "ZeroPrices", "TwentyFourColour",
+                       "TwentyFourVerify", "TideCheck", "TideRender"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -97,7 +100,11 @@ def frozen_inputs(revision):
 
 
 def replay_list(sources):
-    return STAGE_REPLAYS if STAGES in sources else REPLAYS
+    if STAGES in sources:
+        return STAGE_REPLAYS
+    if "Order67G11TwentyFour" in sources:
+        return REPLAYS + TWENTY_FOUR_REPLAYS
+    return REPLAYS
 
 
 def replays(inputs, sources):
@@ -203,8 +210,12 @@ def collect(build, out):
                 tar.addfile(item, io.BytesIO(data))
 
 
-def check(archive, replay):
-    with tarfile.open(archive, "r:gz") as tar:
+def check(archive, replay, expected_sha256=None):
+    content = archive.read_bytes()
+    archive_sha256 = digest(content)
+    if expected_sha256 is not None:
+        require(archive_sha256 == expected_sha256.lower(), "Archive does not match expected SHA-256")
+    with tarfile.open(fileobj=io.BytesIO(content), mode="r:gz") as tar:
         files = {}
         for item in tar:
             require(item.isfile() and item.name not in files, f"Unexpected member {item.name}")
@@ -233,7 +244,7 @@ def check(archive, replay):
     print(len(info["endpoint_types"]), "endpoint signatures,", len(logs), "arithmetic logs")
     print("Manifest SHA256", digest(files["manifest.json"]))
     print("Audit SHA256", digest(files[f"logs/{m['target']}.log"]))
-    print("Archive SHA256", digest(archive.read_bytes()))
+    print("Archive SHA256", archive_sha256)
 
 
 def main():
@@ -241,10 +252,14 @@ def main():
     parser.add_argument("--build", type=Path, help="Collect evidence from this completed build directory")
     parser.add_argument("--archive", type=Path, default=ROOT / "Order67G11Verification.tar.gz")
     parser.add_argument("--replay", action="store_true", help="Repeat the arithmetic in the archived revision")
+    parser.add_argument("--sha256", help="Require a matching SHA-256 before reading an existing archive")
     opts = parser.parse_args()
+    if opts.sha256 is not None:
+        if opts.build or not re.fullmatch(r"[A-Fa-f0-9]{64}", opts.sha256):
+            parser.error("--sha256 expects a 64-digit hex digest and cannot be combined with --build")
     if opts.build:
         collect(opts.build, opts.archive)
-    check(opts.archive, opts.replay)
+    check(opts.archive, opts.replay, opts.sha256)
 
 
 if __name__ == "__main__":

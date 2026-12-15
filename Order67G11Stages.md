@@ -58,7 +58,7 @@ The [archive](Order67G11StagesVerification.tar.gz) records proof revision `32d55
 The first command verifies the archived inputs, logs, signatures and replays. The other commands rebuild the pinned project sources using the [library prerequisites](Order67G11Proof.md#reproduction) and the archived upstream reductions.
 
 ```powershell
-python -B Order67G11Evidence.py --archive Order67G11StagesVerification.tar.gz --replay
+python -B Order67G11Evidence.py --archive Order67G11StagesVerification.tar.gz --sha256 432f2bbca3071c287a1adfead082c11fc2db195efbcbf338c64753e242760356 --replay
 New-Item -ItemType Directory -Force .local/g11-record-stages
 tar -xzf Order67G11StagesVerification.tar.gz -C .local/g11-record-stages
 python -B Order67G11Rebuild.py --revision 32d55c7008328d008651f45adb7cc8a115186fe9 --target Order67Generalisation12ConditionalAudit --out .local/g11-recheck-stages --reductions .local/g11-record-stages

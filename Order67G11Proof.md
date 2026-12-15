@@ -102,13 +102,29 @@ The build uses the installed Lean and Lake library objects, including formal-con
 
 ### Reproduction
 
-From a checkout containing the proof commit and the verification scripts, run the following to check the frozen sources against Git, the archived hashes, the exact Lean signatures and the arithmetic replay. This step uses Python and Git only.
+Use a Git checkout of `research/order67-ten-high` with the current verification scripts and history reaching the frozen proof commits. A shallow clone may omit the commits the checker reads. Keep the scripts at the current branch version while checking an older proof.
+
+The first check needs only Git and Python. It checks the archive digest before opening it, compares project sources and replay inputs with the pinned Git tree, checks every archived log and the printed endpoint types, and reruns the arithmetic. Use the published SHA-256 for the particular archive being checked. This verifies the stored record. A new Lean compilation is a separate step.
 
 ```powershell
-python -B Order67G11Evidence.py --archive Order67G11ThirteenVerification.tar.gz --replay
+python -B Order67G11Evidence.py --archive Order67G11ThirteenVerification.tar.gz --sha256 3ad56cdba448952d7133762d3425e69004e32e90e2db0dc813dd3d12377966c2 --replay
 ```
 
-For a fresh Lean build use a new output directory and the installed library dependencies. The defaults point to `open-math-agents/.oma`. Override them with `--lean` and `--formal` if necessary. The rebuild reads project sources from the specified Git revision. The optional `--resume` reuses only successful objects with matching source, dependency, object and log hashes.
+For a new build, use Lean 4.33.1 and the pinned [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) checkout. Its Lake manifest pins mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. With Elan available, the following prepares a separate library checkout in a new directory and gets the path to the matching compiler.
+
+```powershell
+git clone https://github.com/google-deepmind/formal-conjectures.git .local/g11-library
+Push-Location .local/g11-library
+git checkout --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+lake exe cache get
+lake build FormalConjectures/ErdosProblems/151.lean
+$compiler = elan which lean
+Pop-Location
+```
+
+Append `--formal .local/g11-library --lean "$compiler"` to each rebuild command if using that checkout. The defaults use `open-math-agents/.oma/formal-conjectures` and the toolchain in `open-math-agents/.oma/toolchain`. The four generated reduction sources are in each verification archive. The remaining project sources are read from Git.
+
+Start with an empty output directory for an independent build. During an interrupted build, `--resume` checks project source and dependency keys, object hashes and logs. The external key records the compiler version, formal-conjectures revision, and the hashes of the official problem and Mathlib root objects. Other installed library objects are trusted. Use a fresh output directory if any external dependency changed.
 
 ```powershell
 New-Item -ItemType Directory -Force .local/g11-record
