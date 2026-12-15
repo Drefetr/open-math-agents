@@ -1,6 +1,6 @@
 # Order 67 beyond fourteen high vertices
 
-The [first proof](Order67G11Proof.md) defines safe sets, high vertices, the common physical choices and hereditary edge labels. Throughout this note the graph has 67 vertices and is K₄-free. The contradiction hypothesis is that every safe set has size at most 13. As a consequence every vertex has degree at most 13. No rank condition is imposed.
+The [first proof](Order67G11Proof.md) defines safe sets, high vertices, the common physical choices and hereditary edge labels. Throughout this note the graph has 67 vertices and is K₄-free. The contradiction hypothesis is that every safe set has size at most 13. As a consequence every vertex has degree at most 13. No rank condition is imposed. The [24-high](Order67G11TwentyFour.md) and [25-high](Order67G11TwentyFive.md) guides continue the proof beyond this section.
 
 Write d for the degree of a vertex, b for the number of its bare edges, h = d − b, and k for the size of its retained independent set. Let a be the number of its high bare neighbours, i = [b ≥ 6] and y the number of roots retaining this vertex. In the deletion at this vertex, order and high-count budget become
 
@@ -277,4 +277,24 @@ New-Item -ItemType Directory -Force .local/g11-record22
 tar -xzf Order67G11TwentyTwoVerification.tar.gz -C .local/g11-record22
 python -B Order67G11Rebuild.py --revision 7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559 --target Order67G11Audit --out .local/g11-recheck22 --reductions .local/g11-record22
 python -B Order67G11Evidence.py --build .local/g11-recheck22 --archive .local/g11-recheck22.tar.gz --replay
+```
+
+## Frozen verification through twenty-three highs
+
+The [verification archive](Order67G11TwentyThreeVerification.tar.gz) records Git revision `e7251c3a68dfce6eb84428fdfaf42b75650022d2`. Lean 4.33.1 compiled all 481 project sources, including the audit driver, in an initially empty output directory. After an interruption, the build script checked the hashes of sources, imports, objects and logs before continuing in the same directory. The audit covered 480 imported project modules and 15,894 declarations. The 30 exact types include both original-graph conclusions for every cutoff from 13 through 23 and the eight conditional and closed stage signatures. The only reported axioms for the endpoints were `propext`, `Classical.choice` and `Quot.sound`. All 39 archived arithmetic logs matched a fresh replay.
+
+| File | SHA-256 |
+|---|---|
+| Archive | `50832535e3d6b3a239c84496c67b245cd4bbae1192b1bd04f50ca43b63bf3b3c` |
+| manifest.json | `e2811c69685e455ff072545c1184c645f18128036b74110bebb329cbc4fcfdb0` |
+| logs/Order67G11Audit.log | `cc108dab8c7cb920ab4929f8d271b75b474886f070e6be5b3503d861da789002` |
+
+The first command checks the archive and reruns the arithmetic. The remaining commands give a fresh source build with the [library prerequisites](Order67G11Proof.md#reproduction) and archived reductions.
+
+```powershell
+python -B Order67G11Evidence.py --archive Order67G11TwentyThreeVerification.tar.gz --sha256 50832535e3d6b3a239c84496c67b245cd4bbae1192b1bd04f50ca43b63bf3b3c --replay
+New-Item -ItemType Directory -Force .local/g11-record23
+tar -xzf Order67G11TwentyThreeVerification.tar.gz -C .local/g11-record23
+python -B Order67G11Rebuild.py --revision e7251c3a68dfce6eb84428fdfaf42b75650022d2 --target Order67G11Audit --out .local/g11-recheck23 --reductions .local/g11-record23
+python -B Order67G11Evidence.py --build .local/g11-recheck23 --archive .local/g11-recheck23.tar.gz --replay
 ```
