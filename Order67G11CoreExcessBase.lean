@@ -1,4 +1,5 @@
 import Order67G11CoreExcessSound
+import Order67G11CoreSixData
 import Order67G11ActiveFourBridge
 
 /-! Use one labelled copy of a physical link. Degree in the link equals
@@ -49,7 +50,20 @@ structure Chart (Q : SimpleGraph (Fin n)) (v : Fin n) (m : Nat) where
   inj : Function.Injective f
   adj : ∀ i, Q.Adj v (f i)
   onto : ∀ x, Q.Adj v x → ∃ i, f i = x
-  ok : Profile (Q.comap f)
+  full : Profile (Q.comap f) ∧
+    (∀ p : Tree m, valid 0 0 p = true → study 0 p = true → Studied (Q.comap f))
+
+theorem Chart.ok (ch : Chart Q v m) : Profile (Q.comap ch.f) := ch.full.1
+
+theorem Chart.allowed (ch : Chart Q v 8) :
+    ∃ y ∈ allowed8, rel (Q.comap ch.f) = (fun i j => i != j && Nine.atBit y i j) := by
+  obtain ⟨y,eq,row⟩ := ch.full.2 plan8 checked8 studied8
+  have mem : allowed8.contains y = true := (Bool.and_eq_true_iff.mp row).1
+  exact ⟨y,by simpa using mem,eq⟩
+
+theorem Chart.budget (ch : Chart Q v 8) : lightBudget (rel (Q.comap ch.f)) = true := by
+  obtain ⟨y,_,row⟩ := ch.full.2 plan8 checked8 studied8
+  exact (Bool.and_eq_true_iff.mp row).2
 
 theorem cd_at {f : Fin m → Fin n} (inj : Function.Injective f)
     (adj : ∀ i, Q.Adj v (f i)) (onto : ∀ x, Q.Adj v x → ∃ i, f i = x) (i) :
@@ -77,7 +91,7 @@ theorem chart_exists (core : Critical G Q) (hv : v ∈ active Q) (hm : Q.degree 
   have adj (i) : Q.Adj v (f i) := (e i).property
   have onto (x) (h : Q.Adj v x) : ∃ i, f i = x :=
     ⟨e.symm ⟨x,h⟩,congrArg Subtype.val (e.apply_symm_apply _)⟩
-  refine ⟨f,inj,adj,onto,sound small ?_ ?_ ?_ ?_ t cert⟩
+  refine ⟨f,inj,adj,onto,full_sound small ?_ ?_ ?_ ?_ t cert⟩
   · intro T ht
     obtain ⟨a,b,c,ab,ac,bc,_⟩ := is3Clique_iff.mp ht
     exact FullNeighborhood.Case53Support.not_four_clique core.four (adj a) (adj b) (adj c) ab ac bc
@@ -111,6 +125,13 @@ theorem Chart.total (ch : Chart Q v m) : mass (rel (Q.comap ch.f)) = score Q v :
     exact ⟨i,mem_univ _,rfl⟩
   · exact fun i _ => ch.degree i
 
+theorem Chart.hub_bound (ch : Chart Q v 9) : score Q v ≤ 32 := by
+  obtain ⟨y,_,row⟩ := ch.full.2 plan9 checked9 studied9
+  rw [← ch.total]
+  exact of_decide_eq_true row
+
+#print axioms Chart.allowed
+#print axioms Chart.hub_bound
 #print axioms chart_exists
 #print axioms score_total
 end Erdos151.Order67.G11Core.Excess

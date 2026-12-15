@@ -1,4 +1,4 @@
-import Order67G11CoreExcessCheck
+import Order67G11CoreSixCheck
 import Order67G11CoreSizeNineSound
 
 /-! Relabel a physical link at a maximum of the binary adjacency code.
@@ -60,16 +60,21 @@ private theorem extend {b : Nat} {i j : Fin m} (small : m ≤ 9)
     have f : y = i := Fin.ext (by omega)
     exact e.symm ▸ f.symm ▸ q
 
+def Studied (A : SimpleGraph (Fin m)) : Prop :=
+  ∃ y, rel A = (fun i j : Fin m => i != j && atBit y i j) ∧ studyRow y (rel A) = true
+
 private theorem sound_aux (small : m ≤ 9) (tri : A.CliqueFree 3)
     (near : ¬ DegreeEight.NearBipartite A) (min : ∀ i, 2 ≤ A.degree i)
     (best : Best A) (t : Tree m) {y n : Nat}
-    (mat : Nine.Matches A y n) (ok : valid y n t = true) : Profile A := by
+    (mat : Nine.Matches A y n) (ok : valid y n t = true) : Profile A ∧ (study y t = true → Studied A) := by
   induction t generalizing y n with
   | fork i j a b ih ik =>
     rw [valid,Bool.and_eq_true] at ok
     by_cases h : A.Adj i j
-    · exact ih ⟨extend small mat.1 h h.symm,mat.2⟩ ok.1
-    · exact ik ⟨mat.1,extend small mat.2 h (fun q => h q.symm)⟩ ok.2
+    · obtain ⟨row,study'⟩ := ih ⟨extend small mat.1 h h.symm,mat.2⟩ ok.1
+      exact ⟨row,fun hs => study' (Bool.and_eq_true_iff.mp hs).1⟩
+    · obtain ⟨row,study'⟩ := ik ⟨mat.1,extend small mat.2 h (fun q => h q.symm)⟩ ok.2
+      exact ⟨row,fun hs => study' (Bool.and_eq_true_iff.mp hs).2⟩
   | reject p q =>
     simp only [valid,improve,Bool.and_eq_true,decide_eq_true_eq] at ok
     have surj : Function.Surjective (src (m:=m) p) := fun i =>
@@ -116,14 +121,26 @@ private theorem sound_aux (small : m ≤ 9) (tri : A.CliqueFree 3)
         simp [rel,a,a.ne,h]
       · have miss : atBit y i j = false := Bool.eq_false_iff.mpr (fun u => a (mat.1 _ _ u))
         simp [rel,a,miss]
-    unfold Profile
-    rw [← eq]
-    exact ok.2
+    constructor
+    · unfold Profile
+      rw [← eq]
+      exact ok.2
+    · intro hs
+      refine ⟨y,eq.symm,?_⟩
+      rw [← eq]
+      exact hs
 
 theorem sound (small : m ≤ 9) (tri : A.CliqueFree 3)
     (near : ¬ DegreeEight.NearBipartite A) (min : ∀ i, 2 ≤ A.degree i)
     (best : Best A) (t : Tree m) (ok : valid 0 0 t = true) : Profile A :=
-  sound_aux small tri near min best t (by simp [Nine.Matches,atBit]) ok
+  (sound_aux small tri near min best t (by simp [Nine.Matches,atBit]) ok).1
+
+theorem full_sound (small : m ≤ 9) (tri : A.CliqueFree 3)
+    (near : ¬ DegreeEight.NearBipartite A) (min : ∀ i, 2 ≤ A.degree i)
+    (best : Best A) (t : Tree m) (ok : valid 0 0 t = true) :
+    Profile A ∧ (∀ p : Tree m, valid 0 0 p = true → study 0 p = true → Studied A) := by
+  refine ⟨sound small tri near min best t ok,fun p hp => ?_⟩
+  exact (sound_aux small tri near min best p (by simp [Nine.Matches,atBit]) hp).2
 
 #print axioms sound
 end Erdos151.Order67.G11Core.Excess

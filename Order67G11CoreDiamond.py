@@ -1,0 +1,293 @@
+"""Regenerate or replay the four-vertex extension certificate."""
+
+import argparse
+from pathlib import Path
+import itertools as it
+from itertools import product
+from Order67G11CoreExcess import tree
+
+
+def seven():
+    pairs, t = tree(8)
+
+    def visit(t, y):
+        if isinstance(t, str):
+            if t == ".profile":
+                yield y
+            return
+        i, j = pairs[t[0]]
+        yield from visit(t[1], y | (1 << (9 * i + j)) | (1 << (9 * j + i)))
+        yield from visit(t[2], y)
+
+    return list(visit(t, 0))
+
+
+def port(W, a):
+    """In link W, a lists the other diamond vertices. For every fixed exterior colouring, collect all possible external spoke states."""
+    N = {
+        j: [x + y - j for x, y in W if j in (x, y)]
+        for j in range(max(max(e) for e in W) + 1)
+    }
+    p = [[x for x in N[t] if x not in a] for t in a]
+    q = [v for v in N if v not in a]
+    e = [(1 << q.index(x)) | (1 << q.index(y)) for x, y in W if x in q and y in q]
+    out = []
+    d = set()
+    for col in range(1 << len(e)):
+        s = set()
+        for z in range(1 << len(q)):
+            if all(z & b != ((col >> j) & 1) * b for j, b in enumerate(e)):
+                s.add(
+                    tuple(
+                        sum(((z >> q.index(x)) & 1) << j for j, x in enumerate(t))
+                        for t in p
+                    )
+                )
+        d.add(tuple(sorted(s)))
+    for s in sorted(d, key=lambda s: (len(s), s)):
+        if not any(t.issubset(s) for t in out):
+            out.append(set(s))
+    return tuple(map(len, p)), out
+
+
+def pad(t, d, dim):
+    """Missing ports may be assigned either colour."""
+    return tuple(
+        sorted(
+            q
+            for v in t
+            for q in it.product(
+                *(range(x, 1 << w, 1 << n) for w, x, n in zip(dim, v, d))
+            )
+        )
+    )
+
+
+def rev(s, turn):
+    """Both orders are needed when an edge has two exterior ports."""
+    return tuple(
+        sorted(tuple([0, 2, 1, 3][x] if k else x for x, k in zip(el, turn)) for el in s)
+    )
+
+
+def leafs(graphs):
+    D = {}
+    for i, G in enumerate(graphs):
+        for x, y in (t for e in G for t in (e, e[::-1])):
+            if any(sum(t in e for e in G) > 3 for t in (x, y)):
+                continue
+            d, M = port(G, (x, y))
+            for s in M:
+                for t in it.product(*(range(q) for q in d)):
+                    D.setdefault(d, {}).setdefault(rev(s, t), set()).add(i)
+    return D
+
+
+def centers(graphs):
+    D = {}
+    for i, G in enumerate(graphs):
+        for x in range(8):
+            adj = [u + v - x for u, v in G if x in (u, v)]
+            if len(adj) > 3:
+                continue
+            for y, z in it.permutations(adj, 2):
+                if any(sum(t in e for e in G) > 3 for t in (y, z)):
+                    continue
+                d, M = port(G, (x, y, z))
+                for s in M:
+                    for t in it.product(*[range(max(r, 1)) for r in d]):
+                        D.setdefault(d, {}).setdefault(rev(s, t), set()).add(i)
+    return D
+
+
+def edge(x, y, n):
+    return int(not (x & y)) * 2 + int((x | y) == (1 << n) - 1)
+
+
+def ok(z, a, b):
+    return a and b and ((z | a | b) == 3)
+
+
+codes = seven()
+l8 = [
+    [(i, j) for i, j in it.combinations(range(8), 2) if y >> (9 * i + j) & 1]
+    for y in codes
+]
+L = leafs(l8)
+C = centers(l8)
+
+
+def mini(K, d):
+    """Only inclusion-minimal rows are needed to guarantee extension."""
+    ss = {pad(s, k, d) for k in K for s in K[k]}
+    a = []
+    for s in sorted(ss, key=lambda s: (len(s), s)):
+        if not any(v <= set(s) for v in a):
+            a.append(set(s))
+    print("minimal", len(ss), len(a))
+    return a
+
+
+X = mini(C, (1, 2, 2))
+Y = mini(L, (2, 2))
+
+
+def forb(C):
+    """Bit i+4*j+16*k marks a blocked choice of centre colours at this leaf."""
+    return sum(
+        1 << (i + j * 4 + k * 16)
+        for i, j, k in product(range(4), range(4), range(2))
+        if not any(ok(1 + k, edge(i, x, 2), edge(j, y, 2)) for x, y in C)
+    )
+
+
+F = set(map(forb, Y))
+F = sorted(x for x in F if not any(x != y and x & y == x for y in F))
+print(len(F), F)
+bad = 0
+for A, B in product(X, repeat=2):
+    T = {
+        (1 << (p + r * 4 + k * 16), 1 << (q + s * 4 + k * 16))
+        for t, p, q in A
+        for u, r, s in B
+        for k in range(2)
+        if (1 << k) & edge(t, u, 1)
+    }
+    for m in F:
+        y = 0
+        for v, w in T:
+            if v & m == 0:
+                y |= w
+        if any(y & n == y for n in F):
+            bad += 1
+            if bad == 1:
+                print("Failed centre pair", A, B, m, y)
+assert bad == 0
+
+X = sorted([sorted(i + 2 * j + 8 * k for i, j, k in s) for s in X])
+Y = sorted([sorted(i + 4 * j for i, j in s) for s in Y])
+bank = [sum(1 << t for t in range(512) if (t >> i) & 1) for i in range(9)]
+ns = "Erdos151.Order67.G11Core.Diamond"
+
+
+def header(dep):
+    return f"""import Order67G11CoreDiamond{dep}
+
+/-! Generated by Order67G11CoreDiamond.py, verified by kernel reduction. -/
+namespace {ns}
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+"""
+
+
+def footer():
+    return f"end {ns}\n"
+
+
+def rvalue(a):
+    """Pack all second-centre states and both blocker indices into one 3200-bit row."""
+
+    def win(b, i, j, r):
+        x = (a >> 1 & 3) + 4 * (b >> 1 & 3) + 16 * r
+        y = (a >> 3 & 3) + 4 * (b >> 3 & 3) + 16 * r
+        return not (a % 2 == b % 2 == r or F[i] >> x & 1 or F[j] >> y & 1)
+
+    return sum(
+        1 << (100 * b + 10 * i + j)
+        for b in range(32)
+        for i in range(10)
+        for j in range(10)
+        if win(b, i, j, 0) or win(b, i, j, 1)
+    )
+
+
+def center():
+    vals = [rvalue(i) for i in range(32)]
+    eqs = "".join(
+        f"theorem row{i} : row blockers {i} = {v} := by decide +kernel\n"
+        for i, v in enumerate(vals)
+    )
+    return (
+        eqs
+        + f"""
+def grid : List Nat := {vals}
+
+theorem grid_valid : (List.range 32).map (row blockers) = grid := by
+  change [{','.join(f'row blockers {i}' for i in range(32))}] = grid
+  rw [{','.join(f'row{i}' for i in range(32))}]
+  rfl
+
+theorem center_valid : centerOK centres blockers = true := by
+  unfold centerOK
+  rw [grid_valid]
+  decide +kernel
+"""
+    )
+
+
+def data():
+    return (
+        header("Check")
+        + f"""def stripes : List Nat := {bank}
+def centres : List (List Nat) := {X}
+def leaves : List (List Nat) := {Y}
+def blockers : List Nat := {F}
+theorem bank_valid : bankOK stripes = true := by decide +kernel
+theorem leaf_valid : leafOK leaves blockers = true := by decide +kernel
+{center()}
+#print axioms bank_valid
+#print axioms leaf_valid
+#print axioms center_valid
+"""
+        + footer()
+    )
+
+
+def profile(i):
+    h = f"(fun i j => i != j && Nine.atBit {codes[i]} i j)"
+    A = f"entry stripes centres leaves {h}"
+    rows = "".join(
+        f"theorem ok{i}_{j} : (List.finRange 8).all ({A} {j}) = true := by decide +kernel\n"
+        for j in range(8)
+    )
+    return (
+        rows
+        + f"""theorem link{i} : localOK stripes centres leaves
+    {h} = true :=
+  all_eight (fun i => (List.finRange 8).all ({A} i)) {' '.join(f'ok{i}_{j}' for j in range(8))}
+#print axioms link{i}
+"""
+    )
+
+
+def cases():
+    return (
+        header("Data")
+        + """
+theorem all_eight (g : V → Bool)
+    (a : g 0 = true) (b : g 1 = true) (c : g 2 = true) (d : g 3 = true)
+    (e : g 4 = true) (f : g 5 = true) (h : g 6 = true) (k : g 7 = true) :
+    (List.finRange 8).all g = true := by
+  change ([0,1,2,3,4,5,6,7] : List V).all g = true
+  simp [a,b,c,d,e,f,h,k]
+
+"""
+        + "\n".join(profile(i) for i in range(7))
+        + footer()
+    )
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--write", action="store_true")
+    if not __debug__:
+        ap.error("Verification requires assertions")
+    args = ap.parse_args()
+    for file, g in [("Data", data), ("Cases", cases)]:
+        path = Path(__file__).with_name("Order67G11CoreDiamond" + file + ".lean")
+        text = g()
+        if args.write:
+            path.write_text(text, encoding="utf8", newline="\n")
+        if path.read_text(encoding="utf-8-sig") != text:
+            raise ValueError(file + " mismatch")
