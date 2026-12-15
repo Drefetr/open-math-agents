@@ -70,6 +70,8 @@ open Erdos151.Order67
 #check G11.Twenty.coversC
 #check G11.Twenty.coversD
 #check G11.Twenty.coversE
+#check G11Core.Critical.twenty_one
+#check G11Core.Critical.eighty_five
 #check G11Core.pool_lower
 #check G11Core.pool_step
 #check G11Core.residualW_width_lower
@@ -140,6 +142,8 @@ open Erdos151.Order67
 #print axioms G11.Twenty.coversC
 #print axioms G11.Twenty.coversD
 #print axioms G11.Twenty.coversE
+#print axioms G11Core.Critical.twenty_one
+#print axioms G11Core.Critical.eighty_five
 #print axioms G11Core.pool_lower
 #print axioms G11Core.pool_step
 #print axioms G11Core.residualW_width_lower
