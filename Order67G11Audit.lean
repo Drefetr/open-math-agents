@@ -18,6 +18,7 @@ import Order67G11ActiveFourContacts
 import Order67G11TwentyTwoColour
 import Order67G11DynamicCount
 import Order67G11PoolEnergy
+import Order67G11AnchorTen
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -68,6 +69,36 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_two_high
 #check safe_fourteen_of_at_most_twenty_three_high
 #check transversal_of_at_most_twenty_three_high
+#check safe_fourteen_of_at_most_twenty_four_high
+#check transversal_of_at_most_twenty_four_high
+#check G11.TwentyFour.exclude67
+#check G11.TwentyFour.one_requirement
+#check G11.TwentyFour.marked_noncolourable
+#check G11.TwentyFour.contact_lower
+#check G11.TwentyFour.coversA
+#check G11.TwentyFour.coversB
+#check G11.TwentyFour.coversC
+#check G11.TwentyFour.coversD
+#check G11.TwentyFour.coversE
+#check G11.TwentyFour.Clip.ledger
+#check G11.TwentyFour.minLink_le
+#check G11.TwentyFour.moment
+#check G11.TwentyFour.three_times
+#check G11.exists_spare
+#check G11.PureAnchor.eleven_floor
+#check G11.PureAnchor.twelve_floor
+#check G11.PureAnchor.small_defect
+#check G11.PureAnchor.large_defect
+#check G11.PureAnchor.Ten.floor_nine
+#check G11.ZeroAtlas.covers
+#check G11.ZeroCover.paid_entry
+#check G11.ZeroCover.valid
+#check G11.ZeroCover.find_six
+#check G11Core.Tide.all_covered
+#check G11Core.Tide.first_reach
+#check G11Core.Tide.solve_le
+#check G11Core.Tide.paid_of_sweep
+#check G11Core.dense_five_of_live
 #check G11.TwentyThree.one_requirement
 #check G11.TwentyThree.exclude67
 #check G11.TwentyThree.coversA
@@ -237,6 +268,36 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_two_high
 #print axioms safe_fourteen_of_at_most_twenty_three_high
 #print axioms transversal_of_at_most_twenty_three_high
+#print axioms safe_fourteen_of_at_most_twenty_four_high
+#print axioms transversal_of_at_most_twenty_four_high
+#print axioms G11.TwentyFour.exclude67
+#print axioms G11.TwentyFour.one_requirement
+#print axioms G11.TwentyFour.marked_noncolourable
+#print axioms G11.TwentyFour.contact_lower
+#print axioms G11.TwentyFour.coversA
+#print axioms G11.TwentyFour.coversB
+#print axioms G11.TwentyFour.coversC
+#print axioms G11.TwentyFour.coversD
+#print axioms G11.TwentyFour.coversE
+#print axioms G11.TwentyFour.Clip.ledger
+#print axioms G11.TwentyFour.minLink_le
+#print axioms G11.TwentyFour.moment
+#print axioms G11.TwentyFour.three_times
+#print axioms G11.exists_spare
+#print axioms G11.PureAnchor.eleven_floor
+#print axioms G11.PureAnchor.twelve_floor
+#print axioms G11.PureAnchor.small_defect
+#print axioms G11.PureAnchor.large_defect
+#print axioms G11.PureAnchor.Ten.floor_nine
+#print axioms G11.ZeroAtlas.covers
+#print axioms G11.ZeroCover.paid_entry
+#print axioms G11.ZeroCover.valid
+#print axioms G11.ZeroCover.find_six
+#print axioms G11Core.Tide.all_covered
+#print axioms G11Core.Tide.first_reach
+#print axioms G11Core.Tide.solve_le
+#print axioms G11Core.Tide.paid_of_sweep
+#print axioms G11Core.dense_five_of_live
 #print axioms G11.TwentyThree.one_requirement
 #print axioms G11.TwentyThree.exclude67
 #print axioms G11.TwentyThree.coversA
