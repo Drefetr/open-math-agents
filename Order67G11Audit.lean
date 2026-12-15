@@ -2,6 +2,8 @@ import Order67G11
 import Order67G11Live
 import Order67G11ResidualWeight
 import Order67G11TwentyTables
+import Order67G11RemovalBound
+import Order67G11RemovalCaps
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -44,6 +46,12 @@ open Erdos151.Order67
 #check transversal_of_at_most_eighteen_high
 #check safe_fourteen_of_at_most_nineteen_high
 #check transversal_of_at_most_nineteen_high
+#check G11Core.liveEnergy_drop
+#check G11Core.eligible_drop
+#check G11Core.liveWeight_drop
+#check G11Core.exists_removal
+#check G11Core.removal_caps
+#check G11Core.removal_bound
 #check G11Core.Critical.twenty
 #check G11Core.Critical.eighty_one
 #check G11.Twenty.table20_sound
@@ -79,6 +87,12 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_eighteen_high
 #print axioms safe_fourteen_of_at_most_nineteen_high
 #print axioms transversal_of_at_most_nineteen_high
+#print axioms G11Core.liveEnergy_drop
+#print axioms G11Core.eligible_drop
+#print axioms G11Core.liveWeight_drop
+#print axioms G11Core.exists_removal
+#print axioms G11Core.removal_caps
+#print axioms G11Core.removal_bound
 #print axioms G11Core.Critical.twenty
 #print axioms G11Core.Critical.eighty_one
 #print axioms G11.Twenty.table20_sound
