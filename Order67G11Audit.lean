@@ -8,6 +8,11 @@ import Order67G11TriangleSevenCoverage
 import Order67G11TwentyOneTables
 import Order67G11TwentyOneColour
 import Order67G11PoolPath
+import Order67G11AnchorRoot
+import Order67G11ActiveFourContacts
+import Order67G11TwentyTwoColour
+import Order67G11DynamicCount
+import Order67G11PoolEnergy
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -72,6 +77,13 @@ open Erdos151.Order67
 #check G11.Twenty.coversE
 #check G11Core.Critical.twenty_one
 #check G11Core.Critical.eighty_five
+#check G11.anchor_limits
+#check G11.retained_anchor_limits
+#check G11Core.live_eight_three
+#check G11.TwentyTwo.marked_noncolourable
+#check G11Core.dynamicCount_le
+#check G11Core.internal_loss
+#check G11Core.pool_energy_drop
 #check G11Core.pool_lower
 #check G11Core.pool_step
 #check G11Core.residualW_width_lower
@@ -144,6 +156,13 @@ open Erdos151.Order67
 #print axioms G11.Twenty.coversE
 #print axioms G11Core.Critical.twenty_one
 #print axioms G11Core.Critical.eighty_five
+#print axioms G11.anchor_limits
+#print axioms G11.retained_anchor_limits
+#print axioms G11Core.live_eight_three
+#print axioms G11.TwentyTwo.marked_noncolourable
+#print axioms G11Core.dynamicCount_le
+#print axioms G11Core.internal_loss
+#print axioms G11Core.pool_energy_drop
 #print axioms G11Core.pool_lower
 #print axioms G11Core.pool_step
 #print axioms G11Core.residualW_width_lower
