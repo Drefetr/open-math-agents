@@ -95,7 +95,7 @@ private theorem mixed_marked_u (v y : Fin n) (hy : y ∈ markedNbrs G v) :
   rw [dif_pos hv]
   exact Nat.add_le_add_left bound _
 
-private theorem mixed_low_sum (v : Fin n) :
+theorem mixed_low_sum (v : Fin n) :
     (∑ x ∈ outsiderSet G v \ highSet G, contactLambda2 G v x) ≤
       2*(∑ y ∈ univ.filter (Bare G v),
         (bareDegree G y-highBareContacts G y-(if bareDegree G v < 6 then 1 else 0))) +

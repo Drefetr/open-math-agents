@@ -23,7 +23,7 @@ private theorem side_card {n : Nat} (G : SimpleGraph (Fin n)) (r a b : Fin n)
   rw [card_insert_of_notMem (by simp [O]),G.card_neighborFinset_eq_degree] at t
   exact t
 
-private theorem sharpened_two {n k : Nat} (G : SimpleGraph (Fin n)) (ht : G.CliqueFree 3)
+theorem sharpened_two {n k : Nat} (G : SimpleGraph (Fin n)) (ht : G.CliqueFree 3)
     (h2 : DiameterTwo G) (r a b : Fin n) (ab : a ≠ b) (row : ∀ z, G.Adj r z ↔ z=a ∨ z=b)
     (ka : G.degree a ≤ k) (kb : G.degree b ≤ k) (hk : k+3 ≤ n) :
     2*n-5+(n-3-k)^2 ≤ G.edgeFinset.card := by

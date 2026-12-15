@@ -114,20 +114,16 @@ variable {n s : Nat} (G : SimpleGraph (Fin n)) (X : ∀ y, SharedRoot G y s) (P 
     (hd : ∀ y, G.degree y ≤ 13)
 
 include mono sec hd in
-private theorem mixed_source (y : Fin n) :
-    (∑ v ∈ markedNbrs G y, P (markedPrice G X y v) (highBareContacts G y)) ≤
+theorem mixed_source_bound (y : Fin n) (m u : Nat) (t : u ≤ 13)
+    (edges : m ≤ (X y).link.edgeFinset.card) :
+    (∑ v ∈ markedNbrs G y, P (markedPrice G X y v) u) ≤
       mixedCost P (G.degree y) (bareDegree G y) (X y).I.card
-        (fullLow (G.degree y-bareDegree G y) (X y).I.card (X y).low) (highBareContacts G y) := by
+        m u := by
   let h := (markedNbrs G y).card
   let b := bareDegree G y
   let k := (X y).I.card
-  let m := fullLow h k (X y).low
   have part : G.degree y = b+h := original_partition G y
   have d := hd y
-  have t : highBareContacts G y ≤ 13 := by
-    have ht : highBareContacts G y ≤ b :=
-      card_le_card (filter_subset_filter (Bare G y) (subset_univ _))
-    omega
   have he : G.degree y - bareDegree G y = h := by dsimp [b] at part; omega
   have hi := triangle_free_link_degrees (X y).F (X y).tri (X y).mx
   have kd : k = (X y).A.card := by dsimp [k]; rw [(X y).image_eq,card_map]
@@ -152,15 +148,11 @@ private theorem mixed_source (y : Fin n) :
   have top (x) : (X y).link.degree x ≤ k := by
     rw [← (X y).iso.degree_eq,kd]
     exact hi _
-  have edges : m ≤ (X y).link.edgeFinset.card := by
-    have hh := full_low_le (X y)
-    rw [he] at hh
-    exact hh
   have tot : 2*m ≤ ∑ x, (X y).link.degree x := by
     rw [(X y).link.sum_degrees_eq_twice_card_edges]
     exact Nat.mul_le_mul_left _ edges
   have upper := mixed_sum_core (fun x => (X y).link.degree x) h k m (2*b+h-1)
-    (highBareContacts G y) P mono sec t (by omega) (by omega)
+    u P mono sec t (by omega) (by omega)
     (Fintype.card_coe (markedNbrs G y)) bd top tot
   unfold mixedCost
   rw [he,sum_subtype (markedNbrs G y) (fun _ => Iff.rfl)]
@@ -173,6 +165,20 @@ private theorem mixed_source (y : Fin n) :
   have pos : 0 < h := card_pos.mpr ⟨_,px⟩
   change P (2*b+(h-1-(X y).link.degree x)) _ ≤ P (2*b+h-1-(X y).link.degree x) _
   rw [show 2*b+(h-1-(X y).link.degree x) = 2*b+h-1-(X y).link.degree x by omega]
+
+include mono sec hd in
+private theorem mixed_source (y : Fin n) :
+    (∑ v ∈ markedNbrs G y, P (markedPrice G X y v) (highBareContacts G y)) ≤
+      mixedCost P (G.degree y) (bareDegree G y) (X y).I.card
+        (fullLow (G.degree y-bareDegree G y) (X y).I.card (X y).low) (highBareContacts G y) :=
+  mixed_source_bound G X P mono sec hd y _ _
+    (by
+      have ht : highBareContacts G y ≤ bareDegree G y :=
+        card_le_card (filter_subset_filter (Bare G y) (subset_univ _))
+      have := original_partition G y
+      have := hd y
+      omega)
+    (full_low_le (X y))
 
 include mono sec hd in
 theorem mixed_sum_le :
