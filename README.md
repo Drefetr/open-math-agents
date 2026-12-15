@@ -1,5 +1,7 @@
 # Erdős Problem 151
 
+> **25-high release preparation:** this branch freezes the completed order-67 proof through 25 highs. See [the release overview](releases/erdos151-order67-25/README.md) for its exact source pin, [verification procedure](releases/erdos151-order67-25/VERIFICATION.md) and [upstream integration plan](releases/erdos151-order67-25/UPSTREAM.md). The matching full source-build audit through 25 is pending; the published archived audit reaches 23.
+
 Research notes and Lean formalizations for the [K₄-free variant of Erdős Problem 151](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four/agent.txt).
 
 ## Order 67

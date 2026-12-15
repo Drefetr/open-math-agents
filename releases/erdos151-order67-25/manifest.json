@@ -1,0 +1,229 @@
+{
+  "format_version": 1,
+  "review_date_nz": "2026-12-16",
+  "repository": "Drefetr/open-math-agents",
+  "milestone": {
+    "graph_order": 67,
+    "clique_free": 4,
+    "high_vertex_bare_degree_minimum": 6,
+    "high_count_at_most": 25,
+    "safe_set_size_at_least": 14,
+    "clique_transversal_at_most": 53
+  },
+  "source": {
+    "revision": "3dc61d9816226858a089f09e72dac22b4740de10",
+    "tree": "0ae94f9af3b78fd876422796ab2410326e18c1aa",
+    "proof_introduced_at": "4a5f79b72daa6acad5405883582e0c0daeaee0da",
+    "proof_source_changes_since_introduction": false,
+    "endpoints_path": "Order67G11TwentyFive.lean",
+    "endpoints_blob": "858c2e67cc654cb0819b72481cd443694db79afd"
+  },
+  "public_endpoints": [
+    {
+      "declaration": "Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high",
+      "hypotheses": [
+        "G : SimpleGraph (Fin 67)",
+        "G.CliqueFree 4",
+        "highCount G ≤ 25"
+      ],
+      "conclusion": "∃ T, 14 ≤ T.card ∧ Safe G T"
+    },
+    {
+      "declaration": "Erdos151.Order67.transversal_of_at_most_twenty_five_high",
+      "hypotheses": [
+        "G : SimpleGraph (Fin 67)",
+        "G.CliqueFree 4",
+        "highCount G ≤ 25"
+      ],
+      "conclusion": "G.cliqueTransversalNumber ≤ 53"
+    }
+  ],
+  "current_evidence": {
+    "status": "source_complete; matching full-source audit pending",
+    "reported_lean_checks": "Both 25-high endpoints passed with precompiled imports.",
+    "reported_replay_count": 53,
+    "report_path": "Order67ThirteenHighRound4Checkpoint.md",
+    "new_lean_build_performed_in_this_review": false,
+    "new_arithmetic_replays_performed_in_this_review": false
+  },
+  "historical_source_audit": {
+    "cutoff": 23,
+    "revision": "e7251c3a68dfce6eb84428fdfaf42b75650022d2",
+    "archive_path": "Order67G11TwentyThreeVerification.tar.gz",
+    "archive_bytes": 218712,
+    "archive_sha256": "50832535e3d6b3a239c84496c67b245cd4bbae1192b1bd04f50ca43b63bf3b3c",
+    "manifest_sha256": "e2811c69685e455ff072545c1184c645f18128036b74110bebb329cbc4fcfdb0",
+    "audit_log_sha256": "cc108dab8c7cb920ab4929f8d271b75b474886f070e6be5b3503d861da789002",
+    "compiled_project_modules_including_driver": 481,
+    "imported_modules": 480,
+    "declarations": 15894,
+    "validated_endpoint_signatures": 30,
+    "replay_logs": 39,
+    "evidence_hashes": 525,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inspection": "actual archived bytes and hash records independently inspected; archive, manifest and audit log hashes rechecked during this tidy-up",
+    "tracked_source_comparison_to_frozen25": {
+      "unchanged": 472,
+      "changed": 5,
+      "generated": 4,
+      "missing": 0
+    },
+    "changed_tracked_modules": [
+      {
+        "path": "Order67G11SmallLinks.lean",
+        "audit23_blob": "3998fbd60c4507fab9ebf8c29905abbb4960c2f2",
+        "frozen25_blob": "3b832a769c3837495efa1b640c1562d7926ca7c6"
+      },
+      {
+        "path": "Order67G11MixedPoint.lean",
+        "audit23_blob": "4a72bc99130792fe44880e07dea1399ba3520cf4",
+        "frozen25_blob": "cba9011d99e0629a4b7b1d7d8dfd3846f0cd0c80"
+      },
+      {
+        "path": "Order67G11MixedSecant.lean",
+        "audit23_blob": "361330fc52c688e5b9bba29e664b65f76238b74b",
+        "frozen25_blob": "d5b454a1f1dc6d0c7a71ee450018bbe14a2679f4"
+      },
+      {
+        "path": "Order67G11.lean",
+        "audit23_blob": "98f43504f3af499523dd6bc9083b5918abc082a2",
+        "frozen25_blob": "b65ff851cbd7d242254bf8a28205f7e2b895cabf"
+      },
+      {
+        "path": "Order67G11Audit.lean",
+        "audit23_blob": "be782c329ded64b7adebfcdb4e11bf11d3d9165b",
+        "frozen25_blob": "ffa5592b558774abee55acdd6b5ebd3784457028"
+      }
+    ],
+    "supports_current_25_closure": false
+  },
+  "required_verification": {
+    "revision": "3dc61d9816226858a089f09e72dac22b4740de10",
+    "target": "Order67G11Audit",
+    "fresh_project_output_directory": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_validated_endpoint_signatures": 34,
+    "required_arithmetic_replays": 53,
+    "required_replay_scripts": [
+      "Order67G11Render.py",
+      "Order67G11Verify.py",
+      "Order67G11SixteenCeiling.py",
+      "Order67G11SeventeenTables.py",
+      "Order67G11SeventeenCeiling.py",
+      "Order67G11SeventeenVerify.py",
+      "Order67G11EighteenTables.py",
+      "Order67G11EighteenColour.py",
+      "Order67G11EighteenVerify.py",
+      "Order67G11TriangleLift.py",
+      "Order67G11TriangleSeven.py",
+      "Order67G11NineteenTables.py",
+      "Order67G11NineteenColour.py",
+      "Order67G11NineteenVerify.py",
+      "Order67G11CoreSize.py",
+      "Order67G11CoreSizeEight.py",
+      "Order67G11CoreSizeNine.py",
+      "Order67G11TwentyTables.py",
+      "Order67G11RemovalCheck.py",
+      "Order67G11TwentyColour.py",
+      "Order67G11TwentyVerify.py",
+      "Order67G11TwentyOneColour.py",
+      "Order67G11TwentyOneTables.py",
+      "Order67G11PoolCheck.py",
+      "Order67G11TwentyOneVerify.py",
+      "Order67G11CoreSizeTen.py",
+      "Order67G11TwentyTwoColour.py",
+      "Order67G11CoreExcess.py",
+      "Order67G11TwentyTwoTables.py",
+      "Order67G11DynamicCheck.py",
+      "Order67G11TwentyTwoVerify.py",
+      "Order67G11Stages.py",
+      "Order67G11CoreDiamond.py",
+      "Order67G11CoreEight.py",
+      "Order67G11TwentyThreeColour.py",
+      "Order67G11TwentyThreeTables.py",
+      "Order67G11TwentyThreeVerify.py",
+      "Order67G11FlowCheck.py",
+      "Order67G11FlowRender.py",
+      "Order67G11ZeroAtlas.py",
+      "Order67G11ZeroPrices.py",
+      "Order67G11TwentyFourColour.py",
+      "Order67G11TwentyFourVerify.py",
+      "Order67G11TideCheck.py",
+      "Order67G11TideRender.py",
+      "Order67G11PairVerify.py",
+      "Order67G11TenRootFinite.py",
+      "Order67G11ElevenRootFinite.py",
+      "Order67G11ElevenRootFiniteFive.py",
+      "Order67G11SurgeCheck.py",
+      "Order67G11SurgeRender.py",
+      "Order67G11TwentyFiveVerify.py",
+      "Order67G11TwentyFiveColour.py"
+    ],
+    "module_count": "Derive from the completed build closure; do not reuse 480.",
+    "declaration_count": "Derive from the completed audit; do not reuse 15,894.",
+    "new_archive_path": "Order67G11TwentyFiveVerification.tar.gz",
+    "new_archive_sha256": null
+  },
+  "prerequisites": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "generated_reductions_source": "Order67G11TwentyThreeVerification.tar.gz:OMAReductions/",
+    "external_libraries": "installed formal-conjectures/Lake library objects; project closure is rebuilt"
+  },
+  "review_environment": {
+    "python_available": true,
+    "git_available": true,
+    "lean_available": false,
+    "lake_available": false,
+    "elan_available": false,
+    "installed_toolchains_in_this_review": false
+  },
+  "verification_tools": [
+    {
+      "path": "Order67G11Audit.lean",
+      "git_blob": "ffa5592b558774abee55acdd6b5ebd3784457028",
+      "sha256": "04a4c938b499498afef267d49e41216403df6717b191f38fe6c2b20a8af2a40c",
+      "bytes": 18961
+    },
+    {
+      "path": "Order67G11Evidence.py",
+      "git_blob": "ba46e7cfca320ad63a2ff80b73cde2a7f69b8209",
+      "sha256": "928aa14811f697e40f23a8c16164771da333aee772d663dcfba69ae4c2bed5b8",
+      "bytes": 14697
+    },
+    {
+      "path": "Order67G11Rebuild.py",
+      "git_blob": "9542a7bc1659ccf87c523ffb8f55384b10cf3b96",
+      "sha256": "34ccf84bed78826337a7eb60ae74c0f828443ce3b0d981d2aecd569a7b7b4a28",
+      "bytes": 8481
+    }
+  ],
+  "limitations": [
+    "No matching full source-build and audit archive through 25 was found in the inspected complete research tree.",
+    "The historical 23-high archive does not certify changed dependencies or the 25-high endpoints.",
+    "The unrestricted order-67 theorem and the all-orders Erdős 151 theorem are not asserted."
+  ],
+  "tree_inspection": {
+    "revision": "3dc61d9816226858a089f09e72dac22b4740de10",
+    "tree": "0ae94f9af3b78fd876422796ab2410326e18c1aa",
+    "entries": 8135,
+    "truncated": false,
+    "matching25_archive_present": false
+  },
+  "release_preparation": {
+    "branch": "preparation/erdos-151-twenty-five-high-release",
+    "status": "frozen source candidate; full audit through 25 pending",
+    "proof_changes_in_tidy_up": false,
+    "upstream_submission_created": false,
+    "upstream_rules_reviewed_at": "2a5dfc58728a230912014aef00ddf613d8cc4fb6"
+  }
+}

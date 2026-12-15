@@ -1,0 +1,56 @@
+{
+  "measured_revision": "e7251c3a68dfce6eb84428fdfaf42b75650022d2",
+  "source_of_inventory": "Order67G11TwentyThreeVerification.tar.gz:manifest.json",
+  "audited_module_entries": 481,
+  "tracked_lean_files": 477,
+  "tracked_lean_bytes": 12543927,
+  "generated_imports_not_in_tree": [
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1",
+    "OMAReductions.R_Erdos151_erdos_151_variants_cliqueFree_four_R2_H2_R2_H2_R1_H2_R3"
+  ],
+  "largest_tracked_sources": [
+    {
+      "path": "Order67G11CoreSizeTenData1.lean",
+      "bytes": 1722565,
+      "git_blob": "6b108bd21c3853df0e1194978e36fdaf66a1428c"
+    },
+    {
+      "path": "Order67G11CoreSizeTenData0.lean",
+      "bytes": 1718594,
+      "git_blob": "89dfaa6724179f10218f77e9097223212c308ea0"
+    },
+    {
+      "path": "Order67G11CoreSizeTenData2.lean",
+      "bytes": 1712637,
+      "git_blob": "bd32cbdda32f663eaf2110ac529b301c5cb79ace"
+    },
+    {
+      "path": "Order67G11CoreSizeTenData3.lean",
+      "bytes": 1695753,
+      "git_blob": "4fd7801fada9e76b60b36b432690a2ee068a88d2"
+    },
+    {
+      "path": "Order67G11CoreSizeNineData.lean",
+      "bytes": 628236,
+      "git_blob": "8ae4e43f5e19c0cb34fef5efd816b997a2d0bdad"
+    },
+    {
+      "path": "Order67G11FlowLevel1.lean",
+      "bytes": 294345,
+      "git_blob": "8248ef97629a8618c4e89349a82c48eda5e0fb53"
+    },
+    {
+      "path": "Order67G11CoreSizeTenData.lean",
+      "bytes": 247141,
+      "git_blob": "034271b6fd9f2666a5fb3a432d5f756c70991f8f"
+    },
+    {
+      "path": "Order67G11CoreExcessData.lean",
+      "bytes": 234361,
+      "git_blob": "609b2255b460335f872dcdead31cb81b96ea28dd"
+    }
+  ],
+  "interpretation": "Raw whole-module source inventory of the prior23 audit, including its driver. This is neither a25 closure measurement nor a lower bound on a minimized self-contained proof export."
+}
