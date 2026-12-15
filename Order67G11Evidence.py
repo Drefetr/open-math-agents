@@ -38,7 +38,7 @@ REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCe
            "CoreSize", "CoreSizeEight", "CoreSizeNine", "TwentyTables", "RemovalCheck",
            "TwentyColour", "TwentyVerify", "TwentyOneColour", "TwentyOneTables",
            "PoolCheck", "TwentyOneVerify", "CoreSizeTen", "TwentyTwoColour", "CoreExcess",
-           "TwentyTwoTables", "DynamicCheck", "TwentyTwoVerify"]
+           "TwentyTwoTables", "DynamicCheck", "TwentyTwoVerify", "Stages"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -73,7 +73,7 @@ def identify(manifest, audit):
             report = f"'{name}' depends on axioms: [" + ", ".join(ALLOWED) + "]"
             require(report in flat, f"Unexpected axiom report for {name}")
             types.append(expected)
-    if manifest["target"] == STAGES:
+    if manifest["target"] == STAGES or "Order67G11TwoStage" in modules:
         graph = " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) (hc : highCount G ≤ 13) : "
         for word, premises in STAGE_TYPES.items():
             for title, result in (("safe_fourteen", "∃ T, 14 ≤ T.card ∧ Safe G T"),
