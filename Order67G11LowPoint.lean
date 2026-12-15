@@ -57,11 +57,11 @@ theorem low_bare_flip {v y : Fin n} (hy : Bare G v y) : Bare G y v :=
   ⟨hy.1.symm,fun ⟨z,zy,zv⟩ => hy.2 ⟨z,zv,zy⟩⟩
 
 private theorem low_raw_point (v x : Fin n) :
-    contactLambda2 G v x ≤
+    2 * contactB G v x + contactU G v x ≤
       2 * (((univ.filter (Bare G v)).filter fun y => Bare G y x).card +
         ((markedNbrs G v).filter fun y => Bare G y x).card) +
       ((markedNbrs G v).filter fun y => y ∈ contactUTarget G v x).card := by
-  refine (contactLambda2_le v x).trans (Nat.add_le_add (Nat.mul_le_mul_left _ ?_) ?_)
+  refine Nat.add_le_add (Nat.mul_le_mul_left _ ?_) ?_
   · unfold contactB
     refine (card_le_card ?_).trans (card_union_le _ _)
     intro y hy
@@ -87,8 +87,10 @@ private theorem low_bare_supply (v y : Fin n) (hy : y ∈ univ.filter (Bare G v)
   rw [card_erase_of_mem (mem_filter.mpr ⟨mem_univ _,yv⟩)] at bound
   exact bound
 
-theorem low_price_bound (v : Fin n) :
-    (∑ x ∈ coverOutsiders G v,contactLambda2 G v x) ≤
+/-- Before clipping each outsider to four units, both kinds of contacts
+are still paid for by the same link prices. -/
+theorem unclipped_price_bound (v : Fin n) :
+    (∑ x ∈ coverOutsiders G v, (2 * contactB G v x + contactU G v x)) ≤
       2*(∑ y ∈ univ.filter (Bare G v),(bareDegree G y-1)) +
         ∑ y ∈ markedNbrs G v, markedPrice G X y v := by
   have swap (T : Finset (Fin n)) (p : Fin n → Fin n → Prop) [DecidableRel p] :
@@ -104,5 +106,13 @@ theorem low_price_bound (v : Fin n) :
   rw [mul_sum,← sum_add_distrib]
   exact sum_le_sum (marked_fiber_price G X v)
 
+theorem low_price_bound (v : Fin n) :
+    (∑ x ∈ coverOutsiders G v,contactLambda2 G v x) ≤
+      2*(∑ y ∈ univ.filter (Bare G v),(bareDegree G y-1)) +
+        ∑ y ∈ markedNbrs G v, markedPrice G X y v :=
+  (sum_le_sum (fun x _ => contactLambda2_le (G := G) v x)).trans
+    (unclipped_price_bound G X v)
+
+#print axioms unclipped_price_bound
 #print axioms low_price_bound
 end Erdos151.Order67.G11

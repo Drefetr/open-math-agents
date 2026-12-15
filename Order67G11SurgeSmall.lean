@@ -34,7 +34,7 @@ private theorem triangle_price {e : Nat} (lo : 312 ≤ e) (hi : e < 314) :
     Pair.limit 66 e .triangle ≤ 44+17*(e-312) := by
   interval_cases e <;> decide +kernel
 
-private theorem remove_one {x : Fin 67} (h4 : G.CliqueFree 4)
+theorem remove_one {x : Fin 67} (h4 : G.CliqueFree 4)
     (cap : ∀ T, Erdos151.Order67.Safe G T → T.card ≤ 13)
     (X : ∀ v, SharedRoot G v 13)
     (tiny : poolExcess G ≤ 15) (hx : x ∈ live G univ) :
