@@ -134,7 +134,7 @@ theorem upper :
         anchor_twelve_limit h4 cap (X v)⟩
       (X v).lookup cost _ cut
     exact up.trans (rewrite_local G _ _ _)
-  exact sum_local G X hc ok _ (Int.ofNat_le.mpr (pool_min (fun _ c => c.twenty_one) ne)) localBound
+  exact sum_local G X hc ok _ (Int.ofNat_le.mpr (live_minimum_eight ne).1) localBound
 
 theorem exclude (req : Satisfied G X r)
     (neg : population T r (Band.heavySet G).card < 0) : False := by
