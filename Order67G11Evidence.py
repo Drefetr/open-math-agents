@@ -104,6 +104,8 @@ def identify(manifest, audit):
         frontier.update(FRONTIER_TYPES)
     if "Order67G11Double" in modules:
         frontier["twenty_six_high_two_heavy"] = (26, "(he : (G11.Band.heavySet G).card ≤ 2)")
+    if "Order67G11Triple" in modules:
+        frontier["twenty_six_high_three_heavy"] = (26, "(he : (G11.Band.heavySet G).card ≤ 3)")
     if frontier:
         for tag, (k, premise) in frontier.items():
             graph = " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) " + f"(hc : highCount G ≤ {k}) "
@@ -127,6 +129,8 @@ def replay_list(sources):
         checks = REPLAYS + TWENTY_FOUR_REPLAYS + TWENTY_FIVE_REPLAYS + ["FrontierVerify"]
         if "Order67G11Double" in sources:
             checks.append("DoubleVerify")
+        if "Order67G11Triple" in sources:
+            checks.append("TripleVerify")
         return checks
     if "Order67G11TwentyFive" in sources:
         return REPLAYS + TWENTY_FOUR_REPLAYS + TWENTY_FIVE_REPLAYS

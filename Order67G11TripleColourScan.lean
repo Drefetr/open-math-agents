@@ -1,0 +1,45 @@
+import Order67G11TriplePrice
+import Order67G11TwentyFiveColourScan
+
+/-! The empty live set uses only the unflagged local bound. -/
+namespace Erdos151.Order67.G11.Triple.Colour
+open G12 Generalisation12.Luna G11Core
+open Double (rates eligible)
+
+abbrev population (K : Nat) (T : TwentyFive.Colour.Offer) (x E s : Nat) :=
+  TwentyFive.Colour.population T x E s (rates K)
+
+def score (K : Nat) (T : TwentyFive.Colour.Offer) (rho : Nat) (d b k t m : Nat) : Int :=
+  TwentyFive.Colour.score T d b k t m (rates K) + adjust K T.base.L T.rebate rho false d b t
+
+def checkProfile (K : Nat) (T : TwentyFive.Colour.Offer) (rho : Nat) (d b k t : Nat) : Bool :=
+  if eligible d b k t then
+    match linkProfile (d-b) k with
+    | none => true
+    | some (m,_) => decide (score K T rho d b k t m ≤ Band.localBound T.base false b)
+  else true
+
+def scan (K : Nat) (T : TwentyFive.Colour.Offer) (rho : Nat) : Bool :=
+  (List.range 14).all fun d =>
+    (List.range (d+1)).all fun b =>
+      (List.range (d-b+1)).all fun k =>
+        (List.range (b+1)).all fun t => checkProfile K T rho d b k t
+
+structure Valid (K : Nat) (T : TwentyFive.Colour.Offer) (rho : Nat) : Prop where
+  pairsOk : Triple.checkPairs T.base.L T.rebate rho = true
+  marksOk : TwentyFour.Clip.marks T.base.L = true
+  steps : ∀ f, mixedSteps (T.base.L.prices f) = true
+  casesOk : scan K T rho = true
+  priced : T.base.L.nu = 0
+
+theorem Valid.score_le {rho : Nat} {T : TwentyFive.Colour.Offer} {K : Nat} (ok : Valid K T rho)
+    {d b k t m w : Nat} (hd : d ≤ 13) (hb : b ≤ d)
+    (hk : k ≤ d-b) (ht : t ≤ b) (h : eligible d b k t)
+    (prof : linkProfile (d-b) k = some (m,w)) :
+    score K T rho d b k t m ≤ Band.localBound T.base false b := by
+  have hit := checked_entry (checked_entry (checked_entry (checked_entry ok.casesOk hd) hb) hk) ht
+  simp only [checkProfile,if_pos h,prof] at hit
+  exact of_decide_eq_true hit
+
+#print axioms Valid.score_le
+end Erdos151.Order67.G11.Triple.Colour

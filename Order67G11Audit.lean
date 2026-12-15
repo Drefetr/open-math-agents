@@ -72,6 +72,26 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_three_high
 #check safe_fourteen_of_at_most_twenty_four_high
 #check transversal_of_at_most_twenty_four_high
+#check safe_fourteen_of_at_most_twenty_six_high_three_heavy
+#check transversal_of_at_most_twenty_six_high_three_heavy
+#check G11.Triple.exclude26
+#check G11.Triple.coverage
+#check G11.Triple.colour_coverage
+#check G11.Triple.exclude_of_coverage
+#check G11.Triple.Colour.exclude
+#check G11.Triple.exclude
+#check G11.Triple.ledger_extra
+#check G11.Triple.paired_sum
+#check G11.Triple.low_sum
+#check G11.Triple.pay_high
+#check G11.Triple.pay_low
+#check G11.Triple.exchange_cost
+#check G11.Triple.covers_low
+#check G11.Triple.funds
+#check G11.Repair.remaining
+#check G11.Repair.reverse_six
+#check G11.PrivatePath.actual
+#check G11.PrivatePath.impossible_assignment
 #check safe_fourteen_of_at_most_twenty_six_high_one_heavy
 #check transversal_of_at_most_twenty_six_high_one_heavy
 #check safe_fourteen_of_at_most_twenty_six_high_two_heavy
@@ -348,6 +368,26 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_three_high
 #print axioms safe_fourteen_of_at_most_twenty_four_high
 #print axioms transversal_of_at_most_twenty_four_high
+#print axioms safe_fourteen_of_at_most_twenty_six_high_three_heavy
+#print axioms transversal_of_at_most_twenty_six_high_three_heavy
+#print axioms G11.Triple.exclude26
+#print axioms G11.Triple.coverage
+#print axioms G11.Triple.colour_coverage
+#print axioms G11.Triple.exclude_of_coverage
+#print axioms G11.Triple.Colour.exclude
+#print axioms G11.Triple.exclude
+#print axioms G11.Triple.ledger_extra
+#print axioms G11.Triple.paired_sum
+#print axioms G11.Triple.low_sum
+#print axioms G11.Triple.pay_high
+#print axioms G11.Triple.pay_low
+#print axioms G11.Triple.exchange_cost
+#print axioms G11.Triple.covers_low
+#print axioms G11.Triple.funds
+#print axioms G11.Repair.remaining
+#print axioms G11.Repair.reverse_six
+#print axioms G11.PrivatePath.actual
+#print axioms G11.PrivatePath.impossible_assignment
 #print axioms safe_fourteen_of_at_most_twenty_six_high_one_heavy
 #print axioms transversal_of_at_most_twenty_six_high_one_heavy
 #print axioms safe_fourteen_of_at_most_twenty_six_high_two_heavy
