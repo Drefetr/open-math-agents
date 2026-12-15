@@ -1,5 +1,4 @@
-import Order67G11Ceilings
-import Order67G11Fifteen
+import Order67G11
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -34,6 +33,8 @@ open Erdos151.Order67
 #check transversal_of_at_most_fourteen_high
 #check safe_fourteen_of_at_most_fifteen_high
 #check transversal_of_at_most_fifteen_high
+#check safe_fourteen_of_at_most_sixteen_high
+#check transversal_of_at_most_sixteen_high
 #check G11.Fifteen.exclude60
 #check G11.ceiling52
 #check G11.ceiling59
@@ -44,6 +45,8 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_fourteen_high
 #print axioms safe_fourteen_of_at_most_fifteen_high
 #print axioms transversal_of_at_most_fifteen_high
+#print axioms safe_fourteen_of_at_most_sixteen_high
+#print axioms transversal_of_at_most_sixteen_high
 #print axioms G11.Fifteen.exclude60
 #print axioms G11.ceiling52
 #print axioms G11.ceiling59

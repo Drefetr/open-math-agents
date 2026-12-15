@@ -19,9 +19,12 @@ set_option maxHeartbeats 0
 def initial : Table := ⟨0, 0, [], false⟩
 """
     namespace = "Erdos151.Order67.G11"
-    if high == 15:
-        text = text.replace(namespace, namespace + ".Fifteen")
-        namespace += ".Fifteen"
+    if high > 14:
+        suffix = {15: ".Fifteen", 16: ".Sixteen"}[high]
+        text = text.replace(namespace, namespace + suffix)
+        namespace += suffix
+    if high == 16:
+        text = text.replace("import Order67G11Check", "import Order67G11OfferCheck")
     prev = "initial"
     for tag in ((8, 9, 10, 11, 12, 31) if high == 14 else range(8, 13)):
         s = min(tag, 12)
@@ -53,6 +56,26 @@ theorem checked{tag} : checkTable {prev} table{tag} {high} 13 {s} duals{tag} = t
 #print axioms checked{tag}
 """
         prev = f"table{tag}"
+    if high == 16:
+        top = obj["top"]
+        assert top["j"] == obj["weights"][-1]
+        assert len(top["offers"]) == 14
+        fields = ("raw", "clipped", "upperH", "upperL")
+        rows = []
+        for b, entries in enumerate(top["offers"]):
+            assert len(entries) == b+1
+            row = ", ".join("⟨" + ",".join(str(o[k]) for k in fields) + "⟩" for o in entries)
+            rows.append(f"  [{row}]")
+        text += "\ndef offers : List (List Offer) := [\n" + ",\n".join(rows) + "]\n"
+        text += """
+def Q : Offers := fun b t => ((offers[b]?).getD [])[t]?.getD default
+
+theorem checkedPairs : pairCheck Q 13 = true := by decide +kernel
+#print axioms checkedPairs
+"""
+        for k, ty in (("balance", "Int"), ("charge", "Nat"), ("lowWeight", "Nat"),
+                      ("low", "Int"), ("high", "Int")):
+            text += f"\ndef {k} : {ty} := {top[k]}\n"
     return text + f"\nend {namespace}\n"
 
 
@@ -60,7 +83,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare the generated tables without writing them")
     args = parser.parse_args()
-    for high, suffix in ((14, ""), (15, "Fifteen")):
+    for high, suffix in ((14, ""), (15, "Fifteen"), (16, "Sixteen")):
         base = f"Order67G11{suffix}"
         data = json.loads((ROOT / (base + "Certificate.json")).read_bytes())
         target = ROOT / (base + "Data.lean")

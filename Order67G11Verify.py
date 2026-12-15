@@ -1,6 +1,6 @@
-"""Independent integer replay of both fixed-weight certificates.
+"""Independent integer replay of the fixed-weight certificates.
 
-Run python Order67G11Verify.py to check both files, or pass named JSON files.
+Run python Order67G11Verify.py to check all files, or pass named JSON files.
 The Lean proofs separately connect each comparison to the graph definitions.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-WEIGHTS = {14: [50, 45, 42, 39, 37], 15: [50, 46, 43, 39, 32]}
+WEIGHTS = {14: [50, 45, 42, 39, 37], 15: [50, 46, 43, 39, 32], 16: [50, 46, 43, 39, 32]}
 LEGACY = [21550, 22750, 24060, 25160, 26200, 28350]
 LINK = {(7, 4): 9, (8, 5): 11, (8, 4): 12}
 
@@ -175,7 +175,7 @@ def verify_rows(rows, triangle, weights, done, high_limit, orders):
         stage = [row for row in rows if row["s"] == s]
         stop = orders[str(s)] + 1
         first = stage[0]["n"]
-        closed = not (s == 12 and high_limit == 15)
+        closed = not (s == 12 and high_limit >= 15)
         assert [row["n"] for row in stage] == list(range(first, stop+int(closed)))
         done[s] = (first, stop)
         for row in stage:
@@ -203,11 +203,83 @@ def degree_ten_cuts(done, weights):
         print(f"Degree-ten exclusion n={n}, H<={K}: {cases} scores, total {n*base-K*high}")
 
 
-def verify(path, triangle):
+def offer_stage(done, smaller, top):
+    """Check both orientations on every bare pair and replay all feasible contacts."""
+    assert top["j"] == 32 and 0 <= top["charge"] and 0 <= top["lowWeight"]
+    assert all(type(v) is int for k, v in top.items() if k != "offers")
+    offers = {}
+    assert len(top["offers"]) == 14
+    for b, row in enumerate(top["offers"]):
+        assert len(row) == b+1
+        for t, o in enumerate(row):
+            assert all(type(x) is int for x in o.values())
+            assert min(o["raw"], o["clipped"]) >= 0
+            offers[b, t] = o
+
+    def surplus(b, t, c, u):
+        o = offers[b, t]
+        paid = o["upperH"] if c >= 6 else o["upperL"] if b >= 6 else 0
+        debt = 2*(o["raw"]*natural(c-1) + o["clipped"]*(c-u)) if b >= 6 else 0
+        return paid - debt
+
+    for b, t in offers:
+        for c, u in offers:
+            assert surplus(b, t, c, u) + surplus(c, u, b, t) >= 0, (b, t, c, u)
+    print(f"{len(offers)**2} bare pair comparisons")
+
+    best = [None, None]
+    count = clamped = excluded = 0
+    assert done[12] == smaller[12] == (53, 60) and smaller[12, 60] is None
+    for d, b, k, delta, m, _ in profiles(13, 67):
+        h = d-b
+        q = 66-d+k
+        if h >= k+3:
+            m = max(m, min((3*h+1)//2, 2*h-5+(h-3-k)**2))
+        w = natural(k*(h-k)-k*delta)//2
+        ell = contacts(13, 67, d, b)
+        i = int(b >= 6)
+        # Use the secant formula directly, independently of the Lean case split.
+        left, right = natural(2*b+h-13-delta), natural(2*b+h-13-k)
+        excess = h*right if delta == k else 0
+        if delta < k:
+            assert h*delta <= 2*m <= h*k
+            excess = ((h*k-2*m)*left + (2*m-h*delta)*right)//(k-delta)
+        for t in range(b+1):
+            if ell > 2*(4*(b-t)+12*t+11*h):
+                continue
+            if i+t:
+                floor = price(smaller, 12, q)
+                if floor is None:
+                    excluded += 1
+                    continue
+            else:
+                floor = price(done, 12, min(q, 59))
+                clamped += int(q >= 60)
+            o = offers[b, t]
+            A = 2*((d-1)*b+natural(h*(h-1)//2-m)-t*(t-1+2*i))-ell
+            B = 2*(b-t)*natural(b-10)+excess - (1-i)*natural(ell-2*(4*(b-t)+9*t)-12*h)
+            for r in range(i*h+1):
+                M = 16*h+6*r
+                offer = t*o["upperH"] + i*((b-t)*o["upperL"] + o["raw"]*(M-ell)
+                                          + o["clipped"]*(M-ell+4*natural(15-t-r)))
+                for y in range(h+1):
+                    deletion = (67-2*d+2*y)*(100*d-32*h) - 2*floor + 136*(w-k)
+                    z = (deletion + top["balance"]*(k-y) + top["charge"]*(A+4*i*(15-r))
+                         + offer + top["lowWeight"]*B)
+                    assert z <= top["high" if i else "low"], (d, b, k, t, r, y, z)
+                    best[i] = z if best[i] is None else max(best[i], z)
+                    count += 1
+    total = max((67-i)*best[0]+i*best[1] for i in range(17))
+    assert best == [top["low"], top["high"]] and total == top["population"] == -1696
+    print(f"n=67, H<=16: {count} scores, maxima {best}, population bound {total}")
+    print(f"{clamped} profiles restricted to order 59, {excluded} using the fifteen-high ceiling")
+
+
+def verify(path, triangle, smaller=None):
     data = path.read_bytes()
     print(path.name, sha256(data).hexdigest())
     obj = json.loads(data)
-    high = 14 if "rows31" in obj else 15
+    high = 14 if "rows31" in obj else 16 if "top" in obj else 15
     assert obj["weights"] == WEIGHTS[high]
     assert obj["orders"] == {"8": 34, "9": 40, "10": 47, "11": 54, "12": 60 if high == 14 else 59}
     weights = dict(enumerate(obj["weights"], 8))
@@ -225,10 +297,16 @@ def verify(path, triangle):
         assert all(x >= y for x, y in zip(floors, LEGACY))
         print("P31 at 55..60", floors, "surpluses", [x-y for x, y in zip(floors, LEGACY)])
         top(prior, 67, 13, 13, 31, 444, 318, 503, 2104, 22, -8125, -6763, False)
-    else:
+    elif high == 15:
         top(done, 60, 12, 15, 39, 409, 325, 3268, 1854, 20, -3594, -31966, True)
         print("P32 at 53..59", [done[12, n] for n in range(53, 60)])
         top(done, 67, 13, 15, 32, 548, 325, 3668, 2046, 16, -6060, -28394, True)
+        return done
+    else:
+        if smaller is None:
+            smaller = verify(ROOT / "Order67G11FifteenCertificate.json", triangle)
+        print("H<=16 P32 at 53..59", [done[12, n] for n in range(53, 60)])
+        offer_stage(done, smaller, obj["top"])
 
 
 def main():
@@ -239,9 +317,11 @@ def main():
     args = parser.parse_args()
     triangle = triangle_rows()
     assert len(triangle[3]) == 9
+    smaller = None
     for path in args.certificates or [ROOT / "Order67G11Certificate.json",
-                                      ROOT / "Order67G11FifteenCertificate.json"]:
-        verify(path, triangle)
+                                      ROOT / "Order67G11FifteenCertificate.json",
+                                      ROOT / "Order67G11SixteenCertificate.json"]:
+        smaller = verify(path, triangle, smaller) or smaller
 
 
 if __name__ == "__main__":
