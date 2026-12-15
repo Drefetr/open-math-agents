@@ -122,6 +122,8 @@ def check():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Regenerate Lean sources")
     args = parser.parse_args()
