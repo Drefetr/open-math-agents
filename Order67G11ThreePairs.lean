@@ -53,19 +53,12 @@ theorem double_apart (hx : x ∈ X) (hy : y ∈ X) (ix : i ∈ ends x) (iy : i �
 theorem private_apart (hx : x ∈ X) (hi : i ∈ A) (ix : i ∈ ends x) : ¬G.Adj x (p i) :=
   R.data.apart _ (R.out hx) _ (R.priv i hi).1 ⟨i,mem_inter.mpr ⟨ix,by simp [(R.priv i hi).2]⟩⟩
 
-theorem hit (hx : x ∈ X) : (ends x ∩ A).Nonempty := by
-  by_contra miss
-  have dis : Disjoint (ends x) A := disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp miss)
-  have size := card_le_card (union_subset (R.sub x hx) R.inside)
-  rw [card_union_of_disjoint dis,R.two x hx,card_neighborFinset_eq_degree,R.degree] at size
-  have := R.large
-  omega
-
-theorem unique : Set.InjOn ends X := by
+theorem unique {Y : Finset (Fin 67)} (sub : Y ⊆ X) (hit : ∀ x ∈ Y, ∃ i ∈ ends x, i ∈ A) : Set.InjOn ends Y := by
   intro x hx y hy eq
   by_contra ne
-  obtain ⟨i,h⟩ := R.hit hx
-  obtain ⟨ix,hi⟩ := mem_inter.mp h
+  obtain ⟨i,ix,hi⟩ := hit x hx
+  replace hx := sub hx
+  replace hy := sub hy
   have iy : i ∈ ends y := eq ▸ ix
   exact R.data.triple R.four R.cap R.degree (R.two x hx).le
     (R.out hx) (R.out hy) (R.priv i hi).1 Subset.rfl (subset_of_eq eq.symm)

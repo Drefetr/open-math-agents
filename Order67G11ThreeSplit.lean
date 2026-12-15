@@ -1,9 +1,9 @@
 import Order67G11ThreeSwap
 
-/-! There are 53 outsiders. A total charge below 190 permits at most
-94 endpoints. The singleton assignments occur at distinct anchors, so
-there are twelve or thirteen of them. In either case there are at
-least 65 minus twice that number of assignments of size two. -/
+/-! There are 53 outsiders. A total charge below 192 permits at most
+95 endpoints. The singleton assignments occur at distinct anchors, so
+there are at least eleven of them. At least 64 minus twice their number
+of assignments have size two. -/
 namespace Erdos151.Order67.G11.Three
 open Finset SimpleGraph G12
 open scoped Classical
@@ -17,7 +17,7 @@ structure Repairs (G : SimpleGraph (Fin 67)) (v : Fin 67)
   cap : ∀ U, Safe G U → U.card ≤ 13
   degree : G.degree v = 13
   inside : A ⊆ G.neighborFinset v
-  large : 12 ≤ A.card
+  large : 11 ≤ A.card
   priv : ∀ i ∈ A, p i ∈ coverOutsiders G v ∧ ends (p i) = {i}
   out : X ⊆ coverOutsiders G v
   two : ∀ x ∈ X, (ends x).card = 2
@@ -28,8 +28,8 @@ variable (F : Assignment G v ends)
 
 include F h4 cap d
 
-theorem of_small (cost : (∑ x ∈ coverOutsiders G v, (2*contactB G v x+contactU G v x)) ≤ 189) :
-    ∃ A X p, 65 ≤ X.card + 2*A.card ∧ Repairs G v ends A X p := by
+theorem of_next (cost : (∑ x ∈ coverOutsiders G v, (2*contactB G v x+contactU G v x)) ≤ 191) :
+    ∃ A X p, 64 ≤ X.card + 2*A.card ∧ Repairs G v ends A X p := by
   let O := coverOutsiders G v
   let S := G.neighborFinset v
   let P := O.filter fun x => (ends x).card = 1
@@ -70,6 +70,6 @@ theorem of_small (cost : (∑ x ∈ coverOutsiders G v, (2*contactB G v x+contac
   change 53*3 ≤ (∑ x ∈ O, (ends x).card) + 2*P.card + X.card at b
   exact ⟨A,X,p,by omega,F,h4,cap,d,sub,by omega,hp,filter_subset _ _,fun _ h => (mem_filter.mp h).2⟩
 
-#print axioms of_small
+#print axioms of_next
 end Assignment
 end Erdos151.Order67.G11.Three
