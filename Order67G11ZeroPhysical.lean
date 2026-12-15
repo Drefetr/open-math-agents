@@ -1,5 +1,6 @@
 import Order67G11ZeroApply
 import Order67G11PureWedge
+import Order67G11CoreExcessSound
 
 /-! Apply the local checker to the graph induced on the zero-contact
 outsiders. A repeated edge is counted using two *different* anchors. -/
