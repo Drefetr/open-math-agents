@@ -1,5 +1,11 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
+## 16 December 2026 NZDT — restricted results above 25 highs
+
+At `428b57df41642f07374f6e9652386b44ef642f76` the [two-heavy result](Order67G11Double.lean) covers all K₄-free graphs of order 67 with H ≤ 26 and at most two vertices of bare degree at least eleven. The [29-high results](Order67G11Frontier.lean) require the pointwise bound d + b ≤ 21, or any of the stated sufficient local or global independence hypotheses. The [proof guide](Order67G11Frontier.md) separates the cases. The unrestricted cutoff remains 25.
+
+The combined Lean audit with precompiled imports passed on 820 project modules and 29,241 declarations. All 44 exact endpoint signatures and 55 independent arithmetic replays passed. The fresh build through 25 is tracked separately.
+
 ## 16 December 2026 NZDT — twenty-five high vertices
 
 At `4a5f79b72daa6acad5405883582e0c0daeaee0da` the [original-graph proof](Order67G11TwentyFive.lean) gives a safe set of at least fourteen vertices and a clique transversal of at most 53 for every K₄-free graph on 67 vertices with at most 25 highs. A high vertex has at least six neighbours along edges in no triangle. Any counterexample at this order must have at least 26 highs. The unrestricted case remains open here.
