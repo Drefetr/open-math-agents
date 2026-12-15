@@ -1,6 +1,7 @@
 import Order67G11Live
 import Order67G11CoreCut
 import Order67G11CoreSizeNineteen
+import Order67Generalisation10RootLunaCore
 import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 
 /-! A potential for a sequence of deletions until the surviving marked
