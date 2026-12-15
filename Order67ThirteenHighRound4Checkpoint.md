@@ -1,5 +1,11 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
+## 15 December 2026 — verified through twenty-one highs
+
+The [extension guide](Order67G11BeyondFourteen.md) and [frozen audit](Order67G11TwentyOneVerification.tar.gz) cover the unconditional original-graph theorems through 21 highs at `bdedb6d498364fbd642b2709cbe7f05be0accc2f`. The audit checked 304 imported modules and 7,702 declarations. The 18 endpoints have only the original K₄-free and high-count hypotheses. The 25 arithmetic logs are recorded separately. The [22-high proof](Order67G11TwentyTwo.lean) at `7d0c58a56ffb2d97945de3c0c24e9b7b7bb10559` passed a combined Lean check using precompiled imports. Its frozen build is tracked separately.
+
+The [two-stage proof](Order67G11Stages.md) now supplies every lower-order graph input of the conditional thirteen-high argument. The independent rank-based check used cached older imports. Neither the rank-free proof nor the two-stage reduction depends on the proposed G15 argument.
+
 ## 15 December 2026 — unconditional thirteen and fourteen
 
 See [the proof and reproduction guide](Order67G11Proof.md) for the rank-free theorems and [the frozen verification archive](Order67G11ThirteenVerification.tar.gz) for the complete proof logs. Revision `b647b9b89019bf3accd7facd36241f80182e0bd0` proves both the safe-fourteen and transversal-at-most-53 conclusions directly from K₄-freeness and the indicated high-count bound. The clean rebuild and transitive axiom audit covered 116 imported modules and 3,617 declarations. No numerical premise remains in those endpoints.

@@ -1,5 +1,7 @@
 # Erdős 151 at order 67
 
+See also the [two-stage argument and rank audit](Order67G11Stages.md) and the [proofs for larger high counts](Order67G11BeyondFourteen.md).
+
 ## The thirteen-high theorem
 
 Let G be a K₄-free graph on 67 vertices. A bare edge belongs to no triangle. A high vertex has at least six incident bare edges. A safe set spans no triangle and contains no bare edge of G.
