@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 WEIGHT = {8: 50, 9: 46, 10: 43, 11: 40, 12: 33}
 
 
-def noncolourable(row, done, cap, excluded):
+def noncolourable(row, done, cap, excluded, active=15):
     s, n, j = row["s"], row["n"], row["j"]
     # A noncolourable core has some marked degree at least nine.
     if s == 8:
@@ -46,7 +46,7 @@ def noncolourable(row, done, cap, excluded):
             rhs = base - H*(b >= 6) + core*(h >= 8) + C*charge + Y*(k-y) + a*deletion
             assert scale*(100*d - j*h) >= rhs, (s, n, d, b, k, y)
             cases += 1
-    total = n*base - cap*H + 15*core
+    total = n*base - cap*H + active*core
     if scale == 0:
         assert total > 0, (s, n, "no contradiction")
     else:

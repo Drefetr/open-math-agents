@@ -1,6 +1,7 @@
 import Order67G11
 import Order67G11Live
 import Order67G11ResidualWeight
+import Order67G11TwentyTables
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -43,6 +44,9 @@ open Erdos151.Order67
 #check transversal_of_at_most_eighteen_high
 #check safe_fourteen_of_at_most_nineteen_high
 #check transversal_of_at_most_nineteen_high
+#check G11Core.Critical.twenty
+#check G11Core.Critical.eighty_one
+#check G11.Twenty.table20_sound
 #check G11Core.Critical.nineteen
 #check G11Core.Critical.seventy_seven
 #check G11Core.Critical.cut_eight
@@ -75,6 +79,9 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_eighteen_high
 #print axioms safe_fourteen_of_at_most_nineteen_high
 #print axioms transversal_of_at_most_nineteen_high
+#print axioms G11Core.Critical.twenty
+#print axioms G11Core.Critical.eighty_one
+#print axioms G11.Twenty.table20_sound
 #print axioms G11Core.Critical.nineteen
 #print axioms G11Core.Critical.seventy_seven
 #print axioms G11Core.Critical.cut_eight

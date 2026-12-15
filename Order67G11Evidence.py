@@ -25,7 +25,8 @@ WORDS = ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
 REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCeiling",
            "SeventeenVerify", "EighteenTables", "EighteenColour", "EighteenVerify",
            "TriangleLift", "NineteenTables", "NineteenColour", "NineteenVerify",
-           "CoreSize", "CoreSizeEight", "TwentyColour", "TwentyOneColour"]
+           "CoreSize", "CoreSizeEight", "CoreSizeNine", "TwentyTables",
+           "TwentyColour", "TwentyOneColour"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 

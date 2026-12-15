@@ -3,7 +3,7 @@ import Order67G11Seventeen
 import Order67G11SeventeenCeiling
 import Order67G11Eighteen
 import Order67G11Nineteen
-import Order67G11CoreSizeNineteen
+import Order67G11CoreSizeTwenty
 import Order67G11CoreSizeEighteen
 import Order67G11CoreCut
 

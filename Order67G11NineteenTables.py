@@ -16,9 +16,9 @@ FIRST = {8: 14, 9: 23, 10: 30, 11: 40, 12: 53}
 EXCLUDED = {8: 35, 9: 42, 10: 48, 11: 55}
 
 
-def verify(data):
+def verify(data, caps=CAPS, active=15):
     assert WEIGHT == {8: 50, 9: 46, 10: 43, 11: 40, 12: 33}
-    keys = [(19, s) for s in range(8, 12)] + [(k, 12) for k in CAPS]
+    keys = [(max(caps), s) for s in range(8, 12)] + [(k, 12) for k in caps]
     assert set(data) == {f"{k}_{s}" for k, s in keys}
     tri = lifted_rows()
     done = {}
@@ -38,7 +38,7 @@ def verify(data):
             assert target is None or (type(target) is int and target >= 0)
             assert (target is None) == (n == EXCLUDED.get(s))
             colourable(s, n, target, tri[s], WEIGHT[s], cap)
-            trials, impossible = noncolourable(row, done, cap, EXCLUDED)
+            trials, impossible = noncolourable(row, done, cap, EXCLUDED, active)
             count += trials
             skipped += impossible
             if s != 12:
