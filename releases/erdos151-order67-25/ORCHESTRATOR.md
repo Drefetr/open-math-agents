@@ -42,13 +42,17 @@ Update [manifest.json](manifest.json), [README.md](README.md) and [VERIFICATION.
 
 Confirm the release diff against the frozen source pin contains only the intended documentation and evidence changes. If a Lean fix is necessary, make it a new explicit source revision and verify that revision; do not silently carry forward the older audit.
 
-## 4. Prepare upstream only after selecting the target
+## 4. Prepare a focused upstream research contribution
 
-Follow [UPSTREAM.md](UPSTREAM.md). The existing all-orders H2 target is not discharged by the order-67/high-count-25 theorem. A matching registered leaf, a substantive valid reduction, or an eligible separately registered statement is needed before export.
+Follow [UPSTREAM.md](UPSTREAM.md), which records merged upstream research PRs that leave their broader problems open. The preferred sharing route for this milestone is a focused research package, proposed under `research/erdos151-order67/`, with a readable account, reusable lemmas, reproducible sources, evidence and the remaining mathematical obligations.
 
-Keep the contribution branch based on upstream history. Do not reopen the withdrawn drafts as placeholders, merge the research tree into upstream, guess a target ID, or claim checker acceptance before it exists.
+The exact claim is the existing order-67 theorem through 25 high vertices. Neither the full order-67 result nor a registered automatic-proof target is required before preparing this research contribution. Preserve the explicit pending status of any evidence not yet completed. A research-only PR is subject to ordinary upstream review and should not be labeled an automated `[batch]` proof submission.
 
-The present task authorizes this fork's release preparation. Opening an upstream PR or contacting maintainers is a separate publication step once the actual payload is ready.
+If pursuing the separate automated proof-submission route, first identify an eligible exact target, a substantive valid reduction, or another appropriate upstream-approved formal target. The existing all-orders H2 target is not discharged by the cutoff theorem. Do not propose an already-proved helper as an open problem merely to obtain an ID.
+
+Keep any contribution branch based on upstream history. Do not reopen the withdrawn drafts as placeholders, merge the entire research history into upstream, guess a target ID, or claim checker acceptance before it exists.
+
+The present task authorizes this fork's release preparation. Opening an upstream PR or contacting maintainers is a separate publication step once the actual research package or formal payload is ready.
 
 ## Completion report
 
