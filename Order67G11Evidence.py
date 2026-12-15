@@ -32,7 +32,8 @@ STAGE_TYPES = {
     "via_wide": "",
 }
 WORDS = ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
-         "nineteen", "twenty", "twenty_one", "twenty_two", "twenty_three", "twenty_four"]
+         "nineteen", "twenty", "twenty_one", "twenty_two", "twenty_three", "twenty_four",
+         "twenty_five"]
 REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCeiling",
            "SeventeenVerify", "EighteenTables", "EighteenColour", "EighteenVerify",
            "TriangleLift", "TriangleSeven", "NineteenTables", "NineteenColour", "NineteenVerify",
@@ -44,6 +45,8 @@ REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCe
            "TwentyThreeVerify", "FlowCheck", "FlowRender"]
 TWENTY_FOUR_REPLAYS = ["ZeroAtlas", "ZeroPrices", "TwentyFourColour",
                        "TwentyFourVerify", "TideCheck", "TideRender"]
+TWENTY_FIVE_REPLAYS = ["PairVerify", "TenRootFinite", "ElevenRootFinite", "ElevenRootFiniteFive",
+                       "SurgeCheck", "SurgeRender", "TwentyFiveVerify", "TwentyFiveColour"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -102,6 +105,8 @@ def frozen_inputs(revision):
 def replay_list(sources):
     if STAGES in sources:
         return STAGE_REPLAYS
+    if "Order67G11TwentyFive" in sources:
+        return REPLAYS + TWENTY_FOUR_REPLAYS + TWENTY_FIVE_REPLAYS
     if "Order67G11TwentyFour" in sources:
         return REPLAYS + TWENTY_FOUR_REPLAYS
     return REPLAYS
@@ -109,6 +114,9 @@ def replay_list(sources):
 
 def replays(inputs, sources):
     """Run the pinned replay code and tables without any working-tree imports."""
+    if "Order67G11TwentyFive" in sources:
+        require(all(f"Order67G11{tag}.py" in inputs for tag in replay_list(sources)),
+                "Missing a required numerical replay at the twenty-five-high cutoff")
     logs = {}
     env = dict(os.environ, PYTHONUTF8="1", PYTHONPATH="", PYTHONNOUSERSITE="1",
                PYTHONOPTIMIZE="")

@@ -19,6 +19,7 @@ import Order67G11TwentyTwoColour
 import Order67G11DynamicCount
 import Order67G11PoolEnergy
 import Order67G11AnchorTen
+import Order67G11PairLower
 import Lean.Util.CollectAxioms
 
 /-! Check every declaration in the project modules and the upstream
@@ -71,6 +72,29 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_three_high
 #check safe_fourteen_of_at_most_twenty_four_high
 #check transversal_of_at_most_twenty_four_high
+#check safe_fourteen_of_at_most_twenty_five_high
+#check transversal_of_at_most_twenty_five_high
+#check G11.TwentyFive.exclude67
+#check G11.TwentyFive.coverage
+#check G11.TwentyFive.one_requirement
+#check G11.TwentyFive.marked_noncolourable
+#check G11.TwentyFive.contact_lower
+#check G11.TwentyFive.Clip.ledger_extra
+#check G11.TwentyFive.exclude
+#check G11.Pair.leaf_fits
+#check G11.Pair.weight_bound
+#check G11.Pair.odd_67
+#check G11.Pair.square_67
+#check G11.Pair.odd_66
+#check G11.PureAnchor.Ten.pure_ten_four
+#check G11.PureAnchor.Ten.pure_ten_clipped
+#check G11.PureAnchor.Eleven.small_clipped
+#check G11.PureAnchor.Eleven.large_contact
+#check G11.PureAnchor.TwelveClip.twelve_clipped
+#check G11Core.Surge.all_covered
+#check G11Core.Surge.small
+#check G11Core.Surge.middle
+#check G11Core.Surge.late
 #check G11.TwentyFour.exclude67
 #check G11.TwentyFour.one_requirement
 #check G11.TwentyFour.marked_noncolourable
@@ -270,6 +294,29 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_three_high
 #print axioms safe_fourteen_of_at_most_twenty_four_high
 #print axioms transversal_of_at_most_twenty_four_high
+#print axioms safe_fourteen_of_at_most_twenty_five_high
+#print axioms transversal_of_at_most_twenty_five_high
+#print axioms G11.TwentyFive.exclude67
+#print axioms G11.TwentyFive.coverage
+#print axioms G11.TwentyFive.one_requirement
+#print axioms G11.TwentyFive.marked_noncolourable
+#print axioms G11.TwentyFive.contact_lower
+#print axioms G11.TwentyFive.Clip.ledger_extra
+#print axioms G11.TwentyFive.exclude
+#print axioms G11.Pair.leaf_fits
+#print axioms G11.Pair.weight_bound
+#print axioms G11.Pair.odd_67
+#print axioms G11.Pair.square_67
+#print axioms G11.Pair.odd_66
+#print axioms G11.PureAnchor.Ten.pure_ten_four
+#print axioms G11.PureAnchor.Ten.pure_ten_clipped
+#print axioms G11.PureAnchor.Eleven.small_clipped
+#print axioms G11.PureAnchor.Eleven.large_contact
+#print axioms G11.PureAnchor.TwelveClip.twelve_clipped
+#print axioms G11Core.Surge.all_covered
+#print axioms G11Core.Surge.small
+#print axioms G11Core.Surge.middle
+#print axioms G11Core.Surge.late
 #print axioms G11.TwentyFour.exclude67
 #print axioms G11.TwentyFour.one_requirement
 #print axioms G11.TwentyFour.marked_noncolourable
