@@ -3,6 +3,9 @@ import Order67G11Seventeen
 import Order67G11SeventeenCeiling
 import Order67G11Eighteen
 import Order67G11Nineteen
+import Order67G11CoreSizeNineteen
+import Order67G11CoreSizeEighteen
+import Order67G11CoreCut
 
 /-! Public rank-free Erdős 151 order-67 results. The original-graph
 bounds for at most nineteen high vertices and the earlier cutoffs

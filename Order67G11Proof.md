@@ -6,7 +6,7 @@ Let G be a K₄-free graph on 67 vertices. A bare edge belongs to no triangle. A
 
 **If G has at most thirteen high vertices, it has a safe set of size at least fourteen.** Its complement meets every maximal clique of size at least two, so the clique transversal number is at most 53. The same proof framework gives both conclusions with fourteen high vertices. Neither proof needs a bound on the ordinary independence number.
 
-Import [Order67G11](Order67G11.lean) and open `Erdos151.Order67`. The two declarations in [Order67G11Thirteen](Order67G11Thirteen.lean) have the following types.
+Import [Order67G11](Order67G11.lean) and open `Erdos151.Order67`. For a checkout of the frozen fourteen-high proof alone, import `Order67G11Thirteen` or `Order67G11Ceilings` directly. The two declarations in [Order67G11Thirteen](Order67G11Thirteen.lean) have the following types.
 
 ```lean
 safe_fourteen_of_at_most_thirteen_high

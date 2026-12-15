@@ -25,7 +25,7 @@ WORDS = ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
 REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCeiling",
            "SeventeenVerify", "EighteenTables", "EighteenColour", "EighteenVerify",
            "TriangleLift", "NineteenTables", "NineteenColour", "NineteenVerify",
-           "TwentyColour", "TwentyOneColour"]
+           "CoreSize", "CoreSizeEight", "TwentyColour", "TwentyOneColour"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -51,7 +51,9 @@ def identify(manifest, audit):
             name = f"Erdos151.Order67.{title}_of_at_most_{word}_high"
             expected = (name + " {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4) "
                         f"(hc : highCount G ≤ {k}) : {result}")
-            if name not in flat and k > 14:
+            owner = "Order67G11" + "".join(p.title() for p in word.split("_"))
+            if k > 14 and owner not in modules:
+                require(name not in flat, f"Unexpected endpoint outside {owner}")
                 continue
             printed = re.search(r"^" + re.escape(name) + r" [^\n]*(?:\n [^\n]*)*", audit, flags=re.M)
             require(printed and " ".join(printed.group().split()) == expected, f"Changed signature for {name}")
