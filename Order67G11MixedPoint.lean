@@ -151,25 +151,43 @@ private theorem mixed_low_sum (v : Fin n) :
     dsimp only [S,U]
     omega
 
-theorem mixed_clipped (hc : Erdos151.Order67.highCount G ≤ K) (v : Fin n) :
-    (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) ≤
+/-- Keep track of every unused unit in the clipped high-vertex count.
+This is needed when some of the high vertices send no marked charge. -/
+theorem mixed_clipped_remaining (hc : Erdos151.Order67.highCount G ≤ K) (v : Fin n) :
+    (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) +
+      (∑ x ∈ outsiderSet G v ∩ highSet G, (4 - contactLambda2 G v x)) ≤
       4*(K-(if 6 ≤ bareDegree G v then 1 else 0)-highBareContacts G v) +
       2*(∑ y ∈ univ.filter (Bare G v),
         (bareDegree G y-highBareContacts G y-(if bareDegree G v < 6 then 1 else 0))) +
       ∑ y ∈ markedNbrs G v, (markedPrice G X y v - 2*highBareContacts G y) := by
   let O := outsiderSet G v
   let H := O ∩ highSet G
-  have high := sum_le_sum (s := H) (fun x _ => contactLambda2_le_four (G := G) v x)
-  rw [sum_const,smul_eq_mul,Nat.mul_comm] at high
+  have high : (∑ x ∈ H, contactLambda2 G v x) +
+      (∑ x ∈ H, (4 - contactLambda2 G v x)) = 4 * H.card := by
+    rw [← sum_add_distrib]
+    have eq := sum_congr (s₁ := H) rfl
+      (fun x _ => Nat.add_sub_of_le (contactLambda2_le_four (G := G) v x))
+    rw [eq, sum_const, smul_eq_mul, Nat.mul_comm]
   have sub : H ⊆ O := inter_subset_left
   have e : O \ H = O \ highSet G := by
     ext x
     simp only [H,mem_sdiff,mem_inter]
     tauto
-  rw [cover_outsiders_eq_outsiderSet,← sum_sdiff sub,e,add_comm,add_assoc]
-  exact Nat.add_le_add (high.trans (Nat.mul_le_mul_left _ (mixed_high_outsiders G hc v)))
-    (mixed_low_sum G X v)
+  rw [cover_outsiders_eq_outsiderSet,← sum_sdiff sub,e,add_assoc,high]
+  have bound := Nat.mul_le_mul_left 4 (mixed_high_outsiders G hc v)
+  have low := mixed_low_sum G X v
+  rw [add_comm,add_assoc]
+  exact Nat.add_le_add bound low
 
+theorem mixed_clipped (hc : Erdos151.Order67.highCount G ≤ K) (v : Fin n) :
+    (∑ x ∈ coverOutsiders G v, contactLambda2 G v x) ≤
+      4*(K-(if 6 ≤ bareDegree G v then 1 else 0)-highBareContacts G v) +
+      2*(∑ y ∈ univ.filter (Bare G v),
+        (bareDegree G y-highBareContacts G y-(if bareDegree G v < 6 then 1 else 0))) +
+      ∑ y ∈ markedNbrs G v, (markedPrice G X y v - 2*highBareContacts G y) := by
+  exact le_trans (Nat.le_add_right _ _) (mixed_clipped_remaining G X hc v)
+
+#print axioms mixed_clipped_remaining
 #print axioms mixed_raw
 #print axioms mixed_clipped
 
