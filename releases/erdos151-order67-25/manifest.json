@@ -224,6 +224,15 @@
     "status": "frozen source candidate; full audit through 25 pending",
     "proof_changes_in_tidy_up": false,
     "upstream_submission_created": false,
-    "upstream_rules_reviewed_at": "2a5dfc58728a230912014aef00ddf613d8cc4fb6"
+    "upstream_rules_reviewed_at": "2a5dfc58728a230912014aef00ddf613d8cc4fb6",
+    "recommended_upstream_route": "focused research contribution with ordinary upstream review",
+    "registered_target_required_for": "automated proof-submission route only",
+    "full_order67_proof_required_for_research_contribution": false,
+    "research_precedents_reviewed_at": "253f47d58c752f573663ffd66de0a387f5bed26d",
+    "merged_research_precedents": [
+      251056,
+      250974,
+      251061
+    ]
   }
 }
