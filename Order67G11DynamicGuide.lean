@@ -15,6 +15,15 @@ def guided : Nat → Box → Guide → Bool
   | n+1, b, .cut l r =>
     guided n (splitBox b).1 l && guided n (splitBox b).2 r
 
+/-- Join two separately checked subtrees. The equality checks that the
+literal child boxes in the generated proofs are exactly the prescribed split. -/
+theorem guided_cut {n : Nat} {b left right : Box} {l r : Guide}
+    (hl : guided n left l = true) (hr : guided n right r = true)
+    (boxes : splitBox b = (left, right)) :
+    guided (n+1) b (.cut l r) = true := by
+  rw [guided, boxes]
+  exact Bool.and_eq_true_iff.mpr ⟨hl, hr⟩
+
 theorem checked_of_guided {n : Nat} {b : Box} {p : Guide}
     (ok : guided n b p = true) : check n b = true := by
   induction n generalizing b p with
@@ -32,5 +41,6 @@ theorem checked_of_guided {n : Nat} {b : Box} {p : Guide}
       · rfl
       · exact Bool.and_eq_true_iff.mpr ⟨ih left,ih right⟩
 
+#print axioms guided_cut
 #print axioms checked_of_guided
 end Erdos151.Order67.G11Core.Dynamic

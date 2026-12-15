@@ -1,6 +1,7 @@
 """Integer replay for the thresholds used in the twenty-two-high argument."""
 
 import argparse
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
@@ -54,6 +55,44 @@ def enough(w, energy, e, u, d):
     return any(a*w+b*energy+c*e+f*u+g*d >= h for a, b, c, f, g, h in BOUNDS.values())
 
 
+# The cost only decides where to split a proof. Count a state once per
+# terminal box, allowing more work for states with many successor choices.
+# None of the costs or the computed game values are inputs to the kernel.
+CHUNK_COST = 23000
+
+
+@lru_cache(maxsize=None)
+def leaf_cost(t, T, e):
+    todo = [(t, T, e, 0)]
+    seen = set()
+    cost = 0
+    while todo:
+        state = todo.pop()
+        if state in seen:
+            continue
+        seen.add(state)
+        t, T, e, i = state
+        cost += max(7, T-21)
+        if i < 7:
+            todo.extend((max(21, t-c), T-c, e-loss(c), i+1)
+                        for c in range(1, T-20) if 2+loss(c) <= e)
+    return cost
+
+
+@dataclass
+class Node:
+    box: list
+    cost: int
+    children: tuple = ()
+
+    def guide_text(self, depth=0):
+        if not self.children:
+            return ".stop"
+        a, b = self.children
+        nl = "\n  " if depth <= 3 else " "
+        return f"(.cut{nl}{a.guide_text(depth+1)}{nl}{b.guide_text(depth+1)})"
+
+
 def guide(box, depth, stats):
     t, T, e, E, u, U, d, D = box
     stats["depth"] = max(stats["depth"], depth)
@@ -65,11 +104,11 @@ def guide(box, depth, stats):
     x, X = max(d, l), min(D, 5*S)
     if s > S or l > h or v > V or x > X:
         stats["empty"] += 1
-        return ".stop"
+        return Node(box, 1)
     floor = game(s, S, h, V, 0, X, l)
     if enough(floor, s+l, l, v, x):
         stats["paid"] += 1
-        return ".stop"
+        return Node(box, leaf_cost(s, S, h))
     sizes = [2*(T-t), 3*(E-e), 3*(U-u), D-d]
     if not max(sizes):
         raise ValueError(f"Uncovered point {box}, weight {floor}")
@@ -78,8 +117,7 @@ def guide(box, depth, stats):
     left, right = box.copy(), box.copy()
     left[pos+1], right[pos] = mid, mid+1
     a, b = guide(left, depth+1, stats), guide(right, depth+1, stats)
-    nl = "\n  " if depth <= 6 else " "
-    return f"(.cut{nl}{a}{nl}{b})"
+    return Node(box, a.cost+b.cost, (a, b))
 
 
 def emit(group, lo, hi, tree):
@@ -91,11 +129,33 @@ namespace Erdos151.Order67.G11Core.Dynamic
 set_option maxRecDepth 30000
 set_option maxHeartbeats 0
 """
-    return header+f"""
-def guide{group} : Guide :=
-  {tree}
+    blocks = []
+    costs = []
 
-theorem valid{group} : guided 26 (first {lo} {hi}) guide{group} = true := by decide +kernel
+    def emit_node(node, depth):
+        box = "⟨" + ",".join(map(str, node.box)) + "⟩" if depth else f"(first {lo} {hi})"
+        if node.cost <= CHUNK_COST:
+            costs.append(node.cost)
+            body = node.guide_text()
+            proof = "by decide +kernel"
+        else:
+            left, right = (emit_node(child, depth+1) for child in node.children)
+            body = f".cut guide{left} guide{right}"
+            proof = f"guided_cut (b := {box}) valid{left} valid{right} rfl"
+        suffix = group + (f"_{len(blocks)}" if depth else "")
+        access = "private " if depth else ""
+        blocks.append(f"""
+{access}def guide{suffix} : Guide :=
+  {body}
+
+{access}theorem valid{suffix} : guided {26-depth} {box} guide{suffix} = true :=
+  {proof}
+""")
+        return suffix
+
+    emit_node(tree, 0)
+    print(group, "kernel checks", len(costs), "maximum cost", max(costs))
+    return header+"".join(blocks)+f"""
 
 theorem verified{group} : check 26 (first {lo} {hi}) = true := checked_of_guided valid{group}
 #print axioms verified{group}
