@@ -1,29 +1,10 @@
 import Order67Generalisation14FifteenCore
+import Order67Generalisation14CriticalCore
 
 /-! The two distinct edge witnesses and the larger support belong to one physical core. -/
 namespace Erdos151.Order67.G14
 open Finset SimpleGraph Residual RootedColoring
 open scoped Classical
-
-theorem sixty_one_edges_of_ramsey_core {n : Nat} (Q : SimpleGraph (Fin n)) (hQ : Q.CliqueFree 4)
-    (hR : NoGoodColour Q) (ha : 15≤(G11Core.active Q).card)
-    (h8 : ∀ v∈G11Core.active Q, 8≤Q.degree v) :
-    61≤Q.edgeFinset.card ∧ ∃ v∈G11Core.active Q, 9≤Q.degree v := by
-  classical
-  have high : ∃ v, 9≤Q.degree v := by
-    by_contra! small
-    exact hR (goodEdgeColoring_of_degree_eight Q hQ (fun v => Nat.le_of_lt_succ (small v)))
-  obtain ⟨v,hv⟩ := high
-  have hm : v∈G11Core.active Q := mem_filter.mpr ⟨mem_univ _,by omega⟩
-  let S := (G11Core.active Q).erase v
-  have lower := sum_le_sum (s:=S) (f:=fun _ => 8) (g:=fun x => Q.degree x) (fun x hx => h8 x (mem_of_mem_erase hx))
-  rw [sum_const,smul_eq_mul] at lower
-  have eq := sum_erase_add (G11Core.active Q) (fun x => Q.degree x) hm
-  have up := sum_le_sum_of_subset_of_nonneg (f:=fun x => Q.degree x) (subset_univ (G11Core.active Q)) (fun _ _ _ => Nat.zero_le _)
-  rw [Q.sum_degrees_eq_twice_card_edges] at up
-  have sc : S.card=(G11Core.active Q).card-1 := card_erase_of_mem hm
-  change (∑ x∈S,Q.degree x)+Q.degree v=_ at eq
-  exact ⟨by omega,v,hm,hv⟩
 
 theorem original_counterexample_fifteen_core (G : SimpleGraph (Fin 67)) (hG : G.CliqueFree 4)
     (hc : highCount G≤13) (hn : ∀ T, Safe G T → T.card≤13) :
@@ -56,6 +37,5 @@ theorem original_counterexample_fifteen_core (G : SimpleGraph (Fin 67)) (hG : G.
   exact ⟨Q,hSub,h4,hQ,active,edges,fun x hx => ⟨row x hx,by have := bound x; have := row x hx; omega⟩,
     ⟨v,hm,nine,by have := bound v; omega⟩,fun _ _ e => two_triangles_of_minimal Q hQ hmin e,hmin⟩
 
-#print axioms sixty_one_edges_of_ramsey_core
 #print axioms original_counterexample_fifteen_core
 end Erdos151.Order67.G14

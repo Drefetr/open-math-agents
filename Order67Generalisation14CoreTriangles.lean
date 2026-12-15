@@ -1,4 +1,4 @@
-import Order67Generalisation14LowRamseyCore
+import Order67Generalisation14MinimalCore
 
 /-! A deleted edge must be blocked in both colours by distinct witnesses. -/
 namespace Erdos151.Order67.G14

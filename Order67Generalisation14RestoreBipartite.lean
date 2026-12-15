@@ -1,4 +1,4 @@
-import Order67Generalisation14LowRamseyCore
+import Order67Generalisation14MinimalCore
 
 /-! A bipartite neighbourhood can be restored regardless of the colours of the remaining edges. -/
 namespace Erdos151.Order67.G14
