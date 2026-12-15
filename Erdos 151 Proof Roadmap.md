@@ -118,6 +118,8 @@ In the repository's Lean environment, build the sequential modules and pass the 
 
 ## 7. Order 67 working frontier
 
+> **Update, 16 December 2026 NZDT.** The [Lean proof at order 67](Order67G11TwentyFive.lean) establishes both the safe-fourteen and transversal-at-most-53 conclusions under K₄-freeness and at most **25 high vertices**. The [proof guide](Order67G11TwentyFive.md) and [checkpoint](Order67ThirteenHighRound4Checkpoint.md) record its scope and verification. The following thirteen- and fourteen-high discussion describes the earlier approach.
+
 The written proof and its finite replays give a safe fourteen-set for an order-67 graph with at most thirteen high vertices under the listed packing and Ramsey inputs. Here a high vertex has at least six bare neighbors, and a bare edge lies in no ambient triangle. An order-67 counterexample therefore has at least fourteen high vertices. The conditional result and replay instructions are in the [order-67 manuscript](<Erdos 151 Order 67 Proof.md>).
 
 Lean proves the safe fourteen-set and the equivalent transversal bound of 53 at order 67 when there are at most eleven highs, defined as vertices of bare degree at least six. The checked argument covers every ordinary independence rank from nine through thirteen at exactly nine, ten and eleven highs. An order-67 counterexample must therefore have at least twelve highs. [Checked eleven-high theorem](Order67AtMostElevenHigh.lean) · [Checked ten-high theorem](Order67AtMostTenHigh.lean)

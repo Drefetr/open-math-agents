@@ -1,5 +1,13 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
+## 16 December 2026 NZDT — twenty-five high vertices
+
+At `4a5f79b72daa6acad5405883582e0c0daeaee0da` the [original-graph proof](Order67G11TwentyFive.lean) gives a safe set of at least fourteen vertices and a clique transversal of at most 53 for every K₄-free graph on 67 vertices with at most 25 highs. A high vertex has at least six neighbours along edges in no triangle. Any counterexample at this order must have at least 26 highs. The unrestricted case remains open here.
+
+The [proof guide](Order67G11TwentyFive.md) explains the two contact bounds, the weighted comparisons and the twelve deletion alternatives. The 35 noncolourable certificates cover all 312 combinations of an alternative and a count of vertices with at least eleven bare neighbours. Six additional certificates cover the colourable case. The proof uses no G15 hypothesis.
+
+Both endpoint declarations passed Lean using precompiled imports. All 53 arithmetic replays passed against the frozen source tree. The independent source rebuild and transitive audit through 25 are tracked separately.
+
 ## 16 December 2026 NZDT — twenty-four high vertices
 
 At `f74588564e61fbe4ecdfd76a6ebc85f7c5fa7ce6` the [safe-set and transversal theorems](Order67G11TwentyFour.lean) take just K₄-freeness and at most 24 highs. The [proof guide](Order67G11TwentyFour.md) explains the stronger contact bounds, the two comparison cases and the five alternatives for the deletion argument. This is a separate rank-free argument. It uses no G15 assumption.

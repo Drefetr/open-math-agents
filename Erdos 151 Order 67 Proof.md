@@ -1,6 +1,6 @@
 # Order 67 bounds by independence and high count
 
-> **Update, 16 December 2026 NZDT.** The [original-graph Lean proof](Order67G11TwentyThree.lean) now reaches 23 high vertices. The [direct proof through fourteen](Order67G11Proof.md), [two physical stages at thirteen](Order67G11Stages.md) and [extension guide](Order67G11BeyondFourteen.md) give the statements and verification records. The earlier argument below retains its original assumptions and cutoff.
+> **Update, 16 December 2026 NZDT.** The [original-graph Lean proof](Order67G11TwentyFive.lean) now reaches 25 high vertices. The [direct proof through fourteen](Order67G11Proof.md), [two physical stages at thirteen](Order67G11Stages.md), [extensions through 23](Order67G11BeyondFourteen.md), [24-high proof](Order67G11TwentyFour.md) and [25-high proof](Order67G11TwentyFive.md) give the statements and verification records. The earlier argument below retains its original assumptions and cutoff.
 
 Let $G$ be a $K_4$-free graph on 67 vertices. A safe set contains no triangle and no edge bare in the full host $G$. Write $\beta(G)$ for its maximum safe-set size and $\alpha(G)$ for its ordinary independence number. Call a vertex **high** if its bare degree is at least six.
 
