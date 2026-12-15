@@ -26,7 +26,7 @@ REPLAYS = ["Render", "Verify", "SixteenCeiling", "SeventeenTables", "SeventeenCe
            "SeventeenVerify", "EighteenTables", "EighteenColour", "EighteenVerify",
            "TriangleLift", "TriangleSeven", "NineteenTables", "NineteenColour", "NineteenVerify",
            "CoreSize", "CoreSizeEight", "CoreSizeNine", "TwentyTables", "RemovalCheck",
-           "TwentyColour", "TwentyOneColour"]
+           "TwentyColour", "TwentyVerify", "TwentyOneColour"]
 ALLOWED = ["propext", "Classical.choice", "Quot.sound"]
 
 

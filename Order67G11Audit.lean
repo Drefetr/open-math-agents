@@ -47,6 +47,16 @@ open Erdos151.Order67
 #check transversal_of_at_most_eighteen_high
 #check safe_fourteen_of_at_most_nineteen_high
 #check transversal_of_at_most_nineteen_high
+#check safe_fourteen_of_at_most_twenty_high
+#check transversal_of_at_most_twenty_high
+#check G11.Twenty.marked_noncolourable
+#check G11.Twenty.one_requirement
+#check G11.Twenty.exclude67
+#check G11.Twenty.coversA
+#check G11.Twenty.coversB
+#check G11.Twenty.coversC
+#check G11.Twenty.coversD
+#check G11.Twenty.coversE
 #check G11Core.liveEnergy_drop
 #check G11Core.eligible_drop
 #check G11Core.liveWeight_drop
@@ -91,6 +101,16 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_eighteen_high
 #print axioms safe_fourteen_of_at_most_nineteen_high
 #print axioms transversal_of_at_most_nineteen_high
+#print axioms safe_fourteen_of_at_most_twenty_high
+#print axioms transversal_of_at_most_twenty_high
+#print axioms G11.Twenty.marked_noncolourable
+#print axioms G11.Twenty.one_requirement
+#print axioms G11.Twenty.exclude67
+#print axioms G11.Twenty.coversA
+#print axioms G11.Twenty.coversB
+#print axioms G11.Twenty.coversC
+#print axioms G11.Twenty.coversD
+#print axioms G11.Twenty.coversE
 #print axioms G11Core.liveEnergy_drop
 #print axioms G11Core.eligible_drop
 #print axioms G11Core.liveWeight_drop

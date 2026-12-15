@@ -12,7 +12,7 @@ from Order67G11Verify import contacts, natural, profiles
 ROOT = Path(__file__).resolve().parent
 
 
-def render(cert, index):
+def render_system(cert):
     def rate(p):
         return "⟨⟨" + ",".join(map(str, p[:5])) + "⟩," + ",".join(map(str, p[5:])) + "⟩"
 
@@ -23,17 +23,7 @@ def render(cert, index):
             lines.append("  [" + ",\n   ".join(items) + "]")
         return "[\n" + ",\n".join(lines) + "]\n"
 
-    namespace = f"Erdos151.Order67.G11.Nineteen.Region{index}"
-    s = f"""import Order67G11NineteenScan
-
-/-! Contact bounds at nineteen highs when the number of vertices with at least
-eleven bare neighbours is in [{cert['xlo']}, {cert['xhi']}] and the critical support has
-size in [{cert['rlo']}, {cert['rhi']}]. Regenerate with python Order67G11NineteenVerify.py --write. -/
-namespace {namespace}
-open Band
-set_option maxRecDepth 180000
-set_option maxHeartbeats 0
-"""
+    s = ""
     for i, suffix in enumerate(("Other", "Active")):
         s += f"\ndef rates{suffix} : List (List (List Rate)) := " + rates(cert["rates"][i])
         s += f"\ndef prices{suffix} : List (List Nat) := [\n  "
@@ -48,14 +38,30 @@ def P : Bool → MarkLedger := fun g z t =>
   ((rows[z]?).getD [])[t]?.getD 0
 """
     s += f"\ndef L : Band.System := ⟨{cert['mu']}, {cert['nu']}, R, P⟩\n"
-    s += f"""
+    s += """
 theorem paidMarks : marks L = true := by decide +kernel
 #print axioms paidMarks
 theorem paidPairs : pairs L = true := by decide +kernel
 #print axioms paidPairs
 theorem steps (f : Bool) : mixedSteps (L.prices f) = true := by cases f <;> decide +kernel
 #print axioms steps
+"""
+    return s
 
+
+def render(cert, index):
+    namespace = f"Erdos151.Order67.G11.Nineteen.Region{index}"
+    s = f"""import Order67G11NineteenScan
+
+/-! Contact bounds at nineteen highs when the number of vertices with at least
+eleven bare neighbours is in [{cert['xlo']}, {cert['xhi']}] and the critical support has
+size in [{cert['rlo']}, {cert['rhi']}]. Regenerate with python Order67G11NineteenVerify.py --write. -/
+namespace {namespace}
+open Band
+set_option maxRecDepth 180000
+set_option maxHeartbeats 0
+"""
+    return s + render_system(cert) + f"""
 def cert : Certificate := ⟨L, {cert["deletion"]}, {cert["balance"]}, {cert["theta"]},
   {cert["core"]}, {cert["low"]}, {cert["high"]}⟩
 
