@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--lean", type=Path, default=OMA / "toolchain" / "bin" /
                     ("lean.exe" if os.name == "nt" else "lean"))
     ap.add_argument("--formal", type=Path, default=OMA / "formal-conjectures")
+    ap.add_argument("--reductions", type=Path,
+                    help="Directory containing OMAReductions/ from the verification archive")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--target", default="Order67G11Audit")
     ap.add_argument("--plan", action="store_true", help="List the frozen import graph only")
@@ -84,7 +86,7 @@ def main():
     rev = git("rev-parse", "--verify", args.revision + "^{commit}").decode().strip()
     lean, formal = args.lean.resolve(), args.formal.resolve()
     version = subprocess.check_output([lean, "--version"]).decode().strip()
-    sources, imports = snapshot(rev, formal, args.target)
+    sources, imports = snapshot(rev, (args.reductions or formal).resolve(), args.target)
     print(rev, version, len(sources), "sources", flush=True)
     if args.plan:
         for name in sources:

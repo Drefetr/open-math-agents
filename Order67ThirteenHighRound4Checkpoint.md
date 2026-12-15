@@ -1,10 +1,16 @@
 # Erdős 151 order 67, Round 4 checkpoint
 
-## 15 December 2026 — conditional G12 integration
+## 15 December 2026 — unconditional thirteen and fourteen
+
+See [the proof and reproduction guide](Order67G11Proof.md) for the rank-free theorems and [the frozen verification archive](Order67G11ThirteenVerification.tar.gz) for the complete proof logs. Revision `b647b9b89019bf3accd7facd36241f80182e0bd0` proves both the safe-fourteen and transversal-at-most-53 conclusions directly from K₄-freeness and the indicated high-count bound. The clean rebuild and transitive axiom audit covered 116 imported modules and 3,617 declarations. No numerical premise remains in those endpoints.
+
+The following records describe earlier revisions and their then-outstanding inputs. The later proof establishes row D and the degree-ten ceilings. It also gives a direct proof without a rank split.
+
+## Historical record of the conditional G12 integration
 
 Proof revision `c586f5ca4c6f5ddb0baa65e832604bd343f333e1`, based on `d4cfde3b34a08982a958e00cdf6e038f507f012d`.
 
-**The unconditional cutoff remains twelve highs.** Rank twelve is excluded at thirteen highs. Ranks ten and eleven supply the common bare-degree ceiling ten in the new conditional argument. The latter still allows grade ten. No G15 cutoff follows.
+At this revision the unconditional cutoff was twelve highs. Rank twelve is excluded at thirteen highs. Ranks ten and eleven supply the common bare-degree ceiling ten in the new conditional argument. The latter still allows grade ten. No G15 cutoff follows.
 
 ### Original graph theorems
 
