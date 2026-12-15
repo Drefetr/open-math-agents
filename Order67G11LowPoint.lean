@@ -21,9 +21,15 @@ noncomputable def markedPrice (y v : Fin n) : Nat :=
     2*bareDegree G y + ((markedNbrs G y).card - 1 - (X y).link.degree ⟨v,hv⟩)
   else 0
 
-private theorem marked_fiber_price (v y : Fin n) (hy : y ∈ markedNbrs G v) :
+/-- Equality requires every unused contact to be represented by an edge
+in this very link. -/
+theorem marked_fiber_bound (v y : Fin n) (hy : y ∈ markedNbrs G v) :
     2 * ((outsiderSet G v).filter (Bare G y)).card +
-      ((outsiderSet G v).filter fun x => y ∈ contactUTarget G v x).card ≤ markedPrice G X y v := by
+      ((outsiderSet G v).filter fun x => y ∈ contactUTarget G v x).card ≤ markedPrice G X y v ∧
+    (2 * ((outsiderSet G v).filter (Bare G y)).card +
+      ((outsiderSet G v).filter fun x => y ∈ contactUTarget G v x).card = markedPrice G X y v →
+      ∀ x ∈ markedNbrs G y, x ≠ v → y ∉ contactUTarget G v x →
+        ∀ hx : x ∈ markedNbrs G y, (X y).link.Adj ⟨v,low_marked_flip G hy⟩ ⟨x,hx⟩) := by
   have hv := low_marked_flip G hy
   let W := {x // x ∈ markedNbrs G y}
   let e : W := ⟨v,hv⟩
@@ -49,8 +55,18 @@ private theorem marked_fiber_price (v y : Fin n) (hy : y ∈ markedNbrs G v) :
     card_le_card (filter_subset_filter _ (subset_univ _))
   unfold markedPrice
   rw [dif_pos hv]
-  change 2 * _ + S.card ≤ 2 * _ + ((markedNbrs G y).card - 1 - F.degree e)
-  omega
+  constructor
+  · change 2 * _ + S.card ≤ 2 * _ + ((markedNbrs G y).card - 1 - F.degree e)
+    omega
+  · intro eq x _ xv no hx
+    change 2 * _ + S.card = 2 * _ + ((markedNbrs G y).card - 1 - F.degree e) at eq
+    have im := card_image_le (s := Fᶜ.neighborFinset e) (f := Subtype.val)
+    rw [SimpleGraph.card_neighborFinset_eq_degree,F.degree_compl,Fintype.card_coe] at im
+    have full := eq_of_subset_of_card_le sub (by omega)
+    by_contra na
+    have bad : x ∈ S := full.symm ▸ mem_image.mpr
+      ⟨⟨x,hx⟩,(Fᶜ.mem_neighborFinset _ _).mpr ⟨fun h => xv (congrArg Subtype.val h.symm),na⟩,rfl⟩
+    exact no (mem_filter.mp bad).2
 
 
 theorem low_bare_flip {v y : Fin n} (hy : Bare G v y) : Bare G y v :=
@@ -87,12 +103,12 @@ private theorem low_bare_supply (v y : Fin n) (hy : y ∈ univ.filter (Bare G v)
   rw [card_erase_of_mem (mem_filter.mpr ⟨mem_univ _,yv⟩)] at bound
   exact bound
 
-/-- Before clipping each outsider to four units, both kinds of contacts
-are still paid for by the same link prices. -/
-theorem unclipped_price_bound (v : Fin n) :
+/-- Count the actual contacts before bounding the fibres in the link. -/
+theorem raw_fiber_bound (v : Fin n) :
     (∑ x ∈ coverOutsiders G v, (2 * contactB G v x + contactU G v x)) ≤
       2*(∑ y ∈ univ.filter (Bare G v),(bareDegree G y-1)) +
-        ∑ y ∈ markedNbrs G v, markedPrice G X y v := by
+        ∑ y ∈ markedNbrs G v, (2 * ((outsiderSet G v).filter (Bare G y)).card +
+          ((outsiderSet G v).filter fun x => y ∈ contactUTarget G v x).card) := by
   have swap (T : Finset (Fin n)) (p : Fin n → Fin n → Prop) [DecidableRel p] :
       (∑ x ∈ outsiderSet G v, (T.filter fun y => p y x).card) =
         ∑ y ∈ T, ((outsiderSet G v).filter (p y)).card := by
@@ -104,7 +120,15 @@ theorem unclipped_price_bound (v : Fin n) :
     swap _ (fun y x => y ∈ contactUTarget G v x),mul_add,add_assoc]
   apply Nat.add_le_add (Nat.mul_le_mul_left _ (sum_le_sum (low_bare_supply G v)))
   rw [mul_sum,← sum_add_distrib]
-  exact sum_le_sum (marked_fiber_price G X v)
+
+/-- Before clipping each outsider to four units, both kinds of contacts
+are still paid for by the same link prices. -/
+theorem unclipped_price_bound (v : Fin n) :
+    (∑ x ∈ coverOutsiders G v, (2 * contactB G v x + contactU G v x)) ≤
+      2*(∑ y ∈ univ.filter (Bare G v),(bareDegree G y-1)) +
+        ∑ y ∈ markedNbrs G v, markedPrice G X y v :=
+  (raw_fiber_bound G v).trans (Nat.add_le_add_left
+    (sum_le_sum (fun y hy => (marked_fiber_bound G X v y hy).1)) _)
 
 theorem low_price_bound (v : Fin n) :
     (∑ x ∈ coverOutsiders G v,contactLambda2 G v x) ≤
