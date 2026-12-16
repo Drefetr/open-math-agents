@@ -21,10 +21,10 @@ theorem raw_le_maxPrice (L : Band.System) {i n : Nat} (h : i ≤ n) :
 
 theorem pay (K : Nat) (L : Band.System) (p : Rate) (d b t m y : Nat)
     (fee : heavyFee L b ≤ p.q.raw)
-    (enough : (rates K).raw d b t + increase d b ≤ y + 4*m)
+    (enough : (rates K).raw d b t + increase d b ≤ y + m)
     (pure : m ≠ 0 → d = 10 ∧ b = 10 ∧ p.q.raw ≤ credit L) :
     (heavyFee L b : Int) * ((y : Int) - strongContactFloorAt 67 13 d b) + saving L p d b ≤
-      (p.q.raw : Int) * ((y : Int) - (rates K).raw d b t) + Int.ofNat (credit L * (4*m)) := by
+      (p.q.raw : Int) * ((y : Int) - (rates K).raw d b t) + Int.ofNat (credit L * m) := by
   by_cases zero : m = 0
   · subst m
     have nonneg : (0 : Int) ≤ (y : Int) - (rates K).raw d b t - increase d b := by omega
@@ -42,9 +42,9 @@ theorem pay (K : Nat) (L : Band.System) (p : Rate) (d b t m y : Nat)
     simp only [mul_zero,Int.ofNat_eq_natCast,Nat.cast_zero,add_zero]
     linarith only [mul,same]
   obtain ⟨rfl,rfl,le⟩ := pure zero
-  have h : (0 : Int) ≤ (y : Int) - (rates K).raw 10 10 t + 4*m := by omega
+  have h : (0 : Int) ≤ (y : Int) - (rates K).raw 10 10 t + m := by omega
   have a := mul_nonneg (Int.natCast_nonneg p.q.raw) h
-  have c := Int.ofNat_le.mpr (Nat.mul_le_mul_right (4*m) le)
+  have c := Int.ofNat_le.mpr (Nat.mul_le_mul_right m le)
   simp only [heavyFee,saving,show ¬ (11 : Nat) ≤ 10 by decide,show (10 : Nat) ≠ 13 by decide,
     false_and,if_false,Int.ofNat_eq_natCast,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_zero,
     zero_mul,add_zero] at c ⊢

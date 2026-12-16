@@ -21,7 +21,7 @@ def adjust (K : Nat) (L : Band.System) (R : Pure.Rebate) (rho : Nat)
   let p := Pure.entry L f d b t
   Int.ofNat (Pure.rebateAt R f d b t * (4*(67-K-(b-t)))) -
     Int.ofNat (refundAt R b t * (4*(67-K-(d-t)))) +
-    Int.ofNat (Double.credit L * (4 * Frontier.debitLimit b)) -
+    Int.ofNat (Double.credit L * Frontier.endpointCharge b) -
     saving L p d b - Int.ofNat (gain p rho d b)
 
 end Erdos151.Order67.G11.Triple

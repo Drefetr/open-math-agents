@@ -18,7 +18,7 @@ theorem conditions (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
     rw [show increase (G.degree v) (bareDegree G v) = 0 by simp [increase,ten.1], add_zero]
     exact h.trans (Nat.add_le_add_right (low_price_bound G X v) _)
   simpa only [rates,TwentyFive.Budget.raw,Bool.false_eq_true,if_false,if_neg ten] using
-    (increase_le G X h4 cap v).trans (Nat.le_add_right _ (4 * missed G v))
+    (increase_le G X h4 cap v).trans (Nat.le_add_right _ (missed G v))
 
 #print axioms conditions
 end Erdos151.Order67.G11.Double

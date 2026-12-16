@@ -61,10 +61,10 @@ theorem ledger_residual (bonus : Fin 67 → Nat)
     rw [mul_add] at heavy
     simpa only [Band.globalCost,priced,Nat.cast_zero,zero_mul,add_zero,Band.rawCorrection]
       using heavy
-  have transfer : (∑ v, Int.ofNat (credit L * (4 * m v))) ≤
-      ∑ v, Int.ofNat (credit L * (4 * Frontier.debitLimit (bareDegree G v))) := by
+  have transfer : (∑ v, Int.ofNat (credit L * m v)) ≤
+      ∑ v, Int.ofNat (credit L * Frontier.endpointCharge (bareDegree G v)) := by
     simp only [Int.ofNat_eq_natCast,← Nat.cast_sum,← mul_sum]
-    exact Int.ofNat_le.mpr (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ F.base.total))
+    exact Int.ofNat_le.mpr (Nat.mul_le_mul_left _ F.base.total)
   have ha (v : Fin 67) : flag A v = true → a ≤ (paidRate G A L v).extra := by
     have hb : bareDegree G v ≤ G.degree v := by rw [original_partition]; omega
     exact of_decide_eq_true (indexed_sound spareOk (flag A v) (hd v) hb (highBareContacts_le G v))

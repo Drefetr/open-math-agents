@@ -9,10 +9,10 @@ open scoped Classical
 
 structure Conditions (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
     (K : Nat) (m : Fin 67 → Nat) : Prop where
-  total : (∑ v, m v) ≤ ∑ z, Frontier.debitLimit (bareDegree G z)
+  total : (∑ v, m v) ≤ ∑ z, Frontier.endpointCharge (bareDegree G z)
   pure : ∀ v, m v ≠ 0 → G.degree v = 10 ∧ bareDegree G v = 10
   raw : ∀ v, (rates K).raw (G.degree v) (bareDegree G v) (highBareContacts G v) +
-    increase (G.degree v) (bareDegree G v) ≤ rawSupply G X v + 4 * m v
+    increase (G.degree v) (bareDegree G v) ≤ rawSupply G X v + m v
   clip : ∀ v,
     let d := G.degree v
     let b := bareDegree G v

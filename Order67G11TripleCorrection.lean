@@ -30,7 +30,7 @@ theorem correction (hc : Erdos151.Order67.highCount G = 26) (v : Fin 67) (hd : G
       Int.ofNat (p.q.clipped * remainder G X boost v) +
       Int.ofNat (lowReserve G X p rho v) ≤
       p.q.raw*((rawSupply G X v : Int)-ell) + p.q.clipped*((clipped G X v : Int)-ell-debit G v) +
-        coverChange L p b t + Int.ofNat (credit L * (4 * m v)) + Int.ofNat (rho * outgoing G v) -
+        coverChange L p b t + Int.ofNat (credit L * m v) + Int.ofNat (rho * outgoing G v) -
         saving L p d b - Int.ofNat (gain p rho d b) -
         rawSaving L p b (extra d b t) - Int.ofNat (p.q.clipped * boost d b t) := by
   intro d b t r p ell

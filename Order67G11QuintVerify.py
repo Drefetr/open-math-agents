@@ -1,9 +1,10 @@
 """Check the ten certificates for 26 highs and exactly five heavy vertices.
 
-A heavy vertex has bare degree at least eleven. Charge each missing
-pure-ten contact at its heavy endpoint, using capacity five at bare
-degree eleven and two at bare degree twelve. A separate improvement
-applies to raw supply at degree thirteen and bare degree at least nine.
+A heavy vertex has bare degree at least eleven. Weighted missed
+contacts are charged at their heavy endpoint, using ten units at
+bare degree eleven, eight units at bare degree twelve, and zero
+above. A separate improvement applies to raw supply at degree
+thirteen and bare degree at least nine.
 
 A common rate prices reverse excess. Every degree-thirteen low
 vertex pays one unit or forces at least six units of reverse
@@ -125,7 +126,7 @@ def verify(o):
                 if d == 13 and b >= 9:
                     # The heavy-pair payment uses the original contact floor.
                     z -= 6*(a-(o["mu"] if b >= 11 else 0))
-                z += 4*o["credit"]*(5 if b == 11 else 2 if b == 12 else 0)
+                z += o["credit"]*(10 if b == 11 else 8 if b == 12 else 0)
                 left = o["P"][f][natural(2*b+h-1-delta)][u]
                 right = o["P"][f][natural(2*b+h-1-k)][u]
                 z += h*right if k <= delta else (

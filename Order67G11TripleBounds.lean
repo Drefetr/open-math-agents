@@ -19,7 +19,7 @@ structure Funds (m : Fin 67 → Nat) (extra boost : Boost) : Prop where
   raw : ∀ v, let d := G.degree v
              let b := bareDegree G v
              let t := highBareContacts G v
-             9 ≤ b → (rates 26).raw d b t + increase d b + extra d b t ≤ rawSupply G X v + 4*m v
+             9 ≤ b → (rates 26).raw d b t + increase d b + extra d b t ≤ rawSupply G X v + m v
   small : ∀ v, bareDegree G v ≤ 8 → extra (G.degree v) (bareDegree G v) (highBareContacts G v) = 0
 
 structure CoversLow (v : Fin 67) : Prop where

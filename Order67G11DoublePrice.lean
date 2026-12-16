@@ -1,12 +1,14 @@
 import Order67G11TwentyFiveRequirements
 
-/-! At a pure vertex of degree ten we charge 124 and allow four units per
-missed heavy outsider. Pay for these units at the heavy end. At a vertex
-of degree thirteen the increase from 186 to 190 applies to raw supply,
-once the part reserved for the heavy-vertex correction has been deducted. -/
+/-! Each missed heavy outsider contributes `2*(bareDegree-10)` to the
+root account and is transferred to its heavy endpoint. Endpoint
+multiplicities give ten units at bare degree eleven, eight at twelve,
+and zero at thirteen. -/
 namespace Erdos151.Order67.G11
 
 def Frontier.debitLimit (b : Nat) := if b = 11 then 5 else if b = 12 then 2 else 0
+
+def Frontier.endpointCharge (b : Nat) := if b = 11 then 10 else if b = 12 then 8 else 0
 
 namespace Double
 
@@ -26,7 +28,7 @@ def saving (L : Band.System) (p : Band.Rate) (d b : Nat) : Int :=
   if d = 13 ∧ 10 ≤ b then 4*((p.q.raw : Int) - Band.heavyFee L b) else 0
 
 def adjust (L : Band.System) (f : Bool) (d b t : Nat) : Int :=
-  Int.ofNat (credit L * (4 * Frontier.debitLimit b)) - saving L (Pure.entry L f d b t) d b
+  Int.ofNat (credit L * Frontier.endpointCharge b) - saving L (Pure.entry L f d b t) d b
 
 def eligible (d b k t : Nat) : Prop :=
   ((11 ≤ b+k → b-t ≤ 6) ∧ (12 ≤ b+k → b-t ≤ 5)) ∧

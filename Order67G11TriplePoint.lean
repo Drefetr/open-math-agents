@@ -30,7 +30,7 @@ theorem at_root (hd : ∀ y, G.degree y ≤ 13) (hc : Erdos151.Order67.highCount
       Int.ofNat (p.q.clipped * remainder G X boost v) +
       Int.ofNat (lowReserve G X p rho v) ≤
       TwentyFive.charge L R (flag A v) d b t (rates 26) +
-      Int.ofNat (credit L * (4 * m v)) + Int.ofNat (rho * outgoing G v) - saving L p d b -
+      Int.ofNat (credit L * m v) + Int.ofNat (rho * outgoing G v) - saving L p d b -
       Int.ofNat (gain p rho d b) - rawSaving L p b (extra d b t) - Int.ofNat (p.q.clipped * boost d b t) +
       Int.ofNat (beta G A R v * (4*(67-26-(b-t)))) +
       (∑ y ∈ univ.filter (Bare G v), Band.rateOwed L (flag A v) p

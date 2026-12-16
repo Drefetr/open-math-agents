@@ -21,7 +21,7 @@ theorem at_root (hd : ∀ y, G.degree y ≤ 13) (hc : Erdos151.Order67.highCount
       (∑ y ∈ univ.filter (Bare G v), Band.price (paidRate G A L v) (bareDegree G y)) +
       Int.ofNat ((paidRate G A L v).q.clipped * TwentyFive.lowSlack G v) ≤
       TwentyFive.charge L R (flag A v) (G.degree v) (bareDegree G v) (highBareContacts G v) (rates K) +
-      (Int.ofNat (credit L * (4 * m v)) - saving L (paidRate G A L v) (G.degree v) (bareDegree G v)) +
+      (Int.ofNat (credit L * m v) - saving L (paidRate G A L v) (G.degree v) (bareDegree G v)) +
       Int.ofNat (beta G A R v * (4*(67-K-(bareDegree G v-highBareContacts G v)))) +
       (∑ y ∈ univ.filter (Bare G v), Band.rateOwed L (flag A v) (paidRate G A L v)
         (bareDegree G v) (bareDegree G y) (highBareContacts G y)) +

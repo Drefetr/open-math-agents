@@ -35,7 +35,7 @@ theorem correction (v : Fin 67)
     let ell := (rates K).raw d b t
     L.mu * Band.rawCorrection G X v + Int.ofNat r*(p.upperX-p.q.upperH) ≤
       p.q.raw*((rawSupply G X v : Int)-ell) + coverChange L p b t +
-        Int.ofNat (credit L * (4 * m v)) - saving L p d b := by
+        Int.ofNat (credit L * m v) - saving L p d b := by
   intro d b t r p ell
   have use := pay K L p d b t (m v) (rawSupply G X v) fee (C.raw v) (at_ten G X A L C hA v)
   have ch := changeAt_le L p b (heavy_count_le G v)

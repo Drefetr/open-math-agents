@@ -48,7 +48,7 @@ theorem pay {rho : Nat} {m : Fin 67 → Nat} {extra boost : Boost}
       Int.ofNat (lowReserve G X p rho v) ≤
       (p.q.raw : Int)*((rawSupply G X v : Int)-ell) +
         (p.q.clipped : Int)*((clipped G X v : Int)-ell-debit G v) +
-        Int.ofNat (credit L * (4*m v)) + Int.ofNat (rho * outgoing G v) := by
+        Int.ofNat (credit L * m v) + Int.ofNat (rho * outgoing G v) := by
   intro d b t ell
   change d ≤ 13 at hd
   by_cases hi : 9 ≤ b

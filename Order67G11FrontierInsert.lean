@@ -18,12 +18,46 @@ def missedHeavy (G : SimpleGraph (Fin 67)) (x z : Fin 67) : Prop :=
 def bad (G : SimpleGraph (Fin 67)) (x z : Fin 67) : Prop :=
   G.degree x = bareDegree G x ∧ G.degree x = 10 ∧ missedHeavy G x z
 
+noncomputable def missedEleven (G : SimpleGraph (Fin 67)) (x : Fin 67) : Nat :=
+  (univ.filter fun z => missedHeavy G x z ∧ bareDegree G z = 11).card
+
+noncomputable def missedTwelve (G : SimpleGraph (Fin 67)) (x : Fin 67) : Nat :=
+  (univ.filter fun z => missedHeavy G x z ∧ bareDegree G z = 12).card
+
+theorem missedHeavy_bare_le_twelve (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13) {x z : Fin 67} (hz : missedHeavy G x z) :
+    bareDegree G z ≤ 12 := by
+  obtain ⟨hout,_,none⟩ := hz
+  obtain ⟨_,zx,xz⟩ := mem_filter.mp hout
+  obtain ⟨F,hF,safe,keep,new,adj⟩ := add_bare_edge_with_adjacencies h4 zx.symm xz none
+  have capF (U) (h : Safe F U) := cap U (safe U h)
+  have room : G.degree z + 1 ≤ 13 := by
+    have dz : F.degree z ≤ 13 := by
+      simpa using capF _ (Erdos151.Pack_Clique151Pivot_good_neighborhood F hF z)
+    have eq : F.neighborFinset z = insert x (G.neighborFinset z) := by
+      ext u
+      simp [adj,zx,or_comm]
+    rw [← F.card_neighborFinset_eq_degree,eq,card_insert_of_notMem
+      (fun h => xz ((G.mem_neighborFinset _ _).mp h).symm),G.card_neighborFinset_eq_degree] at dz
+    exact dz
+  have := Generalisation12.Luna.original_partition G z
+  omega
+
 namespace Debit
 noncomputable def external (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
   univ.filter (missedHeavy G x)
 
 noncomputable def account (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
   (∑ v ∈ outsiderSet G x, contactLambda2 G x v) + 4*(external G x).card
+
+noncomputable def weight (G : SimpleGraph (Fin 67)) (x z : Fin 67) : Nat :=
+  if missedHeavy G x z then 2 * (bareDegree G z - 10) else 0
+
+noncomputable def weightedExternal (G : SimpleGraph (Fin 67)) (x : Fin 67) : Nat :=
+  ∑ z, weight G x z
+
+noncomputable def weightedAccount (G : SimpleGraph (Fin 67)) (x : Fin 67) : Nat :=
+  (∑ v ∈ outsiderSet G x, contactLambda2 G x v) + weightedExternal G x
 
 private theorem transfer
     (out : outsiderSet F x ⊆ outsiderSet G x)
@@ -214,6 +248,199 @@ theorem ten_missed (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → U.card ≤ 1
   push Not at all
   obtain ⟨v,hv,w⟩ := all
   exact ten_step h4 cap pure d (mem_filter.mp hv).1 (fun ⟨y,xy,vy⟩ => w y xy vy)
+
+private theorem insert_spoke_weighted (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (hz : z ∈ outsiderSet G x)
+    (none : ¬ ∃ y, G.Adj x y ∧ G.Adj z y) :
+    ∃ F : SimpleGraph (Fin 67), F.CliqueFree 4 ∧
+      (∀ U, Safe F U → U.card ≤ 13) ∧
+      F.degree x = bareDegree F x ∧ F.degree x = G.degree x + 1 ∧
+      weightedAccount F x ≤ weightedAccount G x + 20 := by
+  obtain ⟨_,zx,xz⟩ := mem_filter.mp hz
+  obtain ⟨F,hF,safe,keep,new,adj⟩ := add_bare_edge_with_adjacencies h4 zx.symm xz none
+  have sub : G ≤ F := fun a b h => (adj a b).mpr (Or.inl h)
+  have capF (U) (h : Safe F U) := cap U (safe U h)
+  have nbr : F.neighborFinset x = insert z (G.neighborFinset x) := by
+    ext u
+    simp [adj,zx.symm,or_comm]
+  have deg : F.degree x = G.degree x + 1 := by
+    rw [← F.card_neighborFinset_eq_degree,nbr,card_insert_of_notMem
+      (fun h => xz ((G.mem_neighborFinset _ _).mp h)),G.card_neighborFinset_eq_degree]
+  have fp : F.degree x = bareDegree F x := by
+    rw [bareDegree_eq_neighborFilter,← F.card_neighborFinset_eq_degree]
+    congr 1
+    symm
+    apply filter_eq_self.mpr
+    intro u hu
+    rw [nbr] at hu
+    exact (mem_insert.mp hu).elim (fun eq => eq.symm ▸ new) (fun h => keep _ _ (spoke pure h))
+  refine ⟨F,hF,capF,fp,deg,?_⟩
+  have out : outsiderSet F x ⊆ outsiderSet G x := by
+    intro v hv
+    obtain ⟨mem,vx,no⟩ := mem_filter.mp hv
+    exact mem_filter.mpr ⟨mem,vx,fun e => no (sub e)⟩
+  have gone : z ∉ outsiderSet F x := fun h => (mem_filter.mp h).2.2 new.1
+  have back (v) (hv : v ∈ outsiderSet F x) (a) (e : Bare F v a) : Bare G v a := by
+    have vx := (mem_filter.mp hv).2.1
+    have vz : v ≠ z := by rintro rfl; exact gone hv
+    have old := (adj v a).mp e.1
+    refine ⟨old.resolve_right (fun h => h.elim (fun p => vx p.1) (fun p => vz p.1)),?_⟩
+    rintro ⟨w,p,q⟩
+    exact e.2 ⟨w,sub p,sub q⟩
+  have pay := transfer out back nbr fp
+  have mono (v) : weight F x v ≤ weight G x v := by
+    unfold weight
+    by_cases hm : missedHeavy F x v
+    · have houtF := hm.1
+      have hiF := hm.2.1
+      have houtG := out houtF
+      have bm : bareDegree F v ≤ bareDegree G v := by
+        apply card_le_card
+        intro u hu
+        exact mem_filter.mpr ⟨mem_univ _,back v houtF u (mem_filter.mp hu).2⟩
+      have hG : missedHeavy G x v := by
+        refine ⟨houtG,?_,?_⟩
+        · exact (show 11 ≤ bareDegree G v by omega)
+        · rintro ⟨y,xy,vy⟩
+          exact hm.2.2 ⟨y,sub xy,sub vy⟩
+      simp only [hm,hG,if_true]
+      omega
+    · simp [hm]
+  have ext_le : weightedExternal F x ≤ weightedExternal G x := by
+    unfold weightedExternal
+    exact sum_le_sum fun v _ => mono v
+  by_cases heavy : missedHeavy G x z
+  · have bG11 := heavy.2.1
+    have bG12 := missedHeavy_bare_le_twelve h4 cap heavy
+    have hFgone : weight F x z = 0 := by
+      have hnot : ¬ missedHeavy F x z := fun h => gone h.1
+      simp [weight,hnot]
+    have hset : (univ : Finset (Fin 67)) = insert z (univ.erase z) := by ext u; simp
+    have hsumG : weightedExternal G x =
+        weight G x z + ∑ u ∈ univ.erase z, weight G x u := by
+      unfold weightedExternal
+      conv_lhs => rw [hset]
+      rw [sum_insert (by simp)]
+    have hsumF : weightedExternal F x =
+        ∑ u ∈ univ.erase z, weight F x u := by
+      unfold weightedExternal
+      conv_lhs => rw [hset]
+      rw [sum_insert (by simp),hFgone,zero_add]
+    have hsum_le : (∑ u ∈ univ.erase z, weight F x u) ≤
+        ∑ u ∈ univ.erase z, weight G x u :=
+      sum_le_sum fun u _ => mono u
+    have ext_add : weightedExternal F x + weight G x z ≤ weightedExternal G x := by
+      omega
+    have bweight : weight G x z = 2 * (bareDegree G z - 10) := by
+      simp [weight,heavy]
+    have hident : 2 * bareDegree G z = 20 + weight G x z := by
+      rw [bweight]
+      omega
+    unfold weightedAccount
+    omega
+  · have b10 : bareDegree G z ≤ 10 := by
+      by_contra! big
+      exact heavy ⟨hz,by omega,none⟩
+    have hpay : (∑ v ∈ outsiderSet F x, contactLambda2 F x v) ≤
+        (∑ v ∈ outsiderSet G x, contactLambda2 G x v) + 2 * bareDegree G z := pay
+    unfold weightedAccount
+    omega
+
+theorem weighted_twelve_account (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 12) :
+    164 ≤ weightedAccount G x := by
+  by_cases dom : ∀ z ∈ outsiderSet G x, ∃ y, G.Adj x y ∧ G.Adj z y
+  · have hc := twelve_dominated h4 cap pure d dom
+    unfold weightedAccount
+    omega
+  obtain ⟨z,bad⟩ := not_forall.mp dom
+  obtain ⟨hz,none⟩ := Classical.not_imp.mp bad
+  obtain ⟨F,hF,capF,fp,deg,pay⟩ := insert_spoke_weighted h4 cap pure hz none
+  have lb := strongContactFloor_le_lambdaSum F x hF capF
+  rw [cover_outsiders_eq_outsiderSet,← fp,deg,d] at lb
+  change 186 ≤ _ at lb
+  have lower : 186 ≤ weightedAccount F x := by
+    unfold weightedAccount
+    omega
+  omega
+
+theorem weighted_eleven_account (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 11) :
+    144 ≤ weightedAccount G x := by
+  by_cases near : Ten.Near G x
+  · have h := Ten.eleven_near h4 cap near pure d
+    unfold weightedAccount
+    omega
+  unfold Ten.Near at near
+  obtain ⟨z,bad⟩ := not_forall.mp near
+  obtain ⟨_,bad⟩ := Classical.not_imp.mp bad
+  obtain ⟨ne,bad⟩ := Classical.not_imp.mp bad
+  obtain ⟨no,none⟩ := Classical.not_imp.mp bad
+  have hz : z ∈ outsiderSet G x := mem_filter.mpr ⟨mem_univ _,ne.symm,no⟩
+  obtain ⟨F,hF,capF,fp,deg,pay⟩ := insert_spoke_weighted h4 cap pure hz none
+  have lower := weighted_twelve_account hF capF fp (by omega)
+  omega
+
+theorem weighted_ten_raw (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 10) :
+    124 ≤ weightedAccount G x := by
+  by_cases all : ∀ v ∈ Z G x, ∃ y, G.Adj x y ∧ G.Adj v y
+  · have pos (v) (hv : v ∈ Z G x) : 1 ≤ Ten.a G x v := by
+      obtain ⟨y,xy,vy⟩ := all v hv
+      exact card_pos.mpr ⟨y,mem_filter.mpr ⟨(G.mem_neighborFinset _ _).mpr xy,vy.symm⟩⟩
+    have h := Ten.Root.contact_gain ⟨h4,cap,pure,d,pos⟩
+    unfold weightedAccount
+    omega
+  push Not at all
+  obtain ⟨v,hv,w⟩ := all
+  obtain ⟨F,hF,capF,fp,deg,pay⟩ := insert_spoke_weighted h4 cap pure
+    (mem_filter.mp hv).1 (fun ⟨y,xy,vy⟩ => w y xy vy)
+  have lower := weighted_eleven_account hF capF fp (by omega)
+  omega
+
+theorem weightedExternal_eq_counts (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13) :
+    weightedExternal G x = 2 * missedEleven G x + 4 * missedTwelve G x := by
+  have hle : ∀ z, missedHeavy G x z → bareDegree G z ≤ 12 :=
+    fun z hz => missedHeavy_bare_le_twelve h4 cap hz
+  have term (z : Fin 67) :
+      weight G x z =
+        (if missedHeavy G x z ∧ bareDegree G z = 11 then 2 else 0) +
+        (if missedHeavy G x z ∧ bareDegree G z = 12 then 4 else 0) := by
+    unfold weight
+    by_cases hm : missedHeavy G x z
+    · have hi := hm.2.1
+      have hup := hle z hm
+      have hb : bareDegree G z = 11 ∨ bareDegree G z = 12 := by omega
+      rcases hb with hb | hb <;> simp [hm,hb]
+    · simp [hm]
+  calc
+    weightedExternal G x = ∑ z, weight G x z := rfl
+    _ = ∑ z, ((if missedHeavy G x z ∧ bareDegree G z = 11 then 2 else 0) +
+          (if missedHeavy G x z ∧ bareDegree G z = 12 then 4 else 0)) :=
+        sum_congr rfl fun z _ => term z
+    _ = (∑ z, if missedHeavy G x z ∧ bareDegree G z = 11 then 2 else 0) +
+          (∑ z, if missedHeavy G x z ∧ bareDegree G z = 12 then 4 else 0) :=
+        sum_add_distrib
+    _ = 2 * missedEleven G x + 4 * missedTwelve G x := by
+        unfold missedEleven missedTwelve
+        simp only [← sum_filter,sum_const,smul_eq_mul]
+        omega
+
+theorem ten_missed_weighted (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 10) :
+    124 ≤ (∑ v ∈ outsiderSet G x, contactLambda2 G x v) +
+      2 * missedEleven G x + 4 * missedTwelve G x := by
+  have base := weighted_ten_raw h4 cap pure d
+  have sumeq := weightedExternal_eq_counts (G:=G) (x:=x) h4 cap
+  unfold weightedAccount at base
+  rw [sumeq] at base
+  omega
 
 theorem credit (pure : G.degree x = bareDegree G x) :
     4 * (univ.filter (missedHeavy G x)).card ≤ clipSlack G x := by
