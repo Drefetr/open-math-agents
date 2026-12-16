@@ -74,6 +74,10 @@ open Erdos151.Order67
 #check transversal_of_at_most_twenty_four_high
 #check safe_fourteen_of_at_most_twenty_six_high_three_heavy
 #check transversal_of_at_most_twenty_six_high_three_heavy
+#check safe_fourteen_of_at_most_twenty_six_high_four_heavy
+#check transversal_of_at_most_twenty_six_high_four_heavy
+#check G11.Quad.exclude26
+#check G11.Quad.all_checks
 #check G11.Triple.exclude26
 #check G11.Triple.coverage
 #check G11.Triple.colour_coverage
@@ -370,6 +374,10 @@ open Erdos151.Order67
 #print axioms transversal_of_at_most_twenty_four_high
 #print axioms safe_fourteen_of_at_most_twenty_six_high_three_heavy
 #print axioms transversal_of_at_most_twenty_six_high_three_heavy
+#print axioms safe_fourteen_of_at_most_twenty_six_high_four_heavy
+#print axioms transversal_of_at_most_twenty_six_high_four_heavy
+#print axioms G11.Quad.exclude26
+#print axioms G11.Quad.all_checks
 #print axioms G11.Triple.exclude26
 #print axioms G11.Triple.coverage
 #print axioms G11.Triple.colour_coverage

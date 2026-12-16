@@ -19,10 +19,10 @@ def bad (G : SimpleGraph (Fin 67)) (x z : Fin 67) : Prop :=
   G.degree x = bareDegree G x ∧ G.degree x = 10 ∧ missedHeavy G x z
 
 namespace Debit
-private noncomputable def external (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
+noncomputable def external (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
   univ.filter (missedHeavy G x)
 
-private noncomputable def account (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
+noncomputable def account (G : SimpleGraph (Fin 67)) (x : Fin 67) :=
   (∑ v ∈ outsiderSet G x, contactLambda2 G x v) + 4*(external G x).card
 
 private theorem transfer
@@ -55,7 +55,7 @@ private theorem transfer
   exact total.trans (Nat.add_le_add (sum_le_sum_of_subset out)
     (Nat.mul_le_mul_left _ (card_le_card (filter_subset_filter _ (subset_univ _)))))
 
-private theorem insert_spoke (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → U.card ≤ 13)
+theorem insert_spoke (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → U.card ≤ 13)
     (pure : G.degree x = bareDegree G x) (hz : z ∈ outsiderSet G x)
     (none : ¬ ∃ y, G.Adj x y ∧ G.Adj z y) :
     ∃ F : SimpleGraph (Fin 67), F.CliqueFree 4 ∧ (∀ U, Safe F U → U.card ≤ 13) ∧
@@ -177,7 +177,7 @@ private theorem twelve_account (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → 
   obtain ⟨hz,none⟩ := Classical.not_imp.mp bad
   exact le_trans (by decide : 164 ≤ 166) (twelve_step h4 cap pure d hz none)
 
-private theorem eleven_account (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → U.card ≤ 13)
+theorem eleven_account (h4 : G.CliqueFree 4) (cap : ∀ U, Safe G U → U.card ≤ 13)
     (pure : G.degree x = bareDegree G x) (d : G.degree x = 11) :
     144 ≤ account G x := by
   by_cases near : Ten.Near G x

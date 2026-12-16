@@ -8,6 +8,7 @@ The graph in each statement is a K₄-free simple graph on 67 vertices. Every ro
 |---|---|---|
 | H ≤ 26 | X ≤ 1 | [One heavy vertex](Order67G11Frontier.lean) |
 | H ≤ 26 | X ≤ 2 | [Two heavy vertices](Order67G11Double.lean) |
+| H ≤ 26 | X ≤ 4 | [Four heavy vertices](Order67G11Quad.lean) |
 | H ≤ 29 | Every vertex satisfies d(v) + b(v) ≤ 21 | [Width bound](Order67G11Frontier.lean) |
 | H ≤ 29 | Every independent set in any one neighbourhood has size at most ten | [Local independence](Order67G11Frontier.lean) |
 | H ≤ 29 | The graph has ordinary independence number at most ten | [Independence number](Order67G11Frontier.lean) |
@@ -17,6 +18,10 @@ The graph in each statement is a K₄-free simple graph on 67 vertices. Every ro
 In a counterexample all neighbourhoods are safe, so d ≤ 13. For each vertex, all its bare neighbours together with an independent set in its marked link form an ordinary independent set. Under the local independence hypothesis this gives b + k ≤ 10, where k is the maximum size in that link. The [profile bound](Order67G11FrontierContact.lean) then gives d + b ≤ 21. Global independence at most ten implies the local hypothesis directly.
 
 Under the width bound there are no heavy vertices. A single [local scan at 29](Order67G11FrontierRank.lean) applies at 26, 27, 28 and 29 highs by [monotonicity](Order67G11FrontierMono.lean). The final population calculation uses the actual number of highs. Both the colourable and noncolourable cases have strictly negative upper bounds. The closest scaled value to zero is −33 in the colourable case.
+
+## Four heavy vertices
+
+The four-heavy certificate keeps eight regions and refits the small-core and the `M0`, `N0` and `L0` offers, leaving the existing `E0` and `COL0` bounds unchanged. All eight regions remain strictly negative; the largest value is `-3781912`. The endpoint is [Order67G11Quad.lean](Order67G11Quad.lean), with replay `python -B Order67G11QuadVerify.py`.
 
 ## Paying for two heavy vertices
 
