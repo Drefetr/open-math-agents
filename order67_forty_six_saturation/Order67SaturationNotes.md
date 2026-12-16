@@ -61,3 +61,7 @@ The full exclusion of `m=94` is not established. Remaining cases:
 Missing structural input: a direct saturation argument forcing loss tightness
 (or counting marked contacts/non-minimal slack), plus the one-shrunk-low
 analogue at `z=1`.
+
+## 4. Order-16 Ramsey graph check (private groups)
+
+The order-16 catalogue r36_16.g6 (2576 graphs, SHA-256 F362712FDC07D419AF1F090754330287973018DE58D2A18766776CF167AE589B) was checked with check_order16.go. Single compatible private groups have maximum size 5: r=5 occurs on 70 graphs, while r=6 and r=7 are impossible on all 2576 graphs. Compatibility of two size-5 groups (including a repeated pattern) fails on all 2576 graphs (check_order16_compat.go, r1=5,r2=5: zero graphs with a compatible pair or self-compatible pattern). Thus order-16 permits isolated size-5 private groups, but never two compatible size-5 groups.
