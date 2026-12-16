@@ -9,6 +9,7 @@ The graph in each statement is a K₄-free simple graph on 67 vertices. Every ro
 | H ≤ 26 | X ≤ 1 | [One heavy vertex](Order67G11Frontier.lean) |
 | H ≤ 26 | X ≤ 2 | [Two heavy vertices](Order67G11Double.lean) |
 | H ≤ 26 | X ≤ 4 | [Four heavy vertices](Order67G11Quad.lean) |
+| H ≤ 26 | X ≤ 5 | [Five heavy vertices](Order67G11Quint.lean) |
 | H ≤ 29 | Every vertex satisfies d(v) + b(v) ≤ 21 | [Width bound](Order67G11Frontier.lean) |
 | H ≤ 29 | Every independent set in any one neighbourhood has size at most ten | [Local independence](Order67G11Frontier.lean) |
 | H ≤ 29 | The graph has ordinary independence number at most ten | [Independence number](Order67G11Frontier.lean) |
@@ -22,6 +23,10 @@ Under the width bound there are no heavy vertices. A single [local scan at 29](O
 ## Four heavy vertices
 
 The four-heavy certificate keeps eight regions and refits the small-core and the `M0`, `N0` and `L0` offers, leaving the existing `E0` and `COL0` bounds unchanged. All eight regions remain strictly negative; the largest value is `-3781912`. The endpoint is [Order67G11Quad.lean](Order67G11Quad.lean), with replay `python -B Order67G11QuadVerify.py`.
+
+## Five heavy vertices
+
+The five-heavy certificate keeps ten regions, including the unchanged-interface `E0` and second `N0` regions and refitted `Small5`, `M0`, `N0`, `L0` and `COL0` offers. All ten regions are strictly negative; the largest value is `-6526851`. The endpoint is [Order67G11Quint.lean](Order67G11Quint.lean), with replay `python -B Order67G11QuintVerify.py`.
 
 ## Paying for two heavy vertices
 
