@@ -1,4 +1,4 @@
-# Excluding 83 internal low edges at 46 highs
+# Excluding 83 cross edges at 94 internal low edges
 
 ## Result
 
