@@ -18,7 +18,11 @@
 #include <unordered_map>
 #include <vector>
 using namespace std;
-using U=uint64_t;
+using U=__uint128_t;
+ostream& operator<<(ostream& out,U value){
+    if(value>=10)out<<value/10;
+    return out<<int(value%10);
+}
 static constexpr int NMAX=12;
 int n, adj[NMAX], head[NMAX], chosen[NMAX], budget;
 struct Triangle {int a,b,c;};
@@ -161,7 +165,7 @@ bool overload(int limit,vector<int>& forced){
 using Sig=uint64_t;
 static unordered_set<Sig> good8sig, good9sig, good8seq, good9seq;
 static unordered_map<Sig,int> good9maxEdges;
-static uint64_t bloomSeq[1024];
+static uint64_t bloomSeq[65536];
 static inline void bloomAdd(Sig x){
     uint64_t h=x*11400714819323198485ULL;
     bloomSeq[(h)&65535] |= 1ULL<<((h>>16)&63);
@@ -303,7 +307,7 @@ int main(int argc,char**argv){
             int deg[NMAX];
             int e=0;
             for(int i=0;i<n;i++){deg[i]=sizeOf(adj[i]);e+=deg[i];}
-            e/=2;
+            e/=2; if(*max_element(deg,deg+n)>9){filtered++;continue;}
             // Cheap test first: sorted internal degree sequence. Only when it
             // passes do we compute the full neighbourhood invariant.
             int opt8=0,opt9=0,q8=0,q9=0; bool ok=true; int Mval[NMAX]={};
@@ -360,7 +364,7 @@ int main(int argc,char**argv){
                     bool bad=false;
                     for(int i=0;i<12&&!bad;i++)for(int j=i+1;j<12&&!bad;j++)if(edge(i,j)){
                         bool hi=(H>>i&1),hj=(H>>j&1);
-                        int cap=(hi&&hj)?5:((!hi&&!hj)?3:4);
+                        int cap=(hi&&hj)?5:4;
                         if(sizeOf(adj[i]&adj[j])>cap)bad=true;
                     }
                     for(int i=0;i<12&&!bad;i++)if(H>>i&1){
@@ -380,7 +384,7 @@ int main(int argc,char**argv){
         if(orient(-1,30000)){plain++;continue;}
         if(n>=11){
             if(overload(3000,forced)){over++;continue;}
-            if(__builtin_popcountll(code)<=30){
+            if((__builtin_popcountll(code)+__builtin_popcountll(code>>64))<=30){
                 if(orient(-1,1000000)){plain++;continue;}
                 if(overload(300000,forced)){over++;continue;}
             }
