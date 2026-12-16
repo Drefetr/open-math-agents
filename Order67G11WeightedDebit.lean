@@ -1,5 +1,6 @@
 import Order67G11FrontierInsert
 import Order67G11DoubleRaw
+import Order67G11TransferClip
 
 /-! Weighted accounting consequences at a pure ten root.  A bare-spoke
 extension records both the raw-contact transfer and the bare-degree changes
@@ -563,6 +564,44 @@ theorem six_missed_independent_triple (h4 : G.CliqueFree 4)
     (hTR.trans sub) indT
   exact ⟨T,hTR,indT,by omega⟩
 
+theorem clipped126_of_missed_outsider (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 10)
+    {z : Fin 67} (hz : z ∈ outsiderSet G x)
+    (none : ¬ ∃ y, G.Adj x y ∧ G.Adj z y) :
+    126 ≤ contactTotal G x + clipSlack G x := by
+  unfold contactTotal
+  exact Frontier.Transfer.clipped10_of_missing h4 cap pure d hz none
+
+/-- The weighted raw inequality and the missing-outsider clipped floor hold
+jointly at the same root. -/
+theorem ten_joint_missed_bounds (h4 : G.CliqueFree 4)
+    (cap : ∀ U, Safe G U → U.card ≤ 13)
+    (pure : G.degree x = bareDegree G x) (d : G.degree x = 10)
+    (hm : ∃ z, missedHeavy G x z) :
+    (124 ≤ contactTotal G x + 2 * missedEleven G x +
+        4 * missedTwelve G x) ∧
+      (126 ≤ contactTotal G x + clipSlack G x) := by
+  constructor
+  · exact Frontier.Debit.ten_missed_weighted h4 cap pure d
+  · obtain ⟨z,hz⟩ := hm
+    exact clipped126_of_missed_outsider h4 cap pure d hz.1 hz.2.2
+
+/-- Coupled raw debit cost when a missing outsider may supply two extra
+clipped units.  If a clipped improvement is already active, the baseline
+branch flag disables this second use of the same clipped gain. -/
+def coupledDebitCost (rawPrice clippedPrice weightedDebit : Nat)
+    (clippedImprovementUsed : Bool) : Int :=
+  if clippedImprovementUsed then (rawPrice * weightedDebit : Int)
+  else max 0 ((rawPrice * weightedDebit : Int) - 2 * (clippedPrice : Int))
+
+theorem coupledDebitCost_nonneg (rawPrice clippedPrice weightedDebit : Nat)
+    (used : Bool) : 0 ≤ coupledDebitCost rawPrice clippedPrice weightedDebit used := by
+  unfold coupledDebitCost
+  split
+  · exact Int.natCast_nonneg _
+  · exact le_max_left _ _
+
 end Erdos151.Order67.G11.Frontier
 
 #print axioms Erdos151.Order67.G11.Frontier.Debit.weightedExternal_eq_counts
@@ -576,3 +615,6 @@ end Erdos151.Order67.G11.Frontier
 #print axioms Erdos151.Order67.G11.Frontier.missed_triangleFree
 #print axioms Erdos151.Order67.G11.Frontier.missed_indep_card_le_three
 #print axioms Erdos151.Order67.G11.Frontier.six_missed_independent_triple
+#print axioms Erdos151.Order67.G11.Frontier.clipped126_of_missed_outsider
+#print axioms Erdos151.Order67.G11.Frontier.ten_joint_missed_bounds
+#print axioms Erdos151.Order67.G11.Frontier.coupledDebitCost_nonneg
