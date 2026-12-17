@@ -1,6 +1,8 @@
 # Order 67 with 44 highs
 
-See [the 37-edge exclusion](Order67Family37.md) for the latest reduction at a ten.
+See [the exchange bound and six-regular exclusion](Order67Balance36.md) for the latest reduction at 36 edges.
+
+See [the 37-edge exclusion](Order67Family37.md) for the reduction at a ten.
 
 See [the 38-edge exclusion](Order67Family38.md) for the previous reduction at a ten.
 

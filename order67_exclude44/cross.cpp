@@ -139,6 +139,9 @@ bool jointSearch(int d,int two,int rem){
  }
  return false;
 }
+#ifdef SUPPORT36
+#include "support36.hpp"
+#endif
 int tested;
 bool feasible(){
  demand=twice=0;graphHeavy=0;
@@ -186,7 +189,12 @@ bool feasible(){
  if(++tested>(strong?200000:5000))return true;
  heavy=graphHeavy;
  memset(used,0,sizeof used);step=0;
- return jointSearch(demand,twice,charge);
+ if(!jointSearch(demand,twice,charge))return false;
+#ifdef SUPPORT36
+ return allSupport();
+#else
+ return true;
+#endif
 }
 bool assign(int i,int n0,int n1,int n2){
  if(i<0)return feasible();
@@ -236,6 +244,9 @@ int main(int argc,char**argv){
    for(int i=0;i<12;i++)assert(cin>>a[i]);
    if(exactStage)loadTriples();
    if(run(e,cap)!=3)continue;
+#ifdef SUPPORT36
+   buildSupport();
+#endif
    n++;
    if(cross(e,atoi(argv[4]))){
      cout<<e<<" "<<cap;for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";v++;

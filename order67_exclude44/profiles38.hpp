@@ -11,13 +11,15 @@ map<Sig,int> tops;
 void read38(const char* path){
  ifstream f(path);int n,t;
  while(f>>n){
-   Sig z{};assert(n<=7);
+   Sig z{};assert(n<=8);
    for(int i=0;i<n;i++)assert(f>>z[i]);
    assert(f>>t);tops[z]=t;
  }
  assert(tops.size()>20);
 #ifdef LOCAL38
  ifstream g("censusDomain.csv");
+#elif defined(FAMILY36)
+ ifstream g("domain37.csv");
 #elif defined(FAMILY37)
  ifstream g("domain38.csv");
 #else
@@ -32,7 +34,9 @@ void read38(const char* path){
 #endif
    assert(r>>D>>b>>c>>h>>B>>j>>k>>s>>t>>m);
    if(D!=10)continue;
-#ifdef FAMILY37
+#ifdef FAMILY36
+   if(choice=="heavy10"&&m==36)
+#elif defined(FAMILY37)
    if(choice=="heavy10"&&m==37)
 #else
    if(choice=="heavy10"&&m==38)
@@ -41,6 +45,8 @@ void read38(const char* path){
  }
 #ifdef LOCAL38
  assert(domain[38].size()==265);
+#elif defined(FAMILY36)
+ assert(domain[36].size()==336);
 #elif defined(FAMILY37)
  assert(domain[37].size()==184);
 #else

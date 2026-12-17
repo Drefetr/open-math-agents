@@ -5,6 +5,7 @@ from csv import reader
 from collections import defaultdict
 data=[tuple(map(int,r[1:])) for r in reader(open('domain37.csv')) if r[0]=='heavy10' and r[-1]=='36']
 assert len(data)==336
+assert max(40+r[7]-2*r[8] for r in data)==10
 need={(r[5],r[6],r[8]) for r in data}
 forced={int(r[0]):set(map(int,r[2:])) for r in map(str.split,open('tenEnds.txt')) if len(r)>1}
 best=defaultdict(lambda:-1)

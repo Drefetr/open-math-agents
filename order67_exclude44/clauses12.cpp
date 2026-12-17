@@ -35,6 +35,7 @@ void search(int s,int used){
    D[i]^=bit(j);D[j]^=bit(i);
  }
 }
+#ifndef COST36
 int main(){
  int m;
  while(cin>>m){
@@ -48,3 +49,4 @@ int main(){
    cout<<endl;
  }
 }
+#endif

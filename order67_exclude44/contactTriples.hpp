@@ -4,6 +4,9 @@ ifstream dat;
 using Sig3=array<int,3>;
 unordered_set<ll> triples[12][3];
 bool exactStage;
+#ifdef SUPPORT36
+vector<Sig3> whole[12][3];
+#endif
 ll encode3(Sig3 u){
  sort(u.begin(),u.end());return (ll(u[0])<<28)|(ll(u[1])<<14)|u[2];
 }
@@ -11,12 +14,18 @@ void loadTriples(){
  for(int i=0;i<12;i++){
    int b;assert(dat>>b&&b==a[i]);
    for(auto&v:triples[i])v.clear();
+#ifdef SUPPORT36
+   for(auto&v:whole[i])v.clear();
+#endif
  }
  int i,k;
  while(true){
    assert(dat>>i);if(i<0)break;
    assert(dat>>k);int c=8+k-pc(a[i]);assert(c==2||c==3);
    Sig3 z{};for(int j=0;j<c;j++)assert(dat>>z[j]);
+#ifdef SUPPORT36
+   whole[i][k].push_back(z);
+#endif
    for(int p=1;p<bit(c);p++){
      Sig3 u{};
      // 0 = isolate, 1 = star leaf, 2 = single-edge endpoint,
