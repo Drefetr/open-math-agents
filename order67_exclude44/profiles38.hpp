@@ -18,6 +18,8 @@ void read38(const char* path){
  assert(tops.size()>20);
 #ifdef LOCAL38
  ifstream g("censusDomain.csv");
+#elif defined(FAMILY37)
+ ifstream g("domain38.csv");
 #else
  ifstream g("syncDomain.csv");
 #endif
@@ -30,11 +32,17 @@ void read38(const char* path){
 #endif
    assert(r>>D>>b>>c>>h>>B>>j>>k>>s>>t>>m);
    if(D!=10)continue;
+#ifdef FAMILY37
+   if(choice=="heavy10"&&m==37)
+#else
    if(choice=="heavy10"&&m==38)
+#endif
      domain[m].push_back({40+s-2*t,b-10+j+k,c-j,h-1-k,j,k});
  }
 #ifdef LOCAL38
  assert(domain[38].size()==265);
+#elif defined(FAMILY37)
+ assert(domain[37].size()==184);
 #else
  assert(domain[38].size()==73);
 #endif

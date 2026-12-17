@@ -1,12 +1,24 @@
 #include "peel.hpp"
 int d,low; G a; vector<int> rows;
 long long stats[49][5];
+// Root at a lexicographically maximal degree-seven neighbourhood.
+array<int,7> rank37(int i){
+ array<int,7> z{};int j=0;
+ for(int h=a[i];h;h&=h-1){
+    int v=lo(h);z[j++]=8*pc(a[v])+pc(a[v]&a[i]);
+ }
+ sort(z.begin(),z.end());return z;
+}
 void finalGraph(int e){
  auto &s=stats[e];s[0]++;
  for(int i=0;i<12;i++){
    if(peel(a,a[i]))return;
    for(int h=a[i]&(bit(i)-1);h;h&=h-1)
      if(pc(a[i]&a[lo(h)])>5)return;
+ }
+ if(low==37){
+    auto best=rank37(11);
+    for(int i=0;i<11;i++)if(pc(a[i])==7&&rank37(i)>best)return;
  }
  s[1]++;
  Screen z{};z.budget=4000;
@@ -17,7 +29,7 @@ void finalGraph(int e){
  cout<<"\n";
 }
 void grow(int i,int e,int last){
- if(i==11){if(low!=38||e==38)finalGraph(e);return;}
+ if(i==11){if(low>=39||e==low)finalGraph(e);return;}
  int n=11-i;
  // remaining vertices have at most n*d incident edges in total
  if(e+n*d<low)return;
@@ -43,7 +55,7 @@ void grow(int i,int e,int last){
  }
 }
 int main(int argc,char**argv){
- assert(argc==2);low=atoi(argv[1]);assert(low>=38);
+ assert(argc==2);low=atoi(argv[1]);assert(low>=37);
  while(cin>>d){
    assert(d==7||d==8);a={};int sum=0;rows.clear();
    for(int i=0;i<d;i++){

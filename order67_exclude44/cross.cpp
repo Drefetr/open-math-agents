@@ -8,6 +8,29 @@ vector<int> pool[12];
 int hits[4096];
 int graphHeavy;
 bool strong;
+#ifdef FINISH37
+bool final37;
+int lightOnly;
+set<W::Sig> tied;
+void readTied(){
+ ifstream f("tied37.txt");int n;
+ while(f>>n){
+   W::Sig z{};assert(n>=3&&n<=7);
+   for(int i=0;i<n;i++)assert(f>>z[i]);
+   tied.insert(z);
+ }
+ assert(tied.size()>10);
+}
+bool canTie(int i){
+ W::Sig z{};int n=0;
+ for(int h=a[i];h;h&=h-1){
+   for(int p=a[lo(h)]&a[i];p;p&=p-1)z[n]+=1<<(4*pc(a[lo(p)]&a[i]));
+   n++;
+ }
+ sort(z.begin(),z.begin()+n);
+ return tied.count(z);
+}
+#endif
 map<Key,int> extra;
 int detail[4096][12];
 int typ[4096];
@@ -22,6 +45,13 @@ void readOwner(char* path){
 }
 int types(int m){
  int z=owner[m]&weightMask;
+#ifdef FINISH37
+ if(final37){
+   if(m&lightOnly)z&=1;
+   if(sum(m)>profileS-2)z&=3;
+   for(int k=0;k<3;k++)if(7+k-pc(m)<3||7+k-pc(m)>5)z&=~bit(k);
+ }
+#endif
  for(int p=m;p&&z;p&=p-1){
     int i=lo(p),slack=12-(w[i]!=0)-sum(a[i]);
     z&=bit(min(slack,2)+1)-1;
@@ -70,6 +100,19 @@ bool jointSearch(int d,int two,int rem){
       int k=lo(typ[m]);
       for(int r:selected)k+=lo(typ[r]);
       if(k>profileS||selected.size()>=10)continue;
+#ifdef FINISH37
+      if(final37){
+        int need[8]={};
+        for(int r:selected)need[typ[r]]++;
+        need[typ[m]]++;
+        for(int h=1;h<8;h++){
+           int num=0;
+           for(int t=h;t;t=(t-1)&h)num+=need[t];
+           if(num>((h&1?10-nHeavy:0)+(h&2?nHeavy-nTens:0)+(h&4?nTens:0)))good=false;
+        }
+        if(!good)continue;
+      }
+#endif
       for(int p=m;p;p&=p-1){
          int j=lo(p),count=1;
          for(int r:selected)count+=r>>j&1;
@@ -133,6 +176,13 @@ bool feasible(){
    }
    if(total<pc(a[x]))return false;
  }
+#ifdef FINISH37
+ lightOnly=0;
+ if(final37)for(int p=graphHeavy;p;p&=p-1){
+    int i=lo(p),slack=profileS-sum(a[i]);
+    if(slack==0||(slack==1&&!canTie(i)))lightOnly|=bit(i);
+ }
+#endif
  if(++tested>(strong?200000:5000))return true;
  heavy=graphHeavy;
  memset(used,0,sizeof used);step=0;
@@ -170,11 +220,17 @@ bool cross(int e,bool extremal){
 #ifdef FAMILY38
    W::setLimit38(profileS,charge);limitE=W::lim;
 #endif
+#ifdef FINISH37
+   final37=exactStage&&W::minT==20;
+#endif
    if(assign(11,x,y,z))return true;
  }
  return false;
 }
 int main(int argc,char**argv){
+#ifdef FINISH37
+ readTied();
+#endif
  assert(argc>=5&&argc<=7);exactStage=argc==7;if(exactStage)dat.open(argv[6]);strong=argc>=6;if(strong)readOwner(argv[5]);init(argv);budget=atoi(argv[3]);int e,cap,n=0,v=0;
  while(cin>>e>>cap){
    for(int i=0;i<12;i++)assert(cin>>a[i]);
