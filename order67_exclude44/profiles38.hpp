@@ -1,0 +1,55 @@
+// Included inside the degree assignment namespace.
+int lim,largestT[12],minT;
+void setLimit38(int s,int cost){
+#ifdef LOCAL38
+ lim=s+1;minT=0;
+#else
+ lim=s;minT=(40+s-cost)/2;
+#endif
+}
+map<Sig,int> tops;
+void read38(const char* path){
+ ifstream f(path);int n,t;
+ while(f>>n){
+   Sig z{};assert(n<=7);
+   for(int i=0;i<n;i++)assert(f>>z[i]);
+   assert(f>>t);tops[z]=t;
+ }
+ assert(tops.size()>20);
+#ifdef LOCAL38
+ ifstream g("censusDomain.csv");
+#else
+ ifstream g("syncDomain.csv");
+#endif
+ string l;getline(g,l);
+ while(getline(g,l)){
+   replace(l.begin(),l.end(),',',' ');stringstream r(l);int D,b,c,h,B,j,k,s,t,m;
+   string choice="heavy10";
+#ifndef LOCAL38
+   assert(r>>choice);
+#endif
+   assert(r>>D>>b>>c>>h>>B>>j>>k>>s>>t>>m);
+   if(D!=10)continue;
+   if(choice=="heavy10"&&m==38)
+     domain[m].push_back({40+s-2*t,b-10+j+k,c-j,h-1-k,j,k});
+ }
+#ifdef LOCAL38
+ assert(domain[38].size()==265);
+#else
+ assert(domain[38].size()==73);
+#endif
+}
+bool partial38(int i){
+ for(int p=a[i]|bit(i);p;p&=p-1){
+    int u=lo(p),s=wt(a[u]);
+    if(w[u]==2){
+       if(s>lim||(s==lim&&largestT[u]<minT))return false;
+    }else if(s>12-(w[u]!=0))return false;
+ }
+ for(int p=a[i]&~(bit(i)-1);p;p&=p-1){
+   int j=lo(p),d=pc(a[i]&a[j]);
+   if(d>=5&&w[i]<2&&w[j]<2)return false;
+   if(d>=4&&!w[i]&&!w[j])return false;
+ }
+ return true;
+}

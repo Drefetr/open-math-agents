@@ -94,6 +94,11 @@ int run(int e,int cap){
       w[j]=max(w[j],low);
    }
  }
+#ifdef FAMILY38
+ int required7=0;
+ for(int i=0;i<12;i++)required7+=req[i]&&pc(a[i])==7;
+ if(required7>4*cap)return 0;
+#endif
  memset(directState,0,sizeof directState);
  for(int m=1;m<=full;m++){
    if(pc(m)<3||pc(m)>7||pc(m)>cap+3||!tf(a,m))continue;
@@ -121,6 +126,9 @@ int run(int e,int cap){
    int best=-1,ms=0;
    for(auto [q,n0,n1,n2,j,k]:W::domain[e]){
      if(q>charge||pc(heavy)>n2||sum(full)>n1+2*n2)continue;
+#ifdef FAMILY38
+     if(2*required7-n2>4*q)continue;
+#endif
      if(!sizes(0,n0,n1,n2))continue;
      best=max(best,q);ms|=1|(j?2:0)|(k?4:0);
    }

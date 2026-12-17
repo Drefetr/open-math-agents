@@ -119,6 +119,9 @@ bool feasible(){
  for(int p=graphHeavy;p;p&=p-1){
    int x=lo(p),Y=full&~(a[x]|bit(x)),total=0;
    if(sum(a[x])>limitE)return false;
+#ifdef FAMILY38
+   if(sum(a[x])==limitE&&W::largestT[x]<W::minT)return false;
+#endif
    for(int q=Y;q;q&=q-1){
      int j=lo(q),r=a[j]&Y;
      if(pc(r)+outside[j]<3)return false;
@@ -164,6 +167,9 @@ bool cross(int e,bool extremal){
    charge=c;profileS=j+2*k;nHeavy=j+k;nTens=k;
    weightMask=1|(j?2:0)|(k?4:0);
    limitE=32+(y+2*z+2+profileS)/2-(extremal?e:26);
+#ifdef FAMILY38
+   W::setLimit38(profileS,charge);limitE=W::lim;
+#endif
    if(assign(11,x,y,z))return true;
  }
  return false;

@@ -17,7 +17,7 @@ void finalGraph(int e){
  cout<<"\n";
 }
 void grow(int i,int e,int last){
- if(i==11){finalGraph(e);return;}
+ if(i==11){if(low!=38||e==38)finalGraph(e);return;}
  int n=11-i;
  // remaining vertices have at most n*d incident edges in total
  if(e+n*d<low)return;
@@ -43,7 +43,7 @@ void grow(int i,int e,int last){
  }
 }
 int main(int argc,char**argv){
- assert(argc==2);low=atoi(argv[1]);assert(low>=39);
+ assert(argc==2);low=atoi(argv[1]);assert(low>=38);
  while(cin>>d){
    assert(d==7||d==8);a={};int sum=0;rows.clear();
    for(int i=0;i<d;i++){
