@@ -10,7 +10,7 @@ for a in L+list(links(10)):
             c=set(range(len(a)))-set(h)
             if any(a[i]&c for i in c):
                 z=sigrow(a,set(h))
-                if len(a)==10 and d<=7:top[z]=max(top.get(z,0),sum(map(len,a))//2)
+                if len(a)==10 and d<=(8 if sys.argv[2:]==["36"] else 7):top[z]=max(top.get(z,0),sum(map(len,a))//2)
                 t[z]=t.get(z,0)|1<<(len(a)-8)
 for z,m in sorted(t.items()):print(len(z),*z,m)
 if len(sys.argv)>1:

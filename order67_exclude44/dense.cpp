@@ -1,9 +1,9 @@
 #include "peel.hpp"
 int d,low; G a; vector<int> rows;
 long long stats[49][5];
-// Root at a lexicographically maximal degree-seven neighbourhood.
-array<int,7> rank37(int i){
- array<int,7> z{};int j=0;
+// Root at a lexicographically maximal maximum-degree neighbourhood.
+array<int,8> rank37(int i){
+ array<int,8> z{};int j=0;
  for(int h=a[i];h;h&=h-1){
     int v=lo(h);z[j++]=8*pc(a[v])+pc(a[v]&a[i]);
  }
@@ -16,9 +16,9 @@ void finalGraph(int e){
    for(int h=a[i]&(bit(i)-1);h;h&=h-1)
      if(pc(a[i]&a[lo(h)])>5)return;
  }
- if(low==37){
+ if(low<=37){
     auto best=rank37(11);
-    for(int i=0;i<11;i++)if(pc(a[i])==7&&rank37(i)>best)return;
+    for(int i=0;i<11;i++)if(pc(a[i])==d&&rank37(i)>best)return;
  }
  s[1]++;
  Screen z{};z.budget=4000;
@@ -33,6 +33,8 @@ void grow(int i,int e,int last){
  int n=11-i;
  // remaining vertices have at most n*d incident edges in total
  if(e+n*d<low)return;
+ if(low==36&&d==6)
+   for(int j=0;j<i;j++)if(pc(a[j])+n<6)return;
  int avail=0;
  for(int j=0;j<i;j++)if(pc(a[j])<d)avail|=bit(j);
  int minrow=(low-e-n*(n-1)/2+n-1)/n-(i-d);
@@ -40,6 +42,14 @@ void grow(int i,int e,int last){
    int b=rows[r],k=pc(b);
    if(k<minrow)break;
    if(b&~avail)continue;
+   if(low==36){
+     // Among equal columns so far, take the higher bit first.
+     bool skip=false;
+     for(int q=b;q&&!skip;q&=q-1)
+       for(int v=lo(q)+1;v<d;v++)
+         if(!(b&bit(v))&&a[v]==a[lo(q)]){skip=true;break;}
+     if(skip)continue;
+   }
    int opts=avail&~(bit(d)-1);
    for(int p=opts;p;p&=p-1)if(!indep(a,b&a[lo(p)]))opts^=p&-p;
    for(int p=opts;;p=(p-1)&opts){
@@ -55,9 +65,9 @@ void grow(int i,int e,int last){
  }
 }
 int main(int argc,char**argv){
- assert(argc==2);low=atoi(argv[1]);assert(low>=37);
+ assert(argc==2);low=atoi(argv[1]);assert(low>=36);
  while(cin>>d){
-   assert(d==7||d==8);a={};int sum=0;rows.clear();
+   assert((low==36&&d==6)||d==7||d==8);a={};int sum=0;rows.clear();
    for(int i=0;i<d;i++){
      assert(cin>>a[i]);sum+=pc(a[i]);a[i]|=bit(11);
    }
