@@ -71,3 +71,38 @@ Run in order67_exclude44 alongside the prior proof directories and their catalog
     bash replay37.sh --short
 
 The checkpoints candidates37.txt, last37.txt and unresolved37.txt contain respectively 9,106, eight and one records before the subsequent tests. Each gives e, a charge cap and twelve adjacency masks. The final output is empty. The two hash manifests bind the stages. This is a computer-assisted reduction dependent on the earlier catalogues. The new reasoning and computations have not been formalised in Lean.
+
+## Next boundary at 36 edges
+
+There are 336 maximum-s profiles at 36. For **195 of them** the residual has maximum degree at most seven. The other 141 have t = 20. Even in these profiles a degree-eight vertex faces additional restrictions.
+
+### Two light common neighbours
+
+Let v and x be nonadjacent tens with exactly two common neighbours u,w, both eights and adjacent. Write dᵥ(u) for the degree of u in the link at v. In the link at u, the positions v,x are nonadjacent and their unique common neighbour is w. The seven eight-links give 160 ordered pairs of this form. In every case
+
+    dᵥ(u) + dₓ(u) ≤ 6.
+
+The same bound holds at w. Suppose both ten-links have at least 19 edges. Test the potential light positions in each using the previous codegree-five and rooted codegree-four endpoint tests. For ordered edges between two potentially light positions, the catalogue gives the following counts.
+
+| Link edges | Degree sum 6 | Degree sum 7 | Degree sum 8 |
+|---|---:|---:|---:|
+| 19 | 2 | 34 | 80 |
+| 20 | 0 | 0 | 40 |
+
+Adding the two upper bounds gives at most twelve. Each link therefore has degree sum exactly six on the common edge. Both positions then have degree three in both links.
+
+Apply the [endpoint obstruction](Order67Census.md) to the edge vu. When matching the three shared positions between the links at v and u, **the position w must match itself**. The other two positions may be permuted. For each of the two ordered degree-sum-six possibilities and the 32 ordered pairs in the eight-links with degrees (3,3), test both permitted matchings of the shared positions against the two families of projected spoke colourings. In all 64 cases no matching supports an obstruction. For any colouring after deleting v,u, some pair of spoke strings lacks a common zero or a common one, and the edge vu can receive the missing colour. This contradicts criticality. In particular, the two ten-links cannot both have at least 19 edges.
+
+There is a stronger one-sided observation when tᵥ = 20. Both light endpoints must have degree four in that link. Thus both have degree two in the link at x. An adjacent pair of degree-two positions occurs only in ten-links with at most 16 edges, by the same catalogue.
+
+### Application at 36
+
+Let v again be the chosen pivot and suppose x has residual degree eight. It is a ten and the two common neighbours are its adjacent contacts. The degree bound from the preceding proof forces t ≥ 19. If t = 19, R has weight 8 + s. The three nonneighbours of x in R weigh at most six together, so its internal neighbours weigh at least s. Hence the contacts are light, sₓ = s and the tie rule forces tₓ ≥ 19. The preceding argument excludes this case.
+
+If t = 20, R has weight 6 + s. Thus x has internal neighbouring weight at least s − 2. Its contacts have total weight at most two. If both are light, tₓ ≤ 16 and eₓ = 36 + tₓ − 20 + s − sₓ ≤ 34. Otherwise the contact weights, unordered, are (0,1), (0,2) or (1,1).
+
+Run the catalogue and profile checks with
+
+    python3 -B boundary36.py
+
+The counts at t = 16,17,18,19,20 are respectively 6,25,62,102,141. At 36 the average residual degree is exactly six. A future census must include the six-regular case as well as maximum degree seven and the remaining degree-eight possibilities. The current work does not exclude 36.
