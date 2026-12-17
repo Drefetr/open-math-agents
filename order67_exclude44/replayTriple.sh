@@ -28,3 +28,23 @@ if [[ ${1:-} == --short ]];then
 else
  (cd "$t";sha256sum -c "$dir/triple18.sha256")
 fi
+for k in 19 20;do
+ if [[ ${1:-} == --short ]];then
+   cp "preTriple$k.txt" "$t/pre$k"
+   g++ -std=c++17 -O3 -march=native -DFAMILY38 -DFAMILY36 -DFINISH37 -DTRIPLE36="$k" -DMAXS=4 cross.cpp -o "$t/cross$k"
+ else
+   bash profileTriple.sh "$t" "$k"
+   bash lowTriple.sh "$t" "$k" 4
+   cmp "preTriple$k.txt" "$t/pre$k"
+ fi
+ bash strongTriple.sh "$t" "$k"
+ bash exactTriple.sh "$t" "$k"
+ test ! -s "$t/final$k"
+done
+if [[ ${1:-} == --short ]];then
+ (cd "$t";grep -Ev '  (low|profiles)' "$dir/lowerTriple.sha256" |sha256sum -c -)
+else
+ (cd "$t";sha256sum -c "$dir/lowerTriple.sha256")
+ python3 -B countTriple.py "$t" | cmp countsTriple36.csv -
+fi
+python3 -B countTriple.py | cmp domainTriple36.csv -

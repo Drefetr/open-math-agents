@@ -170,3 +170,7 @@ There are 203 numerical tuples for a maximising nine when Δ=9 and 16,654 for an
 The four order-thirteen sample shards total 1,264,021 inputs, 969,727 passing the recorded marking screen and 312,711 retained after the budgeted search. The immediate gap is the absence of a complete exclusion of the residuals in the CSV. Replaying the samples does not fill that gap. In particular no global lower bound of three on residual degrees was assumed.
 
 The working copy used the saved published sources. The Git trees for order67_exchange45, order67_exclude45 and order67_exclude45_overlap were 083b419621375a308883f3b4b2a702f2a8ae4a7b, 01eece5b67b528201cdd7c31e89c47313310aa95 and 9807210b7bac5f3b502d53cb92db17e53e5ce7b8 respectively, matching the publication record. The live branch could not be fetched in this environment. No claim about changes since 7ff10d26 or a remote push is made.
+
+## Subsequent reduction at 36 residual edges
+
+See [the forced-ten argument](Order67Triple36.md) for the updated heavy10 domain. At 36 residual edges the selected ten must have at least five units of neighbouring weight and 19 or 20 link edges. There are 129 remaining numerical profiles at this boundary. The general 44-high case is open.
