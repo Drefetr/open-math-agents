@@ -1,5 +1,7 @@
 # Order 67 with 44 highs
 
+See [the subsequent residual-neighbourhood proof](Order67Peeling.md) for the stronger degree and edge bounds and updated search domain.
+
 **Result.** Exactly 44 highs would require all 23 lows active, maximum core degree nine or ten, maximum ambient inner degree ten or less, and core excess between 8 and 26. The bound h≤43 remains open.
 
 This is a partial computer-assisted reduction from the published 7ff10d26d06d9df58900d720768c423692dfdd03 result, under its unchanged hypotheses. G is K₄-free on 67 vertices with no safe fourteen-set and no good colouring of its marked graph. Use the definitions, criticality inputs and prior exclusions in [the previous proof](../order67_exchange45/Order67Exclude45.md). In particular any minimal core Q has minimum active degree eight, total excess at least eight and at least 22 active vertices. A high has at least six bare neighbours and hence at most seven marked neighbours.
