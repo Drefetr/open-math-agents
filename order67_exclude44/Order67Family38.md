@@ -52,3 +52,38 @@ Run from order67_exclude44 with the earlier catalogues and sibling proof directo
     bash replay38.sh
 
 The script rebuilds the graphs from the links, checks the empty output and compares the intermediate SHA-256 hashes. The proof depends on the previous catalogues and mathematical reductions. The new graph computations have no Lean formalisation.
+
+## Stronger conclusion for arbitrary tens
+
+**If a ten v has e = 38, some ten x nonadjacent to v has sₓ ≥ s + 2.** In particular every ten within one unit of the greatest neighbourhood weight has e ≤ 37, with no tie convention.
+
+Assume otherwise. The degree bound still gives maximum seven, so the same 96,239 representatives suffice. This time use all 265 profiles with ten-pivot and e = 38 from censusDomain.csv, including one removed by the later synchronisation. Impose sₓ ≤ s+1 on tens in R only. Drop the tied link-size test. No extremal choice is required.
+
+| Stage | Remaining representatives |
+|---|---:|
+| Compatible weight profile | 81,887 |
+| Local exchanges and pivot propagation | 29,134 |
+| Joint exchanges | 2,455 |
+| Local exchanges at the larger orientation budget | 384 |
+| Joint exchanges with owner restrictions | 2 |
+| Simultaneous contact embeddings | 0 |
+
+The first joint test uses the same budget as above. On its survivors raise the orientation budget to 100,000 and use the stronger joint test from the transfer proof. In particular the selected rows must respect contact counts and the sum of their minimum owner weights cannot exceed s. For the last two graphs use incidence.py and contactTriples.hpp. At any vertex with two or three contacts, the entire selected contact pattern must occur together in an embedding of the residual neighbourhood in a single admissible full link. The test allows unused contacts and retains candidates on search exhaustion.
+
+The two remaining graphs before this last test are in last38.txt. The earlier checkpoint candidates38.txt contains the 2,455 representatives. Each record starts with e and the charge cap and then lists twelve adjacency masks. The broad replay starts from the links. The short replay starts from candidates38.txt and checks only the later stages and numerical consequences.
+
+    bash replay38.sh --broad
+    bash replay38.sh --short
+
+## Consequences for the profile table
+
+Starting from any 38-edge ten, repeatedly choose a nonadjacent ten improving s by at least two while e remains 38. Strict increase forces termination at a ten with e ≤ 37. Both endpoints have at least one nonadjacent ten, so each has at most f−2 adjacent tens, where f is the total number of tens. The endpoints need not themselves be nonadjacent after several steps. The script domain38.py checks for a possible terminal profile in the same degree population. This eliminates five arbitrary 38-edge profiles. It leaves the lower edge counts untouched.
+
+| Pivot choice | Previous profiles | Remaining profiles | Remaining at 38 |
+|---|---:|---:|---:|
+| Maximum s, then minimum e | 8,448 | 8,375 | 0 |
+| Minimum e, then maximum s | 9,933 | 9,854 | 0 |
+| Arbitrary ten | 10,754 | 10,749 | 259 |
+| Maximum e at degree nine when there are no tens | 186 | 186 | 32 |
+
+These are overlapping choices of pivot and necessary conditions only. The new file is domain38.csv. The 259 arbitrary profiles are not claimed realisable.
