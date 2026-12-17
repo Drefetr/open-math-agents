@@ -41,7 +41,7 @@ def embeds(a,x,n):
         for m in go({}):
             yield b,C,m
 
-def possible(a,w,r,x,F):
+def possible(a,w,r,x,F,budget=1000):
     h=a[x];n=w[x]+8
     z=centers(a,r,x)
     z=set(z)
@@ -63,7 +63,7 @@ def possible(a,w,r,x,F):
         def go(s,rem,cap):
             nonlocal steps
             steps+=1
-            if steps>1000:return True
+            if steps>budget:return True
             if not rem and len(s)==len(C):return True
             if len(s)==len(C):return False
             if any(not any(f<=M for v in order[len(s):] for M,k in choices[v]) for f in rem):return False
