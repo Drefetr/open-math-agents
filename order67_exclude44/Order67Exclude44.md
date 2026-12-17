@@ -1,5 +1,7 @@
 # Order 67 with 44 highs
 
+See [the pivot propagation proof](Order67Transfer.md) for the latest intervals, population bounds and remaining profiles.
+
 See [the residual census](Order67Census.md) for the subsequent edge bounds and remaining profiles.
 
 See [the subsequent residual-neighbourhood proof](Order67Peeling.md) for the stronger degree and edge bounds and updated search domain.
