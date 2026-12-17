@@ -9,18 +9,17 @@ namespace Erdos151.Order67.G11.Frontier
 open Finset SimpleGraph Generalisation12.Luna G11Core TwentyFive
 open scoped Classical
 
-theorem large_requirement (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
+theorem large_requirement_rows (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
     (h4 : G.CliqueFree 4)
     (cap : ∀ S, Erdos151.Order67.Safe G S → S.card ≤ 13)
     (hc : 25 ≤ Erdos151.Order67.highCount G) (ne : (live G univ).Nonempty)
-    (odd : Pair.total G .odd ≤ 60) (large : 15 < poolExcess G) :
-    ∃ r ∈ [reqM0,reqN0,reqL0,reqE0], TwentyFive.Satisfied G X r := by
+    (large : 15 < poolExcess G) :
+    ∃ r ∈ [reqM0,reqN0,reqL0,reqE0], TwentyThree.Satisfied G X r.row := by
   have hd (v : Fin 67) : G.degree v ≤ 13 := by
     simpa using cap _ (Erdos151.Pack_Clique151Pivot_good_neighborhood G h4 v)
   by_cases big : 100 ≤ poolEnergy G
   · refine ⟨reqE0, by simp, ?_⟩
-    constructor <;>
-      simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqE0]
+    simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqE0]
     omega
   have pop : (live G univ).card ≤ 42 := by
     have := live_card_add_le G univ
@@ -48,20 +47,29 @@ theorem large_requirement (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 
   by_cases first : poolExcess G ≤ 27
   · have := a first
     refine ⟨reqM0, by simp, ?_⟩
-    constructor <;>
-      simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqM0] <;>
-      omega
+    simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqM0]
+    omega
   by_cases medium : poolExcess G ≤ 49
   · have := b (by omega) medium
     refine ⟨reqN0, by simp, ?_⟩
-    constructor <;>
-      simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqN0] <;>
-      omega
+    simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqN0]
+    omega
   have := c (by omega)
   refine ⟨reqL0, by simp, ?_⟩
-  constructor <;>
-    simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqL0]
+  simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqL0]
   omega
+
+theorem large_requirement (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
+    (h4 : G.CliqueFree 4)
+    (cap : ∀ S, Erdos151.Order67.Safe G S → S.card ≤ 13)
+    (hc : 25 ≤ Erdos151.Order67.highCount G) (ne : (live G univ).Nonempty)
+    (odd : Pair.total G .odd ≤ 60) (large : 15 < poolExcess G) :
+    ∃ r ∈ [reqM0,reqN0,reqL0,reqE0], TwentyFive.Satisfied G X r := by
+  obtain ⟨r,hr,paid⟩ := large_requirement_rows G X h4 cap hc ne large
+  refine ⟨r,hr,paid,?_,?_,?_⟩ <;>
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hr <;>
+    rcases hr with rfl|rfl|rfl|rfl <;>
+    simp [reqM0,reqN0,reqL0,reqE0,odd]
 
 theorem one_requirement (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13)
     (h4 : G.CliqueFree 4)
@@ -77,18 +85,17 @@ theorem one_requirement (G : SimpleGraph (Fin 67)) (X : ∀ v, SharedRoot G v 13
   · obtain ⟨lo,both,e,le,_,hit|miss⟩ := Surge.small h4 cap X ne tiny
     · obtain ⟨_,paid,_⟩ := hit
       refine ⟨reqW0, by simp, ?_⟩
-      constructor <;>
-        simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqW0] <;>
+      simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqW0] <;>
         omega
     · obtain ⟨none,paid,_⟩ := miss
       refine ⟨reqNO0, by simp, ?_⟩
-      constructor <;>
-        simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqNO0,none] <;>
+      simp [TwentyThree.Satisfied,Requirement.row,TwentyThree.Requirement.evaluate,reqNO0,none] <;>
         omega
   have odd := total_le G .odd (fun v => Pair.Shape.upper _ (Surge.bare_bound hd v))
   obtain ⟨r,hr,req⟩ := large_requirement G X h4 cap hc ne (by omega) (by omega)
   exact ⟨r,List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hr),req⟩
 
+#print axioms large_requirement_rows
 #print axioms large_requirement
 #print axioms one_requirement
 end Erdos151.Order67.G11.Frontier
