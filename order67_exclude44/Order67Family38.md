@@ -87,3 +87,22 @@ Starting from any 38-edge ten, repeatedly choose a nonadjacent ten improving s b
 | Maximum e at degree nine when there are no tens | 186 | 186 | 32 |
 
 These are overlapping choices of pivot and necessary conditions only. The new file is domain38.csv. The 259 arbitrary profiles are not claimed realisable.
+
+## The next family at 37 also has maximum residual degree seven
+
+Choose a ten v maximising s and breaking ties by minimum e. Suppose e = 37 and x has degree eight in R. It must be a ten. The general inequality forces t = 20. Now W = 8+s. The three vertices of Y have weight at most six in total. Removing them and x leaves at least s on the internal neighbours of x. Thus sₓ = s, all three members of Y are tens and both contacts of x in S are eights. By the tie rule eₓ ≥ 37 and hence tₓ ≥ 20. Both links have exactly twenty edges.
+
+Write u,w for those two contacts. They are adjacent because the contact set contains an edge. Thus u and w are **adjacent eights** and are precisely the common neighbours of v and x. In the eight-link at u the nonadjacent positions v and x have exactly one common neighbour, namely w. Their degrees in that link are the degrees of u in the links at v and x, by counting common neighbours along each edge.
+
+Two small catalogue checks now suffice.
+
+* The two admissible twenty-edge ten-links with maximum degree at most five have minimum degree at least three. Neither contains an edge between degree-three positions.
+* In the seven eight-links, every nonadjacent pair with exactly one common neighbour and both degrees at least three has degrees (3,3). There are 32 such ordered pairs.
+
+It follows that u has degree three in the link at v. Interchanging u and w gives the same conclusion for w. Their edge contradicts the first check. This excludes residual degree eight throughout the 184 remaining maximum-s profiles at 37. The degree sum 74 forces at least two degree-seven vertices.
+
+Run the two catalogue checks with
+
+    python3 -B boundary37.py
+
+A 37-edge census can now start at a degree-seven vertex. It must allow bases with only 37 − 7 − 4·7 = 2 edges and regenerate the full 37-edge domain. The 38-edge census cannot certify that case. The degree-nine branch is unchanged and the target h ≤ 43 remains open.

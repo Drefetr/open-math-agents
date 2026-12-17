@@ -25,3 +25,4 @@ test ! -s "$tmp/last"
 python3 -B domain38.py >"$tmp/domain38.csv"
 cmp domain38.csv "$tmp/domain38.csv"
 (cd "$tmp"; if [[ ${2:-} == --short ]];then tail -n +2 "$dir/broad38.sha256" | sha256sum -c -;else sha256sum -c "$dir/broad38.sha256";fi)
+python3 -B boundary37.py
