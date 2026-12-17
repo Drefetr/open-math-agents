@@ -1,6 +1,8 @@
 # Order 67 with 44 highs
 
-See [the exchange bound and six-regular exclusion](Order67Balance36.md) for the latest reduction at 36 edges.
+See [paired exchanges at 36 edges](Order67Paired36.md) for the degree-eight exclusion.
+
+See [the exchange bound and six-regular exclusion](Order67Balance36.md) for the preceding reduction at 36 edges.
 
 See [the 37-edge exclusion](Order67Family37.md) for the reduction at a ten.
 

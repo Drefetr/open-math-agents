@@ -35,7 +35,11 @@ void read38(const char* path){
    assert(r>>D>>b>>c>>h>>B>>j>>k>>s>>t>>m);
    if(D!=10)continue;
 #ifdef FAMILY36
+#ifdef MAX8
+   if(choice=="heavy10"&&m==36&&t==20)
+#else
    if(choice=="heavy10"&&m==36)
+#endif
 #elif defined(FAMILY37)
    if(choice=="heavy10"&&m==37)
 #else
@@ -46,7 +50,11 @@ void read38(const char* path){
 #ifdef LOCAL38
  assert(domain[38].size()==265);
 #elif defined(FAMILY36)
+#ifdef MAX8
+ assert(domain[36].size()==141);
+#else
  assert(domain[36].size()==336);
+#endif
 #elif defined(FAMILY37)
  assert(domain[37].size()==184);
 #else

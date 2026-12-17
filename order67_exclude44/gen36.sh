@@ -5,7 +5,7 @@ tmp=$(realpath "$1")
 export tmp LC_ALL=C PYTHONDONTWRITEBYTECODE=1
 for name in dense denseCanon;do g++ -std=c++17 -O3 -march=native "$name.cpp" -o "$tmp/$name";done
 python3 -B denseLinks.py 36 >"$tmp/bases"
-for d in 6 8 7;do
+for d in ${2:-6 8 7};do
   mkdir -p "$tmp/$d"
   awk -v d="$d" -v dir="$tmp/$d" '$1==d{print >(dir"/in"++i)}' "$tmp/bases"
   n=$(grep -c "^$d " "$tmp/bases")
