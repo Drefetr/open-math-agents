@@ -1,5 +1,7 @@
 # Order 67 with 44 highs
 
+See [the residual census](Order67Census.md) for the subsequent edge bounds and remaining profiles.
+
 See [the subsequent residual-neighbourhood proof](Order67Peeling.md) for the stronger degree and edge bounds and updated search domain.
 
 **Result.** Exactly 44 highs would require all 23 lows active, maximum core degree nine or ten, maximum ambient inner degree ten or less, and core excess between 8 and 26. The bound h≤43 remains open.
