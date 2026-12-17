@@ -2,9 +2,10 @@
 #define COST36
 #include "clauses12.cpp"
 #include <cstdint>
-int main(){
- ifstream input("pair36.txt"), cert("certificates36.txt");
- for(int g=0;g<2;g++){
+int main(int argc,char **argv){
+ bool seven=argc==2&&string(argv[1])=="seven";assert(argc==1||seven);
+ ifstream input(seven?"paired7.txt":"pair36.txt"), cert(seven?"certificates7.txt":"certificates36.txt");
+ for(int g=0;g<(seven?9:2);g++){
     int e,cap,r;
     assert(input>>e>>cap);assert(e==36&&cap<=10);
     n=0;clauses.clear();

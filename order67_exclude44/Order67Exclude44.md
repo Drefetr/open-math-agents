@@ -1,6 +1,6 @@
 # Order 67 with 44 highs
 
-See [paired exchanges at 36 edges](Order67Paired36.md) for the degree-eight exclusion.
+See [paired exchanges at 36 edges](Order67Paired36.md) for the degree-eight exclusion and the required ten at residual degree seven.
 
 See [the exchange bound and six-regular exclusion](Order67Balance36.md) for the preceding reduction at 36 edges.
 

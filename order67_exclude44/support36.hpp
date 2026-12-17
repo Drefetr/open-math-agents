@@ -1,9 +1,9 @@
-// For regular residuals only. All light and nine positions have two or three contacts.
+// At positions with two or three contacts retain only supported whole tuples.
 vector<int> catalog;
 int localType[4096],centerMask[4096];
 void buildSupport(){
  assert(exactStage);
- for(int i=0;i<12;i++)assert(pc(a[i])==6);
+ for(int i=0;i<12;i++)assert(pc(a[i])>=3&&pc(a[i])<=8);
  catalog.clear();
  for(int m=1;m<=full;m++){
     if(pc(m)<3||pc(m)>7||!tf(a,m))continue;
@@ -32,20 +32,20 @@ bool allSupport(){
     centerMask[m]=0;
     for(int p=m;p;p&=p-1){
        int i=lo(p);
-       if(w[i]<2&&(!req[i]||!peel(a,m^bit(i)))&&(root(i,m)&bit(w[i]))&&testDirect(i,m))centerMask[m]|=bit(i);
+       if(outside[i]<=3&&(!req[i]||!peel(a,m^bit(i)))&&(root(i,m)&bit(w[i]))&&testDirect(i,m))centerMask[m]|=bit(i);
     }
  }
  for(;;){
    ++serial36;
    for(int m:live)for(int p=m;p;p&=p-1){
-     int i=lo(p);if(w[i]==2)continue;
+     int i=lo(p);if(outside[i]>3)continue;
      for(int k=0;k<outside[i];k++)if(localType[m]&(detail[m][i]>>(3*k))){
        int r=k*4096+(m&a[i]);
        available[i][r]=serial36;
        if(centerMask[m]&bit(i))available[i][r+4096*3]=serial36;
      }
    }
-   for(int i=0;i<12;i++)if(w[i]<2){
+   for(int i=0;i<12;i++)if(outside[i]<=3){
      bool ok=false;
      for(auto z:whole[i][w[i]]){
         int c=outside[i],deg=z[c-1]>>12;
@@ -61,7 +61,7 @@ bool allSupport(){
    for(int m:live){
      int z=localType[m];
      for(int p=m;p&&z;p&=p-1){
-       int i=lo(p);if(w[i]==2)continue;
+       int i=lo(p);if(outside[i]>3)continue;
        int u=0;
        for(int k=0;k<outside[i];k++){
          int r=k*4096+(m&a[i]);

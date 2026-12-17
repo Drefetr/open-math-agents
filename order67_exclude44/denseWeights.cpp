@@ -39,6 +39,9 @@ bool check(){
     }
     sort(z.begin(),z.begin()+n);
     if(!(allow[i]=tab[z]))return false;
+#ifdef NINEONLY
+    if(n==7&&!(allow[i]&=2))return false;
+#endif
     w[i]=lo(allow[i]);
 #ifdef FAMILY38
     largestT[i]=tops[z];
