@@ -144,6 +144,9 @@ bool jointSearch(int d,int two,int rem){
 #endif
 int tested;
 bool feasible(){
+#ifdef TRIPLE36
+ if(!W::complete36(nHeavy-nTens,nTens))return false;
+#endif
  demand=twice=0;graphHeavy=0;
  int slots=0,light=0;
  for(int i=0;i<12;i++){
@@ -241,6 +244,9 @@ int main(int argc,char**argv){
 #endif
  assert(argc>=5&&argc<=7);exactStage=argc==7;if(exactStage)dat.open(argv[6]);strong=argc>=6;if(strong)readOwner(argv[5]);init(argv);budget=atoi(argv[3]);int e,cap,n=0,v=0;
  while(cin>>e>>cap){
+#ifdef TRIPLE36
+   assert(cin>>W::forced);
+#endif
    for(int i=0;i<12;i++)assert(cin>>a[i]);
    if(exactStage)loadTriples();
    if(run(e,cap)!=3)continue;
@@ -249,7 +255,11 @@ int main(int argc,char**argv){
 #endif
    n++;
    if(cross(e,atoi(argv[4]))){
-     cout<<e<<" "<<cap;for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";v++;
+     cout<<e<<" "<<cap;
+#ifdef TRIPLE36
+     cout<<" "<<W::forced;
+#endif
+     for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";v++;
    }
  }
  cerr<<n<<" "<<v<<endl;

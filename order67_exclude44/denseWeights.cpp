@@ -8,9 +8,43 @@ int wt(int h){int s=0;for(;h;h&=h-1)s+=w[lo(h)];return s;}
 #ifdef FAMILY38
 #include "profiles38.hpp"
 #endif
+#ifdef TRIPLE36
+int forced;
+bool complete36(int j,int k){
+ int tens=0,slots=0,light=0;
+ for(int i=0;i<12;i++){
+    int c=8+w[i]-pc(a[i]);
+    if(!w[i])light|=bit(i);
+    int slack=(w[i]==2?lim:12-(w[i]!=0))-wt(a[i]);
+    if(slack<0)return false;
+    if(w[i]==2){
+      if(pc(a[i])==7)tens++;
+      int Y=4095^(a[i]|bit(i)),total=0;
+      for(int q=Y;q;q&=q-1){
+        int y=lo(q),r=a[y]&Y,h=8+w[y]-pc(a[y]);
+        if(pc(a[y]&a[i])>5+w[y]||pc(r)+h<3)return false;
+        if(pc(r)+h==3){
+           int z=0;for(int p=r;p;p&=p-1)z+=pc(r&a[lo(p)]);
+           if(z>2)return false;
+        }
+        total+=h;
+      }
+      if(total<pc(a[i]))return false;
+    }
+    slots+=min(slack,min(j+k,c)+min(k,c));
+ }
+ if(!tens||slots<3*lim)return false;
+ for(int p=light;p;p&=p-1)for(int q=light&a[lo(p)];q;q&=q-1)
+    if(pc(light&a[lo(p)]&a[lo(q)])>1)return false;
+ return true;
+}
+#endif
 bool rec(int i,int j,int k){
  if(!i){
    if(group[0]||group[1]||group[2])return false;
+#ifdef TRIPLE36
+   if(!complete36(j,k))return false;
+#endif
    for(int v=0;v<12;v++){
      int c=8+w[v]-pc(a[v]),extra=max(0,c-(10-j-k));
      if(wt(a[v])+extra+max(0,extra-j)>12-(w[v]!=0))return false;
@@ -39,6 +73,9 @@ bool check(){
     }
     sort(z.begin(),z.begin()+n);
     if(!(allow[i]=tab[z]))return false;
+#ifdef TRIPLE36
+    if((forced&bit(i))&&!(allow[i]&=4))return false;
+#endif
 #ifdef NINEONLY
     if(n==7&&!(allow[i]&=2))return false;
 #endif
@@ -89,9 +126,17 @@ void load(const char* table){
 }
 #ifndef DENSE_FINAL
 int main(int argc,char **argv){assert(argc==2);load(argv[1]);
+#ifdef TRIPLE36
+ e=36;while(cin>>forced){
+#else
  while(cin>>e){
+#endif
    for(int i=0;i<12;i++)assert(cin>>a[i]);
-   if(e<=42&&check()){cout<<e<<" "<<cap;for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";}
+   if(e<=42&&check()){cout<<e<<" "<<cap;
+#ifdef TRIPLE36
+   cout<<" "<<forced;
+#endif
+   for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";}
  }
  for(int i=0;i<=42;i++)if(stats[i][0])cerr<<i<<" "<<stats[i][0]<<" "<<stats[i][1]<<" "<<stats[i][2]<<" "<<stats[i][3]<<"\n";
 }

@@ -1,5 +1,7 @@
 # Order 67 with 44 highs
 
+See [forced tens at degree seven](Order67Triple36.md) for the latest reductions at 36 edges.
+
 See [paired exchanges at 36 edges](Order67Paired36.md) for the degree-eight exclusion and the required ten at residual degree seven.
 
 See [the exchange bound and six-regular exclusion](Order67Balance36.md) for the preceding reduction at 36 edges.
