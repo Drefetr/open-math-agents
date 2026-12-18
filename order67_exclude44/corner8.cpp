@@ -70,7 +70,12 @@ int seen8[4096],row8[4096],epoch;
 int row(int x,int m,bool required){
  if(seen8[m]!=epoch){
    seen8[m]=epoch;row8[m]=0;
-   if(pc(m)>=3&&pc(m)<=14-D&&tf(a,m)&&(!required||!peel(a,m^bit(x)))){
+#ifdef EIGHT35
+   constexpr int maxrow=7;
+#else
+   constexpr int maxrow=14-D;
+#endif
+   if(pc(m)>=3&&pc(m)<=maxrow&&tf(a,m)&&(!required||!peel(a,m^bit(x)))){
       auto it=owners.find(key(a,m,x));
       if(it!=owners.end())row8[m]=it->second;
    }
@@ -97,8 +102,10 @@ bool corner(int x){
        if(indep(a,i&j)){
          int t=row(x,n,required);
          for(int p=(o>>k)&7;p;p&=p-1)for(int q=(t>>k)&7;q;q&=q-1){
+#ifndef EIGHT35
            int h=lo(p)+lo(q);
            if(D==8&&(h>2||(h==2&&tx!=20)||(h==0&&tx>16)))continue;
+#endif
            if(!compatible[7+lo(p)-pc(m)][lo(p)][7+lo(q)-pc(n)][lo(q)])continue;
            status=max(status,1);
            if(!testDirect(x,m))continue;
@@ -118,7 +125,12 @@ int main(int argc,char **argv){
  assert(argc==3);load8(argv[1]);budget=atoi(argv[2]);
  int e,N=0,ok=0;
  while(cin>>e){
-   assert(e==36);for(int i=0;i<12;i++)assert(cin>>a[i]);
+#ifdef EIGHT35
+   assert(28<=e&&e<=36);
+#else
+   assert(e==36);
+#endif
+   for(int i=0;i<12;i++)assert(cin>>a[i]);
    N++;bool yes=true;assert(pc(a[11])==D);
    for(int i=11;i>=0;i--)if(pc(a[i])==D&&!corner(i)){yes=false;break;}
    if(yes){ok++;cout<<e;for(int i=0;i<12;i++)cout<<" "<<a[i];cout<<"\n";}

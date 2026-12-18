@@ -3,19 +3,20 @@ from proof import *
 from link9 import L,links
 from denseRoot import code
 nine=sys.argv[1:]==["nine"]
+extended=sys.argv[1:]==["eight35"]
 ten=[a for a in links(10) if max(map(len,a))<=5]
 top=[a for a in ten if sum(map(len,a))==40]
 assert len(top)==2
 from endpoint44 import allroot,families,obstruction
 F=allroot(L[:7],4)
 pairs=set()
-for a in (ten if nine else top):
-    if sum(map(len,a))<32:continue
+for a in (ten if nine or extended else top):
+    if not extended and sum(map(len,a))<32:continue
     heavy={i for i,h in enumerate(a) if len(h)==5 or (not nine and len(h)==4 and not obstruction(4,set(families(a,i,4)),F))}
     for i,h in enumerate(a):
         for j in h:
             for p in range(int(i in heavy),3):
-                for q in range(int(j in heavy),3 if nine else 3-p):
+                for q in range(int(j in heavy),3 if nine or extended else 3-p):
                     pairs.add((len(h),p,len(a[j]),q))
 for r in sorted(pairs): print(0,*r)
 # At an owner the two distinguished positions have exactly one common neighbour.
@@ -23,7 +24,7 @@ out=set()
 for a in L+ten:
     if max(map(len,a))>5:continue
     for v,h in enumerate(a):
-        if len(h)<(2 if nine else 3):continue
+        if len(h)<(2 if nine or extended else 3):continue
         M=set(range(len(a)))-h-{v}
         for x in M:
             if len(h&a[x])!=1:continue

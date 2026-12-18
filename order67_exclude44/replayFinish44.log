@@ -1,0 +1,32 @@
+packedTen.txt: OK
+1 163802 55 10439552 10000015 1
+1 117016 58 10006601 10000010 1
+2 127135 57 10506624 10000020 2
+3 98636 56 10098710 10000020 2
+1 339665 56 10472600 10000029 3
+1 402
+2 402
+3 402
+dtable: OK
+dtable.top: OK
+table: OK
+33 3 3 3 3
+0 3 0 0
+10225 2 2 2
+27 contains K3,3,3
+28 contains K3,3,3
+out: OK
+Tripartite exclusions 68 Padded survivors 4
+Reinsertion tests [('attempts', 385), ('degrees', 19)]
+Checked all 77 private-group labellings
+Checked marked links [(8, 537), (9, 10712)]
+8 420 576
+10 456 582
+12 492 588
+14 528 594
+16 564 600
+18 600 606
+8 vertices, 27 labellings, 1865 degree markings
+9 vertices, 511 labellings, 164856 degree markings
+All integer comparisons passed
+The maximum-nine inequalities contradict rank.

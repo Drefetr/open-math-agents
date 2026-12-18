@@ -1,11 +1,15 @@
 #include "peel.hpp"
-using Sig=array<int,11>;
+// Only rejection by unequal invariants is used. Keep one four-bit
+// counter per neighbour degree modulo eight, making the coarsening
+// explicit even on exception inputs of maximum degree eight or nine.
+// At most ten neighbours contribute, so no bucket can carry.
+using Sig=array<uint32_t,11>;
 set<Sig> base;
 Sig signature(G a,int x){
  Sig r{};int n=0;
  for(int i=0;i<12;i++)if(i!=x){
    for(int p=a[i]&~bit(x);p;p&=p-1)
-     r[n]+=1<<(4*pc(a[lo(p)]&~bit(x)));
+     r[n]+=uint32_t(1)<<(4*(pc(a[lo(p)]&~bit(x))%8));
    n++;
  }
  sort(r.begin(),r.end());return r;
