@@ -11,7 +11,8 @@ if [[ $mode == --all ]]; then
      python3 -B Layer.py
      python3 -B Complete.py
      python3 -B Bridge.py
-     python3 -B Omit.py)
+     python3 -B Omit.py
+     python3 -B Normal.py)
     (cd ../active_contacts
      python3 -B partners.py
      python3 -B joint_partners.py)
@@ -24,5 +25,8 @@ fi
 lean Terminal.lean
 lean Omission.lean
 python3 -B OmitAudit.py
+python3 -B NormalAudit.py
 python3 -B BridgeJoin.py
 python3 -B Terminal.py "$work" "$mode"
+lean TwoEnds.lean
+python3 -B TwoEnds.py

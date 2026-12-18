@@ -165,7 +165,7 @@ def catalogue(work,write):
         paid={tuple(int(x[k]) for k in 'HaE'):int(x['X_min']) for x in csv.DictReader(f)}
     with gzip.open(HERE/'Transport.csv.gz','rt') as f:
         origins={tuple(int(x[k]) for k in 'HaEDe')+(1,) for x in csv.DictReader(f)}
-    assert len(origins)==413
+    assert len(origins)==360
     with (work/'terminal.csv').open() as f:
         data=csv.reader(f)
         header=next(data)

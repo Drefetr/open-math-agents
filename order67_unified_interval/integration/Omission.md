@@ -16,6 +16,8 @@ Run `python3 -B ../simultaneous_selection/transition/Omit.py` and `python3 -B Om
 
 [Omission.lean](Omission.lean) checks keep_both, surplus and promote in Erdos151.Order67.Integration.Omission. The axiom reports use only propext, Classical.choice and Quot.sound. Neither the full graph argument nor the price computation is formalised in Lean.
 
-## Origin consequences
+## Origin consequences before normalisation
+
+This stage is preserved at 77b1f5e6a91e2e70477b23189091b8540ef4624e. The [next audit](TwoEnds.md) further restricts the original active order to at most 32 and leaves 141 origins and 225 successor states.
 
 If a=34 originally then H cannot increase, since every active vertex remains low. Thus an original graph with 33 highs has 26≤a≤33 and must promote at least one inactive low. The [165 remaining original triples](../simultaneous_selection/transition/Original2.csv) still have routes. Coupling the common exterior support removes 22 of 3,393 parent links and 14 of 782 crossing records from [Routes2](../simultaneous_selection/transition/Routes2.csv), leaving 255 states. The [final endpoint table](Endpoint.csv) is computed after the omission check. For the previous six-state milestone see 7b53c2f514326b388ceb5b49a040e5836b34b263.

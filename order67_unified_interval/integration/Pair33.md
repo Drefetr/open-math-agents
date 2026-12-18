@@ -1,6 +1,6 @@
 # Complementary successors at 33 original highs
 
-**Intermediate snapshot.** See [Transport](Transport.md) for the subsequent reduction to 179 origins and exclusion of the three-vertex support.
+**Intermediate snapshot.** See [Transport](Transport.md) for the subsequent reduction to 141 origins and exclusion of the three-vertex support.
 
 For every signed, diameter-completed successor of an **original** noncolourable obstruction with 33 highs, the combined necessary conditions give
 
