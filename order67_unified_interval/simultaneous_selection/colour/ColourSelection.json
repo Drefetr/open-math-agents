@@ -1,0 +1,72 @@
+[
+  {
+    "H": 30,
+    "X_min": 47,
+    "gap_at_predecessor": 269
+  },
+  {
+    "H": 31,
+    "X_min": 44,
+    "gap_at_predecessor": 590
+  },
+  {
+    "H": 32,
+    "X_min": 42,
+    "gap_at_predecessor": 217
+  },
+  {
+    "H": 33,
+    "X_min": 39,
+    "gap_at_predecessor": 538
+  },
+  {
+    "H": 34,
+    "X_min": 37,
+    "gap_at_predecessor": 165
+  },
+  {
+    "H": 35,
+    "X_min": 34,
+    "gap_at_predecessor": 486
+  },
+  {
+    "H": 36,
+    "X_min": 32,
+    "gap_at_predecessor": 113
+  },
+  {
+    "H": 37,
+    "X_min": 29,
+    "gap_at_predecessor": 434
+  },
+  {
+    "H": 38,
+    "X_min": 27,
+    "gap_at_predecessor": 61
+  },
+  {
+    "H": 39,
+    "X_min": 24,
+    "gap_at_predecessor": 382
+  },
+  {
+    "H": 40,
+    "X_min": 22,
+    "gap_at_predecessor": 9
+  },
+  {
+    "H": 41,
+    "X_min": 19,
+    "gap_at_predecessor": 330
+  },
+  {
+    "H": 42,
+    "X_min": 16,
+    "gap_at_predecessor": 651
+  },
+  {
+    "H": 43,
+    "X_min": 14,
+    "gap_at_predecessor": 278
+  }
+]
