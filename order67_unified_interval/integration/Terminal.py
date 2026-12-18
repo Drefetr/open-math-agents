@@ -165,7 +165,7 @@ def catalogue(work,write):
         paid={tuple(int(x[k]) for k in 'HaE'):int(x['X_min']) for x in csv.DictReader(f)}
     with gzip.open(HERE/'Transport.csv.gz','rt') as f:
         origins={tuple(int(x[k]) for k in 'HaEDe')+(1,) for x in csv.DictReader(f)}
-    assert len(origins)==419
+    assert len(origins)==413
     with (work/'terminal.csv').open() as f:
         data=csv.reader(f)
         header=next(data)
@@ -180,6 +180,14 @@ def catalogue(work,write):
         b=old[v[:6]]
         assert v.X>=max(77,int(b['X']),paid.get(v[:3],0))
         assert v.Xmax<=int(b['Xmax']) and (v.near&~int(b['near']))==0
+    # The Omit proof follows the integer width test. The driver rechecks
+    # every D at each width before removing the six reduced records.
+    assert len([v for v in vs if v.H==33])==6
+    with (HERE/'OmitAudit.csv').open() as f:
+        cuts={(int(z['W']),int(z['D'])) for z in csv.DictReader(f) if int(z['upper'])<0}
+    assert all((W,v.D) in cuts for W in (1362,1366,1370) for v in vs if v.H==33)
+    vs=[v for v in vs if v.H>33]
+    assert origins<={v[:6] for v in vs}
     save(work,'Latest.csv',' '.join(header)+' r T c i K W Q loss',
          (tuple(v)+check(v) for v in vs))
     raw=(work/'Latest.csv').read_bytes()

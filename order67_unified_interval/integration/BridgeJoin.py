@@ -19,8 +19,8 @@ def records(path):
 
 
 def index():
-    live={int(x['id']) for x in rows(NEW/'Original.csv') if x['outcome']=='open'}
-    assert len(live)==179
+    live={int(x['id']) for x in rows(NEW/'Original2.csv') if x['outcome']=='open'}
+    assert len(live)==165
     pre={tuple(x[:6]):x for x in B.pre}
     assert len(pre)==12172
     groups=defaultdict(list)
@@ -101,15 +101,15 @@ def expansion():
 
 def project(write):
     permitted=set()
-    for x in rows(NEW/'Routes.csv'):
+    for x in rows(NEW/'Routes2.csv'):
         k=tuple(int(x[t]) for t in 'HaEDem')
         for idx in B.bits(int(x['parent_bits'],16)):
             permitted.add((idx,*k))
     pairs=sorted(set(expansion()))
     assert all(v[:7] in permitted for v in pairs)
-    assert len(pairs)==219125 and len({v[:7] for v in pairs})==3437
+    assert len(pairs)==213421 and len({v[:7] for v in pairs})==3371
     assert {v[0] for v in pairs if v[8]==2}=={229,278,328,378}
-    assert len({v[0] for v in pairs if v[8]==0})==179
+    assert len({v[0] for v in pairs if v[8]==0})==165
     assert all(v[16]>=79+2*(67-v[1]-v[2])+v[8] for v in pairs)
     save('Transport.csv.gz',
          'id H a E D e c c0 support plusAA plusAO signedD reverseH reverseD z0lo z0hi minX reverseMinX',

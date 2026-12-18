@@ -10,7 +10,8 @@ if [[ $mode == --all ]]; then
     (cd ../simultaneous_selection/transition
      python3 -B Layer.py
      python3 -B Complete.py
-     python3 -B Bridge.py)
+     python3 -B Bridge.py
+     python3 -B Omit.py)
     (cd ../active_contacts
      python3 -B partners.py
      python3 -B joint_partners.py)
@@ -21,5 +22,7 @@ if [[ $mode != --cached ]]; then
     python3 -B "$z/Extract.py" "$work/pre.jsonl"
 fi
 lean Terminal.lean
+lean Omission.lean
+python3 -B OmitAudit.py
 python3 -B BridgeJoin.py
 python3 -B Terminal.py "$work" "$mode"
