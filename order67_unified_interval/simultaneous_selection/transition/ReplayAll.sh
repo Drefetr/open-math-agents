@@ -7,4 +7,3 @@ do
     python3 -B "$proof.py"
 done
 python3 -B Bridge.py "$@"
-python3 -B Omit.py
