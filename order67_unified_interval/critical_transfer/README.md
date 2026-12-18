@@ -1,5 +1,7 @@
 # Embedded critical cores have at least 24 vertices
 
+**Latest result.** [Frontier.md](Frontier.md) strengthens the order-24 restrictions below to 106–108 edges and 23 possible populations. Run `bash replayTen.sh` for the additional exclusions. Transfer.lean has been checked with Lean 4.33.1.
+
 **Theorem.** Let G be a K₄-free graph on 67 vertices with no safe fourteen-set and at least 24 highs. Every edge-minimal noncolourable subgraph Q of its marked graph has at least 24 vertices after discarding isolates. In particular this holds throughout 33 ≤ H ≤ 43. This is a transfer of the computer-assisted proofs on [the research branch at 3522d2c6](https://github.com/Drefetr/open-math-agents/tree/3522d2c62954c00784c784c22082b97e2debf394). It concerns cores embedded in this host.
 
 This note updates the project audit preserved as `order67_three/prev/prev/base/Transfer23.md` in the publication snapshot. See [Interface.md](Interface.md) for Agents 2 and 6. For 33 ≤ H ≤ 43 every order-24 core also has a ten and strictly more triangles than edges. See [Order24.md](Order24.md), [Sender.md](Sender.md) and [Strict.md](Strict.md) for the additional results.

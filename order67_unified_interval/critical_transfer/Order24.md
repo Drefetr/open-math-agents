@@ -1,5 +1,7 @@
 # What a 24-vertex core would require
 
+**Update.** This file describes the inputs to [Frontier.md](Frontier.md), which removes eight further populations. The current table is [frontier.csv](frontier.csv).
+
 Let H be between 33 and 43 inclusive under the [host hypotheses](README.md). Let C support an edge-minimal noncolourable marked subgraph Q with 24 vertices. All degrees in the tables below are in Q. Write a,b,f for counts at degrees eight, nine, ten, respectively, M for edges, T for triangles.
 
 **Necessary conditions.** Every such Q has maximum degree ten and T ≥ M+1. The first assertion uses the existing order-43 calculations through checkpoint 44ThreeHeavy and the [precolouring argument](Sender.md). The [strict inequality](Strict.md) is independent of those calculations once the degree and edge bounds hold. The distribution list is a relaxation. No realisation of a listed distribution is established.
