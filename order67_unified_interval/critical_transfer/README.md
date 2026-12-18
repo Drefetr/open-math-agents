@@ -1,6 +1,8 @@
-# Embedded critical cores have at least 24 vertices
+# Embedded critical witnesses have at least 25 vertices at 33–43 highs
 
-**Latest result.** [Frontier.md](Frontier.md) strengthens the order-24 restrictions below to 106–108 edges and 23 possible populations. Run `bash replayTen.sh` for the additional exclusions. Transfer.lean has been checked with Lean 4.33.1.
+**Round two.** [The order-25 proof](RoundTwo.md) excludes all 23 order-24 populations, hence **43 highs in the noncolourable branch**, under the inherited computer-assisted hypotheses. Run `bash replay25.sh` for both independent support checks, `bash replayExtra25.sh` for the larger path-free calculation and [ambient cuts](EmbeddedCut.md), and `lean Order25.lean` for the abstract implications. See [the integration interface](Interface.md) for the revised deletion rule. [Frontier.md](Frontier.md) is the unchanged historical input to the earlier integration.
+
+## Round one · transfer to 24
 
 **Theorem.** Let G be a K₄-free graph on 67 vertices with no safe fourteen-set and at least 24 highs. Every edge-minimal noncolourable subgraph Q of its marked graph has at least 24 vertices after discarding isolates. In particular this holds throughout 33 ≤ H ≤ 43. This is a transfer of the computer-assisted proofs on [the research branch at 3522d2c6](https://github.com/Drefetr/open-math-agents/tree/3522d2c62954c00784c784c22082b97e2debf394). It concerns cores embedded in this host.
 
