@@ -1,12 +1,44 @@
-# Order 67 · integrating 33–43 highs
+# Order 67 · integration of the 33–43 interval
 
-**Open at every high count.** The reported interval is for the **noncolourable** marked graph under the project's historical computer-assisted inputs. A good colouring instead gives the Erdős comparison immediately. Neither the comparison nor the arithmetic below proves a safe fourteen-set in every host.
+**43 highs are excluded in the noncolourable branch.** Under the historical computer-assisted inputs, [every embedded minimal witness has order at least 25](critical_transfer/RoundTwo.md). It uses only lows, so the original host and its signed, completed successor each have at most 42 highs. The remaining interval is **33–42**. The colourable branch already gives the required two triangle-free comparison graphs. Neither branch here proves the full Erdős 151 result.
+
+## Round two
+
+The [proof and dependency ledger](integration/JointProof.md) combines all five specialist directories through 4d1eec1639a83911a0af4039079a5854ae39b710. The replay reduces 17,415 states to **6,942 states in 421 groups**, represented by 43,332 records. The projected integer search shares degrees, incidence counts, cut costs and deletion bounds. The unprojected profile systems, neighbourhoods and graphs still require simultaneous realisation.
+
+* **Reduced host.** X≥74. Equality requires H=38, a=29, E=e=46 and D=47, no marked crossing, all highs pure and a greedy deletion path of length 3 or 4. For X≤78 the single-deletion path is impossible. Every reduced obstruction has six to eight independent pure contributors of total degree at least 73 by [Weight](pure_neighbourhoods/five/Weight.md).
+* **Reduced 33 highs.** X≥85. The only (a,E) pairs are (33,18), (34,18), (34,20). Every witness spans A. The corresponding X floors are 88,85,88.
+* **Original 33 highs.** The [514 starting triples](integration/OriginalRoutes.csv) leave 309 possible origins and 549 successor states under the tested conditions. Every critical witness spans A by [Restart](simultaneous_selection/transition/Restart.md). A successor can have more highs, so a≤32 here forces at least one promotion. X≥85 only applies if the completed high count stays 33.
+* **42 highs.** In the reduced host a=25, r=0, E≤e≤28. The X floors for E=16,18,…,28 are 79,81,83,85,87,88,91. The sharp common sufficient cap of slope one is X≤61+E. This bound remains open. At E=28 the only state has e=D=28, and every high is pure. The [restoration theorem](inactive_recurrence/closure43/README.md) lists 20 contact histograms and an explicit missing inequality.
+* **Status.** The graph arguments, finite enumerations and 18 new integration Lean axiom checks have different scopes. See the ledger for the formalised statements and outstanding dependencies. All ten high counts in 33–42 have arithmetic survivors.
+
+| Reduced H | States | Groups | Records | X minimum | E maximum | Possible from 33 |
+|---:|---:|---:|---:|---:|---:|---:|
+|33|25|3|38|85|20|25|
+|34|300|34|952|75|50|50|
+|35|646|65|2766|75|52|57|
+|36|1014|83|5465|75|52|70|
+|37|1177|75|7733|75|52|70|
+|38|1169|61|9011|74|50|69|
+|39|1029|46|8092|79|46|69|
+|40|822|30|5627|79|40|69|
+|41|540|17|2921|79|34|52|
+|42|220|7|727|79|28|18|
+|43|0|0|0|—|—|0|
+
+Use [Strata.csv](integration/Strata.csv) for equality, near-equality and deletion strata, [Groups.csv](integration/Groups.csv) for witness orders and sufficient upper targets, [Residual.csv.gz](integration/Residual.csv.gz) for the detailed catalogue and [Routes.csv.gz](integration/Routes.csv.gz) for the origin join. The record keys retain critical union excess E separately from induced marked excess e. The from-33 column refers to a choice of signing favourable to active debt.
+
+From the integration directory run `bash RoundTwo.sh --all /tmp/order67-full` for the component checks and integer replay. The [driver](integration/RoundTwo.sh) also supports `--full` to rebuild the projection from the specialist tables and `--cached` to verify and replay previously generated layers. See [JointInputs.sha256](integration/JointInputs.sha256) and [Layer.sha256](integration/Layer.sha256). Historical coverage through 32 and beginning at 44 is described below.
+
+## Round one at 99c1335919996baa3dd5d9b40fdd51cc6259b2f1
+
+**Historical snapshot before the order-25 transfer.** The reported interval is for the **noncolourable** marked graph under the project's historical computer-assisted inputs. A good colouring instead gives the Erdős comparison immediately. Neither the comparison nor the arithmetic below proves a safe fourteen-set in every host.
 
 The [graph audit](integration/MiddleAudit.md), [variable definitions](integration/Proof.md) and [family intersection](integration/FamilyJoin.md) give the proof chain. The [family catalogue](integration/families.csv) and [totals](integration/Families.txt) retain **17,544 distinct (H,a,E,D) states** in 706 (H,a,E) groups, with 150,065 records after distinguishing induced excess and deletion length. The updated intersection below imposes two further sets of restrictions. All counts are for necessary conditions. No counterexample is known from them.
 
 **New exclusion within H=34.** A reduced noncolourable host must have **E≥42 or D≤52** under the combined inputs. The 347 earlier records violating this alternative all need X≥78. The pure-family upper prices force X≤77. See the [strict crossing proof](integration/FamilyJoin.md#A-strict-crossing-at-34-highs).
 
-## Conclusions and hypotheses
+## Round-one conclusions and hypotheses
 
 * **Baseline.** In the reduced noncolourable host with the inherited critical order 22, degree, cut and excess results and published triangle-free floors, the [independent projection](integration/Base.txt) gives X≥17, E≤58 and D≤89 uniformly. This strengthens the Middle lower bound X≥6. No transfer of the lower bound on X back to the original host is made.
 * **Combined computer-assisted inputs.** With the updated inputs from all five agents, the reduced host requires X≥67, at least 18 pure vertices of degree ≥10 and at least 11 of degree ≥11. Moreover there are **five independent pure vertices of degree at least ten with degree sum at least 55**. The proof uses only the weaker selection projection and the elementary Ramsey bounds. The final projection yields E≤52 throughout the interval. This last ceiling transfers to the original noncolourable host.
@@ -57,7 +89,7 @@ Two later agent results apply to the same reduced host. The [conflict calculatio
 
 At 43 highs the fixed-E floors in [excess.csv](active_contacts/excess.csv) improve the sufficient targets to **X≤75,76,77** at E=20,22,24 respectively. A single sufficient inequality is **2X≤130+E**. This is an open target. The example above is only a test of the earlier projection.
 
-## Dependency ledger
+## Historical dependency ledger
 
 | Source | What was checked | Boundary of the claim |
 |---|---|---|
@@ -69,11 +101,11 @@ At 43 highs the fixed-E floors in [excess.csv](active_contacts/excess.csv) impro
 | Agent 2 [inactive recurrence](inactive_recurrence/README.md), 7b2ef36c095a48c7fe348d63633d5d3fc8afe5ee | Boundary24, projected rank, verified inactive projection and its two separate scopes. At a=24 at most 108 **ambient** edges, maximum internal degree ten. | The inactive table indexes e. The final join keeps E separate and retains the defect and slack masks. |
 | Agent 3 [pure neighbourhoods](pure_neighbourhoods/AnchorDemand.md), b4bab2df43993997036ed567a42b0d58b2c48426 | Replayed anchor demand. A pure thirteen sees at most four lows. | The three-contact floor cannot replace a two-contact floor. The pairing programme remains separate. |
 | Agent 4 [contact interface](active_contacts/Interface.md), 510e6e57e1aee8c4f91c473cec17078efd4e569f plus pinned working inputs | Reimplemented pure clipping with actual q charges. Replayed verify.py, 548 integer prices for 1,848 objective bounds. The contacts switch uses a subset of those objectives. | Full objective proofs depend on additional deletion and rank arguments. This optional table is kept separate from the direct certificate. |
-| Agent 5 selection snapshot, local revisions 95c2963dd2d5c4acb0299550594df403be648876 and b5ee0f33998b1946a7c1f66459e6977cae6e7ef2 | Replayed original selections, Collapse, Triple, both colour arguments and signed selection tables. The two new corrected upper numerators at 32 and 30 are −6,390,574,553 and −132,724,990,345. | Agent working revisions are identified separately from remote commits. Inputs may arrive on the research branch at different hashes. The compressed integer tables used here are included. |
-| Additional family and selection inputs | Agent 3 ca92c378b29d172a21ecadc37e76996a4bd26626, 2,731,896 pointwise checks. Agent 5 local 9a1fd540509d3ff4823f04183c707e94ec431591, including Triple, Residual, Anchor, Frontier and Join. | The family prices use both critical E and induced e in different places. [FamilyJoin.md](integration/FamilyJoin.md) gives the strengthened low-debt and incidence arguments. |
+| Agent 5 published selection source, 5e4ff9759dc199ce80da5a1558178039e60540ca | Replayed original selections, Collapse, Triple, both colour arguments and signed selection tables. The two new corrected upper numerators at 32 and 30 are −6,390,574,553 and −132,724,990,345. | Remote source verified by the selection and original replays. The compressed integer tables used here are included. |
+| Additional family and selection inputs | Agent 3 ca92c378b29d172a21ecadc37e76996a4bd26626, 2,731,896 pointwise checks. Agent 5 remote 5e4ff9759dc199ce80da5a1558178039e60540ca, including Triple, Residual, Anchor, Frontier and Join. | The family prices use both critical E and induced e in different places. [FamilyJoin.md](integration/FamilyJoin.md) gives the strengthened low-debt and incidence arguments. |
 | Integration bd67cf3dabf279721ed7a8036eaa43e2ee011458 and 007051b6992e780e69689480cf5ddba3916a375e plus the present files | [Cut.lean](integration/Cut.lean) proves the Boolean graph incidence cut, Turán bound and one-step deletion. [Five.lean](integration/Five.lean) checks the numerical independent-five implications. Lean 4.33.1, only propext, Classical.choice and Quot.sound in the reported dependencies. | The graph-to-list bridge, matching, Ramsey steps, imported enumerations, Python cuts and final theorem assembly remain outside Lean. No end-to-end Lean exclusion is claimed. |
 
-## Replay
+## Historical replay
 
 From integration use Python 3.11 with assertions enabled. The baseline is standard library only. The joint options require g++ with C++17 and the branch's order67_lower33 directory. The final intersections need the inactive recurrence and pure neighbourhoods directories at the cited commits. No optimiser is used. Use a fresh output directory for the large JSON lines.
 
@@ -102,13 +134,13 @@ done
 
 The stand-alone switches are `--core 24`, `--overlap`, and with core 24 also `--dense` and `--boundary`. Joint enables these plus the additional local cuts, fixed-33 test and deletion losses. Selection adds Tree. Contacts adds Agent 4's extra objectives. Transfer.txt uses the selection layer and original 33 restriction before the final inactive intersection. The initial join writes one record per (H,a,E,D,e,j), including bounds on the pure histogram, possible witness orders and the additional inactive masks. The family replay filters those records using the newer upper and lower tables. See Proof.md and FamilyJoin.md for exact semantics.
 
-For source-level audits use [Inputs.sha256](integration/Inputs.sha256) and [FamilyInputs.sha256](integration/FamilyInputs.sha256) from the parent directory against the named snapshots. Some working inputs may have been revised or may still await publication by their owners. The prices, extracted tables and hashed inactive input suffice for the commands above. At the indicated snapshots the main separate replays from each agent's directory are as follows.
+For source-level audits use [Inputs.sha256](integration/Inputs.sha256) and [FamilyInputs.sha256](integration/FamilyInputs.sha256) from the parent directory against the named snapshots. These historical manifests are superseded for the joint replay by JointInputs.sha256. The prices, extracted tables and hashed inactive input suffice for the commands above. At the indicated snapshots the main separate replays from each agent's directory are as follows.
 
 * Critical transfer uses `bash replay.sh` and `bash replayTen.sh`.
 * Inactive recurrence uses `bash replay.sh`, including the independent table audit.
 * Pure neighbourhoods use `python3 -B AnchorDemand.py`.
 * Active contacts use `python3 -B PureClipping.py`, `python3 -B deletion_rows.py` and `python3 -B verify.py`.
-* Simultaneous selection uses Upper33.py, Upper40.py, Collapse.py and Triple.py from upper, then SmallSelection.py, Reinsertion.py, and `python3 -B Select.py --all "$d/tree.csv"`. The colour subset uses ColourSelection.py and PureReduction.py in colour. To compare the imports from integration run `python3 -B original.py ../simultaneous_selection` and `python3 -B selection.py "$d/tree.csv" ../active_contacts/profiles.csv`.
+* Simultaneous selection uses Upper33.py, Upper40.py, Collapse.py and Triple.py from upper, then SmallSelection.py, Reinsertion.py, and `python3 -B Select.py --all "$d/tree.csv"`. The colour subset uses ColourSelection.py and PureReduction.py in colour. To compare the imports from integration run `python3 -B original.py ../simultaneous_selection` and `python3 -B selection.py "$d/tree.csv"`.
 
 The independent Middle replay hard-codes the proposed multipliers, regenerates the local profiles, and checks the two original order tables and three restart entries. The critical order and comparison floors are stated inputs. Successful replays do not supply missing graph proofs.
 
