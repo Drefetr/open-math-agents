@@ -4,31 +4,31 @@
 
 ## Round two
 
-The [proof and dependency ledger](integration/JointProof.md) combines all five specialist directories through 4d1eec1639a83911a0af4039079a5854ae39b710. The replay reduces 17,415 states to **6,942 states in 421 groups**, represented by 43,332 records. The projected integer search shares degrees, incidence counts, cut costs and deletion bounds. The unprojected profile systems, neighbourhoods and graphs still require simultaneous realisation.
+The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through 8c98f7f91f912baa73310b9652a2a82e3fada896. The replay reduces 17,415 states to **6,622 states in 400 groups** and 40,852 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
 
-* **Reduced host.** X≥74. Equality requires H=38, a=29, E=e=46 and D=47, no marked crossing, all highs pure and a greedy deletion path of length 3 or 4. For X≤78 the single-deletion path is impossible. Every reduced obstruction has six to eight independent pure contributors of total degree at least 73 by [Weight](pure_neighbourhoods/five/Weight.md).
-* **Reduced 33 highs.** X≥85. The only (a,E) pairs are (33,18), (34,18), (34,20). Every witness spans A. The corresponding X floors are 88,85,88.
-* **Original 33 highs.** The [514 starting triples](integration/OriginalRoutes.csv) leave 309 possible origins and 549 successor states under the tested conditions. Every critical witness spans A by [Restart](simultaneous_selection/transition/Restart.md). A successor can have more highs, so a≤32 here forces at least one promotion. X≥85 only applies if the completed high count stays 33.
+* **Reduced host.** X≥77. At 77 only 35 states in 15 groups remain, all at H=34–38 with r=0 and at most one mixed high. Both 77 and 78 require E in {44,46,48,52} and a nonterminal first deletion. Every reduced obstruction has six to eight independent pure contributors of total degree at least 74 by [Weight](pure_neighbourhoods/five/Weight.md).
+* **Reduced 33 highs.** Only six states remain. The critical union is one minimal witness on 34 vertices, E=e=18, 18≤D≤23 and all highs are pure. The [width calculation](integration/Transport.md) gives X≥69+D≥87.
+* **Original 33 highs.** The [514 starting triples](simultaneous_selection/transition/Original.csv) leave 179 origins. Every critical witness spans A and a≥26. [Complementary signs](integration/Transport.md) give 65−a≤H≤67−a≤41 and X≥79+3r+m for every completed successor, where m counts mixed highs. At most two exterior vertices have positive marked degree. The minimum-positive signing leaves 261 possible successor states. The original bound is X₀≥41.
 * **42 highs.** In the reduced host a=25, r=0, E≤e≤28. The X floors for E=16,18,…,28 are 79,81,83,85,87,88,91. The sharp common sufficient cap of slope one is X≤61+E. This bound remains open. At E=28 the only state has e=D=28, and every high is pure. The [restoration theorem](inactive_recurrence/closure43/README.md) lists 20 contact histograms and an explicit missing inequality.
-* **Status.** The graph arguments, finite enumerations and 18 new integration Lean axiom checks have different scopes. See the ledger for the formalised statements and outstanding dependencies. All ten high counts in 33–42 have arithmetic survivors.
+* **Status.** The graph arguments, computer-assisted checks and 25 round-two integration Lean axiom reports have different scopes. All ten high counts from 33 through 42 have arithmetic survivors.
 
 | Reduced H | States | Groups | Records | X minimum | E maximum | Possible from 33 |
 |---:|---:|---:|---:|---:|---:|---:|
-|33|25|3|38|85|20|25|
-|34|300|34|952|75|50|50|
-|35|646|65|2766|75|52|57|
-|36|1014|83|5465|75|52|70|
-|37|1177|75|7733|75|52|70|
-|38|1169|61|9011|74|50|69|
-|39|1029|46|8092|79|46|69|
-|40|822|30|5627|79|40|69|
-|41|540|17|2921|79|34|52|
-|42|220|7|727|79|28|18|
+|33|6|1|6|87|18|6|
+|34|273|30|846|77|48|46|
+|35|598|61|2432|77|52|46|
+|36|937|76|4860|77|52|51|
+|37|1095|71|6990|77|52|39|
+|38|1118|61|8477|77|50|25|
+|39|1013|46|7966|79|46|19|
+|40|822|30|5627|79|40|17|
+|41|540|17|2921|79|34|12|
+|42|220|7|727|79|28|0|
 |43|0|0|0|—|—|0|
 
-Use [Strata.csv](integration/Strata.csv) for equality, near-equality and deletion strata, [Groups.csv](integration/Groups.csv) for witness orders and sufficient upper targets, [Residual.csv.gz](integration/Residual.csv.gz) for the detailed catalogue and [Routes.csv.gz](integration/Routes.csv.gz) for the origin join. The record keys retain critical union excess E separately from induced marked excess e. The from-33 column refers to a choice of signing favourable to active debt.
+Use [Endpoint.csv](integration/Endpoint.csv) for equality, inactive and deletion strata, [Breakdown.csv](integration/Breakdown.csv) for group targets, [Latest.csv.gz](integration/Latest.csv.gz) for record populations and [Transport.csv.gz](integration/Transport.csv.gz) for the origin join. The last column counts states compatible with a minimum-positive signing. See [Transport.csv](integration/Transport.csv) for the reverse orientation separately. The [first joint proof](integration/JointProof.md) documents the 6,942-state intermediate catalogue, the earlier endpoint of 74 and the distinction between critical-union excess E and induced marked excess e.
 
-From the integration directory run `bash RoundTwo.sh --all /tmp/order67-full` for the component checks and integer replay. The [driver](integration/RoundTwo.sh) also supports `--full` to rebuild the projection from the specialist tables and `--cached` to verify and replay previously generated layers. See [JointInputs.sha256](integration/JointInputs.sha256) and [Layer.sha256](integration/Layer.sha256). Historical coverage through 32 and beginning at 44 is described below.
+From the integration directory run `bash Complete.sh --all /tmp/order67-terminal` for specialist checks and the joint replay. The [driver](integration/Complete.sh) also supports `--full` to rebuild the integration layers from published tables, and `--cached` to check and replay existing layers. Start with the [terminal manifest](integration/TerminalInputs.sha256). Historical coverage through 32 and beginning at 44 is described below.
 
 ## Round one at 99c1335919996baa3dd5d9b40fdd51cc6259b2f1
 
