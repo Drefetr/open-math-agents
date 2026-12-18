@@ -11,14 +11,16 @@ safe-set endpoint remains open.
 | Original induced excess | 16 | 18 | 20 | 22 | Total |
 |---|---:|---:|---:|---:|---:|
 | Triples after Normal | 58 | 44 | 26 | 13 | 141 |
+| Triples after Two | 58 | 44 | 18 | 5 | 125 |
 
-The minimum-positive choice has a completed successor among 225 states
-and 681 records, with X≥79. One to eight promotions are required.
+The minimum-positive choice has a completed successor among 191 states
+and 552 records, with X≥79. One to eight promotions are required.
 These counts use Bridge's projection. The independent [integration
 transport](../../integration/Transport.md) additionally couples the
 marked exterior support on the two sides and may reduce the detailed
-records further. For the latest results here see [Normal](Normal.md)
-and the linked tables.
+records further. For the latest results here see [Two](Two.md)
+and the linked tables. At a=32 we require E=e₀=18. At e₀=22 only
+a=31 and 22≤D₀≤26 survive.
 
 The original README and ReplayAll.sh inside this directory are the
 **intermediate** versions pinned by integration's TerminalInputs.sha256.
@@ -29,6 +31,7 @@ sh replay.sh
 sh transition/ReplayAll.sh
 python3 -B transition/Omit.py
 python3 -B transition/Normal.py
+python3 -B transition/Two.py
 ```
 
 See [Bridge](Bridge.md) for the pinned joint inputs and reproduction
