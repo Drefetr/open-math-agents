@@ -4,18 +4,19 @@
 
 ## Round two
 
-The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through 46d23a1dc13f8a37a2a4fa97fbe9fdae568ff60b. The replay reduces 17,415 states to **6,616 states in 399 groups** and 40,846 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
+The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through d8160cd7b59efa1a783faa8129caca6419976194. The replay reduces 17,415 states to **6,616 states in 399 groups** and 40,846 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
 
+* **Common endpoint bound.** [Both endpoints](integration/TwoEnds.md) require **2(X−E) ≥ 124 + 7r**. This applies at reduced H=42 and to the minimum-positive and reverse completed successors of original H=33. The opposite strict inequality remains open.
 * **Reduced host.** X≥77. At 77 only 35 states in 15 groups remain, all at H=34–38 with r=0 and at most one mixed high. Both 77 and 78 require E in {44,46,48,52} and a nonterminal first deletion. Every reduced obstruction has six to eight independent pure contributors of total degree at least 74 by [Weight](pure_neighbourhoods/five/Weight.md).
 * **Reduced 33 highs.** All six states from the [width calculation](integration/Transport.md) are excluded. [Independent residual summation](integration/OmitAudit.csv) verifies 24 negative cut numerators at the three possible widths.
-* **Original 33 highs.** The [514 starting triples](simultaneous_selection/transition/Original2.csv) leave 165 origins. Every critical witness spans A and 26≤a≤33. At least one promotion is compulsory. [Complementary signs](integration/Transport.md) give 65−a≤H≤67−a≤41 and X≥79+3r+m for every completed successor, where m counts mixed highs. At most two exterior vertices have positive marked degree. The minimum-positive signing leaves 255 possible successor states. The original bound is X₀≥41.
+* **Original 33 highs.** The [514 starting triples](simultaneous_selection/transition/Original3.csv) leave 141 origins after [normalising marked high stars](simultaneous_selection/transition/Normal.md). Every critical witness spans A and 26≤a≤32. At least one promotion is compulsory. [Complementary signs](integration/Transport.md) give 65−a≤H≤67−a≤41 and X≥79+3r+m for every completed successor, where m counts mixed highs. At most two exterior vertices have positive marked degree. The minimum-positive signing leaves 225 possible successor states. The original bound is X₀≥41.
 * **42 highs.** In the reduced host a=25, r=0, E≤e≤28. The X floors for E=16,18,…,28 are 79,81,83,85,87,88,91. The sharp common sufficient cap of slope one is X≤61+E. This bound remains open. At E=28 the only state has e=D=28, and every high is pure. The [restoration theorem](inactive_recurrence/closure43/README.md) lists 20 contact histograms and an explicit missing inequality.
-* **Status.** The graph arguments, computer-assisted checks and 28 round-two integration Lean axiom reports have different scopes. All nine reduced high counts from 34 through 42 have arithmetic survivors.
+* **Status.** The graph arguments, computer-assisted checks and 31 round-two integration Lean axiom reports have different scopes. All nine reduced high counts from 34 through 42 have arithmetic survivors.
 
 | Reduced H | States | Groups | Records | X minimum | E maximum | Possible from 33 |
 |---:|---:|---:|---:|---:|---:|---:|
 |33|0|0|0|—|—|0|
-|34|273|30|846|77|48|46|
+|34|273|30|846|77|48|16|
 |35|598|61|2432|77|52|46|
 |36|937|76|4860|77|52|51|
 |37|1095|71|6990|77|52|39|
