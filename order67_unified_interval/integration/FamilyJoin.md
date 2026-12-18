@@ -1,6 +1,6 @@
 # Intersecting the pure-family and original selection certificates
 
-This is a further optional layer on the 175,622 records at e6ecda5f7473c761ca4e3d53c3d20e0f93af9d01. It uses the graph hypotheses and computer-assisted dependencies of [the prior integration](Proof.md), the [pure family prices](../pure_neighbourhoods/Families.md) and [width](../pure_neighbourhoods/Width.md) at ca92c378b29d172a21ecadc37e76996a4bd26626, and the 514 original triples of Agent 5 at local revision 9a1fd540509d3ff4823f04183c707e94ec431591. These are finite checks with mathematical reductions outside Lean.
+This is a further optional layer on the 175,622 records at e6ecda5f7473c761ca4e3d53c3d20e0f93af9d01. It uses the graph hypotheses and computer-assisted dependencies of [the prior integration](Proof.md), the [pure family prices](../pure_neighbourhoods/Families.md) and [width](../pure_neighbourhoods/Width.md) at ca92c378b29d172a21ecadc37e76996a4bd26626, and the 514 original triples of Agent 5 at published revision 5e4ff9759dc199ce80da5a1558178039e60540ca. These are finite checks with mathematical reductions outside Lean.
 
 ## Tightening the right sides
 
