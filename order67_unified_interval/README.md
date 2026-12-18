@@ -1,20 +1,20 @@
 # Order 67 · integration of the 33–43 interval
 
-**43 highs are excluded in the noncolourable branch.** Under the historical computer-assisted inputs, [every embedded minimal witness has order at least 25](critical_transfer/RoundTwo.md). It uses only lows, so the original host and its signed, completed successor each have at most 42 highs. The remaining interval is **33–42**. The colourable branch already gives the required two triangle-free comparison graphs. Neither branch here proves the full Erdős 151 result.
+**43 highs are excluded in the noncolourable branch.** Under the historical computer-assisted inputs, [every embedded minimal witness has order at least 25](critical_transfer/RoundTwo.md). It uses only lows, so the original host and its signed, completed successor each have at most 42 highs. The [omission proof](integration/Omission.md) also excludes **33 highs in the reduced noncolourable host**. The remaining intervals are **34–42 reduced** and **33–42 original**. The colourable branch already gives the required two triangle-free comparison graphs. Neither branch here proves the full Erdős 151 result.
 
 ## Round two
 
-The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through 8c98f7f91f912baa73310b9652a2a82e3fada896. The replay reduces 17,415 states to **6,622 states in 400 groups** and 40,852 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
+The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through 46d23a1dc13f8a37a2a4fa97fbe9fdae568ff60b. The replay reduces 17,415 states to **6,616 states in 399 groups** and 40,846 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
 
 * **Reduced host.** X≥77. At 77 only 35 states in 15 groups remain, all at H=34–38 with r=0 and at most one mixed high. Both 77 and 78 require E in {44,46,48,52} and a nonterminal first deletion. Every reduced obstruction has six to eight independent pure contributors of total degree at least 74 by [Weight](pure_neighbourhoods/five/Weight.md).
-* **Reduced 33 highs.** Only six states remain. The critical union is one minimal witness on 34 vertices, E=e=18, 18≤D≤23 and all highs are pure. The [width calculation](integration/Transport.md) gives X≥69+D≥87.
-* **Original 33 highs.** The [514 starting triples](simultaneous_selection/transition/Original.csv) leave 179 origins. Every critical witness spans A and a≥26. [Complementary signs](integration/Transport.md) give 65−a≤H≤67−a≤41 and X≥79+3r+m for every completed successor, where m counts mixed highs. At most two exterior vertices have positive marked degree. The minimum-positive signing leaves 261 possible successor states. The original bound is X₀≥41.
+* **Reduced 33 highs.** All six states from the [width calculation](integration/Transport.md) are excluded. [Independent residual summation](integration/OmitAudit.csv) verifies 24 negative cut numerators at the three possible widths.
+* **Original 33 highs.** The [514 starting triples](simultaneous_selection/transition/Original2.csv) leave 165 origins. Every critical witness spans A and 26≤a≤33. At least one promotion is compulsory. [Complementary signs](integration/Transport.md) give 65−a≤H≤67−a≤41 and X≥79+3r+m for every completed successor, where m counts mixed highs. At most two exterior vertices have positive marked degree. The minimum-positive signing leaves 255 possible successor states. The original bound is X₀≥41.
 * **42 highs.** In the reduced host a=25, r=0, E≤e≤28. The X floors for E=16,18,…,28 are 79,81,83,85,87,88,91. The sharp common sufficient cap of slope one is X≤61+E. This bound remains open. At E=28 the only state has e=D=28, and every high is pure. The [restoration theorem](inactive_recurrence/closure43/README.md) lists 20 contact histograms and an explicit missing inequality.
-* **Status.** The graph arguments, computer-assisted checks and 25 round-two integration Lean axiom reports have different scopes. All ten high counts from 33 through 42 have arithmetic survivors.
+* **Status.** The graph arguments, computer-assisted checks and 28 round-two integration Lean axiom reports have different scopes. All nine reduced high counts from 34 through 42 have arithmetic survivors.
 
 | Reduced H | States | Groups | Records | X minimum | E maximum | Possible from 33 |
 |---:|---:|---:|---:|---:|---:|---:|
-|33|6|1|6|87|18|6|
+|33|0|0|0|—|—|0|
 |34|273|30|846|77|48|46|
 |35|598|61|2432|77|52|46|
 |36|937|76|4860|77|52|51|
