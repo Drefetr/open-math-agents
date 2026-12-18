@@ -1,6 +1,8 @@
 # Eight further exclusions at order 24
 
-**Theorem for integration.** Let G be a K₄-free graph of order 67 with no safe fourteen-set and 33–43 highs. If an edge-minimal noncolourable subgraph Q of the marked graph has exactly 24 nonisolated vertices, then Q has maximum degree ten, **106–108 edges**, and more triangles than edges. Write M for its edges, a,b,f for counts at degrees eight, nine and ten. The following list of 23 populations is necessary, with b=2(M−96−f) and a=24−b−f.
+**Round-two update.** [RoundTwo.md](RoundTwo.md) now excludes all 23 populations below. [J.md](J.md) collects the additional local checks, including an independent argument for 106 edges. Use [Interface.md](Interface.md) for the new order floor.
+
+**Round-one theorem.** Let G be a K₄-free graph of order 67 with no safe fourteen-set and 33–43 highs. If an edge-minimal noncolourable subgraph Q of the marked graph has exactly 24 nonisolated vertices, then Q has maximum degree ten, **106–108 edges**, and more triangles than edges. Write M for its edges, a,b,f for counts at degrees eight, nine and ten. The following list of 23 populations is necessary, with b=2(M−96−f) and a=24−b−f.
 
 | M | f | Minimum triangles | Ten profiles retained |
 |---|---|---|---:|
@@ -8,7 +10,7 @@
 | 107 | 1–10 | 108 | 371 |
 | 108 | 4–9 | 109 | 330 |
 
-[frontier.csv](frontier.csv) gives the 852 remaining local profiles. The last column retains the inherited possible-maximum flag. Individual profiles and populations are upper bounds on the domain. No graph realising one of them is asserted. The lower bound on core order for the recurrence remains 24, and order 25 is open as a universal lower bound.
+[frontier.csv](frontier.csv) gives the 852 remaining local profiles. The last column retains the inherited possible-maximum flag. Individual profiles and populations are upper bounds on the domain. No graph realising one of them is asserted. This step alone gives a lower bound of 24 on core order.
 
 ## Inputs
 
