@@ -1,5 +1,9 @@
 # Order 67 with 44 highs
 
+**Completed result.** The [closing proof and replay](Order67Finish44.md) exclude 44 highs, giving h ≤ 43 under the hypotheses below. The rest of this document records the first reduction and its proofs. All numerical domains below are historical. The [four-profile stage](Order67ProgressNine.md) and the [35-edge stage](Order67Progress35.md) are retained for comparison.
+
+See [the 36-edge exclusion](Order67Finish36.md) for the bound 28 ≤ e ≤ 35 at the ten maximising neighbouring weight.
+
 See [forced tens at degree seven](Order67Triple36.md) for the latest reductions at 36 edges.
 
 See [paired exchanges at 36 edges](Order67Paired36.md) for the degree-eight exclusion and the required ten at residual degree seven.
@@ -16,7 +20,7 @@ See [the residual census](Order67Census.md) for the subsequent edge bounds and r
 
 See [the subsequent residual-neighbourhood proof](Order67Peeling.md) for the stronger degree and edge bounds and updated search domain.
 
-**Result.** Exactly 44 highs would require all 23 lows active, maximum core degree nine or ten, maximum ambient inner degree ten or less, and core excess between 8 and 26. The bound h≤43 remains open.
+## Initial reduction
 
 This is a partial computer-assisted reduction from the published 7ff10d26d06d9df58900d720768c423692dfdd03 result, under its unchanged hypotheses. G is K₄-free on 67 vertices with no safe fourteen-set and no good colouring of its marked graph. Use the definitions, criticality inputs and prior exclusions in [the previous proof](../order67_exchange45/Order67Exclude45.md). In particular any minimal core Q has minimum active degree eight, total excess at least eight and at least 22 active vertices. A high has at least six bare neighbours and hence at most seven marked neighbours.
 
@@ -43,13 +47,13 @@ Hence a maximising nine has at least 35 residual edges since 4(b²−27b+184)=(2
 
 ## An ambient degree cap and neighbouring weights
 
-We now have exactly 23 active lows L. Use the 44 highs for Y and the comparison graph F as above. Set d(u)=deg in G[L], outside degree t(u)≤13−d(u)≤5 and core weight b(u)=deg_Q(u)−8. At an ambient low root of inner degree d take S=N_L(v) and w=Σ over S of t(u). Use c for reached highs, s for marked singles, P for private (bare) singles and j for the number of selected marked singles as in [the 94-edge argument](../order67_forty_six_exclude94/Order67Exclude94.md). Put q=c−j. Then W consists of the selected and unreached highs, with |W|=44−q. For every subset I of anchors, the independence number on W and their private groups in F is at most 13−d+|I| by safe extension. Hence
+We now have exactly 23 active lows L. Use the 44 highs for Y and the comparison graph F as above. Set d(u)=deg in G[L], outside degree t(u)≤13−d(u)≤5 and core weight b(u)=deg_Q(u)−8. At an ambient low root of inner degree d take S=N_L(v) and w=Σ over S of t(u). Use c for reached highs, s for marked singles, P for private (bare) singles and j for the number of selected marked singles as in [the 94-edge argument](prior/order67_forty_six_exclude94/Order67Exclude94.md). Put q=c−j. Then W consists of the selected and unreached highs, with |W|=44−q. For every subset I of anchors, the independence number on W and their private groups in F is at most 13−d+|I| by safe extension. Hence
 
     2c ≤ w+P+s,    max(2q,3q−P) ≤ X = w+c−s/5 ≤ 2w.
 
 In detail, each group of marked singles lies in a triangle-free link on at most five positions. Taking maximum independent subsets gives 5j≥2s and s≤2j+r where r counts groups of five. Those r anchors have no private singles. Thus w≥2q−P−r. All private groups are independent and of size at most 14−d.
 
-The private tables in [the 93-edge proof](../order67_forty_six_exclude93/Order67Exclude93.md) apply at index q+2. The inputs are the same order of W, the same 13−d, the same number of anchors and the same one- and multiple-group independence inequalities. No assumption about the other low vertices enters those tables. The listed P bounds suffice until 2q alone suffices.
+The private tables in [the 93-edge proof](prior/order67_forty_six_exclude93/Order67Exclude93.md) apply at index q+2. The inputs are the same order of W, the same 13−d, the same number of anchors and the same one- and multiple-group independence inequalities. No assumption about the other low vertices enters those tables. The listed P bounds suffice until 2q alone suffices.
 
 | d | minimum q | successive P bounds starting there | minimum X used | minimum w used |
 |---|---:|---|---:|---:|
@@ -174,3 +178,15 @@ The working copy used the saved published sources. The Git trees for order67_exc
 ## Subsequent reduction at 36 residual edges
 
 See [the forced-ten argument](Order67Triple36.md) for the updated heavy10 domain. At 36 residual edges the selected ten must have at least five units of neighbouring weight and 19 or 20 link edges. There are 129 remaining numerical profiles at this boundary. The general 44-high case is open.
+
+[The seven-ten reduction](Order67Seven19.md) removes both profiles at 19 link edges with seven residual tens. At 36 residual edges 127 selected-ten profiles remain, including 37 with 19 link edges.
+
+[The extreme-count reduction](Order67EdgeCounts36.md) bounds residual tens at 36 edges to 3–5 when the link has 19 edges and 2–6 when it has 20. This leaves 107 profiles.
+
+[Matching the two extremal pivots](Order67Matched36.md) excludes neighbouring weight five at 36 edges and transfers the restrictions to other choices. For the maximum-weight ten, 36 residual edges now require B ≥ 20 and s ≥ 6. The 86 remaining profiles at this boundary are in domainMatched36.csv.
+
+## Stronger ambient excess bound
+
+[Charging inner eights and disjoint pairs of nines](Order67ChargeEight.md) improves the earlier upper bound of 26 to **24** for both ambient and core excess. It excludes 2,605 numerical rows across the three ten-pivot tables after the 36-edge reduction.
+
+[The three-contact restriction](Order67LightPath.md) applies to arbitrary nonadjacent tens. [Matching all three corners of a triangle](Order67NineLimit.md) also eliminates five numerical profiles when the maximum degree is nine and excludes a triangle-free twelve-set in that branch.

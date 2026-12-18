@@ -3,7 +3,7 @@ int main(int argc,char **argv){
  assert(argc==3);
  int e;G a{};
  while(cin>>e){
-   assert(e==36);
+   assert(e==36||e==35);
    for(int i=0;i<12;i++)assert(cin>>a[i]);
    bool ok=false;
    G p{};iota(p.begin(),p.end(),0);

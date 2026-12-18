@@ -1,5 +1,8 @@
 #define DENSE_FINAL
 #include "denseExchange.cpp"
+#ifdef FASTHEADS
+#include "fastHeads.hpp"
+#endif
 namespace W {
 #include "denseWeights.cpp"
 }
@@ -39,7 +42,12 @@ bool testDirect(int i,int m){
  if(!r){
    G g=a;g[i]=m^bit(i);
    for(int j=0;j<12;j++)if(j!=i)g[j]=(g[j]&~bit(i))|((g[i]>>j&1)<<i);
-   Screen s{};s.budget=budget;r=s.run(g.data())?-1:1;
+#ifdef FASTHEADS
+   FastHeads s{};
+#else
+   Screen s{};
+#endif
+   s.budget=budget;r=s.run(g.data())?-1:1;
  }
  return r>0;
 }
