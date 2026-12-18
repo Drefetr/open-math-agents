@@ -1,0 +1,7 @@
+p=8 matrices=1954 patterns=49 extensions=204
+p=9 matrices=20266 patterns=161 extensions=4623
+p=10 matrices=74973 patterns=506 extensions=124010
+p=11 matrices=879001 patterns=1793 extensions=18359
+Light link pairs [(0, 0), (1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (4, 0), (4, 1), (4, 2), (5, 1), (5, 2), (6, 2)]
+Light edge caps {8: 16, 9: 18, 10: 22, 11: 26, 12: 30, 13: 34, 14: 39, 15: 45, 16: 48, 17: 51}
+Only equality case before the nine-vertex link argument [(17, 2, 2, 14)]

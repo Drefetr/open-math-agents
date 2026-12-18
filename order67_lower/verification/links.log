@@ -1,0 +1,3 @@
+'Erdos151.Order67.G11.LowerLinks.heavy_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.exceptional_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.heavy_link' depends on axioms: [propext, Classical.choice, Quot.sound]

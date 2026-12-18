@@ -1,0 +1,7 @@
+'Erdos151.Order67.G11.LowerLinks.Reverse.bare_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.raw_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Erdos151.Order67.G11.LowerLinks.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.marked_subset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.link_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

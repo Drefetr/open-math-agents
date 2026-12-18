@@ -1,0 +1,14 @@
+29_colour0_full.json 15591 columns 601 prices gap -24476923090 rounding 31376 upper -24476891714
+29_colour0_long.json 15591 columns 632 prices gap -738235281 rounding 15800 upper -738219481
+29_colour0_short.json 15591 columns 633 prices gap -1027708721 rounding 33481 upper -1027675240
+29_colour1_full.json 15591 columns 650 prices gap -24850521849 rounding 30405 upper -24850491444
+29_colour1_long.json 15591 columns 588 prices gap -1379328821 rounding 34417 upper -1379294404
+29_colour1_short.json 15591 columns 632 prices gap -184459320 rounding 30071 upper -184429249
+29_colour2_full.json 15591 columns 650 prices gap -28803179975 rounding 33351 upper -28803146624
+29_colour2_long.json 15591 columns 616 prices gap -4402072769 rounding 26389 upper -4402046380
+29_colour2_short.json 15591 columns 605 prices gap -5043312798 rounding 17508 upper -5043295290
+29_colour3_all.json 15591 columns 609 prices gap -1608452363 rounding 18079 upper -1608434284
+29_colour4_all.json 15591 columns 603 prices gap -2787345901 rounding 31241 upper -2787314660
+29_colour5_all.json 15591 columns 609 prices gap -4894826129 rounding 17574 upper -4894808555
+29_colour6_all.json 15591 columns 471 prices gap -14372727279 rounding 14898 upper -14372712381
+13 cases, maximum upper numerator -184429249 at scale 100000000
