@@ -1,5 +1,13 @@
 # Two simultaneous signings at 33 original highs
 
+**Update.** [Omit](Omit.md) excludes 33 highs in the reduced
+noncolourable host. See [Original2.csv](Original2.csv) for the 165
+remaining original triples, [States2.csv](States2.csv) for the 255
+successor states and [Routes2.csv](Routes2.csv) for their parent masks.
+At least one originally inactive low must be promoted.
+
+## Earlier projection before the omission test
+
 The noncolourable endpoint **remains open**. The original population
 now has 179 candidates out of 514. There are 58, 60, 40 and 21 at
 induced excess 16, 18, 20 and 22 respectively. In all cases a≥26,
