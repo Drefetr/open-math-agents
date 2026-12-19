@@ -1,9 +1,9 @@
 """Verify integer price chains, partition coverage and mask joins."""
-import sys,itertools
+import sys
 from collections import defaultdict
 from multiprocessing import Pool
 from Verify import *
-import High,Peeling,Limit,Trim,Refine,Last,End,Next
+import High,Peeling,Limit,Trim,Next
 
 def data(name):
     return json.loads(gzip.decompress((HERE/(name+'.json.gz')).read_bytes()))
@@ -50,32 +50,6 @@ def trial(rec):
     assert keep==answer
     return key,keep
 
-def fixed(rec):
-    k,x,P=rec
-    k=tuple(k)
-    m,U,b=Refine.config(k,x)
-    B=25 if m else 27
-    for target,p in P:
-        U,B=step(Refine.setup(m,U,B,b),U,B,target,p)
-    assert not P or min(U,B)<0
-    return (k,x),not P
-
-def last(rec):
-    k,x,K,P=rec
-    k=tuple(k)
-    U,B=Last.start(k,x)
-    for target,p in P:
-        U,B=step(Last.last(k,x,U,B,K),U,B,target,p)
-    return (k,x,K),(U,B)
-
-def end(rec):
-    (k,x,K,lo,hi,gap,split),p=rec
-    k=tuple(k)
-    assert split in (-11,0,11) and 0<=lo<=hi
-    t=verify(End.system_end(k,x,K,lo,hi,gap,split),p)
-    assert t<0
-    return (k,x,K,lo,hi,gap,split,t)
-
 def work(pool,fn,items):
     results=pool.map(fn,items,chunksize=1)
     print(fn.__name__,len(results),flush=True)
@@ -121,26 +95,10 @@ def transfer(pool):
     assert len(jobs)==len(t) and set(jobs)=={tuple(k) for k,_,_ in t}
     trialmask=dict(work(pool,trial,[(tuple(k),jobs[tuple(k)],a,b) for k,a,b in t]))
     cells={(k,x) for k,v in trialmask.items() for x in range(v.bit_length()) if v>>x&1}
-    fixedrows=work(pool,fixed,data('Fixed'))
-    assert len(cells)==len(fixedrows) and set(dict(fixedrows))==cells
-    stage={(k,x) for (k,x),ok in fixedrows if ok}
-    assert all(k[1]==0 and k[0] in (18,20) for k,x in stage)
-    expected={(k,x,K) for k,x in stage for K in range(6,10)}
-    l=work(pool,last,data('Last'))
-    assert len(l)==len(expected) and set(dict(l))==expected
-    final={q:B for q,(U,B) in l if min(U,B)>=0}
-    assert all(e==d and x%2==1 for (e,c,d),x,K in final)
-    complete=set()
-    for (k,x,K),b in final.items():
-        for i,gap,side in itertools.product(range(b+1),(0,4),(-1,1)):
-            complete.add((k,x,K,i,gap,side))
-    ends=work(pool,end,data('End'))
-    for k,x,K,lo,hi,gap,s,t in ends:
-        for i in range(lo,hi+1):
-            for side in ((-1,1) if not s else (s//11,)):
-                complete.remove((k,x,K,i,gap,side))
-    assert not complete
-    print('Largest final integer upper bound',max(row[-1] for row in ends),flush=True)
+    # Check the exact post-Trial domain with no collision-credit rows.
+    sys.path.insert(0,str(root/'by_high/H34'))
+    import CollisionFree
+    CollisionFree.run(expected={(*k,x) for k,x in cells})
     refs={}
     for k,(_,v) in hist.items():
         if not v:continue
@@ -162,14 +120,10 @@ def transfer(pool):
                 if e+c>=24:stages.add('Limit')
                 elif not trialmask[key]&v:stages.add('Trial')
                 else:
-                    stages.add('Fixed')
-                    for x in range(v.bit_length()):
-                        if v>>x&1 and (key,x) in stage:
-                            stages.add('Last')
-                            if any((key,x,K) in final for K in range(6,10)):stages.add('End')
+                    stages.add('CollisionFree')
         refs[k]='+'.join(['Peeling',*sorted(stages)])
     assert len(refs)==739
-    return refs,ends,result
+    return refs,result
 
 
 import Placement
@@ -229,7 +183,7 @@ def main(write=False):
     Peeling.verify_dense()
     assert High.table().encode()==(HERE/'High.csv').read_bytes()
     with Pool(5) as pool:
-        refs,ends,result=transfer(pool)
+        refs,result=transfer(pool)
         keep,fine,cheap=endpoint35(pool)
     key='H a E D e j '
     after34={k:v for k,(_,v) in domain().items() if v}
@@ -237,7 +191,6 @@ def main(write=False):
     rows=[(*k,v,0,refs[k]) for k,v in after34.items()]
     rows.extend((*k,v,keep[k],'Next+Placement' if v!=keep[k] else 'keep') for k,v in Next.read35().items())
     output('Records.csv',key+'input_Xmask retained_Xmask certificate',rows,write)
-    output('End.csv','e c D X K Bmin Bmax gap split upper',sorted([(*k,*v) for k,*v in ends]),write)
     output('Next.csv',key+'m cut_min width_cap retained_Xmask',sorted(fine),write)
     output('Cheapest.csv','H a E X c u m S m5 m6 m7 AI AM II IM MM D e j',
            [(*k,*cheap[k]) for k in sorted(cheap)],write)

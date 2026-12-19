@@ -1,4 +1,9 @@
-"""Refinement at a=33 and zero or one mixed high."""
+"""Private-group options for H34 and H35.
+
+The matrix below private() uses h*R. Path33End checks a zero inc weight.
+The published Fixed, Last and End vectors predate that correction.
+Use Replay.py for the exclusion.
+"""
 from functools import cache
 from Verify import *
 
@@ -58,7 +63,7 @@ def model(m,U,B):
                 d['omit']=(34-m)*(2*L-3*h)
                 d['linksum',v]=L*t
                 eq.add(('linksum',v))
-                d['inc']=d.get('rank',0)+h*int(R>0)-h*int(b+h==13)
+                d['inc']=d.get('rank',0)+h*R-h*int(b+h==13)
                 put((*v,L),d)
             continue
         if kind=='Y':

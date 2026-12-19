@@ -55,15 +55,4 @@ def search(job):
     return [(job,[])]
 
 if __name__=='__main__':
-    from multiprocessing import Pool
-    jobs=[]
-    from Replay import last,data
-    for rec in data('Last'):
-        (key,x,K),(U,b)=last(rec)
-        if min(U,b)>=0:
-            for gap in (0,4):
-                for lo,hi in [(0,8),(9,10),(11,b)]:
-                    if lo<=hi:jobs.append((key,x,K,lo,hi,gap,0))
-    with Pool(5) as pool:
-        data=pool.map(search,jobs,chunksize=1)
-    (HERE/'End.json.gz').write_bytes(gzip.compress(json.dumps(sum(data,[]),separators=(',',':')).encode(),mtime=0))
+    raise SystemExit("Archived split. Run Replay.py for the corrected H34 calculation.")
