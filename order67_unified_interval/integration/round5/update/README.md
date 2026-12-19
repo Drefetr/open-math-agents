@@ -1,5 +1,7 @@
 # Order 67 · Round five after all five reviews
 
+**Historical catalogue.** The [H = 34 audit](../../../by_high/H34/README.md) replaces the final restoration calculation. Fourteen certificate references have changed. All masks and counts here are unchanged. The separate [H = 35 exclusion](../../../by_high/H35/README.md) uses this catalogue as input and advances the reduced lower bound to at least 36.
+
 In the historical noncolourable branch, **34 ≤ H₀ ≤ 42** on the original host and **35 ≤ H ≤ 42** after signing and completion. The reduced pure-contact floor rises from 77 to **80**. These are conditional computer-assisted bounds. The original and reduced lower endpoints differ because signing and completion can create highs.
 
 This update integrates all five streams through `17190a5734f3d2243a466d12a67929f388c43ec3`. None is pending at that revision. Use this directory for the current projection. The [reconciled baseline](../README.md) remains reproducible with its historical inventory. The [dependency ledger](Dependencies.md) identifies the exact revisions, imported graph lemmas, independent checks, coverage and residual relaxations.

@@ -109,19 +109,19 @@ def common(H,g,u,b,pars):
     return cols,rhs,sorted(eq,key=str)+sorted(names-eq-{'width'},key=str),len(eq)
 
 
-def evaluate(matrix,p,goal,sign=1):
+def evaluate(matrix,p,goal,sign=1,scale=SCALE,raw=False):
     cols,rhs,names,q = matrix
     assert len(set(names)) == len(names) == len(p)
     assert all(type(v) is int for v in p) and all(v <= 0 for v in p[q:])
     y = dict(zip(names,p))
     y['width'] = 0
-    y[goal] -= sign*SCALE
+    y[goal] -= sign*scale
     residual = min(0,min(sum(y[k]*v for k,v in col.items()) for _,col in cols))
     upper = sum(p[i]*rhs.get(k,0) for i,k in enumerate(names))
     # Restore the goal coefficient in the multiplier map.
-    y[goal] += sign*SCALE
+    y[goal] += sign*scale
     assert 67+435+35+2*35*13**2 <= 13000
-    return (upper-13000*residual)//SCALE, y
+    return (upper-13000*residual)//(1 if raw else scale), y
 
 
 @cache
@@ -224,9 +224,6 @@ def recover35(live,want,full=None):
 
 def check34(live):
     import Trim
-    import Refine
-    import Last
-    import End
 
     def step(mat,t,p,U,B):
         assert t in ('width','B')
@@ -289,41 +286,60 @@ def check34(live):
         assert sum(1<<x for x in allowed)==want
         fixed.update((tuple(k),x) for x in allowed)
     assert not leaves and len(fixed) == 140
-    last = set()
-    for k,x,seq in prices('Fixed'):
-        k=tuple(k)
-        fixed.remove((k,x))
-        m,U,base = Refine.config(k,x)
-        B = 25 if m else 27
-        for t,p in seq:
-            U,B = step(Refine.setup(m,U,B,base),t,p,U,B)
-        if min(U,B)>=0:
-            assert k[0] in (18,20) and not m
-            last.update((k,x,K) for K in range(6,10))
-    assert not fixed and len(last)==124
-    cover = set()
-    for k,x,K,seq in prices('Last'):
-        k = tuple(k)
-        last.remove((k,x,K))
-        U,B = Last.start(k,x)
-        for t,p in seq:
-            U,B = step(Last.last(k,x,U,B,K),t,p,U,B)
-        if min(U,B)>=0:
-            assert k[0]==k[2] and x%2==1
-            cover.update((k,x,K,b,q,s) for b,q,s in product(range(B+1),(0,4),(-11,11)))
-    assert not last and len({q[:3] for q in cover})==5
-    upper = []
-    for (k,x,K,lo,hi,q,s),p in prices('End'):
-        k=tuple(k)
-        mat=End.layer(k,x,K,hi,q,s,lo)
-        score,_=evaluate(mat,p,'angle')
-        upper.append(score)
-        assert score<0
-        for b in range(lo,hi+1):
-            for side in ([s] if s else [-11,11]):
-                cover.remove((k,x,K,b,q,side))
-    assert not cover and len(upper)==34 and max(upper)==-8
-    print('A2. H34 low-excess domains 100, cut triples 210, fixed 140, last 124, final 5, bounds 34, maximum', max(upper))
+    # Partition the independently reconstructed survivors. Use integer
+    # widths here instead of Model.bound, and the proved caps above.
+    sys.path.insert(0, str(BASE.parents[1] / 'by_high/H34'))
+    import CollisionFree
+    cells = defaultdict(list)
+    for (e,c,d),x in fixed:
+        assert (e,c) in ((18,0),(20,0),(22,0),(18,5))
+        u = d-e-c
+        m = c//5
+        assert u>=0
+        V = 18*33 - d - u + 21*m
+        W = V + 18*(34-m) + 2*x
+        W -= (W-e-2*c)%4
+        cut = {(18,0):1366,(20,0):1368}.get((e,c))
+        key = (e,c,max(W,cut) if cut else 0)
+        cells[key].append((d,x,u,W,V))
+    assert len(cells)==12
+    with gzip.open(CollisionFree.PRICES,'rt') as f:
+        proof = json.load(f)
+    limits = {k:survivors[0,k[1]//5,1][1] for k in cells}
+    assert len(proof)==14
+    for k,B,terms in proof:
+        key = tuple(k)
+        e,c,_ = key
+        m = c//5
+        assert limits[key]==B and B>=0
+        # Reuse the constraint columns, independently evaluate each
+        # right side without the H35 affine-price routines.
+        group = [(34,33,e,d,e,1,c,u,m,0,m,0,0,0,c,0,0,0,x)
+                 for d,x,u,W,V in cells[key]]
+        mat = CollisionFree.make_model(group,B)
+        cols,rhs,labels,s = mat
+        assert not {'inc','inc2'}.intersection(labels)
+        assert rhs['upper']==-max(z[3] for z in cells[key])
+        assert max(CollisionFree.bound(t)['WC'] for t in group)==max(z[4] for z in cells[key])
+        assert len(dict(terms))==len(terms)
+        prices34 = [0]*len(labels)
+        for i,y in terms:
+            assert type(i) is int and 0<=i<len(labels)
+            prices34[i] = y
+        # Evaluate once with zero variable coordinates, keeping the exact
+        # numerator so the residual is paid before rounding at each cell.
+        knobs = {'D','e','u','x','T','S'}
+        assert knobs.issubset(labels[:s]) and not knobs.intersection(rhs)
+        numerator,weights = evaluate(mat,prices34,'B',-1,10**11,raw=True)
+        scores = []
+        for d,x,u,W,V in cells[key]:
+            value = (numerator + d*weights['D'] + (e+c)*weights['e'] +
+                     u*weights['u'] + x*weights['x'] + c*weights['T'])
+            scores.append(value//(2*10**11))
+        limits[key] = max(scores)
+        assert limits[key]<B
+    assert max(limits.values())<0
+    print('A2. H34 domains 100, triples 210, cells 140, groups 12, prices 14, maximum B',max(limits.values()))
 
 
 def restoration_options(i,p,a):

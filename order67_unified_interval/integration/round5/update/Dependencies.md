@@ -6,7 +6,7 @@ This snapshot is based on `17190a5734f3d2243a466d12a67929f388c43ec3` on the fork
 |---|---|---|
 | Baseline | `96ac27ea986b23e75eeb0a1afb66978af37bc26c`, `a8771a7acce99e79ac9a86644ead35d28e379d36` | [Reconciliation](../README.md), [fixed-X layers](../Wide.md), [paired assignments](../Signed.md) |
 | 1 | `d2213e117e1298cd1cc52160a3097e5f490f2f05`, `f514a2ff7ab18fec4cc0890a576d5fc1e8fa1927` | [Original, path and greedy audit](A1.md). [A1.py](A1.py) checks all 92 remaining original IDs and the greedy deletion bounds. |
-| 2 | `6e32efd4adb9d028bf843a23527b46c7dc388856`, `30b028ddf5c6c2b071335c4d31674e16b978a89a`, `17190a5734f3d2243a466d12a67929f388c43ec3` | [Restoration audit](A2.md). [A2.py](A2.py) checks 34 final price bounds and reconstructs the 35-high placements in reverse enumeration order. |
+| 2 | `6e32efd4adb9d028bf843a23527b46c7dc388856`, `30b028ddf5c6c2b071335c4d31674e16b978a89a`, `17190a5734f3d2243a466d12a67929f388c43ec3` | [Restoration audit](A2.md). [A2.py](A2.py) checks the [14 replacement prices](../../../by_high/H34/CollisionFree.md) for H = 34 and reconstructs the 35-high placements in reverse enumeration order. |
 | 3 | `0c8d3498e20f059bcc1e5f05986b1e0ebb9a6060`, `97b94a3cf721b8a4204490accd63d79a10685511` | [One to eight inactive lows](A3.md). [A3.py](A3.py) checks independent Hall intersections, link prescriptions and all support rows. |
 | 4 | `9a2465aff04ac32228340ddceea796bad216accf` | [Order 26](A4.md). [A4.py](A4.py) independently checks links, prices, the extra position and spanning. |
 | 5 | `72c35a329a102fbc4c3d698abd3c0019fcaa25df` | [Shared pure neighbours](A5.md). [A5.py](A5.py) evaluates the integer prices at every covered refinement. |
