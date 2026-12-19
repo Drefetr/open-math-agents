@@ -1,0 +1,6 @@
+agent,alone_routes,alone_ids,alone_pairs,increment_routes,increment_ids,increment_pairs,cumulative_routes,cumulative_ids,cumulative_pairs,overlap_routes,overlap_ids,overlap_pairs
+A2,0,0,77,0,0,77,0,0,77,0,0,0
+A3,0,0,0,0,0,0,0,0,77,0,0,0
+A4,3140,12,7932370,3140,12,7932370,3140,12,7932447,0,0,0
+A5,0,0,599923,0,0,270663,3140,12,8203110,0,0,329260
+A1,53860,92,58318087,50720,80,50114977,53860,92,58318087,3140,12,8203110
