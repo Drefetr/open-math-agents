@@ -42,8 +42,39 @@ Use the two vertex classes from [T11.md](T11.md). Write u=D−e−c. The positiv
 
     W_C ≤ 540 − D − u − |S−8r| + 26m − T.
 
-This adds the exact active contribution, the smaller of 10r+S and 26r−S for inactive lows, and the mixed high ceiling. Adding 18(37−m)+2X yields the total width bound. Also W ≡ e+c+S+T modulo four, because internal active marked degree contributes 8a+e, the crossing incidences on A add c and each bare edge contributes four. Round down to this residue before consulting a total-width cap. In particular, for the two last records at E=30 and a=30 reaching Endpoint, D=e=30 forces c=u=0, and the exterior has only pure vertices. Here X=98 gives W ≤ 1372 and W ≡ 2 modulo four. The Endpoint certificate uses W ≤ 1370, g=2 and B=15. After accounting for every column deficit the integer right side is −54,331,389,204. Both j values fail.
+This adds the exact active contribution, the smaller of 10r+S and 26r−S for inactive lows, and the mixed high ceiling. Adding 18(37−m)+2X yields the total width bound. Also W ≡ e+c+S+T modulo four, because internal active marked degree contributes 8a+e, the crossing incidences on A add c and each bare edge contributes four. Round down to this residue before consulting a total-width cap. In particular, for the two boundary records at E=30 and a=30 formerly reaching Endpoint, D=e=30 forces c=u=0, and the exterior has only pure vertices. Here X=98 gives W ≤ 1372 and W ≡ 2 modulo four. The Endpoint certificate uses W ≤ 1370, g=2 and B=15. After accounting for every column deficit the integer right side is −54,331,389,204. Both j values fail this test independently. In the revised run Individual already removes them.
 
 Split prices use (r,m,g,B,U*,S,T,V), with U* and V upper bounds on W and W_C. These are used only at g=1 for a ≥ 29, E ≤ 28. If the inactive low or mixed high is unique, restrict its marked degree at both ends of the contact table to its degree sum. For each pure type separately sum the two-price comparisons. The starting allowance per centre at prices A ≥ B′ is B′U*+(A−B′)V. Deduct exactly the same incidence losses and thresholds as in T11. The joint inequality is still required.
 
 The direct bit check tests each upper bound in its own residue class. The other implementation masks the part above a price's width cap before filtering and puts that part back. In both versions the B parameter must cover at least floor((K−e)/2)+5r+8m. All classes use only integer arithmetic in verification.
+
+
+## Final width certificates
+
+Tight.json.gz uses precisely the Split format and inequalities, with 40 further parameter groups. At a=29, E=e=24, D=29 and X=99 the sole remaining placement has c=S=5, u=m=T=0. In particular the inactive low is the entire marked exterior. The positive width cap is V=540−29−3=508 and the total cap before rounding is 508+666+198=1372. Its required residue is 34 modulo four, so W ≤ 1370. The bare cap is (50−24)/2+5=18. A single live deletion suffices since a proper witness needs at least 133 union edges. For the group (1,0,1,18,1370,5,0,508) the integer price on the constant and eight coordinates (1,29,29,99,5,0,0,34,24) yields **−58,444,812,246** after including the entire column-deficit allowance. This contradicts the necessary nonnegative bound. The test uses I and the hitting threshold, so the same contradiction applies at E=22 when the other parameters agree.
+
+## Omissions and critical neighbour costs
+
+Use Omit.json.gz only for a=30, g=1, m≤2 and 22≤E≤e≤28. In this range every minimal witness spans, and the comparison after **any** active deletion is terminal. This file uses the same groups as Tight, with three further rows. All arguments below refer to the same placement.
+
+### Counting actual closures
+
+In the positive-root repair inequality inc from [Contact](Contact.md), each triangle costs six oriented walks. The vertex sum of 2L is exactly six times the triangle count. Thus one may subtract 2L in place of 3h at each positive middle, still allowing both bare continuations and the same isolated-path payments. An isolated path goes to an outsider and a triangle closure goes to a neighbour, so these losses are disjoint. Equivalently the new row inc2 is inc minus the sum of 2L−3h. This argument does not deduct the stronger angle loss in that row.
+
+### Local supply at one positive root
+
+Fix a positive root of degrees b,h and internal bare count R. Put k=8 on A, zero otherwise. Its pure neighbours of degrees d contribute at most 2(d−1) each to the doubled contact floor of [MiddleAudit](../../integration/MiddleAudit.md). A bare continuation at a bare first edge costs two units. The R internal bare neighbours therefore supply at most 8R+6 min(m,R), since their bare degrees are at most five on A and eight on mixed highs. A marked first edge through a vertex of width w supplies at most w−1 before triangle closures. This gives at most 17h+3 min(m,h−k), since at least k of the neighbours are lows, with width at most 18, and mixed highs have width at most 21. Remove 2L for the triangles through the root. Rank or repair savings are not needed in this local estimate.
+
+At active roots the supply is smaller still. Fix one spanning Q. A marked neighbour in Q of Q-degree d' has width at most 26−d' and costs at least d'−8 from the allowance 17. At a root of Q-degree eight the sum of d'−8 over Q-neighbours is at least **four**, and at degree nine at least **one**. Indeed over all 6591 [seeds](../../critical_transfer/round3/Cascade.md) take the minimum of the number of heavy neighbours plus the number of mandatory large neighbours at each degree. The latter are contained in the former. The shell replay computes these minima directly from the hash-checked catalogue. Hence at marked degree h=8 deduct four, at h=9 deduct one even if Q-degree is eight. At greater h deduct zero. These are extra constraints on the host, independent of which spanning Q was fixed.
+
+For each positive type sum the resulting upper bounds minus the doubled floor, using the exact pure-slot degrees. This is local. The vertex contributions are affine in L, so the original interpolation remains valid.
+
+### A common omission estimate including mixed highs
+
+Write ρ for marked triangles minus marked edges in the whole host. By column independence ρ≥0, and 6ρ is the sum of 2L−3h. All marked edges lie in C and number 120+(e+c+T)/2, checked at most 146. At pure y let F=N(y) and let J_y be the slack of its width inequality above including the nonactive reimbursement. In particular J_y≥0. Then
+
+    5 J_y + 2ρ ≥ 2 Σ_{v in F∩A} (Lᵥ−hᵥ).
+
+If F misses A the right side vanishes. Otherwise deleting y and F leaves a colourable marked restriction, and the width baseline is the direct comparison with independence number at most twelve. Any reimbursement weakens that baseline. Since F is independent, the remaining marked edges minus triangles equal −ρ plus the sum of L−h over F∩C. Mixed contributions are nonnegative. By the [simultaneous omission lemma](../../inactive_recurrence/round5/README.md) under the 146-edge cap, at least one fifth of the positive part of this difference may be omitted in the two comparisons together. The proof uses the triangle-free conflict graph of never-minority edges in [Omit](../../simultaneous_selection/transition/Omit.md). Each omission raises the necessary width by two. This proves the inequality without requiring a common colouring for distinct roots.
+
+Sum the displayed inequalities over Y and multiply by three. The resulting row is 15 times joint, plus |Y| times the sum of 2L−3h, less six times the sum on A of (b−R)(L−h). This proves omit. It allows mixed highs without treating them as active, even when their own link contribution is positive.

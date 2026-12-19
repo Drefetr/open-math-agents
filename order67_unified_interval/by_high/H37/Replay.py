@@ -121,11 +121,16 @@ def verify():
         assert sum(d*t for d,t in enumerate(nums,8))==2*size
         for k in h:
             if k[1]==27 and 108+k[2]//2>=size:assert not cur[k]
-    for stage in ('Stars','Individual','Endpoint','T11','Split'):
+    for stage in ('Stars','Individual','Endpoint','T11','Split','Tight','Omit'):
         rows=Stars.prices(stage+'.json.gz')
         for kt,v in list(candidates.items()):
             k,t=kt
-            if stage in ('T11','Split') and (k[1]<29 or k[2]>28):continue
+            if stage in ('T11','Split','Tight') and (k[1]<29 or k[2]>28):continue
+            if stage=='Omit':
+                c,m,S,T=t
+                if k[1]!=30 or k[2]<22 or k[4]>28 or m>2:continue
+                assert k[-1]==1 and Path.hit(30,k[2])==1
+                assert 120+(k[4]+c+T)//2<=146
             y=Stars.passmask(k,*t,v,rows)
             assert y==Stars.passmask(k,*t,v,rows,audit=True)
             if y:candidates[kt]=y
@@ -141,7 +146,32 @@ def verify():
         H,a,E,D,e,j=k
         assert j==1 and a in (29,30)
         assert Path.possible(a,4*a+E//2,0,0)==[a]
+    reduce('Transfer',{k:x if not x or 4*k[1]+k[2]//2>={29:128,30:131}[k[1]] else 0
+                       for k,x in cur.items()})
+    assert all(k[1]==30 for k,x in cur.items() if x)
+    check_exterior(cur,candidates)
     return h,cur,removed,stages
+
+
+def check_exterior(cur,candidates):
+    # These are necessary choices, projecting the price tables onto the
+    # final masks. Join may constrain individual choices further.
+    pure,mixed={},{}
+    for k,x in cur.items():
+        if not x:continue
+        H,a,E,D,e,j=k
+        opts={t:v&x for (key,t),v in candidates.items() if key==k and v&x}
+        if D-e<5:
+            assert opts=={(0,0,0,0):x}
+            pure[k]=x
+        else:
+            assert (E,D,e) in {(22,27,22),(22,28,22),(22,29,24),(24,29,24)}
+            expected={(5,1,0,5):x}
+            if D==28:expected[6,1,0,6]=1<<99
+            assert opts==expected
+            mixed[k]=x
+    assert (len(pure),sum(x.bit_count() for x in pure.values()))==(19,143)
+    assert (len(mixed),sum(x.bit_count() for x in mixed.values()))==(4,19)
 
 
 def encode(rows):

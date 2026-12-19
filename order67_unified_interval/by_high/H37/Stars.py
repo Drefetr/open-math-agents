@@ -1,6 +1,7 @@
 """Joint test for the entire family of closed pure neighbourhoods."""
 from Contact import model, knobs, here, checked
 from Path import due
+from System import floor
 from functools import cache
 import gzip, json
 
@@ -37,7 +38,28 @@ def options(b,p,n):
             forkey.append((l,j,C,z,k,c))
     return forkey
 
-def build(r,m,g,B,U=None,t11=False,tight=None):
+
+
+def closure_rows(c,v,m):
+    """Common Q-degree bounds, actual link closures and simultaneous omissions."""
+    kind=v[0]
+    c['omit']=15*c.get('joint',0)
+    c['inc2']=c.get('inc',0)
+    if kind in ('A','M'):
+        _,b,h,R=v
+        k=8 if kind=='A' else 0
+        L=(c['tri']+3*h)//2
+        f=8*R+6*min(m,R)+17*h+3*min(m,h-k)-2*L-floor(b,h,k)
+        if k:f-={8:4,9:1}.get(h,0)
+        c['local',kind,b,h,R]=f
+        c['inc2']-=c['tri']
+        c['omit']+=(37-m)*c['tri']-(6*(b-R)*(L-h) if k else 0)
+    elif kind=='C':
+        _,d,p,K,b,h,R=v
+        c['local',K,b,h,R]=2*(d-1)
+
+
+def build(r,m,g,B,U=None,t11=False,tight=None,closure=False):
     if t11:import T11
     rows,rhs,L,s=model(r,m)
     eq=set(L[:s])|set(knobs[:-1])
@@ -110,6 +132,7 @@ def build(r,m,g,B,U=None,t11=False,tight=None):
                     f['angle']=c.get('rank',0)+3*h-max(loss,2*l)
                     f['cap2']=c.get('cap',0)+3*h-max(loss,2*l)
                     f['tri']=2*l-3*h
+                    if closure:closure_rows(f,v,m)
                     cols.append(f)
             continue
         if kind=='Y':
@@ -154,11 +177,13 @@ def build(r,m,g,B,U=None,t11=False,tight=None):
                 f=c.copy()
                 if d in (11,12):f['cnf',d,p]=l-R
                 f['supply',(k,b,h,R)]=-l
+                if closure:closure_rows(f,v,m)
                 cols.append(f)
             continue
         if kind=='edge':
             _,d,p,u,q=v
             c['joint']=-4*(u+d)
+        if closure:closure_rows(c,v,m)
         cols.append(c)
     rhs['bare']=-2*B
     labels=sorted(eq,key=str)+sorted((set(rhs)|set().union(*(set(c) for c in cols)))-eq,key=str)
@@ -174,7 +199,9 @@ def prices(filename='Stars.json.gz'):
         if not vectors: continue
         if len(cap)==4:
             assert g==1
-            sys=build(*group[:5],t11=True,tight=cap[1:])
+            closure=filename=='Omit.json.gz'
+            if closure:assert r==0 and m<=2
+            sys=build(*group[:5],t11=True,tight=cap[1:],closure=closure)
         else:
             sys=build(*group,t11=filename=='T11.json.gz')
         assert tuple(group) not in out

@@ -28,7 +28,7 @@ def model(r,m):
             lost=min(4*h-8 if kind=='A' else 4*h-10,3*h+h%2) if h<=10 else 4*h-(8 if kind=='A' else 10)
             c['angle']=c.get('rank',0)+3*h-lost
             c['cap2']=c.get('cap',0)+3*h-lost
-            c['inc']=c.get('rank',0)+h*((R>0)-(b+h==13))
+            c['inc']=c.get('rank',0)+h*(min(2,R)-(b+h==13))
             c['bAA']=-R if kind=='A' else R
         if kind=='Y':
             _,b,p=v
