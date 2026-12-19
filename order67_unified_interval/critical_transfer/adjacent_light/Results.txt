@@ -1,0 +1,12 @@
+common, sides, ordered pairs, blocked, nonempty intersection, nonempty shapes 2 44 1936 1936 0 [(1, 2)]
+common, sides, ordered pairs, blocked, nonempty intersection, nonempty shapes 3 168 28224 10560 1728 [(0,), (0, 1), (0, 1, 2), (0, 2), (1, 2)]
+exclusion gaps [-868, -3156, -2396, -1636, -876, -116, -736, -488, -320, -488, -424]
+131 131 Floor132 7 72
+131 132 Floor132 5 30
+131 133 Floor132 2 10
+132 132 Mixed 1 2
+132 132 Pure 3 17
+132 132 Saturated 1 11
+132 133 Pure 2 10
+133 133 Pure 2 10
+ten-set scaled bounds [4000000, 5000000, 5306672, 5290556, 5241540, 5261440, 5176178]
