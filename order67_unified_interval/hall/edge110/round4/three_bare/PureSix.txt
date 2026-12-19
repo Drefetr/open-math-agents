@@ -1,0 +1,5 @@
+core 12 parents 736 singles 783118 rows 719723 pairs 1298638 triples 278430
+core 13 parents 1316 singles 317484 rows 16304 singles 51954 rows 29894
+shape 0 candidates 278243 legal visits 51 classes 7 pairs 12 triples 0 two pairs 0
+shape 1 candidates 16 legal visits 8 classes 24 pairs 0 triples 0 two pairs 0
+shape 2 candidates 5178 legal visits 224 classes 97 pairs 0 triples 0 two pairs 0

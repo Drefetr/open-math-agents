@@ -1,0 +1,21 @@
+cap 6 order 12 saturated 1 bases 64 pairs 0
+cap 6 order 11 saturated 17 bases 1961 pairs 270922 visits 1961 145256 839769 106397 4335 0 0
+cap 7 order 14 saturated 48 bases 215 pairs 11526 visits 215 3060 2013 160 0
+Cap 6 order 12 parents 17 partial 114 roots 3 bases 8
+with a second bare edge at order 13 visits 0
+quadruples 0 triples 0 pairs 32 visits 8 32 0
+Cap 6 order 11 parents 25 partial 8612 roots 4593 bases 8899
+with a second bare edge at order 12 visits 4916
+quadruples 0 triples 59 pairs 1930181 visits 8899 135947 308397 137532 6401 21 0 0
+kind 0 bare 3 size 9 bases 74 pairs 4981 triples 0 visits 370 978 1638 621 50 1 0 0 0
+kind 0 bare 3 size 10 bases 2 pairs 0 triples 0 visits 4 0 0
+kind 1 bare 3 size 9 bases 1672 pairs 129559 triples 115 visits 8360 51017 231780 177959 94499 25908 1390 0 0
+kind 1 bare 3 size 10 bases 5 pairs 0 triples 0 visits 10 0 0
+kind 2 bare 3 size 9 bases 4493 pairs 299772 triples 0 visits 22465 132343 290388 53313 828 0 0 0 0
+kind 2 bare 3 size 10 bases 7 pairs 1 triples 0 visits 14 1 0
+kind 3 bare 3 size 9 bases 19670 pairs 1090663 triples 44 visits 98350 621138 2393552 1854443 325308 15814 782 12 0
+kind 3 bare 3 size 10 bases 14 pairs 0 triples 0 visits 28 0 0
+kind 4 bare 2 size 8 bases 1573 pairs 645302 triples 14134 visits 6292 0 54275 40190 63599 72101 78035 120299 2338 0
+kind 4 bare 2 size 9 bases 278 pairs 8440 triples 0 visits 1112 8279 12205 1518 576 80 0
+kind 5 bare 2 size 8 bases 5397 pairs 2666354 triples 14388 visits 21588 0 56784 83229 161718 183461 408239 1487897 90829 0
+kind 5 bare 2 size 9 bases 770 pairs 29317 triples 0 visits 3080 29233 78584 34184 1700 4 0
