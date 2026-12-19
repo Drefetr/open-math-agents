@@ -2,9 +2,19 @@
 
 **43 highs are excluded in the noncolourable branch.** Under the historical computer-assisted inputs, [every embedded minimal witness has order at least 25](critical_transfer/RoundTwo.md). It uses only lows, so the original host and its signed, completed successor each have at most 42 highs. The [omission proof](integration/Omission.md) also excludes **33 highs in the reduced noncolourable host**. The remaining intervals are **34–42 reduced** and **33–42 original**. The colourable branch already gives the required two triangle-free comparison graphs. Neither branch here proves the full Erdős 151 result.
 
-## Round two
+## Round three · Hall prices and the 25-vertex cut
 
-The [current proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through d8160cd7b59efa1a783faa8129caca6419976194. The replay reduces 17,415 states to **6,616 states in 399 groups** and 40,846 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
+[Joint catalogue v2](integration/round3/v2/README.md) retains **6,245 reduced states in 377 groups, with 36,890 records**. The [induced cap baseline](hall/README.md) had 6,551 states, 390 groups and 39,502 records. [Version 1](integration/round3/README.md) tests the eight Hall prices and [87 crossing prices](integration/round3/CrossingHall.md) inside the search over active slack and internal bare edges. At a=27 and e=38 the reduced host must have H=40. This removes the E=38 groups at H=38 and 39 for that order.
+
+The [25-vertex theorem](pure_neighbourhoods/round3/Contact.md) caps each such witness at **112 edges**. Version 2 also bounds the total contacts of disjoint exterior subsets in the same population. At H=42 the count falls from 220 states to **167 in five groups, with 438 records**. Here E is in {16,18,20,22,24} and **X−E≥63**. The opposite bound X−E≤62 would exclude this endpoint. Across the interval X≥77 remains sharp in the numerical search.
+
+At original H₀=33, all [119 origins](integration/round3/v1/Origins.csv) still admit routes. The original crossing bound at a=32 removes 300 paired rows from the 135,929-row ID join. The [paired replay](integration/round3/v1/SignedCounts.csv) gives 135,629 rows and 187 successor states in each orientation. Both floors remain tight on 86 rows. All these routes have a>25.
+
+See [counts by H](integration/round3/v2/Counts2.csv), the [dependency ledger](integration/round3/Dependencies.md), [v2 proof and Lean scope](integration/round3/v2/README.md) and [residuals](integration/round3/v2/Joint2.csv.gz). From this directory run `bash integration/round3/v2/Replay.sh --full /tmp/order67-full` to rebuild both versions from the historical component inputs.
+
+## Round two · historical catalogue
+
+The [round-two proof and dependency ledger](integration/Terminal.md) integrates the five specialist directories through d8160cd7b59efa1a783faa8129caca6419976194. The replay reduces 17,415 states to **6,616 states in 399 groups** and 40,846 records. It checks common integer counts for degrees, incidence, cut costs and deletion bounds. The underlying individual vertex allocations and neighbourhoods still need to be realised together.
 
 * **Common endpoint bound.** [Both endpoints](integration/TwoEnds.md) require **2(X−E) ≥ 124 + 7r**. This applies at reduced H=42 and to the minimum-positive and reverse completed successors of original H=33. The opposite strict inequality remains open.
 * **Reduced host.** X≥77. At 77 only 35 states in 15 groups remain, all at H=34–38 with r=0 and at most one mixed high. Both 77 and 78 require E in {44,46,48,52} and a nonterminal first deletion. Every reduced obstruction has six to eight independent pure contributors of total degree at least 74 by [Weight](pure_neighbourhoods/five/Weight.md).
