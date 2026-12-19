@@ -1,0 +1,49 @@
+# Restoring every pure neighbourhood in one host
+
+These inequalities concern the completed reduced host. Keep the contact notation of [Contact.md](Contact.md), in particular C = A ∪ inactive lows ∪ mixed highs, n = 30+m and |Y| = 37−m. A pure vertex y has degree d, independent neighbourhood F and p neighbours in C. Put t=d−p and let pₐ count contacts with A. Use degrees and edge labels from the host unless a restriction is specified.
+
+## The common width
+
+Let g be any integer at least the threshold in [Path.py](Path.py). The deletion argument in the [proof note](README.md) allows at most (g−pₐ)₊ additional live deletions after removing y and F. This statement uses the live order of the chosen vertices, even when several neighbours of F cease to be active. Choose maximum current weight each time. Every live witness has strictly more than four times its order in edges. Thus the maximum weight is at least nine.
+
+The two comparison graphs on the remainder have independence number at most twelve. An independent set is safe and y can be adjoined to it. Their combined degree sum is the remaining width. Use the imported overlap floors in [deletion_rows.py](../../active_contacts/deletion_rows.py). On deleting y and F exactly twice the sum of w on F is lost, as F is independent and contains all neighbours of y. Consequently
+
+    W − 2 Σ_F w ≥ L(d,pₐ),
+    L(d,q) = min { 4 F₁₂(66−d−i) + 18i : 0 ≤ i ≤ (g−q)₊ }.
+
+At each nonactive positive contact reimburse the maximum of the ceilings of (L(d,p)−L(d,p−j))/j over 1 ≤ j ≤ min(p,r+m), or zero for an empty range. This covers the saving for the actual j. Sum over every y in Y. The left starts with |Y|W. Each C-to-Y incidence pays twice the C weight less any reimbursement. A pure edge of degrees d and u pays 4(d+u). This proves the joint row using the *actual* W. The separate Individual prices also sum the same inequalities by type (d,p), replacing W by the bucket upper bound supplied with the price. A price is applied only if that bound covers the placement at the tested X.
+
+When g=1 the Individual system also uses the single-deletion inequality phi in [Round 5](../../inactive_recurrence/round5/README.md). Every active deletion is terminal. For each target of weight w the basic charge is (a−[active])φ₁(w). Add φ₁(w−1)−φ₁(w) for eight marked hits per active target. Count every active-to-pure bare hit with φ₁(w−2)−φ₁(w). For every remaining bare hit from A add 100, the minimum of this difference at 2 ≤ w ≤ 21. Here φ₁ is the comparison function in deletion_rows, distinct from the score penalty. The phi row is the negative of this charge.
+
+## One private group table
+
+Use the [restoration bounds](../../inactive_recurrence/round5/High.md) and [Round 5 refinements](../../inactive_recurrence/round5/README.md) on **all** C users outside F. The insertion proofs need only no safe fourteen, K₄-freeness and the definitions of marked and bare. The zero caps for d=10,11,12,13 are 17,8,3,0. A zero has no bare contact in F. A single has exactly one. Each group of singles at one anchor is independent and has size at most 14−d. At d=11,12 use the following data together.
+
+* Let z count zeros and i,j count singles at pure and positive anchors. Then i ≤ (14−d)t, j ≤ (14−d)p, z+i+j ≤ n−p. A zero needs a positive anchor by diameter. The clipped bare deficit is l=2z+i+j. Hence total bare contacts are at least 2(n−p)−l and twice the clipping cost at y in the half-loss convention is at least twice the marked hits minus 2l. Also j ≤ Σ min(14−d,R) on positive anchors.
+* Put k=(i−t)₊+(j−p)₊. At twelve there are at least k doubles. Each zero pair, zero versus double and pair of doubles needs a conflict, so the requirement is at least binom(z+k,2). At eleven put K=(z−3)₊k. The required conflict count is at least binom(z,2)−floor(z²/3)+K+[(i−2t)₊+(j−2p)₊](ceil(k/2)−1)₊ by the double/triple argument in High. A conflict is a bare pair or a pair forming a triangle at an anchor. The total capacity is B+Σ(Lᵥ−Rᵥ) over positive anchors, where B bounds bare edges in C and Lᵥ is the number of edges in the marked link. The Rᵥ bare edges touching each anchor cannot be conflicts.
+* Zero-to-group conflicts require at least zk at twelve or K at eleven. Their capacity is B+(13−d)(Σhᵥ−z), since each zero uses a marked hit and each marked incidence of a single witnesses at most 13−d such conflicts. The three-zero rules lose, z3, zero and zeroH are those of Round 5. A triangle of zeros needs three distinct anchors. Each zero then has at most 9−k pure neighbours. The sum of their marked degrees is at least 2k+15. Eligibility is charged at most |Y|−(b−R) times per vertex. Options are discarded only for a fixed z, with weakly greater deficit l, weakly smaller j, conflict cost and k in the retained option. All dependent demands weaken in that direction.
+
+Two additional charges are useful.
+
+1. At twelve every zero has h+R ≥ k+z+1. It sees all z−1 other zeros and a member of each of k doubles, all in C outside F. It also sees a position in F by diameter, necessarily marked. The resulting count is at least k+z, and with two such positions at least k+z+1. With only one, every marked conflict above uses this position. It witnesses at most h−3 of them, since its neighbours in the zero's marked link form an independent set of a triangle-free nonbipartite graph of order h. Indeed the complement of an independent set of size h−2 has just two vertices, and a shortest odd cycle already requires three outside. Thus h+R ≥ k+z+2 in this case. Sum the weaker k+z+1 demand for every threshold 8 through 13, with the same |Y|−(b−R) occurrence limit. This is fund.
+2. A marked-position reimbursement at y in the incidence inequality of Contact requires a user with just one contact, marked. For each positive anchor there are at most 14−d such users, since all of them together with the other anchors are safe. They lie in the anchor's safe neighbourhood and have no other contacts into F. This bounds zeroP by (14−d)p as well as by the zero count. With three zeros at twelve each already needs two anchors.
+
+## The same links pay for conflicts and path losses
+
+Every positive link is triangle-free with no bipartite component by column independence. Hence h ≤ Lᵥ ≤ floor((h−1)²/4)+1. For the upper bound, take a shortest odd cycle of length 2s+1. Every other vertex sees at most two of it, since two consecutive neighbours around its own neighbour set at odd gap would otherwise give a shorter odd cycle. Apply Mantel outside and maximise at s=2. At an active vertex also Lᵥ ≥ 10. Indeed a critical sublink has minimum degree two and deleting any one edge cannot make it bipartite. For order eight, fewer than ten edges would give an eight-cycle, two cycles joined by a path or vertex, or three internally disjoint paths between two ends. Two odd cycles sharing at most one vertex need at least nine vertices. In the three-path case one edge hits all odd cycles. For larger sublinks minimum degree two gives the result at order ten or higher, and order nine with nine edges would just be a cycle. At these small orders the critical sublink is connected since every component is nonbipartite and needs at least five vertices.
+
+Charge the maximum of 2Lᵥ and the orientation loss proved in Contact. The global sum of 2Lᵥ−3h is nonnegative by triangle rank. At each positive type match the sum of Lᵥ on the pure incidences to (b−R)Lᵥ on the vertices. Only interval endpoints and the integral kink of the maximum are needed on vertex columns by linear interpolation. Incidence columns need only endpoints. The split preserves total mass. The same 20,000 bound and integer price audit as in Contact therefore apply.
+
+The files Stars.json.gz, Individual.json.gz, Endpoint.json.gz and T11.json.gz are lists of integer dual vectors grouped by (r,m,g,B) with the extra final width cap for Individual and Endpoint. The [two-price extension](T11.md) uses the same table. Numerical searches are unnecessary for replay. Each application has the same fixed positive degree sums, active cut, slack and X. All relaxed solutions are left undecided.
+
+## Split prices and rounding
+
+Use the two vertex classes from [T11.md](T11.md). Write u=D−e−c. The positive part W_C satisfies
+
+    W_C ≤ 540 − D − u − |S−8r| + 26m − T.
+
+This adds the exact active contribution, the smaller of 10r+S and 26r−S for inactive lows, and the mixed high ceiling. Adding 18(37−m)+2X yields the total width bound. Also W ≡ e+c+S+T modulo four, because internal active marked degree contributes 8a+e, the crossing incidences on A add c and each bare edge contributes four. Round down to this residue before consulting a total-width cap. In particular, for the two last records at E=30 and a=30 reaching Endpoint, D=e=30 forces c=u=0, and the exterior has only pure vertices. Here X=98 gives W ≤ 1372 and W ≡ 2 modulo four. The Endpoint certificate uses W ≤ 1370, g=2 and B=15. After accounting for every column deficit the integer right side is −54,331,389,204. Both j values fail.
+
+Split prices use (r,m,g,B,U*,S,T,V), with U* and V upper bounds on W and W_C. These are used only at g=1 for a ≥ 29, E ≤ 28. If the inactive low or mixed high is unique, restrict its marked degree at both ends of the contact table to its degree sum. For each pure type separately sum the two-price comparisons. The starting allowance per centre at prices A ≥ B′ is B′U*+(A−B′)V. Deduct exactly the same incidence losses and thresholds as in T11. The joint inequality is still required.
+
+The direct bit check tests each upper bound in its own residue class. The other implementation masks the part above a price's width cap before filtering and puts that part back. In both versions the B parameter must cover at least floor((K−e)/2)+5r+8m. All classes use only integer arithmetic in verification.
