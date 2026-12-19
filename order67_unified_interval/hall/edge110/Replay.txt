@@ -1,0 +1,16 @@
+k, minimum 0 60
+k, minimum 1 0
+k, minimum 2 0
+k, minimum 3 78
+B, profiles, maximum excess over three 2 9 1
+B, profiles, maximum excess over three 3 313 6
+histograms, X pairs, states 1258 31685 97
+E, rows, D count, maximum D 16 421 33 56
+E, rows, D count, maximum D 18 421 33 56
+E, rows, D count, maximum D 20 416 31 53
+B counts [(0, 3), (1, 6), (2, 160), (3, 771), (4, 312), (5, 6)]
+histograms, X pairs, states 588 16119 78
+E, rows, D count, maximum D 16 196 26 46
+E, rows, D count, maximum D 18 196 26 46
+E, rows, D count, maximum D 20 196 26 46
+B counts [(0, 3), (1, 6), (2, 6), (3, 372), (4, 201)]
