@@ -1,0 +1,38 @@
+-- The runner supplies imports and either four source definitions in this namespace
+-- or the compiled Order67NormalForm import. Never put this probe on the import path.
+namespace Erdos151.Order67.Adapters.SourceCheck
+
+open scoped Classical
+open Erdos151.Residual Erdos151.RootedColoring
+
+variable {n : ℕ} (G : SimpleGraph (Fin n))
+
+theorem safe (S : Finset (Fin n)) : SafeOn G S ↔ Safe G S := Iff.rfl
+theorem count : highCountOn G = highCount G := rfl
+theorem complete : Diameter G ↔ DiameterTwo G := Iff.rfl
+
+theorem signing : NoSigning G ↔
+    ∀ sign : Fin n → Fin n → Option Bool, (∀ a b, sign a b = sign b a) →
+      (∀ a b, Bare G a b → sign a b ≠ some false) →
+      (∀ a b c, G.Adj a b → G.Adj a c → G.Adj b c →
+        (triangleHasColor sign false a b c ↔ triangleHasColor sign true a b c)) →
+      ¬ ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ sign a b = some false := Iff.rfl
+
+theorem host (X : SimpleGraph (Fin 67)) (k : X.CliqueFree 4)
+    (cap : ∀ S, Safe X S → S.card ≤ 13)
+    (bad : ¬ ∃ c, GoodEdgeColoring (nonbareGraph X (Function.Embedding.refl _)) c) :
+    ∃ H : SimpleGraph (Fin 67), H.CliqueFree 4 ∧ (∀ S, Safe H S → S.card ≤ 13) ∧
+      (¬ ∃ c, GoodEdgeColoring (nonbareGraph H (Function.Embedding.refl _)) c) ∧
+      (∀ Q, Witness H Q ↔ Witness X Q) ∧ NoSigning H ∧ DiameterTwo H ∧
+      (∀ v, 6 ≤ H.degree v ∧ H.degree v ≤ 13) ∧ highCount X ≤ highCount H := by
+  obtain ⟨H, r⟩ := reduce67 X k cap bad
+  exact ⟨H, r.free, r.cap, r.bad, r.witness, r.stable, r.diameter, r.degree, r.highCount_le⟩
+
+end Erdos151.Order67.Adapters.SourceCheck
+
+open Erdos151.Order67.Adapters
+#print axioms SourceCheck.safe
+#print axioms SourceCheck.count
+#print axioms SourceCheck.complete
+#print axioms SourceCheck.signing
+#print axioms SourceCheck.host
