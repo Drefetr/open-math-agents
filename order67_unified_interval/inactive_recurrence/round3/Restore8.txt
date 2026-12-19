@@ -1,0 +1,2 @@
+order 7, bases 170, pairs 120139, triples 37626, quads 0
+visits by remaining excess (10 to 0) 680 0 90468 0 7603 3710 2878 6168 16824 791 0

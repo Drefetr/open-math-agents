@@ -1,0 +1,3 @@
+cap 6 order 12 saturated 1 bases 64 pairs 0
+cap 6 order 11 saturated 17 bases 1961 pairs 270922 visits 1961 145256 839769 90190 2496 0 0
+cap 7 order 14 saturated 48 bases 215 pairs 11526 visits 215 3060 2013 113 0
