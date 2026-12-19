@@ -1,0 +1,64 @@
+# Reduced H = 39 at order 67
+
+**Narrowed, still open.** Every minimal noncolourable marked witness spans all 28 lows. On the pinned projection the individual edge count M, the union edge count U and the induced marked edge count I satisfy
+
+    124 ≤ M ≤ U ≤ I ≤ 129.
+
+Every active deletion makes the inherited marked graph colourable. Every witness has maximum degree at most twelve. If M ≤ 128 it has at least M+1 triangles. All new conclusions here are outside Lean.
+
+## Input and replay
+
+The fresh publication checkout of `Drefetr/open-math-agents`, branch `research/order67-ten-high`, started at `5e293561975f2316af44f4aab2c2822dc96a08ac`. It was an ancestor of the comparison commit `1a9cb153674c52b2dcffd1f548fa3be8e15a7915`. The latter was recovered from the shared `Order67-40High.bundle` and checked in a separate worktree. There we ran the following in `order67_unified_interval/critical_transfer/round17`.
+
+    python3 Impact.py
+    python3 Frontier.py
+
+The copy [Round17.csv.gz](Round17.csv.gz) is the complete unmodified After.csv.gz from that revision. SHA-256 is `306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6`. [Populations.csv](Populations.csv) comes from the same directory. Only the reduced H = 39 slice is acted on.
+
+Run from the repository root with Python 3.11+, Bash and GNU C++17 on Linux.
+
+    bash order67_unified_interval/by_high/H39/replay.sh
+
+This runs the new proofs and checks the saved tables without rewriting them. Builds go to temporary storage. No optimisation solver or external Python package is needed. An optional argument is an absolute directory containing the historical seeds and catalogue, both hash-checked. For regeneration only, run `python3 -B Check.py --write` in this directory and then replay. The published inputs needed for compilation include `active_contacts/round3/Weighted.cpp`, `critical_transfer/round3/Seeds.py`, `critical_transfer/round5/Exterior.py`, their imports and the TenLinks source in the repository's order67_lower33 tree. Older graph theorems remain dependencies. The script does not reconstruct the entire historical proof chain.
+
+## Scope and separation
+
+Use the [reduced hypotheses](../../integration/MiddleAudit.md), [definitions](../../integration/Proof.md) and [joint projection](../../integration/JointProof.md). The order-67 host is K₄-free, has no safe fourteen, maximum degree thirteen, diameter at most two and no nonempty partial signing giving both signs to every touched triangle. Bare edges lie in no triangle. A safe set contains no triangle and no bare edge. The inherited marked graph has no red/blue edge colouring avoiding monochromatic triangles. All restrictions preserve the labels in the host. The 39 highs have bare degree at least six. H denotes the reduced count. This does not determine the original count H₀.
+
+Let Q be an edge-minimal noncolourable subgraph of the marked graph with its isolates omitted. The seven-position extension gives minimum degree eight. Hence Q can contain only lows. Write A for the union of the witness supports and a for its order. Use U = 4a+E/2 for the size of the edge union and I = 4a+e/2 for the induced marked size on A. D is the total active bare-degree shortfall from five. It equals e plus the marked cut and the total ambient degree shortfall from thirteen on A. X is the pure excess, the sum of (bare degree − 9)₊ over pure vertices. The notation X for a prescribed set in the local witness proof is separate.
+
+At the comparison revision use critical transfer Round 13 for order at least 27 and Rounds 14–15 for at least 125 edges at order 27. Their embedded hypotheses hold at H = 39 in the interval 33–43, including for proper supports. This leaves only orders 27 and 28. At order 27 the complement of the witness contains 39 highs and one low. Its inherited markings are colourable because no minimal obstruction fits there. The same argument applies with all 28 lows in the witness. There is no assumption that the extra low at order 27 has high-vertex contact bounds.
+
+1. **C27.** [A strengthened Hall inequality and 40-vertex weight check](I27.md) give at most 124 induced marked edges on any 27-set with internal marked minimum degree eight and colourable exterior. This contradicts the individual floor, excluding all 41 records at a = 27 and every omitted-active split at a = 28.
+2. **H39-E125.** Independently, [cycle reversals](Cycle.md) rule out all eight 125-edge populations from Round 17. An order-27 witness omitting s active vertices forces U ≥ 125+8s−⌊s²/3⌋ by summing union degrees on the omitted vertices and using the K₄-free edge bound there. Here s ≤ 1. Just before deletion two, a surviving minimal witness is an original witness missing at least one active. Thus the nine j = 2 rows require equality at U = 133, with a degree-eight attachment to an exact 125-edge witness. Its impossibility holds before choosing any of the eight attachment positions. This also rejects that split in all j = 1 rows, which by themselves need not require it. In particular, spanning comes from the witness arguments, not from assuming greedy length one implies spanning.
+3. **H39-M.** [Order-28 transfer](Span.md) uses the 39-position exterior, the 19-vertex remainder at degree eight, survival closure, reversed incidences and exact discharging with excess 2M−224. A single calculation for M ≤ 123 rejects the 121, 122 and 123 union layers. Two implementations produced identical 26,182 compressed small-root signatures. The integer prices and signature digest are checked in replay. The individual proof imports the 65-edge prescription theorem of Round 11 and the local link and extension arguments used in Rounds 12–17. [H39-T128](Cycle.md) supplies the further strict triangle bound independently of the discharging.
+4. **H39-HW.** Enumerate all refinements of e,D by slack u, marked cut c, number n of mixed highs and internal bare count B. The [Hall certificates](Hall.md) imply e+2B ≤ 44. Combine them with [exterior weights and the single bare pair](Weight28.md) and the [mixed degree constraints](Prices.md). This removes all I ≥ 130.
+5. **H39-P.** For each remaining X use [joint integer prices](Prices.md) at pure roots after active deletion. A bit is removed only when every remaining refinement fails. The first successful price per refinement is independently checked by [PriceAudit.py](PriceAudit.py). The coefficient of B is nonnegative, so it suffices to test the least surviving B for each fixed e,u,c,n and X.
+
+## Exact residual and accounting
+
+| Unit | Round 17 | Residual |
+|---|---:|---:|
+| (H,a,E,D) | 333 | 119 |
+| (H,a,E) | 15 | 6 |
+| (H,a,E,D,e,j) | 1,707 | 350 |
+| Detailed record with X | 24,439 | 4,027 |
+
+[Residual.csv](Residual.csv) preserves the input schema. Bit X of Xmask is the decision for X. Xmin and Xmax are the least and greatest set bits. The field near is the projection onto bits 67 through 80 shifted down by 67. No interval is filled in. [Removed.csv](Removed.csv) uses the same first six columns, followed by the removed mask and certificate ID. [Check.py](Check.py) regenerates the decisions in the order above. [Audit.py](Audit.py) independently expands both files to individual bit decisions and checks uniqueness, coverage, the groups and the digest of the labelled partition.
+
+| Certificate | Keys with a removal | Removed pairs |
+|---|---:|---:|
+| C27 | 41 | 338 |
+| H39-E125 | 9 | 76 |
+| H39-M | 759 | 11,898 |
+| H39-HW | 424 | 4,112 |
+| H39-P | 472 | 3,988 |
+| Total | 1,705 | 20,412 |
+
+Of the 472 price reductions, 348 retain some bits. [Groups.csv](Groups.csv) lists all 21 surviving (a,U,I,j) groups with record and bit counts and overall X extrema. They are exactly (28,U,I,1) for all integers 124 ≤ U ≤ I ≤ 129.
+
+The smallest key is (39,28,24,24,24,1), with X from 85 through 119 except 88. It requires M = U = I = 124, at least 125 witness triangles, no marked crossing, and no low degree slack. Every high is then pure. None of the residual records asserts existence. The order-28 discharging through 123 does not cover 124. An exploratory search on four disjoint bare edges at cap seven was unfinished and contributes no exclusion. Cases not rejected by the proved tests are retained.
+
+## Transfer
+
+The 27-set inequality 269e + 514B + 185u ≤ 10623 and the resulting 124-edge ceiling in [C27](I27.md) use no particular high count. They require the unaltered exterior colouring hypothesis, internal marked minimum degree eight and the stated host hypotheses. This lets another slice test a witness on 27 vertices even with extra lows outside it. Applying the individual 125-edge floor separately still requires its own hypotheses. No result for another high count or for the original high count is claimed here.
