@@ -1,6 +1,28 @@
 # Reduced H = 38 at order 67
 
-**Narrowed, still open.** Every individual edge-minimal noncolourable
+**Excluded in the reduced noncolourable branch.** See the
+[final proof and replay](spanning/README.md) and
+[empty residual](spanning/After.csv.gz). All 31,072 Round 17
+record/X pairs are accounted for. Every remaining witness would
+span all 29 lows and require at least 130 edges. The host forces
+at most 129 induced marked edges on those lows. This result is
+computer-assisted outside Lean and concerns reduced H only.
+
+Run these commands in order from the repository root for the H38
+steps, using Python 3.11+, GNU C++17 and an LF checkout.
+
+    python3 -B order67_unified_interval/by_high/H38/Check.py
+    python3 -B order67_unified_interval/by_high/H38/overlap/Replay.py
+    python3 -B order67_unified_interval/by_high/H38/spanning/Replay.py
+
+The first checkpoint below is historical. The
+[28-active exclusion](active28/README.md) and
+[overlap argument](overlap/README.md) then leave 55 records and
+619 record/X pairs, all removed in the final step.
+
+## Initial reduction
+
+Every individual edge-minimal noncolourable
 witness has order 28 or 29. It has at least 125 edges at order 28
 and at least 127 at order 29. The union has at most 136 edges on the
 projected records. A second greedy deletion requires order 29 for the
