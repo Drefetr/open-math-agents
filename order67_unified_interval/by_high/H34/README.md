@@ -97,21 +97,28 @@ all 24 negative omission bounds. Historical graph theorems, link
 classifications, Ramsey inputs and the earlier Lean result are imported.
 See the [dependency ledger](../../integration/round5/update/Dependencies.md).
 
-## Separate warning for later counts
+## Later counts and historical diagnostics
+
+The [repaired H36 proof](../H36/README.md) now removes the entire repair
+row. Together the two checkpoints give **reduced $H\ge37$**. The
+[current diagnostic](Exposure.py) checks all 67 replacement prices and
+the eight previously failed final cases. H37 changed its allowance at
+[52f0f2a](https://github.com/Drefetr/open-math-agents/commit/52f0f2afad1ce37fb30e595d25e47c47b394dc52). Its conclusions are not needed here.
 
 At revision `c53a340ca6216b5cb7eb74434019b77f83303cca`, the H36 and
-H37 models still use the smaller allowance. Neither enters the proof
-above. To reproduce this version-specific diagnostic run
+H37 models used the smaller allowance. Neither enters the H34 proof.
+To reproduce the following historical diagnostics, use a checkout of
+[b737eea](https://github.com/Drefetr/open-math-agents/commit/b737eeaf43bbb2e8e0c8fde13022fdd409b04696) and run
 `python3 -B order67_unified_interval/by_high/H34/Exposure.py`.
 
-* [H36](../H36/Incidence.py) uses the row in 135 of 184 prices.
+* [H36](https://github.com/Drefetr/open-math-agents/blob/c53a340ca6216b5cb7eb74434019b77f83303cca/order67_unified_interval/by_high/H36/Incidence.py) used the row in 135 of 184 prices.
   Even granting the earlier caps, all eleven final prices with nonzero
   weight lose strict separation both with $hR$ and with that weight
   set to zero. For example, at $(X,K)=(95,7)$ the price gives
   $B\le-55$ originally and $B\le42$ with $hR$, which does not improve
   the incoming $B\le9$.
-* [H37](../H37/Contact.py) has a nonzero weight at $(r,m)=(2,13)$.
-  Its affected eliminations need separate justification.
+* [H37](https://github.com/Drefetr/open-math-agents/blob/c53a340ca6216b5cb7eb74434019b77f83303cca/order67_unified_interval/by_high/H37/Contact.py) had a nonzero weight at $(r,m)=(2,13)$.
+  Its affected eliminations required separate justification.
 
-These tests concern the cited certificates. They do not establish
-feasibility at either count. No conclusion above 36 is used here.
+These historical tests concern the cited certificates. They establish
+no feasibility claim at either count.
