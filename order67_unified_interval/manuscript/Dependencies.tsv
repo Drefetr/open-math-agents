@@ -1,0 +1,40 @@
+id	requires	evidence	source	conclusion
+safe	-	Lean-source	Order67Reduction.lean	Safe set of size at least 14 iff transversal number at most 53 under K4-freeness
+colour	safe	adapter	Order67G11Colour.lean	Good colouring gives a triangle-free comparison whose independent sets are safe
+critical	-	written	order67_unified_interval/manuscript/README.md	Minimal marked obstruction has minimum positive degree eight
+reduce	critical	written	order67_unified_interval/integration/MiddleAudit.md	Signing then completion preserves the cap and witnesses and does not decrease high count
+compare	-	import	order67_lower/Order67LowerFloors.md	Triangle-free comparison and neighbourhood deletion floors
+low25	safe	Lean-source	Order67G11TwentyFive.lean	An original capped host has at least 26 highs
+low29	low25,compare,critical	import	Order67G11LowerFrontier.md	Lower endpoint through 29 under the earlier catalogue inputs
+low32	low29,compare,critical	external	order67_lower33/README.md	Original capped noncolourable host has at least 33 highs
+high46	critical	import	order67_exclude46/Order67Exclude46.md	At most 45 highs using the earlier critical and enumeration inputs
+high45	high46	import	order67_exchange45/Order67Exclude45.md	At most 44 highs
+high44	high45	import	order67_exclude44/Order67Finish44.md	At most 43 highs in any capped noncolourable host
+range	low32,reduce,high44	written	order67_unified_interval/integration/MiddleAudit.md	Reduced count lies in 33 through 43
+middle	range,compare,critical	import	order67_unified_interval/integration/JointProof.md	Contact and greedy comparison hypotheses for reduced hosts
+floor25	middle	import	order67_unified_interval/critical_transfer/RoundTwo.md	Every individual embedded witness has order at least 25 so h is at most 42
+omit33	middle,floor25	import	order67_unified_interval/integration/Omission.md	No reduced 33
+join	omit33,floor25,compare	import	order67_unified_interval/integration/round5/Dependencies.md	Historical fixed masks and simultaneous placement inputs
+repair34	join	external	order67_unified_interval/by_high/H34/README.md	No reduced 34 using corrected post-Trial prices
+r5	repair34,join	external	order67_unified_interval/integration/round5/update/Dependencies.md	Every remaining host represented by a Round 5 bit
+edge109	r5	archived	hall/edge109/closure/README.md	Order 25 requires 110 edges and the support-25 slice disappears
+r9	edge109	archived	critical_transfer/round9/README.md	Order 26 requires at least 115 edges
+r10	r9	archived	critical_transfer/round10/README.md	Order 26 requires at least 116 edges
+r12	r10	archived	critical_transfer/round12/README.md	Order 26 requires at least 117 edges
+r13	r12,range	archived	critical_transfer/round13/README.md	Individual order at least 27 within scope so h is at most 40
+r14	r13	archived	critical_transfer/round14/README.md	Order 27 requires at least 124 edges
+r15	r14	archived	critical_transfer/round15/README.md	Order 27 requires at least 125 edges
+r17	r15	archived	critical_transfer/round17/README.md	At h=40 induced size at most 126 with population and slack restrictions
+coverage	r17,r5	accounting	order67_unified_interval/by_high/H39/Round17.csv.gz	Projected input to six final exclusions
+paths	critical,compare,r13	import	order67_unified_interval/by_high/H36/Small.md	Shared prescribed path estimates under each stated local hypothesis
+step125	critical,compare,r15	external	order67_unified_interval/by_high/H39/Step125.md	Shared order-28 tests through 125 subject to exterior hypotheses
+step126	step125	external	order67_unified_interval/by_high/H38/overlap/Step126.md	Shared order-28 test at 126 with checked transfer hypotheses
+h35	coverage	external	order67_unified_interval/by_high/H35/README.md	All h=35 refinements excluded
+h36	coverage,paths	external	order67_unified_interval/by_high/H36/README.md	All h=36 refinements excluded without the disputed row
+h37	coverage,paths	external	order67_unified_interval/by_high/H37/README.md	All h=37 refinements excluded with corrected continuation accounting
+h38	coverage,step126,paths	external	order67_unified_interval/by_high/H38/spanning/README.md	At the last h=38 checkpoint M at least 130 and I at most 129
+h39	coverage,step126	external	order67_unified_interval/by_high/H39/README.md	At the last h=39 checkpoint M at least 127 and I at most 126
+h40	coverage,r15	external	order67_unified_interval/by_high/H40/README.md	Neither individual size 125 nor 126 possible at h=40
+partition	h35,h36,h37,h38,h39,h40	accounting	order67_unified_interval/manuscript/Verify.py	Each surviving Round 17 bit receives exactly one first exclusion
+noBad	partition,reduce,range	written	order67_unified_interval/manuscript/README.md	A capped original host cannot be noncolourable under the listed inputs
+threshold	noBad,colour,safe	adapter	order67_unified_interval/manuscript/README.md	At Ramsey threshold 14 the order-67 transversal number is at most 53
