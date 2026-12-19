@@ -1,0 +1,36 @@
+Ledger: 73 claims, 217 edges, 200 source references
+Fixture rejected: missing ID
+Fixture rejected: cycle
+Fixture rejected: unreachable
+Fixture rejected: premise contract
+Fixture rejected: unresolved premise
+Fixture rejected: checked statement changed
+Fixture rejected: absent reference
+Fixture rejected: absent source
+History: recovered Round 17 1a9cb153674c52b2dcffd1f548fa3be8e15a7915 fork 5e293561975f2316af44f4aab2c2822dc96a08ac
+External Git: Formal Conjectures 151, toolchain and all package pins match
+Static imports at 5e293561975f2316af44f4aab2c2822dc96a08ac narrow 724 broad 966 shared 724 FrontierReduction broad only
+Other static closures: Order67Reduction=6 Order67G11Colour=45 Order67G11CoreFacts=69 Order67LinkTrimming=7
+Comparison floors 41..66: F12, A5 T12 and overlap constants agree
+External Git: registered H4.R1.H2 reduction matches 689759c36d868b5480108d7dc4ff445b7875745e
+Comparison H39 residual = Through125. Round 5 masks unchanged across repair.
+Missing in both Git trees: order67_three/ and order67_exclude43/ (historical)
+41-set arithmetic (count,max) for d=8..13: [(231, 15), (218, 15), (158, 13), (104, 12), (12, 4), (0, -1)] M<=123
+Without order-28 strengthening: verified matching keys and bits 9645 88311
+Restricted Round 5 single-column join = update = Round 17: 8640 76099
+h  Round17 keys/bits   restricted keys/bits   residual bits
+35   579/3140            579/3140                0
+36  1687/9422           1571/8708                0
+37  2768/20804          2502/18623               0
+38  2993/31072          2624/26553               0
+39  1707/24439          1364/19075               0
+40    58/900               0/0                   0
+H39 partition verified: 24439 -> 1394 -> 702 -> 0 (accounting only)
+PASS: structure, pinned references, import counts and arithmetic inclusions
+No kernel checks here. No graph coverage inferred. Sibling consumer reports: HOST03 CERT04 HOST04.
+T67 OPEN 56 unresolved, leaves: CAP COMP FIX H39 HDEF L25 LABEL LINK RAM SOUND
+HIST OPEN 54 unresolved, leaves: CAP COMP FIX H39 HDEF L25 LABEL LINK OLDGAP OPT RAM SOUND
+ABS OPEN 57 unresolved, leaves: ABSGAP CAP COMP FIX H39 HDEF L25 LABEL LINK RAM SOUND
+ALL OPEN 60 unresolved, leaves: CAP COMP FIX H39 HDEF L25 LABEL LINK OTHER RAM REST SOUND
+T67 local open obligations (including non-leaves): ADAPT03 BRIDGE38 CASE39 ENDGRAPH FIX GLOW H39 HDEF LINK PROFILE RAM SOUND
+H39 remains open in Lean. Historical fallback also requires OLDGAP.

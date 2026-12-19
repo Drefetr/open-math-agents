@@ -1,0 +1,2097 @@
+{
+  "schema": 1,
+  "revisions": {
+    "tip": "ccec556ccccc8a97c5959b612277de6b773c6dda",
+    "comparison": "d9995555a61d1c5cf8ebc093d3e559b0aa1556c7",
+    "r17": "1a9cb153674c52b2dcffd1f548fa3be8e15a7915",
+    "build": "5e293561975f2316af44f4aab2c2822dc96a08ac",
+    "manuscript": "bd9c7a0ac9577257973b29418b2b5f2ba8caedf6",
+    "host": "ffdf9d65a5fc162fb5ead5e88f34303a2ec76d5c",
+    "cert": "e7c4798da4f158a6c5b6b55aa72b9a7f86573c89"
+  },
+  "targets": [
+    "T67",
+    "HIST",
+    "ABS",
+    "ALL"
+  ],
+  "nodes": [
+    {
+      "id": "T67",
+      "dependencies": [
+        "COMP",
+        "COLOUR",
+        "REDUCE",
+        "RANGE",
+        "SHORT"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Integration",
+      "hypotheses": "H 67 = 14, G on Fin 67, G.CliqueFree 4",
+      "conclusion": "G.cliqueTransversalNumber ≤ 53",
+      "outstanding": "Assemble by contradiction at k=14 and verify a separate consumer.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67Reduction.lean",
+          "reference": "theorem exists_safe_iff_transversal_le"
+        },
+        {
+          "revision": "build",
+          "path": "Order67Reduction.lean",
+          "reference": "theorem exists_safe_iff_transversal_le"
+        }
+      ]
+    },
+    {
+      "id": "COMP",
+      "dependencies": [],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "K₄-free, k ≤ n",
+      "conclusion": "Safe S iff Sᶜ transversal. Existence at size ≥k iff τ ≤ n−k.",
+      "outstanding": "Check import and classification at selected pins.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67Reduction.lean",
+          "reference": "theorem safe_iff_transversal_compl"
+        }
+      ]
+    },
+    {
+      "id": "HDEF",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Lean03",
+      "hypotheses": "Finite order n",
+      "conclusion": "H n belongs to the defining bounded nonempty set of k.",
+      "outstanding": "Prove attainment for sSup via zero, empty graph and bound n.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "Inverse Ramsey threshold"
+        },
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "FormalConjectures/ErdosProblems/151.lean"
+        }
+      ]
+    },
+    {
+      "id": "LABEL",
+      "dependencies": [],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "L = labelOriginal G",
+      "conclusion": "Forbidden = ambient bare, marked = ambient supported. Safety coincides.",
+      "outstanding": "Check public namespaces.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67Generalisation12OriginalLabels.lean",
+          "reference": "theorem label_original_safe"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11Colour.lean",
+          "reference": "theorem marked_original_eq_nonbare"
+        }
+      ]
+    },
+    {
+      "id": "KEEP",
+      "dependencies": [
+        "LABEL"
+      ],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "Inherited labels, symmetric good marked colouring, fixed Bool b",
+      "conclusion": "Bare plus b is triangle-free. Its independent sets are safe.",
+      "outstanding": "Expose new public lemma, including arbitrary retained sets.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11Colour.lean",
+          "reference": "private theorem kept_triangle_free"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11Colour.lean",
+          "reference": "private theorem kept_safe"
+        },
+        {
+          "revision": "tip",
+          "path": "RootedSpokeExtension.lean",
+          "reference": "def GoodEdgeColoring"
+        }
+      ]
+    },
+    {
+      "id": "COLOUR",
+      "dependencies": [
+        "KEEP",
+        "HDEF"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Lean03",
+      "hypotheses": "14 ≤ H 67 and good colouring",
+      "conclusion": "Safe fourteen. Any capped host at this threshold is noncolourable.",
+      "outstanding": "Combine comparison and attained H without budgets.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11Colour.lean",
+          "reference": "private def kept"
+        }
+      ]
+    },
+    {
+      "id": "CAP",
+      "dependencies": [],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "Capped K₄-free host",
+      "conclusion": "Neighbourhoods safe, Δ≤13.",
+      "outstanding": "Specialize labelled theorem or use the neighbourhood proof.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11Colour.lean",
+          "reference": "theorem degree_cap"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67Reduction.lean",
+          "reference": "Pack_Clique151Pivot_good_neighborhood"
+        }
+      ]
+    },
+    {
+      "id": "OPT",
+      "dependencies": [],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "K₄-free, no safe fourteen",
+      "conclusion": "Bare-maximal then triangle-minimal F exists, retains bare edges, diameter ≤2, count monotone.",
+      "outstanding": "Check specialization and derive no signing using negative retained colour witness in any nonempty signing.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "theorem exists_bare_maximal_counterexample"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "theorem highCount_le_of_bare_inclusion"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "theorem no_partial_edge_coloring_of_bare_maximal"
+        }
+      ]
+    },
+    {
+      "id": "REDUCE",
+      "dependencies": [
+        "CAP",
+        "ADAPT03",
+        "COLOUR"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Lean03",
+      "hypotheses": "14 ≤ H 67, capped K₄-free G",
+      "conclusion": "Reduced F with h≥h₀, no signing and noncolourability.",
+      "outstanding": "Compose comparison with the adapted reduction. Alternative OPT in HIST rechecks noncolourability at the new host.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "theorem no_partial_edge_coloring_of_bare_maximal"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/MiddleAudit.md",
+          "reference": "Reducing the host"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Host.lean",
+          "reference": "theorem reduce67"
+        }
+      ]
+    },
+    {
+      "id": "CORE",
+      "dependencies": [
+        "CAP",
+        "LABEL"
+      ],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "Capped K₄-free host, noncolourable marked graph",
+      "conclusion": "Some Critical G Q. Each has minimum positive degree eight and low support.",
+      "outstanding": "Package arbitrary minimal witnesses including all structure fields.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11CoreFacts.lean",
+          "reference": "theorem exists_critical"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11CoreFacts.lean",
+          "reference": "theorem Critical.degree_le"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "core_vertex_is_low_of_degree_bound"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67Generalisation14MinimalCore.lean",
+          "reference": "theorem exists_minimal_uncolourable_core"
+        }
+      ]
+    },
+    {
+      "id": "LIVE",
+      "dependencies": [
+        "CORE"
+      ],
+      "status": "source_only",
+      "owner": "Lean03",
+      "hypotheses": "Any retained vertex set with inherited marks",
+      "conclusion": "Live support is the union of surviving minimal supports. Empty live set implies colourability.",
+      "outstanding": "Verify live_empty_of_good and good_of_live_empty and supply edge union encoding.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11Live.lean",
+          "reference": "theorem good_of_live_empty"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11Live.lean",
+          "reference": "noncomputable def live"
+        }
+      ]
+    },
+    {
+      "id": "N21",
+      "dependencies": [
+        "CORE"
+      ],
+      "status": "source_only",
+      "owner": "Core",
+      "hypotheses": "Critical G Q",
+      "conclusion": "21 ≤ |supp Q|.",
+      "outstanding": "Check Ten plan and imports.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11CoreSizeTwentyOne.lean",
+          "reference": "theorem Critical.twenty_one"
+        }
+      ]
+    },
+    {
+      "id": "SOUND",
+      "dependencies": [
+        "CERT04"
+      ],
+      "status": "open_obligation",
+      "owner": "Lean04",
+      "hypotheses": "Exact integer rows with justified budgets, signs and exhaustive domain",
+      "conclusion": "Successful checks exclude feasible covered assignments.",
+      "outstanding": "Reuse check_sound. Verify each remaining rule family including enumeration, placement joins, signs and mask operations.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11TwentyFiveAssembly.lean",
+          "reference": "theorem exclude_of_coverage"
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "dependencies": [],
+      "status": "source_only",
+      "owner": "Lean01",
+      "hypotheses": "Original K₄-free G, h₀≤25",
+      "conclusion": "Safe set of size ≥14.",
+      "outstanding": "No fresh endpoint or consumer. Verify ≤18 then exact 19…25 or use completed endpoint when authorized.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11TwentyFive.lean",
+          "reference": "theorem safe_fourteen_of_at_most_twenty_five_high"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11Eighteen.lean",
+          "reference": "theorem safe_fourteen_of_at_most_eighteen_high"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11TwentyFiveAssembly.lean",
+          "reference": "theorem preserve_spare"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lean/build/verification-report.md",
+          "reference": "81 of 724"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11Nineteen.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11Twenty.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11TwentyOne.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11TwentyTwo.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11TwentyThree.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        },
+        {
+          "revision": "build",
+          "path": "Order67G11TwentyFour.lean",
+          "reference": "theorem safe_fourteen_of_at_most_"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Census",
+      "hypotheses": "Specified orders and independence caps",
+      "conclusion": "Ramsey bounds, comparison edge floors and exhaustive 31/73 and 32/81 catalogues.",
+      "outstanding": "Certify external tables and completeness (2657 and 6592), or derive all consumed inequalities.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower/Order67LowerOverlap.md",
+          "reference": "Table"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower/Order67LowerFloors.md",
+          "reference": "floor"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower/Order67LowerCatalogue.md",
+          "reference": "39"
+        }
+      ]
+    },
+    {
+      "id": "LINK",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Census",
+      "hypotheses": "Local K₄-free graphs and precolouring instances",
+      "conclusion": "Complete 8/9 seeds, 10–12 links and 10/11 orientation exceptions.",
+      "outstanding": "Prove census generation, symmetry, star tests and 1001 exceptions. Hashes only fix inputs.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_exclude46/Order67Exclude46.md",
+          "reference": "orientation"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_exchange45/README.md",
+          "reference": "geng"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round3/Seeds.py",
+          "reference": "def build"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/TenLinks.cpp",
+          "reference": "n<=10"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/transition/No13.md",
+          "reference": "Eights"
+        }
+      ]
+    },
+    {
+      "id": "RANK",
+      "dependencies": [
+        "CORE",
+        "LINK"
+      ],
+      "status": "written_argument",
+      "owner": "Core",
+      "hypotheses": "Individual edge-minimal Q, or entire reduced host for host version",
+      "conclusion": "Column rank in the appropriate triangle matrix, T≥M, link cut and codegree tests.",
+      "outstanding": "Formalise kernel signing, restoration, union rank and matching.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/MiddleAudit.md",
+          "reference": "Rank and the local rows"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round4/Path20.md",
+          "reference": "codegree"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/Sender.md",
+          "reference": "seven"
+        }
+      ]
+    },
+    {
+      "id": "P65",
+      "dependencies": [
+        "LINK",
+        "RANK",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "K₄-free F with a good colouring, X triangle-free, |X|≤9 and all-blue prescription impossible",
+      "conclusion": "e(F)≥65.",
+      "outstanding": "Formalise the extension through ten, eleven-case census and boundary enumeration.",
+      "sources": [
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round11/Proof.md",
+          "reference": "65"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round3/Local.md",
+          "reference": "Ten positions outside"
+        }
+      ]
+    },
+    {
+      "id": "PRIVATE",
+      "dependencies": [
+        "KEEP",
+        "RAM",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Colourable inherited exterior, safe anchors each having ≤5 exterior contacts",
+      "conclusion": "Private-group caps and common-neighbour improvement with exterior size supplied separately (39, 40, 41 and historical tables).",
+      "outstanding": "Check anchor selection and finite bounds including z=2,d=12.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round3/Private.md",
+          "reference": "Private-group audit"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round5/Exterior.md",
+          "reference": "Two disjoint neighbourhoods"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/inactive_recurrence/Coverage.md",
+          "reference": "private"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL13",
+      "dependencies": [
+        "P65",
+        "PRIVATE",
+        "RANK",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Order-26 caps and refinements, M≤123, critical link tests",
+      "conclusion": "No compatible link family by matching and positive aggregate.",
+      "outstanding": "Prove coverage of links, surviving actual tokens, price cancellation and replay in Lean.",
+      "sources": [
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round13/README.md",
+          "reference": "Integer contradiction"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round13/Gen.cpp",
+          "reference": "main"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round13/Match.cpp",
+          "reference": "main"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round13/Verify.py",
+          "reference": "assert"
+        }
+      ]
+    },
+    {
+      "id": "N27",
+      "dependencies": [
+        "LOCAL13",
+        "N21",
+        "LIVE"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Any capped K₄-free host with at least 26 highs, Q individual minimal",
+      "conclusion": "Every such Q has order ≥27 without an upper high bound.",
+      "outstanding": "New 41-subset transfer. Prove inherited exterior and scope of local rows. Fallback BOOT.",
+      "sources": [
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "def exterior"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round5/Exterior.md",
+          "reference": "Degree-sensitive costs"
+        }
+      ]
+    },
+    {
+      "id": "DENS",
+      "dependencies": [
+        "LINK",
+        "RANK",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Individual Q of size 24…37 including embedded survivors",
+      "conclusion": "Strict 2F>N and mixed price bounds.",
+      "outstanding": "Verify local inequalities and equality cases within the required range.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/TenPrice.md",
+          "reference": "Excluding 2E"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11CoreCut.lean",
+          "reference": "theorem Critical.cut_eight"
+        }
+      ]
+    },
+    {
+      "id": "PATH",
+      "dependencies": [
+        "RANK",
+        "LINK",
+        "SOUND",
+        "DENS"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Single Q, 26≤N≤31, F≤18",
+      "conclusion": "64N≤102F.",
+      "outstanding": "Certify free-edge rank, pivot tests and mixed prices.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/round5/PathRank.md",
+          "reference": "64n"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/round3/Path19.md",
+          "reference": "path"
+        }
+      ]
+    },
+    {
+      "id": "GLOW",
+      "dependencies": [
+        "LIVE",
+        "KEEP",
+        "RAM"
+      ],
+      "status": "open_obligation",
+      "owner": "Graph",
+      "hypotheses": "Original h₀=26…32, high-only completion when specified",
+      "conclusion": "Legal contact, comparison, deletion and simultaneous selection rows.",
+      "outstanding": "Derive each support loss, shared choice, floor and exact debt convention.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Order67G11LowerFrontier.md",
+          "reference": "Weighted deletion"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower/LiveDeletion.md",
+          "reference": "41"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower33.md",
+          "reference": "four excesses"
+        }
+      ]
+    },
+    {
+      "id": "L29",
+      "dependencies": [
+        "L25",
+        "GLOW",
+        "SOUND",
+        "N21"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Capped K₄-free original, marked noncolourability",
+      "conclusion": "h₀≥30.",
+      "outstanding": "Check 26–29 noncolourable prices, strict cuts and earlier live density. No extrapolation to 25. Supply the 21+ order range density from CoreEight.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower/VerifyLowerFrontier.py",
+          "reference": "def main("
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11LowerFrontier.md",
+          "reference": "53 strict"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67G11CoreEight.lean",
+          "reference": "Critical.excess_density"
+        }
+      ]
+    },
+    {
+      "id": "L30",
+      "dependencies": [
+        "GLOW",
+        "DENS",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lower",
+      "hypotheses": "h₀=30 or 31 and critical order at least 24",
+      "conclusion": "30 excluded, at 31 only induced e=14 or 16 with a≤31.",
+      "outstanding": "Prove deletion cuts and price transfer.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/Order67Lower30.md",
+          "reference": "fourteen"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/Verify.py",
+          "reference": "def run("
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "dependencies": [
+        "GLOW",
+        "DENS",
+        "SOUND",
+        "PATH"
+      ],
+      "status": "external_replay",
+      "owner": "Lower",
+      "hypotheses": "h₀=32, order, density and coverage inputs",
+      "conclusion": "Upper32 and low-excess selections leave no assignment.",
+      "outstanding": "Prove starter and insertion coverage and 65 bounds. Optional pruning for low F by PathRank.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower33.md",
+          "reference": "Upper32"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Check33.py",
+          "reference": "def run("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Lower32.md",
+          "reference": "selection"
+        }
+      ]
+    },
+    {
+      "id": "L33",
+      "dependencies": [
+        "L29",
+        "N27",
+        "L30",
+        "PATH",
+        "L32"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Lower",
+      "hypotheses": "Capped noncolourable original G",
+      "conclusion": "h₀≥33. At 31 every Q has 27≤N≤31 and F≤e≤16, impossible.",
+      "outstanding": "Specialize order and deletion conditions. Fallback L31OLD.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/README.md",
+          "reference": "at least 33"
+        }
+      ]
+    },
+    {
+      "id": "RANGE",
+      "dependencies": [
+        "L33",
+        "REDUCE",
+        "N27",
+        "CORE"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Lean03",
+      "hypotheses": "Original capped K₄-free order-67 graph at 14 ≤ H 67",
+      "conclusion": "33≤h≤40 by one existing low witness in F.",
+      "outstanding": "Assemble count monotonicity, existence and support counting on F.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/MiddleAudit.md",
+          "reference": "H can increase"
+        },
+        {
+          "revision": "tip",
+          "path": "Order67LinkTrimming.lean",
+          "reference": "highCount_le_of_bare_inclusion"
+        }
+      ]
+    },
+    {
+      "id": "M125",
+      "dependencies": [
+        "LOCAL13",
+        "RANK",
+        "PRIVATE"
+      ],
+      "status": "external_replay",
+      "owner": "Core",
+      "hypotheses": "33≤h≤43, individual minimal Q of order 27",
+      "conclusion": "M≥125 by excluding ≤123, then 124.",
+      "outstanding": "Formalise triangle equality split, loss and integer row certificates.",
+      "sources": [
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round14/README.md",
+          "reference": "124"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round15/README.md",
+          "reference": "124"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round15/replay.sh",
+          "reference": "python3"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "dependencies": [
+        "PRIVATE",
+        "LIVE",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Graph",
+      "hypotheses": "Capped K₄-free order-67 host, any 27-set of internal marked minimum degree ≥8 with colourable inherited exterior",
+      "conclusion": "At most 124 induced marks.",
+      "outstanding": "Prove improved bare-pair charges and B≤2 cases including five-anchor and histogram coverage. Use diameter two or complete gaps first.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/I27.md",
+          "reference": "269"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/I27.py",
+          "reference": "def hall("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Weight27.cpp",
+          "reference": "main"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/active_contacts/round3/Weighted.cpp",
+          "reference": "main"
+        }
+      ]
+    },
+    {
+      "id": "N28",
+      "dependencies": [
+        "N27",
+        "M125",
+        "C27",
+        "LIVE"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "33≤h≤40, any minimal witness even in a larger union",
+      "conclusion": "N≥28, hence h≤39 and j≤a−27.",
+      "outstanding": "Prove ≤7 exterior lows and apply M≤induced on that same set. Fallback H40 and full intake.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/README.md",
+          "reference": "no particular high count"
+        }
+      ]
+    },
+    {
+      "id": "SPAN",
+      "dependencies": [
+        "P65",
+        "PRIVATE",
+        "LINK",
+        "RANK"
+      ],
+      "status": "external_replay",
+      "owner": "Core",
+      "hypotheses": "Individual order 28 with colourable 39-vertex exterior",
+      "conclusion": "M≥124, hence F≥24.",
+      "outstanding": "Transport the local lemma to h≥34 (≤5 exterior lows), check all-light and star screens.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Span.md",
+          "reference": "124"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/README.md",
+          "reference": "39 vertices"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Span.py",
+          "reference": "def run"
+        }
+      ]
+    },
+    {
+      "id": "GREEDY",
+      "dependencies": [
+        "N28",
+        "SPAN",
+        "PATH",
+        "LIVE",
+        "DENS"
+      ],
+      "status": "written_argument",
+      "owner": "Graph",
+      "hypotheses": "34≤h≤39, a−j+1≤31 and actual active deletions",
+      "conclusion": "E≥20+8(j−1).",
+      "outstanding": "Prove terminal support floor and losses for 1≤s≤5. The weaker cut uses density and PathRank without Span. Fallback full A1.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/round5/Concurrent.md",
+          "reference": "Greedy"
+        },
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "def admissible"
+        }
+      ]
+    },
+    {
+      "id": "PROFILE",
+      "dependencies": [
+        "LIVE",
+        "KEEP",
+        "RANK",
+        "DENS",
+        "RAM",
+        "PRIVATE"
+      ],
+      "status": "open_obligation",
+      "owner": "Graph",
+      "hypotheses": "Completed reduced noncolourable graph, 33≤h≤40 and a≥27",
+      "conclusion": "True graph admits common counts, ranks, clipping, contacts, penalty and deletion rows on one trajectory.",
+      "outstanding": "Derive selected rows, collapse, dominance, stability, stopping and incidence bounds.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/Proof.md",
+          "reference": "Local and global coordinates"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/MiddleAudit.md",
+          "reference": "Doubled contact floor"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/JointProof.md",
+          "reference": "Deletion and incidence layers"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/Selection.md",
+          "reference": "Simultaneous choices"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/active_contacts/Deletion.md",
+          "reference": "cut"
+        }
+      ]
+    },
+    {
+      "id": "WIDE",
+      "dependencies": [
+        "PROFILE",
+        "SOUND",
+        "PATH"
+      ],
+      "status": "external_replay",
+      "owner": "Projection",
+      "hypotheses": "Actual common counts for 34≤h≤40",
+      "conclusion": "Key and exact X bit in Round 5 baseline Records.",
+      "outstanding": "Prove joint prices, common population enumeration, terminal, Hall, crossing, v1→v3 and mask completeness.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/Wide.md",
+          "reference": "fixed-X"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/Terminal.md",
+          "reference": "Terminal partner"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round3/README.md",
+          "reference": "Hall"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/Wide.py",
+          "reference": "def scan("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/Baseline.py",
+          "reference": "Records.csv.gz"
+        }
+      ]
+    },
+    {
+      "id": "H33",
+      "dependencies": [
+        "PROFILE",
+        "SOUND",
+        "PATH",
+        "DENS"
+      ],
+      "status": "external_replay",
+      "owner": "Lower",
+      "hypotheses": "Reduced h=33 as original host in its own right, order ≥27",
+      "conclusion": "No witness by width and simultaneous omissions.",
+      "outstanding": "Cover Layer, Complete, small cut, terminal and strict triangle argument, all 24 inequalities. No predecessor inference.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/Omission.md",
+          "reference": "six remaining"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/transition/Layer.md",
+          "reference": "Repricing"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/simultaneous_selection/transition/Complete.md",
+          "reference": "final"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/Transport.md",
+          "reference": "six reduced"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/OmitAudit.py",
+          "reference": "def audit("
+        }
+      ]
+    },
+    {
+      "id": "FIX",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Graph",
+      "hypotheses": "Bare spokes through positive middles, crossings and reverse repairs",
+      "conclusion": "Corrected credit is valid, including shared imports before Trial.",
+      "outstanding": "Prove hR or h min(2,R) bounds and absence of invalid prefiltering. Reject old one-credit rule.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H34/README.md",
+          "reference": "Isolation alone"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H35/Proof.md",
+          "reference": "collision"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Domains.py",
+          "reference": "inc2"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/Contact.md",
+          "reference": "same last vertex"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "dependencies": [
+        "FIX",
+        "PROFILE",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Projection",
+      "hypotheses": "Actual common placement, h=34 or 35",
+      "conclusion": "Revalidated Trial inputs at 34 and Next/System placements at 35.",
+      "outstanding": "Prove high, peeling, early restoration and 35 assignment enumeration before projection.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/A2.md",
+          "reference": "Trial"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/A2.py",
+          "reference": "def check34("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/inactive_recurrence/round5/Placement.py",
+          "reference": "def profiles("
+        }
+      ]
+    },
+    {
+      "id": "H34",
+      "dependencies": [
+        "A2",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Covered reduced h=34 record",
+      "conclusion": "Trial through Trim plus 14 collision-free prices exclude 140 cells.",
+      "outstanding": "Check domain, 12 groups and replacement prices.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H34/CollisionFree.md",
+          "reference": "inc2"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H34/CollisionFree.py",
+          "reference": "def make_model("
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "dependencies": [
+        "PROFILE",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Projection",
+      "hypotheses": "Fixed X and common c,u,m in domain",
+      "conclusion": "Necessary contact-mask and placement intersections.",
+      "outstanding": "Prove anchor and reverse clipping inputs, prices, OR after common assignment, outside-domain identity.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/A5.md",
+          "reference": "Shared pure contacts"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/Refine.py",
+          "reference": "def fixed("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/Integrate.py",
+          "reference": "def fine"
+        }
+      ]
+    },
+    {
+      "id": "PROJECT",
+      "dependencies": [
+        "WIDE",
+        "GREEDY",
+        "A2",
+        "A5",
+        "H34"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Projection",
+      "hypotheses": "34≤h≤39 and actual record",
+      "conclusion": "h=34 impossible. Actual H35–39 bit belongs to restricted Round 17 intake.",
+      "outstanding": "Certify table equality and graph coverage of baseline and each selected column.",
+      "sources": [
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "def masks"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/Dependencies.md",
+          "reference": "placements35"
+        }
+      ]
+    },
+    {
+      "id": "ENDGRAPH",
+      "dependencies": [
+        "PROFILE",
+        "FIX",
+        "LINK",
+        "RAM",
+        "PRIVATE"
+      ],
+      "status": "open_obligation",
+      "owner": "Graph",
+      "hypotheses": "Reduced host, real record, common assignment",
+      "conclusion": "Each specialist branch supplies an admitted row, placement or witness of claimed order.",
+      "outstanding": "Prove graph-to-case maps separately. Do not interchange U, I and M.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/Dependencies.md",
+          "reference": "Proof boundary"
+        }
+      ]
+    },
+    {
+      "id": "H35",
+      "dependencies": [
+        "ENDGRAPH",
+        "PATH",
+        "SOUND",
+        "A2",
+        "M125"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Covered h=35 bit",
+      "conclusion": "Path32 and 18 simultaneous prices exclude all placements.",
+      "outstanding": "Prove 139 floor, packing and price cover with all 6167 placement bits.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H35/README.md",
+          "reference": "Path32"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H35/Path.md",
+          "reference": "139"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H35/Check.py",
+          "reference": "def partition"
+        }
+      ]
+    },
+    {
+      "id": "STAR",
+      "dependencies": [
+        "LINK",
+        "P65",
+        "PRIVATE",
+        "RANK",
+        "PATH"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Individual 28/29 witnesses under exterior hypotheses",
+      "conclusion": "Order-specific star, prescription and reverse prices within stated domain.",
+      "outstanding": "Separate local Star/Small/Terminal routines from endpoint verdicts.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Star.md",
+          "reference": "exterior"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Terminal.py",
+          "reference": "def both("
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/Stars.md",
+          "reference": "link"
+        }
+      ]
+    },
+    {
+      "id": "H36",
+      "dependencies": [
+        "ENDGRAPH",
+        "STAR",
+        "SOUND",
+        "M125",
+        "PATH"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Covered h=36 bit",
+      "conclusion": "Repaired reduction excludes all 9422 pairs.",
+      "outstanding": "Prove 80 intake combinations and 67 new prices with inc and inc2 absent.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/README.md",
+          "reference": "67 prices"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Lower.py",
+          "reference": "def check"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/replay.sh",
+          "reference": "Replay.py"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Small.md",
+          "reference": "H36-F20"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Drop11.md",
+          "reference": "H36-D11"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H36/Nine.md",
+          "reference": "136 edges"
+        }
+      ]
+    },
+    {
+      "id": "H37",
+      "dependencies": [
+        "ENDGRAPH",
+        "STAR",
+        "SOUND",
+        "M125",
+        "PATH"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Covered h=37 bit",
+      "conclusion": "Corrected transfer leaves 23 keys, then zero.",
+      "outstanding": "Verify 28/29 transfers, Floor30, Mixed and Pure on exact masks.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/README.md",
+          "reference": "23 records"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/replay.sh",
+          "reference": "Replay28"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/Floor30.md",
+          "reference": "132"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H37/Contact.md",
+          "reference": "positive"
+        }
+      ]
+    },
+    {
+      "id": "STEP126",
+      "dependencies": [
+        "STAR",
+        "SPAN",
+        "P65",
+        "RANK",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Core",
+      "hypotheses": "Order 28, colourable exterior, star caps, strict triangle excess at M=126",
+      "conclusion": "Every individual order-28 witness in the stated scope has at least 127 edges.",
+      "outstanding": "Verify Cycle, Steps through 125, Boundary63, Step126 and light stars. No endpoint verdict imported.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/overlap/Step126.md",
+          "reference": "126"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Boundary63.md",
+          "reference": "63"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Cycle.md",
+          "reference": "128"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Step125.md",
+          "reference": "125"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/Floor28.md",
+          "reference": "124 edges"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/Raise28.md",
+          "reference": "125 witness edges"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Step124.md",
+          "reference": "124"
+        }
+      ]
+    },
+    {
+      "id": "H38",
+      "dependencies": [
+        "ENDGRAPH",
+        "STEP126",
+        "SOUND",
+        "BRIDGE38",
+        "HOST04",
+        "C27",
+        "M125"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Covered h=38 bit",
+      "conclusion": "Exclude 28 active, overlap, then spanning via 130≤M≤I≤129.",
+      "outstanding": "Prove earlier cases, the two witness bounds and the spanning host bridge, then apply H38.exclude_with_tables.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/README.md",
+          "reference": "31,072"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/active28/README.md",
+          "reference": "positive starts"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/overlap/README.md",
+          "reference": "common deletions"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/spanning/README.md",
+          "reference": "129"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H38/spanning/Replay.py",
+          "reference": "def host("
+        }
+      ]
+    },
+    {
+      "id": "H39",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "H39 formalisation",
+      "hypotheses": "F : SimpleGraph (Fin 67), Reduced F, highCount F = 39 and no good colouring",
+      "conclusion": "Assuming noncolourability, a covered record either contradicts early rules or realizes Through125 with both local hypotheses.",
+      "outstanding": "Supply the graph-to-case map for each early removal and both independent local bounds.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/README.md",
+          "reference": "ReducedH39"
+        }
+      ]
+    },
+    {
+      "id": "H39INPUT",
+      "dependencies": [
+        "ENDGRAPH",
+        "SPAN",
+        "SOUND",
+        "C27",
+        "M125"
+      ],
+      "status": "external_replay",
+      "owner": "Projection",
+      "hypotheses": "Covered h=39 bit, all Q span the lows",
+      "conclusion": "At comparison pin 142 keys, 1394 bits, 126≤M≤U≤I≤129.",
+      "outstanding": "Prove through-125 masks, Hall, weights and individual placement implications.",
+      "sources": [
+        {
+          "revision": "comparison",
+          "path": "order67_unified_interval/by_high/H39/README.md",
+          "reference": "1,394"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Check.py",
+          "reference": "def classify"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Through125.csv",
+          "reference": "H,a,E,D,e,j,Xmask"
+        }
+      ]
+    },
+    {
+      "id": "H39LOW",
+      "dependencies": [
+        "H39INPUT",
+        "STEP126"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Through125, all witnesses span 28, colourable exterior",
+      "conclusion": "127≤M, leaving 702 bits.",
+      "outstanding": "Verify local hypotheses, both link ranges and witness-to-U implication.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Lower/README.md",
+          "reference": "127"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Lower/Replay.py",
+          "reference": "def replay"
+        }
+      ]
+    },
+    {
+      "id": "H39HIGH",
+      "dependencies": [
+        "H39INPUT",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "Through125, all 28 lows active, every active deletion terminal",
+      "conclusion": "I≤126, covering all 1116 bits with I≥127.",
+      "outstanding": "Prove six certificates for common assignments without H39LOW.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Exterior/README.md",
+          "reference": "1,116"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/Exterior/Verify.py",
+          "reference": "def verify("
+        }
+      ]
+    },
+    {
+      "id": "CASE39",
+      "dependencies": [
+        "H39",
+        "H39LOW",
+        "H39HIGH"
+      ],
+      "status": "open_obligation",
+      "owner": "Integration",
+      "hypotheses": "F : SimpleGraph (Fin 67), Reduced F, highCount F = 39",
+      "conclusion": "∃ c, GoodEdgeColoring (markedGraph (labelOriginal F)) c.",
+      "outstanding": "Compose all row exclusions with the H39 bridge and verify a separate consumer.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H39/README.md",
+          "reference": "127 ≤ M"
+        }
+      ]
+    },
+    {
+      "id": "SHORT",
+      "dependencies": [
+        "N28",
+        "H33",
+        "PROJECT",
+        "H35",
+        "H36",
+        "H37",
+        "H38",
+        "CASE39"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Integration",
+      "hypotheses": "Reduced noncolourable F, 33≤h≤40",
+      "conclusion": "No such F.",
+      "outstanding": "Combine conditional case implications outside matrix checker.",
+      "sources": [
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "def masks"
+        }
+      ]
+    },
+    {
+      "id": "N24",
+      "dependencies": [
+        "N21",
+        "PRIVATE",
+        "LINK",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "Capped K₄-free host with ≥24 highs",
+      "conclusion": "Each Q has ≥24 vertices.",
+      "outstanding": "Replay intrinsic order 21 and transported 22/23 overlap, packing and link arguments.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/README.md",
+          "reference": "Round one"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/Transfer23.md",
+          "reference": "24"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_exclude44/Order67Finish44.md",
+          "reference": "44"
+        }
+      ]
+    },
+    {
+      "id": "L31OLD",
+      "dependencies": [
+        "GLOW",
+        "DENS",
+        "N24",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lower",
+      "hypotheses": "h₀=31 after the 30 argument",
+      "conclusion": "Joint exclusions at 14 and 16.",
+      "outstanding": "Check full historical selection case as fallback.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Order67Lower32.md",
+          "reference": "16"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_lower33/Order67Lower32/Check32.py",
+          "reference": "def certify("
+        }
+      ]
+    },
+    {
+      "id": "OLDGAP",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Historical recovery",
+      "hypotheses": "Embedded order 24 in 33–43",
+      "conclusion": "Needed degree, edge and residual restrictions through 44ThreeHeavy.",
+      "outstanding": "Recover order67_exclude43/Order67Continue43_* and order67_three/Transfer.md or replace this step.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/Order24.md",
+          "reference": "44ThreeHeavy"
+        }
+      ]
+    },
+    {
+      "id": "BOOT",
+      "dependencies": [
+        "N24",
+        "OLDGAP",
+        "CORE",
+        "LOCAL13",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Core",
+      "hypotheses": "h≥33, noncolourable, capped",
+      "conclusion": "Use N≥24 to enter h≤43, then Round Two and Round 13 give N≥27 and h≤40.",
+      "outstanding": "Fill OLDGAP and formalise the order 24 cascade or use N27 instead.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/critical_transfer/RoundTwo.md",
+          "reference": "43"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round13/README.md",
+          "reference": "33–43"
+        }
+      ]
+    },
+    {
+      "id": "FULL",
+      "dependencies": [
+        "BOOT",
+        "M125",
+        "WIDE",
+        "A2",
+        "A5",
+        "SOUND"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Projection",
+      "hypotheses": "Historical reduced support and masks",
+      "conclusion": "Full Round 5 to Round 17 inclusion in every required slice.",
+      "outstanding": "Prove A1–A5 applicability, all common joins, intervening impact cuts, population and strictness screens.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/integration/round5/update/Dependencies.md",
+          "reference": "A1+A4"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round17/Impact.py",
+          "reference": "After"
+        },
+        {
+          "revision": "r17",
+          "path": "order67_unified_interval/critical_transfer/round17/README.md",
+          "reference": "125"
+        },
+        {
+          "revision": "manuscript",
+          "path": "order67_unified_interval/manuscript/Verify.py",
+          "reference": "def project("
+        },
+        {
+          "revision": "manuscript",
+          "path": "order67_unified_interval/manuscript/Results.txt",
+          "reference": "decisions 89777"
+        }
+      ]
+    },
+    {
+      "id": "H40",
+      "dependencies": [
+        "FULL",
+        "ENDGRAPH",
+        "SOUND"
+      ],
+      "status": "external_replay",
+      "owner": "Lean04",
+      "hypotheses": "All covered h=40 bits",
+      "conclusion": "C125, P126, L126 cover 900 bits.",
+      "outstanding": "Check cycles, pure rows, crossings and matched strict prices.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H40/README.md",
+          "reference": "900"
+        },
+        {
+          "revision": "tip",
+          "path": "order67_unified_interval/by_high/H40/replay.sh",
+          "reference": "CheckCycles"
+        }
+      ]
+    },
+    {
+      "id": "HIST",
+      "dependencies": [
+        "COMP",
+        "COLOUR",
+        "L29",
+        "L30",
+        "L31OLD",
+        "L32",
+        "N24",
+        "BOOT",
+        "FULL",
+        "H33",
+        "H34",
+        "H35",
+        "H36",
+        "H37",
+        "H38",
+        "CASE39",
+        "H40",
+        "OPT",
+        "CAP"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Integration",
+      "hypotheses": "H 67=14, G K₄-free",
+      "conclusion": "Alternative historical threshold proof, subject to missing inputs.",
+      "outstanding": "Use OPT and comparison again. Recover OLDGAP, verify full-route coverage including order 27.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/README.md",
+          "reference": "33–43"
+        }
+      ]
+    },
+    {
+      "id": "ABSGAP",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Ramsey",
+      "hypotheses": "No threshold assumption",
+      "conclusion": "14 ≤ H 67",
+      "outstanding": "Prove H 67 ≥14, necessary even for triangle-free inputs. No matching upper bound needed.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "absolute safe set"
+        }
+      ]
+    },
+    {
+      "id": "ABS",
+      "dependencies": [
+        "ABSGAP",
+        "COMP",
+        "COLOUR",
+        "REDUCE",
+        "RANGE",
+        "SHORT"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Integration",
+      "hypotheses": "Any order-67 K₄-free graph",
+      "conclusion": "Safe fourteen unconditionally.",
+      "outstanding": "Use the lower bound version of the threshold proof. Do not infer equality from a lower bound.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "order67_lower33/README.md",
+          "reference": "separate safe-fourteen"
+        }
+      ]
+    },
+    {
+      "id": "OTHER",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Upstream",
+      "hypotheses": "Eligible orders with H n≥14 outside (67,14)",
+      "conclusion": "Remaining registered H2 instances.",
+      "outstanding": "Address all other orders and thresholds under the exact reduction premises.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "Exact second step"
+        }
+      ]
+    },
+    {
+      "id": "STEP",
+      "dependencies": [
+        "T67",
+        "OTHER"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Upstream",
+      "hypotheses": "Registered R2.H2.R2.H2.R1.H2.R3.H4.R1.H2",
+      "conclusion": "τ≤n−H n under all H2 hypotheses.",
+      "outstanding": "Combine instances using the registered definitions.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "136371"
+        },
+        {
+          "revision": "audit",
+          "path": "order67_lean/audit/evidence.py",
+          "reference": "STEP_PATH"
+        }
+      ]
+    },
+    {
+      "id": "REST",
+      "dependencies": [],
+      "status": "open_obligation",
+      "owner": "Upstream",
+      "hypotheses": "Other branches of the reduction tree",
+      "conclusion": "Parent application including no-bare sibling and earlier branches.",
+      "outstanding": "Audit sibling proofs and remaining hypotheses independently.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "all_orders_bound"
+        }
+      ]
+    },
+    {
+      "id": "ALL",
+      "dependencies": [
+        "STEP",
+        "REST"
+      ],
+      "status": "conditional_lemma",
+      "owner": "Upstream",
+      "hypotheses": "All n, G K₄-free on Fin n",
+      "conclusion": "τ≤n−H n.",
+      "outstanding": "Verify exact registered parent closure and final wrapper.",
+      "sources": [
+        {
+          "revision": "tip",
+          "path": "Erdos 151 Proof Roadmap.md",
+          "reference": "OMA.solution"
+        }
+      ]
+    },
+    {
+      "id": "HOST03",
+      "dependencies": [],
+      "status": "checked_lean",
+      "owner": "Lean03",
+      "hypotheses": "Private Graph (Fin 67), K4Free, Cap, no good colouring",
+      "conclusion": "Reduction.reduce67 with every labelled witness preserved, h₀≤h, NoSigning and Complete.",
+      "outstanding": "Reported separate consumer and axiom results at sibling pin. No independent kernel run here.",
+      "sources": [
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Host.lean",
+          "reference": "theorem reduce67"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Invariants.lean",
+          "reference": "theorem transfer_counts"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Consumer.lean",
+          "reference": "reduce67"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/README.md",
+          "reference": "6.448"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Consumer.lean",
+          "reference": "#print axioms reduce67"
+        }
+      ]
+    },
+    {
+      "id": "ADAPT03",
+      "dependencies": [
+        "HOST03",
+        "LABEL"
+      ],
+      "status": "open_obligation",
+      "owner": "Lean03",
+      "hypotheses": "Project SimpleGraph, K₄-free, capped, no good colouring",
+      "conclusion": "Reduced project host, h₀≤h, witness equivalence and noncolourability.",
+      "outstanding": "Specialize counts, cap, signs, marked restriction, colour functions and witness transport in both directions.",
+      "sources": [
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/NormalForm.lean",
+          "reference": "theorem noSigning_iff"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/Presentation.lean",
+          "reference": "theorem cap_iff"
+        },
+        {
+          "revision": "host",
+          "path": "order67_lean/reduction/README.md",
+          "reference": "Remaining adapters"
+        }
+      ]
+    },
+    {
+      "id": "CERT04",
+      "dependencies": [],
+      "status": "checked_lean",
+      "owner": "Lean04",
+      "hypotheses": "Feasible assignment and successful integer row check, or bridge and checked list",
+      "conclusion": "Certificates.check_sound and exclude_checked for the encoded orientations and signs.",
+      "outstanding": "Use the reported separate consumer at this pin. Prove the intended graph satisfies the exact rows.",
+      "sources": [
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Core.lean",
+          "reference": "theorem check_sound"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Coverage.lean",
+          "reference": "theorem exclude_checked"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Consumer.md",
+          "reference": "check_sound' depends on axioms: [propext, Quot.sound]"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Consumer.md",
+          "reference": "exclude_checked' depends on axioms: [propext, Quot.sound]"
+        }
+      ]
+    },
+    {
+      "id": "HOST04",
+      "dependencies": [
+        "CERT04"
+      ],
+      "status": "checked_lean",
+      "owner": "Lean04",
+      "hypotheses": "p ∈ H38.points, H38.Supports H38.enumerated p b",
+      "conclusion": "H38.table_exclusion gives False for five prices. H38.exclude_with_tables accepts an explicit bridge.",
+      "outstanding": "Use reported consumer at pin with generated columns. Graph realization is separate.",
+      "sources": [
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Full.lean",
+          "reference": "theorem table_exclusion"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Full.lean",
+          "reference": "theorem exclude_with_tables"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Consumer.md",
+          "reference": "table_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/Consumer.md",
+          "reference": "exclude_with_tables' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/README.md",
+          "reference": "84,971"
+        }
+      ]
+    },
+    {
+      "id": "BRIDGE38",
+      "dependencies": [
+        "ENDGRAPH"
+      ],
+      "status": "open_obligation",
+      "owner": "Graph",
+      "hypotheses": "Real surviving H38 spanning host after LINK128 and LINK129",
+      "conclusion": "∃ p ∈ points, ∃ b, Supports enumerated p b for that placement and count.",
+      "outstanding": "Prove start cap, common assignment, denominator, listed columns and each incidence row, including Y(13,4) row 557.",
+      "sources": [
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/README.md",
+          "reference": "Y(13,4)"
+        },
+        {
+          "revision": "cert",
+          "path": "order67_lean/certificates/H38.lean",
+          "reference": "Supports"
+        }
+      ]
+    }
+  ]
+}
