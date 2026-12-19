@@ -1,0 +1,6 @@
+agent,path,revision,status
+1,simultaneous_selection/round5,absent,pending
+2,inactive_recurrence/round5,absent,pending
+3,hall/edge110/round5/one_inactive,absent,pending
+4,critical_transfer/round5,absent,pending
+5,active_contacts/round5,absent,pending

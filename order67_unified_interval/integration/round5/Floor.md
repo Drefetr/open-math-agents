@@ -1,0 +1,53 @@
+# An independent check of the 25-vertex floor
+
+Under the historical 67-vertex host hypotheses with 33–43 highs, every individual edge-minimal noncolourable marked witness Q of order 25 has at least 109 edges. All degrees, common neighbours and triangles in the following calculation belong to Q unless a smaller graph is specified. Discard isolates. A good edge colouring avoids monochromatic triangles.
+
+The comparison is `96ac27ea986b23e75eeb0a1afb66978af37bc26c`. [Floor.sh](Floor.sh) regenerates the [6,591 seeds](../../critical_transfer/round3/Seeds.py) and checks both historical integer certificates, [Floor](../../critical_transfer/round4/Floor.csv) from `87a47405bad9fb82dd1c1c2ce66d7753643574f1` and [Joint108](../../path_boundary/Joint108.csv) from `55c63dcaeb89688e319f2692d19b733654cc3387`. Both exclude the nine inputs from the round-three population calculation. The additional calculation below starts instead from **all 64 arithmetic populations**, using the same seed hypotheses. It needs neither the earlier population LP nor the separate maximum-nine certificate. The two proofs overlap completely for counting purposes.
+
+Run from order67_unified_interval with a fresh scratch directory outside the checkout. The script retains the seeds there for endpoint verification.
+
+```sh
+bash integration/round5/Floor.sh "$(mktemp -d)"
+```
+
+## Hypotheses and path argument
+
+Use the [critical order bound](../../critical_transfer/RoundTwo.md), [earlier edge floor](../../critical_transfer/round3/README.md), [neighbour bounds](../../critical_transfer/round3/Local.md) and [strict triangle count](../../simultaneous_selection/transition/Strict25.md). A witness has minimum degree eight, hence lies on lows. For n = 25 or 26 the excess of an individual witness is even and at least 16. Indeed excess at most 12 would make the sum of nonnegative [local slacks](../../../order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/TenPrice.md) at most 1524·12−760n−312 < 0 by the strict triangle count. Excess 14 is excluded by [No14](../../simultaneous_selection/transition/No14.md). A 25-vertex witness therefore has at least 108 edges. Suppose it has 108, so its degree excess is 16. Then its maximum degree is at most 12, the sum of excesses over the neighbours of a root of degree d in {8,9} is at most 22−d, and its triangle count T is at least 109. The neighbour estimate applies even on a larger union. In fact at most nine lows remain outside these 25 vertices, so the inherited marked exterior is colourable. The internal links are safe in the host by K₄-freeness and ambient bareness.
+
+Use [Cascade](../../critical_transfer/round3/Cascade.md) for the seed construction, including [No14](../../simultaneous_selection/transition/No14.md). Each actual small root has a seed with its heavy neighbours (degree ≥ 9), mandatory large positions (degree ≥ 10) and failed path prescriptions. A colouring after removing the root must block all assignments of its spokes. Recolouring the two tested light stars with the outside fixed preserves this condition, so the pair sieve preserves actual words inductively. For each recorded path, prescribing one common colour on its two edges therefore fails. No assumption that retained words are realisable is used.
+
+Here is the check of [Joint108](../../path_boundary/Joint108.md) and [Path20](../../critical_transfer/round4/Path20.md). For a failed path P in a link of v take a smallest induced failure in Q−v, then remove non-prescribed edges to minimality. Let W be its vertices outside P and O the omitted vertices including v. By [Path19](../../critical_transfer/round3/Path19.md), k = |O| ≤ 5. Set w = |W| = 22−k. In the trimmed graph K let X be the degree excess on W and F the cut to P. Identifying the two path columns by addition in the triangle incidence matrix gives full column rank. A nonzero kernel vector signs every touched triangle both ways. With nonzero path coordinate use a good colouring of Q−v on the zero edges and orient the signs to the prescription. With zero path coordinate use minimality to colour the zero edges respecting P. Either extends, a contradiction. Thus T(K) ≥ |E(K)|−1.
+
+All restored stars for the [local prices](../../../order67_lower33/Order67Lower32/Order67Excess16/Order67Lower30/TenPrice.md) lie in W, with P treated as heavy, so the prescription remains fixed. In particular tested light stars have degree eight in K and the cut restoration yields minimum degree eight on W. Sum the local inequalities over W. The internal mixed terms cancel. For a crossing edge let p count common neighbours in K, r those on P, and C its mixed price if light at W or zero otherwise. Adding the path triangles costs 52 times the sum of p+r, since a triangle meeting P once or twice has two crossing edges. For a light end p ≤ 4 and C ≤ 276−22r. Otherwise p ≤ 8 by the independent-set bound in the link. Thus C+52(p+r) ≤ 484+30r. Each root meeting f path vertices sees at most 2f/3 path edges, hence the sum of r is at most 4F/3. Consequently
+
+    312 T(K) ≤ 488w + 1680X + 524F
+    2 |E(K)| = 8w + X + F + 4
+    760w + 312 ≤ 1524X + 368F.
+
+Back in Q subtract the excess on O from its edge count to obtain R, and the excess on P from the O–P edge count to obtain S. Accounting for losses to O gives X ≤ 16−8k+2R+S and F ≤ 20−S. The combined upper bound increases in both R and S. For k = 3,4,5 use the K₄-free bound R ≤ ⌊k²/3⌋ and S ≤ 3k. For k = 2 use R ≤ 0 and S ≤ 6 unless O is a light edge. In that case the other omitted vertex sees at most two path positions and at least one path vertex must be heavy by the all-light diamond exclusion on v and P. Thus R = 1 and S ≤ 4. The five deficits at (k,R,S) = (2,0,6), (2,1,4), (3,3,9), (4,5,12), (5,8,15) are respectively 1216, 480, 36, 1904 and 724. So k = 1. Every light neighbour of v must belong to **every** recorded path, or it would have degree at most seven in W.
+
+## All populations with a large vertex
+
+Label an edge by 10p+j where p is its codegree in Q and j counts heavy common neighbours. At every seed passing the path intersection rule choose every possible large subset of the heavy positions containing the mandatory subset and respecting the neighbour bound. The number of heavy plus large positions is a lower bound on the neighbour excess. For eight–nine edges intersect the global label sets offered at each end once, before imposing populations. This leaves 22,32,33,44. Drop every row containing an eight–nine edge outside that intersection.
+
+Each eight and nine charges seven per large neighbour. For an eight–nine edge add a price at the eight and subtract the same price at the nine. In increasing order of the number of large common neighbours, the respective lists from [Floor.py](../../critical_transfer/round4/Floor.py) are (5,6,5), (6,8,8), (5,7,7,8) and (5,5,4,4,4). Minimise separately for each present small degree, limiting the counts of nines including the root and of large neighbours to the available populations. For degree counts (a,b,c,r,u) in order 8 through 12, the sum of minima with multiplicities a and b cannot exceed 7(10c+11r+12u) because the prices cancel.
+
+Enumerate b+2c+3r+4u = 16 and a+b+c+r+u = 25. Among the 63 choices with a large vertex, (21,0,0,0,4) and (20,1,0,1,3) lack a required row. All 61 other choices violate the price bound. The smallest gap is 2 at (10,14,1,0,0).
+
+## The all-small population without corner prices
+
+There are nine eights and sixteen nines. Write t for the number of triangles at a vertex. The script checks each local assertion below on the surviving rows with no large positions.
+
+* An eight sees at most one eight and a nine sees at most four eights. Thus eights form a matching with at most four edges. The mixed cut is at least 72−8 = 64 and at most 16·4 = 64. Exactly eight eights are paired, there is one unmatched eight x, and each nine sees four eights.
+* Each paired eight has t ≤ 12 and mixed labels 32 three times and 33 four times. At a nine with four light neighbours, the number of mixed labels 32 is zero or two. The latter occurs at exactly twelve nines since x has no light neighbour and cannot offer 32. Bound t by 13 on those twelve and 15 on the other four, allowing one extra at a nine incident to a mixed 22 or 44. Such an edge necessarily ends at x.
+* At x at most two edges have label 44. Suppose xy has label 44. In the link of y identify the light position x. In all possible identifications its four neighbours in that link are nines, and exactly two of them, say z and z′, give labels 30 on yz and yz′. Conversely a nine incident to x with mixed label other than 44 has no such 30 adjacent to x in its link. This is checked by trying every light position with label other than 32 whose other light positions have labels 32 or 33. Hence xz and xz′ both have label 44, impossible together with xy.
+* Now t at x plus its number of 22 edges is at most 14. Counting all extra allowances there gives a total at most 8·12 + 12·13 + 4·15 + 14 = **326**. The required 3T is at least **327**.
+
+## Exact transfer to the reduced keys
+
+Let R now denote the critical union in the reduced noncolourable host, with support A, a = |A| and |E(R)| = 4a+E/2. Its vertices have degree at least eight in R by membership in a witness. The [order bound](../../critical_transfer/README.md) holds throughout the reduced interval 34–42.
+
+* For a = 25 each witness spans and has at least 109 edges. Thus E ≥ 18, uniformly on every (D,e,j) and every finer assignment. The [round-four input](../round4/Reduced.csv.gz) loses 227 states, nine groups and 674 records by this test alone, including 107 records at H = 42.
+* For a = 26 any nonspanning witness has order 25. Its edges and at least eight union edges incident to the other vertex are disjoint, so 104+E/2 ≥ 109+8. Hence **E < 26 forces every witness to span**. At E = 26 equality would force that 25-vertex witness to have 109 edges, the extra vertex to have union degree eight and no additional union edges on the 25-set. A spanning witness of size M satisfies M ≤ 104+E/2, and the inherited excess floor gives M ≥ 112. If E = 16 then R coincides with that witness. For larger E one cannot assume equality.
+
+The 26-support split leaves 4,882 records (868 states, 38 groups) requiring spanning and 1,598 (340 states, 22 groups) with both orders allowed by this argument. The record counts at E = 16,18,20,22,24 are 1,300, 1,057, 810, 593 and 1,122. This split itself removes no records. The proof is conditional on the cited historical graph lemmas and finite checks. The conditional arithmetic is also checked in [Transfer.lean](Transfer.lean). The graph and enumeration steps remain outside Lean.
