@@ -1,0 +1,31 @@
+{
+  "revision": "5e293561975f2316af44f4aab2c2822dc96a08ac",
+  "target": "Order67G11TwentyFive",
+  "formal_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "options": ["-j1", "-s65536"],
+  "snapshot_sources": 724,
+  "reductions": 4,
+  "build_directory_label": "<WORK_ROOT>/build-25",
+  "status": "incomplete_aborted_by_harness",
+  "harness_error": "Shell.NotFoundError (background shell state error); no END marker appeared in the build log",
+  "completed_modules": 81,
+  "completed_module_returncodes_all_zero": true,
+  "completed_module_seconds_sum": 1122.0,
+  "failed_modules": [],
+  "manifest_sha256": "ec57f1b2617dfaecec8f676ed7311efc8cd057bb58d585a284d53ac328ce82d6",
+  "build_log_sha256": "794198fda7c53d9a263bed70b30dc389e1ba5db253d8d7474327751382224a22",
+  "build_log_file_relative": "<WORK_ROOT>/logs/build-25.log",
+  "build_log_last_line": "building Order67G11TwentyFiveColour2 (86/724)",
+  "last_completed_modules": [
+    "Order67G11CoreSizeCheck",
+    "Order67G11CoreSizeEightCheck",
+    "Order67G11StarData",
+    "Order67G11TwentyFiveColourData"
+  ],
+  "started": "2026-12-20T11:18:40.4486099+13:00",
+  "last_manifest_write": "2026-12-20T11:22:51+13:00",
+  "partial_output_bytes": 62553754,
+  "endpoint_verification": "not completed; the fresh build did not reach Order67G11TwentyFive, so no fresh endpoint signatures, objects or axiom reports were produced",
+  "broad_audit_collector_run": false,
+  "resume_note": "Not resumed because the user instructed not to launch another run. A later hash-checked ParallelRebuild.py --resume (or a fresh run) is required to complete the remaining 643 sources."
+}
