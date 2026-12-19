@@ -32,5 +32,6 @@ python3 Boundary63.py "$1"
 python3 Short.py
 python3 Steps.py "$1" 125
 python3 Lower/Replay.py "$1"
+python3 Exterior/Verify.py "$1"
 python3 Check.py
 python3 Audit.py

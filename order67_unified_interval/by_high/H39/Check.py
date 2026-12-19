@@ -71,6 +71,10 @@ def classify(r):
     U=112+E//2
     if U<floor28 and splits['live']:
         splits[f'H39-M{U}']=splits.pop('live')
+    if splits['live']:
+        I=112+e//2
+        assert 127<=U<=I<=129
+        splits[f'H39-Y{I}']=splits.pop('live')
     return splits
 
 def render(name,header,rows):
@@ -87,13 +91,15 @@ def main():
     inp=source()
     assert stats(inp)==(333,15,1707,24439)
     assert len({r[:6] for r in inp})==len(inp)
-    res=[];removed=[];checkpoint=[]
+    res=[];removed=[];checkpoint=[];after126=[]
     for r in inp:
         seen=0
         for label,m in classify(r).items():
             assert m>0 and not (m&seen)
             seen|=m
-            if label in ('H39-M126','live'):
+            if label.startswith('H39-Y'):
+                after126.append((*r[:6],m,*ends(m)))
+            if label in ('H39-M126','live') or label.startswith('H39-Y'):
                 checkpoint.append((*r[:6],m,*ends(m)))
             if label=='live':res.append((*r[:6],m,*ends(m)))
             else:removed.append((*r[:6],m,label))
@@ -101,6 +107,8 @@ def main():
     assert stats(checkpoint)==(64,4,142,1394)
     assert hashlib.sha256((here/'Through125.csv').read_bytes()).hexdigest()=='61ab5e33195567ef3d20b03f2320906415da971a8ddf0dfa0fd4aa4758fc0dbe'
     render('Through125.csv',fields,checkpoint)
+    assert stats(after126)==(43,3,78,702) and not res
+    render('Through126.csv',fields,after126)
     render('Residual.csv',fields,res)
     render('Removed.csv',fields[:6]+['removed_mask','certificate'],removed)
     groups=defaultdict(list)
