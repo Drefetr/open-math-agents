@@ -1,0 +1,4 @@
+bare 0 n 11 bases 403 pairs 47739 triples 0 prefixes 403 26028 153515 36200 8126 26 0
+bare 0 n 12 bases 8 pairs 0 triples 0 prefixes 8 0
+bare 1 n 11 bases 8899 pairs 1909618 prefixes 8899 340847 1503495 1651137 326762 8903 16 0
+bare 1 n 12 bases 8 pairs 32 prefixes 8 32 0 0 0 0

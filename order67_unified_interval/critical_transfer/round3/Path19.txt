@@ -1,0 +1,1 @@
+graphs 507453, Turan 1, headless trials 4567068, arcs 15514972, adjacent 4567068, middle 10510786, interior 14437946, near 12, join 2
