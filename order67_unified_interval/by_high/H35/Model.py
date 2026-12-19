@@ -1,4 +1,4 @@
-"""H=35 simultaneous contact inequalities."""
+"""Simultaneous contact inequalities at H=35 and for the H=34 all-active replay."""
 import csv,gzip,sys,hashlib
 from pathlib import Path
 from functools import cache
@@ -41,9 +41,9 @@ def inputs():
 def bound(t):
     H,a,E,D,e,j,c,u,m,S,f,g,h,ai,am,ii,im,mm,x=t
     T=5*f+6*g+7*h
-    r=32-a
+    r=67-H-a
     WC=18*a-D-u+18*r-abs(S-8*r)+26*m-T
-    W=WC+18*(35-m)+2*x
+    W=WC+18*(H-m)+2*x
     assert W%2==0 and c+u+e==D
     # W = 4 times the bare edge count plus the marked degree sum.
     W-=(W-8*a-e-c-S-T)%4
@@ -53,17 +53,18 @@ def hit(a,E):
     # Number of independent active omissions that is impossible. The
     # older order-25 and excess-16 floors already suffice for these caps.
     q={(30,24):1,(31,26):1,(31,34):3,(32,26):1,
-       (32,30):2,(32,34):2,(32,38):3,(32,40):4,(32,48):5}[a,E]
+       (32,30):2,(32,34):2,(32,38):3,(32,40):4,(32,48):5,(33,22):1}[a,E]
     for s in range(q,a-24):
         emax=min(s*s//3, q*(s-q)+(s-q)**2//3)
         assert 8*s-2*emax+(20 if 29<=a-s<=31 else 16)>E
     return q
 
-def system(a,m,E,U,V,B):
-    r=32-a
-    n=32+m
+def system(a,m,E,U,V,B,H=35):
+    assert H==35 or (H==34 and a==33 and m in (0,1) and E==22)
+    r=67-H-a
+    n=67-H+m
     hit_num=hit(a,E)
-    rows,eq=table(m,r,U,B,35)
+    rows,eq=table(m,r,U,B,H)
     extra=[]
     def put(v,c):
         extra.append((v,{k:w for k,w in c.items() if w}))
@@ -93,7 +94,7 @@ def system(a,m,E,U,V,B):
                 d['inc2']=d['inc']+3*h-2*L
                 d['local',v]=17*h+8*R+6*m-2*L-floor(b,h,8 if kind=='A' else 0)
                 for i in range(6,13):
-                    if t<=12-i:d['busy',i]=35-m-t
+                    if t<=12-i:d['busy',i]=H-m-t
                 put((*v,L),d)
             continue
         if kind=='Y':
@@ -187,7 +188,7 @@ def system(a,m,E,U,V,B):
                 for idx,(u,l,w,z) in enumerate(choices(b,K)):
                     c['res',b,p,idx]=w*c[key]+(u-w)*bc + (4*w*F12[N-41]-2*K*l-2*(N-K)*z if kind=='Y' else 0)
     for v,c in extra:
-        Y=35-m
+        Y=H-m
         c['combined']=Y*c.get('width',0)+sum(w for k,w in c.items() if type(k)==tuple and k[0]=='sh')-U*(v[0]=='Y')
         c['conflicts']=-Y*c.get('B',0)+2*sum(w for k,w in c.items() if type(k)==tuple and k[0]=='cnf')-2*B*(v[0]=='block')
     if hit_num==1:
@@ -195,7 +196,7 @@ def system(a,m,E,U,V,B):
             for rate in (0,15,25):
                 c["cprice",rate]=cprice(v,n,a,rate)
     eq.update(('x','D','e','u','T','S'))
-    rhs=dict(A=a,I=r,M=m,Y=35-m,upper=-U,B=-2*B)
+    rhs=dict(A=a,I=r,M=m,Y=H-m,upper=-U,B=-2*B)
     labels=sorted(eq,key=str)+sorted(set(rhs).union(*(set(c) for v,c in extra))-eq-{'width'},key=str)
     return extra,rhs,labels,len(eq)
 

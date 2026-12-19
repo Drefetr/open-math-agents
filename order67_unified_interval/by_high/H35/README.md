@@ -116,12 +116,12 @@ Different placements can support the same bit. Within a placement
 the ledger masks are disjoint. At record level every bit occurs in
 exactly one of removed and retained.
 
-If the earlier endpoint exclusions are accepted, this advances the
-reduced lower bound to **36**. There is a separate audit caution in
-[the positive-start argument](Proof.md). A retained witness of a
-collision can be reached by a bare spoke. This proof budgets $hR$
-and does not rely on the smaller reimbursement in the older H=34
-refinement. That older argument deserves a separate check. The H=35
-input uses the distinct Next/System calculation. Signing and completion
-can raise the high count, so no exclusion of original $H_0=35$ follows.
-The individual Path32 bound applies in either host under its own hypotheses.
+Together with the [repaired H=34 proof](../H34/README.md) and earlier
+exclusions, this establishes the reduced lower bound **H ≥ 36**.
+A collision can have a retained witness on a bare spoke. The
+[positive-start argument](Proof.md#positive-starts-and-the-repair-debit)
+here budgets $hR$ for positive middles. The H=34 proof drops both
+collision rows. The H=35 intake uses the separate Next/System calculation.
+Signing and completion can raise the high count, so no exclusion of
+original $H_0=35$ follows. Path32 applies in either host under its own
+hypotheses.
