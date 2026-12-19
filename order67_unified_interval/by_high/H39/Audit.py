@@ -13,7 +13,8 @@ INPUT = HERE / "Round17.csv.gz"
 SOURCE_SHA = "306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6"
 # Canonical lines H,a,E,D,e,j,X,decision sorted by integer key then X.
 # This also catches exchanges of interior bits preserving all reported totals.
-DECISION_SHA = "9cc8bee45efeb15e9245d8a89c9bd2cb07372c61f181062152f0cd75db3a9254"
+DECISION_SHA = "da00f5a17b95d999e8ae5ab882b388347e6b840a1d02e9f56bb324206eda414d"
+PRIOR_SHA = "9cc8bee45efeb15e9245d8a89c9bd2cb07372c61f181062152f0cd75db3a9254"
 KEY = "H,a,E,D,e,j"
 PROFILE = KEY + ",Xmask,Xmin,Xmax,near"
 
@@ -63,7 +64,7 @@ def main():
     source = profiles(INPUT, True)
     live = profiles(HERE / "Residual.csv")
     assert counts(source) == (333, 15, 1707, 24439)
-    assert counts(live) == (119, 6, 350, 4027)
+    assert counts(live) == (64, 4, 142, 1394)
     assert Counter((a, j) for _, a, _, _, _, j in source) == {
         (27, 1): 41, (28, 1): 1657, (28, 2): 9}
 
@@ -79,11 +80,14 @@ def main():
             assert E == e == 42 and name == "H39-E125"
         elif E < 24:
             assert name == "H39-M"
+        elif name in ("H39-M124", "H39-M125"):
+            assert name == f"H39-M{112+E//2}" and E in (24,26)
         else:
             assert name in ("H39-HW", "H39-P")
         removed[name][key] = expand(mask)
     expected = {"C27": (41, 338), "H39-E125": (9, 76), "H39-M": (759, 11898),
-                "H39-HW": (424, 4112), "H39-P": (472, 3988)}
+                "H39-HW": (424, 4112), "H39-P": (472, 3988),
+                "H39-M124": (119, 1575), "H39-M125": (89, 1058)}
     assert {k: counts(v)[2:] for k, v in removed.items()} == expected
     for label, table in [("live", live), *removed.items()]:
         for k, xs in table.items():
@@ -92,10 +96,18 @@ def main():
                 assert pair not in decisions, (pair, label)
                 decisions[pair] = label
     assert set(decisions) == {(*k, x) for k, xs in source.items() for x in xs}
-    assert sum(live[k] != source[k] for k in live) == 348
+    assert sum(live[k] != source[k] for k in live) == 142
+    first = live | removed["H39-M125"]
+    prior = first | removed["H39-M124"]
+    assert counts(first) == (89, 5, 231, 2452)
+    assert counts(prior) == (119, 6, 350, 4027)
+    historical = hashlib.sha256()
     audit = hashlib.sha256()
     for pair, label in sorted(decisions.items()):
         audit.update((",".join(map(str, (*pair, label))) + "\n").encode("ascii"))
+        old = "live" if label in ("H39-M124", "H39-M125") else label
+        historical.update((",".join(map(str, (*pair, old))) + "\n").encode("ascii"))
+    assert historical.hexdigest() == PRIOR_SHA
     assert audit.hexdigest() == DECISION_SHA
 
     # Aggregate the individual surviving pairs independently of the stored extrema.
@@ -103,17 +115,17 @@ def main():
     for (_, a, E, D, e, j, x), decision in decisions.items():
         if decision == "live":
             grouped[a, (8 * a + E) // 2, (8 * a + e) // 2, j].append((D, x))
-    assert set(grouped) == {(28, u, i, 1) for u in range(124, 130) for i in range(u, 130)}
+    assert set(grouped) == {(28, u, i, 1) for u in range(126, 130) for i in range(u, 130)}
     schema = "a,U,I,j,records,pairs,Xmin,Xmax"
     report = list(read(HERE / "Groups.csv", schema))
-    assert len(report) == len(grouped) == 21
+    assert len(report) == len(grouped) == 10
     for row in report:
         entries = grouped.pop(row[:4])
         ds, xs = zip(*entries)
         assert row[4:] == (len(set(ds)), len(entries), min(xs), max(xs)), row
     assert not grouped
     print("H39 accounting verified", counts(source), "->", counts(live))
-    print(len(report), "groups, 348 partial records,", len(decisions), "unique decisions")
+    print(len(report), "groups, 142 partial records,", len(decisions), "unique decisions")
 
 
 if __name__ == "__main__":

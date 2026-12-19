@@ -11,6 +11,25 @@ python3 Cycle.py Populations.csv
 python3 I27.py
 python3 Hall.py
 python3 Weight28.py
-python3 Span.py "$@"
+if [[ $# == 0 ]]; then
+    scratch=$(mktemp -d)
+    trap 'rm -rf -- "$scratch"' EXIT
+    python3 - "$scratch" <<'PYTHON'
+import sys
+from pathlib import Path
+import Span
+cache = Path(sys.argv.pop())
+Span.caps()
+Span.run(cache)
+PYTHON
+    set -- "$scratch"
+else
+    [[ $# == 1 ]]
+    python3 Span.py "$1"
+fi
+python3 Steps.py "$1" 124
+python3 Boundary62.py "$1"
+python3 Short.py
+python3 Steps.py "$1" 125
 python3 Check.py
 python3 Audit.py

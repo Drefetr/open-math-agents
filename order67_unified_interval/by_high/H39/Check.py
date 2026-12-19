@@ -8,7 +8,8 @@ if not __debug__:raise RuntimeError('Assertions required')
 here=Path(__file__).resolve().parent
 digest='306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6'
 fields='H a E D e j Xmask Xmin Xmax near'.split()
-floor28=124
+previous_floor=124
+floor28=126
 def source():
     data=here/'Round17.csv.gz'
     assert hashlib.sha256(data.read_bytes()).hexdigest()==digest
@@ -63,9 +64,13 @@ def classify(r):
     if j==2:
         assert E==e==42
         return {'H39-E125':m}
-    if 112+E//2<floor28:return {'H39-M':m}
+    if 112+E//2<previous_floor:return {'H39-M':m}
     splits=Counter()
     for X in values(m):splits[test(e,D,X)]+=1<<X
+    # Preserve every earlier certificate. Charge only previously live bits.
+    U=112+E//2
+    if U<floor28 and splits['live']:
+        splits[f'H39-M{U}']=splits.pop('live')
     return splits
 
 def render(name,header,rows):
