@@ -14,6 +14,16 @@ bound **on one critical witness**. It combines with a count of copies
 of exterior edges across three selections on the original host.
 The joint X test alone still admits every transport.
 
+**Follow-up.** [Concurrent.md](Concurrent.md) adds the greedy deletion
+bound and the separate comparison with three concurrent streams. For
+integration use [GreedyCuts.csv](GreedyCuts.csv) in place of the initial
+RecordCuts, and [Greedy26.csv](Greedy26.csv) as an additional partial
+rule when accepting the order-26 theorem. The original 33-high exclusion
+is independent of these imports. The additional checks run with
+`python3 -B simultaneous_selection/round5/Greedy.py` followed by
+`python3 -B simultaneous_selection/round5/Concurrent.py` from
+order67_unified_interval.
+
 ## Proof and historical coverage
 
 Use the [historical lower bound](../../../order67_lower33/Order67Lower33.md)
