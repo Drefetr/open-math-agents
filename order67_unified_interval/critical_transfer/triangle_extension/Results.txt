@@ -1,0 +1,17 @@
+groups, links, families, minimal 1 1 24 12 2
+groups, links, families, minimal 1 2 36 93 8
+groups, links, families, minimal 2 1 36 93 8
+groups, links, families, minimal 2 2 60 747 50
+a b c, supported links, max words, min paths 1 1 1 24 6 2
+a b c, supported links, max words, min paths 1 1 2 18 6 2
+a b c, supported links, max words, min paths 1 2 1 24 6 2
+a b c, supported links, max words, min paths 1 2 2 18 6 2
+a b c, supported links, max words, min paths 2 1 1 18 6 2
+a b c, supported links, max words, min paths 2 1 2 12 6 2
+a b c, supported links, max words, min paths 2 2 1 18 6 2
+a b c, supported links, max words, min paths 2 2 2 20 6 2
+n M, gaps from k=3, two k=4 tests, final k=3 28 126 [7296, 1792, -544, -1636, -3924, -3164] -128 -364 3472
+n M, gaps from k=3, two k=4 tests, final k=3 29 130 [6536, 1032, -1304, -2396, -4684, -3924, -116] -888 -1124 2712
+light triangle excluded through 129 gap -336
+n M, gaps from k=3, two k=4 tests, final k=3 30 133 [2728, -2776, -5112, -6204, -8492, -7732, -3924, -116] -4696 -4932 -1096
+light triangle excluded through 133 gap -1096
