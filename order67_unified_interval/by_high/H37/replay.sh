@@ -38,4 +38,5 @@ PYTHON
     g++ -std=c++17 -O3 -march=native -DORDER=29 Star.cpp -o "$td/check"
     "$td/check" "$LINKS/seeds" "$LINKS/catalogue"
 )
+python3 -B Floor30.py "$LINKS/seeds"
 python3 -B Replay.py "$@"

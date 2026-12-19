@@ -150,6 +150,12 @@ def verify():
                        for k,x in cur.items()})
     assert all(k[1]==30 for k,x in cur.items() if x)
     check_exterior(cur,candidates)
+    import Closure
+    transfer = {k:v for k,v in cur.items() if v}
+    for name,after in Closure.finish(transfer):
+        reduce(name,{k:after.get(k,0) for k in h})
+    assert not any(cur.values())
+    assert [row[-2:] for row in stages[-4:]]==[(9,50),(8,48),(1,11),(0,0)]
     return h,cur,removed,stages
 
 

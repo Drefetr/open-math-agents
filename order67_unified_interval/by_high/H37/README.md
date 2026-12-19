@@ -1,23 +1,70 @@
-# Reduced H = 37 at order 67
+# Reduced H = 37 is excluded
 
-**Narrowed, still open. Every minimal noncolourable marked witness spans all 30 lows.** In particular every single active deletion gives a good colouring with inherited labels. The only projected possibilities are
+**Theorem.** Under the [middle audit](../../integration/MiddleAudit.md)
+and the imported projection and graph lemmas below, a completed reduced
+noncolourable order-67 host cannot have 37 highs. Together with the
+[repaired H36 result](../H36/README.md), this gives **$H\ge38$**.
+The conclusion concerns the reduced high count. Signing and completion
+can increase it, so this gives no corresponding lower bound of 38
+on the original count $H_0$. The proof is computer-assisted outside Lean.
+
+## Closing all 23 records
+
+The starting branch revision is `8e88589913fe88fc87013ce4a719b8d18fe096fb`.
+[Transfer.csv](Transfer.csv) preserves the exact 23-record checkpoint of
+`52f0f2a` including all eight masks with holes. Each row below removes
+the indicated records and record/X pairs from the preceding remainder.
+
+| Exclusion | Records removed | Pairs removed | Pairs left |
+|---|---:|---:|---:|
+| [Order 30 requires 132 edges](Floor30.md) | 14 | 112 | 50 |
+| [One mixed high](Mixed.md) | 1 | 2 | 48 |
+| [Unmixed, D greater than 24](Pure.md) | 7 | 37 | 11 |
+| [Saturated, D = e = E = 24](Pure.md#the-saturated-case-at-132-edges) | 1 | 11 | 0 |
+
+Every individual minimal witness spans the 30 lows by the transfer
+argument below. The new individual floor excludes $U=131$ because
+$M\le U$. The mixed case has a single marked five outside the lows.
+For it and both pure cases we strengthen the [closed-neighbourhood
+comparison](Add.md) by counting degrees within each class after
+further deletions. Where $D=e=24$ the whole marked graph is one
+critical witness. For a zero at a pure vertex of degree twelve,
+the double groups impose a minimum internal degree when $z+k\ge10$.
+Equality forces two marked positions to dominate the zero's link.
+Counting how often the same pair can occur suffices.
+The two-charge correction in [Contact](Contact.md) is retained.
+
+The [integer verifier](Closure.py) checks all 720 class comparison
+vectors, two mixed prices and 27 unmixed prices. It aligns the 48
+unmixed pairs with 38 distinct $(e,D,X)$ points. Both possible union
+sizes at a shared point use the same contradiction. [Residual.csv](Residual.csv)
+and [Groups.csv](Groups.csv) now have only their headers. The public
+replay below also checks the new individual floor on the hashed seed file.
+
+## Incoming spanning result
+
+At the Transfer stage every minimal noncolourable marked witness
+spans all 30 lows. In particular every single active deletion gives a
+good colouring with inherited labels. Before the new floor the
+projection is as follows.
 
 | a | inactive lows | edge bounds | j | records | record/X pairs |
 |---:|---:|---|---:|---:|---:|
 | 30 | 0 | 131 ≤ M ≤ U ≤ I ≤ 133 | 1 | 23 | 162 |
 
-Every integer pair U ≤ I in the indicated ranges occurs in the projection. See [Groups.csv](Groups.csv) for all six groups. M is the size of **one** edge-minimal witness Q, U the size of the union R of all their edges, I the induced marked size on its support A. These outer bounds do not show any particular value of M is realised. At order 30 and M ≤ 132 a further [link argument](Thirteen30.md) rules out degree thirteen in Q.
+Every integer pair U ≤ I in the indicated ranges occurs in the projection. The six groups can be read from [Transfer.csv](Transfer.csv). M is the size of **one** edge-minimal witness Q, U the size of the union R of all their edges, I the induced marked size on its support A. These outer bounds do not show any particular value of M is realised. At order 30 and M ≤ 132 a further [link argument](Thirteen30.md) rules out degree thirteen in Q.
 
 | Stage | (H,a,E,D) | (H,a,E) | records | pairs |
 |---|---:|---:|---:|---:|
 | Round 17 | 527 | 41 | 2,768 | 20,804 |
-| After all tests | 15 | 3 | 23 | 162 |
+| Transfer | 15 | 3 | 23 | 162 |
+| After all tests | 0 | 0 | 0 | 0 |
 
-The first residual key (H,a,E,D,e,j) is (37,30,22,22,22,1). Here X belongs to {91} ∪ [93,108] over the integers. In particular X=92 is absent. All 30 lows are saturated, the marked cut is empty, all 37 highs are pure and the 131-edge Q is the entire marked graph. Indeed D=e forces c=u=0, and any mixed highs alone would have a positive marked subgraph with minimum degree five. The mixed cut bound in [Placement](../../inactive_recurrence/round5/Placement.py) excludes them at c=0. Compatibility of all prescribed links, restorations and pure neighbourhoods on one labelled graph remains undecided. Across the projection eight masks have holes.
+The first transfer key (H,a,E,D,e,j) is (37,30,22,22,22,1). Here X belongs to {91} ∪ [93,108] over the integers. In particular X=92 is absent. All 30 lows are saturated, the marked cut is empty, all 37 highs are pure and the 131-edge Q is the entire marked graph. Indeed D=e forces c=u=0, and any mixed highs alone would have a positive marked subgraph with minimum degree five. The mixed cut bound in [Placement](../../inactive_recurrence/round5/Placement.py) excludes them at c=0. The order-30 floor now excludes this key. Across the projection eight masks have holes.
 
-### Exterior of the remaining cases
+### Exterior at Transfer
 
-The checker intersects the allowed placements of the price tables with the final record masks. With no inactive lows, all **19 records with D−e<5** (143 pairs) require every high to be pure. In the **other four records** (19 pairs) there must be exactly one mixed high. Its marked degree equals c and its marked neighbours are all active. A second mixed high would require at least eight edges to A since their two degrees sum to at least ten and they can share just one edge. Three or more would need at least nine edges by the mixed cut. Here D−e≤6.
+The checker intersects the allowed placements of the price tables with the transfer masks. With no inactive lows, all **19 records with D−e<5** (143 pairs) require every high to be pure. In the **other four records** (19 pairs) there must be exactly one mixed high. Its marked degree equals c and its marked neighbours are all active. A second mixed high would require at least eight edges to A since their two degrees sum to at least ten and they can share just one edge. Three or more would need at least nine edges by the mixed cut. Here D−e≤6.
 
 | E | D | e | surviving X | necessary c |
 |---:|---:|---:|---|---|
@@ -46,7 +93,7 @@ Run from the repository root on Linux with Bash, Python 3.11+, GNU C++17 and sha
 
     bash order67_unified_interval/by_high/H37/replay.sh
 
-The script regenerates the two historical link catalogues once in temporary storage, verifies both hashes, checks the order-28 and order-29 proofs, runs the transferred order-29 and order-30 tests, rebuilds the incidence columns and checks every saved output. Optionally set LINKS to an absolute directory containing seeds and catalogue. For regeneration pass --emit. No solver or external Python package enters the replay. A second optional check, run from this directory with NumPy and SciPy installed, is `python3 -B Crosscheck.py`. It uses the same column generators and projection, with independent sparse matrix products, a verified absolute bound on every 64-bit partial sum, and unbounded integers for the resulting linear forms. It compares all four CSV files byte for byte. The underlying graph lemmas and earlier historical computations are imports. In particular this command does not reprove the Round 11 prescription lemma or Rounds 13–17. References to those rounds in the supporting notes use the comparison revision above, even on a publication branch lacking the historical directories.
+The script regenerates the two historical link catalogues once in temporary storage, verifies both hashes, checks the order-28 and order-29 proofs, runs the transferred order-29 and order-30 tests, rebuilds the incidence columns and checks every saved output. Optionally set LINKS to an absolute directory containing seeds and catalogue. For regeneration pass --emit. No solver or external Python package enters the replay. A second optional check, run from this directory with NumPy and SciPy installed, is `python3 -B Crosscheck.py`. For the historical prices it uses the same column generators and projection, with independent sparse matrix products, a verified absolute bound on every 64-bit partial sum, and unbounded integers for the resulting linear forms. It compares all four CSV files byte for byte. The underlying graph lemmas and earlier historical computations are imports. In particular this command does not reprove the Round 11 prescription lemma or Rounds 13–17. References to those rounds in the supporting notes use the comparison revision above, even on a publication branch lacking the historical directories.
 
 ## Hypotheses and coordinates
 
@@ -87,7 +134,7 @@ Neither argument assumes that the exterior of a proper witness is entirely inact
 
 ## Mask ledger
 
-[Residual.csv](Residual.csv) retains the original schema. [Removals.csv](Removals.csv) uses the key (H,a,E,D,e,j), with the decimal removed_mask and certificate stage. Bit X is 1 shifted left X places. Xmin, Xmax and near are recomputed from the remaining bits, with near representing bits 67–80 shifted down by 67. The disjoint audit reads the outputs back and recovers all 20,804 input pairs from 20,642 removals and 162 survivors. [Counts.csv](Counts.csv) gives the projection after each stage.
+[Residual.csv](Residual.csv) retains the original schema. [Removals.csv](Removals.csv) uses the key (H,a,E,D,e,j), with the decimal removed_mask and certificate stage. Bit X is 1 shifted left X places. Xmin, Xmax and near are recomputed from the remaining bits, with near representing bits 67–80 shifted down by 67. The disjoint audit reads the outputs back and recovers all 20,804 input pairs from 20,642 earlier removals and 162 final removals. [Counts.csv](Counts.csv) gives the projection after each stage.
 
 LiveTriangle and Support are the preceding tests. [Contact](Contact.md) retains the full exterior placement (c,m,S,T) through all later stages. Scores adds the current maximum weight greedy bound in the integration proof. The initial maximum is at least 18−floor((D+u)/a). At step i>0 with q active vertices the debt is at most D+5i. The current union has at least the order-q floor F(q) in edges, since a proper witness with its incident charge costs at least as much. Average w ≥ 18−2(5−b)+(k−8) and use q between 27+j−1−i and a−i. Charge each step at weight w at least 2w in width and 51w+56 in the penalty score. The terminal scores use the overlap floors. On the upper side take the maximum mixed bonus 76f+52g+26h over allowed counts of fives, sixes and sevens at the given totals. With L=D+u+|S−8r| and P ≤ 37−m large pure vertices, the score is at most
 
@@ -95,6 +142,6 @@ LiveTriangle and Support are the preceding tests. [Contact](Contact.md) retains 
 
 This follows from the joint score formula since B, the number of pure degrees at least eleven here, satisfies B ≤ P and P+B ≤ X. Use W ≤ 1206−L+8m−T+2X separately.
 
-[Stars, Individual, Endpoint, Split, Tight and Omit](Stars.md) and [T11](T11.md) use integer certificates. Each mask is checked both by interval arithmetic and direct bit substitution. [Join](Join.md) runs two versions of the fixed-X historical test on exactly the permitted placements. No timeout, floating-point decision or failed search deletes a bit. Omit adds the actual triangle-closure count to the repair test, local supply at every positive type and a common omission inequality after deleting each pure neighbourhood. In particular the final induced ceiling drops from 134 to 133. The final result is a necessary projection. A passing bit need not have a common fractional solution, much less a graph.
+[Stars, Individual, Endpoint, Split, Tight and Omit](Stars.md) and [T11](T11.md) use integer certificates. Each mask is checked both by interval arithmetic and direct bit substitution. [Join](Join.md) runs two versions of the fixed-X historical test on exactly the permitted placements. No timeout, floating-point decision or failed search deletes a bit. Omit adds the actual triangle-closure count to the repair test, local supply at every positive type and a common omission inequality after deleting each pure neighbourhood. This lowers the induced ceiling from 134 to 133 before Transfer. The four final stages then remove every bit.
 
 **Formal status.** All new work here and the imported order-27 bounds are computer-assisted outside Lean. Earlier Lean files in the integration tree establish selected arithmetic and cut interfaces. No Lean check of the new witness enumerations, incidence prices or this conclusion is claimed.
