@@ -1,0 +1,3 @@
+Spokes 2 996 0
+Spokes 3 35636 2
+Restoration {'base': 749, 'degree disjunction': 1, 'forced K4': 2340}
