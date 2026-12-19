@@ -53,4 +53,4 @@ Each sign and key type is checked in Steps.py. Signed 64-bit arithmetic suffices
 | 11 | 18,919,616 | | −20 |
 | 12 | 504,354,165 | | −24 |
 
-All upper bounds are negative, proving the contradiction. For discovery, prices were chosen on compressed profiles using a linear optimiser and checked after integer rounding. The separate direct replay above processes every labelled assignment and all 882, 14,002 and 278,316 large links before order-specific filters. It requires no optimisation software. The [optional 63-edge improvement](Boundary63.md) is independent of this certificate.
+All upper bounds are negative, proving the contradiction. For discovery, prices were chosen on compressed profiles using a linear optimiser and checked after integer rounding. The separate direct replay above processes every labelled assignment and all 882, 14,002 and 278,316 large links before order-specific filters. It requires no optimisation software. The [63-edge improvement](Boundary63.md) is independent of this certificate and used at [126 edges](Lower/README.md).

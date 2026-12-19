@@ -1,10 +1,10 @@
-# Optional strengthening to 63 edges outside the prescription
+# Strengthening to 63 edges outside the prescription
 
 Under the hypotheses of [Boundary62.md](Boundary62.md), a failed blue prescription satisfies
 
     e(F) ≥ 63 + e(F[X]).
 
-Here F is K₄-free, X induces a triangle-free graph, and either F has at most 23 vertices with at most 13 prescribed positions or X has at most nine positions with arbitrary order. This computer-assisted argument is outside Lean. It uses the same two imported catalogues and has a separate replay.
+Here F is K₄-free, X induces a triangle-free graph, and either F has at most 23 vertices with at most 13 prescribed positions or X has at most nine positions with arbitrary order. This computer-assisted argument is outside Lean. It uses the same two imported catalogues and is required for the [126-edge exclusion](Lower/README.md).
 
 Run `python3 -B Boundary63.py PATH_TO_SEEDS` in this directory with assertions enabled. As in the previous checker the first argument can also be a directory containing the seeds, and a second argument optionally specifies the path to `residual11_exc.txt`. The script first imports and runs the previous checker, then runs the additional tests below. The input hashes, seed theory, W census, star conditions and rules for matching and colouring are identical.
 

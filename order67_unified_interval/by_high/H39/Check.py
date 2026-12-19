@@ -9,7 +9,7 @@ here=Path(__file__).resolve().parent
 digest='306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6'
 fields='H a E D e j Xmask Xmin Xmax near'.split()
 previous_floor=124
-floor28=126
+floor28=127
 def source():
     data=here/'Round17.csv.gz'
     assert hashlib.sha256(data.read_bytes()).hexdigest()==digest
@@ -87,15 +87,20 @@ def main():
     inp=source()
     assert stats(inp)==(333,15,1707,24439)
     assert len({r[:6] for r in inp})==len(inp)
-    res=[];removed=[]
+    res=[];removed=[];checkpoint=[]
     for r in inp:
         seen=0
         for label,m in classify(r).items():
             assert m>0 and not (m&seen)
             seen|=m
+            if label in ('H39-M126','live'):
+                checkpoint.append((*r[:6],m,*ends(m)))
             if label=='live':res.append((*r[:6],m,*ends(m)))
             else:removed.append((*r[:6],m,label))
         assert seen==r[6]
+    assert stats(checkpoint)==(64,4,142,1394)
+    assert hashlib.sha256((here/'Through125.csv').read_bytes()).hexdigest()=='61ab5e33195567ef3d20b03f2320906415da971a8ddf0dfa0fd4aa4758fc0dbe'
+    render('Through125.csv',fields,checkpoint)
     render('Residual.csv',fields,res)
     render('Removed.csv',fields[:6]+['removed_mask','certificate'],removed)
     groups=defaultdict(list)

@@ -1,8 +1,8 @@
 # Reduced H = 39 at order 67
 
-**Narrowed, still open.** Every minimal noncolourable marked witness spans all 28 lows. On the pinned projection the individual edge count M, the union edge count U and the induced marked edge count I satisfy
+**Individual floor raised.** Every minimal noncolourable marked witness spans all 28 lows. On the pinned projection the individual edge count M, the union edge count U and the induced marked edge count I satisfy
 
-    126 ≤ M ≤ U ≤ I ≤ 129.
+    127 ≤ M ≤ U ≤ I ≤ 129.
 
 Every active deletion makes the inherited marked graph colourable. Every witness has maximum degree at most twelve. If M ≤ 128 it has at least M+1 triangles. All new conclusions here are outside Lean.
 
@@ -15,7 +15,9 @@ The original publication checkout of `Drefetr/open-math-agents`, branch `researc
 
 The copy [Round17.csv.gz](Round17.csv.gz) is the complete unmodified After.csv.gz from that revision. SHA-256 is `306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6`. [Populations.csv](Populations.csv) comes from the same directory. Only the reduced H = 39 slice is acted on.
 
-This update starts from the previous H39 publication `3c85b078c0dc89c619d86f4d8eed6b85cbcf1ddf`, fast-forwarded to `a7791e83fc69e8372c3fe3f38189e69462dde303` through `c53a340ca6216b5cb7eb74434019b77f83303cca` to publication base `4bfeeca051a18d461cc7260de663c5d4e6df7133`. The concurrent H36, H37 and H38 order-28 floors of 125 agree with the first step here. The later H34 and H37 corrections concern restoration credits. The integration update preserves the historical masks. The H39 price calculation uses active deletions and diameter, with no such collision credit. No other high-count exclusion enters the new proof.
+The 124- and 125-edge update started from the previous H39 publication `3c85b078c0dc89c619d86f4d8eed6b85cbcf1ddf`, fast-forwarded to `a7791e83fc69e8372c3fe3f38189e69462dde303` through `c53a340ca6216b5cb7eb74434019b77f83303cca` to publication base `4bfeeca051a18d461cc7260de663c5d4e6df7133`. The concurrent H36, H37 and H38 order-28 floors of 125 agree with the first step here. The later H34 and H37 corrections concern restoration credits. The integration update preserves the historical masks. The H39 price calculation uses active deletions and diameter, with no such collision credit. No other high-count exclusion enters the new proof.
+
+The next stage starts at `d9995555a61d1c5cf8ebc093d3e559b0aa1556c7` after H39 checkpoint `3a7ec8314653d19416fa0a346e5db3e3e39d2e8f`. We reviewed the recent triangle extension, H37 and H38 exclusions and adjacent-light bounds (12a76f5, cd5c622, 574e6dc, 9e0dc2b, d999555). The order-28 witness certificate from `51113160c0a31608be0606ff070cafdda3dfa9e8` in H38/overlap applies directly after establishing the exterior colouring. No order-30 light graph bound enters.
 
 Run from the repository root with Python 3.11+, Bash and GNU C++17 on Linux.
 
@@ -38,17 +40,18 @@ At the comparison revision use critical transfer Round 13 for order at least 27 
 5. **H39-P.** For each remaining X use [joint integer prices](Prices.md) at pure roots after active deletion. A bit is removed only when every remaining refinement fails. The first successful price per refinement is independently checked by [PriceAudit.py](PriceAudit.py). The coefficient of B is nonnegative, so it suffices to test the least surviving B for each fixed e,u,c,n and X.
 6. **H39-M124.** [The 124-edge certificate](Step124.md) bounds the supply of surviving neighbours at larger vertices and matches demands along reversed incidences. Every local score is strictly negative while the sum is at least 424,192 even using only T ≥ M.
 7. **H39-M125.** [The 125-edge certificate](Step125.md) uses strict triangle excess, [a boundary bound for failed prescriptions](Boundary62.md) and implications between two starts in a single link. The sum is at least 2,798,926 and all checked upper bounds are negative. Both individual exclusions hold even for witnesses in larger unions. The ledger charges these last two steps only for the prior live bits where the new individual floor exceeds U.
+8. **H39-M126.** [The order-28 certificate](Lower/README.md) now uses [Boundary63](Boundary63.md) in the main ledger. Strict triangle excess and 28 total degree excess force a score of at least 32,934, whereas each root gives a negative score. The replay checks the H38 certificate and two independent searches including 523,020,536 large-root masks. [An additional nine-link argument](Light/README.md) covers the regular case directly. A 126-edge individual witness is impossible even when the union is larger.
 
 ## Exact residual and accounting
 
-| Unit | Round 17 | Previous H39 | After 124 | After 125 |
-|---|---:|---:|---:|---:|
-| (H,a,E,D) | 333 | 119 | 89 | 64 |
-| (H,a,E) | 15 | 6 | 5 | 4 |
-| (H,a,E,D,e,j) | 1,707 | 350 | 231 | 142 |
-| Detailed record with X | 24,439 | 4,027 | 2,452 | 1,394 |
+| Unit | Round 17 | Through 123 | After 124 | After 125 | After 126 |
+|---|---:|---:|---:|---:|---:|
+| (H,a,E,D) | 333 | 119 | 89 | 64 | 43 |
+| (H,a,E) | 15 | 6 | 5 | 4 | 3 |
+| (H,a,E,D,e,j) | 1,707 | 350 | 231 | 142 | 78 |
+| Detailed record with X | 24,439 | 4,027 | 2,452 | 1,394 | 702 |
 
-[Residual.csv](Residual.csv) preserves the input schema. Bit X of Xmask is the decision for X. Xmin and Xmax are the least and greatest set bits. The field near is the projection onto bits 67 through 80 shifted down by 67. No interval is filled in. [Removed.csv](Removed.csv) uses the same first six columns, followed by the removed mask and certificate ID. [Check.py](Check.py) regenerates the decisions in the order above. [Audit.py](Audit.py) independently expands both files to individual bit decisions and checks uniqueness, coverage, the groups and the digest of the labelled partition. Relabelling the two new steps as live must recover the exact previous partition digest as well.
+[Residual.csv](Residual.csv) preserves the input schema. Bit X of Xmask is the decision for X. Xmin and Xmax are the least and greatest set bits. The field near is the projection onto bits 67 through 80 shifted down by 67. No interval is filled in. [Removed.csv](Removed.csv) uses the same first six columns, followed by the removed mask and certificate ID. [Check.py](Check.py) regenerates the decisions in the order above. [Audit.py](Audit.py) independently expands both files to individual bit decisions and checks uniqueness, coverage, the groups and the digest of the labelled partition. Relabelling later cuts as live recovers the earlier partition digests. [Through125.csv](Through125.csv) is the byte-identical 1,394-pair residual published at 3a7ec83.
 
 | Certificate | Keys with a removal | Removed pairs |
 |---|---:|---:|
@@ -59,15 +62,14 @@ At the comparison revision use critical transfer Round 13 for order at least 27 
 | H39-P | 472 | 3,988 |
 | H39-M124 | 119 | 1,575 |
 | H39-M125 | 89 | 1,058 |
-| Total mask rows | 1,913 | 23,045 |
+| H39-M126 | 64 | 692 |
+| Total mask rows | 1,977 | 23,737 |
 
-There are 1,707 distinct removal keys. Different certificates can cover disjoint bits of the same key. All 142 surviving keys have lost some bits since Round 17. [Groups.csv](Groups.csv) lists all ten surviving (a,U,I,j) groups with record and bit counts and overall X extrema. They are exactly (28,U,I,1) for all integers 126 ≤ U ≤ I ≤ 129.
-
-The smallest key is (39,28,28,28,28,1), with X from 91 through 117 except 116. It requires M = U = I = 126, at least 127 witness triangles, no marked crossing, and no low degree slack. Every high is then pure. A surviving bit is only a necessary profile. An exploratory price search at 126 did not give a certificate. The earlier search on four disjoint bare edges at cap seven was unfinished. Neither search deletes any bit.
+There are 1,707 distinct removal keys. Different certificates can cover disjoint bits of the same key. [Groups.csv](Groups.csv) lists exactly the six groups (28,U,I,1) for 127 ≤ U ≤ I ≤ 129. The smallest key is (39,28,30,30,30,1) with X from 93 through 115. A surviving bit is only a necessary profile.
 
 ## Transfer
 
-For a K₄-free graph F with a triangle-free prescribed set X, if no good colouring makes all edges of F[X] blue, then **at least 63 edges meet the complement of X** provided either |F| ≤ 23 and |X| ≤ 13, or |X| ≤ 9 at arbitrary order. This uses [the optional stronger computation](Boundary63.md), outside the ledger. Replay it separately with `python3 -B Boundary63.py CACHE` in this directory, using the same seeds as the main replay. To make just that cache, create an empty directory CACHE and run `python3 -B ../../critical_transfer/round3/Seeds.py CACHE/seeds` here. The 62-edge version used for M = 125 is checked in the main replay. At eleven outside positions, independent enumerations matched the 88 and 29,488 terminal colour checks for the two budgets. At twelve positions in the stronger computation, Python and C++ independently obtained 40 profiles and 1,240,825 nodes with no surviving graph. Only the Python check is needed for this optional result.
+For a K₄-free graph F with a triangle-free prescribed set X, if no good colouring makes all edges of F[X] blue, then **at least 63 edges meet the complement of X** provided either |F| ≤ 23 and |X| ≤ 13, or |X| ≤ 9 at arbitrary order. This uses [the stronger computation](Boundary63.md) required by H39-M126. Replay it separately with `python3 -B Boundary63.py CACHE` in this directory, using the same seeds as the main replay. To make just that cache, create an empty directory CACHE and run `python3 -B ../../critical_transfer/round3/Seeds.py CACHE/seeds` here. The 62-edge version used for M = 125 is checked in the main replay. At eleven outside positions, independent enumerations matched the 88 and 29,488 terminal colour checks for the two budgets. At twelve positions in the stronger computation, Python and C++ independently obtained 40 profiles and 1,240,825 nodes with no surviving graph. Only the Python check is needed for this step.
 
 The order-28 arguments require the stated host, degree, safety and link hypotheses and a colourable inherited exterior on the other 39 vertices. They do not require every exterior vertex to be high once that colouring is established. The active count and the exact number of highs still matter for the other ledger cuts.
 
