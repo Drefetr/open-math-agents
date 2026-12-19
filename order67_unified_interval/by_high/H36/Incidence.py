@@ -40,8 +40,8 @@ def bits(x):
         yield b.bit_length()-1
         x-=b
 
-def orders(a,E,f28=18):
-    return tuple(n for n,f in [(27,34),(28,f28),(29,20),(30,20),(31,20)]
+def orders(a,E):
+    return tuple(n for n,f in [(27,34),(28,26),(29,24),(30,22),(31,24)]
                  if n<=a and f+8*(a-n)-2*((a-n)**2//3)<=E)
 
 @cache
@@ -68,7 +68,6 @@ def params(k,X,m,c,S,T):
 def basis(a,m,j,hit,U,B):
     """hit actives suffice to kill every witness. U and B are upper bounds."""
     r=31-a
-    n=31+m
     rows,eq=table(m,r,U,B,36)
     eq.update(['e','D','S','T','x'])
     rhs=dict(A=a,I=r,Y=36-m,M=m,B=-2*B,upper=-U)
@@ -78,8 +77,6 @@ def basis(a,m,j,hit,U,B):
         if hit>1:d.pop('phi',None)
         if kind=='Y':
             _,b,p=v
-            z={10:17,11:8,12:3,13:0}.get(b,n-p) if p else 0
-            d['inc']=d.get('rank',0)+z
             d['needM',b,p]=-max(0,b+p-17) if b>=10 else 0
         elif kind=='C':
             _,b,p,K,u,h,R=v
@@ -87,11 +84,9 @@ def basis(a,m,j,hit,U,B):
             d['local',K,u,h,R]=2*(b-1)
         elif kind in ('A','I','M'):
             _,b,h,R=v
-            d['inc']=d.get('rank',0)+h*int(R>0)-h*int(b+h==13)
             d['local',kind,b,h,R]=(8*R+6*min(m,R)+17*h+3*min(m,h-8 if kind=='A' else h)
                                     -2*(max(h,10) if kind=='A' else h)-floor(b,h,8 if kind=='A' else 0))
-        elif kind=='cost':
-            d['inc']=-1
+    # Saturated-root repair credits are omitted at every layer.
     charges(rows,a,m,hit,U)
     rhs.update(append(rows,eq,m,j))
     labels=sorted(eq,key=str)+sorted(set(rhs).union(*(set(d) for _,d in rows))-eq-{'width'},key=str)

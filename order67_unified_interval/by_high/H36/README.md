@@ -2,6 +2,14 @@
 
 **Theorem, conditional on the historical projection and graph lemmas.** There is no completed reduced order-67 host with 36 highs in the noncolourable branch of [MiddleAudit](../../integration/MiddleAudit.md). The final contradiction is a negative upper bound on a count of bare edges. This is a computer-assisted proof outside Lean. It gives no independent exclusion of original H₀ = 36 or of the colourable branch.
 
+## Repair and endpoint
+
+**Together with the [reduced lower bound of 36](../H34/README.md), this gives $H\ge37$.** Signing and completion can increase $H$. This statement concerns the reduced count only.
+
+The earlier proof at `c53a340ca6216b5cb7eb74434019b77f83303cca` allowed only one bare continuation for each marked step through a positive middle. A collision and a reverse repair can use distinct continuations. See the [bare-spoke example](../H34/README.md). Of 184 historical prices, 135 used the affected row. Even replacing the allowance by $h\min(2,R)$ and granting $B\le9$, the eight final prices with $X\in\{95,97,98,99\}$ and $K\in\{8,9\}$ lost their contradictions.
+
+The present proof **removes the entire repair row** from all models. [Domains.py](Domains.py) rejects any certificate basis containing `inc` or `inc2`. All 67 prices are new. The final branch starts at $B\le65$ from the degrees alone and checks all 80 combinations in the input. There is also a [direct link-count proof](Eight.md) for the eight previously failed cases. No old price or intermediate bound is imported.
+
 ## Reproduction and intake
 
 From the repository root, on an LF checkout with assertions enabled, run
@@ -12,7 +20,9 @@ bash order67_unified_interval/by_high/H36/replay.sh
 
 Use Python 3.11 or newer, GNU C++17, Bash and coreutils. Temporary files are built outside the tree. Optionally append an absolute directory containing `seeds` and `catalogue` from the order-26 search. The same hashes are checked in either mode. `Replay.py --write` regenerates the six derived CSVs only, assuming the component lemmas. The shell driver also checks the exceptional row, exterior enumeration and witness calculations. No LP solver is needed to verify the certificates.
 
-The initial Git fetch returned `5e293561975f2316af44f4aab2c2822dc96a08ac`. The separate comparison checkout at `1a9cb153674c52b2dcffd1f548fa3be8e15a7915` contains its history plus 29 commits. Both `Impact.py` and `Frontier.py` passed in `critical_transfer/round17`. The subsequent fetch through `180f9a38e639dec7c147377ddc9df2cf7da60ec3` added H35, H37, H38, H39 and H40 directories only. No H36 mask changed. The order-28 floor agrees with H37 and H38. We obtain 128 at order 29 here. No other endpoint exclusion enters this proof.
+[Discover.py](Discover.py) is optional numerical discovery with NumPy and SciPy. Run `python3 -B order67_unified_interval/by_high/H36/Discover.py OUTDIR` with a new output directory outside the checkout. It prices the convex hull of the right sides of each group, then checks the rounded integer vector against every original placement. Output depends on the solver. Only the integer replay certifies a proposed file.
+
+The repair started at research commit `4bfeeca051a18d461cc7260de663c5d4e6df7133`. The subsequent fetch through `da214219b3d51037423cfbcb79b4fd7321ff385c` brought H38 and H39 changes only. The separate Round 17 comparison has revision `1a9cb153674c52b2dcffd1f548fa3be8e15a7915`. Its Impact.py and Frontier.py were replayed. Neither another high-count exclusion nor a result from H37 is needed to exclude H36.
 
 [Inputs.py](Inputs.py) pins the exact header and H=36 lines of Round 17 `After.csv.gz` (full file SHA-256 `306697cf17ff448cacfc17aded7ed00839643169dd35890c640f5e6d0bcdb0d6`) and the eight 125-edge rows of `Populations.csv`. The extracts are supplied because the fetched branch lacked those later rounds. If the full files are present they are checked as well. Set `H36_R17` to the absolute Round 17 directory to require both comparisons. References to Rounds 6–17 in the notes refer to that comparison checkout.
 
@@ -21,12 +31,14 @@ The initial Git fetch returned `5e293561975f2316af44f4aab2c2822dc96a08ac`. The s
 | Round 17 | 423 | 45 | 1,687 | 9,422 |
 | A27 | 422 | 44 | 1,686 | 9,421 |
 | Exterior | 401 | 41 | 1,570 | 8,717 |
-| Shared | 68 | 13 | 177 | 997 |
-| Roots | 43 | 8 | 90 | 425 |
-| Witness | 24 | 5 | 42 | 115 |
-| Long | 4 | 2 | 5 | 36 |
-| Single | 1 | 1 | 1 | 4 |
+| Witness | 244 | 31 | 851 | 4,383 |
+| Shared | 122 | 21 | 445 | 2,267 |
+| Roots | 92 | 15 | 384 | 2,078 |
+| Long | 12 | 2 | 17 | 282 |
+| Single | 1 | 1 | 1 | 20 |
 | Doubles | 0 | 0 | 0 | 0 |
+
+[Lower.py](Lower.py) joins the exact [Round 5 masks](../../integration/round5/update/Reduced.csv.gz) to this roster. All 1,687 Round 17 records have unchanged masks there. Of the original 2,270 records and 12,554 pairs, the other 583 records and 3,132 pairs fail the witness-order and greedy-length test below. The join checks this in ordinary edge counts independently of the excess-based implementation. For the complete lower endpoint from the reconciled Round 5 inputs, first run `bash order67_unified_interval/by_high/H34/replay.sh` (also checks H35) and then the H36 command. The earlier graph and catalogue theorems remain prerequisites.
 
 [Removed.csv](Removed.csv) partitions the input by key (H,a,E,D,e,j) and decimal removed mask. A bit at X refers to exactly that pure excess. Each ID names the first complete exclusion of that bit across all exterior choices. The replay recomputes the extrema and `near` (bits 67–80 shifted right by 67) and checks a second, expanded set partition. States use (H,a,E,D), groups (H,a,E). [After.csv](After.csv) has the original header. [Groups.csv](Groups.csv) lists surviving (H,a,U,I,j) with possible individual orders and orders immediately before the last deletion. Both have no data rows. There are no timed-out branches.
 
@@ -44,11 +56,11 @@ Use a K₄-free host of order 67, maximum degree 13, no safe fourteen, diameter 
 
 The imported order and edge bounds apply to an embedded minimal witness in this reduced interval. The exterior of a witness at order 27, 28 or 29 has at most four lows here, so it admits a good inherited colouring. The 65-edge prescription theorem and exceptional small-order checks used in the component notes are imported at their stated scopes. The order-31 path and nine-link calculation uses only the individual critical graph, K₄-freeness, maximum degree 13 and the cited local results.
 
-A witness on n = a−s vertices costs at least M+8s−⌊s²/3⌋ union edges by minimum union degree and Turán on the omitted vertices. Equivalently require F+8s−2⌊s²/3⌋ ≤ E. The first two price layers safely use the older floors (34,18,20,20,20) from the comparison and [Concurrent](../../simultaneous_selection/round5/Concurrent.md). Write h₀ for one plus the greatest possible s under those floors. Every h₀-subset of A meets every witness. A surviving witness before the final greedy deletion misses all earlier j−1 vertices, even if its support loses more vertices. The Witness stage uses the new table and requires an order satisfying both conditions.
+A witness on n = a−s vertices costs at least M+8s−⌊s²/3⌋ union edges by minimum union degree and Turán on the omitted vertices. Equivalently require F+8s−2⌊s²/3⌋ ≤ E. Apply the entire table **before** any price. Write h₀ for one plus the greatest possible s. Every h₀-subset of A meets every witness. A surviving witness immediately before the last greedy deletion misses all earlier j−1 vertices, even if the support loses more vertices along the way. Thus there must be an allowed s ≥ j−1. We do not assume all witnesses survive the same deletions. The new placement partition uses h₀ from the full table throughout.
 
 * At a=27 the only row is (36,27,34,46,34,1), X=88. Every witness equals the 125-edge union and induced marked graph. [Exception](Exception.md) recomputes 40-position coverage for each population with c+u=12. Each admits 16 preliminary (B,u) pairs there. The four inactive lows force at least five mixed highs, giving score at most 38,072 versus at least 38,096.
-* At a=28 an omitted active would cost at least 133 union edges against U≤129. Thus every witness spans. The Shared stage already removes all rows at a=28,29 after the boundary check. The individual star floors are separately verified.
-* At a=30 the last possibilities have E=20 and fail Witness. At a=31 the longer runs fall to Witness or Long. The five remaining single-deletion records have (E,D,e) equal to (24,24,24), (24,25,24), (24,26,24), (24,26,26) or (26,26,26). Every witness spans, and all highs are pure.
+* At a=28 an omitted active would cost at least 133 union edges against U≤129. Every witness there spans. All remaining placements at a=28,29 fail Shared.
+* At a=30,31 the availability of the stronger witness floors before pricing changes both h₀ and the groups needing detailed comparison. The exact partition is given below.
 
 ## One host throughout the deletion tests
 
@@ -63,9 +75,9 @@ Here π is the parity of 13a−u + min(S+5r,13r) + 13m + 9|Y| + X. That upper co
 
 ### Incidence and link charges
 
-Use [System.py and its proof](../../inactive_recurrence/round5/README.md) with H=36. Retain its vertex masses, slot and edge balances, rank, angle, cap, private group, raw contact, clipping and three-zero rows. All depend only on the stated host properties, n=|C|, |Y|, the numbers of mixed and inactive vertices, and true degree types. The conditions for peeling hold since r≤4, r+m≤19 and only the inactive lows can have exterior marked degree over seven. Drop the historical strict row. Use the averaged singleton row phi only when h₀=1. The restoration and contact proofs of the upstream inc and needM rows apply also with inactive lows, which have bare degree at most five. For a pure root of degree b≥10 at most 17−b of the p positions are lows. A zero, meaning a C outsider without a bare contact into its neighbourhood, needs a marked hit by diameter. There are none when p=0.
+Use [System.py and its proof](../../inactive_recurrence/round5/README.md) with H=36. Retain its vertex masses, slot and edge balances, rank, angle, cap, private group, raw contact, clipping and three-zero rows. All depend only on the stated host properties, n=|C|, |Y|, the numbers of mixed and inactive vertices, and true degree types. The conditions for peeling hold since r≤4, r+m≤19 and only the inactive lows can have exterior marked degree over seven. Drop the historical strict row. Use the averaged singleton row phi only when h₀=1. The low-anchor bound used in needM applies also with inactive lows, which have bare degree at most five. For a pure root of degree b≥10 at most 17−b of the p positions are lows. A zero, meaning a C outsider without a bare contact into its neighbourhood, needs a marked hit by diameter. There are none when p=0.
 
-Here [Incidence.py](Incidence.py) adds a per-type check of the doubled contact floor. At a C root each pure neighbour of degree d contributes 2(d−1). Bare middles in C contribute at most 8Rᵥ+6 min(m,Rᵥ). Marked middles contribute at most 17h+3 min(m,h−k) where k=8 on A and zero elsewhere. This follows from the respective width caps 18,21 and k guaranteed low neighbours. Subtract twice the number l of edges of the marked link for triangle closures. Use l≥h and l≥10 on A, as justified in the upstream contact proof. A separate inc row pays the saturated-root repair charge of that proof. These tests spend no loss twice in the same row.
+Here [Incidence.py](Incidence.py) adds a per-type check of the doubled contact floor. At a C root each pure neighbour of degree d contributes 2(d−1). Bare middles in C contribute at most 8Rᵥ+6 min(m,Rᵥ). Marked middles contribute at most 17h+3 min(m,h−k) where k=8 on A and zero elsewhere. This follows from the respective width caps 18,21 and k guaranteed low neighbours. Subtract twice the number l of edges of the marked link for triangle closures. Use l≥h and l≥10 on A, as justified in the upstream contact proof. The local inequality uses only the doubled contact floor and triangle closures. There is no reimbursement row.
 
 ### Summing closed-neighbourhood tests by class
 
@@ -111,22 +123,46 @@ to L₀. This is nonpositive when f<h₀ and otherwise affordable by direct dele
 
 [Tight.py](Tight.py) also uses the per-type rows at positive β with a W_C upper bound. When h₀=1 and p=0, any active can be removed. The average cost is (W_A−2Σ_F p)/a. Here W_A≥18a−2(a−1)+20 by the checked D and e+c limits. Round this constant down and each credit up separately. For the diameter row order the p positive anchors in F. Each positive outsider missing all b−p pure anchors must see a positive one. Assign it to the last such anchor i. That class is safe as a subset of its anchor's neighbourhood and misses all pure and later anchors. Its size is at most 13−(b−p)−(p−i). Hence at most ⌊p(27−2b+p)/2⌋ outsiders miss the pure anchors. This bounds the zeros as well. The other outsiders cost at least one hit each from pure anchors.
 
+### Disjoint placement classes
+
+Of 109,105 exterior choices, 17,252 survive Witness. [Prices.py](Prices.py) groups by (a,m,j,h₀) with the following split. Each placement uses just one class, including all its right sides from the same host.
+
+* Use `base` except when a≥30, m=0, j=h₀=1 and D<a. In that exception use `small`, except that when a=31 and e≤26, separate D=24, 25, 26 and 27–30. Here the cut vanishes, so e+c=e. The D=24 branch is checked by Doubles. The other three are Single.
+* For `base` use Shared at a<30 or h₀=1. For remaining `base` and `small` use Roots if a=30 or m>1, and Long otherwise. The names describe the model used, so Long can include a singleton deletion. Every use of Tight with h₀=1 checks D<a and e+c≥20.
+* Shared uses the basic incidence and terminal rows. Roots adds Tight. Long adds Detailed, and Single uses all these plus All. Each class starts at B≤140. In Single the D=25 chain reduces this to 10 and then 6 before exclusion, and D=26 reduces it to 9. All other nonfinal classes close with one price each.
+
+| Model | Groups | Placements | Prices |
+|---|---:|---:|---:|
+| Shared | 25 | 13,713 | 25 |
+| Roots | 9 | 768 | 9 |
+| Long | 13 | 2,489 | 13 |
+| Single | 3 | 262 | 6 |
+| Doubles | 5 intervals after splitting K | 20 before splitting K | 14 |
+
 ### Long, Single and Doubles
 
-[Detailed.py](Detailed.py) is used only at a=31 with at most one mixed high. It applies the [private group and link refinements](../../inactive_recurrence/round5/README.md) for degree eleven and twelve on C. The upstream enumeration allows two extra outsiders here, a relaxation. The degree-twelve triangle of three zeros needs three distinct positive witnesses. The private options replace a count only by an option with the same zero count, no greater conflict demand, positive-anchor single count or double bound, and at least the same deficit allowance. Keep the link size l consistent over all pure slots of a given type. Endpoints and the kink of the angle loss max(3h+[h odd],2l) on A suffice by interpolation. At the possible mixed high h≤7 use max(4h−10,2l). The weighted sums of l across the slots agree exactly. The Long prices use this refinement on the four remaining (m,j) domains.
+[Detailed.py](Detailed.py) is used only at a=31 with at most one mixed high. It applies the [private group and link refinements](../../inactive_recurrence/round5/README.md) for degree eleven and twelve on C. The upstream enumeration allows two extra outsiders here, a relaxation. The degree-twelve triangle of three zeros needs three distinct positive witnesses. The private options replace a count only by an option with the same zero count, no greater conflict demand, positive-anchor single count or double bound, and at least the same deficit allowance. Keep the link size l consistent over all pure slots of a given type. Endpoints and the kink of the angle loss max(3h+[h odd],2l) on A suffice by interpolation. At the possible mixed high h≤7 use max(4h−10,2l). The weighted sums of l across the slots agree exactly. All uses of this refinement have a=31 and m≤1.
 
 For Single, m=0, e≤26 and every singleton hits. The [rank test](../../active_contacts/Rank.md) gives triangle surplus ρ≥1 as 7E<6·31, and the surplus transfers to the induced graph by column independence. Thus both rank and Σ(2l−3h) are at least six. [All.py](All.py) sums the classwise comparisons over all 31 deletions. For an active, respectively Rᵥ, h and 30−Rᵥ−h deletions cost one bare neighbour, one marked neighbour or neither. For a pure vertex p deletions lose one neighbour. The graph data are shared across the 31 comparisons.
 
 Use also the [omission argument](../../simultaneous_selection/transition/Omit.md) with the one-fifth estimate proved in the [restoration ledger](../../inactive_recurrence/round5/README.md). For a pure neighbourhood meeting A, the residual has at most 137 marked edges. Its edges minus triangles equal Σ over F∩A of (l−h), less ρ. At least one fifth of the positive part of this difference may be omitted while retaining both safe comparisons. Each omitted edge raises the required width by two. When F misses A the expression is nonpositive. Thus five times the aggregate β=0 slack, plus 2s·36ρ minus 2sΣ_A t(l−h), is nonnegative. This is the omit row.
 
-The sole remaining key has a=31, D=e=E=24, j=1 with X in {95,97,98,99} and B≤9. Every Q spans and has at least 136 edges, exactly the induced marked edge count. Thus Q is the whole marked graph, all lows are saturated, and W_C=534. From the complete eight- and nine-seed file checked in `star.sh`, link sizes at these degrees are at most 12 and 16, with at least two and one heavy neighbours respectively. Each such neighbour reduces the local 17h supply by at least one. At degrees 10 through 13 use the [critical link ceilings](../../simultaneous_selection/transition/No13.md) 20,26,31,37. Impose the link bounds in aggregate at each vertex type and each incidence type, preserving interpolation.
+The sole remaining key has a=31, D=e=E=24, j=1. Every X from 85 to 104 has exactly the unmixed placement. Thus 2B≤Σ_A b=5·31−24=131 and B≤65, independently of all earlier prices. Every Q spans and has at least 136 edges, exactly the induced marked edge count. Thus Q is the whole marked graph, all lows are saturated, and W_C=534. From the complete eight- and nine-seed file checked in `star.sh`, link sizes at these degrees are at most 12 and 16, with at least two and one heavy neighbours respectively. Each such neighbour reduces the local 17h supply by at least one. At degrees 10 through 13 use the [critical link ceilings](../../simultaneous_selection/transition/No13.md) 20,26,31,37. Impose the link bounds in aggregate at each vertex type and each incidence type, preserving interpolation.
 
-At a degree-twelve pure root with three zeros write k for the lower bound on the number of double groups in its private option. By the [three-zero charge](../../inactive_recurrence/round5/README.md) each zero has t≤9−k, and the three marked degrees sum to at least 2k+15. Take K to be the maximum of six and these k, using six also in their absence. Thus K∈{6,7,8,9}. For K≥7 there are at least three positions with t≤9−K and, on those positions together, Σ(h−i)₊≥2K+15−3i for each i=7,…,12. [Final.py](Final.py) tests the four alternatives at every surviving X. All sixteen prices give B<0. The largest implied integer upper bound is **−2**, at X=99 and K=8.
+At a degree-twelve pure root with three zeros write k for the lower bound on the number of double groups in its private option. By the [three-zero charge](../../inactive_recurrence/round5/README.md) each zero has t≤9−k, and the three marked degrees sum to at least 2k+15. Take K to be the maximum of six and these k, using six also in their absence. Thus K∈{6,7,8,9}. For K≥7 there are at least three positions with t≤9−K and, on those positions together, Σ(h−i)₊≥2K+15−3i for each i=7,…,12. [Final.py](Final.py) tests the four alternatives at every surviving X. The [fourteen final prices](Closure.json.gz) give these limits. The magnitudes of negative bounds depend on the normalization.
+
+| K | X | W cap | Successive B caps |
+|---:|---|---:|---|
+| 6 | 85–104 | 1388 | 65, 11, −5000 |
+| 7 | 85–99 | 1380 | 65, 11, 8, −5000 |
+| 7 | 100–104 | 1388 | 65, 11, −5000 |
+| 8 | 85–104 | 1388 | 65, 11, 7, 5, 2, −5000 |
+| 9 | 85–104 | 1388 | 65, 9, −5000 |
 
 ## Integer verification
 
-The two compressed JSON files store the prices, with layers 0 and 1 for Shared and Roots, layer 2 for Long and 3-e-D for Single. [Prices.csv](Prices.csv) gives the domain, zero-based index, caps on W, B and optionally W_C, objective switch and before/after **placement** counts. A placement fixes one key, X, m,c,S,T. Grouping or projection never permits switching between placements halfway through a chain. [Final.csv](Final.csv) gives each final price's X,K, width cap, incoming B cap, tested B cap, integer margin and resulting integer bound.
+[Separation.json.gz](Separation.json.gz) stores each nonfinal group key, layer number (0 through 3 in table order) and chain of (W cap, B cap, W_C cap, price). [Closure.json.gz](Closure.json.gz) stores K, the inclusive X endpoints and the chain of (W cap, B cap, price). [Prices.csv](Prices.csv) and [Final.csv](Final.csv) give the smallest margin across the corresponding placements at each step. A placement fixes one key, X, m,c,S,T. For each step take the maximum width caps over the actual group, retaining the exact individual right sides. No price relies on a single favourable placement. [Replay.py](Replay.py) projects a record/X bit out only once every compatible placement is excluded.
 
-All columns have nonnegative mass. Use unrestricted prices on equalities and nonnegative prices on lower bounds. For a price vector λ the verifier evaluates every column d and takes the greatest positive excess of λ·d over q d_B in each family, zero if none, where q=10¹⁶ for a B price and zero otherwise. Upper bounds on total mass are 62,8,30,72 on the doubled active, inactive, mixed and pure vertices including their terminal copies, 435 on each edge family, 36 on private choices and 2·36·13² on clipping. Splitting by convex interpolation preserves mass. Subtract the sum of these error allowances from λ times the exact right side. The resulting margin is at most −2qB because d_B totals −2B. A positive margin excludes. For q>0 also tighten the integer B cap by floor division. Subsequent caps are verified before use.
+All columns have nonnegative mass. Use unrestricted prices on equalities and nonnegative prices on lower bounds. For a price vector λ the verifier evaluates every column d and takes the greatest positive excess of λ·d over q d_B in each family, zero if none, where q=10¹⁶ throughout. Upper bounds on total mass are 62,8,30,72 on the doubled active, inactive, mixed and pure vertices including their terminal copies, 435 on each edge family, 36 on private choices and 2·36·13² on clipping. Splitting by convex interpolation preserves mass. Subtract the sum of these error allowances from λ times the exact right side. The resulting margin is at most −2qB because d_B totals −2B. A positive margin excludes. For the minimum margin μ, the next common cap is ⌊−μ/(2q)⌋. Subsequent caps are verified before use.
 
 [Crosscheck.py](Crosscheck.py) evaluates the same certificates independently by transposing the coefficient arrays. The numerical discovery solver plays no part in verification. The upstream Lean results described in [JointProof](../../integration/JointProof.md) cover selected arithmetic and reduction interfaces. Neither these new graph deductions, the imported later witness floors nor the complete mask exclusion are formalised in Lean.

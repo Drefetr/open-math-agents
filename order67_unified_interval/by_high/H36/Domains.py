@@ -1,22 +1,17 @@
 from Incidence import *
 from collections import defaultdict
-from functools import cache
-@cache
-def choices():
-    # Each (m,c,S,T) specifies one common exterior for every test.
-    Z=defaultdict(list)
-    for k,x in hist().items():
-        a,E,D,e,j=k
-        if a==27:continue
-        hit=a-min(orders(a,E))+1
-        for X in bits(x):
+
+def placements():
+    for k,mask in hist().items():
+        if k[0]==27:
+            continue
+        for X in bits(mask):
             for m,c,S,T in cases(k,X):
-                b=params(k,X,m,c,S,T)
-                Z[a,m,j,hit].append((k,X,c,S,T,b))
-    return Z
+                yield (k,X,m,c,S,T),params(k,X,m,c,S,T)
 
 def planes(rows,labels,s,rhs,price,bcharge=0):
     # For each column, bound the price first. Account for every rounding error.
+    assert not {'inc','inc2'}.intersection(labels)
     assert len(price)==len(labels) and all(type(x)==int for x in price)
     assert min(price[s:])>=0
     w=dict(zip(labels,price))

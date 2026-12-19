@@ -34,7 +34,6 @@ def detailed(a,m,j,hit,U,B,WC):
             _,b,p=v
             c['cap2']=c.get('cap',0)
             if b in (11,12):
-                c['inc']=c.get('rank',0)
                 c['full',b,p]=1
                 eq.add(('full',b,p))
                 c['pin',b,p]=-2*(n-p)
@@ -42,9 +41,8 @@ def detailed(a,m,j,hit,U,B,WC):
                 for l,q,C,z,k,kz in private(b,p,m):
                     if z>p*(27-2*b+p)//2:continue
                     d={('full',b,p):-1,('cnf',b,p):B-C,('pin',b,p):l,('clip3',b,p):2*l,
-                       ('priv',b,p):-q,('zk',b,p):B-kz-(z if b==12 else 2*z),'inc':z}
+                       ('priv',b,p):-q,('zk',b,p):B-kz-(z if b==12 else 2*z)}
                     if b==12 and z==3:
-                        d['inc']=0
                         d['lose',b,p]=-2*k
                         d['z3',b,p]=24-5*k
                         for i in range(4,k+1):

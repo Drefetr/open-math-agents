@@ -20,7 +20,6 @@ def sharpen(a,m,j,hit,U,B,WC):
                 z=min({13:0,11:8,10:17}.get(b,n),users)
                 d['pin',b,p]=2*z+(14-b)*t-2*(n-p)
                 d['clip3',b,p]=2*(2*z+(14-b)*t)
-            d['inc']=d.get('rank',0)+min(users,{13:0,12:3,11:8,10:17}.get(b,n-p))
             limit=0 if p>=r+m+hit else 1 if p>r+m or hit<=2 else 2
             for beta in (0,75,120,175,250):
                 low=bill(n,b,p,beta,limit)
