@@ -1,0 +1,302 @@
+cap,order,bound,source,consumer,status
+12,52,189,AllHigh.py,18/donor/32-35/20-23,conditional
+12,52,189,AllHigh.py,18/parity/27-28/18-23,conditional
+12,52,189,AllHigh.py,18/plain/27-35/24-175,conditional
+12,52,189,AllHigh.py,18/plain/35-35/18-19,conditional
+12,52,189,AllHigh.py,18/slack/32-33/18-19,conditional
+12,52,189,AllHigh.py,18/slack/34-34/18-19,conditional
+12,52,189,AllHigh.py,20/donor/32-35/20-23,conditional
+12,52,189,AllHigh.py,20/plain/27-36/24-180,conditional
+12,52,189,AllHigh.py,20/plain/35-36/20-23,conditional
+12,52,189,AllHigh.py,20/select/27-31/20-23,conditional
+12,52,189,AllHigh.py,22/plain/27-36/22-22,conditional
+12,52,189,AllHigh.py,22/plain/27-36/23-180,conditional
+12,52,189,AllHigh.py,24/plain/27-36/24-180,conditional
+12,52,189,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,52,189,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,52,189,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,52,189,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,52,189,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,52,189,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,52,189,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,52,189,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,52,189,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,52,189,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,52,189,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,52,189,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,52,189,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,53,200,AllHigh.py,18/donor/32-35/20-23,conditional
+12,53,200,AllHigh.py,18/parity/27-28/18-23,conditional
+12,53,200,AllHigh.py,18/plain/27-35/24-175,conditional
+12,53,200,AllHigh.py,18/plain/35-35/18-19,conditional
+12,53,200,AllHigh.py,18/slack/32-33/18-19,conditional
+12,53,200,AllHigh.py,18/slack/34-34/18-19,conditional
+12,53,200,AllHigh.py,20/donor/32-35/20-23,conditional
+12,53,200,AllHigh.py,20/plain/27-36/24-180,conditional
+12,53,200,AllHigh.py,20/plain/35-36/20-23,conditional
+12,53,200,AllHigh.py,20/select/27-31/20-23,conditional
+12,53,200,AllHigh.py,22/plain/27-36/22-22,conditional
+12,53,200,AllHigh.py,22/plain/27-36/23-180,conditional
+12,53,200,AllHigh.py,24/plain/27-36/24-180,conditional
+12,53,200,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,53,200,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,53,200,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,53,200,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,53,200,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,53,200,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,53,200,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,53,200,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,53,200,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,53,200,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,53,200,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,53,200,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,53,200,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,54,212,AllHigh.py,18/donor/32-35/20-23,conditional
+12,54,212,AllHigh.py,18/parity/27-28/18-23,conditional
+12,54,212,AllHigh.py,18/plain/27-35/24-175,conditional
+12,54,212,AllHigh.py,18/plain/35-35/18-19,conditional
+12,54,212,AllHigh.py,18/slack/32-33/18-19,conditional
+12,54,212,AllHigh.py,18/slack/34-34/18-19,conditional
+12,54,212,AllHigh.py,20/donor/32-35/20-23,conditional
+12,54,212,AllHigh.py,20/plain/27-36/24-180,conditional
+12,54,212,AllHigh.py,20/plain/35-36/20-23,conditional
+12,54,212,AllHigh.py,20/select/27-31/20-23,conditional
+12,54,212,AllHigh.py,22/plain/27-36/22-22,conditional
+12,54,212,AllHigh.py,22/plain/27-36/23-180,conditional
+12,54,212,AllHigh.py,24/plain/27-36/24-180,conditional
+12,54,212,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,54,212,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,54,212,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,54,212,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,54,212,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,54,212,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,54,212,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,54,212,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,54,212,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,54,212,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,54,212,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,54,212,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,54,212,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,55,223,AllHigh.py,18/donor/32-35/20-23,conditional
+12,55,223,AllHigh.py,18/parity/27-28/18-23,conditional
+12,55,223,AllHigh.py,18/plain/27-35/24-175,conditional
+12,55,223,AllHigh.py,18/plain/35-35/18-19,conditional
+12,55,223,AllHigh.py,18/slack/32-33/18-19,conditional
+12,55,223,AllHigh.py,18/slack/34-34/18-19,conditional
+12,55,223,AllHigh.py,20/donor/32-35/20-23,conditional
+12,55,223,AllHigh.py,20/plain/27-36/24-180,conditional
+12,55,223,AllHigh.py,20/plain/35-36/20-23,conditional
+12,55,223,AllHigh.py,20/select/27-31/20-23,conditional
+12,55,223,AllHigh.py,22/plain/27-36/22-22,conditional
+12,55,223,AllHigh.py,22/plain/27-36/23-180,conditional
+12,55,223,AllHigh.py,24/plain/27-36/24-180,conditional
+12,55,223,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,55,223,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,55,223,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,55,223,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,55,223,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,55,223,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,55,223,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,55,223,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,55,223,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,55,223,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,55,223,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,55,223,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,55,223,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,56,235,AllHigh.py,18/donor/32-35/20-23,conditional
+12,56,235,AllHigh.py,18/parity/27-28/18-23,conditional
+12,56,235,AllHigh.py,18/plain/27-35/24-175,conditional
+12,56,235,AllHigh.py,18/plain/35-35/18-19,conditional
+12,56,235,AllHigh.py,18/slack/32-33/18-19,conditional
+12,56,235,AllHigh.py,18/slack/34-34/18-19,conditional
+12,56,235,AllHigh.py,20/donor/32-35/20-23,conditional
+12,56,235,AllHigh.py,20/plain/27-36/24-180,conditional
+12,56,235,AllHigh.py,20/plain/35-36/20-23,conditional
+12,56,235,AllHigh.py,20/select/27-31/20-23,conditional
+12,56,235,AllHigh.py,22/plain/27-36/22-22,conditional
+12,56,235,AllHigh.py,22/plain/27-36/23-180,conditional
+12,56,235,AllHigh.py,24/plain/27-36/24-180,conditional
+12,56,235,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,56,235,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,56,235,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,56,235,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,56,235,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,56,235,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,56,235,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,56,235,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,56,235,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,56,235,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,56,235,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,56,235,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,56,235,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,57,247,AllHigh.py,18/plain/27-35/24-175,conditional
+12,57,247,AllHigh.py,18/plain/35-35/18-19,conditional
+12,57,247,AllHigh.py,20/plain/27-36/24-180,conditional
+12,57,247,AllHigh.py,20/plain/35-36/20-23,conditional
+12,57,247,AllHigh.py,22/plain/27-36/22-22,conditional
+12,57,247,AllHigh.py,22/plain/27-36/23-180,conditional
+12,57,247,AllHigh.py,24/plain/27-36/24-180,conditional
+12,57,247,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,57,247,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,57,247,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,57,247,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,57,247,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,57,247,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,57,247,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,57,248,AllHigh.py,18/donor/32-35/20-23,conditional
+12,57,248,AllHigh.py,18/parity/27-28/18-23,conditional
+12,57,248,AllHigh.py,18/slack/32-33/18-19,conditional
+12,57,248,AllHigh.py,18/slack/34-34/18-19,conditional
+12,57,248,AllHigh.py,20/donor/32-35/20-23,conditional
+12,57,248,AllHigh.py,20/select/27-31/20-23,conditional
+12,57,248,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,57,248,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,57,248,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,57,248,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,57,248,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,57,248,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,58,261,AllHigh.py,18/donor/32-35/20-23,conditional
+12,58,261,AllHigh.py,18/parity/27-28/18-23,conditional
+12,58,261,AllHigh.py,18/plain/27-35/24-175,conditional
+12,58,261,AllHigh.py,18/plain/35-35/18-19,conditional
+12,58,261,AllHigh.py,18/slack/32-33/18-19,conditional
+12,58,261,AllHigh.py,18/slack/34-34/18-19,conditional
+12,58,261,AllHigh.py,20/donor/32-35/20-23,conditional
+12,58,261,AllHigh.py,20/plain/27-36/24-180,conditional
+12,58,261,AllHigh.py,20/plain/35-36/20-23,conditional
+12,58,261,AllHigh.py,20/select/27-31/20-23,conditional
+12,58,261,AllHigh.py,22/plain/27-36/22-22,conditional
+12,58,261,AllHigh.py,22/plain/27-36/23-180,conditional
+12,58,261,AllHigh.py,24/plain/27-36/24-180,conditional
+12,58,261,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,58,261,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,58,261,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,58,261,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,58,261,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,58,261,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,58,261,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,58,261,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,58,261,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,58,261,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,58,261,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,58,261,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,58,261,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,59,275,AllHigh.py,18/plain/27-35/24-175,conditional
+12,59,275,AllHigh.py,18/plain/35-35/18-19,conditional
+12,59,275,AllHigh.py,20/plain/27-36/24-180,conditional
+12,59,275,AllHigh.py,20/plain/35-36/20-23,conditional
+12,59,275,AllHigh.py,22/plain/27-36/22-22,conditional
+12,59,275,AllHigh.py,22/plain/27-36/23-180,conditional
+12,59,275,AllHigh.py,24/plain/27-36/24-180,conditional
+12,59,275,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,59,275,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,59,275,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,59,275,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,59,275,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,59,275,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,59,275,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,59,276,AllHigh.py,18/donor/32-35/20-23,conditional
+12,59,276,AllHigh.py,18/parity/27-28/18-23,conditional
+12,59,276,AllHigh.py,18/slack/32-33/18-19,conditional
+12,59,276,AllHigh.py,18/slack/34-34/18-19,conditional
+12,59,276,AllHigh.py,20/donor/32-35/20-23,conditional
+12,59,276,AllHigh.py,20/select/27-31/20-23,conditional
+12,59,276,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,59,276,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,59,276,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,59,276,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,59,276,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,59,276,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,60,289,AllHigh.py,18/plain/27-35/24-175,conditional
+12,60,289,AllHigh.py,18/plain/35-35/18-19,conditional
+12,60,289,AllHigh.py,20/plain/27-36/24-180,conditional
+12,60,289,AllHigh.py,20/plain/35-36/20-23,conditional
+12,60,289,AllHigh.py,22/plain/27-36/22-22,conditional
+12,60,289,AllHigh.py,22/plain/27-36/23-180,conditional
+12,60,289,AllHigh.py,24/plain/27-36/24-180,conditional
+12,60,289,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,60,289,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,60,289,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,60,289,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,60,289,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,60,289,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,60,289,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,60,290,AllHigh.py,18/donor/32-35/20-23,conditional
+12,60,290,AllHigh.py,18/parity/27-28/18-23,conditional
+12,60,290,AllHigh.py,18/slack/32-33/18-19,conditional
+12,60,290,AllHigh.py,18/slack/34-34/18-19,conditional
+12,60,290,AllHigh.py,20/donor/32-35/20-23,conditional
+12,60,290,AllHigh.py,20/select/27-31/20-23,conditional
+12,60,290,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,60,290,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,60,290,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,60,290,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,60,290,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,60,290,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,61,303,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,61,303,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,61,303,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,61,303,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,61,303,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,61,303,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,61,303,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,61,303,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,61,303,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,61,303,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,61,303,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,61,303,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,61,303,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,62,319,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,62,319,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,62,319,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,62,319,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,62,319,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,62,319,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,62,319,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,62,319,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,62,319,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,62,319,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,62,319,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,62,319,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,62,319,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,63,334,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,63,334,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,63,334,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,63,334,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,63,334,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,63,334,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,63,334,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,63,334,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,63,334,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,63,334,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,63,334,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,63,334,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,63,334,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,64,350,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,64,350,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,64,350,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,64,350,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,64,350,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,64,350,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,64,350,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,64,350,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,64,350,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,64,350,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,64,350,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,64,350,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,64,350,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,65,365,weighted or degree penalty,18/donor/32-35/20-23,conditional
+12,65,365,weighted or degree penalty,18/parity/27-28/18-23,conditional
+12,65,365,weighted or degree penalty,18/plain/27-35/24-175,conditional
+12,65,365,weighted or degree penalty,18/plain/35-35/18-19,conditional
+12,65,365,weighted or degree penalty,18/slack/32-33/18-19,conditional
+12,65,365,weighted or degree penalty,18/slack/34-34/18-19,conditional
+12,65,365,weighted or degree penalty,20/donor/32-35/20-23,conditional
+12,65,365,weighted or degree penalty,20/plain/27-36/24-180,conditional
+12,65,365,weighted or degree penalty,20/plain/35-36/20-23,conditional
+12,65,365,weighted or degree penalty,20/select/27-31/20-23,conditional
+12,65,365,weighted or degree penalty,22/plain/27-36/22-22,conditional
+12,65,365,weighted or degree penalty,22/plain/27-36/23-180,conditional
+12,65,365,weighted or degree penalty,24/plain/27-36/24-180,conditional
+12,66,381,degree difference,18/slack/32-33/18-19,conditional
+12,66,381,degree difference,18/slack/34-34/18-19,conditional
