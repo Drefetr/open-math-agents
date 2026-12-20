@@ -10,6 +10,10 @@ import order67_lean.master.Master
 open Erdos151.Order67
 
 #check Master.upper67
+#check Master.reduced33
+#check Master.reach33
+#check Master.privateChecks
+#check Master.cell_width
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -50,11 +54,11 @@ neighbours. Running out of depth requires a successful cover. Lean proves
 the checker sound for arbitrary difference masks and evaluates this
 instance in the kernel. No external search result enters the proof.
 
-## Excluding at most 29 highs on the completed graph
+## Excluding at most 32 highs on the completed graph
 
-[Endpoint.lean](Endpoint.lean) proves `Master.lower30`. A capped,
+[Endpoint.lean](Endpoint.lean) proves `Master.reduced33`. A capped,
 noncolourable K₄-free graph with no admissible signing after completion
-has at least 30 highs given just `Local`, `Selection32.Nine34` and
+has at least 33 highs given just `Local`, `Selection32.Nine34` and
 `ComparisonFloors.Ten`. The [consumer](Consumer.lean) checks this type
 separately. It takes no middle price, contact estimate, H32 comparison,
 late catalogue or terminal ledger as an input.
@@ -168,12 +172,58 @@ loss needed to apply the same prices. [Lower.lean](Lower.lean) combines
 both exclusions in `through29`, independently of the payment and price
 inputs for larger high counts.
 
+### 30 to 32 highs
+
+[ForceWalk.lean](ForceWalk.lean) charges the neighbours that disappear
+with each deleted vertex. [AcrossRows.lean](AcrossRows.lean) accounts for
+contacts between active and inactive lows. [Exclude30.lean](Exclude30.lean)
+and [Exclude31.lean](Exclude31.lean) apply three signed prices each.
+
+[Force32Walk.lean](Force32Walk.lean) proves excess drops of at least
+8, 14, 18 and 22 for zero, one, two and at least three forced neighbours.
+[Full32.lean](Full32.lean) and [Upper32.lean](Upper32.lean) first bound
+induced excess by 78 and then by 20. [Debt32.lean](Debt32.lean) bounds
+debt minus excess by seven. This also bounds the number of crossing marks.
+[SevenCut.lean](SevenCut.lean) proves that at most seven crossing marks
+rule out marked edges internal to the exterior. A conflict graph controls
+extensions to a partial signing. [CrossOdd.lean](CrossOdd.lean) handles
+the odd-cycle case. [Exclude32.lean](Exclude32.lean) applies the last
+price to the resulting set of possible exterior vertices.
+
+### The remaining levels at 33 highs
+
+Assume also the order floor of 28. [Upper33.lean](Upper33.lean)
+uses ten price tests to bring the induced excess down to 20.
+[Last33.lean](Last33.lean) verifies the remaining integer ranges.
+Write t for active order, e for induced excess and q for debt minus e.
+The first branch of `Window33` has thirteen possible triples.
+
+| e | t | q |
+|---|---|---|
+| 18 | 28 | 8–12 |
+| 18 | 32 | 8–9 |
+| 20 | 28 | 8–10 |
+| 20 | 29 | 8–9 |
+| 20 | 30 | 8 |
+
+In the other branch, e = 18 and q ≤ 4, or e = 20 and q ≤ 1.
+[PureCut.lean](PureCut.lean) shows that all 33 exterior vertices are
+pure highs. The active order is 34 and every mark is internal.
+[Omit.lean](Omit.lean) proves simultaneous savings for each of the
+thresholds 1, 3, 6 and 9 on edges minus triangles.
+[OmitRoot.lean](OmitRoot.lean) applies the savings after deleting each
+closed high neighbourhood meeting the active set. At excess 18,
+[OmitLoss.lean](OmitLoss.lean) proves a lower bound of 2r − 5 on the
+remaining edges minus triangles, where r counts active neighbours of
+the root. Each active vertex pays the integer part of its slack divided
+by 312. The slack identity bounds the combined cost.
+
 ## Deriving the contact estimates
 
 [Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
 link assignment used in the comparison. Every contact condition follows
 from the graph hypotheses, retention, saturation and the small link
-census already in `Local`. There is no independent contact input.
+census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent contact input.
 
 * [ContactBridge.lean](ContactBridge.lean) identifies the outsider set,
   bare incidences, nonisolated common neighbours and summed costs on the
@@ -221,16 +271,28 @@ census already in `Local`. There is no independent contact input.
    inference that the original graph already had 33 highs.
 2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
    cap-nine order-35 premise. The nine remaining floors suffice at both
-   26 and 32. After the exclusion through 29, the comparisons and
-   prices at 30–31 must use the same links and losses. They may assume
-   both full and induced excess at most 88. The proof
-   establishes the ceiling of 40 before applying the late inputs that
-   give witness order at least 28 and the ceiling of 39.
+   26 and 32. [FloorSeeds.lean](FloorSeeds.lean) narrows these to 24
+   order and edge-count pairs. [FloorWindow.lean](FloorWindow.lean)
+   supplies degree, neighbourhood and overlap constraints on each pair.
+   After the exclusion through 32, [LateFinal.lean](LateFinal.lean) and
+   [LateRegionTests.lean](LateRegionTests.lean) use the late tests to give
+   witness order at least 28 and a ceiling of 39 highs.
 3. [Reduced.lean](Reduced.lean) splits the reduced range. At 33, excess
    18 forces every witness to equal the induced marked graph on the active
    set. At 34, membership in the repaired 140-cell table implies excess
-   at most 22 and hence spanning. The table proof uses the actual internal
-   bare count throughout.
+   at most 22 and hence spanning. [Width34.lean](Width34.lean) proves
+   the rounded width bound on the graph. Every mixed vertex outside the
+   active set has at least five contacts into it. The exact mark count
+   fixes the residue modulo four. The table proof uses the actual
+   internal bare count throughout. [Mixed34.lean](Mixed34.lean) proves
+   uniqueness of the mixed exterior vertex when there are five crossings.
+   [FourLow.lean](FourLow.lean) bounds the low neighbours of a pure
+   degree-thirteen vertex by four on any reduced graph.
+   [Initial34.lean](Initial34.lean) combines the summed high-root
+   comparison with clipped contact costs. A putative 26th bare edge
+   within the marked support forces two active bare neighbours at a
+   suitable deletion. The resulting price gives a uniform bound of
+   25 for every retained cell, including those with zero crossings.
 4. For 35–39, [History.lean](History.lean) constructs a legal greedy
    deletion sequence of length `j`, maximizing current degree plus bare
    degree among live vertices. It proves `1 ≤ j`, `j + 27 ≤ a` and
@@ -246,15 +308,27 @@ census already in `Local`. There is no independent contact input.
    The proved upper bound now gives the symbolic conclusion. The separate
    theorem `bound53` uses the opposite inequality `14 ≤ H 67`.
 
+## Local checks
+
+[PrivChecks.lean](PrivChecks.lean) supplies all six private-group
+tests unconditionally. [SmallCensus.lean](SmallCensus.lean) and
+[SmallCensusTen.lean](SmallCensusTen.lean) prove the link censuses on
+eight through ten positions. [OrbitRun.lean](OrbitRun.lean) and
+[SmallScreenTenOrbit.lean](SmallScreenTenOrbit.lean) certify the
+ten-position recolouring screens. [PairCounts.lean](PairCounts.lean)
+counts 4,071 residual masks after 133 rounds on the 68 links.
+[PathWindow.lean](PathWindow.lean) reduces the large pivot check to
+(order, degree, residual order) equal to (18,9,8), (19,10,8) or (19,9,9).
+
 ## Open proof obligations
 
 | Argument | Required proof or data |
 |---|---|
-| [Local](Lower.lean) | Supply [Review.Early](../review/Order67Review.lean) for private groups, prescriptions and the Round 13 catalogue, plus the density and prescribed-path local tables. |
-| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md). Use common links and losses for the payment and price inequalities at 30–31 with both excesses at most 88. H32 needs four graph inequalities and signed price bounds. |
-| [Local28](Core.lean) | Establish [Review.Late](../review/Order67Review.lean) on completed obstructions with no admissible signing in the 33–40 range. This includes order-27 enumeration and geometry, Hall tests and histogram bounds. |
-| [At33](Reduced.lean) | Prove transport to the stated shape, then derive the simultaneous omission contradiction using witness equality. |
-| [At34](Reduced.lean) | Prove membership after trimming, the initial bare bound and realization of each applicable price step on that cell. |
+| [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
+| [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
+| [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
+| [At33](Reduced.lean) | Eliminate the thirteen triples, prove excess 18 and 413–415 ambient edges in the pure branch, and prove the price contradiction with the derived omission rows. |
+| [At34](Reduced.lean) | Prove membership after trimming and realization of the applicable price steps. |
 | [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field
@@ -270,7 +344,7 @@ Mathlib cache. Set `FORMAL` and `MATHLIB` to the two source roots and `LEAN`
 to the compiler executable. From the repository root run
 
 ```bash
-python3 -B order67_lean/master/check.py --formal "$FORMAL" --mathlib "$MATHLIB" --jobs 2
+python3 -B order67_lean/master/check.py --formal "$FORMAL" --mathlib "$MATHLIB" --jobs 1
 ```
 
 The default builds into a fresh temporary directory. It uses the

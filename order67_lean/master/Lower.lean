@@ -1,3 +1,7 @@
+import order67_lean.master.Exclude32
+import order67_lean.master.Full32
+import order67_lean.master.Local
+import order67_lean.master.FloorSeeds
 import order67_lean.master.Exclude28
 import order67_lean.master.Small29
 import order67_lean.master.ContactBounds
@@ -16,16 +20,10 @@ import order67_lean.master.ContactFloor
 import order67_lean.master.PureTwelve
 
 /-! Apply count-specific comparisons to the same completed host.
-The local census, price comparisons and coverage fields remain premises. -/
+The only external inputs here are the common local and comparison hypotheses. -/
 namespace Erdos151.Order67.Master
 open Reduction Exterior41 Lower33 LowerPrices
 open scoped Classical
-
-/-- Data shared by the original and reduced arguments. -/
-structure Local where
-  early : Review.Early
-  density : LowerDensity.Tables
-  paths : PathRank.LocalTables
 
 structure Bad (G : Host) : Prop where
   free : K4Free G
@@ -58,7 +56,7 @@ Thus the small-order strictness argument need only see orders through 37. -/
 theorem facts (a : Local) (b : Bad G)
     (fl : WitnessCore.OrderFloor G 27) : Facts G := by
   have tests := a.density.localTests b.free
-  have rank := PathRank.rankOfTables b.free b.cap a.paths
+  have rank := a.rank b.free b.cap
   have top := support_bound b.free b.cap
   have each : ∀ Q, Witness G Q → 18 ≤ exc Q := by
     intro Q w
@@ -103,14 +101,6 @@ theorem contact_inputs (small : LowerDensity.Small.Census)
     ⟨noPure k cap,active_five k cap small L ret.saturated floors,
       floors,fuel_split k cap L,pure_lifts k cap L floors (pure_eleven k cap done)⟩
   exact src.inputs k cap ret.retains
-
-/-- Only the four non-selection inequalities need to be supplied at H32. -/
-structure Comparisons32 (G : Host) (d : Selection.Data G) : Prop where
-  upper : Selection.Region G → 22 ≤ exc (J G) → 87 * 1336 ≤ Selection.weighted G d d.upperLoss
-  exterior : Selection.Region G → 22 ≤ exc (J G) → exc (J G) ≤ 26 →
-    Selection.deficit G ≤ 7 → 87 * 1336 ≤ Selection.exterior G d
-  previous : Selection.Small G → 87 * 1336 ≤ Selection.weighted G d d.loss
-  roots : Selection.Small G → 0 ≤ Selection.allHigh G d
 
 /-- The only remaining terminal correction. If the crossing credit covers
 the star and leaf saving, the untrimmed colouring already suffices. -/
@@ -183,19 +173,12 @@ theorem price26 (f : Facts G) (eq : Reduction.highCount G = 26) {r : V → Nat} 
   exact no_slice f.free f.cap eq L inputs wide_checked P26_e30.privOK rfl
     (by rw [wide_upper]; decide) cut row
 
-/-- The chosen auxiliary data are parameters, so separate proofs of a
-comparison and its signed upper bound must use identical links and losses. -/
-structure Lower where
-  nine : Selection32.Nine34
-  ten : ComparisonFloors.Ten
-  data : ∀ G : Host, Selection.Data G
-  payment : ∀ G, Fixed G → 30 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
-    full G ≤ 88 → exc (J G) ≤ 88 → 87 * 1336 ≤ Selection.weighted G (data G) (data G).loss
-  price : ∀ G, Fixed G → 30 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
-    full G ≤ 88 → exc (J G) ≤ 88 →
-    scale * (Selection.weighted G (data G) (data G).loss - 87 * 1336) ≤ -1
-  comparisons32 : ∀ G, Fixed G → Reduction.highCount G = 32 → Facts G → Comparisons32 G (data G)
-  prices32 : ∀ G, Fixed G → Reduction.highCount G = 32 → Facts G → Selection.Prices G (data G)
+/-- The comparison floors suffice for every high count through 32. -/
+structure Lower : Prop where
+  floors : FloorSeeds
+
+theorem Lower.nine (l : Lower) : Selection32.Nine34 := (comparisonSeeds l.floors).1
+theorem Lower.ten (l : Lower) : ComparisonFloors.Ten := (comparisonSeeds l.floors).2
 
 open ComparisonFloors in
 /-- The same cap-nine and cap-ten comparison bounds used at 32 pay for
@@ -275,21 +258,67 @@ theorem through29 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloor
   · exact exclude28 b.free b.cap b.stop b.bad h f.floor f.individual f.bottom e nine ten L src ret
   exact exclude29 b.free b.cap b.stop b.bad (by omega) f.floor f.individual f.bottom e nine ten L src ret
 
-theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
+theorem through30 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Fixed G) (hi : Reduction.highCount G ≤ 30) : False := by
   by_cases sm : Reduction.highCount G ≤ 29
-  · exact through29 a l.nine l.ten b sm
+  · exact through29 a nine ten b sm
+  have f := fixed_facts a b
+  obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
+  have src := contact_inputs small_census b.free b.cap b.stop b.done (L := L) ⟨ret,sat⟩
+  have e := (reduced_ceiling small_census b.free b.cap b.stop b.done (by omega)).2
+  exact exclude30 b.free b.cap b.stop b.done b.bad (by omega) a.paths f.floor
+    f.individual f.size f.bottom e nine ten L src ret
+
+theorem ceiling32 (k : K4Free G) (cap : Cap G)
+    (size : Reduction.highCount G = 32) {r : V → Nat} (L : Links G r)
+    (h : ReducedInputs L) : full G ≤ 79 ∧ exc (J G) ≤ 78 := by
+  have u := reduced_bound k cap size L h lastFullChecked
+  have eq : value lastFullBook G r = full G := by
+    apply total_congr
+    intro v
+    have mk : degree G v - Reduction.bareDegree G v = degree (marked G) v := by
+      have := degree_split G v
+      omega
+    have mode : lastFullBook.slice = false := rfl
+    by_cases a : active G v <;> simp [points,mode,key,mk,keep,a]
+  rw [eq] at u
+  change 100000000 * full G +
+    ((-12108162) * 32 + (-216012046) * (67 - 32) + 0 - 0) +
+    (0 * (supportSize G : Int) + 0 * exc (J G) + 0 * debt G) ≤
+      lastFullBook.f.correction - 0 at u
+  rw [show lastFullBook.f.correction = 19484 by decide +kernel] at u
+  have := crossing_identity k
+  have := crossing_nonneg G
+  have := internal_even G
+  constructor <;> omega
+
+theorem through31 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Fixed G) (hi : Reduction.highCount G ≤ 31) : False := by
+  by_cases sm : Reduction.highCount G ≤ 30
+  · exact through30 a nine ten b sm
+  have f := fixed_facts a b
+  obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
+  have src := contact_inputs small_census b.free b.cap b.stop b.done (L := L) ⟨ret,sat⟩
+  have e := (reduced_ceiling small_census b.free b.cap b.stop b.done (by omega)).2
+  exact exclude31 b.free b.cap b.stop b.done b.bad (by omega) a.paths f.floor
+    f.individual f.size f.bottom e nine ten L src ret
+
+theorem through32 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Fixed G) : False := by
+  by_cases sm : Reduction.highCount G ≤ 31
+  · exact through31 a nine ten b sm
   have f := fixed_facts a b
   have hi := b.high
-  by_cases h32 : Reduction.highCount G = 32
-  · have graph := l.comparisons32 G b h32 f
-    have top := f.top
-    exact Selection.exclude32 b.free b.cap b.bad h32 f.floor f.rank (f.strict (by omega))
-      (fun h => f.span (by omega)) (l.data G)
-      ⟨graph.upper,graph.exterior,graph.previous,graph.roots,select b.free b.cap (Selection32.reducedCharges12 l.nine l.ten)⟩
-      (l.prices32 G b h32 f)
-  obtain ⟨cap,e⟩ := reduced_ceiling a.density.small b.free b.cap b.stop b.done (by omega)
-  exact LowerPrices.exclude (l.price G b (by omega) (by omega) f cap e) (by decide)
-    (l.payment G b (by omega) (by omega) f cap e)
+  obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
+  have links : Retained L := ⟨ret,sat⟩
+  have src := contact_inputs small_census b.free b.cap b.stop b.done links
+  have h32 : Reduction.highCount G = 32 := by omega
+  have e := (ceiling32 b.free b.cap h32 L (fromInputs src b.stop)).2
+  exact exclude32 b.free b.cap b.stop b.done b.bad h32 a.paths f.floor f.individual
+    f.size f.bottom (by omega) nine ten L src ret
+
+theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False :=
+  through32 a l.nine l.ten b
 
 /-- The count refers to the graph after signing and completion. -/
 theorem lower33 (a : Local) (l : Lower)

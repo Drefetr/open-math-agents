@@ -1,3 +1,7 @@
+import order67_lean.master.Initial34
+import order67_lean.master.FourLow
+import order67_lean.master.OmitLoss
+import order67_lean.master.Last33
 import order67_lean.master.Lower
 import order67_lean.master.History
 import order67_lean.prices34.Full
@@ -24,6 +28,12 @@ structure Reduced (G F : Host) : Prop where
   high : Reduction.highCount F ≤ 39
   order28 : WitnessCore.OrderFloor F 28
 
+theorem Reduced.anchor (r : Reduced G F) (v : V)
+    (p : degree F v = Reduction.bareDegree F v) (b : Reduction.bareDegree F v = 13) :
+    Reduction.bareDegree F v - highBare F v ≤ 4 := by
+  obtain ⟨k,c,_,_,_,_,_,_,_,_,stop,_⟩ := r.output
+  exact fourLow k c stop v p b
+
 /-- In the low-excess case there is no latitude to add a single extra
 internal mark. In particular the assertion concerns every individual Q. -/
 theorem exhaust (f : Facts F) (e : exc (J F) = 18) {Q : Host} (w : Witness F Q) :
@@ -45,20 +55,23 @@ structure Shape33 (F : Host) : Prop where
   tight : exc (J F) = 18
   noCross : crossing F = 0
   debtLo : 18 ≤ debt F
-  debtHi : debt F ≤ 25
+  debtHi : debt F ≤ 22
   widths : Selection.width F = 1362 ∨ Selection.width F = 1366 ∨ Selection.width F = 1370
 
+def Gains33 (F : Host) : Prop :=
+  ∀ x, high F x → 0 < Selection.r F x →
+    4 * (ComparisonFloors.val Selection32.reduced12 (66-degree F x) : Int) +
+      2 * omitGain (2 * (Selection.r F x : Int) - 5) +
+      2 * neighbours F (fun v => (degree F v : Int) + Reduction.bareDegree F v) x
+      ≤ Selection.width F
+
 structure At33 : Prop where
-  transport : ∀ G F, Reduced G F → Reduction.highCount F = 33 → Shape33 F
-  omission : ∀ G F, Reduced G F → Reduction.highCount F = 33 → Shape33 F →
-    (∀ Q, Witness F Q → Q = J F) → False
-
-/-- The X bit counts only vertices without incident marked edges. -/
-noncomputable def pureX (F : Host) : Nat :=
-  Reduction.total fun x => if support (marked F) x then 0 else Reduction.bareDegree F x - 9
-
-noncomputable def cell (F : Host) : Prices34.Point :=
-  ⟨exc (J F),crossing F,debt F,pureX F⟩
+  thin : ∀ G F, Reduced G F → Reduction.highCount F = 33 →
+    remaining33 (supportSize F) (exc (J F)) (debt F - exc (J F)) → False
+  transport : ∀ G F, Reduced G F → Reduction.highCount F = 33 → Pure33 F →
+    exc (J F) = 18 ∧ 413 ≤ edges F ∧ edges F ≤ 415
+  omission : ∀ G F, Reduced G F → Reduction.highCount F = 33 → Shape33 F → Pure33 F →
+    (∀ Q, Witness F Q → Q = J F) → Gains33 F → False
 
 noncomputable def bareInside (F : Host) : Int :=
   edges (cut (Trim.bare F) (support (marked F)))
@@ -66,20 +79,33 @@ noncomputable def bareInside (F : Host) : Int :=
 structure At34 : Prop where
   trim : ∀ G F, Reduced G F → Reduction.highCount F = 34 →
     supportSize F = 33 ∧ cell F ∈ Prices34.points
-  initial : ∀ G F, Reduced G F → Reduction.highCount F = 34 → supportSize F = 33 →
-    cell F ∈ Prices34.points → bareInside F ≤ (cell F).initial
   lift : ∀ G F, Reduced G F → Reduction.highCount F = 34 → supportSize F = 33 →
-    cell F ∈ Prices34.points → (∀ Q, Witness F Q → order Q = supportSize F) →
+    cell F ∈ Prices34.points → Selection.width F ≤ (cell F).width →
+    bareInside F ≤ 25 → (∀ Q, Witness F Q → order Q = supportSize F) →
     ∀ s ∈ Prices34.route (cell F), bareInside F ≤ s.card.cap →
       Prices34.Realizes s.card (cell F) (bareInside F) (Prices34.enumerated s)
 
-theorem exclude34 (m : At34) (r : Reduced G F) (h : Reduction.highCount F = 34) : False := by
+theorem initial34 (l : Lower) (f : Facts F) (stop : NoSigning F) (done : Complete F)
+    (h : Reduction.highCount F = 34) (size : supportSize F = 33) (hp : cell F ∈ Prices34.points) :
+    bareInside F ≤ 25 := by
+  obtain ⟨r,L,ret,sat⟩ := completedLinks f.free
+  have src := contact_inputs small_census f.free f.cap stop done (L := L) ⟨ret,sat⟩
+  exact Initial34.initial f done stop h size hp src.pure L
+    (Selection32.validReduced12 l.nine l.ten)
+
+theorem exclude34 (l : Lower) (m : At34) (r : Reduced G F)
+    (stop : NoSigning F) (done : Complete F) (h : Reduction.highCount F = 34) : False := by
   obtain ⟨size,hp⟩ := m.trim G F r h
   have all : Prices34.points.all (fun p => decide (p.e ≤ 22)) = true := by decide +kernel
   have e : exc (J F) ≤ 22 := of_decide_eq_true (List.all_eq_true.mp all _ hp)
+  have width := cell_width r.facts.free r.facts.cap stop size hp
+  have bare := initial34 l r.facts stop done h size hp
+  have cap : bareInside F ≤ (cell F).initial := by
+    unfold Prices34.Point.initial
+    split <;> omega
   exact Prices34.table_exclusion hp (b := bareInside F)
-    ⟨Int.natCast_nonneg _,m.initial G F r h size hp,
-      m.lift G F r h size hp (r.facts.span (by omega))⟩
+    ⟨Int.natCast_nonneg _,cap,
+      m.lift G F r h size hp width bare (r.facts.span (by omega))⟩
 
 open Partition
 

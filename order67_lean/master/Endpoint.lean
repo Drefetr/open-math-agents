@@ -2,7 +2,7 @@ import order67_lean.master.Core
 import order67_lean.master.LargePrice
 
 /-! The low endpoint uses the same contact hypotheses as the next
-six counts. On large supports a single price pays for every walk. -/
+seven counts. On large supports a single price pays for every walk. -/
 namespace Erdos151.Order67.Master
 open Reduction Exterior41 Lower33 LowerPrices ComparisonFloors LiveDeletion
 variable {G : Host}
@@ -56,11 +56,23 @@ theorem endpoint (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors
   omega
 
 /-- The reduced lower bound needs no later prices or geometric inputs. -/
-theorem lower30 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
-    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 30 ≤ Reduction.highCount G := by
+theorem reduced33 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 33 ≤ Reduction.highCount G := by
   have lo := Nat.lt_of_not_ge (endpoint a nine ten G b stop done)
   exact Nat.lt_of_not_ge fun hi =>
-    through29 a nine ten ⟨b,stop,done,by omega,by omega⟩ hi
+    through32 a nine ten ⟨b,stop,done,lo,hi⟩
+
+theorem lower32 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 32 ≤ Reduction.highCount G :=
+  Nat.le_trans (by decide : 32 ≤ 33) (reduced33 a nine ten b stop done)
+
+theorem lower31 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 31 ≤ Reduction.highCount G :=
+  Nat.le_trans (by decide : 31 ≤ 32) (lower32 a nine ten b stop done)
+
+theorem lower30 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 30 ≤ Reduction.highCount G :=
+  Nat.le_trans (by decide : 30 ≤ 31) (lower31 a nine ten b stop done)
 
 theorem lower28 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     (b : Bad G) (stop : NoSigning G) (done : Complete G) : 28 ≤ Reduction.highCount G :=

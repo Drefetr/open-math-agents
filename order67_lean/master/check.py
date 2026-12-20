@@ -129,10 +129,25 @@ def sources(gen):
     return files, deps
 
 
+def declarations():
+    """Public theorems in these files, including nested and dotted names."""
+    for path in sorted(HERE.glob("*.lean")):
+        scopes = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if start := re.match(r"^namespace ([\w.]+)", line):
+                scopes.append(start[1])
+            elif end := re.match(r"^end ([\w.]+)", line):
+                require(scopes and scopes.pop() == end[1], f"Unexpected namespace in {path}")
+            elif proof := re.match(r"^(?:@\[.*?\] )?(?:theorem|lemma) ([\w.']+)", line):
+                name = ".".join([*scopes, proof[1]])
+                require(name.startswith(PREFIX), f"Unexpected declaration {name} in {path}")
+                yield name
+        require(not scopes, f"Unclosed namespace in {path}")
+
+
 def audit(log):
     expected = re.findall(r"^#print axioms (\S+)$", (HERE / "Consumer.lean").read_text(), re.M)
-    declared = [PREFIX + name for path in HERE.glob("*.lean")
-                for name in re.findall(r"^theorem (\w+)", path.read_text(), re.M)]
+    declared = list(declarations())
     require(PREFIX + "master67" in expected and sorted(expected) == sorted(declared),
             "Check all master theorems in Consumer.lean")
     reports = re.findall(r"^'([^']+)' (?:does not depend on any axioms|"
