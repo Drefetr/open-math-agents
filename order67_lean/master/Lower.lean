@@ -2,6 +2,8 @@ import order67_lean.review.Order67Review
 import order67_lean.lowerwave.WaveCheck
 import order67_lean.master.Selection
 import order67_lean.master.Room
+import order67_lean.master.Ceiling
+import order67_lean.master.Budget
 
 /-! One high-only completion for each original obstruction below 33.
 The local census, price comparisons and coverage fields remain premises. -/
@@ -42,7 +44,7 @@ variable {G : Host}
 
 /-- At order 38 or above the weak numerical bound already rules out F ≤ 16.
 Thus the small-order strictness argument need only see orders through 37. -/
-theorem facts (a : Local) (b : Bad G) (lo : 26 ≤ highCount G)
+theorem facts (a : Local) (b : Bad G)
     (fl : WitnessCore.OrderFloor G 27) : Facts G := by
   have tests := a.density.localTests b.free
   have rank := PathRank.rankOfTables b.free b.cap a.paths
@@ -62,7 +64,7 @@ theorem facts (a : Local) (b : Bad G) (lo : 26 ≤ highCount G)
     have hi : order Q ≤ supportSize G := WitnessCore.order_le_supportSize w
     have lb : 27 ≤ order Q := fl Q w
     by_cases proper : order Q < supportSize G
-    · have := omitted_gain b.free w fl proper (by omega)
+    · have := proper_gain b.free b.cap tests w proper
       have := each Q w
       omega
     omega
@@ -97,20 +99,74 @@ structure Comparisons32 (G : Host) (d : Selection.Data G) : Prop where
   previous : Selection.Small G → 87 * 1336 ≤ Selection.weighted G d d.loss
   roots : Selection.Small G → 0 ≤ Selection.allHigh G d
 
+/-- The only remaining terminal correction. If the crossing credit covers
+the star and leaf saving, the untrimmed colouring already suffices. -/
+def Trimming (G : Host) (r : V → Nat) (limit : Nat := 11) : Prop :=
+  ∀ j P p a, Walk G j P p a → Colourable (inherited G P) → j ≤ limit →
+    6*a < Trim.saving G r →
+    ∃ D c, Trim.Valid G P D c ∧
+      Trim.saving G r ≤ 3 * (mass (marked G) P P - mass D P P) + 6*a
+
+open ComparisonFloors in
+theorem terminal_floor (k : K4Free G) (cap : Cap G) (tests : LowerDensity.LocalTests G)
+    (nine : Selection32.Nine34) (ten : Ten) {r : V → Nat} {m : Nat} (trim : Trimming G r m)
+    {j : Nat} {P : Set67} {p a : Int} (w : Walk G j P p a)
+    (c : Colourable (inherited G P)) (lim : j ≤ m) :
+    3 * (4 * (val strong13 (67-j) : Int) + p) ≤ width3 G r := by
+  have retained : ∃ D b, Trim.Valid G P D b ∧
+      Trim.saving G r ≤ 3 * (mass (marked G) P P - mass D P P) + 6*a := by
+    by_cases gap : 6*a < Trim.saving G r
+    · exact trim j P p a w c lim gap
+    obtain ⟨b,good⟩ := c
+    exact ⟨_,b,Trim.untrimmed good,by omega⟩
+  obtain ⟨D,b,v,bill⟩ := retained
+  obtain ⟨sz,_,_,_,eq⟩ := accounting k cap tests w
+  have := payment_floor nine ten cap sz v
+  unfold Trim.saving at bill
+  unfold residual at eq
+  omega
+
+/-- The two comparisons refer to the very same paid deletion sequence. -/
+theorem unweighted (f : Facts G) (tests : LowerDensity.LocalTests G)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {r : V → Nat} (trim : Trimming G r) (small : supportSize G ≤ 43)
+    (hi : exc (J G) ≤ 102) {cutoff : Int}
+    (rate : cutoff ≤ 57 ∨ (exc (J G) ≤ 97 ∧ cutoff ≤ 107)) :
+    DeletionRow G r false (allowanceLoss G cutoff) := by
+  obtain ⟨j,P,p,a,w,c,_,lim,low⟩ :=
+    paid_walk f.free f.cap f.bad small f.floor f.individual hi rate
+  have := terminal_floor f.free f.cap tests nine ten trim w c lim
+  change 0 ≤ width3 G r + 3 * (allowanceLoss G cutoff - 1336)
+  omega
+
+/-- Directly apply the affine loss to the wide certificate. No tabulated
+deletion loss or abstract potential is needed at 26 highs. -/
+theorem price26 (f : Facts G) (eq : highCount G = 26) {r : V → Nat} (L : Links G r)
+    (inputs : LowerPrices.Inputs L) (row : DeletionRow G r false (allowanceLoss G 107)) :
+    False := by
+  have cut : CutRow wide G (allowanceLoss G 107) := by
+    have := f.top
+    have := internal_le_debt f.free f.cap
+    have := debt_upper G
+    have := (excess26 f.free f.cap eq L inputs).2.1
+    change scale * (39 * allowanceLoss G 107 + 0) -
+      (1671428571 * (supportSize G : Int) + 5014285714 * exc (J G) +
+        3900000000 * debt G) + 103071428571 ≤ 43457142903
+    unfold scale allowanceLoss
+    omega
+  exact no_slice f.free f.cap eq L inputs wide_checked P26_e30.privOK rfl
+    (by rw [wide_upper]; decide) cut row
+
 /-- The chosen auxiliary data are parameters, so separate proofs of a
 comparison and its signed upper bound must use identical links and losses. -/
 structure Lower where
-  nine : ComparisonFloors.Nine
+  nine : Selection32.Nine34
   ten : ComparisonFloors.Ten
-  contacts : ∀ G, Fixed G → highCount G ≤ 29 → Facts G →
+  contacts : ∀ G, Fixed G → highCount G ≤ 31 → Facts G →
     ∀ r (L : Links G r), Retained L → Contacts L
-  plan26 : ∀ G, Fixed G → highCount G = 26 → Facts G →
+  trim26 : ∀ G, Fixed G → highCount G = 26 → Facts G →
     full G ≤ 93 → exc (J G) ≤ 92 →
-    ∀ r (L : Links G r), Retained L → Contacts L →
-      ∃ p : LiveDeletion.Plan G floors56,
-        p.potential (fun _ => True) ≤ width3 G r ∧ p.loss 0 (fun _ => True) ≤ loss26 G
-  full3031 : ∀ G, Fixed G → 30 ≤ highCount G → highCount G ≤ 31 → Facts G →
-    scale * (full G - 103) ≤ -1
+    ∀ r (L : Links G r), Retained L → Contacts L → Trimming G r
   data : ∀ G : Host, Selection.Data G
   payment : ∀ G, Fixed G → 27 ≤ highCount G → highCount G ≤ 31 → Facts G →
     full G ≤ 102 → exc (J G) ≤ 102 → target G ≤ terminalScore G (data G)
@@ -124,7 +180,7 @@ open ComparisonFloors in
 /-- The same cap-nine and cap-ten comparison bounds used at 32 pay for
 every possible stopping time at 26. No extra elementary bounds enter. -/
 theorem live26 (f : Facts G) (tests : LowerDensity.LocalTests G)
-    (nine : Nine) (ten : Ten) {r : V → Nat} (p : LiveDeletion.Plan G floors56)
+    (nine : Selection32.Nine34) (ten : Ten) {r : V → Nat} (p : LiveDeletion.Plan G floors56)
     (start : p.potential (fun _ => True) ≤ width3 G r)
     (table : p.loss 0 (fun _ => True) ≤ loss26 G) : Live26 G r := by
   intro _ small _ hi _ _ _ _
@@ -143,7 +199,7 @@ theorem live26 (f : Facts G) (tests : LowerDensity.LocalTests G)
   have scan : (List.range 13).all (fun j =>
       decide (val floors56 j ≤ val strong13 (67-j))) = true := by decide +kernel
   have floor : Floor 13 (67-i) (val floors56 i) :=
-    weaken (validStrong13 nine ten (67-i))
+    weaken (Selection32.validReduced13 nine ten (67-i))
       (of_decide_eq_true (List.all_eq_true.mp scan i (List.mem_range.mpr (by omega))))
   have := floor R v.triangleFree S (fromComparison f.cap v) t
   have := floor B w.triangleFree S (fromComparison f.cap w) t
@@ -154,7 +210,7 @@ theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
   have inputs := Review.data a.early b.free b.cap
   have fl : WitnessCore.OrderFloor G 27 := fun _ w =>
     order27 b.free b.cap (room26 b.free b.cap b.low inputs) inputs w
-  have f := facts a b.toBad b.low fl
+  have f := facts a b.toBad fl
   have lo := b.low
   have hi := b.high
   by_cases h32 : highCount G = 32
@@ -162,25 +218,25 @@ theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
     have top := f.top
     exact Selection.exclude32 b.free b.cap b.bad h32 fl f.rank (f.strict (by omega))
       (fun h => f.span (by omega)) (l.data G)
-      ⟨graph.upper,graph.exterior,graph.previous,graph.roots,select b.free b.cap (Selection32.charges12 l.nine l.ten)⟩
+      ⟨graph.upper,graph.exterior,graph.previous,graph.roots,select b.free b.cap (Selection32.reducedCharges12 l.nine l.ten)⟩
       (l.prices32 G b h32 f)
   by_cases h26 : highCount G = 26
-  · have bounds := original26 b.free b.cap h26
-      (fun r L ret sat => l.contacts G b (by omega) f r L ⟨ret,sat⟩)
-    apply WaveCheck.exclude26 b.free b.cap b.bad h26
-      (fun Q w => Nat.le_trans (by decide : 21 ≤ 27) (fl Q w))
-      (a.density.localTests b.free)
-    intro r L ret sat
+  · obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
     have c := l.contacts G b (by omega) f r L ⟨ret,sat⟩
-    obtain ⟨p,start,table⟩ := l.plan26 G b h26 f bounds.1 bounds.2.1 r L ⟨ret,sat⟩ c
-    exact ⟨c,live26 f (a.density.localTests b.free) l.nine l.ten p start table⟩
+    have source := c.inputs b.free b.cap ret
+    obtain ⟨top,e,_⟩ := excess26 b.free b.cap h26 L source
+    have trim := l.trim26 G b h26 f top e r L ⟨ret,sat⟩ c
+    have := f.top
+    exact price26 f h26 L source (unweighted f (a.density.localTests b.free)
+      l.nine l.ten trim (by omega) (by omega) (Or.inr ⟨by omega,by decide⟩))
   have cap : full G ≤ 102 := by
+    obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
+    have c := l.contacts G b (by omega) f r L ⟨ret,sat⟩
+    have inputs := c.inputs b.free b.cap ret
     by_cases small : highCount G ≤ 29
-    · obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
-      have c := l.contacts G b small f r L ⟨ret,sat⟩
-      have := early b.free b.cap lo small L (c.inputs b.free b.cap ret)
+    · have := early b.free b.cap lo small L inputs
       omega
-    have := l.full3031 G b (by omega) (by omega) f
+    have := full3031 b.free b.cap (by omega) (by omega) L inputs
     unfold scale at this
     omega
   have e : exc (J G) ≤ 102 := by

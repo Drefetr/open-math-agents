@@ -1,21 +1,23 @@
 import order67_lean.integration.Room30
+import order67_lean.master.LiveGain
 import order67_lean.selection32.Outer
 import order67_lean.livedeletion.LiveDeletion
 import order67_lean.histogram27.Regions
 
 /-! Entry at 26 highs without a separate lower bound of 16 on witness
-order. A minimum-edge choice of 15 vertices out of 26 contains no witness. -/
+order. With density, the argument extends to all hosts with at most
+43 active vertices, in particular every host with at least 24 highs. -/
 namespace Erdos151.Order67.Master
 open Reduction Exterior41
 open LiveDeletion (erase)
 variable {G Q R : Host} {P B C : Set67}
 
 def Lightest (G : Host) (P B : Set67) : Prop :=
-  ∀ D : Set67, (∀ i, D i → P i) → count D = 15 →
+  ∀ D : Set67, (∀ i, D i → P i) → count D = count B →
     (mass G B B).toNat ≤ (mass G D D).toNat
 
-/-- Replace x by y. Only incidences with the other fourteen vertices count. -/
-theorem exchange (sub : ∀ i, B i → P i) (size : count B = 15) (m : Lightest G P B)
+/-- Replace x by y. Only incidences with the other selected vertices count. -/
+theorem exchange (sub : ∀ i, B i → P i) (m : Lightest G P B)
     {x y : V} (hx : B x) (py : P y) (off : ¬ B y) :
     into G B x ≤ into G (erase B x) y := by
   let D := fun i => erase B x i ∨ i = y
@@ -46,12 +48,12 @@ theorem exchange (sub : ∀ i, B i → P i) (size : count B = 15) (m : Lightest 
 
 /-- Every unused vertex sees at least nine selected vertices if a witness
 is present. First force eight contacts, then exchange a witness neighbour. -/
-theorem outside_load (k : K4Free G) (sub : ∀ i, B i → P i) (size : count B = 15)
+theorem outside_load (k : K4Free G) (sub : ∀ i, B i → P i) (size : count B ≤ 17)
     (m : Lightest G P B) (w : Witness G R) (inside : WitnessCore.Supported R B)
     {y : V} (py : P y) (off : ¬ B y) :
-    (order R : Int) - 6 ≤ into G (support R) y := by
+    (order R : Int) + 9 - count B ≤ into G (support R) y := by
   have atLeast (x : V) (hx : support R x) : 8 ≤ into G (erase B x) y := by
-    apply Nat.le_trans _ (exchange sub size m (inside x hx) py off)
+    apply Nat.le_trans _ (exchange sub m (inside x hx) py off)
     exact Nat.le_trans (minimum k w x hx)
       (count_mono fun i e => ⟨inside i ⟨x,R.symm e⟩,marked_sub G (w.1 e)⟩)
   let D := fun i => B i ∧ ¬ support R i
@@ -100,7 +102,8 @@ theorem lightest_free (k : K4Free G) (cap : Cap G) (sub : ∀ i, B i → P i)
     intro y
     by_cases h : C y
     · simp only [keep,if_pos h]
-      exact outside_load k sub size m w inside (avail y h).1 (avail y h).2
+      have := outside_load k sub (by omega) m w inside (avail y h).1 (avail y h).2
+      omega
     simp [keep,h]
   rw [n,mass_symm] at lower
   have := twelve_of_witness k w
@@ -120,7 +123,7 @@ theorem small_exterior (k : K4Free G) (cap : Cap G) (highs : 26 ≤ highCount G)
   obtain ⟨B,⟨sub,size⟩,minim⟩ := minimise (fun B : Set67 => (mass G B B).toNat)
     (fun B => (∀ i, B i → X i) ∧ count B = 15) Z ⟨z,nz⟩
   have m : Lightest G X B :=
-    fun D d nd => Nat.le_of_not_lt (minim D ⟨d,nd⟩)
+    fun D d nd => Nat.le_of_not_lt (minim D ⟨d,nd.trans size⟩)
   let free : Set67 := fun i => X i ∧ ¬ B i
   have left : count X ≤ count B + count free :=
     count_cover_le fun i h => (Classical.em (B i)).imp_right fun f => ⟨h,f⟩
@@ -149,6 +152,108 @@ theorem room26 {rows : Catalogue} (k : K4Free G) (cap : Cap G)
   have small : order Q ≤ 15 := by omega
   obtain ⟨Y,sub,n,c,good⟩ := small_exterior k cap highs w small
   have size : order Q ≤ 26 := by omega
+  have caps : AllCaps Q := fun v hv =>
+    root_caps k cap w (minimum k w) sub hv
+      (data.privateGroups Q w size Y c sub n good (comparison_ok good) v hv (anchor_safe k w v))
+  have starts := loss_budget (k.mono (w.1.trans (marked_sub G))) w.2 caps size
+    (data.failure Q w size caps)
+  have := twelve_of_witness k w
+  exact score_contradiction (by omega : 0 < order Q) (triangle_rank w.2)
+    (data.survival Q w size caps starts) data.prices
+
+
+open Lower33
+
+/-- An r-vertex witness has at most 5r minus its excess in spare incidences.
+This time all incidences of the witness, including its excess, are charged. -/
+theorem spare (k : K4Free G) (cap : Cap G) (w : Witness G R)
+    (off : ∀ i, C i → ¬ support R i) :
+    mass G (support R) C ≤ (order R : Int)*5 - exc R := by
+  have eq : (order R : Int)*5 - exc R = (order R : Int)*13 - twice R := by
+    unfold exc
+    omega
+  rw [eq,order,← total_keep,← sum_degree,← total_sub]
+  apply Exterior41.total_le
+  intro x
+  by_cases hx : support R x
+  · have a : degree R x + into G C x ≤ degree G x :=
+      count_disjoint_le (fun _ e => marked_sub G (w.1 e)) (fun _ e => e.2)
+        (fun i e h => off i h.1 ⟨x,R.symm e⟩)
+    have := degree_le k cap x
+    simp only [keep,if_pos hx]
+    omega
+  simp [keep,hx,isolated hx]
+
+theorem exchange_limit {r : Nat} {f : Int} (lo : 12 ≤ r) (hi : r ≤ 17)
+    (d : 760 * (r : Int) ≤ 1524 * f) :
+    (r : Int)*5 - f < ((26-r : Nat) : Int)*((r : Int)-8) := by
+  have c : r = 12 ∨ r = 13 ∨ r = 14 ∨ r = 15 ∨ r = 16 ∨ r = 17 := by omega
+  rcases c with rfl|rfl|rfl|rfl|rfl|rfl <;> omega
+
+/-- Reserve 24 inactive vertices. Of the remaining candidates outside a
+smallest witness Q choose a lightest 17-set. If it supported a witness R,
+then |Q| ≤ |R| and there would be at least 26−|R| unused candidates. -/
+theorem least_exterior (k : K4Free G) (cap : Cap G) (tests : LowerDensity.LocalTests G)
+    (bound : supportSize G ≤ 43) (w : Witness G Q) (small : order Q ≤ 26)
+    (least : ∀ R, Witness G R → ¬ order R < order Q) :
+    ∃ Y : Set67, (∀ i, Y i → outside Q i) ∧ count Y = 41 ∧ Colourable (inherited G Y) := by
+  have full : count (fun _ : V => True) ≤ supportSize G + count (complement (active G)) :=
+    count_cover_le fun i _ => Classical.em (active G i)
+  rw [count_all] at full
+  obtain ⟨A,a,na⟩ := Exterior41.select (P := complement (active G)) (k := 24) (by omega)
+  let X := fun i => outside Q i ∧ ¬ A i
+  have avail : count (outside Q) ≤ count A + count X :=
+    count_cover_le fun i h => (Classical.em (A i)).imp_right fun f => ⟨h,f⟩
+  have := outside_count Q
+  obtain ⟨Z,z,nz⟩ := Exterior41.select (P := X) (k := 17) (by omega)
+  obtain ⟨B,⟨sub,size⟩,minim⟩ := minimise (fun B : Set67 => (mass G B B).toNat)
+    (fun B => (∀ i, B i → X i) ∧ count B = 17) Z ⟨z,nz⟩
+  have m : Lightest G X B :=
+    fun D d nd => Nat.le_of_not_lt (minim D ⟨d,nd.trans size⟩)
+  let free : Set67 := fun i => X i ∧ ¬ B i
+  have left : count X ≤ count B + count free :=
+    count_cover_le fun i h => (Classical.em (B i)).imp_right fun f => ⟨h,f⟩
+  let Y := fun i => A i ∨ B i
+  have lo : count A + count B ≤ count Y :=
+    count_disjoint_le (fun _ h => .inl h) (fun _ h => .inr h) (fun i h t => (sub i t).2 h)
+  have hi : count Y ≤ count A + count B := count_cover_le (fun _ h => h)
+  refine ⟨Y,fun i h => h.elim (fun p => fun h => a i p (WitnessCore.support_sub_active w h))
+    (fun q => (sub i q).1),by omega,?_⟩
+  apply Classical.byContradiction
+  intro bad
+  obtain ⟨R,wr,s⟩ := WitnessCore.noncolourable_inherited_iff.mp bad
+
+  have inside : WitnessCore.Supported R B := fun i h =>
+    (s i h).resolve_left fun p => a i p (WitnessCore.support_sub_active wr h)
+  have hiR : order R ≤ count B := count_mono inside
+  have := least R wr
+  obtain ⟨C,c,n⟩ := Exterior41.select (P := free) (k := 26-order R) (by omega)
+  have upper := spare k cap wr (C := C) (fun i h e => (c i h).2 (inside i e))
+  have lower : (count C : Int)*((order R : Int)-8) ≤ mass G C (support R) := by
+    rw [← total_keep]
+    apply Exterior41.total_le
+    intro y
+    by_cases h : C y
+    · simp only [keep,if_pos h]
+      have := outside_load k sub (by omega) m wr inside (c y h).1 (c y h).2
+      omega
+    simp [keep,h]
+  rw [n,mass_symm] at lower
+  exact Int.not_lt_of_ge (Int.le_trans lower upper) (exchange_limit (twelve_of_witness k wr)
+    (by omega) (LowerDensity.weakPrice k cap wr (tests R wr)))
+
+/-- No lower bound on the high count is needed when support is small. -/
+theorem order27_of_support {rows : Catalogue} (k : K4Free G) (cap : Cap G)
+    (tests : LowerDensity.LocalTests G) (bound : supportSize G ≤ 43) (data : Inputs G rows) :
+    WitnessCore.OrderFloor G 27 := by
+  intro R wr
+  apply Nat.lt_of_not_ge
+  intro miss
+  change order R ≤ 26 at miss
+  obtain ⟨Q,w,least⟩ := minimise order (Witness G) R wr
+  have := least R wr
+  have size : order Q ≤ 26 := by omega
+  obtain ⟨Y,sub,n,c,good⟩ := least_exterior k cap tests bound w size least
   have caps : AllCaps Q := fun v hv =>
     root_caps k cap w (minimum k w) sub hv
       (data.privateGroups Q w size Y c sub n good (comparison_ok good) v hv (anchor_safe k w v))

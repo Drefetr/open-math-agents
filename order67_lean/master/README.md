@@ -11,11 +11,12 @@ open Erdos151.Order67
 
 #check Master.upper67
 #check Master.master67
+#check Master.master67_of_reduced
 #check Master.master67_of_safe25
 #print axioms Master.master67
 ```
 
-The [consumer](Consumer.lean) checks both routes with seven arguments
+The [consumer](Consumer.lean) checks all three routes with seven arguments
 and verifies the resulting type independently.
 
 ```lean
@@ -45,31 +46,77 @@ neighbours. Running out of depth requires a successful cover. Lean proves
 the checker sound for arbitrary difference masks and evaluates this
 instance in the kernel. No external search result enters the proof.
 
+## The lower bound through 26 highs
+
+The common comparison uses a single retained link assignment. Its contact
+inequalities and terminal trimming are still open. The deletion strategy
+and its numerical guarantee for support at most 43 are proved.
+
+* [Room.lean](Room.lean) selects an exterior set without assuming a high
+  count when at most 43 vertices are active. Suppose a smallest witness
+  has order at most 26. Reserve 24 inactive vertices. Outside both sets
+  choose 17 vertices minimising the number of internal edges. Any witness
+  on these 17 vertices has order r at least that of the smallest witness.
+  There are at least 26−r unused candidates. Exchanging a witness vertex
+  for each candidate forces at least r−8 contacts into the witness per
+  candidate. The spare incidence budget is 5r minus its excess. The weak
+  density bound contradicts this for every r from 12 to 17. Thus the
+  chosen 41-set admits a colouring, and the early catalogue gives the
+  witness order floor 27. At 26 highs the earlier density-free selection
+  remains available.
+* [LiveGain.lean](LiveGain.lean) proves an eight-unit decrease in the
+  internal excess at each live deletion. A witness meeting the new live
+  set pays by its edge cut. A disjoint witness pays by its own excess.
+  This works for every support size under the density tests.
+  [Payment.lean](Payment.lean) counts bare and marked incidences along
+  one actual deletion sequence. Marks outside the current live set are
+  credited separately for the terminal trimming step.
+* [Choice.lean](Choice.lean) chooses a live vertex minimising
+  ℓ = 13 − live marked degree − remaining bare degree. Write q for
+  its live marked degree minus eight. This pays 36 − 4ℓ − 2q.
+  [Debt.lean](Debt.lean) bounds the new debt by the old debt plus
+  5 − 2(ℓ + q). [Drop.lean](Drop.lean) charges at least 8 + q units of
+  excess whenever the next state remains noncolourable.
+* [Budget.lean](Budget.lean) counts backwards from the first colourable
+  set. For n+1 deletions let b be 18 plus the sum of 8+q for the first
+  n steps. The initial live set has at least 27+n vertices. The initial
+  excess e is at least b. With debt D, the quantity g = D−b bounds the
+  sum of the slacks, so ℓ ≤ ⌊g/(27+n)⌋. After a nonterminal step the
+  next g is at most g+13−2ℓ. [Allowance.lean](Allowance.lean) proves the
+  resulting recurrence monotone and checks 2,376 pairs (n,g) in the
+  kernel. The proof uses the same vertex for every inequality.
+* For t active vertices, loss ⌊(3t+9e+7D−107)/7⌋ suffices when e ≤ 97.
+  Replacing 107 by 57 covers e through 102. At 26 highs the checked price
+  gives e ≤ 92. [Lower.lean](Lower.lean) applies the stronger loss to
+  the existing wide price. The old abstract deletion plan is no longer
+  required. `Trimming` asks for retained edges meeting both colours of
+  each surviving triangle only when the accumulated credit fails to cover
+  the star and leaf saving.
+* [EndpointPrices.lean](EndpointPrices.lean) transports the 26-high prices
+  to all smaller high counts. A separate full price for 0–12 gives
+  full excess at most 99 there and the uniform ceiling is 102.
+  [Endpoint.lean](Endpoint.lean) applies the same deletion argument
+  whenever t ≤ 43, which includes all cases with 24 or 25 highs. For
+  t ≥ 44 the remaining payment field applies only if `Shortfall` holds,
+  with at most 23 highs, 16 ≤ e ≤ 102 and a possible stopping time of
+  2–12 deletions. These conclusions use the stated graph hypotheses.
+
 ## How the graph arguments fit together
 
 1. [Core.lean](Core.lean) reduces an obstruction to a completed graph
-   with no admissible signing. `master67` only needs a contradiction
-   through 25 highs on such graphs. Completion implies closure among
-   existing highs, so [Lower.lean](Lower.lean) applies at 26–32.
-   After deriving at least 33 highs on the reduced graph, the proof uses
-   it as its own predecessor via two empty reduction paths. The actual
-   original graph may have fewer highs. The alternative
-   `master67_of_safe25` uses the historical safe-set theorem on the
-   original graph, then transfers its lower bound by monotonicity.
-2. [Room.lean](Room.lean) supplies the exterior selection at 26 or more
-   highs. A witness of order at most 15 leaves 52 or more exterior
-   vertices. Reserve 26 highs. Among the remaining vertices choose a
-   15-set with the fewest internal edges. If it contained a witness of
-   order r, each of eleven unused vertices would have at least r−6
-   neighbours in the witness by the exchange argument. The witness
-   can send at most 5r edges out, contradicting 11(r−6) > 5r for r ≥ 12.
-   Highs cannot belong to a witness, so the chosen 41-set is colourable.
-   The early catalogue then rules out the small witness, supplying
-   `Room` for the order-27 transfer. At 26, `live26` uses the same
-   cap-nine and cap-ten floors as [Selection.lean](Selection.lean) at
-   32. The comparisons at 27–31 share the same links and losses.
-   The proof establishes the ceiling of 40 before using the late local
-   inputs that give witness order at least 28 and the ceiling of 39.
+   with no admissible signing. `master67` uses the lower-endpoint proof
+   above. `master67_of_reduced` accepts the former direct exclusion through
+   25 highs. `master67_of_safe25` uses the historical safe-set theorem
+   on the original graph. The reduced route uses two empty reduction
+   paths to take the completed graph as its own predecessor.
+2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
+   cap-nine order-35 premise. The nine remaining floors suffice at both
+   26 and 32. [Ceiling.lean](Ceiling.lean) supplies a checked price
+   shared by 30 and 31 highs, using the contact inputs at those counts.
+   The full excess is at most 102 and 101 respectively. The comparisons
+   and prices at 27–31 must use the same links and losses. The proof
+   establishes the ceiling of 40 before applying the late inputs that
+   give witness order at least 28 and the ceiling of 39.
 3. [Reduced.lean](Reduced.lean) splits the reduced range. At 33, excess
    18 forces every witness to equal the induced marked graph on the active
    set. At 34, membership in the repaired 140-cell table implies excess
@@ -94,9 +141,9 @@ instance in the kernel. No external search result enters the proof.
 
 | Argument | Required proof or data |
 |---|---|
-| [ReducedEndpoint](Core.lean) | Exclude a capped, K₄-free, noncolourable completed graph with no admissible signing and at most 25 highs. The stronger [Endpoint25.Safe25](../endpoint25/Bridge.lean) also suffices via `master67_of_safe25`. Both remain open. |
+| [EndpointInputs](Endpoint.lean) | Prove contact inequalities and terminal trimming for completed obstructions through 25 highs. Establish the payment for large supports satisfying `Shortfall`. |
 | [Local](Lower.lean) | Supply [Review.Early](../review/Order67Review.lean) for private groups, prescriptions and the Round 13 catalogue, plus the density and prescribed-path local tables. |
-| [Lower](Lower.lean) | Supply [Nine and Ten](../comparisonfloors/Small.lean), contacts for 26–29, the deletion plan at 26, the 30–31 ceiling, and common data for the comparison and price bounds. Both inequalities at 27–31 remain open. H32 needs four other graph inequalities and the signed price bounds. |
+| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md), contacts for 26–31, terminal trimming at 26, and common comparison and price data. The paired inequalities at 27–31 remain open. H32 needs four further graph inequalities and signed price bounds. |
 | [Local28](Core.lean) | Establish [Review.Late](../review/Order67Review.lean) on completed obstructions with no admissible signing in the 33–40 range. This includes order-27 enumeration and geometry, Hall tests and histogram bounds. |
 | [At33](Reduced.lean) | Prove transport to the stated shape, then derive the simultaneous omission contradiction using witness equality. |
 | [At34](Reduced.lean) | Prove membership after trimming, the initial bare bound and realization of each applicable price step on that cell. |
@@ -122,13 +169,13 @@ The default builds into a fresh temporary directory. It uses the
 [threshold checker's focused imports](../threshold/check.py) with the
 upstream definition of `H` and five intact pivot proofs. It verifies the
 lower-price and H34 generated sources, builds the transitive dependencies
-of the consumer, and checks each master theorem's axiom report against
+of the consumer, and checks each public master theorem's axiom report against
 `propext`, `Classical.choice` and `Quot.sound`. This focused check does
 not build the entire historical project or import an open conjecture.
 
 For a faster integration check, append `--reuse /path/to/object-root`.
 This trusts prebuilt non-master project objects from the same checkout,
 including the generated price modules. It still regenerates the inputs,
-rebuilds the six focused prerequisites and all ten Lean files in this directory,
+rebuilds the six focused prerequisites and all Lean files in this directory,
 and checks the consumer. An axiom report concerns the proof under its
 stated hypotheses. It does not discharge those hypotheses.

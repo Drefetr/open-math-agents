@@ -30,7 +30,7 @@ theorem noObstruction (a : Local) (small : Endpoint25.Through25) (l : Lower)
   intro G F k c bad out lo hi fl
   have b : Bad F := ⟨out.1,out.2.1,out.2.2.1⟩
   have floor : WitnessCore.OrderFloor F 27 := fun Q w => Nat.le_trans (by decide : 27 ≤ 28) (fl Q w)
-  have f := facts a b (by omega) floor
+  have f := facts a b floor
   have r : Reduced G F := ⟨⟨k,c,bad⟩,lower G k c bad,out,f,lo,hi,fl⟩
   exact dispatch r h33 h34 tail
 
@@ -55,7 +55,7 @@ theorem coreReduced (a : Local) (small : ReducedEndpoint) (l : Lower)
   obtain ⟨⟨_,data⟩,floor,hall,hist⟩ := Review.inputs a.early (late F h stop done lo mid) k c
   have hi := high39 k c done b lo data floor hall hist
   have fl : WitnessCore.OrderFloor F 28 := fun _ w => order28 k c done lo data floor hall hist w
-  have f := facts a h (by omega) (fun Q w => Nat.le_trans (by decide : 27 ≤ 28) (fl Q w))
+  have f := facts a h (fun Q w => Nat.le_trans (by decide : 27 ≤ 28) (fl Q w))
   have ident : Threshold.Output F F := ⟨k,c,b,fun _ _ e => e,fun _ => Nat.le_refl _,
     fun _ => id,Nat.le_refl _,fun _ _ e => e,fun _ => id,fun _ => Iff.rfl,
     stop,done,deg,F,.start,stop,.start⟩
