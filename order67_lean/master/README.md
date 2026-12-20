@@ -10,6 +10,7 @@ import order67_lean.master.Master
 open Erdos151.Order67
 
 #check Master.upper67
+#check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
 #check Master.master67
@@ -49,11 +50,11 @@ neighbours. Running out of depth requires a successful cover. Lean proves
 the checker sound for arbitrary difference masks and evaluates this
 instance in the kernel. No external search result enters the proof.
 
-## Excluding at most 27 highs on the completed graph
+## Excluding at most 29 highs on the completed graph
 
-[Endpoint.lean](Endpoint.lean) proves `Master.lower28`. A capped,
-noncolourable K₄-free graph after signing and completion has at least
-28 highs given just `Local`, `Selection32.Nine34` and
+[Endpoint.lean](Endpoint.lean) proves `Master.lower30`. A capped,
+noncolourable K₄-free graph with no admissible signing after completion
+has at least 30 highs given just `Local`, `Selection32.Nine34` and
 `ComparisonFloors.Ten`. The [consumer](Consumer.lean) checks this type
 separately. It takes no middle price, contact estimate, H32 comparison,
 late catalogue or terminal ledger as an input.
@@ -131,6 +132,42 @@ late catalogue or terminal ledger as an input.
   slack bound g from 0 through 215. The terminal comparison contradicts
   [ReducedSlice.lean](ReducedSlice.lean) for every resulting payment.
 
+### 28 highs
+
+[WeightedBudget.lean](WeightedBudget.lean) follows the
+[weighted deletion argument](../../order67_lower/StrongerDeletion.md).
+The potential is 29 times the residual mass minus the sum of vertex fees.
+[FeeStep.lean](FeeStep.lean) charges the fee change to the vertex actually
+deleted. [LastChoice.lean](LastChoice.lean) bounds the joint cost of slack
+and excess at the final step. Summing back from the first colourable
+remainder gives the payment for the retained links.
+
+[WeightedPrice.lean](WeightedPrice.lean) adjusts the vertex and cut
+columns and retains the contact inequalities for those same links.
+[Exclude28.lean](Exclude28.lean) checks the four archived price vectors
+on even excesses 18–22, 24–38, 40–54 and 56–88. The last two estimates
+use 45 and 275 units of the respective price margins. Each adjusted
+upper bound still contradicts the payment.
+
+### 29 highs
+
+[Upper29.lean](Upper29.lean) uses the three archived prices at 32, 40
+and 48 with the loss from the actual [live deletion](../../order67_lower/LiveDeletion.md)
+in place of the historical cut. [DropBound.lean](DropBound.lean) and
+[Ratio.lean](Ratio.lean) justify the transitions and the choice of a
+vertex. [Recurrence29.lean](Recurrence29.lean) checks that every allowed
+choice meets the loss bound. [Slices29.lean](Slices29.lean) covers the
+36 even excesses from 18 to 88 and 191 debt values from 0 to 190.
+[Exclude29.lean](Exclude29.lean) handles the cases requiring a sharper
+support bound or a shorter walk.
+
+For excess 18 or 28 and debt at most 34, [Small29.lean](Small29.lean)
+uses a separate weighted comparison. After one or two deletions the
+[terminal bounds](SmallTerminal.lean) at orders 66 and 65 give the
+loss needed to apply the same prices. [Lower.lean](Lower.lean) combines
+both exclusions in `through29`, independently of the payment and price
+inputs for larger high counts.
+
 ## Deriving the contact estimates
 
 [Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
@@ -184,8 +221,8 @@ census already in `Local`. There is no independent contact input.
    inference that the original graph already had 33 highs.
 2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
    cap-nine order-35 premise. The nine remaining floors suffice at both
-   26 and 32. After the exclusion through 27, the comparisons and
-   prices at 28–31 must use the same links and losses. They may assume
+   26 and 32. After the exclusion through 29, the comparisons and
+   prices at 30–31 must use the same links and losses. They may assume
    both full and induced excess at most 88. The proof
    establishes the ceiling of 40 before applying the late inputs that
    give witness order at least 28 and the ceiling of 39.
@@ -214,7 +251,7 @@ census already in `Local`. There is no independent contact input.
 | Argument | Required proof or data |
 |---|---|
 | [Local](Lower.lean) | Supply [Review.Early](../review/Order67Review.lean) for private groups, prescriptions and the Round 13 catalogue, plus the density and prescribed-path local tables. |
-| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md). Use common links and losses for the payment and price inequalities at 28–31 with both excesses at most 88. H32 needs four graph inequalities and signed price bounds. |
+| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md). Use common links and losses for the payment and price inequalities at 30–31 with both excesses at most 88. H32 needs four graph inequalities and signed price bounds. |
 | [Local28](Core.lean) | Establish [Review.Late](../review/Order67Review.lean) on completed obstructions with no admissible signing in the 33–40 range. This includes order-27 enumeration and geometry, Hall tests and histogram bounds. |
 | [At33](Reduced.lean) | Prove transport to the stated shape, then derive the simultaneous omission contradiction using witness equality. |
 | [At34](Reduced.lean) | Prove membership after trimming, the initial bare bound and realization of each applicable price step on that cell. |
@@ -243,6 +280,11 @@ lower-price and H34 generated sources, builds the transitive dependencies
 of the consumer, and checks each public master theorem's axiom report against
 `propext`, `Classical.choice` and `Quot.sound`. This focused check does
 not build the entire historical project or import an open conjecture.
+
+[PriceBooks.py](PriceBooks.py) regenerates the seven H28 and H29 price
+modules from the archived integer vectors. [MakeGrid.py](MakeGrid.py)
+regenerates the H29 loss table. The checker compares these eight files
+byte for byte with their committed versions before building them.
 
 The focused contact build uses the repository's original graph proofs.
 [check.py](check.py) lists the Mathlib imports used in place of the full

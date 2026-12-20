@@ -55,12 +55,15 @@ theorem endpoint (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors
   have := endpoint_price b.free b.cap hi L source
   omega
 
-/-- The completed obstruction has at least 28 highs before any of the
-remaining middle prices, H32 comparisons or late geometry is used. -/
-theorem lower28 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
-    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 28 ≤ Reduction.highCount G := by
+/-- The reduced lower bound needs no later prices or geometric inputs. -/
+theorem lower30 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 30 ≤ Reduction.highCount G := by
   have lo := Nat.lt_of_not_ge (endpoint a nine ten G b stop done)
   exact Nat.lt_of_not_ge fun hi =>
-    pair26_27 a nine ten ⟨b,stop,done,by omega,by omega⟩ hi
+    through29 a nine ten ⟨b,stop,done,by omega,by omega⟩ hi
+
+theorem lower28 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 28 ≤ Reduction.highCount G :=
+  Nat.le_trans (by decide : 28 ≤ 30) (lower30 a nine ten b stop done)
 
 end Erdos151.Order67.Master

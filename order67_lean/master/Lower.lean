@@ -1,3 +1,5 @@
+import order67_lean.master.Exclude28
+import order67_lean.master.Small29
 import order67_lean.master.ContactBounds
 import order67_lean.master.FuelAssignment
 import order67_lean.master.Reduced27
@@ -102,15 +104,6 @@ theorem contact_inputs (small : LowerDensity.Small.Census)
       floors,fuel_split k cap L,pure_lifts k cap L floors (pure_eleven k cap done)⟩
   exact src.inputs k cap ret.retains
 
-/-- The remaining large-excess comparison at 29 uses the 39-unit scale. -/
-def uses39 (G : Host) : Prop := Reduction.highCount G = 29 ∧ 32 ≤ exc (J G)
-
-noncomputable def terminalScore (G : Host) (d : Selection.Data G) : Int :=
-  if uses39 G then LowerPrices.score G d.link false d.loss
-  else Selection.weighted G d d.loss
-
-noncomputable def target (G : Host) : Int := if uses39 G then 39 * 1336 else 87 * 1336
-
 /-- Only the four non-selection inequalities need to be supplied at H32. -/
 structure Comparisons32 (G : Host) (d : Selection.Data G) : Prop where
   upper : Selection.Region G → 22 ≤ exc (J G) → 87 * 1336 ≤ Selection.weighted G d d.upperLoss
@@ -196,11 +189,11 @@ structure Lower where
   nine : Selection32.Nine34
   ten : ComparisonFloors.Ten
   data : ∀ G : Host, Selection.Data G
-  payment : ∀ G, Fixed G → 28 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
-    full G ≤ 88 → exc (J G) ≤ 88 → target G ≤ terminalScore G (data G)
-  price : ∀ G, Fixed G → 28 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
+  payment : ∀ G, Fixed G → 30 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
+    full G ≤ 88 → exc (J G) ≤ 88 → 87 * 1336 ≤ Selection.weighted G (data G) (data G).loss
+  price : ∀ G, Fixed G → 30 ≤ Reduction.highCount G → Reduction.highCount G ≤ 31 → Facts G →
     full G ≤ 88 → exc (J G) ≤ 88 →
-    scale * (terminalScore G (data G) - target G) ≤ -1
+    scale * (Selection.weighted G (data G) (data G).loss - 87 * 1336) ≤ -1
   comparisons32 : ∀ G, Fixed G → Reduction.highCount G = 32 → Facts G → Comparisons32 G (data G)
   prices32 : ∀ G, Fixed G → Reduction.highCount G = 32 → Facts G → Selection.Prices G (data G)
 
@@ -268,9 +261,23 @@ theorem pair26_27 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloor
       terminal_floor b.free b.cap (a.density.localTests b.free) nine ten
         (trimming b.stop ret b.free 9) w c lim
 
-theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
+/-- The three common inputs suffice through 29. At 28 and 29 both
+the graph comparison and its opposing price are proved on these links. -/
+theorem through29 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Fixed G) (hi : Reduction.highCount G ≤ 29) : False := by
   by_cases sm : Reduction.highCount G ≤ 27
-  · exact pair26_27 a l.nine l.ten b sm
+  · exact pair26_27 a nine ten b sm
+  have f := fixed_facts a b
+  obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
+  have src := contact_inputs a.density.small b.free b.cap b.stop b.done (L := L) ⟨ret,sat⟩
+  have e := (reduced_ceiling a.density.small b.free b.cap b.stop b.done (by omega)).2
+  by_cases h : Reduction.highCount G = 28
+  · exact exclude28 b.free b.cap b.stop b.bad h f.floor f.individual f.bottom e nine ten L src ret
+  exact exclude29 b.free b.cap b.stop b.bad (by omega) f.floor f.individual f.bottom e nine ten L src ret
+
+theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
+  by_cases sm : Reduction.highCount G ≤ 29
+  · exact through29 a l.nine l.ten b sm
   have f := fixed_facts a b
   have hi := b.high
   by_cases h32 : Reduction.highCount G = 32

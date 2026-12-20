@@ -8,8 +8,8 @@ example : Erdos151.H 67 ≤ 14 := Master.upper67
 
 example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     {G : Exterior41.Host} (b : Master.Bad G) (stop : Reduction.NoSigning G)
-    (done : Reduction.Complete G) : 28 ≤ Reduction.highCount G :=
-  Master.lower28 a nine ten b stop done
+    (done : Reduction.Complete G) : 30 ≤ Reduction.highCount G :=
+  Master.lower30 a nine ten b stop done
 
 -- An adjacent pair is covered by one slot. With no forbidden differences
 -- the same two vertices require two slots, even at positive search depth.
@@ -181,9 +181,18 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.live_weight
 #print axioms Erdos151.Order67.Master.energy_live
 #print axioms Erdos151.Order67.Master.energy_pay
+#print axioms Erdos151.Order67.Master.discarded_self
+#print axioms Erdos151.Order67.Master.discarded_size
+#print axioms Erdos151.Order67.Master.energy_drop_exact
+#print axioms Erdos151.Order67.Master.discarded_extra
+#print axioms Erdos151.Order67.Master.energy_drop_count
+#print axioms Erdos151.Order67.Master.energy_drop_one
+#print axioms Erdos151.Order67.Master.discarded_turan
+#print axioms Erdos151.Order67.Master.energy_drop_turan
 #print axioms Erdos151.Order67.Master.large_walk
 #print axioms Erdos151.Order67.Master.endpoint_walk
 #print axioms Erdos151.Order67.Master.endpoint
+#print axioms Erdos151.Order67.Master.lower30
 #print axioms Erdos151.Order67.Master.lower28
 #print axioms Erdos151.Order67.Master.population_le
 #print axioms Erdos151.Order67.Master.endpoint_bound
@@ -193,6 +202,15 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.endpoint_table
 #print axioms Erdos151.Order67.Master.endpoint_small
 #print axioms Erdos151.Order67.Master.endpoint_full
+#print axioms Erdos151.Order67.Master.price28_e8
+#print axioms Erdos151.Order67.Master.price28_e24
+#print axioms Erdos151.Order67.Master.price28_e40
+#print axioms Erdos151.Order67.Master.price28_e56
+#print axioms Erdos151.Order67.Master.exclude28
+#print axioms Erdos151.Order67.Master.exclude29_ordinary
+#print axioms Erdos151.Order67.Master.fees_root
+#print axioms Erdos151.Order67.Master.fee_change
+#print axioms Erdos151.Order67.Master.fee_step
 #print axioms Erdos151.Order67.Master.full_repair
 #print axioms Erdos151.Order67.Master.repair_mate
 #print axioms Erdos151.Order67.Master.repair_joint
@@ -212,6 +230,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.clean_supports
 #print axioms Erdos151.Order67.Master.tight_columns
 #print axioms Erdos151.Order67.Master.tight_fuel
+#print axioms Erdos151.Order67.Master.grid_checked
 #print axioms Erdos151.Order67.Master.heavy_pure
 #print axioms Erdos151.Order67.Master.historic_highBare
 #print axioms Erdos151.Order67.Master.historic_zero
@@ -308,6 +327,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.largeTest160
 #print axioms Erdos151.Order67.Master.largeChecked
 #print axioms Erdos151.Order67.Master.large_price
+#print axioms Erdos151.Order67.Master.weighted_last
 #print axioms Erdos151.Order67.Master.witness_eight
 #print axioms Erdos151.Order67.Master.lost_subgraph
 #print axioms Erdos151.Order67.Master.energy_contains
@@ -324,6 +344,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.fixed_facts
 #print axioms Erdos151.Order67.Master.reduced_ceiling
 #print axioms Erdos151.Order67.Master.pair26_27
+#print axioms Erdos151.Order67.Master.through29
 #print axioms Erdos151.Order67.Master.fixed
 #print axioms Erdos151.Order67.Master.lower33
 #print axioms Erdos151.Order67.Master.of_upper
@@ -332,15 +353,42 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.master67_of_safe25
 #print axioms Erdos151.Order67.Master.bound53
 #print axioms Erdos151.Order67.Master.noPure
+#print axioms Erdos151.Order67.Master.grid_route
+#print axioms Erdos151.Order67.Master.ordinary_suffix
 #print axioms Erdos151.Order67.Master.mass_univ
 #print axioms Erdos151.Order67.Master.pay_step
 #print axioms Erdos151.Order67.Master.accounting
 #print axioms Erdos151.Order67.Master.energy_nonneg
 #print axioms Erdos151.Order67.Master.stop_exists
 #print axioms Erdos151.Order67.Master.payment_floor
+#print axioms Erdos151.Order67.Master.p28_e24_upper
+#print axioms Erdos151.Order67.Master.p28_e24_private
+#print axioms Erdos151.Order67.Master.p28_e24_checked
+#print axioms Erdos151.Order67.Master.p28_e40_upper
+#print axioms Erdos151.Order67.Master.p28_e40_private
+#print axioms Erdos151.Order67.Master.p28_e40_checked
+#print axioms Erdos151.Order67.Master.p28_e56_upper
+#print axioms Erdos151.Order67.Master.p28_e56_private
+#print axioms Erdos151.Order67.Master.p28_e56_checked
+#print axioms Erdos151.Order67.Master.p28_e8_upper
+#print axioms Erdos151.Order67.Master.p28_e8_private
+#print axioms Erdos151.Order67.Master.p28_e8_checked
+#print axioms Erdos151.Order67.Master.p29_e32_upper
+#print axioms Erdos151.Order67.Master.p29_e32_private
+#print axioms Erdos151.Order67.Master.p29_e32_checked
+#print axioms Erdos151.Order67.Master.p29_e40_upper
+#print axioms Erdos151.Order67.Master.p29_e40_private
+#print axioms Erdos151.Order67.Master.p29_e40_checked
+#print axioms Erdos151.Order67.Master.p29_e48_upper
+#print axioms Erdos151.Order67.Master.p29_e48_private
+#print axioms Erdos151.Order67.Master.p29_e48_checked
 #print axioms Erdos151.Order67.Master.pure_three
 #print axioms Erdos151.Order67.Master.heavy_residuals
 #print axioms Erdos151.Order67.Master.pure_lifts
+#print axioms Erdos151.Order67.Master.debt_energy
+#print axioms Erdos151.Order67.Master.ordinary_choice
+#print axioms Erdos151.Order67.Master.ratio_choice
+#print axioms Erdos151.Order67.Master.bands29_sound
 #print axioms Erdos151.Order67.Master.exhaust
 #print axioms Erdos151.Order67.Master.exclude34
 #print axioms Erdos151.Order67.Master.realize
@@ -541,7 +589,27 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.margin_eq
 #print axioms Erdos151.Order67.Master.score
 #print axioms Erdos151.Order67.Master.select
+#print axioms Erdos151.Order67.Master.short29
 #print axioms Erdos151.Order67.Master.sign_link
 #print axioms Erdos151.Order67.Master.no_star
 #print axioms Erdos151.Order67.Master.no_leaf
 #print axioms Erdos151.Order67.Master.saving_zero
+#print axioms Erdos151.Order67.Master.slices29
+#print axioms Erdos151.Order67.Master.width_fee29
+#print axioms Erdos151.Order67.Master.exclude29
+#print axioms Erdos151.Order67.Master.fees29_root
+#print axioms Erdos151.Order67.Master.fee_step29
+#print axioms Erdos151.Order67.Master.small_terminal
+#print axioms Erdos151.Order67.Master.small_walk
+#print axioms Erdos151.Order67.Master.special40
+#print axioms Erdos151.Order67.Master.price29_mono
+#print axioms Erdos151.Order67.Master.price29_false
+#print axioms Erdos151.Order67.Master.wAllowance_mono
+#print axioms Erdos151.Order67.Master.wAllowance_step
+#print axioms Erdos151.Order67.Master.weighted_step
+#print axioms Erdos151.Order67.Master.weighted_suffix
+#print axioms Erdos151.Order67.Master.weighted_payment
+#print axioms Erdos151.Order67.Master.weightedOfTest
+#print axioms Erdos151.Order67.Master.weighted_bound
+#print axioms Erdos151.Order67.Master.no_weighted
+#print axioms Erdos151.Order67.Master.weighted_terminal

@@ -41,6 +41,13 @@ def prepare(work, formal, mathlib):
         require(sha256(data).hexdigest() == digest, f"Generated H34 mismatch in {name}")
         if name in ("Data.lean", "Trial.lean"):
             require(data == (prices / name).read_bytes(), f"Committed H34 mismatch in {name}")
+    for script in ("PriceBooks.py", "MakeGrid.py"):
+        subprocess.run([sys.executable, "-B", HERE / script, gen], check=True, cwd=ROOT)
+    outputs = [f"Prices28E{i}.lean" for i in (8, 24, 40, 56)]
+    outputs += [f"Prices29E{i}.lean" for i in (32, 40, 48)] + ["Grid29.lean"]
+    for name in outputs:
+        require((gen / name).read_bytes() == (HERE / name).read_bytes(),
+                f"Generated lower comparison mismatch in {name}")
     return gen
 
 
