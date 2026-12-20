@@ -154,17 +154,26 @@ marked degrees sum to at least 64. The resulting lower bound is
 `slack_of_roots` includes both path deductions and the distinct correction
 for vertices with thirteen bare neighbours.
 
-`comparison66` uses residual orders 65−k. The restored estimates also
-use 66−k for positive k. `Charges12` asks precisely for the level-12
-floors at orders 52 through 65. Order 66 appears in the fee differences.
-The sequence from 52 through 66 is checked in `price_values`.
-`charges12` derives the floors from the following earlier premises of
-`ComparisonFloors.validStrong12`.
+`comparison66` uses residual orders 65−k. Restoration also uses 66−k
+for positive k. `Charges12` requires the row `reduced12` at orders
+52 through 65. [ReducedFloors.lean](ReducedFloors.lean) derives that
+row and the full cap-thirteen row from nine numerical premises.
 
 | Input | Independence cap | Orders | Edge lower bounds in order |
 | --- | ---: | --- | --- |
-| Nine | 9 | 29–35 | 58, 66, 72, 79, 90, 99, 107 |
+| Nine34 | 9 | 29–34 | 58, 66, 72, 79, 90, 99 |
 | Ten | 10 | 37–39 | 101, 110, 119 |
+
+Erasure from order 34 gives 105 at order 35, replacing the previous
+assumption of 107. Three rational supporting lines at cap ten recover
+the needed values at orders 40–42. At cap twelve, the new bounds for
+orders 63–65 are 333, 347 and 360. The local slack calculation subtracts
+the smaller `local12` row before restoration and uses the full proved
+`reduced12` row afterwards. The kernel check `restoration_checks` proves
+that the difference still covers the original fee at each degree.
+The original fee table and H32 price rows remain unchanged.
+`reducedCharges12` uses the nine premises directly. The older
+`charges12` still accepts `ComparisonFloors.Nine` and `Ten`.
 
 The local charge proof uses the maximum increment 14 of the penalty.
 Together with the coefficient 116 on the surplus this leaves 102 on the
@@ -214,7 +223,7 @@ proof and its finite checks do not use the replay as an axiom.
    `Exterior41.original_floor30` can supply the order floor at H = 32
    given its qualifying completed-host inputs `privateGroups`, `failure`,
    `survival` and `prices`. No such floor on a deletion state is used.
-2. Supply `Charges12` directly or discharge the ten numerical floor
+2. Supply `Charges12` directly or discharge the nine numerical floor
    premises above. The proof of four-colourability at order ten is
    independent of these Ramsey floor premises.
 3. For the fixed-count price system, `exclude_of_prices` explicitly
@@ -253,12 +262,7 @@ focused Lean build and extraction alone.
 `check.py` rebuilds the import closure in a private temporary directory
 with one worker, synchronous elaboration and warnings as errors.
 It rejects unimported local Lean files and unexpected axioms.
-On the verification run, 94 modules including 51 local modules took
-156.08 s. One process killed under memory pressure was rebuilt from the
-same source. All 80 public axiom reports used only `propext`,
-`Classical.choice` and `Quot.sound`.
-The separate historical `Check33.py --small` run took 66.124 s and
-matched all 55 comparison lines. A later combined run completed Lean
-and encountered a memory kill in the optional Python replay. The two
-checks can also be run separately with `check.py` and, from this
-directory, `python3 -B -c 'import check; check.replay()'`.
+The current import closure contains 95 modules. The checker audits
+84 public declarations against `propext`, `Classical.choice` and
+`Quot.sound`. The optional replay compares 50 certificates and five
+summaries with the historical record.

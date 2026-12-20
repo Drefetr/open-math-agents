@@ -159,7 +159,7 @@ theorem costs (hx : fives G x) (h : outerRoot G y)
     localL e.graph (remaining x) y =
     mass e.graph (fun w => restored d y w ∧ remaining x w)
       (fun w => restored d y w ∧ remaining x w) -
-    2 * val strong12 (65 - into d.graph (remaining x) y) := by
+    2 * val local12 (65 - into d.graph (remaining x) y) := by
   have sameF : far e.graph (remaining x) y = (fun w => restored d y w ∧ remaining x w) := by
     funext w
     simp only [restored,far,same hx h d e]
@@ -186,7 +186,7 @@ theorem restored_size (hx : fives G x) (h : outerRoot G y) (d : Joined G x a b) 
 theorem residual_floor (fees : Charges12) (k : K4Free G) (cap : Cap G) (hx : fives G x)
     (h : outerRoot G y) (no : ¬ G.adj y x) (d : Joined G x a b)
     (gu : Good (inherited G (restored d y)) u) (agree : agrees G (outside G) u b) :
-    2 * (val strong12 (66 - into d.graph (remaining x) y) : Int) ≤
+    2 * (val reduced12 (66 - into d.graph (remaining x) y) : Int) ≤
       mass (comparison G (restored d y) u gu) (restored d y) (restored d y) := by
   obtain ⟨lo,hi⟩ := out_deg hx h no d
   have sub : bareTo G (active G) y ≤ bareDegree G y := count_mono fun _ t => t.2
@@ -216,6 +216,9 @@ theorem pair_slack (fees : Charges12) (k : K4Free G) (cap : Cap G) (del : Deleti
   have feeLe := (fee_bound lo hi (degree_le k cap y)).2
   change fee _ _ ≤ 4*((val strong12 (66-into d.graph (remaining x) y) : Int) -
       val strong12 (65-into d.graph (remaining x) y)) - 36 at feeLe
+  have gap := (of_decide_eq_true (List.all_eq_true.mp restoration_checks
+    (into d.graph (remaining x) y) (List.mem_range.mpr
+      (Nat.lt_succ_of_le (Nat.le_trans hi (degree_le k cap y)))))).2
   rw [costs hx h d d,costs hx h d e]
   omega
 

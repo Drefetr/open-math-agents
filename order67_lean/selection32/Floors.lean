@@ -1,4 +1,4 @@
-import order67_lean.comparisonfloors.Tables
+import order67_lean.selection32.ReducedFloors
 import order67_lean.selection32.ChargeBound
 import order67_lean.selection32.Counts
 
@@ -9,23 +9,39 @@ namespace Erdos151.Order67.Selection32
 open Reduction Exterior41 ComparisonFloors Weighted27.Ramsey
 open scoped Classical
 
+/-- After restoring a vertex we may use the whole proved floor. -/
 def Charges12 : Prop :=
-  ∀ n, 52 ≤ n → n ≤ 65 → Floor 12 n (val strong12 n)
+  ∀ n, 52 ≤ n → n ≤ 65 → Floor 12 n (val reduced12 n)
+
+theorem reducedCharges12 (h : Nine34) (g : Ten) : Charges12 :=
+  fun n _ _ => validReduced12 h g n
 
 theorem charges12 (h : Nine) (g : Ten) : Charges12 :=
-  fun n _ _ => validStrong12 h g n
+  reducedCharges12 ⟨h.n29, h.n30, h.n31, h.n32, h.n33, h.n34⟩ g
+
+/-- Subtract a little less at the tail when measuring local slack. This
+keeps every original fee after restoration, even for small degrees. -/
+def local12 : List Nat :=
+  (((reduced12.set 62 318).set 63 331).set 64 345).set 65 358
 
 theorem fee_checks :
     (List.range 14).all (fun d =>
       decide (564 + theta d + (if d = 13 then 6 else 0) ≤
-          58 * (d : Int) + charge strong12 66 d ∧
-        val strong12 (65-d) + 11 ≤ val strong12 (66-d))) = true := by
+          58 * (d : Int) + charge local12 66 d ∧
+        val local12 (65-d) + 11 ≤ val reduced12 (66-d))) = true := by
+  decide +kernel
+
+theorem restoration_checks :
+    (List.range 14).all (fun d =>
+      decide (val local12 (65-d) ≤ val reduced12 (65-d) ∧
+        val strong12 (66-d) + val local12 (65-d) ≤
+          val reduced12 (66-d) + val strong12 (65-d))) = true := by
   decide +kernel
 
 /-- Twice the closed-neighbourhood slack before the separate pure-degree-thirteen improvement. -/
 noncomputable def localL (F : Host) (P : Set67) (x : V) : Int :=
   mass F P P - 2 * mass F (Weighted27.Ramsey.link F P x) P -
-    2 * val strong12 (65 - into F P x)
+    2 * val local12 (65 - into F P x)
 
 noncomputable def extra66 (F : Host) (P : Set67) :=
   total fun x => keep (P x) (localL F P x + if into F P x = 13 then 6 else 0)
@@ -39,6 +55,8 @@ theorem localL_nonneg (fees : Charges12) (tf : TF F)
   have sz := split_size hx F
   have child := fees (65 - into F P x) (by omega) (by omega) F tf _
     (shrink b hx) (by omega)
+  have lower := (of_decide_eq_true (List.all_eq_true.mp restoration_checks
+    (into F P x) (List.mem_range.mpr (by omega)))).1
   have := far_identity tf hx
   unfold localL
   omega

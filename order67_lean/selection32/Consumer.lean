@@ -81,6 +81,10 @@ example {G : Host} (k : K4Free G) (cap : Cap G)
 #print axioms local_charge
 #print axioms high_charge
 #print axioms charges12
+#print axioms validReduced12
+#print axioms validReduced13
+#print axioms reducedCharges12
+#print axioms restoration_checks
 #print axioms fee_checks
 #print axioms comparison66
 #print axioms full_active_excess
