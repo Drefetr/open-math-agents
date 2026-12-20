@@ -27,7 +27,7 @@ theorem large_walk (b : Bad G) (tests : LowerDensity.LocalTests G)
   unfold endpointLoss
   omega
 
-theorem endpoint_walk (a : Local) (b : Bad G) (hi : highCount G ≤ 25)
+theorem endpoint_walk (a : Local) (b : Bad G) (hi : Reduction.highCount G ≤ 25)
     {r : V → Nat} (L : Links G r) (source : LowerPrices.Inputs L) : Pays G := by
   have tests := a.density.localTests b.free
   have top : exc (J G) ≤ 102 := by
@@ -45,15 +45,22 @@ theorem endpoint_walk (a : Local) (b : Bad G) (hi : highCount G ≤ 25)
   exact large_walk b tests (by omega) top (large_price b.free b.cap (by omega) (by omega) L source)
 
 /-- No separate endpoint or deletion assumption enters here. -/
-theorem endpoint (a : Local) (l : Lower 0) : ReducedEndpoint := by
+theorem endpoint (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) : ReducedEndpoint := by
   intro G b stop done hi
   obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
-  have c := l.contacts G b stop done (Nat.zero_le _) (by omega) r L ⟨ret,sat⟩
-  have source := contact_inputs a b stop ⟨ret,sat⟩ c
+  have source := contact_inputs a.density.small b.free b.cap stop done (L := L) ⟨ret,sat⟩
   obtain ⟨j,P,p,t,w,col,paid⟩ := endpoint_walk a b hi L source
-  have := terminal_floor b.free b.cap (a.density.localTests b.free) l.nine l.ten
+  have := terminal_floor b.free b.cap (a.density.localTests b.free) nine ten
     (trimming stop ret b.free j) w col (Nat.le_refl _)
   have := endpoint_price b.free b.cap hi L source
   omega
+
+/-- The completed obstruction has at least 28 highs before any of the
+remaining middle prices, H32 comparisons or late geometry is used. -/
+theorem lower28 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 28 ≤ Reduction.highCount G := by
+  have lo := Nat.lt_of_not_ge (endpoint a nine ten G b stop done)
+  exact Nat.lt_of_not_ge fun hi =>
+    pair26_27 a nine ten ⟨b,stop,done,by omega,by omega⟩ hi
 
 end Erdos151.Order67.Master

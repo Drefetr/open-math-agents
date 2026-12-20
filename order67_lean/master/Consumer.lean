@@ -6,27 +6,32 @@ open SimpleGraph
 
 example : Erdos151.H 67 ≤ 14 := Master.upper67
 
+example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {G : Exterior41.Host} (b : Master.Bad G) (stop : Reduction.NoSigning G)
+    (done : Reduction.Complete G) : 28 ≤ Reduction.highCount G :=
+  Master.lower28 a nine ten b stop done
+
 -- An adjacent pair is covered by one slot. With no forbidden differences
 -- the same two vertices require two slots, even at positive search depth.
 example : Master.maskSearch 2 0 1 3 = true := by decide +kernel
 example : Master.maskSearch 0 2 1 3 = false := by decide +kernel
 example : Master.maskSearch Master.differences 0 13 Master.candidates = false := by decide +kernel
 
-example (catalogues : Master.Local) (original : Master.Lower 0) (local28 : Master.Local28)
+example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28)
     (h33 : Master.At33) (h34 : Master.At34) (h35to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
   Master.master67 catalogues original local28 h33 h34 h35to39
 
 example (endpoint : Master.ReducedEndpoint)
-    (catalogues : Master.Local) (original : Master.Lower 26) (local28 : Master.Local28)
+    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28)
     (h33 : Master.At33) (h34 : Master.At34) (h35to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
   Master.master67_of_reduced endpoint catalogues original local28 h33 h34 h35to39
 
 example (endpoint : Endpoint25.Safe25)
-    (catalogues : Master.Local) (original : Master.Lower 26) (local28 : Master.Local28)
+    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28)
     (h33 : Master.At33) (h34 : Master.At34) (h35to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
@@ -143,6 +148,29 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.anchored
 #print axioms Erdos151.Order67.Master.circulant_bound
 #print axioms Erdos151.Order67.Master.upper67
+#print axioms Erdos151.Order67.Master.spare_of_complete
+#print axioms Erdos151.Order67.Master.simple_pure
+#print axioms Erdos151.Order67.Master.floor_table
+#print axioms Erdos151.Order67.Master.physical_floor
+#print axioms Erdos151.Order67.Master.pure_floors
+#print axioms Erdos151.Order67.Master.pure_eleven
+#print axioms Erdos151.Order67.Master.contactB_eq
+#print axioms Erdos151.Order67.Master.contactU_eq
+#print axioms Erdos151.Order67.Master.contact_target
+#print axioms Erdos151.Order67.Master.contact_total
+#print axioms Erdos151.Order67.Master.simple_k4
+#print axioms Erdos151.Order67.Master.simple_cap
+#print axioms Erdos151.Order67.Master.simple_degree
+#print axioms Erdos151.Order67.Master.simple_bare
+#print axioms Erdos151.Order67.Master.simple_cost
+#print axioms Erdos151.Order67.Master.simple_repair
+#print axioms Erdos151.Order67.Master.safe_fit
+#print axioms Erdos151.Order67.Master.add_one
+#print axioms Erdos151.Order67.Master.pair_adj
+#print axioms Erdos151.Order67.Master.col_bound
+#print axioms Erdos151.Order67.Master.endpoints
+#print axioms Erdos151.Order67.Master.two_vertices
+#print axioms Erdos151.Order67.Master.row_bound
 #print axioms Erdos151.Order67.Master.basic13
 #print axioms Erdos151.Order67.Master.basic_of_middle
 #print axioms Erdos151.Order67.Master.dispatch
@@ -156,6 +184,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.large_walk
 #print axioms Erdos151.Order67.Master.endpoint_walk
 #print axioms Erdos151.Order67.Master.endpoint
+#print axioms Erdos151.Order67.Master.lower28
 #print axioms Erdos151.Order67.Master.population_le
 #print axioms Erdos151.Order67.Master.endpoint_bound
 #print axioms Erdos151.Order67.Master.endpoint_strict
@@ -164,7 +193,30 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.endpoint_table
 #print axioms Erdos151.Order67.Master.endpoint_small
 #print axioms Erdos151.Order67.Master.endpoint_full
+#print axioms Erdos151.Order67.Master.full_repair
+#print axioms Erdos151.Order67.Master.repair_mate
+#print axioms Erdos151.Order67.Master.repair_joint
+#print axioms Erdos151.Order67.Master.repair_clean
+#print axioms Erdos151.Order67.Master.repair_triangle
+#print axioms Erdos151.Order67.Master.repair_twice
+#print axioms Erdos151.Order67.Master.repair_reverse
+#print axioms Erdos151.Order67.Master.reverse_total
+#print axioms Erdos151.Order67.Master.reverse_cheap
+#print axioms Erdos151.Order67.Master.split_repairs
+#print axioms Erdos151.Order67.Master.historic_fuel
+#print axioms Erdos151.Order67.Master.fuel_assignment
+#print axioms Erdos151.Order67.Master.fuel_split
+#print axioms Erdos151.Order67.Master.central_slot
+#print axioms Erdos151.Order67.Master.slot_bound
+#print axioms Erdos151.Order67.Master.tight_slot
+#print axioms Erdos151.Order67.Master.clean_supports
+#print axioms Erdos151.Order67.Master.tight_columns
+#print axioms Erdos151.Order67.Master.tight_fuel
 #print axioms Erdos151.Order67.Master.heavy_pure
+#print axioms Erdos151.Order67.Master.historic_highBare
+#print axioms Erdos151.Order67.Master.historic_zero
+#print axioms Erdos151.Order67.Master.historic_raw
+#print axioms Erdos151.Order67.Master.historic_clip
 #print axioms Erdos151.Order67.Master.support_union
 #print axioms Erdos151.Order67.Master.union_all
 #print axioms Erdos151.Order67.Master.eight
@@ -269,6 +321,9 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.unweighted
 #print axioms Erdos151.Order67.Master.price26
 #print axioms Erdos151.Order67.Master.live26
+#print axioms Erdos151.Order67.Master.fixed_facts
+#print axioms Erdos151.Order67.Master.reduced_ceiling
+#print axioms Erdos151.Order67.Master.pair26_27
 #print axioms Erdos151.Order67.Master.fixed
 #print axioms Erdos151.Order67.Master.lower33
 #print axioms Erdos151.Order67.Master.of_upper
@@ -291,6 +346,177 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.realize
 #print axioms Erdos151.Order67.Master.verified
 #print axioms Erdos151.Order67.Master.excludeLater
+#print axioms Erdos151.Order67.Master.restricted_mono
+#print axioms Erdos151.Order67.Master.reduced_full
+#print axioms Erdos151.Order67.Master.allowance27
+#print axioms Erdos151.Order67.Master.exclude_reduced27
+#print axioms Erdos151.Order67.Master.simpleFullTest0
+#print axioms Erdos151.Order67.Master.simpleFullTest2
+#print axioms Erdos151.Order67.Master.simpleFullTest4
+#print axioms Erdos151.Order67.Master.simpleFullTest6
+#print axioms Erdos151.Order67.Master.simpleFullTest8
+#print axioms Erdos151.Order67.Master.simpleFullTest10
+#print axioms Erdos151.Order67.Master.simpleFullTest12
+#print axioms Erdos151.Order67.Master.simpleFullTest14
+#print axioms Erdos151.Order67.Master.simpleFullTest16
+#print axioms Erdos151.Order67.Master.simpleFullTest18
+#print axioms Erdos151.Order67.Master.simpleFullTest20
+#print axioms Erdos151.Order67.Master.simpleFullTest22
+#print axioms Erdos151.Order67.Master.simpleFullTest24
+#print axioms Erdos151.Order67.Master.simpleFullTest26
+#print axioms Erdos151.Order67.Master.simpleFullTest28
+#print axioms Erdos151.Order67.Master.simpleFullTest30
+#print axioms Erdos151.Order67.Master.simpleFullTest32
+#print axioms Erdos151.Order67.Master.simpleFullTest34
+#print axioms Erdos151.Order67.Master.simpleFullTest36
+#print axioms Erdos151.Order67.Master.simpleFullTest38
+#print axioms Erdos151.Order67.Master.simpleFullTest40
+#print axioms Erdos151.Order67.Master.simpleFullTest42
+#print axioms Erdos151.Order67.Master.simpleFullTest44
+#print axioms Erdos151.Order67.Master.simpleFullTest46
+#print axioms Erdos151.Order67.Master.simpleFullTest48
+#print axioms Erdos151.Order67.Master.simpleFullTest50
+#print axioms Erdos151.Order67.Master.simpleFullTest52
+#print axioms Erdos151.Order67.Master.simpleFullTest54
+#print axioms Erdos151.Order67.Master.simpleFullTest56
+#print axioms Erdos151.Order67.Master.simpleFullTest58
+#print axioms Erdos151.Order67.Master.simpleFullTest60
+#print axioms Erdos151.Order67.Master.simpleFullTest62
+#print axioms Erdos151.Order67.Master.simpleFullTest64
+#print axioms Erdos151.Order67.Master.simpleFullTest66
+#print axioms Erdos151.Order67.Master.simpleFullTest68
+#print axioms Erdos151.Order67.Master.simpleFullTest70
+#print axioms Erdos151.Order67.Master.simpleFullTest72
+#print axioms Erdos151.Order67.Master.simpleFullTest74
+#print axioms Erdos151.Order67.Master.simpleFullTest76
+#print axioms Erdos151.Order67.Master.simpleFullTest78
+#print axioms Erdos151.Order67.Master.simpleFullTest80
+#print axioms Erdos151.Order67.Master.simpleFullTest82
+#print axioms Erdos151.Order67.Master.simpleFullTest84
+#print axioms Erdos151.Order67.Master.simpleFullTest86
+#print axioms Erdos151.Order67.Master.simpleFullTest88
+#print axioms Erdos151.Order67.Master.simpleFullTest90
+#print axioms Erdos151.Order67.Master.simpleFullTest92
+#print axioms Erdos151.Order67.Master.simpleFullTest94
+#print axioms Erdos151.Order67.Master.simpleFullTest96
+#print axioms Erdos151.Order67.Master.simpleFullTest98
+#print axioms Erdos151.Order67.Master.simpleFullTest100
+#print axioms Erdos151.Order67.Master.simpleFullTest102
+#print axioms Erdos151.Order67.Master.simpleFullTest104
+#print axioms Erdos151.Order67.Master.simpleFullTest106
+#print axioms Erdos151.Order67.Master.simpleFullTest108
+#print axioms Erdos151.Order67.Master.simpleFullTest110
+#print axioms Erdos151.Order67.Master.simpleFullTest112
+#print axioms Erdos151.Order67.Master.simpleFullTest114
+#print axioms Erdos151.Order67.Master.simpleFullTest116
+#print axioms Erdos151.Order67.Master.simpleFullTest118
+#print axioms Erdos151.Order67.Master.simpleFullTest120
+#print axioms Erdos151.Order67.Master.simpleFullTest122
+#print axioms Erdos151.Order67.Master.simpleFullTest124
+#print axioms Erdos151.Order67.Master.simpleFullTest126
+#print axioms Erdos151.Order67.Master.simpleFullTest128
+#print axioms Erdos151.Order67.Master.simpleFullTest130
+#print axioms Erdos151.Order67.Master.simpleFullTest132
+#print axioms Erdos151.Order67.Master.simpleFullTest134
+#print axioms Erdos151.Order67.Master.simpleFullTest136
+#print axioms Erdos151.Order67.Master.simpleFullTest138
+#print axioms Erdos151.Order67.Master.simpleFullTest140
+#print axioms Erdos151.Order67.Master.simpleFullTest142
+#print axioms Erdos151.Order67.Master.simpleFullTest144
+#print axioms Erdos151.Order67.Master.simpleFullTest146
+#print axioms Erdos151.Order67.Master.simpleFullTest148
+#print axioms Erdos151.Order67.Master.simpleFullTest150
+#print axioms Erdos151.Order67.Master.simpleFullTest152
+#print axioms Erdos151.Order67.Master.simpleFullTest154
+#print axioms Erdos151.Order67.Master.simpleFullTest156
+#print axioms Erdos151.Order67.Master.simpleFullTest158
+#print axioms Erdos151.Order67.Master.simpleFullTest160
+#print axioms Erdos151.Order67.Master.simpleFullChecked
+#print axioms Erdos151.Order67.Master.slice27Test0
+#print axioms Erdos151.Order67.Master.slice27Test2
+#print axioms Erdos151.Order67.Master.slice27Test4
+#print axioms Erdos151.Order67.Master.slice27Test6
+#print axioms Erdos151.Order67.Master.slice27Test8
+#print axioms Erdos151.Order67.Master.slice27Test10
+#print axioms Erdos151.Order67.Master.slice27Test12
+#print axioms Erdos151.Order67.Master.slice27Test14
+#print axioms Erdos151.Order67.Master.slice27Test16
+#print axioms Erdos151.Order67.Master.slice27Test18
+#print axioms Erdos151.Order67.Master.slice27Test20
+#print axioms Erdos151.Order67.Master.slice27Test22
+#print axioms Erdos151.Order67.Master.slice27Test24
+#print axioms Erdos151.Order67.Master.slice27Test26
+#print axioms Erdos151.Order67.Master.slice27Test28
+#print axioms Erdos151.Order67.Master.slice27Test30
+#print axioms Erdos151.Order67.Master.slice27Test32
+#print axioms Erdos151.Order67.Master.slice27Test34
+#print axioms Erdos151.Order67.Master.slice27Test36
+#print axioms Erdos151.Order67.Master.slice27Test38
+#print axioms Erdos151.Order67.Master.slice27Test40
+#print axioms Erdos151.Order67.Master.slice27Test42
+#print axioms Erdos151.Order67.Master.slice27Test44
+#print axioms Erdos151.Order67.Master.slice27Test46
+#print axioms Erdos151.Order67.Master.slice27Test48
+#print axioms Erdos151.Order67.Master.slice27Test50
+#print axioms Erdos151.Order67.Master.slice27Test52
+#print axioms Erdos151.Order67.Master.slice27Test54
+#print axioms Erdos151.Order67.Master.slice27Test56
+#print axioms Erdos151.Order67.Master.slice27Test58
+#print axioms Erdos151.Order67.Master.slice27Test60
+#print axioms Erdos151.Order67.Master.slice27Test62
+#print axioms Erdos151.Order67.Master.slice27Test64
+#print axioms Erdos151.Order67.Master.slice27Test66
+#print axioms Erdos151.Order67.Master.slice27Test68
+#print axioms Erdos151.Order67.Master.slice27Test70
+#print axioms Erdos151.Order67.Master.slice27Test72
+#print axioms Erdos151.Order67.Master.slice27Test74
+#print axioms Erdos151.Order67.Master.slice27Test76
+#print axioms Erdos151.Order67.Master.slice27Test78
+#print axioms Erdos151.Order67.Master.slice27Test80
+#print axioms Erdos151.Order67.Master.slice27Test82
+#print axioms Erdos151.Order67.Master.slice27Test84
+#print axioms Erdos151.Order67.Master.slice27Test86
+#print axioms Erdos151.Order67.Master.slice27Test88
+#print axioms Erdos151.Order67.Master.slice27Test90
+#print axioms Erdos151.Order67.Master.slice27Test92
+#print axioms Erdos151.Order67.Master.slice27Test94
+#print axioms Erdos151.Order67.Master.slice27Test96
+#print axioms Erdos151.Order67.Master.slice27Test98
+#print axioms Erdos151.Order67.Master.slice27Test100
+#print axioms Erdos151.Order67.Master.slice27Test102
+#print axioms Erdos151.Order67.Master.slice27Test104
+#print axioms Erdos151.Order67.Master.slice27Test106
+#print axioms Erdos151.Order67.Master.slice27Test108
+#print axioms Erdos151.Order67.Master.slice27Test110
+#print axioms Erdos151.Order67.Master.slice27Test112
+#print axioms Erdos151.Order67.Master.slice27Test114
+#print axioms Erdos151.Order67.Master.slice27Test116
+#print axioms Erdos151.Order67.Master.slice27Test118
+#print axioms Erdos151.Order67.Master.slice27Test120
+#print axioms Erdos151.Order67.Master.slice27Test122
+#print axioms Erdos151.Order67.Master.slice27Test124
+#print axioms Erdos151.Order67.Master.slice27Test126
+#print axioms Erdos151.Order67.Master.slice27Test128
+#print axioms Erdos151.Order67.Master.slice27Test130
+#print axioms Erdos151.Order67.Master.slice27Test132
+#print axioms Erdos151.Order67.Master.slice27Test134
+#print axioms Erdos151.Order67.Master.slice27Test136
+#print axioms Erdos151.Order67.Master.slice27Test138
+#print axioms Erdos151.Order67.Master.slice27Test140
+#print axioms Erdos151.Order67.Master.slice27Test142
+#print axioms Erdos151.Order67.Master.slice27Test144
+#print axioms Erdos151.Order67.Master.slice27Test146
+#print axioms Erdos151.Order67.Master.slice27Test148
+#print axioms Erdos151.Order67.Master.slice27Test150
+#print axioms Erdos151.Order67.Master.slice27Test152
+#print axioms Erdos151.Order67.Master.slice27Test154
+#print axioms Erdos151.Order67.Master.slice27Test156
+#print axioms Erdos151.Order67.Master.slice27Test158
+#print axioms Erdos151.Order67.Master.slice27Test160
+#print axioms Erdos151.Order67.Master.slice27Checked
+#print axioms Erdos151.Order67.Master.restrictedOfTest
+#print axioms Erdos151.Order67.Master.fromInputs
+#print axioms Erdos151.Order67.Master.reduced_bound
 #print axioms Erdos151.Order67.Master.exchange
 #print axioms Erdos151.Order67.Master.outside_load
 #print axioms Erdos151.Order67.Master.lightest_free

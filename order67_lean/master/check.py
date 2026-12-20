@@ -44,6 +44,53 @@ def prepare(work, formal, mathlib):
     return gen
 
 
+# Keep the graph proofs intact and import just the tactics used by this closure.
+# The focused Order67Reduction omits broad, unrelated transitive imports.
+TACTICS = (
+    "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Positivity", "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum", "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset", "Mathlib.Algebra.Group.Action.Defs",
+)
+EXTRA = {
+    "Order67PrivateGroups": ("Mathlib.Data.Finset.Sort",),
+    "Order67G11ZeroAtlasSound": ("Mathlib.Data.Fintype.Perm",),
+    "Order67Generalisation12AggregateLuna": ("Mathlib.Tactic.Linarith",),
+    "Order67G11CoreCharge": ("Mathlib.Tactic.IntervalCases",),
+    "Order67Generalisation12WeightedRootLuna": ("Mathlib.Tactic.LinearCombination", "Mathlib.Tactic.Ring"),
+    "Order67Generalisation12NeighborFormLuna": ("Mathlib.Tactic.LinearCombination", "Mathlib.Tactic.Ring"),
+}
+
+
+def imports(names):
+    return "".join(f"import {name}\n" for name in names)
+
+
+def focus_contact(name, gen):
+    src = Path(name + ".lean")
+    text = (ROOT / src).read_text(encoding="utf-8")
+    text = imports(EXTRA.get(name, ())) + text.replace("import Mathlib.Tactic\n", imports(TACTICS))
+    if name == "Order67G11CoreSizeNineSound":
+        # Nine-position matching uses no_adj_on_common_pair, not the core-order argument.
+        old = "import Order67G11CoreFacts\n"
+        require(text.count(old) == 1, "Unexpected nine-position imports")
+        text = text.replace(old, imports((
+            "Order67Generalisation11SmallCoreColouring", "Order67Reduction",
+            "Mathlib.Combinatorics.SimpleGraph.DegreeSum", "Mathlib.Data.Finset.Sort",
+            "Mathlib.Tactic.IntervalCases",
+        )))
+    if name == "Order67G11CoreExcessSound":
+        # The only further dependency via CoreFacts is this three-line predicate.
+        src8 = (ROOT / "Order67Generalisation14DegreeEightProof.lean").read_text(encoding="utf-8")
+        start = src8.index("def NearBipartite ")
+        predicate = src8[start:src8.index("theorem nearBipartite_adapted ", start)]
+        require(len(predicate.strip().splitlines()) == 3, "Unexpected NearBipartite definition")
+        marker = "namespace Erdos151.Order67.G11Core.Excess"
+        require(text.count(marker) == 1, "Unexpected excess namespace")
+        text = text.replace(marker, "namespace DegreeEight\nopen SimpleGraph\n" +
+                            predicate + "end DegreeEight\n" + marker)
+    (gen / src).write_text(text, encoding="utf-8")
+
+
 def sources(gen):
     files = {}
     deps = TopologicalSorter()
@@ -52,16 +99,20 @@ def sources(gen):
         if name in files:
             return
         src = Path(*name.split(".")).with_suffix(".lean")
+        if re.fullmatch(r"Order67\w+", name):
+            focus_contact(name, gen)
         base = gen if (gen / src).is_file() else ROOT
         text = (base / src).read_text(encoding="utf-8")
         files[name] = (base, src)
         children = []
         for dep in re.findall(r"^import\s+([\w.]+)", text, re.M):
-            if dep.startswith("order67_lean.") or re.fullmatch(r"Price\d\d", dep):
+            if (dep.startswith("order67_lean.") or re.fullmatch(r"Price\d\d", dep) or
+                    (re.fullmatch(r"Order67\w+", dep) and dep not in {"Order67BareEdges", "Order67Reduction"})):
                 visit(dep)
                 children.append(dep)
             else:
-                require(dep in {"Init", "Order67BareEdges", "Order67Reduction",
+                require(dep in {"Init", "Lean.Elab.Tactic.Omega", "RootedSpokeExtension",
+                                "Order67BareEdges", "Order67Reduction",
                                 "ResidualComparison"} or dep.startswith("Mathlib."),
                         f"Unexpected dependency {dep}")
         deps.add(name, *children)
@@ -118,7 +169,7 @@ def build(work, args):
             shutil.copyfile(old, obj)
             return
         cmd = [lean, "-j1", "-s65536", "--root=" + str(base)]
-        if project:
+        if project and not (src.parent == Path(".") and src.stem.startswith("Order67")):
             cmd += ["-DwarningAsError=true", "-DElab.async=false"]
         proc = subprocess.run([*cmd, "-o", str(obj), str(base / src)], cwd=base, env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
@@ -128,7 +179,10 @@ def build(work, args):
         if src == HERE.relative_to(ROOT) / "Consumer.lean":
             audit(proc.stdout)
 
-    print(f"{len(files)} project modules. Reuse directory = {args.reuse}", flush=True)
+    historic = sum(src.parent == Path(".") and src.stem.startswith("Order67")
+                   for _, src in files.values())
+    print(f"{len(files)} project modules including {historic} historical contact modules. "
+          f"Reuse directory = {args.reuse}", flush=True)
     for base, name in [(formal, threshold.CLIQUE), (gen, "PinnedInputs"),
                        (ROOT, "Order67BareEdges"), (gen, "Order67Reduction"),
                        (ROOT, "RootedSpokeExtension"), (ROOT, "ResidualComparison")]:

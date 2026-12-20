@@ -10,6 +10,8 @@ import order67_lean.master.Master
 open Erdos151.Order67
 
 #check Master.upper67
+#check Master.lower28
+#check Master.reduced_ceiling
 #check Master.master67
 #check Master.master67_of_reduced
 #check Master.master67_of_safe25
@@ -47,13 +49,14 @@ neighbours. Running out of depth requires a successful cover. Lean proves
 the checker sound for arbitrary difference masks and evaluates this
 instance in the kernel. No external search result enters the proof.
 
-## The lower bound through 26 highs
+## Excluding at most 27 highs on the completed graph
 
-The proof first passes to a completed graph with no admissible signing.
-The high count in this section belongs to that graph. For each count
-through 26 the same retained links are used in the comparison and price.
-The payment proof now covers every support size. Its graph and numerical
-inputs are specified in `Local` and `Lower 0`.
+[Endpoint.lean](Endpoint.lean) proves `Master.lower28`. A capped,
+noncolourable K₄-free graph after signing and completion has at least
+28 highs given just `Local`, `Selection32.Nine34` and
+`ComparisonFloors.Ten`. The [consumer](Consumer.lean) checks this type
+separately. It takes no middle price, contact estimate, H32 comparison,
+late catalogue or terminal ledger as an input.
 
 * [Room.lean](Room.lean) selects an exterior set without assuming a high
   count when at most 43 vertices are active. Suppose a smallest witness
@@ -111,31 +114,63 @@ inputs are specified in `Local` and `Lower 0`.
   `338 ≤ val strong13 (67-j) + 14*j` for j from 0 to 12. Lean checks
   all thirteen values and derives the endpoint payment. No additional
   hypothesis about large supports or stopping times is needed.
+* [Restricted.lean](Restricted.lean) proves that a vertex of degree d
+  and bare degree b either is pure or has at least five marked neighbours.
+  In the second case its retained set has size at most d−b−2. These
+  restrictions apply to the actual completed links. The two new prices
+  check the vertex inequalities only on these possibilities. They use
+  the ordinary checker for the other columns and have zero private rates.
+* [ReducedFull.lean](ReducedFull.lean) uses the same price on the high
+  and low populations. Monotonicity gives **full and induced excess at
+  most 88** at every high count through 31. The graph theorem
+  `reduced_ceiling` needs only the small link census, K₄-freeness, the
+  safe cap, no signing and completion. The earlier bounds in
+  [Ceiling.lean](Ceiling.lean) still apply outside this argument.
+* At 27 highs the walk has n+1 deletions with 18+8n ≤ 88, hence n ≤ 8.
+  [Reduced27.lean](Reduced27.lean) checks all 1,944 pairs of n and the
+  slack bound g from 0 through 215. The terminal comparison contradicts
+  [ReducedSlice.lean](ReducedSlice.lean) for every resulting payment.
 
-## Contact inequalities on the completed graph
+## Deriving the contact estimates
 
-[Lower.lean](Lower.lean) constructs the price inputs in `contact_inputs`.
-It uses the same `ContactRows` at every high count through 31.
+[Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
+link assignment used in the comparison. Every contact condition follows
+from the graph hypotheses, retention, saturation and the small link
+census already in `Local`. There is no independent contact input.
 
-* [ContactFloor.lean](ContactFloor.lean) proves the basic bound 186 at
-  degree 13 by charging missed contacts to anchors. The basic bound is
-  zero through degree 5. The remaining basic estimates concern degrees
-  6–12 with bare degree at most 8.
-* [ActiveFive.lean](ActiveFive.lean) uses the small link census and
-  saturation to bound the marked contribution at an active vertex of
-  bare degree five by 112. With only two high bare neighbours the bare
-  contribution would be at most 72, leaving a total below 186.
-* [Heavy.lean](Heavy.lean) proves that a marked degree of at most four
-  forces purity. Otherwise the triangle-free link is bipartite and its
-  spokes can be signed. Thus at bare degree at least nine, all remaining
-  raw and clipped estimates in `PureFloors` are independent of the
-  retained links.
-* [NoPure.lean](NoPure.lean) excludes a pure degree-12 vertex with exactly
-  six high bare neighbours. [PureTwelve.lean](PureTwelve.lean) proves
-  private contact at least 168 when three outsiders have zero contact.
-  It also derives the clipped row at degree 13. The exceptional degree-11
-  lifts reduce to excluding the two exact contact values 146 and 148
-  under the respective conditions of `PureEleven`.
+* [ContactBridge.lean](ContactBridge.lean) identifies the outsider set,
+  bare incidences, nonisolated common neighbours and summed costs on the
+  two representations of the same graph. [ContactBounds.lean](ContactBounds.lean)
+  compares the two numerical floor functions on all 196 degree pairs.
+  The physical contact inequality then gives the basic floor.
+* [ContactFloor.lean](ContactFloor.lean) charges missed contacts at
+  degree 13 to anchors. [FuelTight.lean](FuelTight.lean) proves that
+  equality forces every anchor to receive two units and spends all
+  marked income. [FuelClean.lean](FuelClean.lean) shows that any two
+  adjacent outsiders missing the same marked support would leave a
+  unit unspent.
+* [Fuel.lean](Fuel.lean) now gives six units of reverse payment unless
+  every anchor has a private bare repair. [FuelAssignment.lean](FuelAssignment.lean)
+  uses the physical assignment and Hall matching theorems on that
+  very graph. With at most two excess contacts the private case is
+  impossible. This proves `Pay.FuelSplit` at every high count.
+* [ActiveFive.lean](ActiveFive.lean) uses the small link census to
+  bound the marked contribution at an active five-bare vertex by 112.
+  Two or fewer high bare neighbours would contribute at most 72 more,
+  below the floor of 186.
+* [Heavy.lean](Heavy.lean) forces purity at bare degree at least nine.
+  [HistoricContacts.lean](HistoricContacts.lean) transfers raw and
+  clipped costs, high bare counts and zero-contact counts. Completion
+  supplies a common neighbour for every nonadjacent high pair.
+  At bare degrees 10–13 the raw bounds proved here are 124, 146, 164
+  and 192. The clipped bound at degree 12 is 166. At degree 11 the
+  exceptional bounds are 148 with six uncovered outsiders and 150
+  with at least seven.
+* [NoPure.lean](NoPure.lean) excludes a pure twelve with exactly six
+  high bare neighbours. [PureTwelve.lean](PureTwelve.lean) gives private
+  contact at least 168 with three uncovered outsiders. The two remaining
+  degree-eleven exceptions in that module are discharged by
+  `pure_eleven` in [ContactBounds.lean](ContactBounds.lean).
 
 ## How the graph arguments fit together
 
@@ -143,16 +178,15 @@ It uses the same `ContactRows` at every high count through 31.
    with no admissible signing. `master67` uses the lower-endpoint proof
    above. Alternatively, `master67_of_reduced` accepts a direct exclusion
    through 25 highs, and `master67_of_safe25` uses the historical safe-set
-   theorem. Both apply their endpoint to the completed graph and need
-   only `Lower 26`. In each route the two empty reduction paths let the
+   theorem. Both apply their endpoint to the completed graph.
+   In each route the two empty reduction paths let the
    completed graph serve as its own predecessor. The proof makes no
    inference that the original graph already had 33 highs.
 2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
    cap-nine order-35 premise. The nine remaining floors suffice at both
-   26 and 32. [Ceiling.lean](Ceiling.lean) supplies a checked price
-   shared by 30 and 31 highs, using the contact inputs at those counts.
-   The full excess is at most 102 and 101 respectively. The comparisons
-   and prices at 27–31 must use the same links and losses. The proof
+   26 and 32. After the exclusion through 27, the comparisons and
+   prices at 28–31 must use the same links and losses. They may assume
+   both full and induced excess at most 88. The proof
    establishes the ceiling of 40 before applying the late inputs that
    give witness order at least 28 and the ceiling of 39.
 3. [Reduced.lean](Reduced.lean) splits the reduced range. At 33, excess
@@ -180,7 +214,7 @@ It uses the same `ContactRows` at every high count through 31.
 | Argument | Required proof or data |
 |---|---|
 | [Local](Lower.lean) | Supply [Review.Early](../review/Order67Review.lean) for private groups, prescriptions and the Round 13 catalogue, plus the density and prescribed-path local tables. |
-| [Lower 0](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md) and the remaining contact estimates through 31, including `Pay.FuelSplit`. Use common links and losses for the payment and price inequalities at 27–31. H32 needs four graph inequalities and signed price bounds. |
+| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md). Use common links and losses for the payment and price inequalities at 28–31 with both excesses at most 88. H32 needs four graph inequalities and signed price bounds. |
 | [Local28](Core.lean) | Establish [Review.Late](../review/Order67Review.lean) on completed obstructions with no admissible signing in the 33–40 range. This includes order-27 enumeration and geometry, Hall tests and histogram bounds. |
 | [At33](Reduced.lean) | Prove transport to the stated shape, then derive the simultaneous omission contradiction using witness equality. |
 | [At34](Reduced.lean) | Prove membership after trimming, the initial bare bound and realization of each applicable price step on that cell. |
@@ -210,9 +244,18 @@ of the consumer, and checks each public master theorem's axiom report against
 `propext`, `Classical.choice` and `Quot.sound`. This focused check does
 not build the entire historical project or import an open conjecture.
 
+The focused contact build uses the repository's original graph proofs.
+[check.py](check.py) lists the Mathlib imports used in place of the full
+tactic collection. It imports the common-pair lemma directly in the
+nine-position checker and copies the three-line `NearBipartite` predicate
+from `Order67Generalisation14DegreeEightProof.lean` into the temporary
+excess checker. This avoids the unrelated critical-order import chain.
+No historical source is edited. The inputs and checks require the
+repository root files as well as the `order67_lean` directory.
+
 For a faster integration check, append `--reuse /path/to/object-root`.
 This trusts prebuilt non-master project objects from the same checkout,
-including the generated price modules. It still regenerates the inputs,
+including the generated price modules and historical contact dependencies. It still regenerates the inputs,
 rebuilds the six focused prerequisites and all Lean files in this directory,
 and checks the consumer. An axiom report concerns the proof under its
 stated hypotheses. It does not discharge those hypotheses.

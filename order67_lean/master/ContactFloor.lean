@@ -8,10 +8,10 @@ variable {G : Host} {v x y z : V}
 
 /-- An outsider can be adjoined to the safe set if it creates neither
 a bare edge nor a triangle. -/
-private def fits (G : Host) (A : Set67) (x : V) : Prop :=
+def fits (G : Host) (A : Set67) (x : V) : Prop :=
   (∀ y, A y → ¬ Bare G x y) ∧ ∀ y, A y → ∀ z, A z → ¬ Tri G x y z
 
-private theorem safe_fit {A : Set67} (s : Safe G A) (f : fits G A x) :
+theorem safe_fit {A : Set67} (s : Safe G A) (f : fits G A x) :
     Safe G (fun t => t = x ∨ A t) := by
   constructor
   · rintro a (rfl|ha) b (rfl|hb) c (rfl|hc) h
@@ -29,19 +29,19 @@ private theorem safe_fit {A : Set67} (s : Safe G A) (f : fits G A x) :
     · exact f.1 _ ha ⟨G.symm h.1,fun ⟨t,p,q⟩ => h.2 ⟨t,q,p⟩⟩
     · exact s.2 _ ha _ hb h
 
-private theorem add_one {A : Set67} (off : ¬ A x) :
+theorem add_one {A : Set67} (off : ¬ A x) :
     count A < count (fun t => t = x ∨ A t) :=
   count_lt (fun _ h => .inr h) (.inl rfl) off
 
-private def repair (G : Host) (v x y : V) : Prop :=
+def repair (G : Host) (v x y : V) : Prop :=
   outsider G v x ∧ G.adj v y ∧ G.adj x y ∧ fits G (fun z => G.adj v z ∧ z ≠ y) x
 
-private noncomputable def weightAt (G : Host) (v x y : V) : Int :=
+noncomputable def weightAt (G : Host) (v x y : V) : Int :=
   keep (repair G v x y) (if Bare G x y then 2 else 1)
 
 /-- Any two distinct outsiders repaired at one anchor must be adjacent.
 Otherwise both fit after the anchor is removed. -/
-private theorem pair_adj (k : K4Free G) (cap : Cap G) (d : degree G v = 13)
+theorem pair_adj (k : K4Free G) (cap : Cap G) (d : degree G v = 13)
     (a : repair G v x y) (b : repair G v z y) (ne : x ≠ z) : G.adj x z := by
   apply Classical.byContradiction
   intro no
@@ -72,7 +72,7 @@ private theorem pair_adj (k : K4Free G) (cap : Cap G) (d : degree G v = 13)
   have : count S + 2 ≤ 13 := Nat.le_trans (Nat.succ_le_succ one) (Nat.le_trans two lim)
   omega
 
-private theorem col_bound (k : K4Free G) (cap : Cap G) (d : degree G v = 13) (y : V) :
+theorem col_bound (k : K4Free G) (cap : Cap G) (d : degree G v = 13) (y : V) :
     Exterior41.total (fun x => weightAt G v x y) ≤ keep (G.adj v y) 2 := by
   let R := fun x => repair G v x y
   by_cases edge : G.adj v y
@@ -129,10 +129,10 @@ private theorem col_bound (k : K4Free G) (cap : Cap G) (d : degree G v = 13) (y 
     omega
   · simp [weightAt,keep,repair,edge]
 
-private def central (G : Host) (v x y : V) : Prop :=
+def central (G : Host) (v x y : V) : Prop :=
   G.adj v y ∧ G.adj x y ∧ ∃ z, G.adj v z ∧ G.adj x z ∧ G.adj y z
 
-private theorem endpoints (p : G.adj v y) (q : G.adj v z) (t : Tri G x y z) :
+theorem endpoints (p : G.adj v y) (q : G.adj v z) (t : Tri G x y z) :
     central G v x y ∧ central G v x z :=
   ⟨⟨p,t.1,z,q,G.symm t.2.2,t.2.1⟩,⟨q,G.symm t.2.2,y,p,t.1,G.symm t.2.1⟩⟩
 
@@ -170,7 +170,7 @@ private theorem fails_swap (o : outsider G v x) (b : B G v x = 0)
   have eq := only_third few p q ne l ha.2 ea r hc.2 ec
   exact G.loopless _ (eq ▸ t.2.1)
 
-private theorem two_vertices {S : Set67} (a : S y) (b : S z) (ne : y ≠ z) :
+theorem two_vertices {S : Set67} (a : S y) (b : S z) (ne : y ≠ z) :
     2 ≤ count S := by
   have h := count_disjoint_le (U := S) (S := fun i => i = y) (T := fun i => i = z)
     (fun _ e => e.symm ▸ a) (fun _ e => e.symm ▸ b) (fun _ e f => ne (e.symm.trans f))
@@ -202,7 +202,7 @@ private theorem two_charges (r : repair G v x y) (s : repair G v x z) (ne : y �
   have := two_vertices (S := repair G v x) r s ne
   omega
 
-private theorem row_bound (k : K4Free G) (cap : Cap G) (d : degree G v = 13) (x : V) :
+theorem row_bound (k : K4Free G) (cap : Cap G) (d : degree G v = 13) (x : V) :
     keep (outsider G v x) 4 ≤
       keep (outsider G v x) (min 4 (cost G v x)) + Exterior41.total (weightAt G v x) := by
   have nonneg : 0 ≤ Exterior41.total (weightAt G v x) := by
