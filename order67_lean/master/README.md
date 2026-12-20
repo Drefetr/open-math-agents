@@ -10,6 +10,7 @@ import order67_lean.master.Master
 open Erdos151.Order67
 
 #check Master.upper67
+#check Master.Lower.ofSearch
 #check Master.reduced33
 #check Master.exclude33
 #check Master.reduced34
@@ -393,6 +394,26 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    39 vertices starts at 117 edges after the smaller comparisons.
    [FloorGate.lean](FloorGate.lean) derives restrictions on separations,
    minimum degrees and folds for the remaining candidates.
+   [Lower.ofSearch](FloorSearch.lean) reduces two of these searches
+   further. Its output is the same `Lower` used by the master theorem.
+
+   * At cap nine a 71-edge obstruction on 31 vertices has a vertex of
+     degree five whose neighbours have degree sum at least 23. Otherwise
+     the sum of the local bounds would give 994 ≤ 992.
+     [Deleting it](Floor31Transfer.lean) leaves 30 vertices and 66 edges.
+     The independent five must meet every independent nine. The other
+     25 vertices have 46 to 48 edges and independence number at most
+     eight. For each of the five vertices there must be an independent
+     eight missing that vertex and meeting the neighbourhoods of all four
+     others.
+   * At cap ten and 117 edges on 39 vertices, [FloorTen.lean](FloorTen.lean)
+     restricts the degrees to five, six and seven. The counts at five
+     and seven are equal. Six or seven vertices of degree five would
+     force a [complete bipartite graph](FloorBip.lean) with a side of
+     size three. [Deleting that side and its neighbours](Floor39Side.lean)
+     contradicts the cap-seven comparison. Each of the two counts is
+     therefore zero or between eight and thirteen.
+
    After the exclusion through 32, [LateFinal.lean](LateFinal.lean) and
    [LateRegionTests.lean](LateRegionTests.lean) use the late tests to give
    witness order at least 28 and a ceiling of 39 highs.

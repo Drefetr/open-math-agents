@@ -373,6 +373,16 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Sparse.four_adj
 #print axioms Erdos151.Order67.Master.Sparse.intact
 #print axioms Erdos151.Order67.Master.Sparse.order29
+#print axioms Erdos151.Order67.Master.Sparse.five_pivot
+#print axioms Erdos151.Order67.Master.Sparse.transfer31
+#print axioms Erdos151.Order67.Master.Sparse.avoid
+#print axioms Erdos151.Order67.Master.Sparse.floor31_iff
+#print axioms Erdos151.Order67.Master.Sparse.avoid_four
+#print axioms Erdos151.Order67.Master.Sparse.private_nine
+#print axioms Erdos151.Order67.Master.Sparse.improved117
+#print axioms Erdos151.Order67.Master.Sparse.excluded_ten39
+#print axioms Erdos151.Order67.Master.Sparse.small_side
+#print axioms Erdos151.Order67.Master.Sparse.small_side117
 #print axioms Erdos151.Order67.Master.Sparse.Split.swap
 #print axioms Erdos151.Order67.Master.Sparse.Split.add
 #print axioms Erdos151.Order67.Master.Sparse.Split.sum
@@ -415,6 +425,9 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Sparse.path_from_pair
 #print axioms Erdos151.Order67.Master.Sparse.pair_demand
 #print axioms Erdos151.Order67.Master.Sparse.force_pentagon
+#print axioms Erdos151.Order67.Master.Sparse.remove_bound
+#print axioms Erdos151.Order67.Master.Sparse.avoid_five
+#print axioms Erdos151.Order67.Master.Lower.ofSearch
 #print axioms Erdos151.Order67.Master.pair_valid
 #print axioms Erdos151.Order67.Master.overlap_valid
 #print axioms Erdos151.Order67.Master.exclude_window
@@ -426,6 +439,10 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Sparse.side_bound
 #print axioms Erdos151.Order67.Master.Sparse.exception
 #print axioms Erdos151.Order67.Master.Sparse.separation
+#print axioms Erdos151.Order67.Master.Sparse.four117
+#print axioms Erdos151.Order67.Master.Sparse.five117
+#print axioms Erdos151.Order67.Master.Sparse.shape117
+#print axioms Erdos151.Order67.Master.Sparse.least_fives117
 #print axioms Erdos151.Order67.Master.Sparse.local29
 #print axioms Erdos151.Order67.Master.Sparse.split29
 #print axioms Erdos151.Order67.Master.Sparse.local_split

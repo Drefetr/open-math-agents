@@ -1,4 +1,5 @@
 import order67_lean.master.Endpoint
+import order67_lean.master.FloorSearch
 import order67_lean.master.Circulant
 import order67_lean.threshold.Threshold
 import order67_lean.endpoint25.Bridge
