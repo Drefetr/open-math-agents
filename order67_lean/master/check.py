@@ -118,7 +118,7 @@ def sources(gen):
                 visit(dep)
                 children.append(dep)
             else:
-                require(dep in {"Init", "Lean.Elab.Tactic.Omega", "RootedSpokeExtension",
+                require(dep in {"Init", "Batteries.Tactic.OpenPrivate", "Lean.Elab.Tactic.Omega", "RootedSpokeExtension",
                                 "Order67BareEdges", "Order67Reduction",
                                 "ResidualComparison"} or dep.startswith("Mathlib."),
                         f"Unexpected dependency {dep}")
