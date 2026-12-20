@@ -62,6 +62,19 @@ theorem reduced33 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloor
   exact Nat.lt_of_not_ge fun hi =>
     through32 a nine ten ⟨b,stop,done,lo,hi⟩
 
+/-- After the local order-28 tests, the completed obstruction has at least
+34 highs. No cell membership or terminal ledger assumption is used here. -/
+theorem reduced34 (a : Local) (l : Lower) (late : Local28 a)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 34 ≤ Reduction.highCount G := by
+  have lo := reduced33 a l.nine l.ten b stop done
+  obtain ⟨⟨_,data⟩,floor,hall,hist⟩ := chartInputs a.early a.paths late.ledger.bound
+    (Region14.fromTests late.census late.pairs G) b.free b.cap
+  have fl : WitnessCore.OrderFloor G 28 :=
+    fun _ w => order28 b.free b.cap done lo data floor hall hist w
+  have f := facts a b (fun Q w => Nat.le_trans (by decide : 27 ≤ 28) (fl Q w))
+  have ne : Reduction.highCount G ≠ 33 := exclude33 a l f stop done fl
+  omega
+
 theorem lower32 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     (b : Bad G) (stop : NoSigning G) (done : Complete G) : 32 ≤ Reduction.highCount G :=
   Nat.le_trans (by decide : 32 ≤ 33) (reduced33 a nine ten b stop done)

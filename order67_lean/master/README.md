@@ -2,7 +2,7 @@
 
 [Master.lean](Master.lean) proves the **conditional** order-67 instance of
 `erdos_151.variants.cliqueFree_four`. The Ramsey upper bound is proved.
-Six groups of hypotheses remain open. They are listed below.
+Five groups of hypotheses remain open. They are listed below.
 The result makes no claim about other orders.
 
 ```lean
@@ -11,6 +11,8 @@ open Erdos151.Order67
 
 #check Master.upper67
 #check Master.reduced33
+#check Master.exclude33
+#check Master.reduced34
 #check Master.reach33
 #check Master.small_cut_bounds
 #check Master.pure_mass
@@ -25,8 +27,8 @@ open Erdos151.Order67
 #print axioms Master.master67
 ```
 
-The [consumer](Consumer.lean) checks the six-argument application
-`master67 catalogues lower local28 h33 h34 h35to39` and both variants
+The [consumer](Consumer.lean) checks the five-argument application
+`master67 catalogues lower local28 h34 h35to39` and both variants
 with a separate endpoint. Each application must have the following type.
 
 ```lean
@@ -192,7 +194,7 @@ extensions to a partial signing. [CrossOdd.lean](CrossOdd.lean) handles
 the odd-cycle case. [Exclude32.lean](Exclude32.lean) applies the last
 price to the resulting set of possible exterior vertices.
 
-### The remaining levels at 33 highs
+### Excluding 33 highs
 
 Assume also the order floor of 28. [Upper33.lean](Upper33.lean)
 uses ten price tests to bring the induced excess down to 20.
@@ -211,6 +213,9 @@ The first branch of `Window33` has thirteen possible triples.
 For all thirteen triples [CutBounds.lean](CutBounds.lean) shows that
 the marked crossing count is between eight and q. With at most seven
 crossing marks there would be at most one inactive low.
+[ThinWidth.lean](ThinWidth.lean) bounds the comparison width using actual
+exterior incidences. [Thin33.lean](Thin33.lean) checks a single price for
+all thirteen triples and proves the contradiction.
 
 In the other branch, e = 18 and q ≤ 4, or e = 20 and q ≤ 1.
 [PureCut.lean](PureCut.lean) shows that all 33 exterior vertices are
@@ -226,6 +231,20 @@ closed high neighbourhood meeting the active set. At excess 18,
 remaining edges minus triangles, where r counts active neighbours of
 the root. Each active vertex pays the integer part of its slack divided
 by 312. The slack identity bounds the combined cost.
+
+[PriceRoot33.lean](PriceRoot33.lean) bounds the width between 1341 and
+1452. For excess 18 the width is 2 modulo 4. For excess 20 it is divisible
+by 4. [PureChecks.lean](PureChecks.lean) covers both progressions with
+26 interval certificates. Each certificate prices vertices by bare degree,
+number of high bare neighbours and degree. [PurePrices.lean](PurePrices.lean)
+checks that the two charges at the ends of every possible bare edge sum
+to at most zero. Summing the vertex inequalities would give a strictly
+positive total. [PureExclude.lean](PureExclude.lean) uses this contradiction
+at both excess levels, with the omission savings needed only at 18.
+
+[Exclude33.lean](Exclude33.lean) combines the two branches. The resulting
+[reduced34](Endpoint.lean) uses the local tests, comparison floors and
+order-28 inputs. It needs no hypothesis about the H34 prices or later ledger.
 
 ## Deriving the contact estimates
 
@@ -280,9 +299,15 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    inference that the original graph already had 33 highs.
 2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
    cap-nine order-35 premise. The nine remaining floors suffice at both
-   26 and 32. [FloorSeeds.lean](FloorSeeds.lean) narrows these to 24
+   26 and 32. [FloorSeeds.lean](FloorSeeds.lean) narrows these to 22
    order and edge-count pairs. [FloorWindow.lean](FloorWindow.lean)
    supplies degree, neighbourhood and overlap constraints on each pair.
+   [Floor29.lean](Floor29.lean) proves at least 57 edges at order 29
+   with independence cap nine. [FloorEight.lean](FloorEight.lean) proves
+   at least 81 edges at order 30 with cap eight. The cap-ten search on
+   39 vertices starts at 117 edges after the smaller comparisons.
+   [FloorGate.lean](FloorGate.lean) derives restrictions on separations,
+   minimum degrees and folds for the remaining candidates.
    After the exclusion through 32, [LateFinal.lean](LateFinal.lean) and
    [LateRegionTests.lean](LateRegionTests.lean) use the late tests to give
    witness order at least 28 and a ceiling of 39 highs.
@@ -336,7 +361,6 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [At33](Reduced.lean) | Eliminate the thirteen triples, prove excess 18 and 413–415 ambient edges in the pure branch, and prove the price contradiction with the derived omission rows. |
 | [At34](Reduced.lean) | Prove membership after trimming, exclude the case of 32 active vertices with one inactive low of marked degree five and all other exterior vertices pure, and realize the applicable price steps at active order 33. |
 | [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
 

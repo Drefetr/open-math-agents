@@ -1,4 +1,5 @@
-import order67_lean.master.FloorWindow
+import order67_lean.master.FloorGate
+import order67_lean.master.FloorEight
 
 /-! The remaining Ramsey searches have a finite edge interval and a
 degree bound depending on the exact edge count. Orders are taken in
@@ -6,6 +7,14 @@ increasing order so each erasure uses a smaller comparison already
 proved. In the cap-ten cases all cap-nine floors have been obtained. -/
 namespace Erdos151.Order67.Master
 open Reduction Exterior41 ComparisonFloors Weighted27.Ramsey
+
+/-- A strict improvement on the scalar cap-eight row at 30 vertices. -/
+def pairRow : List Nat :=
+  [0,0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,8,11,14,17,20,25,30,35,40,46,52,58,65,72,81,
+   89,98,108,118,129,140,222]
+
+theorem pair_valid : Valid 8 pairRow :=
+  replaceFloor validCore8 Sparse.floor8_30 (by decide +kernel)
 
 /-- The cap-nine row needed by the three overlap cases. All entries
 above 34 in this update follow by one-vertex erasure. -/
@@ -34,15 +43,15 @@ def ExcludeWindow (s n lo top before : Nat) (row next : List Nat) : Prop :=
 /-- In order, the arguments after the cap and order are the minimum
 and maximum edge counts and the previous order's lower bound. -/
 structure FloorSeeds : Prop where
-  n29 : ExcludeWindow 9 29 56 57 51 core8 core7
-  n30 : ExcludeWindow 9 30 63 65 58 core8 core7
-  n31 : ExcludeWindow 9 31 71 71 66 core8 core7
-  n32 : ExcludeWindow 9 32 77 78 72 core8 core7
-  n33 : ExcludeWindow 9 33 85 89 79 core8 core7
-  n34 : ExcludeWindow 9 34 96 98 90 core8 core7
-  n37 : ExcludeWindow 10 37 99 100 92 overlapRow core8
-  n38 : ExcludeWindow 10 38 107 109 101 overlapRow core8
-  n39 : ExcludeWindow 10 39 116 118 110 overlapRow core8
+  n29 : Sparse.ExcludeCandidates 9 29 57 57 51 pairRow core7
+  n30 : Sparse.ExcludeCandidates 9 30 63 65 58 pairRow core7
+  n31 : Sparse.ExcludeCandidates 9 31 71 71 66 pairRow core7
+  n32 : Sparse.ExcludeCandidates 9 32 77 78 72 pairRow core7
+  n33 : Sparse.ExcludeCandidates 9 33 85 89 79 pairRow core7
+  n34 : Sparse.ExcludeCandidates 9 34 96 98 90 pairRow core7
+  n37 : Sparse.ExcludeCandidates 10 37 99 100 92 overlapRow pairRow
+  n38 : Sparse.ExcludeCandidates 10 38 107 109 101 overlapRow pairRow
+  n39 : Sparse.ExcludeCandidates 10 39 117 118 110 overlapRow pairRow
 
 theorem exclude_window {row next : List Nat} {s n lo top before : Nat}
     (h : ExcludeWindow (s+2) n lo top before row next) (r : Valid (s+1) row)
@@ -60,16 +69,52 @@ theorem exclude_window {row next : List Nat} {s n lo top before : Nat}
   exact h H P m (by omega) (by omega)
     (floor_window core sz eq old r p (by omega) checks.1 checks.2)
 
+theorem sparse_floor {row next : List Nat} {s n lo top before : Nat}
+    (h : Sparse.ExcludeCandidates (s+2) n lo top before row next) (r : Valid (s+1) row)
+    (p : Valid s next) (old : Floor (s+2) (n-1) before) (base : Floor (s+2) n lo)
+    (checks : LowTest 67 row n top = true ∧ LowTest 67 next (n-3) (top-4) = true ∧
+      Sparse.gate (s+1) n lo top before row = true) :
+    Floor (s+2) n (top+1) :=
+  exclude_window (fun _ _ _ l u w => Sparse.gate_closed checks.2.2 r h w l u)
+    r p old base ⟨checks.1,checks.2.1⟩
+
+/-- No external catalogue enters the 57-edge floor at order 29. -/
+theorem floor29_57 : Floor 9 29 57 :=
+  exclude_window (next := core7) (lo := 56)
+    (fun _ _ m l u h => by
+      have : m = 56 := by omega
+      subst m
+      exact Sparse.order29 h)
+    validCore8 validCore7 (validCore9 28) (validCore9 29) (by decide +kernel)
+
+/-- A 116-edge graph at order 39 would have only two units
+of degree deficit. This uses only the two previous comparisons. -/
+theorem floor39_117 (nine : Selection32.Nine34) (prev : Floor 10 38 110) :
+    Floor 10 39 117 :=
+  exclude_window (next := pairRow) (lo := 116)
+    (fun _ _ m l u h => by
+      have : m = 116 := by omega
+      subst m
+      apply Sparse.order39 _ h
+      intro d lo hi
+      have t : d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 := by omega
+      rcases t with rfl|rfl|rfl|rfl <;> decide +kernel)
+    (overlap_valid nine) pair_valid prev
+      (eraseStep prev (by decide) (by decide)) (by decide +kernel)
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
 theorem floor_nine (h : FloorSeeds) : Selection32.Nine34 := by
-  have a := exclude_window h.n29 validCore8 validCore7 (validCore9 28) (validCore9 29)
+  have a := sparse_floor h.n29 pair_valid validCore7 (validCore9 28) floor29_57
     (by decide +kernel)
-  have b := exclude_window h.n30 validCore8 validCore7 a (validCore9 30) (by decide +kernel)
-  have c := exclude_window h.n31 validCore8 validCore7 b
+  have b := sparse_floor h.n30 pair_valid validCore7 a (validCore9 30) (by decide +kernel)
+  have c := sparse_floor h.n31 pair_valid validCore7 b
     (eraseStep b (by decide) (by decide)) (by decide +kernel)
-  have d := exclude_window h.n32 validCore8 validCore7 c (validCore9 32) (by decide +kernel)
-  have e := exclude_window h.n33 validCore8 validCore7 d
+  have d := sparse_floor h.n32 pair_valid validCore7 c (validCore9 32) (by decide +kernel)
+  have e := sparse_floor h.n33 pair_valid validCore7 d
     (eraseStep d (by decide) (by decide)) (by decide +kernel)
-  have f := exclude_window h.n34 validCore8 validCore7 e
+  have f := sparse_floor h.n34 pair_valid validCore7 e
     (eraseStep e (by decide) (by decide)) (by decide +kernel)
   exact ⟨a,b,c,d,e,f⟩
 
@@ -82,10 +127,10 @@ theorem comparisonSeeds (h : FloorSeeds) : Selection32.Nine34 ∧ Ten := by
     step (a := 5) (c := 72) limitCore9 r (by decide +kernel)
   have y : Floor 10 38 107 :=
     step (a := 4) (c := 84) limitCore9 r (by decide +kernel)
-  have a := exclude_window h.n37 r validCore8 old x (by decide +kernel)
-  have b := exclude_window h.n38 r validCore8 a y (by decide +kernel)
-  have c := exclude_window h.n39 r validCore8 b
-    (eraseStep b (by decide) (by decide)) (by decide +kernel)
+  have a := sparse_floor h.n37 r pair_valid old x (by decide +kernel)
+  have b := sparse_floor h.n38 r pair_valid a y (by decide +kernel)
+  have c := sparse_floor h.n39 r pair_valid b
+    (floor39_117 nine b) (by decide +kernel)
   exact ⟨nine,a,b,c⟩
 
 end Erdos151.Order67.Master
