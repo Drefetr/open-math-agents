@@ -89,6 +89,20 @@ theorem reduced35 (a : Local) (l : Lower) (late : Local28 a)
   have ne34 : Reduction.highCount G ≠ 34 := exclude34 a l f stop done fl
   omega
 
+/-- The three count exclusions use no terminal table assumptions. -/
+theorem reduced36 (a : Local) (l : Lower) (late : Local28 a)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) : 36 ≤ Reduction.highCount G := by
+  have lo := reduced33 a l.nine l.ten b stop done
+  obtain ⟨⟨_,data⟩,floor,hall,hist⟩ := chartInputs a.early a.paths late.ledger.bound
+    (Region14.fromTests late.census late.pairs G) b.free b.cap
+  have fl : WitnessCore.OrderFloor G 28 :=
+    fun _ w => order28 b.free b.cap done lo data floor hall hist w
+  have f := facts a b (fun Q w => Nat.le_trans (by decide : 27 ≤ 28) (fl Q w))
+  have ne : Reduction.highCount G ≠ 33 := exclude33 a l f stop done fl
+  have ne34 : Reduction.highCount G ≠ 34 := exclude34 a l f stop done fl
+  have ne35 : Reduction.highCount G ≠ 35 := exclude35 a l f stop done fl
+  omega
+
 theorem lower32 (a : Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     (b : Bad G) (stop : NoSigning G) (done : Complete G) : 32 ≤ Reduction.highCount G :=
   Nat.le_trans (by decide : 32 ≤ 33) (reduced33 a nine ten b stop done)

@@ -1,10 +1,4 @@
-import order67_lean.master.Order32
-import order67_lean.master.Tight35
-import order67_lean.master.Many35
-import order67_lean.master.PeelTuran35
-import order67_lean.master.Crossing35
-import order67_lean.master.PureRange35
-import order67_lean.master.LastWidth35
+import order67_lean.master.TripleRange35
 import order67_lean.master.Master
 
 /-! Check the order-67 statement independently of the proof body. -/
@@ -20,8 +14,12 @@ example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.T
 
 example (a : Master.Local) (l : Master.Lower) (late : Master.Local28 a)
     {G : Exterior41.Host} (b : Master.Bad G) (stop : Reduction.NoSigning G)
-    (done : Reduction.Complete G) : 35 ≤ Reduction.highCount G :=
-  Master.reduced35 a l late b stop done
+    (done : Reduction.Complete G) : 36 ≤ Reduction.highCount G :=
+  Master.reduced36 a l late b stop done
+
+example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
+    (w : Reduction.Witness G Q) (n : Exterior41.order Q = 32) : 139 ≤ Exterior41.edges Q :=
+  Master.order32_edges a f w n
 
 example {G : Exterior41.Host} (k : Reduction.K4Free G) (c : Reduction.Cap G)
     (stop : Reduction.NoSigning G) (done : Reduction.Complete G)
@@ -36,24 +34,24 @@ example : Master.maskSearch 0 2 1 3 = false := by decide +kernel
 example : Master.maskSearch Master.differences 0 13 Master.candidates = false := by decide +kernel
 
 example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h35to39 : Master.Terminal) :
+    (h36to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67 catalogues original local28 h35to39
+  Master.master67 catalogues original local28 h36to39
 
 example (endpoint : Master.ReducedEndpoint)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h35to39 : Master.Terminal) :
+    (h36to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_reduced endpoint catalogues original local28 h35to39
+  Master.master67_of_reduced endpoint catalogues original local28 h36to39
 
 example (endpoint : Endpoint25.Safe25)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h35to39 : Master.Terminal) :
+    (h36to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_safe25 endpoint catalogues original local28 h35to39
+  Master.master67_of_safe25 endpoint catalogues original local28 h36to39
 
 #print axioms Erdos151.Order67.Master.across_of_test
 #print axioms Erdos151.Order67.Master.acrossGrid_sound
@@ -102,12 +100,15 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Busy35.many_shared
 #print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.low_bill
 #print axioms Erdos151.Order67.Master.busy_degree35
+#print axioms Erdos151.Order67.Master.no_more_double35
+#print axioms Erdos151.Order67.Master.all_users35
 #print axioms Erdos151.Order67.Master.Busy35.first_hit
 #print axioms Erdos151.Order67.Master.Busy35.contacts
 #print axioms Erdos151.Order67.Master.Busy35.link_count
 #print axioms Erdos151.Order67.Master.Busy35.anchor_pay
 #print axioms Erdos151.Order67.Master.Busy35.shared_pay
 #print axioms Erdos151.Order67.Master.busy_links35
+#print axioms Erdos151.Order67.Master.nonusers35
 #print axioms Erdos151.Order67.Master.busy_point35
 #print axioms Erdos151.Order67.Master.Spend35.busy_exclude35
 #print axioms Erdos151.Order67.Master.Spend35.busy_range35
@@ -328,6 +329,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.reduced33
 #print axioms Erdos151.Order67.Master.reduced34
 #print axioms Erdos151.Order67.Master.reduced35
+#print axioms Erdos151.Order67.Master.reduced36
 #print axioms Erdos151.Order67.Master.lower32
 #print axioms Erdos151.Order67.Master.lower31
 #print axioms Erdos151.Order67.Master.lower30
@@ -360,6 +362,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.clean32_test
 #print axioms Erdos151.Order67.Master.exclude32
 #print axioms Erdos151.Order67.Master.exclude33
+#print axioms Erdos151.Order67.Master.exclude35
 #print axioms Erdos151.Order67.Master.zero10
 #print axioms Erdos151.Order67.Master.family_size
 #print axioms Erdos151.Order67.Master.family_contact
@@ -2443,6 +2446,10 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.root_nonneg
 #print axioms Erdos151.Order67.Master.Spend35.exterior_of_zero
 #print axioms Erdos151.Order67.Master.Spend35.root_zero
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.Rounded.rounded
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.Rounded.charge1378
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.Rounded.exclude
+#print axioms Erdos151.Order67.Master.Spend35.rounded_range35
 #print axioms Erdos151.Order67.Master.ElevenLP.split
 #print axioms Erdos151.Order67.Master.ElevenLP.split_degree
 #print axioms Erdos151.Order67.Master.ElevenLP.permitted
@@ -2678,6 +2685,15 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.triangle_point35
 #print axioms Erdos151.Order67.Master.triangle_supply_total35
 #print axioms Erdos151.Order67.Master.triangle_supply35
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.chargePair
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.chargeTriple
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.allAssess
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.pair_exclude
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.all_bill
+#print axioms Erdos151.Order67.Master.Spend35.triple_range35
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.triple_price
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.triple_rows
+#print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.triple_exclude
 #print axioms Erdos151.Order67.Master.removal_loss
 #print axioms Erdos151.Order67.Master.centre_drop
 #print axioms Erdos151.Order67.Master.price29_mono

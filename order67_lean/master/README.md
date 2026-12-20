@@ -25,6 +25,9 @@ open Erdos151.Order67
 #check Master.noPure34
 #check Master.exclude34
 #check Master.reduced35
+#check Master.order32_edges
+#check Master.exclude35
+#check Master.reduced36
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -35,7 +38,7 @@ open Erdos151.Order67
 ```
 
 The [consumer](Consumer.lean) checks the four-argument application
-`master67 catalogues lower local28 h35to39` and both variants
+`master67 catalogues lower local28 h36to39` and both variants
 with a separate endpoint. Each application must have the following type.
 
 ```lean
@@ -332,6 +335,83 @@ without a hypothesis about the removal steps of the 140-cell table.
 [Endpoint.lean](Endpoint.lean) proves `reduced35` from `Local`, `Lower`
 and `Local28` on a completed obstruction. Neither uses `Terminal`.
 
+## Exclusion at 35 highs
+
+[Exclude35.lean](Exclude35.lean) proves `exclude35` using the same inputs
+as `exclude34`. A completed obstruction with no signing and the local
+inputs therefore has at least 36 highs by [reduced36](Endpoint.lean).
+This step uses no coverage or removal premise from the H35 table.
+
+### The order-32 witness
+
+[Order32.lean](Order32.lean) proves that a witness on 32 positions has
+at least 139 edges. If it had at most 138, its excess would be at most
+20. The prescribed-path estimate would then require
+$64\cdot32 \le 102\cdot20$, which fails by eight. To apply that estimate,
+[Path32.lean](Path32.lean) rules out each path core omitting a light
+neighbour. The two-position case needs the sharper endpoint gain
+in [EndpointGain.lean](EndpointGain.lean). At eleven omissions
+[Eleven24.lean](Eleven24.lean) proves a loss of at least 24 using
+the light and heavy degrees inside the omitted set. Deleting the centre
+from a twelve-position omitted set costs at most two of those units.
+[SharpDrop.lean](SharpDrop.lean) combines the remaining sizes.
+When the active set has size 32, the existing small-excess spanning
+lemma transfers the floor of 22 to the induced excess.
+
+### Crossing edges
+
+[Tight35.lean](Tight35.lean) gives $D \le 57$ and $e \le 52$, with
+$e \le 32$ for at least eight crossing marks. At excess 42,
+[ShortPayment35.lean](ShortPayment35.lean) averages the weighted cost
+before rounding and uses the active order to bound the number of live
+deletions. In the large-crossing case [Many35.lean](Many35.lean)
+gives $e \le 22$ and $a+D \le 59$. The order-32 floor and $e+c\le D$
+then rule out $a=32$. [FrontExclude35.lean](FrontExclude35.lean)
+handles the smaller orders using the exposed vertices and the peeling
+bounds. For $c\le7$, [Crossing35.lean](Crossing35.lean) excludes both
+positive-cut possibilities, leaving $c=0$ and $a=32$.
+
+### The final widths
+
+All 35 highs are now pure. [PureRange35.lean](PureRange35.lean),
+the width residue and the order-32 floor leave four widths at $e=22$
+and one at $e=24$. [BusyRange35.lean](BusyRange35.lean) removes
+1370 at 22 and 1376 at 24. Thus $W$ is 1374, 1378 or 1382 and $e=22$.
+The inequality $17(W-e)+58D\le24412$ gives $D-e\le2$. In this case
+[TriangleSlack35.lean](TriangleSlack35.lean) identifies the marked
+graph itself as a minimal witness.
+
+Fix a pure twelve and let $F$ be its neighbourhood. A zero is an
+outsider with no bare edge into $F$. A single has exactly one, to
+its anchor. Count by $k$ the high anchors with two low singles.
+[SparseRange35.lean](SparseRange35.lean) forces a twelve with three
+zeros and $k\ge7$. Unless $W=1378$ it forces one with $k\ge8$.
+
+The three zeros form a triangle. Each pair of singles has to block
+all three zeros, so at least one of the two singles blocks two of
+them. [BusyLinks35.lean](BusyLinks35.lean) proves
+$9+5k\le\sum_v(L_v+R_v)$ over this triangle, where $L_v$ counts
+edges of the marked link and $R_v$ counts bare contacts to lows.
+For $k\ge8$, each zero has at most one high neighbour, and their
+ambient degrees sum to at least 37. [EightDouble35.lean](EightDouble35.lean)
+uses [17 possible profiles per vertex](EightDoubleTable35.lean).
+The physical bounds and the lower bound of 49 on the link and
+contact sum force triangle slack greater than the entire budget of
+9208. This proves that eight double groups are impossible.
+
+There are two checked ways to force eight groups at 1378.
+The main proof uses [RoundRange35.lean](RoundRange35.lean).
+Sum $d+b$ over the neighbours of the pure root and subtract the
+degree deficits of its low neighbours. For root bare degree and
+high contact count $(11,8)$, $(12,8)$ and $(12,9)$, the integral
+upper bounds are respectively 238, 261 and 262.
+[RoundBounds35.lean](RoundBounds35.lean) derives them from the
+comparison slopes and clipping inequality. The alternate proof in
+[TripleRange35.lean](TripleRange35.lean) splits on whether at least
+two actives have at most one high contact. It counts the anchor
+slots unavailable to singles at a three-zero root. The consumer
+checks both derivations.
+
 ## Deriving the contact estimates
 
 [Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
@@ -423,16 +503,17 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    exclude the graph. The earlier comparison bounds remain available
    separately. [Width34.lean](Width34.lean) proves the rounded width bound
    and [Initial34.lean](Initial34.lean) gives at most 25 internal bare
-   edges for the retained cells.
-4. For 35–39, [History.lean](History.lean) constructs a legal greedy
+   edges for the retained cells. At 35 the link and neighbourhood
+   arguments above eliminate the last possible width.
+4. For 36–39, [History.lean](History.lean) constructs a legal greedy
    deletion sequence of length `j`, maximizing current degree plus bare
    degree among live vertices. It proves `1 ≤ j`, `j + 27 ≤ a` and
    `18 + 8*(j - 1) ≤ E`. The proof allows critical edges between surviving
    vertices to disappear. `realize` identifies the exact graph coordinates
    and proves `18 ≤ E ≤ e ≤ D` and `D = e + c + u`, with union excess
    `E`, induced excess `e`, active debt `D`, marked crossing count `c`
-   and active degree shortfall `u`. The five checked ledgers comprise
-   9,734 keys and 88,877 key–X pairs. H40 is already excluded.
+   and active degree shortfall `u`. The four remaining ledgers comprise
+   9,155 keys and 85,737 key–X pairs. H40 is already excluded.
 5. `coreReduced` and `noObstruction` combine these cases. For a colourable marked graph,
    the comparison yields a safe set of size `H 67` directly. Otherwise,
    exclusion of a capped obstruction gives a safe set of size at least 14.
@@ -458,7 +539,7 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
+| [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the four remaining slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field
 should be applied at its consumer so the corresponding hypothesis can be
