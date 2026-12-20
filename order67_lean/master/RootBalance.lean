@@ -85,4 +85,3 @@ theorem root_nonneg (k : K4Free G) (cap : Cap G) (done : Complete G)
   by_cases q : 6 ≤ bareDegree G v <;> simp [q]
 
 end Erdos151.Order67.Master
-

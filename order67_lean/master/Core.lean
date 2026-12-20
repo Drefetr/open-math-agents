@@ -18,12 +18,21 @@ theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done
   have lo := r.low
   by_cases eq : Reduction.highCount F = 33
   · rcases reach33 r.facts stop done eq a.paths r.order28 l.nine l.ten with thin|pure
-    · exact h33.thin G F r eq thin
+    · apply h33.thin G F r eq thin
+      · apply Int.le_of_not_gt
+        intro few
+        have := small_cut_bounds r.facts.free r.facts.cap stop done (by omega)
+        unfold remaining33 at thin
+        omega
+      have := crossing_identity r.facts.free
+      have := full_le_debt r.facts.free r.facts.cap
+      omega
     obtain ⟨tight,lower,upper⟩ := h33.transport G F r eq pure
     have level := pure.levels
     unfold quiet33 at level
     have := internal_le_debt r.facts.free r.facts.cap
     have shape : Shape33 F := ⟨pure.size,tight,pure.noCross,by omega,by omega,
+      pure_floor33 r.facts.free r.facts.cap stop pure tight lower,
       pure_edges r.facts.free pure tight lower upper⟩
     have only : ∀ Q, Witness F Q → Q = J F := fun _ w => exhaust r.facts tight w
     obtain ⟨Q,w⟩ := noncolourable_iff_witness.mp r.facts.bad

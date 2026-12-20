@@ -59,4 +59,3 @@ theorem force_choice (k : K4Free G) (nine : NineRemoval G)
   omega
 
 end Erdos151.Order67.Master
-

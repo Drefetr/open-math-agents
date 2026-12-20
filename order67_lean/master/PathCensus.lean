@@ -90,4 +90,3 @@ theorem certify (k4 : K4Free L) (bound : d ≤ 6) (row : Profile L d) (mark : Bo
   · exact checked e k4 sm checked16
 
 end Erdos151.Order67.Master.Heads
-

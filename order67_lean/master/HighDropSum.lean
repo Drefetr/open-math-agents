@@ -207,4 +207,3 @@ theorem high_sum_pure (k : K4Free G) (cap : Cap G) (done : Complete G) {H : Nat}
   omega
 
 end Erdos151.Order67.Master
-

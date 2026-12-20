@@ -12,6 +12,8 @@ open Erdos151.Order67
 #check Master.upper67
 #check Master.reduced33
 #check Master.reach33
+#check Master.small_cut_bounds
+#check Master.pure_mass
 #check Master.privateChecks
 #check Master.cell_width
 #check Master.lower30
@@ -206,9 +208,16 @@ The first branch of `Window33` has thirteen possible triples.
 | 20 | 29 | 8–9 |
 | 20 | 30 | 8 |
 
+For all thirteen triples [CutBounds.lean](CutBounds.lean) shows that
+the marked crossing count is between eight and q. With at most seven
+crossing marks there would be at most one inactive low.
+
 In the other branch, e = 18 and q ≤ 4, or e = 20 and q ≤ 1.
 [PureCut.lean](PureCut.lean) shows that all 33 exterior vertices are
 pure highs. The active order is 34 and every mark is internal.
+At e = 18, [the degree sum](CutBounds.lean) shows that at least 413
+ambient edges would force pure excess X ≥ 69 + D ≥ 87, where D is
+the active debt.
 [Omit.lean](Omit.lean) proves simultaneous savings for each of the
 thresholds 1, 3, 6 and 9 on edges minus triangles.
 [OmitRoot.lean](OmitRoot.lean) applies the savings after deleting each
@@ -328,7 +337,7 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
 | [At33](Reduced.lean) | Eliminate the thirteen triples, prove excess 18 and 413–415 ambient edges in the pure branch, and prove the price contradiction with the derived omission rows. |
-| [At34](Reduced.lean) | Prove membership after trimming and realization of the applicable price steps. |
+| [At34](Reduced.lean) | Prove membership after trimming, exclude the case of 32 active vertices with one inactive low of marked degree five and all other exterior vertices pure, and realize the applicable price steps at active order 33. |
 | [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field

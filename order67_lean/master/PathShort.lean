@@ -98,4 +98,3 @@ theorem rankOfShort {G : Host} (k : K4Free G) (cap : Cap G) (census : PathRank.C
       (fun _ eq S sub small => lightLink cov eq S sub small) (by change (count (omitted Q H) : Int) = 11 at eq11; omega))
 
 end Erdos151.Order67.Master
-

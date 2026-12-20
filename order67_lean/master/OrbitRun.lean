@@ -155,4 +155,3 @@ theorem ten_branch_screens {Q : Host} (k : K4Free Q) (mini : Minimal Q) :
     BranchScreens Q := orbit_screens (ten_orbit_screens k mini)
 
 end Erdos151.Order67.Master
-

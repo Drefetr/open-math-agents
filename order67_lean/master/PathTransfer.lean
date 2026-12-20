@@ -217,4 +217,3 @@ theorem extension_rank (p : PathCore Q H v x y z) (k : K4Free Q)
   omega
 
 end Erdos151.Order67.Master
-

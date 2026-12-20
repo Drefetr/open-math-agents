@@ -81,4 +81,3 @@ theorem forced_sum (k : K4Free G) (nine : NineRemoval G) (P : Set67) :
   simp [keep,hy]
 
 end Erdos151.Order67.Master
-

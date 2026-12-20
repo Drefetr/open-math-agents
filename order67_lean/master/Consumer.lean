@@ -11,6 +11,12 @@ example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.T
     (done : Reduction.Complete G) : 33 ≤ Reduction.highCount G :=
   Master.reduced33 a nine ten b stop done
 
+example {G : Exterior41.Host} (k : Reduction.K4Free G) (c : Reduction.Cap G)
+    (stop : Reduction.NoSigning G) (done : Reduction.Complete G)
+    (few : LowerPrices.crossing G ≤ 7) : 66 ≤ Reduction.supportSize G + Reduction.highCount G := by
+  have := Master.small_cut_bounds k c stop done few
+  omega
+
 -- An adjacent pair is covered by one slot. With no forbidden differences
 -- the same two vertices require two slots, even at positive search depth.
 example : Master.maskSearch 2 0 1 3 = true := by decide +kernel
@@ -194,6 +200,11 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.flip_pair
 #print axioms Erdos151.Order67.Master.cross_colour
 #print axioms Erdos151.Order67.Master.outside_empty
+#print axioms Erdos151.Order67.Master.exterior_mass
+#print axioms Erdos151.Order67.Master.inactive_exposed
+#print axioms Erdos151.Order67.Master.small_cut_bounds
+#print axioms Erdos151.Order67.Master.pure_mass
+#print axioms Erdos151.Order67.Master.pure_floor33
 #print axioms Erdos151.Order67.Master.debt_root
 #print axioms Erdos151.Order67.Master.debt_step
 #print axioms Erdos151.Order67.Master.debtGrid_sound
