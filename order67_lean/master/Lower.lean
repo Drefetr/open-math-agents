@@ -1,6 +1,7 @@
 import order67_lean.review.Order67Review
 import order67_lean.lowerwave.WaveCheck
 import order67_lean.master.Selection
+import order67_lean.master.Room
 
 /-! One high-only completion for each original obstruction below 33.
 The local census, price comparisons and coverage fields remain premises. -/
@@ -101,7 +102,6 @@ comparison and its signed upper bound must use identical links and losses. -/
 structure Lower where
   nine : ComparisonFloors.Nine
   ten : ComparisonFloors.Ten
-  room : ∀ G, Fixed G → highCount G ≤ 29 → Room G
   contacts : ∀ G, Fixed G → highCount G ≤ 29 → Facts G →
     ∀ r (L : Links G r), Retained L → Contacts L
   plan26 : ∀ G, Fixed G → highCount G = 26 → Facts G →
@@ -151,11 +151,9 @@ theorem live26 (f : Facts G) (tests : LowerDensity.LocalTests G)
   omega
 
 theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
-  have fl : WitnessCore.OrderFloor G 27 := by
-    by_cases h : 30 ≤ highCount G
-    · exact Review.original27 a.early b.free b.cap h
-    exact fun _ w => order27 b.free b.cap (l.room G b (by omega))
-      (Review.data a.early b.free b.cap) w
+  have inputs := Review.data a.early b.free b.cap
+  have fl : WitnessCore.OrderFloor G 27 := fun _ w =>
+    order27 b.free b.cap (room26 b.free b.cap b.low inputs) inputs w
   have f := facts a b.toBad b.low fl
   have lo := b.low
   have hi := b.high
