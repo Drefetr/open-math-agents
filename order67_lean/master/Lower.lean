@@ -4,8 +4,13 @@ import order67_lean.master.Selection
 import order67_lean.master.Room
 import order67_lean.master.Ceiling
 import order67_lean.master.Budget
+import order67_lean.master.Signing
+import order67_lean.master.NoPure
+import order67_lean.master.ActiveFive
+import order67_lean.master.ContactFloor
+import order67_lean.master.PureTwelve
 
-/-! One high-only completion for each original obstruction below 33.
+/-! Apply count-specific comparisons to the same completed host.
 The local census, price comparisons and coverage fields remain premises. -/
 namespace Erdos151.Order67.Master
 open Reduction Exterior41 Lower33 LowerPrices
@@ -23,7 +28,8 @@ structure Bad (G : Host) : Prop where
   bad : ¬ Colourable (marked G)
 
 structure Fixed (G : Host) : Prop extends Bad G where
-  closed : HighCompletion.HighClosed G
+  stop : NoSigning G
+  done : Complete G
   low : 26 ≤ highCount G
   high : highCount G ≤ 32
 
@@ -80,6 +86,25 @@ structure Retained {r : V → Nat} (L : Links G r) : Prop where
   retains : ∀ v, Retains G v (r v)
   saturated : ∀ v, ∃ I, count I = r v ∧ Saturated (L.F v) ((marked G).adj v) I
 
+/-- Common local inputs at every high count through 31. -/
+structure ContactRows {r : V → Nat} (L : Links G r) : Prop where
+  middle : ∀ v, 6 ≤ degree G v → degree G v ≤ 12 → bareDegree G v ≤ 8 →
+    (contacts (degree G v) (bareDegree G v) : Int) ≤ Pay.basic G v
+  heavy : PureFloors G
+  fuel : Pay.FuelSplit G (income L)
+  eleven : PureEleven G
+
+theorem contact_inputs (a : Local) (b : Bad G) (stop : NoSigning G)
+    {r : V → Nat} {L : Links G r}
+    (ret : Retained L) (c : ContactRows L) : LowerPrices.Inputs L := by
+  have heavy := heavy_residuals b.free b.cap stop L c.heavy
+  have floors : Pay.Floors G (income L) :=
+    ⟨basic_of_middle b.free b.cap c.middle,fun v h => (heavy v h).1,fun v h => (heavy v h).2⟩
+  have src : Contacts L :=
+    ⟨noPure b.free b.cap,active_five b.free b.cap a.density.small L ret.saturated floors,
+      floors,c.fuel,pure_lifts b.free b.cap L floors c.eleven⟩
+  exact src.inputs b.free b.cap ret.retains
+
 /-- The division into the two different score scales follows the original
 27 and 29 large-excess prices and the 87-unit weighted systems. -/
 def uses39 (G : Host) : Prop :=
@@ -106,6 +131,19 @@ def Trimming (G : Host) (r : V → Nat) (limit : Nat := 11) : Prop :=
     6*a < Trim.saving G r →
     ∃ D c, Trim.Valid G P D c ∧
       Trim.saving G r ≤ 3 * (mass (marked G) P P - mass D P P) + 6*a
+
+/-- On a reduced host the premise triggering a trim never occurs.
+Credit is nonnegative at every step, with no bound on the walk length. -/
+theorem trimming {r : V → Nat} (stop : NoSigning G) (ret : ∀ x, Retains G x (r x))
+    (k : K4Free G) (limit : Nat) : Trimming G r limit := by
+  have nonnegative {j P p a} (w : Walk G j P p a) : 0 ≤ a := by
+    induction w with
+    | root => exact Int.le_refl _
+    | step _ hx ih => exact Int.add_nonneg ih (pay_step k hx).2.1
+  intro j P p a w _ _ gap
+  rw [saving_zero stop ret] at gap
+  have := nonnegative w
+  omega
 
 open ComparisonFloors in
 theorem terminal_floor (k : K4Free G) (cap : Cap G) (tests : LowerDensity.LocalTests G)
@@ -159,14 +197,11 @@ theorem price26 (f : Facts G) (eq : highCount G = 26) {r : V → Nat} (L : Links
 
 /-- The chosen auxiliary data are parameters, so separate proofs of a
 comparison and its signed upper bound must use identical links and losses. -/
-structure Lower where
+structure Lower (start : Nat) where
   nine : Selection32.Nine34
   ten : ComparisonFloors.Ten
-  contacts : ∀ G, Fixed G → highCount G ≤ 31 → Facts G →
-    ∀ r (L : Links G r), Retained L → Contacts L
-  trim26 : ∀ G, Fixed G → highCount G = 26 → Facts G →
-    full G ≤ 93 → exc (J G) ≤ 92 →
-    ∀ r (L : Links G r), Retained L → Contacts L → Trimming G r
+  contacts : ∀ G, Bad G → NoSigning G → Complete G → start ≤ highCount G → highCount G ≤ 31 →
+    ∀ r (L : Links G r), Retained L → ContactRows L
   data : ∀ G : Host, Selection.Data G
   payment : ∀ G, Fixed G → 27 ≤ highCount G → highCount G ≤ 31 → Facts G →
     full G ≤ 102 → exc (J G) ≤ 102 → target G ≤ terminalScore G (data G)
@@ -206,7 +241,7 @@ theorem live26 (f : Facts G) (tests : LowerDensity.LocalTests G)
   change 0 ≤ width3 G r + 3 * (loss26 G - 1336)
   omega
 
-theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
+theorem fixed {start : Nat} (a : Local) (l : Lower start) (from26 : start ≤ 26) (b : Fixed G) : False := by
   have inputs := Review.data a.early b.free b.cap
   have fl : WitnessCore.OrderFloor G 27 := fun _ w =>
     order27 b.free b.cap (room26 b.free b.cap b.low inputs) inputs w
@@ -222,17 +257,17 @@ theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
       (l.prices32 G b h32 f)
   by_cases h26 : highCount G = 26
   · obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
-    have c := l.contacts G b (by omega) f r L ⟨ret,sat⟩
-    have source := c.inputs b.free b.cap ret
-    obtain ⟨top,e,_⟩ := excess26 b.free b.cap h26 L source
-    have trim := l.trim26 G b h26 f top e r L ⟨ret,sat⟩ c
+    have c := l.contacts G b.toBad b.stop b.done (by omega) (by omega) r L ⟨ret,sat⟩
+    have source := contact_inputs a b.toBad b.stop ⟨ret,sat⟩ c
+    obtain ⟨_,e,_⟩ := excess26 b.free b.cap h26 L source
+    have trim := trimming b.stop ret b.free 11
     have := f.top
     exact price26 f h26 L source (unweighted f (a.density.localTests b.free)
       l.nine l.ten trim (by omega) (by omega) (Or.inr ⟨by omega,by decide⟩))
   have cap : full G ≤ 102 := by
     obtain ⟨r,L,ret,sat⟩ := completedLinks b.free
-    have c := l.contacts G b (by omega) f r L ⟨ret,sat⟩
-    have inputs := c.inputs b.free b.cap ret
+    have c := l.contacts G b.toBad b.stop b.done (by omega) (by omega) r L ⟨ret,sat⟩
+    have inputs := contact_inputs a b.toBad b.stop ⟨ret,sat⟩ c
     by_cases small : highCount G ≤ 29
     · have := early b.free b.cap lo small L inputs
       omega
@@ -246,9 +281,10 @@ theorem fixed (a : Local) (l : Lower) (b : Fixed G) : False := by
   exact LowerPrices.exclude (l.price G b (by omega) (by omega) f cap e) (by decide)
     (l.payment G b (by omega) (by omega) f cap e)
 
-theorem lower33 (a : Local) (l : Lower) (small : Endpoint25.Through25) :
-    ∀ G : Host, K4Free G → Cap G → ¬ Colourable (marked G) → 33 ≤ highCount G :=
-  HighCompletion.lower33_of_cases small
-    (fun _ k c bad cl lo hi => fixed a l ⟨⟨k,c,bad⟩,cl,lo,hi⟩)
+/-- The count refers to the graph after signing and completion. -/
+theorem lower33 {start : Nat} (a : Local) (l : Lower start) (from26 : start ≤ 26)
+    (b : Bad G) (stop : NoSigning G) (done : Complete G) (lo : 26 ≤ highCount G) :
+    33 ≤ highCount G :=
+  Nat.lt_of_not_ge fun hi => fixed a l from26 ⟨b,stop,done,lo,hi⟩
 
 end Erdos151.Order67.Master

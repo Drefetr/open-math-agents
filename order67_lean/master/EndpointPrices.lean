@@ -88,6 +88,26 @@ private theorem checkedBelow {c : Book} {rate : Int}
     exact Int.le_trans (vertexStep c rate p u.1 u.2 m (by omega) (slope p hp))
       (of_decide_eq_true (List.all_eq_true.mp a.1.1.1 u hu))
 
+/-- A checked book for at most 26 highs stays valid at any smaller
+population when all its prices are left unchanged. -/
+theorem population_le {c : Book} {n : Nat} (le : n ≤ c.H) (top : c.H ≤ 26)
+    (h : Checked c) : Checked { c with H := n } := by
+  have slope (p : Key) (_ : p ∈ groups) : 0 ≤ vertexGain c p := by
+    have nonneg (r : Rates) : 0 ≤ ps r privGain := by
+      unfold ps
+      induction r.priv with
+      | nil => simp
+      | cons i xs ih =>
+        rw [List.map_cons,List.sum_cons]
+        exact Int.add_nonneg (Int.mul_nonneg (Int.natCast_nonneg _)
+          (Int.mul_nonneg (Int.natCast_nonneg _) (by decide))) ih
+    have := nonneg (c.rates p)
+    simp only [vertexGain,clipGain]
+    split <;> split <;> omega
+  have eq : shiftPrice c 0 c.H = c := by cases c; simp [shiftPrice]
+  have src : Checked (shiftPrice c 0 c.H) := eq.symm ▸ h
+  simpa only [shiftPrice,Int.zero_mul,Int.add_zero] using checkedBelow slope le top src
+
 private theorem checkedShift {c : Book} {rate : Int}
     (h : Checked c) (base : c.H = 26)
     (scan : groups.all (fun p => decide (rate ≤ vertexGain c p)) = true)

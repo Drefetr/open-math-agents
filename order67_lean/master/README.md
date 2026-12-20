@@ -2,7 +2,7 @@
 
 [Master.lean](Master.lean) proves the **conditional** order-67 instance of
 `erdos_151.variants.cliqueFree_four`. The Ramsey upper bound is proved.
-Seven graph inputs remain open. Several inputs contain families of theorems.
+Six groups of hypotheses remain open. They are listed below.
 The result makes no claim about other orders.
 
 ```lean
@@ -16,8 +16,9 @@ open Erdos151.Order67
 #print axioms Master.master67
 ```
 
-The [consumer](Consumer.lean) checks all three routes with seven arguments
-and verifies the resulting type independently.
+The [consumer](Consumer.lean) checks the six-argument application
+`master67 catalogues lower local28 h33 h34 h35to39` and both variants
+with a separate endpoint. Each application must have the following type.
 
 ```lean
 ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
@@ -48,9 +49,11 @@ instance in the kernel. No external search result enters the proof.
 
 ## The lower bound through 26 highs
 
-The common comparison uses a single retained link assignment. Its contact
-inequalities and terminal trimming are still open. The deletion strategy
-and its numerical guarantee for support at most 43 are proved.
+The proof first passes to a completed graph with no admissible signing.
+The high count in this section belongs to that graph. For each count
+through 26 the same retained links are used in the comparison and price.
+The payment proof now covers every support size. Its graph and numerical
+inputs are specified in `Local` and `Lower 0`.
 
 * [Room.lean](Room.lean) selects an exterior set without assuming a high
   count when at most 43 vertices are active. Suppose a smallest witness
@@ -88,27 +91,62 @@ and its numerical guarantee for support at most 43 are proved.
 * For t active vertices, loss ⌊(3t+9e+7D−107)/7⌋ suffices when e ≤ 97.
   Replacing 107 by 57 covers e through 102. At 26 highs the checked price
   gives e ≤ 92. [Lower.lean](Lower.lean) applies the stronger loss to
-  the existing wide price. The old abstract deletion plan is no longer
-  required. `Trimming` asks for retained edges meeting both colours of
-  each surviving triangle only when the accumulated credit fails to cover
-  the star and leaf saving.
+  the existing wide price.
+* [Signing.lean](Signing.lean) signs the spokes of any nonempty
+  bipartite marked link using the two colours. Every touched triangle
+  contains both signs. A retained independent set missing only one
+  neighbour would give such a link, as would marked degree two.
+  Consequently both the star and leaf savings vanish. Crossing credit
+  starts at zero and never decreases, so `trimming` holds at every
+  walk length, including at 26 highs.
 * [EndpointPrices.lean](EndpointPrices.lean) transports the 26-high prices
   to all smaller high counts. A separate full price for 0–12 gives
   full excess at most 99 there and the uniform ceiling is 102.
   [Endpoint.lean](Endpoint.lean) applies the same deletion argument
-  whenever t ≤ 43, which includes all cases with 24 or 25 highs. For
-  t ≥ 44 the remaining payment field applies only if `Shortfall` holds,
-  with at most 23 highs, 16 ≤ e ≤ 102 and a possible stopping time of
-  2–12 deletions. These conclusions use the stated graph hypotheses.
+  when t ≤ 43, which includes all cases with 24 or 25 highs.
+* For t ≥ 44 there are at most 23 highs. The checked dual price in
+  [LargePrice.lean](LargePrice.lean) gives 4e − D ≤ 21, where e is
+  induced excess and D is active debt. A walk of length j has 8j ≤ e
+  and pays at least 16j. Since e ≤ 102, it suffices to check
+  `338 ≤ val strong13 (67-j) + 14*j` for j from 0 to 12. Lean checks
+  all thirteen values and derives the endpoint payment. No additional
+  hypothesis about large supports or stopping times is needed.
+
+## Contact inequalities on the completed graph
+
+[Lower.lean](Lower.lean) constructs the price inputs in `contact_inputs`.
+It uses the same `ContactRows` at every high count through 31.
+
+* [ContactFloor.lean](ContactFloor.lean) proves the basic bound 186 at
+  degree 13 by charging missed contacts to anchors. The basic bound is
+  zero through degree 5. The remaining basic estimates concern degrees
+  6–12 with bare degree at most 8.
+* [ActiveFive.lean](ActiveFive.lean) uses the small link census and
+  saturation to bound the marked contribution at an active vertex of
+  bare degree five by 112. With only two high bare neighbours the bare
+  contribution would be at most 72, leaving a total below 186.
+* [Heavy.lean](Heavy.lean) proves that a marked degree of at most four
+  forces purity. Otherwise the triangle-free link is bipartite and its
+  spokes can be signed. Thus at bare degree at least nine, all remaining
+  raw and clipped estimates in `PureFloors` are independent of the
+  retained links.
+* [NoPure.lean](NoPure.lean) excludes a pure degree-12 vertex with exactly
+  six high bare neighbours. [PureTwelve.lean](PureTwelve.lean) proves
+  private contact at least 168 when three outsiders have zero contact.
+  It also derives the clipped row at degree 13. The exceptional degree-11
+  lifts reduce to excluding the two exact contact values 146 and 148
+  under the respective conditions of `PureEleven`.
 
 ## How the graph arguments fit together
 
 1. [Core.lean](Core.lean) reduces an obstruction to a completed graph
    with no admissible signing. `master67` uses the lower-endpoint proof
-   above. `master67_of_reduced` accepts the former direct exclusion through
-   25 highs. `master67_of_safe25` uses the historical safe-set theorem
-   on the original graph. The reduced route uses two empty reduction
-   paths to take the completed graph as its own predecessor.
+   above. Alternatively, `master67_of_reduced` accepts a direct exclusion
+   through 25 highs, and `master67_of_safe25` uses the historical safe-set
+   theorem. Both apply their endpoint to the completed graph and need
+   only `Lower 26`. In each route the two empty reduction paths let the
+   completed graph serve as its own predecessor. The proof makes no
+   inference that the original graph already had 33 highs.
 2. [ReducedFloors.lean](../selection32/ReducedFloors.lean) removes the
    cap-nine order-35 premise. The nine remaining floors suffice at both
    26 and 32. [Ceiling.lean](Ceiling.lean) supplies a checked price
@@ -141,9 +179,8 @@ and its numerical guarantee for support at most 43 are proved.
 
 | Argument | Required proof or data |
 |---|---|
-| [EndpointInputs](Endpoint.lean) | Prove contact inequalities and terminal trimming for completed obstructions through 25 highs. Establish the payment for large supports satisfying `Shortfall`. |
 | [Local](Lower.lean) | Supply [Review.Early](../review/Order67Review.lean) for private groups, prescriptions and the Round 13 catalogue, plus the density and prescribed-path local tables. |
-| [Lower](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md), contacts for 26–31, terminal trimming at 26, and common comparison and price data. The paired inequalities at 27–31 remain open. H32 needs four further graph inequalities and signed price bounds. |
+| [Lower 0](Lower.lean) | Supply [Nine34 and Ten](../selection32/README.md) and the remaining contact estimates through 31, including `Pay.FuelSplit`. Use common links and losses for the payment and price inequalities at 27–31. H32 needs four graph inequalities and signed price bounds. |
 | [Local28](Core.lean) | Establish [Review.Late](../review/Order67Review.lean) on completed obstructions with no admissible signing in the 33–40 range. This includes order-27 enumeration and geometry, Hall tests and histogram bounds. |
 | [At33](Reduced.lean) | Prove transport to the stated shape, then derive the simultaneous omission contradiction using witness equality. |
 | [At34](Reduced.lean) | Prove membership after trimming, the initial bare bound and realization of each applicable price step on that cell. |

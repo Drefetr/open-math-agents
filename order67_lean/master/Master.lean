@@ -23,25 +23,24 @@ theorem of_upper (exclude : Threshold.NoObstruction) (upper : Erdos151.H 67 ≤ 
 
 /-- The explicit circulant discharges the only Ramsey premise. -/
 theorem master67_of_reduced (endpoint : ReducedEndpoint)
-    (catalogues : Local) (original : Lower) (local28 : Local28)
+    (catalogues : Local) (original : Lower 26) (local28 : Local28)
     (h33 : At33) (h34 : At34) (h35to39 : Terminal)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  of_upper (coreReduced catalogues endpoint original local28 h33 h34 h35to39) upper67 G h4
+  of_upper (coreReduced catalogues endpoint original (by decide) local28 h33 h34 h35to39) upper67 G h4
 
-/-- Reduce the small endpoint to the comparison and trimming lemmas,
-with a payment estimate still needed only above 43 active vertices. -/
-theorem master67 (small : EndpointInputs)
-    (catalogues : Local) (original : Lower) (local28 : Local28)
+/-- No separate low endpoint, trimming, or large-support payment premise.
+All contact conditions are on hosts after signing and completion. -/
+theorem master67 (catalogues : Local) (lower : Lower 0) (local28 : Local28)
     (h33 : At33) (h34 : At34) (h35to39 : Terminal)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  master67_of_reduced (endpoint catalogues original small) catalogues original
-    local28 h33 h34 h35to39 G h4
+  of_upper (coreReduced catalogues (endpoint catalogues lower) lower (by decide)
+    local28 h33 h34 h35to39) upper67 G h4
 
-/-- The historical endpoint also works, by the original count argument. -/
+/-- The historical endpoint also applies to the completed graph. -/
 theorem master67_of_safe25 (endpoint : Endpoint25.Safe25)
-    (catalogues : Local) (original : Lower) (local28 : Local28)
+    (catalogues : Local) (original : Lower 26) (local28 : Local28)
     (h33 : At33) (h34 : At34) (h35to39 : Terminal)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
@@ -50,7 +49,7 @@ theorem master67_of_safe25 (endpoint : Endpoint25.Safe25)
 
 /-- A numerical bound of 53 instead uses the other Ramsey inequality. -/
 theorem bound53 (lower : 14 ≤ Erdos151.H 67) (endpoint : Endpoint25.Safe25)
-    (catalogues : Local) (original : Lower) (local28 : Local28)
+    (catalogues : Local) (original : Lower 26) (local28 : Local28)
     (h33 : At33) (h34 : At34) (h35to39 : Terminal)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 53 :=
