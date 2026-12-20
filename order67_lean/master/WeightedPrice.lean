@@ -35,23 +35,26 @@ def WeightedCut (c : Book) (G : Host) (loss : Int) : Prop :=
 
 variable {G : Host} {k : V → Nat} {c : Book} {raw clip : V → Int}
 
-private theorem weighted_aux_point (h4 : K4Free G) (cap : Cap G) (p : LocalProfile G k)
-    (b : WeightedChecked c) (a : Pay.Allocated G raw clip) (v : V) :
+private theorem priced_aux_point (h4 : K4Free G) (cap : Cap G) (p : LocalProfile G k)
+    {n m l : Nat}
+    (b : Checked { c with f := { c.f with vertex := n, bare := m, mark := l } })
+    (s : V → Int) (point : ∀ v, vertexBill c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v ≤ c.f.vertex)
+    (a : Pay.Allocated G raw clip) (v : V) :
     vertexBill c (key G v) (degree G v) (k v) +
-      weightedDelta c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v +
       aux c G v (Pay.repairs G raw clip v) ≤
     (c.f.vertex : Int) + (c.f.slack : Int) * Pay.slack G v +
       (c.f.repair : Int) * (Pay.repairs G raw clip v).size +
       (c.f.receive : Int) * Pay.incoming G v := by
-  obtain ⟨group,variant⟩ := listed h4 cap p v
-  have ok := b.checks.single _ group
+  obtain ⟨group,_⟩ := listed h4 cap p v
+  have ok := b.single _ group
   simp only [localTest,Bool.and_eq_true,Bool.or_eq_true,List.all_eq_true,
     decide_eq_true_eq] at ok
   obtain ⟨⟨⟨_,slack⟩,repair⟩,receive⟩ := ok
-  have vert := b.vertex _ group _ variant
-  change vertexBill c (key G v) (degree G v) (k v) +
-    weightedDelta c (key G v) (degree G v) (k v) ≤ c.f.vertex at vert
-  have rebate := Int.mul_le_mul_of_nonneg_right slack (a.slackPos v)
+  have vert := point v
+  change slackBill c (key G v) ≤ c.f.slack at slack
+  have rebate : slackBill c (key G v) * Pay.slack G v ≤ (c.f.slack : Int) * Pay.slack G v := Int.mul_le_mul_of_nonneg_right slack (a.slackPos v)
   let r := c.rates (key G v)
   let u := Pay.repairs G raw clip v
   have recBound : receiveBill c r * Pay.incoming G v ≤
@@ -84,13 +87,17 @@ private theorem weighted_aux_point (h4 : K4Free G) (cap : Cap G) (p : LocalProfi
   dsimp only [r,u] at recBound repBound
   omega
 
-private theorem weighted_aux (h4 : K4Free G) (cap : Cap G) (p : LocalProfile G k)
-    (b : WeightedChecked c) (a : Pay.Allocated G raw clip) :
+private theorem priced_aux (h4 : K4Free G) (cap : Cap G) (p : LocalProfile G k)
+    {n m l : Nat}
+    (b : Checked { c with f := { c.f with vertex := n, bare := m, mark := l } })
+    (s : V → Int) (point : ∀ v, vertexBill c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v ≤ c.f.vertex)
+    (a : Pay.Allocated G raw clip) :
     Exterior41.total (fun v => vertexBill c (key G v) (degree G v) (k v) +
-      weightedDelta c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v +
       aux c G v (Pay.repairs G raw clip v)) ≤
     67 * (c.f.vertex : Int) + 35912*c.f.slack + 67*c.f.repair + 175071*c.f.receive := by
-  apply Int.le_trans (total_le (weighted_aux_point h4 cap p b a))
+  apply Int.le_trans (total_le (priced_aux_point h4 cap p b s point a))
   rw [total_add,total_add,total_add,total_mul,total_mul,total_mul]
   have v : Exterior41.total (fun _ => (c.f.vertex : Int)) = 67 * (c.f.vertex : Int) := by
     simpa [keep,count_all] using total_keep (fun _ => True) (c.f.vertex : Int)
@@ -143,25 +150,30 @@ private theorem sum_surcharge (c : Book) (G : Host) (k : V → Nat) :
 
 /-- Sum the original incidence inequalities and the adjusted vertex bills
 over precisely the same links and repairs. The loss is charged once. -/
-theorem weighted_bound (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
-    (L : Links G k) (h : Inputs L) (b : WeightedChecked c) (ok : PrivOK c)
-    {loss : Int} (cut : WeightedCut c G loss) :
+theorem weighted_lift (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
+    (L : Links G k) (h : Inputs L) {n m l : Nat}
+    (b : Checked { c with f := { c.f with vertex := n, bare := m, mark := l } })
+    (s : V → Int) (point : ∀ v, vertexBill c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v ≤ c.f.vertex)
+    {gain : Int}
+    (paired : Σ₆₇ (atBare c G) + Σ₆₇ (atMark c G) + gain ≤
+      435 * (c.f.bare : Int) + 435 * (c.f.mark : Int) + Σ₆₇ s) (ok : PrivOK c)
+    {loss : Int} (cut : scale * (3 * loss) - livePrice c G + c.one - gain ≤ c.f.cut) :
     scale * (wScore G k loss - 87 * 1336) ≤ weightedUpper c := by
   have p := profile_of_contacts h4 cap L h.floors h.retention h.eleven h.twelve h.five
   have a := Pay.funded h4 cap L.cover h.floors h.fuel
   have lower : Σ₆₇ (due c L) ≤ Σ₆₇ (collected c L) :=
     total_le fun v => root_balance h4 cap H L h.pure ok v (listed h4 cap p v).1 (a.localRows v)
-  have high : Σ₆₇ (collected c L) + Σ₆₇ (surcharge c G k) ≤ c.f.correction - c.f.cut := by
+  have high : Σ₆₇ (collected c L) + Σ₆₇ (surcharge c G k) + gain ≤ c.f.correction - c.f.cut := by
     unfold collected
     rw [total_add,total_add,total_add,total_add]
-    have z := weighted_aux h4 cap p b a
-    rw [total_add,total_add] at z
-    have x := bare_bound h4 cap p b.checks
-    have y := mark_bound h4 cap p b.checks
-    have u := unit_bound h4 cap p b.checks L
-    unfold atBare atMark repair income Defects.correction surcharge
+    have z := priced_aux h4 cap p b s point a
+    rw [total_add,total_add,total_add] at z
+    have u := unit_bound h4 cap p b L
+    unfold repair income Defects.correction surcharge
+    change Σ₆₇ (unitAt c L) ≤ 10452 * (c.f.unit : Int) at u
     omega
-  have collectedBound : Σ₆₇ (due c L) + Σ₆₇ (surcharge c G k) ≤ c.f.correction - c.f.cut := by
+  have collectedBound : Σ₆₇ (due c L) + Σ₆₇ (surcharge c G k) + gain ≤ c.f.correction - c.f.cut := by
     omega
   clear lower high
   unfold due at collectedBound
@@ -171,10 +183,38 @@ theorem weighted_bound (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
   have z : 0 ≤ (c.flow : Int) * (Σ₆₇ (Pay.incoming G) -
       6 * Σ₆₇ (fun v => (repair L v).pool)) :=
     Int.mul_nonneg (Int.natCast_nonneg _) (Int.sub_nonneg_of_le a.flow)
-  unfold WeightedCut livePrice at cut
+  unfold livePrice at cut
   unfold weightedUpper Book.rhs wScore
   unfold crossing scale at *
   omega
+
+theorem priced_bound (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
+    (L : Links G k) (h : Inputs L) {n : Nat} (b : Checked { c with f := { c.f with vertex := n } })
+    (s : V → Int) (point : ∀ v, vertexBill c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) + s v ≤ c.f.vertex)
+    (nonneg : 0 ≤ Σ₆₇ s) (ok : PrivOK c)
+    {loss : Int} (cut : WeightedCut c G loss) :
+    scale * (wScore G k loss - 87 * 1336) ≤ weightedUpper c := by
+  refine weighted_lift (c := c) (gain := 0) (n := n) (m := c.f.bare) (l := c.f.mark) h4 cap H L h b s point ?_ ok (by
+    simpa only [Int.sub_zero,WeightedCut] using cut)
+  have p := profile_of_contacts h4 cap L h.floors h.retention h.eleven h.twelve h.five
+  have x : Σ₆₇ (atBare c G) ≤ 435 * (c.f.bare : Int) := bare_bound (c := { c with f := { c.f with vertex := n } }) h4 cap p b
+  have y : Σ₆₇ (atMark c G) ≤ 435 * (c.f.mark : Int) := mark_bound (c := { c with f := { c.f with vertex := n } }) h4 cap p b
+  omega
+
+theorem weighted_bound (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
+    (L : Links G k) (h : Inputs L) (b : WeightedChecked c) (ok : PrivOK c)
+    {loss : Int} (cut : WeightedCut c G loss) :
+    scale * (wScore G k loss - 87 * 1336) ≤ weightedUpper c := by
+  refine priced_bound (c := c) (n := c.f.vertex) h4 cap H L h b.checks (fun _ => 0) ?_ ?_ ok cut
+  · intro v
+    have p := profile_of_contacts h4 cap L h.floors h.retention h.eleven h.twelve h.five
+    obtain ⟨group,variant⟩ := listed h4 cap p v
+    have t := b.vertex _ group _ variant
+    change vertexBill c (key G v) (degree G v) (k v) +
+      weightedDelta c (key G v) (degree G v) (k v) ≤ c.f.vertex at t
+    exact Int.le_trans (Int.le_of_eq (Int.add_zero _)) t
+  · rw [total_zero]; exact Int.le_refl _
 
 theorem no_weighted (h4 : K4Free G) (cap : Cap G) (H : highCount G = c.H)
     (L : Links G k) (h : Inputs L) (b : WeightedChecked c) (ok : PrivOK c)
