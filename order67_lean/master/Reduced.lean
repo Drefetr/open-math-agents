@@ -1,3 +1,4 @@
+import order67_lean.master.TrialBound34
 import order67_lean.master.CaseData
 
 namespace Erdos151.Order67.Master
@@ -8,14 +9,13 @@ variable {G F : Host}
 noncomputable def bareInside (F : Host) : Int :=
   edges (cut (Trim.bare F) (support (marked F)))
 
+/-- After the comparison prices the only trial rows needed have zero
+crossing and a certified width on the actual host. -/
 structure At34 : Prop where
-  trim : ∀ G F, Reduced G F → Reduction.highCount F = 34 → cell F ∈ Prices34.points
-  mixed : ∀ G F, Reduced G F → Reduction.highCount F = 34 →
-    cell F ∈ Prices34.points → crossing F = 5 → supportSize F = 32 →
-    ∀ x, Selection.inactive F x → degree (marked F) x = 5 →
-      (∀ v, ¬ active F v → v ≠ x → degree F v = Reduction.bareDegree F v) → False
-  lift : ∀ G F, Reduced G F → Reduction.highCount F = 34 → supportSize F = 33 →
-    cell F ∈ Prices34.points → Selection.width F ≤ (cell F).width →
+  positive : ∀ G F, Reduced G F → Reduction.highCount F = 34 →
+    exc (J F) ≤ 24 → debt F ≤ 37 → 0 < crossing F → False
+  lift : ∀ G F, Reduced G F → Reduction.highCount F = 34 → Trial34 F →
+    Selection.width F ≤ (cell F).width →
     bareInside F ≤ 25 → (∀ Q, Witness F Q → order Q = supportSize F) →
     ∀ s ∈ Prices34.route (cell F), bareInside F ≤ s.card.cap →
       Prices34.Realizes s.card (cell F) (bareInside F) (Prices34.enumerated s)
@@ -28,34 +28,14 @@ theorem initial34 (l : Lower) (f : Facts F) (stop : NoSigning F) (done : Complet
   exact Initial34.initial f done stop h size hp src.pure L
     (Selection32.validReduced12 l.nine l.ten)
 
-theorem exclude34 (l : Lower) (m : At34) (r : Reduced G F)
+theorem exclude34 (a : Local) (l : Lower) (m : At34) (r : Reduced G F)
     (stop : NoSigning F) (done : Complete F) (h : Reduction.highCount F = 34) : False := by
-  have hp := m.trim G F r h
-  have opts : Prices34.points.all (fun p => decide (p.c = 0 ∨ p.c = 5)) = true := by decide +kernel
-  have cases : crossing F = 0 ∨ crossing F = 5 := of_decide_eq_true (List.all_eq_true.mp opts _ hp)
-  have f := r.facts
-  have size : supportSize F = 33 := by
-    have top := f.top
-    have cut := small_cut_bounds f.free f.cap stop done (show crossing F ≤ 7 by omega)
-    apply Classical.byContradiction
-    intro no
-    have five : crossing F = 5 := by omega
-    obtain ⟨v,hv,deg,others⟩ := mixed34 f.free stop five
-    have low : ¬ high F v := by
-      intro high
-      have z : count (Selection.inactive F) = 0 := by
-        apply count_empty
-        intro w l
-        have ne : w ≠ v := fun e => l.2 (e.symm ▸ high)
-        apply l.2
-        change 6 ≤ Reduction.bareDegree F w
-        rw [← others w l.1 ne]
-        exact degree_ge f.free f.cap done w
-      have := Across.inactive_count f.free f.cap
-      omega
-    exact m.mixed G F r h hp five (by omega) v ⟨hv,low⟩ deg others
-  have all : Prices34.points.all (fun p => decide (p.e ≤ 22)) = true := by decide +kernel
-  have e : exc (J F) ≤ 22 := of_decide_eq_true (List.all_eq_true.mp all _ hp)
+  obtain ⟨e,db⟩ := bounded34 a l r.facts stop done h r.order28
+  have z : crossing F = 0 := Int.le_antisymm
+    (Int.le_of_not_gt (m.positive G F r h e db)) (crossing_nonneg F)
+  have t := trial34 a l r.facts stop done h e db z
+  have hp := t.point
+  have size := t.size
   have width := cell_width r.facts.free r.facts.cap stop size hp
   have bare := initial34 l r.facts stop done h size hp
   have cap : bareInside F ≤ (cell F).initial := by
@@ -63,7 +43,7 @@ theorem exclude34 (l : Lower) (m : At34) (r : Reduced G F)
     split <;> omega
   exact Prices34.table_exclusion hp (b := bareInside F)
     ⟨Int.natCast_nonneg _,cap,
-      m.lift G F r h size hp width bare (r.facts.span (by omega))⟩
+      m.lift G F r h t width bare (r.facts.span e)⟩
 
 open Partition
 

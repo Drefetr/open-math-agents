@@ -18,6 +18,8 @@ open Erdos151.Order67
 #check Master.pure_mass
 #check Master.privateChecks
 #check Master.cell_width
+#check Master.bounded34
+#check Master.trial34
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -246,6 +248,37 @@ at both excess levels, with the omission savings needed only at 18.
 [reduced34](Endpoint.lean) uses the local tests, comparison floors and
 order-28 inputs. It needs no hypothesis about the H34 prices or later ledger.
 
+### The zero-crossing branch at 34 highs
+
+[TrialBound34.lean](TrialBound34.lean) proves that the induced excess
+is at most 24 and the active debt is at most 37. The upper bands use
+[sevenfold deletion](SevenRows.lean) and [two width prices](CutExclude.lean).
+When no mark crosses the active set, all 33 lows are active and all 34
+highs are pure. [PureDebt34.lean](PureDebt34.lean) then bounds the debt
+by 22. This also bounds the induced excess.
+
+[DebtWindow34.lean](DebtWindow34.lean) and [DebtSlope34.lean](DebtSlope34.lean)
+use the width of the actual host. The prices at the second deletion
+separate the active and exterior contributions. They leave the following
+necessary conditions, with every range of widths taken in steps of four.
+
+| Induced excess | Debt | Width |
+|---|---|---|
+| 18 | 18 | 1366–1382 |
+| 18 | 19 | 1366–1378 |
+| 18 | 20 | 1370–1374 |
+| 20 | 20 | 1372–1376 |
+
+Write W for width, D for debt, e for induced excess and X for the
+pure excess. The mass identity and the contact price in
+[ExcessDebt34.lean](ExcessDebt34.lean) give
+
+$$W+2D \le 1206+e+2X, \qquad 26X+17D \le 2856.$$
+
+[PureTrial.lean](PureTrial.lean) uses these inequalities to prove membership
+in the repaired table at the graph's own value of X. No membership
+assumption is needed in this branch.
+
 ## Deriving the contact estimates
 
 [Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
@@ -361,7 +394,7 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [At34](Reduced.lean) | Prove membership after trimming, exclude the case of 32 active vertices with one inactive low of marked degree five and all other exterior vertices pure, and realize the applicable price steps at active order 33. |
+| [At34](Reduced.lean) | Exclude positive crossing when excess is at most 24 and debt at most 37. For zero crossing, realize the remaining price steps at active order 33 under the derived constraints in [Trial34](TrialBound34.lean). |
 | [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field

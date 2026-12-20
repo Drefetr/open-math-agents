@@ -20,7 +20,7 @@ theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done
   by_cases eq : Reduction.highCount F = 33
   · exact exclude33 a l r.facts stop done r.order28 eq
   by_cases next : Reduction.highCount F = 34
-  · exact exclude34 l h34 r stop done next
+  · exact exclude34 a l h34 r stop done next
   exact excludeLater tail r (by omega)
 
 /-- A direct endpoint on completed noncolourable graphs suffices. -/
