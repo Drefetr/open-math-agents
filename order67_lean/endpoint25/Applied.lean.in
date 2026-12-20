@@ -1,0 +1,24 @@
+import order67_lean.endpoint25.Equivalence
+import Order67G11TwentyFive
+
+namespace Erdos151.Order67.Endpoint25.Historical
+open Exterior41 (Host)
+
+theorem count_eq {n : Nat} (G : SimpleGraph (Fin n)) :
+    Erdos151.Order67.highCount G = Adapters.highCountOn G := rfl
+
+theorem safe_iff {n : Nat} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :
+    Erdos151.Order67.Safe G S ↔ Adapters.SafeOn G S := Iff.rfl
+
+theorem translate
+    (safe : ∀ {G : SimpleGraph (Fin 67)}, G.CliqueFree 4 → Erdos151.Order67.highCount G ≤ 25 →
+      ∃ T : Finset (Fin 67), 14 ≤ T.card ∧ Erdos151.Order67.Safe G T) : SafeThrough 25 := by
+  intro G k bound
+  obtain ⟨T, ht, good⟩ := safe k ((count_eq G).trans_le bound)
+  exact ⟨T, ht, (safe_iff G T).mp good⟩
+
+theorem exclude25 :
+    ∀ G : Host, Reduction.K4Free G → Reduction.Cap G → Reduction.highCount G ≤ 25 → False :=
+  fromSafe25 (translate @Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high)
+
+end Erdos151.Order67.Endpoint25.Historical

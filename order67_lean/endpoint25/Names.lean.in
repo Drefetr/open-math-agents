@@ -1,0 +1,23 @@
+import order67_lean.endpoint25.Bridge
+import Order67Reduction
+
+namespace Erdos151.Order67.Endpoint25
+
+open Exterior41 (Host)
+
+theorem historicalCount {n : Nat} (G : SimpleGraph (Fin n)) :
+    highCount G = Adapters.highCountOn G := rfl
+
+theorem historicalSafe {n : Nat} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :
+    Safe G S ↔ Adapters.SafeOn G S := Iff.rfl
+
+theorem of_historical
+    (endpoint : ∀ {G : SimpleGraph (Fin 67)}, G.CliqueFree 4 → highCount G ≤ 25 →
+      ∃ T : Finset (Fin 67), 14 ≤ T.card ∧ Safe G T) :
+    ∀ G : Host, Reduction.K4Free G → Reduction.Cap G → Reduction.highCount G ≤ 25 → False := by
+  apply exclude25_of_safe
+  intro F k h
+  obtain ⟨T, large, safe⟩ := endpoint (G := F) k (by rw [historicalCount]; exact h)
+  exact ⟨T, large, (historicalSafe F T).mp safe⟩
+
+end Erdos151.Order67.Endpoint25
