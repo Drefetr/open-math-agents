@@ -14,13 +14,12 @@ structure Local28 (a : Local) : Prop where
   pairs : Region14.PairCensus
 
 theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done : Complete F)
-    (r : Reduced G F) (h34 : At34)
-    (tail : Terminal) : False := by
+    (r : Reduced G F) (tail : Terminal) : False := by
   have lo := r.low
   by_cases eq : Reduction.highCount F = 33
   · exact exclude33 a l r.facts stop done r.order28 eq
   by_cases next : Reduction.highCount F = 34
-  · exact exclude34 a l h34 r stop done next
+  · exact exclude34 a l r.facts stop done r.order28 next
   exact excludeLater tail r (by omega)
 
 /-- A direct endpoint on completed noncolourable graphs suffices. -/
@@ -31,7 +30,7 @@ def ReducedEndpoint : Prop :=
 admissible signing is its own predecessor by the two empty reduction paths.
 This does not assert that the original host had the same high count. -/
 theorem coreReduced (a : Local) (small : ReducedEndpoint) (l : Lower)
-    (late : Local28 a) (h34 : At34) (tail : Terminal) :
+    (late : Local28 a) (tail : Terminal) :
     Threshold.NoObstruction := by
   rintro ⟨_,F,_,_,_,k,c,b,_,_,_,_,_,_,_,stop,done,deg,_⟩
   have h : Bad F := ⟨k,c,b⟩
@@ -44,12 +43,12 @@ theorem coreReduced (a : Local) (small : ReducedEndpoint) (l : Lower)
   have ident : Threshold.Output F F := ⟨k,c,b,fun _ _ e => e,fun _ => Nat.le_refl _,
     fun _ => id,Nat.le_refl _,fun _ _ e => e,fun _ => id,fun _ => Iff.rfl,
     stop,done,deg,F,.start,stop,.start⟩
-  exact dispatch (G := F) (F := F) a l stop done ⟨h,lo,ident,f,lo,hi,fl⟩ h34 tail
+  exact dispatch (G := F) (F := F) a l stop done ⟨h,lo,ident,f,lo,hi,fl⟩ tail
 
 /-- The historical endpoint remains available as a separate route. -/
 theorem noObstruction (a : Local) (small : Endpoint25.Through25) (l : Lower)
-    (late : Local28 a) (h34 : At34) (tail : Terminal) :
+    (late : Local28 a) (tail : Terminal) :
     Threshold.NoObstruction :=
-  coreReduced a (fun F b _ _ => small F b.free b.cap) l late h34 tail
+  coreReduced a (fun F b _ _ => small F b.free b.cap) l late tail
 
 end Erdos151.Order67.Master

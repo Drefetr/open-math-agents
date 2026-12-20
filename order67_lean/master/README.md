@@ -2,7 +2,7 @@
 
 [Master.lean](Master.lean) proves the **conditional** order-67 instance of
 `erdos_151.variants.cliqueFree_four`. The Ramsey upper bound is proved.
-Five groups of hypotheses remain open. They are listed below.
+Four groups of hypotheses remain open. They are listed below.
 The result makes no claim about other orders.
 
 ```lean
@@ -20,6 +20,10 @@ open Erdos151.Order67
 #check Master.cell_width
 #check Master.bounded34
 #check Master.trial34
+#check Master.enter34
+#check Master.noPure34
+#check Master.exclude34
+#check Master.reduced35
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -29,8 +33,8 @@ open Erdos151.Order67
 #print axioms Master.master67
 ```
 
-The [consumer](Consumer.lean) checks the five-argument application
-`master67 catalogues lower local28 h34 h35to39` and both variants
+The [consumer](Consumer.lean) checks the four-argument application
+`master67 catalogues lower local28 h35to39` and both variants
 with a separate endpoint. Each application must have the following type.
 
 ```lean
@@ -248,12 +252,25 @@ at both excess levels, with the omission savings needed only at 18.
 [reduced34](Endpoint.lean) uses the local tests, comparison floors and
 order-28 inputs. It needs no hypothesis about the H34 prices or later ledger.
 
-### The zero-crossing branch at 34 highs
+### Excluding 34 highs
 
 [TrialBound34.lean](TrialBound34.lean) proves that the induced excess
 is at most 24 and the active debt is at most 37. The upper bands use
 [sevenfold deletion](SevenRows.lean) and [two width prices](CutExclude.lean).
-When no mark crosses the active set, all 33 lows are active and all 34
+
+[TrialComplete34.lean](TrialComplete34.lean) proves that every mark
+is internal. If at least eight marks cross, the two comparisons in
+[Thin34.lean](Thin34.lean) and [Edge57.lean](Edge57.lean) force active
+order 28 and debt at most 28. [SecFinal.lean](SecFinal.lean) eliminates
+this last order by splitting on the number of mixed highs.
+
+With one to seven crossings the common cut bound forces a single mixed
+vertex and active order 32 or 33. [CutFive.lean](CutFive.lean) uses
+the bounds on [inactive lows](LowExclude.lean) and
+[mixed vertices](MixedExclude.lean) at order 32. At order 33 it sums
+the [edge payments](FiveExclude.lean) for the unique mixed high.
+
+Consequently all 33 lows are active and all 34
 highs are pure. [PureDebt34.lean](PureDebt34.lean) then bounds the debt
 by 22. This also bounds the induced excess.
 
@@ -278,6 +295,41 @@ $$W+2D \le 1206+e+2X, \qquad 26X+17D \le 2856.$$
 [PureTrial.lean](PureTrial.lean) uses these inequalities to prove membership
 in the repaired table at the graph's own value of X. No membership
 assumption is needed in this branch.
+
+#### Closing the seven remaining widths
+
+The last comparison uses the actual marked links. Write $M$ for the
+marked graph, $r$ for triangles minus edges in $M$, and $k(v)$ for the
+number of edges in the link of $v$ minus its degree in $M$. The degree
+sum gives $\sum_v k(v) = (264+e)/2 + 3r$.
+
+At excess 18 the spanning witness equals $M$. At excess 20 the witness
+may lack one mark. [OneMark.lean](OneMark.lean) counts the new triangles
+by the common neighbours of its endpoints. These neighbours form an
+independent set in both witness links. [Gain11.lean](Gain11.lean)
+uses the incidences on the two sides of this set to sharpen the slack at
+degree eleven. [Rho34.lean](Rho34.lean) then proves $0\le r\le 7$ at
+excess 18 and $0\le r\le 18$ at excess 20. The sum of the degree costs
+plus $312r$ is at most 2352 and 6400 respectively.
+
+After a closed high neighbourhood is deleted, omit marked edges
+simultaneously in both comparisons. The graph of conflicts between
+eligible omissions is triangle-free. [Quarter.lean](Quarter.lean)
+and [OmitQuarter.lean](OmitQuarter.lean) allow at least a quarter of the
+remaining edge count minus triangle count to be omitted.
+[QuarterSlope34.lean](QuarterSlope34.lean) applies the resulting gain
+at the root and again in the two-slope comparison.
+
+[FlexPairs.lean](FlexPairs.lean) checks the two ends of the allowed
+interval for each $k(v)$ on each bare incidence. [FlexCheck.lean](FlexCheck.lean)
+sums those inequalities over the graph. [NoPure34.lean](NoPure34.lean)
+covers the seven widths and all integral values of $r$ with seventeen
+kernel-checked certificates. This proves the contradiction directly,
+without a hypothesis about the removal steps of the 140-cell table.
+
+[Reduced.lean](Reduced.lean) now proves `exclude34`, and
+[Endpoint.lean](Endpoint.lean) proves `reduced35` from `Local`, `Lower`
+and `Local28` on a completed obstruction. Neither uses `Terminal`.
 
 ## Deriving the contact estimates
 
@@ -346,20 +398,11 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    witness order at least 28 and a ceiling of 39 highs.
 3. [Reduced.lean](Reduced.lean) splits the reduced range. At 33, excess
    18 forces every witness to equal the induced marked graph on the active
-   set. At 34, membership in the repaired 140-cell table implies excess
-   at most 22 and hence spanning. [Width34.lean](Width34.lean) proves
-   the rounded width bound on the graph. Every mixed vertex outside the
-   active set has at least five contacts into it. The exact mark count
-   fixes the residue modulo four. The table proof uses the actual
-   internal bare count throughout. [Mixed34.lean](Mixed34.lean) proves
-   uniqueness of the mixed exterior vertex when there are five crossings.
-   [FourLow.lean](FourLow.lean) bounds the low neighbours of a pure
-   degree-thirteen vertex by four on any reduced graph.
-   [Initial34.lean](Initial34.lean) combines the summed high-root
-   comparison with clipped contact costs. A putative 26th bare edge
-   within the marked support forces two active bare neighbours at a
-   suitable deletion. The resulting price gives a uniform bound of
-   25 for every retained cell, including those with zero crossings.
+   set. At 34 the crossing argument and the seventeen final certificates
+   exclude the graph. The earlier comparison bounds remain available
+   separately. [Width34.lean](Width34.lean) proves the rounded width bound
+   and [Initial34.lean](Initial34.lean) gives at most 25 internal bare
+   edges for the retained cells.
 4. For 35–39, [History.lean](History.lean) constructs a legal greedy
    deletion sequence of length `j`, maximizing current degree plus bare
    degree among live vertices. It proves `1 ≤ j`, `j + 27 ≤ a` and
@@ -394,7 +437,6 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [At34](Reduced.lean) | Exclude positive crossing when excess is at most 24 and debt at most 37. For zero crossing, realize the remaining price steps at active order 33 under the derived constraints in [Trial34](TrialBound34.lean). |
 | [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the five slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field

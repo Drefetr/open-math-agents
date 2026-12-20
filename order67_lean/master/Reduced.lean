@@ -1,4 +1,5 @@
-import order67_lean.master.TrialBound34
+import order67_lean.master.NoPure34
+import order67_lean.master.TrialComplete34
 import order67_lean.master.CaseData
 
 namespace Erdos151.Order67.Master
@@ -9,17 +10,6 @@ variable {G F : Host}
 noncomputable def bareInside (F : Host) : Int :=
   edges (cut (Trim.bare F) (support (marked F)))
 
-/-- After the comparison prices the only trial rows needed have zero
-crossing and a certified width on the actual host. -/
-structure At34 : Prop where
-  positive : ∀ G F, Reduced G F → Reduction.highCount F = 34 →
-    exc (J F) ≤ 24 → debt F ≤ 37 → 0 < crossing F → False
-  lift : ∀ G F, Reduced G F → Reduction.highCount F = 34 → Trial34 F →
-    Selection.width F ≤ (cell F).width →
-    bareInside F ≤ 25 → (∀ Q, Witness F Q → order Q = supportSize F) →
-    ∀ s ∈ Prices34.route (cell F), bareInside F ≤ s.card.cap →
-      Prices34.Realizes s.card (cell F) (bareInside F) (Prices34.enumerated s)
-
 theorem initial34 (l : Lower) (f : Facts F) (stop : NoSigning F) (done : Complete F)
     (h : Reduction.highCount F = 34) (size : supportSize F = 33) (hp : cell F ∈ Prices34.points) :
     bareInside F ≤ 25 := by
@@ -28,22 +18,13 @@ theorem initial34 (l : Lower) (f : Facts F) (stop : NoSigning F) (done : Complet
   exact Initial34.initial f done stop h size hp src.pure L
     (Selection32.validReduced12 l.nine l.ten)
 
-theorem exclude34 (a : Local) (l : Lower) (m : At34) (r : Reduced G F)
-    (stop : NoSigning F) (done : Complete F) (h : Reduction.highCount F = 34) : False := by
-  obtain ⟨e,db⟩ := bounded34 a l r.facts stop done h r.order28
-  have z : crossing F = 0 := Int.le_antisymm
-    (Int.le_of_not_gt (m.positive G F r h e db)) (crossing_nonneg F)
-  have t := trial34 a l r.facts stop done h e db z
-  have hp := t.point
-  have size := t.size
-  have width := cell_width r.facts.free r.facts.cap stop size hp
-  have bare := initial34 l r.facts stop done h size hp
-  have cap : bareInside F ≤ (cell F).initial := by
-    unfold Prices34.Point.initial
-    split <;> omega
-  exact Prices34.table_exclusion hp (b := bareInside F)
-    ⟨Int.natCast_nonneg _,cap,
-      m.lift G F r h t width bare (r.facts.span e)⟩
+/-- With every crossing excluded, the rank and omission prices at pure
+roots cover all admissible widths. No table realization is assumed. -/
+theorem exclude34 (a : Local) (l : Lower) (f : Facts F) (stop : NoSigning F)
+    (done : Complete F) (fl : WitnessCore.OrderFloor F 28)
+    (h : Reduction.highCount F = 34) : False := by
+  have t := enter34 a l f stop done h fl
+  exact noPure34 a l f stop done h t.zero (by have := t.low; have := t.high; omega)
 
 open Partition
 
