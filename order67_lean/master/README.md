@@ -32,6 +32,9 @@ open Erdos151.Order67
 #check Master.order31_edges136
 #check Master.exclude36
 #check Master.reduced37
+#check Master.order30_edges132
+#check Master.exclude37
+#check Master.reduced38
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -42,7 +45,7 @@ open Erdos151.Order67
 ```
 
 The [consumer](Consumer.lean) checks the four-argument application
-`master67 catalogues lower local28 h37to39` and both variants
+`master67 catalogues lower local28 h38to39` and both variants
 with a separate endpoint. Each application must have the following type.
 
 ```lean
@@ -478,8 +481,34 @@ the comparison prices and the incidences along ordered bare edges. The
 three integer certificates [1372](LooseCert36_1372.lean),
 [1376](LooseCert36_1376.lean) and [1380](LooseCert36_1380.lean)
 contradict the resulting total at each width. [Core.lean](Core.lean)
-therefore dispatches 36 directly and requires ledger hypotheses only
-for 37 through 39.
+therefore dispatches 36 directly.
+
+## Exclusion at 37 highs
+
+[Floor30Strong.lean](Floor30Strong.lean) proves that an individual
+witness on 30 vertices has at least 132 edges. At 37 highs there are at
+most 30 active vertices. When all 30 are active, the induced marked
+graph has excess at least 24, even if the witness omits a vertex.
+
+[Crossing37.lean](Crossing37.lean) reduces the proof to three cases.
+With at least eight crossing edges, at most six vertices are exposed
+and the induced excess lies between 22 and 28.
+[Wide37Exclude.lean](Wide37Exclude.lean) rules out this range.
+With a positive smaller crossing, the only surviving case has one
+mixed vertex, 30 active vertices and debt at least 29.
+[Wide37Single.lean](Wide37Single.lean) excludes that case.
+
+For a pure exterior, [PureExclude37.lean](PureExclude37.lean) forces
+excess 24 and width from 1364 through 1396. The width is divisible by
+four, so there are nine possibilities. [H37B24.lean](H37B24.lean)
+bounds the internal bare count in the units used by the conflict
+estimates. [PureTight37.lean](PureTight37.lean) rules out any positive
+active degree shortfall. With debt exactly 24,
+[EndSharp37.lean](EndSharp37.lean) eliminates all nine widths.
+
+[Exclude37.lean](Exclude37.lean) combines these cases. The resulting
+[reduced38](Endpoint.lean) uses the local and lower-bound premises and
+the order-27 checks. It is independent of terminal ledger coverage.
 
 ## Deriving the contact estimates
 
@@ -576,15 +605,17 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    arguments above eliminate the last possible width.
    At 36 the crossing arguments, order-31 bound and three occupancy
    prices exclude every width.
-4. For 37–39, [History.lean](History.lean) constructs a legal greedy
+   At 37 the order-30 bound and the two debt cases exclude the pure
+   exterior, while the crossing estimates handle all other cases.
+4. For 38 and 39, [History.lean](History.lean) constructs a legal greedy
    deletion sequence of length `j`, maximizing current degree plus bare
    degree among live vertices. It proves `1 ≤ j`, `j + 27 ≤ a` and
    `18 + 8*(j - 1) ≤ E`. The proof allows critical edges between surviving
    vertices to disappear. `realize` identifies the exact graph coordinates
    and proves `18 ≤ E ≤ e ≤ D` and `D = e + c + u`, with union excess
    `E`, induced excess `e`, active debt `D`, marked crossing count `c`
-   and active degree shortfall `u`. The three remaining ledgers comprise
-   7,468 keys and 76,315 key–X pairs. H40 is already excluded.
+   and active degree shortfall `u`. The two remaining ledgers comprise
+   4,700 keys and 55,511 key–X pairs. H40 is already excluded.
 5. `coreReduced` and `noObstruction` combine these cases. For a colourable marked graph,
    the comparison yields a safe set of size `H 67` directly. Otherwise,
    exclusion of a capped obstruction gives a safe set of size at least 14.
@@ -610,7 +641,7 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for each of the three remaining slices. An empty residual ledger alone proves only the finite accounting. |
+| [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for both remaining slices. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field
 should be applied at its consumer so the corresponding hypothesis can be

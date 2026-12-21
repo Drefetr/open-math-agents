@@ -1,42 +1,4 @@
-import order67_lean.master.Floor30Strong
-import order67_lean.master.Tight37
-import order67_lean.master.FrontBound37
 import order67_lean.master.WideLight37
-import order67_lean.master.Crossing37
-import order67_lean.master.CnfApply37
-import order67_lean.master.H37J
-import order67_lean.master.H37Parity
-import order67_lean.master.SlotCharge37
-import order67_lean.master.FullWitness37
-import order67_lean.master.Wide37Single
-import order67_lean.master.PlainRange37
-import order67_lean.master.H37B26
-import order67_lean.master.LinkHigh37
-import order67_lean.master.H37B24
-import order67_lean.master.SharpLink37
-import order67_lean.master.PureExclude37
-import order67_lean.master.WideCompact37
-import order67_lean.master.SlotFast37
-import order67_lean.master.SharpCheck37
-import order67_lean.master.SharpUse37
-import order67_lean.master.WideSlots37Band00
-import order67_lean.master.WideSlots37Band01
-import order67_lean.master.WideSlots37Band02
-import order67_lean.master.WideSlots37Band03
-import order67_lean.master.WideSlots37Band04
-import order67_lean.master.WideSlots37Band05
-import order67_lean.master.WideSlots37Band06
-import order67_lean.master.WideSlots37Band07
-import order67_lean.master.WideSlots37Band08
-import order67_lean.master.WideSlots37Band09
-import order67_lean.master.WideSlots37Band10
-import order67_lean.master.WideSlots37Band11
-import order67_lean.master.WideSlots37Band12
-import order67_lean.master.WideSlots37Band13
-import order67_lean.master.WideSlots37Band14
-import order67_lean.master.WideSlots37Band15
-import order67_lean.master.Wide37Exclude
-import order67_lean.master.EndSharp37
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
 
@@ -53,8 +15,12 @@ example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.T
 
 example (a : Master.Local) (l : Master.Lower) (late : Master.Local28 a)
     {G : Exterior41.Host} (b : Master.Bad G) (stop : Reduction.NoSigning G)
-    (done : Reduction.Complete G) : 37 ≤ Reduction.highCount G :=
-  Master.reduced37 a l late b stop done
+    (done : Reduction.Complete G) : 38 ≤ Reduction.highCount G :=
+  Master.reduced38 a l late b stop done
+
+example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
+    (w : Reduction.Witness G Q) (n : Exterior41.order Q = 30) : 132 ≤ Exterior41.edges Q :=
+  Master.order30_edges132 a f w n
 
 example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
     (w : Reduction.Witness G Q) (n : Exterior41.order Q = 31) : 136 ≤ Exterior41.edges Q :=
@@ -82,24 +48,24 @@ example : Master.maskSearch 0 2 1 3 = false := by decide +kernel
 example : Master.maskSearch Master.differences 0 13 Master.candidates = false := by decide +kernel
 
 example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h37to39 : Master.Terminal) :
+    (h38to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67 catalogues original local28 h37to39
+  Master.master67 catalogues original local28 h38to39
 
 example (endpoint : Master.ReducedEndpoint)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h37to39 : Master.Terminal) :
+    (h38to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_reduced endpoint catalogues original local28 h37to39
+  Master.master67_of_reduced endpoint catalogues original local28 h38to39
 
 example (endpoint : Endpoint25.Safe25)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h37to39 : Master.Terminal) :
+    (h38to39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_safe25 endpoint catalogues original local28 h37to39
+  Master.master67_of_safe25 endpoint catalogues original local28 h38to39
 
 #print axioms Erdos151.Order67.Master.across_of_test
 #print axioms Erdos151.Order67.Master.acrossGrid_sound
@@ -529,6 +495,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.reduced35
 #print axioms Erdos151.Order67.Master.reduced36
 #print axioms Erdos151.Order67.Master.reduced37
+#print axioms Erdos151.Order67.Master.reduced38
 #print axioms Erdos151.Order67.Master.lower32
 #print axioms Erdos151.Order67.Master.lower31
 #print axioms Erdos151.Order67.Master.lower30
@@ -566,6 +533,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.exclude33
 #print axioms Erdos151.Order67.Master.exclude35
 #print axioms Erdos151.Order67.Master.exclude36
+#print axioms Erdos151.Order67.Master.exclude37
 #print axioms Erdos151.Order67.Master.Spend37.stay_size
 #print axioms Erdos151.Order67.Master.Spend37.active_mass
 #print axioms Erdos151.Order67.Master.Spend37.retained_root
@@ -2896,6 +2864,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.PurePrices.antisymm_total
 #print axioms Erdos151.Order67.Master.PurePrices.bare_total
 #print axioms Erdos151.Order67.Master.Spend35.pure_range35
+#print axioms Erdos151.Order67.Master.Spend37.tight24_of_bound
 #print axioms Erdos151.Order67.Master.pure_trial
 #print axioms Erdos151.Order67.Master.pure_three
 #print axioms Erdos151.Order67.Master.heavy_residuals
@@ -3269,14 +3238,30 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Spend34.Sloped.window
 #print axioms Erdos151.Order67.Master.Spend34.stay_size
 #print axioms Erdos151.Order67.Master.Spend34.active_mass
+#print axioms Erdos151.Order67.Master.Spend37.apply_slots37
 #print axioms Erdos151.Order67.Master.PureSide.positive
 #print axioms Erdos151.Order67.Master.PureSide.loss_nonneg
 #print axioms Erdos151.Order67.Master.PureSide.pair_cost
 #print axioms Erdos151.Order67.Master.PureSide.Loose.nonneg
 #print axioms Erdos151.Order67.Master.PureSide.Loose.fuel_nonnegative
 #print axioms Erdos151.Order67.Master.PureSide.Loose.budget
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1364_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1368_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1384_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1388_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1392_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1396_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1372_16_6
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1372_5_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1376_16_7
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1376_4_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1376_5_5
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1376_6_6
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1380_16_8
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.charge24_1380_7_0
 #print axioms Erdos151.Order67.Master.Conflict37.high_doubles
 #print axioms Erdos151.Order67.Master.Conflict37.charge
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.exclude
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.rate_valid
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.certify
 #print axioms Erdos151.Order67.Master.PureSide.Loose.count_uses
@@ -3289,6 +3274,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_slope
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_plain
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_rates
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.measure
 #print axioms Erdos151.Order67.Master.width_fee29
 #print axioms Erdos151.Order67.Master.exclude29
 #print axioms Erdos151.Order67.Master.Small35.scan2_1218
