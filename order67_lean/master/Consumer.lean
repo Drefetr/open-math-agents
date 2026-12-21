@@ -1,6 +1,9 @@
 import order67_lean.master.Tight38
 import order67_lean.master.Bounds38
 import order67_lean.master.Wide38Exclude
+import order67_lean.master.H38Small
+import order67_lean.master.Bounds39
+import order67_lean.master.Wide39Interpolate
 import order67_lean.master.WideLight37
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
@@ -110,6 +113,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.boost35_of_test
 #print axioms Erdos151.Order67.Master.boost35_price
 #print axioms Erdos151.Order67.Master.bounds38
+#print axioms Erdos151.Order67.Master.bounds39
 #print axioms Erdos151.Order67.Master.paid_suffix
 #print axioms Erdos151.Order67.Master.paid_walk
 #print axioms Erdos151.Order67.Master.Spend36.apply_busy36
@@ -265,6 +269,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.ceiling36
 #print axioms Erdos151.Order67.Master.ceiling37
 #print axioms Erdos151.Order67.Master.ceiling38
+#print axioms Erdos151.Order67.Master.ceiling39
 #print axioms Erdos151.Order67.Master.Missed22.missed30
 #print axioms Erdos151.Order67.Master.accept30_22
 #print axioms Erdos151.Order67.Master.accept31_22
@@ -820,6 +825,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.full36Checked
 #print axioms Erdos151.Order67.Master.full37Checked
 #print axioms Erdos151.Order67.Master.full38Checked
+#print axioms Erdos151.Order67.Master.full39Checked
 #print axioms Erdos151.Order67.Master.equal_of_twice
 #print axioms Erdos151.Order67.Master.fullWitness37
 #print axioms Erdos151.Order67.Master.gain11
@@ -920,6 +926,52 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.H37.Frame.pay
 #print axioms Erdos151.Order67.Master.H37.frame_of
 #print axioms Erdos151.Order67.Master.H37.degree_lb
+#print axioms Erdos151.Order67.Master.H38.low_bill
+#print axioms Erdos151.Order67.Master.H38.estimate
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1354.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1364.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1370.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1376.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1379.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1382.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1388.check
+#print axioms Erdos151.Order67.Master.H38Low.Band24x1490.check
+#print axioms Erdos151.Order67.Master.H38Low.pair_append
+#print axioms Erdos151.Order67.Master.H38Low.row_bound
+#print axioms Erdos151.Order67.Master.H38Low.capEight
+#print axioms Erdos151.Order67.Master.H38Low.estimate8
+#print axioms Erdos151.Order67.Master.H38Low.exclude
+#print axioms Erdos151.Order67.Master.H38Low.geometry
+#print axioms Erdos151.Order67.Master.H38Low.line_check
+#print axioms Erdos151.Order67.Master.H38Low.pos_check
+#print axioms Erdos151.Order67.Master.H38Low.size
+#print axioms Erdos151.Order67.Master.H38Low.stay_size
+#print axioms Erdos151.Order67.Master.H38Low.low_mass
+#print axioms Erdos151.Order67.Master.H38Low.admissible
+#print axioms Erdos151.Order67.Master.H38Low.root_le
+#print axioms Erdos151.Order67.Master.H38Low.covers
+#print axioms Erdos151.Order67.Master.H38Low.term_total
+#print axioms Erdos151.Order67.Master.H38Low.slope
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1311.check
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1354.check
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1364.check
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1374.check
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1382.check
+#print axioms Erdos151.Order67.Master.H38Mixed.Band24x1490.check
+#print axioms Erdos151.Order67.Master.H38Mixed.pair_append
+#print axioms Erdos151.Order67.Master.H38Mixed.row_bound
+#print axioms Erdos151.Order67.Master.H38Mixed.exclude
+#print axioms Erdos151.Order67.Master.H38Mixed.geometry
+#print axioms Erdos151.Order67.Master.H38Mixed.covers
+#print axioms Erdos151.Order67.Master.H38Mixed.term_total
+#print axioms Erdos151.Order67.Master.H38Mixed.line_check
+#print axioms Erdos151.Order67.Master.H38Mixed.pos_check
+#print axioms Erdos151.Order67.Master.H38Mixed.stay_size
+#print axioms Erdos151.Order67.Master.H38Mixed.active_mass
+#print axioms Erdos151.Order67.Master.H38Mixed.root_le
+#print axioms Erdos151.Order67.Master.H38Mixed.slope
+#print axioms Erdos151.Order67.Master.inactive38
+#print axioms Erdos151.Order67.Master.smallCut38
 #print axioms Erdos151.Order67.Master.heavy_pure
 #print axioms Erdos151.Order67.Master.Price22.large
 #print axioms Erdos151.Order67.Master.Price30.large
@@ -2571,6 +2623,9 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.p38_e52_upper
 #print axioms Erdos151.Order67.Master.p38_e52_private
 #print axioms Erdos151.Order67.Master.p38_e52_checked
+#print axioms Erdos151.Order67.Master.p39_clean54_upper
+#print axioms Erdos151.Order67.Master.p39_clean54_private
+#print axioms Erdos151.Order67.Master.p39_clean54_checked
 #print axioms Erdos151.Order67.Master.Priv.off
 #print axioms Erdos151.Order67.Master.Priv.splitOne
 #print axioms Erdos151.Order67.Master.Priv.Board.pair
@@ -3405,6 +3460,11 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Spend35.span26
 #print axioms Erdos151.Order67.Master.Spend36.omitted36
 #print axioms Erdos151.Order67.Master.Spend37.omitted37
+#print axioms Erdos151.Order67.Master.size39
+#print axioms Erdos151.Order67.Master.span39
+#print axioms Erdos151.Order67.Master.low39
+#print axioms Erdos151.Order67.Master.outside39
+#print axioms Erdos151.Order67.Master.able39
 #print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.charge1374
 #print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.charge1378
 #print axioms Erdos151.Order67.Master.Spend35.Sloped.Busy.charge1382
@@ -3804,6 +3864,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Wide38.single
 #print axioms Erdos151.Order67.Master.Wide38.term_total
 #print axioms Erdos151.Order67.Master.Wide38.slope
+#print axioms Erdos151.Order67.Master.Wide39.interpolate
 #print axioms Erdos151.Order67.Master.PureSide.Wide.charge
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.certify
 #print axioms Erdos151.Order67.Master.PureSide.Wide.count_jobs
