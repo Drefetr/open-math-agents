@@ -2,7 +2,7 @@
 
 [Master.lean](Master.lean) proves the **conditional** order-67 instance of
 `erdos_151.variants.cliqueFree_four`. The Ramsey upper bound is proved.
-Four groups of hypotheses remain open. They are listed below.
+Three groups of hypotheses remain open. They are listed below.
 The result makes no claim about other orders.
 
 ```lean
@@ -38,6 +38,8 @@ open Erdos151.Order67
 #check Master.order29_edges129
 #check Master.exclude38
 #check Master.reduced39
+#check Master.order28_edges126
+#check Master.exclude39
 #check Master.lower30
 #check Master.lower28
 #check Master.reduced_ceiling
@@ -47,8 +49,8 @@ open Erdos151.Order67
 #print axioms Master.master67
 ```
 
-The [consumer](Consumer.lean) checks the four-argument application
-`master67 catalogues lower local28 h39` and both variants
+The [consumer](Consumer.lean) checks the three-argument application
+`master67 catalogues lower local28` and both variants
 with a separate endpoint. Each application must have the following type.
 
 ```lean
@@ -343,7 +345,7 @@ without a hypothesis about the removal steps of the 140-cell table.
 
 [Reduced.lean](Reduced.lean) now proves `exclude34`, and
 [Endpoint.lean](Endpoint.lean) proves `reduced35` from `Local`, `Lower`
-and `Local28` on a completed obstruction. Neither uses `Terminal`.
+and `Local28` on a completed obstruction. Neither needs a terminal ledger.
 
 ## Exclusion at 35 highs
 
@@ -536,6 +538,31 @@ including the boundary excess of 26. [Exclude38.lean](Exclude38.lean)
 combines these results. The [reduced39](Endpoint.lean) bound is
 independent of terminal ledger coverage.
 
+## Exclusion at 39 highs
+
+[Exclude125.lean](Exclude125.lean) gives a stronger order-28 bound.
+Write `d(x)` for the degree in the witness and `p(x)` for the ordered
+edge count in its link. If a witness has at most 125 edges,
+[End125.lean](End125.lean) and [StarLarge125.lean](StarLarge125.lean)
+give the local inequality
+
+```text
+92517 - 100000 (d(x) - 8) ≤ sum of outgoing charges - 1671 (p(x) - 3 d(x)).
+```
+
+The two orientations of each edge cancel. On 28 vertices the left
+side sums to at least −9,524. [StrictRank38.lean](StrictRank38.lean)
+gives a triangle surplus of at least six, so the right side sums to
+at most −10,026. This proves the 126-edge floor.
+
+All 28 low vertices are active, so every witness spans. A cut of size
+at least eight contradicts [Wide39Exclude.lean](Wide39Exclude.lean).
+For a smaller cut [H39Small.lean](H39Small.lean) forces a pure exterior.
+The excess is between 28 and 52, where the pure width test applies.
+[Exclude39.lean](Exclude39.lean) closes this last case. The master
+theorem now uses only the local catalogue, comparison floors and
+order-27 checks. No terminal ledger hypothesis is needed.
+
 ## Deriving the contact estimates
 
 [Lower.lean](Lower.lean) proves `contact_inputs` for the same retained
@@ -635,15 +662,13 @@ census proved in [SmallCensus.lean](SmallCensus.lean). There is no independent c
    exterior, while the crossing estimates handle all other cases.
    At 38 the two witness floors force excess at least 26 and the cut
    argument forces a pure exterior. The pair and width bounds exclude it.
-4. For 39, [History.lean](History.lean) constructs a legal greedy
-   deletion sequence of length `j`, maximizing current degree plus bare
-   degree among live vertices. It proves `1 ≤ j`, `j + 27 ≤ a` and
-   `18 + 8*(j - 1) ≤ E`. The proof allows critical edges between surviving
-   vertices to disappear. `realize` identifies the exact graph coordinates
-   and proves `18 ≤ E ≤ e ≤ D` and `D = e + c + u`, with union excess
-   `E`, induced excess `e`, active debt `D`, marked crossing count `c`
-   and active degree shortfall `u`. The remaining ledger comprises
-   1,707 keys and 24,439 key–X pairs. H40 is already excluded.
+4. At 39 the strict triangle surplus forces at least 126 edges in
+   every witness. Every witness spans the 28 active vertices, and
+   the crossing and width estimates give the final contradiction.
+   [Reduced.lean](Reduced.lean) retains the independent finite accounting
+   of 1,707 keys and 24,439 key–X pairs for comparison with the original
+   computational argument. The proof no longer needs a coverage or
+   removal assumption for any of those keys.
 5. `coreReduced` and `noObstruction` combine these cases. For a colourable marked graph,
    the comparison yields a safe set of size `H 67` directly. Otherwise,
    exclusion of a capped obstruction gives a safe set of size at least 14.
@@ -669,7 +694,6 @@ counts 4,071 residual masks after 133 rounds on the 68 links.
 | [Local](Local.lean) | Supply the eleven-position orientation and star coverage, the Round 13 matrix certificate, the residual pair projections and the three large pivot placements. |
 | [Lower](FloorSeeds.lean) | Exclude the remaining sparse triangle-free graph windows at independence cap nine on orders 29–34 and cap ten on orders 37–39. |
 | [Local28](Core.lean) | Prove the [Round 15 score test](LateLedger.lean) for all labelled links and blocks, plus completeness of the fourteen-vertex and paired censuses. The Hall estimate is already derived. |
-| [Terminal](Reduced.lean) | Prove that each real placement enters the ledger at its actual key and pure excess, then prove the [removal obligations](../partition/Table.lean) for the 39-high slice. An empty residual ledger alone proves only the finite accounting. |
 
 These declarations are the interfaces for further work. A proof of a field
 should be applied at its consumer so the corresponding hypothesis can be

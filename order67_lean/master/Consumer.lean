@@ -1,16 +1,4 @@
-import order67_lean.master.Exclude125
-import order67_lean.master.Proof125
-import order67_lean.master.Rows125Part0
-import order67_lean.master.Rows125Part1
-import order67_lean.master.Rows125Part2
-import order67_lean.master.Exclude39
-import order67_lean.master.Wide39Exclude
-import order67_lean.master.H39Small
-import order67_lean.master.StrictRank38
-import order67_lean.master.LargeThree38
 import order67_lean.master.LargeCodegree128
-import order67_lean.master.Bounds39
-import order67_lean.master.Survivor38
 import order67_lean.master.WideLight37
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
@@ -34,6 +22,10 @@ example (a : Master.Local) (l : Master.Lower) (late : Master.Local28 a)
 example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
     (w : Reduction.Witness G Q) (n : Exterior41.order Q = 29) : 129 ≤ Exterior41.edges Q :=
   Master.order29_edges129 a f w n
+
+example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
+    (w : Reduction.Witness G Q) (n : Exterior41.order Q = 28) : 126 ≤ Exterior41.edges Q :=
+  Master.order28_edges126 a f w n
 
 example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
     (w : Reduction.Witness G Q) (n : Exterior41.order Q = 30) : 132 ≤ Exterior41.edges Q :=
@@ -64,25 +56,22 @@ example : Master.maskSearch 2 0 1 3 = true := by decide +kernel
 example : Master.maskSearch 0 2 1 3 = false := by decide +kernel
 example : Master.maskSearch Master.differences 0 13 Master.candidates = false := by decide +kernel
 
-example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h39 : Master.Terminal) :
+example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67 catalogues original local28 h39
+  Master.master67 catalogues original local28
 
 example (endpoint : Master.ReducedEndpoint)
-    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h39 : Master.Terminal) :
+    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_reduced endpoint catalogues original local28 h39
+  Master.master67_of_reduced endpoint catalogues original local28
 
 example (endpoint : Endpoint25.Safe25)
-    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h39 : Master.Terminal) :
+    (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_safe25 endpoint catalogues original local28 h39
+  Master.master67_of_safe25 endpoint catalogues original local28
 
 #print axioms Erdos151.Order67.Master.Price124.accept_false
 #print axioms Erdos151.Order67.Master.Price128.accept_false
@@ -3283,7 +3272,6 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.exclude34
 #print axioms Erdos151.Order67.Master.realize
 #print axioms Erdos151.Order67.Master.verified
-#print axioms Erdos151.Order67.Master.excludeLater
 #print axioms Erdos151.Order67.Master.restricted_mono
 #print axioms Erdos151.Order67.Master.reduced_full
 #print axioms Erdos151.Order67.Master.allowance27

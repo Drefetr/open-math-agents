@@ -1,3 +1,4 @@
+import order67_lean.master.Exclude39
 import order67_lean.master.Exclude38
 import order67_lean.master.Exclude37
 import order67_lean.master.Exclude36
@@ -18,7 +19,7 @@ structure Local28 (a : Local) : Prop where
   pairs : Region14.PairCensus
 
 theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done : Complete F)
-    (r : Reduced G F) (tail : Terminal) : False := by
+    (r : Reduced G F) : False := by
   have lo := r.low
   by_cases eq : Reduction.highCount F = 33
   · exact exclude33 a l r.facts stop done r.order28 eq
@@ -32,7 +33,8 @@ theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done
   · exact exclude37 a l r.facts stop done r.order28 eq37
   by_cases eq38 : Reduction.highCount F = 38
   · exact exclude38 a l r.facts stop done r.order28 eq38
-  exact excludeLater tail r (by omega)
+  have hi := r.high
+  exact exclude39 a l r.facts stop done r.order28 (by omega)
 
 /-- A direct endpoint on completed noncolourable graphs suffices. -/
 def ReducedEndpoint : Prop :=
@@ -42,7 +44,7 @@ def ReducedEndpoint : Prop :=
 admissible signing is its own predecessor by the two empty reduction paths.
 This does not assert that the original host had the same high count. -/
 theorem coreReduced (a : Local) (small : ReducedEndpoint) (l : Lower)
-    (late : Local28 a) (tail : Terminal) :
+    (late : Local28 a) :
     Threshold.NoObstruction := by
   rintro ⟨_,F,_,_,_,k,c,b,_,_,_,_,_,_,_,stop,done,deg,_⟩
   have h : Bad F := ⟨k,c,b⟩
@@ -55,12 +57,12 @@ theorem coreReduced (a : Local) (small : ReducedEndpoint) (l : Lower)
   have ident : Threshold.Output F F := ⟨k,c,b,fun _ _ e => e,fun _ => Nat.le_refl _,
     fun _ => id,Nat.le_refl _,fun _ _ e => e,fun _ => id,fun _ => Iff.rfl,
     stop,done,deg,F,.start,stop,.start⟩
-  exact dispatch (G := F) (F := F) a l stop done ⟨h,lo,ident,f,lo,hi,fl⟩ tail
+  exact dispatch (G := F) (F := F) a l stop done ⟨h,lo,ident,f,lo,hi,fl⟩
 
 /-- The historical endpoint remains available as a separate route. -/
 theorem noObstruction (a : Local) (small : Endpoint25.Through25) (l : Lower)
-    (late : Local28 a) (tail : Terminal) :
+    (late : Local28 a) :
     Threshold.NoObstruction :=
-  coreReduced a (fun F b _ _ => small F b.free b.cap) l late tail
+  coreReduced a (fun F b _ _ => small F b.free b.cap) l late
 
 end Erdos151.Order67.Master

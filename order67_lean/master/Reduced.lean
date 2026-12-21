@@ -90,18 +90,4 @@ noncomputable def ledger : Table :=
 theorem verified : Block ledger 42880953483264 43980465111040 1707 24439 :=
   H39.verified
 
-structure Terminal : Prop where
-  coverage : ∀ p key x, Realizes p key x → Contains (inputs ledger) key x
-  at39 : Sound H39.table Realizes
-
-theorem excludeLater (t : Terminal) (r : Reduced G F) (lo : 39 ≤ Reduction.highCount F) : False := by
-  have f := r.facts
-  have top := f.top
-  obtain ⟨xs,legal,pos,n,e⟩ := run f.free f.cap r.order28 f.individual f.bad (by omega)
-  have entry : Bridge ledger Eligible Realizes :=
-    fun p hp => ⟨_,_,t.coverage p _ _ (realize hp),realize hp⟩
-  have certified : Sound ledger Realizes :=
-    t.at39
-  exact verified.toClosed.exclude entry certified ⟨G,F,xs⟩ ⟨r,lo,legal,pos,n,e⟩
-
 end Erdos151.Order67.Master
