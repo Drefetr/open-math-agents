@@ -35,6 +35,8 @@ import order67_lean.master.WideSlots37Band12
 import order67_lean.master.WideSlots37Band13
 import order67_lean.master.WideSlots37Band14
 import order67_lean.master.WideSlots37Band15
+import order67_lean.master.Wide37Exclude
+import order67_lean.master.EndSharp37
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
 
@@ -518,6 +520,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.eleven24
 #print axioms Erdos151.Order67.Master.exclude22at31
 #print axioms Erdos151.Order67.Master.exclude22at30
+#print axioms Erdos151.Order67.Master.Spend37.saturated37
 #print axioms Erdos151.Order67.Master.large_walk
 #print axioms Erdos151.Order67.Master.endpoint_walk
 #print axioms Erdos151.Order67.Master.endpoint
@@ -3235,6 +3238,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.seven_price37
 #print axioms Erdos151.Order67.Master.width37_of_test
 #print axioms Erdos151.Order67.Master.width37_of_fixed
+#print axioms Erdos151.Order67.Master.Spend37.apply_sharp37
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.exclude
 #print axioms Erdos151.Order67.Master.sharp_drop32
 #print axioms Erdos151.Order67.Master.sharp_link
@@ -3601,6 +3605,78 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Wide37.BandJw1372x1378.check1
 #print axioms Erdos151.Order67.Master.Wide37.BandJw1378x1474.check0
 #print axioms Erdos151.Order67.Master.Wide37.BandJw1378x1474.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandKw0x1354.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1354x1360.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1360x1366.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1367x1368.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1369x1372.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1372x1378.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandKw1378x1474.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandLw0x1354.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandLw0x1354.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandLw0x1354.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandLw0x1354.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1354x1366.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1354x1366.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1354x1366.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1354x1366.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1366x1378.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1366x1378.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1366x1378.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1366x1378.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1378x1474.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1378x1474.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1378x1474.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandLw1378x1474.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandMw0x1354.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandMw0x1354.check5
+#print axioms Erdos151.Order67.Master.Wide37.BandMw0x1354.check6
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1354x1366.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1354x1366.check5
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1354x1366.check6
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1366x1378.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1366x1378.check5
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1366x1378.check6
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1378x1474.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1378x1474.check5
+#print axioms Erdos151.Order67.Master.Wide37.BandMw1378x1474.check6
+#print axioms Erdos151.Order67.Master.Wide37.BandNw0x1354.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1354x1360.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1360x1363.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1363x1366.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1366x1372.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1372x1378.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandNw1378x1474.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandPw0x1354.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandPw0x1354.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandPw0x1354.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1354x1366.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1354x1366.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1354x1366.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1366x1378.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1366x1378.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1366x1378.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1378x1474.check0
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1378x1474.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandPw1378x1474.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandRw0x1354.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandRw0x1354.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1354x1360.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1354x1360.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1360x1366.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1360x1366.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1366x1378.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1366x1378.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1378x1474.check1
+#print axioms Erdos151.Order67.Master.Wide37.BandRw1378x1474.check2
+#print axioms Erdos151.Order67.Master.Wide37.BandSw0x1354.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandSw0x1354.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1354x1366.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1354x1366.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1366x1378.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1366x1378.check4
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1378x1474.check3
+#print axioms Erdos151.Order67.Master.Wide37.BandSw1378x1474.check4
 #print axioms Erdos151.Order67.Master.Wide37.pair_append
 #print axioms Erdos151.Order67.Master.Wide37.cover
 #print axioms Erdos151.Order67.Master.Wide37.splitCover
@@ -3615,6 +3691,24 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.Wide37.cross_upper
 #print axioms Erdos151.Order67.Master.Wide37.active_limit
 #print axioms Erdos151.Order67.Master.Wide37.allPure
+#print axioms Erdos151.Order67.Master.Wide37.coverK2
+#print axioms Erdos151.Order67.Master.Wide37.coverL0
+#print axioms Erdos151.Order67.Master.Wide37.coverL1
+#print axioms Erdos151.Order67.Master.Wide37.coverL2
+#print axioms Erdos151.Order67.Master.Wide37.coverL3
+#print axioms Erdos151.Order67.Master.Wide37.coverM4
+#print axioms Erdos151.Order67.Master.Wide37.coverM5
+#print axioms Erdos151.Order67.Master.Wide37.coverM6
+#print axioms Erdos151.Order67.Master.Wide37.coverN0
+#print axioms Erdos151.Order67.Master.Wide37.coverP0
+#print axioms Erdos151.Order67.Master.Wide37.coverP1
+#print axioms Erdos151.Order67.Master.Wide37.coverP2
+#print axioms Erdos151.Order67.Master.Wide37.coverR1
+#print axioms Erdos151.Order67.Master.Wide37.coverR2
+#print axioms Erdos151.Order67.Master.Wide37.coverS3
+#print axioms Erdos151.Order67.Master.Wide37.coverS4
+#print axioms Erdos151.Order67.Master.Wide37.table
+#print axioms Erdos151.Order67.Master.exclude_many37
 #print axioms Erdos151.Order67.Master.Wide37.spans
 #print axioms Erdos151.Order67.Master.Wide37.geometry
 #print axioms Erdos151.Order67.Master.Wide37.line_check
