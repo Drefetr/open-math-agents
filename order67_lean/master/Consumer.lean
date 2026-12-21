@@ -14,6 +14,27 @@ import order67_lean.master.H37B26
 import order67_lean.master.LinkHigh37
 import order67_lean.master.H37B24
 import order67_lean.master.SharpLink37
+import order67_lean.master.PureExclude37
+import order67_lean.master.WideCompact37
+import order67_lean.master.SlotFast37
+import order67_lean.master.SharpCheck37
+import order67_lean.master.SharpUse37
+import order67_lean.master.WideSlots37Band00
+import order67_lean.master.WideSlots37Band01
+import order67_lean.master.WideSlots37Band02
+import order67_lean.master.WideSlots37Band03
+import order67_lean.master.WideSlots37Band04
+import order67_lean.master.WideSlots37Band05
+import order67_lean.master.WideSlots37Band06
+import order67_lean.master.WideSlots37Band07
+import order67_lean.master.WideSlots37Band08
+import order67_lean.master.WideSlots37Band09
+import order67_lean.master.WideSlots37Band10
+import order67_lean.master.WideSlots37Band11
+import order67_lean.master.WideSlots37Band12
+import order67_lean.master.WideSlots37Band13
+import order67_lean.master.WideSlots37Band14
+import order67_lean.master.WideSlots37Band15
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
 
@@ -288,9 +309,24 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.clean_of_test
 #print axioms Erdos151.Order67.Master.Spend37.apply_conflict37
 #print axioms Erdos151.Order67.Master.Conflict37.demand_bound
+#print axioms Erdos151.Order67.Master.Conflict37.Hull.covers
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.exclude
+#print axioms Erdos151.Order67.Master.Conflict37.Affine.correct
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.compact
+#print axioms Erdos151.Order67.Master.Conflict37.Hull.bound
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.certify
 #print axioms Erdos151.Order67.Master.Conflict37.cnf
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.lookup
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1370_15_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1374_15_4
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1374_3_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1378_15_8
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1378_5_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1378_7_6
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1382_15_9
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1382_8_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1386_15_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.charge26_1390_15_0
 #print axioms Erdos151.Order67.Master.Spend37.Sloped.Conflict.measure
 #print axioms Erdos151.Order67.Master.Spend35.common_hit
 #print axioms Erdos151.Order67.Master.Spend36.common_hit
@@ -2788,6 +2824,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.pure_partition
 #print axioms Erdos151.Order67.Master.Spend34.pureDebt
 #print axioms Erdos151.Order67.Master.exclude_pure33
+#print axioms Erdos151.Order67.Master.Spend37.pure24
 #print axioms Erdos151.Order67.Master.Spend34.Sloped.Flex.link_total
 #print axioms Erdos151.Order67.Master.Spend34.Sloped.Flex.cost_total
 #print axioms Erdos151.Order67.Master.PurePrices.check18_1342
@@ -3198,8 +3235,11 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.seven_price37
 #print axioms Erdos151.Order67.Master.width37_of_test
 #print axioms Erdos151.Order67.Master.width37_of_fixed
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.exclude
 #print axioms Erdos151.Order67.Master.sharp_drop32
 #print axioms Erdos151.Order67.Master.sharp_link
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.lookup
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.measure
 #print axioms Erdos151.Order67.Master.short29
 #print axioms Erdos151.Order67.Master.short_payment35
 #print axioms Erdos151.Order67.Master.short_seven
@@ -3233,10 +3273,18 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.PureSide.Loose.budget
 #print axioms Erdos151.Order67.Master.Conflict37.high_doubles
 #print axioms Erdos151.Order67.Master.Conflict37.charge
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.rate_valid
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.certify
 #print axioms Erdos151.Order67.Master.PureSide.Loose.count_uses
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.verify
 #print axioms Erdos151.Order67.Master.PureSide.Loose.marked_anchor
 #print axioms Erdos151.Order67.Master.PureSide.Loose.active_zero
 #print axioms Erdos151.Order67.Master.PureSide.Loose.row
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.Slots.lookup
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_mass
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_slope
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_plain
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.debt_rates
 #print axioms Erdos151.Order67.Master.width_fee29
 #print axioms Erdos151.Order67.Master.exclude29
 #print axioms Erdos151.Order67.Master.Small35.scan2_1218
@@ -3581,8 +3629,35 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.exclude_single37
 #print axioms Erdos151.Order67.Master.Wide37.admissible
 #print axioms Erdos151.Order67.Master.Wide37.slope
+#print axioms Erdos151.Order67.Master.PureSide.Wide.charge
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.certify
+#print axioms Erdos151.Order67.Master.PureSide.Wide.count_jobs
+#print axioms Erdos151.Order67.Master.PureSide.Wide.marked_anchor
+#print axioms Erdos151.Order67.Master.PureSide.Wide.active_zero
+#print axioms Erdos151.Order67.Master.PureSide.Wide.row
 #print axioms Erdos151.Order67.Master.wideLight37
 #print axioms Erdos151.Order67.Master.wideLight37_independent
+#print axioms Erdos151.Order67.Master.PureSide.Wide.occupied_pair
+#print axioms Erdos151.Order67.Master.PureSide.Wide.signed
+#print axioms Erdos151.Order67.Master.PureSide.Wide.sat
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1364_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1368_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1372_16_5
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1372_4_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1376_16_8
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1376_4_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1376_5_5
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1376_7_6
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1380_16_10
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1380_7_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1380_9_8
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1384_16_9
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1384_8_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1388_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1392_16_0
+#print axioms Erdos151.Order67.Master.Spend37.Sloped.WideSlots.charge24_1396_16_0
+#print axioms Erdos151.Order67.Master.PureSide.Wide.wide_off
+#print axioms Erdos151.Order67.Master.PureSide.Wide.many_wide
 #print axioms Erdos151.Order67.Master.marked_cut_size
 #print axioms Erdos151.Order67.Master.ambient_width
 #print axioms Erdos151.Order67.Master.mixed_budget
