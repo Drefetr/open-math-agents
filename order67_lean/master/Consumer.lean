@@ -1,29 +1,10 @@
-import order67_lean.master.Tight38
-import order67_lean.master.Bounds38
-import order67_lean.master.Wide38Exclude
-import order67_lean.master.H38Small
-import order67_lean.master.Bounds39
-import order67_lean.master.Wide39Interpolate
-import order67_lean.master.H39Small
-import order67_lean.master.ClosedStar29
-import order67_lean.master.StarLabels28
-import order67_lean.master.Path128
-import order67_lean.master.StarClosed29
-import order67_lean.master.StrictRank38
-import order67_lean.master.End128
 import order67_lean.master.Wide39Exclude
+import order67_lean.master.H39Small
+import order67_lean.master.StrictRank38
 import order67_lean.master.LargeThree38
-import order67_lean.master.Survivor38
 import order67_lean.master.LargeCodegree128
-import order67_lean.master.PureLate38
-import order67_lean.master.PairApply38
-import order67_lean.master.End124
-import order67_lean.master.Span38
-import order67_lean.master.Pair34Apply
-import order67_lean.master.Crossing38
-import order67_lean.master.WideUse38
-import order67_lean.master.PureFinal38
-import order67_lean.master.Exclude38
+import order67_lean.master.Bounds39
+import order67_lean.master.Survivor38
 import order67_lean.master.WideLight37
 import order67_lean.master.TripleRange35
 import order67_lean.master.Master
@@ -41,8 +22,12 @@ example (a : Master.Local) (nine : Selection32.Nine34) (ten : ComparisonFloors.T
 
 example (a : Master.Local) (l : Master.Lower) (late : Master.Local28 a)
     {G : Exterior41.Host} (b : Master.Bad G) (stop : Reduction.NoSigning G)
-    (done : Reduction.Complete G) : 38 ≤ Reduction.highCount G :=
-  Master.reduced38 a l late b stop done
+    (done : Reduction.Complete G) : 39 ≤ Reduction.highCount G :=
+  Master.reduced39 a l late b stop done
+
+example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
+    (w : Reduction.Witness G Q) (n : Exterior41.order Q = 29) : 129 ≤ Exterior41.edges Q :=
+  Master.order29_edges129 a f w n
 
 example (a : Master.Local) {G Q : Exterior41.Host} (f : Master.Facts G)
     (w : Reduction.Witness G Q) (n : Exterior41.order Q = 30) : 132 ≤ Exterior41.edges Q :=
@@ -74,24 +59,24 @@ example : Master.maskSearch 0 2 1 3 = false := by decide +kernel
 example : Master.maskSearch Master.differences 0 13 Master.candidates = false := by decide +kernel
 
 example (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h38to39 : Master.Terminal) :
+    (h39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67 catalogues original local28 h38to39
+  Master.master67 catalogues original local28 h39
 
 example (endpoint : Master.ReducedEndpoint)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h38to39 : Master.Terminal) :
+    (h39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_reduced endpoint catalogues original local28 h38to39
+  Master.master67_of_reduced endpoint catalogues original local28 h39
 
 example (endpoint : Endpoint25.Safe25)
     (catalogues : Master.Local) (original : Master.Lower) (local28 : Master.Local28 catalogues)
-    (h38to39 : Master.Terminal) :
+    (h39 : Master.Terminal) :
     ∀ G : SimpleGraph (Fin 67), G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
-  Master.master67_of_safe25 endpoint catalogues original local28 h38to39
+  Master.master67_of_safe25 endpoint catalogues original local28 h39
 
 #print axioms Erdos151.Order67.Master.Price124.accept_false
 #print axioms Erdos151.Order67.Master.Price128.accept_false
@@ -571,6 +556,7 @@ example (endpoint : Endpoint25.Safe25)
 #print axioms Erdos151.Order67.Master.reduced36
 #print axioms Erdos151.Order67.Master.reduced37
 #print axioms Erdos151.Order67.Master.reduced38
+#print axioms Erdos151.Order67.Master.reduced39
 #print axioms Erdos151.Order67.Master.lower32
 #print axioms Erdos151.Order67.Master.lower31
 #print axioms Erdos151.Order67.Master.lower30

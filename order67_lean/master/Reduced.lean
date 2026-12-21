@@ -47,7 +47,7 @@ structure Placement where
   steps : List V
 
 def Eligible (p : Placement) : Prop :=
-  Reduced p.original p.reduced ∧ 38 ≤ Reduction.highCount p.reduced ∧ Run p.reduced p.steps
+  Reduced p.original p.reduced ∧ 39 ≤ Reduction.highCount p.reduced ∧ Run p.reduced p.steps
 
 /-- Every signed quantity must agree exactly with its natural table coordinate. -/
 structure Realizes (p : Placement) (key : Partition.Key) (x : Nat) : Prop where
@@ -85,24 +85,23 @@ theorem realize {p : Placement} (hp : Eligible p) :
   refine ⟨hp,rfl,rfl,?_,?_,?_,rfl,rfl,?_,cut,?_⟩ <;> simp only [keyOf] <;> omega
 
 noncomputable def ledger : Table :=
-  H38.table ++ H39.table
+  H39.table
 
-theorem verified : Block ledger 41781441855488 43980465111040 4700 55511 :=
-  H38.verified.append H39.verified
+theorem verified : Block ledger 42880953483264 43980465111040 1707 24439 :=
+  H39.verified
 
 structure Terminal : Prop where
   coverage : ∀ p key x, Realizes p key x → Contains (inputs ledger) key x
-  at38 : Sound H38.table Realizes
   at39 : Sound H39.table Realizes
 
-theorem excludeLater (t : Terminal) (r : Reduced G F) (lo : 38 ≤ Reduction.highCount F) : False := by
+theorem excludeLater (t : Terminal) (r : Reduced G F) (lo : 39 ≤ Reduction.highCount F) : False := by
   have f := r.facts
   have top := f.top
   obtain ⟨xs,legal,pos,n,e⟩ := run f.free f.cap r.order28 f.individual f.bad (by omega)
   have entry : Bridge ledger Eligible Realizes :=
     fun p hp => ⟨_,_,t.coverage p _ _ (realize hp),realize hp⟩
   have certified : Sound ledger Realizes :=
-    t.at38.append t.at39
+    t.at39
   exact verified.toClosed.exclude entry certified ⟨G,F,xs⟩ ⟨r,lo,legal,pos,n,e⟩
 
 end Erdos151.Order67.Master

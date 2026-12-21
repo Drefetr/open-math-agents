@@ -1,3 +1,4 @@
+import order67_lean.master.Exclude38
 import order67_lean.master.Exclude37
 import order67_lean.master.Exclude36
 import order67_lean.master.Exclude35
@@ -29,6 +30,8 @@ theorem dispatch {G F : Host} (a : Local) (l : Lower) (stop : NoSigning F) (done
   · exact exclude36 a l r.facts stop done r.order28 eq36
   by_cases eq37 : Reduction.highCount F = 37
   · exact exclude37 a l r.facts stop done r.order28 eq37
+  by_cases eq38 : Reduction.highCount F = 38
+  · exact exclude38 a l r.facts stop done r.order28 eq38
   exact excludeLater tail r (by omega)
 
 /-- A direct endpoint on completed noncolourable graphs suffices. -/
