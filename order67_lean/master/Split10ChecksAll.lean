@@ -1,0 +1,10 @@
+import order67_lean.master.Split10Checks00
+import order67_lean.master.Split10Checks01
+import order67_lean.master.Split10Checks02
+import order67_lean.master.Split10Checks03
+import order67_lean.master.Split10Checks04
+import order67_lean.master.Split10Checks05
+import order67_lean.master.Split10Checks06
+import order67_lean.master.Split10Checks07
+import order67_lean.master.Split10Checks08
+import order67_lean.master.Split10Checks09
