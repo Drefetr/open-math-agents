@@ -1,0 +1,6 @@
+import Order67ResidualTwelveExactAtlasTwentySevenGraphS211N1
+import Order67ResidualTwelveExactAtlasTwentySevenGraphS211N2
+import Order67ResidualTwelveExactAtlasTwentySevenGraphS215N0
+import Order67ResidualTwelveExactAtlasTwentySevenGraphS215N1
+
+/-! Combine the checked side-pair lifts. -/

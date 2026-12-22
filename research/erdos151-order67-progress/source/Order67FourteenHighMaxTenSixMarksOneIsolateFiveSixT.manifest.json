@@ -1,0 +1,149 @@
+{
+  "checkout_head": "2112888e62ffa51f3c25bde4bdd70c70a8d15b36",
+  "sources": [
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksOneIsolateT.py",
+      "bytes": 7760,
+      "sha256": "1c9b93a28486514fe9f8f09d89ce54cfa9cb108453bba88d4e08b80b8d82cdbf",
+      "git_blob": "f5161ea0fecebcadac0b6dac5173f16b6ffed3f1"
+    },
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksOneIsolateNoT.py",
+      "bytes": 11583,
+      "sha256": "662b26ebf810f821cda43f9e20243e15ea6246429f7925e24f9848b2188f2aa0",
+      "git_blob": "84b4fc18ecb1f3728f2539e232a0afa57a58aae9"
+    },
+    {
+      "file": "Order67FourteenHighDegreeNineFourSevenSpokes.py",
+      "bytes": 12754,
+      "sha256": "35284f7c435f902af3e8dde0899d4ba6c6f63a3a77dfc17f859d78a3b7a4653e",
+      "git_blob": "b152ccbab6640682ed4c5f15bf108151a6be14e2"
+    },
+    {
+      "file": "Order67FourSevenSpokeLRAT.lean",
+      "bytes": 6648,
+      "sha256": "fa968086a9583fac884f13864c1daca591379b10d30e272d2c093dcf1446f34e",
+      "git_blob": "50834b8a115e17e7b9e6bc02576ec1381bd2204d"
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "python-sat": "1.9.dev15",
+    "cadical": "2.1.2",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "formula_regeneration": "byte-for-byte from the listed sources",
+  "family": "five-six-t",
+  "computed": 5,
+  "cases": [
+    {
+      "index": 0,
+      "marked_pairs": 0,
+      "T_count": 5,
+      "endpoint_class_sizes": null,
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 83758,
+      "clauses": 180628,
+      "formula": {
+        "file": "six-marks-one-isolate-five-six-t-00.cnf",
+        "bytes": 3902033,
+        "sha256": "4163d541f14808179a5904e63747cbd2acd56c0d1d0f2900040e7d6b74459a4c"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-five-six-t-00.lrat",
+        "bytes": 18132493,
+        "sha256": "8ae6d522b10814305ef5d19c43f1d9c5ea05a4dbba27c1dc9cfcbe28329f729b"
+      }
+    },
+    {
+      "index": 1,
+      "marked_pairs": 0,
+      "T_count": 6,
+      "endpoint_class_sizes": null,
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 89997,
+      "clauses": 194526,
+      "formula": {
+        "file": "six-marks-one-isolate-five-six-t-01.cnf",
+        "bytes": 4213159,
+        "sha256": "a59eb3b9f65b996c3844897a90ab9b1a6968b6820dc346263ee6e01c994d2118"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-five-six-t-01.lrat",
+        "bytes": 21625477,
+        "sha256": "efa023c2791a2d40eb6afa465c14c3a0fc7d55e99c0672639c7ffe4c04c5ed1f"
+      }
+    },
+    {
+      "index": 2,
+      "marked_pairs": 1,
+      "T_count": 5,
+      "endpoint_class_sizes": [
+        2,
+        3
+      ],
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 83761,
+      "clauses": 180645,
+      "formula": {
+        "file": "six-marks-one-isolate-five-six-t-02.cnf",
+        "bytes": 3902065,
+        "sha256": "1cd25d19e656edb37ce1446dff4d1899f2bdb959debb627931701dacb8ef32f4"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-five-six-t-02.lrat",
+        "bytes": 933559,
+        "sha256": "1569bafb765b640e651ce8d74b7187de624e46f0c867ea27e4947d342aadc854"
+      }
+    },
+    {
+      "index": 3,
+      "marked_pairs": 1,
+      "T_count": 6,
+      "endpoint_class_sizes": [
+        2,
+        4
+      ],
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 90000,
+      "clauses": 194550,
+      "formula": {
+        "file": "six-marks-one-isolate-five-six-t-03.cnf",
+        "bytes": 4213221,
+        "sha256": "5b669aed499fea249ba81a504aaaae33e47aa5318baf7d56523bd5c8cf75f477"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-five-six-t-03.lrat",
+        "bytes": 1097072,
+        "sha256": "d413ab8319270bea0e7a7140a95a53ab45b1cef32067cf96e1ffe3bf327ac8d0"
+      }
+    },
+    {
+      "index": 4,
+      "marked_pairs": 1,
+      "T_count": 6,
+      "endpoint_class_sizes": [
+        3,
+        3
+      ],
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 90000,
+      "clauses": 194548,
+      "formula": {
+        "file": "six-marks-one-isolate-five-six-t-04.cnf",
+        "bytes": 4213205,
+        "sha256": "f75aef14f32dafac3b807a5b68a0374ca919f8b305a327e379cd98c42bb434f1"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-five-six-t-04.lrat",
+        "bytes": 8137093,
+        "sha256": "c5a5adb22d4e004ccfad3f5143e36697f7a43012d99e27d17401872bd0e785cd"
+      }
+    }
+  ]
+}

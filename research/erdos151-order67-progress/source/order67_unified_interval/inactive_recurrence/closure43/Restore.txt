@@ -1,0 +1,26 @@
+1 bases 1
+2 bases 2
+3 bases 4
+4 bases 10
+5 bases 29
+6 bases 82
+7 bases 170
+8 bases 75
+9 bases 3
+10 bases 0
+maximum internal degree 10
+8 masks 9999 pairs 19794 triples 24 bases allowing triples 6
+9 masks 611 pairs 37 triples 0 bases allowing triples 0
+triple prefixes by length 78 24 96 40 0 0 0 0 0
+ordered pair prefixes 238 2489 19000 24531 4025 257 6 0 0
+maximum internal degree 11
+8 masks 9999 pairs 19794 triples 24 bases allowing triples 6
+9 masks 611 pairs 37 triples 0 bases allowing triples 0
+triple prefixes by length 78 24 96 140 0 0 0 0 0
+ordered pair prefixes 338 4426 40211 66742 16150 2329 222 122 0
+maximum internal degree 12
+8 masks 9999 pairs 19794 triples 24 bases allowing triples 6
+9 masks 611 pairs 37 triples 0 bases allowing triples 0
+triple prefixes by length 78 24 96 347 51 0 0 0 0
+ordered pair prefixes 521 81 36 1 0 0 0 0 0
+all restoration tests passed

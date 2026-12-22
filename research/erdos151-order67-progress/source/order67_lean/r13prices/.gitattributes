@@ -1,0 +1,5 @@
+# Keep the interface and generated-file checksums stable across checkouts.
+*.lean text eol=lf
+*.py text eol=lf
+*.sha256 text eol=lf
+*.md text eol=lf

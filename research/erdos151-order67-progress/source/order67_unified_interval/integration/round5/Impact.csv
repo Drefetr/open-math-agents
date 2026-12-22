@@ -1,0 +1,6 @@
+agent,status,alone_states,alone_groups,alone_records,alone_record_X,increment_states,increment_groups,increment_records,increment_record_X,cumulative_states,cumulative_groups,cumulative_records,cumulative_record_X,overlap_records,overlap_record_X
+1,pending,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2,pending,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+3,pending,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+4,pending,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+5,pending,0,0,0,0,0,0,0,0,0,0,0,0,0,0

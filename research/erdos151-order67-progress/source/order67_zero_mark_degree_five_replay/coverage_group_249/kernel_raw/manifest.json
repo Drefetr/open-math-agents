@@ -1,0 +1,47 @@
+{
+  "scope": "Selected raw-cut representatives of outside topology 249",
+  "python": "3.13.4",
+  "lean": "4.33.1",
+  "generator_sha256": "ff05d0c75c7affe0b6590f4eaa0f391462ac7914006cde07dc7b1c0e02c91ba1",
+  "raw_cases_sha256": "47e14ba0ab254f5e3c82ddf7fe769a90c34fc741398c76b1ac1479082104ec6e",
+  "arithmetic_definitions": {
+    "Order67PackedRawScreen.lean": "0ff9e0eb134cee2f7c0066212e596b145c532e7dfde9705ac0cab2afa1dc5233",
+    "Order67SpokeRawCuts.lean": "909001a22b674f18c7e566ca2b58ab445d184d83a053c068e4b14a1ca7ba511e"
+  },
+  "results": [
+    {
+      "index": 0,
+      "cuts": [
+        3
+      ],
+      "checked_theorem": "Group249RawCase0.checked",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "generated_source_sha256": {
+        "Group249RawCase0.lean": "43af5ea81c4fccaab506d48c2d79bbcc9b50260cc0600cabb90ba2f0b645801c",
+        "Group249RawCase0Profiles.lean": "990f0b892acf1cddc10c7fbd3d14de4726803a1a6182efe6dfc1004b7560e931",
+        "Group249RawCase0Stage0.lean": "801ffc0381ab2db5e4ad6e2ad27228598d3056dd2fbae2dc1e260a3a6df24d6a",
+        "Group249RawCase0Stage1.lean": "fbde7af29fb0a332d5e997244a724e678407b788edc5d1437c93bd4335977209"
+      }
+    },
+    {
+      "index": 55,
+      "cuts": [
+        8
+      ],
+      "checked_theorem": "Group249RawCase55.checked",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "generated_source_sha256": {
+        "Group249RawCase55.lean": "0621ebd66991f467e760dc7c9746e68c3be4cc4e182ce2fbc2228135211be0dd",
+        "Group249RawCase55Profiles.lean": "97c49b1d585121c586c9c609a8eac612cc40ccb7a1f86ce9486e200453a59f09",
+        "Group249RawCase55Stage0.lean": "93bbc82be0923e41722f3b6cb5066d415620015098257b3b2364804432fd0b8a",
+        "Group249RawCase55Stage1.lean": "7807ff58d3d1c1be146ad4539ee3b3dd7d26423d71fb189f4ccefac0b7615900"
+      }
+    }
+  ]
+}

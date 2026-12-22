@@ -1,0 +1,4 @@
+'Erdos151.Order67.G11.LowerDrop.selected_bounds' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.light_degree_sum' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.small_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.large_drop' depends on axioms: [propext, Quot.sound]

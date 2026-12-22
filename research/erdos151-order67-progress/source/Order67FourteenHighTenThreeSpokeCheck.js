@@ -1,0 +1,400 @@
+// Marked degree-ten, three-spoke cut with three unselected seven-spoke highs.
+const bitCounts = new Uint8Array(1 << 14);
+const bitIndices = [[]];
+for (let mask = 1; mask < bitCounts.length; mask++) {
+  const bit = mask & -mask;
+  bitCounts[mask] = bitCounts[mask ^ bit] + 1;
+  bitIndices.push([31 - Math.clz32(bit), ...bitIndices[mask ^ bit]]);
+}
+const pop = (mask) => bitCounts[mask];
+const bits = (mask) => bitIndices[mask];
+
+function perms(items) {
+  if (!items.length) return [[]];
+  return items.flatMap((item, i) => perms(items.filter((_, j) => i !== j)).map((tail) => [item, ...tail]));
+}
+
+function run(c, knownSeven, labeled, capX, refine, mateType, etaMark, stronger, skipMates, early) {
+  const t = 10 - c;
+  const w = 13 - t;
+  const first = t + 1;
+  const lowerOrdinary = 14 * t - 54;
+  const counter = {profiles: 0, cuts: 0, completions: 0, passedProbes: 0, ordinaryPass: 0, privatePass: 0, survivors: 0};
+  const examples = [];
+  const types = [];
+  for (let low = 6; low >= 1; low--) for (let k = 0; k <= w; k++) {
+    const b = low + 1 + k;
+    if (b < 6 || b > (skipMates ? 9 : 10) || b === 10 && low > 5) continue;
+    let g = (b === 9 ? 10 : 12) - k;
+    if (low === 6) g = [8, capX || knownSeven === 3 ? 6 : 8, 5][k];
+    if (low === 5) g = [10, 10, 7, 5, 4][k];
+    if (b === 10) g = low - 1;
+    types.push({low, k, b, g});
+  }
+  const choices = Array.from({length: w + 1}, (_, k) => Array.from({length: 1 << w}, (_, mask) => mask).filter((mask) => pop(mask) === k));
+  const labels = Array.from({length: w}, (_, i) => i);
+  const relabelings = knownSeven === null ? perms(labels) : perms(labels.slice(0, knownSeven))
+    .flatMap((seven) => perms(labels.slice(knownSeven)).map((other) => [...seven, ...other]));
+  const remaps = (labeled ? [labels] : relabelings).map((p) => Array.from({length: 1 << w}, (_, mask) =>
+    bits(mask).reduce((sum, i) => sum | (1 << p[i]), 0)));
+
+  function testCut(profile, rows, eta, ordinary) {
+    const adj = Array(14).fill(0);
+    const columns = Array(w).fill(0);
+    adj[0] = ((1 << t) - 1) << 1;
+    for (let i = 0; i < rows.length; i++) {
+      adj[i + 1] = 1 | (rows[i] << first);
+      for (const j of bits(rows[i])) {
+        adj[first + j] |= 1 << (i + 1);
+        columns[j]++;
+      }
+    }
+    if (columns.reduce((sum, n) => sum + Math.min(2, n), 0) < 21 - 2 * t + eta) return;
+    if (knownSeven !== null && columns.slice(0, knownSeven).some((d) => d > 1)) return;
+    counter.cuts++;
+    if (early) {
+      let ceiling = ordinary;
+      for (let i = 1; i <= t; i++) {
+        const {b, low, g} = profile[i - 1];
+        if (!(b === 9 && low === 5 || b === 8 && low === 6 && capX)) continue;
+        const candidates = Array.from({length: w}, (_, j) => first + j).filter((j) => !(adj[j] & (1 << i)));
+        if (!candidates.some((j, index) => candidates.slice(index + 1).some((k) => !(adj[j] & adj[k])))) {
+          ceiling -= g - (low - 1);
+        }
+      }
+      if (ceiling < lowerOrdinary) return;
+    }
+    const optional = [];
+    for (let i = first; i < 14; i++) for (let j = i + 1; j < 14; j++) if (!(adj[i] & adj[j])) optional.push([i, j]);
+
+    function finalized() {
+      counter.completions++;
+      const hh = adj.map(pop);
+      const upper = [10, ...profile.map((kind) => kind.b)];
+      for (let i = first; i < 14; i++) {
+        const h = hh[i];
+        const isSeven = knownSeven !== null && i < first + knownSeven;
+        const cMax = knownSeven === null && h <= 1 ? 7 : 6;
+        upper.push(isSeven ? 7 + h : h >= 5 && h <= 7 ? 10 : Math.min(9, h + cMax));
+      }
+      const lowAt = (i) => upper[i] - hh[i];
+      function fits(hub, support, order, retained, centered) {
+        let raw = 5 * (order - pop(support));
+        let delta = 0;
+        for (const i of bits(support)) { raw += upper[i]; delta += 7 - lowAt(i); }
+        const floor = order === 9 ? 52 : 63;
+        if (raw - centered < floor) return false;
+        let e = centered;
+        for (let i = 0; i < 14; i++) {
+          if (i === hub || support & (1 << i)) continue;
+          const k = pop(adj[i] & support);
+          delta += Math.max(0, 2 - k);
+          e += Math.max(0, k - 2);
+        }
+        return raw - e >= floor && 5 * order + 28 - retained - delta >= floor;
+      }
+
+      function nineFits(hub, originalBare = 9) {
+        const old = adj[hub];
+        const low = lowAt(hub);
+        if (fits(hub, old, 9, low, originalBare - 2)) return true;
+        const test = (kept, r, excess, gain) => {
+          if (fits(hub, kept, 10, r, excess)) return true;
+          const prior = [];
+          for (let i = 0; i < 14; i++) {
+            if (i === hub || old & (1 << i) || adj[i] & kept) continue;
+            const support = kept | (1 << i);
+            if (fits(hub, support, 10, r, excess)) return true;
+            if (gain === 2 && prior.some((j) => !(adj[j] & (1 << i)) && fits(hub, support | (1 << j), 10, r, excess))) return true;
+            prior.push(i);
+          }
+          return false;
+        };
+        if (low > 0 && test(old, low - 1, originalBare - 3, 2)) return true;
+        if (bits(old).some((i) => test(old ^ (1 << i), low, originalBare - 3, 2))) return true;
+        return test(old, low, originalBare - 2, 1);
+      }
+
+      function strongest() {
+        for (let i = 0; i <= t; i++) {
+          if (upper[i] === 10 && !fits(i, adj[i], 10, lowAt(i), 8)) return false;
+          if (upper[i] === 9 && !nineFits(i)) return false;
+        }
+        return true;
+      }
+
+      if (!strongest()) return;
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (let i = first; i < 14; i++) {
+          const old = upper[i];
+          if (upper[i] === 10 && !fits(i, adj[i], 10, lowAt(i), 8)) upper[i]--;
+          if (upper[i] === 9 && !nineFits(i)) upper[i]--;
+          if (upper[i] < Math.max(6, hh[i])) return;
+          changed ||= old !== upper[i];
+        }
+        if (changed && !strongest()) return;
+      }
+      counter.passedProbes++;
+
+      // Ordinary extra-low link tests at selected spokes.
+      let adjustedOrdinary = ordinary;
+      const gBounds = [];
+      for (let i = 1; i <= t; i++) {
+        const {low, b, g} = profile[i - 1];
+        let tighter = g;
+        if (b === 6 && !nineFits(i, 6)) tighter = Math.min(tighter, low + 5);
+        if (b === 7 && !fits(i, adj[i], 10, low, 5)) tighter = Math.min(tighter, low + 5);
+        if (b === 7 && !nineFits(i, 7)) tighter = Math.min(tighter, low + 2);
+        if (b === 8 && !fits(i, adj[i], 10, low, 6)) tighter = Math.min(tighter, low + 2);
+        if (b === 8 && !nineFits(i, 8)) tighter = Math.min(tighter, low);
+        if (knownSeven !== 3) {
+          if (b === 9 && !fits(i, adj[i], 10, low, 7)) tighter = Math.min(tighter, low);
+          if (b === 8 && low === 6 && upper.filter((value) => value === 10).length === 1
+            && upper.slice(first).every((value) => value <= 8)) tighter = Math.min(tighter, low - 1);
+        }
+        adjustedOrdinary += tighter - g;
+        gBounds.push(tighter);
+      }
+      if (adjustedOrdinary < lowerOrdinary) return;
+      counter.ordinaryPass++;
+
+      function markedTenPossible(mark, required, retained, centered, count) {
+        const candidates = [];
+        for (let i = 0; i < 14; i++) {
+          if (i === mark || required & (1 << i) || adj[i] & required) continue;
+          candidates.push(i);
+        }
+        function select(start, mask, missing) {
+          if (missing === 0) return fits(mark, mask, 10, retained, centered);
+          for (let i = start; i <= candidates.length - missing; i++) {
+            const node = candidates[i];
+            if (!(adj[node] & mask) && select(i + 1, mask | (1 << node), missing - 1)) return true;
+          }
+          return false;
+        }
+        return select(0, required, count);
+      }
+
+      for (let z = first; z < first + knownSeven; z++) {
+        if (!adj[z]) continue;
+        const mate = bits(adj[z])[0];
+        if (mate < 1 || mate > t) continue;
+        const {b, low} = profile[mate - 1];
+        if (b === 9 && !markedTenPossible(z, 1 << mate, 5, 4, 3)) return;
+        if (b === 8 && (low === 6 || !Array.from({length: 3}, (_, gain) => gain)
+          .some((gain) => markedTenPossible(mate, adj[mate], low, 6, gain)))) {
+          if (!markedTenPossible(z, 1 << mate, 5, 4, 3)) return;
+        }
+      }
+      counter.privatePass++;
+      if (refine && !ordinaryRefinement()) return;
+      counter.survivors++;
+      if (examples.length < 20) examples.push({profile: profile.map(({b, low}) => [b, low]), rows: [...rows], adj: [...adj], upper, ordinary: adjustedOrdinary});
+
+      function ordinaryRefinement() {
+        const h = adj.map(pop);
+        const exact = (i) => i <= t || i < first + knownSeven;
+        const noBareObstruction = (i, j) => i !== j && !(adj[i] & (1 << j)) && !(adj[i] & adj[j]);
+        const highExtraCandidates = (i) => bits((1 << 14) - 1).filter((j) => j !== 0
+          && !(i <= t && j <= t) && noBareObstruction(i, j));
+        const pureNine = upper.map((b, i) => {
+          if (b < 9 || h[i] < 3 || h[i] > 9) return false;
+          const low = 9 - h[i];
+          if (low === 6) return true;
+          if (low !== 5 && fits(i, adj[i], 10, low, 7)) return false;
+          const candidates = highExtraCandidates(i);
+          return !candidates.some((j, pos) => candidates.slice(pos + 1).some((k) => noBareObstruction(j, k)
+            && !(j <= t && k <= t)));
+        });
+        const tenCount = upper.filter((b) => b === 10).length;
+        const exactPure = new Set();
+
+        function minIntrinsic(b, i) {
+          if (b === 10) return 4;
+          if (b === 9) return pureNine[i] ? 5 : 2;
+          if (b === 8 && h[i] === 2 && tenCount <= 2) return 3;
+          return 0;
+        }
+
+        function ordinaryFits(mark, support, n, retained, centerBare, centerOrdinary, extraHigh = -1) {
+          const selected = bits(support);
+          const floor = n === 9 ? 52 : 63;
+          let raw = 5 * (n - selected.length), deficit = 0;
+          const choices = [];
+          for (const i of selected) {
+            let b = upper[i];
+            if (i === extraHigh) {
+              b = Math.min(9, b);
+              if (b === 9 && pureNine[i]) b = 8;
+              if (exact(i) && b !== upper[i]) return false;
+            }
+            raw += b;
+            deficit += 7 + h[i] - b;
+            choices.push([i, b]);
+          }
+          let excess = centerBare;
+          for (let i = 0; i < 14; i++) {
+            if (i === mark || support & (1 << i)) continue;
+            const d = pop(adj[i] & support);
+            excess += Math.max(0, d - 2);
+            deficit += Math.max(0, 2 - d);
+          }
+          const maxLoss = Math.min(raw - excess - floor, 5 * n + 28 - retained - deficit - floor);
+          if (maxLoss < 0) return false;
+          const budget = (n === 9 ? 19 : 36) - (excess + centerOrdinary - centerBare);
+          if (budget < 0) return false;
+          function choose(j, loss, cost) {
+            if (cost > budget) return false;
+            if (j === choices.length) return true;
+            const [i, b] = choices[j];
+            const min = exact(i) ? upper[i] : Math.max(6, h[i], b - maxLoss + loss);
+            for (let actual = b; actual >= min; actual--) {
+              if (choose(j + 1, loss + b - actual, cost + minIntrinsic(actual, i))) return true;
+            }
+            return false;
+          }
+          return choose(0, 0, 0);
+        }
+
+        function extendedNine(mark, bare, low, extra = -1) {
+          const original = adj[mark] | (extra < 0 ? 0 : 1 << extra);
+          if (ordinaryFits(mark, original, 9, low, bare - 2, 7, extra)) return true;
+          const test = (kept, r, bareE, ordinaryE, add) => {
+            if (ordinaryFits(mark, kept, 10, r, bareE, ordinaryE, extra)) return true;
+            const candidates = [];
+            for (let i = 0; i < 14; i++) {
+              if (i === mark || original & (1 << i) || adj[i] & kept) continue;
+              const support = kept | (1 << i);
+              if (ordinaryFits(mark, support, 10, r, bareE, ordinaryE, extra)) return true;
+              if (add === 2 && candidates.some((j) => !(adj[i] & (1 << j)) && ordinaryFits(mark, support | (1 << j), 10, r, bareE, ordinaryE, extra))) return true;
+              candidates.push(i);
+            }
+            return false;
+          };
+          if (pop(original) < 9 && test(original, Math.max(0, low - 1), bare - 3, 6, 2)) return true;
+          for (const i of bits(original)) if (test(original ^ (1 << i), low, bare - 3, 6, 2)) return true;
+          return test(original, low, bare - 2, 7, 1);
+        }
+
+        for (let i = 1; i <= t; i++) {
+          const {low, b} = profile[i - 1];
+          const old = gBounds[i - 1];
+          let bound = old;
+          if (b === 6 && !extendedNine(i, 6, low)) bound = Math.min(bound, low + 5);
+          if (b === 7 && !ordinaryFits(i, adj[i], 10, low, 5, 8)) bound = Math.min(bound, low + 5);
+          if (b === 7 && !extendedNine(i, 7, low)) bound = Math.min(bound, low + 2);
+          if (b === 8 && !ordinaryFits(i, adj[i], 10, low, 6, 8)) bound = Math.min(bound, low + 2);
+          if (b === 8 && !extendedNine(i, 8, low)) bound = Math.min(bound, low);
+          if (b === 10 || b === 9 && pureNine[i]) exactPure.add(i);
+          if (b === 9 && pureNine[i]) bound = Math.min(bound, low - 1);
+          if (b === 8 && bound <= low) {
+            const choices = highExtraCandidates(i).filter((j) => extendedNine(i, 8, low, j));
+            if (!choices.some((j, index) => choices.slice(index + 1).some((k) => noBareObstruction(j, k)))) {
+              bound = Math.min(bound, low - 1);
+              exactPure.add(i);
+            }
+          }
+          adjustedOrdinary += bound - old;
+          gBounds[i - 1] = bound;
+          if (adjustedOrdinary < lowerOrdinary) return false;
+        }
+        if (stronger) {
+          let ordinaryIntrinsic = 0, cap = 0, unmarkedExcess = 0;
+          for (let w = first; w < 14; w++) {
+            const bare = pop(adj[w] & adj[0]);
+            const possible = highExtraCandidates(w).filter((i) => i >= 1 && i <= t && !exactPure.has(i)).length;
+            cap += Math.min(2, bare + possible);
+            unmarkedExcess += Math.max(0, bare - 2);
+          }
+          if (adjustedOrdinary < 14 * t - 54 + 2 * w - cap) return false;
+          for (let i = 1; i <= t; i++) {
+            const extra = exactPure.has(i) ? 0 : highExtraCandidates(i).length;
+            ordinaryIntrinsic += Math.max(0, 13 - gBounds[i - 1] - h[i] - extra);
+            const {b, low} = profile[i - 1];
+            if (b === 9 && !extendedNine(i, 9, low)) return false;
+            if (b === 10 && !ordinaryFits(i, adj[i], 10, low, 8, 8)) return false;
+          }
+          if (ordinaryIntrinsic + 8 + unmarkedExcess > 36) return false;
+        }
+        return ordinaryFits(0, adj[0], 10, c, 8, 8);
+      }
+    }
+
+    function extend(index) {
+      if (index === optional.length) return finalized();
+      extend(index + 1);
+      const [i, j] = optional[index];
+      if (adj[i] & adj[j]) return;
+      if (knownSeven !== null && (i < first + knownSeven && adj[i] || j < first + knownSeven && adj[j])) return;
+      adj[i] |= 1 << j;
+      adj[j] |= 1 << i;
+      extend(index + 1);
+      adj[i] ^= 1 << j;
+      adj[j] ^= 1 << i;
+    }
+    extend(0);
+  }
+
+  const profile = [];
+  function collectProfiles(start, eta, k, ordinary) {
+    if (profile.length === t) {
+      if (etaMark !== null && eta !== etaMark) return;
+      if (mateType !== null && !profile.some(({b, low}) => b === 10 && low === mateType)) return;
+      if (ordinary < lowerOrdinary || k < 21 - 2 * t + eta) return;
+      counter.profiles++;
+      const rows = [];
+      function collectGroups(stabilizer) {
+        const start = rows.length;
+        if (start === t) return testCut(profile, rows, eta, ordinary);
+        let end = start + 1;
+        while (end < t && profile[end] === profile[start]) end++;
+        const candidates = choices[profile[start].k];
+        function collectRows(firstChoice) {
+          if (rows.length === end) {
+            const group = rows.slice(start);
+            const fixesGroup = [];
+            for (const remap of stabilizer) {
+              const image = group.map((mask) => remap[mask]).sort((a, b) => a - b);
+              let i = 0;
+              while (i < group.length && image[i] === group[i]) i++;
+              if (i === group.length) fixesGroup.push(remap);
+              else if (image[i] < group[i]) return;
+            }
+            collectGroups(fixesGroup);
+            return;
+          }
+          for (let i = firstChoice; i < candidates.length; i++) {
+            rows.push(candidates[i]);
+            collectRows(i);
+            rows.pop();
+          }
+        }
+        collectRows(0);
+      }
+      collectGroups(remaps);
+      return;
+    }
+    for (let i = start; i < types.length; i++) {
+      const kind = types[i];
+      const cost = 6 - kind.low;
+      if (eta + cost > Math.min(etaMark ?? 5, 5 - (knownSeven ?? 0))) continue;
+      profile.push(kind);
+      collectProfiles(i, eta + cost, k + kind.k, ordinary + kind.g);
+      profile.pop();
+    }
+  }
+  collectProfiles(0, 0, 0, 0);
+  console.log(c, knownSeven, JSON.stringify({counter, examples}));
+}
+
+const args = process.argv.slice(2);
+const sevenArg = args.find((value) => value.startsWith('--seven='));
+const mateArg = args.find((value) => value.startsWith('--mate='));
+const etaArg = args.find((value) => value.startsWith('--eta='));
+run(3, sevenArg === undefined ? 3 : Number(sevenArg.slice(8)),
+  args.includes('--labeled'), args.includes('--x-cap'), args.includes('--refine'),
+  mateArg === undefined ? null : Number(mateArg.slice(7)),
+  etaArg === undefined ? null : Number(etaArg.slice(6)),
+  args.includes('--strong-refine'), args.includes('--skip-mates'), args.includes('--early'));

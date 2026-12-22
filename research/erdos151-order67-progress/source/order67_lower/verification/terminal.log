@@ -1,0 +1,6 @@
+'Erdos151.Order67.G11.LowerTerminal.increments' does not depend on any axioms
+'Erdos151.Order67.G11.LowerTerminal.summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.payment' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.single' depends on axioms: [propext, Quot.sound]

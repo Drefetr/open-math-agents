@@ -1,0 +1,75 @@
+Eight and nine patterns {(8, 'start'): 93, (8, 'triangle'): 6, (9, 'start'): 7654, (9, 'triangle'): 305, (9, 'blocked'): 4}
+All eliminated by pair recolouring or the endpoint test.
+At least 3776 by number of triangles {16: 54, 20: 157, 18: 288, 17: 231, 19: 184}
+After the triangle test {16: 1, 20: 156, 19: 1}
+All eliminated by pair recolouring.
+Verified 760T <= 1524E.
+order 24 194 to 64
+8 signatures 13
+8 totals 549
+9 signatures 5
+9 totals 30
+matched totals 0 paired multisets 0
+None compatible at 24
+order 28 228 to 66
+8 signatures 14
+8 totals 895
+9 signatures 5
+9 totals 39
+matched totals 0 paired multisets 0
+None compatible at 28
+order 32 247 to 67
+8 signatures 14
+8 totals 1720
+9 signatures 6
+9 totals 81
+matched totals 2 paired multisets 6
+None compatible at 32
+order 36 270 to 72
+8 signatures 15
+8 totals 3363
+9 signatures 7
+9 totals 172
+matched totals 3 paired multisets 9
+None compatible at 36
+Verified 2E > T for 24 through 37.
+Maximal link records 11232
+H30full 21419 columns 722 prices gap -356436609 rounding 203901 upper -356232708
+Deletion table 34f6d20af8a5911d72c54a6a481f5b581bc6c5b4c0e58da31713b5ff6a92b445
+H30e14 44495 columns 1071 prices gap -4413063318 rounding 29065 upper -4413034253
+H30e22 46383 columns 1030 prices gap -125190471404 rounding 209377 upper -125190262027
+H30e30 40916 columns 1064 prices gap -32354723455 rounding 35010 upper -32354688445
+H30e32 52011 columns 1038 prices gap -47794261927 rounding 197018 upper -47794064909
+H30e48 69959 columns 1035 prices gap -281931010210 rounding 206912 upper -281930803298
+H31full 21419 columns 733 prices gap -181006938 rounding 30571 upper -180976367
+H31e20 40890 columns 1017 prices gap -64976743483 rounding 39853 upper -64976703630
+H31e22 44140 columns 989 prices gap -56930703173 rounding 25566 upper -56930677607
+H31e28 40786 columns 1036 prices gap -213405843302 rounding 34909 upper -213405808393
+H31e30 40760 columns 1025 prices gap -15581414038 rounding 109752 upper -15581304286
+H31e32 43750 columns 1010 prices gap -19173584012 rounding 58153 upper -19173525859
+H31e38 40656 columns 990 prices gap -26432598212 rounding 52421 upper -26432545791
+H31e40 44803 columns 1063 prices gap -23524314729 rounding 213731 upper -23524100998
+H31e48 66851 columns 1073 prices gap -131368820263 rounding 23587 upper -131368796676
+H31e18t24 39752 columns 1035 prices gap -21323534068 rounding 51641 upper -21323482427
+H31e18t29 40351 columns 1014 prices gap -13261794882 rounding 53257 upper -13261741625
+H31e14D 39772 columns 1053 prices gap -58631198190 rounding 40893 upper -58631157297
+H31e14W 39222 columns 1045 prices gap -180368114123 rounding 238817 upper -180367875306
+H31e14low 39222 columns 1038 prices gap -6052232321 rounding 261042 upper -6051971279
+H31e14bare 39222 columns 991 prices gap -46622760946 rounding 62428 upper -46622698518
+H31e16D 40312 columns 1063 prices gap -16218839617 rounding 133204 upper -16218706413
+H31e16W 39223 columns 1023 prices gap -141676813541 rounding 199344 upper -141676614197
+H31e16low 39223 columns 1032 prices gap -40150222970 rounding 72419 upper -40150150551
+H31e16bare 39223 columns 1001 prices gap -6764648931 rounding 52661 upper -6764596270
+Separate colourable restrictions at H=30
+(None, 1386, 0, 55) 15591 columns 468 prices gap -27625548 rounding 30739 upper -27594809
+(1384, 1384, 0, 55) 15591 columns 616 prices gap -54100773 rounding 31106 upper -54069667
+(1356, 0, 0, 55) 15591 columns 629 prices gap -5768856984 rounding 29398 upper -5768827586
+(1360, 0, 1, 55) 15591 columns 657 prices gap -2017193709 rounding 22631 upper -2017171078
+(1362, 0, 2, 55) 15591 columns 626 prices gap -5719751557 rounding 33482 upper -5719718075
+(1366, 0, 3, 55) 15591 columns 662 prices gap -2096635502 rounding 32543 upper -2096602959
+(1368, 0, 4, 55) 15591 columns 647 prices gap -5599228409 rounding 40510 upper -5599187899
+(1372, 0, 5, 55) 15591 columns 608 prices gap -1895081092 rounding 21192 upper -1895059900
+(1374, 0, 6, 55) 15591 columns 621 prices gap -5672474495 rounding 22160 upper -5672452335
+(1378, 0, 7, 55) 15591 columns 691 prices gap -2905167233 rounding 28331 upper -2905138902
+(1382, 0, 8, 55) 15591 columns 643 prices gap -1608377312 rounding 36228 upper -1608341084
+All new integer checks passed.

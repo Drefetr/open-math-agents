@@ -1,0 +1,129 @@
+Triangle-free order 1 representatives 1 chord patterns 1 maximum 0
+Triangle-free order 2 representatives 2 chord patterns 3 maximum 1
+Triangle-free order 3 representatives 3 chord patterns 7 maximum 1
+Triangle-free order 4 representatives 7 chord patterns 43 maximum 2
+Triangle-free order 5 representatives 14 chord patterns 227 maximum 3
+Triangle-free order 6 representatives 38 chord patterns 2427 maximum 3
+Triangle-free order 7 representatives 107 chord patterns 26027 maximum 4
+K4-free base order 1 representatives 1 adjacent extensions 0
+K4-free base order 2 representatives 2 adjacent extensions 0
+K4-free base order 3 representatives 4 adjacent extensions 0
+K4-free base order 4 representatives 10 adjacent extensions 1
+K4-free base order 5 representatives 29 adjacent extensions 22
+K4-free base order 6 representatives 120 adjacent extensions 1038
+K4-free base order 7 representatives 685 adjacent extensions 38201
+K4-free base order 8 representatives 6431 adjacent extensions 2236526
+Triangle-free order 1 representatives 1 sorted triples 1 surplus at most 0
+Triangle-free order 2 representatives 2 sorted triples 4 surplus at most 0
+Triangle-free order 3 representatives 3 sorted triples 17 surplus at most 0
+Triangle-free order 4 representatives 7 sorted triples 613 surplus at most 2
+Triangle-free order 5 representatives 14 sorted triples 27826 surplus at most 2
+Triangle-free order 6 representatives 38 sorted triples 9386528 surplus at most 3
+K4-free order 11 minimum degree 6 checked 10790
+K4-free order 11 minimum degree 7 checked 1
+K4-free order 12 minimum degree 7 checked 835
+K4-free order 12 minimum degree 8 checked 1
+BipWidth
+k=4 l=10 nonex=2 80 96 192 192 129 130 15 60  [996 2]
+k=4 l=11 nonex=6 112 96 192 192 129 131 15 60  [996 6]
+k=4 l=12 nonex=24 112 112 192 192 131 131 15 60  [996 24]
+k=4 l=10 nonex=3 48 144 96 192 67 133 28 42  [996 3]
+k=3 l=10 nonex=3 40 80 224 193 130 5 14 28  [996 3]
+k=3 l=11 nonex=12 168 112 224 65 130 7 14 21  [996 12]
+k=3 l=12 nonex=39 56 112 224 193 131 7 14 28  [994 1] [996 38]
+7 graphs, 1 score 994, 88 score 996
+Inactive
+Seven-position links 107 proper colourings 14090 worst cost 11
+Degree 4 completions 179192 saturated 2235 non-four-colourable 128
+Degree 5 completions 312225 saturated 11376 non-four-colourable 290
+Order eleven non-four-colourable graphs 56 seven-position links 407 worst cost 9
+StartSix
+1 1 0 0
+2 2 0 0
+3 4 0 0
+4 10 0 0
+5 29 0 0
+6 120 0 0
+CrossCoverage
+m=2 graphs=1 types=2 colourings=2
+m=3 graphs=1 types=4 colourings=5
+m=4 graphs=4 types=24 colourings=46
+m=5 graphs=7 types=67 colourings=224
+m=6 graphs=24 types=338 colourings=2349
+m=7 graphs=69 types=1307 colourings=22232
+Lost cap checks 56
+Induced eight-link caps [0, 0, 1, 2, 4, 6, 8, 10, 12]
+full 21419 columns 720 prices gap -69061809 rounding 204571 upper -68857238
+Upper deletion table a4b6a0075018ce5fc28d71e851b4bd71354789b411a879122c695224b00fcbe8
+debt 43669 columns 1040 prices gap -87410715746 rounding 33216 upper -87410682530
+small 39475 columns 1031 prices gap -19701441769 rounding 75774 upper -19701365995
+mid 42055 columns 996 prices gap -24413061800 rounding 35825 upper -24413025975
+large 41959 columns 1046 prices gap -45262279495 rounding 41428 upper -45262238067
+first 41863 columns 1030 prices gap -52651516114 rounding 56267 upper -52651459847
+last 44251 columns 1006 prices gap -33389611153 rounding 41300 upper -33389569853
+tail 63883 columns 1037 prices gap -46823364668 rounding 35058 upper -46823329610
+H=32 upper range verified.
+Deletion table 34f6d20af8a5911d72c54a6a481f5b581bc6c5b4c0e58da31713b5ff6a92b445
+NoFive 43343 columns 1104 prices gap -72822401623 rounding 68537 upper -72822333086
+DebtTen 43373 columns 1108 prices gap -79376093959 rounding 763189 upper -79375330770
+FiveCount 38867 columns 1162 prices gap -55089769608 rounding 1313380 upper -55088456228
+WidthCap 38867 columns 1133 prices gap -116902608183 rounding 1015006 upper -116901593177
+LowWidth 38867 columns 1115 prices gap -325583720 rounding 890138 upper -324693582
+MidWidth 38867 columns 1095 prices gap -14234633871 rounding 756514 upper -14233877357
+HighWidth 38867 columns 1114 prices gap -8075660560 rounding 1092544 upper -8074568016
+Covered 36 (e,T) pairs and 5052 (e,T,D,|R|) rows.
+01 14 24 24 1 6 parity -1 37711 columns 1111 prices gap -38290531211 rounding 365497 upper -38290165714
+02 14 24 24 7 12 slack -1 37711 columns 1068 prices gap -20815310327124 rounding 25544 upper -20815310301580
+03 14 24 24 10 21 slack -1 37711 columns 1085 prices gap -27929108777020 rounding 85178 upper -27929108691842
+04 14 25 27 1 6 parity -1 37727 columns 1110 prices gap -3120364413071 rounding 1437796 upper -3120362975275
+05 14 25 27 7 9 slack -1 37727 columns 1111 prices gap -26644668192229 rounding 37593 upper -26644668154636
+06 14 25 25 10 15 slack -1 37711 columns 1085 prices gap -30740773248610 rounding 48354 upper -30740773200256
+07 14 25 25 16 22 slack -1 37711 columns 1077 prices gap -31243285731027 rounding 30479 upper -31243285700548
+08 14 26 26 10 23 slack 0 37711 columns 1022 prices gap -344532981028424 rounding 81743 upper -344532980946681
+09 14 26 26 10 23 slack 2 37711 columns 1067 prices gap -97005156918016 rounding 228778 upper -97005156689238
+10 14 26 26 10 23 slack 3 37711 columns 1075 prices gap -136911019802996 rounding 27260 upper -136911019775736
+11 14 26 26 10 23 slack 5 37711 columns 1075 prices gap -95661088571678 rounding 30228 upper -95661088541450
+12 14 27 27 10 24 slack 0 37711 columns 1050 prices gap -272183167526742 rounding 34084 upper -272183167492658
+13 14 27 27 10 24 slack 2 37711 columns 1081 prices gap -78402447749040 rounding 212675 upper -78402447536365
+14 14 27 27 10 24 slack 3 37711 columns 1093 prices gap -167364880190672 rounding 26313 upper -167364880164359
+15 14 27 27 10 24 slack 5 37711 columns 1111 prices gap -203285300847592 rounding 96655 upper -203285300750937
+16 16 24 25 1 6 slack -1 37719 columns 1194 prices gap -1526958601718 rounding 1248618 upper -1526957353100
+17 16 24 25 6 9 slack -1 37719 columns 1096 prices gap -32176299347335 rounding 38970 upper -32176299308365
+18 16 24 25 10 21 slack -1 37719 columns 1088 prices gap -89053965695074 rounding 150029 upper -89053965545045
+19 16 26 28 1 5 plain -1 37727 columns 1006 prices gap -3670749964739 rounding 1030220 upper -3670748934519
+20 16 26 28 6 10 slack -1 37727 columns 1104 prices gap -1202472044427 rounding 29628 upper -1202472014799
+21 16 26 26 10 22 slack -1 37711 columns 1072 prices gap -59420817725893 rounding 74015 upper -59420817651878
+22 16 27 27 11 23 slack -1 37711 columns 1087 prices gap -2431955757316 rounding 31647 upper -2431955725669
+23 16 28 28 10 24 slack 0 37711 columns 1071 prices gap -305240180098309 rounding 24506 upper -305240180073803
+24 16 28 28 10 24 slack 2 37711 columns 1075 prices gap -192710985586255 rounding 200079 upper -192710985386176
+25 16 28 28 10 24 slack 3 37711 columns 1095 prices gap -347503002504085 rounding 37264 upper -347503002466821
+26 16 28 28 10 24 slack 5 37711 columns 1086 prices gap -441606126789665 rounding 219027 upper -441606126570638
+27 16 29 29 1 9 plain -1 37650 columns 1075 prices gap -37786074058 rounding 63875 upper -37786010183
+28 16 29 29 10 25 slack -1 37650 columns 1120 prices gap -134595622987242 rounding 23636 upper -134595622963606
+29 16 30 31 7 12 slack -1 37289 columns 1116 prices gap -30825758831664 rounding 30131 upper -30825758801533
+30 16 30 30 12 26 slack -1 37281 columns 1076 prices gap -88763023377068 rounding 95041 upper -88763023282027
+31 16 31 31 13 20 slack -1 36400 columns 1076 prices gap -7480075873021 rounding 22766 upper -7480075850255
+32 16 31 31 21 27 slack -1 36400 columns 1107 prices gap -27259523211211 rounding 15596 upper -27259523195615
+33 18 24 28 1 9 parity -1 37743 columns 1103 prices gap -7869805973 rounding 79841 upper -7869726132
+34 18 24 27 10 23 slack -1 37735 columns 1066 prices gap -99957967213938 rounding 63394 upper -99957967150544
+35 18 28 28 10 24 slack -1 37711 columns 1112 prices gap -67834638672297 rounding 255473 upper -67834638416824
+36 18 28 31 1 9 parity -1 37735 columns 1111 prices gap -212193551397 rounding 231779 upper -212193319618
+37 18 29 29 10 25 slack -1 37650 columns 1150 prices gap -260771692648706 rounding 65296 upper -260771692583410
+38 18 30 31 10 27 slack -1 37289 columns 1107 prices gap -57277920462021 rounding 213389 upper -57277920248632
+39 18 32 32 1 9 parity -1 34784 columns 1098 prices gap -2453931252039 rounding 368445 upper -2453930883594
+40 18 32 32 10 28 slack -1 34784 columns 1132 prices gap -22873338472903 rounding 216593 upper -22873338256310
+41 18 33 33 1 13 parity -1 32145 columns 1106 prices gap -105331888364 rounding 139781 upper -105331748583
+42 18 33 33 14 20 slack -1 32145 columns 1089 prices gap -7151619953330 rounding 213409 upper -7151619739921
+43 18 33 33 21 29 slack -1 32145 columns 1072 prices gap -2352424853795 rounding 31678 upper -2352424822117
+44 18 34 34 1 13 parity -1 28113 columns 1047 prices gap -1453018334126 rounding 410246 upper -1453017923880
+45 18 34 34 14 30 slack -1 28113 columns 1054 prices gap -75997378425560 rounding 57123 upper -75997378368437
+46 18 35 35 1 31 plain -1 22223 columns 835 prices gap -465850355368 rounding 35928 upper -465850319440
+47 20 24 28 1 24 slack -1 37743 columns 1086 prices gap -13047763929280 rounding 210887 upper -13047763718393
+48 20 29 35 1 9 plain -1 37698 columns 1069 prices gap -16385870977 rounding 39332 upper -16385831645
+49 20 29 31 10 27 slack -1 37666 columns 1091 prices gap -92004419435866 rounding 40178 upper -92004419395688
+50 20 32 35 10 31 slack -1 34808 columns 1111 prices gap -90252635558964 rounding 783194 upper -90252634775770
+e=14 certificates=15 columns=565697 largest_corrected_numerator=-38290165714
+e=16 certificates=17 columns=637547 largest_corrected_numerator=-37786010183
+e=18 certificates=14 columns=470315 largest_corrected_numerator=-7869726132
+e=20 certificates=4 columns=147915 largest_corrected_numerator=-16385831645
+Every small excess is excluded at 32 highs.

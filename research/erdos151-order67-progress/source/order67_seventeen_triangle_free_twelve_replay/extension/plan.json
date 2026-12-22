@@ -1,0 +1,194 @@
+{
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "parameters": {
+    "bucket_size": 4
+  },
+  "modules": [
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W0",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W1",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W2",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W3",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W4",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W5",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N2W0",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N3W0",
+    "Order67FourFiveSeventeenTriangleFreeTwelveCutCertificates"
+  ],
+  "cases": [
+    {
+      "atlas_label": "21A",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "method": "kernel evaluation"
+    },
+    {
+      "atlas_label": "21B",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "method": "kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W0",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W1",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W2",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        5,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W3",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W4",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 1,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W5",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 2,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N2W0",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "20",
+      "near_index": 3,
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "module": "Order67FourFiveSeventeenTriangleFreeTwelveE20N3W0",
+      "method": "bucketed kernel evaluation"
+    },
+    {
+      "atlas_label": "21A",
+      "near_index": 2,
+      "method": "edge budget"
+    },
+    {
+      "atlas_label": "21A",
+      "near_index": 3,
+      "method": "edge budget"
+    },
+    {
+      "atlas_label": "21B",
+      "near_index": 2,
+      "method": "edge budget"
+    },
+    {
+      "atlas_label": "21B",
+      "near_index": 3,
+      "method": "edge budget"
+    }
+  ],
+  "source_sha256_lf": {
+    "Order67FourFiveSeventeenTriangleFreeTwelveCertificates.py": "0f6f2a469d03d307ebb1b73839e4bc8e8462f1d97b5e42847733c481f92c0ecb",
+    "Order67FourFiveSeventeenTriangleFreeTwelveSearch.lean": "ebd7e6ef1451701e6b3ffe4bd5ac13311dec122b3cba7e34263a2a77a6248c48",
+    "Order67FourFiveSeventeenTriangleFreeTwelveCases.lean": "05b3f936ceeedf30c2bd6befb29e3cebae9abe76094d1efbde02e3167a3d364d",
+    "Order67TriangleFreeTwelveLowAtlasCertificates.py": "49679801b671b3a04f88ccaaa3e1b34bcea2444f749fe757a7c9f8f5db98fa7f",
+    "Order67TriangleFreeTwelveLowAtlasData.lean": "71f6ef87c8b0c0c1136279b596c14b4bed0a2cbe458a88aa440f245bee02fdff",
+    "Order67PackingCheck.py": "efebb68b65b72d00e37e550ddbaee9dc1bbd1c5c635b4ae666684a093068b3c1",
+    "Order67ResidualRootCertificates.py": "dce553b360745cdcd0bf3015b7e0a95ad6e69bfe73fc77c1a90a3eb5c6039872",
+    "Order67ResidualRootCut.lean": "15f18d15797eea348834f728b9fb81f28577bf17d0d80f50e635b9efda054551",
+    "Order67RootedCutPackedTables.lean": "4d6276782eb988f216de31303f3075e297eca4e036a1b5198df7e8f6aaa39ce0",
+    "Order67RootedCutLargeIndependent.lean": "e718157f650c41a2f330a608e0e7ec6e749c520b7e133527388873bc2dffe278"
+  },
+  "sha256": {
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W0.lean": "c5a85a34b1caad0839a8b5c37749df5c6c8eeed7ed5271937b45a38867bd5b77",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W1.lean": "e1693485375e682a29d89cd5777c8c3ffba78ab86da3e18ea3a2ea57c978705a",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W2.lean": "5f4e1c24439128a1ec6a81e551592485e67920ca0c75c728d7f1ee1618d916a9",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W3.lean": "5550490d260c93caf5a4ac5baa36282c093eb8f34146987ed448a5d70b5fa732",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W4.lean": "6e02d6479c1924236a5c1e7bf5877ea51b2391ee795c4879fc18c4b5ae6517de",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N1W5.lean": "1564a74f7d80fe657ee36d94f464a0cb56dac7932f49c57aa4cb7d1f6205a9ab",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N2W0.lean": "ff2acfcf3917a79c6866073c932d0edb07b2f132a134b56227bce3650ee76f85",
+    "Order67FourFiveSeventeenTriangleFreeTwelveE20N3W0.lean": "ed3da007f2b2e886629d3a5d6b00f350b0169d1284c793cf75ad59d2e3d62081",
+    "Order67FourFiveSeventeenTriangleFreeTwelveCutCertificates.lean": "9cd0e13283357b50cff291a0f1f7cde9220e78a58979b1671e4777beb5052f6a"
+  }
+}

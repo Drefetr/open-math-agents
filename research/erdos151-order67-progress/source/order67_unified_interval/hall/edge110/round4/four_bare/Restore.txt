@@ -1,0 +1,45 @@
+kind 0 bare 3 size 9 bases 74 pairs 4981 triples 0 visits 252 514 703 170 0 0 0 0 forced checks 0
+kind 0 bare 3 size 10 bases 2 pairs 0 triples 0 visits 4 0 0 0 0 0 forced checks 0
+kind 0 bare 3 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 1 bare 3 size 9 bases 1672 pairs 129559 triples 115 visits 6388 46908 87285 25234 3436 183 0 0 forced checks 0
+kind 1 bare 3 size 10 bases 5 pairs 0 triples 0 visits 8 0 0 0 0 0 forced checks 0
+kind 1 bare 3 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 2 bare 3 size 9 bases 4493 pairs 299772 triples 0 visits 17137 104949 140663 25248 1026 0 0 0 forced checks 0
+kind 2 bare 3 size 10 bases 7 pairs 1 triples 0 visits 14 0 0 0 0 0 forced checks 0
+kind 2 bare 3 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 3 bare 3 size 9 bases 19670 pairs 1090663 triples 44 visits 73158 514787 1723002 1160228 267459 7701 0 0 forced checks 0
+kind 3 bare 3 size 10 bases 14 pairs 0 triples 0 visits 28 0 0 0 0 0 forced checks 0
+kind 3 bare 3 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 4 bare 4 size 9 bases 56 pairs 1297 triples 0 visits 256 83 0 0 0 0 0 0 0 forced checks 0
+kind 4 bare 4 size 10 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 0 0 forced checks 0
+kind 4 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 5 bare 4 size 9 bases 4799 pairs 552908 triples 28 visits 23357 173869 344935 77265 12246 74 0 0 0 forced checks 0
+kind 5 bare 4 size 10 bases 6 pairs 17 triples 0 visits 19 0 0 0 0 0 0 forced checks 0
+kind 5 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 6 bare 4 size 9 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 0 0 0 0 forced checks 0
+kind 6 bare 4 size 10 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 0 0 forced checks 0
+kind 6 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 7 bare 4 size 9 bases 2349 pairs 247722 triples 106 visits 11182 31166 8863 133 0 0 0 0 0 forced checks 0
+kind 7 bare 4 size 10 bases 26 pairs 5 triples 0 visits 63 0 0 0 0 0 0 forced checks 0
+kind 7 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 8 bare 4 size 9 bases 44965 pairs 4356219 triples 16 visits 211888 1327927 4666100 2430714 441269 55748 1724 0 0 forced checks 0
+kind 8 bare 4 size 10 bases 148 pairs 516 triples 0 visits 433 16 0 0 0 0 0 forced checks 0
+kind 8 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 9 bare 4 size 9 bases 224 pairs 19739 triples 0 visits 933 591 488 19 0 0 0 0 0 forced checks 0
+kind 9 bare 4 size 10 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 0 0 forced checks 0
+kind 9 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 10 bare 4 size 9 bases 2957 pairs 345187 triples 0 visits 14095 114788 740242 942142 276847 17973 131 0 0 forced checks 0
+kind 10 bare 4 size 10 bases 48 pairs 6 triples 0 visits 145 0 0 0 0 0 0 forced checks 0
+kind 10 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 11 bare 4 size 9 bases 34207 pairs 4328293 triples 0 visits 158255 1049218 3314556 2480029 786264 232432 72012 450 0 forced checks 0
+kind 11 bare 4 size 10 bases 785 pairs 830 triples 0 visits 2413 0 0 0 0 0 0 forced checks 0
+kind 11 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 12 bare 4 size 9 bases 25882 pairs 1382958 triples 0 visits 115533 559856 2208222 3530546 4749163 7455233 9907933 2451207 0 forced checks 3401
+kind 12 bare 4 size 10 bases 211 pairs 181 triples 0 visits 684 5 0 0 0 0 0 forced checks 0
+kind 12 bare 4 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 13 bare 2 size 9 bases 278 pairs 8440 triples 0 visits 1038 2196 448 126 1 1 0 forced checks 0
+kind 13 bare 2 size 10 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 forced checks 0
+kind 13 bare 2 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0
+kind 14 bare 2 size 9 bases 770 pairs 29317 triples 0 visits 2963 15150 17211 1927 9 0 0 forced checks 0
+kind 14 bare 2 size 10 bases 0 pairs 0 triples 0 visits 0 0 0 0 0 forced checks 0
+kind 14 bare 2 size 11 bases 0 pairs 0 triples 0 visits 0 forced checks 0

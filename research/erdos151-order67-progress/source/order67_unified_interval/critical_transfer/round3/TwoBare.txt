@@ -1,0 +1,2 @@
+labels 8 n 9 one-bare bases 1348 109 pairs 144633 triples 0 prefixes 4058 105600 198901 56922 1389 0 0 0
+labels 7 n 12 one-bare bases 8899 8 pairs 20595 triples 0 prefixes 4924 20595 1982 3 0

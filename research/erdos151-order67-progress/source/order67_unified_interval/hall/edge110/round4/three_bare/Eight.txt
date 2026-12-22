@@ -1,0 +1,8 @@
+kind 0 bare 3 size 9 bases 74 pairs 4981 triples 0 visits 296 2027 5485 2273 75 0 0 0
+kind 1 bare 3 size 9 bases 1672 pairs 129559 triples 115 visits 6688 67102 300626 641342 562083 71240 0 0
+kind 2 bare 3 size 9 bases 4493 pairs 299772 triples 0 visits 17972 136450 200254 33015 847 0 0 0
+kind 3 bare 3 size 9 bases 19670 pairs 1090663 triples 44 visits 78680 538210 1818908 928621 93046 1571 328 0
+kind 0 bare 3 size 8 bases 311 pairs 123977 triples 8968 visits 393 0 26006 0 12 0 0 0 0 0
+kind 1 bare 3 size 8 bases 4195 pairs 2302604 triples 62977 visits 2145 0 188010 0 9 0 0 0 0 0
+kind 2 bare 3 size 8 bases 7877 pairs 4349863 triples 55561 visits 2589 0 166163 0 0 0 0 0 0 0
+kind 3 bare 3 size 8 bases 5857 pairs 6230421 triples 11847 visits 597 0 35520 0 3 0 0 0 0 0

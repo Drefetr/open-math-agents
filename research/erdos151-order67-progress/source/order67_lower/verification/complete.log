@@ -1,0 +1,111 @@
+Checking Order67LowerFloors.py
+n T13(n) minimum_drop f_n[0..13]
+57 208 23 470 391 318 247 182 121 64 13 -36 -79 -114 -145 -172 -195
+58 219 24 494 414 338 268 200 138 80 26 -22 -68 -108 -140 -168 -192
+59 231 25 522 437 360 287 220 155 96 41 -10 -55 -98 -135 -164 -189
+60 243 26 550 464 382 308 238 174 112 56 4 -44 -86 -126 -160 -186
+61 256 31 578 491 408 329 258 191 130 71 18 -31 -76 -115 -152 -183
+62 268 34 606 518 434 354 278 210 146 88 32 -18 -64 -106 -142 -176
+63 281 33 638 545 460 379 302 229 164 103 48 -5 -52 -95 -134 -167
+64 295 36 668 576 486 404 326 252 182 120 62 10 -40 -84 -124 -160
+65 308 37 700 605 516 429 350 275 204 137 78 23 -26 -73 -114 -151
+66 322 38 730 636 544 458 374 298 226 158 94 38 -14 -60 -104 -142
+67 335 41 762 665 574 485 402 321 248 179 114 53 0 -49 -92 -133
+Checking Order67LowerOverlap.py
+2657 distinct valid graphs on 31 vertices
+6592 distinct valid graphs, of which 3092 have maximum degree <= 6
+Maximum codegrees in that subset {4: 2338, 3: 754}
+4295 groups, max 366 total pairs 2772222
+Order 37 degree 5, isomorphisms 3941091, survivors by common-neighbour count 0 through 3 0 0 0 0
+Maximum surviving positions per residual 0
+12456 groups, max 592 total pairs 6458218
+Order 38 degree 5, isomorphisms 7812730, survivors by common-neighbour count 0 through 3 0 0 0 0
+Maximum surviving positions per residual 0
+4413 groups, max 715 total pairs 3901412
+Order 38 degree 6, isomorphisms 6726399, survivors by common-neighbour count 0 through 3 0 0 58 0
+Maximum surviving positions per residual 2
+13617 groups, max 592 total pairs 9920425
+Order 39 degree 6, isomorphisms 13575382, survivors by common-neighbour count 0 through 3 0 0 0 0
+Maximum surviving positions per residual 0
+n T13(n) minimum_drop f_n[0..13]
+57 208 23 474 395 320 249 184 121 64 13 -36 -79 -114 -145 -172 -195
+58 219 24 500 418 342 270 202 140 80 26 -22 -68 -108 -140 -168 -192
+59 231 25 522 443 364 291 222 157 98 41 -10 -55 -98 -135 -164 -189
+60 243 26 550 464 388 312 242 176 114 58 4 -44 -86 -126 -160 -186
+61 256 31 578 491 408 335 262 195 132 73 20 -31 -76 -115 -152 -183
+62 270 34 606 518 434 354 284 214 150 90 34 -16 -64 -106 -142 -176
+63 282 33 638 545 460 379 302 235 168 107 50 -3 -50 -95 -134 -167
+64 296 36 668 576 486 404 326 252 188 124 66 12 -38 -82 -124 -160
+65 310 39 700 605 516 429 350 275 204 143 82 27 -24 -71 -112 -151
+66 324 38 730 636 544 458 374 298 226 158 100 42 -10 -58 -102 -140
+67 338 41 762 665 574 485 402 321 248 179 114 59 4 -45 -90 -131
+Checking Order67StrictCut.py
+p=8 matrices=1954 patterns=49 extensions=204
+p=9 matrices=20266 patterns=161 extensions=4623
+p=10 matrices=74973 patterns=506 extensions=124010
+p=11 matrices=879001 patterns=1793 extensions=18359
+Light link pairs [(0, 0), (1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (4, 0), (4, 1), (4, 2), (5, 1), (5, 2), (6, 2)]
+Light edge caps {8: 16, 9: 18, 10: 22, 11: 26, 12: 30, 13: 34, 14: 39, 15: 45, 16: 48, 17: 51}
+Only equality case before the nine-vertex link argument [(17, 2, 2, 14)]
+Checking Order67Lower.py
+26_colour.json 15591 columns 669 prices gap -34594899813 rounding 17542 upper -34594882271
+26_excess.json 21419 columns 742 prices gap -984138998 rounding 200412 upper -983938586
+26_e8.json 30015 columns 782 prices gap -68139983565 rounding 39010 upper -68139944555
+26_e16.json 32927 columns 830 prices gap -52808003767 rounding 207002 upper -52807796765
+26_e24.json 29609 columns 829 prices gap -52862679491 rounding 209864 upper -52862469627
+26_e30.json 45989 columns 826 prices gap -58292640885 rounding 201576 upper -58292439309
+26_e50.json 66779 columns 856 prices gap -65605621126 rounding 210165 upper -65605410961
+27_colour.json 15591 columns 483 prices gap -48499159665 rounding 25284 upper -48499134381
+27_excess.json 21419 columns 741 prices gap -842120175 rounding 33717 upper -842086458
+27_e8.json 29629 columns 787 prices gap -17829801749 rounding 32981 upper -17829768768
+27_e16.json 32179 columns 838 prices gap -3463381792 rounding 206510 upper -3463175282
+27_e24.json 29069 columns 815 prices gap -3379468450 rounding 38510 upper -3379429940
+27_e30.json 44319 columns 844 prices gap -5067570453 rounding 31801 upper -5067538652
+27_e50.json 63269 columns 832 prices gap -12687350293 rounding 210294 upper -12687139999
+28_colour0.json 15591 columns 669 prices gap -1260144533 rounding 41754 upper -1260102779
+28_colour1.json 15591 columns 637 prices gap -7205264409 rounding 31976 upper -7205232433
+28_colour2.json 15591 columns 608 prices gap -10822944223 rounding 31776 upper -10822912447
+28_colour3.json 15591 columns 650 prices gap -12175268025 rounding 33316 upper -12175234709
+28_colour4.json 15591 columns 658 prices gap -11289133465 rounding 34622 upper -11289098843
+28_colour5.json 15591 columns 611 prices gap -9105293840 rounding 35762 upper -9105258078
+28_colour6.json 15591 columns 597 prices gap -13665088659 rounding 16601 upper -13665072058
+28_colour7.json 15591 columns 639 prices gap -6401777774 rounding 34153 upper -6401743621
+28_excess.json 21419 columns 744 prices gap -693261801 rounding 194923 upper -693066878
+28_e8.json 39285 columns 796 prices gap -6620533263 rounding 32748 upper -6620500515
+28_e24.json 39659 columns 832 prices gap -35962850162 rounding 212035 upper -35962638127
+28_e40.json 37227 columns 804 prices gap -15235942274 rounding 34823 upper -15235907451
+28_e56.json 54251 columns 828 prices gap -89641277339 rounding 203218 upper -89641074121
+29_excess.json 21419 columns 732 prices gap -531647859 rounding 23198 upper -531624661
+9-links grouped by number of permissible deletions [0, 136, 58, 72, 2, 3, 0, 0, 0, 0]
+29_e32.json 29591 columns 786 prices gap -429988374 rounding 30560 upper -429957814
+29_e40.json 29015 columns 781 prices gap -36574703334 rounding 19621 upper -36574683713
+29_e48.json 58463 columns 798 prices gap -55288737050 rounding 208418 upper -55288528632
+Checking Order67Colour29.py
+29_colour0_full.json 15591 columns 601 prices gap -24476923090 rounding 31376 upper -24476891714
+29_colour0_long.json 15591 columns 632 prices gap -738235281 rounding 15800 upper -738219481
+29_colour0_short.json 15591 columns 633 prices gap -1027708721 rounding 33481 upper -1027675240
+29_colour1_full.json 15591 columns 650 prices gap -24850521849 rounding 30405 upper -24850491444
+29_colour1_long.json 15591 columns 588 prices gap -1379328821 rounding 34417 upper -1379294404
+29_colour1_short.json 15591 columns 632 prices gap -184459320 rounding 30071 upper -184429249
+29_colour2_full.json 15591 columns 650 prices gap -28803179975 rounding 33351 upper -28803146624
+29_colour2_long.json 15591 columns 616 prices gap -4402072769 rounding 26389 upper -4402046380
+29_colour2_short.json 15591 columns 605 prices gap -5043312798 rounding 17508 upper -5043295290
+29_colour3_all.json 15591 columns 609 prices gap -1608452363 rounding 18079 upper -1608434284
+29_colour4_all.json 15591 columns 603 prices gap -2787345901 rounding 31241 upper -2787314660
+29_colour5_all.json 15591 columns 609 prices gap -4894826129 rounding 17574 upper -4894808555
+29_colour6_all.json 15591 columns 471 prices gap -14372727279 rounding 14898 upper -14372712381
+13 cases, maximum upper numerator -184429249 at scale 100000000
+Checking Order67Small29.py
+9-links grouped by number of permissible deletions [0, 136, 58, 72, 2, 3, 0, 0, 0, 0]
+9-links grouped by number of permissible deletions [0, 136, 58, 72, 2, 3, 0, 0, 0, 0]
+29_small_E.json 43863 columns 998 prices gap -75266221558 rounding 34185 upper -75266187373
+9-links grouped by number of permissible deletions [0, 136, 58, 72, 2, 3, 0, 0, 0, 0]
+29_small_debt.json 46935 columns 1017 prices gap -144113131452 rounding 85075 upper -144113046377
+29_small_max.json 46935 columns 980 prices gap -56693525420 rounding 24919 upper -56693500501
+29_small_min.json 46935 columns 1015 prices gap -30157254049 rounding 201016 upper -30157053033
+29_small_A.json 41107 columns 993 prices gap -21249627559 rounding 50458 upper -21249577101
+29_small_B.json 41294 columns 1003 prices gap -8402543465 rounding 24905 upper -8402518560
+29_small_C.json 43468 columns 992 prices gap -79929560698 rounding 26895 upper -79929533803
+29_small_D.json 44395 columns 1009 prices gap -52199736154 rounding 209561 upper -52199526593
+29_small_F.json 48215 columns 1033 prices gap -2974558803 rounding 36179 upper -2974522624
+PASS 53 strict certificates over 1538691 columns

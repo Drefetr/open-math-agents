@@ -1,0 +1,22 @@
+import Order67ElevenAnchorFiveFiveNineBlock0
+import Order67ElevenAnchorFiveFiveNineBlock1
+import Order67ElevenAnchorFiveFiveNineBlock2
+import Order67ElevenAnchorFiveFiveNineBlock3
+
+/-! Assemble the four ordinary-link mask blocks at atlas label nine. -/
+namespace Erdos151.Order67
+
+theorem eleven_five_five_check_9_small :
+    elevenFiveFiveSmallProfiles.all (fun sizes =>
+      !(elevenFiveFiveSearch (elevenAtlasResidualRow (z := 5) (atlasLevel5Rows[9]?.getD #[])) sizes)) = true := by
+  refine eleven_five_five_small_of_blocks 9 ?_
+  intro block
+  have hBlock : block = 0 ∨ block = 1 ∨ block = 2 ∨ block = 3 :=
+    (by decide +kernel : ∀ b : Fin 4, b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3) block
+  rcases hBlock with rfl | rfl | rfl | rfl
+  · exact eleven_five_five_9_block_0
+  · exact eleven_five_five_9_block_1
+  · exact eleven_five_five_9_block_2
+  · exact eleven_five_five_9_block_3
+
+end Erdos151.Order67

@@ -1,0 +1,8 @@
+order 24, bare 0, unhit 8, graphs 11116, classes 75, prefixes 75 2450 18965 24501 3793 257 6 0
+order 24, bare 0, unhit 9, graphs 792, classes 3, prefixes 3 26 25 0 0 0
+order 24, bare 1, unhit 8, graphs 39641, classes 1348, prefixes 1348 58523 355838 540941 328116 406891 594266 0 0
+order 24, bare 1, unhit 9, graphs 10432, classes 109, prefixes 109 535 195 1 0 0 0
+order 24, bare 1, unhit 10, graphs 288, classes 1, prefixes 1 0 0 0 0
+order 25, bare 0, unhit 9, graphs 792, classes 3, prefixes 3 37 35 0
+order 25, bare 1, unhit 9, graphs 10432, classes 109, prefixes 109 1549 1880 43 0
+order 25, bare 1, unhit 10, graphs 288, classes 1, prefixes 1 0

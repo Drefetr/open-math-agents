@@ -1,0 +1,3 @@
+*.cnf -text
+*.lrat -text
+manifest.json text eol=lf

@@ -1,0 +1,59 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+88033878ffe1e122b29ad137033949dbc61ea934425630b79d1f588ee8075d6f  Order67BareEdges.lean
+9b77aebc679704a11de1e3c8200cf476267d0b0efa673938c7eb012600810de5  Order67G11LowerLinks.lean
+'Erdos151.Order67.G11.LowerLinks.heavy_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.exceptional_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.heavy_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+0fb4d4b5a9707e402518f1c6f109a75f0eea2feb6303ac440fe20a7e30ced0cf  Order67G11LowerExchange.lean
+'Erdos151.Order67.G11.LowerLinks.independent_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.link_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.pair_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.zero_sees_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.heavy_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+6e59115ff81565a001ccf6cb5d6a19aeb5119d726b5ec60afb165bdab17f20b4  Order67G11LowerIncoming.lean
+'Erdos151.Order67.G11.LowerLinks.incoming_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f8d447d02209904a1aafcca7314729fa6ca097ff4b70ffea0e29da30610c839  Order67G11LowerReverse.lean
+'Erdos151.Order67.G11.LowerLinks.Reverse.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+113ebad32985639b9db59415d3d06caa52879b843f2f33b537a6647e9058ff15  Order67G11LowerAllocation.lean
+'Erdos151.Order67.G11.LowerLinks.Reverse.bare_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.raw_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+5cd0dc2fe913489fdee4827fb7b6c9de4f367bdcc03333f113270f9c5a949699  Order67G11LowerTail.lean
+'Erdos151.Order67.G11.LowerLinks.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.marked_subset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.link_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6245f91df467aabc2fedf01da598fdb25b95d0cb0363f81fa616f5b365f1fb3  Order67G11LowerNine.lean
+'Erdos151.Order67.G11.LowerNine.at_most_five' depends on axioms: [propext, Quot.sound]
+8746171a30fbeb6cd1691e130a2f3102a38872ea234b76183ceaf21480034fbf  Order67G11LowerDual.lean
+'Erdos151.Order67.G11.LowerDual.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+81dceec5a36ef8effd94c256270f71f1becd51fcb54d5e3eb139998903790a22  Order67G11LowerPure.lean
+'Erdos151.Order67.G11.LowerPure.nonadjacent' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerPure.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+6b9d936723abce5b690523c2093fe1b9ebd1364e476c9f57c62db06c0f9db95c  Order67G11LowerCross.lean
+'Erdos151.Order67.G11.LowerLinks.Cross.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Cross.supplement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Cross.four_per_outsider' depends on axioms: [propext, Classical.choice, Quot.sound]
+608da54b698bc28e91ae535093d38a12db18a1124db43727eb397b8e687b5e0c  Order67G11LowerTerminal.lean
+'Erdos151.Order67.G11.LowerTerminal.increments' does not depend on any axioms
+'Erdos151.Order67.G11.LowerTerminal.summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.payment' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerTerminal.single' depends on axioms: [propext, Quot.sound]
+d1edead242647902b4f4f751987464324d33cd0caa95b0530e02244a9eb48dc1  Order67G11LowerDrop.lean
+'Erdos151.Order67.G11.LowerDrop.selected_bounds' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.light_degree_sum' depends on axioms: [propext, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.small_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerDrop.large_drop' depends on axioms: [propext, Quot.sound]
+e0498a3205d9c51c7bf31f8410f806d9e205c319ae0d5a5d91769008d0646cc1  Order67G11LowerOddLink.lean
+'Erdos151.Order67.G11.LowerDrop.no_odd_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+bcc1d792486060f7b70b2d79b9b3e65908228a3fc27d9a29ee44ce577230bf20  Order67G11LowerTwelve.lean
+'Erdos151.Order67.G11.LowerTwelve.private_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerTwelve.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 14 lower-frontier modules

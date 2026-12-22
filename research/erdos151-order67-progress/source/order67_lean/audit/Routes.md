@@ -1,0 +1,102 @@
+# Which arguments survive the audit?
+
+Read this alongside the [ledger](ledger.json). Short names below are relative to [the unified interval](../../order67_unified_interval/). C denotes its `critical_transfer`, B its `by_high` and J its `integration` directory. Round 6 through Round 17 in C refer to the recovered historical revision. The ledger gives the exact pins. All new transfers below are proposed mathematical implications conditional on the stated local inputs.
+
+## What the vertices and edges count
+
+In one host fix **any** edge-minimal noncolourable subgraph Q of its marked graph. Keep the 67 labels and count only its nonisolated vertices. Write N for that count, M for its edges and F = 2M−8N. In the union R of **all** minimal witnesses let A be the nonisolated set, a its size, U the size of R and I the number of ambient marked edges inside A. Put E = 2U−8a, e = 2I−8a, D = Σ over A of (5−b) and X = Σ over the host of (b−9)₊. Then
+
+$$
+M\le U\le I,\qquad F\le E\le e\le D.
+$$
+
+For F ≤ E sum degree excess in R, using Q on its support and nonnegative excess on the other vertices. For e ≤ D use the ambient degree bound. Even if every witness spans A, extra edges may remain in R or in the induced graph. Counting by a single Q needs an existence proof. A deletion or a universal edge floor needs the statement for every relevant Q.
+
+* [CoreFacts](../../Order67G11CoreFacts.lean) supplies `G11Core.exists_critical` on a K₄-free noncolourable input. Its result packages the subgraph, minimality, order ≥15, edges ≥61, positive degrees ≥8, some degree ≥9 and two triangles per edge. To treat any minimal Q apply `G14.exists_minimal_uncolourable_core` to Q, identify the result by minimality and use the same packaging argument. In particular, `Critical.positive` and `Critical.degree_le` imply b ≤ 13−8 = 5 on the support. See also `core_vertex_is_low_of_degree_bound`. [Critical.twenty_one](../../Order67G11CoreSizeTwentyOne.lean) is the earlier order input.
+* Restrict **ambient marks** by keeping the edges whose ends survive. An internal triangle witness may be outside the retained set. A minimal obstruction in the restriction is still a minimal marked subgraph of the host because minimality is intrinsic to Q. Conversely every surviving Q obstructs the restriction. This gives the union identity behind [live_mono, live_empty_of_good and good_of_live_empty](../../Order67G11Live.lean). Recomputing bare labels after deletion would invalidate it.
+* A high-only spare completion used below adds missing pairs of highs with no common neighbour. It keeps the marked graph and high count. Full signing and completion can raise the high count. Only h₀ ≤ h is used to transport the original lower bound. No inference from reduced h ≥ 35 back to h₀ ≥ 35 is valid.
+
+## Entering the range without a loop
+
+**Historical bootstrap.** [C, Round one](../../order67_unified_interval/critical_transfer/README.md) starts at **24 highs**, with no upper restriction. Given the earlier order bound, the intrinsic [order-21 exclusion](../../order67_exclude46/Order67Exclude46.md) gives N ≥ 22. For N = 22,23 the exterior contains at most 21 lows so is colourable. Transport the local 45/44 arguments, including `order67_exchange45`, `order67_exclude45_overlap` and `order67_exclude44`, to get N ≥ 24. An existing Q now gives h ≤ 43. This subsumes the standalone upper endpoints including [Finish44](../../order67_exclude44/Order67Finish44.md), retaining their internal arguments.
+
+[C, Round Two](../../order67_unified_interval/critical_transfer/RoundTwo.md) uses **33–43** and the order-24 population exclusions (23 after filtering) to obtain N ≥ 25. Round 13 as published has this same interval and invokes Round Two. It cannot by itself justify entering that interval. [Order24](../../order67_unified_interval/critical_transfer/Order24.md) requires the degree-ten and size restrictions, including M ≤ 108 and the ten profiles, from `order67_exclude43/Order67Continue43_*.md` through **44ThreeHeavy**. Neither that directory nor `order67_three/Transfer.md` for 01–14Links is in either pinned tree. The reference to the transfer and the scripts `replayFive23.sh`, `replay43.sh` and `replay44.sh` is insufficient to reconstruct the original 10/11-link gates. This is `OLDGAP`. Recover that snapshot or replace the cascade below.
+
+**Shorter transfer, N27.** Let the host be capped and K₄-free with at least 26 highs, with no upper bound and no completion requirement. Suppose N ≤ 26. Choose 41 vertices outside Q, using as many highs as possible. They exist since all highs are outside and 67−N ≥ 41. At most 15 are lows, so a noncolourable inherited restriction would contradict the 21-vertex input. Use one fixed good colouring on these 41 vertices.
+
+For a root v of degree d in Q, the d anchors in its Q-neighbourhood are safe. For neighbour x, at most 13−deg_Q(x) contacts are available in the chosen set. Apply [Private](../../order67_unified_interval/integration/round3/Private.md) and [Exterior](../../order67_unified_interval/critical_transfer/round5/Exterior.md) on **only these 41**. With z unreached or selected positions, q = 41−z, B bounding bare private singles plus groups of five marked singles and s the sum of neighbour weights deg_Q−8, obtain
+
+$$
+\max(q,2q-B)\le \text{clipped contacts}\le 5d-s.
+$$
+
+Omitted exterior positions can only lower the available capacity. The argument needs no equality counting all contacts. At d = 12, z = 2, the two disjoint comparison neighbourhoods and at most one contact of v still give B ≤ 22. At (8,16) use 40 since q = 25 makes the weaker bound sufficient. At d = 13 the lower bound 69 exceeds 65. Exhausting degree multisets in `evidence.exterior` gives the order-26 caps 15,15,13,12,4 for d = 8,…,12 and **all three** Round 13 refinements. Summing d(d−8)−s ≥ 13(d−8)−19 gives 13F ≤ 19N, hence M ≤ 123.
+
+Now isolate Round 13 §§2–4. For an oriented link start v the prescribed set outside the closed neighbourhood has size at most nine. Q−v has an unrestricted good colouring by minimality. Use Round 11's 65-edge failure lemma only with that hypothesis and the failed prescription. The removal budget is 123−65 = 58. Reverse supplies are compared for each missing neighbour separately. Neither the test nor its token matching uses N = 25 or 26. The incidence kernel signing gives T ≥ M for the triangle count T of **Q**. The aggregate score is at least
+
+$$
+7{,}426{,}554N + 6\cdot27{,}834{,}010(T-M)>0,
+$$
+
+whereas every matched row has negative score. This would exclude **all** N ≤ 26. Required inputs include the pre-screen seeds in `C/round3/Seeds.py`, eight/nine restrictions in `No13.md`, larger link census through twelve, the ten-position extension, orientation and exception lists, including the 1,001 cases, and proof that true rows survive each pruning step. A digest of a nauty output cannot discharge completeness. Rounds 6–10 and the 35-population Round 12 search at 116 edges are dispensable. Retain the local survival idea and the Round 11 theorem. The historical bootstrap is the fallback if this transfer fails.
+
+**Order 27.** Once h₀ ≥ 33 and h ≥ h₀, one witness in the reduced graph gives h ≤ 40 by N27. In range, Rounds 14 and 15 exclude M ≤ 123 and then M = 124 for each order-27 Q (retain the triangle-equality split). On that same 27-set the exterior has at most seven lows. [I27](../../order67_unified_interval/by_high/H39/I27.md) needs only a colourable exterior and internal marked minimum degree eight. Diameter two is available. Its inequality 269e + 514B + 185u ≤ 10623 uses **local** e, internal bare count B and shortfall u. At 125 marks it forces B ≤ 2. The 6,575 histograms and last singleton-row argument give at most 124 marks. Thus N ≥ 28 even inside a larger union, so h ≤ 39. This use of I27 is independent of the H39 verdict. Otherwise retain the full order-27 omission cuts, Round 17 populations and H40.
+
+## The original lower floor
+
+1. Retain [safe_fourteen_of_at_most_twenty_five_high](../../Order67G11TwentyFive.lean) on the original K₄-free host. Its inputs are `h4 : G.CliqueFree 4` and `hc : highCount G ≤ 25`. It returns `∃ T, 14 ≤ T.card ∧ Safe G T`. The parallel transversal theorem can be dropped. The cumulative source uses the ≤18 base and exact 19 through 25. The [25 assembly](../../Order67G11TwentyFiveAssembly.lean) uses spare preservation, noncolourability, a critical witness, requirement, contact and width estimates, then the covered exclusion (12 alternatives, 26 heavy counts, 35 price sets). The exposed spare lemma does not export a host inclusion. Reusing the endpoint keeps its proof dependencies. A threshold-specific rewrite can replace the good-colouring arguments **at each resulting capped host** by comparison. It still needs the noncolourable cases, live lemmas and boundary estimates. No separate ≤17 endpoint, broad audit, diagnostic atlas or FrontierReduction result enters the short plan.
+2. [LowerFrontier](../../Order67G11LowerFrontier.md) reports 53 strict bounds on 1,538,691 columns. Use the noncolourable rows for 26–29 with `Critical.excess_density`, the earlier excess-eight and overlap inputs. [LiveDeletion](../../order67_lower/LiveDeletion.md) uses the ≤41 low count, so there is no licensed extension down to 25. [Floors](../../order67_lower/Order67LowerFloors.md), [Overlap](../../order67_lower/Order67LowerOverlap.md) and [Catalogue](../../order67_lower/Order67LowerCatalogue.md) still need Ramsey and exhaustiveness proofs, including the cited 2,657 and 6,592 triangle-free representatives with independence at most nine at (31,73) and (32,81). The missing `order67_three/prev/prev/base/Verify.py` cited for deletion comparisons can be bypassed for constants only. The checker compares F12, T12 and the overlap data on 41–66.
+3. In [lower33](../../order67_lower33/README.md) follow the nested `Order67Lower30` proof. Its `Transfer23` needs at least 24 highs, so N27 can replace that order input at 30–32. `TenPrice` gives 760N ≤ 1524F and strict 2F > N on the needed 24–37 range. At 31, only e = 14 with a ≤ 27 or e = 16 with a ≤ 31 remain. Any Q has 27 ≤ N ≤ 31 and F ≤ 16. [PathRank](../../order67_unified_interval/simultaneous_selection/round5/PathRank.md) would give 64N ≤ 102F, impossible. Otherwise keep the joint `Order67Lower32` proof for both cases. The older separate excess-16 verdict is redundant either way.
+4. At 32 retain `Upper32` for e ≥ 22 and [the starter and insertion bounds](../../order67_lower33/Order67Lower33.md) on a common triple for e = 14,16,18,20. The first two can also be pruned via PathRank whenever N ≤ 31. The full fallback is the 65 bounds in `Check33.py`. This yields h₀ ≥ 33 independently of any upper-high theorem. Do not delete common selection lemmas when omitting earlier price verdicts.
+
+## Joint intake and a smaller proof of inclusion
+
+[MiddleAudit](../../order67_unified_interval/integration/MiddleAudit.md) gives signing, completion, rank, positive marked degree ≥5 and purity at b ≥ 9. [Proof](../../order67_unified_interval/integration/Proof.md) and [JointProof](../../order67_unified_interval/integration/JointProof.md) require one actual population satisfying peeling, contact, incidence, deletion and comparison rows concurrently. The [terminal log](../../order67_unified_interval/integration/Terminal.md) goes from 17,415 states / 692 groups / 147,876 records to 6,942 / 421 / 43,332 jointly, then 6,616 / 399 / 40,846 after the terminal and 33 cuts. These are intermediate projections.
+
+* **33.** Treat the completed host as an original input in its own right. Retain the simultaneous selection lemmas and `transition/Layer`, `Complete`, `SmallCut` and `Restart` inputs. [Transport](../../order67_unified_interval/integration/Transport.md) leaves six cases with a = 34, pure highs, E = e = 18 and widths 1362, 1366 or 1370. Spanning and strict density now force each Q to exhaust R. [Omission](../../order67_unified_interval/integration/Omission.md) uses strict triangle surplus, eligible edges after pure deletions and 24 negative bounds. Two-sign predecessor searches concerning **original** 33 are unnecessary for this conclusion.
+* **34–39.** Prove actual membership in [Round 5 Records](../../order67_unified_interval/integration/round5/Wide.md) using joint and terminal prices, Round 3 Hall and crossing, and the v1–v3 transfers. At these larger supports the order-25-specific scans can be omitted. Preserve the exclusion of (a,E) = (31,16) or derive it from an individual witness. Fixed-X searches are essential. Interpolating extrema inserts 1,705 unsupported bits. A key below means (h,a,E,D,e,j), with one bit per X.
+* **Full fallback.** Use [the complete Round 5 update](../../order67_unified_interval/integration/round5/update/Dependencies.md), retaining A1 through A5 and common refinements before projecting. Apply the 109-edge support cut, Rounds 9, 10, 12, 13, 14, 15 and 17 as in [the manuscript](../../order67_unified_interval/manuscript/README.md). The 224,415 pairs fall to 89,777. Round 16 gives a relaxation only. A ceiling on support 25 by itself cannot remove an embedded order-25 Q. The archived input and the repaired update agree byte for byte. Use current proofs for the credits.
+
+**Smaller inclusion.** Assume N ≥ 28. Count the last active deletion in j. Before it there is still a witness, so j ≤ a−27. At one step losing s active vertices, at least 8s−s(s−1)/2 union edges disappear by summing degrees over the lost vertices. Thus the excess drops by at least 8s−s(s−1). This argument also applies on passing from the last union to an individual witness. Since a ≤ 33, all nonzero losses before the final deletion or in that passage have 1 ≤ s ≤ 5. Each costs at least eight, and a loss of two or more costs at least fourteen.
+
+The terminal witness has N ≤ a−j+1. For 29–31, PathRank and parity force F ≥ 20. For 28, [Span](../../order67_unified_interval/by_high/H39/Span.md) gives M ≥ 124 and F ≥ 24 if its exterior test transfers. Its only use of 39 highs in the individual calculation is a good colouring on the 39 exterior vertices. At h ≥ 34 there are at most five lows there. Consequently if a−j+1 ≤ 31, require E ≥ 20+8(j−1). For an alternative avoiding that transfer, PathRank already gives F ≥ 18 at 28, and strict density does so at 32–33. Require E ≥ 18+8(j−1) plus two if 29 ≤ a−j+1 ≤ 31. A smaller N than this upper endpoint costs at least six extra (or a separate loss of eight), which pays the two.
+
+For keys satisfying these necessary conditions, `evidence.masks` uses **one selected column per high count** from the corrected update. At 34 take A2, at 35 take common35 (all shared placements), and at 36–39 take contacts where D−e ≤ 11 and there are at most two inactive lows, identity elsewhere. Reconstruct the latter two by OR over their actual surviving refinements at each key. This preserves simultaneous constraints within one refinement. Exact key and bit equality with **both** the update and Round 17 holds on the respective domains.
+
+| Necessary cuts | Surviving keys | X bits |
+|---|---:|---:|
+| N ≥ 28 and weaker excess cut | 9,645 | 88,311 |
+| N ≥ 28 and the conditional Span cut | 8,640 | 76,099 |
+
+Thus no independent A1, A3, A4 or later *projection filter* proof is required on this route once the selected tests and graph maps are established. Keep the individual lemmas used inside them and the endpoint proofs. If a transfer fails, use the weaker join or full fallback. The equalities do not show that a real graph reaches Records or that any placement test is necessary. The two rows are alternative cuts with different domains.
+
+## Endpoint inputs and corrections
+
+At a positive start v the conflicting users x,z assigned to y can share w with vw bare. The paths via w then have zero marked loss available. A collision using (y,v,w) and a bare repair on another continuation (y,v,u) cannot share a single credit for the middle. Conversely w cannot be that repair endpoint since x,z are adjacent in the common graph of y,w. The old one-credit expression is unsupported. Use [the local test and correction](../../order67_unified_interval/by_high/H34/README.md) before trusting any downstream mask.
+
+| h | Retain in B/Hh | Dependency boundary |
+|---|---|---|
+| 34 | Round 5 high and peeling tests through Trial, Trim, `CollisionFree.py` | Both disputed rows removed. 14 prices cover 140 cells in 12 groups. Discard Fixed, Last and End verdicts. |
+| 35 | A2 Next and System, overlap with A5, `Path.md`, `Eleven.md`, `Proof.md`, `Check.py` | Credit hR indexed by continuation (local h). Order-32 M ≥ 139 removes 2,401 of 6,167 placement bits. 18 prices handle 3,766 more. Project to 579 keys and 3,140 bits. |
+| 36 | `Star`, `Small`, `Drop11`, `Nine`, `Domains.py`, `Eight.md`, `Replay.py`, `Lower.py` | Use the new floors 125,128,131,136 at 28–31 in scope. 135 of 184 old prices implicated. Delete both rows, rebuild 67 prices including 14 for the 80 last cases. No intermediate old ceiling. |
+| 37 | `Contact.md`, `Stars`, `Replay28`, `Replay.py`, `Floor30`, `Mixed`, `Pure` | Local h min(2,R). Transfer uses local H36 lemmas. At 23 keys / 162 bits exclude M = 131 at order 30, then the mixed and pure branches. Adjacent-light supplementary checks are dispensable. |
+| 38 | `Check.py`, active28, `overlap/Replay.py`, `spanning/Replay.py` | 31,072 → 6,100 → 5,319 → 619 → 0. Use H36 local stars and H39 Cycle, Boundary63 and early Steps. At spanning 29, M ≥ 130 conflicts with I ≤ 129. |
+| 39 | `replay.sh`, `Lower/Replay.py`, `Exterior/Verify.py` | Imports H38 overlap Step126, H36 Terminal and H37 local tests under their hypotheses. No H38 endpoint verdict. See below. |
+| 40 | `replay.sh`, `Cycles`, `Crossing`, `Pure`, `Local` | Fallback only. 58 keys / 900 bits. C125, P126 and L126 use eight and 49 individual populations. Only identify the whole low graph after the zero-bare and equality steps. |
+
+**H39 scope.** The comparison pin's residual equals `Through125.csv`. Of 1,707 keys / 24,439 bits, 142 / 1,394 remain there with 28 actives, j = 1, all witnesses spanning, 126 ≤ M ≤ U ≤ I ≤ 129. At the audit pin the subsequent individual bound M ≥ 127 eliminates 692 bits. Independently the host bound I ≤ 126 uses six prices on 978 placements covering 1,116 bits from **Through125**, including 414 already removed. Charge only the remaining 702 bits (78 keys). These are replays of the H39 team's result. The typed endpoint remains `∀ F, Reduced F → highCount F = 39 → Good F`. In the ledger `H39` is its open graph bridge and `CASE39` the endpoint. Their inputs include the graph interpretation of every early removal and the applicability of both independent bounds.
+
+## Replay scope in this audit
+
+The small checker runs none of the following searches. These were additional external checks, with temporary build output, assertions enabled and no write flags. Use the repository root except where indicated. For the two cache arguments an absolute directory containing the digest-checked seeds and catalogue was used. Omit the argument to regenerate per the component scripts.
+
+| Command or driver | Observed |
+|---|---|
+| `bash order67_unified_interval/manuscript/Replay.sh` | All eight transitions and 89,777 decisions, digest `25c8e6c853c6bfe69f4b88f0e6b5480a79026978ecfc9ba989f9ab7afe6ba44a` |
+| `bash order67_unified_interval/manuscript/Replay.sh lower` | Checksums and all four nested scripts passed, including 65 bounds through 32 |
+| `bash order67_unified_interval/critical_transfer/round13/replay.sh "$CACHE"` at Round 17 | 4m49.631s, 395,672 distinct rows to 196,927, largest score −96 |
+| `bash order67_unified_interval/by_high/H39/replay.sh "$CACHE"` | 8m53.281s, verified individual and exterior checks and zero residual |
+| From B, `python3 -B` on each of `H34/Audit.py`, `H34/CollisionFree.py`, `H35/Check.py` | Local defect, replacement and placement checks passed. H35 used the equal Round 5 slice. |
+| Same for `H36/Replay.py`, `H36/Lower.py`, `H37/Replay.py`, `H38/Check.py` | Repaired 67 prices and zero H36 residues, H37 through zero, first H38 stage only |
+
+For the other H38 stages, H40 and the earlier searches the audit uses the pinned sources and recorded evidence plus independent mask reconciliation. See [the separate manuscript run](../../order67_unified_interval/manuscript/README.md) for broader replay coverage. No table equality, executable replay or library count here is a kernel acceptance claim.

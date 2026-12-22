@@ -1,0 +1,22 @@
+Nine replay checked 25 offers, maximum -1088112 at X=9 in region 18.
+Ten replay checked 34 offers, maximum -870703 at X=10 in region 28.
+X= 8  failed  0/38  max  -18177406  region 19  class split max  -18179656
+X= 9  failed  0/38  max  -16160536  region 19  class split max  -16162661
+X=10  failed  0/38  max  -12999714  region 19  class split max  -13001714
+X=11  failed  0/38  max    -500057  region 20  class split max    -553308
+X=12  failed 18/38  max   34952144  region 20  class split max   34894052
+X=13  failed 25/38  max   72313425  region 20  class split max   72250492
+X=14  failed 27/38  max  116275472  region 36  class split max  116251124
+X=15  failed 28/38  max  164707287  region 36  class split max  164684968
+X=16  failed 29/38  max  215008022  region 36  class split max  214987732
+X=17  failed 30/38  max  267177677  region 36  class split max  267159416
+X=18  failed 31/38  max  321216252  region 36  class split max  321200020
+X=19  failed 33/38  max  377123747  region 36  class split max  377109544
+X=20  failed 34/38  max  434900162  region 36  class split max  434887988
+X=21  failed 35/38  max  494545497  region 36  class split max  494535352
+X=22  failed 36/38  max  556059752  region 36  class split max  556051636
+X=23  failed 38/38  max  619442927  region 36  class split max  619436840
+X=24  failed 38/38  max  684695022  region 36  class split max  684690964
+X=25  failed 38/38  max  751816037  region 36  class split max  751814008
+X=26  failed 38/38  max  820805972  region 36  class split max  820805972
+Verified 38 offers, 722 region-population combinations and 640 extremal rows.

@@ -1,0 +1,8 @@
+order 10, saturated 25, all 9133
+order 11, saturated 17, all 403
+order 12, saturated 1, all 8
+order 11 bare 0 visits 403 pairs 47739 prefixes 0 0 374 20158 110685 18411 2312 3
+order 11 bare 1 visits 21066 pairs 4466738 prefixes 0 20983 565186 1728662 1398836 171955 1632 0
+order 12 bare 0 visits 8 pairs 0 prefixes 0 0 0 0 0 0 0 0
+order 12 bare 1 visits 8 pairs 32 prefixes 0 0 0 8 31 0 0 0
+order 12 bare 2 visits 12170 pairs 46290 prefixes 0 0 5525 23745 832 0 0 0

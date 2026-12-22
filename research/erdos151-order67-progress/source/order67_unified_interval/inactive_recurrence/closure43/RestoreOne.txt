@@ -1,0 +1,5 @@
+bare 0 size 8 classes 75 groups 19794/73 24/6 0/0 residual excess visits 0 375 4356 40256 66533 15100 985 222 144 0
+bare 0 size 9 classes 3 groups 37/3 0/0 0/0 residual excess visits 0 0 0 0 0 0 6 37 35 0
+bare 1 size 8 classes 1348 groups 440951/1313 6130/311 0/0 residual excess visits 5392 0 21551 3431 474 11 1 1 0 0
+bare 1 size 9 classes 109 groups 1549/83 0/0 0/0 residual excess visits 0 0 0 0 0 327 1549 1880 43 0
+bare 1 size 10 classes 1 groups 0/0 0/0 0/0 residual excess visits 0 0 0 0 0 0 0 0 0 0

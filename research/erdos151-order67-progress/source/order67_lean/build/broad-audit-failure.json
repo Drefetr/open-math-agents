@@ -1,0 +1,25 @@
+{
+  "revision": "5e293561975f2316af44f4aab2c2822dc96a08ac",
+  "target": "Order67G11Audit",
+  "formal_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "options": ["-j1", "-s65536"],
+  "snapshot_sources": 966,
+  "completed_modules": 582,
+  "failed_module": "Order67G11FrontierReduction",
+  "failed_returncode": 1,
+  "failed_seconds": 41.107,
+  "failed_log_sha256": "176c42954d2d5e7346508e5f81d1b18ecd27474da88f773e80731d4f41a17fe3",
+  "failed_log_work_path": "<WORK_ROOT>/broad-audit-failure/Order67G11FrontierReduction.log",
+  "failed_log_preserved": true,
+  "partial_manifest_sha256": "a7506945297ee8e6382276e8cb253179d7ac7170ffcc93462bbdd8934ba56a75",
+  "completed_module_seconds": 28622.341,
+  "partial_output_bytes": 808573105,
+  "error_lines": [
+    "Order67G11FrontierReduction.lean:89:8: error: omega could not prove the goal",
+    "Order67G11FrontierReduction.lean:93:8: error: omega could not prove the goal"
+  ],
+  "root_cause": "Commit a804bcf3bd removed `constructor <;>` before the two `simp` calls in `one_requirement` in Order67G11FrontierReduction.lean, but the goal is still the four-field structure TwentyFive.Satisfied. The simp does not unfold the structure, so omega sees only the outer inequalities and reports a counterexample.",
+  "suggested_scope_repair": "In an authorized proof-source change, restore `constructor <;>` before lines 88 and 92 of Order67G11FrontierReduction.lean (matching Order67G11TwentyFiveReduction.lean), then rebuild Order67G11Audit in a fresh output directory and run the unchanged Order67G11Evidence.py collector and replay. Not applied here: tracked proof sources are outside the assigned order67_lean/build/ directory.",
+  "audit_status": "failed before Order67G11Audit was produced; Order67G11Evidence.py was not run for this revision",
+  "recorded": "2026-12-20T11:20:25+13:00"
+}

@@ -1,0 +1,93 @@
+import order67_lean.master.NoPure34
+import order67_lean.master.TrialComplete34
+import order67_lean.master.CaseData
+
+namespace Erdos151.Order67.Master
+open Reduction Exterior41 Lower33 LowerPrices
+open scoped Classical
+variable {G F : Host}
+
+noncomputable def bareInside (F : Host) : Int :=
+  edges (cut (Trim.bare F) (support (marked F)))
+
+theorem initial34 (l : Lower) (f : Facts F) (stop : NoSigning F) (done : Complete F)
+    (h : Reduction.highCount F = 34) (size : supportSize F = 33) (hp : cell F ∈ Prices34.points) :
+    bareInside F ≤ 25 := by
+  obtain ⟨r,L,ret,sat⟩ := completedLinks f.free
+  have src := contact_inputs small_census f.free f.cap stop done (L := L) ⟨ret,sat⟩
+  exact Initial34.initial f done stop h size hp src.pure L
+    (Selection32.validReduced12 l.nine l.ten)
+
+/-- With every crossing excluded, the rank and omission prices at pure
+roots cover all admissible widths. No table realization is assumed. -/
+theorem exclude34 (a : Local) (l : Lower) (f : Facts F) (stop : NoSigning F)
+    (done : Complete F) (fl : WitnessCore.OrderFloor F 28)
+    (h : Reduction.highCount F = 34) : False := by
+  have t := enter34 a l f stop done h fl
+  exact noPure34 a l f stop done h t.zero (by have := t.low; have := t.high; omega)
+
+open Partition
+
+/-- Exact key of the graph and the length of this particular legal run. -/
+noncomputable def keyOf (F : Host) (xs : List V) : Partition.Key :=
+  ⟨Reduction.highCount F,supportSize F,(criticalExcess F).toNat,(debt F).toNat,
+    (exc (J F)).toNat,xs.length⟩
+
+structure Run (F : Host) (xs : List V) : Prop where
+  legal : History F (fun _ => True) xs
+  positive : 1 ≤ xs.length
+  short : xs.length + 27 ≤ supportSize F
+  paid : 18 + 8 * ((xs.length : Int) - 1) ≤ criticalExcess F
+
+/-- Retain the same original host, completion and sequence at every label.
+No arbitrary choice of a realization predicate is needed. -/
+structure Placement where
+  original : Host
+  reduced : Host
+  steps : List V
+
+def Eligible (p : Placement) : Prop :=
+  Reduced p.original p.reduced ∧ 39 ≤ Reduction.highCount p.reduced ∧ Run p.reduced p.steps
+
+/-- Every signed quantity must agree exactly with its natural table coordinate. -/
+structure Realizes (p : Placement) (key : Partition.Key) (x : Nat) : Prop where
+  eligible : Eligible p
+  highs : key.h = Reduction.highCount p.reduced
+  activeCount : key.a = supportSize p.reduced
+  unionExcess : (key.E : Int) = criticalExcess p.reduced
+  deficit : (key.D : Int) = debt p.reduced
+  induced : (key.e : Int) = exc (J p.reduced)
+  length : key.j = p.steps.length
+  pure : x = pureX p.reduced
+  nested : 18 ≤ key.E ∧ key.E ≤ key.e ∧ key.e ≤ key.D
+  cut : crossing p.reduced ≤ 7 →
+    (crossing p.reduced = 0 ∧ key.a + key.h = 67) ∨
+    (5 ≤ crossing p.reduced ∧ count (exposed p.reduced) = 1 ∧ 66 ≤ key.a + key.h)
+  balance : (key.D : Int) = (key.e : Int) + crossing p.reduced +
+    shortfall p.reduced (active p.reduced)
+
+theorem realize {p : Placement} (hp : Eligible p) :
+    Realizes p (keyOf p.reduced p.steps) (pureX p.reduced) := by
+  have f := hp.1.facts
+  have paid := hp.2.2.paid
+  have pos := hp.2.2.positive
+  have sub : Sub (critical p.reduced) (J p.reduced) :=
+    fun _ _ ⟨_,w,e⟩ => inside w e
+  have le : criticalExcess p.reduced ≤ exc (J p.reduced) := by
+    unfold exc
+    rw [orderJ f.free]
+    exact Int.sub_le_sub_right (twice_mono sub) _
+  have debtBound := internal_le_debt f.free f.cap
+  have bal := debt_identity p.reduced
+  rw [crossing_identity f.free] at bal
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,stop,done,_⟩ := hp.1.output
+  have cut := small_cut_bounds f.free f.cap stop done
+  refine ⟨hp,rfl,rfl,?_,?_,?_,rfl,rfl,?_,cut,?_⟩ <;> simp only [keyOf] <;> omega
+
+noncomputable def ledger : Table :=
+  H39.table
+
+theorem verified : Block ledger 42880953483264 43980465111040 1707 24439 :=
+  H39.verified
+
+end Erdos151.Order67.Master

@@ -1,0 +1,921 @@
+{
+  "checkout_head": "88fc68add7fb6e2aab2c8cea61097d52fa718fd0",
+  "sources": [
+    {
+      "file": "Order67FourteenHighDegreeNineFourSpokeT.py",
+      "bytes": 11186,
+      "sha256": "284e6589ba6aa5cfca747856f8c4d9b7d6c52edc8a3358cf7417356c9fd07eec",
+      "git_blob": "adb50d561c8ce3b27d993fdd3e60b0300b38ef1a"
+    },
+    {
+      "file": "Order67FourteenHighDegreeNineFourSevenSpokes.py",
+      "bytes": 12754,
+      "sha256": "35284f7c435f902af3e8dde0899d4ba6c6f63a3a77dfc17f859d78a3b7a4653e",
+      "git_blob": "b152ccbab6640682ed4c5f15bf108151a6be14e2"
+    },
+    {
+      "file": "Order67FourSevenSpokeLRAT.lean",
+      "bytes": 5592,
+      "sha256": "5720c056583adda72795f71bf8fb1a78ac67844f3508a5b8f2071112119f14b2",
+      "git_blob": "697899cbb9c9c24592dc61615907d100299ef740"
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "python-sat": "1.9.dev15",
+    "cadical": "2.1.2",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "computed": 49,
+  "written": 1,
+  "formula_regeneration": "byte-for-byte from the listed sources",
+  "cases": [
+    {
+      "T": 1,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 0,
+      "variables": 25048,
+      "clauses": 53349,
+      "formula": {
+        "file": "four-spoke-t-00.cnf",
+        "bytes": 1078924,
+        "sha256": "1b19c1aafd270c471dd11cdcfb705580c50bd89bce5fd21b373582c24ee42fb2"
+      },
+      "proof": {
+        "file": "four-spoke-t-00.lrat",
+        "bytes": 65016,
+        "sha256": "812186d1337f3d57baa9943d28891bb1657cb6732b6b9639390b66e6b71ccfe9"
+      }
+    },
+    {
+      "T": 1,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 1,
+      "variables": 25025,
+      "clauses": 53305,
+      "formula": {
+        "file": "four-spoke-t-01.cnf",
+        "bytes": 1078055,
+        "sha256": "445c54bea3cf87e5f87791c1272ffecbbbdc2330b9bb5d2d12ad29903147a29a"
+      },
+      "proof": {
+        "file": "four-spoke-t-01.lrat",
+        "bytes": 57279,
+        "sha256": "501bd836ddfab90befa0528a399072fa72a024b8a6abb06a9259b3528bcab28e"
+      }
+    },
+    {
+      "T": 1,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 2,
+      "variables": 25002,
+      "clauses": 53261,
+      "formula": {
+        "file": "four-spoke-t-02.cnf",
+        "bytes": 1077174,
+        "sha256": "f180f619fa26a59411b385a7593debafcd768d4ad49bcf2c780affd8025e45a9"
+      },
+      "proof": {
+        "file": "four-spoke-t-02.lrat",
+        "bytes": 59277,
+        "sha256": "ef4a095341fb0f316d93567c4b8bcd6db8ebe6c05b9b91aec981a8d6392588f6"
+      }
+    },
+    {
+      "T": 1,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 3,
+      "variables": 24979,
+      "clauses": 53217,
+      "formula": {
+        "file": "four-spoke-t-03.cnf",
+        "bytes": 1076283,
+        "sha256": "5d2c2bbdc94016075398d52991b2025f85347b7bba1a2092aecb7a3adafa449c"
+      },
+      "proof": {
+        "file": "four-spoke-t-03.lrat",
+        "bytes": 69018,
+        "sha256": "91a2bbab9de943c1146af936b6057e01dd47217e927bca6fef2d2e9f14032ac4"
+      }
+    },
+    {
+      "T": 1,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 4,
+      "variables": 24960,
+      "clauses": 53183,
+      "formula": {
+        "file": "four-spoke-t-04.cnf",
+        "bytes": 1075608,
+        "sha256": "42b427f6ce0e0736dff77faabdcb7975c344b7d7a0e8246fea5e0c617c733cd6"
+      },
+      "proof": {
+        "file": "four-spoke-t-04.lrat",
+        "bytes": 116783,
+        "sha256": "283d06898ecdea34f5f51be1077a224280fdf6df4ec25d06426019945a15753f"
+      }
+    },
+    {
+      "T": 2,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 5,
+      "variables": 27402,
+      "clauses": 60171,
+      "formula": {
+        "file": "four-spoke-t-05.cnf",
+        "bytes": 1224630,
+        "sha256": "2aa5458361336659923d996af9aab78d0a4cca6ee3fffeff7360143b5924a63a"
+      },
+      "proof": {
+        "file": "four-spoke-t-05.lrat",
+        "bytes": 186419,
+        "sha256": "cb0053d9d61760e5fdab5cc206717c445fab6bb61fd8b1b3b56dcd03cb6da45a"
+      }
+    },
+    {
+      "T": 2,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 6,
+      "variables": 27367,
+      "clauses": 60103,
+      "formula": {
+        "file": "four-spoke-t-06.cnf",
+        "bytes": 1223282,
+        "sha256": "998aafe3367d0d889c80adb6316d4478fcd29b3e176d6eb29142c1b1a54afa9f"
+      },
+      "proof": {
+        "file": "four-spoke-t-06.lrat",
+        "bytes": 77729,
+        "sha256": "451280c0ade685fc1eb9c04071fea1aad412b2ab4252cb74114331ce2d6e7cab"
+      }
+    },
+    {
+      "T": 2,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 7,
+      "variables": 27332,
+      "clauses": 60035,
+      "formula": {
+        "file": "four-spoke-t-07.cnf",
+        "bytes": 1221923,
+        "sha256": "c0256889a98c45d12637a16e288fd0328509ed58de21c378d407f6e385612049"
+      },
+      "proof": {
+        "file": "four-spoke-t-07.lrat",
+        "bytes": 96068,
+        "sha256": "99deebbf7567524318d860df2ab5d076cff8648047a6fe29c64651dbffda8393"
+      }
+    },
+    {
+      "T": 2,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 8,
+      "variables": 27297,
+      "clauses": 59967,
+      "formula": {
+        "file": "four-spoke-t-08.cnf",
+        "bytes": 1220552,
+        "sha256": "6913952888634d7306e3f50b2310a9e92b8e0681b5bd8301cd83d41034a8dcb6"
+      },
+      "proof": {
+        "file": "four-spoke-t-08.lrat",
+        "bytes": 76293,
+        "sha256": "c1fe79cb72977a484f3dd5f84b6bd7a6313d9c5bb6a95a641560d074bb9791b5"
+      }
+    },
+    {
+      "T": 2,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 9,
+      "variables": 27266,
+      "clauses": 59909,
+      "formula": {
+        "file": "four-spoke-t-09.cnf",
+        "bytes": 1219394,
+        "sha256": "26f3ec1988cd27a3d7667b43ae7022bc7068e792b1d2ede40adab1e7bd621b98"
+      },
+      "proof": {
+        "file": "four-spoke-t-09.lrat",
+        "bytes": 118748,
+        "sha256": "e7b5f2a34dfed20937fa19b8a350de069d85b0b31465306bdedef89af57fe77d"
+      }
+    },
+    {
+      "T": 3,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 10,
+      "variables": 30757,
+      "clauses": 68974,
+      "formula": {
+        "file": "four-spoke-t-10.cnf",
+        "bytes": 1416366,
+        "sha256": "ae3ccd8efa37e1a85bb37d6967f7a6d82049bfcdb279e37ae4a546cac8ec408a"
+      },
+      "proof": {
+        "file": "four-spoke-t-10.lrat",
+        "bytes": 656909,
+        "sha256": "5ee3807c9cb0f5fceed6d2bbf0f8377a2cea326265d50b7d6f3abd34e893896a"
+      }
+    },
+    {
+      "T": 3,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 11,
+      "variables": 30709,
+      "clauses": 68879,
+      "formula": {
+        "file": "four-spoke-t-11.cnf",
+        "bytes": 1414450,
+        "sha256": "b3782096051daae32b101c4e4c29df6bf3ddc0b1b1d7e7d79b8655fb3315524e"
+      },
+      "proof": {
+        "file": "four-spoke-t-11.lrat",
+        "bytes": 159358,
+        "sha256": "2646244a9322c69ed3e76664c06f2a85d5a81a3bc386812bbf53b93c97aff47c"
+      }
+    },
+    {
+      "T": 3,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 12,
+      "variables": 30661,
+      "clauses": 68784,
+      "formula": {
+        "file": "four-spoke-t-12.cnf",
+        "bytes": 1412516,
+        "sha256": "9a397b3e6925a79dfda2fdd713f56a2b04f248dbd85cd18f726423ba8db7bc6a"
+      },
+      "proof": {
+        "file": "four-spoke-t-12.lrat",
+        "bytes": 135941,
+        "sha256": "a22dda23355567b43d644ef80287052b27bdf0c6179a61b46b2cb2568ac99c29"
+      }
+    },
+    {
+      "T": 3,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 13,
+      "variables": 30613,
+      "clauses": 68689,
+      "formula": {
+        "file": "four-spoke-t-13.cnf",
+        "bytes": 1410584,
+        "sha256": "95f169b8eac9b606e710920a41a8b2d351674394d4e5600031abdca8745e7759"
+      },
+      "proof": {
+        "file": "four-spoke-t-13.lrat",
+        "bytes": 119037,
+        "sha256": "5f48cb12571308938a2f1f3948ea9be1da07b3bf4fffcbcd9d3106b360332e7a"
+      }
+    },
+    {
+      "T": 3,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 14,
+      "variables": 30569,
+      "clauses": 68604,
+      "formula": {
+        "file": "four-spoke-t-14.cnf",
+        "bytes": 1408848,
+        "sha256": "ffe5f8cca7ee2da8d1b2b2bbbdd79b1c0546b192781fa8776b17a8dbd72f0ff7"
+      },
+      "proof": {
+        "file": "four-spoke-t-14.lrat",
+        "bytes": 120928,
+        "sha256": "feb52c37a970695062591148cc3fef7e9d73aef6a6b24ea388e4d58519a760fd"
+      }
+    },
+    {
+      "T": 4,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 15,
+      "variables": 34813,
+      "clauses": 79086,
+      "formula": {
+        "file": "four-spoke-t-15.cnf",
+        "bytes": 1641537,
+        "sha256": "4c6fc667bd6b817789c2b46f233ae6ae05090f9455c80d9ec3e095c111df9b15"
+      },
+      "proof": {
+        "file": "four-spoke-t-15.lrat",
+        "bytes": 6745319,
+        "sha256": "00aae90fe8d62af9e57f8f5e58819e68c80c9999b464b64635342fd094ff9ebd"
+      }
+    },
+    {
+      "T": 4,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 16,
+      "variables": 34751,
+      "clauses": 78961,
+      "formula": {
+        "file": "four-spoke-t-16.cnf",
+        "bytes": 1638969,
+        "sha256": "db2e987044d5ed6c5164f8df03bc60a347ca7b806830d5435ca2a3261cef9a1a"
+      },
+      "proof": {
+        "file": "four-spoke-t-16.lrat",
+        "bytes": 2963528,
+        "sha256": "1bf0c146621c50783b9cbb0136750d91f86d6e6a17375503f5ce082fd0f2b5c1"
+      }
+    },
+    {
+      "T": 4,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 17,
+      "variables": 34689,
+      "clauses": 78836,
+      "formula": {
+        "file": "four-spoke-t-17.cnf",
+        "bytes": 1636371,
+        "sha256": "b132a816551e03bfc8f7680b43a884d81c9be4115b59b2c46156ed6abe158470"
+      },
+      "proof": {
+        "file": "four-spoke-t-17.lrat",
+        "bytes": 200688,
+        "sha256": "d3af780479ef5b2412ac7da9fa60bf3c426922026fc9247d555aeaa13b0d9bba"
+      }
+    },
+    {
+      "T": 4,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 18,
+      "variables": 34627,
+      "clauses": 78711,
+      "formula": {
+        "file": "four-spoke-t-18.cnf",
+        "bytes": 1633784,
+        "sha256": "f8463aff9979d6ae84c4c7f68f20a469c78b7b5b5dabbdde49e3c0767fd0eb61"
+      },
+      "proof": {
+        "file": "four-spoke-t-18.lrat",
+        "bytes": 117107,
+        "sha256": "7716fe966f487a45f9282a68cd3615d747b3a54e852e89732d99d672fbd6ae53"
+      }
+    },
+    {
+      "T": 4,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 19,
+      "variables": 34569,
+      "clauses": 78596,
+      "formula": {
+        "file": "four-spoke-t-19.cnf",
+        "bytes": 1631392,
+        "sha256": "6544a44201775737df8ecf6d13b653965ecee431b7d1c4a0c2eae8dc7ee3e02e"
+      },
+      "proof": {
+        "file": "four-spoke-t-19.lrat",
+        "bytes": 133432,
+        "sha256": "ea2a5a612cd1235f594c35d676bda6b1bf14ab26e6f7954e199a2386bbcdfc0b"
+      }
+    },
+    {
+      "T": 5,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 20,
+      "variables": 39294,
+      "clauses": 89870,
+      "formula": {
+        "file": "four-spoke-t-20.cnf",
+        "bytes": 1886124,
+        "sha256": "62a73279b4e04fe3620b8bba3273dba25d430b4ac758eabaef23464c9b8615bb"
+      },
+      "proof": {
+        "file": "four-spoke-t-20.lrat",
+        "bytes": 12732518,
+        "sha256": "76441f893102e993fd054bfbd83041a1d9df9a5563e840f2835430c02f274a42"
+      }
+    },
+    {
+      "T": 5,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 21,
+      "variables": 39217,
+      "clauses": 89712,
+      "formula": {
+        "file": "four-spoke-t-21.cnf",
+        "bytes": 1882819,
+        "sha256": "a3b187c2ca7166528a87af7deca9d02de1feb8f9f978ae77bacfce5ad853cf58"
+      },
+      "proof": {
+        "file": "four-spoke-t-21.lrat",
+        "bytes": 3965987,
+        "sha256": "b40cad00357f71f8843370a01b785b543a3dd9ae0114f3406ff10dc0942d013f"
+      }
+    },
+    {
+      "T": 5,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 22,
+      "variables": 39140,
+      "clauses": 89554,
+      "formula": {
+        "file": "four-spoke-t-22.cnf",
+        "bytes": 1879492,
+        "sha256": "0260c59371b81c85409170f10b633360cf0b19816792fd7bf3553606633cac06"
+      },
+      "proof": {
+        "file": "four-spoke-t-22.lrat",
+        "bytes": 295685,
+        "sha256": "4129074b4e9547d847484cff849f1c8e0afda5c635d054a205601008b2d83a63"
+      }
+    },
+    {
+      "T": 5,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 23,
+      "variables": 39063,
+      "clauses": 89396,
+      "formula": {
+        "file": "four-spoke-t-23.cnf",
+        "bytes": 1876146,
+        "sha256": "c7fcdbbd76b8a7e6124a86c03c6f40790826d61a7cde58a1b8b9037c68a42798"
+      },
+      "proof": {
+        "file": "four-spoke-t-23.lrat",
+        "bytes": 127306,
+        "sha256": "9f6188039e51610c166cd034dbd122acc768753aef00d2bc26c91e79f4f32740"
+      }
+    },
+    {
+      "T": 5,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 24,
+      "variables": 38990,
+      "clauses": 89248,
+      "formula": {
+        "file": "four-spoke-t-24.cnf",
+        "bytes": 1873012,
+        "sha256": "7df670f2b3cbfe919c47b286392c9222394c279b3b1924c9960b6c6d616b0239"
+      },
+      "proof": {
+        "file": "four-spoke-t-24.lrat",
+        "bytes": 142170,
+        "sha256": "38e3739aab86cc89e60e3bbae7db279d4acce8647741cb9e10c3594498256bde"
+      }
+    },
+    {
+      "T": 6,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 25,
+      "variables": 43899,
+      "clauses": 100655,
+      "formula": {
+        "file": "four-spoke-t-25.cnf",
+        "bytes": 2133960,
+        "sha256": "33f5d5b5a7c5cea69087c4cde59be0545ce5504ea569213823c37671dc2a2005"
+      },
+      "proof": {
+        "file": "four-spoke-t-25.lrat",
+        "bytes": 16916467,
+        "sha256": "560f6f2d72e0a5d31984f53bcdac13014d0c2ed116e28132343f63e7ba0fdb9a"
+      }
+    },
+    {
+      "T": 6,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 26,
+      "variables": 43806,
+      "clauses": 100461,
+      "formula": {
+        "file": "four-spoke-t-26.cnf",
+        "bytes": 2129822,
+        "sha256": "3d7bcc0fc1110ba189f7dabd9cda80a937414d17073257f6f929c04f0e41a1c9"
+      },
+      "proof": {
+        "file": "four-spoke-t-26.lrat",
+        "bytes": 8149332,
+        "sha256": "4045715b44cf2699fe4cc55a7e7e895e002b0f56992aede2ba4c6be3ea5bfbae"
+      }
+    },
+    {
+      "T": 6,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 27,
+      "variables": 43713,
+      "clauses": 100267,
+      "formula": {
+        "file": "four-spoke-t-27.cnf",
+        "bytes": 2125677,
+        "sha256": "85b0ad3e3a96162b688e7302d71de8c30bdebc4bb0cf385f1890c7041135924e"
+      },
+      "proof": {
+        "file": "four-spoke-t-27.lrat",
+        "bytes": 458675,
+        "sha256": "3244fea041fedc346a59d7c8f5e32a2e9d72cd018171d302245e68de0f3d11b9"
+      }
+    },
+    {
+      "T": 6,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 28,
+      "variables": 43620,
+      "clauses": 100073,
+      "formula": {
+        "file": "four-spoke-t-28.cnf",
+        "bytes": 2121515,
+        "sha256": "dd8e86a09b020592ee338e3210dc0b53fd3eeb90754006f205741125291f9d75"
+      },
+      "proof": {
+        "file": "four-spoke-t-28.lrat",
+        "bytes": 124240,
+        "sha256": "ef23b3703c496f342dad1a764eddb3f0ca7017994b87f1086e989dfae0cf9d0b"
+      }
+    },
+    {
+      "T": 6,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 29,
+      "variables": 43531,
+      "clauses": 99889,
+      "formula": {
+        "file": "four-spoke-t-29.cnf",
+        "bytes": 2117555,
+        "sha256": "b4b4dc1d8669a4edb226c7c23caa559c3069acaf8b645b78aaac9d24df1ec70f"
+      },
+      "proof": {
+        "file": "four-spoke-t-29.lrat",
+        "bytes": 133637,
+        "sha256": "1b77982e8a874fc29a0676198ecd76d265bf6c8cf439da24fa6305444ec6d3f7"
+      }
+    },
+    {
+      "T": 7,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 30,
+      "variables": 48337,
+      "clauses": 110783,
+      "formula": {
+        "file": "four-spoke-t-30.cnf",
+        "bytes": 2368511,
+        "sha256": "b7d37f802e138c38c0afbfb5e9c142d863e33e2c6b520000d6691c3c330c87aa"
+      },
+      "proof": {
+        "file": "four-spoke-t-30.lrat",
+        "bytes": 22447674,
+        "sha256": "c18f9901f17864aa25c98007a16439ee2535a2bc808cc86f753ca2263b67a78e"
+      }
+    },
+    {
+      "T": 7,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 31,
+      "variables": 48227,
+      "clauses": 110550,
+      "formula": {
+        "file": "four-spoke-t-31.cnf",
+        "bytes": 2363459,
+        "sha256": "ac678cf2078bdceabc181b1a6a4e0ed1d8cbae7b80de3c5c63a3325f7a95ba92"
+      },
+      "proof": {
+        "file": "four-spoke-t-31.lrat",
+        "bytes": 10303423,
+        "sha256": "86b74bd14af2a460be864e39028ae709cf4724926fdb9ff6ffa411807953e13c"
+      }
+    },
+    {
+      "T": 7,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 32,
+      "variables": 48117,
+      "clauses": 110317,
+      "formula": {
+        "file": "four-spoke-t-32.cnf",
+        "bytes": 2358384,
+        "sha256": "19d86c21de10d6718abe749cf6767b8ae8a1fd2ead5293837ab68e84a685ab33"
+      },
+      "proof": {
+        "file": "four-spoke-t-32.lrat",
+        "bytes": 3098790,
+        "sha256": "6dc97398da621d42ed55e008c328220bbfc46c35d846a98b9612b834c5c81547"
+      }
+    },
+    {
+      "T": 7,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 33,
+      "variables": 48007,
+      "clauses": 110084,
+      "formula": {
+        "file": "four-spoke-t-33.cnf",
+        "bytes": 2353305,
+        "sha256": "92aae7844f2c32e36f36402b8acd5477a8fd04094008d3ee14342bc8e24a3a98"
+      },
+      "proof": {
+        "file": "four-spoke-t-33.lrat",
+        "bytes": 143040,
+        "sha256": "010e5728b877a01349d6219d370dc2aaa6bc148de3042f116e1b5cb71dbb60e7"
+      }
+    },
+    {
+      "T": 7,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 34,
+      "variables": 47901,
+      "clauses": 109861,
+      "formula": {
+        "file": "four-spoke-t-34.cnf",
+        "bytes": 2348434,
+        "sha256": "c4ce3872af87b4de37894ce6d376c9b3eee9d5e0ac3bbc4457b08bc8674d601d"
+      },
+      "proof": {
+        "file": "four-spoke-t-34.lrat",
+        "bytes": 144806,
+        "sha256": "6c58277d9553171b8d445eed1279511051ba8e778ac2dd0c223f5f526c8eec73"
+      }
+    },
+    {
+      "T": 8,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 35,
+      "variables": 52317,
+      "clauses": 119597,
+      "formula": {
+        "file": "four-spoke-t-35.cnf",
+        "bytes": 2574488,
+        "sha256": "8bdf1ed65db83524710aa8373b3075f516835c4b5f03a10bb62be8040a6554a4"
+      },
+      "proof": {
+        "file": "four-spoke-t-35.lrat",
+        "bytes": 33288217,
+        "sha256": "cc646c7314b22ebba5c3217dbbfddf0b9ef6bd95253d4540eb58a44ee4d69f1f"
+      }
+    },
+    {
+      "T": 8,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 36,
+      "variables": 52189,
+      "clauses": 119322,
+      "formula": {
+        "file": "four-spoke-t-36.cnf",
+        "bytes": 2568431,
+        "sha256": "ced04ddb74f5378693c9282d60abd6083932bf4ca487646d99409aa5372b0c09"
+      },
+      "proof": {
+        "file": "four-spoke-t-36.lrat",
+        "bytes": 12697180,
+        "sha256": "07ba8126a52c4194791897ebf645cde789176548e337acb56a130355ce004a3b"
+      }
+    },
+    {
+      "T": 8,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 37,
+      "variables": 52061,
+      "clauses": 119047,
+      "formula": {
+        "file": "four-spoke-t-37.cnf",
+        "bytes": 2562353,
+        "sha256": "ac6bf545bb98de5dd4c9b2c47d1937bdac71f532fa7d212937437909f6dece7c"
+      },
+      "proof": {
+        "file": "four-spoke-t-37.lrat",
+        "bytes": 3951903,
+        "sha256": "c474d3b40a3f3d59016a8cded1605cc0ab78cbfd6fd3477a1829c84b8bf93995"
+      }
+    },
+    {
+      "T": 8,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 38,
+      "variables": 51933,
+      "clauses": 118772,
+      "formula": {
+        "file": "four-spoke-t-38.cnf",
+        "bytes": 2556266,
+        "sha256": "150d956dc9664c76a81f6a6191ae51099c6188cd29ab0050d3feca9632e4ca92"
+      },
+      "proof": {
+        "file": "four-spoke-t-38.lrat",
+        "bytes": 2968732,
+        "sha256": "651aa0fd4c1847acafd16d1d1f3b799cf54c393b1fd8618a41019699ab37298c"
+      }
+    },
+    {
+      "T": 8,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 39,
+      "variables": 51809,
+      "clauses": 118507,
+      "formula": {
+        "file": "four-spoke-t-39.cnf",
+        "bytes": 2550386,
+        "sha256": "c66b4a65adf027968b8d9556bc738b1b5647cc0ca1f27a0cd2193096b3f2df38"
+      },
+      "proof": {
+        "file": "four-spoke-t-39.lrat",
+        "bytes": 146370,
+        "sha256": "d08d19ee31ae06adfb74702cc232ad450d4b999a0345c2ba0b745ec1cee28ea0"
+      }
+    },
+    {
+      "T": 9,
+      "U": 0,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 40,
+      "variables": 55548,
+      "clauses": 126440,
+      "formula": {
+        "file": "four-spoke-t-40.cnf",
+        "bytes": 2736502,
+        "sha256": "9cc574bf360438df068b5652fae37cf8ebc138159babd0309b4f44ef48a8c672"
+      },
+      "proof": {
+        "file": "four-spoke-t-40.lrat",
+        "bytes": 23051595,
+        "sha256": "70831bc5b03f1bf7b21be4982546ee7e1ff2be5dc78196a012a39bce5eaf8e85"
+      }
+    },
+    {
+      "T": 9,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 41,
+      "variables": 55401,
+      "clauses": 126120,
+      "formula": {
+        "file": "four-spoke-t-41.cnf",
+        "bytes": 2729323,
+        "sha256": "169befbce1698db29bf45be813b0fd94620e535e5109497ef8739bcc08f23787"
+      },
+      "proof": {
+        "file": "four-spoke-t-41.lrat",
+        "bytes": 15687735,
+        "sha256": "9a20c3198ea6a6fe47d53c402c2880997f1bc2a962fb42ae69ea6fe352f4d840"
+      }
+    },
+    {
+      "T": 9,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 42,
+      "variables": 55254,
+      "clauses": 125800,
+      "formula": {
+        "file": "four-spoke-t-42.cnf",
+        "bytes": 2722108,
+        "sha256": "57feb52d86ec50238f99c41029979de297a8b28049cf9eb2894101030c0c1fca"
+      },
+      "proof": {
+        "file": "four-spoke-t-42.lrat",
+        "bytes": 6276399,
+        "sha256": "97af134ebdf46c2c52339a74209cfaf4203cc55f2c1d99827d51817431dced75"
+      }
+    },
+    {
+      "T": 9,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 43,
+      "variables": 55107,
+      "clauses": 125480,
+      "formula": {
+        "file": "four-spoke-t-43.cnf",
+        "bytes": 2714893,
+        "sha256": "5e8bb378e1637155e87d97e585e4b5a066d013f3b49d07f2d1fed256c2d49878"
+      },
+      "proof": {
+        "file": "four-spoke-t-43.lrat",
+        "bytes": 3495511,
+        "sha256": "3fe34bfcabfa7bc8f124d313190899841d914d4e586a9f59668d9cfce2ad7a41"
+      }
+    },
+    {
+      "T": 9,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 44,
+      "variables": 54964,
+      "clauses": 125170,
+      "formula": {
+        "file": "four-spoke-t-44.cnf",
+        "bytes": 2707933,
+        "sha256": "df0206f15e73553cfaba70e76bf48ec5e4b79fceb0574c4268905dcb9bc42408"
+      },
+      "proof": {
+        "file": "four-spoke-t-44.lrat",
+        "bytes": 146640,
+        "sha256": "b2840ee6c0fefa3640524aec3c8bec94d1643ae9292593e1f12aa6779863911a"
+      }
+    },
+    {
+      "T": 10,
+      "U": 0,
+      "exclusion": "written private-fiber count"
+    },
+    {
+      "T": 10,
+      "U": 1,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 45,
+      "variables": 57576,
+      "clauses": 130297,
+      "formula": {
+        "file": "four-spoke-t-45.cnf",
+        "bytes": 2832933,
+        "sha256": "899525a3828c17a2a654e60f3af13a3ef83d477e0eee682a82b54169ee4a197b"
+      },
+      "proof": {
+        "file": "four-spoke-t-45.lrat",
+        "bytes": 7827524,
+        "sha256": "0a51f3060f468c1b96f6363a3ea7b6efdf27c67d16879cc84da9059dc3caa9f1"
+      }
+    },
+    {
+      "T": 10,
+      "U": 2,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 46,
+      "variables": 57409,
+      "clauses": 129929,
+      "formula": {
+        "file": "four-spoke-t-46.cnf",
+        "bytes": 2824378,
+        "sha256": "bdc7844d904c914fe0ef6cdca3779392b8ea6d75ef6b82065cfc986b3e476d9c"
+      },
+      "proof": {
+        "file": "four-spoke-t-46.lrat",
+        "bytes": 6599587,
+        "sha256": "36870d99503d22060bdbc5a1846065f24bf2914592db34522b041f10cee3bb9f"
+      }
+    },
+    {
+      "T": 10,
+      "U": 3,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 47,
+      "variables": 57242,
+      "clauses": 129561,
+      "formula": {
+        "file": "four-spoke-t-47.cnf",
+        "bytes": 2815821,
+        "sha256": "7daf865b45cc037bff7f5a7a9c7f91f456a66b05efcd54151a6e4c22d60d0fa0"
+      },
+      "proof": {
+        "file": "four-spoke-t-47.lrat",
+        "bytes": 4944469,
+        "sha256": "c218ce157edeab49baec3ecdb85701c27a4dbe6771933e6eb8cb8cb8e78251d7"
+      }
+    },
+    {
+      "T": 10,
+      "U": 4,
+      "exclusion": "computed with Lean LRAT replay",
+      "index": 48,
+      "variables": 57079,
+      "clauses": 129203,
+      "formula": {
+        "file": "four-spoke-t-48.cnf",
+        "bytes": 2807472,
+        "sha256": "7c2ae642ce3c52345d93b24d3b6ae4b5423bcafc5b5d35d6024936778f353da9"
+      },
+      "proof": {
+        "file": "four-spoke-t-48.lrat",
+        "bytes": 147415,
+        "sha256": "bc4715b295a19cb5bb87d62910e7f8c067825a8b805819fad136c2338a5cebca"
+      }
+    }
+  ]
+}

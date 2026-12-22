@@ -1,0 +1,13 @@
+import order67_lean.endpoint25.Names
+import Order67G11TwentyFive
+
+namespace Erdos151.Order67.Endpoint25
+
+open Exterior41 (Host)
+
+/-- Original hosts, before any signing or completion. -/
+theorem exclude25 :
+    ∀ G : Host, Reduction.K4Free G → Reduction.Cap G → Reduction.highCount G ≤ 25 → False :=
+  of_historical @Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high
+
+end Erdos151.Order67.Endpoint25

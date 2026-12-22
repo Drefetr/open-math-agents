@@ -1,0 +1,3 @@
+'Erdos151.Order67.G11.LowerLinks.Reverse.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Reverse.backward' depends on axioms: [propext, Classical.choice, Quot.sound]

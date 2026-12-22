@@ -1,0 +1,1 @@
+'Erdos151.Order67.G11.LowerDual.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

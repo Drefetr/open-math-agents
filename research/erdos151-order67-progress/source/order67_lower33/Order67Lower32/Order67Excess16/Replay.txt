@@ -1,0 +1,21 @@
+Triangle-free order 1 representatives 1 chord patterns 1 maximum 0
+Triangle-free order 2 representatives 2 chord patterns 3 maximum 1
+Triangle-free order 3 representatives 3 chord patterns 7 maximum 1
+Triangle-free order 4 representatives 7 chord patterns 43 maximum 2
+Triangle-free order 5 representatives 14 chord patterns 227 maximum 3
+Triangle-free order 6 representatives 38 chord patterns 2427 maximum 3
+Triangle-free order 7 representatives 107 chord patterns 26027 maximum 4
+K4-free base order 1 representatives 1 adjacent extensions 0
+K4-free base order 2 representatives 2 adjacent extensions 0
+K4-free base order 3 representatives 4 adjacent extensions 0
+K4-free base order 4 representatives 10 adjacent extensions 1
+K4-free base order 5 representatives 29 adjacent extensions 22
+K4-free base order 6 representatives 120 adjacent extensions 1038
+K4-free base order 7 representatives 685 adjacent extensions 38201
+K4-free base order 8 representatives 6431 adjacent extensions 2236526
+Deletion table 34f6d20af8a5911d72c54a6a481f5b581bc6c5b4c0e58da31713b5ff6a92b445
+Small T=24..25 39195 columns 1021 prices gap -25056172408 rounding 920660 upper -25055251748
+Large T=26..31 39199 columns 995 prices gap -4240585060 rounding 47037 upper -4240538023
+Both e=16 certificates passed. 78394 columns in total.
+Exterior corollary e=14 T=24..27 39215 columns 844 prices gap -66281639501 rounding 21596 upper -66281617905
+Exterior corollary passed.

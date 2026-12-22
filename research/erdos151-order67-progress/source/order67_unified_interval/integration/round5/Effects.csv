@@ -1,0 +1,6 @@
+restriction,removed_records,lost_record_X,lost_states,lost_groups
+floor25,674,14795,227,9
+exclude110,78,2394,26,1
+overlap,26,798,0,0
+key_union,726,16391,253,10
+exchange109_after_keys,0,17,0,0

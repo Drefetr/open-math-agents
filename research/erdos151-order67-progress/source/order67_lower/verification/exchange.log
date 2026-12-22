@@ -1,0 +1,5 @@
+'Erdos151.Order67.G11.LowerLinks.independent_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.link_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.pair_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.zero_sees_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.heavy_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

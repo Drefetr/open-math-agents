@@ -1,0 +1,140 @@
+import Order67PEmptySixIsolatedHolderSlots
+import Order67ThirteenHighElevenTwoHolderGeometry
+
+/-! The first saturated swap contradicts purity in the isolated grade-nine branch. -/
+
+namespace Erdos151.Order67
+open Finset SimpleGraph
+open AtMostFiveHigh (fiber fiber_contact fiber_private ordinaryContacts)
+open ElevenHighThirteen (lows spokes)
+open TwelveHighUpper (eightTenHighs)
+
+open Classical in
+theorem rank_eleven_two_eights_impossible
+    {G : SimpleGraph (Fin 67)} {H : Finset (Fin 67)}
+    (c : ManyHigh.Context G H) (hH : H.card = 13) (hAlpha : G.indepNum = 11)
+    (hTwo : (isolates G H).card = 2) : False := by
+  obtain ⟨u,hu⟩ := card_pos.mp (show 0 < (isolates G H).card by omega)
+  obtain ⟨huH,hu8⟩ := mem_filter.mp hu
+  let C := (lows H).filter (Bare G u)
+  let F := fiber G C H
+  let bad (x : Fin 67) := ∃ y, G.Adj x y ∧ ¬ Bare G x y
+  have hC8 : C.card = 8 := hu8
+  have hCL : C ⊆ lows H := filter_subset _ _
+  have hC : G.IsIndepSet C := by
+    intro a ha b hb _ hab
+    exact (mem_filter.mp ha).2.2 ⟨b,(mem_filter.mp hb).2.1.symm,hab.symm⟩
+  obtain ⟨hFour,hAll,hSizes,hShape⟩ :=
+    ThirteenHighThirteen.eight_spoke_holder_configuration c.fourFree c.no14 hH huH hu8
+      (rank_eleven_two_eights_holder_geometry c hH hAlpha hTwo hu)
+  change (C.filter (fun a => (F a).card = 3)).card = 4 at hFour
+  have hBad (a : Fin 67) {x y : Fin 67} (hx : x ∈ F a) (hy : y ∈ F a)
+      (hxy : G.Adj x y) : bad x := by
+    refine ⟨a,(fiber_contact hx).2,fun he => ?_⟩
+    exact he.2 ⟨y,hxy.symm,(fiber_contact hy).2⟩
+  have hBadOfRest (a : Fin 67) (ha : (F a).card = 3) {p x : Fin 67} (hp : p ∈ F a)
+      (hClique : G.IsClique ((F a).erase p : Set (Fin 67))) (hx : x ∈ (F a).erase p) : bad x := by
+    have hRest : ((F a).erase p).card = 2 := by rw [card_erase_of_mem hp,ha]
+    have hOther : 0 < (((F a).erase p).erase x).card := by rw [card_erase_of_mem hx,hRest]; decide
+    obtain ⟨y,hy⟩ := card_pos.mp hOther
+    obtain ⟨hyx,hy⟩ := mem_erase.mp hy
+    exact hBad a (mem_of_mem_erase hx) (mem_of_mem_erase hy) (hClique hx hy hyx.symm)
+  obtain ⟨a,ha⟩ := card_pos.mp (show 0 < (C.filter (fun a => (F a).card = 3)).card by omega)
+  obtain ⟨haC,ha3⟩ := mem_filter.mp ha
+  obtain ⟨p,hp,hPure,hClique⟩ := hShape a haC ha3
+  have hRest : ((F a).erase p).card = 2 := by rw [card_erase_of_mem hp,ha3]
+  obtain ⟨q,hq⟩ := card_pos.mp (show 0 < ((F a).erase p).card by omega)
+  obtain ⟨hqp,hqF⟩ := mem_erase.mp hq
+  have hqBad := hBadOfRest a ha3 hp hClique hq
+  have hpq : ¬ G.Adj p q := fun h =>
+    (hPure a (fiber_contact hp).2).2 ⟨q,h.symm,(fiber_contact hqF).2⟩
+  let T : Finset (Fin 67) := {p,q}
+  let I := C.erase a ∪ T
+  have hT : T ⊆ F a := insert_subset hp (singleton_subset_iff.mpr hqF)
+  have hTH : T ⊆ H := hT.trans (filter_subset _ _)
+  have hTI : G.IsIndepSet T := indep_insert_of_misses
+    (by simp : G.IsIndepSet ({q} : Finset (Fin 67))) (fun x hx => by rw [mem_singleton.mp hx]; exact hpq)
+  have hDis : Disjoint (C.erase a) T := disjoint_left.mpr fun x hx hy =>
+    (mem_sdiff.mp (hCL (mem_of_mem_erase hx))).2 (hTH hy)
+  have hPriv (x : Fin 67) (hx : x ∈ T) (y : Fin 67) (hy : y ∈ C.erase a) : ¬ G.Adj x y := by
+    have hxOut : x ∉ C := fun hh => (mem_sdiff.mp (hCL hh)).2 (hTH hx)
+    exact (fiber_private (hT hx) hxOut).2.2 y (mem_of_mem_erase hy) (ne_of_mem_erase hy)
+  have hI : G.IsIndepSet I := by
+    intro x hx y hy hne
+    rcases mem_union.mp hx with hx | hx <;> rcases mem_union.mp hy with hy | hy
+    · exact hC (mem_of_mem_erase hx) (mem_of_mem_erase hy) hne
+    · exact fun h => hPriv y hy x hx h.symm
+    · exact hPriv x hx y hy
+    · exact hTI hx hy hne
+  have hT2 : T.card = 2 := card_pair hqp.symm
+  have hI9 : I.card = 9 := by
+    change (C.erase a ∪ T).card = 9
+    rw [card_union_of_disjoint hDis,card_erase_of_mem haC,hC8,hT2]
+  have hIH : I ∩ H = T := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨hxI,hxH⟩ := mem_inter.mp hx
+      rcases mem_union.mp hxI with hx | hx
+      · exact False.elim ((mem_sdiff.mp (hCL (mem_of_mem_erase hx))).2 hxH)
+      · exact hx
+    · exact fun x hx => mem_inter.mpr ⟨mem_union_right _ hx,hTH hx⟩
+  have ht : (I ∩ H).card = 2 := by rw [hIH,hT2]
+  have hKeep : C.erase a ⊆ (I \ H).filter (Bare G u) := fun x hx =>
+    mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_union_left _ hx,
+      (mem_sdiff.mp (hCL (mem_of_mem_erase hx))).2⟩,(mem_filter.mp (mem_of_mem_erase hx)).2⟩
+  have hRet := card_le_card hKeep
+  rw [card_erase_of_mem haC,hC8] at hRet
+  change 8 - 1 ≤ bareContacts G (I \ H) u at hRet
+  obtain ⟨J,hJ,hStep,hJ10,hJ4,hr⟩ := rank_eleven_two_eights_near_nine_successor
+    c hH hAlpha hTwo hu hI hI9 (by omega) (by omega)
+  have huJ := TwelveHighUpper.omitted_of_positive_low_contacts hJ
+    (by omega : 0 < bareContacts G (J \ H) u)
+  have hChain : EnlargementChain I J 1 := .step hStep.size hStep.lost (.refl J)
+  have hGain : (J ∩ H).card = (I ∩ H).card + 2 * 1 := by omega
+  have hRetain := (enlargement_chain_of_full_high_gain (H := H) hChain hGain).1
+  have hHighCount := enlargement_chain_high_count (H := H) hChain
+  have hSat : (J ∩ H).card + ((I ∩ H) \ J).card = (I ∩ H).card + 2 * (0 + 1) := by omega
+  obtain ⟨hLost,hNew2,hNew,hRemoved,_⟩ := enlargement_step_of_saturated_high_gain
+    hStep.size hStep.lost (.refl J) hSat
+  obtain ⟨b,hb⟩ := card_pos.mp (show 0 < (I \ J).card by omega)
+  have hbC : b ∈ C.erase a := by
+    obtain ⟨hbI,hbJ⟩ := mem_sdiff.mp (hb)
+    rcases mem_union.mp hbI with hbC | hbT
+    · exact hbC
+    · exact False.elim (hbJ (hRetain (hIH.symm ▸ hbT)))
+  have hNewF : J \ I ⊆ F b := by
+    intro x hx
+    obtain ⟨hxJI,hxH⟩ := mem_inter.mp (hNew hx)
+    have hxJ := (mem_sdiff.mp hxJI).1
+    have hxu : x ≠ u := fun he => huJ (he ▸ hxJ)
+    have hOne := hAll x (mem_erase.mpr ⟨hxu,hxH⟩)
+    have hxb := hStep.replacement_adj b hb x hx
+    have hRow : C.filter (G.Adj x) = {b} := by
+      refine (eq_of_subset_of_card_le (singleton_subset_iff.mpr
+        (mem_filter.mpr ⟨mem_of_mem_erase hbC,hxb⟩)) ?_).symm
+      rw [card_singleton]
+      exact hOne.le
+    exact mem_filter.mpr ⟨hxH,hRow⟩
+  have hb2 : 2 ≤ (F b).card := hNew2 ▸ card_le_card hNewF
+  have hb3 : (F b).card = 3 := (hSizes b (mem_of_mem_erase hbC)).resolve_left (show (F b).card ≠ 0 by omega)
+  obtain ⟨p',hp',_,hClique'⟩ := hShape b (mem_of_mem_erase hbC) hb3
+  have hOther : 0 < ((J \ I).erase p').card := by
+    by_cases hp'K : p' ∈ J \ I
+    · rw [card_erase_of_mem hp'K,hNew2]; decide
+    · rw [erase_eq_of_notMem hp'K,hNew2]; decide
+  obtain ⟨x,hx⟩ := card_pos.mp hOther
+  obtain ⟨hxp',hxNew⟩ := mem_erase.mp hx
+  have hxBad := hBadOfRest b hb3 hp' hClique' (mem_erase.mpr ⟨hxp',hNewF hxNew⟩)
+  have hxJH : x ∈ J ∩ H := by
+    obtain ⟨hJI,hH⟩ := mem_inter.mp (hNew hxNew)
+    exact mem_inter.mpr ⟨(mem_sdiff.mp hJI).1,hH⟩
+  have hqIH : q ∈ I ∩ H := hIH.symm ▸ (by simp [T] : q ∈ T)
+  have hqJH : q ∈ J ∩ H := mem_inter.mpr ⟨hRetain hqIH,(mem_inter.mp hqIH).2⟩
+  have hxq : x ≠ q := fun he => (mem_sdiff.mp hxNew).2 (he.symm ▸ (mem_inter.mp hqIH).1)
+  have hImp (z : Fin 67) (hz : bad z) : ¬ PureAt G z :=
+    fun hp => by obtain ⟨w,hw,hn⟩ := hz; exact hn (hp w hw)
+  exact rank_eleven_two_eights_near_ten_impure_pair c hH hAlpha hTwo hu hJ hJ10
+    (by omega) hr hxJH hqJH hxq (hImp x hxBad) (hImp q hqBad)
+
+#print axioms rank_eleven_two_eights_impossible
+end Erdos151.Order67

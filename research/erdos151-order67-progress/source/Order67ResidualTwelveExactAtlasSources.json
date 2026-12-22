@@ -1,0 +1,448 @@
+{
+  "sources": [
+    {
+      "source": "Order67ResidualTwelveExactAtlas.lean",
+      "sha256_lf": "f3c8a453897b8e335cc98f83587ba515ce8922d08e23cc023b9b7feeaadf3fe3",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasDegree3",
+        "Order67ResidualTwelveExactAtlasDegree4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasData.lean",
+      "sha256_lf": "b4f8f65e927e0282010e7c835d4e344dd23622375ce43217d93940ff3fa8be86",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasWitness"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasDegree3.lean",
+      "sha256_lf": "a25270cf9655dadf2b42fdf73370943426e8c9539a26f0a1d6888d1f60b69d66",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasProfiles",
+        "Order67ResidualTwelveExactAtlasWidth215_1_0",
+        "Order67ResidualTwelveExactAtlasWidth215_2_0",
+        "Order67ResidualTwelveExactAtlasWidth215_2_1",
+        "Order67ResidualTwelveExactAtlasWidth215_2_2",
+        "Order67ResidualTwelveExactAtlasWidth215_2_3"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasDegree4.lean",
+      "sha256_lf": "29415a0054c162349235b70db884ce205ccc6adc277c23252c5af06c29e70156",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasProfiles",
+        "Order67ResidualTwelveExactAtlasEmptyWidths",
+        "Order67ResidualTwelveExactAtlasWidth56_1_0",
+        "Order67ResidualTwelveExactAtlasWidth56_2_1",
+        "Order67ResidualTwelveExactAtlasWidth56_2_2",
+        "Order67ResidualTwelveExactAtlasWidth56_3_0",
+        "Order67ResidualTwelveExactAtlasWidth56_3_1",
+        "Order67ResidualTwelveExactAtlasWidth56_3_2",
+        "Order67ResidualTwelveExactAtlasWidth56_3_3",
+        "Order67ResidualTwelveExactAtlasWidth56_4_0",
+        "Order67ResidualTwelveExactAtlasWidth56_4_1",
+        "Order67ResidualTwelveExactAtlasWidth56_4_2",
+        "Order67ResidualTwelveExactAtlasWidth56_4_3",
+        "Order67ResidualTwelveExactAtlasWidth56_6_4",
+        "Order67ResidualTwelveExactAtlasWidth56_6_7",
+        "Order67ResidualTwelveExactAtlasWidth56_6_8",
+        "Order67ResidualTwelveExactAtlasWidth76_3_0"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasEmptyWidths.lean",
+      "sha256_lf": "173d90f9dc2fb9d572d02831042cd2a833449c83d27e31c93d985bf4e97abf0c",
+      "imports": [
+        "Order67TenResidueRootedNumeric56A",
+        "Order67TenResidueRootedNumeric56B",
+        "Order67TenResidueRootedNumeric56D",
+        "Order67TenResidueRootedNumeric56E",
+        "Order67TenResidueRootedNumeric56F",
+        "Order67TenResidueRootedNumericDegreeFour",
+        "Order67ResidualTwelveExactAtlasProfiles",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasPhysical.lean",
+      "sha256_lf": "734527e8a5feff35a593888bd7e4daded5efa932aa0ce24e3d29388a616a4237",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedDegreeThree"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasProfiles.lean",
+      "sha256_lf": "c3d3a8ddc9657b2ec21a0ffaba2fd1300cd62e20470d2ed9dbe03791acfc9547",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasPhysical"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth215_1_0.lean",
+      "sha256_lf": "27e028b4e4b08daa906cc54bc9fc8c8664fba55de85678be3b90c45c59791e4b",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeThree",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth215_2_0.lean",
+      "sha256_lf": "7838efd2b7faef5c8cbad479e1cce046698c368d9b309b75d8d80b9be9b323bd",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeThree",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth215_2_1.lean",
+      "sha256_lf": "d4d81bfc7e5d08babf3a8a88fd53ff044d4cd0f394cc1763ed25dd83b7c350b6",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeThree",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth215_2_2.lean",
+      "sha256_lf": "5a89993998f4cd09b4bd29defc26f23e9c8b1cb56919cb78e140591832362dc8",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeThree",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth215_2_3.lean",
+      "sha256_lf": "74d91722e0f990124c677a665e46a6dbfb38e9f70aac378f55f179c8500c5e2e",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeThree",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_1_0.lean",
+      "sha256_lf": "d5722612f81572656d6be417a151fc9dd26425b5f146edb2e289910ddb1ec1de",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_2_1.lean",
+      "sha256_lf": "a6dfe761bd53250df3fc6d8a9928fa4e652bfd2a0f5c2b5fdef23e0dc3e78cbf",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_2_2.lean",
+      "sha256_lf": "5aa19bf970c40fe961f43bf14f375cd04c089a0e5183d337f9ff2b8f0c5c6c6d",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56B",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_3_0.lean",
+      "sha256_lf": "868eda03d984a7a6cfc8cdf6d1c270d5d3eef7efd88058e537ede6d001d4f5da",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_3_1.lean",
+      "sha256_lf": "183695ed05179012617e05fb0951a79c220b9d274e60e8cefa2484e392a797c7",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_3_2.lean",
+      "sha256_lf": "177921fb436ee9b8c1b7ee5062377e62f26d9e37ad0bb29524dd3fb26cdc41d9",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_3_3.lean",
+      "sha256_lf": "91aa2cc382b03688714703f60a8341e14d15af4866453eee3a53aa38799f93dd",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_4_0.lean",
+      "sha256_lf": "0a82e017e069412d4fadfa9611a40f6f227ffea3949e9aad1c6f9b2cdef3ed02",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56B",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_4_1.lean",
+      "sha256_lf": "45d66ab5b2a83e6b01d4a95739d9d24929f3ef870157b4a42e1194b709759e64",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56B",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_4_2.lean",
+      "sha256_lf": "6b94e225e8fb18c90ee693cd74edc985b64cc595ab5ce1667f98106e62f36929",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56C",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_4_3.lean",
+      "sha256_lf": "8a189823c6aff52b164892afafe95df1407d981a715d2b908ac85738bde1cb5a",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56C",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_4.lean",
+      "sha256_lf": "f02cafd3aa802a9dab90f13b52f80681a96076195405ea28931a325fa7e190eb",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56D",
+        "Order67ResidualRootPairTables",
+        "Order67ResidualTwelveExactAtlasWidth56_6_4Part0",
+        "Order67ResidualTwelveExactAtlasWidth56_6_4Part1",
+        "Order67ResidualTwelveExactAtlasWidth56_6_4Part2"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_4Part0.lean",
+      "sha256_lf": "2d9f88e63086137e548fa5bd91468de40b0882a2b088401cb51047b40aac4527",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_4Part1.lean",
+      "sha256_lf": "bc7ce28407444b266a8740f20cfa0055c3440e54d9509e141cfb2aa7860c5e26",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_4Part2.lean",
+      "sha256_lf": "04b64a7a3c2cc5f6766cd2542e5d43dc35178892606a6e15cfa46a42ade88b8c",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_7.lean",
+      "sha256_lf": "658b57276fb9e9b4ef5cab4d47d93b26b795cda1ad7c3252e9eca9240bef2eb7",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56E",
+        "Order67ResidualRootPairTables",
+        "Order67ResidualTwelveExactAtlasWidth56_6_7Part0",
+        "Order67ResidualTwelveExactAtlasWidth56_6_7Part1",
+        "Order67ResidualTwelveExactAtlasWidth56_6_7Part2"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_7Part0.lean",
+      "sha256_lf": "8132c258a4ea920b1a9056fe396ce9287807a5886052b5abbd093d33b6fe71ab",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_7Part1.lean",
+      "sha256_lf": "eb04ee80df4d88886b16b61622a61b07ae6f0e025663a4ccd8ff6336d0108a1f",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_7Part2.lean",
+      "sha256_lf": "e232a24fe129b493dc9958ee1f8698b174b7a7015305649a189d0268dcc0fd13",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_8.lean",
+      "sha256_lf": "ae5d3eac79c4aa73bfa81a5aa7420da41de1a74977201ce82a7ea7a0ebdfbd52",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumeric56F",
+        "Order67ResidualRootPairTables",
+        "Order67ResidualTwelveExactAtlasWidth56_6_8Part0",
+        "Order67ResidualTwelveExactAtlasWidth56_6_8Part1",
+        "Order67ResidualTwelveExactAtlasWidth56_6_8Part2"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_8Part0.lean",
+      "sha256_lf": "47c8320d133334fa40016eadc56e598949ddf9cb1c8c2fa0cee5a58e34ed2628",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_8Part1.lean",
+      "sha256_lf": "76aa311b80928de086127b0e6d30ca0c6be97a691548db3d328d5e73668d1dcb",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth56_6_8Part2.lean",
+      "sha256_lf": "47da15521df9848b015aa48547e096fb7af9de813b6403c5f57cae98a06026dd",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TriangleFreeAtlasEightLevel7",
+        "Order67TriangleFreeAtlasEightLevel4"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWidth76_3_0.lean",
+      "sha256_lf": "bc47164165fdb3a3bbef7737ba197fe0f902517be71af38e2af046bb8047eddc",
+      "imports": [
+        "Order67ResidualTwelveExactAtlasData",
+        "Order67TenResidueRootedNumericDegreeFour",
+        "Order67ResidualRootPairTables"
+      ]
+    },
+    {
+      "source": "Order67ResidualTwelveExactAtlasWitness.lean",
+      "sha256_lf": "4cd03ae7325b6e7273b731890c5c6c211cdc0d01d8cf210f6ced338d1cc5b613",
+      "imports": [
+        "Order67ResidualRootGraph",
+        "Order67TenResidueRootedCaseCheck"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56A.lean",
+      "sha256_lf": "d4372ed04ec60f397f4d660e297860f7112af919ebcb70ff6342a99f2cde55b9",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56B.lean",
+      "sha256_lf": "d923e554fa0e8fcab4a2c460996ae4a8e34a491ee6f9b8a7ed94040610f26a70",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56C.lean",
+      "sha256_lf": "6422986129edfffe05f01179c16ae162b2dba26a423d38f3875de8cc146cec19",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56D.lean",
+      "sha256_lf": "27a267c91ebc906ed15709541f843c13e09da99ff2837909b45d255570d05375",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56E.lean",
+      "sha256_lf": "c83f82d04bc3ba1a6e3f12f4b613b1ebc38a47a0acbe5951fca4f2cdc7c2e6c8",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumeric56F.lean",
+      "sha256_lf": "5fcde99b4b15ca1c01d5305df224d814ff2c4a72804317d61a374c167fdcd15e",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumericDegreeFour.lean",
+      "sha256_lf": "260b35a4c4df491f56b12a419283f2642b9366e2518497318b5590d366bed4ee",
+      "imports": [
+        "Order67TenResidueRootedNumericDegreeFourBase",
+        "Order67TenResidueRootedNumeric56A",
+        "Order67TenResidueRootedNumeric56B",
+        "Order67TenResidueRootedNumeric56C",
+        "Order67TenResidueRootedNumeric56D",
+        "Order67TenResidueRootedNumeric56E",
+        "Order67TenResidueRootedNumeric56F"
+      ]
+    },
+    {
+      "source": "Order67TenResidueRootedNumericDegreeThree.lean",
+      "sha256_lf": "e304e2c3f9cc3c14157dcede32c8df32031982bb32e41a97af42c2e7a176c608",
+      "imports": [
+        "Order67TenResidueRootedCaseCheck",
+        "Order67TriangleFreeAtlasEightLevel3",
+        "Order67TriangleFreeAtlasEightLevel8",
+        "Mathlib.Tactic.FinCases"
+      ]
+    }
+  ],
+  "axiom_audits": {
+    "residual_twelve_exact_atlas_of_checked_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "residual_twelve_exact_atlas_degree3_covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "residual_twelve_exact_atlas_degree4_covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "residual_twelve_exact_atlas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

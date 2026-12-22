@@ -1,0 +1,8 @@
+# Numerical interface for the 25-vertex support
+
+For an order-67 host with 33–43 highs under the historical transfer hypotheses, any 25-set with **internal marked minimum degree at least eight** has at most **111 internal marked edges**. Thus a minimal witness of order 25 has excess 16, 18, 20 or 22. The assertion is independent of reduction and the size of the critical union.
+
+* At union size 25 apply E ≤ e ≤ 22. At 42 highs all 25 lows are active in the noncolourable branch. The Hall slice goes from 7 groups, 220 states and 727 records to 4 groups, 162 states and 400 records. All four remaining values of E still occur. At e = 22 the preliminary price implies at most four internal bare edges. A 111-edge witness includes all induced marked edges on its support.
+* On a larger union apply the bound to each eligible 25-set separately. The induced marked excess on the entire union can be greater. No purity assumption or unique witness is required.
+* [Removed.csv](Removed.csv) gives all 1,980 discarded record keys on the 35a58112dc plus Hall baseline. Intersect by key with concurrent cuts. The Hall projection goes from 390 groups, 6,551 states and 39,502 records to 372 groups, 6,271 states and 37,522 records. On integration/round3/v1/Joint.csv.gz at dd46d39 the corresponding numbers are 388, 6,460, 38,190 to 370, 6,200, 36,398. Never add removals from overlapping projections.
+* The single-witness degree populations left by the separate relaxation number 9, 44, 86 and 120 in increasing edge order. [Cascade](Cascade.md) specifies the test. Its feasible fractional certificates do not imply the existence of a host.

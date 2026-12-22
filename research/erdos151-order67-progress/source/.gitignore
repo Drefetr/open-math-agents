@@ -1,0 +1,96 @@
+/Erdos 151 Research References.docx
+
+# Local agent prompts, handoffs, and coordination
+AGENTS.md
+[Pp]rompt.md
+[Pp]rompts.md
+PROMPT.md
+PROMPTS.md
+[Pp]rompt.txt
+[Pp]rompts.txt
+PROMPT.txt
+PROMPTS.txt
+[Hh]andoff.md
+[Hh]andoffs.md
+HANDOFF.md
+HANDOFFS.md
+[Hh]andoff.txt
+[Hh]andoffs.txt
+HANDOFF.txt
+HANDOFFS.txt
+[Cc]oordination.md
+COORDINATION.md
+[Cc]oordination.txt
+COORDINATION.txt
+[Pp]rompt[-_ ]*.md
+[Pp]rompt[-_ ]*.txt
+[Hh]andoff[-_ ]*.md
+[Hh]andoff[-_ ]*.txt
+[Cc]oordination[-_ ]*.md
+[Cc]oordination[-_ ]*.txt
+[Aa]gent[-_ ][Pp]rompt*.md
+[Aa]gent[-_ ][Pp]rompt*.txt
+[Aa]gent[-_ ][Hh]andoff*.md
+[Aa]gent[-_ ][Hh]andoff*.txt
+[Aa]gent[-_ ][Cc]oordination*.md
+[Aa]gent[-_ ][Cc]oordination*.txt
+[Aa]gent[-_ ][Tt]ranscript*.md
+[Aa]gent[-_ ][Tt]ranscript*.txt
+[Aa]gent[-_ ][Tt]ranscript*.jsonl
+[Ss]warm[-_ ][Pp]rompt*.md
+[Ss]warm[-_ ][Pp]rompt*.txt
+[Ss]warm[-_ ][Hh]andoff*.md
+[Ss]warm[-_ ][Hh]andoff*.txt
+[Ss]warm[-_ ][Cc]oordination*.md
+[Ss]warm[-_ ][Cc]oordination*.txt
+[Ss]warm[-_ ][Tt]ranscript*.md
+[Ss]warm[-_ ][Tt]ranscript*.txt
+[Ss]warm[-_ ][Tt]ranscript*.jsonl
+/Erdos 151 Swarm Prompt*.md
+/Erdos 151 Swarm Prompt*.txt
+/Erdos 151 Swarm Handoff*.md
+/Erdos 151 Swarm Handoff*.txt
+/Erdos 151 Swarm Coordination*.md
+/Erdos 151 Swarm Coordination*.txt
+/Erdos 151 Swarm Report*.md
+/Erdos 151 Swarm Report*.txt
+/Erdos 151 Swarm Transcript*.md
+/Erdos 151 Swarm Transcript*.txt
+/Erdos 151 Swarm Transcript*.jsonl
+[Pp]rompt/
+[Pp]rompts/
+[Hh]andoff/
+[Hh]andoffs/
+[Cc]oordination/
+agent-prompts/
+agent-handoffs/
+agent-coordination/
+agent-transcripts/
+agent-logs/
+swarm-prompts/
+swarm-handoffs/
+swarm-coordination/
+swarm-transcripts/
+swarm-logs/
+scratch/
+run-logs/
+/.agents/
+/.codex/
+
+/open-math-agents/
+/.oma/
+/.lake/
+/.local/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.g6
+*.g6.gz
+r45extreme.tar.gz

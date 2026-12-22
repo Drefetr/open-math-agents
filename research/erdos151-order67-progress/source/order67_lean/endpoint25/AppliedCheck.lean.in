@@ -1,0 +1,29 @@
+import order67_lean.endpoint25.Applied
+
+namespace Erdos151.Order67.Endpoint25.Historical
+open Exterior41 (Host)
+
+example : ∀ {G : SimpleGraph (Fin 67)}, G.CliqueFree 4 → Erdos151.Order67.highCount G ≤ 25 →
+    ∃ T : Finset (Fin 67), 14 ≤ T.card ∧ Erdos151.Order67.Safe G T :=
+  @Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high
+
+example : ∀ G : Host, Reduction.K4Free G → Reduction.Cap G → Reduction.highCount G ≤ 25 → False :=
+  exclude25
+
+example (G : Host) (k : Reduction.K4Free G) (c : Reduction.Cap G)
+    (h : Reduction.highCount G = 25) : False :=
+  exclude25 G k c h.le
+
+example (G : Host) (k : Reduction.K4Free G) (c : Reduction.Cap G)
+    (h : Reduction.highCount G ≤ 26) : Reduction.highCount G = 26 := by
+  fail_if_success have wrong : False := exclude25 G k c h
+  exact Nat.le_antisymm h (Nat.lt_of_not_ge (exclude25 G k c))
+
+#check Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high
+#check exclude25
+#print axioms Erdos151.Order67.safe_fourteen_of_at_most_twenty_five_high
+#print axioms count_eq
+#print axioms safe_iff
+#print axioms translate
+#print axioms exclude25
+end Erdos151.Order67.Endpoint25.Historical

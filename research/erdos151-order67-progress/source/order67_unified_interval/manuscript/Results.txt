@@ -1,0 +1,18 @@
+Rejected duplicate, hole, empty mask and wrong key
+Dependency nodes 39 [('Lean-source', 2), ('accounting', 2), ('adapter', 2), ('archived', 8), ('external', 11), ('import', 10), ('written', 4)]
+Round 5 19671 224415
+hall/edge109/closure 19500 220328 removed 4087
+critical_transfer/round9 18728 207059 removed 13269
+critical_transfer/round10 18141 197626 removed 9433
+critical_transfer/round12 17622 188834 removed 8792
+critical_transfer/round13 15549 161365 removed 27469
+critical_transfer/round14 10001 92057 removed 69308
+critical_transfer/round15 9797 89903 removed 2154
+critical_transfer/round17 9792 89777 removed 126
+35 579 3140 remaining 0 0 certificates 2
+36 1687 9422 remaining 0 0 certificates 8
+37 2768 20804 remaining 0 0 certificates 14
+38 2993 31072 remaining 0 0 certificates 17
+39 1707 24439 remaining 0 0 certificates 11
+40 58 900 remaining 0 0 certificates 3
+decisions 89777 SHA256 25c8e6c853c6bfe69f4b88f0e6b5480a79026978ecfc9ba989f9ab7afe6ba44a

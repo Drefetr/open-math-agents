@@ -1,0 +1,113 @@
+{
+  "checkout_head": "2112888e62ffa51f3c25bde4bdd70c70a8d15b36",
+  "sources": [
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksOneIsolateT.py",
+      "bytes": 7760,
+      "sha256": "1c9b93a28486514fe9f8f09d89ce54cfa9cb108453bba88d4e08b80b8d82cdbf",
+      "git_blob": "f5161ea0fecebcadac0b6dac5173f16b6ffed3f1"
+    },
+    {
+      "file": "Order67FourteenHighMaxTenSixMarksOneIsolateNoT.py",
+      "bytes": 11583,
+      "sha256": "662b26ebf810f821cda43f9e20243e15ea6246429f7925e24f9848b2188f2aa0",
+      "git_blob": "84b4fc18ecb1f3728f2539e232a0afa57a58aae9"
+    },
+    {
+      "file": "Order67FourteenHighDegreeNineFourSevenSpokes.py",
+      "bytes": 12754,
+      "sha256": "35284f7c435f902af3e8dde0899d4ba6c6f63a3a77dfc17f859d78a3b7a4653e",
+      "git_blob": "b152ccbab6640682ed4c5f15bf108151a6be14e2"
+    },
+    {
+      "file": "Order67FourSevenSpokeLRAT.lean",
+      "bytes": 6648,
+      "sha256": "fa968086a9583fac884f13864c1daca591379b10d30e272d2c093dcf1446f34e",
+      "git_blob": "50834b8a115e17e7b9e6bc02576ec1381bd2204d"
+    }
+  ],
+  "toolchain": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "python-sat": "1.9.dev15",
+    "cadical": "2.1.2",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "formula_regeneration": "byte-for-byte from the listed sources",
+  "family": "seven-t",
+  "computed": 3,
+  "cases": [
+    {
+      "index": 0,
+      "marked_pairs": 0,
+      "T_count": 7,
+      "endpoint_class_sizes": null,
+      "fixed_remainder_type": null,
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 96310,
+      "clauses": 208618,
+      "formula": {
+        "file": "six-marks-one-isolate-seven-t-00.cnf",
+        "bytes": 4528224,
+        "sha256": "c6a9d49919fc82a5472243ff4a163a3d16e124e7176286f4b74847436e72f6df"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-seven-t-00.lrat",
+        "bytes": 22190254,
+        "sha256": "dfe2f05f9dcd3ce4a11d611bc4ee7f2409966a6889d2f233b2fc4945eef620ca"
+      }
+    },
+    {
+      "index": 1,
+      "marked_pairs": 1,
+      "T_count": 7,
+      "endpoint_class_sizes": [
+        3,
+        4
+      ],
+      "fixed_remainder_type": [
+        9,
+        7
+      ],
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 96327,
+      "clauses": 208718,
+      "formula": {
+        "file": "six-marks-one-isolate-seven-t-01.cnf",
+        "bytes": 4529455,
+        "sha256": "b2e1e14feff89d85c4531da77da26a593b37393220863e9f741b3297cf61b8f9"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-seven-t-01.lrat",
+        "bytes": 1204507,
+        "sha256": "2d7a1f2077e74cc62c03b5407c65ceea9be8717f6a23e8b3ee0402b05c112db4"
+      }
+    },
+    {
+      "index": 2,
+      "marked_pairs": 1,
+      "T_count": 7,
+      "endpoint_class_sizes": [
+        3,
+        4
+      ],
+      "fixed_remainder_type": [
+        10,
+        6
+      ],
+      "exclusion": "computed with Lean LRAT replay",
+      "variables": 96327,
+      "clauses": 208718,
+      "formula": {
+        "file": "six-marks-one-isolate-seven-t-02.cnf",
+        "bytes": 4529448,
+        "sha256": "c17ed4c66ab231420dd0b3057c41feaf450223e958407dabc66382092f874cdc"
+      },
+      "proof": {
+        "file": "six-marks-one-isolate-seven-t-02.lrat",
+        "bytes": 1187285,
+        "sha256": "a2f5759d4aff63799dc96d638acda99fc3f529e8c2bcd63881042d7d02a49aac"
+      }
+    }
+  ],
+  "written_exclusion": "At one marked pair and seven T, every other signature split or remainder type is impossible."
+}

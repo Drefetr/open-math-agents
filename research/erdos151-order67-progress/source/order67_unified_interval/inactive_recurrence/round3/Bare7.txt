@@ -1,0 +1,6 @@
+Cap 6 order 12 parents 17 partial 114 roots 3 bases 8
+with a second bare edge at order 13 visits 0
+quadruples 0 triples 0 pairs 32 visits 8 32 0
+Cap 6 order 11 parents 25 partial 8612 roots 4593 bases 8899
+with a second bare edge at order 12 visits 4916
+quadruples 0 triples 59 pairs 1930181 visits 8899 135947 308397 125527 5222 10 0 0

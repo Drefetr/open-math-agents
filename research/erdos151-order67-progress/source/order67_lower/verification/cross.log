@@ -1,0 +1,3 @@
+'Erdos151.Order67.G11.LowerLinks.Cross.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Cross.supplement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Order67.G11.LowerLinks.Cross.four_per_outsider' depends on axioms: [propext, Classical.choice, Quot.sound]

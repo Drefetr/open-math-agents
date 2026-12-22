@@ -1,0 +1,11 @@
+0 rows 129014 states 2650894 degrees 1067267 1370865 212762
+1 rows 32261 states 58222 degrees 16818 36860 4544
+2 rows 5544 states 10678 degrees 4461 5687 530
+3 rows 2710 states 5015 degrees 2011 2480 524
+4 rows 1604 states 3276 degrees 1983 791 502
+5 rows 386 states 788 degrees 163 127 498
+6 rows 166 states 225 degrees 73 47 105
+7 rows 43 states 49 degrees 9 14 26
+8 rows 32 states 38 degrees 9 3 26
+9 rows 3 states 3 degrees 0 3 0
+10 rows 0 states 0 degrees 0 0 0

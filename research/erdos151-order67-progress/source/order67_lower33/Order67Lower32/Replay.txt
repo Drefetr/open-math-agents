@@ -1,0 +1,29 @@
+Triangle-free order 1 representatives 1 chord patterns 1 maximum 0
+Triangle-free order 2 representatives 2 chord patterns 3 maximum 1
+Triangle-free order 3 representatives 3 chord patterns 7 maximum 1
+Triangle-free order 4 representatives 7 chord patterns 43 maximum 2
+Triangle-free order 5 representatives 14 chord patterns 227 maximum 3
+Triangle-free order 6 representatives 38 chord patterns 2427 maximum 3
+Triangle-free order 7 representatives 107 chord patterns 26027 maximum 4
+K4-free base order 1 representatives 1 adjacent extensions 0
+K4-free base order 2 representatives 2 adjacent extensions 0
+K4-free base order 3 representatives 4 adjacent extensions 0
+K4-free base order 4 representatives 10 adjacent extensions 1
+K4-free base order 5 representatives 29 adjacent extensions 22
+K4-free base order 6 representatives 120 adjacent extensions 1038
+K4-free base order 7 representatives 685 adjacent extensions 38201
+K4-free base order 8 representatives 6431 adjacent extensions 2236526
+Triangle-free order 1 representatives 1 sorted triples 1 surplus at most 0
+Triangle-free order 2 representatives 2 sorted triples 4 surplus at most 0
+Triangle-free order 3 representatives 3 sorted triples 17 surplus at most 0
+Triangle-free order 4 representatives 7 sorted triples 613 surplus at most 2
+Triangle-free order 5 representatives 14 sorted triples 27826 surplus at most 2
+Triangle-free order 6 representatives 38 sorted triples 9386528 surplus at most 3
+K4-free order 11 minimum degree 6 checked 10790
+K4-free order 11 minimum degree 7 checked 1
+K4-free order 12 minimum degree 7 checked 835
+K4-free order 12 minimum degree 8 checked 1
+Deletion table 34f6d20af8a5911d72c54a6a481f5b581bc6c5b4c0e58da31713b5ff6a92b445
+H=31 e=14 39215 columns 1068 prices gap -19761627702 rounding 88917 upper -19761538785
+Joint H=31 e=14,16 39247 columns 1054 prices gap -1197990551 rounding 76323 upper -1197914228
+All twelve cases excluded.
