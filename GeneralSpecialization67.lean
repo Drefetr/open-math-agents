@@ -1,0 +1,107 @@
+import GeneralN
+import GeneralRecurrence
+import GeneralAllowance
+import GeneralContactEstimates
+import GeneralIntegration
+import Order67Reduction
+import Mathlib
+
+/-! # Specialization of the general theorem to n = 67
+
+This module records how the n-parametric general layer specializes to the
+order-67 proof.  It does not discharge the open obligations `Local`,
+`Lower`, or `Local28`; it only exhibits the instantiation and the
+reduction of the general constants to their order-67 values. -/
+
+namespace Erdos151.GeneralSpecialization67
+
+open SimpleGraph
+
+/-- The refined incidence-derived high-count threshold specializes to `33`, the
+lower end of the excluded high range `33, …, 39`. -/
+theorem h_at_67 : Erdos151.General.h 67 = 33 := by
+  decide
+
+/-- The recurrence base order specializes to the order-67 small base `13`. -/
+theorem recurrence_baseOrder_at_67 :
+    Erdos151.GeneralRecurrence.baseOrder 67 = 13 := by
+  decide
+
+/-- The recurrence high-count threshold specializes to `33`. -/
+theorem recurrence_highCountThreshold_at_67 :
+    Erdos151.GeneralRecurrence.highCountThreshold 67 = 33 := by
+  decide
+
+/-- The allowance constants specialize to the order-67 values. -/
+theorem allowance_constants_at_67 :
+    Erdos151.GeneralAllowance.activeBase 67 = 27 ∧
+      Erdos151.GeneralAllowance.denominatorOffset 67 = 28 ∧
+      Erdos151.GeneralAllowance.slackIncrement 67 = 13 ∧
+      Erdos151.GeneralAllowance.baseAllowance 67 = 5 ∧
+      Erdos151.GeneralAllowance.maxDeletionDepth 67 = 10 ∧
+      Erdos151.GeneralAllowance.maxDebt 67 = 215 ∧
+      Erdos151.GeneralAllowance.massConstant 67 = 1336 ∧
+      Erdos151.GeneralAllowance.payPerDeletion 67 = 36 ∧
+      Erdos151.GeneralAllowance.widthScale 67 = 16 ∧
+      Erdos151.GeneralAllowance.cutoffHigh 67 = 107 ∧
+      Erdos151.GeneralAllowance.cutoffLow 67 = 57 ∧
+      Erdos151.GeneralAllowance.deletionDepthBase 67 = 18 := by
+  exact Erdos151.GeneralAllowance.allowance_constants_at_67
+
+/-- The active order is `27`. -/
+theorem active_order_at_67 :
+    Erdos151.GeneralAllowance.activeBase 67 = 27 := by
+  decide
+
+/-- The slack increment is `13`. -/
+theorem slack_increment_at_67 :
+    Erdos151.GeneralAllowance.slackIncrement 67 = 13 := by
+  decide
+
+/-- The base active order is `27`. -/
+theorem base_active_order_at_67 :
+    Erdos151.GeneralAllowance.activeBase 67 = 27 := by
+  decide
+
+/-- The high debt cutoff is `107`. -/
+theorem cutoff_high_at_67 :
+    Erdos151.GeneralAllowance.cutoffHigh 67 = 107 := by
+  decide
+
+/-- The low debt cutoff is `57`. -/
+theorem cutoff_low_at_67 :
+    Erdos151.GeneralAllowance.cutoffLow 67 = 57 := by
+  decide
+
+/-- The contact coefficients are `26`, `17`, and `2856`. -/
+theorem contact_coefficients_at_67 :
+    Erdos151.GeneralContactEstimates.contactCoeffX 67 = 26 ∧
+      Erdos151.GeneralContactEstimates.contactCoeffD 67 = 17 ∧
+      Erdos151.GeneralContactEstimates.contactRhs 67 = 2856 := by
+  have h := Erdos151.GeneralContactEstimates.constants_at_67
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-- The width base is `1206`. -/
+theorem width_base_at_67 :
+    Erdos151.GeneralContactEstimates.widthBase 67 = 1206 := by
+  decide
+
+/-- Instantiation of the conditional general theorem at `n = 67`. -/
+theorem general67
+    (inputs : Erdos151.General.Inputs 67)
+    (G : SimpleGraph (Fin 67))
+    (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 := by
+  exact Erdos151.General.general 67 inputs G h4
+
+/-- The general `of_upper` proof path at `n = 67` has the same conclusion as
+`Master.master67`. -/
+theorem general_of_upper_67
+    (inputs : Erdos151.General.Inputs 67)
+    (G : SimpleGraph (Fin 67))
+    (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 := by
+  exact Erdos151.GeneralIntegration.general_of_upper 67 inputs
+    (le_refl (Erdos151.H 67)) G h4
+
+end Erdos151.GeneralSpecialization67

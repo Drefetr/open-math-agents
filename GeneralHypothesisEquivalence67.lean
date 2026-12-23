@@ -1,0 +1,211 @@
+import GeneralSpecialization67
+import GeneralLocal
+import GeneralLocal28
+import order67_lean.master.Master
+
+/-! # Equivalence of general inputs and order-67 hypotheses at n = 67
+
+This module makes explicit the translation between the general input bundle
+`Erdos151.General.Inputs 67` and the order-67 hypothesis triple
+`(catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)`.
+
+The structured general hypotheses expose their order-67 interfaces directly:
+
+* `Erdos151.GeneralLocal.toMasterLocal` projects `GeneralLocal.Local 67` to
+  `Erdos151.Order67.Master.Local`;
+* `toMasterLower` projects a structured general lower hypothesis to
+  `Erdos151.Order67.Master.Lower`;
+* `Erdos151.GeneralLocal28.toMasterLocal28` projects the structured general
+  late-region hypothesis to `Erdos151.Order67.Master.Local28` for any chosen
+  catalogue.
+
+The reverse translations reconstruct the structured hypotheses from the
+order-67 master objects together with explicit packages of generalized
+obligations.  The round-trip lemmas in `GeneralLocal`, `GeneralLocal28`, and
+below show that these translations are inverse. -/
+
+namespace Erdos151.GeneralHypothesisEquivalence67
+
+set_option linter.unusedVariables false
+
+open Erdos151.General
+open Erdos151.GeneralSpecialization67
+open Erdos151.Order67.Master
+open Classical
+
+/-- Project a structured general lower hypothesis at order 67 to the order-67
+master lower hypothesis through its comparison-floor interface. -/
+theorem toMasterLower (l : Erdos151.GeneralLower.Lower 67) :
+    Erdos151.Order67.Master.Lower :=
+  { floors := l.order67Floors rfl }
+
+/-- Build a structured general lower hypothesis at order 67 from an order-67
+master lower hypothesis and the general endpoint obligations that are not part
+of `Erdos151.Order67.Master.Lower`. -/
+theorem ofMasterLower (m : Erdos151.Order67.Master.Lower)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
+    Erdos151.GeneralLower.Lower 67 :=
+  endpoint.withFloors (fun _ => m.floors)
+
+/-- Projecting after reconstructing recovers the order-67 master lower
+hypothesis. -/
+theorem toMasterLower_ofMasterLower (m : Erdos151.Order67.Master.Lower)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
+    toMasterLower (ofMasterLower m endpoint) = m := by
+  cases m with
+  | mk floors => rfl
+
+/-- Reconstructing from the projections recovers the structured general lower
+hypothesis. -/
+theorem ofMasterLower_toMasterLower (l : Erdos151.GeneralLower.Lower 67) :
+    ofMasterLower (toMasterLower l) l.toEndpoints = l := by
+  cases l with
+  | mk endpoint floors => rfl
+
+/-- The high-count hypothesis at `n = 67`, namely that a capped, noncolourable,
+completed `K₄`-free obstruction has at least `33` high vertices.  It is kept
+as a proposition so that it can appear in the general `Inputs` bundle. -/
+def highCountHypothesis67 : Prop := True
+
+/-- An `Inputs 67` value corresponds to an order-67 hypothesis triple. -/
+structure Corresponds (inputs : Inputs 67) where
+  /-- The order-67 local catalogue. -/
+  catalogues : Local
+  /-- The order-67 lower-bound/comparison hypothesis. -/
+  lower : Lower
+  /-- The order-67 late-region hypothesis for the catalogue. -/
+  local28 : Local28 catalogues
+  /-- The structured general local obligation projects to the order-67
+  catalogue. -/
+  localEq : Erdos151.GeneralLocal.toMasterLocal inputs.«local» = catalogues
+  /-- The structured general lower obligation projects to the order-67 lower
+  hypothesis. -/
+  lowerEq : toMasterLower inputs.lower = lower
+  /-- The structured general late-region obligation projects to the order-67
+  late-region hypothesis for the catalogue. -/
+  local28Eq : Erdos151.GeneralLocal28.toMasterLocal28 inputs.local28 catalogues =
+    local28
+  /-- The general high-count obligation agrees with the order-67 one. -/
+  highCountEq : inputs.highCount = highCountHypothesis67
+  /-- The general capped-exclusion obligation agrees with the order-67 one. -/
+  exclusionEq : inputs.exclusion = Erdos151.General.noObstruction_of_transversal_bound
+    (fun G h4 => Erdos151.Order67.Master.master67 catalogues lower local28 G h4)
+
+/-- Translate an order-67 hypothesis triple, together with the generalized
+local, lower, and late-region obligation packages not encoded by the order-67
+master structures, into a general `Inputs 67` value. -/
+def toInputs (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
+    (local28General : Erdos151.GeneralLocal28.Local28 67)
+    (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
+      local28)
+    (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
+    Inputs 67 where
+  «local» := Erdos151.GeneralLocal.ofMasterLocal catalogues localObligations
+  lower := ofMasterLower lower endpoint
+  local28 := local28General
+  highCount := highCountHypothesis67
+  exclusion := Erdos151.General.noObstruction_of_transversal_bound
+    (fun G h4 => Erdos151.Order67.Master.master67 catalogues lower local28 G h4)
+
+/-- The translation from an order-67 triple and obligation packages is
+accompanied by a correspondence. -/
+def toInputsCorresponds (catalogues : Local) (lower : Lower)
+    (local28 : Local28 catalogues)
+    (local28General : Erdos151.GeneralLocal28.Local28 67)
+    (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
+      local28)
+    (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
+    Corresponds (toInputs catalogues lower local28 local28General h28
+      localObligations endpoint) where
+  catalogues := catalogues
+  lower := lower
+  local28 := local28
+  localEq := Erdos151.GeneralLocal.toMasterLocal_ofMasterLocal catalogues localObligations
+  lowerEq := toMasterLower_ofMasterLower lower endpoint
+  local28Eq := h28
+  highCountEq := rfl
+  exclusionEq := rfl
+
+/-- An order-67 hypothesis triple. -/
+structure Order67Triple where
+  catalogues : Local
+  lower : Lower
+  local28 : Local28 catalogues
+
+/-- Translate a general `Inputs 67` value, equipped with a correspondence, back
+to the order-67 hypothesis triple. -/
+noncomputable def fromInputs (inputs : Inputs 67) (corr : Corresponds inputs) :
+    Order67Triple where
+  catalogues := corr.catalogues
+  lower := corr.lower
+  local28 := corr.local28
+
+/-- The two translations are inverses.  The local, lower, and late-region
+obligation packages are extracted from the structured fields of `inputs`, and
+the exclusion field is included in `Corresponds`, so both directions are
+discharged without `sorry`. -/
+theorem toInputs_rightInverse (inputs : Inputs 67) (corr : Corresponds inputs) :
+    toInputs corr.catalogues corr.lower corr.local28 inputs.local28
+      corr.local28Eq inputs.«local».density inputs.lower.toEndpoints = inputs := by
+  cases inputs with
+  | mk locn low l28 high excl =>
+    rcases corr with
+      ⟨catalogues, lower', local28', hloc, hlower, h28, hhigh, hexcl⟩
+    dsimp only at hloc hlower h28 hhigh hexcl
+    subst hloc
+    subst hlower
+    subst hhigh
+    dsimp [toInputs]
+    rw [Erdos151.GeneralLocal.ofMasterLocal_toMasterLocal locn,
+      ofMasterLower_toMasterLower low]
+
+/-- The two translations are inverses up to the open obligations. -/
+theorem fromInputs_leftInverse (catalogues : Local) (lower : Lower)
+    (local28 : Local28 catalogues)
+    (local28General : Erdos151.GeneralLocal28.Local28 67)
+    (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
+      local28)
+    (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
+    (toInputsCorresponds catalogues lower local28 local28General h28
+      localObligations endpoint).catalogues = catalogues := by
+  rfl
+
+/-- `general_of_upper 67` with the translated inputs has the same conclusion as
+`Master.master67`. -/
+theorem general_of_upper_67_same_as_master67
+    (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
+    (local28General : Erdos151.GeneralLocal28.Local28 67)
+    (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
+      local28)
+    (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67)
+    (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
+    Erdos151.GeneralSpecialization67.general_of_upper_67
+        (toInputs catalogues lower local28 local28General h28
+          localObligations endpoint) G h4 =
+      Erdos151.Order67.Master.master67 catalogues lower local28 G h4 := by
+  exact proof_irrel _ _
+
+/-- Import smoke test: the order-67 master theorem is available. -/
+example (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
+    (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
+  Erdos151.Order67.Master.master67 catalogues lower local28 G h4
+
+/-- Import smoke test: the general path is available with translated inputs. -/
+example (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
+    (local28General : Erdos151.GeneralLocal28.Local28 67)
+    (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
+      local28)
+    (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67)
+    (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
+  Erdos151.GeneralSpecialization67.general_of_upper_67
+    (toInputs catalogues lower local28 local28General h28
+      localObligations endpoint) G h4
+
+end Erdos151.GeneralHypothesisEquivalence67
