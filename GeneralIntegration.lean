@@ -153,9 +153,9 @@ theorem lower33_bridge {n : ℕ} {G : SimpleGraph (Fin n)}
     (b : Erdos151.GeneralLower.Bad G)
     (stop : Erdos151.GeneralLower.NoSigning G)
     (done : Erdos151.GeneralLower.Complete G)
-    (lo : (Erdos151.GeneralLower.defaultParams n).orderFloor - 1 ≤
+    (lo : Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
       Erdos151.GeneralContactEstimates.graphHighCount G) :
-    (Erdos151.GeneralLower.defaultParams n).supportFloor + 6 ≤
+    Erdos151.GeneralContactEstimates.highCountThreshold n ≤
       Erdos151.GeneralContactEstimates.graphHighCount G :=
   Erdos151.GeneralLower.lower33 a.density l b stop done lo
 
@@ -166,9 +166,9 @@ theorem inputs_lower33_bridge {n : ℕ} {G : SimpleGraph (Fin n)}
     (b : Erdos151.GeneralLower.Bad G)
     (stop : Erdos151.GeneralLower.NoSigning G)
     (done : Erdos151.GeneralLower.Complete G)
-    (lo : (Erdos151.GeneralLower.defaultParams n).orderFloor - 1 ≤
+    (lo : Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
       Erdos151.GeneralContactEstimates.graphHighCount G) :
-    (Erdos151.GeneralLower.defaultParams n).supportFloor + 6 ≤
+    Erdos151.GeneralContactEstimates.highCountThreshold n ≤
       Erdos151.GeneralContactEstimates.graphHighCount G :=
   lower33_bridge inputs.«local» inputs.lower b stop done lo
 
@@ -476,15 +476,17 @@ theorem graph_historic_raw_bridge {N : ℕ} {G : SimpleGraph (Fin N)} {v : Fin N
       2 * Erdos151.GeneralContactEstimates.graphRawBare G v :=
   Erdos151.GeneralContactEstimates.graphHistoric_raw pure
 
-/-- Pure-root clipped contact bound bridge at bare degree at least nine. -/
+/-- Pure-root clipped contact bound bridge at a root above the
+safe-cap-derived high-degree threshold. -/
 theorem graph_historic_clip_bridge {N : ℕ} {G : SimpleGraph (Fin N)} {v : Fin N}
     (pure : Erdos151.GeneralContactEstimates.graphPureRoot G v)
-    (large : 9 ≤ Erdos151.GeneralContactEstimates.graphBareDegree G v) :
+    (high : Erdos151.GeneralContactEstimates.highDegreeThreshold N ≤
+      Erdos151.GeneralContactEstimates.graphBareDegree G v) :
     (∑ x ∈ Erdos151.GeneralContactEstimates.graphCoverOutsiders G v,
       (Erdos151.GeneralContactEstimates.graphContactLambda2 G v x : ℤ)) +
       Erdos151.GeneralContactEstimates.graphClipSlack G v ≤
       Erdos151.GeneralContactEstimates.graphPrivateContact G v :=
-  Erdos151.GeneralContactEstimates.graphHistoric_clip_slack pure large
+  Erdos151.GeneralContactEstimates.graphHistoric_clip_slack pure high
 
 /-- Construction bridge from ambient graph contact data to `ContactFloorFuelIncidence`. -/
 theorem graph_contact_construction_bridge {N : ℕ} (G : SimpleGraph (Fin N))

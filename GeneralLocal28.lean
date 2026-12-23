@@ -26,20 +26,25 @@ namespace Erdos151.GeneralLocal28
 open Erdos151.GeneralLower
 open Erdos151.GeneralContactEstimates
 
-/-- Generalized late-region ledger obligation. -/
+/-- Generalized late-region ledger obligation under the actual safe-set cap
+`H n - 1`. -/
 def LateLedger (n : ℕ) : Prop :=
   ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
-    graphCap G (degreeCap n) → NoSigning G → Complete G →
+    graphCap G (safeSetCap n) → NoSigning G → Complete G →
     ∀ Q : SimpleGraph (Fin n), Witness G Q → order Q ≤ n
 
-/-- Generalized region-census high-count obligation. -/
+/-- Generalized region-census high-count obligation under the actual
+safe-set cap. -/
 def LateCensus (n : ℕ) : Prop :=
   ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
-    graphCap G (degreeCap n) → graphHighCount G ≤ n
+    graphCap G (safeSetCap n) → graphHighCount G ≤ n
 
-/-- Generalized paired-census support obligation. -/
+/-- Generalized paired-census support obligation under the actual safe-set
+cap.  The active/high disjointness is now derived from
+`highDegreeThreshold n = H n - 8` and the safe cap `H n - 1`. -/
 def LatePairs (n : ℕ) : Prop :=
   ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+    graphCap G (safeSetCap n) →
     supportSize G + graphHighCount G ≤ n
 
 /-- Package of the generalized late-region obligations. -/

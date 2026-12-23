@@ -1,4 +1,5 @@
 import Mathlib
+import Order67Reduction
 
 /-! # Parametric contact estimates
 
@@ -42,6 +43,26 @@ def widthBase (N : ℕ) : ℕ := 18 * N
 /-- Degree cap obtained from the order-67 cap `13` by replacing the fixed
 order by `N / 4 - 3`.  For `N = 67` this is `13`. -/
 def degreeCap (N : ℕ) : ℕ := N / 4 - 3
+
+/-- Actual safe-set cardinality cap from the Ramsey size `H N`: a safe set
+has at most `H N - 1` vertices (so that colourability forces a safe set of
+size `H N`).  For `N = 67` and `H 67 = 14` this is `13`, matching the
+order-67 safe-set cap. -/
+noncomputable def safeSetCap (N : ℕ) : ℕ := Erdos151.H N - 1
+
+/-- High-degree threshold derived from the actual safe-set cap.  Since a
+minimal witness has minimum degree at least `8`, an active vertex has bare
+degree at most `safeSetCap N - 8 = H N - 9`; hence `H N - 8` is the first
+high bare degree.  When `H 67 = 14` this is `6`, matching the order-67
+high-degree threshold. -/
+noncomputable def highDegreeThreshold (N : ℕ) : ℕ := Erdos151.H N - 8
+
+/-- High-count exclusion threshold derived from the actual safe-set cap and
+the contact-debt coefficient `safeSetCap N + 4`.  It replaces the provisional
+`N / 4 + 1` coefficient by the cap-derived one; when `H 67 = 14` it gives
+`67 - 2 * (13 + 4) = 33`, matching the order-67 excluded range. -/
+noncomputable def highCountThreshold (N : ℕ) : ℕ :=
+  N - 2 * (safeSetCap N + 4)
 
 /-- Contact coefficient for the pure excess `X`, derived from the slack
 increment: `2 * (N / 5)`.  Equals `26` when `N = 67`. -/
@@ -1790,9 +1811,24 @@ noncomputable def graphMarkedDegree {N : ℕ} (G : SimpleGraph (Fin N))
     (v : Fin N) : ℕ :=
   gcount (fun u : Fin N => graphMarkedAdj G v u)
 
-/-- High vertex: at least six ambient bare neighbours. -/
+/-- High vertex: bare degree at least the safe-cap-derived threshold
+`highDegreeThreshold N = H N - 8`.  At `N = 67` with `H 67 = 14` this is the
+order-67 threshold `6`. -/
 def graphHigh {N : ℕ} (G : SimpleGraph (Fin N)) (x : Fin N) : Prop :=
-  6 ≤ graphBareDegree G x
+  highDegreeThreshold N ≤ graphBareDegree G x
+
+/-- Exact order-67 high-degree criterion when `H 67 = 14`. -/
+theorem graphHigh_iff_six_at_67 {G : SimpleGraph (Fin 67)} (x : Fin 67)
+    (hH : Erdos151.H 67 = 14) :
+    graphHigh G x ↔ 6 ≤ graphBareDegree G x := by
+  unfold graphHigh highDegreeThreshold
+  omega
+
+/-- The high-degree threshold is exactly the safe-set cap minus seven. -/
+theorem highDegreeThreshold_eq_safeSetCap_sub_seven (N : ℕ) :
+    highDegreeThreshold N = safeSetCap N - 7 := by
+  unfold highDegreeThreshold safeSetCap
+  omega
 
 /-- Number of high bare neighbours of a vertex. -/
 noncomputable def graphHighBare {N : ℕ} (G : SimpleGraph (Fin N))
@@ -2968,15 +3004,15 @@ theorem graphClipBare_eq_lowOut {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N)
   intro x _
   by_cases h : graphOutsider G v x ∧ ¬ graphHigh G x <;> simp [h]
 
-/-- Historical clipped contact estimate at a pure root of bare degree at least
-nine, matching `HistoricContacts.historic_clip`. -/
+/-- Historical clipped contact estimate at a pure root satisfying the
+safe-cap-derived high-degree threshold.  The old order-67 bare-degree-nine
+hypothesis implies this condition when `H 67 = 14`. -/
 theorem graphHistoric_clip {N : ℕ} {G : SimpleGraph (Fin N)} {v : Fin N}
-    (pure : graphPureRoot G v) (large : 9 ≤ graphBareDegree G v) :
+    (pure : graphPureRoot G v) (hvhigh : graphHigh G v) :
     (∑ x ∈ graphCoverOutsiders G v, (graphContactLambda2 G v x : ℤ)) +
       (∑ x ∈ graphCoverOutsiders G v,
         if graphHigh G x then 4 - (graphContactLambda2 G v x : ℤ) else 0) ≤
       graphPrivateContact G v := by
-  have hvhigh : graphHigh G v := by unfold graphHigh; omega
   -- Rewrite the left side as a single sum over outsiders.
   have hcover : ∀ (f : Fin N → ℤ),
       (∑ x ∈ graphCoverOutsiders G v, f x) =
@@ -3085,10 +3121,10 @@ theorem graphHistoric_raw_at_67 (G : SimpleGraph (Fin 67)) {v : Fin 67}
 
 /-- Clipped contact bound written with `graphClipSlack`. -/
 theorem graphHistoric_clip_slack {N : ℕ} {G : SimpleGraph (Fin N)} {v : Fin N}
-    (pure : graphPureRoot G v) (large : 9 ≤ graphBareDegree G v) :
+    (pure : graphPureRoot G v) (hvhigh : graphHigh G v) :
     (∑ x ∈ graphCoverOutsiders G v, (graphContactLambda2 G v x : ℤ)) +
       graphClipSlack G v ≤ graphPrivateContact G v := by
-  simpa [graphClipSlack] using graphHistoric_clip pure large
+  simpa [graphClipSlack] using graphHistoric_clip pure hvhigh
 
 /-- Contact price/construction datum for an ambient graph.  The fields mirror
 the construction outputs of the order-67 `Fuel`, `FuelAssignment`, `FuelClean`

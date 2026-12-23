@@ -17,20 +17,35 @@ namespace Erdos151.GeneralSpecialization67
 
 open SimpleGraph
 
-/-- The refined incidence-derived high-count threshold specializes to `33`, the
-lower end of the excluded high range `33, …, 39`. -/
-theorem h_at_67 : Erdos151.General.h 67 = 33 := by
-  decide
+/-- The refined safe-cap-derived high-count threshold specializes to `33`
+when `H 67 = 14`, the lower end of the excluded high range `33, …, 39`. -/
+theorem h_at_67 (hH : Erdos151.H 67 = 14) : Erdos151.General.h 67 = 33 := by
+  unfold Erdos151.General.h Erdos151.GeneralContactEstimates.highCountThreshold
+    Erdos151.GeneralContactEstimates.safeSetCap
+  omega
+
+/-- The safe-set cap and high-degree threshold specialize to `13` and `6`
+when `H 67 = 14`, matching the order-67 proof. -/
+theorem high_degree_threshold_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralContactEstimates.safeSetCap 67 = 13 ∧
+      Erdos151.GeneralContactEstimates.highDegreeThreshold 67 = 6 := by
+  unfold Erdos151.GeneralContactEstimates.safeSetCap
+    Erdos151.GeneralContactEstimates.highDegreeThreshold
+  omega
 
 /-- The recurrence base order specializes to the order-67 small base `13`. -/
 theorem recurrence_baseOrder_at_67 :
     Erdos151.GeneralRecurrence.baseOrder 67 = 13 := by
   decide
 
-/-- The recurrence high-count threshold specializes to `33`. -/
-theorem recurrence_highCountThreshold_at_67 :
+/-- The recurrence high-count threshold specializes to `33` when
+`H 67 = 14`. -/
+theorem recurrence_highCountThreshold_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralRecurrence.highCountThreshold 67 = 33 := by
-  decide
+  unfold Erdos151.GeneralRecurrence.highCountThreshold
+    Erdos151.GeneralContactEstimates.highCountThreshold
+    Erdos151.GeneralContactEstimates.safeSetCap
+  omega
 
 /-- The allowance constants specialize to the order-67 values. -/
 theorem allowance_constants_at_67 :

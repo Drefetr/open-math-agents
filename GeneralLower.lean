@@ -2,6 +2,7 @@ import GeneralColourability
 import GeneralContactEstimates
 import GeneralAllowance
 import order67_lean.master.FloorSeeds
+import order67_lean.witness.Core
 import Mathlib
 
 /-! # General lower-layer facts and retained contact inputs
@@ -126,10 +127,13 @@ def NoSigning {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=
         triangleHasColor sign true a b c)) →
     ¬ ∃ a b c, G.Adj a b ∧ G.Adj a c ∧ G.Adj b c ∧ sign a b = some false
 
-/-- Basic non-colourable capped host data. -/
+/-- Basic non-colourable capped host data.  The first cap is the contact
+degree cap `degreeCap n`; `safeCap` records the actual safe-set cap
+`H n - 1` from which the high-degree threshold is derived. -/
 structure Bad {n : ℕ} (G : SimpleGraph (Fin n)) : Prop where
   free : G.CliqueFree 4
   cap : graphCap G (degreeCap n)
+  safeCap : graphCap G (safeSetCap n)
   bad : ¬ Erdos151.General.Colourable G
 
 /-- Parameters of the general `Facts` package.
@@ -152,8 +156,8 @@ structure Fixed {n : ℕ} (G : SimpleGraph (Fin n)) (P : FactsParams n) :
     Prop extends Bad G where
   stop : NoSigning G
   done : Complete G
-  low : P.orderFloor - 1 ≤ graphHighCount G
-  high : graphHighCount G ≤ P.supportFloor + 5
+  low : highCountThreshold n - 7 ≤ graphHighCount G
+  high : graphHighCount G ≤ highCountThreshold n - 1
 
 /-- General counterpart of `order67_lean.master.Lower.Facts`.
 
@@ -263,17 +267,244 @@ theorem Witness.order_le_supportSize {n : ℕ} {G Q : SimpleGraph (Fin n)}
   obtain ⟨y, e⟩ := hv
   exact ⟨Q, w, y, e⟩
 
+/-- The relation presentation used by the order-67 witness-core theorem,
+viewed as a spanning graph on the same `Fin n`. -/
+private def toOrderGraph {n : ℕ} (Q : SimpleGraph (Fin n)) :
+    Erdos151.Order67.Reduction.Graph (Fin n) where
+  adj := Q.Adj
+  symm := fun h => Q.adj_symm h
+  loopless := fun _ h => Q.irrefl h
+
+/-- The inverse view, used to transport minimality tests. -/
+private def ofOrderGraph {n : ℕ} (J : Erdos151.Order67.Reduction.Graph (Fin n)) :
+    SimpleGraph (Fin n) where
+  Adj := J.adj
+  symm.symm := fun _ _ h => J.symm h
+  loopless.irrefl := fun x h => J.loopless x h
+
+private theorem orderColourable_of_graphColourable {n : ℕ}
+    {H : SimpleGraph (Fin n)} (hc : GraphColourable H) :
+    Erdos151.Order67.Reduction.Colourable (toOrderGraph H) := by
+  obtain ⟨c, hc⟩ := hc
+  exact ⟨c, ⟨hc.1, fun x y z hxy hyz hzx => hc.2 x y z hxy hyz hzx⟩⟩
+
+private theorem graphColourable_of_orderColourable {n : ℕ}
+    {H : SimpleGraph (Fin n)}
+    (hc : Erdos151.Order67.Reduction.Colourable (toOrderGraph H)) :
+    GraphColourable H := by
+  obtain ⟨c, hc⟩ := hc
+  exact ⟨c, ⟨hc.1, fun x y z hxy hyz hzx => hc.2 x y z hxy hyz hzx⟩⟩
+
+/-- Edge-minimal non-colourability transports to the order-67 relation
+presentation. -/
+private theorem orderMinimal_of_minimal {n : ℕ} {Q : SimpleGraph (Fin n)}
+    (m : Minimal Q) :
+    Erdos151.Order67.Reduction.Minimal (toOrderGraph Q) := by
+  constructor
+  · intro hc
+    exact m.1 (graphColourable_of_orderColourable hc)
+  · intro J sub proper
+    let Js : SimpleGraph (Fin n) := ofOrderGraph J
+    have hsub : ∀ ⦃x y⦄, Js.Adj x y → Q.Adj x y :=
+      fun _ _ h => sub h
+    have hproper : ¬ (∀ ⦃x y⦄, Q.Adj x y → Js.Adj x y) := by
+      intro rev
+      exact proper (fun _ _ h => rev h)
+    obtain ⟨c, hc⟩ := m.2 Js hsub hproper
+    exact ⟨c, ⟨hc.1, fun x y z hxy hyz hzx => hc.2 x y z hxy hyz hzx⟩⟩
+
+/-- A witness of a `K₄`-free host is `K₄`-free in the order-67 relation
+presentation. -/
+private theorem orderK4Free_of_witness {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (w : Witness G Q) :
+    Erdos151.Order67.Reduction.K4Free (toOrderGraph Q) := by
+  intro v x y z hvx hvy hvz htri
+  have qToG : ∀ ⦃a b : Fin n⦄, Q.Adj a b → G.Adj a b :=
+    fun _ _ h => (w.1 h).1
+  exact Erdos151.GeneralContactEstimates.graphCliqueFour_false (G := G) h4
+    (qToG hvx) (qToG hvy) (qToG hvz)
+    (qToG htri.1) (qToG htri.2.1) (qToG htri.2.2)
+
+/-- The order-67 predicate cardinality agrees with `gcount`. -/
+private theorem orderCount_eq_gcount {n : ℕ} (P : Fin n → Prop) :
+    Erdos151.Order67.Reduction.count P = gcount P := by
+  classical
+  unfold Erdos151.Order67.Reduction.count gcount graphSupport
+  let l := (List.finRange n).filter (fun x => decide (P x))
+  have hnodup : l.Nodup :=
+    List.Nodup.sublist List.filter_sublist (List.nodup_finRange n)
+  have hcard : l.toFinset.card = l.length := List.toFinset_card_of_nodup hnodup
+  calc
+    l.length = l.toFinset.card := hcard.symm
+    _ = (Finset.univ.filter P).card := by
+      congr 1
+      ext x
+      simp [l]
+
+/-- Parametric witness minimum-degree bound: every vertex incident with an
+edge of a minimal non-colourable witness in a `K₄`-free host has witness
+degree at least `8`. -/
+theorem witnessDegree {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (w : Witness G Q)
+    {v y : Fin n} (hy : Q.Adj v y) : 8 ≤ graphDegree Q v := by
+  have hK := orderK4Free_of_witness h4 w
+  have hM := orderMinimal_of_minimal w.2
+  have hv : Erdos151.Order67.WitnessCore.support (toOrderGraph Q) v := ⟨y, hy⟩
+  have hdeg := Erdos151.Order67.WitnessCore.minimum_degree hK hM hv
+  have hcount :
+      Erdos151.Order67.Reduction.degree (toOrderGraph Q) v =
+        graphDegree Q v := by
+    unfold Erdos151.Order67.Reduction.degree graphDegree
+    exact orderCount_eq_gcount (fun u => Q.Adj v u)
+  simpa [hcount] using hdeg
+
+/-- Every witness edge lies in the marked active-support graph `J G`. -/
+theorem witness_sub_J {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (w : Witness G Q) ⦃x y : Fin n⦄ (h : Q.Adj x y) :
+    (J G).Adj x y :=
+  ⟨w.1 h, ⟨Q, w, y, h⟩, ⟨Q, w, x, Q.adj_symm h⟩⟩
+
+/-- A vertex is in the support of `J G` exactly when it is active. -/
+theorem support_J_iff_active {n : ℕ} {G : SimpleGraph (Fin n)} (v : Fin n) :
+    (∃ y : Fin n, (J G).Adj v y) ↔ active G v := by
+  constructor
+  · rintro ⟨y, _, hx, _⟩
+    exact hx
+  · rintro ⟨Q, w, y, hy⟩
+    exact ⟨y, witness_sub_J w hy⟩
+
+/-- The marked active-support graph `J G` has minimum degree at least `8` at
+every active vertex.  This is the parametric analogue of the order-67
+`Lower33.minJ` and uses the discharged `witnessDegree` bound. -/
+theorem active_degree_J {n : ℕ} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) {v : Fin n} (hv : active G v) :
+    8 ≤ graphDegree (J G) v := by
+  obtain ⟨Q, w, y, hy⟩ := hv
+  have hQ : 8 ≤ graphDegree Q v := witnessDegree h4 w hy
+  have hmono : graphDegree Q v ≤ graphDegree (J G) v := by
+    unfold graphDegree
+    apply Finset.card_le_card
+    intro u hu
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+    exact witness_sub_J w hu
+  exact Nat.le_trans hQ hmono
+
+/-- Excess as a sum of per-vertex excess contributions. -/
+private theorem exc_eq_sum {n : ℕ} (H : SimpleGraph (Fin n)) :
+    exc H = ∑ v : Fin n,
+      ((graphDegree H v : ℤ) -
+        8 * (if ∃ y : Fin n, H.Adj v y then (1 : ℤ) else 0)) := by
+  classical
+  have horder : (order H : ℤ) =
+      ∑ v : Fin n, if (∃ y : Fin n, H.Adj v y) then (1 : ℤ) else 0 := by
+    classical
+    unfold order gcount graphSupport
+    rw [Finset.card_eq_sum_ones, Finset.sum_filter]
+    push_cast
+    apply Finset.sum_congr rfl
+    intro x _
+    by_cases h : ∃ y : Fin n, H.Adj x y <;> simp [h]
+  unfold exc twice
+  rw [horder, Finset.mul_sum, ← Finset.sum_sub_distrib]
+
+/-- Parametric excess comparison: the excess of any witness is at most the
+excess of the marked active-support graph `J G`.  This discharges the
+order-67 `Lower33.exc_le` obligation and is proved from `witnessDegree` and
+the induced subgraph monotonicity, without the local census. -/
+theorem exc_le {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (w : Witness G Q) :
+    exc Q ≤ exc (J G) := by
+  classical
+  have hdegmono (v : Fin n) : graphDegree Q v ≤ graphDegree (J G) v := by
+    unfold graphDegree
+    apply Finset.card_le_card
+    intro u hu
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+    exact witness_sub_J w hu
+  have hzero (v : Fin n) (hq : ¬ ∃ y : Fin n, Q.Adj v y) :
+      graphDegree Q v = 0 := by
+    unfold graphDegree
+    have hempty : Finset.univ.filter (fun u : Fin n => Q.Adj v u) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro u _ h
+      exact hq ⟨u, h⟩
+    simp [hempty]
+  rw [exc_eq_sum Q, exc_eq_sum (J G)]
+  apply Finset.sum_le_sum
+  intro v _
+  have hJact : (∃ y : Fin n, (J G).Adj v y) ↔ active G v :=
+    support_J_iff_active v
+  by_cases hv : active G v
+  · have hJ : (8 : ℤ) ≤ (graphDegree (J G) v : ℤ) := by
+      exact_mod_cast active_degree_J h4 hv
+    have hmono : (graphDegree Q v : ℤ) ≤ (graphDegree (J G) v : ℤ) := by
+      exact_mod_cast hdegmono v
+    by_cases hq : ∃ y : Fin n, Q.Adj v y
+    · simp [hv, hq, hJact]
+      omega
+    · have hQ := hzero v hq
+      simp [hv, hq, hQ, hJact]
+      omega
+  · have hq : ¬ ∃ y : Fin n, Q.Adj v y := by
+      rintro ⟨y, hy⟩
+      exact hv ⟨Q, w, y, hy⟩
+    have hQ := hzero v hq
+    have hJ : (0 : ℤ) ≤ (graphDegree (J G) v : ℤ) := by
+      exact_mod_cast Nat.zero_le (graphDegree (J G) v)
+    simp [hv, hq, hQ, hJact]
+
+/-- Under the actual safe-set cap `H n - 1`, a witness vertex of degree at
+least `8` has bare degree at most `H n - 9`, hence is not high for the
+safe-cap-derived threshold `H n - 8`. -/
+theorem active_not_high_of_cap {n : ℕ} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    {v : Fin n} (hv : active G v) : ¬ graphHigh G v := by
+  classical
+  obtain ⟨Q, w, y, hy⟩ := hv
+  intro hhigh
+  have hQdeg : 8 ≤ graphDegree Q v := witnessDegree h4 w hy
+  have hmarked : graphDegree Q v ≤ graphMarkedDegree G v := by
+    unfold graphDegree graphMarkedDegree gcount graphSupport
+    apply Finset.card_le_card
+    intro u hu
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+    simpa [graphMarkedAdj, markedGraph] using w.1 hu
+  have hsplit := graphDegree_split G v
+  have hcap : graphDegree G v ≤ safeSetCap n :=
+    graphDegree_le_of_cap h4 cap v
+  unfold graphHigh highDegreeThreshold at hhigh
+  unfold safeSetCap at hcap
+  omega
+
+/-- Corrected support bound: if every active vertex lies below the
+safe-cap-derived high-degree threshold, then the active support and the high
+vertices are disjoint, so `supportSize + graphHighCount ≤ n`. -/
+theorem supportSize_add_highCount_le {n : ℕ} {G : SimpleGraph (Fin n)}
+    (hactive : ∀ v : Fin n, active G v → ¬ graphHigh G v) :
+    supportSize G + graphHighCount G ≤ n := by
+  unfold supportSize graphHighCount
+  have h := gcount_disjoint_le
+    (S := active G) (T := fun x : Fin n => graphHigh G x)
+    (U := fun _ : Fin n => True)
+    (fun _ _ => trivial) (fun _ _ => trivial)
+    (fun x hx hh => hactive x hx hh)
+  simpa [gcount_all] using h
+
 /-- General `Local`-style hypothesis for the lower-density layer.
 
 Each field is a parametric counterpart of a local or comparison obligation
 consumed by the order-67 `facts` proof:
 
-* `rank` and `supportBound` mirror `a.rank` and `support_bound`;
+* `rank` mirrors `a.rank`; the witness minimum-degree and support-bound
+  incidence is now discharged parametrically by `witnessDegree` and
+  `supportSize_add_highCount_le` under the actual safe-set cap
+  `safeSetCap n = H n - 1` and threshold `highDegreeThreshold n = H n - 8`;
 * `pathFloor` and `largeFloor` supply the two branches of the individual
   excess floor (at order 67 the second branch combines `weakPrice`,
   `individual`, and parity);
-* `noncolourableWitness` and `excLe` mirror `noncolourable_iff_witness` and
-  `Lower33.exc_le`;
+* `noncolourableWitness` mirrors `noncolourable_iff_witness`; the excess
+  comparison `exc Q ≤ exc (J G)` (the analogue of `Lower33.exc_le`) is now
+  discharged parametrically by `exc_le` from `witnessDegree`;
 * `omittedGain` mirrors `LowerDensity.omittedGain` / `proper_gain`;
 * `transfer` mirrors `LowerDensity.transfer`;
 * `skipMiddle` mirrors `Lower33.skipMiddle`;
@@ -286,8 +517,6 @@ structure Local {n : ℕ} (P : FactsParams n) : Prop where
   supportFloor_le_orderFloor : P.supportFloor ≤ P.orderFloor
   rank : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → P.rankBound G
-  supportBound : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
-    graphCap G (degreeCap n) → supportSize G + graphHighCount G ≤ n
   pathFloor : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → OrderFloor G P.orderFloor → P.rankBound G →
     ∀ Q, Witness G Q → order Q ≤ P.orderFloor + 4 →
@@ -302,8 +531,6 @@ structure Local {n : ℕ} (P : FactsParams n) : Prop where
     graphCap G (degreeCap n) → OrderFloor G P.orderFloor →
     ∀ Q, Witness G Q → order Q < supportSize G →
     exc Q + 8 ≤ exc (J G)
-  excLe : ∀ {G : SimpleGraph (Fin n)},
-    ∀ Q, Witness G Q → exc Q ≤ exc (J G)
   transfer : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → ¬ Erdos151.General.Colourable G →
     OrderFloor G P.orderFloor → supportSize G ≤ P.supportFloor + 10 →
@@ -315,7 +542,8 @@ structure Local {n : ℕ} (P : FactsParams n) : Prop where
     supportSize G ≤ P.supportFloor + 1 ∨
       P.supportFloor + 5 ≤ supportSize G
   fixedFloor : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
-    graphCap G (degreeCap n) → P.orderFloor - 1 ≤ graphHighCount G →
+    graphCap G (degreeCap n) →
+    highCountThreshold n - 7 ≤ graphHighCount G →
     OrderFloor G P.orderFloor
 
 /-- Parametric generalization of `Erdos151.Order67.Master.facts`.
@@ -327,7 +555,10 @@ the order-67 ones. -/
 theorem facts {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
     (a : Local P) (b : Bad G) (fl : OrderFloor G P.orderFloor) : Facts G P := by
   have rank := a.rank b.free b.cap
-  have top := a.supportBound b.free b.cap
+  have hactive : ∀ v : Fin n, active G v → ¬ graphHigh G v :=
+    fun v hv => active_not_high_of_cap b.free b.safeCap hv
+  have top : supportSize G + graphHighCount G ≤ n :=
+    supportSize_add_highCount_le hactive
   have each : ∀ Q, Witness G Q → (P.excessBound : ℤ) ≤ exc Q := by
     intro Q w
     by_cases sm : order Q ≤ P.orderFloor + 4
@@ -348,7 +579,7 @@ theorem facts {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
     Nat.le_trans a.supportFloor_le_orderFloor
       (Nat.le_trans (fl Q w) (Witness.order_le_supportSize w))
   have bottom : (P.excessBound : ℤ) ≤ exc (J G) :=
-    Int.le_trans (each Q w) (a.excLe Q w)
+    Int.le_trans (each Q w) (exc_le b.free w)
   exact ⟨b, fl, size, top, rank, each, bottom, internal_even G,
     fun h => a.transfer b.free b.cap b.bad fl h,
     span,
@@ -375,17 +606,20 @@ theorem fixed_facts_at_67 {G : SimpleGraph (Fin 67)}
     Facts G factsParams67 :=
   fixed_facts a b
 
-/-- The `Fixed` low bound at order 67 is exactly `26 ≤ highCount`. -/
-theorem Fixed.low_at_67 {G : SimpleGraph (Fin 67)} (b : Fixed G factsParams67) :
-    26 ≤ graphHighCount G := by
+/-- The `Fixed` high-count bounds at order 67 are exactly `26` and `32`
+when `H 67 = 14`. -/
+theorem Fixed.low_at_67 {G : SimpleGraph (Fin 67)} (b : Fixed G factsParams67)
+    (hH : Erdos151.H 67 = 14) : 26 ≤ graphHighCount G := by
   have := b.low
-  simpa [factsParams67] using this
+  unfold highCountThreshold safeSetCap at this
+  omega
 
 /-- The `Fixed` high bound at order 67 is exactly `highCount ≤ 32`. -/
-theorem Fixed.high_at_67 {G : SimpleGraph (Fin 67)} (b : Fixed G factsParams67) :
-    graphHighCount G ≤ 32 := by
+theorem Fixed.high_at_67 {G : SimpleGraph (Fin 67)} (b : Fixed G factsParams67)
+    (hH : Erdos151.H 67 = 14) : graphHighCount G ≤ 32 := by
   have := b.high
-  simpa [factsParams67] using this
+  unfold highCountThreshold safeSetCap at this
+  omega
 
 /- ## Retained links on an arbitrary order -/
 
@@ -678,19 +912,19 @@ structure Endpoints {n : ℕ} (P : FactsParams n) : Prop where
   completed : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → Complete G → Nonempty (Completed G)
   exclude26 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.orderFloor - 1 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 7 → False
   exclude27 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.orderFloor → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 6 → False
   exclude28 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.supportFloor + 1 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 5 → False
   exclude29 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.supportFloor + 2 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 4 → False
   exclude30 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.supportFloor + 3 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 3 → False
   exclude31 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.supportFloor + 4 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 2 → False
   exclude32 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
-    StageData (P := P) L → graphHighCount G = P.supportFloor + 5 → False
+    StageData (P := P) L → graphHighCount G = highCountThreshold n - 1 → False
 
 /-- Parametric counterpart of the order-67 `Lower` hypothesis together with
 the order-67 comparison-floor interface exposed through `order67Floors`.
@@ -727,69 +961,68 @@ private noncomputable def fixedStage (a : Local P) (l : LowerWithParams P) (b : 
 /-- Order-67 `price26` branch: a fixed host at the lower boundary of the high
 interval is impossible. -/
 theorem through26 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.orderFloor - 1) : False := by
+    (hi : graphHighCount G ≤ highCountThreshold n - 7) : False := by
   have hlo := b.low
-  have eq : graphHighCount G = P.orderFloor - 1 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 7 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude26 sd eq
 
 /-- Order-67 `pair26_27` / high-count-twenty-seven branch. -/
 theorem through27 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.orderFloor) : False := by
-  by_cases h26 : graphHighCount G ≤ P.orderFloor - 1
+    (hi : graphHighCount G ≤ highCountThreshold n - 6) : False := by
+  by_cases h26 : graphHighCount G ≤ highCountThreshold n - 7
   · exact through26 a l b h26
-  have eq : graphHighCount G = P.orderFloor := by omega
+  have eq : graphHighCount G = highCountThreshold n - 6 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude27 sd eq
 
 /-- The paired endpoint theorem, mirroring `Erdos151.Order67.Master.pair26_27`. -/
 theorem pair26_27 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (top : graphHighCount G ≤ P.orderFloor) : False :=
+    (top : graphHighCount G ≤ highCountThreshold n - 6) : False :=
   through27 a l b top
 
 /-- Order-67 `exclude28` stage. -/
 theorem through28 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.supportFloor + 1) : False := by
-  by_cases h27 : graphHighCount G ≤ P.orderFloor
+    (hi : graphHighCount G ≤ highCountThreshold n - 5) : False := by
+  by_cases h27 : graphHighCount G ≤ highCountThreshold n - 6
   · exact through27 a l b h27
-  have hs := a.supportFloor_le_orderFloor
-  have eq : graphHighCount G = P.supportFloor + 1 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 5 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude28 sd eq
 
-/-- Order-67 `through29`, covering high counts `≤ P.supportFloor + 2`. -/
+/-- Order-67 `through29`, covering high counts `≤ highCountThreshold n - 4`. -/
 theorem through29 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.supportFloor + 2) : False := by
-  by_cases h28 : graphHighCount G ≤ P.supportFloor + 1
+    (hi : graphHighCount G ≤ highCountThreshold n - 4) : False := by
+  by_cases h28 : graphHighCount G ≤ highCountThreshold n - 5
   · exact through28 a l b h28
-  have eq : graphHighCount G = P.supportFloor + 2 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 4 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude29 sd eq
 
-/-- Order-67 `through30`, covering high counts `≤ P.supportFloor + 3`. -/
+/-- Order-67 `through30`, covering high counts `≤ highCountThreshold n - 3`. -/
 theorem through30 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.supportFloor + 3) : False := by
-  by_cases h29 : graphHighCount G ≤ P.supportFloor + 2
+    (hi : graphHighCount G ≤ highCountThreshold n - 3) : False := by
+  by_cases h29 : graphHighCount G ≤ highCountThreshold n - 4
   · exact through29 a l b h29
-  have eq : graphHighCount G = P.supportFloor + 3 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 3 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude30 sd eq
 
-/-- Order-67 `through31`, covering high counts `≤ P.supportFloor + 4`. -/
+/-- Order-67 `through31`, covering high counts `≤ highCountThreshold n - 2`. -/
 theorem through31 (a : Local P) (l : LowerWithParams P) (b : Fixed G P)
-    (hi : graphHighCount G ≤ P.supportFloor + 4) : False := by
-  by_cases h30 : graphHighCount G ≤ P.supportFloor + 3
+    (hi : graphHighCount G ≤ highCountThreshold n - 2) : False := by
+  by_cases h30 : graphHighCount G ≤ highCountThreshold n - 3
   · exact through30 a l b h30
-  have eq : graphHighCount G = P.supportFloor + 4 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 2 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude31 sd eq
 
 /-- Order-67 `through32`: every `Fixed` host is impossible. -/
 theorem through32 (a : Local P) (l : LowerWithParams P) (b : Fixed G P) : False := by
-  by_cases h31 : graphHighCount G ≤ P.supportFloor + 4
+  by_cases h31 : graphHighCount G ≤ highCountThreshold n - 2
   · exact through31 a l b h31
   have hhigh := b.high
-  have eq : graphHighCount G = P.supportFloor + 5 := by omega
+  have eq : graphHighCount G = highCountThreshold n - 1 := by omega
   obtain ⟨_, _, sd⟩ := fixedStage a l b
   exact l.exclude32 sd eq
 
@@ -798,20 +1031,22 @@ already contradict one another. -/
 theorem fixed (a : Local P) (l : LowerWithParams P) (b : Fixed G P) : False :=
   through32 a l b
 
-/-- Order-67 `lower33`: a `Bad` host with at least `P.orderFloor - 1` highs
-has at least `P.supportFloor + 6` highs (at order 67, `26` gives `33`). -/
+/-- Order-67 `lower33`: a `Bad` host with at least `highCountThreshold n - 7`
+highs has at least `highCountThreshold n` highs (at order 67, `26` gives `33`
+when `H 67 = 14`). -/
 theorem lower33 (a : Local P) (l : LowerWithParams P)
     (b : Bad G) (stop : NoSigning G) (done : Complete G)
-    (lo : P.orderFloor - 1 ≤ graphHighCount G) :
-    P.supportFloor + 6 ≤ graphHighCount G := by
+    (lo : highCountThreshold n - 7 ≤ graphHighCount G) :
+    highCountThreshold n ≤ graphHighCount G := by
   by_contra h
-  have hi : graphHighCount G ≤ P.supportFloor + 5 := by omega
+  have hi : graphHighCount G ≤ highCountThreshold n - 1 := by omega
   exact fixed a l ⟨b, stop, done, lo, hi⟩
 
 end Through
 
-/-- Exact order-67 thresholds for all seven endpoint stages. -/
-theorem through_thresholds_at_67 :
+/-- Exact order-67 thresholds for all seven endpoint stages when
+`H 67 = 14`. -/
+theorem through_thresholds_at_67 (hH : Erdos151.H 67 = 14) :
     factsParams67.orderFloor - 1 = 26 ∧
       factsParams67.orderFloor = 27 ∧
       factsParams67.supportFloor + 1 = 28 ∧
@@ -819,8 +1054,19 @@ theorem through_thresholds_at_67 :
       factsParams67.supportFloor + 3 = 30 ∧
       factsParams67.supportFloor + 4 = 31 ∧
       factsParams67.supportFloor + 5 = 32 ∧
-      factsParams67.supportFloor + 6 = 33 := by
-  decide
+      factsParams67.supportFloor + 6 = 33 ∧
+      highCountThreshold 67 - 7 = 26 ∧
+      highCountThreshold 67 - 6 = 27 ∧
+      highCountThreshold 67 - 5 = 28 ∧
+      highCountThreshold 67 - 4 = 29 ∧
+      highCountThreshold 67 - 3 = 30 ∧
+      highCountThreshold 67 - 2 = 31 ∧
+      highCountThreshold 67 - 1 = 32 ∧
+      highCountThreshold 67 = 33 := by
+  repeat' constructor
+  all_goals first
+    | decide
+    | (unfold highCountThreshold safeSetCap; omega)
 
 /-- Exact order-67 specialization of `through32`. -/
 theorem through32_at_67 {G : SimpleGraph (Fin 67)}
@@ -834,16 +1080,22 @@ theorem fixed_at_67 {G : SimpleGraph (Fin 67)}
     (b : Fixed G factsParams67) : False :=
   fixed a l b
 
-/-- Exact order-67 specialization of `lower33`: at least 26 highs gives at
-least 33 highs. -/
+/-- Exact order-67 specialization of `lower33`: when `H 67 = 14`, at least
+26 highs gives at least 33 highs. -/
 theorem lower33_at_67 {G : SimpleGraph (Fin 67)}
     (a : Local factsParams67) (l : Lower 67)
     (b : Bad G) (stop : NoSigning G) (done : Complete G)
+    (hH : Erdos151.H 67 = 14)
     (lo : 26 ≤ graphHighCount G) :
     33 ≤ graphHighCount G := by
-  have hlo : factsParams67.orderFloor - 1 ≤ graphHighCount G := by
-    simpa [factsParams67] using lo
+  have h74 : highCountThreshold 67 - 7 = 26 := by
+    unfold highCountThreshold safeSetCap
+    omega
+  have h33 : highCountThreshold 67 = 33 := by
+    unfold highCountThreshold safeSetCap
+    omega
+  have hlo : highCountThreshold 67 - 7 ≤ graphHighCount G := by omega
   have h := lower33 a l b stop done hlo
-  simpa [factsParams67] using h
+  omega
 
 end Erdos151.GeneralLower

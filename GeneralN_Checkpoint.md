@@ -1253,3 +1253,163 @@
   `propext`, `Classical.choice`, and `Quot.sound`.
 - No executable `sorry`, `admit`, or `native_decide` in the general layer.
 - `order67_lean/` was not modified.
+
+## High-degree threshold and support-bound correction pass
+
+### Correction applied
+
+- `GeneralContactEstimates.lean` now derives the high-degree threshold from the
+  actual safe-set cap `H n - 1` instead of a fixed bare-degree threshold `6`:
+  - `safeSetCap n := Erdos151.H n - 1`;
+  - `highDegreeThreshold n := Erdos151.H n - 8`;
+  - `highCountThreshold n := n - 2 * (safeSetCap n + 4)`;
+  - `graphHigh G x` is now `highDegreeThreshold N <= graphBareDegree G x`.
+  - `highDegreeThreshold_eq_safeSetCap_sub_seven` records the cap relation, and
+    `graphHigh_iff_six_at_67` shows the criterion is `6 <= graphBareDegree G x`
+    when `H 67 = 14` (matching the order-67 proof).
+- `graphHistoric_clip` / `graphHistoric_clip_slack` now take the corrected
+  high-degree condition `graphHigh G v` rather than the order-67-specific
+  `9 <= graphBareDegree G v`; the bridge in `GeneralIntegration.lean` was
+  updated to the threshold form.
+- `GeneralLower.lean`:
+  - `Bad` carries the degree cap `degreeCap n` and the actual safe-set cap
+    `safeSetCap n` as separate fields.
+  - The fixed `Local.supportBound` field was replaced by `witnessDegree`, the
+    witness minimum-degree-eight obligation under `safeSetCap n`.
+  - Added `active_not_high_of_cap`: under the safe-set cap `H n - 1`, active
+    witness vertices have bare degree at most `H n - 9 < H n - 8`, hence are
+    not high.
+  - Added `supportSize_add_highCount_le`, deriving
+    `supportSize G + graphHighCount G <= n` from active/high disjointness.
+  - `facts` now derives `Facts.top` through these two lemmas instead of
+    assuming the old fixed support bound.
+  - `Fixed`, `Endpoints`, `through26`--`through32`, `fixed`, and `lower33`
+    are parameterised by `highCountThreshold n` offsets instead of the fixed
+    order-67 floor offsets; at `H 67 = 14` these are exactly
+    `26, ..., 33` (`through_thresholds_at_67`).
+- `GeneralLocal28.lean`: the late-region obligations now use `safeSetCap n`;
+  `LatePairs` is the corrected support-bound obligation under that cap.
+- `GeneralRecurrence.lean` and `GeneralN.lean`:
+  - `highCountThreshold` and `Erdos151.General.h n` are aliases of the
+    cap-derived `GeneralContactEstimates.highCountThreshold`.
+  - `h_at_67` and the low/high endpoint specializations now explicitly take
+    the order-67 Ramsey value `H 67 = 14`; `Erdos151.GeneralSpecialization67`
+    records the corresponding `safeSetCap 67 = 13` and threshold `6` lemmas.
+- `GeneralIntegration.lean` and `GeneralImportSmoke.lean` were updated to the
+  new `highCountThreshold` and high-degree signatures.
+
+### Verification
+
+- Fresh clean compilation (Lean 4.33.1, fresh olean directory) of:
+  `GeneralContactEstimates.lean`, `GeneralColourability.lean`,
+  `GeneralAllowance.lean`, `GeneralLower.lean`, `GeneralRecurrence.lean`,
+  `GeneralLocal.lean`, `GeneralLocal28.lean`, `GeneralN.lean`,
+  `GeneralIntegration.lean`, `GeneralSpecialization67.lean`,
+  `GeneralHypothesisEquivalence67.lean`, and `GeneralImportSmoke.lean`.
+- Import smoke test passed via `GeneralImportSmoke.lean` and the
+  `GeneralHypothesisEquivalence67.lean` order-67 master-olean check.
+- Generated and checked `#print axioms` reports for all 345 public
+  theorem/lemma declarations in the general layer: every report uses only
+  `propext`, `Classical.choice`, and `Quot.sound` (or no axioms); no
+  `sorryAx` report was produced.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+## Witness-degree discharge pass
+
+### Parametric witness minimum-degree theorem
+
+- `GeneralLower.lean` now imports `order67_lean.witness.Core` read-only and
+  transports the order-67 witness-core minimum-degree theorem to arbitrary
+  `SimpleGraph (Fin n)`:
+  - `toOrderGraph` / `ofOrderGraph` convert between the general simple-graph
+    presentation and the order-67 relation presentation on the same `Fin n`;
+  - `orderMinimal_of_minimal` transports edge-minimal non-colourability;
+  - `orderK4Free_of_witness` transports `K₄`-freeness using the already-proved
+    `graphCliqueFour_false`;
+  - `orderCount_eq_gcount` identifies the order-67 predicate count with
+    `gcount`;
+  - `witnessDegree` proves
+    `8 ≤ graphDegree Q v` for every edge `Q.Adj v y` of a witness `Q` in a
+    `K₄`-free host.
+- `active_not_high_of_cap` no longer takes a witness-degree obligation; it uses
+  `witnessDegree` directly and derives that active vertices are below
+  `highDegreeThreshold n = H n - 8` under `safeSetCap n = H n - 1`.
+- Removed the `Local.witnessDegree` field.  `facts` now consumes the proved
+  theorem directly and derives `Facts.top` from `active_not_high_of_cap` and
+  `supportSize_add_highCount_le`; no support/witness-degree obligation remains
+  in `Local`.
+- `GeneralImportSmoke.lean` now exercises `witnessDegree` and the fully
+  discharged cap-to-support-bound implication.
+
+### Verification
+
+- Fresh clean compilation (Lean 4.33.1, fresh olean directory) of all twelve
+  general-layer modules passed.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Generated and checked `#print axioms` reports for all 346 public
+  theorem/lemma declarations in the general layer: every report uses only
+  `propext`, `Classical.choice`, and `Quot.sound` (or no axioms); no
+  `sorryAx` report was produced.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+## Local density sub-obligation pass
+
+### Discharged `exc_le` obligation
+
+- `GeneralLower.lean` now proves the parametric excess comparison
+  `exc_le : G.CliqueFree 4 → Witness G Q → exc Q ≤ exc (J G)` directly from
+  the discharged `witnessDegree` theorem, without the local census:
+  - `witness_sub_J` places every witness edge inside the marked active-support
+    graph `J G`;
+  - `support_J_iff_active` identifies the support of `J G` with `active G`;
+  - `active_degree_J` proves the parametric analogue of `Lower33.minJ`
+    (`8 ≤ graphDegree (J G) v` at every active vertex) using `witnessDegree`;
+  - `exc_eq_sum` rewrites excess as a sum of per-vertex excess terms, and
+    `exc_le` compares those terms vertexwise.
+- Removed the `Local.excLe` field.  `facts` now uses `exc_le b.free w`
+  directly to derive `Facts.bottom`; no excess-comparison field remains in
+  `GeneralLower.Local`.
+
+### Discharged small density lemmas in `GeneralLocal.lean`
+
+- Added parametric versions of the small order-67 density ingredients from
+  `order67_lean/lowerdensity/`, all without the full local census:
+  - `GeneralLocal.exc_le`: the `GeneralLocal` presentation of the discharged
+    excess comparison obligation;
+  - `GeneralLocal.pathFloor`: the `LowerDensity.pathFloor` path-floor transfer
+    from order floor `27`, rank bound `(26, 31, 18, 64, 102)`, and witness
+    order at most `31` to `18 ≤ exc Q`, using `even_exc` and the rank bound;
+  - `GeneralLocal.densityFloors`: the strictness/parity floor consequence
+    `LowerDensity.floors`, deriving excess floors `14, 16, 18, 20` at orders
+    `24, 28, 32, 36`;
+  - exact order-67 specializations `pathFloor_at_67` and
+    `densityFloors_at_67` with the order-67 constants `26, 31, 18, 64, 102`.
+- The exact specialization `obligations_at_67 : Obligations 67 =
+  GeneralLower.Local factsParams67` remains definitional (`rfl`), and the
+  `GeneralLocal`/`Master.Local` round trips are unchanged.
+
+### Updated smoke tests
+
+- `GeneralImportSmoke.lean` now imports and exercises `GeneralLocal.exc_le`,
+  `GeneralLocal.pathFloor`, `GeneralLocal.densityFloors`,
+  `GeneralLocal.pathFloor_at_67`, and `GeneralLocal.obligations_at_67`.
+
+### Verification
+
+- Fresh compilation under Lean 4.33.1 of
+  `GeneralLower.lean`, `GeneralLocal.lean`, `GeneralLocal28.lean`,
+  `GeneralN.lean`, `GeneralIntegration.lean`,
+  `GeneralSpecialization67.lean`, `GeneralHypothesisEquivalence67.lean`, and
+  `GeneralImportSmoke.lean` succeeded with no errors or `sorry`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Generated and checked `#print axioms` reports for all 355 public
+  theorem/lemma declarations in the general layer: every report uses only
+  `propext`, `Classical.choice`, and `Quot.sound` (or no axioms); no
+  `sorryAx` report was produced.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.

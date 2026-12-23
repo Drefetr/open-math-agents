@@ -14,30 +14,23 @@ namespace Erdos151.General
 
 /-- Refined high-count threshold `h(n)`.
 
-The order-67 obstruction analysis excludes completed capped noncolourable
-`K₄`-free graphs whose high count lies in `33, …, 39`.  The endpoints of
-this excluded range are forced by incidence/census bounds rather than by
-arbitrary scaling:
+The safe-set cap is the actual Ramsey cap `H n - 1`.  The contact-debt
+offset from this cap is `(H n - 1) + 4 = H n + 3`, giving the two-contact
+lower bound
 
-* the lower end `33` is `67 - 2 * (67 / 4 + 1)`, i.e. the graph order
-  minus two contact neighbourhoods of the contact-estimate size
-  `contactCoeffD n = n / 4 + 1`;
-* the upper end `39` is `67 - (67 / 2 - 5)`, i.e. the graph order minus
-  the allowance denominator offset `activeBase n + 1`.
+  `h(n) = n - 2 * ((H n - 1) + 4)`.
 
-We therefore take the contact-derived lower bound
+This replaces the earlier `n / 4`-based surrogate: it is derived from the
+same cap that fixes the high-degree threshold `H n - 8`, and when
+`H 67 = 14` it reduces to `67 - 2 * 17 = 33`, the lower end of the excluded
+order-67 range (see `h_at_67`). -/
+noncomputable def h (n : ℕ) : ℕ := Erdos151.GeneralContactEstimates.highCountThreshold n
 
-  `h(n) = n - 2 * (n / 4 + 1)`
-
-as the high-count threshold.  This is the smallest high count in the
-excluded range; it is justified by the crossing-mark/contact incidence
-bounds, and it reduces to `33` when `n = 67` (see `h_at_67`).  In the
-intended range (odd orders, as in the order-67 case) it is monotone. -/
-noncomputable def h (n : ℕ) : ℕ := n - 2 * (n / 4 + 1)
-
-/-- The refined threshold reduces to `33` at `n = 67`. -/
-theorem h_at_67 : h 67 = 33 := by
-  decide
+/-- The refined threshold reduces to `33` at `n = 67` when `H 67 = 14`. -/
+theorem h_at_67 (hH : Erdos151.H 67 = 14) : h 67 = 33 := by
+  unfold h Erdos151.GeneralContactEstimates.highCountThreshold
+    Erdos151.GeneralContactEstimates.safeSetCap
+  omega
 
 /-- Open local-census obligations for the general proof.  These are kept as
 parameters so that the theorem remains auditable while the base cases and
@@ -53,8 +46,10 @@ structure Inputs (n : ℕ) where
   `GeneralLocal28.Local28 n`. -/
   local28 : GeneralLocal28.Local28 n
   /-- High-count hypothesis: a capped, noncolourable, completed `K₄`-free
-  obstruction has at least `h n` highs.  This is kept as a hypothesis of the
-  input bundle, not as a global axiom. -/
+  obstruction has at least `h n = highCountThreshold n` highs, where high
+  vertices are measured against the safe-cap-derived degree threshold
+  `Erdos151.GeneralContactEstimates.highDegreeThreshold n = H n - 8`.
+  This is kept as a hypothesis of the input bundle, not as a global axiom. -/
   highCount : Prop
   /-- Capped noncolourable exclusion hypothesis, parametrically mirroring
   `Threshold.NoObstruction`.  This is the remaining open graph-exclusion

@@ -1,4 +1,5 @@
 import Mathlib
+import GeneralContactEstimates
 
 /-! # General deletion recurrence interface
 
@@ -15,9 +16,11 @@ set_option linter.unusedVariables false
 small active orders in the order-67 deletion argument. -/
 def baseOrder (n : ℕ) : ℕ := n / 5
 
-/-- High-count threshold, mirroring `Erdos151.General.h`: the contact-derived
-lower bound `n - 2 * (n / 4 + 1)`. -/
-def highCountThreshold (n : ℕ) : ℕ := n - 2 * (n / 4 + 1)
+/-- High-count threshold, mirroring `Erdos151.General.h`: the corrected
+cap-derived bound `N - 2 * (safeSetCap N + 4)` (with `safeSetCap N =
+H N - 1`).  When `H 67 = 14` this is `67 - 2 * 17 = 33`. -/
+noncomputable def highCountThreshold (n : ℕ) : ℕ :=
+  Erdos151.GeneralContactEstimates.highCountThreshold n
 
 /-- Provisional deletion step sizes.  These are intentionally simple and are
 meant to be replaced by the n-dependent amounts from the order-67 proof. -/
