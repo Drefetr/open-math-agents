@@ -267,16 +267,15 @@ theorem Witness.order_le_supportSize {n : ℕ} {G Q : SimpleGraph (Fin n)}
   obtain ⟨y, e⟩ := hv
   exact ⟨Q, w, y, e⟩
 
-/-- The relation presentation used by the order-67 witness-core theorem,
-viewed as a spanning graph on the same `Fin n`. -/
-private def toOrderGraph {n : ℕ} (Q : SimpleGraph (Fin n)) :
+/-- The order-67 relation presentation of an arbitrary `n`-vertex graph. -/
+def toOrderGraph {n : ℕ} (Q : SimpleGraph (Fin n)) :
     Erdos151.Order67.Reduction.Graph (Fin n) where
   adj := Q.Adj
   symm := fun h => Q.adj_symm h
   loopless := fun _ h => Q.irrefl h
 
 /-- The inverse view, used to transport minimality tests. -/
-private def ofOrderGraph {n : ℕ} (J : Erdos151.Order67.Reduction.Graph (Fin n)) :
+def ofOrderGraph {n : ℕ} (J : Erdos151.Order67.Reduction.Graph (Fin n)) :
     SimpleGraph (Fin n) where
   Adj := J.adj
   symm.symm := fun _ _ h => J.symm h
@@ -312,6 +311,95 @@ private theorem orderMinimal_of_minimal {n : ℕ} {Q : SimpleGraph (Fin n)}
       exact proper (fun _ _ h => rev h)
     obtain ⟨c, hc⟩ := m.2 Js hsub hproper
     exact ⟨c, ⟨hc.1, fun x y z hxy hyz hzx => hc.2 x y z hxy hyz hzx⟩⟩
+
+theorem toOrderGraph_ofOrderGraph {n : ℕ}
+    (J : Erdos151.Order67.Reduction.Graph (Fin n)) :
+    toOrderGraph (ofOrderGraph J) = J := by
+  cases J with
+  | mk adj symm loopless => rfl
+
+/-- The two colourability predicates agree under the relation presentation. -/
+theorem graphColourable_iff_orderColourable {n : ℕ}
+    {H : SimpleGraph (Fin n)} :
+    GraphColourable H ↔ Erdos151.Order67.Reduction.Colourable (toOrderGraph H) :=
+  ⟨orderColourable_of_graphColourable, graphColourable_of_orderColourable⟩
+
+/-- Minimality transports in both directions under the relation presentation. -/
+theorem minimal_iff_orderMinimal {n : ℕ} {Q : SimpleGraph (Fin n)} :
+    Minimal Q ↔ Erdos151.Order67.Reduction.Minimal (toOrderGraph Q) := by
+  constructor
+  · exact orderMinimal_of_minimal
+  · intro m
+    constructor
+    · intro hc
+      exact m.1 ((graphColourable_iff_orderColourable).mp hc)
+    · intro J sub proper
+      let Jo : Erdos151.Order67.Reduction.Graph (Fin n) := toOrderGraph J
+      have hsub : Erdos151.Order67.Reduction.Sub Jo (toOrderGraph Q) :=
+        fun _ _ h => sub h
+      have hproper : ¬ Erdos151.Order67.Reduction.Sub (toOrderGraph Q) Jo := by
+        intro rev
+        exact proper (fun _ _ h => rev h)
+      obtain ⟨c, hc⟩ := m.2 Jo hsub hproper
+      exact (graphColourable_iff_orderColourable).mpr ⟨c, hc⟩
+
+/-- The marked graphs agree under the relation presentation. -/
+private theorem marked_toOrderGraph_iff {n : ℕ} (G : SimpleGraph (Fin n))
+    (x y : Fin n) :
+    (Erdos151.Order67.Reduction.marked (toOrderGraph G)).adj x y ↔
+      (markedGraph G).Adj x y :=
+  Iff.rfl
+
+/-- A relation-presentation witness on `toOrderGraph G` yields a general witness. -/
+theorem witness_of_orderWitness {n : ℕ} {G : SimpleGraph (Fin n)}
+    {J : Erdos151.Order67.Reduction.Graph (Fin n)}
+    (w : Erdos151.Order67.Reduction.Witness (toOrderGraph G) J) :
+    Witness G (ofOrderGraph J) := by
+  have hm : Erdos151.Order67.Reduction.Minimal (toOrderGraph (ofOrderGraph J)) := by
+    rw [toOrderGraph_ofOrderGraph]
+    exact w.2
+  refine ⟨?_, (minimal_iff_orderMinimal).mpr hm⟩
+  intro x y hxy
+  exact (marked_toOrderGraph_iff G x y).mp (w.1 hxy)
+
+/-- A general witness yields a relation-presentation witness on `toOrderGraph G`. -/
+theorem orderWitness_of_witness {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (w : Witness G Q) :
+    Erdos151.Order67.Reduction.Witness (toOrderGraph G) (toOrderGraph Q) := by
+  refine ⟨?_, (minimal_iff_orderMinimal).mp w.2⟩
+  intro x y hxy
+  exact w.1 hxy
+
+/-- Non-colourability of a finite graph is equivalent to the existence of a
+minimal non-colourable witness.  This generalizes the order-67 finite
+minimisation theorem `Reduction.noncolourable_iff_witness` to an arbitrary
+ambient order, and discharges `Local.noncolourableWitness`. -/
+theorem noncolourable_iff_witness {n : ℕ} {G : SimpleGraph (Fin n)} :
+    ¬ Erdos151.General.Colourable G ↔ ∃ Q, Witness G Q := by
+  have hred := Erdos151.Order67.Reduction.noncolourable_iff_witness
+    (G := toOrderGraph G)
+  constructor
+  · intro bad
+    have hbad : ¬ Erdos151.Order67.Reduction.Colourable
+        (Erdos151.Order67.Reduction.marked (toOrderGraph G)) := by
+      intro hc
+      obtain ⟨c, hc⟩ := hc
+      refine bad ⟨c, hc.1, ?_⟩
+      intro a b e hab hbc hca
+      exact hc.2 a b e hab hbc hca
+    obtain ⟨J, w⟩ := hred.mp hbad
+    exact ⟨ofOrderGraph J, witness_of_orderWitness w⟩
+  · rintro ⟨Q, w⟩ hc
+    have hc' : Erdos151.Order67.Reduction.Colourable
+        (Erdos151.Order67.Reduction.marked (toOrderGraph G)) := by
+      obtain ⟨c, hc⟩ := hc
+      exact ⟨c, hc.1, fun a b e hab hbc hca => hc.2 a b e hab hbc hca⟩
+    exact hred.mpr ⟨toOrderGraph Q, orderWitness_of_witness w⟩ hc'
+
+/-- Exact order-67 specialization of the witness-existence theorem. -/
+theorem noncolourable_iff_witness_at_67 {G : SimpleGraph (Fin 67)} :
+    ¬ Erdos151.General.Colourable G ↔ ∃ Q, Witness G Q :=
+  noncolourable_iff_witness
 
 /-- A witness of a `K₄`-free host is `K₄`-free in the order-67 relation
 presentation. -/
@@ -501,18 +589,25 @@ consumed by the order-67 `facts` proof:
   `safeSetCap n = H n - 1` and threshold `highDegreeThreshold n = H n - 8`;
 * `pathFloor` and `largeFloor` supply the two branches of the individual
   excess floor (at order 67 the second branch combines `weakPrice`,
-  `individual`, and parity);
-* `noncolourableWitness` mirrors `noncolourable_iff_witness`; the excess
-  comparison `exc Q ≤ exc (J G)` (the analogue of `Lower33.exc_le`) is now
-  discharged parametrically by `exc_le` from `witnessDegree`;
+  `individual`, and parity); the witness-existence consequence of
+  non-colourability is discharged by `noncolourable_iff_witness`;
+* the excess comparison `exc Q ≤ exc (J G)` (the analogue of
+  `Lower33.exc_le`) is discharged parametrically by `exc_le` from
+  `witnessDegree`;
 * `omittedGain` mirrors `LowerDensity.omittedGain` / `proper_gain`;
 * `transfer` mirrors `LowerDensity.transfer`;
 * `skipMiddle` mirrors `Lower33.skipMiddle`;
 * `fixedFloor` mirrors the order-67 `room26` / `order27` derivation used by
   `fixed_facts`.
 
-Keeping these as explicit fields preserves the conditional, auditable status
-of the general theorem; no global axiom or `sorry` is introduced. -/
+The witness-existence consequence of non-colourability is not an explicit
+field: it is the proved theorem `noncolourable_iff_witness`.
+`GeneralLocal.Local.toDensity` reconstructs this record from the reduced
+structured local hypothesis using the parametric theorems for the five local
+fields (`rank`, `largeFloor`, `omittedGain`, `transfer`, `fixedFloor`).
+Keeping the remaining local obligations as explicit fields preserves the
+conditional, auditable status of the general theorem; no global axiom or
+`sorry` is introduced. -/
 structure Local {n : ℕ} (P : FactsParams n) : Prop where
   supportFloor_le_orderFloor : P.supportFloor ≤ P.orderFloor
   rank : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
@@ -525,8 +620,6 @@ structure Local {n : ℕ} (P : FactsParams n) : Prop where
     graphCap G (degreeCap n) →
     ∀ Q, Witness G Q → P.orderFloor + 4 < order Q →
     (P.excessBound : ℤ) ≤ exc Q
-  noncolourableWitness : ∀ {G : SimpleGraph (Fin n)},
-    ¬ Erdos151.General.Colourable G → ∃ Q, Witness G Q
   omittedGain : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → OrderFloor G P.orderFloor →
     ∀ Q, Witness G Q → order Q < supportSize G →
@@ -574,7 +667,7 @@ theorem facts {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
       have := each Q w
       omega
     · omega
-  obtain ⟨Q, w⟩ := a.noncolourableWitness b.bad
+  obtain ⟨Q, w⟩ := noncolourable_iff_witness.mp b.bad
   have size : P.supportFloor ≤ supportSize G :=
     Nat.le_trans a.supportFloor_le_orderFloor
       (Nat.le_trans (fl Q w) (Witness.order_le_supportSize w))
@@ -734,6 +827,8 @@ exactly the row inequality consumed by `ContactFloorFuelCertificate`, and
 structure ContactSources (n : ℕ) (G : SimpleGraph (Fin n))
     (r : Fin n → ℕ) where
   active : Fin n → Prop
+  /-- The contact-row support is the union of all witness supports. -/
+  active_eq : active = Erdos151.GeneralLower.active G
   charge : Fin n → Fin n → ℤ
   cap : graphCap G (degreeCap n)
   active_marked_ge_eight : ∀ v : Fin n, active v → 8 ≤ graphMarkedDegree G v
@@ -747,12 +842,48 @@ structure ContactSources (n : ℕ) (G : SimpleGraph (Fin n))
     (∑ x : Fin n, (graphContactFloorSum G x + graphContactFuelSum G x)) ≤
       (contactRhs n : ℤ)
 
+namespace ContactSources
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
+
+/-- The source support agrees with the witness union. -/
+theorem active_eq_active (src : ContactSources n G r) :
+    src.active = Erdos151.GeneralLower.active G :=
+  src.active_eq
+
+/-- Membership in the source support is membership in the witness union. -/
+theorem active_iff (src : ContactSources n G r) (v : Fin n) :
+    src.active v ↔ Erdos151.GeneralLower.active G v := by
+  rw [src.active_eq]
+
+/-- Pure-excess sums agree with the witness-union support. -/
+theorem pureExcess_sum_congr (src : ContactSources n G r) :
+    (∑ v : Fin n, graphPureExcess G src.active v) =
+      ∑ v : Fin n, graphPureExcess G (Erdos151.GeneralLower.active G) v := by
+  apply Finset.sum_congr rfl
+  intro v _
+  rw [src.active_eq]
+
+/-- Contact-debt sums agree with the witness-union support. -/
+theorem contactDebt_sum_congr (src : ContactSources n G r) :
+    (∑ v : Fin n, graphContactDebtAt G src.active v) =
+      ∑ v : Fin n,
+        graphContactDebtAt G (Erdos151.GeneralLower.active G) v := by
+  apply Finset.sum_congr rfl
+  intro v _
+  rw [src.active_eq]
+
+end ContactSources
+
 /-- Any existing graph contact construction datum supplies a
 `ContactSources` package. -/
 noncomputable def ContactSources.ofConstruction {n : ℕ}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
-    (data : GraphContactConstruction G) : ContactSources n G r where
+    (data : GraphContactConstruction G)
+    (hactive : data.active = Erdos151.GeneralLower.active G) :
+    ContactSources n G r where
   active := data.active
+  active_eq := hactive
   charge := data.charge
   cap := data.cap
   active_marked_ge_eight := data.active_marked_ge_eight
@@ -760,11 +891,14 @@ noncomputable def ContactSources.ofConstruction {n : ℕ}
   charge_antisymm := data.charge_antisymm
   total_budget := data.total_budget
 
-/-- The separated residual package also supplies `ContactSources`. -/
+/-- The separated residual package also supplies `ContactSources` when its
+support agrees with the witness union. -/
 noncomputable def ContactSources.ofResiduals {n : ℕ}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
-    (data : GraphContactResiduals G) : ContactSources n G r :=
-  ContactSources.ofConstruction data.toConstruction
+    (data : GraphContactResiduals G)
+    (hactive : data.active = Erdos151.GeneralLower.active G) :
+    ContactSources n G r :=
+  ContactSources.ofConstruction data.toConstruction hactive
 
 /-- General contact inputs for a link assignment `L`: the link retention
 condition is paired with the completed-graph contact-row sources. -/
@@ -786,15 +920,18 @@ noncomputable def ContactInputs.toContactFloorFuelCertificate {n : ℕ}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r}
     (h4 : G.CliqueFree 4) (inp : ContactInputs L) :
     ContactFloorFuelCertificate G where
-  active := inp.active
+  active := Erdos151.GeneralLower.active G
   degree_le_cap := fun v => graphDegree_le_of_cap h4 inp.cap v
-  active_marked_ge_eight := inp.active_marked_ge_eight
+  active_marked_ge_eight := fun v hv =>
+    inp.active_marked_ge_eight v (by rwa [inp.active_eq])
   charge := inp.charge
   floor := graphContactFloorSum G
   fuel := graphContactFuelSum G
   floor_le_contactFloorSum := fun _ => le_rfl
   fuel_le_contactFuelSum := fun _ => le_rfl
-  local_price := inp.local_price
+  local_price := fun x => by
+    have h := inp.local_price x
+    rwa [inp.active_eq] at h
   charge_antisymm := inp.charge_antisymm
   total_budget := inp.total_budget
 
@@ -813,22 +950,25 @@ theorem contact_inputs_inequality {n : ℕ} {G : SimpleGraph (Fin n)}
     {r : Fin n → ℕ} {L : Links G r} (ret : Retained L)
     (src : ContactSources n G r) :
     (contactCoeffX n : ℤ) *
-        (∑ v : Fin n, graphPureExcess G src.active v) +
+        (∑ v : Fin n, graphPureExcess G (Erdos151.GeneralLower.active G) v) +
       (contactCoeffD n : ℤ) *
-        (∑ v : Fin n, graphContactDebtAt G src.active v) ≤
+        (∑ v : Fin n,
+          graphContactDebtAt G (Erdos151.GeneralLower.active G) v) ≤
       (contactRhs n : ℤ) := by
   have h := contact_inequality_of_floor_fuel G hn h4
     ((contact_inputs h4 done ret src).toContactFloorFuelCertificate h4)
   simpa only [contact_inputs, ContactInputs.toContactFloorFuelCertificate] using h
 
 /-- Exact order-67 specialization of the contact-inputs estimate when
-`H 67 = 14`. -/
+`H 67 = 14`, on the witness-union support. -/
 theorem contact_inputs_inequality_at_67 (hH : Erdos151.H 67 = 14)
     {G : SimpleGraph (Fin 67)}
     (h4 : G.CliqueFree 4) (done : Complete G) {r : Fin 67 → ℕ} {L : Links G r}
     (ret : Retained L) (src : ContactSources 67 G r) :
-    26 * (∑ v : Fin 67, graphPureExcess G src.active v) +
-      17 * (∑ v : Fin 67, graphContactDebtAt G src.active v) ≤ 2856 := by
+    26 * (∑ v : Fin 67,
+        graphPureExcess G (Erdos151.GeneralLower.active G) v) +
+      17 * (∑ v : Fin 67,
+        graphContactDebtAt G (Erdos151.GeneralLower.active G) v) ≤ 2856 := by
   have h := contact_inputs_inequality (G := G) (by decide) h4 done ret src
   have hC := Erdos151.GeneralContactEstimates.safeSetCap_at_67 hH
   simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
@@ -853,16 +993,18 @@ def AllowanceBound (n : ℕ) (k : ℕ) (g : ℤ) : Prop :=
         Erdos151.GeneralAllowance.widthScale n *
           (Erdos151.GeneralAllowance.deletionDepthBase n + 8 * (k : ℤ)) +
         7 * g -
-        (if k ≤ 9 then Erdos151.GeneralAllowance.cutoffHigh n
+        (if k < Erdos151.GeneralAllowance.maxDeletionDepth n then Erdos151.GeneralAllowance.cutoffHigh n
           else Erdos151.GeneralAllowance.cutoffLow n)
 
 /-- The proved parametric allowance bound, re-exported with its conclusion
 packaged as `AllowanceBound`. -/
-theorem allowanceBound (n : ℕ) (hn : 67 ≤ n) (k : ℕ) (g : ℤ)
+theorem allowanceBound (n : ℕ) (hn : 67 ≤ n)
+    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n)
+    (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt n) :
     AllowanceBound n k g :=
-  Erdos151.GeneralAllowance.allowance_bound n hn k g hk lo hi
+  Erdos151.GeneralAllowance.allowance_bound n hn hC k g hk lo hi
 
 /-- A completed link assignment together with the retained data and the
 completed-graph contact sources.  This is the general counterpart of the
@@ -885,11 +1027,14 @@ structure StageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
   contact : ContactInputs L
   contact_estimate : ∀ (_hn : 67 ≤ n),
     (contactCoeffX n : ℤ) *
-        (∑ v : Fin n, graphPureExcess G contact.active v) +
+        (∑ v : Fin n, graphPureExcess G (Erdos151.GeneralLower.active G) v) +
       (contactCoeffD n : ℤ) *
-        (∑ v : Fin n, graphContactDebtAt G contact.active v) ≤
+        (∑ v : Fin n,
+          graphContactDebtAt G (Erdos151.GeneralLower.active G) v) ≤
       (contactRhs n : ℤ)
-  allowance_estimate : ∀ (_hn : 67 ≤ n) (k : ℕ) (g : ℤ),
+  allowance_estimate : ∀ (_hn : 67 ≤ n),
+    (_hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n) →
+    ∀ (k : ℕ) (g : ℤ),
     k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n → 0 ≤ g →
     g ≤ Erdos151.GeneralAllowance.maxDebt n → AllowanceBound n k g
 
@@ -904,8 +1049,8 @@ noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams
   contact := contact_inputs f.free done ret src
   contact_estimate := fun hn =>
     contact_inputs_inequality hn f.free done ret src
-  allowance_estimate := fun hn k g hk lo hi =>
-    allowanceBound n hn k g hk lo hi
+  allowance_estimate := fun hn hC k g hk lo hi =>
+    allowanceBound n hn hC k g hk lo hi
 
 /-- Parametric reduced endpoint.
 

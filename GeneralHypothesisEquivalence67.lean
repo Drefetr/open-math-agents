@@ -99,14 +99,16 @@ structure Corresponds (inputs : Inputs 67) where
 /-- Translate an order-67 hypothesis triple, together with the generalized
 local, lower, and late-region obligation packages not encoded by the order-67
 master structures, into a general `Inputs 67` value. -/
-def toInputs (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
+noncomputable def toInputs (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
     (local28General : Erdos151.GeneralLocal28.Local28 67)
     (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
       local28)
     (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (localPrices : Erdos151.GeneralLocal.LocalPriceTests 67)
     (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
     Inputs 67 where
   «local» := Erdos151.GeneralLocal.ofMasterLocal catalogues localObligations
+    localPrices
   lower := ofMasterLower lower endpoint
   local28 := local28General
   highCount := highCountHypothesis67
@@ -119,13 +121,15 @@ def toInputsCorresponds (catalogues : Local) (lower : Lower)
     (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
       local28)
     (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (localPrices : Erdos151.GeneralLocal.LocalPriceTests 67)
     (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
     Corresponds (toInputs catalogues lower local28 local28General h28
-      localObligations endpoint) where
+      localObligations localPrices endpoint) where
   catalogues := catalogues
   lower := lower
   local28 := local28
-  localEq := Erdos151.GeneralLocal.toMasterLocal_ofMasterLocal catalogues localObligations
+  localEq := Erdos151.GeneralLocal.toMasterLocal_ofMasterLocal catalogues
+    localObligations localPrices
   lowerEq := toMasterLower_ofMasterLower lower endpoint
   local28Eq := h28
   highCountEq := rfl
@@ -151,7 +155,8 @@ derived exclusion agreement is recorded in `Corresponds`, so both directions
 are discharged without `sorry`. -/
 theorem toInputs_rightInverse (inputs : Inputs 67) (corr : Corresponds inputs) :
     toInputs corr.catalogues corr.lower corr.local28 inputs.local28
-      corr.local28Eq inputs.«local».density inputs.lower.toEndpoints = inputs := by
+      corr.local28Eq inputs.«local».density inputs.«local».prices
+      inputs.lower.toEndpoints = inputs := by
   cases inputs with
   | mk locn low l28 high =>
     rcases corr with
@@ -171,9 +176,10 @@ theorem fromInputs_leftInverse (catalogues : Local) (lower : Lower)
     (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
       local28)
     (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (localPrices : Erdos151.GeneralLocal.LocalPriceTests 67)
     (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67) :
     (toInputsCorresponds catalogues lower local28 local28General h28
-      localObligations endpoint).catalogues = catalogues := by
+      localObligations localPrices endpoint).catalogues = catalogues := by
   rfl
 
 /-- `general_of_upper 67` with the translated inputs has the same conclusion as
@@ -184,11 +190,12 @@ theorem general_of_upper_67_same_as_master67
     (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
       local28)
     (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (localPrices : Erdos151.GeneralLocal.LocalPriceTests 67)
     (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     Erdos151.GeneralSpecialization67.general_of_upper_67
         (toInputs catalogues lower local28 local28General h28
-          localObligations endpoint) G h4 =
+          localObligations localPrices endpoint) G h4 =
       Erdos151.Order67.Master.master67 catalogues lower local28 G h4 := by
   exact proof_irrel _ _
 
@@ -204,11 +211,12 @@ example (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
     (h28 : Erdos151.GeneralLocal28.toMasterLocal28 local28General catalogues =
       local28)
     (localObligations : Erdos151.GeneralLocal.Obligations 67)
+    (localPrices : Erdos151.GeneralLocal.LocalPriceTests 67)
     (endpoint : Erdos151.GeneralLower.Endpoints Erdos151.GeneralLower.factsParams67)
     (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 :=
   Erdos151.GeneralSpecialization67.general_of_upper_67
     (toInputs catalogues lower local28 local28General h28
-      localObligations endpoint) G h4
+      localObligations localPrices endpoint) G h4
 
 end Erdos151.GeneralHypothesisEquivalence67

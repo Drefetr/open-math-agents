@@ -33,10 +33,13 @@ theorem high_degree_threshold_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralContactEstimates.highDegreeThreshold
   omega
 
-/-- The recurrence base order specializes to the order-67 small base `13`. -/
-theorem recurrence_baseOrder_at_67 :
+/-- The recurrence base order specializes to the order-67 small base `13`
+when `H 67 = 14`. -/
+theorem recurrence_baseOrder_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralRecurrence.baseOrder 67 = 13 := by
-  decide
+  unfold Erdos151.GeneralRecurrence.baseOrder
+    Erdos151.GeneralContactEstimates.safeSetCap
+  omega
 
 /-- The recurrence high-count threshold specializes to `33` when
 `H 67 = 14`. -/
@@ -47,8 +50,9 @@ theorem recurrence_highCountThreshold_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralContactEstimates.safeSetCap
   omega
 
-/-- The allowance constants specialize to the order-67 values. -/
-theorem allowance_constants_at_67 :
+/-- The allowance constants specialize to the order-67 values when
+`H 67 = 14`. -/
+theorem allowance_constants_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralAllowance.activeBase 67 = 27 ∧
       Erdos151.GeneralAllowance.denominatorOffset 67 = 28 ∧
       Erdos151.GeneralAllowance.slackIncrement 67 = 13 ∧
@@ -61,32 +65,32 @@ theorem allowance_constants_at_67 :
       Erdos151.GeneralAllowance.cutoffHigh 67 = 107 ∧
       Erdos151.GeneralAllowance.cutoffLow 67 = 57 ∧
       Erdos151.GeneralAllowance.deletionDepthBase 67 = 18 := by
-  exact Erdos151.GeneralAllowance.allowance_constants_at_67
+  exact Erdos151.GeneralAllowance.allowance_constants_at_67 hH
 
 /-- The active order is `27`. -/
-theorem active_order_at_67 :
-    Erdos151.GeneralAllowance.activeBase 67 = 27 := by
-  decide
+theorem active_order_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralAllowance.activeBase 67 = 27 :=
+  (Erdos151.GeneralAllowance.allowance_constants_at_67 hH).1
 
 /-- The slack increment is `13`. -/
-theorem slack_increment_at_67 :
-    Erdos151.GeneralAllowance.slackIncrement 67 = 13 := by
-  decide
+theorem slack_increment_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralAllowance.slackIncrement 67 = 13 :=
+  (Erdos151.GeneralAllowance.allowance_constants_at_67 hH).2.2.1
 
 /-- The base active order is `27`. -/
-theorem base_active_order_at_67 :
-    Erdos151.GeneralAllowance.activeBase 67 = 27 := by
-  decide
+theorem base_active_order_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralAllowance.activeBase 67 = 27 :=
+  (Erdos151.GeneralAllowance.allowance_constants_at_67 hH).1
 
 /-- The high debt cutoff is `107`. -/
-theorem cutoff_high_at_67 :
-    Erdos151.GeneralAllowance.cutoffHigh 67 = 107 := by
-  decide
+theorem cutoff_high_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralAllowance.cutoffHigh 67 = 107 :=
+  (Erdos151.GeneralAllowance.allowance_constants_at_67 hH).2.2.2.2.2.2.2.2.2.1
 
 /-- The low debt cutoff is `57`. -/
-theorem cutoff_low_at_67 :
-    Erdos151.GeneralAllowance.cutoffLow 67 = 57 := by
-  decide
+theorem cutoff_low_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralAllowance.cutoffLow 67 = 57 :=
+  (Erdos151.GeneralAllowance.allowance_constants_at_67 hH).2.2.2.2.2.2.2.2.2.2.1
 
 /-- The contact coefficients are `26`, `17`, and `2856` when `H 67 = 14`. -/
 theorem contact_coefficients_at_67 (hH : Erdos151.H 67 = 14) :
@@ -105,8 +109,10 @@ theorem width_base_at_67 (hH : Erdos151.H 67 = 14) :
 theorem core_bounds_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralContactEstimates.highCountThreshold 67 - 8 = 25 ∧
       Erdos151.GeneralContactEstimates.highCountThreshold 67 + 6 = 39 ∧
-      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 := by
-  refine ⟨?_, ?_, ?_⟩
+      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 ∧
+      Erdos151.GeneralContactEstimates.individualWitnessFloor 67 = 28 ∧
+      Erdos151.GeneralLocal28.lateFloorOrder 67 = 28 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · unfold Erdos151.GeneralContactEstimates.highCountThreshold
       Erdos151.GeneralContactEstimates.safeSetCap
     omega
@@ -114,6 +120,8 @@ theorem core_bounds_at_67 (hH : Erdos151.H 67 = 14) :
       Erdos151.GeneralContactEstimates.safeSetCap
     omega
   · rfl
+  · exact Erdos151.GeneralContactEstimates.individualWitnessFloor_at_67 hH
+  · exact Erdos151.GeneralLocal28.lateFloorOrder_at_67 hH
 
 /-- Instantiation of the conditional general theorem at `n = 67`. -/
 theorem general67

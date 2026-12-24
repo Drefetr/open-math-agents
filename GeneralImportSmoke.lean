@@ -128,14 +128,15 @@ example (l : Erdos151.GeneralLower.Lower 67)
 
 example (a : Erdos151.GeneralLocal.Local 67) :
     Erdos151.GeneralLocal.ofMasterLocal
-        (Erdos151.GeneralLocal.toMasterLocal a) a.density = a :=
+        (Erdos151.GeneralLocal.toMasterLocal a) a.toDensity a.prices = a :=
   Erdos151.GeneralLocal.ofMasterLocal_toMasterLocal a
 
 example (a : Erdos151.Order67.Master.Local)
-    (d : Erdos151.GeneralLocal.Obligations 67) :
+    (d : Erdos151.GeneralLocal.Obligations 67)
+    (price : Erdos151.GeneralLocal.LocalPriceTests 67) :
     Erdos151.GeneralLocal.toMasterLocal
-        (Erdos151.GeneralLocal.ofMasterLocal a d) = a :=
-  Erdos151.GeneralLocal.toMasterLocal_ofMasterLocal a d
+        (Erdos151.GeneralLocal.ofMasterLocal a d price) = a :=
+  Erdos151.GeneralLocal.toMasterLocal_ofMasterLocal a d price
 
 example (o : Erdos151.GeneralLocal28.Obligations 67)
     (family : ∀ a : Erdos151.Order67.Master.Local,
@@ -181,9 +182,499 @@ example {G Q : SimpleGraph (Fin 67)}
     18 ≤ Erdos151.GeneralLower.exc Q :=
   Erdos151.GeneralLocal.pathFloor_at_67 fl rank w small
 
+example {n : Nat} (G : SimpleGraph (Fin n)) :
+    Erdos151.GeneralLower.order (Erdos151.GeneralLower.J G) =
+      Erdos151.GeneralLower.supportSize G :=
+  Erdos151.GeneralLocal.order_J G
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (strict : ∀ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q →
+      (Erdos151.GeneralLower.order Q : Int) < 2 * Erdos151.GeneralLower.exc Q) :
+    ∀ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q →
+      14 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual14 fl strict
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (strict : (Erdos151.GeneralLower.supportSize G : Int) <
+      2 * Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G)) :
+    18 ≤ Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.atLeast18 h4 fl rank w strict
+
+example {G Q : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (strict : (Erdos151.GeneralLower.supportSize G : Int) <
+      2 * Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G)) :
+    18 ≤ Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.atLeast18_at_67 h4 fl rank w strict
+
+example {G : SimpleGraph (Fin 67)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (strict : ∀ Q : SimpleGraph (Fin 67), Erdos151.GeneralLower.Witness G Q →
+      (Erdos151.GeneralLower.order Q : Int) < 2 * Erdos151.GeneralLower.exc Q) :
+    ∀ Q : SimpleGraph (Fin 67), Erdos151.GeneralLower.Witness G Q →
+      14 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual14_at_67 fl strict
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (large : Erdos151.GeneralLocal.LargeTests G)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    18 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual18 fl rank large w
+
+example {G Q : SimpleGraph (Fin 67)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (large : Erdos151.GeneralLocal.LargeTests G)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    18 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual18_at_67 fl rank large w
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (tests : Erdos151.GeneralLocal.PriceTests Q) :
+    760 * (Erdos151.GeneralLower.order Q : Int) ≤
+      1524 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.weakPrice w tests
+
+example {G Q : SimpleGraph (Fin 67)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (tests : Erdos151.GeneralLocal.PriceTests Q) :
+    760 * (Erdos151.GeneralLower.order Q : Int) ≤
+      1524 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.weakPrice_at_67 w tests
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (tests : Erdos151.GeneralLocal.PriceTests Q)
+    (small : Erdos151.GeneralLower.order Q ≤ 37) :
+    (Erdos151.GeneralLower.order Q : Int) <
+      2 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual w tests small
+
+example {G Q : SimpleGraph (Fin 67)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (tests : Erdos151.GeneralLocal.PriceTests Q)
+    (small : Erdos151.GeneralLower.order Q ≤ 37) :
+    (Erdos151.GeneralLower.order Q : Int) <
+      2 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual_at_67 w tests small
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37)
+    (tests : Erdos151.GeneralLocal.LocalTests G) :
+    Erdos151.GeneralLocal.Strict G :=
+  Erdos151.GeneralLocal.strict small tests
+
+example {G : SimpleGraph (Fin 67)}
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37)
+    (tests : Erdos151.GeneralLocal.LocalTests G) :
+    Erdos151.GeneralLocal.Strict G :=
+  Erdos151.GeneralLocal.strict_at_67 small tests
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (proper : Erdos151.GeneralLower.order Q <
+      Erdos151.GeneralLower.supportSize G)
+    (gain : Erdos151.GeneralLocal.ProperGain G) :
+    Erdos151.GeneralLower.exc Q + 8 ≤
+      Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.proper_gain w proper gain
+
+example {G Q : SimpleGraph (Fin 67)}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (proper : Erdos151.GeneralLower.order Q <
+      Erdos151.GeneralLower.supportSize G)
+    (gain : Erdos151.GeneralLocal.ProperGain G) :
+    Erdos151.GeneralLower.exc Q + 8 ≤
+      Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.proper_gain_at_67 w proper gain
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37)
+    (tests : Erdos151.GeneralLocal.LocalTests G) :
+    ∀ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q →
+      14 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual14_of_localTests fl small tests
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37)
+    (tests : Erdos151.GeneralLocal.LocalTests G)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    18 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.individual18_of_localTests fl rank small tests w
+
+example {n : Nat} {G : SimpleGraph (Fin n)} {P : Erdos151.GeneralLower.FactsParams n}
+    (a : Erdos151.GeneralLower.Local P)
+    (free : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (fl : Erdos151.GeneralLower.OrderFloor G P.orderFloor) :
+    Erdos151.GeneralLocal.ProperGain G :=
+  Erdos151.GeneralLocal.properGain_of_local a free cap fl
+
 example : Erdos151.GeneralLocal.Obligations 67 =
     Erdos151.GeneralLower.Local Erdos151.GeneralLower.factsParams67 :=
   Erdos151.GeneralLocal.obligations_at_67
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (cat : Erdos151.GeneralLocal.PathRankCatalogue n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n)) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  Erdos151.GeneralLocal.pathRank cat h4 cap
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (cat : Erdos151.GeneralLocal.PathRankCatalogue n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n)) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  Erdos151.GeneralLocal.rank cat h4 cap
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (big : 31 < Erdos151.GeneralLower.order Q) :
+    18 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.largeFloor price h4 cap w big
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (proper : Erdos151.GeneralLower.order Q <
+      Erdos151.GeneralLower.supportSize G) :
+    Erdos151.GeneralLower.exc Q + 8 ≤
+      Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.omittedGain price h4 cap fl w proper
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (bad : ¬ Erdos151.General.Colourable G)
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37) :
+    (Erdos151.GeneralLower.supportSize G : Int) <
+      2 * Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.transfer price h4 cap bad fl small
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (cat : Erdos151.GeneralLocal.RoomCatalogue n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (hhi : Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.roomFloor cat h4 cap hhi
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (cat : Erdos151.GeneralLocal.RoomCatalogue n)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (hhi : Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.fixedFloor cat h4 cap hhi
+
+example {G : SimpleGraph (Fin 67)}
+    (cat : Erdos151.GeneralLocal.PathRankCatalogue 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67)) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  Erdos151.GeneralLocal.pathRank_at_67 cat h4 cap
+
+example {G : SimpleGraph (Fin 67)}
+    (cat : Erdos151.GeneralLocal.PathRankCatalogue 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67)) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  Erdos151.GeneralLocal.rank_at_67 cat h4 cap
+
+example {G Q : SimpleGraph (Fin 67)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (big : 31 < Erdos151.GeneralLower.order Q) :
+    18 ≤ Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.largeFloor_at_67 price h4 cap w big
+
+example {G Q : SimpleGraph (Fin 67)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (proper : Erdos151.GeneralLower.order Q <
+      Erdos151.GeneralLower.supportSize G) :
+    Erdos151.GeneralLower.exc Q + 8 ≤
+      Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.omittedGain_at_67 price h4 cap fl w proper
+
+example {G : SimpleGraph (Fin 67)}
+    (price : Erdos151.GeneralLocal.LocalPriceTests 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (bad : ¬ Erdos151.General.Colourable G)
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37) :
+    (Erdos151.GeneralLower.supportSize G : Int) <
+      2 * Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) :=
+  Erdos151.GeneralLocal.transfer_at_67 price h4 cap bad fl small
+
+example {G : SimpleGraph (Fin 67)}
+    (cat : Erdos151.GeneralLocal.RoomCatalogue 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (hhi : Erdos151.GeneralContactEstimates.highCountThreshold 67 - 7 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.roomFloor_at_67 cat h4 cap hhi
+
+example {G : SimpleGraph (Fin 67)}
+    (cat : Erdos151.GeneralLocal.RoomCatalogue 67)
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (hhi : Erdos151.GeneralContactEstimates.highCountThreshold 67 - 7 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.fixedFloor_at_67 cat h4 cap hhi
+
+/- ### Graph-level contact data and derived catalogues -/
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (rank : ∀ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q →
+      26 ≤ Erdos151.GeneralLower.order Q →
+        Erdos151.GeneralLower.order Q ≤ 31 →
+        Erdos151.GeneralLower.exc Q ≤ 18 →
+      64 * (Erdos151.GeneralLower.order Q : Int) ≤
+        102 * Erdos151.GeneralLower.exc Q) :
+    Erdos151.GeneralLocal.PathRankContact n G :=
+  Erdos151.GeneralLocal.PathRankContact.ofRank h4 cap rank
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (c : Erdos151.GeneralLocal.PathRankContact n G) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  c.toRankBound
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
+    (floor : Erdos151.GeneralLower.OrderFloor G 27) :
+    Erdos151.GeneralLocal.RoomContact n G :=
+  Erdos151.GeneralLocal.RoomContact.ofFloor h4 floor
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (c : Erdos151.GeneralLocal.RoomContact n G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  c.toOrderFloor
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (c : Erdos151.GeneralLocal.PathRankContact n G)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (lo : 26 ≤ Erdos151.GeneralLower.order Q)
+    (hi : Erdos151.GeneralLower.order Q ≤ 31)
+    (he : Erdos151.GeneralLower.exc Q ≤ 18) :
+    64 * (Erdos151.GeneralLower.order Q : Int) ≤
+      102 * Erdos151.GeneralLower.exc Q :=
+  c.rank Q w lo hi he
+
+example {n : Nat} {Q : SimpleGraph (Fin n)} {co ec : Nat}
+    (p : Erdos151.GeneralLocal.PathRankPriceData n Q co ec) :
+    (co : Int) * Erdos151.GeneralLower.order Q ≤
+      (ec : Int) * Erdos151.GeneralLower.exc Q :=
+  p.rankBound
+
+example {n : Nat} {Q : SimpleGraph (Fin n)} {co ec : Nat}
+    (c : Erdos151.GeneralLocal.PathRankChargeContact n Q co ec) :
+    (co : Int) * Erdos151.GeneralLower.order Q ≤
+      (ec : Int) * Erdos151.GeneralLower.exc Q :=
+  c.rankBound
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap n))
+    (contact : ∀ Q : SimpleGraph (Fin n),
+      Erdos151.GeneralLower.Witness G Q →
+      26 ≤ Erdos151.GeneralLower.order Q →
+      Erdos151.GeneralLower.order Q ≤ 31 →
+      Erdos151.GeneralLower.exc Q ≤ 18 →
+      Erdos151.GeneralLocal.PathRankChargeContact n Q 64 102) :
+    Erdos151.GeneralLocal.PathRankContact n G :=
+  Erdos151.GeneralLocal.PathRankContact.ofContact h4 cap contact
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (c : Erdos151.GeneralLocal.RoomContact n G)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    27 ≤ Erdos151.GeneralLower.order Q :=
+  c.floor Q w
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
+    (data : Erdos151.GeneralLocal.RoomFloorContact n G) :
+    Erdos151.GeneralLocal.RoomContact n G :=
+  Erdos151.GeneralLocal.RoomContact.ofContact h4 data
+
+noncomputable example {n : Nat} {G : SimpleGraph (Fin n)}
+    (floor : Erdos151.GeneralLower.OrderFloor G 27) :
+    Erdos151.GeneralLocal.RoomFloorContact n G :=
+  Erdos151.GeneralLocal.RoomFloorContact.ofFloor floor
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (data : Erdos151.GeneralLocal.RoomFloorContact n G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.RoomFloorContact.floor data
+
+example {n : Nat} {Q : SimpleGraph (Fin n)}
+    (rank : 3 * Erdos151.GeneralLower.twice Q ≤
+      Erdos151.GeneralLocal.roomSixT Q)
+    (cert : Erdos151.GeneralLocal.RoomScoreContact n Q) : False :=
+  Erdos151.GeneralLocal.roomScore_contradiction rank cert
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (data : Erdos151.GeneralLocal.RoomFloorContact n G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.roomFloor_of_contact data
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (contact : Erdos151.GeneralLocal.PathRankContact n G)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (lo : 26 ≤ Erdos151.GeneralLower.order Q)
+    (hi : Erdos151.GeneralLower.order Q ≤ 31)
+    (he : Erdos151.GeneralLower.exc Q ≤ 18) :
+    64 * (Erdos151.GeneralLower.order Q : Int) ≤
+      102 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.pathRankInequality contact w lo hi he
+
+example {G Q : SimpleGraph (Fin 67)}
+    (contact : Erdos151.GeneralLocal.PathRankContact 67 G)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (lo : 26 ≤ Erdos151.GeneralLower.order Q)
+    (hi : Erdos151.GeneralLower.order Q ≤ 31)
+    (he : Erdos151.GeneralLower.exc Q ≤ 18) :
+    64 * (Erdos151.GeneralLower.order Q : Int) ≤
+      102 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.pathRankInequality_at_67 contact w lo hi he
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (contact : Erdos151.GeneralLocal.RoomContact n G)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    27 ≤ Erdos151.GeneralLower.order Q :=
+  Erdos151.GeneralLocal.roomFloorInequality contact w
+
+example {n : Nat}
+    (data : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+      Erdos151.GeneralContactEstimates.graphCap G
+        (Erdos151.GeneralContactEstimates.degreeCap n) →
+      Erdos151.GeneralLocal.PathRankContact n G) :
+    Erdos151.GeneralLocal.PathRankCatalogue n :=
+  Erdos151.GeneralLocal.PathRankCatalogue.ofGraphContacts data
+
+example {n : Nat}
+    (data : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+      Erdos151.GeneralContactEstimates.graphCap G
+        (Erdos151.GeneralContactEstimates.degreeCap n) →
+      Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
+        Erdos151.GeneralContactEstimates.graphHighCount G →
+      Erdos151.GeneralLocal.RoomContact n G) :
+    Erdos151.GeneralLocal.RoomCatalogue n :=
+  Erdos151.GeneralLocal.RoomCatalogue.ofGraphContacts data
+
+example {n : Nat} (a : Erdos151.GeneralLocal.Local n) :
+    Erdos151.GeneralLocal.PathRankCatalogue n :=
+  a.pathCertificate
+
+example {n : Nat} (a : Erdos151.GeneralLocal.Local n) :
+    Erdos151.GeneralLocal.RoomCatalogue n :=
+  a.roomCertificate
+
+noncomputable example {n : Nat}
+    (pc : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+      Erdos151.GeneralContactEstimates.graphCap G
+        (Erdos151.GeneralContactEstimates.degreeCap n) →
+      Erdos151.GeneralLocal.PathRankContact n G)
+    (rc : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+      Erdos151.GeneralContactEstimates.graphCap G
+        (Erdos151.GeneralContactEstimates.degreeCap n) →
+      Erdos151.GeneralContactEstimates.highCountThreshold n - 7 ≤
+        Erdos151.GeneralContactEstimates.graphHighCount G →
+      Erdos151.GeneralLocal.RoomContact n G)
+    (prices : Erdos151.GeneralLocal.LocalPriceTests n)
+    (o67 : n = 67 → Erdos151.Order67.Master.Local) :
+    Erdos151.GeneralLocal.Local n :=
+  Erdos151.GeneralLocal.Local.ofGraphContacts pc rc prices o67
+
+example (hH : Erdos151.H 67 = 14)
+    (a : Erdos151.Order67.Master.Local) :
+    Erdos151.GeneralLocal.PathRankCatalogue 67 :=
+  Erdos151.GeneralLocal.pathRankCatalogue_at_67 hH a
+
+example (hH : Erdos151.H 67 = 14)
+    (a : Erdos151.Order67.Master.Local) :
+    Erdos151.GeneralLocal.RoomCatalogue 67 :=
+  Erdos151.GeneralLocal.roomCatalogue_at_67 hH a
+
+noncomputable example (hH : Erdos151.H 67 = 14)
+    (a : Erdos151.Order67.Master.Local)
+    (price : Erdos151.GeneralLocal.LocalPriceTests 67) :
+    Erdos151.GeneralLocal.Local 67 :=
+  Erdos151.GeneralLocal.local_at_67_ofMaster hH a price
+
+example (hH : Erdos151.H 67 = 14)
+    (a : Erdos151.Order67.Master.Local)
+    {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67)) :
+    Erdos151.GeneralLower.RankBound G 26 31 18 64 102 :=
+  Erdos151.GeneralLocal.pathRank_at_67
+    (Erdos151.GeneralLocal.pathRankCatalogue_at_67 hH a) h4 cap
+
+example (hH : Erdos151.H 67 = 14)
+    (a : Erdos151.Order67.Master.Local)
+    {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (hhi : Erdos151.GeneralContactEstimates.highCountThreshold 67 - 7 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 27 :=
+  Erdos151.GeneralLocal.roomFloor_at_67
+    (Erdos151.GeneralLocal.roomCatalogue_at_67 hH a) h4 cap hhi
 
 /- ### Cap-corrected debt, width incidence, and crossing-mark smoke tests -/
 
@@ -243,7 +734,9 @@ example {n : Nat} (G : SimpleGraph (Fin n)) (h4 : G.CliqueFree 4)
 example (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralContactEstimates.highCountThreshold 67 - 8 = 25 ∧
       Erdos151.GeneralContactEstimates.highCountThreshold 67 + 6 = 39 ∧
-      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 :=
+      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 ∧
+      Erdos151.GeneralContactEstimates.individualWitnessFloor 67 = 28 ∧
+      Erdos151.GeneralLocal28.lateFloorOrder 67 = 28 :=
   Erdos151.GeneralSpecialization67.core_bounds_at_67 hH
 
 example (options : Erdos151.General.Inputs 67) :
@@ -256,12 +749,36 @@ example {n : Nat} {P : Erdos151.GeneralLower.FactsParams n}
     (sd : Erdos151.GeneralLower.StageData (P := P) L) (hn : 67 ≤ n) :
     (Erdos151.GeneralContactEstimates.contactCoeffX n : ℤ) *
         (∑ v : Fin n,
-          Erdos151.GeneralContactEstimates.graphPureExcess G sd.contact.active v) +
+          Erdos151.GeneralContactEstimates.graphPureExcess G
+            (Erdos151.GeneralLower.active G) v) +
       (Erdos151.GeneralContactEstimates.contactCoeffD n : ℤ) *
         (∑ v : Fin n,
-          Erdos151.GeneralContactEstimates.graphContactDebtAt G sd.contact.active v) ≤
+          Erdos151.GeneralContactEstimates.graphContactDebtAt G
+            (Erdos151.GeneralLower.active G) v) ≤
       (Erdos151.GeneralContactEstimates.contactRhs n : ℤ) :=
   Erdos151.GeneralNoObstruction.core_stage_contact_estimate sd hn
+
+example {n : Nat} {G : SimpleGraph (Fin n)} {r : Fin n → Nat}
+    (src : Erdos151.GeneralLower.ContactSources n G r) :
+    src.active = Erdos151.GeneralLower.active G :=
+  src.active_eq
+
+example (_hH : Erdos151.H 67 = 14)
+    (l : Erdos151.GeneralLocal28.Local28 67)
+    {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap 67))
+    (stop : Erdos151.GeneralLower.NoSigning G)
+    (done : Erdos151.GeneralLower.Complete G)
+    (bad : ¬ Erdos151.General.Colourable G)
+    (hge : Erdos151.GeneralContactEstimates.highCountThreshold 67 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G)
+    (hw : ∃ Q : SimpleGraph (Fin 67),
+      Erdos151.GeneralLower.Witness G Q) :
+    Erdos151.GeneralContactEstimates.graphHighCount G ≤
+      Erdos151.GeneralContactEstimates.highCountThreshold 67 + 6 :=
+  l.toObligations.upper h4 cap stop done bad hge hw
 
 example (hH : Erdos151.H 67 = 14) (X D : ℤ) :
     ((contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
@@ -274,3 +791,467 @@ example (hH : Erdos151.H 67 = 14) (X D : ℤ)
     (contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
       (contactRhs 67 : ℤ) :=
   contact_inequality_at_67 hH X D h
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (gain : Erdos151.GeneralLocal.ProperGain G)
+    (low : Erdos151.GeneralLocal.Individual14 G)
+    (e : Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ≤ 20)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    Erdos151.GeneralLower.order Q = Erdos151.GeneralLower.supportSize G :=
+  Erdos151.GeneralLocal.span fl gain low e Q w
+
+example {G Q : SimpleGraph (Fin 67)}
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (gain : Erdos151.GeneralLocal.ProperGain G)
+    (low : Erdos151.GeneralLocal.Individual14 G)
+    (e : Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ≤ 20)
+    (w : Erdos151.GeneralLower.Witness G Q) :
+    Erdos151.GeneralLower.order Q = Erdos151.GeneralLower.supportSize G :=
+  Erdos151.GeneralLocal.span_at_67 fl gain low e Q w
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)} {Y : Fin n → Prop}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (s : Erdos151.GeneralLocal.Supported Q Y) :
+    Erdos151.GeneralLocal.Sub Q (Erdos151.GeneralLocal.liveJ G Y) :=
+  Erdos151.GeneralLocal.liveInside w s
+
+example {G Q : SimpleGraph (Fin 67)} {Y : Fin 67 → Prop}
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (s : Erdos151.GeneralLocal.Supported Q Y) :
+    Erdos151.GeneralLocal.Sub Q (Erdos151.GeneralLocal.liveJ G Y) :=
+  Erdos151.GeneralLocal.liveInside_at_67 w s
+
+example {n : Nat} {G Q : SimpleGraph (Fin n)} {Y : Fin n → Prop}
+    (h4 : G.CliqueFree 4)
+    (fl : Erdos151.GeneralLower.OrderFloor G 24)
+    (small : Erdos151.GeneralContactEstimates.gcount
+      (Erdos151.GeneralLocal.live G Y) ≤ 37)
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (s : Erdos151.GeneralLocal.Supported Q Y) :
+    ((Erdos151.GeneralContactEstimates.gcount
+        (Erdos151.GeneralLocal.live G Y) ≤
+        Erdos151.GeneralLower.order Q) ∧
+      Erdos151.GeneralLower.exc Q ≤
+        Erdos151.GeneralLower.exc (Erdos151.GeneralLocal.liveJ G Y)) ∨
+    (24 ≤ Erdos151.GeneralLower.order Q ∧
+      Erdos151.GeneralLower.exc Q + 8 ≤
+        Erdos151.GeneralLower.exc (Erdos151.GeneralLocal.liveJ G Y)) :=
+  Erdos151.GeneralLocal.liveAlternatives h4 Y fl small w s
+
+example {H Q R : SimpleGraph (Fin 67)}
+    (floor : Erdos151.GeneralLocal.MinEight H)
+    (q : Erdos151.GeneralLocal.Sub Q H)
+    (r : Erdos151.GeneralLocal.Sub R H) :
+    Erdos151.GeneralLocal.mass R
+        (Erdos151.GeneralLocal.support Q)
+        (Erdos151.GeneralLocal.complement
+          (Erdos151.GeneralLocal.support Q)) ≤
+      Erdos151.GeneralLower.exc H - Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.crossingCharge_at_67 floor q r
+
+example {Q : SimpleGraph (Fin 67)} (a : Erdos151.GeneralLocal.Arrows Q)
+    (k : Q.CliqueFree 4) (x : Fin 67)
+    (hx : Erdos151.GeneralLocal.support Q x) :
+    ∃ S : Fin 67 → Prop, Erdos151.GeneralLocal.Ring a x S :=
+  Erdos151.GeneralLocal.ring_at_67 a k x hx
+
+example {Q : SimpleGraph (Fin 67)}
+    (obs : Erdos151.GeneralLocal.OrientationAtEquality Q)
+    (m : Erdos151.GeneralLower.Minimal Q)
+    (eq : Erdos151.GeneralLocal.triangles Q =
+      Erdos151.GeneralLocal.edges Q) :
+    Nonempty (Erdos151.GeneralLocal.Arrows Q) :=
+  Erdos151.GeneralLocal.orientation_at_67 obs m eq
+
+example {Q : SimpleGraph (Fin 67)} {a : Erdos151.GeneralLocal.Arrows Q}
+    {x y j : Fin 67} {S B : Fin 67 → Prop}
+    (r : Erdos151.GeneralLocal.Ring a x S) (hy : S y) (hj : S j)
+    (fj : a.f x j = y) (bj : B j) :
+    Erdos151.GeneralLocal.Shade a x y B (a.f x y) false :=
+  Erdos151.GeneralLocal.shade_next_at_67 r hy hj fj bj
+
+example {Q : SimpleGraph (Fin 67)} {a : Erdos151.GeneralLocal.Arrows Q}
+    {x y z : Fin 67} {S : Fin 67 → Prop}
+    (h : Erdos151.GeneralLocal.Feeds a x S y z) :
+    Q.Adj x z ∧ ¬ S z :=
+  Erdos151.GeneralLocal.Feeds.pos_at_67 h
+
+example {G Q : SimpleGraph (Fin 67)}
+    (t : Erdos151.GeneralLocal.Tables) (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.degreeCap 67))
+    (w : Erdos151.GeneralLower.Witness G Q)
+    (small : Erdos151.GeneralLower.order Q ≤ 37) :
+    760 * (Erdos151.GeneralLower.order Q : Int) ≤
+        1524 * Erdos151.GeneralLower.exc Q ∧
+      (Erdos151.GeneralLower.order Q : Int) <
+        2 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.Tables.density_at_67 t h4 cap w small
+
+example {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (fl : Erdos151.GeneralLower.OrderFloor G 27)
+    (small : Erdos151.GeneralLower.supportSize G ≤ 37)
+    (t : Erdos151.GeneralLocal.Tables)
+    (rank : Erdos151.GeneralLower.RankBound G 26 31 18 64 102)
+    (gain : Erdos151.GeneralLocal.ProperGain G)
+    (bad : ¬ Erdos151.General.Colourable G) :
+    (Erdos151.GeneralLower.supportSize G : Int) <
+        2 * Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ∧
+      18 ≤ Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ∧
+      (Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ≤ 20 →
+        (∀ Q : SimpleGraph (Fin 67), Erdos151.GeneralLower.Witness G Q →
+          Erdos151.GeneralLower.order Q =
+            Erdos151.GeneralLower.supportSize G) ∧
+        (∀ x : Fin 67, Erdos151.GeneralLower.active G x →
+          Erdos151.GeneralLower.GraphColourable
+            (Erdos151.GeneralLocal.inherited G (fun y => y ≠ x)))) ∧
+      (Erdos151.GeneralLower.exc (Erdos151.GeneralLower.J G) ≤ 18 →
+        Erdos151.GeneralLower.supportSize G ≤ 28 ∨
+          32 ≤ Erdos151.GeneralLower.supportSize G) :=
+  Erdos151.GeneralLocal.original_at_67 h4 fl small t rank gain bad
+
+/- ### Generic witness-existence, cut, and ring-count discharges -/
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q :=
+  Erdos151.GeneralLower.noncolourable_iff_witness.mp bad
+
+example {n : Nat} {G : SimpleGraph (Fin n)}
+    (w : ∃ Q : SimpleGraph (Fin n), Erdos151.GeneralLower.Witness G Q) :
+    ¬ Erdos151.General.Colourable G :=
+  Erdos151.GeneralLower.noncolourable_iff_witness.mpr w
+
+example {n : Nat} {G : SimpleGraph (Fin n)} {S : Fin n → Prop}
+    (bad : ¬ Erdos151.GeneralLower.GraphColourable
+      (Erdos151.GeneralLocal.inherited G S)) :
+    ∃ Q : SimpleGraph (Fin n),
+      Erdos151.GeneralLower.Witness G Q ∧
+        Erdos151.GeneralLocal.Supported Q S :=
+  Erdos151.GeneralLocal.noncolourable_inherited_iff.mp bad
+
+example {G : SimpleGraph (Fin 67)} :
+    ¬ Erdos151.General.Colourable G ↔
+      ∃ Q : SimpleGraph (Fin 67), Erdos151.GeneralLower.Witness G Q :=
+  Erdos151.GeneralLower.noncolourable_iff_witness_at_67
+
+example {G : SimpleGraph (Fin 67)} {S : Fin 67 → Prop} :
+    ¬ Erdos151.GeneralLower.GraphColourable
+        (Erdos151.GeneralLocal.inherited G S) ↔
+      ∃ Q : SimpleGraph (Fin 67),
+        Erdos151.GeneralLower.Witness G Q ∧
+          Erdos151.GeneralLocal.Supported Q S :=
+  Erdos151.GeneralLocal.noncolourable_inherited_iff_at_67
+
+example (G : SimpleGraph (Fin 67)) :
+    Erdos151.GeneralLocal.InheritedWitness G :=
+  Erdos151.GeneralLocal.inheritedWitness_all_at_67 G
+
+example (G : SimpleGraph (Fin 67)) :
+    Erdos151.GeneralLocal.WitnessExistence G :=
+  Erdos151.GeneralLocal.witnessExistence_all_at_67 G
+
+example {n : Nat} {G : SimpleGraph (Fin n)} :
+    Erdos151.GeneralLocal.InheritedWitness G :=
+  Erdos151.GeneralLocal.inheritedWitness_all G
+
+example {n : Nat} {G : SimpleGraph (Fin n)} :
+    Erdos151.GeneralLocal.WitnessExistence G :=
+  Erdos151.GeneralLocal.witnessExistence_all G
+
+example {n : Nat} {G : SimpleGraph (Fin n)} (h4 : G.CliqueFree 4) :
+    Erdos151.GeneralLocal.CutEight G :=
+  Erdos151.GeneralLocal.cutEight_all h4
+
+example {G R : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4) (w : Erdos151.GeneralLower.Witness G R)
+    (S : Fin 67 → Prop)
+    (a : ∃ x : Fin 67, Erdos151.GeneralLocal.support R x ∧ S x)
+    (b : ∃ x : Fin 67, Erdos151.GeneralLocal.support R x ∧ ¬ S x) :
+    8 ≤ Erdos151.GeneralLocal.mass R S
+      (Erdos151.GeneralLocal.complement S) :=
+  Erdos151.GeneralLocal.cutEight_free_at_67 h4 w S a b
+
+example {Q : SimpleGraph (Fin 67)} :
+    Erdos151.GeneralLocal.RingCountBound Q :=
+  Erdos151.GeneralLocal.ringCountBound_all_at_67
+
+example {Q : SimpleGraph (Fin 67)} (a : Erdos151.GeneralLocal.Arrows Q)
+    (h4 : Q.CliqueFree 4) (eight : Erdos151.GeneralLocal.MinEight Q)
+    (hi : ∀ x : Fin 67, Erdos151.GeneralLocal.support Q x →
+      Erdos151.GeneralContactEstimates.graphDegree Q x ≤ 9)
+    (both : ∀ (x y : Fin 67) (S T : Fin 67 → Prop),
+      Erdos151.GeneralLocal.Ring a x S → Erdos151.GeneralLocal.Ring a y T →
+      S y → T x →
+        Erdos151.GeneralLocal.Paid a x S y ∨
+          Erdos151.GeneralLocal.Paid a y T x) :
+    2 * (Erdos151.GeneralLower.order Q : Int) ≤
+      3 * Erdos151.GeneralLower.exc Q :=
+  Erdos151.GeneralLocal.ring_count_at_67 a h4 eight hi both
+
+/- ### Late-region (`Local28`) parametric smoke tests -/
+
+example (n : Nat) : Erdos151.GeneralLocal28.LateLedger n :=
+  Erdos151.GeneralLocal28.lateLedger_all n
+
+example (n : Nat) : Erdos151.GeneralLocal28.LateCensus n :=
+  Erdos151.GeneralLocal28.lateCensus_all n
+
+example (n : Nat) : Erdos151.GeneralLocal28.LatePairs n :=
+  Erdos151.GeneralLocal28.latePairs_all n
+
+example (n : Nat) (hf : Erdos151.GeneralLocal28.LateFloor n) :
+    Erdos151.GeneralLocal28.Obligations n :=
+  Erdos151.GeneralLocal28.obligationsOfFloor hf
+
+example {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap 67)) :
+    Erdos151.GeneralLower.supportSize G +
+      Erdos151.GeneralContactEstimates.graphHighCount G ≤ 67 :=
+  Erdos151.GeneralLocal28.latePairs_at_67 h4 cap
+
+example (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralLocal28.lateRegionSize 67 = 14 ∧
+      Erdos151.GeneralLocal28.lateRegionCap 67 = 7 ∧
+      Erdos151.GeneralLocal28.lateDeepCap 67 = 8 ∧
+      Erdos151.GeneralLocal28.lateLinkMax 67 = 12 ∧
+      Erdos151.GeneralLocal28.lateScoreLimit 67 = 28 :=
+  ⟨Erdos151.GeneralLocal28.lateRegionSize_at_67 hH,
+    Erdos151.GeneralLocal28.lateRegionCap_at_67 hH,
+    Erdos151.GeneralLocal28.lateDeepCap_at_67 hH,
+    Erdos151.GeneralLocal28.lateLinkMax_at_67 hH,
+    Erdos151.GeneralLocal28.lateScoreLimit_at_67 hH⟩
+
+example {n : Nat} {S T : Fin n → Prop} (sub : ∀ x, T x → S x) :
+    Erdos151.GeneralContactEstimates.gcount
+        (Erdos151.GeneralLocal28.lateDiff S T) +
+      Erdos151.GeneralContactEstimates.gcount T =
+    Erdos151.GeneralContactEstimates.gcount S :=
+  Erdos151.GeneralLocal28.lateDiff_split sub
+
+example {n : Nat} {Z : Fin n → Prop} {v : Fin n} (hv : Z v) :
+    Erdos151.GeneralContactEstimates.gcount
+        (Erdos151.GeneralLocal28.lateErase Z v) + 1 =
+      Erdos151.GeneralContactEstimates.gcount Z :=
+  Erdos151.GeneralLocal28.lateErase_count hv
+
+example {G : SimpleGraph (Fin 67)} {Z W : Fin 67 → Prop}
+    (sub : ∀ x, Z x → W x) :
+    Erdos151.GeneralLocal28.lateBareEdges G Z ≤
+      Erdos151.GeneralLocal28.lateBareEdges G W :=
+  Erdos151.GeneralLocal28.lateBareEdges_mono_at_67 sub
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop} {v : Fin 67}
+    (f : ¬ Erdos151.GeneralLocal28.LateBareFree G
+      (Erdos151.GeneralLocal28.lateErase Z v)) :
+    ∃ i j, Erdos151.GeneralLocal28.LateJointlyBare G Z i j ∧
+      i ≠ v ∧ j ≠ v :=
+  Erdos151.GeneralLocal28.lateAfter_at_67 f
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
+    (few : Erdos151.GeneralLocal28.lateBareEdges G Z ≤ 2)
+    (nc : ∀ i, Z i → ¬ Erdos151.GeneralLocal28.LateBareFree G
+      (Erdos151.GeneralLocal28.lateErase Z i)) :
+    Erdos151.GeneralLocal28.LateMatching G Z :=
+  Erdos151.GeneralLocal28.lateMatching_at_67 few nc
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
+    {x y z w : Fin 67}
+    (d : Erdos151.GeneralContactEstimates.gcount Z =
+      Erdos151.GeneralLocal28.lateRegionSize 67 + 1)
+    (l : Erdos151.GeneralLocal28.lateBareEdges G Z ≤ 2)
+    (c : Erdos151.GeneralLocal28.LateRegionSafeCap G Z
+      (Erdos151.GeneralLocal28.lateRegionCap 67))
+    (e : Erdos151.GeneralLocal28.LateJointlyBare G Z x y)
+    (f : Erdos151.GeneralLocal28.LateJointlyBare G Z z w)
+    (zx : z ≠ x) (wx : w ≠ x) :
+    Erdos151.GeneralLocal28.LateProjection G Z x z :=
+  Erdos151.GeneralLocal28.lateProject_at_67 d l c e f zx wx
+
+example (n : Nat) (h : Erdos151.GeneralLocal28.LateLedgerTests n)
+    {d : Nat} (lo : Erdos151.GeneralLocal28.lateLinkMin ≤ d)
+    (hi : d ≤ Erdos151.GeneralLocal28.lateLinkMax n)
+    (r : List Erdos151.GeneralLocal28.LateTicket) :
+    Erdos151.GeneralLocal28.lateLocalOK h.rows h.coveredPred d r :=
+  Erdos151.GeneralLocal28.LateLedgerTests.local h lo hi r
+
+example (n : Nat) (h : Erdos151.GeneralLocal28.LateLedgerTests n)
+    {d : Nat} (lo : Erdos151.GeneralLocal28.lateLinkMin ≤ d)
+    (hi : d ≤ Erdos151.GeneralLocal28.lateLinkMax n)
+    (r : List Erdos151.GeneralLocal28.LateTicket)
+    (hs : Erdos151.GeneralLocal28.lateSmallOK h.rows.small d r)
+    (h1 : Erdos151.GeneralLocal28.latePass h.rows.one d r)
+    (h2 : Erdos151.GeneralLocal28.latePass h.rows.two d r)
+    (h3 : Erdos151.GeneralLocal28.latePass h.rows.three d r) :
+    h.coveredPred d r :=
+  Erdos151.GeneralLocal28.LateLedgerTests.covered h lo hi r hs h1 h2 h3
+
+example (c : Erdos151.GeneralLocal28.LateCensusData 67) :
+    ∀ {G : SimpleGraph (Fin 67)},
+      Erdos151.GeneralLocal28.LateFourteen 67 G :=
+  fun {_} => Erdos151.GeneralLocal28.LateCensusData.fourteen_at_67 c
+
+example (c : Erdos151.GeneralLocal28.LateCensusData 67)
+    (p : Erdos151.GeneralLocal28.LatePairCensus 67) :
+    ∀ {G : SimpleGraph (Fin 67)},
+      Erdos151.GeneralLocal28.LateRegionCaps 67 G :=
+  fun {_} => Erdos151.GeneralLocal28.fromTests_at_67 c p
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
+    (h : Erdos151.GeneralLocal28.LateFifteen 67 G)
+    (h4 : G.CliqueFree 4)
+    (free : Erdos151.GeneralLocal28.LateBareFree G Z)
+    (cap : Erdos151.GeneralLocal28.LateRegionSafeCap G Z
+      (Erdos151.GeneralLocal28.lateRegionCap 67)) :
+    Erdos151.GeneralContactEstimates.gcount Z ≤
+      Erdos151.GeneralLocal28.lateRegionSize 67 :=
+  Erdos151.GeneralLocal28.LateFifteen.missing_at_67 h h4 free cap
+
+example (hH : Erdos151.H 67 = 14) {G : SimpleGraph (Fin 67)} {w : Fin 67}
+    (h : Erdos151.GeneralLocal28.LatePivotWindow 67 G w) :
+    0 < Erdos151.GeneralLocal28.lateResidual G w :=
+  Erdos151.GeneralLocal28.LatePivotWindow.residual_pos_at_67 hH h
+
+example (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralLocal28.LateLargePivots 67 :=
+  Erdos151.GeneralLocal28.lateLargePivots_at_67 hH
+
+example (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67)) (w : Fin 67) :
+    Erdos151.GeneralLocal28.LatePivotWindow 67 G w ↔
+      (Erdos151.GeneralLower.order G = 18 ∧
+          Erdos151.GeneralContactEstimates.graphDegree G w = 9 ∧
+          Erdos151.GeneralLocal28.lateResidual G w = 8) ∨
+        (Erdos151.GeneralLower.order G = 19 ∧
+          Erdos151.GeneralContactEstimates.graphDegree G w = 10 ∧
+          Erdos151.GeneralLocal28.lateResidual G w = 8) ∨
+        (Erdos151.GeneralLower.order G = 19 ∧
+          Erdos151.GeneralContactEstimates.graphDegree G w = 9 ∧
+          Erdos151.GeneralLocal28.lateResidual G w = 9) :=
+  Erdos151.GeneralLocal28.latePivotWindow_at_67 hH G w
+
+example (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67)) (h4 : G.CliqueFree 4)
+    (active : Fin 67 → Prop) :
+    Erdos151.GeneralContactEstimates.graphWidth G +
+        2 * Erdos151.GeneralContactEstimates.graphDebt G active ≤
+      1206 + Erdos151.GeneralContactEstimates.graphMarkedExcess G active +
+        2 * (∑ v : Fin 67,
+          Erdos151.GeneralContactEstimates.graphPureExcess G active v) :=
+  Erdos151.GeneralLocal28.lateWidth_bound_at_67 hH G h4 active
+
+example (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralContactEstimates.capWidthCoeff 67 = 18 ∧
+      Erdos151.GeneralContactEstimates.widthBase 67 = 1206 :=
+  ⟨Erdos151.GeneralLocal28.lateWidthCoeff_at_67 hH,
+    Erdos151.GeneralLocal28.lateWidthBase_at_67 hH⟩
+
+example (hH : Erdos151.H 67 = 14)
+    (hf : Erdos151.GeneralLocal28.LateFloor 67)
+    {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap 67))
+    (stop : Erdos151.GeneralLower.NoSigning G)
+    (done : Erdos151.GeneralLower.Complete G)
+    (bad : ¬ Erdos151.General.Colourable G)
+    (hge : Erdos151.GeneralContactEstimates.highCountThreshold 67 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G) :
+    Erdos151.GeneralLower.OrderFloor G 28 :=
+  Erdos151.GeneralLocal28.LateFloor.order_at_67 hH hf h4 cap stop done bad hge
+
+example (hH : Erdos151.H 67 = 14)
+    (hf : Erdos151.GeneralLocal28.LateFloor 67)
+    {G : SimpleGraph (Fin 67)}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap 67))
+    (stop : Erdos151.GeneralLower.NoSigning G)
+    (done : Erdos151.GeneralLower.Complete G)
+    (bad : ¬ Erdos151.General.Colourable G)
+    (hge : Erdos151.GeneralContactEstimates.highCountThreshold 67 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G)
+    (hw : ∃ Q : SimpleGraph (Fin 67),
+      Erdos151.GeneralLower.Witness G Q) :
+    Erdos151.GeneralContactEstimates.graphHighCount G ≤ 39 :=
+  Erdos151.GeneralLocal28.lateUpper_at_67 hH hf h4 cap stop done bad hge hw
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
+    (h : Erdos151.GeneralLocal28.LateBareFree G Z) :
+    Erdos151.GeneralLocal28.lateBareEdges G Z = 0 :=
+  Erdos151.GeneralLocal28.lateBareEdges_eq_zero_of_bareFree_at_67 h
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop} {x y : Fin 67}
+    (hx : Z x) (hy : Z y) (b : Erdos151.GeneralContactEstimates.graphBare G x y) :
+    Erdos151.GeneralLocal28.lateBareEdges G
+        (Erdos151.GeneralLocal28.lateErase Z x) <
+      Erdos151.GeneralLocal28.lateBareEdges G Z :=
+  Erdos151.GeneralLocal28.lateBareEdges_erase_lt_at_67 hx hy b
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop} {k : Nat}
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralLocal28.LateRegionSafeCap G Z k) (v : Fin 67) :
+    Erdos151.GeneralLocal.into G Z v ≤ k :=
+  Erdos151.GeneralLocal28.LateRegionSafeCap.position_at_67 h4 cap v
+
+example (h : Erdos151.GeneralLocal28.LateLedgerTests 67) {d : Nat}
+    (lo : Erdos151.GeneralLocal28.lateLinkMin ≤ d)
+    (hi : d ≤ Erdos151.GeneralLocal28.lateLinkMax 67)
+    (r : List Erdos151.GeneralLocal28.LateTicket)
+    (hd : d ≤ 9) :
+    Erdos151.GeneralLocal28.latePublish h.rows.small d r :=
+  h.publish_small_at_67 lo hi r hd
+
+example (h : Erdos151.GeneralLocal28.LateLedgerTests 67) {d : Nat}
+    (lo : Erdos151.GeneralLocal28.lateLinkMin ≤ d)
+    (hi : d ≤ Erdos151.GeneralLocal28.lateLinkMax 67)
+    (r : List Erdos151.GeneralLocal28.LateTicket)
+    (hs : Erdos151.GeneralLocal28.lateSmallOK h.rows.small d r) :
+    Erdos151.GeneralLocal28.latePublish h.rows.one d r :=
+  h.publish_one_at_67 lo hi r hs
+
+example (c : Erdos151.GeneralLocal28.LateCensusData 67)
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4)
+    {D : Fin 67 → Prop}
+    (hD : Erdos151.GeneralContactEstimates.gcount D =
+      Erdos151.GeneralLocal28.lateRegionSize 67)
+    (hf : Erdos151.GeneralLocal28.LateBareFree G D)
+    (hc : Erdos151.GeneralLocal28.LateRegionSafeCap G D
+      (Erdos151.GeneralLocal28.lateRegionCap 67)) :
+    ∃ R ∈ c.catalogue,
+      Nonempty (Erdos151.GeneralLocal28.LatePanel G D R) :=
+  Erdos151.GeneralLocal28.catalogue_of_census_at_67 c h4 D hD hf hc
+
+example (c : Erdos151.GeneralLocal28.LateCensusData 67)
+    {G : SimpleGraph (Fin 67)} :
+    Erdos151.GeneralLocal28.LateFifteen 67 G :=
+  Erdos151.GeneralLocal28.LateCensusData.fifteen_exclusion_at_67 c
+
+example {G : SimpleGraph (Fin 67)} {w : Fin 67}
+    (p : Erdos151.GeneralLocal28.LatePivotPlacement G w) :
+    Erdos151.GeneralLocal28.lateRegionCap 67 + 2 ≤
+      Erdos151.GeneralContactEstimates.graphDegree G w :=
+  Erdos151.GeneralLocal28.LatePivotPlacement.degree_at_67 p
+
+example (hH : Erdos151.H 67 = 14)
+    (h : Erdos151.GeneralLocal28.LateScoreBound 67)
+    {G : SimpleGraph (Fin 67)} (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap 67))
+    (stop : Erdos151.GeneralLower.NoSigning G)
+    (done : Erdos151.GeneralLower.Complete G)
+    (bad : ¬ Erdos151.General.Colourable G)
+    (hge : Erdos151.GeneralContactEstimates.highCountThreshold 67 ≤
+      Erdos151.GeneralContactEstimates.graphHighCount G)
+    (Q : SimpleGraph (Fin 67)) (w : Erdos151.GeneralLower.Witness G Q) :
+    28 ≤ Erdos151.GeneralLower.order Q :=
+  Erdos151.GeneralLocal28.LateScoreBound.order_le_at_67 hH h h4 cap stop done
+    bad hge Q w
+
+example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
+    {x y : Fin 67} (b : Erdos151.GeneralLocal28.LateJointlyBare G Z x y) :
+    Erdos151.GeneralLocal28.LateJointlyBare G Z y x :=
+  Erdos151.GeneralLocal28.lateTurn_at_67 b

@@ -18,7 +18,10 @@ colourability bridge, cap equivalence, and capped noncolourable exclusion
 interface are discharged in `GeneralColourability.lean`; `NoObstruction n` is
 derived from the structured `local`, `lower`, and `local28` inputs through the
 parametric reduction and core-reduction theorem in
-`GeneralNoObstruction.lean`.  There are no `sorry`s in this module.
+`GeneralNoObstruction.lean`.  The structured `local` input is the reduced
+`GeneralLocal.Local n` whose five former local fields are supplied by the
+parametric theorems in `GeneralLocal.lean`; there are no `sorry`s in this
+module.
 -/
 
 namespace Erdos151.GeneralIntegration
@@ -210,7 +213,9 @@ theorem exclusion_recurrence_bridge {n : ℕ}
 
 /-- Allowance bound bridge at the general threshold, re-exported next to the
 exclusion interface. -/
-theorem allowance_bound_bridge (N : ℕ) (hN : 67 ≤ N) (k : ℕ) (g : ℤ)
+theorem allowance_bound_bridge (N : ℕ) (hN : 67 ≤ N)
+    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap N)
+    (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth N)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt N) :
     7 * (Erdos151.GeneralAllowance.massConstant N -
@@ -221,9 +226,10 @@ theorem allowance_bound_bridge (N : ℕ) (hN : 67 ≤ N) (k : ℕ) (g : ℤ)
         Erdos151.GeneralAllowance.widthScale N *
           (Erdos151.GeneralAllowance.deletionDepthBase N + 8 * (k : ℤ)) +
         7 * g -
-        (if k ≤ 9 then Erdos151.GeneralAllowance.cutoffHigh N
+        (if k < Erdos151.GeneralAllowance.maxDeletionDepth N then
+            Erdos151.GeneralAllowance.cutoffHigh N
           else Erdos151.GeneralAllowance.cutoffLow N) :=
-  Erdos151.GeneralAllowance.allowance_bound N hN k g hk lo hi
+  Erdos151.GeneralAllowance.allowance_bound N hN hC k g hk lo hi
 
 /-- Re-export of the proved deletion-recurrence fact, making the base-case
     assumption `SmallOrderBase n` an explicit parameter. -/

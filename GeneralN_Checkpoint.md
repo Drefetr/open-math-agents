@@ -1152,7 +1152,7 @@
 
 - `GeneralN.lean`:
   - imports `GeneralLocal`;
-  - `Inputs n.�local�` is now `GeneralLocal.Local n`;
+  - `Inputs n.«local»` is now `GeneralLocal.Local n`;
   - `Inputs n.local28` now takes structured local data as its argument;
   - added `Inputs.local_obligations` projecting the generalized local
     obligations, and `general` now consumes both the structured local and
@@ -1625,3 +1625,923 @@ Under `H 67 = 14` (hence `C = 13`):
   `native_decide` in the general layer.
 - `order67_lean/` was not modified.
 
+
+
+## Witness-union accounting, unified late bound, and cap-derived allowance
+
+### Work item 1: Bind contact accounting to the witness union
+
+- `GeneralLower.ContactSources` now carries
+  `active_eq : active = GeneralLower.active G`, requiring its support to
+  agree with the union of all witness supports.
+- Added `ContactSources.active_eq_active`, `ContactSources.active_iff`,
+  `ContactSources.pureExcess_sum_congr`, and
+  `ContactSources.contactDebt_sum_congr`.
+- `ContactSources.ofConstruction` and `ContactSources.ofResiduals` take the
+  agreement proof explicitly.
+- `ContactInputs.toContactFloorFuelCertificate`,
+  `GeneralLower.contact_inputs_inequality`, the order-67 specialization,
+  `StageData.contact_estimate`,
+  `GeneralNoObstruction.core_stage_contact_estimate`, and the smoke tests now
+  all use the same support `GeneralLower.active G`.
+
+### Work item 2: Unify the late floor and upper bound
+
+- `GeneralContactEstimates.individualWitnessFloor N = 2 * safeSetCap N + 2`,
+  with exact order-67 value `28` under `H 67 = 14`
+  (`individualWitnessFloor_at_67`).
+- `GeneralLocal28.lateFloorOrder n = max (orderFloor + 1) (2 * C + 2)`.
+  `LateFloor.individual` recovers the individual witness floor `2C + 2`;
+  `LateFloor.shift` recovers the one-step floor needed by dispatch; at order
+  67 both are `28` (`lateFloorOrder_at_67`).
+- Removed the separate `LateUpper` field from `Obligations`.
+  `highCount_le_sub_individualFloor` proves
+  `highCount G <= n - (2C + 2)` directly from the support bound, and
+  `lateUpper_of_individualFloor` derives `highCount G <= h(n) + 6`.
+  `Obligations.upper` preserves the projection name as a derived theorem
+  taking an explicit witness.
+- `GeneralNoObstruction.coreReduced` now derives the late upper bound from
+  the unified floor and the witness supplied by
+  `Local.noncolourableWitness`; `GeneralSpecialization67.core_bounds_at_67`
+  records the `28` endpoint.
+
+### Work item 3: Correct the allowance parameters
+
+- `GeneralAllowance.lean` now derives every parameter from the actual
+  safe-set cap `C = safeSetCap N = H N - 1` and the live-deletion walk:
+  `activeBase = 2C + 1`, `denominatorOffset = 2C + 2`,
+  `baseAllowance = C - 8`, `slackIncrement = C`,
+  `maxDeletionDepth = C - 3`, `liveSupportReserve = 2C + 17`,
+  `maxDebt = (C - 8)(2C + 17)`, `massConstant = 4((C - 8)N - 1)`,
+  `deletionDepthBase = 2C - 8`, `payPerDeletion = 2(2C - 8)`,
+  `widthScale = 2 * 8`, `cutoffHigh = 4(2C + 1) - 1`,
+  `cutoffLow = 2(2C + 1) + 3`.
+- Replaced the fixed cap-13 table and tail with the cap-and-walk floor
+  `comparisonFloor N m = (C - 8) * (m + maxDeletionDepth N)` for `m < N`.
+- Replaced the fixed ten-step cutoff condition `k <= 9` by
+  `k < maxDeletionDepth N` in `AllowanceBound` and all bridges.
+- Proved the recurrence bound `allowance_upper` and the allowance inequality
+  `allowance_bound` analytically for every `N` with `13 <= safeSetCap N`.
+  The quotient in one deletion step is bounded by
+  `quotientCap N = floor(3C / 2)`, which closes the induction without a
+  finite order-67 table. Callers expose the cap condition explicitly through
+  `allowanceBound`, `StageData.allowance_estimate`, and the integration
+  bridge.
+- Updated `GeneralContactEstimates.contactCoeffX` from `2 * (N / 5)` to
+  `2 * C` (still `26` at order 67), updated obsolete `N / 5` derivative
+  lemmas to cap-monotonicity statements, and changed
+  `GeneralRecurrence.baseOrder` from `n / 5` to `safeSetCap n`.
+- All `N = 67, ..., 75` allowance specializations are retained as corollaries
+  of the uniform theorem under explicit `H N = 14` hypotheses; order-67
+  constants remain `27, 28, 13, 5, 10, 215, 1336, 36, 16, 107, 57, 18`
+  (`allowance_constants_at_67`).
+
+### Verification
+
+- Fresh clean compilation under Lean 4.33.1 of all thirteen general-layer
+  modules (`GeneralContactEstimates`, `GeneralAllowance`,
+  `GeneralRecurrence`, `GeneralColourability`, `GeneralLower`,
+  `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`, `GeneralN`,
+  `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, `GeneralImportSmoke`) from a fresh olean
+  directory succeeded.
+- Import smoke test passed via `GeneralImportSmoke.lean`, including the new
+  active-support, witness-floor, late-upper, and N=67 bound checks.
+- Axiom reports for the updated allowance, contact, late-bound, exclusion,
+  integration, specialization, and equivalence declarations depend only on
+  `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` appears.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+## Local strictness/parity sub-obligation pass
+
+### Discharged strictness/parity transfer in `GeneralLocal.lean`
+
+- Added the parametric active-support order identity
+  `GeneralLocal.order_J : order (J G) = supportSize G`.
+- Generalized `LowerDensity.fourteen` as
+  `GeneralLocal.individual14`: from the order floor `27` and strict density
+  on every witness (`order Q < 2 * exc Q`), derive `14 ≤ exc Q` using
+  `GeneralLocal.densityFloors`.
+- Generalized the `Lower33.atLeast18` / `LowerDensity.atLeast18`
+  strictness/parity transfer as `GeneralLocal.atLeast18`: under the order
+  floor `27`, the comparison rank bound `(26, 31, 18, 64, 102)`, an explicit
+  witness, and strict density on `J G`, derive `18 ≤ exc (J G)` by combining
+  `densityFloors` on `J G`, `exc_le`, `pathFloor`, and `even_exc`.
+- Added exact order-67 specializations `individual14_at_67` and
+  `atLeast18_at_67` with the same constants; the definitional equality
+  `Obligations 67 = GeneralLower.Local factsParams67` is unchanged.
+- The remaining local/census obligations stay explicit parameters; no new
+  axiom or `sorry` was introduced.
+
+### Updated smoke tests and verification
+
+- `GeneralImportSmoke.lean` now exercises `order_J`, `individual14`,
+  `atLeast18`, `individual14_at_67`, and `atLeast18_at_67`.
+- Fresh compilation under Lean 4.33.1 of `GeneralLocal.lean` and all
+  affected downstream modules (`GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`) succeeded.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom reports for the new declarations depend only on `propext`,
+  `Classical.choice`, and `Quot.sound`; no `sorryAx` appears.
+- Comment-stripped scan of the updated general modules found no executable
+  `sorry`, `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+## Local individual-witness excess-floor pass
+
+### Discharged individual-witness bound in `GeneralLocal.lean`
+
+- Inspected `order67_lean/lowerdensity/Main.lean` (`individual18`) and the
+  related strictness/density modules.
+- Added the parametric `GeneralLocal.LargeTests G` hypothesis, the analogue
+  of the upstream large-witness price-test obligation: on witnesses with
+  order at least `32` and excess at most `16`, strict density is available.
+- Added `GeneralLocal.individual18`: under the order floor `27`, the
+  comparison rank bound `(26, 31, 18, 64, 102)`, and `LargeTests G`, every
+  witness satisfies `18 ≤ exc Q`.
+  - Small witnesses (`order Q ≤ 31`) use `GeneralLocal.pathFloor`.
+  - Large witnesses use the strictness test together with
+    `GeneralLocal.densityFloors`; when the excess is already larger than
+    `16`, parity (`even_exc`) gives the same floor.
+- Added the exact order-67 specialization `individual18_at_67` with the same
+  constants `26, 31, 18, 64, 102`.
+- The proof remains conditional on `LargeTests`; no local census is assumed
+  globally and no new `sorry` or axiom was introduced.
+
+### Updated smoke tests and verification
+
+- `GeneralImportSmoke.lean` now exercises `LargeTests` through
+  `individual18` and `individual18_at_67`.
+- Fresh compilation under Lean 4.33.1 of `GeneralLocal.lean` and all
+  affected downstream modules (`GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`) succeeded.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom reports for `individual18`, `individual18_at_67`, `LargeTests`, and
+  the prior density lemmas depend only on `propext`, `Classical.choice`, and
+  `Quot.sound`; no `sorryAx` appears.
+- Comment-stripped scan of the updated general modules found no executable
+  `sorry`, `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+## Parametric strictness, individual, weak-price, and proper-gain pass
+
+### Parametric price-test interface and four density/price obligations
+
+- Inspected the order-67 sources:
+  - `order67_lean/lowerdensity/Density.lean` for `individual` and `strict`;
+  - `order67_lean/lowerdensity/Main.lean` and `lowerdensity/Prices.lean` for
+    `weakPrice`, `LocalTests`/`PriceTests`, and the `individual18` price-test
+    flow;
+  - `order67_lean/master/Lower.lean` and `master/LiveGain.lean` for the
+    `proper_gain` usage in `facts`.
+- Added the conditional price-test interface in `GeneralLocal.lean`:
+  - `GeneralLocal.PriceTests Q` records the order-67 local-price
+    consequences used by strictness: the weak numeric inequality
+    `760 * order Q ≤ 1524 * exc Q` and the small-order non-equality
+    `order Q ≠ 2 * exc Q` for `order Q ≤ 37`;
+  - `GeneralLocal.LocalTests G` requires `PriceTests` on every witness;
+  - `GeneralLocal.WeakPrice G`, `GeneralLocal.NoEquality G`,
+    `GeneralLocal.Strict G`, and `GeneralLocal.ProperGain G` expose the
+    corresponding global obligations explicitly.
+  These fields keep the unformalized general local price census conditional;
+  no global axiom or `sorry` is introduced.
+- Added the four parametric transfers in `GeneralLocal.lean`:
+  - `GeneralLocal.weakPrice`: local price tests at a witness yield the weak
+    price inequality;
+  - `GeneralLocal.individual`: at a witness of order at most `37`, the weak
+    price inequality plus the small-order non-equality yields
+    `order Q < 2 * exc Q`;
+  - `GeneralLocal.strict`: support size at most `37` plus `LocalTests G`
+    yields `Strict G` on every witness, using `individual` and
+    `Witness.order_le_supportSize`;
+  - `GeneralLocal.proper_gain`: an individual witness below the active
+    support size gains `8` on `J G` from `ProperGain G`.
+  - Added companion projections `localTests_weakPrice` and
+    `localTests_noEquality`, and `properGain_of_local` connecting
+    `GeneralLower.Local.omittedGain` to `ProperGain`.
+  - Added the integration corollaries `individual14_of_localTests` and
+    `individual18_of_localTests`, connecting the new price interface to the
+    already-parametric `individual14` and `individual18` transfers (and hence
+    to `exc_le`, `pathFloor`, `densityFloors`, `atLeast18`, and `order_J`).
+- Added exact order-67 specializations for all four:
+  - `GeneralLocal.weakPrice_at_67`;
+  - `GeneralLocal.individual_at_67`;
+  - `GeneralLocal.strict_at_67`;
+  - `GeneralLocal.proper_gain_at_67`.
+
+### Updated smoke tests
+
+- `GeneralImportSmoke.lean` now exercises `weakPrice`, `individual`,
+  `strict`, `proper_gain`, all four `_at_67` specializations,
+  `individual14_of_localTests`, `individual18_of_localTests`, and
+  `properGain_of_local`.
+
+### Verification
+
+- Compiled under Lean 4.33.1 from a fresh olean directory with the general
+  layer rebuilt from source in dependency order: all modules through
+  `GeneralImportSmoke.lean` passed.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom reports for the new declarations use only `propext`,
+  `Classical.choice`, and `Quot.sound`; no `sorryAx` appears.
+- Comment-stripped scan of the updated general modules found no executable
+  `sorry`, `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+
+## Remaining Local sub-obligations pass
+
+### Inspected order-67 sources
+
+- `order67_lean/lowerdensity/Density.lean` and `Transfer.lean` for spanning,
+  deletion, live transfer, individual-excess, and crossing transfers.
+- `order67_lean/lowerdensity/Main.lean` for `span24`, `delete24`,
+  `skipDirect`, `original`, and `Tables.*`.
+- `order67_lean/lowerdensity/Cut.lean` for `cutEight`, `crossingCharge`, and
+  `crossingGain`; `Arrows.lean`, `Ring.lean`, `Count.lean`, `Shade.lean`,
+  `FeedDefs.lean`, `Feed.lean`, `Orientation.lean`, and `Links.lean` for the
+  ring/shading/feed and table layers.
+- `order67_lean/master/Lower.lean` and `LiveGain.lean` for the `proper_gain`
+  and live-transfer usage.
+
+### New parametric infrastructure in `GeneralLocal.lean`
+
+- Graph/restriction layer:
+  - `Sub`, `graphDegree_mono`, `support`, `order_support_eq`,
+    `supportSize_eq_gcount_active`, `support_iff_degree_pos`, `Supported`,
+    `restrictGraph`, `inherited`, `sub_inherited_iff`,
+    `graphColourable_mono`, `noncolourable_inherited_of_witness`.
+  - `live`, `liveJ`, `liveOrder`, `liveInside`, `support_liveJ_iff`,
+    `terminal_iff_hit`, `colourable_compl_iff_hit`.
+  - `InheritedWitness` and `WitnessExistence` expose the remaining
+    restricted/noncolourable witness-existence obligations explicitly.
+- Ambient sums and crossing layer:
+  - `total`, `keep`, `total_congr`, `total_le`, `total_add`, `total_sub`,
+    `total_mul`, `transpose`, `total_keep`, `total_indicator`, `take_out`,
+    `weight`, `sum_weight`, `into`, `mass`, `MinEight`, `twice_mono`.
+  - `crossingCharge` is proved from `sum_weight` and vertexwise degree
+    disjointness.
+  - `CutEight` packages the explicit cut-eight obligation; `cutEight` and
+    `crossingGain` are derived conditionally on it.
+- Spanning and deletion transfers:
+  - `Individual14`, `support_eq`, `span`, `deleteActive`, `span24`,
+    `delete24`, `skipMiddle`, `skipDirect`, `transfer`, `smallExcess`.
+  - These compose the already-parametric `proper_gain`, `individual14`,
+    `individual18`, `pathFloor`, `exc_le`, and `RankBound` interfaces.
+- Live-deletion transfers:
+  - `live_degree`, `liveGain`, `liveSpan`, `deleteLive`,
+    `liveAlternatives`, `liveTransfer`, `liveWeak`.
+- Ring, shading, and feeder layer:
+  - `Arrows` with `turn`, `banStar`, `four_ne`, `next_ne`, `three_ne`, and
+    `closed_size`; `Ring`, `Ring.unique`, and `ring`.
+  - `Shade` with `pos`, `unique`, `rule`, `mono`, `paints`; `paint`,
+    `paint_root`, `paint_inv`, `paint_adj`, `paint_rule`, `on_ring`,
+    `shade_next`, and `unshaded`.
+  - `Feeds`, `Paid`, `Feeds.pos`, `Feeds.tail`, `Feeds.unique`, `paid_le`,
+    and `pay`.
+  - `ring_count` is stated conditionally from the explicit `RingCountBound`
+    oblique cut-counting obligation; `edges`, `triangles`,
+    `OrientationAtEquality`, and `orientation` provide the orientation
+    interface conditionally.
+- Main packaged results:
+  - `Tables` packages the local price-test census in its explicit `testData`
+    field; `Tables.tests`, `Tables.localTests`, `Tables.density`,
+    `Tables.live`, `Tables.original`, and `original` are proved from it
+    together with the earlier density and live-transfer lemmas.
+- Exact `N = 67` specializations were added for all listed families and for
+  the key `Arrows`, `Shade`, `Feeds`, `Ring`, `Tables`, and `original`
+  declarations.
+
+### Updated smoke tests
+
+- `GeneralImportSmoke.lean` now exercises `span`, `span_at_67`, `liveInside`,
+  `liveInside_at_67`, `liveAlternatives`, `crossingCharge_at_67`,
+  `ring_at_67`, `orientation_at_67`, `shade_next_at_67`,
+  `Feeds.pos_at_67`, `Tables.density_at_67`, and `original_at_67`.
+
+### Verification
+
+- Compiled under Lean 4.33.1 from the fresh olean directory
+  `.local/general-local-price-olean`: `GeneralLocal`, `GeneralLocal28`,
+  `GeneralNoObstruction`, `GeneralN`, `GeneralIntegration`,
+  `GeneralSpecialization67`, `GeneralHypothesisEquivalence67`, and
+  `GeneralImportSmoke` all passed without errors or warnings in the new code.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom reports for the new parametric declarations and their order-67
+  specializations use only `propext`, `Classical.choice`, and `Quot.sound`;
+  no `sorryAx` appears.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+## Complete `Local28` late-region parameterisation pass
+
+### Inspected order-67 sources
+
+- `order67_lean/master/LateLedger.lean`, `LateFinal.lean`, `LatePass.lean`,
+  `LateLimits.lean`, `LateGuards.lean`, `LateTicket.lean`, `LateJoint.lean`,
+  `LateBare.lean` for the score-ledger and link-audit layer;
+- `order67_lean/master/LateRegion.lean`, `LateRegionTests.lean`,
+  `LateCaps.lean`, `LateCores.lean`, `LateSaturate.lean`, `LatePanel.lean`,
+  `LateChallenge.lean`, `LateCap.lean`, `LateMax.lean`, `LateBounds.lean` for
+  the fourteen-set census and catalogue encodings;
+- `order67_lean/master/LateMatching.lean`, `LateQuad.lean`, `LateTrial.lean`,
+  `LatePlan.lean`, `LateTree.lean` for two-bare matching and pair projections;
+- `order67_lean/master/LatePlaces.lean`, `LateInputs.lean`,
+  `LateLocal.lean`, `LateScreen.lean`, `LateUpper.lean`, `PathWindow.lean`,
+  `Local.lean` for large-pivot placement and late-window bounds;
+- `order67_lean/master/Core.lean`, `Reduced.lean`, `Endpoint.lean`,
+  `Master.lean` for the late-region consumption path
+  `chartInputs` -> `order28` -> `Local28`.
+
+### New `GeneralLocal28` parametric families
+
+All new declarations live in `GeneralLocal28.lean`; the order-67 files were
+left untouched.
+
+- **Cap-derived constants and discharged basic obligations**
+  - `lateRegionSize n = safeSetCap n + 1`,
+    `lateRegionCap n = safeSetCap n - 6`,
+    `lateDeepCap n = safeSetCap n - 5`,
+    `lateLinkMin = 8`,
+    `lateLinkMax n = safeSetCap n - 1`,
+    `lateScoreLimit n = lateFloorOrder n`.
+  - `gcount_le_card` bounds every vertex predicate count by `n`.
+  - `lateLedger_all`, `lateCensus_all`, and `latePairs_all` discharge the
+    pre-existing `LateLedger`, `LateCensus`, and `LatePairs` obligations
+    parametrically.  `latePairs_all` uses the corrected cap incidence
+    `active_not_high_of_cap` and `supportSize_add_highCount_le`.
+  - `obligationsOfFloor : LateFloor n -> Obligations n` reduces the structured
+    late-region package to the unified late floor alone; `obligationsOfFloor_at_67`
+    is the exact specialization.
+
+- **Late ledger score tests**
+  - Added `LateTicket`, `LateLimit`, `latePublish`, `lateSeen`,
+    `lateSmallOK`, `latePass`, `LateLedgerRows`, and `lateLocalOK`.
+  - Proved projections `lateLocalOK.small`, `.one`, `.two`, `.three`, and
+    `.covered`.
+  - Added `LateLedgerTests n`, whose `audit` covers the cap-derived link
+    window `lateLinkMin <= d <= lateLinkMax n` (at order 67 this is `8..12`),
+    with proofs `LateLedgerTests.local`, `.publish_small`, `.publish_one`,
+    `.publish_two`, `.publish_three`, and `.covered`.
+
+- **Late census completeness and region caps**
+  - Added graph-level region primitives `LateBareFree`, `LateNoTriangle`,
+    `LateRegionSafeCap`, `lateAdd`, `lateDiff`, `lateErase`,
+    `lateBareEdges`, with subset/count/monotonicity lemmas
+    `LateBareFree.mono`, `graphSafe_subset`, `LateRegionSafeCap.mono`,
+    `LateRegionSafeCap.ofGraphCap`, `LateRegionSafeCap.position`,
+    `lateDiff_split`, `lateAdded`, `lateErase_count`,
+    `lateErase_count_two`, `lateBareEdges_mono`,
+    `lateBareEdges_eq_zero_of_bareFree`,
+    `lateBareFree_of_bareEdges_eq_zero`, and `lateBareEdges_erase_lt`.
+  - Generalized the `Region14.missing` bound as `late_missing` and
+    `LateFifteen.missing`.
+  - Added `LateTrial`, `LatePair`, `LatePanel`, `LatePanelExcluded`,
+    `LateFifteen`, `LateFourteen`, `LateRegionCaps`, and `LateCensusData`.
+  - Proved `catalogue_of_census`, `LateCensusData.fourteen`,
+    `LateCensusData.fifteen_exclusion`, `finalCaps`, and `fromTests`.
+
+- **Late pair projections**
+  - Added `LateJointlyBare`, `LateMatching`, `lateEraseTwo`,
+    `LateProjection`, `LateDouble`, `LateDisjointCase`, and
+    `LatePairCensus`.
+  - Proved `lateAfter`, `lateMatching`, `lateTurn`, `lateProject`, and
+    `disjoint_of_census`.
+  - The two-bare matching argument and the projection size/cleanliness/cap
+    transfer are proved parametrically; the finite four-projection census
+    itself remains the explicit `LatePairCensus n` field.
+
+- **Large pivot placements**
+  - Added `lateResidual`, `LatePivotWindow`, `LatePivotPlacement`, and
+    `LateLargePivots`.
+  - The cap-derived pivot window specializes at `C = 13` to the three
+    order-67 alternatives `(18,9,8)`, `(19,10,8)`, `(19,9,9)`
+    (`latePivotWindow_at_67`).
+  - Proved `LatePivotWindow.degree` (degree at least `lateRegionCap n + 2`),
+    `LatePivotWindow.residual_pos` under `13 <= safeSetCap n`,
+    `LatePivotPlacement.degree`, `lateLargePivots_of_cap`, and the exact
+    order-67 specialization `lateLargePivots_at_67`.
+
+- **Late floor/upper and score/width transfers**
+  - Added `LateScoreBound := LateFloor`, its conversions `LateFloor.toScore`
+    and `LateScoreBound.toFloor`, and the pointwise transfer
+    `LateScoreBound.order_le` (`lateFloorOrder n <= order Q`).
+  - Added `lateWidth_bound` and `lateWidth_bound_induced` from the corrected
+    cap-based graph width-contact identity, keeping the crossing term
+    explicit in the induced form.
+  - Added exact order-67 transfers `LateFloor.order_at_67 : ... -> OrderFloor G 28`,
+    `lateUpper_at_67 : ... -> graphHighCount G <= 39`,
+    `LateScoreBound.order_le_at_67`, `lateWidth_bound_at_67`,
+    `lateWidth_bound_induced_at_67`, `lateWidthCoeff_at_67` (`18`), and
+    `lateWidthBase_at_67` (`1206`).
+
+- **Exact `N = 67` specializations**
+  - Added `_at_67` forms for all new parametric theorem families, including
+    the constant checks `lateRegionSize_at_67` (`14`),
+    `lateRegionCap_at_67` (`7`), `lateDeepCap_at_67` (`8`),
+    `lateLinkMax_at_67` (`12`), and `lateScoreLimit_at_67` (`28`), plus
+    `latePairs_at_67`, `gcount_le_card_at_67`, `lateDiff_split_at_67`,
+    `lateAdded_at_67`, `lateErase_count_at_67`, `lateErase_count_two_at_67`,
+    `lateBareEdges_mono_at_67`, `late_missing_at_67`, `lateAfter_at_67`,
+    `lateMatching_at_67`, `lateTurn_at_67`, `lateProject_at_67`,
+    `catalogue_of_census_at_67`, `LateCensusData.fourteen_at_67`,
+    `finalCaps_at_67`, `fromTests_at_67`, `LateFifteen.missing_at_67`,
+    `LatePivotWindow.degree_at_67`, `LatePivotWindow.residual_pos_at_67`,
+    `LatePivotPlacement.degree_at_67`, `obligationsOfFloor_at_67`, and the
+    ledger-test at-67 projections.
+
+### Smoke tests and verification
+
+- `GeneralImportSmoke.lean` now exercises the discharged late ledger/census/pair
+  obligations, `obligationsOfFloor`, the cap-derived at-67 constants, the
+  count/erase identities, bare-edge monotonicity and missing bound, late
+  after/matching/projection, ledger audit projections, census/catalogue/region
+  caps, large-pivot placement, width bounds, and the exact `28`/`39` late
+  floor/upper specializations.
+- Fresh compilation under Lean 4.33.1 from the olean directory
+  `.local/general-late28-olean` succeeded for `GeneralContactEstimates`,
+  `GeneralAllowance`, `GeneralRecurrence`, `GeneralColourability`,
+  `GeneralLower`, `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- `#print axioms` reports for all declarations in `GeneralLocal28` use only
+  `propext`, `Classical.choice`, and `Quot.sound` (or no axioms); no
+  `sorryAx` appears.
+- Comment-stripped scan found no executable `sorry`, `admit`, or
+  `native_decide` in the updated general modules.
+- `order67_lean/` was not modified.
+
+### Remaining genuinely open obligations
+
+- `LateFloor n` (the unified `2C + 2` late witness order floor) remains the
+  single explicit floor obligation; `LateUpper` is derived from it plus a
+  witness and the support bound.
+- The concrete finite ledgers/censuses are exposed as explicit data fields
+  (`LateLedgerTests`, `LateCensusData`, `LatePairCensus`) rather than proved
+  unconditionally for arbitrary `n`; the order-67 specializations remain
+  available through `order67Local28` and the `Master.Local28` translation
+  round trips.
+
+## Remaining Obligations Discharge Pass (Local, Lower, Local28)
+
+### Inspected order-67 sources
+
+- `order67_lean/reduction/Finite.lean` (`noncolourable_iff_witness`,
+  `exists_minimal`, ordered-pair minimisation).
+- `order67_lean/witness/Restriction.lean` (`noncolourable_inherited_iff`,
+  `surviving_iff`, `Supported`).
+- `order67_lean/witness/SmallLink.lean` (`split_of_le_seven`,
+  `extend_independent`, `move_middle`).
+- `order67_lean/lowerdensity/Cut.lean` (`cutEight`, `Crossing.join`,
+  `Crossing.extend`, `Crossing.shore`).
+- `order67_lean/lowerdensity/Double.lean`, `Arrows.lean`, `Ring.lean`,
+  `Feed.lean`, `Count.lean` (`ring_count`, `square_bound`, paid ring count).
+- `order67_lean/master/Lower.lean` and `order67_lean/lowerdensity/Main.lean`
+  (`facts`, `contact_inputs`, `pathFloor`, `skipMiddle`, and the
+  `LocalTests`/`LargeTests`/`proper_gain` transfer usage).
+- `order67_lean/master/Local.lean`, `LateLedger.lean`, `LateRegion.lean`,
+  `LateFinal.lean`, `Core.lean` for the catalogue/late-region interfaces.
+
+### Discharged witness-existence and restricted witness obligations
+
+- `GeneralLower.noncolourable_iff_witness` was proved for arbitrary ambient
+  order `n` by transporting the order-67 finite-minimisation theorem through
+  the relation presentation `toOrderGraph`/`ofOrderGraph`:
+  `¬ Colourable G ↔ ∃ Q, Witness G Q`.
+- Removed the `Local.noncolourableWitness` field from
+  `GeneralLower.Local`; `facts` and the general exclusion path now consume
+  the proved theorem directly.
+- `GeneralLocal.noncolourable_inherited_iff` was proved:
+  `¬ GraphColourable (inherited G S) ↔ ∃ Q, Witness G Q ∧ Supported Q S`.
+- Consequently `GeneralLocal.inheritedWitness_all` and
+  `GeneralLocal.witnessExistence_all` discharge `InheritedWitness G` and
+  `WitnessExistence G` unconditionally for every finite graph.
+- `terminal_iff_hit`, `colourable_compl_iff_hit`, the deletion/spanning
+  transfer family (`deleteActive`, `delete24`, `smallExcess`, `deleteLive`,
+  `liveTransfer`, `liveWeak`, `Tables.live`, `transfer`, `skipDirect`,
+  `skipMiddle`, `original`, `Tables.original`) and their order-67
+  specializations no longer take `InheritedWitness` or `WitnessExistence`
+  hypotheses; `skipMiddle` now takes non-colourability directly.
+
+### Discharged cut-eight obligation
+
+- Ported the generic finite splitting lemma
+  (`CutAux.split_of_le_seven`) and the order-67 crossing-cut argument
+  (`CutAux.conflict`, `extend`, `shore`, `join`, `cutEight_of_free`) to an
+  arbitrary `Fin n`, using `gcount` and the existing total-weight/`mass`
+  machinery.
+- Proved `GeneralLocal.cutEight_free` directly from `G.CliqueFree 4` and a
+  witness, and `GeneralLocal.cutEight_all : G.CliqueFree 4 → CutEight G`.
+- Removed the `CutEight G` hypothesis from `crossingGain`, `liveGain`,
+  `liveSpan`, `deleteLive`, `liveAlternatives`, `liveTransfer`, `liveWeak`,
+  `Tables.live`, and their exact `N = 67` specializations.
+- Added `cutEight_free_at_67`.
+
+### Discharged ring-count bound
+
+- Ported the order-67 `LowerDensity.ring_count` counting proof to
+  `GeneralLocal.ringCountBound_all`: `RingCountBound Q` holds for every
+  `Fin n` graph, using the already-parametric `Arrows`, `Ring`, `Paid`,
+  `paid_le`, `weight`, and total accounting.
+- `ring_count` and `ring_count_at_67` no longer take an explicit
+  `RingCountBound Q` witness; added `ringCountBound_all_at_67`.
+
+### Reduced structured local and late-region hypotheses
+
+- `GeneralLocal.Local n` is now a reduced structure carrying only the
+  genuinely local/price-dependent fields `rank`, `largeFloor`, `omittedGain`,
+  `transfer`, `fixedFloor`, and `order67Local`.  `Local.toDensity` /
+  `Local.density` reconstruct the full `GeneralLower.Local` record, proving
+  `supportFloor_le_orderFloor`, `pathFloor`, and `skipMiddle` from the
+  already-parametric transfers and witness existence.  The order-67
+  `toMasterLocal`/`ofMasterLocal` round trips and `Obligations 67` reduction
+  were preserved.
+- `GeneralLocal28.Local28WithParams` now carries only `floor : LateFloor n`
+  and `order67Local28`; its `toObligations` projection reconstructs
+  `ledger`, `census`, and `pairs` via the discharged `lateLedger_all`,
+  `lateCensus_all`, `latePairs_all` (`obligationsOfFloor`).  The
+  `ofMasterLocal28`/`toMasterLocal28` round-trip lemmas were preserved.
+- `GeneralNoObstruction.coreReduced` uses
+  `GeneralLower.noncolourable_iff_witness` directly instead of the removed
+  local field.
+
+### Remaining genuinely open obligations
+
+- `GeneralLower.Local` still contains the finite-catalogue/comparison fields
+  `rank`, `largeFloor`, `omittedGain`, `transfer`, `fixedFloor` (and the
+  generic `LocalWithParams P` wrapper).
+- `GeneralLower.Lower` still carries the completed-contact, endpoint, and
+  seven count-exclusion fields (`completed`, `endpoint`, `exclude*`,
+  `excludeHigh*`) and the order-67 comparison-floor interface.
+- `GeneralLocal28.Local28 n` still carries `LateFloor n`; the finite
+  `LateLedgerTests`/`LateCensusData`/`LatePairCensus` data remain explicit
+  fields where used.
+
+## Five-field parametric discharge pass
+
+### Inspected order-67 sources
+
+- `order67_lean/lower33/Lower33.lean` and `order67_lean/pathrank/` for
+  `RankBound` (`PathRank.rankBound`, `rankOfTables`, `rankOfShort`);
+- `order67_lean/lowerdensity/Density.lean` and
+  `order67_lean/lowerdensity/Main.lean` for `individual`, `individual18`,
+  `pathFloor`, and `LargeTests`;
+- `order67_lean/lowerdensity/Transfer.lean` and
+  `order67_lean/master/LiveGain.lean` for `omittedGain`, `proper_gain`,
+  `transfer`, and `original`;
+- `order67_lean/master/Room.lean` and
+  `order67_lean/master/Lower.lean` (`room26`, `order27_of_support`,
+  `fixed_facts`).
+
+### New parametric theorems in `GeneralLocal.lean`
+
+- Ported the order-67 live-deletion energy argument to arbitrary ambient order:
+  `minimal_two_triangles`, `twelve_of_witness`, `lost`, `lost_nonneg`,
+  `lost_subgraph`, `degree_restrict_add_into`, `exact_drop`, `live_all`,
+  `J_eq_liveJ_all`, `witness_eight`, `energy_contains`, `energy_erase`, and
+  `proper_gain_of_tests`.
+- Defined the residual structured inputs `LocalCatalogue n` (`pathRank`,
+  `roomFloor`) and `LocalPriceTests n` (local price tests on every capped
+  `K₄`-free host).
+- Added parametric field theorems:
+  - `rank` (and `rank_at_67`);
+  - `largeFloor` (and `largeFloor_at_67`), derived from `LocalPriceTests`,
+    `weakPrice`, and parity;
+  - `omittedGain` (and `omittedGain_at_67`), derived from `LocalPriceTests`
+    via the ported energy/live-deletion argument `proper_gain_of_tests`;
+  - `transfer` (and `transfer_at_67`), derived from `LocalPriceTests` using
+    the proved omitted gain and the parametric strictness transfer (the older
+    explicit-premise transfer is retained as `transfer_of_gain`);
+  - `fixedFloor` (and `fixedFloor_at_67`), derived from the finite room
+    catalogue input.
+- Removed all five former direct fields from `GeneralLocal.Local n`; the
+  structure now carries `catalogue : LocalCatalogue n`,
+  `prices : LocalPriceTests n`, and `order67Local`.
+- `Local.toDensity` reconstructs the full `GeneralLower.Local` record using
+  the five parametric theorems.  The order-67 translations
+  `toMasterLocal_ofMasterLocal` and `ofMasterLocal_toMasterLocal` were
+  updated; `ofMasterLocal` now takes the residual `LocalPriceTests 67` input
+  explicitly (proof-irrelevant round trip preserved).
+
+### Updated consumers and verification
+
+- Updated `GeneralHypothesisEquivalence67.lean` to thread the local price-test
+  input through `toInputs`, `toInputsCorresponds`, `toInputs_rightInverse`,
+  `fromInputs_leftInverse`, and the order-67 comparison theorems.
+- Updated `GeneralImportSmoke.lean` with smoke checks for both the general and
+  exact order-67 forms of `rank`, `largeFloor`, `omittedGain`, `transfer`, and
+  `fixedFloor`, and for the updated `ofMasterLocal` round trips.
+- Kept exact `N = 67` specializations for all five discharged fields and for
+  the existing density/price/spanning/live results.
+- Fresh Lean 4.33.1 compilation from a clean output directory succeeded for
+  `GeneralLower`, `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- `#print axioms` for all new declarations and the main general/order-67
+  endpoints report only `propext`, `Classical.choice`, and `Quot.sound`
+  (or no axioms); no `sorryAx` appears.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+
+### Remaining genuinely finite local-catalogue obligations
+
+- `LocalCatalogue.pathRank` (the path-rank comparison bound) and
+  `LocalCatalogue.roomFloor` (the small-witness room/order floor) remain
+  explicit residual hypotheses of `GeneralLocal.Local n`.  They correspond to
+  the two finite order-67 catalogue arguments (`PathRank` certificates and
+  `Room`/`room26`) that are not consequences of price tests alone.  They are
+  now isolated from the three price-derived fields, which are genuinely
+  discharged parametrically.
+
+## Parametric certificate interface pass
+
+### Order-67 source inspection
+
+- Inspected `order67_lean/pathrank/Numbering.lean` (`Census`,
+  `LocalTables`, `rankOfTables`), `pathrank/Main.lean` (`rankBound`,
+  `individual`), `pathrank/Partition.lean` (`PivotCensus`),
+  `pathrank/Core.lean`, `pathrank/SeedSlack.lean`, and
+  `order67_lean/master/PathShort.lean` (`rankOfShort`), together with
+  `order67_lean/master/PathRank22.lean`, `PathRank30.lean`, `PathSender.lean`,
+  and `order67_lean/master/Room.lean` (`room26`, `order27_of_support`).
+- The order-67 rank argument is conditional on the local path-word/pivot
+  census and local price data (`ShortTables`, `PathRank.Census`,
+  `LocalTables`); the order-67 room argument is conditional on the catalogue
+  row data `Inputs G rows` (`privateGroups`, `failure`, `survival`, `prices`)
+  and the local price tests.  Neither argument is a consequence of the two
+  scalar `PriceTests` fields alone, and their finite local census tables are
+  order-67 degree-cap data.
+
+### Parametric interface changes
+
+- Replaced `LocalCatalogue n` by the two explicit parametric certificate
+  interfaces in `GeneralLocal.lean`:
+  - `PathRankCatalogue n` with field `rank : ... -> RankBound G 26 31 18 64 102`;
+  - `RoomCatalogue n` with field `floor : ... -> OrderFloor G 27`.
+- Added parametric graph-level theorems `GeneralLocal.pathRank` and
+  `GeneralLocal.roomFloor`, with the former `rank` and `fixedFloor` retained
+  as projections through these certificates.
+- Added exact order-67 specializations `pathRank_at_67` and
+  `roomFloor_at_67`, retaining `rank_at_67` and `fixedFloor_at_67`.
+- Updated `GeneralLocal.Local n` to carry `pathCertificate` and
+  `roomCertificate` (plus `prices` and `order67Local`); `Local.toDensity`
+  now discharges its `rank` and `fixedFloor` fields through `pathRank` and
+  `roomFloor`.
+- Updated `ofMasterLocal` and `ofMasterLocal_toMasterLocal` to construct and
+  project the two certificate fields; the exact order-67 translation
+  round-trips remain definitional and `N = 67` constants are unchanged.
+- Updated `GeneralLocal.roomFloor`/`fixedFloor` consumers, documentation in
+  `GeneralNoObstruction.lean`, and all affected smoke tests in
+  `GeneralImportSmoke.lean`.
+
+### Conditional status
+
+- The two parametric interfaces `PathRankCatalogue n` and `RoomCatalogue n`
+  remain explicit, auditable residual finite inputs.  Their unconditional
+  graph-level proofs (porting the complete order-67 `PathRank` and `Room`
+  finite-catalogue arguments to arbitrary `n`) are genuinely open and are
+  kept as hypotheses rather than `sorry`/`axiom`s, so the general theorem
+  remains conditional and axiom-clean.
+
+### Verification
+
+- Fresh Lean 4.33.1 compilation succeeded for
+  `GeneralLower`, `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke` using the new
+  general oleans under `.local/general-remaining-olean`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom audit of all 692 public theorems/lemmas in the general layer reported
+  only `propext`, `Classical.choice`, and `Quot.sound` (or no axioms); no
+  `sorryAx` report occurred.
+- Executable `sorry`/`admit`/`native_decide` scan of the edited general
+  modules found none.
+- `order67_lean/` was not modified.
+
+
+
+## Graph-level path-rank and room certificate pass
+
+### Order-67 source inspection
+
+- Inspected the order-67 path-rank chain: `order67_lean/pathrank/Main.lean`
+  (`Certificates`, `rankBound`, `individual`), `Numbering.lean`
+  (`Census`, `LocalTables`, `rankOfTables`), `Rank.lean`
+  (`prescribed_rank`, `tenLocal`, `PathCore.price_bound`), `Assemble.lean`
+  (`reject_omission`), and the master path inputs `PathShort.lean`,
+  `PathRank22.lean`, `PathRank30.lean`, `PathAny.lean`, and `master/Local.lean`
+  (`Local.rank`).  There is no `order67_lean/master/PathRank.lean`; the
+  conditional reduction lives in the `pathrank/` modules and the master
+  wrappers above.
+- Inspected the order-67 room chain: `order67_lean/master/Room.lean`
+  (`room26`, `order27_of_support`), `exterior41/Transfer.lean`
+  (`Exterior41.Inputs`, `order27`), `exterior41/Selection.lean`
+  (`Room`, `exterior`), `order67_lean/review/Order67Review.lean`
+  (`Review.data`, `Early`), and `order67_lean/master/Local.lean`.
+  The order-67 path-rank and room reductions are conditional on their local
+  finite catalogues/price tests; the master rank is supplied by
+  `Master.Local.rank`, and the room route by
+  `Master.room26` together with `Exterior41.order27`.
+
+### General-layer graph-contact interfaces
+
+- Added graph-indexed contact data in `GeneralLocal.lean`:
+  - `PathRankContact n G`, recording the small-witness minimum degree,
+    ambient capped degree, and residual comparison-rank inequality on an
+    ambient graph `G`.
+  - `PathRankContact.ofRank`, which builds the datum from a capped
+    `K₄`-free graph `G` and a residual comparison estimate while discharging
+    the witness degree fields from `witnessDegree` and
+    `graphDegree_le_of_cap`; `PathRankContact.toRankBound` projects the
+    comparison bound.
+  - `RoomContact n G`, recording witness minimum degree and the fixed-host
+    order floor; `RoomContact.ofFloor` builds it from a capped `K₄`-free graph
+    and an order floor, discharging the degree field; `RoomContact.toOrderFloor`
+    projects the floor.
+- Reworked the catalogue interfaces so they are derived from graph-level
+  contact families:
+  - `PathRankCatalogue n` now stores
+    `contact : ∀ {G}, G.CliqueFree 4 → graphCap G (degreeCap n) →
+    PathRankContact n G`; `PathRankCatalogue.rank` projects the rank bound.
+    Constructors: `PathRankCatalogue.ofGraphContacts` and
+    `PathRankCatalogue.ofRank`.
+  - `RoomCatalogue n` now stores the corresponding high-count-window family of
+    `RoomContact n G`; `RoomCatalogue.floor` projects the floor.
+    Constructors: `RoomCatalogue.ofGraphContacts` and
+    `RoomCatalogue.ofFloor`.
+- Updated `Local n` to carry graph-level `pathContact` and `roomContact`
+  families instead of raw catalogue fields.  Added derived projections
+  `Local.pathCertificate` and `Local.roomCertificate`, and the constructor
+  `Local.ofGraphContacts`.  `Local.toDensity`, `pathRank`, `roomFloor`,
+  `fixedFloor`, and all exact `N = 67` specializations remain available; the
+  `ofMasterLocal`/`ofMasterLocal_toMasterLocal` round trip is preserved.
+
+### Order-67 graph-level certificate discharge
+
+- Added transport lemmas across the `SimpleGraph`/`Reduction.Graph`
+  presentation boundary at `n = 67`:
+  `gcount_eq_reduction_count_67`, `order_eq_exterior_order_67`,
+  `graphDegree_eq_reduction_degree_67`, `twice_eq_exterior_twice_67`,
+  `exc_eq_lower33_exc_67`, `witness_to_reduction_67`,
+  `graphSafe_iff_reductionSafe_67`, `cap13_to_reduction_cap_67`,
+  `k4free_to_reduction_67`, `graphBareDegree_eq_reduction_67`,
+  `graphHighCount_eq_reduction_67`, and `highCountThreshold_at_67`.
+- Constructed the graph-level contact families at order 67 from an order-67
+  `Master.Local` catalogue under `H 67 = 14`:
+  - `pathRankContact_at_67` uses `Master.Local.rank`;
+  - `roomContact_at_67` uses `Review.data`, `Master.room26`, and
+    `Exterior41.order27`;
+  - `pathRankCatalogue_at_67` and `roomCatalogue_at_67` wrap these into the
+    derived catalogue interfaces;
+  - `local_at_67_ofMaster` assembles a complete `Local 67` from those
+    graph-level contacts, local price tests, and the order-67 catalogue, with
+    definitional certificate equalities
+    `local_at_67_ofMaster_pathCertificate` and
+    `local_at_67_ofMaster_roomCertificate`.
+- Thus at `N = 67` the two former catalogue inputs are discharged at the graph
+  level from `Master.Local` and `H 67 = 14`, rather than assumed as independent
+  certificates.  For arbitrary `n`, the graph-contact degree/order fields are
+  discharged from graph and witness invariants, while the local residual
+  comparison `PathRankContact.rank` and room floor `RoomContact.floor` remain
+  explicit graph-level obligations (the full port of the finite order-67
+  path-rank and room catalogues to arbitrary `n` is genuinely open); no
+  `sorry` or axiom is introduced.
+
+### Verification
+
+- Recompiled under Lean 4.33.1 with the updated general layer in
+  `.local/general-cat-olean`:
+  `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`, `GeneralN`,
+  `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`.
+- The import smoke test `GeneralImportSmoke.lean` includes checks for
+  `PathRankContact.ofRank`/`toRankBound`, `RoomContact.ofFloor`/`toOrderFloor`,
+  the graph-contact catalogue constructors and projections, `Local` derived
+  certificates, `Local.ofGraphContacts`, and the order-67 constructed
+  `PathRankCatalogue`/`RoomCatalogue`/`Local` endpoints.
+- Axiom reports for all new declarations and for `pathRank_at_67`,
+  `roomFloor_at_67`, `fixedFloor_at_67`, `ofMasterLocal_toMasterLocal`, and
+  `Erdos151.General.general` use only `propext`, `Classical.choice`, and
+  `Quot.sound`; no `sorryAx` occurs.
+- No executable `sorry`, `admit`, or `native_decide` was added to the edited
+  modules.
+- `order67_lean/` was not modified.
+
+## Parametric path-rank inequality and room-floor discharge pass
+
+### Inspected order-67 sources
+
+- `order67_lean/pathrank/Main.lean`, `Rank.lean`, `Core.lean`,
+  `Endpoints.lean`, `Assemble.lean` (the order-67 path-rank proof; there is no
+  `order67_lean/master/PathRank.lean`, the master interfaces are
+  `master/PathRank22.lean`, `PathRank30.lean`, `Local.lean`, and
+  `master/PathShort.lean`).
+- `order67_lean/master/Room.lean`, `order67_lean/exterior41/Scores.lean`,
+  `exterior41/Selection.lean`, `exterior41/Triangles.lean`, and
+  `integration/Room30.lean` for the room floor and the score contradiction.
+- `order67_lean/lower33/Lower33.lean` and
+  `order67_lean/lowerdensity/Density.lean` for the `RankBound` / order-floor
+  consumption path.
+
+### Parametric path-rank contact-prices
+
+- Added early ambient sum/weight primitives in `GeneralLocal.lean`
+  (`contactTotal`, `contactKeep`, `contactSupport`, `contactWeight`,
+  `contactRestrict`) so the path-rank/room contact structures can be stated
+  before the module's later ambient-infrastructure section, together with
+  their basic sum, weight, indicator, and transpose lemmas.
+- Added the vertex-indexed path-rank price data:
+  - `contactNeighbours`, the weighted incident-contact sum;
+  - `total_contactNeighbours_eq_zero`, proving cancellation of an
+    antisymmetric pair charge (`charge v w + charge w v = 0`) in total, the
+    parametric form of `PathRank.Endpoints.cancel`;
+  - `PathRankPriceData n Q co ec` with a vertex-indexed net, zero total net,
+    and local endpoint bounds
+    `co * keep (support v) 1 - ec * weight v ≤ net v`;
+  - `PathRankPriceData.rankBound` proving
+    `co * order Q ≤ ec * exc Q` by summing the local bounds (the parametric
+    form of `PathRank.Endpoints.endpoints`);
+  - `PathRankPriceData.ofRank` constructing a price datum from an existing
+    rank inequality by placing the scalar slack on one vertex;
+  - `PathRankChargeContact n Q co ec` in antisymmetric pair-charge form and
+    `PathRankChargeContact.toPriceData` / `.rankBound`, recovering the
+    `PathRank.tax` contact-price formulation.
+- Reworked `PathRankContact n G`:
+  - its former residual field `rank` is gone as a field;
+  - it now carries `priceContact : Nonempty (...)` over small witnesses;
+  - `PathRankContact.rank` and `.toRankBound` are now theorems derived from
+    the contact prices;
+  - added `PathRankContact.ofContact` (ambient graph, cap, and pair-charge
+    contact data) alongside the compatible `PathRankContact.ofRank`.
+- Added `PathRankCatalogue.ofContact` and exact graph-level names
+  `pathRankInequality` and `pathRankInequality_at_67` (the latter with the
+  exact order-67 constants `26, 31, 18, 64, 102`).
+
+### Parametric room-floor score contact data
+
+- Added the parametric port of the order-67 `Exterior41.Scores` layer:
+  - `roomScoreA = 7426554`, `roomScoreC = 27834010`;
+  - `RoomOffers`, `RoomReciprocal`, `roomPrice`, `roomAdjustment`,
+    `roomLinkPairs`, `roomSixT`, `roomScore`;
+  - `roomReversePrice`, `roomAdjustment_nonneg`, and `roomAggregate`;
+  - `RoomScoreContact` packaging the row catalogue predicate, its nonpositive
+    score check, reciprocal offers, vertex coverage, and positive order;
+  - `roomScore_zero_isolate` and `roomScore_contradiction`, the generic
+    parametric form of `Exterior41.score_contradiction`.
+- Added `RoomFloorContact n G`, packaging:
+  - `score : ∀ Q, Witness G Q → order Q ≤ 26 → RoomScoreContact n Q`;
+  - `rank : ∀ Q, Witness G Q → order Q ≤ 26 → 3 * twice Q ≤ roomSixT Q`
+    (the small-witness `Exterior41.Rank` / `triangle_rank` input);
+  - `positive : ∀ Q, Witness G Q → 0 < order Q`.
+  `RoomFloorContact.floor` derives `OrderFloor G 27` from these contact data;
+  `RoomFloorContact.ofFloor` gives the vacuous contact datum on the excluded
+  small-witness range when an order floor is already available.
+- Reworked `RoomContact n G`:
+  - its former residual field `floor` is gone as a field;
+  - it now carries `contact : Nonempty (RoomFloorContact n G)`;
+  - `RoomContact.floor` and `.toOrderFloor` are now theorems derived from the
+    room score contact data;
+  - added `RoomContact.ofContact` and preserved `RoomContact.ofFloor` for the
+    exact order-67 construction.
+- Added `roomFloorInequality`, `roomFloorInequality_at_67`, and
+  `roomFloor_of_contact`.
+
+### Exact order-67 preservation and smoke tests
+
+- The exact order-67 constructions are unchanged in substance:
+  `pathRankContact_at_67` / `pathRankCatalogue_at_67` still use the
+  `Master.Local.rank` data through `PathRankContact.ofRank`;
+  `roomContact_at_67` / `roomCatalogue_at_67` still use the
+  `Master.room26` / `Exterior41.order27` floor through `RoomContact.ofFloor`.
+- Because both graph-level contact interfaces remain `Prop`-valued, the
+  `ofMasterLocal_toMasterLocal` round trip is preserved by proof
+  irrelevance.  `GeneralHypothesisEquivalence67.lean` marks `toInputs`
+  `noncomputable` to follow the now noncomputable `ofMasterLocal`.
+- `GeneralImportSmoke.lean` now exercises `PathRankPriceData.rankBound`,
+  `PathRankChargeContact.rankBound`, `PathRankContact.ofContact`,
+  `PathRankContact.rank`, `RoomScoreContact` contradiction,
+  `RoomFloorContact.ofFloor` / `.floor`, `RoomContact.ofContact` / `.floor`,
+  `roomFloor_of_contact`, `pathRankInequality`, `pathRankInequality_at_67`,
+  and `roomFloorInequality`.
+
+### Verification
+
+- Compiled under Lean 4.33.1 against the general-layer cache and order-67
+  master oleans: `GeneralLocal`, `GeneralLocal28`, `GeneralNoObstruction`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- `#print axioms` reports for the new algebraic, path-rank, room-floor,
+  `ofContact`/`ofFloor`, and order-67 specialization declarations, plus
+  `Erdos151.General.general`, use only `propext`, `Classical.choice`, and
+  `Quot.sound`; no `sorryAx` appears.
+- Comment scan of the edited modules found no executable `sorry`, `admit`, or
+  `native_decide` (only existing prose mentions).
+- `order67_lean/` was not modified.

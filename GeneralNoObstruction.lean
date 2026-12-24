@@ -31,6 +31,11 @@ fields of `GeneralLower.Lower n`, and the late-region floor/upper bounds are
 explicit fields of `GeneralLocal28.Local28 n`.  Consequently `NoObstruction n`
 is derived from `GeneralLocal.Local n`, `GeneralLower.Lower n`, and
 `GeneralLocal28.Local28 n`; it is no longer an independent input hypothesis.
+The reduced `GeneralLocal.Local n` carries graph-level path-rank and room
+contact families (`PathRankContact`, `RoomContact`) and the local price-test
+input; the catalogues (`PathRankCatalogue`, `RoomCatalogue`) are derived
+certificates, and the five density, gain, and transfer fields are discharged
+parametrically and reconstructed by `Local.toDensity`.
 -/
 
 namespace Erdos151.GeneralNoObstruction
@@ -313,24 +318,30 @@ theorem coreReduced (n : ℕ)
     GeneralLower.lower33 (P := GeneralLower.defaultParams n)
       locData.density lower hBadF out.noSigning out.complete loBase
   have hlate : GeneralLocal28.Obligations n := local28.toObligations
-  have hfloor : GeneralLower.OrderFloor F
+  have hw : ∃ Q : SimpleGraph (Fin n), GeneralLower.Witness F Q :=
+    Erdos151.GeneralLower.noncolourable_iff_witness.mp out.target_bad
+  have hfloorShift : GeneralLower.OrderFloor F
       ((GeneralLower.defaultParams n).orderFloor + 1) :=
-    hlate.floor out.target_free out.target_cap out.noSigning out.complete
-      out.target_bad hge
+    GeneralLocal28.LateFloor.shift hlate.floor out.target_free out.target_cap
+      out.noSigning out.complete out.target_bad hge
+  have hfloorInd : GeneralLower.OrderFloor F
+      (Erdos151.GeneralContactEstimates.individualWitnessFloor n) :=
+    GeneralLocal28.LateFloor.individual hlate.floor out.target_free out.target_cap
+      out.noSigning out.complete out.target_bad hge
   have hupper : graphHighCount F ≤ highCountThreshold n + 6 :=
-    hlate.upper out.target_free out.target_cap out.noSigning out.complete
-      out.target_bad hge
+    GeneralLocal28.lateUpper_of_individualFloor hfloorInd
+      out.target_free out.target_cap hw
   have floorBase : GeneralLower.OrderFloor F
       (GeneralLower.defaultParams n).orderFloor := by
     intro Q w
-    exact Nat.le_trans (Nat.le_succ _) (hfloor Q w)
+    exact Nat.le_trans (Nat.le_succ _) (hfloorShift Q w)
   have hFacts : GeneralLower.Facts F (GeneralLower.defaultParams n) :=
     GeneralLower.facts locData.density hBadF floorBase
   obtain ⟨d⟩ := lower.completed out.target_free hBadF.cap out.complete
   let sd : GeneralLower.StageData (P := GeneralLower.defaultParams n) d.L :=
     GeneralLower.stageData (P := GeneralLower.defaultParams n)
       hFacts out.noSigning out.complete d.ret d.src
-  exact dispatch lower sd hfloor hge hupper
+  exact dispatch lower sd hfloorShift hge hupper
 
 /-- Alias mirroring the historical order-67 `Master.noObstruction`. -/
 theorem noObstruction (n : ℕ)
@@ -346,9 +357,9 @@ theorem core_stage_contact_estimate {n : ℕ} {P : GeneralLower.FactsParams n}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : GeneralLower.Links G r}
     (sd : GeneralLower.StageData (P := P) L) (hn : 67 ≤ n) :
     (contactCoeffX n : ℤ) *
-        (∑ v : Fin n, graphPureExcess G sd.contact.active v) +
+        (∑ v : Fin n, graphPureExcess G (GeneralLower.active G) v) +
       (contactCoeffD n : ℤ) *
-        (∑ v : Fin n, graphContactDebtAt G sd.contact.active v) ≤
+        (∑ v : Fin n, graphContactDebtAt G (GeneralLower.active G) v) ≤
       (contactRhs n : ℤ) :=
   sd.contact_estimate hn
 
@@ -357,11 +368,12 @@ the allowance inequality at every admissible deletion depth and debt. -/
 theorem core_stage_allowance_bound {n : ℕ} {P : GeneralLower.FactsParams n}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : GeneralLower.Links G r}
     (sd : GeneralLower.StageData (P := P) L) (hn : 67 ≤ n)
+    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n)
     (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt n) :
     GeneralLower.AllowanceBound n k g :=
-  sd.allowance_estimate hn k g hk lo hi
+  sd.allowance_estimate hn hC k g hk lo hi
 
 /-- Connection to the deletion-recurrence interface: a core high-count bound
 is exactly the `HasHighCount` condition on a recurrence state. -/

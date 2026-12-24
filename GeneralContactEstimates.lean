@@ -72,9 +72,14 @@ the contact-debt coefficient `safeSetCap N + 4`.  It replaces the provisional
 noncomputable def highCountThreshold (N : ℕ) : ℕ :=
   N - 2 * (safeSetCap N + 4)
 
-/-- Contact coefficient for the pure excess `X`, derived from the slack
-increment: `2 * (N / 5)`.  Equals `26` when `N = 67`. -/
-def contactCoeffX (N : ℕ) : ℕ := 2 * (N / 5)
+/-- Contact coefficient for the pure excess `X`, derived from the safe-set
+cap `C = H N - 1`: `2 * C`.  Equals `26` when `N = 67` and `H 67 = 14`. -/
+noncomputable def contactCoeffX (N : ℕ) : ℕ := 2 * safeSetCap N
+
+/-- Individual witness floor `2 * C + 2`, the late-region order floor derived
+from the safe-set cap.  For `N = 67` and `H 67 = 14` this is `28`. -/
+noncomputable def individualWitnessFloor (N : ℕ) : ℕ :=
+  2 * safeSetCap N + 2
 
 /-- Contact coefficient for the debt `D`, derived from the safe-set cap
 `C = H N - 1`: `C + 4`.  At `N = 67` and `H 67 = 14` this is `17`. -/
@@ -224,8 +229,8 @@ theorem contact_inequality_unconditional_false
   have hbad := h 1000 0
   norm_num [contactCoeffX, contactCoeffD, contactRhs, hC] at hbad
 
-/-- Basic positivity of the coefficients. -/
-theorem coefficients_pos (N : ℕ) (_hn : 67 ≤ N) :
+/-- Basic positivity of the coefficients under a positive safe-set cap. -/
+theorem coefficients_pos (N : ℕ) (hC : 0 < safeSetCap N) :
     0 < contactCoeffX N ∧ 0 < contactCoeffD N := by
   constructor
   · simp [contactCoeffX]
@@ -261,10 +266,16 @@ theorem contactCoeffD_eq_safeSetCap_add_four (N : ℕ) :
 theorem contactCoeffD_eq_degreeCap_add_four (N : ℕ) :
     contactCoeffD N = degreeCap N + 4 := rfl
 
-/-- `contactCoeffX` is nondecreasing. -/
-theorem contactCoeffX_mono : Monotone contactCoeffX := by
+/-- `contactCoeffX` is exactly twice the safe-set cap. -/
+theorem contactCoeffX_eq_two_safeSetCap (N : ℕ) :
+    contactCoeffX N = 2 * safeSetCap N := rfl
+
+/-- `contactCoeffX` is monotone whenever the safe-set cap is monotone. -/
+theorem contactCoeffX_mono_of_cap_mono (hmono : Monotone safeSetCap) :
+    Monotone contactCoeffX := by
   intro a b hab
   unfold contactCoeffX
+  have h := hmono hab
   omega
 
 /-- `contactCoeffD` is monotone whenever the safe-set cap is monotone. -/
@@ -275,19 +286,12 @@ theorem contactCoeffD_mono_of_cap_mono (hmono : Monotone safeSetCap) :
   have h := hmono hab
   omega
 
-/-- Advancing the order by five increases `contactCoeffX` by exactly two. -/
-theorem contactCoeffX_add_five (N : ℕ) :
-    contactCoeffX (N + 5) = contactCoeffX N + 2 := by
-  unfold contactCoeffX
-  omega
-
-/-- Linear two-sided bounds for `contactCoeffX` coming from Euclidean
-division by five. -/
-theorem contactCoeffX_linear_bounds (N : ℕ) :
-    2 * (N - 4) ≤ 5 * contactCoeffX N ∧
-      5 * contactCoeffX N ≤ 2 * N := by
-  unfold contactCoeffX
-  constructor <;> omega
+/-- Exact individual witness floor at order 67 when `H 67 = 14`. -/
+theorem individualWitnessFloor_at_67 (hH : Erdos151.H 67 = 14) :
+    individualWitnessFloor 67 = 28 := by
+  have hC := safeSetCap_at_67 hH
+  unfold individualWitnessFloor
+  simp [hC]
 
 /-- The generalized contact inequality reduces to the original order-67
 inequality `26 * X + 17 * D ≤ 2856` when `H 67 = 14`. -/

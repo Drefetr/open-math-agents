@@ -12,9 +12,11 @@ namespace Erdos151.GeneralRecurrence
 
 set_option linter.unusedVariables false
 
-/-- Provisional small-order base range.  For `n = 67` this is `13`, matching the
-small active orders in the order-67 deletion argument. -/
-def baseOrder (n : ℕ) : ℕ := n / 5
+/-- Small-order base range derived from the safe-set cap `C = H n - 1`.
+At `n = 67` with `H 67 = 14` this is `13`, matching the small active orders
+in the order-67 deletion argument. -/
+noncomputable def baseOrder (n : ℕ) : ℕ :=
+  Erdos151.GeneralContactEstimates.safeSetCap n
 
 /-- High-count threshold, mirroring `Erdos151.General.h`: the corrected
 cap-derived bound `N - 2 * (safeSetCap N + 4)` (with `safeSetCap N =
