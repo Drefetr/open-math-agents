@@ -1287,10 +1287,6 @@ example {W U e0 e1 p : Int}
   Erdos151.GeneralAllowance.same_walk_contradiction terminal_width
     endpoint_price required_payment
 
-example {N : Nat} {G : SimpleGraph (Fin N)}
-    (data : Erdos151.GeneralAllowance.GraphPaymentBounds N G) : False :=
-  Erdos151.GeneralAllowance.GraphPaymentBounds.false data
-
 example (L floor e0 e1 p : Int)
     (paid : 1336 - L ≤ 4 * floor + p)
     (floor_le : 2 * floor ≤ e0 + e1) :
@@ -1298,3 +1294,14 @@ example (L floor e0 e1 p : Int)
       (Erdos151.GeneralAllowance.endpointUpper L) e0 e1 p :=
   Erdos151.GeneralAllowance.requiredPayment_endpointUpper_of_floor
     paid floor_le
+
+#print axioms Erdos151.GeneralAllowance.comparison_domain_regression
+#print axioms Erdos151.GeneralLower.PaidDeletion.accounting
+#print axioms Erdos151.GeneralLower.PaidDeletion.conservation
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_mono
+#print axioms Erdos151.GeneralLower.PaidDeletion.payment_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.stop_exists
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_comparisons
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_width
+#print axioms Erdos151.GeneralLower.PaidDeletion.endpoint_exclusion
+#print axioms Erdos151.GeneralLower.PaidDeletion.walk_at_67

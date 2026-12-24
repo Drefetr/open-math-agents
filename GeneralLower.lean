@@ -3,6 +3,8 @@ import GeneralContactEstimates
 import GeneralAllowance
 import order67_lean.master.FloorSeeds
 import order67_lean.witness.Core
+import order67_lean.witness.Restriction
+import order67_lean.lowerprices.Interface
 import Mathlib
 
 /-! # General lower-layer facts and retained contact inputs
@@ -415,7 +417,7 @@ private theorem orderK4Free_of_witness {n : ℕ} {G Q : SimpleGraph (Fin n)}
     (qToG htri.1) (qToG htri.2.1) (qToG htri.2.2)
 
 /-- The order-67 predicate cardinality agrees with `gcount`. -/
-private theorem orderCount_eq_gcount {n : ℕ} (P : Fin n → Prop) :
+theorem orderCount_eq_gcount {n : ℕ} (P : Fin n → Prop) :
     Erdos151.Order67.Reduction.count P = gcount P := by
   classical
   unfold Erdos151.Order67.Reduction.count gcount graphSupport
@@ -446,6 +448,337 @@ theorem witnessDegree {n : ℕ} {G Q : SimpleGraph (Fin n)}
     unfold Erdos151.Order67.Reduction.degree graphDegree
     exact orderCount_eq_gcount (fun u => Q.Adj v u)
   simpa [hcount] using hdeg
+
+namespace PaidDeletion
+
+open scoped Classical
+open Erdos151.General
+open Erdos151.GeneralAllowance
+open Erdos151.GeneralContactEstimates
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)} {P : Finset (Fin n)}
+
+def restrict (F : SimpleGraph (Fin n)) (P : Finset (Fin n)) : SimpleGraph (Fin n) where
+  Adj x y := F.Adj x y ∧ x ∈ P ∧ y ∈ P
+  symm.symm := fun _ _ h => ⟨h.1.symm, h.2.2, h.2.1⟩
+  loopless.irrefl := fun _ h => F.irrefl h.1
+
+def Live (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) : Prop :=
+  ∃ Q, Witness G Q ∧ (∀ v, v ∈ Q.support → v ∈ P) ∧ x ∈ Q.support
+
+theorem Live.mem {x : Fin n} (h : Live G P x) : x ∈ P := by
+  obtain ⟨Q, w, sub, hx⟩ := h
+  exact sub x hx
+
+noncomputable def liveSet (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) :=
+  P.filter (Live G P)
+
+def bare (G : SimpleGraph (Fin n)) : SimpleGraph (Fin n) where
+  Adj := graphBare G
+  symm.symm := fun _ _ => graphBare_symm G
+  loopless.irrefl := fun _ h => G.irrefl h.1
+
+noncomputable def incidence (F : SimpleGraph (Fin n)) (x y : Fin n) : ℤ :=
+  if F.Adj x y then 1 else 0
+
+noncomputable def into (F : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) : ℤ :=
+  ∑ y ∈ P, incidence F x y
+
+noncomputable def mass (F : SimpleGraph (Fin n)) (P : Finset (Fin n)) : ℤ :=
+  ∑ x ∈ P, into F P x
+
+theorem into_mono (F : SimpleGraph (Fin n)) {A B : Finset (Fin n)} (h : A ⊆ B)
+    (x : Fin n) : into F A x ≤ into F B x :=
+  Finset.sum_le_sum_of_subset_of_nonneg h (fun y _ _ => by unfold incidence; split <;> omega)
+
+theorem into_nonneg (F : SimpleGraph (Fin n)) (A : Finset (Fin n)) (x : Fin n) :
+    0 ≤ into F A x :=
+  Finset.sum_nonneg fun y _ => by unfold incidence; split <;> omega
+
+theorem mass_erase (F : SimpleGraph (Fin n)) {x : Fin n} (hx : x ∈ P) :
+    mass F P = mass F (P.erase x) + 2 * into F P x := by
+  have row (y : Fin n) : into F P y = into F (P.erase x) y + incidence F y x :=
+    (Finset.sum_erase_add _ _ hx).symm
+  have sym (y : Fin n) : incidence F y x = incidence F x y := by
+    simp only [incidence, F.adj_comm (u := y) (v := x)]
+  have partition : mass F P =
+      (∑ y ∈ P.erase x, into F P y) + into F P x :=
+    (Finset.sum_erase_add P (into F P) hx).symm
+  have sumrow : (∑ y ∈ P.erase x, into F P y) =
+      mass F (P.erase x) + into F (P.erase x) x := by
+    change _ = (∑ y ∈ P.erase x, into F (P.erase x) y) +
+      (∑ y ∈ P.erase x, incidence F x y)
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun y _ => (row y).trans (by rw [sym]))
+  have xx : into F P x = into F (P.erase x) x := by
+    simpa [incidence] using row x
+  omega
+
+noncomputable def payAt (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) :=
+  4 * into (bare G) P x + 2 * into (markedGraph G) (liveSet G P) x
+
+noncomputable def creditAt (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) :=
+  into (markedGraph G) P x - into (markedGraph G) (liveSet G P) x
+
+noncomputable def residual (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) :=
+  2 * mass (bare G) P + mass (markedGraph G) P
+
+inductive Walk (G : SimpleGraph (Fin n)) : ℕ → Finset (Fin n) → ℤ → ℤ → Prop where
+  | root : Walk G 0 Finset.univ 0 0
+  | step {j P p a x} : Walk G j P p a → Live G P x →
+      Walk G (j + 1) (P.erase x) (p + payAt G P x) (a + creditAt G P x)
+
+theorem pay_step {x : Fin n} (h : Live G P x) :
+    0 ≤ payAt G P x ∧ 0 ≤ creditAt G P x ∧
+      residual G P = residual G (P.erase x) + payAt G P x + 2 * creditAt G P x := by
+  have b := into_nonneg (bare G) P x
+  have m := into_nonneg (markedGraph G) (liveSet G P) x
+  have c : into (markedGraph G) (liveSet G P) x ≤ into (markedGraph G) P x :=
+    into_mono (markedGraph G) (Finset.filter_subset (Live G P) P) x
+  have db := mass_erase (bare G) h.mem
+  have dm := mass_erase (markedGraph G) h.mem
+  unfold payAt creditAt residual
+  omega
+
+theorem accounting {j p a} (w : Walk G j P p a) :
+    P.card + j = n ∧ 0 ≤ p ∧ 0 ≤ a ∧
+      residual G P + p + 2 * a = residual G Finset.univ := by
+  induction w with
+  | root => simp
+  | step _ h ih =>
+    have := pay_step h
+    have := Finset.card_erase_add_one h.mem
+    omega
+
+/-- A retained marked graph must leave both colours in each host triangle
+on the remainder. -/
+structure Trim (G : SimpleGraph (Fin n)) (P : Finset (Fin n))
+    (D : SimpleGraph (Fin n)) (c : Fin n → Fin n → Bool) : Prop where
+  sub : D ≤ markedGraph G
+  symm : ∀ x y, c x y = c y x
+  both : ∀ x y z, x ∈ P → y ∈ P → z ∈ P →
+    G.Adj x y → G.Adj y z → G.Adj z x → ∀ b : Bool,
+      (D.Adj x y ∧ c x y = b) ∨ (D.Adj y z ∧ c y z = b) ∨ (D.Adj z x ∧ c z x = b)
+
+def side {D c} (t : Trim G P D c) (b : Bool) : SimpleGraph (Fin n) :=
+  restrict {
+    Adj := fun x y => graphBare G x y ∨ (D.Adj x y ∧ c x y = b)
+    symm.symm := fun x y h => h.imp (graphBare_symm G)
+      (fun e => ⟨e.1.symm, (t.symm y x).trans e.2⟩)
+    loopless.irrefl := fun _ h => h.elim (fun e => G.irrefl e.1)
+      (fun e => D.irrefl e.1) } P
+
+theorem untrimmed {c} (h : GoodColouring (restrict (markedGraph G) P) c) :
+    Trim G P (markedGraph G) c := by
+  refine ⟨le_rfl, h.1, ?_⟩
+  intro x y z hx hy hz xy yz zx b
+  have a : (markedGraph G).Adj x y := ⟨xy, z, zx, yz.symm⟩
+  have d : (markedGraph G).Adj y z := ⟨yz, x, xy, zx.symm⟩
+  have e : (markedGraph G).Adj z x := ⟨zx, y, yz, xy.symm⟩
+  have no := h.2 x y z ⟨a,hx,hy⟩ ⟨d,hy,hz⟩ ⟨e,hz,hx⟩
+  cases b <;> cases hxy : c x y <;> cases hyz : c y z <;> cases hzx : c z x <;>
+    simp_all
+
+theorem side_triangleFree {D c} (t : Trim G P D c) (b : Bool) :
+    (side t b).CliqueFree 3 := by
+  intro T hT
+  obtain ⟨x,y,z,xy,xz,yz,_⟩ := SimpleGraph.is3Clique_iff.mp hT
+  have host {u v} (e : (side t b).Adj u v) : G.Adj u v :=
+    e.1.elim (fun a => a.1) (fun a => (t.sub a.1).1)
+  have miss {u v} (e : (side t b).Adj u v) (d : D.Adj u v ∧ c u v = !b) : False := by
+    obtain a | a := e.1
+    · exact a.2 (t.sub d.1).2
+    · cases b <;> simp_all
+  have h := t.both x y z xy.2.1 yz.2.1 xz.2.2 (host xy) (host yz) (host xz).symm (!b)
+  exact h.elim (miss xy) (fun h => h.elim (miss yz) (miss xz.symm))
+
+theorem side_cap {D c} (t : Trim G P D c) (b : Bool) (cap : graphCap G (safeCap n))
+    (S : Finset (Fin n)) (inc : S ⊆ P) (ind : (side t b).IsIndepSet S) :
+    S.card ≤ safeCap n := by
+  apply (graphCap_iff_order67Cap G _).mp cap S
+  constructor
+  · intro x hx y hy z hz tri
+    obtain ⟨xy,xz,yz⟩ := tri
+    have no {u v} (hu : u ∈ S) (hv : v ∈ S) (e : D.Adj u v ∧ c u v = b) : False :=
+      ind hu hv e.1.ne ⟨Or.inr e, inc hu, inc hv⟩
+    exact (t.both x y z (inc hx) (inc hy) (inc hz) xy yz xz.symm b).elim
+      (no hx hy) (fun h => h.elim (no hy hz) (no hz hx))
+  · intro x hx y hy bareEdge
+    exact ind hx hy bareEdge.1.ne ⟨Or.inl bareEdge, inc hx, inc hy⟩
+
+def comparisons {D c} (t : Trim G P D c) (cap : graphCap G (safeCap n)) :
+    TerminalComparisonGraphs n (· ∈ P) where
+  graph₀ := side t false
+  graph₁ := side t true
+  triangleFree₀ := side_triangleFree t false
+  triangleFree₁ := side_triangleFree t true
+  supported₀ := fun {_ _} e => e.2
+  supported₁ := fun {_ _} e => e.2
+  independentBound₀ := fun S inc => side_cap t false cap S (fun _ h => inc _ h)
+  independentBound₁ := fun S inc => side_cap t true cap S (fun _ h => inc _ h)
+
+theorem terminal_comparisons (cap : graphCap G (safeCap n))
+    (h : GraphColourable (restrict (markedGraph G) P)) :
+    Nonempty (TerminalComparisonGraphs n (· ∈ P)) := by
+  obtain ⟨c, hc⟩ := h
+  exact ⟨comparisons (untrimmed hc) cap⟩
+
+theorem side_mass {D c} (t : Trim G P D c) :
+    mass (side t false) P + mass (side t true) P =
+      2 * mass (bare G) P + mass D P := by
+  unfold mass into
+  rw [two_mul, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro y hy
+  by_cases hd : D.Adj x y
+  · have hb : ¬ graphBare G x y := fun h => h.2 (t.sub hd).2
+    cases hc : c x y <;> simp [incidence, side, restrict, bare, hx, hy, hd, hb, hc]
+  · by_cases hb : graphBare G x y <;>
+      simp [incidence, side, restrict, bare, hx, hy, hd, hb]
+
+noncomputable def widthScore (G : SimpleGraph (Fin n)) (r : Fin n → ℕ) : ℤ :=
+  ∑ x, Erdos151.Order67.LowerPrices.width (graphDegree G x) (graphDegree (bare G) x) (r x)
+
+noncomputable def saving (G : SimpleGraph (Fin n)) (r : Fin n → ℕ) :=
+  3 * residual G Finset.univ - widthScore G r
+
+/-- The structural trimming obligation is the cost of the host's star and
+leaf discounts, offset by the credit already earned on this walk. -/
+theorem terminal_width_mass {D c j p a} (t : Trim G P D c) (w : Walk G j P p a)
+    {r : Fin n → ℕ} (bill : saving G r ≤
+      3 * (mass (markedGraph G) P - mass D P) + 6 * a) :
+    3 * (mass (side t false) P + mass (side t true) P + p) ≤ widthScore G r := by
+  have h := (accounting w).2.2.2
+  rw [side_mass t]
+  unfold saving at bill
+  unfold residual at h bill
+  omega
+
+theorem into_card (F : SimpleGraph (Fin n)) (A : Finset (Fin n)) (x : Fin n) :
+    into F A x = ((A.filter (F.Adj x)).card : ℤ) := by
+  simp [into, incidence]
+
+theorem live_degree (h4 : G.CliqueFree 4) {x : Fin n} (h : Live G P x) :
+    8 ≤ ((liveSet G P).filter ((markedGraph G).Adj x)).card := by
+  obtain ⟨Q, w, sub, hx⟩ := h
+  obtain ⟨y, hy⟩ := hx
+  have le : graphDegree Q x ≤ ((liveSet G P).filter ((markedGraph G).Adj x)).card := by
+    apply Finset.card_le_card
+    intro z hz
+    have edge := (Finset.mem_filter.mp hz).2
+    have support : z ∈ Q.support := ⟨x, edge.symm⟩
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_filter.mpr ⟨sub z support, Q, w, sub, support⟩, w.1 edge⟩
+  exact (witnessDegree h4 w hy).trans le
+
+theorem payAt_ge_sixteen (h4 : G.CliqueFree 4) {x : Fin n} (h : Live G P x) :
+    16 ≤ payAt G P x := by
+  have hd := live_degree h4 h
+  have hb := into_nonneg (bare G) P x
+  unfold payAt
+  rw [into_card (markedGraph G)]
+  omega
+
+theorem mass_univ (F : SimpleGraph (Fin n)) : mass F Finset.univ = twice F := by
+  simp only [mass, into_card, twice, graphDegree]
+
+theorem twice_eq_edges (F : SimpleGraph (Fin n)) : twice F = 2 * graphEdgeCount F := by
+  have eq (x : Fin n) : graphDegree F x = F.degree x := by
+    rw [SimpleGraph.degree, SimpleGraph.neighborFinset_eq_filter]
+    rfl
+  unfold twice graphEdgeCount
+  simp_rw [eq, ← Nat.cast_sum, F.sum_degrees_eq_twice_card_edges, Nat.cast_mul, Nat.cast_ofNat]
+
+theorem supported_mass {F : SimpleGraph (Fin n)}
+    (h : ∀ ⦃x y⦄, F.Adj x y → x ∈ P ∧ y ∈ P) :
+    mass F P = 2 * graphEdgeCount F := by
+  rw [← twice_eq_edges, ← mass_univ]
+  have row (x : Fin n) : into F P x = into F Finset.univ x := by
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro y _ hy
+    simp [incidence, show ¬ F.Adj x y from fun e => hy (h e).2]
+  unfold mass
+  simp_rw [row]
+  apply Finset.sum_subset (Finset.subset_univ _)
+  intro x _ hx
+  apply Finset.sum_eq_zero
+  intro y _
+  simp [incidence, show ¬ F.Adj x y from fun e => hx (h e).1]
+
+theorem conservation {j p a} (w : Walk G j P p a) :
+    residual G P + p + 2 * a = 2 * twice (bare G) + twice (markedGraph G) := by
+  simpa only [residual, mass_univ] using (accounting w).2.2.2
+
+/-- Excess in the host-marked graph induced by the surviving witness union. -/
+noncomputable def energy (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) :=
+  exc (restrict (markedGraph G) (liveSet G P))
+
+theorem terminal_width {D c j p a} (t : Trim G P D c) (w : Walk G j P p a)
+    {r : Fin n → ℕ} (bill : saving G r ≤
+      3 * (mass (markedGraph G) P - mass D P) + 6 * a) :
+    TerminalWidth (widthScore G r) (graphEdgeCount (side t false))
+      (graphEdgeCount (side t true)) p := by
+  have h := terminal_width_mass t w bill
+  rw [supported_mass (F := side t false) (fun {_ _} e => e.2),
+    supported_mass (F := side t true) (fun {_ _} e => e.2)] at h
+  unfold TerminalWidth
+  omega
+
+/-- When the walk credit covers the saving, both comparisons can retain every
+marked edge in the remainder. -/
+theorem terminal_width_of_credit {c j p a}
+    (good : GoodColouring (restrict (markedGraph G) P) c) (w : Walk G j P p a)
+    {r : Fin n → ℕ} (credit : saving G r ≤ 6 * a) :
+    TerminalWidth (widthScore G r) (graphEdgeCount (side (untrimmed good) false))
+      (graphEdgeCount (side (untrimmed good) true)) p := by
+  apply terminal_width (untrimmed good) w
+  simpa using credit
+
+theorem stop_exists {P : Finset (Fin n)} {j p a} (w : Walk G j P p a) :
+    ∃ i S b d, Walk G i S b d ∧ GraphColourable (restrict (markedGraph G) S) := by
+  by_cases good : GraphColourable (restrict (markedGraph G) P)
+  · exact ⟨j, P, p, a, w, good⟩
+  · have bad : ¬ Erdos151.Order67.Reduction.Colourable
+        (toOrderGraph (restrict (markedGraph G) P)) :=
+      fun h => good (graphColourable_iff_orderColourable.mpr h)
+    obtain ⟨Q, sub, minimal⟩ := Erdos151.Order67.Reduction.exists_minimal bad
+    let F := ofOrderGraph Q
+    have eq : toOrderGraph F = Q := toOrderGraph_ofOrderGraph Q
+    have wit : Witness G F := by
+      refine ⟨fun {x y} e => ?_, minimal_iff_orderMinimal.mpr (eq.symm ▸ minimal)⟩
+      have e' : Q.adj x y := eq ▸ (show (toOrderGraph F).adj x y from e)
+      exact (sub e').1
+    obtain ⟨x, y, edge⟩ := Erdos151.Order67.WitnessCore.support_nonempty minimal
+    have live : Live G P x := by
+      refine ⟨F, wit, ?_, y, edge⟩
+      rintro v ⟨u, e⟩
+      exact (sub (show Q.adj v u from e)).2.1
+    exact stop_exists (w.step live)
+termination_by P.card
+decreasing_by exact Finset.card_erase_lt_of_mem live.mem
+
+theorem payment_floor (h4 : G.CliqueFree 4) {j p a} (w : Walk G j P p a) :
+    16 * (j : ℤ) ≤ p := by
+  induction w with
+  | root => simp
+  | step _ h ih =>
+    have := payAt_ge_sixteen h4 h
+    omega
+
+/-- Accounting provides the width bound for the same trimming used in the
+endpoint price and required-payment inequalities. -/
+theorem endpoint_exclusion {D c j p a} (t : Trim G P D c) (w : Walk G j P p a)
+    {r : Fin n → ℕ} {U : ℤ}
+    (bill : saving G r ≤ 3 * (mass (markedGraph G) P - mass D P) + 6 * a)
+    (price : EndpointPrice (widthScore G r) U)
+    (paid : RequiredPayment U (graphEdgeCount (side t false))
+      (graphEdgeCount (side t true)) p) : False :=
+  same_walk_contradiction (terminal_width t w bill) price paid
+
+end PaidDeletion
 
 /-- Every witness edge lies in the marked active-support graph `J G`. -/
 theorem witness_sub_J {n : ℕ} {G Q : SimpleGraph (Fin n)}
@@ -495,6 +828,48 @@ private theorem exc_eq_sum {n : ℕ} (H : SimpleGraph (Fin n)) :
     by_cases h : ∃ y : Fin n, H.Adj x y <;> simp [h]
   unfold exc twice
   rw [horder, Finset.mul_sum, ← Finset.sum_sub_distrib]
+
+namespace PaidDeletion
+
+theorem energy_mono {n : ℕ} {G : SimpleGraph (Fin n)} (h4 : G.CliqueFree 4)
+    {A B : Finset (Fin n)} (sub : A ⊆ B) : energy G A ≤ energy G B := by
+  let F := restrict (markedGraph G) (liveSet G A)
+  let H := restrict (markedGraph G) (liveSet G B)
+  have liveSub : liveSet G A ⊆ liveSet G B := by
+    intro x hx
+    obtain ⟨hxA, Q, w, inside, hxQ⟩ := Finset.mem_filter.mp hx
+    exact Finset.mem_filter.mpr ⟨sub hxA, Q, w, fun v hv => sub (inside v hv), hxQ⟩
+  have edges {x y} (h : F.Adj x y) : H.Adj x y :=
+    ⟨h.1, liveSub h.2.1, liveSub h.2.2⟩
+  change exc F ≤ exc H
+  rw [exc_eq_sum F, exc_eq_sum H]
+  apply Finset.sum_le_sum
+  intro x _
+  by_cases f : ∃ y, F.Adj x y
+  · have h : ∃ y, H.Adj x y := let ⟨y, e⟩ := f; ⟨y, edges e⟩
+    have deg : graphDegree F x ≤ graphDegree H x := by
+      apply Finset.card_le_card
+      intro y hy
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ y, edges (Finset.mem_filter.mp hy).2⟩
+    simp [f, h, deg]
+  have zero : graphDegree F x = 0 := by
+    unfold graphDegree
+    rw [Finset.filter_eq_empty_iff.mpr (fun y _ e => f ⟨y,e⟩)]
+    rfl
+  by_cases h : ∃ y, H.Adj x y
+  · obtain ⟨y, edge⟩ := h
+    have hx : x ∈ liveSet G B := edge.2.1
+    have deg : graphDegree H x = ((liveSet G B).filter ((markedGraph G).Adj x)).card := by
+      unfold graphDegree
+      congr 1
+      ext v
+      simp [H, restrict, hx, and_comm]
+    have low := live_degree h4 (Finset.mem_filter.mp hx).2
+    simp only [f, show (∃ v, H.Adj x v) from ⟨y, edge⟩, if_false, if_true, zero, Nat.cast_zero]
+    omega
+  · simp [f, h, zero]
+
+end PaidDeletion
 
 /-- Parametric excess comparison: the excess of any witness is at most the
 excess of the marked active-support graph `J G`.  This discharges the
@@ -1006,7 +1381,7 @@ structure Completed {n : ℕ} (G : SimpleGraph (Fin n)) where
 
 /-- Data common to every high-count exclusion stage: the derived `Facts`,
 the endpoint structural conditions, the retained contact inputs, the
-parametric contact estimate, and the same-walk payment contradiction. -/
+parametric contact estimate. -/
 structure StageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
     {r : Fin n → ℕ} (L : Links G r) where
   facts : Facts G P
@@ -1020,8 +1395,6 @@ structure StageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
         (∑ v : Fin n,
           graphContactDebtAt G (Erdos151.GeneralLower.active G) v) ≤
       (contactRhs n : ℤ)
-  allowance_estimate : ∀ (_hn : 67 ≤ n),
-    Erdos151.GeneralAllowance.GraphPaymentBounds n G → False
 
 /-- Build the common stage data from completed links and contact sources. -/
 noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
@@ -1034,8 +1407,6 @@ noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams
   contact := contact_inputs f.free done ret src
   contact_estimate := fun hn =>
     contact_inputs_inequality hn f.free done ret src
-  allowance_estimate := fun _ data =>
-    Erdos151.GeneralAllowance.GraphPaymentBounds.false data
 
 /-- Parametric reduced endpoint.
 

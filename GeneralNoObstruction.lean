@@ -363,14 +363,6 @@ theorem core_stage_contact_estimate {n : ℕ} {P : GeneralLower.FactsParams n}
       (contactRhs n : ℤ) :=
   sd.contact_estimate hn
 
-/-- Connection to the same-walk payment bridge: the stage data turns any
-graph-realised payment datum on the host into a contradiction. -/
-theorem core_stage_payment_contradiction {n : ℕ} {P : GeneralLower.FactsParams n}
-    {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : GeneralLower.Links G r}
-    (sd : GeneralLower.StageData (P := P) L) (hn : 67 ≤ n)
-    (data : Erdos151.GeneralAllowance.GraphPaymentBounds n G) : False :=
-  sd.allowance_estimate hn data
-
 /-- Connection to the deletion-recurrence interface: a core high-count bound
 is exactly the `HasHighCount` condition on a recurrence state. -/
 theorem core_hasHighCount {n : ℕ} {G : SimpleGraph (Fin n)}

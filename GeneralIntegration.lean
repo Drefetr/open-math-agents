@@ -221,12 +221,6 @@ theorem same_walk_bridge {W U e0 e1 p : ℤ}
   Erdos151.GeneralAllowance.same_walk_contradiction terminal_width endpoint_price
     required_payment
 
-/-- Graph-realised payment bridge: any host carrying a `GraphPaymentBounds`
-datum is impossible. -/
-theorem graph_payment_bridge {N : ℕ} {G : SimpleGraph (Fin N)}
-    (data : Erdos151.GeneralAllowance.GraphPaymentBounds N G) : False :=
-  Erdos151.GeneralAllowance.GraphPaymentBounds.false data
-
 /-- Order-67 endpoint same-walk bridge: the existing strict endpoint price
 together with terminal width and required payment is contradictory. -/
 theorem endpoint_same_walk_bridge {W L e0 e1 p : ℤ}

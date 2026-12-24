@@ -220,3 +220,71 @@ example (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
       localObligations localPrices endpoint) G h4
 
 end Erdos151.GeneralHypothesisEquivalence67
+
+namespace Erdos151.GeneralLower.PaidDeletion
+
+open scoped Classical
+open Erdos151.Order67
+open Erdos151.Order67.Reduction
+
+private noncomputable def vertices (S : Fin 67 → Prop) := Finset.univ.filter S
+
+private theorem live_at_67 (G : SimpleGraph (Fin 67)) (S : Fin 67 → Prop) (x : Fin 67) :
+    Live G (vertices S) x ↔ WitnessCore.live (toOrderGraph G) S x := by
+  constructor
+  · rintro ⟨Q, w, sub, hx⟩
+    exact ⟨toOrderGraph Q, orderWitness_of_witness w,
+      fun v hv => by simpa [vertices] using sub v hv, hx⟩
+  · rintro ⟨Q, w, sub, hx⟩
+    exact ⟨ofOrderGraph Q, witness_of_orderWitness w,
+      fun v hv => by simpa [vertices] using sub v hv, hx⟩
+
+private theorem liveSet_at_67 (G : SimpleGraph (Fin 67)) (S : Fin 67 → Prop) :
+    liveSet G (vertices S) = vertices (WitnessCore.live (toOrderGraph G) S) := by
+  ext x
+  change (x ∈ (vertices S).filter (Live G (vertices S))) ↔
+    x ∈ vertices (WitnessCore.live (toOrderGraph G) S)
+  rw [Finset.mem_filter, live_at_67]
+  simp only [vertices, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨And.right, fun h => ⟨WitnessCore.live_subset h, h⟩⟩
+
+private theorem into_at_67 (F : SimpleGraph (Fin 67)) (S : Fin 67 → Prop) (x : Fin 67) :
+    into F (vertices S) x = (Exterior41.into (toOrderGraph F) S x : ℤ) := by
+  rw [into_card, Exterior41.into, orderCount_eq_gcount]
+  congr 1
+  unfold GeneralContactEstimates.gcount GeneralContactEstimates.graphSupport vertices
+  rw [Finset.filter_filter]
+  congr 1
+  ext y
+  simp only [Finset.mem_filter]
+  rfl
+
+/-- The original walk embeds with its original payment and crossing credit,
+independently of the cap and local tests used to bound its energy. -/
+theorem walk_at_67 (G : SimpleGraph (Fin 67)) {j S p a}
+    (w : Master.Walk (toOrderGraph G) j S p a) :
+    Walk G j (vertices S) p a := by
+  induction w with
+  | root => simpa [vertices] using (Walk.root (G := G))
+  | @step j S p a x old live ih =>
+    have h := ih.step ((live_at_67 G S x).mpr live)
+    have hs : (vertices S).erase x = vertices (LiveDeletion.erase S x) := by
+      ext y
+      simp [vertices, LiveDeletion.erase, and_comm]
+    have hb : toOrderGraph (bare G) = LowerPrices.Trim.bare (toOrderGraph G) := rfl
+    have hm : toOrderGraph (General.markedGraph G) = marked (toOrderGraph G) := rfl
+    simpa only [hs, payAt, creditAt, liveSet_at_67, into_at_67, hb, hm,
+      Master.payAt, Master.creditAt] using h
+
+/-- The same mapped walk retains the original energy estimate under the
+order-67 cap and local density hypotheses. -/
+theorem accounting_at_67 (G : SimpleGraph (Fin 67)) {j S p a}
+    (k : K4Free (toOrderGraph G)) (cap : Cap (toOrderGraph G))
+    (tests : LowerDensity.LocalTests (toOrderGraph G))
+    (w : Master.Walk (toOrderGraph G) j S p a) :
+    Walk G j (vertices S) p a ∧
+      LiveDeletion.energy (toOrderGraph G) S + 8 * (j : ℤ) ≤
+        Lower33.exc (Lower33.J (toOrderGraph G)) :=
+  ⟨walk_at_67 G w, (Master.accounting k cap tests w).2.1⟩
+
+end Erdos151.GeneralLower.PaidDeletion

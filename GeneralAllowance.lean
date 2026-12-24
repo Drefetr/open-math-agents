@@ -37,9 +37,7 @@ Every constant is derived from the actual safe-set cap
 * for general orders, `TerminalWidth`, `EndpointPrice`, and
   `RequiredPayment` form the same-walk interface between the deletion-walk
   terminal bound and the endpoint price.  The theorem
-  `same_walk_contradiction` proves they are incompatible, and
-  `GraphPaymentBounds` / `GraphRealisedPaymentBound` keep the unproved
-  graph-level bounds explicit and auditable.
+  `same_walk_contradiction` proves they are incompatible.
 
 The cap-13 inequality is proved for every `N` with `C = 13` by the finite
 order-67 table check (all `0 ≤ k ≤ 10`, `0 ≤ g ≤ 215`) using the certified
@@ -510,16 +508,14 @@ theorem allowance_bound {W U e0 e1 p : ℤ}
     (required_payment : RequiredPayment U e0 e1 p) : False :=
   same_walk_contradiction terminal_width endpoint_price required_payment
 
-/-- Ordered edge count of a finite simple graph. -/
+/-- Unordered edge count of a finite simple graph. -/
 noncomputable def graphEdgeCount {N : ℕ} (F : SimpleGraph (Fin N)) : ℤ :=
   (F.edgeFinset.card : ℤ)
 
 /-- Actual terminal comparison graphs on a deletion remainder: two
 triangle-free graphs supported on the same remainder set with independent
 sets bounded by the safe-set cap `cap`. -/
-structure TerminalComparisonGraphs (N : ℕ) where
-  cap : ℕ
-  remainder : Fin N → Prop
+structure TerminalComparisonGraphs (N : ℕ) (remainder : Fin N → Prop) where
   graph₀ : SimpleGraph (Fin N)
   graph₁ : SimpleGraph (Fin N)
   triangleFree₀ : graph₀.CliqueFree 3
@@ -527,57 +523,21 @@ structure TerminalComparisonGraphs (N : ℕ) where
   supported₀ : ∀ ⦃u v : Fin N⦄, graph₀.Adj u v → remainder u ∧ remainder v
   supported₁ : ∀ ⦃u v : Fin N⦄, graph₁.Adj u v → remainder u ∧ remainder v
   independentBound₀ : ∀ S : Finset (Fin N),
-    graph₀.IsIndepSet (S : Set (Fin N)) → S.card ≤ cap
+    (∀ x ∈ S, remainder x) → graph₀.IsIndepSet (S : Set (Fin N)) → S.card ≤ safeCap N
   independentBound₁ : ∀ S : Finset (Fin N),
-    graph₁.IsIndepSet (S : Set (Fin N)) → S.card ≤ cap
+    (∀ x ∈ S, remainder x) → graph₁.IsIndepSet (S : Set (Fin N)) → S.card ≤ safeCap N
 
-/-- The forked graph-realised payment datum for a single deletion walk on a
-host `G`: a host width score `W`, certified upper bound `U`, actual terminal
-comparison graphs, and walk payment `p` with all three same-walk conditions.
-The graph bounds themselves are fields; this module does not assume a
-universal mass coefficient. -/
-structure GraphPaymentBounds (N : ℕ) (G : SimpleGraph (Fin N)) where
-  width : ℤ
-  upper : ℤ
-  payment : ℤ
-  comparisons : TerminalComparisonGraphs N
-  terminal_width :
-    TerminalWidth width
-      (graphEdgeCount comparisons.graph₀)
-      (graphEdgeCount comparisons.graph₁) payment
-  endpoint_price : EndpointPrice width upper
-  required_payment :
-    RequiredPayment upper
-      (graphEdgeCount comparisons.graph₀)
-      (graphEdgeCount comparisons.graph₁) payment
-
-theorem GraphPaymentBounds.false {N : ℕ} {G : SimpleGraph (Fin N)}
-    (d : GraphPaymentBounds N G) : False :=
-  same_walk_contradiction d.terminal_width d.endpoint_price d.required_payment
-
-/-- Graph-realised payment lower bound alone: on actual terminal comparison
-graphs of a deletion walk, the walk payment meets the required-payment
-threshold for the certified endpoint upper bound `U`.  Closing this datum
-from the general deletion incidence remains the open graph obligation. -/
-structure GraphRealisedPaymentBound (N : ℕ) (G : SimpleGraph (Fin N))
-    (U : ℤ) where
-  payment : ℤ
-  comparisons : TerminalComparisonGraphs N
-  required_payment :
-    RequiredPayment U
-      (graphEdgeCount comparisons.graph₀)
-      (graphEdgeCount comparisons.graph₁) payment
-
-/-- A graph-realised payment bound for the same terminal graphs and payment
-closes the same-walk contradiction once terminal width and endpoint price are
-supplied. -/
-theorem GraphRealisedPaymentBound.false {N : ℕ} {G : SimpleGraph (Fin N)}
-    {U W : ℤ} (b : GraphRealisedPaymentBound N G U)
-    (terminal_width : TerminalWidth W
-      (graphEdgeCount b.comparisons.graph₀)
-      (graphEdgeCount b.comparisons.graph₁) b.payment)
-    (endpoint_price : EndpointPrice W U) : False :=
-  same_walk_contradiction terminal_width endpoint_price b.required_payment
+/-- With an empty remainder, the deleted ambient vertex still forms an
+independent singleton, but only the empty set lies in the remainder. -/
+theorem comparison_domain_regression :
+    (∀ S : Finset (Fin 1), (∀ x ∈ S, False) → S.card = 0) ∧
+      ∃ S : Finset (Fin 1), (⊥ : SimpleGraph (Fin 1)).IsIndepSet (S : Set (Fin 1)) ∧
+        S.card = 1 ∧ ¬ (∀ x ∈ S, False) := by
+  refine ⟨?_, {0}, ?_, by simp, by simp⟩
+  · intro S h
+    exact Finset.card_eq_zero.mpr (Finset.eq_empty_iff_forall_notMem.mpr h)
+  · intro x hx y hy hxy
+    exact id
 
 /-- Order-67 endpoint upper bound corresponding to loss `L`:
 `U = 3 * (1336 - L) - 1`. -/

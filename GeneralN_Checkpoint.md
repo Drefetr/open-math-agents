@@ -2674,3 +2674,84 @@ left untouched.
   `Quot.sound`.
 - No executable `sorry`, `admit`, or `native_decide` was added.
 - `order67_lean/` was not modified.
+
+## General-order paid deletion checkpoint
+
+The remote tip matched the reviewed baseline
+`f16b181f73fb60f3ce50dfed22f314de31fad62e`. The cap-13 table and
+2,376-case kernel arithmetic regression are unchanged.
+
+- `GeneralAllowance.TerminalComparisonGraphs` is indexed by the remainder.
+  Both independence bounds require containment and use `safeCap N`.
+  `comparison_domain_regression` checks the empty remainder in order one,
+  where the deleted ambient vertex can still form an independent singleton.
+- `GeneralLower.PaidDeletion.Walk` starts at the full host and erases a
+  vertex of a surviving minimal witness at each step. `mass_erase`,
+  `pay_step`, `accounting` and `conservation` give the incidence
+  decrement, nonnegative payment and crossing credit, cardinality and the
+  initial-mass identity. `payAt_ge_sixteen` uses the existing witness
+  minimum-degree theorem. `payment_floor` sums that bound. `stop_exists`
+  uses remainder cardinality as its termination measure. `energy_mono`
+  proves the live energy cannot increase when the remainder shrinks.
+- `untrimmed`, `side_triangleFree`, `side_cap`, `comparisons` and
+  `terminal_comparisons` construct the comparisons from a colouring of the
+  induced **host-marked** graph, or from retained marks leaving both colours
+  in every surviving host triangle. `side_mass`, `twice_eq_edges` and
+  `supported_mass` account for two incidences per unordered edge. Bare
+  edges occur on both sides, retained marked edges on one side.
+- `terminal_width_mass` and `terminal_width` derive the width inequality
+  from conservation and the trimming bill. `terminal_width_of_credit`
+  discharges the bill when crossing credit alone covers the saving. The width score sums the
+  original width function at the host degrees, bare degrees and assigned
+  link sizes. `endpoint_exclusion` applies the numerical bridge using
+  those quantities. The former contradictory structure and its stage
+  projection were removed. In the order-67 adapter, `walk_at_67` maps the
+  original walk with identical payments and credits. `accounting_at_67`
+  carries its original energy bound under its cap and local density tests.
+
+### Remaining structural obligations
+
+- For a chosen terminal walk with credit a, construct retained marks D and
+  a colouring satisfying `PaidDeletion.Trim` with
+  `saving G r ≤ 3 * (mass (markedGraph G) P - mass D P) + 6 * a`.
+  Untrimmed colourings suffice when the earned credit covers the entire
+  saving. Otherwise one needs a star/leaf trimming argument that retains
+  both colours in every surviving triangle.
+- The per-step lower bound of 16 alone does not supply the order-sensitive
+  payment target. An eight-unit energy decrease in `PaidDeletion.energy`
+  would need the surviving-witness cut estimate and the excess floor for
+  witnesses lost entirely, as in `Master.energy_erase`. The stronger
+  debt/allowance payment estimate also needs a graph-derived bound on the
+  contact and debt of the chosen deletions.
+- Establish an independent endpoint-price certificate for
+  `PaidDeletion.widthScore G r ≤ U` and prove
+  `U < 3 * (2 * (e₀ + e₁) + p)` for the same walk and trims.
+  At order 67 `endpointPrice_endpointUpper_iff` matches
+  `Master.endpoint_price`, and `requiredPayment_endpointUpper_iff`
+  gives precisely `1336 - L ≤ 2 * (e₀ + e₁) + p`.
+  `Master.terminal_floor` combines the trimming bill with the cap-13
+  comparison floor. General orders still need an appropriate structural
+  comparison/payment estimate. No higher-cap mass constant is introduced.
+
+### Verification
+
+The project pins Lean 4.33.1. Full compilation hit the configured memory
+limits at 1,024, 1,536 and 3,072 MB. A minimal file containing only
+`import Mathlib` reproduced the failure at 3,072 MB, independently of
+the cap-13 arithmetic. Splitting the table scan did not resolve the import
+problem and that experiment was reverted. The direct smoke invocation also
+reported a missing `GeneralNoObstruction.olean` in the available cache.
+The independent arithmetic replay passed all 2,376 cases. The legacy
+sources under `order67_lean/` were untouched.
+
+A narrow-import Lean check in `.local/PaidLight.lean` checks the new
+declarations with the actual order-67 `Payment` dependency, a local copy of
+the general graph interfaces, and the established witness minimum degree
+and finitary safe-set cap given directly in their equivalent forms. This
+checks the new proofs and the order-67 walk transport independently of the
+full module import closure. The narrow-import audit reported only
+`propext`, `Classical.choice`, and `Quot.sound` for all 12 audited
+declarations, including both order-67 adapter theorems. Its log is
+`.local/paid-audit.log`. The project-level smoke build and axiom audit
+remain pending. The edited Lean sources contain no executable `sorry`,
+`admit` or `native_decide`.
