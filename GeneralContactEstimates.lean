@@ -1221,6 +1221,88 @@ theorem graph_width_contact_inequality {N : ℕ} (G : SimpleGraph (Fin N))
   width_contact_inequality_of_vertices N hn _ _ _ _
     (graphWidthVertexData G active)
 
+/-- The exact slack in the raw width-contact upper bound. Inactive marked
+incidences and inactive degrees below C−4 both contribute to it. -/
+noncomputable def graphWidthSlack {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : ℤ :=
+  ∑ v : Fin N, if active v then 0 else
+    (graphMarkedDegree G v : ℤ) +
+      2 * max 0 (((safeSetCap N : ℤ) - 4) - graphDegree G v)
+
+theorem graphWidthSlack_nonneg {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : 0 ≤ graphWidthSlack G active := by
+  apply Finset.sum_nonneg
+  intro v _
+  split
+  · exact le_rfl
+  · have h := le_max_left (0 : ℤ) (((safeSetCap N : ℤ) - 4) - graphDegree G v)
+    omega
+
+/-- Ambient crossing marks are already included in the inactive marked
+degree part of the slack. They need not be charged in the width price. -/
+theorem graphCrossingMarks_le_widthSlack {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : graphCrossingMarks G active ≤ graphWidthSlack G active := by
+  classical
+  let term (x y : Fin N) : ℤ :=
+    if active x ∧ graphMarkedAdj G x y ∧ ¬ active y then 1 else 0
+  have row (x : Fin N) :
+      (if active x then (graphCrossingMarkedAt G active x : ℤ) else 0) = ∑ y, term x y := by
+    by_cases hx : active x
+    · simp only [hx, if_true, term, true_and, Finset.sum_boole]
+      unfold graphCrossingMarkedAt gcount graphSupport
+      congr 2
+      ext y
+      simp
+    · simp [term, hx]
+  unfold graphCrossingMarks graphWidthSlack
+  simp_rw [row]
+  rw [Finset.sum_comm]
+  apply Finset.sum_le_sum
+  intro y _
+  by_cases hy : active y
+  · simp [term, hy]
+  simp only [hy, if_false]
+  have bound : (∑ x, term x y) ≤ (graphMarkedDegree G y : ℤ) := by
+    unfold graphMarkedDegree gcount graphSupport
+    rw [← Finset.sum_boole]
+    apply Finset.sum_le_sum
+    intro x _
+    by_cases h : active x ∧ graphMarkedAdj G x y ∧ ¬ active y
+    · have edge : graphMarkedAdj G y x := by
+        obtain ⟨xy,z,zx,zy⟩ := h.2.1
+        exact ⟨xy.symm,z,zy,zx⟩
+      simp [term, h, edge]
+    · simp [term, h]
+      split <;> omega
+  have nonneg := le_max_left (0 : ℤ) (((safeSetCap N : ℤ) - 4) - graphDegree G y)
+  omega
+
+theorem graph_width_contact_identity {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) :
+    graphWidth G + 2 * graphDebt G active + graphWidthSlack G active =
+      widthBase N + graphMarkedExcess G active + 2 * (∑ v, graphPureExcess G active v) := by
+  have point (v : Fin N) :
+      graphWidthTerm G active v +
+        (if active v then 0 else (graphMarkedDegree G v : ℤ) +
+          2 * max 0 (((safeSetCap N : ℤ) - 4) - graphDegree G v)) =
+        capWidthCoeff N + (if active v then (graphMarkedDegree G v : ℤ) - 8 else 0) +
+          2 * graphPureExcess G active v := by
+    have d : (graphDegree G v : ℤ) = graphMarkedDegree G v + graphBareDegree G v := by
+      have h := graphDegree_split G v
+      exact_mod_cast h.symm
+    by_cases a : active v
+    · simp [a, graphWidthTerm, graphContactDebtAt, capWidthCoeff, graphPureExcess]
+      omega
+    · simp [a, graphWidthTerm, graphContactDebtAt, capWidthCoeff, graphPureExcess]
+      omega
+  have total := Finset.sum_congr (s₁ := (Finset.univ : Finset (Fin N)))
+    rfl (fun v _ => point v)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, graphWidthTerm_sum,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at total
+  unfold graphWidthSlack graphMarkedExcess widthBase
+  rw [mul_comm (capWidthCoeff N)]
+  exact total
+
 /-- Graph width-contact inequality written with the induced marked excess `e`
 and the explicit crossing-mark term `crossing`. -/
 theorem graph_width_contact_inequality_induced {N : ℕ}

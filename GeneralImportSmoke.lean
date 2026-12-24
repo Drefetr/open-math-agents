@@ -1343,3 +1343,20 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.reduced_endpoint_price_of_contact
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparisonTable13_at_67
 #print axioms Erdos151.GeneralAllowance.endpointPrice_of_affine
+
+
+#print axioms Erdos151.GeneralAllowance.ComparisonEdgeFloor.relabel
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonEdgeFloor_step
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonEdgeFloor_impossible
+#print axioms Erdos151.GeneralLower.PaidDeletion.minDegreeFloor_valid
+#print axioms Erdos151.GeneralLower.PaidDeletion.minDegreeFloor_reducedSeed_valid
+#print axioms Erdos151.GeneralContactEstimates.graph_width_contact_identity
+#print axioms Erdos151.GeneralLower.reduced_endpoint_price_widthContact
+#print axioms Erdos151.GeneralLower.reduced_widthContact_identity
+#print axioms Erdos151.GeneralLower.reduced_endpoint_price_of_widthSlack
+#print axioms Erdos151.GeneralContactEstimates.graphCrossingMarks_le_widthSlack
+#print axioms Erdos151.GeneralLower.reduced_endpoint_price_induced
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparison_closed_charge
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparison_supporting_line
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonEdgeFloor_supportingLine
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonFloor14_73

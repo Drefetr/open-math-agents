@@ -358,6 +358,64 @@ theorem comparisonTable13_at_67 (nine : Selection32.Nine34) (ten : ComparisonFlo
   rw [eq]
   exact comparisonStrong13_at_67 nine ten m
 
+theorem comparisonFloor14_73_line (d : ℕ) (hd : d ≤ 14) :
+    7 * (d : ℤ) + 300 ≤ (d : ℤ) * d +
+      GeneralAllowance.strong13Table.getD (min 67 (73-d-1)) 0 := by
+  interval_cases d <;> decide +kernel
+
+/-- A 15-entry supporting-line certificate at cap 14 and order 73. For
+larger cap-13 child orders use the certified floor on 67 vertices. -/
+theorem comparisonFloor14_73 {N : ℕ} (nine : Selection32.Nine34)
+    (ten : ComparisonFloors.Ten) :
+    GeneralAllowance.ComparisonEdgeFloor (N := N) 14 73 372 := by
+  apply comparisonEdgeFloor_supportingLine
+    (b := fun d => GeneralAllowance.strong13Table.getD (min 67 (73-d-1)) 0)
+    (slope := 7) (intercept := 300)
+  · intro d _ _
+    exact comparisonEdgeFloor_lift_order (min_le_right _ _)
+      (GeneralAllowance.ComparisonEdgeFloor.relabel
+        (comparisonTable13_at_67 nine ten (min 67 (73-d-1))) (min_le_left _ _))
+  · intro d hd _
+    exact comparisonFloor14_73_line d hd
+  · intro e h
+    norm_num at h
+    omega
+
+/-- Seed with both certified reduced tables and the cap-14 supporting
+line at orders at least 73. -/
+def reducedComparisonSeed (C m : ℕ) : ℕ :=
+  if C = 14 ∧ 73 ≤ m then 372
+  else if m ≤ 67 then
+    if C = 13 then GeneralAllowance.strong13Table.getD m 0
+    else if C = 12 then ComparisonFloors.val Selection32.reduced12 m else 0
+  else 0
+
+theorem minDegreeFloor_reducedSeed_valid {N : ℕ} (nine : Selection32.Nine34)
+    (ten : ComparisonFloors.Ten) (C m : ℕ) :
+    GeneralAllowance.ComparisonEdgeFloor (N := N) C m (minDegreeFloor reducedComparisonSeed C m) := by
+  apply minDegreeFloor_valid
+  intro c v
+  unfold reducedComparisonSeed
+  split
+  · rename_i h
+    obtain ⟨rfl, hm⟩ := h
+    exact comparisonEdgeFloor_lift_order hm (comparisonFloor14_73 nine ten)
+  split
+  · rename_i hv
+    split
+    · rename_i hc
+      subst c
+      exact GeneralAllowance.ComparisonEdgeFloor.relabel (comparisonTable13_at_67 nine ten v) hv
+    split
+    · rename_i hc
+      subst c
+      exact GeneralAllowance.ComparisonEdgeFloor.relabel
+        (comparisonEdgeFloor_at_67 (Selection32.validReduced12 nine ten v)) hv
+    · intro S F size tf supp cap
+      exact Nat.zero_le _
+  · intro S F size tf supp cap
+    exact Nat.zero_le _
+
 theorem saving_zero_at_67 (G : SimpleGraph (Fin 67)) {r : Fin 67 → ℕ}
     (stop : Reduction.NoSigning (toOrderGraph G))
     (ret : ∀ x, LowerPrices.Retains (toOrderGraph G) x (r x)) : saving G r = 0 := by

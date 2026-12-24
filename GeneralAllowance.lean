@@ -594,6 +594,92 @@ theorem comparisonEdgeFloor_sub (N C m : ℕ) :
   have inter : (S ∩ cover).card ≤ cover.card := Finset.card_le_card Finset.inter_subset_right
   omega
 
+private theorem comparison_relabel_cap {N M C : ℕ}
+    {S : Finset (Fin N)} {F : SimpleGraph (Fin N)} (e : S ↪ Fin M)
+    (cap : ∀ T : Finset (Fin N), T ⊆ S → F.IsIndepSet (T : Set (Fin N)) → T.card ≤ C)
+    (T : Finset (Fin M)) (sub : T ⊆ Finset.univ.map e)
+    (ind : ((F.induce (S : Set (Fin N))).map e).IsIndepSet (T : Set (Fin M))) :
+    T.card ≤ C := by
+  classical
+  let A := Finset.univ.filter (fun a : S => e a ∈ T)
+  let V := A.map (Function.Embedding.subtype (· ∈ S))
+  have eq : A.map e = T := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨a,ha,rfl⟩ := Finset.mem_map.mp hx
+      exact (Finset.mem_filter.mp ha).2
+    · intro hx
+      obtain ⟨a,_,rfl⟩ := Finset.mem_map.mp (sub hx)
+      exact Finset.mem_map.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx⟩,rfl⟩
+  have card : V.card = T.card := by
+    rw [← eq, Finset.card_map]
+    simp
+  rw [← card]
+  apply cap V
+  · intro x hx
+    obtain ⟨a,_,rfl⟩ := Finset.mem_map.mp hx
+    exact a.property
+  · intro x hx y hy ne edge
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_map.mp hx
+    obtain ⟨b,hb,rfl⟩ := Finset.mem_map.mp hy
+    have aneb : a ≠ b := fun h => ne (congrArg Subtype.val h)
+    exact ind (Finset.mem_filter.mp ha).2 (Finset.mem_filter.mp hb).2
+      (e.injective.ne aneb) (SimpleGraph.map_adj_apply.mpr edge)
+
+private theorem edge_card_canonical {V : Type*} (F : SimpleGraph V) [Fintype F.edgeSet] :
+    F.edgeFinset.card = Nat.card F.edgeSet := by
+  rw [SimpleGraph.edgeFinset, Set.toFinset_card, Fintype.card_eq_nat_card]
+
+private theorem comparison_relabel_edges {N M : ℕ}
+    {S : Finset (Fin N)} {F : SimpleGraph (Fin N)} (e : S ↪ Fin M)
+    (supp : ∀ ⦃x y⦄, F.Adj x y → x ∈ S ∧ y ∈ S) :
+    Nat.card ((F.induce (S : Set (Fin N))).map e).edgeSet = Nat.card F.edgeSet := by
+  classical
+  have support : F.support ⊆ (S : Set (Fin N)) := by
+    rintro x ⟨y,xy⟩
+    exact (supp xy).1
+  have mapped := SimpleGraph.card_edgeFinset_map e (F.induce (S : Set (Fin N)))
+  have induced := SimpleGraph.card_edgeFinset_induce_of_support_subset support
+  simp only [edge_card_canonical] at mapped induced
+  exact mapped.trans induced
+
+private theorem comparisonEdgeFloor_of_embedding {N M C m f : ℕ}
+    (cert : ComparisonEdgeFloor (N := M) C m f)
+    (S : Finset (Fin N)) (F : SimpleGraph (Fin N)) (e : S ↪ Fin M)
+    (size : S.card = m) (tf : F.CliqueFree 3)
+    (supp : ∀ ⦃x y⦄, F.Adj x y → x ∈ S ∧ y ∈ S)
+    (cap : ∀ T : Finset (Fin N), T ⊆ S → F.IsIndepSet (T : Set (Fin N)) → T.card ≤ C) :
+    f ≤ F.edgeFinset.card := by
+  classical
+  let H := (F.induce (S : Set (Fin N))).map e
+  let P := Finset.univ.map e
+  have psize : P.card = m := by simp [P, size]
+  have htf : H.CliqueFree 3 := by
+    have small : (F.induce (S : Set (Fin N))).CliqueFree 3 :=
+      (SimpleGraph.cliqueFree_induce_iff F _ 3).mpr (fun {T} _ => tf T)
+    intro T h
+    obtain ⟨V,hV,_⟩ := (SimpleGraph.isNClique_map_iff (by decide : 1 < 3)).mp h
+    exact small V hV
+  have hs {x y} (h : H.Adj x y) : x ∈ P ∧ y ∈ P := by
+    obtain ⟨a,b,_,ea,eb⟩ := (SimpleGraph.map_adj e (F.induce _) x y).mp h
+    exact ⟨Finset.mem_map.mpr ⟨a,Finset.mem_univ _,ea⟩,
+      Finset.mem_map.mpr ⟨b,Finset.mem_univ _,eb⟩⟩
+  have h := cert P H psize htf (fun {_ _} h => hs h) (comparison_relabel_cap e cap)
+  rw [edge_card_canonical] at h ⊢
+  exact h.trans_eq (comparison_relabel_edges e supp)
+
+/-- Relabel only the supported comparison remainder. The new ambient
+label set needs room for its vertices, and the edge count is unchanged. -/
+theorem ComparisonEdgeFloor.relabel {N M C m f : ℕ}
+    (cert : ComparisonEdgeFloor (N := M) C m f) (room : m ≤ M) :
+    ComparisonEdgeFloor (N := N) C m f := by
+  classical
+  intro S F size tf supp cap
+  let e : S ↪ Fin M := (Fintype.equivFin S).toEmbedding.trans
+    (Fin.castLEEmb (by simpa [Fintype.card_coe, size] using room))
+  exact comparisonEdgeFloor_of_embedding cert S F e size tf supp cap
+
 theorem TerminalComparisonGraphs.edge_floor {N : ℕ} {P : Finset (Fin N)}
     (t : TerminalComparisonGraphs N (· ∈ P)) {f : ℕ}
     (floor : ComparisonEdgeFloor (N := N) (safeCap N) P.card f) :

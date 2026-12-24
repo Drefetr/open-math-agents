@@ -2998,3 +2998,97 @@ The pinned Lean 4.33.1 build of `GeneralAllowance.lean` reached the
 stopped at missing `GeneralNoObstruction.olean`. Full project verification
 is still pending. No executable `sorry`, `admit`, or `native_decide` was
 added, and `order67_lean/` was unchanged.
+
+## Minimum-degree comparison recurrence and width-contact price
+
+Started from `e0725458bb49b941d4467c181f3798f55b794db6`, matching the
+cached origin branch.
+
+- `PaidDeletion.comparisonEdgeFloor_step` proves all three lower
+  bounds for the same minimum-degree vertex in the same comparison
+  graph. For a remainder of order m and minimum degree d, the degree
+  sum gives ceil(md/2), deleting the vertex preserves cap C and
+  contributes d, and deleting its closed neighbourhood leaves cap
+  C−1 and order m−d−1. The neighbours are independent. Their whole
+  incidence mass is a cut counted once, which supplies d². The
+  selected vertex has no neighbours outside the closed neighbourhood,
+  so removing it from that side incurs no additional deduction.
+- `comparisonOrderCeiling` starts at 0 for cap 0 and increases by
+  C+1 at cap C. `comparisonEdgeFloor_impossible` shows that orders
+  above this ceiling are impossible. The executable `minDegreeFloor`
+  tests the ceiling, filters degrees whose closed-neighbourhood child
+  exceeds it, and takes the minimum of the three-way maxima. It also
+  keeps the elementary floor and any supplied certified seed.
+  `minDegreeFloor_valid` proves soundness by strong induction on m.
+  The finite sentinel on impossible states supplies a vacuous floor.
+- `ComparisonEdgeFloor.relabel` induces on the supported remainder
+  and embeds those labels into the target ambient order, preserving
+  edges and independence on the remainder.
+  `minDegreeFloor_reducedSeed_valid` transports the existing reduced
+  cap-12 and cap-13 tables under the original `Nine34` and `Ten`
+  certificates. These seed higher caps without needing a new table
+  certificate for each ambient order.
+- `comparison_closed_charge` gives the arbitrary-vertex neighbourhood
+  charge as the sum of its neighbours’ degrees.
+  `comparison_supporting_line` sums the per-vertex bounds, using
+  symmetry to turn that sum into the degree second moment.
+  `comparisonFloor14_73` verifies the 15 cases of
+  d²+F(13,min(67,72−d)) ≥ 7d+300 against the certified strong13 table.
+  The lifted order-67 floor uses an induced 67-vertex subset.
+  Summation then gives 73e ≥ 14e+21,900, hence e ≥ 372.
+  The certified seed uses this bound at cap 14 for order 73 and above.
+- `widthContactUpper` is 3·[(2C−8)N + E + 2X−2D], with full ambient
+  marked excess E on the active set. `reduced_endpoint_price_widthContact`
+  obtains the upper bound from the existing graph width-contact
+  inequality and `reduced_widthScore_eq`. It needs no affine certificate.
+- `graph_width_contact_identity` identifies its exact slack as the
+  sum over inactive vertices of marked degree plus
+  2·max(0,C−4−degree). `reduced_widthContact_identity` shows the raw
+  price exceeds the actual reduced score by three times this quantity.
+  `reduced_endpoint_price_of_widthSlack` can subtract any proved
+  lower bound on this slack. A quantitative slack lower bound or a
+  sharper contact price is still needed where the raw price is too high.
+
+The memoized `GeneralComparisonProbe.py` arithmetic replay gives
+
+| Cap | Remainder | Elementary | Unseeded | Seeded |
+| --- | --- | --- | --- | --- |
+| 13 | 56 | 43 | 153 | 195 |
+| 14 | 56 | 42 | 134 | 162 |
+| 14 | 60 | 46 | 162 | 200 |
+| 14 | 73 | 59 | 271 | 372 |
+| 15 | 64 | 49 | 171 | 205 |
+| 15 | 78 | 63 | 287 | 367 |
+| 16 | 68 | 52 | 180 | 212 |
+| 18 | 80 | 62 | 226 | 262 |
+
+The width probes use aggregate tuples (N,C,j,E,D,X), q=27, β=18,
+and zero crossing marks, so E also bounds the induced energy.
+For (67,13,11,98,130,20), the raw price divided by three is 1084
+and the certified-form comparison/payment expression in the relaxed
+b interval is 1078. The strict inequality would need at least 7 units
+of width slack. The other probe tuples need 63 and 71 units.
+These are arithmetic probes, with no assertion that a host realizes
+the tuples or that the relaxed b interval is sharp.
+
+### Validation
+
+The narrow-import audit in `.local/stage5-audit.log` passed for the
+recurrence, supporting-line bound, cap-14 certificate, seeded floor,
+and reduced prices. The audited dependencies were `propext`,
+`Classical.choice`, and `Quot.sound`. The relabelling check passed
+separately in `.local/relabel-card.log`. Direct comparison of mapped
+edge finsets initially ran into different decidability instances.
+Passing through `Nat.card` of the edge sets made the preservation
+proof independent of those instances. The executable probe searches
+integer slopes and reproduces the 15 checks, and Lean verifies the
+selected slope and intercept with kernel reduction.
+
+The actual Lean 4.33.1 build of `GeneralContactEstimates.lean` hit the
+3,072 MB interpreter limit. The actual smoke test reported a missing
+`GeneralNoObstruction.olean`. The narrow run used copied general
+interfaces and does not verify the full project import closure.
+The existing cap-13 table and 2,376-case kernel scan are unchanged,
+and the independent replay passed. No executable `sorry`, `admit`,
+or `native_decide` was added. The legacy `order67_lean/` sources
+were unchanged.

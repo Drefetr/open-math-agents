@@ -1377,6 +1377,380 @@ theorem terminal_energy_zero
 
 end PaidDeletion
 
+namespace PaidDeletion
+
+open GeneralAllowance
+
+variable {n : ℕ} {F : SimpleGraph (Fin n)} {P : Finset (Fin n)}
+
+theorem restrict_edge_mass (F : SimpleGraph (Fin n)) (S : Finset (Fin n)) :
+    mass F S = 2 * graphEdgeCount (restrict F S) := by
+  rw [← mass_restrict F, mass_univ, twice_eq_edges]
+
+private theorem restrict_floor_bound {C m f : ℕ}
+    (floor : ComparisonEdgeFloor (N := n) C m f)
+    (size : P.card = m) (tf : F.CliqueFree 3)
+    (cap : ∀ T : Finset (Fin n), T ⊆ P → F.IsIndepSet (T : Set (Fin n)) → T.card ≤ C) :
+    (f : ℤ) ≤ graphEdgeCount (restrict F P) := by
+  have htf : (restrict F P).CliqueFree 3 := by
+    intro S h
+    apply tf S
+    refine ⟨?_,h.2⟩
+    intro x hx y hy ne
+    exact (h.1 hx hy ne).1
+  have h := floor P (restrict F P) size htf (fun {_ _} e => e.2) (by
+    intro T sub ind
+    apply cap T sub
+    intro x hx y hy ne edge
+    exact ind hx hy ne ⟨edge, sub hx, sub hy⟩)
+  unfold graphEdgeCount
+  exact_mod_cast h
+
+private theorem into_partition (F : SimpleGraph (Fin n)) {S T : Finset (Fin n)}
+    (sub : T ⊆ S) (x : Fin n) : into F S x = into F T x + into F (S \ T) x := by
+  unfold into
+  rw [add_comm, Finset.sum_sdiff sub]
+
+theorem mass_partition (F : SimpleGraph (Fin n)) {S T : Finset (Fin n)} (sub : T ⊆ S) :
+    mass F S = mass F T + mass F (S \ T) + 2 * cutMass F T (S \ T) := by
+  have sym : cutMass F (S \ T) T = cutMass F T (S \ T) := by
+    unfold cutMass into
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by
+      simp only [incidence, F.adj_comm y x]
+  have total := Finset.sum_sdiff (f := into F S) sub
+  have rows (R : Finset (Fin n)) : (∑ x ∈ R, into F S x) =
+      (∑ x ∈ R, into F T x) + ∑ x ∈ R, into F (S \ T) x := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun x _ => into_partition F sub x
+  rw [rows, rows] at total
+  change cutMass F (S \ T) T + mass F (S \ T) +
+    (mass F T + cutMass F T (S \ T)) = mass F S at total
+  omega
+
+private theorem into_eq_degree (G : SimpleGraph (Fin n)) (S : Finset (Fin n))
+  (supported : ∀ ⦃x y⦄, G.Adj x y → x ∈ S ∧ y ∈ S) (y : Fin n) :
+    into G S y = (graphDegree G y : ℤ) := by
+  rw [into_card]
+  unfold graphDegree
+  congr 2
+  ext z
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨And.right, fun h => ⟨(supported h).2,h⟩⟩
+
+/-- The closed-neighbourhood charge at any vertex, before averaging. -/
+theorem comparison_closed_charge {C m : ℕ} {b : ℕ → ℕ}
+    {S : Finset (Fin n)} {G : SimpleGraph (Fin n)} {x : Fin n}
+    (size : S.card = m) (tf : G.CliqueFree 3)
+    (supported : ∀ ⦃x y⦄, G.Adj x y → x ∈ S ∧ y ∈ S)
+    (cap : ∀ T : Finset (Fin n), T ⊆ S → G.IsIndepSet (T : Set (Fin n)) → T.card ≤ C)
+    (hx : x ∈ S)
+    (closed : ∀ d, d ≤ C → d < m →
+      ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d)) :
+    graphDegree G x ≤ C ∧ graphDegree G x < m ∧
+      (∑ y ∈ S.filter (G.Adj x), (graphDegree G y : ℤ)) + (b (graphDegree G x) : ℤ) ≤
+        graphEdgeCount G := by
+  let d := graphDegree G x
+  let A := S.filter (G.Adj x)
+  let T := S \ A
+  let B := T.erase x
+  have Asub : A ⊆ S := Finset.filter_subset _ _
+  have inneigh (y : Fin n) : y ∈ A ↔ G.Adj x y := by
+    exact ⟨fun h => (Finset.mem_filter.mp h).2, fun h =>
+      Finset.mem_filter.mpr ⟨(supported h).2,h⟩⟩
+  have dcard : A.card = d := by
+    unfold d graphDegree
+    congr 1
+    ext y
+    rw [inneigh]
+    simp
+  have Aind : G.IsIndepSet (A : Set (Fin n)) := by
+    intro y hy z hz _ yz
+    exact tf {x,y,z} (SimpleGraph.is3Clique_triple_iff.mpr
+      ⟨(inneigh y).mp hy,(inneigh z).mp hz,yz⟩)
+  have dcap : d ≤ C := dcard ▸ cap A Asub Aind
+  have xoff : x ∉ A := fun h => G.irrefl ((inneigh x).mp h)
+  have dlt : d < m := by
+    have h := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨Asub,fun eq =>
+      xoff (eq.symm ▸ hx)⟩)
+    omega
+  have xt : x ∈ T := Finset.mem_sdiff.mpr ⟨hx,xoff⟩
+  have Bsub : B ⊆ S := fun _ h => Finset.sdiff_subset (Finset.mem_of_mem_erase h)
+  have Bcard : B.card = m-d-1 := by
+    have ht := Finset.card_sdiff_of_subset Asub
+    have hb := Finset.card_erase_add_one xt
+    change T.card = S.card - A.card at ht
+    change B.card + 1 = T.card at hb
+    omega
+  have noCross (y : Fin n) (hy : y ∈ T) : ¬ G.Adj x y :=
+    fun e => (Finset.mem_sdiff.mp hy).2 ((inneigh y).mpr e)
+  have zero : into G T x = 0 := by
+    apply Finset.sum_eq_zero
+    intro y hy
+    simp [incidence, noCross y hy]
+  have bt := mass_erase G xt
+  change mass G T = mass G B + 2 * into G T x at bt
+  rw [zero, mul_zero, add_zero, restrict_edge_mass G B] at bt
+  have Bcap (R : Finset (Fin n)) (sub : R ⊆ B)
+      (ind : G.IsIndepSet (R : Set (Fin n))) : R.card ≤ C-1 := by
+    have off : x ∉ R := fun h => Finset.notMem_erase x T (sub h)
+    have ins : insert x R ⊆ S := by
+      intro y hy
+      exact (Finset.mem_insert.mp hy).elim (fun h => h.symm ▸ hx) (fun h => Bsub (sub h))
+    have ii : G.IsIndepSet (↑(insert x R) : Set (Fin n)) := by
+      intro y hy z hz ne edge
+      have hy' : y = x ∨ y ∈ R := Finset.mem_insert.mp hy
+      have hz' : z = x ∨ z ∈ R := Finset.mem_insert.mp hz
+      by_cases ey : y = x
+      · have hzR := hz'.resolve_left (fun ez => ne (ey.trans ez.symm))
+        exact noCross z (Finset.mem_of_mem_erase (sub hzR)) (ey ▸ edge)
+      by_cases ez : z = x
+      · exact noCross y (Finset.mem_of_mem_erase (sub (hy'.resolve_left ey))) (ez ▸ edge.symm)
+      exact ind (hy'.resolve_left ey) (hz'.resolve_left ez) ne edge
+    have h := cap _ ins ii
+    rw [Finset.card_insert_of_notMem off] at h
+    omega
+  have smallB := restrict_floor_bound (closed d dcap dlt) Bcard tf Bcap
+  have noA (y : Fin n) (hy : y ∈ A) : into G A y = 0 := by
+    apply Finset.sum_eq_zero
+    intro z hz
+    have none : ¬ G.Adj y z := fun h => Aind hy hz h.ne h
+    simp [incidence, none]
+  have cross : (∑ y ∈ A, (graphDegree G y : ℤ)) = cutMass G A T := by
+    apply Finset.sum_congr rfl
+    intro y hy
+    have row := into_partition G Asub y
+    change _ = _ + into G T y at row
+    rw [into_eq_degree G S supported, noA y hy, zero_add] at row
+    exact row
+  have nonnegA : 0 ≤ mass G A :=
+    Finset.sum_nonneg fun y _ => into_nonneg G A y
+  have partition := mass_partition G Asub
+  change mass G S = mass G A + mass G T + 2 * cutMass G A T at partition
+  rw [supported_mass supported] at partition
+  refine ⟨dcap,dlt,?_⟩
+  change (∑ y ∈ A, (graphDegree G y : ℤ)) + (b d : ℤ) ≤ graphEdgeCount G
+  omega
+
+/-- A nonempty triangle-free remainder has a minimum degree d. The
+three bounds use respectively the degree sum, deleting the vertex, and
+deleting its closed neighbourhood. -/
+theorem comparisonEdgeFloor_step {C m f a : ℕ} {b : ℕ → ℕ} (hm : 0 < m)
+    (erase : ComparisonEdgeFloor (N := n) C (m-1) a)
+    (closed : ∀ d, d ≤ C → d < m →
+      ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d))
+    (combine : ∀ d, d ≤ C → d < m →
+      f ≤ max ((m*d+1)/2) (max (d+a) (d*d+b d))) :
+    ComparisonEdgeFloor (N := n) C m f := by
+  intro S G size tf supported cap
+  have nonempty : S.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨x,hx,least⟩ := Finset.exists_min_image S (graphDegree G) nonempty
+  let d := graphDegree G x
+  obtain ⟨dcap,dlt,charge⟩ := comparison_closed_charge size tf supported cap hx closed
+  have into_degree := into_eq_degree G S supported
+  have cardA : (S.filter (G.Adj x)).card = d := by
+    have h := into_degree x
+    rw [into_card] at h
+    exact_mod_cast h
+  have first : (m : ℤ) * d ≤ mass G S := by
+    have h : (∑ _ ∈ S, (d : ℤ)) ≤ ∑ y ∈ S, into G S y :=
+      Finset.sum_le_sum fun y hy => by rw [into_degree]; exact_mod_cast least y hy
+    simpa [mass, size, nsmul_eq_mul] using h
+  have small : (a : ℤ) ≤ graphEdgeCount (restrict G (S.erase x)) :=
+    restrict_floor_bound erase (by rw [Finset.card_erase_of_mem hx, size]) tf
+      (fun R sub ind => cap R (sub.trans (Finset.erase_subset _ _)) ind)
+  have step := mass_erase G hx
+  rw [into_degree, restrict_edge_mass G (S.erase x)] at step
+  have neighbours : (d : ℤ)*d ≤ ∑ y ∈ S.filter (G.Adj x), (graphDegree G y : ℤ) := by
+    have h : (∑ _ ∈ S.filter (G.Adj x), (d : ℤ)) ≤
+        ∑ y ∈ S.filter (G.Adj x), (graphDegree G y : ℤ) :=
+      Finset.sum_le_sum fun y hy => by exact_mod_cast least y (Finset.mem_filter.mp hy).1
+    simpa [cardA, nsmul_eq_mul] using h
+  rw [supported_mass supported] at first step
+  change (∑ y ∈ S.filter (G.Adj x), (graphDegree G y : ℤ)) + (b d : ℤ) ≤
+    graphEdgeCount G at charge
+  have third := (Int.add_le_add_right neighbours (b d : ℤ)).trans charge
+  unfold graphEdgeCount at *
+  have first' : (m*d+1)/2 ≤ G.edgeFinset.card := by
+    have h : m*d ≤ 2 * G.edgeFinset.card := by exact_mod_cast first
+    omega
+  have second' : d+a ≤ G.edgeFinset.card := by omega
+  have third' : d*d+b d ≤ G.edgeFinset.card := by exact_mod_cast third
+  exact (combine d dcap dlt).trans (max_le first' (max_le second' third'))
+
+/-- Restrict to a smaller remainder without increasing its edge count or
+its independence cap. -/
+theorem comparisonEdgeFloor_lift_order {C m t f : ℕ} (le : t ≤ m)
+    (floor : ComparisonEdgeFloor (N := n) C t f) : ComparisonEdgeFloor (N := n) C m f := by
+  intro S F size tf _ cap
+  obtain ⟨T,sub,tcard⟩ := Finset.exists_subset_card_eq (size.symm ▸ le)
+  have h := restrict_floor_bound floor tcard tf
+    (fun R rsub ind => cap R (rsub.trans sub) ind)
+  have edges := Finset.card_le_card (SimpleGraph.edgeFinset_mono
+    (show restrict F T ≤ F from fun _ _ e => e.1))
+  unfold graphEdgeCount at h
+  omega
+
+/-- Summing the closed-neighbourhood charges converts the neighbour
+degree sums to the second moment of the degrees. A supporting line for
+the resulting per-degree terms gives a linear inequality for the edge count. -/
+theorem comparison_supporting_line {C m : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
+    {S : Finset (Fin n)} {G : SimpleGraph (Fin n)} (size : S.card = m) (tf : G.CliqueFree 3)
+    (supported : ∀ ⦃x y⦄, G.Adj x y → x ∈ S ∧ y ∈ S)
+    (cap : ∀ T : Finset (Fin n), T ⊆ S → G.IsIndepSet (T : Set (Fin n)) → T.card ≤ C)
+    (closed : ∀ d, d ≤ C → d < m →
+      ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d))
+    (line : ∀ d, d ≤ C → d < m → slope * (d : ℤ) + intercept ≤ (d : ℤ)*d + b d) :
+    slope * (2 * graphEdgeCount G) + (m : ℤ) * intercept ≤ (m : ℤ) * graphEdgeCount G := by
+  let d (x : Fin n) : ℤ := graphDegree G x
+  let f (x : Fin n) : ℤ := b (graphDegree G x)
+  have nneigh (x : Fin n) : ((S.filter (G.Adj x)).card : ℤ) = d x := by
+    change ((S.filter (G.Adj x)).card : ℤ) = (graphDegree G x : ℤ)
+    rw [← into_eq_degree G S supported, into_card]
+  have square : (∑ x ∈ S, ∑ y ∈ S.filter (G.Adj x), d y) =
+      ∑ x ∈ S, d x * d x := by
+    calc
+      _ = ∑ x ∈ S, ∑ y ∈ S, if G.Adj x y then d y else 0 := by
+        simp only [Finset.sum_filter]
+      _ = ∑ y ∈ S, ∑ x ∈ S.filter (G.Adj y), d y := by
+        rw [Finset.sum_comm]
+        simp only [Finset.sum_filter]
+        exact Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun x _ => by
+          rw [G.adj_comm x y]
+      _ = _ := Finset.sum_congr rfl fun y _ => by simp [nneigh]
+  have sum_degree : (∑ x ∈ S, d x) = 2 * graphEdgeCount G := by
+    rw [← supported_mass supported]
+    exact Finset.sum_congr rfl fun x _ => (into_eq_degree G S supported x).symm
+  have one (x : Fin n) (hx : x ∈ S) := comparison_closed_charge size tf supported cap hx closed
+  have charges : (∑ x ∈ S, ((∑ y ∈ S.filter (G.Adj x), d y) + f x)) ≤
+      ∑ _ ∈ S, graphEdgeCount G :=
+    Finset.sum_le_sum fun x hx => (one x hx).2.2
+  have lines : (∑ x ∈ S, (slope * d x + intercept)) ≤
+      ∑ x ∈ S, (d x * d x + f x) :=
+    Finset.sum_le_sum fun x hx => line _ (one x hx).1 (one x hx).2.1
+  simp only [Finset.sum_add_distrib, square, Finset.sum_const, nsmul_eq_mul, size] at charges
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, sum_degree, Finset.sum_const,
+    nsmul_eq_mul, size] at lines
+  omega
+
+theorem comparisonEdgeFloor_supportingLine {C m f : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
+    (closed : ∀ d, d ≤ C → d < m →
+      ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d))
+    (line : ∀ d, d ≤ C → d < m → slope * (d : ℤ) + intercept ≤ (d : ℤ)*d + b d)
+    (arith : ∀ e : ℕ, slope * (2 * (e : ℤ)) + (m : ℤ)*intercept ≤ (m : ℤ)*e → f ≤ e) :
+    ComparisonEdgeFloor (N := n) C m f := by
+  intro S G size tf supported cap
+  exact arith _ (comparison_supporting_line size tf supported cap closed line)
+
+/-- An elementary order ceiling obtained by removing a closed neighbourhood.
+It makes infeasible comparison states explicit in the recurrence. -/
+def comparisonOrderCeiling : ℕ → ℕ
+  | 0 => 0
+  | C+1 => comparisonOrderCeiling C + (C+1) + 1
+
+theorem comparisonEdgeFloor_impossible {C m f : ℕ} (large : comparisonOrderCeiling C < m) :
+    ComparisonEdgeFloor (N := n) C m f := by
+  induction C generalizing m with
+  | zero =>
+    intro S F size _ _ cap
+    have pos : 0 < S.card := by simpa [comparisonOrderCeiling, size] using large
+    obtain ⟨x,hx⟩ := Finset.card_pos.mp pos
+    have h := cap {x} (by simpa using hx) (by
+      intro y hy z hz ne _
+      have hy' : y = x := Finset.mem_singleton.mp hy
+      have hz' : z = x := Finset.mem_singleton.mp hz
+      exact ne (hy'.trans hz'.symm))
+    simp at h
+  | succ C ih =>
+    apply comparisonEdgeFloor_step (a := 0) (b := fun _ => f) (by omega)
+    · intro S F size tf sup bound; exact Nat.zero_le _
+    · intro d dc dm
+      apply ih
+      simp only [comparisonOrderCeiling] at large
+      omega
+    · intro d _ _
+      exact le_trans (by omega : f ≤ d*d+f) (le_trans (le_max_right _ _) (le_max_right _ _))
+
+/-- The recurrence is executable, with arbitrary certified seed floors.
+The value at an infeasible state is a finite sentinel; it is certified
+vacuously and is not an estimate for a realizable graph. -/
+def minDegreeFloor (seed : ℕ → ℕ → ℕ) (C m : ℕ) : ℕ :=
+  if hm : m = 0 then seed C 0
+  else if comparisonOrderCeiling C < m then max (seed C m) (m*m+1)
+  else
+    let deleted := minDegreeFloor seed C (m-1)
+    let candidates := (List.range (min C (m-1)+1)).map fun d =>
+      if comparisonOrderCeiling (C-1) < m-d-1 then m*m+1
+      else max ((m*d+1)/2) (max (d+deleted) (d*d+minDegreeFloor seed (C-1) (m-d-1)))
+    max (seed C m) (max (m-C) (candidates.foldl min (m*m+1)))
+termination_by m
+decreasing_by all_goals omega
+
+private theorem foldl_min_le_member (l : List ℕ) (init a : ℕ) (h : a ∈ l) :
+    l.foldl min init ≤ a := by
+  have le_start (xs : List ℕ) (b : ℕ) : xs.foldl min b ≤ b := by
+    induction xs generalizing b with
+    | nil => exact le_rfl
+    | cons v vs ih => exact (ih (min b v)).trans (min_le_left _ _)
+  induction l generalizing init with
+  | nil => cases h
+  | cons x xs ih =>
+    rcases List.mem_cons.mp h with rfl | h
+    · exact (le_start xs _).trans (min_le_right _ _)
+    · exact ih (min init x) h
+
+private theorem comparisonEdgeFloor_max {C m f g : ℕ}
+    (hf : ComparisonEdgeFloor (N := n) C m f)
+    (hg : ComparisonEdgeFloor (N := n) C m g) :
+    ComparisonEdgeFloor (N := n) C m (max f g) :=
+  fun S F size tf supp cap => max_le (hf S F size tf supp cap) (hg S F size tf supp cap)
+
+theorem minDegreeFloor_valid (seed : ℕ → ℕ → ℕ)
+    (certified : ∀ C m, ComparisonEdgeFloor (N := n) C m (seed C m)) (C m : ℕ) :
+    ComparisonEdgeFloor (N := n) C m (minDegreeFloor seed C m) := by
+  induction m using Nat.strong_induction_on generalizing C with
+  | h m ih =>
+    rw [minDegreeFloor]
+    split
+    · rename_i e
+      subst m
+      exact certified C 0
+    split
+    · exact comparisonEdgeFloor_impossible (by assumption)
+    apply comparisonEdgeFloor_max (certified C m)
+    apply comparisonEdgeFloor_max (comparisonEdgeFloor_sub n C m)
+    let b (d : ℕ) := if comparisonOrderCeiling (C-1) < m-d-1 then
+      m*m+1 else minDegreeFloor seed (C-1) (m-d-1)
+    apply comparisonEdgeFloor_step (a := minDegreeFloor seed C (m-1)) (b := b) (by omega)
+    · exact ih _ (by omega) C
+    · intro d _ _
+      unfold b
+      split
+      · exact comparisonEdgeFloor_impossible (by assumption)
+      · exact ih _ (by omega) (C-1)
+    · intro d dc dm
+      calc
+        _ ≤ (if comparisonOrderCeiling (C-1) < m-d-1 then m*m+1 else
+            max ((m*d+1)/2) (max (d+minDegreeFloor seed C (m-1))
+              (d*d+minDegreeFloor seed (C-1) (m-d-1)))) := by
+          apply foldl_min_le_member
+          exact List.mem_map.mpr ⟨d,List.mem_range.mpr (by omega),rfl⟩
+        _ ≤ _ := by
+          by_cases h : comparisonOrderCeiling (C-1) < m-d-1
+          · simp only [h, if_true, b]
+            exact (show m*m+1 ≤ d*d+(m*m+1) by omega).trans
+              ((le_max_right _ _).trans (le_max_right _ _))
+          · simp only [h, if_false, b, le_refl]
+
+/-- A zero seed always certifies the recurrence. -/
+theorem minDegreeFloor_zero_valid (C m : ℕ) :
+    ComparisonEdgeFloor (N := n) C m (minDegreeFloor (fun _ _ => 0) C m) :=
+  minDegreeFloor_valid _ (fun _ _ _ _ _ _ _ _ => Nat.zero_le _) C m
+
+end PaidDeletion
+
+
+
 /-- Parametric excess comparison: the excess of any witness is at most the
 excess of the marked active-support graph `J G`.  This discharges the
 order-67 `Lower33.exc_le` obligation and is proved from `witnessDegree` and
@@ -2419,6 +2793,53 @@ theorem contact_inputs_inequality {n : ℕ} {G : SimpleGraph (Fin n)}
   have h := contact_inequality_of_floor_fuel G hn h4
     ((contact_inputs h4 done ret src).toContactFloorFuelCertificate h4)
   simpa only [contact_inputs, ContactInputs.toContactFloorFuelCertificate] using h
+
+/-- The graph-linked endpoint upper bound already available from the
+width-contact inequality, with the original host's active set. -/
+noncomputable def widthContactUpper {n : ℕ} (G : SimpleGraph (Fin n)) : ℤ :=
+  3 * (widthBase n + graphMarkedExcess G (active G) +
+    2 * (∑ v : Fin n, graphPureExcess G (active G) v) - 2 * graphDebt G (active G))
+
+theorem reduced_endpoint_price_widthContact {n : ℕ} {G : SimpleGraph (Fin n)}
+    {r : Fin n → ℕ} {L : Links G r} (hn : 67 ≤ n) (h4 : G.CliqueFree 4)
+    (stop : NoSigning G) (ret : Retained L) :
+    GeneralAllowance.EndpointPrice (PaidDeletion.widthScore G r) (widthContactUpper G) := by
+  have width := graph_width_contact_inequality G hn h4 (active G)
+  unfold GeneralAllowance.EndpointPrice widthContactUpper
+  rw [PaidDeletion.reduced_widthScore_eq ret stop]
+  omega
+
+/-- The gap in the raw width price is exactly the inactive-vertex slack.
+A proved lower bound on this slack can be subtracted from the price. -/
+theorem reduced_widthContact_identity {n : Nat} {G : SimpleGraph (Fin n)}
+    {r : Fin n -> Nat} {L : Links G r} (stop : NoSigning G) (ret : Retained L) :
+    PaidDeletion.widthScore G r = widthContactUpper G - 3 * graphWidthSlack G (active G) := by
+  have h := graph_width_contact_identity G (active G)
+  rw [PaidDeletion.reduced_widthScore_eq ret stop]
+  unfold widthContactUpper
+  omega
+
+theorem reduced_endpoint_price_of_widthSlack {n : ℕ} {G : SimpleGraph (Fin n)}
+    {r : Fin n → ℕ} {L : Links G r} (stop : NoSigning G) (ret : Retained L)
+    {lower : ℤ} (bound : lower ≤ graphWidthSlack G (active G)) :
+    GeneralAllowance.EndpointPrice (PaidDeletion.widthScore G r) (widthContactUpper G - 3 * lower) := by
+  unfold GeneralAllowance.EndpointPrice
+  rw [reduced_widthContact_identity stop ret]
+  omega
+
+/-- The inactive slack covers every marked edge crossing the active set.
+The resulting upper price uses induced excess, with no crossing surcharge. -/
+theorem reduced_endpoint_price_induced {n : ℕ} {G : SimpleGraph (Fin n)}
+    {r : Fin n → ℕ} {L : Links G r} (stop : NoSigning G) (ret : Retained L) :
+    GeneralAllowance.EndpointPrice (PaidDeletion.widthScore G r)
+      (3 * (widthBase n + graphInducedExcess G (active G) +
+        2 * (∑ v : Fin n, graphPureExcess G (active G) v) - 2 * graphDebt G (active G))) := by
+  have price := reduced_endpoint_price_of_widthSlack stop ret
+    (graphCrossingMarks_le_widthSlack G (active G))
+  unfold GeneralAllowance.EndpointPrice widthContactUpper at price
+  rw [graphMarkedExcess_eq_induced_add_crossing] at price
+  unfold GeneralAllowance.EndpointPrice
+  omega
 
 /-- Convert a separately proved affine endpoint-price certificate into an
 upper bound on the reduced host width. The contact inequality is proved

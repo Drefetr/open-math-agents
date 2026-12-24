@@ -1,0 +1,105 @@
+"""Memoized arithmetic replay of the Lean comparison recurrence.
+
+Width probes use aggregate tuples only. They do not certify host existence
+or exclude any graph.
+"""
+from functools import cache
+from pathlib import Path
+import re
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def lean_table(relative_path, name):
+    source = (ROOT / relative_path).read_text(encoding="utf-8")
+    start = source.index("[", source.index(f"def {name} "))
+    return tuple(map(int, re.findall(r"\d+", source[start:source.index("]", start)])))
+
+
+SEEDS = {
+    12: lean_table("order67_lean/selection32/ReducedFloors.lean", "reduced12"),
+    13: lean_table("GeneralAllowance.lean", "strong13Table"),
+}
+
+
+@cache
+def comparison_floor(cap, order, seeded):
+    table = SEEDS.get(cap, ()) if seeded else ()
+    seed = table[order] if order < len(table) else 0
+    if seeded and cap == 14 and order >= 73:
+        seed = 372
+    if order == 0:
+        return seed
+    if order > cap * (cap + 3) // 2:
+        return max(seed, order * order + 1)
+    deleted = comparison_floor(cap, order - 1, seeded)
+    candidates = (
+        max(
+            (order * degree + 1) // 2,
+            degree + deleted,
+            degree * degree + comparison_floor(cap - 1, order - degree - 1, seeded),
+        )
+        for degree in range(min(cap, order - 1) + 1)
+        if order - degree - 1 <= (cap - 1) * (cap + 2) // 2
+    )
+    return max(seed, order - cap, min(order * order + 1, min(candidates, default=order * order + 1)))
+
+
+def allowance(cap, witness_order, depth, debt):
+    if depth == 0:
+        return cap - 8 + debt // witness_order
+    slack = debt // (witness_order + depth)
+    return 2 * slack + allowance(cap, witness_order, depth - 1, debt + cap - 2 * slack)
+
+
+def width_probe(order, cap, deletions, excess, debt, pure_excess):
+    # Set crossing marks to zero, so marked excess also bounds b here.
+    # Use the smallest payment guaranteed across the relaxed b interval.
+    k = deletions - 1
+    beta = 18
+    b_min = beta + 8 * k
+    b_max = min(excess, debt)
+    payment = min(
+        (4 * cap - 16) * deletions
+        - 2 * (b - b_min)
+        - 2 * allowance(cap, 27, k, debt - b)
+        for b in range(b_min, b_max + 1)
+    )
+    remainder = order - deletions
+    upper = (2 * cap - 8) * order + excess + 2 * pure_excess - 2 * debt
+    target = 4 * comparison_floor(cap, remainder, True) + payment
+    return upper, target, target - upper, max(0, upper - target + 1)
+
+
+def supporting_line(order, closed_floors):
+    """Search integral slopes; Lean checks the selected line separately."""
+    candidates = []
+    for slope in range((order - 1) // 2 + 1):
+        intercept = min(value - slope * degree for degree, value in enumerate(closed_floors))
+        denominator = order - 2 * slope
+        bound = (order * intercept + denominator - 1) // denominator
+        candidates.append((bound, slope, intercept))
+    return max(candidates)
+
+
+def main():
+    closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
+    assert supporting_line(73, closed_floors) == (372, 7, 300)
+    assert all(value >= 7 * degree + 300 for degree, value in enumerate(closed_floors))
+    print("Cap 14, order 73: verified the 15 supporting-line inequalities for 372 edges.")
+    assert comparison_floor(13, 56, False) == 153
+    assert comparison_floor(13, 56, True) == 195
+    print("C   m   m-C   unseeded   seeded")
+    for cap, order in [(13, 56), (14, 56), (14, 60), (14, 73), (15, 64), (15, 78), (16, 68), (18, 80)]:
+        print(cap, order, order - cap, comparison_floor(cap, order, False),
+              comparison_floor(cap, order, True))
+    print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
+    for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
+                    (75, 14, 11, 98, 130, 20)]:
+        print(profile, width_probe(*profile))
+
+
+if __name__ == "__main__":
+    main()
+
