@@ -228,6 +228,29 @@ theorem allowanceAt_step (C q : ℕ) (hq : 0 < q) (k : ℕ) (g l : ℤ)
   termination_by (g / ((q + 1 + k) : ℤ) - l).toNat
   decreasing_by omega
 
+/-- The allowance minus its debt is bounded by its first two values.
+This follows from the two-unit increment bound, with the parity of debt
+determining the base case. -/
+def allowanceEnvelope (C q k : Nat) : Int :=
+  max (allowanceAt C q k 0) (allowanceAt C q k 1 - 1)
+
+theorem allowanceAt_le_envelope (C q : Nat) (hq : 0 < q) (k : Nat)
+    (g : Int) (hg : 0 <= g) : allowanceAt C q k g <= g + allowanceEnvelope C q k := by
+  by_cases h : g < 2
+  · have h' : g = 0 ∨ g = 1 := by omega
+    rcases h' with rfl | rfl
+    · simp only [zero_add, allowanceEnvelope]
+      exact
+        (le_max_left (allowanceAt C q k 0) (allowanceAt C q k 1 - 1))
+    · have := le_max_right (allowanceAt C q k 0) (allowanceAt C q k 1 - 1)
+      unfold allowanceEnvelope
+      omega
+  · have prev := allowanceAt_le_envelope C q hq k (g-2) (by omega)
+    have step := (allowanceAt_pair C q hq k (g-2) g (by omega) (by omega)).2
+    omega
+termination_by g.toNat
+decreasing_by omega
+
 /-- General monotonicity of the original allowance recurrence. -/
 theorem allowance_mono (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g h : ℤ) (le : g ≤ h) :
     allowance N k g ≤ allowance N k h := by

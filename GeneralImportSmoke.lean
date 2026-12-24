@@ -1360,3 +1360,10 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparison_supporting_line
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparisonEdgeFloor_supportingLine
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparisonFloor14_73
+
+#print axioms Erdos151.GeneralAllowance.allowanceAt_le_envelope
+#print axioms Erdos151.GeneralLower.graphInducedExcess_active_eq
+#print axioms Erdos151.GeneralLower.contact_endpoint_of_envelope
+#print axioms Erdos151.GeneralLower.PaidDeletion.cap14At85_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_small_support
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count

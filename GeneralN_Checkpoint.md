@@ -3092,3 +3092,87 @@ The existing cap-13 table and 2,376-case kernel scan are unchanged,
 and the independent replay passed. No executable `sorry`, `admit`,
 or `native_decide` was added. The legacy `order67_lean/` sources
 were unchanged.
+
+## Order-85 cap-14 high-count exclusion band
+
+Started from local commit `413d0f4fde`, carrying forward the certified
+comparison recurrence and induced-width price.
+
+Write C for the actual cap, q for the proven witness-order floor,
+β for the witness excess floor, R for the contact right-hand side,
+D for active debt, and E for induced marked excess. The least-slack
+argument returns a depth index k and auxiliary b with
+`B = β+8*k ≤ b ≤ min(E,D)`.
+
+- `GeneralAllowance.allowanceEnvelope` takes the maximum of
+  `allowanceAt C q k 0` and `allowanceAt C q k 1 - 1`.
+  `allowanceAt_le_envelope` proves
+  `allowanceAt C q k g ≤ g + allowanceEnvelope C q k` for nonnegative g
+  by repeatedly applying the existing two-unit increment bound.
+  Consequently the payment lower bound loses its auxiliary b after
+  substituting g=D−b.
+- `graphInducedExcess_active_eq` identifies the induced excess priced
+  by the contact layer with the initial live energy `exc (J G)`.
+  `PaidDeletion.initial_energy_le_debt` proves E≤D by summing the
+  nonnegative graph-defined slacks.
+- `contact_endpoint_of_envelope` uses the induced-width price and
+  the actual contact-source inequality. The latter gives
+  `C*(D+2X)+4D ≤ R`; using D≥B gives
+  `D+2X ≤ (R-4B)/C`. The sufficient per-depth budget is
+  `widthBase N + (R-4B)/C <
+    4*f(N-(k+1)) + (4*C-16)*(k+1) + 2*B - 2*allowanceEnvelope C q k`.
+  This independently bounds both variable debt and the auxiliary b,
+  and uses the same actual walk and comparison graphs as the prior
+  endpoint theorem.
+- The certified cap-12 table extends cap-13 comparison floors to
+  orders 68 through 76 by checked supporting lines. Induced-subset
+  monotonicity supplies the floor 486 at every larger cap-13 order.
+  These floors give checked cap-14 rows at terminal orders 69 through
+  84. `cap14At85_floor` exposes the resulting graph floors.
+- With N=85, C=14, q=27, β=18 and support at most 42, k≤15.
+  The 16 integer budget margins in increasing k order are
+  `[229,220,208,190,170,161,143,127,106,90,76,62,49,31,17,2]`.
+  `reduced85_small_support` uses these certificates to give a
+  contradiction. `reduced85_high_count` applies it when the high count
+  is at least 43, using the support/high-count disjointness already
+  recorded in `Facts.top`.
+
+The band assumes `safeSetCap 85 = 14`, the established default
+`Facts`, no-signing, completion, retained links and contact sources,
+and the existing `Nine34` and `Ten` comparison inputs. It introduces
+no endpoint-price or comparison-floor assumption for the new band.
+It does not establish the cap value or those structural inputs. The
+case of 42 high vertices and the lower endpoint range remain open
+under this calculation. With the same envelope the next depth,
+k=16 at terminal order 68, misses the strict budget by 10 units.
+The Python probe regenerates the exact Lean row tables and margins.
+
+At k=16, the order-68 line gives 299 edges per comparison graph.
+The comparison-and-payment expression is 2004 against a width
+upper bound of 2014, in units of one third of the width score.
+Closing this depth by this test would require a floor of 302,
+an improvement of 11 in the normalized width bound or payment,
+or a combination. An integer improvement to the price can be
+supplied by a graph-derived lower bound on the inactive width
+slack or by a sharper contact estimate on the reached walk.
+
+The actual `GeneralAllowance`, `GeneralLower`,
+`GeneralHypothesisEquivalence67` and `GeneralImportSmoke` builds were
+attempted serially with the pinned Lean executable and `-j1 -M3072`.
+The runs were stopped by a 4 GiB process-memory or 90-second guard
+during imports, with no completed project build or smoke result.
+The narrow harness extracts the actual comparison and payment proofs
+and uses a reduced interface for the surrounding contact and facts
+modules. The cap-13 table and Lean 2,376-case scan were preserved,
+and the independent 2,376-case arithmetic replay passed. The
+legacy order-67 files were unchanged. The changed proof sources add
+no executable `sorry`, `admit` or `native_decide`.
+
+The final pinned narrow run passed. Its axiom reports for
+`allowanceAt_le_envelope`, `contact_endpoint_of_envelope`,
+`cap14At85_floor`, `reduced85_small_support`, and
+`reduced85_high_count` contain only `propext`,
+`Classical.choice` and `Quot.sound`. The first proof attempt
+rewrote the supported-vertex predicate inside an explicit
+decidability instance. The final proof uses simplification for
+that predicate and finite-set extensionality for the degrees.

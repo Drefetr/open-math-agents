@@ -2857,6 +2857,96 @@ theorem reduced_endpoint_price_of_contact {n : ℕ} {G : SimpleGraph (Fin n)}
   rw [PaidDeletion.reduced_widthScore_eq ret stop]
   exact GeneralAllowance.endpointPrice_of_affine nonneg contact certificate
 
+/-- The induced marked excess priced at the endpoint is precisely the
+initial live excess used by the least-slack payment theorem. -/
+theorem graphInducedExcess_active_eq {n : ℕ} (G : SimpleGraph (Fin n)) :
+    graphInducedExcess G (active G) = exc (J G) := by
+  unfold graphInducedExcess
+  rw [exc_eq_sum]
+  apply Finset.sum_congr rfl
+  intro v _
+  simp only [support_J_iff_active v]
+  by_cases h : active G v
+  · have deg : graphDegree (J G) v = graphInducedMarkedDegree G (active G) v := by
+      unfold graphDegree graphInducedMarkedDegree gcount graphSupport
+      apply congrArg Finset.card
+      apply Finset.ext
+      intro y
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      change ((markedGraph G).Adj v y ∧ active G v ∧ active G y) ↔
+        (markedGraph G).Adj v y ∧ active G y
+      simp only [h, true_and]
+    simp [h, deg]
+  · have zero : graphDegree (J G) v = 0 := by
+      unfold graphDegree
+      simp [J, h]
+    simp [h, zero]
+
+/-- The cap keeps every live slack nonnegative, so induced excess is no
+larger than the active debt. -/
+theorem PaidDeletion.initial_energy_le_debt {n : ℕ} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n)) :
+    exc (J G) ≤ graphDebt G (active G) := by
+  have h : 0 ≤ ∑ v ∈ liveSet G Finset.univ, slackAt G Finset.univ v :=
+    Finset.sum_nonneg fun v _ => slack_nonneg h4 cap v
+  rw [slack_sum, energy_root, liveDebt_root] at h
+  omega
+
+/-- The contact estimate, induced-width price and two-unit allowance
+bound reduce the endpoint test to a single integer budget per depth.
+The budget no longer quantifies over actual debt or the auxiliary b. -/
+theorem contact_endpoint_of_envelope {n : ℕ} {G : SimpleGraph (Fin n)}
+    {r : Fin n → ℕ} {L : Links G r} (hn : 67 ≤ n) (ret : Retained L)
+    (stop : NoSigning G) (done : Complete G) (src : ContactSources n G r)
+    (bad : Bad G) (cap8 : 8 ≤ safeSetCap n) {q : ℕ} (qPos : 0 < q)
+    (orderFloor : OrderFloor G q) (degreePrice : PaidDeletion.LocalDegreePrice G)
+    {β : ℤ} (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    (floor : ℕ → ℕ)
+    (comparison : ∀ k, k+1 ≤ n → q+k ≤ supportSize G →
+      β + 8 * (k : ℤ) ≤ exc (J G) →
+      GeneralAllowance.ComparisonEdgeFloor (N := n) (safeSetCap n)
+        (n - (k+1)) (floor (n - (k+1))))
+    (budget : ∀ k, k+1 ≤ n → q+k ≤ supportSize G → β + 8 * (k : ℤ) ≤ exc (J G) →
+      widthBase n + ((contactRhs n : ℤ) - 4 * (β + 8 * (k : ℤ))) / (safeSetCap n : ℤ) <
+        4 * (floor (n - (k+1)) : ℤ) + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) +
+          2 * (β + 8 * (k : ℤ)) - 2 * GeneralAllowance.allowanceEnvelope (safeSetCap n) q k) :
+    False := by
+  let C : ℤ := safeSetCap n
+  let D := graphDebt G (active G)
+  let X := ∑ v : Fin n, graphPureExcess G (active G) v
+  let U := 3 * (widthBase n + exc (J G) + 2 * X - 2 * D)
+  have price : GeneralAllowance.EndpointPrice (PaidDeletion.widthScore G r) U := by
+    simpa only [U, D, X, graphInducedExcess_active_eq] using
+      reduced_endpoint_price_induced stop ret
+  have contact := contact_inputs_inequality hn bad.free done ret src
+  have contact' : (2*C)*X + (C+4)*D ≤ (contactRhs n : ℤ) := by
+    unfold contactCoeffX contactCoeffD at contact
+    push_cast at contact
+    exact contact
+  have energy := PaidDeletion.initial_energy_le_debt bad.free bad.safeCap
+  apply PaidDeletion.leastSlack_endpoint_of_floors ret stop bad.free bad.safeCap cap8
+    qPos orderFloor degreePrice excessFloor bad.bad price floor comparison
+  intro k b depth size blo bhi bdebt
+  let base := β + 8 * (k : ℤ)
+  have baseD : base ≤ D := by omega
+  have algebra : (2*C)*X + (C+4)*D = C*(D+2*X) + 4*D := by ring
+  have quot : D + 2*X ≤ ((contactRhs n : ℤ) - 4*base) / C := by
+    apply (Int.le_ediv_iff_mul_le (show 0 < C by dsimp [C]; omega)).mpr
+    rw [algebra] at contact'
+    rw [Int.mul_comm]
+    omega
+  have envelope := GeneralAllowance.allowanceAt_le_envelope (safeSetCap n) q qPos k
+    (D-b) (by omega)
+  have numeric := budget k depth size (blo.trans bhi)
+  change widthBase n + ((contactRhs n : ℤ) - 4*base) / C <
+    4 * (floor (n-(k+1)) : ℤ) + (4*C-16)*((k : ℤ)+1) + 2*base -
+      2 * GeneralAllowance.allowanceEnvelope (safeSetCap n) q k at numeric
+  change U < 3 * (4 * (floor (n-(k+1)) : ℤ) +
+    ((4*C-16)*((k : ℤ)+1) - 2*(b-base) -
+      2*GeneralAllowance.allowanceAt (safeSetCap n) q k (D-b)))
+  dsimp [U]
+  omega
+
 /-- Exact order-67 specialization of the contact-inputs estimate when
 `H 67 = 14`, on the witness-union support. -/
 theorem contact_inputs_inequality_at_67 (hH : Erdos151.H 67 = 14)

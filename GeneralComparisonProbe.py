@@ -83,6 +83,37 @@ def supporting_line(order, closed_floors):
     return max(candidates)
 
 
+def band85():
+    """Reproduce the supporting lines and depth budgets of the order-85 band."""
+    cap13_extension = [
+        supporting_line(
+            order,
+            [degree**2 + SEEDS[12][min(67, order - degree - 1)] for degree in range(14)],
+        )
+        for order in range(68, 77)
+    ]
+
+    def floor13(order):
+        return SEEDS[13][order] if order <= 67 else cap13_extension[min(order - 68, 8)][0]
+
+    rows = []
+    margins = []
+    for k in range(16):
+        order = 84 - k
+        row = supporting_line(order, [degree**2 + floor13(order - degree - 1) for degree in range(15)])
+        rows.append(row)
+        base = 18 + 8 * k
+        envelope = max(allowance(14, 27, k, 0), allowance(14, 27, k, 1) - 1)
+        budget = 4 * row[0] + 40 * (k + 1) + 2 * base - 2 * envelope
+        width = 1700 + (4988 - 4 * base) // 14
+        margins.append(budget - width)
+    for name, table in [("cap13Extension", cap13_extension), ("cap14At85", rows)]:
+        lean_entries = lean_table("GeneralHypothesisEquivalence67.lean", name)
+        assert lean_entries == tuple(value for row in table for value in row)
+    assert min(margins) == 2
+    return cap13_extension, rows, margins
+
+
 def main():
     closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
     assert supporting_line(73, closed_floors) == (372, 7, 300)
@@ -94,6 +125,8 @@ def main():
     for cap, order in [(13, 56), (14, 56), (14, 60), (14, 73), (15, 64), (15, 78), (16, 68), (18, 80)]:
         print(cap, order, order - cap, comparison_floor(cap, order, False),
               comparison_floor(cap, order, True))
+    _, _, margins = band85()
+    print("Order-85 cap-14 budget margins, by depth index k=0..15:", margins)
     print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
     for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
                     (75, 14, 11, 98, 130, 20)]:

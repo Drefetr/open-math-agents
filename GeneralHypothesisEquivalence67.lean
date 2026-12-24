@@ -447,4 +447,138 @@ theorem reduced_terminal_width_at_67 (G : SimpleGraph (Fin 67)) {r : Fin 67 → 
   have := (accounting walk).2.2.1
   omega
 
+/-! Order-85 exclusion band. The supplied lines are checked in Lean;
+the external search that found them is not part of the certificate. -/
+
+private def cap13Extension : List (Nat × Nat × Nat) :=
+  [(354, 8, 270), (368, 10, 261), (382, 8, 294), (398, 9, 297), (415, 9, 311), (432, 10, 313), (449, 11, 315), (468, 9, 355), (486, 12, 332)]
+
+private def cap14At85 : List (Nat × Nat × Nat) :=
+  [(554, 13, 382), (537, 11, 394), (520, 11, 380), (502, 9, 390), (483, 11, 350), (467, 9, 360), (450, 10, 334), (434, 9, 332), (417, 9, 318), (401, 8, 315), (386, 9, 292), (372, 7, 300), (356, 7, 286), (341, 7, 273), (327, 7, 261), (313, 7, 249)]
+private def cap13Floor (m : Nat) : Nat :=
+  if m <= 67 then GeneralAllowance.strong13Table.getD m 0
+  else (cap13Extension.getD (min (m-68) 8) (0,0,0)).1
+
+private def cap12Floor (m : Nat) : Nat :=
+  ComparisonFloors.val Selection32.reduced12 (min m 67)
+
+private def cap14FloorAt85 (k : Nat) : Nat :=
+  (cap14At85.getD k (0,0,0)).1
+
+private def lineCheck (m cap : Nat) (row : Nat × Nat × Nat) (child : Nat → Nat) : Bool :=
+  decide (2 * row.2.1 ≤ m ∧
+      (m - 2 * row.2.1) * (row.1 - 1) < m * row.2.2) &&
+    (List.range (cap+1)).all (fun d => decide
+      (row.2.1 * d + row.2.2 ≤ d*d + child (m-d-1)))
+
+private theorem edgeFloor_of_checked_line {N m C : Nat} {row : Nat × Nat × Nat}
+    {child : Nat → Nat}
+    (check : lineCheck m C row child = true)
+    (lower : ∀ d, d ≤ C → d < m →
+      GeneralAllowance.ComparisonEdgeFloor (N := N) (C-1) (m-d-1) (child (m-d-1))) :
+    GeneralAllowance.ComparisonEdgeFloor (N := N) C m row.1 := by
+  have cert := Bool.and_eq_true_iff.mp check
+  have ar := of_decide_eq_true cert.1
+  apply comparisonEdgeFloor_supportingLine lower (slope := (row.2.1 : Int))
+    (intercept := (row.2.2 : Int))
+  · intro d dc _
+    exact_mod_cast of_decide_eq_true
+      (List.all_eq_true.mp cert.2 d (List.mem_range.mpr (by omega)))
+  · intro e h
+    by_contra! bad
+    have le : e ≤ row.1 - 1 := by omega
+    have mul := Nat.mul_le_mul_left (m - 2*row.2.1) le
+    have upper := lt_of_le_of_lt mul ar.2
+    have nonneg : 2*row.2.1 ≤ m := ar.1
+    have strict : ((m - 2*row.2.1 : Nat) : Int) * (e : Int) <
+        (m : Int) * (row.2.2 : Int) := by exact_mod_cast upper
+    rw [Nat.cast_sub nonneg, Nat.cast_mul, Nat.cast_ofNat, sub_mul] at strict
+    have ringId : (2*(row.2.1 : Int)) * e = (row.2.1 : Int) * (2*(e : Int)) := by ring
+    rw [ringId] at strict
+    omega
+
+private theorem cap13Extension_check :
+    (List.range 9).all (fun k =>
+      lineCheck (68+k) 13 (cap13Extension.getD k (0,0,0)) cap12Floor) = true := by
+  decide +kernel
+
+private theorem cap13Floor_valid {N : Nat} (nine : Selection32.Nine34)
+    (ten : ComparisonFloors.Ten) (m : Nat) :
+    GeneralAllowance.ComparisonEdgeFloor (N := N) 13 m (cap13Floor m) := by
+  by_cases h : m ≤ 67
+  · simpa only [cap13Floor, if_pos h] using
+      GeneralAllowance.ComparisonEdgeFloor.relabel (comparisonTable13_at_67 nine ten m) h
+  · let k := min (m-68) 8
+    have hk : k < 9 := by dsimp [k]; omega
+    have hm : 68+k ≤ m := by dsimp [k]; omega
+    unfold cap13Floor
+    rw [if_neg h]
+    apply comparisonEdgeFloor_lift_order (t := 68+k) hm
+    apply edgeFloor_of_checked_line (child := cap12Floor)
+      (List.all_eq_true.mp cap13Extension_check k (List.mem_range.mpr hk))
+    intro d _ _
+    exact comparisonEdgeFloor_lift_order (t := min (68+k-d-1) 67) (min_le_left _ _)
+      (GeneralAllowance.ComparisonEdgeFloor.relabel
+        (comparisonEdgeFloor_at_67 (Selection32.validReduced12 nine ten (min (68+k-d-1) 67)))
+        (min_le_right _ _))
+
+private theorem cap14At85_check :
+    (List.range 16).all (fun k =>
+      lineCheck (84-k) 14 (cap14At85.getD k (0,0,0)) cap13Floor) = true := by
+  decide +kernel
+
+theorem cap14At85_floor {N : Nat} (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {k : Nat} (hk : k ≤ 15) :
+    GeneralAllowance.ComparisonEdgeFloor (N := N) 14 (84-k) (cap14FloorAt85 k) := by
+  apply edgeFloor_of_checked_line (child := cap13Floor)
+    (List.all_eq_true.mp cap14At85_check k (List.mem_range.mpr (by omega)))
+  intro d _ _
+  exact cap13Floor_valid nine ten _
+
+private theorem cap14At85_budget_check :
+    (List.range 16).all (fun k => decide
+      ((1700 : Int) + (4988 - 4*(18+8*(k : Int)))/14 <
+        4*(cap14FloorAt85 k : Int) + 40*((k : Int)+1) + 2*(18+8*(k : Int)) -
+          2*GeneralAllowance.allowanceEnvelope 14 27 k)) = true := by
+  decide +kernel
+
+/-- A higher-cap exclusion band. The remaining inputs are the cap
+value, the established local Facts, and the existing contact and
+comparison certificates. -/
+theorem reduced85_small_support {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (small : supportSize G ≤ 42)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) : False := by
+  have cap8 : 8 ≤ safeSetCap 85 := by omega
+  have cap18 : safeSetCap 85 ≤ 18 := by omega
+  let floor (m : Nat) := cap14FloorAt85 (84-m)
+  apply contact_endpoint_of_envelope (q := 27) (β := 18)
+    (by decide) ret stop done src facts.toBad cap8 (by decide) facts.floor
+    (localDegreePrice_of_defaultFacts facts cap18) facts.individual floor
+  · intro k depth order _
+    have hk : k ≤ 15 := by omega
+    have eq : 85-(k+1) = 84-k := by omega
+    dsimp [floor]
+    rw [cap14, eq, show 84-(84-k)=k by omega]
+    exact cap14At85_floor nine ten hk
+  · intro k depth order _
+    have hk : k ≤ 15 := by omega
+    have eq : 84-(85-(k+1))=k := by omega
+    have line := of_decide_eq_true
+      (List.all_eq_true.mp cap14At85_budget_check k (List.mem_range.mpr (by omega)))
+    simpa [floor, eq, show 84-(84-k)=k by omega, widthBase, capWidthCoeff, contactRhs, cap14] using line
+
+/-- In the order-85 cap-14 band, every case with at least 43 high
+vertices is excluded once the default facts and contact inputs are
+established. -/
+theorem reduced85_high_count {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 43 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    False := by
+  have top := facts.top
+  exact reduced85_small_support facts cap14 (by omega) stop done ret src nine ten
+
 end Erdos151.GeneralLower.PaidDeletion
