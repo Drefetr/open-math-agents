@@ -1255,3 +1255,36 @@ example {G : SimpleGraph (Fin 67)} {Z : Fin 67 → Prop}
     {x y : Fin 67} (b : Erdos151.GeneralLocal28.LateJointlyBare G Z x y) :
     Erdos151.GeneralLocal28.LateJointlyBare G Z y x :=
   Erdos151.GeneralLocal28.lateTurn_at_67 b
+
+example (hH : Erdos151.H 67 = 14)
+    (k : Nat) (g : Int) (hk : k ≤ 10) (lo : 0 ≤ g) (hi : g ≤ 215) :
+    (7 * (Erdos151.GeneralAllowance.massConstant 67 -
+        4 * (Erdos151.GeneralAllowance.strong13Floor 13 (67 - (k + 1)) : Int)
+        - Erdos151.GeneralAllowance.payPerDeletion 67 * ((k : Int) + 1) +
+        2 * Erdos151.GeneralAllowance.allowance 67 k g) ≤
+      3 * (Erdos151.GeneralAllowance.activeBase 67 + (k : Int)) +
+        Erdos151.GeneralAllowance.widthScale 67 *
+          (Erdos151.GeneralAllowance.deletionDepthBase 67 + 8 * (k : Int)) +
+        7 * g -
+        (if k < Erdos151.GeneralAllowance.maxDeletionDepth 67 then
+            Erdos151.GeneralAllowance.cutoffHigh 67
+          else Erdos151.GeneralAllowance.cutoffLow 67)) := by
+  exact Erdos151.GeneralAllowance.allowance_bound_at_67 hH k g
+    (by simpa [Erdos151.GeneralAllowance.maxDeletionDepth,
+      Erdos151.GeneralAllowance.slackIncrement,
+      Erdos151.GeneralAllowance.safeCap_at_67 hH] using hk)
+    lo (by simpa [Erdos151.GeneralAllowance.maxDebt,
+      Erdos151.GeneralAllowance.baseAllowance,
+      Erdos151.GeneralAllowance.baseAllowanceNat,
+      Erdos151.GeneralAllowance.liveSupportReserve,
+      Erdos151.GeneralAllowance.safeCap_at_67 hH] using hi)
+
+example {certifiedFloor : Nat → Nat → Nat}
+    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
+    (N : Nat) (hN : 67 ≤ N)
+    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap N)
+    (k : Nat) (g : Int)
+    (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth N)
+    (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt N) :
+    Erdos151.GeneralLower.AllowanceBound certifiedFloor N k g :=
+  Erdos151.GeneralLower.allowanceBound hfloor N hN hC k g hk lo hi

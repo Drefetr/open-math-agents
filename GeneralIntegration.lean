@@ -213,13 +213,16 @@ theorem exclusion_recurrence_bridge {n : ℕ}
 
 /-- Allowance bound bridge at the general threshold, re-exported next to the
 exclusion interface. -/
-theorem allowance_bound_bridge (N : ℕ) (hN : 67 ≤ N)
+theorem allowance_bound_bridge {certifiedFloor : ℕ → ℕ → ℕ}
+    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
+    (N : ℕ) (hN : 67 ≤ N)
     (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap N)
     (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth N)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt N) :
     7 * (Erdos151.GeneralAllowance.massConstant N -
-          4 * (Erdos151.GeneralAllowance.comparisonFloor N (N - (k + 1)) : ℤ)
+          4 * (certifiedFloor (Erdos151.GeneralAllowance.safeCap N)
+            (N - (k + 1)) : ℤ)
           - Erdos151.GeneralAllowance.payPerDeletion N * ((k : ℤ) + 1)
           + 2 * Erdos151.GeneralAllowance.allowance N k g) ≤
       3 * ((Erdos151.GeneralAllowance.activeBase N : ℤ) + (k : ℤ)) +
@@ -229,7 +232,7 @@ theorem allowance_bound_bridge (N : ℕ) (hN : 67 ≤ N)
         (if k < Erdos151.GeneralAllowance.maxDeletionDepth N then
             Erdos151.GeneralAllowance.cutoffHigh N
           else Erdos151.GeneralAllowance.cutoffLow N) :=
-  Erdos151.GeneralAllowance.allowance_bound N hN hC k g hk lo hi
+  Erdos151.GeneralAllowance.allowance_bound hfloor N hN hC k g hk lo hi
 
 /-- Re-export of the proved deletion-recurrence fact, making the base-case
     assumption `SmallOrderBase n` an explicit parameter. -/

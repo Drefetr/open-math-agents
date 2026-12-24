@@ -2545,3 +2545,63 @@ left untouched.
 - Comment scan of the edited modules found no executable `sorry`, `admit`, or
   `native_decide` (only existing prose mentions).
 - `order67_lean/` was not modified.
+## Allowance certified-floor and mass/width accounting pass
+
+### Certified comparison floor
+
+- `GeneralAllowance.lean` now retains the exact order-67 `strong13Table`
+  (`68` entries) and its `strong13Tail` continuation, and defines the
+  order-67 canonical floor `strong13Floor` (table through remaining order
+  `67`, `eraseStep` tail beyond).
+- Added the explicit `CertifiedFloor` predicate with monotonicity in `m`,
+  exact agreement with `strong13Table` at `C = 13` for `m ≤ 67`, the tail
+  lower bound beyond `67`, and the general analytic lower bound consumed by
+  `allowance_bound`.
+- `allowance_bound` is parameterised over an arbitrary `certifiedFloor`
+  satisfying `CertifiedFloor`, and all `N = 67, …, 75` and `N ≥ 76`
+  corollaries are stated for the canonical `strong13Floor`.
+- The `C = 13` branch is discharged by the kernel-checked `2,376` case scan
+  (`0 ≤ k ≤ 10`, `0 ≤ g ≤ 215`) plus certified floor growth in `N`; the
+  `N = 67` minimum margin remains `5`.
+
+### Mass/width accounting rederivation
+
+- Inspected the order-67 incidence chain:
+  - `Payment.lean`: `residual + p + 2a = 2*twice(bare) + twice(marked)`,
+    with `payAt = 4*bare + 2*markedLive`;
+  - `Choice.lean` / `Debt.lean`: `slackAt = (cap-8) - bare - extra`,
+    `0 ≤ slack`, `0 ≤ extra`, `slack + extra ≤ cap - 8`, giving the
+    per-deletion payment cap `4C - 16`;
+  - `Drop.lean` / `LiveGain.lean`: eight-unit energy drop per live deletion;
+  - `Budget.lean`: `18 + 8n ≤ b`, `27 + n ≤ supportSize`, and the walk
+    algebra producing `1336 = 4*(5*67 - 1)`.
+- Added the cap-compatible mass/width coefficient
+  `massCoefficient N = (safeCap N - 3) / 2`, half the deletion-depth
+  budget, and defined `massConstant N = 4*(massCoefficient N * N - 1)`.
+  At order 67 it is still `(13 - 3)/2 = 5`, hence `massConstant 67 = 1336`.
+- Reason for the correction: the unsuccessful coefficient `C - 8` exceeds
+  half the cap `C / 2` once `C ≥ 17`. Since a triangle-free comparison graph
+  with cap `C` has all degrees at most `C`, its edge floor is at most
+  `C*m/2`; an accounting coefficient above `C/2` makes the inequality
+  impossible even at the exact universal floor. In particular at `k = 0`,
+  `g = 0`, `m = N - 1`, the old accounting gave excess
+  `14(C - 16)N - 30C + 100 > 0` for `C ≥ 17`.
+- `CertifiedFloor.general_lower` and `strong13Floor` now use the compatible
+  bound `((C - 3)/2) * (m + C - 3)` for `C ≥ 14`; the analytic `C ≥ 14`
+  proof was redone with the parity bounds on `(C - 3)/2`, giving high-branch
+  coefficient `176 - 63C ≤ 0` and low-branch excess
+  `-67C + 28a + 159 ≤ 117 - 53C < 0`.
+- Downstream `AllowanceBound`, `StageData.allowance_estimate`,
+  `core_stage_allowance_bound`, and `allowance_bound_bridge` were updated to
+  carry the certified floor function and its certificate explicitly.
+
+### Verification of this pass
+
+- `GeneralAllowance.lean` compiles with Lean 4.33.1 and no `sorry`.
+- The order-67 kernel scan passes all `2,376` cases with minimum margin `5`;
+  the `N = 68` specialization also compiles as a second-order regression.
+- Recompiled the downstream general-layer modules and the import smoke test
+  against the updated interface.
+- No executable `sorry`, `admit`, or `native_decide` was added; axiom
+  reports remain within `propext`, `Classical.choice`, and `Quot.sound`.
+- `order67_lean/` was not modified.

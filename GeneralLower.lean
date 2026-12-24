@@ -984,9 +984,10 @@ theorem contact_inputs_coefficients_at_67 (hH : Erdos151.H 67 = 14) :
 
 /-- Conclusion of the parametric allowance bound, mirroring the statement
 proved in `GeneralAllowance.allowance_bound`. -/
-def AllowanceBound (n : ℕ) (k : ℕ) (g : ℤ) : Prop :=
+def AllowanceBound (certifiedFloor : ℕ → ℕ → ℕ) (n : ℕ) (k : ℕ) (g : ℤ) : Prop :=
   7 * (Erdos151.GeneralAllowance.massConstant n -
-          4 * (Erdos151.GeneralAllowance.comparisonFloor n (n - (k + 1)) : ℤ)
+          4 * (certifiedFloor (Erdos151.GeneralAllowance.safeCap n)
+            (n - (k + 1)) : ℤ)
           - Erdos151.GeneralAllowance.payPerDeletion n * ((k : ℤ) + 1)
           + 2 * Erdos151.GeneralAllowance.allowance n k g) ≤
       3 * ((Erdos151.GeneralAllowance.activeBase n : ℤ) + (k : ℤ)) +
@@ -997,14 +998,16 @@ def AllowanceBound (n : ℕ) (k : ℕ) (g : ℤ) : Prop :=
           else Erdos151.GeneralAllowance.cutoffLow n)
 
 /-- The proved parametric allowance bound, re-exported with its conclusion
-packaged as `AllowanceBound`. -/
-theorem allowanceBound (n : ℕ) (hn : 67 ≤ n)
+packaged as `AllowanceBound`, for any certified comparison floor. -/
+theorem allowanceBound {certifiedFloor : ℕ → ℕ → ℕ}
+    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
+    (n : ℕ) (hn : 67 ≤ n)
     (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n)
     (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt n) :
-    AllowanceBound n k g :=
-  Erdos151.GeneralAllowance.allowance_bound n hn hC k g hk lo hi
+    AllowanceBound certifiedFloor n k g :=
+  Erdos151.GeneralAllowance.allowance_bound hfloor n hn hC k g hk lo hi
 
 /-- A completed link assignment together with the retained data and the
 completed-graph contact sources.  This is the general counterpart of the
@@ -1034,9 +1037,12 @@ structure StageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
       (contactRhs n : ℤ)
   allowance_estimate : ∀ (_hn : 67 ≤ n),
     (_hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n) →
+    ∀ (certifiedFloor : ℕ → ℕ → ℕ),
+    Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor →
     ∀ (k : ℕ) (g : ℤ),
     k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n → 0 ≤ g →
-    g ≤ Erdos151.GeneralAllowance.maxDebt n → AllowanceBound n k g
+    g ≤ Erdos151.GeneralAllowance.maxDebt n →
+      AllowanceBound certifiedFloor n k g
 
 /-- Build the common stage data from completed links and contact sources. -/
 noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams n}
@@ -1049,8 +1055,8 @@ noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams
   contact := contact_inputs f.free done ret src
   contact_estimate := fun hn =>
     contact_inputs_inequality hn f.free done ret src
-  allowance_estimate := fun hn hC k g hk lo hi =>
-    allowanceBound n hn hC k g hk lo hi
+  allowance_estimate := fun hn hC _certifiedFloor hfloor k g hk lo hi =>
+    allowanceBound hfloor n hn hC k g hk lo hi
 
 /-- Parametric reduced endpoint.
 

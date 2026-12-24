@@ -369,11 +369,13 @@ theorem core_stage_allowance_bound {n : ℕ} {P : GeneralLower.FactsParams n}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : GeneralLower.Links G r}
     (sd : GeneralLower.StageData (P := P) L) (hn : 67 ≤ n)
     (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n)
+    {certifiedFloor : ℕ → ℕ → ℕ}
+    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
     (k : ℕ) (g : ℤ)
     (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n)
     (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt n) :
-    GeneralLower.AllowanceBound n k g :=
-  sd.allowance_estimate hn hC k g hk lo hi
+    GeneralLower.AllowanceBound certifiedFloor n k g :=
+  sd.allowance_estimate hn hC certifiedFloor hfloor k g hk lo hi
 
 /-- Connection to the deletion-recurrence interface: a core high-count bound
 is exactly the `HasHighCount` condition on a recurrence state. -/
