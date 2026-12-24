@@ -211,28 +211,32 @@ theorem exclusion_recurrence_bridge {n : ℕ}
     ∃ k ≤ s₀.t + 1, Erdos151.GeneralRecurrence.ColourableRemainder (seq k) :=
   Erdos151.GeneralRecurrence.eventual_colourable_remainder n seq s₀ h0 hstep hpot base
 
-/-- Allowance bound bridge at the general threshold, re-exported next to the
-exclusion interface. -/
-theorem allowance_bound_bridge {certifiedFloor : ℕ → ℕ → ℕ}
-    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
-    (N : ℕ) (hN : 67 ≤ N)
-    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap N)
-    (k : ℕ) (g : ℤ)
-    (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth N)
-    (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt N) :
-    7 * (Erdos151.GeneralAllowance.massConstant N -
-          4 * (certifiedFloor (Erdos151.GeneralAllowance.safeCap N)
-            (N - (k + 1)) : ℤ)
-          - Erdos151.GeneralAllowance.payPerDeletion N * ((k : ℤ) + 1)
-          + 2 * Erdos151.GeneralAllowance.allowance N k g) ≤
-      3 * ((Erdos151.GeneralAllowance.activeBase N : ℤ) + (k : ℤ)) +
-        Erdos151.GeneralAllowance.widthScale N *
-          (Erdos151.GeneralAllowance.deletionDepthBase N + 8 * (k : ℤ)) +
-        7 * g -
-        (if k < Erdos151.GeneralAllowance.maxDeletionDepth N then
-            Erdos151.GeneralAllowance.cutoffHigh N
-          else Erdos151.GeneralAllowance.cutoffLow N) :=
-  Erdos151.GeneralAllowance.allowance_bound hfloor N hN hC k g hk lo hi
+/-- Same-walk bridge at a general threshold: terminal width, endpoint price,
+and the required payment contradict one another. -/
+theorem same_walk_bridge {W U e0 e1 p : ℤ}
+    (terminal_width : Erdos151.GeneralAllowance.TerminalWidth W e0 e1 p)
+    (endpoint_price : Erdos151.GeneralAllowance.EndpointPrice W U)
+    (required_payment : Erdos151.GeneralAllowance.RequiredPayment U e0 e1 p) :
+    False :=
+  Erdos151.GeneralAllowance.same_walk_contradiction terminal_width endpoint_price
+    required_payment
+
+/-- Graph-realised payment bridge: any host carrying a `GraphPaymentBounds`
+datum is impossible. -/
+theorem graph_payment_bridge {N : ℕ} {G : SimpleGraph (Fin N)}
+    (data : Erdos151.GeneralAllowance.GraphPaymentBounds N G) : False :=
+  Erdos151.GeneralAllowance.GraphPaymentBounds.false data
+
+/-- Order-67 endpoint same-walk bridge: the existing strict endpoint price
+together with terminal width and required payment is contradictory. -/
+theorem endpoint_same_walk_bridge {W L e0 e1 p : ℤ}
+    (terminal_width : Erdos151.GeneralAllowance.TerminalWidth W e0 e1 p)
+    (endpoint_price : W + 3 * (L - 1336) < 0)
+    (required_payment :
+      Erdos151.GeneralAllowance.RequiredPayment
+        (Erdos151.GeneralAllowance.endpointUpper L) e0 e1 p) : False :=
+  Erdos151.GeneralAllowance.endpoint_same_walk_contradiction terminal_width
+    endpoint_price required_payment
 
 /-- Re-export of the proved deletion-recurrence fact, making the base-case
     assumption `SmallOrderBase n` an explicit parameter. -/

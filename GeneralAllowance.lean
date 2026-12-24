@@ -18,35 +18,38 @@ Every constant is derived from the actual safe-set cap
 * `liveSupportReserve N = 2 * C + 17` is the cap-derived support budget
   (43 at order 67), and `maxDebt N = (C - 8) * liveSupportReserve N`
   (215 at order 67);
-* `massCoefficient N = (C - 3) / 2` is the cap-compatible mass/width
-  coefficient (5 at order 67).  It is half the deletion-depth budget and
-  therefore never exceeds the triangle-free average degree cap `C / 2`;
-  `massConstant N = 4 * (massCoefficient N * N - 1)` is still `1336` at
-  order 67.  The earlier use of the unfilled-debt coefficient `C - 8` here
-  exceeded `C / 2` for `C ≥ 17`, so no genuine comparison floor could pay
-  the mass term at `N = R(3,C+1)`;
+* `massConstant N = 4 * (massCoefficient N * N - 1)` is retained as the
+  cap-13 benchmark (`1336` at order 67); its coefficient is not used as a
+  universal graph mass bound for `C ≥ 14`;
 * `deletionDepthBase N = 2 * C - 8` is the cap width coefficient
   (18 at order 67) and `payPerDeletion N = 2 * deletionDepthBase N`
   (36 at order 67);
 * `widthScale N = 2 * 8 = 16` is twice the witness minimum degree;
 * `cutoffHigh N = 4 * activeBase N - 1` and
   `cutoffLow N = 2 * activeBase N + 3` (107 and 57 at order 67);
-* `certifiedFloor C m` is a certified comparison-floor interface: the
-  order-67 table `strong13Table` is preserved exactly at `C = 13` (and is
-  continued beyond order `67` by the `eraseStep` tail `strong13Tail`), with
-  monotonicity and the lower bounds consumed by `allowance_bound` exposed in
-  the explicit `CertifiedFloor` predicate.  The canonical instance
-  `strong13Floor` supplies the table at `C = 13` and the cap-linear lower
-  bound for `C ≥ 14`.
+* `certifiedFloor C m` is the certified comparison-floor interface for the
+  retained cap-13 regression: the order-67 table `strong13Table` is
+  preserved exactly at `C = 13` (and continued beyond order `67` by the
+  `eraseStep` tail `strong13Tail`) with monotonicity.  The former universal
+  `general_lower` field is removed because the numerical bound
+  `(C - 3) * (m + C - 3) / 2` conflicts with the universal triangle-free
+  edge upper bound `C * m / 2` for large `C`;
+* for general orders, `TerminalWidth`, `EndpointPrice`, and
+  `RequiredPayment` form the same-walk interface between the deletion-walk
+  terminal bound and the endpoint price.  The theorem
+  `same_walk_contradiction` proves they are incompatible, and
+  `GraphPaymentBounds` / `GraphRealisedPaymentBound` keep the unproved
+  graph-level bounds explicit and auditable.
 
-The recurrence upper bound and the parametric inequality `allowance_bound`
-are proved for every `N` with `13 ≤ C`.  The `C = 13` branch reduces to the
-finite order-67 table check (all `0 ≤ k ≤ 10`, `0 ≤ g ≤ 215`) using the
-certified monotonicity/growth of the floor; the `C ≥ 14` branch uses the
-certified lower bound.  The `N = 67, …, 75` corollaries record exact cap-13
-specializations under `H N = 14`.
+The cap-13 inequality is proved for every `N` with `C = 13` by the finite
+order-67 table check (all `0 ≤ k ≤ 10`, `0 ≤ g ≤ 215`) using the certified
+monotonicity/growth of the floor; the `N = 67, …, 75` corollaries record
+exact cap-13 specializations under `H N = 14`.  General orders use the
+same-walk bridge rather than a guessed universal mass coefficient.
 -/
 namespace Erdos151.GeneralAllowance
+
+open scoped Classical
 
 set_option linter.unusedVariables false
 
@@ -217,11 +220,10 @@ theorem allowance_step (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g l : ℤ)
 noncomputable def maxDebt (N : ℕ) : ℤ :=
   baseAllowance N * (liveSupportReserve N : ℤ)
 
-/-- Cap-compatible mass/width coefficient: half the deletion-depth budget
-`C - 3`.  At `C = 13` this is `5`, matching the order-67 coefficient in
-`massConstant 67 = 4 * (5 * 67 - 1) = 1336`.  Unlike the unfilled-debt
-coefficient `C - 8`, it never exceeds the triangle-free average degree cap
-`C / 2`, so the mass term cannot outgrow every genuine comparison floor. -/
+/-- Cap-compatible mass/width coefficient for the retained cap-13 benchmark
+(5 at `C = 13`).  It is no longer imported as a universal graph mass
+coefficient for general caps; general orders use the same-walk payment
+interface instead. -/
 noncomputable def massCoefficient (N : ℕ) : ℕ :=
   (safeCap N - 3) / 2
 
@@ -327,28 +329,29 @@ theorem strong13Tail_ge_closed (t : ℕ) :
         _ = c * (n - 2) + 11 * (n - 2) := h2
         _ ≤ n * c + (n - 2) - 1 := h4
 
-/-- The canonical certified comparison floor.  At `C = 13` it is the exact
+/-- The canonical cap-13 comparison floor.  At `C = 13` it is the exact
 order-67 `strong13` table through remaining order `67`, continued by the
-`eraseStep` tail beyond `67`; at `C ≥ 14` it is the cap-linear lower bound
-used by the analytic allowance proof. -/
+`eraseStep` tail beyond `67`.  For `C ≠ 13` it is `0`: there is no imported
+universal numerical floor for general cap; the general-order route uses the
+graph-realised same-walk payment interface instead. -/
 def strong13Floor (C m : ℕ) : ℕ :=
   if C = 13 then
     if m ≤ 67 then strong13Table.getD m 0
     else strong13Tail (m - 67)
   else
-    ((C - 3) / 2) * (m + (C - 3))
+    0
 
-/-- Certified comparison-floor interface.  For general cap `C`, the
-inequality of `allowance_bound` is parameterised by any function satisfying
-these fields rather than by a fixed tail formula. -/
+/-- Certified comparison-floor interface for the retained cap-13 regression.
+The former universal `general_lower` field is removed; it conflicted with the
+universal triangle-free edge upper bound `C * m / 2` for large `C`.  General
+orders are handled by `TerminalWidth`, `EndpointPrice`, `RequiredPayment`,
+and the same-walk bridge below. -/
 structure CertifiedFloor (certifiedFloor : ℕ → ℕ → ℕ) : Prop where
   mono : ∀ C m₁ m₂, m₁ ≤ m₂ → certifiedFloor C m₁ ≤ certifiedFloor C m₂
   thirteen_eq : ∀ m, m ≤ 67 →
     certifiedFloor 13 m = strong13Table.getD m 0
   thirteen_tail : ∀ m, 67 < m →
     338 + 11 * (m - 67) ≤ certifiedFloor 13 m
-  general_lower : ∀ C m, 14 ≤ C →
-    ((C - 3) / 2) * (m + (C - 3)) ≤ certifiedFloor C m
 
 /-- The order-67 table has length `68` (`m = 0, …, 67`). -/
 theorem strong13Table_length : strong13Table.length = 68 := by decide
@@ -432,7 +435,7 @@ theorem strong13Floor_mono (C : ℕ) {m₁ m₂ : ℕ} (h : m₁ ≤ m₂) :
       · rw [if_neg h1, if_neg h2]
         exact strong13Tail_mono (by omega)
   · simp only [strong13Floor, if_neg hC]
-    exact Nat.mul_le_mul_left _ (Nat.add_le_add_right h _)
+    exact Nat.zero_le 0
 
 /-- The canonical floor satisfies the certified-interface obligations. -/
 theorem strong13Floor_certified : CertifiedFloor strong13Floor where
@@ -447,11 +450,175 @@ theorem strong13Floor_certified : CertifiedFloor strong13Floor where
     unfold strong13Floor
     rw [if_pos rfl, if_neg hnot]
     exact strong13Tail_ge_closed (m - 67)
-  general_lower := by
-    intro C m hC
-    have hne : C ≠ 13 := by omega
-    unfold strong13Floor
-    rw [if_neg hne]
+
+/- ## Same-walk bridge and graph-realised payment bounds
+
+At order 67 the constant `1336` is shared by the deletion-walk terminal
+bound and the endpoint price.  For a general order, let `W` be the actual
+host width score, `U` its certified endpoint upper bound, `e0` and `e1` the
+two terminal comparison-graph edge counts, and `p` the payment accumulated
+along the same deletion walk.  The three graph-level conditions are:
+
+* terminal width: `3 * (2 * (e0 + e1) + p) ≤ W`;
+* endpoint price: `W ≤ U`;
+* required payment: `U < 3 * (2 * (e0 + e1) + p)` (the integer form of
+  `2 * (e0 + e1) + p ≥ ⌊U / 3⌋ + 1`).
+
+They contradict one another immediately.  The structures below keep each
+graph bound explicit, so the remaining combinatorics stay auditable.
+-/
+
+/-- Terminal-width bound on the two terminal comparison graphs of a deletion
+walk. -/
+def TerminalWidth (W e0 e1 p : ℤ) : Prop :=
+  3 * (2 * (e0 + e1) + p) ≤ W
+
+/-- Certified endpoint-price upper bound on the host width score. -/
+def EndpointPrice (W U : ℤ) : Prop :=
+  W ≤ U
+
+/-- Required deletion-walk payment at a certified endpoint upper bound `U`,
+written without floor notation: `U < 3 * (2 * (e0 + e1) + p)`.  For integral
+values this is equivalent to `2 * (e0 + e1) + p ≥ ⌊U / 3⌋ + 1`. -/
+def RequiredPayment (U e0 e1 p : ℤ) : Prop :=
+  U < 3 * (2 * (e0 + e1) + p)
+
+/-- The same-walk contradiction: a walk cannot have terminal width `≤ W`,
+endpoint price `W ≤ U`, and required payment above `U`. -/
+theorem same_walk_contradiction {W U e0 e1 p : ℤ}
+    (terminal_width : TerminalWidth W e0 e1 p)
+    (endpoint_price : EndpointPrice W U)
+    (required_payment : RequiredPayment U e0 e1 p) : False := by
+  unfold TerminalWidth EndpointPrice RequiredPayment at *
+  omega
+
+/-- Packaged same-walk interface: the three conditions at one walk. -/
+structure SameWalk (W U e0 e1 p : ℤ) : Prop where
+  terminal_width : TerminalWidth W e0 e1 p
+  endpoint_price : EndpointPrice W U
+  required_payment : RequiredPayment U e0 e1 p
+
+theorem SameWalk.false {W U e0 e1 p : ℤ} (h : SameWalk W U e0 e1 p) : False :=
+  same_walk_contradiction h.terminal_width h.endpoint_price h.required_payment
+
+/-- The general-order same-walk bridge: the contradiction form of the
+allowance/payment estimates.  It replaces the former universal numerical
+`allowance_bound` inequality. -/
+theorem allowance_bound {W U e0 e1 p : ℤ}
+    (terminal_width : TerminalWidth W e0 e1 p)
+    (endpoint_price : EndpointPrice W U)
+    (required_payment : RequiredPayment U e0 e1 p) : False :=
+  same_walk_contradiction terminal_width endpoint_price required_payment
+
+/-- Ordered edge count of a finite simple graph. -/
+noncomputable def graphEdgeCount {N : ℕ} (F : SimpleGraph (Fin N)) : ℤ :=
+  (F.edgeFinset.card : ℤ)
+
+/-- Actual terminal comparison graphs on a deletion remainder: two
+triangle-free graphs supported on the same remainder set with independent
+sets bounded by the safe-set cap `cap`. -/
+structure TerminalComparisonGraphs (N : ℕ) where
+  cap : ℕ
+  remainder : Fin N → Prop
+  graph₀ : SimpleGraph (Fin N)
+  graph₁ : SimpleGraph (Fin N)
+  triangleFree₀ : graph₀.CliqueFree 3
+  triangleFree₁ : graph₁.CliqueFree 3
+  supported₀ : ∀ ⦃u v : Fin N⦄, graph₀.Adj u v → remainder u ∧ remainder v
+  supported₁ : ∀ ⦃u v : Fin N⦄, graph₁.Adj u v → remainder u ∧ remainder v
+  independentBound₀ : ∀ S : Finset (Fin N),
+    graph₀.IsIndepSet (S : Set (Fin N)) → S.card ≤ cap
+  independentBound₁ : ∀ S : Finset (Fin N),
+    graph₁.IsIndepSet (S : Set (Fin N)) → S.card ≤ cap
+
+/-- The forked graph-realised payment datum for a single deletion walk on a
+host `G`: a host width score `W`, certified upper bound `U`, actual terminal
+comparison graphs, and walk payment `p` with all three same-walk conditions.
+The graph bounds themselves are fields; this module does not assume a
+universal mass coefficient. -/
+structure GraphPaymentBounds (N : ℕ) (G : SimpleGraph (Fin N)) where
+  width : ℤ
+  upper : ℤ
+  payment : ℤ
+  comparisons : TerminalComparisonGraphs N
+  terminal_width :
+    TerminalWidth width
+      (graphEdgeCount comparisons.graph₀)
+      (graphEdgeCount comparisons.graph₁) payment
+  endpoint_price : EndpointPrice width upper
+  required_payment :
+    RequiredPayment upper
+      (graphEdgeCount comparisons.graph₀)
+      (graphEdgeCount comparisons.graph₁) payment
+
+theorem GraphPaymentBounds.false {N : ℕ} {G : SimpleGraph (Fin N)}
+    (d : GraphPaymentBounds N G) : False :=
+  same_walk_contradiction d.terminal_width d.endpoint_price d.required_payment
+
+/-- Graph-realised payment lower bound alone: on actual terminal comparison
+graphs of a deletion walk, the walk payment meets the required-payment
+threshold for the certified endpoint upper bound `U`.  Closing this datum
+from the general deletion incidence remains the open graph obligation. -/
+structure GraphRealisedPaymentBound (N : ℕ) (G : SimpleGraph (Fin N))
+    (U : ℤ) where
+  payment : ℤ
+  comparisons : TerminalComparisonGraphs N
+  required_payment :
+    RequiredPayment U
+      (graphEdgeCount comparisons.graph₀)
+      (graphEdgeCount comparisons.graph₁) payment
+
+/-- A graph-realised payment bound for the same terminal graphs and payment
+closes the same-walk contradiction once terminal width and endpoint price are
+supplied. -/
+theorem GraphRealisedPaymentBound.false {N : ℕ} {G : SimpleGraph (Fin N)}
+    {U W : ℤ} (b : GraphRealisedPaymentBound N G U)
+    (terminal_width : TerminalWidth W
+      (graphEdgeCount b.comparisons.graph₀)
+      (graphEdgeCount b.comparisons.graph₁) b.payment)
+    (endpoint_price : EndpointPrice W U) : False :=
+  same_walk_contradiction terminal_width endpoint_price b.required_payment
+
+/-- Order-67 endpoint upper bound corresponding to loss `L`:
+`U = 3 * (1336 - L) - 1`. -/
+def endpointUpper (L : ℤ) : ℤ := 3 * (1336 - L) - 1
+
+/-- At order 67 the endpoint price `W ≤ endpointUpper L` is exactly the
+existing strict endpoint inequality `W + 3 * (L - 1336) < 0`. -/
+theorem endpointPrice_endpointUpper_iff (W L : ℤ) :
+    EndpointPrice W (endpointUpper L) ↔ W + 3 * (L - 1336) < 0 := by
+  unfold EndpointPrice endpointUpper
+  constructor <;> intro h <;> omega
+
+/-- At order 67 the required-payment condition for `endpointUpper L` is
+exactly `1336 - L ≤ 2 * (e0 + e1) + p`, recovering the existing allowance
+payment target. -/
+theorem requiredPayment_endpointUpper_iff (L e0 e1 p : ℤ) :
+    RequiredPayment (endpointUpper L) e0 e1 p ↔
+      1336 - L ≤ 2 * (e0 + e1) + p := by
+  unfold RequiredPayment endpointUpper
+  constructor <;> intro h <;> omega
+
+/-- The order-67 terminal comparison floor together with the walk payment
+target implies the required payment for `endpointUpper L`. -/
+theorem requiredPayment_endpointUpper_of_floor
+    {L floor e0 e1 p : ℤ}
+    (paid : 1336 - L ≤ 4 * floor + p)
+    (floor_le : 2 * floor ≤ e0 + e1) :
+    RequiredPayment (endpointUpper L) e0 e1 p := by
+  rw [requiredPayment_endpointUpper_iff]
+  omega
+
+/-- Order-67 form of the same-walk bridge: terminal width, the existing
+endpoint price, and the required payment contradict one another. -/
+theorem endpoint_same_walk_contradiction
+    {W L e0 e1 p : ℤ}
+    (terminal_width : TerminalWidth W e0 e1 p)
+    (endpoint_price : W + 3 * (L - 1336) < 0)
+    (required_payment : RequiredPayment (endpointUpper L) e0 e1 p) : False :=
+  same_walk_contradiction terminal_width
+    ((endpointPrice_endpointUpper_iff W L).mpr endpoint_price)
+    required_payment
 
 /-- Order-67 cap value when `H 67 = 14`. -/
 theorem safeCap_at_67 (hH : Erdos151.H 67 = 14) : safeCap 67 = 13 := by
@@ -706,7 +873,7 @@ set_option maxHeartbeats 2000000 in
 the inequality hardest at `N = 67`; increasing `N` adds at least five edges
 per new vertex to the comparison floor while the mass grows by only `4 * 5`
 per vertex. -/
-private theorem allowance_bound_cap13
+theorem allowance_bound_cap13
     {certifiedFloor : ℕ → ℕ → ℕ} (hfloor : CertifiedFloor certifiedFloor)
     (N : ℕ) (hn : 67 ≤ N) (hCap13 : safeCap N = 13)
     (k : ℕ) (g : ℤ) (hk : k ≤ maxDeletionDepth N)
@@ -804,221 +971,6 @@ private theorem allowance_bound_cap13
     nlinarith [hgrowthI']
   exact le_trans hLHS_le67 h67
 
-set_option maxHeartbeats 4000000 in
-/-- Parametric allowance inequality, parameterised over any certified
-comparison-floor function.  The cap-13 branch uses the exact order-67 table;
-the `C ≥ 14` branch uses the certified linear lower bound. -/
-theorem allowance_bound {certifiedFloor : ℕ → ℕ → ℕ}
-    (hfloor : CertifiedFloor certifiedFloor)
-    (N : ℕ) (hn : 67 ≤ N)
-    (hC : 13 ≤ safeCap N) (k : ℕ) (g : ℤ)
-    (hk : k ≤ maxDeletionDepth N) (lo : 0 ≤ g) (hi : g ≤ maxDebt N) :
-    7 * (massConstant N -
-        4 * (certifiedFloor (safeCap N) (N - (k + 1)) : ℤ)
-      - payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g) ≤
-    3 * ((activeBase N : ℤ) + (k : ℤ)) +
-      widthScale N * (deletionDepthBase N + 8 * (k : ℤ)) +
-      7 * g -
-      (if k < maxDeletionDepth N then cutoffHigh N else cutoffLow N) := by
-  by_cases hCap13 : safeCap N = 13
-  · exact allowance_bound_cap13 hfloor N hn hCap13 k g hk lo hi
-  · have hC14 : 14 ≤ safeCap N := by omega
-    set C : ℕ := safeCap N with hCdef
-    have hC13 : (13 : ℤ) ≤ (C : ℤ) := by exact_mod_cast hC
-    have hC14I : (14 : ℤ) ≤ (C : ℤ) := by exact_mod_cast hC14
-    have hC8 : 8 ≤ C := by omega
-    have hbase : baseAllowance N = (C : ℤ) - 8 := by
-      apply baseAllowance_eq
-      omega
-    have hmd : maxDeletionDepth N = C - 3 := rfl
-    have hmdI : (maxDeletionDepth N : ℤ) = (C : ℤ) - 3 := by
-      rw [hmd]
-      rw [Nat.cast_sub (by omega : 3 ≤ C)]
-      omega
-    have hcle : C ≤ N - 1 := by
-      simpa [C] using safeCap_le_sub_one N
-    have hkC : k ≤ C - 3 := by simpa [hmd] using hk
-    have hkN : k + 1 ≤ N := by omega
-    have hm_cast : ((N - (k + 1) : ℕ) : ℤ) = (N : ℤ) - (k : ℤ) - 1 := by
-      have hsub : (N - (k + 1) : ℕ) + (k + 1) = N := Nat.sub_add_cancel hkN
-      have hcast := congrArg (fun x : ℕ => (x : ℤ)) hsub
-      push_cast at hcast
-      linarith
-    let a : ℕ := (C - 3) / 2
-    have hC3 : 3 ≤ C := by omega
-    have hdivmod := Nat.div_add_mod (C - 3) 2
-    have hmodlt := Nat.mod_lt (C - 3) (by decide : 0 < 2)
-    have hdivcast := congrArg (fun x : ℕ => (x : ℤ)) hdivmod
-    have ha_le : 2 * (a : ℤ) ≤ (C : ℤ) - 3 := by
-      dsimp [a]
-      push_cast at hdivcast
-      rw [Nat.cast_sub hC3] at hdivcast
-      omega
-    have ha_ge : (5 : ℤ) ≤ (a : ℤ) := by
-      have hrem : (((C - 3) % 2 : ℕ) : ℤ) ≤ 1 := by
-        have hle : (C - 3) % 2 ≤ 1 := by omega
-        exact_mod_cast hle
-      dsimp [a]
-      push_cast at hdivcast
-      rw [Nat.cast_sub hC3] at hdivcast
-      omega
-    have hmassCoeff : massCoefficient N = a := by
-      unfold massCoefficient
-      have hCs : safeCap N = C := hCdef.symm
-      rw [hCs]
-    have hfloor_LB := hfloor.general_lower C (N - (k + 1)) hC14
-    have hfloor_LBI :
-        (((a * ((N - (k + 1)) + (C - 3)) : ℕ)) : ℤ) ≤
-          (certifiedFloor C (N - (k + 1)) : ℤ) := by
-      exact_mod_cast hfloor_LB
-    have hold_cast :
-        (((a * ((N - (k + 1)) + (C - 3)) : ℕ)) : ℤ) =
-          (a : ℤ) * ((N : ℤ) - (k : ℤ) - 1 + ((C : ℤ) - 3)) := by
-      rw [Nat.cast_mul, Nat.cast_add, Nat.cast_sub hC3, hm_cast]
-      norm_num
-    have hls : (liveSupportReserve N : ℤ) = 2 * (C : ℤ) + 17 := by
-      unfold liveSupportReserve
-      push_cast
-      ring
-    have hmax : maxDebt N = ((C : ℤ) - 8) * (2 * (C : ℤ) + 17) := by
-      unfold maxDebt
-      rw [hbase, hls]
-    have hdom : g ≤ maxDebt N + (C : ℤ) * ((maxDeletionDepth N - k : ℕ) : ℤ) := by
-      have hnonneg : (0 : ℤ) ≤ ((maxDeletionDepth N - k : ℕ) : ℤ) := by positivity
-      have hCnonneg : (0 : ℤ) ≤ (C : ℤ) := by positivity
-      nlinarith
-    have hallow : allowance N k g ≤
-        baseAllowance N + 2 * (C : ℤ) * (k : ℤ) + g / 2 := by
-      have h := allowance_upper N (by simpa [C] using hC) k hk g lo hdom
-      simpa [C] using h
-    have hgdiv : 14 * (g / 2) ≤ 7 * g := by
-      have hmul := Int.ediv_mul_le g (by decide : (2 : ℤ) ≠ 0)
-      nlinarith [hmul]
-    have hpay : payPerDeletion N = 4 * (C : ℤ) - 16 := by
-      unfold payPerDeletion deletionDepthBase
-      ring
-    have hwidth : widthScale N = 16 := by
-      unfold widthScale witnessDegreeFloor
-      norm_num
-    have hdeletion : deletionDepthBase N = 2 * (C : ℤ) - 8 := rfl
-    have hactive : (activeBase N : ℤ) = 2 * (C : ℤ) + 1 := by
-      unfold activeBase
-      push_cast
-      ring
-    have hcutH : cutoffHigh N = 8 * (C : ℤ) + 3 := by
-      unfold cutoffHigh
-      rw [hactive]
-      ring
-    have hcutL : cutoffLow N = 4 * (C : ℤ) + 5 := by
-      unfold cutoffLow
-      rw [hactive]
-      ring
-    have hmass : massConstant N = 4 * ((a : ℤ) * (N : ℤ) - 1) := by
-      unfold massConstant
-      rw [hmassCoeff]
-    let R : ℤ :=
-      14 * (-2 * (C : ℤ) * (a : ℤ) - 2 * (C : ℤ) * (k : ℤ) - 2 * (C : ℤ) +
-        2 * (a : ℤ) * (k : ℤ) + 8 * (a : ℤ) + allowance N k g +
-        8 * (k : ℤ) + 6)
-    have hcancel :
-        7 * (massConstant N -
-            4 * (((a * ((N - (k + 1)) + (C - 3)) : ℕ)) : ℤ) -
-          payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g) = R := by
-      rw [hmass, hold_cast, hpay]
-      simp [R]
-      ring
-    have hLHS_le_R :
-        7 * (massConstant N -
-            4 * (certifiedFloor C (N - (k + 1)) : ℤ) -
-          payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g) ≤ R := by
-      calc 7 * (massConstant N -
-            4 * (certifiedFloor C (N - (k + 1)) : ℤ) -
-          payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g)
-          ≤ 7 * (massConstant N -
-            4 * (((a * ((N - (k + 1)) + (C - 3)) : ℕ)) : ℤ) -
-          payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g) := by
-            nlinarith [hfloor_LBI]
-        _ = R := hcancel
-    have hRmid :
-        R ≤ -28 * (C : ℤ) * (a : ℤ) - 14 * (C : ℤ) +
-          28 * (a : ℤ) * (k : ℤ) + 112 * (a : ℤ) + 7 * g +
-          112 * (k : ℤ) - 28 := by
-      have htmp := hLHS_le_R
-      have hRdef : R =
-          14 * (-2 * (C : ℤ) * (a : ℤ) - 2 * (C : ℤ) * (k : ℤ) -
-            2 * (C : ℤ) + 2 * (a : ℤ) * (k : ℤ) + 8 * (a : ℤ) +
-            allowance N k g + 8 * (k : ℤ) + 6) := rfl
-      have hbase_sub : baseAllowance N = (C : ℤ) - 8 := hbase
-      nlinarith [hRdef, hallow, hgdiv, hbase_sub]
-    have hR_le :
-        R ≤
-          3 * ((activeBase N : ℤ) + (k : ℤ)) +
-            widthScale N * (deletionDepthBase N + 8 * (k : ℤ)) +
-            7 * g -
-            (if k < maxDeletionDepth N then cutoffHigh N else cutoffLow N) := by
-      by_cases hkhigh : k < maxDeletionDepth N
-      · rw [if_pos hkhigh]
-        rw [hactive, hwidth, hdeletion, hcutH]
-        have hkNat : k ≤ C - 4 := by
-          rw [hmd] at hkhigh
-          omega
-        have hkI : (k : ℤ) ≤ (C : ℤ) - 4 := by
-          have hcast : (k : ℤ) ≤ ((C - 4 : ℕ) : ℤ) := by exact_mod_cast hkNat
-          rw [Nat.cast_sub (by omega : 4 ≤ C)] at hcast
-          norm_num at hcast ⊢
-          exact hcast
-        have hfac_nonneg : (0 : ℤ) ≤ 28 * (a : ℤ) - 19 := by omega
-        have hfac_nonpos : (k : ℤ) - (C : ℤ) + 4 ≤ 0 := by omega
-        have hprod : (28 * (a : ℤ) - 19) * ((k : ℤ) - (C : ℤ) + 4) ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos hfac_nonneg hfac_nonpos
-        have hRHS_eq :
-            3 * ((2 * (C : ℤ) + 1) + (k : ℤ)) +
-                16 * ((2 * (C : ℤ) - 8) + 8 * (k : ℤ)) + 7 * g -
-                  (8 * (C : ℤ) + 3) =
-            (3 * ((2 * (C : ℤ) + 1) + (k : ℤ)) +
-                16 * ((2 * (C : ℤ) - 8) + 8 * (k : ℤ)) -
-                  (8 * (C : ℤ) + 3)) + 7 * g := by ring
-        rw [hRHS_eq]
-        have hRHS_fixed :
-            3 * ((2 * (C : ℤ) + 1) + (k : ℤ)) +
-                16 * ((2 * (C : ℤ) - 8) + 8 * (k : ℤ)) -
-                  (8 * (C : ℤ) + 3) =
-            30 * (C : ℤ) + 131 * (k : ℤ) - 128 := by ring
-        rw [hRHS_fixed]
-        have hdiff :
-            (-28 * (C : ℤ) * (a : ℤ) - 14 * (C : ℤ) +
-                28 * (a : ℤ) * (k : ℤ) + 112 * (a : ℤ) + 7 * g +
-                112 * (k : ℤ) - 28) -
-              (30 * (C : ℤ) + 131 * (k : ℤ) - 128 + 7 * g) =
-            (28 * (a : ℤ) - 19) * ((k : ℤ) - (C : ℤ) + 4) + (176 - 63 * (C : ℤ)) := by
-          ring
-        linarith [hRmid, hprod, hC14I, hdiff]
-      · rw [if_neg hkhigh]
-        rw [hactive, hwidth, hdeletion, hcutL]
-        have hk_eq : k = maxDeletionDepth N := by
-          rw [hmd] at hkhigh hk
-          omega
-        have hkI : (k : ℤ) = (C : ℤ) - 3 := by
-          rw [hk_eq]
-          exact hmdI
-        have hRHS_eq :
-            3 * ((2 * (C : ℤ) + 1) + (k : ℤ)) +
-                16 * ((2 * (C : ℤ) - 8) + 8 * (k : ℤ)) + 7 * g -
-                  (4 * (C : ℤ) + 5) =
-            (34 * (C : ℤ) + 131 * (k : ℤ) - 130) + 7 * g := by ring
-        rw [hRHS_eq]
-        have hdiff2 :
-            (-28 * (C : ℤ) * (a : ℤ) - 14 * (C : ℤ) +
-                28 * (a : ℤ) * (k : ℤ) + 112 * (a : ℤ) + 7 * g +
-                112 * (k : ℤ) - 28) -
-              (34 * (C : ℤ) + 131 * (k : ℤ) - 130 + 7 * g) =
-            -67 * (C : ℤ) + 28 * (a : ℤ) + 159 := by
-          rw [hkI]
-          ring
-        have ha_upper : 28 * (a : ℤ) ≤ 14 * ((C : ℤ) - 3) := by nlinarith [ha_le]
-        linarith [hRmid, hC13, ha_upper, hdiff2]
-    exact le_trans hLHS_le_R hR_le
-
 /-- The derived constants specialize to the order-67 values under
 `H 67 = 14`. -/
 theorem allowance_constants_at_67 (hH : Erdos151.H 67 = 14) :
@@ -1079,7 +1031,7 @@ theorem allowance_bound_at_67 (hH : Erdos151.H 67 = 14)
       (if k < maxDeletionDepth 67 then cutoffHigh 67 else cutoffLow 67) := by
   have hCeq := safeCap_eq_of_H 67 hH
   have hC : 13 ≤ safeCap 67 := by omega
-  have hres := allowance_bound strong13Floor_certified 67 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 67 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 68` under `H 68 = 14`. -/
@@ -1095,7 +1047,7 @@ theorem allowance_bound_at_68 (hH : Erdos151.H 68 = 14)
       (if k < maxDeletionDepth 68 then cutoffHigh 68 else cutoffLow 68) := by
   have hCeq := safeCap_eq_of_H 68 hH
   have hC : 13 ≤ safeCap 68 := by omega
-  have hres := allowance_bound strong13Floor_certified 68 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 68 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 69` under `H 69 = 14`. -/
@@ -1111,7 +1063,7 @@ theorem allowance_bound_at_69 (hH : Erdos151.H 69 = 14)
       (if k < maxDeletionDepth 69 then cutoffHigh 69 else cutoffLow 69) := by
   have hCeq := safeCap_eq_of_H 69 hH
   have hC : 13 ≤ safeCap 69 := by omega
-  have hres := allowance_bound strong13Floor_certified 69 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 69 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 70` under `H 70 = 14`. -/
@@ -1127,7 +1079,7 @@ theorem allowance_bound_at_70 (hH : Erdos151.H 70 = 14)
       (if k < maxDeletionDepth 70 then cutoffHigh 70 else cutoffLow 70) := by
   have hCeq := safeCap_eq_of_H 70 hH
   have hC : 13 ≤ safeCap 70 := by omega
-  have hres := allowance_bound strong13Floor_certified 70 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 70 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 71` under `H 71 = 14`. -/
@@ -1143,7 +1095,7 @@ theorem allowance_bound_at_71 (hH : Erdos151.H 71 = 14)
       (if k < maxDeletionDepth 71 then cutoffHigh 71 else cutoffLow 71) := by
   have hCeq := safeCap_eq_of_H 71 hH
   have hC : 13 ≤ safeCap 71 := by omega
-  have hres := allowance_bound strong13Floor_certified 71 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 71 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 72` under `H 72 = 14`. -/
@@ -1159,7 +1111,7 @@ theorem allowance_bound_at_72 (hH : Erdos151.H 72 = 14)
       (if k < maxDeletionDepth 72 then cutoffHigh 72 else cutoffLow 72) := by
   have hCeq := safeCap_eq_of_H 72 hH
   have hC : 13 ≤ safeCap 72 := by omega
-  have hres := allowance_bound strong13Floor_certified 72 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 72 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 73` under `H 73 = 14`. -/
@@ -1175,7 +1127,7 @@ theorem allowance_bound_at_73 (hH : Erdos151.H 73 = 14)
       (if k < maxDeletionDepth 73 then cutoffHigh 73 else cutoffLow 73) := by
   have hCeq := safeCap_eq_of_H 73 hH
   have hC : 13 ≤ safeCap 73 := by omega
-  have hres := allowance_bound strong13Floor_certified 73 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 73 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 74` under `H 74 = 14`. -/
@@ -1191,7 +1143,7 @@ theorem allowance_bound_at_74 (hH : Erdos151.H 74 = 14)
       (if k < maxDeletionDepth 74 then cutoffHigh 74 else cutoffLow 74) := by
   have hCeq := safeCap_eq_of_H 74 hH
   have hC : 13 ≤ safeCap 74 := by omega
-  have hres := allowance_bound strong13Floor_certified 74 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 74 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
 
 /-- Cap-13 specialization for `N = 75` under `H 75 = 14`. -/
@@ -1207,24 +1159,8 @@ theorem allowance_bound_at_75 (hH : Erdos151.H 75 = 14)
       (if k < maxDeletionDepth 75 then cutoffHigh 75 else cutoffLow 75) := by
   have hCeq := safeCap_eq_of_H 75 hH
   have hC : 13 ≤ safeCap 75 := by omega
-  have hres := allowance_bound strong13Floor_certified 75 (by omega) hC k g hk lo hi
+  have hres := allowance_bound_cap13 strong13Floor_certified 75 (by omega) hCeq k g hk lo hi
   simpa [hCeq] using hres
-
-/-- Analytic specialization for `N ≥ 76`, a corollary of the uniform
-parametric theorem (for any certified comparison floor). -/
-theorem allowance_bound_ge_76 {certifiedFloor : ℕ → ℕ → ℕ}
-    (hfloor : CertifiedFloor certifiedFloor)
-    (N : ℕ) (hN : 76 ≤ N)
-    (hC : 13 ≤ safeCap N) (k : ℕ) (g : ℤ)
-    (hk : k ≤ maxDeletionDepth N) (lo : 0 ≤ g) (hi : g ≤ maxDebt N) :
-    7 * (massConstant N -
-        4 * (certifiedFloor (safeCap N) (N - (k + 1)) : ℤ)
-      - payPerDeletion N * ((k : ℤ) + 1) + 2 * allowance N k g) ≤
-    3 * ((activeBase N : ℤ) + (k : ℤ)) +
-      widthScale N * (deletionDepthBase N + 8 * (k : ℤ)) +
-      7 * g -
-      (if k < maxDeletionDepth N then cutoffHigh N else cutoffLow N) :=
-  allowance_bound hfloor N (by omega) hC k g hk lo hi
 
 end Erdos151.GeneralAllowance
 

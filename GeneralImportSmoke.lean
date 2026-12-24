@@ -1279,12 +1279,22 @@ example (hH : Erdos151.H 67 = 14)
       Erdos151.GeneralAllowance.liveSupportReserve,
       Erdos151.GeneralAllowance.safeCap_at_67 hH] using hi)
 
-example {certifiedFloor : Nat → Nat → Nat}
-    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
-    (N : Nat) (hN : 67 ≤ N)
-    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap N)
-    (k : Nat) (g : Int)
-    (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth N)
-    (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt N) :
-    Erdos151.GeneralLower.AllowanceBound certifiedFloor N k g :=
-  Erdos151.GeneralLower.allowanceBound hfloor N hN hC k g hk lo hi
+example {W U e0 e1 p : Int}
+    (terminal_width : Erdos151.GeneralAllowance.TerminalWidth W e0 e1 p)
+    (endpoint_price : Erdos151.GeneralAllowance.EndpointPrice W U)
+    (required_payment :
+      Erdos151.GeneralAllowance.RequiredPayment U e0 e1 p) : False :=
+  Erdos151.GeneralAllowance.same_walk_contradiction terminal_width
+    endpoint_price required_payment
+
+example {N : Nat} {G : SimpleGraph (Fin N)}
+    (data : Erdos151.GeneralAllowance.GraphPaymentBounds N G) : False :=
+  Erdos151.GeneralAllowance.GraphPaymentBounds.false data
+
+example (L floor e0 e1 p : Int)
+    (paid : 1336 - L ≤ 4 * floor + p)
+    (floor_le : 2 * floor ≤ e0 + e1) :
+    Erdos151.GeneralAllowance.RequiredPayment
+      (Erdos151.GeneralAllowance.endpointUpper L) e0 e1 p :=
+  Erdos151.GeneralAllowance.requiredPayment_endpointUpper_of_floor
+    paid floor_le

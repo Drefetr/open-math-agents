@@ -363,19 +363,13 @@ theorem core_stage_contact_estimate {n : ℕ} {P : GeneralLower.FactsParams n}
       (contactRhs n : ℤ) :=
   sd.contact_estimate hn
 
-/-- Connection to the parametric allowance bound: the same stage data carries
-the allowance inequality at every admissible deletion depth and debt. -/
-theorem core_stage_allowance_bound {n : ℕ} {P : GeneralLower.FactsParams n}
+/-- Connection to the same-walk payment bridge: the stage data turns any
+graph-realised payment datum on the host into a contradiction. -/
+theorem core_stage_payment_contradiction {n : ℕ} {P : GeneralLower.FactsParams n}
     {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : GeneralLower.Links G r}
     (sd : GeneralLower.StageData (P := P) L) (hn : 67 ≤ n)
-    (hC : 13 ≤ Erdos151.GeneralContactEstimates.safeSetCap n)
-    {certifiedFloor : ℕ → ℕ → ℕ}
-    (hfloor : Erdos151.GeneralAllowance.CertifiedFloor certifiedFloor)
-    (k : ℕ) (g : ℤ)
-    (hk : k ≤ Erdos151.GeneralAllowance.maxDeletionDepth n)
-    (lo : 0 ≤ g) (hi : g ≤ Erdos151.GeneralAllowance.maxDebt n) :
-    GeneralLower.AllowanceBound certifiedFloor n k g :=
-  sd.allowance_estimate hn hC certifiedFloor hfloor k g hk lo hi
+    (data : Erdos151.GeneralAllowance.GraphPaymentBounds n G) : False :=
+  sd.allowance_estimate hn data
 
 /-- Connection to the deletion-recurrence interface: a core high-count bound
 is exactly the `HasHighCount` condition on a recurrence state. -/

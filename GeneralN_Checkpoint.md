@@ -2605,3 +2605,72 @@ left untouched.
 - No executable `sorry`, `admit`, or `native_decide` was added; axiom
   reports remain within `propext`, `Classical.choice`, and `Quot.sound`.
 - `order67_lean/` was not modified.
+## Same-walk payment bridge pass
+
+### Removed the conflicting universal numerical floor
+
+- `GeneralAllowance.CertifiedFloor` no longer contains `general_lower`; the
+  universal numeric bound conflicted with the triangle-free edge upper bound
+  `C * m / 2` for large `C`.
+- `strong13Floor` still retains the exact cap-13 `strong13Table` through
+  order `67` and the `eraseStep` `strong13Tail` beyond `67`; its non-cap-13
+  branch is `0` rather than a guessed universal floor.
+- Retained the cap-13 regression exactly: `allowance_bound_cap13`,
+  `allowance_bound_cap13_at_67` and its `2,376`-case kernel scan,
+  `allowance_bound_at_67` through `allowance_bound_at_75`, and
+  `allowance_bound_reduces` still compile unchanged in content.
+
+### Same-walk interface
+
+- Added `TerminalWidth W e0 e1 p := 3 * (2 * (e0 + e1) + p) ≤ W`.
+- Added `EndpointPrice W U := W ≤ U`.
+- Added `RequiredPayment U e0 e1 p := U < 3 * (2 * (e0 + e1) + p)`, the
+  integer form of `2 * (e0 + e1) + p ≥ ⌊U / 3⌋ + 1`.
+- Added `same_walk_contradiction`, `SameWalk`, and the contradiction-form
+  `allowance_bound`: terminal width, endpoint price, and required payment
+  cannot hold at the same walk.
+- Added the order-67 recovery:
+  - `endpointUpper L = 3 * (1336 - L) - 1`;
+  - `endpointPrice_endpointUpper_iff` identifies the endpoint price with the
+    existing strict inequality `W + 3 * (L - 1336) < 0`;
+  - `requiredPayment_endpointUpper_iff` identifies required payment with
+    `1336 - L ≤ 2 * (e0 + e1) + p`;
+  - `requiredPayment_endpointUpper_of_floor` combines the terminal floor
+    `2 * floor ≤ e0 + e1` and the existing allowance payment target
+    `1336 - L ≤ 4 * floor + p`;
+  - `endpoint_same_walk_contradiction` packages the order-67 bridge.
+
+### Graph-realised payment bounds
+
+- Added `graphEdgeCount`, `TerminalComparisonGraphs` (two actual terminal
+  triangle-free comparison graphs on a remainder, with the safe-set
+  independent-set cap and support fields), `GraphPaymentBounds`, and
+  `GraphRealisedPaymentBound`.
+- `GraphPaymentBounds.false` and `GraphRealisedPaymentBound.false` turn the
+  graph-realised bounds into contradictions.
+- The remaining general graph bounds are explicit conditional fields; no
+  universal mass coefficient is guessed and no global axiom or `sorry` is
+  introduced.
+- Consumers updated:
+  - `GeneralLower.paymentContradiction` and `StageData.allowance_estimate`
+    now carries `GraphPaymentBounds n G → False`;
+  - `stageData` discharges it via `GraphPaymentBounds.false`;
+  - `GeneralNoObstruction.core_stage_payment_contradiction` replaces the old
+    stage allowance-bound projection;
+  - `GeneralIntegration` exports `same_walk_bridge`,
+    `graph_payment_bridge`, and `endpoint_same_walk_bridge`;
+  - `GeneralImportSmoke` exercises the new bridge and graph-realised payment
+    interface.
+
+### Verification of this pass
+
+- Compiled under Lean 4.33.1: `GeneralAllowance`, `GeneralLower`,
+  `GeneralLocal`, `GeneralNoObstruction`, `GeneralN`, `GeneralIntegration`,
+  `GeneralSpecialization67`, and `GeneralImportSmoke`.
+- The cap-13 `N = 67` kernel scan and `allowance_bound_at_67` through
+  `allowance_bound_at_75` compile.
+- Axiom reports for the new bridge, graph-realised payment, consumer, and
+  cap-13 regression declarations use only `propext`, `Classical.choice`, and
+  `Quot.sound`.
+- No executable `sorry`, `admit`, or `native_decide` was added.
+- `order67_lean/` was not modified.
