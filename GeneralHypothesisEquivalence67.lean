@@ -581,4 +581,98 @@ theorem reduced85_high_count {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
   have top := facts.top
   exact reduced85_small_support facts cap14 (by omega) stop done ret src nine ten
 
+/-- The order-68 comparison row uses the existing cap-13 table. -/
+theorem comparisonFloor14_68 (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    GeneralAllowance.ComparisonEdgeFloor (N := 85) 14 68 299 := by
+  apply edgeFloor_of_checked_line (row := (299,8,228)) (child := cap13Floor)
+    (by decide +kernel)
+  intro d _ _
+  exact cap13Floor_valid nine ten _
+
+/-- On the remaining depth-17 walk, retaining the preterminal energy
+in the payment gives a necessary inequality on the actual active debt. -/
+theorem saturated85_debt_budget {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (small : supportSize G ≤ 43)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {P : Finset (Fin 85)} {p a x}
+    (w : LeastSlackWalk G 16 P p a) (hx : Live G P x)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y)
+    {c : Fin 85 → Fin 85 → Bool} (good : Erdos151.General.GoodColouring
+      (restrict (Erdos151.General.markedGraph G) (P.erase x)) c) :
+    140 + energy G P + graphDebt G (active G) ≤
+      (4988 - 4 * graphDebt G (active G)) / 14 ∧
+    supportSize G = 43 ∧
+    18 ≤ energy G P ∧ energy G P ≤ 22 ∧
+    146 ≤ graphDebt G (active G) ∧ graphDebt G (active G) ≤ 154 ∧
+    ∃ extra : Int, 0 ≤ extra ∧ extra ≤ 4 ∧
+      exc (J G) = energy G P + 128 + 2 * extra := by
+  have live := hx
+  obtain ⟨Q, witness, inside, _⟩ := live
+  have root : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1 <;> ext y <;> simp [liveSet_univ]
+  have ⟨_, count, sat⟩ := w.walk.saturated_witness_order
+    (q := 27) (by omega) facts.floor witness inside
+  have room : 27 ≤ (liveSet G P).card := by omega
+  have cap8 : 8 ≤ safeSetCap 85 := by omega
+  have paid := w.saturated_final_payment facts.free facts.safeCap cap8
+    (q := 27) (by decide) sat room hx least
+  let D := graphDebt G (active G)
+  let E := exc (J G)
+  let X := ∑ v : Fin 85, graphPureExcess G (active G) v
+  have nonnegative : 0 ≤ D-E := by
+    have := initial_energy_le_debt facts.free facts.safeCap
+    change 0 <= graphDebt G (active G) - exc (J G)
+    omega
+  have env : GeneralAllowance.allowanceEnvelope 14 27 16 = 82 := by decide +kernel
+  have allowance := GeneralAllowance.allowanceAt_le_envelope 14 27 (by decide) 16
+    (D-E) nonnegative
+  rw [env] at allowance
+  have pay : 644 + energy G P + E - 2*D ≤ p + payAt G P x := by
+    norm_num [cap14] at paid
+    dsimp [D,E] at allowance ⊢
+    omega
+  have step := (w.step hx least).walk
+  have size : (P.erase x).card = 68 := by
+    have := (accounting step).1
+    omega
+  have terminal := reduced_terminal_width ret stop good step
+  have lower := comparisonFloor14_68 nine ten
+  have sideFloor (b : Bool) :
+      299 ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
+    rw [← cap14] at lower
+    unfold GeneralAllowance.graphEdgeCount
+    exact_mod_cast lower _ _ size (side_triangleFree (untrimmed good) b)
+      (fun {_ _} e => e.2) (side_cap (untrimmed good) b facts.safeCap)
+  have left := sideFloor false
+  have right := sideFloor true
+  have price := reduced_endpoint_price_induced stop ret
+  rw [graphInducedExcess_active_eq] at price
+  have contact := contact_inputs_inequality (by decide : 67 ≤ 85) facts.free done ret src
+  have control : 28*X + 18*D ≤ 4988 := by
+    change _ + (contactCoeffD 85 : Int) * D ≤ _ at contact
+    simpa [X, D, contactCoeffX, contactCoeffD, contactRhs, cap14] using contact
+  have quotient : D + 2*X ≤ (4988 - 4*D) / 14 :=
+    (Int.le_ediv_iff_mul_le (by decide)).mpr (by omega)
+  unfold GeneralAllowance.TerminalWidth at terminal
+  unfold GeneralAllowance.EndpointPrice at price
+  have upper : widthScore G r ≤ 3 * (1700 + E + 2*X - 2*D) := by
+    simpa [widthBase, capWidthCoeff, cap14, E, X, D] using price
+  have necessary : 140 + energy G P + D ≤ (4988-4*D)/14 := by omega
+  have linear := (Int.le_ediv_iff_mul_le (by decide : (0 : Int) < 14)).mp necessary
+  have minEnergy : 18 ≤ energy G P :=
+    (facts.individual Q witness).trans (energy_contains facts.free witness inside)
+  obtain ⟨extra, extra0, exactEnergy⟩ := w.walk.saturated_energy facts.free sat
+  change 0 ≤ D - E at nonnegative
+  change E = energy G P + 8 * (16 : Int) + 2 * extra at exactEnergy
+  refine ⟨necessary, by omega, minEnergy, by omega, ?_, ?_, extra, extra0, ?_, ?_⟩
+  · change 146 ≤ D
+    omega
+  · change D ≤ 154
+    omega
+  · omega
+  · exact exactEnergy
+
 end Erdos151.GeneralLower.PaidDeletion

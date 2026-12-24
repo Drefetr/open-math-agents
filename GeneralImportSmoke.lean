@@ -1367,3 +1367,12 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.cap14At85_floor
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_small_support
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase_singleton
+#print axioms Erdos151.GeneralLower.PaidDeletion.Walk.live_depth_bound
+#print axioms Erdos151.GeneralLower.PaidDeletion.Walk.saturated_energy
+#print axioms Erdos151.GeneralLower.PaidDeletion.Walk.saturated_witness_order
+#print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.saturated_allowance
+#print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.saturated_final_payment
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonFloor14_68
+#print axioms Erdos151.GeneralLower.PaidDeletion.saturated85_debt_budget

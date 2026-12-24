@@ -2333,6 +2333,99 @@ theorem liveSet_card_step {x : Fin n} (hx : Live G P x) :
   have := Finset.card_erase_add_one mem
   omega
 
+/-- If the live cardinality drops by one, the deleted vertex is the
+only lost live vertex. -/
+theorem liveSet_erase_of_card_eq {x : Fin n} (hx : Live G P x)
+    (card : (liveSet G (P.erase x)).card + 1 = (liveSet G P).card) :
+    liveSet G (P.erase x) = (liveSet G P).erase x := by
+  have mem : x ∈ liveSet G P := Finset.mem_filter.mpr ⟨hx.mem, hx⟩
+  apply Finset.eq_of_subset_of_card_le
+  · intro v hv
+    exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (Finset.mem_filter.mp hv).1).1,
+      liveSet_subset (Finset.erase_subset x P) hv⟩
+  · have := Finset.card_erase_add_one mem
+    omega
+
+/-- A singleton loss charges the selected vertex's excess twice,
+once in its lost weight and once in the cut. -/
+theorem energy_erase_singleton {x : Fin n} (hx : Live G P x)
+    (card : (liveSet G (P.erase x)).card + 1 = (liveSet G P).card) :
+    energy G P - energy G (P.erase x) = 8 + 2 * extraAt G P x := by
+  have mem : x ∈ liveSet G P := Finset.mem_filter.mpr ⟨hx.mem, hx⟩
+  have lost : liveSet G P \ liveSet G (P.erase x) = {x} := by
+    rw [liveSet_erase_of_card_eq hx card]
+    ext y
+    by_cases h : y = x
+    · subst y
+      simp [mem]
+    · simp [h]
+  have cut : cutMass (markedGraph G) (liveSet G (P.erase x)) {x} =
+      into (markedGraph G) (liveSet G P) x := by
+    unfold cutMass into
+    simp only [Finset.sum_singleton]
+    rw [liveSet_erase_of_card_eq hx card]
+    calc
+      (∑ y ∈ (liveSet G P).erase x, incidence (markedGraph G) y x) =
+          ∑ y ∈ (liveSet G P).erase x, incidence (markedGraph G) x y := by
+        apply Finset.sum_congr rfl
+        intro y _
+        unfold incidence
+        rw [(markedGraph G).adj_comm]
+      _ = ∑ y ∈ liveSet G P, incidence (markedGraph G) x y := by
+        have h := Finset.sum_erase_add (s := liveSet G P)
+          (f := incidence (markedGraph G) x) mem
+        simpa [incidence] using h
+  rw [energy_drop (Finset.erase_subset x P)]
+  unfold lostWeight
+  rw [lost, Finset.sum_singleton, cut]
+  unfold extraAt
+  omega
+
+/-- Every prefix spends at least one live vertex per deletion. -/
+theorem Walk.live_depth_bound {j p a} (w : Walk G j P p a) :
+    (liveSet G P).card + j ≤ (liveSet G Finset.univ).card := by
+  induction w with
+  | root => simp
+  | step _ hx ih =>
+      have := liveSet_card_step hx
+      omega
+
+/-- The energy above the final witness and the mandatory eight units per
+step is exactly twice the cumulative selected excess. -/
+theorem Walk.saturated_energy {j p a} (w : Walk G j P p a)
+    (h4 : G.CliqueFree 4)
+    (sat : (liveSet G P).card + j = (liveSet G Finset.univ).card) :
+    ∃ excess : ℤ, 0 ≤ excess ∧
+      exc (J G) = energy G P + 8 * (j : ℤ) + 2 * excess := by
+  induction w with
+  | root => exact ⟨0, le_rfl, by simp [energy_root]⟩
+  | @step j P p a x prev hx ih =>
+      have shrink := liveSet_card_step hx
+      have before := prev.live_depth_bound
+      obtain ⟨e, e0, eq⟩ := ih (by omega)
+      have drop := energy_erase_singleton hx (by omega)
+      have nonneg : 0 ≤ extraAt G P x :=
+        live_weight_nonneg h4 (Finset.mem_filter.mpr ⟨hx.mem, hx⟩)
+      exact ⟨e + extraAt G P x, add_nonneg e0 nonneg, by omega⟩
+
+/-- When a nonterminal prefix leaves only room for the witness-order
+floor, every surviving witness has precisely that order. -/
+theorem Walk.saturated_witness_order {j p a q} (w : Walk G j P p a)
+    (size : (liveSet G Finset.univ).card ≤ q + j) (floor : OrderFloor G q)
+    {Q : SimpleGraph (Fin n)} (witness : Witness G Q)
+    (inside : ∀ x ∈ Q.support, x ∈ P) :
+    order Q = q ∧ (liveSet G P).card = q ∧
+      (liveSet G P).card + j = (liveSet G Finset.univ).card := by
+  have ord : order Q ≤ (liveSet G P).card := by
+    unfold order gcount graphSupport
+    apply Finset.card_le_card
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    exact Finset.mem_filter.mpr ⟨inside x hx, Q, witness, inside, hx⟩
+  have lo := floor Q witness
+  have hi := w.live_depth_bound
+  omega
+
 /-- A paid walk whose selected vertex minimizes graph-defined slack at every step. -/
 inductive LeastSlackWalk (G : SimpleGraph (Fin n)) : ℕ → Finset (Fin n) → ℤ → ℤ → Prop where
   | root : LeastSlackWalk G 0 Finset.univ 0 0
@@ -2344,6 +2437,94 @@ theorem LeastSlackWalk.walk {j p a} (w : LeastSlackWalk G j P p a) : Walk G j P 
   induction w with
   | root => exact Walk.root
   | step _ h _ ih => exact ih.step h
+
+/-- Along a saturated least-slack prefix, the exact energy drop
+cancels the selected excess in the slack-budget update. -/
+theorem LeastSlackWalk.saturated_allowance {j p a q k}
+    (w : LeastSlackWalk G j P p a) (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (qPos : 0 < q)
+    (sat : (liveSet G P).card + j = (liveSet G Finset.univ).card)
+    (room : q + k ≤ (liveSet G P).card) :
+    ∃ s : ℤ, 0 ≤ s ∧
+      p + exc (J G) = (4 * (safeSetCap n : ℤ) - 8) * (j : ℤ) + energy G P - 4 * s ∧
+      2 * s + GeneralAllowance.allowanceAt (safeSetCap n) q k
+        (liveDebt G P - energy G P) ≤
+        GeneralAllowance.allowanceAt (safeSetCap n) q (j+k)
+          (graphDebt G (active G) - exc (J G)) := by
+  induction w generalizing k with
+  | root =>
+      refine ⟨0, le_rfl, ?_, ?_⟩
+      · simp [energy_root]
+      · simp [energy_root, liveDebt_root]
+  | @step j P p a x prev hx least ih =>
+      have shrink := liveSet_card_step hx
+      have before := prev.walk.live_depth_bound
+      obtain ⟨s, s0, paid, allowance⟩ :=
+        ih (k := k+1) (by omega) (by omega)
+      have drop := energy_erase_singleton hx (by omega)
+      have debt := liveDebt_erase h4 cap hx
+      have step := payAt_eq_slack (G := G) (P := P) x
+      let l := slackAt G P x
+      let g := liveDebt G P - energy G P
+      have l0 : 0 ≤ l := slack_nonneg h4 cap x
+      have average : ((liveSet G P).card : ℤ) * l ≤ g := by
+        have sum : (∑ _ ∈ liveSet G P, l) ≤ ∑ y ∈ liveSet G P, slackAt G P y :=
+          Finset.sum_le_sum fun y hy => least y hy
+        simpa [slack_sum, nsmul_eq_mul, g] using sum
+      have picked : l ≤ g / ((q + 1 + k) : ℤ) := by
+        apply (Int.le_ediv_iff_mul_le (by omega)).mpr
+        rw [Int.mul_comm]
+        exact (Int.mul_le_mul_of_nonneg_right (by omega) l0).trans average
+      have gap : liveDebt G (P.erase x) - energy G (P.erase x) ≤
+          g + (safeSetCap n : ℤ) - 2*l := by
+        dsimp [g, l]
+        unfold slackAt extraAt at *
+        omega
+      have advance := (Int.add_le_add_left
+        (GeneralAllowance.allowanceAt_mono (safeSetCap n) q qPos k _ _ gap) (2*l)).trans
+        (GeneralAllowance.allowanceAt_step (safeSetCap n) q qPos k g l picked)
+      refine ⟨s+l, add_nonneg s0 l0, ?_, ?_⟩
+      · rw [Nat.cast_add, Nat.cast_one, mul_add, mul_one]
+        dsimp [l]
+        omega
+      · rw [show j + 1 + k = j + (k + 1) by omega]
+        dsimp [g] at advance
+        omega
+
+/-- Payment on an actual saturated prefix followed by a live final
+deletion. This retains the preterminal energy in the lower bound. -/
+theorem LeastSlackWalk.saturated_final_payment {j p a q x}
+    (w : LeastSlackWalk G j P p a) (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (cap8 : 8 ≤ safeSetCap n) (qPos : 0 < q)
+    (sat : (liveSet G P).card + j = (liveSet G Finset.univ).card)
+    (room : q ≤ (liveSet G P).card) (hx : Live G P x)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y) :
+    (4 * (safeSetCap n : ℤ) - 16) * ((j : ℤ)+1) + 8*(j : ℤ) +
+      energy G P - exc (J G) -
+      2 * GeneralAllowance.allowanceAt (safeSetCap n) q j
+        (graphDebt G (active G) - exc (J G)) ≤ p + payAt G P x := by
+  obtain ⟨s, _, paid, budget⟩ := w.saturated_allowance h4 cap qPos sat (k := 0) (by simpa)
+  let l := slackAt G P x
+  let g := liveDebt G P - energy G P
+  have l0 : 0 ≤ l := slack_nonneg h4 cap x
+  have avg : ((liveSet G P).card : ℤ) * l ≤ g := by
+    have sum : (∑ _ ∈ liveSet G P, l) ≤ ∑ y ∈ liveSet G P, slackAt G P y :=
+      Finset.sum_le_sum fun y hy => least y hy
+    simpa [slack_sum, nsmul_eq_mul, g] using sum
+  have pick : l ≤ g / (q : ℤ) := by
+    apply (Int.le_ediv_iff_mul_le (by omega)).mpr
+    rw [Int.mul_comm]
+    exact (Int.mul_le_mul_of_nonneg_right (by omega) l0).trans avg
+  rw [GeneralAllowance.allowanceAt, Nat.cast_sub cap8, Nat.add_zero] at budget
+  have base := into_nonneg (bare G) P x
+  have step := payAt_eq_slack (G := G) (P := P) x
+  rw [mul_add, mul_one]
+  have lead : (4 * (safeSetCap n : Int) - 16) * (j : Int) + 8 * (j : Int) =
+      (4 * (safeSetCap n : Int) - 8) * (j : Int) := by ring
+  dsimp [g, l] at pick
+  unfold slackAt at pick
+  unfold slackAt extraAt at step
+  omega
 
 /-- Each live vertex has a supporting witness that either meets the next
 live set or pays its own degree price. The latter permits a wholly lost

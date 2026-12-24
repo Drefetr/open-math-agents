@@ -3176,3 +3176,73 @@ The final pinned narrow run passed. Its axiom reports for
 rewrote the supported-vertex predicate inside an explicit
 decidability instance. The final proof uses simplification for
 that predicate and finite-set extensionality for the degrees.
+
+## Saturated depth at order 85
+
+The previous band covers all k <= 15. At 42 high vertices,
+`Facts.top` gives support at most 43. A depth-17 least-slack walk
+has a live witness immediately before its final deletion. Its
+first 16 steps must each lose exactly one live vertex. The
+initial support is 43 and the preterminal live set has size 27;
+every surviving witness has order 27.
+
+- `PaidDeletion.liveSet_erase_of_card_eq` identifies the surviving
+  set with the old live set minus the selected vertex.
+  `PaidDeletion.energy_erase_singleton` uses `energy_drop` to count
+  the singleton lost weight and cut separately. The exact decrease
+  is `8 + 2 * extraAt G P x`.
+- `PaidDeletion.Walk.live_depth_bound`,
+  `Walk.saturated_witness_order` and `Walk.saturated_energy` give
+  the cardinality, final witness order and cumulative exact
+  energy identities on actual prefixes.
+- `PaidDeletion.LeastSlackWalk.saturated_allowance` uses
+  `liveDebt_erase` and the exact energy decrease to update
+  debt minus energy by at most C - 2 * slackAt. The selected
+  excess cancels. The minimum-slack average and `allowanceAt_step`
+  bound the aggregate slack on that same prefix.
+- `PaidDeletion.LeastSlackWalk.saturated_final_payment` keeps
+  preterminal energy T in the actual payment lower bound. Writing
+  E for initial energy, D for initial active debt and j for the
+  nonterminal length, the bound is
+  `(4*C-16)*(j+1) + 8*j + T - E - 2*allowanceAt C q j (D-E)`.
+- `PaidDeletion.comparisonFloor14_68` certifies 299 edges on each
+  order-68 comparison graph via the integral supporting line
+  with slope 8 and intercept 228. The order-67 table is unchanged.
+- `PaidDeletion.saturated85_debt_budget` combines the terminal
+  width, contact price, comparison floors and saturated payment.
+  It forces `140 + T + D <= (4988-4*D)/14`, or
+  `18*D + 14*T <= 3028`. In particular `18 <= T <= 22`,
+  `146 <= D <= 154`, and the total selected excess across all
+  16 nonterminal steps is at most 4. Here
+  `E = T + 128 + 2*totalSelectedExcess` and `E <= D`.
+
+This excludes the depth whenever the final order-27 witness has
+excess at least 24, or when the initial active debt is at least
+155. The remaining case needs a structural restriction on such
+low-excess order-27 witnesses, stronger contact pricing, or
+stronger comparison counts. Singleton loss alone leaves the
+numerical possibility D=E=146 and T=18, even using the exact
+allowance value at D-E=0. The cap and original contact sources
+and comparison inputs remain hypotheses.
+
+For the residual numerical tuple D=E=146 and T=18, the exact
+allowance is 81. The normalized width upper bound is 1722 and
+the comparison-plus-payment lower bound is 1714. Thus exact
+singleton accounting and the present prices still leave a gap
+of eight at this tuple. This is an arithmetic obstruction to
+the estimate, with no claim of a realizing host.
+
+The pinned narrow extraction passed, including the axiom checks
+added to `GeneralImportSmoke.lean`. The reported axioms are
+`propext`, `Classical.choice` and `Quot.sound`. The new order-68
+row, allowance base values, and all 2,376 order-67 arithmetic
+cases passed an independent replay. No executable `sorry`,
+`admit` or `native_decide` was added. Legacy order-67 sources
+were unchanged.
+
+The actual `GeneralLower`, `GeneralHypothesisEquivalence67` and
+`GeneralImportSmoke` runs were attempted serially with the pinned
+Lean executable, `-j1 -M3072`, and an external guard of 4 GiB or
+75 seconds per process. All three were stopped by that guard
+before producing build diagnostics. The full import closure
+therefore remains unverified.
