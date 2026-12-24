@@ -2863,3 +2863,73 @@ The full import closure and the `Facts` integration remain unchecked by
 this harness. The edited Lean sources contain no executable `sorry`,
 `admit` or `native_decide`. An independent replay passed all 2,376
 cap-13 arithmetic cases against the unchanged table and recurrence.
+
+## Least-slack payment bound with the wholly lost witness charge
+
+Reviewed against remote tip `972d3901cc65b68d6d07eeec8bc70a2d4c07a78a`.
+This supersedes the previous checkpoint's need to force intersection
+along the least-slack walk when the witness excess floor is at least the
+safe-set cap.
+
+- `PaidDeletion.lost_witness_except` compares the old live excess weights
+  away from the deleted vertex with
+  `exc Q - (graphDegree Q x - 8)`. It uses the witness embedding on
+  both endpoints and nonnegative live weights at vertices outside the
+  witness. `energy_erase_of_degree_price` combines this bound with the
+  selected vertex's own live excess. If the witness splits, it instead
+  uses `energy_erase_with_extra`. Both cases give a drop of at least
+  `8 + extraAt G P x` under `graphDegree Q x ≤ exc Q`. This includes the
+  final deletion. `energy_erase_of_cap_floor` discharges the degree
+  price via the host safe-neighbourhood degree bound and the explicit
+  excess floor. At order 67, the floor 18 and cap 13 imply that premise.
+- `slack_sum` identifies the total slack with live debt minus energy.
+  `liveDebt_erase` drops the deleted vertex's deficit, compares the
+  surviving live set to the old set with that vertex erased, and charges
+  at most one increment for each remaining bare neighbour. With
+  `d = C - 8` and `bₓ = into (bare G) P x`, this gives
+  `D_after ≤ D_before + d - 2*(d-bₓ)`. All labels are ambient.
+- `LeastSlackWalk` records the minimizing property on each actual step.
+  `LeastSlackWalk.walk` recovers the paid walk with unchanged payment
+  and credit. `exists_live_of_bad` is shared with the unrestricted
+  terminal-walk construction. `liveSet_card_step` supplies well-founded
+  termination without an energy or support-size assumption.
+- `leastSlack_paid_suffix` proves the backwards allowance estimate
+  with `A = activeBase N = 2*C+1` and witness excess floor β. It needs
+  K₄-freeness, the actual safe-set cap, `14 ≤ N` for the allowance API,
+  `8 ≤ C` for the base coefficient, witness order at least A, and
+  witness excess at least β with `C ≤ β`. For a noncolourable successor
+  it charges `8 + extraAt`, uses the debt update and the least-slack
+  average, and applies `GeneralAllowance.allowance_mono` and
+  `allowance_step`. The final step uses `energy_contains` and
+  `slackAt + extraAt ≤ C - 8`.
+- `leastSlack_paid_walk` starts at the actual root. It obtains a terminal
+  least-slack walk of length `k+1`, with `A+k ≤ supportSize G` and
+  `β+8*k ≤ b ≤ exc (J G)`, `b ≤ D`, and
+  `p ≥ (4*C-16)*(k+1) - 2*(b-(β+8*k)) - 2*allowance N k (D-b)`.
+  Here D is the same active contact debt used by the endpoint layer.
+  At cap 13 and β = 18 the leading payment is 36 and the expression is
+  the original backwards budget expression. No small-support theorem
+  or witness intersection hypothesis is needed for this bound.
+
+The remaining gate is to show that the same terminal comparison edge
+counts and this payment make `U < 3*(2*(e₀+e₁)+p)` for the independently
+certified upper price U. Higher-cap witness floors sufficient for these
+hypotheses, comparison estimates at the reached orders, and endpoint
+contact prices remain separate obligations.
+
+### Validation
+
+The narrow-import run `.local/stage3c.log` checked the new graph
+arguments, the root and suffix bounds and the relevant prior transports.
+It used the legacy narrow dependencies, copied general graph interfaces,
+and the existing allowance recurrence and its proofs. The harness
+instantiates the cap function independently of the full contact module.
+The axioms reported for each audited declaration were
+`propext`, `Classical.choice`, and `Quot.sound`.
+The independent cap-13 replay passed all 2,376 cases. The source table,
+kernel regression and `order67_lean/` are unchanged. The actual
+`GeneralLower.lean` build under pinned Lean 4.33.1 hit the 3,072 MB
+interpreter limit again. The actual import smoke invocation stopped at
+missing `GeneralNoObstruction.olean`. The narrow audit does not verify
+the full import closure. No executable `sorry`, `admit`, or
+`native_decide` was added.

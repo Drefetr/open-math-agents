@@ -882,25 +882,30 @@ theorem terminal_width_of_credit {c j p a}
   apply terminal_width (untrimmed good) w
   simpa using credit
 
+theorem exists_live_of_bad (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ x, Live G P x := by
+  have noColour : ¬ Erdos151.Order67.Reduction.Colourable
+      (toOrderGraph (restrict (markedGraph G) P)) :=
+    fun h => bad (graphColourable_iff_orderColourable.mpr h)
+  obtain ⟨Q, sub, minimal⟩ := Erdos151.Order67.Reduction.exists_minimal noColour
+  let F := ofOrderGraph Q
+  have eq : toOrderGraph F = Q := toOrderGraph_ofOrderGraph Q
+  have wit : Witness G F := by
+    refine ⟨fun {x y} e => ?_, minimal_iff_orderMinimal.mpr (eq.symm ▸ minimal)⟩
+    have e' : Q.adj x y := eq ▸ (show (toOrderGraph F).adj x y from e)
+    exact (sub e').1
+  obtain ⟨x, y, edge⟩ := Erdos151.Order67.WitnessCore.support_nonempty minimal
+  have live : Live G P x := by
+    refine ⟨F, wit, ?_, y, edge⟩
+    rintro v ⟨u, e⟩
+    exact (sub (show Q.adj v u from e)).2.1
+  exact ⟨x, live⟩
+
 theorem stop_exists {P : Finset (Fin n)} {j p a} (w : Walk G j P p a) :
     ∃ i S b d, Walk G i S b d ∧ GraphColourable (restrict (markedGraph G) S) := by
   by_cases good : GraphColourable (restrict (markedGraph G) P)
   · exact ⟨j, P, p, a, w, good⟩
-  · have bad : ¬ Erdos151.Order67.Reduction.Colourable
-        (toOrderGraph (restrict (markedGraph G) P)) :=
-      fun h => good (graphColourable_iff_orderColourable.mpr h)
-    obtain ⟨Q, sub, minimal⟩ := Erdos151.Order67.Reduction.exists_minimal bad
-    let F := ofOrderGraph Q
-    have eq : toOrderGraph F = Q := toOrderGraph_ofOrderGraph Q
-    have wit : Witness G F := by
-      refine ⟨fun {x y} e => ?_, minimal_iff_orderMinimal.mpr (eq.symm ▸ minimal)⟩
-      have e' : Q.adj x y := eq ▸ (show (toOrderGraph F).adj x y from e)
-      exact (sub e').1
-    obtain ⟨x, y, edge⟩ := Erdos151.Order67.WitnessCore.support_nonempty minimal
-    have live : Live G P x := by
-      refine ⟨F, wit, ?_, y, edge⟩
-      rintro v ⟨u, e⟩
-      exact (sub (show Q.adj v u from e)).2.1
+  · obtain ⟨x, live⟩ := exists_live_of_bad good
     exact stop_exists (w.step live)
 termination_by P.card
 decreasing_by exact Finset.card_erase_lt_of_mem live.mem
@@ -1157,6 +1162,44 @@ theorem lost_witness (h4 : G.CliqueFree 4) {Q : SimpleGraph (Fin n)}
   · have low := live_weight_nonneg h4 (Finset.mem_sdiff.mp hx).1
     simpa [f, zero h, show ¬ ∃ y, Q.Adj x y from h] using low
 
+theorem lost_witness_except (h4 : G.CliqueFree 4) {Q : SimpleGraph (Fin n)}
+    {x : Fin n} (w : Witness G Q) (hit : x ∈ Q.support)
+    (off : ∀ v ∈ Q.support, v ∈ liveSet G B \ liveSet G A) :
+    exc Q - ((graphDegree Q x : ℤ) - 8) ≤
+      ∑ v ∈ (liveSet G B \ liveSet G A).erase x,
+        (into (markedGraph G) (liveSet G B) v - 8) := by
+  rw [exc_eq_sum]
+  let T := liveSet G B \ liveSet G A
+  let f (v : Fin n) := (graphDegree Q v : ℤ) - 8 * (if ∃ y, Q.Adj v y then 1 else 0)
+  have hx : x ∈ T := off x hit
+  have fx : f x = (graphDegree Q x : ℤ) - 8 := by
+    simp [f, show ∃ y, Q.Adj x y from hit]
+  change (∑ v, f v) - _ ≤ _
+  have eq : (∑ v ∈ T, f v) = ∑ v, f v := by
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro v _ hv
+    have no : ¬ ∃ y, Q.Adj v y := fun e => hv (off v e)
+    have empty : Finset.univ.filter (Q.Adj v) = ∅ :=
+      Finset.filter_eq_empty_iff.mpr fun y _ e => no ⟨y,e⟩
+    simp [f, graphDegree, empty, no]
+  rw [← eq, ← Finset.sum_erase_add T f hx, fx, add_sub_cancel_right]
+  apply Finset.sum_le_sum
+  intro v hv
+  by_cases h : v ∈ Q.support
+  · have deg : graphDegree Q v ≤ ((liveSet G B).filter ((markedGraph G).Adj v)).card := by
+      apply Finset.card_le_card
+      intro y hy
+      have e := (Finset.mem_filter.mp hy).2
+      exact Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp (off y ⟨v,e.symm⟩)).1, w.1 e⟩
+    rw [into_card]
+    simp only [f, if_pos (show ∃ y, Q.Adj v y from h)]
+    omega
+  · have no : ¬ ∃ y, Q.Adj v y := h
+    have empty : Finset.univ.filter (Q.Adj v) = ∅ :=
+      Finset.filter_eq_empty_iff.mpr fun y _ e => no ⟨y,e⟩
+    have low := live_weight_nonneg h4 (Finset.mem_sdiff.mp (Finset.mem_of_mem_erase hv)).1
+    simpa [f, graphDegree, empty, no] using low
+
 end PaidDeletion
 
 namespace PaidDeletion
@@ -1211,6 +1254,45 @@ theorem energy_erase_with_extra (h4 : G.CliqueFree 4)
     Finset.single_le_sum (f := fun v => into (markedGraph G) (liveSet G P) v - 8)
       (fun v hv => live_weight_nonneg h4 (Finset.mem_sdiff.mp hv).1)
       (Finset.mem_sdiff.mpr ⟨inU x hit, out⟩)
+  omega
+
+theorem energy_erase_of_degree_price (h4 : G.CliqueFree 4)
+    {x : Fin n} {Q : SimpleGraph (Fin n)} (w : Witness G Q)
+    (inside : ∀ v ∈ Q.support, v ∈ P) (hit : x ∈ Q.support)
+    (price : (graphDegree Q x : ℤ) ≤ exc Q) :
+    energy G (P.erase x) + 8 + (into (markedGraph G) (liveSet G P) x - 8) ≤ energy G P := by
+  let S := liveSet G (P.erase x)
+  let U := liveSet G P
+  by_cases meets : ∃ v, v ∈ Q.support ∧ v ∈ S
+  · exact energy_erase_with_extra h4 w inside hit meets
+  have inU (v) (hv : v ∈ Q.support) : v ∈ U :=
+    Finset.mem_filter.mpr ⟨inside v hv, Q,w,inside,hv⟩
+  have off (v) (hv : v ∈ Q.support) : v ∈ U \ S :=
+    Finset.mem_sdiff.mpr ⟨inU v hv, fun h => meets ⟨v,hv,h⟩⟩
+  have lost := lost_witness_except h4 w hit off
+  have drop := energy_drop (G := G) (Finset.erase_subset x P)
+  have split := Finset.sum_erase_add (U \ S)
+    (fun v => into (markedGraph G) U v - 8) (off x hit)
+  have cross : 0 ≤ cutMass (markedGraph G) S (U \ S) :=
+    Finset.sum_nonneg fun v _ => into_nonneg _ _ v
+  change _ - _ = (∑ v ∈ U \ S, (into (markedGraph G) U v - 8)) +
+    cutMass (markedGraph G) S (U \ S) at drop
+  change _ ≤ ∑ v ∈ (U \ S).erase x, (into (markedGraph G) U v - 8) at lost
+  change energy G (P.erase x) + 8 + (into (markedGraph G) U x - 8) ≤ energy G P
+  omega
+
+theorem energy_erase_of_cap_floor (h4 : G.CliqueFree 4) {C : ℕ} (cap : graphCap G C)
+    (floor : ∀ Q, Witness G Q → (C : ℤ) ≤ exc Q)
+    {x : Fin n} (hx : Live G P x) :
+    energy G (P.erase x) + 8 + (into (markedGraph G) (liveSet G P) x - 8) ≤ energy G P := by
+  obtain ⟨Q,w,sub,hit⟩ := hx
+  apply energy_erase_of_degree_price h4 w sub hit
+  have d : graphDegree Q x ≤ graphDegree G x := by
+    apply Finset.card_le_card
+    intro y hy
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ y, (w.1 (Finset.mem_filter.mp hy).2).1⟩
+  have h := graphDegree_le_of_cap h4 cap x
+  have f := floor Q w
   omega
 
 /-- Every minimal witness must have excess at least eight. The lost-witness
@@ -1804,21 +1886,240 @@ theorem slack_nonneg (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n)) (x 
   unfold slackAt
   omega
 
+theorem slack_sum : (∑ y ∈ liveSet G P, slackAt G P y) = liveDebt G P - energy G P := by
+  have point (y : Fin n) : slackAt G P y =
+      ((safeSetCap n : ℤ) - 8 - into (bare G) P y) -
+        (into (markedGraph G) (liveSet G P) y - 8) := by unfold slackAt; omega
+  unfold liveDebt
+  rw [energy_sum, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun y _ => point y
+
 theorem choose_min_slack (nonempty : (liveSet G P).Nonempty) :
     ∃ x ∈ liveSet G P, ((liveSet G P).card : ℤ) * slackAt G P x ≤
       liveDebt G P - energy G P := by
   obtain ⟨x,hx,least⟩ := Finset.exists_min_image _ (slackAt G P) nonempty
   refine ⟨x,hx,?_⟩
-  have point (y : Fin n) : slackAt G P y =
-      ((safeSetCap n : ℤ) - 8 - into (bare G) P y) -
-        (into (markedGraph G) (liveSet G P) y - 8) := by unfold slackAt; omega
-  have eq : (∑ y ∈ liveSet G P, slackAt G P y) = liveDebt G P - energy G P := by
-    unfold liveDebt
-    rw [energy_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun y _ => point y
   have h' : (∑ _ ∈ liveSet G P, slackAt G P x) ≤
       ∑ y ∈ liveSet G P, slackAt G P y := Finset.sum_le_sum fun y hy => least y hy
-  simpa [eq, nsmul_eq_mul] using h'
+  simpa [slack_sum, nsmul_eq_mul] using h'
+
+theorem liveDebt_erase (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    {x : Fin n} (hx : Live G P x) :
+    liveDebt G (P.erase x) ≤ liveDebt G P + ((safeSetCap n : ℤ) - 8) -
+      2 * (((safeSetCap n : ℤ) - 8) - into (bare G) P x) := by
+  let U := liveSet G P
+  let S := liveSet G (P.erase x)
+  let d (v : Fin n) := (safeSetCap n : ℤ) - 8 - into (bare G) P v
+  have liveX : x ∈ U := Finset.mem_filter.mpr ⟨hx.mem,hx⟩
+  have sub : S ⊆ U.erase x := by
+    intro v hv
+    exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (Finset.mem_filter.mp hv).1).1,
+      liveSet_subset (Finset.erase_subset x P) hv⟩
+  have old_nonneg {v} (hv : v ∈ U) : 0 ≤ d v := by
+    have s := slack_nonneg (P := P) h4 cap v
+    have e := live_weight_nonneg h4 hv
+    unfold slackAt at s
+    dsimp [d]
+    omega
+  have dsum : (∑ v ∈ S, d v) ≤ ∑ v ∈ U.erase x, d v :=
+    Finset.sum_le_sum_of_subset_of_nonneg sub fun v hv _ => old_nonneg (Finset.mem_of_mem_erase hv)
+  have inc : (∑ v ∈ S, incidence (bare G) x v) ≤ into (bare G) P x :=
+    Finset.sum_le_sum_of_subset_of_nonneg (fun v hv => Finset.mem_of_mem_erase
+      (Finset.mem_filter.mp hv).1) (fun v _ _ => by unfold incidence; split <;> omega)
+  have row (v : Fin n) : (safeSetCap n : ℤ) - 8 - into (bare G) (P.erase x) v =
+      d v + incidence (bare G) x v := by
+    have split : into (bare G) (P.erase x) v + incidence (bare G) v x =
+        into (bare G) P v := Finset.sum_erase_add P _ hx.mem
+    have sym : incidence (bare G) v x = incidence (bare G) x v := by
+      simp only [incidence, (bare G).adj_comm v x]
+    rw [sym] at split
+    dsimp [d]
+    omega
+  have decomp := Finset.sum_erase_add U d liveX
+  change (∑ v ∈ S, ((safeSetCap n : ℤ) - 8 - into (bare G) (P.erase x) v)) ≤
+    (∑ v ∈ U, d v) + _ - _
+  simp only [row, Finset.sum_add_distrib]
+  dsimp [d] at decomp
+  change (∑ v ∈ U.erase x, d v) + _ = (∑ v ∈ U, d v) at decomp
+  omega
+
+theorem liveSet_nonempty_of_bad (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    (liveSet G P).Nonempty := by
+  obtain ⟨x,hx⟩ := exists_live_of_bad bad
+  exact ⟨x,Finset.mem_filter.mpr ⟨hx.mem,hx⟩⟩
+
+theorem liveSet_card_step {x : Fin n} (hx : Live G P x) :
+    (liveSet G (P.erase x)).card + 1 ≤ (liveSet G P).card := by
+  have mem : x ∈ liveSet G P := Finset.mem_filter.mpr ⟨hx.mem,hx⟩
+  have sub : liveSet G (P.erase x) ⊆ (liveSet G P).erase x := by
+    intro v hv
+    exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (Finset.mem_filter.mp hv).1).1,
+      liveSet_subset (Finset.erase_subset x P) hv⟩
+  have := Finset.card_le_card sub
+  have := Finset.card_erase_add_one mem
+  omega
+
+/-- A paid walk whose selected vertex minimizes graph-defined slack at every step. -/
+inductive LeastSlackWalk (G : SimpleGraph (Fin n)) : ℕ → Finset (Fin n) → ℤ → ℤ → Prop where
+  | root : LeastSlackWalk G 0 Finset.univ 0 0
+  | step {j P p a x} : LeastSlackWalk G j P p a → Live G P x →
+      (∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y) →
+      LeastSlackWalk G (j + 1) (P.erase x) (p + payAt G P x) (a + creditAt G P x)
+
+theorem LeastSlackWalk.walk {j p a} (w : LeastSlackWalk G j P p a) : Walk G j P p a := by
+  induction w with
+  | root => exact Walk.root
+  | step _ h _ ih => exact ih.step h
+
+/-- Backwards allowance bound for a suffix chosen by least slack. The
+witness-order and witness-excess floors are explicit graph hypotheses. -/
+theorem leastSlack_paid_suffix
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (hn : 14 ≤ n) (cap8 : 8 ≤ safeSetCap n)
+    (orderFloor : OrderFloor G (GeneralAllowance.activeBase n))
+    {β : ℤ} (capβ : (safeSetCap n : ℤ) ≤ β)
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    {P : Finset (Fin n)} {j p a} (w : LeastSlackWalk G j P p a)
+    (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ k S u v b, LeastSlackWalk G (j + (k + 1)) S u v ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      GeneralAllowance.activeBase n + k ≤ (liveSet G P).card ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ energy G P ∧ b ≤ liveDebt G P ∧
+      p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowance n k (liveDebt G P - b) ≤ u := by
+  let C : ℤ := safeSetCap n
+  let D := liveDebt G P
+  obtain ⟨x, xmem, least⟩ := Finset.exists_min_image (liveSet G P)
+    (slackAt G P) (liveSet_nonempty_of_bad bad)
+  have hx := (Finset.mem_filter.mp xmem).2
+  let s := slackAt G P x
+  let e := extraAt G P x
+  have s0 : 0 ≤ s := slack_nonneg h4 cap x
+  have e0 : 0 ≤ e := live_weight_nonneg h4 xmem
+  have se : s + e ≤ C - 8 := by
+    have h := into_nonneg (bare G) P x
+    dsimp [s,e,C,slackAt,extraAt]
+    omega
+  have avg : ((liveSet G P).card : ℤ) * s ≤ D - energy G P := by
+    have h : (∑ _ ∈ liveSet G P, s) ≤ ∑ y ∈ liveSet G P, slackAt G P y :=
+      Finset.sum_le_sum fun y hy => least y hy
+    simpa [slack_sum, nsmul_eq_mul, D] using h
+  have pick (m : ℤ) (pos : 0 < m) (size : m ≤ (liveSet G P).card)
+      (b : ℤ) (low : b ≤ energy G P) : s ≤ (D - b) / m := by
+    apply (Int.le_ediv_iff_mul_le pos).mpr
+    rw [Int.mul_comm]
+    have := Int.mul_le_mul_of_nonneg_right size s0
+    omega
+  have edebt : energy G P ≤ D := by
+    have := Int.mul_nonneg (show 0 ≤ ((liveSet G P).card : ℤ) by omega) s0
+    omega
+  have pay : payAt G P x = 4 * C - 16 - 4 * s - 2 * e := payAt_eq_slack x
+  have capEq : GeneralAllowance.safeCap n = safeSetCap n := rfl
+  have next := w.step hx least
+  by_cases good : GraphColourable (restrict (markedGraph G) (P.erase x))
+  · obtain ⟨Q,q,inside,_⟩ := hx
+    have ord : order Q ≤ (liveSet G P).card := by
+      unfold order gcount graphSupport
+      apply Finset.card_le_card
+      intro y hy
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hy
+      have h : y ∈ Q.support := hy
+      exact Finset.mem_filter.mpr ⟨inside y h,Q,q,inside,h⟩
+    have sz := (orderFloor Q q).trans ord
+    have energyβ := (excessFloor Q q).trans (energy_contains h4 q inside)
+    have chosen := pick (GeneralAllowance.activeBase n : ℤ) (by
+      unfold GeneralAllowance.activeBase
+      omega) (by exact_mod_cast sz) β energyβ
+    refine ⟨0,_,_,_,β,next,good,by simpa using sz,by simp,energyβ,
+      energyβ.trans edebt,?_⟩
+    rw [GeneralAllowance.allowance]
+    have base : GeneralAllowance.baseAllowance n = C - 8 := by
+      unfold GeneralAllowance.baseAllowance GeneralAllowance.baseAllowanceNat C
+      rw [capEq, Nat.cast_sub cap8]
+      norm_num
+    rw [base]
+    simp only [Nat.cast_zero, zero_add, mul_zero, add_zero, mul_one, sub_self, sub_zero]
+    change p + (4 * C - 16) - 2 * (C - 8 + (D - β) / (GeneralAllowance.activeBase n : ℤ))
+      ≤ p + payAt G P x
+    omega
+  · obtain ⟨k,S,u,v,b,walk,terminal,sz,base,low,_,paid⟩ :=
+      leastSlack_paid_suffix h4 cap hn cap8 orderFloor capβ excessFloor next good
+    let B := b + 8 + e
+    have drop := energy_erase_of_cap_floor h4 cap
+      (fun Q h => capβ.trans (excessFloor Q h)) hx
+    change energy G (P.erase x) + 8 + e ≤ energy G P at drop
+    have new : B ≤ energy G P := by dsimp [B]; omega
+    have shrink := liveSet_card_step hx
+    have size : GeneralAllowance.activeBase n + (k + 1) ≤ (liveSet G P).card := by omega
+    have chosen := pick (GeneralAllowance.denominatorOffset n + k : ℕ)
+      (by unfold GeneralAllowance.denominatorOffset; omega)
+      (by unfold GeneralAllowance.denominatorOffset; exact_mod_cast (show
+        GeneralAllowance.activeBase n + 1 + k ≤ (liveSet G P).card by omega)) B new
+    have debt := liveDebt_erase h4 cap hx
+    have gap : liveDebt G (P.erase x) - b ≤ D - B + C - 2*s := by
+      have eq : D - B + C - 2*s = D - b - (C - 8) + 2 * into (bare G) P x + e := by
+        dsimp [B,C,s,e,slackAt,extraAt]
+        omega
+      rw [eq]
+      change liveDebt G (P.erase x) ≤ D + (C - 8) -
+        2 * ((C - 8) - into (bare G) P x) at debt
+      omega
+    have slope := Int.le_trans
+      (Int.add_le_add_left (GeneralAllowance.allowance_mono n hn k _ _ gap) (2*s))
+      (GeneralAllowance.allowance_step n hn k (D-B) s chosen)
+    rw [show j + 1 + (k + 1) = j + (k + 1 + 1) by omega] at walk
+    refine ⟨k+1,S,u,v,B,walk,terminal,size,?_,new,new.trans edebt,?_⟩
+    · dsimp [B]
+      omega
+    · push_cast
+      have lead : (4 * C - 16) * ((k : ℤ) + 1 + 1) =
+          (4 * C - 16) * ((k : ℤ) + 1) + (4 * C - 16) := by rw [Int.mul_add, mul_one]
+      change p + (4 * C - 16) * ((k : ℤ) + 1 + 1) -
+        2 * (B - (β + 8 * ((k : ℤ) + 1))) -
+        2 * GeneralAllowance.allowance n (k+1) (D-B) ≤ u
+      rw [lead]
+      change p + payAt G P x + (4 * C - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowance n k (liveDebt G (P.erase x) - b) ≤ u at paid
+      have baseShift : B - (β + 8 * ((k : ℤ) + 1)) = b - (β + 8 * (k : ℤ)) + e := by
+        dsimp [B]
+        omega
+      rw [baseShift]
+      omega
+termination_by (liveSet G P).card
+decreasing_by have := liveSet_card_step hx; omega
+
+/-- The suffix bound at the root uses the same active debt as the contact
+price layer. The resulting payment is for an actual terminal walk. -/
+theorem leastSlack_paid_walk
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (hn : 14 ≤ n) (cap8 : 8 ≤ safeSetCap n)
+    (orderFloor : OrderFloor G (GeneralAllowance.activeBase n))
+    {β : ℤ} (capβ : (safeSetCap n : ℤ) ≤ β)
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ k S p a b, LeastSlackWalk G (k+1) S p a ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      GeneralAllowance.activeBase n + k ≤ supportSize G ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ exc (J G) ∧ b ≤ graphDebt G (active G) ∧
+      (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowance n k (graphDebt G (active G) - b) ≤ p := by
+  have start : ¬ GraphColourable (restrict (markedGraph G) Finset.univ) := by
+    rintro ⟨c,sym,good⟩
+    exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
+      ⟨xy,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨yz,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨zx,Finset.mem_univ _,Finset.mem_univ _⟩⟩
+  have card : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1
+    ext x
+    simp [liveSet_univ]
+  simpa only [Nat.zero_add, Int.zero_add, card, energy_root, liveDebt_root] using
+    (leastSlack_paid_suffix h4 cap hn cap8 orderFloor capβ excessFloor
+      (LeastSlackWalk.root (G := G)) start)
 
 theorem reduced_terminal_walk {r : Fin n → ℕ} {L : Links G r} (ret : Retained L)
     (stop : NoSigning G) (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G) :

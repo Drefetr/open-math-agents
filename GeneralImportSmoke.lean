@@ -1322,3 +1322,11 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase_with_extra
 #print axioms Erdos151.GeneralLower.PaidDeletion.energy_accounting_at_67
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced_terminal_width_at_67
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.lost_witness_except
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase_of_degree_price
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase_of_cap_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.liveDebt_erase
+#print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.walk
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_paid_suffix
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_paid_walk
