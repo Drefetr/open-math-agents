@@ -226,6 +226,7 @@ namespace Erdos151.GeneralLower.PaidDeletion
 open scoped Classical
 open Erdos151.Order67
 open Erdos151.Order67.Reduction
+open Erdos151.GeneralContactEstimates
 
 private noncomputable def vertices (S : Fin 67 → Prop) := Finset.univ.filter S
 
@@ -286,5 +287,59 @@ theorem accounting_at_67 (G : SimpleGraph (Fin 67)) {j S p a}
       LiveDeletion.energy (toOrderGraph G) S + 8 * (j : ℤ) ≤
         Lower33.exc (Lower33.J (toOrderGraph G)) :=
   ⟨walk_at_67 G w, (Master.accounting k cap tests w).2.1⟩
+
+theorem witnessExcessFloor_at_67 (G : SimpleGraph (Fin 67))
+    (k : K4Free (toOrderGraph G)) (cap : Cap (toOrderGraph G))
+    (tests : LowerDensity.LocalTests (toOrderGraph G)) : WitnessExcessFloor G := by
+  intro Q w
+  have h := Master.witness_eight k cap tests (orderWitness_of_witness w)
+  have degree (v : Fin 67) : Erdos151.Order67.Reduction.degree (toOrderGraph Q) v = graphDegree Q v :=
+    orderCount_eq_gcount (fun y => Q.Adj v y)
+  have count : Exterior41.order (toOrderGraph Q) = order Q := by
+    unfold Exterior41.order GeneralLower.order
+    exact orderCount_eq_gcount (WitnessCore.support (toOrderGraph Q))
+  -- Compare the two excesses using the same support and incidence sums.
+  have sum : Exterior41.twice (toOrderGraph Q) = twice Q := by
+    rw [← Exterior41.sum_degree]
+    unfold Exterior41.total twice
+    simp_rw [degree]
+    have allVertices : (List.finRange 67).toFinset = (Finset.univ : Finset (Fin 67)) := by
+      ext x
+      simp
+    rw [← allVertices, List.sum_toFinset _ (List.nodup_finRange 67)]
+  unfold Lower33.exc at h
+  rw [sum, count] at h
+  exact h
+
+theorem saving_zero_at_67 (G : SimpleGraph (Fin 67)) {r : Fin 67 → ℕ}
+    (stop : Reduction.NoSigning (toOrderGraph G))
+    (ret : ∀ x, LowerPrices.Retains (toOrderGraph G) x (r x)) : saving G r = 0 := by
+  apply saving_zero
+  · exact (Adapters.noSigning_iff (G := G)).mp stop
+  · intro x
+    obtain ⟨I,size,sub,ind⟩ := ret x
+    exact ⟨I,(orderCount_eq_gcount I).symm.trans size,sub,ind⟩
+
+theorem energy_accounting_at_67 (G : SimpleGraph (Fin 67)) {j S p a}
+    (k : K4Free (toOrderGraph G)) (cap : Cap (toOrderGraph G))
+    (tests : LowerDensity.LocalTests (toOrderGraph G))
+    (w : Master.Walk (toOrderGraph G) j S p a) :
+    energy G (vertices S) + 8 * (j : ℤ) ≤ exc (J G) :=
+  (energy_accounting ((Adapters.k4free_iff (G := G)).mp k)
+    (witnessExcessFloor_at_67 G k cap tests) (walk_at_67 G w)).1
+
+theorem reduced_terminal_width_at_67 (G : SimpleGraph (Fin 67)) {r : Fin 67 → ℕ}
+    (stop : Reduction.NoSigning (toOrderGraph G))
+    (ret : ∀ x, LowerPrices.Retains (toOrderGraph G) x (r x))
+    {j S p a c} (w : Master.Walk (toOrderGraph G) j S p a)
+    (good : General.GoodColouring (restrict (General.markedGraph G) (vertices S)) c) :
+    GeneralAllowance.TerminalWidth (widthScore G r)
+      (GeneralAllowance.graphEdgeCount (side (untrimmed good) false))
+      (GeneralAllowance.graphEdgeCount (side (untrimmed good) true)) p := by
+  have walk := walk_at_67 G w
+  apply terminal_width_of_credit good walk
+  rw [saving_zero_at_67 G stop ret]
+  have := (accounting walk).2.2.1
+  omega
 
 end Erdos151.GeneralLower.PaidDeletion

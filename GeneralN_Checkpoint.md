@@ -2755,3 +2755,111 @@ declarations, including both order-67 adapter theorems. Its log is
 `.local/paid-audit.log`. The project-level smoke build and axiom audit
 remain pending. The edited Lean sources contain no executable `sorry`,
 `admit` or `native_decide`.
+
+## Reduced terminal width and live-energy progress
+
+Reviewed and checked against the remote tip
+`f4aede986ad0d278d228b745879c9c3e910f6aa3` on
+`general-n-parametric-theorem`.
+
+- `PaidDeletion.sign_link` uses a triangle through any marked spoke to
+  exhibit a false-signed marked edge. A proper two-colouring of the
+  marked link gives both signs on each touched host triangle.
+  `no_star` uses a singleton complement of the retained independent set.
+  `no_leaf` supplies a singleton retained set when the marked degree is
+  two. These arguments use `NoSigning` and `Retains` without a degree cap.
+- `degree_partition` partitions the ambient degree into bare and marked
+  degrees. `saving_identity` expands the two discounts in
+  `widthScore`, and `saving_zero` eliminates both.
+  `reduced_terminal_width` applies the zero saving and nonnegative
+  crossing credit to the untrimmed comparisons from the actual terminal
+  colouring, using a `Retained` link assignment.
+- `CriticalCut.cut_eight` ports the mixed-triangle conflict argument to
+  arbitrary `Fin n`. The cut is oriented from the chosen side once.
+  The conflict graph is triangle-free by the witness's K₄-freeness.
+  Its putative at-most-seven vertices admit the existing
+  `WitnessCore.split_of_le_seven` split. The proper shore restrictions
+  have good colourings by minimality, and the split extends those
+  colourings across the cut. This contradicts minimal non-colourability.
+- `support_live`, `support_card_live`, `energy_sum` and
+  `restrict_degree` identify the supported terms.
+  `cutMass_card` counts each crossing edge once and `energy_drop_degrees`
+  splits the drop into the old excess on lost vertices and that cut.
+  The counts are on the original host-marked edges between the two live
+  parts. Restriction never reclassifies a host edge. The minimum-degree
+  bound proves `live_weight_nonneg`; `lost_witness` compares the excess
+  of a wholly lost witness to the lost weight.
+- `energy_erase` proves the eight-unit drop under host K₄-freeness and
+  `WitnessExcessFloor G`. It uses the cut bound when the deleted vertex's
+  witness meets the surviving live set, and the excess floor otherwise.
+  This includes the deletion that leaves a colourable remainder.
+  `witnessExcessFloor_of_facts` supplies the floor when
+  `8 ≤ FactsParams.excessBound`, using `Facts.individual`.
+- `energy_root` identifies the starting energy with `exc (J G)`.
+  `energy_accounting` propagates the drop on the existing rooted walk,
+  reusing the payment floor, cardinality and conservation lemmas.
+  `depth_bound` follows from nonnegative energy.
+  `terminal_live_empty` and `terminal_energy_zero` identify the
+  colourable endpoint. `reduced_terminal_walk` combines finite terminal
+  existence, depth, terminal energy and the reduced-host width inequality.
+- `witnessExcessFloor_at_67` translates the original cap and density
+  hypotheses via `Master.witness_eight`.
+  `saving_zero_at_67` uses the original reduction no-signing predicate
+  and retained sets. `energy_accounting_at_67` and
+  `reduced_terminal_width_at_67` apply the new results to the
+  transported original walk. The earlier `walk_at_67` is unchanged.
+
+### Next payment and endpoint-price obligations
+
+The next target for a chosen terminal walk is
+`U < 3 * (2 * (e₀ + e₁) + p)`, for the actual untrimmed comparisons and
+the upper price certified independently on the same retained assignment.
+At order 67 this is exactly `1336 - L ≤ 2 * (e₀ + e₁) + p`. The old
+`Budget.paid_walk` uses a certified `strong13` floor and produces a loss
+bound through `allowanceLoss`. `EndpointPrices.endpoint_price` bounds
+the host width using the endpoint loss for the retained contact inputs.
+
+With C the actual cap, `payAt_eq_slack` gives the exact local payment
+`4*C - 16 - 4*slackAt - 2*extraAt`. At cap 13 the leading term is 36.
+`slack_nonneg` uses the safe-neighbourhood degree bound.
+`choose_min_slack` bounds the selected slack by the live average of
+`liveDebt - energy`. `liveDebt_root` identifies the initial debt with
+the sum of the active per-vertex contact terms used in pricing.
+
+The backwards payment induction in `Budget.paid_suffix` needs a more
+specific energy bound than the eight-unit drop. The new
+`energy_erase_with_extra` charges at least `8 + extraAt G P x` when a
+witness through the chosen vertex meets the successor live set. To apply it
+along the least-slack walk, the intersection still has to be proved. A witness-order
+lower bound and an upper bound on the old live-set cardinality can force
+this intersection, as in `Drop.energy_pay`. The lost-vertex sum then
+includes the deleted vertex's `extraAt` in addition to the cut. For the
+last deletion the induction uses the parameter-appropriate witness excess
+floor, which is 18 under the order-67 budget hypotheses. The debt update
+must charge the deleted deficit and bound the increase by surviving bare
+neighbours, giving `liveDebt_after ≤ liveDebt_before + (C-8) -
+2 * ((C-8) - bareInto)`. These inputs yield the allowance recurrence for
+the least-slack choices. The result must still be combined with a
+certified comparison/payment estimate for the resulting terminal order
+and with a contact-derived endpoint price. No general comparison floor or
+mass constant is introduced.
+
+### Verification
+
+The actual `GeneralLower.lean` build with Lean 4.33.1 hit the 3,072 MB
+interpreter limit. The direct specialization and import-smoke invocations
+reported missing `GeneralLocal.olean` and `GeneralNoObstruction.olean`
+prerequisites respectively. The narrow-import proofs are
+checked separately and do not replace a complete project build.
+`order67_lean/` and the cap-13 table and kernel regression are unchanged.
+
+The narrow-import Lean run in `.local/PaidLight.lean` passed. Its log
+`.local/stage2-final-audit.log` reports only `propext`, `Classical.choice`
+and `Quot.sound` for the audited declarations. The harness uses the actual
+order-67 signing, payment and adapter imports, copies the relevant general
+graph definitions, and supplies cap degree bounds and equivalent finitary
+safe-set hypotheses directly where the full contact module is absent.
+The full import closure and the `Facts` integration remain unchecked by
+this harness. The edited Lean sources contain no executable `sorry`,
+`admit` or `native_decide`. An independent replay passed all 2,376
+cap-13 arithmetic cases against the unchanged table and recurrence.

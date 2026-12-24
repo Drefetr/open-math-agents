@@ -1305,3 +1305,20 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.terminal_width
 #print axioms Erdos151.GeneralLower.PaidDeletion.endpoint_exclusion
 #print axioms Erdos151.GeneralLower.PaidDeletion.walk_at_67
+
+#print axioms Erdos151.GeneralLower.CriticalCut.cut_eight
+#print axioms Erdos151.GeneralLower.PaidDeletion.saving_zero
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced_terminal_width
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced_terminal_walk
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_drop_degrees
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_accounting
+#print axioms Erdos151.GeneralLower.PaidDeletion.depth_bound
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_energy_zero
+#print axioms Erdos151.GeneralLower.PaidDeletion.liveDebt_root
+#print axioms Erdos151.GeneralLower.PaidDeletion.choose_min_slack
+#print axioms Erdos151.GeneralLower.PaidDeletion.witnessExcessFloor_at_67
+#print axioms Erdos151.GeneralLower.PaidDeletion.saving_zero_at_67
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_erase_with_extra
+#print axioms Erdos151.GeneralLower.PaidDeletion.energy_accounting_at_67
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced_terminal_width_at_67

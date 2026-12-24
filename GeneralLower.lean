@@ -3,6 +3,7 @@ import GeneralContactEstimates
 import GeneralAllowance
 import order67_lean.master.FloorSeeds
 import order67_lean.witness.Core
+import order67_lean.reduction.Presentation
 import order67_lean.witness.Restriction
 import order67_lean.lowerprices.Interface
 import Mathlib
@@ -449,6 +450,150 @@ theorem witnessDegree {n : ℕ} {G Q : SimpleGraph (Fin n)}
     exact orderCount_eq_gcount (fun u => Q.Adj v u)
   simpa [hcount] using hdeg
 
+namespace CriticalCut
+
+open Erdos151.Order67
+open Erdos151.Order67.WitnessCore (support)
+open Erdos151.Order67.Reduction
+open scoped Classical
+variable {n : ℕ} {Q : Graph (Fin n)}
+
+private def conflicts (Q : Graph (Fin n)) : Graph (Fin n × Fin n) where
+  adj a b := (a.1 = b.1 ∧ Q.adj a.2 b.2) ∨ (a.2 = b.2 ∧ Q.adj a.1 b.1)
+  symm := fun e => e.imp (fun h => ⟨h.1.symm,Q.symm h.2⟩) (fun h => ⟨h.1.symm,Q.symm h.2⟩)
+  loopless := fun _ e => e.elim (fun h => Q.loopless _ h.2) (fun h => Q.loopless _ h.2)
+
+private theorem conflict_free (k : K4Free Q) (a b c : Fin n × Fin n)
+    (ha : Q.adj a.1 a.2) (hb : Q.adj b.1 b.2) (hc : Q.adj c.1 c.2) :
+    ¬ Tri (conflicts Q) a b c := by
+  obtain ⟨x,y⟩ := a
+  obtain ⟨u,v⟩ := b
+  obtain ⟨r,s⟩ := c
+  intro t
+  simp only [conflicts,Tri] at t ha hb hc
+  rcases t with ⟨⟨rfl,e⟩ | ⟨rfl,e⟩,⟨rfl,f⟩ | ⟨rfl,f⟩,⟨g,h⟩ | ⟨g,h⟩⟩
+  · exact k x y v s ha hb hc ⟨e,f,h⟩
+  · exact Q.loopless _ h
+  · exact Q.loopless _ (g ▸ f)
+  · exact Q.loopless _ (g ▸ e)
+  · exact Q.loopless _ (g ▸ e)
+  · exact Q.loopless _ (g ▸ f)
+  · exact Q.loopless _ h
+  · exact k y x u r (Q.symm ha) (Q.symm hb) (Q.symm hc) ⟨e,f,h⟩
+
+noncomputable def crossEdges (Q : Graph (Fin n)) (S : Fin n → Prop) :
+    Finset (Fin n × Fin n) :=
+  Finset.univ.filter fun a => S a.1 ∧ ¬ S a.2 ∧ Q.adj a.1 a.2
+
+private noncomputable def crossList (Q : Graph (Fin n)) (S : Fin n → Prop) :=
+  (crossEdges Q S).toList
+
+private theorem cross_mem {S : Fin n → Prop} {a : Fin n × Fin n} :
+    a ∈ crossList Q S ↔ S a.1 ∧ ¬ S a.2 ∧ Q.adj a.1 a.2 := by
+  simp [crossList, crossEdges]
+
+private theorem orient_conflicts {α : Type} {C : Graph α} (f : α → α → Bool)
+    (sym : ∀ a b, f a b = f b a) (split : WitnessCore.Split C (fun _ => True)) :
+    ∃ b : α → Bool, ∀ x y, C.adj x y → ¬ (b x = f x y ∧ f x y = b y) := by
+  obtain ⟨b,one⟩ := split
+  by_cases bad : ∃ i j, C.adj i j ∧ b i = f i j ∧ f i j = b j
+  · obtain ⟨i,j,ij,p,q⟩ := bad
+    refine ⟨fun a => !(b a),?_⟩
+    rintro x y xy ⟨u,v⟩
+    have h : b x = b y := by simpa using u.trans v
+    rcases one trivial trivial xy h trivial trivial ij (p.trans q) with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · have ne := u.trans p.symm
+      cases e : b x <;> simp [e] at ne
+    · have ne := u.trans ((sym x y).trans q)
+      cases e : b x <;> simp [e] at ne
+  · exact ⟨b,fun x y e h => bad ⟨x,y,e,h⟩⟩
+
+private theorem paint_cut (k : K4Free Q) (S : Fin n → Prop)
+    (small : (crossEdges Q S).card < 8)
+    (f : (Fin n × Fin n) → (Fin n × Fin n) → Bool) (sym : ∀ a b, f a b = f b a) :
+    ∃ b : Fin n × Fin n → Bool, ∀ a c, a ∈ crossList Q S → c ∈ crossList Q S →
+      (conflicts Q).adj a c → ¬ (b a = f a c ∧ f a c = b c) := by
+  let L := crossList Q S
+  let C := pull (conflicts Q) L.get
+  have adj (i : Fin L.length) : Q.adj (L.get i).1 (L.get i).2 :=
+    (cross_mem.mp (List.get_mem L i)).2.2
+  have tf : WitnessCore.TriangleFreeOn C (fun _ => True) := fun i j r _ _ _ =>
+    conflict_free k _ _ _ (adj i) (adj j) (adj r)
+  have seven : count (fun _ : Fin L.length => True) ≤ 7 := by
+    rw [count_all]
+    simpa [L, crossList] using (show (crossEdges Q S).card ≤ 7 by omega)
+  obtain ⟨col,ok⟩ := orient_conflicts (fun i j => f (L.get i) (L.get j))
+    (fun _ _ => sym _ _) (WitnessCore.split_of_le_seven tf seven)
+  have pick : ∀ a ∈ L, ∃ i, L.get i = a := fun _ h => List.mem_iff_get.mp h
+  let idx (a) (h : a ∈ L) := Classical.choose (pick a h)
+  have eq (a) (h : a ∈ L) : L.get (idx a h) = a := Classical.choose_spec (pick a h)
+  refine ⟨fun a => if h : a ∈ L then col (idx a h) else false,?_⟩
+  intro a c ha hc
+  change a ∈ L at ha
+  change c ∈ L at hc
+  simp only [dif_pos ha,dif_pos hc]
+  have step := ok (idx a ha) (idx c hc)
+  change (conflicts Q).adj (L.get (idx a ha)) (L.get (idx c hc)) → _ at step
+  rw [eq a ha,eq c hc] at step
+  exact step
+
+/-- Choose good colourings on the two sides. Any mixed triangle has
+two cut edges. A split of the conflict graph leaves at most one pair of
+these with equal colours, and the orientation is chosen against that
+pair's third edge. -/
+theorem cut_eight (k : K4Free Q) (m : Erdos151.Order67.Reduction.Minimal Q) (S : Fin n → Prop)
+    (left : ∃ v, support Q v ∧ S v) (right : ∃ v, support Q v ∧ ¬ S v) :
+    8 ≤ (crossEdges Q S).card := by
+  apply Nat.le_of_not_gt
+  intro small
+  obtain ⟨i,⟨j,e⟩,si⟩ := left
+  obtain ⟨u,⟨v,t⟩,nu⟩ := right
+  obtain ⟨c,gc⟩ := m.2 (WitnessCore.restrict Q S) (fun _ _ e => e.1) (fun h => nu (h t).2.1)
+  obtain ⟨d,gd⟩ := m.2 (WitnessCore.restrict Q (fun x => ¬ S x)) (fun _ _ e => e.1) (fun h => (h e).2.1 si)
+  let f (a b : Fin n × Fin n) := if a.1 = b.1 then d a.2 b.2 else c a.1 b.1
+  have sym : ∀ a b, f a b = f b a := by
+    intro a b
+    by_cases eq : a.1 = b.1
+    · simp [f,eq,gd.1 a.2 b.2]
+    · simp [f,eq,Ne.symm eq,gc.1 a.1 b.1]
+  obtain ⟨b,ok⟩ := paint_cut k S small f sym
+  let p (x y : Fin n) :=
+    if S x then (if S y then c x y else b (x,y))
+    else (if S y then b (y,x) else d x y)
+  have leftOnly (x y z : Fin n) (sx : S x) (ny : ¬ S y) (nz : ¬ S z)
+      (xy : Q.adj x y) (yz : Q.adj y z) (zx : Q.adj z x) :
+      ¬ (p x y = p y z ∧ p y z = p z x) := by
+    have step := ok (x,y) (x,z) (cross_mem.mpr ⟨sx,ny,xy⟩)
+      (cross_mem.mpr ⟨sx,nz,Q.symm zx⟩) (.inl ⟨rfl,yz⟩)
+    simpa [p,f,sx,ny,nz] using step
+  have rightOnly (x y z : Fin n) (nx : ¬ S x) (sy : S y) (sz : S z)
+      (xy : Q.adj x y) (yz : Q.adj y z) (zx : Q.adj z x) :
+      ¬ (p x y = p y z ∧ p y z = p z x) := by
+    have ne : y ≠ z := fun h => Q.loopless _ (h ▸ yz)
+    have step := ok (y,x) (z,x) (cross_mem.mpr ⟨sy,nx,Q.symm xy⟩)
+      (cross_mem.mpr ⟨sz,nx,zx⟩) (.inr ⟨rfl,yz⟩)
+    simpa [p,f,nx,sy,sz,ne] using step
+  apply m.1
+  refine ⟨p,?_,?_⟩
+  · intro x y
+    by_cases sx : S x <;> by_cases sy : S y <;> simp [p,sx,sy,gc.1 x y,gd.1 x y]
+  rintro x y z xy yz zx ⟨a,h⟩
+  have r := (a.trans h).symm
+  by_cases sx : S x <;> by_cases sy : S y <;> by_cases sz : S z
+  · apply gc.2 x y z ⟨xy,sx,sy⟩ ⟨yz,sy,sz⟩ ⟨zx,sz,sx⟩
+    exact ⟨by simpa [p,sx,sy,sz] using a,by simpa [p,sx,sy,sz] using h⟩
+  · exact rightOnly z x y sz sx sy zx xy yz ⟨r,a⟩
+  · exact rightOnly y z x sy sz sx yz zx xy ⟨h,r⟩
+  · exact leftOnly x y z sx sy sz xy yz zx ⟨a,h⟩
+  · exact rightOnly x y z sx sy sz xy yz zx ⟨a,h⟩
+  · exact leftOnly y z x sy sz sx yz zx xy ⟨h,r⟩
+  · exact leftOnly z x y sz sx sy zx xy yz ⟨r,a⟩
+  · apply gd.2 x y z ⟨xy,sx,sy⟩ ⟨yz,sy,sz⟩ ⟨zx,sz,sx⟩
+    exact ⟨by simpa [p,sx,sy,sz] using a,by simpa [p,sx,sy,sz] using h⟩
+
+end CriticalCut
+
 namespace PaidDeletion
 
 open scoped Classical
@@ -871,6 +1016,285 @@ theorem energy_mono {n : ℕ} {G : SimpleGraph (Fin n)} (h4 : G.CliqueFree 4)
 
 end PaidDeletion
 
+namespace PaidDeletion
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)} {A B : Finset (Fin n)}
+
+theorem liveSet_subset (h : A ⊆ B) : liveSet G A ⊆ liveSet G B := by
+  intro x hx
+  obtain ⟨ha, Q, w, sub, hit⟩ := Finset.mem_filter.mp hx
+  exact Finset.mem_filter.mpr ⟨h ha, Q, w, fun v hv => h (sub v hv), hit⟩
+
+theorem support_live (x : Fin n) :
+    x ∈ (restrict (markedGraph G) (liveSet G A)).support ↔ x ∈ liveSet G A := by
+  constructor
+  · rintro ⟨y, e⟩
+    exact e.2.1
+  · intro hx
+    obtain ⟨Q, w, sub, y, e⟩ := (Finset.mem_filter.mp hx).2
+    exact ⟨y, w.1 e, hx, Finset.mem_filter.mpr ⟨sub y ⟨x,e.symm⟩, Q,w,sub,x,e.symm⟩⟩
+
+theorem restrict_degree {F : SimpleGraph (Fin n)} {x : Fin n} (hx : x ∈ A) :
+    graphDegree (restrict F A) x = (A.filter (F.Adj x)).card := by
+  unfold graphDegree
+  congr 1
+  ext y
+  simp [restrict, hx, and_comm]
+
+theorem mass_restrict (F : SimpleGraph (Fin n)) :
+    mass (restrict F A) Finset.univ = mass F A := by
+  unfold mass
+  have eq : Finset.univ.filter (· ∈ A) = A := by ext x; simp
+  have sumEq : (∑ x ∈ A, into F A x) =
+      ∑ x : Fin n, if x ∈ A then into F A x else 0 := by
+    rw [← Finset.sum_filter, eq]
+  rw [sumEq]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases hx : x ∈ A
+  · rw [if_pos hx, into_card, into_card]
+    exact_mod_cast restrict_degree (F := F) hx
+  · simp [hx, into_card, restrict]
+
+theorem support_card_live :
+    order (restrict (markedGraph G) (liveSet G A)) = (liveSet G A).card := by
+  unfold order gcount graphSupport
+  congr 1
+  ext x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact (SimpleGraph.mem_support (G := restrict (markedGraph G) (liveSet G A))).symm.trans
+    (support_live x)
+
+theorem energy_sum :
+    energy G A = ∑ x ∈ liveSet G A, (into (markedGraph G) (liveSet G A) x - 8) := by
+  unfold energy exc
+  rw [support_card_live, ← mass_univ, mass_restrict, mass, Finset.sum_sub_distrib]
+  simp [mul_comm]
+
+/-- Oriented from the first side, so disjoint sides count each cut edge once. -/
+noncomputable def cutMass (F : SimpleGraph (Fin n)) (S T : Finset (Fin n)) : ℤ :=
+  ∑ x ∈ S, into F T x
+
+noncomputable def lostWeight (G : SimpleGraph (Fin n)) (A B : Finset (Fin n)) : ℤ :=
+  ∑ x ∈ liveSet G B \ liveSet G A, (into (markedGraph G) (liveSet G B) x - 8)
+
+theorem energy_drop (sub : A ⊆ B) :
+    energy G B - energy G A = lostWeight G A B +
+      cutMass (markedGraph G) (liveSet G A) (liveSet G B \ liveSet G A) := by
+  have hl := liveSet_subset (G := G) sub
+  have row (x : Fin n) : into (markedGraph G) (liveSet G B) x =
+      into (markedGraph G) (liveSet G A) x +
+        into (markedGraph G) (liveSet G B \ liveSet G A) x := by
+    unfold into
+    rw [add_comm, Finset.sum_sdiff hl]
+  rw [energy_sum (A := A), energy_sum (A := B)]
+  unfold lostWeight cutMass
+  have total := Finset.sum_sdiff (f := fun x => into (markedGraph G) (liveSet G B) x - 8) hl
+  have same : (∑ x ∈ liveSet G A, (into (markedGraph G) (liveSet G B) x - 8)) =
+      ∑ x ∈ liveSet G A, (into (markedGraph G) (liveSet G A) x - 8 +
+        into (markedGraph G) (liveSet G B \ liveSet G A) x) :=
+    Finset.sum_congr rfl fun x _ => by rw [row]; omega
+  rw [same] at total
+  rw [Finset.sum_add_distrib] at total
+  omega
+
+theorem energy_drop_degrees (sub : A ⊆ B) :
+    energy G B - energy G A =
+      (∑ v ∈ liveSet G B \ liveSet G A,
+        ((graphDegree (restrict (markedGraph G) (liveSet G B)) v : ℤ) - 8)) +
+      cutMass (markedGraph G) (liveSet G A) (liveSet G B \ liveSet G A) := by
+  rw [energy_drop sub]
+  congr 1
+  unfold lostWeight
+  apply Finset.sum_congr rfl
+  intro v hv
+  rw [into_card, restrict_degree (Finset.mem_sdiff.mp hv).1]
+
+theorem live_weight_nonneg (h4 : G.CliqueFree 4) {x : Fin n} (hx : x ∈ liveSet G B) :
+    0 ≤ into (markedGraph G) (liveSet G B) x - 8 := by
+  have d := live_degree h4 (Finset.mem_filter.mp hx).2
+  rw [into_card]
+  omega
+
+theorem energy_nonneg (h4 : G.CliqueFree 4) : 0 ≤ energy G B := by
+  rw [energy_sum]
+  exact Finset.sum_nonneg fun _ hx => live_weight_nonneg h4 hx
+
+theorem lost_nonneg (h4 : G.CliqueFree 4) : 0 ≤ lostWeight G A B :=
+  Finset.sum_nonneg fun _ hx => live_weight_nonneg h4 (Finset.mem_sdiff.mp hx).1
+
+theorem lost_witness (h4 : G.CliqueFree 4) {Q : SimpleGraph (Fin n)}
+    (w : Witness G Q) (off : ∀ x ∈ Q.support, x ∈ liveSet G B \ liveSet G A) :
+    exc Q ≤ lostWeight G A B := by
+  rw [exc_eq_sum]
+  unfold lostWeight
+  let T := liveSet G B \ liveSet G A
+  let f (x : Fin n) := (graphDegree Q x : ℤ) - 8 * (if ∃ y, Q.Adj x y then 1 else 0)
+  have zero {x} (hx : x ∉ Q.support) : graphDegree Q x = 0 := by
+    unfold graphDegree
+    have empty : Finset.univ.filter (Q.Adj x) = ∅ :=
+      Finset.filter_eq_empty_iff.mpr fun y _ e => hx ⟨y,e⟩
+    rw [empty]
+    rfl
+  change (∑ x, f x) ≤ _
+  have eq : (∑ x ∈ T, f x) = ∑ x, f x := by
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro x _ hx
+    have no : x ∉ Q.support := fun h => hx (off x h)
+    simp [f, zero no, show ¬ ∃ y, Q.Adj x y from no]
+  rw [← eq]
+  apply Finset.sum_le_sum
+  intro x hx
+  by_cases h : x ∈ Q.support
+  · have deg : graphDegree Q x ≤ ((liveSet G B).filter ((markedGraph G).Adj x)).card := by
+      apply Finset.card_le_card
+      intro y hy
+      have e := (Finset.mem_filter.mp hy).2
+      exact Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp (off y ⟨x,e.symm⟩)).1, w.1 e⟩
+    rw [into_card]
+    simp only [f, if_pos (show ∃ y, Q.Adj x y from h)]
+    omega
+  · have low := live_weight_nonneg h4 (Finset.mem_sdiff.mp hx).1
+    simpa [f, zero h, show ¬ ∃ y, Q.Adj x y from h] using low
+
+end PaidDeletion
+
+namespace PaidDeletion
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)} {P : Finset (Fin n)}
+
+theorem energy_contains (h4 : G.CliqueFree 4) {Q : SimpleGraph (Fin n)}
+    (w : Witness G Q) (inside : ∀ v ∈ Q.support, v ∈ P) : exc Q ≤ energy G P := by
+  have h := lost_witness h4 w (A := ∅) (B := P) (fun v hv =>
+    Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨inside v hv, Q,w,inside,hv⟩, by simp [liveSet]⟩)
+  have empty : liveSet G ∅ = ∅ := Finset.filter_empty _
+  simpa only [lostWeight, empty, Finset.sdiff_empty, ← energy_sum] using h
+
+theorem cutMass_card (F : SimpleGraph (Fin n)) (S T : Finset (Fin n)) :
+    cutMass F S T = (((S ×ˢ T).filter fun e => F.Adj e.1 e.2).card : ℤ) := by
+  unfold cutMass into incidence
+  rw [← Finset.sum_product (f := fun e : Fin n × Fin n => if F.Adj e.1 e.2 then (1 : ℤ) else 0)]
+  exact Finset.sum_boole _ _
+
+theorem witness_cut_lower (h4 : G.CliqueFree 4) {Q : SimpleGraph (Fin n)}
+    (w : Witness G Q) {S U : Finset (Fin n)}
+    (inU : ∀ v ∈ Q.support, v ∈ U)
+    (left : ∃ v, v ∈ Q.support ∧ v ∈ S)
+    (right : ∃ v, v ∈ Q.support ∧ v ∉ S) :
+    8 ≤ cutMass (markedGraph G) S (U \ S) := by
+  have cut := CriticalCut.cut_eight (orderK4Free_of_witness h4 w)
+    (minimal_iff_orderMinimal.mp w.2) (· ∈ S) left right
+  have comparison : CriticalCut.crossEdges (toOrderGraph Q) (· ∈ S) ⊆
+      (S ×ˢ (U \ S)).filter (fun e => (markedGraph G).Adj e.1 e.2) := by
+    intro e he
+    obtain ⟨sl, sr, edge⟩ := CriticalCut.cross_mem.mp (Finset.mem_toList.mpr he)
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+      ⟨sl, Finset.mem_sdiff.mpr ⟨inU _ ⟨_,edge.symm⟩, sr⟩⟩, w.1 edge⟩
+  have hc := Finset.card_le_card comparison
+  rw [cutMass_card]
+  omega
+
+/-- A split witness pays for the cut and for the deleted vertex's own
+internal excess as separate terms. -/
+theorem energy_erase_with_extra (h4 : G.CliqueFree 4)
+    {x : Fin n} {Q : SimpleGraph (Fin n)} (w : Witness G Q)
+    (inside : ∀ v ∈ Q.support, v ∈ P) (hit : x ∈ Q.support)
+    (meets : ∃ v, v ∈ Q.support ∧ v ∈ liveSet G (P.erase x)) :
+    energy G (P.erase x) + 8 + (into (markedGraph G) (liveSet G P) x - 8) ≤ energy G P := by
+  have out : x ∉ liveSet G (P.erase x) :=
+    fun h => Finset.notMem_erase x P (Finset.mem_filter.mp h).1
+  have inU (v) (hv : v ∈ Q.support) : v ∈ liveSet G P :=
+    Finset.mem_filter.mpr ⟨inside v hv, Q, w, inside, hv⟩
+  have cut := witness_cut_lower h4 w inU meets ⟨x, hit, out⟩
+  have drop := energy_drop (G := G) (Finset.erase_subset x P)
+  have lost : into (markedGraph G) (liveSet G P) x - 8 ≤ lostWeight G (P.erase x) P :=
+    Finset.single_le_sum (f := fun v => into (markedGraph G) (liveSet G P) v - 8)
+      (fun v hv => live_weight_nonneg h4 (Finset.mem_sdiff.mp hv).1)
+      (Finset.mem_sdiff.mpr ⟨inU x hit, out⟩)
+  omega
+
+/-- Every minimal witness must have excess at least eight. The lost-witness
+case uses this floor, including when there are no surviving live vertices. -/
+def WitnessExcessFloor (G : SimpleGraph (Fin n)) : Prop :=
+  ∀ Q, Witness G Q → 8 ≤ exc Q
+
+theorem energy_erase (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G)
+    {x : Fin n} (hx : Live G P x) :
+    energy G (P.erase x) + 8 ≤ energy G P := by
+  let S := liveSet G (P.erase x)
+  let U := liveSet G P
+  have decomp := energy_drop (G := G) (Finset.erase_subset x P)
+  have nonneg := lost_nonneg (A := P.erase x) (B := P) h4
+  obtain ⟨Q,w,inside,hit⟩ := hx
+  have out : x ∉ S := fun h => Finset.notMem_erase x P (Finset.mem_filter.mp h).1
+  have inU (v) (hv : v ∈ Q.support) : v ∈ U :=
+    Finset.mem_filter.mpr ⟨inside v hv, Q, w, inside, hv⟩
+  by_cases meets : ∃ v, v ∈ Q.support ∧ v ∈ S
+  · have hc := witness_cut_lower h4 w inU meets ⟨x, hit, out⟩
+    change _ - _ = _ + cutMass (markedGraph G) S (U \ S) at decomp
+    omega
+  · have lost := lost_witness h4 w (A := P.erase x) (B := P) fun v hv =>
+      Finset.mem_sdiff.mpr ⟨inU v hv, fun hs => meets ⟨v,hv,hs⟩⟩
+    have hq := floor Q w
+    have hc : 0 ≤ cutMass (markedGraph G) S (U \ S) :=
+      Finset.sum_nonneg fun v _ => into_nonneg _ _ v
+    change _ - _ = _ + cutMass (markedGraph G) S (U \ S) at decomp
+    omega
+
+theorem witnessExcessFloor_of_facts {F : FactsParams n}
+    (facts : Facts G F) (eight : 8 ≤ F.excessBound) : WitnessExcessFloor G := by
+  intro Q w
+  have := facts.individual Q w
+  omega
+
+theorem liveSet_univ (v : Fin n) : v ∈ liveSet G Finset.univ ↔ active G v := by
+  simp only [liveSet, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨fun ⟨Q,w,_,hv⟩ => ⟨Q,w,hv⟩, fun ⟨Q,w,hv⟩ => ⟨Q,w,fun _ _ => Finset.mem_univ _,hv⟩⟩
+
+theorem energy_root (G : SimpleGraph (Fin n)) :
+    energy G Finset.univ = exc (J G) := by
+  have e : restrict (markedGraph G) (liveSet G Finset.univ) = J G := by
+    ext x y
+    change (_ ∧ x ∈ liveSet G Finset.univ ∧ y ∈ liveSet G Finset.univ) ↔
+      (_ ∧ active G x ∧ active G y)
+    rw [liveSet_univ, liveSet_univ]
+  unfold energy
+  rw [e]
+
+theorem energy_accounting (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G)
+    {j p a} (w : Walk G j P p a) :
+    energy G P + 8 * (j : ℤ) ≤ exc (J G) ∧
+      16 * (j : ℤ) ≤ p ∧ P.card + j = n ∧ 0 ≤ a ∧
+      residual G P + p + 2 * a = 2 * twice (bare G) + twice (markedGraph G) := by
+  refine ⟨?_, payment_floor h4 w, (accounting w).1, (accounting w).2.2.1, conservation w⟩
+  induction w with
+  | root => simp [energy_root]
+  | step _ h ih =>
+    have := energy_erase h4 floor h
+    omega
+
+theorem depth_bound (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G)
+    {j p a} (w : Walk G j P p a) : 8 * (j : ℤ) ≤ exc (J G) := by
+  have := (energy_accounting h4 floor w).1
+  have := energy_nonneg (G := G) (B := P) h4
+  omega
+
+theorem terminal_live_empty (good : GraphColourable (restrict (markedGraph G) P)) :
+    liveSet G P = ∅ := by
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  obtain ⟨Q,w,sub,_⟩ := (Finset.mem_filter.mp hx).2
+  obtain ⟨c,hc⟩ := good
+  have edge {i j} (e : Q.Adj i j) : (restrict (markedGraph G) P).Adj i j :=
+    ⟨w.1 e, sub i ⟨j,e⟩, sub j ⟨i,e.symm⟩⟩
+  exact w.2.1 ⟨c,hc.1,fun _ _ _ a b d => hc.2 _ _ _ (edge a) (edge b) (edge d)⟩
+
+theorem terminal_energy_zero
+    (good : GraphColourable (restrict (markedGraph G) P)) : energy G P = 0 := by
+  simp [energy_sum, terminal_live_empty good]
+
+end PaidDeletion
+
 /-- Parametric excess comparison: the excess of any witness is at most the
 excess of the marked active-support graph `J G`.  This discharges the
 order-67 `Lower33.exc_le` obligation and is proved from `witnessDegree` and
@@ -1179,6 +1603,235 @@ structure Retained {n : ℕ} {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
   retains : ∀ v : Fin n, Retains G v (r v)
   saturated : ∀ v : Fin n, ∃ I : Fin n → Prop,
     gcount I = r v ∧ Saturated (L.F v) ((markedGraph G).Adj v) I
+
+namespace PaidDeletion
+
+theorem sign_link {n : ℕ} {G : SimpleGraph (Fin n)} {x : Fin n}
+    (stop : NoSigning G) (nonempty : ∃ y, (markedGraph G).Adj x y)
+    (colour : Fin n → Bool)
+    (proper : ∀ i j, (markedGraph G).Adj x i → (markedGraph G).Adj x j →
+      G.Adj i j → colour i ≠ colour j) : False := by
+  classical
+  let M := markedGraph G
+  let s (i j : Fin n) : Option Bool :=
+    if M.Adj i j then
+      if i = x then some (colour j) else if j = x then some (colour i) else none
+    else none
+  have sym (i j) : s i j = s j i := by
+    have eq := M.adj_comm i j
+    simp only [s, ← eq]
+    by_cases hi : i = x <;> by_cases hj : j = x <;> simp [hi, hj]
+  have inc (i) (h : M.Adj x i) : s x i = some (colour i) := by simp [s, h]
+  have spokes {i j} (xi : G.Adj x i) (xj : G.Adj x j) (ij : G.Adj i j) :
+      M.Adj x i ∧ M.Adj x j := ⟨⟨xi, j, xj.symm, ij.symm⟩, ⟨xj, i, xi.symm, ij⟩⟩
+  have signs {i j} (xi : G.Adj x i) (xj : G.Adj x j) (ij : G.Adj i j) (b : Bool) :
+      s x i = some b ∨ s x j = some b := by
+    obtain ⟨a, d⟩ := spokes xi xj ij
+    have ne := proper i j a d ij
+    rw [inc i a, inc j d]
+    cases hi : colour i <;> cases hj : colour j <;> cases b <;> simp_all
+  have bareOK (i j) (h : graphBare G i j) : s i j ≠ some false := by
+    have no : ¬ M.Adj i j := fun e => h.2 e.2
+    simp [s, no]
+  have triangles (i j k) (ij : G.Adj i j) (ik : G.Adj i k) (jk : G.Adj j k) :
+      triangleHasColor s false i j k ↔ triangleHasColor s true i j k := by
+    by_cases hi : i = x
+    · subst i
+      exact iff_of_true ((signs ij ik jk false).elim Or.inl (fun e => Or.inr (Or.inl e)))
+        ((signs ij ik jk true).elim Or.inl (fun e => Or.inr (Or.inl e)))
+    by_cases hj : j = x
+    · subst j
+      have has (b : Bool) : triangleHasColor s b i x k :=
+        (signs ij.symm jk ik b).elim (fun e => Or.inl ((sym i x).trans e))
+          (fun e => Or.inr (Or.inr e))
+      exact iff_of_true (has false) (has true)
+    by_cases hk : k = x
+    · subst k
+      have has (b : Bool) : triangleHasColor s b i j x :=
+        (signs ik.symm jk.symm ij b).elim (fun e => Or.inr (Or.inl ((sym i x).trans e)))
+          (fun e => Or.inr (Or.inr ((sym j x).trans e)))
+      exact iff_of_true (has false) (has true)
+    simp [triangleHasColor, s, hi, hj, hk]
+  obtain ⟨y, xy, z, zx, zy⟩ := nonempty
+  apply stop s sym bareOK triangles
+  exact (signs xy zx.symm zy.symm false).elim
+    (fun e => ⟨x,y,z,xy,zx.symm,zy.symm,e⟩)
+    (fun e => ⟨x,z,y,zx.symm,xy,zy,e⟩)
+
+theorem no_star {n : ℕ} {G : SimpleGraph (Fin n)} {x : Fin n} {r : ℕ}
+    (stop : NoSigning G) (ret : Retains G x r) :
+    r + 1 ≠ graphDegree (markedGraph G) x := by
+  classical
+  intro eq
+  obtain ⟨I, size, sub, ind⟩ := ret
+  let M := Finset.univ.filter ((markedGraph G).Adj x)
+  let A := Finset.univ.filter I
+  have hsub : A ⊆ M := by
+    intro y hy
+    simpa [M] using sub y (by simpa [A] using hy)
+  have hcard : (M \ A).card = 1 := by
+    rw [Finset.card_sdiff_of_subset hsub]
+    have hm : M.card = graphDegree (markedGraph G) x := rfl
+    have ha : A.card = gcount I := rfl
+    omega
+  obtain ⟨z, hz⟩ := Finset.card_eq_one.mp hcard
+  have zm : (markedGraph G).Adj x z := by
+    have : z ∈ M \ A := by simp [hz]
+    simpa [M] using (Finset.mem_sdiff.mp this).1
+  apply sign_link stop ⟨z, zm⟩ (fun y => decide (I y))
+  intro i j xi xj ij
+  have outside (y) (xy : (markedGraph G).Adj x y) (hy : ¬ I y) : y = z := by
+    have : y ∈ M \ A := by simp [M, A, xy, hy]
+    simpa [hz] using this
+  by_cases hi : I i
+  · have hj : ¬ I j := fun h => ind hi h ij
+    simp [hi, hj]
+  by_cases hj : I j
+  · simp [hi, hj]
+  exact (ij.ne ((outside i xi hi).trans (outside j xj hj).symm)).elim
+
+theorem no_leaf {n : ℕ} {G : SimpleGraph (Fin n)} (stop : NoSigning G) (x : Fin n) :
+    graphDegree (markedGraph G) x ≠ 2 := by
+  classical
+  intro eq
+  have nonempty : (Finset.univ.filter ((markedGraph G).Adj x)).Nonempty :=
+    Finset.card_pos.mp (by change 0 < graphDegree (markedGraph G) x; omega)
+  obtain ⟨y, hy⟩ := nonempty
+  have ret : Retains G x 1 := by
+    refine ⟨(· = y), ?_, ?_, ?_⟩
+    · change (graphSupport (fun z : Fin n => z = y)).card = 1
+      have eqS : graphSupport (fun z : Fin n => z = y) = {y} := by
+        ext z
+        simp [graphSupport]
+      rw [eqS]
+      simp
+    · rintro _ rfl
+      exact (Finset.mem_filter.mp hy).2
+    · rintro _ _ rfl rfl e
+      exact G.irrefl e
+  exact no_star stop ret eq.symm
+
+theorem degree_partition {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) :
+    graphDegree G x = graphDegree (bare G) x + graphDegree (markedGraph G) x := by
+  classical
+  have point (y : Fin n) : incidence G x y =
+      incidence (bare G) x y + incidence (markedGraph G) x y := by
+    by_cases e : G.Adj x y <;> by_cases t : ∃ z, G.Adj z x ∧ G.Adj z y <;>
+      simp [incidence, bare, graphBare, markedGraph, e, t]
+  have row : (∑ y : Fin n, incidence G x y) =
+      ∑ y : Fin n, (incidence (bare G) x y + incidence (markedGraph G) x y) :=
+    Finset.sum_congr rfl fun y _ => point y
+  rw [Finset.sum_add_distrib] at row
+  change into G Finset.univ x = into (bare G) Finset.univ x +
+    into (markedGraph G) Finset.univ x at row
+  simp only [into_card] at row
+  exact_mod_cast row
+
+theorem saving_identity {n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n → ℕ) :
+    saving G r = ∑ x : Fin n,
+      (3 * (if r x + 1 = graphDegree (markedGraph G) x
+          then ((graphDegree (markedGraph G) x - 3 : ℕ) : ℤ) else 0) +
+        (if graphDegree (markedGraph G) x = 2 then 2 else 0)) := by
+  unfold saving residual widthScore
+  rw [mass_univ, mass_univ]
+  simp only [twice, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro x _
+  have part := degree_partition G x
+  have h : graphDegree G x - graphDegree (bare G) x = graphDegree (markedGraph G) x := by omega
+  unfold Erdos151.Order67.LowerPrices.width
+  simp only [h]
+  omega
+
+theorem saving_zero {n : ℕ} {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
+    (stop : NoSigning G) (ret : ∀ x, Retains G x (r x)) : saving G r = 0 := by
+  simp [saving_identity, fun x => no_star stop (ret x), no_leaf stop]
+
+theorem reduced_terminal_width {n : ℕ} {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
+    {L : Links G r} (ret : Retained L) (stop : NoSigning G)
+    {P : Finset (Fin n)} {c j p a}
+    (good : GoodColouring (restrict (markedGraph G) P) c) (w : Walk G j P p a) :
+    GeneralAllowance.TerminalWidth (widthScore G r)
+      (GeneralAllowance.graphEdgeCount (side (untrimmed good) false))
+      (GeneralAllowance.graphEdgeCount (side (untrimmed good) true)) p := by
+  apply terminal_width_of_credit good w
+  rw [saving_zero stop ret.retains]
+  have := (accounting w).2.2.1
+  omega
+
+end PaidDeletion
+
+namespace PaidDeletion
+
+variable {n : ℕ} {G : SimpleGraph (Fin n)} {P : Finset (Fin n)}
+
+noncomputable def extraAt (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) : ℤ :=
+  into (markedGraph G) (liveSet G P) x - 8
+
+noncomputable def slackAt (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) : ℤ :=
+  (safeSetCap n : ℤ) - into (bare G) P x - into (markedGraph G) (liveSet G P) x
+
+noncomputable def liveDebt (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) : ℤ :=
+  ∑ x ∈ liveSet G P, ((safeSetCap n : ℤ) - 8 - into (bare G) P x)
+
+theorem liveDebt_root : liveDebt G Finset.univ = graphDebt G (active G) := by
+  unfold liveDebt graphDebt graphContactDebtAt
+  have eq : liveSet G Finset.univ = Finset.univ.filter (active G) := by
+    ext x
+    simp [liveSet_univ]
+  rw [eq, Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro x _
+  simp only [into_card, graphBareDegree]
+  rfl
+
+theorem payAt_eq_slack (x : Fin n) :
+    payAt G P x = 4 * (safeSetCap n : ℤ) - 16 - 4 * slackAt G P x - 2 * extraAt G P x := by
+  unfold payAt slackAt extraAt
+  omega
+
+theorem slack_nonneg (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n)) (x : Fin n) :
+    0 ≤ slackAt G P x := by
+  have b := into_mono (bare G) (Finset.subset_univ P) x
+  have m := into_mono (markedGraph G) (Finset.subset_univ (liveSet G P)) x
+  rw [into_card (bare G) Finset.univ] at b
+  rw [into_card (markedGraph G) Finset.univ] at m
+  have d := degree_partition G x
+  have capD := graphDegree_le_of_cap h4 cap x
+  change into (bare G) P x ≤ (graphDegree (bare G) x : ℤ) at b
+  change into (markedGraph G) (liveSet G P) x ≤
+    (graphDegree (markedGraph G) x : ℤ) at m
+  unfold slackAt
+  omega
+
+theorem choose_min_slack (nonempty : (liveSet G P).Nonempty) :
+    ∃ x ∈ liveSet G P, ((liveSet G P).card : ℤ) * slackAt G P x ≤
+      liveDebt G P - energy G P := by
+  obtain ⟨x,hx,least⟩ := Finset.exists_min_image _ (slackAt G P) nonempty
+  refine ⟨x,hx,?_⟩
+  have point (y : Fin n) : slackAt G P y =
+      ((safeSetCap n : ℤ) - 8 - into (bare G) P y) -
+        (into (markedGraph G) (liveSet G P) y - 8) := by unfold slackAt; omega
+  have eq : (∑ y ∈ liveSet G P, slackAt G P y) = liveDebt G P - energy G P := by
+    unfold liveDebt
+    rw [energy_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun y _ => point y
+  have h' : (∑ _ ∈ liveSet G P, slackAt G P x) ≤
+      ∑ y ∈ liveSet G P, slackAt G P y := Finset.sum_le_sum fun y hy => least y hy
+  simpa [eq, nsmul_eq_mul] using h'
+
+theorem reduced_terminal_walk {r : Fin n → ℕ} {L : Links G r} (ret : Retained L)
+    (stop : NoSigning G) (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G) :
+    ∃ j P p a c, ∃ good : GoodColouring (restrict (markedGraph G) P) c,
+      Walk G j P p a ∧ 8 * (j : ℤ) ≤ exc (J G) ∧ energy G P = 0 ∧
+      GeneralAllowance.TerminalWidth (widthScore G r)
+        (GeneralAllowance.graphEdgeCount (side (untrimmed good) false))
+        (GeneralAllowance.graphEdgeCount (side (untrimmed good) true)) p := by
+  obtain ⟨j,P,p,a,w,c,good⟩ := stop_exists (Walk.root (G := G))
+  exact ⟨j,P,p,a,c,good,w,depth_bound h4 floor w,terminal_energy_zero ⟨c,good⟩,
+    reduced_terminal_width ret stop good w⟩
+
+end PaidDeletion
 
 /-- The retained assignment bounds the link size by the marked degree: this is
 the general form of the retained-cardinality consequence used at order 67. -/
