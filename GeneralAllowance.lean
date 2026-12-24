@@ -140,43 +140,57 @@ theorem allowance0_mono (N : ℕ) (hn : 14 ≤ N) (g h : ℤ) (le : g ≤ h) :
   simp [allowance]
   exact Int.ediv_le_ediv pos le
 
+/-- Allowance with an independent starting witness-order floor q. The
+increment and initial deficit still come from the degree cap C. -/
+def allowanceAt (C q : ℕ) : ℕ → ℤ → ℤ
+  | 0, g => ((C - 8 : ℕ) : ℤ) + g / (q : ℤ)
+  | k + 1, g =>
+    let u := g / ((q + 1 + k : ℕ) : ℤ)
+    2 * u + allowanceAt C q k (g + (C : ℤ) - 2 * u)
+
+theorem allowanceAt_activeBase (N : ℕ) (k : ℕ) (g : ℤ) :
+    allowanceAt (safeCap N) (activeBase N) k g = allowance N k g := by
+  induction k generalizing g with
+  | zero => rfl
+  | succ k ih =>
+    simp only [allowanceAt, allowance, denominatorOffset, slackIncrement, Nat.cast_add, Nat.cast_one, ih]
+
 /-- Pairwise allowance bound: a change of at most two in the debt/slack parameter
 changes the allowance by at most two. -/
-private theorem allowance_pair (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g h : ℤ)
+private theorem allowanceAt_pair (C q : ℕ) (hq : 0 < q) (k : ℕ) (g h : ℤ)
     (le : g ≤ h) (hi : h ≤ g + 2) :
-    allowance N k g ≤ allowance N k h ∧
-      allowance N k h ≤ allowance N k g + 2 := by
+    allowanceAt C q k g ≤ allowanceAt C q k h ∧
+      allowanceAt C q k h ≤ allowanceAt C q k g + 2 := by
   induction k generalizing g h with
   | zero =>
-      have pos : 0 < (activeBase N : ℤ) := by
-        unfold activeBase
-        positivity
-      simp only [allowance]
+      have pos : 0 < (q : ℤ) := by
+        exact_mod_cast hq
+      simp only [allowanceAt]
       constructor
-      · exact Int.add_le_add_left (Int.ediv_le_ediv pos le) (baseAllowance N)
-      · have hle : h ≤ g + 2 * (activeBase N : ℤ) := by
-          have hA : (1 : ℤ) ≤ (activeBase N : ℤ) := by
-            simp [activeBase]
+      · exact Int.add_le_add_left (Int.ediv_le_ediv pos le) (((C - 8 : ℕ) : ℤ))
+      · have hle : h ≤ g + 2 * (q : ℤ) := by
+          have hA : (1 : ℤ) ≤ (q : ℤ) := by
+            omega
           omega
         have := Int.ediv_le_ediv pos hle
         rw [Int.add_mul_ediv_right g 2 (by omega)] at this
         omega
   | succ k ih =>
-      let d : ℤ := (denominatorOffset N + k : ℕ)
-      let s : ℤ := (slackIncrement N : ℕ)
+      let d : ℤ := (q + 1 + k : ℕ)
+      let s : ℤ := (C : ℕ)
       have pos : 0 < d := by
-        simp [d, denominatorOffset, activeBase]
+        simp [d]
         omega
       have dge2 : 2 ≤ d := by
-        simp [d, denominatorOffset, activeBase]
+        simp [d]
         omega
       have mono := Int.ediv_le_ediv pos le
       have top := Int.ediv_le_ediv pos (show h ≤ g + 1 * d by omega)
       rw [Int.add_mul_ediv_right g 1 (by omega)] at top
-      change 2 * (g / d) + allowance N k (g + s - 2 * (g / d)) ≤
-          2 * (h / d) + allowance N k (h + s - 2 * (h / d)) ∧
-        2 * (h / d) + allowance N k (h + s - 2 * (h / d)) ≤
-          2 * (g / d) + allowance N k (g + s - 2 * (g / d)) + 2
+      change 2 * (g / d) + allowanceAt C q k (g + s - 2 * (g / d)) ≤
+          2 * (h / d) + allowanceAt C q k (h + s - 2 * (h / d)) ∧
+        2 * (h / d) + allowanceAt C q k (h + s - 2 * (h / d)) ≤
+          2 * (g / d) + allowanceAt C q k (g + s - 2 * (g / d)) + 2
       by_cases e : g / d = h / d
       · have := ih (g := g + s - 2 * (g / d)) (h := h + s - 2 * (h / d))
           (by omega) (by omega)
@@ -186,32 +200,47 @@ private theorem allowance_pair (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g h : ℤ)
         omega
 
 /-- General monotonicity of the allowance recurrence. -/
-theorem allowance_mono (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g h : ℤ) (le : g ≤ h) :
-    allowance N k g ≤ allowance N k h := by
+theorem allowanceAt_mono (C q : ℕ) (hq : 0 < q) (k : ℕ) (g h : ℤ) (le : g ≤ h) :
+    allowanceAt C q k g ≤ allowanceAt C q k h := by
   by_cases e : g = h
   · rw [e]
-  exact Int.le_trans (allowance_pair N hn k g (g + 1) (by omega) (by omega)).1
-    (allowance_mono N hn k (g + 1) h (by omega))
+  exact Int.le_trans (allowanceAt_pair C q hq k g (g + 1) (by omega) (by omega)).1
+    (allowanceAt_mono C q hq k (g + 1) h (by omega))
   termination_by (h - g).toNat
   decreasing_by omega
 
 /-- Parametric deletion-step inequality. -/
+theorem allowanceAt_step (C q : ℕ) (hq : 0 < q) (k : ℕ) (g l : ℤ)
+    (lt : l ≤ g / ((q + 1 + k) : ℤ)) :
+    2 * l + allowanceAt C q k (g + (C : ℤ) - 2 * l) ≤
+      allowanceAt C q (k + 1) g := by
+  by_cases e : l = g / ((q + 1 + k) : ℤ)
+  · rw [e, allowanceAt]
+    simp only [Nat.cast_add, Nat.cast_one, le_refl]
+  let s : ℤ := (C : ℕ)
+  have hi := allowanceAt_step C q hq k g (l + 1) (by omega)
+  have bound := (allowanceAt_pair C q hq k
+      (g + s - 2 * (l + 1)) (g + s - 2 * l) (by omega) (by omega)).2
+  calc 2 * l + allowanceAt C q k (g + s - 2 * l)
+      ≤ 2 * l + (allowanceAt C q k (g + s - 2 * (l + 1)) + 2) := by omega
+    _ = 2 * (l + 1) + allowanceAt C q k (g + s - 2 * (l + 1)) := by ring
+    _ ≤ allowanceAt C q (k + 1) g := hi
+  termination_by (g / ((q + 1 + k) : ℤ) - l).toNat
+  decreasing_by omega
+
+/-- General monotonicity of the original allowance recurrence. -/
+theorem allowance_mono (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g h : ℤ) (le : g ≤ h) :
+    allowance N k g ≤ allowance N k h := by
+  have pos : 0 < activeBase N := by unfold activeBase; omega
+  simpa only [allowanceAt_activeBase] using allowanceAt_mono (safeCap N) (activeBase N) pos k g h le
+
+/-- Deletion-step inequality for the original cap-derived denominator. -/
 theorem allowance_step (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g l : ℤ)
     (lt : l ≤ g / ((denominatorOffset N + k) : ℤ)) :
     2 * l + allowance N k (g + (slackIncrement N : ℤ) - 2 * l) ≤
       allowance N (k + 1) g := by
-  by_cases e : l = g / ((denominatorOffset N + k) : ℤ)
-  · rw [e, allowance]
-  let s : ℤ := (slackIncrement N : ℕ)
-  have hi := allowance_step N hn k g (l + 1) (by omega)
-  have bound := (allowance_pair N hn k
-      (g + s - 2 * (l + 1)) (g + s - 2 * l) (by omega) (by omega)).2
-  calc 2 * l + allowance N k (g + s - 2 * l)
-      ≤ 2 * l + (allowance N k (g + s - 2 * (l + 1)) + 2) := by omega
-    _ = 2 * (l + 1) + allowance N k (g + s - 2 * (l + 1)) := by ring
-    _ ≤ allowance N (k + 1) g := hi
-  termination_by (g / ((denominatorOffset N + k) : ℤ) - l).toNat
-  decreasing_by omega
+  have pos : 0 < activeBase N := by unfold activeBase; omega
+  simpa only [allowanceAt_activeBase, slackIncrement] using allowanceAt_step (safeCap N) (activeBase N) pos k g l lt
 
 /-- Derived debt bound `G(N) = (C - 8) * (2C + 17)`; at `C = 13` this is
 `5 * 43 = 215`. -/
@@ -475,6 +504,15 @@ def TerminalWidth (W e0 e1 p : ℤ) : Prop :=
 def EndpointPrice (W U : ℤ) : Prop :=
   W ≤ U
 
+/-- An affine price certificate transfers a proved upper bound on the
+contact expression to the width score. -/
+theorem endpointPrice_of_affine {W U lhs rhs rate : ℤ}
+    (nonneg : 0 ≤ rate) (contact : lhs ≤ rhs)
+    (certificate : W - U ≤ rate * (lhs - rhs)) : EndpointPrice W U := by
+  have h := mul_nonpos_of_nonneg_of_nonpos nonneg (sub_nonpos.mpr contact)
+  unfold EndpointPrice
+  omega
+
 /-- Required deletion-walk payment at a certified endpoint upper bound `U`,
 written without floor notation: `U < 3 * (2 * (e0 + e1) + p)`.  For integral
 values this is equivalent to `2 * (e0 + e1) + p ≥ ⌊U / 3⌋ + 1`. -/
@@ -526,6 +564,46 @@ structure TerminalComparisonGraphs (N : ℕ) (remainder : Fin N → Prop) where
     (∀ x ∈ S, remainder x) → graph₀.IsIndepSet (S : Set (Fin N)) → S.card ≤ safeCap N
   independentBound₁ : ∀ S : Finset (Fin N),
     (∀ x ∈ S, remainder x) → graph₁.IsIndepSet (S : Set (Fin N)) → S.card ≤ safeCap N
+
+/-- A lower bound on unordered edges for a triangle-free comparison
+on an actual remainder with the given independence cap. -/
+def ComparisonEdgeFloor {N : ℕ} (C m f : ℕ) : Prop :=
+  ∀ (S : Finset (Fin N)) (F : SimpleGraph (Fin N)),
+    S.card = m → F.CliqueFree 3 →
+    (∀ ⦃x y⦄, F.Adj x y → x ∈ S ∧ y ∈ S) →
+    (∀ T : Finset (Fin N), T ⊆ S → F.IsIndepSet (T : Set (Fin N)) → T.card ≤ C) →
+    f ≤ F.edgeFinset.card
+
+/-- Choose one endpoint of each edge. Outside the resulting vertex cover
+the remainder is independent, giving a floor at every cap and order. -/
+theorem comparisonEdgeFloor_sub (N C m : ℕ) :
+    ComparisonEdgeFloor (N := N) C m (m-C) := by
+  intro S F size _ _ cap
+  let cover := F.edgeFinset.image (fun e => e.out.1)
+  have independent : F.IsIndepSet (↑(S \ cover) : Set (Fin N)) := by
+    intro x hx y hy _ edge
+    let e : Sym2 (Fin N) := Sym2.mk x y
+    have he : e ∈ F.edgeFinset := SimpleGraph.mem_edgeFinset.mpr edge
+    have endpoint : e.out.1 = x ∨ e.out.1 = y := Sym2.mem_iff.mp (Sym2.out_fst_mem e)
+    have inCover : e.out.1 ∈ cover := Finset.mem_image.mpr ⟨e,he,rfl⟩
+    exact endpoint.elim (fun h => (Finset.mem_sdiff.mp hx).2 (h ▸ inCover))
+      (fun h => (Finset.mem_sdiff.mp hy).2 (h ▸ inCover))
+  have hi := cap _ Finset.sdiff_subset independent
+  have hc : cover.card ≤ F.edgeFinset.card := Finset.card_image_le
+  have part := Finset.card_sdiff_add_card_inter S cover
+  have inter : (S ∩ cover).card ≤ cover.card := Finset.card_le_card Finset.inter_subset_right
+  omega
+
+theorem TerminalComparisonGraphs.edge_floor {N : ℕ} {P : Finset (Fin N)}
+    (t : TerminalComparisonGraphs N (· ∈ P)) {f : ℕ}
+    (floor : ComparisonEdgeFloor (N := N) (safeCap N) P.card f) :
+    2 * (f : ℤ) ≤ graphEdgeCount t.graph₀ + graphEdgeCount t.graph₁ := by
+  have a := floor P t.graph₀ rfl t.triangleFree₀ t.supported₀
+    (fun S inc => t.independentBound₀ S (fun _ h => inc h))
+  have b := floor P t.graph₁ rfl t.triangleFree₁ t.supported₁
+    (fun S inc => t.independentBound₁ S (fun _ h => inc h))
+  unfold graphEdgeCount
+  omega
 
 /-- With an empty remainder, the deleted ambient vertex still forms an
 independent singleton, but only the empty set lies in the remainder. -/

@@ -2933,3 +2933,68 @@ interpreter limit again. The actual import smoke invocation stopped at
 missing `GeneralNoObstruction.olean`. The narrow audit does not verify
 the full import closure. No executable `sorry`, `admit`, or
 `native_decide` was added.
+
+## Independent witness-order denominator and endpoint bridge
+
+The local and cached remote tips were both
+`fed3298f36aeca9f43ac8b9ca973510e5508f85c`. A fresh GitHub tip query
+returned HTTP 429.
+
+- `GeneralAllowance.allowanceAt C q` uses the established witness-order
+  floor q in its base denominator and q+1+k in its recursive denominator.
+  The deficit C−8 and increment C continue to come from the actual host
+  cap. `allowanceAt_mono` and `allowanceAt_step` require only q>0.
+  `allowanceAt_activeBase` recovers the original recurrence at q=2C+1
+  and the original public arithmetic lemmas use this specialization.
+- `PaidDeletion.LocalDegreePrice` asks for one supporting witness at
+  each live vertex that meets the successor live set or satisfies
+  deg_Q(x) ≤ exc(Q). The numerical excess floor β
+  used in the terminal base case is independent of this local condition.
+  `leastSlack_paid_suffix_at_floor` and `leastSlack_paid_walk_at_floor`
+  use this condition and `OrderFloor G q`, with no assumption q=2C+1
+  or β≥C. The original payment theorems remain available through the
+  cap-floor specialization. Under default facts, q=27 and β=18 are
+  available. `localDegreePrice_of_defaultFacts` supplies the local
+  premise from those facts through C=18. Above 18 the local premise
+  needs a graph argument or a stronger available floor.
+- `GeneralAllowance.ComparisonEdgeFloor` is a graph property with
+  independence restricted to the remainder. `comparisonEdgeFloor_sub`
+  proves the elementary unordered floor m−C by selecting an endpoint
+  of each edge. `TerminalComparisonGraphs.edge_floor` applies any such
+  floor to both actual comparisons. At order 67,
+  `comparisonEdgeFloor_at_67` transfers existing certified floors and
+  `comparisonTable13_at_67` uses the exact retained `strong13Table`
+  under the original `Nine34` and `Ten` hypotheses.
+- `PaidDeletion.reduced_widthScore_eq` identifies the reduced score
+  with three times the width used by the contact layer.
+  `reduced_endpoint_price_of_contact` invokes the proved contact
+  inequality on the same retained links. Its separate affine price
+  obligation is 3·graphWidth−U ≤ rate·(contact LHS−RHS), with rate≥0.
+  This certificate must still be derived in the higher-cap regimes.
+- `leastSlack_endpoint_of_floors` consumes an independently certified
+  width price, a comparison floor at the reached order m=N−(k+1), and a
+  numeric budget over k and b in the graph-derived ranges. Its budget
+  compares U with three times the sum of 4f(m) and the proved payment
+  lower bound. The theorem uses the actual terminal colouring and
+  untrimmed comparisons on that same least-slack walk. The elementary
+  floor is generally weak. Stronger higher-cap comparison certificates
+  and contact prices are still open, and the general exclusion is open.
+
+### Validation
+
+The passing narrow-import audit in `.local/stage4-final.log` checks the denominator recurrence and legacy
+compatibility, the local-price least-slack induction, the comparison
+floors including the certified order-67 table transport, the reduced
+width identity and the terminal bridge. It uses the actual order-67
+dependencies and local copies of general interfaces to avoid loading the
+full Mathlib import. Its audited declarations use only `propext`,
+`Classical.choice` and `Quot.sound`. The full `Facts` and contact-source
+wrapper integration remains outside the narrow harness. The cap-13 table and its kernel regression were
+preserved byte-for-byte at the declaration level. All 2,376 cases passed
+an independent arithmetic replay.
+
+The pinned Lean 4.33.1 build of `GeneralAllowance.lean` reached the
+3,072 MB interpreter memory limit. The actual import smoke invocation
+stopped at missing `GeneralNoObstruction.olean`. Full project verification
+is still pending. No executable `sorry`, `admit`, or `native_decide` was
+added, and `order67_lean/` was unchanged.

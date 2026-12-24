@@ -288,28 +288,75 @@ theorem accounting_at_67 (G : SimpleGraph (Fin 67)) {j S p a}
         Lower33.exc (Lower33.J (toOrderGraph G)) :=
   ⟨walk_at_67 G w, (Master.accounting k cap tests w).2.1⟩
 
+theorem twice_toOrderGraph_at_67 (Q : SimpleGraph (Fin 67)) :
+    Exterior41.twice (toOrderGraph Q) = twice Q := by
+  have degree (v : Fin 67) : Erdos151.Order67.Reduction.degree (toOrderGraph Q) v = graphDegree Q v :=
+    orderCount_eq_gcount (fun y => Q.Adj v y)
+  rw [← Exterior41.sum_degree]
+  unfold Exterior41.total twice
+  simp_rw [degree]
+  have allVertices : (List.finRange 67).toFinset = (Finset.univ : Finset (Fin 67)) := by
+    ext x
+    simp
+  rw [← allVertices, List.sum_toFinset _ (List.nodup_finRange 67)]
+
 theorem witnessExcessFloor_at_67 (G : SimpleGraph (Fin 67))
     (k : K4Free (toOrderGraph G)) (cap : Cap (toOrderGraph G))
     (tests : LowerDensity.LocalTests (toOrderGraph G)) : WitnessExcessFloor G := by
   intro Q w
   have h := Master.witness_eight k cap tests (orderWitness_of_witness w)
-  have degree (v : Fin 67) : Erdos151.Order67.Reduction.degree (toOrderGraph Q) v = graphDegree Q v :=
-    orderCount_eq_gcount (fun y => Q.Adj v y)
   have count : Exterior41.order (toOrderGraph Q) = order Q := by
     unfold Exterior41.order GeneralLower.order
     exact orderCount_eq_gcount (WitnessCore.support (toOrderGraph Q))
-  -- Compare the two excesses using the same support and incidence sums.
-  have sum : Exterior41.twice (toOrderGraph Q) = twice Q := by
-    rw [← Exterior41.sum_degree]
-    unfold Exterior41.total twice
-    simp_rw [degree]
-    have allVertices : (List.finRange 67).toFinset = (Finset.univ : Finset (Fin 67)) := by
-      ext x
-      simp
-    rw [← allVertices, List.sum_toFinset _ (List.nodup_finRange 67)]
   unfold Lower33.exc at h
-  rw [sum, count] at h
+  rw [twice_toOrderGraph_at_67, count] at h
   exact h
+
+/-- Transfer a certified order-67 floor on predicate remainders to the
+unordered-edge comparison floor. The support condition makes the
+legacy cut graph identical to the input comparison graph. -/
+theorem comparisonEdgeFloor_at_67 {C m f : ℕ}
+    (floor : ComparisonFloors.Floor C m f) :
+    GeneralAllowance.ComparisonEdgeFloor (N := 67) C m f := by
+  intro S F size tf supported cap
+  have tri (i j k : Fin 67) :
+      ¬ Tri (toOrderGraph F) i j k := by
+    rintro ⟨ij,jk,ki⟩
+    exact tf {i,j,k} (SimpleGraph.is3Clique_triple_iff.mpr ⟨ij,F.adj_symm ki,jk⟩)
+  have bounded : Weighted27.Ramsey.Bound (toOrderGraph F) (· ∈ S) C := by
+    intro T sub ind
+    rw [orderCount_eq_gcount]
+    apply cap (Finset.univ.filter T)
+    · intro x hx
+      exact sub x (Finset.mem_filter.mp hx).2
+    · intro x hx y hy _
+      exact ind x y (Finset.mem_filter.mp hx).2 (Finset.mem_filter.mp hy).2
+  have count : Reduction.count (fun x => x ∈ S) = m := by
+    rw [orderCount_eq_gcount, gcount, graphSupport, ← size]
+    congr 1
+    ext x
+    simp
+  have h := ComparisonFloors.restricted floor (fun i _ j _ k _ => tri i j k) bounded count
+  have eq : Exterior41.cut (toOrderGraph F) (· ∈ S) = toOrderGraph F :=
+    Graph.ext (fun _ _ e => e.1) (fun _ _ e => ⟨e,supported e⟩)
+  rw [eq, twice_toOrderGraph_at_67, twice_eq_edges] at h
+  unfold GeneralAllowance.graphEdgeCount at h
+  omega
+
+theorem comparisonStrong13_at_67 (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (m : ℕ) :
+    GeneralAllowance.ComparisonEdgeFloor (N := 67) 13 m
+      (ComparisonFloors.val ComparisonFloors.strong13 m) :=
+  comparisonEdgeFloor_at_67 (Selection32.validReduced13 nine ten m)
+
+/-- The cap-13 graph floor uses exactly the retained arithmetic table. -/
+theorem comparisonTable13_at_67 (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (m : ℕ) :
+    GeneralAllowance.ComparisonEdgeFloor (N := 67) 13 m
+      (GeneralAllowance.strong13Table.getD m 0) := by
+  have eq : GeneralAllowance.strong13Table = ComparisonFloors.strong13 := by decide
+  rw [eq]
+  exact comparisonStrong13_at_67 nine ten m
 
 theorem saving_zero_at_67 (G : SimpleGraph (Fin 67)) {r : Fin 67 → ℕ}
     (stop : Reduction.NoSigning (toOrderGraph G))

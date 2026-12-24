@@ -1330,3 +1330,16 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.walk
 #print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_paid_suffix
 #print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_paid_walk
+
+#print axioms Erdos151.GeneralAllowance.allowanceAt_activeBase
+#print axioms Erdos151.GeneralAllowance.allowanceAt_mono
+#print axioms Erdos151.GeneralAllowance.allowanceAt_step
+#print axioms Erdos151.GeneralAllowance.comparisonEdgeFloor_sub
+#print axioms Erdos151.GeneralAllowance.TerminalComparisonGraphs.edge_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.localDegreePrice_of_defaultFacts
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_paid_walk_at_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced_widthScore_eq
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_endpoint_of_floors
+#print axioms Erdos151.GeneralLower.reduced_endpoint_price_of_contact
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparisonTable13_at_67
+#print axioms Erdos151.GeneralAllowance.endpointPrice_of_affine

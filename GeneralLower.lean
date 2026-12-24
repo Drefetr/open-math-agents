@@ -1971,23 +1971,51 @@ theorem LeastSlackWalk.walk {j p a} (w : LeastSlackWalk G j P p a) : Walk G j P 
   | root => exact Walk.root
   | step _ h _ ih => exact ih.step h
 
+/-- Each live vertex has a supporting witness that either meets the next
+live set or pays its own degree price. The latter permits a wholly lost
+witness without imposing a cap-sized excess floor. -/
+def LocalDegreePrice (G : SimpleGraph (Fin n)) : Prop :=
+  ∀ ⦃P : Finset (Fin n)⦄ ⦃x : Fin n⦄, Live G P x →
+    ∃ Q, Witness G Q ∧ (∀ v ∈ Q.support, v ∈ P) ∧ x ∈ Q.support ∧
+      ((∃ v, v ∈ Q.support ∧ v ∈ liveSet G (P.erase x)) ∨
+        (graphDegree Q x : ℤ) ≤ exc Q)
+
+theorem localDegreePrice_of_cap_floor (h4 : G.CliqueFree 4) {C : ℕ} (cap : graphCap G C)
+    (floor : ∀ Q, Witness G Q → (C : ℤ) ≤ exc Q) : LocalDegreePrice G := by
+  intro P x hx
+  obtain ⟨Q,w,inside,hit⟩ := hx
+  have d : graphDegree Q x ≤ graphDegree G x := by
+    apply Finset.card_le_card
+    intro y hy
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ y, (w.1 (Finset.mem_filter.mp hy).2).1⟩
+  have bound := graphDegree_le_of_cap h4 cap x
+  have excess := floor Q w
+  exact ⟨Q,w,inside,hit,Or.inr (by omega)⟩
+
+theorem localDegreePrice_of_defaultFacts
+    (facts : Facts G (defaultParams n)) (cap18 : safeSetCap n ≤ 18) : LocalDegreePrice G := by
+  apply localDegreePrice_of_cap_floor facts.free facts.safeCap
+  intro Q w
+  have h : (18 : ℤ) ≤ exc Q := facts.individual Q w
+  omega
+
 /-- Backwards allowance bound for a suffix chosen by least slack. The
 witness-order and witness-excess floors are explicit graph hypotheses. -/
-theorem leastSlack_paid_suffix
+theorem leastSlack_paid_suffix_at_floor
     (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
-    (hn : 14 ≤ n) (cap8 : 8 ≤ safeSetCap n)
-    (orderFloor : OrderFloor G (GeneralAllowance.activeBase n))
-    {β : ℤ} (capβ : (safeSetCap n : ℤ) ≤ β)
+    (cap8 : 8 ≤ safeSetCap n) {qFloor : ℕ} (qPos : 0 < qFloor)
+    (orderFloor : OrderFloor G qFloor)
+    (degreePrice : LocalDegreePrice G) {β : ℤ}
     (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
     {P : Finset (Fin n)} {j p a} (w : LeastSlackWalk G j P p a)
     (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
     ∃ k S u v b, LeastSlackWalk G (j + (k + 1)) S u v ∧
       GraphColourable (restrict (markedGraph G) S) ∧
-      GeneralAllowance.activeBase n + k ≤ (liveSet G P).card ∧
+      qFloor + k ≤ (liveSet G P).card ∧
       β + 8 * (k : ℤ) ≤ b ∧ b ≤ energy G P ∧ b ≤ liveDebt G P ∧
       p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
         2 * (b - (β + 8 * (k : ℤ))) -
-        2 * GeneralAllowance.allowance n k (liveDebt G P - b) ≤ u := by
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G P - b) ≤ u := by
   let C : ℤ := safeSetCap n
   let D := liveDebt G P
   obtain ⟨x, xmem, least⟩ := Finset.exists_min_image (liveSet G P)
@@ -2015,7 +2043,6 @@ theorem leastSlack_paid_suffix
     have := Int.mul_nonneg (show 0 ≤ ((liveSet G P).card : ℤ) by omega) s0
     omega
   have pay : payAt G P x = 4 * C - 16 - 4 * s - 2 * e := payAt_eq_slack x
-  have capEq : GeneralAllowance.safeCap n = safeSetCap n := rfl
   have next := w.step hx least
   by_cases good : GraphColourable (restrict (markedGraph G) (P.erase x))
   · obtain ⟨Q,q,inside,_⟩ := hx
@@ -2028,34 +2055,28 @@ theorem leastSlack_paid_suffix
       exact Finset.mem_filter.mpr ⟨inside y h,Q,q,inside,h⟩
     have sz := (orderFloor Q q).trans ord
     have energyβ := (excessFloor Q q).trans (energy_contains h4 q inside)
-    have chosen := pick (GeneralAllowance.activeBase n : ℤ) (by
-      unfold GeneralAllowance.activeBase
-      omega) (by exact_mod_cast sz) β energyβ
+    have chosen := pick (qFloor : ℤ) (by exact_mod_cast qPos) (by exact_mod_cast sz) β energyβ
     refine ⟨0,_,_,_,β,next,good,by simpa using sz,by simp,energyβ,
       energyβ.trans edebt,?_⟩
-    rw [GeneralAllowance.allowance]
-    have base : GeneralAllowance.baseAllowance n = C - 8 := by
-      unfold GeneralAllowance.baseAllowance GeneralAllowance.baseAllowanceNat C
-      rw [capEq, Nat.cast_sub cap8]
-      norm_num
-    rw [base]
+    rw [GeneralAllowance.allowanceAt, Nat.cast_sub cap8]
     simp only [Nat.cast_zero, zero_add, mul_zero, add_zero, mul_one, sub_self, sub_zero]
-    change p + (4 * C - 16) - 2 * (C - 8 + (D - β) / (GeneralAllowance.activeBase n : ℤ))
+    change p + (4 * C - 16) - 2 * (C - 8 + (D - β) / (qFloor : ℤ))
       ≤ p + payAt G P x
     omega
   · obtain ⟨k,S,u,v,b,walk,terminal,sz,base,low,_,paid⟩ :=
-      leastSlack_paid_suffix h4 cap hn cap8 orderFloor capβ excessFloor next good
+      leastSlack_paid_suffix_at_floor h4 cap cap8 qPos orderFloor degreePrice excessFloor next good
     let B := b + 8 + e
-    have drop := energy_erase_of_cap_floor h4 cap
-      (fun Q h => capβ.trans (excessFloor Q h)) hx
-    change energy G (P.erase x) + 8 + e ≤ energy G P at drop
+    obtain ⟨Q, wQ, insideQ, hitQ, priceQ⟩ := degreePrice hx
+    have drop : energy G (P.erase x) + 8 + e ≤ energy G P :=
+      priceQ.elim (energy_erase_with_extra h4 wQ insideQ hitQ)
+        (energy_erase_of_degree_price h4 wQ insideQ hitQ)
     have new : B ≤ energy G P := by dsimp [B]; omega
     have shrink := liveSet_card_step hx
-    have size : GeneralAllowance.activeBase n + (k + 1) ≤ (liveSet G P).card := by omega
-    have chosen := pick (GeneralAllowance.denominatorOffset n + k : ℕ)
-      (by unfold GeneralAllowance.denominatorOffset; omega)
-      (by unfold GeneralAllowance.denominatorOffset; exact_mod_cast (show
-        GeneralAllowance.activeBase n + 1 + k ≤ (liveSet G P).card by omega)) B new
+    have size : qFloor + (k + 1) ≤ (liveSet G P).card := by omega
+    have chosen := pick (qFloor + 1 + k : ℕ)
+      (by omega)
+      (by exact_mod_cast (show
+        qFloor + 1 + k ≤ (liveSet G P).card by omega)) B new
     have debt := liveDebt_erase h4 cap hx
     have gap : liveDebt G (P.erase x) - b ≤ D - B + C - 2*s := by
       have eq : D - B + C - 2*s = D - b - (C - 8) + 2 * into (bare G) P x + e := by
@@ -2066,8 +2087,8 @@ theorem leastSlack_paid_suffix
         2 * ((C - 8) - into (bare G) P x) at debt
       omega
     have slope := Int.le_trans
-      (Int.add_le_add_left (GeneralAllowance.allowance_mono n hn k _ _ gap) (2*s))
-      (GeneralAllowance.allowance_step n hn k (D-B) s chosen)
+      (Int.add_le_add_left (GeneralAllowance.allowanceAt_mono (safeSetCap n) qFloor qPos k _ _ gap) (2*s))
+      (GeneralAllowance.allowanceAt_step (safeSetCap n) qFloor qPos k (D-B) s chosen)
     rw [show j + 1 + (k + 1) = j + (k + 1 + 1) by omega] at walk
     refine ⟨k+1,S,u,v,B,walk,terminal,size,?_,new,new.trans edebt,?_⟩
     · dsimp [B]
@@ -2077,11 +2098,11 @@ theorem leastSlack_paid_suffix
           (4 * C - 16) * ((k : ℤ) + 1) + (4 * C - 16) := by rw [Int.mul_add, mul_one]
       change p + (4 * C - 16) * ((k : ℤ) + 1 + 1) -
         2 * (B - (β + 8 * ((k : ℤ) + 1))) -
-        2 * GeneralAllowance.allowance n (k+1) (D-B) ≤ u
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor (k+1) (D-B) ≤ u
       rw [lead]
       change p + payAt G P x + (4 * C - 16) * ((k : ℤ) + 1) -
         2 * (b - (β + 8 * (k : ℤ))) -
-        2 * GeneralAllowance.allowance n k (liveDebt G (P.erase x) - b) ≤ u at paid
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G (P.erase x) - b) ≤ u at paid
       have baseShift : B - (β + 8 * ((k : ℤ) + 1)) = b - (β + 8 * (k : ℤ)) + e := by
         dsimp [B]
         omega
@@ -2089,6 +2110,61 @@ theorem leastSlack_paid_suffix
       omega
 termination_by (liveSet G P).card
 decreasing_by have := liveSet_card_step hx; omega
+
+/-- The suffix bound at the root uses the same active debt as the contact
+price layer. The resulting payment is for an actual terminal walk. -/
+theorem leastSlack_paid_walk_at_floor
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap8 : 8 ≤ safeSetCap n) {qFloor : ℕ} (qPos : 0 < qFloor)
+    (orderFloor : OrderFloor G qFloor)
+    (degreePrice : LocalDegreePrice G) {β : ℤ}
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ k S p a b, LeastSlackWalk G (k+1) S p a ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      qFloor + k ≤ supportSize G ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ exc (J G) ∧ b ≤ graphDebt G (active G) ∧
+      (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (graphDebt G (active G) - b) ≤ p := by
+  have start : ¬ GraphColourable (restrict (markedGraph G) Finset.univ) := by
+    rintro ⟨c,sym,good⟩
+    exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
+      ⟨xy,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨yz,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨zx,Finset.mem_univ _,Finset.mem_univ _⟩⟩
+  have card : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1
+    ext x
+    simp [liveSet_univ]
+  simpa only [Nat.zero_add, Int.zero_add, card, energy_root, liveDebt_root] using
+    (leastSlack_paid_suffix_at_floor h4 cap cap8 qPos orderFloor degreePrice excessFloor
+      (LeastSlackWalk.root (G := G)) start)
+
+theorem leastSlack_paid_suffix
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (hn : 14 ≤ n) (cap8 : 8 ≤ safeSetCap n)
+    (orderFloor : OrderFloor G (GeneralAllowance.activeBase n))
+    {β : ℤ} (capβ : (safeSetCap n : ℤ) ≤ β)
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    {P : Finset (Fin n)} {j p a} (w : LeastSlackWalk G j P p a)
+    (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ k S u v b, LeastSlackWalk G (j + (k + 1)) S u v ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      GeneralAllowance.activeBase n + k ≤ (liveSet G P).card ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ energy G P ∧ b ≤ liveDebt G P ∧
+      p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowance n k (liveDebt G P - b) ≤ u := by
+  have price := localDegreePrice_of_cap_floor h4 cap
+    (fun Q w => capβ.trans (excessFloor Q w))
+  have pos : 0 < GeneralAllowance.activeBase n := by unfold GeneralAllowance.activeBase; omega
+  have eq (k : ℕ) (g : ℤ) : GeneralAllowance.allowanceAt (safeSetCap n)
+      (GeneralAllowance.activeBase n) k g = GeneralAllowance.allowance n k g :=
+    GeneralAllowance.allowanceAt_activeBase n k g
+  simpa only [eq] using
+    leastSlack_paid_suffix_at_floor h4 cap cap8 pos orderFloor price excessFloor w bad
 
 /-- The suffix bound at the root uses the same active debt as the contact
 price layer. The resulting payment is for an actual terminal walk. -/
@@ -2106,20 +2182,14 @@ theorem leastSlack_paid_walk
       (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
         2 * (b - (β + 8 * (k : ℤ))) -
         2 * GeneralAllowance.allowance n k (graphDebt G (active G) - b) ≤ p := by
-  have start : ¬ GraphColourable (restrict (markedGraph G) Finset.univ) := by
-    rintro ⟨c,sym,good⟩
-    exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
-      ⟨xy,Finset.mem_univ _,Finset.mem_univ _⟩
-      ⟨yz,Finset.mem_univ _,Finset.mem_univ _⟩
-      ⟨zx,Finset.mem_univ _,Finset.mem_univ _⟩⟩
-  have card : (liveSet G Finset.univ).card = supportSize G := by
-    unfold supportSize gcount graphSupport
-    congr 1
-    ext x
-    simp [liveSet_univ]
-  simpa only [Nat.zero_add, Int.zero_add, card, energy_root, liveDebt_root] using
-    (leastSlack_paid_suffix h4 cap hn cap8 orderFloor capβ excessFloor
-      (LeastSlackWalk.root (G := G)) start)
+  have price := localDegreePrice_of_cap_floor h4 cap
+    (fun Q w => capβ.trans (excessFloor Q w))
+  have pos : 0 < GeneralAllowance.activeBase n := by unfold GeneralAllowance.activeBase; omega
+  have eq (k : ℕ) (g : ℤ) : GeneralAllowance.allowanceAt (safeSetCap n)
+      (GeneralAllowance.activeBase n) k g = GeneralAllowance.allowance n k g :=
+    GeneralAllowance.allowanceAt_activeBase n k g
+  simpa only [eq] using
+    leastSlack_paid_walk_at_floor h4 cap cap8 pos orderFloor price excessFloor bad
 
 theorem reduced_terminal_walk {r : Fin n → ℕ} {L : Links G r} (ret : Retained L)
     (stop : NoSigning G) (h4 : G.CliqueFree 4) (floor : WitnessExcessFloor G) :
@@ -2131,6 +2201,67 @@ theorem reduced_terminal_walk {r : Fin n → ℕ} {L : Links G r} (ret : Retaine
   obtain ⟨j,P,p,a,w,c,good⟩ := stop_exists (Walk.root (G := G))
   exact ⟨j,P,p,a,c,good,w,depth_bound h4 floor w,terminal_energy_zero ⟨c,good⟩,
     reduced_terminal_width ret stop good w⟩
+
+variable {r : Fin n → ℕ}
+
+/-- The reduced score is exactly three times the width priced by the
+contact layer. Both sides use the original host degrees. -/
+theorem reduced_widthScore_eq {L : Links G r} (ret : Retained L) (stop : NoSigning G) :
+    widthScore G r = 3 * graphWidth G := by
+  have h := saving_zero stop ret.retains
+  unfold saving at h
+  have eq : residual G Finset.univ = graphWidth G := by
+    unfold residual graphWidth
+    rw [mass_univ, mass_univ]
+    unfold twice
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro x _
+    have part := degree_partition G x
+    change 2 * (graphDegree (bare G) x : ℤ) + (graphDegree (markedGraph G) x : ℤ) =
+      (graphDegree G x : ℤ) + (graphDegree (bare G) x : ℤ)
+    omega
+  omega
+
+/-- Invoke separate comparison and numerical certificates on the terminal
+order reached by the least-slack walk. The numerical certificate uses only
+the established payment lower bound, never the unknown actual payment. -/
+theorem leastSlack_endpoint_of_floors
+    {L : Links G r} (ret : Retained L) (stop : NoSigning G)
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap8 : 8 ≤ safeSetCap n) {q : ℕ} (qPos : 0 < q)
+    (orderFloor : OrderFloor G q) (degreePrice : LocalDegreePrice G)
+    {β : ℤ} (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    (bad : ¬ Erdos151.General.Colourable G) {U : ℤ}
+    (price : GeneralAllowance.EndpointPrice (widthScore G r) U)
+    (floor : ℕ → ℕ)
+    (comparison : ∀ k, k+1 ≤ n → q+k ≤ supportSize G →
+      β + 8 * (k : ℤ) ≤ exc (J G) →
+      GeneralAllowance.ComparisonEdgeFloor (N := n) (safeSetCap n)
+        (n - (k+1)) (floor (n - (k+1))))
+    (budget : ∀ k b, k+1 ≤ n → q+k ≤ supportSize G →
+      β + 8 * (k : ℤ) ≤ b → b ≤ exc (J G) → b ≤ graphDebt G (active G) →
+      U < 3 * (4 * (floor (n - (k+1)) : ℤ) +
+        ((4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+          2 * (b - (β + 8 * (k : ℤ))) -
+          2 * GeneralAllowance.allowanceAt (safeSetCap n) q k (graphDebt G (active G) - b)))) :
+    False := by
+  obtain ⟨k,P,p,a,b,w,⟨c,good⟩,order,lo,hi,debt,paid⟩ :=
+    leastSlack_paid_walk_at_floor h4 cap cap8 qPos orderFloor degreePrice excessFloor bad
+  have card := (accounting w.walk).1
+  have depth : k+1 ≤ n := by omega
+  have size : P.card = n - (k+1) := by omega
+  have floorCert := comparison k depth order (lo.trans hi)
+  let t := comparisons (untrimmed good) cap
+  have edges := t.edge_floor (by rwa [size])
+  have strict := budget k b depth order lo hi debt
+  have width := reduced_terminal_width ret stop good w.walk
+  apply GeneralAllowance.same_walk_contradiction width price
+  unfold GeneralAllowance.RequiredPayment
+  change 2 * (floor (n - (k+1)) : ℤ) ≤
+    GeneralAllowance.graphEdgeCount (side (untrimmed good) false) +
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) true) at edges
+  omega
 
 end PaidDeletion
 
@@ -2288,6 +2419,22 @@ theorem contact_inputs_inequality {n : ℕ} {G : SimpleGraph (Fin n)}
   have h := contact_inequality_of_floor_fuel G hn h4
     ((contact_inputs h4 done ret src).toContactFloorFuelCertificate h4)
   simpa only [contact_inputs, ContactInputs.toContactFloorFuelCertificate] using h
+
+/-- Convert a separately proved affine endpoint-price certificate into an
+upper bound on the reduced host width. The contact inequality is proved
+from the same retained links and contact sources. -/
+theorem reduced_endpoint_price_of_contact {n : ℕ} {G : SimpleGraph (Fin n)}
+    {r : Fin n → ℕ} {L : Links G r} (hn : 67 ≤ n) (h4 : G.CliqueFree 4)
+    (done : Complete G) (stop : NoSigning G) (ret : Retained L) (src : ContactSources n G r)
+    {U rate : ℤ} (nonneg : 0 ≤ rate)
+    (certificate : 3 * graphWidth G - U ≤ rate *
+      ((contactCoeffX n : ℤ) * (∑ v : Fin n, graphPureExcess G (active G) v) +
+        (contactCoeffD n : ℤ) * graphDebt G (active G) - (contactRhs n : ℤ))) :
+    GeneralAllowance.EndpointPrice (PaidDeletion.widthScore G r) U := by
+  have contact := contact_inputs_inequality hn h4 done ret src
+  change _ + (contactCoeffD n : ℤ) * graphDebt G (active G) ≤ _ at contact
+  rw [PaidDeletion.reduced_widthScore_eq ret stop]
+  exact GeneralAllowance.endpointPrice_of_affine nonneg contact certificate
 
 /-- Exact order-67 specialization of the contact-inputs estimate when
 `H 67 = 14`, on the witness-union support. -/
