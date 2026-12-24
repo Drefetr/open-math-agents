@@ -88,18 +88,32 @@ theorem cutoff_low_at_67 :
     Erdos151.GeneralAllowance.cutoffLow 67 = 57 := by
   decide
 
-/-- The contact coefficients are `26`, `17`, and `2856`. -/
-theorem contact_coefficients_at_67 :
+/-- The contact coefficients are `26`, `17`, and `2856` when `H 67 = 14`. -/
+theorem contact_coefficients_at_67 (hH : Erdos151.H 67 = 14) :
     Erdos151.GeneralContactEstimates.contactCoeffX 67 = 26 ∧
       Erdos151.GeneralContactEstimates.contactCoeffD 67 = 17 ∧
       Erdos151.GeneralContactEstimates.contactRhs 67 = 2856 := by
-  have h := Erdos151.GeneralContactEstimates.constants_at_67
+  have h := Erdos151.GeneralContactEstimates.constants_at_67 hH
   exact ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
-/-- The width base is `1206`. -/
-theorem width_base_at_67 :
-    Erdos151.GeneralContactEstimates.widthBase 67 = 1206 := by
-  decide
+/-- The width base is `1206` when `H 67 = 14`. -/
+theorem width_base_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralContactEstimates.widthBase 67 = 1206 :=
+  (Erdos151.GeneralContactEstimates.constants_at_67 hH).1
+
+/-- Exact order-67 values of the reduced endpoint and dispatch bounds. -/
+theorem core_bounds_at_67 (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralContactEstimates.highCountThreshold 67 - 8 = 25 ∧
+      Erdos151.GeneralContactEstimates.highCountThreshold 67 + 6 = 39 ∧
+      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold Erdos151.GeneralContactEstimates.highCountThreshold
+      Erdos151.GeneralContactEstimates.safeSetCap
+    omega
+  · unfold Erdos151.GeneralContactEstimates.highCountThreshold
+      Erdos151.GeneralContactEstimates.safeSetCap
+    omega
+  · rfl
 
 /-- Instantiation of the conditional general theorem at `n = 67`. -/
 theorem general67
@@ -108,6 +122,11 @@ theorem general67
     (h4 : G.CliqueFree 4) :
     G.cliqueTransversalNumber ≤ 67 - Erdos151.H 67 := by
   exact Erdos151.General.general 67 inputs G h4
+
+/-- The derived order-67 obstruction exclusion from the structured inputs. -/
+theorem noObstruction67 (inputs : Erdos151.General.Inputs 67) :
+    Erdos151.General.NoObstruction 67 :=
+  Erdos151.General.Inputs.noObstruction inputs
 
 /-- The general `of_upper` proof path at `n = 67` has the same conclusion as
 `Master.master67`. -/

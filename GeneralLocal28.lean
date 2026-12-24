@@ -47,6 +47,30 @@ def LatePairs (n : ℕ) : Prop :=
     graphCap G (safeSetCap n) →
     supportSize G + graphHighCount G ≤ n
 
+/-- Generalized late-region witness floor above the high-count threshold.
+
+In the order-67 reduction, after `lower33` produces at least `33` highs,
+`chartInputs` and `order28` raise the witness order floor from `27` to `28`.
+The parametric obligation records the same one-step late-region floor under
+the safe-set cap and the threshold `highCountThreshold n`. -/
+def LateFloor (n : ℕ) : Prop :=
+  ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+    graphCap G (safeSetCap n) → NoSigning G → Complete G →
+    ¬ Erdos151.General.Colourable G →
+    highCountThreshold n ≤ graphHighCount G →
+    OrderFloor G ((defaultParams n).orderFloor + 1)
+
+/-- Generalized late-region upper bound on the high count.
+
+At order 67 this is the `high39` conclusion `highCount G ≤ 39`; parametrically
+it bounds the high count by `highCountThreshold n + 6`. -/
+def LateUpper (n : ℕ) : Prop :=
+  ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
+    graphCap G (safeSetCap n) → NoSigning G → Complete G →
+    ¬ Erdos151.General.Colourable G →
+    highCountThreshold n ≤ graphHighCount G →
+    graphHighCount G ≤ highCountThreshold n + 6
+
 /-- Package of the generalized late-region obligations. -/
 structure Obligations (n : ℕ) : Prop where
   /-- The generalized late-region score ledger. -/
@@ -55,6 +79,10 @@ structure Obligations (n : ℕ) : Prop where
   census : LateCensus n
   /-- The generalized paired-census bound. -/
   pairs : LatePairs n
+  /-- The late-region witness order floor after `lower33`. -/
+  floor : LateFloor n
+  /-- The late-region high-count upper bound mirroring `high39`. -/
+  upper : LateUpper n
 
 /-- Structured late-region hypothesis with an explicit parameter tuple. -/
 structure Local28WithParams {n : ℕ} (_P : FactsParams n) : Prop
@@ -89,6 +117,8 @@ theorem ofMasterLocal28 (obligations : Obligations 67)
   ledger := obligations.ledger
   census := obligations.census
   pairs := obligations.pairs
+  floor := obligations.floor
+  upper := obligations.upper
   order67Local28 := fun _ => family
 
 /-- The order-67 projection after reconstruction recovers the chosen master

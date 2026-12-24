@@ -736,6 +736,7 @@ structure ContactSources (n : ℕ) (G : SimpleGraph (Fin n))
   active : Fin n → Prop
   charge : Fin n → Fin n → ℤ
   cap : graphCap G (degreeCap n)
+  active_marked_ge_eight : ∀ v : Fin n, active v → 8 ≤ graphMarkedDegree G v
   local_price : ∀ x : Fin n,
     (contactCoeffX n : ℤ) * graphPureExcess G active x +
         (contactCoeffD n : ℤ) * graphContactDebtAt G active x ≤
@@ -754,6 +755,7 @@ noncomputable def ContactSources.ofConstruction {n : ℕ}
   active := data.active
   charge := data.charge
   cap := data.cap
+  active_marked_ge_eight := data.active_marked_ge_eight
   local_price := data.local_price
   charge_antisymm := data.charge_antisymm
   total_budget := data.total_budget
@@ -786,6 +788,7 @@ noncomputable def ContactInputs.toContactFloorFuelCertificate {n : ℕ}
     ContactFloorFuelCertificate G where
   active := inp.active
   degree_le_cap := fun v => graphDegree_le_of_cap h4 inp.cap v
+  active_marked_ge_eight := inp.active_marked_ge_eight
   charge := inp.charge
   floor := graphContactFloorSum G
   fuel := graphContactFuelSum G
@@ -818,20 +821,23 @@ theorem contact_inputs_inequality {n : ℕ} {G : SimpleGraph (Fin n)}
     ((contact_inputs h4 done ret src).toContactFloorFuelCertificate h4)
   simpa only [contact_inputs, ContactInputs.toContactFloorFuelCertificate] using h
 
-/-- Exact order-67 specialization of the contact-inputs estimate. -/
-theorem contact_inputs_inequality_at_67 {G : SimpleGraph (Fin 67)}
+/-- Exact order-67 specialization of the contact-inputs estimate when
+`H 67 = 14`. -/
+theorem contact_inputs_inequality_at_67 (hH : Erdos151.H 67 = 14)
+    {G : SimpleGraph (Fin 67)}
     (h4 : G.CliqueFree 4) (done : Complete G) {r : Fin 67 → ℕ} {L : Links G r}
     (ret : Retained L) (src : ContactSources 67 G r) :
     26 * (∑ v : Fin 67, graphPureExcess G src.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G src.active v) ≤ 2856 := by
   have h := contact_inputs_inequality (G := G) (by decide) h4 done ret src
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := Erdos151.GeneralContactEstimates.safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 /-- Exact order-67 contact coefficients used by
-`contact_inputs_inequality_at_67`. -/
-theorem contact_inputs_coefficients_at_67 :
+`contact_inputs_inequality_at_67` when `H 67 = 14`. -/
+theorem contact_inputs_coefficients_at_67 (hH : Erdos151.H 67 = 14) :
     contactCoeffX 67 = 26 ∧ contactCoeffD 67 = 17 ∧ contactRhs 67 = 2856 := by
-  have h := Erdos151.GeneralContactEstimates.constants_at_67
+  have h := Erdos151.GeneralContactEstimates.constants_at_67 hH
   exact ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 /- ## High-count exclusion endpoint -/
@@ -901,14 +907,26 @@ noncomputable def stageData {n : ℕ} {G : SimpleGraph (Fin n)} {P : FactsParams
   allowance_estimate := fun hn k g hk lo hi =>
     allowanceBound n hn k g hk lo hi
 
+/-- Parametric reduced endpoint.
+
+A completed, noncolourable, capped, no-signing host whose high count is at
+most `highCountThreshold n - 8` is impossible.  At order 67 with
+`H 67 = 14`, `highCountThreshold 67 = 33`, so this is exactly the order-67
+`ReducedEndpoint` bound `highCount ≤ 25` from `Master/Endpoint.lean`. -/
+def ReducedEndpoint (n : ℕ) : Prop :=
+  ∀ {G : SimpleGraph (Fin n)}, Bad G → NoSigning G → Complete G →
+    graphHighCount G ≤ highCountThreshold n - 8 → False
+
 /-- Endpoint obligations of a structured lower hypothesis, excluding the
 order-67 comparison-floor compatibility data.
 
-The comparison-floor data and the seven high-count exclusion stages are kept
-as explicit fields; every stage receives the parametric `Facts`, contact
-inputs, contact estimate, and allowance estimate through `StageData`. -/
+The comparison-floor data and the argument exclusions are kept as explicit
+fields; every exclusion receives the parametric `Facts`, contact inputs,
+contact estimate, and allowance estimate through `StageData`. -/
 structure Endpoints {n : ℕ} (P : FactsParams n) : Prop where
   hn : 67 ≤ n
+  /-- Reduced endpoint: completed hosts below the threshold window are excluded. -/
+  endpoint : ReducedEndpoint n
   completed : ∀ {G : SimpleGraph (Fin n)}, G.CliqueFree 4 →
     graphCap G (degreeCap n) → Complete G → Nonempty (Completed G)
   exclude26 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
@@ -925,6 +943,35 @@ structure Endpoints {n : ℕ} (P : FactsParams n) : Prop where
     StageData (P := P) L → graphHighCount G = highCountThreshold n - 2 → False
   exclude32 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
     StageData (P := P) L → graphHighCount G = highCountThreshold n - 1 → False
+  /-- Dispatch exclusion at the lower high-count endpoint `h = highCountThreshold n`,
+  i.e. `33` at order 67 when `H 67 = 14`. -/
+  excludeHigh0 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n → False
+  /-- Dispatch exclusion at `h + 1`, i.e. `34` at order 67. -/
+  excludeHigh1 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 1 → False
+  /-- Dispatch exclusion at `h + 2`, i.e. `35` at order 67. -/
+  excludeHigh2 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 2 → False
+  /-- Dispatch exclusion at `h + 3`, i.e. `36` at order 67. -/
+  excludeHigh3 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 3 → False
+  /-- Dispatch exclusion at `h + 4`, i.e. `37` at order 67. -/
+  excludeHigh4 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 4 → False
+  /-- Dispatch exclusion at `h + 5`, i.e. `38` at order 67. -/
+  excludeHigh5 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 5 → False
+  /-- Dispatch exclusion at `h + 6`, i.e. `39` at order 67. -/
+  excludeHigh6 : ∀ {G : SimpleGraph (Fin n)} {r : Fin n → ℕ} {L : Links G r},
+    StageData (P := P) L → OrderFloor G (P.orderFloor + 1) →
+    graphHighCount G = highCountThreshold n + 6 → False
 
 /-- Parametric counterpart of the order-67 `Lower` hypothesis together with
 the order-67 comparison-floor interface exposed through `order67Floors`.

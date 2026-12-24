@@ -1413,3 +1413,215 @@
 - Comment-stripped scan of `General*.lean` found no executable `sorry`,
   `admit`, or `native_decide`.
 - `order67_lean/` was not modified.
+## Debt and contact incidence identity correction pass
+
+### Cap-corrected definitions
+
+The general layer now parameterises the contact and width identities uniformly
+by the actual safe-set cap `C = safeSetCap N = H N - 1`:
+
+- `degreeCap N` is now the safe-set cap `C` itself; `capWidthCoeff N = 2*C - 8`
+  and `widthBase N = (2*C - 8)*N` (as an integer, avoiding Nat-subtraction
+  artefacts).
+- `graphContactDebtAt G active v` is the **unclipped** cap expression
+  `C - 8 - bareDegree` on active vertices (and `0` otherwise).
+- `graphDebt G active` is definitionally the sum of `graphContactDebtAt G active`,
+  hence both debt definitions use the same `C - 8 - b` formula.  The old fixed
+  `5 - b` formula and the clipping at zero have been removed.
+- `graphPureExcess G active v` is `0` on active vertices and
+  `max 0 (degree - (C - 4))` on inactive vertices, i.e. the stated `X` term.
+- `graphMarkedExcess G active = sum over active vertices of (markedDegree - 8)`
+  is the stated full ambient marked excess `E`.
+- Added `graphInducedExcess` and `graphCrossingMarks` together with
+  `graphMarkedExcess_eq_induced_add_crossing : E = e + crossing`.  The crossing
+  term is retained explicitly in every induced-excess form.
+- `contactCoeffD N = C + 4` (was `N / 4 + 1`), and `contactRhs N =
+  (N + 1) * (N - 2*C + 1)` (was the corresponding `N / 4` expression).
+- `maxExcessPerVertex N = 4 = C - (C - 4)` and
+  `maxDebtPerVertex N = max 0 (C - 8)` replace the old fixed `N / 4`-based
+  and `5`-based capacities.
+- The obsolete `N / 4`-based finite-base and tail arithmetic lemmas for
+  `contactCoeffD`, `contactRhs`, and `maxExcessPerVertex` (which are not valid
+  for a cap `C = H N - 1` not assumed to track `N / 4`) were replaced by
+  cap-based statements and exact `N = 67` statements under `H 67 = 14`.
+
+### Width incidence identity
+
+- `WidthIncidence` now carries the cap-based mass identity
+  `W + 2D <= E + (2C - 8)|active| + nonactiveWidthSum` and the nonactive bound
+  `nonactiveWidthSum <= (2C - 8)(N - |active|) + 2X`.
+- `width_contact_inequality` proves
+  `W + 2D <= (2C - 8)N + E + 2X`.
+- `WidthVertexData` now records the ambient marked degree and proves the local
+  active bound `widthTerm <= (2C - 8) + (markedDegree - 8)` and the inactive
+  bound `widthTerm <= (2C - 8) + 2*pureExcess`.
+- Added the induced-excess forms
+  `width_contact_inequality_of_vertices_induced` and
+  `width_contact_inequality_of_vertices_induced_at_67`, which explicitly keep
+  `E = e + crossing` and conclude with `e + crossing` (never dropping the
+  crossing-mark term).
+- The graph-level bridges `graph_width_contact_inequality`,
+  `graph_width_contact_inequality_induced`,
+  `graph_width_contact_inequality_at_67`, and
+  `graph_width_contact_inequality_induced_at_67` expose the same identities;
+  `GeneralIntegration.lean` exports the corresponding
+  `graph_width_contact_bridge*` bridges.
+
+### `N = 67` specializations
+
+Under `H 67 = 14` (hence `C = 13`):
+
+- `contactCoeffX 67 = 26`, `contactCoeffD 67 = 17`,
+  `contactRhs 67 = 2856`, and `widthBase 67 = 1206`
+  (`constants_at_67`, `width_base_at_67`).
+- `contact_inequality_reduces` and `contact_inequality_at_67` recover
+  `26 X + 17 D <= 2856`.
+- `width_contact_inequality_reduces` and the induced variant recover
+  `W + 2D <= 1206 + E + 2X` and `W + 2D <= 1206 + e + crossing + 2X`.
+- `contactScalarFeasible_at_67_iff`, `contactPriceCertificate_at_67_iff`,
+  `contact_inequality_of_scalar_at_67`, and the certificate/construction
+  `_at_67` corollaries all take the explicit `H 67 = 14` hypothesis.
+- `graphContactDebtAt_at_67` and `graphDebt_at_67` verify that the corrected
+  `C - 8 - b` terms recover the order-67 `5 - b` debt when `C = 13`.
+
+### Conditional obligations and structure updates
+
+- The unclipped debt `C - 8 - b` is not unconditionally nonnegative.  Added the
+  marked-degree lower bound `active_marked_ge_eight` (`8 <= graphMarkedDegree`
+  on active vertices) to the contact certificate/construction/residual
+  structures (`GraphContactData`, `ContactDualCertificate`,
+  `ContactFloorFuelCertificate`, `ContactFloorFuelIncidence`,
+  `GraphContactConstruction`, `GraphLocalPriceResidual`, and
+  `GeneralLower.ContactSources`).  `graphContactDebtAt_nonneg` now takes the
+  degree cap and this lower bound explicitly, and
+  `GraphContactData.toContactScalarFeasible` consumes them; no false global
+  nonnegativity claim remains.
+
+### Updated consumers and smoke tests
+
+- `GeneralLower.lean`: `ContactSources`, `ContactSources.ofConstruction`,
+  `ContactInputs.toContactFloorFuelCertificate`, and the order-67 contact
+  specializations were updated; `contact_inputs_inequality_at_67` takes
+  `H 67 = 14`.
+- `GeneralIntegration.lean`: all graph width/contact bridges were updated to
+  the cap-based identities, including the explicit induced/crossing bridges;
+  order-67 bridges take `H 67 = 14`.
+- `GeneralSpecialization67.lean`: contact coefficient and width-base
+  specializations take `H 67 = 14`.
+- `GeneralImportSmoke.lean`: now exercises the cap debt formula,
+  `graphDebt_at_67`, `graphContactDebtAt_at_67`, the `E = e + crossing`
+  decomposition, the induced order-67 width inequality, and the
+  `26 X + 17 D <= 2856` reduction.
+
+### Verification
+
+- Fresh compilation under Lean 4.33.1 of all affected modules
+  (`GeneralAllowance`, `GeneralContactEstimates`, `GeneralRecurrence`,
+  `GeneralColourability`, `GeneralLower`, `GeneralLocal`, `GeneralLocal28`,
+  `GeneralN`, `GeneralIntegration`, `GeneralSpecialization67`,
+  `GeneralHypothesisEquivalence67`, and `GeneralImportSmoke`) passed after the
+  correction.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- All generated `#print axioms` reports use only `propext`,
+  `Classical.choice`, and `Quot.sound` (or no axioms); no `sorryAx` report was
+  produced.
+- Comment-stripped scan of `General*.lean` found no executable `sorry`,
+  `admit`, or `native_decide`.
+- `order67_lean/` was not modified.
+## No-obstruction derivation pass (`GeneralNoObstruction`)
+
+### Parametric reduction and core reduction
+
+- Added `GeneralNoObstruction.lean` with:
+  - `ReductionOutput G F`: the parametric counterpart of the order-67
+    reduction output (`Kâ‚„`-freeness, cap `safeSetCap n`, noncolourability,
+    no-signing, completion, high-count monotonicity, and bare-edge
+    monotonicity);
+  - `reduction_exists`: for every `Kâ‚„`-free graph `G` capped at
+    `safeSetCap n = H n - 1`, every capped noncolourable host reduces to some
+    `F` with `ReductionOutput G F`.  The proof reuses the generic sign-trimming
+    and gap-completion stages `Order67.Reduction.sign_until_stable` and
+    `complete_gaps`, with no fixed order-67 cap or table constant;
+  - `graphSafe_iff_reductionSafe`, `graphBare_iff_reductionBare`,
+    `graphCap_iff_reductionCap`, `colourable_iff_reductionColourable`,
+    `noSigning_iff_adapters`, `gcount_eq_reduction_count`, and
+    `graphHighCount_mono` as the transport lemmas;
+  - `dispatch`: the parametric version of `Master.dispatch`, splitting the
+    high-count window `h, h+1, â€¦, h+6`;
+  - `coreReduced` / `noObstruction`: the parametric counterpart of
+    `Master.coreReduced` / `Master.noObstruction`, deriving
+    `Erdos151.General.NoObstruction n` from
+    `GeneralLocal.Local n`, `GeneralLower.Lower n`, and
+    `GeneralLocal28.Local28 n` by reduction, the reduced endpoint,
+    `lower33`, the late-region floor/upper bounds, `Facts`, `Completed` links,
+    and `StageData`.
+- Added explicit connection theorems:
+  - `core_stage_contact_estimate`: the stage data built by the core proof
+    carries the corrected cap-based contact estimate;
+  - `core_stage_allowance_bound`: the same stage data carries the parametric
+    allowance bound;
+  - `core_hasHighCount`: a core high-count lower bound is the recurrence
+    `HasHighCount` condition;
+  - `coreReduced_with_recurrence`: bundles derived `NoObstruction n` with the
+    deletion-recurrence eventual colourable-remainder theorem.
+
+### Structured input extensions
+
+- `GeneralLower.lean`:
+  - added `ReducedEndpoint n := âˆ€ {G}, Bad G â†’ NoSigning G â†’ Complete G â†’
+    graphHighCount G â‰¤ highCountThreshold n - 8 â†’ False`;
+  - added `Endpoints.endpoint : ReducedEndpoint n`;
+  - added the seven parametric dispatch exclusion fields
+    `Endpoints.excludeHigh0` through `Endpoints.excludeHigh6`, each consuming
+    `StageData (P := P) L`, `OrderFloor G (P.orderFloor + 1)`, and the exact
+    high-count equality at offsets `0` through `6` above
+    `highCountThreshold n`;
+  - all exclusions receive the `Facts`, contact estimate, and allowance
+    estimate packaged in `StageData`.
+- `GeneralLocal28.lean`:
+  - added `LateFloor n` (the one-step late-region witness order floor above
+    `defaultParams n`'s order floor after `lower33`) and `LateUpper n`
+    (`graphHighCount G â‰¤ highCountThreshold n + 6`, mirroring `high39`);
+  - added `Obligations.floor` and `Obligations.upper`;
+  - updated `ofMasterLocal28` and preserved the round-trip lemmas.
+
+### Consumers and `N = 67` specialization
+
+- `GeneralN.lean`:
+  - removed the explicit `exclusion : NoObstruction n` field from `Inputs n`;
+  - added `Inputs.noObstruction` deriving `NoObstruction n` from
+    `inputs.Â«localÂ»`, `inputs.lower`, and `inputs.local28` via
+    `GeneralNoObstruction.coreReduced`;
+  - updated `general` to use `inputs.noObstruction`.
+- `GeneralIntegration.lean`:
+  - `noObstruction` now calls `Erdos151.General.Inputs.noObstruction`;
+  - re-exported `reduction_exists` and `coreReduced`;
+  - updated `general_of_upper` and module documentation; no `sorry` remains.
+- `GeneralSpecialization67.lean`:
+  - added `core_bounds_at_67`: when `H 67 = 14`, the reduced endpoint bound is
+    `25`, the dispatch upper end is `39`, and the late floor is `28`;
+  - added `noObstruction67` from `Inputs 67`.
+- `GeneralHypothesisEquivalence67.lean`:
+  - `Corresponds.exclusionEq` now records equality of the derived
+    `Inputs.noObstruction` with the order-67 exclusion obtained from
+    `Master.master67` (proof irrelevance);
+  - `toInputs` no longer supplies an `exclusion` field;
+  - updated `toInputs_rightInverse` for the four-field `Inputs n`.
+- `GeneralImportSmoke.lean`:
+  - exercises `Inputs.noObstruction`, `GeneralIntegration.noObstruction`,
+    `GeneralNoObstruction.coreReduced`, `reduction_exists`,
+    `core_stage_contact_estimate`, `core_bounds_at_67`, and
+    `noObstruction67`.
+
+### Verification
+
+- Clean compilation under Lean 4.33.1 of all general-layer modules including
+  `GeneralNoObstruction.lean`, from a fresh olean directory with only the
+  order-67 master hierarchy, Mathlib, and dependencies on `LEAN_PATH`.
+- Import smoke test passed via `GeneralImportSmoke.lean`.
+- Axiom reports for all new and updated declarations checked to use only
+  `propext`, `Classical.choice`, and `Quot.sound`.
+- Comment-stripped scan found no executable `sorry`, `admit`, or
+  `native_decide` in the general layer.
+- `order67_lean/` was not modified.
+

@@ -22,7 +22,10 @@ The structured general hypotheses expose their order-67 interfaces directly:
 The reverse translations reconstruct the structured hypotheses from the
 order-67 master objects together with explicit packages of generalized
 obligations.  The round-trip lemmas in `GeneralLocal`, `GeneralLocal28`, and
-below show that these translations are inverse. -/
+below show that these translations are inverse.  The capped exclusion
+`Erdos151.General.Inputs.noObstruction` is derived from `local`, `lower`, and
+`local28`; `Corresponds.exclusionEq` records that it agrees with the
+order-67 exclusion obtained from `Master.master67`. -/
 
 namespace Erdos151.GeneralHypothesisEquivalence67
 
@@ -87,9 +90,11 @@ structure Corresponds (inputs : Inputs 67) where
     local28
   /-- The general high-count obligation agrees with the order-67 one. -/
   highCountEq : inputs.highCount = highCountHypothesis67
-  /-- The general capped-exclusion obligation agrees with the order-67 one. -/
-  exclusionEq : inputs.exclusion = Erdos151.General.noObstruction_of_transversal_bound
-    (fun G h4 => Erdos151.Order67.Master.master67 catalogues lower local28 G h4)
+  /-- The derived general exclusion agrees with the order-67 exclusion obtained
+  from `Master.master67`. -/
+  exclusionEq : Erdos151.General.Inputs.noObstruction inputs =
+    Erdos151.General.noObstruction_of_transversal_bound
+      (fun G h4 => Erdos151.Order67.Master.master67 catalogues lower local28 G h4)
 
 /-- Translate an order-67 hypothesis triple, together with the generalized
 local, lower, and late-region obligation packages not encoded by the order-67
@@ -105,8 +110,6 @@ def toInputs (catalogues : Local) (lower : Lower) (local28 : Local28 catalogues)
   lower := ofMasterLower lower endpoint
   local28 := local28General
   highCount := highCountHypothesis67
-  exclusion := Erdos151.General.noObstruction_of_transversal_bound
-    (fun G h4 => Erdos151.Order67.Master.master67 catalogues lower local28 G h4)
 
 /-- The translation from an order-67 triple and obligation packages is
 accompanied by a correspondence. -/
@@ -126,7 +129,7 @@ def toInputsCorresponds (catalogues : Local) (lower : Lower)
   lowerEq := toMasterLower_ofMasterLower lower endpoint
   local28Eq := h28
   highCountEq := rfl
-  exclusionEq := rfl
+  exclusionEq := Subsingleton.elim _ _
 
 /-- An order-67 hypothesis triple. -/
 structure Order67Triple where
@@ -143,14 +146,14 @@ noncomputable def fromInputs (inputs : Inputs 67) (corr : Corresponds inputs) :
   local28 := corr.local28
 
 /-- The two translations are inverses.  The local, lower, and late-region
-obligation packages are extracted from the structured fields of `inputs`, and
-the exclusion field is included in `Corresponds`, so both directions are
-discharged without `sorry`. -/
+obligation packages are extracted from the structured fields of `inputs`; the
+derived exclusion agreement is recorded in `Corresponds`, so both directions
+are discharged without `sorry`. -/
 theorem toInputs_rightInverse (inputs : Inputs 67) (corr : Corresponds inputs) :
     toInputs corr.catalogues corr.lower corr.local28 inputs.local28
       corr.local28Eq inputs.«local».density inputs.lower.toEndpoints = inputs := by
   cases inputs with
-  | mk locn low l28 high excl =>
+  | mk locn low l28 high =>
     rcases corr with
       ⟨catalogues, lower', local28', hloc, hlower, h28, hhigh, hexcl⟩
     dsimp only at hloc hlower h28 hhigh hexcl

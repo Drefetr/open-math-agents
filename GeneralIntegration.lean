@@ -1,4 +1,5 @@
 import GeneralN
+import GeneralNoObstruction
 import GeneralLower
 import GeneralLocal
 import GeneralLocal28
@@ -11,12 +12,13 @@ import Mathlib
 /-! # Integration of the general recurrence, allowance, and contact estimates
 
 This module assembles the n-parametric pieces from `GeneralN`,
-`GeneralRecurrence`, `GeneralAllowance`, and `GeneralContactEstimates` into a
-general `of_upper`-style proof path.  The colourability bridge, cap equivalence,
-and capped noncolourable exclusion interface are discharged in
-`GeneralColourability.lean` and re-exported here.  The remaining open
-combinatorial exclusion is carried explicitly as the `exclusion` field of
-`Erdos151.General.Inputs n`; there are no `sorry`s in this module.
+`GeneralRecurrence`, `GeneralAllowance`, `GeneralContactEstimates`, and
+`GeneralNoObstruction` into a general `of_upper`-style proof path.  The
+colourability bridge, cap equivalence, and capped noncolourable exclusion
+interface are discharged in `GeneralColourability.lean`; `NoObstruction n` is
+derived from the structured `local`, `lower`, and `local28` inputs through the
+parametric reduction and core-reduction theorem in
+`GeneralNoObstruction.lean`.  There are no `sorry`s in this module.
 -/
 
 namespace Erdos151.GeneralIntegration
@@ -113,13 +115,32 @@ theorem close_of_noObstruction {n : ℕ} {G : SimpleGraph (Fin n)}
     False :=
   Erdos151.General.close_of_noObstruction exclude h4 cap bad
 
-/-- Projection of the exclusion obligation carried by `Inputs n`.  Together
-with `close_of_noObstruction` this is the parametric counterpart of
-`Master.noObstruction`; the open combinatorial content is isolated in the
-`exclusion` field of the input bundle. -/
+/-- Derived capped noncolourable exclusion for `Inputs n`.  Together with
+`close_of_noObstruction` this is the parametric counterpart of
+`Master.noObstruction`; the exclusion is now derived from the structured
+`local`, `lower`, and `local28` fields through the general core-reduction
+theorem. -/
 theorem noObstruction (n : ℕ) (inputs : Erdos151.General.Inputs n) :
     Erdos151.General.NoObstruction n :=
-  inputs.exclusion
+  Erdos151.General.Inputs.noObstruction inputs
+
+/-- Re-export of the parametric reduction existence theorem. -/
+theorem reduction_exists {n : ℕ} (G : SimpleGraph (Fin n))
+    (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap n))
+    (bad : ¬ Colourable G) :
+    ∃ F : SimpleGraph (Fin n),
+      Erdos151.GeneralNoObstruction.ReductionOutput G F :=
+  Erdos151.GeneralNoObstruction.reduction_exists G h4 cap bad
+
+/-- Re-export of the parametric core reduction. -/
+theorem coreReduced (n : ℕ)
+    (locData : Erdos151.GeneralLocal.Local n)
+    (lower : Erdos151.GeneralLower.Lower n)
+    (local28 : Erdos151.GeneralLocal28.Local28 n) :
+    Erdos151.General.NoObstruction n :=
+  Erdos151.GeneralNoObstruction.coreReduced n locData lower local28
 
 /-- Projection of the structured local hypothesis carried by `Inputs n`. -/
 def localData (n : ℕ) (inputs : Erdos151.General.Inputs n) :
@@ -236,18 +257,18 @@ theorem allowance_step_bridge (N : ℕ) (hn : 14 ≤ N) (k : ℕ) (g l : ℤ)
 
 The bridge takes the explicit incidence data (active order, nonactive degree
 sum, mass identity and pure-excess bound) as a parameter. -/
-theorem width_contact_bridge (N : ℕ) (hn : 67 ≤ N) (W D e X : ℤ)
-    (inc : Erdos151.GeneralContactEstimates.WidthIncidence N W D e X) :
-    W + 2 * D ≤ (Erdos151.GeneralContactEstimates.widthBase N : ℤ) + e + 2 * X := by
-  exact Erdos151.GeneralContactEstimates.width_contact_inequality N hn W D e X inc
+theorem width_contact_bridge (N : ℕ) (hn : 67 ≤ N) (W D E X : ℤ)
+    (inc : Erdos151.GeneralContactEstimates.WidthIncidence N W D E X) :
+    W + 2 * D ≤ Erdos151.GeneralContactEstimates.widthBase N + E + 2 * X := by
+  exact Erdos151.GeneralContactEstimates.width_contact_inequality N hn W D E X inc
 
 /-- Vertex-indexed width-contact bridge: the mass identity and the nonactive
 pure-excess bound are derived from `WidthVertexData`. -/
-theorem width_contact_bridge_of_vertices (N : ℕ) (hn : 67 ≤ N) (W D e X : ℤ)
-    (data : Erdos151.GeneralContactEstimates.WidthVertexData N W D e X) :
-    W + 2 * D ≤ (Erdos151.GeneralContactEstimates.widthBase N : ℤ) + e + 2 * X := by
+theorem width_contact_bridge_of_vertices (N : ℕ) (hn : 67 ≤ N) (W D E X : ℤ)
+    (data : Erdos151.GeneralContactEstimates.WidthVertexData N W D E X) :
+    W + 2 * D ≤ Erdos151.GeneralContactEstimates.widthBase N + E + 2 * X := by
   exact Erdos151.GeneralContactEstimates.width_contact_inequality_of_vertices
-    N hn W D e X data
+    N hn W D E X data
 
 /-- Contact-estimate bridge: the parametric contact inequality target,
 conditional on a vertex-indexed contact-price certificate. -/
@@ -283,27 +304,57 @@ theorem graphBare_eq_order67Bare {N : ℕ} (G : SimpleGraph (Fin N)) :
   rfl
 
 /-- Graph-data width-contact bridge: an ambient `K₄`-free graph together with
-an active-vertex predicate produces the vertex incidence datum. -/
+an active-vertex predicate produces the vertex incidence datum, using the full
+ambient marked excess `E`. -/
 theorem graph_width_contact_bridge {N : ℕ} (G : SimpleGraph (Fin N))
     (hn : 67 ≤ N) (h4 : G.CliqueFree 4) (active : Fin N → Prop) :
     Erdos151.GeneralContactEstimates.graphWidth G +
         2 * Erdos151.GeneralContactEstimates.graphDebt G active ≤
-      (Erdos151.GeneralContactEstimates.widthBase N : ℤ) +
-        (∑ v : Fin N, Erdos151.GeneralContactEstimates.graphWidthSlack G active v) +
+      Erdos151.GeneralContactEstimates.widthBase N +
+        Erdos151.GeneralContactEstimates.graphMarkedExcess G active +
         2 * (∑ v : Fin N,
           Erdos151.GeneralContactEstimates.graphPureExcess G active v) :=
   Erdos151.GeneralContactEstimates.graph_width_contact_inequality G hn h4 active
 
-/-- Exact order-67 graph-data width-contact bridge. -/
-theorem graph_width_contact_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Graph-data width-contact bridge with induced excess `e` and the explicit
+crossing-mark term. -/
+theorem graph_width_contact_bridge_induced {N : ℕ} (G : SimpleGraph (Fin N))
+    (hn : 67 ≤ N) (h4 : G.CliqueFree 4) (active : Fin N → Prop) :
+    Erdos151.GeneralContactEstimates.graphWidth G +
+        2 * Erdos151.GeneralContactEstimates.graphDebt G active ≤
+      Erdos151.GeneralContactEstimates.widthBase N +
+        Erdos151.GeneralContactEstimates.graphInducedExcess G active +
+        Erdos151.GeneralContactEstimates.graphCrossingMarks G active +
+        2 * (∑ v : Fin N,
+          Erdos151.GeneralContactEstimates.graphPureExcess G active v) :=
+  Erdos151.GeneralContactEstimates.graph_width_contact_inequality_induced G hn h4 active
+
+/-- Exact order-67 graph-data width-contact bridge when `H 67 = 14`. -/
+theorem graph_width_contact_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (active : Fin 67 → Prop) :
     Erdos151.GeneralContactEstimates.graphWidth G +
         2 * Erdos151.GeneralContactEstimates.graphDebt G active ≤
       1206 +
-        (∑ v : Fin 67, Erdos151.GeneralContactEstimates.graphWidthSlack G active v) +
+        Erdos151.GeneralContactEstimates.graphMarkedExcess G active +
         2 * (∑ v : Fin 67,
           Erdos151.GeneralContactEstimates.graphPureExcess G active v) :=
-  Erdos151.GeneralContactEstimates.graph_width_contact_inequality_at_67 G h4 active
+  Erdos151.GeneralContactEstimates.graph_width_contact_inequality_at_67 hH G h4 active
+
+/-- Exact order-67 induced-excess graph-data width-contact bridge with the
+crossing-mark term kept explicit. -/
+theorem graph_width_contact_bridge_induced_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
+    (h4 : G.CliqueFree 4) (active : Fin 67 → Prop) :
+    Erdos151.GeneralContactEstimates.graphWidth G +
+        2 * Erdos151.GeneralContactEstimates.graphDebt G active ≤
+      1206 +
+        Erdos151.GeneralContactEstimates.graphInducedExcess G active +
+        Erdos151.GeneralContactEstimates.graphCrossingMarks G active +
+        2 * (∑ v : Fin 67,
+          Erdos151.GeneralContactEstimates.graphPureExcess G active v) :=
+  Erdos151.GeneralContactEstimates.graph_width_contact_inequality_induced_at_67
+    hH G h4 active
 
 /-- Graph-data contact bridge: a `K₄`-free ambient graph with a
 `GraphContactData` datum (including the residual dual-price bound) yields the
@@ -316,12 +367,13 @@ theorem graph_contact_bridge {N : ℕ} (G : SimpleGraph (Fin N))
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.graph_contact_inequality G hn h4 data
 
-/-- Exact order-67 graph-data contact bridge. -/
-theorem graph_contact_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 graph-data contact bridge when `H 67 = 14`. -/
+theorem graph_contact_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (data : Erdos151.GeneralContactEstimates.GraphContactData G) :
     26 * data.excess + 17 * data.debt ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.graph_contact_inequality_at_67 G h4 data
+  Erdos151.GeneralContactEstimates.graph_contact_inequality_at_67 hH G h4 data
 
 /-- Dual-price certificate bridge: a vertex-indexed graph dual contact-price
 certificate (local price inequalities, pair-charge antisymmetry, and total row
@@ -338,15 +390,16 @@ theorem graph_contact_dual_bridge {N : ℕ} (G : SimpleGraph (Fin N))
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.contact_inequality_of_dual_certificate G hn h4 cert
 
-/-- Exact order-67 dual-price certificate bridge. -/
-theorem graph_contact_dual_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 dual-price certificate bridge when `H 67 = 14`. -/
+theorem graph_contact_dual_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (cert : Erdos151.GeneralContactEstimates.ContactDualCertificate G) :
     26 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphPureExcess G cert.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G cert.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_dual_certificate_at_67 G h4 cert
+  Erdos151.GeneralContactEstimates.contact_inequality_of_dual_certificate_at_67 hH G h4 cert
 
 /-- Floor/fuel incidence bridge: contact-floor and contact-fuel data (together
 with the remaining price rows) yield the contact inequality. -/
@@ -362,15 +415,16 @@ theorem graph_contact_floor_fuel_bridge {N : ℕ} (G : SimpleGraph (Fin N))
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel G hn h4 data
 
-/-- Exact order-67 floor/fuel incidence bridge. -/
-theorem graph_contact_floor_fuel_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 floor/fuel incidence bridge when `H 67 = 14`. -/
+theorem graph_contact_floor_fuel_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (data : Erdos151.GeneralContactEstimates.ContactFloorFuelCertificate G) :
     26 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G data.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel_at_67 G h4 data
+  Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel_at_67 hH G h4 data
 
 /-- Actual graph floor/fuel incidence bridge. -/
 theorem graph_contact_floor_fuel_incidence_bridge {N : ℕ} (G : SimpleGraph (Fin N))
@@ -385,23 +439,24 @@ theorem graph_contact_floor_fuel_incidence_bridge {N : ℕ} (G : SimpleGraph (Fi
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel_incidence G hn h4 data
 
-/-- Exact order-67 actual graph floor/fuel incidence bridge. -/
-theorem graph_contact_floor_fuel_incidence_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 actual graph floor/fuel incidence bridge when `H 67 = 14`. -/
+theorem graph_contact_floor_fuel_incidence_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (data : Erdos151.GeneralContactEstimates.ContactFloorFuelIncidence G) :
     26 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G data.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel_incidence_at_67 G h4 data
+  Erdos151.GeneralContactEstimates.contact_inequality_of_floor_fuel_incidence_at_67 hH G h4 data
 
 /-- General `of_upper`-style proof path.
 
     This mirrors `Erdos151.Order67.Master.of_upper`.  The colourable case uses
     `safe_of_colourable_general`; the case with an already large safe set uses
-    the Ramsey upper bound; the capped noncolourable case invokes the explicit
-    exclusion obligation carried by `Inputs n` (`inputs.exclusion`) through
-    `close_of_noObstruction` and the cap equivalence. -/
+    the Ramsey upper bound; the capped noncolourable case invokes the derived
+    exclusion `noObstruction n inputs` through `close_of_noObstruction` and
+    the cap equivalence. -/
 theorem general_of_upper
     (n : ℕ)
     (inputs : Erdos151.General.Inputs n)
@@ -418,8 +473,8 @@ theorem general_of_upper
   · obtain ⟨S, h, s⟩ := safe
     exact ⟨S, upper.trans h, s⟩
   · -- The capped noncolourable branch is discharged from the exclusion
-    -- hypothesis in `Inputs n`; this uses the cap equivalence and the
-    -- recurrence/allowance/contact bridges above.
+    -- derived from the structured local/lower/local28 inputs; this uses the
+    -- cap equivalence and the recurrence/allowance/contact bridges above.
     have hpos : 0 < Erdos151.H n := by
       by_contra hle
       have hzero : Erdos151.H n = 0 := Nat.eq_zero_of_not_pos hle
@@ -501,15 +556,16 @@ theorem graph_contact_construction_bridge {N : ℕ} (G : SimpleGraph (Fin N))
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.contact_inequality_of_construction G hn h4 data
 
-/-- Exact order-67 construction bridge. -/
-theorem graph_contact_construction_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 construction bridge when `H 67 = 14`. -/
+theorem graph_contact_construction_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (data : Erdos151.GeneralContactEstimates.GraphContactConstruction G) :
     26 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G data.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_construction_at_67 G h4 data
+  Erdos151.GeneralContactEstimates.contact_inequality_of_construction_at_67 hH G h4 data
 
 /-- Safe-set cap residual bridge: a safe-set cap bounds every graph degree. -/
 theorem graph_safe_cap_degree_bridge {N : ℕ} (G : SimpleGraph (Fin N))
@@ -576,15 +632,17 @@ theorem graph_contact_residuals_bridge {N : ℕ} (G : SimpleGraph (Fin N))
       (Erdos151.GeneralContactEstimates.contactRhs N : ℤ) :=
   Erdos151.GeneralContactEstimates.contact_inequality_of_residuals G hn h4 data
 
-/-- Exact order-67 construction bridge from the separated residual package. -/
-theorem graph_contact_residuals_bridge_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 construction bridge from the separated residual package when
+`H 67 = 14`. -/
+theorem graph_contact_residuals_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (data : Erdos151.GeneralContactEstimates.GraphContactResiduals G) :
     26 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G data.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_residuals_at_67 G h4 data
+  Erdos151.GeneralContactEstimates.contact_inequality_of_residuals_at_67 hH G h4 data
 
 /-- Construction bridge from a safe-set cap and actual graph floor/fuel
 incidence data. -/
@@ -602,8 +660,9 @@ theorem graph_contact_cap_incidence_bridge {N : ℕ} (G : SimpleGraph (Fin N))
   Erdos151.GeneralContactEstimates.contact_inequality_of_cap_incidence G hn h4 cap data
 
 /-- Exact order-67 construction bridge from a safe-set cap and actual graph
-floor/fuel incidence data. -/
-theorem graph_contact_cap_incidence_bridge_at_67 (G : SimpleGraph (Fin 67))
+floor/fuel incidence data when `H 67 = 14`. -/
+theorem graph_contact_cap_incidence_bridge_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (cap : Erdos151.GeneralContactEstimates.GraphSafeSetCapResidual G)
     (data : Erdos151.GeneralContactEstimates.ContactFloorFuelIncidence G) :
@@ -611,6 +670,6 @@ theorem graph_contact_cap_incidence_bridge_at_67 (G : SimpleGraph (Fin 67))
         Erdos151.GeneralContactEstimates.graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67,
         Erdos151.GeneralContactEstimates.graphContactDebtAt G data.active v) ≤ 2856 :=
-  Erdos151.GeneralContactEstimates.contact_inequality_of_cap_incidence_at_67 G h4 cap data
+  Erdos151.GeneralContactEstimates.contact_inequality_of_cap_incidence_at_67 hH G h4 cap data
 
 end Erdos151.GeneralIntegration

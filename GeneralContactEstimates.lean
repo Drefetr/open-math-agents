@@ -12,12 +12,16 @@ The order-67 inequalities are
 * `W + 2 * D ≤ 1206 + e + 2 * X`;
 * `26 * X + 17 * D ≤ 2856`.
 
-The width inequality is a direct consequence of the mass identity and the
-per-vertex pure-excess bound.  Its parametric form is proved below from an
-explicit `WidthIncidence` witness: `W + 2 * D` is bounded by the active and
-nonactive degree sums, and each nonactive vertex contributes at most `9`
-plus its pure excess.  This derives `widthBase N = 18 * N`; at `N = 67` this is
-`1206`.
+The corrected parametrisation uses the safe-set cap `C = H N - 1` everywhere:
+
+* `D = ∑_active (C - 8 - b)`;
+* `X = ∑_inactive max(0, d - (C - 4))`;
+* `E = ∑_active (markedDegree - 8)` (full ambient marked excess on the active set).
+
+The width identity is `W + 2 * D ≤ (2 * C - 8) * N + E + 2 * X`.  If `e` is
+the induced marked excess, the crossing-mark term must be retained explicitly:
+`E = e + crossing`, so the induced form has `e + crossing` on the right.
+At `C = 13` (`N = 67`, `H 67 = 14`) this is `W + 2 * D ≤ 1206 + E + 2 * X`.
 
 The contact inequality is *not* a consequence of its variables alone.  For
 example, `X = 1000, D = 0` refutes the unconstrained `N = 67` inequality.  The
@@ -28,27 +32,31 @@ the dual price certificate in `order67_lean/master/ExcessDebt34.lean` and
 `CapPrice34.lean`.  Discharging the existence of this certificate from a
 general graph/contact incidence theory remains the open obligation.
 
-The remaining lemmas establish parametric tail facts for the arithmetic
-constants: monotonicity of the coefficients, monotonicity of `contactRhs` on
-each residue class modulo `4`, exact finite-base values for `N = 67, …, 75`,
-and a closed-form quadratic/linear lower bound for `contactRhs` in the tail.
+The remaining lemmas establish the corrected cap-based arithmetic identities
+and the exact `N = 67` specializations under `H 67 = 14`.  Since the safe-set
+cap `C = H N - 1` need not track `N / 4` beyond order 67, the former
+provisional `N / 4`-based finite-base and tail arithmetic lemmas for
+`contactCoeffD`, `contactRhs`, and `maxExcessPerVertex` were retired.
 -/
 
 namespace Erdos151.GeneralContactEstimates
 
-/-- Width base derived from the incidence count: `18 * N`.  Equals `1206` when
-`N = 67`. -/
-def widthBase (N : ℕ) : ℕ := 18 * N
-
-/-- Degree cap obtained from the order-67 cap `13` by replacing the fixed
-order by `N / 4 - 3`.  For `N = 67` this is `13`. -/
-def degreeCap (N : ℕ) : ℕ := N / 4 - 3
-
-/-- Actual safe-set cardinality cap from the Ramsey size `H N`: a safe set
-has at most `H N - 1` vertices (so that colourability forces a safe set of
-size `H N`).  For `N = 67` and `H 67 = 14` this is `13`, matching the
-order-67 safe-set cap. -/
+/-- Actual safe-set cardinality cap `C = H N - 1`: a safe set has at most
+`C` vertices (so that colourability forces a safe set of size `H N`).  For
+`N = 67` and `H 67 = 14` this is `13`, matching the order-67 safe-set cap. -/
 noncomputable def safeSetCap (N : ℕ) : ℕ := Erdos151.H N - 1
+
+/-- The degree cap is the actual safe-set cap `C = H N - 1`: the safe-set
+neighbourhood of a vertex has at most `C` vertices. -/
+noncomputable def degreeCap (N : ℕ) : ℕ := safeSetCap N
+
+/-- The cap-derived width coefficient `2 * C - 8`.  At `C = 13` this is `18`. -/
+noncomputable def capWidthCoeff (N : ℕ) : ℤ :=
+  2 * (safeSetCap N : ℤ) - 8
+
+/-- Width base `(2 * C - 8) * N`.  At `N = 67` and `C = 13` this is
+`18 * 67 = 1206`. -/
+noncomputable def widthBase (N : ℕ) : ℤ := capWidthCoeff N * (N : ℤ)
 
 /-- High-degree threshold derived from the actual safe-set cap.  Since a
 minimal witness has minimum degree at least `8`, an active vertex has bare
@@ -68,32 +76,46 @@ noncomputable def highCountThreshold (N : ℕ) : ℕ :=
 increment: `2 * (N / 5)`.  Equals `26` when `N = 67`. -/
 def contactCoeffX (N : ℕ) : ℕ := 2 * (N / 5)
 
-/-- Contact coefficient for the debt `D`, derived from the active order and
-degree cap: `N / 4 + 1`, i.e. `degreeCap N + 4` for `N ≥ 67`.  Equals `17`
-when `N = 67`. -/
-def contactCoeffD (N : ℕ) : ℕ := N / 4 + 1
+/-- Contact coefficient for the debt `D`, derived from the safe-set cap
+`C = H N - 1`: `C + 4`.  At `N = 67` and `H 67 = 14` this is `17`. -/
+noncomputable def contactCoeffD (N : ℕ) : ℕ := safeSetCap N + 4
 
-/-- Right-hand side of the contact inequality, derived from the incidence
-bound `N ≤ outsiders + degree + 1` and the degree cap.  Equals `2856`
-when `N = 67`. -/
-def contactRhs (N : ℕ) : ℕ := (N + 1) * (N - 2 * (N / 4) + 7)
+/-- Right-hand side of the contact inequality, derived from the same
+safe-set cap `C = H N - 1`:
+`(N + 1) * (N - 2 * C + 1)`.  At `N = 67` and `C = 13` this is
+`68 * 42 = 2856`. -/
+noncomputable def contactRhs (N : ℕ) : ℕ :=
+  (N + 1) * (N - 2 * safeSetCap N + 1)
+
+/-- Maximum pure excess of one vertex: under the safe-set cap `C`, an inactive
+vertex has degree at most `C` and `X` thresholds at `C - 4`, so the local
+excess is at most `4`. -/
+def maxExcessPerVertex (_N : ℕ) : ℤ := 4
+
+/-- Maximum debt contribution of one vertex: under the safe-set cap `C`, the
+unclipped debt term `C - 8 - b` is at most `C - 8` (and can be negative if the
+active marked-degree lower bound is not imposed). -/
+noncomputable def maxDebtPerVertex (N : ℕ) : ℤ :=
+  max 0 ((safeSetCap N : ℤ) - 8)
 
 /-- Data needed for the parametric width-contact estimate.
 
-The fields are the incidence quantities used in
-`order67_lean/master/Width34.lean` and `CutBounds.lean`: the active order, the
-sum of degrees of the nonactive vertices, and the mass identity expressing
-`W + 2 * D` in terms of them.  The field `nonactiveDegreeSum_le` is the
-per-vertex bound that a nonactive vertex of degree at most `9` contributes
-nothing to `X`, while any excess above `9` contributes to `X`. -/
-structure WidthIncidence (N : ℕ) (W D e X : ℤ) where
+The identity uses the safe-set cap `C = safeSetCap N`:
+`W + 2 * D ≤ (2 * C - 8) * N + E + 2 * X`.
+Here `E` is the full ambient marked excess on the active set; when one uses
+the induced marked excess `e`, one must add the crossing-mark term explicitly
+(`E = e + crossing`).  The field `nonactiveWidthSum_le` is the per-vertex
+bound that a nonactive vertex of degree `d` contributes at most
+`(2 * C - 8) + 2 * max(0, d - (C - 4))`. -/
+structure WidthIncidence (N : ℕ) (W D E X : ℤ) where
   activeOrder : ℤ
-  nonactiveDegreeSum : ℤ
+  nonactiveWidthSum : ℤ
   activeOrder_le : activeOrder ≤ (N : ℤ)
-  nonactiveDegreeSum_le :
-    nonactiveDegreeSum ≤ 9 * ((N : ℤ) - activeOrder) + X
+  nonactiveWidthSum_le :
+    nonactiveWidthSum ≤
+      capWidthCoeff N * ((N : ℤ) - activeOrder) + 2 * X
   mass_identity :
-    W + 2 * D ≤ 18 * activeOrder + 2 * nonactiveDegreeSum + e
+    W + 2 * D ≤ E + capWidthCoeff N * activeOrder + nonactiveWidthSum
 
 /-- Vertex-indexed price certificate for the contact inequality.
 
@@ -110,27 +132,33 @@ structure ContactPriceCertificate (N : ℕ) (X D : ℤ) where
   excess_nonneg : ∀ v, 0 ≤ excessAt v
   debt_nonneg : ∀ v, 0 ≤ debtAt v
   budget_nonneg : ∀ v, 0 ≤ budgetAt v
-  excess_le : ∀ v, excessAt v ≤ max 0 ((degreeCap N : ℤ) - 9)
-  debt_le : ∀ v, debtAt v ≤ 5
+  excess_le : ∀ v, excessAt v ≤ maxExcessPerVertex N
+  debt_le : ∀ v, debtAt v ≤ maxDebtPerVertex N
   local_price : ∀ v,
     (contactCoeffX N : ℤ) * excessAt v + (contactCoeffD N : ℤ) * debtAt v ≤
       budgetAt v
   budget_total : (∑ v, budgetAt v) ≤ (contactRhs N : ℤ)
 
 /-- Parametric width-contact inequality, conditional on the incidence mass
-identity and the nonactive pure-excess bound. -/
-theorem width_contact_inequality (N : ℕ) (_hn : 67 ≤ N) (W D e X : ℤ)
-    (inc : WidthIncidence N W D e X) :
-    W + 2 * D ≤ (widthBase N : ℤ) + e + 2 * X := by
-  have hsum : 2 * inc.nonactiveDegreeSum ≤
-      2 * (9 * ((N : ℤ) - inc.activeOrder) + X) := by
-    linarith [inc.nonactiveDegreeSum_le]
-  have hmass : W + 2 * D ≤ 18 * (N : ℤ) + e + 2 * X := by
-    nlinarith [inc.mass_identity, hsum]
-  have hbase : (widthBase N : ℤ) = 18 * (N : ℤ) := by
-    simp [widthBase, Nat.cast_mul]
-  rw [hbase]
-  exact hmass
+identity and the nonactive pure-excess bound:
+`W + 2 * D ≤ (2 * C - 8) * N + E + 2 * X`. -/
+theorem width_contact_inequality (N : ℕ) (_hn : 67 ≤ N) (W D E X : ℤ)
+    (inc : WidthIncidence N W D E X) :
+    W + 2 * D ≤ widthBase N + E + 2 * X := by
+  have hmul :
+      capWidthCoeff N * ((N : ℤ) - inc.activeOrder) =
+        capWidthCoeff N * (N : ℤ) - capWidthCoeff N * inc.activeOrder := by
+    ring
+  calc
+    W + 2 * D ≤ E + capWidthCoeff N * inc.activeOrder +
+        inc.nonactiveWidthSum := inc.mass_identity
+    _ ≤ E + capWidthCoeff N * inc.activeOrder +
+        (capWidthCoeff N * ((N : ℤ) - inc.activeOrder) + 2 * X) :=
+      add_le_add (le_refl _) inc.nonactiveWidthSum_le
+    _ = widthBase N + E + 2 * X := by
+      unfold widthBase
+      rw [hmul]
+      ring
 
 /-- Parametric contact inequality, conditional on a vertex-indexed dual
 contact-price certificate. -/
@@ -177,50 +205,61 @@ theorem contact_inequality (N : ℕ) (_hn : 67 ≤ N) (X D : ℤ)
 
 /-- The unconstrained width-contact statement is false: the variables are
 genuine graph quantities, not arbitrary integers. -/
-theorem width_contact_inequality_unconditional_false :
-    ¬ (∀ (N : ℕ), 67 ≤ N → ∀ W D e X : ℤ,
-      W + 2 * D ≤ (widthBase N : ℤ) + e + 2 * X) := by
+theorem width_contact_inequality_unconditional_false
+    (hC : safeSetCap 67 = 13) :
+    ¬ (∀ W D E X : ℤ,
+      W + 2 * D ≤ widthBase 67 + E + 2 * X) := by
   intro h
-  have hbad := h 67 (by decide) 0 0 0 (-1000)
-  norm_num [widthBase] at hbad
+  have hbad := h 0 0 0 (-1000)
+  norm_num [widthBase, capWidthCoeff, hC] at hbad
 
 /-- The unconstrained contact statement is false without incidence
 hypotheses. -/
-theorem contact_inequality_unconditional_false :
-    ¬ (∀ (N : ℕ), 67 ≤ N → ∀ X D : ℤ,
-      (contactCoeffX N : ℤ) * X + (contactCoeffD N : ℤ) * D ≤
-        (contactRhs N : ℤ)) := by
+theorem contact_inequality_unconditional_false
+    (hC : safeSetCap 67 = 13) :
+    ¬ (∀ X D : ℤ,
+      (contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
+        (contactRhs 67 : ℤ)) := by
   intro h
-  have hbad := h 67 (by decide) 1000 0
-  norm_num [contactCoeffX, contactCoeffD, contactRhs] at hbad
+  have hbad := h 1000 0
+  norm_num [contactCoeffX, contactCoeffD, contactRhs, hC] at hbad
 
-/-- Basic positivity of the coefficients for large `N`. -/
-theorem coefficients_pos (N : ℕ) (hn : 67 ≤ N) :
-    0 < contactCoeffX N ∧ 0 < contactCoeffD N ∧ 0 < contactRhs N := by
+/-- Basic positivity of the coefficients. -/
+theorem coefficients_pos (N : ℕ) (_hn : 67 ≤ N) :
+    0 < contactCoeffX N ∧ 0 < contactCoeffD N := by
   constructor
   · simp [contactCoeffX]
     omega
-  constructor
   · simp [contactCoeffD]
-  · simp [contactRhs]
 
-/-- The derived constants agree with the order-67 values. -/
-theorem constants_at_67 :
+/-- Exact safe-set cap at order 67 when `H 67 = 14`. -/
+theorem safeSetCap_at_67 (hH : Erdos151.H 67 = 14) :
+    safeSetCap 67 = 13 := by
+  unfold safeSetCap
+  omega
+
+/-- The derived constants agree with the order-67 values when `H 67 = 14`. -/
+theorem constants_at_67 (hH : Erdos151.H 67 = 14) :
     widthBase 67 = 1206 ∧ contactCoeffX 67 = 26 ∧
       contactCoeffD 67 = 17 ∧ contactRhs 67 = 2856 := by
-  decide
+  have hC := safeSetCap_at_67 hH
+  unfold widthBase capWidthCoeff contactCoeffX contactCoeffD contactRhs
+  simp [hC]
 
 /-- At order `67` the degree cap and its contact coefficient have the exact
-order-67 values. -/
-theorem degreeCap_and_coeff_at_67 :
+order-67 values when `H 67 = 14`. -/
+theorem degreeCap_and_coeff_at_67 (hH : Erdos151.H 67 = 14) :
     degreeCap 67 = 13 ∧ contactCoeffD 67 = degreeCap 67 + 4 := by
-  decide
+  have hC := safeSetCap_at_67 hH
+  constructor <;> simp [degreeCap, contactCoeffD, hC]
 
-/-- For `N ≥ 67`, `contactCoeffD` is the degree cap plus four. -/
-theorem contactCoeffD_eq_degreeCap_add_four (N : ℕ) (hn : 67 ≤ N) :
-    contactCoeffD N = degreeCap N + 4 := by
-  unfold contactCoeffD degreeCap
-  omega
+/-- `contactCoeffD` is exactly the safe-set cap plus four. -/
+theorem contactCoeffD_eq_safeSetCap_add_four (N : ℕ) :
+    contactCoeffD N = safeSetCap N + 4 := rfl
+
+/-- `contactCoeffD` is the degree cap plus four. -/
+theorem contactCoeffD_eq_degreeCap_add_four (N : ℕ) :
+    contactCoeffD N = degreeCap N + 4 := rfl
 
 /-- `contactCoeffX` is nondecreasing. -/
 theorem contactCoeffX_mono : Monotone contactCoeffX := by
@@ -228,22 +267,18 @@ theorem contactCoeffX_mono : Monotone contactCoeffX := by
   unfold contactCoeffX
   omega
 
-/-- `contactCoeffD` is nondecreasing. -/
-theorem contactCoeffD_mono : Monotone contactCoeffD := by
+/-- `contactCoeffD` is monotone whenever the safe-set cap is monotone. -/
+theorem contactCoeffD_mono_of_cap_mono (hmono : Monotone safeSetCap) :
+    Monotone contactCoeffD := by
   intro a b hab
   unfold contactCoeffD
+  have h := hmono hab
   omega
 
 /-- Advancing the order by five increases `contactCoeffX` by exactly two. -/
 theorem contactCoeffX_add_five (N : ℕ) :
     contactCoeffX (N + 5) = contactCoeffX N + 2 := by
   unfold contactCoeffX
-  omega
-
-/-- Advancing the order by four increases `contactCoeffD` by exactly one. -/
-theorem contactCoeffD_add_four (N : ℕ) :
-    contactCoeffD (N + 4) = contactCoeffD N + 1 := by
-  unfold contactCoeffD
   omega
 
 /-- Linear two-sided bounds for `contactCoeffX` coming from Euclidean
@@ -254,118 +289,41 @@ theorem contactCoeffX_linear_bounds (N : ℕ) :
   unfold contactCoeffX
   constructor <;> omega
 
-/-- Linear two-sided bounds for `contactCoeffD` coming from Euclidean
-division by four. -/
-theorem contactCoeffD_linear_bounds (N : ℕ) :
-    4 * (contactCoeffD N - 1) ≤ N ∧
-      N ≤ 4 * contactCoeffD N - 1 := by
-  unfold contactCoeffD
-  constructor <;> omega
-
-/-- Rewriting the second factor of `contactRhs` using division by four. -/
-private theorem contactRhs_second_factor (N : ℕ) :
-    N - 2 * (N / 4) + 7 = 2 * (N / 4) + N % 4 + 7 := by
-  have h := Nat.div_add_mod N 4
-  omega
-
-/-- On each residue class modulo `4`, `contactRhs` is nondecreasing. -/
-theorem contactRhs_add_four_le (N : ℕ) :
-    contactRhs N ≤ contactRhs (N + 4) := by
-  have hq : (N + 4) / 4 = N / 4 + 1 := by omega
-  have hr : (N + 4) % 4 = N % 4 := by omega
-  unfold contactRhs
-  rw [contactRhs_second_factor N, contactRhs_second_factor (N + 4), hq, hr]
-  have hfac : 2 * (N / 4) + N % 4 + 7 ≤
-      2 * (N / 4 + 1) + N % 4 + 7 := by omega
-  exact Nat.mul_le_mul (by omega) hfac
-
-/-- Quadratic lower bound for the contact right-hand side. -/
-theorem contactRhs_ge_quadratic (N : ℕ) :
-    (N + 1) * (N / 2 + 7) ≤ contactRhs N := by
-  unfold contactRhs
-  have h : N / 2 + 7 ≤ N - 2 * (N / 4) + 7 := by omega
-  exact Nat.mul_le_mul_left (N + 1) h
-
-/-- Quadratic upper bound for the contact right-hand side. -/
-theorem contactRhs_le_quadratic (N : ℕ) :
-    contactRhs N ≤ (N + 1) * (N + 7) := by
-  unfold contactRhs
-  have h : N - 2 * (N / 4) + 7 ≤ N + 7 := by omega
-  exact Nat.mul_le_mul_left (N + 1) h
-
-/-- Analytic linear tail lower bound, valid from `N = 68` onward. -/
-theorem contactRhs_ge_linear_tail (N : ℕ) (hn : 68 ≤ N) :
-    41 * (N + 1) ≤ contactRhs N := by
-  have h41 : 41 ≤ N / 2 + 7 := by omega
-  calc
-    41 * (N + 1) = (N + 1) * 41 := Nat.mul_comm _ _
-    _ ≤ (N + 1) * (N / 2 + 7) := Nat.mul_le_mul_left (N + 1) h41
-    _ ≤ contactRhs N := contactRhs_ge_quadratic N
-
-/-- Every right-hand side for `N ≥ 67` is at least `2829`, attained at
-`N = 68`. -/
-theorem contactRhs_ge_2829 (N : ℕ) (hn : 67 ≤ N) : 2829 ≤ contactRhs N := by
-  rcases Nat.eq_or_lt_of_le hn with rfl | hlt
-  · decide
-  · have h68 : 68 ≤ N := by omega
-    have hlin := contactRhs_ge_linear_tail N h68
-    have hbase : 2829 ≤ 41 * (N + 1) := by
-      have hN : 68 ≤ N := h68
-      nlinarith
-    exact le_trans hbase hlin
-
-/-- A finite base scan of the contact constants for `N = 67, …, 75`.  The
-corresponding order-67 value is exact (`2856`), while `contactRhs 68 = 2829`
-is the first value after the residue-class downturn. -/
-theorem contactRhs_finite_base :
-    contactRhs 67 = 2856 ∧ contactRhs 68 = 2829 ∧
-      contactRhs 69 = 2940 ∧ contactRhs 70 = 3053 ∧
-      contactRhs 71 = 3168 ∧ contactRhs 72 = 3139 ∧
-      contactRhs 73 = 3256 ∧ contactRhs 74 = 3375 ∧
-      contactRhs 75 = 3496 := by
-  decide
-
-/-- The coefficient values on the same finite base. -/
-theorem contactCoefficients_finite_base :
-    contactCoeffX 67 = 26 ∧ contactCoeffD 67 = 17 ∧
-      contactCoeffX 68 = 26 ∧ contactCoeffD 68 = 18 ∧
-      contactCoeffX 69 = 26 ∧ contactCoeffD 69 = 18 ∧
-      contactCoeffX 70 = 28 ∧ contactCoeffD 70 = 18 ∧
-      contactCoeffX 71 = 28 ∧ contactCoeffD 71 = 18 ∧
-      contactCoeffX 72 = 28 ∧ contactCoeffD 72 = 19 ∧
-      contactCoeffX 73 = 28 ∧ contactCoeffD 73 = 19 ∧
-      contactCoeffX 74 = 28 ∧ contactCoeffD 74 = 19 ∧
-      contactCoeffX 75 = 30 ∧ contactCoeffD 75 = 19 := by
-  decide
-
 /-- The generalized contact inequality reduces to the original order-67
-inequality `26 * X + 17 * D ≤ 2856` when `N = 67`. -/
-theorem contact_inequality_reduces (X D : ℤ) :
+inequality `26 * X + 17 * D ≤ 2856` when `H 67 = 14`. -/
+theorem contact_inequality_reduces (hH : Erdos151.H 67 = 14) (X D : ℤ) :
     ((contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
         (contactRhs 67 : ℤ)) ↔
       (26 * X + 17 * D ≤ 2856) := by
-  simp [contactCoeffX, contactCoeffD, contactRhs]
+  have hC := safeSetCap_at_67 hH
+  simp [contactCoeffX, contactCoeffD, contactRhs, hC]
 
 /-- The width-contact inequality reduces to the original order-67 inequality
-`W + 2 * D ≤ 1206 + e + 2 * X`. -/
-theorem width_contact_inequality_reduces (W D e X : ℤ) :
-    (W + 2 * D ≤ (widthBase 67 : ℤ) + e + 2 * X) ↔
-      (W + 2 * D ≤ 1206 + e + 2 * X) := by
-  simp [widthBase]
+`W + 2 * D ≤ 1206 + E + 2 * X` when `H 67 = 14`.  If `E` is replaced by the
+induced marked excess, the crossing-mark term must be added explicitly. -/
+theorem width_contact_inequality_reduces (hH : Erdos151.H 67 = 14)
+    (W D E X : ℤ) :
+    (W + 2 * D ≤ widthBase 67 + E + 2 * X) ↔
+      (W + 2 * D ≤ 1206 + E + 2 * X) := by
+  have hC := safeSetCap_at_67 hH
+  simp [widthBase, capWidthCoeff, hC]
 
 /-- Corollary for the `N = 67` case: the generalized inequality follows from
-the original order-67 contact inequality. -/
-theorem contact_inequality_at_67 (X D : ℤ)
+the original order-67 contact inequality when `H 67 = 14`. -/
+theorem contact_inequality_at_67 (hH : Erdos151.H 67 = 14) (X D : ℤ)
     (h : 26 * X + 17 * D ≤ 2856) :
     (contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
       (contactRhs 67 : ℤ) := by
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
-/-- Corollary for the `N = 67` width-contact inequality. -/
-theorem width_contact_inequality_at_67 (W D e X : ℤ)
-    (h : W + 2 * D ≤ 1206 + e + 2 * X) :
-    W + 2 * D ≤ (widthBase 67 : ℤ) + e + 2 * X := by
-  simpa [widthBase] using h
+/-- Corollary for the `N = 67` width-contact inequality when `H 67 = 14`. -/
+theorem width_contact_inequality_at_67 (hH : Erdos151.H 67 = 14)
+    (W D E X : ℤ)
+    (h : W + 2 * D ≤ 1206 + E + 2 * X) :
+    W + 2 * D ≤ widthBase 67 + E + 2 * X := by
+  have hC := safeSetCap_at_67 hH
+  simpa [widthBase, capWidthCoeff, hC] using h
 
 /-! ## Parametric vertex witnesses
 
@@ -375,21 +333,20 @@ those witnesses parametrically, leaving only genuine graph-incidence bounds as
 explicit hypotheses:
 
 * `WidthVertexData` is a vertex-indexed incidence datum.  Its active vertices
-  contribute at most `18` to `W + 2 * D`, its inactive vertices contribute at
-  most twice their degree, and an inactive degree above `9` is paid for by its
-  pure excess.  Summing the vertex bounds derives both the mass identity and
+  contribute at most `(2 * C - 8) + (markedDegree - 8)`, its inactive vertices
+  contribute at most `(2 * C - 8) + 2 * pureExcess`, and pure excess is measured
+  above `C - 4`.  Summing the vertex bounds derives both the mass identity and
   the nonactive pure-excess bound of `WidthIncidence`, for every order `N`.
 * `ContactScalarFeasible` is the scalar form of the contact-price certificate:
   nonnegative `X` and `D`, bounded by the `N`-fold local caps
-  `maxExcessPerVertex N` and `maxDebtPerVertex N = 5`, together with the dual
-  price inequality using `contactLocalPrice`.  A greedy quotient/remainder
-  decomposition produces the vertex-indexed functions, so the certificate
-  exists iff these scalar conditions hold.  The local caps and the dual price
-  are analysed by the finite base `N = 67, …, 75` and an analytic tail
-  `N ≥ 76`, mirroring `allowance_bound`.
+  `maxExcessPerVertex N = 4` and `maxDebtPerVertex N = max 0 (C - 8)`,
+  together with the dual price inequality using `contactLocalPrice`.  A greedy
+  quotient/remainder decomposition produces the vertex-indexed functions, so
+  the certificate exists iff these scalar conditions hold.
 
-The `N = 67` specialisations reduce to the order-67 scalar conditions:
-`W + 2 * D ≤ 1206 + e + 2 * X` and
+The `N = 67` specialisations (with `H 67 = 14`, hence `C = 13`) reduce to the
+order-67 scalar conditions: `W + 2 * D ≤ 1206 + E + 2 * X` (and with induced
+excess, `+ crossing` explicitly) and
 `0 ≤ X, 0 ≤ D, X ≤ 268, D ≤ 335, 26 * X + 17 * D ≤ 2856`.
 -/
 
@@ -398,37 +355,38 @@ open Classical
 
 section WidthVertexWitness
 
-/-- Vertex-indexed incidence datum deriving the width mass identity and the
-nonactive pure-excess bound. -/
-structure WidthVertexData (N : ℕ) (W D e X : ℤ) where
+/-- Vertex-indexed incidence datum deriving the cap-based width mass identity
+and the nonactive pure-excess bound. -/
+structure WidthVertexData (N : ℕ) (W D E X : ℤ) where
   /-- The set of active vertices. -/
   active : Fin N → Prop
   /-- Vertex degrees. -/
   degree : Fin N → ℤ
+  /-- Ambient marked degrees. -/
+  markedDegree : Fin N → ℤ
   /-- Vertex contributions to `W + 2 * D`. -/
   widthTerm : Fin N → ℤ
-  /-- Nonnegative local slack contributing to the excess term `e`. -/
-  slack : Fin N → ℤ
   /-- Pure excess carried by inactive vertices. -/
   pureExcess : Fin N → ℤ
   widthTerm_sum : (∑ v : Fin N, widthTerm v) = W + 2 * D
-  slack_sum : (∑ v : Fin N, slack v) = e
+  markedExcess_sum :
+    (∑ v : Fin N, if active v then markedDegree v - 8 else 0) = E
   pureExcess_sum :
     (∑ v : Fin N, if active v then 0 else pureExcess v) = X
-  slack_nonneg : ∀ v, 0 ≤ slack v
   pureExcess_nonneg : ∀ v, 0 ≤ pureExcess v
-  local_width_le : ∀ v,
-    widthTerm v ≤ (if active v then (18 : ℤ) else 2 * degree v) + slack v
-  inactive_degree_le : ∀ v, ¬ active v → degree v ≤ 9 + pureExcess v
+  active_width_le : ∀ v, active v →
+    widthTerm v ≤ capWidthCoeff N + (markedDegree v - 8)
+  inactive_width_le : ∀ v, ¬ active v →
+    widthTerm v ≤ capWidthCoeff N + 2 * pureExcess v
 
 /-- The number of active vertices. -/
 noncomputable def activeCount (N : ℕ) (active : Fin N → Prop) : ℤ :=
   ((Finset.univ.filter active).card : ℤ)
 
-/-- Sum of the degrees of the inactive vertices. -/
-noncomputable def inactiveDegreeSum (N : ℕ) (active : Fin N → Prop)
-    (degree : Fin N → ℤ) : ℤ :=
-  ∑ v ∈ Finset.univ.filter (fun v => ¬ active v), degree v
+/-- Sum of the width contributions of the inactive vertices. -/
+noncomputable def inactiveWidthSum (N : ℕ) (active : Fin N → Prop)
+    (widthTerm : Fin N → ℤ) : ℤ :=
+  ∑ v ∈ Finset.univ.filter (fun v => ¬ active v), widthTerm v
 
 private theorem activeCount_le (N : ℕ) (active : Fin N → Prop) :
     activeCount N active ≤ (N : ℤ) := by
@@ -448,32 +406,38 @@ private theorem inactive_card_eq (N : ℕ) (active : Fin N → Prop) :
   unfold activeCount
   omega
 
-private theorem inactiveDegreeSum_le_of_data {N : ℕ} {W D e X : ℤ}
-    (data : WidthVertexData N W D e X) :
-    inactiveDegreeSum N data.active data.degree ≤
-      9 * ((N : ℤ) - activeCount N data.active) + X := by
+private theorem inactiveWidthSum_le_of_data {N : ℕ} {W D E X : ℤ}
+    (data : WidthVertexData N W D E X) :
+    inactiveWidthSum N data.active data.widthTerm ≤
+      capWidthCoeff N * ((N : ℤ) - activeCount N data.active) + 2 * X := by
   classical
-  unfold inactiveDegreeSum
+  unfold inactiveWidthSum
   have hbound :
-      (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v), data.degree v) ≤
+      (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
+          data.widthTerm v) ≤
         ∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
-          (9 + data.pureExcess v) := by
+          (capWidthCoeff N + 2 * data.pureExcess v) := by
     exact Finset.sum_le_sum fun v hv =>
-      data.inactive_degree_le v (Finset.mem_filter.mp hv).2
+      data.inactive_width_le v (Finset.mem_filter.mp hv).2
   have hcalc :
       (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
-          (9 + data.pureExcess v)) =
-        9 * ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) +
-          X := by
+          (capWidthCoeff N + 2 * data.pureExcess v)) =
+        capWidthCoeff N *
+            ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) +
+          2 * X := by
     rw [Finset.sum_add_distrib]
-    have hnine :
-        (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v), (9 : ℤ)) =
-          9 * ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) := by
+    have hconst :
+        (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
+            capWidthCoeff N) =
+          capWidthCoeff N *
+            ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) := by
       rw [Finset.sum_const, nsmul_eq_mul]
       ring
     have hX :
         (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
-            data.pureExcess v) = X := by
+            2 * data.pureExcess v) = 2 * X := by
+      rw [← Finset.mul_sum]
+      congr 1
       calc
         (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
             data.pureExcess v) =
@@ -483,19 +447,22 @@ private theorem inactiveDegreeSum_le_of_data {N : ℕ} {W D e X : ℤ}
           intro v _
           by_cases h : data.active v <;> simp [h]
         _ = X := data.pureExcess_sum
-    rw [hnine, hX]
+    rw [hconst, hX]
   have hcard := inactive_card_eq N data.active
   calc
-    (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v), data.degree v)
+    (∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v), data.widthTerm v)
         ≤ ∑ v ∈ Finset.univ.filter (fun v : Fin N => ¬ data.active v),
-            (9 + data.pureExcess v) := hbound
-    _ = 9 * ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) + X := hcalc
-    _ = 9 * ((N : ℤ) - activeCount N data.active) + X := by rw [hcard]
+            (capWidthCoeff N + 2 * data.pureExcess v) := hbound
+    _ = capWidthCoeff N *
+          ((Finset.univ.filter (fun v : Fin N => ¬ data.active v)).card : ℤ) +
+        2 * X := hcalc
+    _ = capWidthCoeff N * ((N : ℤ) - activeCount N data.active) + 2 * X := by
+      rw [hcard]
 
-private theorem widthVertex_mass_identity {N : ℕ} {W D e X : ℤ}
-    (data : WidthVertexData N W D e X) :
-    W + 2 * D ≤ 18 * activeCount N data.active +
-      2 * inactiveDegreeSum N data.active data.degree + e := by
+private theorem widthVertex_mass_identity {N : ℕ} {W D E X : ℤ}
+    (data : WidthVertexData N W D E X) :
+    W + 2 * D ≤ E + capWidthCoeff N * activeCount N data.active +
+      inactiveWidthSum N data.active data.widthTerm := by
   classical
   let sA : Finset (Fin N) := Finset.univ.filter data.active
   let sI : Finset (Fin N) := Finset.univ.filter (fun v : Fin N => ¬ data.active v)
@@ -506,113 +473,127 @@ private theorem widthVertex_mass_identity {N : ℕ} {W D e X : ℤ}
     simpa [sA, sI] using h.symm
   have hbound :
       (∑ v : Fin N, data.widthTerm v) ≤
-        (∑ v ∈ sA, ((18 : ℤ) + data.slack v)) +
-          (∑ v ∈ sI, (2 * data.degree v + data.slack v)) := by
+        (∑ v ∈ sA, (capWidthCoeff N + (data.markedDegree v - 8))) +
+          (∑ v ∈ sI, data.widthTerm v) := by
     rw [hsplit]
     apply add_le_add
     · apply Finset.sum_le_sum
       intro v hv
-      have ha : data.active v := (Finset.mem_filter.mp hv).2
-      simpa [ha] using data.local_width_le v
-    · apply Finset.sum_le_sum
-      intro v hv
-      have hna : ¬ data.active v := (Finset.mem_filter.mp hv).2
-      simpa [hna] using data.local_width_le v
+      exact data.active_width_le v (Finset.mem_filter.mp hv).2
+    · rfl
   have hA :
-      (∑ v ∈ sA, ((18 : ℤ) + data.slack v)) =
-        18 * activeCount N data.active + ∑ v ∈ sA, data.slack v := by
+      (∑ v ∈ sA, (capWidthCoeff N + (data.markedDegree v - 8))) =
+        capWidthCoeff N * activeCount N data.active +
+          ∑ v ∈ sA, (data.markedDegree v - 8) := by
     rw [Finset.sum_add_distrib]
-    have hconst : (∑ v ∈ sA, (18 : ℤ)) = 18 * activeCount N data.active := by
+    have hconst :
+        (∑ v ∈ sA, capWidthCoeff N) = capWidthCoeff N * activeCount N data.active := by
       unfold activeCount sA
       rw [Finset.sum_const, nsmul_eq_mul]
       ring
     rw [hconst]
+  have hE :
+      (∑ v ∈ sA, (data.markedDegree v - 8)) = E := by
+    calc
+      (∑ v ∈ sA, (data.markedDegree v - 8)) =
+          (∑ v : Fin N, if data.active v then data.markedDegree v - 8 else 0) := by
+        rw [Finset.sum_filter]
+      _ = E := data.markedExcess_sum
   have hI :
-      (∑ v ∈ sI, (2 * data.degree v + data.slack v)) =
-        2 * inactiveDegreeSum N data.active data.degree + ∑ v ∈ sI, data.slack v := by
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-    unfold inactiveDegreeSum
-    rfl
-  have hSlack :
-      (∑ v ∈ sA, data.slack v) + (∑ v ∈ sI, data.slack v) =
-        e := by
-    have h := Finset.sum_filter_add_sum_filter_not (s := (Finset.univ : Finset (Fin N)))
-      (p := data.active) (f := data.slack)
-    have h' : (∑ v ∈ sA, data.slack v) + (∑ v ∈ sI, data.slack v) =
-        ∑ v : Fin N, data.slack v := by
-      simpa [sA, sI] using h
-    exact h'.trans data.slack_sum
+      (∑ v ∈ sI, data.widthTerm v) =
+        inactiveWidthSum N data.active data.widthTerm := rfl
   have hmain : W + 2 * D ≤
-      (∑ v ∈ sA, ((18 : ℤ) + data.slack v)) +
-        (∑ v ∈ sI, (2 * data.degree v + data.slack v)) := by
+      (∑ v ∈ sA, (capWidthCoeff N + (data.markedDegree v - 8))) +
+        (∑ v ∈ sI, data.widthTerm v) := by
     calc
       W + 2 * D = ∑ v : Fin N, data.widthTerm v := data.widthTerm_sum.symm
-      _ ≤ (∑ v ∈ sA, ((18 : ℤ) + data.slack v)) +
-            (∑ v ∈ sI, (2 * data.degree v + data.slack v)) := hbound
-  rw [hA, hI] at hmain
+      _ ≤ (∑ v ∈ sA, (capWidthCoeff N + (data.markedDegree v - 8))) +
+            (∑ v ∈ sI, data.widthTerm v) := hbound
+  rw [hA, hE, hI] at hmain
   linarith
 
 /-- Every vertex-indexed incidence datum yields a `WidthIncidence` witness. -/
-noncomputable def WidthVertexData.toWidthIncidence {N : ℕ} {W D e X : ℤ}
-    (data : WidthVertexData N W D e X) : WidthIncidence N W D e X where
+noncomputable def WidthVertexData.toWidthIncidence {N : ℕ} {W D E X : ℤ}
+    (data : WidthVertexData N W D E X) : WidthIncidence N W D E X where
   activeOrder := activeCount N data.active
-  nonactiveDegreeSum := inactiveDegreeSum N data.active data.degree
+  nonactiveWidthSum := inactiveWidthSum N data.active data.widthTerm
   activeOrder_le := activeCount_le N data.active
-  nonactiveDegreeSum_le := inactiveDegreeSum_le_of_data data
+  nonactiveWidthSum_le := inactiveWidthSum_le_of_data data
   mass_identity := widthVertex_mass_identity data
 
 /-- Parametric width-contact inequality from vertex-indexed incidence data. -/
-theorem width_contact_inequality_of_vertices (N : ℕ) (hn : 67 ≤ N) (W D e X : ℤ)
-    (data : WidthVertexData N W D e X) :
-    W + 2 * D ≤ (widthBase N : ℤ) + e + 2 * X :=
-  width_contact_inequality N hn W D e X data.toWidthIncidence
+theorem width_contact_inequality_of_vertices (N : ℕ) (hn : 67 ≤ N)
+    (W D E X : ℤ) (data : WidthVertexData N W D E X) :
+    W + 2 * D ≤ widthBase N + E + 2 * X :=
+  width_contact_inequality N hn W D E X data.toWidthIncidence
 
-/-- Exact `N = 67` specialisation of the vertex width-contact inequality. -/
-theorem width_contact_inequality_of_vertices_at_67 (W D e X : ℤ)
-    (data : WidthVertexData 67 W D e X) :
-    W + 2 * D ≤ 1206 + e + 2 * X := by
-  have h := width_contact_inequality_of_vertices 67 (by decide) W D e X data
-  simpa [widthBase] using h
+/-- Explicit induced-excess form: if `E = e + crossing` where `e` is induced
+marked excess and `crossing` is the crossing-mark term, the crossing term is
+retained rather than dropped. -/
+theorem width_contact_inequality_of_vertices_induced (N : ℕ) (hn : 67 ≤ N)
+    (W D E e crossing X : ℤ) (data : WidthVertexData N W D E X)
+    (hE : E = e + crossing) :
+    W + 2 * D ≤ widthBase N + e + crossing + 2 * X := by
+  have h := width_contact_inequality_of_vertices N hn W D E X data
+  linarith
 
-/-- The vertex incidence constants at `N = 67` match the order-67 constants
+/-- Exact `N = 67` specialisation of the vertex width-contact inequality
+when `H 67 = 14`.  Here `E` is the full ambient marked excess; for induced
+excess use `width_contact_inequality_of_vertices_induced_at_67`. -/
+theorem width_contact_inequality_of_vertices_at_67 (hH : Erdos151.H 67 = 14)
+    (W D E X : ℤ) (data : WidthVertexData 67 W D E X) :
+    W + 2 * D ≤ 1206 + E + 2 * X := by
+  have h := width_contact_inequality_of_vertices 67 (by decide) W D E X data
+  have hC := safeSetCap_at_67 hH
+  simpa [widthBase, capWidthCoeff, hC] using h
+
+/-- Exact `N = 67` induced-excess specialization with the crossing-mark term
+kept explicit. -/
+theorem width_contact_inequality_of_vertices_induced_at_67
+    (hH : Erdos151.H 67 = 14)
+    (W D E e crossing X : ℤ) (data : WidthVertexData 67 W D E X)
+    (hE : E = e + crossing) :
+    W + 2 * D ≤ 1206 + e + crossing + 2 * X := by
+  have h := width_contact_inequality_of_vertices_induced 67 (by decide)
+    W D E e crossing X data hE
+  have hC := safeSetCap_at_67 hH
+  simpa [widthBase, capWidthCoeff, hC] using h
+
+/-- The cap-derived width constants at `N = 67` match the order-67 constants
 `603 = 9 * 67` and `1206 = 18 * 67`. -/
-theorem widthVertex_constants_at_67 :
-    9 * (67 : ℤ) = 603 ∧ 18 * (67 : ℤ) = 1206 := by
-  decide
+theorem widthVertex_constants_at_67 (hH : Erdos151.H 67 = 14) :
+    capWidthCoeff 67 = 18 ∧ 9 * (67 : ℤ) = 603 ∧ 18 * (67 : ℤ) = 1206 := by
+  have hC := safeSetCap_at_67 hH
+  refine ⟨?_, by norm_num, by norm_num⟩
+  unfold capWidthCoeff
+  simp [hC]
 
 end WidthVertexWitness
 
 section ContactPriceWitness
 
-/-- Maximum pure excess of one vertex allowed by the degree cap. -/
-def maxExcessPerVertex (N : ℕ) : ℤ :=
-  max 0 ((degreeCap N : ℤ) - 9)
-
-/-- Maximum debt contribution of one vertex. -/
-def maxDebtPerVertex (_N : ℕ) : ℤ := 5
-
 /-- Total pure-excess capacity of an `N`-vertex host. -/
-def excessCapacity (N : ℕ) : ℤ := (N : ℤ) * maxExcessPerVertex N
+noncomputable def excessCapacity (N : ℕ) : ℤ := (N : ℤ) * maxExcessPerVertex N
 
 /-- Total debt capacity of an `N`-vertex host. -/
-def debtCapacity (N : ℕ) : ℤ := (N : ℤ) * maxDebtPerVertex N
+noncomputable def debtCapacity (N : ℕ) : ℤ := (N : ℤ) * maxDebtPerVertex N
 
 /-- The canonical local dual price for pure excess and debt. -/
-def contactLocalPrice (N : ℕ) (excess debt : ℤ) : ℤ :=
+noncomputable def contactLocalPrice (N : ℕ) (excess debt : ℤ) : ℤ :=
   (contactCoeffX N : ℤ) * excess + (contactCoeffD N : ℤ) * debt
 
 /-- Scalar feasibility conditions equivalent to the existence of a
 vertex-indexed `ContactPriceCertificate`. -/
-def ContactScalarFeasible (N : ℕ) (X D : ℤ) : Prop :=
+noncomputable def ContactScalarFeasible (N : ℕ) (X D : ℤ) : Prop :=
   0 ≤ X ∧ 0 ≤ D ∧ X ≤ excessCapacity N ∧ D ≤ debtCapacity N ∧
     contactLocalPrice N X D ≤ (contactRhs N : ℤ)
 
 theorem maxExcessPerVertex_nonneg (N : ℕ) : 0 ≤ maxExcessPerVertex N := by
-  unfold maxExcessPerVertex
-  exact le_max_left _ _
+  norm_num [maxExcessPerVertex]
 
 theorem maxDebtPerVertex_nonneg (N : ℕ) : 0 ≤ maxDebtPerVertex N := by
-  norm_num [maxDebtPerVertex]
+  unfold maxDebtPerVertex
+  exact le_max_left _ _
 
 theorem excessCapacity_nonneg (N : ℕ) : 0 ≤ excessCapacity N := by
   unfold excessCapacity
@@ -622,30 +603,14 @@ theorem debtCapacity_nonneg (N : ℕ) : 0 ≤ debtCapacity N := by
   unfold debtCapacity
   exact mul_nonneg (by positivity) (maxDebtPerVertex_nonneg N)
 
-/-- For `N ≥ 67` the local excess cap is the linear function `N / 4 - 12`. -/
-theorem maxExcessPerVertex_eq (N : ℕ) (hn : 67 ≤ N) :
-    maxExcessPerVertex N = ((N / 4 : ℕ) : ℤ) - 12 := by
-  unfold maxExcessPerVertex degreeCap
-  have hdiv : 16 ≤ N / 4 := by
-    have hmul : 16 * 4 ≤ N := by omega
-    exact (Nat.le_div_iff_mul_le (by decide : 0 < 4)).2 (by simpa using hmul)
-  have h3 : 3 ≤ N / 4 := by omega
-  have hsub : ((N / 4 - 3 : ℕ) : ℤ) = ((N / 4 : ℕ) : ℤ) - 3 := by
-    rw [Nat.cast_sub h3]
-    norm_num
-  rw [hsub]
-  have hnonneg : (0 : ℤ) ≤ ((N / 4 : ℕ) : ℤ) - 3 - 9 := by
-    have h16 : (16 : ℤ) ≤ ((N / 4 : ℕ) : ℤ) := by exact_mod_cast hdiv
-    omega
-  rw [max_eq_right hnonneg]
-  ring
+/-- The local excess cap is the constant `4 = C - (C - 4)`. -/
+theorem maxExcessPerVertex_eq_four (N : ℕ) : maxExcessPerVertex N = 4 := rfl
 
 /-- Local dual price is nonnegative on the allowed local cone. -/
-theorem contactLocalPrice_nonneg (N : ℕ) (hn : 67 ≤ N) (excess debt : ℤ)
+theorem contactLocalPrice_nonneg (N : ℕ) (_hn : 67 ≤ N) (excess debt : ℤ)
     (hex : 0 ≤ excess) (hdebt : 0 ≤ debt) :
     0 ≤ contactLocalPrice N excess debt := by
   unfold contactLocalPrice
-  have hpos := coefficients_pos N hn
   have hX : 0 ≤ (contactCoeffX N : ℤ) := by exact_mod_cast Nat.zero_le (contactCoeffX N)
   have hD : 0 ≤ (contactCoeffD N : ℤ) := by exact_mod_cast Nat.zero_le (contactCoeffD N)
   exact add_nonneg (mul_nonneg hX hex) (mul_nonneg hD hdebt)
@@ -667,81 +632,37 @@ theorem contactLocalPrice_le_cap (N : ℕ) {excess debt : ℤ}
       contactLocalPrice N (maxExcessPerVertex N) (maxDebtPerVertex N) :=
   contactLocalPrice_mono N hE hD
 
-/-- The local price at `N = 67` is the order-67 dual form `26 e + 17 d`. -/
-theorem contactLocalPrice_at_67 (excess debt : ℤ) :
+/-- The local price at `N = 67` is the order-67 dual form `26 e + 17 d` when
+`H 67 = 14`. -/
+theorem contactLocalPrice_at_67 (hH : Erdos151.H 67 = 14) (excess debt : ℤ) :
     contactLocalPrice 67 excess debt = 26 * excess + 17 * debt := by
-  simp [contactLocalPrice, contactCoeffX, contactCoeffD]
+  have hC := safeSetCap_at_67 hH
+  unfold contactLocalPrice contactCoeffX contactCoeffD
+  simp [hC]
 
-/-- Exact finite-base values of the local excess cap and total capacities. -/
-theorem contactScalar_finite_base :
-    maxExcessPerVertex 67 = 4 ∧ excessCapacity 67 = 268 ∧ debtCapacity 67 = 335 ∧
-      maxExcessPerVertex 68 = 5 ∧ excessCapacity 68 = 340 ∧ debtCapacity 68 = 340 ∧
-      maxExcessPerVertex 69 = 5 ∧ excessCapacity 69 = 345 ∧ debtCapacity 69 = 345 ∧
-      maxExcessPerVertex 70 = 5 ∧ excessCapacity 70 = 350 ∧ debtCapacity 70 = 350 ∧
-      maxExcessPerVertex 71 = 5 ∧ excessCapacity 71 = 355 ∧ debtCapacity 71 = 355 ∧
-      maxExcessPerVertex 72 = 6 ∧ excessCapacity 72 = 432 ∧ debtCapacity 72 = 360 ∧
-      maxExcessPerVertex 73 = 6 ∧ excessCapacity 73 = 438 ∧ debtCapacity 73 = 365 ∧
-      maxExcessPerVertex 74 = 6 ∧ excessCapacity 74 = 444 ∧ debtCapacity 74 = 370 ∧
-      maxExcessPerVertex 75 = 6 ∧ excessCapacity 75 = 450 ∧ debtCapacity 75 = 375 := by
-  decide
+/-- Exact order-67 values of the local excess cap and total capacities when
+`H 67 = 14`. -/
+theorem contactScalar_finite_base (hH : Erdos151.H 67 = 14) :
+    maxExcessPerVertex 67 = 4 ∧ excessCapacity 67 = 268 ∧
+      debtCapacity 67 = 335 := by
+  have hC := safeSetCap_at_67 hH
+  norm_num [maxExcessPerVertex, excessCapacity, debtCapacity, maxDebtPerVertex, hC]
 
-/-- Analytic tail: from `N = 76` on, the local excess cap is at least `7`, so
-the total excess capacity is at least `7 N`. -/
-theorem maxExcessPerVertex_ge_seven_tail (N : ℕ) (hn : 76 ≤ N) :
-    7 ≤ maxExcessPerVertex N := by
-  rw [maxExcessPerVertex_eq N (by omega)]
-  have hdiv : 19 ≤ N / 4 := by
-    have hmul : 19 * 4 ≤ N := by omega
-    exact (Nat.le_div_iff_mul_le (by decide : 0 < 4)).2 (by simpa using hmul)
-  have h19 : (19 : ℤ) ≤ ((N / 4 : ℕ) : ℤ) := by exact_mod_cast hdiv
-  omega
+/-- The local excess cap is at least `4` (in fact exactly `4`) for every `N`. -/
+theorem maxExcessPerVertex_ge_four (N : ℕ) (_hn : 67 ≤ N) :
+    4 ≤ maxExcessPerVertex N := by
+  simp [maxExcessPerVertex]
 
-/-- Analytic tail lower bound for the total excess capacity. -/
-theorem excessCapacity_ge_seven_mul_tail (N : ℕ) (hn : 76 ≤ N) :
-    7 * (N : ℤ) ≤ excessCapacity N := by
-  unfold excessCapacity
-  have hE := maxExcessPerVertex_ge_seven_tail N hn
-  have hN : (0 : ℤ) ≤ (N : ℤ) := by positivity
+/-- The total excess capacity is `4 * N` for every `N`. -/
+theorem excessCapacity_ge_four_mul (N : ℕ) (_hn : 67 ≤ N) :
+    4 * (N : ℤ) ≤ excessCapacity N := by
+  unfold excessCapacity maxExcessPerVertex
   nlinarith
 
-/-- Combined finite-base/analytic-tail lower bound: the local excess cap is at
-least `4` for every `N ≥ 67`.  The finite base `N = 67, …, 75` is checked by
-enumeration; the tail `N ≥ 76` follows from the analytic lower bound `7`. -/
-theorem maxExcessPerVertex_ge_four (N : ℕ) (hn : 67 ≤ N) :
-    4 ≤ maxExcessPerVertex N := by
-  by_cases hle : N ≤ 75
-  · interval_cases N <;> decide
-  · have h76 : 76 ≤ N := by omega
-    exact le_trans (by decide : (4 : ℤ) ≤ 7)
-      (maxExcessPerVertex_ge_seven_tail N h76)
-
-/-- Combined finite-base/analytic-tail lower bound for the total excess
-capacity: `4 N ≤ excessCapacity N` for every `N ≥ 67`. -/
-theorem excessCapacity_ge_four_mul (N : ℕ) (hn : 67 ≤ N) :
-    4 * (N : ℤ) ≤ excessCapacity N := by
-  by_cases hle : N ≤ 75
-  · interval_cases N <;> decide
-  · have h76 : 76 ≤ N := by omega
-    have h := excessCapacity_ge_seven_mul_tail N h76
-    have hN : (0 : ℤ) ≤ (N : ℤ) := by positivity
-    nlinarith
-
 /-- Monotonicity of the total excess capacity for `N ≥ 67`. -/
-theorem excessCapacity_mono {a b : ℕ} (ha : 67 ≤ a) (hab : a ≤ b) :
+theorem excessCapacity_mono {a b : ℕ} (_ha : 67 ≤ a) (hab : a ≤ b) :
     excessCapacity a ≤ excessCapacity b := by
-  have hb : 67 ≤ b := le_trans ha hab
-  rw [excessCapacity, excessCapacity, maxExcessPerVertex_eq a ha,
-    maxExcessPerVertex_eq b hb]
-  have hdiv : a / 4 ≤ b / 4 := Nat.div_le_div_right hab
-  have hdivI : ((a / 4 : ℕ) : ℤ) ≤ ((b / 4 : ℕ) : ℤ) := by exact_mod_cast hdiv
-  have hEa : (0 : ℤ) ≤ ((a / 4 : ℕ) : ℤ) - 12 := by
-    have h16 : 16 ≤ a / 4 := by
-      have hmul : 16 * 4 ≤ a := by omega
-      exact (Nat.le_div_iff_mul_le (by decide : 0 < 4)).2 (by simpa using hmul)
-    have h16I : (16 : ℤ) ≤ ((a / 4 : ℕ) : ℤ) := by exact_mod_cast h16
-    omega
-  have hE : ((a / 4 : ℕ) : ℤ) - 12 ≤ ((b / 4 : ℕ) : ℤ) - 12 := by omega
-  have haI : (0 : ℤ) ≤ (a : ℤ) := by positivity
+  unfold excessCapacity maxExcessPerVertex
   have habI : (a : ℤ) ≤ (b : ℤ) := by exact_mod_cast hab
   nlinarith
 
@@ -907,27 +828,30 @@ theorem contact_inequality_of_scalar (N : ℕ) (hn : 67 ≤ N) (X D : ℤ)
       (contactRhs N : ℤ) :=
   contact_inequality N hn X D (contactPriceCertificate_of_scalar N hn X D h)
 
-/-- Exact `N = 67` scalar form of the contact certificate: the local caps are
-`X ≤ 268`, `D ≤ 335` and the dual price is `26 X + 17 D ≤ 2856`. -/
-theorem contactScalarFeasible_at_67_iff (X D : ℤ) :
+/-- Exact `N = 67` scalar form of the contact certificate when `H 67 = 14`:
+the local caps are `X ≤ 268`, `D ≤ 335` and the dual price is
+`26 X + 17 D ≤ 2856`. -/
+theorem contactScalarFeasible_at_67_iff (hH : Erdos151.H 67 = 14) (X D : ℤ) :
     ContactScalarFeasible 67 X D ↔
       0 ≤ X ∧ 0 ≤ D ∧ X ≤ 268 ∧ D ≤ 335 ∧ 26 * X + 17 * D ≤ 2856 := by
+  have hC := safeSetCap_at_67 hH
   unfold ContactScalarFeasible excessCapacity debtCapacity maxExcessPerVertex
-    maxDebtPerVertex degreeCap contactLocalPrice contactCoeffX contactCoeffD contactRhs
-  norm_num
+    maxDebtPerVertex contactLocalPrice contactCoeffX contactCoeffD contactRhs
+  simp [hC]
 
-/-- Exact `N = 67` certificate equivalence. -/
-theorem contactPriceCertificate_at_67_iff (X D : ℤ) :
+/-- Exact `N = 67` certificate equivalence when `H 67 = 14`. -/
+theorem contactPriceCertificate_at_67_iff (hH : Erdos151.H 67 = 14) (X D : ℤ) :
     Nonempty (ContactPriceCertificate 67 X D) ↔
       0 ≤ X ∧ 0 ≤ D ∧ X ≤ 268 ∧ D ≤ 335 ∧ 26 * X + 17 * D ≤ 2856 := by
-  rw [contactPriceCertificate_iff_scalar 67 (by decide), contactScalarFeasible_at_67_iff]
+  rw [contactPriceCertificate_iff_scalar 67 (by decide),
+    contactScalarFeasible_at_67_iff hH]
 
 /-- The scalar contact inequality at `N = 67` is exactly the order-67 contact
-inequality under the local capacity bounds. -/
-theorem contact_inequality_of_scalar_at_67 (X D : ℤ)
+inequality under the local capacity bounds when `H 67 = 14`. -/
+theorem contact_inequality_of_scalar_at_67 (hH : Erdos151.H 67 = 14) (X D : ℤ)
     (h : ContactScalarFeasible 67 X D) :
     26 * X + 17 * D ≤ 2856 :=
-  (contactScalarFeasible_at_67_iff X D).mp h |>.2.2.2.2
+  (contactScalarFeasible_at_67_iff hH X D).mp h |>.2.2.2.2
 
 end ContactPriceWitness
 
@@ -942,6 +866,47 @@ quantities, while the contact bridge isolates the remaining dual-price
 inequality as the single explicit graph-incidence hypothesis.
 -/
 
+/-- Support of a vertex predicate. -/
+noncomputable def graphSupport {N : ℕ} (A : Fin N → Prop) : Finset (Fin N) :=
+  Finset.univ.filter A
+
+/-- Cardinality of a vertex predicate, the parametric analogue of `count`. -/
+noncomputable def gcount {N : ℕ} (A : Fin N → Prop) : ℕ :=
+  (graphSupport A).card
+
+theorem gcount_disjoint_le {N : ℕ} {S T U : Fin N → Prop}
+    (hS : ∀ x, S x → U x) (hT : ∀ x, T x → U x) (hd : ∀ x, S x → ¬ T x) :
+    gcount S + gcount T ≤ gcount U := by
+  unfold gcount graphSupport
+  have hsub : (Finset.univ.filter S) ∪ (Finset.univ.filter T) ⊆
+      Finset.univ.filter U := by
+    intro x hx
+    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rcases hx with h | h
+    · exact hS x h
+    · exact hT x h
+  have hdisj : Disjoint (Finset.univ.filter S) (Finset.univ.filter T) := by
+    rw [Finset.disjoint_left]
+    intro x hxS hxT
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hxS hxT
+    exact hd x hxS hxT
+  have hcard := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hdisj] at hcard
+  exact hcard
+
+theorem gcount_cover_le {N : ℕ} {S T U : Fin N → Prop}
+    (h : ∀ x, U x → S x ∨ T x) :
+    gcount U ≤ gcount S + gcount T := by
+  unfold gcount graphSupport
+  have hsub : Finset.univ.filter U ⊆
+      (Finset.univ.filter S) ∪ (Finset.univ.filter T) := by
+    intro x hx
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact h x hx
+  exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+
 /-- Ambient bare edges, matching `Erdos151.Order67.Bare`. -/
 def graphBare {N : ℕ} (G : SimpleGraph (Fin N)) (u v : Fin N) : Prop :=
   G.Adj u v ∧ ¬ ∃ w, G.Adj w u ∧ G.Adj w v
@@ -954,72 +919,198 @@ noncomputable def graphDegree {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N) : 
 noncomputable def graphBareDegree {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N) : ℕ :=
   (Finset.univ.filter (fun u : Fin N => graphBare G v u)).card
 
+/-- Marked adjacency: an ambient edge lying in a triangle. -/
+def graphMarkedAdj {N : ℕ} (G : SimpleGraph (Fin N)) (u v : Fin N) : Prop :=
+  G.Adj u v ∧ ∃ w : Fin N, G.Adj w u ∧ G.Adj w v
+
+/-- Marked degree, the number of neighbours joined by a triangle. -/
+noncomputable def graphMarkedDegree {N : ℕ} (G : SimpleGraph (Fin N))
+    (v : Fin N) : ℕ :=
+  gcount (fun u : Fin N => graphMarkedAdj G v u)
+
+theorem graphBareDegree_le_degree {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N) :
+    graphBareDegree G v ≤ graphDegree G v := by
+  unfold graphBareDegree graphDegree
+  apply Finset.card_le_card
+  intro u hu
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+  exact hu.1
+
+theorem graphDegree_split {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N) :
+    graphMarkedDegree G v + graphBareDegree G v = graphDegree G v := by
+  classical
+  unfold graphMarkedDegree graphBareDegree graphDegree gcount graphSupport
+  let s : Finset (Fin N) := Finset.univ.filter (fun u : Fin N => G.Adj v u)
+  let p : Fin N → Prop := fun u => ∃ w : Fin N, G.Adj w v ∧ G.Adj w u
+  have hsplit := Finset.card_filter_add_card_filter_not (s := s) (p := p)
+  have hMset : s.filter p =
+      Finset.univ.filter (fun u : Fin N => graphMarkedAdj G v u) := by
+    ext u
+    constructor
+    · intro hu
+      have hu1 := Finset.mem_filter.mp hu
+      have hs1 := Finset.mem_filter.mp hu1.1
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ u, hs1.2, hu1.2⟩
+    · intro hu
+      have hu1 := Finset.mem_filter.mp hu
+      refine Finset.mem_filter.mpr ⟨?_, hu1.2.2⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ u, hu1.2.1⟩
+  have hM : (s.filter p).card =
+      (Finset.univ.filter (fun u : Fin N => graphMarkedAdj G v u)).card :=
+    congrArg Finset.card hMset
+  have hBset : s.filter (fun u => ¬ p u) =
+      Finset.univ.filter (fun u : Fin N => graphBare G v u) := by
+    ext u
+    constructor
+    · intro hu
+      have hu1 := Finset.mem_filter.mp hu
+      have hs1 := Finset.mem_filter.mp hu1.1
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ u, hs1.2, hu1.2⟩
+    · intro hu
+      have hu1 := Finset.mem_filter.mp hu
+      refine Finset.mem_filter.mpr ⟨?_, hu1.2.2⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ u, hu1.2.1⟩
+  have hB : (s.filter (fun u => ¬ p u)).card =
+      (Finset.univ.filter (fun u : Fin N => graphBare G v u)).card :=
+    congrArg Finset.card hBset
+  rw [hM, hB] at hsplit
+  exact hsplit
+
 /-- Graph width, matching the order-67 `Selection.width` formula
 `∑ (degree + bareDegree)`. -/
 noncomputable def graphWidth {N : ℕ} (G : SimpleGraph (Fin N)) : ℤ :=
   ∑ v : Fin N, ((graphDegree G v : ℤ) + (graphBareDegree G v : ℤ))
 
-/-- Graph active debt, matching `Reduction.debt`:
-`5 * |active| - ∑_{active} bareDegree`. -/
+/-- Per-vertex debt contribution: the cap-derived, unclipped quantity
+`C - 8 - b` on active vertices and `0` on inactive vertices, where
+`C = safeSetCap N`. -/
+noncomputable def graphContactDebtAt {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) (v : Fin N) : ℤ :=
+  if active v then
+    (safeSetCap N : ℤ) - 8 - (graphBareDegree G v : ℤ)
+  else 0
+
+/-- Graph active debt, matching the cap-based `D = ∑_active (C - 8 - b)`.
+It is definitionally the sum of the per-vertex `graphContactDebtAt` terms, so
+the two quantities cannot disagree beyond order 67. -/
 noncomputable def graphDebt {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) : ℤ :=
-  5 * activeCount N active -
-    ∑ v : Fin N, if active v then (graphBareDegree G v : ℤ) else 0
+  ∑ v : Fin N, graphContactDebtAt G active v
 
 /-- Per-vertex width term whose sum is `graphWidth + 2 * graphDebt`. -/
 noncomputable def graphWidthTerm {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) (v : Fin N) : ℤ :=
   (graphDegree G v : ℤ) + (graphBareDegree G v : ℤ) +
-    if active v then 10 - 2 * (graphBareDegree G v : ℤ) else 0
-
-/-- Per-vertex slack above the local width bound. -/
-noncomputable def graphWidthSlack {N : ℕ} (G : SimpleGraph (Fin N))
-    (active : Fin N → Prop) (v : Fin N) : ℤ :=
-  max 0 (graphWidthTerm G active v -
-    (if active v then (18 : ℤ) else 2 * (graphDegree G v : ℤ)))
+    2 * graphContactDebtAt G active v
 
 /-- Per-vertex pure excess: active vertices contribute zero, inactive
-vertices contribute their excess above degree nine. -/
+vertices contribute their excess above the cap-derived threshold `C - 4`. -/
 noncomputable def graphPureExcess {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) (v : Fin N) : ℤ :=
-  if active v then 0 else max 0 ((graphDegree G v : ℤ) - 9)
+  if active v then 0
+  else max 0 ((graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4))
+
+/-- Full ambient marked excess on the active set:
+`E = ∑_active (markedDegree - 8)`. -/
+noncomputable def graphMarkedExcess {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : ℤ :=
+  ∑ v : Fin N,
+    if active v then (graphMarkedDegree G v : ℤ) - 8 else 0
+
+/-- Induced marked degree: marked neighbours lying in the active set. -/
+noncomputable def graphInducedMarkedDegree {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) (v : Fin N) : ℕ :=
+  gcount (fun u : Fin N => graphMarkedAdj G v u ∧ active u)
+
+/-- Marked neighbours of an active vertex lying outside the active set. -/
+noncomputable def graphCrossingMarkedAt {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) (v : Fin N) : ℕ :=
+  gcount (fun u : Fin N => graphMarkedAdj G v u ∧ ¬ active u)
+
+/-- Induced marked excess on the active set. -/
+noncomputable def graphInducedExcess {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : ℤ :=
+  ∑ v : Fin N,
+    if active v then (graphInducedMarkedDegree G active v : ℤ) - 8 else 0
+
+/-- Explicit crossing-mark term. -/
+noncomputable def graphCrossingMarks {N : ℕ} (G : SimpleGraph (Fin N))
+    (active : Fin N → Prop) : ℤ :=
+  ∑ v : Fin N,
+    if active v then (graphCrossingMarkedAt G active v : ℤ) else 0
+
+theorem graphMarkedDegree_eq_induced_add_crossing {N : ℕ}
+    (G : SimpleGraph (Fin N)) (active : Fin N → Prop) (v : Fin N) :
+    graphMarkedDegree G v =
+      graphInducedMarkedDegree G active v + graphCrossingMarkedAt G active v := by
+  unfold graphMarkedDegree graphInducedMarkedDegree graphCrossingMarkedAt
+  apply Nat.le_antisymm
+  · apply gcount_cover_le
+    intro u hu
+    by_cases h : active u
+    · exact Or.inl ⟨hu, h⟩
+    · exact Or.inr ⟨hu, h⟩
+  · apply gcount_disjoint_le
+    · intro u hu
+      exact hu.1
+    · intro u hu
+      exact hu.1
+    · intro u hu hc
+      exact hc.2 hu.2
+
+theorem graphMarkedExcess_eq_induced_add_crossing {N : ℕ}
+    (G : SimpleGraph (Fin N)) (active : Fin N → Prop) :
+    graphMarkedExcess G active =
+      graphInducedExcess G active + graphCrossingMarks G active := by
+  classical
+  unfold graphMarkedExcess graphInducedExcess graphCrossingMarks
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro v _
+  by_cases h : active v
+  · simp only [h, if_true]
+    have hdeg := graphMarkedDegree_eq_induced_add_crossing G active v
+    have hdegI : (graphMarkedDegree G v : ℤ) =
+        (graphInducedMarkedDegree G active v : ℤ) +
+          (graphCrossingMarkedAt G active v : ℤ) := by exact_mod_cast hdeg
+    linarith
+  · simp [h]
+
+theorem graphMarkedExcess_nonneg_of_marked_lower {N : ℕ}
+    (G : SimpleGraph (Fin N)) (active : Fin N → Prop)
+    (hlower : ∀ v, active v → 8 ≤ graphMarkedDegree G v) :
+    0 ≤ graphMarkedExcess G active := by
+  classical
+  unfold graphMarkedExcess
+  apply Finset.sum_nonneg
+  intro v _
+  by_cases h : active v
+  · simp only [h, if_true]
+    have hv : (8 : ℤ) ≤ (graphMarkedDegree G v : ℤ) := by
+      exact_mod_cast hlower v h
+    omega
+  · simp [h]
+
+theorem graphCrossingMarks_nonneg {N : ℕ}
+    (G : SimpleGraph (Fin N)) (active : Fin N → Prop) :
+    0 ≤ graphCrossingMarks G active := by
+  classical
+  unfold graphCrossingMarks
+  apply Finset.sum_nonneg
+  intro v _
+  by_cases h : active v
+  · simp only [h, if_true]
+    exact_mod_cast Nat.zero_le (graphCrossingMarkedAt G active v)
+  · simp [h]
 
 theorem graphWidthTerm_sum {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) :
     (∑ v : Fin N, graphWidthTerm G active v) =
       graphWidth G + 2 * graphDebt G active := by
   unfold graphWidthTerm graphWidth graphDebt
-  rw [Finset.sum_add_distrib]
-  have h10 :
-      (∑ v : Fin N, if active v then (10 : ℤ) else 0) =
-        10 * activeCount N active := by
-    calc
-      (∑ v : Fin N, if active v then (10 : ℤ) else 0)
-          = ∑ v ∈ Finset.univ.filter active, (10 : ℤ) := by
-              rw [Finset.sum_filter]
-      _ = ((Finset.univ.filter active).card : ℤ) * 10 := by
-              rw [Finset.sum_const, nsmul_eq_mul]
-      _ = 10 * activeCount N active := by
-              unfold activeCount
-              ring
-  have h2 :
-      (∑ v : Fin N, if active v then 2 * (graphBareDegree G v : ℤ) else 0) =
-        2 * ∑ v : Fin N, if active v then (graphBareDegree G v : ℤ) else 0 := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro v _
-    by_cases h : active v <;> simp [h]
-  have hsub :
-      (∑ v : Fin N,
-          (if active v then (10 : ℤ) - 2 * (graphBareDegree G v : ℤ) else 0)) =
-        (∑ v : Fin N, if active v then (10 : ℤ) else 0) -
-          (∑ v : Fin N, if active v then 2 * (graphBareDegree G v : ℤ) else 0) := by
-    rw [← Finset.sum_sub_distrib]
-    apply Finset.sum_congr rfl
-    intro v _
-    by_cases h : active v <;> simp [h]
-  rw [hsub, h10, h2]
-  ring
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum]
 
 theorem graphPureExcess_nonneg {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) (v : Fin N) :
@@ -1032,14 +1123,16 @@ theorem graphPureExcess_nonneg {N : ℕ} (G : SimpleGraph (Fin N))
 
 theorem graphPureExcess_degree_le {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) {v : Fin N} (h : ¬ active v) :
-    (graphDegree G v : ℤ) ≤ 9 + graphPureExcess G active v := by
+    (graphDegree G v : ℤ) ≤
+      ((safeSetCap N : ℤ) - 4) + graphPureExcess G active v := by
   unfold graphPureExcess
   rw [if_neg h]
-  by_cases hd : (graphDegree G v : ℤ) ≤ 9
-  · have hmax : max 0 ((graphDegree G v : ℤ) - 9) = 0 := max_eq_left (by omega)
+  by_cases hd : (graphDegree G v : ℤ) ≤ (safeSetCap N : ℤ) - 4
+  · have hmax : max 0 ((graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4)) = 0 :=
+      max_eq_left (by omega)
     rw [hmax]
     omega
-  · have hpos : 0 ≤ (graphDegree G v : ℤ) - 9 := by omega
+  · have hpos : 0 ≤ (graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4) := by omega
     rw [max_eq_right hpos]
     omega
 
@@ -1049,78 +1142,193 @@ theorem graphPureExcess_le_cap {N : ℕ} (G : SimpleGraph (Fin N))
     graphPureExcess G active v ≤ maxExcessPerVertex N := by
   unfold graphPureExcess maxExcessPerVertex
   by_cases h : active v
-  · simp only [h, if_true]
-    exact le_max_left _ _
+  · simp [h]
   · simp only [h, if_false]
-    have hd : (graphDegree G v : ℤ) ≤ (degreeCap N : ℤ) := by
-      exact_mod_cast hdeg v
-    have hle : (graphDegree G v : ℤ) - 9 ≤ (degreeCap N : ℤ) - 9 := by omega
-    have h0 : (0 : ℤ) ≤ max 0 ((degreeCap N : ℤ) - 9) := le_max_left _ _
-    have h1 : (graphDegree G v : ℤ) - 9 ≤ max 0 ((degreeCap N : ℤ) - 9) :=
-      le_trans hle (le_max_right _ _)
-    exact max_le h0 h1
+    have hd : (graphDegree G v : ℤ) ≤ (safeSetCap N : ℤ) := by
+      have h' : graphDegree G v ≤ safeSetCap N := by
+        simpa [degreeCap] using hdeg v
+      exact_mod_cast h'
+    by_cases hle : (graphDegree G v : ℤ) ≤ (safeSetCap N : ℤ) - 4
+    · have hmax : max 0 ((graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4)) = 0 :=
+        max_eq_left (by omega)
+      rw [hmax]
+      norm_num
+    · have hpos : 0 ≤ (graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4) := by omega
+      rw [max_eq_right hpos]
+      omega
+
+/-- Exact order-67 form of the pure-excess definition when `H 67 = 14`. -/
+theorem graphPureExcess_at_67 {G : SimpleGraph (Fin 67)}
+    (hH : Erdos151.H 67 = 14) (active : Fin 67 → Prop) (v : Fin 67) :
+    graphPureExcess G active v =
+      if active v then 0 else max 0 ((graphDegree G v : ℤ) - 9) := by
+  have hC := safeSetCap_at_67 hH
+  unfold graphPureExcess
+  simp [hC]
 
 /-- A vertex-indexed graph width datum, built from an ambient graph and an
 active-vertex predicate. -/
 noncomputable def graphWidthVertexData {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) :
     WidthVertexData N (graphWidth G) (graphDebt G active)
-      (∑ v : Fin N, graphWidthSlack G active v)
+      (graphMarkedExcess G active)
       (∑ v : Fin N, graphPureExcess G active v) where
   active := active
   degree := fun v => (graphDegree G v : ℤ)
+  markedDegree := fun v => (graphMarkedDegree G v : ℤ)
   widthTerm := graphWidthTerm G active
-  slack := graphWidthSlack G active
   pureExcess := graphPureExcess G active
   widthTerm_sum := graphWidthTerm_sum G active
-  slack_sum := rfl
+  markedExcess_sum := rfl
   pureExcess_sum := by
     apply Finset.sum_congr rfl
     intro v _
     by_cases h : active v <;> simp [graphPureExcess, h]
-  slack_nonneg := fun v => le_max_left _ _
   pureExcess_nonneg := graphPureExcess_nonneg G active
-  local_width_le := fun v => by
-    set target : ℤ := (if active v then (18 : ℤ) else 2 * (graphDegree G v : ℤ)) with htarget
-    unfold graphWidthSlack
-    have hmax : graphWidthTerm G active v - target ≤
-        max 0 (graphWidthTerm G active v - target) := le_max_right _ _
-    change graphWidthTerm G active v ≤
-      target + max 0 (graphWidthTerm G active v - target)
+  active_width_le := fun v hv => by
+    unfold graphWidthTerm graphContactDebtAt capWidthCoeff
+    simp only [hv, if_true]
+    have hdm : (graphDegree G v : ℤ) =
+        (graphMarkedDegree G v : ℤ) + (graphBareDegree G v : ℤ) := by
+      have h := graphDegree_split G v
+      exact_mod_cast h.symm
     omega
-  inactive_degree_le := fun v hv => graphPureExcess_degree_le G active hv
+  inactive_width_le := fun v hv => by
+    unfold graphWidthTerm graphContactDebtAt graphPureExcess capWidthCoeff
+    simp only [hv, if_false]
+    have hb : (graphBareDegree G v : ℤ) ≤ (graphDegree G v : ℤ) := by
+      exact_mod_cast graphBareDegree_le_degree G v
+    by_cases hle : (graphDegree G v : ℤ) ≤ (safeSetCap N : ℤ) - 4
+    · have hmax : max 0 ((graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4)) = 0 :=
+        max_eq_left (by omega)
+      rw [hmax]
+      omega
+    · have hpos : 0 ≤ (graphDegree G v : ℤ) - ((safeSetCap N : ℤ) - 4) := by omega
+      rw [max_eq_right hpos]
+      omega
 
-/-- Width-contact inequality for an actual `K₄`-free ambient graph. -/
+/-- Width-contact inequality for an actual `K₄`-free ambient graph, with the
+cap-based identity `W + 2 * D ≤ (2 * C - 8) * N + E + 2 * X`. -/
 theorem graph_width_contact_inequality {N : ℕ} (G : SimpleGraph (Fin N))
     (hn : 67 ≤ N) (_h4 : G.CliqueFree 4) (active : Fin N → Prop) :
     graphWidth G + 2 * graphDebt G active ≤
-      (widthBase N : ℤ) + (∑ v : Fin N, graphWidthSlack G active v) +
+      widthBase N + graphMarkedExcess G active +
         2 * (∑ v : Fin N, graphPureExcess G active v) :=
   width_contact_inequality_of_vertices N hn _ _ _ _
     (graphWidthVertexData G active)
 
-/-- Exact order-67 graph width-contact inequality. -/
-theorem graph_width_contact_inequality_at_67 (G : SimpleGraph (Fin 67))
+/-- Graph width-contact inequality written with the induced marked excess `e`
+and the explicit crossing-mark term `crossing`. -/
+theorem graph_width_contact_inequality_induced {N : ℕ}
+    (G : SimpleGraph (Fin N)) (hn : 67 ≤ N) (_h4 : G.CliqueFree 4)
+    (active : Fin N → Prop) :
+    graphWidth G + 2 * graphDebt G active ≤
+      widthBase N + graphInducedExcess G active +
+        graphCrossingMarks G active +
+        2 * (∑ v : Fin N, graphPureExcess G active v) := by
+  have h := graph_width_contact_inequality G hn _h4 active
+  have hE := graphMarkedExcess_eq_induced_add_crossing G active
+  linarith
+
+/-- Exact order-67 graph width-contact inequality `W + 2D ≤ 1206 + E + 2X`
+when `H 67 = 14`, with `E` the full ambient marked excess. -/
+theorem graph_width_contact_inequality_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (active : Fin 67 → Prop) :
     graphWidth G + 2 * graphDebt G active ≤
-      1206 + (∑ v : Fin 67, graphWidthSlack G active v) +
+      1206 + graphMarkedExcess G active +
         2 * (∑ v : Fin 67, graphPureExcess G active v) := by
   have h := graph_width_contact_inequality G (by decide) h4 active
-  simpa [widthBase] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [widthBase, capWidthCoeff, hC] using h
 
-/-- Nonnegative per-vertex debt contribution for the graph contact datum. -/
-noncomputable def graphContactDebtAt {N : ℕ} (G : SimpleGraph (Fin N))
-    (active : Fin N → Prop) (v : Fin N) : ℤ :=
-  if active v then max 0 (5 - (graphBareDegree G v : ℤ)) else 0
+/-- Exact order-67 graph width-contact inequality with induced excess `e` and
+the crossing-mark term kept explicit. -/
+theorem graph_width_contact_inequality_induced_at_67
+    (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
+    (h4 : G.CliqueFree 4) (active : Fin 67 → Prop) :
+    graphWidth G + 2 * graphDebt G active ≤
+      1206 + graphInducedExcess G active + graphCrossingMarks G active +
+        2 * (∑ v : Fin 67, graphPureExcess G active v) := by
+  have h := graph_width_contact_inequality_induced G (by decide) h4 active
+  have hC := safeSetCap_at_67 hH
+  simpa [widthBase, capWidthCoeff, hC] using h
 
+/-- At order 67 the unclipped debt term recovers the order-67 `5 - b` term
+when `H 67 = 14`. -/
+theorem graphContactDebtAt_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67)) (active : Fin 67 → Prop) (v : Fin 67) :
+    graphContactDebtAt G active v =
+      if active v then 5 - (graphBareDegree G v : ℤ) else 0 := by
+  have hC := safeSetCap_at_67 hH
+  unfold graphContactDebtAt
+  simp [hC]
+
+/-- At order 67 the sum debt recovers `5 * |active| - ∑_{active} bareDegree`
+when `H 67 = 14`. -/
+theorem graphDebt_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67)) (active : Fin 67 → Prop) :
+    graphDebt G active =
+      5 * activeCount 67 active -
+        ∑ v : Fin 67, if active v then (graphBareDegree G v : ℤ) else 0 := by
+  classical
+  have hC := safeSetCap_at_67 hH
+  unfold graphDebt graphContactDebtAt
+  have hfun :
+      (fun v : Fin 67 =>
+          if active v then (safeSetCap 67 : ℤ) - 8 - (graphBareDegree G v : ℤ) else 0) =
+        (fun v : Fin 67 =>
+          if active v then 5 - (graphBareDegree G v : ℤ) else 0) := by
+    funext v
+    rw [hC]
+    by_cases hv : active v <;> simp [hv]
+  rw [hfun]
+  have hsplit :
+      (∑ v : Fin 67, if active v then 5 - (graphBareDegree G v : ℤ) else 0) =
+        (∑ v : Fin 67, if active v then (5 : ℤ) else 0) -
+          (∑ v : Fin 67, if active v then (graphBareDegree G v : ℤ) else 0) := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro v _
+    by_cases hv : active v <;> simp [hv]
+  rw [hsplit]
+  congr 1
+  have hfive :
+      (∑ v : Fin 67, if active v then (5 : ℤ) else 0) =
+        5 * activeCount 67 active := by
+    calc
+      (∑ v : Fin 67, if active v then (5 : ℤ) else 0)
+          = ∑ v ∈ Finset.univ.filter active, (5 : ℤ) := by
+              rw [Finset.sum_filter]
+      _ = ((Finset.univ.filter active).card : ℤ) * 5 := by
+              rw [Finset.sum_const, nsmul_eq_mul]
+      _ = 5 * activeCount 67 active := by
+              unfold activeCount
+              ring
+  exact hfive
+
+/-- Nonnegativity of the unclipped debt term under the degree cap and the
+active marked-degree lower bound `8 ≤ markedDegree`.  This is the exact
+condition under which the cap formula `C - 8 - b` is nonnegative; without it
+the unclipped expression can be negative, so it is kept as an explicit
+hypothesis. -/
 theorem graphContactDebtAt_nonneg {N : ℕ} (G : SimpleGraph (Fin N))
-    (active : Fin N → Prop) (v : Fin N) :
+    (active : Fin N → Prop) (v : Fin N)
+    (hdeg : graphDegree G v ≤ safeSetCap N)
+    (hmark : active v → 8 ≤ graphMarkedDegree G v) :
     0 ≤ graphContactDebtAt G active v := by
   unfold graphContactDebtAt
-  by_cases h : active v
-  · simp only [h, if_true]
-    exact le_max_left _ _
-  · simp [h]
+  by_cases hv : active v
+  · simp only [hv, if_true]
+    have hdm : (graphDegree G v : ℤ) =
+        (graphMarkedDegree G v : ℤ) + (graphBareDegree G v : ℤ) := by
+      have h := graphDegree_split G v
+      exact_mod_cast h.symm
+    have hdegI : (graphDegree G v : ℤ) ≤ (safeSetCap N : ℤ) := by exact_mod_cast hdeg
+    have hmarkI : (8 : ℤ) ≤ (graphMarkedDegree G v : ℤ) := by exact_mod_cast hmark hv
+    omega
+  · simp [hv]
 
 theorem graphContactDebtAt_le {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) (v : Fin N) :
@@ -1129,17 +1337,24 @@ theorem graphContactDebtAt_le {N : ℕ} (G : SimpleGraph (Fin N))
   by_cases h : active v
   · simp only [h, if_true]
     have hb : (0 : ℤ) ≤ (graphBareDegree G v : ℤ) := by positivity
-    exact max_le (by norm_num) (by omega)
-  · simp [h]
+    have h1 : (safeSetCap N : ℤ) - 8 - (graphBareDegree G v : ℤ) ≤
+        (safeSetCap N : ℤ) - 8 := by omega
+    exact le_trans h1 (le_max_right _ _)
+  · simp only [h, if_false]
+    exact le_max_left _ _
 
 /-- Graph-level contact data.  The local excess/debt bounds are derived from
-the graph degree cap; the remaining dual-price inequality is carried as the
-explicit graph-incidence hypothesis `price_bound`. -/
+the graph degree cap and the active marked-degree lower bound; the remaining
+dual-price inequality is carried as the explicit graph-incidence hypothesis
+`price_bound`. -/
 structure GraphContactData {N : ℕ} (G : SimpleGraph (Fin N)) where
   /-- The active-vertex predicate. -/
   active : Fin N → Prop
   /-- Degree cap, giving the per-vertex pure-excess cap. -/
   degree_le_cap : ∀ v : Fin N, graphDegree G v ≤ degreeCap N
+  /-- Active vertices have marked degree at least eight, ensuring that the
+  unclipped debt `C - 8 - b` is nonnegative. -/
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   /-- The residual dual contact-price bound on the graph-derived totals. -/
   price_bound :
     contactLocalPrice N
@@ -1165,7 +1380,11 @@ theorem GraphContactData.toContactScalarFeasible {N : ℕ}
   · unfold GraphContactData.excess
     exact Finset.sum_nonneg fun v _ => graphPureExcess_nonneg G data.active v
   · unfold GraphContactData.debt
-    exact Finset.sum_nonneg fun v _ => graphContactDebtAt_nonneg G data.active v
+    refine Finset.sum_nonneg fun v _ => ?_
+    have hdeg : graphDegree G v ≤ safeSetCap N := by
+      simpa [degreeCap] using data.degree_le_cap v
+    exact graphContactDebtAt_nonneg G data.active v hdeg
+      (fun hv => data.active_marked_ge_eight v hv)
   · unfold GraphContactData.excess
     calc
       (∑ v : Fin N, graphPureExcess G data.active v)
@@ -1195,12 +1414,14 @@ theorem graph_contact_inequality {N : ℕ} (G : SimpleGraph (Fin N))
   contact_inequality_of_scalar N hn data.excess data.debt
     (data.toContactScalarFeasible hn)
 
-/-- Exact order-67 graph contact inequality. -/
-theorem graph_contact_inequality_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 graph contact inequality when `H 67 = 14`. -/
+theorem graph_contact_inequality_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (data : GraphContactData G) :
     26 * data.excess + 17 * data.debt ≤ 2856 := by
   have h := graph_contact_inequality G (by decide) h4 data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 end GraphIncidenceBridge
 
@@ -1391,6 +1612,7 @@ by `CapPrice34`; `price_total_le` is the remaining aggregate price budget
 structure ContactDualCertificate {N : ℕ} (G : SimpleGraph (Fin N)) where
   active : Fin N → Prop
   degree_le_cap : ∀ v : Fin N, graphDegree G v ≤ degreeCap N
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   priceAt : Fin N → ℤ
   charge : Fin N → Fin N → ℤ
   local_price : ∀ x : Fin N,
@@ -1406,6 +1628,7 @@ noncomputable def ContactDualCertificate.toGraphContactData {N : ℕ}
     GraphContactData G where
   active := cert.active
   degree_le_cap := cert.degree_le_cap
+  active_marked_ge_eight := cert.active_marked_ge_eight
   price_bound := by
     have hlocal :
         contactLocalPrice N
@@ -1447,13 +1670,16 @@ theorem contact_inequality_of_dual_certificate {N : ℕ}
       (contactRhs N : ℤ) :=
   graph_contact_inequality G hn h4 cert.toGraphContactData
 
-/-- Exact order-67 contact inequality from a graph dual-price certificate. -/
-theorem contact_inequality_of_dual_certificate_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 contact inequality from a graph dual-price certificate
+when `H 67 = 14`. -/
+theorem contact_inequality_of_dual_certificate_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (cert : ContactDualCertificate G) :
     26 * (∑ v : Fin 67, graphPureExcess G cert.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G cert.active v) ≤ 2856 := by
   have h := contact_inequality_of_dual_certificate G (by decide) h4 cert
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 /-- Floor/fuel incidence data generalizing the order-67 `ContactFloor` /
 `FuelTight` layer.  `floor` is bounded by the rooted contact floor sum, `fuel`
@@ -1462,6 +1688,7 @@ rows and aggregate budget needed for the dual certificate. -/
 structure ContactFloorFuelCertificate {N : ℕ} (G : SimpleGraph (Fin N)) where
   active : Fin N → Prop
   degree_le_cap : ∀ v : Fin N, graphDegree G v ≤ degreeCap N
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   charge : Fin N → Fin N → ℤ
   floor : Fin N → ℤ
   fuel : Fin N → ℤ
@@ -1481,6 +1708,7 @@ noncomputable def ContactFloorFuelCertificate.toContactDualCertificate {N : ℕ}
     ContactDualCertificate G where
   active := data.active
   degree_le_cap := data.degree_le_cap
+  active_marked_ge_eight := data.active_marked_ge_eight
   priceAt := fun x => data.floor x + data.fuel x
   charge := data.charge
   local_price := data.local_price
@@ -1498,13 +1726,16 @@ theorem contact_inequality_of_floor_fuel {N : ℕ}
       (contactRhs N : ℤ) :=
   contact_inequality_of_dual_certificate G hn h4 data.toContactDualCertificate
 
-/-- Exact order-67 contact inequality from a floor/fuel certificate. -/
-theorem contact_inequality_of_floor_fuel_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 contact inequality from a floor/fuel certificate when
+`H 67 = 14`. -/
+theorem contact_inequality_of_floor_fuel_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (data : ContactFloorFuelCertificate G) :
     26 * (∑ v : Fin 67, graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G data.active v) ≤ 2856 := by
   have h := contact_inequality_of_floor_fuel G (by decide) h4 data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 /-! ### Actual graph repair/fuel incidence
 
@@ -1568,6 +1799,7 @@ obligations. -/
 structure ContactFloorFuelIncidence {N : ℕ} (G : SimpleGraph (Fin N)) where
   active : Fin N → Prop
   degree_le_cap : ∀ v : Fin N, graphDegree G v ≤ degreeCap N
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   charge : Fin N → Fin N → ℤ
   full_columns : ∀ v : Fin N, graphDegree G v = degreeCap N → graphFullColumns G v
   clean_supports : ∀ v : Fin N, graphDegree G v = degreeCap N → graphCleanSupports G v
@@ -1587,6 +1819,7 @@ noncomputable def ContactFloorFuelIncidence.toContactFloorFuelCertificate {N : �
     ContactFloorFuelCertificate G where
   active := data.active
   degree_le_cap := data.degree_le_cap
+  active_marked_ge_eight := data.active_marked_ge_eight
   charge := data.charge
   floor := graphContactFloorSum G
   fuel := graphContactFuelSum G
@@ -1607,13 +1840,16 @@ theorem contact_inequality_of_floor_fuel_incidence {N : ℕ}
       (contactRhs N : ℤ) :=
   contact_inequality_of_floor_fuel G hn h4 data.toContactFloorFuelCertificate
 
-/-- Exact order-67 contact inequality from actual graph floor/fuel incidence. -/
-theorem contact_inequality_of_floor_fuel_incidence_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 contact inequality from actual graph floor/fuel incidence
+when `H 67 = 14`. -/
+theorem contact_inequality_of_floor_fuel_incidence_at_67
+    (hH : Erdos151.H 67 = 14) (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (data : ContactFloorFuelIncidence G) :
     26 * (∑ v : Fin 67, graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G data.active v) ≤ 2856 := by
   have h := contact_inequality_of_floor_fuel_incidence G (by decide) h4 data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 end ContactDualPrice
 
@@ -1629,14 +1865,6 @@ proved for an arbitrary ambient graph. -/
 
 open scoped Classical
 open Finset
-
-/-- Support of a vertex predicate. -/
-noncomputable def graphSupport {N : ℕ} (A : Fin N → Prop) : Finset (Fin N) :=
-  Finset.univ.filter A
-
-/-- Cardinality of a vertex predicate, the parametric analogue of `count`. -/
-noncomputable def gcount {N : ℕ} (A : Fin N → Prop) : ℕ :=
-  (graphSupport A).card
 
 theorem gcount_congr {N : ℕ} {A B : Fin N → Prop} (h : ∀ x, A x ↔ B x) :
     gcount A = gcount B := by
@@ -1674,39 +1902,6 @@ theorem gcount_singleton {N : ℕ} (v : Fin N) :
   unfold gcount graphSupport
   rw [Finset.card_eq_one]
   exact ⟨v, by ext x; simp⟩
-
-theorem gcount_disjoint_le {N : ℕ} {S T U : Fin N → Prop}
-    (hS : ∀ x, S x → U x) (hT : ∀ x, T x → U x) (hd : ∀ x, S x → ¬ T x) :
-    gcount S + gcount T ≤ gcount U := by
-  unfold gcount graphSupport
-  have hsub : (Finset.univ.filter S) ∪ (Finset.univ.filter T) ⊆
-      Finset.univ.filter U := by
-    intro x hx
-    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and] at hx
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    rcases hx with h | h
-    · exact hS x h
-    · exact hT x h
-  have hdisj : Disjoint (Finset.univ.filter S) (Finset.univ.filter T) := by
-    rw [Finset.disjoint_left]
-    intro x hxS hxT
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hxS hxT
-    exact hd x hxS hxT
-  have hcard := Finset.card_le_card hsub
-  rw [Finset.card_union_of_disjoint hdisj] at hcard
-  exact hcard
-
-theorem gcount_cover_le {N : ℕ} {S T U : Fin N → Prop}
-    (h : ∀ x, U x → S x ∨ T x) :
-    gcount U ≤ gcount S + gcount T := by
-  unfold gcount graphSupport
-  have hsub : Finset.univ.filter U ⊆
-      (Finset.univ.filter S) ∪ (Finset.univ.filter T) := by
-    intro x hx
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
-    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact h x hx
-  exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
 
 theorem gcount_lt {N : ℕ} {S T : Fin N → Prop}
     (h : ∀ x, S x → T x) (v : Fin N) (hv : T v) (hs : ¬ S v) :
@@ -1802,15 +1997,6 @@ theorem graphDegree_le_of_cap {N : ℕ} {G : SimpleGraph (Fin N)} {C : ℕ}
   have h := cap (fun x => G.Adj v x) (graphSafe_neighbourhood h4 v)
   simpa [graphDegree, gcount, graphSupport] using h
 
-/-- Marked adjacency: an ambient edge lying in a triangle. -/
-def graphMarkedAdj {N : ℕ} (G : SimpleGraph (Fin N)) (u v : Fin N) : Prop :=
-  G.Adj u v ∧ ∃ w : Fin N, G.Adj w u ∧ G.Adj w v
-
-/-- Marked degree, the number of neighbours joined by a triangle. -/
-noncomputable def graphMarkedDegree {N : ℕ} (G : SimpleGraph (Fin N))
-    (v : Fin N) : ℕ :=
-  gcount (fun u : Fin N => graphMarkedAdj G v u)
-
 /-- High vertex: bare degree at least the safe-cap-derived threshold
 `highDegreeThreshold N = H N - 8`.  At `N = 67` with `H 67 = 14` this is the
 order-67 threshold `6`. -/
@@ -1843,22 +2029,6 @@ noncomputable def graphHighMarked {N : ℕ} (G : SimpleGraph (Fin N))
 /-- Total number of high vertices. -/
 noncomputable def graphHighCount {N : ℕ} (G : SimpleGraph (Fin N)) : ℕ :=
   gcount (fun x : Fin N => graphHigh G x)
-
-theorem graphDegree_split {N : ℕ} (G : SimpleGraph (Fin N)) (v : Fin N) :
-    graphMarkedDegree G v + graphBareDegree G v = graphDegree G v := by
-  apply Nat.le_antisymm
-  · apply gcount_disjoint_le
-    · intro x hx
-      exact hx.1
-    · intro x hx
-      exact hx.1
-    · intro x hx hbare
-      exact hbare.2 hx.2
-  · apply gcount_cover_le
-    intro x hx
-    by_cases hc : ∃ w : Fin N, G.Adj w v ∧ G.Adj w x
-    · exact Or.inl ⟨hx, hc⟩
-    · exact Or.inr ⟨hx, hc⟩
 
 /-- A `K₄` vertex centered at `a` with a triangle on `x,y,z`. -/
 theorem graphCliqueFour_false {N : ℕ} {G : SimpleGraph (Fin N)}
@@ -3134,6 +3304,7 @@ budget. -/
 structure GraphContactConstruction {N : ℕ} (G : SimpleGraph (Fin N)) where
   active : Fin N → Prop
   cap : graphCap G (degreeCap N)
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   charge : Fin N → Fin N → ℤ
   tightRoots : ∀ v : Fin N, graphDegree G v = degreeCap N →
     graphFullColumns G v ∧ graphCleanSupports G v
@@ -3155,6 +3326,7 @@ noncomputable def GraphContactConstruction.toContactFloorFuelIncidence {N : ℕ}
     (data : GraphContactConstruction G) : ContactFloorFuelIncidence G where
   active := data.active
   degree_le_cap := fun v => graphDegree_le_of_cap h4 data.cap v
+  active_marked_ge_eight := data.active_marked_ge_eight
   charge := data.charge
   full_columns := fun v hdeg => (data.tightRoots v hdeg).1
   clean_supports := fun v hdeg => (data.tightRoots v hdeg).2
@@ -3173,13 +3345,16 @@ theorem contact_inequality_of_construction {N : ℕ} (G : SimpleGraph (Fin N))
   contact_inequality_of_floor_fuel_incidence G hn h4
     (data.toContactFloorFuelIncidence h4)
 
-/-- Exact order-67 contact inequality from an ambient graph construction datum. -/
-theorem contact_inequality_of_construction_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 contact inequality from an ambient graph construction datum
+when `H 67 = 14`. -/
+theorem contact_inequality_of_construction_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (data : GraphContactConstruction G) :
     26 * (∑ v : Fin 67, graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G data.active v) ≤ 2856 := by
   have h := contact_inequality_of_construction G (by decide) h4 data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 /-! ### Residual discharge package for `GraphContactConstruction`
 
@@ -3290,6 +3465,7 @@ inequalities in `ExcessDebt34` and the contact bounds of `ContactBounds` /
 `HistoricContacts`. -/
 structure GraphLocalPriceResidual {N : ℕ} (G : SimpleGraph (Fin N))
     (active : Fin N → Prop) (charge : Fin N → Fin N → ℤ) : Prop where
+  active_marked_ge_eight : ∀ v : Fin N, active v → 8 ≤ graphMarkedDegree G v
   local_price : ∀ x : Fin N,
     (contactCoeffX N : ℤ) * graphPureExcess G active x +
         (contactCoeffD N : ℤ) * graphContactDebtAt G active x ≤
@@ -3300,14 +3476,14 @@ structure GraphLocalPriceResidual {N : ℕ} (G : SimpleGraph (Fin N))
 theorem GraphLocalPriceResidual.ofIncidence {N : ℕ} {G : SimpleGraph (Fin N)}
     (data : ContactFloorFuelIncidence G) :
     GraphLocalPriceResidual G data.active data.charge :=
-  ⟨data.local_price⟩
+  ⟨data.active_marked_ge_eight, data.local_price⟩
 
 /-- Local price rows for the actual floor/fuel sums follow from a floor/fuel
 certificate using smaller floor and fuel bounds. -/
 theorem GraphLocalPriceResidual.ofFloorFuelCertificate {N : ℕ} {G : SimpleGraph (Fin N)}
     (data : ContactFloorFuelCertificate G) :
     GraphLocalPriceResidual G data.active data.charge := by
-  refine ⟨fun x => ?_⟩
+  refine ⟨data.active_marked_ge_eight, fun x => ?_⟩
   have hsum : data.floor x + data.fuel x ≤
       graphContactFloorSum G x + graphContactFuelSum G x :=
     add_le_add (data.floor_le_contactFloorSum x) (data.fuel_le_contactFuelSum x)
@@ -3320,7 +3496,7 @@ theorem GraphLocalPriceResidual.ofDualCertificate {N : ℕ} {G : SimpleGraph (Fi
     (hprice : ∀ x : Fin N,
       cert.priceAt x ≤ graphContactFloorSum G x + graphContactFuelSum G x) :
     GraphLocalPriceResidual G cert.active cert.charge := by
-  refine ⟨fun x => ?_⟩
+  refine ⟨cert.active_marked_ge_eight, fun x => ?_⟩
   linarith [cert.local_price x, hprice x]
 
 /-- Pair-charge antisymmetry, the parametric form of the `CapPrice34` pair
@@ -3407,6 +3583,7 @@ noncomputable def GraphContactResiduals.toConstruction {N : ℕ} {G : SimpleGrap
     (data : GraphContactResiduals G) : GraphContactConstruction G where
   active := data.active
   cap := data.cap.cap
+  active_marked_ge_eight := data.localPrice.active_marked_ge_eight
   charge := data.charge
   tightRoots := fun v hdeg => data.tightRoots.tightRoots (v := v) hdeg
   local_price := data.localPrice.local_price
@@ -3422,7 +3599,7 @@ noncomputable def GraphContactConstruction.toResiduals {N : ℕ} {G : SimpleGrap
   tightRoots :=
     ⟨fun v hdeg => (data.tightRoots v hdeg).1,
       fun v hdeg => (data.tightRoots v hdeg).2⟩
-  localPrice := ⟨data.local_price⟩
+  localPrice := ⟨data.active_marked_ge_eight, data.local_price⟩
   chargeAntisym := ⟨data.charge_antisymm⟩
   budget := ⟨data.total_budget⟩
 
@@ -3486,13 +3663,16 @@ theorem contact_inequality_of_residuals {N : ℕ} (G : SimpleGraph (Fin N))
       (contactRhs N : ℤ) :=
   contact_inequality_of_construction G hn h4 data.toConstruction
 
-/-- Exact order-67 contact inequality from the separated residuals. -/
-theorem contact_inequality_of_residuals_at_67 (G : SimpleGraph (Fin 67))
+/-- Exact order-67 contact inequality from the separated residuals when
+`H 67 = 14`. -/
+theorem contact_inequality_of_residuals_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4) (data : GraphContactResiduals G) :
     26 * (∑ v : Fin 67, graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G data.active v) ≤ 2856 := by
   have h := contact_inequality_of_residuals G (by decide) h4 data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
 /-- Contact inequality from a safe-set cap and actual graph floor/fuel
 incidence. -/
@@ -3508,36 +3688,43 @@ theorem contact_inequality_of_cap_incidence {N : ℕ} (G : SimpleGraph (Fin N))
     (GraphContactConstruction.ofIncidence cap data)
 
 /-- Exact order-67 contact inequality from a safe-set cap and actual graph
-floor/fuel incidence. -/
-theorem contact_inequality_of_cap_incidence_at_67 (G : SimpleGraph (Fin 67))
+floor/fuel incidence when `H 67 = 14`. -/
+theorem contact_inequality_of_cap_incidence_at_67 (hH : Erdos151.H 67 = 14)
+    (G : SimpleGraph (Fin 67))
     (h4 : G.CliqueFree 4)
     (cap : GraphSafeSetCapResidual G) (data : ContactFloorFuelIncidence G) :
     26 * (∑ v : Fin 67, graphPureExcess G data.active v) +
       17 * (∑ v : Fin 67, graphContactDebtAt G data.active v) ≤ 2856 := by
   have h := contact_inequality_of_cap_incidence G (by decide) h4 cap data
-  simpa [contactCoeffX, contactCoeffD, contactRhs] using h
+  have hC := safeSetCap_at_67 hH
+  simpa [contactCoeffX, contactCoeffD, contactRhs, hC] using h
 
-/-- Exact order-67 degree cap value. -/
-theorem degreeCap_at_67 : degreeCap 67 = 13 := by decide
+/-- Exact order-67 degree cap value when `H 67 = 14`. -/
+theorem degreeCap_at_67 (hH : Erdos151.H 67 = 14) :
+    degreeCap 67 = 13 := by
+  simpa [degreeCap] using safeSetCap_at_67 hH
 
 /-- Exact order-67 consequence of the safe-set cap residual. -/
-theorem GraphSafeSetCapResidual.degree_le_at_67 {G : SimpleGraph (Fin 67)}
+theorem GraphSafeSetCapResidual.degree_le_at_67 (hH : Erdos151.H 67 = 14)
+    {G : SimpleGraph (Fin 67)}
     (h4 : G.CliqueFree 4) (data : GraphSafeSetCapResidual G) (v : Fin 67) :
     graphDegree G v ≤ 13 := by
   have h := data.degree_le h4 v
-  simpa [degreeCap_at_67] using h
+  simpa [degreeCap_at_67 hH] using h
 
 /-- Exact order-67 form of the safe-set cap field. -/
-theorem GraphContactConstruction.cap_at_67 {G : SimpleGraph (Fin 67)}
+theorem GraphContactConstruction.cap_at_67 (hH : Erdos151.H 67 = 14)
+    {G : SimpleGraph (Fin 67)}
     (data : GraphContactConstruction G) : graphCap G 13 := by
-  simpa [degreeCap_at_67] using data.cap
+  simpa [degreeCap_at_67 hH] using data.cap
 
 /-- Exact order-67 tight-root output at a degree-thirteen root. -/
-theorem GraphContactConstruction.tightRoots_at_67 {G : SimpleGraph (Fin 67)}
+theorem GraphContactConstruction.tightRoots_at_67 (hH : Erdos151.H 67 = 14)
+    {G : SimpleGraph (Fin 67)}
     (data : GraphContactConstruction G) {v : Fin 67}
     (hdeg : graphDegree G v = 13) :
     graphFullColumns G v ∧ graphCleanSupports G v :=
-  data.tightRoots v (by simpa [degreeCap_at_67] using hdeg)
+  data.tightRoots v (by simpa [degreeCap_at_67 hH] using hdeg)
 
 end PriceConstructionTheory
 

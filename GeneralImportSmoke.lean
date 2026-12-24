@@ -1,4 +1,5 @@
 import GeneralN
+import GeneralNoObstruction
 import GeneralRecurrence
 import GeneralAllowance
 import GeneralContactEstimates
@@ -9,15 +10,13 @@ import GeneralLocal
 import GeneralLocal28
 import GeneralHypothesisEquivalence67
 
-/-! Import smoke test for the general layer after the price/construction,
-lower-facts, structured local, late-region, and local-density passes,
-including the `GeneralLower.Lower n`, `GeneralLocal.Local n`, and
-`GeneralLocal28.Local28 n` interfaces, together with the discharged
-`GeneralLocal.exc_le`, `GeneralLocal.pathFloor`, and
-`GeneralLocal.densityFloors` sub-obligations. -/
+/-! Import smoke test for the general layer after the parametric reduction,
+derived `NoObstruction n`, structured lower/late-region extensions, and exact
+`N = 67` core-bound specializations. -/
 
 open Erdos151.GeneralLower
 open Erdos151.GeneralContactEstimates
+open Classical
 
 example {n : Nat} {G : SimpleGraph (Fin n)} {P : FactsParams n}
     (a : Local P) (b : Bad G) (fl : OrderFloor G P.orderFloor) :
@@ -185,3 +184,93 @@ example {G Q : SimpleGraph (Fin 67)}
 example : Erdos151.GeneralLocal.Obligations 67 =
     Erdos151.GeneralLower.Local Erdos151.GeneralLower.factsParams67 :=
   Erdos151.GeneralLocal.obligations_at_67
+
+/- ### Cap-corrected debt, width incidence, and crossing-mark smoke tests -/
+
+example (N : Nat) : contactCoeffD N = safeSetCap N + 4 :=
+  contactCoeffD_eq_safeSetCap_add_four N
+
+example (N : Nat) : degreeCap N = safeSetCap N := rfl
+
+example (hH : Erdos151.H 67 = 14) (G : SimpleGraph (Fin 67))
+    (active : Fin 67 → Prop) :
+    graphDebt G active =
+      5 * activeCount 67 active -
+        ∑ v : Fin 67, if active v then (graphBareDegree G v : ℤ) else 0 :=
+  graphDebt_at_67 hH G active
+
+example (hH : Erdos151.H 67 = 14) (G : SimpleGraph (Fin 67))
+    (active : Fin 67 → Prop) (v : Fin 67) :
+    graphContactDebtAt G active v =
+      if active v then 5 - (graphBareDegree G v : ℤ) else 0 :=
+  graphContactDebtAt_at_67 hH G active v
+
+example (N : Nat) (G : SimpleGraph (Fin N)) (active : Fin N → Prop) :
+    graphMarkedExcess G active =
+      graphInducedExcess G active + graphCrossingMarks G active :=
+  graphMarkedExcess_eq_induced_add_crossing G active
+
+example (hH : Erdos151.H 67 = 14) (G : SimpleGraph (Fin 67))
+    (h4 : G.CliqueFree 4) (active : Fin 67 → Prop) :
+    graphWidth G + 2 * graphDebt G active ≤
+      1206 + graphInducedExcess G active + graphCrossingMarks G active +
+        2 * (∑ v : Fin 67, graphPureExcess G active v) :=
+  graph_width_contact_inequality_induced_at_67 hH G h4 active
+
+example {n : Nat} (inputs : Erdos151.General.Inputs n) :
+    Erdos151.General.NoObstruction n :=
+  inputs.noObstruction
+
+example {n : Nat} (inputs : Erdos151.General.Inputs n) :
+    Erdos151.General.NoObstruction n :=
+  Erdos151.GeneralIntegration.noObstruction n inputs
+
+example {n : Nat}
+    (locData : Erdos151.GeneralLocal.Local n)
+    (lower : Erdos151.GeneralLower.Lower n)
+    (local28 : Erdos151.GeneralLocal28.Local28 n) :
+    Erdos151.General.NoObstruction n :=
+  Erdos151.GeneralNoObstruction.coreReduced n locData lower local28
+
+example {n : Nat} (G : SimpleGraph (Fin n)) (h4 : G.CliqueFree 4)
+    (cap : Erdos151.GeneralContactEstimates.graphCap G
+      (Erdos151.GeneralContactEstimates.safeSetCap n))
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ F : SimpleGraph (Fin n),
+      Erdos151.GeneralNoObstruction.ReductionOutput G F :=
+  Erdos151.GeneralNoObstruction.reduction_exists G h4 cap bad
+
+example (hH : Erdos151.H 67 = 14) :
+    Erdos151.GeneralContactEstimates.highCountThreshold 67 - 8 = 25 ∧
+      Erdos151.GeneralContactEstimates.highCountThreshold 67 + 6 = 39 ∧
+      (Erdos151.GeneralLower.defaultParams 67).orderFloor + 1 = 28 :=
+  Erdos151.GeneralSpecialization67.core_bounds_at_67 hH
+
+example (options : Erdos151.General.Inputs 67) :
+    Erdos151.General.NoObstruction 67 :=
+  Erdos151.GeneralSpecialization67.noObstruction67 options
+
+example {n : Nat} {P : Erdos151.GeneralLower.FactsParams n}
+    {G : SimpleGraph (Fin n)} {r : Fin n → Nat}
+    {L : Erdos151.GeneralLower.Links G r}
+    (sd : Erdos151.GeneralLower.StageData (P := P) L) (hn : 67 ≤ n) :
+    (Erdos151.GeneralContactEstimates.contactCoeffX n : ℤ) *
+        (∑ v : Fin n,
+          Erdos151.GeneralContactEstimates.graphPureExcess G sd.contact.active v) +
+      (Erdos151.GeneralContactEstimates.contactCoeffD n : ℤ) *
+        (∑ v : Fin n,
+          Erdos151.GeneralContactEstimates.graphContactDebtAt G sd.contact.active v) ≤
+      (Erdos151.GeneralContactEstimates.contactRhs n : ℤ) :=
+  Erdos151.GeneralNoObstruction.core_stage_contact_estimate sd hn
+
+example (hH : Erdos151.H 67 = 14) (X D : ℤ) :
+    ((contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
+        (contactRhs 67 : ℤ)) ↔
+      (26 * X + 17 * D ≤ 2856) :=
+  contact_inequality_reduces hH X D
+
+example (hH : Erdos151.H 67 = 14) (X D : ℤ)
+    (h : 26 * X + 17 * D ≤ 2856) :
+    (contactCoeffX 67 : ℤ) * X + (contactCoeffD 67 : ℤ) * D ≤
+      (contactRhs 67 : ℤ) :=
+  contact_inequality_at_67 hH X D h

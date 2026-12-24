@@ -1,5 +1,6 @@
 import Order67Reduction
 import GeneralColourability
+import GeneralNoObstruction
 import GeneralLower
 import GeneralLocal
 import GeneralLocal28
@@ -51,10 +52,6 @@ structure Inputs (n : ℕ) where
   `Erdos151.GeneralContactEstimates.highDegreeThreshold n = H n - 8`.
   This is kept as a hypothesis of the input bundle, not as a global axiom. -/
   highCount : Prop
-  /-- Capped noncolourable exclusion hypothesis, parametrically mirroring
-  `Threshold.NoObstruction`.  This is the remaining open graph-exclusion
-  obligation; it is carried explicitly rather than postulated globally. -/
-  exclusion : NoObstruction n
 
 /-- Project the generalized local-density and comparison obligations carried
 by the structured `local` field of `Inputs n`. -/
@@ -73,14 +70,21 @@ ambient order range `67 ≤ n`. -/
 theorem Inputs.lower_hn {n : ℕ} (inputs : Inputs n) : 67 ≤ n :=
   inputs.lower.hn
 
+/-- The capped noncolourable exclusion is derived from the structured
+`local`, `lower`, and `local28` fields through the parametric reduction and
+core-reduction theorem in `GeneralNoObstruction.lean`. -/
+theorem Inputs.noObstruction {n : ℕ} (inputs : Inputs n) : NoObstruction n :=
+  Erdos151.GeneralNoObstruction.coreReduced n inputs.«local» inputs.lower
+    inputs.local28
+
 /-- Conditional general theorem.
 
 The colourability-to-safe-set bridge, cap equivalence, and exclusion interface
 are proved in `GeneralColourability.lean`.  The structured `inputs.local`,
 `inputs.lower`, and `inputs.local28` hypotheses are consumed through their
 projections `Inputs.local_obligations`, `Inputs.lower_hn`, and
-`Inputs.local28_obligations`; the exclusion obligation remains explicit in
-`inputs.exclusion`. -/
+`Inputs.local28_obligations`; the exclusion obligation is derived from them by
+`Inputs.noObstruction`. -/
 theorem general
     (n : ℕ)
     (inputs : Inputs n)
@@ -109,6 +113,6 @@ theorem general
       omega
     have capped : GeneralCapped G := ⟨hpos, hcap⟩
     have bad : ¬ Colourable G := not_colourable_of_cap hpos hcap
-    exact (inputs.exclusion G h4 capped bad).elim
+    exact (inputs.noObstruction G h4 capped bad).elim
 
 end Erdos151.General
