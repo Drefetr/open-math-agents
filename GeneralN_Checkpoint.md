@@ -3376,3 +3376,69 @@ Actual builds of `GeneralHypothesisEquivalence67` and
 `-j1 -M3072`. The 3.5 GiB external private-memory guard stopped
 both before build diagnostics, at samples of 3.57 and 3.64 GiB.
 Full project integration remains unverified.
+
+## Order-85 support at most 45 and the coupled payment
+
+At k <= 15 the old budgets still apply. At k=16,
+`order85_depth17_excluded` and
+`comparison14_68_of_inactive_bare_margin` now allow support 45.
+The same debt scan guarantees a reserve at most 10 and at least
+51 + 9I surviving inactive bare incidences, giving 302 edges on
+both sides without singleton loss.
+
+At k=17, `order85_depth18_excluded40` uses the ordinary least-slack
+payment and its envelope P >= 846 - 2D. Given the initial floor
+287, the contact inequality implies D <= 218, D-E <= 18, and
+V <= 18 for V = 2(Y-X) + L. The mixed line from
+`comparison14_67_feedback40` gives
+67e >= 18693 + 11S - 94I. The certificate uses both I=40 and I=41
+and reuses the same width and payment between the two feedback
+steps. The envelope scan has 6,366 feasible rows and minimum
+final margin 1.
+
+For k=18 the first 18 deletions are saturated. The new
+`PaidDeletion.Walk.saturated_gap_erase` identifies the gap update
+as g' = g + C - 2s - b on a singleton step, with b counted in
+the original inactive set. The partition into original inactive
+and surviving live vertices follows from saturation and the walk
+cardinalities. `PaidDeletion.inactiveBareLoss_erase` charges b to
+the actual increase in lost inactive bare incidences. The
+`LeastSlackWalk.coupled_prefix` and `coupled_payment` lemmas use
+a checked potential for 11p - 6B + 22z. Only the nonterminal
+prefix needs singleton loss.
+
+The order-66 certificate uses a bottom-up lower table rounded
+up to even gaps. Each transition and row monotonicity is checked;
+rounding weakens the potential while reducing the table size.
+The two comparison sides use `comparison14_66_mixed40`, giving
+66e >= 14742 + 9S. The arithmetic filter uses the earlier
+saturated payment, confines D to 162..188, T to 18..32, and
+retains 470 rows. Each retained row has g <= 14 and the coupled
+margin is at least 134 in the rounded check. The independent
+Python replay regenerates the potential table and checks the
+numerical margins. No new Ramsey seed is used.
+
+`PaidDeletion.reduced85_high_count_40` joins the depth cases and
+conditionally bounds the order-85 high count by 39 under the same
+cap, witness, contact and comparison inputs. The pinned narrow
+Lean extraction passed. The axiom audit for the new recurrence,
+loss identity, prefix and terminal bounds, and final exclusion
+reported only `propext`, `Classical.choice` and `Quot.sound`.
+The original 2,376-case order-67 arithmetic replay passed.
+No executable `sorry`, `admit` or `native_decide` was added.
+The legacy order-67 sources are unchanged.
+
+The earlier independent price and bare-loss bounds did not close
+the final depth. The new proof uses the same inactive contacts
+in the exact gap update and in the loss charge. During checking,
+the final width inequality initially treated the two definitions
+of the root gap as separate arithmetic terms; the final proof
+uses one common expression.
+
+Actual serial builds of `GeneralLower`,
+`GeneralHypothesisEquivalence67` and `GeneralImportSmoke` used
+the pinned executable with `-j1 -M3072`. The 3.5 GiB external
+private-memory guard stopped them before build diagnostics, with
+samples of 3.54, 3.76 and 3.58 GiB respectively. The narrow
+extraction checks the linked proof using a reduced import
+interface; full project integration remains unverified.

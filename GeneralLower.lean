@@ -3192,6 +3192,240 @@ theorem Walk.inactive_bare_budget {n j : ℕ} {G : SimpleGraph (Fin n)}
       dsimp only [I] at prev loss ⊢
       omega
 
+/-- Bare incidences lost from the original inactive vertices. -/
+noncomputable def inactiveBareLoss {n : Nat} (G : SimpleGraph (Fin n))
+    (P : Finset (Fin n)) : Int :=
+  (∑ v ∈ inactiveVertices G, (graphBareDegree G v : Int)) -
+    ∑ v ∈ inactiveVertices G, into (bare G) P v
+
+private theorem bare_into_erase {n : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {x : Fin n} (hx : x ∈ P) (v : Fin n) :
+    into (bare G) P v = into (bare G) (P.erase x) v + incidence (bare G) x v := by
+  have sym : incidence (bare G) v x = incidence (bare G) x v := by
+    simp only [incidence, (bare G).adj_comm v x]
+  rw [← sym]
+  exact (Finset.sum_erase_add P _ hx).symm
+
+theorem inactiveBareLoss_erase {n : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {x : Fin n} (hx : x ∈ P) :
+    inactiveBareLoss G (P.erase x) =
+      inactiveBareLoss G P + into (bare G) (inactiveVertices G) x := by
+  have row : (∑ v ∈ inactiveVertices G, into (bare G) P v) =
+      (∑ v ∈ inactiveVertices G, into (bare G) (P.erase x) v) +
+        (∑ v ∈ inactiveVertices G, incidence (bare G) x v) := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun v _ => bare_into_erase (G := G) hx v
+  unfold inactiveBareLoss
+  change _ = _ + ∑ v ∈ inactiveVertices G, incidence (bare G) x v
+  rw [row]
+  ring
+
+private theorem Walk.saturated_partition {n j : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a} (w : Walk G j P p a) (h4 : G.CliqueFree 4)
+    (sat : (liveSet G P).card+j = (liveSet G Finset.univ).card) :
+    Disjoint (liveSet G P) (inactiveVertices G) ∧
+      liveSet G P ∪ inactiveVertices G = P := by
+  classical
+  have dis : Disjoint (liveSet G P) (inactiveVertices G) := by
+    apply Finset.disjoint_left.mpr
+    intro v hv hi
+    have act : active G v := by
+      obtain ⟨Q,wQ,_,hit⟩ := (Finset.mem_filter.mp hv).2
+      exact ⟨Q,wQ,hit⟩
+    have off : ¬ active G v := by
+      simpa [inactiveVertices, graphSupport] using hi
+    exact off act
+  have cardRoot : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1 <;> ext v <;> simp [liveSet_univ]
+  have hcard := (accounting w).1
+  have inactive := inactiveVertices_card G
+  refine ⟨dis, Finset.eq_of_subset_of_card_le ?_ ?_⟩
+  · exact Finset.union_subset (Finset.filter_subset _ _) (w.inactive_bare_budget h4).1
+  · rw [Finset.card_union_of_disjoint dis]
+    omega
+
+/-- Inactive bare contacts reduce the next debt gap by exactly their
+incidence count on every nonterminal step of a saturated prefix. -/
+theorem Walk.saturated_gap_erase {n j : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a x} (w : Walk G j P p a) (h4 : G.CliqueFree 4)
+    (hx : Live G P x)
+    (sat : (liveSet G P).card+j = (liveSet G Finset.univ).card)
+    (card : (liveSet G (P.erase x)).card+1 = (liveSet G P).card) :
+    liveDebt G (P.erase x)-energy G (P.erase x) =
+      liveDebt G P-energy G P + (safeSetCap n : Int) -
+        2*slackAt G P x - into (bare G) (inactiveVertices G) x := by
+  classical
+  let U := liveSet G P
+  let N := inactiveVertices G
+  let d (v : Fin n) := (safeSetCap n : Int)-8-into (bare G) P v
+  obtain ⟨dis, partition⟩ := w.saturated_partition h4 sat
+  have xmem : x ∈ U := Finset.mem_filter.mpr ⟨hx.mem,hx⟩
+  have split : into (bare G) P x =
+      into (bare G) U x + into (bare G) N x := by
+    change U ∪ N = P at partition
+    change Disjoint U N at dis
+    unfold into
+    rw [← partition, Finset.sum_union dis]
+  have row (v : Fin n) :
+      (safeSetCap n : Int)-8-into (bare G) (P.erase x) v =
+      d v + incidence (bare G) x v := by
+    have h := bare_into_erase (G := G) hx.mem v
+    dsimp [d]
+    omega
+  have debt : liveDebt G (P.erase x) =
+      liveDebt G P - d x + into (bare G) U x := by
+    unfold liveDebt
+    rw [liveSet_erase_of_card_eq hx card]
+    change (∑ v ∈ U.erase x, ((safeSetCap n : Int)-8-into (bare G) (P.erase x) v)) =
+      (∑ v ∈ U, d v) - d x + into (bare G) U x
+    simp_rw [row]
+    rw [Finset.sum_add_distrib]
+    have rem := Finset.sum_erase_add U d xmem
+    have inc := Finset.sum_erase_add U (incidence (bare G) x) xmem
+    have zero : incidence (bare G) x x = 0 := by simp [incidence]
+    rw [zero, add_zero] at inc
+    change _ = into (bare G) U x at inc
+    omega
+  have drop := energy_erase_singleton hx card
+  unfold slackAt extraAt at *
+  dsimp only [U,N,d] at *
+  omega
+
+private theorem leastSlack_at_most {n : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {x : Fin n} {q : Nat} (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (qPos : 0 < q) (room : q ≤ (liveSet G P).card)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y) :
+    slackAt G P x ≤ (liveDebt G P-energy G P)/(q : Int) := by
+  have sum : (∑ _ ∈ liveSet G P, slackAt G P x) ≤
+      ∑ y ∈ liveSet G P, slackAt G P y := Finset.sum_le_sum fun y hy => least y hy
+  have avg : ((liveSet G P).card : Int) * slackAt G P x ≤ liveDebt G P-energy G P := by
+    simpa [slack_sum, nsmul_eq_mul] using sum
+  apply (Int.le_ediv_iff_mul_le (by omega)).mpr
+  rw [Int.mul_comm]
+  exact (Int.mul_le_mul_of_nonneg_right (by omega) (slack_nonneg h4 cap x)).trans avg
+
+/-- A potential checked against the allowed slack and inactive-contact
+transitions bounds the coupled payment on a saturated prefix. -/
+theorem LeastSlackWalk.coupled_prefix {n j q K : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a} (w : LeastSlackWalk G j P p a)
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
+    (qPos : 0 < q) (limit : Int) (R : Nat → Int → Int)
+    (transition : ∀ k g s b, k < K → 0 ≤ g → g ≤ limit+14*((K-(k+1) : Nat) : Int) →
+      0 ≤ s → s ≤ g/((q+(k+1) : Nat) : Int) → 0 ≤ b → s+b ≤ 6 →
+      R (k+1) g ≤ 440-44*s-6*b+R k (g+14-2*s-b))
+    (initial : graphDebt G (active G)-exc (J G) ≤ limit)
+    (sat : (liveSet G P).card+j = (liveSet G Finset.univ).card)
+    {k : Nat} (depth : j+k = K) (room : q+k ≤ (liveSet G P).card) :
+    liveDebt G P-energy G P ≤ limit+14*(j : Int) ∧
+    R K (graphDebt G (active G)-exc (J G)) ≤
+      11*p-6*inactiveBareLoss G P+11*(exc (J G)-energy G P-8*(j : Int))+
+        R k (liveDebt G P-energy G P) := by
+  induction w generalizing k with
+  | root =>
+      have loss : inactiveBareLoss G Finset.univ = 0 := by
+        have eq (v : Fin n) : into (bare G) Finset.univ v = (graphBareDegree G v : Int) := by
+          rw [into_card]
+          rfl
+        simp [inactiveBareLoss, eq]
+      simp [energy_root, liveDebt_root, loss, show k=K by omega, initial]
+  | @step j P p a x prev hx least ih =>
+      have shrink := liveSet_card_step hx
+      have before := prev.walk.live_depth_bound
+      have hs : (liveSet G P).card+j = (liveSet G Finset.univ).card := by omega
+      have card : (liveSet G (P.erase x)).card+1 = (liveSet G P).card := by omega
+      obtain ⟨oldGap, oldPay⟩ := ih hs (k := k+1) (by omega) (by omega)
+      let g := liveDebt G P-energy G P
+      let s := slackAt G P x
+      let b := into (bare G) (inactiveVertices G) x
+      have s0 : 0 ≤ s := slack_nonneg h4 cap x
+      have b0 : 0 ≤ b := into_nonneg _ _ _
+      have e0 : 0 ≤ extraAt G P x := live_weight_nonneg h4 (Finset.mem_filter.mpr ⟨hx.mem,hx⟩)
+      have picked : s ≤ g/((q+(k+1) : Nat) : Int) :=
+        leastSlack_at_most h4 cap (by omega) (by omega) least
+      have g0 : 0 ≤ g := by
+        have h := (Int.le_ediv_iff_mul_le (by omega : 0 < ((q+(k+1) : Nat) : Int))).mp (s0.trans picked)
+        omega
+      have bP : b ≤ into (bare G) P x :=
+        into_mono _ (prev.walk.inactive_bare_budget h4).1 _
+      have sumb : s+b ≤ 6 := by
+        dsimp [s]
+        unfold slackAt extraAt at *
+        rw [cap14]
+        omega
+      have gap := prev.walk.saturated_gap_erase h4 hx hs card
+      rw [cap14] at gap
+      change liveDebt G (P.erase x)-energy G (P.erase x) = g+14-2*s-b at gap
+      have leG : g ≤ limit+14*((K-(k+1) : Nat) : Int) := by
+        rw [show K-(k+1)=j by omega]
+        exact oldGap
+      have price := transition k g s b (by omega) g0 leG s0 picked b0 sumb
+      have drop := energy_erase_singleton hx card
+      have loss := inactiveBareLoss_erase (G := G) hx.mem
+      have pay := payAt_eq_slack (G := G) (P := P) x
+      rw [cap14] at pay
+      change payAt G P x = 40-4*s-2*extraAt G P x at pay
+      change inactiveBareLoss G (P.erase x) = inactiveBareLoss G P+b at loss
+      refine ⟨by omega, ?_⟩
+      rw [gap]
+      change R K (graphDebt G (active G)-exc (J G)) ≤ _ at oldPay
+      change R (k+1) g ≤ _ at price
+      change R K (graphDebt G (active G)-exc (J G)) ≤
+        11*(p+payAt G P x)-6*inactiveBareLoss G (P.erase x)+
+          11*(exc (J G)-energy G (P.erase x)-8*((j+1 : Nat) : Int))+
+          R k (g+14-2*s-b)
+      change R K (graphDebt G (active G)-exc (J G)) ≤
+        11*p-6*inactiveBareLoss G P+11*(exc (J G)-energy G P-8*(j : Int))+R (k+1) g at oldPay
+      omega
+
+/-- Include the final deletion, where the retained energy need not
+drop by the singleton formula. The minimum-slack bound controls the
+remaining contribution without making a singleton assumption there. -/
+theorem LeastSlackWalk.coupled_payment {n K q : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a x} (w : LeastSlackWalk G K P p a)
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
+    (qPos : 0 < q) (limit : Int) (R : Nat → Int → Int)
+    (transition : ∀ k g s b, k < K → 0 ≤ g → g ≤ limit+14*((K-(k+1) : Nat) : Int) →
+      0 ≤ s → s ≤ g/((q+(k+1) : Nat) : Int) → 0 ≤ b → s+b ≤ 6 →
+      R (k+1) g ≤ 440-44*s-6*b+R k (g+14-2*s-b))
+    (base : ∀ g, 0 ≤ g → g ≤ limit+14*(K : Int) →
+      R 0 g ≤ 308-22*min 6 (g/(q : Int)))
+    (initial : graphDebt G (active G)-exc (J G) ≤ limit)
+    (sat : (liveSet G P).card+K = (liveSet G Finset.univ).card)
+    (room : q ≤ (liveSet G P).card) (hx : Live G P x)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y) :
+    R K (graphDebt G (active G)-exc (J G)) ≤
+      11*(p+payAt G P x)-6*inactiveBareLoss G (P.erase x)+
+        11*(exc (J G)-energy G P-8*(K : Int)) := by
+  obtain ⟨bound, prefixPay⟩ := w.coupled_prefix h4 cap cap14 qPos limit R transition
+    initial sat (k := 0) (by omega) (by omega)
+  let g := liveDebt G P-energy G P
+  let s := slackAt G P x
+  let b := into (bare G) (inactiveVertices G) x
+  have s0 : 0 ≤ s := slack_nonneg h4 cap x
+  have picked : s ≤ g/(q : Int) := leastSlack_at_most h4 cap qPos room least
+  have nonneg : 0 ≤ g := by
+    have h := (Int.le_ediv_iff_mul_le (by omega : 0 < (q : Int))).mp (s0.trans picked)
+    omega
+  have b0 : 0 ≤ b := into_nonneg _ _ _
+  have e0 : 0 ≤ extraAt G P x := live_weight_nonneg h4 (Finset.mem_filter.mpr ⟨hx.mem,hx⟩)
+  have bP : b ≤ into (bare G) P x := into_mono _ (w.walk.inactive_bare_budget h4).1 _
+  have sum : s+extraAt G P x+b ≤ 6 := by
+    dsimp [s]
+    unfold slackAt extraAt
+    rw [cap14]
+    omega
+  have choice : s ≤ min 6 (g/(q : Int)) := le_min (by omega) picked
+  have last := base g nonneg bound
+  have pay := payAt_eq_slack (G := G) (P := P) x
+  rw [cap14] at pay
+  change payAt G P x = 40-4*s-2*extraAt G P x at pay
+  have loss := inactiveBareLoss_erase (G := G) hx.mem
+  change inactiveBareLoss G (P.erase x) = inactiveBareLoss G P+b at loss
+  change _ ≤ 11*p-6*inactiveBareLoss G P+
+    11*(exc (J G)-energy G P-8*(K : Int))+ R 0 g at prefixPay
+  omega
+
 /-- Initial inactive bare degree follows from the exact width slack
 and the pure excess above the inactive degree threshold. -/
 theorem inactive_bare_degree_bound {n : ℕ} (G : SimpleGraph (Fin n)) :

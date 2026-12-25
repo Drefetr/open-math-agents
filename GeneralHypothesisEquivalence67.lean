@@ -798,7 +798,7 @@ private theorem comparison14_68_of_inactive_bare_margin
     (cap : graphCap G (safeSetCap 85)) (cap14 : safeSetCap 85 = 14)
     (size : P.card = 68) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     (sub : inactiveVertices G ⊆ P)
-    (bareSum : 52 + 9 * ((inactiveVertices G).card : Int) ≤
+    (bareSum : 51 + 9 * ((inactiveVertices G).card : Int) ≤
       ∑ v ∈ inactiveVertices G, into (bare G) P v)
     (b : Bool) : 302 ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
   let F := side (untrimmed good) b
@@ -811,8 +811,8 @@ private theorem comparison14_68_of_inactive_bare_margin
       (t := Finset.univ.filter (F.Adj v)) fun y hy => by
         obtain ⟨hyP, edge⟩ := Finset.mem_filter.mp hy
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl edge, sub hv, hyP⟩)
-  have weighted : (156 : Int) ≤ ∑ v ∈ P, bonus v := by
-    have degSum : 52 + 9 * (I.card : Int) ≤ ∑ v ∈ I, (graphDegree F v : Int) :=
+  have weighted : (153 : Int) ≤ ∑ v ∈ P, bonus v := by
+    have degSum : 51 + 9 * (I.card : Int) ≤ ∑ v ∈ I, (graphDegree F v : Int) :=
       bareSum.trans (Finset.sum_le_sum fun v hv => degree v hv)
     unfold bonus
     rw [← Finset.sum_filter]
@@ -1033,7 +1033,7 @@ private def check85Order68 (d g : Int) : Bool :=
   let u := width85 d (d-g) (pure85 d)
   let reserve := u-1196-(808-2*d)
   decide (146 ≤ d-g → 0 ≤ reserve →
-    reserve ≤ 10 ∧ u-1468 ≤ 4*(41+pure85 d-g-reserve-52)+3)
+    reserve ≤ 10 ∧ u-1468 ≤ 4*(40+pure85 d-g-reserve-51)+3)
 
 set_option maxRecDepth 4096 in
 private theorem check85Order68_scan :
@@ -1045,7 +1045,7 @@ private theorem check85Order68_valid {d g : Int} (dl : 146 ≤ d) (dh : d ≤ 18
     (r : 0 ≤ width85 d (d-g) (pure85 d)-1196-(808-2*d)) :
     let u := width85 d (d-g) (pure85 d)
     let reserve := u-1196-(808-2*d)
-    reserve ≤ 10 ∧ u-1468 ≤ 4*(41+pure85 d-g-reserve-52)+3 := by
+    reserve ≤ 10 ∧ u-1468 ≤ 4*(40+pure85 d-g-reserve-51)+3 := by
   let i := (d-146).toNat
   let j := g.toNat
   have hi : i ∈ List.range 38 := List.mem_range.mpr (by dsimp [i]; omega)
@@ -1056,7 +1056,7 @@ private theorem check85Order68_valid {d g : Int} (dl : 146 ≤ d) (dh : d ≤ 18
 
 private theorem order85_depth17_excluded {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
     {L : Links G r} (facts : Facts G (defaultParams 85)) (cap14 : safeSetCap 85 = 14)
-    (support : 43 ≤ supportSize G) (small : supportSize G ≤ 44)
+    (support : 43 ≤ supportSize G) (small : supportSize G ≤ 45)
     (stop : NoSigning G) (done : Complete G) (ret : Retained L) (src : ContactSources 85 G r)
     (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
     {P : Finset (Fin 85)} {p a c} (w : Walk G 17 P p a)
@@ -1100,10 +1100,10 @@ private theorem order85_depth17_excluded {G : SimpleGraph (Fin 85)} {r : Fin 85 
   dsimp only at cert
   rw [sub_sub_cancel] at cert
   have r10 : reserve ≤ 10 := cert.1
-  have row : V-1468 ≤ 4*(41+pure85 D-(D-E)-reserve-52)+3 := cert.2
+  have row : V-1468 ≤ 4*(40+pure85 D-(D-E)-reserve-51)+3 := cert.2
   have cardSum : supportSize G + I.card = 85 := inactiveVertices_card G
-  have i41 : (41 : Int) ≤ I.card := by omega
-  have margin : 52+9*(I.card : Int) ≤ B := by
+  have i40 : (40 : Int) ≤ I.card := by omega
+  have margin : 51+9*(I.card : Int) ≤ B := by
     dsimp [reserve] at *
     omega
   have edges := comparison14_68_of_inactive_bare_margin good facts.safeCap cap14 size nine ten
@@ -1360,12 +1360,690 @@ theorem reduced85_high_count_41 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
     rw [env] at allow
     rw [cap14] at paid
     norm_num at paid
-    exact order85_depth17_excluded facts cap14 (by omega) small stop done ret src nine ten
+    exact order85_depth17_excluded facts cap14 (by omega) (by omega) stop done ret src nine ten
       w.walk good (by omega) (by omega)
   · have eq17 : k = 17 := by omega
     subst k
     cases w with
     | step prev live least =>
         exact order85_depth18_excluded facts cap14 small stop done ret src nine ten prev live least good
+
+set_option maxRecDepth 4096 in
+private theorem comparison14_67_lines40 :
+    (List.range 15).all (fun d => decide
+      ((279 : Int) ≤ (d : Int)*d + cap13Floor (66-d) ∧
+        11*(d : Int)+185 ≤ (d : Int)*d + cap13Floor (66-d))) = true := by
+  decide +kernel
+
+private theorem comparison14_67_feedback40
+    {G : SimpleGraph (Fin 85)} {P : Finset (Fin 85)} {c}
+    (good : Erdos151.General.GoodColouring (restrict (Erdos151.General.markedGraph G) P) c)
+    (cap : graphCap G (safeSetCap 85)) (cap14 : safeSetCap 85 = 14)
+    (size : P.card = 67) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (sub : inactiveVertices G ⊆ P)
+    (s : Int) (bareSum : s ≤ ∑ v ∈ inactiveVertices G, into (bare G) P v)
+    (b : Bool) : 18693+11*s-94*((inactiveVertices G).card : Int) ≤ 67*GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
+  let F := side (untrimmed good) b
+  let I := inactiveVertices G
+  let bonus (v : Fin 85) : Int := if v ∈ I then 11*(graphDegree F v : Int)-94 else 0
+  have degree (v : Fin 85) (hv : v ∈ I) :
+      into (bare G) P v ≤ (graphDegree F v : Int) := by
+    rw [into_card]
+    exact_mod_cast (Finset.card_le_card (s := P.filter ((bare G).Adj v))
+      (t := Finset.univ.filter (F.Adj v)) fun y hy => by
+        obtain ⟨hyP, edge⟩ := Finset.mem_filter.mp hy
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl edge, sub hv, hyP⟩)
+  have weighted : 11*s-94*(I.card : Int) ≤ ∑ v ∈ P, bonus v := by
+    have degSum : s ≤ ∑ v ∈ I, (graphDegree F v : Int) :=
+      bareSum.trans (Finset.sum_le_sum fun v hv => degree v hv)
+    unfold bonus
+    rw [← Finset.sum_filter]
+    have eq : P.filter (· ∈ I) = I := by
+      ext v
+      exact ⟨fun h => (Finset.mem_filter.mp h).2,
+        fun h => Finset.mem_filter.mpr ⟨sub h,h⟩⟩
+    rw [eq, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+    omega
+  have floorCap : ∀ T : Finset (Fin 85), T ⊆ P → F.IsIndepSet T → T.card ≤ 14 := by
+    intro T inc ind
+    rw [← cap14]
+    exact side_cap (untrimmed good) b cap T inc ind
+  have bound := comparison_supporting_line_with_bonus
+    (b := fun d => cap13Floor (66-d)) (slope := 0) (intercept := 279)
+    size (side_triangleFree (untrimmed good) b) (fun {_ _} e => e.2) floorCap
+    (fun d _ _ => by
+      rw [show 67-d-1 = 66-d by omega]
+      exact cap13Floor_valid nine ten _) bonus
+    (by
+      intro v _ dcap _
+      change graphDegree F v ≤ 14 at dcap
+      have line := of_decide_eq_true
+        (List.all_eq_true.mp comparison14_67_lines40 (graphDegree F v) (List.mem_range.mpr (by omega)))
+      by_cases hi : v ∈ I
+      · simp only [bonus, hi, if_true, zero_mul, zero_add]
+        linarith only [line.2]
+      · simpa [bonus, hi] using line.1)
+  change _ + (∑ v ∈ P, bonus v) ≤ 67*GeneralAllowance.graphEdgeCount F at bound
+  change _ ≤ 67*GeneralAllowance.graphEdgeCount F
+  norm_num at bound
+  dsimp only [I] at weighted
+  omega
+
+private def feedback85_40 (i d e v f : Int) :=
+  let w := width85 d e (pure85 d)-v
+  let s := 10*i+pure85 d-(d-e)-v-(w-4*f-288)/4
+  (18693+11*s-94*i+66)/67
+
+private theorem feedback85_40_shift {i d e v f f' : Int} (ff : f-1 ≤ f') :
+    max f (feedback85_40 i d e v f)-1 ≤
+      max f' (feedback85_40 i d e (v+4) f') := by
+  have h : feedback85_40 i d e v f-1 ≤ feedback85_40 i d e (v+4) f' := by
+    unfold feedback85_40
+    dsimp only
+    omega
+  exact (show max f (feedback85_40 i d e v f)-1 =
+    max (f-1) (feedback85_40 i d e v f-1) by omega).le.trans (max_le_max ff h)
+
+private def check85_40_67 (d g : Int) : Bool :=
+  let e := d-g
+  let u := width85 d e (pure85 d)
+  let p := 846-2*d
+  if 154 ≤ e ∧ 1148+p ≤ u then
+    (List.range 4).all (fun v => (List.range 2).all (fun j =>
+      let i : Int := 40+(j : Int)
+      let w := u-v
+      let f := max 287 (feedback85_40 i d e v 287)
+      decide (1148+p ≤ w → w < 4*max f (feedback85_40 i d e v f)+p)))
+  else true
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
+private theorem check85_40_67_scan (d : Fin 65) :
+    (List.range 19).all (fun g => check85_40_67 (154+(d.val : Int)) g) = true := by
+  fin_cases d <;> decide +kernel
+
+private theorem check85_40_67_first {d g v i : Int}
+    (dl : 154 ≤ d) (dh : d ≤ 218) (gl : 0 ≤ g) (gh : g ≤ 18)
+    (vl : 0 ≤ v) (vh : v ≤ 3) (il : 40 ≤ i) (ihi : i ≤ 41) (el : 154 ≤ d-g) :
+    let w := width85 d (d-g) (pure85 d)-v
+    let p := 846-2*d
+    let f := max 287 (feedback85_40 i d (d-g) v 287)
+    1148+p ≤ w → w < 4*max f (feedback85_40 i d (d-g) v f)+p := by
+  dsimp only
+  intro ok
+  let D : Fin 65 := ⟨(d-154).toNat, by omega⟩
+  let G := g.toNat
+  let V := v.toNat
+  let I := (i-40).toNat
+  have hg : G ∈ List.range 19 := List.mem_range.mpr (by dsimp [G]; omega)
+  have hv : V ∈ List.range 4 := List.mem_range.mpr (by dsimp [V]; omega)
+  have hi : I ∈ List.range 2 := List.mem_range.mpr (by dsimp [I]; omega)
+  have row := List.all_eq_true.mp (check85_40_67_scan D) G hg
+  rw [show 154+(D.val : Int)=d by dsimp [D]; omega, show (G : Int)=g by dsimp [G]; omega] at row
+  rw [check85_40_67, if_pos ⟨el, by omega⟩] at row
+  have line := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp row V hv) I hi)
+  rw [show (V : Int)=v by dsimp [V]; omega, show 40+(I : Int)=i by dsimp [I]; omega] at line
+  exact line ok
+
+private theorem check85_40_67_valid {d g v i : Int}
+    (dl : 154 ≤ d) (dh : d ≤ 218) (gl : 0 ≤ g) (gh : g ≤ 18)
+    (vl : 0 ≤ v) (vh : v ≤ 18) (il : 40 ≤ i) (ihi : i ≤ 41) (el : 154 ≤ d-g) :
+    let w := width85 d (d-g) (pure85 d)-v
+    let p := 846-2*d
+    let f := max 287 (feedback85_40 i d (d-g) v 287)
+    1148+p ≤ w → w < 4*max f (feedback85_40 i d (d-g) v f)+p := by
+  let e := d-g
+  let u := width85 d e (pure85 d)
+  let p := 846-2*d
+  let f (x : Int) := max 287 (feedback85_40 i d e x 287)
+  let f2 (x : Int) := max (f x) (feedback85_40 i d e x (f x))
+  have main (n : Nat) (hn : (n : Int) ≤ 18) :
+      1148+p ≤ u-(n : Int) → u-(n : Int) < 4*f2 n+p := by
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro ok
+      by_cases short : n ≤ 3
+      · exact check85_40_67_first dl dh gl gh (by omega) (by omega) il ihi el ok
+      · let m := n-4
+        have hm : n = m+4 := by dsimp [m]; omega
+        have prev := ih m (by omega) (by omega) (by omega)
+        have fstep : f m-1 ≤ f ((m : Int)+4) :=
+          feedback85_40_shift (f := 287) (f' := 287) (by decide)
+        have step : f2 m-1 ≤ f2 ((m : Int)+4) := feedback85_40_shift fstep
+        rw [hm, Nat.cast_add, Nat.cast_ofNat]
+        omega
+  have h := main v.toNat (by omega)
+  rw [Int.toNat_of_nonneg vl] at h
+  exact h
+
+private theorem order85_depth18_excluded40 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85)) (cap14 : safeSetCap 85 = 14)
+    (support : 44 ≤ supportSize G) (small : supportSize G ≤ 45)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L) (src : ContactSources 85 G r)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {P : Finset (Fin 85)} {p a c} (w : Walk G 18 P p a)
+    (good : Erdos151.General.GoodColouring (restrict (Erdos151.General.markedGraph G) P) c)
+    (elo : 154 ≤ exc (J G)) (payment : 846-2*graphDebt G (active G) ≤ p) : False := by
+  let D := graphDebt G (active G)
+  let E := exc (J G)
+  let X := ∑ v : Fin 85, graphPureExcess G (active G) v
+  let Ls := graphWidthSlack G (active G)-graphCrossingMarks G (active G)
+  let V := 2*(pure85 D-X)+Ls
+  let W := width85 D E (pure85 D)-V
+  let I : Int := (inactiveVertices G).card
+  have size : P.card = 67 := by have := (accounting w).1; omega
+  obtain ⟨l0, charge⟩ := terminal85_charge facts.free facts.safeCap cap14 stop ret w good
+  change 0 ≤ Ls at l0
+  have floor287 (s : Bool) : 287 ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) s) := by
+    have fl := comparisonFloor14_67 nine ten
+    rw [← cap14] at fl
+    unfold GeneralAllowance.graphEdgeCount
+    exact_mod_cast fl _ _ size (side_triangleFree (untrimmed good) s)
+      (fun {_ _} e => e.2) (side_cap (untrimmed good) s facts.safeCap)
+  have widthEq : W = 1700+E+2*X-2*D-Ls := by dsimp [W,V,width85]; ring
+  have base : 1148+p ≤ W := by rw [widthEq]; exact (charge 287 floor287).1
+  have contact := contact85_bound cap14 facts.free done ret src
+  change 28*X+18*D ≤ 4988 at contact
+  have pure : X ≤ pure85 D := (Int.le_ediv_iff_mul_le (by decide)).mpr (by omega)
+  have energy : E ≤ D := initial_energy_le_debt facts.free facts.safeCap
+  change 154 ≤ E at elo
+  change 846-2*D ≤ p at payment
+  have dl : 154 ≤ D := by omega
+  have bounds : D ≤ 218 ∧ D-E ≤ 18 ∧ V ≤ 18 := by
+    have hy : 28*pure85 D ≤ 4988-18*D := by
+      have h : pure85 D * 28 ≤ 4988-18*D :=
+        (Int.le_ediv_iff_mul_le (by decide : (0 : Int) < 28)).mp
+          (show pure85 D ≤ (4988-18*D)/28 from le_rfl)
+      omega
+    dsimp only [W,width85] at base
+    omega
+  have v0 : 0 ≤ V := by dsimp [V]; omega
+  have iBounds : 40 ≤ I ∧ I ≤ 41 := by
+    have card := inactiveVertices_card G
+    dsimp [I]
+    omega
+  have next (f : Int)
+      (edges : ∀ s : Bool, f ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) s)) :
+      ∀ s : Bool, max f (feedback85_40 I D E V f) ≤
+        GeneralAllowance.graphEdgeCount (side (untrimmed good) s) := by
+    intro b
+    apply max_le (edges b)
+    let B := ∑ v ∈ inactiveVertices G, into (bare G) P v
+    let target := 10*I+pure85 D-(D-E)-V-(W-4*f-288)/4
+    have loss := (charge f edges).2
+    change 4*(10*I+X-(D-E)-Ls-B) ≤ 1700+E+2*X-2*D-Ls-4*f-288 at loss
+    rw [← widthEq] at loss
+    have bareBound : target ≤ B := by dsimp [target,V]; omega
+    have newFloor := comparison14_67_feedback40 good facts.safeCap cap14 size nine ten
+      (w.inactive_bare_budget facts.free).1 target bareBound b
+    change (18693+11*target-94*I+66)/67 ≤ _
+    change _ ≤ 67*GeneralAllowance.graphEdgeCount (side (untrimmed good) b) at newFloor
+    omega
+  have cert := check85_40_67_valid dl bounds.1 (g := D-E) (by omega) bounds.2.1
+    v0 bounds.2.2 iBounds.1 iBounds.2 (by omega)
+  dsimp only at cert
+  rw [sub_sub_cancel] at cert
+  have strict := cert (by change 1148+(846-2*D) ≤ W; omega)
+  have final := (charge _ (next _ (next 287 floor287))).1
+  change W < 4*max (max 287 (feedback85_40 I D E V 287))
+    (feedback85_40 I D E V (max 287 (feedback85_40 I D E V 287)))+(846-2*D) at strict
+  rw [widthEq] at strict
+  change 4*max (max 287 (feedback85_40 I D E V 287))
+    (feedback85_40 I D E V (max 287 (feedback85_40 I D E V 287)))+p ≤
+      1700+E+2*X-2*D-Ls at final
+  omega
+
+/-- Bottom-up lower bounds using the next even gap as a conservative
+state. Each transition is checked below by Lean. -/
+private def coupled85Rows : List (List Nat) :=
+  [[308, 308, 308, 308, 308, 308, 308, 308, 308, 308, 308, 308, 308, 308, 286, 286,
+    286, 286, 286, 286, 286, 286, 286, 286, 286, 286, 286, 264, 264, 264, 264, 264,
+    264, 264, 264, 264, 264, 264, 264, 264, 264, 242, 242, 242, 242, 242, 242, 242,
+    242, 242, 242, 242, 242, 242, 220, 220, 220, 220, 220, 220, 220, 220, 220, 220,
+    220, 220, 220, 220, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
+    198, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176,
+    176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176,
+    176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176, 176,
+    176, 176, 176, 176, 176, 176],
+   [712, 712, 712, 712, 712, 712, 712, 712, 708, 696, 690, 690, 690, 690, 652, 652,
+    652, 652, 652, 652, 652, 652, 642, 630, 630, 630, 630, 630, 592, 592, 592, 592,
+    592, 592, 592, 592, 588, 576, 570, 570, 570, 570, 532, 532, 532, 532, 532, 532,
+    532, 532, 522, 510, 510, 510, 510, 510, 472, 472, 472, 472, 472, 472, 472, 472,
+    472, 456, 450, 450, 450, 450, 412, 412, 412, 412, 412, 412, 412, 412, 412, 390,
+    390, 390, 390, 390, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352,
+    352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352,
+    352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352, 352],
+   [1116, 1116, 1116, 1116, 1106, 1100, 1094, 1086, 1074, 1062, 1056, 1056, 1056, 1056, 1056, 1018,
+    1018, 1018, 1008, 996, 996, 996, 982, 970, 958, 958, 958, 958, 958, 920, 920, 920,
+    920, 910, 904, 898, 898, 878, 866, 860, 860, 860, 860, 860, 822, 822, 822, 812,
+    800, 800, 800, 800, 774, 762, 762, 762, 762, 762, 724, 724, 724, 724, 714, 708,
+    702, 702, 702, 670, 664, 664, 664, 664, 664, 626, 626, 626, 626, 604, 604, 604,
+    604, 604, 566, 566, 566, 566, 566, 528, 528, 528, 528, 528, 528, 528, 528, 528,
+    528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528, 528,
+    528, 528, 528, 528, 528, 528, 528, 528],
+   [1510, 1504, 1496, 1484, 1472, 1466, 1460, 1460, 1452, 1440, 1428, 1422, 1422, 1418, 1406, 1362,
+    1362, 1360, 1348, 1336, 1324, 1324, 1324, 1310, 1298, 1286, 1286, 1286, 1286, 1276, 1238, 1232,
+    1224, 1212, 1200, 1194, 1188, 1188, 1188, 1168, 1156, 1150, 1150, 1146, 1134, 1090, 1090, 1090,
+    1076, 1064, 1052, 1052, 1052, 1052, 1026, 1014, 1014, 1014, 1014, 1004, 966, 960, 954, 954,
+    928, 922, 916, 916, 916, 916, 884, 878, 878, 878, 862, 818, 818, 818, 818, 818,
+    780, 780, 780, 780, 780, 742, 742, 742, 742, 742, 704, 704, 704, 704, 704, 704,
+    704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704, 704,
+    704],
+   [1876, 1870, 1864, 1862, 1850, 1838, 1832, 1826, 1796, 1784, 1772, 1766, 1766, 1758, 1746, 1734,
+    1690, 1690, 1688, 1676, 1664, 1652, 1652, 1652, 1628, 1616, 1604, 1598, 1590, 1578, 1566, 1528,
+    1522, 1516, 1514, 1502, 1490, 1484, 1478, 1478, 1436, 1424, 1418, 1418, 1410, 1398, 1386, 1342,
+    1342, 1342, 1328, 1316, 1304, 1304, 1304, 1304, 1268, 1256, 1250, 1244, 1230, 1218, 1180, 1174,
+    1168, 1168, 1168, 1142, 1136, 1130, 1130, 1120, 1076, 1070, 1070, 1070, 1070, 1038, 994, 994,
+    994, 994, 994, 956, 956, 956, 956, 956, 918, 918, 918, 918, 918, 880, 880, 880,
+    880, 880, 880, 880, 880, 880, 880, 880, 880, 880],
+   [2248, 2230, 2218, 2206, 2194, 2182, 2176, 2170, 2168, 2124, 2112, 2100, 2094, 2094, 2086, 2074,
+    2030, 2018, 2018, 2006, 1994, 1982, 1970, 1964, 1956, 1918, 1906, 1894, 1888, 1882, 1880, 1868,
+    1824, 1818, 1812, 1782, 1770, 1758, 1752, 1746, 1744, 1732, 1688, 1676, 1670, 1670, 1662, 1650,
+    1606, 1594, 1594, 1594, 1570, 1558, 1546, 1540, 1532, 1520, 1482, 1470, 1464, 1458, 1458, 1444,
+    1400, 1394, 1388, 1382, 1378, 1334, 1328, 1322, 1322, 1322, 1296, 1252, 1246, 1246, 1246, 1246,
+    1208, 1170, 1170, 1170, 1170, 1170, 1132, 1132, 1132, 1132, 1132, 1094, 1094, 1094, 1094, 1094,
+    1056, 1056, 1056],
+   [2592, 2586, 2558, 2546, 2534, 2522, 2510, 2504, 2498, 2464, 2452, 2440, 2428, 2422, 2416, 2404,
+    2392, 2348, 2336, 2308, 2296, 2284, 2272, 2260, 2254, 2248, 2214, 2202, 2190, 2172, 2160, 2148,
+    2136, 2092, 2086, 2080, 2074, 2034, 2022, 2010, 2004, 1998, 1996, 1952, 1940, 1928, 1922, 1916,
+    1904, 1892, 1848, 1836, 1830, 1822, 1784, 1772, 1760, 1754, 1748, 1746, 1702, 1690, 1684, 1678,
+    1672, 1636, 1592, 1586, 1580, 1574, 1574, 1554, 1510, 1504, 1498, 1498, 1498, 1466, 1428, 1422,
+    1422, 1422, 1422, 1384, 1346, 1346, 1346, 1346, 1346, 1308, 1308, 1308],
+   [2932, 2920, 2898, 2886, 2874, 2862, 2850, 2838, 2832, 2826, 2782, 2770, 2742, 2730, 2718, 2706,
+    2694, 2650, 2638, 2626, 2604, 2592, 2580, 2562, 2550, 2538, 2526, 2482, 2470, 2458, 2452, 2424,
+    2412, 2400, 2356, 2344, 2338, 2332, 2298, 2286, 2274, 2262, 2256, 2250, 2238, 2194, 2182, 2170,
+    2164, 2130, 2118, 2074, 2062, 2050, 2044, 2038, 2004, 1992, 1980, 1974, 1968, 1938, 1894, 1882,
+    1876, 1870, 1864, 1856, 1812, 1768, 1762, 1756, 1750, 1750, 1724, 1686, 1680, 1674, 1674, 1674,
+    1642, 1604, 1598, 1598, 1598],
+   [3272, 3260, 3248, 3216, 3204, 3176, 3164, 3152, 3140, 3128, 3084, 3072, 3060, 3038, 3026, 3014,
+    2996, 2984, 2940, 2928, 2916, 2872, 2860, 2848, 2836, 2814, 2802, 2790, 2746, 2734, 2722, 2710,
+    2688, 2676, 2664, 2620, 2608, 2596, 2590, 2584, 2540, 2528, 2516, 2504, 2476, 2464, 2420, 2408,
+    2396, 2384, 2378, 2350, 2338, 2294, 2282, 2270, 2264, 2240, 2196, 2184, 2172, 2166, 2160, 2154,
+    2114, 2070, 2058, 2052, 2046, 2040, 2002, 1982, 1944, 1938, 1932, 1926, 1926, 1900],
+   [3586, 3574, 3562, 3518, 3506, 3494, 3472, 3460, 3448, 3430, 3418, 3374, 3362, 3350, 3306, 3294,
+    3282, 3270, 3226, 3204, 3192, 3180, 3136, 3124, 3112, 3100, 3078, 3066, 3054, 3010, 2998, 2986,
+    2974, 2962, 2930, 2918, 2874, 2862, 2850, 2822, 2810, 2766, 2754, 2742, 2730, 2718, 2696, 2684,
+    2640, 2628, 2616, 2604, 2586, 2542, 2498, 2486, 2474, 2462, 2456, 2450, 2416, 2372, 2360, 2348,
+    2342, 2336, 2304, 2284, 2246, 2234, 2228],
+   [3894, 3882, 3864, 3852, 3808, 3796, 3784, 3740, 3728, 3716, 3704, 3660, 3638, 3626, 3614, 3570,
+    3558, 3546, 3534, 3490, 3468, 3456, 3444, 3400, 3388, 3376, 3364, 3352, 3320, 3308, 3264, 3252,
+    3240, 3212, 3200, 3156, 3144, 3100, 3088, 3076, 3064, 3042, 3030, 2986, 2974, 2962, 2950, 2932,
+    2888, 2844, 2832, 2820, 2808, 2796, 2790, 2762, 2718, 2674, 2662, 2650, 2638, 2632, 2606, 2586],
+   [4174, 4162, 4150, 4138, 4094, 4072, 4060, 4048, 4004, 3992, 3980, 3968, 3924, 3902, 3890, 3878,
+    3834, 3822, 3810, 3766, 3754, 3742, 3710, 3698, 3654, 3642, 3630, 3602, 3590, 3546, 3534, 3490,
+    3478, 3466, 3454, 3432, 3420, 3376, 3332, 3320, 3308, 3296, 3278, 3234, 3190, 3178, 3166, 3154,
+    3142, 3130, 3108, 3064, 3020, 3008, 2996, 2984, 2972],
+   [4482, 4438, 4426, 4414, 4402, 4358, 4336, 4324, 4312, 4268, 4256, 4244, 4200, 4188, 4176, 4144,
+    4132, 4088, 4076, 4064, 4020, 3992, 3980, 3936, 3924, 3880, 3868, 3856, 3844, 3822, 3810, 3766,
+    3722, 3710, 3698, 3686, 3668, 3624, 3580, 3536, 3524, 3512, 3500, 3488, 3476, 3454, 3410, 3366,
+    3354, 3342],
+   [4758, 4746, 4702, 4690, 4678, 4634, 4622, 4610, 4578, 4566, 4522, 4510, 4498, 4454, 4426, 4414,
+    4370, 4358, 4314, 4302, 4258, 4246, 4234, 4212, 4200, 4156, 4112, 4100, 4088, 4076, 4058, 4014,
+    3970, 3926, 3914, 3902, 3890, 3878, 3866, 3844, 3800, 3756, 3712],
+   [5044, 5012, 5000, 4956, 4944, 4932, 4888, 4860, 4848, 4804, 4792, 4748, 4736, 4692, 4680, 4668,
+    4646, 4634, 4590, 4546, 4534, 4490, 4478, 4466, 4448, 4404, 4360, 4316, 4304, 4292, 4280, 4268,
+    4256, 4234, 4190, 4146],
+   [5294, 5282, 5238, 5226, 5182, 5170, 5126, 5114, 5102, 5080, 5068, 5024, 4980, 4968, 4924, 4912,
+    4900, 4882, 4838, 4794, 4750, 4706, 4694, 4682, 4670, 4658, 4646, 4624, 4580],
+   [5548, 5536, 5514, 5502, 5458, 5414, 5402, 5358, 5346, 5334, 5316, 5272, 5228, 5184, 5140, 5128,
+    5116, 5104, 5092, 5080, 5058, 5014],
+   [5792, 5780, 5768, 5750, 5706, 5662, 5618, 5574, 5562, 5550, 5538, 5526, 5514, 5492, 5448],
+   [6008, 5996, 5984, 5972, 5960, 5948, 5926, 5882]]
+
+private def coupled85Bucket (k : Nat) (i : Int) : Int :=
+  ((coupled85Rows.getD k []).getD i.toNat 0 : Int)
+
+private def coupled85Potential (k : Nat) (g : Int) : Int :=
+  coupled85Bucket k ((g+1)/2)
+
+private def coupled85CheckAt (k i : Nat) : Bool :=
+    decide (0 < i → coupled85Bucket k i ≤ coupled85Bucket k ((i : Int)-1)) &&
+    if k = 0 then
+      decide (coupled85Bucket 0 i ≤ 308-22*min 6 ((2*(i : Int))/27))
+    else
+      (List.range (min 6 (2*i/(27+k))+1)).all (fun s =>
+        (List.range (7-s)).all (fun b =>
+          decide (coupled85Bucket k i ≤ 440-44*(s : Int)-6*(b : Int)+
+            coupled85Bucket (k-1) ((2*(i : Int)+15-2*(s : Int)-(b : Int))/2))))
+
+private def coupled85Check (k : Nat) : Bool :=
+  (List.range (8+7*(18-k))).all (coupled85CheckAt k)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+private theorem coupled85Check_all (k : Fin 19) : coupled85Check k = true := by
+  fin_cases k <;> decide +kernel
+
+private theorem coupled85_row (k i : Nat) (hk : k ≤ 18) (hi : i < 8+7*(18-k)) :
+    coupled85CheckAt k i = true :=
+  List.all_eq_true.mp (coupled85Check_all ⟨k, by omega⟩) i (List.mem_range.mpr hi)
+
+private theorem coupled85_mono {k i j : Nat} (hk : k ≤ 18) (hij : i ≤ j)
+    (hj : j < 8+7*(18-k)) : coupled85Bucket k j ≤ coupled85Bucket k i := by
+  induction j, hij using Nat.le_induction with
+  | base => exact le_rfl
+  | succ j _ ih =>
+      have row := coupled85_row k (j+1) hk hj
+      unfold coupled85CheckAt at row
+      have step := of_decide_eq_true (Bool.and_eq_true_iff.mp row).1 (by omega)
+      rw [Nat.cast_add, Nat.cast_one, add_sub_cancel_right] at step
+      exact step.trans (ih (by omega))
+
+private theorem coupled85_base (g : Int) (g0 : 0 ≤ g) (gmax : g ≤ 14+14*(18 : Int)) :
+    coupled85Potential 0 g ≤ 308-22*min 6 (g/27) := by
+  let i := ((g+1)/2).toNat
+  have eq : (i : Int) = (g+1)/2 := by dsimp [i]; omega
+  have row := coupled85_row 0 i (by decide) (by dsimp [i]; omega)
+  unfold coupled85CheckAt at row
+  have check := (Bool.and_eq_true_iff.mp row).2
+  simp only [if_pos rfl] at check
+  have le := of_decide_eq_true check
+  have h : g/27 ≤ (2*(i : Int))/27 := by omega
+  have m : min 6 (g/27) ≤ min 6 ((2*(i : Int))/27) := min_le_min le_rfl h
+  unfold coupled85Potential
+  rw [← eq]
+  omega
+
+private theorem coupled85_transition (k : Nat) (g s b : Int) (hk : k < 18)
+    (g0 : 0 ≤ g) (gmax : g ≤ 14+14*((18-(k+1) : Nat) : Int))
+    (s0 : 0 ≤ s) (smax : s ≤ g/((27+(k+1) : Nat) : Int))
+    (b0 : 0 ≤ b) (sb : s+b ≤ 6) :
+    coupled85Potential (k+1) g ≤ 440-44*s-6*b+coupled85Potential k (g+14-2*s-b) := by
+  let i := ((g+1)/2).toNat
+  let j := s.toNat
+  let l := b.toNat
+  have ei : (i : Int) = (g+1)/2 := by dsimp [i]; omega
+  have ej : (j : Int) = s := by dsimp [j]; omega
+  have el : (l : Int) = b := by dsimp [l]; omega
+  have hi : i < 8+7*(18-(k+1)) := by dsimp [i]; omega
+  have row := coupled85_row (k+1) i (by omega) hi
+  unfold coupled85CheckAt at row
+  have check := (Bool.and_eq_true_iff.mp row).2
+  rw [if_neg (by omega : k+1 ≠ 0)] at check
+  have hj : j ∈ List.range (min 6 (2*i/(27+(k+1)))+1) := by
+    apply List.mem_range.mpr
+    have cast : ((2*i/(27+(k+1)) : Nat) : Int) = (2*(i : Int))/((27+(k+1) : Nat) : Int) := by
+      exact Int.natCast_ediv _ _
+    have h := Int.ediv_le_ediv (c := ((27+(k+1) : Nat) : Int))
+      (by omega) (by omega : g ≤ 2*(i : Int))
+    omega
+  have hl : l ∈ List.range (7-j) := List.mem_range.mpr (by omega)
+  have step := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp check j hj) l hl)
+  rw [ej, el] at step
+  have next : (k+1)-1 = k := by omega
+  rw [next] at step
+  let x := (g+14-2*s-b+1)/2
+  let y := (2*(i : Int)+15-2*s-b)/2
+  have x0 : 0 ≤ x := by dsimp [x]; omega
+  have y0 : 0 ≤ y := by dsimp [y]; omega
+  have xy : x.toNat ≤ y.toNat := by dsimp [x,y]; omega
+  have ym : y.toNat < 8+7*(18-k) := by dsimp [y]; omega
+  have mono := coupled85_mono (by omega : k ≤ 18) xy ym
+  rw [Int.toNat_of_nonneg x0, Int.toNat_of_nonneg y0] at mono
+  unfold coupled85Potential
+  rw [← ei]
+  change coupled85Bucket (k+1) i ≤ 440-44*s-6*b+coupled85Bucket k x
+  change _ ≤ 440-44*s-6*b+coupled85Bucket k y at step
+  omega
+
+set_option maxRecDepth 4096 in
+private theorem comparison14_66_lines40 :
+    (List.range 15).all (fun d => decide
+      ((267 : Int) ≤ (d : Int)*d + cap13Floor (65-d) ∧
+        9*(d : Int)+195 ≤ (d : Int)*d + cap13Floor (65-d))) = true := by
+  decide +kernel
+
+private theorem comparison14_66_mixed40
+    {G : SimpleGraph (Fin 85)} {P : Finset (Fin 85)} {c}
+    (good : Erdos151.General.GoodColouring (restrict (Erdos151.General.markedGraph G) P) c)
+    (cap : graphCap G (safeSetCap 85)) (cap14 : safeSetCap 85 = 14)
+    (size : P.card = 66) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (sub : inactiveVertices G ⊆ P) (count : (inactiveVertices G).card = 40)
+    (s : Int) (bareSum : s ≤ ∑ v ∈ inactiveVertices G, into (bare G) P v)
+    (b : Bool) : 14742+9*s ≤ 66*GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
+  let F := side (untrimmed good) b
+  let I := inactiveVertices G
+  let bonus (v : Fin 85) : Int := if v ∈ I then 9*(graphDegree F v : Int)-72 else 0
+  have degree (v : Fin 85) (hv : v ∈ I) :
+      into (bare G) P v ≤ (graphDegree F v : Int) := by
+    rw [into_card]
+    exact_mod_cast (Finset.card_le_card (s := P.filter ((bare G).Adj v))
+      (t := Finset.univ.filter (F.Adj v)) fun y hy => by
+        obtain ⟨hyP, edge⟩ := Finset.mem_filter.mp hy
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl edge, sub hv, hyP⟩)
+  have weighted : 9*s-2880 ≤ ∑ v ∈ P, bonus v := by
+    have degSum : s ≤ ∑ v ∈ I, (graphDegree F v : Int) :=
+      bareSum.trans (Finset.sum_le_sum fun v hv => degree v hv)
+    unfold bonus
+    rw [← Finset.sum_filter]
+    have eq : P.filter (· ∈ I) = I := by
+      ext v
+      exact ⟨fun h => (Finset.mem_filter.mp h).2,
+        fun h => Finset.mem_filter.mpr ⟨sub h,h⟩⟩
+    rw [eq, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+    change I.card = 40 at count
+    rw [count]
+    omega
+  have floorCap : ∀ T : Finset (Fin 85), T ⊆ P → F.IsIndepSet T → T.card ≤ 14 := by
+    intro T inc ind
+    rw [← cap14]
+    exact side_cap (untrimmed good) b cap T inc ind
+  have bound := comparison_supporting_line_with_bonus
+    (b := fun d => cap13Floor (65-d)) (slope := 0) (intercept := 267)
+    size (side_triangleFree (untrimmed good) b) (fun {_ _} e => e.2) floorCap
+    (fun d _ _ => by
+      rw [show 66-d-1 = 65-d by omega]
+      exact cap13Floor_valid nine ten _) bonus
+    (by
+      intro v _ dcap _
+      change graphDegree F v ≤ 14 at dcap
+      have line := of_decide_eq_true
+        (List.all_eq_true.mp comparison14_66_lines40 (graphDegree F v) (List.mem_range.mpr (by omega)))
+      by_cases hi : v ∈ I
+      · simp only [bonus, hi, if_true, zero_mul, zero_add]
+        linarith only [line.2]
+      · simpa [bonus, hi] using line.1)
+  change _ + (∑ v ∈ P, bonus v) ≤ 66*GeneralAllowance.graphEdgeCount F at bound
+  change _ ≤ 66*GeneralAllowance.graphEdgeCount F
+  norm_num at bound
+  omega
+
+private theorem comparisonFloor14_66 (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    GeneralAllowance.ComparisonEdgeFloor (N := 85) 14 66 274 := by
+  apply edgeFloor_of_checked_line (row := (274,4,240)) (child := cap13Floor)
+    (by decide +kernel)
+  intro d _ _
+  exact cap13Floor_valid nine ten _
+
+private def check85_40_66 (d t z : Int) : Bool :=
+  let e := t+144+2*z
+  let g := d-e
+  if 0 ≤ g then
+    let y := pure85 d
+    let u := width85 d e y
+    let p := 904+t-e-2*GeneralAllowance.allowanceAt 14 27 18 g
+    decide (1096+p ≤ u →
+      g ≤ 14 ∧ 11*u < 9828+6*(400+y-g)+coupled85Potential 18 g-22*z)
+  else true
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
+private theorem check85_40_66_scan (d : Fin 27) :
+    (List.range 15).all (fun t => (List.range 14).all
+      (fun z => check85_40_66 (162+(d.val : Int)) (18+(t : Int)) z)) = true := by
+  fin_cases d <;> decide +kernel
+
+private theorem check85_40_66_valid {d t z : Int}
+    (dl : 162 ≤ d) (dh : d ≤ 188) (tl : 18 ≤ t) (th : t ≤ 32)
+    (zl : 0 ≤ z) (zh : z ≤ 13) (ed : t+144+2*z ≤ d) :
+    let e := t+144+2*z
+    let g := d-e
+    let y := pure85 d
+    let u := width85 d e y
+    let p := 904+t-e-2*GeneralAllowance.allowanceAt 14 27 18 g
+    1096+p ≤ u → g ≤ 14 ∧ 11*u < 9828+6*(400+y-g)+coupled85Potential 18 g-22*z := by
+  let D : Fin 27 := ⟨(d-162).toNat, by omega⟩
+  let T := (t-18).toNat
+  let Z := z.toNat
+  have ht : T ∈ List.range 15 := List.mem_range.mpr (by dsimp [T]; omega)
+  have hz : Z ∈ List.range 14 := List.mem_range.mpr (by dsimp [Z]; omega)
+  have row := List.all_eq_true.mp (List.all_eq_true.mp (check85_40_66_scan D) T ht) Z hz
+  rw [show 162+(D.val : Int)=d by dsimp [D]; omega,
+    show 18+(T : Int)=t by dsimp [T]; omega, show (Z : Int)=z by dsimp [Z]; omega] at row
+  rw [check85_40_66, if_pos (by omega : 0 ≤ d-(t+144+2*z))] at row
+  exact of_decide_eq_true row
+
+set_option maxRecDepth 2048 in
+private theorem order85_depth19_excluded40 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85)) (cap14 : safeSetCap 85 = 14)
+    (small : supportSize G ≤ 45)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L) (src : ContactSources 85 G r)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {P : Finset (Fin 85)} {p a x c} (w : LeastSlackWalk G 18 P p a) (hx : Live G P x)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y)
+    (good : Erdos151.General.GoodColouring
+      (restrict (Erdos151.General.markedGraph G) (P.erase x)) c) : False := by
+  have live := hx
+  obtain ⟨Q, witness, inside, _⟩ := live
+  have root : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1 <;> ext y <;> simp [liveSet_univ]
+  have ⟨_, room, sat⟩ := w.walk.saturated_witness_order
+    (q := 27) (by omega) facts.floor witness inside
+  have cap8 : 8 ≤ safeSetCap 85 := by omega
+  have paid := w.saturated_final_payment facts.free facts.safeCap cap8
+    (q := 27) (by decide) sat (by omega) hx least
+  let T := energy G P
+  let D := graphDebt G (active G)
+  let E := exc (J G)
+  let X := ∑ v : Fin 85, graphPureExcess G (active G) v
+  let Ls := graphWidthSlack G (active G)-graphCrossingMarks G (active G)
+  let V := 2*(pure85 D-X)+Ls
+  let U := width85 D E (pure85 D)
+  let W := U-V
+  let Jp := p+payAt G P x
+  let Plo := 904+T-E-2*GeneralAllowance.allowanceAt 14 27 18 (D-E)
+  let B := inactiveBareLoss G (P.erase x)
+  let S := ∑ v ∈ inactiveVertices G, into (bare G) (P.erase x) v
+  have pay : Plo ≤ Jp := by
+    rw [cap14] at paid
+    norm_num at paid
+    dsimp only [Plo,T,D,E,Jp]
+    omega
+  have step := (w.step hx least).walk
+  have size : (P.erase x).card = 66 := by have := (accounting step).1; omega
+  obtain ⟨l0, charge⟩ := terminal85_charge facts.free facts.safeCap cap14 stop ret step good
+  change 0 ≤ Ls at l0
+  have floor274 (s : Bool) : 274 ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) s) := by
+    have fl := comparisonFloor14_66 nine ten
+    rw [← cap14] at fl
+    unfold GeneralAllowance.graphEdgeCount
+    exact_mod_cast fl _ _ size (side_triangleFree (untrimmed good) s)
+      (fun {_ _} e => e.2) (side_cap (untrimmed good) s facts.safeCap)
+  have widthEq : W = 1700+E+2*X-2*D-Ls := by dsimp [W,U,V,width85]; ring
+  have base : 1096+Jp ≤ W := by rw [widthEq]; exact (charge 274 floor274).1
+  have contact := contact85_bound cap14 facts.free done ret src
+  change 28*X+18*D ≤ 4988 at contact
+  have pure : X ≤ pure85 D := (Int.le_ediv_iff_mul_le (by decide)).mpr (by omega)
+  have energy : E ≤ D := initial_energy_le_debt facts.free facts.safeCap
+  have tlo : 18 ≤ T :=
+    (facts.individual Q witness).trans (energy_contains facts.free witness inside)
+  obtain ⟨z,z0,ez⟩ := w.walk.saturated_energy facts.free sat
+  change E = T+144+2*z at ez
+  have env : GeneralAllowance.allowanceEnvelope 14 27 18 = 102 := by decide +kernel
+  have allow := GeneralAllowance.allowanceAt_le_envelope 14 27 (by decide) 18
+    (D-E) (by omega)
+  rw [env] at allow
+  have lower : 700+T+E-2*D ≤ Plo := by dsimp [Plo]; omega
+  have dl : 162 ≤ D := by omega
+  have dh : D ≤ 188 := by rw [widthEq] at base; omega
+  have th : T ≤ 32 := by rw [widthEq] at base; omega
+  have zh : z ≤ 13 := by omega
+  have v0 : 0 ≤ V := by dsimp [V]; omega
+  have cert := check85_40_66_valid dl dh tlo th z0 zh (by omega : T+144+2*z ≤ D)
+  dsimp only at cert
+  rw [← ez] at cert
+  obtain ⟨g14, strict⟩ := cert (by change 1096+Plo ≤ U; dsimp [W] at base; omega)
+  have coupled := w.coupled_payment facts.free facts.safeCap cap14 (q := 27)
+    (by decide) 14 coupled85Potential coupled85_transition coupled85_base g14 sat
+    (by omega) hx least
+  change coupled85Potential 18 (D-E) ≤ 11*Jp-6*B+11*(E-T-144) at coupled
+  have count : (inactiveVertices G).card = 40 := by
+    have := inactiveVertices_card G
+    omega
+  have initialBare := inactive_bare_degree_bound G
+  rw [cap14, count] at initialBare
+  norm_num at initialBare
+  have lossEq : B+S = ∑ v ∈ inactiveVertices G, (graphBareDegree G v : Int) := by
+    dsimp [B,S,inactiveBareLoss]
+    ring
+  rw [← lossEq] at initialBare
+  change 400+X ≤ B+S+graphWidthSlack G (active G) at initialBare
+  have cross : graphCrossingMarks G (active G) ≤ D-E :=
+    crossing_marks_le_initial_gap facts.free facts.safeCap
+  have surviving : 400+pure85 D-(D-E)-V-B ≤ S := by dsimp [V,Ls]; omega
+  have mixed := comparison14_66_mixed40 good facts.safeCap cap14 size nine ten
+    (step.inactive_bare_budget facts.free).1 count S le_rfl
+  have left := mixed false
+  have right := mixed true
+  have both := reduced_terminal_width ret stop good step
+  unfold GeneralAllowance.TerminalWidth at both
+  have rawWidth : widthScore G r ≤ 3*W := by
+    rw [widthEq, reduced_widthContact_identity stop ret]
+    unfold widthContactUpper
+    rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq]
+    simp only [widthBase, capWidthCoeff, cap14]
+    dsimp [E,D,X,Ls]
+    omega
+  change 11*U < 9828+6*(400+pure85 D-(D-E))+coupled85Potential 18 (D-E)-22*z at strict
+  change coupled85Potential 18 (D-E) ≤ 11*Jp-6*B+11*(E-T-144) at coupled
+  change 3*(2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false) +
+    GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+Jp) ≤ widthScore G r at both
+  dsimp only [W] at rawWidth
+  omega
+
+/-- Under the existing order-85 inputs, even 40 high vertices
+are excluded by the inactive comparison and coupled payment. -/
+theorem reduced85_high_count_40 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 40 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    False := by
+  have top := facts.top
+  have small : supportSize G ≤ 45 := by omega
+  have cap8 : 8 ≤ safeSetCap 85 := by omega
+  have cap18 : safeSetCap 85 ≤ 18 := by omega
+  obtain ⟨k,P,p,a,b,w,⟨c,good⟩,order,lo,hi,debt,paid⟩ :=
+    leastSlack_paid_walk_at_floor facts.free facts.safeCap cap8 (qFloor := 27) (β := 18)
+      (by decide) facts.floor (localDegreePrice_of_defaultFacts facts cap18)
+      facts.individual facts.bad
+  by_cases hk : k ≤ 15
+  · exact order85_depth_le16_excluded facts cap14 stop done ret src nine ten w good hk lo debt paid
+  by_cases eq : k = 16
+  · subst k
+    have env : GeneralAllowance.allowanceEnvelope 14 27 16 = 82 := by decide +kernel
+    have allow := GeneralAllowance.allowanceAt_le_envelope 14 27 (by decide) 16
+      (graphDebt G (active G)-b) (by omega)
+    rw [env] at allow
+    rw [cap14] at paid
+    norm_num at paid
+    exact order85_depth17_excluded facts cap14 (by omega) small stop done ret src nine ten
+      w.walk good (by omega) (by omega)
+  by_cases eq17 : k = 17
+  · subst k
+    have env : GeneralAllowance.allowanceEnvelope 14 27 17 = 91 := by decide +kernel
+    have allow := GeneralAllowance.allowanceAt_le_envelope 14 27 (by decide) 17
+      (graphDebt G (active G)-b) (by omega)
+    rw [env] at allow
+    rw [cap14] at paid
+    norm_num at paid
+    exact order85_depth18_excluded40 facts cap14 (by omega) small stop done ret src nine ten
+      w.walk good (by omega) (by omega)
+  · have eq18 : k = 18 := by omega
+    subst k
+    cases w with
+    | step prev live least =>
+        exact order85_depth19_excluded40 facts cap14 small stop done ret src nine ten prev live least good
 
 end Erdos151.GeneralLower.PaidDeletion

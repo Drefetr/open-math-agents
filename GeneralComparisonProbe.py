@@ -195,6 +195,88 @@ def order85_high41_certificate():
     return order68_rows, len(margins), second_pass, min(margins)
 
 
+def order85_high40_certificate():
+    """Replay the relaxed order-67 feedback and rounded-gap coupled bound."""
+    for debt in range(146, 184):
+        pure = (4988 - 18 * debt) // 28
+        for gap in range(11):
+            energy = debt - gap
+            upper = 1700 + energy + 2 * pure - 2 * debt
+            reserve = upper - 1196 - (808 - 2 * debt)
+            if energy >= 146 and reserve >= 0:
+                assert reserve <= 10
+                assert upper - 1468 <= 4 * (40 + pure - gap - reserve - 51) + 3
+
+    for degree in range(15):
+        order67_charge = degree**2 + SEEDS[13][66-degree]
+        assert order67_charge >= max(279, 11*degree + 185)
+        order66_charge = degree**2 + SEEDS[13][65-degree]
+        assert order66_charge >= max(4*degree + 240, 267, 9*degree + 195)
+
+    order67 = []
+    for debt in range(154, 219):
+        pure = (4988 - 18 * debt) // 28
+        payment = 846 - 2 * debt
+        for gap in range(19):
+            energy = debt - gap
+            if energy < 154:
+                continue
+            upper = 1700 + energy + 2 * pure - 2 * debt
+            for v in range(19):
+                width = upper - v
+                if width < 1148 + payment:
+                    continue
+                for inactive in (40, 41):
+                    floor = 287
+                    for _ in range(2):
+                        bare = 10 * inactive + pure - gap - v - (width - 4 * floor - 288) // 4
+                        floor = max(floor, (18693 + 11 * bare - 94 * inactive + 66) // 67)
+                    order67.append(4 * floor + payment - width)
+
+    rows = []
+    for k in range(19):
+        row = []
+        for i in range(8 + 7 * (18 - k)):
+            if k == 0:
+                row.append(308 - 22 * min(6, 2 * i // 27))
+            else:
+                row.append(min(440 - 44 * s - 6 * b + rows[k - 1][(2*i+15-2*s-b)//2]
+                               for s in range(min(6, 2*i//(27+k)) + 1)
+                               for b in range(7 - s)))
+        assert all(a >= b for a, b in zip(row, row[1:]))
+        rows.append(row)
+    assert lean_table_nested("GeneralHypothesisEquivalence67.lean", "coupled85Rows") == rows
+
+    order66 = []
+    for debt in range(162, 189):
+        pure = (4988 - 18 * debt) // 28
+        for terminal_energy in range(18, 33):
+            for extra in range(14):
+                energy = terminal_energy + 144 + 2 * extra
+                gap = debt - energy
+                if gap < 0:
+                    continue
+                width = 1700 + energy + 2 * pure - 2 * debt
+                payment = 904 + terminal_energy - energy - 2 * allowance(14, 27, 18, gap)
+                if width >= 1096 + payment:
+                    assert gap <= 14
+                    order66.append(9828 + 6*(400 + pure - gap) + rows[18][(gap + 1)//2]
+                                   - 22 * extra - 11 * width)
+    assert min(order67) == 1
+    assert min(order66) > 0
+    return len(order67), min(order67), len(order66), min(order66)
+
+
+def lean_table_nested(relative_path, name):
+    """Read a rectangular or ragged two-dimensional Lean Nat literal."""
+    import ast
+
+    source = (ROOT / relative_path).read_text(encoding="utf-8")
+    start = source.index("[", source.index(":=", source.index(f"def {name} ")))
+    end = source.index("\n\n", start)
+    return ast.literal_eval(source[start:end])
+
+
 def main():
     closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
     assert supporting_line(73, closed_floors) == (372, 7, 300)
@@ -211,6 +293,8 @@ def main():
     print("Saturated order-85 rows, maximum reserve, minimum scaled bare margin:",
           saturated85_certificate())
     print("Order-85 high-41 compressed certificates:", order85_high41_certificate())
+    print("Order-85 high-40 order-67 and order-66 rows and margins:",
+          order85_high40_certificate())
     print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
     for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
                     (75, 14, 11, 98, 130, 20)]:
