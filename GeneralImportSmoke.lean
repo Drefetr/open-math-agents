@@ -11,6 +11,7 @@ import GeneralLocal28
 import GeneralHypothesisEquivalence67
 import General85HighCount27
 import General85HighCount26
+import General85TerminalWitness
 
 /-! Import smoke test for the general layer after the parametric reduction,
 derived `NoObstruction n`, structured lower/late-region extensions, and exact
@@ -1442,3 +1443,6 @@ example (L floor e0 e1 p : Int)
 #print axioms Order85Numerics.High26.Depth32.certificate
 #print axioms Order85Numerics.High26.Extra25.potential
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_26
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_base_rigidity
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_base_slack

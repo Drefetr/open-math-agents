@@ -3731,3 +3731,39 @@ sources and comparison inputs as the 27-high theorem, with
 `26 ≤ graphHighCount G` in place of 27. It concludes `False`
 with no remaining numerical premise. The proof therefore bounds
 the high count by 25 under those graph hypotheses.
+
+### Order 85, structural reduction for the 25-high gate
+
+`Erdos151.GeneralLower.PaidDeletion.terminal_base_rigidity` uses a
+live vertex and `Facts G (defaultParams n)`. If the live set has at
+most 27 vertices and its energy is below 20, every witness supported
+in the remainder is the same graph, namely the ambient marked graph
+restricted to the live set. That graph has order 27, excess 18 and
+117 edges. The proof uses the witness order and excess floors,
+`energy_contains`, evenness, and equality in edge-set monotonicity.
+An extra live vertex or an extra marked edge would already move the
+terminal state out of the exceptional case.
+
+`Erdos151.GeneralLower.PaidDeletion.terminal_base_slack` also uses
+least slack on that live set. It gives either the denominator-28
+bound `s ≤ (D-18)/28`, the charge-20 bound `s ≤ (D-20)/27`, or
+the induced witness above. The stronger denominator comes from
+the actual live cardinality. The stronger charge can come from
+the actual live energy even when a chosen witness has excess 18.
+
+The structural question is whether the penultimate least-slack
+remainder of the reduced order-85 host can have this induced
+marked live graph, with exactly 25 original inactive vertices.
+Ruling out all ambient witnesses of order 27 and excess 18 would
+suffice, but is stronger. The available path-rank inequality
+`64*order ≤ 102*exc` leaves slack 108 at `(27,18)`. The legacy
+order-67 `Exterior41.exclude27` uses cap-13 exterior data and a
+125-edge floor, and has no established cap-14 counterpart here.
+The reduction supplies no exclusion of the induced configuration.
+Propagating the selected pair through the suffix and checking the
+new endpoint certificates also remain open in Lean.
+
+The pinned serial build exited 0 for `General85TerminalWitness`
+(8,565 MiB peak private memory) and `GeneralImportSmoke`
+(11,173 MiB). Both new lemmas use only `propext`,
+`Classical.choice`, and `Quot.sound`.
