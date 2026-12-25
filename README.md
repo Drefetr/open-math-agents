@@ -2,6 +2,12 @@
 
 Research notes and Lean formalizations for the [K₄-free variant of Erdős Problem 151](https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four/agent.txt).
 
+## Safe sets at orders 85 and above
+
+**Every K₄-free graph on n ≥ 85 vertices has a safe set of size at least min(15, H n).** Here H n is the largest independent-set size guaranteed in every triangle-free graph of order n. A safe set spans no triangle. Every edge it spans must lie in a triangle of the original graph. The resulting clique transversal bound is n − min(15, H n). This gives the full target when H n ≤ 15. The unrestricted problem remains open.
+
+[GeneralCap14Direct.lean](GeneralCap14Direct.lean) proves that if all safe sets have size at most 14, the edges in triangles admit a two-colouring with no monochromatic triangle. The [proof guide](Cap14Research/README.md) also covers the separate [scalar contact estimate](GeneralCap14SmallScalar.lean), [witness floors of 27 and 16](GeneralWitnessOrder.lean) and reproduction commands. The [general-order checkpoint](GeneralN_Checkpoint.md) records the builds and dependency checks.
+
 ## Order 67
 
 **Every K₄-free graph on 67 vertices with at most 25 high vertices has a safe set of size at least 14 and clique transversal number at most 53.** An edge is bare when it belongs to no triangle. A high vertex has at least six bare neighbours. A safe set spans no triangle and contains no bare edge of the original graph.

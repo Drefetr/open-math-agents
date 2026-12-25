@@ -1,5 +1,12 @@
 # Checkpoint: n-parametric general layer
 
+> **Latest cap-14 result.** For n≥85 and K₄-free hosts, the unconditional
+> safe-set bound is now min(15,H n). The full bound follows when H n≤15.
+> See the [proof and reproduction guide](Cap14Research/README.md) and the
+> [checkpoint after c20e0954a4](#direct-cap-14-proof-after-c20e0954a4)
+> for the scalar estimate, independent witness floors and axiom audits.
+> Earlier entries record intermediate hypotheses.
+
 ## Completed in this pass
 
 - `GeneralAllowance.lean`
@@ -4168,3 +4175,527 @@ The smoke audit reports only `propext`, `Classical.choice`,
 and `Quot.sound` for the raw-width lemmas, core floor, core
 exclusion and contact-source wrapper. The independent
 order-67 arithmetic replay passed all 2,376 cases.
+
+## Direct cap-14 proof after c20e0954a4
+
+[The proof guide](Cap14Research/README.md) gives the full inequalities,
+dependencies, replay commands and the distinction between a literal cap
+and an equality with the Ramsey threshold. All new public results are in
+`Erdos151.GeneralLower.PaidDeletion`, with internal lemmas in
+`DirectBand`. The new entry point is `GeneralCap14Direct.lean`.
+
+```lean
+theorem colourable_of_cap14 {n : Nat} {G : SimpleGraph (Fin n)}
+    (lo : 85 ≤ n) (h4 : G.CliqueFree 4) (cap : graphCap G 14) :
+    Erdos151.General.Colourable G
+
+theorem transversal_min_fifteen {n : Nat} {G : SimpleGraph (Fin n)}
+    (lo : 85 ≤ n) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ n - min 15 (H n)
+
+theorem noObstruction_cap14_band {n : Nat}
+    (lo : 85 ≤ n) (hi : n ≤ 97) (cap14 : safeSetCap n = 14) :
+    NoObstruction n
+```
+
+`no_witness_of_cap14`, `reduced_cap14_band_excluded_direct`,
+`noObstruction_of_cap_le_fourteen`, `safe_min_fifteen`, `safe_cap14_band`
+and `transversal_cap14_band` give the witness, actual-cap and safe-set
+forms. The proof takes no supplied witness floor, scalar inequality,
+contact data, completion, signing, retained links, `Nine34`, `Ten` or
+numerical certificate. It does not establish which orders have
+`safeSetCap n = 14`. The full target for larger H is still open.
+`reduced_cap14_band_excluded_core` and all earlier proofs are unchanged.
+
+### Structural results
+
+With s active vertices, let B sum their ambient bare degrees, A count
+the internal part in both directions, E be the induced marked excess,
+X the sum of the positive degree excess over 10 off the active set,
+and D=6s−B. The identities are `debt_eq_B`, `D14_eq` and `X14_eq`.
+For one actual witness Q, `active_bare_lower` proves
+
+    59B ≥ (162+24(n−85))s + 37E + 18 exc(Q) + 96A.
+
+It needs only K₄-freeness and the literal safe-set cap 14.
+`active_bare_lower_reduced` improves this with the optional signing
+restriction. The all-active case is impossible already from the first
+estimate when n≥85. With s≥33, `scalar_large` gives the direct bound
+`28X + 18D + 100(n−85) ≤ 4980` for n≥85. `bare_target_large` and
+`scalar_contact_large` express the requested bare and scalar versions.
+
+The new proof uses `full_meets` and `meeting_bound` to account for
+private repair groups at an arbitrary root. If an anchor misses the
+root neighbourhood it cannot itself have full degree. This removes
+the completion requirement. `directional_repair` includes missing
+bare columns for an arbitrary target. A second estimate uses
+`unhit_bound` and `first_contacts` at high degrees. In `budget_total`
+the two-step counts are collected by middle vertex. `pure_incoming`
+uses the reverse direction to deduct wasted contacts. To count
+triangles on the actual union of supports, `witness_triangle_growth`
+and `active_rank_extend` apply incident-edge rank to newly covered
+vertices. `active_triangle_sum` yields at least 24s+3 exc(Q) ordered
+triangles. The sums in `active_reserve_85`, `inactive_nonneg` and
+`hit_nonneg` and the exact cancellation of the two edge flows are
+the inputs to `CutPrice.bound`.
+
+The direct paid proof bypasses the small-support scalar estimate.
+An independent proof for all support sizes is recorded below. The earlier attempt
+to deduce an upper budget from a lower repair supply fails in direction.
+[The component criterion](Cap14ScalarContactResearch.md) identifies
+what arbitrary skew transfers could achieve. Neither those transfers
+nor their global budget are used in the direct proof. The separate
+`colourable_scalar_fails` shows that a hypothetical colourable
+literal-cap host in the band would satisfy the opposite inequality.
+It does not exhibit such a host. The final `scalar_contact_of_actual_cap`
+in `GeneralCap14SmallScalar` is independent of the exclusion.
+
+### Width argument
+
+`critical_of_witness` and `intrinsic_floors` use the earlier
+order-independent `Order67.G11Core.Critical.twenty_one` and
+`Critical.excess_eight` to supply 21 and 8. `energy_upper` and
+`order_upper` give E<48 and n≤89 in the noncolourable case.
+The new walk chooses maximum remaining bare degree among live
+vertices. Its current minimum debt r gives payment ≥40−4r.
+`debt_erase` bounds the new debt by old debt +6−2r. The monotone
+`advance` and `paid_suffix` propagate a lower tracker on an accounting
+ceiling through arbitrary live-set losses. On the resulting actual
+walk of length k+1, `paid_walk` gives s≥21+k, E≥8(k+1) and
+p+2D≥56,108,156,204,248 for k=0,…,4 respectively.
+
+`endpoint_lower` uses `raw_terminal_width` with its nonnegative
+crossing credit, both comparison graphs on exactly n−1−k vertices,
+and the unconditional core comparison floors. It yields
+`W+2D+20k ≥ 2184+36(n−85)` for W=`graphWidth G`.
+`width_upper` proves strict inequality in the opposite direction
+using seven prices. `DirectBand.exclude` combines these results.
+
+### Verification
+
+All sixteen new modules were compiled from source with the actual
+imports, followed by the updated `GeneralImportSmoke`. Pinned Lean
+4.33.1 ran serially with `-j1 -M16384 -s65536` and a separate
+16 GiB sampled private-memory guard. Baseline dependency objects
+were reused, with the source-matching G11 cache before an older
+flat cache. An initial exploratory import had resolved an older
+private `safe_insert`. Correcting the cache order fixed it.
+These results are for the changed sources with full imports,
+without a clean rebuild of all historical dependencies.
+
+| Module after GeneralCap14 | Seconds | Peak private MiB |
+|---|---:|---:|
+| Prices | 204.9 | 2341 |
+| Intrinsic | 50.1 | 8894 |
+| Contact | 36.6 | 8922 |
+| Pool | 42.4 | 8911 |
+| ActiveRank | 37.9 | 8922 |
+| Repair | 42.9 | 8973 |
+| Paths | 39.6 | 8925 |
+| Cuts | 38.8 | 8925 |
+| Bare | 37.9 | 8917 |
+| Hits | 36.1 | 8957 |
+| Scalar | 33.3 | 8913 |
+| Width | 37.2 | 8927 |
+| Walk | 40.4 | 8928 |
+| Endpoint | 35.9 | 11355 |
+| Boundary | 70.5 | 11343 |
+| Direct | 34.8 | 11346 |
+| GeneralImportSmoke | 33.6 | 11971 |
+
+All exited 0. The 48 new axiom reports give no dependencies for
+13 local checks, only `propext` for the comparison and endpoint
+checks, and subsets of `propext`, `Classical.choice`, `Quot.sound`
+for the graph arguments. A fresh kernel replay against the baseline
+imports accepted all 520 safe declarations, including 407 theorems.
+The one compiler-only recursion helper is excluded by Lean's replay
+API. The first audit script queried the asynchronous elaborator
+index after replay and reported a missing name. Checking the actual
+kernel environment verified all names. See `Cap14Research/ReplayDirect.lean`.
+
+`ReplayCap14Direct.py` independently verified the 120 degree bills,
+3,060 local patterns, 12 prices, two incidence estimates, 767 scalar
+and 4,485 width cases. The largest scalar upper bound is 4980 at
+n=85, s=33. The smallest rational width reserve is 20/31 at n=85,
+s=21, k=0. All nine extension lines, ten comparison lines and 25
+endpoint pairs passed, with equality at n=85 in the five lower
+endpoint prices. The order-67 arithmetic regression passed all
+2,376 cases with minimum reserve 5. The earlier 161,526-profile
+core certificate replay was also preserved.
+
+### Independent witness research
+
+[Order27.md](Cap14Research/order/Order27.md) gives a separate
+argument from 59 exterior vertices and a failed-prescription
+bound. Its Python head-map certificate verifies 87 templates and
+120 drops. The independent C++ enumeration checks 1,977 graphs.
+[Density.md](Cap14Research/density/Density.md) gives an intrinsic
+argument for excess ≥16 at order ≥27. The replay covers 68
+small-link matrices and 882 ten-links with 347 and 160 clauses
+respectively. These were the initial computer-assisted arguments.
+The direct colourability proof uses none of their new finite tests.
+The Lean proof of the order bound uses the stronger prescription
+lemma described below.
+
+### Intrinsic excess and the old contact budget
+
+Two further arguments have been checked independently of the endpoint.
+The [research notes](Cap14Research/README.md) give the derivations,
+proof dependencies and reproduction commands.
+
+```lean
+-- Erdos151.GeneralLower
+theorem minimal_excess_sixteen {n : ℕ} {Q : SimpleGraph (Fin n)}
+    (h4 : Q.CliqueFree 4) (m : Minimal Q) (lo : 27 ≤ order Q) : 16 ≤ exc Q
+theorem witness_excess_sixteen {n : ℕ} {G Q : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (w : Witness G Q) (lo : 27 ≤ order Q) : 16 ≤ exc Q
+theorem excess_sixteen_of_order_floor {n : ℕ} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4) (size : OrderFloor G 27) :
+    ∀ Q, Witness G Q → 16 ≤ exc Q
+theorem no_contact_sources_cap14 {n : ℕ} {G : SimpleGraph (Fin n)} {r : Fin n → ℕ}
+    (lo : 85 ≤ n) (k : G.CliqueFree 4) (cap14 : safeSetCap n = 14) :
+    IsEmpty (ContactSources n G r)
+```
+
+`GeneralWitness16.lean` and `GeneralWitnessRelabel.lean` use
+`Relabel.room` and `Relabel.exists_copy` to put a hypothetical small-excess
+counterexample on 67 labels. Only the support is copied. The intrinsic G11
+density inequality makes this possible. `Witness16.priceTests` establishes
+the link prices via new 8/9-link masks and the existing ten-link tests.
+`price_reduction` leaves only q=27, excess 14, maximum degree 11.
+`light_covered` uses `path_sixteen`, which gives a prescribed core of
+order at least 17, and evaluates the extension with those same price tests. `second_density` forces 324≤322.
+No order-67 ambient cap or current contact estimate is used. The 68 small
+links are checked in 17 batches. The 88 additional clauses use 159 steps
+on 34 links. `Cap14Research/density/MakeFamilies.py` regenerates and compares
+the finite search data. Lean verifies each elimination and its application.
+
+`GeneralContactComponents.lean` proves `ContactRouting.feasible_iff` and
+`ContactRouting.sources_iff`. Integer charges can be routed along bare paths
+exactly when each bare component has nonpositive total demand minus supply.
+The global budget remains necessary. `GeneralSafeDensity.lean` proves
+`PaidDeletion.SafeDensity.density` on subsets with ambient labels. Deleting
+a minimum-degree closed neighbourhood costs at least 14(d+1)−49 ordered
+incidences by Mantel. This gives degree sum at least 14n−595 at cap 14.
+`GeneralContactBudget.lean` combines this with the repair bills.
+`PaidDeletion.DirectBand.floor_over_budget` proves that for n≥85,
+K₄-freeness and **literal** graph cap 14, the sum of the floors alone
+is at least (n+1)(n−27)+452+54(n−85).
+`raw_budget_impossible` adds nonnegative fuel. This proves the old
+certificate impossible independently of noncolourability, completion
+or the Ramsey value. It does not disprove the desired scalar bound.
+`Cap14Research/contact/CheckBudget.py` tests 24 concrete smaller graphs,
+346 deletions, 120 repair bills and the budget margin at all 35 orders
+85–119. No order-85 example is asserted.
+
+All 21 intrinsic witness files compiled against the actual imports,
+serially on pinned Lean 4.33.1 with a 16 GiB limit. Largest finite
+checks in seconds / peak private MiB were `LightData` 149.9 / 3595,
+`ProgramChecks` 191.2 / 1461 and `MaskChecks` 47.6 / 2772.
+`GeneralWitnessRelabel` took 27.8 / 8917 and `GeneralWitness16`
+27.8 / 9769. `GeneralSafeDensity`, `GeneralContactBudget` and
+`GeneralContactComponents` took 29.6 / 8925, 28.1 / 8913 and 28.3 / 8584.
+`GeneralImportSmoke` with all the additions took 32.6 / 11980.
+All exited 0. The 17 additional intrinsic and nine contact axiom
+reports used subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+The direct and contact replay accepted 581 safe declarations including
+464 theorems (175.4 s / 12816 MiB). The witness replay accepted 533
+safe declarations including 384 theorems (356.1 s / 12633 MiB).
+The passes share `GeneralCap14Intrinsic`. Four compiler recursion
+helpers are skipped across the two runs. The first witness replay
+encountered a duplicate autogenerated equation from the small-import
+and mathlib environments. `Cap14Research/ReplayDirect.lean` now compares
+both type and value for such entries against the baseline. All logical
+definitions pass the kernel replay. These builds reuse the compiled
+baseline dependencies. They are neither a narrow extraction nor a clean
+rebuild of every historical dependency. No legacy proof table changed.
+
+### Order from exterior size and the independent witness pair
+
+The order argument is now complete in Lean. The detailed derivation is in
+[Sixty.md](Cap14Research/order/Sixty.md), including the two exceptions in
+the ten-position lemma. [Order27.md](Cap14Research/order/Order27.md)
+records the earlier independent route through nine positions.
+
+```lean
+-- Erdos151.GeneralLower, {n : ℕ} {G Q : SimpleGraph (Fin n)}
+theorem minimal_order_or_exterior (k : G.CliqueFree 4) (cap : graphCap G 14)
+    (sub : Q ≤ G) (m : Minimal Q) : 27 ≤ order Q ∨ n ≤ order Q + 58
+theorem minimal_order_twenty_seven (lo : 85 ≤ n) (k : G.CliqueFree 4)
+    (cap : graphCap G 14) (sub : Q ≤ G) (m : Minimal Q) : 27 ≤ order Q
+theorem order_floor_twenty_seven (lo : 85 ≤ n) (k : G.CliqueFree 4)
+    (cap : graphCap G 14) : OrderFloor G 27
+theorem cap14_witness_floors (lo : 85 ≤ n) (k : G.CliqueFree 4)
+    (cap : graphCap G 14) :
+    OrderFloor G 27 ∧ ∀ Q, Witness G Q → 16 ≤ exc Q
+```
+
+* `WitnessOrder/Ceilings.lean`, `Order27.limits_of_exterior`. A subgraph
+  with supported minimum degree eight and at least 59 exterior vertices
+  has maximum degree eleven. The sum of the excesses over eight of the
+  neighbours is at most 12, 12, 6 or 2 for degrees 8, 9, 10 or 11.
+  The proof counts exterior vertices with zero, one and multiple
+  contacts into a link. Private bare groups share the safe-set budget
+  when anchors are removed. The extension tests use ambient labels.
+* `Prescription/Sixty.lean`, `Erdos151.Prescription.sixty`. On 67 labels
+  suppose a K₄-free graph admits a good unrestricted colouring. If a
+  triangle-free set of size at most nine cannot have all its internal
+  edges blue in any good colouring, the graph has at least 60 unordered
+  edges. Any isolates used in changing labels carry no edges.
+  `Prescription.covered_all` checks 7,365 ten-position upper matrices
+  and 43,295 references in 16 blocks. Every reference goes backwards,
+  with an explicit permutation and edge inclusion. Four-clique, head,
+  tripartite and subdivision tests cover all subgraphs of the last
+  matrix. The initial checker missed the case of two endpoints pointing
+  at a common head. Their triangle is immediate. The corrected check
+  and independent `order/Check60.py` agree. No 65-edge bound is assumed.
+* `WitnessOrder/Actual.lean`, `Order27.order_of_limits`. For each oriented
+  edge (a,b) at a critical star, remove b and minimise the graph on
+  which the prescribed colouring is impossible.
+  The loss bounds distinguish retaining and dropping the centre.
+  The union of the eligible retained subsets eliminates tens after
+  elevens have been eliminated. Summing at the remaining eights and
+  nines gives the contradiction for order at most 26. Combining the
+  exterior dichotomy with n≥85 and then the intrinsic density argument
+  gives the pair in `GeneralWitnessOrder.lean`.
+
+These proofs do not invoke either cap-14 exclusion, scalar contact,
+completion, or a Ramsey value. The pair (27,16) does not instantiate
+the excess-18 premise of `reduced_cap14_band_excluded_core`. The direct
+colourability theorem needs only the earlier intrinsic pair (21,8).
+
+### Scalar contact for every nonempty active set
+
+The complete argument, with an integral counterexample to using just
+the three aggregate cut inequalities, is in the
+[research notes](Cap14Research/README.md). The relaxation has s=27,
+E=D=16, X=190 and demand 5,608 at order 85. It cannot be realised.
+A pure degree-14 vertex would require at least 37 bare contacts from
+its eleven inactive neighbours to the active outsiders. Those eleven
+neighbours can supply at most 33. This is why the proof adds a
+restriction comparison.
+
+```lean
+-- Erdos151.GeneralLower.PaidDeletion.DirectBand
+-- {n : ℕ} {G Q : SimpleGraph (Fin n)}
+theorem active_energy_sixteen (lo : 85 ≤ n) (h4 : G.CliqueFree 4)
+    (cap : graphCap G 14) (w : Witness G Q) : 16 ≤ exc (J G)
+theorem scalar_of_witness (lo : 85 ≤ n) (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    (w : Witness G Q) :
+    28*X14 G + 18*D14 G + 100*((n : ℤ)-85) ≤ 4920
+theorem bare_target_of_witness (lo : 85 ≤ n) (h4 : G.CliqueFree 4)
+    (cap : graphCap G 14) (w : Witness G Q) :
+    108*(supportSize G : ℤ) + 28*X14 G + 100*((n : ℤ)-85) - 4920 ≤ 18*B G
+theorem scalar_iff_noncolourable (lo : 85 ≤ n) (hi : n ≤ 97) (h4 : G.CliqueFree 4)
+    (cap : graphCap G 14) :
+    28*X14 G + 18*D14 G ≤ (((n+1)*(n-27) : ℕ) : ℤ) ↔ ¬ Colourable G
+
+-- Erdos151.GeneralLower.PaidDeletion
+theorem scalar_contact_of_actual_cap {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 85 ≤ n)
+    (h4 : G.CliqueFree 4) (cap14 : safeSetCap n = 14) (cap : graphCap G (safeSetCap n)) :
+    CoreBand.ScalarContact G
+```
+
+* `GeneralCap14Average.lean`, `restrict_average`,
+  keeps t≥2 of s designated positions and all other vertices. At least
+  a fraction θ=1−t(t−1)/(s(s−1)) of their weighted load is lost from
+  the ordered mass. Greedily remove a position with maximum weighted
+  degree. This proof works for arbitrary designated sets, with no
+  liveness or payment premise.
+* `GeneralCap14Restriction.lean`, `support_comparison`. Use t=26.
+  Every such remainder is colourable since any witness in it would
+  use at most 26 active positions. If F is the comparison floor at
+  order n+26−s, then W≥4F+θ(20s+E−2D). Ambient edge labels are kept.
+  `supportFloor_valid` uses 9d+346 at m=79 for 449 unordered edges,
+  and the earlier lines at m=80 through 89.
+* Two arguments supply E≥16. The individual witness estimate gives
+  `scalar_of_witness` independently of any deletion step. For
+  `scalar_of_order`, `single_deletion_price` bounds weighted degree
+  plus D by 27 whenever deleting that vertex gives a colourable
+  remainder. The maximum on the active set would imply
+  s(D−7)+E≤2D, impossible at s≥21 and D≥E≥8.
+  `survives_max_weight` and the eight-unit energy drop then give
+  `active_energy_sixteen`, with no order-27 or excess-16 input.
+  This second argument supplies the actual-cap wrapper. It uses no
+  numerical assumption, paid walk, or cap-14 exclusion.
+* Both use `scalar_of_energy`. At s=27 through 32,
+  `GeneralCap14SmallPrices.lean` checks 18,360 local inequalities
+  for one common choice of weights. The individual witness only
+  pays eight. `GeneralCap14SmallScalar.lean`, `joint_price`,
+  `support_checked` and `price_to_scalar` eliminate W. Since θ≤6/16
+  and D≥E≥16, the result is strictly below 4921 after adding
+  100(n−85). The least rational reserve is 75/403 at n=85, s=32.
+  Integrality gives 4920, improving the original target by 68 at
+  n=85. For s≥33 the previous scalar prices with the improved
+  aggregate floor suffice. `order_upper` limits n to at most 89
+  once a witness exists.
+
+At the actual cap, `not_colourable_of_cap` supplies noncolourability.
+This explains the distinction from the literal cap 14 in the last
+two declarations. No completion, no-signing, retention, component
+transfer or raw supply budget is used to infer the scalar inequality.
+
+### Literal-cap counterexample criterion
+
+`GeneralCap14Literal.lean` characterises the literal-cap question
+without assuming any value of H in the band. For 85≤n≤97 the scalar
+inequality holds for **every** K₄-free graph satisfying `graphCap G 14`
+if and only if 15≤H n (`literal_universal_iff`).
+Even with `Complete G`, `NoSigning G` and a retained link assignment,
+a literal-cap counterexample exists if and only if H n≤14
+(`literal_failure_iff`). A failure gives a good colouring, hence a
+safe set of size H n. Conversely, `complete_at_H` takes a triangle-free
+graph with no independent set of size H n+1 and maximises it under
+edge inclusion. Each missing edge has a common neighbour. All edges
+are bare, and `empty_retention` supplies the link assignment. If
+H n≤14 this is a literal-cap host with strict reverse inequality.
+It never satisfies the actual cap H n−1. This conditional construction
+does not exhibit any order in the band with H n≤14.
+
+### Final source verification
+
+A second build into an empty output directory checked every new proof
+file and the actual import smoke test with full imports. These are the
+pinned Lean 4.33.1 executable (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`),
+serial `-j1 -M16384 -s65536` and a 16 GiB sampled private-memory guard.
+The final successful invocations totalled 2,854.2 seconds. The numbers below
+sum their elapsed times and take the maximum sampled private allocation
+within each group. The source hashes and import ordering were checked
+after the build.
+
+| Source group | Files | Seconds | Peak private MiB |
+|---|---:|---:|---:|
+| Direct incidence and width | 16 | 659.6 | 11354 |
+| Density of safe subsets, budget and routing | 3 | 107.5 | 8924 |
+| Intrinsic witness excess and relabelling | 21 | 623.3 | 9773 |
+| Prescribed colour and ten-position census | 24 | 658.4 | 1471 |
+| Critical witness order and exterior bounds | 13 | 512.4 | 11371 |
+| Weighted restriction, scalar estimate and literal cap | 5 | 243.4 | 11388 |
+| GeneralImportSmoke | 1 | 49.6 | 12006 |
+
+All 83 modules exited 0 with no warnings. A first attempt at the
+one-deletion price left `edgeLine (n-1-0)` and `edgeLine (n-1)`
+as unrelated terms in integer arithmetic. An explicit `Nat.sub_zero`
+rewrite fixed it. The two proofs of aggregate energy are independent.
+The first version of the small-support certificate used 16 both on
+the individual witness and on the whole active graph, giving a minimum
+reserve 14072/2821 below 4920. Using only eight on the individual gives
+the same integer bound with the smaller strict reserve recorded above.
+
+The smoke test includes 114 new `#print axioms` reports. Thirteen are
+axiom-free, four use only `propext`, four use `propext` and `Quot.sound`,
+and 93 use these two and `Classical.choice`. `Cap14Research/Dependencies.lean`
+walks the compiled proof terms. Across all 82 proof modules its 2,348
+safe entries, including 1,831 theorem entries, reach 30,350 declarations.
+The same three axioms are the entire list. The direct colourability
+proof reaches neither new witness proof nor either scalar argument.
+The individual excess theorem and the exterior order theorem do not
+depend on one another. The two scalar routes share the fixed-size
+comparison, but the actual-cap wrapper avoids the intrinsic density
+theorem and the witness-pair route avoids the one-deletion argument.
+Neither uses a paid walk, `ContactSources` or the general exclusion.
+An initial check banning the entire `Order85Numerics` namespace also
+banned the definition `Cap14Band.contact n = (n+1)*(n-27)` in the existing
+scalar interface. The audit now requires precisely this polynomial
+there and rejects all other names in that namespace.
+
+All 12 Python commands in [the reproduction guide](Cap14Research/README.md)
+passed, including the old 161,526-profile core replay and the 2,376
+order-67 checks. The separate portable C++17 census with assertions
+reproduced 1,976 head assignments and the one tripartite exception.
+The test of the completion-free estimate includes 21 incomplete graphs,
+244 uncovered pairs and 373 roots. It maximises over targets by collecting
+positive gains at each bare column. There were 26 tight rows.
+`CheckAverage.py` also checked 13,572 actual weighted restrictions and
+106,225 one-deletion degree cases. The largest adjusted large-support
+price was 14723/3 at n=85, s=33. All tests on smaller graphs concern
+specific graph estimates. None claims an order-85 counterexample.
+
+### Consumer tests and verification of earlier proof bodies
+
+The smoke test also checks two definitions by reflexivity. The version
+of H in the build is the supremum of independent-set sizes guaranteed
+by triangle-freeness. The clique transversal number is the infimum of
+sizes of vertex sets hitting every maximal clique of size at least two.
+Three consumers use the new results with H n≤15, with the scalar
+inequality written out using `graphPureExcess` and `graphDebt`, and with
+the individual bound written as `16 ≤ twice Q - 8 * (order Q : ℤ)`.
+Only these five examples were added after the source reviews. The
+82 proof source hashes were unchanged.
+
+The additional checks used the same serial configuration. The build
+used the previous compiled dependencies and was not a clean compilation
+of all historical sources. Eight older objects had timestamps predating
+their source files. Fresh builds of `Order85Numerics` and
+`Order85High23Numerics.Depth16` through `Depth22` agreed with the
+cache on all 298 safe declaration types and bodies. None of those
+modules occurs in the project dependency list for the new proofs.
+
+The first version of `ReplayClosure.lean` started with Mathlib. It read the
+project objects as data, collected the declarations referenced in the
+new proofs and sent them to the Lean kernel in dependency order.
+It checked the full private view of each split module once. Reading
+all views as separate definitions initially gave a spurious conflict
+between exported and private versions of the same declaration.
+The checker rejects mismatched definitions, missing dependencies,
+project axioms and dependencies on unsafe or partial declarations.
+No project module is an import of the starting environment.
+
+The kernel checked 9,433 earlier declarations in 226 modules. These
+comprised 5,002 declarations in 82 modules from the G11 build,
+4,104 in 132 `order67_lean` modules, 301 in eight other project modules
+and 26 in four formal-conjectures modules. Each of the 82 matched
+the G11 manifest on both object hash and source hash, allowing
+normalisation of CRLF to LF on 51 source files. All 226 have
+corresponding source files. Only H is needed from the official
+problem module.
+
+The transitive replay then checked 2,346 distinct new safe declarations,
+including 1,829 theorems. Two entries in the smoke inventory were copies
+of earlier generated equations. `Bool.toNat.eq_1` occurs in Batteries
+and `Erdos151.Order67.Failure.headPaint.eq_1` in the original
+`order67_lean.failure65.Orient`. The total, including
+the earlier modules, is 11,779 declarations and 7,982 theorems. This
+took 3,622.4 seconds and peaked at 15,011 MiB of private memory.
+The six compiler-only recursion helpers play no role in the proof terms.
+The separate dependency audit took 60.2 seconds and peaked at
+12,263 MiB. Adding the smoke examples left the axiom output unchanged.
+The last five modules also passed a separate replay against the
+existing dependency environment. This checked 120 safe declarations,
+including 111 theorems, in 139.8 seconds at 12,850 MiB peak. These
+figures are separate from the fresh source build.
+
+#### Replay from Lean with a smaller memory footprint
+
+After the successful replay from Mathlib, the final
+`Cap14Research/ReplayClosure.lean` reduces the starting environment to
+Lean itself. An independent inventory without a module list read 11,874
+modules outside Lean and selected 891, including all 82 new proof
+modules. It took 44.6 seconds and peaked at 11,075 MiB. The other 809
+module names form `Cap14Research/ReplayModules.txt`. The list limits
+object loading. The checker always starts from every safe declaration in
+the 82 proof modules and follows the constants in types and proof terms.
+In a negative test, removing `Order67G11CoreEight` from a private copy of
+the list failed on the missing `Critical.excess_eight` declaration.
+
+The new run replayed 21,761 declarations in 809 earlier modules,
+including 14,799 theorems, followed by the 2,346 new declarations.
+That checks 24,107 declarations in total, including 16,628 theorems.
+It took 3,876.1 seconds and peaked at 7,117 MiB. Compared with the
+replay starting from Mathlib, this additionally checks 12,188
+declarations in 572 Mathlib modules, 139 in ten Batteries modules
+and one from Aesop. The inventory and replay
+with the list found the same six group counts as the discovery run.
+
+Two details matter for reproduction. The module component `151` in
+`FormalConjectures.ErdosProblems.151` must be read as a string, since a
+numeric name node is invalid as a Lean import. Also, two library
+modules can generate the same private equation with different proofs.
+A check requiring matching bodies for every library duplicate encountered
+this at `Nat.factorial.eq_def`. The final checker follows Lean's replay rule
+for those theorem duplicates. It compares names, types, universe
+parameters and mutual names, then checks the selected proof when it is
+used. Duplicates generated in the new source must match on the proof
+term as well. Only the two earlier equations named above needed this
+treatment.

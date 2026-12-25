@@ -17,6 +17,14 @@ import General85HighCount19
 import General85AllCounts
 import GeneralCap14Band
 import GeneralCap14CoreBand
+import GeneralCap14Direct
+import GeneralCap14Boundary
+import GeneralWitness16
+import GeneralWitnessOrder
+import GeneralCap14SmallScalar
+import GeneralCap14Literal
+import GeneralContactComponents
+import GeneralContactBudget
 import General85TerminalWitness
 
 /-! Import smoke test for the general layer after the parametric reduction,
@@ -1482,3 +1490,188 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced_cap14_band_excluded_of_sources
 
 #check Erdos151.GeneralLower.PaidDeletion.reduced_cap14_band_excluded_core
+
+example {n : Nat} (lo : 85 ≤ n) (hi : n ≤ 97) (cap14 : safeSetCap n = 14) :
+    Erdos151.General.NoObstruction n :=
+  PaidDeletion.noObstruction_cap14_band lo hi cap14
+
+-- Pin the quantities in the two public conclusions to their original definitions.
+example (n : ℕ) : Erdos151.H n =
+    sSup {k : ℕ | ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 → ∃ s, G.IsNIndepSet k s} := rfl
+
+example {n : ℕ} (G : SimpleGraph (Fin n)) : G.cliqueTransversalNumber =
+    sInf {k : ℕ | ∃ T : Finset (Fin n),
+      (∀ S : Finset (Fin n), Maximal (fun A : Finset (Fin n) => G.IsClique (A : Set (Fin n))) S ∧
+        2 ≤ S.card → ∃ v ∈ S, v ∈ T) ∧ T.card = k} := rfl
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 85 ≤ n) (h4 : G.CliqueFree 4)
+    (limit : Erdos151.H n ≤ 15) : G.cliqueTransversalNumber ≤ n - Erdos151.H n := by
+  simpa only [min_eq_right limit] using PaidDeletion.transversal_min_fifteen lo h4
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 85 ≤ n) (h4 : G.CliqueFree 4)
+    (cap14 : safeSetCap n = 14) (cap : graphCap G (safeSetCap n)) :
+    28 * (∑ v : Fin n, graphPureExcess G (active G) v) + 18 * graphDebt G (active G) ≤
+      (((n+1)*(n-27) : ℕ) : ℤ) :=
+  PaidDeletion.scalar_contact_of_actual_cap lo h4 cap14 cap
+
+example {n : ℕ} {G Q : SimpleGraph (Fin n)} (lo : 85 ≤ n) (h4 : G.CliqueFree 4)
+    (cap : graphCap G 14) (w : Witness G Q) :
+    27 ≤ order Q ∧ 16 ≤ twice Q - 8 * (order Q : ℤ) := by
+  obtain ⟨size, excess⟩ := cap14_witness_floors lo h4 cap
+  exact ⟨size Q w, excess Q w⟩
+
+#print axioms PaidDeletion.DirectBand.incidenceTest_checked
+#print axioms PaidDeletion.DirectBand.scalar33_checked
+#print axioms PaidDeletion.DirectBand.scalar34_checked
+#print axioms PaidDeletion.DirectBand.scalar36_checked
+#print axioms PaidDeletion.DirectBand.energyPrice_checked
+#print axioms PaidDeletion.DirectBand.orderPrice_checked
+#print axioms PaidDeletion.DirectBand.width21_checked
+#print axioms PaidDeletion.DirectBand.width22_checked
+#print axioms PaidDeletion.DirectBand.width23_checked
+#print axioms PaidDeletion.DirectBand.width24_checked
+#print axioms PaidDeletion.DirectBand.width25_checked
+#print axioms PaidDeletion.DirectBand.width26_checked
+#print axioms PaidDeletion.DirectBand.width28_checked
+#print axioms PaidDeletion.DirectBand.edgeTest_checked
+#print axioms PaidDeletion.DirectBand.endpoints_checked
+#print axioms PaidDeletion.DirectBand.intrinsic_floors
+#print axioms PaidDeletion.DirectBand.meeting_bound
+#print axioms PaidDeletion.DirectBand.repairBill_eq
+#print axioms PaidDeletion.DirectBand.directional_repair
+#print axioms PaidDeletion.DirectBand.active_triangle_sum
+#print axioms PaidDeletion.DirectBand.active_reserve_sum
+#print axioms PaidDeletion.DirectBand.inactive_reserve_sum
+#print axioms PaidDeletion.DirectBand.hit_sum
+#print axioms PaidDeletion.DirectBand.debt_eq_B
+#print axioms PaidDeletion.DirectBand.active_bare_lower
+#print axioms PaidDeletion.DirectBand.active_bare_lower_reduced
+#print axioms PaidDeletion.DirectBand.CutPrice.bound
+#print axioms PaidDeletion.DirectBand.scalar_large
+#print axioms PaidDeletion.DirectBand.bare_target_large
+#print axioms PaidDeletion.DirectBand.scalar_contact_large
+#print axioms PaidDeletion.DirectBand.energy_upper
+#print axioms PaidDeletion.DirectBand.order_upper
+#print axioms PaidDeletion.DirectBand.width_upper
+#print axioms PaidDeletion.DirectBand.debt_erase
+#print axioms PaidDeletion.DirectBand.paid_walk
+#print axioms PaidDeletion.DirectBand.endpoint_lower
+#print axioms PaidDeletion.DirectBand.colourable_scalar_fails
+#print axioms PaidDeletion.DirectBand.exclude
+
+#print axioms PaidDeletion.colourable_of_cap14
+#print axioms PaidDeletion.no_witness_of_cap14
+#print axioms PaidDeletion.reduced_cap14_band_excluded_direct
+#print axioms PaidDeletion.scalar_contact_of_actual_cap
+#print axioms PaidDeletion.noObstruction_of_cap_le_fourteen
+#print axioms PaidDeletion.noObstruction_cap14_band
+#print axioms PaidDeletion.safe_min_fifteen
+#print axioms PaidDeletion.transversal_min_fifteen
+#print axioms PaidDeletion.safe_cap14_band
+#print axioms PaidDeletion.transversal_cap14_band
+
+#check PaidDeletion.DirectBand.scalar_contact_large
+#check PaidDeletion.colourable_of_cap14
+#check PaidDeletion.noObstruction_cap14_band
+#check PaidDeletion.transversal_min_fifteen
+#check PaidDeletion.transversal_cap14_band
+-- The intrinsic witness argument is independent of the cap-14 endpoint.
+#print axioms Erdos151.Witness16.light_checked
+#print axioms Erdos151.Witness16.pairs_checked
+#print axioms Erdos151.Witness16.programs_checked
+#print axioms Erdos151.Witness16.newClauses
+#print axioms Erdos151.Witness16.screen_data
+#print axioms Erdos151.Witness16.priceTests
+#print axioms Erdos151.Witness16.price_reduction
+#print axioms Erdos151.Witness16.light_covered
+#print axioms Erdos151.Witness16.second_density
+#print axioms Erdos151.Witness16.excess_sixteen
+#print axioms Relabel.room
+#print axioms Relabel.Labels.minimal
+#print axioms Relabel.Labels.exc_eq
+#print axioms Relabel.exists_copy
+#print axioms minimal_excess_sixteen
+#print axioms witness_excess_sixteen
+#print axioms excess_sixteen_of_order_floor
+
+#check minimal_excess_sixteen
+#check witness_excess_sixteen
+#check excess_sixteen_of_order_floor
+
+-- The clipped supply already exceeds the proposed raw contact budget.
+#print axioms ContactRouting.feasible_iff
+#print axioms ContactRouting.sources_iff
+#print axioms PaidDeletion.SafeDensity.density
+#print axioms PaidDeletion.SafeDensity.degree_sum14
+#print axioms PaidDeletion.DirectBand.clipped_floor
+#print axioms PaidDeletion.DirectBand.floor_degree
+#print axioms PaidDeletion.DirectBand.floor_over_budget
+#print axioms PaidDeletion.DirectBand.raw_budget_impossible
+#print axioms no_contact_sources_cap14
+
+#check ContactRouting.sources_iff
+#check PaidDeletion.DirectBand.floor_over_budget
+#check no_contact_sources_cap14
+
+-- The prescription and small-support proof have no input from the cap-14 endpoint.
+#print axioms Erdos151.Prescription.node_sound
+#print axioms Erdos151.Prescription.covered_all
+#print axioms Erdos151.Prescription.ten_positions
+#print axioms Erdos151.Prescription.sixty
+#print axioms Order27.firm_mass
+#print axioms Order27.no_eleven
+#print axioms Order27.no_ten
+#print axioms Order27.drop_all
+#print axioms Order27.order_from_outcomes
+#print axioms Order27.bill_of_missing
+#print axioms Order27.order_of_limits
+#print axioms Order27.local_comparison
+#print axioms Order27.exterior_family
+#print axioms Order27.Family.total
+#print axioms Order27.exterior_ceiling
+#print axioms Order27.limits_of_exterior
+#print axioms minimal_order_or_exterior
+#print axioms minimal_order_twenty_seven
+#print axioms order_floor_twenty_seven
+#print axioms cap14_witness_floors
+
+#check Erdos151.Prescription.sixty
+#check Order27.order_of_limits
+#check Order27.limits_of_exterior
+#check minimal_order_or_exterior
+#check cap14_witness_floors
+
+-- The scalar inequality now follows before applying any exclusion theorem.
+#print axioms PaidDeletion.DirectBand.restrict_average
+#print axioms PaidDeletion.DirectBand.single_deletion_price
+#print axioms PaidDeletion.DirectBand.survives_max_weight
+#print axioms PaidDeletion.DirectBand.active_energy_sixteen
+#print axioms PaidDeletion.DirectBand.support_comparison
+#print axioms PaidDeletion.DirectBand.supportFloor_valid
+#print axioms PaidDeletion.DirectBand.supportPrice_checked
+#print axioms PaidDeletion.DirectBand.support_checked
+#print axioms PaidDeletion.DirectBand.price_to_scalar
+#print axioms PaidDeletion.DirectBand.joint_price
+#print axioms PaidDeletion.DirectBand.scalar_of_order
+#print axioms PaidDeletion.DirectBand.scalar_of_energy
+#print axioms PaidDeletion.DirectBand.scalar_small
+#print axioms PaidDeletion.DirectBand.scalar_of_witness
+#print axioms PaidDeletion.DirectBand.bare_target_of_witness
+#print axioms PaidDeletion.DirectBand.scalar_iff_noncolourable
+
+#check PaidDeletion.DirectBand.survives_max_weight
+#check PaidDeletion.DirectBand.active_energy_sixteen
+#check PaidDeletion.DirectBand.scalar_of_order
+#check PaidDeletion.DirectBand.support_comparison
+#check PaidDeletion.DirectBand.scalar_of_witness
+#check PaidDeletion.DirectBand.bare_target_of_witness
+#check PaidDeletion.DirectBand.scalar_iff_noncolourable
+#check PaidDeletion.scalar_contact_of_actual_cap
+
+-- Sharpness of literal-cap quantification with optional completion and retention.
+#print axioms PaidDeletion.DirectBand.complete_at_H
+#print axioms PaidDeletion.DirectBand.empty_retention
+#print axioms PaidDeletion.DirectBand.literal_failure_iff
+#print axioms PaidDeletion.DirectBand.literal_universal_iff
+#check PaidDeletion.DirectBand.literal_failure_iff
+#check PaidDeletion.DirectBand.literal_universal_iff
