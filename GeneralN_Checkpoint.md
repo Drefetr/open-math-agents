@@ -3660,3 +3660,74 @@ The smoke test audited all sixteen certificates, the literal
 arithmetic bridge and the final exclusion. The certificates use
 `propext` and `Quot.sound`. The bridge and exclusion also use
 `Classical.choice` (printed as `choice` in this run).
+
+### Order 85, 26-high gate
+
+The graph argument uses the existing conditional hypotheses from the
+27-high gate. The 27-high certificate also excludes hosts with at
+least 27 inactive vertices via `reduced85_inactive_count_27`.
+Since the high count is at most the inactive count, only exactly
+26 inactive vertices require the new scan.
+
+`terminal_coupled_comparison_sides` retains the two integer comparison
+edge counts before summing them. `High26.terminal_numeric` uses signed
+global line slopes, with nonnegative payment and loss weights checked
+against the existing cap-13 child floors. It derives the root domain
+from the host contact inequality. `High26.exclude` applies both
+potentials to the same least-slack walk where needed. It makes no
+additional graph assumptions or Ramsey seed assumptions.
+
+The exact scan covers all eligible debt and excess pairs within
+`D ≤ 277` at fixed inactive count 26. The generator reuses the
+unchanged predecessor rows, emits new rows for depths 23–26 and
+32, and emits a separate depth-25 table for weights 12 and 11.
+Lean checks the packed rows in 16-gap slices and endpoint margins
+in four-gap slices. The independent Python replay gives:
+
+| Depth | Eligible pairs | Minimum scaled margin |
+|---:|---:|---:|
+| 16 | 188 | 2448 |
+| 17 | 568 | 1874 |
+| 18 | 1390 | 1272 |
+| 19 | 3260 | 1001 |
+| 20 | 3534 | 808 |
+| 21 | 3607 | 314 |
+| 22 | 3402 | 68 |
+| 23 | 2926 | 18 |
+| 24 | 2346 | 58 |
+| 25 | 1830 | -2 |
+| 26 | 1378 | 72 |
+| 27 | 990 | 128 |
+| 28 | 666 | 444 |
+| 29 | 406 | 682 |
+| 30 | 210 | 1172 |
+| 31 | 78 | 1528 |
+| 32 | 10 | 1664 |
+
+The only nonpositive row has depth 25 and `D = B = 218`.
+The relaxed margin forces `E = 218`, `X = 38`, and zero net
+width slack on that row. The baseline floor and ordinary payment
+give `710 ≤ p ≤ 782`. The two individual edge bounds and the
+main potential leave just `(p,J) = (726,21)` and `(778,82)`.
+Lean's `Order85Numerics.High26.depth25_exception` eliminates both
+using `12*p - 11*J ≥ 8486`. The extra table supplies this bound
+with zero auxiliary excess, on the same walk.
+
+The pinned numerical modules, including all seventeen depth
+certificates and the extra table, compiled. The highest sampled
+private memory was 2,652 MiB at depth 32. `GeneralLower` built at
+8,868 MiB and the full `GeneralHypothesisEquivalence67` at 11,909
+MiB using the serial 16 GiB builder.
+
+`General85HighCount27` rebuilt in 28.1 seconds at 11,120 MiB.
+`General85HighCount26` and `GeneralImportSmoke` each built in
+27.3 seconds, at 11,166 MiB and 11,172 MiB respectively. The
+smoke audit found only `propext` and `Quot.sound` for the new
+potential certificates. The final theorem
+`Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_26`
+also uses `Classical.choice`. Its hypotheses are the same facts,
+cap value, no-signing, completeness, retained links, contact
+sources and comparison inputs as the 27-high theorem, with
+`26 ≤ graphHighCount G` in place of 27. It concludes `False`
+with no remaining numerical premise. The proof therefore bounds
+the high count by 25 under those graph hypotheses.

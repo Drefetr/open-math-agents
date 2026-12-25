@@ -3761,7 +3761,7 @@ theorem coupled_relaxed_endpoint {weight lossWeight base E D X Y L J S p z R cha
 
 /-- The normalized mixed comparison inequality puts both terminal
 comparison graphs on the same width and bare-incidence budget. -/
-theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
+theorem terminal_coupled_comparison_sides {n m : Nat} {G : SimpleGraph (Fin n)}
     {r : Fin n → Nat} {L : Links G r} (h4 : G.CliqueFree 4)
     (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
     (stop : NoSigning G) (ret : Retained L)
@@ -3774,12 +3774,12 @@ theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
     (inactiveLine : ∀ d : Nat, d ≤ 14 → d < m → t*d+v ≤ (d : Int)*d+F d) :
     let I : Int := (inactiveVertices G).card
     let S := ∑ x ∈ inactiveVertices G, into (bare G) P x
-    let X := ∑ x : Fin n, graphPureExcess G (active G) x
-    let D := graphDebt G (active G)
-    let E := exc (J G)
-    let L := graphWidthSlack G (active G)-graphCrossingMarks G (active G)
-    let W := widthBase n+E+2*X-2*D-L
-    4*((m : Int)*u+(v-u)*I)+4*(t-a)*S+((m : Int)-2*a)*p ≤ ((m : Int)-2*a)*W := by
+    (∀ b : Bool, (m : Int)*u+(v-u)*I+(t-a)*S ≤
+      ((m : Int)-2*a)*GeneralAllowance.graphEdgeCount (side (untrimmed good) b)) ∧
+    2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p ≤
+      widthBase n+exc (J G)+2*(∑ x : Fin n, graphPureExcess G (active G) x)-
+        2*graphDebt G (active G)-(graphWidthSlack G (active G)-graphCrossingMarks G (active G)) := by
   dsimp only
   let I := inactiveVertices G
   let S := ∑ x ∈ I, into (bare G) P x
@@ -3834,8 +3834,6 @@ theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
     change _ ≤ weight*GeneralAllowance.graphEdgeCount H
     dsimp [weight]
     linarith only [sideBound, bonusBound]
-  have left := one false
-  have right := one true
   have price : widthScore G r = 3*W := by
     rw [reduced_widthContact_identity stop ret]
     unfold widthContactUpper
@@ -3846,9 +3844,34 @@ theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
   unfold GeneralAllowance.TerminalWidth at width
   have normalized : 2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
       GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p ≤ W := by omega
-  have scaled := Int.mul_le_mul_of_nonneg_left normalized weight0
-  change 4*((m : Int)*u+(v-u)*(I.card : Int))+4*(t-a)*S+weight*p ≤ weight*W
-  change _ ≤ weight*W at scaled
+  exact ⟨one, normalized⟩
+
+/-- Sum the two individual comparison charges and apply terminal width. -/
+theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
+    {r : Fin n → Nat} {L : Links G r} (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
+    (stop : NoSigning G) (ret : Retained L)
+    {P : Finset (Fin n)} {j p credit c} (w : Walk G j P p credit)
+    (good : GoodColouring (restrict (markedGraph G) P) c)
+    (size : P.card = m) {F : Nat → Nat}
+    (closed : ∀ d, d ≤ 14 → d < m → GeneralAllowance.ComparisonEdgeFloor (N := n) 13 (m-d-1) (F d))
+    {a u t v : Int} (slopes : a ≤ t) (weight0 : 0 ≤ (m : Int)-2*a)
+    (mainLine : ∀ d : Nat, d ≤ 14 → d < m → a*d+u ≤ (d : Int)*d+F d)
+    (inactiveLine : ∀ d : Nat, d ≤ 14 → d < m → t*d+v ≤ (d : Int)*d+F d) :
+    let I : Int := (inactiveVertices G).card
+    let S := ∑ x ∈ inactiveVertices G, into (bare G) P x
+    let X := ∑ x : Fin n, graphPureExcess G (active G) x
+    let D := graphDebt G (active G)
+    let E := exc (J G)
+    let L := graphWidthSlack G (active G)-graphCrossingMarks G (active G)
+    let W := widthBase n+E+2*X-2*D-L
+    4*((m : Int)*u+(v-u)*I)+4*(t-a)*S+((m : Int)-2*a)*p ≤ ((m : Int)-2*a)*W := by
+  dsimp only
+  obtain ⟨one, width⟩ := terminal_coupled_comparison_sides h4 cap cap14 stop ret w good
+    size closed slopes weight0 mainLine inactiveLine
+  have left := one false
+  have right := one true
+  have scaled := Int.mul_le_mul_of_nonneg_left width weight0
   linarith only [scaled,left,right]
 
 end PaidDeletion

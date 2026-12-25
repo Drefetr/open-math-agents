@@ -10,6 +10,7 @@ import GeneralLocal
 import GeneralLocal28
 import GeneralHypothesisEquivalence67
 import General85HighCount27
+import General85HighCount26
 
 /-! Import smoke test for the general layer after the parametric reduction,
 derived `NoObstruction n`, structured lower/late-region extensions, and exact
@@ -1420,3 +1421,24 @@ example (L floor e0 e1 p : Int)
 #print axioms Order85Numerics.Depth31.certificate
 #print axioms Erdos151.GeneralLower.PaidDeletion.coupled85Arithmetic_of_literal
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_27
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_coupled_comparison_sides
+#print axioms Order85Numerics.High26.Depth16.certificate
+#print axioms Order85Numerics.High26.Depth17.certificate
+#print axioms Order85Numerics.High26.Depth18.certificate
+#print axioms Order85Numerics.High26.Depth19.certificate
+#print axioms Order85Numerics.High26.Depth20.certificate
+#print axioms Order85Numerics.High26.Depth21.certificate
+#print axioms Order85Numerics.High26.Depth22.certificate
+#print axioms Order85Numerics.High26.Depth23.certificate
+#print axioms Order85Numerics.High26.Depth24.certificate
+#print axioms Order85Numerics.High26.Depth25.certificate
+#print axioms Order85Numerics.High26.Depth26.certificate
+#print axioms Order85Numerics.High26.Depth27.certificate
+#print axioms Order85Numerics.High26.Depth28.certificate
+#print axioms Order85Numerics.High26.Depth29.certificate
+#print axioms Order85Numerics.High26.Depth30.certificate
+#print axioms Order85Numerics.High26.Depth31.certificate
+#print axioms Order85Numerics.High26.Depth32.certificate
+#print axioms Order85Numerics.High26.Extra25.potential
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_26
