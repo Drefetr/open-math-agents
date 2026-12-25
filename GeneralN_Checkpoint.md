@@ -3948,3 +3948,85 @@ also compiled. The bridge peaked at 12,051 MiB under the
 33.1 and 28.3 seconds with peaks of 11,151 and 11,310 MiB.
 The final theorem uses only `propext`, `Classical.choice` and
 `Quot.sound`. All 2,376 order-67 arithmetic cases passed replay.
+
+### Order 85, all inactive counts with a separate excess price
+
+`all_slack_energy_bound` proves the live-energy bound for the
+maximum-excess minimum-slack choice. A live vertex tied at slack
+`s` has excess at most the chosen `e`. A vertex with strictly
+larger slack has excess at most `5-s`. The count of the latter
+vertices is at most both the live count `h` and the total slack
+above `h*s`. The proof uses both bounds before taking their
+minimum. On the actual suffix `B ≤ energy`, so the second bound
+can be relaxed to `g-h*s`, with `g=D-B`.
+
+`Order85EnergyEnvelope.allows_of_sample` shows that the graph's
+actual live count implies the executable endpoint check. The
+expression is affine on either side of `g/(s+1)`. It suffices
+to check the endpoints of the admissible interval and the two
+integer counts around the breakpoint. A Python cross-check
+compared the four-point test with direct finite maximization
+for 1,296,856 transition envelopes.
+
+`leastSlack_priced_suffix` and `leastSlack_priced_walk` use
+this envelope at every nonterminal step. Actual live count is
+at most `85-k+j` at suffix depth `j` of a rooted walk of depth
+`k`. The transition adds `rho*e`, with `e` the selected excess.
+The backward excess increases by exactly `e` there, giving the
+root lower bound `Q ≤ weight*p-loss*J+(2*weight-loss+rho)*z`.
+The terminal auxiliary excess is zero and the original cap-five
+base applies. The previous feasible and residue interfaces use
+the same induction at price zero.
+
+The packed certificate checks adjacent gap monotonicity and the
+terminal base on each row. For each slack it checks every total
+charge at the least admissible selected excess. The nonnegative
+price shows that these checks imply all permitted transitions
+at larger excess. The generator computes exact minima, with
+60000 as the finite sentinel on empty choice sets. The theorem
+uses only lower bounds certified by the kernel.
+
+The endpoint check retains the ordinary allowance and the
+existing `T` filter at 85 live vertices. The affine inactive
+coefficient is nonnegative, so the minimum over inactive counts
+is at zero. Depths 16–18 and 31–32 reuse the previous exact
+five-slack rows. The twelve intermediate depths use the new
+priced rows, with the supplied signed supporting lines.
+
+| Depth | Feasible eligible profiles | Minimum margin |
+|---:|---:|---:|
+| 16 | 154 | 1692 |
+| 17 | 507 | 1492 |
+| 18 | 1314 | 248 |
+| 19 | 3166 | 656 |
+| 20 | 3428 | 604 |
+| 21 | 3490 | 836 |
+| 22 | 3272 | 240 |
+| 23 | 2781 | 328 |
+| 24 | 2185 | 434 |
+| 25 | 1649 | 616 |
+| 26 | 1180 | 116 |
+| 27 | 777 | 569 |
+| 28 | 449 | 944 |
+| 29 | 202 | 1851 |
+| 30 | 46 | 2470 |
+| 31 | 0 | |
+| 32 | 0 | |
+
+`Erdos151.GeneralLower.PaidDeletion.reduced85_excluded`
+concludes `False` from `Facts G (defaultParams 85)`, cap 14,
+`NoSigning G`, `Complete G`, retained links, contact sources,
+and the same comparison inputs as the preceding gates. It has
+no high-count, inactive-count or additional numerical premise.
+The order-85 cap, witness, contact and comparison inputs remain
+conditional. This does not close the unconditional general theorem.
+
+The twelve new tables contain 71,920 entries. The pinned Lean
+4.33.1 build compiled every depth and the aggregate import,
+rebuilt the general graph dependency chain from source with
+`-j1 -M16384`, and passed `General85AllCounts` and
+`GeneralImportSmoke`. The largest sampled private-memory use
+was 12,194 MiB in the graph bridge and 3,038 MiB in the numerical
+modules. The final module and smoke test took 28.1 and 28.3 seconds.
+The final theorem uses only `propext`, `Classical.choice` and
+`Quot.sound`. All 2,376 order-67 arithmetic cases passed replay.
