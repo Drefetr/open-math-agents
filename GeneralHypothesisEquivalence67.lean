@@ -1,3 +1,4 @@
+import Order85Numerics
 import GeneralSpecialization67
 import GeneralLocal
 import GeneralLocal28
@@ -2437,7 +2438,7 @@ structure Coupled85Arithmetic (k : Nat) where
   R : Nat → Int → Int
   gapLimit : Nat → Int
   grows : ∀ j, j < k → gapLimit (j+1)+14 ≤ gapLimit j
-  rootRoom : 348-(18+8*(k : Int)) ≤ gapLimit k
+  rootRoom : 277-(18+8*(k : Int)) ≤ gapLimit k
   base : ∀ g, 0 ≤ g → g ≤ gapLimit 0 →
     R 0 g ≤ (coupled85LineRow k).prices.weight k*(28-2*min 6 (g/27))
   step : ∀ j g g' s b, j < k → 0 ≤ g → g ≤ gapLimit (j+1) →
@@ -2475,7 +2476,7 @@ def coupled85Arithmetic_of_margin {k : Nat}
     Coupled85Arithmetic k := by
   let row := (coupled85LineRow k).prices
   refine ⟨coupledPotential 27 (row.weight k) row.lossWeight,
-    fun j => 348+14*((k-j : Nat) : Int), ?_, ?_, ?_, ?_, margin⟩
+    fun j => 277+14*((k-j : Nat) : Int), ?_, ?_, ?_, ?_, margin⟩
   · intro j hj
     omega
   · omega
@@ -2514,7 +2515,13 @@ theorem reduced85_high_count_27_of_arithmetic
   let row := (coupled85LineRow k).prices
   obtain ⟨slope, lossLe, floor, lines⟩ := coupled85_lines_valid klow kmax nine ten
   have loss0 : 0 ≤ row.lossWeight := by unfold row Coupled85Row.lossWeight; omega
-  have upper := active_debt_upper14 G cap14
+  have contact := contact85_bound cap14 facts.free done ret src
+  have nonnegative : 0 ≤ ∑ v : Fin 85, graphPureExcess G (active G) v :=
+    Finset.sum_nonneg fun v _ => by
+      unfold graphPureExcess
+      split
+      · omega
+      · exact le_max_left _ _
   have rootRoom := ar.rootRoom
   have room' : graphDebt G (active G)-b ≤ ar.gapLimit k := by omega
   have bound := coupled loss0 lossLe k ar.gapLimit ar.R ar.grows ar.base ar.step le_rfl room'
@@ -2542,7 +2549,7 @@ def coupled85MarginAt (k g z : Nat) (rValue : Int) : Bool :=
 once over the finite root-gap range. -/
 def coupled85MarginScan (k : Nat) : Bool :=
   let row := (coupled85LineRow k).prices
-  let bound := 348-(18+8*k)
+  let bound := 277-(18+8*k)
   let values := coupledPotentialRow 27 (row.weight k) row.lossWeight k bound
   (List.range (bound+1)).all fun g =>
     (List.range 14).all fun z => coupled85MarginAt k g z (values.getD g 0)
@@ -2560,10 +2567,10 @@ theorem coupled85MarginChunk_append (k : Nat) (values : List Int) (xs ys : List 
 
 theorem coupled85MarginScan_of_chunks {k : Nat} {values : List Int}
     {chunks : List (List Nat)}
-    (cover : chunks.flatten = List.range (348-(18+8*k)+1))
+    (cover : chunks.flatten = List.range (277-(18+8*k)+1))
     (valueEq : values = coupledPotentialRow 27
       ((coupled85LineRow k).prices.weight k) (coupled85LineRow k).prices.lossWeight
-      k (348-(18+8*k)))
+      k (277-(18+8*k)))
     (checked : chunks.all (coupled85MarginChunk k values) = true) :
     coupled85MarginScan k = true := by
   have combine (lists : List (List Nat))
@@ -2581,13 +2588,28 @@ theorem coupled85MarginScan_of_chunks {k : Nat} {values : List Int}
 
 /-- A successful compressed scan supplies the full integer endpoint
 certificate at this depth. -/
-def coupled85Arithmetic_of_scan {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
+def coupled85Arithmetic_of_lookup {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
     (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
-    (checked : coupled85MarginScan k = true) : Coupled85Arithmetic k := by
+    (R : Nat → Int → Int)
+    (baseCheck : ∀ g : Int, 0 ≤ g → g ≤ ((277-(18+8*k) : Nat) : Int)+14*(k : Int) →
+      R 0 g ≤ (coupled85LineRow k).prices.weight k*(28-2*min 6 (g/27)))
+    (stepCheck : ∀ j g g' s b, j < k → 0 ≤ g →
+      g ≤ (277-(18+8*k) : Nat)+14*((k-(j+1) : Nat) : Int) →
+      0 ≤ g' → g' ≤ g+14-2*s-b → 0 ≤ s →
+      s ≤ g/((27+1+j : Nat) : Int) → 0 ≤ b → s+b ≤ 6 →
+      R (j+1) g ≤ (coupled85LineRow k).prices.weight k*(40-4*s) -
+        (coupled85LineRow k).prices.lossWeight*b+R j g')
+    (checked : ∀ g z : Nat, g ≤ 277-(18+8*k) → z < 14 →
+      coupled85MarginAt k g z (R k g) = true) : Coupled85Arithmetic k := by
   obtain ⟨slope, lossLe, _, _⟩ := coupled85_lines_valid lo hi nine ten
   let row := (coupled85LineRow k).prices
   have loss0 : 0 ≤ row.lossWeight := by unfold row Coupled85Row.lossWeight; omega
-  apply coupled85Arithmetic_of_margin loss0 lossLe
+  refine ⟨R, (fun j => ((277-(18+8*k) : Nat) : Int)+14*((k-j : Nat) : Int)),
+    ?_, ?_, ?_, stepCheck, ?_⟩
+  · intro j hj
+    omega
+  · omega
+  · simpa using baseCheck
   dsimp only
   intro i d charge il ih blo bhi dhi y0 eligible
   let base : Int := 18+8*(k : Int)
@@ -2614,16 +2636,19 @@ def coupled85Arithmetic_of_scan {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
   obtain ⟨z0,z14,dd,yy,fit,better⟩ := reduced
   let G := g.toNat
   let Z := z.toNat
-  let bound := 348-(18+8*k)
+  let bound := 277-(18+8*k)
   have ge : (G : Int) = g := by dsimp [G,g]; omega
   have ze : (Z : Int) = z := by dsimp [Z]; omega
-  have gb : G ≤ bound := by dsimp [G,g,bound]; omega
+  have gb : G ≤ bound := by
+    have d277 : d ≤ 277 := by
+      have h := (Int.le_ediv_iff_mul_le (by decide : (0 : Int) < 28)).mp y0
+      omega
+    dsimp [G,g,bound]
+    omega
   have hg : G ∈ List.range (bound+1) := List.mem_range.mpr (by omega)
   have hz : Z ∈ List.range 14 := List.mem_range.mpr (by dsimp [Z]; omega)
-  have rowCheck := List.all_eq_true.mp (List.all_eq_true.mp checked G hg) Z hz
-  change coupled85MarginAt k G Z
-    ((coupledPotentialRow 27 (row.weight k) row.lossWeight k bound).getD G 0) = true at rowCheck
-  rw [coupledPotentialRow_correct _ _ _ _ _ _ gb, ge] at rowCheck
+  have rowCheck := checked G Z gb (List.mem_range.mp hz)
+  rw [ge] at rowCheck
   unfold coupled85MarginAt at rowCheck
   have check := of_decide_eq_true rowCheck
   rw [ge, ze] at check
@@ -2646,16 +2671,33 @@ def coupled85Arithmetic_of_scan {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
     linarith only [payOk]
   have smallMargin :
       row.weight k*U' < 4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*adverse)+
-        row.lossWeight*(10*adverse+Y')+coupledPotential 27 (row.weight k) row.lossWeight k g-
+        row.lossWeight*(10*adverse+Y')+R k g-
           (2*row.weight k-row.lossWeight)*z := check minOk yOk payExact
   have iMargin := coupled85_inactive_endpoint (a := 0) (b := coeff) il iBound
   dsimp only [coeff, adverse] at iMargin
   change row.weight k*U < 4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+
-    row.lossWeight*(10*i+Y)+coupledPotential 27 (row.weight k) row.lossWeight k g-
+    row.lossWeight*(10*i+Y)+R k g-
       (2*row.weight k-row.lossWeight)*extra
   linarith only [smallMargin,better,iMargin]
 
-/-- The remaining 27-high gate is the sixteen concrete Boolean scans. -/
+/-- A successful compressed scan discharges the arithmetic obligations. -/
+def coupled85Arithmetic_of_scan {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (checked : coupled85MarginScan k = true) : Coupled85Arithmetic k := by
+  let row := (coupled85LineRow k).prices
+  obtain ⟨slope, lossLe, _, _⟩ := coupled85_lines_valid lo hi nine ten
+  have loss0 : 0 ≤ row.lossWeight := by unfold row Coupled85Row.lossWeight; omega
+  apply coupled85Arithmetic_of_lookup lo hi nine ten
+    (coupledPotential 27 (row.weight k) row.lossWeight)
+  · intros
+    exact le_rfl
+  · intro j g g' s b _ _ _ _ gap s0 smax b0 sum
+    exact coupledPotential_step (by decide) (loss0.trans lossLe) gap s0 b0 smax sum
+  · intro g z hg hz
+    have rowCheck := List.all_eq_true.mp (List.all_eq_true.mp checked g
+      (List.mem_range.mpr (by omega))) z (List.mem_range.mpr hz)
+    simpa only [coupledPotentialRow_correct _ _ _ _ _ _ hg] using rowCheck
+
 theorem reduced85_high_count_27_of_scan {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
     {L : Links G r} (facts : Facts G (defaultParams 85))
     (cap14 : safeSetCap 85 = 14) (high : 27 ≤ graphHighCount G)
@@ -2667,5 +2709,105 @@ theorem reduced85_high_count_27_of_scan {G : SimpleGraph (Fin 85)} {r : Fin 85 �
   apply coupled85Arithmetic_of_scan lo hi nine ten
   have scan := List.all_eq_true.mp checked (k-16) (List.mem_range.mpr (by omega))
   rwa [show 16+(k-16)=k by omega] at scan
+
+
+private theorem allowance_matches (k : Nat) (g : Int) :
+    Order85Numerics.allowance k g = GeneralAllowance.allowanceAt 14 27 k g := by
+  induction k generalizing g with
+  | zero => rfl
+  | succ j ih =>
+    rw [Order85Numerics.allowance, GeneralAllowance.allowanceAt]
+    congr 1 <;> simp [ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+def coupled85Arithmetic_of_literal {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {r : Order85Numerics.Row} (C : Order85Numerics.Certificate k r)
+    (hr : (coupled85LineRow k).prices = ⟨r.floor,r.a,r.u,r.t,r.v⟩) :
+    Coupled85Arithmetic k := by
+  let R (j : Nat) (g : Int) := (Order85Numerics.value C.rows j g.toNat : Int)
+  obtain ⟨slope, lossLe, _, _⟩ := coupled85_lines_valid lo hi nine ten
+  have hSlope : r.a ≤ r.t := by
+    rw [hr] at slope
+    change (r.a : Int) ≤ (r.t : Int) at slope
+    exact_mod_cast slope
+  have hWeightNat : 2*r.a ≤ 84-k := by
+    have nonneg : 0 ≤ (coupled85LineRow k).prices.lossWeight := by
+      unfold Coupled85Row.lossWeight
+      omega
+    have h := nonneg.trans lossLe
+    rw [hr] at h
+    unfold Coupled85Row.weight at h
+    dsimp only at h
+    omega
+  have hw : (Order85Numerics.weight k r : Int) = (coupled85LineRow k).prices.weight k := by
+    rw [hr]
+    unfold Order85Numerics.weight Coupled85Row.weight
+    push_cast [Nat.cast_sub hWeightNat]
+    rfl
+  have hl : (Order85Numerics.loss r : Int) = (coupled85LineRow k).prices.lossWeight := by
+    rw [hr]
+    unfold Order85Numerics.loss Coupled85Row.lossWeight
+    push_cast [Nat.cast_sub hSlope]
+    rfl
+  apply coupled85Arithmetic_of_lookup lo hi nine ten R
+  · intro g g0 upper
+    have gb : g.toNat ≤ Order85Numerics.bound k 0 := by
+      unfold Order85Numerics.bound
+      omega
+    have h := C.base gb
+    have s6 : min 6 (g.toNat/27) ≤ 6 := min_le_left _ _
+    have hCast : (Order85Numerics.value C.rows 0 g.toNat : Int) ≤
+        (Order85Numerics.weight k r : Int) * ((28-2*min 6 (g.toNat/27) : Nat) : Int) := by
+      exact_mod_cast h
+    rw [hw, Nat.cast_sub (by omega : 2*min 6 (g.toNat/27) ≤ 28)] at hCast
+    push_cast at hCast
+    rw [Int.toNat_of_nonneg g0] at hCast
+    exact hCast
+  · intro j g g' s b hj g0 upper g'0 gap s0 smax b0 sum
+    let G := g.toNat
+    let S := s.toNat
+    let B := b.toNat
+    have ge : (G : Int) = g := Int.toNat_of_nonneg g0
+    have se : (S : Int) = s := Int.toNat_of_nonneg s0
+    have be : (B : Int) = b := Int.toNat_of_nonneg b0
+    have gb : G ≤ Order85Numerics.bound k (j+1) := by unfold Order85Numerics.bound; omega
+    have sb : S+B ≤ 6 := by omega
+    have sdiv : S ≤ G/(28+j) := by
+      have div := Int.natCast_ediv G (28+j)
+      rw [ge, Nat.cast_add, Nat.cast_ofNat] at div
+      have norm : ((27+1+j : Nat) : Int) = 28+(j : Int) := by push_cast; rfl
+      rw [norm] at smax
+      omega
+    have step := C.step hj gb (le_min (by omega) sdiv) sb
+    let next := G+14-2*S-B
+    have sub₁ : 2*S ≤ G+14 := by omega
+    have sub₂ : B ≤ G+14-2*S := by omega
+    have nextEq : (next : Int) = g+14-2*s-b := by
+      unfold next
+      push_cast [Nat.cast_sub sub₂, Nat.cast_sub sub₁]
+      rw [ge,se,be]
+    have nextBound : next ≤ Order85Numerics.bound k j := by
+      unfold Order85Numerics.bound at gb ⊢
+      omega
+    have mono := C.antitone (show j ≤ k by omega)
+      (show g'.toNat ≤ next by omega) nextBound
+    have scaled : (Order85Numerics.value C.rows (j+1) G : Int) +
+          (Order85Numerics.loss r : Int)*B ≤
+        (Order85Numerics.weight k r : Int)*((40-4*S : Nat) : Int) +
+          (Order85Numerics.value C.rows j g'.toNat : Int) := by
+      have lower := Nat.le_trans step (Nat.add_le_add_left mono _)
+      exact_mod_cast lower
+    rw [hw,hl,Nat.cast_sub (by omega : 4*S ≤ 40)] at scaled
+    push_cast at scaled
+    rw [se,be] at scaled
+    change (Order85Numerics.value C.rows (j+1) G : Int) ≤ _
+    linarith only [scaled]
+  · intro g z hg hz
+    have hg' : g ≤ Order85Numerics.bound k k := by simpa [Order85Numerics.bound] using hg
+    have eq : Order85Numerics.marginAt k r g z (Order85Numerics.value C.rows k g) =
+        coupled85MarginAt k g z (R k g) := by
+      unfold Order85Numerics.marginAt coupled85MarginAt R
+      simp only [allowance_matches,hw,hl,hr,Int.toNat_natCast,pure85] <;> rfl
+    exact eq ▸ C.margin hg' hz
 
 end Erdos151.GeneralLower.PaidDeletion

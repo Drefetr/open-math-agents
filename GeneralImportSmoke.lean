@@ -9,6 +9,7 @@ import GeneralLower
 import GeneralLocal
 import GeneralLocal28
 import GeneralHypothesisEquivalence67
+import General85HighCount27
 
 /-! Import smoke test for the general layer after the parametric reduction,
 derived `NoObstruction n`, structured lower/late-region extensions, and exact
@@ -1401,3 +1402,21 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.coupled85_lines_valid
 #print axioms Erdos151.GeneralLower.PaidDeletion.coupledPotentialRow_correct
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_27_of_scan
+#print axioms Order85Numerics.Depth16.certificate
+#print axioms Order85Numerics.Depth17.certificate
+#print axioms Order85Numerics.Depth18.certificate
+#print axioms Order85Numerics.Depth19.certificate
+#print axioms Order85Numerics.Depth20.certificate
+#print axioms Order85Numerics.Depth21.certificate
+#print axioms Order85Numerics.Depth22.certificate
+#print axioms Order85Numerics.Depth23.certificate
+#print axioms Order85Numerics.Depth24.certificate
+#print axioms Order85Numerics.Depth25.certificate
+#print axioms Order85Numerics.Depth26.certificate
+#print axioms Order85Numerics.Depth27.certificate
+#print axioms Order85Numerics.Depth28.certificate
+#print axioms Order85Numerics.Depth29.certificate
+#print axioms Order85Numerics.Depth30.certificate
+#print axioms Order85Numerics.Depth31.certificate
+#print axioms Erdos151.GeneralLower.PaidDeletion.coupled85Arithmetic_of_literal
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_27

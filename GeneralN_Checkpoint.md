@@ -3513,3 +3513,128 @@ with `-j1 -M3072`, were stopped by the 3.5 GiB external
 private-memory guard. Sampled private use was 3.79, 3.68 and
 3.62 GiB respectively. Full project integration remains
 unverified.
+
+## Literal exact-gap certificate for 27 highs
+
+`Order85Numerics.lean` defines the numeric checks and transfers them
+to base and successor inequalities. The sixteen
+`Order85Numerics/Depth*.lean` modules contain ragged bottom-up
+tables. Every row stores its length and its exact entries in
+16-bit slots of a natural number. The kernel checks row lengths,
+monotonicity, and every allowed transition in slices of sixteen
+gaps, using the adjacent literal predecessor. The margin slices
+use the same literal root row. `Certificate.inBounds` certifies the
+lookup ranges and `Certificate.antitone` permits the actual gap to
+be smaller than the transition bound. There is no gap rounding.
+
+The graph-side root limit uses the contact inequality and
+nonnegativity of pure excess to prove D <= 277. At depth j of a
+table for k the maximum gap is 277 - (18 + 8k) + 14(k-j).
+The modulo-14 excess reduction and the adverse inactive endpoint
+are reused with the literal lookup. The new
+`coupled85Arithmetic_of_literal` supplies the base, step and margin
+fields of `Coupled85Arithmetic` from a verified table.
+
+| k | Root gap max | Potential rows | Original profiles | Compressed profiles | Minimum margin |
+|---|---:|---:|---:|---:|---:|
+| 16 | 131 | 17 | 3,008 | 119 | 2484 |
+| 17 | 123 | 18 | 8,520 | 240 | 1898 |
+| 18 | 115 | 19 | 19,450 | 348 | 1320 |
+| 19 | 107 | 20 | 42,359 | 645 | 1073 |
+| 20 | 99 | 21 | 42,408 | 741 | 880 |
+| 21 | 91 | 22 | 39,677 | 849 | 402 |
+| 22 | 83 | 23 | 34,020 | 940 | 136 |
+| 23 | 75 | 24 | 26,334 | 973 | 102 |
+| 24 | 67 | 25 | 18,768 | 861 | 108 |
+| 25 | 59 | 26 | 12,810 | 749 | 6 |
+| 26 | 51 | 27 | 8,268 | 637 | 62 |
+| 27 | 43 | 28 | 4,950 | 525 | 268 |
+| 28 | 35 | 29 | 2,664 | 413 | 596 |
+| 29 | 27 | 30 | 1,218 | 301 | 842 |
+| 30 | 19 | 31 | 420 | 189 | 1336 |
+| 31 | 11 | 32 | 78 | 78 | 1696 |
+
+`GenerateOrder85Certificates.py --check` independently regenerates
+the exact packed data and compares all sixteen source files.
+Full-row checks of the initial representation hit the kernel
+memory limit. Packed rows with separate gap slices avoid that
+full-row normalization.
+
+### Finished literal-check architecture
+
+The final wrapper is `General85HighCount27.lean`, which imports the
+graph-to-arithmetic bridge and the sixteen checked numerical modules.
+The core `Order85Numerics` module depends only on Lean. Each generated
+depth module supplies an `Order85Numerics.Certificate` with row size,
+transition, antitonicity and margin checks. The lookup reads a 16-bit
+slot by shift and mask, with explicit bounds for present and successor
+indices. The generation script emits 92,368 exact-gap entries. The kernel
+checks all 1,687,852 in-range successor choices as lower-potential
+inequalities, so equality to a recursively normalized minimum is
+unnecessary. The hand-off's original exact
+depth minima and profile counts are listed above.
+
+To reproduce the serial checks, compile `Order85Numerics.lean`, then
+`Order85Numerics/Depth16.lean` through `Depth31.lean` into the chosen
+Lean output root. Compile `Order85Numerics/Certificates.lean` after
+them, and include that root in `LEAN_PATH` for the graph modules.
+The individual generated proof commands use `decide +kernel` on
+sixteen-gap slices rather than one call over a complete row.
+
+The final declaration has the signature
+
+```lean
+Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_27
+    {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 27 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34)
+    (ten : ComparisonFloors.Ten) : False
+```
+
+Its numerical input is supplied internally by
+`coupled85Arithmetic_of_literal` and the sixteen certificates. The
+compatibility theorem `reduced85_high_count_27_of_scan` is retained.
+
+All sixteen numerical modules and their aggregate import compiled with
+the pinned Lean executable. The instrumented serial depth builds took
+28.8 to 69.3 seconds each. The highest sampled private memory was
+2,659 MiB, at depth 31. The exact generator replay matched all sixteen
+literal sources, and the independent arithmetic replay matched the
+original and compressed profile counts and minima. All 2,376 original
+order-67 arithmetic cases passed.
+
+The actual `GeneralHypothesisEquivalence67` build reached the 3.5 GiB
+private-memory guard during imports at a sampled 3,688 MiB. Building
+`General85HighCount27` then stopped on the missing
+`GeneralHypothesisEquivalence67.olean`. The actual
+`GeneralImportSmoke` build also reached the guard during imports at a
+sampled 3,611 MiB. The numerical modules themselves were compiled as
+actual modules. The graph-side verification below uses a reduced
+import extraction, so these results do not verify the full import
+closure.
+
+The pinned narrow extraction completed with
+`reduced85_high_count_27` and no numerical premise. Its axiom report
+and the literal arithmetic bridge report contain `propext`,
+`Classical.choice`, and `Quot.sound`. Each of the sixteen
+`Order85Numerics.Depth*.certificate` reports contains only
+`propext` and `Quot.sound`. No executable `sorry`, `admit` or
+`native_decide` was added. The legacy order-67 sources are unchanged.
+
+Actual pinned compilation succeeded for the numeric core, all sixteen
+depth modules and the aggregate certificate import. The combined
+reduced-import graph and theorem check completed with `-j1 -M3072`;
+a late private-memory sample was 3,613 MiB. The separate narrow
+bridge export attempt reached its 3.5 GiB private-memory guard.
+
+For the actual graph modules, the guarded serial build of
+`GeneralHypothesisEquivalence67` stopped during imports at a sampled
+3,688 MiB. `General85HighCount27` then could not find the missing
+`GeneralHypothesisEquivalence67.olean`. The actual
+`GeneralImportSmoke` build also reached the 3.5 GiB guard during
+imports at a sampled 3,611 MiB. Full project integration therefore
+remains unverified. This closes the conditional 27-high gate in the
+checked extraction, under the cap, witness, contact and comparison
+inputs in the signature above.
