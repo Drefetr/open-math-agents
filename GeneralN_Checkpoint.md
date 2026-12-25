@@ -4105,3 +4105,66 @@ The comparison support rebuild peaked at 12,125 MiB under the
 The axiom audit uses only `propext`, `Classical.choice` and
 `Quot.sound` for the band theorem. The independent order-67
 arithmetic replay passed all 2,376 cases.
+
+### Cap 14, core comparison floors and scalar graph interface
+
+The new core-band adapter uses `ComparisonFloors.validCore13`
+on orders through 67. The nine extension lines at orders 68–76
+use `validCore12` relabelled and lifted from child orders capped
+at 67. Lifting the last row gives the constant floor 464 above
+76. The Lean coefficient checks use these same floors. The old
+band proof and stronger comparison provider remain available.
+
+`residual_root_eq_graphWidth` uses the ambient edge degree
+partition. `raw_terminal_width` then combines walk accounting
+with both untrimmed side masses. It gives the exact equality
+`graphWidth = 2*(e₀+e₁)+p+2*a`. Its hypotheses are the actual
+walk and terminal colouring. `raw_width_contact_eq` expresses
+the same graph width in contact variables, and the raw mixed
+comparison bound uses nonnegative crossing credit. The old
+retained-link comparison entry point now wraps the raw result.
+
+The core endpoint uses one full band scan for every depth. The
+18 active terminal orders 54–71 use energy-restricted
+potentials. Outside that interval the ordinary baseline and
+the existing tie-break filter exclude all profiles. Seven
+previous tables have matching weight, loss and excess price and
+can be reused. The margin uses at most 60000 even when such a
+table supplies a larger value. Fresh rows are checked with the
+same saturation and kernel-verified transitions. The original
+order-85 shallow-depth proof is absent from the new endpoint.
+
+Independent replay agreed on 161,526 eligible profiles and
+minimum margins, in order 85–97:
+8, 860, 1636, 2426, 3622, 4598, 5500, 6464, 6620, 5893, 5166,
+4439, 3645. The replay independently enumerated all admissible
+selected excesses and charges and checked the nine extension
+lines against the literal core-12 floor.
+
+The public theorem is
+`Erdos151.GeneralLower.PaidDeletion.reduced_cap14_band_excluded_core`.
+It takes the order range 85–97, K₄-freeness, `safeSetCap n = 14`,
+the graph cap, marked noncolourability, `OrderFloor G 27`, a
+witness excess floor of 18, and the scalar bound
+`28*X + 18*D ≤ (n+1)*(n−27)`, with `X` and `D` computed on
+the original active set. The two witness floors and scalar contact
+bound remain structural inputs. The result is conditional.
+`reduced_cap14_band_excluded_of_sources` supplies the scalar via
+`Facts`, `Complete`, retained links and `ContactSources`. Both
+theorems are independent of `Nine34`, `Ten`, and `NoSigning`.
+
+Pinned Lean 4.33.1 compiled all 46 core terminal modules and
+the aggregate certificate. The actual `GeneralLower`, both
+graph adapters, the previous `GeneralCap14Band`, the final
+`GeneralCap14CoreBand`, and `GeneralImportSmoke` all exited 0.
+The aggregate, final theorem and smoke test took 6.8, 182.7,
+and 33.3 seconds with private-memory peaks of 2,332, 11,341,
+and 11,715 MiB respectively. The final builds ran serially
+under the 16 GiB guard. Two individual numerical processes
+exited without Lean diagnostics on the first attempt; both
+passed on retry, with a larger thread stack for terminal 65.
+
+The smoke audit reports only `propext`, `Classical.choice`,
+and `Quot.sound` for the raw-width lemmas, core floor, core
+exclusion and contact-source wrapper. The independent
+order-67 arithmetic replay passed all 2,376 cases.

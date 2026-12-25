@@ -2775,23 +2775,40 @@ theorem reduced_terminal_walk {r : Fin n → ℕ} {L : Links G r} (ret : Retaine
 
 variable {r : Fin n → ℕ}
 
+/-- The initial walk residual is the width of the ambient edge partition. -/
+theorem residual_root_eq_graphWidth : residual G Finset.univ = graphWidth G := by
+  unfold residual graphWidth
+  rw [mass_univ, mass_univ]
+  unfold twice
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro x _
+  have part := degree_partition G x
+  change 2 * (graphDegree (bare G) x : ℤ) + (graphDegree (markedGraph G) x : ℤ) =
+    (graphDegree G x : ℤ) + (graphDegree (bare G) x : ℤ)
+  omega
+
+/-- The actual terminal comparison mass, payment and crossing credit
+partition the host width. No retained-link price enters the identity. -/
+theorem raw_terminal_width {j p a c} (w : Walk G j P p a)
+    (good : GoodColouring (restrict (markedGraph G) P) c) :
+    graphWidth G = 2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p+2*a := by
+  have massEq := side_mass (untrimmed good)
+  rw [supported_mass (F := side (untrimmed good) false) (fun {_ _} e => e.2),
+    supported_mass (F := side (untrimmed good) true) (fun {_ _} e => e.2)] at massEq
+  have balance := (accounting w).2.2.2
+  rw [residual_root_eq_graphWidth] at balance
+  unfold residual at balance
+  omega
+
 /-- The reduced score is exactly three times the width priced by the
 contact layer. Both sides use the original host degrees. -/
 theorem reduced_widthScore_eq {L : Links G r} (ret : Retained L) (stop : NoSigning G) :
     widthScore G r = 3 * graphWidth G := by
   have h := saving_zero stop ret.retains
   unfold saving at h
-  have eq : residual G Finset.univ = graphWidth G := by
-    unfold residual graphWidth
-    rw [mass_univ, mass_univ]
-    unfold twice
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro x _
-    have part := degree_partition G x
-    change 2 * (graphDegree (bare G) x : ℤ) + (graphDegree (markedGraph G) x : ℤ) =
-      (graphDegree G x : ℤ) + (graphDegree (bare G) x : ℤ)
-    omega
+  rw [residual_root_eq_graphWidth] at h
   omega
 
 /-- Invoke separate comparison and numerical certificates on the terminal
@@ -4271,17 +4288,24 @@ theorem coupled_relaxed_endpoint {weight lossWeight base E D X Y L J S p z R cha
   rw [width] at comparison
   linarith only [hb, edge, trim, pure', comparison, paid]
 
+/-- Express raw host width using the same contact variables as the walk. -/
+theorem raw_width_contact_eq {n : Nat} (G : SimpleGraph (Fin n)) :
+    graphWidth G = widthBase n+exc (J G)+2*(∑ x : Fin n, graphPureExcess G (active G) x)-
+      2*graphDebt G (active G)-(graphWidthSlack G (active G)-graphCrossingMarks G (active G)) := by
+  have h := graph_width_contact_identity G (active G)
+  rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq] at h
+  omega
+
 /-- The normalized mixed comparison inequality puts both terminal
 comparison graphs on the same width and bare-incidence budget. -/
-theorem terminal_coupled_comparison_sides {n m : Nat} {G : SimpleGraph (Fin n)}
-    {r : Fin n → Nat} {L : Links G r} (h4 : G.CliqueFree 4)
+theorem raw_terminal_coupled_comparison_sides {n m : Nat} {G : SimpleGraph (Fin n)}
+    (h4 : G.CliqueFree 4)
     (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
-    (stop : NoSigning G) (ret : Retained L)
     {P : Finset (Fin n)} {j p credit c} (w : Walk G j P p credit)
     (good : GoodColouring (restrict (markedGraph G) P) c)
     (size : P.card = m) {F : Nat → Nat}
     (closed : ∀ d, d ≤ 14 → d < m → GeneralAllowance.ComparisonEdgeFloor (N := n) 13 (m-d-1) (F d))
-    {a u t v : Int} (slopes : a ≤ t) (weight0 : 0 ≤ (m : Int)-2*a)
+    {a u t v : Int} (slopes : a ≤ t)
     (mainLine : ∀ d : Nat, d ≤ 14 → d < m → a*d+u ≤ (d : Int)*d+F d)
     (inactiveLine : ∀ d : Nat, d ≤ 14 → d < m → t*d+v ≤ (d : Int)*d+F d) :
     let I : Int := (inactiveVertices G).card
@@ -4346,17 +4370,33 @@ theorem terminal_coupled_comparison_sides {n m : Nat} {G : SimpleGraph (Fin n)}
     change _ ≤ weight*GeneralAllowance.graphEdgeCount H
     dsimp [weight]
     linarith only [sideBound, bonusBound]
-  have price : widthScore G r = 3*W := by
-    rw [reduced_widthContact_identity stop ret]
-    unfold widthContactUpper
-    rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq]
-    dsimp [W,E,D,X,Ls,M]
-    ring
-  have width := reduced_terminal_width ret stop good w
-  unfold GeneralAllowance.TerminalWidth at width
-  have normalized : 2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
-      GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p ≤ W := by omega
-  exact ⟨one, normalized⟩
+  have width := raw_terminal_width w good
+  rw [raw_width_contact_eq] at width
+  have credit0 := (accounting w).2.2.1
+  exact ⟨one, by omega⟩
+
+/-- Compatibility form of the terminal comparison bound. -/
+theorem terminal_coupled_comparison_sides {n m : Nat} {G : SimpleGraph (Fin n)}
+    {r : Fin n → Nat} {L : Links G r} (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
+    (stop : NoSigning G) (ret : Retained L)
+    {P : Finset (Fin n)} {j p credit c} (w : Walk G j P p credit)
+    (good : GoodColouring (restrict (markedGraph G) P) c)
+    (size : P.card = m) {F : Nat → Nat}
+    (closed : ∀ d, d ≤ 14 → d < m → GeneralAllowance.ComparisonEdgeFloor (N := n) 13 (m-d-1) (F d))
+    {a u t v : Int} (slopes : a ≤ t) (weight0 : 0 ≤ (m : Int)-2*a)
+    (mainLine : ∀ d : Nat, d ≤ 14 → d < m → a*d+u ≤ (d : Int)*d+F d)
+    (inactiveLine : ∀ d : Nat, d ≤ 14 → d < m → t*d+v ≤ (d : Int)*d+F d) :
+    let I : Int := (inactiveVertices G).card
+    let S := ∑ x ∈ inactiveVertices G, into (bare G) P x
+    (∀ b : Bool, (m : Int)*u+(v-u)*I+(t-a)*S ≤
+      ((m : Int)-2*a)*GeneralAllowance.graphEdgeCount (side (untrimmed good) b)) ∧
+    2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p ≤
+      widthBase n+exc (J G)+2*(∑ x : Fin n, graphPureExcess G (active G) x)-
+        2*graphDebt G (active G)-(graphWidthSlack G (active G)-graphCrossingMarks G (active G)) := by
+  exact raw_terminal_coupled_comparison_sides h4 cap cap14 w good size closed slopes
+    mainLine inactiveLine
 
 /-- Sum the two individual comparison charges and apply terminal width. -/
 theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}

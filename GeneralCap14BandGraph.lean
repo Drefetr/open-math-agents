@@ -14,9 +14,9 @@ namespace Band
 
 open Order85Numerics.Cap14Band
 
-private def gapLimit (m j : Nat) : Int := bound m j
+def gapLimit (m j : Nat) : Int := bound m j
 
-private theorem contact_bound {n : Nat} {G : SimpleGraph (Fin n)} {r : Fin n → Nat}
+theorem contact_bound {n : Nat} {G : SimpleGraph (Fin n)} {r : Fin n → Nat}
     {L : Links G r} (lo : 85 ≤ n) (cap14 : safeSetCap n = 14)
     (facts : Facts G (defaultParams n)) (done : Complete G) (ret : Retained L)
     (src : ContactSources n G r) :
@@ -27,14 +27,14 @@ private theorem contact_bound {n : Nat} {G : SimpleGraph (Fin n)} {r : Fin n →
   have sub : n-28+1 = n-27 := by omega
   simpa [contactCoeffX,contactCoeffD,contactRhs,cap14,contact,sub] using contactIneq
 
-private theorem debt_max {n : Nat} {D X : Int}
+theorem debt_max {n : Nat} {D X : Int}
     (contactIneq : 28*X+18*D ≤ (contact n : Int)) (xn : 0 ≤ X) :
     D ≤ (debtMax n : Int) := by
   unfold debtMax
   rw [Int.natCast_ediv]
   omega
 
-private theorem debt_max_le {n : Nat} (hi : n ≤ 97) : debtMax n ≤ 381 := by
+theorem debt_max_le {n : Nat} (hi : n ≤ 97) : debtMax n ≤ 381 := by
   have h : contact n ≤ 6860 :=
     Nat.mul_le_mul (by omega : n+1 ≤ 98) (by omega : n-27 ≤ 70)
   unfold debtMax
@@ -44,7 +44,7 @@ private theorem band_min_terminal_scan :
     (List.range 13).all (fun i => decide (debtMax (85+i) < 18+8*(85+i-51))) = true := by
   decide +kernel
 
-private theorem band_min_terminal {n k : Nat} (lo : 85 ≤ n) (hi : n ≤ 97)
+theorem band_min_terminal {n k : Nat} (lo : 85 ≤ n) (hi : n ≤ 97)
     (debt : 18+8*k ≤ debtMax n) : 51 ≤ n-1-k := by
   have h := of_decide_eq_true (List.all_eq_true.mp band_min_terminal_scan (n-85)
     (List.mem_range.mpr (by omega)))
@@ -92,10 +92,10 @@ structure Datum (m : Nat) where
   baseline : baselineCheck m prices = true
   slot : Slot m prices
 
-private def lookup {m weight loss rho : Nat} (C : Potential m weight loss rho) (j : Nat) (g : Int) : Int :=
+def lookup {m weight loss rho : Nat} (C : Potential m weight loss rho) (j : Nat) (g : Int) : Int :=
   Order85Numerics.Cap14Band.value C.rows j g.toNat
 
-private theorem lookup_bounds {m weight loss rho : Nat} (C : Potential m weight loss rho) :
+theorem lookup_bounds {m weight loss rho : Nat} (C : Potential m weight loss rho) :
     (∀ g : Int, 0 ≤ g → g ≤ gapLimit m 0 →
       lookup C 0 g ≤ (weight : Int)*(28-2*min 5 (g/27))) ∧
     (∀ j g g' s e b (h : Nat), j < depth m → 0 ≤ g → g ≤ gapLimit m (j+1) →
