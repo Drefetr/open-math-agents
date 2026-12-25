@@ -3882,3 +3882,69 @@ with `23 ≤ graphHighCount G` in place of 24, and concludes
 `False` without a numerical premise. The earlier conditional
 bound is retained with its original signature. The new result
 gives `graphHighCount G ≤ 22` under those hypotheses.
+
+### Order 85, maximum-excess ties and the 19-inactive certificate
+
+The refined walk minimizes slack and then maximizes selected excess
+over the minimizers. If the current gap `g` is below `27+k` at a
+nonterminal step, the existing slack estimate makes the selected
+slack zero. For each live vertex, its excess is at most
+`e+(5-e)*slack` when the chosen excess `e ≤ 5`. At zero slack
+this is the tie-break. At positive slack, excess is at most five.
+Summing and applying the slack sum identity yields
+`energy ≤ N*e + (5-e)*(D-energy)` for any live-count upper bound
+`N`. The auxiliary charge is at most the actual energy, so
+`18+8*k+z ≤ N*e+(5-e)*g` at that step.
+
+`Order85Feasibility.feasible` implements the necessary recursive
+predicate. It is monotone in the gap and the live-count upper bound
+by `feasible_mono`. The selected excess is at most six and no larger
+than `z`, the backward auxiliary excess. The actual successor gap
+is at most `g+14-e`, its auxiliary excess is `z-e`, and the live
+count drops by at least one. The walk theorem applies the predicate
+at every suffix. It preserves both the cap-five payment recurrence
+and the ordinary allowance, and also preserves the earlier
+payment-residue interface.
+
+For `I ≥ 19` inactive vertices, the root live count is at most 66.
+The endpoint expression has nonnegative coefficient in `I`.
+The certificate therefore uses `I=19` and `N=66`. Depths 24 and 25
+use global lines `d+195` and `d+185` respectively. All certificates
+use exact five-slack potentials. The independent forward-state
+replay of the feasibility filter agreed on 26,789 eligible profiles.
+
+| Depth | Feasible eligible profiles | Minimum margin |
+|---:|---:|---:|
+| 16 | 142 | 2444 |
+| 17 | 492 | 1948 |
+| 18 | 1291 | 1160 |
+| 19 | 3140 | 679 |
+| 20 | 3397 | 544 |
+| 21 | 3455 | 41 |
+| 22 | 3230 | 16 |
+| 23 | 2731 | 41 |
+| 24 | 2129 | 14 |
+| 25 | 1584 | 26 |
+| 26 | 1100 | 28 |
+| 27 | 684 | 229 |
+| 28 | 352 | 608 |
+| 29 | 120 | 1009 |
+| 30 | 4 | 1506 |
+| 31 | 0 | |
+| 32 | 0 | |
+
+`Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_19`
+concludes `False` from `19 ≤ graphHighCount G` under the same
+graph, cap, retained-contact and comparison hypotheses as the
+23-high theorem. It has no additional numerical premise and
+gives the conditional bound `graphHighCount G ≤ 18`.
+
+The pinned Lean 4.33.1 compiler built all seventeen exact-gap
+certificates and their aggregate import. The peak numerical
+private memory was 2,644 MiB. The changed graph modules, earlier
+23- and 24-high theorems, the new theorem and `GeneralImportSmoke`
+also compiled. The bridge peaked at 12,051 MiB under the
+16 GiB graph build guard. The final theorem and smoke test took
+33.1 and 28.3 seconds with peaks of 11,151 and 11,310 MiB.
+The final theorem uses only `propext`, `Classical.choice` and
+`Quot.sound`. All 2,376 order-67 arithmetic cases passed replay.

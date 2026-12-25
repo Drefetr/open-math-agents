@@ -1,3 +1,4 @@
+import Order85Feasibility
 import GeneralColourability
 import GeneralContactEstimates
 import GeneralAllowance
@@ -3505,10 +3506,57 @@ theorem least_slack_le_five (cap14 : safeSetCap n = 14)
     omega
   omega
 
+private theorem exists_least_slack_max_excess {P : Finset (Fin n)}
+    (nonempty : (liveSet G P).Nonempty) :
+    ∃ x ∈ liveSet G P,
+      (∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y) ∧
+      (∀ y ∈ liveSet G P, slackAt G P y = slackAt G P x →
+        extraAt G P y ≤ extraAt G P x) := by
+  obtain ⟨v,hv,minimal⟩ := Finset.exists_min_image _ (slackAt G P) nonempty
+  let tied := (liveSet G P).filter (fun y => slackAt G P y = slackAt G P v)
+  obtain ⟨x,hx,maximal⟩ := Finset.exists_max_image tied (extraAt G P)
+    ⟨v,Finset.mem_filter.mpr ⟨hv,rfl⟩⟩
+  obtain ⟨live,eq⟩ := Finset.mem_filter.mp hx
+  exact ⟨x,live,fun y hy => eq ▸ minimal y hy,
+    fun y hy same => maximal y (Finset.mem_filter.mpr ⟨hy,same.trans eq⟩)⟩
+
+private theorem zero_slack_energy_bound {P : Finset (Fin n)} {x : Fin n} {N : Nat}
+    (cap14 : safeSetCap n = 14) (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (zero : slackAt G P x = 0)
+    (largest : ∀ y ∈ liveSet G P, slackAt G P y = slackAt G P x →
+      extraAt G P y ≤ extraAt G P x)
+    (count : (liveSet G P).card ≤ N)
+    (e5 : extraAt G P x ≤ 5) (e0 : 0 ≤ extraAt G P x) :
+    energy G P ≤ (N : Int)*extraAt G P x+
+      (5-extraAt G P x)*(liveDebt G P-energy G P) := by
+  let e := extraAt G P x
+  have point (y : Fin n) (hy : y ∈ liveSet G P) :
+      extraAt G P y ≤ e+(5-e)*slackAt G P y := by
+    by_cases h : slackAt G P y = 0
+    · simpa [h,e] using largest y hy (h.trans zero.symm)
+    · have hs := slack_nonneg (P := P) h4 cap y
+      have bare0 := into_nonneg (bare G) P y
+      have ey : extraAt G P y ≤ 5 := by
+        unfold slackAt at hs h
+        unfold extraAt
+        rw [cap14] at hs h
+        omega
+      have lower := Int.mul_le_mul_of_nonneg_left
+        (show 1 ≤ slackAt G P y by omega) (show 0 ≤ 5-e by exact Int.sub_nonneg.mpr e5)
+      rw [mul_one] at lower
+      omega
+  have sum := Finset.sum_le_sum point
+  rw [Finset.sum_add_distrib, Finset.sum_const,nsmul_eq_mul, ← Finset.mul_sum,slack_sum] at sum
+  change (∑ y ∈ liveSet G P, (into (markedGraph G) (liveSet G P) y-8)) ≤ _ at sum
+  rw [← energy_sum] at sum
+  have scale := Int.mul_le_mul_of_nonneg_right (show ((liveSet G P).card : Int) ≤ N by
+    exact_mod_cast count) e0
+  linarith only [sum,scale]
+
 /-- The ordinary and coupled bounds hold on one terminal suffix.
 The potential is quantified after the suffix, so its coefficients
 and table can be selected using the actual deletion depth. -/
-theorem leastSlack_coupled_suffix_with_residue
+theorem leastSlack_coupled_suffix_with_feasibility
     (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
     (cap14 : safeSetCap n = 14) {qFloor : ℕ} (qPos : 0 < qFloor)
     (orderFloor : OrderFloor G qFloor)
@@ -3524,6 +3572,9 @@ theorem leastSlack_coupled_suffix_with_residue
       p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
         2 * (b - (β + 8 * (k : ℤ))) -
         2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G P - b) ≤ u ∧
+      (∀ N : Nat, (liveSet G P).card ≤ N →
+        Order85Feasibility.feasible qFloor β k (liveDebt G P-b).toNat
+          (b-(β+8*(k : Int))).toNat N = true) ∧
       ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
       ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
       (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
@@ -3542,8 +3593,8 @@ theorem leastSlack_coupled_suffix_with_residue
   have cap8 : 8 ≤ safeSetCap n := by omega
   let C : ℤ := safeSetCap n
   let D := liveDebt G P
-  obtain ⟨x, xmem, least⟩ := Finset.exists_min_image (liveSet G P)
-    (slackAt G P) (liveSet_nonempty_of_bad bad)
+  obtain ⟨x,xmem,least,largest⟩ :=
+    exists_least_slack_max_excess (liveSet_nonempty_of_bad bad)
   have hx := (Finset.mem_filter.mp xmem).2
   let s := slackAt G P x
   let e := extraAt G P x
@@ -3596,7 +3647,7 @@ theorem leastSlack_coupled_suffix_with_residue
     have energyβ := (excessFloor Q q).trans (energy_contains h4 q inside)
     have chosen := pick (qFloor : ℤ) (by exact_mod_cast qPos) (by exact_mod_cast sz) β energyβ
     refine ⟨0,_,_,_,β,next,good,by simpa using sz,by simp,energyβ,
-      energyβ.trans edebt,?_,?_⟩
+      energyβ.trans edebt,?_,(fun _ _ => rfl),?_⟩
     · rw [GeneralAllowance.allowanceAt, Nat.cast_sub cap8]
       simp only [Nat.cast_zero, zero_add, mul_zero, add_zero, mul_one, sub_self, sub_zero]
       change p + (4 * C - 16) - 2 * (C - 8 + (D - β) / (qFloor : ℤ))
@@ -3615,8 +3666,8 @@ theorem leastSlack_coupled_suffix_with_residue
       rw [loss, pay']
       push_cast
       linarith only [baseLower]
-  · obtain ⟨k,S,u,v,b,walk,terminal,sz,base,low,tailDebt,paid,coupled⟩ :=
-      leastSlack_coupled_suffix_with_residue h4 cap cap14 qPos orderFloor degreePrice excessFloor selected
+  · obtain ⟨k,S,u,v,b,walk,terminal,sz,base,low,tailDebt,paid,possible,coupled⟩ :=
+      leastSlack_coupled_suffix_with_feasibility h4 cap cap14 qPos orderFloor degreePrice excessFloor selected
         next good
     let B := b + 8 + e
     obtain ⟨Q, wQ, insideQ, hitQ, priceQ⟩ := degreePrice hx
@@ -3644,7 +3695,7 @@ theorem leastSlack_coupled_suffix_with_residue
       (Int.add_le_add_left (GeneralAllowance.allowanceAt_mono (safeSetCap n) qFloor qPos k _ _ gap) (2*s))
       (GeneralAllowance.allowanceAt_step (safeSetCap n) qFloor qPos k (D-B) s chosen)
     rw [show j + 1 + (k + 1) = j + (k + 1 + 1) by omega] at walk
-    refine ⟨k+1,S,u,v,B,walk,terminal,size,?_,new,new.trans edebt,?_,?_⟩
+    refine ⟨k+1,S,u,v,B,walk,terminal,size,?_,new,new.trans edebt,?_,?_,?_⟩
     · dsimp [B]
       omega
     · push_cast
@@ -3662,6 +3713,40 @@ theorem leastSlack_coupled_suffix_with_residue
         omega
       rw [baseShift]
       omega
+    · intro N count
+      let g := (D-B).toNat
+      let z := (B-(β+8*((k+1 : Nat) : Int))).toNat
+      let et := e.toNat
+      have gEq : (g : Int) = D-B := Int.toNat_of_nonneg (by omega)
+      have zBack : B-(β+8*((k+1 : Nat) : Int)) = b-(β+8*(k : Int))+e := by
+        dsimp [B]
+        omega
+      have zEq : (z : Int) = B-(β+8*((k+1 : Nat) : Int)) :=
+        Int.toNat_of_nonneg (by omega)
+      have eEq : (et : Int) = e := Int.toNat_of_nonneg e0
+      change Order85Feasibility.feasible qFloor β (k+1) g z N = true
+      by_cases big : qFloor+(k+1) ≤ g
+      · simp [Order85Feasibility.feasible,big]
+      have sZero : s = 0 := by
+        have denom : 0 < ((qFloor+1+k : Nat) : Int) := by omega
+        have lt : D-B < ((qFloor+1+k : Nat) : Int) := by omega
+        have quotient := Int.ediv_eq_zero_of_lt (show 0 ≤ D-B by omega) lt
+        rw [quotient] at chosen
+        omega
+      have future := possible (N-1) (by omega)
+      have futureZ : (b-(β+8*(k : Int))).toNat = z-et := by omega
+      rw [futureZ] at future
+      have futureGap : (liveDebt G (P.erase x)-b).toNat ≤ g+14-et := by omega
+      have tail := Order85Feasibility.feasible_mono futureGap (Nat.le_refl _) future
+      apply Order85Feasibility.feasible_step (e := et) (by omega) (by omega) _ tail
+      intro e5
+      have estimate := zero_slack_energy_bound cap14 h4 cap sZero largest count
+        (show e ≤ 5 by omega) e0
+      have scaledGap : (5-e)*(D-energy G P) ≤ (5-e)*(D-B) :=
+        Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+      rw [gEq,zEq,eEq]
+      push_cast
+      linarith only [estimate, scaledGap, new]
     · intro weight lossWeight loss0 lossLe maxDepth gapLimit R grow initial transition depth within
       have room : k < maxDepth := by omega
       have tailRoom : liveDebt G (P.erase x)-b ≤ gapLimit k := by
@@ -3700,7 +3785,7 @@ decreasing_by have := liveSet_card_step hx; omega
 
 /-- The root form keeps the auxiliary energy charge and the coupled
 potential bound on the same walk as the ordinary payment. -/
-theorem leastSlack_coupled_walk_with_residue
+theorem leastSlack_coupled_walk_with_feasibility
     (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
     (cap14 : safeSetCap n = 14) {qFloor : Nat} (qPos : 0 < qFloor)
     (floor : OrderFloor G qFloor) (degreePrice : LocalDegreePrice G)
@@ -3713,6 +3798,9 @@ theorem leastSlack_coupled_walk_with_residue
       b ≤ exc (J G) ∧ b ≤ graphDebt G (active G) ∧
       40*((k : Int)+1)-2*(b-(β+8*(k : Int))) -
         2*GeneralAllowance.allowanceAt 14 qFloor k (graphDebt G (active G)-b) ≤ p ∧
+      (∀ N : Nat, supportSize G ≤ N →
+        Order85Feasibility.feasible qFloor β k (graphDebt G (active G)-b).toNat
+          (b-(β+8*(k : Int))).toNat N = true) ∧
       ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
       ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
       (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
@@ -3741,19 +3829,87 @@ theorem leastSlack_coupled_walk_with_residue
       rw [into_card]
       rfl
     simp [inactiveBareLoss, eq]
-  obtain ⟨k,S,p,a,b,w,terminal,size,low,energy,debt,paid,coupled⟩ :=
-    leastSlack_coupled_suffix_with_residue h4 cap cap14 qPos floor degreePrice excessFloor selected
+  obtain ⟨k,S,p,a,b,w,terminal,size,low,energy,debt,paid,possible,coupled⟩ :=
+    leastSlack_coupled_suffix_with_feasibility h4 cap cap14 qPos floor degreePrice excessFloor selected
       LeastSlackWalk.root start
-  rw [card] at size
+  rw [card] at size possible
   rw [energy_root] at energy
-  rw [liveDebt_root] at debt paid coupled
+  rw [liveDebt_root] at debt paid possible coupled
   rw [cap14] at paid
-  refine ⟨k,S,p,a,b,by simpa using w,terminal,size,low,energy,debt,by simpa using paid,?_⟩
+  refine ⟨k,S,p,a,b,by simpa using w,terminal,size,low,energy,debt,by simpa using paid,possible,?_⟩
   intro weight lossWeight loss0 lossLe maxDepth gapLimit R grow initial transition depth within
   simpa [loss] using coupled loss0 lossLe maxDepth gapLimit R grow
     (fun g s e c g0 gu s0 sb e0 c0 sum h =>
       initial g s e c g0 gu s0 sb e0 c0 sum (by simpa only [sub_zero] using h))
     transition depth within
+
+theorem leastSlack_coupled_suffix_with_residue
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap14 : safeSetCap n = 14) {qFloor : ℕ} (qPos : 0 < qFloor)
+    (orderFloor : OrderFloor G qFloor)
+    (degreePrice : LocalDegreePrice G) {β : ℤ}
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    {limit : Int} (selected : limit = 6 ∨ (limit = 5 ∧ 0 < β))
+    {P : Finset (Fin n)} {j p a} (w : LeastSlackWalk G j P p a)
+    (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ k S u v b, LeastSlackWalk G (j + (k + 1)) S u v ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      qFloor + k ≤ (liveSet G P).card ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ energy G P ∧ b ≤ liveDebt G P ∧
+      p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G P - b) ≤ u ∧
+      ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
+      ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
+      (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
+      (∀ g s e c, 0 ≤ g → g ≤ gapLimit 0 → 0 ≤ s →
+        s ≤ min limit (g/(qFloor : Int)) → 0 ≤ e → 0 ≤ c → s+e+c ≤ 6 →
+        (40-4*s-2*e)%4 = (u-p+2*(b-(β+8*(k : Int))))%4 →
+        R 0 g ≤ weight*(40-4*s-2*e)-lossWeight*c) →
+      (∀ k g g' slack charge, k < maxDepth → 0 ≤ g → g ≤ gapLimit (k+1) →
+        0 ≤ g' → g' ≤ g+14-2*slack-charge → 0 ≤ slack →
+        slack ≤ g/((qFloor+1+k : Nat) : Int) → slack ≤ limit → 0 ≤ charge → slack+charge ≤ 6 →
+        R (k+1) g ≤ weight*(40-4*slack)-lossWeight*charge+R k g') →
+      k ≤ maxDepth → liveDebt G P-b ≤ gapLimit k →
+      R k (liveDebt G P-b) ≤ weight*(u-p) -
+        lossWeight*(inactiveBareLoss G S-inactiveBareLoss G P) +
+        (2*weight-lossWeight)*(b-(β+8*(k : Int))) := by
+  obtain ⟨k,S,u,v,b,walk,terminal,size,lo,energy,debt,paid,_,bound⟩ :=
+    leastSlack_coupled_suffix_with_feasibility h4 cap cap14 qPos orderFloor
+      degreePrice excessFloor selected w bad
+  exact ⟨k,S,u,v,b,walk,terminal,size,lo,energy,debt,paid,bound⟩
+
+theorem leastSlack_coupled_walk_with_residue
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap14 : safeSetCap n = 14) {qFloor : Nat} (qPos : 0 < qFloor)
+    (floor : OrderFloor G qFloor) (degreePrice : LocalDegreePrice G)
+    {β : Int} (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    {limit : Int} (selected : limit = 6 ∨ (limit = 5 ∧ 0 < β))
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ k S p a b, LeastSlackWalk G (k+1) S p a ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      qFloor+k ≤ supportSize G ∧ β+8*(k : Int) ≤ b ∧
+      b ≤ exc (J G) ∧ b ≤ graphDebt G (active G) ∧
+      40*((k : Int)+1)-2*(b-(β+8*(k : Int))) -
+        2*GeneralAllowance.allowanceAt 14 qFloor k (graphDebt G (active G)-b) ≤ p ∧
+      ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
+      ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
+      (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
+      (∀ g s e c, 0 ≤ g → g ≤ gapLimit 0 → 0 ≤ s →
+        s ≤ min limit (g/(qFloor : Int)) → 0 ≤ e → 0 ≤ c → s+e+c ≤ 6 →
+        (40-4*s-2*e)%4 = (p+2*(b-(β+8*(k : Int))))%4 →
+        R 0 g ≤ weight*(40-4*s-2*e)-lossWeight*c) →
+      (∀ k g g' slack charge, k < maxDepth → 0 ≤ g → g ≤ gapLimit (k+1) →
+        0 ≤ g' → g' ≤ g+14-2*slack-charge → 0 ≤ slack →
+        slack ≤ g/((qFloor+1+k : Nat) : Int) → slack ≤ limit → 0 ≤ charge → slack+charge ≤ 6 →
+        R (k+1) g ≤ weight*(40-4*slack)-lossWeight*charge+R k g') →
+      k ≤ maxDepth → graphDebt G (active G)-b ≤ gapLimit k →
+      R k (graphDebt G (active G)-b) ≤ weight*p-lossWeight*inactiveBareLoss G S +
+        (2*weight-lossWeight)*(b-(β+8*(k : Int))) := by
+  obtain ⟨k,S,p,a,b,walk,terminal,size,lo,energy,debt,paid,_,bound⟩ :=
+    leastSlack_coupled_walk_with_feasibility h4 cap cap14 qPos floor
+      degreePrice excessFloor selected bad
+  exact ⟨k,S,p,a,b,walk,terminal,size,lo,energy,debt,paid,bound⟩
 
 theorem leastSlack_coupled_suffix_at_limit
     (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))

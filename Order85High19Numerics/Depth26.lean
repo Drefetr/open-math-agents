@@ -1,0 +1,23 @@
+import Order85High19Numerics
+import Order85High24Numerics.Depth26
+
+namespace Order85Numerics.High19.Depth26
+
+open Order85Numerics.High26 (Prices)
+open Order85Numerics.High24 (Potential)
+
+def prices : Prices := ⟨184, -1, 185, 14, 73, 4, 158⟩
+
+def potential : Potential 26 60 60 :=
+  Order85Numerics.High24.Depth26.potential
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 3000000 in
+def certificate : Certificate 26 prices where
+  potential := potential
+  margins := by
+    apply margins_of_slices (b := 13) (by decide)
+    intro i hi
+    rcases (show i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 ∨ i = 10 ∨ i = 11 ∨ i = 12 by omega) with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+
+end Order85Numerics.High19.Depth26
