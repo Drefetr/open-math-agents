@@ -147,6 +147,54 @@ def saturated85_certificate():
     return len(margins), max(reserves), min(margins)
 
 
+def order85_high41_certificate():
+    order68_rows = 0
+    for debt in range(146, 184):
+        pure = (4988 - 18 * debt) // 28
+        for gap in range(11):
+            energy = debt - gap
+            upper = 1700 + energy + 2 * pure - 2 * debt
+            reserve = upper - 1196 - (808 - 2 * debt)
+            if energy >= 146 and reserve >= 0:
+                order68_rows += 1
+                assert reserve <= 10
+                assert upper - 1468 <= 4 * (41 + pure - gap - reserve - 52) + 3
+
+    for degree in range(15):
+        charge = degree**2 + SEEDS[13][66 - degree]
+        assert charge >= max(6 * degree + 235, 279, 10 * degree + 195)
+
+    margins = []
+    second_pass = 0
+    for debt in range(154, 169):
+        pure = (4988 - 18 * debt) // 28
+        for terminal_energy in range(18, 27):
+            for extra in range(8):
+                energy = terminal_energy + 136 + 2 * extra
+                if energy > debt:
+                    continue
+                payment = 856 + terminal_energy - energy - 2 * allowance(14, 27, 17, debt - energy)
+                upper = 1700 + energy + 2 * pure - 2 * debt
+                for width_loss in range(19):
+                    width = upper - width_loss
+                    if width < 1148 + payment:
+                        continue
+
+                    def improve(floor):
+                        bare = (410 + pure - (debt - energy) - width_loss
+                                - (width - 4 * floor - 288) // 4)
+                        return max(floor, (15249 + 10 * bare + 66) // 67)
+
+                    first = improve(287)
+                    second_pass += 4 * first + payment <= width
+                    margins.append(4 * improve(first) + payment - width)
+    assert order68_rows == 163
+    assert len(margins) == 568
+    assert second_pass == 4
+    assert min(margins) == 1
+    return order68_rows, len(margins), second_pass, min(margins)
+
+
 def main():
     closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
     assert supporting_line(73, closed_floors) == (372, 7, 300)
@@ -162,6 +210,7 @@ def main():
     print("Order-85 cap-14 budget margins, by depth index k=0..15:", margins)
     print("Saturated order-85 rows, maximum reserve, minimum scaled bare margin:",
           saturated85_certificate())
+    print("Order-85 high-41 compressed certificates:", order85_high41_certificate())
     print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
     for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
                     (75, 14, 11, 98, 130, 20)]:

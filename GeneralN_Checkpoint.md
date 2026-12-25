@@ -3308,3 +3308,71 @@ the pinned toolchain with `-j1 -M3072`. A 3.5 GiB external
 private-memory guard stopped all three before build diagnostics,
 with sampled private use of 3.62, 3.70 and 3.52 GiB respectively.
 Full integration remains unverified.
+
+## Conditional order-85 band from 41 highs
+
+The common `terminal85_charge` theorem relates the normalized width,
+payment and surviving inactive bare incidence sum to any valid common
+edge floor on the two terminal comparison graphs. It uses the
+existing walk payment decomposition, exact width identity and
+crossing-mark bound. `order85_depth_le16_excluded` reuses the previous
+budgets for k <= 15.
+
+- At k=16, support is 43 or 44 and both sides first have 299 edges.
+  The original least-slack payment with the allowance envelope gives
+  P >= 808 - 2D. The contact inequality and the initial comparison
+  floor force 146 <= D <= 183 and 0 <= D-E <= 10. With
+  Y = floor((4988-18D)/28), the worst budget for inactive incidence
+  loss is obtained by bounding X above by Y in the combined price
+  and loss inequality. The `check85Order68_scan` certificate
+  checks 38 * 11 debt rows, of which 163 satisfy the two premises.
+  It gives a surviving inactive bare incidence sum at least
+  52 + 9I and a price reserve of at most 10. The mixed line
+  `comparison14_68_of_inactive_bare_margin` now works with either
+  inactive order and gives 302 edges per side. The 12-unit gain
+  yields `order85_depth17_excluded`, with no singleton-loss hypothesis.
+- At k=17 the first 17 deletions are saturated. Write T for their
+  terminal live energy and z for the sum of selected excess.
+  The existing exact walk theorem gives E = T + 136 + 2z and
+  P >= 856 + T - E - 2*allowanceAt 14 27 17 (D-E).
+  The initial floor 287, payment envelope and contact bound imply
+  154 <= D <= 168, 18 <= T <= 26 and 0 <= z <= 7.
+- At the same depth, write V = 2(Y-X) + L for the drop from maximum
+  normalized width, with L the net width slack. Then 0 <= V <= 18.
+  For an established floor f the surviving bare sum is at least
+  410 + Y - (D-E) - V - floor((W-4f-288)/4),
+  where W is the actual normalized width. This is valid because
+  X-L >= Y-V. Thus the scan need not enumerate X and L separately.
+  The mixed order-67 line `comparison14_67_feedback` gives
+  67e >= 15249 + 10S on each side. The feedback is reapplied on the
+  same walk with its new floor and the correspondingly lower
+  maximum payment. The `check85Order67_scan` certificate has 568
+  surviving compressed rows, four needing the second improvement,
+  and minimum final strict margin 1. `order85_depth18_excluded`
+  applies the checked arithmetic to the graph-defined quantities.
+- `reduced85_high_count_41` combines the three depth ranges under
+  the original cap, default witness facts, no-signing, completion,
+  retained links, contact sources and Nine34/Ten comparison inputs.
+  No new Ramsey seed is used, and the order-67 source tables are
+  unchanged. High counts below 41 and the construction of the
+  hypotheses remain separate obligations.
+
+`GeneralComparisonProbe.py` independently replays both compressed
+certificates. The compressed row counts differ from the unreduced
+search because the debt bounds and net width variable remove
+redundant profiles.
+
+The pinned narrow extraction and axiom audit passed for
+`reduced85_high_count_41`, with only `propext`, `Classical.choice`
+and `Quot.sound` reported. The first narrow attempt hit Lean's
+recursion-depth limit simplifying the saturated payment; the final
+proof normalizes the constants separately and finishes by linear
+arithmetic. All 2,376 original order-67 arithmetic cases passed an
+independent replay. No executable `sorry`, `admit` or
+`native_decide` was added.
+
+Actual builds of `GeneralHypothesisEquivalence67` and
+`GeneralImportSmoke` used the pinned toolchain serially with
+`-j1 -M3072`. The 3.5 GiB external private-memory guard stopped
+both before build diagnostics, at samples of 3.57 and 3.64 GiB.
+Full project integration remains unverified.

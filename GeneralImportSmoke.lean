@@ -1384,3 +1384,5 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparison14_68_of_inactive_bare
 #print axioms Erdos151.GeneralLower.PaidDeletion.saturated85_excluded
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_42
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_41
