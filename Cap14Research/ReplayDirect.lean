@@ -10,6 +10,7 @@ is never imported by the proof. Trust only the baseline dependencies.
 
 private def directModules : List String := [
   "GeneralCap14Prices",
+  "GeneralDirectPrices",
   "GeneralCap14Intrinsic",
   "GeneralCap14Contact",
   "GeneralCap14Pool",
@@ -26,6 +27,7 @@ private def directModules : List String := [
   "GeneralCap14Boundary",
   "GeneralCap14Direct",
   "GeneralSafeDensity",
+  "GeneralCap15Shortcut",
   "GeneralContactBudget",
   "GeneralContactComponents"]
 
@@ -101,8 +103,20 @@ private def scalarModules : List String := [
   "GeneralCap14SmallScalar",
   "GeneralCap14Literal"]
 
+private def cap15Modules : List String := [
+  "GeneralDirectWalk",
+  "GeneralWalkRank",
+  "GeneralActiveLoad",
+  "GeneralCap15Witness",
+  "GeneralCap15Prices",
+  "GeneralCap15Endpoint",
+  "GeneralCap15Direct",
+  "GeneralComparison49",
+  "GeneralCap15NinetyNine"]
+
 private def compilerOnly (n : Name) : Bool :=
   [`Erdos151.GeneralLower.PaidDeletion.DirectBand.finalDebt._unsafe_rec,
+   `Erdos151.GeneralLower.PaidDeletion.DirectBand.bonus._unsafe_rec,
    `Erdos151.Witness16.encode._unsafe_rec,
    `Erdos151.Witness16.column._unsafe_rec,
    `Erdos151.Witness16.arrangements._unsafe_rec,
@@ -128,7 +142,9 @@ def main (args : List String) : IO Unit := do
         Array Import), orderModules)
     | ["scalar"] => pure ((#[{module := `GeneralCap14Boundary}, {module := `GeneralCap14Width},
         {module := `GeneralWitnessOrder}] : Array Import), scalarModules)
-    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order or scalar"
+    | ["cap15"] => pure ((#[{module := `GeneralCap15Shortcut}, {module := `GeneralCap14Average},
+        {module := `GeneralWitnessOrder}] : Array Import), cap15Modules)
+    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order, scalar or cap15"
   let (_, state) ← importModulesCore imports |>.run
   let env ← finalizeImport state imports {} 0 false false (isModule := true)
   let mut cs : Std.HashMap Name ConstantInfo := {}

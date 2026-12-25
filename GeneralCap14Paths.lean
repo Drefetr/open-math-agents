@@ -220,13 +220,17 @@ theorem pure_asym (hv : v ∈ pures G) (x : Fin n) :
   change 2*(paths G (bare G) v x + paths G (markedGraph G) v x)+ _ = _
   omega
 
-def pureLoss (G : SimpleGraph (Fin n)) (v : Fin n) :=
+def pureLossAt (cost : Nat → Nat → Nat) (G : SimpleGraph (Fin n)) (v : Fin n) :=
   if graphMarkedDegree G v = 0 then
-    16*bareInto G (activeSet G) v - repairBill (G.degree v) (bareDegree G v) else 0
+    16*bareInto G (activeSet G) v - cost (G.degree v) (bareDegree G v) else 0
 
-theorem pure_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+def pureLoss (G : SimpleGraph (Fin n)) (v : Fin n) := pureLossAt repairBill G v
+
+variable {C : Nat} {cost : Nat → Nat → Nat}
+
+theorem pure_incoming_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (hv : v ∈ pures G) :
-    (∑ x ∈ activeSet G, clipped G x v) + pureLoss G v ≤ ∑ x ∈ activeSet G, budget G x v := by
+    (∑ x ∈ activeSet G, clipped G x v) + pureLossAt cost G v ≤ ∑ x ∈ activeSet G, budget G x v := by
   let A := activeSet G
   have high : 8 * bareInto G A v ≤ ∑ y ∈ G.neighborFinset v, degTo (markedGraph G) A y := by
     have sub : A.filter (Bare G v) ⊆ G.neighborFinset v :=
@@ -236,7 +240,7 @@ theorem pure_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
       _ ≤ ∑ y ∈ A.filter (Bare G v), degTo (markedGraph G) A y := sum_le_sum
         fun _ hy => eight_active h4 (mem_activeSet.mp (mem_filter.mp hy).1)
       _ ≤ _ := sum_le_sum_of_subset sub
-  have lo := directional_repair h4 cap A v
+  have lo := directional_repair_of valid h4 cap A v
   have hi := clip_reverse G A v
   have raw : clippedTo G A v ≤ ∑ x ∈ A, budget G v x := by
     rw [← sum_clipped]
@@ -245,10 +249,15 @@ theorem pure_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
   have basic : (∑ x ∈ A, clipped G x v) ≤ ∑ x ∈ A, budget G x v :=
     sum_le_sum fun _ _ => clipped_le _ _ _
   rw [sum_congr rfl (fun x _ => pure_asym hv x),sum_add_distrib,← mul_sum,paths_from] at basic ⊢
-  unfold pureLoss
+  unfold pureLossAt
   rw [if_pos (mem_pures.mp hv)]
   change _ + (16*bareInto G A v - _) ≤ _
   omega
+
+theorem pure_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    (hv : v ∈ pures G) :
+    (∑ x ∈ activeSet G, clipped G x v) + pureLoss G v ≤ ∑ x ∈ activeSet G, budget G x v :=
+  pure_incoming_of covers14 h4 cap hv
 
 theorem inactive_outgoing (G : SimpleGraph (Fin n)) (v : Fin n) (X : Finset (Fin n)) :
     clippedTo G X v + degTo (markedGraph G) X v ≤ ∑ x ∈ X, budget G v x := by
@@ -262,9 +271,9 @@ theorem inactive_outgoing (G : SimpleGraph (Fin n)) (v : Fin n) (X : Finset (Fin
   · rw [add_zero]
     exact clipped_le _ _ _
 
-theorem active_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+theorem active_incoming_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (v : Fin n) :
-    (∑ x ∈ activeSet G, clipped G x v) + pureLoss G v +
+    (∑ x ∈ activeSet G, clipped G x v) + pureLossAt cost G v +
       (if active G v then 2*bareDegree G v + graphMarkedDegree G v + score (J G) v
         else degTo (markedGraph G) (activeSet G) v) ≤ ∑ x ∈ activeSet G, budget G x v := by
   by_cases p : graphMarkedDegree G v = 0
@@ -274,8 +283,8 @@ theorem active_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
       omega
     have out : ¬active G v := fun h => by have := eight_active h4 h; omega
     rw [if_neg out,zero,add_zero]
-    exact pure_incoming h4 cap (mem_pures.mpr p)
-  rw [pureLoss,if_neg p,add_zero]
+    exact pure_incoming_of valid h4 cap (mem_pures.mpr p)
+  rw [pureLossAt,if_neg p,add_zero]
   by_cases hv : active G v
   · have hit : v ∈ activeSet G := mem_activeSet.mpr hv
     have counted : score (J G) v = ∑ x ∈ activeSet G, if (J G).Adj v x then cd (J G) v x else 0 := by
@@ -313,6 +322,12 @@ theorem active_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
       exact budget_mark e.symm
     rw [add_zero]
     exact clipped_le _ _ _
+theorem active_incoming (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    (v : Fin n) :
+    (∑ x ∈ activeSet G, clipped G x v) + pureLoss G v +
+      (if active G v then 2*bareDegree G v + graphMarkedDegree G v + score (J G) v
+        else degTo (markedGraph G) (activeSet G) v) ≤ ∑ x ∈ activeSet G, budget G x v :=
+  active_incoming_of covers14 h4 cap v
 
 end
 end Erdos151.GeneralLower.PaidDeletion.DirectBand

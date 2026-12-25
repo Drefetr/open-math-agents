@@ -93,11 +93,11 @@ theorem exterior_ceiling {s : ℕ} (k : G.CliqueFree 4) (cap : graphCap G 14)
 
 /-- The degree budget holds on every subset of the support. No edges
 outside the support are used in the weight of a witness vertex. -/
-theorem exterior_load (k : G.CliqueFree 4) (cap : graphCap G 14) (sub : Q ≤ G)
+theorem exterior_load {C : ℕ} (k : G.CliqueFree 4) (cap : graphCap G C) (sub : Q ≤ G)
     (eight : ∀ x ∈ sites Q, 8 ≤ Q.degree x) (inside : A ⊆ sites Q)
     (out : Y ⊆ univ \ sites Q) :
-    (∀ x ∈ A, degIn G Y x ≤ 6) ∧ load Q A + clipped G A Y ≤ 6 * A.card := by
-  have row (x) (hx : x ∈ A) : wt Q x + degIn G Y x ≤ 6 := by
+    (∀ x ∈ A, degIn G Y x ≤ C-8) ∧ load Q A + clipped G A Y ≤ (C-8) * A.card := by
+  have row (x) (hx : x ∈ A) : wt Q x + degIn G Y x ≤ C-8 := by
     have sum := deg_split G (subset_univ (sites Q)) x
     rw [deg_all] at sum
     have le := deg_mono G out x

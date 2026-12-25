@@ -25,14 +25,14 @@ theorem not_one (G : SimpleGraph (Fin n)) (v : Fin n) : graphMarkedDegree G v �
   rw [e] at hy
   exact yx.ne (mem_singleton.mp hy)
 
-theorem checkRow {ok : CutRow → Bool} (checked : everyRow ok = true)
-    (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
+theorem checkRowAt {C : Nat} {ok : CutRow → Bool} (checked : everyRowAt C ok = true)
+    (h4 : G.CliqueFree 4) (cap : graphCap G C) (v : Fin n) :
     ok (cutRow G v) = true := by
   let m := graphMarkedDegree G v
   let b := bareDegree G v
   let a := bareInto G (activeSet G) v
   let q := degTo (markedGraph G) (activeSet G) v
-  have h : m+b ≤ 14 := (split G v).trans_le (degree_cap h4 cap v)
+  have h : m+b ≤ C := (split G v).trans_le (degree_cap h4 cap v)
   have ab : a ≤ b := (Nat.le.intro (degTo_compl (bare G) (activeSet G) v))
   have qm : q ≤ m := Nat.le.intro ((degTo_compl (markedGraph G) (activeSet G) v).trans
     (mark_univ G v))
@@ -48,6 +48,11 @@ theorem checkRow {ok : CutRow → Bool} (checked : everyRow ok = true)
       (Nat.not_lt_of_le (eight_active h4 hv)) (of_decide_eq_true z)
   · rw [decide_eq_false hv]
     exact pair.1
+
+theorem checkRow {ok : CutRow → Bool} (checked : everyRow ok = true)
+    (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
+    ok (cutRow G v) = true :=
+  checkRowAt checked h4 cap v
 
 /-- Bare incidences from active vertices, including both orientations
 of each bare edge inside the active set. -/

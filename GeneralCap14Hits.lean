@@ -61,8 +61,8 @@ private theorem binomial_bound (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) (p
       omega
 termination_by p+q
 
-theorem unhit_bound (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
-    (addableSet G v).card < (3+(14-G.degree v)).choose 3 := by
+theorem unhit_bound_of {C : Nat} (h4 : G.CliqueFree 4) (cap : graphCap G C) (v : Fin n) :
+    (addableSet G v).card < (3+(C-G.degree v)).choose 3 := by
   apply binomial_bound
   · intro T _ cli
     by_contra! large
@@ -77,6 +77,10 @@ theorem unhit_bound (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
       (fun _ hx => (mem_filter.mp (sub hx)).2))
     rw [card_union_of_disjoint dis,card_neighborFinset_eq_degree] at bound
     omega
+
+theorem unhit_bound (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
+    (addableSet G v).card < (3+(14-G.degree v)).choose 3 :=
+  unhit_bound_of h4 cap v
 
 theorem first_contacts (h4 : G.CliqueFree 4) (Y : Finset (Fin n)) (v : Fin n) :
     2*(coverOutsiders G v ∩ Y).card ≤ clippedTo G Y v + 2*(addableSet G v).card := by

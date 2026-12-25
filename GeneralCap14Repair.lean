@@ -1,7 +1,8 @@
 import GeneralCap14Pool
 
 /-!
-Repair columns at an arbitrary root with safe-set cap 14.
+Repair columns at an arbitrary root and safe-set cap. The closed
+formula at cap fourteen is a specialization of the same envelope.
 A marked anchor already has two neighbours outside its repair group.
 Count its isolated bare repairs before invoking the independence bound.
 -/
@@ -15,13 +16,21 @@ noncomputable section
 variable {n : Nat} {G Q : SimpleGraph (Fin n)} {v x y : Fin n}
 
 
-def markedColumn (j : Nat) : Nat :=
-  (range (j+1)).sup fun z => min (12+z) (2*z + privateCap (j-z))
+def markedColumnAt (C j : Nat) : Nat :=
+  (range (j+1)).sup fun z => min (C-2+z) (2*z + privateCap (j-z))
 
-def repairEnvelope (d b : Nat) : Nat :=
-  (range (14-d+1)).sup fun a =>
-    let j := 15-d-a
-    2*(16 + if a+d=14 then 0 else 1)*a + 2*j*b + markedColumn j*(d-b)
+def repairEnvelopeAt (C d b : Nat) : Nat :=
+  (range (C-d+1)).sup fun a =>
+    let j := C+1-d-a
+    2*(C+2 + if a+d=C then 0 else 1)*a + 2*j*b + markedColumnAt C j*(d-b)
+
+/-- Only the degree triangle of a proposed fast formula has to be checked. -/
+def Covers (C : Nat) (cost : Nat → Nat → Nat) : Prop :=
+  ∀ d b, d ≤ C → b ≤ d → repairEnvelopeAt C d b ≤ cost d b
+
+def markedColumn (j : Nat) : Nat := markedColumnAt 14 j
+
+def repairEnvelope (d b : Nat) : Nat := repairEnvelopeAt 14 d b
 
 set_option maxRecDepth 10000 in
 theorem repairBill_eq {d b : Nat} (d14 : d ≤ 14) (bd : b ≤ d) :
@@ -30,6 +39,11 @@ theorem repairBill_eq {d b : Nat} (d14 : d ≤ 14) (bd : b ≤ d) :
       decide (repairBill i j = repairEnvelope i j)) = true := by decide +kernel
   have row := List.all_eq_true.mp test d (List.mem_range.mpr (by omega))
   exact of_decide_eq_true (List.all_eq_true.mp row b (List.mem_range.mpr (by omega)))
+
+theorem covers14 : Covers 14 repairBill :=
+  fun _ _ h e => le_of_eq (repairBill_eq h e).symm
+
+variable {C : Nat} {cost : Nat → Nat → Nat}
 
 /-- The bare repairs form an isolated subset. Every independent set on
 the remaining positions extends by all of them simultaneously. -/
@@ -76,10 +90,10 @@ private theorem repair_partition (h4 : G.CliqueFree 4)
   change K.card ≤ privateCap (j-B.card)
   simpa using triangle_free_card_le_privateCap _ F tri small
 
-theorem marked_column_le (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+theorem marked_column_le_at (h4 : G.CliqueFree 4) (cap : graphCap G C)
     {A : Finset (Fin n)} (sub : A ⊆ addableSet G v) (ind : G.IsIndepSet A)
     (hy : y ∈ G.neighborFinset v) (hm : ¬Bare G v y) :
-    groupCharge2 G v A y ≤ markedColumn (15-G.degree v-A.card) := by
+    groupCharge2 G v A y ≤ markedColumnAt C (C+1-G.degree v-A.card) := by
   let I := missingA G v A y
   let B := I.filter (fun x => Bare G x y)
   have safe : Safe G (G.neighborFinset v) :=
@@ -87,7 +101,7 @@ theorem marked_column_le (h4 : G.CliqueFree 4) (cap : graphCap G 14)
   have near (x) (hx : x ∈ I) : G.Adj x y :=
     meets_of_mem_repairGroup G v y x safe hy (mem_filter.mp hx).1
   have out (x) (hx : x ∈ I) := mem_coverOutsiders.mp (mem_repairGroup.mp (mem_filter.mp hx).1).1
-  have fit : I.card ≤ 12 := by
+  have fit : I.card + 2 ≤ C := by
     have vy := (G.mem_neighborFinset _ _).mp hy
     obtain ⟨w,wv,wy⟩ : ∃ w, G.Adj w v ∧ G.Adj w y := by
       by_contra h
@@ -108,11 +122,11 @@ theorem marked_column_le (h4 : G.CliqueFree 4) (cap : graphCap G 14)
     have := degree_cap h4 cap y
     omega
   have limited (T) (ht : T ⊆ I) (hi : G.IsIndepSet T) :
-      T.card ≤ 15-G.degree v-A.card := by
+      T.card ≤ C+1-G.degree v-A.card := by
     simpa using indep_card_le_j G v A T y safe (cap_finset cap) sub ind hy ht hi
   obtain ⟨le,rem⟩ := repair_partition h4 near limited
-  change B.card ≤ 15-G.degree v-A.card at le
-  change (I \ B).card ≤ privateCap (15-G.degree v-A.card-B.card) at rem
+  change B.card ≤ C+1-G.degree v-A.card at le
+  change (I \ B).card ≤ privateCap (C+1-G.degree v-A.card-B.card) at rem
   have count := card_sdiff_add_card_eq_card (show B ⊆ I from filter_subset _ _)
   have eq : groupCharge2 G v A y = I.card + B.card := by
     change (∑ x ∈ I, if Bare G x y then 2 else 1) = I.card + B.card
@@ -120,9 +134,15 @@ theorem marked_column_le (h4 : G.CliqueFree 4) (cap : graphCap G 14)
       1 + if Bare G x y then 1 else 0 from fun x => by split <;> decide]
     rw [sum_add_distrib,sum_boole]
     simp [B]
-  unfold markedColumn
+  unfold markedColumnAt
   refine le_trans ?_ (le_sup (b := B.card) (mem_range.mpr (by omega)))
   omega
+
+theorem marked_column_le (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    {A : Finset (Fin n)} (sub : A ⊆ addableSet G v) (ind : G.IsIndepSet A)
+    (hy : y ∈ G.neighborFinset v) (hm : ¬Bare G v y) :
+    groupCharge2 G v A y ≤ markedColumn (15-G.degree v-A.card) :=
+  marked_column_le_at h4 cap sub ind hy hm
 
 def bareInto (G : SimpleGraph (Fin n)) (Y : Finset (Fin n)) (v : Fin n) :=
   (Y.filter (Bare G v)).card
@@ -133,12 +153,12 @@ def unusedColumns (G : SimpleGraph (Fin n)) (Y : Finset (Fin n)) (v : Fin n) :=
 def clippedTo (G : SimpleGraph (Fin n)) (Y : Finset (Fin n)) (v : Fin n) :=
   ∑ x ∈ coverOutsiders G v ∩ Y, contactLambda2 G v x
 
-private theorem columns_to (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+private theorem columns_to (h4 : G.CliqueFree 4) (cap : graphCap G C)
     {A : Finset (Fin n)} (sub : A ⊆ addableSet G v) (ind : G.IsIndepSet A)
-    (fit : G.degree v+A.card ≤ 14) (Y : Finset (Fin n)) :
-    let j := 15-G.degree v-A.card
+    (fit : G.degree v+A.card ≤ C) (Y : Finset (Fin n)) :
+    let j := C+1-G.degree v-A.card
     (∑ x ∈ missA G v A ∩ Y, charge2 G v x) + 2*unusedColumns G Y v ≤
-      2*j*bareDegree G v + markedColumn j*(G.degree v-bareDegree G v) := by
+      2*j*bareDegree G v + markedColumnAt C j*(G.degree v-bareDegree G v) := by
   intro j
   let R (y : Fin n) := (missA G v A ∩ Y).filter (fun x => x ∈ repairGroup G v y)
   let f (x y : Fin n) := if Bare G x y then 2 else 1
@@ -146,7 +166,7 @@ private theorem columns_to (h4 : G.CliqueFree 4) (cap : graphCap G 14)
     Erdos151.Pack_Clique151Pivot_good_neighborhood G h4 v
   have aux (y) (hy : y ∈ G.neighborFinset v) :
       (∑ x ∈ R y, f x y) + 2*(if Bare G v y ∧ bareInto G Y y = 0 then 1 else 0) ≤
-        if Bare G v y then 2*j else markedColumn j := by
+        if Bare G v y then 2*j else markedColumnAt C j := by
     have small : R y ⊆ missingA G v A y := by
       intro x hx
       obtain ⟨h,hx⟩ := mem_filter.mp hx
@@ -169,7 +189,7 @@ private theorem columns_to (h4 : G.CliqueFree 4) (cap : graphCap G 14)
       apply bound.trans
       simpa [j] using group_charge_bare_le G v A y safe (cap_finset cap) sub ind hy b
     simp only [b,false_and,if_false,mul_zero,add_zero]
-    exact bound.trans (marked_column_le h4 cap sub ind hy b)
+    exact bound.trans (marked_column_le_at h4 cap sub ind hy b)
   have total := sum_le_sum aux
   rw [sum_add_distrib,← mul_sum] at total
   have exchange : (∑ x ∈ missA G v A ∩ Y, charge2 G v x) =
@@ -188,10 +208,10 @@ private theorem columns_to (h4 : G.CliqueFree 4) (cap : graphCap G 14)
 
 /-- The clipped estimate for any specified destination set. A bare
 column with no bare contact into the set saves at least two units. -/
-theorem directional_repair (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+theorem directional_repair_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (Y : Finset (Fin n)) (v : Fin n) :
     4*(coverOutsiders G v ∩ Y).card + 2*unusedColumns G Y v ≤
-      clippedTo G Y v + repairBill (G.degree v) (bareDegree G v) := by
+      clippedTo G Y v + cost (G.degree v) (bareDegree G v) := by
   let X := coverOutsiders G v
   let R := addableSet G v
   obtain ⟨A,sub,ind,mx⟩ := exists_max_independent_addable G v
@@ -231,20 +251,25 @@ theorem directional_repair (h4 : G.CliqueFree 4) (cap : graphCap G 14)
   have ml := card_le_card (show X ∩ Y ∩ M ⊆ M from inter_subset_right)
   have meet := meeting_bound h4 (cap_finset cap) sub ind mx
   have groups := columns_to h4 cap sub ind fit Y
-  have term : 2*(16 + if A.card+G.degree v=14 then 0 else 1)*A.card +
-      2*(15-G.degree v-A.card)*bareDegree G v +
-      markedColumn (15-G.degree v-A.card)*(G.degree v-bareDegree G v) ≤
-      repairBill (G.degree v) (bareDegree G v) :=
+  have term : 2*(C+2 + if A.card+G.degree v=C then 0 else 1)*A.card +
+      2*(C+1-G.degree v-A.card)*bareDegree G v +
+      markedColumnAt C (C+1-G.degree v-A.card)*(G.degree v-bareDegree G v) ≤
+      cost (G.degree v) (bareDegree G v) :=
     by
-      rw [repairBill_eq (degree_cap h4 cap v) (by have := split G v; omega)]
-      unfold repairEnvelope
+      apply le_trans _ (valid _ _ (degree_cap h4 cap v) (by have := split G v; omega))
+      unfold repairEnvelopeAt
       refine le_trans ?_ (le_sup (b := A.card) (mem_range.mpr (by omega)))
       exact le_rfl
   dsimp [R,M,N,X] at total rl ml groups
   unfold clippedTo
-  rw [show 14 + 2 = (16 : Nat) by decide] at meet
   rw [mul_assoc 2 _ A.card] at term
   omega
+
+theorem directional_repair (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    (Y : Finset (Fin n)) (v : Fin n) :
+    4*(coverOutsiders G v ∩ Y).card + 2*unusedColumns G Y v ≤
+      clippedTo G Y v + repairBill (G.degree v) (bareDegree G v) :=
+  directional_repair_of covers14 h4 cap Y v
 
 end
 end Erdos151.GeneralLower.PaidDeletion.DirectBand

@@ -53,9 +53,9 @@ theorem edgeFloor {n m : Nat} (lo : 80 ≤ m) (hi : m ≤ 89) :
 
 variable {n : Nat} {G : SimpleGraph (Fin n)} {P : Finset (Fin n)}
 
-theorem side_cap14 {D c} (t : Trim G P D c) (b : Bool) (cap : graphCap G 14)
+theorem side_cap_of {C : Nat} {D c} (t : Trim G P D c) (b : Bool) (cap : graphCap G C)
     (S : Finset (Fin n)) (inc : S ⊆ P) (ind : (side t b).IsIndepSet S) :
-    S.card ≤ 14 := by
+    S.card ≤ C := by
   apply cap_finset cap S
   constructor
   · intro x hx y hy z hz tri
@@ -66,6 +66,11 @@ theorem side_cap14 {D c} (t : Trim G P D c) (b : Bool) (cap : graphCap G 14)
       (no hx hy) (fun h => h.elim (no hy hz) (no hz hx))
   · intro x hx y hy bareEdge
     exact ind hx hy bareEdge.1.ne ⟨Or.inl bareEdge, inc hx, inc hy⟩
+
+theorem side_cap14 {D c} (t : Trim G P D c) (b : Bool) (cap : graphCap G 14)
+    (S : Finset (Fin n)) (inc : S ⊆ P) (ind : (side t b).IsIndepSet S) :
+    S.card ≤ 14 :=
+  side_cap_of t b cap S inc ind
 
 theorem side_lower (cap : graphCap G 14)
     {m : Nat} (size : P.card = m) (lo : 80 ≤ m) (hi : m ≤ 89)

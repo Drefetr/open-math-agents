@@ -29,8 +29,11 @@ theorem weighted_drop (G : SimpleGraph (Fin n)) (hx : x ∈ P) :
   rw [mass_erase (bare G) hx,mass_erase (markedGraph G) hx]
   ring
 
-theorem load_drop (G : SimpleGraph (Fin n)) (inc : S ⊆ P) (hx : x ∈ S) :
-    loadOn G P S - 2 * weighted G P x ≤ loadOn G (P.erase x) (S.erase x) := by
+/-- The row of x and its column on the remaining designated vertices
+are the two disjoint contributions lost on deletion. -/
+theorem load_erase (G : SimpleGraph (Fin n)) (inc : S ⊆ P) (hx : x ∈ S) :
+    loadOn G P S = loadOn G (P.erase x) (S.erase x) +
+      weighted G P x + weighted G (S.erase x) x := by
   have row (F : SimpleGraph (Fin n)) :
       (∑ y ∈ S.erase x, into F P y) =
         (∑ y ∈ S.erase x, into F (P.erase x) y) + into F (S.erase x) x := by
@@ -42,12 +45,18 @@ theorem load_drop (G : SimpleGraph (Fin n)) (inc : S ⊆ P) (hx : x ∈ S) :
     rw [sym,sum_erase_add _ _ (inc hx)]
   have rb := row (bare G)
   have rm := row (markedGraph G)
-  have le := (erase_subset x S).trans inc
-  have tb := into_mono (bare G) le x
-  have tm := into_mono (markedGraph G) le x
   unfold loadOn
   rw [← sum_erase_add S (weighted G P) hx]
   simp only [weighted,sum_add_distrib,← mul_sum]
+  omega
+
+theorem load_drop (G : SimpleGraph (Fin n)) (inc : S ⊆ P) (hx : x ∈ S) :
+    loadOn G P S - 2 * weighted G P x ≤ loadOn G (P.erase x) (S.erase x) := by
+  have le := (erase_subset x S).trans inc
+  have tb := into_mono (bare G) le x
+  have tm := into_mono (markedGraph G) le x
+  rw [load_erase G inc hx]
+  unfold weighted
   omega
 
 private theorem step_average {s t : ℕ} {l l' w d : ℤ}

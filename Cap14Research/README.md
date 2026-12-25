@@ -1,5 +1,7 @@
 # Bare incidence, contact and the literal cap 14
 
+For the independent non-neighbourhood proof at n ≥ 101, colourability at cap 15 from n = 95, and safe sets of size 16 from n = 99, see [Direct colourability at cap 15](Cap15.md). The reproduction instructions below cover both caps.
+
 ## What is now proved in Lean
 
 For a K₄-free graph on **any** number n of vertices at least 85, if every safe set has at most 14 vertices, the ambient marked graph admits a red/blue edge colouring with no monochromatic triangle. Here a bare edge lies in no ambient triangle. All other host edges are marked. A safe set contains neither a bare edge nor a triangle.
@@ -244,7 +246,24 @@ The coefficients on the forward reserve, reverse reserve and energy are 11, 77 a
 
 ## Reproduction and separate research
 
-The checks used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The project baseline was `c20e0954a4fc44312c4551fc74acac0e2100fe7b`.
+The checks used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The cap-14 project baseline was `c20e0954a4fc44312c4551fc74acac0e2100fe7b`. The cap-15 extension starts at `d63fba2af6c2902a9805279b47ced38aed23ec67`.
+
+### Using a cached build
+
+Lean normally loads the compiled proofs of imported modules from `.olean` files. This lets the order-101 shortcut run with just the matching cap-14 build on `LEAN_PATH`. For later edits, keep the pinned compiler and libraries, place the current object directory first on `LEAN_PATH`, and rebuild changed sources and downstream imports in order. Reuse an earlier build only when its inputs and objects still match. An unchanged source alone cannot establish that its imports are current.
+
+For the shortcut alone, run `lean -j1 -M16384 -s65536 GeneralCap15Shortcut.lean`. With an up-to-date complete build the following checks use the existing objects.
+
+```powershell
+& lean -j1 -M16384 -s65536 --run Cap14Research/Dependencies.lean
+if ($LASTEXITCODE -ne 0) { throw "Dependency audit failed" }
+& lean -j1 -M16384 -s65536 --run Cap14Research/ReplayClosure.lean counts
+if ($LASTEXITCODE -ne 0) { throw "Inventory failed" }
+```
+
+The first command checks the dependency and axiom lists. The second counts the declarations needed for a full replay. For a kernel check confined to the nine modules from `GeneralDirectWalk` through `GeneralCap15NinetyNine`, run `lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean cap15`. This uses the earlier results as compiled imports. The shortcut and shared price definitions are in the separate default group.
+
+### Clean build
 
 This PowerShell example builds every new module and the import smoke test into an empty directory. It assumes the unchanged baseline dependencies are already on `LEAN_PATH`. Put source-matching G11 objects before any older caches. In particular the historical layer uses generated price modules. See the [order-67 build notes](../order67_lean/master/README.md), the [G11 rebuild driver](../Order67G11Rebuild.py) and the [general-order checkpoint](../GeneralN_Checkpoint.md) for those prerequisites. The new proofs require no generated inputs beyond the files in this tree and the baseline dependencies.
 
@@ -252,10 +271,11 @@ This PowerShell example builds every new module and the import smoke test into a
 $out = Join-Path ([System.IO.Path]::GetTempPath()) ("cap14-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $out | Out-Null
 $env:LEAN_PATH = $out + [System.IO.Path]::PathSeparator + $env:LEAN_PATH
-$names = @("Prices","Intrinsic","Contact","Pool","ActiveRank","Repair","Paths","Cuts",
+$modules = @("GeneralCap14Prices","GeneralDirectPrices")
+$names = @("Intrinsic","Contact","Pool","ActiveRank","Repair","Paths","Cuts",
            "Bare","Hits","Scalar","Width","Walk","Endpoint","Boundary","Direct")
-$modules = @($names | ForEach-Object { "GeneralCap14" + $_ })
-$modules += "GeneralSafeDensity","GeneralContactBudget","GeneralContactComponents"
+$modules += @($names | ForEach-Object { "GeneralCap14" + $_ })
+$modules += "GeneralSafeDensity","GeneralCap15Shortcut","GeneralContactBudget","GeneralContactComponents"
 $links = @("Words","Board","Pairs","Bank","LightData","Shift","Programs","ProgramsData",
            "ProgramChecks","Encoding","Project","Eliminate","Masks","MaskChecks",
            "Screens","Pressure","Balance","Omission","Density")
@@ -269,7 +289,11 @@ $order = @("Local","Cuts","Drop","Ten","Nine","Bridge","Actual",
            "Small","Singles","Extension","Charge","Ceilings")
 $modules += @($order | ForEach-Object { "WitnessOrder/" + $_ })
 $modules += "GeneralWitnessOrder","GeneralCap14Average","GeneralCap14Restriction"
-$modules += "GeneralCap14SmallPrices","GeneralCap14SmallScalar","GeneralCap14Literal","GeneralImportSmoke"
+$modules += "GeneralCap14SmallPrices","GeneralCap14SmallScalar","GeneralCap14Literal"
+$modules += "GeneralDirectWalk","GeneralWalkRank","GeneralActiveLoad"
+$modules += "GeneralCap15Witness","GeneralCap15Prices"
+$modules += "GeneralCap15Endpoint","GeneralCap15Direct","GeneralComparison49"
+$modules += "GeneralCap15NinetyNine","GeneralImportSmoke"
 foreach ($subdir in "Witness16","Prescription","WitnessOrder") {
     New-Item -ItemType Directory -Path (Join-Path $out $subdir) | Out-Null
 }
@@ -277,23 +301,37 @@ foreach ($module in $modules) {
     & lean -j1 -M16384 -s65536 -o (Join-Path $out "$module.olean") "$module.lean"
     if ($LASTEXITCODE -ne 0) { throw "Lean failed in $module" }
 }
-& lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean
-if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed" }
-foreach ($part in "witness","prescription","order","scalar") {
-    & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean $part
-    if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed for $part" }
-}
 & lean -j1 -M16384 -s65536 --run Cap14Research/Dependencies.lean
 if ($LASTEXITCODE -ne 0) { throw "Dependency audit failed" }
+```
+
+### Optional kernel checks
+
+To repeat a full audit after the build, use the transitive replay with no argument. It also rechecks the earlier order-67 decision tables. There is no need to run each group separately first.
+
+```powershell
 & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayClosure.lean
 if ($LASTEXITCODE -ne 0) { throw "Transitive kernel replay failed" }
 ```
 
-`ReplayDirect.lean` invokes the pinned kernel replay API on each of the five groups of modules. It rejects new axioms and unexpected unsafe or partial declarations. The compiler's six generated recursion helpers are skipped and their logical definitions rechecked. See the script for the exact imports and duplicate declaration checks. `Dependencies.lean` checks the compiled dependency closures, including the separation of the colourability proof from the new witness-floor and scalar arguments.
+For individual groups, keep only the desired commands from this list.
 
-The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 82 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
+```powershell
+& lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean
+if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed" }
+foreach ($part in "witness","prescription","order","scalar","cap15") {
+    & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean $part
+    if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed for $part" }
+}
+```
 
-The efficient run read 891 modules outside Lean. The kernel replayed 21,761 declarations from 809 dependencies and 2,346 distinct new declarations. This took **3,876.1 seconds** and peaked at **7,117 MiB** of private memory. The full import build peaked at 12,006 MiB. Run the checker from the repository root with the same toolchain and search path.
+`ReplayDirect.lean` invokes the pinned kernel replay API on each of the six groups of modules. It rejects new axioms and unexpected unsafe or partial declarations. The compiler's seven generated recursion helpers are skipped and their logical definitions rechecked. See the script for the exact imports and duplicate declaration checks. `Dependencies.lean` checks the compiled dependency closures, including the independence of both direct proofs from the scalar result. The cap-14 argument uses the earlier intrinsic floors. The cap-15 argument uses its own order and excess lemmas for 95–100 and the cap-14 result for the non-neighbourhood proof above that range.
+
+The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 93 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
+
+The full cap-15 run replayed **24,755 declarations** from 905 modules outside Lean in **5,567.2 seconds** at **7,133 MiB** peak private memory. Of these, 21,883 declarations came from 812 older dependencies. The remaining 2,872 distinct declarations came from the 93 proof modules. The [checkpoint](../GeneralN_Checkpoint.md#cached-imports-and-transitive-replay) records the separate build and audit measurements.
+
+The original cap-14 run read 891 modules outside Lean. The kernel replayed 21,761 declarations from 809 dependencies and 2,346 distinct new declarations. This took **3,876.1 seconds** and peaked at **7,117 MiB** of private memory. The full import build peaked at 12,006 MiB. Run the checker from the repository root with the same toolchain and search path.
 
 | Argument to `--run Cap14Research/ReplayClosure.lean` | Action |
 |---|---|
@@ -309,6 +347,7 @@ Run the independent computations from the repository root with assertions enable
 ```text
 python -B ReplayCap14Direct.py
 python -B GenerateOrderCap14CoreBand.py --check
+python -B ReplayCap15Direct.py
 python -B ProbeCap14ScalarContact.py
 python -B Cap14Research/contact/ProbeActiveScalar.py
 python -B Cap14Research/contact/ProbeActiveScalarExamples.py
@@ -323,7 +362,7 @@ python -B Cap14Research/density/intrinsic.py --ten
 
 For a separate census for the original nine-position argument, compile `Cap14Research/order/heads54.cpp` with a C++17 compiler and assertions enabled. It checks 685, 1,155 and 137 graph types at orders seven to nine. Of these 1,977 types, 1,976 admit heads. The remaining one is the complete tripartite graph with three parts of size three. This census is independent of the Lean ten-position proof.
 
-The first Python command re-evaluates the Lean constants, allowance maxima, prices, comparison lines, endpoint cases and all 2,376 order-67 arithmetic cases. The second repeats the unchanged 161,526-profile band scan. These older calculations provide regression checks. None of these commands is needed by Lean. See [the checkpoint](../GeneralN_Checkpoint.md) for the pinned build and axiom audit.
+The first Python command re-evaluates the Lean constants, allowance maxima, prices, comparison lines, endpoint cases and all 2,376 order-67 arithmetic cases. The second repeats the unchanged 161,526-profile band scan. The third checks the cap-15 link bounds, prices, comparison floors, payment bonuses and endpoints. None of these commands is needed by Lean. See [the checkpoint](../GeneralN_Checkpoint.md) for the pinned build and axiom audit.
 
 * [Initial repair and component analysis](../Cap14ScalarContactResearch.md) records the transfer criterion and failed supply bounds.
 * [Two-cut precursor](contact/ActiveScalarContact.md) records an earlier calculation with extra hypotheses. Its histogram at I=53 satisfies relaxed balances but cannot be realized. The small examples test graph identities and have no noncolourable witness.
@@ -331,4 +370,4 @@ The first Python command re-evaluates the Lean constants, allowance maxima, pric
 * [Order at least 27](order/Order27.md) uses the exterior, prescribed colours and a finite nine-position head-map check with [two independent implementations](order/Manifest54.md).
 * [Excess at least 16 given order at least 27](density/Density.md) examines local links and a prescribed two-edge path. The external computation covers seven eight-links, 61 nine-links and 882 ten-links.
 
-The order and excess arguments have full Lean proofs. The scalar estimate admits separate proofs with and without the new intrinsic excess argument. The independent direct proof of colourability uses only the older intrinsic floors.
+The order and excess arguments have full Lean proofs. The scalar estimate admits separate proofs with and without the new intrinsic excess argument. The independent cap-14 proof of colourability uses only the older intrinsic floors.

@@ -18,6 +18,7 @@ import General85AllCounts
 import GeneralCap14Band
 import GeneralCap14CoreBand
 import GeneralCap14Direct
+import GeneralCap15NinetyNine
 import GeneralCap14Boundary
 import GeneralWitness16
 import GeneralWitnessOrder
@@ -1519,6 +1520,83 @@ example {n : ℕ} {G Q : SimpleGraph (Fin n)} (lo : 85 ≤ n) (h4 : G.CliqueFree
     27 ≤ order Q ∧ 16 ≤ twice Q - 8 * (order Q : ℤ) := by
   obtain ⟨size, excess⟩ := cap14_witness_floors lo h4 cap
   exact ⟨size Q w, excess Q w⟩
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 101 ≤ n) (h4 : G.CliqueFree 4) :
+    ¬ graphCap G 15 :=
+  PaidDeletion.no_cap15_of_101_le lo h4
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 100 ≤ n) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ n - 16 :=
+  PaidDeletion.transversal_sixteen_of_100_le lo h4
+
+-- The literal-cap result is independent of the unknown Ramsey number.
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 95 ≤ n) (h4 : G.CliqueFree 4)
+    (cap : graphCap G 15) : Erdos151.General.Colourable G :=
+  PaidDeletion.colourable_of_cap15 lo h4 cap
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 95 ≤ n) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ n - min 16 (Erdos151.H n) :=
+  PaidDeletion.transversal_min_sixteen lo h4
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 99 ≤ n) (tf : G.CliqueFree 3) :
+    ∃ S, G.IsNIndepSet 16 S :=
+  PaidDeletion.indep_sixteen_of_99_le lo tf
+
+example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 99 ≤ n) (h4 : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ n - 16 :=
+  PaidDeletion.transversal_sixteen_of_99_le lo h4
+
+#check PaidDeletion.Deficiency.floor49
+#check PaidDeletion.sixteen_le_H_of_99_le
+#print axioms PaidDeletion.Deficiency.regular40
+#print axioms PaidDeletion.Deficiency.floor49
+#print axioms PaidDeletion.Deficiency.floor59
+#print axioms PaidDeletion.Deficiency.floor70
+#print axioms PaidDeletion.Deficiency.floor84
+#print axioms PaidDeletion.Deficiency.odd_impossible
+#print axioms PaidDeletion.Deficiency.impossible99
+#print axioms PaidDeletion.indep_sixteen_of_99_le
+#print axioms PaidDeletion.sixteen_le_H_of_99_le
+#print axioms PaidDeletion.no_cap15_of_99_le
+#print axioms PaidDeletion.safe_sixteen_of_99_le
+#print axioms PaidDeletion.transversal_sixteen_of_99_le
+
+#check PaidDeletion.colourable_of_cap15
+#check PaidDeletion.transversal_of_H_le_sixteen
+#print axioms PaidDeletion.NonNeighbours.width_sum_le
+#print axioms PaidDeletion.NonNeighbours.cap14_width
+#print axioms PaidDeletion.NonNeighbours.impossible101
+#print axioms PaidDeletion.no_cap15_of_101_le
+#print axioms PaidDeletion.safe_sixteen_of_101_le
+#print axioms PaidDeletion.transversal_sixteen_of_101_le
+#print axioms PaidDeletion.no_cap15_of_100_le
+#print axioms PaidDeletion.safe_sixteen_of_100_le
+#print axioms PaidDeletion.transversal_sixteen_of_100_le
+#print axioms minimal_excess_fourteen
+#print axioms excess_floor_cap15
+#print axioms Order27.seven_checked
+#print axioms PaidDeletion.DirectBand.walk_triangle_rank
+#print axioms PaidDeletion.DirectBand.walk_active_load
+#print axioms PaidDeletion.DirectBand.mixed_terminal
+#print axioms PaidDeletion.DirectBand.hit_at_sum
+#print axioms PaidDeletion.Direct15.mix_checked
+#print axioms PaidDeletion.Direct15.length_bound
+#print axioms order_floor_cap15
+#print axioms PaidDeletion.DirectBand.directional_repair_of
+#print axioms PaidDeletion.DirectBand.reserve_erase
+#print axioms PaidDeletion.DirectBand.weighted_walk
+#print axioms PaidDeletion.DirectBand.WalkPrice.bound
+#print axioms PaidDeletion.Direct15.price_checked
+#print axioms PaidDeletion.Direct15.terminal_floor
+#print axioms PaidDeletion.Direct15.endpoint_lower
+#print axioms PaidDeletion.Direct15.margins_checked
+#print axioms PaidDeletion.Direct15.width_upper
+#print axioms PaidDeletion.colourable_of_cap15
+#print axioms PaidDeletion.no_witness_of_cap15
+#print axioms PaidDeletion.noObstruction_of_cap_le_fifteen
+#print axioms PaidDeletion.safe_min_sixteen
+#print axioms PaidDeletion.transversal_min_sixteen
+#print axioms PaidDeletion.transversal_of_H_le_sixteen
 
 #print axioms PaidDeletion.DirectBand.incidenceTest_checked
 #print axioms PaidDeletion.DirectBand.scalar33_checked

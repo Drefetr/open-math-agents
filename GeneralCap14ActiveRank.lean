@@ -37,21 +37,10 @@ theorem triangle_supported {T : Finset (Fin n)} (h : T ∈ Q.cliqueFinset 3) :
   · exact mem_supported.mpr ⟨a,ab.symm⟩
   · exact mem_supported.mpr ⟨a,ac.symm⟩
 
-theorem witness_triangle_growth (h4 : G.CliqueFree 4) (w : Witness G Q)
-    (S : Finset (Fin n)) :
-    (insideTriangles G S).card + 4*(supported Q \ S).card ≤
+theorem triangle_hits_grow (w : Witness G Q) (S : Finset (Fin n)) :
+    (insideTriangles G S).card + (Clique151Rank.trHit Q (supported Q \ S)).card ≤
       (insideTriangles G (S ∪ supported Q)).card := by
   let W := supported Q \ S
-  have core := critical_of_witness h4 w
-  have rank := OMA.ramsey_core_incident_triangle_count Q core.oma_bad core.oma_del W
-  have eq := Clique151Rank.selected_edge_identity Q W
-  have lower : 8*W.card ≤ ∑ v ∈ W, Q.degree v := by
-    calc
-      _ = ∑ _ ∈ W, 8 := by simp [Nat.mul_comm]
-      _ ≤ _ := sum_le_sum fun v hv => by
-        obtain ⟨y,e⟩ := mem_supported.mp (mem_sdiff.mp hv).1
-        simpa [degree_eq] using witnessDegree h4 w e
-  have more : 4*W.card ≤ (Clique151Rank.trHit Q W).card := by omega
   have dis : Disjoint (insideTriangles G S) (Clique151Rank.trHit Q W) := by
     apply Finset.disjoint_left.mpr
     intro T old fresh
@@ -67,7 +56,24 @@ theorem witness_triangle_growth (h4 : G.CliqueFree 4) (w : Witness G Q)
       exact mem_filter.mpr ⟨cliqueFinset_mono G mono hT, (triangle_supported hT).trans subset_union_right⟩
   have count := card_le_card all
   rw [card_union_of_disjoint dis] at count
-  exact (Nat.add_le_add_left more _).trans count
+  exact count
+
+theorem witness_triangle_growth (h4 : G.CliqueFree 4) (w : Witness G Q)
+    (S : Finset (Fin n)) :
+    (insideTriangles G S).card + 4*(supported Q \ S).card ≤
+      (insideTriangles G (S ∪ supported Q)).card := by
+  let W := supported Q \ S
+  have core := critical_of_witness h4 w
+  have rank := OMA.ramsey_core_incident_triangle_count Q core.oma_bad core.oma_del W
+  have eq := Clique151Rank.selected_edge_identity Q W
+  have lower : 8*W.card ≤ ∑ v ∈ W, Q.degree v := by
+    calc
+      _ = ∑ _ ∈ W, 8 := by simp [Nat.mul_comm]
+      _ ≤ _ := sum_le_sum fun v hv => by
+        obtain ⟨y,e⟩ := mem_supported.mp (mem_sdiff.mp hv).1
+        simpa [degree_eq] using witnessDegree h4 w e
+  have more : 4*W.card ≤ (Clique151Rank.trHit Q W).card := by omega
+  exact (Nat.add_le_add_left more _).trans (triangle_hits_grow w S)
 
 /-- A triangle surplus on any part of the active set extends to the
 entire active set, even if there is no witness covering the union. -/
@@ -95,9 +101,8 @@ theorem active_rank_extend (h4 : G.CliqueFree 4) {S : Finset (Fin n)} (sub : S �
   rw [cover] at price
   exact price
 
-theorem active_triangle_rank (h4 : G.CliqueFree 4) (w : Witness G Q) :
-    8*(supportSize G : Int) + exc Q ≤ 2*(insideTriangles G (activeSet G)).card := by
-  apply active_rank_extend h4 (supported_subset w)
+theorem witness_triangle_rank (h4 : G.CliqueFree 4) (w : Witness G Q) :
+    8*((supported Q).card : Int) + exc Q ≤ 2*(insideTriangles G (supported Q)).card := by
   have core := critical_of_witness h4 w
   have rank := OMA.ramsey_core_incident_triangle_count Q core.oma_bad core.oma_del univ
   have all : Clique151Rank.selected Q univ = Q.edgeFinset := by
@@ -124,6 +129,10 @@ theorem active_triangle_rank (h4 : G.CliqueFree 4) (w : Witness G Q) :
   unfold exc
   omega
 
+theorem active_triangle_rank (h4 : G.CliqueFree 4) (w : Witness G Q) :
+    8*(supportSize G : Int) + exc Q ≤ 2*(insideTriangles G (activeSet G)).card :=
+  active_rank_extend h4 (supported_subset w) (witness_triangle_rank h4 w)
+
 theorem inside_eq (G : SimpleGraph (Fin n)) :
     insideTriangles G (activeSet G) = (J G).cliqueFinset 3 := by
   ext T
@@ -143,10 +152,10 @@ theorem inside_eq (G : SimpleGraph (Fin n)) :
 
 /-- The codegree sum restricted to active triangles counts each unordered
 triangle six times. Only the original host determines its marked edges. -/
-theorem active_triangle_sum (h4 : G.CliqueFree 4) (w : Witness G Q) :
-    24*(supportSize G : Int) + 3*exc Q ≤
+theorem active_triangle_sum_of_rank {β : Int}
+    (rank : 8*(supportSize G : Int) + β ≤ 2*(insideTriangles G (activeSet G)).card) :
+    24*(supportSize G : Int) + 3*β ≤
       ∑ v ∈ activeSet G, (G11Core.Excess.score (J G) v : Int) := by
-  have rank := active_triangle_rank h4 w
   rw [inside_eq] at rank
   have total : (∑ v ∈ activeSet G, G11Core.Excess.score (J G) v) =
         6*((J G).cliqueFinset 3).card := by
@@ -168,6 +177,11 @@ theorem active_triangle_sum (h4 : G.CliqueFree 4) (w : Witness G Q) :
         omega
   rw [← Nat.cast_sum]
   omega
+
+theorem active_triangle_sum (h4 : G.CliqueFree 4) (w : Witness G Q) :
+    24*(supportSize G : Int) + 3*exc Q ≤
+      ∑ v ∈ activeSet G, (G11Core.Excess.score (J G) v : Int) :=
+  active_triangle_sum_of_rank (active_triangle_rank h4 w)
 
 end
 end Erdos151.GeneralLower.PaidDeletion.DirectBand

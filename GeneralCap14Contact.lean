@@ -36,15 +36,15 @@ theorem split (G : SimpleGraph (Fin n)) (v : Fin n) :
   rw [← degree_eq]
   exact graphDegree_split G v
 
-theorem cap_finset (cap : graphCap G 14) (T : Finset (Fin n))
-    (hs : Safe G T) : T.card ≤ 14 := by
+theorem cap_finset {C : Nat} (cap : graphCap G C) (T : Finset (Fin n))
+    (hs : Safe G T) : T.card ≤ C := by
   have safe : graphSafe G (· ∈ T) :=
     ⟨fun a ha b hb c hc e => hs.1 a ha b hb c hc ⟨e.1,e.2.2.symm,e.2.1⟩,hs.2⟩
   have h := cap _ safe
   simpa [gcount,graphSupport] using h
 
-theorem degree_cap (h4 : G.CliqueFree 4) (cap : graphCap G 14) (v : Fin n) :
-    G.degree v ≤ 14 := by
+theorem degree_cap {C : Nat} (h4 : G.CliqueFree 4) (cap : graphCap G C) (v : Fin n) :
+    G.degree v ≤ C := by
   rw [← degree_eq]
   exact graphDegree_le_of_cap h4 cap v
 

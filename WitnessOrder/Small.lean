@@ -30,12 +30,12 @@ theorem local_colourable (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h < 8) :
     exact mem_filter.mpr ⟨(mem_filter.mp u).1,v.1⟩
   exact lo.not_ge ((live_degree k hx).trans ((card_le_card sub).trans (link_cap k cap x)))
 
-theorem local_comparison (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
+theorem local_comparison_seven (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 7)
     {b : ℕ} (line : ComparisonFloors.Floor h W.card b) :
     2 * (b : ℤ) ≤ mass G W := by
   have room : W.card ≤ 67 := by
     have t := size k cap
-    have := Nat.mul_le_mul lo (show h + 3 ≤ 9 by omega)
+    have := Nat.mul_le_mul lo (show h + 3 ≤ 10 by omega)
     omega
   obtain ⟨c,good⟩ := local_colourable k cap (by omega)
   let t := untrimmed good
@@ -61,7 +61,7 @@ theorem local_comparison (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
     supported_mass (F := F) (fun {_ _} e => e.2)
   omega
 
-theorem local_order (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
+theorem local_order_seven (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 7)
     {b : ℕ} (lim : ComparisonFloors.Limit h b) : W.card ≤ b := by
   by_contra! large
   let price := (mass G W).toNat + 1
@@ -69,7 +69,7 @@ theorem local_order (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
     intro F tf S bound num
     have := lim F tf S bound
     omega
-  have := local_comparison k cap lo fl
+  have := local_comparison_seven k cap lo fl
   dsimp [price] at this
   omega
 
@@ -83,6 +83,7 @@ def roomAt (h : ℕ) : ℕ :=
   | 3 => 8
   | 4 => 13
   | 5 => 17
+  | 7 => 29
   | _ => 23
 
 def rowAt (h : ℕ) : List ℕ :=
@@ -93,13 +94,14 @@ def rowAt (h : ℕ) : List ℕ :=
   | 4 => core4
   | 5 => core5
   | 6 => core6
+  | 7 => core7
   | _ => []
 
-theorem small_charge (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6) :
+theorem small_charge_seven (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 7) :
     W.card ≤ roomAt h ∧ 2 * (val (rowAt h) W.card : ℤ) ≤ mass G W := by
   have enough {r : List ℕ} (lim : Limit h (roomAt h)) (floor : Valid h r) :
       W.card ≤ roomAt h ∧ 2 * (val r W.card : ℤ) ≤ mass G W :=
-    ⟨local_order k cap lo lim,local_comparison k cap lo (floor _)⟩
+    ⟨local_order_seven k cap lo lim,local_comparison_seven k cap lo (floor _)⟩
   interval_cases h
   · have := size k cap
     rw [show W = ∅ from card_eq_zero.mp (by omega)]
@@ -110,6 +112,21 @@ theorem small_charge (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6) :
   · exact enough limitCore4 validCore4
   · exact enough limitCore5 validCore5
   · exact enough limitCore6 validCore6
+  · exact enough limitCore7 validCore7
+
+-- Preserve the cap-six interfaces used by the original cap-14 argument.
+theorem local_comparison (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
+    {b : ℕ} (line : ComparisonFloors.Floor h W.card b) :
+    2 * (b : ℤ) ≤ mass G W :=
+  local_comparison_seven k cap (by omega) line
+
+theorem local_order (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6)
+    {b : ℕ} (lim : ComparisonFloors.Limit h b) : W.card ≤ b :=
+  local_order_seven k cap (by omega) lim
+
+theorem small_charge (k : G.CliqueFree 4) (cap : CapOn G W h) (lo : h ≤ 6) :
+    W.card ≤ roomAt h ∧ 2 * (val (rowAt h) W.card : ℤ) ≤ mass G W :=
+  small_charge_seven k cap (by omega)
 
 end
 end Erdos151.GeneralLower.Order27

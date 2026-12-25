@@ -1,4 +1,5 @@
 import GeneralCap14Paths
+import GeneralDirectPrices
 
 /-!
 Two directed contact inequalities for the cut between active and
@@ -76,6 +77,13 @@ theorem excess_live (G : SimpleGraph (Fin n)) :
   exact ⟨fun h => ⟨h.1.1,h.2,h.1.2⟩,fun h => ⟨⟨h.1,h.2.2⟩,h.2.1⟩⟩
 
 
+variable {C : Nat} {cost : Nat → Nat → Nat}
+
+theorem row_loss_at (cost : Nat → Nat → Nat) (G : SimpleGraph (Fin n)) (v : Fin n) :
+    (cutRow G v).lossAt cost = pureLossAt cost G v := by
+  rw [CutRow.lossAt,row_degree]
+  rfl
+
 theorem row_loss (G : SimpleGraph (Fin n)) (v : Fin n) :
     (cutRow G v).lost = pureLoss G v := by
   rw [CutRow.lost,CutRow.bill,row_degree]
@@ -89,24 +97,24 @@ theorem active_raw_sum (G : SimpleGraph (Fin n)) :
   rw [degTo_partition,mark_univ]
   rfl
 
-private theorem active_income (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+private theorem active_income_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (v : Fin n) :
     (∑ x ∈ activeSet G, (clipped G x v : Int)) +
       (if active G v then (G11Core.Excess.score (J G) v : Int) else 0) ≤
-      (∑ x ∈ activeSet G, (budget G x v : Int)) - (cutRow G v).lost -
+      (∑ x ∈ activeSet G, (budget G x v : Int)) - (cutRow G v).lossAt cost -
         (if (cutRow G v).live then (2*(cutRow G v).b+(cutRow G v).m : Nat)
                                else (cutRow G v).q) := by
-  have h := active_incoming h4 cap v
-  rw [← Nat.cast_sum,← Nat.cast_sum,row_loss]
+  have h := active_incoming_of valid h4 cap v
+  rw [← Nat.cast_sum,← Nat.cast_sum,row_loss_at]
   simp only [cutRow,decide_eq_true_eq]
   by_cases act : active G v <;> simp only [act, if_true, if_false] at * <;> omega
 
-private theorem active_expense (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+private theorem active_expense_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (v : Fin n) :
-    (cutRow G v).activeCost n ≤
+    (cutRow G v).activeCharge cost n ≤
       if active G v then (∑ x, (clipped G v x : Int)) else 0 := by
-  rw [CutRow.activeCost,CutRow.bill,row_degree,← Nat.cast_sum,sum_clipped]
-  have h := directional_repair h4 cap univ v
+  rw [CutRow.activeCharge,row_degree,← Nat.cast_sum,sum_clipped]
+  have h := directional_repair_of valid h4 cap univ v
   rw [inter_univ,coverOutsiders_card] at h
   simp only [cutRow,decide_eq_true_eq]
   split <;> omega
@@ -117,12 +125,13 @@ theorem sum_live (G : SimpleGraph (Fin n)) (f : Fin n → Int) :
   rfl
 
 /-- Sum of the active-root reserves. No witness-order floor is assumed. -/
-theorem active_reserve_sum (h4 : G.CliqueFree 4) (cap : graphCap G 14)
-    (w : Witness G Q) :
-    3*exc Q ≤ ∑ v, (cutRow G v).activeReserve n := by
-  have inc := sum_le_sum (s := univ) fun v _ => active_income h4 cap v
-  have out := sum_le_sum (s := univ) fun v _ => active_expense h4 cap v
-  have rank := active_triangle_sum h4 w
+theorem active_reserve_sum_rank (valid : Covers C cost) (h4 : G.CliqueFree 4)
+    (cap : graphCap G C) {β : Int}
+    (tri : 8*(supportSize G : Int) + β ≤ 2*(insideTriangles G (activeSet G)).card) :
+    3*β ≤ ∑ v, (cutRow G v).activeAt cost n := by
+  have inc := sum_le_sum (s := univ) fun v _ => active_income_of valid h4 cap v
+  have out := sum_le_sum (s := univ) fun v _ => active_expense_of valid h4 cap v
+  have rank := active_triangle_sum_of_rank tri
   rw [sum_live] at out
   rw [sum_add_distrib,sum_sub_distrib,sum_sub_distrib,sum_live,sum_comm] at inc
   have raw : (∑ v, ((cutRow G v).activeRaw : Int)) =
@@ -130,9 +139,18 @@ theorem active_reserve_sum (h4 : G.CliqueFree 4) (cap : graphCap G 14)
     rw [← Nat.cast_sum,active_raw_sum,sum_comm]
     push_cast
     rfl
-  simp only [CutRow.activeReserve,sum_sub_distrib,← mul_sum,count_live,raw]
+  simp only [CutRow.activeAt,sum_sub_distrib,← mul_sum,count_live,raw]
   omega
 
+theorem active_reserve_sum_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
+    (w : Witness G Q) :
+    3*exc Q ≤ ∑ v, (cutRow G v).activeAt cost n :=
+  active_reserve_sum_rank valid h4 cap (active_triangle_rank h4 w)
+
+theorem active_reserve_sum (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+    (w : Witness G Q) :
+    3*exc Q ≤ ∑ v, (cutRow G v).activeReserve n :=
+  active_reserve_sum_of covers14 h4 cap w
 
 theorem inactive_raw_sum (G : SimpleGraph (Fin n)) :
     (∑ v, (cutRow G v).inactiveRaw) = ∑ v ∈ (activeSet G)ᶜ, ∑ x ∈ activeSet G, budget G v x := by
@@ -175,36 +193,40 @@ theorem sum_inactive (G : SimpleGraph (Fin n)) (f : Fin n → Int) :
   rw [sum_ite]
   simp [show univ.filter (fun x => ¬ active G x) = (activeSet G)ᶜ by ext; simp]
 
-private theorem inactive_expense (h4 : G.CliqueFree 4) (cap : graphCap G 14)
+private theorem inactive_expense_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C)
     {v : Fin n} (hv : v ∈ (activeSet G)ᶜ) :
-    (cutRow G v).inactiveCost (supportSize G) + 2*unusedColumns G (activeSet G) v ≤
+    (cutRow G v).inactiveCharge cost (supportSize G) + 2*unusedColumns G (activeSet G) v ≤
       ∑ x ∈ activeSet G, (budget G v x : Int) := by
   have out := inactive_outgoing G v (activeSet G)
   have limit := unused_columns_le G (activeSet G) v
-  have lo := directional_repair h4 cap (activeSet G) v
+  have lo := directional_repair_of valid h4 cap (activeSet G) v
   have room := contact_room G (activeSet G) v
   have nv := mem_compl.mp hv
   rw [degTo_partition,if_neg nv,add_zero] at room
   change _ + _ = supportSize G at room
-  rw [CutRow.inactiveCost,CutRow.bill,row_degree,← Nat.cast_sum]
+  rw [CutRow.inactiveCharge,row_degree,← Nat.cast_sum]
   simp only [cutRow,decide_eq_true_eq,mt mem_activeSet.mpr nv,if_false]
   omega
 
 /-- Inactive roots aimed at the active set. -/
-theorem inactive_reserve_sum (h4 : G.CliqueFree 4) (cap : graphCap G 14) :
-    0 ≤ ∑ v, (cutRow G v).inactiveReserve (supportSize G) := by
-  have est := sum_le_sum (s := (activeSet G)ᶜ) fun _ hv => inactive_expense h4 cap hv
-  have ignore : (∑ v, (cutRow G v).inactiveCost (supportSize G)) =
-      ∑ v ∈ (activeSet G)ᶜ, (cutRow G v).inactiveCost (supportSize G) := by
+theorem inactive_reserve_sum_of (valid : Covers C cost) (h4 : G.CliqueFree 4) (cap : graphCap G C) :
+    0 ≤ ∑ v, (cutRow G v).inactiveAt cost (supportSize G) := by
+  have est := sum_le_sum (s := (activeSet G)ᶜ) fun _ hv => inactive_expense_of valid h4 cap hv
+  have ignore : (∑ v, (cutRow G v).inactiveCharge cost (supportSize G)) =
+      ∑ v ∈ (activeSet G)ᶜ, (cutRow G v).inactiveCharge cost (supportSize G) := by
     symm
     rw [← sum_inactive]
     apply sum_congr rfl
     intro v _
-    by_cases h : active G v <;> simp [CutRow.inactiveCost,cutRow,h]
-  simp only [CutRow.inactiveReserve,sum_sub_distrib,← mul_sum,← Nat.cast_sum,
+    by_cases h : active G v <;> simp [CutRow.inactiveCharge,cutRow,h]
+  simp only [CutRow.inactiveAt,sum_sub_distrib,← mul_sum,← Nat.cast_sum,
     unused_sum,inactive_raw_sum,ignore]
   simp only [sum_add_distrib,← mul_sum,← Nat.cast_sum] at est
   omega
+
+theorem inactive_reserve_sum (h4 : G.CliqueFree 4) (cap : graphCap G 14) :
+    0 ≤ ∑ v, (cutRow G v).inactiveReserve (supportSize G) :=
+  inactive_reserve_sum_of covers14 h4 cap
 
 end
 end Erdos151.GeneralLower.PaidDeletion.DirectBand

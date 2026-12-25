@@ -48,8 +48,8 @@ theorem selected_contact (sub : ∀ x, f x ⊆ markedFibre G A Y x)
   have eq := fibre_unique (mem_filter.mp (sub i t)).1 hi hx e
   exact eq ▸ t
 
-theorem selected_family (cap : graphCap G 14) (safe : Safe G A) (dis : Disjoint A Y)
-    (room : A.card + h = 14) (sub : ∀ x, f x ⊆ markedFibre G A Y x)
+theorem selected_family {C : ℕ} (cap : graphCap G C) (safe : Safe G A) (dis : Disjoint A Y)
+    (room : A.card + h = C) (sub : ∀ x, f x ⊆ markedFibre G A Y x)
     (ind : ∀ x, G.IsIndepSet (f x)) :
     Family G A (pool G A Y f) (group G A Y) h := by
   refine ⟨disjoint_fibres (G := G) (A := A) (Y := Y) (fun _ _ => filter_subset _ _),
@@ -85,7 +85,7 @@ theorem selected_family (cap : graphCap G 14) (safe : Safe G A) (dis : Disjoint 
       exact (fibre_mem (mem_filter.mp (sub i v)).1).1
     obtain ⟨i,_,v⟩ := mem_biUnion.mp p
     exact (fibre_mem (mem_filter.mp v).1).1
-  have charge := (graphCap_iff_order67Cap G 14).mp cap _ joined
+  have charge := (graphCap_iff_order67Cap G C).mp cap _ joined
   rw [card_union_of_disjoint (dis.mono sdiff_subset ext)] at charge
   have := card_sdiff_add_card_eq_card le
   omega

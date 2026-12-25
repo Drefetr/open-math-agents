@@ -807,3 +807,6 @@ Order67G11CoreDiamond
 Order67G11CoreEightLocal
 Order67G11CoreEightTotal
 Order67G11CoreEight
+Mathlib.Data.Nat.Factorial.Basic
+Mathlib.Tactic.NormNum.NatFactorial
+Mathlib.Combinatorics.SimpleGraph.Copy

@@ -49,6 +49,10 @@ private def audit (env : Environment) (root : Name)
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
   Name.isPrefixOf `Prescription mod || [
+   `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
+   `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
+   `GeneralCap15Prices, `GeneralCap15Endpoint, `GeneralCap15Direct,
+   `GeneralComparison49, `GeneralCap15NinetyNine,
    `GeneralCap14Prices, `GeneralCap14Intrinsic, `GeneralCap14Contact,
    `GeneralCap14Pool, `GeneralCap14ActiveRank, `GeneralCap14Repair,
    `GeneralCap14Paths, `GeneralCap14Cuts, `GeneralCap14Bare,
@@ -70,7 +74,7 @@ private def auditAll (env : Environment) : IO Unit := do
       if ci.isUnsafe || ci.isPartial then continue
       if let .thmInfo _ := ci then thms := thms + 1
       roots := ci.name :: roots
-  unless count == 82 do throw <| IO.userError s!"Expected 82 proof modules, saw {count}"
+  unless count == 93 do throw <| IO.userError s!"Expected 93 proof modules, saw {count}"
   IO.println s!"All {count} proof modules, {roots.length} safe entries, {thms} theorems"
   let first :: rest := roots | throw <| IO.userError "Empty proof inventory"
   audit env first [] [] rest
@@ -120,5 +124,31 @@ def main : IO Unit := do
     (independent ++ walk ++ [direct, pair, scalar, lower ++ `Witness])
   audit env (band ++ `literal_universal_iff) [band ++ `complete_at_H, band ++ `empty_retention,
       band ++ `scalar_iff_noncolourable] (walk ++ [direct, scalar, lower ++ `ContactSources])
+  let direct15 := paid ++ `colourable_of_cap15
+  let shortcut := paid ++ `no_cap15_of_101_le
+  let unused15 := independent ++ [scalar, pair, intrinsic, ord, energy,
+      band ++ `scalar_of_witness, `Erdos151.Order67.Selection32.Nine34,
+      `Erdos151.Order67.ComparisonFloors.Ten]
+  let previous := paid ++ `NonNeighbours
+  audit env shortcut [direct, previous ++ `cap14_width, previous ++ `width_sum_le,
+      previous ++ `impossible, previous ++ `lift_exclusion]
+    (unused15 ++ [band ++ `weighted_walk, lower ++ `order_floor_cap15,
+      lower ++ `minimal_excess_fourteen, `Erdos151.Prescription.sixty])
+  audit env (paid ++ `Direct15.endpoint_lower) [band ++ `mixed_terminal,
+      band ++ `walk_active_load, paid ++ `raw_terminal_width]
+    (unused15 ++ [direct, shortcut, direct15])
+  audit env direct15 [shortcut, lower ++ `minimal_excess_fourteen, lower ++ `order_floor_cap15,
+      band ++ `walk_triangle_rank, band ++ `weighted_walk, band ++ `WalkPrice.bound,
+      band ++ `hit_at_sum, paid ++ `Direct15.endpoint_lower,
+      paid ++ `Direct15.margins_checked] unused15
+  audit env (paid ++ `no_cap15_of_100_le) [direct15, paid ++ `Direct15.terminal_floor] unused15
+  audit env (paid ++ `transversal_min_sixteen) [direct15, paid ++ `safe_min_sixteen] unused15
+  let defic := paid ++ `Deficiency
+  let ramsey := paid ++ `sixteen_le_H_of_99_le
+  audit env ramsey [defic ++ `regular40, defic ++ `floor49, defic ++ `floor59,
+      defic ++ `floor70, defic ++ `floor84, defic ++ `odd_impossible]
+    (unused15 ++ [direct, direct15, shortcut, band ++ `weighted_walk])
+  audit env (paid ++ `no_cap15_of_99_le) [ramsey, direct15] unused15
+  audit env (paid ++ `transversal_sixteen_of_99_le) [ramsey, direct15] unused15
   auditAll env
   IO.println "Dependency checks passed"
