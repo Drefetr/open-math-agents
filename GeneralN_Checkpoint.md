@@ -3767,3 +3767,56 @@ The pinned serial build exited 0 for `General85TerminalWitness`
 (8,565 MiB peak private memory) and `GeneralImportSmoke`
 (11,173 MiB). Both new lemmas use only `propext`,
 `Classical.choice`, and `Quot.sound`.
+
+### Order 85, selected slack at most five
+
+`least_slack_le_five` bounds the selected slack at cap 14 whenever
+the live energy is positive. If every live slack were at least six,
+nonnegative bare degree would force every marked live degree to
+be at most eight. The live energy sum would then be nonpositive.
+A live witness and the positive individual excess floor supply
+the required positivity at every step, including the last deletion.
+
+`leastSlack_coupled_suffix_at_limit` and
+`leastSlack_coupled_walk_at_limit` preserve the ordinary allowance
+bound and carry the selected-slack ceiling into both parts of the
+coupled potential induction. With limit five, the base uses
+`min 5 (g/27)`, and the successor uses `s ≤ 5` as well as the
+existing debt-gap denominator. The charge choices still satisfy
+`s+w ≤ 6`. The original six-slack interfaces are specializations.
+
+For depths 16–32, the independent replay with the exact five-slack
+minimum and 24 inactive vertices gives scaled margins
+2376, 1826, 1176, 857, 664, 208, 32, 32, 172, 264, 308, 498, 884,
+1246, 1692, 2178, 2292. Depth 22 uses inactive line `15d+93`,
+with weight 60 and loss weight 56. The other lines are from the
+26-high certificate. The Lean checks may use a lower potential
+than the exact five-slack minimum. Eleven depths reuse checked
+six-slack rows via `Order85Numerics.High24.Potential.ofSix`.
+Depths 22–27 use new literal five-slack rows. The ordinary payment
+continues to use its existing allowance, so the eligibility scan is
+conservative.
+
+`High24.terminal_numeric` checks the adverse inactive count 24.
+The endpoint expression has nonnegative coefficient in the actual
+inactive count. `High24.exclude` uses the prior shallow-depth proof
+and the host-derived bound `D ≤ 277` to discard depths above 32.
+Neither argument uses the terminal witness rigidity lemma.
+
+`Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_24` now
+concludes `False` from `24 ≤ graphHighCount G` under the same
+graph, cap, retained-contact and comparison hypotheses as the
+26-high theorem. There is no numerical premise. It gives
+`graphHighCount G ≤ 23` under those hypotheses.
+
+`GenerateOrder85High24.py --check` replayed both the exact
+five-slack minima and the conservative values used by Lean.
+Their minimum is 32 in both replays. All 2,376 order-67
+arithmetic cases passed an independent replay. The pinned
+builds exited 0 for all 17 certificate modules, the aggregate
+import, `GeneralLower`, `GeneralHypothesisEquivalence67`, the
+new and previous high-count modules, `General85TerminalWitness`
+and `GeneralImportSmoke`. The largest sampled private-memory
+use was 11,887 MiB in the general bridge. The new exclusion and
+walk bound depend only on `propext`, `Classical.choice` and
+`Quot.sound`.

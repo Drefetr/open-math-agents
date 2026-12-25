@@ -11,6 +11,7 @@ import GeneralLocal28
 import GeneralHypothesisEquivalence67
 import General85HighCount27
 import General85HighCount26
+import General85HighCount24
 import General85TerminalWitness
 
 /-! Import smoke test for the general layer after the parametric reduction,
@@ -1446,3 +1447,7 @@ example (L floor e0 e1 p : Int)
 
 #print axioms Erdos151.GeneralLower.PaidDeletion.terminal_base_rigidity
 #print axioms Erdos151.GeneralLower.PaidDeletion.terminal_base_slack
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.least_slack_le_five
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_coupled_walk_at_limit
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_24

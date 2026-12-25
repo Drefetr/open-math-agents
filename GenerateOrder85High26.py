@@ -22,8 +22,8 @@ def cases(count):
 OPTIONS = ["set_option maxRecDepth 40000 in", "set_option maxHeartbeats 3000000 in"]
 
 
-def emit_potential(k, weight, loss):
-    rows = table(k, weight, loss)
+def emit_potential(k, weight, loss, row_builder=table):
+    rows = row_builder(k, weight, loss)
     packed = []
     for row in rows:
         assert min(row) >= 0 and max(row) < 65536
