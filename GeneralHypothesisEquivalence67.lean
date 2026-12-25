@@ -2046,4 +2046,626 @@ theorem reduced85_high_count_40 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
     | step prev live least =>
         exact order85_depth19_excluded40 facts cap14 small stop done ret src nine ten prev live least good
 
+/-- The order-85 numerical check only needs the first fourteen
+auxiliary excess values for a fixed debt gap and inactive count. -/
+theorem coupled85_reduce_excess {weight lossWeight base gap extra charge payment : Int}
+    (loss0 : 0 ≤ lossWeight) (lossLe : lossWeight ≤ weight)
+    (extra0 : 0 ≤ extra) :
+    let z := extra % 14
+    let d := base+gap+extra
+    let d' := base+gap+z
+    let y := (4988-18*d)/28
+    let y' := (4988-18*d')/28
+    let u := 1700+2*y-d
+    let u' := 1700+2*y'-d'
+    0 ≤ z ∧ z < 14 ∧ d' ≤ d ∧ y ≤ y' ∧
+    (charge+payment-2*extra ≤ u → charge+payment-2*z ≤ u') ∧
+      lossWeight*y'-(2*weight-lossWeight)*z-weight*u' ≤
+        lossWeight*y-(2*weight-lossWeight)*extra-weight*u := by
+  dsimp only
+  let h := extra/14
+  let z := extra%14
+  let d := base+gap+extra
+  let d' := base+gap+z
+  let y := (4988-18*d)/28
+  let y' := (4988-18*d')/28
+  let u := 1700+2*y-d
+  let u' := 1700+2*y'-d'
+  have h0 : 0 ≤ h := by dsimp [h]; omega
+  have z0 : 0 ≤ z := by dsimp [z]; omega
+  have z14 : z < 14 := by dsimp [z]; omega
+  have dEq : d = d'+14*h := by dsimp [d,d',z,h]; omega
+  have yEq : y' = y+9*h := by dsimp [y,y',d,d',z,h]; omega
+  have uEq : u' = u+32*h := by dsimp [u,u']; omega
+  have zEq : extra = z+14*h := by dsimp [z,h]; omega
+  change 0 ≤ z ∧ z < 14 ∧ d' ≤ d ∧ y ≤ y' ∧
+    (charge+payment-2*extra ≤ u → charge+payment-2*z ≤ u') ∧ _
+  refine ⟨z0,z14,by omega,by omega,by omega,?_⟩
+  change lossWeight*y'-(2*weight-lossWeight)*z-weight*u' ≤
+    lossWeight*y-(2*weight-lossWeight)*extra-weight*u
+  have nonneg := Int.mul_nonneg (show 0 ≤ 4*weight+5*lossWeight by omega) h0
+  rw [yEq,uEq,zEq]
+  linarith only [nonneg]
+
+/-- For fixed depth, charge and debt, the comparison margin is
+affine in the inactive count. Only its adverse endpoint is needed. -/
+theorem coupled85_inactive_endpoint {i lo hi a b : Int}
+    (minI : lo ≤ i) (maxI : i ≤ hi) :
+    a+b*(if 0 ≤ b then lo else hi) ≤ a+b*i := by
+  by_cases sign : 0 ≤ b
+  · rw [if_pos sign]
+    have h := Int.mul_le_mul_of_nonneg_left minI sign
+    omega
+  · rw [if_neg sign]
+    have h := Int.mul_le_mul_of_nonpos_left (by omega : b ≤ 0) maxI
+    omega
+
+/-- With cap 14, every active vertex contributes at most six units
+to initial debt. -/
+theorem active_debt_upper14 {n : Nat} (G : SimpleGraph (Fin n))
+    (cap14 : safeSetCap n = 14) :
+    graphDebt G (active G) ≤ 6*(supportSize G : Int) := by
+  unfold graphDebt graphContactDebtAt supportSize gcount graphSupport
+  rw [mul_comm, ← nsmul_eq_mul, ← Finset.sum_const, Finset.sum_filter]
+  apply Finset.sum_le_sum
+  intro v _
+  by_cases h : active G v
+  · simp [h, cap14]
+  · simp [h]
+
+/-- A row separates graph floor certificates from its integer payment test. -/
+structure Coupled85Row where
+  floor : Nat
+  a : Int
+  u : Int
+  t : Int
+  v : Int
+
+def Coupled85Row.weight (row : Coupled85Row) (k : Nat) : Int := ((84-k : Nat) : Int)-2*row.a
+
+def Coupled85Row.lossWeight (row : Coupled85Row) : Int := 4*(row.t-row.a)
+
+private theorem coupled85_terminal_numeric {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85)) (cap14 : safeSetCap 85 = 14)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {k : Nat} {P : Finset (Fin 85)} {p a b c} (w : Walk G (k+1) P p a)
+    (good : Erdos151.General.GoodColouring (restrict (Erdos151.General.markedGraph G) P) c)
+    (kmax : k ≤ 31) (room : 27+k ≤ supportSize G)
+    (i27 : 27 ≤ (inactiveVertices G).card)
+    (lo : 18+8*(k : Int) ≤ b) (hi : b ≤ graphDebt G (active G))
+    (paid : 40*((k : Int)+1)-2*(b-(18+8*(k : Int)))-
+      2*GeneralAllowance.allowanceAt 14 27 k (graphDebt G (active G)-b) ≤ p)
+    (row : Coupled85Row) (R : Int → Int)
+    (slope : row.a ≤ row.t) (lossLe : row.lossWeight ≤ row.weight k)
+    (floor : GeneralAllowance.ComparisonEdgeFloor (N := 85) 14 (84-k) row.floor)
+    (global : ∀ d : Nat, d ≤ 14 → d < 84-k →
+      row.a*d+row.u ≤ (d : Int)*d+cap13Floor (84-k-d-1))
+    (inactive : ∀ d : Nat, d ≤ 14 → d < 84-k →
+      row.t*d+row.v ≤ (d : Int)*d+cap13Floor (84-k-d-1))
+    (coupled : R (graphDebt G (active G)-b) ≤ row.weight k*p-row.lossWeight*inactiveBareLoss G P+
+      (2*row.weight k-row.lossWeight)*(b-(18+8*(k : Int))))
+    (numeric : ∀ (i d charge : Int),
+      27 ≤ i → i ≤ (58-k : Nat) → 18+8*(k : Int) ≤ charge → charge ≤ d →
+      d ≤ 6*(85-i) → 0 ≤ pure85 d →
+      4*(row.floor : Int)+40*((k : Int)+1)-2*(charge-(18+8*(k : Int)))-
+        2*GeneralAllowance.allowanceAt 14 27 k (d-charge) ≤ 1700+2*pure85 d-d →
+      row.weight k*(1700+2*pure85 d-d) <
+        4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+row.lossWeight*(10*i+pure85 d)+
+          R (d-charge)-(2*row.weight k-row.lossWeight)*(charge-(18+8*(k : Int)))) :
+    False := by
+  let I : Int := (inactiveVertices G).card
+  let X := ∑ v : Fin 85, graphPureExcess G (active G) v
+  let D := graphDebt G (active G)
+  let E := exc (J G)
+  let M := graphCrossingMarks G (active G)
+  let Ls := graphWidthSlack G (active G)-M
+  let W := widthBase 85+E+2*X-2*D-Ls
+  let S := ∑ v ∈ inactiveVertices G, into (bare G) P v
+  let J := inactiveBareLoss G P
+  have size : P.card = 84-k := by have := (accounting w).1; omega
+  have card := inactiveVertices_card G
+  have ihi : I ≤ (58-k : Nat) := by dsimp [I]; omega
+  have ilo : 27 ≤ I := by dsimp [I]; omega
+  have dupper : D ≤ 6*(85-I) := by
+    have bound := active_debt_upper14 G cap14
+    dsimp [D,I]
+    omega
+  have contact := contact85_bound cap14 facts.free done ret src
+  change 28*X+18*D ≤ 4988 at contact
+  have pure : X ≤ pure85 D := (Int.le_ediv_iff_mul_le (by decide)).mpr (by omega)
+  have x0 : 0 ≤ X := Finset.sum_nonneg fun v _ => by
+    unfold graphPureExcess
+    split
+    · omega
+    · exact le_max_left _ _
+  have eBound : E ≤ D := initial_energy_le_debt facts.free facts.safeCap
+  have trim : 0 ≤ Ls := by
+    have cover := graphCrossingMarks_le_widthSlack G (active G)
+    dsimp [Ls,M]
+    omega
+  have cross : M ≤ D-E := crossing_marks_le_initial_gap facts.free facts.safeCap
+  have bare := inactive_bare_degree_bound G
+  rw [cap14] at bare
+  norm_num at bare
+  have decomp : J+S = ∑ v ∈ inactiveVertices G, (graphBareDegree G v : Int) := by
+    dsimp [J,S,inactiveBareLoss]
+    ring
+  rw [← decomp] at bare
+  change I*10+X ≤ J+S+graphWidthSlack G (active G) at bare
+  have sb : 10*I+X-(D-E)-Ls-J ≤ S := by dsimp [Ls]; omega
+  have loss0 : 0 ≤ row.lossWeight := by unfold Coupled85Row.lossWeight; omega
+  have compare := terminal_coupled_comparison facts.free facts.safeCap cap14 stop ret w good
+    size (fun d _ _ => cap13Floor_valid nine ten _) slope (loss0.trans lossLe) global inactive
+  change 4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*I) +
+    row.lossWeight*S+row.weight k*p ≤ row.weight k*W at compare
+  have necessary := coupled_relaxed_endpoint loss0 lossLe eBound pure trim
+    (show W = widthBase 85+E+2*X-2*D-Ls from rfl) compare sb coupled
+  have widthBase85 : widthBase 85 = 1700 := by
+    norm_num [widthBase,capWidthCoeff,cap14]
+  rw [widthBase85] at necessary
+  have price : widthScore G r = 3*W := by
+    rw [reduced_widthContact_identity stop ret]
+    unfold widthContactUpper
+    rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq]
+    dsimp [W,E,D,X,Ls,M]
+    ring
+  have floors (s : Bool) : (row.floor : Int) ≤
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) s) := by
+    rw [← cap14] at floor
+    unfold GeneralAllowance.graphEdgeCount
+    exact_mod_cast floor _ _ size (side_triangleFree (untrimmed good) s)
+      (fun {_ _} e => e.2) (side_cap (untrimmed good) s facts.safeCap)
+  have lower := reduced_terminal_width ret stop good w
+  unfold GeneralAllowance.TerminalWidth at lower
+  have left := floors false
+  have right := floors true
+  rw [price] at lower
+  have floorPay : 4*(row.floor : Int)+p ≤ W := by omega
+  have normalized : W ≤ 1700+2*pure85 D-D := by dsimp only [W]; rw [widthBase85]; omega
+  have eligible : 4*(row.floor : Int)+40*((k : Int)+1)-2*(b-(18+8*(k : Int)))-
+      2*GeneralAllowance.allowanceAt 14 27 k (D-b) ≤ 1700+2*pure85 D-D := by
+    dsimp [D] at normalized paid floorPay ⊢
+    omega
+  exact (not_lt_of_ge necessary) (numeric I D b ilo ihi lo hi dupper (x0.trans pure) eligible)
+
+structure Coupled85LineRow where
+  prices : Coupled85Row
+  baselineSlope : Nat
+  baselineIntercept : Nat
+
+/-- Indexed by deletion depth minus sixteen. -/
+def coupled85LineRows : List Coupled85LineRow :=
+  [⟨⟨299,0,292,14,161⟩,4,263⟩,
+   ⟨⟨287,1,273,15,139⟩,6,235⟩,
+   ⟨⟨274,1,261,13,153⟩,4,240⟩,
+   ⟨⟨259,0,255,13,143⟩,2,243⟩,
+   ⟨⟨248,0,244,14,122⟩,5,209⟩,
+   ⟨⟨237,0,231,14,113⟩,5,199⟩,
+   ⟨⟨226,1,215,16,82⟩,4,196⟩,
+   ⟨⟨215,0,210,14,97⟩,3,193⟩,
+   ⟨⟨204,0,200,13,100⟩,3,183⟩,
+   ⟨⟨194,0,190,12,102⟩,4,167⟩,
+   ⟨⟨184,0,180,14,73⟩,4,158⟩,
+   ⟨⟨174,0,171,13,76⟩,2,161⟩,
+   ⟨⟨166,0,162,13,70⟩,4,142⟩,
+   ⟨⟨158,0,153,12,73⟩,3,140⟩,
+   ⟨⟨148,0,146,13,57⟩,1,142⟩,
+   ⟨⟨139,0,138,12,60⟩,1,133⟩]
+
+def coupled85LineRow (k : Nat) : Coupled85LineRow :=
+  coupled85LineRows.getD (k-16) ⟨⟨0,0,0,0,0⟩,0,0⟩
+
+private def coupled85LineCheck (k : Nat) : Bool :=
+  let row := coupled85LineRow k
+  let m := 84-k
+  lineCheck m 14 (row.prices.floor,row.baselineSlope,row.baselineIntercept) cap13Floor &&
+    (decide (row.prices.a ≤ row.prices.t ∧ row.prices.lossWeight ≤ row.prices.weight k) &&
+      (List.range 15).all fun d => decide
+        (row.prices.a*d+row.prices.u ≤ (d : Int)*d+cap13Floor (m-d-1) ∧
+          row.prices.t*d+row.prices.v ≤ (d : Int)*d+cap13Floor (m-d-1)))
+
+set_option maxRecDepth 4096 in
+private theorem coupled85LineCheck_all :
+    (List.range 16).all (fun i => coupled85LineCheck (16+i)) = true := by
+  decide +kernel
+
+/-- The baseline and both mixed lines use only the existing
+certified cap-13 child floor. -/
+theorem coupled85_lines_valid {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    let row := (coupled85LineRow k).prices
+    row.a ≤ row.t ∧ row.lossWeight ≤ row.weight k ∧
+    GeneralAllowance.ComparisonEdgeFloor (N := 85) 14 (84-k) row.floor ∧
+    (∀ d : Nat, d ≤ 14 → row.a*d+row.u ≤ (d : Int)*d+cap13Floor (84-k-d-1) ∧
+      row.t*d+row.v ≤ (d : Int)*d+cap13Floor (84-k-d-1)) := by
+  have check := List.all_eq_true.mp coupled85LineCheck_all (k-16)
+    (List.mem_range.mpr (by omega))
+  rw [show 16+(k-16)=k by omega] at check
+  have cert := Bool.and_eq_true_iff.mp check
+  have rest := Bool.and_eq_true_iff.mp cert.2
+  have weights := of_decide_eq_true rest.1
+  refine ⟨weights.1,weights.2,?_,?_⟩
+  · apply edgeFloor_of_checked_line (child := cap13Floor) cert.1
+    intro d _ _
+    exact cap13Floor_valid nine ten _
+  · intro d hd
+    exact of_decide_eq_true (List.all_eq_true.mp rest.2 d (List.mem_range.mpr (by omega)))
+
+/-- One step of the exact coupled recurrence. Gap and choices use
+integers, and the finite choice lists range over nonnegative integers. -/
+def coupledPotential (q : Nat) (weight lossWeight : Int) (j : Nat) (gap : Int) : Int :=
+  match j with
+  | 0 => weight*(28-2*min 6 (gap/(q : Int)))
+  | k+1 =>
+      ((List.range ((min 6 (gap/((q+1+k : Nat) : Int))).toNat+1)).flatMap fun s : Nat =>
+        (List.range (7-s)).map fun b : Nat =>
+          weight*(40-4*(s : Int))-lossWeight*(b : Int)+
+            coupledPotential q weight lossWeight k (gap+14-2*(s : Int)-(b : Int))).foldr min
+        (weight*40+coupledPotential q weight lossWeight k (gap+14))
+
+private theorem foldr_min_le_of_mem (xs : List Int) (default x : Int) (h : x ∈ xs) :
+    xs.foldr min default ≤ x := by
+  induction xs with
+  | nil => simp at h
+  | cons y ys ih =>
+      rw [List.mem_cons] at h
+      rcases h with rfl | h
+      · exact min_le_left _ _
+      · exact (min_le_right _ _).trans (ih h)
+
+private theorem foldr_min_le_start (xs : List Int) (a : Int) : xs.foldr min a ≤ a := by
+  induction xs with
+  | nil => exact le_rfl
+  | cons y ys ih => exact (min_le_right _ _).trans ih
+
+private theorem le_foldr_min (xs : List Int) (default x : Int)
+    (hdefault : x ≤ default) (h : ∀ y ∈ xs, x ≤ y) : x ≤ xs.foldr min default := by
+  induction xs with
+  | nil => exact hdefault
+  | cons y ys ih =>
+      exact le_min (h y (by simp)) (ih fun z hz => h z (List.mem_cons_of_mem y hz))
+
+/-- The exact recurrence is antitone in the available debt gap.
+The extra slack choices at a larger gap can only lower the minimum. -/
+theorem coupledPotential_antitone {q : Nat} (qPos : 0 < q) {weight lossWeight : Int}
+    (weight0 : 0 ≤ weight) (j : Nat) :
+    Antitone (coupledPotential q weight lossWeight j) := by
+  induction j with
+  | zero =>
+      intro g h gh
+      rw [coupledPotential, coupledPotential]
+      have div := Int.ediv_le_ediv (by omega : 0 < (q : Int)) gh
+      have mn := min_le_min (le_refl (6 : Int)) div
+      exact Int.mul_le_mul_of_nonneg_left (by omega) weight0
+  | succ k ih =>
+      intro g h gh
+      rw [coupledPotential, coupledPotential]
+      apply le_foldr_min
+      · exact (foldr_min_le_start _ _).trans (by
+          have := ih (show g+14 ≤ h+14 by omega)
+          omega)
+      · intro value hv
+        obtain ⟨s, hs, hvalue⟩ := List.mem_flatMap.mp hv
+        obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hvalue
+        have div := Int.ediv_le_ediv (c := ((q+1+k : Nat) : Int)) (by omega) gh
+        have mn := min_le_min (le_refl (6 : Int)) div
+        have hs' : s ∈ List.range ((min 6 (h/((q+1+k : Nat) : Int))).toNat+1) := by
+          have := List.mem_range.mp hs
+          exact List.mem_range.mpr (by omega)
+        have bound : coupledPotential q weight lossWeight (k+1) h ≤
+            weight*(40-4*(s : Int))-lossWeight*(b : Int)+
+              coupledPotential q weight lossWeight k (h+14-2*(s : Int)-(b : Int)) := by
+          rw [coupledPotential]
+          apply foldr_min_le_of_mem
+          exact List.mem_flatMap.mpr ⟨s, hs', List.mem_map.mpr ⟨b,hb,rfl⟩⟩
+        have tail := ih (show g+14-2*(s : Int)-(b : Int) ≤
+          h+14-2*(s : Int)-(b : Int) by omega)
+        exact bound.trans (by omega)
+
+/-- The selected graph transition is an allowed row of the exact
+potential. A smaller actual successor gap only improves the bound. -/
+theorem coupledPotential_step {q : Nat} (qPos : 0 < q) {weight lossWeight : Int}
+    (weight0 : 0 ≤ weight) {k : Nat} {g g' s b : Int}
+    (gap : g' ≤ g+14-2*s-b) (s0 : 0 ≤ s) (b0 : 0 ≤ b)
+    (smax : s ≤ g/((q+1+k : Nat) : Int)) (sum : s+b ≤ 6) :
+    coupledPotential q weight lossWeight (k+1) g ≤
+      weight*(40-4*s)-lossWeight*b+coupledPotential q weight lossWeight k g' := by
+  let S := s.toNat
+  let B := b.toNat
+  have hs : S ∈ List.range ((min 6 (g/((q+1+k : Nat) : Int))).toNat+1) := by
+    apply List.mem_range.mpr
+    have bound := Int.toNat_le_toNat (le_min (by omega : s ≤ 6) smax)
+    omega
+  have hb : B ∈ List.range (7-S) := List.mem_range.mpr (by dsimp [S,B]; omega)
+  have bound : coupledPotential q weight lossWeight (k+1) g ≤
+      weight*(40-4*(S : Int))-lossWeight*(B : Int)+
+        coupledPotential q weight lossWeight k (g+14-2*(S : Int)-(B : Int)) := by
+    rw [coupledPotential]
+    apply foldr_min_le_of_mem
+    refine List.mem_flatMap.mpr ⟨S,hs,?_⟩
+    exact List.mem_map.mpr ⟨B,hb,rfl⟩
+  rw [show (S : Int)=s by dsimp [S]; omega, show (B : Int)=b by dsimp [B]; omega] at bound
+  have tail := coupledPotential_antitone qPos (lossWeight := lossWeight) weight0 k gap
+  exact bound.trans (by omega)
+
+/-- Bottom-up tabulation on gaps 0 through bound. The previous
+row is shared by every entry and has fourteen extra columns. -/
+def coupledPotentialRow (q : Nat) (weight lossWeight : Int)
+    (j bound : Nat) : List Int :=
+  match j with
+  | 0 => List.ofFn fun g : Fin (bound+1) => weight*(28-2*min 6 ((g.val : Int)/(q : Int)))
+  | k+1 =>
+      let prev := coupledPotentialRow q weight lossWeight k (bound+14)
+      List.ofFn fun g : Fin (bound+1) =>
+        ((List.range ((min 6 ((g.val : Int)/((q+1+k : Nat) : Int))).toNat+1)).flatMap fun s : Nat =>
+          (List.range (7-s)).map fun b : Nat =>
+            weight*(40-4*(s : Int))-lossWeight*(b : Int)+
+              prev.getD (((g.val : Int)+14-2*(s : Int)-(b : Int)).toNat) 0).foldr min
+          (weight*40+prev.getD (g.val+14) 0)
+
+theorem coupledPotentialRow_correct (q : Nat) (weight lossWeight : Int)
+    (j bound g : Nat) (hg : g ≤ bound) :
+    (coupledPotentialRow q weight lossWeight j bound).getD g 0 =
+      coupledPotential q weight lossWeight j g := by
+  induction j generalizing bound g with
+  | zero =>
+      rw [coupledPotentialRow, coupledPotential, List.getD_eq_getElem?_getD,
+        List.getElem?_ofFn, dif_pos (show g < bound+1 by omega), Option.getD_some]
+  | succ k ih =>
+      rw [coupledPotentialRow, coupledPotential, List.getD_eq_getElem?_getD,
+        List.getElem?_ofFn, dif_pos (show g < bound+1 by omega), Option.getD_some]
+      dsimp only
+      rw [ih (bound+14) (g+14) (by omega), Nat.cast_add, Nat.cast_ofNat]
+      congr 1
+      apply List.flatMap_congr
+      intro s hs
+      apply List.map_congr_left
+      intro b hb
+      have hs' := List.mem_range.mp hs
+      have hb' := List.mem_range.mp hb
+      have s6 : s ≤ 6 := by
+        have h := min_le_left (6 : Int) ((g : Int)/((q+1+k : Nat) : Int))
+        omega
+      have sb : s+b ≤ 6 := by omega
+      rw [ih (bound+14) (((g : Int)+14-2*(s : Int)-(b : Int)).toNat) (by omega)]
+      rw [Int.toNat_of_nonneg (by omega)]
+
+/-- Finite integer obligations for one depth. The terminal tests refer
+only to the budget variables and the checked comparison row. -/
+structure Coupled85Arithmetic (k : Nat) where
+  R : Nat → Int → Int
+  gapLimit : Nat → Int
+  grows : ∀ j, j < k → gapLimit (j+1)+14 ≤ gapLimit j
+  rootRoom : 348-(18+8*(k : Int)) ≤ gapLimit k
+  base : ∀ g, 0 ≤ g → g ≤ gapLimit 0 →
+    R 0 g ≤ (coupled85LineRow k).prices.weight k*(28-2*min 6 (g/27))
+  step : ∀ j g g' s b, j < k → 0 ≤ g → g ≤ gapLimit (j+1) →
+    0 ≤ g' → g' ≤ g+14-2*s-b → 0 ≤ s →
+    s ≤ g/((27+1+j : Nat) : Int) → 0 ≤ b → s+b ≤ 6 →
+    R (j+1) g ≤ (coupled85LineRow k).prices.weight k*(40-4*s) -
+      (coupled85LineRow k).prices.lossWeight*b+R j g'
+  margin :
+    let row := (coupled85LineRow k).prices
+    ∀ (i d charge : Int),
+      27 ≤ i → i ≤ (58-k : Nat) → 18+8*(k : Int) ≤ charge → charge ≤ d →
+      d ≤ 6*(85-i) → 0 ≤ pure85 d →
+      4*(row.floor : Int)+40*((k : Int)+1)-2*(charge-(18+8*(k : Int)))-
+        2*GeneralAllowance.allowanceAt 14 27 k (d-charge) ≤ 1700+2*pure85 d-d →
+      row.weight k*(1700+2*pure85 d-d) <
+        4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+row.lossWeight*(10*i+pure85 d)+
+          R k (d-charge)-(2*row.weight k-row.lossWeight)*(charge-(18+8*(k : Int)))
+
+/-- The exact potential discharges the transition obligations. A
+checked endpoint scan only has to certify the numerical margins. -/
+def coupled85Arithmetic_of_margin {k : Nat}
+    (loss0 : 0 ≤ (coupled85LineRow k).prices.lossWeight)
+    (lossLe : (coupled85LineRow k).prices.lossWeight ≤ (coupled85LineRow k).prices.weight k)
+    (margin :
+      let row := (coupled85LineRow k).prices
+      ∀ (i d charge : Int),
+        27 ≤ i → i ≤ (58-k : Nat) → 18+8*(k : Int) ≤ charge → charge ≤ d →
+        d ≤ 6*(85-i) → 0 ≤ pure85 d →
+        4*(row.floor : Int)+40*((k : Int)+1)-2*(charge-(18+8*(k : Int)))-
+          2*GeneralAllowance.allowanceAt 14 27 k (d-charge) ≤ 1700+2*pure85 d-d →
+        row.weight k*(1700+2*pure85 d-d) <
+          4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+row.lossWeight*(10*i+pure85 d)+
+            coupledPotential 27 (row.weight k) row.lossWeight k (d-charge)-
+            (2*row.weight k-row.lossWeight)*(charge-(18+8*(k : Int)))) :
+    Coupled85Arithmetic k := by
+  let row := (coupled85LineRow k).prices
+  refine ⟨coupledPotential 27 (row.weight k) row.lossWeight,
+    fun j => 348+14*((k-j : Nat) : Int), ?_, ?_, ?_, ?_, margin⟩
+  · intro j hj
+    omega
+  · omega
+  · intro g _ _
+    exact le_rfl
+  · intro j g g' s b _ _ _ _ gap s0 smax b0 sum
+    exact coupledPotential_step (by decide) (loss0.trans lossLe) gap s0 b0 smax sum
+
+/-- The graph argument for 27 highs, conditional on the finite
+integer certificates at depths 16 through 31. -/
+theorem reduced85_high_count_27_of_arithmetic
+    {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 27 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (arithmetic : ∀ k, 16 ≤ k → k ≤ 31 → Coupled85Arithmetic k) : False := by
+  have cap18 : safeSetCap 85 ≤ 18 := by omega
+  obtain ⟨k,P,p,a,b,w,⟨c,good⟩,room,lo,_,debt,paid,coupled⟩ :=
+    leastSlack_coupled_walk_at_floor facts.free facts.safeCap cap14 (qFloor := 27) (β := 18)
+      (by decide) facts.floor (localDegreePrice_of_defaultFacts facts cap18)
+      facts.individual facts.bad
+  by_cases hk : k ≤ 15
+  · have pay : (4*(safeSetCap 85 : Int)-16)*((k : Int)+1) -
+        2*(b-(18+8*(k : Int))) -
+        2*GeneralAllowance.allowanceAt (safeSetCap 85) 27 k (graphDebt G (active G)-b) ≤ p := by
+      rw [cap14]
+      exact paid
+    exact order85_depth_le16_excluded facts cap14 stop done ret src nine ten w good hk lo debt pay
+  have top := facts.top
+  have inactiveCard := inactiveVertices_card G
+  have i27 : 27 ≤ (inactiveVertices G).card := by omega
+  have kmax : k ≤ 31 := by omega
+  have klow : 16 ≤ k := by omega
+  let ar := arithmetic k klow kmax
+  let row := (coupled85LineRow k).prices
+  obtain ⟨slope, lossLe, floor, lines⟩ := coupled85_lines_valid klow kmax nine ten
+  have loss0 : 0 ≤ row.lossWeight := by unfold row Coupled85Row.lossWeight; omega
+  have upper := active_debt_upper14 G cap14
+  have rootRoom := ar.rootRoom
+  have room' : graphDebt G (active G)-b ≤ ar.gapLimit k := by omega
+  have bound := coupled loss0 lossLe k ar.gapLimit ar.R ar.grows ar.base ar.step le_rfl room'
+  exact coupled85_terminal_numeric facts cap14 stop done ret src nine ten w.walk good
+    kmax room i27 lo debt paid row (ar.R k) slope lossLe floor
+    (fun d hd _ => (lines d hd).1) (fun d hd _ => (lines d hd).2) bound ar.margin
+
+/-- The compressed scan tests the first fourteen auxiliary excesses
+at the adverse endpoint of the possible inactive-count interval. -/
+def coupled85MarginAt (k g z : Nat) (rValue : Int) : Bool :=
+  let row := (coupled85LineRow k).prices
+  let d := 18+8*(k : Int)+(g : Int)+(z : Int)
+  let y := pure85 d
+  let upper := 1700+2*y-d
+  let iMax := min ((58-k : Nat) : Int) ((510-d)/6)
+  let coeff := 4*(row.v-row.u)+10*row.lossWeight
+  let i := if 0 ≤ coeff then 27 else iMax
+  decide (27 ≤ iMax → 0 ≤ y →
+    4*(row.floor : Int)+40*((k : Int)+1)-2*(z : Int)-2*GeneralAllowance.allowanceAt 14 27 k g ≤ upper →
+    row.weight k*upper <
+      4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+row.lossWeight*(10*i+y)+
+        rValue-(2*row.weight k-row.lossWeight)*(z : Int))
+
+/-- A checkable Boolean obligation, with each potential row tabulated
+once over the finite root-gap range. -/
+def coupled85MarginScan (k : Nat) : Bool :=
+  let row := (coupled85LineRow k).prices
+  let bound := 348-(18+8*k)
+  let values := coupledPotentialRow 27 (row.weight k) row.lossWeight k bound
+  (List.range (bound+1)).all fun g =>
+    (List.range 14).all fun z => coupled85MarginAt k g z (values.getD g 0)
+
+/-- Separate numerical checking from the exact tabulation. A checked
+root row may be reused across batches of gaps. -/
+def coupled85MarginChunk (k : Nat) (values : List Int) (gaps : List Nat) : Bool :=
+  gaps.all fun g =>
+    (List.range 14).all fun z => coupled85MarginAt k g z (values.getD g 0)
+
+theorem coupled85MarginChunk_append (k : Nat) (values : List Int) (xs ys : List Nat) :
+    coupled85MarginChunk k values (xs ++ ys) =
+      (coupled85MarginChunk k values xs && coupled85MarginChunk k values ys) := by
+  simp [coupled85MarginChunk, List.all_append]
+
+theorem coupled85MarginScan_of_chunks {k : Nat} {values : List Int}
+    {chunks : List (List Nat)}
+    (cover : chunks.flatten = List.range (348-(18+8*k)+1))
+    (valueEq : values = coupledPotentialRow 27
+      ((coupled85LineRow k).prices.weight k) (coupled85LineRow k).prices.lossWeight
+      k (348-(18+8*k)))
+    (checked : chunks.all (coupled85MarginChunk k values) = true) :
+    coupled85MarginScan k = true := by
+  have combine (lists : List (List Nat))
+      (tests : lists.all (coupled85MarginChunk k values) = true) :
+      coupled85MarginChunk k values lists.flatten = true := by
+    induction lists with
+    | nil => rfl
+    | cons xs tail ih =>
+      have h := Bool.and_eq_true_iff.mp tests
+      change coupled85MarginChunk k values (xs ++ tail.flatten) = true
+      simp only [coupled85MarginChunk_append, h.1, ih h.2, Bool.and_self]
+  have all := combine chunks checked
+  rw [cover, valueEq] at all
+  exact all
+
+/-- A successful compressed scan supplies the full integer endpoint
+certificate at this depth. -/
+def coupled85Arithmetic_of_scan {k : Nat} (lo : 16 ≤ k) (hi : k ≤ 31)
+    (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (checked : coupled85MarginScan k = true) : Coupled85Arithmetic k := by
+  obtain ⟨slope, lossLe, _, _⟩ := coupled85_lines_valid lo hi nine ten
+  let row := (coupled85LineRow k).prices
+  have loss0 : 0 ≤ row.lossWeight := by unfold row Coupled85Row.lossWeight; omega
+  apply coupled85Arithmetic_of_margin loss0 lossLe
+  dsimp only
+  intro i d charge il ih blo bhi dhi y0 eligible
+  let base : Int := 18+8*(k : Int)
+  let g := d-charge
+  let extra := charge-base
+  let z := extra%14
+  let d' := base+g+z
+  let Y := pure85 d
+  let Y' := pure85 d'
+  let U := 1700+2*Y-d
+  let U' := 1700+2*Y'-d'
+  let cost := 4*(row.floor : Int)+40*((k : Int)+1) -
+    2*GeneralAllowance.allowanceAt 14 27 k g
+  have hExtra : 0 ≤ extra := by dsimp [extra,base]; omega
+  have eq : d = base+g+extra := by dsimp [g,extra]; ring
+  have reduced := coupled85_reduce_excess (base := base) (gap := g) (extra := extra)
+    (charge := 0) (payment := cost) loss0 lossLe hExtra
+  simp only [zero_add] at reduced
+  rw [← eq] at reduced
+  change 0 ≤ z ∧ z < 14 ∧ d' ≤ d ∧ Y ≤ Y' ∧
+    (cost-2*extra ≤ U → cost-2*z ≤ U') ∧
+    row.lossWeight*Y'-(2*row.weight k-row.lossWeight)*z-row.weight k*U' ≤
+      row.lossWeight*Y-(2*row.weight k-row.lossWeight)*extra-row.weight k*U at reduced
+  obtain ⟨z0,z14,dd,yy,fit,better⟩ := reduced
+  let G := g.toNat
+  let Z := z.toNat
+  let bound := 348-(18+8*k)
+  have ge : (G : Int) = g := by dsimp [G,g]; omega
+  have ze : (Z : Int) = z := by dsimp [Z]; omega
+  have gb : G ≤ bound := by dsimp [G,g,bound]; omega
+  have hg : G ∈ List.range (bound+1) := List.mem_range.mpr (by omega)
+  have hz : Z ∈ List.range 14 := List.mem_range.mpr (by dsimp [Z]; omega)
+  have rowCheck := List.all_eq_true.mp (List.all_eq_true.mp checked G hg) Z hz
+  change coupled85MarginAt k G Z
+    ((coupledPotentialRow 27 (row.weight k) row.lossWeight k bound).getD G 0) = true at rowCheck
+  rw [coupledPotentialRow_correct _ _ _ _ _ _ gb, ge] at rowCheck
+  unfold coupled85MarginAt at rowCheck
+  have check := of_decide_eq_true rowCheck
+  rw [ge, ze] at check
+  let iMax := min ((58-k : Nat) : Int) ((510-d')/6)
+  let coeff := 4*(row.v-row.u)+10*row.lossWeight
+  let adverse := if 0 ≤ coeff then 27 else iMax
+  have iBound : i ≤ iMax := by
+    apply le_min ih
+    apply (Int.le_ediv_iff_mul_le (by decide)).mpr
+    omega
+  have minOk : 27 ≤ iMax := il.trans iBound
+  have yOk : 0 ≤ Y' := y0.trans yy
+  have payOk : cost-2*z ≤ U' := fit (by
+    dsimp [cost,extra,g,base,U,Y,row]
+    linarith only [eligible])
+  have payExact : 4*(row.floor : Int)+40*((k : Int)+1)-2*z-
+      2*GeneralAllowance.allowanceAt 14 27 k g ≤
+        1700+2*pure85 (18+8*(k : Int)+g+z)-(18+8*(k : Int)+g+z) := by
+    dsimp [cost,U',Y',d',base] at payOk
+    linarith only [payOk]
+  have smallMargin :
+      row.weight k*U' < 4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*adverse)+
+        row.lossWeight*(10*adverse+Y')+coupledPotential 27 (row.weight k) row.lossWeight k g-
+          (2*row.weight k-row.lossWeight)*z := check minOk yOk payExact
+  have iMargin := coupled85_inactive_endpoint (a := 0) (b := coeff) il iBound
+  dsimp only [coeff, adverse] at iMargin
+  change row.weight k*U < 4*(((84-k : Nat) : Int)*row.u+(row.v-row.u)*i)+
+    row.lossWeight*(10*i+Y)+coupledPotential 27 (row.weight k) row.lossWeight k g-
+      (2*row.weight k-row.lossWeight)*extra
+  linarith only [smallMargin,better,iMargin]
+
+/-- The remaining 27-high gate is the sixteen concrete Boolean scans. -/
+theorem reduced85_high_count_27_of_scan {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 27 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (checked : (List.range 16).all (fun j => coupled85MarginScan (16+j)) = true) : False := by
+  apply reduced85_high_count_27_of_arithmetic facts cap14 high stop done ret src nine ten
+  intro k lo hi
+  apply coupled85Arithmetic_of_scan lo hi nine ten
+  have scan := List.all_eq_true.mp checked (k-16) (List.mem_range.mpr (by omega))
+  rwa [show 16+(k-16)=k by omega] at scan
+
 end Erdos151.GeneralLower.PaidDeletion

@@ -277,6 +277,96 @@ def lean_table_nested(relative_path, name):
     return ast.literal_eval(source[start:end])
 
 
+# k, floor, baseline line, global line, inactive line, minimum margin, profiles.
+ORDER85_HIGH27 = [
+    (16, 299, (4, 263), (0, 292), (14, 161), 2484, 3008),
+    (17, 287, (6, 235), (1, 273), (15, 139), 1898, 8520),
+    (18, 274, (4, 240), (1, 261), (13, 153), 1320, 19450),
+    (19, 259, (2, 243), (0, 255), (13, 143), 1073, 42359),
+    (20, 248, (5, 209), (0, 244), (14, 122), 880, 42408),
+    (21, 237, (5, 199), (0, 231), (14, 113), 402, 39677),
+    (22, 226, (4, 196), (1, 215), (16, 82), 136, 34020),
+    (23, 215, (3, 193), (0, 210), (14, 97), 102, 26334),
+    (24, 204, (3, 183), (0, 200), (13, 100), 108, 18768),
+    (25, 194, (4, 167), (0, 190), (12, 102), 6, 12810),
+    (26, 184, (4, 158), (0, 180), (14, 73), 62, 8268),
+    (27, 174, (2, 161), (0, 171), (13, 76), 268, 4950),
+    (28, 166, (4, 142), (0, 162), (13, 70), 596, 2664),
+    (29, 158, (3, 140), (0, 153), (12, 73), 842, 1218),
+    (30, 148, (1, 142), (0, 146), (13, 57), 1336, 420),
+    (31, 139, (1, 133), (0, 138), (12, 60), 1696, 78),
+]
+
+
+def order85_high27_certificate():
+    """Replay the mixed lines and exact debt-gap potentials."""
+    results = []
+    for k, floor, baseline, global_line, inactive_line, expected, rows in ORDER85_HIGH27:
+        m = 84-k
+        a, u = global_line
+        t, v = inactive_line
+        weight = m-2*a
+        loss_weight = 4*(t-a)
+        assert 0 <= loss_weight <= weight
+        for d in range(15):
+            charge = d*d + SEEDS[13][m-d-1]
+            assert all(s*d+b <= charge for s, b in (baseline, global_line, inactive_line))
+        slope, intercept = baseline
+        assert (m-2*slope)*(floor-1) < m*intercept
+
+        @cache
+        def potential(j, gap):
+            if j == 0:
+                return weight*(28-2*min(6, gap//27))
+            return min(weight*(40-4*s)-loss_weight*w+potential(j-1, gap+14-2*s-w)
+                       for s in range(min(6, gap//(27+j))+1) for w in range(7-s))
+
+        @cache
+        def allowance_at(gap):
+            return allowance(14, 27, k, gap)
+
+        base = 18+8*k
+        count = 0
+        smallest = None
+        for inactive in range(27, 59-k):
+            for debt in range(base, 6*(85-inactive)+1):
+                pure = (4988-18*debt)//28
+                if pure < 0:
+                    continue
+                upper = 1700+2*pure-debt
+                for charge in range(base, debt+1):
+                    gap = debt-charge
+                    extra = charge-base
+                    payment = 40*(k+1)-2*extra-2*allowance_at(gap)
+                    if upper < 4*floor+payment:
+                        continue
+                    margin = (4*(m*u+(v-u)*inactive)+loss_weight*(10*inactive+pure)
+                              + potential(k, gap)-(2*weight-loss_weight)*extra-weight*upper)
+                    smallest = margin if smallest is None else min(smallest, margin)
+                    count += 1
+        assert (smallest, count) == (expected, rows), (k, smallest, count)
+        compressed_count = 0
+        compressed_minimum = None
+        inactive_coefficient = 4*(v-u)+10*loss_weight
+        for gap in range(349-base):
+            for extra in range(14):
+                debt = base+gap+extra
+                pure = (4988-18*debt)//28
+                upper = 1700+2*pure-debt
+                max_inactive = min(58-k, (510-debt)//6)
+                payment = 40*(k+1)-2*extra-2*allowance_at(gap)
+                if max_inactive < 27 or pure < 0 or upper < 4*floor+payment:
+                    continue
+                inactive = 27 if inactive_coefficient >= 0 else max_inactive
+                margin = (4*(m*u+(v-u)*inactive)+loss_weight*(10*inactive+pure)
+                          + potential(k, gap)-(2*weight-loss_weight)*extra-weight*upper)
+                compressed_minimum = margin if compressed_minimum is None else min(compressed_minimum, margin)
+                compressed_count += 1
+        assert compressed_minimum == expected
+        results.append((k, smallest, count, compressed_count))
+    return results
+
+
 def main():
     closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
     assert supporting_line(73, closed_floors) == (372, 7, 300)
@@ -295,6 +385,7 @@ def main():
     print("Order-85 high-41 compressed certificates:", order85_high41_certificate())
     print("Order-85 high-40 order-67 and order-66 rows and margins:",
           order85_high40_certificate())
+    print("Order-85 high-27 depths, margins, original and compressed profiles:", order85_high27_certificate())
     print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
     for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
                     (75, 14, 11, 98, 130, 20)]:

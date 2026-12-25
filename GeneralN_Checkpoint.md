@@ -3442,3 +3442,74 @@ private-memory guard stopped them before build diagnostics, with
 samples of 3.54, 3.76 and 3.58 GiB respectively. The narrow
 extraction checks the linked proof using a reduced import
 interface; full project integration remains unverified.
+
+## Arbitrary live-set loss and the order-85 27-high certificate
+
+- `PaidDeletion.Walk.liveDebt_erase_inactive` gives
+  D' <= D + (C-8) - 2(s+e) - c with no singleton-loss requirement.
+  The old debt of each discarded live vertex is nonnegative and
+  original inactive neighbours are disjoint from the surviving live set.
+- `PaidDeletion.leastSlack_coupled_suffix_at_floor` and
+  `leastSlack_coupled_walk_at_floor` keep the ordinary payment and
+  the coupled potential bound on one terminal walk. The backward
+  energy charge is b_tail + 8 + e. The successor gap satisfies
+  g' <= g + 14 - 2s - (c+e) at cap 14. The coupled quantity is
+  lambda*p - mu*J + (2*lambda-mu)*z. The potential is quantified
+  after the terminal walk and its auxiliary charge, so its coefficients
+  and depth can be chosen from that walk. Gap limits permit finite
+  tables that only cover reachable successor states.
+- `terminal_coupled_comparison` sums the global and inactive
+  deficiency lines on both terminal graphs.
+  `coupled_relaxed_endpoint` proves that increasing E to D and
+  X to Y, and dropping the net width slack, weakens the numerical test
+  when 0 <= mu <= lambda. `coupled85_terminal_numeric` derives the
+  integer test from the capped host, contact inequality and actual
+  terminal payment and loss.
+- `coupled85_lines_valid` encodes all sixteen baseline and mixed line
+  rows, using the existing certified cap-13 table. The old depth
+  certificate covers k <= 15. At least 27 high vertices give at
+  least 27 inactive vertices, hence k <= 31 by the witness-order floor.
+- `coupledPotential`, `coupledPotential_step` and
+  `coupledPotentialRow_correct` specify the exact integer-gap
+  minimum, prove antitonicity, and verify the bottom-up tabulation.
+- `coupled85_reduce_excess` replaces z by z mod 14 at fixed gap.
+  Moving down one period reduces D by 14, increases the pure-excess
+  cap by 9 and the relaxed width by 32, and preserves the
+  eligibility inequality. The scaled margin decreases by
+  4*lambda + 5*mu per period moved down.
+  `coupled85_inactive_endpoint` minimizes the remaining affine
+  dependence on inactive count at the appropriate endpoint.
+- `coupled85MarginScan` is the compressed Boolean test, and
+  `reduced85_high_count_27_of_scan` makes explicit which sixteen
+  Boolean results are needed for the 27-high exclusion. Checking
+  can be batched by root gap through
+  `coupled85MarginScan_of_chunks`.
+
+The independent replay in `GeneralComparisonProbe.py` matches all
+16 supplied minima and all 264,952 original eligible profiles.
+The compressed replay retains 8,608 profiles and gives the same
+minima, including margin 6 at depth 25. This numerical replay is
+independent of the Lean proof of the Boolean scan results.
+
+The pinned narrow extraction passed. The axiom audit of the
+new graph and scan-interface declarations reported only
+`propext`, `Classical.choice` and `Quot.sound` as applicable.
+The original 2,376-case order-67 arithmetic replay passed; no
+legacy order-67 files were changed. No executable `sorry`,
+`admit` or `native_decide` was added.
+
+The remaining concrete Lean premise is
+`(List.range 16).all (fun j => coupled85MarginScan (16+j)) = true`.
+An isolated call-by-value proof of the depth-25 scan hit the
+55-second resource guard. The two-dimensional row recurrence
+and the gap-chunk assembly theorem are proved, so a subsequent
+check can cache the exact rows across separate gap batches.
+This checkpoint does not establish the conditional exclusion
+at 27 highs. The previously certified 40-high band is unchanged.
+
+Actual pinned serial builds of `GeneralLower`,
+`GeneralHypothesisEquivalence67` and `GeneralImportSmoke`, each
+with `-j1 -M3072`, were stopped by the 3.5 GiB external
+private-memory guard. Sampled private use was 3.79, 3.68 and
+3.62 GiB respectively. Full project integration remains
+unverified.

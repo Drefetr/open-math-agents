@@ -3220,6 +3220,65 @@ theorem inactiveBareLoss_erase {n : Nat} {G : SimpleGraph (Fin n)}
   rw [row]
   ring
 
+/-- Original inactive contacts cannot contribute to the surviving
+live debt. This estimate also charges vertices lost in addition to x
+by their nonnegative pre-deletion debts. -/
+theorem Walk.liveDebt_erase_inactive {n j : Nat} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a x} (w : Walk G j P p a) (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (hx : Live G P x) :
+    liveDebt G (P.erase x) ≤ liveDebt G P + ((safeSetCap n : Int)-8) -
+      2*(slackAt G P x+extraAt G P x) - into (bare G) (inactiveVertices G) x := by
+  classical
+  let U := liveSet G P
+  let S := liveSet G (P.erase x)
+  let I := inactiveVertices G
+  let d (v : Fin n) := (safeSetCap n : Int)-8-into (bare G) P v
+  have liveX : x ∈ U := Finset.mem_filter.mpr ⟨hx.mem,hx⟩
+  have sub : S ⊆ U.erase x := by
+    intro v hv
+    exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (Finset.mem_filter.mp hv).1).1,
+      liveSet_subset (Finset.erase_subset x P) hv⟩
+  have old_nonneg (v : Fin n) (hv : v ∈ U.erase x) : 0 ≤ d v := by
+    have s := slack_nonneg (P := P) h4 cap v
+    have e := live_weight_nonneg h4 (Finset.mem_of_mem_erase hv)
+    change 0 ≤ extraAt G P v at e
+    unfold slackAt extraAt at *
+    dsimp [d]
+    omega
+  have dsum : (∑ v ∈ S, d v) ≤ ∑ v ∈ U.erase x, d v :=
+    Finset.sum_le_sum_of_subset_of_nonneg sub fun v hv _ => old_nonneg v hv
+  have dis : Disjoint S I := by
+    apply Finset.disjoint_left.mpr
+    intro v hv hi
+    have act : active G v := by
+      obtain ⟨Q,wQ,_,hit⟩ := (Finset.mem_filter.mp hv).2
+      exact ⟨Q,wQ,hit⟩
+    exact (show ¬ active G v by simpa [I, inactiveVertices, graphSupport] using hi) act
+  have inP : S ∪ I ⊆ P :=
+    Finset.union_subset (fun v hv => Finset.mem_of_mem_erase (Finset.mem_filter.mp hv).1)
+      (w.inactive_bare_budget h4).1
+  have inc : into (bare G) S x + into (bare G) I x ≤ into (bare G) P x := by
+    have bound := into_mono (bare G) inP x
+    unfold into at *
+    rw [Finset.sum_union dis] at bound
+    exact bound
+  have row (v : Fin n) :
+      (safeSetCap n : Int)-8-into (bare G) (P.erase x) v =
+        d v + incidence (bare G) x v := by
+    have split := bare_into_erase (G := G) hx.mem v
+    dsimp [d]
+    omega
+  have debtSplit := Finset.sum_erase_add U d liveX
+  change _ + d x = (∑ v ∈ U, d v) at debtSplit
+  change (∑ v ∈ S, ((safeSetCap n : Int)-8-into (bare G) (P.erase x) v)) ≤
+    (∑ v ∈ U, d v) + ((safeSetCap n : Int)-8) -
+      2*(slackAt G P x+extraAt G P x) - into (bare G) I x
+  simp only [row, Finset.sum_add_distrib]
+  change _ + into (bare G) S x ≤ _
+  dsimp [d] at debtSplit dsum ⊢
+  unfold slackAt extraAt
+  omega
+
 private theorem Walk.saturated_partition {n j : Nat} {G : SimpleGraph (Fin n)}
     {P : Finset (Fin n)} {p a} (w : Walk G j P p a) (h4 : G.CliqueFree 4)
     (sat : (liveSet G P).card+j = (liveSet G Finset.univ).card) :
@@ -3426,6 +3485,237 @@ theorem LeastSlackWalk.coupled_payment {n K q : Nat} {G : SimpleGraph (Fin n)}
     11*(exc (J G)-energy G P-8*(K : Int))+ R 0 g at prefixPay
   omega
 
+variable {n : Nat} {G : SimpleGraph (Fin n)}
+
+/-- The ordinary and coupled bounds hold on one terminal suffix.
+The potential is quantified after the suffix, so its coefficients
+and table can be selected using the actual deletion depth. -/
+theorem leastSlack_coupled_suffix_at_floor
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap14 : safeSetCap n = 14) {qFloor : ℕ} (qPos : 0 < qFloor)
+    (orderFloor : OrderFloor G qFloor)
+    (degreePrice : LocalDegreePrice G) {β : ℤ}
+    (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    {P : Finset (Fin n)} {j p a} (w : LeastSlackWalk G j P p a)
+    (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ k S u v b, LeastSlackWalk G (j + (k + 1)) S u v ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      qFloor + k ≤ (liveSet G P).card ∧
+      β + 8 * (k : ℤ) ≤ b ∧ b ≤ energy G P ∧ b ≤ liveDebt G P ∧
+      p + (4 * (safeSetCap n : ℤ) - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G P - b) ≤ u ∧
+      ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
+      ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
+      (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
+      (∀ g, 0 ≤ g → g ≤ gapLimit 0 → R 0 g ≤ weight*(28-2*min 6 (g/(qFloor : Int)))) →
+      (∀ k g g' slack charge, k < maxDepth → 0 ≤ g → g ≤ gapLimit (k+1) →
+        0 ≤ g' → g' ≤ g+14-2*slack-charge → 0 ≤ slack →
+        slack ≤ g/((qFloor+1+k : Nat) : Int) → 0 ≤ charge → slack+charge ≤ 6 →
+        R (k+1) g ≤ weight*(40-4*slack)-lossWeight*charge+R k g') →
+      k ≤ maxDepth → liveDebt G P-b ≤ gapLimit k →
+      R k (liveDebt G P-b) ≤ weight*(u-p) -
+        lossWeight*(inactiveBareLoss G S-inactiveBareLoss G P) +
+        (2*weight-lossWeight)*(b-(β+8*(k : Int))) := by
+  have cap8 : 8 ≤ safeSetCap n := by omega
+  let C : ℤ := safeSetCap n
+  let D := liveDebt G P
+  obtain ⟨x, xmem, least⟩ := Finset.exists_min_image (liveSet G P)
+    (slackAt G P) (liveSet_nonempty_of_bad bad)
+  have hx := (Finset.mem_filter.mp xmem).2
+  let s := slackAt G P x
+  let e := extraAt G P x
+  let c := into (bare G) (inactiveVertices G) x
+  have s0 : 0 ≤ s := slack_nonneg h4 cap x
+  have e0 : 0 ≤ e := live_weight_nonneg h4 xmem
+  have se : s + e ≤ C - 8 := by
+    have h := into_nonneg (bare G) P x
+    dsimp [s,e,C,slackAt,extraAt]
+    omega
+  have c0 : 0 ≤ c := into_nonneg _ _ _
+  have contacts : s + e + c ≤ 6 := by
+    have h : c ≤ into (bare G) P x := into_mono _ (w.walk.inactive_bare_budget h4).1 _
+    dsimp [s,e,slackAt,extraAt]
+    rw [cap14]
+    omega
+  have loss := inactiveBareLoss_erase (G := G) hx.mem
+  change inactiveBareLoss G (P.erase x) = inactiveBareLoss G P + c at loss
+  have avg : ((liveSet G P).card : ℤ) * s ≤ D - energy G P := by
+    have h : (∑ _ ∈ liveSet G P, s) ≤ ∑ y ∈ liveSet G P, slackAt G P y :=
+      Finset.sum_le_sum fun y hy => least y hy
+    simpa [slack_sum, nsmul_eq_mul, D] using h
+  have pick (m : ℤ) (pos : 0 < m) (size : m ≤ (liveSet G P).card)
+      (b : ℤ) (low : b ≤ energy G P) : s ≤ (D - b) / m := by
+    apply (Int.le_ediv_iff_mul_le pos).mpr
+    rw [Int.mul_comm]
+    have := Int.mul_le_mul_of_nonneg_right size s0
+    omega
+  have edebt : energy G P ≤ D := by
+    have := Int.mul_nonneg (show 0 ≤ ((liveSet G P).card : ℤ) by omega) s0
+    omega
+  have pay : payAt G P x = 4 * C - 16 - 4 * s - 2 * e := payAt_eq_slack x
+  have next := w.step hx least
+  by_cases good : GraphColourable (restrict (markedGraph G) (P.erase x))
+  · obtain ⟨Q,q,inside,_⟩ := hx
+    have ord : order Q ≤ (liveSet G P).card := by
+      unfold order gcount graphSupport
+      apply Finset.card_le_card
+      intro y hy
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hy
+      have h : y ∈ Q.support := hy
+      exact Finset.mem_filter.mpr ⟨inside y h,Q,q,inside,h⟩
+    have sz := (orderFloor Q q).trans ord
+    have energyβ := (excessFloor Q q).trans (energy_contains h4 q inside)
+    have chosen := pick (qFloor : ℤ) (by exact_mod_cast qPos) (by exact_mod_cast sz) β energyβ
+    refine ⟨0,_,_,_,β,next,good,by simpa using sz,by simp,energyβ,
+      energyβ.trans edebt,?_,?_⟩
+    · rw [GeneralAllowance.allowanceAt, Nat.cast_sub cap8]
+      simp only [Nat.cast_zero, zero_add, mul_zero, add_zero, mul_one, sub_self, sub_zero]
+      change p + (4 * C - 16) - 2 * (C - 8 + (D - β) / (qFloor : ℤ))
+        ≤ p + payAt G P x
+      omega
+    · intro weight lossWeight loss0 lossLe maxDepth gapLimit R grow initial transition depth within
+      have weight0 : 0 ≤ weight := loss0.trans lossLe
+      have choice : s ≤ min 6 ((D-β)/(qFloor : Int)) :=
+        le_min (by omega) chosen
+      have limit := initial (D-β) (by omega) within
+      have pay' : 28-2*s+2*c ≤ payAt G P x := by
+        dsimp [C] at pay
+        rw [cap14] at pay
+        omega
+      have unit : 28-2*min 6 ((D-β)/(qFloor : Int)) ≤ payAt G P x-2*c := by omega
+      have scaled := Int.mul_le_mul_of_nonneg_left unit weight0
+      have saved := Int.mul_nonneg (show 0 ≤ 2*weight-lossWeight by omega) c0
+      change _ ≤ weight*(p+payAt G P x-p) -
+        lossWeight*(inactiveBareLoss G (P.erase x)-inactiveBareLoss G P) +
+        (2*weight-lossWeight)*(β-(β+8*(0 : Nat)))
+      rw [loss]
+      push_cast
+      linarith only [limit, scaled, saved]
+  · obtain ⟨k,S,u,v,b,walk,terminal,sz,base,low,tailDebt,paid,coupled⟩ :=
+      leastSlack_coupled_suffix_at_floor h4 cap cap14 qPos orderFloor degreePrice excessFloor
+        next good
+    let B := b + 8 + e
+    obtain ⟨Q, wQ, insideQ, hitQ, priceQ⟩ := degreePrice hx
+    have drop : energy G (P.erase x) + 8 + e ≤ energy G P :=
+      priceQ.elim (energy_erase_with_extra h4 wQ insideQ hitQ)
+        (energy_erase_of_degree_price h4 wQ insideQ hitQ)
+    have new : B ≤ energy G P := by dsimp [B]; omega
+    have shrink := liveSet_card_step hx
+    have size : qFloor + (k + 1) ≤ (liveSet G P).card := by omega
+    have chosen := pick (qFloor + 1 + k : ℕ)
+      (by omega)
+      (by exact_mod_cast (show
+        qFloor + 1 + k ≤ (liveSet G P).card by omega)) B new
+    have debt := w.walk.liveDebt_erase_inactive h4 cap hx
+    change liveDebt G (P.erase x) ≤ D + ((safeSetCap n : Int)-8) - 2*(s+e)-c at debt
+    rw [cap14] at debt
+    have exactGap : liveDebt G (P.erase x) - b ≤ D-B+14-2*s-(c+e) := by
+      dsimp [B]
+      omega
+    have gap : liveDebt G (P.erase x) - b ≤ D-B+(C : Int)-2*s := by
+      dsimp [C]
+      rw [cap14]
+      omega
+    have slope := Int.le_trans
+      (Int.add_le_add_left (GeneralAllowance.allowanceAt_mono (safeSetCap n) qFloor qPos k _ _ gap) (2*s))
+      (GeneralAllowance.allowanceAt_step (safeSetCap n) qFloor qPos k (D-B) s chosen)
+    rw [show j + 1 + (k + 1) = j + (k + 1 + 1) by omega] at walk
+    refine ⟨k+1,S,u,v,B,walk,terminal,size,?_,new,new.trans edebt,?_,?_⟩
+    · dsimp [B]
+      omega
+    · push_cast
+      have lead : (4 * C - 16) * ((k : ℤ) + 1 + 1) =
+          (4 * C - 16) * ((k : ℤ) + 1) + (4 * C - 16) := by rw [Int.mul_add, mul_one]
+      change p + (4 * C - 16) * ((k : ℤ) + 1 + 1) -
+        2 * (B - (β + 8 * ((k : ℤ) + 1))) -
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor (k+1) (D-B) ≤ u
+      rw [lead]
+      change p + payAt G P x + (4 * C - 16) * ((k : ℤ) + 1) -
+        2 * (b - (β + 8 * (k : ℤ))) -
+        2 * GeneralAllowance.allowanceAt (safeSetCap n) qFloor k (liveDebt G (P.erase x) - b) ≤ u at paid
+      have baseShift : B - (β + 8 * ((k : ℤ) + 1)) = b - (β + 8 * (k : ℤ)) + e := by
+        dsimp [B]
+        omega
+      rw [baseShift]
+      omega
+    · intro weight lossWeight loss0 lossLe maxDepth gapLimit R grow initial transition depth within
+      have room : k < maxDepth := by omega
+      have tailRoom : liveDebt G (P.erase x)-b ≤ gapLimit k := by
+        have := grow k room
+        change D-B ≤ gapLimit (k+1) at within
+        omega
+      have tailBound := coupled loss0 lossLe maxDepth gapLimit R grow initial transition
+        (by omega) tailRoom
+      have potential := transition k (D-B) (liveDebt G (P.erase x)-b)
+        s (c+e) room (by omega) within (by omega) exactGap s0 chosen (by omega) (by omega)
+      have pay' : payAt G P x = 40-4*s-2*e := by
+        dsimp [C] at pay
+        rw [cap14] at pay
+        exact pay
+      change R k (liveDebt G (P.erase x)-b) ≤ weight*(u-(p+payAt G P x)) -
+        lossWeight*(inactiveBareLoss G S-inactiveBareLoss G (P.erase x)) +
+        (2*weight-lossWeight)*(b-(β+8*(k : Int))) at tailBound
+      change R (k+1) (D-B) ≤ weight*(u-p) -
+        lossWeight*(inactiveBareLoss G S-inactiveBareLoss G P) +
+        (2*weight-lossWeight)*(B-(β+8*((k+1 : Nat) : Int)))
+      rw [loss, pay'] at tailBound
+      dsimp [B]
+      push_cast
+      linarith only [potential,tailBound]
+termination_by (liveSet G P).card
+decreasing_by have := liveSet_card_step hx; omega
+
+/-- The root form keeps the auxiliary energy charge and the coupled
+potential bound on the same walk as the ordinary payment. -/
+theorem leastSlack_coupled_walk_at_floor
+    (h4 : G.CliqueFree 4) (cap : graphCap G (safeSetCap n))
+    (cap14 : safeSetCap n = 14) {qFloor : Nat} (qPos : 0 < qFloor)
+    (floor : OrderFloor G qFloor) (degreePrice : LocalDegreePrice G)
+    {β : Int} (excessFloor : ∀ Q, Witness G Q → β ≤ exc Q)
+    (bad : ¬ Erdos151.General.Colourable G) :
+    ∃ k S p a b, LeastSlackWalk G (k+1) S p a ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      qFloor+k ≤ supportSize G ∧ β+8*(k : Int) ≤ b ∧
+      b ≤ exc (J G) ∧ b ≤ graphDebt G (active G) ∧
+      40*((k : Int)+1)-2*(b-(β+8*(k : Int))) -
+        2*GeneralAllowance.allowanceAt 14 qFloor k (graphDebt G (active G)-b) ≤ p ∧
+      ∀ {weight lossWeight : Int}, 0 ≤ lossWeight → lossWeight ≤ weight →
+      ∀ (maxDepth : Nat) (gapLimit : Nat → Int) (R : Nat → Int → Int),
+      (∀ i, i < maxDepth → gapLimit (i+1)+14 ≤ gapLimit i) →
+      (∀ g, 0 ≤ g → g ≤ gapLimit 0 → R 0 g ≤ weight*(28-2*min 6 (g/(qFloor : Int)))) →
+      (∀ k g g' slack charge, k < maxDepth → 0 ≤ g → g ≤ gapLimit (k+1) →
+        0 ≤ g' → g' ≤ g+14-2*slack-charge → 0 ≤ slack →
+        slack ≤ g/((qFloor+1+k : Nat) : Int) → 0 ≤ charge → slack+charge ≤ 6 →
+        R (k+1) g ≤ weight*(40-4*slack)-lossWeight*charge+R k g') →
+      k ≤ maxDepth → graphDebt G (active G)-b ≤ gapLimit k →
+      R k (graphDebt G (active G)-b) ≤ weight*p-lossWeight*inactiveBareLoss G S +
+        (2*weight-lossWeight)*(b-(β+8*(k : Int))) := by
+  have start : ¬ GraphColourable (restrict (markedGraph G) Finset.univ) := by
+    rintro ⟨c,sym,good⟩
+    exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
+      ⟨xy,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨yz,Finset.mem_univ _,Finset.mem_univ _⟩
+      ⟨zx,Finset.mem_univ _,Finset.mem_univ _⟩⟩
+  have card : (liveSet G Finset.univ).card = supportSize G := by
+    unfold supportSize gcount graphSupport
+    congr 1 <;> ext x <;> simp [liveSet_univ]
+  have loss : inactiveBareLoss G Finset.univ = 0 := by
+    have eq (v : Fin n) : into (bare G) Finset.univ v = (graphBareDegree G v : Int) := by
+      rw [into_card]
+      rfl
+    simp [inactiveBareLoss, eq]
+  obtain ⟨k,S,p,a,b,w,terminal,size,low,energy,debt,paid,coupled⟩ :=
+    leastSlack_coupled_suffix_at_floor h4 cap cap14 qPos floor degreePrice excessFloor
+      LeastSlackWalk.root start
+  rw [card] at size
+  rw [energy_root] at energy
+  rw [liveDebt_root] at debt paid coupled
+  rw [cap14] at paid
+  refine ⟨k,S,p,a,b,by simpa using w,terminal,size,low,energy,debt,by simpa using paid,?_⟩
+  intro weight lossWeight loss0 lossLe maxDepth gapLimit R grow initial transition depth within
+  simpa [loss] using coupled loss0 lossLe maxDepth gapLimit R grow initial transition depth within
+
 /-- Initial inactive bare degree follows from the exact width slack
 and the pure excess above the inactive degree threshold. -/
 theorem inactive_bare_degree_bound {n : ℕ} (G : SimpleGraph (Fin n)) :
@@ -3450,6 +3740,116 @@ theorem inactive_bare_degree_bound {n : ℕ} (G : SimpleGraph (Fin n)) :
     · rw [max_eq_right (by omega : 0 ≤ (graphDegree G v : Int) - ((safeSetCap n : Int)-4)),
         max_eq_left (by omega : (safeSetCap n : Int)-4 - graphDegree G v ≤ 0)]
       omega
+
+/-- Lift the comparison charge and coupled payment to the relaxed
+numerical endpoint. The three relaxations are monotone because the
+inactive-degree coefficient is between zero and the width coefficient. -/
+theorem coupled_relaxed_endpoint {weight lossWeight base E D X Y L J S p z R charge W inactiveBase : Int}
+    (loss0 : 0 ≤ lossWeight) (lossLe : lossWeight ≤ weight)
+    (excess : E ≤ D) (pure : X ≤ Y) (slack : 0 ≤ L)
+    (width : W = base+E+2*X-2*D-L)
+    (comparison : charge+lossWeight*S+weight*p ≤ weight*W)
+    (bare : S ≥ inactiveBase+X-(D-E)-L-J)
+    (paid : R ≤ weight*p-lossWeight*J+(2*weight-lossWeight)*z) :
+    charge+lossWeight*(inactiveBase+Y)+R-(2*weight-lossWeight)*z ≤ weight*(base+2*Y-D) := by
+  have hb := Int.mul_le_mul_of_nonneg_left bare loss0
+  have edge := Int.mul_nonneg (show 0 ≤ weight-lossWeight by omega) (show 0 ≤ D-E by omega)
+  have trim := Int.mul_nonneg (show 0 ≤ weight-lossWeight by omega) slack
+  have pure' := Int.mul_nonneg (show 0 ≤ 2*weight-lossWeight by omega) (show 0 ≤ Y-X by omega)
+  rw [width] at comparison
+  linarith only [hb, edge, trim, pure', comparison, paid]
+
+/-- The normalized mixed comparison inequality puts both terminal
+comparison graphs on the same width and bare-incidence budget. -/
+theorem terminal_coupled_comparison {n m : Nat} {G : SimpleGraph (Fin n)}
+    {r : Fin n → Nat} {L : Links G r} (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) (cap14 : safeSetCap n = 14)
+    (stop : NoSigning G) (ret : Retained L)
+    {P : Finset (Fin n)} {j p credit c} (w : Walk G j P p credit)
+    (good : GoodColouring (restrict (markedGraph G) P) c)
+    (size : P.card = m) {F : Nat → Nat}
+    (closed : ∀ d, d ≤ 14 → d < m → GeneralAllowance.ComparisonEdgeFloor (N := n) 13 (m-d-1) (F d))
+    {a u t v : Int} (slopes : a ≤ t) (weight0 : 0 ≤ (m : Int)-2*a)
+    (mainLine : ∀ d : Nat, d ≤ 14 → d < m → a*d+u ≤ (d : Int)*d+F d)
+    (inactiveLine : ∀ d : Nat, d ≤ 14 → d < m → t*d+v ≤ (d : Int)*d+F d) :
+    let I : Int := (inactiveVertices G).card
+    let S := ∑ x ∈ inactiveVertices G, into (bare G) P x
+    let X := ∑ x : Fin n, graphPureExcess G (active G) x
+    let D := graphDebt G (active G)
+    let E := exc (J G)
+    let L := graphWidthSlack G (active G)-graphCrossingMarks G (active G)
+    let W := widthBase n+E+2*X-2*D-L
+    4*((m : Int)*u+(v-u)*I)+4*(t-a)*S+((m : Int)-2*a)*p ≤ ((m : Int)-2*a)*W := by
+  dsimp only
+  let I := inactiveVertices G
+  let S := ∑ x ∈ I, into (bare G) P x
+  let X := ∑ x : Fin n, graphPureExcess G (active G) x
+  let D := graphDebt G (active G)
+  let E := exc (J G)
+  let M := graphCrossingMarks G (active G)
+  let Ls := graphWidthSlack G (active G)-M
+  let W := widthBase n+E+2*X-2*D-Ls
+  let weight := (m : Int)-2*a
+  have sub := (w.inactive_bare_budget h4).1
+  have one (b : Bool) :
+      (m : Int)*u+(v-u)*(I.card : Int)+(t-a)*S ≤
+        weight*GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
+    let H := side (untrimmed good) b
+    let bonus (x : Fin n) : Int :=
+      if x ∈ I then (t-a)*(graphDegree H x : Int)+(v-u) else 0
+    have degree (x : Fin n) (hx : x ∈ I) :
+        into (bare G) P x ≤ (graphDegree H x : Int) := by
+      rw [into_card]
+      exact_mod_cast (Finset.card_le_card (s := P.filter ((bare G).Adj x))
+        (t := Finset.univ.filter (H.Adj x)) fun y hy => by
+          obtain ⟨hyP, edge⟩ := Finset.mem_filter.mp hy
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl edge, sub hx, hyP⟩)
+    have bonusBound : (t-a)*S+(v-u)*(I.card : Int) ≤ ∑ x ∈ P, bonus x := by
+      have sum : S ≤ ∑ x ∈ I, (graphDegree H x : Int) :=
+        Finset.sum_le_sum fun x hx => degree x hx
+      have scaled := Int.mul_le_mul_of_nonneg_left sum (by omega : 0 ≤ t-a)
+      unfold bonus
+      rw [← Finset.sum_filter]
+      have eq : P.filter (· ∈ I) = I := by
+        ext x
+        exact ⟨fun h => (Finset.mem_filter.mp h).2,
+          fun h => Finset.mem_filter.mpr ⟨sub h,h⟩⟩
+      rw [eq, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+      linarith only [scaled]
+    have capSide : ∀ T : Finset (Fin n), T ⊆ P → H.IsIndepSet T → T.card ≤ 14 := by
+      intro T inc ind
+      rw [← cap14]
+      exact side_cap (untrimmed good) b cap T inc ind
+    have sideBound := comparison_supporting_line_with_bonus
+      (b := F) (slope := a) (intercept := u)
+      size (side_triangleFree (untrimmed good) b) (fun {_ _} e => e.2) capSide closed bonus
+      (by
+        intro x _ hd hm
+        by_cases hx : x ∈ I
+        · simp only [bonus, hx, if_true]
+          linarith only [inactiveLine _ hd hm]
+        · simpa [bonus, hx] using mainLine _ hd hm)
+    change a*(2*GeneralAllowance.graphEdgeCount H)+(m : Int)*u+(∑ x ∈ P, bonus x) ≤
+      (m : Int)*GeneralAllowance.graphEdgeCount H at sideBound
+    change _ ≤ weight*GeneralAllowance.graphEdgeCount H
+    dsimp [weight]
+    linarith only [sideBound, bonusBound]
+  have left := one false
+  have right := one true
+  have price : widthScore G r = 3*W := by
+    rw [reduced_widthContact_identity stop ret]
+    unfold widthContactUpper
+    rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq]
+    dsimp [W,E,D,X,Ls,M]
+    ring
+  have width := reduced_terminal_width ret stop good w
+  unfold GeneralAllowance.TerminalWidth at width
+  have normalized : 2*(GeneralAllowance.graphEdgeCount (side (untrimmed good) false)+
+      GeneralAllowance.graphEdgeCount (side (untrimmed good) true))+p ≤ W := by omega
+  have scaled := Int.mul_le_mul_of_nonneg_left normalized weight0
+  change 4*((m : Int)*u+(v-u)*(I.card : Int))+4*(t-a)*S+weight*p ≤ weight*W
+  change _ ≤ weight*W at scaled
+  linarith only [scaled,left,right]
 
 end PaidDeletion
 

@@ -1392,3 +1392,12 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.coupled_prefix
 #print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.coupled_payment
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_40
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.Walk.liveDebt_erase_inactive
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_coupled_suffix_at_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_coupled_walk_at_floor
+#print axioms Erdos151.GeneralLower.PaidDeletion.terminal_coupled_comparison
+#print axioms Erdos151.GeneralLower.PaidDeletion.coupled_relaxed_endpoint
+#print axioms Erdos151.GeneralLower.PaidDeletion.coupled85_lines_valid
+#print axioms Erdos151.GeneralLower.PaidDeletion.coupledPotentialRow_correct
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_27_of_scan
