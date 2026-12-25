@@ -339,7 +339,7 @@ theorem comparisonEdgeFloor_at_67 {C m f : ℕ}
     simp
   have h := ComparisonFloors.restricted floor (fun i _ j _ k _ => tri i j k) bounded count
   have eq : Exterior41.cut (toOrderGraph F) (· ∈ S) = toOrderGraph F :=
-    Graph.ext (fun _ _ e => e.1) (fun _ _ e => ⟨e,supported e⟩)
+    Reduction.Graph.ext (fun _ _ e => e.1) (fun _ _ e => ⟨e,supported e⟩)
   rw [eq, twice_toOrderGraph_at_67, twice_eq_edges] at h
   unfold GeneralAllowance.graphEdgeCount at h
   omega

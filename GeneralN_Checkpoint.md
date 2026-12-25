@@ -3638,3 +3638,25 @@ imports at a sampled 3,611 MiB. Full project integration therefore
 remains unverified. This closes the conditional 27-high gate in the
 checked extraction, under the cap, witness, contact and comparison
 inputs in the signature above.
+
+### Full pinned integration rerun at 16 GiB
+
+The serial rerun used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`),
+`-j1 -M16384`, and a 16 GiB private-memory guard. The 8 GiB run had
+stopped rebuilding `GeneralLocal` at a sampled 8,520 MiB. The first
+16 GiB attempt exposed stale cached general declarations. Rebuilding
+the general import chain from source resolved the cache mismatch.
+Under the full imports, the order-67 comparison transfer needed
+`Reduction.Graph.ext` qualified to resolve a name collision. The
+statement and proof arguments are unchanged.
+
+| Actual module | Build time (s) | Peak private memory (MiB) | Exit |
+|---|---:|---:|---:|
+| GeneralHypothesisEquivalence67 | 101.2 | 11,836 | 0 |
+| General85HighCount27 | 25.1 | 11,118 | 0 |
+| GeneralImportSmoke | 26.3 | 11,137 | 0 |
+
+The smoke test audited all sixteen certificates, the literal
+arithmetic bridge and the final exclusion. The certificates use
+`propext` and `Quot.sound`. The bridge and exclusion also use
+`Classical.choice` (printed as `choice` in this run).
