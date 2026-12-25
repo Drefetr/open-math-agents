@@ -3820,3 +3820,65 @@ and `GeneralImportSmoke`. The largest sampled private-memory
 use was 11,887 MiB in the general bridge. The new exclusion and
 walk bound depend only on `propext`, `Classical.choice` and
 `Quot.sound`.
+
+### Order 85, 23-inactive certificate
+
+At least 24 inactive vertices are covered by the previous
+five-slack certificate. The new scan fixes 23 inactive vertices.
+Depth 23 uses global line `d+205` and inactive line `14d+97`.
+The independent replay for depths 16–32 gives relaxed margins
+2340, 1802, 1128, 785, 592, 120, -40, 8, 32, 116, 156, 358, 732,
+1086, 1528, 2010, 2112. It also checks the conservative margins
+of reused rows. Depths 23 and 28 need new main potential rows.
+
+The unique exception is depth 22 with `D=B=194`, gap and auxiliary
+excess zero, contact cap `Y=53`, relaxed width 1612, weights
+(60,56), and root potential 38736. The walk supplies `B ≤ E ≤ D`,
+so `E=D` at this row. The restored comparison bound forces
+`X=53` and net width slack at most 10. With no crossing marks,
+`inactive_exact_budget` gives `L=2(A+M)` and
+`S=283-A-2M-J`. The induced inactive marked graph inherits
+ambient marking triangles. `inactive_marked_gap` proves
+`M=0 ∨ 3≤M` and hence the stronger surviving bare-incidence
+bound when `L<6`.
+
+The exact integer check uses the minimum of the two terminal
+edge counts, bounded above by `floor((1612-L-p)/4)`. Each of
+the three inactive lines bounds this common count from below.
+With even payment, the feasible triples are exactly
+`(L,p,J)=(0,668,24)` and `(0,672,28)`.
+
+`leastSlack_coupled_suffix_with_residue` and
+`leastSlack_coupled_walk_with_residue` retain the residue of
+payment plus twice auxiliary excess modulo four. The last
+deletion has even selected excess on the two exceptional rows.
+The `EvenTerminal` table checks the strengthened base for
+weights (4,3) and retains the original five-slack transitions.
+The zero-gap root value 2607 exceeds both surviving values 2600
+and 2604 of `4p-3J`. The earlier walk theorems continue to use
+their original base via the residue-independent bound.
+
+The pinned Lean 4.33.1 source rebuild used `-j1 -M16384` with a
+16 GiB process guard. The general dependency chain and all
+17 numerical modules compiled, including the separately checked
+`Extra22` table. The first smoke invocation from the older build
+list preceded the new module. After building the new module and
+rebuilding the preceding gate modules, `GeneralImportSmoke`
+exited 0. The largest sampled private-memory use was 12,020 MiB
+in `GeneralHypothesisEquivalence67`. The final exclusion and
+smoke test took 25.8 and 26.1 seconds, with peaks of 11,177
+and 11,256 MiB respectively.
+
+The independent memoized replay agreed on all minima and
+computed the auxiliary base also by enumerating the permitted
+terminal slack, even excess, and bare contacts. All 2,376
+order-67 arithmetic cases replayed successfully. The audit uses
+only `propext`, `Classical.choice` and `Quot.sound` for the graph
+bridge and conclusion.
+
+`Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_23`
+takes the same graph hypotheses as `reduced85_high_count_24`,
+with `23 ≤ graphHighCount G` in place of 24, and concludes
+`False` without a numerical premise. The earlier conditional
+bound is retained with its original signature. The new result
+gives `graphHighCount G ≤ 22` under those hypotheses.
