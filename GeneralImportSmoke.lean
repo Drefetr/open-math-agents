@@ -15,6 +15,7 @@ import General85HighCount24
 import General85HighCount23
 import General85HighCount19
 import General85AllCounts
+import GeneralCap14Band
 import General85TerminalWitness
 
 /-! Import smoke test for the general layer after the parametric reduction,
@@ -1468,3 +1469,6 @@ example (L floor e0 e1 p : Int)
 #print axioms Order85EnergyEnvelope.allows_of_sample
 #print axioms Erdos151.GeneralLower.PaidDeletion.leastSlack_priced_walk
 #print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_excluded
+
+#print axioms Order85Numerics.Cap14Band.excess_mem
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced_cap14_band_excluded

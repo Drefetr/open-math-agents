@@ -463,7 +463,8 @@ private def cap13Extension : List (Nat × Nat × Nat) :=
 
 private def cap14At85 : List (Nat × Nat × Nat) :=
   [(554, 13, 382), (537, 11, 394), (520, 11, 380), (502, 9, 390), (483, 11, 350), (467, 9, 360), (450, 10, 334), (434, 9, 332), (417, 9, 318), (401, 8, 315), (386, 9, 292), (372, 7, 300), (356, 7, 286), (341, 7, 273), (327, 7, 261), (313, 7, 249)]
-private def cap13Floor (m : Nat) : Nat :=
+/-- Certified cap-13 comparison floor, lifted to all terminal orders. -/
+def cap13Floor (m : Nat) : Nat :=
   if m <= 67 then GeneralAllowance.strong13Table.getD m 0
   else (cap13Extension.getD (min (m-68) 8) (0,0,0)).1
 
@@ -510,7 +511,7 @@ private theorem cap13Extension_check :
       lineCheck (68+k) 13 (cap13Extension.getD k (0,0,0)) cap12Floor) = true := by
   decide +kernel
 
-private theorem cap13Floor_valid {N : Nat} (nine : Selection32.Nine34)
+theorem cap13Floor_valid {N : Nat} (nine : Selection32.Nine34)
     (ten : ComparisonFloors.Ten) (m : Nat) :
     GeneralAllowance.ComparisonEdgeFloor (N := N) 13 m (cap13Floor m) := by
   by_cases h : m ≤ 67
@@ -2729,7 +2730,7 @@ theorem reduced85_high_count_27_of_scan {G : SimpleGraph (Fin 85)} {r : Fin 85 �
   rwa [show 16+(k-16)=k by omega] at scan
 
 
-private theorem allowance_matches (k : Nat) (g : Int) :
+theorem allowance_matches (k : Nat) (g : Int) :
     Order85Numerics.allowance k g = GeneralAllowance.allowanceAt 14 27 k g := by
   induction k generalizing g with
   | zero => rfl
@@ -4240,5 +4241,6 @@ theorem exclude {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
 
 
 end AllCounts
+
 
 end Erdos151.GeneralLower.PaidDeletion

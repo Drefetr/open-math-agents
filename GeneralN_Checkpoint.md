@@ -4030,3 +4030,78 @@ was 12,194 MiB in the graph bridge and 3,038 MiB in the numerical
 modules. The final module and smoke test took 28.1 and 28.3 seconds.
 The final theorem uses only `propext`, `Classical.choice` and
 `Quot.sound`. All 2,376 order-67 arithmetic cases passed replay.
+
+### Cap 14, ambient orders 85–97
+
+The band certificate indexes its paid potential by terminal order
+`m = n-1-k`. The live capacity at suffix depth `j` is
+`m+1+j`, independent of the root ambient order. For the priced
+orders `54 ≤ m ≤ 68`, the longest root depth is `96-m` at
+ambient order 97. Thus the row length is one plus
+`381-(18+8*(96-m))+14*((96-m)-j)`. The 15 tables have
+177,380 entries, a largest gap of 615, and largest exact entry
+69,554. The packed slots use 18 bits.
+
+Orders 66–68 use the ordinary five-slack recurrence. Orders 54–65
+reuse the signed lines and excess prices of the order-85 proof
+at equal terminal order. The priced checker retains the actual
+energy-envelope restriction in the successor. The baseline at
+each order from 51 through 96 uses a signed supporting line. The
+generator searches integer slopes starting at -15 with twice the
+slope below the terminal order, and takes the minimum permitted
+intercept over degrees 0–14. The Lean bridge checks validity, not
+the optimization objective. The child floor is the existing
+strong cap-13 table, its 68–76 extension, and its lift of 486.
+
+The scan uses the actual cap-14 contact right-hand side
+`C(n) = (n+1)*(n-27)`, `Dmax = C(n)/18`, and
+`Y = (C(n)-18D)/28`. The upper width is `20n+2Y-D`.
+The ordinary allowance and the existing tie-break filter are
+evaluated at full gaps and auxiliary excesses. A graph-independent
+linear relaxation shows that eligibility implies
+`4z ≤ C(n)-14*(cost-20n)-32*(18+8k+g)`. This only trims the
+scan range and does not identify excesses modulo any integer.
+Unpriced terminal orders are ruled out by eligibility or the
+tie-break filter; the numerical scan uses no potential there.
+
+| Ambient order | Eligible T-true profiles | Minimum margin |
+|---:|---:|---:|
+| 85 | 24600 | 116 |
+| 86 | 20703 | 1052 |
+| 87 | 17102 | 1976 |
+| 88 | 13895 | 3064 |
+| 89 | 11302 | 4072 |
+| 90 | 8769 | 5004 |
+| 91 | 7102 | 5872 |
+| 92 | 5564 | 6816 |
+| 93 | 4390 | 7764 |
+| 94 | 3211 | 8916 |
+| 95 | 2173 | 9922 |
+| 96 | 1383 | 10918 |
+| 97 | 815 | 11833 |
+
+An independent memoized replay minimized over every admissible
+excess and charge and agreed with the packed-table generator
+on all 121,009 eligible profiles and all thirteen minima.
+
+`Erdos151.GeneralLower.PaidDeletion.reduced_cap14_band_excluded`
+is one theorem for `85 ≤ n ≤ 97` with `safeSetCap n = 14`,
+`Facts G (defaultParams n)`, `NoSigning G`, `Complete G`, retained
+links, contact sources, and the original `Nine34` and `Ten`
+comparison inputs. It has no high-count, inactive-count, or
+numerical premise. The graph adapter is in
+`GeneralCap14BandGraph`, and the order-85 theorem remains
+available with its original statement.
+
+Pinned Lean 4.33.1 compiled all 46 terminal-order modules and the
+certificate index, rebuilt the comparison support module, order-85
+regression and new graph adapter, and built `GeneralCap14Band`
+and `GeneralImportSmoke` through their actual import closure.
+Unchanged dependencies were reused from the earlier pinned builds.
+The priced modules peaked at 3,618 MiB of sampled private memory.
+The comparison support rebuild peaked at 12,125 MiB under the
+16 GiB graph build guard. The final theorem and smoke test took
+40.8 and 33.1 seconds, with peaks of 11,314 and 11,563 MiB.
+The axiom audit uses only `propext`, `Classical.choice` and
+`Quot.sound` for the band theorem. The independent order-67
+arithmetic replay passed all 2,376 cases.
