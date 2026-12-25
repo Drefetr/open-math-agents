@@ -589,6 +589,54 @@ theorem comparisonFloor14_68 (nine : Selection32.Nine34) (ten : ComparisonFloors
   intro d _ _
   exact cap13Floor_valid nine ten _
 
+/-- Remaining width slack after charging the exact saturated payment,
+the two order-68 floors, and the integral contact bound on pure excess. -/
+def saturated85Reserve (t d extra : Int) : Int :=
+  let e := t + 128 + 2*extra
+  let g := d-e
+  1700 + e + 2*((4988-18*d)/28) - 2*d -
+    (2004 + t - e - 2*GeneralAllowance.allowanceAt 14 27 16 g)
+
+set_option maxRecDepth 2048 in
+private theorem saturated85Reserve_scan :
+    (List.range 5).all (fun i => (List.range 9).all (fun j => (List.range 5).all (fun k =>
+      let t : Int := 18+(i : Int)
+      let d : Int := 146+(j : Int)
+      let e := t+128+2*(k : Int)
+      let g := d-e
+      let x := (4988-18*d)/28
+      let u := 1700+e+2*x-2*d
+      let reserve := saturated85Reserve t d k
+      decide (0 ≤ g → 0 ≤ reserve →
+        reserve ≤ 8 ∧ u-1468 ≤ 4*(420+x-g-reserve-431))))) = true := by
+  decide +kernel
+
+private theorem saturated85Reserve_bounds {t d extra : Int}
+    (tlo : 18 ≤ t) (thi : t ≤ 22)
+    (dlo : 146 ≤ d) (dhi : d ≤ 154) (elo : 0 ≤ extra) (ehi : extra ≤ 4)
+    (g0 : 0 ≤ d-(t+128+2*extra)) (ok : 0 ≤ saturated85Reserve t d extra) :
+    let e := t+128+2*extra
+    let x := (4988-18*d)/28
+    let u := 1700+e+2*x-2*d
+    saturated85Reserve t d extra ≤ 8 ∧
+      u-1468 ≤ 4*(420+x-(d-e)-saturated85Reserve t d extra-431) := by
+  let i := (t-18).toNat
+  let j := (d-146).toNat
+  let k := extra.toNat
+  have hi : i ∈ List.range 5 := List.mem_range.mpr (by dsimp [i]; omega)
+  have hj : j ∈ List.range 9 := List.mem_range.mpr (by dsimp [j]; omega)
+  have hk : k ∈ List.range 5 := List.mem_range.mpr (by dsimp [k]; omega)
+  have line := of_decide_eq_true
+    (List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp saturated85Reserve_scan i hi)
+      j hj) k hk)
+  have ht : 18+(i : Int) = t := by dsimp [i]; omega
+  have hd : 146+(j : Int) = d := by dsimp [j]; omega
+  have he : (k : Int) = extra := by dsimp [k]; omega
+  dsimp only at line ⊢
+  rw [ht, hd, he] at line
+  exact line g0 ok
+
+set_option maxRecDepth 2048 in
 /-- On the remaining depth-17 walk, retaining the preterminal energy
 in the payment gives a necessary inequality on the actual active debt. -/
 theorem saturated85_debt_budget {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
@@ -606,6 +654,9 @@ theorem saturated85_debt_budget {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
     supportSize G = 43 ∧
     18 ≤ energy G P ∧ energy G P ≤ 22 ∧
     146 ≤ graphDebt G (active G) ∧ graphDebt G (active G) ≤ 154 ∧
+    widthScore G r ≤ 3 * (1204 + p + payAt G P x) ∧
+    (431 : Int) ≤ (∑ v ∈ inactiveVertices G,
+      into (bare G) (P.erase x) v) ∧
     ∃ extra : Int, 0 ≤ extra ∧ extra ≤ 4 ∧
       exc (J G) = energy G P + 128 + 2 * extra := by
   have live := hx
@@ -667,12 +718,228 @@ theorem saturated85_debt_budget {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
   obtain ⟨extra, extra0, exactEnergy⟩ := w.walk.saturated_energy facts.free sat
   change 0 ≤ D - E at nonnegative
   change E = energy G P + 8 * (16 : Int) + 2 * extra at exactEnergy
-  refine ⟨necessary, by omega, minEnergy, by omega, ?_, ?_, extra, extra0, ?_, ?_⟩
-  · change 146 ≤ D
+  let T := energy G P
+  let M := graphCrossingMarks G (active G)
+  let S := graphWidthSlack G (active G)
+  have exactPay : 808 + T - E -
+      2 * GeneralAllowance.allowanceAt 14 27 16 (D-E) ≤ p + payAt G P x := by
+    norm_num [cap14] at paid
+    dsimp [T,E,D]
     omega
-  · change D ≤ 154
+  have exactPrice : widthScore G r = 3*(1700 + E + 2*X - 2*D + M - S) := by
+    rw [reduced_widthContact_identity stop ret]
+    unfold widthContactUpper
+    rw [graphMarkedExcess_eq_induced_add_crossing, graphInducedExcess_active_eq]
+    simp only [widthBase, capWidthCoeff, cap14]
+    change 3 * (20 * 85 + (E+M) + 2*X - 2*D) - 3*S = _
+    ring
+  have pure : X ≤ (4988-18*D)/28 :=
+    (Int.le_ediv_iff_mul_le (by decide)).mpr (by omega)
+  let A := GeneralAllowance.allowanceAt 14 27 16 (D-E)
+  let U := 1700 + E + 2*X - 2*D
+  let Y := (4988-18*D)/28
+  let V := 1700 + E + 2*Y - 2*D
+  let B := 808 + T - E - 2*A
+  let R := saturated85Reserve T D extra
+  have exactEnergy' : E = T + 128 + 2*extra := exactEnergy
+  have reserveEq : R = V - 1196 - B := by
+    dsimp only [R, saturated85Reserve]
+    rw [← exactEnergy']
+    dsimp [V, Y, B, A]
+    ring
+  have priceEq : widthScore G r = 3 * (U+M-S) := exactPrice
+  have payment : B ≤ p + payAt G P x := exactPay
+  have contactPrice : U ≤ V := by dsimp [U,V,Y]; omega
+  have terminalLo : 1196 + p + payAt G P x ≤ U+M-S := by omega
+  have cross := PaidDeletion.crossing_marks_le_initial_gap facts.free facts.safeCap
+  change M ≤ D-E at cross
+  have cover := graphCrossingMarks_le_widthSlack G (active G)
+  change M ≤ S at cover
+  have r0 : 0 ≤ R := by omega
+  have tlo : 18 ≤ T := minEnergy
+  have thi : T ≤ 22 := by dsimp [T]; omega
+  have dlo : 146 ≤ D := by omega
+  have dhi : D ≤ 154 := by omega
+  have ehi : extra ≤ 4 := by omega
+  obtain ⟨r8, cert⟩ := saturated85Reserve_bounds tlo thi dlo dhi extra0 ehi
+    (by rw [← exactEnergy']; exact nonnegative) r0
+  rw [← exactEnergy'] at cert
+  change V-1468 ≤ 4*(420+Y-(D-E)-R-431) at cert
+  have width8 : widthScore G r ≤ 3*(1204 + p + payAt G P x) := by omega
+  let I := inactiveVertices G
+  have card : I.card = 42 := by
+    have cardSum : supportSize G + I.card = 85 := inactiveVertices_card G
     omega
-  · omega
-  · exact exactEnergy
+  have initialBare := inactive_bare_degree_bound G
+  change (I.card : Int) * ((safeSetCap 85 : Int)-4) + X ≤
+    (∑ v ∈ I, (graphBareDegree G v : Int)) + S at initialBare
+  norm_num [card, cap14] at initialBare
+  have loss := (step.inactive_bare_budget facts.free).2
+  change 16 * (17 : Int) + 4*((∑ v ∈ I, (graphBareDegree G v : Int)) -
+    ∑ v ∈ I, into (bare G) (P.erase x) v) ≤ _ at loss
+  have remaining : (431 : Int) ≤ ∑ v ∈ I, into (bare G) (P.erase x) v := by
+    have ueq : U = V + 2*(X-Y) := by dsimp [U,V]; ring
+    have xy : X ≤ Y := pure
+    omega
+  exact ⟨necessary, by omega, tlo, thi, dlo, dhi, width8, remaining,
+    extra, extra0, ehi, exactEnergy⟩
+
+set_option maxRecDepth 2048 in
+private theorem comparison14_68_lines :
+    (List.range 15).all (fun d => decide
+      (5*(d : Int)+255 ≤ (d : Int)*d + cap13Floor (67-d) ∧
+        5*(d : Int)+255+3*((d : Int)-9) ≤ (d : Int)*d + cap13Floor (67-d))) = true := by
+  decide +kernel
+
+/-- Charge the steeper comparison line on the surviving inactive vertices. -/
+theorem comparison14_68_of_inactive_bare
+    {G : SimpleGraph (Fin 85)} {P : Finset (Fin 85)} {c}
+    (good : Erdos151.General.GoodColouring (restrict (Erdos151.General.markedGraph G) P) c)
+    (cap : graphCap G (safeSetCap 85)) (cap14 : safeSetCap 85 = 14)
+    (size : P.card = 68) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    (sub : inactiveVertices G ⊆ P)
+    (count : (inactiveVertices G).card = 42)
+    (bareSum : (431 : Int) ≤ ∑ v ∈ inactiveVertices G, into (bare G) P v)
+    (b : Bool) : 302 ≤ GeneralAllowance.graphEdgeCount (side (untrimmed good) b) := by
+  let F := side (untrimmed good) b
+  let I := inactiveVertices G
+  let bonus (v : Fin 85) : Int := if v ∈ I then 3*((graphDegree F v : Int)-9) else 0
+  have degree (v : Fin 85) (hv : v ∈ I) :
+      into (bare G) P v ≤ (graphDegree F v : Int) := by
+    rw [into_card]
+    exact_mod_cast (Finset.card_le_card (s := P.filter ((bare G).Adj v))
+      (t := Finset.univ.filter (F.Adj v)) fun y hy => by
+        obtain ⟨hyP, edge⟩ := Finset.mem_filter.mp hy
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl edge, sub hv, hyP⟩)
+  have weighted : (159 : Int) ≤ ∑ v ∈ P, bonus v := by
+    have degSum : (431 : Int) ≤ ∑ v ∈ I, (graphDegree F v : Int) :=
+      bareSum.trans (Finset.sum_le_sum fun v hv => degree v hv)
+    unfold bonus
+    rw [← Finset.sum_filter]
+    have eq : P.filter (· ∈ I) = I := by
+      ext v
+      exact ⟨fun h => (Finset.mem_filter.mp h).2,
+        fun h => Finset.mem_filter.mpr ⟨sub h,h⟩⟩
+    rw [eq, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    change I.card = 42 at count
+    rw [count]
+    omega
+  have floorCap : ∀ T : Finset (Fin 85), T ⊆ P → F.IsIndepSet T → T.card ≤ 14 := by
+    intro T inc ind
+    rw [← cap14]
+    exact side_cap (untrimmed good) b cap T inc ind
+  have bound := comparison_supporting_line_with_bonus
+    (b := fun d => cap13Floor (67-d)) (slope := 5) (intercept := 255)
+    size (side_triangleFree (untrimmed good) b) (fun {_ _} e => e.2) floorCap
+    (fun d _ _ => by
+      rw [show 68-d-1 = 67-d by omega]
+      exact cap13Floor_valid nine ten _) bonus
+    (by
+      intro v _ dcap _
+      change graphDegree F v ≤ 14 at dcap
+      have line := of_decide_eq_true
+        (List.all_eq_true.mp comparison14_68_lines (graphDegree F v) (List.mem_range.mpr (by omega)))
+      by_cases hi : v ∈ I
+      · simpa [bonus, hi] using line.2
+      · simpa [bonus, hi] using line.1)
+  change 5 * (2 * GeneralAllowance.graphEdgeCount F) + (68 : Int) * 255 +
+      (∑ v ∈ P, bonus v) ≤ 68 * GeneralAllowance.graphEdgeCount F at bound
+  change 302 ≤ GeneralAllowance.graphEdgeCount F
+  norm_num at bound
+  omega
+
+/-- No saturated depth-17 terminal least-slack walk survives the
+inactive-row comparison bound at order 85. -/
+theorem saturated85_excluded {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (small : supportSize G ≤ 43)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten)
+    {P : Finset (Fin 85)} {p a x}
+    (w : LeastSlackWalk G 16 P p a) (hx : Live G P x)
+    (least : ∀ y ∈ liveSet G P, slackAt G P x ≤ slackAt G P y)
+    {c : Fin 85 → Fin 85 → Bool} (good : Erdos151.General.GoodColouring
+      (restrict (Erdos151.General.markedGraph G) (P.erase x)) c) : False := by
+  obtain ⟨_, support, _, _, _, _, price, bareSum, _⟩ :=
+    saturated85_debt_budget facts cap14 small stop done ret src nine ten w hx least good
+  have step := (w.step hx least).walk
+  have size : (P.erase x).card = 68 := by
+    have := (accounting step).1
+    omega
+  have count : (inactiveVertices G).card = 42 := by
+    have := inactiveVertices_card G
+    omega
+  have edges := comparison14_68_of_inactive_bare good facts.safeCap cap14 size nine ten
+    (step.inactive_bare_budget facts.free).1 count bareSum
+  have left := edges false
+  have right := edges true
+  have width := reduced_terminal_width ret stop good step
+  unfold GeneralAllowance.TerminalWidth at width
+  omega
+
+/-- The order-85 high-count band includes 42 highs once the
+depth-17 comparison graphs use the surviving inactive bare degrees. -/
+theorem reduced85_high_count_42 {G : SimpleGraph (Fin 85)} {r : Fin 85 → Nat}
+    {L : Links G r} (facts : Facts G (defaultParams 85))
+    (cap14 : safeSetCap 85 = 14) (high : 42 ≤ graphHighCount G)
+    (stop : NoSigning G) (done : Complete G) (ret : Retained L)
+    (src : ContactSources 85 G r) (nine : Selection32.Nine34) (ten : ComparisonFloors.Ten) :
+    False := by
+  have top := facts.top
+  have small : supportSize G ≤ 43 := by omega
+  have cap8 : 8 ≤ safeSetCap 85 := by omega
+  have cap18 : safeSetCap 85 ≤ 18 := by omega
+  obtain ⟨k,P,p,a,b,w,⟨c,good⟩,order,lo,hi,debt,paid⟩ :=
+    leastSlack_paid_walk_at_floor facts.free facts.safeCap cap8 (qFloor := 27) (β := 18)
+      (by decide) facts.floor (localDegreePrice_of_defaultFacts facts cap18)
+      facts.individual facts.bad
+  by_cases hk : k ≤ 15
+  · have card := (accounting w.walk).1
+    have size : P.card = 84-k := by omega
+    have flo := cap14At85_floor (N := 85) nine ten hk
+    rw [← cap14] at flo
+    have edges (s : Bool) : (cap14FloorAt85 k : Int) ≤
+        GeneralAllowance.graphEdgeCount (side (untrimmed good) s) := by
+      unfold GeneralAllowance.graphEdgeCount
+      exact_mod_cast flo _ _ size (side_triangleFree (untrimmed good) s)
+        (fun {_ _} e => e.2) (side_cap (untrimmed good) s facts.safeCap)
+    have left := edges false
+    have right := edges true
+    have width := reduced_terminal_width ret stop good w.walk
+    unfold GeneralAllowance.TerminalWidth at width
+    let D := graphDebt G (active G)
+    let E := exc (J G)
+    let X := ∑ v : Fin 85, graphPureExcess G (active G) v
+    let B : Int := 18+8*(k : Int)
+    have price := reduced_endpoint_price_induced stop ret
+    rw [graphInducedExcess_active_eq] at price
+    have upper : widthScore G r ≤ 3*(1700+E+2*X-2*D) := by
+      simpa [GeneralAllowance.EndpointPrice, widthBase, capWidthCoeff, cap14, E, X, D] using price
+    have contact := contact_inputs_inequality (by decide : 67 ≤ 85) facts.free done ret src
+    change _ + (contactCoeffD 85 : Int) * D ≤ _ at contact
+    have control : 28*X+18*D ≤ 4988 := by
+      simpa [X, D, contactCoeffX, contactCoeffD, contactRhs, cap14] using contact
+    have quot : D+2*X ≤ (4988-4*B)/14 := (Int.le_ediv_iff_mul_le (by decide)).mpr (by
+      dsimp [B,D]
+      dsimp [D] at control
+      omega)
+    have energy := initial_energy_le_debt facts.free facts.safeCap
+    have allow := GeneralAllowance.allowanceAt_le_envelope 14 27 (by decide) k (D-b) (by
+      dsimp [D]
+      omega)
+    have numeric := of_decide_eq_true
+      (List.all_eq_true.mp cap14At85_budget_check k (List.mem_range.mpr (by omega)))
+    rw [cap14] at paid
+    norm_num at paid
+    change (1700 : Int) + (4988-4*B)/14 <
+      4*(cap14FloorAt85 k : Int) + 40*((k : Int)+1) + 2*B -
+        2*GeneralAllowance.allowanceEnvelope 14 27 k at numeric
+    dsimp [D,E,B] at *
+    omega
+  · have eq : k = 16 := by omega
+    subst k
+    cases w with
+    | step prev live least =>
+        exact saturated85_excluded facts cap14 small stop done ret src nine ten prev live least good
 
 end Erdos151.GeneralLower.PaidDeletion

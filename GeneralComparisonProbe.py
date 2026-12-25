@@ -114,6 +114,39 @@ def band85():
     return cap13_extension, rows, margins
 
 
+def saturated85_certificate():
+    """Replay the integral reserve and the mixed comparison lines."""
+    for degree in range(15):
+        charge = degree**2 + SEEDS[13][67 - degree]
+        assert charge >= 5 * degree + 255
+        assert charge >= 5 * degree + 255 + 3 * (degree - 9)
+
+    reserves = []
+    margins = []
+    for terminal_energy in range(18, 23):
+        for debt in range(146, 155):
+            for extra in range(5):
+                energy = terminal_energy + 128 + 2 * extra
+                gap = debt - energy
+                if gap < 0:
+                    continue
+                pure_upper = (4988 - 18 * debt) // 28
+                width = 1700 + energy + 2 * pure_upper - 2 * debt
+                payment = 808 + terminal_energy - energy - 2 * allowance(14, 27, 16, gap)
+                reserve = width - 1196 - payment
+                if reserve < 0:
+                    continue
+                scaled_bare_margin = 4 * (420 + pure_upper - gap - reserve - 431) - (width - 1468)
+                reserves.append(reserve)
+                margins.append(scaled_bare_margin)
+
+    assert len(margins) == 33
+    assert max(reserves) == 8
+    assert min(margins) == 2
+    assert (68 * 255 + 3 * (431 - 42 * 9) + 57) // 58 == 302
+    return len(margins), max(reserves), min(margins)
+
+
 def main():
     closed_floors = [degree**2 + SEEDS[13][min(67, 72 - degree)] for degree in range(15)]
     assert supporting_line(73, closed_floors) == (372, 7, 300)
@@ -127,6 +160,8 @@ def main():
               comparison_floor(cap, order, True))
     _, _, margins = band85()
     print("Order-85 cap-14 budget margins, by depth index k=0..15:", margins)
+    print("Saturated order-85 rows, maximum reserve, minimum scaled bare margin:",
+          saturated85_certificate())
     print("Aggregate probes: U/3, guaranteed comparison plus payment, strict margin, slack needed")
     for profile in [(67, 13, 11, 98, 130, 20), (67, 13, 11, 102, 105, 30),
                     (75, 14, 11, 98, 130, 20)]:

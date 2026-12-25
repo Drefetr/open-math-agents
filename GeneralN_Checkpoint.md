@@ -3246,3 +3246,65 @@ Lean executable, `-j1 -M3072`, and an external guard of 4 GiB or
 75 seconds per process. All three were stopped by that guard
 before producing build diagnostics. The full import closure
 therefore remains unverified.
+
+## Closing the conditional 42-high order-85 band
+
+The remaining depth-17 case uses the surviving bare degrees of
+the 42 inactive vertices. All the original graph hypotheses for
+the order-85 band are unchanged.
+
+- `PaidDeletion.Walk.inactive_bare_budget` proves that every
+  inactive vertex survives. It charges each lost inactive bare
+  incidence once against four units of payment after reserving
+  16 units per deletion. The labels are those of the ambient host.
+- `PaidDeletion.inactive_bare_degree_bound` gives an initial
+  inactive bare sum of at least `420 + X - widthSlack`.
+  `PaidDeletion.crossing_marks_le_initial_gap` bounds crossing
+  marked incidences by `D - E` from the sum of active slack.
+- `saturated85Reserve_scan` uses the previously verified saturated
+  region, with T in 18..22, D in 146..154 and total selected excess
+  in 0..4, and retains the exact saturated payment. The scan uses
+  E = T + 128 + 2 * totalSelectedExcess and the integral contact
+  bound X <= (4988 - 18*D)/28. There are 225 checked rows,
+  including odd T. An independent replay found 33 rows with
+  nonnegative debt gap and reserve, maximum reserve 8, and minimum
+  slack 2 in the scaled bare-budget inequality.
+- `saturated85_debt_budget` now also proves at least 431 surviving
+  inactive bare incidences and bounds the width score by
+  `3 * (1204 + p)`, with p the full terminal walk payment.
+  The calculation keeps the net width slack
+  `widthSlack - crossingMarks` and the integer pure-excess bound.
+- `PaidDeletion.comparison_supporting_line_with_bonus` sums the
+  deficiency charge with a vertex-dependent correction. The
+  ordinary uniform supporting-line theorem is recovered with a
+  zero correction. `comparison14_68_of_inactive_bare` verifies both
+  lines for degrees 0..14 using the existing cap-13 table. Every
+  surviving ambient bare edge is present on both comparison sides.
+  The 42 inactive rows contribute at least 159 to the summed
+  correction, so each side satisfies `58 * e >= 17499` and has at
+  least 302 unordered edges.
+- `saturated85_excluded` applies the reduced terminal-width lower
+  bound `3 * (1208 + p)` to the same walk. The width upper and
+  lower bounds differ by 12. `reduced85_high_count_42` covers all
+  depths, using the prior budgets for k <= 15 and the inactive-row
+  comparison at k = 16.
+
+The new exclusion is conditional on cap 14 at order 85, the default
+witness facts, no signing, completion, retained links, contact sources,
+and the existing Nine34 and Ten comparison inputs. Lower high counts
+and the input construction remain open. No new Ramsey seed is used.
+
+The pinned narrow extraction passed. The smoke audit entries for
+the new graph lemmas and `reduced85_high_count_42` were also run
+there and reported only `propext`, `Classical.choice`, and
+`Quot.sound`. The Python probe independently replayed the 225-row
+certificate and both degree lines. The existing 2,376 order-67
+cases passed a separate replay. No executable `sorry`, `admit` or
+`native_decide` was added, and no legacy order-67 source changed.
+
+Actual serial builds of `GeneralLower`,
+`GeneralHypothesisEquivalence67` and `GeneralImportSmoke` used
+the pinned toolchain with `-j1 -M3072`. A 3.5 GiB external
+private-memory guard stopped all three before build diagnostics,
+with sampled private use of 3.62, 3.70 and 3.52 GiB respectively.
+Full integration remains unverified.

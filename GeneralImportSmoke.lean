@@ -1376,3 +1376,11 @@ example (L floor e0 e1 p : Int)
 #print axioms Erdos151.GeneralLower.PaidDeletion.LeastSlackWalk.saturated_final_payment
 #print axioms Erdos151.GeneralLower.PaidDeletion.comparisonFloor14_68
 #print axioms Erdos151.GeneralLower.PaidDeletion.saturated85_debt_budget
+
+#print axioms Erdos151.GeneralLower.PaidDeletion.crossing_marks_le_initial_gap
+#print axioms Erdos151.GeneralLower.PaidDeletion.Walk.inactive_bare_budget
+#print axioms Erdos151.GeneralLower.PaidDeletion.inactive_bare_degree_bound
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparison_supporting_line_with_bonus
+#print axioms Erdos151.GeneralLower.PaidDeletion.comparison14_68_of_inactive_bare
+#print axioms Erdos151.GeneralLower.PaidDeletion.saturated85_excluded
+#print axioms Erdos151.GeneralLower.PaidDeletion.reduced85_high_count_42

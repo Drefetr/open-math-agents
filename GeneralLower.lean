@@ -1594,14 +1594,18 @@ theorem comparisonEdgeFloor_lift_order {C m t f : ℕ} (le : t ≤ m)
 /-- Summing the closed-neighbourhood charges converts the neighbour
 degree sums to the second moment of the degrees. A supporting line for
 the resulting per-degree terms gives a linear inequality for the edge count. -/
-theorem comparison_supporting_line {C m : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
+theorem comparison_supporting_line_with_bonus {C m : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
     {S : Finset (Fin n)} {G : SimpleGraph (Fin n)} (size : S.card = m) (tf : G.CliqueFree 3)
     (supported : ∀ ⦃x y⦄, G.Adj x y → x ∈ S ∧ y ∈ S)
     (cap : ∀ T : Finset (Fin n), T ⊆ S → G.IsIndepSet (T : Set (Fin n)) → T.card ≤ C)
     (closed : ∀ d, d ≤ C → d < m →
       ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d))
-    (line : ∀ d, d ≤ C → d < m → slope * (d : ℤ) + intercept ≤ (d : ℤ)*d + b d) :
-    slope * (2 * graphEdgeCount G) + (m : ℤ) * intercept ≤ (m : ℤ) * graphEdgeCount G := by
+    (bonus : Fin n → ℤ)
+    (line : ∀ x ∈ S, graphDegree G x ≤ C → graphDegree G x < m →
+      slope * (graphDegree G x : ℤ) + intercept + bonus x ≤
+        (graphDegree G x : ℤ)*graphDegree G x + b (graphDegree G x)) :
+    slope * (2 * graphEdgeCount G) + (m : ℤ) * intercept + (∑ x ∈ S, bonus x) ≤
+      (m : ℤ) * graphEdgeCount G := by
   let d (x : Fin n) : ℤ := graphDegree G x
   let f (x : Fin n) : ℤ := b (graphDegree G x)
   have nneigh (x : Fin n) : ((S.filter (G.Adj x)).card : ℤ) = d x := by
@@ -1625,13 +1629,24 @@ theorem comparison_supporting_line {C m : ℕ} {b : ℕ → ℕ} {slope intercep
   have charges : (∑ x ∈ S, ((∑ y ∈ S.filter (G.Adj x), d y) + f x)) ≤
       ∑ _ ∈ S, graphEdgeCount G :=
     Finset.sum_le_sum fun x hx => (one x hx).2.2
-  have lines : (∑ x ∈ S, (slope * d x + intercept)) ≤
+  have lines : (∑ x ∈ S, (slope * d x + intercept + bonus x)) ≤
       ∑ x ∈ S, (d x * d x + f x) :=
-    Finset.sum_le_sum fun x hx => line _ (one x hx).1 (one x hx).2.1
+    Finset.sum_le_sum fun x hx => line x hx (one x hx).1 (one x hx).2.1
   simp only [Finset.sum_add_distrib, square, Finset.sum_const, nsmul_eq_mul, size] at charges
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, sum_degree, Finset.sum_const,
     nsmul_eq_mul, size] at lines
   omega
+
+theorem comparison_supporting_line {C m : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
+    {S : Finset (Fin n)} {G : SimpleGraph (Fin n)} (size : S.card = m) (tf : G.CliqueFree 3)
+    (supported : ∀ ⦃x y⦄, G.Adj x y → x ∈ S ∧ y ∈ S)
+    (cap : ∀ T : Finset (Fin n), T ⊆ S → G.IsIndepSet (T : Set (Fin n)) → T.card ≤ C)
+    (closed : ∀ d, d ≤ C → d < m →
+      ComparisonEdgeFloor (N := n) (C-1) (m-d-1) (b d))
+    (line : ∀ d, d ≤ C → d < m → slope * (d : ℤ) + intercept ≤ (d : ℤ)*d + b d) :
+    slope * (2 * graphEdgeCount G) + (m : ℤ) * intercept ≤ (m : ℤ) * graphEdgeCount G := by
+  simpa using comparison_supporting_line_with_bonus size tf supported cap closed (fun _ => 0)
+    (fun x _ hc hm => by simpa using line (graphDegree G x) hc hm)
 
 theorem comparisonEdgeFloor_supportingLine {C m f : ℕ} {b : ℕ → ℕ} {slope intercept : ℤ}
     (closed : ∀ d, d ≤ C → d < m →
@@ -3072,6 +3087,137 @@ theorem PaidDeletion.initial_energy_le_debt {n : ℕ} {G : SimpleGraph (Fin n)}
     Finset.sum_nonneg fun v _ => slack_nonneg h4 cap v
   rw [slack_sum, energy_root, liveDebt_root] at h
   omega
+
+/-- At the root, every ambient crossing mark uses one unit of the
+difference between active debt and induced energy. -/
+theorem PaidDeletion.crossing_marks_le_initial_gap {n : ℕ}
+    {G : SimpleGraph (Fin n)} (h4 : G.CliqueFree 4)
+    (cap : graphCap G (safeSetCap n)) :
+    graphCrossingMarks G (active G) ≤ graphDebt G (active G) - exc (J G) := by
+  rw [← PaidDeletion.liveDebt_root, ← PaidDeletion.energy_root, ← PaidDeletion.slack_sum]
+  have root : liveSet G Finset.univ = graphSupport (active G) := by
+    ext x
+    simp [graphSupport, PaidDeletion.liveSet_univ]
+  rw [root, graphSupport, Finset.sum_filter]
+  unfold graphCrossingMarks
+  apply Finset.sum_le_sum
+  intro x _
+  by_cases hx : active G x
+  · simp only [hx, if_true]
+    have deg := degree_partition G x
+    have bound := graphDegree_le_of_cap h4 cap x
+    have marked := graphMarkedDegree_eq_induced_add_crossing G (active G) x
+    unfold PaidDeletion.slackAt
+    rw [root, PaidDeletion.into_card, PaidDeletion.into_card]
+    have induced : ((graphSupport (active G)).filter ((Erdos151.General.markedGraph G).Adj x)).card =
+        graphInducedMarkedDegree G (active G) x := by
+      unfold graphInducedMarkedDegree gcount graphSupport
+      congr 1
+      ext y
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact and_comm
+    rw [induced]
+    change (graphCrossingMarkedAt G (active G) x : Int) ≤
+      (safeSetCap n : Int) - (graphDegree (PaidDeletion.bare G) x : Int) -
+        (graphInducedMarkedDegree G (active G) x : Int)
+    change (graphDegree (Erdos151.General.markedGraph G) x : Nat) = _ at marked
+    omega
+  · simp [hx]
+
+namespace PaidDeletion
+
+noncomputable def inactiveVertices {n : Nat} (G : SimpleGraph (Fin n)) : Finset (Fin n) :=
+  graphSupport (fun v => ¬ active G v)
+
+theorem inactiveVertices_card {n : Nat} (G : SimpleGraph (Fin n)) :
+    supportSize G + (inactiveVertices G).card = n := by
+  classical
+  have sum := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset (Fin n))) (p := active G)
+  have complement : (Finset.univ.filter fun v => ¬ active G v) = inactiveVertices G := by
+    ext v
+    simp [inactiveVertices, graphSupport]
+  rw [complement] at sum
+  simpa [supportSize, gcount, graphSupport] using sum
+
+/-- Inactive vertices survive, and each bare incidence they lose is
+charged to the bare part of the paid deletion. -/
+theorem Walk.inactive_bare_budget {n j : ℕ} {G : SimpleGraph (Fin n)}
+    {P : Finset (Fin n)} {p a} (w : Walk G j P p a) (h4 : G.CliqueFree 4) :
+    inactiveVertices G ⊆ P ∧
+      16*(j : Int) + 4*((∑ v ∈ inactiveVertices G, (graphBareDegree G v : Int)) -
+        (∑ v ∈ inactiveVertices G, into (bare G) P v)) ≤ p := by
+  let I := inactiveVertices G
+  induction w with
+  | root =>
+      refine ⟨Finset.subset_univ _, ?_⟩
+      have eq (v : Fin n) : into (bare G) Finset.univ v = (graphBareDegree G v : Int) := by
+        rw [into_card]
+        rfl
+      simp [eq]
+  | @step j P p a x _ hx ih =>
+      have act : active G x := by
+        obtain ⟨Q, wQ, _, hit⟩ := hx
+        exact ⟨Q, wQ, hit⟩
+      have off : x ∉ I := by
+        simpa only [I, inactiveVertices, graphSupport, Finset.mem_filter, Finset.mem_univ,
+          true_and, not_not] using act
+      have sub : I ⊆ P.erase x := by
+        intro v hv
+        exact Finset.mem_erase.mpr ⟨fun eq => off (eq ▸ hv), ih.1 hv⟩
+      have rows (v : Fin n) : into (bare G) P v = into (bare G) (P.erase x) v +
+          incidence (bare G) x v := by
+        unfold into
+        have sym : incidence (bare G) v x = incidence (bare G) x v := by
+          simp only [incidence, (bare G).adj_comm v x]
+        rw [← sym]
+        exact (Finset.sum_erase_add P _ hx.mem).symm
+      have loss : (∑ v ∈ I, into (bare G) P v) =
+          (∑ v ∈ I, into (bare G) (P.erase x) v) + into (bare G) I x := by
+        unfold into at *
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun v _ => rows v
+      have charge := into_mono (bare G) ih.1 x
+      have degree := live_degree h4 hx
+      have live : 8 ≤ into (markedGraph G) (liveSet G P) x := by
+        rw [into_card]
+        exact_mod_cast degree
+      refine ⟨sub, ?_⟩
+      have prev := ih.2
+      change _ + 4*((∑ v ∈ I, (graphBareDegree G v : Int)) -
+        (∑ v ∈ I, into (bare G) P v)) ≤ _ at prev
+      change 16*((j+1 : Nat) : Int) + 4*((∑ v ∈ I, (graphBareDegree G v : Int)) -
+        (∑ v ∈ I, into (bare G) (P.erase x) v)) ≤ p + payAt G P x
+      unfold payAt
+      dsimp only [I] at prev loss ⊢
+      omega
+
+/-- Initial inactive bare degree follows from the exact width slack
+and the pure excess above the inactive degree threshold. -/
+theorem inactive_bare_degree_bound {n : ℕ} (G : SimpleGraph (Fin n)) :
+    ((inactiveVertices G).card : Int) * ((safeSetCap n : Int)-4) +
+      (∑ v : Fin n, graphPureExcess G (active G) v) ≤
+      (∑ v ∈ inactiveVertices G, (graphBareDegree G v : Int)) +
+        graphWidthSlack G (active G) := by
+  unfold inactiveVertices graphSupport graphWidthSlack
+  rw [← nsmul_eq_mul, ← Finset.sum_const]
+  simp only [Finset.sum_filter, ← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro v _
+  by_cases h : active G v
+  · simp [h, graphPureExcess]
+  · simp only [h, not_false_eq_true, if_true, if_false, graphPureExcess]
+    have deg := degree_partition G v
+    change graphDegree G v = graphBareDegree G v + graphMarkedDegree G v at deg
+    by_cases hi : (graphDegree G v : Int) ≤ (safeSetCap n : Int)-4
+    · rw [max_eq_left (by omega : (graphDegree G v : Int) - ((safeSetCap n : Int)-4) ≤ 0),
+        max_eq_right (by omega : 0 ≤ (safeSetCap n : Int)-4 - graphDegree G v)]
+      omega
+    · rw [max_eq_right (by omega : 0 ≤ (graphDegree G v : Int) - ((safeSetCap n : Int)-4)),
+        max_eq_left (by omega : (safeSetCap n : Int)-4 - graphDegree G v ≤ 0)]
+      omega
+
+end PaidDeletion
 
 /-- The contact estimate, induced-width price and two-unit allowance
 bound reduce the endpoint test to a single integer budget per depth.
