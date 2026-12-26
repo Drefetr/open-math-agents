@@ -1,0 +1,167 @@
+"""Rebuild cap 21 and independently replay the integer and kernel certificates."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "lean"
+GENERATED = ROOT / "generated"
+BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
+sys.path.insert(0, str(BASE))
+
+PRIOR = "Comparison20 Host162 Terminal162 Bid162 Generator162 Limit20 Dual20 Profiles20".split()
+CORE = """Comparison21 Host179 Peak179 Terminal179 Bid179 TrialInterface Route179 Refinement20
+HostPrice21 Suffix179 TerminalPrice21 CutPrice21 GroupPrice21 Crossing179
+Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21 Rows179 Blocks179 Axes179
+Threshold179 Sheet179""".split()
+END = ["Endpoint179", "Minimum21"]
+DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
+SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
+REPORTS = {
+    "Endpoint179": {"checked179", "covered179", "no_cap21_179", "no_cap21_of_179_le",
+                    "twenty_two", "safe22"},
+    "Minimum21": {"minimum21"},
+    "Profiles21": {f"impossible{n}" for n in range(173, 179)},
+    "All179": {"covered179"},
+    "TrialInterface": {"route", "reduce", "graph_parity", "ready"},
+    "Refinement20": {"original160", "original161", "refined160", "refined161",
+                     "stillBlocked160", "stillBlocked161", "excluded_supports"},
+    "TrialBudget": {"cut", "violations20", "violations21"},
+    "Paired20": {"all_cuts", "paired160", "paired161", "paired_block160", "paired_block161"},
+    "Paired21": {"all_cuts"} | {f"{tag}{n}" for n in range(173, 179)
+                                for tag in ("paired", "paired_block")},
+}
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(*cmd, cwd=ROOT):
+    p = subprocess.run(cmd, text=True, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if p.returncode:
+        print(p.stdout, flush=True)
+        p.check_returncode()
+    return p.stdout
+
+
+def inventory(directory):
+    return "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n"
+                   for f in sorted(directory.iterdir()) if f.is_file())
+
+
+def inputs():
+    columns = sorted(f.stem for f in GENERATED.glob("Col179*.lean"))
+    modules = {"Inputs179", "Values179", "Select179", "All179", *DIRECTIONS, *SUPPORTS, *columns}
+    if len(columns) != 30 or modules != {f.stem for f in GENERATED.glob("*.lean")}:
+        raise ValueError("Incomplete generated module list")
+    if set(CORE + END) != {f.stem for f in SOURCE.glob("*.lean")}:
+        raise ValueError("Handwritten source inventory differs from the build list")
+    return columns
+
+
+def arithmetic():
+    from comparison import certificate, pure_threshold
+    from cert import Z, bill
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    tables = re.findall("0x([A-F0-9]+)", (SOURCE / "Comparison21.lean").read_text())
+    assert tables == ["".join(f"{certificate(20, m)[i]:03X}" for m in reversed(range(160)))
+                      for i in (0, 2, 3)]
+    assert pure_threshold(20) == 160 and pure_threshold(21) == 173
+    assert min(Z(21, 173, d) for d in range(22)) == 1
+    assert min(Z(21, 179, d) for d in range(22)) > 0
+    for d in range(22):
+        for b in range(d + 1):
+            closed = 42 if d == 21 else max(966 - 44*d + max(0, d-b-6),
+                152-2*b if d == 19 else 234-5*b if d == 18 else 816-30*d-8*b if d <= 17 else 0)
+            assert bill(21, d, b) == closed
+    print(run(sys.executable, "-B", "replay.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "check_profiles.py"), end="", flush=True)
+    expected = (ROOT / "Certificates.sha256").read_text()
+    assert inventory(GENERATED) == expected
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "generated"
+        print(run("node", "generate.js", out), end="", flush=True)
+        assert inventory(out) == expected
+        r = json.loads((out / "replay.json").read_text())
+        assert (r["count"], r["pairs"], r["scores"]) == (476560, 12880, 24781120)
+        assert len(r["directions"]) == 52
+        assert r["worst"] == dict(s=80, k=37, m=-23, direction=21, margin="29392")
+    print("Verified both arithmetic replays, comparison tables and all generated files.", flush=True)
+
+
+def audit(name, src, log):
+    if re.search(r"\b(?:sorry|admit|axiom|native_decide|implemented_by)\b", src):
+        raise ValueError(f"Unsupported declaration in {name}")
+    reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
+    if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
+        raise ValueError(f"Unclean log for {name}\n{log}")
+    if not reports and not (name.startswith("Col179") or name in {"Values179", "Bid179", "Threshold179", "Bid162"}):
+        raise ValueError(f"Missing axiom inspection in {name}")
+    required = REPORTS.get(name)
+    if required and {t.split(".")[-1] for t, _ in reports} != required:
+        raise ValueError(f"Incomplete axiom inspection in {name}")
+    for theorem, axioms in reports:
+        if not {a.strip() for a in axioms.split(",") if a.strip()} <= ALLOWED:
+            raise ValueError(f"Unexpected axioms in {theorem}: {axioms}")
+
+
+def build(out, jobs, deps, cap19, columns, replay):
+    if "version 4.33.1," not in run("lean", "--version"):
+        raise RuntimeError("Use Lean 4.33.1")
+    if cap19 is None:
+        # Reconstruct the imported modules using the adjacent project's build.
+        run(sys.executable, "-B", "-c",
+            "from pathlib import Path; import verify,sys; "
+            "verify.build(Path(sys.argv[1]), Path(sys.argv[2]), bool(int(sys.argv[3])), False, 1)",
+            out, deps, str(int(replay)), cwd=BASE)
+        cap19 = out
+    search = [out, cap19, deps] + [Path(p).resolve() for p in os.getenv("LEAN_PATH", "").split(os.pathsep) if p]
+    os.environ["LEAN_PATH"] = os.pathsep.join(map(str, search))
+
+    def one(name):
+        folder = SOURCE if name in CORE + END else GENERATED
+        if name in PRIOR:
+            folder = ROOT.parent / "Cap20Research/lean"
+        src = name + ".lean"
+        log = run("lean", "-j1", "-s131072", "-o", out / (name + ".olean"), src, cwd=folder)
+        audit(name, (folder / src).read_text(), log)
+        if replay:
+            check = run("leanchecker", "-v", name, cwd=SOURCE)
+            if "replaying " + name not in check.splitlines():
+                raise ValueError(f"Missing replay of {name}")
+            log += check
+        print(name, log.strip(), flush=True)
+
+    for module in PRIOR:
+        one(module)
+    groups = [[m] for m in CORE]
+    groups += [columns + ["Values179"], ["Inputs179"], DIRECTIONS + SUPPORTS,
+               ["Select179"], ["All179"], ["Endpoint179"], ["Minimum21"]]
+    with ThreadPoolExecutor(jobs) as pool:
+        for group in groups:
+            list(pool.map(one, group))
+    print(f"Passed {sum(map(len, groups))} cap-21 modules, leanchecker={replay}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deps", type=Path, help="Lean134 project/build directory")
+    parser.add_argument("--cap19", type=Path, help="reuse previously built AdaptiveClosure oleans")
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--replay", action="store_true", help="also run leanchecker on every module")
+    parser.add_argument("--arithmetic-only", action="store_true")
+    args = parser.parse_args()
+    cols = inputs()
+    if not args.arithmetic_only and not args.deps:
+        parser.error("supply --deps or --arithmetic-only")
+    arithmetic()
+    if not args.arithmetic_only:
+        with tempfile.TemporaryDirectory(prefix="cap21-") as tmp:
+            build(Path(tmp).resolve(), args.jobs, args.deps.resolve(),
+                  args.cap19.resolve() if args.cap19 else None, cols, args.replay)

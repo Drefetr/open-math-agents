@@ -23,7 +23,11 @@ INT = np.int64
 class Domain:
     """One column per inequality. Each column is a sum bounded from below."""
 
-    def __init__(self):
+    def __init__(self, cap=C, order=N):
+        self.cap, self.order = C, N = cap, order
+        self.width = width = C-8
+        self.peaks = range(3-2*width, width+1)
+        self.thresholds = range(self.peaks.start+1, width+1)
         self.cells = [(s, k) for s in range(Q, N+1) for k in range(s-Q+1)]
         self.s, self.k = np.array(self.cells, dtype=INT).T
         s, k = self.s, self.k
@@ -35,7 +39,7 @@ class Domain:
         active = [i for i in types(C) if i[0]]
         inactive = [i for i in types(C) if not i[0]]
         # A survivor has no current degree data. A deletion has current
-        # marked excess e, current bare degree B and score H = 3e+2B-24.
+        # marked excess e, current bare degree B and score H = 3e+2B-2(C-8).
         choices = [(i, e, B) for i, (_, z, b, a, w) in enumerate(active)
                    for e in range(w-7) for B in range(b-a, b+1)]
         ix, e, B = np.array([(i, 0, 0) for i in range(len(active))] +
@@ -44,11 +48,11 @@ class Domain:
         self.final = len(active) + len(choices)
         pre = (np.arange(len(ix)) >= self.first) & (np.arange(len(ix)) < self.final)
         erased = np.arange(len(ix)) >= self.first
-        self.score = 3*e + 2*B - 24
+        self.score = 3*e + 2*B - 2*width
         _, z, b, a, w = np.array(active, dtype=INT)[ix].T
         x, h = w-8, b-a
         self.exterior = h[:self.first]
-        initial = 3*x + 2*b - 24
+        initial = 3*x + 2*b - 2*width
         charge = 16*erased + 2*e + 4*B
 
         # Only G and H of the inactive rows depend on the support size.
@@ -87,10 +91,10 @@ class Domain:
         put("energy", x-2*e*pre, rhs=base-discount)
         # Survivor eligibility is added at the actual peak m.
         put("reserve", rhs=Q-1)
-        for r in THRESHOLDS:
+        for r in self.thresholds:
             early = pre & (self.score >= r)
             late = pre & ~early
-            cap = np.clip((r-1+2*(12-h))//3, 0, x)
+            cap = np.clip((r-1+2*(width-h))//3, 0, x)
             weight = np.clip((initial-r+3)//3, 0, x)
             for name, values in (("c", np.where(early, 8, cap)),
                                  ("t", np.where(early, 8+a, x-weight))):
@@ -115,8 +119,8 @@ class Domain:
                   self.idle, self.tag, self.degrees)
         assert all(a.dtype == INT and int(a.min()) >= -250000 and int(a.max()) <= 250000
                    for a in arrays)
-        assert int(self.counts.min()) >= 0 and int(self.counts.sum(axis=1).max()) <= 3*N
-        assert 4*(3*N+1)*(len(self.names)+4)*250000*LIMIT < 2**63
+        assert int(self.counts.min()) >= 0 and int(self.counts.sum(axis=1).max()) <= 3*self.order
+        assert 4*(3*self.order+1)*(len(self.names)+4)*250000*LIMIT < 2**63
 
     def prices(self, direction):
         if type(direction) is not dict or not direction:
@@ -130,6 +134,7 @@ class Domain:
     def margins(self, direction):
         """One exact lower bound minus upper bound for each (peak, cell)."""
         p = self.prices(direction)
+        N = self.order
         at = self.index
         a = self.A @ p
         rhs = self.rhs @ p
@@ -141,13 +146,13 @@ class Domain:
                     + 2*(N-self.s)*idle.max(axis=1)[self.k]
                     + 2*(self.s-self.k-1)*tag.max(axis=1)[self.k])
         result = []
-        for m in PEAKS:
+        for m in self.peaks:
             # A single direction gives a family. Discard every r <= m
             # from BOTH sides, leaving only valid threshold inequalities.
             for j in np.flatnonzero((self.cut == m) & (p != 0)):
                 a -= self.A[:, j]*p[j]
                 rhs -= self.rhs[:, j]*p[j]
-            survivor = a[:self.first] + (2*self.exterior <= m+24)*p[at["reserve"]]
+            survivor = a[:self.first] + (2*self.exterior <= m+2*self.width)*p[at["reserve"]]
             pre = a[self.first:self.final][self.score[self.first:self.final] >= m]
             last = a[self.final:][self.score[self.final:] <= m]
             upper = (constant + (self.s-self.k-1)*survivor.max()
@@ -156,13 +161,12 @@ class Domain:
         return np.stack(result)
 
 
-def verify(path=DEFAULT):
+def verify_prices(dom, path, expected=None):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     data = json.loads(Path(path).read_text())
-    assert data["parameters"] == [C, N, Q, BETA]
-    assert list(THRESHOLDS) == data["thresholds"]
-    dom = Domain()
+    assert data["parameters"] == [dom.cap, dom.order, Q, BETA]
+    assert list(dom.thresholds) == data["thresholds"]
     prices = data["directions"]
     assert type(prices) is list and prices
     best = dom.margins(prices[0])
@@ -173,15 +177,20 @@ def verify(path=DEFAULT):
         np.maximum(best, values, out=best)
     mi, ci = np.unravel_index(best.argmin(), best.shape)
     s, k = dom.cells[ci]
-    m = PEAKS[mi]
+    m = dom.peaks[mi]
     if best[mi, ci] <= 0:
         raise ArithmeticError(f"uncovered cell s={s}, k={k}, m={m}")
     print(f"limiting direction {arg[mi, ci]}, {len(prices)*best.size} comparisons")
-    if Path(path).resolve() == DEFAULT.resolve():
-        assert (len(prices), len(dom.cells), best.size) == (81, 10296, 350064)
-        assert (s, k, m, arg[mi, ci], best[mi, ci]) == (67, 25, -15, 46, 35395)
-    print(f"{len(prices)} directions cover {len(dom.cells)} pairs and {len(PEAKS)} peaks")
+    if expected is not None:
+        assert (len(prices), len(dom.cells), best.size) == expected[0]
+        assert (s, k, m, arg[mi, ci], best[mi, ci]) == expected[1]
+    print(f"{len(prices)} directions cover {len(dom.cells)} pairs and {len(dom.peaks)} peaks")
     print(f"{best.size} cells, minimum integer margin {best[mi, ci]} at s={s}, k={k}, m={m}")
+
+
+def verify(path=DEFAULT):
+    expected = ((81, 10296, 350064), (67, 25, -15, 46, 35395))
+    verify_prices(Domain(), path, expected if Path(path).resolve() == DEFAULT.resolve() else None)
 
 
 if __name__ == "__main__":

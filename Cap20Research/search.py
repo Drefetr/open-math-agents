@@ -5,12 +5,15 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linprog
 
-from replay import BETA, C, DEFAULT, Domain, N, PEAKS, Q, SIGNED, THRESHOLDS, verify
+if __package__:
+    from .replay import BETA, DEFAULT, Domain, Q, SIGNED, verify_prices
+else:
+    from replay import BETA, DEFAULT, Domain, Q, SIGNED, verify_prices
 
 
 def solve(dom, mi, ci, support):
     """Find a separating price for one pivot. Only violated rows are added."""
-    m = PEAKS[mi]
+    m = dom.peaks[mi]
     s, k = dom.cells[ci]
     cols = np.flatnonzero((dom.cut == -99) | (dom.cut > m))
     names = [dom.names[j] for j in cols]
@@ -18,7 +21,7 @@ def solve(dom, mi, ci, support):
                               | ((np.arange(len(dom.A)) < dom.final) & (dom.score >= m))
                               | ((np.arange(len(dom.A)) >= dom.final) & (dom.score <= m)))
     active = dom.A[np.ix_(eligible, cols)]
-    active[:dom.first, names.index("reserve")] = 2*dom.exterior <= m+24
+    active[:dom.first, names.index("reserve")] = 2*dom.exterior <= m+2*dom.width
     inactive = dom.I[:, cols].copy()
     inactive[:, names.index("G")] = dom.G[s]
     inactive[:, names.index("H")] = dom.H[s]
@@ -72,20 +75,20 @@ def solve(dom, mi, ci, support):
     return price, np.union1d(support, keep)
 
 
-def search(destination):
-    if destination.resolve() == DEFAULT.resolve():
+def search(destination, cap=20, order=162, archive=DEFAULT):
+    if destination.resolve() == archive.resolve():
         raise ValueError("choose another output name for a fresh search")
-    dom = Domain()
+    dom = Domain(cap, order)
     support = np.empty(0, dtype=int)
     directions = []
     best = None
-    mi, ci = PEAKS.index(-11), dom.cells.index((59, 18))
+    mi, ci = dom.peaks.index(-11), dom.cells.index((59, 18))
     while True:
         price, support = solve(dom, mi, ci, support)
         exact = dom.margins(price)
-        print(dom.cells[ci],PEAKS[mi],exact[mi,ci],flush=True)
+        print(dom.cells[ci],dom.peaks[mi],exact[mi,ci],flush=True)
         if exact[mi, ci] <= 0:
-            raise ArithmeticError(f"no separating price at {dom.cells[ci]}, m={PEAKS[mi]}")
+            raise ArithmeticError(f"no separating price at {dom.cells[ci]}, m={dom.peaks[mi]}")
         directions.append(price)
         best = exact if best is None else np.maximum(best, exact)
         left = np.count_nonzero(best <= 0)
@@ -93,9 +96,9 @@ def search(destination):
         if not left:
             break
         mi, ci = np.unravel_index(best.argmin(), best.shape)
-    out = dict(parameters=[C, N, Q, BETA], thresholds=list(THRESHOLDS), directions=directions)
+    out = dict(parameters=[cap, order, Q, BETA], thresholds=list(dom.thresholds), directions=directions)
     destination.write_text(json.dumps(out, indent=2) + "\n")
-    verify(destination)
+    verify_prices(dom, destination)
 
 
 if __name__ == "__main__":

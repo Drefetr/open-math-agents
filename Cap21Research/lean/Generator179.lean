@@ -1,0 +1,147 @@
+import Bid179
+import Generator162
+
+/-! The scalar price generator and the column implementation agree on
+    acceptance. Only the two deletion coordinates acquire a crossing term.
+    The other four use the existing proof-producing generator directly. -/
+namespace Erdos151.Cap21
+open Erdos151.PriceCheck Erdos151.GeneralLower.PaidDeletion.DirectBand
+open Erdos151.Cap19 (Bounds)
+
+namespace Scalar
+
+/-- Keep the original bid, cuts and crossing coefficient intact when
+    calling the cap-independent scalar generator. -/
+def offer (b : Bid) : Erdos151.Cap20.Bid := ⟨b.toBid,b.crossing⟩
+
+abbrev choices (p : Model) (b : Bid) := Erdos151.Cap20.Scalar.choices p (offer b)
+abbrev price (p : Model) (b : Bid) := Erdos151.Cap20.Scalar.price p (offer b)
+abbrev accepts (p : Model) (b : Bid) := Erdos151.Cap20.Scalar.accepts p (offer b)
+
+private theorem interval_iff {l u i : ℕ} : i ∈ interval l u ↔ l ≤ i ∧ i ≤ u := by
+  refine ⟨?_,fun h => in_interval h.1 h.2⟩
+  intro h
+  obtain ⟨j,hj,rfl⟩ := List.mem_map.mp h
+  rw [List.mem_range] at hj
+  omega
+
+private theorem signed_iff {l u i : ℤ} : i ∈ signed l u ↔ l ≤ i ∧ i ≤ u := by
+  refine ⟨?_,fun h => in_signed h.1 h.2⟩
+  intro h
+  obtain ⟨j,hj,rfl⟩ := List.mem_map.mp h
+  rw [List.mem_range] at hj
+  omega
+
+private theorem row_iff {x : CutRow} {t : Bool} :
+    x ∈ allRows model179 t ↔ ValidRow x ∧ x.live = t := by
+  constructor
+  · intro hx
+    obtain ⟨z,hz,hx⟩ := List.mem_flatMap.mp hx
+    unfold rows at hx
+    split at hx
+    · contradiction
+    obtain ⟨b,hb,hx⟩ := List.mem_flatMap.mp hx
+    obtain ⟨a,ha,hx⟩ := List.mem_flatMap.mp hx
+    obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hx
+    simp only [interval_iff,model179] at hz hb ha hw
+    cases t <;> simp [ValidRow,CutRow.d] at hw ⊢ <;> omega
+  · rintro ⟨v,h⟩
+    obtain ⟨hz,hx⟩ := in_rows (p:=model179) v h
+    exact List.mem_flatMap.mpr ⟨_,in_interval (Nat.zero_le _) hz,hx⟩
+
+variable {m : ℤ} {b : Bid} {s k : ℕ}
+
+private theorem pick_mem {x : CutRow} (v : ValidRow x) (on : x.live = true)
+    {e B : ℤ} (a : 0 ≤ e) (c : e ≤ x.excess) (d : x.h ≤ B) (f : B ≤ x.b)
+    {pre : Bool} (h : if pre then m ≤ 3*e+2*B-26 else 3*e+2*B-26 ≤ m) :
+    b.selected m x pre e B ∈ choices model179 b m pre := by
+  refine List.mem_flatMap.mpr ⟨x,row_iff.mpr ⟨v,on⟩,List.mem_map.mpr
+    ⟨(e,B),List.mem_filter.mpr ⟨in_labels a c d f,?_⟩,rfl⟩⟩
+  cases pre <;> exact decide_eq_true h
+
+private theorem nonempty (lo : -23 ≤ m) (hi : m ≤ 13) (pre : Bool) :
+    choices model179 b m pre ≠ [] := by
+  let x : CutRow := ⟨21,0,0,21,true⟩
+  have v : ValidRow x := by unfold ValidRow; decide
+  have h : b.selected m x pre (if pre then 13 else 0) 0 ∈ choices model179 b m pre := by
+    apply pick_mem v rfl
+    all_goals cases pre <;> simp [x,CutRow.h,CutRow.excess] <;> omega
+  exact List.ne_nil_of_mem h
+
+theorem fits (ok : accepts model179 b s k m) :
+    b.fits s k m (price model179 b s k m) := by
+  have cost : total179 (price model179 b s k m) s k < b.target s k m := of_decide_eq_true ok
+  simp only [Bid.fits,price,Erdos151.Cap20.Scalar.price,offer,pricedBounds,combine,generatedIdle,generatedLive,generatedDegree,idleEstimate,liveEstimate,degreeEstimate] at cost ⊢
+  refine ⟨?_,?_,?_,?_,?_,?_,cost⟩
+  · intro x v h
+    exact estimate_upper (List.mem_map.mpr ⟨x,row_iff.mpr ⟨v,h⟩,rfl⟩ :
+      b.off s x ∈ (allRows model179 false).map (model179.host b.toBid s))
+  · intro x v h
+    exact estimate_upper (List.mem_map.mpr ⟨x,row_iff.mpr ⟨v,h⟩,rfl⟩ :
+      b.surv m x ∈ (allRows model179 true).map (model179.stay b.toBid m))
+  · intro x v h e B a c d f hit
+    exact estimate_upper (pick_mem (b:=b) (m:=m) (pre:=true) v h a c d f hit)
+  · intro x v h e B a c d f hit
+    exact estimate_upper (pick_mem (b:=b) (m:=m) (pre:=false) v h a c d f hit)
+  · intro j hj
+    exact estimate_upper (List.mem_map.mpr ⟨j,in_interval (Nat.zero_le _) hj,rfl⟩ :
+      b.line k false j ∈ (interval 0 21).map (model179.line b.toBid k false))
+  · intro j hj
+    exact estimate_upper (List.mem_map.mpr ⟨j,in_interval (Nat.zero_le _) hj,rfl⟩ :
+      b.line k true j ∈ (interval 0 21).map (model179.line b.toBid k true))
+
+private theorem map_bound {α : Type} {xs : List α} (i : α) (hi : i ∈ xs)
+    (f : α → ℤ) {u : ℤ} (h : ∀ x ∈ xs, f x ≤ u) :
+    estimate (xs.map f) ≤ u := by
+  apply (estimate_le_iff (List.ne_nil_of_mem (List.mem_map_of_mem hi)) _).mpr
+  intro y hy
+  obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hy
+  exact h x hx
+
+private theorem pick_bound (lo : -23 ≤ m) (hi : m ≤ 13) (pre : Bool) {u : ℤ}
+    (h : ∀ x, ValidRow x → x.live = true → ∀ e B : ℤ, 0 ≤ e → e ≤ x.excess →
+      (x.h:ℤ) ≤ B → B ≤ x.b → (if pre then m ≤ 3*e+2*B-26 else 3*e+2*B-26 ≤ m) →
+      b.selected m x pre e B ≤ u) : estimate (choices model179 b m pre) ≤ u := by
+  apply (estimate_le_iff (nonempty lo hi pre) _).mpr
+  intro y hy
+  obtain ⟨x,hx,hy⟩ := List.mem_flatMap.mp hy
+  obtain ⟨v,on⟩ := row_iff.mp hx
+  obtain ⟨⟨e,B⟩,ht,rfl⟩ := List.mem_map.mp hy
+  obtain ⟨mem,hit⟩ := List.mem_filter.mp ht
+  obtain ⟨e',he,mem⟩ := List.mem_flatMap.mp mem
+  obtain ⟨B',hb,eq⟩ := List.mem_map.mp mem
+  cases eq
+  obtain ⟨a,c⟩ := signed_iff.mp he
+  obtain ⟨d,f⟩ := signed_iff.mp hb
+  apply h x v on _ _ a c d f
+  cases pre <;> exact of_decide_eq_true hit
+
+theorem accepts_of_fits (lo : -23 ≤ m) (hi : m ≤ 13) {l : Bounds} (fit : b.fits s k m l) :
+    accepts model179 b s k m := by
+  obtain ⟨off,stay,pre,last,d0,d1,budget⟩ := fit
+  have o := map_bound (xs:=allRows model179 false) ⟨0,0,0,0,false⟩
+    (row_iff.mpr ⟨by unfold ValidRow; decide,rfl⟩) (model179.host b.toBid s)
+    (fun x hx => off x (row_iff.mp hx).1 (row_iff.mp hx).2)
+  have a := map_bound (xs:=allRows model179 true) ⟨8,0,0,8,true⟩
+    (row_iff.mpr ⟨by unfold ValidRow; decide,rfl⟩) (model179.stay b.toBid m)
+    (fun x hx => stay x (row_iff.mp hx).1 (row_iff.mp hx).2)
+  have p := pick_bound (b:=b) lo hi true pre
+  have z := pick_bound (b:=b) lo hi false last
+  have u := map_bound (xs:=interval 0 21) 0 (in_interval le_rfl (by decide)) (b.line k false)
+    (fun j hj => d0 j (interval_iff.mp hj).2)
+  have v := map_bound (xs:=interval 0 21) 0 (in_interval le_rfl (by decide)) (b.line k true)
+    (fun j hj => d1 j (interval_iff.mp hj).2)
+  apply decide_eq_true
+  refine lt_of_le_of_lt ?_ budget
+  simp only [Model.total,total179,Erdos151.Cap20.Scalar.price,offer,pricedBounds,combine,generatedIdle,generatedLive,generatedDegree,idleEstimate,liveEstimate,degreeEstimate]
+  exact add_le_add (add_le_add (add_le_add (add_le_add
+    (add_le_add (mul_le_mul_of_nonneg_left a (by positivity))
+      (mul_le_mul_of_nonneg_left p (by positivity))) z)
+    (mul_le_mul_of_nonneg_left o (by positivity)))
+    (mul_le_mul_of_nonneg_left u (by positivity)))
+    (mul_le_mul_of_nonneg_left v (by positivity))
+
+#print axioms fits
+#print axioms accepts_of_fits
+end Scalar
+end Erdos151.Cap21
