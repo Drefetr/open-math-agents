@@ -1,0 +1,20 @@
+profile prior_floor available loss_budget cut lower upper mean_demand mean_upper
+integer59 734 728 16 first 326 304 48907 46392
+integer61 750 702 20 first 326 306 48855 46110
+integer62 782 768 18 first 342 324 52882 50768
+integer70 1114 942 20 capacity 990 942 70246 88308
+pair59 724 728 16 first 326 304 48907 46392
+pair60 800 800 16 first 342 320 52939 50960
+61 directions cover 8256 pairs and 31 peaks
+255936 cells, minimum integer margin 27514 at s=33, k=13, m=-10
+Tightest cell (33,13,-10), direction 41 in file order
+stay 19 times 4649170 (1, 8, 11, 1, 8) None None
+pre 13 times 660440 (1, 8, 11, 2, 8) 0 9
+last 1 times 2777830 (1, 19, 0, 0, 18) 0 0
+idle 114 times 2638792 (0, 0, 19, 2, 0) None None
+d0 228 times -1262631 17 None None
+d1 38 times -1566193 11 None None
+target 53152380 upper 53124866 difference 27514
+Omitted none uncovered 0 min margin 27514
+Omitted inactive uncovered 9514 min margin -20942732
+Omitted suffix cuts uncovered 33613 min margin -43668113

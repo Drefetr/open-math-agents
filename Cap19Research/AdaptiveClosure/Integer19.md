@@ -1,4 +1,6 @@
-# What remains at literal cap 19 and order 147
+# Earlier projected tests at literal cap 19 and order 147
+
+**Historical scope.** This note records the earlier tests and their proof status at revision `a4dff0f`. See [Refinements.md](Refinements.md) for the subsequent Lean proofs and [Trajectory.md](Trajectory.md) for the complete price calculation.
 
 The four files `integer70.json`, `integer62.json`, `integer61.json` and `integer59.json` are **integer solutions of a relaxation**. None specifies a graph or a walk. Mixed integer search was used for discovery. Run `python3 -B integer19.py` to check the results with integer and rational arithmetic, without a solver.
 

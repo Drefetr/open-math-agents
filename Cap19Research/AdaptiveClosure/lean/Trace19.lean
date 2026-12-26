@@ -44,6 +44,23 @@ theorem PaidTrace.trace {n C q k : ℕ} {β p : ℤ} {G : SimpleGraph (Fin n)}
   | stop _ lo en _ => exact .stop lo en
   | step hx least _ ih => exact .step hx least ih
 
+/-- Preserve the terminal remainder as an index of the recursive choices.
+This couples the paid trace to the terminal comparison on exactly F. -/
+inductive Route {n : ℕ} (C q : ℕ) (β : ℤ) (G : SimpleGraph (Fin n)) :
+    Finset (Fin n) → Finset (Fin n) → ℕ → ℤ → Prop where
+  | stop {P x} (hx : Live G P x) (lo : q ≤ (liveSet G P).card) (en : β ≤ energy G P)
+      (rule : StopRule C β G P x) : Route C q β G (P.erase x) P 0 (payAt G P x)
+  | step {F P k x p} (hx : Live G P x)
+      (least : ∀ y ∈ liveSet G P, adaptiveScore C G P x ≤ adaptiveScore C G P y)
+      (next : Route C q β G F (P.erase x) k p) :
+      Route C q β G F P (k+1) (payAt G P x+p)
+
+theorem Route.paid {n C q k : ℕ} {β p : ℤ} {G : SimpleGraph (Fin n)}
+    {F P : Finset (Fin n)} (h : Route C q β G F P k p) : PaidTrace C q β G P k p := by
+  induction h with
+  | stop hx lo en rule => exact .stop hx lo en rule
+  | step hx least _ ih => exact .step hx least ih
+
 variable {n C q : Nat} {β : Int} {G : SimpleGraph (Fin n)}
 
 /-- Witness support is inside the current live set even on the failed first trial. -/
@@ -66,14 +83,14 @@ private theorem trace_pay (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fi
 
 -- Keep the Trace and the payment Account in the *same* suffix induction.
 set_option maxHeartbeats 1000000 in
-theorem trace_suffix (hq : 2 ≤ q) (hb : 8 ≤ β)
+theorem route_suffix (hq : 2 ≤ q) (hb : 8 ≤ β)
     (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (sz : OrderFloor G q) (fl : ∀ Q, Witness G Q → β ≤ exc Q)
     {P : Finset (Fin n)} {s i : Nat} {p a : Int} (bound : (liveSet G P).card ≤ s)
     (w : Walk G i P p a) (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
     ∃ k S u v, Walk G (i+(k+1)) S (p+u) (a+v) ∧
       GraphColourable (restrict (markedGraph G) S) ∧
-      PaidTrace C q β G P k u ∧
+      Route C q β G S P k u ∧
       Erdos151.Adaptive.Account C q β s (liveSet G P).card k (energy G P) (reserve C G P) u := by
   obtain ⟨y,my,ys⟩ := exists_min_image _ (shortfall C G P) (liveSet_nonempty_of_bad bad)
   have hy := (mem_filter.mp my).2
@@ -110,7 +127,7 @@ theorem trace_suffix (hq : 2 ≤ q) (hb : 8 ≤ β)
     exact Erdos151.Adaptive.stop_second hq lo bound (by omega) ub avg'
   have shrink := liveSet_card_step hx
   have next : (liveSet G (P.erase x)).card ≤ s-1 := by omega
-  obtain ⟨k,S,u,v,tail,good,tr,led⟩ := trace_suffix hq hb h4 cap sz fl next (w.step hx) gx
+  obtain ⟨k,S,u,v,tail,good,tr,led⟩ := route_suffix hq hb h4 cap sz fl next (w.step hx) gx
   have large : k+1+q ≤ (liveSet G P).card := by
     obtain ⟨_,_,_,_,_,_,_,_,h,_⟩ := led
     omega
@@ -128,12 +145,26 @@ theorem trace_suffix (hq : 2 ≤ q) (hb : 8 ≤ β)
 termination_by (liveSet G P).card
 decreasing_by omega
 
+-- Keep the Trace and the payment Account in the *same* suffix induction.
+set_option maxHeartbeats 1000000 in
+theorem trace_suffix (hq : 2 ≤ q) (hb : 8 ≤ β)
+    (h4 : G.CliqueFree 4) (cap : graphCap G C)
+    (sz : OrderFloor G q) (fl : ∀ Q, Witness G Q → β ≤ exc Q)
+    {P : Finset (Fin n)} {s i : Nat} {p a : Int} (bound : (liveSet G P).card ≤ s)
+    (w : Walk G i P p a) (bad : ¬ GraphColourable (restrict (markedGraph G) P)) :
+    ∃ k S u v, Walk G (i+(k+1)) S (p+u) (a+v) ∧
+      GraphColourable (restrict (markedGraph G) S) ∧
+      PaidTrace C q β G P k u ∧
+      Erdos151.Adaptive.Account C q β s (liveSet G P).card k (energy G P) (reserve C G P) u := by
+  obtain ⟨k,S,u,v,ws,good,route,led⟩ := route_suffix hq hb h4 cap sz fl bound w bad
+  exact ⟨k,S,u,v,ws,good,route.paid,led⟩
+
 /-- One walk satisfies both the minimiser trace and the original payment bound. -/
-theorem adaptive_walk_trace (hq : 2 ≤ q) (hc : 8 ≤ C) (hb : 8 ≤ β)
+theorem adaptive_walk_route (hq : 2 ≤ q) (hc : 8 ≤ C) (hb : 8 ≤ β)
     (h4 : G.CliqueFree 4) (cap : graphCap G C)
     (sz : OrderFloor G q) (fl : ∀ Q, Witness G Q → β ≤ exc Q) (bad : ¬ Colourable G) :
     ∃ k S p a, Walk G (k+1) S p a ∧ GraphColourable (restrict (markedGraph G) S) ∧
-      Trace C q β G univ k ∧ PaidTrace C q β G univ k p ∧ q+k ≤ supportSize G ∧ β+8*(k:Int) ≤ exc (J G) ∧
+      Route C q β G S univ k p ∧ q+k ≤ supportSize G ∧ β+8*(k:Int) ≤ exc (J G) ∧
       Erdos151.Adaptive.payment C q β (supportSize G) k ≤ ((k:Int)+q)*p +
         2*(k+1:Int)*reserve C G univ + 2*((q:Int)-1)*exc (J G) := by
   have start : ¬ GraphColourable (restrict (markedGraph G) univ) := by
@@ -141,12 +172,23 @@ theorem adaptive_walk_trace (hq : 2 ≤ q) (hc : 8 ≤ C) (hb : 8 ≤ β)
     exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
       ⟨xy,mem_univ _,mem_univ _⟩ ⟨yz,mem_univ _,mem_univ _⟩ ⟨zx,mem_univ _,mem_univ _⟩⟩
   obtain ⟨k,S,p,a,w,good,tr,led⟩ :=
-    trace_suffix hq hb h4 cap sz fl le_rfl (Walk.root (G := G)) start
+    route_suffix hq hb h4 cap sz fl le_rfl (Walk.root (G := G)) start
   rw [root_live,energy_root] at led
   simp only [Nat.zero_add,Int.zero_add] at w
-  exact ⟨k,S,p,a,w,good,tr.trace,tr,led.finish hq hc⟩
+  exact ⟨k,S,p,a,w,good,tr,led.finish hq hc⟩
+
+theorem adaptive_walk_trace (hq : 2 ≤ q) (hc : 8 ≤ C) (hb : 8 ≤ β)
+    (h4 : G.CliqueFree 4) (cap : graphCap G C)
+    (sz : OrderFloor G q) (fl : ∀ Q, Witness G Q → β ≤ exc Q) (bad : ¬ Colourable G) :
+    ∃ k S p a, Walk G (k+1) S p a ∧ GraphColourable (restrict (markedGraph G) S) ∧
+      Trace C q β G univ k ∧ PaidTrace C q β G univ k p ∧ q+k ≤ supportSize G ∧ β+8*(k:Int) ≤ exc (J G) ∧
+      Erdos151.Adaptive.payment C q β (supportSize G) k ≤ ((k:Int)+q)*p +
+        2*(k+1:Int)*reserve C G univ + 2*((q:Int)-1)*exc (J G) := by
+  obtain ⟨k,S,p,a,w,good,r,rest⟩ := adaptive_walk_route hq hc hb h4 cap sz fl bad
+  exact ⟨k,S,p,a,w,good,r.paid.trace,r.paid,rest⟩
 
 #print axioms adaptive_walk_trace
+#print axioms adaptive_walk_route
 
 end
 end Erdos151.Adaptive

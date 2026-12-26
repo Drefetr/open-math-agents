@@ -1,5 +1,7 @@
 # Time-dependent thresholds on one adaptive walk
 
+**Historical scope.** This note records the earlier tests and their proof status at revision `a4dff0f`. See [Refinements.md](Refinements.md) for the subsequent Lean proofs and [Trajectory.md](Trajectory.md) for the complete price calculation.
+
 The basic test below uses only the initial active rows and the trace length.
 It can be imposed alongside the comparison and payment inequalities on the
 **same** profile. The graph-to-inequality steps are in the Lean files under

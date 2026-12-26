@@ -1,6 +1,7 @@
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Checking Trace19
 'Erdos151.Adaptive.adaptive_walk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.adaptive_walk_route' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Touch
 'Erdos151.Adaptive.touch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking WeightedTouch
@@ -37,6 +38,108 @@ Checking Order147
 'Erdos151.Cap19.price147' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap19.exclude83' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap19.exclude57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InactiveLoad
+'Erdos151.Adaptive.walk_erased_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.walk_inactive_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BudgetTouch
+'Erdos151.Adaptive.prefix_budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.weighted_touch_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.budget_supply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.budget_touch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.BudgetTrigger.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Capacity
+'Erdos151.Adaptive.energy_le_capacityPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.CapacityCut.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveSurvivors
+'Erdos151.Adaptive.reservePrice_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.ReservedCut.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.ReservedCut.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.ReservedCut.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RouteBase
+'Erdos151.Adaptive.Route.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointLoss
+'Erdos151.Adaptive.energy_erase_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.joint_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FlightCost
+'Erdos151.Adaptive.flightCost_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Along.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Along.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoutePrices
+'Erdos151.Adaptive.RouteForecast.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.RouteForecast.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.RouteScore.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPayment
+'Erdos151.Adaptive.Pool.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Route.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RouteMean
+'Erdos151.Adaptive.meanPotential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Route.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoupledLoad
+'Erdos151.Adaptive.excessPotential_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Along.drop_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Route.coupled_load_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Route.coupled_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Route.coupled_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LoadLedger
+'Erdos151.Adaptive.walk_load_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Ledger.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Ledger.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Ledger.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Ledger.first_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Intrinsic20
+'Erdos151.Adaptive.intrinsic20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Route147
+'Erdos151.Cap19.necessary_route147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.exclude_low_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.zero_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.exclude70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Selection
+'Erdos151.Adaptive.Route.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrefixEnergy
+'Erdos151.Adaptive.capacity_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.touch_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeriesPrice
+'Erdos151.Adaptive.Series.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.suffix_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.threshold_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Peak147
+'Erdos151.Adaptive.Series.labels147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.peak147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Host147
+'Erdos151.Cap19.covers19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.host147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.host147_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Terminal147
+'Erdos151.Cap19.terminal147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bid147
+
+Checking HostPrice
+'Erdos151.Cap19.validRow147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.row_bill147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.host_live147' depends on axioms: [propext]
+'Erdos151.Cap19.host_bound147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TerminalPrice
+'Erdos151.Cap19.Terminal147.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Suffix147
+'Erdos151.Cap19.length147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.suffix147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.threshold147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupPrice
+'Erdos151.Cap19.group_bound147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutPrice
+'Erdos151.Cap19.cuts147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balance147
+'Erdos151.Cap19.balance147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid147
+'Erdos151.Cap19.Grid147.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bids147
+
+Checking Gate147
+'Erdos151.Cap19.no_cap19_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.twenty_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Trace19
 replaying Touch
 replaying WeightedTouch
@@ -49,4 +152,34 @@ replaying BareLoad
 replaying Terminal
 replaying Comparison19
 replaying Order147
-Passed 12 modules including leanchecker replay
+replaying InactiveLoad
+replaying BudgetTouch
+replaying Capacity
+replaying ReserveSurvivors
+replaying RouteBase
+replaying JointLoss
+replaying FlightCost
+replaying RoutePrices
+replaying JointPayment
+replaying RouteMean
+replaying CoupledLoad
+replaying LoadLedger
+replaying Intrinsic20
+replaying Route147
+replaying Selection
+replaying PrefixEnergy
+replaying SeriesPrice
+replaying Peak147
+replaying Host147
+replaying Terminal147
+replaying Bid147
+replaying HostPrice
+replaying TerminalPrice
+replaying Suffix147
+replaying GroupPrice
+replaying CutPrice
+replaying Balance147
+replaying Grid147
+replaying Bids147
+replaying Gate147
+Passed 42 modules including leanchecker replay

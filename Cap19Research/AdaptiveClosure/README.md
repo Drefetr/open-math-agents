@@ -1,10 +1,35 @@
-# Erdős 151 · Untouched vertices in adaptive deletion
+# Erdős 151 · Literal cap 19 at order 147
 
-**The untouched-vertex inequality is verified in Lean. Literal cap 19 at order 147 remains open.** The new inequality and its weighted version hold on the same walk as the adaptive payment bound. The earlier arithmetic examples at 19/147 are removed. Four new integral histograms pass the projected inequalities. Stronger arguments on paper eliminate these examples, with no exhaustive closure over hosts or deletion histories.
+**Every K₄-free graph on at least 147 vertices has a safe set of size at least 20.** The Lean statement is `Erdos151.Cap19.twenty` in [Endpoint147.lean](lean/Endpoint147.lean). The proof excludes literal cap 19 at exactly 147, then applies hereditary restriction. It makes no assumption on $H(147)$ and does not settle the full Ramsey-dependent target or unrestricted Erdős 151.
 
-This standalone extension uses [Lean134 at 38b903d](https://github.com/Drefetr/open-math-agents/tree/38b903d96aa085e736b9d441e23d24f4854093d2/Cap18Research/Lean134) as an unchanged dependency. The main project's import graph and the verified cap-18 result are unchanged. No value of the actual Ramsey function $H(147)$ is assumed.
+## Verification boundary
 
-## The general theorem
+* [Gate147.lean](lean/Gate147.lean) proves `no_cap19_of_covered` and `twenty_of_check`. The graph reduction, checker soundness and consequence of a successful check depend only on `propext`, `Classical.choice` and `Quot.sound`.
+* [Compute147.lean](lean/Compute147.lean) evaluates **one closed Boolean** by `native_decide`. [Endpoint147.lean](lean/Endpoint147.lean) inherits the resulting compiler axiom. The finite calculation therefore requires trust in the Lean compiler. Replaying compiled declarations with `leanchecker` does not remove that dependency.
+* [trajectory.py](trajectory.py) independently replays the integer separation from [prices147.json](prices147.json). For the 8,256 support/length pairs and 31 preterminal peaks, the smallest of the best scaled margins is **27,514** at $(s,k,m)=(33,13,-10)$. The Lean checker needs only strict positivity. It does not use the Python margin, the optimizer or any input about realizability of degree profiles.
+
+The extension uses [Lean134 at 38b903d](https://github.com/Drefetr/open-math-agents/tree/38b903d96aa085e736b9d441e23d24f4854093d2/Cap18Research/Lean134) as an unchanged standalone dependency. Neither project has been added to the main Lean import graph.
+
+## Why the prices close
+
+[Trajectory.md](Trajectory.md) gives the calculation. Every nonterminal choice maximises a score that decreases weakly along the walk. Record both current degrees at the moment of deletion. For any threshold above the maximum just before the terminal step, the recorded scores determine exactly which choices form the prefix before the first failure. The capacity and contact inequalities bound the energy left after this prefix. The later choices must still be paid for. A single assignment of labels must satisfy every such test and both terminal comparisons.
+
+| Step | Lean entry points |
+|---|---|
+| Raise the intrinsic witness order from 19 to 20, keeping excess 16 | [Intrinsic20.lean](lean/Intrinsic20.lean) · `intrinsic20` |
+| Produce one walk and label the deletions with the actual remaining sets | [Route147.lean](lean/Route147.lean) · `necessary_route147`, [Selection.lean](lean/Selection.lean) · `Route.record`, `Series.threshold` |
+| Match erased load to untagged terminal degrees, counting marked and bare contacts | [InactiveLoad.lean](lean/InactiveLoad.lean) · `walk_inactive_load`, [Terminal147.lean](lean/Terminal147.lean) · `terminal147` |
+| Couple the survivor count, the last maximum and the actual degrees | [Peak147.lean](lean/Peak147.lean) · `Series.peak147`, `Series.labels147` |
+| Price the same prefix and suffix for every threshold | [PrefixEnergy.lean](lean/PrefixEnergy.lean), [SeriesPrice.lean](lean/SeriesPrice.lean) · `Series.threshold_price`, [CutPrice.lean](lean/CutPrice.lean) · `cuts147` |
+| Certify host contact and terminal edge inequalities | [Host147.lean](lean/Host147.lean) · `covers19`, `host147_actual`, [HostPrice.lean](lean/HostPrice.lean), [TerminalPrice.lean](lean/TerminalPrice.lean) |
+| Compare the price lower bound with the six row maxima | [Balance147.lean](lean/Balance147.lean) · `balance147`, [GroupPrice.lean](lean/GroupPrice.lean) · `group_bound147` |
+| Validate every admissible row and cover the full grid | [Bid147.lean](lean/Bid147.lean) · `Bid.fits`, [Grid147.lean](lean/Grid147.lean) · `Grid147.sound`, [Bids147.lean](lean/Bids147.lean) |
+
+## Reusable payment bounds
+
+[Refinements.md](Refinements.md) describes the general prefix and suffix prices, survivor reservations, loss counters and six regression profiles. The trajectory certificate uses a conservative two-counter bound. The stronger joint loss and mean bounds are independently usable and are unnecessary for this certificate. The price data, host repair bill and comparison floors still depend on the endpoint.
+
+## Earlier untouched-vertex theorem
 
 Fix a K₄-free host of order $n$ and literal safe-set cap $C\ge8$. A safe set contains neither a triangle nor an edge bare in the ambient graph. Assume the ambient marked graph is noncolourable, and every minimal noncolourable witness has order at least $q\ge2$ and excess at least $\beta\ge8$. Excess means twice the number of edges minus eight times the support size. Take the initial live set $S$ to be the union of witness supports. Write $s=|S|$, $E$ for the initial live marked excess and $M$ for the initial reserve.
 
@@ -39,7 +64,7 @@ $$
 
 **Proof idea.** At each nonterminal step the chosen vertex maximises the current score on the live set. A high row that still lives but falls below the threshold must have lost at least $d_y$ contacts, since a marked contact costs three score units and a bare contact two. A row that ceases to live can pay $d_y$ out of its initial excess. The energy identity pays the lost excess and the marked crossing edges exactly. Bare losses are charged to the actual deletions, which lie in $X_r$ until the first failure. Pricing their individual contributions by $z$ plus a positive part gives the second inequality if a failure occurs before $t$. Otherwise the first $t$ choices have excess at least $r$. The small-loss bound gives a surplus of $2r$ per choice, with separate discounts for losing at least twelve live vertices and losing an entire witness. This gives the first inequality. [Variable.md](Variable.md) derives the signed, time-dependent version, suffix iteration and payment bound.
 
-## What Lean establishes at 147
+## Earlier bounds at the order-19 witness floor
 
 | File and declaration | Conclusion |
 |---|---|
@@ -54,26 +79,25 @@ $$
 
 The priced terminal theorem takes two integer supporting lines as hypotheses. There is no assertion that useful lines exist for all inputs. The graph results are standalone Lean theorems. The computations selecting thresholds, profiles and prices are separate exact arithmetic.
 
-## Numerical decision
+## Earlier numerical examples
 
 * `exclude83` uses $s=83,k=29,E=280$. With $r=3,t=7,z=0$ the unit price is 83 against 80. The forced surplus is 33 against 32.
 * `exclude57` uses $s=57,k=19,E=200$ and a weighted price above 36. The previous adjusted fractional example passes the unit cuts. At $r=4,t=5,z=-7$ its weighted price is $5664899/124620>36$, forcing 36 against 32. The price evaluation on the example is in Python.
-* [Integer19.md](Integer19.md) documents four new integral obstructions to the projected tests, including **all** positive untouched thresholds and offsets, both source-local incidence directions and the computed signed schedule. At $s=59,k=18$ the order-19 witness floor gives payment at least 678 against 728 available. Additional paper tests raise the bound to 734. No graph or actual adaptive trace is asserted for any histogram.
+* [Integer19.md](Integer19.md) documents four integral obstructions to the projected tests, including **all** positive untouched thresholds and offsets, both source-local incidence directions and the computed signed schedule. At $s=59,k=18$ the order-19 witness floor gives payment at least 678 against 728 available. Additional paper tests raise the bound to 734. No graph or actual adaptive trace is asserted for any histogram.
 * [Arithmetic.txt](Arithmetic.txt) records both $q=19$ and a sensitivity run at $q=21$. The latter has no role in the Lean application. A failed sufficient certificate is compatible with the conjecture.
-
-**Next lemma.** Retain the final erased set on the paid trace and prove the inactive-load identity $D_0+\sum_{x\ \mathrm{erased}}(2(b_x-a_x)+z_x-w_x)=W_{\rm inactive}$, where $z_x$ here denotes marked degree. Use `sides_active_load` on the inactive set and transpose the lost contacts. This ties every prefix to the same terminal comparison. It would justify the deletion budget and the survivor reservation argument in [Integer19.md](Integer19.md). At $s=70,k=23$ the budget alone raises the minimum-exterior schedule from 898 to 948 against 942 available. An exhaustive feasibility proof would still be needed.
 
 ## Reproduction
 
-For the arithmetic, use Python 3.10 or later with assertions enabled. No solver, NumPy or Lean installation is required.
+Run from this directory with Python 3.10 or later and assertions enabled. The first two commands use the standard library. The full grid replay uses NumPy. SciPy is optional for finding new prices.
 
 ```sh
-cd Cap19Research/AdaptiveClosure
 python3 -B replay19.py
-python3 -B variable.py --host-only --no-parity --max-excess --peak integer59.json
+python3 -B refined19.py
+python3 -B trajectory.py
+python3 -B audit147.py
 ```
 
-For the Lean audit, start at the repository root with the Lean134 toolchain (Lean 4.33.1) and pinned Mathlib. In a fresh checkout prepare and build the dependency project first.
+For Lean, start at the repository root with Lean 4.33.1 and the pinned Mathlib. In a fresh checkout, prepare and build the standalone dependency first.
 
 ```sh
 extension="$PWD/Cap19Research/AdaptiveClosure"
@@ -83,7 +107,9 @@ lake update
 lake exe cache get
 lake env python3 rebuild.py
 python3 -B ReplayPrices19.py
-lake env python3 "$extension/verify.py" --deps "$PWD/build" --replay
+lake env python3 "$extension/verify.py" --deps "$PWD/build" --replay --endpoint
 ```
 
-With matching compiled Lean134 modules and Mathlib already on the environment search path, just run `python3 -B verify.py --deps /path/to/Lean134/project/build --replay` from this directory. [Verification.txt](Verification.txt) records a clean compilation of the twelve extension modules with prebuilt Lean134 dependencies and a separate `leanchecker` replay of each. Only `propext`, `Classical.choice` and `Quot.sound` appear in the axiom reports. The main repository build was outside this check.
+With the matching Lean134 modules and Mathlib already available, run `python3 -B verify.py --deps /path/to/Lean134/project/build --replay --endpoint` from this directory. Omitting `--endpoint` stops after the standard-axiom reduction and checker. The endpoint performs a much longer computation. The audit checks that the Lean data are exactly the output of [encode147.py](encode147.py) and rejects any extra axiom beyond those identified above.
+
+[Verification.txt](Verification.txt) records the structural build and replay. [EndpointVerification.txt](EndpointVerification.txt) records the finite calculation and its consequences. [Regression.txt](Regression.txt) gives the independent numerical results.
