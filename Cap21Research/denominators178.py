@@ -1,7 +1,7 @@
 """Independent, solver-free replay of the order-178 denominator certificates."""
 import re
 
-from check_profiles import ROOT, Z, attach, joint_check, read, terms
+from check_profiles import ROOT, Z, attach, audit_edges, joint_check, read, tag_list, terms
 
 ROLES = ("stay", "pre", "last", "idle")
 SOURCE = ROOT / "lean"
@@ -100,14 +100,13 @@ def witness(labels, name, den, expected):
         assert sum(c for c, g, x in rows if (g, *x[:6]) == ("pre", 8, 13, 2, 8, 0, 11)) == 1
     else:
         assert den == 1 and len(new) == 11
-    data = path.read_text().split(f"def {name}Tags : List Tag := [\n")[1].split("]")[0]
-    tags = [tuple(map(int, re.fullmatch(r"  ⟨(\d+),(\d+),(\d+),(\d+)⟩", line).groups()))
-            for line in data.split(",\n")]
-    sides = joint_check(21, 178, attach(rows, tags), den)
+    linked = attach(rows, tag_list(path, name + "Tags"))
+    sides = joint_check(21, 178, linked, den)
     assert sides == expected
     assert max(3*(x[3]-8)+2*x[1]-26 for _, g, x in rows if g != "idle") == 7
     print(f"178 denominator {den} verified, {len(new)} new host labels, "
           f"scaled side degrees {sides[0]}, comparisons {sides[1]}.")
+    audit_edges(178, den, linked)
 
 
 if __name__ == "__main__":

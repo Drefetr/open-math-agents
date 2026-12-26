@@ -155,12 +155,59 @@ def attach(rows, tags):
     return result
 
 
-def read_tags(n):
-    module = "Reweighted" if n in BOUNDS else "JointProfiles"
-    text = (ROOT / f"lean/{module}.lean").read_text()
-    raw = text.split(f"def tags{n} : List Tag := [\n")[1].split("]")[0]
+def tag_list(path, name):
+    raw = path.read_text().split(f"def {name} : List Tag := [\n")[1].split("]")[0]
     return [tuple(map(int, re.fullmatch(r"  ⟨(\d+),(\d+),(\d+),(\d+)⟩", line).groups()))
             for line in raw.split(",\n")]
+
+
+def read_tags(n):
+    module = "Reweighted" if n in BOUNDS else "JointProfiles"
+    return tag_list(ROOT / f"lean/{module}.lean", f"tags{n}")
+
+
+# X, terminal marked mass, marked crossing, required and available edges.
+# All counts are multiplied by the denominator in the second key position.
+EDGE_COUNTS = {
+    (160, 1): (17, 358, 171, 251, 247),
+    (161, 1): (2, 370, 154, 248, 238),
+    (173, 1): (4, 498, 286, 342, 340),
+    (174, 1): (13, 400, 311, 344, 379),
+    (175, 1): (11, 450, 239, 332, 344),
+    (176, 1): (24, 482, 229, 329, 324),
+    (177, 1): (15, 500, 202, 327, 313),
+    (178, 3): (9, 1456, 554, 997, 949),
+    (178, 2): (4, 966, 381, 667, 637),
+    (178, 1): (0, 478, 208, 330, 322),
+}
+
+
+def audit_edges(n, den, rows):
+    """Check the marked-edge cut separately from the original joint test."""
+    required = q_sum = crossing = marked = bare = degrees = 0
+    paid = exterior = 0
+    for c, role, (m, b, a, q, e, B, left, right) in rows:
+        paid += c*(m+2*b-left-right)
+        if role in ("pre", "last"):
+            paid -= c*(16+2*e+4*B)
+            exterior += c*(m-q)
+            required += c*(8+e)
+            q_sum += c*q
+            # Initially a internal bare neighbours, with b-B already deleted.
+            crossing += c*(a-2*(b-B))
+        elif role == "stay":
+            marked += c*m
+            bare += c*b
+            degrees += c*(left+right)
+    terminal = degrees-2*(bare-crossing)
+    lost = marked-terminal
+    available = Fraction(q_sum+lost, 2)
+    assert (crossing, terminal, lost, required, available) == EDGE_COUNTS[n, den]
+    assert paid-2*exterior == 2*(available-required)
+    assert (required <= available) == (n in (174, 175))
+    print(f"{n} denominator {den}, scaled bare crossing {crossing}, terminal marked {terminal}, "
+          f"marked crossing {lost}, required {required}, available {available}, "
+          f"slack {available-required}, paid {paid}, required paid {2*exterior}.")
 
 
 def active_sums(rows, r):
@@ -215,8 +262,10 @@ def audit_active(cap, n, rows, den):
             (g, x[:6]) for _, g, x in rows if g in ("stay", "pre", "last", "idle")}
         rows = new
         den = 3 if n == 178 else 1
-    degree, comparison = joint_check(cap, n, attach(rows, read_tags(n)), den)
+    linked = attach(rows, read_tags(n))
+    degree, comparison = joint_check(cap, n, linked, den)
     print(f"joint denominator {den}, degree sums {degree}, comparisons {comparison}")
+    audit_edges(n, den, linked)
 
 
 def audit():

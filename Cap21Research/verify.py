@@ -17,11 +17,11 @@ BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
 
 PRIOR = "Comparison20 Host162 Terminal162 Bid162 Generator162 Limit20 Dual20 Profiles20".split()
-CORE = """Comparison21 Host179 Peak179 Terminal179 Bid179 TrialInterface Route179 Refinement20
+CORE = """Comparison21 Host179 Peak179 Terminal179 Bid179 DeletionEdges TrialInterface Route179 Refinement20
 HostPrice21 Suffix179 TerminalPrice21 CutPrice21 GroupPrice21 Crossing179
 Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21
 SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts
-TerminalBound178 HostSystem178 Branch178 Half178 Unit178 Denominators178
+TerminalBound178 HostSystem178 Branch178 Half178 Unit178 Denominators178 MarkedProfiles MarkedPayment
 Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21"]
@@ -33,7 +33,9 @@ REPORTS = {
     "Minimum21": {"minimum21"},
     "Profiles21": {f"impossible{n}" for n in range(173, 179)},
     "All179": {"covered179"},
-    "TrialInterface": {"route", "reduce", "graph_parity", "ready", "tagged_record", "budget", "tagged_card"},
+    "DeletionEdges": {"activeEdges", "markedEdges", "inactiveRemain", "bareCrossing"},
+    "TrialInterface": {"route", "reduce", "graph_parity", "ready", "tagged_record", "budget", "tagged_card",
+                       "terminalMarked_record", "lost_record", "edgeCut_record", "markedCut"},
     "Refinement20": {"original160", "original161", "refined160", "refined161",
                      "stillBlocked160", "stillBlocked161", "excluded_supports"},
     "TrialBudget": {"gap_pair", "cut", "matched", "activeCut", "violations20", "violations21"},
@@ -44,6 +46,9 @@ REPORTS = {
                       for tag in ("joint", "joint_block")},
     "Reweighted": {f"{tag}{n}" for n in (161, 176, 178) for tag in ("joint", "joint_block")},
     "JointCuts": {"attached_matched", "jointCuts20", "jointCuts21"},
+    "MarkedPayment": {"paid_slack20", "edge_paid20", "paid_slack21", "edge_paid21"},
+    "MarkedProfiles": {"fits_scale", "fits", "edgeCounts20", "edgeCounts21", "excludedEdges20",
+                       "excludedEdges21", "survivingEdges21"},
     "TerminalBound178": {"slopes", "score_nonneg"},
     "HostSystem178": {"system_valid"},
     "Branch178": {"sound"},

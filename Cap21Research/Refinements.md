@@ -250,8 +250,9 @@ host constraints. Both witnesses pass the original six-group
 six parity checks, row-by-row attachment, separate side tests and
 `jointCut` for every integer threshold. Both also imply rejection of
 every original scalar bid at this cell by the existing weak duality
-theorem. These are arithmetic witnesses. Graph realisability and the
-order-178 safe-set question remain open here.
+theorem. The [marked-edge cut](#marked-edges-used-by-deletions)
+below excludes both assignments from graph trials. The order-178
+safe-set question remains open here.
 
 ### Why reweighting the archive cannot give denominator one
 
@@ -294,6 +295,107 @@ After the branch constraints come both signs of the six equalities,
 the eight aggregate bounds, then c, t, c minus loss and t minus loss
 at each integer threshold from −19 through 13.
 
+## Marked edges used by deletions
+
+The cap-independent [edge count](lean/DeletionEdges.lean) gives a
+necessary condition for the deletion sequence. It rules out eight of
+the ten archived joint assignments, including **all three at 178**.
+The [joint tests with this cut](lean/MarkedProfiles.lean) still admit
+the two integral assignments at 174 and 175. Feasibility of other
+assignments at 178 remains open.
+
+### Counting the edges
+
+Let K include every preliminary deletion and the last deletion. Write
+A for the initially active vertices that survive and I for the initially
+inactive vertices. The initial active set is K ∪ A. Every vertex in I
+survives. At a deleted vertex, q and a are the initial marked and bare
+degrees into K ∪ A. Write m and b for the total initial marked and bare
+degrees. The exterior bare degree is h = b − a. The bare degree at
+deletion is B.
+
+The number X of bare edges between K and A can be recovered exactly.
+
+    X = Σ_K (2B − b − h).
+
+Indeed, b − B counts bare neighbours deleted earlier. In Σ_K a, each
+bare edge within K occurs twice. Subtracting 2Σ_K(b − B) cancels those
+edges and leaves just the crossing. Lean proves this as
+`Series.bareCrossing`. The original [cap-21 crossing bound](lean/Crossing179.lean)
+now follows by nonnegativity of that count.
+
+For vertices in A the terminal bare degree sum is Σ_A b − X. Bare edges
+contribute to both sides and each marked edge contributes to one.
+Consequently the terminal marked degree sum M and the marked crossing L
+between K and A are determined by the recorded data.
+
+    M = Σ_A (d₀ + d₁) − 2(Σ_A b − X)
+    L = Σ_A m − M
+
+A marked edge within K can be used only at its first deleted endpoint.
+A marked edge from K to A can be used only at its deleted endpoint.
+The sum Σ_K q counts the former twice and the latter once. Adding L therefore
+gives twice the number available. When x is deleted it requires 8 + e(x)
+marked neighbours still live. They belong to the remaining part of the
+initial active set. Thus
+
+    2Σ_K (8 + e) ≤ Σ_K q + L.
+
+The inequality allows neighbours still present to have lost live status.
+`Series.activeEdges` telescopes the induced degree sum after each
+deletion, including the last step. `Series.markedEdges` uses inclusion
+of the live set in the remaining part of the initial active set.
+[TrialInterface.lean](lean/TrialInterface.lean) proves
+`terminalMarked_record`, `lost_record` and `edgeCut_record` from the
+actual series and terminal colouring. The result is available via
+`Trial.Ready.markedCut` to every checker using `Trial.reduce`.
+
+### Replay on joint profiles
+
+Every numerical column after D is multiplied by that denominator.
+Slack is available minus required. The Lean test compares twice the
+required count to the undivided right side, so fractions need no rounding.
+
+| Order | D | X | M | L | Required | Available | Slack |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 160 | 1 | 17 | 358 | 171 | 251 | 247 | −4 |
+| 161 | 1 | 2 | 370 | 154 | 248 | 238 | −10 |
+| 173 | 1 | 4 | 498 | 286 | 342 | 340 | −2 |
+| 174 | 1 | 13 | 400 | 311 | 344 | 379 | +35 |
+| 175 | 1 | 11 | 450 | 239 | 332 | 344 | +12 |
+| 176 | 1 | 24 | 482 | 229 | 329 | 324 | −5 |
+| 177 | 1 | 15 | 500 | 202 | 327 | 313 | −14 |
+| 178 | 3 | 9 | 1,456 | 554 | 997 | 949 | −48 |
+| 178 | 2 | 4 | 966 | 381 | 667 | 637 | −30 |
+| 178 | 1 | 0 | 478 | 208 | 330 | 322 | −8 |
+
+`edgeCounts20` and `edgeCounts21` certify these counts. Theorems
+`excludedEdges20` and `excludedEdges21` exclude any ready trial
+whose six totals are proportional to a failed assignment, even under
+arbitrary positive integer rescaling on both sides. `survivingEdges21`
+proves `jointWithEdges` for the two surviving assignments. Graph
+realisability would require additional checks. The original `joint` predicate, its
+denominator minima and the graph endpoints are unchanged.
+
+### Equivalent payment test
+
+For a joint profile write P for the sum of `Sample.paid` over the full
+list from `withTags`. Each deleted vertex has r = m − q marked neighbours
+in I. Let R = Σ_K r. The signed inactive balance is zero, so subtracting
+it from P leaves P unchanged. This cancels the inactive rows and their
+degrees. The surviving active rows then contribute Σ_A(m + 2b − d₀ − d₁).
+A deleted row contributes q + 2r − 2(8 + e) − 2(2B − b − h). Hence
+
+    Σ_K q + L − 2Σ_K(8 + e) = P − 2R.
+
+[MarkedPayment.lean](lean/MarkedPayment.lean) proves this identity and
+the equivalent test **P ≥ 2R** for every joint profile at caps 20 and 21.
+The original paid inequality requires only P ≥ 0. At order 178 all three
+assignments have P = 0. The required lower bounds in numerator units
+are 16 for `Unit178`, 60 for `Half178` and 96 for the denominator-three
+assignment. A checker can therefore evaluate the cut with the existing
+paid sum and the deletion rows alone.
+
 ## Using the general interface
 
 [TrialInterface.lean](lean/TrialInterface.lean) defines `Trial`, indexed
@@ -315,13 +417,16 @@ pairs, provided its proof discharges that same interface.
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the
 archived and new Lean data. This independently checks both sides of the
-eight cuts, all three fixed-host bounds and each joint profile. The full
-Lean build also checks every theorem without calling a solver.
+eight cuts, all three fixed-host bounds and the first eight joint
+profiles. It checks the marked crossings and payment identity for
+each of those profiles. The full Lean build also checks every theorem
+without calling a solver.
 
 For the order-178 result alone, run `python3 -B denominators178.py`.
 It reads both Lean witnesses and the proof tree, recomputes the
 terminal bounds by direct enumeration at each archived width, checks
-the side sums and verifies all 26 contradictions with Python integers.
+the side sums, verifies all 26 contradictions with Python integers and
+replays the marked-edge and payment tests on both new assignments.
 This replay is part of `verify.py --arithmetic-only`.
 
 The optional searches below concern the earlier assignments and use

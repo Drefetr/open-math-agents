@@ -1,5 +1,4 @@
-import Selection
-import PriceModel
+import DeletionEdges
 
 /-! Integer data shared by the graph reduction and the price checker.
     A trial has one row per vertex. The two terminal degrees at a surviving
@@ -41,6 +40,37 @@ instance (sum : (CutRow → ℤ) → ℤ) : Decidable (parity sum) := by
 def tagged (t : Trial n) : Finset (Fin n) :=
   (univ.filter (fun x => (t.row x).live = true)) \ insert t.last t.pre
 
+/-- Integer statistics for the marked edges consumed by all deletions.
+    Both the graph record and the weighted profiles use the same formulas. -/
+structure EdgeTotals where
+  required : ℤ
+  qSum : ℤ
+  bareCross : ℤ
+  marked : ℤ
+  bare : ℤ
+  pairSum : ℤ
+  deriving DecidableEq
+
+def edgeTotals (deleted : (CutRow → ℤ → ℤ → ℤ) → ℤ)
+    (stay : (CutRow → ℤ) → ℤ) (pairSum : ℤ) : EdgeTotals :=
+  ⟨deleted (fun _ e _ => 8 + e), deleted (fun x _ _ => x.q),
+    deleted (fun x _ B => 2*B - x.b - x.h), stay (fun x => x.m), stay (fun x => x.b), pairSum⟩
+
+def EdgeTotals.terminalMarked (a : EdgeTotals) := a.pairSum - 2 * (a.bare - a.bareCross)
+
+def EdgeTotals.lost (a : EdgeTotals) := a.marked - a.terminalMarked
+
+def EdgeTotals.availableTwice (a : EdgeTotals) := a.qSum + a.lost
+
+def EdgeTotals.Fits (a : EdgeTotals) : Prop := 2 * a.required ≤ a.availableTwice
+
+instance (a : EdgeTotals) : Decidable a.Fits := by unfold EdgeTotals.Fits; infer_instance
+
+def edges (t : Trial n) : EdgeTotals :=
+  edgeTotals (fun f => ∑ x ∈ insert t.last t.pre, f (t.row x) (t.e x) (t.B x))
+    (fun f => ∑ x ∈ t.tagged, f (t.row x))
+    (∑ x ∈ t.tagged, ((t.degree false x : ℤ) + t.degree true x))
+
 structure Ready (t : Trial n) (s k : ℕ) : Prop where
   count : ∑ x, (t.row x).count = (s : ℤ)
   erased : t.pre.card = k
@@ -52,9 +82,17 @@ structure Ready (t : Trial n) (s k : ℕ) : Prop where
   side : ∀ i, 2 ∣ ∑ x, (t.degree i x : ℤ)
   first : 0 < k → ∃ x ∈ t.pre, t.e x = (t.row x).excess ∧ t.B x = (t.row x).b ∧
     ∀ y, (t.row y).live = true → initial (t.row y) ≤ initial (t.row x)
+  edgeCut : t.edges.Fits
   survivorBounds : ∀ x ∉ t.pre, x ≠ t.last →
     2*((t.row x).h : ℤ) + (t.row x).r ≤ (t.degree false x : ℤ) + t.degree true x ∧
     (t.degree false x : ℤ) + t.degree true x ≤ (t.row x).width
+
+/-- All preliminary deletions and the last deletion draw from the
+    same set of marked edges. No parity or division is needed. -/
+theorem Ready.markedCut {t : Trial n} {s : ℕ} (h : t.Ready s k) :
+    2 * (∑ x ∈ insert t.last t.pre, (8 + t.e x)) ≤
+      (∑ x ∈ insert t.last t.pre, ((t.row x).q : ℤ)) + t.edges.lost :=
+  h.edgeCut
 
 /-- Initially inactive vertices cannot be erased. -/
 theorem Ready.budget {t : Trial n} {s : ℕ} (h : t.Ready s k)
@@ -147,13 +185,60 @@ theorem tagged_record (d : Bool → Fin n → ℕ) :
     mem_insert,mem_inter,mem_erase]
   tauto
 
+private theorem deleted_record (d : Bool → Fin n → ℕ) :
+    insert (record G T z D d).last (record G T z D d).pre = univ \ T.erase z := by
+  ext x
+  simp [record]
+  tauto
+
+private theorem splitTerminal (H : SimpleGraph (Fin n)) (F A : Finset (Fin n)) :
+    (∑ x ∈ A, into H univ x) - (∑ x ∈ A, into H (univ \ F) x) = ∑ x ∈ A, into H F x := by
+  rw [sub_eq_iff_eq_add',← sum_add_distrib]
+  exact sum_congr rfl fun _ _ => (sum_sdiff (subset_univ F)).symm
+
+/-- Reconstruct the marked mass on surviving active vertices using
+    only the paired degrees, initial bare degrees and deletion labels. -/
+theorem terminalMarked_record (s : Series C q β G T z D univ k p) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
+    (record G T z D (fun i => graphDegree (side (untrimmed good) i))).edges.terminalMarked =
+    ∑ x ∈ T.erase z ∩ activeSet G, into (markedGraph G) (T.erase z) x := by
+  have load := sides_active_load (S := T.erase z ∩ activeSet G) inter_subset_left (untrimmed good)
+  simp only [loadOn,weighted,sum_add_distrib,← Finset.mul_sum] at load
+  unfold EdgeTotals.terminalMarked edges edgeTotals
+  simp only [tagged_record,deleted_record]
+  simp only [record,sum_add_distrib]
+  rw [s.bareCrossing]
+  simp only [mb]
+  rw [splitTerminal,load]
+  ring
+
+theorem lost_record (s : Series C q β G T z D univ k p) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
+    (record G T z D (fun i => graphDegree (side (untrimmed good) i))).edges.lost =
+    ∑ x ∈ T.erase z ∩ activeSet G, into (markedGraph G) (univ \ T.erase z) x := by
+  rw [EdgeTotals.lost,terminalMarked_record s good]
+  unfold edges edgeTotals
+  rw [tagged_record]
+  simp only [record,mm]
+  have := splitTerminal (markedGraph G) (T.erase z) (T.erase z ∩ activeSet G)
+  omega
+
+theorem edgeCut_record (s : Series C q β G T z D univ k p) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
+    (record G T z D (fun i => graphDegree (side (untrimmed good) i))).edges.Fits := by
+  rw [EdgeTotals.Fits,EdgeTotals.availableTwice,lost_record s good]
+  unfold edges edgeTotals
+  rw [deleted_record]
+  exact s.markedEdges
+
 theorem ready (s : Series C q β G T z D univ k p) {c}
     (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
     (record G T z D (fun i => graphDegree (side (untrimmed good) i))).Ready (supportSize G) k := by
   have last := s.last.2.1
   have onT (x) (h : Live G T x) : (cutRow G x).live = true :=
     (onSet G x).mpr (liveSet_subset (subset_univ T) (mem_filter.mpr ⟨h.mem,h⟩))
-  refine ⟨count_live G,length s,onT _ last,?_,bareFlow_zero G,markFlow_zero G,graph_parity G,?_,?_,?_⟩
+  refine ⟨count_live G,length s,onT _ last,?_,bareFlow_zero G,markFlow_zero G,graph_parity G,
+    ?_,?_,edgeCut_record s good,?_⟩
   · intro x hx
     have live := (s.pre hx).2.1
     exact ⟨(onSet G x).mpr (liveSet_subset (subset_univ _) (mem_filter.mpr ⟨live.mem,live⟩)),
@@ -184,11 +269,7 @@ theorem ready (s : Series C q β G T z D univ k p) {c}
     have pair := sides_active_load (singleton_subset_iff.mpr hx) (untrimmed good)
     simp only [loadOn,sum_singleton] at pair
     dsimp only [record]
-    have sub : (activeSet G)ᶜ ⊆ T.erase z := by
-      intro y hy
-      by_contra miss
-      have live := (s.chosen (mem_sdiff.mpr ⟨mem_univ y,miss⟩)).2
-      exact mem_compl.mp hy (mem_inter.mp (live_in_active (mem_filter.mpr ⟨live.mem,live⟩))).2
+    have sub := s.inactiveRemain
     have lb := into_mono (bare G) sub x
     have lm := into_mono (markedGraph G) sub x
     rw [into_card (bare G) (activeSet G)ᶜ] at lb
@@ -240,7 +321,11 @@ theorem route {M : PriceCheck.Model} {H : SimpleGraph (Fin M.n)}
 #print axioms reduce
 #print axioms graph_parity
 #print axioms tagged_record
+#print axioms terminalMarked_record
+#print axioms lost_record
+#print axioms edgeCut_record
 #print axioms ready
+#print axioms Ready.markedCut
 #print axioms Ready.budget
 #print axioms Ready.tagged_card
 end Trial

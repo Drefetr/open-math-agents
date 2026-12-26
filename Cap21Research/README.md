@@ -49,9 +49,9 @@ the original checker do not assert minimality for a strengthened checker.
 graph-to-checker interface over the cap, order and witness parameters.
 A trial records one row per vertex, the actual deletions, and both
 terminal degrees for each vertex. The interface supplies necessary
-parity, initial selection and local degree constraints. The order-179
-proof instantiates the interface with the scalar certificate for every
-trial in the specified grid cell.
+parity, initial selection, local degree and marked-edge constraints.
+The order-179 proof uses the same scalar certificate for every trial
+in a given grid cell.
 
 The [active-survivor inequality](Refinements.md#pairing-the-active-survivors)
 rules out every pairing of the eight archived degree histograms. Five
@@ -60,13 +60,22 @@ orders allow new tagged degrees with the original host counts. At 161,
 change in the host data. Reweighting the same host types gives
 [joint assignments](lean/Reweighted.lean) there too.
 
-At order 178, [Lean proves two minimum denominators](lean/Denominators178.lean).
-Arbitrary reweighting of the 33 archived host labels has minimum
-denominator **two**. With the full host domain, [an integral joint
-profile](lean/Unit178.lean) uses 11 new labels and passes both side
-comparisons with sums 0 and 6. Thus all eight cells have integral
-joint profiles when host types are free. See the [proof and exact
+At order 178, [Lean proves two minimum denominators](lean/Denominators178.lean)
+for the original `joint` predicate. Arbitrary reweighting of the 33
+archived host labels has minimum denominator **two**. With the full
+host domain, [an integral joint profile](lean/Unit178.lean) uses 11 new
+labels and passes both side comparisons with sums 0 and 6. Thus all
+eight cells have integral joint profiles when host types are free.
+See the [proof and exact
 replay](Refinements.md#minimum-denominators-at-order-178).
+
+The [marked-edge count](Refinements.md#marked-edges-used-by-deletions)
+rules out eight of the ten joint assignments, including all three at
+178. Only 174 and 175 pass `jointWithEdges` among these examples.
+[Lean proves](lean/MarkedPayment.lean) that a joint profile passes the
+cut exactly when its paid surplus covers twice the number of marked
+edges from deleted to initially inactive vertices. Whether a different
+joint assignment passes this test at 178 remains open.
 
 ## From prices to the graph theorem
 
@@ -120,8 +129,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 287 compiled
-modules, their kernel replays and 347 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 290 compiled
+modules, their kernel replays and 366 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 
