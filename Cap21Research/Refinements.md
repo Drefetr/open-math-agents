@@ -104,6 +104,111 @@ things, consistency of the full sequence of live sets and the joint
 realisation of the two terminal graphs. The cap-20 and cap-21 minimum
 theorems refer to their respective original scalar checkers.
 
+## Pairing the active survivors
+
+Let A be the initially active vertices left after the preliminary and
+final erasures. It has s − k − 1 members. At **each** surviving vertex x,
+the sum of the two side degrees lies between two quantities on the
+initial row.
+
+    2h(x) + r′(x) ≤ d₀(x) + d₁(x) ≤ W(x)
+
+The singleton terminal load is the surviving marked degree plus twice
+the surviving bare degree. Initially inactive neighbours are never
+erased, giving the lower bound. Including all initial neighbours gives
+the upper bound. [TrialInterface.lean](lean/TrialInterface.lean) proves
+both in `Trial.ready`, identifies A in `tagged_record` and counts it in
+`Ready.tagged_card`. The original inactive bound remains available as
+`Ready.budget`.
+
+[TrialBudget.lean](lean/TrialBudget.lean) proves `Ready.activeCut` for
+every integer r.
+
+    ∑ x ∈ A (2r − W(x))₊ ≤ ∑ x ∈ A [(r − d₀(x))₊ + (r − d₁(x))₊]
+
+The two sides depend only on the initial survivor rows and the pooled
+tagged degree counts. Each archived `d1` sample contributes **twice**
+its recorded multiplicity. [SurvivorProfiles.lean](lean/SurvivorProfiles.lean)
+proves all eight violations and `noMatching20` and `noMatching21`.
+Even arbitrary reassignment between sides and further rational splitting
+of the weights cannot pair these two histograms. The archive is unchanged.
+
+| Order | r | Left | Right | Violation |
+|---|---:|---:|---:|---:|
+| 160 | 11 | 23 | 0 | 23 |
+| 161 | 12 | 42 | 0 | 42 |
+| 173 | 11 | 24 | 0 | 24 |
+| 174 | 12 | 57 | 42 | 15 |
+| 175 | 13 | 73 | 0 | 73 |
+| 176 | 12 | 54 | 0 | 54 |
+| 177 | 13 | 90 | 52 | 38 |
+| 178 | 13 | 359/4 | 0 | 359/4 |
+
+## What can change when degrees are chosen anew?
+
+At **160, 173, 174, 175 and 177**, changing just the tagged degree values
+suffices. [JointProfiles.lean](lean/JointProfiles.lean) retains every
+host multiplicity, deletion label and inactive degree. A tag block
+contains a count, a zero-based index in the surviving active rows and
+two degrees. The checker requires the blocks to exhaust each row
+exactly. It checks both bounds at that row before expanding to the
+original six groups. It also tests each side separately for both group
+counts, even total degree and nonnegative comparison sum.
+
+At **161, 176 and 178**, even replacing every terminal degree on both
+sides fails with the original host counts and deletion labels.
+[FixedHosts.lean](lean/FixedHosts.lean) uses only the two width
+histograms, the cap and the two degree budgets. The signed inactive flow
+fixes the inactive sum I. If P is the host contribution to the paid
+inequality, the active sum is at most P − I. The combined comparison
+must be nonnegative. The bounds below are in the original profile units.
+
+| Order | Active budget | Inactive budget | Combined comparison at most |
+|---|---:|---:|---:|
+| 161 | 1,032 | 2,972 | −120 |
+| 176 | 1,452 | 2,676 | −128 |
+| 178 | 6,210/4 | 10,924/4 | −2,996/4 = −749 |
+
+For the one-degree comparison contribution z, take the difference
+u = z(t) − z(t−1). For each width W, bound z(l) + z(r) − u(l+r) by
+evaluating it at the balanced split of min(W,2t). Lean verifies u ≥ 0
+and checks **every** ordered pair l,r in [0,C] with l+r ≤ W. Summing and
+using the degree budget proves the bound even after clearing a further
+denominator. The active values of t are 13, 14 and 15 respectively.
+The inactive value is 17 throughout. The Python replay instead takes
+the maximum directly over all allowed pairs.
+
+### Reweighting the same host types
+
+[Reweighted.lean](lean/Reweighted.lean) changes multiplicities and
+degrees at the three remaining orders. The `usesHosts` test checks that
+each role, initial cut row and deletion label already occurred at the
+same order. The following are the new joint assignments. Entries in the
+last two columns are numerators with the indicated denominator.
+
+| Order | Host multiplicities | Denominator | Side degree sums | Side comparison sums |
+|---|---|---:|---|---|
+| 160 | Fixed | 1 | 1,970 and 1,968 | 2 and 4 |
+| 161 | Reweighted | 1 | 2,002 and 2,002 | 14 and 6 |
+| 173 | Fixed | 1 | 1,954 and 1,954 | 120 and 170 |
+| 174 | Fixed | 1 | 2,022 and 1,996 | 3,506 and 94 |
+| 175 | Fixed | 1 | 2,048 and 2,032 | 2,274 and 178 |
+| 176 | Reweighted | 1 | 2,070 and 2,070 | 128 and 128 |
+| 177 | Fixed | 1 | 2,108 and 2,108 | 6 and 18 |
+| 178 | Reweighted | 3 | 6,436 and 6,436 | 0 and 0 |
+
+[JointCuts.lean](lean/JointCuts.lean) proves that the checked blocks give
+a matching of the prescribed histograms and that all eight new profiles
+pass the active cut for every integer r. The inactive degrees still come
+in equal pairs on their original rows. The `joint_block` theorems apply
+weak duality to the original scalar checker.
+
+At 178, evenness is checked on the **scaled** sums. The denominator-three
+profile is a rational obstruction. Whether an integral assignment exists
+there remains unresolved. None of the profiles constructs a graph or
+certifies a complete deletion sequence. Both graph endpoints and the
+scope of the original minimum theorems are unchanged.
+
 ## Using the general interface
 
 [TrialInterface.lean](lean/TrialInterface.lean) defines `Trial`, indexed
@@ -123,30 +228,44 @@ pairs, provided its proof discharges that same interface.
 
 ## Repeating the tests
 
-Run `python3 -B check_profiles.py` here for a separate integer replay.
-It checks the archived Lean data against the coefficient formulas,
-including the sign of each threshold inequality. The full Lean build
-checks every theorem and does not call a solver.
+Run `python3 -B check_profiles.py` here for a solver-free replay of the
+archived and new Lean data. This independently checks both sides of the
+eight cuts, all three fixed-host bounds and each joint profile. The full
+Lean build also checks every theorem without calling a solver.
 
-For a fresh paired search, run the following with an unused output path.
+The optional searches below use fresh output paths. The first keeps
+the host counts and inactive degrees fixed. The second reweights only
+host types present at the given order. Neither requires a price search.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 -B paired_search.py 160 /tmp/paired160.json
-OPENBLAS_NUM_THREADS=1 python3 -B paired_search.py 178 /tmp/paired178.json
+for n in 160 173 174 175 177
+do
+  OPENBLAS_NUM_THREADS=1 python3 -B paired_search.py "$n" "/tmp/fixed$n.json"
+done
+for n in 161 176 178
+do
+  OPENBLAS_NUM_THREADS=1 python3 -B paired_search.py "$n" "/tmp/reweighted$n.json" \
+    --hosts reweight --restrict-degrees
+done
 ```
 
-The program solves one LP with the extra thresholds, keeps near-maximal
-rows, then imposes integer counts, parity and a prescribed first score.
-The JSON file records the order and denominator, followed by rows with
-a multiplicity, role and seven integers
-`[marked, bare, bare into support, marked into support, e, B, d]`.
-The search at 178 defaults to denominator four. Use `--denominator 1`
-for the integer test. The solver only proposes data. Every returned solution is checked with
-unbounded integers. Changing the radius, score, time limit or solver
-can change the answer. Failure to find an assignment gives no certificate
-of infeasibility.
+The default fixed search enumerates every possible ordered active pair
+within the two bounds. The optional `--restrict-degrees` flag limits the
+proposal ranges for the reweighting experiments. Omitting it allows all
+ordered pairs for both groups. At 178, the original counts are in units
+of one quarter and the reweighting search defaults to thirds. Use
+`--denominator 1` with `--hosts reweight` to try integral weights.
+Only `--hosts shortlist` runs a new LP to propose other host types.
 
-The search uses SciPy 1.17.0 and NumPy 2.3.5. The optional CP-SAT and
-SCIP backends used OR-Tools 9.15.6755 and PySCIPOpt 6.4.0 respectively.
-The fixed solver settings in the script select the backend for each
-order. Use `--solver highs` for SciPy alone.
+Each JSON row contains a multiplicity, one of the four host roles and
+eight integers `[marked, bare, bare into support, marked into support,
+e, B, left, right]`. Erased rows have zero degree placeholders. The
+integer solver receives both degrees together on one column. The exact
+replay expands a surviving row into one host and one degree on each
+side. No free-standing terminal samples can be proposed.
+
+The searches use SciPy 1.17.0 and NumPy 2.3.5. The fixed searches and
+the reweighting at 161 use HiGHS. The reweightings at 176 and 178 use
+PySCIPOpt 6.4.0. Use `--solver highs` for SciPy alone or `--solver cp`
+for OR-Tools 9.15.6755. Solver versions and time limits may affect which
+assignment is returned. Failure to find one gives no infeasibility proof.

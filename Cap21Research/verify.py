@@ -19,7 +19,8 @@ sys.path.insert(0, str(BASE))
 PRIOR = "Comparison20 Host162 Terminal162 Bid162 Generator162 Limit20 Dual20 Profiles20".split()
 CORE = """Comparison21 Host179 Peak179 Terminal179 Bid179 TrialInterface Route179 Refinement20
 HostPrice21 Suffix179 TerminalPrice21 CutPrice21 GroupPrice21 Crossing179
-Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21 Rows179 Blocks179 Axes179
+Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21
+SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
@@ -30,10 +31,17 @@ REPORTS = {
     "Minimum21": {"minimum21"},
     "Profiles21": {f"impossible{n}" for n in range(173, 179)},
     "All179": {"covered179"},
-    "TrialInterface": {"route", "reduce", "graph_parity", "ready"},
+    "TrialInterface": {"route", "reduce", "graph_parity", "ready", "tagged_record", "budget", "tagged_card"},
     "Refinement20": {"original160", "original161", "refined160", "refined161",
                      "stillBlocked160", "stillBlocked161", "excluded_supports"},
-    "TrialBudget": {"cut", "violations20", "violations21"},
+    "TrialBudget": {"gap_pair", "cut", "matched", "activeCut", "violations20", "violations21"},
+    "SurvivorProfiles": {"activeViolations20", "activeViolations21", "noMatching20", "noMatching21"},
+    "FixedHosts": {"bound", "exclude"} | {f"{tag}{n}" for n in (161, 176, 178)
+                                          for tag in ("bound", "noRetag")},
+    "JointProfiles": {f"{tag}{n}" for n in (160, 173, 174, 175, 177)
+                      for tag in ("joint", "joint_block")},
+    "Reweighted": {f"{tag}{n}" for n in (161, 176, 178) for tag in ("joint", "joint_block")},
+    "JointCuts": {"attached_matched", "jointCuts20", "jointCuts21"},
     "Paired20": {"all_cuts", "paired160", "paired161", "paired_block160", "paired_block161"},
     "Paired21": {"all_cuts"} | {f"{tag}{n}" for n in range(173, 179)
                                 for tag in ("paired", "paired_block")},
@@ -104,6 +112,10 @@ def audit(name, src, log):
     if not reports and not (name.startswith("Col179") or name in {"Values179", "Bid179", "Threshold179", "Bid162"}):
         raise ValueError(f"Missing axiom inspection in {name}")
     required = REPORTS.get(name)
+    if name == "TrialBudget" and {t for t, _ in reports if t.endswith(".cut")} != {
+        "Erdos151.Adaptive.Trial.Ready.cut", "Erdos151.Adaptive.Trial.Marginals.Matched.cut"
+    }:
+        raise ValueError("Inspect both terminal degree inequalities")
     if required and {t.split(".")[-1] for t, _ in reports} != required:
         raise ValueError(f"Incomplete axiom inspection in {name}")
     for theorem, axioms in reports:

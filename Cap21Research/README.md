@@ -53,6 +53,15 @@ parity, initial selection and local degree constraints. The order-179
 proof instantiates the interface with the scalar certificate for every
 trial in the specified grid cell.
 
+The [active-survivor inequality](Refinements.md#pairing-the-active-survivors)
+rules out every pairing of the eight archived degree histograms. Five
+orders allow new tagged degrees with the original host counts. At 161,
+176 and 178, the [fixed-host bounds](lean/FixedHosts.lean) force a
+change in the host data. Reweighting the same host types gives
+[joint assignments](lean/Reweighted.lean) there too. Seven assignments
+are integral. The assignment at 178 has denominator three and zero
+comparison slack on each side.
+
 ## From prices to the graph theorem
 
 [Comparison21.lean](lean/Comparison21.lean) advances the cap-20 edge floor.
@@ -105,8 +114,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 276 compiled
-modules, their kernel replays and 291 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 281 compiled
+modules, their kernel replays and 329 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 

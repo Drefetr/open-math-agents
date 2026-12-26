@@ -1,5 +1,6 @@
 """Exact checks of the recorded samples, independent of the search solvers."""
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 import re
 import sys
@@ -28,7 +29,7 @@ def expand(rows):
             yield 2*count, "d0", (0, 0, 0, 0, 0, 0, d)
 
 
-def check(cap, n, rows, den, integral=False):
+def check(cap, n, rows, den, integral=False, *, linked=False):
     s, k, m = (70, 26, -18) if cap == 20 else (94, 35, -20)
     width = cap-8
     base = 16+8*k
@@ -51,7 +52,7 @@ def check(cap, n, rows, den, integral=False):
             if role == "d0":
                 signed["inactive"] -= count*d
                 violation -= count*max(0, 16-d)
-            if integral:
+            if integral and not linked:
                 assert count % 2 == 0
                 parity["side"] += count//2*d
             continue
@@ -107,9 +108,115 @@ def check(cap, n, rows, den, integral=False):
     for c, t, cs, ts in cuts.values():
         assert min(c, t) >= den*base and min(cs, ts) >= den*(base-discount)
     if integral:
-        assert den == 1 and all(v % 2 == 0 for v in parity.values())
+        assert den == 1
+    if integral or linked:
+        assert all(v % 2 == 0 for v in parity.values())
         assert max(initial) in first
     return parity["bare"], violation
+
+
+def joint_check(cap, n, rows, den=1):
+    """Expand linked labels only after checking the two degrees on each host."""
+    k = 26 if cap == 20 else 35
+    flat = []
+    degree = [0, 0]
+    comparison = [0, 0]
+    for count, role, (z, b, a, w, e, B, left, right) in rows:
+        assert role in ("stay", "pre", "last", "idle")
+        flat.append((count, role, (z, b, a, w, e, B, 0)))
+        if role in ("pre", "last"):
+            assert left == right == 0
+            continue
+        assert 2*(b-a) + z-w <= left+right <= z+2*b
+        for i, d in enumerate((left, right)):
+            assert 0 <= d <= cap
+            degree[i] += count*d
+            comparison[i] -= count*Z(cap, n-1-k, d)
+            flat.append((count, "d1" if role == "stay" else "d0", (0, 0, 0, 0, 0, 0, d)))
+    assert min(comparison) >= 0
+    assert all(x % 2 == 0 for x in degree)
+    check(cap, n, flat, den, den == 1, linked=True)
+    return degree, comparison
+
+
+def attach(rows, tags):
+    """Use the archived idle pairs and substitute only the tagged degrees."""
+    stay = [(c, x) for c, role, x in rows if role == "stay"]
+    remaining = [c for c, _ in stay]
+    result = []
+    for count, i, left, right in tags:
+        assert 0 <= i < len(stay) and 0 < count <= remaining[i]
+        remaining[i] -= count
+        result.append((count, "stay", (*stay[i][1][:6], left, right)))
+    assert not any(remaining)
+    for count, role, x in rows:
+        if role in ("pre", "last", "idle"):
+            result.append((count, role, (*x, x[-1])))
+    return result
+
+
+def read_tags(n):
+    module = "Reweighted" if n in BOUNDS else "JointProfiles"
+    text = (ROOT / f"lean/{module}.lean").read_text()
+    raw = text.split(f"def tags{n} : List Tag := [\n")[1].split("]")[0]
+    return [tuple(map(int, re.fullmatch(r"  ⟨(\d+),(\d+),(\d+),(\d+)⟩", line).groups()))
+            for line in raw.split(",\n")]
+
+
+def active_sums(rows, r):
+    lhs = sum(c*max(0, 2*r-z-2*b) for c, g, (z, b, *_) in rows if g == "stay")
+    rhs = sum(2*c*max(0, r-x[-1]) for c, g, x in rows if g == "d1")
+    return lhs, rhs
+
+
+def fixed_upper(cap, n, rows):
+    """Check every allowed pair directly, using the original host budgets."""
+    k = 26 if cap == 20 else 35
+    score = [-Z(cap, n-1-k, d) for d in range(cap+1)]
+    paid = idle = 0
+    pools = {"stay": Counter(), "idle": Counter()}
+    for c, role, (z, b, a, w, e, B, _) in rows:
+        if role == "d1":
+            continue
+        paid += c*(z+2*b)
+        if role in pools:
+            pools[role][z+2*b] += c
+            if role == "idle":
+                idle += c*(z+2*b)
+        else:
+            paid -= c*(16+2*e+4*B)
+            idle -= c*(2*(b-a)+z-w)
+
+    def upper(group, limit, t):
+        step = score[t]-score[t-1]
+        assert step >= 0
+        total = step*limit
+        for width, count in pools[group].items():
+            total += count*max(score[l]+score[r]-step*(l+r)
+                               for l in range(cap+1) for r in range(cap+1) if l+r <= width)
+        return total
+
+    t, target = BOUNDS[n]
+    value = upper("idle", idle, 17) + upper("stay", paid-idle, t)
+    assert value == target < 0
+    return value
+
+
+def audit_active(cap, n, rows, den):
+    r, lhs, rhs = PAIRED[n]
+    assert active_sums(rows, r) == (lhs, rhs) and lhs > rhs
+    assert max(a-b for a, b in (active_sums(rows, i) for i in range(cap+1))) == lhs-rhs
+    print(f"{n} r={r} active deficit {Fraction(lhs-rhs, den)}", end=", ")
+    if n in BOUNDS:
+        limit = Fraction(fixed_upper(cap, n, rows), den)
+        print(f"fixed-host comparison <= {limit}", end=", ")
+        new = list(read(ROOT / "lean/Reweighted.lean", f"hosts{n}"))
+        assert {(g, x[:6]) for _, g, x in new} <= {
+            (g, x[:6]) for _, g, x in rows if g in ("stay", "pre", "last", "idle")}
+        rows = new
+        den = 3 if n == 178 else 1
+    degree, comparison = joint_check(cap, n, attach(rows, read_tags(n)), den)
+    print(f"joint denominator {den}, degree sums {degree}, comparisons {comparison}")
 
 
 def audit():
@@ -128,14 +235,21 @@ def audit():
                 new = list(read(ROOT / "lean/Refinement20.lean", f"integral{n}"))
                 assert {(r, x) for _, r, x in new} <= {(r, x) for _, r, x in original}
                 assert check(cap, n, new, 1, True) == {160: (2190, 36), 161: (2176, 48)}[n]
-            if n in PAIRED:
-                paired = list(read(ROOT / f"lean/Paired{cap}.lean", f"pairs{n}"))
-                _, delta = check(cap, n, expand(paired), 4 if n == 178 else 1, n != 178)
-                assert delta <= 0
-    print(f"Rechecked eight original profiles, two integer reweightings and {len(PAIRED)} paired profiles.")
+            paired = list(read(ROOT / f"lean/Paired{cap}.lean", f"pairs{n}"))
+            den = 4 if n == 178 else 1
+            _, delta = check(cap, n, expand(paired), den, n != 178)
+            assert delta <= 0
+            audit_active(cap, n, paired, den)
+    print("Rechecked eight original profiles, two integer reweightings, eight inactive pairings "
+          "and eight joint profiles.")
 
 
-PAIRED = {160, 161, 173, 174, 175, 176, 177, 178}
+# Threshold and both numerators, in the original units of each archive.
+PAIRED = {
+    160: (11, 23, 0), 161: (12, 42, 0), 173: (11, 24, 0), 174: (12, 57, 42),
+    175: (13, 73, 0), 176: (12, 54, 0), 177: (13, 90, 52), 178: (13, 359, 0),
+}
+BOUNDS = {161: (13, -120), 176: (14, -128), 178: (15, -2996)}
 
 if __name__ == "__main__":
     audit()

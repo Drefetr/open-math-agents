@@ -37,6 +37,10 @@ instance (sum : (CutRow → ℤ) → ℤ) : Decidable (parity sum) := by
   unfold parity
   infer_instance
 
+/-- The active vertices left after the preliminary and final erasures. -/
+def tagged (t : Trial n) : Finset (Fin n) :=
+  (univ.filter (fun x => (t.row x).live = true)) \ insert t.last t.pre
+
 structure Ready (t : Trial n) (s k : ℕ) : Prop where
   count : ∑ x, (t.row x).count = (s : ℤ)
   erased : t.pre.card = k
@@ -48,8 +52,33 @@ structure Ready (t : Trial n) (s k : ℕ) : Prop where
   side : ∀ i, 2 ∣ ∑ x, (t.degree i x : ℤ)
   first : 0 < k → ∃ x ∈ t.pre, t.e x = (t.row x).excess ∧ t.B x = (t.row x).b ∧
     ∀ y, (t.row y).live = true → initial (t.row y) ≤ initial (t.row x)
-  budget : ∀ x, (t.row x).live = false →
+  survivorBounds : ∀ x ∉ t.pre, x ≠ t.last →
+    2*((t.row x).h : ℤ) + (t.row x).r ≤ (t.degree false x : ℤ) + t.degree true x ∧
     (t.degree false x : ℤ) + t.degree true x ≤ (t.row x).width
+
+/-- Initially inactive vertices cannot be erased. -/
+theorem Ready.budget {t : Trial n} {s : ℕ} (h : t.Ready s k)
+    (x : Fin n) (off : (t.row x).live = false) :
+    (t.degree false x : ℤ) + t.degree true x ≤ (t.row x).width := by
+  refine (h.survivorBounds x ?_ ?_).2
+  · intro hx
+    exact Bool.false_ne_true (off.symm.trans (h.before x hx).1)
+  · rintro rfl
+    exact Bool.false_ne_true (off.symm.trans h.live)
+
+theorem Ready.tagged_card {t : Trial n} {s : ℕ} (h : t.Ready s k) :
+    t.tagged.card = s - (k+1) := by
+  have live : (univ.filter fun x => (t.row x).live = true).card = s := by
+    have count := h.count
+    simpa only [CutRow.count,sum_boole,Nat.cast_inj] using count
+  have last : t.last ∉ t.pre := fun e => (h.before _ e).2 rfl
+  have sub : insert t.last t.pre ⊆ univ.filter fun x => (t.row x).live = true := by
+    intro x hx
+    refine mem_filter.mpr ⟨mem_univ _,?_⟩
+    rcases mem_insert.mp hx with rfl|hx
+    · exact h.live
+    · exact (h.before _ hx).1
+  rw [tagged,card_sdiff_of_subset sub,live,card_insert_of_notMem last,h.erased]
 
 private theorem twice (H : SimpleGraph (Fin n)) (F : Finset (Fin n)) :
     2 ∣ ∑ y ∈ F, into H F y := by
@@ -111,6 +140,13 @@ def record (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) (z : Fin n)
     (D : Fin n → Finset (Fin n)) (d : Bool → Fin n → ℕ) : Trial n :=
   ⟨cutRow G,univ \ T,z,fun y => extraAt G (D y) y,fun y => into (bare G) (D y) y,d⟩
 
+theorem tagged_record (d : Bool → Fin n → ℕ) :
+    (record G T z D d).tagged = T.erase z ∩ activeSet G := by
+  ext x
+  simp only [tagged,record,mem_sdiff,mem_filter,mem_univ,onSet,root_live,
+    mem_insert,mem_inter,mem_erase]
+  tauto
+
 theorem ready (s : Series C q β G T z D univ k p) {c}
     (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
     (record G T z D (fun i => graphDegree (side (untrimmed good) i))).Ready (supportSize G) k := by
@@ -142,18 +178,23 @@ theorem ready (s : Series C q β G T z D univ k p) {c}
         have l := least y ly
         rw [score _ _ _ live,score _ _ _ ly] at l
         omega
-  · intro x off
-    change (cutRow G x).live = false at off
-    have hx : x ∈ T.erase z := by
-      by_contra miss
-      have l := (s.chosen (mem_sdiff.mpr ⟨mem_univ x,miss⟩)).2
-      have := (onSet G x).mpr (liveSet_subset (subset_univ _) (mem_filter.mpr ⟨l.mem,l⟩))
-      simp [off] at this
+  · intro x keep ne
+    change x ∉ univ \ T at keep
+    have hx : x ∈ T.erase z := mem_erase.mpr ⟨ne,by simpa using keep⟩
     have pair := sides_active_load (singleton_subset_iff.mpr hx) (untrimmed good)
     simp only [loadOn,sum_singleton] at pair
     dsimp only [record]
-    rw [pair,CutRow.width,CutRow.d,Nat.cast_add,mb,mm]
-    unfold weighted
+    have sub : (activeSet G)ᶜ ⊆ T.erase z := by
+      intro y hy
+      by_contra miss
+      have live := (s.chosen (mem_sdiff.mpr ⟨mem_univ y,miss⟩)).2
+      exact mem_compl.mp hy (mem_inter.mp (live_in_active (mem_filter.mpr ⟨live.mem,live⟩))).2
+    have lb := into_mono (bare G) sub x
+    have lm := into_mono (markedGraph G) sub x
+    rw [into_card (bare G) (activeSet G)ᶜ] at lb
+    rw [into_card (markedGraph G) (activeSet G)ᶜ] at lm
+    rw [pair,row_h,row_r,CutRow.width,CutRow.d,Nat.cast_add,mb,mm]
+    unfold weighted degTo
     have := into_mono (bare G) (subset_univ (T.erase z)) x
     have := into_mono (markedGraph G) (subset_univ (T.erase z)) x
     omega
@@ -198,7 +239,10 @@ theorem route {M : PriceCheck.Model} {H : SimpleGraph (Fin M.n)}
 #print axioms route
 #print axioms reduce
 #print axioms graph_parity
+#print axioms tagged_record
 #print axioms ready
+#print axioms Ready.budget
+#print axioms Ready.tagged_card
 end Trial
 end
 end Erdos151.Adaptive

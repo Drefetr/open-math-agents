@@ -5,14 +5,24 @@ Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-30 handwritten and 246 generated modules
-276 compilations and 276 leanchecker replays passed
+35 handwritten and 246 generated modules
+281 compilations and 281 leanchecker replays passed
+Rebuilt and replayed all 14 modules affected by the survivor refinement.
+Retained 267 unchanged module checks from 52463c331ef8a5b4c13febc1a47a92052d75b8d8.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
 52 directions cover 12880 pairs and 37 peaks
 476560 cells, minimum integer margin 29392 at s=80, k=37, m=-23
-Rechecked eight original profiles, two integer reweightings and 8 paired profiles.
+160 r=11 active deficit 23, joint denominator 1, degree sums [1970, 1968], comparisons [2, 4]
+161 r=12 active deficit 42, fixed-host comparison <= -120, joint denominator 1, degree sums [2002, 2002], comparisons [14, 6]
+173 r=11 active deficit 24, joint denominator 1, degree sums [1954, 1954], comparisons [120, 170]
+174 r=12 active deficit 15, joint denominator 1, degree sums [2022, 1996], comparisons [3506, 94]
+175 r=13 active deficit 73, joint denominator 1, degree sums [2048, 2032], comparisons [2274, 178]
+176 r=12 active deficit 54, fixed-host comparison <= -128, joint denominator 1, degree sums [2070, 2070], comparisons [128, 128]
+177 r=13 active deficit 38, joint denominator 1, degree sums [2108, 2108], comparisons [6, 18]
+178 r=13 active deficit 359/4, fixed-host comparison <= -749, joint denominator 3, degree sums [6436, 6436], comparisons [0, 0]
+Rechecked eight original profiles, two integer reweightings, eight inactive pairings and eight joint profiles.
 476560 24781120 { s: 80, k: 37, m: -23, direction: 21, margin: 29392n }
 Verified both arithmetic replays, comparison tables and all generated files.
 
@@ -38,7 +48,10 @@ lean/TrialInterface.lean
 'Erdos151.Adaptive.Trial.route' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Adaptive.Trial.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Adaptive.Trial.graph_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.tagged_record' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Adaptive.Trial.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.Ready.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.Ready.tagged_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying TrialInterface
 lean/Route179.lean
 'Erdos151.Cap21.necessary_route179' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,6 +113,10 @@ lean/Profiles21.lean
 'Erdos151.Cap21.Limit.impossible178' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Profiles21
 lean/TrialBudget.lean
+'Erdos151.Adaptive.Trial.gap_pair' depends on axioms: [propext, Quot.sound]
+'Erdos151.Adaptive.Trial.Marginals.Matched.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.Ready.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.Ready.activeCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Adaptive.Trial.Ready.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap20.Limit.violations20' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.violations21' depends on axioms: [propext]
@@ -126,6 +143,47 @@ lean/Paired21.lean
 'Erdos151.Cap21.Limit.paired178' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.paired_block178' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Paired21
+lean/SurvivorProfiles.lean
+'Erdos151.Cap20.Limit.activeViolations20' depends on axioms: [propext]
+'Erdos151.Cap20.Limit.noMatching20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.activeViolations21' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.noMatching21' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SurvivorProfiles
+lean/FixedHosts.lean
+'Erdos151.Adaptive.Trial.Pool.Scores.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.FixedHosts.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.Limit.bound161' depends on axioms: [propext]
+'Erdos151.Cap20.Limit.noRetag161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.bound176' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.noRetag176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.bound178' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.noRetag178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedHosts
+lean/JointProfiles.lean
+'Erdos151.Cap20.Limit.joint160' depends on axioms: [propext]
+'Erdos151.Cap20.Limit.joint_block160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint173' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint174' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint175' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block177' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying JointProfiles
+lean/Reweighted.lean
+'Erdos151.Cap20.Limit.joint161' depends on axioms: [propext]
+'Erdos151.Cap20.Limit.joint_block161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint176' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.joint178' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.joint_block178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reweighted
+lean/JointCuts.lean
+'Erdos151.Adaptive.Trial.attached_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.Limit.jointCuts20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.jointCuts21' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying JointCuts
 lean/Rows179.lean
 'Erdos151.Cap21.Replay.member' depends on axioms: [propext, Quot.sound]
 replaying Rows179
