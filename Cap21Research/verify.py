@@ -22,6 +22,7 @@ HostPrice21 Suffix179 TerminalPrice21 CutPrice21 GroupPrice21 Crossing179
 Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21
 SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts
 TerminalBound178 HostSystem178 Branch178 Half178 Unit178 Denominators178 MarkedProfiles MarkedPayment
+EdgeUnit178 EdgeHalf178 EdgeDenominators178
 Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21"]
@@ -46,6 +47,10 @@ REPORTS = {
                       for tag in ("joint", "joint_block")},
     "Reweighted": {f"{tag}{n}" for n in (161, 176, 178) for tag in ("joint", "joint_block")},
     "JointCuts": {"attached_matched", "jointCuts20", "jointCuts21"},
+    "EdgeUnit178": {f"EdgeUnit178{s}" for s in ("Joint", "Cuts", "Block")},
+    "EdgeHalf178": {f"EdgeHalf178{s}" for s in ("Joint", "Cuts", "Block", "Odd")},
+    "EdgeDenominators178": {"edgeDenominators178", "minimumEdgeDenominator178", "edgeData178",
+                            "edgePayment178", "newEdgeHosts178"},
     "MarkedPayment": {"paid_slack20", "edge_paid20", "paid_slack21", "edge_paid21"},
     "MarkedProfiles": {"fits_scale", "fits", "edgeCounts20", "edgeCounts21", "excludedEdges20",
                        "excludedEdges21", "survivingEdges21"},

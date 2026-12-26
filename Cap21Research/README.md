@@ -70,12 +70,20 @@ See the [proof and exact
 replay](Refinements.md#minimum-denominators-at-order-178).
 
 The [marked-edge count](Refinements.md#marked-edges-used-by-deletions)
-rules out eight of the ten joint assignments, including all three at
-178. Only 174 and 175 pass `jointWithEdges` among these examples.
+rules out eight of the first ten joint assignments, including the three
+then known at 178. Only 174 and 175 pass `jointWithEdges` among these examples.
 [Lean proves](lean/MarkedPayment.lean) that a joint profile passes the
 cut exactly when its paid surplus covers twice the number of marked
-edges from deleted to initially inactive vertices. Whether a different
-joint assignment passes this test at 178 remains open.
+edges from deleted to initially inactive vertices.
+
+At 178, [two new full-domain witnesses](Refinements.md#full-domain-jointwithedges-at-178)
+satisfy `jointWithEdges`. The [integral profile](lean/EdgeUnit178.lean)
+requires all 331 available marked edges. The [half-integral
+profile](lean/EdgeHalf178.lean) requires all 667 in numerator units.
+Both have zero paid surplus. In each, the deleted rows have no marked
+contacts with initially inactive vertices.
+[EdgeDenominators178.lean](lean/EdgeDenominators178.lean) proves
+existence at both denominators and minimum denominator **one**.
 
 ## From prices to the graph theorem
 
@@ -129,8 +137,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 290 compiled
-modules, their kernel replays and 366 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 293 compiled
+modules, their kernel replays and 378 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 

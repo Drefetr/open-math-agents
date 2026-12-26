@@ -1,7 +1,7 @@
 """Independent, solver-free replay of the order-178 denominator certificates."""
 import re
 
-from check_profiles import ROOT, Z, attach, audit_edges, joint_check, read, tag_list, terms
+from check_profiles import ROOT, Z, attach, audit_edges, edge_totals, joint_check, read, tag_list, terms
 
 ROLES = ("stay", "pre", "last", "idle")
 SOURCE = ROOT / "lean"
@@ -91,22 +91,35 @@ def refutation(labels):
           f"smallest positive right side {min(lower)}.")
 
 
-def witness(labels, name, den, expected):
+def witness(labels, name, den, expected_sides, *, first, new_count, expected_edges=None):
+    """Replay the joint test, checking the marked-edge cut on the new witnesses."""
     path = SOURCE / f"{name}.lean"
-    rows = list(read(path, f"{name}Hosts"))
+    rows = list(read(path, name + "Hosts"))
     new = {(g, *x[:6]) for _, g, x in rows} - set(labels)
+    assert len(new) == new_count
+    assert max(3*(x[3]-8)+2*x[1]-26 for _, g, x in rows if g != "idle") == first
     if den == 2:
-        assert not new
-        assert sum(c for c, g, x in rows if (g, *x[:6]) == ("pre", 8, 13, 2, 8, 0, 11)) == 1
-    else:
-        assert den == 1 and len(new) == 11
+        # Check half a host after merging all copies of its deletion label.
+        half = {"Half178": ("pre", 8, 13, 2, 8, 0, 11),
+                "EdgeHalf178": ("pre", 8, 13, 3, 8, 0, 10)}[name]
+        assert sum(c for c, g, x in rows if (g, *x[:6]) == half) == 1
     linked = attach(rows, tag_list(path, name + "Tags"))
     sides = joint_check(21, 178, linked, den)
-    assert sides == expected
-    assert max(3*(x[3]-8)+2*x[1]-26 for _, g, x in rows if g != "idle") == 7
-    print(f"178 denominator {den} verified, {len(new)} new host labels, "
-          f"scaled side degrees {sides[0]}, comparisons {sides[1]}.")
-    audit_edges(178, den, linked)
+    assert sides == expected_sides
+    if expected_edges is None:
+        print(f"178 denominator {den} verified, {len(new)} new host labels, "
+              f"scaled side degrees {sides[0]}, comparisons {sides[1]}.")
+        audit_edges(178, den, linked)
+        return
+    counts, paid, exterior = edge_totals(linked)
+    assert counts == expected_edges
+    crossing, terminal, lost, required, available = counts
+    assert required <= available and paid >= 2*exterior
+    assert required == available and paid == exterior == 0
+    print(f"{name} jointWithEdges denominator {den}, {len(new)} new host labels, first {first}, "
+          f"scaled side degrees {sides[0]}, comparisons {sides[1]}, bare crossing {crossing}, "
+          f"terminal marked {terminal}, marked crossing {lost}, required {required}, "
+          f"available {available}, paid {paid}, exterior marked {exterior}.")
 
 
 if __name__ == "__main__":
@@ -116,5 +129,9 @@ if __name__ == "__main__":
     labels = list(dict.fromkeys((g, *x[:6]) for _, g, x in archive if g in ROLES))
     assert len(labels) == 33
     refutation(labels)
-    witness(labels, "Half178", 2, ([4288, 4294], [4, 184]))
-    witness(labels, "Unit178", 1, ([2144, 2146], [0, 6]))
+    witness(labels, "Half178", 2, ([4288, 4294], [4, 184]), first=7, new_count=0)
+    witness(labels, "Unit178", 1, ([2144, 2146], [0, 6]), first=7, new_count=11)
+    witness(labels, "EdgeUnit178", 1, ([2144, 2146], [4, 6]), first=7, new_count=14,
+            expected_edges=(0, 458, 226, 331, 331))
+    witness(labels, "EdgeHalf178", 2, ([4290, 4288], [4, 20]), first=8, new_count=15,
+            expected_edges=(4, 906, 448, 667, 667))

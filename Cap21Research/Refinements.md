@@ -299,10 +299,10 @@ at each integer threshold from −19 through 13.
 
 The cap-independent [edge count](lean/DeletionEdges.lean) gives a
 necessary condition for the deletion sequence. It rules out eight of
-the ten archived joint assignments, including **all three at 178**.
+the first ten joint assignments, including the three then known at 178.
 The [joint tests with this cut](lean/MarkedProfiles.lean) still admit
-the two integral assignments at 174 and 175. Feasibility of other
-assignments at 178 remains open.
+the two integral assignments at 174 and 175. A later search found
+[two new assignments at 178](#full-domain-jointwithedges-at-178).
 
 ### Counting the edges
 
@@ -391,10 +391,60 @@ A deleted row contributes q + 2r − 2(8 + e) − 2(2B − b − h). Hence
 [MarkedPayment.lean](lean/MarkedPayment.lean) proves this identity and
 the equivalent test **P ≥ 2R** for every joint profile at caps 20 and 21.
 The original paid inequality requires only P ≥ 0. At order 178 all three
-assignments have P = 0. The required lower bounds in numerator units
+earlier assignments have P = 0. The required lower bounds in numerator units
 are 16 for `Unit178`, 60 for `Half178` and 96 for the denominator-three
 assignment. A checker can therefore evaluate the cut with the existing
 paid sum and the deletion rows alone.
+
+## Full-domain jointWithEdges at 178
+
+At (94,35,−20), **both denominators work**. The theorem
+[`edgeDenominators178`](lean/EdgeDenominators178.lean) gives two
+explicit witnesses to the unchanged `jointWithEdges` predicate.
+`minimumEdgeDenominator178` proves that its least denominator over the
+full host domain is one. Each witness uses host labels outside
+`pairs178`. This leaves the earlier exclusion of integral reweightings
+of those 33 labels intact.
+
+The last four columns give numerators with denominator D. The first
+score is 3e + 2B − 26 at the initial maximum. It differs from the
+grid peak −20.
+
+| Witness | D | First score | Side degree sums | Side comparisons | Marked edges required | Available |
+|---|---:|---:|---|---|---:|---:|
+| [EdgeUnit178](lean/EdgeUnit178.lean) | 1 | 7 | 2,144 and 2,146 | 4 and 6 | 331 | 331 |
+| [EdgeHalf178](lean/EdgeHalf178.lean) | 2 | 8 | 4,290 and 4,288 | 4 and 20 | 667 | 667 |
+
+Both meet the cut with **equality**. In the integral assignment the
+bare crossing X is zero, the terminal marked mass M is 458 and the
+marked crossing L is 226. In the half-integral assignment their scaled
+values are 4, 906 and 448. Theorems `edgeData178` and `edgePayment178`
+verify the counts and the equalities P = R = 0 in the payment test.
+The previous three assignments at 178 had P = 0 and R > 0.
+
+The half-integral witness has total weight 1/2 on the preliminary
+label (m,b,a,q,e,B) = (8,13,3,8,0,10). `EdgeHalf178Odd` sums over
+all copies of the label, so combining duplicates preserves that
+denominator. The replay finds 14 distinct host labels outside
+`pairs178` in the integral assignment and 15 in the half-integral one.
+
+### Finding and checking the assignments
+
+The search used the payment test to subtract 2(m − q) from the
+available degree budget at each deletion. It used fractional host
+counts to select candidates from the full domain, then branched on
+integer sums of multiplicities. A separate integer assignment chose
+the ordered degree pairs for each surviving row. In the integral
+witness, the 16 survivors with (m,b,a,q) = (21,0,0,19) contribute
+fifteen pairs (11,10) and one pair (12,9). Restricting the difference
+of the two degrees to at most two would miss this assignment.
+
+The search only supplies data. Lean checks the full predicates with
+`decide +kernel`, including the two separate side tests. Each witness
+also satisfies the active cut at every integer threshold and implies
+rejection of every original scalar bid at the cell. These conclusions
+concern the arithmetic relaxation. Neither witness establishes a
+graph realisation, and the graph theorem still starts at order 179.
 
 ## Using the general interface
 
@@ -423,10 +473,11 @@ each of those profiles. The full Lean build also checks every theorem
 without calling a solver.
 
 For the order-178 result alone, run `python3 -B denominators178.py`.
-It reads both Lean witnesses and the proof tree, recomputes the
-terminal bounds by direct enumeration at each archived width, checks
-the side sums, verifies all 26 contradictions with Python integers and
-replays the marked-edge and payment tests on both new assignments.
+It reads the four denominator-one and denominator-two Lean witnesses
+and the proof tree. It recomputes the terminal bounds by direct
+enumeration at each archived width, checks the side sums, verifies all
+26 contradictions with Python integers and replays the marked-edge
+and payment tests on the earlier and current assignments.
 This replay is part of `verify.py --arithmetic-only`.
 
 The optional searches below concern the earlier assignments and use

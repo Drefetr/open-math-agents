@@ -166,6 +166,8 @@ def read_tags(n):
     return tag_list(ROOT / f"lean/{module}.lean", f"tags{n}")
 
 
+# Earlier joint witnesses only. The new full-domain tests use the same
+# order and denominator with different host lists.
 # X, terminal marked mass, marked crossing, required and available edges.
 # All counts are multiplied by the denominator in the second key position.
 EDGE_COUNTS = {
@@ -182,8 +184,8 @@ EDGE_COUNTS = {
 }
 
 
-def audit_edges(n, den, rows):
-    """Check the marked-edge cut separately from the original joint test."""
+def edge_totals(rows):
+    """Recover the two crossings and check the independent payment identity."""
     required = q_sum = crossing = marked = bare = degrees = 0
     paid = exterior = 0
     for c, role, (m, b, a, q, e, B, left, right) in rows:
@@ -202,8 +204,15 @@ def audit_edges(n, den, rows):
     terminal = degrees-2*(bare-crossing)
     lost = marked-terminal
     available = Fraction(q_sum+lost, 2)
-    assert (crossing, terminal, lost, required, available) == EDGE_COUNTS[n, den]
     assert paid-2*exterior == 2*(available-required)
+    return (crossing, terminal, lost, required, available), paid, exterior
+
+
+def audit_edges(n, den, rows):
+    """Check the original ten assignments against the marked-edge cut."""
+    counts, paid, exterior = edge_totals(rows)
+    assert counts == EDGE_COUNTS[n, den]
+    crossing, terminal, lost, required, available = counts
     assert (required <= available) == (n in (174, 175))
     print(f"{n} denominator {den}, scaled bare crossing {crossing}, terminal marked {terminal}, "
           f"marked crossing {lost}, required {required}, available {available}, "
