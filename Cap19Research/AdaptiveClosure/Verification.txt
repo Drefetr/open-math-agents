@@ -1,0 +1,52 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Trace19
+'Erdos151.Adaptive.adaptive_walk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Touch
+'Erdos151.Adaptive.touch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightedTouch
+'Erdos151.Adaptive.weighted_touch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prefix19
+'Erdos151.Adaptive.Trace.prefix_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Untouched
+'Erdos151.Adaptive.Untouched.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.adaptive_walk_untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VariableCost
+'Erdos151.Adaptive.Trace.variable_cost_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trace.variable_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Schedule
+'Erdos151.Adaptive.Forecast.scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Scored.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Schedule.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Schedule.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Revenue
+'Erdos151.Adaptive.LastFloor.of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.LastFloor.of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Scored.payment_from_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Scored.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BareLoad
+'Erdos151.GeneralLower.PaidDeletion.DirectBand.walk_bare_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking Terminal
+'Erdos151.Adaptive.signed_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Comparison19
+'Erdos151.Cap19.floor18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.no_colourable147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Order147
+'Erdos151.Cap19.necessary147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.price147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.exclude83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.exclude57' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Trace19
+replaying Touch
+replaying WeightedTouch
+replaying Prefix19
+replaying Untouched
+replaying VariableCost
+replaying Schedule
+replaying Revenue
+replaying BareLoad
+replaying Terminal
+replaying Comparison19
+replaying Order147
+Passed 12 modules including leanchecker replay

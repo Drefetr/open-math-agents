@@ -1,0 +1,21 @@
+Three cap-18 tables agree. At cap 19 and order 147, min Z = 19 at d = 19.
+C n q s k sigma unit_reject weighted_reject schedule_cost
+18 133 19 57 19 32 False False 60
+19 147 19 57 19 32 False True 216
+19 147 19 83 29 32 True True 78
+19 147 21 63 21 32 False True 152
+19 148 19 57 19 32 False True 62
+19 149 19 71 30 16 True True 111
+19 147 19 83 29 32 True True 114
+s=83 k=29 weighted=False r=3 t=7 z=0 price=83>80 cost=33>32
+s=57 k=19 weighted=True r=4 t=5 z=-7 price=5664899/124620>36 cost=36>32
+s k q demand slack peak inactive capacity joint reserved final available
+70 23 19 75641 2731 918 948 1082 1086 1094 1114 942
+70 23 21 79524 1812 918 948 1082 1086 1116 1136 942
+62 19 19 57191 2201 736 724 756 770 770 782 768
+62 19 21 60361 1559 736 724 760 774 788 812 768
+61 18 19 52889 1929 656 646 678 688 726 750 702
+61 18 21 55881 1325 656 646 688 698 796 820 702
+59 18 19 52950 2082 678 666 700 710 714 734 728
+59 18 21 56393 1055 704 688 732 732 768 792 728
+Example prescribed D fails {'prefix': 49, 'assignment': 55, 'total': 85, 'rejected': True}
