@@ -58,9 +58,15 @@ rules out every pairing of the eight archived degree histograms. Five
 orders allow new tagged degrees with the original host counts. At 161,
 176 and 178, the [fixed-host bounds](lean/FixedHosts.lean) force a
 change in the host data. Reweighting the same host types gives
-[joint assignments](lean/Reweighted.lean) there too. Seven assignments
-are integral. The assignment at 178 has denominator three and zero
-comparison slack on each side.
+[joint assignments](lean/Reweighted.lean) there too.
+
+At order 178, [Lean proves two minimum denominators](lean/Denominators178.lean).
+Arbitrary reweighting of the 33 archived host labels has minimum
+denominator **two**. With the full host domain, [an integral joint
+profile](lean/Unit178.lean) uses 11 new labels and passes both side
+comparisons with sums 0 and 6. Thus all eight cells have integral
+joint profiles when host types are free. See the [proof and exact
+replay](Refinements.md#minimum-denominators-at-order-178).
 
 ## From prices to the graph theorem
 
@@ -114,8 +120,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 281 compiled
-modules, their kernel replays and 329 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 287 compiled
+modules, their kernel replays and 347 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 

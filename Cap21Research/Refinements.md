@@ -95,9 +95,9 @@ combination of tests from ruling out the corresponding cells.
 At 178, a new assignment with denominator **four** passes the paired
 budget and the initial maximum test. Theorems `paired178` and
 `paired_block178` certify it. The positive-part inequality holds for
-every integer threshold by `all_cuts`. The search for denominator one at
-this cell is inconclusive. A rational assignment can obstruct a linear
-price argument while leaving an integer refinement open.
+every integer threshold by `all_cuts`. The
+[minimum denominator analysis](#minimum-denominators-at-order-178)
+below also pairs the surviving active degrees.
 
 None of the profiles is a graph construction. They omit, among other
 things, consistency of the full sequence of live sets and the joint
@@ -183,7 +183,7 @@ the maximum directly over all allowed pairs.
 [Reweighted.lean](lean/Reweighted.lean) changes multiplicities and
 degrees at the three remaining orders. The `usesHosts` test checks that
 each role, initial cut row and deletion label already occurred at the
-same order. The following are the new joint assignments. Entries in the
+same order. The following were the first joint assignments. Entries in the
 last two columns are numerators with the indicated denominator.
 
 | Order | Host multiplicities | Denominator | Side degree sums | Side comparison sums |
@@ -203,11 +203,96 @@ pass the active cut for every integer r. The inactive degrees still come
 in equal pairs on their original rows. The `joint_block` theorems apply
 weak duality to the original scalar checker.
 
-At 178, evenness is checked on the **scaled** sums. The denominator-three
-profile is a rational obstruction. Whether an integral assignment exists
-there remains unresolved. None of the profiles constructs a graph or
-certifies a complete deletion sequence. Both graph endpoints and the
-scope of the original minimum theorems are unchanged.
+## Minimum denominators at order 178
+
+At the cell (94,35,−20), the answer depends on which host labels may
+occur. [Denominators178.lean](lean/Denominators178.lean) proves both
+minima and gives the four existence statements in `denominators178`.
+
+| Admissible hosts | Denominator 1 | Denominator 2 | Least positive denominator |
+|---|---|---|---:|
+| Arbitrary reweighting of the 33 labels in `pairs178` | Impossible | Exists | 2 |
+| All labels allowed by `joint` | Exists | Exists | 1 |
+
+A host label specifies the role, initial cut row and the two deletion
+labels e and B. Multiplicities and terminal degrees may change, and a
+label may be omitted or split into several rows. The distinction matters
+even though the earlier denominator-three assignment used only archived
+labels. The archived weights themselves already fail the fixed-host
+test above.
+
+### Two checked assignments
+
+Both witnesses use first deletion score **7** in the convention
+3e + 2B − 26. This score differs from the grid peak −20. The table
+gives numerator sums. Each side separately needs even scaled degree
+and nonnegative comparison.
+
+| Witness | Denominator | New host types | Degree sums | Comparison sums |
+|---|---:|---:|---|---|
+| [Half178](lean/Half178.lean) | 2 | 0 | 4,288 and 4,294 | 4 and 184 |
+| [Unit178](lean/Unit178.lean) | 1 | 11 | 2,144 and 2,146 | 0 and 6 |
+
+In `Half178`, the preliminary row with marked degree 8, bare degree
+13, two bare and eight marked neighbours in the support, e = 0 and
+B = 11 has numerator one after merging all copies. Its weight is
+genuinely one half. `Unit178` uses a different final deletion, with
+initial marked degree 17 and bare degree zero. The archived final
+deletion has marked degree 21. Eleven new labels suffice for this
+witness. The minimum number of new labels is unknown.
+
+The discovery procedure first searched over integer counts of host
+labels using the necessary comparison bound below. It then assigned
+ordered degree pairs to the surviving rows. For the integral witness
+the candidate labels were expanded using fractional solutions of the
+host constraints. Both witnesses pass the original six-group
+`feasible` predicate, all threshold tests, the initial maximum, the
+six parity checks, row-by-row attachment, separate side tests and
+`jointCut` for every integer threshold. Both also imply rejection of
+every original scalar bid at this cell by the existing weak duality
+theorem. These are arithmetic witnesses. Graph realisability and the
+order-178 safe-set question remain open here.
+
+### Why reweighting the archive cannot give denominator one
+
+[TerminalBound178.lean](lean/TerminalBound178.lean) eliminates the
+terminal degrees from a necessary inequality. Write z(d) for the
+one-degree comparison contribution at this order. For 0 ≤ d ≤ 21,
+Lean checks
+
+    z(d) − 122d ≤ min(−1834, 14d − 2012, 24d − 2106)
+    z(d) − 114d ≤ min(−1710, 20d − 1990).
+
+For a pair of degrees summing to at most W, add the bounds for each
+affine function and then take the minimum. This gives the corrections
+
+    A(W) = min(−3668, 14W − 4024, 24W − 4212)
+    I(W) = min(−3420, 20W − 3980).
+
+With P the host payment and J the inactive degree sum fixed by the
+signed flow, every joint profile therefore satisfies
+
+    0 ≤ 122P − 8J + ∑ stay A(W) + ∑ idle I(W).
+
+[HostSystem178.lean](lean/HostSystem178.lean) combines this inequality
+with four counts, two flow equalities, the remaining aggregate bounds
+and all 33 original thresholds. The projection needs neither parity nor
+a particular first score. It applies to all tagged degree pairs, including
+unequal pairs and interior degrees.
+
+[Branch178.lean](lean/Branch178.lean) checks a tree whose 25 internal
+nodes split an integer sum of multiplicities at n into the two cases
+at least n+1 and at most n. Each of the 26 leaves takes a nonnegative
+integer combination of lower bounds. The resulting coefficient of
+every archived host is nonpositive, while the right side is strictly
+positive. This excludes every integer assignment to those counts.
+`noIntegralReweight178` transfers that contradiction to `joint` and
+`usesHosts` directly. No solver status enters the proof.
+
+In the certificate, the newest branch constraint has index zero.
+After the branch constraints come both signs of the six equalities,
+the eight aggregate bounds, then c, t, c minus loss and t minus loss
+at each integer threshold from −19 through 13.
 
 ## Using the general interface
 
@@ -233,7 +318,14 @@ archived and new Lean data. This independently checks both sides of the
 eight cuts, all three fixed-host bounds and each joint profile. The full
 Lean build also checks every theorem without calling a solver.
 
-The optional searches below use fresh output paths. The first keeps
+For the order-178 result alone, run `python3 -B denominators178.py`.
+It reads both Lean witnesses and the proof tree, recomputes the
+terminal bounds by direct enumeration at each archived width, checks
+the side sums and verifies all 26 contradictions with Python integers.
+This replay is part of `verify.py --arithmetic-only`.
+
+The optional searches below concern the earlier assignments and use
+fresh output paths. The first keeps
 the host counts and inactive degrees fixed. The second reweights only
 host types present at the given order. Neither requires a price search.
 
@@ -253,8 +345,8 @@ The default fixed search enumerates every possible ordered active pair
 within the two bounds. The optional `--restrict-degrees` flag limits the
 proposal ranges for the reweighting experiments. Omitting it allows all
 ordered pairs for both groups. At 178, the original counts are in units
-of one quarter and the reweighting search defaults to thirds. Use
-`--denominator 1` with `--hosts reweight` to try integral weights.
+of one quarter and the reweighting search defaults to thirds. The
+integral witness above requires new host labels.
 Only `--hosts shortlist` runs a new LP to propose other host types.
 
 Each JSON row contains a multiplicity, one of the four host roles and

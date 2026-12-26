@@ -5,10 +5,10 @@ Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-35 handwritten and 246 generated modules
-281 compilations and 281 leanchecker replays passed
-Rebuilt and replayed all 14 modules affected by the survivor refinement.
-Retained 267 unchanged module checks from 52463c331ef8a5b4c13febc1a47a92052d75b8d8.
+41 handwritten and 246 generated modules
+287 compilations and 287 leanchecker replays passed
+Rebuilt and replayed the six order-178 denominator modules.
+Retained 281 unchanged module checks from e29870236aaca88cb662911f03cdc90f06beb3b9.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -23,6 +23,9 @@ limiting direction 21, 24781120 comparisons
 177 r=13 active deficit 38, joint denominator 1, degree sums [2108, 2108], comparisons [6, 18]
 178 r=13 active deficit 359/4, fixed-host comparison <= -749, joint denominator 3, degree sums [6436, 6436], comparisons [0, 0]
 Rechecked eight original profiles, two integer reweightings, eight inactive pairings and eight joint profiles.
+178 denominator 1 excluded on 33 host types, 26 leaves, smallest positive right side 23.
+178 denominator 2 verified, 0 new host labels, scaled side degrees [4288, 4294], comparisons [4, 184].
+178 denominator 1 verified, 11 new host labels, scaled side degrees [2144, 2146], comparisons [0, 6].
 476560 24781120 { s: 80, k: 37, m: -23, direction: 21, margin: 29392n }
 Verified both arithmetic replays, comparison tables and all generated files.
 
@@ -184,6 +187,36 @@ lean/JointCuts.lean
 'Erdos151.Cap20.Limit.jointCuts20' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Limit.jointCuts21' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying JointCuts
+lean/TerminalBound178.lean
+'Erdos151.Cap21.Limit.At178.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.At178.score_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TerminalBound178
+lean/HostSystem178.lean
+'Erdos151.Cap21.Limit.At178.system_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying HostSystem178
+lean/Branch178.lean
+'Erdos151.Cap21.Limit.At178.ProofTree.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Branch178
+lean/Half178.lean
+'Erdos151.Cap21.Limit.Half178Reweights' does not depend on any axioms
+'Erdos151.Cap21.Limit.Half178Joint' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.Half178Cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.Half178Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.Half178Odd' depends on axioms: [propext]
+replaying Half178
+lean/Unit178.lean
+'Erdos151.Cap21.Limit.Unit178Joint' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.Unit178Cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.Unit178Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Unit178
+lean/Denominators178.lean
+'Erdos151.Cap21.Limit.minimumJointDenominator178' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.denominators178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.witnessData178' depends on axioms: [propext, Quot.sound]
+'Erdos151.Cap21.Limit.refutation178' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.noIntegralReweight178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.minimumArchivedDenominator178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Denominators178
 lean/Rows179.lean
 'Erdos151.Cap21.Replay.member' depends on axioms: [propext, Quot.sound]
 replaying Rows179

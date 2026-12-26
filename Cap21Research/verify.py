@@ -20,7 +20,9 @@ PRIOR = "Comparison20 Host162 Terminal162 Bid162 Generator162 Limit20 Dual20 Pro
 CORE = """Comparison21 Host179 Peak179 Terminal179 Bid179 TrialInterface Route179 Refinement20
 HostPrice21 Suffix179 TerminalPrice21 CutPrice21 GroupPrice21 Crossing179
 Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 Paired21
-SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts Rows179 Blocks179 Axes179
+SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts
+TerminalBound178 HostSystem178 Branch178 Half178 Unit178 Denominators178
+Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
@@ -42,6 +44,13 @@ REPORTS = {
                       for tag in ("joint", "joint_block")},
     "Reweighted": {f"{tag}{n}" for n in (161, 176, 178) for tag in ("joint", "joint_block")},
     "JointCuts": {"attached_matched", "jointCuts20", "jointCuts21"},
+    "TerminalBound178": {"slopes", "score_nonneg"},
+    "HostSystem178": {"system_valid"},
+    "Branch178": {"sound"},
+    "Half178": {f"Half178{s}" for s in ("Joint", "Reweights", "Cuts", "Block", "Odd")},
+    "Unit178": {"Unit178Joint", "Unit178Cuts", "Unit178Block"},
+    "Denominators178": {"refutation178", "noIntegralReweight178", "minimumArchivedDenominator178",
+                        "minimumJointDenominator178", "denominators178", "witnessData178"},
     "Paired20": {"all_cuts", "paired160", "paired161", "paired_block160", "paired_block161"},
     "Paired21": {"all_cuts"} | {f"{tag}{n}" for n in range(173, 179)
                                 for tag in ("paired", "paired_block")},
@@ -90,6 +99,7 @@ def arithmetic():
             assert bill(21, d, b) == closed
     print(run(sys.executable, "-B", "replay.py"), end="", flush=True)
     print(run(sys.executable, "-B", "check_profiles.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "denominators178.py"), end="", flush=True)
     expected = (ROOT / "Certificates.sha256").read_text()
     assert inventory(GENERATED) == expected
     with tempfile.TemporaryDirectory() as tmp:
