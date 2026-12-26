@@ -48,7 +48,9 @@ private def audit (env : Environment) (root : Name)
 
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
-  Name.isPrefixOf `Prescription mod || [
+  Name.isPrefixOf `Prescription mod || Name.isPrefixOf `Cap94 mod || [
+   `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+   `General94Profile, `General94Walk, `General94Direct,
    `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
    `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
    `GeneralCap15Prices, `GeneralCap15Endpoint, `GeneralCap15Direct,
@@ -74,7 +76,7 @@ private def auditAll (env : Environment) : IO Unit := do
       if ci.isUnsafe || ci.isPartial then continue
       if let .thmInfo _ := ci then thms := thms + 1
       roots := ci.name :: roots
-  unless count == 93 do throw <| IO.userError s!"Expected 93 proof modules, saw {count}"
+  unless count == 138 do throw <| IO.userError s!"Expected 138 proof modules, saw {count}"
   IO.println s!"All {count} proof modules, {roots.length} safe entries, {thms} theorems"
   let first :: rest := roots | throw <| IO.userError "Empty proof inventory"
   audit env first [] [] rest
@@ -150,5 +152,20 @@ def main : IO Unit := do
     (unused15 ++ [direct, direct15, shortcut, band ++ `weighted_walk])
   audit env (paid ++ `no_cap15_of_99_le) [ramsey, direct15] unused15
   audit env (paid ++ `transversal_sixteen_of_99_le) [ramsey, direct15] unused15
+  let order := lower ++ `Order27
+  let at94 := band ++ `At94
+  let direct94 := paid ++ `colourable_of_cap15_94
+  let unused94 := independent ++ [scalar, pair, ord, energy, band ++ `scalar_of_witness,
+      `Erdos151.Order67.Selection32.Nine34, `Erdos151.Order67.ComparisonFloors.Ten]
+  audit env (order ++ `witness_profile) [order ++ `excludes_23, order ++ `density_through_27,
+      order ++ `ratio_eleven, order ++ `ratio_thirteen, order ++ `sharp_eight_charge,
+      order ++ `two_survive, `Erdos151.Prescription.sixty_twelve]
+    (unused94 ++ [direct15, shortcut, band ++ `profiled_walk])
+  audit env direct94 [order ++ `witness_profile, band ++ `profiled_walk, band ++ `walk_triangle_rank,
+      band ++ `inactive_incidence, paid ++ `Tagged.comparison_94, at94 ++ `walk_internal,
+      at94 ++ `price_bound, at94 ++ `depth_checked, at94 ++ `margins_checked]
+    (unused94 ++ [direct15, shortcut, band ++ `weighted_walk, lower ++ `order_floor_cap15])
+  audit env (paid ++ `transversal_min_sixteen_from_94)
+    [direct94, direct15, paid ++ `safe_min_sixteen_from_94] unused94
   auditAll env
   IO.println "Dependency checks passed"

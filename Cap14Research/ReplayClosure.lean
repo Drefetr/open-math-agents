@@ -20,7 +20,9 @@ open Lean
 
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
-  Name.isPrefixOf `Prescription mod || [
+  Name.isPrefixOf `Prescription mod || Name.isPrefixOf `Cap94 mod || [
+   `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+   `General94Profile, `General94Walk, `General94Direct,
    `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
    `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
    `GeneralCap15Prices, `GeneralCap15Endpoint, `GeneralCap15Direct,
@@ -37,6 +39,18 @@ private def inStudy (mod : Name) : Bool :=
 
 private def phase (m : Name) : Nat :=
   if !inStudy m then 0
+  else if Name.isPrefixOf `Cap94 m || [
+    `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+    `General94Profile, `General94Walk, `General94Direct,
+    `Prescription.Twelve, `WitnessOrder.Response, `WitnessOrder.EightLoad,
+    `WitnessOrder.CommonExterior, `WitnessOrder.Survival, `WitnessOrder.Reach,
+    `WitnessOrder.Payers, `WitnessOrder.Recipients, `WitnessOrder.Density,
+    `WitnessOrder.SmallDensity, `WitnessOrder.SlackOne, `WitnessOrder.Exterior94,
+    `WitnessOrder.SmallStars, `WitnessOrder.FourTens, `WitnessOrder.TightCuts,
+    `WitnessOrder.TenRetention, `WitnessOrder.LightLimit, `WitnessOrder.Order23,
+    `WitnessOrder.ClientFive, `WitnessOrder.TwelveRetained, `WitnessOrder.SharpDebits,
+    `WitnessOrder.SecondSurvivor, `WitnessOrder.WeightedMasks, `WitnessOrder.SharpReceipts,
+    `WitnessOrder.SharpDensity].contains m then 7
   else if [`GeneralWalkRank, `GeneralActiveLoad, `GeneralDirectWalk, `GeneralCap15Witness, `GeneralCap15Prices,
       `GeneralCap15Endpoint, `GeneralCap15Direct, `GeneralComparison49,
       `GeneralCap15NinetyNine].contains m then 6
@@ -72,7 +86,7 @@ private def compatible (inProof : Bool) (a b : ConstantInfo) : Bool :=
 
 private def index (base : Environment) (discover : Bool) : IO Catalogue := do
   let mut seen : Std.HashSet Name := {}
-  let mut todo := [`GeneralCap15NinetyNine, `GeneralCap14Direct, `GeneralCap14Literal, `GeneralContactComponents,
+  let mut todo := [`General94Direct, `GeneralCap15NinetyNine, `GeneralCap14Direct, `GeneralCap14Literal, `GeneralContactComponents,
     `GeneralContactBudget]
   unless discover do todo := todo ++ (← hints)
   let mut entries : Std.HashMap Name (Name × ConstantInfo) := {}
@@ -110,13 +124,13 @@ private def index (base : Environment) (discover : Bool) : IO Catalogue := do
           IO.println s!"Earlier copy of {ci.name} in {name}"
           entries := entries.insert ci.name (name,ci)
   IO.println s!"Read {seen.size} modules outside Lean, including {count} proof modules"
-  unless count == 93 do throw <| IO.userError s!"Expected 93 proof modules"
+  unless count == 138 do throw <| IO.userError s!"Expected 138 proof modules"
   return ⟨entries,roots⟩
 
 private abbrev Block := Std.HashMap Name ConstantInfo
 
 private def select (base : Environment) (db : Catalogue) : IO (Array Block) := do
-  let mut blocks : Array Block := Array.replicate 7 {}
+  let mut blocks : Array Block := Array.replicate 8 {}
   let mut seen : Std.HashSet Name := {}
   let mut owners : Std.HashSet Name := {}
   let mut todo := db.roots

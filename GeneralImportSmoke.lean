@@ -19,6 +19,7 @@ import GeneralCap14Band
 import GeneralCap14CoreBand
 import GeneralCap14Direct
 import GeneralCap15NinetyNine
+import General94Direct
 import GeneralCap14Boundary
 import GeneralWitness16
 import GeneralWitnessOrder
@@ -1753,3 +1754,23 @@ example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 99 ≤ n) (h4 : G.CliqueFree 4
 #print axioms PaidDeletion.DirectBand.literal_universal_iff
 #check PaidDeletion.DirectBand.literal_failure_iff
 #check PaidDeletion.DirectBand.literal_universal_iff
+
+-- Literal cap fifteen at order 94 and the uniform consequence.
+#check PaidDeletion.colourable_of_cap15_94
+#check PaidDeletion.colourable_of_cap15_from_94
+#check PaidDeletion.transversal_min_sixteen_from_94
+#check PaidDeletion.transversal_of_H_le_sixteen_from_94
+#print axioms PaidDeletion.DirectBand.inactive_incidence
+#print axioms PaidDeletion.DirectBand.histogram94_impossible
+#print axioms Order27.witness_profile
+#print axioms PaidDeletion.DirectBand.profiled_walk
+#print axioms PaidDeletion.Tagged.comparison_94
+#print axioms PaidDeletion.DirectBand.At94.price_bound
+#print axioms PaidDeletion.DirectBand.At94.margins_checked
+#print axioms PaidDeletion.DirectBand.At94.exclude
+#print axioms PaidDeletion.colourable_of_cap15_94
+#print axioms PaidDeletion.colourable_of_cap15_from_94
+#print axioms PaidDeletion.noObstruction_of_cap_le_fifteen_from_94
+#print axioms PaidDeletion.safe_min_sixteen_from_94
+#print axioms PaidDeletion.transversal_min_sixteen_from_94
+#print axioms PaidDeletion.transversal_of_H_le_sixteen_from_94

@@ -1,7 +1,9 @@
 # Checkpoint: n-parametric general layer
 
-> **Cap 15.** For every K₄-free graph on n ≥ 95 vertices,
+> **Cap 15.** For every K₄-free graph on n ≥ 94 vertices,
 > τ(G) ≤ n − min(16,H(n)). From n ≥ 99 a safe 16-set always exists.
+> See the [order-94 proof](Cap14Research/Cap94.md) and the
+> [checkpoint after d31d70ef05](#order-94-after-d31d70ef05).
 > The [order-101 shortcut](GeneralCap15Shortcut.lean) uses just the
 > previous cap-14 results and a new width count. See the
 > [proof notes](Cap14Research/Cap15.md) and the
@@ -4946,3 +4948,172 @@ toolchain files. This comparison took 157.7 seconds. The inventory
 covers the selected proof dependencies. It does not certify every
 unreferenced file in the wider elaboration environment. The cache
 and its machine-specific receipt stay outside the repository.
+
+## Order 94 after d31d70ef05
+
+Starting point `d31d70ef0512e12e77a5816f26d4a4831001cb51` on
+`general-n-parametric-theorem`. The [order-94 proof notes](Cap14Research/Cap94.md)
+give the graph counts, price inequalities, failures of weaker steps
+and numerical margins. The [build instructions](Cap14Research/README.md#reproduction-and-separate-research)
+cover the new files and the earlier groups.
+
+### Main result
+
+[`General94Direct.lean`](General94Direct.lean) proves the following
+in `Erdos151.GeneralLower.PaidDeletion`. Here `{n : ℕ}` and
+`{G : SimpleGraph (Fin n)}` are implicit.
+
+```lean
+colourable_of_cap15_94 {F : SimpleGraph (Fin 94)} (free : F.CliqueFree 4)
+    (cap : graphCap F 15) : Erdos151.General.Colourable F
+
+colourable_of_cap15_from_94 (lo : 94 ≤ n) (free : G.CliqueFree 4)
+    (cap : graphCap G 15) : Erdos151.General.Colourable G
+
+transversal_min_sixteen_from_94 (lo : 94 ≤ n) (free : G.CliqueFree 4) :
+    G.cliqueTransversalNumber ≤ n - min 16 (H n)
+
+transversal_of_H_le_sixteen_from_94 (lo : 94 ≤ n) (small : H n ≤ 16)
+    (free : G.CliqueFree 4) : G.cliqueTransversalNumber ≤ n - H n
+```
+
+The cap bounds all safe sets of the host. There are no input witness,
+contact, comparison, high-count or finite arithmetic hypotheses. The
+uniform statement uses the earlier `colourable_of_cap15` above 94.
+The safe-set and obstruction forms are `safe_min_sixteen_from_94` and
+`noObstruction_of_cap_le_fifteen_from_94`. The latter takes
+`safeSetCap n ≤ 15`. A guaranteed 16-set still starts at 99.
+This step leaves both the value of H at 94 and the unrestricted
+Erdős 151 problem open here.
+
+### Structural changes
+
+* [`GeneralInactiveIncidence.lean`](GeneralInactiveIncidence.lean)
+  gives `DirectBand.priced_paths`, `demand_le_neighbours`,
+  `demand_le_supply` and `inactive_incidence`. The target set and
+  four offsets can be chosen independently. The positive part is
+  taken at each source before summing. The available supply counts
+  only actual first-edge incidences to outside sources. The generic
+  hypothesis `Covers C cost` is discharged at 15 by `Direct15.covers`.
+  [`five_twos_le_six_threes` and `histogram94_impossible`](General94Contact.lean)
+  show why the earlier relaxed example cannot occur. Its doubles
+  need 210 triple incidences and its triples need another 84 among
+  the same 168 positions. The final bound uses all local patterns,
+  without the example's row restrictions.
+* [`Order27.floor24_of_cap15`](General94Floors.lean) eliminates
+  order 23 by the exterior envelope and the counts of lights and tens.
+  [`Order27.witness_profile`](General94Profile.lean) gives excess
+  floors 24, 20, 18, 18 and 16 at orders 24, 25, 26, 27 and ≥28.
+  [`density_through_27` and `twenty_at_27`](WitnessOrder/SmallDensity.lean)
+  also exclude the old 27-vertex, 117-edge holdout with degree cap 15.
+  These proofs use the 67-label link census via relabelling, with
+  prescription failure bound [`sixty_twelve`](Prescription/Twelve.lean).
+  The old order-67 sources and tables are unchanged.
+* The first proposed uniform light-vertex charge failed on four
+  source masks of the seventh eight-link. The corrected
+  [`weighted_checked`](WitnessOrder/WeightedMasks.lean) proves that
+  one selection forces seven survivors in each exception.
+  [`sharp_eight_charge`](WitnessOrder/SharpReceipts.lean) guarantees
+  a receipt of 24, or 23 when there are at least five degree-nine
+  vertices. [`ratio_thirteen`](WitnessOrder/SharpDensity.lean)
+  retains their separate contribution. The exceptional branch gives
+  69q+40 ≤ 77E, impossible at q = 24 and E = 22 by two units.
+* [`DirectBand.profiled_walk`](General94Walk.lean) selects the excess
+  floor from the last possible witness size s−k. The terminal graphs
+  retain both the total degree on surviving original active vertices
+  and their internal edge mass. [`walk_internal`](Cap94/Inside.lean)
+  removes at least sixteen internal incidences per step.
+  [`Tagged.cut_children`](Cap94/Deficiency.lean) counts survival of
+  an oriented edge in the closed-neighbourhood deletions.
+  [`Tagged.comparison_94`](Cap94/TaggedGraph.lean) iterates this
+  inequality three times on each comparison side. All seeds are
+  tied to existing edge floors by `seeds_agree`.
+* [`DirectBand.At94.price_bound`](Cap94/CutBound.lean) sums the host
+  constraints including the new incidence and exterior terms.
+  [`At94.lower`](Cap94/Endpoint.lean) combines the two tagged sides,
+  raw width and the payment of this same walk. [`At94.short_walk`,
+  `incompatible` and `exclude`](Cap94/Gate.lean) use
+  `depth_checked` and `margins_checked` to close all lengths.
+
+### Arithmetic and regressions
+
+[`ReplayCap94.py`](ReplayCap94.py) independently reads the Lean data.
+The replay passed the seven light links, 5,859 source and exit checks,
+244 small degree profiles at order 24, 423 comparison rows tested at
+all 93,708 integer degree and membership cases, 35 cut prices at 3,966
+rows each, 63 depth checks and 601 endpoint checks. The tightest width
+margin was 4822988805201/18125000000000 at s = 33 and k = 5. Removing
+the incidence term with all other prices fixed and recomputing the
+local maxima gives −16.515614066 there. The test measures the effect
+in this certificate only.
+
+The earlier `ReplayCap15Direct.py` and `ReplayCap14Direct.py` also
+passed, including 4,200 cap-15 triples, 4,485 cap-14 width checks and
+the 2,376 order-67 arithmetic cases with minimum reserve 5.
+
+### Standalone builds and dependency checks
+
+Used the pinned Lean 4.33.1 build
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, with `-j1 -M16384 -s65536`
+and a separate 16 GiB private-memory guard. Unchanged imports were
+reused after matching 10,446 files and seven evidence logs against
+the local d31d70e replay record. The previous smoke source and four
+audit files were outside this match because the current pass updates
+them. The compiled smoke test was replaced.
+
+* All 45 new proof modules and `GeneralImportSmoke` compiled separately
+  with the actual project imports, exit 0 and no warnings. The last
+  successful run of each new proof file totalled 5,807.5 seconds.
+  The slowest was `Cap94.CutData` at 1,637.8 seconds. Peak build
+  memory was 12,757 MiB at `WitnessOrder.WeightedMasks`. The smoke
+  test took 89.2 seconds at 12,037 MiB. Its 331 axiom reports included
+  14 axiom-free declarations. The others used only subsets of
+  `propext`, `Classical.choice` and `Quot.sound`.
+* An earlier combined link-mask test in a development session hit
+  the memory guard. Splitting the proof by chart and replacing the
+  false local bound by the five-nines case kept the final check below
+  the limit. The independent arithmetic uses no external solver.
+* Source, object and log checks matched all 46 rebuilt modules.
+  A scan of the study, smoke and audit sources found no executable
+  `sorry`, `admit`, `native_decide` or new axiom declarations.
+  [`Dependencies.lean`](Cap14Research/Dependencies.lean) checked
+  4,119 safe entries including 3,195 theorem entries across the 138
+  proof modules. The combined audit reached 32,274 declarations and
+  only the three standard axioms. It passed in 151.5 seconds at
+  12,299 MiB. It requires the incidence estimate and witness profile
+  in the order-94 proof and excludes the previous colourability
+  theorem, scalar-contact package, signing, retention, Nine34 and Ten
+  from that proof. The uniform corollary uses both order ranges.
+* The first separate replay stopped on a generated equation already
+  present in the imports. [`ReplayDirect.lean order94`](Cap14Research/ReplayDirect.lean)
+  now checks both copies of each repeated equation for matching names,
+  universes, types and proof terms. Only `PathRank.bits.eq_1` and
+  `PaidDeletion.cutMass.eq_1` repeated in this group. The kernel
+  rechecked all 1,243 distinct safe declarations, including 957
+  theorems, in 2,238.1 seconds at 14,542 MiB. No compiler helpers
+  were skipped in this group.
+
+### Transitive replay at order 94
+
+Full discovery read 11,930 modules outside Lean and reached 951,
+including 813 upstream modules and 138 proof modules. The fast
+inventory agreed after adding `order67_lean.master.LateGuards` to
+[`ReplayModules.txt`](Cap14Research/ReplayModules.txt). The additional
+entry supplies an earlier copy of the generated equation for `bits`.
+The proof of that equation is identical. No earlier proof file changed.
+
+The transitive kernel run, starting from Lean itself, rechecked
+**26,026 declarations**, including **18,085 theorems**. Of these,
+21,911 declarations came from upstream and 4,115 from the seven
+study groups. The final group took 2,013.2 seconds. The complete run
+returned exit code 0 in 7,811.6 seconds at 7,330 MiB peak private
+memory. Both [the replay tool](Cap14Research/ReplayClosure.lean) and
+the smoke test used the pinned compiler.
+
+A SHA-256 inventory matched before and after replay on all 10,543
+selected source, object, audit and toolchain files. This included
+the 951 modules, the smoke test and the available private and server
+parts. The final comparison took 163.2 seconds. The inventory covers
+the proof closure. Unreferenced elaboration inputs lie outside its
+scope. The machine-specific receipt and build objects stay outside
+the repository.

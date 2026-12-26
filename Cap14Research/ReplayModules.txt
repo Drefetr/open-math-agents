@@ -16,6 +16,7 @@ Mathlib.Tactic.Zify
 Mathlib.Order.Defs.PartialOrder
 Mathlib.Algebra.Notation.Defs
 Batteries.Data.List.Lemmas
+order67_lean.master.LateGuards
 Mathlib.Algebra.Group.InjSurj
 Order67Generalisation12CompactCheck
 Mathlib.Logic.Nontrivial.Defs

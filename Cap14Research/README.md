@@ -1,6 +1,6 @@
 # Bare incidence, contact and the literal cap 14
 
-For the independent non-neighbourhood proof at n ≥ 101, colourability at cap 15 from n = 95, and safe sets of size 16 from n = 99, see [Direct colourability at cap 15](Cap15.md). The reproduction instructions below cover both caps.
+For the independent non-neighbourhood proof at n ≥ 101, colourability at cap 15 from n = 95, and safe sets of size 16 from n = 99, see [Direct colourability at cap 15](Cap15.md). [The order-94 extension](Cap94.md) lowers the colourability threshold to 94 and proves the missing incidence constraint for an arbitrary target set. The reproduction instructions below cover both caps.
 
 ## What is now proved in Lean
 
@@ -246,7 +246,7 @@ The coefficients on the forward reserve, reverse reserve and energy are 11, 77 a
 
 ## Reproduction and separate research
 
-The checks used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The cap-14 project baseline was `c20e0954a4fc44312c4551fc74acac0e2100fe7b`. The cap-15 extension starts at `d63fba2af6c2902a9805279b47ced38aed23ec67`.
+The checks used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The cap-14 project baseline was `c20e0954a4fc44312c4551fc74acac0e2100fe7b`. The cap-15 extension starts at `d63fba2af6c2902a9805279b47ced38aed23ec67`. The order-94 extension starts at `d31d70ef0512e12e77a5816f26d4a4831001cb51`.
 
 ### Using a cached build
 
@@ -261,7 +261,7 @@ if ($LASTEXITCODE -ne 0) { throw "Dependency audit failed" }
 if ($LASTEXITCODE -ne 0) { throw "Inventory failed" }
 ```
 
-The first command checks the dependency and axiom lists. The second counts the declarations needed for a full replay. For a kernel check confined to the nine modules from `GeneralDirectWalk` through `GeneralCap15NinetyNine`, run `lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean cap15`. This uses the earlier results as compiled imports. The shortcut and shared price definitions are in the separate default group.
+The first command checks the dependency and axiom lists. The second counts the declarations needed for a full replay. For a kernel check confined to the nine modules from `GeneralDirectWalk` through `GeneralCap15NinetyNine`, run `lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean cap15`. This uses the earlier results as compiled imports. The shortcut and shared price definitions are in the separate default group. Use `order94` in place of `cap15` to recheck just the 45 new modules over the previous compiled imports. When reusing those imports, put all the objects for each of `Prescription` and `WitnessOrder` together, since the first directory on the path containing the namespace can shadow its other directories.
 
 ### Clean build
 
@@ -293,8 +293,23 @@ $modules += "GeneralCap14SmallPrices","GeneralCap14SmallScalar","GeneralCap14Lit
 $modules += "GeneralDirectWalk","GeneralWalkRank","GeneralActiveLoad"
 $modules += "GeneralCap15Witness","GeneralCap15Prices"
 $modules += "GeneralCap15Endpoint","GeneralCap15Direct","GeneralComparison49"
-$modules += "GeneralCap15NinetyNine","GeneralImportSmoke"
-foreach ($subdir in "Witness16","Prescription","WitnessOrder") {
+$modules += "GeneralCap15NinetyNine"
+$modules += "Prescription/Twelve","WitnessOrder/Response","WitnessOrder/EightLoad"
+$modules += "WitnessOrder/CommonExterior","WitnessOrder/Survival","WitnessOrder/Reach"
+$modules += "WitnessOrder/Payers","WitnessOrder/Recipients","WitnessOrder/Density"
+$modules += "WitnessOrder/SmallDensity","General94Witness","WitnessOrder/SlackOne"
+$modules += "WitnessOrder/Exterior94","WitnessOrder/SmallStars","WitnessOrder/FourTens"
+$modules += "WitnessOrder/TightCuts","WitnessOrder/TenRetention","WitnessOrder/LightLimit"
+$modules += "WitnessOrder/Order23","General94Floors","WitnessOrder/ClientFive"
+$modules += "WitnessOrder/TwelveRetained","WitnessOrder/SharpDebits","WitnessOrder/SecondSurvivor"
+$modules += "Cap94/TaggedPrices","Cap94/TaggedData","Cap94/Offsets","Cap94/CutPrices"
+$modules += "Cap94/CutData","GeneralInactiveIncidence","General94Contact"
+$modules += "WitnessOrder/WeightedMasks","WitnessOrder/SharpReceipts","WitnessOrder/SharpDensity"
+$modules += "General94Profile","General94Walk","Cap94/Deficiency","Cap94/TaggedSum"
+$modules += "Cap94/TaggedStep","Cap94/TaggedGraph","Cap94/Inside","Cap94/CutBound"
+$modules += "Cap94/Endpoint","Cap94/Gate","General94Direct"
+$modules += "GeneralImportSmoke"
+foreach ($subdir in "Witness16","Prescription","WitnessOrder","Cap94") {
     New-Item -ItemType Directory -Path (Join-Path $out $subdir) | Out-Null
 }
 foreach ($module in $modules) {
@@ -319,17 +334,19 @@ For individual groups, keep only the desired commands from this list.
 ```powershell
 & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean
 if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed" }
-foreach ($part in "witness","prescription","order","scalar","cap15") {
+foreach ($part in "witness","prescription","order","scalar","cap15","order94") {
     & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean $part
     if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed for $part" }
 }
 ```
 
-`ReplayDirect.lean` invokes the pinned kernel replay API on each of the six groups of modules. It rejects new axioms and unexpected unsafe or partial declarations. The compiler's seven generated recursion helpers are skipped and their logical definitions rechecked. See the script for the exact imports and duplicate declaration checks. `Dependencies.lean` checks the compiled dependency closures, including the independence of both direct proofs from the scalar result. The cap-14 argument uses the earlier intrinsic floors. The cap-15 argument uses its own order and excess lemmas for 95–100 and the cap-14 result for the non-neighbourhood proof above that range.
+`ReplayDirect.lean` invokes the pinned kernel replay API on each of the seven groups of modules. It rejects new axioms and unexpected unsafe or partial declarations. The compiler's seven generated recursion helpers are skipped and their logical definitions rechecked. See the script for the exact imports and duplicate declaration checks. `Dependencies.lean` checks the compiled dependency closures, including the independence of both direct proofs from the scalar result. The cap-14 argument uses the earlier intrinsic floors. The cap-15 argument uses its own order and excess lemmas for 95–100 and the cap-14 result for the non-neighbourhood proof above that range.
 
-The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 93 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
+The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 138 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
 
-The full cap-15 run replayed **24,755 declarations** from 905 modules outside Lean in **5,567.2 seconds** at **7,133 MiB** peak private memory. Of these, 21,883 declarations came from 812 older dependencies. The remaining 2,872 distinct declarations came from the 93 proof modules. The [checkpoint](../GeneralN_Checkpoint.md#cached-imports-and-transitive-replay) records the separate build and audit measurements.
+The order-94 run replayed **26,026 declarations** including **18,085 theorems** from 951 modules outside Lean. It took **7,811.6 seconds** at **7,330 MiB** peak private memory. This includes 21,911 upstream declarations from 813 dependencies and 4,115 distinct declarations in the seven study groups. The [order-94 checkpoint](../GeneralN_Checkpoint.md#order-94-after-d31d70ef05) records the standalone builds and all audit results.
+
+The earlier cap-15 run from order 95 replayed **24,755 declarations** from 905 modules outside Lean in **5,567.2 seconds** at **7,133 MiB** peak private memory. Of these, 21,883 declarations came from 812 older dependencies. The remaining 2,872 distinct declarations came from the 93 proof modules. The [checkpoint](../GeneralN_Checkpoint.md#cached-imports-and-transitive-replay) records the separate build and audit measurements.
 
 The original cap-14 run read 891 modules outside Lean. The kernel replayed 21,761 declarations from 809 dependencies and 2,346 distinct new declarations. This took **3,876.1 seconds** and peaked at **7,117 MiB** of private memory. The full import build peaked at 12,006 MiB. Run the checker from the repository root with the same toolchain and search path.
 
@@ -348,6 +365,7 @@ Run the independent computations from the repository root with assertions enable
 python -B ReplayCap14Direct.py
 python -B GenerateOrderCap14CoreBand.py --check
 python -B ReplayCap15Direct.py
+python -B ReplayCap94.py
 python -B ProbeCap14ScalarContact.py
 python -B Cap14Research/contact/ProbeActiveScalar.py
 python -B Cap14Research/contact/ProbeActiveScalarExamples.py
