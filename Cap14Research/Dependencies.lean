@@ -49,7 +49,7 @@ private def audit (env : Environment) (root : Name)
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
   Name.isPrefixOf `Prescription mod || Name.isPrefixOf `Cap94 mod || [
-   `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+   `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
    `General94Profile, `General94Walk, `General94Direct,
    `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
    `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
@@ -76,7 +76,7 @@ private def auditAll (env : Environment) : IO Unit := do
       if ci.isUnsafe || ci.isPartial then continue
       if let .thmInfo _ := ci then thms := thms + 1
       roots := ci.name :: roots
-  unless count == 138 do throw <| IO.userError s!"Expected 138 proof modules, saw {count}"
+  unless count == 139 do throw <| IO.userError s!"Expected 139 proof modules, saw {count}"
   IO.println s!"All {count} proof modules, {roots.length} safe entries, {thms} theorems"
   let first :: rest := roots | throw <| IO.userError "Empty proof inventory"
   audit env first [] [] rest
@@ -167,5 +167,12 @@ def main : IO Unit := do
     (unused94 ++ [direct15, shortcut, band ++ `weighted_walk, lower ++ `order_floor_cap15])
   audit env (paid ++ `transversal_min_sixteen_from_94)
     [direct94, direct15, paid ++ `safe_min_sixteen_from_94] unused94
+  audit env (order ++ `floor23_of_cap15)
+    [order ++ `limits_of_exterior_seven, order ++ `order_of_limits, order ++ `envelope94,
+      order ++ `excludes_22, order ++ `envelope_sum, order ++ `order22_profiles,
+      order ++ `ten_no_ten, order ++ `ten_cut_bound, order ++ `ten_light_limit,
+      order ++ `small_top, order ++ `nine_tens, order ++ `four_tens]
+    (unused94 ++ [direct94, direct15, shortcut, order ++ `floor24_of_cap15,
+      order ++ `witness_profile, band ++ `profiled_walk])
   auditAll env
   IO.println "Dependency checks passed"

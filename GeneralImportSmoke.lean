@@ -20,6 +20,7 @@ import GeneralCap14CoreBand
 import GeneralCap14Direct
 import GeneralCap15NinetyNine
 import General94Direct
+import General93Witness
 import GeneralCap14Boundary
 import GeneralWitness16
 import GeneralWitnessOrder
@@ -1774,3 +1775,16 @@ example {n : ℕ} {G : SimpleGraph (Fin n)} (lo : 99 ≤ n) (h4 : G.CliqueFree 4
 #print axioms PaidDeletion.safe_min_sixteen_from_94
 #print axioms PaidDeletion.transversal_min_sixteen_from_94
 #print axioms PaidDeletion.transversal_of_H_le_sixteen_from_94
+
+-- Support order at host order 93, without a colourability assumption.
+example {G Q : SimpleGraph (Fin 93)} (k : G.CliqueFree 4) (cap : graphCap G 15)
+    (w : Witness G Q) : 23 ≤ Erdos151.GeneralLower.order Q :=
+  Order27.floor23_of_cap15 le_rfl k cap Q w
+
+#check Order27.floor23_of_cap15
+#print axioms Order27.envelope_sum
+#print axioms Order27.order22_profiles
+#print axioms Order27.ten_no_ten
+#print axioms Order27.ten_cut_bound
+#print axioms Order27.excludes_22
+#print axioms Order27.floor23_of_cap15

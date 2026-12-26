@@ -5117,3 +5117,168 @@ parts. The final comparison took 163.2 seconds. The inventory covers
 the proof closure. Unreferenced elaboration inputs lie outside its
 scope. The machine-specific receipt and build objects stay outside
 the repository.
+
+## Order-93 witness floor after c7df1b3482
+
+Baseline `c7df1b3482c18f81d5db02a44ba843aacfda61af` on
+`general-n-parametric-theorem`. [General93Witness.lean](General93Witness.lean)
+imports `General94Floors` and exports the following result in
+`Erdos151.GeneralLower.Order27`.
+
+```lean
+theorem floor23_of_cap15 {n : ℕ} {G : SimpleGraph (Fin n)}
+    (lo : 93 ≤ n) (k : G.CliqueFree 4) (cap : graphCap G 15) :
+    OrderFloor G 23
+```
+
+The conclusion is $23\le\operatorname{order}(Q)$ for every
+`Witness G Q`. The cap is literal. There is no hypothesis about
+$H(n)$, existence of a witness, a degree census or a numerical
+certificate. [GeneralImportSmoke.lean](GeneralImportSmoke.lean) applies
+the theorem to a witness at exactly 93. The additional result is a
+support bound. The proved threshold for cap-15 marked colourability
+remains 94.
+
+### Proof and checks of the degree counts
+
+* At most 21 supported vertices leave at least 72 exterior vertices.
+  `limits_of_exterior_seven` and `order_of_limits` would force at
+  least 27. At 22 there are at least 71 exterior vertices, enough
+  for `envelope94` with parameter zero. `excludes_22` uses
+  `Relabel.exists_copy` and `envelope_copy` to move the witness to
+  67 labels while preserving its supported order, edges and link loads.
+* `envelope_sum` generalises the pooled inequality to any support
+  order $q$ satisfying that envelope. It gives $11E+3T\le13q$,
+  counting degrees at least ten in $T$. The excess $E$ is
+  `load Q (sites Q)` by `total_load` and `Relabel.mass_size`.
+  At 22, $2e=176+E$ gives at most 101 unordered edges.
+  `small_top` bounds supported degrees by ten.
+* `no_order22` uses `responds67`, `eight_survives`, `four_tens`,
+  `nine_tens` and `ten_light_limit`. Writing $L,N,T$ for the
+  counts at 8, 9 and 10, this gives $4L\le3T$ and
+  $3(N+L)\le10T$. The kernel checks `order22_profiles` by
+  integer arithmetic using the pooled inequality, $L+N+T=22$
+  and even $E=N+2T$.
+* `link_ten_balance` expresses the load as degree minus adjacent
+  lights plus adjacent tens. `ten_no_ten` uses the exceptional
+  ceiling seven to show a ten with a ten neighbour needs four
+  lights, contradicting the limit three. A nine has load at most
+  eleven and hence at most two more tens than lights.
+  `ten_cut_bound` sums over the non-tens and cancels the light
+  incidences by `cross_comm`. The resulting $10T\le8L+2N$
+  rules out both rows.
+
+| $(L,N,T,E)$ | Demand from tens | Upper bound |
+|---|---:|---:|
+| (4,12,6,24) | 60 | 56 |
+| (5,10,7,24) | 70 | 60 |
+
+### Next gate, research only
+
+[Order93.md](Cap14Research/Order93.md) records dependencies, proof
+sketches and failed bounds. [ReplayWitness93.py](ReplayWitness93.py)
+independently enumerates the two rows above and emits the full
+projected vectors at 23 and 24. The latter are arithmetic survivors.
+No graph realization is asserted.
+
+The exterior at 23 has size 70 and supplies `Envelope Q 1`. At 24 it
+has size 69 and supplies `Envelope Q 2`. The stronger order-94 profile
+does not follow from these inputs as written. In particular the two
+alternatives of `ratio_thirteen` both allow $(q,E)=(23,22)$.
+A separate calculation on seven eight-link charts and 651 small
+source masks rules this row out on paper. No mask covers all
+selections at 103 or 104 edges, while six pass at 105. At 24,
+excluding degrees 12 and 13 requires different local arguments.
+The first remaining Lean task is to certify the excess improvement
+at support 23. The research profile would give 24, 24, 22, 20, 20
+at support orders 23 through 27 and at least 16 thereafter. These
+improvements are not premises or conclusions of the new Lean theorem.
+The deletion profile, payment denominator and tagged comparisons
+for order 93 still need separate work.
+
+A [second research replay](ReplayWitness93Links.py) gives an alternative
+route to ruling out support 23 altogether, described in
+[Order93Links.md](Cap14Research/Order93Links.md). It first improves
+the degree-eleven exterior bound by one. It then checks three inequalities
+on the original 7, 61 and 882 link charts. Respectively 480, 116 and
+76 degree labellings pass the local tests, with maximum inequality
+violation zero in each class. Summing and using the triangle rank
+would force $1794\le64E-N\le1792$. The exterior improvement, the
+local labelling inequalities and their sum have **not** been checked
+in Lean. This route could replace the excess calculation at 23.
+At 24 even the smallest remaining excess gives 108 edges, outside
+the 106-edge bound used at 23. The note gives the exact degree ranges
+still admitted by the additional order-24 tests. No support-24
+exclusion or order-93 colourability claim follows.
+
+### Verification on 26 December 2026
+
+Pinned Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`),
+Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and formal-conjectures
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Serial Windows runs used
+`-j1 -M16384 -s65536` and a 16 GiB private memory guard.
+[Reproduction instructions](Cap14Research/README.md#reproduction-and-separate-research)
+include the new module and replay group. All six commands below
+returned exit code zero.
+
+| Check | Seconds | Peak private MiB |
+|---|---:|---:|
+| General93Witness | 69.5 | 11,415 |
+| GeneralImportSmoke | 70.0 | 12,039 |
+| Dependencies | 124.3 | 12,301 |
+| ReplayDirect order93 | 65.1 | 11,691 |
+| ReplayClosure counts | 28.3 | 3,594 |
+| ReplayClosure inventory | 56.2 | 11,110 |
+
+Both affected modules were compiled against the actual full imports.
+The unchanged dependencies used the verified order-94 cache. A separate
+development session peaked at 13,491 MiB. The smoke test had no
+warnings or errors. Of 337 axiom reports, 14 were axiom-free, the
+rest used subsets of `propext`, `Classical.choice` and `Quot.sound`.
+The new theorem used all three. The changed Lean sources introduced
+no executable `sorry`, `admit`, `native_decide` or axiom declarations.
+
+* The theorem audit reached 25,294 declarations. It requires the
+  specific order-22 profile, cut, local census and exterior lemmas
+  and rejects dependencies on the order-94 profile, the existing
+  colourability theorems and the old scalar and contact packages.
+  The combined audit of 139 proof modules covered 4,173 safe
+  entries including 3,247 theorem entries, reaching 32,328
+  declarations with the same three axioms.
+* The kernel rechecked all 54 new declarations, including 52
+  theorem entries, over `General94Floors`. Full discovery read
+  11,931 modules outside Lean and reached 952. The fast and full
+  inventories agreed on 813 upstream modules and all eight group
+  counts. The previous from-Lean transitive replay was reused
+  for the unchanged objects. This run did not repeat that two-hour
+  replay.
+* Before edits, all 10,543 entries of the previous SHA-256 inventory
+  matched. After the build, 10,539 unchanged entries still matched.
+  Four tracked inputs changed, the smoke source and three audit
+  scripts. The new local receipt includes the rebuilt objects and
+  evidence, with 10,557 files and digest
+  `2d9fa684720dd9c0d84e7c7c5b5e6c8d214236a0cfb3c17546b9e33122e143ca`.
+* `ReplayCap94.py` passed all 601 endpoints, 93,708 tagged cases
+  and 3,966 cut patterns. `ReplayCap15Direct.py` passed 4,200 triples.
+  `ReplayCap14Direct.py` passed all 2,376 order-67 cases with minimum
+  reserve five. Both research scripts passed with Python assertions
+  enabled. No file in `order67_lean/` or earlier proof certificate
+  was changed.
+
+### SHA-256 of the changed inputs
+
+These hashes use the UTF-8 LF bytes in Git. Local objects, logs
+and machine paths are excluded from the commit.
+
+| File | SHA-256 |
+|---|---|
+| `Cap14Research/Dependencies.lean` | `36f6dd5a02abb9be5cad1258f03fa73d3141bea2485630941c9b52698d6d7860` |
+| `Cap14Research/Order93.md` | `3c4378f12820858ec74be9330994472e41d0e93d5b371a34f1cbce12bf2c25c2` |
+| `Cap14Research/Order93Links.md` | `fb2a85f7f34a2f6ba9e23d47e6e40a244d82e637087a282a9c4890daae0d5c1f` |
+| `Cap14Research/README.md` | `6644c564947c49ef7da786fe46397bed9fc844e03d30b3ca3ebef66df011a302` |
+| `Cap14Research/ReplayClosure.lean` | `9161ee1db9e3459d2bd58d742d11cdbb73fabc9a39c6df4caba8b8dc0f95bb1f` |
+| `Cap14Research/ReplayDirect.lean` | `3c846cc0753b60f108d65fcc3c5104c1a42422b97e9d3a099d371478536d07bc` |
+| `General93Witness.lean` | `ed4453e8561402f343911d859894efe288dd60bf3aacd9cd13c57f585e510367` |
+| `GeneralImportSmoke.lean` | `fd7e4d4243b965135be5be849ddd46af6cdb54e8e3fd3965ddee350d27a80cca` |
+| `ReplayWitness93.py` | `c0c75618861aa0ba064ce4966651eb9005ed56920383d6610f864765eafb42c0` |
+| `ReplayWitness93Links.py` | `c6d982ae4d9977a23a1ff4acf406240314f4d76cf09ecea71c03aebe257c7fd6` |

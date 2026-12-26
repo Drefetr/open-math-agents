@@ -202,10 +202,11 @@ def main (args : List String) : IO Unit := do
         {module := `GeneralWitnessOrder}] : Array Import), scalarModules)
     | ["cap15"] => pure ((#[{module := `GeneralCap15Shortcut}, {module := `GeneralCap14Average},
         {module := `GeneralWitnessOrder}] : Array Import), cap15Modules)
+    | ["order93"] => pure ((#[{module := `General94Floors}] : Array Import), ["General93Witness"])
     | ["order94"] => pure ((#[{module := `GeneralCap15Direct}, {module := `GeneralWitnessOrder},
         {module := `GeneralWitness16}, {module := `WitnessOrder.Actual}, {module := `Prescription.Sixty}] :
         Array Import), order94Modules)
-    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order, scalar, cap15 or order94"
+    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order, scalar, cap15, order94 or order93"
   let (_, state) ← importModulesCore imports |>.run
   let env ← finalizeImport state imports {} 0 false false (isModule := true)
   let mut cs : Std.HashMap Name ConstantInfo := {}
