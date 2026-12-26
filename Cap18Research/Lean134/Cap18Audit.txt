@@ -1,0 +1,81 @@
+Cap 18 at order 134   |   26 December 2026
+
+Packaged modules rebuilt with the selected dependencies
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking WitnessProject.lean
+'Erdos151.Cap18.project_intrinsic16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Identical object for WitnessProject
+Checking Cap18Gate.lean
+'Erdos151.Cap18.no_cap18_134_of_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Identical object for Cap18Gate
+Checking Endpoint.lean
+'Erdos151.Cap18.no_cap18_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.no_cap18_of_134_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.safe_nineteen_of_134_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Identical object for Endpoint
+Checking Audit.lean
+@no_cap18_134 : ∀ {G : SimpleGraph (Fin 134)}, G.CliqueFree 4 → GeneralContactEstimates.graphCap G 18 → False
+@nineteen : ∀ {n : ℕ} (G : SimpleGraph (Fin n)),
+  134 ≤ n →
+    G.CliqueFree 4 →
+      ∃ S,
+        19 ≤ #S ∧
+          (∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, ¬(G.Adj x y ∧ G.Adj x z ∧ G.Adj y z)) ∧
+            ∀ x ∈ S, ∀ y ∈ S, G.Adj x y → ∃ z, G.Adj z x ∧ G.Adj z y
+'Erdos151.Adaptive.adaptive_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.energy_drop_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.GeneralLower.PaidDeletion.DirectBand.energy_erase_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos151.GeneralLower.PaidDeletion.DirectBand.adaptive_walk19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos151.Cap18.project_intrinsic16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.terminal_close19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.no_cap18_134_of_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.no_cap18_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.safe_nineteen_of_134_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap18.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Identical object for Audit
+22 blocks, each covering 1001 active and 6973 inactive row patterns.
+6786 strictly positive margins.
+Minimum (gap, s, k, block, lower, upper) (32856, 52, 20, 3, 15277608000, 15277575144)
+Cells per block [3084, 8, 146, 3, 300, 14, 4, 9, 74, 180, 2, 79, 238, 135, 27, 124, 32, 31, 83, 926, 644, 643]
+
+Replay using leanchecker -v on each listed module from its imports
+
+Checking Energy
+replaying Energy
+Passed Energy
+Checking Recurrence
+replaying Recurrence
+Passed Recurrence
+Checking AdaptiveCap
+replaying AdaptiveCap
+Passed AdaptiveCap
+Checking Adaptive19
+replaying Adaptive19
+Passed Adaptive19
+Checking PriceClosure19
+replaying PriceClosure19
+Passed PriceClosure19
+Checking Cap18Gate
+replaying Cap18Gate
+Passed Cap18Gate
+Checking WitnessProject
+replaying WitnessProject
+Passed WitnessProject
+Checking Endpoint
+replaying Endpoint
+Passed Endpoint
+Checking Audit
+replaying Audit
+Passed Audit
+Checking HostBound
+replaying HostBound
+Passed HostBound
+Checking CompareGraph
+replaying CompareGraph
+Passed CompareGraph
