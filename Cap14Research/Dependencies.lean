@@ -49,7 +49,8 @@ private def audit (env : Environment) (root : Name)
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
   Name.isPrefixOf `Prescription mod || Name.isPrefixOf `Cap94 mod || [
-   `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+   `General93Masks, `General93Check, `General93Data, `General93Top,
+    `General93Sum, `General93Row, `General93Floor, `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
    `General94Profile, `General94Walk, `General94Direct,
    `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
    `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
@@ -76,7 +77,7 @@ private def auditAll (env : Environment) : IO Unit := do
       if ci.isUnsafe || ci.isPartial then continue
       if let .thmInfo _ := ci then thms := thms + 1
       roots := ci.name :: roots
-  unless count == 139 do throw <| IO.userError s!"Expected 139 proof modules, saw {count}"
+  unless count == 146 do throw <| IO.userError s!"Expected 146 proof modules, saw {count}"
   IO.println s!"All {count} proof modules, {roots.length} safe entries, {thms} theorems"
   let first :: rest := roots | throw <| IO.userError "Empty proof inventory"
   audit env first [] [] rest
@@ -172,6 +173,13 @@ def main : IO Unit := do
       order ++ `excludes_22, order ++ `envelope_sum, order ++ `order22_profiles,
       order ++ `ten_no_ten, order ++ `ten_cut_bound, order ++ `ten_light_limit,
       order ++ `small_top, order ++ `nine_tens, order ++ `four_tens]
+    (unused94 ++ [direct94, direct15, shortcut, order ++ `floor24_of_cap15,
+      order ++ `witness_profile, band ++ `profiled_walk])
+  let link := order ++ `Link93
+  audit env (order ++ `floor24_of_cap15_from_93)
+    [order ++ `floor23_of_cap15, order ++ `eleven_cap93, order ++ `top23_of_cap15,
+      order ++ `edge23_ceiling, order ++ `sum_links_93, link ++ `links23, link ++ `actual_row,
+      link ++ `verify_valid, link ++ `smallCases, link ++ `tenCases]
     (unused94 ++ [direct94, direct15, shortcut, order ++ `floor24_of_cap15,
       order ++ `witness_profile, band ++ `profiled_walk])
   auditAll env

@@ -21,7 +21,8 @@ open Lean
 private def inStudy (mod : Name) : Bool :=
   Name.isPrefixOf `Witness16 mod || Name.isPrefixOf `WitnessOrder mod ||
   Name.isPrefixOf `Prescription mod || Name.isPrefixOf `Cap94 mod || [
-   `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+   `General93Masks, `General93Check, `General93Data, `General93Top,
+    `General93Sum, `General93Row, `General93Floor, `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
    `General94Profile, `General94Walk, `General94Direct,
    `GeneralCap15Shortcut, `GeneralWalkRank, `GeneralActiveLoad,
    `GeneralDirectPrices, `GeneralDirectWalk, `GeneralCap15Witness,
@@ -40,7 +41,8 @@ private def inStudy (mod : Name) : Bool :=
 private def phase (m : Name) : Nat :=
   if !inStudy m then 0
   else if Name.isPrefixOf `Cap94 m || [
-    `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
+    `General93Masks, `General93Check, `General93Data, `General93Top,
+    `General93Sum, `General93Row, `General93Floor, `General93Witness, `General94Witness, `General94Floors, `GeneralInactiveIncidence, `General94Contact,
     `General94Profile, `General94Walk, `General94Direct,
     `Prescription.Twelve, `WitnessOrder.Response, `WitnessOrder.EightLoad,
     `WitnessOrder.CommonExterior, `WitnessOrder.Survival, `WitnessOrder.Reach,
@@ -86,7 +88,7 @@ private def compatible (inProof : Bool) (a b : ConstantInfo) : Bool :=
 
 private def index (base : Environment) (discover : Bool) : IO Catalogue := do
   let mut seen : Std.HashSet Name := {}
-  let mut todo := [`General93Witness, `General94Direct, `GeneralCap15NinetyNine, `GeneralCap14Direct, `GeneralCap14Literal, `GeneralContactComponents,
+  let mut todo := [`General93Floor, `General93Witness, `General94Direct, `GeneralCap15NinetyNine, `GeneralCap14Direct, `GeneralCap14Literal, `GeneralContactComponents,
     `GeneralContactBudget]
   unless discover do todo := todo ++ (← hints)
   let mut entries : Std.HashMap Name (Name × ConstantInfo) := {}
@@ -124,7 +126,7 @@ private def index (base : Environment) (discover : Bool) : IO Catalogue := do
           IO.println s!"Earlier copy of {ci.name} in {name}"
           entries := entries.insert ci.name (name,ci)
   IO.println s!"Read {seen.size} modules outside Lean, including {count} proof modules"
-  unless count == 139 do throw <| IO.userError s!"Expected 139 proof modules"
+  unless count == 146 do throw <| IO.userError s!"Expected 146 proof modules"
   return ⟨entries,roots⟩
 
 private abbrev Block := Std.HashMap Name ConstantInfo

@@ -308,7 +308,8 @@ $modules += "WitnessOrder/WeightedMasks","WitnessOrder/SharpReceipts","WitnessOr
 $modules += "General94Profile","General94Walk","Cap94/Deficiency","Cap94/TaggedSum"
 $modules += "Cap94/TaggedStep","Cap94/TaggedGraph","Cap94/Inside","Cap94/CutBound"
 $modules += "Cap94/Endpoint","Cap94/Gate","General94Direct"
-$modules += "General93Witness","GeneralImportSmoke"
+$modules += "General93Witness","General93Masks","General93Check","General93Data"
+$modules += "General93Top","General93Sum","General93Row","General93Floor","GeneralImportSmoke"
 foreach ($subdir in "Witness16","Prescription","WitnessOrder","Cap94") {
     New-Item -ItemType Directory -Path (Join-Path $out $subdir) | Out-Null
 }
@@ -334,7 +335,7 @@ For individual groups, keep only the desired commands from this list.
 ```powershell
 & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean
 if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed" }
-foreach ($part in "witness","prescription","order","scalar","cap15","order94","order93") {
+foreach ($part in "witness","prescription","order","scalar","cap15","order94","order93","links93") {
     & lean -j1 -M16384 -s65536 --run Cap14Research/ReplayDirect.lean $part
     if ($LASTEXITCODE -ne 0) { throw "Kernel replay failed for $part" }
 }
@@ -342,9 +343,9 @@ foreach ($part in "witness","prescription","order","scalar","cap15","order94","o
 
 `ReplayDirect.lean` invokes the pinned kernel replay API on each of the eight groups of modules. It rejects new axioms and unexpected unsafe or partial declarations. The compiler's seven generated recursion helpers are skipped and their logical definitions rechecked. See the script for the exact imports and duplicate declaration checks. `Dependencies.lean` checks the compiled dependency closures, including the independence of both direct proofs from the scalar result. The cap-14 argument uses the earlier intrinsic floors. The cap-15 argument uses its own order and excess lemmas for 95–100 and the cap-14 result for the non-neighbourhood proof above that range.
 
-The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 139 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
+The [transitive replay](ReplayClosure.lean) starts with Lean itself, using the kernel to check the required Mathlib, formal-conjectures and project bodies. It reads object files as data. [ReplayModules.txt](ReplayModules.txt) lists only module names. Its purpose is to avoid opening unused objects. The checker discovers the 146 proof modules independently, walks proof terms and types to find what they use and rejects any missing declaration. No table, inequality or theorem statement is taken from the list.
 
-The order-93 witness group adds [General93Witness.lean](../General93Witness.lean) over `General94Floors`. The [excess estimates](Order93.md) and the [stronger link test](Order93Links.md) are separate research calculations. In the transitive replay this module belongs to group 7 alongside its order-94 imports.
+The order-93 witness group adds [General93Witness.lean](../General93Witness.lean) over `General94Floors`. The `links93` group proves the [stronger floor of 24](../General93Floor.lean) by the [link test](Order93Links.md). Both groups belong to phase 7 of the transitive replay. Run `python -B GenerateWitness93Links.py` to regenerate the cut hints in `General93Data.lean`. The build consumes the checked-in file directly. The [order-24 excess estimates](Order93.md) remain research calculations.
 
 The order-94 run replayed **26,026 declarations** including **18,085 theorems** from 951 modules outside Lean. It took **7,811.6 seconds** at **7,330 MiB** peak private memory. This includes 21,911 upstream declarations from 813 dependencies and 4,115 distinct declarations in the seven study groups. The [order-94 checkpoint](../GeneralN_Checkpoint.md#order-94-after-d31d70ef05) records the standalone builds and all audit results.
 

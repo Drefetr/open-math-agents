@@ -21,6 +21,7 @@ import GeneralCap14Direct
 import GeneralCap15NinetyNine
 import General94Direct
 import General93Witness
+import General93Floor
 import GeneralCap14Boundary
 import GeneralWitness16
 import GeneralWitnessOrder
@@ -1788,3 +1789,18 @@ example {G Q : SimpleGraph (Fin 93)} (k : G.CliqueFree 4) (cap : graphCap G 15)
 #print axioms Order27.ten_cut_bound
 #print axioms Order27.excludes_22
 #print axioms Order27.floor23_of_cap15
+
+example {G Q : SimpleGraph (Fin 93)} (k : G.CliqueFree 4) (cap : graphCap G 15)
+    (w : Witness G Q) : 24 ≤ Erdos151.GeneralLower.order Q :=
+  Order27.floor24_of_cap15_from_93 le_rfl k cap Q w
+
+#check Order27.floor24_of_cap15_from_93
+#print axioms Order27.eleven_cap93
+#print axioms Order27.top23_of_cap15
+#print axioms Order27.Link93.verify_valid
+#print axioms Order27.Link93.smallCases
+#print axioms Order27.Link93.tenCases
+#print axioms Order27.Link93.actual_row
+#print axioms Order27.sum_links_93
+#print axioms Order27.Link93.links23
+#print axioms Order27.floor24_of_cap15_from_93

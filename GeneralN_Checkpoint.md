@@ -1,5 +1,8 @@
 # Checkpoint: n-parametric general layer
 
+> **Witness support.** [The order-93 link proof](#support-floor-24-from-host-order-93-after-530ea27b3c)
+> gives a floor of 24 at literal cap 15 for n ≥ 93.
+>
 > **Cap 15.** For every K₄-free graph on n ≥ 94 vertices,
 > τ(G) ≤ n − min(16,H(n)). From n ≥ 99 a safe 16-set always exists.
 > See the [order-94 proof](Cap14Research/Cap94.md) and the
@@ -5282,3 +5285,170 @@ and machine paths are excluded from the commit.
 | `GeneralImportSmoke.lean` | `fd7e4d4243b965135be5be849ddd46af6cdb54e8e3fd3965ddee350d27a80cca` |
 | `ReplayWitness93.py` | `c0c75618861aa0ba064ce4966651eb9005ed56920383d6610f864765eafb42c0` |
 | `ReplayWitness93Links.py` | `c6d982ae4d9977a23a1ff4acf406240314f4d76cf09ecea71c03aebe257c7fd6` |
+
+## Support floor 24 from host order 93 after 530ea27b3c
+
+[General93Floor.lean](General93Floor.lean) proves the following in
+`Erdos151.GeneralLower.Order27`.
+
+```lean
+theorem floor24_of_cap15_from_93 {n : ℕ} {G : SimpleGraph (Fin n)}
+    (lo : 93 ≤ n) (k : G.CliqueFree 4) (cap : graphCap G 15) : OrderFloor G 24
+```
+
+Thus `floor24_of_cap15_from_93 lo k cap Q w` gives `24 ≤ order Q`
+for any `w : Witness G Q`. The cap is literal. There is no completion,
+signing, comparison-table hypothesis or assumed finite check. The
+proof uses the already verified smaller comparison floors internally.
+The result concerns the support of each minimal marked witness.
+It leaves marked colourability at order 93 and unrestricted Erdős 151 open.
+
+### Proof
+
+* Start with `floor23_of_cap15`. At equality the host has at least
+  70 exterior vertices, giving `Envelope Q 1`. [General93Top](General93Top.lean)
+  proves `eleven_cap93`. A degree-eleven vertex has neighbouring
+  excess at most five. Equality at six would force seven pool vertices
+  and eleven full groups. Counting pool incidences exhausts all seven
+  degrees, contradicting `full_meets`. This is where the literal
+  ambient cap and the exterior count are used.
+* `envelope23_sum` and the degree sum give at most 107 unordered
+  witness edges. A lost response at an eleven would force a zero
+  cut in a firm link. With only retained responses the six lights
+  require at least twelve weighted incidences from five heavies
+  supplying at most ten. `top23_of_cap15` bounds the supported
+  degrees by ten. Now `edge23_ceiling` gives at most 106 edges.
+* [General93Row](General93Row.lean) proves `Link93.actual_row`.
+  At every root of degree eight through ten, its numbered link and
+  its **actual** masks of degree-eight and degree-ten neighbours
+  obey the response test. The lost case uses the exact internal
+  ordered mass of the missing set and the 106-edge ceiling. The
+  retained case uses firmness after deletion of the selected
+  position and the size bound after propagating light neighbours.
+* [General93Masks](General93Masks.lean) and [General93Check](General93Check.lean)
+  prove `Link93.verify_valid`. A checked cut can force a loss.
+  The checker screens missing sets in parallel, then intersects
+  words of possible ten masks across all required losses.
+  [General93Data](General93Data.lean) discharges `Link93.smallCases`
+  and `Link93.tenCases` in 34 and 26 batches respectively by
+  `decide +kernel`. The [generator](GenerateWitness93Links.py)
+  supplies only cut hints. The test recomputes the costs from
+  the original catalogue entries.
+* `Link93.links23` applies the verified inequalities to the same
+  witness. [General93Sum](General93Sum.lean) proves `sum_links_93`
+  by reversing the typed incidences and using the witness triangle
+  rank. With degree counts L, N and T and excess E, this forces
+  **1794 ≤ 63N + 128T = 64E − N ≤ 1792**. The copy on 67 labels
+  transports the support and degrees only. The exterior arguments
+  apply before relabelling.
+
+The [proof notes](Cap14Research/Order93Links.md) give the three
+inequalities and the remaining research at support 24. With 69
+exterior vertices one has only `Envelope Q 2`. Even E = 24 there
+would give 108 edges, beyond the 106-edge loss budget. No support-24
+exclusion or new order-93 endpoint prices are claimed.
+
+### Replays and development checks
+
+* `ReplayWitness93Links.py` independently passes all 7, 61 and 882
+  matrices. The full closure cut test accepts 480, 116 and 76
+  labellings. The weaker test used in Lean accepts 480, 116 and
+  130. All six maxima of left minus right are zero. Using only
+  one step of light propagation at tens failed on 187 labellings
+  across ten matrices. Two steps suffice.
+* Enumerating ten masks one at a time in a development session
+  hit the 16 GiB guard on a nine-link. The replacement uses
+  `fits` and `needs` with one bit per ten mask. The population
+  count lookup checks all 1,024 nibbles against `PathRank.bits`.
+  The catalogue import needs just the numbering and case lists,
+  the word lemmas and a small Mathlib import.
+* `ReplayWitness93.py` still gives the two rejected order-22 rows.
+  `ReplayCap94.py` passed 93,708 tagged cases, 3,966 cut patterns
+  and 601 endpoints. `ReplayCap14Direct.py` passed the order-67
+  regression of 2,376 cases, minimum reserve five. The hint
+  generator reproduced the checked-in source byte for byte.
+  All earlier proof tables and `order67_lean/` are unchanged.
+
+### Verification
+
+Pinned Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`),
+Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and formal-conjectures
+`9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The Windows build used
+`-j1 -M16384 -s65536` and a 16 GiB private memory guard. All seven
+new modules and the smoke test were compiled from source with the
+actual imports. Unchanged dependencies used the verified cache.
+The [reproduction guide](Cap14Research/README.md) includes the new
+build order and the `links93` replay group.
+
+| Final check | Seconds | Peak private MiB |
+|---|---:|---:|
+| General93Masks | 18.8 | 2281 |
+| General93Check | 16.6 | 1990 |
+| General93Data | 572.1 | 4695 |
+| General93Top | 81.0 | 11432 |
+| General93Sum | 64.2 | 11423 |
+| General93Row | 71.7 | 11420 |
+| General93Floor | 64.9 | 11385 |
+| GeneralImportSmoke | 74.5 | 12043 |
+| Dependencies | 119.4 | 12307 |
+| ReplayClosure inventory | 51.4 | 11116 |
+| ReplayClosure counts | 26.8 | 3600 |
+| ReplayDirect links93 | 631.5 | 14307 |
+
+* Every final command exited zero. The module logs were clean.
+  The smoke consumer applies the theorem at n = 93 to an arbitrary
+  witness. Of 346 axiom reports, 14 were axiom-free. The rest used
+  subsets of `propext`, `Classical.choice` and `Quot.sound`. The
+  final theorem uses those three. No executable `sorry`, `admit`,
+  `native_decide` or new axiom declarations occurred in the changes.
+* The dependency audit reached 26,930 declarations from the new
+  theorem. It requires the degree-eleven argument, the two
+  certificates, graph transfer and summation. It rejects use of
+  the order-94 floor and profile, the colourability results and
+  the previous contact and scalar packages. Across 146 proof modules
+  it checked 4,701 safe entries including 3,685 theorems, reaching
+  32,881 declarations with only the same three axioms.
+* The separate kernel replay rechecked 525 safe declarations,
+  including 435 theorems, from the seven new modules over the pinned
+  dependencies. Six compiler-only recursive implementations were
+  skipped. Three identical generated equations were already present.
+  The first replay stopped on duplicate `Link93.full.eq_1`. The
+  audit now compares the names, types, universe parameters and proofs
+  of that equation and `Link93.num.eq_1` before accepting a duplicate.
+* Full inventory discovery read 11,938 modules outside Lean. The
+  initial fast search was missing `Nat.testBit_eq_false_of_lt`.
+  Adding the discovered module `Mathlib.Data.Nat.Bitwise` made both
+  inventories agree on all 814 upstream modules and eight groups.
+  Together they reach 960 modules, 26,608 safe declarations and
+  18,575 theorems. These are inventory counts. This run replayed
+  the new proof bodies, without rerunning the entire upstream
+  transitive kernel replay from Lean alone.
+* All 10,557 entries of the previous SHA-256 receipt matched at the
+  start. After edits all 10,549 unchanged entries still matched.
+  The refreshed local receipt covers 10,578 files and has digest
+  `2ae6d59f02d39c5a6b901a44984115347f88deafc9221f3e21368ccfd68c824c`.
+
+### SHA-256 of the changed inputs
+
+The hashes below cover the UTF-8 LF bytes staged in Git. Machine-local
+logs, object files and the receipt stay outside the repository.
+
+| File | SHA-256 |
+|---|---|
+| `Cap14Research/Dependencies.lean` | `0077e7a7324fc06d4a932c8d0a14601650a75d902510624220430c30b9d4a315` |
+| `Cap14Research/Order93.md` | `7d7569f6628585a066b180647d733e9f46c89f72dbe46aaa6156bb5b474f952b` |
+| `Cap14Research/Order93Links.md` | `bcf6c0455b0c3d36d987cb69a4d7d51959e4c390913a721c6f4326a0a7a7b33a` |
+| `Cap14Research/README.md` | `50d9a2e5be1901a8a74044df77fa3708f2719aaef1bfb9f0ae3440076c029486` |
+| `Cap14Research/ReplayClosure.lean` | `a63276b5e10d4be56e655fbe6d80774d68a0d312c8ef0bca5f0ae386f4272fd2` |
+| `Cap14Research/ReplayDirect.lean` | `8e28748f41ce0be7535c2b317f9ad7bc4a1c58718b7f28b022704c29a9d53d00` |
+| `Cap14Research/ReplayModules.txt` | `93b0f3d883ef4225760ae7d3c1c25292e63e87be4bea42f697ad115a2d12d900` |
+| `General93Check.lean` | `d56cab4f26f43af47e91f566cf9d1c616ba5fc3d0a4a5da14c8d4b5aa0011ec1` |
+| `General93Data.lean` | `47e543cb006683c97c13f02e72a4ff7515b42a3bf83324a32533234acb3a2a1f` |
+| `General93Floor.lean` | `fab7f424ba6b3e5b1413709c8bfc39279d4737a13a0cafd99c8dcb35fff74d25` |
+| `General93Masks.lean` | `1d912ce70052a4238c77fd74878a4300c89d6eccd5d9f9f1ae1aaaf8acdc1fa5` |
+| `General93Row.lean` | `5a690036521c7980e873e7f28fc6946d9b84991963ff1760c4aec114cffc3632` |
+| `General93Sum.lean` | `caebf0c5d2ee41d7326b2a205c067992fa0ec791a853cc19b4ba4619c7b9856b` |
+| `General93Top.lean` | `78c47436e953bfa463675825f0a6c5196d1ca7dce7367cf479560c4fcc52805d` |
+| `GeneralImportSmoke.lean` | `4bc5be258de550024e2ec223f558b55d8266b2673d1beb45a575d252bc7be1c6` |
+| `GenerateWitness93Links.py` | `75deb486839297fb398c11ebbcce28bfa227b4eb5069d3ae183c8616a98f95f7` |
+| `ReplayWitness93Links.py` | `a41323108bd5a6f964d2789e5bcc9d68e63bd8f4b36e4b0622ee0284d6f972df` |

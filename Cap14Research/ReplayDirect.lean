@@ -166,6 +166,8 @@ branches. Compare the universe parameters, type and proof for each known
 duplicate. The first copy is either in the baseline or in the replay set. -/
 private def sameEquation (a b : ConstantInfo) : Bool :=
   [`Bool.toNat.eq_1, `Erdos151.Order67.PathRank.bits.eq_1,
+   `Erdos151.GeneralLower.Order27.Link93.full.eq_1,
+   `Erdos151.GeneralLower.Order27.Link93.num.eq_1,
    `Erdos151.GeneralLower.PaidDeletion.cutMass.eq_1].contains a.name &&
   a.name == b.name && a.type == b.type && a.levelParams == b.levelParams &&
   match a,b with
@@ -179,6 +181,12 @@ private def compilerOnly (n : Name) : Bool :=
    `Erdos151.Witness16.column._unsafe_rec,
    `Erdos151.Witness16.arrangements._unsafe_rec,
    `Erdos151.Prescription.check._unsafe_rec,
+   `Erdos151.GeneralLower.Order27.Link93.submasks._unsafe_rec,
+   `Erdos151.GeneralLower.Order27.Link93.fits._unsafe_rec,
+   `Erdos151.GeneralLower.Order27.Link93.needs._unsafe_rec,
+   Name.num `_private.General93Check 0 ++ `Erdos151.GeneralLower.Order27.Link93.scanHits._unsafe_rec,
+   Name.num `_private.General93Check 0 ++ `Erdos151.GeneralLower.Order27.Link93.collectHits._unsafe_rec,
+   Name.num `_private.General93Data 0 ++ `Erdos151.GeneralLower.Order27.Link93.batch._unsafe_rec,
    Name.num `_private.Prescription.Matrix 0 ++ `Erdos151.Prescription.pull._unsafe_rec].contains n
 
 def main (args : List String) : IO Unit := do
@@ -202,11 +210,16 @@ def main (args : List String) : IO Unit := do
         {module := `GeneralWitnessOrder}] : Array Import), scalarModules)
     | ["cap15"] => pure ((#[{module := `GeneralCap15Shortcut}, {module := `GeneralCap14Average},
         {module := `GeneralWitnessOrder}] : Array Import), cap15Modules)
+    | ["links93"] => pure ((#[{module := `General93Witness}, {module := `General94Profile},
+        {module := `GeneralCap14Pool}, {module := `GeneralCap14ActiveRank},
+        {module := `order67_lean.lowerdensity.PriceData}, {module := `order67_lean.lowerdensity.SmallData}] :
+        Array Import), ["General93Masks", "General93Check", "General93Data", "General93Top",
+          "General93Sum", "General93Row", "General93Floor"])
     | ["order93"] => pure ((#[{module := `General94Floors}] : Array Import), ["General93Witness"])
     | ["order94"] => pure ((#[{module := `GeneralCap15Direct}, {module := `GeneralWitnessOrder},
         {module := `GeneralWitness16}, {module := `WitnessOrder.Actual}, {module := `Prescription.Sixty}] :
         Array Import), order94Modules)
-    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order, scalar, cap15, order94 or order93"
+    | _ => throw <| IO.userError "Expected no argument, witness, prescription, order, scalar, cap15, order94, order93 or links93"
   let (_, state) ← importModulesCore imports |>.run
   let env ← finalizeImport state imports {} 0 false false (isModule := true)
   let mut cs : Std.HashMap Name ConstantInfo := {}

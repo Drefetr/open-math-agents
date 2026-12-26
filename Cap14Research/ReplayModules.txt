@@ -57,6 +57,7 @@ Batteries.Classes.Order
 Mathlib.Data.Sum.Basic
 Mathlib.Order.Notation
 Mathlib.Data.Nat.Init
+Mathlib.Data.Nat.Bitwise
 OrderCap14BandNumerics
 Order67G11CoreSizeTenCheck
 Mathlib.Algebra.Divisibility.Basic

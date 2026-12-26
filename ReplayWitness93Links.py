@@ -1,7 +1,7 @@
 """Research replay of local necessary conditions for supports 23 and 24 at order 93.
 
-No solver is needed. The existing link catalogues were checked in Lean.
-The new inequalities in this script have no kernel certificate yet.
+The order-23 Lean proof checks a relaxation of the link test below. Replay both
+versions independently. The additional order-24 projection is research only.
 """
 from functools import lru_cache
 import re
@@ -65,7 +65,7 @@ def subsets(s):
         t = (t-1) & s
 
 
-def hits(rows):
+def hits(rows, *, singleton=False):
     d = len(rows)
     full = (1 << d) - 1
     inside = [0]*(full+1)
@@ -102,7 +102,7 @@ def hits(rows):
     limit = (15, 13, 10)[d-8]
     for lights in range(full+1):
         l = lights.bit_count()
-        if d == 8 and any(lights >> i & 1 and (lights & r).bit_count() > 1
+        if not singleton and d == 8 and any(lights >> i & 1 and (lights & r).bit_count() > 1
                           for i,r in enumerate(rows)):
             continue
         # A kept centre loses the selected position and the closure
@@ -114,7 +114,9 @@ def hits(rows):
                 if d == 10 and (r & lights).bit_count() == 1:
                     j = (r & lights).bit_length()-1
                     z |= rows[j] & lights
-                if firm(full ^ z):
+                # The kernel only checks a cut after removing the selected slot.
+                absent = 1 << i if singleton else z
+                if z.bit_count() <= d-8 and firm(full ^ absent):
                     kept |= 1 << i
         possible = kept
         losses = []
@@ -165,11 +167,12 @@ def order24_projection():
         print("q=24", e, intervals, flush=True)
 
 
-def census():
+def census(singleton=False):
+    print('Singleton cuts' if singleton else 'Full closure cuts', flush=True)
     for d,links in enumerate(charts(), start=8):
         differences = []
         for rows in links:
-            for u,n,t,lt,nt,tt in hits(rows):
+            for u,n,t,lt,nt,tt in hits(rows, singleton=singleton):
                 if d == 8:
                     differences.append(2*u + 54 - 2*nt - 30*tt)
                 elif d == 9:
@@ -177,11 +180,12 @@ def census():
                 else:
                     differences.append(2*u + 4*n + 15*lt - 80)
         print(d, len(links), len(differences), max(differences),flush=True)
-        assert len(differences) == {8: 480, 9: 116, 10: 76}[d]
+        assert len(differences) == {8: 480, 9: 116, 10: 130 if singleton else 76}[d]
         assert max(differences) == 0
 
 
 if __name__ == "__main__":
     exterior()
     census()
+    census(singleton=True)
     order24_projection()

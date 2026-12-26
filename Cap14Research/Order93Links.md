@@ -1,12 +1,12 @@
 # A stronger link test for support orders 23 and 24
 
-This is a **research calculation**, separate from the Lean proof of
-`floor23_of_cap15`. It starts with the [maximum-degree-eleven
-arguments](Order93.md#getting-maximum-degree-eleven-at-23-and-24).
-The earlier profile counts in that note are the input relaxation.
-With the extra tests here **no supported order-23 row survives**.
-At 24 there are still candidate degree counts. The exterior refinement,
-link inequalities and their aggregate have not been formalised in Lean.
+[General93Floor.lean](../General93Floor.lean) proves
+`Order27.floor24_of_cap15_from_93`. In a K₄-free host of order at least
+93 with `graphCap G 15`, every minimal marked witness has at least
+24 supported vertices. This strengthens the earlier floor of 23.
+The [initial profiles](Order93.md) are useful for comparison. The proof
+does not assume those enumerations. The section on support order 24
+below remains research only.
 
 Run `python -B ReplayWitness93Links.py` from the repository root.
 The [script](../ReplayWitness93Links.py) uses the original link matrices
@@ -49,6 +49,9 @@ the bare edge to that group's anchor. It also meets no pool vertex by
 the exhausted degrees. This leaves a degree-15 non-neighbour with no
 common neighbour, contradicting
 [full_meets](../GeneralCap14Pool.lean). The new ceilings are 5 and 7.
+[General93Top.lean](../General93Top.lean) proves the first ceiling as
+`eleven_cap93` using `prices94` for the nonexceptional pool sizes.
+The second ceiling is part of the research calculation.
 
 ## Removing elevens at support order 23
 
@@ -114,6 +117,38 @@ counting an internal ten edge once. Require the following tests.
 | 9 | 61 | 116 | $2u+2lt\le12+4t$ | 0 |
 | 10 | 882 | 76 | $2u+4n+15lt\le80$ | 0 |
 
+### Kernel certificate
+
+[General93Masks.lean](../General93Masks.lean) encodes the two outcomes.
+[General93Check.lean](../General93Check.lean) proves `verify_valid`.
+For a retained centre it suffices to test firmness after deleting
+the selected position alone. The retained link is a subset of this
+larger link. The checker still propagates the forced light deletions
+twice for the size bound. It can ignore the diamond test. The second
+Python replay uses these weaker tests and accepts 480, 116 and 130
+labellings respectively, with largest differences zero in all three
+classes. Counts are cross-checks, never inputs to the proof.
+
+A hint $(i,c)$ gives a candidate two-colouring after deleting position
+$i$. The checker recomputes both monochromatic edge counts from the
+matrix. Only an accepted hint can force a loss. One such loss restricts
+the light mask. For each position where retention fails, the checker
+takes the union over permissible losses of the words of eligible ten
+masks, then intersects these unions across the positions. Bit $t$ in a
+word means that the ten mask $t$ is allowed. A loss requires all
+surviving positions incident to it to be tens, and limits the number
+of tens inside it by the bill. The proof shows the real masks survive
+each filter. Dropping hints can only increase the search.
+
+[General93Data.lean](../General93Data.lean) checks all cases directly
+against `Small.cases89` and `Ten.cases10` by `decide +kernel`.
+[General93Row.lean](../General93Row.lean) transports actual witness
+outcomes to the masks and the inequalities back to the witness.
+Internal edge mass counts both orientations, so the ten–ten
+coefficient on ordered mass is 15.
+
+### Summation
+
 Sum over the actual support. Terms for nine–ten edges cancel in the
 two orientations. A triangle of types 8,9,10 gives one $nt$ at an
 eight and one $lt$ at a nine. A triangle of types 8,10,10 gives one
@@ -127,8 +162,11 @@ The lower bound is the incident triangle rank on **the witness**
 at the full vertex set, before passing to host triangles in
 [witness_triangle_rank](../GeneralCap14ActiveRank.lean).
 Consequently $1794=78\cdot23\le63N+128T=64E-N\le1792$.
-This proposed elimination of 23 still needs kernel-checked local
-tables, the degree-eleven reduction and the typed triangle sums.
+[General93Sum.lean](../General93Sum.lean) proves the contradiction
+in `sum_links_93`. The two sides differ by two even at the least
+favourable endpoint. Relabelling the support on 67 labels preserves
+the degree bounds and loads. The ambient host stays at its original
+order throughout the exterior argument.
 
 ## What remains at support order 24
 

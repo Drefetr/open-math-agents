@@ -1,11 +1,11 @@
 # Witness research at host order 93
 
 [General93Witness.lean](../General93Witness.lean) proves the supported order floor 23.
-Everything below concerns the **next** gate. The new deductions here are on paper,
-with a [finite replay](../ReplayWitness93.py). They are outside the proof of the
-order floor. A [second research calculation](Order93Links.md) adds
-link constraints that remove the 23-vertex rows on paper. Neither
-calculation establishes marked colourability at 93.
+[General93Floor.lean](../General93Floor.lean) strengthens that floor to 24.
+The [link test](Order93Links.md) rules out all of the earlier 23-vertex
+profiles below. We keep the [finite replay](../ReplayWitness93.py) to
+show what the coarser relaxation permits. The analysis at support 24
+remains on paper. Marked colourability at host order 93 remains open.
 
 Take a K₄-free graph on 93 labels with `graphCap G 15` and a witness `Q`.
 Put $q=\operatorname{order}(Q)$, $e=|E(Q)|$ and $E=2e-8q$.
@@ -272,11 +272,9 @@ would fail, $14q\le48E$ already implies at least 20.
 
 ## Boundary for the next walk
 
-The first new proof obligation concerns **23 supported vertices**.
-One can certify the excess improvement here, or try to eliminate
-order 23 entirely using the [stronger link test](Order93Links.md).
-At 24 the two local arguments for degrees 12 and 13 are necessary
-for this route. Neither order has been excluded in Lean.
+The [stronger link test](Order93Links.md) now excludes support order
+23 in Lean. At 24 the two local arguments for degrees 12 and 13 are
+necessary for this route. Support order 24 remains open.
 If the paper floors are formalised, an antitone profile could use
 24 through order 24, 22 at 25, 20 through 27 and 16 thereafter.
 Without them, the direct consequences of the checked lemmas give
@@ -285,6 +283,6 @@ only 18 through order 27 and 16 thereafter after taking prefix minima.
 [profile_suffix](../General94Walk.lean) takes an order parameter but
 uses the fixed order-94 function `excessAt`. It needs a bound on every
 witness, since the terminal support can be smaller than the live set.
-The [endpoint](../Cap94/Endpoint.lean) would have to use order floor
-23 and terminal comparison order $92-k$, with new prices and verification.
+The [endpoint](../Cap94/Endpoint.lean) would have to use the new order floor
+24 and terminal comparison order $92-k$, with new prices and verification.
 The incidence identity alone does not supply those prices.
