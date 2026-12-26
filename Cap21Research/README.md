@@ -85,6 +85,15 @@ contacts with initially inactive vertices.
 [EdgeDenominators178.lean](lean/EdgeDenominators178.lean) proves
 existence at both denominators and minimum denominator **one**.
 
+The [seven-neighbour bound](Refinements.md#seven-marked-neighbours-at-equality)
+excludes both assignments from the stronger `jointWithSeven` predicate.
+Equality forces each surviving initially active vertex to have at least
+seven marked neighbours among those survivors. The first tagged pair
+in each assignment has degree sum 28 where at least 31 is required.
+[Seven178.lean](lean/Seven178.lean) proves these failures and checks
+the version with positive slack on the assignments at 174 and 175.
+Existence of other assignments at 178 under the new cut remains open.
+
 ## From prices to the graph theorem
 
 [Comparison21.lean](lean/Comparison21.lean) advances the cap-20 edge floor.
@@ -137,8 +146,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 293 compiled
-modules, their kernel replays and 378 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 297 compiled
+modules, their kernel replays and 396 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 

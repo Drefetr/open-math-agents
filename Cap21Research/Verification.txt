@@ -5,10 +5,10 @@ Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-47 handwritten and 246 generated modules
-293 compilations and 293 leanchecker replays passed
-Rebuilt and replayed the three full-domain order-178 jointWithEdges modules.
-Retained 290 unchanged module checks from 2a2c82a5476db62a789fd3cee56798bb595e333c.
+51 handwritten and 246 generated modules
+297 compilations and 297 leanchecker replays passed
+Rebuilt and replayed the four seven-neighbour modules.
+Retained 293 unchanged module checks from 18b076acb70cc6019aa52b017238a1db441871dd.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -38,6 +38,10 @@ Rechecked eight original profiles, two integer reweightings, eight inactive pair
 178 denominator 1, scaled bare crossing 0, terminal marked 478, marked crossing 208, required 330, available 322, slack -8, paid 0, required paid 16.
 EdgeUnit178 jointWithEdges denominator 1, 14 new host labels, first 7, scaled side degrees [2144, 2146], comparisons [4, 6], bare crossing 0, terminal marked 458, marked crossing 226, required 331, available 331, paid 0, exterior marked 0.
 EdgeHalf178 jointWithEdges denominator 2, 15 new host labels, first 8, scaled side degrees [4290, 4288], comparisons [4, 20], bare crossing 4, terminal marked 906, marked crossing 448, required 667, available 667, paid 0, exterior marked 0.
+EdgeUnit178 denominator 1, numerator slack 0, bare crossing 0, outside deficit 37, full deficit 181, rounded sum 100.
+EdgeHalf178 denominator 2, numerator slack 0, bare crossing 4, outside deficit 70, full deficit 366, rounded sum 218.
+pairs174 denominator 1, numerator slack 35, bare crossing 13, outside deficit 144, full deficit 237, rounded sum 126.
+pairs175 denominator 1, numerator slack 12, bare crossing 11, outside deficit 60, full deficit 222, rounded sum 123.
 476560 24781120 { s: 80, k: 37, m: -23, direction: 21, margin: 29392n }
 Verified both arithmetic replays, comparison tables and all generated files.
 
@@ -272,6 +276,32 @@ lean/EdgeDenominators178.lean
 'Erdos151.Cap21.Limit.edgePayment178' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.newEdgeHosts178' does not depend on any axioms
 replaying EdgeDenominators178
+lean/SevenNeighbours.lean
+'Erdos151.Adaptive.Series.sevenBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.sevenOfTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenNeighbours
+lean/SevenTrial.lean
+'Erdos151.Adaptive.Trial.sevenOfEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.slack_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.crossing_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.seven_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.seven_marked_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.reduceSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenTrial
+lean/SevenProfiles.lean
+'Erdos151.Adaptive.Trial.SevenTotals.fits_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.SevenTotals.Matches.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Trial.attached_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenProfiles
+lean/Seven178.lean
+'Erdos151.Cap21.Limit.sevenData178' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.sevenFails178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenRejects178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.noSevenMatch178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenPositiveSlack' depends on axioms: [propext]
+replaying Seven178
 lean/Rows179.lean
 'Erdos151.Cap21.Replay.member' depends on axioms: [propext, Quot.sound]
 replaying Rows179

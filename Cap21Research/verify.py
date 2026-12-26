@@ -23,6 +23,7 @@ Balance179 Gate179 Generator179 Limit21 Dual21 Profiles21 TrialBudget Paired20 P
 SurvivorProfiles FixedHosts JointProfiles Reweighted JointCuts
 TerminalBound178 HostSystem178 Branch178 Half178 Unit178 Denominators178 MarkedProfiles MarkedPayment
 EdgeUnit178 EdgeHalf178 EdgeDenominators178
+SevenNeighbours SevenTrial SevenProfiles Seven178
 Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21"]
@@ -51,6 +52,12 @@ REPORTS = {
     "EdgeHalf178": {f"EdgeHalf178{s}" for s in ("Joint", "Cuts", "Block", "Odd")},
     "EdgeDenominators178": {"edgeDenominators178", "minimumEdgeDenominator178", "edgeData178",
                             "edgePayment178", "newEdgeHosts178"},
+    "SevenNeighbours": {"sevenBound", "sevenOfTight"},
+    "SevenTrial": {"sevenOfEquality", "slack_record", "crossing_record", "seven_record",
+                   "seven_marked_record", "reduceSeven"},
+    "SevenProfiles": {"fits_scale", "fits", "attached_floor", "sevenEquality", "sevenPair"},
+    "Seven178": {"sevenData178", "sevenFails178", "sevenRejects178", "noSevenMatch178",
+                 "sevenPositiveSlack"},
     "MarkedPayment": {"paid_slack20", "edge_paid20", "paid_slack21", "edge_paid21"},
     "MarkedProfiles": {"fits_scale", "fits", "edgeCounts20", "edgeCounts21", "excludedEdges20",
                        "excludedEdges21", "survivingEdges21"},
@@ -110,6 +117,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "replay.py"), end="", flush=True)
     print(run(sys.executable, "-B", "check_profiles.py"), end="", flush=True)
     print(run(sys.executable, "-B", "denominators178.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "seven.py"), end="", flush=True)
     expected = (ROOT / "Certificates.sha256").read_text()
     assert inventory(GENERATED) == expected
     with tempfile.TemporaryDirectory() as tmp:

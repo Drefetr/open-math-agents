@@ -446,6 +446,71 @@ rejection of every original scalar bid at the cell. These conclusions
 concern the arithmetic relaxation. Neither witness establishes a
 graph realisation, and the graph theorem still starts at order 179.
 
+## Seven marked neighbours at equality
+
+Write δ for the available marked edges minus the required ones. The
+payment identity gives 2δ = P − 2R. In particular **P = R = 0 forces
+δ = 0**. Then every vertex of A must have at least seven marked
+neighbours in A.
+
+To see this, follow a survivor y through the deletions. While live, y
+has at least eight live marked neighbours by K₄-freeness. Deleting one
+vertex leaves at least seven marked neighbours in the remaining part
+of the initial active set, even if y ceases to be live at that step.
+Any later increase in the shortfall below seven requires deleting a
+marked neighbour while y is already outside the live set. This edge
+was available at deletion but did not contribute to the live degree.
+Each such edge can account for only one unit at one survivor.
+
+[SevenNeighbours.lean](lean/SevenNeighbours.lean) sums the changes
+through the last deletion. [SevenTrial.lean](lean/SevenTrial.lean)
+identifies the total missed edges with δ. With g(y) the marked degree
+of y inside A, the resulting bound holds for every cap.
+
+    Σ_A (7 − g(y))₊ ≤ δ
+
+### Testing the bound using the recorded pairs
+
+On a surviving row let r = m − q and h = b − a count the marked and bare
+neighbours in I. If x bare neighbours were deleted, the terminal degree
+sum d = d₀ + d₁ equals g(y) + r + 2(b − x). We have x ≤ a and Σ_A x = X.
+Define two deficits on each tagged row.
+
+    J = (7 + r + 2h − d)₊
+    F = (7 + r + 2b − d)₊
+
+The first is at most (7 − g(y))₊. The second is at most that shortfall
+plus 2x. Each bare crossing can cover two units only at the same
+vertex. Rounding up half of F at each vertex gives a third test.
+
+    Σ_A J       ≤ δ
+    Σ_A F       ≤ δ + 2X
+    Σ_A ⌈F / 2⌉ ≤ δ + X
+
+[SevenProfiles.lean](lean/SevenProfiles.lean) applies the ceiling before
+multiplying by the tag count. `jointWithSeven` adds all three tests to
+`jointWithEdges`. At equality, `sevenPair` requires d ≥ 7 + r + 2h for
+each attached pair. Both order-178 profiles start with (m,b,a,q) =
+(8,13,1,8) and (d₀,d₁) = (14,14). Here r = 0 and h = 12, so the lower
+bound is 31 and the recorded sum is 28.
+
+[Seven178.lean](lean/Seven178.lean) checks the following totals. All
+columns after D use numerator units, including the sum of ceilings.
+
+| Assignment | D | δ | X | Σ J | Σ F | Σ ⌈F / 2⌉ |
+|---|---:|---:|---:|---:|---:|---:|
+| EdgeUnit178 | 1 | 0 | 0 | 37 | 181 | 100 |
+| EdgeHalf178 | 2 | 0 | 4 | 70 | 366 | 218 |
+| pairs174 with tags174 | 1 | 35 | 13 | 144 | 237 | 126 |
+| pairs175 with tags175 | 1 | 12 | 11 | 60 | 222 | 123 |
+
+All four fail all three tests. `sevenRejects178` proves that both
+order-178 profiles pass the earlier predicate and fail the new one.
+`noSevenMatch178` rules out any actual series with a terminal colouring
+on a K₄-free graph whose five totals agree with either profile up to
+positive rescaling. Whether any assignment at 178 passes the stronger
+predicate remains open. The graph theorem still starts at 179.
+
 ## Using the general interface
 
 [TrialInterface.lean](lean/TrialInterface.lean) defines `Trial`, indexed
@@ -463,6 +528,11 @@ consuming the checker the same series and terminal colouring. The current
 cell. A more selective checker can use the per-vertex labels and degree
 pairs, provided its proof discharges that same interface.
 
+For a K₄-free graph, `Trial.reduceSeven` supplies both the original
+`Trial.Ready` hypotheses and `t.seven.Fits` on the same trial.
+`Trial.seven_marked_record` gives the pointwise graph conclusion when
+the marked slack is zero.
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the
@@ -472,13 +542,16 @@ profiles. It checks the marked crossings and payment identity for
 each of those profiles. The full Lean build also checks every theorem
 without calling a solver.
 
-For the order-178 result alone, run `python3 -B denominators178.py`.
+For the order-178 denominator results, run `python3 -B denominators178.py`.
 It reads the four denominator-one and denominator-two Lean witnesses
 and the proof tree. It recomputes the terminal bounds by direct
 enumeration at each archived width, checks the side sums, verifies all
 26 contradictions with Python integers and replays the marked-edge
 and payment tests on the earlier and current assignments.
-This replay is part of `verify.py --arithmetic-only`.
+Run `python3 -B seven.py` to attach the original pairs and check
+the three seven-neighbour inequalities. It enumerates the crossing
+requirement for each tag independently of Lean's ceiling formula.
+Both replays are part of `verify.py --arithmetic-only`.
 
 The optional searches below concern the earlier assignments and use
 fresh output paths. The first keeps
