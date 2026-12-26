@@ -115,7 +115,6 @@ Checking Host147
 Checking Terminal147
 'Erdos151.Cap19.terminal147' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Bid147
-
 Checking HostPrice
 'Erdos151.Cap19.validRow147' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap19.row_bill147' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -135,11 +134,40 @@ Checking Balance147
 'Erdos151.Cap19.balance147' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Grid147
 'Erdos151.Cap19.Grid147.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.Grid147.check_of_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Bids147
-
 Checking Gate147
 'Erdos151.Cap19.no_cap19_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap19.twenty_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceModel
+'Erdos151.PriceCheck.Model.last_le_anchor' depends on axioms: [propext, Quot.sound]
+Checking PriceChecker
+'Erdos151.PriceCheck.liveAt_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.fits_of_axes' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.sound' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.assembleRows' depends on axioms: [propext, Quot.sound]
+Checking PriceGenerator
+'Erdos151.PriceCheck.estimate_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.generatedLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.generate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.generator_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceTest
+'Erdos151.PriceCheck.tinyWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Price147
+'Erdos151.PriceCheck.specialize147' depends on axioms: [propext]
+'Erdos151.PriceCheck.toCovered147' depends on axioms: [propext]
+'Erdos151.PriceCheck.assemble' depends on axioms: [propext, Quot.sound]
+Checking PriceWord
+'Erdos151.PriceCheck.Word.V.of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Word.V.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Word.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceRows
+'Erdos151.PriceCheck.Replay.member' depends on axioms: [propext, Quot.sound]
+Checking PriceAxes
+'Erdos151.PriceCheck.Replay.idle_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Replay.live_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceSheet
+'Erdos151.PriceCheck.Replay.row_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Trace19
 replaying Touch
 replaying WeightedTouch
@@ -182,4 +210,13 @@ replaying Balance147
 replaying Grid147
 replaying Bids147
 replaying Gate147
-Passed 42 modules including leanchecker replay
+replaying PriceModel
+replaying PriceChecker
+replaying PriceGenerator
+replaying PriceTest
+replaying Price147
+replaying PriceWord
+replaying PriceRows
+replaying PriceAxes
+replaying PriceSheet
+Passed 51 modules including leanchecker replay

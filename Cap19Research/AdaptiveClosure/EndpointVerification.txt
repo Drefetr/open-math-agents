@@ -1,30 +1,712 @@
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Axiom reports for Compute147
-'Erdos151.Cap19.checked147' depends on axioms: [propext, checked147._native.native_decide.ax_1_1]
-'Erdos151.Cap19.covered147' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- checked147._native.native_decide.ax_1_1]
+Checking PriceValues
+Checking PriceInputlateCN1
+Checking PriceInputlateCN11
+Checking PriceInputlateCN13
+Checking PriceInputlateCN15
+Checking PriceInputlateCN17
+Checking PriceInputlateCN3
+Checking PriceInputlateCN5
+Checking PriceInputlateCN7
+Checking PriceInputlateCN9
+Checking PriceInputlateCP1
+Checking PriceInputlateCP11
+Checking PriceInputlateCP3
+Checking PriceInputlateCP5
+Checking PriceInputlateCP7
+Checking PriceInputlateCP9
+Checking PriceInputlateTN1
+Checking PriceInputlateTN11
+Checking PriceInputlateTN13
+Checking PriceInputlateTN15
+Checking PriceInputlateTN17
+Checking PriceInputlateTN3
+Checking PriceInputlateTN5
+Checking PriceInputlateTN7
+Checking PriceInputlateTN9
+Checking PriceInputlateTP1
+Checking PriceInputlateTP11
+Checking PriceInputlateTP3
+Checking PriceInputlateTP5
+Checking PriceInputlateTP7
+Checking PriceInputlateTP9
+Checking PriceInputoffactive
+Checking PriceInputoffbare
+Checking PriceInputoffbill
+Checking PriceInputofffloor
+Checking PriceInputoffmark
+Checking PriceInputoffmiss
+Checking PriceInputoffraw
+Checking PriceInputofftargets
+Checking PriceInputoffunused
+Checking PriceInputoffwidth
+Checking PriceInputonactive
+Checking PriceInputonbare
+Checking PriceInputonearly
+Checking PriceInputonexcess
+Checking PriceInputonfee
+Checking PriceInputonheight
+Checking PriceInputonhit
+Checking PriceInputoninactive
+Checking PriceInputonloss
+Checking PriceInputonmark
+Checking PriceInputontax
+Checking PriceInputontwice
+Checking PriceInputonwidth
+Checking PriceInputs
+'Erdos151.PriceCheck.Replay.originalBills' does not depend on any axioms
+Checking PriceD1
+'Erdos151.PriceCheck.Replay.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD2
+'Erdos151.PriceCheck.Replay.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD3
+'Erdos151.PriceCheck.Replay.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD4
+'Erdos151.PriceCheck.Replay.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD5
+'Erdos151.PriceCheck.Replay.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD6
+'Erdos151.PriceCheck.Replay.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD7
+'Erdos151.PriceCheck.Replay.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD8
+'Erdos151.PriceCheck.Replay.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD9
+'Erdos151.PriceCheck.Replay.valid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD10
+'Erdos151.PriceCheck.Replay.valid10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD11
+'Erdos151.PriceCheck.Replay.valid11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD12
+'Erdos151.PriceCheck.Replay.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD13
+'Erdos151.PriceCheck.Replay.valid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD14
+'Erdos151.PriceCheck.Replay.valid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD15
+'Erdos151.PriceCheck.Replay.valid15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD16
+'Erdos151.PriceCheck.Replay.valid16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD17
+'Erdos151.PriceCheck.Replay.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD18
+'Erdos151.PriceCheck.Replay.valid18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD19
+'Erdos151.PriceCheck.Replay.valid19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD20
+'Erdos151.PriceCheck.Replay.valid20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD21
+'Erdos151.PriceCheck.Replay.valid21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD22
+'Erdos151.PriceCheck.Replay.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD23
+'Erdos151.PriceCheck.Replay.valid23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD24
+'Erdos151.PriceCheck.Replay.valid24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD25
+'Erdos151.PriceCheck.Replay.valid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD26
+'Erdos151.PriceCheck.Replay.valid26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD27
+'Erdos151.PriceCheck.Replay.valid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD28
+'Erdos151.PriceCheck.Replay.valid28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD29
+'Erdos151.PriceCheck.Replay.valid29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD30
+'Erdos151.PriceCheck.Replay.valid30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD31
+'Erdos151.PriceCheck.Replay.valid31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD32
+'Erdos151.PriceCheck.Replay.valid32' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD33
+'Erdos151.PriceCheck.Replay.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD34
+'Erdos151.PriceCheck.Replay.valid34' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD35
+'Erdos151.PriceCheck.Replay.valid35' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD36
+'Erdos151.PriceCheck.Replay.valid36' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD37
+'Erdos151.PriceCheck.Replay.valid37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD38
+'Erdos151.PriceCheck.Replay.valid38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD39
+'Erdos151.PriceCheck.Replay.valid39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD40
+'Erdos151.PriceCheck.Replay.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD41
+'Erdos151.PriceCheck.Replay.valid41' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD42
+'Erdos151.PriceCheck.Replay.valid42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD43
+'Erdos151.PriceCheck.Replay.valid43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD44
+'Erdos151.PriceCheck.Replay.valid44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD45
+'Erdos151.PriceCheck.Replay.valid45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD46
+'Erdos151.PriceCheck.Replay.valid46' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD47
+'Erdos151.PriceCheck.Replay.valid47' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD48
+'Erdos151.PriceCheck.Replay.valid48' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD49
+'Erdos151.PriceCheck.Replay.valid49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD50
+'Erdos151.PriceCheck.Replay.valid50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD51
+'Erdos151.PriceCheck.Replay.valid51' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD52
+'Erdos151.PriceCheck.Replay.valid52' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD53
+'Erdos151.PriceCheck.Replay.valid53' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD54
+'Erdos151.PriceCheck.Replay.valid54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD55
+'Erdos151.PriceCheck.Replay.valid55' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD56
+'Erdos151.PriceCheck.Replay.valid56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD57
+'Erdos151.PriceCheck.Replay.valid57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD58
+'Erdos151.PriceCheck.Replay.valid58' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD59
+'Erdos151.PriceCheck.Replay.valid59' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD60
+'Erdos151.PriceCheck.Replay.valid60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceD61
+'Erdos151.PriceCheck.Replay.valid61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceSelect
+'Erdos151.PriceCheck.Replay.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS20
+'Erdos151.PriceCheck.Replay.support20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS21
+'Erdos151.PriceCheck.Replay.support21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS22
+'Erdos151.PriceCheck.Replay.support22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS23
+'Erdos151.PriceCheck.Replay.support23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS24
+'Erdos151.PriceCheck.Replay.support24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS25
+'Erdos151.PriceCheck.Replay.support25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS26
+'Erdos151.PriceCheck.Replay.support26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS27
+'Erdos151.PriceCheck.Replay.support27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS28
+'Erdos151.PriceCheck.Replay.support28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS29
+'Erdos151.PriceCheck.Replay.support29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS30
+'Erdos151.PriceCheck.Replay.support30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS31
+'Erdos151.PriceCheck.Replay.support31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS32
+'Erdos151.PriceCheck.Replay.support32' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS33
+'Erdos151.PriceCheck.Replay.support33' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS34
+'Erdos151.PriceCheck.Replay.support34' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS35
+'Erdos151.PriceCheck.Replay.support35' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS36
+'Erdos151.PriceCheck.Replay.support36' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS37
+'Erdos151.PriceCheck.Replay.support37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS38
+'Erdos151.PriceCheck.Replay.support38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS39
+'Erdos151.PriceCheck.Replay.support39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS40
+'Erdos151.PriceCheck.Replay.support40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS41
+'Erdos151.PriceCheck.Replay.support41' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS42
+'Erdos151.PriceCheck.Replay.support42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS43
+'Erdos151.PriceCheck.Replay.support43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS44
+'Erdos151.PriceCheck.Replay.support44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS45
+'Erdos151.PriceCheck.Replay.support45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS46
+'Erdos151.PriceCheck.Replay.support46' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS47
+'Erdos151.PriceCheck.Replay.support47' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS48
+'Erdos151.PriceCheck.Replay.support48' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS49
+'Erdos151.PriceCheck.Replay.support49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS50
+'Erdos151.PriceCheck.Replay.support50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS51
+'Erdos151.PriceCheck.Replay.support51' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS52
+'Erdos151.PriceCheck.Replay.support52' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS53
+'Erdos151.PriceCheck.Replay.support53' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS54
+'Erdos151.PriceCheck.Replay.support54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS55
+'Erdos151.PriceCheck.Replay.support55' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS56
+'Erdos151.PriceCheck.Replay.support56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS57
+'Erdos151.PriceCheck.Replay.support57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS58
+'Erdos151.PriceCheck.Replay.support58' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS59
+'Erdos151.PriceCheck.Replay.support59' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS60
+'Erdos151.PriceCheck.Replay.support60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS61
+'Erdos151.PriceCheck.Replay.support61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS62
+'Erdos151.PriceCheck.Replay.support62' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS63
+'Erdos151.PriceCheck.Replay.support63' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS64
+'Erdos151.PriceCheck.Replay.support64' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS65
+'Erdos151.PriceCheck.Replay.support65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS66
+'Erdos151.PriceCheck.Replay.support66' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS67
+'Erdos151.PriceCheck.Replay.support67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS68
+'Erdos151.PriceCheck.Replay.support68' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS69
+'Erdos151.PriceCheck.Replay.support69' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS70
+'Erdos151.PriceCheck.Replay.support70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS71
+'Erdos151.PriceCheck.Replay.support71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS72
+'Erdos151.PriceCheck.Replay.support72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS73
+'Erdos151.PriceCheck.Replay.support73' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS74
+'Erdos151.PriceCheck.Replay.support74' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS75
+'Erdos151.PriceCheck.Replay.support75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS76
+'Erdos151.PriceCheck.Replay.support76' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS77
+'Erdos151.PriceCheck.Replay.support77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS78
+'Erdos151.PriceCheck.Replay.support78' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS79
+'Erdos151.PriceCheck.Replay.support79' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS80
+'Erdos151.PriceCheck.Replay.support80' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS81
+'Erdos151.PriceCheck.Replay.support81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS82
+'Erdos151.PriceCheck.Replay.support82' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS83
+'Erdos151.PriceCheck.Replay.support83' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS84
+'Erdos151.PriceCheck.Replay.support84' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS85
+'Erdos151.PriceCheck.Replay.support85' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS86
+'Erdos151.PriceCheck.Replay.support86' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS87
+'Erdos151.PriceCheck.Replay.support87' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS88
+'Erdos151.PriceCheck.Replay.support88' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS89
+'Erdos151.PriceCheck.Replay.support89' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS90
+'Erdos151.PriceCheck.Replay.support90' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS91
+'Erdos151.PriceCheck.Replay.support91' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS92
+'Erdos151.PriceCheck.Replay.support92' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS93
+'Erdos151.PriceCheck.Replay.support93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS94
+'Erdos151.PriceCheck.Replay.support94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS95
+'Erdos151.PriceCheck.Replay.support95' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS96
+'Erdos151.PriceCheck.Replay.support96' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS97
+'Erdos151.PriceCheck.Replay.support97' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS98
+'Erdos151.PriceCheck.Replay.support98' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS99
+'Erdos151.PriceCheck.Replay.support99' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS100
+'Erdos151.PriceCheck.Replay.support100' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS101
+'Erdos151.PriceCheck.Replay.support101' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS102
+'Erdos151.PriceCheck.Replay.support102' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS103
+'Erdos151.PriceCheck.Replay.support103' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS104
+'Erdos151.PriceCheck.Replay.support104' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS105
+'Erdos151.PriceCheck.Replay.support105' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS106
+'Erdos151.PriceCheck.Replay.support106' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS107
+'Erdos151.PriceCheck.Replay.support107' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS108
+'Erdos151.PriceCheck.Replay.support108' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS109
+'Erdos151.PriceCheck.Replay.support109' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS110
+'Erdos151.PriceCheck.Replay.support110' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS111
+'Erdos151.PriceCheck.Replay.support111' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS112
+'Erdos151.PriceCheck.Replay.support112' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS113
+'Erdos151.PriceCheck.Replay.support113' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS114
+'Erdos151.PriceCheck.Replay.support114' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS115
+'Erdos151.PriceCheck.Replay.support115' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS116
+'Erdos151.PriceCheck.Replay.support116' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS117
+'Erdos151.PriceCheck.Replay.support117' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS118
+'Erdos151.PriceCheck.Replay.support118' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS119
+'Erdos151.PriceCheck.Replay.support119' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS120
+'Erdos151.PriceCheck.Replay.support120' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS121
+'Erdos151.PriceCheck.Replay.support121' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS122
+'Erdos151.PriceCheck.Replay.support122' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS123
+'Erdos151.PriceCheck.Replay.support123' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS124
+'Erdos151.PriceCheck.Replay.support124' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS125
+'Erdos151.PriceCheck.Replay.support125' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS126
+'Erdos151.PriceCheck.Replay.support126' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS127
+'Erdos151.PriceCheck.Replay.support127' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS128
+'Erdos151.PriceCheck.Replay.support128' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS129
+'Erdos151.PriceCheck.Replay.support129' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS130
+'Erdos151.PriceCheck.Replay.support130' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS131
+'Erdos151.PriceCheck.Replay.support131' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS132
+'Erdos151.PriceCheck.Replay.support132' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS133
+'Erdos151.PriceCheck.Replay.support133' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS134
+'Erdos151.PriceCheck.Replay.support134' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS135
+'Erdos151.PriceCheck.Replay.support135' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS136
+'Erdos151.PriceCheck.Replay.support136' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS137
+'Erdos151.PriceCheck.Replay.support137' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS138
+'Erdos151.PriceCheck.Replay.support138' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS139
+'Erdos151.PriceCheck.Replay.support139' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS140
+'Erdos151.PriceCheck.Replay.support140' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS141
+'Erdos151.PriceCheck.Replay.support141' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS142
+'Erdos151.PriceCheck.Replay.support142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS143
+'Erdos151.PriceCheck.Replay.support143' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS144
+'Erdos151.PriceCheck.Replay.support144' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS145
+'Erdos151.PriceCheck.Replay.support145' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS146
+'Erdos151.PriceCheck.Replay.support146' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceS147
+'Erdos151.PriceCheck.Replay.support147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceAll
+'Erdos151.PriceCheck.Replay.originalDirections' does not depend on any axioms
+'Erdos151.PriceCheck.Replay.originalFloors' does not depend on any axioms
+'Erdos151.PriceCheck.Replay.interior28' depends on axioms: [propext]
+'Erdos151.PriceCheck.Replay.kernelChecked147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Replay.kernelCovered147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compute147
+'Erdos151.Cap19.checked147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.covered147' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Endpoint147
-'Erdos151.Cap19.no_cap19_147' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- checked147._native.native_decide.ax_1_1]
-'Erdos151.Cap19.no_cap19_of_147_le' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- checked147._native.native_decide.ax_1_1]
-'Erdos151.Cap19.twenty' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- checked147._native.native_decide.ax_1_1]
+'Erdos151.Cap19.no_cap19_147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.no_cap19_of_147_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap19.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriceValues
+replaying PriceInputlateCN1
+replaying PriceInputlateCN11
+replaying PriceInputlateCN13
+replaying PriceInputlateCN15
+replaying PriceInputlateCN17
+replaying PriceInputlateCN3
+replaying PriceInputlateCN5
+replaying PriceInputlateCN7
+replaying PriceInputlateCN9
+replaying PriceInputlateCP1
+replaying PriceInputlateCP11
+replaying PriceInputlateCP3
+replaying PriceInputlateCP5
+replaying PriceInputlateCP7
+replaying PriceInputlateCP9
+replaying PriceInputlateTN1
+replaying PriceInputlateTN11
+replaying PriceInputlateTN13
+replaying PriceInputlateTN15
+replaying PriceInputlateTN17
+replaying PriceInputlateTN3
+replaying PriceInputlateTN5
+replaying PriceInputlateTN7
+replaying PriceInputlateTN9
+replaying PriceInputlateTP1
+replaying PriceInputlateTP11
+replaying PriceInputlateTP3
+replaying PriceInputlateTP5
+replaying PriceInputlateTP7
+replaying PriceInputlateTP9
+replaying PriceInputoffactive
+replaying PriceInputoffbare
+replaying PriceInputoffbill
+replaying PriceInputofffloor
+replaying PriceInputoffmark
+replaying PriceInputoffmiss
+replaying PriceInputoffraw
+replaying PriceInputofftargets
+replaying PriceInputoffunused
+replaying PriceInputoffwidth
+replaying PriceInputonactive
+replaying PriceInputonbare
+replaying PriceInputonearly
+replaying PriceInputonexcess
+replaying PriceInputonfee
+replaying PriceInputonheight
+replaying PriceInputonhit
+replaying PriceInputoninactive
+replaying PriceInputonloss
+replaying PriceInputonmark
+replaying PriceInputontax
+replaying PriceInputontwice
+replaying PriceInputonwidth
+replaying PriceInputs
+replaying PriceD1
+replaying PriceD2
+replaying PriceD3
+replaying PriceD4
+replaying PriceD5
+replaying PriceD6
+replaying PriceD7
+replaying PriceD8
+replaying PriceD9
+replaying PriceD10
+replaying PriceD11
+replaying PriceD12
+replaying PriceD13
+replaying PriceD14
+replaying PriceD15
+replaying PriceD16
+replaying PriceD17
+replaying PriceD18
+replaying PriceD19
+replaying PriceD20
+replaying PriceD21
+replaying PriceD22
+replaying PriceD23
+replaying PriceD24
+replaying PriceD25
+replaying PriceD26
+replaying PriceD27
+replaying PriceD28
+replaying PriceD29
+replaying PriceD30
+replaying PriceD31
+replaying PriceD32
+replaying PriceD33
+replaying PriceD34
+replaying PriceD35
+replaying PriceD36
+replaying PriceD37
+replaying PriceD38
+replaying PriceD39
+replaying PriceD40
+replaying PriceD41
+replaying PriceD42
+replaying PriceD43
+replaying PriceD44
+replaying PriceD45
+replaying PriceD46
+replaying PriceD47
+replaying PriceD48
+replaying PriceD49
+replaying PriceD50
+replaying PriceD51
+replaying PriceD52
+replaying PriceD53
+replaying PriceD54
+replaying PriceD55
+replaying PriceD56
+replaying PriceD57
+replaying PriceD58
+replaying PriceD59
+replaying PriceD60
+replaying PriceD61
+replaying PriceSelect
+replaying PriceS20
+replaying PriceS21
+replaying PriceS22
+replaying PriceS23
+replaying PriceS24
+replaying PriceS25
+replaying PriceS26
+replaying PriceS27
+replaying PriceS28
+replaying PriceS29
+replaying PriceS30
+replaying PriceS31
+replaying PriceS32
+replaying PriceS33
+replaying PriceS34
+replaying PriceS35
+replaying PriceS36
+replaying PriceS37
+replaying PriceS38
+replaying PriceS39
+replaying PriceS40
+replaying PriceS41
+replaying PriceS42
+replaying PriceS43
+replaying PriceS44
+replaying PriceS45
+replaying PriceS46
+replaying PriceS47
+replaying PriceS48
+replaying PriceS49
+replaying PriceS50
+replaying PriceS51
+replaying PriceS52
+replaying PriceS53
+replaying PriceS54
+replaying PriceS55
+replaying PriceS56
+replaying PriceS57
+replaying PriceS58
+replaying PriceS59
+replaying PriceS60
+replaying PriceS61
+replaying PriceS62
+replaying PriceS63
+replaying PriceS64
+replaying PriceS65
+replaying PriceS66
+replaying PriceS67
+replaying PriceS68
+replaying PriceS69
+replaying PriceS70
+replaying PriceS71
+replaying PriceS72
+replaying PriceS73
+replaying PriceS74
+replaying PriceS75
+replaying PriceS76
+replaying PriceS77
+replaying PriceS78
+replaying PriceS79
+replaying PriceS80
+replaying PriceS81
+replaying PriceS82
+replaying PriceS83
+replaying PriceS84
+replaying PriceS85
+replaying PriceS86
+replaying PriceS87
+replaying PriceS88
+replaying PriceS89
+replaying PriceS90
+replaying PriceS91
+replaying PriceS92
+replaying PriceS93
+replaying PriceS94
+replaying PriceS95
+replaying PriceS96
+replaying PriceS97
+replaying PriceS98
+replaying PriceS99
+replaying PriceS100
+replaying PriceS101
+replaying PriceS102
+replaying PriceS103
+replaying PriceS104
+replaying PriceS105
+replaying PriceS106
+replaying PriceS107
+replaying PriceS108
+replaying PriceS109
+replaying PriceS110
+replaying PriceS111
+replaying PriceS112
+replaying PriceS113
+replaying PriceS114
+replaying PriceS115
+replaying PriceS116
+replaying PriceS117
+replaying PriceS118
+replaying PriceS119
+replaying PriceS120
+replaying PriceS121
+replaying PriceS122
+replaying PriceS123
+replaying PriceS124
+replaying PriceS125
+replaying PriceS126
+replaying PriceS127
+replaying PriceS128
+replaying PriceS129
+replaying PriceS130
+replaying PriceS131
+replaying PriceS132
+replaying PriceS133
+replaying PriceS134
+replaying PriceS135
+replaying PriceS136
+replaying PriceS137
+replaying PriceS138
+replaying PriceS139
+replaying PriceS140
+replaying PriceS141
+replaying PriceS142
+replaying PriceS143
+replaying PriceS144
+replaying PriceS145
+replaying PriceS146
+replaying PriceS147
+replaying PriceAll
 replaying Compute147
 replaying Endpoint147
+Passed 248 modules including leanchecker replay
+Erdos151.Cap19.checked147 : Erdos151.Cap19.Grid147.check Erdos151.Cap19.bids147 = true
+'Erdos151.Cap19.checked147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Cap19.covered147 : Erdos151.Cap19.Covered
+'Erdos151.Cap19.covered147' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Erdos151.Cap19.no_cap19_147 : ∀ {G : SimpleGraph (Fin 147)},
   G.CliqueFree 4 → Erdos151.GeneralContactEstimates.graphCap G 19 → False
+'Erdos151.Cap19.no_cap19_147' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos151.Cap19.no_cap19_of_147_le : ∀ {n : ℕ} {G : SimpleGraph (Fin n)},
+  147 ≤ n → G.CliqueFree 4 → ¬Erdos151.GeneralContactEstimates.graphCap G 19
+'Erdos151.Cap19.no_cap19_of_147_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Erdos151.Cap19.twenty : ∀ {n : ℕ} {G : SimpleGraph (Fin n)},
   147 ≤ n → G.CliqueFree 4 → ∃ S, 20 ≤ S.card ∧ Erdos151.Order67.Safe G S
-'Erdos151.Cap19.twenty' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Erdos151.Cap19.checked147._native.native_decide.ax_1_1]
+'Erdos151.Cap19.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -5,7 +5,7 @@
 ## Verification boundary
 
 * [Gate147.lean](lean/Gate147.lean) proves `no_cap19_of_covered` and `twenty_of_check`. The graph reduction, checker soundness and consequence of a successful check depend only on `propext`, `Classical.choice` and `Quot.sound`.
-* [Compute147.lean](lean/Compute147.lean) evaluates **one closed Boolean** by `native_decide`. [Endpoint147.lean](lean/Endpoint147.lean) inherits the resulting compiler axiom. The finite calculation therefore requires trust in the Lean compiler. Replaying compiled declarations with `leanchecker` does not remove that dependency.
+* [Compute147.lean](lean/Compute147.lean) proves the original Boolean theorem from kernel-checked column certificates and row selectors. The same three-axiom limit applies to the Boolean theorem, coverage, both exclusion theorems and `twenty`.
 * [trajectory.py](trajectory.py) independently replays the integer separation from [prices147.json](prices147.json). For the 8,256 support/length pairs and 31 preterminal peaks, the smallest of the best scaled margins is **27,514** at $(s,k,m)=(33,13,-10)$. The Lean checker needs only strict positivity. It does not use the Python margin, the optimizer or any input about realizability of degree profiles.
 
 The extension uses [Lean134 at 38b903d](https://github.com/Drefetr/open-math-agents/tree/38b903d96aa085e736b9d441e23d24f4854093d2/Cap18Research/Lean134) as an unchanged standalone dependency. Neither project has been added to the main Lean import graph.
@@ -24,6 +24,16 @@ The extension uses [Lean134 at 38b903d](https://github.com/Drefetr/open-math-age
 | Certify host contact and terminal edge inequalities | [Host147.lean](lean/Host147.lean) · `covers19`, `host147_actual`, [HostPrice.lean](lean/HostPrice.lean), [TerminalPrice.lean](lean/TerminalPrice.lean) |
 | Compare the price lower bound with the six row maxima | [Balance147.lean](lean/Balance147.lean) · `balance147`, [GroupPrice.lean](lean/GroupPrice.lean) · `group_bound147` |
 | Validate every admissible row and cover the full grid | [Bid147.lean](lean/Bid147.lean) · `Bid.fits`, [Grid147.lean](lean/Grid147.lean) · `Grid147.sound`, [Bids147.lean](lean/Bids147.lean) |
+
+## Kernel certificates
+
+[PriceModel.lean](lean/PriceModel.lean) parameterizes the cap, order, support floor, base excess, host bill and child floor. [PriceChecker.lean](lean/PriceChecker.lean) proves that checked columns and strict separation give all seven obligations. [Price147.lean](lean/Price147.lean) specializes them definitionally to the unchanged `Bid.fits`. The graph argument still supplies its hypotheses at 19 and 147. [PriceGenerator.lean](lean/PriceGenerator.lean) takes finite seeds and single-coordinate steps. It retains the seeds, computes maxima and returns an optional pair with a proof of fit. Its completeness statement concerns only that candidate set. [PriceTest.lean](lean/PriceTest.lean) checks empty and unsuccessful searches and a successful single step.
+
+[Replay147.js](Replay147.js) supplies untrusted column values and selectors. It checks the repair bill on all 210 degree pairs and visits every marked degree from `w` to `19-b`. Direction 28 requires an interior degree and its last bound at peak −19 is 1,429,354. The direct mode cross-checks all six arrays against explicit enumeration for every direction, including labels where both peak inequalities apply. It compares 61 directions at every cell and retains the first maximizer. Lean checks the columns used by these selectors plus a test index on each axis for every bid. Use `--all-axes` for an expanded set of columns.
+
+The generated sources share 53 input columns. [PriceRows.lean](lean/PriceRows.lean) proves membership of every valid inactive row and every eligible pair of live labels. There are 8,475 inactive rows and 12,376 labelled live rows. [PriceWord.lean](lean/PriceWord.lean) proves the arithmetic of signed, biased 48-bit lanes. A checked operation propagates digit bounds, so carries and borrows cannot change neighboring entries. Each input literal must equal the result of Lean's own encoder. The sign test proves a nonnegative difference at every index. [PriceAxes.lean](lean/PriceAxes.lean) applies this test to inactive, survivor, preterminal and terminal prices. Both live inequalities include equality at the peak. Degree columns use the original child floor.
+
+[PriceSheet.lean](lean/PriceSheet.lean) reconstructs bounds, checks that each index was certified and proves the strict comparison for each selected bid. Each support module contains a separate theorem for each deletion count, with 31 six-bit selections. Every direction proof checks membership at its original list position. [Grid147.lean](lean/Grid147.lean) proves the converse from these witnesses. It bounds the initial accumulator and every term of all six folds before using monotonicity of the nonnegative multipliers in `Bounds.total`. This preserves both `checked147` and the previous route through `Grid147.sound`.
 
 ## Reusable payment bounds
 
@@ -97,7 +107,7 @@ python3 -B trajectory.py
 python3 -B audit147.py
 ```
 
-For Lean, start at the repository root with Lean 4.33.1 and the pinned Mathlib. In a fresh checkout, prepare and build the standalone dependency first.
+For Lean, start at the repository root with Lean 4.33.1, the pinned Mathlib, Node.js 18 or newer, Python 3 and NumPy. In a fresh checkout, prepare and build the standalone dependency first.
 
 ```sh
 extension="$PWD/Cap19Research/AdaptiveClosure"
@@ -110,6 +120,10 @@ python3 -B ReplayPrices19.py
 lake env python3 "$extension/verify.py" --deps "$PWD/build" --replay --endpoint
 ```
 
-With the matching Lean134 modules and Mathlib already available, run `python3 -B verify.py --deps /path/to/Lean134/project/build --replay --endpoint` from this directory. Omitting `--endpoint` stops after the standard-axiom reduction and checker. The endpoint performs a much longer computation. The audit checks that the Lean data are exactly the output of [encode147.py](encode147.py) and rejects any extra axiom beyond those identified above.
+With the matching Lean134 modules and Mathlib already available, run `python3 -B verify.py --deps /path/to/Lean134/project/build --replay --endpoint` from this directory. Omitting `--endpoint` stops after the standard-axiom reduction and checker. The full run is CPU and memory intensive. The default is one worker. Increase `--jobs` only when several large kernel reductions fit in memory. The audit checks [encode147.py](encode147.py), repeats generation with and without direct enumeration, compares every generated Lean file with [PriceSources.sha256](PriceSources.sha256), and checks axiom reports. The [generated directory](generated) contains the certified inputs, original directions, support modules and aggregate proof. The verifier builds a freshly reproduced copy. To regenerate the files independently, run the following command in this directory with a fresh output path.
+
+```sh
+node Replay147.js /path/to/new-directory prices147.json lean/Comparison19.lean --direct
+```
 
 [Verification.txt](Verification.txt) records the structural build and replay. [EndpointVerification.txt](EndpointVerification.txt) records the finite calculation and its consequences. [Regression.txt](Regression.txt) gives the independent numerical results.

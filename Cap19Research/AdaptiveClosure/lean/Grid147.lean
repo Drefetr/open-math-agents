@@ -193,4 +193,101 @@ theorem sound {directions : List Bid} (ok : check directions = true) : Covered :
   exact ⟨b,_,val⟩
 
 #print axioms sound
+/-- The initial accumulator must also be bounded when going back from a
+fitted bid to the original Boolean test. -/
+def AboveSeed (l : Bounds) : Prop :=
+  seed ≤ l.stay ∧ seed ≤ l.pre ∧ seed ≤ l.last ∧
+  seed ≤ l.idle ∧ seed ≤ l.d0 ∧ seed ≤ l.d1
+  deriving Decidable
+
+def Certified (directions : List Bid) (s k : ℕ) (m : ℤ) : Prop :=
+  ∃ b ∈ directions, ∃ l, b.fits s k m l ∧ AboveSeed l
+
+private theorem rows_valid {x : CutRow} {t : Bool} (hx : x ∈ rows t) :
+    ValidRow x ∧ x.live = t := by
+  obtain ⟨m,hm,mem⟩ := List.mem_flatMap.mp hx
+  split at mem
+  · contradiction
+  rename_i ne
+  obtain ⟨b,hb,mem⟩ := List.mem_flatMap.mp mem
+  obtain ⟨a,ha,mem⟩ := List.mem_flatMap.mp mem
+  obtain ⟨w,hw,rfl⟩ := List.mem_map.mp mem
+  simp only [List.mem_filter,List.mem_range,Bool.or_eq_true,Bool.not_eq_true',
+    decide_eq_true_eq] at hm hb ha hw
+  simp only [ValidRow,CutRow.d]
+  cases t <;> simp_all <;> omega
+
+private theorem upper_le {α : Type} {xs : List α} {f : α → ℤ} {u : ℤ}
+    (base : seed ≤ u) (h : ∀ x ∈ xs, f x ≤ u) : upper xs f ≤ u := by
+  unfold upper
+  suffices ∀ a ≤ u, xs.foldl (fun z x => max z (f x)) a ≤ u from this _ base
+  induction xs with
+  | nil => exact fun _ ha => ha
+  | cons x xs ih =>
+    intro a ha
+    rw [List.foldl_cons]
+    exact ih (fun y hy => h y (List.mem_cons_of_mem _ hy)) _ (max_le ha (h x (by simp)))
+
+private theorem covers_of_fits {b : Bid} {s k i : ℕ} {l : Bounds}
+    (lo : 20+k ≤ s) (hi : s ≤ 147) (peak : i < 31)
+    (fit : b.fits s k ((i:ℤ)-19) l) (base : AboveSeed l) :
+    covers (prepare b) s k i = true := by
+  obtain ⟨off,stay,pre,last,d0,d1,budget⟩ := fit
+  obtain ⟨bs,bp,bl,bo,b0,b1⟩ := base
+  unfold covers
+  apply decide_eq_true
+  refine lt_of_le_of_lt ?_ budget
+  change (bounds (prepare b) s k i).total s k ≤ l.total s k
+  unfold Bounds.total bounds prepare
+  simp only [read_tabulate _ peak,read_tabulate _ (show k < 128 by omega),
+    read_tabulate _ (show s-20 < 128 by omega),show 20+(s-20) = s by omega,
+    active,terminal]
+  have hs := upper_le (xs:=rows true) (f:=b.surv ((i:ℤ)-19)) bs
+    (fun x hx => stay x (rows_valid hx).1 (rows_valid hx).2)
+  have ho := upper_le (xs:=rows false) (f:=b.off s) bo
+    (fun x hx => off x (rows_valid hx).1 (rows_valid hx).2)
+  have hp : upper choices (prePrice b ((i:ℤ)-19)) ≤ l.pre := by
+    apply upper_le bp
+    intro y hy
+    obtain ⟨x,hx,mem⟩ := List.mem_flatMap.mp hy
+    obtain ⟨e,he,mem⟩ := List.mem_flatMap.mp mem
+    obtain ⟨j,hj,rfl⟩ := List.mem_map.mp mem
+    obtain ⟨v,t⟩ := rows_valid hx
+    simp only [List.mem_range,List.mem_filter,decide_eq_true_eq] at he hj
+    unfold prePrice
+    split
+    · exact pre x v t e j (by omega) (by simp only [CutRow.excess,t,if_true]; omega)
+        (by omega) (by omega) (by assumption)
+    · exact bp
+  have hl : upper (rows true) (lastPrice b ((i:ℤ)-19)) ≤ l.last := by
+    apply upper_le bl
+    intro x hx
+    obtain ⟨v,t⟩ := rows_valid hx
+    obtain ⟨_,_,ha,_,hq⟩ := show ValidRow x from v
+    have := hq t
+    unfold lastPrice
+    split
+    · exact last x v t 0 x.h le_rfl (by simp only [CutRow.excess,t,if_true]; omega)
+        le_rfl (by unfold CutRow.h; omega) (by omega)
+    · exact bl
+  have h0 := upper_le (xs:=List.range 20) (f:=b.line k false) b0
+    (fun d hd => d0 d (by have := List.mem_range.mp hd; omega))
+  have h1 := upper_le (xs:=List.range 20) (f:=b.line k true) b1
+    (fun d hd => d1 d (by have := List.mem_range.mp hd; omega))
+  exact add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
+    (mul_le_mul_of_nonneg_left hs (by positivity)) (mul_le_mul_of_nonneg_left hp (by positivity)))
+    hl) (mul_le_mul_of_nonneg_left ho (by positivity)))
+    (mul_le_mul_of_nonneg_left h0 (by positivity))) (mul_le_mul_of_nonneg_left h1 (by positivity))
+
+theorem check_of_certified {directions : List Bid}
+    (h : ∀ s k, 20+k ≤ s → s ≤ 147 → ∀ m : ℤ, -19 ≤ m → m ≤ 11 →
+      Certified directions s k m) : check directions = true := by
+  unfold check
+  refine List.all_eq_true.mpr fun j hj => List.all_eq_true.mpr fun k hk =>
+    List.all_eq_true.mpr fun i hi => List.any_eq_true.mpr ?_
+  simp only [List.mem_range] at hj hk hi
+  obtain ⟨b,mem,l,fit,base⟩ := h (20+j) k (by omega) (by omega) ((i:ℤ)-19) (by omega) (by omega)
+  exact ⟨prepare b,List.mem_map.mpr ⟨b,mem,rfl⟩,covers_of_fits (by omega) (by omega) hi fit base⟩
+
+#print axioms check_of_certified
 end Erdos151.Cap19.Grid147

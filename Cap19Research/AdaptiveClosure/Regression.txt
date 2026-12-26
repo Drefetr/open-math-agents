@@ -18,3 +18,9 @@ target 53152380 upper 53124866 difference 27514
 Omitted none uncovered 0 min margin 27514
 Omitted inactive uncovered 9514 min margin -20942732
 Omitted suffix cuts uncovered 33613 min margin -43668113
+Replay147.js --direct
+15612096 exact comparisons, 0 uncovered cells
+210 repair bills match bill19
+direction 28, peak -19, last 1429354 at (1,16,0,0,15), e=0, B=0
+per direction idleRows=8475 liveRows=1365 labels=383656 ties=11440 lastTests=282984 anchorTests=39026 preTests=112112
+certified axis counts s=1366 k=1691 m=708

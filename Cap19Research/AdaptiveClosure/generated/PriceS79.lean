@@ -1,0 +1,193 @@
+import PriceValues
+
+namespace Erdos151.PriceCheck.Replay
+open Erdos151.Cap19
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+
+private theorem row79K0 : ValidSelect select → GoodRow 79 0 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d34d354514514514 79 0 (by decide) (by decide) (by decide +kernel)
+private theorem row79K1 : ValidSelect select → GoodRow 79 1 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d34d354514514514 79 1 (by decide) (by decide) (by decide +kernel)
+private theorem row79K2 : ValidSelect select → GoodRow 79 2 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d34d354514514514 79 2 (by decide) (by decide) (by decide +kernel)
+private theorem row79K3 : ValidSelect select → GoodRow 79 3 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d34d354514514514 79 3 (by decide) (by decide) (by decide +kernel)
+private theorem row79K4 : ValidSelect select → GoodRow 79 4 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d34d354514514514 79 4 (by decide) (by decide) (by decide +kernel)
+private theorem row79K5 : ValidSelect select → GoodRow 79 5 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d5d75d4514514514 79 5 (by decide) (by decide) (by decide +kernel)
+private theorem row79K6 : ValidSelect select → GoodRow 79 6 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d34d5d75d4514514514 79 6 (by decide) (by decide) (by decide +kernel)
+private theorem row79K7 : ValidSelect select → GoodRow 79 7 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d5d75d75d4514514514 79 7 (by decide) (by decide) (by decide +kernel)
+private theorem row79K8 : ValidSelect select → GoodRow 79 8 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d5d75d75d4514514514 79 8 (by decide) (by decide) (by decide +kernel)
+private theorem row79K9 : ValidSelect select → GoodRow 79 9 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d5d75d75d4514514514 79 9 (by decide) (by decide) (by decide +kernel)
+private theorem row79K10 : ValidSelect select → GoodRow 79 10 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d34d5d75d75d4514514514 79 10 (by decide) (by decide) (by decide +kernel)
+private theorem row79K11 : ValidSelect select → GoodRow 79 11 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d75d4514514514 79 11 (by decide) (by decide) (by decide +kernel)
+private theorem row79K12 : ValidSelect select → GoodRow 79 12 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d7814514514514 79 12 (by decide) (by decide) (by decide +kernel)
+private theorem row79K13 : ValidSelect select → GoodRow 79 13 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d7820514514514 79 13 (by decide) (by decide) (by decide +kernel)
+private theorem row79K14 : ValidSelect select → GoodRow 79 14 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d782081451451c 79 14 (by decide) (by decide) (by decide +kernel)
+private theorem row79K15 : ValidSelect select → GoodRow 79 15 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d782081451451c 79 15 (by decide) (by decide) (by decide +kernel)
+private theorem row79K16 : ValidSelect select → GoodRow 79 16 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d3575d75d782081451451c 79 16 (by decide) (by decide) (by decide +kernel)
+private theorem row79K17 : ValidSelect select → GoodRow 79 17 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d782081451451c 79 17 (by decide) (by decide) (by decide +kernel)
+private theorem row79K18 : ValidSelect select → GoodRow 79 18 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d782081451451c 79 18 (by decide) (by decide) (by decide +kernel)
+private theorem row79K19 : ValidSelect select → GoodRow 79 19 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d782081451451c 79 19 (by decide) (by decide) (by decide +kernel)
+private theorem row79K20 : ValidSelect select → GoodRow 79 20 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d7820814514f5c 79 20 (by decide) (by decide) (by decide +kernel)
+private theorem row79K21 : ValidSelect select → GoodRow 79 21 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d7820814514f5c 79 21 (by decide) (by decide) (by decide +kernel)
+private theorem row79K22 : ValidSelect select → GoodRow 79 22 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d78208208e3f5c 79 22 (by decide) (by decide) (by decide +kernel)
+private theorem row79K23 : ValidSelect select → GoodRow 79 23 :=
+  row_of_check select 0xd34d34d34d34d34d34d34d34d5d75d75d78208238e38dc 79 23 (by decide) (by decide) (by decide +kernel)
+private theorem row79K24 : ValidSelect select → GoodRow 79 24 :=
+  row_of_check select 0x514d34d34d34d34d34d34d34d5d75d75d78208238e38dc 79 24 (by decide) (by decide) (by decide +kernel)
+private theorem row79K25 : ValidSelect select → GoodRow 79 25 :=
+  row_of_check select 0x514d34d34d34d34d34d34d34d5d75d75d78208238e38dc 79 25 (by decide) (by decide) (by decide +kernel)
+private theorem row79K26 : ValidSelect select → GoodRow 79 26 :=
+  row_of_check select 0x514514d34d34d34d34d34d34d5d75d75d78114638e38dc 79 26 (by decide) (by decide) (by decide +kernel)
+private theorem row79K27 : ValidSelect select → GoodRow 79 27 :=
+  row_of_check select 0x514514d34d34d34d34d34d34d5d75d75d74514638e38dc 79 27 (by decide) (by decide) (by decide +kernel)
+private theorem row79K28 : ValidSelect select → GoodRow 79 28 :=
+  row_of_check select 0x514514514d34d34d34d34d34d5d75d75d74514638e38e3 79 28 (by decide) (by decide) (by decide +kernel)
+private theorem row79K29 : ValidSelect select → GoodRow 79 29 :=
+  row_of_check select 0x514514514d34d34d34d34d3575d75d75d14514638e38e3 79 29 (by decide) (by decide) (by decide +kernel)
+private theorem row79K30 : ValidSelect select → GoodRow 79 30 :=
+  row_of_check select 0x514514514514d34d34d34d3575d75d75d14514638e38e3 79 30 (by decide) (by decide) (by decide +kernel)
+private theorem row79K31 : ValidSelect select → GoodRow 79 31 :=
+  row_of_check select 0x514514514514534d34d34d3575d75d75d14514638e38c7 79 31 (by decide) (by decide) (by decide +kernel)
+private theorem row79K32 : ValidSelect select → GoodRow 79 32 :=
+  row_of_check select 0x514514514514534d34d34d3575d75d75d14514638e38c7 79 32 (by decide) (by decide) (by decide +kernel)
+private theorem row79K33 : ValidSelect select → GoodRow 79 33 :=
+  row_of_check select 0x514514514514514534d34d3575d75d75d14514638e38c7 79 33 (by decide) (by decide) (by decide +kernel)
+private theorem row79K34 : ValidSelect select → GoodRow 79 34 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 34 (by decide) (by decide) (by decide +kernel)
+private theorem row79K35 : ValidSelect select → GoodRow 79 35 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 35 (by decide) (by decide) (by decide +kernel)
+private theorem row79K36 : ValidSelect select → GoodRow 79 36 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 36 (by decide) (by decide) (by decide +kernel)
+private theorem row79K37 : ValidSelect select → GoodRow 79 37 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 37 (by decide) (by decide) (by decide +kernel)
+private theorem row79K38 : ValidSelect select → GoodRow 79 38 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 38 (by decide) (by decide) (by decide +kernel)
+private theorem row79K39 : ValidSelect select → GoodRow 79 39 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 39 (by decide) (by decide) (by decide +kernel)
+private theorem row79K40 : ValidSelect select → GoodRow 79 40 :=
+  row_of_check select 0x5145145145145145145145145145145145145145145145 79 40 (by decide) (by decide) (by decide +kernel)
+private theorem row79K41 : ValidSelect select → GoodRow 79 41 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 41 (by decide) (by decide) (by decide +kernel)
+private theorem row79K42 : ValidSelect select → GoodRow 79 42 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 42 (by decide) (by decide) (by decide +kernel)
+private theorem row79K43 : ValidSelect select → GoodRow 79 43 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 43 (by decide) (by decide) (by decide +kernel)
+private theorem row79K44 : ValidSelect select → GoodRow 79 44 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 44 (by decide) (by decide) (by decide +kernel)
+private theorem row79K45 : ValidSelect select → GoodRow 79 45 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 45 (by decide) (by decide) (by decide +kernel)
+private theorem row79K46 : ValidSelect select → GoodRow 79 46 :=
+  row_of_check select 0xa285145145145145145145145145145145145145145145 79 46 (by decide) (by decide) (by decide +kernel)
+private theorem row79K47 : ValidSelect select → GoodRow 79 47 :=
+  row_of_check select 0xa285285145145145145145145145145145145145145145 79 47 (by decide) (by decide) (by decide +kernel)
+private theorem row79K48 : ValidSelect select → GoodRow 79 48 :=
+  row_of_check select 0xa28a285145145145145145145145145145145145145145 79 48 (by decide) (by decide) (by decide +kernel)
+private theorem row79K49 : ValidSelect select → GoodRow 79 49 :=
+  row_of_check select 0xa28a285145145145145145145145145145145145145145 79 49 (by decide) (by decide) (by decide +kernel)
+private theorem row79K50 : ValidSelect select → GoodRow 79 50 :=
+  row_of_check select 0xa28a285145145145145145145145145145145145145145 79 50 (by decide) (by decide) (by decide +kernel)
+private theorem row79K51 : ValidSelect select → GoodRow 79 51 :=
+  row_of_check select 0xa28a285145145145145145145145145145145145145145 79 51 (by decide) (by decide) (by decide +kernel)
+private theorem row79K52 : ValidSelect select → GoodRow 79 52 :=
+  row_of_check select 0xa28a28a145145145145145145145145145145145145145 79 52 (by decide) (by decide) (by decide +kernel)
+private theorem row79K53 : ValidSelect select → GoodRow 79 53 :=
+  row_of_check select 0xa28a28a28a145145145145145145145145145145145145 79 53 (by decide) (by decide) (by decide +kernel)
+private theorem row79K54 : ValidSelect select → GoodRow 79 54 :=
+  row_of_check select 0xa28a28a28a145145145145145145145145145145145145 79 54 (by decide) (by decide) (by decide +kernel)
+private theorem row79K55 : ValidSelect select → GoodRow 79 55 :=
+  row_of_check select 0xa28a28a28a145145145145145145145145145145145145 79 55 (by decide) (by decide) (by decide +kernel)
+private theorem row79K56 : ValidSelect select → GoodRow 79 56 :=
+  row_of_check select 0xa28a28a28a14514514514514514514514514514a14a28a 79 56 (by decide) (by decide) (by decide +kernel)
+private theorem row79K57 : ValidSelect select → GoodRow 79 57 :=
+  row_of_check select 0xa28a28a28a14514514514514514514514514514a28a28a 79 57 (by decide) (by decide) (by decide +kernel)
+private theorem row79K58 : ValidSelect select → GoodRow 79 58 :=
+  row_of_check select 0xa28a28a28a28514528a28a28a28a14514528a28a28a28a 79 58 (by decide) (by decide) (by decide +kernel)
+private theorem row79K59 : ValidSelect select → GoodRow 79 59 :=
+  row_of_check select 0xa28a28a28a28528a28a28a28a28a28a28a28a28a28a28a 79 59 (by decide) (by decide) (by decide +kernel)
+theorem support79 : ∀ k, 0 ≤ k → k ≤ 59 → ValidSelect select → GoodRow 79 k := by
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 0) (u := 59) row79K0 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 1) (u := 59) row79K1 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 2) (u := 59) row79K2 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 3) (u := 59) row79K3 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 4) (u := 59) row79K4 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 5) (u := 59) row79K5 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 6) (u := 59) row79K6 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 7) (u := 59) row79K7 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 8) (u := 59) row79K8 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 9) (u := 59) row79K9 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 10) (u := 59) row79K10 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 11) (u := 59) row79K11 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 12) (u := 59) row79K12 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 13) (u := 59) row79K13 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 14) (u := 59) row79K14 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 15) (u := 59) row79K15 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 16) (u := 59) row79K16 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 17) (u := 59) row79K17 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 18) (u := 59) row79K18 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 19) (u := 59) row79K19 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 20) (u := 59) row79K20 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 21) (u := 59) row79K21 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 22) (u := 59) row79K22 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 23) (u := 59) row79K23 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 24) (u := 59) row79K24 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 25) (u := 59) row79K25 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 26) (u := 59) row79K26 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 27) (u := 59) row79K27 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 28) (u := 59) row79K28 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 29) (u := 59) row79K29 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 30) (u := 59) row79K30 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 31) (u := 59) row79K31 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 32) (u := 59) row79K32 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 33) (u := 59) row79K33 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 34) (u := 59) row79K34 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 35) (u := 59) row79K35 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 36) (u := 59) row79K36 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 37) (u := 59) row79K37 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 38) (u := 59) row79K38 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 39) (u := 59) row79K39 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 40) (u := 59) row79K40 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 41) (u := 59) row79K41 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 42) (u := 59) row79K42 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 43) (u := 59) row79K43 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 44) (u := 59) row79K44 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 45) (u := 59) row79K45 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 46) (u := 59) row79K46 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 47) (u := 59) row79K47 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 48) (u := 59) row79K48 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 49) (u := 59) row79K49 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 50) (u := 59) row79K50 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 51) (u := 59) row79K51 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 52) (u := 59) row79K52 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 53) (u := 59) row79K53 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 54) (u := 59) row79K54 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 55) (u := 59) row79K55 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 56) (u := 59) row79K56 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 57) (u := 59) row79K57 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 58) (u := 59) row79K58 ?_
+  refine closedNext (P := (fun k => ValidSelect select → GoodRow 79 k)) (l := 59) (u := 59) row79K59 ?_
+  intro i h₁ h₂
+  omega
+#print axioms support79
+
+end Erdos151.PriceCheck.Replay

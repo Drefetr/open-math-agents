@@ -1,7 +1,7 @@
 import Gate147
 import Compute147
 
-/-! Cap 19 at 147. The only compiler-assisted proof is checked147. -/
+/-! Cap 19 at 147. All endpoint proofs are kernel-checked. -/
 namespace Erdos151.Cap19
 open Erdos151.Adaptive
 open Finset Erdos151.General Erdos151.GeneralContactEstimates Erdos151.GeneralLower
