@@ -24,6 +24,7 @@ function engine(par,raw) {
   check(raw!==null&&typeof raw==="object"&&!Array.isArray(raw),"price record");
   const p={}, lev=new Set();
   for(const key of "u v inactive Z paid F G H root energy reserve".split(" ")) p[key]=0n;
+  if(par.crossing) p.bare=0n;
   for(const [key,v] of Object.entries(raw)){
     if(!Object.hasOwn(p,key)){
       const hit=/^(cs|ts|c|t)(-?[1-9][0-9]*|0)$/.exec(key);
@@ -33,6 +34,8 @@ function engine(par,raw) {
     check(valid(v,["u","v","inactive"].includes(key)?-10000000:0,10000000),"sign or size");
     p[key]=I(v);
   }
+  const bare=p.bare??0n;
+  check(bare<=2n*p.paid,"terminal anchor not monotone");
   const R=Array.from(lev).sort((a,b)=>a-b).map(r=>{
     let cs=p["cs"+r]||0n,ts=p["ts"+r]||0n;
     return {r,A:cs+(p["c"+r]||0n),T:ts+(p["t"+r]||0n),S:cs+ts};
@@ -73,14 +76,14 @@ function engine(par,raw) {
         while(i&&R[i-1].r>m) floor+=late(R[--i]);
         let v=base+floor+(2*h<=m+2*c?p.reserve:0n);
         if(v>stay[m])stay[m]=v;
-        let f=pick+floor-p.paid*I(16+4*h);
+        let f=pick+floor-p.paid*I(16+4*h)-bare*I(a);
         if(2*h<=m+2*c&&f>last[m])last[m]=f;
       }
       segment(0,x,e=>segment(h,b,B=>{
         const H=3*e+2*B-2*c;
         if(H<hMin)return;
         labels++;
-        let v=pick-p.paid*I(16+2*e+4*B)-p.energy*I(2*e);
+        let v=pick-p.paid*I(16+2*e+4*B)-p.energy*I(2*e)+bare*I(2*B-b-h);
         for(const j of R) v+=j.r<=H?8n*j.A+I(8+a)*j.T:late(j)-I(2*e)*j.S;
         if(v>(bucket[a][H]??negInf))bucket[a][H]=v;
       }));
@@ -624,3 +627,4 @@ function main(){
   process.stdout.write(json);
 }
 if(typeof module!=="undefined"&&require.main===module)main();
+if(typeof module!=="undefined")module.exports={engine,tables,repair,chain};

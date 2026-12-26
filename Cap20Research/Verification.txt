@@ -1,0 +1,847 @@
+Cap 20 at order 162
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean134 and the AdaptiveClosure core from 525409e981315fa1d290ab4221a6a0c411bdbf48
+Allowed axioms: propext, Classical.choice, Quot.sound
+Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
+Replay each module with leanchecker -v <module>
+
+24 handwritten and 258 generated modules
+282 compilations and 282 leanchecker replays passed
+All 246 original cap-19 certificate hashes retained by the shared generator
+Exact price replay at cap 20
+limiting direction 46, 28355184 comparisons
+81 directions cover 10296 pairs and 34 peaks
+350064 cells, minimum integer margin 35395 at s=67, k=25, m=-15
+350064 28355184 { s: 67, k: 25, m: -15, direction: 46, margin: 35395n }
+Verified both arithmetic replays, comparison tables and all generated files.
+
+lean/Comparison20.lean
+'Erdos151.Cap20.floor19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.no_colourable162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Comparison20
+lean/Host162.lean
+'Erdos151.Cap20.covers20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.host162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.host162_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Host162
+lean/Peak162.lean
+'Erdos151.Adaptive.Series.labels162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Series.peak162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Peak162
+lean/Route162.lean
+'Erdos151.Cap20.necessary_route162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Route162
+lean/Terminal162.lean
+'Erdos151.Cap20.terminal162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Terminal162
+lean/Bid162.lean
+replaying Bid162
+lean/HostPrice20.lean
+'Erdos151.Cap20.validRow162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.row_bill162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.host_live162' depends on axioms: [propext]
+'Erdos151.Cap20.host_bound162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying HostPrice20
+lean/Suffix162.lean
+'Erdos151.Cap20.length162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.suffix162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.threshold162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Suffix162
+lean/TerminalPrice20.lean
+'Erdos151.Cap20.Terminal162.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TerminalPrice20
+lean/CutPrice20.lean
+'Erdos151.Cap20.cuts162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutPrice20
+lean/GroupPrice20.lean
+'Erdos151.Cap20.group_bound162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GroupPrice20
+lean/Crossing162.lean
+'Erdos151.Adaptive.Series.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Crossing162
+lean/Balance162.lean
+'Erdos151.Cap20.balance162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Balance162
+lean/Gate162.lean
+'Erdos151.Cap20.no_cap20_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gate162
+lean/Generator162.lean
+'Erdos151.Cap20.Scalar.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.Scalar.accepts_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Generator162
+lean/Limit20.lean
+'Erdos151.Cap20.Limit.Sample.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Limit20
+lean/Dual20.lean
+'Erdos151.Cap20.Limit.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dual20
+lean/Profiles20.lean
+'Erdos151.Cap20.Limit.impossible160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.Limit.impossible161' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Profiles20
+lean/Rows162.lean
+'Erdos151.Cap20.Replay.member' depends on axioms: [propext, Quot.sound]
+replaying Rows162
+lean/Axes162.lean
+'Erdos151.Cap20.Replay.idle_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.Replay.live_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Axes162
+lean/Threshold162.lean
+replaying Threshold162
+lean/Sheet162.lean
+'Erdos151.Cap20.Replay.row_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sheet162
+generated/Col162offactive.lean
+replaying Col162offactive
+generated/Col162offbare.lean
+replaying Col162offbare
+generated/Col162offbill.lean
+replaying Col162offbill
+generated/Col162offfloor.lean
+replaying Col162offfloor
+generated/Col162offmark.lean
+replaying Col162offmark
+generated/Col162offmiss.lean
+replaying Col162offmiss
+generated/Col162offraw.lean
+replaying Col162offraw
+generated/Col162offtargets.lean
+replaying Col162offtargets
+generated/Col162offunused.lean
+replaying Col162offunused
+generated/Col162offwidth.lean
+replaying Col162offwidth
+generated/Col162onactive.lean
+replaying Col162onactive
+generated/Col162onbare.lean
+replaying Col162onbare
+generated/Col162oncross.lean
+replaying Col162oncross
+generated/Col162onearly.lean
+replaying Col162onearly
+generated/Col162onexcess.lean
+replaying Col162onexcess
+generated/Col162onfee.lean
+replaying Col162onfee
+generated/Col162onheight.lean
+replaying Col162onheight
+generated/Col162onhit.lean
+replaying Col162onhit
+generated/Col162oninactive.lean
+replaying Col162oninactive
+generated/Col162onloss.lean
+replaying Col162onloss
+generated/Col162onmark.lean
+replaying Col162onmark
+generated/Col162ontax.lean
+replaying Col162ontax
+generated/Col162ontwice.lean
+replaying Col162ontwice
+generated/Col162onwidth.lean
+replaying Col162onwidth
+generated/Col162rawCP0.lean
+replaying Col162rawCP0
+generated/Col162rawCP1.lean
+replaying Col162rawCP1
+generated/Col162rawCP2.lean
+replaying Col162rawCP2
+generated/Col162rawTP0.lean
+replaying Col162rawTP0
+generated/Col162rawTP1.lean
+replaying Col162rawTP1
+generated/Col162rawTP2.lean
+replaying Col162rawTP2
+generated/Values162.lean
+replaying Values162
+generated/Inputs162.lean
+'Erdos151.Cap20.Replay.originalBills' does not depend on any axioms
+replaying Inputs162
+generated/Dir162_1.lean
+'Erdos151.Cap20.Replay.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_1
+generated/Dir162_2.lean
+'Erdos151.Cap20.Replay.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_2
+generated/Dir162_3.lean
+'Erdos151.Cap20.Replay.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_3
+generated/Dir162_4.lean
+'Erdos151.Cap20.Replay.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_4
+generated/Dir162_5.lean
+'Erdos151.Cap20.Replay.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_5
+generated/Dir162_6.lean
+'Erdos151.Cap20.Replay.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_6
+generated/Dir162_7.lean
+'Erdos151.Cap20.Replay.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_7
+generated/Dir162_8.lean
+'Erdos151.Cap20.Replay.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_8
+generated/Dir162_9.lean
+'Erdos151.Cap20.Replay.valid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_9
+generated/Dir162_10.lean
+'Erdos151.Cap20.Replay.valid10' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_10
+generated/Dir162_11.lean
+'Erdos151.Cap20.Replay.valid11' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_11
+generated/Dir162_12.lean
+'Erdos151.Cap20.Replay.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_12
+generated/Dir162_13.lean
+'Erdos151.Cap20.Replay.valid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_13
+generated/Dir162_14.lean
+'Erdos151.Cap20.Replay.valid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_14
+generated/Dir162_15.lean
+'Erdos151.Cap20.Replay.valid15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_15
+generated/Dir162_16.lean
+'Erdos151.Cap20.Replay.valid16' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_16
+generated/Dir162_17.lean
+'Erdos151.Cap20.Replay.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_17
+generated/Dir162_18.lean
+'Erdos151.Cap20.Replay.valid18' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_18
+generated/Dir162_19.lean
+'Erdos151.Cap20.Replay.valid19' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_19
+generated/Dir162_20.lean
+'Erdos151.Cap20.Replay.valid20' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_20
+generated/Dir162_21.lean
+'Erdos151.Cap20.Replay.valid21' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_21
+generated/Dir162_22.lean
+'Erdos151.Cap20.Replay.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_22
+generated/Dir162_23.lean
+'Erdos151.Cap20.Replay.valid23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_23
+generated/Dir162_24.lean
+'Erdos151.Cap20.Replay.valid24' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_24
+generated/Dir162_25.lean
+'Erdos151.Cap20.Replay.valid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_25
+generated/Dir162_26.lean
+'Erdos151.Cap20.Replay.valid26' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_26
+generated/Dir162_27.lean
+'Erdos151.Cap20.Replay.valid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_27
+generated/Dir162_28.lean
+'Erdos151.Cap20.Replay.valid28' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_28
+generated/Dir162_29.lean
+'Erdos151.Cap20.Replay.valid29' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_29
+generated/Dir162_30.lean
+'Erdos151.Cap20.Replay.valid30' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_30
+generated/Dir162_31.lean
+'Erdos151.Cap20.Replay.valid31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_31
+generated/Dir162_32.lean
+'Erdos151.Cap20.Replay.valid32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_32
+generated/Dir162_33.lean
+'Erdos151.Cap20.Replay.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_33
+generated/Dir162_34.lean
+'Erdos151.Cap20.Replay.valid34' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_34
+generated/Dir162_35.lean
+'Erdos151.Cap20.Replay.valid35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_35
+generated/Dir162_36.lean
+'Erdos151.Cap20.Replay.valid36' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_36
+generated/Dir162_37.lean
+'Erdos151.Cap20.Replay.valid37' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_37
+generated/Dir162_38.lean
+'Erdos151.Cap20.Replay.valid38' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_38
+generated/Dir162_39.lean
+'Erdos151.Cap20.Replay.valid39' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_39
+generated/Dir162_40.lean
+'Erdos151.Cap20.Replay.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_40
+generated/Dir162_41.lean
+'Erdos151.Cap20.Replay.valid41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_41
+generated/Dir162_42.lean
+'Erdos151.Cap20.Replay.valid42' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_42
+generated/Dir162_43.lean
+'Erdos151.Cap20.Replay.valid43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_43
+generated/Dir162_44.lean
+'Erdos151.Cap20.Replay.valid44' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_44
+generated/Dir162_45.lean
+'Erdos151.Cap20.Replay.valid45' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_45
+generated/Dir162_46.lean
+'Erdos151.Cap20.Replay.valid46' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_46
+generated/Dir162_47.lean
+'Erdos151.Cap20.Replay.valid47' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_47
+generated/Dir162_48.lean
+'Erdos151.Cap20.Replay.valid48' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_48
+generated/Dir162_49.lean
+'Erdos151.Cap20.Replay.valid49' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_49
+generated/Dir162_50.lean
+'Erdos151.Cap20.Replay.valid50' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_50
+generated/Dir162_51.lean
+'Erdos151.Cap20.Replay.valid51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_51
+generated/Dir162_52.lean
+'Erdos151.Cap20.Replay.valid52' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_52
+generated/Dir162_53.lean
+'Erdos151.Cap20.Replay.valid53' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_53
+generated/Dir162_54.lean
+'Erdos151.Cap20.Replay.valid54' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_54
+generated/Dir162_55.lean
+'Erdos151.Cap20.Replay.valid55' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_55
+generated/Dir162_56.lean
+'Erdos151.Cap20.Replay.valid56' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_56
+generated/Dir162_57.lean
+'Erdos151.Cap20.Replay.valid57' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_57
+generated/Dir162_58.lean
+'Erdos151.Cap20.Replay.valid58' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_58
+generated/Dir162_59.lean
+'Erdos151.Cap20.Replay.valid59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_59
+generated/Dir162_60.lean
+'Erdos151.Cap20.Replay.valid60' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_60
+generated/Dir162_61.lean
+'Erdos151.Cap20.Replay.valid61' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_61
+generated/Dir162_62.lean
+'Erdos151.Cap20.Replay.valid62' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_62
+generated/Dir162_63.lean
+'Erdos151.Cap20.Replay.valid63' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_63
+generated/Dir162_64.lean
+'Erdos151.Cap20.Replay.valid64' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_64
+generated/Dir162_65.lean
+'Erdos151.Cap20.Replay.valid65' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_65
+generated/Dir162_66.lean
+'Erdos151.Cap20.Replay.valid66' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_66
+generated/Dir162_67.lean
+'Erdos151.Cap20.Replay.valid67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_67
+generated/Dir162_68.lean
+'Erdos151.Cap20.Replay.valid68' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_68
+generated/Dir162_69.lean
+'Erdos151.Cap20.Replay.valid69' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_69
+generated/Dir162_70.lean
+'Erdos151.Cap20.Replay.valid70' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_70
+generated/Dir162_71.lean
+'Erdos151.Cap20.Replay.valid71' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_71
+generated/Dir162_72.lean
+'Erdos151.Cap20.Replay.valid72' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_72
+generated/Dir162_73.lean
+'Erdos151.Cap20.Replay.valid73' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_73
+generated/Dir162_74.lean
+'Erdos151.Cap20.Replay.valid74' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_74
+generated/Dir162_75.lean
+'Erdos151.Cap20.Replay.valid75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_75
+generated/Dir162_76.lean
+'Erdos151.Cap20.Replay.valid76' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_76
+generated/Dir162_77.lean
+'Erdos151.Cap20.Replay.valid77' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_77
+generated/Dir162_78.lean
+'Erdos151.Cap20.Replay.valid78' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_78
+generated/Dir162_79.lean
+'Erdos151.Cap20.Replay.valid79' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_79
+generated/Dir162_80.lean
+'Erdos151.Cap20.Replay.valid80' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_80
+generated/Dir162_81.lean
+'Erdos151.Cap20.Replay.valid81' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dir162_81
+generated/Select162.lean
+'Erdos151.Cap20.Replay.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Select162
+generated/Support162_20.lean
+'Erdos151.Cap20.Replay.support20' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_20
+generated/Support162_21.lean
+'Erdos151.Cap20.Replay.support21' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_21
+generated/Support162_22.lean
+'Erdos151.Cap20.Replay.support22' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_22
+generated/Support162_23.lean
+'Erdos151.Cap20.Replay.support23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_23
+generated/Support162_24.lean
+'Erdos151.Cap20.Replay.support24' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_24
+generated/Support162_25.lean
+'Erdos151.Cap20.Replay.support25' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_25
+generated/Support162_26.lean
+'Erdos151.Cap20.Replay.support26' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_26
+generated/Support162_27.lean
+'Erdos151.Cap20.Replay.support27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_27
+generated/Support162_28.lean
+'Erdos151.Cap20.Replay.support28' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_28
+generated/Support162_29.lean
+'Erdos151.Cap20.Replay.support29' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_29
+generated/Support162_30.lean
+'Erdos151.Cap20.Replay.support30' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_30
+generated/Support162_31.lean
+'Erdos151.Cap20.Replay.support31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_31
+generated/Support162_32.lean
+'Erdos151.Cap20.Replay.support32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_32
+generated/Support162_33.lean
+'Erdos151.Cap20.Replay.support33' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_33
+generated/Support162_34.lean
+'Erdos151.Cap20.Replay.support34' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_34
+generated/Support162_35.lean
+'Erdos151.Cap20.Replay.support35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_35
+generated/Support162_36.lean
+'Erdos151.Cap20.Replay.support36' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_36
+generated/Support162_37.lean
+'Erdos151.Cap20.Replay.support37' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_37
+generated/Support162_38.lean
+'Erdos151.Cap20.Replay.support38' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_38
+generated/Support162_39.lean
+'Erdos151.Cap20.Replay.support39' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_39
+generated/Support162_40.lean
+'Erdos151.Cap20.Replay.support40' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_40
+generated/Support162_41.lean
+'Erdos151.Cap20.Replay.support41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_41
+generated/Support162_42.lean
+'Erdos151.Cap20.Replay.support42' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_42
+generated/Support162_43.lean
+'Erdos151.Cap20.Replay.support43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_43
+generated/Support162_44.lean
+'Erdos151.Cap20.Replay.support44' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_44
+generated/Support162_45.lean
+'Erdos151.Cap20.Replay.support45' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_45
+generated/Support162_46.lean
+'Erdos151.Cap20.Replay.support46' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_46
+generated/Support162_47.lean
+'Erdos151.Cap20.Replay.support47' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_47
+generated/Support162_48.lean
+'Erdos151.Cap20.Replay.support48' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_48
+generated/Support162_49.lean
+'Erdos151.Cap20.Replay.support49' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_49
+generated/Support162_50.lean
+'Erdos151.Cap20.Replay.support50' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_50
+generated/Support162_51.lean
+'Erdos151.Cap20.Replay.support51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_51
+generated/Support162_52.lean
+'Erdos151.Cap20.Replay.support52' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_52
+generated/Support162_53.lean
+'Erdos151.Cap20.Replay.support53' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_53
+generated/Support162_54.lean
+'Erdos151.Cap20.Replay.support54' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_54
+generated/Support162_55.lean
+'Erdos151.Cap20.Replay.support55' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_55
+generated/Support162_56.lean
+'Erdos151.Cap20.Replay.support56' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_56
+generated/Support162_57.lean
+'Erdos151.Cap20.Replay.support57' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_57
+generated/Support162_58.lean
+'Erdos151.Cap20.Replay.support58' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_58
+generated/Support162_59.lean
+'Erdos151.Cap20.Replay.support59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_59
+generated/Support162_60.lean
+'Erdos151.Cap20.Replay.support60' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_60
+generated/Support162_61.lean
+'Erdos151.Cap20.Replay.support61' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_61
+generated/Support162_62.lean
+'Erdos151.Cap20.Replay.support62' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_62
+generated/Support162_63.lean
+'Erdos151.Cap20.Replay.support63' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_63
+generated/Support162_64.lean
+'Erdos151.Cap20.Replay.support64' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_64
+generated/Support162_65.lean
+'Erdos151.Cap20.Replay.support65' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_65
+generated/Support162_66.lean
+'Erdos151.Cap20.Replay.support66' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_66
+generated/Support162_67.lean
+'Erdos151.Cap20.Replay.support67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_67
+generated/Support162_68.lean
+'Erdos151.Cap20.Replay.support68' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_68
+generated/Support162_69.lean
+'Erdos151.Cap20.Replay.support69' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_69
+generated/Support162_70.lean
+'Erdos151.Cap20.Replay.support70' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_70
+generated/Support162_71.lean
+'Erdos151.Cap20.Replay.support71' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_71
+generated/Support162_72.lean
+'Erdos151.Cap20.Replay.support72' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_72
+generated/Support162_73.lean
+'Erdos151.Cap20.Replay.support73' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_73
+generated/Support162_74.lean
+'Erdos151.Cap20.Replay.support74' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_74
+generated/Support162_75.lean
+'Erdos151.Cap20.Replay.support75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_75
+generated/Support162_76.lean
+'Erdos151.Cap20.Replay.support76' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_76
+generated/Support162_77.lean
+'Erdos151.Cap20.Replay.support77' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_77
+generated/Support162_78.lean
+'Erdos151.Cap20.Replay.support78' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_78
+generated/Support162_79.lean
+'Erdos151.Cap20.Replay.support79' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_79
+generated/Support162_80.lean
+'Erdos151.Cap20.Replay.support80' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_80
+generated/Support162_81.lean
+'Erdos151.Cap20.Replay.support81' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_81
+generated/Support162_82.lean
+'Erdos151.Cap20.Replay.support82' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_82
+generated/Support162_83.lean
+'Erdos151.Cap20.Replay.support83' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_83
+generated/Support162_84.lean
+'Erdos151.Cap20.Replay.support84' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_84
+generated/Support162_85.lean
+'Erdos151.Cap20.Replay.support85' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_85
+generated/Support162_86.lean
+'Erdos151.Cap20.Replay.support86' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_86
+generated/Support162_87.lean
+'Erdos151.Cap20.Replay.support87' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_87
+generated/Support162_88.lean
+'Erdos151.Cap20.Replay.support88' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_88
+generated/Support162_89.lean
+'Erdos151.Cap20.Replay.support89' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_89
+generated/Support162_90.lean
+'Erdos151.Cap20.Replay.support90' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_90
+generated/Support162_91.lean
+'Erdos151.Cap20.Replay.support91' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_91
+generated/Support162_92.lean
+'Erdos151.Cap20.Replay.support92' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_92
+generated/Support162_93.lean
+'Erdos151.Cap20.Replay.support93' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_93
+generated/Support162_94.lean
+'Erdos151.Cap20.Replay.support94' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_94
+generated/Support162_95.lean
+'Erdos151.Cap20.Replay.support95' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_95
+generated/Support162_96.lean
+'Erdos151.Cap20.Replay.support96' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_96
+generated/Support162_97.lean
+'Erdos151.Cap20.Replay.support97' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_97
+generated/Support162_98.lean
+'Erdos151.Cap20.Replay.support98' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_98
+generated/Support162_99.lean
+'Erdos151.Cap20.Replay.support99' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_99
+generated/Support162_100.lean
+'Erdos151.Cap20.Replay.support100' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_100
+generated/Support162_101.lean
+'Erdos151.Cap20.Replay.support101' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_101
+generated/Support162_102.lean
+'Erdos151.Cap20.Replay.support102' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_102
+generated/Support162_103.lean
+'Erdos151.Cap20.Replay.support103' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_103
+generated/Support162_104.lean
+'Erdos151.Cap20.Replay.support104' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_104
+generated/Support162_105.lean
+'Erdos151.Cap20.Replay.support105' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_105
+generated/Support162_106.lean
+'Erdos151.Cap20.Replay.support106' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_106
+generated/Support162_107.lean
+'Erdos151.Cap20.Replay.support107' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_107
+generated/Support162_108.lean
+'Erdos151.Cap20.Replay.support108' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_108
+generated/Support162_109.lean
+'Erdos151.Cap20.Replay.support109' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_109
+generated/Support162_110.lean
+'Erdos151.Cap20.Replay.support110' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_110
+generated/Support162_111.lean
+'Erdos151.Cap20.Replay.support111' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_111
+generated/Support162_112.lean
+'Erdos151.Cap20.Replay.support112' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_112
+generated/Support162_113.lean
+'Erdos151.Cap20.Replay.support113' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_113
+generated/Support162_114.lean
+'Erdos151.Cap20.Replay.support114' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_114
+generated/Support162_115.lean
+'Erdos151.Cap20.Replay.support115' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_115
+generated/Support162_116.lean
+'Erdos151.Cap20.Replay.support116' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_116
+generated/Support162_117.lean
+'Erdos151.Cap20.Replay.support117' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_117
+generated/Support162_118.lean
+'Erdos151.Cap20.Replay.support118' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_118
+generated/Support162_119.lean
+'Erdos151.Cap20.Replay.support119' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_119
+generated/Support162_120.lean
+'Erdos151.Cap20.Replay.support120' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_120
+generated/Support162_121.lean
+'Erdos151.Cap20.Replay.support121' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_121
+generated/Support162_122.lean
+'Erdos151.Cap20.Replay.support122' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_122
+generated/Support162_123.lean
+'Erdos151.Cap20.Replay.support123' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_123
+generated/Support162_124.lean
+'Erdos151.Cap20.Replay.support124' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_124
+generated/Support162_125.lean
+'Erdos151.Cap20.Replay.support125' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_125
+generated/Support162_126.lean
+'Erdos151.Cap20.Replay.support126' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_126
+generated/Support162_127.lean
+'Erdos151.Cap20.Replay.support127' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_127
+generated/Support162_128.lean
+'Erdos151.Cap20.Replay.support128' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_128
+generated/Support162_129.lean
+'Erdos151.Cap20.Replay.support129' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_129
+generated/Support162_130.lean
+'Erdos151.Cap20.Replay.support130' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_130
+generated/Support162_131.lean
+'Erdos151.Cap20.Replay.support131' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_131
+generated/Support162_132.lean
+'Erdos151.Cap20.Replay.support132' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_132
+generated/Support162_133.lean
+'Erdos151.Cap20.Replay.support133' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_133
+generated/Support162_134.lean
+'Erdos151.Cap20.Replay.support134' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_134
+generated/Support162_135.lean
+'Erdos151.Cap20.Replay.support135' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_135
+generated/Support162_136.lean
+'Erdos151.Cap20.Replay.support136' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_136
+generated/Support162_137.lean
+'Erdos151.Cap20.Replay.support137' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_137
+generated/Support162_138.lean
+'Erdos151.Cap20.Replay.support138' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_138
+generated/Support162_139.lean
+'Erdos151.Cap20.Replay.support139' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_139
+generated/Support162_140.lean
+'Erdos151.Cap20.Replay.support140' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_140
+generated/Support162_141.lean
+'Erdos151.Cap20.Replay.support141' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_141
+generated/Support162_142.lean
+'Erdos151.Cap20.Replay.support142' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_142
+generated/Support162_143.lean
+'Erdos151.Cap20.Replay.support143' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_143
+generated/Support162_144.lean
+'Erdos151.Cap20.Replay.support144' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_144
+generated/Support162_145.lean
+'Erdos151.Cap20.Replay.support145' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_145
+generated/Support162_146.lean
+'Erdos151.Cap20.Replay.support146' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_146
+generated/Support162_147.lean
+'Erdos151.Cap20.Replay.support147' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_147
+generated/Support162_148.lean
+'Erdos151.Cap20.Replay.support148' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_148
+generated/Support162_149.lean
+'Erdos151.Cap20.Replay.support149' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_149
+generated/Support162_150.lean
+'Erdos151.Cap20.Replay.support150' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_150
+generated/Support162_151.lean
+'Erdos151.Cap20.Replay.support151' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_151
+generated/Support162_152.lean
+'Erdos151.Cap20.Replay.support152' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_152
+generated/Support162_153.lean
+'Erdos151.Cap20.Replay.support153' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_153
+generated/Support162_154.lean
+'Erdos151.Cap20.Replay.support154' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_154
+generated/Support162_155.lean
+'Erdos151.Cap20.Replay.support155' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_155
+generated/Support162_156.lean
+'Erdos151.Cap20.Replay.support156' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_156
+generated/Support162_157.lean
+'Erdos151.Cap20.Replay.support157' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_157
+generated/Support162_158.lean
+'Erdos151.Cap20.Replay.support158' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_158
+generated/Support162_159.lean
+'Erdos151.Cap20.Replay.support159' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_159
+generated/Support162_160.lean
+'Erdos151.Cap20.Replay.support160' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_160
+generated/Support162_161.lean
+'Erdos151.Cap20.Replay.support161' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_161
+generated/Support162_162.lean
+'Erdos151.Cap20.Replay.support162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support162_162
+generated/All162.lean
+'Erdos151.Cap20.Replay.covered162' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying All162
+lean/Endpoint162.lean
+'Erdos151.Cap20.safe21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.checked162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.covered162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.no_cap20_162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.no_cap20_of_162_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap20.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Endpoint162
+lean/Minimum20.lean
+'Erdos151.Cap20.minimum20' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Minimum20
