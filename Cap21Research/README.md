@@ -12,6 +12,25 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Live link bounds at 177
+
+[Counting link endpoints at deletion time](lean/StageBound.lean) gives
+
+**9F ≤ 6|U| + B + 9S + 10δ**
+
+for every subset U of the initially active survivors outside the last
+live set. The proof has no cap or peak restriction. Choosing q ≤ 9
+excludes all three degree-nine profiles. The strongest choice on each
+nonlive row is **g ≤ 8**, where g counts marked neighbours remaining
+among the initially active survivors.
+
+[A denominator-12 assignment](lean/Stage177.lean) satisfies both choices
+and all earlier tests. Its entire rowwise boundary allowance of 11 comes
+from five neighbours of the last vertex. [The obstruction theorem](lean/StageObstruction177.lean)
+rules out every funded offer at (94, 35, −20) in this checker and
+preserves the order-178 cover. See the
+[proof and reproduction commands](Refinements.md#live-link-bounds-at-177).
+
 ## Degree-nine extinction layers at 177
 
 [The survivor bound](lean/SurvivorBound.lean) works for **any subset**
@@ -481,7 +500,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-451 modules, their kernel replays and 998 axiom reports. The permitted axioms
+458 modules, their kernel replays and 1,027 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

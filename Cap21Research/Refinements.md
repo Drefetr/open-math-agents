@@ -1824,6 +1824,104 @@ python3 -B search_nine177.py NineSix177 nine-six.json
 python3 -B search_nine177.py NineFifths177 nine-fifths.json
 ```
 
+## Live link bounds at 177
+
+### Count endpoints immediately before deletion
+
+Use the same U, F, S, B and δ as in the degree-nine bound.
+[InitialLink.lean](lean/InitialLink.lean) now takes a witness through
+a centre y in the current live set. If x is adjacent to y, split the
+witness link of y by adjacency to x. The hard link property forces
+at least two distinct monochromatic edges. K₄-freeness puts both edges
+outside the neighbourhood of x, giving at least three distinct live
+endpoints. The witness need not contain xy.
+
+A live vertex i of current marked degree d can supply at most d − 2
+centres adjacent to x. Otherwise at most one of its live marked
+neighbours lies outside those centres. Each centre that uses i needs
+a second endpoint j outside the neighbourhood of x. They must all use
+the same j. Applying the three-endpoint result at i with neighbour j
+then gives three live marked neighbours outside those centres, a
+contradiction. At the initial step and degree eight this recovers
+the earlier capacity of six.
+
+[StageBound.lean](lean/StageBound.lean) counts `a` paid centres in an
+extinction layer K. Each of the |K| − a unpaid positions can supply
+six endpoints plus its current excess. Each external endpoint costs
+one marked edge to another live vertex besides x. Sum over the layers
+and write A for the sum of `a`. With the notation of the preceding
+section the result is
+
+    9A ≤ 6|U| + B + I + J + R.
+
+The earlier-loss bound D + I + R ≤ S and the identities F = A + D + J
+and J ≤ δ now give
+
+    9F ≤ 6|U| + B + 9D + I + R + 10J ≤ 6|U| + B + 9S + 10δ.
+
+This proof works for every eligible U independently of the cap and
+terminal peak.
+
+### Choosing the rows
+
+[NineTrial.lean](lean/NineTrial.lean) exposes the size, excess, lost
+contacts and boundary allowance for any selector of nonlive rows.
+[StagePrices.lean](lean/StagePrices.lean) includes the q ≤ 9 choice and
+the minimum on each row. Including a nonlive row contributes
+6 + 9(q − 8) − 9(q − g) = 9g − 66. Excluding it contributes g. The
+first is smaller precisely for integer g ≤ 8. A live row contributes
+g + link − 8 − extra. The checker doubles all contributions and reserves
+10 units of the slack₂ price per unit of rate, with no new deletion
+charge. [StageTerminal.lean](lean/StageTerminal.lean) proves the payment
+and combines both rates with the earlier funded prices. The cumulative
+terminal estimate retains the earlier cap bound of 23.
+
+### The strengthened cell
+
+[StageProfiles.lean](lean/StageProfiles.lean) and
+[Stage177.lean](lean/Stage177.lean) check the following numerator
+counts. Every assignment has δ = 0. Both choices agree on the three
+previous assignments.
+
+| Profile | Denominator | Choice | Size of U | F | B | S | 9F vs RHS |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Nine177 | 6 | both | 234 | 215 | 60 | 37 | 1935 > 1797 |
+| NineSix177 | 6 | both | 234 | 266 | 72 | 50 | 2394 > 1926 |
+| NineFifths177 | 5 | both | 195 | 163 | 60 | 13 | 1467 > 1347 |
+| Stage177 | 12 | q ≤ 9 | 464 | 324 | 164 | 0 | 2916 ≤ 2948 |
+| Stage177 | 12 | g ≤ 8 | 468 | 364 | 132 | 40 | 3276 ≤ 3300 |
+| StageWide177 | 32 | q ≤ 9 | 1233 | 857 | 467 | 0 | 7713 ≤ 7865 |
+| StageWide177 | 32 | g ≤ 8 | 1248 | 992 | 352 | 130 | 8928 ≤ 9010 |
+
+In Stage177 the rowwise choice picks up four numerator units with
+q = 18 and g = 8, leaving a surplus of 24 numerator units. Both new
+profiles have 20 live vertices including the last, with four eights,
+ten nines and six tens. Their live multiplicities are integral.
+Theorem `stageSupply177` checks exactly which rows supply the boundary
+allowance under the rowwise choice. After division by the denominator,
+one eight adjacent to the last vertex supplies three units and four
+adjacent tens supply two each. The remaining rows contribute zero.
+
+[StageDual.lean](lean/StageDual.lean) pays arbitrary lists of rates
+from a single assignment. [StageObstruction177.lean](lean/StageObstruction177.lean)
+uses Stage177 to rule out every funded offer at (94, 35, −20), for
+either incidence target. Every generated direction fails there.
+Setting the new rates to zero retains the cover at 178. The arithmetic
+witnesses leave the graph question at 177 and minimum denominator open.
+
+Run `python3 -B live177.py` for the exact replay from Lean data.
+The optional search combines the earlier row pools with the support
+of a linear program, then solves for denominator-32 weights. The second
+run repeats that search and reweights its support at denominator 12
+with live multiplicities fixed. Only the proposal search uses this
+shortlist. The obstruction proof covers the full checker.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_nine177.py StageWide177 stage-wide.json
+python3 -B search_nine177.py Stage177 stage.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

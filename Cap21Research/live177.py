@@ -465,6 +465,79 @@ def nine_profiles():
               f"minimum surplus {minimum} for both selections over M=5..23.")
 
 
+def stage_counts(rows, den, auto=False):
+    """Return |U|, F, B, S, slack2 and the two sides of the live link cut."""
+    slack2 = verify(rows, den)[2][0]
+    size = lost = boundary = surplus = gain = 0
+    for n, role, (m, b, _, q, _, _, i, j), (loss, live, link, extra) in rows:
+        if role != "stay":
+            continue
+        g = i+j-(m-q)-2*(b-loss)
+        outside = g+link-8*live-extra
+        if not live and (g <= 8 if auto else q <= 9):
+            size += n
+            lost += n*(q-g)
+            surplus += n*(q-8)
+        else:
+            boundary += n*outside
+        gain += n*(outside if live else min(9*g-66, g))
+    rhs = 6*size + boundary + 9*surplus + 5*slack2
+    if auto:
+        assert rhs-9*lost == gain + 5*slack2
+    return (size, lost, boundary, surplus, slack2), 9*lost, rhs
+
+
+def check_stage(rows, den):
+    previous = check_nine(rows, den)
+    fixed, best = (stage_counts(rows, den, auto) for auto in (False, True))
+    assert fixed[2]-fixed[1] >= best[2]-best[1] >= 0
+    return previous, fixed, best
+
+
+def stage_profiles():
+    for name, den, counts, lhs, rhs in [
+        ("Nine177", 6, (234, 215, 60, 37, 0), 1935, 1797),
+        ("NineSix177", 6, (234, 266, 72, 50, 0), 2394, 1926),
+        ("NineFifths177", 5, (195, 163, 60, 13, 0), 1467, 1347),
+    ]:
+        rows = archived("Nine177", name)
+        for auto in (False, True):
+            assert stage_counts(rows, den, auto) == (counts, lhs, rhs) and lhs > rhs
+        print(f"{name}, live link bound for both selections, {lhs} > {rhs}.")
+    for name, den, expected, margins, fixed, best in [
+        ("Stage177", 12, ([25442, 25486], [42, 90], (0, 22, 0, 44, 22),
+                          (3822, 3822), (22, 0, 228, 96, 264, 0)),
+         [(199, 11), (87, 11)], ((464, 324, 164, 0, 0), 2916, 2948),
+         ((468, 364, 132, 40, 0), 3276, 3300)),
+        ("StageWide177", 32, ([67848, 67966], [0, 0], (0, 23, 0, 46, 23),
+                              (10189, 10189), (23, 0, 608, 256, 704, 0)),
+         [(912, 11), (402, 11)], ((1233, 857, 467, 0, 0), 7713, 7865),
+         ((1248, 992, 352, 130, 0), 8928, 9010)),
+    ]:
+        rows = archived("Stage177", name)
+        assert verify(rows, den) == expected
+        previous, first, second = check_stage(rows, den)
+        assert (first, second) == (fixed, best)
+        deg, adj, report, scores, minima = previous
+        assert minima == margins
+        assert deg == [den*d for d in (4, 10, 6)] and adj == [den*d for d in (1, 2, 5)]
+        assert report == tuple(den*d for d in (20, 22, 0, 5, 64, 24))
+        assert scores == tuple(den*d for d in (43, 68, 398, 60))
+        assert all(n % den == 0 for n, _, _, u in rows if u[1])
+        assert [n for n, role, _, _ in rows if role == "last"] == [den]
+        assert best[0][0] == sum(n for n, r, _, u in rows if r == "stay" and not u[1])
+        supply = []
+        for n, role, (m, b, _, q, _, _, i, j), (loss, on, link, extra) in rows:
+            if role == "stay" and on:
+                allowance = i+j-(m-q)-2*(b-loss)+link-8-extra
+                if allowance:
+                    supply.append((n, link, extra, allowance))
+        assert sorted(supply) == [(den, 1, 0, 3), (4*den, 1, 2, 2)]
+        assert best[0][2] == 11*den
+        print(f"{name}, denominator {den}, q ≤ 9 totals {fixed[0]}, {fixed[1]} ≤ {fixed[2]}, "
+              f"g ≤ 8 totals {best[0]}, {best[1]} ≤ {best[2]}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -501,3 +574,4 @@ if __name__ == "__main__":
     exit_profiles()
     five_profiles()
     nine_profiles()
+    stage_profiles()

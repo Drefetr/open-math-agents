@@ -43,6 +43,7 @@ FourBound InitialLink LinkLayers InitialBound InitialPrices InitialTerminal Init
 CrossingShape CrossingPath ChainColour ChainReduction FiveExits FiveBound
 FivePrices FiveTerminal FiveProfiles Five177
 EarlierLoss FutureContacts LiveCharge SurvivorBound NinePrices NineTrial NineTerminal NineProfiles Nine177
+StageBound StagePrices StageTerminal StageProfiles Stage177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -52,7 +53,8 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
-    "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177"]
+    "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
+    "StageDual", "StageObstruction177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -126,7 +128,7 @@ REPORTS = {
     "ExtraEdges": {"full_eight", "two_thirds", "no_matching"},
     "FourExits": {"no_confined", "four_exits"},
     "FourBound": {"four_bound", "three_bound"},
-    "InitialLink": {"three_endpoints", "endpoint_capacity"},
+    "InitialLink": {"three_live_endpoints", "live_endpoint_capacity", "three_endpoints", "endpoint_capacity"},
     "LinkLayers": {"endpoint_layer"},
     "InitialBound": {"initial_link_bound"},
     "InitialPrices": {"credit", "lift", "sound"},
@@ -156,7 +158,7 @@ REPORTS = {
     "LiveCharge": {"confined_charge", "live_charge", "live_crossings"},
     "SurvivorBound": {"layer_price", "survivor_bound", "survivor_bound_two"},
     "NinePrices": {"credit", "lift", "sound"},
-    "NineTrial": {"survivor_rows", "survivor_record"},
+    "NineTrial": {"survivor_selection", "survivor_rows", "survivor_record"},
     "NineTerminal": {"funding", "terminal"},
     "NineProfiles": {"nineAudit177", "nineRejects177"},
     "Nine177": {"nineWitness177", "nineData177", "nineSixIntegralLive177", "nineSixWitness177",
@@ -165,6 +167,15 @@ REPORTS = {
     "NineDual": {"nine_payment", "ninePaid", "nineObstruction"},
     "NineObstruction177": {"nineBoth177", "nineObstruction177", "nineRejects177", "nineNotCovered177",
                            "nineCovered178"},
+    "StageBound": {"stage_endpoints", "survivor_link_bound"},
+    "StagePrices": {"minimum_gain", "credit", "lift", "sound"},
+    "StageTerminal": {"stage_record", "funding", "terminal"},
+    "StageProfiles": {"stageAudit177", "stageRejects177"},
+    "Stage177": {"stageWitness177", "stageData177", "stageIntegralLive177", "stageWideWitness177",
+                 "stageWideData177", "stageWideIntegralLive177", "stageSupply177"},
+    "StageDual": {"stage_payment", "stagePaid", "stageObstruction"},
+    "StageObstruction177": {"stageBoth177", "stageObstruction177", "stageRejects177", "stageNotCovered177",
+                            "stageCovered178"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
     "ComponentCharge": {"account", "layer_bound", "layer_bound_four"},
@@ -414,7 +425,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LinkObstruction177"], ["IncidenceObstruction177"], ["ExcessObstruction177"],
                ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177", "InitialDual"],
                ["ExitObstruction177", "FiveDual"], ["FiveObstruction177", "NineDual"],
-               ["NineObstruction177"]]
+               ["NineObstruction177", "StageDual"], ["StageObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

@@ -61,7 +61,7 @@ def reweight_pool():
 
 
 def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, pattern,
-                 thresholds, exits, crossings, nine=False):
+                 thresholds, exits, crossings, nine=False, stage=False):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -160,6 +160,13 @@ def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, p
         # Last five proposal rows precede the first-step and parity rows.
         equal[-p-6:-p-1] = True
         ub[np.flatnonzero((roles == 2) & (m != 18))] = 0
+    if stage:
+        # On a nonlive row the minimising choice is g ≤ 8. It implies
+        # the q ≤ 9 test, which is also replayed on the exact solution.
+        cost = np.where(live == 0, np.minimum(9*w-66, w), w+link-8-extra)
+        row = 2*(roles == 0)*cost + 10*slack2
+        A = np.vstack((np.r_[row, np.zeros(p, int)], A))
+        rhs, equal = np.r_[0, rhs], np.r_[False, equal]
     return A, rhs, equal, ub, roles, data, np.c_[loss, live, link, extra]
 
 
