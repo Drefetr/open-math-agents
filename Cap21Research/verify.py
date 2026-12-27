@@ -44,6 +44,7 @@ CrossingShape CrossingPath ChainColour ChainReduction FiveExits FiveBound
 FivePrices FiveTerminal FiveProfiles Five177
 EarlierLoss FutureContacts LiveCharge SurvivorBound NinePrices NineTrial NineTerminal NineProfiles Nine177
 StageBound StagePrices StageTerminal StageProfiles Stage177
+LayerCount SplitPrices SplitTrial SplitTerminal SplitProfiles
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -54,7 +55,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
     "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
-    "StageDual", "StageObstruction177"]
+    "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -176,6 +177,18 @@ REPORTS = {
     "StageDual": {"stage_payment", "stagePaid", "stageObstruction"},
     "StageObstruction177": {"stageBoth177", "stageObstruction177", "stageRejects177", "stageNotCovered177",
                             "stageCovered178"},
+    "LayerCount": {"count_step", "count_contracts", "light_contracts"},
+    "SplitPrices": {"dichotomy", "branch", "credit", "lift", "sound"},
+    "SplitTrial": {"same_set", "split_record", "funding"},
+    "SplitTerminal": {"select", "terminal"},
+    "SplitProfiles": {"all", "splitAudit177", "splitRejects177"},
+    "SplitDual": {"split_payment", "splitPaid", "splitObstruction"},
+    "Split177": {"splitWitness177", "splitBoth177", "splitData177", "splitIntegralLive177",
+                 "splitWideWitness177", "splitWideBoth177", "splitWideData177", "splitWideIntegralLive177",
+                 "splitFiveWitness177", "splitFiveBoth177", "splitFiveData177"},
+    "SplitObstruction177": {"integerCounts177", "splitObstruction177", "splitFew177", "splitMany177",
+                            "splitRejects177", "splitNotCovered177", "splitCovered178"},
+    "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
     "ComponentCharge": {"account", "layer_bound", "layer_bound_four"},
@@ -425,7 +438,8 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LinkObstruction177"], ["IncidenceObstruction177"], ["ExcessObstruction177"],
                ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177", "InitialDual"],
                ["ExitObstruction177", "FiveDual"], ["FiveObstruction177", "NineDual"],
-               ["NineObstruction177", "StageDual"], ["StageObstruction177"]]
+               ["NineObstruction177", "StageDual"], ["StageObstruction177", "SplitDual"],
+               ["Split177"], ["SplitObstruction177", "Delayed177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

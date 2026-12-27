@@ -538,6 +538,75 @@ def stage_profiles():
               f"g ≤ 8 totals {best[0]}, {best[1]} ≤ {best[2]}.")
 
 
+def split_counts(rows, den):
+    """Both branches on one set of q = 8 rows, in numerator units."""
+    (size, lost, boundary, slack2, over), _, _ = component_counts(rows, 11, den)
+    deleted = [(n, d[4]) for n, role, d, _ in rows if role in ("pre", "last")]
+    penalty = sum(n*max(0, e-11) for n, e in deleted)
+    delta = Fraction(slack2, 2)
+    return ((size, lost, boundary, slack2, over, penalty),
+            (lost, 22*den + over + delta), (boundary + penalty + delta, 15*den))
+
+
+def check_split(rows, den):
+    check_stage(rows, den)
+    totals, few, many = split_counts(rows, den)
+    assert few[0] <= few[1] and many[0] >= many[1]
+    _, lost, boundary, slack2, _, penalty = totals
+    delta = Fraction(slack2, 2)
+    deleted = [(n, d[4]) for n, role, d, _ in rows if role in ("pre", "last")]
+    for layers in (2, 3):
+        assert 5*layers*den <= boundary + delta + penalty
+        caps = [layers*t*den + delta + sum(n*max(0, 8+e-t) for n, e in deleted)
+                for t in range(24)]
+        assert lost <= min(caps)
+        # For t >= 24 even the zero-overflow lower bound suffices.
+        assert lost <= 24*layers*den + delta
+    return totals, few, many
+
+
+def split_profiles():
+    for name, den, expected in [
+        ("Stage177", 12, ((464, 324, 164, 0, 3, 0), (324, 267), (164, 180))),
+        ("StageWide177", 32, ((1233, 857, 467, 0, 12, 0), (857, 716), (467, 480))),
+    ]:
+        totals, few, many = split_counts(archived("Stage177", name), den)
+        assert (totals, few, many) == expected and few[0] > few[1] and many[0] < many[1]
+        print(f"{name}, q = 8, few {few[0]} > {few[1]}, many {many[0]} < {many[1]}.")
+
+    for name, den, sides, expected, counts, delayed in [
+        ("Split177", 20, ([42406, 42474], [278, 208], (4, 4, 0, 8, 4), (6370, 6372), (4, 0, 380, 160, 440, 0)),
+         ((689, 445, 817, 4, 3, 0), (445, 445), (819, 300)), ([80, 200, 120], [20, 40, 100]),
+         (645, 180, 109, 4, 3, 0)),
+        ("SplitWide177", 32, ([67846, 67956], [6, 16], (0, 2, 0, 4, 2), (10189, 10189), (2, 0, 608, 256, 704, 0)),
+         ((1095, 701, 1359, 0, 3, 0), (701, 707), (1359, 480)), ([128, 320, 192], [32, 64, 160]),
+         (1036, 288, 182, 0, 3, 0)),
+        ("SplitFive177", 24, ([50872, 50952], [678, 124], (0, 17, 0, 34, 17), (7637, 7637), (17, 0, 456, 192, 528, 0)),
+         ((818, 526, 1034, 0, 3, 0), (526, 531), (1034, 360)), ([72, 288, 120], [48, 48, 96]),
+         (797, 208, 153, 0, 3, 0)),
+    ]:
+        rows = archived("Split177", name)
+        assert verify(rows, den) == sides and intrinsic_counts(rows, den)[:2] == counts
+        assert [n for n, role, _, _ in rows if role == "last"] == [den]
+        assert all(n % den == 0 for n, _, _, u in rows if u[1]) == (name != "SplitFive177")
+        totals, few, many = check_split(rows, den)
+        assert (totals, few, many) == expected
+        print(f"{name}, denominator {den}, q = 8, few {few[0]} ≤ {few[1]}, many "
+              f"{many[0]} ≥ {many[1]}, counts 2 and 3 each pass all thresholds.")
+
+        # Separate test on g <= 8. Bound twice the delayed mass from
+        # both sides for each possible count. No rounding of that mass.
+        (_, f, b, s, z), _, _ = stage_counts(rows, den, True)
+        o, p = totals[-2:]
+        assert (f, b, s, z, o, p) == delayed
+        maximum = int((2*(b+s+p)+z)//(10*den))
+        for layers in range(maximum+1):
+            low = max(0, 2*(f-11*layers*den-o)-z)
+            high = min(2*s, 2*(b+s+p-5*layers*den)+z)
+            assert low > high
+        print(f"{name}, g ≤ 8, no integral count with a shared delayed mass, maximum count {maximum}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -575,3 +644,4 @@ if __name__ == "__main__":
     five_profiles()
     nine_profiles()
     stage_profiles()
+    split_profiles()

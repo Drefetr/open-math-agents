@@ -61,7 +61,7 @@ def reweight_pool():
 
 
 def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, pattern,
-                 thresholds, exits, crossings, nine=False, stage=False):
+                 thresholds, exits, crossings, nine=False, stage=False, layer_thresholds=()):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -167,6 +167,19 @@ def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, p
         row = 2*(roles == 0)*cost + 10*slack2
         A = np.vstack((np.r_[row, np.zeros(p, int)], A))
         rhs, equal = np.r_[0, rhs], np.r_[False, equal]
+    if layer_thresholds:
+        # Seek a profile satisfying BOTH branches independently. These
+        # rows use the same q = 8 selection as the component bounds.
+        assert stage and nine and exits
+        split_rows = [2*(boundary + gone*np.maximum(0, e-11)) + slack2]
+        targets = [30]
+        for t in layer_thresholds:
+            split_rows.append(2*(gone*np.maximum(0, 8+e-t)-lost) + slack2)
+            targets.append(-4*t)
+        block = np.column_stack((split_rows, np.zeros((len(targets), p), int)))
+        A = np.vstack((block, A))
+        rhs = np.r_[DEN*np.array(targets), rhs]
+        equal = np.r_[np.zeros(len(targets), bool), equal]
     return A, rhs, equal, ub, roles, data, np.c_[loss, live, link, extra]
 
 

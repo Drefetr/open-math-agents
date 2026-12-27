@@ -1922,6 +1922,115 @@ python3 -B search_nine177.py StageWide177 stage-wide.json
 python3 -B search_nine177.py Stage177 stage.json
 ```
 
+## Integer extinction layers at 177
+
+### Bounds before eliminating the count
+
+[LayerCount.lean](lean/LayerCount.lean) defines L as the cardinality
+of the set of deletions whose extinction layer in U is nonempty.
+For any eligible U, let d count contacts paid to members of U that
+stay live after that deletion. Use S, F, B, δ, O and P as in the
+degree-nine bound above. The overflow O depends on M. Then
+
+    0 ≤ d ≤ S
+    5L + d ≤ B + S + δ + P
+    F ≤ ML + O + d + δ.
+
+Indeed, summing the live witness bound only for nonempty layers gives
+5L ≤ B + I + J + R + P. Substituting I + R ≤ S − d and J ≤ δ proves
+the first count inequality. Contacts paid into the layer at its own
+extinction cost at most M per nonempty layer plus the deletion overflow.
+The identity F = A + d + J proves the other inequality. These bounds
+have no cap or peak restriction.
+
+### Conditional prices for q = 8
+
+[SplitTrial.lean](lean/SplitTrial.lean) identifies the exact same U
+on both branches. It consists of the initially degree-eight active
+survivors outside the final live set. S = d = 0. With the usual
+doubling, [SplitPrices.lean](lean/SplitPrices.lean) uses the following
+price per unit of rate.
+
+| Branch | Survivor sum | Deletion sum | Share of slack₂ | Target |
+| --- | ---: | ---: | ---: | ---: |
+| L ≤ 2 | −2F | 2O | 1 | −4M |
+| L ≥ 3 | 2B | 2P | 1 | 30 |
+
+At M = 11 the first target is −44. The choice of branch precedes
+pricing. A cell can use its earlier scalar certificate or supply two
+independent offers. [SplitTerminal.lean](lean/SplitTerminal.lean)
+selects the offer for the actual count and proves the conditional
+terminal estimate. The combined estimate retains the cap bound of 23
+for the older crossing prices.
+
+### Separate obstructions at (94, 35, −20)
+
+[SplitProfiles.lean](lean/SplitProfiles.lean) checks the two exclusions.
+[Split177.lean](lean/Split177.lean) supplies three replacements. The
+comparisons below use numerator units at M = 11, with denominator D.
+The left branch requires F ≤ 22D + O + δ and the right branch requires
+B + P + δ ≥ 15D. Every row has P = 0.
+
+| Profile | D | Size of U | δ | O | L ≤ 2 | L ≥ 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stage177 | 12 | 464 | 0 | 3 | 324 > 267 | 164 < 180 |
+| StageWide177 | 32 | 1233 | 0 | 12 | 857 > 716 | 467 < 480 |
+| Split177 | 20 | 689 | 2 | 3 | 445 ≤ 445 | 819 ≥ 300 |
+| SplitWide177 | 32 | 1095 | 0 | 3 | 701 ≤ 707 | 1359 ≥ 480 |
+| SplitFive177 | 24 | 818 | 0 | 3 | 526 ≤ 531 | 1034 ≥ 360 |
+
+Each replacement satisfies every earlier test, including the sharp
+incidence option. Split177 and SplitWide177 have integral live counts
+with four eights, ten nines and six tens. SplitFive177 has three eights,
+twelve nines and five tens with some fractional live labels. All three
+have 20 live vertices and excess 22.
+
+Theorem `integerCounts177` checks both inequalities on Split177 with
+L fixed at 2 and again at 3. Each count works for every natural M.
+For M = 0 through 23 the proof checks the exact balances. For M ≥ 24
+the bound already holds with all overflow credit discarded.
+[SplitDual.lean](lean/SplitDual.lean) handles arbitrary finite lists
+of funded rates. [SplitObstruction177.lean](lean/SplitObstruction177.lean)
+proves `splitFew177` and `splitMany177` separately and retains the
+order-178 cover. The obstruction uses a single assignment throughout.
+The graph question at 177 and the minimum denominator remain open.
+
+### A separate test retaining the delayed contacts
+
+[Delayed177.lean](lean/Delayed177.lean) uses the same graph lemma on a
+different set U, the nonlive survivors with g ≤ 8. Here d need not be
+zero. For a given integer L the same d must satisfy
+
+    max(0, F − 11LD − O − δ) ≤ d ≤ min(S, B + S + δ + P − 5LD).
+
+| Profile | F | B | S | δ | O | P | Largest possible L from the crossing bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Split177 | 645 | 180 | 109 | 2 | 3 | 0 | 2 |
+| SplitWide177 | 1036 | 288 | 182 | 0 | 3 | 0 | 2 |
+| SplitFive177 | 797 | 208 | 153 | 0 | 3 | 0 | 3 |
+
+The first two rows cannot supply enough paid contacts even at L = 2
+and d = S. For SplitFive177, L ≤ 2 also fails. At L = 3 the contact
+bound needs d ≥ 2 while the crossing bound permits d ≤ 1. The theorem
+`delayedRejects177` rules out these three assignments. This additional
+test is outside the q = 8 split checker. Its effect on the entire
+cell remains open.
+
+Run `python3 -B live177.py` to replay all the counts directly from the
+Lean rows. The optional searches below impose both branch tests
+simultaneously. SplitWide177 uses an earlier row pool augmented with
+the support of a linear program. Split177 repeats that search and
+preserves the live multiplicities while reweighting at denominator
+20. SplitFive177 leaves the live histogram free. The search pool does
+not restrict either universal obstruction.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_nine177.py SplitWide177 split-wide.json
+python3 -B search_nine177.py Split177 split.json
+python3 -B search_nine177.py SplitFive177 split-five.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

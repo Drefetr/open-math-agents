@@ -12,6 +12,24 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Integer extinction layers at 177
+
+[Counting nonempty layers](lean/LayerCount.lean) splits the residual cell
+(94, 35, −20) by **L ≤ 2** or **L ≥ 3**. Both branches use the same
+initially degree-eight nonlive survivors. Each excludes the two
+previous profiles. [The checker](lean/SplitPrices.lean) retains a scalar
+offer wherever it already works.
+
+[Split177](lean/Split177.lean), with denominator 20, satisfies the ledger
+at the integer counts 2 and 3 separately. [The obstruction proof](lean/SplitObstruction177.lean)
+rules out every funded offer on each branch, even allowing arbitrary
+finite combinations of natural overflow thresholds.
+
+A [separate test](lean/Delayed177.lean) on nonlive rows with g ≤ 8
+retains the delayed contacts in both inequalities. It excludes all
+three replacements. The full cell with this further refinement remains
+open. See the [proof and exact comparisons](Refinements.md#integer-extinction-layers-at-177).
+
 ## Live link bounds at 177
 
 [Counting link endpoints at deletion time](lean/StageBound.lean) gives
@@ -500,7 +518,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-458 modules, their kernel replays and 1,027 axiom reports. The permitted axioms
+467 modules, their kernel replays and 1,067 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
