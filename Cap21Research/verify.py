@@ -26,7 +26,9 @@ EdgeUnit178 EdgeHalf178 EdgeDenominators178
 SevenNeighbours SevenTrial SevenProfiles Seven178
 Rows179 Blocks179 Axes179
 Threshold179 Sheet179""".split()
-END = ["Endpoint179", "Minimum21"]
+# The order-178 linear certificate reuses the generated Inputs179 columns.
+END = ["Endpoint179", "Minimum21", "SevenLinear178", "SevenPairs178",
+       "SevenColumns178", "SevenUpper178", "SevenDomain178"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
@@ -58,6 +60,12 @@ REPORTS = {
     "SevenProfiles": {"fits_scale", "fits", "attached_floor", "sevenEquality", "sevenPair"},
     "Seven178": {"sevenData178", "sevenFails178", "sevenRejects178", "noSevenMatch178",
                  "sevenPositiveSlack"},
+    "SevenLinear178": {"lower"},
+    "SevenPairs178": {"lines", "pair", "attached_debit"},
+    "SevenColumns178": {"checked", "live"},
+    "SevenUpper178": {"row_upper", "upper"},
+    "SevenDomain178": {"sevenGap178", "sevenDeficit178", "failsSeven178",
+                       "noJointWithSeven178", "sevenDenominators178"},
     "MarkedPayment": {"paid_slack20", "edge_paid20", "paid_slack21", "edge_paid21"},
     "MarkedProfiles": {"fits_scale", "fits", "edgeCounts20", "edgeCounts21", "excludedEdges20",
                        "excludedEdges21", "survivingEdges21"},
@@ -182,7 +190,8 @@ def build(out, jobs, deps, cap19, columns, replay):
         one(module)
     groups = [[m] for m in CORE]
     groups += [columns + ["Values179"], ["Inputs179"], DIRECTIONS + SUPPORTS,
-               ["Select179"], ["All179"], ["Endpoint179"], ["Minimum21"]]
+               ["Select179"], ["All179"]]
+    groups += [[m] for m in END]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

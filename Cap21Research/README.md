@@ -92,7 +92,13 @@ seven marked neighbours among those survivors. The first tagged pair
 in each assignment has degree sum 28 where at least 31 is required.
 [Seven178.lean](lean/Seven178.lean) proves these failures and checks
 the version with positive slack on the assignments at 174 and 175.
-Existence of other assignments at 178 under the new cut remains open.
+
+[SevenDomain178.lean](lean/SevenDomain178.lean) proves the
+[full-domain exclusion](Refinements.md#full-domain-exclusion-at-178).
+At support 94, deletion count 35 and peak −20, **no positive denominator**
+admits a `jointWithSeven` profile at order 178. The full deficit inequality
+alone suffices among the three new tests. The proof covers arbitrary host
+types and multiplicities within this cell. The graph theorem remains at 179.
 
 ## From prices to the graph theorem
 
@@ -146,8 +152,8 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 297 compiled
-modules, their kernel replays and 396 axiom reports. The permitted axioms
+replay report. [Verification.txt](Verification.txt) records 302 compiled
+modules, their kernel replays and 409 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 

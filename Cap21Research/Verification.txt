@@ -5,10 +5,10 @@ Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-51 handwritten and 246 generated modules
-297 compilations and 297 leanchecker replays passed
-Rebuilt and replayed the four seven-neighbour modules.
-Retained 293 unchanged module checks from 18b076acb70cc6019aa52b017238a1db441871dd.
+56 handwritten and 246 generated modules
+302 compilations and 302 leanchecker replays passed
+Rebuilt and replayed the five full-domain seven-neighbour modules.
+Retained 297 unchanged module checks from ba209b38622363bd81945999823cebe7cc7e1574.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -42,6 +42,7 @@ EdgeUnit178 denominator 1, numerator slack 0, bare crossing 0, outside deficit 3
 EdgeHalf178 denominator 2, numerator slack 0, bare crossing 4, outside deficit 70, full deficit 366, rounded sum 218.
 pairs174 denominator 1, numerator slack 35, bare crossing 13, outside deficit 144, full deficit 237, rounded sum 126.
 pairs175 denominator 1, numerator slack 12, bare crossing 11, outside deficit 60, full deficit 222, rounded sum 123.
+178 full domain, stay/pre/last/idle counts [2380, 23387, 5253, 12188], maxima [269554, 277817, 431181, 330934], 1151920 ordered pairs, lower 24965709, upper 24859364, gap 106345 per denominator.
 476560 24781120 { s: 80, k: 37, m: -23, direction: 21, margin: 29392n }
 Verified both arithmetic replays, comparison tables and all generated files.
 
@@ -1035,3 +1036,26 @@ replaying Endpoint179
 lean/Minimum21.lean
 'Erdos151.Cap21.minimum21' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Minimum21
+lean/SevenLinear178.lean
+'Erdos151.Cap21.Limit.Seven.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenLinear178
+lean/SevenPairs178.lean
+'Erdos151.Cap21.Limit.Seven.lines' depends on axioms: [propext, Quot.sound]
+'Erdos151.Cap21.Limit.Seven.pair' depends on axioms: [propext, Quot.sound]
+'Erdos151.Cap21.Limit.Seven.attached_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenPairs178
+lean/SevenColumns178.lean
+'Erdos151.Cap21.Limit.Seven.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.Seven.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenColumns178
+lean/SevenUpper178.lean
+'Erdos151.Cap21.Limit.Seven.row_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.Seven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenUpper178
+lean/SevenDomain178.lean
+'Erdos151.Cap21.Limit.sevenGap178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenDeficit178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.failsSeven178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.noJointWithSeven178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.sevenDenominators178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SevenDomain178

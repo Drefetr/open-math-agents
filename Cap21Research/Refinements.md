@@ -508,8 +508,82 @@ All four fail all three tests. `sevenRejects178` proves that both
 order-178 profiles pass the earlier predicate and fail the new one.
 `noSevenMatch178` rules out any actual series with a terminal colouring
 on a K₄-free graph whose five totals agree with either profile up to
-positive rescaling. Whether any assignment at 178 passes the stronger
-predicate remains open. The graph theorem still starts at 179.
+positive rescaling.
+
+## Full-domain exclusion at 178
+
+**No denominator works for `jointWithSeven` at (94,35,−20).**
+[SevenDomain178.lean](lean/SevenDomain178.lean) proves
+`noJointWithSeven178` for arbitrary D and `sevenDenominators178` for
+D = 1 and D = 2. The host and tag lists are unrestricted. Any positive
+rational weights can be expressed with a common denominator.
+
+The proof uses the full deficit inequality alone among the three new
+tests. Write U for the weighted sum Σ_A F from the previous section.
+Use numerator units throughout, so the host counts sum to 178D.
+The test requires
+
+    2U ≤ 2δ + 4X = P − 2R + 4X ≤ P + 4X.
+
+But `sevenGap178` gives the following inequality using just `feasible`
+on the combined list and `attached` on the surviving hosts and tags.
+
+    106345 D ≤ 1800 (2U − P − 4X)
+
+Since D is positive, the two inequalities are incompatible. The doubled
+deficit exceeds even P + 4X by more than 59D. No parity, initial maximum,
+separate side comparisons or assumptions about the support of the host
+list are needed for this gap.
+
+### Checking the linear combination
+
+[SevenLinear178.lean](lean/SevenLinear178.lean) records integer
+multipliers for the existing inequalities and signed balances. Let V be
+their weighted sum over the combined list. The threshold multipliers
+use 25 of the 33 available thresholds. The original feasibility bounds
+give
+
+    24,965,709 D + 1,800 (P + 4X) ≤ V.
+
+To bound V from above, let z(d) be the terminal comparison contribution
+`Sample.z 178` at degree d. For each degree from 0 through 21,
+[SevenPairs178.lean](lean/SevenPairs178.lean) verifies
+
+    z(d) − 154d ≤ min(−2170, −1774 − 36d)
+    z(d) − 114d ≤ −1710.
+
+For an active survivor put W = 7 + r + 2b. Adding the first line for
+both degrees and subtracting 36F gives at most
+min(−4340, −3548 − 36W). Multiplying by 100 gives the correction on the
+host. The tag counts for each index sum to the host multiplicity, so the
+correction is used exactly once per unit of host weight.
+
+[SevenColumns178.lean](lean/SevenColumns178.lean) reuses the certified
+columns from `Inputs179`. Changing the order from 179 to 178 adds four
+to `activeAt` on live rows and leaves it unchanged on inactive rows.
+[SevenUpper178.lean](lean/SevenUpper178.lean) proves the translation
+and sums the bounds below. The survivor bound includes its correction.
+Labels with score −20 are tested in both deletion roles.
+
+| Role | Labels | Multiplicity divided by D | Upper bound per unit |
+|---|---:|---:|---:|
+| Active survivor | 2,380 | 58 | 269,554 |
+| Preliminary deletion | 23,387 | 35 | 277,817 |
+| Last deletion | 5,253 | 1 | 431,181 |
+| Initially inactive host | 12,188 | 84 | 330,934 |
+| Inactive terminal degree | 22 | 168 | −171,000 |
+
+    V ≤ 24,859,364 D + 3,600 U
+
+Subtracting the bounds proves the gap. The multipliers were found using
+a continuous relaxation of this one cell. Lean checks the integer
+certificate directly. The certificate uses the existing `Bid` fields
+to evaluate columns and adds a correction for the paired degrees. It
+does not change the scalar checker or the archived grid directions.
+
+This resolves the strengthened profile question in one cell. Proving
+the graph theorem at 178 would require a graph reduction and coverage
+of all relevant cells. The verified graph theorem still starts at 179.
 
 ## Using the general interface
 
@@ -551,6 +625,9 @@ and payment tests on the earlier and current assignments.
 Run `python3 -B seven.py` to attach the original pairs and check
 the three seven-neighbour inequalities. It enumerates the crossing
 requirement for each tag independently of Lean's ceiling formula.
+It also reads the linear certificate, enumerates the full host domain
+and all 1,151,920 ordered pairs on active survivors, then recomputes
+the group maxima and the gap of 106,345 per denominator unit.
 Both replays are part of `verify.py --arithmetic-only`.
 
 The optional searches below concern the earlier assignments and use
