@@ -14,12 +14,12 @@ open Erdos151.PriceCheck.Paired.Live
 open At178 (ws_plus hostSum_eq)
 open Seven (ws_mono ws_mul)
 
-variable {n : ℕ} {L : Profile} {U : Entries} {D : ℤ} {a : Offer} {l : Bounds} {r : Rates}
+variable {n : ℕ} {L : Profile} {U : Entries} {D : ℤ} {a : Offer} {l : Bounds} {r : Rule}
 
-private theorem cost_bound (fit : Fits (atOrder n) a r 94 35 (-20) l)
+private theorem cost_bound (fit : Priced (atOrder n) a r 94 35 (-20) l)
     (ok : feasible n D (withTags L (tags U))) (link : attached (stayRows L) (tags U))
     (known : U.all (localOK L)) :
-    ws (withTags L (tags U)) (debit n a l) + tally L U (reward a r) ≤ 0 := by
+    ws (withTags L (tags U)) (debit n a l) + tally L U (r.reward a) ≤ 0 := by
   rw [account,Seven.split_rows a.cost link]
   simp only [tags,List.map_map,Function.comp_def,tally,← List.sum_map_add]
   have nonpos (xs : List ℤ) (h : ∀ i ∈ xs, i ≤ 0) : xs.sum ≤ 0 := by
@@ -80,8 +80,11 @@ private theorem expand (a : Offer) (r : Rates) (L : Profile) (U : Entries) :
     cases e : (stayRows L)[u.1.index]? <;> simp [reward]; ring
 
 set_option maxHeartbeats 1800000 in
-theorem obstruction (h : jointLive n D L U) (a : Offer) (r : Rates) (l : Bounds) :
-    ¬ Fits (atOrder n) a r 94 35 (-20) l := by
+theorem obstructionBy (h : jointLive n D L U) (a : Offer) (r : Rule) (l : Bounds)
+    (funded : D*r.bonus (atOrder n) ≤ tally L U (r.reward a) +
+      ws (withTags L (tags U)) (fun y => if y.role = last then r.final y.e else 0) +
+      (a.crossing:ℤ)*(jointSeven L (tags U)).crossing + (a.b.paid:ℤ)*(jointSeven L (tags U)).slack2) :
+    ¬ Priced (atOrder n) a r 94 35 (-20) l := by
   intro fit
   have joint := h.1.1.1
   have ok := joint.2.1
@@ -91,25 +94,37 @@ theorem obstruction (h : jointLive n D L U) (a : Offer) (r : Rates) (l : Bounds)
     rw [hostSum_eq L (tags U) (f := Sample.crossing)
       (by rintro ⟨role,_,_,_,_⟩; cases role <;> simp [Sample.crossing,Sample.gone,Sample.graph])]
     rfl
-  have funded := payment h.2.2 a r
   have slack : (jointSeven L (tags U)).slack2 =
       ws (withTags L (tags U)) Sample.paid - 2*exteriorMarked L := paid_slack21 joint
-  rw [slack,← cross,← expand] at funded
+  rw [slack,← cross] at funded
   obtain ⟨pos,rows,st,pr,la,id,off,on,_⟩ := ok
   have upper : ws (withTags L (tags U)) (fun y => y.value n (bid a) +
       (if y.role = last then r.final y.e else 0)) ≤
       ws (withTags L (tags U)) (fun y => y.limit l + debit n a l y + fee a y) :=
-    ws_mono fun u hu => live_row fit _ (of_decide_eq_true (List.all_eq_true.mp rows u hu))
+    ws_mono fun u hu => priced_row fit _ (of_decide_eq_true (List.all_eq_true.mp rows u hu))
   have total : ws (withTags L (tags U)) (fun y => y.limit l) = D*(atOrder n).total l 94 35 := by
     rw [limit_formula,st,pr,la,id,off,on]
     simp only [Model.total,atOrder]
     norm_num
     ring
-  rw [ws_plus,final_sum r L (tags U) la,ws_plus,ws_plus,total,fee_sum] at upper
+  rw [ws_plus,ws_plus,ws_plus,total,fee_sum] at upper
   have strict := mul_lt_mul_of_pos_left fit.strict pos
   change D*(atOrder n).target a.b 94 35 (-20) + (a.b.paid:ℤ)*ws (withTags L (tags U)) Sample.paid +
     (a.crossing:ℤ)*ws (withTags L (tags U)) Sample.crossing ≤ _ at lower
   linarith only [lower,upper,cost,strict,funded]
 
+theorem profile_payment (h : jointLive n D L U) (a : Offer) (r : Rates) :
+    D*r.bonus (atOrder n) ≤ tally L U (reward a r) +
+      ws (withTags L (tags U)) (fun y => if y.role = last then r.final y.e else 0) +
+      (a.crossing:ℤ)*(jointSeven L (tags U)).crossing + (a.b.paid:ℤ)*(jointSeven L (tags U)).slack2 := by
+  have lasts := h.1.1.1.2.1.2.2.2.2.1
+  rw [final_sum r L (tags U) lasts,expand]
+  exact payment h.2.2 a r
+
+theorem obstruction (h : jointLive n D L U) (a : Offer) (r : Rates) (l : Bounds) :
+    ¬ Fits (atOrder n) a r 94 35 (-20) l :=
+  obstructionBy h a r.rule l (profile_payment h a r)
+
+#print axioms obstructionBy
 #print axioms obstruction
 end Erdos151.Cap21.Limit.LiveCell

@@ -83,8 +83,8 @@ def debit (n : ℕ) (a : Offer) (l : Bounds) (y : Sample) : ℤ :=
 
 def fee (a : Offer) (y : Sample) : ℤ := if y.gone then a.fee y.x else 0
 
-theorem live_row {n : ℕ} {a : Offer} {l : Bounds}
-    {rates : Live.Rates} (fit : Live.Fits (atOrder n) a rates 94 35 (-20) l) (y : Sample) (ok : y.ok) :
+theorem priced_row {n : ℕ} {a : Offer} {l : Bounds}
+    {rates : Live.Rule} (fit : Live.Priced (atOrder n) a rates 94 35 (-20) l) (y : Sample) (ok : y.ok) :
     y.value n (bid a) + (if y.role = last then rates.final y.e else 0) ≤ y.limit l + debit n a l y + fee a y := by
   rw [translate n a y ok]
   have live (h : y.onSet) : ValidRow y.x ∧ y.x.live = true := by
@@ -114,6 +114,11 @@ theorem live_row {n : ℕ} {a : Offer} {l : Bounds}
     simpa [Sample.limit,debit,fee,Sample.gone,r] using fit.idle y.d ok.2.2.2.2
   case d1 =>
     simp [Sample.limit,debit,fee,Sample.gone,r]
+
+theorem live_row {n : ℕ} {a : Offer} {l : Bounds}
+    {rates : Live.Rates} (fit : Live.Fits (atOrder n) a rates 94 35 (-20) l) (y : Sample) (ok : y.ok) :
+    y.value n (bid a) + (if y.role = last then rates.final y.e else 0) ≤ y.limit l + debit n a l y + fee a y := by
+  exact priced_row (rates:=rates.rule) fit y ok
 
 theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
     (fit : Fits (atOrder n) a 94 35 (-20) l) (y : Sample) (ok : y.ok) :

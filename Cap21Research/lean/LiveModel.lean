@@ -93,7 +93,21 @@ theorem payment {p : Model} {D E X slack loss deficit live links extra : ℤ}
     mul_le_mul_of_nonneg_left live (Int.natCast_nonneg r.count),
     mul_le_mul_of_nonneg_left energy (Int.natCast_nonneg r.energy)]
 
-structure Fits (p : Model) (a : Offer) (r : Rates) (s k : ℕ) (m : ℤ) (l : Bounds) : Prop where
+/-- The three variable terms of a live price. Applications must prove
+    the bonus is funded on graph data before using the terminal estimate. -/
+structure Rule where
+  gain : Label → ℤ
+  final : ℤ → ℤ
+  bonus : Model → ℤ
+
+def Rule.reward (r : Rule) (a : Offer) (x : CutRow) (d : ℤ) (l : Label) :=
+  r.gain l - (a.crossing:ℤ)*l.loss - 2*(a.b.paid:ℤ)*gap x d l.loss
+
+def Rates.rule (r : Rates) : Rule :=
+  ⟨fun l => (r.count:ℤ)*l.onSet + (r.energy:ℤ)*l.extra - r.contact*l.link,
+    r.final, r.bonus⟩
+
+structure Priced (p : Model) (a : Offer) (r : Rule) (s k : ℕ) (m : ℤ) (l : Bounds) : Prop where
   off : ∀ x, p.valid x → x.live = false → p.host a.b s x ≤ l.idle
   stay : ∀ x, p.valid x → x.live = true → p.stay a.b m x + a.cost x ≤ l.stay
   pre : ∀ x, p.valid x → x.live = true → ∀ e B : ℤ, 0 ≤ e → e ≤ x.excess →
@@ -104,9 +118,12 @@ structure Fits (p : Model) (a : Offer) (r : Rates) (s k : ℕ) (m : ℤ) (l : Bo
   idle : ∀ d : ℕ, d ≤ p.C → p.line a.b k false d ≤ l.d0
   pair : ∀ x : CutRow, x.live = true → ∀ i j : ℕ, i ≤ p.C → j ≤ p.C → (i:ℤ)+j ≤ x.width →
     ∀ u, Valid (m+2*p.width) x ((i:ℤ)+j) u →
-    p.line a.b k true i + p.line a.b k true j + reward a r x ((i:ℤ)+j) u ≤
+    p.line a.b k true i + p.line a.b k true j + r.reward a x ((i:ℤ)+j) u ≤
       2*l.d1 + a.cost x
   strict : p.total l s k < p.target a.b s k m + r.bonus p
+
+abbrev Fits (p : Model) (a : Offer) (r : Rates) (s k : ℕ) (m : ℤ) (l : Bounds) :=
+  Priced p a r.rule s k m l
 
 def Covered (p : Model) : Prop := ∀ s k : ℕ, p.q+k ≤ s → s ≤ p.n →
     ∀ m : ℤ, p.lo ≤ m → m ≤ p.hi → ∃ a r l, Fits p a r s k m l
@@ -115,7 +132,7 @@ def Covered (p : Model) : Prop := ∀ s k : ℕ, p.q+k ≤ s → s ≤ p.n →
 theorem lift {p : Model} {a : Offer} {s k : ℕ} {m : ℤ} {l : Bounds}
     (h : Paired.Fits p a s k m l) : Fits p a ⟨0,0,0⟩ s k m l := by
   refine ⟨h.off,h.stay,h.pre,?_,h.idle,?_,?_⟩
-  · intros; simp only [Rates.final,Nat.cast_zero,zero_mul,add_zero]; apply h.last <;> assumption
+  · intros; simp only [Rates.rule,Rates.final,Nat.cast_zero,zero_mul,add_zero]; apply h.last <;> assumption
   · intro x on i j hi hj w u valid
     have bound := h.pair x on i j hi hj w
     have nn := valid.1
@@ -123,9 +140,9 @@ theorem lift {p : Model} {a : Offer} {s k : ℕ} {m : ℤ} {l : Bounds}
       unfold bareGap gap marked
       omega
     have pay := fund h.funded (R:=0) (by unfold gap; omega) nn fg
-    simp only [reward,Nat.cast_zero,zero_mul,zero_add,sub_zero,zero_sub]
+    simp only [Rule.reward,Rates.rule,Nat.cast_zero,zero_mul,zero_add,sub_zero,zero_sub]
     linarith only [pay,bound]
-  · simpa [Rates.bonus] using h.strict
+  · simpa [Rates.rule,Rates.bonus] using h.strict
 
 #print axioms limits
 #print axioms payment

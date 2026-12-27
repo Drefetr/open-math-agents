@@ -30,6 +30,15 @@ theorem in_states {H d : ℤ} {u : Label} {x : CutRow} (h : Valid H x d u) :
   · exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨z,in_signed lo up,
       List.mem_map.mpr ⟨e,in_signed pos (by omega),rfl⟩⟩)
 
+namespace Exact
+
+structure Direction where
+  b : Bid
+  crossing : ℕ
+  rates : Rule
+
+def Direction.base (a : Direction) : Offer := ⟨a.b,a.crossing,0,fun _ => 0⟩
+
 /-- Best split into two degrees at the given sum. -/
 def degreePrice (p : Model) (a : Direction) (k t : ℕ) : ℤ :=
   estimate (((interval 0 p.C).filter fun i => decide (i ≤ t ∧ t-i ≤ p.C)).map fun i =>
@@ -40,7 +49,7 @@ def cost (p : Model) (a : Direction) (k : ℕ) (m : ℤ) (x : CutRow) : ℤ :=
     if (t:ℤ) ≤ x.width then
       let v := degreePrice p a k t
       ((states x).filter fun u => decide (Valid (m+2*p.width) x t u)).map fun u =>
-        v + reward a.base a.rates x t u
+        v + a.rates.reward a.base x t u
     else [])
 
 def offer (p : Model) (a : Direction) (k : ℕ) (m : ℤ) : Offer :=
@@ -80,7 +89,7 @@ private theorem selected (a : Direction) {x : CutRow} (v : p.valid x) (on : x.li
 
 theorem cost_bound (a : Direction) (x : CutRow) {i j : ℕ} (hi : i ≤ p.C) (hj : j ≤ p.C)
     (w : (i:ℤ)+j ≤ x.width) {u : Label} (valid : Valid (m+2*p.width) x ((i:ℤ)+j) u) :
-    p.line a.b k true i + p.line a.b k true j + reward a.base a.rates x ((i:ℤ)+j) u ≤
+    p.line a.b k true i + p.line a.b k true j + a.rates.reward a.base x ((i:ℤ)+j) u ≤
     cost p a k m x := by
   have split : p.line a.b k true i + p.line a.b k true j ≤ degreePrice p a k (i+j) := by
     apply estimate_upper
@@ -93,7 +102,7 @@ theorem cost_bound (a : Direction) (x : CutRow) {i j : ℕ} (hi : i ≤ p.C) (hj
   exact List.mem_map.mpr ⟨u,List.mem_filter.mpr ⟨in_states valid,decide_eq_true valid⟩,rfl⟩
 
 theorem sound (ok : accepts p a s k m) :
-    Fits p (offer p a k m) a.rates s k m (price p a s k m) := by
+    Priced p (offer p a k m) a.rates s k m (price p a s k m) := by
   refine ⟨?_,?_,?_,?_,?_,?_,of_decide_eq_true ok⟩
   · intro x v on
     exact estimate_upper (List.mem_map.mpr ⟨x,mem v on,rfl⟩ :
@@ -115,6 +124,30 @@ theorem sound (ok : accepts p a s k m) :
     change _ ≤ 2*(0:ℤ) + cost p a k m x
     rw [mul_zero,zero_add]
     exact cost_bound a x hi hj w valid
+
+#print axioms sound
+end Exact
+
+def Direction.exact (a : Direction) : Exact.Direction := ⟨a.b,a.crossing,a.rates.rule⟩
+
+abbrev degreePrice (p : Model) (a : Direction) := Exact.degreePrice p a.exact
+abbrev cost (p : Model) (a : Direction) := Exact.cost p a.exact
+abbrev offer (p : Model) (a : Direction) := Exact.offer p a.exact
+abbrev chosen (p : Model) (a : Direction) := Exact.chosen p a.exact
+abbrev price (p : Model) (a : Direction) := Exact.price p a.exact
+abbrev accepts (p : Model) (a : Direction) := Exact.accepts p a.exact
+
+variable {p : Model} {a : Direction} {s k : ℕ} {m : ℤ}
+
+theorem cost_bound (a : Direction) (x : CutRow) {i j : ℕ} (hi : i ≤ p.C) (hj : j ≤ p.C)
+    (w : (i:ℤ)+j ≤ x.width) {u : Label} (valid : Valid (m+2*p.width) x ((i:ℤ)+j) u) :
+    p.line a.b k true i + p.line a.b k true j + reward a.base a.rates x ((i:ℤ)+j) u ≤
+    cost p a k m x := by
+  exact Exact.cost_bound a.exact x hi hj w valid
+
+theorem sound (ok : accepts p a s k m) :
+    Fits p (offer p a k m) a.rates s k m (price p a s k m) :=
+  Exact.sound ok
 
 #print axioms in_states
 #print axioms cost_bound

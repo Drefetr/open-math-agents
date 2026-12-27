@@ -833,6 +833,107 @@ charges each loss to the crossing. The proposal restrictions do not
 enter the universal proof. No minimum denominator is claimed. The model
 counts contacts and degrees without constructing a graph realising them.
 
+## Intrinsic witness bounds at low peaks
+
+Work on the live set in T immediately **before** the last deletion z.
+Write N for its size, E for its total marked excess over eight, Z for
+the excess at z, and J for the number of marked neighbours of z with
+live degree ten. The peak condition gives 3e + 2b ≤ H at every live
+vertex, where H = m + 2(C − 8). For H ≤ 6 all live degrees are at most
+ten. There is no upper degree assumption on the ambient graph.
+
+### Density
+
+[LiveDensity.lean](lean/LiveDensity.lean) takes a minimal witness Q
+through z. Its support lies in the live set, each witness degree is at
+most the corresponding live degree and its excess x is at most E.
+Write t for its support size. The existing intrinsic bounds give
+20 ≤ t ≤ N and x ≥ 16.
+
+If t ≤ 25 and x < 20, then x = 2|E(Q)| − 8t is even and x ≤ 18.
+Thus Q has at most 4t + 9 edges and satisfies `Thin`. Relabel Q on
+67 sites to use the [sharp density bounds](../Cap18Research/Lean134/project/WitnessOrder/SharpDensity.lean).
+
+* For t ≤ 24 there are at most 105 edges. The two alternatives of
+  `ratio_thirteen` are 24t ≤ 26x and 69t + 40 ≤ 77x. Both fail already
+  at t = 20 and x = 18.
+* For t = 25 there are at most 109 edges. The bound 8t ≤ 11x from
+  `ratio_eleven` would require 200 ≤ 198.
+
+Hence E ≥ 20 for N ≤ 25. When t is 26 or 27, `density_through_27`
+gives 2t < 3x, so E ≥ 18 throughout N ≤ 27. For N ≥ 28 the original
+E ≥ 16 suffices. Together these give **2E + N ≥ 60**.
+
+### Degree-ten contacts
+
+[LiveTens.lean](lean/LiveTens.lean) handles N ≤ 23 and Z = 0.
+The witness through z has degree exactly eight at z. The degree sum
+bound 10t implies `Thin`. After relabelling, `responds67` and
+`eight_survives` give the hypothesis of
+[`four_tens`](../Cap18Research/Lean134/project/WitnessOrder/FourTens.lean).
+The four neighbours map injectively to marked neighbours of z and the
+live degree cap keeps each at degree ten. Thus J ≥ 4. If Z ≥ 1 then
+N − 1 ≥ 19 suffices, and if N ≥ 24 the survivor count alone suffices.
+This gives **J + (N − 1) + 4Z ≥ 23**.
+
+### Pricing both bounds
+
+[IntrinsicTerminal.lean](lean/IntrinsicTerminal.lean) identifies the
+three sums over attached survivors with N − 1, E − Z and J. In
+[IntrinsicPrices.lean](lean/IntrinsicPrices.lean), let d and f be
+nonnegative integer prices. A row with live flag V, excess e and
+marked contact indicator j gains
+
+    d(2e + V) + f(j [e = 2] + V).
+
+Add (2d + 4f)Z to the final reward and 59d + 23f to the target.
+The constant 59 accounts for the one copy of z in N. No test of N is
+needed in the generator. Above H = 6 the old rule applies, and setting
+both prices to zero preserves every earlier fit at every peak.
+
+### A new obstruction at the same cell
+
+At (94, 35, −20) the translated peak is six. The two
+[Lean profiles](lean/Intrinsic177.lean) use denominator four.
+All entries below are numerators.
+
+| Quantity | Live177 | Sharp177 | Required |
+|---|---:|---:|---:|
+| Entire live count | 80 | 80 | ≥ 80 |
+| Total excess | 64 | 80 | ≥ 80 at this size |
+| Last excess | 0 | 0 | |
+| Contacts to degree ten | 10 | 16 | ≥ 16 at this size and last excess |
+| Density left side | 208 | 240 | ≥ 240 |
+| Contact left side | 86 | 92 | ≥ 92 |
+
+The replacement has 43 host entries and 11 labelled tags. After
+dividing by four, its live degree counts at 8, 9 and 10 are **5, 10, 5**.
+The last vertex has **4, 0, 4** contacts in those classes. In numerator
+units the nine bare losses exhaust the crossing, all 1,291 available
+marked edges are required, and the two side comparisons have surpluses
+110 and 446.
+
+[`intrinsicObstruction177`](lean/IntrinsicObstruction177.lean) applies
+the same linear combination to the weighted rows. It excludes every
+fitted offer at this cell, including arbitrary survivor costs, so
+`intrinsicRejects177` excludes every generated direction. The theorem
+`intrinsicCovered178` transfers the earlier cover. The profile has
+fractional row weights. It establishes a limit of this checker and
+leaves the graph theorem at order 177 open.
+
+Run `python3 -B live177.py` for an independent integer replay from
+the Lean lists. An optional search using a fresh path is
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --intrinsic --seconds 300 /tmp/intrinsic177.json
+```
+
+This search uses the existing shortlist. It asks for E ≥ 20, J ≥ 4
+and at least five degree-ten survivors outright. These restrictions
+guide the choice of profile only. The proof checks the resulting rows
+in the full model with both linear bounds. It makes no claim about the
+minimum possible denominator.
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

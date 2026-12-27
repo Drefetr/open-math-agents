@@ -32,10 +32,10 @@ def pinned():
           f"available contacts {links}, live bound {limit} of {19*DEN}.")
 
 
-def archived():
-    path = ROOT / "lean/Live177.lean"
-    hosts = list(read(path, "Live177Hosts"))
-    block = path.read_text().split("def Live177Entries : Entries := [\n")[1].split("]")[0]
+def archived(source="Live177", name="Live177"):
+    path = ROOT / f"lean/{source}.lean"
+    hosts = list(read(path, name+"Hosts"))
+    block = path.read_text().split(f"def {name}Entries : Entries := [\n")[1].split("]")[0]
     tags, labels = [], []
     for line in block.split(",\n"):
         pattern = r"  \(⟨(\d+),(\d+),(\d+),(\d+)⟩,⟨(\d+),(\d+),(\d+),(\d+)⟩\)"
@@ -74,6 +74,44 @@ def verify(rows):
     return sides, scores, seven, payment, (used, gap, live, links, extra, final)
 
 
+def intrinsic_counts(rows):
+    """Include the last vertex once per copy in the degree histogram."""
+    assert HEIGHT <= 6
+    degrees = [0, 0, 0]
+    contacts = [0, 0, 0]
+    last = 0
+    for count, role, data, (_, on, link, extra) in rows:
+        if role == "last":
+            last += count*data[4]
+            degrees[data[4]] += count
+        elif on:
+            degrees[extra] += count
+            contacts[extra] += count*link
+    n = sum(degrees)
+    energy = degrees[1]+2*degrees[2]
+    assert sum(contacts) == 8*DEN+last
+    return degrees, contacts, (n, energy, last, contacts[2],
+                               2*energy+n, contacts[2]+n-DEN+4*last)
+
+
+def intrinsic():
+    old = intrinsic_counts(archived())[2]
+    assert old == (80, 64, 0, 10, 208, 86)
+    assert old[4] < 60*DEN and old[5] < 23*DEN
+    rows = archived("Intrinsic177", "Sharp177")
+    result = verify(rows)
+    assert result == ([8494, 8488], [110, 446], (0, 9, 0, 10, 5), (1291, 1291),
+                      (9, 0, 76, 32, 80, 0))
+    degrees, contacts, new = intrinsic_counts(rows)
+    assert (degrees, contacts) == ([20, 40, 20], [16, 0, 16])
+    assert new == (80, 80, 0, 16, 240, 92)
+    assert new[4] == 60*DEN and new[5] == 23*DEN
+    print(f"Intrinsic 177, denominator {DEN}, density {old[4]} to {new[4]} of {60*DEN}, "
+          f"contacts cut {old[5]} to {new[5]} of {23*DEN}.")
+    print(f"New profile, degrees 8/9/10 {degrees}, final contacts {contacts}, "
+          f"side sums {result[0]}, comparisons {result[1]}.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -83,3 +121,4 @@ if __name__ == "__main__":
                       (6, 2, 76, 32, 64, 0))
     print(f"Live 177, denominator {DEN}, degrees {result[0]}, comparisons {result[1]}, "
           f"seven totals {tuple(map(int, result[2]))}, loss/gap/live/links/excess/final {result[4]}.")
+    intrinsic()

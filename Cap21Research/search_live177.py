@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import CELL, DEN, HEIGHT, verify
+from live177 import CELL, DEN, HEIGHT, intrinsic_counts, verify
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
@@ -42,7 +42,7 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds):
+def search(seconds, intrinsic=False):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -61,20 +61,30 @@ def search(seconds):
     mat[:, g.index["bare"]] -= loss
     contacts = (8+e)*(roles == 2)-link
     energy = extra+e*(roles == 2)
-    upper = np.c_[np.eye(4, dtype=int)[roles], mat[:, use], side, live, contacts, energy, first].T
+    # For the optional intrinsic search require the small-size bounds
+    # outright and seek at least five degree-ten survivors. The proof
+    # and the universal prices only use the two linear inequalities.
+    bounds = [20, 4, 5] if intrinsic else []
+    columns = [energy, link*(extra == 2), (extra == 2).astype(int)] if intrinsic else []
+    upper = np.column_stack([np.eye(4, dtype=int)[roles], mat[:, use], side, live,
+                             contacts, energy, *columns, first]).T
     p = len(parity)
     A = np.block([[upper, np.zeros((len(upper), p), dtype=int)],
                   [parity, -2*np.eye(p, dtype=int)]])
     rhs = np.r_[DEN*g.counts[ci, :4], DEN*g.rhs[ci, use], 0, 0, DEN*(g.q-1),
-                0, DEN*g.beta, 1, np.zeros(p, int)]
+                0, DEN*g.beta, np.array(bounds, dtype=int)*DEN, 1, np.zeros(p, int)]
     equal = np.r_[np.ones(4, bool), [x in (SIGNED | {"bare"}) for x in np.array(g.names)[use]],
-                  False, False, False, True, False, False, np.ones(p, bool)]
+                  False, False, False, True, False, np.zeros(len(bounds), bool), False, np.ones(p, bool)]
     ub = np.r_[rhs[roles], np.full(p, DEN*g.order*g.cap)]
     x = integer_solution(A, rhs, equal, ub, "highs", seconds)
     labels = np.c_[loss, live, link, extra]
     result = [(int(y), ROLES[r], d.tolist(), u.tolist())
               for y, r, d, u in zip(x, roles, data, labels) if y]
     print(verify(result))
+    if intrinsic:
+        degrees, links, report = intrinsic_counts(result)
+        assert report[4] >= 60*DEN and report[5] >= 23*DEN
+        print("Degree counts", degrees, "contacts", links, "intrinsic report", report)
     return result
 
 
@@ -84,7 +94,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
+    parser.add_argument("--intrinsic", action="store_true",
+                        help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
-    result = search(args.seconds)
+    result = search(args.seconds, args.intrinsic)
     with args.output.open("x") as out:
         json.dump(result, out)
