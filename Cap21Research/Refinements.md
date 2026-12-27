@@ -3351,6 +3351,111 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Ordered second deletion at 177
+
+The [exact classification](lean/Second177.lean) concerns the cell
+`(94,35,−20)` with the earlier integer constraints on H, A, X and Z.
+The first two preliminary deletions must each occupy a whole unit.
+Of the 2,271 previously feasible pairs, **2,266 survive**. The same
+answer holds in each incidence mode.
+
+| H positive | Z positive | Light layers | Broad layers | Excluded X | Remaining X | Score threshold |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| no | no | 10 | 10 | 0 | none | 4 |
+| no | yes | 1 | 1 | 29 | 0–28 | 5 |
+| no | yes | 4 | 4 | 32 | 0–31 | 5 |
+| yes | no | 10 | 10 | 2 | 0–1 | 4 |
+| yes | yes | 2 | 5 | 25 | 0–24 | 5 |
+
+All other branches keep their entire interval. The four flag combinations
+in the order 00, 01, 10, 11 retain 237, 247, 861 and 921 pairs respectively.
+The [complete CSV](second177.csv) uses one row per original pair.
+Read its denominator as an integer or as text. A blank witness field
+on an excluded row is intentional.
+
+### Which deletion is second
+
+At a preliminary deletion let the shifted score be `3e + 2B − 26`.
+The initial score uses the original excess and bare degree. The second
+deletion maximizes the score **after** removing the first vertex. Each
+later recorded preliminary score can only be smaller or equal by
+`score_mono`. The initial scores need not have this order. Removing the
+first vertex can reduce the second vertex's bare degree by at most one,
+and a loss requires a bare contact into the active set at the first
+vertex. Several marked neighbours may cease to be live at once.
+[SecondTrial](lean/SecondTrial.lean) proves these facts from `Series`.
+
+For denominator D, [secondUnit](lean/SecondProfile177.lean) reserves
+D units of an eligible first row. At the largest remaining recorded
+preliminary score, require D units matching one complete second state
+`(m,b,a,q,live,e,B)`. Pool repeated copies of that exact state. If the two
+states coincide, require at least 2D. When the first score is strictly
+larger, exactly D mass lies above the second score. In a tie this mass
+is zero. This test leaves the other host weights rational.
+
+### Why five pairs disappear
+
+For a threshold t, let W count preliminary weight at shifted score at
+least t. Either the second score is below t and W ≤ D, or both selected
+states reach t and W ≥ 2D. [SecondBand](lean/SecondBand.lean) proves
+this disjunction, including the case of a repeated state. It uses no
+assumption that the other rows have integral weights.
+
+A signed price on W pays once at a negative rate on the first side
+and twice at a positive rate on the second. The [vector proof](lean/SecondVector.lean)
+checks each preliminary column. [SecondFee](lean/SecondFee.lean) sums
+these charges, including the change in the common limit on all 35
+preliminary rows. The [schedule](lean/SecondQuotes.lean) uses six
+previous prices and eleven new ones. It splits the integer H+A where
+needed. An affine bound with nonnegative slope checks the whole upper
+range. [SecondExclusions](lean/SecondExclusions.lean) rules out the five
+points for arbitrary H, A, Z, denominators, hosts and selected states.
+
+There is a shorter way to reproduce the classification.
+[forcedGap](lean/SecondExclusions.lean) proves that **every** earlier
+profile at one of these five points has D < W < 2D, even with Z only
+constrained by its support flag. Use t = 4 when the high flag is off
+and t = 5 when it is on. [secondBand177](lean/Second177.lean) proves
+that adding the single split W ≤ D or W ≥ 2D to the earlier bare
+crossing model gives exactly the same feasible branch/X pairs as the
+full second-deletion test with integral Z. This equivalence concerns
+existence after reweighting. It does not give a second unit in each
+individual profile that passes the split.
+
+### How the remaining pairs are attained
+
+After the designated first unit is removed, 1,882 archived assignments
+lack a qualifying second unit. Reweighting recovers all but the five
+points above. The 240 [endpoint certificates](lean/SecondEnds177.lean)
+use the previous first host and a second state with m = q = 12,
+b = B = 9, e = 4, and active bare degree either 3 or 4. Its shifted
+score is 4. These choices are only used for attainment.
+[SecondInterval](lean/SecondInterval.lean) preserves the two units and
+the higher-score mass under addition. Mixing the endpoints gives
+every intermediate X with one denominator and one pair of states per
+branch, in both modes at once. The minimum Z is zero on 1,098 pairs
+and one on 1,168.
+
+[secondTable177](lean/Second177.lean) proves membership equivalent
+to feasibility and [secondSize177](lean/SecondGrid177.lean) verifies
+the duplicate-free count. [SecondPrices](lean/SecondPrices.lean)
+and [SecondGenerator](lean/SecondGenerator.lean) allow direction
+choices conditional on both states and on all four counts.
+[SecondBridge](lean/SecondBridge.lean) proves the premium bound and
+terminal accounting on graph trials. [SecondDual](lean/SecondDual.lean)
+shows that a surviving profile obstructs all fitted prices of this
+form. Thus `secondCheck177` still fails for every direction list and
+`secondCovered178` inherits the previous coverage. The profiles do
+not establish existence of a graph at 177.
+
+Run `python3 -B search_second177.py` from Cap21Research. The
+[replay](search_second177.py) checks all mixtures and the CSV with
+integer arithmetic, reconstructs the [sparse prices](second_cuts177.json)
+against 247,379 columns, and checks both sides of every first-score
+case. The 332 tests have minimum scaled gap 179,785. The search used
+linear programming to propose columns and weights. Neither the replay
+nor Lean uses the optimizer to justify a conclusion.
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

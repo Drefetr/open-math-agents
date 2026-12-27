@@ -141,6 +141,16 @@ Z_GROUPS = [
     [f"ZBlock{k:02d}_177" for k in range(1, 32)],
     ["ZEnds177"], ["Z177"],
 ]
+SECOND_GROUPS = [
+    ["SecondProfile177", "SecondPlans", "SecondVector"],
+    ["SecondInterval", "SecondTrial", "SecondBand", "SecondPrices"],
+    ["SecondFee", "SecondDual", "SecondGenerator", "SecondBridge"],
+    ["SecondScreen", *[f"SecondSigned{k}" for k in range(3)]],
+    ["SecondQuotes", *[f"SecondColumns{k:02d}" for k in range(11)]],
+    ["SecondGrid177", "SecondExclusions"],
+    [f"SecondBlock{k:02d}_177" for k in range(1, 62)],
+    ["SecondEnds177"], ["Second177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -149,7 +159,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -583,6 +593,29 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Second177": {"secondCandidate177", "secondWitness177", "secondMinimum177", "secondTable177", "secondClassification177",
+                  "secondBand177", "secondObstruction177", "secondCell177", "secondCheck177", "secondNotCovered177", "secondCovered178"},
+    "SecondBand": {"le", "split"},
+    "SecondBridge": {"columns_sum", "terminal", "select_graph"},
+    "SecondDual": {"paid", "obstructionByTwo", "secondObstruction"},
+    "SecondEnds177": {"secondEnds177"},
+    "SecondExclusions": {"allQuotes", "forcedGap", "impossible"},
+    "SecondFee": {"chargedRow", "fundedTerm", "pricedBound"},
+    "SecondGenerator": {"mem_states", "sound", "checkCell_sound"},
+    "SecondGrid177": {"secondGrid177", "secondSize177", "secondLookup177", "endFor177"},
+    "SecondInterval": {"appendUnit", "add", "common"},
+    "SecondPlans": {"checkStay"},
+    "SecondPrices": {"inherit_cell"},
+    "SecondProfile177": {"certify"},
+    "SecondQuotes": {"tests"},
+    "SecondScreen": {"reuse", "upper", "test_sound", "screen_sound"},
+    "SecondTrial": {"ordered_record"},
+    "SecondVector": {"pre_bound"},
+    **{f"SecondColumns{k:02d}": {f"checked{k}"} for k in range(11)},
+    **{f"SecondSigned{k}": {f"signed{4*k}"} for k in range(3)},
+    **{f"SecondBlock{k:02d}_177": {f"second{side}{i}" for i in (2*k-1, 2*k) if i != 10
+                                    for side in (["Top"] if i in (28, 50) else ["Top", "Zero"])}
+       for k in range(1, 62)},
     "Z177": {"zEnds177", "zWitness177", "zConcentration177", "zMinimum177", "zSpectrum177", "zTable177",
              "zObstruction177", "zCell177", "zCheck177", "zNotCovered177", "zCovered178"},
     "ZDual": {"zPaid", "zFunding", "zObstruction"},
@@ -816,6 +849,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_maximum177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_spectrum177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_z177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_second177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -905,7 +939,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

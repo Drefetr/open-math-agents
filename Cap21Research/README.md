@@ -12,6 +12,25 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Ordered second deletion at 177
+
+Requiring two whole, ordered preliminary deletions leaves **2,266 of
+2,271 branch/X pairs** at (94, 35, −20). The five exclusions hold over
+the full host domain in both incidence modes. The branch with H = Z = 0
+and layer counts (10, 10) loses its only X. Four other branches lose
+just their former maximum. Every surviving pair still works at the
+smallest Z allowed by its flag.
+
+[Second177.lean](lean/Second177.lean) proves the exact classification
+and the remaining obstruction to the strengthened price checker.
+The [table](second177.csv) includes all five exclusions and references
+the endpoint proofs for every surviving pair. A single split on the
+number of preliminary deletions above a score threshold gives the
+same classification after projection to branch and X.
+The [derivation and replay](Refinements.md#ordered-second-deletion-at-177)
+explain the score threshold and the distinction between a profile and
+a graph. The proved graph threshold remains 178.
+
 ## Integral high-excess deletion counts at 177
 
 Requiring an integer count Z of deletions with excess at least 12
@@ -708,7 +727,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-949 modules, their kernel replays and 2,333 axiom reports. The permitted axioms
+1,041 modules, their kernel replays and 2,633 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -751,6 +770,7 @@ Run `python3 -B link177.py` for the independent census of links.
 Run `python3 -B search_maximum177.py` for the exact maxima replay.
 Run `python3 -B search_spectrum177.py` for every intermediate assignment.
 Run `python3 -B search_z177.py` for the integral Z witnesses and their first deletion types.
+Run `python3 -B search_second177.py` for both ordered units and all five full-domain exclusions.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

@@ -1,18 +1,18 @@
-Cap 21, exact integral high-excess counts on 2271 branch/X pairs at 177 and coverage at 178 and 179
+Cap 21, ordered second deletion on 2271 branch/X pairs at 177 and coverage at 178 and 179
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lean134, AdaptiveClosure and the cap-20 core from dd8cf0dbcdf33ab13e32cfc9303638d144c039ed
 Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-663 modules in lean/ and 285 generated modules and one staged WitnessOrder module
-949 compilations and 949 leanchecker replays passed
-Compiled and replayed 40 new modules, the generalised interpolation module and its dependent spectrum theorem.
+755 modules in lean/ and 285 generated modules and one staged WitnessOrder module
+1041 compilations and 1041 leanchecker replays passed
+Compiled and replayed 92 new modules, including 240 witness certificates and the full-domain signed column checks.
 Prior replays of WitnessOrder.FourMasks, FourTens, SharpDensity, SmallDensity, Recipients, ClientFive, Density, Local, Drop, Survival, Response, Payers and Bridge outside the cap-21 count.
-Retained 907 unchanged module checks from 27bdff6d7afb87d057f181ac24ffb465cd0a2577.
+Retained 949 unchanged module checks from 0c9900da883b1d4611322518b1d6bc86d662a897.
 Repeated the kernel replays of Compute147, Endpoint147, Endpoint162, Endpoint179 and Endpoint178.
-2333 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
-Lean proves both incidence modes have exactly [0, maxCrossing] for each retained branch. Minimum integral Z is zero on 1100 pairs and one on 1171.
+2633 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+Both incidence modes retain 2266 pairs on 121 branches and exclude five pairs. The least integral Z is unchanged wherever feasible.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -171,6 +171,10 @@ Attaining H+A counts [(37, 11), (38, 98), (39, 13)]
 Full-domain upper bounds 53 prices, 3930 first-score cases, minimum scaled gap 41634
 177 integral X spectra, 122 intervals, 26 new zero assignments, 2,271 branch/count pairs replayed without gaps
 177 exact Z, all 2,271 branch/X pairs retained, minimum Z = 0 for 1,100 and 1 for 1,171. Checked 122 replacement endpoints.
+177 second deletion, prior assignments failing after reservation 1882
+Checked 240 endpoints, 2266 attainable pairs on 121 branches
+Candidate counts [135744  23387   5253  82995]
+Full-domain exclusions 5 pairs, 17 prices, 332 score cases, minimum scaled gap 179785
 Verified all three orders, comparison tables and all generated files.
 
 lean/Comparison21.lean
@@ -4404,3 +4408,487 @@ lean/Z177.lean
 'Erdos151.Cap21.Paired.zNotCovered177' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Paired.zCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Z177
+lean/SecondProfile177.lean
+'Erdos151.Cap21.Limit.StepTwo.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondProfile177
+lean/SecondPlans.lean
+'Erdos151.Cap21.Limit.StepTwo.checkStay' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondPlans
+lean/SecondVector.lean
+'Erdos151.Cap21.Limit.StepTwo.pre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondVector
+lean/SecondInterval.lean
+'Erdos151.Cap21.Limit.StepTwo.appendUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.Family.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondInterval
+lean/SecondTrial.lean
+'Erdos151.Adaptive.Trial.ordered_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondTrial
+lean/SecondBand.lean
+'Erdos151.Cap21.Limit.LiveCell.firstUnit.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.secondUnit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBand
+lean/SecondPrices.lean
+'Erdos151.PriceCheck.Paired.Live.Second.inherit_cell' depends on axioms: [propext, Quot.sound]
+replaying SecondPrices
+lean/SecondFee.lean
+'Erdos151.Cap21.Limit.StepTwo.chargedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.fundedTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.pricedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondFee
+lean/SecondDual.lean
+'Erdos151.Cap21.Limit.LiveCell.secondUnit.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.obstructionByTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.secondObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondDual
+lean/SecondGenerator.lean
+'Erdos151.PriceCheck.Paired.Live.Second.mem_states' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Second.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Second.checkCell_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondGenerator
+lean/SecondBridge.lean
+'Erdos151.PriceCheck.Paired.Live.Second.columns_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Second.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Second.select_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBridge
+lean/SecondScreen.lean
+'Erdos151.Cap21.Limit.StepTwo.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.Quote.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.test_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.screen_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondScreen
+lean/SecondSigned0.lean
+'Erdos151.Cap21.Limit.StepTwo.signed0' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondSigned0
+lean/SecondSigned1.lean
+'Erdos151.Cap21.Limit.StepTwo.signed4' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondSigned1
+lean/SecondSigned2.lean
+'Erdos151.Cap21.Limit.StepTwo.signed8' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondSigned2
+lean/SecondQuotes.lean
+'Erdos151.Cap21.Limit.StepTwo.tests' depends on axioms: [propext]
+replaying SecondQuotes
+lean/SecondColumns00.lean
+'Erdos151.Cap21.Limit.StepTwo.checked0' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns00
+lean/SecondColumns01.lean
+'Erdos151.Cap21.Limit.StepTwo.checked1' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns01
+lean/SecondColumns02.lean
+'Erdos151.Cap21.Limit.StepTwo.checked2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns02
+lean/SecondColumns03.lean
+'Erdos151.Cap21.Limit.StepTwo.checked3' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns03
+lean/SecondColumns04.lean
+'Erdos151.Cap21.Limit.StepTwo.checked4' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns04
+lean/SecondColumns05.lean
+'Erdos151.Cap21.Limit.StepTwo.checked5' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns05
+lean/SecondColumns06.lean
+'Erdos151.Cap21.Limit.StepTwo.checked6' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns06
+lean/SecondColumns07.lean
+'Erdos151.Cap21.Limit.StepTwo.checked7' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns07
+lean/SecondColumns08.lean
+'Erdos151.Cap21.Limit.StepTwo.checked8' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns08
+lean/SecondColumns09.lean
+'Erdos151.Cap21.Limit.StepTwo.checked9' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns09
+lean/SecondColumns10.lean
+'Erdos151.Cap21.Limit.StepTwo.checked10' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondColumns10
+lean/SecondGrid177.lean
+'Erdos151.Cap21.Paired.secondGrid177' depends on axioms: [propext, Quot.sound]
+'Erdos151.Cap21.Paired.secondSize177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondLookup177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.endFor177' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondGrid177
+lean/SecondExclusions.lean
+'Erdos151.Cap21.Limit.StepTwo.allQuotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.forcedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondExclusions
+lean/SecondBlock01_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock01_177
+lean/SecondBlock02_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero4' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock02_177
+lean/SecondBlock03_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero6' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock03_177
+lean/SecondBlock04_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero8' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock04_177
+lean/SecondBlock05_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero9' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock05_177
+lean/SecondBlock06_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero12' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock06_177
+lean/SecondBlock07_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero14' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock07_177
+lean/SecondBlock08_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero16' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock08_177
+lean/SecondBlock09_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero18' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock09_177
+lean/SecondBlock10_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero20' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock10_177
+lean/SecondBlock11_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero22' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock11_177
+lean/SecondBlock12_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero24' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock12_177
+lean/SecondBlock13_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero26' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock13_177
+lean/SecondBlock14_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop28' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock14_177
+lean/SecondBlock15_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero30' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock15_177
+lean/SecondBlock16_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock16_177
+lean/SecondBlock17_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero34' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock17_177
+lean/SecondBlock18_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero36' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock18_177
+lean/SecondBlock19_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero38' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock19_177
+lean/SecondBlock20_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero40' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock20_177
+lean/SecondBlock21_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero42' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock21_177
+lean/SecondBlock22_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero44' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock22_177
+lean/SecondBlock23_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero46' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock23_177
+lean/SecondBlock24_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero48' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock24_177
+lean/SecondBlock25_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop50' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock25_177
+lean/SecondBlock26_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero52' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock26_177
+lean/SecondBlock27_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero54' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock27_177
+lean/SecondBlock28_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero56' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock28_177
+lean/SecondBlock29_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero58' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock29_177
+lean/SecondBlock30_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero60' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock30_177
+lean/SecondBlock31_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero62' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock31_177
+lean/SecondBlock32_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero64' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock32_177
+lean/SecondBlock33_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero66' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock33_177
+lean/SecondBlock34_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero68' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock34_177
+lean/SecondBlock35_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero70' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock35_177
+lean/SecondBlock36_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero72' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock36_177
+lean/SecondBlock37_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero74' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock37_177
+lean/SecondBlock38_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero76' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock38_177
+lean/SecondBlock39_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero78' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock39_177
+lean/SecondBlock40_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero80' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock40_177
+lean/SecondBlock41_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero82' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock41_177
+lean/SecondBlock42_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero84' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock42_177
+lean/SecondBlock43_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero86' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock43_177
+lean/SecondBlock44_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero88' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock44_177
+lean/SecondBlock45_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero90' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock45_177
+lean/SecondBlock46_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero92' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock46_177
+lean/SecondBlock47_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero94' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock47_177
+lean/SecondBlock48_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero96' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock48_177
+lean/SecondBlock49_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero98' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock49_177
+lean/SecondBlock50_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero100' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock50_177
+lean/SecondBlock51_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero102' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock51_177
+lean/SecondBlock52_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero104' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock52_177
+lean/SecondBlock53_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero106' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock53_177
+lean/SecondBlock54_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero108' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock54_177
+lean/SecondBlock55_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero110' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock55_177
+lean/SecondBlock56_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero112' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock56_177
+lean/SecondBlock57_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero114' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock57_177
+lean/SecondBlock58_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero116' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock58_177
+lean/SecondBlock59_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero118' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock59_177
+lean/SecondBlock60_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero120' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock60_177
+lean/SecondBlock61_177.lean
+'Erdos151.Cap21.Limit.StepTwo.secondTop121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondTop122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.StepTwo.secondZero122' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondBlock61_177
+lean/SecondEnds177.lean
+'Erdos151.Cap21.Paired.secondEnds177' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SecondEnds177
+lean/Second177.lean
+'Erdos151.Cap21.Paired.secondCandidate177' depends on axioms: [propext, Quot.sound]
+'Erdos151.Cap21.Paired.secondWitness177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondMinimum177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondTable177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondClassification177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondBand177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondObstruction177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondCell177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondCheck177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondNotCovered177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.secondCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Second177
