@@ -49,20 +49,30 @@ theorem highCoordinates177 :
     tally ExcessHigh177Hosts ExcessHigh177Entries (fun _ _ u => u.onSet) = 76 := by
   decide +kernel
 
-theorem payLines177 (a : Offer) (r : Rule) (ps : List ExcessLine)
-    (old : profilePaid 177 4 ExcessHigh177Hosts ExcessHigh177Entries a r)
+theorem payLinesAtHigh {L : Profile} {U : Entries}
+    (energy : tally L U (fun _ _ u => u.extra) + lastExtra L = 120)
+    (count : tally L U (fun _ _ u => u.onSet) = 76)
+    (a : Offer) (r : Rule) (ps : List ExcessLine)
+    (old : profilePaid 177 4 L U a r)
     (admitHigh : ∀ p ∈ ps, p.c ≤ 30*p.a) :
-    profilePaid 177 4 ExcessHigh177Hosts ExcessHigh177Entries a (addLines r ps) := by
+    profilePaid 177 4 L U a (addLines r ps) := by
   induction ps generalizing r with
   | nil => exact old
   | cons p ps ih =>
     apply ih (p.cut.extend r p.rate) _ (fun q h => admitHigh q (List.mem_cons_of_mem _ h))
     apply extend_profile p.cut p.rate old
-    rw [line_total,highCoordinates177.1,highCoordinates177.2]
+    rw [line_total,energy,count]
     have := admitHigh p (by simp)
     simp only [ExcessLine.cut]
     omega
 
+theorem payLines177 (a : Offer) (r : Rule) (ps : List ExcessLine)
+    (old : profilePaid 177 4 ExcessHigh177Hosts ExcessHigh177Entries a r)
+    (admitHigh : ∀ p ∈ ps, p.c ≤ 30*p.a) :
+    profilePaid 177 4 ExcessHigh177Hosts ExcessHigh177Entries a (addLines r ps) :=
+  payLinesAtHigh highCoordinates177.1 highCoordinates177.2 a r ps old admitHigh
+
+#print axioms payLinesAtHigh
 #print axioms highCoordinates177
 #print axioms payLines177
 end Erdos151.Cap21.Limit.LiveCell

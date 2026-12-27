@@ -1332,6 +1332,130 @@ do
 done
 ```
 
+## Components of degree-eight survivors
+
+Work before the last deletion. Let S be the initially active vertices
+that survive **after** it. Let U consist of the vertices in S with
+initial active marked degree q = 8 that are no longer live **before**
+the last deletion. Write g for marked degree into S. Put F = Σ_U (8 − g)
+and let B bound the number of marked edges from U to S ∖ U. Let δ be
+the total missed marked contacts, so slack₂ = 2δ. For a deletion with
+live marked degree 8 + e, count max(0, 8 + e − M) towards O, including
+the last deletion.
+
+For any witness order floor L + 1 and integer 0 ≤ M ≤ L,
+[component_bound](lean/ComponentBound.lean) proves
+
+    LF ≤ M|U| + M(L − M)B + (L + M(L − M))δ + LO.
+
+There is no peak restriction. With the intrinsic order floor 20 and
+M = 14, `component14` gives
+
+    19F ≤ 14|U| + 70B + 89δ + 19O.
+
+### Why components pay for the cut
+
+[ComponentLayers.lean](lean/ComponentLayers.lean) groups vertices by
+the deletion that extinguishes them. A live vertex of U must have all
+eight initial active marked neighbours live, by the minimum witness
+degree. Each layer is therefore a union of whole components in U.
+The layers partition U by telescoping. Every paid contact from the
+selected vertex x into U reaches its layer, since removing x breaks
+the degree-eight condition there. The remaining contacts into U are
+missed and their sum is at most δ.
+
+Write K for one layer, α for its contacts with x, b for its boundary
+in S ∖ U, d for its contacts with other deleted vertices and o for
+the overflow at x. Then α ≤ |K| and α ≤ M + o. If b + d = 0, a
+nonempty K has at least L vertices. Indeed, an initial minimal witness
+through K can only exit via x. If it also met the far side, colour
+the two proper restrictions to K ∪ {x} and the complement of K
+separately. They have no common edge and every triangle lies in one
+piece. [ComponentExit.lean](lean/ComponentExit.lean) combines their
+colourings, contradicting minimality.
+
+Thus Lα ≤ M|K| + Lo on clean layers. Otherwise weight α ≤ |K| by M
+and α ≤ M + o by L − M. Since b + d ≥ 1, this gives
+
+    Lα ≤ M|K| + M(L − M)(b + d) + Lo.
+
+[ComponentCharge.lean](lean/ComponentCharge.lean) charges overflow
+only once per deletion even when several components disappear together.
+Summing and adding at most Lδ for the missed contacts proves the claim.
+
+### Prices on the original rows
+
+[ComponentTrial.lean](lean/ComponentTrial.lean) recovers g from each
+attached degree pair and its bare loss. Use zero boundary contribution
+on U. Outside U use g for a nonlive survivor and g + J − 8 − e for a
+live one. The latter subtracts its marked contacts with the other live
+survivors. This bounds B without adding a component label.
+
+[HostRule.lean](lean/HostRule.lean) permits rewards on the host, pair
+sum and live label, plus separate early and last deletion terms.
+[ComponentPrices.lean](lean/ComponentPrices.lean) accepts a finite list
+of independently priced thresholds M = 0,…,19. Write c = M(19 − M).
+At unit rate, add twice the survivor contribution
+M·1_U + c·boundary − 19·1_U·(8 − g), and 38 times the overflow per
+deletion. Reserve 19 + c units of the paid price for slack₂. Only the
+remaining price funds the seven-neighbour penalty. The graph
+[terminal estimate](lean/ComponentTerminal.lean) and the
+[weighted profile proof](lean/ComponentDual.lean) use the same split.
+The [generator](lean/ComponentGenerator.lean) checks the total reserve
+and maximises over all admissible labels, including interior values of B
+in the deletion rows (there B denotes remaining bare degree).
+
+### The full cell at order 177
+
+The following are numerator units with denominator four. The two
+sides use M = 14 and the boundary upper bound. Lean checks the
+[five exclusions](lean/ComponentProfiles.lean) and the
+[three replacements](lean/Component177.lean) at (94, 35, −20).
+
+| Profile | 19F | RHS | Result |
+| --- | ---: | ---: | --- |
+| Excess177 | 2869 | 2838 | Fails |
+| ExcessSix177 | 2926 | 2184 | Fails |
+| ExcessSlack177 | 2945 | 2749 | Fails |
+| ExcessNext177 | 2888 | 2408 | Fails |
+| ExcessHigh177 | 2926 | 2184 | Fails |
+| Component177 | 2888 | 3122 | Passes |
+| ComponentSix177 | 2907 | 3701 | Passes |
+| ComponentHigh177 | 2926 | 3314 | Passes |
+
+All three replacements satisfy the sharp incidence and excess tests
+and all 20 component inequalities simultaneously. Their minimum
+surpluses over M are respectively 19, 19 and 38 at M = 19. The
+first profile has zero missed contacts. The other two have integral
+live multiplicities, a single last host, and fractional weights
+elsewhere. Their live degree counts (eights, nines, tens) are
+(4, 10, 6) and (1, 8, 11). Their respective (N, E) are (20, 22)
+and (20, 30). In both of these profiles every member of U has g = 7.
+The first profile instead has 152 numerator units at g = 7 and one at g = 8.
+
+[ComponentObstruction177.lean](lean/ComponentObstruction177.lean)
+proves failure for **every** fitted offer and rejection of every
+generated direction at this cell. The high profile also defeats any
+finite list of extra linear prices on N and E whose inequalities hold
+at (20, 30). Empty component lists lift the order-178 cover unchanged.
+These assignments certify a limitation of the arithmetic model.
+Graph realisability and the graph theorem at 177 remain open here.
+
+Run `python3 -B live177.py` from this directory for a solver-free
+replay of the archived Lean rows. The optional proposal commands use
+a shortlist. The obstruction proof quantifies over the full checker
+domain independently of this shortlist.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_live177.py --component14 --seconds 480 component14.json
+python3 -B search_live177.py --components --seconds 480 components.json
+for pattern in six high
+do
+  python3 -B search_live177.py --components-fixed "$pattern" --seconds 480 "component-$pattern.json"
+done
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

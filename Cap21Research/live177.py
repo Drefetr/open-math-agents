@@ -1,5 +1,6 @@
 """Solver-free replay of terminal-live labels at the order-177 obstruction cell."""
 import re
+from fractions import Fraction
 
 from paired177 import CELL, ROOT, attach, check, read, tag_list
 
@@ -238,6 +239,69 @@ def excess_profiles():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
+def component_counts(rows, threshold=14):
+    """Return (|U|, F, B bound, slack2, O) and the exact two sides."""
+    assert 0 <= threshold <= 19
+    slack2 = verify(rows)[2][0]
+    size = lost = boundary = overflow = 0
+    for count, role, (m, b, _, q, e, _, i, j), (loss, on, link, extra) in rows:
+        if role in ("pre", "last"):
+            overflow += count*max(0, 8+e-threshold)
+        elif role == "stay":
+            g = i+j-(m-q)-2*(b-loss)
+            if q == 8 and not on:
+                size += count
+                lost += count*(8-g)
+            else:
+                boundary += count*(g+link-8*on-extra)
+    coeff = threshold*(19-threshold)
+    rhs = threshold*size + coeff*boundary + (19+coeff)*Fraction(slack2, 2) + 19*overflow
+    return (size, lost, boundary, slack2, overflow), 19*lost, rhs
+
+
+def component_profiles():
+    for name, lhs, rhs in [
+        ("Excess177", 2869, 2838),
+        ("ExcessSix177", 2926, 2184),
+        ("ExcessSlack177", 2945, 2749),
+        ("ExcessNext177", 2888, 2408),
+        ("ExcessHigh177", 2926, 2184),
+    ]:
+        counts, left, right = component_counts(archived("Excess177", name))
+        assert (left, right) == (lhs, rhs) and lhs > rhs
+        print(f"Components at M=14, {name} fails with {left} > {right}.")
+    for name, expected, deg, adj, report, scores, totals, bounds, margin in [
+        ("Component177", ([8504, 8486], [50, 6], (0, 15, 0, 30, 15), (1293, 1293),
+         (15, 0, 77, 32, 88, 0)), [13, 48, 20], [6, 10, 16], (81, 88, 0, 16, 257, 93),
+         (168, 265, 1560, 242), (153, 152, 14, 0, 0), (2888, 3122), 19),
+        ("ComponentSix177", ([8496, 8508], [312, 160], (2, 2, 0, 4, 2), (1298, 1299),
+         (2, 0, 76, 32, 88, 0)), [16, 40, 24], [4, 8, 20], (80, 88, 0, 20, 256, 96),
+         (172, 272, 1592, 240), (153, 153, 21, 2, 0), (2907, 3701), 19),
+        ("ComponentHigh177", ([8498, 8498], [28, 250], (4, 2, 0, 4, 2), (1284, 1286),
+         (2, 0, 76, 32, 120, 0)), [4, 32, 44], [0, 8, 24], (80, 120, 0, 24, 320, 100),
+         (196, 316, 1864, 272), (154, 154, 14, 4, 0), (2926, 3314), 38),
+    ]:
+        rows = archived("Component177", name)
+        assert verify(rows) == expected
+        assert intrinsic_counts(rows) == (deg, adj, report)
+        assert report[4] >= 60*DEN and report[5] >= 23*DEN
+        assert (client_counts(rows)[0], link_score(rows), incidence_score(rows),
+                excess_score(rows)) == scores
+        assert all(a >= b*DEN for a, b in zip(scores, (41, 65, 386, 60)))
+        if name != "Component177":
+            assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+            assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+        remaining = [i+j-(m-q)-2*(b-loss)
+                     for n, role, (m, b, _, q, _, _, i, j), (loss, on, _, _) in rows
+                     if role == "stay" and q == 8 and not on for _ in range(n)]
+        assert sorted(remaining) == [7]*totals[1] + [8]*(totals[0]-totals[1])
+        assert component_counts(rows) == (totals, *bounds)
+        checks = [component_counts(rows, m) for m in range(20)]
+        assert min((b-a, m) for m, (_, a, b) in enumerate(checks)) == (margin, 19)
+        print(f"{name}, M=14 totals {totals}, {bounds[0]} ≤ {bounds[1]}, "
+              f"minimum surplus {margin} at M=19 over M=0..19, denominator {DEN}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -270,3 +334,4 @@ if __name__ == "__main__":
     links()
     incidences()
     excess_profiles()
+    component_profiles()

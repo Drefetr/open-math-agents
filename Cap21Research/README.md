@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Component prices at 177
+
+For initially active degree-eight survivors that have ceased to be
+live, [the component bound](lean/ComponentBound.lean) relates marked
+contacts lost to deletions to the size and boundary of that set,
+missed contacts and deletion overflow. It works at every peak.
+The [new prices](lean/ComponentPrices.lean) use the original survivor
+host and attached degree pair, and account for overflow at every deletion.
+
+At **(94, 35, −20)**, threshold 14 [excludes all five previous
+profiles](lean/ComponentProfiles.lean). Three [denominator-four
+replacements](lean/Component177.lean) satisfy every threshold from
+0 through 19 together. Two have integral live weights, with 20 live
+vertices and excess 22 or 30. Other host weights remain fractional.
+
+[The obstruction theorem](lean/ComponentObstruction177.lean) rules out
+every fitted offer at that cell even with a finite combination of
+component prices. It preserves the cover at 178. See the
+[proof, row totals and replay](Refinements.md#components-of-degree-eight-survivors).
+
 ## A higher excess floor at 177
 
 For translated peak H ≤ 6, let N be the number of live vertices just
@@ -400,7 +420,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-401 modules, their kernel replays and 841 axiom reports. The permitted axioms
+414 modules, their kernel replays and 881 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

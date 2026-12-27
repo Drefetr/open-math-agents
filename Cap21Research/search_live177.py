@@ -9,8 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import (CELL, DEN, HEIGHT, client_counts, excess_score, incidence_score,
-                     intrinsic_counts, link_score, verify)
+from live177 import (CELL, DEN, HEIGHT, client_counts, component_counts, excess_score,
+                     incidence_score, intrinsic_counts, link_score, verify)
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
@@ -52,8 +52,8 @@ def candidates(g):
 
 
 def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
-           incidence=0, excess=False, pattern=None):
-    if excess or pattern:
+           incidence=0, excess=False, pattern=None, thresholds=()):
+    if excess or pattern or thresholds:
         excess = True
         incidence = 386
         fixed = pattern is not None
@@ -72,6 +72,10 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
     side = g.deficiency[k, data[:, 6:]] * ((roles == 0) | (roles == 3))[:, None]
     # The shortlist has already subtracted twice the exterior marked count.
     w = left+right-m+q-2*(b-loss)
+    # Each component bound uses the original slack, before paying for
+    # seven-neighbour deficits. Both inequalities must hold on the same rows.
+    slack2 = mat[:, g.index["paid"]].copy()
+    assert g.rhs[ci, g.index["paid"]] == 0
     mat[:, g.index["paid"]] -= 2*np.maximum(0, 7-w)*(roles == 0)
     mat[:, g.index["bare"]] -= loss
     contacts = (8+e)*(roles == 2)-link
@@ -93,6 +97,15 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         if excess:
             bounds.append(60)
             columns.append(energy+2*live)
+        if thresholds:
+            light = (q == 8) & (roles == 0) & (live == 0)
+            lost = light*(8-w)
+            boundary = ((roles == 0) & ~light)*(w+link-8*live-extra)
+            for t in thresholds:
+                coeff = t*(19-t)
+                overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
+                bounds.append(0)
+                columns.append(2*(t*light+coeff*boundary+19*overflow-19*lost) + (19+coeff)*slack2)
         if fixed:
             # Proposal only. Fix the live histogram and last contacts.
             if pattern:
@@ -153,6 +166,10 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         score = excess_score(result)
         assert score >= 60*DEN
         print("Excess bound", score, "of", 60*DEN)
+    for t in thresholds:
+        _, lhs, rhs = component_counts(result, t)
+        assert lhs <= rhs
+        print(f"Component M={t}, {lhs} ≤ {rhs}")
     return result
 
 
@@ -163,6 +180,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--component14", action="store_true", help="add the M=14 component cut")
+    mode.add_argument("--components", action="store_true", help="add all component cuts")
+    mode.add_argument("--components-fixed", choices=EXCESS_PATTERNS,
+                      help="add all component cuts and require an integral live pattern")
     mode.add_argument("--excess", action="store_true", help="add target 60 to all earlier bounds")
     mode.add_argument("--excess-fixed", choices=EXCESS_PATTERNS,
                       help="also require a fixed live pattern with integral label weights")
@@ -182,7 +203,15 @@ if __name__ == "__main__":
                       help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
     target = 386 if args.incidence_sharp or args.incidence_fixed else 384 if args.incidence else 0
+    thresholds = (14,) if args.component14 else ()
+    if args.components or args.components_fixed:
+        # M=0 adds no restriction. Check it exactly on the returned profile.
+        thresholds = range(1, 20)
     result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link,
-                    args.link_fixed or args.incidence_fixed, target, args.excess, args.excess_fixed)
+                    args.link_fixed or args.incidence_fixed, target, args.excess,
+                    args.excess_fixed or args.components_fixed, thresholds)
+    if args.components or args.components_fixed:
+        _, lhs, rhs = component_counts(result, 0)
+        assert lhs <= rhs
     with args.output.open("x") as out:
         json.dump(result, out)
