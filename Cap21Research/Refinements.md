@@ -1148,6 +1148,91 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --link-fix
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --link --seconds 300 /tmp/link-slack177.json
 ```
 
+## Incidences into the tens
+
+### Counting the available incidences
+
+Take a minimal witness Q of maximum degree ten, order t ≥ 20 and at
+most 105 edges. Write A₈, A₉ and T for its degree counts, X for its
+total excess and I for the number of edges joining two tens.
+[TenIncidence.lean](lean/TenIncidence.lean) uses `responds67` to supply
+the outcomes for [`nine_tens`](../WitnessOrder/TightCuts.lean) and
+`eight_survives` to supply survival for `four_tens`. Neither use
+requires an envelope. Counting the ten endpoints gives
+
+    4A₈ + 3A₉ + 2I ≤ 10T
+    4t + 2I ≤ X + 12T.
+
+The second line uses X = A₉ + 2T. The first floor is therefore 80.
+
+For the improvement, [EightPair.lean](lean/EightPair.lean) labels a
+degree-eight link by one of the seven certified matrices. It marks
+every position occupied by a ten. If those positions are independent,
+there are ten possible masks of size at least four across the seven
+links. At each omitted position the remaining link must admit a
+nonempty subset whose members have at most one exit for a ten and
+zero otherwise. This permits every unmarked position the budget of
+a nine. The kernel finds zero masks meeting all eight omission tests.
+Thus an eight forces I ≥ 1. If there is no eight, then X = t + T
+and 3t ≤ 13T forces T ≥ 5. Both cases give X + 12T ≥ 82.
+
+### From a witness to the live graph
+
+Take H ≤ 6 and count the last vertex in N, E and T₁₀. For N ≤ 23,
+[LiveIncidence.lean](lean/LiveIncidence.lean) transfers the excess
+and injects the witness tens into the live tens. A witness ten cannot
+gain a marked neighbour under the live degree cap. If the witness
+has more than 105 edges, E ≥ 212 − 8N ≥ 28 and the histogram gives
+T₁₀ ≥ E − N ≥ 5. Thus [`sharp_small`](lean/SharpIncidence.lean)
+proves E + 12T₁₀ ≥ 82 throughout this range. For N ≥ 24 the
+[existing density bounds](lean/LiveDensity.lean) suffice, giving
+
+    E + 12T₁₀ + 16(N − 20) ≥ 82.
+
+[IncidencePrices.lean](lean/IncidencePrices.lean) pays each survivor
+`e + 12V[e=2] + 16V` and the last vertex `Z + 12[Z=2]`. Since the
+survivor count is N − 1, the target is 82 + 16·19 = 386, or 384
+for the original bound. [IncidenceTerminal.lean](lean/IncidenceTerminal.lean)
+proves the payment on the same graph record as the earlier prices.
+The choice of bound is a price parameter. No test on N is needed.
+
+### Profiles at (94, 35, −20)
+
+[Incidence177.lean](lean/Incidence177.lean) checks the assignments
+at denominator four. All entries below are numerator units. The two
+price thresholds are 1,536 and 1,544.
+
+| Profile | N | E | T₁₀ | E + 12T₁₀ | Price score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Link177 | 80 | 80 | 16 | 272 | 1,488 |
+| LinkSlack177 | 80 | 81 | 17 | 285 | 1,501 |
+| Incidence177 | 80 | 80 | 20 | 320 | 1,536 |
+| IncidenceSlack177 | 81 | 80 | 21 | 332 | 1,564 |
+| IncidenceSix177 | 80 | 80 | 24 | 368 | 1,584 |
+
+In ordinary units, IncidenceSix177 has degree counts (6, 8, 6) and
+last contacts (2, 1, 5), with a single last host of marked degree 18.
+Every live label has integral multiplicity. The two terminal comparison
+surpluses are 62 and 144 in numerator units. Some other host weights
+still include fractions. The search used a shortlist
+only to find assignments. [`incidenceObstruction177`](lean/IncidenceObstruction177.lean)
+uses the six-ten assignment against arbitrary fitted prices and bounds.
+It implies rejection of every generated direction at this cell and
+failure of full coverage. Taking the incidence price to be zero lifts
+the order-178 cover. These results leave both graph realisability and
+the smallest denominator at 177 open.
+
+Run `python3 -B link177.py` and `python3 -B live177.py` for independent
+integer replays of the masks and archived assignments. The optional
+proposal searches use fresh paths and require SciPy with HiGHS.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_live177.py --incidence --seconds 400 /tmp/incidence177.json
+python3 -B search_live177.py --incidence-sharp --seconds 400 /tmp/incidence-sharp177.json
+python3 -B search_live177.py --incidence-fixed --seconds 400 /tmp/incidence-six177.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

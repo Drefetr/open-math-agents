@@ -35,6 +35,7 @@ LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 PairedRows P
 LiveDensity LiveTens IntrinsicPrices IntrinsicTerminal Intrinsic177
 EffectiveClients LiveClients ClientPrices ClientTerminal Client177
 LinkCensus FourTenLink LiveLink LinkPrices LinkTerminal Link177
+NineTens TenIncidence LiveIncidence EightPair SharpIncidence IncidencePrices IncidenceTerminal Incidence177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -42,7 +43,8 @@ BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
-    "LinkObstruction177"]
+    "LinkObstruction177", "IncidenceObstruction177"]
+HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
@@ -83,8 +85,21 @@ REPORTS = {
     "LinkTerminal": {"link_record", "strong_record", "terminal"},
     "Link177": {"rejectsClients177", "linkWitness177", "linkData177", "linkSlackWitness177",
                 "linkSlackData177", "integralLive177"},
-    "LinkObstruction177": {"linkObstruction", "linkObstruction177", "linkRejects177",
+    "LinkObstruction177": {"link_payment", "linkObstruction", "linkObstruction177", "linkRejects177",
                            "linkNotCovered177", "linkCovered178"},
+    "NineTens": {"nine_loss", "nine_tens"},
+    "TenIncidence": {"nine_tens", "incidence", "incidence_eighty"},
+    "LiveIncidence": {"small_incidence", "incidence_floor", "incidence_cut"},
+    "EightPair": {"independent_masks", "eight_pair"},
+    "SharpIncidence": {"incidence_eighty_two", "sharp_small", "sharp_incidence_cut"},
+    "IncidencePrices": {"lift", "sound"},
+    "IncidenceTerminal": {"incidence_record", "strong_record", "terminal"},
+    "Incidence177": {"rejectsLinks177", "incidenceWitness177", "incidenceData177",
+                     "rejectsIncidence177", "incidenceSlackWitness177", "incidenceSlackData177",
+                     "incidenceSixWitness177", "incidenceSixData177", "incidenceIntegralLive177",
+                     "incidenceBoth177"},
+    "IncidenceObstruction177": {"incidenceObstruction", "incidenceObstruction177",
+                                "incidenceRejects177", "incidenceNotCovered177", "incidenceCovered178"},
     "LiveObstruction177": {"liveObstruction177", "liveRejects177", "liveNotCovered177",
                            "liveCovered178"},
     "PairedDual": {"obstruction"},
@@ -166,6 +181,25 @@ def run(*cmd, cwd=ROOT):
 def inventory(directory):
     return "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n"
                    for f in sorted(directory.iterdir()) if f.is_file())
+
+
+def nine_tens_source():
+    """Stage the existing proofs against the reduced Lean134 import closure.
+
+    Nine.lean after nine_loss uses results outside that closure. Its prefix
+    only needs Drop. The proofs in TightCuts need that prefix.
+    """
+    src = ROOT.parent / "WitnessOrder"
+    nine = (src / "Nine.lean").read_text()
+    tight = (src / "TightCuts.lean").read_text()
+    prefix, _ = nine.split("theorem drop_all ")
+    _, cuts = tight.split("theorem fine_cut ")
+    if not prefix.startswith("import WitnessOrder.Ten\n") or "theorem nine_tens " not in cuts:
+        raise ValueError("Check the WitnessOrder source boundaries")
+    return (prefix.replace("import WitnessOrder.Ten", "import WitnessOrder.Drop", 1)
+            + "theorem fine_cut " + cuts
+            + "\n#print axioms Erdos151.GeneralLower.Order27.nine_loss"
+            + "\n#print axioms Erdos151.GeneralLower.Order27.nine_tens\n")
 
 
 def inputs():
@@ -267,12 +301,16 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     if replay:
         for module in ("FourMasks", "FourTens", "SharpDensity", "SmallDensity",
-                       "Recipients", "ClientFive", "Density", "Local", "Drop", "Survival"):
+                       "Recipients", "ClientFive", "Density", "Local", "Drop", "Survival", "Response"):
             print(replay_module("WitnessOrder." + module).strip(), flush=True)
+
+    (out / "NineTens.lean").write_text(nine_tens_source())
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name in PRIOR:
+        if name == "NineTens":
+            folder = out
+        elif name in PRIOR:
             folder = ROOT.parent / "Cap20Research/lean"
         src = name + ".lean"
         log = run("lean", "-j1", "-s131072", "-o", out / (name + ".olean"), src, cwd=folder)
@@ -290,7 +328,7 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [[m] for m in PAIR_CORE]
     groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
                ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"],
-               ["LinkObstruction177"]]
+               ["LinkObstruction177"], ["IncidenceObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

@@ -1,7 +1,7 @@
 import IntrinsicPrices
 
-/-! Both client and link bounds price the ten count, live count, last
-    excess and contacts to eights. Reuse one rule and one summation. -/
+/-! The client, link and incidence prices use the same rule for counting
+    tens, survivors, last excess, all excess and contacts to eights. -/
 namespace Erdos151.PriceCheck.Paired.Live
 open Erdos151.Cap19 (Bounds)
 
@@ -10,13 +10,15 @@ structure TenCut where
   count : ℤ
   excess : ℤ
   target : ℤ
+  energy : ℤ := 0
+  contacts : ℤ := 1
 
 def TenCut.row (c : TenCut) (u : Label) : ℤ :=
-  c.tens*(if u.extra = 2 then u.onSet else 0) + c.count*u.onSet -
-    (if u.extra = 0 then u.link else 0)
+  c.tens*(if u.extra = 2 then u.onSet else 0) + c.count*u.onSet + c.energy*u.extra -
+    c.contacts*(if u.extra = 0 then u.link else 0)
 
 def TenCut.last (c : TenCut) (e : ℤ) : ℤ :=
-  c.tens*(if e = 2 then 1 else 0) + c.excess*e
+  c.tens*(if e = 2 then 1 else 0) + c.energy*e + c.excess*e
 
 def TenCut.extend (c : TenCut) (r : Rule) (v : ℕ) : Rule where
   gain u := r.gain u + (v:ℤ)*c.row u
@@ -35,7 +37,7 @@ theorem TenCut.reward_add (c : TenCut) (r : Rule) (v : ℕ) (a : Offer) (x d u) 
 namespace Client
 
 /-- T₁₀ + 2V + 3Z - J₈ ≥ 41 where V counts survivors. -/
-def cut : TenCut := ⟨1,2,3,41⟩
+def cut : TenCut := { tens := 1, count := 2, excess := 3, target := 41 }
 def weight := cut.row
 def lastWeight := cut.last
 

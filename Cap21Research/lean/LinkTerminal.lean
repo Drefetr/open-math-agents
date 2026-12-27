@@ -22,7 +22,7 @@ theorem link_record {n C : ℕ} {H : SimpleGraph (Fin n)} {P : Finset (Fin n)} {
     65 ≤ (∑ y ∈ P.erase x ∩ activeSet H, cut.row (label H P x y)) + cut.last (extraAt H P x) := by
   rw [cut.record hz]
   have := link_cut h4 hz peak
-  simp only [cut]
+  simp only [cut,zero_mul,one_mul]
   omega
 
 theorem strong_record (w : Prices) (d : Offer)

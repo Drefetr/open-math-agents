@@ -20,10 +20,10 @@ theorem TenCut.record (c : TenCut) {n : ℕ} {H : SimpleGraph (Fin n)}
     {P : Finset (Fin n)} {x : Fin n} (hz : PaidDeletion.Live H P x) :
     (∑ y ∈ P.erase x ∩ activeSet H, c.row (label H P x y)) + c.last (extraAt H P x) =
       c.tens * (liveTens H P).card + c.count * ((liveSet H P).card - 1:ℤ) +
-        c.excess * extraAt H P x - (eights H P x).card := by
+        c.excess * extraAt H P x + c.energy * PaidDeletion.energy H P - c.contacts * (eights H P x).card := by
   let S := P.erase x ∩ activeSet H
-  let f y := c.tens*(if extraAt H P y = 2 then (1:ℤ) else 0) + c.count -
-    (if (markedGraph H).Adj x y ∧ extraAt H P y = 0 then 1 else 0)
+  let f y := c.tens*(if extraAt H P y = 2 then (1:ℤ) else 0) + c.count +
+    c.energy * extraAt H P y - c.contacts * (if (markedGraph H).Adj x y ∧ extraAt H P y = 0 then 1 else 0)
   have mem : x ∈ liveSet H P := mem_filter.mpr ⟨hz.mem,hz⟩
   have point (y) : c.row (label H P x y) = if y ∈ liveSet H P then f y else 0 := by
     by_cases live : y ∈ liveSet H P
@@ -35,8 +35,10 @@ theorem TenCut.record (c : TenCut) {n : ℕ} {H : SimpleGraph (Fin n)}
     exact ⟨fun h => ⟨h.1.1.1,h.2⟩,fun h =>
       ⟨⟨⟨h.1,(mem_filter.mp h.2).1⟩,(mem_inter.mp (live_in_active h.2)).2⟩,h.2⟩⟩
   have total : ∑ y ∈ liveSet H P, f y =
-      c.tens * (liveTens H P).card + ((liveSet H P).card:ℤ)*c.count - (eights H P x).card := by
+      c.tens * (liveTens H P).card + ((liveSet H P).card:ℤ)*c.count +
+        c.energy * PaidDeletion.energy H P - c.contacts * (eights H P x).card := by
     simp only [f,sum_sub_distrib,sum_add_distrib,← mul_sum,sum_boole,sum_const,nsmul_eq_mul,liveTens,eights]
+    simp only [energy_sum,extraAt]
   have final : c.last (extraAt H P x) + c.count = f x + c.excess*extraAt H P x := by
     simp [TenCut.last,f]
     ring
@@ -84,7 +86,7 @@ theorem client_record {n C : ℕ} {H : SimpleGraph (Fin n)} {P : Finset (Fin n)}
     41 ≤ (∑ y ∈ P.erase x ∩ activeSet H, cut.row (label H P x y)) + cut.last (extraAt H P x) := by
   rw [cut.record hz]
   have := clients_cut h4 hz peak
-  simp only [cut]
+  simp only [cut,zero_mul,one_mul]
   omega
 
 theorem strong_record (w : Prices) (d : Offer)

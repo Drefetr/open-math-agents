@@ -5,7 +5,7 @@ namespace Erdos151.PriceCheck.Paired.Live.Link
 open Erdos151.Cap19 (Bounds)
 
 /-- 2T₁₀ + 3V + 8Z - J₈ ≥ 65 where V counts survivors. -/
-def cut : TenCut := ⟨2,3,8,65⟩
+def cut : TenCut := { tens := 2, count := 3, excess := 8, target := 65 }
 
 structure Prices where
   base : Client.Prices

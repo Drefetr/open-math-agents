@@ -12,6 +12,34 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Incidences into the tens at 177
+
+For H ≤ 6, let N count all live vertices just before the last deletion,
+E their total excess over eight, and T₁₀ the number of live tens. Lean
+now proves both the [initial bound of 80](lean/LiveIncidence.lean) and
+the [sharper inequality](lean/SharpIncidence.lean)
+
+    E + 12T₁₀ + 16(N − 20) ≥ 82.
+
+The [incidence count](lean/TenIncidence.lean) uses four ten-neighbours
+at each eight and three at each nine in a small minimal witness.
+The [eight-link check](lean/EightPair.lean) forces two of the tens to
+be adjacent whenever an eight exists. Of ten independent masks across
+seven links, zero pass the omission test.
+
+At **(94, 35, −20)** the [two targets](lean/IncidencePrices.lean) are
+384 and 386. With denominator four, the two previous profiles score
+1,488 and 1,501. The [first replacement](lean/Incidence177.lean) meets
+1,536 exactly and fails 1,544. Two further assignments score 1,564
+and 1,584. The latter has six eights, eight nines and six tens, with
+integral multiplicities on every live label.
+
+[IncidenceObstruction177.lean](lean/IncidenceObstruction177.lean)
+excludes every fitted offer at this cell for either target and retains
+the order-178 cover. The assignments have fractional weights, so they
+leave graph realisability open. See the
+[derivation and replay](Refinements.md#incidences-into-the-tens).
+
 ## Four tens and adjacent eights at 177
 
 At a translated peak H ≤ 6, [LiveLink.lean](lean/LiveLink.lean) proves
@@ -346,7 +374,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-385 modules, their kernel replays and 769 axiom reports. The permitted axioms
+394 modules, their kernel replays and 803 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -369,9 +397,14 @@ lake env python3 -B "$extension/verify.py" --deps "$PWD/build" --jobs 2 --replay
 The script builds the AdaptiveClosure core and the eight required cap-20
 modules, then checks the new sources in a fresh build directory. It
 regenerates all certificate files, audits the axiom reports and runs
-`leanchecker -v` on each module with `--replay`, including ten additional
-Lean134 witness modules. Allow several gigabytes per worker. With the
-matching compiled AdaptiveClosure modules available,
+`leanchecker -v` on each module with `--replay`, including eleven additional
+Lean134 witness modules. The build stages `NineTens.lean` in the temporary
+directory from [Nine.lean](../WitnessOrder/Nine.lean) through `nine_loss`
+and [TightCuts.lean](../WitnessOrder/TightCuts.lean) from `fine_cut` onward.
+It imports `WitnessOrder.Drop` for this subset, preserving the proof bodies
+and avoiding dependencies outside the Lean134 build. Allow several
+gigabytes per worker. With the matching compiled AdaptiveClosure
+modules available,
 `--cap19 /path/to/oleans` reuses them.
 
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this

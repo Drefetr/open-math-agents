@@ -1,5 +1,6 @@
 """Independent eight-position link census. Lean proves the exclusion directly."""
-from itertools import combinations
+from pathlib import Path
+import re
 
 
 def census():
@@ -36,9 +37,34 @@ def census():
     return possible, firm, survive
 
 
+def independent_masks():
+    path = Path(__file__).resolve().parents[1] / "order67_lean/lowerdensity/SmallData.lean"
+    links = [list(map(int, row.split(", "))) for row in
+             re.findall(r"def link[0-6] : Case := ⟨\[([0-9, ]+)\]", path.read_text())]
+    tested = survive = 0
+    for adj in links:
+        assert len(adj) == 8
+        for tens in range(256):
+            if tens.bit_count() < 4 or any(a & tens for i, a in enumerate(adj) if tens >> i & 1):
+                continue
+            tested += 1
+            # Even a nine is allowed at every unmarked position.
+            common = 255
+            for subset in range(1, 256):
+                if all((a & ~subset).bit_count() <= (tens >> i & 1)
+                       for i, a in enumerate(adj) if subset >> i & 1):
+                    common &= subset
+            survive += common == 0
+    return len(links), tested, survive
+
+
 if __name__ == "__main__":
     counts = census()
     if counts != (3622, 126, 0):
         raise ValueError(counts)
     print(f"Link census, 262144 choices, {counts[0]} triangle-free of minimum degree two or more, "
           f"{counts[1]} firm, {counts[2]} surviving.")
+    masks = independent_masks()
+    if masks != (7, 10, 0):
+        raise ValueError(masks)
+    print(f"Incidence census, {masks[0]} links, {masks[1]} independent masks, {masks[2]} surviving.")

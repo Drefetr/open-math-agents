@@ -9,14 +9,20 @@ open Erdos151.PriceCheck.Paired (Offer)
 open Erdos151.PriceCheck.Paired.Live.Link
 open Erdos151.Cap19 (Bounds)
 
+theorem link_payment {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
+    (h : jointLink n D L U) (a : Offer) (w : Prices) : profilePaid n D L U a w.strong :=
+  extend_profile Erdos151.PriceCheck.Paired.Live.Link.cut w.links
+    (r:=w.base.strong) (client_payment h.1 a w.base) h.2
+
+#print axioms link_payment
+
 theorem linkObstruction {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
     (h : jointLink n D L U) (a : Offer) (w : Prices) (l : Bounds) :
     ¬ Fits (atOrder n) a w 94 35 (-20) l := by
   have low : -20 + 2*(atOrder n).width ≤ 6 := by change (-20:ℤ)+2*13 ≤ 6; decide
   unfold Fits
   rw [Prices.rule,if_pos low]
-  have pay : profilePaid n D L U a w.strong :=
-    extend_profile Erdos151.PriceCheck.Paired.Live.Link.cut w.links (r:=w.base.strong) (client_payment h.1 a w.base) h.2
+  have pay := link_payment h a w
   exact obstructionBy h.1.1.1 a w.strong l pay
 
 #print axioms linkObstruction

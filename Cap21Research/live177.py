@@ -161,6 +161,42 @@ def links():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
+def incidence_score(rows):
+    degrees, _, (n, energy, *_) = intrinsic_counts(rows)
+    return energy+12*degrees[2]+16*(n-DEN)
+
+
+def incidences():
+    old = [incidence_score(archived("Link177", name)) for name in ("Link177", "LinkSlack177")]
+    assert old == [1488, 1501] and max(old) < 384*DEN
+    print(f"Incidence 177, previous scores {old}, targets {384*DEN} and {386*DEN}.")
+    for name, data, deg, adj, totals, client, link, score in [
+        ("Incidence177", ([8496, 8486], [24, 6], (0, 8, 0, 16, 8), (1300, 1300),
+                          (8, 0, 76, 32, 80, 0)), [20, 40, 20], [8, 4, 20],
+         (80, 80, 0, 20, 240, 96), 164, 260, 1536),
+        ("IncidenceSlack177", ([8504, 8492], [10, 62], (0, 3, 0, 0, 0), (1307, 1307),
+                               (3, 0, 77, 32, 80, 0)), [22, 38, 21], [9, 2, 21],
+         (81, 80, 0, 21, 241, 98), 166, 264, 1564),
+        ("IncidenceSix177", ([8480, 8494], [62, 144], (12, 3, 0, 9, 6), (1306, 1312),
+                             (3, 5, 76, 32, 80, 0)), [24, 32, 24], [8, 4, 20],
+         (80, 80, 0, 20, 240, 96), 168, 268, 1584),
+    ]:
+        rows = archived("Incidence177", name)
+        assert verify(rows) == data
+        assert intrinsic_counts(rows) == (deg, adj, totals)
+        assert totals[4] >= 60*DEN and totals[5] >= 23*DEN
+        assert client_counts(rows) == (client, 41*DEN) and client >= 41*DEN
+        assert link_score(rows) == link >= 65*DEN
+        assert incidence_score(rows) == score >= 384*DEN
+        assert (score < 386*DEN) == (name == "Incidence177")
+        if name == "IncidenceSix177":
+            assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+            assert all(x % DEN == 0 for x in deg+adj)
+            assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+        print(f"{name}, score {score}, degrees {deg}, contacts {adj}, "
+              f"side sums {data[0]}, comparisons {data[1]}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -191,3 +227,4 @@ if __name__ == "__main__":
     intrinsic()
     clients()
     links()
+    incidences()

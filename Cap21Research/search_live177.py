@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import CELL, DEN, HEIGHT, client_counts, intrinsic_counts, link_score, verify
+from live177 import CELL, DEN, HEIGHT, client_counts, incidence_score, intrinsic_counts, link_score, verify
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
@@ -42,8 +42,8 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False):
-    link_cut = link_cut or fixed
+def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False, incidence=0):
+    link_cut = link_cut or fixed or incidence > 0
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -73,10 +73,12 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         if link_cut:
             bounds.append(65)
             columns.append(2*tens+3*live+8*last-link*(extra == 0))
+        if incidence:
+            bounds.append(incidence)
+            columns.append(energy+12*tens+16*live)
         if fixed:
-            # Proposal only. Seek twenty live vertices with four tens,
-            # all four adjacent to the last vertex, and no eight contacts.
-            bounds += [19, 20, 4, 4, 0]
+            # Proposal only. Fix the live histogram and last contacts.
+            bounds += [19, 20, 6, 5, 2] if incidence else [19, 20, 4, 4, 0]
             columns += [live, energy, tens, link*(extra == 2), link*(extra == 0)]
         if seed:
             # Reproduce the first proposal. Check the tighter bound below.
@@ -100,7 +102,13 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         # Last five proposal rows precede the first-step and parity rows.
         equal[-p-6:-p-1] = True
         ub[np.flatnonzero((roles == 2) & (m != 18))] = 0
-    x = integer_solution(A, rhs, equal, ub, "highs", seconds)
+    if fixed and incidence:
+        # Use whole vertices for every live survivor label. All non-live
+        # rows and the six parity variables remain in numerator units.
+        unit = np.r_[1+(DEN-1)*live, np.ones(p, int)]
+        x = unit * integer_solution(A*unit, rhs, equal, ub//unit, "highs", seconds)
+    else:
+        x = integer_solution(A, rhs, equal, ub, "highs", seconds)
     labels = np.c_[loss, live, link, extra]
     result = [(int(y), ROLES[r], d.tolist(), u.tolist())
               for y, r, d, u in zip(x, roles, data, labels) if y]
@@ -117,6 +125,10 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         score = link_score(result)
         assert score >= 65*DEN
         print("Link bound", score, "of", 65*DEN)
+    if incidence:
+        score = incidence_score(result)
+        assert score >= incidence*DEN
+        print("Incidence bound", score, "of", incidence*DEN)
     return result
 
 
@@ -127,6 +139,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--incidence", action="store_true", help="include the target-384 incidence bound")
+    mode.add_argument("--incidence-sharp", action="store_true", help="raise the incidence target to 386")
+    mode.add_argument("--incidence-fixed", action="store_true",
+                      help="use target 386 with six tens, integral live labels and one last host")
     mode.add_argument("--link-fixed", action="store_true",
                       help="search with a fixed live histogram and one last host type")
     mode.add_argument("--link", action="store_true",
@@ -138,6 +154,8 @@ if __name__ == "__main__":
     mode.add_argument("--intrinsic", action="store_true",
                       help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
-    result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link, args.link_fixed)
+    target = 386 if args.incidence_sharp or args.incidence_fixed else 384 if args.incidence else 0
+    result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link,
+                    args.link_fixed or args.incidence_fixed, target)
     with args.output.open("x") as out:
         json.dump(result, out)
