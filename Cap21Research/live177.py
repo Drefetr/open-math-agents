@@ -302,6 +302,55 @@ def component_profiles():
               f"minimum surplus {margin} at M=19 over M=0..19, denominator {DEN}.")
 
 
+def exit_counts(rows, threshold=14):
+    """Two initial-link tests and the three- and four-crossing tests."""
+    assert 0 <= threshold <= 23
+    size, lost, boundary, slack2, _ = component_counts(rows)[0]
+    misses = Fraction(slack2, 2)
+    over = sum(n*max(0, 8+x[4]-threshold) for n, role, x, _ in rows if role in ("pre", "last"))
+    return [(11*lost, 8*size+boundary+12*misses),
+            (9*lost, 6*size+boundary+10*misses),
+            *((c*lost, threshold*boundary+(threshold+c)*misses+c*over) for c in (3, 4))]
+
+
+def exit_profiles():
+    for name, expected in [
+        ("Component177", ((1368, 932), (456, 196), (608, 196))),
+        ("ComponentSix177", ((1377, 949), (459, 311), (612, 312))),
+        ("ComponentHigh177", ((1386, 958), (462, 230), (616, 232))),
+    ]:
+        tests = exit_counts(archived("Component177", name))
+        assert tuple(tests[1:]) == expected and all(a > b for a, b in tests)
+        print(f"{name}, M=14, initial links and three and four crossings, " +
+              ", ".join(f"{a} > {b}" for a, b in tests[1:]) + ".")
+    for name, totals, initial, four, minimum in [
+        ("Outside177", (155, 113, 7, 0, 0), (1017, 937), (452, 98), (-360, 12)),
+        ("EndpointSix177", (153, 103, 21, 0, 0), (927, 939), (412, 294), (-161, 11)),
+        ("Exit177", (150, 97, 35, 0, 0), (873, 935), (388, 490), (13, 11)),
+        ("ExitSix177", (151, 99, 35, 0, 0), (891, 941), (396, 490), (5, 11)),
+    ]:
+        rows = archived("Exits177", name)
+        assert component_counts(rows)[0] == totals
+        assert all(a <= b for _, a, b in (component_counts(rows, t) for t in range(20)))
+        degrees, contacts, report = intrinsic_counts(rows)
+        if name == "Exit177":
+            assert (degrees, contacts, report) == ([13, 48, 20], [0, 16, 16], (81, 88, 0, 16, 257, 93))
+        else:
+            assert (degrees, contacts, report) == ([16, 40, 24], [4, 8, 20], (80, 88, 0, 20, 256, 96))
+            assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+        assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+        scores = (client_counts(rows)[0], link_score(rows), incidence_score(rows), excess_score(rows))
+        assert all(a >= b*DEN for a, b in zip(scores, (41, 65, 386, 60)))
+        weak, strong, _, crossings = exit_counts(rows)
+        assert weak[0] <= weak[1] and (strong, crossings) == (initial, four)
+        checks = [exit_counts(rows, t) for t in range(24)]
+        assert min((b-a, t) for t, tests in enumerate(checks) for a, b in tests[-1:]) == minimum
+        if name.startswith("Exit"):
+            assert all(a <= b for tests in checks for a, b in tests)
+        print(f"{name}, totals {totals}, 9F test {initial}, 4F test {four} at M=14, "
+              f"minimum four-crossing surplus {minimum[0]} at M={minimum[1]} over M=0..23.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -335,3 +384,4 @@ if __name__ == "__main__":
     incidences()
     excess_profiles()
     component_profiles()
+    exit_profiles()

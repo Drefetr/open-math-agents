@@ -9,7 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import (CELL, DEN, HEIGHT, client_counts, component_counts, excess_score,
+from live177 import (CELL, DEN, HEIGHT, archived, client_counts, component_counts,
+                     excess_score, exit_counts,
                      incidence_score, intrinsic_counts, link_score, verify)
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
@@ -52,7 +53,9 @@ def candidates(g):
 
 
 def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
-           incidence=0, excess=False, pattern=None, thresholds=()):
+           incidence=0, excess=False, pattern=None, thresholds=(), exits=False, reweight=False):
+    if exits:
+        thresholds = range(1, 20)
     if excess or pattern or thresholds:
         excess = True
         incidence = 386
@@ -101,6 +104,15 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
             light = (q == 8) & (roles == 0) & (live == 0)
             lost = light*(8-w)
             boundary = ((roles == 0) & ~light)*(w+link-8*live-extra)
+            if exits:
+                bounds.append(0)
+                columns.append(2*(6*light+boundary-9*lost)+10*slack2)
+                # M=0 is automatic, and M>21 only increases the cost.
+                # Replay all 24 thresholds exactly on the proposal below.
+                for t in range(1, 22):
+                    overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
+                    bounds.append(0)
+                    columns.append(2*(t*boundary+4*overflow-4*lost)+(t+4)*slack2)
             for t in thresholds:
                 coeff = t*(19-t)
                 overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
@@ -135,6 +147,17 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         # Last five proposal rows precede the first-step and parity rows.
         equal[-p-6:-p-1] = True
         ub[np.flatnonzero((roles == 2) & (m != 18))] = 0
+    if reweight:
+        # Restrict only the proposal. Neither simultaneous exit witness
+        # is among the source profiles. Discard the old multiplicities.
+        sources = [("Component177", ("Component177", "ComponentSix177", "ComponentHigh177")),
+                   ("Exits177", ("Outside177", "EndpointSix177"))]
+        pool = {(r, *d, *u) for src, names in sources for name in names
+                for _, r, d, u in archived(src, name)}
+        for i, (r, d, u) in enumerate(zip(roles, data, np.c_[loss, live, link, extra])):
+            if (ROLES[r], *d, *u) not in pool:
+                ub[i] = 0
+        print("Available host and label combinations", np.count_nonzero(ub[:-p]), flush=True)
     if fixed and incidence:
         # Use whole vertices for every live survivor label. All non-live
         # rows and the six parity variables remain in numerator units.
@@ -170,6 +193,13 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         _, lhs, rhs = component_counts(result, t)
         assert lhs <= rhs
         print(f"Component M={t}, {lhs} ≤ {rhs}")
+    if exits:
+        _, lhs, rhs = component_counts(result, 0)
+        assert lhs <= rhs
+        for t in range(24):
+            tests = exit_counts(result, t)
+            assert all(lhs <= rhs for lhs, rhs in tests)
+            print(f"Four crossings M={t}, {tests[-1][0]} ≤ {tests[-1][1]}")
     return result
 
 
@@ -179,7 +209,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
+    parser.add_argument("--reweight", action="store_true",
+                        help="use the five earlier host and label pools with either exit search")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--exits", action="store_true", help="add initial links and all crossing cuts")
+    mode.add_argument("--exits-fixed", choices=EXCESS_PATTERNS,
+                      help="add the exit cuts and require an integral live pattern")
     mode.add_argument("--component14", action="store_true", help="add the M=14 component cut")
     mode.add_argument("--components", action="store_true", help="add all component cuts")
     mode.add_argument("--components-fixed", choices=EXCESS_PATTERNS,
@@ -202,6 +237,9 @@ if __name__ == "__main__":
     mode.add_argument("--intrinsic", action="store_true",
                       help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
+    exits = args.exits or args.exits_fixed is not None
+    if args.reweight and not exits:
+        parser.error("--reweight requires --exits or --exits-fixed")
     target = 386 if args.incidence_sharp or args.incidence_fixed else 384 if args.incidence else 0
     thresholds = (14,) if args.component14 else ()
     if args.components or args.components_fixed:
@@ -209,7 +247,8 @@ if __name__ == "__main__":
         thresholds = range(1, 20)
     result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link,
                     args.link_fixed or args.incidence_fixed, target, args.excess,
-                    args.excess_fixed or args.components_fixed, thresholds)
+                    args.excess_fixed or args.components_fixed or args.exits_fixed, thresholds,
+                    exits, args.reweight)
     if args.components or args.components_fixed:
         _, lhs, rhs = component_counts(result, 0)
         assert lhs <= rhs

@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Initial links and four crossings at 177
+
+[The new link argument](lean/InitialBound.lean) counts three distinct
+endpoints in each paid vertex's initial witness link. Each unpaid
+degree-eight vertex can supply at most six centres. A second
+[structural argument](lean/FourExits.lean) uses two-exit gluing to
+show that every nonempty extinction layer has at least **four** marked
+crossing edges beyond its triggering deletion when the cap is at most 23.
+
+Both cuts [reject all three component profiles](lean/InitialProfiles.lean).
+Two new [denominator-four assignments](lean/Exits177.lean) satisfy
+the strengthened tests simultaneously, including every crossing
+threshold from 0 to 23. One has integral live weights, 20 live vertices
+and excess 22. Its least crossing surplus is five numerator units at
+threshold 11.
+
+[The obstruction theorem](lean/ExitObstruction177.lean) rules out every
+funded combination of these prices at **(94, 35, −20)** and lifts the
+previous cover at 178. See the [proof and exact comparisons](Refinements.md#initial-links-and-four-crossings-at-177).
+
 ## Component prices at 177
 
 For initially active degree-eight survivors that have ceased to be
@@ -420,7 +440,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-414 modules, their kernel replays and 881 axiom reports. The permitted axioms
+428 modules, their kernel replays and 925 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

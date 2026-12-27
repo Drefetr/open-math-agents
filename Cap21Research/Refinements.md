@@ -1456,6 +1456,143 @@ do
 done
 ```
 
+## Initial links and four crossings at 177
+
+Keep U, F, B, δ and O as in the [component argument](#components-of-degree-eight-survivors).
+The two new inequalities use the same attached degree pairs, losses
+and live labels. Neither requires a low peak. The link inequality
+works at every cap. The crossing proof uses a cap of at most 23.
+
+### Three endpoints in an initial link
+
+Take a layer K extinguished at x. Let A be the vertices of K marked
+adjacent to x and let α = |A|. In particular, a vertex of U with g = 7
+and no missed contact belongs to A for its unique deleted neighbour.
+The proof allows other values of g and missing contacts as well.
+
+For y in A, take an initial minimal witness through y. Split the link of y
+by adjacency to x in the ambient graph. The class adjacent to x is
+independent by K₄-freeness. The hard-link property forces two distinct
+edges in the other class. Their at least three endpoints avoid x,
+since x has no neighbour in that class.
+
+[InitialLink.lean](lean/InitialLink.lean) shows that any i in K ∖ A
+can supply endpoints to at most six centres y in A. If it supplied
+seven, its eight initial active marked neighbours would leave room for
+just one partner j outside A. All seven centres would be adjacent to
+that same j. Splitting the link of i by adjacency to j would then leave
+at most one possible endpoint, contradicting the preceding argument.
+
+Each endpoint outside K costs a boundary edge or an edge to a different
+deletion. With b and d as in the component argument,
+[LinkLayers.lean](lean/LinkLayers.lean) gives 3α ≤ 6(|K| − α) + b + d.
+Summing, using Σd ≤ δ and F = Σ(α + d), gives
+[the initial-link bound](lean/InitialBound.lean)
+
+    9F ≤ 6|U| + B + 10δ.
+
+Allowing eight centres per endpoint instead yields 11F ≤ 8|U| + B + 12δ.
+
+### Why four additional edges are necessary
+
+An extra edge joins K to another initially active vertex outside K
+other than x. Every initial witness through its endpoint in K contains
+that edge, because the endpoint has exactly eight available neighbours.
+The edge belongs to two distinct triangles in the witness.
+
+Suppose there are at most three extra edges. If two are disjoint, both
+must have a triangle through x. Otherwise the two triangles of one
+edge would require two more extra edges incident with it. Now take a
+triangle avoiding x on the first edge. Its third vertex either lies on
+the second edge or supplies another edge disjoint from the second.
+In either case all three triangle vertices are adjacent to x, giving
+a K₄. Thus [no_matching](lean/ExtraEdges.lean) leaves only a star or
+an empty set of extra edges.
+
+[TwoExit.lean](lean/TwoExit.lean) proves confinement for two exits.
+An initial minimal witness meeting the region cannot extend beyond the
+region and the exits. Otherwise the two proper restrictions admit
+colourings. They share at most one edge. Interchanging both colours in
+one restriction if necessary makes the colours agree there, and every
+triangle lies in one restriction. Gluing contradicts minimality.
+
+* For an outside centre v the only exits are x and v. Confinement
+  leaves v with at most four neighbours, so v cannot occur in the
+  witness.
+* For an inside centre v take a witness through K ∖ {v}, which is
+  nonempty by degree eight. This region has only x and v as exits.
+* With no extra edge, single-exit confinement suffices.
+
+In each case the witness lies in K ∪ {x}. Only x can have positive
+excess, at most 23 − 8 = 15. The intrinsic lower bound is 16.
+Thus [four_exits](lean/FourExits.lean) gives b + d ≥ 4 for every
+nonempty layer. For each nonnegative integer M, the
+[layer estimate](lean/ComponentCharge.lean) is 4α ≤ M(b + d) + 4o.
+[FourBound.lean](lean/FourBound.lean) sums this and also proves the
+weaker three-crossing consequence.
+
+    4F ≤ MB + (M + 4)δ + 4O
+    3F ≤ MB + (M + 3)δ + 3O
+
+### Simultaneous pricing and the full cell
+
+[InitialPrices.lean](lean/InitialPrices.lean) reserves five units of
+the slack₂ price per unit of the link rate. Its survivor reward is
+6·1_U + boundary − 9·lost. For a crossing threshold M, reserve M + 4,
+add 2(M·boundary − 4·lost) on each survivor and charge
+8·max(0, 8 + e − M) on every deletion, including the last.
+[InitialTerminal.lean](lean/InitialTerminal.lean) funds the combined
+price on graph data. The old component charges and the seven-neighbour
+test share the same budget. The checker allows finite lists of rates
+for M = 0,…,23. At the supported caps all larger thresholds have zero
+overflow and weakly increase the right side.
+
+[InitialProfiles.lean](lean/InitialProfiles.lean) verifies the following
+failures in numerator units with denominator four and M = 14.
+
+| Previous profile | Initial links | Three crossings | Four crossings |
+| --- | ---: | ---: | ---: |
+| Component177 | 1368 > 932 | 456 > 196 | 608 > 196 |
+| ComponentSix177 | 1377 > 949 | 459 > 311 | 612 > 312 |
+| ComponentHigh177 | 1386 > 958 | 462 > 230 | 616 > 232 |
+
+The [new assignments](lean/Exits177.lean) all pass the earlier component
+checker including sharp incidence. The first passes the weaker 11F
+test by four units. The second passes the stronger link test. The last
+two pass **all** link and crossing tests simultaneously.
+
+| Profile | (\|U\|, F, B, δ, O₁₄) | Initial links | Four crossings at 14 | Least crossing surplus |
+| --- | --- | ---: | ---: | ---: |
+| Outside177 | (155, 113, 7, 0, 0) | 1017 > 937 | 452 > 98 | −360 at 12 |
+| EndpointSix177 | (153, 103, 21, 0, 0) | 927 ≤ 939 | 412 > 294 | −161 at 11 |
+| Exit177 | (150, 97, 35, 0, 0) | 873 ≤ 935 | 388 ≤ 490 | 13 at 11 |
+| ExitSix177 | (151, 99, 35, 0, 0) | 891 ≤ 941 | 396 ≤ 490 | 5 at 11 |
+
+In ExitSix177 the live multiplicities are integral. The 20 live
+vertices comprise four eights, ten nines and six tens with excess 22.
+The last vertex is an eight with one, two and five contacts of those
+degrees respectively. Other weights are fractional. In U there are
+99 numerator units with g = 7 and 52 with g = 8.
+
+[InitialDual.lean](lean/InitialDual.lean) turns any simultaneous
+assignment into a payment for every funded combination.
+[ExitObstruction177.lean](lean/ExitObstruction177.lean) uses ExitSix177
+to exclude every fitted offer and every generated direction at
+(94, 35, −20), for either incidence setting. Zero new rates preserve
+the cover at 178. No conclusion about graph realisability at 177 follows.
+
+Run `python3 -B live177.py` for the solver-free arithmetic replay.
+These optional searches discard the multiplicities of the three
+previous and two intermediate profiles and reweight their host and
+label combinations. Omit `--reweight` to use the larger shortlist.
+Only the proposals depend on the shortlist.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_live177.py --exits --reweight exit.json
+python3 -B search_live177.py --exits-fixed six --reweight exit-six.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

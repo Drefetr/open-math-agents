@@ -1,3 +1,4 @@
+import FourExits
 import ComponentLayers
 
 /-! Price a layer once, even if several components disappear at that
@@ -78,6 +79,53 @@ theorem layer_bound {L : ℕ} {M : ℤ} (h4 : G.CliqueFree 4) (floor : OrderFloo
       exact avoid (R.erase x) gone (mem_erase.mpr ⟨ne,erased⟩)
     simp [eq]
 
+/-- Price the four extra contacts of a nonempty extinction layer.
+    The old order-floor argument remains available at arbitrary caps. -/
+theorem layer_bound_four {M : ℤ} (h4 : G.CliqueFree 4) (bound : graphDegree G x ≤ 23)
+    (m : 0 ≤ M) (u : Eligible G T z U)
+    (xr : x ∈ R) (cover : ∀ j ∈ activeSet G, j ∈ T.erase z ∩ activeSet G ∨ j ∈ R) :
+    let H := markedGraph G
+    let V := (T.erase z ∩ activeSet G) \ U
+    let K := layer G U P x
+    let a := into H K x
+    4*a ≤ M*(cutMass H K V + (cutMass H K R - a)) +
+      4*max 0 (8+extraAt G P x-M) := by
+  intro H V K a
+  have sub : K ⊆ U := fun _ h => (mem_inter.mp (mem_sdiff.mp h).1).1
+  have on : K ⊆ liveSet G P := fun _ h => (mem_inter.mp (mem_sdiff.mp h).1).2
+  have hi : a ≤ 8 + extraAt G P x := by
+    have le : a ≤ into (markedGraph G) (liveSet G P) x := into_mono H on x
+    unfold extraAt
+    omega
+  have split : cutMass H K R - a = cutMass H K (R.erase x) := by
+    rw [cross_comm H K R,cross_comm H K (R.erase x)]
+    exact sub_eq_of_eq_add (sum_erase_add R (into H K) xr).symm
+  have nn (S) : 0 ≤ cutMass H K S := sum_nonneg fun i _ => into_nonneg ..
+  by_cases empty : K.Nonempty
+  · have enough := four_exits h4 bound (sub.trans (u.sub.trans inter_subset_right))
+      (fun i hi => u.eight i (sub hi)) empty
+    have inc : extras G K x ⊆
+        ((K ×ˢ V).filter fun e => H.Adj e.1 e.2) ∪
+        ((K ×ˢ R.erase x).filter fun e => H.Adj e.1 e.2) := by
+      rintro ⟨i,j⟩ h
+      obtain ⟨ik,jx,ja,jk,e⟩ := mem_extras.mp h
+      rcases cover j ja with stay|gone
+      · have ju : j ∉ U := fun h => jk (layer_closed h4 u ik h e)
+        exact mem_union_left _ (mem_filter.mpr
+          ⟨mem_product.mpr ⟨ik,mem_sdiff.mpr ⟨stay,ju⟩⟩,e⟩)
+      · exact mem_union_right _ (mem_filter.mpr
+          ⟨mem_product.mpr ⟨ik,mem_erase.mpr ⟨jx,gone⟩⟩,e⟩)
+    have pays : 4 ≤ cutMass H K V + (cutMass H K R - a) := by
+      rw [split,cutMass_card,cutMass_card]
+      exact_mod_cast (enough.trans (card_le_card inc)).trans (card_union_le _ _)
+    have := mul_le_mul_of_nonneg_left pays m
+    omega
+  · have zero : a = 0 := by simp [a,not_nonempty_iff_eq_empty.mp empty,into]
+    rw [split,zero,mul_zero]
+    exact add_nonneg (mul_nonneg m (add_nonneg (nn V) (nn _)))
+      (mul_nonneg (by decide) (le_max_left ..))
+
+#print axioms layer_bound_four
 #print axioms account
 #print axioms layer_bound
 end

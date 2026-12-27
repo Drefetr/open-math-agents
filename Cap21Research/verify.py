@@ -31,14 +31,15 @@ Threshold179 Sheet179""".split()
 END = ["Endpoint179", "Minimum21", "SevenLinear178", "SevenPairs178",
        "SevenColumns178", "SevenUpper178", "SevenDomain178"]
 PAIR_CORE = """PairedModel PairedGenerator PairedTerminal Seven177
-LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 HostRule PairedRows PairedDual LiveDual
+LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 HostRule HostGenerator PairedRows PairedDual LiveDual
 LiveDensity LiveTens IntrinsicPrices IntrinsicTerminal Intrinsic177
 EffectiveClients LiveClients ClientPrices ClientTerminal Client177
 LinkCensus FourTenLink LiveLink LinkPrices LinkTerminal Link177
 NineTens TenIncidence LiveIncidence EightPair SharpIncidence IncidencePrices IncidenceTerminal Incidence177
 TenLights LightDensity ExcessPrices ExcessTerminal Excess177
-ComponentExit ComponentLayers ComponentCharge ComponentBound ComponentTrial ComponentProfiles
+ComponentExit TwoExit ExtraEdges FourExits ComponentLayers ComponentCharge ComponentBound ComponentTrial ComponentProfiles
 ComponentPrices ComponentGenerator ComponentTerminal Component177
+FourBound InitialLink LinkLayers InitialBound InitialPrices InitialTerminal InitialProfiles Exits177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -47,7 +48,7 @@ PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
-    "ComponentDual", "ComponentObstruction177"]
+    "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -116,11 +117,28 @@ REPORTS = {
                              "excessRejects177", "excessNotCovered177", "excessCovered178"},
     "ExcessBarrier177": {"payLinesAtHigh", "highCoordinates177", "payLines177", "excessBarrier177"},
     "HostRule": {"host"},
+    "HostGenerator": {"sound"},
+    "TwoExit": {"two_exit"},
+    "ExtraEdges": {"full_eight", "two_thirds", "no_matching"},
+    "FourExits": {"no_confined", "four_exits"},
+    "FourBound": {"four_bound", "three_bound"},
+    "InitialLink": {"three_endpoints", "endpoint_capacity"},
+    "LinkLayers": {"endpoint_layer"},
+    "InitialBound": {"initial_link_bound"},
+    "InitialPrices": {"credit", "lift", "sound"},
+    "InitialTerminal": {"initial_record", "cross_record", "funding", "terminal"},
+    "InitialProfiles": {"exitsAudit177", "exitsRejects177"},
+    "Exits177": {"outsideIntegralLive177", "outsideWitness177", "outsideData177",
+                 "endpointSixIntegralLive177", "endpointSixWitness177", "endpointSixData177",
+                 "exitWitness177", "exitData177", "exitSixIntegralLive177", "exitSixWitness177",
+                 "exitSixData177", "exitSteps177", "exitMinima177"},
+    "InitialDual": {"cross_payment", "exitsBy", "exitsObstruction"},
+    "ExitObstruction177": {"exitObstruction177", "exitRejects177", "exitNotCovered177", "exitCovered178"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum"},
-    "ComponentCharge": {"account", "layer_bound"},
+    "ComponentCharge": {"account", "layer_bound", "layer_bound_four"},
     "ComponentBound": {"missed_layer", "component_bound", "component14"},
-    "ComponentTrial": {"component_record"},
+    "ComponentTrial": {"component_record", "component_rows"},
     "ComponentProfiles": {"componentAudit177", "componentRejects177"},
     "ComponentPrices": {"credit", "lift"},
     "ComponentGenerator": {"sound"},
@@ -363,7 +381,8 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
                ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"],
                ["LinkObstruction177"], ["IncidenceObstruction177"], ["ExcessObstruction177"],
-               ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177"]]
+               ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177", "InitialDual"],
+               ["ExitObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

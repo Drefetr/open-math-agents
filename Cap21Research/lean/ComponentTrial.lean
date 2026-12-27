@@ -62,18 +62,20 @@ private theorem boundary_row {n : ℕ} {H : SimpleGraph (Fin n)} {P U : Finset (
       into_mono (markedGraph H) u.sub y
 
 set_option maxHeartbeats 1400000 in
-theorem component_record (r : Threshold) (s : Series M.C M.q M.beta G T z D univ k p)
-    (h4 : G.CliqueFree 4) {c}
+theorem component_rows (s : Series M.C M.q M.beta G T z D univ k p)
+    {c}
     (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
     let v := fun i => graphDegree (side (untrimmed good) i)
-    let t := Trial.record G T z D v
-    0 ≤ 2*(∑ y ∈ T.erase z ∩ activeSet G, gain r (cutRow G y) (degrees v y) (label G T z y)) +
-      (19+(coeff r:ℤ))*t.seven.slack2 + 38*(∑ x ∈ univ \ T.erase z, overflow r (t.e x)) := by
-  intro v t
-  let S := T.erase z ∩ activeSet G
-  let R := univ \ T.erase z
+    let S := T.erase z ∩ activeSet G
+    let l y := label G T z y
+    let R := univ \ T.erase z
+    ∃ U, Eligible G T z U ∧
+      (∑ y ∈ S, units (cutRow G y) (degrees v y) (l y)) = (U.card:ℤ) ∧
+      (∑ y ∈ S, lost (cutRow G y) (degrees v y) (l y)) = cutMass (markedGraph G) U R ∧
+      cutMass (markedGraph G) U (S \ U) ≤
+        ∑ y ∈ S, boundary (cutRow G y) (degrees v y) (l y) := by
+  intro v S l R
   let H := markedGraph G
-  let l y := label G T z y
   let U := S.filter fun y => light (cutRow G y) (l y)
   have eight (y) (hy : y ∈ U) : into H (activeSet G) y = 8 := by
     have eq := (mem_filter.mp hy).2.1
@@ -114,6 +116,18 @@ theorem component_record (r : Threshold) (s : Series M.C M.q M.beta G T z D univ
     obtain ⟨ys,off⟩ := mem_sdiff.mp hy
     rw [boundary,if_neg (fun h => off (mem_filter.mpr ⟨ys,h⟩)),real y ys]
     exact boundary_row s.last.2.1 u
+  exact ⟨U,u,count,loss,outside⟩
+
+set_option maxHeartbeats 1400000 in
+theorem component_record (r : Threshold) (s : Series M.C M.q M.beta G T z D univ k p)
+    (h4 : G.CliqueFree 4) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
+    let v := fun i => graphDegree (side (untrimmed good) i)
+    let t := Trial.record G T z D v
+    0 ≤ 2*(∑ y ∈ T.erase z ∩ activeSet G, gain r (cutRow G y) (degrees v y) (label G T z y)) +
+      (19+(coeff r:ℤ))*t.seven.slack2 + 38*(∑ x ∈ univ \ T.erase z, overflow r (t.e x)) := by
+  intro v t
+  obtain ⟨U,u,count,loss,outside⟩ := component_rows (M:=M) s good
   have floor : OrderFloor G (19+1) := fun _ w => (intrinsic20 h4 w).1
   have bound := component_bound (M:=(r.val:ℤ)) h4 floor (by omega) (by omega) u s
   dsimp only at bound
@@ -123,12 +137,12 @@ theorem component_record (r : Threshold) (s : Series M.C M.q M.beta G T z D univ
   have cf : (coeff r:ℤ) = (r.val:ℤ)*(19-r.val) := by
     simp [coeff,Nat.cast_sub (show r.val ≤ 19 by omega)]
   have box := mul_le_mul_of_nonneg_left outside (Int.natCast_nonneg (coeff r))
-  change 0 ≤ 2*(∑ y ∈ S, gain r (cutRow G y) (degrees v y) (l y)) + _ + _
+  dsimp only [v] at count loss outside ⊢
   simp only [gain,sum_sub_distrib,sum_add_distrib,← mul_sum,count,loss,slack,overflow_eq]
   rw [cf] at box ⊢
-  unfold R S H at *
   linarith only [bound,box]
 
+#print axioms component_rows
 #print axioms component_record
 end
 end Erdos151.PriceCheck.Paired.Live.Components

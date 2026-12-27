@@ -15,7 +15,7 @@ open At178 (ws_plus hostSum_eq)
 
 variable {n : ℕ} {D : ℤ} {L : Profile} {U : Entries} {a : Offer} {w : Prices}
 
-private theorem tally_add (L : Profile) (U : Entries)
+theorem tally_add (L : Profile) (U : Entries)
     (f g : CutRow → ℤ → Erdos151.PriceCheck.Paired.Live.Label → ℤ) :
     tally L U (fun x d u => f x d u + g x d u) = tally L U f + tally L U g := by
   induction U with
