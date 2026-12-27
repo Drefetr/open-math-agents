@@ -25,23 +25,23 @@ theorem pair (x : CutRow) (on : x.live = true) (a : Tag) :
 def debit (y : Sample) : ℤ :=
   if y.role = stay then -correction y.x else if y.role = d1 then 100 * line y.d else 0
 
-private def charge (rows : List (ℕ × CutRow)) (i : ℕ) : ℤ :=
-  (rows[i]?.map fun p => -correction p.2).getD 0
+def charge (cost : CutRow → ℤ) (rows : List (ℕ × CutRow)) (i : ℕ) : ℤ :=
+  (rows[i]?.map fun p => -cost p.2).getD 0
 
-private theorem split_rows {rows : List (ℕ × CutRow)} {tags : List Tag}
+theorem split_rows (cost : CutRow → ℤ) {rows : List (ℕ × CutRow)} {tags : List Tag}
     (ok : attached rows tags) :
-    (rows.map fun p => (p.1:ℤ) * -correction p.2).sum =
-      (tags.map fun a => (a.count:ℤ) * charge rows a.index).sum := by
+    (rows.map fun p => (p.1:ℤ) * -cost p.2).sum =
+      (tags.map fun a => (a.count:ℤ) * charge cost rows a.index).sum := by
   have counts := List.all_eq_true.mp (Bool.and_eq_true_iff.mp ok).1
   let rowSum (ts : List Tag) (j : ℕ) :=
-    (((ts.filter fun a => a.index == j).map Tag.count).sum:ℤ) * charge rows j
+    (((ts.filter fun a => a.index == j).map Tag.count).sum:ℤ) * charge cost rows j
   have eq (ts : List Tag) : ∑ j ∈ range rows.length, rowSum ts j =
-      (ts.map fun a => (a.count:ℤ) * charge rows a.index).sum := by
+      (ts.map fun a => (a.count:ℤ) * charge cost rows a.index).sum := by
     induction ts with
     | nil => simp [rowSum]
     | cons a ts ih =>
       have step (j) : rowSum (a::ts) j =
-          (if a.index = j then (a.count:ℤ) * charge rows j else 0) + rowSum ts j := by
+          (if a.index = j then (a.count:ℤ) * charge cost rows j else 0) + rowSum ts j := by
         by_cases h : a.index = j <;> simp [rowSum,h,add_mul]
       simp only [step,sum_add_distrib,sum_ite_eq,ih,List.map_cons,List.sum_cons,mem_range]
       split
@@ -49,7 +49,7 @@ private theorem split_rows {rows : List (ℕ × CutRow)} {tags : List Tag}
       · rename_i h
         simp [charge,List.getElem?_eq_none (Nat.le_of_not_lt h)]
   rw [← eq]
-  have ofn := List.map_ofFn (f := rows.get) (g := fun p => (p.1:ℤ) * -correction p.2)
+  have ofn := List.map_ofFn (f := rows.get) (g := fun p => (p.1:ℤ) * -cost p.2)
   rw [List.ofFn_get] at ofn
   rw [ofn,List.sum_ofFn,sum_range]
   refine sum_congr rfl fun j _ => ?_
@@ -74,7 +74,7 @@ private theorem account (L : Profile) (tags : List Tag) :
 
 theorem attached_debit {L : Profile} {tags : List Tag} (ok : attached (stayRows L) tags) :
     ws (withTags L tags) debit ≤ 3600*(jointSeven L tags).bare := by
-  rw [account,split_rows ok,← List.sum_map_add]
+  rw [account,split_rows correction ok,← List.sum_map_add]
   change _ ≤ 3600 * (tags.map (tagCost (stayRows L) bareGap)).sum
   rw [← List.sum_map_mul_left]
   refine List.sum_le_sum fun a ha => ?_

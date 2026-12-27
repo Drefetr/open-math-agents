@@ -9,65 +9,24 @@ from pathlib import Path
 
 import numpy as np
 
-from replay import Domain, DEFAULT
+from replay import DEFAULT
+from paired_domain import PairedDomain
 from seven import weights
-from cert import types, Z
+from cert import Z
 
 
-class Paired(Domain):
+class Paired(PairedDomain):
     def __init__(self):
         super().__init__(21, 178)
-        _, m, b, a, q = np.array([r for r in types(21) if r[0]]).T
-        self.widths = m + 2*b
-        self.seven = 7 + m - q + 2*b
-        # A selected row has q-7 choices of e and a+1 choices of B.
-        exterior = (m-q).repeat((q-7)*(a+1))
-        self.marked = np.r_[np.zeros_like(m), exterior, exterior]
-        assert self.marked.shape == self.score.shape
-        assert np.all((self.seven <= self.widths) & (self.widths <= 42))
 
-    def peaks_for(self, prices, credit):
-        """Delete thresholds on both sides when r <= m."""
-        p = self.prices(prices)
-        idx = self.index
-        rhs = self.rhs @ p
-        active = self.A @ p
-        if credit:
-            active -= 2*p[idx["paid"]]*self.marked
-        off = (self.I @ p + self.G*p[idx["G"]] + self.H*p[idx["H"]]).max(1)
-        height = self.score[self.first:self.final]
-        for m in self.peaks:
-            for j in np.flatnonzero((self.cut == m) & (p != 0)):
-                active -= self.A[:, j]*p[j]
-                rhs -= self.rhs[:, j]*p[j]
-            stay = active[:self.first] + (2*self.exterior <= m+26)*p[idx["reserve"]]
-            pre = active[self.first:self.final][height >= m].max()
-            last = active[self.final:][height <= m].max()
-            yield m, rhs, stay, pre, last, off
-
-    def attached(self, prices, penalty=0):
-        """Directly maximise over the two degrees, before using exterior credit."""
-        tag = self.deficiency*prices.get("Z", 0) - self.degrees*prices["paid"]
-        idle = (tag - self.degrees*prices.get("inactive", 0)).max(1)
-        # Enumerate every ordered pair in [0,21]^2, grouped by degree sum.
-        by_sum = []
-        for t in range(43):
-            line = tag[:, max(0, t-21):min(22, t+1)]
-            by_sum.append((line + line[:, ::-1]).max(1))
-        pairs = np.stack(by_sum)
-        if penalty:
-            extra = np.array([
-                (pairs[:w+1] - penalty*np.maximum(0, v-np.arange(w+1))[:, None]).max(0)
-                for w, v in zip(self.widths, self.seven)])
-        else:
-            extra = np.maximum.accumulate(pairs, 0)[self.widths]
-        s, k = self.s, self.k
-        margins = []
-        for _, rhs, stay, pre, last, off in self.peaks_for(prices, False):
-            upper = ((178-s)*(off[s] + 2*idle[k]) + k*pre + last
-                     + (s-k-1)*(stay[:, None]+extra).max(0)[k])
-            margins.append(rhs-upper)
-        return np.stack(margins)
+    def certificate(self, item):
+        data, margins = super().certificate(item)
+        # Only the archived Lean tables use the 179 host columns.
+        # Normalize the three active bounds back to that convention.
+        delta = 4*item["p"].get("F", 0)
+        for key in ("stay", "pre", "last"):
+            data[key] = [x-delta for x in data[key]]
+        return data, margins
 
     def residual(self):
         old = json.loads(DEFAULT.read_text())["directions"]
@@ -88,42 +47,6 @@ class Paired(Domain):
         print(f"Order 178 uncovered {initial} / {second} / {remaining}, strict comparison 158.",
               flush=True)
         return best
-
-    def certificate(self, item):
-        """Compute an upper bound for every group and check every scalar margin."""
-        p, pen, lines = item["p"], item["pen"], item["lines"]
-        pv = self.prices(p)
-        assert type(pen) is int and 0 <= pen <= 2*p["paid"] and 2*pen <= p.get("bare", 0)
-        # Domain.check_range bounds the base dot products. Even 3*178 copies
-        # of the additional line and fee terms fit within its safety factor.
-        assert lines and all(type(v) is int and abs(v) <= 10**9 for line in lines for v in line)
-        assert all(slope >= -pen for slope, _ in lines)
-        tag = self.deficiency*p.get("Z", 0) - self.degrees*p["paid"]
-        idle = (tag - self.degrees*p.get("inactive", 0)).max(1)
-        shift = np.maximum.reduce([(tag-self.degrees*r).max(1)-b for r, b in lines])
-        cost = np.minimum.reduce([2*b + r*(self.seven if r < 0 else self.widths)
-                                  for r, b in lines])
-        s, k = self.s, self.k
-        gap = s-20-k
-        columns, margins = [], []
-        for m, rhs, stay, pre, last, off in self.peaks_for(p, True):
-            # Independent reconstruction of the two packed target columns.
-            K = 3*p.get("F", 0) + p.get("root", 0) + p.get("energy", 0) + sum(pv[self.cut > m])
-            J = p.get("energy", 0) + sum(pv[j] for j, name in enumerate(self.names)
-                                         if self.cut[j] > m and name[:2] in ("cs", "ts"))
-            assert np.array_equal(rhs, K*(16+8*k) - J*(13*(gap//11)+5*(gap//19))
-                                  + 19*p.get("reserve", 0))
-            bound = (stay+cost).max()
-            margins.append(rhs - (s-k-1)*(bound+2*shift[k]) - k*pre - last
-                           - (178-s)*(off[s]+2*idle[k]))
-            # Lean compares with the shared 179 host columns and charges
-            # the corresponding 4*s*F once on the target side.
-            delta = 4*p.get("F", 0)
-            columns.append([bound-delta, pre-delta, last-delta, K, J])
-        values = np.array(columns).T.tolist() + [x.tolist() for x in (off, idle, shift)]
-        fields = dict(zip("stay pre last K J off idle shift".split(), values))
-        return {**item, **fields}, np.stack(margins)
-
 
 def select(g, prices):
     data, scores = zip(*(g.certificate(item) for item in prices))

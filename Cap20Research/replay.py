@@ -23,18 +23,21 @@ INT = np.int64
 class Domain:
     """One column per inequality. Each column is a sum bounded from below."""
 
-    def __init__(self, cap=C, order=N):
+    def __init__(self, cap=C, order=N, *, q=Q, beta=BETA):
+        self.q, self.beta = q, beta
+        if not (2 <= q <= order and cap >= 9):
+            raise ValueError("Need a nonempty grid, positive width and q >= 2")
         self.cap, self.order = C, N = cap, order
         self.width = width = C-8
         self.peaks = range(3-2*width, width+1)
         self.thresholds = range(self.peaks.start+1, width+1)
-        self.cells = [(s, k) for s in range(Q, N+1) for k in range(s-Q+1)]
+        self.cells = [(s, k) for s in range(q, N+1) for k in range(s-q+1)]
         self.s, self.k = np.array(self.cells, dtype=INT).T
         s, k = self.s, self.k
         self.counts = np.stack([s-k-1, k, np.ones_like(s), N-s, 2*(N-s), 2*(s-k-1)], axis=1)
-        gap = s-Q-k
-        base = BETA + 8*k
-        discount = (C-8)*(gap//11) + (C-BETA)*(gap//(Q-1))
+        gap = s-q-k
+        base = beta + 8*k
+        discount = (C-8)*(gap//11) + max(0, C-beta)*(gap//(q-1))
 
         active = [i for i in types(C) if i[0]]
         inactive = [i for i in types(C) if not i[0]]
@@ -60,12 +63,12 @@ class Domain:
         inactive_terms = np.array([terms(C, N, 0, i) for i in inactive], dtype=INT)
         self.G = np.zeros((N+1, len(inactive)), dtype=INT)
         self.H = np.zeros_like(self.G)
-        for size in range(Q, N+1):
+        for size in range(q, N+1):
             self.G[size], self.H[size] = np.array(
                 [terms(C, N, size, i)[4:6] for i in inactive], dtype=INT).T
         self.degrees = np.arange(C+1, dtype=INT)
         self.deficiency = np.array([[-Z(C, N-1-k, d) for d in range(C+1)]
-                                    for k in range(N-Q+1)], dtype=INT)
+                                    for k in range(N-q+1)], dtype=INT)
 
         columns = {}
 
@@ -90,7 +93,7 @@ class Domain:
         put("root", x, rhs=base)
         put("energy", x-2*e*pre, rhs=base-discount)
         # Survivor eligibility is added at the actual peak m.
-        put("reserve", rhs=Q-1)
+        put("reserve", rhs=q-1)
         for r in self.thresholds:
             early = pre & (self.score >= r)
             late = pre & ~early
@@ -165,7 +168,7 @@ def verify_prices(dom, path, expected=None):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     data = json.loads(Path(path).read_text())
-    assert data["parameters"] == [dom.cap, dom.order, Q, BETA]
+    assert data["parameters"] == [dom.cap, dom.order, dom.q, dom.beta]
     assert list(dom.thresholds) == data["thresholds"]
     prices = data["directions"]
     assert type(prices) is list and prices

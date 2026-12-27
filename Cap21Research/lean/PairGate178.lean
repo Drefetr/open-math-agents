@@ -61,7 +61,7 @@ theorem upper (s : Series 21 20 16 G T z D univ k p)
   unfold total
   omega
 
-def model178 : Erdos151.PriceCheck.Model := {model179 with n := 178}
+def model178 : Erdos151.PriceCheck.Model := problem 178
 
 theorem no_cap21_of_covered (cover : Covered) (h4 : G.CliqueFree 4) (cap : graphCap G 21) :
     False := by

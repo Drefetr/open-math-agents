@@ -9,8 +9,52 @@ A bare edge belongs to no triangle in the ambient graph.
 `G.CliqueFree 4`. First `no_cap21_178` excludes the cap at order 178.
 Then `no_cap21_of_178_le` lifts the exclusion to every larger order.
 Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
-The proof gives a sufficient order. Minimality for graphs and for the
-paired checker remains open here.
+The paired checker succeeds at 178 and provably fails at 177. Whether
+the graph theorem holds at 177 remains open here.
+
+## A universal obstruction at 177
+
+[Obstruction177.lean](lean/Obstruction177.lean) proves that no fitted
+offer exists at **(s, k, m) = (94, 35, −20)**. The strict degree comparison
+still has minimum margin 125, attained at degree 21. Reusing the 64
+directions and 219 lines from 178 covers 442,941 of 464,757 cells
+in 29,744,448 exact comparisons. Only the 21,816 residual cells were
+eligible for further search.
+
+The [denominator-four profile](lean/Seven177.lean) satisfies
+`jointWithSeven`. Its weighted rows defeat **every** price allowed by
+the paired checker, even with an arbitrary survivor cost function and
+an unrestricted list of thresholds. In `Erdos151.Cap21.Paired`,
+`obstruction177` rules out a fit, `rejects177` rejects each generated
+direction and `notCovered177` rules out full coverage. The companion
+`pairedCovered178` transfers the existing grid to the same interface.
+The [proof and search details](Refinements.md#why-the-paired-checker-fails-at-177)
+explain why this arithmetic obstruction leaves graph realisability,
+minimum denominator and lower orders of the paired checker undecided.
+
+## Parameterised paired checker
+
+* [PairedModel.lean](lean/PairedModel.lean) defines
+  `Erdos151.PriceCheck.Paired.model` from a cap, order, witness order,
+  excess floor, repair bill and child comparison floor. `Fits` checks
+  the deletion fees, crossing and penalty budget, terminal pairs and
+  strict comparison of the weighted totals. `Covered` ranges over the
+  model's entire grid.
+* [PairedGenerator.lean](lean/PairedGenerator.lean) computes the six bounds
+  for a bid with a nonempty list of supporting lines. The theorem `sound`
+  turns Boolean acceptance into a proof of `Fits`.
+* [PairedTerminal.lean](lean/PairedTerminal.lean) applies the terminal
+  bounds to the graph at the actual remaining order n − 1 − k, given
+  a proof of the child floor. It prices the inactive degrees separately.
+* [PairedBridge.lean](lean/PairedBridge.lean) checks the cap-20
+  specialisation against `model162` and proves `fits178_iff` for the
+  archived layout. The order-178 graph proof uses the generic terminal
+  theorem. Further graph applications still require the corresponding
+  host inequalities and witness and comparison proofs.
+* [paired_domain.py](paired_domain.py) computes integer prices at the
+  specified cap and order. Only the [178 adapter](paired178.py) shifts
+  the bounds to reuse the packed 179 columns. The arithmetic tests
+  also exercise caps 20 and 22 with different witness parameters.
 
 ## Paired certificates at 178
 
@@ -207,9 +251,8 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-350 cap-21 modules, their kernel replays and 655 axiom reports. The permitted axioms
-are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
-is needed to check the proof.
+358 modules, their kernel replays and 676 axiom reports. The permitted axioms
+are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
 
@@ -236,7 +279,9 @@ per worker. With the matching compiled AdaptiveClosure modules available,
 `--cap19 /path/to/oleans` reuses them.
 
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this
-directory. To regenerate either set of certificates separately, run
+directory. Run `python3 -B paired177.py` for the 177 grid, direct checks of
+the Lean witness and the two parameter controls. To regenerate either set
+of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
 

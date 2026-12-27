@@ -645,7 +645,96 @@ bounds, selects tables per row and regenerates the 39 modules.
 [Endpoint178.lean](lean/Endpoint178.lean) lifts the resulting exclusion
 to every larger order.
 
+## Why the paired checker fails at 177
+
+The [replay](paired177.py) evaluates the same 64 directions and 219
+supporting lines at n = 177. There are 12,561 support and deletion pairs
+and 37 peaks. Of 464,757 cells, 442,941 pass. The separate degree
+comparison has minimum 125 at degree 21. Among the remaining cells,
+(94, 35, −20) has best scaled margin −5,894,891 under the archived
+directions. This is the same cell used in the earlier scalar obstruction.
+
+The [new witness](lean/Seven177.lean) has 46 host entries. Twelve tags
+assign both terminal degrees to the nine surviving active entries.
+The denominator is four throughout. The following numbers are **numerators**.
+
+| Quantity | Value |
+|---|---:|
+| Stay, preliminary, last, inactive counts | 232, 140, 4, 332 |
+| Degree sums on the two terminal sides | 8,504 and 8,486 |
+| Comparison sums on those sides | 48 and 0 |
+| Required and available marked edges | 1,332 and 1,332 |
+| Paid surplus P and exterior marked sum R | 0 and 0 |
+| Bare crossing X | 7 |
+| Outside deficit, full deficit F and rounded sum | 0, 9, 7 |
+
+With zero slack, the outside deficit must vanish. The full deficit
+passes because 2 · 9 ≤ 4 · 7. The rounded sum attains the bound
+2 · 7 = 2X. Lean checks the whole `jointWithSeven` predicate,
+including the side comparisons, parity and first selection.
+
+### Why more prices cannot cover this cell
+
+[PairedRows.lean](lean/PairedRows.lean) translates each sample to the
+paired checker at the actual order. [Dual21.lean](lean/Dual21.lean)
+keeps the paid surplus and bare crossing in the lower bound, for
+arbitrary lists of integer thresholds. Write D for the denominator,
+T for the target and U for the total of the six fitted upper bounds
+with their group sizes. With the prices u, v and t defined above,
+[PairedDual.lean](lean/PairedDual.lean) gives
+
+    D T + u P + v X ≤ weighted price sum ≤ D U + t F + 2u R.
+
+Each survivor cost cancels against the charge on its attached pair.
+Splitting a host multiplicity among different tags preserves the
+cancellation. The funding inequality gives t F + 2u R ≤ u P + v X,
+so D > 0 forces T ≤ U. Every fit requires U < T. This rules out
+even arbitrary survivor costs satisfying the paired bounds.
+[Obstruction177.lean](lean/Obstruction177.lean) specialises the
+contradiction to the witness and rejects every generated direction.
+
+The obstruction concerns this arithmetic relaxation. Its fractional
+multiplicities give no graph counterexample. No minimality of the
+denominator or monotonicity in the order is used.
+
+### Reproducing the search
+
+Run `python3 -B paired177.py` for the solver-free replay of the prices
+and the archived Lean witness. To repeat the optional proposal search,
+choose a fresh output path and run
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search177.py /tmp/profile177.json
+```
+
+[search177.py](search177.py) first verifies that the cell is uncovered.
+It uses a rounded price from a continuous relaxation to keep candidates
+within one unit of their group maximum. For the integer search it tries
+initial maximum score 6, equal inactive degrees and active degree pairs
+differing by at most one. The four groups retain 547, 242, 2 and 358
+candidates. HiGHS chooses multiplicities subject to the side, parity,
+selection, payment and seven-neighbour constraints. With the versions
+below this reproduced the 49 weighted rows after attaching the tags.
+These search restrictions are only a way to find a witness. The
+universal bound on offers uses none of them.
+
 ## Using the general interface
+
+[PairedModel.lean](lean/PairedModel.lean) and
+[PairedGenerator.lean](lean/PairedGenerator.lean) use the cap and order
+of the supplied model throughout. For each k the generator computes the
+largest residual over all lines and degrees 0 through C. For each host
+it takes the least cost of those lines. For each selected row it checks
+all labels e and B, keeping score ties in both groups.
+[PairedTerminal.lean](lean/PairedTerminal.lean) proves the terminal
+inequality using the model's child floor at the remaining order.
+
+The [bridge](lean/PairedBridge.lean) proves the existing cap-20 model
+is an instance by definitional equality. For the packed 178 certificate
+it adds 4f back to each active bound. There are s active rows, so the
+total and the target both increase by 4sf. The terminal prices agree
+because 179 − 1 − (k + 1) = 178 − 1 − k. Thus the original fit and
+the translated fit are equivalent whenever k + 1 ≤ s.
 
 [TrialInterface.lean](lean/TrialInterface.lean) defines `Trial`, indexed
 by the graph order. `Trial.route` takes a parameterised price model, the

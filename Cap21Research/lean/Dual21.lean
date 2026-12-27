@@ -128,7 +128,7 @@ private theorem cuts {D : ℤ} {L : Profile} (ok : ∀ a ∈ L, a.2.ok)
       linarith only [p,q,u,w]
     · simp only [Erdos151.Cap19.Slice.value,if_neg h,zero,mul_zero,le_refl]
 
-private theorem limit_formula (L : Profile) (l : Bounds) :
+theorem limit_formula (L : Profile) (l : Bounds) :
     ws L (fun y => y.limit l) =
       l.stay*count L stay + l.pre*count L pre + l.last*count L last +
       l.idle*count L idle + l.d0*count L d0 + l.d1*count L d1 := by
@@ -137,10 +137,32 @@ private theorem limit_formula (L : Profile) (l : Bounds) :
   funext y
   cases e : y.role <;> simp [Sample.limit,e]
 
+/- Keep the payment and crossing terms for stronger terminal tests. -/
+set_option maxHeartbeats 1800000 in
+theorem priced_lower {n : ℕ} {L : Profile} {D : ℤ} (h : feasible n D L) (b : Bid) :
+    D*(atOrder n).target b.toBid 94 35 (-20) + (b.paid : ℤ)*ws L Sample.paid +
+      (b.crossing : ℤ)*ws L Sample.crossing ≤ ws L (fun y => y.value n b) := by
+  obtain ⟨_,ok,_,_,_,_,_,_,u,v,w,z,_,_,f,g,h,root,energy,reserve,tab⟩ := h
+  have good : ∀ a ∈ L, a.2.ok := fun a ha => of_decide_eq_true (List.all_eq_true.mp ok a ha)
+  have k := cuts good root energy tab b.cuts
+  have hz := mul_nonneg (Int.natCast_nonneg b.z) z
+  have hf := mul_le_mul_of_nonneg_left f (Int.natCast_nonneg b.f)
+  have hg := mul_nonneg (Int.natCast_nonneg b.g) g
+  have hh := mul_nonneg (Int.natCast_nonneg b.h) h
+  have hr := mul_le_mul_of_nonneg_left root (Int.natCast_nonneg b.root)
+  have he := mul_le_mul_of_nonneg_left energy (Int.natCast_nonneg b.energy)
+  have hs := mul_le_mul_of_nonneg_left reserve (Int.natCast_nonneg b.reserve)
+  have base : (atOrder n).base 35 = 296 := rfl
+  have disc : (atOrder n).loss 94 35 = 49 := by change model179.loss 94 35 = 49; decide
+  have q : ((atOrder n).q - 1 : ℕ) = 19 := rfl
+  simp only [Sample.value,add,scale,Model.target,base,disc,q,u,v,w,Nat.cast_ofNat]
+  linarith only [k,hz,hf,hg,hh,hr,he,hs]
+
 set_option maxHeartbeats 1800000 in
 theorem obstruction {n : ℕ} {L : Profile} {D : ℤ} (h : feasible n D L) (b : Bid) :
     Scalar.accepts (atOrder n) b 94 35 (-20) = false := by
-  obtain ⟨pos,ok,stay,pre,last,idle,d0,d1,u,v,w,z,paid,cross,f,g,h,root,energy,reserve,tab⟩ := h
+  have bound := priced_lower h b
+  obtain ⟨pos,ok,stay,pre,last,idle,d0,d1,_,_,_,_,paid,cross,_⟩ := h
   have good : ∀ a ∈ L, a.2.ok := fun a ha => of_decide_eq_true (List.all_eq_true.mp ok a ha)
   let l := Scalar.price (atOrder n) b 94 35 (-20)
   have upper : ws L (fun y => y.value n b) ≤ D*(atOrder n).total l 94 35 := by
@@ -150,24 +172,13 @@ theorem obstruction {n : ℕ} {L : Profile} {D : ℤ} (h : feasible n D L) (b : 
     norm_num
     exact le_of_eq (by ring)
   have lower : D*(atOrder n).target b.toBid 94 35 (-20) ≤ ws L (fun y => y.value n b) := by
-    have k := cuts good root energy tab b.cuts
-    have hz := mul_nonneg (Int.natCast_nonneg b.z) z
     have hp := mul_nonneg (Int.natCast_nonneg b.paid) paid
     have hc := mul_nonneg (Int.natCast_nonneg b.crossing) cross
-    have hf := mul_le_mul_of_nonneg_left f (Int.natCast_nonneg b.f)
-    have hg := mul_nonneg (Int.natCast_nonneg b.g) g
-    have hh := mul_nonneg (Int.natCast_nonneg b.h) h
-    have hr := mul_le_mul_of_nonneg_left root (Int.natCast_nonneg b.root)
-    have he := mul_le_mul_of_nonneg_left energy (Int.natCast_nonneg b.energy)
-    have hs := mul_le_mul_of_nonneg_left reserve (Int.natCast_nonneg b.reserve)
-    have base : (atOrder n).base 35 = 296 := rfl
-    have disc : (atOrder n).loss 94 35 = 49 := by change model179.loss 94 35 = 49; decide
-    have q : ((atOrder n).q - 1 : ℕ) = 19 := rfl
-    simp only [Sample.value,add,scale,Model.target,base,disc,q,u,v,w,Nat.cast_ofNat]
-    linarith only [k,hz,hp,hc,hf,hg,hh,hr,he,hs]
+    omega
   apply Bool.eq_false_iff.mpr
   intro win
   exact not_lt_of_ge (lower.trans upper) (mul_lt_mul_of_pos_left (of_decide_eq_true win) pos)
 
+#print axioms priced_lower
 #print axioms obstruction
 end Erdos151.Cap21.Limit
