@@ -74,6 +74,24 @@ FRINGE_GROUPS = [
     ["FringeBlock01_177", "FringeBlock02_177", "FringeBlock03_177", "FringeBlock04_177", "FringeBlock05_177", "FringeBlock06_177", "FringeBlock07_177", "FringeBlock08_177", "FringeBlock09_177", "FringeBlock10_177", "FringeBlock11_177"],
     ["FringeObstruction177"],
 ]
+EIGHT_GROUPS = [
+    ["EightProfiles"],
+    ["EightPrices", "EightDiagnostics177"],
+    ["EightDual", "EightTrial", "EightGenerator", "EightRepair177"],
+    ["EightBlock01_177", "EightBlock02_177", "EightBlock03_177", "EightBlock04_177", "EightBlock05_177",
+     "EightBlock06_177", "EightBlock07_177", "EightBlock08_177", "EightBlock09_177", "EightBlock10_177",
+     "EightBlock11_177", "EightBlock12_177", "EightPlan"],
+    ["EightGone", "EightCaps"],
+    ["EightOff0_0", "EightOff1_0", "EightOff2_0", "EightOff3_0", "EightDel0_0", "EightDel0_1",
+     "EightDel0_2", "EightDel1_0", "EightDel1_1", "EightDel1_2", "EightDel2_0", "EightDel2_1",
+     "EightDel2_2", "EightDel3_0", "EightDel3_1", "EightDel3_2", "EightTag0_0", "EightTag1_0",
+     "EightTag2_0", "EightTag3_0", "EightStay0_0", "EightStay1_0", "EightStay2_0", "EightStay3_0",
+     "EightRows"],
+    ["EightBound"],
+    ["EightScreen"],
+    ["EightExclusion177"],
+    ["EightObstruction177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -82,7 +100,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -307,6 +325,60 @@ REPORTS = {
     "FringeObstruction177": {"allBacked177", "fringeHistogram177", "fringeGrid177", "fringeProfile177",
                              "fringeMinimum177", "fringeObstruction177", "fringeCell177",
                              "fringeCheck177", "fringeNotCovered177", "fringeCovered178"},
+    "EightProfiles": {"profile", "profile"},
+    "EightPrices": {"disjoint", "lift", "inherit_cell"},
+    "EightDiagnostics177": {"swapMass177", "swap_rejects"},
+    "EightDual": {"eightPaid", "eightFunding", "live", "eightObstruction"},
+    "EightTrial": {"mass_nonneg", "count_valid", "terminal", "select_graph"},
+    "EightGenerator": {"mem_amounts", "sound", "checkCell_sound"},
+    "EightRepair177": {"wholeSides177", "wholeLive177", "wholeChecks177", "wholeProfile177"},
+    "EightBlock01_177": {"eightBlock01_ok", "eightBlock02_ok", "eightBlock03_ok"},
+    "EightBlock02_177": {"eightBlock04_ok", "eightBlock05_ok", "eightBlock06_ok"},
+    "EightBlock03_177": {"eightBlock07_ok", "eightBlock08_ok", "eightBlock09_ok"},
+    "EightBlock04_177": {"eightBlock10_ok", "eightBlock11_ok", "eightBlock12_ok"},
+    "EightBlock05_177": {"eightBlock13_ok", "eightBlock14_ok", "eightBlock15_ok"},
+    "EightBlock06_177": {"eightBlock16_ok", "eightBlock17_ok", "eightBlock18_ok"},
+    "EightBlock07_177": {"eightBlock19_ok", "eightBlock20_ok", "eightBlock21_ok"},
+    "EightBlock08_177": {"eightBlock22_ok", "eightBlock23_ok", "eightBlock24_ok"},
+    "EightBlock09_177": {"eightBlock25_ok", "eightBlock26_ok", "eightBlock27_ok"},
+    "EightBlock10_177": {"eightBlock28_ok", "eightBlock29_ok", "eightBlock30_ok"},
+    "EightBlock11_177": {"eightBlock31_ok", "eightBlock32_ok", "eightBlock33_ok"},
+    "EightBlock12_177": {"eightBlock34_ok"},
+    "EightPlan": {"idleLines"},
+    "EightGone": {"deletion"},
+    "EightCaps": {"linesOK"},
+    "EightOff0_0": {"off_0_0"},
+    "EightOff1_0": {"off_1_0"},
+    "EightOff2_0": {"off_2_0"},
+    "EightOff3_0": {"off_3_0"},
+    "EightDel0_0": {"del_0_8"},
+    "EightDel0_1": {"del_0_13"},
+    "EightDel0_2": {"del_0_18"},
+    "EightDel1_0": {"del_1_8"},
+    "EightDel1_1": {"del_1_13"},
+    "EightDel1_2": {"del_1_18"},
+    "EightDel2_0": {"del_2_8"},
+    "EightDel2_1": {"del_2_13"},
+    "EightDel2_2": {"del_2_18"},
+    "EightDel3_0": {"del_3_8"},
+    "EightDel3_1": {"del_3_13"},
+    "EightDel3_2": {"del_3_18"},
+    "EightTag0_0": {"tag_0_8"},
+    "EightTag1_0": {"tag_1_8"},
+    "EightTag2_0": {"tag_2_8"},
+    "EightTag3_0": {"tag_3_8"},
+    "EightStay0_0": {"stay_0_8"},
+    "EightStay1_0": {"stay_1_8"},
+    "EightStay2_0": {"stay_2_8"},
+    "EightStay3_0": {"stay_3_8"},
+    "EightRows": {"inactive", "transport", "survivor"},
+    "EightBound": {"cancel", "zero_rule", "pair", "row"},
+    "EightScreen": {"funding", "bound", "interval_bound", "exclusion"},
+    "EightExclusion177": {"certified0", "certified1", "certified2", "certified3", "forcedBand177",
+                          "noJoint177"},
+    "EightObstruction177": {"allEight177", "eightGrid177", "eightProfile177", "eightClassification177",
+                            "eightMinimum177", "eightObstruction177", "eightCell177", "eightCheck177",
+                            "eightNotCovered177", "eightCovered178"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -482,6 +554,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_fork177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_first177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fringe177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_eight177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -566,7 +639,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

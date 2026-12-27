@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Integral degree-eight counts at 177
+
+At **(94, 35, −20)** let A count the initially active survivors with
+initial marked degree q = 8 that are no longer live. Keep the exact
+broad-only count H and first deletion from the previous tests.
+
+**122 of the 123 branches survive.** [eightClassification177](lean/EightObstruction177.lean)
+proves the classification over the full host domain in both incidence modes.
+Only (4, 10) with H positive and a deletion of excess at least 12 fails.
+Even before imposing either integer count, [forcedBand177](lean/EightExclusion177.lean)
+forces **457/12 < A + H < 116/3** and first score 13 on that branch.
+At the other 122 branches, 34 checked assignments achieve A + H = 38
+at the previous minimum H. All 52 layer pairs remain represented.
+
+[Swap177](lean/EightDiagnostics177.lean) fails at A = 2365/64.
+[Whole177](lean/EightRepair177.lean) restores A = 37, H = 1 at denominator
+64 on the same five pairs while preserving both terminal histograms
+and every live entry. This still blocks the strengthened checker at 177.
+See the [branch table, proof and replay](Refinements.md#integral-degree-eight-counts-at-177).
+
 ## Integral broad-only counts at 177
 
 At **(94, 35, −20)**, enforcing an integer count H of nonlive survivors
@@ -20,7 +40,8 @@ selected by g ≤ 8 but omitted by q = 8 rejects FirstLive177 at H = 65/64.
 with the same hosts, live entries and two terminal degree histograms.
 The repair works at all five original layer pairs.
 
-**All 123 branches survive.** For light and broad layer counts i and j,
+With only H required integral among these two counts, **all 123 branches survive.**
+For light and broad layer counts i and j,
 [fringeMinimum177](lean/FringeObstruction177.lean) proves that the minimum H
 over all hosts is zero on the zero branches and max(1, j − i) on the
 positive branches. Lean checks 33 explicit assignments in both modes.
@@ -604,7 +625,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-540 modules, their kernel replays and 1,350 axiom reports. The permitted axioms
+591 modules, their kernel replays and 1,460 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

@@ -2720,6 +2720,141 @@ python3 -B search_fringe177.py
 OPENBLAS_NUM_THREADS=1 python3 -B search_fringe177.py --regenerate new-fringe
 ```
 
+## Integral degree-eight counts at 177
+
+### Two disjoint counts on one assignment
+
+Fix (s, k, m) = (94, 35, −20). Among the 58 initially active survivors,
+let A count the nonlive rows with q = 8. Let H count the nonlive rows
+with g ≤ 8 and q ≠ 8. The support flags record whether H is positive
+and whether at least one deletion has excess ≥ 12 (Z positive).
+
+[EightTrial](lean/EightTrial.lean) takes A and H from the same graph
+trial as the first host, labels and layer counts. With i light layers,
+i ≤ A, i = 0 iff A = 0, and A + H ≤ s − (k+1). The last inequality
+uses disjointness of the row indicators. [EightGenerator](lean/EightGenerator.lean)
+enumerates these integer choices after the previous checker has failed.
+It retains the earlier test for k = 0. [EightPrices](lean/EightPrices.lean)
+adds an independent signed rate on A to the earlier rate on H.
+The graph summation and [profile dual](lean/EightDual.lean) both cancel
+each rate against its exact count. A zero rate lifts the earlier fits.
+
+### What happens to Swap177
+
+In units of 1/64, the two numerators in Swap177 are 2365 and 64.
+[swap_rejects](lean/EightDiagnostics177.lean) excludes this assignment
+for any integers A and H, on every branch in either mode.
+
+[Whole177](lean/EightRepair177.lean) moves three survivor units from
+host (9,12,1,9) to (8,13,2,8) and one preliminary deletion unit from
+(15,6,1,15) with (e,B) = (1,6) to (14,7,2,14) with (e,B) = (0,7).
+Reattaching nonlive pairs increases the bare loss numerator from 14 to 15.
+Both terminal degree histograms, all five live entries representing 19
+surviving vertices of total excess 22, the inactive rows, the last row
+and the full first host are preserved. The new A = 37 and H = 1 work
+at every original pair (2,2), (2,3), (3,3), (3,4) and (4,4).
+The remaining host weights can still be fractional.
+
+### Full-domain classification
+
+[eightClassification177](lean/EightObstruction177.lean) is an equivalence
+for every valid pair and flag choice in the previous 123-branch region.
+It quantifies over both incidence modes. There is no denominator bound,
+prescribed first host or restricted list of allowable hosts.
+
+| H | Z | Previous branches | With A integral | Excluded |
+| --- | --- | ---: | ---: | ---: |
+| 0 | 0 | 10 | 10 | 0 |
+| 0 | positive | 10 | 10 | 0 |
+| positive | 0 | 51 | 51 | 0 |
+| positive | positive | 52 | 51 | 1 |
+| Total | | 123 | 122 | 1 |
+
+The pair (4,10) still works with Z = 0. All 52 distinct layer pairs remain.
+For every retained branch, one of 34 exact assignments realizes both modes.
+The kernel checks their union against the region on all 703 pairs and
+all four flag choices. Each uses A = 38 − H. The value 38 is a construction
+choice. The checker ranges over all compatible counts. The earlier
+lower bound on H still applies, so `eightMinimum177` gives the minimum
+H even with A integral. No minimality of A is asserted.
+
+| Minimum H | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Branches | 20 | 38 | 16 | 14 | 12 | 10 | 7 | 4 | 1 | 122 |
+
+### Why (4,10) fails when both flags are positive
+
+[forcedBand177](lean/EightExclusion177.lean) starts from `jointFirst`,
+before enforcing integrality of either A or H. For every possible
+first host it proves translated initial score 13 and
+
+    457/12 < A + H < 116/3.
+
+Thus integrality of the sum alone excludes this branch. The previous
+minimum-H assignment had H = 6 and A + H approximately 38.461.
+
+Here is the arithmetic in [EightScreen](lean/EightScreen.lean).
+Let D be the denominator, C the combined numerator and r the common
+signed rate on A and H. For a plan with base target t, column upper
+bound u and first credit c, any assignment satisfies
+
+    r C < D (u − t − c + 1).
+
+Otherwise the two count terms fund a target one unit above u after the
+first credit. The weighted column upper bound gives a contradiction.
+The extra unit lets the proof work directly in integers even when
+C/D is fractional. The table gives the exact gaps t + r x + c − u at
+the indicated integer test values x.
+
+| First score | x | r | c | Gap |
+| --- | ---: | ---: | ---: | ---: |
+| ≤ 12 | 38 | −730714564 | 0 | 680400155 |
+| ≤ 12 | 39 | 1411659016 | 0 | 1503069451 |
+| 13 | 38 | −2077017400 | 35943867801 | 178556665 |
+| 13 | 39 | 3286278825 | 26477887975 | 1215645811 |
+
+The first two bounds are incompatible even over the rationals.
+The last two use the full first deletion at score 13 and imply the
+displayed interval. The cap bounds the first score by 13.
+
+The four [plans](lean/EightPlan.lean) check inactive rows, deletion
+states, attached labels and surviving hosts separately. The
+[packed tables](lean/EightCaps.lean) store 43 bounds on sums of terminal
+degrees and 560 bounds indexed by initial active marked degree, exterior
+marked degree and remaining bare degree per plan. Kernel reduction
+checks the inequalities at every index. [EightRows](lean/EightRows.lean)
+transfers them to arbitrary valid columns. [EightBound](lean/EightBound.lean)
+pairs the two inactive line charges with the original host and proves
+the transfer sums to zero. This uses the repeated inactive degree in
+the joint profile definition. The exclusion concerns those profiles.
+It supplies neither a fitted graph price for this branch nor a reason
+to impose equal inactive degrees on an actual graph.
+
+For each of the 122 retained branches, `eightObstruction177` excludes
+every funded fit at the displayed first host and counts. Whole177 alone
+proves the cell obstruction. The strengthened checker fails at 177
+and inherits coverage at 178. This classification needs no external
+column hypotheses for the 123 branches. It leaves the status of the
+earlier 80 exclusions unchanged. Realizability of the profiles as
+graphs and the order-177 graph question remain open.
+
+### Reproduction
+
+[search_eight177.py](search_eight177.py) reads the checked profiles and
+[integer plans](eight_cuts177.json). It replays the 122 branches and
+recomputes the four gaps directly over 135,744 survivor columns, 23,387
+preliminary deletions, 5,253 last deletions and 82,995 inactive columns.
+It also reconstructs the packed bounds. This default check is part of
+`verify.py --arithmetic-only`. The optional search proposes columns
+with SciPy and reconstructs rational weights with SymPy. It compares
+the twelve generated profile modules and four plans byte for byte.
+Use a fresh output directory.
+
+```sh
+python3 -B search_eight177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_eight177.py --regenerate new-eight
+```
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the
