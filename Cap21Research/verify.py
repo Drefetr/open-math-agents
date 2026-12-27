@@ -123,12 +123,17 @@ MAXIMUM_GROUPS = [
     ["MaxColumns", "MaxStay"],
     ["MaxRows"], ["MaxBound"], ["MaxScreen"], ["MaxSchedule"], ["MaxRates"],
     ["MaxRegions"], ["MaxLookup"], ["MaxValid"],
+    ["SpectrumFixed"],
     [f"MaxBlock{k:02d}_177" for k in range(1, 41)],
     ["MaxAttained"],
     [f"MaxVec{k:02d}" for k in range(14)],
     [f"MaxTag{k}_0" for k in range(53)],
     [f"MaxStay{k}_0" for k in range(53)],
     ["MaxCertificates"], ["Maximum177"],
+    ["SpectrumAttach", "SpectrumGrid"], ["SpectrumHosts"], ["SpectrumLive"],
+    ["SpectrumCuts"], ["SpectrumInterval"],
+    [f"SpectrumZero{k:02d}" for k in range(1, 10)],
+    ["SpectrumEnds"], ["Spectrum177"],
 ]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
@@ -566,11 +571,31 @@ REPORTS = {
     "PositiveExclusion177": {"forcedZero"},
     "PositiveObstruction177": {"positiveClassification177", "positiveMinimum177", "positiveCount177",
                                "positiveObstruction177"},
-    **{f"MaxBlock{k:02d}_177": {f"attained{i}" for i in range(3*k-2, min(3*k+1, 120))}
+    **{f"MaxBlock{k:02d}_177": {f"{kind}{i}" for kind in ("fixed", "attained")
+                                 for i in range(3*k-2, min(3*k+1, 120))}
        for k in range(1, 41)},
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Spectrum177": {"spectrum177", "spectrumClassification177", "spectrumEnds177", "spectrumObstruction177",
+                    "spectrumTable177", "spectrumWitness177"},
+    "SpectrumAttach": {"attached_append", "local_join", "tag_totals", "tally_join"},
+    "SpectrumCuts": {"eight_join", "excess_join"},
+    "SpectrumEnds": {"allEnds"},
+    "SpectrumFixed": {"fixed", "forget"},
+    "SpectrumGrid": {"spectrumGrid177", "spectrumLookup177", "spectrumSize177"},
+    "SpectrumHosts": {"feasible_join", "first_append", "joint_join"},
+    "SpectrumInterval": {"add", "between", "common", "scale"},
+    "SpectrumLive": {"crossing_sum", "live_join", "seven_join", "slack_sum"},
+    "SpectrumZero01": {"zero1", "zero2", "zero5"},
+    "SpectrumZero02": {"zero10", "zero11", "zero18"},
+    "SpectrumZero03": {"zero20", "zero23", "zero24"},
+    "SpectrumZero04": {"zero25", "zero26", "zero27"},
+    "SpectrumZero05": {"zero30", "zero31", "zero32"},
+    "SpectrumZero06": {"zero37", "zero38", "zero43"},
+    "SpectrumZero07": {"zero44", "zero48", "zero69"},
+    "SpectrumZero08": {"zero70", "zero78", "zero79"},
+    "SpectrumZero09": {"zero117", "zero86"},
     "MaxProfile": {"sound"},
     "MaxPlan": {"idleLines"},
     "MaxCaps": {"linesOK"},
@@ -770,6 +795,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_bare177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_positive177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_maximum177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_spectrum177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -786,6 +812,11 @@ def audit(name, src, log):
         "Erdos151.PriceCheck.Paired.Live.Exact.sound", "Erdos151.PriceCheck.Paired.Live.sound"
     }:
         raise ValueError("Inspect both live generators")
+    if name == "SpectrumFixed" and {t for t, _ in reports if t.endswith(".fixed")} != {
+        "Erdos151.Cap21.Limit.Maximum.Point.check.fixed",
+        "Erdos151.Cap21.Limit.Maximum.Point.tailCheck.fixed"
+    }:
+        raise ValueError("Inspect both fixed-count endpoint certificates")
     if name == "TrialBudget" and {t for t, _ in reports if t.endswith(".cut")} != {
         "Erdos151.Adaptive.Trial.Ready.cut", "Erdos151.Adaptive.Trial.Marginals.Matched.cut"
     }:

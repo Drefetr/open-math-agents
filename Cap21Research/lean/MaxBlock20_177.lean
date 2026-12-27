@@ -1,4 +1,4 @@
-import MaxProfile
+import SpectrumFixed
 
 namespace Erdos151.Cap21.Limit.Maximum
 open LiveCell Role
@@ -67,11 +67,14 @@ def M058_177Entries : Entries := [
 
 def point58 : Point := ⟨⟨true,false⟩,⟨6,10⟩,2⟩
 
-theorem attained58 : point58.attained := by
-  apply Point.check.sound (h:=4) (a:=34) (D:=47804192857593801029703752)
+theorem fixed58 : Fixed point58.pair point58.flags 4 34 point58.bound := by
+  apply Point.check.fixed (p:=point58) (h:=4) (a:=34) (D:=47804192857593801029703752)
     (L:=M058_177Hosts) (U:=M058_177Entries)
   decide +kernel
 
+theorem attained58 : point58.attained := point58.forget fixed58
+
+#print axioms fixed58
 #print axioms attained58
 
 def M059_177Hosts : Profile := [
@@ -138,11 +141,14 @@ def M059_177Entries : Entries := [
 
 def point59 : Point := ⟨⟨true,false⟩,⟨7,7⟩,21⟩
 
-theorem attained59 : point59.attained := by
-  apply Point.check.sound (h:=1) (a:=37) (D:=825968326526857917384624)
+theorem fixed59 : Fixed point59.pair point59.flags 1 37 point59.bound := by
+  apply Point.check.fixed (p:=point59) (h:=1) (a:=37) (D:=825968326526857917384624)
     (L:=M059_177Hosts) (U:=M059_177Entries)
   decide +kernel
 
+theorem attained59 : point59.attained := point59.forget fixed59
+
+#print axioms fixed59
 #print axioms attained59
 
 def M060_177Hosts : Profile := [
@@ -208,11 +214,14 @@ def M060_177Entries : Entries := [
 
 def point60 : Point := ⟨⟨true,false⟩,⟨7,8⟩,16⟩
 
-theorem attained60 : point60.attained := by
-  apply Point.check.sound (h:=1) (a:=37) (D:=98113420254239857082320)
+theorem fixed60 : Fixed point60.pair point60.flags 1 37 point60.bound := by
+  apply Point.check.fixed (p:=point60) (h:=1) (a:=37) (D:=98113420254239857082320)
     (L:=M060_177Hosts) (U:=M060_177Entries)
   decide +kernel
 
+theorem attained60 : point60.attained := point60.forget fixed60
+
+#print axioms fixed60
 #print axioms attained60
 
 end Erdos151.Cap21.Limit.Maximum

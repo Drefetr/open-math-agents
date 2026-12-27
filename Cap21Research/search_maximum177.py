@@ -34,7 +34,7 @@ def records():
         m = re.fullmatch(r"⟨⟨(true|false),(true|false)⟩,⟨(\d+),(\d+)⟩,(\d+)⟩", desc)
         u, v, i, j, bound = m.groups()
         code = "".join(str(int(t == "true")) for t in (u, v))
-        proof = text.split(f"theorem attained{k} :", 1)[1].split("#print", 1)[0]
+        proof = text.split(f"theorem fixed{k} :", 1)[1].split("#print", 1)[0]
         key = f"M{k:03d}_177"
         assert f"(L:={key}Hosts) (U:={key}Entries)" in proof
         h, a, den = map(int, re.search(r"\(h:=(\d+)\) \(a:=(\d+)\) \(D:=(\d+)\)", proof).groups())

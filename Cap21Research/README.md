@@ -12,6 +12,19 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Exact integral bare crossing counts at 177
+
+At **(94, 35, −20)** every retained branch admits exactly the integers
+**0 through its own maximum**, inclusive. The [branch table](spectrum177.csv)
+lists the 122 intervals. The two incidence modes give the same set of
+2,271 distinct branch/count pairs. Three branches admit only zero.
+
+[**spectrum177**](lean/Spectrum177.lean) proves this equality on the full
+host domain. Within each branch, one choice of the two survivor counts,
+first host and denominator suffices for the whole interval. This is a
+result about rational profiles of the checker. It leaves the order-177
+graph question open. See the [proof and replay](Refinements.md#exact-integral-bare-crossing-counts-at-177).
+
 ## Maximum integral bare crossings at 177
 
 At **(94, 35, −20)**, [maximum177](lean/Maximum177.lean) gives the
@@ -680,7 +693,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-891 modules, their kernel replays and 2,001 axiom reports. The permitted axioms
+909 modules, their kernel replays and 2,176 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -721,6 +734,7 @@ Run `python3 -B search_exact177.py` for the coupled count grid and
 `python3 -B search_shared177.py` for the shared layers and sizes.
 Run `python3 -B link177.py` for the independent census of links.
 Run `python3 -B search_maximum177.py` for the exact maxima replay.
+Run `python3 -B search_spectrum177.py` for every intermediate assignment.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

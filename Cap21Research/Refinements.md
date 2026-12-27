@@ -3058,7 +3058,9 @@ section determines the largest feasible X in each retained branch.
 Fix support 94, deletion index 35 and peak −20. In the table, the first
 bit is 1 when the broad-only count H is positive. The second bit is 1
 when the count Z of deletions of excess at least 12 is positive.
-Rows give the two nested layer counts. **Zero** means a retained branch
+Rows give the two nested layer counts. Each numerical entry m represents
+the full interval **0 through m**, by the [interval theorem](#exact-integral-bare-crossing-counts-at-177).
+**Zero** means a retained branch
 that forces X = 0. A dash means the branch lies outside the 122 retained
 by the preceding tests.
 
@@ -3146,8 +3148,8 @@ gives that lookup a maximum interpretation.
   only at (2,2), with value 34 + [Z > 0] − 2[H > 0].
   `crossing35_iff` identifies the unique branch attaining 35.
 * `maximumSpectrum177` gives the union over all retained branches.
-  Each integer 0 through 35 occurs as a maximum. Whether each individual
-  branch has gaps between zero and its maximum is a separate question.
+  Each integer 0 through 35 occurs as a maximum. The branchwise
+  interval theorem below fills in all smaller values.
 
 The maximisers have H+A equal to 37, 38 or 39 in 11, 98 or 13 branches
 respectively. The chosen maximisers at 10 (1,5), (1,6) and (1,7) have
@@ -3217,6 +3219,64 @@ reconstruction for attaining assignments. The replay uses integers
 with overflow checks and needs no optimisation solver. The standard
 [verification script](verify.py) includes this replay and all new Lean
 modules. The cap-21 graph endpoint remains 178.
+
+## Exact integral bare crossing counts at 177
+
+The [spectrum table](spectrum177.csv) gives one inclusive interval per
+branch. For every retained pair of support flags and extinction counts,
+`spectrum177` proves that the attainable natural numbers are exactly
+`Set.Icc 0 (maxCrossing f b)`. The upper implication uses the full-domain
+[maximum theorem](lean/Maximum177.lean). The reverse implication constructs
+a single assignment for both values of the incidence flag at each X.
+
+| H | Z | Branches | Distinct branch/count pairs |
+| --- | --- | ---: | ---: |
+| 0 | 0 | 10 | 238 |
+| 0 | ≥ 1 | 10 | 249 |
+| ≥ 1 | 0 | 51 | 862 |
+| ≥ 1 | ≥ 1 | 51 | 922 |
+| Total | | 122 | 2,271 |
+
+The zero-only branches are 00 at (10,10) and 10 at (1,8) and (4,10).
+[SpectrumGrid](lean/SpectrumGrid.lean) proves the length and uniqueness
+of the enumeration. [Spectrum177](lean/Spectrum177.lean) identifies its
+membership predicate with feasibility. `spectrumClassification177` also
+handles the empty branch discarded before the 122-branch calculation.
+
+### Compatible endpoints
+
+The arithmetic profiles have rational weights. Mixing arbitrary feasible
+profiles could change an integer survivor count or remove the required
+unit of first-host mass. [SpectrumEnds](lean/SpectrumEnds.lean) pairs
+profiles at zero and at the maximum with the same H, degree-eight count A
+and first host. Of the 119 positive maxima, 93 match the old zero profiles.
+The other 26 use new assignments in `SpectrumZero01` through `SpectrumZero09`.
+The old zero profiles also handle the three singleton intervals.
+
+[SpectrumAttach](lean/SpectrumAttach.lean) shifts the tag indices of the
+second profile by the length of the first surviving host list. This
+preserves the attachment of each tag even when a host splits between tags.
+[SpectrumHosts](lean/SpectrumHosts.lean) verifies host sums and the first
+deletion. [SpectrumLive](lean/SpectrumLive.lean) adds the terminal budgets,
+including the gap rounded separately on each tag. [SpectrumCuts](lean/SpectrumCuts.lean)
+carries all thresholds, layer counts and support tests through addition.
+
+### One denominator per interval
+
+Let the endpoints at 0 and m have positive denominators d and e. For
+m > 0 and any integer X between them, take e(m−X) copies of the first
+and dX copies of the second. Omit a summand of multiplicity zero. The
+combined denominator is dem and the bare mass is demX. When m = 0,
+the original zero assignment suffices. [SpectrumInterval](lean/SpectrumInterval.lean)
+proves the construction for any two compatible endpoints.
+`spectrumWitness177` fixes H, A, the first host and the denominator before
+quantifying over X. `spectrumObstruction177` rules out every fitted price of
+the current checker at these counts, even when chosen separately for each X.
+
+Run `python3 -B search_spectrum177.py` to read back the Lean rows, check
+both formulas for X, replay all 2,271 assignments with integer arithmetic
+and compare the resulting intervals to the CSV. The denominators describe
+weighted profiles. These assignments do not establish graph realisability.
 
 ## Repeating the tests
 
