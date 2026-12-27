@@ -18,10 +18,13 @@ def liveTens (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) :=
 def eights (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) (z : Fin n) :=
   (liveSet G T).filter fun x => (markedGraph G).Adj z x ∧ extraAt G T x = 0
 
-theorem witness_clients (h4 : G.CliqueFree 4) (w : Witness G Q)
+theorem witness_transfer (h4 : G.CliqueFree 4) (w : Witness G Q)
     (sub : ∀ v ∈ Q.support, v ∈ T) (e : Q.Adj z y)
     (peak : LowPeak C G T m) (zero : extraAt G T z = 0) (small : Q.edgeFinset.card ≤ 107) :
-    (eights G T z).card + 3 ≤ (liveTens G T).card := by
+    ∃ (R : SimpleGraph (Fin 67)) (a : Fin 67), R.CliqueFree 4 ∧ Minimal R ∧
+      (∀ i ∈ sites R, R.degree i ≤ 10) ∧ Thin R ∧ R.edgeFinset.card ≤ 107 ∧ R.degree a = 8 ∧
+      (eights G T z).card ≤ (lights R (R.neighborFinset a)).card ∧
+      (allTens R).card ≤ (liveTens G T).card := by
   obtain ⟨lo,en⟩ := intrinsic20 h4 w
   rw [exc,Relabel.mass_size] at en
   have size : order Q ≤ 24 := by omega
@@ -46,8 +49,6 @@ theorem witness_clients (h4 : G.CliqueFree 4) (w : Witness G Q)
   have copy : R.degree (l.f z) = 8 := by
     have := l.degrees e
     rwa [degree_eq,degree_eq,eight,eq_comm] at this
-  have bound := client_bound (from_four (l.free (h4.anti (fun _ _ h => (w.1 h).1))))
-    (l.minimal w.2) top thin edges copy
   have full : Q.neighborFinset z = (liveSet G T).filter ((markedGraph G).Adj z) := by
     apply eq_of_subset_of_card_le
     · intro x hx
@@ -89,13 +90,19 @@ theorem witness_clients (h4 : G.CliqueFree 4) (w : Witness G Q)
       obtain ⟨_,a⟩ := mem_sites.mp (mem_filter.mp hi).1
       obtain ⟨_,b⟩ := mem_sites.mp (mem_filter.mp hj).1
       exact (l.right a).symm.trans ((congrArg l.f eq).trans (l.right b))
+  exact ⟨R,l.f z,from_four (l.free (h4.anti (fun _ _ h => (w.1 h).1))),
+    l.minimal w.2,top,thin,edges,copy,up,down⟩
+
+theorem witness_clients (h4 : G.CliqueFree 4) (w : Witness G Q)
+    (sub : ∀ v ∈ Q.support, v ∈ T) (e : Q.Adj z y)
+    (peak : LowPeak C G T m) (zero : extraAt G T z = 0) (small : Q.edgeFinset.card ≤ 107) :
+    (eights G T z).card + 3 ≤ (liveTens G T).card := by
+  obtain ⟨R,a,k,m,top,thin,edges,eight,up,down⟩ := witness_transfer h4 w sub e peak zero small
+  have := client_bound k m top thin edges eight
   omega
 
-theorem small_clients (h4 : G.CliqueFree 4) (hz : Live G T z) (peak : LowPeak C G T m)
-    (size : (liveSet G T).card ≤ 21) (zero : extraAt G T z = 0) :
-    (eights G T z).card + 3 ≤ (liveTens G T).card := by
-  obtain ⟨Q,w,sub,y,e⟩ := hz
-  apply witness_clients h4 w sub e peak zero
+theorem small_edges (w : Witness G Q) (sub : ∀ v ∈ Q.support, v ∈ T)
+    (peak : LowPeak C G T m) (size : (liveSet G T).card ≤ 21) : Q.edgeFinset.card ≤ 107 := by
   have inc := supported w sub
   have top (x) (hx : x ∈ sites Q) : Q.degree x ≤ 10 := by
     have := (degree_le w sub x).trans (peak.top (inc hx))
@@ -104,6 +111,12 @@ theorem small_clients (h4 : G.CliqueFree 4) (hz : Live G T z) (peak : LowPeak C 
   have := card_le_card inc
   rw [sum_sites,sum_const,smul_eq_mul] at bound
   omega
+
+theorem small_clients (h4 : G.CliqueFree 4) (hz : Live G T z) (peak : LowPeak C G T m)
+    (size : (liveSet G T).card ≤ 21) (zero : extraAt G T z = 0) :
+    (eights G T z).card + 3 ≤ (liveTens G T).card := by
+  obtain ⟨Q,w,sub,y,e⟩ := hz
+  exact witness_clients h4 w sub e peak zero (small_edges w sub peak size)
 
 def liveEights (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) :=
   (liveSet G T).filter fun x => extraAt G T x = 0
@@ -152,6 +165,7 @@ theorem clients_cut (h4 : G.CliqueFree 4) (hz : Live G T z) (peak : LowPeak C G 
     omega
   · omega
 
+#print axioms witness_transfer
 #print axioms witness_clients
 #print axioms small_clients
 #print axioms histogram

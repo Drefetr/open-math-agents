@@ -1,34 +1,56 @@
 import IntrinsicPrices
 
-/-! Add one nonnegative price for the effective-client inequality.
-    V = N - 1 counts survivors. The row sum plus the last contribution
-    is T₁₀ + 2V + 3Z - J₈, so the target is 41. -/
-namespace Erdos151.PriceCheck.Paired.Live.Client
+/-! Both client and link bounds price the ten count, live count, last
+    excess and contacts to eights. Reuse one rule and one summation. -/
+namespace Erdos151.PriceCheck.Paired.Live
 open Erdos151.Cap19 (Bounds)
 
-def weight (u : Label) : ℤ :=
-  (if u.extra = 2 then u.onSet else 0) + 2*u.onSet -
+structure TenCut where
+  tens : ℤ
+  count : ℤ
+  excess : ℤ
+  target : ℤ
+
+def TenCut.row (c : TenCut) (u : Label) : ℤ :=
+  c.tens*(if u.extra = 2 then u.onSet else 0) + c.count*u.onSet -
     (if u.extra = 0 then u.link else 0)
 
-def lastWeight (e : ℤ) : ℤ := (if e = 2 then 1 else 0) + 3*e
+def TenCut.last (c : TenCut) (e : ℤ) : ℤ :=
+  c.tens*(if e = 2 then 1 else 0) + c.excess*e
+
+def TenCut.extend (c : TenCut) (r : Rule) (v : ℕ) : Rule where
+  gain u := r.gain u + (v:ℤ)*c.row u
+  final e := r.final e + (v:ℤ)*c.last e
+  bonus p := r.bonus p + (v:ℤ)*c.target
+
+theorem TenCut.reward_add (c : TenCut) (r : Rule) (v : ℕ) (a : Offer) (x d u) :
+    (c.extend r v).reward a x d u = r.reward a x d u + (v:ℤ)*c.row u := by
+  unfold Rule.reward TenCut.extend
+  dsimp only
+  ring
+
+@[simp] theorem TenCut.zero (c : TenCut) (r : Rule) : c.extend r 0 = r := by
+  simp [TenCut.extend]
+
+namespace Client
+
+/-- T₁₀ + 2V + 3Z - J₈ ≥ 41 where V counts survivors. -/
+def cut : TenCut := ⟨1,2,3,41⟩
+def weight := cut.row
+def lastWeight := cut.last
 
 structure Prices where
   base : Sharp.Prices
   clients : ℕ
 
-def Prices.strong (w : Prices) : Rule where
-  gain u := w.base.strong.gain u + (w.clients:ℤ)*weight u
-  final e := w.base.strong.final e + (w.clients:ℤ)*lastWeight e
-  bonus p := w.base.strong.bonus p + (w.clients:ℤ)*41
+def Prices.strong (w : Prices) : Rule := cut.extend w.base.strong w.clients
 
 def Prices.rule (w : Prices) (p : Model) (m : ℤ) : Rule :=
   if m + 2*p.width ≤ 6 then w.strong else w.base.base.rule
 
 theorem reward_eq (a : Offer) (w : Prices) (x d u) :
-    w.strong.reward a x d u = w.base.strong.reward a x d u + (w.clients:ℤ)*weight u := by
-  unfold Rule.reward Prices.strong
-  dsimp only
-  ring
+    w.strong.reward a x d u = w.base.strong.reward a x d u + (w.clients:ℤ)*weight u :=
+  cut.reward_add w.base.strong w.clients a x d u
 
 abbrev Fits (p : Model) (a : Offer) (w : Prices) (s k : ℕ) (m : ℤ) (l : Bounds) :=
   Priced p a (w.rule p m) s k m l
@@ -62,4 +84,5 @@ theorem sound {p : Model} {d : Direction} {s k : ℕ} {m : ℤ} (h : accepts p d
 
 #print axioms lift
 #print axioms sound
-end Erdos151.PriceCheck.Paired.Live.Client
+end Client
+end Erdos151.PriceCheck.Paired.Live

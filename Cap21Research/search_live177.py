@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import CELL, DEN, HEIGHT, client_counts, intrinsic_counts, verify
+from live177 import CELL, DEN, HEIGHT, client_counts, intrinsic_counts, link_score, verify
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
@@ -42,7 +42,8 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds, intrinsic=False, clients=False, seed=False):
+def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False):
+    link_cut = link_cut or fixed
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -62,13 +63,21 @@ def search(seconds, intrinsic=False, clients=False, seed=False):
     contacts = (8+e)*(roles == 2)-link
     energy = extra+e*(roles == 2)
     bounds, columns = [], []
-    if clients or seed:
-        # Price all three branch-free bounds, with one last vertex per copy.
+    if clients or seed or link_cut:
+        # Price the branch-free bounds, with one last vertex per copy.
         last = e*(roles == 2)
         tens = (extra == 2).astype(int)+(last == 2).astype(int)
         bounds = [59, 23, 41]
         columns = [2*energy+live, link*(extra == 2)+live+4*last,
                    tens+2*live+3*last-link*(extra == 0)]
+        if link_cut:
+            bounds.append(65)
+            columns.append(2*tens+3*live+8*last-link*(extra == 0))
+        if fixed:
+            # Proposal only. Seek twenty live vertices with four tens,
+            # all four adjacent to the last vertex, and no eight contacts.
+            bounds += [19, 20, 4, 4, 0]
+            columns += [live, energy, tens, link*(extra == 2), link*(extra == 0)]
         if seed:
             # Reproduce the first proposal. Check the tighter bound below.
             bounds[-1] = 60
@@ -87,19 +96,27 @@ def search(seconds, intrinsic=False, clients=False, seed=False):
     equal = np.r_[np.ones(4, bool), [x in (SIGNED | {"bare"}) for x in np.array(g.names)[use]],
                   False, False, False, True, False, np.zeros(len(bounds), bool), False, np.ones(p, bool)]
     ub = np.r_[rhs[roles], np.full(p, DEN*g.order*g.cap)]
+    if fixed:
+        # Last five proposal rows precede the first-step and parity rows.
+        equal[-p-6:-p-1] = True
+        ub[np.flatnonzero((roles == 2) & (m != 18))] = 0
     x = integer_solution(A, rhs, equal, ub, "highs", seconds)
     labels = np.c_[loss, live, link, extra]
     result = [(int(y), ROLES[r], d.tolist(), u.tolist())
               for y, r, d, u in zip(x, roles, data, labels) if y]
     print(verify(result))
-    if intrinsic or clients or seed:
+    if intrinsic or clients or seed or link_cut:
         degrees, links, report = intrinsic_counts(result)
         assert report[4] >= 60*DEN and report[5] >= 23*DEN
         print("Degree counts", degrees, "contacts", links, "intrinsic report", report)
-    if clients or seed:
+    if clients or seed or link_cut:
         left, right = client_counts(result)
         assert left >= right
         print("Client bound", left, "of", right)
+    if link_cut:
+        score = link_score(result)
+        assert score >= 65*DEN
+        print("Link bound", score, "of", 65*DEN)
     return result
 
 
@@ -110,6 +127,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--link-fixed", action="store_true",
+                      help="search with a fixed live histogram and one last host type")
+    mode.add_argument("--link", action="store_true",
+                      help="include the link bound and all earlier cuts")
     mode.add_argument("--clients", action="store_true",
                       help="include the effective-client bound and both intrinsic bounds")
     mode.add_argument("--client-seed", action="store_true",
@@ -117,6 +138,6 @@ if __name__ == "__main__":
     mode.add_argument("--intrinsic", action="store_true",
                       help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
-    result = search(args.seconds, args.intrinsic, args.clients, args.client_seed)
+    result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link, args.link_fixed)
     with args.output.open("x") as out:
         json.dump(result, out)

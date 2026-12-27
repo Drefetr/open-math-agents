@@ -1033,6 +1033,121 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --client-s
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --clients --seconds 300 /tmp/slack177.json
 ```
 
+## Four tens and adjacent eights
+
+At H ≤ 6 write N for the terminal live count, T₁₀ for the number of
+live tens, Z for the last excess and J₈ for the number of live eights
+adjacent to the last vertex in the marked graph. Include the last
+vertex in N and T₁₀ whenever applicable.
+
+### Direct link proof
+
+[FourTenLink.lean](lean/FourTenLink.lean) proves the exclusion without
+enumeration. In a thin minimal witness of maximum degree ten with
+exactly four tens, every eight sees all four by `four_tens`. Suppose
+two eights z and y are adjacent. In the eight-position link H of z,
+let S be the neighbours of y and let B be the remaining positions
+after removing S and y. All tens of the link belong to S, so |B| ≤ 3.
+The link is triangle-free, so S is independent. Each member of S has
+link degree at least two and therefore has a neighbour in B.
+
+Omit one member of B. By `Survives` there is a nonempty stable set A
+avoiding it. The eight y cannot be in A. Each ten in A spends its
+single exit on y, and a nine has no exits. Thus every neighbour in B
+of a member of A is in A. In particular A meets B, even if its first
+known member lies in S.
+
+Colour S one colour and the rest of the link the other. Monochromatic
+edges can only lie in B. None crosses from B ∩ A to B ∖ A. Both
+parts are nonempty and together they have at most three elements, so
+there is at most one monochromatic edge. This contradicts `hard_link`.
+The proof needs neither the 107-edge hypothesis nor an exact count of
+nines in the link.
+
+### Independent census
+
+[LinkCensus.lean](lean/LinkCensus.lean) checks the count for the
+specific labelled link with y, its four independent ten-neighbours
+and three nines. Each nine has a five-bit mask for its edges to y and
+the tens. The remaining three bits are edges among the nines. Lean
+filters impossible masks early and tests firmness by fixing the colour
+of y, trying all eight colourings of the nines and minimising each
+ten's monochromatic edge count independently. It then tests nonempty
+stable subsets for the omission of every position.
+
+The separate [Python replay](link177.py) visits all 262,144 edge masks
+and checks all 128 colourings up to simultaneous reversal when needed.
+Both calculations give **3,622** triangle-free links of minimum degree
+at least two, **126** of these firm, and **zero** firm links satisfying
+`Survives`. The graph theorem uses the direct proof above, independently
+of the bit encoding.
+
+### From the witness to the price
+
+For a minimal witness with at most 107 edges and an eight at the centre,
+let t count its tens and j its eight-neighbours. When t = 4 the direct
+proof gives j = 0. When t ≥ 5, `client_bound` gives j + 3 ≤ t, so
+j + 8 ≤ 2t in both cases. For N ≤ 21 and Z = 0, the support through
+the last vertex has at most 105 edges. The earlier
+[`witness_transfer`](lean/LiveClients.lean) gives J₈ ≤ j and t ≤ T₁₀.
+
+[LiveLink.lean](lean/LiveLink.lean) proves the branch-free bound
+
+    2T₁₀ + 3(N − 20) + 8Z ≥ J₈ + 8.
+
+For N = 22 or 23 and Z = 0, the four-ten contact result gives T₁₀ ≥ 4
+and J₈ ≤ 4. For N ≤ 25 the histogram and E ≥ 20 imply
+T₁₀ + (N − 20) ≥ J₈. This suffices if Z ≥ 1, and also if N ≥ 24
+because T₁₀ + 2(N − 20) ≥ 8. For N ≥ 26 use J₈ ≤ 8 + Z.
+
+[TenCut](lean/ClientPrices.lean) shares the row arithmetic for the
+client and link bounds. At a low peak the new multiplier prices
+3V + 2V[e = 2] − j[e = 0] on a labelled survivor and 2[Z = 2] + 8Z on
+the last vertex. Since the sum of live flags V is N − 1, the target
+is 65. [LinkTerminal.lean](lean/LinkTerminal.lean) proves payment for
+the same graph record as before. The earlier prices lift by setting
+the new multiplier to zero.
+
+### The remaining cell
+
+[Link177.lean](lean/Link177.lean) checks the following data at
+(94, 35, −20). Each column uses denominator four and entries are
+numerators. Degrees and contacts are ordered eight, nine, ten.
+
+| Quantity | Client177 | Slack177 | Link177 | LinkSlack177 |
+|---|---:|---:|---:|---:|
+| Live degrees | 16, 48, 16 | 16, 47, 17 | 16, 48, 16 | 16, 47, 17 |
+| Last contacts | 4, 12, 16 | 4, 11, 17 | 0, 16, 16 | 0, 15, 17 |
+| Density, target 240 | 240 | 242 | 240 | 242 |
+| Ten contacts, target 92 | 92 | 93 | 92 | 93 |
+| Effective clients, target 164 | 164 | 165 | 168 | 169 |
+| Link, target 260 | 256 | 258 | 260 | 262 |
+
+Both replacements put all four units of the last vertex on the same
+host of marked degree 18. In Link177 each live survivor tag has weight
+divisible by four. This gives three other eights, eight nonadjacent
+nines, four adjacent nines and four adjacent tens, where adjacency is
+to the last vertex. The remaining weights include fractions. The
+side comparison surpluses are 142 and 64 for Link177, and 50 and 26
+for LinkSlack177.
+
+[`linkObstruction`](lean/LinkObstruction177.lean) applies to either
+profile and excludes all fitted offers at this cell. The result leaves
+graph realisability, the minimum denominator and the graph theorem at
+177 open.
+
+Run `python3 -B link177.py` for the census and `python3 -B live177.py`
+for all profile checks. To repeat the optional searches in fresh paths,
+use the following commands. The first fixes the live histogram and
+last host to look for an integral live pattern. The second uses the
+four intrinsic bounds directly. The search filters and shortlist play
+no role in the universal proof.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --link-fixed --seconds 300 /tmp/link177.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --link --seconds 300 /tmp/link-slack177.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

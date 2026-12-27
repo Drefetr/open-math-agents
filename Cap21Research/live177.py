@@ -131,6 +131,36 @@ def clients():
           f"side sums {result[0]}, comparisons {result[1]}.")
 
 
+def link_score(rows):
+    degrees, contacts, (n, _, z, _, _, _) = intrinsic_counts(rows)
+    return 2*degrees[2]+3*(n-DEN)+8*z-contacts[0]
+
+
+def links():
+    old = [link_score(archived("Client177", name)) for name in ("Client177", "Slack177")]
+    assert old == [256, 258] and max(old) < 65*DEN
+    print(f"Link 177, previous scores {old}, target {65*DEN}.")
+    for name, data, deg, adj, totals, client, score in [
+        ("Link177", ([8504, 8490], [142, 64], (6, 6, 0, 14, 8), (1299, 1302),
+                     (6, 3, 76, 32, 80, 0)), [16, 48, 16], [0, 16, 16],
+         (80, 80, 0, 16, 240, 92), 168, 260),
+        ("LinkSlack177", ([8502, 8488], [50, 26], (0, 5, 0, 1, 1), (1290, 1290),
+                          (5, 0, 76, 32, 81, 0)), [16, 47, 17], [0, 15, 17],
+         (80, 81, 0, 17, 242, 93), 169, 262),
+    ]:
+        rows = archived("Link177", name)
+        assert verify(rows) == data
+        assert intrinsic_counts(rows) == (deg, adj, totals)
+        assert totals[4] >= 60*DEN and totals[5] >= 23*DEN
+        assert client_counts(rows) == (client, 41*DEN) and client >= 41*DEN
+        assert link_score(rows) == score >= 65*DEN
+        assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+        if name == "Link177":
+            assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+        print(f"{name}, score {score}, degrees {deg}, contacts {adj}, "
+              f"side sums {data[0]}, comparisons {data[1]}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -160,3 +190,4 @@ if __name__ == "__main__":
           f"seven totals {tuple(map(int, result[2]))}, loss/gap/live/links/excess/final {result[4]}.")
     intrinsic()
     clients()
+    links()

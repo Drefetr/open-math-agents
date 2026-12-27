@@ -5,6 +5,7 @@ import IntrinsicObstruction177
 /-! An obstruction for arbitrary fitted costs, with the same effective
     client payment that was proved on the terminal graph. -/
 namespace Erdos151.Cap21.Limit.LiveCell
+open Erdos151.PriceCheck.Paired.Live (TenCut Rule)
 open Role
 open Erdos151.PriceCheck.Paired (Offer)
 open Erdos151.PriceCheck.Paired.Live.Client
@@ -12,26 +13,47 @@ open Erdos151.Cap19 (Bounds)
 open At178 (ws_plus hostSum_eq)
 open Seven (ws_mul)
 
-private theorem gains (a : Offer) (w : Prices) (L : Profile) (U : Entries) :
-    tally L U (w.strong.reward a) = tally L U (w.base.strong.reward a) +
-      (w.clients:ℤ)*tally L U (fun _ _ u => weight u) := by
+private theorem gains (a : Offer) (c : TenCut) (r : Rule) (rate : ℕ) (L : Profile) (U : Entries) :
+    tally L U ((c.extend r rate).reward a) = tally L U (r.reward a) +
+      (rate:ℤ)*tally L U (fun _ _ u => c.row u) := by
   induction U with
   | nil => simp [tally]
   | cons u us ih =>
     simp only [tally,List.map_cons,List.sum_cons] at ih ⊢
     rw [ih]
-    cases e : (stayRows L)[u.1.index]? <;> simp [reward_eq]; ring
+    cases e : (stayRows L)[u.1.index]? <;> simp [TenCut.reward_add]; ring
 
-private theorem final_gain (w : Prices) (L : Profile) (U : Entries) :
-    ws (withTags L (tags U)) (fun y => if y.role = last then w.strong.final y.e else 0) =
-      ws (withTags L (tags U)) (fun y => if y.role = last then w.base.strong.final y.e else 0) +
-      (w.clients:ℤ)*ws L (fun y => if y.role = last then lastWeight y.e else 0) := by
-  have ho := hostSum_eq L (tags U) (f := fun y => if y.role = last then lastWeight y.e else 0)
+private theorem final_gain (c : TenCut) (r : Rule) (rate : ℕ) (L : Profile) (U : Entries) :
+    ws (withTags L (tags U)) (fun y => if y.role = last then (c.extend r rate).final y.e else 0) =
+      ws (withTags L (tags U)) (fun y => if y.role = last then r.final y.e else 0) +
+      (rate:ℤ)*ws L (fun y => if y.role = last then c.last y.e else 0) := by
+  have ho := hostSum_eq L (tags U) (f := fun y => if y.role = last then c.last y.e else 0)
     (by rintro ⟨role,_,_,_,_⟩; cases role <;> simp [Sample.graph])
   rw [← ho,← ws_mul,← ws_plus]
   congr 1
   funext y
-  split <;> simp [Prices.strong]
+  split <;> simp [TenCut.extend]
+
+def profilePaid (n : ℕ) (D : ℤ) (L : Profile) (U : Entries) (a : Offer) (r : Rule) : Prop :=
+  D*r.bonus (atOrder n) ≤ tally L U (r.reward a) +
+    ws (withTags L (tags U)) (fun y => if y.role = last then r.final y.e else 0) +
+    (a.crossing:ℤ)*(jointSeven L (tags U)).crossing +
+    (a.b.paid:ℤ)*(jointSeven L (tags U)).slack2
+
+theorem extend_profile {n : ℕ} {D : ℤ} {L : Profile} {U : Entries} {a : Offer} {r : Rule}
+    (c : TenCut) (rate : ℕ) (old : profilePaid n D L U a r)
+    (bound : c.target*D ≤ tally L U (fun _ _ u => c.row u) +
+      ws L (fun y => if y.role = last then c.last y.e else 0)) :
+    profilePaid n D L U a (c.extend r rate) := by
+  unfold profilePaid at old ⊢
+  rw [gains,final_gain]
+  change D*(r.bonus (atOrder n) + (rate:ℤ)*c.target) ≤ _
+  linarith only [old,mul_le_mul_of_nonneg_left bound (Int.natCast_nonneg rate)]
+
+theorem client_payment {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
+    (h : jointClients n D L U) (a : Offer) (w : Prices) :
+    profilePaid n D L U a w.strong :=
+  extend_profile Erdos151.PriceCheck.Paired.Live.Client.cut w.clients (r:=w.base.strong) (sharp_payment h.1 a w.base) h.2
 
 theorem clientObstruction {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
     (h : jointClients n D L U) (a : Offer) (w : Prices) (l : Bounds) :
@@ -39,13 +61,10 @@ theorem clientObstruction {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
   have low : -20 + 2*(atOrder n).width ≤ 6 := by change (-20:ℤ)+2*13 ≤ 6; decide
   unfold Fits
   rw [Prices.rule,if_pos low]
-  apply obstructionBy h.1.1
-  rw [gains,final_gain]
-  change D*(w.base.strong.bonus (atOrder n) + (w.clients:ℤ)*41) ≤ _
-  have pay := mul_le_mul_of_nonneg_left h.2 (Int.natCast_nonneg w.clients)
-  unfold clientScore at pay
-  linarith only [sharp_payment h.1 a w.base,pay]
+  exact obstructionBy h.1.1 a w.strong l (client_payment h a w)
 
+#print axioms extend_profile
+#print axioms client_payment
 #print axioms clientObstruction
 end Erdos151.Cap21.Limit.LiveCell
 

@@ -34,13 +34,15 @@ PAIR_CORE = """PairedModel PairedGenerator PairedTerminal Seven177
 LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 PairedRows PairedDual LiveDual
 LiveDensity LiveTens IntrinsicPrices IntrinsicTerminal Intrinsic177
 EffectiveClients LiveClients ClientPrices ClientTerminal Client177
+LinkCensus FourTenLink LiveLink LinkPrices LinkTerminal Link177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
 BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
-    "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177"]
+    "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
+    "LinkObstruction177"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
@@ -66,13 +68,23 @@ REPORTS = {
     "IntrinsicObstruction177": {"sharp_payment", "sharpObstruction", "intrinsicObstruction177",
                                "intrinsicRejects177", "intrinsicNotCovered177", "intrinsicCovered178"},
     "EffectiveClients": {"client_bound"},
-    "LiveClients": {"witness_clients", "small_clients", "histogram", "clients_cut"},
+    "LiveClients": {"witness_transfer", "witness_clients", "small_clients", "histogram", "clients_cut"},
     "ClientPrices": {"lift", "sound"},
-    "ClientTerminal": {"client_record", "terminal"},
+    "ClientTerminal": {"record", "extend_paid", "client_record", "strong_record", "terminal"},
     "Client177": {"rejectsSharp177", "clientWitness177", "clientData177",
                   "slackWitness177", "slackData177"},
-    "ClientObstruction177": {"clientObstruction", "clientObstruction177",
+    "ClientObstruction177": {"extend_profile", "client_payment", "clientObstruction",
+                             "clientObstruction177",
                              "clientRejects177", "clientNotCovered177", "clientCovered178"},
+    "LinkCensus": {"census"},
+    "FourTenLink": {"link_exclusion", "four_no_eight", "link_bound"},
+    "LiveLink": {"small_link", "link_cut"},
+    "LinkPrices": {"lift", "sound"},
+    "LinkTerminal": {"link_record", "strong_record", "terminal"},
+    "Link177": {"rejectsClients177", "linkWitness177", "linkData177", "linkSlackWitness177",
+                "linkSlackData177", "integralLive177"},
+    "LinkObstruction177": {"linkObstruction", "linkObstruction177", "linkRejects177",
+                           "linkNotCovered177", "linkCovered178"},
     "LiveObstruction177": {"liveObstruction177", "liveRejects177", "liveNotCovered177",
                            "liveCovered178"},
     "PairedDual": {"obstruction"},
@@ -204,6 +216,7 @@ def arithmetic():
         print(run(sys.executable, "-B", "paired178.py", paired), end="", flush=True)
         assert inventory(paired) == expected178
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
@@ -254,7 +267,7 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     if replay:
         for module in ("FourMasks", "FourTens", "SharpDensity", "SmallDensity",
-                       "Recipients", "ClientFive", "Density"):
+                       "Recipients", "ClientFive", "Density", "Local", "Drop", "Survival"):
             print(replay_module("WitnessOrder." + module).strip(), flush=True)
 
     def one(name):
@@ -276,7 +289,8 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [[m] for m in END]
     groups += [[m] for m in PAIR_CORE]
     groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
-               ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"]]
+               ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"],
+               ["LinkObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))
