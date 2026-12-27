@@ -61,11 +61,12 @@ def reweight_pool():
 
 
 def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, pattern,
-                 thresholds, exits, crossings, nine=False, stage=False, layer_thresholds=()):
+                 thresholds, exits, crossings, nine=False, stage=False, layer_thresholds=(),
+                 domain=candidates, aggregate=False):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
-    mat, data, roles, loss, live, link, extra = candidates(g)
+    mat, data, roles, loss, live, link, extra = domain(g)
     print("Candidate counts", np.bincount(roles), flush=True)
     use = (g.cut == -99) | (g.cut > peak)
     m, b, a, q, e, B, left, right = data.T
@@ -180,6 +181,15 @@ def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, p
         A = np.vstack((block, A))
         rhs = np.r_[DEN*np.array(targets), rhs]
         equal = np.r_[np.zeros(len(targets), bool), equal]
+    if aggregate:
+        # Keep only total comparison credit in the symmetrised LP.
+        # Parity and first-step presence return in the exact profile checks.
+        end = len(rhs)-p-1
+        live_row = end-len(bounds)-3
+        assert np.array_equal(A[live_row, :-p], live)
+        assert np.array_equal(A[live_row-2:live_row, :-p], side.T)
+        use = np.r_[0:live_row-2, live_row:end]
+        return A[use, :-p], rhs[use], equal[use], slack2, roles, data, np.c_[loss, live, link, extra]
     return A, rhs, equal, ub, roles, data, np.c_[loss, live, link, extra]
 
 

@@ -1,17 +1,18 @@
-Cap 21, integer layer obstruction on both branches at 177 and coverage at 178 and 179
+Cap 21, coupled integer layer obstructions on 540 branches at 177 and coverage at 178 and 179
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lean134, AdaptiveClosure and the cap-20 core from dd8cf0dbcdf33ab13e32cfc9303638d144c039ed
 Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-181 handwritten and 285 generated modules and one staged WitnessOrder module
-467 compilations and 467 leanchecker replays passed
-Compiled and replayed 9 new modules for the layer count, both branches and the separate delayed-contact test.
+192 handwritten and 285 generated modules and one staged WitnessOrder module
+478 compilations and 478 leanchecker replays passed
+Compiled and replayed 11 new modules for exact counts and sizes, plus NineTrial and its 17 dependent modules.
 Also replayed WitnessOrder.FourMasks, FourTens, SharpDensity, SmallDensity, Recipients, ClientFive, Density, Local, Drop, Survival, Response, Payers and Bridge outside the cap-21 count.
-Retained 458 unchanged module checks from 66c082c3218038393f3a8cdd243876fac707fa85.
+Retained 449 unchanged module checks from 6d8dea73427147409b4b5d41fe7b438d5a5a8885.
 Repeated the kernel replays of Endpoint147, Endpoint162, Endpoint179 and Endpoint178.
-1067 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+1118 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+The 540 obstructions are kernel-checked. The other 163 profile exclusions are a separate integer replay.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -112,6 +113,17 @@ SplitWide177, denominator 32, q = 8, few 701 ≤ 707, many 1359 ≥ 480, counts 
 SplitWide177, g ≤ 8, no integral count with a shared delayed mass, maximum count 2.
 SplitFive177, denominator 24, q = 8, few 526 ≤ 531, many 1034 ≥ 360, counts 2 and 3 each pass all thresholds.
 SplitFive177, g ≤ 8, no integral count with a shared delayed mass, maximum count 3.
+Candidate counts [135744  23387   5253  82995]
+BandZero177, denominator 1562167773202896035118096, counts 0 through 18, 190 pairs.
+BandOne177, denominator 3264707181610471095600, counts 1 through 25, 325 pairs.
+BandTwo177, denominator 39192886818410125060848, counts 2 through 32, 496 pairs.
+Layers177, denominator 10, counts 3 through 3, 1 pairs.
+Nested177, denominator 12, counts 3 through 4, 3 pairs.
+Delay177, denominator 64, counts 2 through 2, 1 pairs.
+Strict exclusions 142 minimum positive gap 7502049396
+Strict exclusions 32 minimum positive gap 38023923
+Strict exclusions 30 minimum positive gap 668336434
+177 integer layers, 703 coupled pairs, 540 witnessed, 163 excluded by integer replay.
 Verified all three orders, comparison tables and all generated files.
 
 lean/Comparison21.lean
@@ -1538,6 +1550,7 @@ lean/NinePrices.lean
 'Erdos151.PriceCheck.Paired.Live.Nine.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying NinePrices
 lean/NineTrial.lean
+'Erdos151.PriceCheck.Paired.Live.Nine.selected_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Nine.survivor_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Nine.survivor_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Nine.survivor_record' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1615,6 +1628,38 @@ lean/SplitProfiles.lean
 'Erdos151.Cap21.Limit.LiveCell.splitAudit177' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.LiveCell.splitRejects177' depends on axioms: [propext, Quot.sound]
 replaying SplitProfiles
+lean/LayerProjection.lean
+'Erdos151.Adaptive.Component.projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Component.layerCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerProjection
+lean/LayerPrices.lean
+'Erdos151.PriceCheck.Paired.Live.Layers.mem_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.Cell.branch' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.credit' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.lift' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.checkCell_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerPrices
+lean/LayerTrial.lean
+'Erdos151.PriceCheck.Paired.Live.Layers.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.off' depends on axioms: [propext]
+'Erdos151.PriceCheck.Paired.Live.Layers.layer_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerTrial
+lean/LayerTerminal.lean
+'Erdos151.PriceCheck.Paired.Live.Layers.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerTerminal
+lean/LayerSize.lean
+'Erdos151.Adaptive.Component.layer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Component.layer_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Layers.size_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerSize
+lean/LayerProfiles.lean
+'Erdos151.Cap21.Limit.LiveCell.layerChecks.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.layerChecks.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerProfiles
 lean/PairFit178.lean
 'Erdos151.Cap21.Paired.lineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying PairFit178
@@ -2115,3 +2160,43 @@ lean/Delayed177.lean
 'Erdos151.Cap21.Limit.LiveCell.delayedData177' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.LiveCell.delayedRejects177' depends on axioms: [propext, Quot.sound]
 replaying Delayed177
+lean/LayerDual.lean
+'Erdos151.Cap21.Limit.LiveCell.layer_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.layerPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.layerObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerDual
+lean/Layers177.lean
+'Erdos151.Cap21.Limit.LiveCell.layersWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.layersData177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.nestedWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.nestedData177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.delayWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.delayData177' depends on axioms: [propext]
+replaying Layers177
+lean/LayerBands177.lean
+'Erdos151.Cap21.Limit.LiveCell.bandZeroWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.bandZeroData177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.bandOneWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.bandOneData177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.bandTwoWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.bandTwoData177' depends on axioms: [propext]
+replaying LayerBands177
+lean/LayerObstruction177.lean
+'Erdos151.Cap21.Paired.nodup_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.gridSize177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersSmall177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersProfile177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layerObstruction177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layerRejects177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersCell177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersCheck177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersNotCovered177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.layersCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerObstruction177
+lean/LayerDiagnostics177.lean
+'Erdos151.Cap21.Limit.LiveCell.oldBalances177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.oldRejected177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.delayRequired177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.sizeTests177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.sizeBands177' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LayerDiagnostics177

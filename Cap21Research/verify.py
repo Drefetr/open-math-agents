@@ -45,6 +45,7 @@ FivePrices FiveTerminal FiveProfiles Five177
 EarlierLoss FutureContacts LiveCharge SurvivorBound NinePrices NineTrial NineTerminal NineProfiles Nine177
 StageBound StagePrices StageTerminal StageProfiles Stage177
 LayerCount SplitPrices SplitTrial SplitTerminal SplitProfiles
+LayerProjection LayerPrices LayerTrial LayerTerminal LayerSize LayerProfiles
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -55,7 +56,8 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
     "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
-    "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177"]
+    "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
+    "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -159,7 +161,7 @@ REPORTS = {
     "LiveCharge": {"confined_charge", "live_charge", "live_crossings"},
     "SurvivorBound": {"layer_price", "survivor_bound", "survivor_bound_two"},
     "NinePrices": {"credit", "lift", "sound"},
-    "NineTrial": {"survivor_selection", "survivor_rows", "survivor_record"},
+    "NineTrial": {"selected_rows", "survivor_selection", "survivor_rows", "survivor_record"},
     "NineTerminal": {"funding", "terminal"},
     "NineProfiles": {"nineAudit177", "nineRejects177"},
     "Nine177": {"nineWitness177", "nineData177", "nineSixIntegralLive177", "nineSixWitness177",
@@ -188,6 +190,22 @@ REPORTS = {
                  "splitFiveWitness177", "splitFiveBoth177", "splitFiveData177"},
     "SplitObstruction177": {"integerCounts177", "splitObstruction177", "splitFew177", "splitMany177",
                             "splitRejects177", "splitNotCovered177", "splitCovered178"},
+    "LayerProjection": {"projection_iff", "layerCount_mono"},
+    "LayerPrices": {"mem_branches", "branch", "credit", "lift", "sound", "checkCell_sound"},
+    "LayerTrial": {"nested", "coupled", "off", "layer_record", "funding"},
+    "LayerTerminal": {"select", "terminal"},
+    "LayerSize": {"layer_size", "layer_difference", "size_record"},
+    "LayerProfiles": {"all", "balance"},
+    "LayerDual": {"layer_payment", "layerPaid", "layerObstruction"},
+    "Layers177": {"layersWitness177", "layersData177", "nestedWitness177", "nestedData177",
+                  "delayWitness177", "delayData177"},
+    "LayerBands177": {"bandZeroWitness177", "bandZeroData177", "bandOneWitness177", "bandOneData177",
+                      "bandTwoWitness177", "bandTwoData177"},
+    "LayerObstruction177": {"nodup_branches", "gridSize177", "layersSmall177", "layersProfile177",
+                            "layerObstruction177", "layerRejects177", "layersCell177", "layersCheck177",
+                            "layersNotCovered177", "layersCovered178"},
+    "LayerDiagnostics177": {"oldBalances177", "oldRejected177", "delayRequired177", "sizeTests177",
+                            "sizeBands177"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -358,6 +376,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_exact177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -439,7 +458,9 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177", "InitialDual"],
                ["ExitObstruction177", "FiveDual"], ["FiveObstruction177", "NineDual"],
                ["NineObstruction177", "StageDual"], ["StageObstruction177", "SplitDual"],
-               ["Split177"], ["SplitObstruction177", "Delayed177"]]
+               ["Split177"], ["SplitObstruction177", "Delayed177"],
+               ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
+               ["LayerDiagnostics177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

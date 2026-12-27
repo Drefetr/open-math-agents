@@ -8,7 +8,6 @@ from pathlib import Path
 import json
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 
 from replay import Domain
 from Cap20Research.replay import SIGNED, types
@@ -32,6 +31,7 @@ SETTINGS = {
 
 def shortlist_prices(matrix, target, counts, names, sizes):
     """Solve a single continuous relaxation with all integer gap thresholds."""
+    from scipy.optimize import linprog
     edges = np.r_[0, np.cumsum(sizes)]
     group = np.repeat(np.arange(6), sizes)
     bounds = [(-100, 100) if x in SIGNED else (1, 1) if x == "paid" else (0, 30)
@@ -156,6 +156,7 @@ def integer_solution(A, rhs, equal, ub, solver, seconds):
 
 def propose(A, rhs, equal, ub, solver, seconds):
     if solver == "highs":
+        from scipy.optimize import Bounds, LinearConstraint, milp
         constraints = LinearConstraint(A, rhs, np.where(equal, rhs, np.inf))
         result = milp(np.zeros(len(ub)), integrality=1, bounds=Bounds(0, ub), constraints=constraints,
                       options={"time_limit": seconds})

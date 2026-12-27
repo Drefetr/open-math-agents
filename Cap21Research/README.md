@@ -12,6 +12,27 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Coupled integer counts at 177
+
+At (94, 35, −20) the [exact count checker](lean/LayerPrices.lean)
+uses the initially degree-eight nonlive survivors and the larger set of
+nonlive survivors with at most eight remaining marked neighbours. Write
+their layer counts as i and j. The checker tries scalar coverage first,
+then enumerates all 703 pairs with 0 ≤ i ≤ j ≤ 36.
+
+[Lean proves](lean/LayerObstruction177.lean) a universal price obstruction
+for all 540 pairs with **j ≤ 32 and j ≤ 18 + 7i**. A single
+[denominator-10 assignment](lean/Layers177.lean) at (3, 3) already blocks
+the cell. Every exact count is used simultaneously at every natural
+overflow threshold. [Integer replay](search_exact177.py) excludes the
+remaining 163 pairs from the sharp weighted profile model. Those
+exclusions are separate from the Lean obstruction theorem.
+
+The [size constraint](lean/LayerSize.lean) further bounds j − i by the
+number of additional selected vertices. The assignments at (3, 3) and
+(2, 2) survive this additional check. See the
+[proof, examples and reproduction commands](Refinements.md#coupled-integer-counts-at-177).
+
 ## Integer extinction layers at 177
 
 [Counting nonempty layers](lean/LayerCount.lean) splits the residual cell
@@ -27,8 +48,8 @@ finite combinations of natural overflow thresholds.
 
 A [separate test](lean/Delayed177.lean) on nonlive rows with g ≤ 8
 retains the delayed contacts in both inequalities. It excludes all
-three replacements. The full cell with this further refinement remains
-open. See the [proof and exact comparisons](Refinements.md#integer-extinction-layers-at-177).
+three replacements. The coupled checker above handles both sets.
+See the [proof and exact comparisons](Refinements.md#integer-extinction-layers-at-177).
 
 ## Live link bounds at 177
 
@@ -518,7 +539,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-467 modules, their kernel replays and 1,067 axiom reports. The permitted axioms
+478 modules, their kernel replays and 1,118 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -554,7 +575,8 @@ modules available,
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this
 directory. Run `python3 -B paired177.py` for the 177 grid, direct checks of
 the earlier witness and the two parameter controls. Run
-`python3 -B live177.py` for the live bounds and all replacement profiles.
+`python3 -B live177.py` for the live bounds through the split profiles.
+Run `python3 -B search_exact177.py` for the coupled count grid.
 Run `python3 -B link177.py` for the independent census of links.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or

@@ -29,7 +29,7 @@ def selectedExcess (pick : Selector) (x : CutRow) (d : ℤ) (l : Label) :=
 def selectedBoundary (pick : Selector) (x : CutRow) (d : ℤ) (l : Label) :=
   if pick x d l then 0 else marked x d l.loss + l.link - 8*l.onSet - l.extra
 
-theorem survivor_selection (pick : Selector)
+theorem selected_rows (pick : Selector)
     (offSet : ∀ x d l, pick x d l = true → l.onSet = 0)
     (s : Series M.C M.q M.beta G T z D univ k p)
     {c}
@@ -38,15 +38,15 @@ theorem survivor_selection (pick : Selector)
     let S := T.erase z ∩ activeSet G
     let l y := label G T z y
     let R := univ \ T.erase z
-    ∃ U, Survivors G T z U ∧
+    let U := S.filter fun y => pick (cutRow G y) (degrees v y) (l y)
+    Survivors G T z U ∧
       (∑ y ∈ S, selectedSize pick (cutRow G y) (degrees v y) (l y)) = (U.card:ℤ) ∧
       (∑ y ∈ S, selectedExcess pick (cutRow G y) (degrees v y) (l y)) = initialExcess G U ∧
       (∑ y ∈ S, selectedLoss pick (cutRow G y) (degrees v y) (l y)) = cutMass (markedGraph G) U R ∧
       cutMass (markedGraph G) U (S \ U) ≤
         ∑ y ∈ S, selectedBoundary pick (cutRow G y) (degrees v y) (l y) := by
-  intro v S l R
+  intro v S l R U
   let H := markedGraph G
-  let U := S.filter fun y => pick (cutRow G y) (degrees v y) (l y)
   have qrow (y) : ((cutRow G y).q:ℤ) = into H (activeSet G) y := by
     rw [into_card]
     rfl
@@ -87,9 +87,26 @@ theorem survivor_selection (pick : Selector)
     obtain ⟨ys,off⟩ := mem_sdiff.mp hy
     rw [selectedBoundary,if_neg (fun h => off (mem_filter.mpr ⟨ys,h⟩)),real y ys]
     exact Components.boundary_row s.last.2.1 u
-  refine ⟨U,u,?_,count,loss,outside⟩
+  refine ⟨u,?_,count,loss,outside⟩
   simp only [selectedSize,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
   rfl
+
+theorem survivor_selection (pick : Selector)
+    (offSet : ∀ x d l, pick x d l = true → l.onSet = 0)
+    (s : Series M.C M.q M.beta G T z D univ k p)
+    {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c) :
+    let v := fun i => graphDegree (side (untrimmed good) i)
+    let S := T.erase z ∩ activeSet G
+    let l y := label G T z y
+    let R := univ \ T.erase z
+    ∃ U, Survivors G T z U ∧
+      (∑ y ∈ S, selectedSize pick (cutRow G y) (degrees v y) (l y)) = (U.card:ℤ) ∧
+      (∑ y ∈ S, selectedExcess pick (cutRow G y) (degrees v y) (l y)) = initialExcess G U ∧
+      (∑ y ∈ S, selectedLoss pick (cutRow G y) (degrees v y) (l y)) = cutMass (markedGraph G) U R ∧
+      cutMass (markedGraph G) U (S \ U) ≤
+        ∑ y ∈ S, selectedBoundary pick (cutRow G y) (degrees v y) (l y) := by
+  exact ⟨_,selected_rows (M:=M) pick offSet s good⟩
 
 theorem survivor_rows (r : Test) (s : Series M.C M.q M.beta G T z D univ k p)
     {c}
@@ -130,6 +147,7 @@ theorem survivor_record (r : Test) (s : Series M.C M.q M.beta G T z D univ k p)
   simp only [gain,sum_sub_distrib,sum_add_distrib,← mul_sum,count,loss,slack,over_eq]
   linarith only [bound,box]
 
+#print axioms selected_rows
 #print axioms survivor_selection
 #print axioms survivor_rows
 #print axioms survivor_record

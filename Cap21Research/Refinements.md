@@ -2013,8 +2013,8 @@ The first two rows cannot supply enough paid contacts even at L = 2
 and d = S. For SplitFive177, L ≤ 2 also fails. At L = 3 the contact
 bound needs d ≥ 2 while the crossing bound permits d ≤ 1. The theorem
 `delayedRejects177` rules out these three assignments. This additional
-test is outside the q = 8 split checker. Its effect on the entire
-cell remains open.
+test is outside the q = 8 split checker. The following section treats
+its effect on the cell using both sets.
 
 Run `python3 -B live177.py` to replay all the counts directly from the
 Lean rows. The optional searches below impose both branch tests
@@ -2068,6 +2068,154 @@ For a K₄-free graph, `Trial.reduceSeven` supplies both the original
 `Trial.Ready` hypotheses and `t.seven.Fits` on the same trial.
 `Trial.seven_marked_record` gives the pointwise graph conclusion when
 the marked slack is zero.
+
+## Coupled integer counts at 177
+
+### Eliminating one delayed mass for all thresholds
+
+For fixed L and nonnegative S, [projection_iff](lean/LayerProjection.lean)
+proves the equivalence of the original ledger with
+
+    5L ≤ B + S + δ + P
+    F ≤ ML + O(M) + S + δ
+    F ≤ (M−5)L + O(M) + B + S + P + 2δ.
+
+The last two inequalities hold for every natural M. In the reverse
+direction choose d = min(S, B + S + δ + P − 5L). This single d works
+for every M. On weighted rows multiply L by the denominator before
+the calculation. The checker doubles the inequalities and uses the
+original marked slack 2δ.
+
+Use two subsets of the initially active survivors outside the last
+live set. Set Q selects q = 8 and set G selects g ≤ 8. Here q is the
+initial marked degree into the support and g the remaining degree into
+surviving support. [LayerTrial](lean/LayerTrial.lean) uses g ≤ q to
+prove Q ⊆ G on the same graph record. Every nonempty Q layer is also a
+nonempty G layer at that deletion, so i = L(Q) and j = L(G) satisfy
+0 ≤ i ≤ j ≤ k+1. The two sets may have different delayed masses.
+
+[LayerPrices](lean/LayerPrices.lean) allows finite lists of fees with
+independent nonnegative integer rates. Each fee selects one set and
+one test. The table uses L for that set's count, B for the existing
+rowwise upper bound on its marked boundary, and sums over survivors
+or deletions as appropriate.
+
+| Test | Survivor sum | Deletion sum | Share of slack₂ | Target |
+| --- | ---: | ---: | ---: | ---: |
+| Crossings | 2(B+S) | 2P | 1 | 10L |
+| Contacts | 2(S−F) | 2O(M) | 1 | −2ML |
+| Combined | 2(B+S−F) | 2(O(M)+P) | 2 | (10−2M)L |
+
+The combined target uses signed subtraction, including for M below
+five. [LayerTerminal](lean/LayerTerminal.lean) selects the offer for
+the actual pair. The graph ledger is independent of cap and peak.
+The complete estimate retains the earlier cap restriction C ≤ 23.
+The executable check tries scalar prices before enumerating the pairs.
+[LayerDual](lean/LayerDual.lean) proves simultaneous payment for
+arbitrary funded lists.
+
+### The residual cell (94, 35, −20)
+
+[The three previous assignments](lean/LayerDiagnostics177.lean)
+fail for every pair already at M = 11. On SplitFive177 at j = 3 the
+first two tests have nonnegative balances, while the combined test
+gives −866 against −864.
+
+[Three smaller examples](lean/Layers177.lean) pass every earlier
+constraint including sharp incidence and have integral live labels.
+These are numerator counts at M = 11. P vanishes in every example.
+
+| Profile | D | (i,j) | F(Q) | B(Q) | F(G) | B(G) | S(G) | δ | O | Allowed d(G) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Layers177 | 10 | (3,3) | 264 | 202 | 288 | 154 | 24 | 0 | 3 | 0–24 |
+| Nested177 | 12 | (3,4) | 317 | 283 | 343 | 219 | 26 | 0 | 3 | 0–5 |
+| Delay177 | 64 | (2,2) | 1412 | 700 | 1432 | 684 | 20 | 3 | 3 | 18–20 |
+
+In particular, setting d to zero would lose the last assignment.
+Theorem `delayRequired177` proves the displayed interval and that
+j must equal two. The denominator-10 live histogram is three eights,
+twelve nines and five tens. No minimality of the denominator is claimed.
+
+[LayerBands177](lean/LayerBands177.lean) supplies three further
+assignments, one per interval [0,18], [1,25], [2,32]. An assignment
+works whenever both i and j are in its interval and i ≤ j. Each
+[finite certificate](lean/LayerProfiles.lean) checks the largest
+target of each test on that interval. At M ≥ 22, both contact targets
+are nonincreasing for a fixed count and even discarding the deletion
+credits at 22 suffices. Thus each pair uses one assignment at every
+threshold, including when the interval contains many other counts.
+
+[LayerObstruction177](lean/LayerObstruction177.lean) proves that the
+enumeration is duplicate-free and that these intervals witness 540 of
+703 pairs, exactly the region j ≤ min(32, 18 + 7i). Every funded offer
+fails on each of these pairs, even with independent prices across the
+branches. The theorem `layersCell177` uses only the denominator-10
+assignment. `layersCovered178` preserves the original scalar route.
+The existence of a graph counterexample at 177 remains open.
+
+### Full-domain arithmetic replay
+
+[search_exact177.py](search_exact177.py) checks all 703 pairs. It
+retains the sharp weighted profile model, including the convention
+that an idle row repeats its degree on both sides. The positive replay
+reads the Lean rows directly and checks parity, both comparison sums,
+a maximum-score first deletion, and every earlier cut. It recovers
+the feasible interval for d separately on Q and G, and compares it
+with the three projected tests at each count. At cap 21 every deletion
+has 8+e ≤ 21, so the overflow is zero from M = 21 onwards.
+
+For negative tests the program drops first-step presence, parity and
+separate side comparisons, retaining their total comparison credit.
+For a fixed active row and sum of terminal degrees it maximises this
+credit over every ordered pair in [0,21]² with that sum. All other
+active tests in this relaxation depend on the pair through its sum.
+The resulting domain contains 135,744 labelled survivor columns,
+23,387 pre-deletions, 5,253 last deletions and 82,995 idle columns.
+
+The [three sparse integer multipliers](layer_cuts177.json) index
+the rows of `exact_matrix`. The first 90 rows are the two sets of
+45 tests, each starting with crossings and followed by contact and
+combined rows for M = 0 through 21. The remaining rows come from
+the earlier live model. The replay checks multiplier signs, bounds
+the integer dot products against overflow, and computes a maximum
+in each of the four groups. The sum of these maxima weighted by
+58, 35, 1 and 83 falls strictly below the combined target on 163
+pairs. No solver status enters this calculation. This exclusion is
+a Python integer check for the sharp profile model. It supplies no
+Lean claim of graph coverage on those pairs.
+
+### A separate size test
+
+[LayerSize](lean/LayerSize.lean) proves L(U) ≤ |U|, L(U) = 0 iff
+U is empty, and j − i ≤ |G| − |Q|. Each additional nonempty layer
+needs at least one vertex in G outside Q. These conditions are
+outside the projected checker. In the three interval assignments
+the two sets have equal positive mass, forcing i = j > 0 under
+the extra test. In Nested177 at (3,4) the extra numerator mass is
+457 − 449 = 8, below the required 12. The same test accepts
+Layers177 at (3,3) and Delay177 at (2,2). [LayerDiagnostics177](lean/LayerDiagnostics177.lean)
+verifies these statements. The 540-pair count pertains to the
+projection alone.
+
+### Reproduction
+
+From Cap21Research, run the solver-free replay with NumPy. The
+optional reconstruction commands also use SciPy 1.17.0 and SymPy
+1.14.0. Supply a fresh output path.
+
+```sh
+python3 -B search_exact177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_exact177.py --regenerate new-cuts.json
+cmp layer_cuts177.json new-cuts.json
+OPENBLAS_NUM_THREADS=1 python3 -B search_exact177.py --small
+```
+
+The first search uses the previous assignments only to initialise
+column generation. It prices against the full domain and reconstructs
+the rational basis of each interval assignment exactly. The optional
+small integer search reweights a shortlist with fixed first score six.
+Both searches check the resulting rows against the archived data.
+Solver versions and time limits can affect proposal reproducibility.
 
 ## Repeating the tests
 
