@@ -12,6 +12,23 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Positive integral bare crossings at 177
+
+At **(94, 35, −20)**, [positiveClassification177](lean/PositiveObstruction177.lean)
+proves that **119 of the 122 retained branches** allow X ≥ 1. They
+span 51 layer pairs. All 119 attain X = 1 together with the least
+possible H, in both incidence modes.
+
+Three branches force X = 0. They are (10,10) with H = Z = 0 and
+(1,8) and (4,10) with H positive and Z = 0. H counts broad-only
+nonlive survivors and Z counts deletions with excess at least 12.
+Only (4,10) disappears from the set of layer pairs.
+
+[The proof](Refinements.md#positive-integral-bare-crossings-at-177)
+uses 36 explicit assignments and 15 separating prices. The exclusions
+allow every first host and every positive denominator. These are
+statements about the arithmetic checker. The graph threshold remains 178.
+
 ## Integral bare crossings at 177
 
 **All 122 branches survive** at (94, 35, −20). Here X counts bare edges
@@ -642,7 +659,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-600 modules, their kernel replays and 1,529 axiom reports. The permitted axioms
+713 modules, their kernel replays and 1,717 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

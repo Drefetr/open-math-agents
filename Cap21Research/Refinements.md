@@ -2957,6 +2957,102 @@ also checks the revised degree-eight modules byte for byte.
 Both the arithmetic replay and the Lean build are included in
 [verify.py](verify.py).
 
+## Positive integral bare crossings at 177
+
+The question at (94,35,−20) is whether any whole positive X works.
+The [classification](lean/PositiveObstruction177.lean) quantifies over
+all host weights, denominators, first hosts and integral counts H, A
+and X in the existing `jointBare` model. It holds in both incidence
+modes. Here i counts light extinction layers, j counts broad layers,
+H counts broad-only nonlive survivors, A counts degree-eight nonlive
+survivors and Z counts deletions with excess at least 12.
+
+| H | Z | Retained | X ≥ 1 | Pairs forcing X = 0 |
+| --- | --- | ---: | ---: | --- |
+| 0 | 0 | 10 | 9 | (10,10) |
+| 0 | positive | 10 | 10 | |
+| positive | 0 | 51 | 49 | (1,8), (4,10) |
+| positive | positive | 51 | 51 | |
+| Total | | 122 | 119 | |
+
+The earlier X = 0 assignments still work on all 122 branches.
+With a positive crossing required, (4,10) loses its last branch.
+Both (1,8) and (10,10) have alternatives, leaving 51 distinct pairs.
+
+### Existence and minimum
+
+[positiveGrid177](lean/PositiveBlocks177.lean) checks membership of
+36 blocks over all 703 ordered pairs with 0 ≤ i ≤ j ≤ 36 and all
+four support choices. Each positive assignment has X = 1, the
+minimum H = max(j−i, indicator of positive H), and A = 38−H.
+The same assignment works in both incidence modes.
+[positiveMinimum177](lean/PositiveObstruction177.lean) proves the
+coordinatewise minimum (H,X) among profiles with positive integral X.
+The choice A + H = 38 is sufficient for this construction.
+It is never imposed on a candidate for exclusion.
+
+The witness data retain all tagged terminal degrees and a whole first
+copy. For every positive branch, `positiveObstruction177` uses the
+funding theorem to rule out every signed bare-crossing price at these
+counts and the indicated first host. The arithmetic assignments need
+not be realizable by graphs.
+
+### Excluding all positive counts on the other three branches
+
+Since Z = 0 on all three, the [initial score bound](lean/ForkDiagnostics177.lean)
+puts the first score z in [−20,11]. Each plan covers an interval of
+scores. All active hosts are tested up to the upper endpoint. Only
+preliminary deletions with both initial labels and score at least the
+lower endpoint receive first credit. A whole first copy is therefore
+guaranteed to receive the credit, including at a tie.
+
+| Pair | First scores with one plan per interval | First scores split at A + H = 37 or 38 | Plans |
+| --- | --- | --- | ---: |
+| (10,10) | [−20,8], [8,9], 11 | 10 | 5 |
+| (1,8) | [−20,6], [6,9] | 10, 11 | 6 |
+| (4,10) | [−20,7], [6,9], 10, 11 | none | 4 |
+
+The [case proof](lean/PositiveCases.lean) uses integrality only to
+choose A + H ≤ 37 or A + H ≥ 38 in the indicated score cases, and
+to infer X ≥ 1 from a positive natural count. For a plan let r be
+its signed rate on A + H, c its nonnegative price on X, and C its
+first credit. [Certified.bound](lean/PositiveScreen.lean) proves
+
+    target + r(A + H) + cX + C ≤ 58 stay + 35 pre + last + 83 idle.
+
+The four terms on the right use the certified upper bounds for the
+four roles. When r is negative use 37, when positive use 38, and
+when zero ignore this count. Substituting X = 1 gives a strict
+contradiction in each case. Larger X only increases the left side.
+The least gap in the stored integer scales is 54,738,343.
+
+[PositiveRows](lean/PositiveRows.lean) first maximises the two terminal
+line prices for each degree sum, then checks all valid tags at fixed
+initial q, exterior marked degree and surviving bare degree. The
+loss is charged with the original crossing price minus c. The idle
+bound keeps both charges on the same inactive host.
+[PositiveGone](lean/PositiveGone.lean) maximises the part depending
+on the initial marked degree, then checks every permitted excess and
+bare label. [PositiveExclusion177](lean/PositiveExclusion177.lean)
+assembles the kernel-checked tables and proves `forcedZero`.
+
+### Reproduction
+
+Run `python3 -B search_positive177.py` from Cap21Research. This
+[replay](search_positive177.py) checks the two formulas for X, the
+full matrix, the exact witness weights and the [15 sparse
+prices](positive_cuts177.json). Each price records the flags, pair,
+inclusive score endpoints, signed split and indexed weights.
+The replay reconstructs the Lean plan, line bounds and tag table.
+The solver-free replay is included in [verify.py](verify.py).
+
+To regenerate the positive assignments with SciPy, supply
+`--regenerate /tmp/positive177` with a fresh output path. The search
+first tries to reuse the old blocks, then revisits uncovered points
+individually. The exclusion proof is independent of these search
+choices. This classifies existence of a positive integer X. The set
+of all larger feasible X values remains open.
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the
