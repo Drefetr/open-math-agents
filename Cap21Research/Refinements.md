@@ -2217,6 +2217,123 @@ small integer search reweights a shortlist with fixed first score six.
 Both searches check the resulting rows against the archived data.
 Solver versions and time limits can affect proposal reproducibility.
 
+## Shared extinction layers at 177
+
+### The trigger and its layer
+
+Let Q and G be the two selections above. If i = j then the two sets of
+deletions with nonempty layers coincide by inclusion and cardinality.
+Every intermediate selection Q ⊆ W ⊆ G has precisely those triggers.
+[SharedLayers](lean/SharedLayers.lean) proves equality of the filtered
+sets themselves. [SharedTrial.intermediate](lean/SharedTrial.lean)
+gives all three earlier tests and the new inequality simultaneously at
+that one count for each W.
+
+The new local fact is an eight-edge lower bound across **any** cut
+meeting both sides of a K₄-free minimal witness. Suppose there are at
+most seven crossings. A side containing only one witness vertex already
+gives eight by minimum degree. Otherwise remove any vertex and apply
+[witness_five](lean/FiveExits.lean). At least five edges still cross, so
+each vertex has crossing degree at most two. Each crossing lies in two
+triangles, giving two distinct further crossing edges incident to its
+ends. Thus both ends have crossing degree two. Removing a positive
+endpoint now shows there were at least seven crossings. Summing on
+one side gives an even total. [EightCut](lean/EightCut.lean) proves
+the contradiction without a new census.
+
+For a nonempty layer K and its trigger x let a count contacts from x to
+K, c count contacts from K to the other live vertices excluding x, and
+Rₖ sum the remaining live excess in K. The cut with **K ∪ {x}** on one
+side has c + 8 + eₓ − a crossings. A witness through K just before this
+deletion either crosses that cut or lies inside K ∪ {x}. In the latter
+case the intrinsic excess floor gives Rₖ + eₓ ≥ 16. Both cases give
+
+    8 + a ≤ c + 8 + eₓ + Rₖ + max(0,eₓ−8).
+
+Summing this bound uses the same earlier-loss ledger as the five-edge
+test. Write A for paid contacts at extinction, d for delayed contacts,
+I for later-layer crossings, J for future-deletion crossings and R for
+the sum of Rₖ. Then F = A + d + J, d + I + R ≤ S and J ≤ δ.
+For L layers let P₈ = Σ_deleted max(0,e−8) and
+O(M) = Σ_deleted max(0,8+e−M). Bounding the trigger degrees by
+ML + O(M) gives
+
+    F ≤ (M−8)L + O(M) + B + S + P₈ + 2δ.
+
+This holds for any selection, including either endpoint on unequal
+branches. The old five-edge bound remains available. The new test
+charges twice B + S − F on the survivor rows, twice O(M) + P₈ on
+the deletions, and two units of the slack₂ price. Its signed target
+is (16−2M)L. The crossing bound with the trigger excluded still uses
+P₁₁. For this latter test we also choose each intermediate row to pay
+the smaller of q−8 and g, with target 10i in doubled units. Its count
+is at least i on every branch. On the diagonal the intermediate
+count is exactly i. The contact and combined survivor expressions
+are already minimised on G because g ≤ 8 on the optional rows.
+
+[SharedPrices](lean/SharedPrices.lean) also prices the two mass lower
+bounds, the zero-count implications and the size difference. All
+the previous fees, selector counts, host fits and the scalar shortcut
+are retained. [SharedTerminal](lean/SharedTerminal.lean) integrates
+the graph payments with the earlier cap assumption C ≤ 23. The new
+trigger argument itself uses neither the cap nor the peak.
+
+### The residual cell and its 703 count pairs
+
+At M = 11 use G and the original numerator units. Both P₈ values are
+zero. The former crossing test forces j ≤ 3 for Layers177 and j ≤ 2
+for Delay177. The allowances below use those maximum counts.
+
+| Assignment | Denominator | F | 3jD | O | B | S | 2δ | Allowance | Shortfall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Layers177 | 10 | 288 | 90 | 3 | 154 | 24 | 0 | 271 | 17 |
+| Delay177 | 64 | 1432 | 384 | 3 | 684 | 20 | 6 | 1097 | 335 |
+
+[SharedDiagnostics177](lean/SharedDiagnostics177.lean) rejects both
+assignments for every pair, even allowing either sharpness setting.
+The [Nested177 rows](lean/Layers177.lean) fail the size difference at
+(3,4) but pass every test at **(3,3) and (4,4)** without reweighting.
+Their denominator is 12, with whole live labels and one last vertex.
+This alone proves [sharedCell177](lean/SharedObstruction177.lean).
+Arbitrary lists of scalar and branch prices fail at (94,35,−20).
+The graph threshold proved here remains 178.
+
+For the wider result [SharedCorners177](lean/SharedCorners177.lean)
+checks eight assignments, using BandOne177 at (1,1) and seven new
+rational profiles. Their count pairs trace the polygon
+
+    (1,1), (1,16), (2,18), (3,19), (13,24), (20,27), (23,28), (28,28).
+
+[SharedDual](lean/SharedDual.lean) proves payment for any funded prices.
+On strictly positive counts all zero-count fees vanish. Only the
+affine target depends on the pair. [SharedHull](lean/SharedHull.lean)
+moves any successful fit to a vertex with at least as large a target
+while preserving all its other bounds. Consequently Lean rules out
+every offer on **289** integer pairs, including (i,i) for 1 ≤ i ≤ 28.
+
+[search_shared177.py](search_shared177.py) independently constructs
+integer-scaled mixtures of the vertices and checks every one of those
+289 assignments. It uses the same full domain of 247,379 columns as
+the earlier count search. [Ten integer multipliers](shared_cuts177.json)
+exclude the remaining **414** pairs from the sharp profile model.
+Rows 0–89 use the previous projection. Rows 90–133 price the new
+trigger test at M = 0 through 21 for Q then G. Row 134 uses the
+intermediate selection and rows 135–139 implement the size conditions.
+The remaining rows are the previous live model. The program checks
+multiplier signs and bounds every dot product before integer evaluation.
+The 414 exclusions are an arithmetic replay only. No graph coverage
+claim at 177 follows from these exclusions.
+
+Run the first command for the independent replay. The optional
+regeneration uses SciPy and SymPy, checks the seven new profiles and
+writes the multipliers to a fresh path.
+
+```sh
+python3 -B search_shared177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_shared177.py --regenerate new-shared.json
+cmp shared_cuts177.json new-shared.json
+```
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

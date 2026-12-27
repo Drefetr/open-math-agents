@@ -1,6 +1,7 @@
 """Solver-free replay of terminal-live labels at the order-177 obstruction cell."""
 import re
 from fractions import Fraction
+from functools import lru_cache
 
 from paired177 import CELL, ROOT, attach, check, read, tag_list
 
@@ -47,8 +48,16 @@ def archived(source="Live177", name="Live177"):
     return [(*row, labels[i] if i < len(tags) else (0, 0, 0, 0)) for i, row in enumerate(rows)]
 
 
+@lru_cache(maxsize=1)
+def _checked_hosts(hosts, den):
+    """The threshold sweeps reuse one immutable host assignment."""
+    sides, scores, seven, payment = check(hosts, den)
+    return tuple(sides), tuple(scores), seven, payment
+
+
 def verify(rows, den=DEN):
-    sides, scores, seven, payment = check([row[:3] for row in rows], den)
+    hosts = tuple((n, role, tuple(d)) for n, role, d, _ in rows)
+    sides, scores, seven, payment = _checked_hosts(hosts, den)
     slack, crossing, *_ = seven
     used = gap = live = links = extra = final = 0
     for count, role, (m, b, a, q, e, _, i, j), (loss, on, link, surplus) in rows:
@@ -72,7 +81,7 @@ def verify(rows, den=DEN):
         extra += count*surplus
     assert used == crossing and 2*gap <= slack
     assert live >= 19*den and links == 8*den+final and extra+final >= 16*den
-    return sides, scores, seven, payment, (used, gap, live, links, extra, final)
+    return list(sides), list(scores), seven, payment, (used, gap, live, links, extra, final)
 
 
 def intrinsic_counts(rows, den=DEN):

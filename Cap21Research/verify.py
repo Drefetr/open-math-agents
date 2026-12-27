@@ -46,6 +46,7 @@ EarlierLoss FutureContacts LiveCharge SurvivorBound NinePrices NineTrial NineTer
 StageBound StagePrices StageTerminal StageProfiles Stage177
 LayerCount SplitPrices SplitTrial SplitTerminal SplitProfiles
 LayerProjection LayerPrices LayerTrial LayerTerminal LayerSize LayerProfiles
+EightCut SharedLayers SharedPrices SharedTrial SharedTerminal SharedProfiles SharedHull
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -57,7 +58,8 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
     "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
-    "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177"]
+    "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
+    "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -206,6 +208,21 @@ REPORTS = {
                             "layersNotCovered177", "layersCovered178"},
     "LayerDiagnostics177": {"oldBalances177", "oldRejected177", "delayRequired177", "sizeTests177",
                             "sizeBands177"},
+    "EightCut": {"witness_eight"},
+    "SharedLayers": {"shared_triggers", "trigger_charge", "trigger_step", "trigger_contract"},
+    "SharedPrices": {"branch", "credit", "lift", "sound", "checkCell_sound"},
+    "SharedTrial": {"intermediate", "shared_record", "funding"},
+    "SharedTerminal": {"select", "terminal"},
+    "SharedProfiles": {"all"},
+    "SharedHull": {"vertex_max", "fits_vertex"},
+    "SharedDual": {"shared_payment", "sharedPaid", "sharedObstruction"},
+    "SharedDiagnostics177": {"triggerData177", "sharedRejected177", "nestedDiagonal177"},
+    "SharedCorner": {"all"},
+    "SharedCorners177": {"corner1_1", "corner1_16", "corner2_18", "corner3_19",
+                         "corner13_24", "corner20_27", "corner23_28", "corner28_28"},
+    "SharedObstruction177": {"sharedGrid177", "cornerProfile177", "sharedObstruction177",
+                             "sharedRejects177", "sharedCell177", "sharedCheck177",
+                             "sharedNotCovered177", "sharedCovered178"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -377,6 +394,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_exact177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_shared177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -460,7 +478,8 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["NineObstruction177", "StageDual"], ["StageObstruction177", "SplitDual"],
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
-               ["LayerDiagnostics177"]]
+               ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))
