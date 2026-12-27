@@ -64,11 +64,11 @@ theorem inherit_cell (h : Fork.Cell p s k m) : Cell p s k m := by
   obtain ⟨_,_,_,fit⟩ := h b hb f
   exact ⟨_,_,_,_,lift fit valid⟩
 
-theorem pre_bound (h : Fits b f z p a w s k m l c)
+theorem Columns.pre_upper {r : HostRule} (h : Columns z c p a r s k m l)
     {x : CutRow} (v : p.valid x) (on : x.live = true) (cap : initial x ≤ initial z)
     {e B : ℤ} (lo : 0 ≤ e) (hi : e ≤ x.excess) (left : x.h ≤ B) (right : B ≤ x.b)
     (hit : m ≤ p.height e B) :
-    pick p a m x true e B + (w.rule b f p m).deletion true e +
+    pick p a m x true e B + r.deletion true e +
       (if matchesRow z x e B then (c:ℤ) else 0) ≤ l.pre := by
   split
   · rename_i r
@@ -78,6 +78,15 @@ theorem pre_bound (h : Fits b f z p a w s k m l c)
   · rw [add_zero]
     exact h.pre x v on cap e B lo hi left right hit
 
+theorem pre_bound (h : Fits b f z p a w s k m l c)
+    {x : CutRow} (v : p.valid x) (on : x.live = true) (cap : initial x ≤ initial z)
+    {e B : ℤ} (lo : 0 ≤ e) (hi : e ≤ x.excess) (left : x.h ≤ B) (right : B ≤ x.b)
+    (hit : m ≤ p.height e B) :
+    pick p a m x true e B + (w.rule b f p m).deletion true e +
+      (if matchesRow z x e B then (c:ℤ) else 0) ≤ l.pre := by
+  exact h.toColumns.pre_upper v on cap lo hi left right hit
+
+#print axioms Columns.pre_upper
 #print axioms lift
 #print axioms inherit_cell
 #print axioms pre_bound

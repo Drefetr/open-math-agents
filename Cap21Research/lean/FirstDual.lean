@@ -17,9 +17,9 @@ open Erdos151.Cap19 (Bounds)
 variable {b : Branch} {f : Support} {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
     {z : CutRow} {a : Offer} {w : Prices} {l : Bounds} {c : ℕ}
 
-private theorem row (fit : Fits b f z (atOrder n) a w 94 35 (-20) l c)
+private theorem row {rule : HostRule} (fit : Columns z c (atOrder n) a rule 94 35 (-20) l)
     (y : Sample) (ok : y.ok) (cap : y.onSet → initial y.x ≤ initial z) :
-    let r := w.rule b f (atOrder n) (-20)
+    let r := rule
     y.value n (bid a) + ((if y.role = last then r.final y.e else 0) +
       (if y.gone then r.overflow y.e else 0)) + (c:ℤ)*firstWeight z y ≤
       y.limit l + debit n a l y + fee a y := by
@@ -40,7 +40,7 @@ private theorem row (fit : Fits b f z (atOrder n) a w 94 35 (-20) l c)
     have gone : y.gone := Or.inl r
     obtain ⟨v,on⟩ := live (Or.inr gone)
     obtain ⟨he,hx,lh,ub⟩ := ok.2.1 gone
-    have step := pre_bound fit v on (cap (Or.inr gone)) he hx lh ub (ok.2.2.1 r)
+    have step := fit.pre_upper v on (cap (Or.inr gone)) he hx lh ub (ok.2.2.1 r)
     simp [Sample.limit,debit,fee,gone,r,firstWeight,mul_ite,rates,HostRule.deletion] at step ⊢
     omega
   case last =>
@@ -59,13 +59,12 @@ private theorem row (fit : Fits b f z (atOrder n) a w 94 35 (-20) l c)
     simpa [Sample.limit,debit,fee,Sample.gone,r,firstWeight] using fit.idle y.d ok.2.2.2.2
   case d1 => simp [Sample.limit,debit,fee,Sample.gone,r,firstWeight]
 
-theorem firstObstruction (unit : firstUnit D L z)
-    (h : jointFork b f n D L U w.base.base.base.base.base.base.base.base.base.sharp) :
-    ¬ Fits b f z (atOrder n) a w 94 35 (-20) l c := by
+theorem obstructionByColumns {rule : HostRule} (unit : firstUnit D L z)
+    (live : jointLive n D L U) (paid : hostPaid n D L U a rule) :
+    ¬ Columns z c (atOrder n) a rule 94 35 (-20) l := by
   intro fit
-  have live : jointLive n D L U := h.1.1.1.1.1.1.1.1.1.1.1.1.1
   apply (not_le_of_gt fit.strict)
-  refine hostLower live a _ l (forkFunding a w h fit.funded) fit.pair c ?_
+  refine hostLower live a _ l paid fit.pair c ?_
   have le : D*(c:ℤ) ≤ ws (withTags L (tags U)) (fun y => (c:ℤ)*firstWeight z y) := by
     rw [Seven.ws_mul,At178.hostSum_eq L (tags U) (f := firstWeight z)
       (by rintro ⟨r,_,_,_,_⟩; cases r <;> simp [Sample.graph,firstWeight]),mul_comm D]
@@ -86,5 +85,13 @@ theorem firstObstruction (unit : firstUnit D L z)
     exact (List.mem_filter.mp hu).1
   exact of_decide_eq_true (List.all_eq_true.mp unit.2 u mem) on
 
+theorem firstObstruction (unit : firstUnit D L z)
+    (h : jointFork b f n D L U w.base.base.base.base.base.base.base.base.base.sharp) :
+    ¬ Fits b f z (atOrder n) a w 94 35 (-20) l c := by
+  intro fit
+  have live : jointLive n D L U := h.1.1.1.1.1.1.1.1.1.1.1.1.1
+  exact obstructionByColumns unit live (forkFunding a w h fit.funded) fit.toColumns
+
+#print axioms obstructionByColumns
 #print axioms firstObstruction
 end Erdos151.Cap21.Limit.LiveCell

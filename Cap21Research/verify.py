@@ -67,6 +67,13 @@ FIRST_GROUPS = [
     ["FirstObstruction177"],
     ["FirstScreen177"],
 ]
+FRINGE_GROUPS = [
+    ["FringeProfiles"],
+    ["FringePrices", "FringeDiagnostics177"],
+    ["FringeDual", "FringeTrial", "FringeGenerator", "FringeRepair177"],
+    ["FringeBlock01_177", "FringeBlock02_177", "FringeBlock03_177", "FringeBlock04_177", "FringeBlock05_177", "FringeBlock06_177", "FringeBlock07_177", "FringeBlock08_177", "FringeBlock09_177", "FringeBlock10_177", "FringeBlock11_177"],
+    ["FringeObstruction177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -75,7 +82,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -244,7 +251,7 @@ REPORTS = {
     "ForkProfiles": {"all"},
     "ForkTrial": {"count_supports", "fork_record", "funding"},
     "ForkHull": {"vertex_max", "affine", "fits_vertex"},
-    "ForkTerminal": {"terminalOf", "select", "terminal"},
+    "ForkTerminal": {"terminalWith", "terminalOf", "select", "terminal"},
     "ForkDiagnostics177": {"initial_ceiling", "pinnedMass177", "pinnedOutside177", "pinnedRejected177",
                            "nestedMass177", "nestedRejected177"},
     "ForkDual": {"fork_payment", "forkPaid", "forkFunding", "forkObstruction"},
@@ -260,13 +267,13 @@ REPORTS = {
                            "forkCell177", "forkCheck177", "forkNotCovered177", "forkCovered178"},
     "GroupPrice21": {"label_bounds", "group_bound_adjusted", "group_bound179"},
     "FirstProfiles": {"same_iff", "first_present", "firstTest_iff", "initialMax", "all"},
-    "FirstPrices": {"lift", "inherit_cell", "pre_bound"},
+    "FirstPrices": {"pre_upper", "lift", "inherit_cell", "pre_bound"},
     "FirstDiagnostics177": {"firstMass177", "firstRejects177"},
     "FirstProjection": {"score_range", "necessary"},
-    "FirstTrial": {"select", "first_sum"},
-    "FirstGenerator": {"sound", "checkCell_sound"},
+    "FirstTrial": {"columns_sum", "select", "first_sum"},
+    "FirstGenerator": {"mem_row", "sound_columns", "sound", "checkCell_sound"},
     "FirstHull": {"vertex_max", "fits_vertex"},
-    "FirstDual": {"firstObstruction"},
+    "FirstDual": {"obstructionByColumns", "firstObstruction"},
     "FirstBounds177": {"table_shape"},
     "FirstTerminal": {"terminal", "select_graph"},
     "FirstSmall177": {"firstFringe177", "firstBare177", "firstLive177", "firstLiveLabels177",
@@ -279,6 +286,27 @@ REPORTS = {
                             "firstProfile177", "firstObstruction177", "firstCell177",
                             "firstNotCovered177", "firstCovered178"},
     "FirstScreen177": {"screen177", "table_range", "restrict177"},
+    "FringeProfiles": {"profile"},
+    "FringePrices": {"difference_le", "lift", "inherit_cell"},
+    "FringeDiagnostics177": {"firstLive_rejects", "firstFringe_rejects", "firstBare_survives"},
+    "FringeDual": {"fringeDifference", "lower", "fringePaid", "fringeObstruction"},
+    "FringeTrial": {"count_nonneg", "count_valid", "terminal", "select_graph"},
+    "FringeGenerator": {"mem_amounts", "sound", "checkCell_sound"},
+    "FringeRepair177": {"swapSides177", "swapLive177", "swapChecks177", "swapProfile177"},
+    "FringeBlock01_177": {"block01_ok", "block02_ok", "block03_ok"},
+    "FringeBlock02_177": {"block04_ok", "block05_ok", "block06_ok"},
+    "FringeBlock03_177": {"block07_ok", "block08_ok", "block09_ok"},
+    "FringeBlock04_177": {"block10_ok", "block11_ok", "block12_ok"},
+    "FringeBlock05_177": {"block13_ok", "block14_ok", "block15_ok"},
+    "FringeBlock06_177": {"block16_ok", "block17_ok", "block18_ok"},
+    "FringeBlock07_177": {"block19_ok", "block20_ok", "block21_ok"},
+    "FringeBlock08_177": {"block22_ok", "block23_ok", "block24_ok"},
+    "FringeBlock09_177": {"block25_ok", "block26_ok", "block27_ok"},
+    "FringeBlock10_177": {"block28_ok", "block29_ok", "block30_ok"},
+    "FringeBlock11_177": {"block31_ok", "block32_ok", "block33_ok"},
+    "FringeObstruction177": {"allBacked177", "fringeHistogram177", "fringeGrid177", "fringeProfile177",
+                             "fringeMinimum177", "fringeObstruction177", "fringeCell177",
+                             "fringeCheck177", "fringeNotCovered177", "fringeCovered178"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -453,6 +481,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_shared177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fork177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_first177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_fringe177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -537,7 +566,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

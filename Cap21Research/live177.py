@@ -34,9 +34,11 @@ def pinned():
           f"available contacts {links}, live bound {limit} of {19*DEN}.")
 
 
-def archived(source="Live177", name="Live177"):
+def archived(source="Live177", name="Live177", *, hosts_from=None):
+    """Read attached rows, optionally reusing another assignment's host list."""
     path = ROOT / f"lean/{source}.lean"
-    hosts = list(read(path, name+"Hosts"))
+    host_file, host_name = hosts_from or (source, name)
+    hosts = list(read(ROOT / f"lean/{host_file}.lean", host_name+"Hosts"))
     block = path.read_text().split(f"def {name}Entries : Entries := [\n")[1].split("]")[0]
     tags, labels = [], []
     for line in block.split(",\n"):

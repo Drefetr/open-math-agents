@@ -2622,6 +2622,104 @@ choices and runtimes can depend on solver versions.
 OPENBLAS_NUM_THREADS=1 python3 -B search_first177.py --small --integral-live
 ```
 
+## Integral broad-only counts at 177
+
+Fix the cell (94, 35, −20). Among the initially active survivors that
+are no longer live, let H count those selected by g ≤ 8 and omitted
+by q = 8. The flags for H and the number Z of high deletions retain
+their earlier meanings. Each [jointFringe](lean/FringeProfiles.lean)
+assignment satisfies `jointFirst` and also has broad-only numerator
+exactly D·H for a single natural number H and its own denominator D.
+
+### A two-unit repair of FirstLive177
+
+[Lean rejects](lean/FringeDiagnostics177.lean) FirstLive177 at 65/64
+and FirstFringe177 at 11/8 for every integer H. FirstBare177 still
+passes at H = 0 on (3,3).
+
+[Swap177](lean/FringeRepair177.lean) reuses FirstLive177Hosts unchanged.
+Exchange the left degrees on one numerator unit from each of two
+nonlive rows, both with zero bare loss.
+
+| Host (m,b,a,q) | Old pair | New pair | Change in g | Change in broad-only numerator |
+| --- | --- | --- | --- | ---: |
+| (8,13,2,8) | (17,17) | (16,17) | 8 → 7 | 0 |
+| (9,12,2,9) | (16,16) | (17,16) | 8 → 9 | −1 |
+
+The first unit remains in both selections. The second leaves the broad
+selection, taking H to 64/64. The terminal degree histogram on each
+side is unchanged. All live entries are identical, preserving the 19
+whole live survivors and their excess 22. The first and last deletion
+states are unchanged as well. Lean checks the repaired assignment on
+(2,2), (2,3), (3,3), (3,4) and (4,4) in both modes. Thus even retaining
+those histograms and whole live labels permits an obstruction.
+
+### Minimum over the full host domain
+
+Let i and j count light and broad layers and let u be the H flag
+(0 or 1). The shared difference inequality requires the broad mass
+minus the light mass to be at least j − i. On each row, the broad
+indicator minus the light indicator is at most the broad-only
+indicator. This holds even for labels for which the selections are
+not nested. Summing and using D > 0 proves **H ≥ max(u, j − i)**.
+[The lower bound](lean/FringeDual.lean) allows arbitrary host weights
+and any first deletion permitted by the profile.
+
+[FringeObstruction177](lean/FringeObstruction177.lean) proves equality
+is attainable on every branch of the previous first-deletion region.
+The theorem `fringeMinimum177` is an `IsLeast` statement in each of the
+sharp and non-sharp models. There are 52 distinct pairs. The four
+(H flag, Z flag) cases 00, 01, 10 and 11 retain 10, 10, 51 and 52
+branches respectively.
+
+| Minimum H | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Branches | 20 | 38 | 16 | 14 | 12 | 10 | 8 | 4 | 1 | 123 |
+
+The 33 assignments use the same two first hosts as before, chosen
+by the Z flag. Each block fixes one H and one assignment. Lean
+checks the profile at each listed pair by kernel reduction and
+compares the union of the blocks with the previous region over all
+703 pairs and all four flag choices. No interpolation is used.
+Attaining the universal lower bound settles the minimum without
+searching larger H or ruling out other possible first hosts.
+
+### Checker and scope
+
+[FringeTrial](lean/FringeTrial.lean) takes H from the graph trial
+that supplies the first host and layer counts. It proves H ≤ s − (k+1),
+so the [generator](lean/FringeGenerator.lean) can enumerate compatible
+integers up to 58 here. With k = 0 the previous checker applies.
+The [signed price](lean/FringePrices.lean) adds a rate times the
+broad-only indicator to each attached row and the rate times H to
+the target. The two terms cancel after summation for either sign.
+Rate zero recovers the earlier fits.
+
+For each surviving branch at its minimum H and displayed first host,
+`fringeObstruction177` rules out every funded fit, including ones chosen
+after seeing both H and the full first host. The repair alone suffices
+for `fringeCell177`, `fringeCheck177` and `fringeNotCovered177`.
+These Lean results are independent of the external column bounds
+used to exclude 80 other branches in the earlier screen. The weights
+can still be fractional. The profiles do not establish graph
+realizability. Coverage at 178 is preserved by `fringeCovered178`.
+
+### Reproduction
+
+The default [integer replay](search_fringe177.py) checks the swap,
+row membership, constraints, minimum and branch inventory directly
+from the Lean data. It is part of `verify.py --arithmetic-only`.
+Optional regeneration uses SciPy to propose full-domain bases,
+reconstructs exact weights with SymPy and compares the eleven
+generated Lean files byte for byte. The search groups pairs sharing
+one H and splits a group if no improving column is found. A stalled
+proposal gives no exclusion. Use a fresh directory for the second command.
+
+```sh
+python3 -B search_fringe177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_fringe177.py --regenerate new-fringe
+```
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

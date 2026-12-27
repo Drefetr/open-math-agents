@@ -259,6 +259,10 @@ def proposals(box, score, first, keep):
         ((1, 9), 10, 11, [25, 45, 381])]]
 
 
+class NoEnteringColumn(RuntimeError):
+    """The floating-point search stalled. This gives no infeasibility result."""
+
+
 def find_basis(box, keep, score, first, p, root):
     """Require a unit at the fixed root. Treat only class sizes as hard
     during column generation and then reconstruct using the exact rows.
@@ -307,6 +311,8 @@ def find_basis(box, keep, score, first, p, root):
         active = np.flatnonzero(dual[:-1])
         error = dual[active] @ A[active]+dual[-1]*first_row
         error[~ok] = -1e9
+        if error.max() <= 1e-8:
+            raise NoEnteringColumn("no improving column")
         for a, b in zip(ends, ends[1:]):
             ix = a+np.argpartition(error[a:b], -12)[-12:]
             keep[ix[error[ix] > 1e-8]] = True

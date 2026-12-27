@@ -12,6 +12,22 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Integral broad-only counts at 177
+
+At **(94, 35, −20)**, enforcing an integer count H of nonlive survivors
+selected by g ≤ 8 but omitted by q = 8 rejects FirstLive177 at H = 65/64.
+[Exchanging two left degrees](lean/FringeRepair177.lean) restores H = 1
+with the same hosts, live entries and two terminal degree histograms.
+The repair works at all five original layer pairs.
+
+**All 123 branches survive.** For light and broad layer counts i and j,
+[fringeMinimum177](lean/FringeObstruction177.lean) proves that the minimum H
+over all hosts is zero on the zero branches and max(1, j − i) on the
+positive branches. Lean checks 33 explicit assignments in both modes.
+Even [prices depending on the exact count](lean/FringePrices.lean) and
+the entire first host cannot close this cell.
+See the [proof and replay](Refinements.md#integral-broad-only-counts-at-177).
+
 ## First-deletion integrality at 177
 
 At **(94, 35, −20)** the [new checker](lean/FirstPrices.lean) chooses a
@@ -588,7 +604,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-521 modules, their kernel replays and 1,279 axiom reports. The permitted axioms
+540 modules, their kernel replays and 1,350 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
