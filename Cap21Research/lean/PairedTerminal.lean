@@ -54,15 +54,21 @@ variable {M : Model} {G : SimpleGraph (Fin M.n)} {T : Finset (Fin M.n)} {z : Fin
   {d : Offer} {l : Bounds}
 
 set_option maxHeartbeats 1800000 in
-theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
+theorem terminalBy (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
     (L : Ledger M.C M.q M.beta G (T.erase z) k p a U) (cap : graphCap G M.C) {c}
     (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
-    (fit : Fits M d (supportSize G) k m l) :
+    (idleBound : ∀ i, i ≤ M.C → M.line d.b k false i ≤ l.d0)
+    (charge : Fin M.n → ℤ)
+    (pair : let v := fun i => graphDegree (side (untrimmed good) i)
+            ∀ y ∈ T.erase z ∩ activeSet G, (cutRow G y).live = true →
+              v false y ≤ M.C → v true y ≤ M.C →
+              (v false y:ℤ) + v true y ≤ (cutRow G y).width →
+              M.line d.b k true (v false y) + M.line d.b k true (v true y) ≤
+                2*l.d1 + d.cost (cutRow G y) + charge y) :
     -(d.b.paid:ℤ)*(graphWidth G-p-2*a) - d.b.inactive*(loadOn G univ (univ \ activeSet G)-U) ≤
       2*((M.n-supportSize G:ℕ):ℤ)*l.d0 + 2*((supportSize G-(k+1):ℕ):ℤ)*l.d1 +
       (∑ y ∈ T.erase z ∩ activeSet G, d.cost (cutRow G y)) +
-      (d.penalty:ℤ)*(Trial.record G T z D
-        (fun i => graphDegree (side (untrimmed good) i))).seven.bare := by
+      (∑ y ∈ T.erase z ∩ activeSet G, charge y) := by
   let F := T.erase z
   let I := univ \ activeSet G
   let S := F ∩ activeSet G
@@ -96,7 +102,7 @@ theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ 
     omega
   have positive (i : Bool) : 0 ≤ (d.b.z:ℤ) * ∑ y ∈ F, comparison M k (v i y) :=
     mul_nonneg (Int.natCast_nonneg _) (data i).2.1
-  have idle (i : Bool) := sum_le_sum (s := I) fun y _ => fit.idle (v i y) (degree i y)
+  have idle (i : Bool) := sum_le_sum (s := I) fun y _ => idleBound (v i y) (degree i y)
   have tagged := sum_le_sum (s := S) fun y hy => by
     have ready := Trial.ready s good
     obtain ⟨keep,onSet⟩ := mem_inter.mp hy
@@ -104,7 +110,7 @@ theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ 
     have on : (cutRow G y).live = true := by
       exact decide_eq_true (mem_activeSet.mp onSet)
     have w := (ready.survivorBounds y (fun h => (mem_sdiff.mp h).2 mem) ne).2
-    exact fit.pair _ on (v false y) (v true y) (degree false y) (degree true y) w
+    exact pair y hy on (degree false y) (degree true y) w
   have ni : I.card = M.n - supportSize G := by
     unfold I
     rw [card_sdiff_of_subset (subset_univ _),
@@ -114,9 +120,6 @@ theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ 
     have h := (Trial.ready s good).tagged_card
     rw [Trial.tagged_record] at h
     exact h
-  simp only [Trial.seven,Trial.sevenTotals,Trial.tagged_record]
-  change _ ≤ _ + (∑ y ∈ S, d.cost (cutRow G y)) +
-    (d.penalty:ℤ)*(∑ y ∈ S, Trial.bareGap (cutRow G y) ((v false y:ℤ) + v true y))
   have i0 := idle false
   have i1 := idle true
   simp only [Model.line,if_true,Bool.false_eq_true,if_false,sub_zero,sum_add_distrib,
@@ -129,6 +132,24 @@ theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ 
   simp only [comparison,sum_add_distrib,sum_sub_distrib,← mul_sum] at pos0 pos1
   linarith only [pos0,pos1,i0,i1,tagged]
 
+theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
+    (L : Ledger M.C M.q M.beta G (T.erase z) k p a U) (cap : graphCap G M.C) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
+    (fit : Fits M d (supportSize G) k m l) :
+    -(d.b.paid:ℤ)*(graphWidth G-p-2*a) - d.b.inactive*(loadOn G univ (univ \ activeSet G)-U) ≤
+      2*((M.n-supportSize G:ℕ):ℤ)*l.d0 + 2*((supportSize G-(k+1):ℕ):ℤ)*l.d1 +
+      (∑ y ∈ T.erase z ∩ activeSet G, d.cost (cutRow G y)) +
+      (d.penalty:ℤ)*(Trial.record G T z D
+        (fun i => graphDegree (side (untrimmed good) i))).seven.bare := by
+  let v := fun i => graphDegree (side (untrimmed good) i)
+  have step := terminalBy (d:=d) (l:=l) floor s L cap good fit.idle
+    (fun y => (d.penalty:ℤ)*Trial.bareGap (cutRow G y) ((v false y:ℤ)+v true y))
+    (fun y _ on hi hj w => fit.pair _ on _ _ hi hj w)
+  rw [← mul_sum] at step
+  simp only [Trial.seven,Trial.sevenTotals,Trial.tagged_record]
+  exact step
+
+#print axioms terminalBy
 #print axioms sideDegrees
 #print axioms terminal
 end

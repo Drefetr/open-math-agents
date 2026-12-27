@@ -718,6 +718,121 @@ below this reproduced the 49 weighted rows after attaching the tags.
 These search restrictions are only a way to find a witness. The
 universal bound on offers uses none of them.
 
+## Live survivors before the last deletion
+
+Let T be the set just before deleting z. Write A for the initially
+active vertices in T minus z. For each y in A, write d for the sum
+of its two terminal degrees, b for its original bare degree and r for
+its original marked degree outside the initial support. Let H denote
+the peak plus twice the score width. Here H = −20 + 26 = 6.
+
+[LiveTrial.lean](lean/LiveTrial.lean) attaches four numbers to y.
+
+* L counts bare edges to deleted vertices. The final bare degree is b − L.
+* V is one if y is live in T and zero otherwise.
+* J is one if y is live in T and joined to z by a marked edge.
+* E is the live marked degree in T minus eight when y is live, and zero otherwise.
+
+The terminal load identity on a singleton gives the exact number W of
+marked neighbours in A. Define the marked deficit g by
+
+    W = d − r − 2(b − L)
+    g = max(0, 7 − W).
+
+We require 0 ≤ L ≤ a, where a counts initial bare contacts inside the
+support. Also 0 ≤ W and W + J is bounded by the initial marked degree
+into the support. If V = 1, then E ≥ 0 and
+
+    8 + E ≤ W + J
+    3E + 2(b − L) ≤ H.
+
+The second inequality uses the score just before deleting z. Any bare
+edge to z can only increase the bare degree at that time. Let X be the
+bare crossing, e the last vertex's live excess and δ half the marked
+slack `slack2`. The graph proof gives
+
+    Σ L = X                 Σ g ≤ δ
+    Σ V ≥ q − 1             Σ J = 8 + e
+    Σ E + e ≥ β.
+
+Here q is the witness order and β its excess floor. The count and energy
+bounds come from the same live set. The J identity sums incidence from
+z over that set, using the absence of loops. The seven-neighbour theorem
+bounds the deficit. This uses no equality between the two degrees of
+an initially inactive vertex.
+
+### Testing the first witness
+
+Every live vertex must have d ≤ marked degree + min(2b, H).
+Write R = ⌈max(0, 7 + r + 2b − d)/2⌉ for the loss required to reach
+seven without a marked deficit. Each R ≤ L + g. Evaluate the bare
+degree and W at L = R. Let N₇ and N₈ count rows that pass the bare
+limit at that loss and reach at least seven or eight marked neighbours
+in A respectively. [The pointwise bounds](lean/LiveModel.lean)
+and [their weighted sums](lean/LiveProfiles.lean) imply
+
+    live count ≤ N₇ + X + δ − Σ R
+    live count ≤ N₈ + 8 + e + X + δ − Σ R.
+
+For a live row, L must be at least R. Increasing L by even one costs
+one unit of the spare budget. At L = R, a row with W = 7 needs J = 1.
+In the first witness δ = 0 and X = Σ R = 7 in numerator units.
+Every loss is therefore forced. Width permits 69, N₇ = 64, N₈ = 12
+and the final vertex supplies 32 contacts after scaling by four.
+The last bound is 44, below 76. `pinnedFails` permits any relabelling
+preserving the seven projected sums.
+
+### Pricing and the replacement profile
+
+For nonnegative live and excess prices c and h, signed contact price j,
+paid price u and crossing price v, add the following reward to the two
+degree prices at each survivor.
+
+    c V + h E − j J − v L − 2u g
+
+Add h e + j(8 + e) to the last row and c(q − 1) + h β to the target.
+The aggregate inequalities pay the reward using the same crossing and
+marked slack as the earlier paired calculation. The reward charges
+the actual losses and marked deficits once. At zero new prices
+`Live.lift` recovers every old fit. [The generator](lean/LiveGenerator.lean)
+maximises over ordered degrees at each sum and enumerates every valid
+label for that sum. [The dual argument](lean/LiveDual.lean) bounds
+even offers with arbitrary survivor costs.
+
+The new [Lean witness](lean/Live177.lean) has 45 host entries and 12
+labelled tags. Multiplicities are in quarters. The table uses numerators.
+
+| Test | Value |
+|---|---:|
+| Terminal degree sums | 8,510 and 8,484 |
+| Side comparison sums | 0 and 4 |
+| Required and available marked edges | 1,304 and 1,306 |
+| Bare losses and crossing | 6 and 6 |
+| Marked deficit and half the marked slack | 2 and 2 |
+| Live count, links and live excess | 76, 32 and 64 |
+| Last excess | 0 |
+
+The same degree pair (16, 15) on the first host splits into one unit
+with no bare loss and six units with one loss each. The former has W = 5
+and consumes both units of marked deficit. The latter have W = 7.
+The live rows with W = 7 use 22 final contacts. Another ten contacts
+go to rows with W = 9 and live excess two. The remaining 44 live units
+have excess one. This gives all 64 excess units and uses every contact.
+
+Run `python3 -B live177.py` to read the Lean data and check both
+profiles without a solver. To repeat the optional search, use a fresh
+output path.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py /tmp/live177.json
+```
+
+The search reuses the earlier shortlist at this cell and expands the
+survivor labels to 3,805 candidates. It permits new multiplicities and
+charges each loss to the crossing. The proposal restrictions do not
+enter the universal proof. No minimum denominator is claimed. The model
+counts contacts and degrees without constructing a graph realising them.
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

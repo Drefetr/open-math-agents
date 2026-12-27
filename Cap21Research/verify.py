@@ -30,23 +30,33 @@ Threshold179 Sheet179""".split()
 # The order-178 linear certificate reuses the generated Inputs179 columns.
 END = ["Endpoint179", "Minimum21", "SevenLinear178", "SevenPairs178",
        "SevenColumns178", "SevenUpper178", "SevenDomain178"]
-PAIR_CORE = """PairedModel PairedGenerator PairedTerminal Seven177 PairedRows PairedDual
+PAIR_CORE = """PairedModel PairedGenerator PairedTerminal Seven177
+LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 PairedRows PairedDual LiveDual
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
 BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
-HANDWRITTEN = CORE + END + PAIR_CORE + ["Endpoint178", "Obstruction177"]
+HANDWRITTEN = CORE + END + PAIR_CORE + ["Endpoint178", "Obstruction177", "LiveObstruction177"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
     "Dual21": {"priced_lower", "obstruction"},
     "PairedModel": {"fund"},
     "PairedGenerator": {"pairPrice", "sound"},
-    "PairedTerminal": {"sideDegrees", "terminal"},
+    "PairedTerminal": {"sideDegrees", "terminalBy", "terminal"},
     "PairedBridge": {"model162_eq", "child162", "child", "fits178_iff", "transfer178"},
     "Seven177": {"sevenProfile177", "totals177", "sides177"},
-    "PairedRows": {"row_upper"},
+    "PairedRows": {"row_upper", "live_row"},
+    "LiveModel": {"limits", "payment", "lift"},
+    "LiveGenerator": {"in_states", "cost_bound", "sound"},
+    "LiveTrial": {"remaining", "valid_record", "budget_record"},
+    "LiveProfiles": {"necessary"},
+    "LiveTerminal": {"terminal"},
+    "Live177": {"pinnedCounts", "pinnedFails", "witness177", "data177"},
+    "LiveDual": {"obstruction"},
+    "LiveObstruction177": {"liveObstruction177", "liveRejects177", "liveNotCovered177",
+                           "liveCovered178"},
     "PairedDual": {"obstruction"},
     "Obstruction177": {"margin177", "obstruction177", "rejects177", "notCovered177",
                        "pairedCovered178"},
@@ -176,6 +186,7 @@ def arithmetic():
         print(run(sys.executable, "-B", "paired178.py", paired), end="", flush=True)
         assert inventory(paired) == expected178
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -233,7 +244,8 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Select179"], ["All179"]]
     groups += [[m] for m in END]
     groups += [[m] for m in PAIR_CORE]
-    groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"]]
+    groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
+               ["LiveObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

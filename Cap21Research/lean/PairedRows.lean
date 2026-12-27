@@ -1,4 +1,4 @@
-import PairedModel
+import LiveModel
 import Dual21
 
 /-! Interpret the scalar profile rows under any paired offer. Only
@@ -83,9 +83,9 @@ def debit (n : ℕ) (a : Offer) (l : Bounds) (y : Sample) : ℤ :=
 
 def fee (a : Offer) (y : Sample) : ℤ := if y.gone then a.fee y.x else 0
 
-theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
-    (fit : Fits (atOrder n) a 94 35 (-20) l) (y : Sample) (ok : y.ok) :
-    y.value n (bid a) ≤ y.limit l + debit n a l y + fee a y := by
+theorem live_row {n : ℕ} {a : Offer} {l : Bounds}
+    {rates : Live.Rates} (fit : Live.Fits (atOrder n) a rates 94 35 (-20) l) (y : Sample) (ok : y.ok) :
+    y.value n (bid a) + (if y.role = last then rates.final y.e else 0) ≤ y.limit l + debit n a l y + fee a y := by
   rw [translate n a y ok]
   have live (h : y.onSet) : ValidRow y.x ∧ y.x.live = true := by
     have g : y.graph := by
@@ -105,7 +105,7 @@ theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
     simp [Sample.limit,debit,fee,gone,r]
     first
     | exact fit.pre y.x v on _ _ he hx lh ub (ok.2.2.1 r)
-    | exact fit.last y.x v on _ _ he hx lh ub (ok.2.2.2.1 r)
+    | have step := fit.last y.x v on _ _ he hx lh ub (ok.2.2.2.1 r); omega
   case idle =>
     have off : ¬y.onSet := by simp [Sample.onSet,Sample.gone,r]
     obtain ⟨v,h⟩ := ok.1 (by simp [Sample.graph,r])
@@ -115,5 +115,11 @@ theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
   case d1 =>
     simp [Sample.limit,debit,fee,Sample.gone,r]
 
+theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
+    (fit : Fits (atOrder n) a 94 35 (-20) l) (y : Sample) (ok : y.ok) :
+    y.value n (bid a) ≤ y.limit l + debit n a l y + fee a y := by
+  simpa [Live.Rates.final] using live_row (Live.lift fit) y ok
+
+#print axioms live_row
 #print axioms row_upper
 end Erdos151.Cap21.Limit.PairedDual

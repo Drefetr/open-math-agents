@@ -16,7 +16,7 @@ open Seven (ws_mono ws_mul)
 
 variable {n : ℕ} {L : Profile} {tags : List Tag} {D : ℤ} {a : Offer} {l : Bounds}
 
-private theorem account (n : ℕ) (a : Offer) (l : Bounds) (L : Profile) (tags : List Tag) :
+theorem account (n : ℕ) (a : Offer) (l : Bounds) (L : Profile) (tags : List Tag) :
     ws (withTags L tags) (debit n a l) =
       ((stayRows L).map fun p => (p.1:ℤ) * -a.cost p.2).sum +
       (tags.map fun t => (t.count:ℤ) * (((atOrder n).line a.b 35 true t.left - l.d1) +
@@ -57,7 +57,7 @@ private theorem cost_bound (fit : Fits (atOrder n) a 94 35 (-20) l)
     simp only [Seven.charge,e,Option.map_some,Option.getD_some,tagCost]
     linarith only [b]
 
-private theorem fee_sum (a : Offer) (L : Profile) (tags : List Tag) :
+theorem fee_sum (a : Offer) (L : Profile) (tags : List Tag) :
     ws (withTags L tags) (fee a) = 2*(a.b.paid:ℤ)*exteriorMarked L := by
   rw [hostSum_eq L tags (f := fee a)
     (by rintro ⟨r,_,_,_,_⟩; cases r <;> simp [fee,Sample.gone,Sample.graph])]

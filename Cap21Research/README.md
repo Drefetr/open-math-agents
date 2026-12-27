@@ -12,7 +12,35 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
-## A universal obstruction at 177
+## Live survivors at order 177
+
+At **(s, k, m) = (94, 35, −20)**, the first denominator-four profile fails
+the live reserve. [Lean checks](lean/Live177.lean) three upper bounds
+in numerator units. Terminal width permits 69. Accounting for the tight
+bare crossing leaves 64. Of these, 52 require a marked edge to the last
+vertex, which can supply 32. Thus at most **44 of the required 76** can
+be live. The proof allows splitting a tag across several assignments.
+
+A **different denominator-four profile** meets the stronger conditions.
+It has 76 live units, 32 marked contacts with the last vertex and 64
+units of live excess. Six bare losses use the entire crossing. Two
+units of marked deficit use the entire marked slack.
+
+[LiveObstruction177.lean](lean/LiveObstruction177.lean) proves
+`Erdos151.Cap21.Paired.liveObstruction177` for every fitted offer of
+the strengthened checker. `liveRejects177` rejects every generated
+direction, `liveNotCovered177` excludes full coverage and
+`liveCovered178` transfers the 178 result. The new witness obstructs
+the arithmetic criterion. It leaves the graph problem at 177 open.
+
+[LiveModel.lean](lean/LiveModel.lean) adds prices for the live reserve,
+live excess and final marked contacts. [LiveTrial.lean](lean/LiveTrial.lean)
+derives the labels and budgets from a graph at the chosen peak.
+[LiveTerminal.lean](lean/LiveTerminal.lean) proves the terminal estimate.
+[LiveGenerator.lean](lean/LiveGenerator.lean) proves the soundness of
+exact enumeration. See the [derivation and search](Refinements.md#live-survivors-before-the-last-deletion).
+
+## The earlier paired obstruction at 177
 
 [Obstruction177.lean](lean/Obstruction177.lean) proves that no fitted
 offer exists at **(s, k, m) = (94, 35, −20)**. The strict degree comparison
@@ -251,7 +279,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-358 modules, their kernel replays and 676 axiom reports. The permitted axioms
+366 modules, their kernel replays and 698 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -280,7 +308,9 @@ per worker. With the matching compiled AdaptiveClosure modules available,
 
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this
 directory. Run `python3 -B paired177.py` for the 177 grid, direct checks of
-the Lean witness and the two parameter controls. To regenerate either set
+the earlier witness and the two parameter controls. Run
+`python3 -B live177.py` for the live bounds and the replacement witness.
+To regenerate either set
 of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
