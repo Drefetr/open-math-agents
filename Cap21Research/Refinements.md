@@ -2,7 +2,8 @@
 
 The cap-20 tests use the single cell `(s,k,m) = (70,26,−18)` at orders
 160 and 161. The cap-21 tests use `(94,35,−20)` at orders 173 through 178.
-These are local feasibility tests. They do not search a new grid.
+The profile tests below concern those cells. The [paired graph
+proof](#the-full-grid-at-178) covers the entire order-178 grid.
 
 ## What changes at cap 20
 
@@ -251,8 +252,7 @@ six parity checks, row-by-row attachment, separate side tests and
 `jointCut` for every integer threshold. Both also imply rejection of
 every original scalar bid at this cell by the existing weak duality
 theorem. The [marked-edge cut](#marked-edges-used-by-deletions)
-below excludes both assignments from graph trials. The order-178
-safe-set question remains open here.
+below excludes both assignments from graph trials.
 
 ### Why reweighting the archive cannot give denominator one
 
@@ -444,7 +444,7 @@ The search only supplies data. Lean checks the full predicates with
 also satisfies the active cut at every integer threshold and implies
 rejection of every original scalar bid at the cell. These conclusions
 concern the arithmetic relaxation. Neither witness establishes a
-graph realisation, and the graph theorem still starts at order 179.
+graph realisation.
 
 ## Seven marked neighbours at equality
 
@@ -581,9 +581,69 @@ certificate directly. The certificate uses the existing `Bid` fields
 to evaluate columns and adds a correction for the paired degrees. It
 does not change the scalar checker or the archived grid directions.
 
-This resolves the strengthened profile question in one cell. Proving
-the graph theorem at 178 would require a graph reduction and coverage
-of all relevant cells. The verified graph theorem still starts at 179.
+## The full grid at 178
+
+[PairGate178.lean](lean/PairGate178.lean) proves the graph exclusion
+from coverage for every support s, deletion count k and peak m in
+the grid. It uses the actual series and the same terminal colouring
+throughout. On a survivor, the only attachment needed for the upper
+bound is the pair of degrees i and j at that vertex and i + j ≤ W,
+where W = m₀ + 2b is the original width and m₀ is the initial marked
+degree. The two inactive degrees are each bounded separately by 21
+and priced independently. In particular the reduction does not need
+the equal inactive degrees used to encode the earlier joint profiles.
+
+Let R sum the original marked contacts to initially inactive vertices
+over all deleted vertices. Let X be the bare crossing and let P be
+twice the unused credit a in the deletion ledger. The argument in
+[PairCredit178.lean](lean/PairCredit178.lean) sums the exact one-step
+residual identity. Every initially inactive vertex survives, so each
+unused contact is either counted by R or missed within the initial
+support. Thus `slack2 = P − 2R`. For a surviving initially active
+vertex let r be its original marked degree outside the support. Put
+
+    V = 7 + r + 2b = W − excess − 1
+    F = sum of max(0, V − i − j) over these survivors.
+
+The second seven-neighbour inequality gives 2F ≤ P − 2R + 4X.
+Let u and v be the nonnegative prices of paid surplus and bare crossing.
+A penalty t with t ≤ 2u and 2t ≤ v therefore satisfies
+
+    t F + 2u R ≤ u P + v X.
+
+The first term funds the shortfall on the paired survivors. Subtracting
+2u times the exterior marked degree on each selected row accounts for
+the second. The scalar price bounds alone lost this information.
+
+For each supporting line (α, β), the kernel checks α ≥ −t and
+
+    line(d) ≤ shift(k) + β + α d      for all 0 ≤ d ≤ 21.
+
+Here `line` is the active terminal price. Adding the two inequalities
+and using i + j ≤ W bounds their sum by
+
+    2 shift(k) + 2β + α L + t max(0, V − i − j),
+
+with L = W for α ≥ 0 and L = V otherwise. The minimum over the lines
+is valid separately at every survivor. [PairFit178.lean](lean/PairFit178.lean)
+proves this directly, including the sign change. Since Z is indexed at
+order 179, the terminal degree price uses k+1 to represent the remainder
+of order 178−1−k. Host columns at order 179 omit four units of active
+charge per active row relative to order 178. Accordingly the generator
+subtracts 4f from each active bound computed at 178 and the Lean target
+subtracts 4sf. The proof of this translation is in
+[PairLower178.lean](lean/PairLower178.lean).
+
+The first replay left 5,756 cells after pairing the old directions
+and adding the seven-neighbour direction. Of these, 5,050 had supports
+from 60 through 109. The search prioritised negative peaks in that range,
+solved linear programs on uncovered cells and tested rounded prices by
+integer arithmetic. A greedy selection followed by deletion of redundant
+directions gave 64 tables. The proof uses only their integer coefficients
+and supporting lines. [The generator](paired178.py) reconstructs all
+bounds, selects tables per row and regenerates the 39 modules.
+[Endpoint178.lean](lean/Endpoint178.lean) lifts the resulting exclusion
+to every larger order.
 
 ## Using the general interface
 

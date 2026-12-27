@@ -1,23 +1,75 @@
-# Erdős 151 · Cap 21 at order 179
+# Erdős 151 · Cap 21 at order 178
 
-Every K₄-free simple graph on **at least 179 vertices** has a safe set of
+Every K₄-free simple graph on **at least 178 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint179.lean](lean/Endpoint179.lean) proves
-`Erdos151.Cap21.safe22` for a graph on `Fin n` from `179 ≤ n` and
-`G.CliqueFree 4`. The proof excludes `graphCap G 21` at 179, lifts that
-exclusion to every larger order, obtains at least 22 vertices in
-`twenty_two` and takes a subset of exactly 22.
+[Endpoint178.lean](lean/Endpoint178.lean) proves
+`Erdos151.Cap21.Paired.safe22` for a graph on `Fin n` from `178 ≤ n` and
+`G.CliqueFree 4`. First `no_cap21_178` excludes the cap at order 178.
+Then `no_cap21_of_178_le` lifts the exclusion to every larger order.
+Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
+The proof gives a sufficient order. Minimality for graphs and for the
+paired checker remains open here.
 
-## Why the checker stops at 179
+## Paired certificates at 178
+
+The [order-178 graph reduction](lean/PairGate178.lean) uses
+`Trial.reduceSeven`. The support size s, preliminary deletion count k
+and peak m determine one [fitted direction](lean/PairFit178.lean).
+The [lower bound](lean/PairLower178.lean) keeps the marked credit
+and the bare crossing. The upper bound attaches the two terminal
+degrees to each surviving initially active vertex and charges the
+seven-neighbour deficit. [PairTerminal178.lean](lean/PairTerminal178.lean)
+tests the two inactive degrees separately. No equality of those degrees
+or other `joint` hypothesis is needed.
+[Details of the inequalities](Refinements.md#the-full-grid-at-178)
+include the extra marked-edge credit and the translation of the host columns.
+
+| Check | Exact result |
+|---|---:|
+| Strict comparison, minimum over 22 degrees | 158 |
+| Supports, 20 through 178 | 159 |
+| Support and deletion pairs | 12,720 |
+| Peaks, −23 through 13 | 37 |
+| Cells | 470,640 |
+| Uncovered with the 52 original directions | 6,234 |
+| After adding the seven-neighbour direction | 5,903 |
+| After also pairing the original directions | 5,756 |
+| Final directions and supporting lines | 64 and 219 |
+| Direction comparisons in the final replay | 30,120,960 |
+| Uncovered in the final replay | 0 |
+| Minimum scaled margin | 74 |
+| Limiting (s, k, m), zero-based table | (98, 40, −19), 48 |
+
+[paired178.py](paired178.py) reconstructs the bounds and selectors
+from [prices178.json](prices178.json). For the first three counts it
+enumerates all ordered degree pairs subject to the original width
+bound. The final cover uses supporting lines, so Lean can check 22
+one-degree inequalities per line. It also checks every admissible host
+and deletion label for the columns in use, including interior choices.
+The integer replay takes the best margin over all 64 directions.
+The Lean selector only needs a positive margin for each cell.
+
+[PairColumns178.lean](lean/PairColumns178.lean) and
+[PairTable178.lean](lean/PairTable178.lean) prove soundness for each
+selected support, deletion count and peak. The 16 batches check the
+64 directions against the shared `Inputs179` columns. Each row selector
+combines the successful peaks of one to seven directions.
+[PairSelector178.lean](lean/PairSelector178.lean) proves soundness of
+the packed comparison and the 20 bands prove the resulting rows.
+[All178.lean](paired/All178.lean) combines these into `covered178`.
+
+## Why the original checker stops at 179
 
 [Minimum21.lean](lean/Minimum21.lean) proves `Erdos151.Cap21.minimum21`.
 The least order satisfying `Closes` is 179. This criterion combines the
 strict degree comparison with the cap-20 child floor, witness order 20,
 excess floor 16, the adaptive score, the six groups of rows and the
-crossing price. Whether every K₄-free graph on 178 vertices contains a
-safe set of size 22 remains open in this calculation.
+crossing price. [Endpoint179.lean](lean/Endpoint179.lean) preserves
+the original theorem `Erdos151.Cap21.safe22` and its scalar checker.
+Pairing changes the arithmetic criterion, so the new result is
+consistent with `minimum21`.
 
 * At each order through 172, a degree in the range 0 to 21 fails the
   strict comparison. A kernel computation checks the entire range.
@@ -98,9 +150,10 @@ the version with positive slack on the assignments at 174 and 175.
 At support 94, deletion count 35 and peak −20, **no positive denominator**
 admits a `jointWithSeven` profile at order 178. The full deficit inequality
 alone suffices among the three new tests. The proof covers arbitrary host
-types and multiplicities within this cell. The graph theorem remains at 179.
+types and multiplicities within this cell. The paired checker extends the
+argument to the full order-178 grid.
 
-## From prices to the graph theorem
+## The original graph reduction at 179
 
 [Comparison21.lean](lean/Comparison21.lean) advances the cap-20 edge floor.
 [Host179.lean](lean/Host179.lean) checks the repair envelope on all 253
@@ -120,7 +173,7 @@ between acceptance and existence of fitted bounds. The endpoint goes
 through `checked179` and `covered179` with all six [fit obligations](lean/Bid179.lean)
 and the strict total inequality.
 
-## Certificate arithmetic
+## Certificate arithmetic at 179
 
 | Quantity | Exact value |
 |---|---:|
@@ -152,8 +205,9 @@ proves soundness of each row selector. [All179.lean](generated/All179.lean)
 combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
-replay report. [Verification.txt](Verification.txt) records 302 compiled
-modules, their kernel replays and 409 axiom reports. The permitted axioms
+replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
+generated sources at 178. [Verification.txt](Verification.txt) records
+350 cap-21 modules, their kernel replays and 655 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. Neither search program
 is needed to check the proof.
 
@@ -182,8 +236,9 @@ per worker. With the matching compiled AdaptiveClosure modules available,
 `--cap19 /path/to/oleans` reuses them.
 
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this
-directory. To emit the certificates separately, use
-`node generate.js /path/to/new-directory`.
+directory. To regenerate either set of certificates separately, run
+`python3 -B paired178.py /path/to/new-178-directory` or
+`node generate.js /path/to/new-179-directory`.
 
 The optional searches below used NumPy 2.3.5 and SciPy 1.17.0. Solver
 versions may affect the chosen prices or profiles. Choose fresh output

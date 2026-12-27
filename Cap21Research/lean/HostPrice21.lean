@@ -11,40 +11,41 @@ open Erdos151.GeneralLower.PaidDeletion Erdos151.GeneralLower.PaidDeletion.Direc
 open Erdos151.Adaptive
 open scoped Classical
 noncomputable section
+variable {n : ℕ}
 
-variable {G : SimpleGraph (Fin 179)} {k : ℕ} {y : Fin 179}
+variable {G : SimpleGraph (Fin n)} {k : ℕ} {y : Fin n}
 
-theorem row_live179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_live179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     (cutRow G y).live = true ↔ y ∈ liveSet G univ := by
   rw [root_live,mem_activeSet]
   exact decide_eq_true_iff
 
-theorem row_m179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_m179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).m : ℤ) = into (markedGraph G) univ y := by
   rw [into_card]
   exact congrArg Nat.cast (mark_univ G y).symm
 
-theorem row_b179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_b179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).b : ℤ) = into (bare G) univ y := by
   rw [into_card]
   rfl
 
-theorem row_a179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_a179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).a : ℤ) = into (bare G) (liveSet G univ) y := by
   rw [root_live,into_card]
   rfl
 
-theorem row_q179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_q179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).q : ℤ) = into (markedGraph G) (liveSet G univ) y := by
   rw [root_live,into_card]
   rfl
 
-theorem row_h179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_h179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).h : ℤ) = into (bare G) (univ \ liveSet G univ) y := by
   rw [root_live,row_h,into_card]
   rfl
 
-theorem row_r179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_r179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     ((cutRow G y).r : ℤ) = into (markedGraph G) (univ \ liveSet G univ) y := by
   rw [root_live,row_r,into_card]
   rfl
@@ -53,16 +54,16 @@ theorem row_excess179 (hy : y ∈ liveSet G univ) :
     (cutRow G y).excess = extraAt G univ y := by
   rw [CutRow.excess,if_pos ((row_live179 G y).mpr hy),row_q179,extraAt]
 
-theorem row_bill179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_bill179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     2*((cutRow G y).h : ℤ)+(cutRow G y).r = inactiveAt G y := by
   rw [row_h179,row_r179,root_live,inactiveAt_eq,weighted]
 
-theorem row_width179 (G : SimpleGraph (Fin 179)) (y : Fin 179) :
+theorem row_width179 (G : SimpleGraph (Fin n)) (y : Fin n) :
     (cutRow G y).width = weighted G univ y := by
   simp only [CutRow.width,CutRow.d,Nat.cast_add,row_m179,row_b179,weighted]
   omega
 
-private theorem inactive_width179 (G : SimpleGraph (Fin 179)) :
+theorem inactive_width179 (G : SimpleGraph (Fin n)) :
     (∑ y, if (cutRow G y).live then (0:ℤ) else (cutRow G y).width) =
       loadOn G univ (univ \ activeSet G) := by
   simp only [row_width179,row_live179,root_live,loadOn]
@@ -72,7 +73,7 @@ private theorem inactive_width179 (G : SimpleGraph (Fin 179)) :
   simp
 
 /-- Every actual vertex lies in the finite row domain. -/
-theorem validRow179 (h4 : G.CliqueFree 4) (cap : graphCap G 21) (y : Fin 179) :
+theorem validRow179 (h4 : G.CliqueFree 4) (cap : graphCap G 21) (y : Fin n) :
     ValidRow (cutRow G y) := by
   have bareBound := into_mono (bare G) (subset_univ (liveSet G univ)) y
   have markBound := into_mono (markedGraph G) (subset_univ (liveSet G univ)) y
@@ -94,7 +95,7 @@ theorem host_live179 (b : Bid) (s : ℕ) (x : CutRow) (live : x.live = true) :
 
 /-- Host prices against the three lower bounds, the two cancellations
 and the exact total width, inactive load and initial energy. -/
-theorem host_bound179 (b : Bid) (rows : Host179 G k (supportSize G)) :
+theorem host_bound179 {G : SimpleGraph (Fin 179)} (b : Bid) (rows : Host179 G k (supportSize G)) :
     (b.paid:ℤ)*graphWidth G + b.inactive*loadOn G univ (univ \ activeSet G) +
       (b.f:ℤ)*(3*base179 k) + ((b.root:ℤ)+b.energy)*exc (J G) ≤
       ∑ y, b.host (supportSize G) (cutRow G y) := by

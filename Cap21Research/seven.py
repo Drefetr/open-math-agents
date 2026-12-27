@@ -31,15 +31,21 @@ def audit(name, n, den, rows, expected):
           f"outside deficit {outside}, full deficit {full}, rounded sum {rounded}.")
 
 
-def full_domain():
-    """Check the universal order-178 contradiction with Python integers."""
+def weights():
+    """Read the original seven-neighbour prices directly from Lean."""
     linear = (ROOT / "lean/SevenLinear178.lean").read_text()
     raw = linear.split("def thresholds : List Slice := [")[1].split("]")[0]
     cuts = [tuple(map(int, re.fullmatch(r"⟨(-?\d+),(\d+),(\d+),(\d+),(\d+)⟩", x).groups()))
             for x in re.split(r",\s+(?=⟨)", raw.strip())]
     assert all(-19 <= r <= 13 for r, *_ in cuts)
     raw = linear.split("def weights : Bid :=")[1].split("def correction")[0]
-    u, v, off, z, paid, f, g, h, root, energy, reserve, crossing = map(int, re.findall(r"-?\d+", raw))
+    return cuts, tuple(map(int, re.findall(r"-?\d+", raw)))
+
+
+def full_domain():
+    """Check the universal order-178 contradiction with Python integers."""
+    cuts, prices = weights()
+    u, v, off, z, paid, f, g, h, root, energy, reserve, crossing = prices
     assert min(z, paid-1800, f, g, h, root, energy, reserve, crossing-7200) >= 0
     lower = 888*f + 296*root + 247*energy + 19*reserve
     lower += sum(296*(c+t) + 247*(cs+ts) for _, c, t, cs, ts in cuts)

@@ -13,17 +13,18 @@ open Finset Erdos151.General Erdos151.GeneralContactEstimates Erdos151.GeneralLo
 open Erdos151.GeneralLower.PaidDeletion Erdos151.GeneralLower.PaidDeletion.DirectBand
 open scoped Classical
 noncomputable section
+variable {n : ℕ}
 
-variable {G : SimpleGraph (Fin 179)} {T : Finset (Fin 179)}
-  {z : Fin 179} {D : Fin 179 → Finset (Fin 179)} {k : ℕ} {m p : ℤ}
+variable {G : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+  {z : Fin n} {D : Fin n → Finset (Fin n)} {k : ℕ} {m p : ℤ}
 
-private theorem score_eq179 (G : SimpleGraph (Fin 179)) (P : Finset (Fin 179)) (x : Fin 179) :
+private theorem score_eq179 (G : SimpleGraph (Fin n)) (P : Finset (Fin n)) (x : Fin n) :
     -adaptiveScore 21 G P x = 3*extraAt G P x + 2*into (bare G) P x - 26 := by
   unfold adaptiveScore gapAt shortfall deficit
   omega
 
-private theorem sum_value (j : Slice) (m : ℤ) (S : Finset (Fin 179))
-    (c t e : Fin 179 → ℤ) :
+private theorem sum_value (j : Slice) (m : ℤ) (S : Finset (Fin n))
+    (c t e : Fin n → ℤ) :
     (∑ y ∈ S, j.value m (c y) (t y) (e y)) =
       j.value m (∑ y ∈ S, c y) (∑ y ∈ S, t y) (∑ y ∈ S, e y) := by
   by_cases hit : m < j.r
@@ -38,7 +39,7 @@ private theorem add_value (j : Slice) (m c t e a b : ℤ) :
 /-- Split the host sum exactly at the selected prefix. The terminal vertex
 is in T, hence it contributes no suffix excess. -/
 private theorem sum_slice (sub : univ \ T ⊆ liveSet G univ) (j : Slice) (m : ℤ)
-    (D : Fin 179 → Finset (Fin 179)) :
+    (D : Fin n → Finset (Fin n)) :
     (∑ y ∈ liveSet G univ, row21 j m (cutRow G y) (decide (y ∉ T))
       (extraAt G (D y) y) (into (bare G) (D y) y)) =
     let A := early 21 G T D j.r
@@ -52,7 +53,7 @@ private theorem sum_slice (sub : univ \ T ⊆ liveSet G univ) (j : Slice) (m : �
   let cost := fun y => row21 j m (cutRow G y) (decide (y ∉ T))
     (extraAt G (D y) y) (into (bare G) (D y) y)
   have inc : A ⊆ S := (filter_subset ..).trans sub
-  have test (y : Fin 179) : y ∈ A ↔
+  have test (y : Fin n) : y ∈ A ↔
       y ∉ T ∧ j.r ≤ 3*extraAt G (D y) y + 2*into (bare G) (D y) y - 26 := by
     simp only [A,early,mem_filter,mem_sdiff,mem_univ,true_and,peakAt,score_eq179]
   have start : (∑ y ∈ A, cost y) =

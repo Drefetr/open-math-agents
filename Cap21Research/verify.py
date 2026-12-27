@@ -13,6 +13,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "lean"
 GENERATED = ROOT / "generated"
+PAIRED = ROOT / "paired"
 BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
 
@@ -29,9 +30,29 @@ Threshold179 Sheet179""".split()
 # The order-178 linear certificate reuses the generated Inputs179 columns.
 END = ["Endpoint179", "Minimum21", "SevenLinear178", "SevenPairs178",
        "SevenColumns178", "SevenUpper178", "SevenDomain178"]
+PAIR_CORE = """PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
+PairLower178 PairTerminal178 PairGate178""".split()
+BATCHES = [f"Batch178_{i}" for i in range(16)]
+BANDS = [f"Band178_{i}" for i in range(20)]
+PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
+HANDWRITTEN = CORE + END + PAIR_CORE + ["Endpoint178"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    "PairFit178": {"lineBound"},
+    "PairColumns178": {"liveTest_ok", "degreeTest_ok"},
+    "PairTable178": {"sound"},
+    "PairSelector178": {"hit", "row", "bandSound"},
+    "PairCredit178": {"splitCredit", "funding"},
+    "PairLower178": {"lower"},
+    "PairTerminal178": {"terminal"},
+    "PairGate178": {"comparison178", "no_colourable178", "upper", "no_cap21_of_covered"},
+    "Certified178": {"certified"},
+    "All178": {"covered178"},
+    "Endpoint178": {"covered178", "no_cap21_178", "no_cap21_of_178_le", "twenty_two", "safe22"},
+    **{name: {f"valid{i}" for i in range(4*j, 4*j+4)} for j, name in enumerate(BATCHES)},
+    **{name: {f"support{s}" for s in range(20+8*j, min(28+8*j, 179))}
+       for j, name in enumerate(BANDS)},
     "Endpoint179": {"checked179", "covered179", "no_cap21_179", "no_cap21_of_179_le",
                     "twenty_two", "safe22"},
     "Minimum21": {"minimum21"},
@@ -101,7 +122,9 @@ def inputs():
     modules = {"Inputs179", "Values179", "Select179", "All179", *DIRECTIONS, *SUPPORTS, *columns}
     if len(columns) != 30 or modules != {f.stem for f in GENERATED.glob("*.lean")}:
         raise ValueError("Incomplete generated module list")
-    if set(CORE + END) != {f.stem for f in SOURCE.glob("*.lean")}:
+    if set(PAIR_MODULES) != {f.stem for f in PAIRED.glob("*.lean")}:
+        raise ValueError("Incomplete order-178 certificate set")
+    if set(HANDWRITTEN) != {f.stem for f in SOURCE.glob("*.lean")}:
         raise ValueError("Handwritten source inventory differs from the build list")
     return columns
 
@@ -136,7 +159,12 @@ def arithmetic():
         assert (r["count"], r["pairs"], r["scores"]) == (476560, 12880, 24781120)
         assert len(r["directions"]) == 52
         assert r["worst"] == dict(s=80, k=37, m=-23, direction=21, margin="29392")
-    print("Verified both arithmetic replays, comparison tables and all generated files.", flush=True)
+        paired = Path(tmp) / "paired"
+        expected178 = (ROOT / "Paired.sha256").read_text()
+        assert inventory(PAIRED) == expected178
+        print(run(sys.executable, "-B", "paired178.py", paired), end="", flush=True)
+        assert inventory(paired) == expected178
+    print("Verified both orders, comparison tables and all generated files.", flush=True)
 
 
 def audit(name, src, log):
@@ -145,7 +173,7 @@ def audit(name, src, log):
     reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
-    if not reports and not (name.startswith("Col179") or name in {"Values179", "Bid179", "Threshold179", "Bid162"}):
+    if not reports and not (name.startswith("Col179") or name in {"Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
         raise ValueError(f"Missing axiom inspection in {name}")
     required = REPORTS.get(name)
     if name == "TrialBudget" and {t for t, _ in reports if t.endswith(".cut")} != {
@@ -173,7 +201,7 @@ def build(out, jobs, deps, cap19, columns, replay):
     os.environ["LEAN_PATH"] = os.pathsep.join(map(str, search))
 
     def one(name):
-        folder = SOURCE if name in CORE + END else GENERATED
+        folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
         if name in PRIOR:
             folder = ROOT.parent / "Cap20Research/lean"
         src = name + ".lean"
@@ -192,6 +220,8 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [columns + ["Values179"], ["Inputs179"], DIRECTIONS + SUPPORTS,
                ["Select179"], ["All179"]]
     groups += [[m] for m in END]
+    groups += [[m] for m in PAIR_CORE]
+    groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

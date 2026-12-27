@@ -10,16 +10,17 @@ open Erdos151.GeneralLower.PaidDeletion Erdos151.GeneralLower.PaidDeletion.Direc
 open Erdos151.Adaptive
 open scoped Classical
 noncomputable section
+variable {n : ℕ}
 
-def groupPrice (G : SimpleGraph (Fin 179)) (T : Finset (Fin 179)) (z : Fin 179)
-    (D : Fin 179 → Finset (Fin 179)) (b : Bid) (m : ℤ) (y : Fin 179) : ℤ :=
+def groupPrice (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) (z : Fin n)
+    (D : Fin n → Finset (Fin n)) (b : Bid) (m : ℤ) (y : Fin n) : ℤ :=
   if y ∈ liveSet G univ then
     if y ∈ T.erase z then b.surv m (cutRow G y)
     else b.selected m (cutRow G y) (decide (y ∉ T)) (extraAt G (D y) y) (into (bare G) (D y) y)
   else b.off (supportSize G) (cutRow G y)
 
-variable {G : SimpleGraph (Fin 179)} {T : Finset (Fin 179)}
-  {z : Fin 179} {D : Fin 179 → Finset (Fin 179)} {k : ℕ} {p m : ℤ}
+variable {G : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+  {z : Fin n} {D : Fin n → Finset (Fin n)} {k : ℕ} {p m : ℤ}
   {b : Bid} {l : Bounds}
 
 private theorem chosen_sub (s : Series 21 20 16 G T z D univ k p) :
@@ -28,8 +29,8 @@ private theorem chosen_sub (s : Series 21 20 16 G T z D univ k p) :
   have live := (s.chosen hy).2
   exact liveSet_subset (subset_univ (D y)) (mem_filter.mpr ⟨live.mem, live⟩)
 
-private theorem class_counts (s : Series 21 20 16 G T z D univ k p) :
-    (univ \ liveSet G univ).card = 179 - supportSize G ∧
+theorem class_counts (s : Series 21 20 16 G T z D univ k p) :
+    (univ \ liveSet G univ).card = n - supportSize G ∧
     (T.erase z ∩ liveSet G univ).card = supportSize G - (k+1) := by
   have root : (liveSet G univ).card = supportSize G := by rw [root_live]; rfl
   have len := length179 s
@@ -47,7 +48,7 @@ private theorem class_counts (s : Series 21 20 16 G T z D univ k p) :
   exact ⟨rfl,rfl⟩
 
 private theorem label_bounds (s : Series 21 20 16 G T z D univ k p)
-    (h4 : G.CliqueFree 4) (cap : graphCap G 21) {y : Fin 179}
+    (h4 : G.CliqueFree 4) (cap : graphCap G 21) {y : Fin n}
     (hy : y ∈ univ \ T.erase z) :
     (cutRow G y).live = true ∧
     0 ≤ extraAt G (D y) y ∧ extraAt G (D y) y ≤ (cutRow G y).excess ∧
@@ -59,21 +60,32 @@ private theorem label_bounds (s : Series 21 20 16 G T z D univ k p)
   rw [row_excess179 live,row_live179,row_h179,row_b179]
   exact ⟨live,lo,hi,ext,top,score⟩
 
-theorem group_bound179 (s : Series 21 20 16 G T z D univ k p)
-    (h4 : G.CliqueFree 4) (cap : graphCap G 21) (fit : b.fits (supportSize G) k m l)
+theorem group_bound_adjusted (s : Series 21 20 16 G T z D univ k p)
+    (h4 : G.CliqueFree 4) (cap : graphCap G 21) (cost fee : CutRow → ℤ)
+    (off : ∀ x, ValidRow x → x.live = false → b.off (supportSize G) x ≤ l.idle)
+    (stay : ∀ x, ValidRow x → x.live = true → b.surv m x + cost x ≤ l.stay)
+    (early : ∀ x, ValidRow x → x.live = true → ∀ e B : ℤ, 0 ≤ e → e ≤ x.excess →
+      (x.h:ℤ) ≤ B → B ≤ x.b → m ≤ 3*e+2*B-26 → b.selected m x true e B - fee x ≤ l.pre)
+    (final : ∀ x, ValidRow x → x.live = true → ∀ e B : ℤ, 0 ≤ e → e ≤ x.excess →
+      (x.h:ℤ) ≤ B → B ≤ x.b → 3*e+2*B-26 ≤ m → b.selected m x false e B - fee x ≤ l.last)
     (pre : ∀ x ∈ univ \ T, m ≤ peakAt 21 G D x) (last : peakAt 21 G D z ≤ m) :
-    (∑ y, groupPrice G T z D b m y) ≤
+    (∑ y, groupPrice G T z D b m y) +
+      (∑ y ∈ T.erase z ∩ liveSet G univ, cost (cutRow G y)) -
+      (∑ y ∈ univ \ T.erase z, fee (cutRow G y)) ≤
       ((supportSize G-(k+1):ℕ):ℤ)*l.stay + (k:ℤ)*l.pre + l.last +
-      ((179-supportSize G:ℕ):ℤ)*l.idle := by
-  let f := groupPrice G T z D b m
-  obtain ⟨off, stay, early, final, _⟩ := fit
+      ((n-supportSize G:ℕ):ℤ)*l.idle := by
+  let f := fun y => groupPrice G T z D b m y +
+    (if y ∈ T.erase z ∩ liveSet G univ then cost (cutRow G y) else 0) -
+    (if y ∈ univ \ T.erase z then fee (cutRow G y) else 0)
   have valid := validRow179 h4 cap
   have inactive : (∑ y ∈ univ \ liveSet G univ, f y) ≤
       ∑ _y ∈ univ \ liveSet G univ, l.idle := by
     apply sum_le_sum
     intro y hy
     have inactive := (mem_sdiff.mp hy).2
-    simp only [f, groupPrice, if_neg inactive]
+    have keep := s.outside179 hy
+    simp only [f, groupPrice, mem_inter, mem_sdiff, inactive, keep,
+      and_false,not_true_eq_false,if_false,add_zero,sub_zero]
     apply off _ (valid y)
     exact Bool.eq_false_iff.mpr (mt (row_live179 G y).mp inactive)
   have surv : (∑ y ∈ T.erase z ∩ liveSet G univ, f y) ≤
@@ -81,7 +93,8 @@ theorem group_bound179 (s : Series 21 20 16 G T z D univ k p)
     apply sum_le_sum
     intro y hy
     obtain ⟨hs,hl⟩ := mem_inter.mp hy
-    simp only [f,groupPrice,if_pos hl,if_pos hs]
+    simp only [f,groupPrice,if_pos hl,if_pos hy,mem_sdiff,hs,
+      not_true_eq_false,and_false,if_false,sub_zero]
     exact stay _ (valid y) ((row_live179 G y).mpr hl)
   have prior : (∑ y ∈ univ \ T, f y) ≤ ∑ _y ∈ univ \ T, l.pre := by
     apply sum_le_sum
@@ -90,13 +103,15 @@ theorem group_bound179 (s : Series 21 20 16 G T z D univ k p)
     have erased : y ∈ univ \ T.erase z :=
       mem_sdiff.mpr ⟨mem_univ y, fun mem => he (mem_erase.mp mem).2⟩
     obtain ⟨live,lo,hi,ext,top,score⟩ := label_bounds s h4 cap erased
-    simp only [f,groupPrice,if_pos (chosen_sub s erased),if_neg (mem_sdiff.mp erased).2,
+    have gone : y ∉ T.erase z ∩ liveSet G univ := fun h => (mem_sdiff.mp erased).2 (mem_inter.mp h).1
+    simp only [f,if_pos erased,if_neg gone,add_zero,groupPrice,if_pos (chosen_sub s erased),if_neg (mem_sdiff.mp erased).2,
       decide_eq_true he]
     exact early _ (valid y) live _ _ lo hi ext top (score ▸ pre y hy)
   have term : f z ≤ l.last := by
     have erased : z ∈ univ \ T.erase z := mem_sdiff.mpr ⟨mem_univ z,notMem_erase z T⟩
     obtain ⟨live,lo,hi,ext,top,score⟩ := label_bounds s h4 cap erased
-    simp only [f,groupPrice,if_pos (chosen_sub s erased),if_neg (mem_sdiff.mp erased).2,
+    have gone : z ∉ T.erase z ∩ liveSet G univ := fun h => (mem_sdiff.mp erased).2 (mem_inter.mp h).1
+    simp only [f,if_pos erased,if_neg gone,add_zero,groupPrice,if_pos (chosen_sub s erased),if_neg (mem_sdiff.mp erased).2,
       s.last.2.1.mem,not_true_eq_false,decide_false]
     exact final _ (valid z) live _ _ lo hi ext top (score ▸ last)
   have split := sum_sdiff (f := f) (subset_univ (liveSet G univ))
@@ -109,9 +124,25 @@ theorem group_bound179 (s : Series 21 20 16 G T z D univ k p)
     ext y; by_cases h : y = z <;> simp [h,s.last.2.1.mem]] at erased
   obtain ⟨io,st⟩ := class_counts s
   simp only [sum_const,nsmul_eq_mul,io,st,length179 s] at inactive surv prior
-  change (∑ y, f y) ≤ _
+  have eq : (∑ y, f y) = (∑ y, groupPrice G T z D b m y) +
+      (∑ y ∈ T.erase z ∩ liveSet G univ, cost (cutRow G y)) -
+      (∑ y ∈ univ \ T.erase z, fee (cutRow G y)) := by
+    simp only [f,sum_sub_distrib,sum_add_distrib,sum_ite_mem,univ_inter]
+  rw [← eq]
   linarith only [inactive,surv,prior,term,split,act,erased]
 
+theorem group_bound179 {G : SimpleGraph (Fin 179)} {T : Finset (Fin 179)}
+    {z : Fin 179} {D : Fin 179 → Finset (Fin 179)} (s : Series 21 20 16 G T z D univ k p)
+    (h4 : G.CliqueFree 4) (cap : graphCap G 21) (fit : b.fits (supportSize G) k m l)
+    (pre : ∀ x ∈ univ \ T, m ≤ peakAt 21 G D x) (last : peakAt 21 G D z ≤ m) :
+    (∑ y, groupPrice G T z D b m y) ≤
+      ((supportSize G-(k+1):ℕ):ℤ)*l.stay + (k:ℤ)*l.pre + l.last +
+      ((179-supportSize G:ℕ):ℤ)*l.idle := by
+  obtain ⟨off,stay,early,final,_⟩ := fit
+  simpa using group_bound_adjusted (b:=b) (l:=l) (m:=m) s h4 cap (fun _ => 0) (fun _ => 0)
+    off (by simpa using stay) (by simpa using early) (by simpa using final) pre last
+
+#print axioms group_bound_adjusted
 #print axioms group_bound179
 end
 end Erdos151.Cap21

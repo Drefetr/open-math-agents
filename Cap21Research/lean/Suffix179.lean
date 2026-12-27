@@ -8,9 +8,10 @@ open Finset Erdos151.General Erdos151.GeneralContactEstimates Erdos151.GeneralLo
 open Erdos151.GeneralLower.PaidDeletion Erdos151.GeneralLower.PaidDeletion.DirectBand
 open scoped Classical
 noncomputable section
+variable {n : ℕ}
 
-variable {G : SimpleGraph (Fin 179)} {T P : Finset (Fin 179)}
-  {z : Fin 179} {D : Fin 179 → Finset (Fin 179)} {k l : ℕ} {p : ℤ}
+variable {G : SimpleGraph (Fin n)} {T P : Finset (Fin n)}
+  {z : Fin n} {D : Fin n → Finset (Fin n)} {k l : ℕ} {p : ℤ}
 
 theorem length179 (s : Series 21 20 16 G T z D P l p) : (P \ T).card = l := s.length
 
