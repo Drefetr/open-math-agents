@@ -151,6 +151,24 @@ SECOND_GROUPS = [
     [f"SecondBlock{k:02d}_177" for k in range(1, 62)],
     ["SecondEnds177"], ["Second177"],
 ]
+THIRD_GROUPS = [
+    ["ThirdProfile177", "ThirdPlans", "ThirdVector", "ThirdBounds177"],
+    ["ThirdInterval", "ThirdTrial", "ThirdBand", "ThirdPrices", "ThirdGrid177"],
+    ["ThirdRanges177", "ThirdFee", "ThirdDual", "ThirdGenerator", "ThirdBridge"],
+    ["ThirdScreen", *[f"ThirdSigned{k}" for k in range(17)]],
+    ["ThirdQuotes", *[f"ThirdColumns{k:02d}" for k in range(65)]],
+    ["ThirdExclusions", *[f"ThirdBlock{k:02d}_177" for k in range(1, 57)]],
+    ["ThirdEnds177"], ["Third177"],
+]
+THIRD_BLOCKS = [
+    (2, 3), (5, 11), (13, 14), (15, 16), (17, 18), (22, 23), (24, 25), (29, 30),
+    (31, 32), (33, 37), (38, 40), (44, 45), (46, 51), (72, 73), (74, 75), (76, 81),
+    (82, 83), (84, 85), (86, 87), (89, 90), (91, 92), (93, 94), (96, 97), (98, 99),
+    (100, 102), (103, 104), (105, 108), (109, 110), (113, 114), (118,), (1, 4), (6, 7),
+    (8, 9), (12, 19), (20, 21), (26, 27), (34, 35), (39, 41), (42, 43), (47, 48),
+    (49, 52), (53, 54), (55, 57), (58, 59), (60, 62), (63, 64), (66, 67), (69, 70),
+    (77, 78), (79, 88), (95, 101), (106, 111), (115, 116), (117, 119), (120, 121), (122,),
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -159,7 +177,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -593,6 +611,31 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Third177": {"thirdFirst177", "thirdCandidate177", "thirdWitness177", "thirdMinimum177", "thirdTable177", "thirdClassification177",
+                 "thirdRange177", "thirdBand177", "thirdObstruction177", "thirdCell177", "thirdCheck177", "thirdNotCovered177", "thirdCovered178"},
+    "ThirdBand": {"lower", "upper"},
+    "ThirdBounds177": {"distinctCuts"},
+    "ThirdBridge": {"columns_sum", "terminal", "select_graph"},
+    "ThirdDual": {"paid", "obstructionByThree", "thirdObstruction"},
+    "ThirdEnds177": {"thirdEnds177"},
+    "ThirdExclusions": {"allQuotes", "barred", "impossible"},
+    "ThirdFee": {"toBand", "chargedRow", "fundedTerm", "pricedBound"},
+    "ThirdGenerator": {"mem_states", "sound", "checkCell_sound"},
+    "ThirdGrid177": {"thirdGrid177", "thirdSize177", "thirdLookup177", "thirdEndFor177"},
+    "ThirdInterval": {"appendUnit", "add", "common"},
+    "ThirdPlans": {"checkStay"},
+    "ThirdPrices": {"inherit_cell"},
+    "ThirdProfile177": {"previous", "certify"},
+    "ThirdQuotes": {"tests"},
+    "ThirdRanges177": {"thirdPartition177", "thirdIntervals177"},
+    "ThirdScreen": {"reuse", "upper", "test_sound", "screen_sound"},
+    "ThirdTrial": {"triple_record"},
+    "ThirdVector": {"pre_bound"},
+    **{f"ThirdColumns{k:02d}": {f"checked{k}"} for k in range(65)},
+    **{f"ThirdSigned{k}": {f"signed{4*k}"} for k in range(17)},
+    **{f"ThirdBlock{k:02d}_177": {f"third{side}{i}" for i in indices
+                                   for side in (["Top"] if i in (70, 116) else ["Top", "Zero"])}
+       for k, indices in enumerate(THIRD_BLOCKS, 1)},
     "Second177": {"secondCandidate177", "secondWitness177", "secondMinimum177", "secondTable177", "secondClassification177",
                   "secondBand177", "secondObstruction177", "secondCell177", "secondCheck177", "secondNotCovered177", "secondCovered178"},
     "SecondBand": {"le", "split"},
@@ -850,6 +893,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_spectrum177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_z177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_second177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_third177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -939,7 +983,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

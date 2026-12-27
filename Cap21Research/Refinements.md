@@ -3351,6 +3351,132 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Ordered third deletion at 177
+
+The [classification](lean/Third177.lean) is for the cell (94, 35, −20).
+The input consists of all 2,266 branch/X pairs from the second-deletion
+table. A branch specifies the two support flags and the light and broad
+layer counts. The flags indicate whether H and Z are positive. X is
+the integral bare crossing count.
+
+| H | Z | Previous pairs | Excluded | Surviving | Surviving branches |
+|---|---|---:|---:|---:|---:|
+| Zero | Zero | 237 | 14 | 223 | 9 |
+| Zero | Positive | 247 | 1 | 246 | 10 |
+| Positive | Zero | 861 | 97 | 764 | 43 |
+| Positive | Positive | 921 | 27 | 894 | 48 |
+| Total | | 2,266 | 139 | 2,127 | 110 |
+
+The [first excluded values](lean/ThirdBounds177.lean) give all 56
+changes. Eleven branches lose even X = 0. With H positive and Z zero
+these are (1,8), (2,9), (4,10), (5,10), (6,10), (7,10), (8,10) and
+(10,10). With both positive they are (1,9), (5,10) and (6,10). The
+other 45 lose a nonempty upper interval. The remaining 65 branches
+are unchanged. [ThirdRanges177](lean/ThirdRanges177.lean) proves
+that the endpoints have distinct branch keys and specify the complete
+intervals. The [branch summary](third_ranges177.csv) compares each
+new interval with its previous maximum. Blank endpoints mean that
+the branch is empty.
+
+### Three consecutive selections
+
+Write the six coordinates of a preliminary state as (m,b,a,q,e,B).
+The first four are the initial marked degree, bare degree, bare
+degree into the initial support and marked degree into that support. The
+last two are the live marked excess and bare degree at selection.
+The shifted score is 3e + 2B − 26.
+
+[ThirdTrial](lean/ThirdTrial.lean) extracts the first three distinct
+vertices from a deletion series. Their scores are weakly decreasing.
+The gain in bare losses at the second step is u = b₂ − B₂, the
+indicator of the bare edge between the first two vertices. Each of
+these vertices has already spent u contacts from its active bare
+degree. Consequently
+
+    b₃ − B₃ ≤ min(1, a₁ − u) + min(1, a₂ − u).
+
+The third score dominates every remaining preliminary score.
+[thirdUnit](lean/ThirdProfile177.lean) expresses this in terms of
+weighted rows. If the first and second rows have been reserved, the
+third state must have at least one whole unit remaining. With a common
+denominator D, a state equal to both previous ones needs mass at least
+3D. States with equal scores and different labels do not pool their
+mass. The total mass strictly above the third score must equal D times
+the number of earlier states strictly above it.
+
+[ThirdPrices](lean/ThirdPrices.lean) and the [generator](lean/ThirdGenerator.lean)
+allow prices conditional on the ordered triple. A nonnegative premium
+pays for the required copies of the third state. A signed rate prices
+the exact mass above it. The [graph bridge](lean/ThirdBridge.lean)
+proves the corresponding aggregate bound by removing each designated
+vertex from the sum once. The terminal accounting and the ordinary
+column obligations are preserved.
+
+### Exact projection using score counts
+
+Let W(t) be the mass of preliminary rows with shifted score at least t.
+The previous second-deletion condition implies W(4) ≤ D or W(4) ≥ 2D.
+[ThirdBand](lean/ThirdBand.lean) gives these additional alternatives
+according to the third score.
+
+| Third score | Required inequalities |
+|---|---|
+| At most 1 | W(2) ≤ 2D |
+| 2 | W(2) ≥ 3D and W(3) ≤ 2D |
+| 3 | W(3) ≥ 3D and W(4) ≤ 2D |
+| At least 4 | W(4) ≥ 3D |
+
+The theorem `thirdBand177` proves a converse **after projection**. On
+the prior table, existence of a `jointBare` assignment satisfying
+the second split and one of these four lines is equivalent to
+existence of a full `jointThird` assignment. The latter can change the
+denominator, host types, weights and counts. It always permits the
+least Z allowed by the flag, zero or one. The two assignments need
+not agree row by row.
+
+The [schedule](lean/ThirdQuotes.lean) uses eight earlier prices and
+65 [new prices](third_cuts177.json). For each new price the
+[vector check](lean/ThirdVector.lean) imposes the preliminary row
+bound with the signed score terms. [ThirdFee](lean/ThirdFee.lean)
+funds a positive third-score price at three units and a negative one
+at two, with a uniform adjustment on all 35 preliminary rows. The
+[screen](lean/ThirdScreen.lean) splits at integer H+A. Two branches
+also split on H. With H positive and Z zero, (1,7) uses H ≤ 7 or
+H ≥ 8. With both positive, (1,6) uses H ≤ 5 or H ≥ 6. Each upper
+certificate has a nonnegative coefficient on X, so the first
+excluded value also rules out every larger one in that branch.
+[ThirdExclusions](lean/ThirdExclusions.lean) leaves the first host,
+remaining rows, integer counts and denominator free.
+
+### Witnesses and verification
+
+After fixing the first two designated states in the old assignments,
+2,158 lack an eligible whole third state at the highest remaining
+score. Reweighting recovers 2,019 of those failed assignments at the
+same branch and X. In particular, when Z is zero, both branches at
+(1,1) keep their previous maxima using a first score of 11.
+
+The 218 [endpoint proofs](lean/ThirdEnds177.lean) give the same
+triple, H, A and least Z at both ends of each nonempty interval.
+[ThirdInterval](lean/ThirdInterval.lean) scales and concatenates
+profiles to attain every intermediate X with one common denominator
+per branch. Both incidence modes work with the same assignments.
+[ThirdGrid177](lean/ThirdGrid177.lean) checks the duplicate-free table.
+The [dual proof](lean/ThirdDual.lean) and `thirdObstruction177` rule
+out every permitted separating price for each retained pair. In
+particular `thirdCheck177` rules out coverage of this cell by any
+direction lists. These rational profiles need not come from graphs.
+
+Run `python3 -B search_third177.py` in Cap21Research. The
+[replay](search_third177.py) reconstructs all mixtures from Lean and
+checks the [CSV](third177.csv) in input order. State fields use the
+six coordinates above. A blank witness on an excluded row refers to
+its branch's first excluded X. The replay checks the price bounds
+over all 247,379 domain columns and 15,168 score and count cases.
+The minimum scaled gap of the selected inequalities is 24,242.
+Optimisation only proposed certificates. The replay uses integer
+arithmetic and the Lean proofs use kernel reduction.
+
 ## Ordered second deletion at 177
 
 The [exact classification](lean/Second177.lean) concerns the cell

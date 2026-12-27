@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Ordered third deletion at 177
+
+At (94, 35, −20), reserving a third whole preliminary deletion leaves
+**2,127 of 2,266 branch/X pairs** in both incidence modes. Of the 121
+previous branches, 11 disappear, 45 lose their largest values of X and
+65 keep their entire range. Each of the 110 nonempty ranges starts at
+zero. Every surviving pair still attains the minimum allowed Z.
+
+[Third177.lean](lean/Third177.lean) proves the classification and a
+shorter equivalent test. On the prior table, splitting the preliminary
+score counts at 2, 3 and 4 suffices to obtain the exact projection after
+host reweighting. The remaining profiles obstruct every price in the
+three-deletion checker. The graph threshold remains 178.
+
+The [branch summary](third_ranges177.csv) lists the old and new ranges.
+The [complete table](third177.csv) records all 2,266 outcomes, the three
+chosen states and the Lean endpoint proofs. The
+[derivation](Refinements.md#ordered-third-deletion-at-177) explains
+how the table, full-domain bounds and graph argument fit together.
+
 ## Ordered second deletion at 177
 
 Requiring two whole, ordered preliminary deletions leaves **2,266 of
@@ -727,7 +747,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-1,041 modules, their kernel replays and 2,633 axiom reports. The permitted axioms
+1,198 modules, their kernel replays and 2,986 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -771,6 +791,7 @@ Run `python3 -B search_maximum177.py` for the exact maxima replay.
 Run `python3 -B search_spectrum177.py` for every intermediate assignment.
 Run `python3 -B search_z177.py` for the integral Z witnesses and their first deletion types.
 Run `python3 -B search_second177.py` for both ordered units and all five full-domain exclusions.
+Run `python3 -B search_third177.py` for the three-deletion classification and endpoint mixtures.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
