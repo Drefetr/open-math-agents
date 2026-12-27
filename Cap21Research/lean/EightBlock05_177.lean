@@ -70,9 +70,14 @@ def E13_177Entries : Entries := [
 
 def eightBlock13 : Block := ⟨⟨true,false⟩,5,[⟨1,6⟩,⟨2,7⟩]⟩
 
-theorem eightBlock13_ok : backs38 eightBlock13 := by
-  refine ⟨42500500601554516788239544,E13_177Hosts,E13_177Entries,?_⟩
+theorem eightBlock13_data :
+    eightChecks eightBlock13 (38-eightBlock13.amount) 42500500601554516788239544 E13_177Hosts E13_177Entries := by
   decide +kernel
+
+theorem eightBlock13_ok : backs38 eightBlock13 :=
+  ⟨_,_,_,eightBlock13_data⟩
+
+#print axioms eightBlock13_data
 
 #print axioms eightBlock13_ok
 
@@ -137,9 +142,14 @@ def E14_177Entries : Entries := [
 
 def eightBlock14 : Block := ⟨⟨true,false⟩,5,[⟨3,8⟩,⟨4,9⟩,⟨5,10⟩]⟩
 
-theorem eightBlock14_ok : backs38 eightBlock14 := by
-  refine ⟨3546341060369610753303768,E14_177Hosts,E14_177Entries,?_⟩
+theorem eightBlock14_data :
+    eightChecks eightBlock14 (38-eightBlock14.amount) 3546341060369610753303768 E14_177Hosts E14_177Entries := by
   decide +kernel
+
+theorem eightBlock14_ok : backs38 eightBlock14 :=
+  ⟨_,_,_,eightBlock14_data⟩
+
+#print axioms eightBlock14_data
 
 #print axioms eightBlock14_ok
 
@@ -201,9 +211,14 @@ def E15_177Entries : Entries := [
 
 def eightBlock15 : Block := ⟨⟨true,false⟩,6,[⟨1,7⟩]⟩
 
-theorem eightBlock15_ok : backs38 eightBlock15 := by
-  refine ⟨1287893957622864145098168,E15_177Hosts,E15_177Entries,?_⟩
+theorem eightBlock15_data :
+    eightChecks eightBlock15 (38-eightBlock15.amount) 1287893957622864145098168 E15_177Hosts E15_177Entries := by
   decide +kernel
+
+theorem eightBlock15_ok : backs38 eightBlock15 :=
+  ⟨_,_,_,eightBlock15_data⟩
+
+#print axioms eightBlock15_data
 
 #print axioms eightBlock15_ok
 

@@ -12,6 +12,23 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Integral bare crossings at 177
+
+**All 122 branches survive** at (94, 35, −20). Here X counts bare edges
+between deleted vertices and initially active survivors, including
+crossings from the last deletion. The same 34 assignments used for the
+degree-eight count have X = 0. [bareMinimum177](lean/BareObstruction177.lean)
+proves that X = 0 and the minimum H are attained together in both
+incidence modes over the full host domain.
+
+[Whole177 fails](lean/BareRepair177.lean) at X = 15/64. Its deletion
+rows fix this value regardless of the attached pairs. Dry177 repairs
+it at denominator 64 while preserving every ordered degree-pair
+frequency and all live entries. [Single177](lean/BareOne177.lean)
+also works at X = 1 on the same five pairs, with a larger denominator.
+The strengthened checker still fails at 177 and inherits coverage at 178.
+See the [proof and replay](Refinements.md#integral-bare-crossings-at-177).
+
 ## Integral degree-eight counts at 177
 
 At **(94, 35, −20)** let A count the initially active survivors with
@@ -625,7 +642,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-591 modules, their kernel replays and 1,460 axiom reports. The permitted axioms
+600 modules, their kernel replays and 1,529 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

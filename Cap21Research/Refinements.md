@@ -2855,6 +2855,108 @@ python3 -B search_eight177.py
 OPENBLAS_NUM_THREADS=1 python3 -B search_eight177.py --regenerate new-eight
 ```
 
+## Integral bare crossings at 177
+
+### What X counts
+
+Let K contain the k preliminary deletions and the last deletion.
+Let S contain the initially active vertices outside K. In the graph
+trial X is the number of bare edges between K and S. At the residual
+cell (94, 35, −20) the two sets have sizes 36 and 58.
+
+There are two ways to evaluate X. Write b for initial bare degree,
+h for bare degree outside the initial support, B for remaining bare
+degree at deletion and loss for the bare edges lost by a survivor.
+With denominator D and integer row weights w, the identities are
+
+    D X = Σ_deleted w (2B − b − h) = Σ_survivors w loss.
+
+A bare edge within K contributes once with each sign. A bare edge
+to an initially inactive vertex contributes zero. A crossing contributes
+once. Individual deletion summands may be negative.
+[BareProfiles](lean/BareProfiles.lean) defines the new equality on the
+deletion side and derives the survivor equality from the existing
+live budget. This fixes X for each host list even when tags are reassigned.
+
+[BareTrial](lean/BareTrial.lean) obtains the integer count and both
+formulas from the actual graph trial. Each deletion has at least
+eight initial active marked neighbours, so b ≤ C − 8. Since
+2B − b − h ≤ b, the search bound is X ≤ (k+1)(C−8), here 468.
+[BareGenerator](lean/BareGenerator.lean) enumerates 0 through this
+bound for each admissible H, A and pair of layer counts. It reuses
+previous successful cells and keeps the old k = 0 case.
+[BarePrices](lean/BarePrices.lean) adds a signed rate times loss to
+each survivor reward and the rate times X to the target. The
+[dual proof](lean/BareDual.lean) cancels the two charges using the
+same weighted assignment. Rate zero preserves all earlier fits.
+
+### Whole177 and two alternatives
+
+In [Whole177](lean/EightRepair177.lean), seven numerator units lose
+two bare edges each and one loses a single edge. The deletion rows
+independently give 15. At denominator 64, [whole_rejects](lean/BareRepair177.lean)
+rules out every relabelling of these hosts for every integer X.
+
+Both replacements keep A = 37, H = 1, the support flags (positive, zero)
+and a full first copy of (18,3,0,18). They work simultaneously at
+(2,2), (2,3), (3,3), (3,4) and (4,4).
+
+| Assignment | D | X | Checked feature |
+| --- | ---: | ---: | --- |
+| [Dry177](lean/BareRepair177.lean) | 64 | 0 | Every survivor has loss zero |
+| [Single177](lean/BareOne177.lean) | 14343884739087666377046264 | 1 | One full unit loses one bare edge |
+
+Dry177 reassigns 13 numerator units of nonlive survivor rows and four
+preliminary deletion units. It keeps the weight at every **ordered**
+terminal degree pair, all live entries with their hosts, all inactive
+rows and the last deletion. Single177 uses a separate assignment.
+Its unique positive-loss entry has host (8,13,2,8), terminal degrees
+(16,16) and weight D. Thus ruling out X = 0 alone would still leave
+an obstruction at each of these five pairs.
+
+### Full-domain result
+
+The previous 34 assignment proofs now expose the concrete data checked
+before existential quantification. [BareBlocks177](lean/BareBlocks177.lean)
+checks the deletion sum on each of those exact lists and reuses the
+kernel-checked grid comparison. No new price search is necessary
+to certify the minimum of a nonnegative count attained at zero.
+
+| H | Deletions of excess ≥ 12 | Previous branches | With integral X |
+| --- | --- | ---: | ---: |
+| 0 | None | 10 | 10 |
+| 0 | Present | 10 | 10 |
+| Positive | None | 51 | 51 |
+| Positive | Present | 51 | 51 |
+| Total | | 122 | 122 |
+
+[bareClassification177](lean/BareObstruction177.lean) proves an
+equivalence on the 123 first-deletion branches in each incidence mode.
+The earlier excluded (4,10) branch with both flags positive remains
+excluded. All 52 distinct layer pairs are still represented.
+[bareMinimum177](lean/BareObstruction177.lean) proves the coordinatewise
+least (H,X) is (max(flag for H, j−i), 0), using natural subtraction.
+The same assignment takes A = 38 − H. These are existence and minimum
+statements over arbitrary hosts, first choices and positive denominators.
+They do not classify all positive values of X.
+
+For each retained branch, bareObstruction177 rules out every funded
+fit at the stated counts and first host. The singleObstruction177
+theorem gives the analogous conclusion at X = 1 on the five pairs above.
+The graph threshold remains 178. Fractional host weights need not be
+realizable by graphs.
+
+### Reproduction
+
+Run `python3 -B search_bare177.py` from Cap21Research. The
+[replay](search_bare177.py) checks the two independent crossing sums,
+the three denominator tests, the preserved data and the previous 34
+assignments on the full matrix. It uses Python integers for the weighted
+sums and requires no solver. The previous optional regeneration command
+also checks the revised degree-eight modules byte for byte.
+Both the arithmetic replay and the Lean build are included in
+[verify.py](verify.py).
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

@@ -68,7 +68,7 @@ def read_blocks():
         u, v, h, parts = re.fullmatch(r"⟨⟨(true|false),(true|false)⟩,(\d+),\[(.+)\]⟩", desc).groups()
         code = "".join(str(int(flag == "true")) for flag in (u, v))
         points = [tuple(map(int, pair)) for pair in re.findall(r"⟨(\d+),(\d+)⟩", parts)]
-        den = int(text.split(","+key+"Hosts,"+key+"Entries,?_⟩")[0].rsplit("refine ⟨", 1)[1])
+        den = int(re.search(rf" (\d+) {key}Hosts {key}Entries :=", text).group(1))
         yield code, int(h), points, den, rows
 
 
@@ -146,7 +146,20 @@ set_option synthInstance.maxSize 512
 """
         for num, record in enumerate(rows[i:i+3], i+1):
             code = render(num, record).replace(f'H{num:02d}_', f'E{num:02d}_')
-            head += code.replace('block', 'eightBlock').replace('backed', 'backs38')
+            head += code.split("theorem block", 1)[0].replace("def block", "def eightBlock")
+            k = f"{num:02d}"
+            head += f"""theorem eightBlock{k}_data :
+    eightChecks eightBlock{k} (38-eightBlock{k}.amount) {record[3]} E{k}_177Hosts E{k}_177Entries := by
+  decide +kernel
+
+theorem eightBlock{k}_ok : backs38 eightBlock{k} :=
+  ⟨_,_,_,eightBlock{k}_data⟩
+
+#print axioms eightBlock{k}_data
+
+#print axioms eightBlock{k}_ok
+
+"""
         yield f'EightBlock{i//3+1:02d}_177.lean', head+'end Erdos151.Cap21.Limit.LiveCell\n'
 
 

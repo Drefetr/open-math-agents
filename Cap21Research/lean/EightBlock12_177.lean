@@ -70,9 +70,14 @@ def E34_177Entries : Entries := [
 
 def eightBlock34 : Block := ⟨⟨true,true⟩,8,[⟨1,9⟩]⟩
 
-theorem eightBlock34_ok : backs38 eightBlock34 := by
-  refine ⟨187165157496521844276,E34_177Hosts,E34_177Entries,?_⟩
+theorem eightBlock34_data :
+    eightChecks eightBlock34 (38-eightBlock34.amount) 187165157496521844276 E34_177Hosts E34_177Entries := by
   decide +kernel
+
+theorem eightBlock34_ok : backs38 eightBlock34 :=
+  ⟨_,_,_,eightBlock34_data⟩
+
+#print axioms eightBlock34_data
 
 #print axioms eightBlock34_ok
 

@@ -92,6 +92,11 @@ EIGHT_GROUPS = [
     ["EightExclusion177"],
     ["EightObstruction177"],
 ]
+BARE_GROUPS = [
+    ["BareProfiles", "BarePrices"],
+    ["BareBlocks177", "BareDual", "BareTrial", "BareGenerator", "BareRepair177"],
+    ["BareOne177", "BareObstruction177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -100,7 +105,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -332,18 +337,29 @@ REPORTS = {
     "EightTrial": {"mass_nonneg", "count_valid", "terminal", "select_graph"},
     "EightGenerator": {"mem_amounts", "sound", "checkCell_sound"},
     "EightRepair177": {"wholeSides177", "wholeLive177", "wholeChecks177", "wholeProfile177"},
-    "EightBlock01_177": {"eightBlock01_ok", "eightBlock02_ok", "eightBlock03_ok"},
-    "EightBlock02_177": {"eightBlock04_ok", "eightBlock05_ok", "eightBlock06_ok"},
-    "EightBlock03_177": {"eightBlock07_ok", "eightBlock08_ok", "eightBlock09_ok"},
-    "EightBlock04_177": {"eightBlock10_ok", "eightBlock11_ok", "eightBlock12_ok"},
-    "EightBlock05_177": {"eightBlock13_ok", "eightBlock14_ok", "eightBlock15_ok"},
-    "EightBlock06_177": {"eightBlock16_ok", "eightBlock17_ok", "eightBlock18_ok"},
-    "EightBlock07_177": {"eightBlock19_ok", "eightBlock20_ok", "eightBlock21_ok"},
-    "EightBlock08_177": {"eightBlock22_ok", "eightBlock23_ok", "eightBlock24_ok"},
-    "EightBlock09_177": {"eightBlock25_ok", "eightBlock26_ok", "eightBlock27_ok"},
-    "EightBlock10_177": {"eightBlock28_ok", "eightBlock29_ok", "eightBlock30_ok"},
-    "EightBlock11_177": {"eightBlock31_ok", "eightBlock32_ok", "eightBlock33_ok"},
-    "EightBlock12_177": {"eightBlock34_ok"},
+    "EightBlock01_177": {"eightBlock01_data", "eightBlock01_ok", "eightBlock02_data", "eightBlock02_ok",
+                         "eightBlock03_data", "eightBlock03_ok"},
+    "EightBlock02_177": {"eightBlock04_data", "eightBlock04_ok", "eightBlock05_data", "eightBlock05_ok",
+                         "eightBlock06_data", "eightBlock06_ok"},
+    "EightBlock03_177": {"eightBlock07_data", "eightBlock07_ok", "eightBlock08_data", "eightBlock08_ok",
+                         "eightBlock09_data", "eightBlock09_ok"},
+    "EightBlock04_177": {"eightBlock10_data", "eightBlock10_ok", "eightBlock11_data", "eightBlock11_ok",
+                         "eightBlock12_data", "eightBlock12_ok"},
+    "EightBlock05_177": {"eightBlock13_data", "eightBlock13_ok", "eightBlock14_data", "eightBlock14_ok",
+                         "eightBlock15_data", "eightBlock15_ok"},
+    "EightBlock06_177": {"eightBlock16_data", "eightBlock16_ok", "eightBlock17_data", "eightBlock17_ok",
+                         "eightBlock18_data", "eightBlock18_ok"},
+    "EightBlock07_177": {"eightBlock19_data", "eightBlock19_ok", "eightBlock20_data", "eightBlock20_ok",
+                         "eightBlock21_data", "eightBlock21_ok"},
+    "EightBlock08_177": {"eightBlock22_data", "eightBlock22_ok", "eightBlock23_data", "eightBlock23_ok",
+                         "eightBlock24_data", "eightBlock24_ok"},
+    "EightBlock09_177": {"eightBlock25_data", "eightBlock25_ok", "eightBlock26_data", "eightBlock26_ok",
+                         "eightBlock27_data", "eightBlock27_ok"},
+    "EightBlock10_177": {"eightBlock28_data", "eightBlock28_ok", "eightBlock29_data", "eightBlock29_ok",
+                         "eightBlock30_data", "eightBlock30_ok"},
+    "EightBlock11_177": {"eightBlock31_data", "eightBlock31_ok", "eightBlock32_data", "eightBlock32_ok",
+                         "eightBlock33_data", "eightBlock33_ok"},
+    "EightBlock12_177": {"eightBlock34_data", "eightBlock34_ok"},
     "EightPlan": {"idleLines"},
     "EightGone": {"deletion"},
     "EightCaps": {"linesOK"},
@@ -379,6 +395,18 @@ REPORTS = {
     "EightObstruction177": {"allEight177", "eightGrid177", "eightProfile177", "eightClassification177",
                             "eightMinimum177", "eightObstruction177", "eightCell177", "eightCheck177",
                             "eightNotCovered177", "eightCovered178"},
+    "BareProfiles": {"loss", "sameBareMass", "unique", "profile"},
+    "BarePrices": {"lift", "inherit_cell"},
+    "BareBlocks177": {"allBare177", "bareProfile177"},
+    "BareDual": {"barePaid", "bareFunding", "bareObstruction"},
+    "BareTrial": {"count_eq", "record_eq", "count_le", "terminal", "select_graph"},
+    "BareGenerator": {"sound", "checkCell_sound"},
+    "BareRepair177": {"wholeCrossing177", "whole_rejects", "dryPairs177", "dryLive177", "dryChecks177",
+                      "dryProfile177"},
+    "BareOne177": {"singleChecks177", "singleProfile177", "singleObstruction177"},
+    "BareObstruction177": {"bareClassification177", "bareGrid177", "bareMinimum177",
+                           "bareObstruction177", "bareCell177", "bareCheck177", "bareNotCovered177",
+                           "bareCovered178"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -555,6 +583,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_first177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fringe177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_eight177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_bare177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -639,7 +668,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))
