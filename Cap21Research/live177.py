@@ -47,8 +47,8 @@ def archived(source="Live177", name="Live177"):
     return [(*row, labels[i] if i < len(tags) else (0, 0, 0, 0)) for i, row in enumerate(rows)]
 
 
-def verify(rows):
-    sides, scores, seven, payment = check([row[:3] for row in rows], DEN)
+def verify(rows, den=DEN):
+    sides, scores, seven, payment = check([row[:3] for row in rows], den)
     slack, crossing, *_ = seven
     used = gap = live = links = extra = final = 0
     for count, role, (m, b, a, q, e, _, i, j), (loss, on, link, surplus) in rows:
@@ -71,11 +71,11 @@ def verify(rows):
         links += count*link
         extra += count*surplus
     assert used == crossing and 2*gap <= slack
-    assert live >= 19*DEN and links == 8*DEN+final and extra+final >= 16*DEN
+    assert live >= 19*den and links == 8*den+final and extra+final >= 16*den
     return sides, scores, seven, payment, (used, gap, live, links, extra, final)
 
 
-def intrinsic_counts(rows):
+def intrinsic_counts(rows, den=DEN):
     """Include the last vertex once per copy in the degree histogram."""
     assert HEIGHT <= 6
     degrees = [0, 0, 0]
@@ -90,14 +90,14 @@ def intrinsic_counts(rows):
             contacts[extra] += count*link
     n = sum(degrees)
     energy = degrees[1]+2*degrees[2]
-    assert sum(contacts) == 8*DEN+last
+    assert sum(contacts) == 8*den+last
     return degrees, contacts, (n, energy, last, contacts[2],
-                               2*energy+n, contacts[2]+n-DEN+4*last)
+                               2*energy+n, contacts[2]+n-den+4*last)
 
 
-def client_counts(rows):
-    degrees, contacts, (n, _, last, _, _, _) = intrinsic_counts(rows)
-    return degrees[2]+2*(n-DEN)+3*last-contacts[0], 41*DEN
+def client_counts(rows, den=DEN):
+    degrees, contacts, (n, _, last, _, _, _) = intrinsic_counts(rows, den)
+    return degrees[2]+2*(n-den)+3*last-contacts[0], 41*den
 
 
 def clients():
@@ -132,9 +132,9 @@ def clients():
           f"side sums {result[0]}, comparisons {result[1]}.")
 
 
-def link_score(rows):
-    degrees, contacts, (n, _, z, _, _, _) = intrinsic_counts(rows)
-    return 2*degrees[2]+3*(n-DEN)+8*z-contacts[0]
+def link_score(rows, den=DEN):
+    degrees, contacts, (n, _, z, _, _, _) = intrinsic_counts(rows, den)
+    return 2*degrees[2]+3*(n-den)+8*z-contacts[0]
 
 
 def links():
@@ -162,9 +162,9 @@ def links():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
-def incidence_score(rows):
-    degrees, _, (n, energy, *_) = intrinsic_counts(rows)
-    return energy+12*degrees[2]+16*(n-DEN)
+def incidence_score(rows, den=DEN):
+    degrees, _, (n, energy, *_) = intrinsic_counts(rows, den)
+    return energy+12*degrees[2]+16*(n-den)
 
 
 def incidences():
@@ -198,9 +198,9 @@ def incidences():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
-def excess_score(rows):
-    _, _, (n, energy, *_) = intrinsic_counts(rows)
-    return energy+2*(n-DEN)
+def excess_score(rows, den=DEN):
+    _, _, (n, energy, *_) = intrinsic_counts(rows, den)
+    return energy+2*(n-den)
 
 
 def excess_profiles():
@@ -239,10 +239,10 @@ def excess_profiles():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
-def component_counts(rows, threshold=14):
+def component_counts(rows, threshold=14, den=DEN):
     """Return (|U|, F, B bound, slack2, O) and the exact two sides."""
     assert 0 <= threshold <= 19
-    slack2 = verify(rows)[2][0]
+    slack2 = verify(rows, den)[2][0]
     size = lost = boundary = overflow = 0
     for count, role, (m, b, _, q, e, _, i, j), (loss, on, link, extra) in rows:
         if role in ("pre", "last"):
@@ -302,10 +302,10 @@ def component_profiles():
               f"minimum surplus {margin} at M=19 over M=0..19, denominator {DEN}.")
 
 
-def exit_counts(rows, threshold=14, crossings=4):
+def exit_counts(rows, threshold=14, crossings=4, den=DEN):
     """Two initial-link tests and the crossing tests from three through the requested bound."""
     assert 3 <= crossings <= 10 and 0 <= threshold <= 23
-    size, lost, boundary, slack2, _ = component_counts(rows)[0]
+    size, lost, boundary, slack2, _ = component_counts(rows, den=den)[0]
     misses = Fraction(slack2, 2)
     over = sum(n*max(0, 8+x[4]-threshold) for n, role, x, _ in rows if role in ("pre", "last"))
     return [(11*lost, 8*size+boundary+12*misses),
@@ -393,6 +393,78 @@ def five_profiles():
               f"minimum surplus {minimum} at M=11 over M=0..23, denominator {DEN}.")
 
 
+def nine_counts(rows, threshold=11, auto=False, den=DEN):
+    """Count F, B, S, O, P, slack2 and return the two sides in numerator units."""
+    assert 5 <= threshold <= 23
+    slack2 = verify(rows, den)[2][0]
+    lost = boundary = surplus = over = penalty = 0
+    for n, role, (m, b, _, q, e, _, i, j), (loss, live, link, extra) in rows:
+        if role in ("pre", "last"):
+            over += n*max(0, 8+e-threshold)
+            penalty += n*max(0, e-11)
+        elif role == "stay":
+            g = i+j-(m-q)-2*(b-loss)
+            include = threshold*(q-8)-5*(q-g) <= threshold*g if auto else q <= 9
+            if not live and include:
+                lost += n*(q-g)
+                surplus += n*(q-8)
+            else:
+                boundary += n*(g+link-8*live-extra)
+    rhs = threshold*(boundary+surplus+penalty) + (threshold+5)*Fraction(slack2, 2) + 5*over
+    return (lost, boundary, surplus, over, penalty, slack2), 5*lost, rhs
+
+
+def check_nine(rows, den):
+    """Replay all cumulative cuts, including the sharp incidence option."""
+    verify(rows, den)
+    degrees, contacts, report = intrinsic_counts(rows, den)
+    assert report[4] >= 60*den and report[5] >= 23*den
+    scores = (client_counts(rows, den)[0], link_score(rows, den),
+              incidence_score(rows, den), excess_score(rows, den))
+    assert all(a >= b*den for a, b in zip(scores, (41, 65, 386, 60)))
+    assert all(a <= b for _, a, b in (component_counts(rows, m, den) for m in range(20)))
+    assert all(a <= b for m in range(24) for a, b in exit_counts(rows, m, 5, den))
+    minima = []
+    for auto in (False, True):
+        values = [nine_counts(rows, m, auto, den) for m in range(5, 24)]
+        assert all(a <= b for _, a, b in values)
+        minima.append(min((b-a, m) for m, (_, a, b) in enumerate(values, 5)))
+    return degrees, contacts, report, scores, minima
+
+
+def nine_profiles():
+    for name, counts, target, bounds in [
+        ("Five177", (128, 0, 12, 5, 0, 0), 640, (157, 289, 421)),
+        ("FiveSix177", (115, 7, 6, 5, 0, 0), 575, (168, 234, 300)),
+    ]:
+        totals, lhs, rhs = nine_counts(archived("Five177", name))
+        assert (totals, lhs) == (counts, target)
+        assert tuple(rhs + 11*k*totals[2] for k in range(3)) == bounds and lhs > max(bounds)
+        print(f"{name}, q ≤ 9 at M=11, {lhs} exceeds {bounds} for MS, 2MS and 3MS.")
+    for name, den, expected, deg, adj, report, scores, counts, bounds, minimum in [
+        ("Nine177", 6, ([12714, 12736], [64, 4], (0, 1, 0, 2, 1), (1914, 1914), (1, 0, 114, 48, 132, 0)),
+         [20, 68, 32], [14, 7, 27], (120, 132, 0, 27, 384, 141), (246, 392, 2340, 360),
+         (215, 60, 37, 3, 0, 0), (1075, 1082), 7),
+        ("NineSix177", 6, ([12724, 12716], [0, 2], (0, 10, 0, 20, 10), (1920, 1920), (10, 0, 114, 48, 132, 0)),
+         [24, 60, 36], [6, 12, 30], (120, 132, 0, 30, 384, 144), (258, 408, 2388, 360),
+         (266, 72, 50, 4, 0, 0), (1330, 1362), 32),
+        ("NineFifths177", 5, ([10598, 10618], [124, 198], (0, 6, 0, 12, 6), (1594, 1594), (6, 0, 95, 40, 110, 0)),
+         [20, 50, 30], [5, 10, 25], (100, 110, 0, 25, 320, 120), (215, 340, 1990, 300),
+         (163, 60, 13, 3, 0, 0), (815, 818), 3),
+    ]:
+        rows = archived("Nine177", name)
+        assert verify(rows, den) == expected
+        assert check_nine(rows, den) == (deg, adj, report, scores, [(minimum, 11)]*2)
+        assert [n for n, role, _, _ in rows if role == "last"] == [den]
+        if name != "Nine177":
+            assert all(n % den == 0 for n, _, _, u in rows if u[1])
+        assert all(d[3] <= 9 for _, role, d, u in rows if role == "stay" and not u[1])
+        for auto in (False, True):
+            assert nine_counts(rows, 11, auto, den) == (counts, *bounds)
+        print(f"{name}, denominator {den}, M=11 totals {counts}, {bounds[0]} ≤ {bounds[1]}, "
+              f"minimum surplus {minimum} for both selections over M=5..23.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -428,3 +500,4 @@ if __name__ == "__main__":
     component_profiles()
     exit_profiles()
     five_profiles()
+    nine_profiles()

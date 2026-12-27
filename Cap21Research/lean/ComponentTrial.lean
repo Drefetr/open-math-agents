@@ -34,8 +34,8 @@ noncomputable section
 variable {M : Model} {G : SimpleGraph (Fin M.n)} {T : Finset (Fin M.n)} {z : Fin M.n}
   {D : Fin M.n → Finset (Fin M.n)} {k : ℕ} {p : ℤ}
 
-private theorem boundary_row {n : ℕ} {H : SimpleGraph (Fin n)} {P U : Finset (Fin n)}
-    {x y : Fin n} (hz : PaidDeletion.Live H P x) (u : Eligible H P x U) :
+theorem boundary_row {n : ℕ} {H : SimpleGraph (Fin n)} {P U : Finset (Fin n)}
+    {x y : Fin n} (hz : PaidDeletion.Live H P x) (u : Survivors H P x U) :
     let S := P.erase x ∩ activeSet H
     let l := label H P x y
     into (markedGraph H) U y ≤ into (markedGraph H) S y + l.link - 8*l.onSet - l.extra := by
@@ -115,7 +115,7 @@ theorem component_rows (s : Series M.C M.q M.beta G T z D univ k p)
     refine sum_le_sum fun y hy => ?_
     obtain ⟨ys,off⟩ := mem_sdiff.mp hy
     rw [boundary,if_neg (fun h => off (mem_filter.mpr ⟨ys,h⟩)),real y ys]
-    exact boundary_row s.last.2.1 u
+    exact boundary_row s.last.2.1 u.survivors
   exact ⟨U,u,count,loss,outside⟩
 
 set_option maxHeartbeats 1400000 in
@@ -142,6 +142,7 @@ theorem component_record (r : Threshold) (s : Series M.C M.q M.beta G T z D univ
   rw [cf] at box ⊢
   linarith only [bound,box]
 
+#print axioms boundary_row
 #print axioms component_rows
 #print axioms component_record
 end

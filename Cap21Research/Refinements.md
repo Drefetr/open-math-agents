@@ -1702,6 +1702,128 @@ python3 -B search_live177.py --five --reweight five.json
 python3 -B search_live177.py --five-fixed six --reweight five-six.json
 ```
 
+## Degree-nine extinction layers at 177
+
+### One charge per unit of initial excess
+
+[ComponentLayers.lean](lean/ComponentLayers.lean) lets U be any subset
+of the initially active vertices that survive all deletions and are
+outside the live set just before the last deletion. Write q for initial
+marked degree into the active set and g for marked degree into its
+survivors. Let F = Σᵤ(q − g), S = Σᵤ(q − 8), and B bound the number of
+marked edges from U to the other initially active survivors. As before,
+δ is the total number of missed contacts, half of slack₂. For a deleted
+vertex x let eₓ denote its excess at deletion. Sum O = Σₓ(8 + eₓ − M)₊
+and P = Σₓ(eₓ − 11)₊ over all deletions, including the last one.
+
+At deletion x, let K be the members of U that cease to be live, and A
+those still live immediately afterwards. Sum the following quantities
+over all steps.
+
+| Symbol | Contribution at x |
+| --- | --- |
+| a | Marked contacts from x to K |
+| D | Marked contacts from x to A |
+| I | Marked edges from K to A |
+| R | Total live excess on K just before deletion |
+| J | Marked edges from K to strictly later deletions |
+
+[EarlierLoss.lean](lean/EarlierLoss.lean) tracks the sum of live excess
+on the members of U still live. The drop at each step includes the
+excess removed with K, plus each neighbour in K or at x lost by A.
+The sum starts at S and ends at zero. Hence **R + D + I ≤ S**.
+
+[FutureContacts.lean](lean/FutureContacts.lean) instead counts contacts
+from the still-live members of U to all remaining deletions. Its drop
+is exactly the contacts paid at x plus the contacts of K to future
+deletions. This gives **F = a + D + J** and **J ≤ δ**. In particular,
+contacts paid before the recipient's extinction are already in D.
+
+For nonempty K, [LiveCharge.lean](lean/LiveCharge.lean) takes a minimal
+witness through a member of K at the current step. All its vertices
+are live then. If confined to K ∪ {x}, intrinsic excess 16 implies
+that the live excess on K plus (eₓ − 11)₊ is at least five. Otherwise
+`witness_five` supplies five crossings to other live vertices besides x.
+The destinations can be other survivors outside U, members of A, or
+future deletions. An earlier layer is already off the live set.
+Consequently each edge between layers is counted only once.
+
+Since contacts to K at a step are bounded by 8 + eₓ, summing the
+layer estimates gives
+
+    5a ≤ M(B + I + J + R + P) + 5O.
+
+Add 5D + 5J and use 5D ≤ MD for M ≥ 5. This proves
+
+    5F ≤ MB + (M + 5)δ + 5O + MS + MP.
+
+[SurvivorBound.lean](lean/SurvivorBound.lean) proves this inequality
+and its 2MS corollary for every integer M ≥ 5 without a cap or peak
+restriction. The saving over 2MS comes from using only live crossings
+and separating future missed contacts from earlier paid contacts.
+
+### Pricing on the attached rows
+
+[NinePrices.lean](lean/NinePrices.lean) and
+[NineTrial.lean](lean/NineTrial.lean) implement two choices for U.
+The first selects nonlive rows with q ≤ 9. The second chooses the
+smaller of M(q − 8) − 5(q − g) and Mg separately on every nonlive
+row. The former contribution includes the row in U. Live rows remain
+outside and contribute M(g + link − 8 − extra). These contributions
+are doubled. Each deletion adds 10(8 + e − M)₊ + 2M(e − 11)₊.
+Each unit of rate reserves M + 5 from the price of slack₂.
+
+[NineTerminal.lean](lean/NineTerminal.lean) funds arbitrary lists of
+rates for both choices and M = 5 through 23 together with all earlier
+prices. Only the older crossing terms in the cumulative terminal
+argument still require the cap bound of 23. No new label is needed.
+
+### The order-177 cell
+
+[NineProfiles.lean](lean/NineProfiles.lean) checks the two exclusions
+and [Nine177.lean](lean/Nine177.lean) checks three replacement profiles.
+The table gives numerator units for the q ≤ 9 selection at M = 11.
+Each profile has δ = P = 0.
+
+| Profile | Denominator | F | B | S | O | 5F vs RHS with MS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Five177 | 4 | 128 | 0 | 12 | 5 | 640 > 157 |
+| FiveSix177 | 4 | 115 | 7 | 6 | 5 | 575 > 168 |
+| Nine177 | 6 | 215 | 60 | 37 | 3 | 1075 ≤ 1082 |
+| NineSix177 | 6 | 266 | 72 | 50 | 4 | 1330 ≤ 1362 |
+| NineFifths177 | 5 | 163 | 60 | 13 | 3 | 815 ≤ 818 |
+
+The 2MS right sides for the first two rows are 289 and 234. The 3MS
+right sides are 421 and 300. Both tests also exclude those profiles.
+For each replacement, the minimum surplus for each selection is attained
+at M = 11, respectively 7, 32 and 3. All three have N = 20 and E = 22.
+Their entire boundary allowance at q ≤ 9 comes from live rows.
+NineSix177 and NineFifths177 have integral live multiplicities, with
+four eights, ten nines and six tens including the last vertex. The
+remaining weights can be fractional.
+
+[NineDual.lean](lean/NineDual.lean) and
+[NineObstruction177.lean](lean/NineObstruction177.lean) use NineFifths177
+for both incidence targets. It defeats **every funded offer** at
+(94, 35, −20) in this checker, including all generated directions.
+The zero-rate extension still covers order 178. The obstruction leaves
+graph realizability, the minimum denominator and the graph theorem
+at 177 open.
+
+Run `python3 -B live177.py` for an independent exact replay from the
+Lean data. The optional searches use a shortlist. The denominator-six
+runs augment five earlier pools with a linear program's support. The
+denominator-five run uses eleven additional rows from exploratory
+denominator-six and denominator-32 runs. Only the row types are reused.
+The proof of obstruction is independent of how the proposals were found.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_nine177.py Nine177 nine.json
+python3 -B search_nine177.py NineSix177 nine-six.json
+python3 -B search_nine177.py NineFifths177 nine-fifths.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

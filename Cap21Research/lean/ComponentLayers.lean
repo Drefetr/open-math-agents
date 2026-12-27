@@ -13,11 +13,19 @@ noncomputable section
 variable {n C q k : ℕ} {β p : ℤ} {G Q : SimpleGraph (Fin n)}
   {P T U K A R : Finset (Fin n)} {x y z : Fin n} {D : Fin n → Finset (Fin n)}
 
+/-- Survivors of arbitrary initial degree that are off the last live set. -/
+structure Survivors (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) (z : Fin n)
+    (U : Finset (Fin n)) : Prop where
+  sub : U ⊆ T.erase z ∩ activeSet G
+  off : Disjoint U (liveSet G T)
+
 structure Eligible (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) (z : Fin n)
     (U : Finset (Fin n)) : Prop where
   sub : U ⊆ T.erase z ∩ activeSet G
   eight : ∀ y ∈ U, into (markedGraph G) (activeSet G) y = 8
   off : Disjoint U (liveSet G T)
+
+theorem Eligible.survivors (u : Eligible G T z U) : Survivors G T z U := ⟨u.sub,u.off⟩
 
 def layer (G : SimpleGraph (Fin n)) (U P : Finset (Fin n)) (x : Fin n) :=
   (U ∩ liveSet G P) \ (U ∩ liveSet G (P.erase x))
@@ -60,7 +68,7 @@ theorem paid_layer (h4 : G.CliqueFree 4) (u : Eligible G T z U) (sel : Live G P 
   have live := propagate h4 (u.eight y (mem_inter.mp h.1).1) (mem_inter.mp later).2 on h.2.symm
   exact (mem_erase.mp (mem_filter.mp live).1).1 rfl
 
-theorem layer_sum (s : Series C q β G T z D P k p) (u : Eligible G T z U)
+theorem layer_sum_general (s : Series C q β G T z D P k p) (u : Survivors G T z U)
     (f : Fin n → ℤ) :
     (∑ x ∈ P \ T.erase z, ∑ y ∈ layer G U (D x) x, f y) = ∑ y ∈ U ∩ liveSet G P, f y := by
   have split (R : Finset (Fin n)) (x : Fin n) :
@@ -81,6 +89,12 @@ theorem layer_sum (s : Series C q β G T z D P k p) (u : Eligible G T z U)
       ext; simp; tauto,ih,eq]
     exact split R x
 
+theorem layer_sum (s : Series C q β G T z D P k p) (u : Eligible G T z U)
+    (f : Fin n → ℤ) :
+    (∑ x ∈ P \ T.erase z, ∑ y ∈ layer G U (D x) x, f y) = ∑ y ∈ U ∩ liveSet G P, f y :=
+  layer_sum_general s u.survivors f
+
+#print axioms layer_sum_general
 #print axioms propagate
 #print axioms layer_closed
 #print axioms paid_layer

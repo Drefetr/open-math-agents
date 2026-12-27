@@ -52,17 +52,16 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
-           incidence=0, excess=False, pattern=None, thresholds=(), exits=False, reweight=False, five=False):
-    exits = exits or five
-    crossings = 5 if five else 4
-    if exits:
-        thresholds = range(1, 20)
-    if excess or pattern or thresholds:
-        excess = True
-        incidence = 386
-        fixed = pattern is not None
-    link_cut = link_cut or fixed or incidence > 0
+def reweight_pool():
+    """Distinct labelled rows from the five earlier proposals, without weights."""
+    sources = [("Component177", ("Component177", "ComponentSix177", "ComponentHigh177")),
+               ("Exits177", ("Outside177", "EndpointSix177"))]
+    return {(r, *d, *u) for src, names in sources for name in names
+            for _, r, d, u in archived(src, name)}
+
+
+def build_matrix(intrinsic, clients, seed, link_cut, fixed, incidence, excess, pattern,
+                 thresholds, exits, crossings, nine=False):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -116,6 +115,17 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
                     bounds.append(0)
                     # The strongest crossing constraint implies the weaker ones.
                     columns.append(2*(t*boundary+crossings*(overflow-lost)) + (t+crossings)*slack2)
+            if nine:
+                # Rowwise minimum over both choices on each nonlive row.
+                # As for the crossing cuts, 22 and 23 are replayed separately.
+                gone = (roles == 1) | (roles == 2)
+                for t in range(5, 22):
+                    deleted = gone*(5*np.maximum(0, 8+e-t)+t*np.maximum(0, e-11))
+                    outside = t*(w+link-8*live-extra)
+                    inside = t*(q-8)-5*(q-w)
+                    cost = np.where(live == 0, np.minimum(inside, outside), outside)
+                    bounds.append(0)
+                    columns.append(2*((roles == 0)*cost+deleted) + (t+5)*slack2)
             for t in thresholds:
                 coeff = t*(19-t)
                 overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
@@ -150,14 +160,27 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         # Last five proposal rows precede the first-step and parity rows.
         equal[-p-6:-p-1] = True
         ub[np.flatnonzero((roles == 2) & (m != 18))] = 0
+    return A, rhs, equal, ub, roles, data, np.c_[loss, live, link, extra]
+
+
+def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
+           incidence=0, excess=False, pattern=None, thresholds=(), exits=False, reweight=False, five=False):
+    exits = exits or five
+    crossings = 5 if five else 4
+    if exits:
+        thresholds = range(1, 20)
+    if excess or pattern or thresholds:
+        excess = True
+        incidence = 386
+        fixed = pattern is not None
+    link_cut = link_cut or fixed or incidence > 0
+    A, rhs, equal, ub, roles, data, labels = build_matrix(
+        intrinsic, clients, seed, link_cut, fixed, incidence, excess, pattern, thresholds, exits, crossings)
+    p = len(ub)-len(roles)
+    live = labels[:, 1]
     if reweight:
-        # Restrict only the proposal. Neither simultaneous exit witness
-        # is among the source profiles. Discard the old multiplicities.
-        sources = [("Component177", ("Component177", "ComponentSix177", "ComponentHigh177")),
-                   ("Exits177", ("Outside177", "EndpointSix177"))]
-        pool = {(r, *d, *u) for src, names in sources for name in names
-                for _, r, d, u in archived(src, name)}
-        for i, (r, d, u) in enumerate(zip(roles, data, np.c_[loss, live, link, extra])):
+        pool = reweight_pool()
+        for i, (r, d, u) in enumerate(zip(roles, data, labels)):
             if (ROLES[r], *d, *u) not in pool:
                 ub[i] = 0
         print("Available host and label combinations", np.count_nonzero(ub[:-p]), flush=True)
@@ -168,7 +191,6 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         x = unit * integer_solution(A*unit, rhs, equal, ub//unit, "highs", seconds)
     else:
         x = integer_solution(A, rhs, equal, ub, "highs", seconds)
-    labels = np.c_[loss, live, link, extra]
     result = [(int(y), ROLES[r], d.tolist(), u.tolist())
               for y, r, d, u in zip(x, roles, data, labels) if y]
     print(verify(result))
