@@ -31,7 +31,7 @@ private theorem offCuts (js : List Slice) (y : Sample) (h : ¬y.onSet) :
 def bid (a : Offer) : Bid := ⟨a.b,a.crossing⟩
 
 set_option maxHeartbeats 1600000 in
-private theorem translate (n : ℕ) (a : Offer) (y : Sample) (ok : y.ok) :
+theorem translate (n : ℕ) (a : Offer) (y : Sample) (ok : y.ok) :
     y.value n (bid a) = match y.role with
       | stay => (atOrder n).stay a.b (-20) y.x
       | pre => pick (atOrder n) a (-20) y.x true y.e y.B + a.fee y.x
@@ -135,6 +135,7 @@ theorem row_upper {n : ℕ} {a : Offer} {l : Bounds}
     y.value n (bid a) ≤ y.limit l + debit n a l y + fee a y := by
   simpa [Live.Rates.final] using live_row (Live.lift fit) y ok
 
+#print axioms translate
 #print axioms host_row
 #print axioms live_row
 #print axioms row_upper

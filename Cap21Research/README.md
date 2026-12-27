@@ -12,6 +12,22 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## First-deletion integrality at 177
+
+At **(94, 35, −20)** the [new checker](lean/FirstPrices.lean) chooses a
+single maximizing first host. [Lean rejects](lean/FirstDiagnostics177.lean)
+Fringe177 and BareFork177, which carry only 1/16 and 1/64 of the required
+unit. The [new witnesses](lean/FirstSmall177.lean) include FirstLive177
+with a whole first vertex, one last vertex and integral live labels.
+
+Of the previous 203 branches, **123 across 52 count pairs** still obstruct
+all funded prices, even when prices can depend on the entire first host.
+[The obstruction](lean/FirstObstruction177.lean) is unconditional in Lean.
+The [full-domain integer replay](search_first177.py) excludes sharp
+profiles on the other 80 branches. [Lean checks the branch comparisons](lean/FirstScreen177.lean)
+using the externally computed column bounds. See the
+[proof, verification boundary and reproduction commands](Refinements.md#first-deletion-at-177).
+
 ## Support counts and the outside cut at 177
 
 At **(94, 35, −20)** the [outside cut](lean/OuterCut.lean) gives
@@ -572,7 +588,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-504 modules, their kernel replays and 1,221 axiom reports. The permitted axioms
+521 modules, their kernel replays and 1,279 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

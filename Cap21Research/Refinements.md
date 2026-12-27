@@ -2475,6 +2475,153 @@ OPENBLAS_NUM_THREADS=1 python3 -B search_fork177.py --regenerate new-forks.json
 cmp fork_cuts177.json new-forks.json
 ```
 
+## First deletion at 177
+
+### What the new test requires
+
+At (94, 35, −20) both small assignments from the previous stage
+have exactly one numerator unit at the maximizing preliminary state.
+Its host (m,b,a,q) is (14,7,2,14), with e = 6, B = 7 and shifted
+initial score 6. [The kernel checks](lean/FirstDiagnostics177.lean)
+that neither assignment has any maximizer of mass one. Fringe177
+has 1/16 and BareFork177 has 1/64. Of the 16 earlier polygon
+vertices only the four at (1,1) pass this test.
+
+For a positive preliminary count, [firstUnit](lean/FirstProfiles.lean)
+chooses one active host x. Every active row has initial score at most
+3(qₓ−8)+2bₓ−26. At least D numerator units have to be preliminary
+copies of x with e = qₓ−8 and B = bₓ. Repeated identical records add.
+Two different hosts tied for first cannot pool their weights. One unit
+is then assigned to the first deletion. Subsequent deletions may use
+the same type. The test leaves other host weights rational.
+
+[The graph selection proof](lean/FirstTrial.lean) uses Trial.Ready.first.
+It erases the chosen vertex once from the preliminary sum, so a price
+credit for the exact first state is paid once even when there are ties.
+[FirstTerminal](lean/FirstTerminal.lean) specializes this argument to a
+graph series and reuses the previous terminal and funding bounds.
+[FirstPrices](lean/FirstPrices.lean) lets a bid depend on the entire
+first host, both layer counts and both support flags. When k = 0 it uses
+the previous checker. The [generator](lean/FirstGenerator.lean) bounds
+all subsequent columns under the initial ceiling, retains every
+permitted integer B and credits the difference between the general
+preliminary maximum and the value at the first state.
+
+### Results for all 203 branches
+
+Here H counts nonlive broad-only survivors and Z counts deletions
+with excess at least 12. A flag of 1 means at least one whole unit.
+The coordinates i and j count light and broad extinction layers.
+
+| H flag | Z flag | Previous | Retained | Excluded | Further vertices beyond (1,1) and (10,10) |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | 0 | 14 | 10 | 4 | [diagonal](lean/First00_177.lean) |
+| 0 | 1 | 11 | 10 | 1 | [diagonal](lean/First01_177.lean) |
+| 1 | 0 | 111 | 51 | 60 | [(4,10), (2,9), (1,8)](lean/First10_177.lean) |
+| 1 | 1 | 67 | 52 | 15 | [(4,10), (1,9)](lean/First11_177.lean) |
+| Total | | 203 | 123 | 80 | |
+
+The union has **52 distinct count pairs**. The first host is
+(18,3,0,18) with score 10 throughout each Z = 0 polygon, and
+(21,0,0,21) with score 13 throughout each Z ≥ 1 polygon. These
+choices suffice to construct replacements. The exclusion tests
+allow all first hosts.
+
+[FirstDual](lean/FirstDual.lean) proves weak duality with the full
+first mass. [FirstHull](lean/FirstHull.lean) uses the affine dependence
+of the target on the two counts within a fixed support fork. A fitted
+price at an interior point would fit at some vertex with exactly the
+same first host. Thus the 13 checked sharp and non-sharp assignments
+[rule out every funded fit](lean/FirstObstruction177.lean) on the
+123 indicated branches at their displayed first hosts. In particular
+`firstCell177`, `firstCheck177` and `firstNotCovered177` are unconditional
+Lean theorems. The earlier proof at 178 gives `firstCovered178`.
+The graph threshold remains 178.
+
+### Smaller replacements
+
+[FirstSmall177](lean/FirstSmall177.lean) checks three more examples.
+Each has exactly one copy of (18,3,0,18) at its initial deletion
+state, one last vertex and no high deletion. The first two examples
+have some fractional live labels. FirstLive177 has whole live labels,
+19 live survivors and 22 units of survivor excess. Its broad-only
+survivor count is 65/64, allowed by the H ≥ 1 test. These are weighted
+profiles. They do not supply graphs or establish minimum denominators.
+
+| Profile | Denominator | H | Lean-checked pair |
+| --- | ---: | ---: | --- |
+| FirstBare177 | 16 | 0 | (3,3) |
+| FirstFringe177 | 8 | 11/8 | (3,4) |
+| FirstLive177 | 64 | 65/64 | (3,4) |
+
+Replaying every pair on the fixed data also accepts (2,2) on
+FirstBare177 and (2,2), (2,3), (3,3), (4,4) on the other two.
+The regression theorem `firstTie177` checks a tie between two different
+hosts, and the case of two identical half-copies.
+
+### Full-domain replay and verification boundary
+
+[The replay](search_first177.py) reads all 13 Lean assignments and
+constructs every retained point by integer combinations within a single
+polygon. It rechecks the original arithmetic on both terminal sides,
+parity, both supports, all layer tests and one common whole first state.
+
+For exclusions it uses the full sharp domain from search_exact177.py.
+The 247,379 compressed columns split into 135,744 surviving, 23,387
+preliminary, 5,253 last and 82,995 inactive states. For a fixed
+surviving degree sum the aggregate comparison credit is maximized
+over every ordered split. The sharp profile model uses a repeated
+degree on an inactive host. The separate terminal sides and parity
+can be relaxed for an upper bound. In particular these exclusions do
+not assert that a fitted bid exists on any excluded branch.
+
+There are 2,267 possible first types in 34 score classes from −20 to 13.
+At Z = 0 scores 12 and 13 force a forbidden high deletion. For each
+of the [nine integer prices](first_cuts177.json) and each score z,
+maximize the exact first value among all first types at z. Use the
+three other active maxima at initial scores ≤ z and the unrestricted
+inactive maximum. The resulting bound per denominator unit is
+
+    first + 58 stay + 34 pre + last + 83 idle.
+
+The nine multipliers are lists of matrix row indices and integer
+coefficients. Equality rows can use either sign. The replay checks
+the signs, bounds all matrix products before using int64 and uses
+Python integers for the final sums. It checks that each price target
+is affine on the entire count grid. On each rejected branch at every
+eligible score at least one target exceeds the bound. The minimum of
+the best gaps is 8,386,285 in the archived integer scales.
+
+[FirstProjection](lean/FirstProjection.lean) proves the first-score
+range and the aggregation rule. [FirstScreen177](lean/FirstScreen177.lean)
+checks the 203 decisions from the [34 × 9 table](lean/FirstBounds177.lean)
+in the kernel. The theorem `restrict177` takes the individual price
+bounds as hypotheses. The external integer replay computes the column
+maxima and compares the entire table byte for byte. Hence the 80
+sharp-profile exclusions rely on that replay. The universal price
+obstruction and the two small-profile rejections have no such dependency.
+
+Run the first command for the solver-free check. The optional regeneration
+uses SciPy to propose bases and prices, reconstructs exact weights with
+SymPy and checks all 13 vertices against their Lean source. Use a fresh
+output path.
+
+```sh
+python3 -B search_first177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_first177.py --regenerate new-first.json
+cmp first_cuts177.json new-first.json
+```
+
+The optional small searches use a shortlist of earlier rows and
+the new vertices. The first two use SciPy HiGHS, and the integral
+live labels use OR-Tools CP-SAT 9.15.6755. The solver-free replay
+checks the archived examples without the shortlist. Proposal
+choices and runtimes can depend on solver versions.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -B search_first177.py --small --integral-live
+```
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

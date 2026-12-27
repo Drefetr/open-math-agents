@@ -47,7 +47,7 @@ theorem class_counts (s : Series 21 20 16 G T z D univ k p) :
     Fintype.card_fin,stay,card_sdiff_of_subset (chosen_sub s),erased,root]
   exact ⟨rfl,rfl⟩
 
-private theorem label_bounds (s : Series 21 20 16 G T z D univ k p)
+theorem label_bounds (s : Series 21 20 16 G T z D univ k p)
     (h4 : G.CliqueFree 4) (cap : graphCap G 21) {y : Fin n}
     (hy : y ∈ univ \ T.erase z) :
     (cutRow G y).live = true ∧
@@ -142,6 +142,7 @@ theorem group_bound179 {G : SimpleGraph (Fin 179)} {T : Finset (Fin 179)}
   simpa using group_bound_adjusted (b:=b) (l:=l) (m:=m) s h4 cap (fun _ => 0) (fun _ => 0)
     off (by simpa using stay) (by simpa using early) (by simpa using final) pre last
 
+#print axioms label_bounds
 #print axioms group_bound_adjusted
 #print axioms group_bound179
 end

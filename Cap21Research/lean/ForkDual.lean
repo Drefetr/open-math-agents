@@ -77,10 +77,9 @@ theorem forkPaid {r : Rule} (h : jointFork b f n D L U w.base.base.base.base.bas
   rw [mul_add]
   omega
 
-theorem forkObstruction (a : Offer) (w : Prices)
-    (h : jointFork b f n D L U w.base.base.base.base.base.base.base.base.base.sharp) (l : Bounds) :
-    ¬ Fits b f (atOrder n) a w 94 35 (-20) l := by
-  intro fit
+theorem forkFunding (a : Offer) (w : Prices)
+    (h : jointFork b f n D L U w.base.base.base.base.base.base.base.base.base.sharp)
+    (budget : w.required ≤ a.b.paid) : hostPaid n D L U a (w.rule b f (atOrder n) (-20)) := by
   have low : -20 + 2*(atOrder n).width ≤ 6 := by change (-20:ℤ)+2*13 ≤ 6; decide
   have pay : profilePaid n D L U
       (w.base.base.base.base.base.base.reduced (w.base.base.base.base.base.reduced
@@ -88,10 +87,17 @@ theorem forkObstruction (a : Offer) (w : Prices)
       (w.base.base.base.base.base.base.base.base.rule (atOrder n) (-20)) := by
     rw [Erdos151.PriceCheck.Paired.Live.Excess.Prices.rule,if_pos low]
     exact excess_payment _ _ h.1.1.1.1.1.1.1.1
+  exact forkPaid h pay budget
+
+theorem forkObstruction (a : Offer) (w : Prices)
+    (h : jointFork b f n D L U w.base.base.base.base.base.base.base.base.base.sharp) (l : Bounds) :
+    ¬ Fits b f (atOrder n) a w 94 35 (-20) l := by
+  intro fit
   exact obstructionHost h.1.1.1.1.1.1.1.1.1.1.1.1.1 _ (w.rule b f (atOrder n) (-20)) l
-    (forkPaid h pay fit.funded) fit.toHostPriced
+    (forkFunding a w h fit.funded) fit.toHostPriced
 
 #print axioms fork_payment
 #print axioms forkPaid
+#print axioms forkFunding
 #print axioms forkObstruction
 end Erdos151.Cap21.Limit.LiveCell

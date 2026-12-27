@@ -59,6 +59,14 @@ FORK_GROUPS = [
     ["ForkDual", "Fork00_177", "Fork01_177", "Fork10_177", "Fork11_177", "ForkSmall177"],
     ["ForkObstruction177"],
 ]
+FIRST_GROUPS = [
+    ["FirstProfiles"],
+    ["FirstPrices", "FirstDiagnostics177", "FirstProjection"],
+    ["FirstTrial", "FirstGenerator", "FirstHull", "FirstDual", "FirstBounds177"],
+    ["FirstTerminal", "FirstSmall177", "First00_177", "First01_177", "First10_177", "First11_177"],
+    ["FirstObstruction177"],
+    ["FirstScreen177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -66,7 +74,8 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
-    "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [m for group in FORK_GROUPS for m in group]
+    "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
+        m for group in FORK_GROUPS + FIRST_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -77,14 +86,14 @@ REPORTS = {
     "PairedTerminal": {"sideDegrees", "terminalBy", "terminal"},
     "PairedBridge": {"model162_eq", "child162", "child", "fits178_iff", "transfer178"},
     "Seven177": {"sevenProfile177", "totals177", "sides177"},
-    "PairedRows": {"host_row", "row_upper", "live_row"},
+    "PairedRows": {"translate", "host_row", "live_row", "row_upper"},
     "LiveModel": {"limits", "payment", "lift"},
     "LiveGenerator": {"in_states", "cost_bound", "sound"},
     "LiveTrial": {"remaining", "valid_record", "budget_record"},
     "LiveProfiles": {"necessary"},
     "LiveTerminal": {"terminalRule", "terminal"},
     "Live177": {"pinnedCounts", "pinnedFails", "witness177", "data177"},
-    "LiveDual": {"obstructionHost", "obstructionBy", "obstruction"},
+    "LiveDual": {"hostLower", "obstructionHost", "obstructionBy", "obstruction"},
     "LiveDensity": {"top", "witness_twenty", "density"},
     "LiveTens": {"four", "contact"},
     "IntrinsicPrices": {"extra_payment", "lift", "sound"},
@@ -234,11 +243,11 @@ REPORTS = {
     "ForkPrices": {"mem_choices", "pays", "credit", "lift", "inherit_cell", "sound", "checkCell_sound"},
     "ForkProfiles": {"all"},
     "ForkTrial": {"count_supports", "fork_record", "funding"},
-    "ForkHull": {"vertex_max", "fits_vertex"},
-    "ForkTerminal": {"select", "terminal"},
+    "ForkHull": {"vertex_max", "affine", "fits_vertex"},
+    "ForkTerminal": {"terminalOf", "select", "terminal"},
     "ForkDiagnostics177": {"initial_ceiling", "pinnedMass177", "pinnedOutside177", "pinnedRejected177",
                            "nestedMass177", "nestedRejected177"},
-    "ForkDual": {"fork_payment", "forkPaid", "forkObstruction"},
+    "ForkDual": {"fork_payment", "forkPaid", "forkFunding", "forkObstruction"},
     "Fork00_177": {"fork00_1_1", "fork00_14_14"},
     "Fork01_177": {"fork01_1_1", "fork01_11_11"},
     "Fork10_177": {"fork10_1_1", "fork10_14_14", "fork10_14_15", "fork10_7_15", "fork10_2_14",
@@ -249,6 +258,27 @@ REPORTS = {
                      "bareFork44", "bareFork55"},
     "ForkObstruction177": {"forkGrid177", "forkProfile177", "forkObstruction177", "forkRejects177",
                            "forkCell177", "forkCheck177", "forkNotCovered177", "forkCovered178"},
+    "GroupPrice21": {"label_bounds", "group_bound_adjusted", "group_bound179"},
+    "FirstProfiles": {"same_iff", "first_present", "firstTest_iff", "initialMax", "all"},
+    "FirstPrices": {"lift", "inherit_cell", "pre_bound"},
+    "FirstDiagnostics177": {"firstMass177", "firstRejects177"},
+    "FirstProjection": {"score_range", "necessary"},
+    "FirstTrial": {"select", "first_sum"},
+    "FirstGenerator": {"sound", "checkCell_sound"},
+    "FirstHull": {"vertex_max", "fits_vertex"},
+    "FirstDual": {"firstObstruction"},
+    "FirstBounds177": {"table_shape"},
+    "FirstTerminal": {"terminal", "select_graph"},
+    "FirstSmall177": {"firstFringe177", "firstBare177", "firstLive177", "firstLiveLabels177",
+                      "firstTie177"},
+    "First00_177": {"first00_1_1", "first00_10_10"},
+    "First01_177": {"first01_1_1", "first01_10_10"},
+    "First10_177": {"first10_1_1", "first10_10_10", "first10_4_10", "first10_2_9", "first10_1_8"},
+    "First11_177": {"first11_1_1", "first11_10_10", "first11_4_10", "first11_1_9"},
+    "FirstObstruction177": {"firstRoots177", "firstCheck177", "firstGrid177", "firstCandidate177",
+                            "firstProfile177", "firstObstruction177", "firstCell177",
+                            "firstNotCovered177", "firstCovered178"},
+    "FirstScreen177": {"screen177", "table_range", "restrict177"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -422,6 +452,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_exact177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_shared177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fork177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_first177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -506,7 +537,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

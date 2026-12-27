@@ -27,15 +27,20 @@ theorem select (cell : Cell M (supportSize G) k m)
   cell _ (coupled (M:=M) s good) _
 
 set_option maxHeartbeats 3000000 in
-theorem terminal
+theorem terminalOf
     (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
     (L : Ledger M.C M.q M.beta G (T.erase z) k p a U)
     (h4 : G.CliqueFree 4) (cap : graphCap G M.C) (small : M.C ≤ 23) {c}
     (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
     (low : ∀ y ∈ liveSet G T, -m ≤ adaptiveScore M.C G T y)
-    (fit : Fits (actual G T z D (fun i => graphDegree (side (untrimmed good) i)))
-      (supports (counts G T z D (fun i => graphDegree (side (untrimmed good) i))))
-      M d w (supportSize G) k m l) :
+    (funded : w.required ≤ d.b.paid)
+    (idle : ∀ i : ℕ, i ≤ M.C → M.line d.b k false i ≤ l.d0)
+    (pair : let v := fun i => graphDegree (side (untrimmed good) i)
+            let r := w.rule (actual G T z D v) (supports (counts G T z D v)) M m
+            ∀ x : CutRow, x.live = true → ∀ i j : ℕ, i ≤ M.C → j ≤ M.C → (i:ℤ)+j ≤ x.width →
+              ∀ u, Valid (m+2*M.width) x ((i:ℤ)+j) u →
+              M.line d.b k true i + M.line d.b k true j + r.reward d x ((i:ℤ)+j) u ≤
+                2*l.d1 + d.cost x) :
     let b := actual G T z D (fun i => graphDegree (side (untrimmed good) i))
     let f := supports (counts G T z D (fun i => graphDegree (side (untrimmed good) i)))
     let r := w.base.base.base.base.base.base.base.base.rule M m
@@ -62,9 +67,9 @@ theorem terminal
       exact Excess.strong_record (M:=M) w.base.base.base.base.base.base.base.base _ s h4 good (m:=m) ⟨small,low⟩
     · exact paid_record (M:=M) w.base.base.base.base.base.base.base.base.base.base.base.base.base _ s h4 good
   let debit := fun y => (w.rule b f M m).reward d (cutRow G y) (degrees v y) (label G T z y)
-  have pairs := terminalBy (d:=d) (l:=l) floor s L cap good fit.idle (fun y => -debit y)
+  have pairs := terminalBy (d:=d) (l:=l) floor s L cap good idle (fun y => -debit y)
     (fun y hy on hi hj width => by
-      have step := fit.pair _ on (v false y) (v true y) hi hj width _
+      have step := pair _ on (v false y) (v true y) hi hj width _
         (valid_record (M:=M) s h4 good low y hy)
       exact (le_sub_iff_add_le.mpr step).trans_eq (sub_eq_add_neg ..))
   have links := mul_le_mul_of_nonneg_left (Initial.initial_record (M:=M) s h4 good)
@@ -78,7 +83,7 @@ theorem terminal
   have fees := funding (M:=M) w.fees s h4 good
   have five := Five.funding (M:=M) w.base.base.base.base.base.fees s h4 cap small good
   have four := Initial.funding (M:=M) w.base.base.base.base.base.base.fees s h4 cap small good
-  obtain ⟨rem,extraFork⟩ := credit fit.funded t.seven.slack2
+  obtain ⟨rem,extraFork⟩ := credit funded t.seven.slack2
   obtain ⟨remaining,extra⟩ := Shared.credit rem t.seven.slack2
   obtain ⟨budget,eq⟩ := Layers.credit remaining t.seven.slack2
   obtain ⟨stageBudget,seq⟩ := Stage.credit budget t.seven.slack2
@@ -91,6 +96,34 @@ theorem terminal
   dsimp only [b,f,r,t,v,Prices.reduced,Shared.Prices.reduced,Layers.Prices.reduced,Stage.Prices.reduced,Nine.Prices.reduced,Five.Prices.reduced,Initial.Prices.reduced] at extraFork sharedFees extra oldFees stage seq nine neq five feq links four fees add old eq prior pairs ⊢
   omega
 
+theorem terminal
+    (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
+    (L : Ledger M.C M.q M.beta G (T.erase z) k p a U)
+    (h4 : G.CliqueFree 4) (cap : graphCap G M.C) (small : M.C ≤ 23) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
+    (low : ∀ y ∈ liveSet G T, -m ≤ adaptiveScore M.C G T y)
+    (fit : Fits (actual G T z D (fun i => graphDegree (side (untrimmed good) i)))
+      (supports (counts G T z D (fun i => graphDegree (side (untrimmed good) i))))
+      M d w (supportSize G) k m l) :
+    let b := actual G T z D (fun i => graphDegree (side (untrimmed good) i))
+    let f := supports (counts G T z D (fun i => graphDegree (side (untrimmed good) i)))
+    let r := w.base.base.base.base.base.base.base.base.rule M m
+    let t := Trial.record G T z D (fun i => graphDegree (side (untrimmed good) i));
+    -(d.b.paid:ℤ)*(graphWidth G-p-2*a) - d.b.inactive*(loadOn G univ (univ \ activeSet G)-U) +
+        r.bonus M + Layers.targets b w.base.base.fees + Shared.targets b w.base.fees + targets b f w.fees ≤
+      2*((M.n-supportSize G:ℕ):ℤ)*l.d0 + 2*((supportSize G-(k+1):ℕ):ℤ)*l.d1 +
+      (∑ y ∈ T.erase z ∩ activeSet G, d.cost (cutRow G y)) +
+      r.final (t.e z) + (∑ x ∈ univ \ T.erase z, extraO w.base.base.base.base.base.base.base.charges (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, Initial.overflows w.base.base.base.base.base.base.fees (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, Five.overflows w.base.base.base.base.base.fees (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, Nine.overflows w.base.base.base.base.fees (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, Layers.overflows w.base.base.fees (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, Shared.overflows w.base.fees (t.e x)) +
+      (∑ x ∈ univ \ T.erase z, overflows f w.fees (t.e x)) +
+      (d.crossing:ℤ)*t.seven.crossing + (d.b.paid:ℤ)*t.seven.slack2 :=
+  terminalOf floor s L h4 cap small good low fit.funded fit.idle fit.pair
+
+#print axioms terminalOf
 #print axioms select
 #print axioms terminal
 end

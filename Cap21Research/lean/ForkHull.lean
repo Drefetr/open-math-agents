@@ -50,7 +50,7 @@ theorem vertex_max {f : Support} {b : Branch} (ok : region f b) (u v : ℤ) :
     dsimp only
     linear_combination h + le
 
-private theorem affine (cs : List Fee) (f : Support) :
+theorem affine (cs : List Fee) (f : Support) :
     ∃ u v r : ℤ, ∀ b : Branch, targets b f cs = u*b.light + v*b.broad + r := by
   induction cs with
   | nil => exact ⟨0,0,0,by simp [targets]⟩
@@ -98,5 +98,6 @@ theorem fits_vertex {f : Support} {b : Branch} {p : Model} {a : Offer} {w : Pric
     linear_combination le
 
 #print axioms vertex_max
+#print axioms affine
 #print axioms fits_vertex
 end Erdos151.PriceCheck.Paired.Live.Fork
