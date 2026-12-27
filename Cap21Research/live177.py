@@ -94,6 +94,43 @@ def intrinsic_counts(rows):
                                2*energy+n, contacts[2]+n-DEN+4*last)
 
 
+def client_counts(rows):
+    degrees, contacts, (n, _, last, _, _, _) = intrinsic_counts(rows)
+    return degrees[2]+2*(n-DEN)+3*last-contacts[0], 41*DEN
+
+
+def clients():
+    old = client_counts(archived("Intrinsic177", "Sharp177"))
+    assert old == (156, 164) and old[0] < old[1]
+    rows = archived("Client177", "Client177")
+    result = verify(rows)
+    assert result == ([8484, 8500], [114, 0], (0, 2, 0, 0, 0), (1290, 1290),
+                      (2, 0, 76, 32, 80, 0))
+    degrees, contacts, report = intrinsic_counts(rows)
+    assert (degrees, contacts) == ([16, 48, 16], [4, 12, 16])
+    assert report == (80, 80, 0, 16, 240, 92)
+    assert report[4] == 60*DEN and report[5] == 23*DEN
+    new = client_counts(rows)
+    assert new == (164, 164) and new[0] == new[1]
+    print(f"Clients 177, denominator {DEN}, previous {old[0]} of {old[1]}, "
+          f"new {new[0]} of {new[1]}, degrees {degrees}, contacts {contacts}, "
+          f"side sums {result[0]}, comparisons {result[1]}.")
+
+    rows = archived("Client177", "Slack177")
+    result = verify(rows)
+    assert result == ([8484, 8532], [26, 3608], (2, 6, 0, 13, 7), (1293, 1294),
+                      (6, 1, 76, 32, 81, 0))
+    degrees, contacts, report = intrinsic_counts(rows)
+    assert (degrees, contacts) == ([16, 47, 17], [4, 11, 17])
+    assert report == (80, 81, 0, 17, 242, 93)
+    slack = client_counts(rows)
+    assert slack == (165, 164)
+    assert report[4] > 60*DEN and report[5] > 23*DEN and slack[0] > slack[1]
+    print(f"Slack 177, density {report[4]} of {60*DEN}, contact {report[5]} of {23*DEN}, "
+          f"clients {slack[0]} of {slack[1]}, degrees {degrees}, contacts {contacts}, "
+          f"side sums {result[0]}, comparisons {result[1]}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -122,3 +159,4 @@ if __name__ == "__main__":
     print(f"Live 177, denominator {DEN}, degrees {result[0]}, comparisons {result[1]}, "
           f"seven totals {tuple(map(int, result[2]))}, loss/gap/live/links/excess/final {result[4]}.")
     intrinsic()
+    clients()

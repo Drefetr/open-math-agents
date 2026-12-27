@@ -60,6 +60,27 @@ theorem cuts_record (s : Series M.C M.q M.beta G T z D univ k p) (h4 : G.CliqueF
   have more := contact h4 hz peak
   omega
 
+theorem strong_record (w : Prices) (d : Offer)
+    (s : Series M.C M.q M.beta G T z D univ k p) (h4 : G.CliqueFree 4) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
+    (peak : LowPeak M.C G T m) :
+    let v := fun i => graphDegree (side (untrimmed good) i)
+    let t := Trial.record G T z D v
+    w.strong.bonus M ≤
+      (∑ y ∈ T.erase z ∩ activeSet G,
+        w.strong.reward d (cutRow G y) (degrees v y) (label G T z y)) +
+      w.strong.final (t.e z) + (d.crossing:ℤ)*t.seven.crossing + (d.b.paid:ℤ)*t.seven.slack2 := by
+  intro v t
+  have old := paid_record (M:=M) w.base d s h4 good
+  have cut := extra_payment (cuts_record (M:=M) s h4 (m:=m) peak) w
+  simp only [one_mul] at cut
+  have last : t.e z = extraAt G (D z) z := rfl
+  simp only [reward_eq,sum_add_distrib,Prices.added,← mul_sum]
+  change w.base.bonus M + w.target ≤ _ + (w.base.final (t.e z) + w.last*t.e z) + _ + _
+  rw [← last] at cut
+  dsimp only [v,t] at cut ⊢
+  linarith only [old,cut]
+
 set_option maxHeartbeats 1600000 in
 theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ k p)
     (L : Ledger M.C M.q M.beta G (T.erase z) k p a U)
@@ -75,21 +96,13 @@ theorem terminal (floor : ChildFloor M) (s : Series M.C M.q M.beta G T z D univ 
       (∑ y ∈ T.erase z ∩ activeSet G, d.cost (cutRow G y)) +
       r.final (t.e z) + (d.crossing:ℤ)*t.seven.crossing + (d.b.paid:ℤ)*t.seven.slack2 := by
   apply terminalRule floor s L h4 cap good low fit
-  have old := paid_record (M:=M) w.base d s h4 good
-  intro v t
   rw [Prices.rule]
   split
   · rename_i small
-    have cut := extra_payment (cuts_record (M:=M) s h4 (m:=m) ⟨small,low⟩) w
-    simp only [one_mul] at cut
-    have last : t.e z = extraAt G (D z) z := rfl
-    simp only [reward_eq,sum_add_distrib,Prices.added,← mul_sum]
-    change w.base.bonus M + w.target ≤ _ + (w.base.final (t.e z) + w.last*t.e z) + _ + _
-    rw [← last] at cut
-    dsimp only [v,t] at cut ⊢
-    linarith only [old,cut]
-  · exact old
+    exact strong_record (M:=M) w d s h4 good (m:=m) ⟨small,low⟩
+  · exact paid_record (M:=M) w.base d s h4 good
 
+#print axioms strong_record
 #print axioms links
 #print axioms cuts_record
 #print axioms terminal

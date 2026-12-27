@@ -12,6 +12,28 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Effective clients at order 177
+
+For H ≤ 6, [LiveClients.lean](lean/LiveClients.lean) proves
+
+    T₁₀ + 2(N − 20) + 3Z ≥ J₈ + 3.
+
+Immediately before deleting z, N counts the whole live set, T₁₀ counts
+its degree-ten vertices, Z is the excess at z, and J₈ counts its
+degree-eight marked neighbours. [EffectiveClients.lean](lean/EffectiveClients.lean)
+counts effective incidences in a minimal witness through z. The
+[price generator](lean/ClientPrices.lean) and
+[graph estimate](lean/ClientTerminal.lean) use target 41 without a
+size branch.
+
+At **(94, 35, −20)**, the previous profile scores **156 of 164** in
+numerator units. [Two new denominator-four profiles](lean/Client177.lean)
+score **164** and **165**. The first attains equality in the density,
+degree-ten contact and effective-client bounds. The second has slack
+in all three. [ClientObstruction177.lean](lean/ClientObstruction177.lean)
+proves that no fitted offer covers this cell and that the cover at 178
+still works. See the [counting proof and data](Refinements.md#effective-clients-at-low-peaks).
+
 ## Intrinsic witness bounds at 177
 
 At translated peak H ≤ 6, [the density proof](lean/LiveDensity.lean)
@@ -300,7 +322,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-372 modules, their kernel replays and 720 axiom reports. The permitted axioms
+378 modules, their kernel replays and 741 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -323,7 +345,7 @@ lake env python3 -B "$extension/verify.py" --deps "$PWD/build" --jobs 2 --replay
 The script builds the AdaptiveClosure core and the eight required cap-20
 modules, then checks the new sources in a fresh build directory. It
 regenerates all certificate files, audits the axiom reports and runs
-`leanchecker -v` on each module with `--replay`, including four additional
+`leanchecker -v` on each module with `--replay`, including seven additional
 Lean134 witness modules. Allow several gigabytes per worker. With the
 matching compiled AdaptiveClosure modules available,
 `--cap19 /path/to/oleans` reuses them.
@@ -331,7 +353,7 @@ matching compiled AdaptiveClosure modules available,
 For arithmetic alone, run `python3 -B verify.py --arithmetic-only` in this
 directory. Run `python3 -B paired177.py` for the 177 grid, direct checks of
 the earlier witness and the two parameter controls. Run
-`python3 -B live177.py` for the live bounds and both replacement profiles.
+`python3 -B live177.py` for the live bounds and all replacement profiles.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import CELL, DEN, HEIGHT, intrinsic_counts, verify
+from live177 import CELL, DEN, HEIGHT, client_counts, intrinsic_counts, verify
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
@@ -42,7 +42,7 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds, intrinsic=False):
+def search(seconds, intrinsic=False, clients=False, seed=False):
     g = PairedDomain(21, 177)
     s, k, peak = CELL
     ci = g.cells.index((s, k))
@@ -61,11 +61,22 @@ def search(seconds, intrinsic=False):
     mat[:, g.index["bare"]] -= loss
     contacts = (8+e)*(roles == 2)-link
     energy = extra+e*(roles == 2)
-    # For the optional intrinsic search require the small-size bounds
-    # outright and seek at least five degree-ten survivors. The proof
-    # and the universal prices only use the two linear inequalities.
-    bounds = [20, 4, 5] if intrinsic else []
-    columns = [energy, link*(extra == 2), (extra == 2).astype(int)] if intrinsic else []
+    bounds, columns = [], []
+    if clients or seed:
+        # Price all three branch-free bounds, with one last vertex per copy.
+        last = e*(roles == 2)
+        tens = (extra == 2).astype(int)+(last == 2).astype(int)
+        bounds = [59, 23, 41]
+        columns = [2*energy+live, link*(extra == 2)+live+4*last,
+                   tens+2*live+3*last-link*(extra == 0)]
+        if seed:
+            # Reproduce the first proposal. Check the tighter bound below.
+            bounds[-1] = 60
+            columns[-1] = tens+3*live+12*last-link*(extra == 0)
+    elif intrinsic:
+        # Proposal filters used for Sharp177 before the client refinement.
+        bounds = [20, 4, 5]
+        columns = [energy, link*(extra == 2), (extra == 2).astype(int)]
     upper = np.column_stack([np.eye(4, dtype=int)[roles], mat[:, use], side, live,
                              contacts, energy, *columns, first]).T
     p = len(parity)
@@ -81,10 +92,14 @@ def search(seconds, intrinsic=False):
     result = [(int(y), ROLES[r], d.tolist(), u.tolist())
               for y, r, d, u in zip(x, roles, data, labels) if y]
     print(verify(result))
-    if intrinsic:
+    if intrinsic or clients or seed:
         degrees, links, report = intrinsic_counts(result)
         assert report[4] >= 60*DEN and report[5] >= 23*DEN
         print("Degree counts", degrees, "contacts", links, "intrinsic report", report)
+    if clients or seed:
+        left, right = client_counts(result)
+        assert left >= right
+        print("Client bound", left, "of", right)
     return result
 
 
@@ -94,9 +109,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
-    parser.add_argument("--intrinsic", action="store_true",
-                        help="seek a profile meeting the density and four-tens conditions")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--clients", action="store_true",
+                      help="include the effective-client bound and both intrinsic bounds")
+    mode.add_argument("--client-seed", action="store_true",
+                      help="repeat the first proposal and test it against the tighter client bound")
+    mode.add_argument("--intrinsic", action="store_true",
+                      help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
-    result = search(args.seconds, args.intrinsic)
+    result = search(args.seconds, args.intrinsic, args.clients, args.client_seed)
     with args.output.open("x") as out:
         json.dump(result, out)

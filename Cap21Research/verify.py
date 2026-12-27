@@ -33,13 +33,14 @@ END = ["Endpoint179", "Minimum21", "SevenLinear178", "SevenPairs178",
 PAIR_CORE = """PairedModel PairedGenerator PairedTerminal Seven177
 LiveModel LiveGenerator LiveTrial LiveTerminal LiveProfiles Live177 PairedRows PairedDual LiveDual
 LiveDensity LiveTens IntrinsicPrices IntrinsicTerminal Intrinsic177
+EffectiveClients LiveClients ClientPrices ClientTerminal Client177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
 BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
-    "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177"]
+    "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177"]
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
@@ -60,10 +61,18 @@ REPORTS = {
     "LiveDensity": {"top", "witness_twenty", "density"},
     "LiveTens": {"four", "contact"},
     "IntrinsicPrices": {"extra_payment", "lift", "sound"},
-    "IntrinsicTerminal": {"links", "cuts_record", "terminal"},
+    "IntrinsicTerminal": {"links", "cuts_record", "strong_record", "terminal"},
     "Intrinsic177": {"rejectsLive177", "sharpWitness177", "sharpData177"},
-    "IntrinsicObstruction177": {"sharpObstruction", "intrinsicObstruction177",
+    "IntrinsicObstruction177": {"sharp_payment", "sharpObstruction", "intrinsicObstruction177",
                                "intrinsicRejects177", "intrinsicNotCovered177", "intrinsicCovered178"},
+    "EffectiveClients": {"client_bound"},
+    "LiveClients": {"witness_clients", "small_clients", "histogram", "clients_cut"},
+    "ClientPrices": {"lift", "sound"},
+    "ClientTerminal": {"client_record", "terminal"},
+    "Client177": {"rejectsSharp177", "clientWitness177", "clientData177",
+                  "slackWitness177", "slackData177"},
+    "ClientObstruction177": {"clientObstruction", "clientObstruction177",
+                             "clientRejects177", "clientNotCovered177", "clientCovered178"},
     "LiveObstruction177": {"liveObstruction177", "liveRejects177", "liveNotCovered177",
                            "liveCovered178"},
     "PairedDual": {"obstruction"},
@@ -244,7 +253,8 @@ def build(out, jobs, deps, cap19, columns, replay):
     os.environ["LEAN_PATH"] = os.pathsep.join(map(str, search))
 
     if replay:
-        for module in ("FourMasks", "FourTens", "SharpDensity", "SmallDensity"):
+        for module in ("FourMasks", "FourTens", "SharpDensity", "SmallDensity",
+                       "Recipients", "ClientFive", "Density"):
             print(replay_module("WitnessOrder." + module).strip(), flush=True)
 
     def one(name):
@@ -266,7 +276,7 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [[m] for m in END]
     groups += [[m] for m in PAIR_CORE]
     groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
-               ["LiveObstruction177"], ["IntrinsicObstruction177"]]
+               ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

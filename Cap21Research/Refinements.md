@@ -934,6 +934,105 @@ guide the choice of profile only. The proof checks the resulting rows
 in the full model with both linear bounds. It makes no claim about the
 minimum possible denominator.
 
+## Effective clients at low peaks
+
+Use N, E and Z as above. Write A₈ and T₁₀ for the numbers of live
+vertices of degrees eight and ten. Write J₈ for the number of
+degree-eight live neighbours of the last vertex z. All degrees and
+contacts refer to the marked graph on the live set just before
+deleting z.
+
+### Counting effective incidences
+
+Work first in a minimal witness Q of maximum degree ten with at most
+107 edges, and fix a degree-eight centre. Let L be its degree-eight
+neighbours, S its effective sources and T all witness tens.
+[EffectiveClients.lean](lean/EffectiveClients.lean) counts incidences
+between L and T. The lemmas
+[`four_sources`](../Cap18Research/Lean134/project/WitnessOrder/FourTens.lean)
+and [`charge_iff`](../Cap18Research/Lean134/project/WitnessOrder/Density.lean)
+give demand at least 4|L| and |S| ≥ 4. The bound
+[`ten_four_clients`](../Cap18Research/Lean134/project/WitnessOrder/ClientFive.lean)
+limits each ten to four clients. For a ten in S the
+[definition of sources](../Cap18Research/Lean134/project/WitnessOrder/Recipients.lean)
+gives at most one neighbour in L. Thus
+
+    4|L| ≤ 4(|T| − |S|) + |S| ≤ 4|T| − 12.
+
+For Sharp177 this would require seven tens where there are only five.
+Equivalently, including the centre, the four sources could serve at
+most eight clients between them and the fifth ten at most four more.
+The five eights would require twenty incidences.
+
+[LiveClients.lean](lean/LiveClients.lean) proves the transfer for any
+such witness through z when H ≤ 6 and Z = 0. Its degree at z must be
+eight. Its neighbours there form a subset of the eight live neighbours,
+so the sets agree. Each live eight in that set has witness degree
+eight. Conversely each witness ten stays a ten by the live degree cap.
+This proves **T₁₀ ≥ J₈ + 3** without assuming equality of the two supports.
+When N ≤ 21 the witness has at most 105 edges by the degree sum.
+
+### Eliminating the size test
+
+At a low peak every live degree is eight, nine or ten, hence
+T₁₀ = E − N + A₈. Also A₈ ≥ J₈ + [Z = 0]. Outside the small case
+N ≤ 21 and Z = 0, it suffices to show
+
+    E + N + [Z = 0] + 3Z ≥ 43.
+
+For N ≤ 25 use E ≥ 20. If Z = 0 then N ≥ 22 in this case, and if Z
+is positive use N ≥ 20. For N = 26 or 27 use E ≥ 18. From N = 28 on,
+2E + N ≥ 60 gives E + N ≥ 44. Combined with the small case this proves
+
+    T₁₀ + 2(N − 20) + 3Z ≥ J₈ + 3.
+
+[ClientPrices.lean](lean/ClientPrices.lean) adds a nonnegative multiplier
+for this bound when H ≤ 6. Each survivor with live flag V, excess e
+and contact j earns 2V + V[e = 2] − j[e = 0]. The last vertex earns
+[Z = 2] + 3Z. The target is 41 because the survivors count N − 1.
+[ClientTerminal.lean](lean/ClientTerminal.lean) sums the rewards on
+the graph record. Setting the multiplier to zero preserves all earlier
+fits, and above H = 6 the original live prices apply.
+
+### Two denominator-four obstructions
+
+At (s, k, m) = (94, 35, −20) all three assignments have N = 20 and
+Z = 0. The table uses numerators throughout. Degree classes are listed
+in the order eight, nine, ten.
+
+| Quantity | Sharp177 | Client177 | Slack177 |
+|---|---:|---:|---:|
+| Degree counts | 20, 40, 20 | 16, 48, 16 | 16, 47, 17 |
+| Contacts at z | 16, 0, 16 | 4, 12, 16 | 4, 11, 17 |
+| Density, target 240 | 240 | 240 | 242 |
+| Degree-ten contact, target 92 | 92 | 92 | 93 |
+| Effective clients, target 164 | 156 | 164 | 165 |
+| Required and available marked edges | 1291, 1291 | 1290, 1290 | 1293, 1294 |
+| Bare crossing | 9 | 2 | 6 |
+| Side comparisons | 110, 446 | 114, 0 | 26, 3608 |
+
+The [kernel checks](lean/Client177.lean) reject Sharp177 and certify
+both replacements against the same strengthened predicate. Client177
+has integral live degree and contact counts after division by four.
+Both replacements split the last vertex equally between two host
+types. Slack177 also has fractional live degree counts.
+[`clientObstruction`](lean/ClientObstruction177.lean) uses any such
+weighted assignment to exclude every fitted offer at the cell,
+including arbitrary survivor costs. The result proves a limitation of
+the checker. Graph realisability and minimum denominator are separate
+questions.
+
+Run `python3 -B live177.py` for the solver-free replay. The optional
+searches use the same shortlist as before. The first command reproduces
+the earlier proposal with coefficients 3 and 12 and tests it against
+the tighter target. The second searches directly with coefficients
+2 and 3. Both check the resulting rows by exact arithmetic.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --client-seed --seconds 300 /tmp/client177.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B search_live177.py --clients --seconds 300 /tmp/slack177.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

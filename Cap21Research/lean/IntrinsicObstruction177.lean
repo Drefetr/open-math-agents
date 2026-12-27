@@ -39,17 +39,25 @@ private theorem final_gain (w : Prices) (L : Profile) (U : Entries) :
   funext y
   split <;> simp [Prices.strong]
 
+theorem sharp_payment {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
+    (h : jointSharp n D L U) (a : Offer) (w : Prices) :
+    D*w.strong.bonus (atOrder n) ≤ tally L U (w.strong.reward a) +
+      ws (withTags L (tags U)) (fun y => if y.role = last then w.strong.final y.e else 0) +
+      (a.crossing:ℤ)*(jointSeven L (tags U)).crossing +
+      (a.b.paid:ℤ)*(jointSeven L (tags U)).slack2 := by
+  rw [gains,final_gain]
+  change D*(w.base.bonus (atOrder n) + w.target) ≤ _
+  linarith only [profile_payment h.1 a w.base,extra_payment h.2 w]
+
 theorem sharpObstruction {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
     (h : jointSharp n D L U) (a : Offer) (w : Prices) (l : Bounds) :
     ¬ Fits (atOrder n) a w 94 35 (-20) l := by
   have low : -20 + 2*(atOrder n).width ≤ 6 := by change (-20:ℤ)+2*13 ≤ 6; decide
   unfold Fits
   rw [Prices.rule,if_pos low]
-  apply obstructionBy h.1
-  rw [gains,final_gain]
-  change D*(w.base.bonus (atOrder n) + w.target) ≤ _
-  linarith only [profile_payment h.1 a w.base,extra_payment h.2 w]
+  exact obstructionBy h.1 a w.strong l (sharp_payment h a w)
 
+#print axioms sharp_payment
 #print axioms sharpObstruction
 end Erdos151.Cap21.Limit.LiveCell
 

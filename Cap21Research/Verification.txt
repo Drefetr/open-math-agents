@@ -1,16 +1,17 @@
-Cap 21, intrinsic live obstruction at 177 and coverage at 178 and 179
+Cap 21, effective-client obstruction at 177 and coverage at 178 and 179
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lean134, AdaptiveClosure and the cap-20 core from dd8cf0dbcdf33ab13e32cfc9303638d144c039ed
 Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-87 handwritten and 285 generated modules
-372 compilations and 372 leanchecker replays passed
-Compiled and replayed 6 new modules and 11 existing modules in the changed dependency chains.
-Also replayed WitnessOrder.FourMasks, FourTens, SharpDensity and SmallDensity outside the cap-21 count.
-Retained 355 unchanged module checks from 53a6235321c65bb888690a369bbf4b9e1cd38e5e.
-720 axiom reports checked, including the obstruction, exact-size endpoint and all support proofs.
+93 handwritten and 285 generated modules
+378 compilations and 378 leanchecker replays passed
+Compiled and replayed 6 new modules and 2 existing modules in the changed dependency chains.
+Also replayed WitnessOrder.FourMasks, FourTens, SharpDensity, SmallDensity, Recipients, ClientFive and Density outside the cap-21 count.
+Retained 370 unchanged module checks from 557b0a1fe2422fe1c16b4e6b65ec8f670d2ac9db.
+Repeated the kernel replays of Endpoint147, Endpoint162, Endpoint179 and Endpoint178.
+741 axiom reports checked, including the obstruction, exact-size endpoint and all support proofs.
 All 259 original cap-20 certificate hashes retained by the shared generator
 Exact price replay at cap 21
 limiting direction 21, 24781120 comparisons
@@ -55,6 +56,8 @@ Pinned 177, width 69, tight losses 64, need final contact 52, available contacts
 Live 177, denominator 4, degrees [8510, 8484], comparisons [0, 4], seven totals (4, 6, 0, 14, 7), loss/gap/live/links/excess/final (6, 2, 76, 32, 64, 0).
 Intrinsic 177, denominator 4, density 208 to 240 of 240, contacts cut 86 to 92 of 92.
 New profile, degrees 8/9/10 [20, 40, 20], final contacts [16, 0, 16], side sums [8494, 8488], comparisons [110, 446].
+Clients 177, denominator 4, previous 156 of 164, new 164 of 164, degrees [16, 48, 16], contacts [4, 12, 16], side sums [8484, 8500], comparisons [114, 0].
+Slack 177, density 242 of 240, contact 93 of 92, clients 165 of 164, degrees [16, 47, 17], contacts [4, 11, 17], side sums [8484, 8532], comparisons [26, 3608].
 Verified all three orders, comparison tables and all generated files.
 
 lean/Comparison21.lean
@@ -1144,6 +1147,7 @@ lean/IntrinsicPrices.lean
 'Erdos151.PriceCheck.Paired.Live.Sharp.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying IntrinsicPrices
 lean/IntrinsicTerminal.lean
+'Erdos151.PriceCheck.Paired.Live.Sharp.strong_record' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Sharp.links' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Sharp.cuts_record' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.PriceCheck.Paired.Live.Sharp.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1153,6 +1157,30 @@ lean/Intrinsic177.lean
 'Erdos151.Cap21.Limit.LiveCell.sharpWitness177' depends on axioms: [propext]
 'Erdos151.Cap21.Limit.LiveCell.sharpData177' depends on axioms: [propext]
 replaying Intrinsic177
+lean/EffectiveClients.lean
+'Erdos151.Adaptive.Intrinsic.client_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EffectiveClients
+lean/LiveClients.lean
+'Erdos151.Adaptive.Intrinsic.witness_clients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Intrinsic.small_clients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Intrinsic.histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Adaptive.Intrinsic.clients_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LiveClients
+lean/ClientPrices.lean
+'Erdos151.PriceCheck.Paired.Live.Client.lift' depends on axioms: [propext, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Client.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClientPrices
+lean/ClientTerminal.lean
+'Erdos151.PriceCheck.Paired.Live.Client.client_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.PriceCheck.Paired.Live.Client.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClientTerminal
+lean/Client177.lean
+'Erdos151.Cap21.Limit.LiveCell.rejectsSharp177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Limit.LiveCell.clientWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.clientData177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.slackWitness177' depends on axioms: [propext]
+'Erdos151.Cap21.Limit.LiveCell.slackData177' depends on axioms: [propext]
+replaying Client177
 lean/PairFit178.lean
 'Erdos151.Cap21.Paired.lineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying PairFit178
@@ -1515,9 +1543,17 @@ lean/LiveObstruction177.lean
 'Erdos151.Cap21.Paired.liveCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying LiveObstruction177
 lean/IntrinsicObstruction177.lean
+'Erdos151.Cap21.Limit.LiveCell.sharp_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Limit.LiveCell.sharpObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Paired.intrinsicObstruction177' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Paired.intrinsicRejects177' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Paired.intrinsicNotCovered177' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Paired.intrinsicCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying IntrinsicObstruction177
+lean/ClientObstruction177.lean
+'Erdos151.Cap21.Limit.LiveCell.clientObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.clientObstruction177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.clientRejects177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.clientNotCovered177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Paired.clientCovered178' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClientObstruction177
