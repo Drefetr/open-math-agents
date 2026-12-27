@@ -12,6 +12,23 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Support counts and the outside cut at 177
+
+At **(94, 35, −20)** the [outside cut](lean/OuterCut.lean) gives
+**8L + 2d + R ≤ F + B + S**. The [checker](lean/ForkPrices.lean)
+prices this bound and distinguishes zero from positive support for
+both broad-only survivors and deletions of excess at least 12.
+
+These tests reject Nested177 and all eight previous corners.
+[Fringe177](lean/ForkSmall177.lean) survives at (3,4) and (4,4) with
+denominator 16, integral live labels, one broad-only survivor and
+no high deletion. [Lean proves](lean/ForkObstruction177.lean) that
+no funded prices close the cell. It gives universal obstructions on
+**203 branches across 111 count pairs**. A separate [integer replay](search_fork177.py)
+excludes sharp profiles on the other 592 pairs, including 414 previously
+excluded. The [derivation and reproduction steps](Refinements.md#support-counts-and-the-outside-cut-at-177)
+give the four branch counts and the scope of each result.
+
 ## Shared extinction layers at 177
 
 [Every cut meeting both sides of a minimal K₄-free witness](lean/EightCut.lean)
@@ -19,7 +36,7 @@ has at least eight edges. Including the triggering deletion in the
 layer gives a [stronger contact bound](lean/SharedLayers.lean).
 On equal counts every intermediate selection has the same triggers.
 
-The new checker at **(94, 35, −20)** combines this bound with the size
+The shared checker at **(94, 35, −20)** combines this bound with the size
 tests and all prior prices. It rejects Layers177 and Delay177 at every
 count pair. The denominator-12 Nested177 assignment passes at (3,3)
 and (4,4). [Lean proves](lean/SharedObstruction177.lean) that no funded
@@ -555,7 +572,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-490 modules, their kernel replays and 1,159 axiom reports. The permitted axioms
+504 modules, their kernel replays and 1,221 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

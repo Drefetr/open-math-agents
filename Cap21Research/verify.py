@@ -52,6 +52,13 @@ PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
 BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
+FORK_GROUPS = [
+    ["OuterCut", "ForkPrices"],
+    ["ForkProfiles", "ForkTrial", "ForkHull"],
+    ["ForkTerminal", "ForkDiagnostics177"],
+    ["ForkDual", "Fork00_177", "Fork01_177", "Fork10_177", "Fork11_177", "ForkSmall177"],
+    ["ForkObstruction177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -59,7 +66,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "FiveDual", "FiveObstruction177", "NineDual", "NineObstruction177",
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
-    "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"]
+    "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [m for group in FORK_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -214,7 +221,7 @@ REPORTS = {
     "SharedTrial": {"intermediate", "shared_record", "funding"},
     "SharedTerminal": {"select", "terminal"},
     "SharedProfiles": {"all"},
-    "SharedHull": {"vertex_max", "fits_vertex"},
+    "SharedHull": {"segment", "affine_old", "affine_new", "vertex_max", "fits_vertex"},
     "SharedDual": {"shared_payment", "sharedPaid", "sharedObstruction"},
     "SharedDiagnostics177": {"triggerData177", "sharedRejected177", "nestedDiagonal177"},
     "SharedCorner": {"all"},
@@ -223,6 +230,25 @@ REPORTS = {
     "SharedObstruction177": {"sharedGrid177", "cornerProfile177", "sharedObstruction177",
                              "sharedRejects177", "sharedCell177", "sharedCheck177",
                              "sharedNotCovered177", "sharedCovered178"},
+    "OuterCut": {"forced_trigger", "outer_step", "outer_ledger", "outer_bounds"},
+    "ForkPrices": {"mem_choices", "pays", "credit", "lift", "inherit_cell", "sound", "checkCell_sound"},
+    "ForkProfiles": {"all"},
+    "ForkTrial": {"count_supports", "fork_record", "funding"},
+    "ForkHull": {"vertex_max", "fits_vertex"},
+    "ForkTerminal": {"select", "terminal"},
+    "ForkDiagnostics177": {"initial_ceiling", "pinnedMass177", "pinnedOutside177", "pinnedRejected177",
+                           "nestedMass177", "nestedRejected177"},
+    "ForkDual": {"fork_payment", "forkPaid", "forkObstruction"},
+    "Fork00_177": {"fork00_1_1", "fork00_14_14"},
+    "Fork01_177": {"fork01_1_1", "fork01_11_11"},
+    "Fork10_177": {"fork10_1_1", "fork10_14_14", "fork10_14_15", "fork10_7_15", "fork10_2_14",
+                   "fork10_1_12"},
+    "Fork11_177": {"fork11_1_1", "fork11_11_11", "fork11_11_12", "fork11_9_12", "fork11_3_11",
+                   "fork11_1_10"},
+    "ForkSmall177": {"fringeData177", "fringe34", "fringe44", "bareForkData177", "bareFork33",
+                     "bareFork44", "bareFork55"},
+    "ForkObstruction177": {"forkGrid177", "forkProfile177", "forkObstruction177", "forkRejects177",
+                           "forkCell177", "forkCheck177", "forkNotCovered177", "forkCovered178"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -395,6 +421,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_exact177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_shared177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_fork177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -479,7 +506,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]]
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

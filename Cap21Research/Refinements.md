@@ -2334,6 +2334,147 @@ OPENBLAS_NUM_THREADS=1 python3 -B search_shared177.py --regenerate new-shared.js
 cmp shared_cuts177.json new-shared.json
 ```
 
+## Support counts and the outside cut at 177
+
+### Keep the trigger outside the layer
+
+Let K be the selected survivors that cease to be live when x is
+deleted. A witness through any vertex of K, supported in the current
+live set, must contain x. Otherwise that witness remains after the
+deletion. [OuterCut](lean/OuterCut.lean) applies `witness_eight` to
+K and its complement, with x on the second side. This works at every
+cap and peak.
+
+Write A for paid contacts to the triggers, B for the remaining
+boundary, I for crossings to later layers and J for crossings to
+future deletions. Let d count the earlier paid contacts to vertices
+that remain live, and let R sum their remaining excess at extinction
+over all selected survivors. For L nonempty layers, initial excess S
+and total lost contacts F, the earlier ledger gives
+
+    8L ≤ A + B + I + J
+    F = A + d + J
+    d + I + R ≤ S.
+
+Thus J cancels and `outer_ledger` gives
+
+    8L + 2d + R ≤ F + B + S.
+
+The outside fee uses just 8L ≤ F + B + S. It requires no overflow
+or missed-contact credit. Dropping R and combining the result with
+F ≤ ML + O(M) + d + δ gives the additional fee
+
+    F ≤ (2M − 8)L + 2O(M) + B + S + 2δ.
+
+Here O(M) sums max(0,8+e−M) over deletions, and 2δ is the original
+slack₂. Each use of the second fee reserves one unit of its price.
+For M ≥ 21 the overflow vanishes at this cell. Lean validates M from
+0 to 21 and proves the tail from a lower bound at 22.
+
+The two counted selections Q and G consist of nonlive initially
+active survivors with q = 8 and g ≤ 8 respectively. The outside fee
+can enlarge either one without decreasing its layer count. An optional
+nonlive row contributes g outside or 2q−g−8 inside. Including it
+exactly when g > q−4 minimises the charge. [ForkTrial](lean/ForkTrial.lean)
+proves both versions and the delayed-contact fee on the same trial.
+The [terminal estimate](lean/ForkTerminal.lean) retains the earlier
+cap and peak hypotheses for the older fees.
+
+### Two integer supports
+
+Let H count G ∖ Q and Z count deletion roots with e ≥ 12, including
+the last deletion. An actual trial chooses one of the four branches
+according to whether each count is zero or positive. On a profile of
+denominator D each numerator must be zero or at least D. At zero a
+negative indicator with target zero removes the forbidden rows from
+profile feasibility. The positive branch pays for a lower target of
+one. [ForkPrices](lean/ForkPrices.lean) admits arbitrary nonnegative
+rates and preserves the scalar and shared checker shortcuts.
+
+[ForkDiagnostics177](lean/ForkDiagnostics177.lean) verifies that
+Nested177 has H = 8/12 and Z = 0. Each old polygon corner has
+0 < 2Z = P₁₁ < 1 in unscaled units. Thus none of these assignments
+can use any support branch, regardless of the layer counts.
+Independently, at their named pairs the plain and enlarged outside
+fees each leave only the old (1,1) corner.
+
+In the sharp profile search the first deletion attains the maximum
+initial score. When Z = 0 its excess is at most 11. Since m+b ≤ 21
+and q ≤ m, the score 3(q−8)+2b−26 at this first row is at most
+q−8 ≤ 11. The lemma `initial_ceiling` justifies using 37 as the
+unshifted ceiling on every initial active row of such a profile.
+This uses the existing first-step requirement. The full search
+does not fix the maximizing row or require that the ceiling is attained.
+
+### The residual cell (94, 35, −20)
+
+[Fringe177 and BareFork177](lean/ForkSmall177.lean) have integral live
+label weights and a single last vertex. They were found by reweighting
+a shortlist with the live labels of Nested177 fixed. The following
+table lists every pair surviving the arithmetic tests on each fixed
+assignment. Lean checks every listed acceptance of a profile.
+
+| Assignment | D | H | Z | Count pairs |
+| --- | ---: | ---: | ---: | --- |
+| Fringe177 | 16 | 1 | 0 | (3,4), (4,4) |
+| BareFork177 | 64 | 0 | 0 | (3,3), (4,4), (5,5) |
+
+Both assignments put exactly one numerator unit on deletions with
+e ≥ 4. Each uses a fractional first deletion. Their support totals
+are integral, but the host rows need not be. They are arithmetic
+obstructions to the price checker. Graph existence at 177 remains open.
+
+The [dual proof](lean/ForkDual.lean) handles arbitrary price lists,
+both sharpness choices and all natural thresholds. In each fixed
+support branch with positive counts, the combined target is affine
+in the two counts. [ForkHull](lean/ForkHull.lean) moves a putative
+fit to a vertex of that branch while keeping every column bound.
+The vertex assignments are kernel-checked in four files.
+
+| H | Z | Vertices | Support tests alone | With outside and delayed fees |
+| --- | --- | --- | ---: | ---: |
+| 0 | 0 | [ (1,1), (14,14) ](lean/Fork00_177.lean) | 27 | 14 |
+| 0 | ≥ 1 | [ (1,1), (11,11) ](lean/Fork01_177.lean) | 21 | 11 |
+| ≥ 1 | 0 | [ (1,1), (14,14), (14,15), (7,15), (2,14), (1,12) ](lean/Fork10_177.lean) | 235 | 111 |
+| ≥ 1 | ≥ 1 | [ (1,1), (11,11), (11,12), (9,12), (3,11), (1,10) ](lean/Fork11_177.lean) | 126 | 67 |
+| **Distinct pairs** | | | **236** | **111** |
+
+[ForkObstruction177](lean/ForkObstruction177.lean) proves that all
+203 final branches obstruct every funded fit. The single Fringe177
+assignment at (3,4) suffices for `forkCell177`, `forkCheck177` and
+`forkNotCovered177`. The last of these concerns the extended checker.
+The formal graph result remains `safe22` for n ≥ 178.
+
+### Full-domain replay
+
+[search_fork177.py](search_fork177.py) reuses the 414 exclusions and
+tests all four choices on the remaining 289 count pairs. It checks
+247,379 columns with the previous degree-pair reduction. The first
+pass adds the H, Z and ceiling rows. The second inserts the plain and
+enlarged outside rows and 22 delayed rows per selector immediately
+before those three rows. The [archive](fork_cuts177.json) contains
+14 multiplier lists for the first pass and 23 for the second. Integer
+replay checks all signs, overflow bounds and strict gaps across the
+full domain. It independently reconstructs and checks each positive
+assignment by integer scaling within its own branch. This restores
+the separate side checks, parity and first-step presence.
+
+The two passes leave 409 and 203 of the 1,156 branches respectively.
+The second excludes 953 branches, removing 178 more count pairs
+entirely. The 592 excluded pairs concern the sharp profile model.
+These exclusions use separate exact arithmetic and do not certify
+coverage in Lean.
+
+The default replay reads the small witnesses and the final vertices
+from Lean. Optional regeneration uses SciPy and SymPy, reproduces
+the two searches and compares the final vertex weights to Lean.
+
+```sh
+python3 -B search_fork177.py
+OPENBLAS_NUM_THREADS=1 python3 -B search_fork177.py --regenerate new-forks.json
+cmp fork_cuts177.json new-forks.json
+```
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the

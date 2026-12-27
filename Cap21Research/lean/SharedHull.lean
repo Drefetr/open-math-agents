@@ -16,7 +16,7 @@ def region (b : Branch) : Bool :=
   decide (0 < i ∧ i ≤ j ∧ j ≤ 28 ∧ j ≤ 2*i+14 ∧ j ≤ i+16 ∧
     2*j ≤ i+35 ∧ 7*j ≤ 3*i+129 ∧ 3*j ≤ i+61)
 
-private theorem segment {i j a b c d u v : ℤ}
+theorem segment {i j a b c d u v : ℤ}
     (pos : 0 ≤ v) (left : a ≤ i) (right : i ≤ c) (sep : a < c)
     (top : (c-a)*j ≤ (c-i)*b + (i-a)*d) :
     u*i+v*j ≤ u*a+v*b ∨ u*i+v*j ≤ u*c+v*d := by
@@ -64,7 +64,7 @@ theorem vertex_max {z : Branch} (ok : region z) (u v : ℤ) :
       dsimp only
       linear_combination hj + h
 
-private theorem affine_old (cs : List Layers.Fee) :
+theorem affine_old (cs : List Layers.Fee) :
     ∃ u v : ℤ, ∀ b : Branch, Layers.targets b cs = u*b.light + v*b.broad := by
   induction cs with
   | nil => exact ⟨0,0,by simp [Layers.targets]⟩
@@ -76,7 +76,7 @@ private theorem affine_old (cs : List Layers.Fee) :
     rw [h]
     cases c.wide <;> simp <;> ring
 
-private theorem affine_new (cs : List Fee) :
+theorem affine_new (cs : List Fee) :
     ∃ u v : ℤ, ∀ b : Branch, targets b cs = u*b.light + v*b.broad := by
   induction cs with
   | nil => exact ⟨0,0,by simp [targets]⟩
@@ -119,6 +119,9 @@ theorem fits_vertex {b : Branch} {p : Model} {a : Offer} {w : Prices} {s k : ℕ
     rw [old,old,new,new]
     linear_combination le
 
+#print axioms segment
+#print axioms affine_old
+#print axioms affine_new
 #print axioms vertex_max
 #print axioms fits_vertex
 end Erdos151.PriceCheck.Paired.Live.Shared
