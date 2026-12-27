@@ -135,6 +135,12 @@ MAXIMUM_GROUPS = [
     [f"SpectrumZero{k:02d}" for k in range(1, 10)],
     ["SpectrumEnds"], ["Spectrum177"],
 ]
+Z_GROUPS = [
+    ["ZProfile177", "ZPrices"],
+    ["ZInterval177", "ZGrid177", "ZTrial", "ZDual", "ZGenerator"],
+    [f"ZBlock{k:02d}_177" for k in range(1, 32)],
+    ["ZEnds177"], ["Z177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -143,7 +149,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -577,6 +583,19 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Z177": {"zEnds177", "zWitness177", "zConcentration177", "zMinimum177", "zSpectrum177", "zTable177",
+             "zObstruction177", "zCell177", "zCheck177", "zNotCovered177", "zCovered178"},
+    "ZDual": {"zPaid", "zFunding", "zObstruction"},
+    "ZEnds177": {"allHigh"},
+    "ZGenerator": {"mem_amounts", "sound", "checkCell_sound"},
+    "ZGrid177": {"zGrid177"},
+    "ZInterval177": {"support", "valid", "unique", "concentrated", "add", "common", "zero"},
+    "ZPrices": {"least_valid", "lift", "inherit_cell"},
+    "ZProfile177": {"one"},
+    "ZTrial": {"number_eq", "number_valid", "terminal", "select_graph"},
+    **{f"ZBlock{k:02d}_177": {f"z{side}{i}" for side in ("Top", "Zero")
+                               for i in (list(range(10, 20)) + list(range(69, 120)))[2*k-2:2*k]}
+       for k in range(1, 32)},
     "Spectrum177": {"spectrum177", "spectrumClassification177", "spectrumEnds177", "spectrumObstruction177",
                     "spectrumTable177", "spectrumWitness177"},
     "SpectrumAttach": {"attached_append", "local_join", "tag_totals", "tally_join"},
@@ -585,7 +604,7 @@ REPORTS = {
     "SpectrumFixed": {"fixed", "forget"},
     "SpectrumGrid": {"spectrumGrid177", "spectrumLookup177", "spectrumSize177"},
     "SpectrumHosts": {"feasible_join", "first_append", "joint_join"},
-    "SpectrumInterval": {"add", "between", "common", "scale"},
+    "SpectrumInterval": {"add", "between", "common", "interpolate", "scale"},
     "SpectrumLive": {"crossing_sum", "live_join", "seven_join", "slack_sum"},
     "SpectrumZero01": {"zero1", "zero2", "zero5"},
     "SpectrumZero02": {"zero10", "zero11", "zero18"},
@@ -796,6 +815,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_positive177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_maximum177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_spectrum177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_z177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -885,7 +905,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

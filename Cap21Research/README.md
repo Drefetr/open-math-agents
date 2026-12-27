@@ -12,6 +12,21 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Integral high-excess deletion counts at 177
+
+Requiring an integer count Z of deletions with excess at least 12
+**retains all 2,271 branch/X pairs** at (94, 35, −20). Both incidence
+modes give the same result. The minimum is zero on 1,100 pairs and one
+on 1,171. The [full table](z177.csv) gives a certificate reference for
+each pair, and [Z177.lean](lean/Z177.lean) proves the classification
+over arbitrary denominators and host weights.
+
+The positive branches all admit a witness with the entire high unit
+at the first deletion type, which has excess 13 and bare degree zero.
+The [proof and replay](Refinements.md#integral-high-excess-deletion-counts-at-177)
+also explain why a signed price on Z cannot close the cell. The result
+concerns the arithmetic checker. No graph at order 177 is constructed.
+
 ## Exact integral bare crossing counts at 177
 
 At **(94, 35, −20)** every retained branch admits exactly the integers
@@ -693,7 +708,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-909 modules, their kernel replays and 2,176 axiom reports. The permitted axioms
+949 modules, their kernel replays and 2,333 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -735,6 +750,7 @@ Run `python3 -B search_exact177.py` for the coupled count grid and
 Run `python3 -B link177.py` for the independent census of links.
 Run `python3 -B search_maximum177.py` for the exact maxima replay.
 Run `python3 -B search_spectrum177.py` for every intermediate assignment.
+Run `python3 -B search_z177.py` for the integral Z witnesses and their first deletion types.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

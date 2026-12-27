@@ -3278,6 +3278,79 @@ both formulas for X, replay all 2,271 assignments with integer arithmetic
 and compare the resulting intervals to the CSV. The denominators describe
 weighted profiles. These assignments do not establish graph realisability.
 
+## Integral high-excess deletion counts at 177
+
+Fix support 94, deletion index 35 and peak −20. Let Z count **all**
+deletions of excess at least 12, including the last. The two support
+bits specify whether the broad-only survivor count H and Z are positive.
+The [CSV](z177.csv) records one row per branch/X pair. Its denominator
+column contains large exact integers and should be imported as text.
+
+| H | High flag | Branches | Branch/X pairs | Minimum Z | Excluded by integrality |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0 | off | 10 | 238 | 0 | 0 |
+| 0 | on | 10 | 249 | 1 | 0 |
+| positive | off | 51 | 862 | 0 | 0 |
+| positive | on | 51 | 922 | 1 | 0 |
+
+### What changed in the witnesses
+
+The old assignments for the 61 branches with the flag off already
+had Z = 0. In all 61 branches with the flag on, both old endpoint
+assignments had 1 < Z < 2. Every intermediate mixture also lay strictly
+between these integers. Requiring integrality discards those particular
+assignments on 1,171 pairs.
+
+The search reweighted the hosts with Z = 1 imposed as an equality.
+It succeeded at both X = 0 and the old maximum on every positive-flag
+branch, keeping the old maximum's H, degree-eight count A and first host.
+[ZEnds177](lean/ZEnds177.lean) combines these 122 replacement certificates.
+The 31 ZBlock modules use the existing finite threshold tests and
+`decide +kernel`. All local and global tests are on the same tagged rows.
+
+[ZProfile177](lean/ZProfile177.lean) adds the exact equality
+`highMass L = D * Z` to `jointBare`. [ZInterval177](lean/ZInterval177.lean)
+derives the support and the bound Z ≤ 36 directly from this definition.
+The equality is additive on profiles with fixed Z. Consequently the
+[interpolation theorem](lean/SpectrumInterval.lean) preserves it, including
+at the endpoints. The common denominator in the CSV works for every X
+in that branch. As before, the old upper bounds apply by forgetting the
+additional equality. This implication allows arbitrary host weights,
+first host, denominator, H, A and integral Z.
+
+### Scope of the Lean results
+
+* [zSpectrum177](lean/Z177.lean) gives the exact interval on each retained
+  branch in either incidence mode. `zTable177` identifies its membership
+  with the previously verified duplicate-free enumeration.
+  [zGrid177](lean/ZGrid177.lean) counts the two groups.
+* `zMinimum177` gives the least feasible Z at every listed X. The result
+  does not classify larger feasible values of Z.
+* `zConcentration177` gives witnesses in which any high row must be a
+  preliminary deletion matching the designated first host. When the flag
+  is on this host has q = 21, bare degree zero and excess 13. The required
+  first unit exhausts the entire high mass. This leaves no excess-12 row.
+  The concentration conclusion uses this choice of first host.
+* [ZPrices](lean/ZPrices.lean) adds an independent signed rate on the
+  high-deletion indicator, charged to each deletion and balanced by the
+  same rate times Z in the target. [ZTrial](lean/ZTrial.lean) identifies
+  Z with the cardinality of the corresponding filter of the deleted set
+  and proves the selection and terminal accounting on a graph trial.
+  [ZGenerator](lean/ZGenerator.lean) enumerates compatible counts and
+  inherits the previous checker when it succeeds.
+* [ZDual](lean/ZDual.lean) proves exact cancellation on a weighted
+  assignment. `zObstruction177` therefore excludes every fitted price
+  at the exhibited counts, even with a separate choice for each X.
+  `zCheck177` proves the new checker fails on this cell for any lists
+  of directions. `zCovered178` preserves the earlier coverage at 178.
+
+Run `python3 -B search_z177.py` in Cap21Research. The [replay](search_z177.py)
+reads the Lean data, checks the fractional values in the old witnesses,
+reconstructs the 31 new modules and verifies every integer mixture and
+the CSV. It uses no solver. The full-domain upper bounds remain those
+verified by `search_maximum177.py`. These are weighted profiles and do
+not settle whether all K₄-free graphs at order 177 have a safe 22-set.
+
 ## Repeating the tests
 
 Run `python3 -B check_profiles.py` here for a solver-free replay of the
