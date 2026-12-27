@@ -9,15 +9,21 @@ open Erdos151.PriceCheck.Paired (Offer)
 open Erdos151.PriceCheck.Paired.Live.Incidence
 open Erdos151.Cap19 (Bounds)
 
+theorem incidence_payment {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
+    (a : Offer) (w : Prices) (h : jointIncidence n D L U w.sharp) :
+    profilePaid n D L U a w.strong :=
+  extend_profile (Erdos151.PriceCheck.Paired.Live.Incidence.cut w.sharp) w.rate
+    (r:=w.base.strong) (link_payment h.1 a w.base) h.2
+
+#print axioms incidence_payment
+
 theorem incidenceObstruction {n : ℕ} {D : ℤ} {L : Profile} {U : Entries}
     (a : Offer) (w : Prices) (h : jointIncidence n D L U w.sharp) (l : Bounds) :
     ¬ Fits (atOrder n) a w 94 35 (-20) l := by
   have low : -20 + 2*(atOrder n).width ≤ 6 := by change (-20:ℤ)+2*13 ≤ 6; decide
   unfold Fits
   rw [Prices.rule,if_pos low]
-  have pay : profilePaid n D L U a w.strong :=
-    extend_profile (Erdos151.PriceCheck.Paired.Live.Incidence.cut w.sharp) w.rate
-      (r:=w.base.strong) (link_payment h.1 a w.base) h.2
+  have pay := incidence_payment a w h
   exact obstructionBy h.1.1.1.1 a w.strong l pay
 
 #print axioms incidenceObstruction

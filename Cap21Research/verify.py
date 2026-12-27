@@ -36,6 +36,7 @@ LiveDensity LiveTens IntrinsicPrices IntrinsicTerminal Intrinsic177
 EffectiveClients LiveClients ClientPrices ClientTerminal Client177
 LinkCensus FourTenLink LiveLink LinkPrices LinkTerminal Link177
 NineTens TenIncidence LiveIncidence EightPair SharpIncidence IncidencePrices IncidenceTerminal Incidence177
+TenLights LightDensity ExcessPrices ExcessTerminal Excess177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -43,7 +44,7 @@ BANDS = [f"Band178_{i}" for i in range(20)]
 PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
-    "LinkObstruction177", "IncidenceObstruction177"]
+    "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -98,8 +99,19 @@ REPORTS = {
                      "rejectsIncidence177", "incidenceSlackWitness177", "incidenceSlackData177",
                      "incidenceSixWitness177", "incidenceSixData177", "incidenceIntegralLive177",
                      "incidenceBoth177"},
-    "IncidenceObstruction177": {"incidenceObstruction", "incidenceObstruction177",
+    "IncidenceObstruction177": {"incidence_payment", "incidenceObstruction", "incidenceObstruction177",
                                 "incidenceRejects177", "incidenceNotCovered177", "incidenceCovered178"},
+    "TenLights": {"ten_retained", "ten_three_lights"},
+    "LightDensity": {"light_capacity", "light_excess", "twenty_excess", "excess_cut"},
+    "ExcessPrices": {"lift", "sound"},
+    "ExcessTerminal": {"excess_record", "strong_record", "terminal"},
+    "Excess177": {"rejectsIncidences177", "excessBoth177"} | {
+        f"excess{variant}{check}177" for variant in ("", "Six", "Slack", "Next", "High")
+        for check in ("Witness", "Data", "IntegralLive")
+    },
+    "ExcessObstruction177": {"excess_payment", "excessObstruction", "excessObstruction177",
+                             "excessRejects177", "excessNotCovered177", "excessCovered178"},
+    "ExcessBarrier177": {"highCoordinates177", "payLines177", "excessBarrier177"},
     "LiveObstruction177": {"liveObstruction177", "liveRejects177", "liveNotCovered177",
                            "liveCovered178"},
     "PairedDual": {"obstruction"},
@@ -301,7 +313,8 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     if replay:
         for module in ("FourMasks", "FourTens", "SharpDensity", "SmallDensity",
-                       "Recipients", "ClientFive", "Density", "Local", "Drop", "Survival", "Response"):
+                       "Recipients", "ClientFive", "Density", "Local", "Drop", "Survival", "Response",
+                       "Payers", "Bridge"):
             print(replay_module("WitnessOrder." + module).strip(), flush=True)
 
     (out / "NineTens.lean").write_text(nine_tens_source())
@@ -328,7 +341,7 @@ def build(out, jobs, deps, cap19, columns, replay):
     groups += [[m] for m in PAIR_CORE]
     groups += [["Tables178"], BATCHES + BANDS, ["Certified178"], ["All178"], ["Endpoint178", "Obstruction177"],
                ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"],
-               ["LinkObstruction177"], ["IncidenceObstruction177"]]
+               ["LinkObstruction177"], ["IncidenceObstruction177"], ["ExcessObstruction177"], ["ExcessBarrier177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

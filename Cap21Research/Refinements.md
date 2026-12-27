@@ -1233,6 +1233,105 @@ python3 -B search_live177.py --incidence-sharp --seconds 400 /tmp/incidence-shar
 python3 -B search_live177.py --incidence-fixed --seconds 400 /tmp/incidence-six177.json
 ```
 
+## The excess floor at twenty live vertices
+
+### Why a ten can serve at most three eights
+
+In a K₄-free minimal witness with at most 93 edges, suppose a ten has
+four light neighbours, meaning four vertices of degree eight. If a
+prescription response loses the ten, `Response.no_light` also loses
+those four. Their link is triangle-free. Applying `Order27.link_bound`
+to the four chosen vertices bounds their internal degree sum by eight.
+Thus `bill_of_missing` requires at least
+
+    120 + 2·10 + 14·4 − 8 = 188
+
+in twice-edge units. Only 186 are available. Every response retains
+the centre. Now `ten_light` makes all the lights in its link independent.
+Each remaining position sees at most one light by `Kept.light_bound`
+and `Kept.space`. Every light needs at least two neighbours in the link
+by `two_link`. Hence 2L ≤ 10 − L for L lights, contradicting L ≥ 4.
+[TenLights.lean](lean/TenLights.lean) proves this for any finite order
+given the responses.
+
+### From the minimal witness to a price
+
+Assume maximum degree ten. For t supported vertices write X for witness
+excess, A for the number of eights and T for the number of tens.
+[`light_capacity`](lean/LightDensity.lean) uses `responds67` and
+`four_tens` to obtain 4A ≤ 3T. The degree identity X + A = t + T
+therefore gives T ≤ 4(X − t). If t ≥ 20 and X ≤ 21, then T ≤ 4 and
+X + 12T ≤ 69. The [previous incidence proof](lean/TenIncidence.lean)
+requires at least 80, using `nine_tens`. This proves X ≥ 22 in the
+93-edge range.
+
+At H ≤ 6 the minimal witness through the last live vertex has maximum
+degree at most ten. Its support is contained in the live set and its
+excess is at most E. If N = 20 and E ≤ 21, it has exactly 20 supported
+vertices and at most 90 edges, so the preceding contradiction applies.
+For N ≥ 21, [the existing density floors](lean/LiveDensity.lean) give
+the remaining cases of E + 2(N − 20) ≥ 22.
+
+The price pays `extra + 2V` per survivor and `Z` for the last vertex,
+where V is the indicator of live membership and Z is the last excess.
+There are N − 1 live survivors, giving a target of 60. The
+[graph proof](lean/ExcessTerminal.lean) sums these terms on the same
+labels as the earlier prices. Setting the new rate to zero preserves
+every earlier fit.
+
+### What remains at (94, 35, −20)
+
+[Excess177.lean](lean/Excess177.lean) checks the two rejections and
+five replacements. N and E below are in ordinary units. Degree counts
+and final contacts are ordered by degree 8, 9, 10. The last column
+uses numerator units at denominator four, so the threshold is **240**.
+
+| Assignment | N | E | Degree counts | Last contacts | Score |
+| --- | ---: | ---: | --- | --- | ---: |
+| IncidenceSix177 | 20 | 20 | (6, 8, 6) | (2, 1, 5) | 232 |
+| IncidenceSlack177 | 20¼ | 20 | (5½, 9½, 5¼) | (2¼, ½, 5¼) | 234 |
+| Excess177 | 20 | 22 | (3, 12, 5) | (2, 2, 4) | 240 |
+| ExcessSix177 | 20 | 22 | (4, 10, 6) | (1, 2, 5) | 240 |
+| ExcessSlack177 | 20 | 24 | (2, 12, 6) | (1, 2, 5) | 248 |
+| ExcessNext177 | 21 | 20 | (7, 8, 6) | (1, 2, 5) | 240 |
+| ExcessHigh177 | 20 | 30 | (1, 8, 11) | (0, 2, 6) | 272 |
+
+The five replacements each have integral weights on all live labels
+and a single last host. Other weights include fractions. The first
+assignment also meets the earlier sharp incidence inequality exactly.
+The 21-vertex assignment shows that the weighted checker can meet the
+new price with E = 20. These are arithmetic assignments. The order-177
+graph question and the minimum denominator remain open.
+
+[ExcessObstruction177.lean](lean/ExcessObstruction177.lean) proves the
+obstruction for arbitrary fitted offers, independently of the search
+shortlist, and lifts the order-178 cover. The assignment ExcessHigh177
+gives a further limitation. Consider an extra price for
+
+    aE + b(N − 20) ≥ c.
+
+With signed integer coefficients the target is c + 19b and the
+assignment pays 120a + 76b in numerator units. This covers the target
+exactly when c ≤ 30a. [ExcessBarrier177.lean](lean/ExcessBarrier177.lean)
+iterates the payment proof for any finite list of such lines, each
+with an arbitrary nonnegative integer rate. Any refinement using only
+these linear prices must exclude (20, 30) to close the cell. The proof
+does not assume that a proposed line holds on graphs.
+
+Run `python3 -B live177.py` for the solver-free replay. To repeat the
+optional searches with SciPy and HiGHS, use fresh output paths.
+The first search leaves the live histogram free. The four fixed
+patterns require integral live multiplicities and a single last host.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_live177.py --excess --seconds 400 /tmp/excess177.json
+for pattern in six slack next high
+do
+  python3 -B search_live177.py --excess-fixed "$pattern" --seconds 400 "/tmp/excess-$pattern.json"
+done
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

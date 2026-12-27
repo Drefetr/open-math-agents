@@ -197,6 +197,47 @@ def incidences():
               f"side sums {data[0]}, comparisons {data[1]}.")
 
 
+def excess_score(rows):
+    _, _, (n, energy, *_) = intrinsic_counts(rows)
+    return energy+2*(n-DEN)
+
+
+def excess_profiles():
+    old = [excess_score(archived("Incidence177", name))
+           for name in ("IncidenceSix177", "IncidenceSlack177")]
+    assert old == [232, 234] and max(old) < 60*DEN
+    print(f"Excess 177, previous scores {old}, target {60*DEN}.")
+    for name, data, deg, adj, totals, client, link, incidence, score in [
+        ("Excess177", ([8486, 8498], [86, 104], (4, 0, 0, 2, 2), (1296, 1298),
+         (0, 2, 76, 32, 88, 0)), [12, 48, 20], [8, 8, 16],
+         (80, 88, 0, 16, 256, 92), 164, 260, 1544, 240),
+        ("ExcessSix177", ([8514, 8488], [110, 72], (0, 6, 0, 10, 6), (1302, 1302),
+         (6, 0, 76, 32, 88, 0)), [16, 40, 24], [4, 8, 20],
+         (80, 88, 0, 20, 256, 96), 172, 272, 1592, 240),
+        ("ExcessSlack177", ([8496, 8496], [62, 94], (2, 10, 0, 20, 10), (1291, 1292),
+         (10, 0, 76, 32, 96, 0)), [8, 48, 24], [4, 8, 20],
+         (80, 96, 0, 20, 272, 96), 172, 272, 1600, 248),
+        ("ExcessNext177", ([8488, 8500], [150, 6], (0, 10, 0, 12, 6), (1289, 1289),
+         (10, 0, 80, 32, 80, 0)), [28, 32, 24], [4, 8, 20],
+         (84, 80, 0, 20, 244, 100), 180, 284, 1648, 240),
+        ("ExcessHigh177", ([8488, 8506], [86, 40], (0, 8, 0, 14, 8), (1285, 1285),
+         (8, 0, 76, 32, 120, 0)), [4, 32, 44], [0, 8, 24],
+         (80, 120, 0, 24, 320, 100), 196, 316, 1864, 272),
+    ]:
+        rows = archived("Excess177", name)
+        assert verify(rows) == data
+        assert intrinsic_counts(rows) == (deg, adj, totals)
+        assert totals[4] >= 60*DEN and totals[5] >= 23*DEN
+        assert client_counts(rows) == (client, 41*DEN) and client >= 41*DEN
+        assert link_score(rows) == link >= 65*DEN
+        assert incidence_score(rows) == incidence >= 386*DEN
+        assert excess_score(rows) == score >= 60*DEN
+        assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+        assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+        print(f"{name}, score {score}, degrees {deg}, contacts {adj}, "
+              f"side sums {data[0]}, comparisons {data[1]}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -228,3 +269,4 @@ if __name__ == "__main__":
     clients()
     links()
     incidences()
+    excess_profiles()

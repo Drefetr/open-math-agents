@@ -9,11 +9,20 @@ from pathlib import Path
 
 import numpy as np
 
-from live177 import CELL, DEN, HEIGHT, client_counts, incidence_score, intrinsic_counts, link_score, verify
+from live177 import (CELL, DEN, HEIGHT, client_counts, excess_score, incidence_score,
+                     intrinsic_counts, link_score, verify)
 from paired_search import ROLES, SIGNED, integer_solution
 from search177 import PairedDomain, shortlist
 
 SCORE = 6
+
+# Optional proposals (survivors, excess, tens, contacts to tens, contacts to eights).
+EXCESS_PATTERNS = {
+    "six": [19, 22, 6, 5, 1],
+    "slack": [19, 24, 6, 5, 1],
+    "next": [20, 20, 6, 5, 1],
+    "high": [19, 30, 11, 6, 0],
+}
 
 
 def candidates(g):
@@ -42,7 +51,12 @@ def candidates(g):
     return mat[rows], data[rows], roles[rows], loss[i], live, link, extra
 
 
-def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False, incidence=0):
+def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
+           incidence=0, excess=False, pattern=None):
+    if excess or pattern:
+        excess = True
+        incidence = 386
+        fixed = pattern is not None
     link_cut = link_cut or fixed or incidence > 0
     g = PairedDomain(21, 177)
     s, k, peak = CELL
@@ -76,9 +90,15 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         if incidence:
             bounds.append(incidence)
             columns.append(energy+12*tens+16*live)
+        if excess:
+            bounds.append(60)
+            columns.append(energy+2*live)
         if fixed:
             # Proposal only. Fix the live histogram and last contacts.
-            bounds += [19, 20, 6, 5, 2] if incidence else [19, 20, 4, 4, 0]
+            if pattern:
+                bounds += EXCESS_PATTERNS[pattern]
+            else:
+                bounds += [19, 20, 6, 5, 2] if incidence else [19, 20, 4, 4, 0]
             columns += [live, energy, tens, link*(extra == 2), link*(extra == 0)]
         if seed:
             # Reproduce the first proposal. Check the tighter bound below.
@@ -129,6 +149,10 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         score = incidence_score(result)
         assert score >= incidence*DEN
         print("Incidence bound", score, "of", incidence*DEN)
+    if excess:
+        score = excess_score(result)
+        assert score >= 60*DEN
+        print("Excess bound", score, "of", 60*DEN)
     return result
 
 
@@ -139,6 +163,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--excess", action="store_true", help="add target 60 to all earlier bounds")
+    mode.add_argument("--excess-fixed", choices=EXCESS_PATTERNS,
+                      help="also require a fixed live pattern with integral label weights")
     mode.add_argument("--incidence", action="store_true", help="include the target-384 incidence bound")
     mode.add_argument("--incidence-sharp", action="store_true", help="raise the incidence target to 386")
     mode.add_argument("--incidence-fixed", action="store_true",
@@ -156,6 +183,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     target = 386 if args.incidence_sharp or args.incidence_fixed else 384 if args.incidence else 0
     result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link,
-                    args.link_fixed or args.incidence_fixed, target)
+                    args.link_fixed or args.incidence_fixed, target, args.excess, args.excess_fixed)
     with args.output.open("x") as out:
         json.dump(result, out)

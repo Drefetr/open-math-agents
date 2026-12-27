@@ -12,6 +12,32 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## A higher excess floor at 177
+
+For translated peak H ≤ 6, let N be the number of live vertices just
+before the last deletion, including the last vertex, and E their total
+excess over eight. [LightDensity.lean](lean/LightDensity.lean) proves
+
+    E + 2(N − 20) ≥ 22.
+
+In particular, N = 20 forces E ≥ 22. Under the 93-edge bound a ten
+has [at most three degree-eight neighbours](lean/TenLights.lean).
+Counting incidences from the eights and using the earlier bound
+from the nines rules out a 20-vertex witness with excess 20.
+
+The [generator](lean/ExcessPrices.lean) and [terminal graph proof](lean/ExcessTerminal.lean)
+use target 60. At **(94, 35, −20)**, IncidenceSix177 and IncidenceSlack177
+score 232 and 234 against 240 in numerator units. [Five replacement
+profiles](lean/Excess177.lean) pass, all with integral live label
+multiplicities and fractional weights elsewhere.
+
+[ExcessObstruction177.lean](lean/ExcessObstruction177.lean) rules out
+every fitted offer at 177 and carries forward the cover at 178.
+[`excessBarrier177`](lean/ExcessBarrier177.lean) extends the obstruction
+to any finite list of extra linear prices in N and E whose inequalities
+hold at **(N, E) = (20, 30)**. See the
+[proof and arithmetic checks](Refinements.md#the-excess-floor-at-twenty-live-vertices).
+
 ## Incidences into the tens at 177
 
 For H ≤ 6, let N count all live vertices just before the last deletion,
@@ -374,7 +400,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-394 modules, their kernel replays and 803 axiom reports. The permitted axioms
+401 modules, their kernel replays and 841 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -397,7 +423,7 @@ lake env python3 -B "$extension/verify.py" --deps "$PWD/build" --jobs 2 --replay
 The script builds the AdaptiveClosure core and the eight required cap-20
 modules, then checks the new sources in a fresh build directory. It
 regenerates all certificate files, audits the axiom reports and runs
-`leanchecker -v` on each module with `--replay`, including eleven additional
+`leanchecker -v` on each module with `--replay`, including thirteen additional
 Lean134 witness modules. The build stages `NineTens.lean` in the temporary
 directory from [Nine.lean](../WitnessOrder/Nine.lean) through `nine_loss`
 and [TightCuts.lean](../WitnessOrder/TightCuts.lean) from `fine_cut` onward.
