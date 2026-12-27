@@ -3050,8 +3050,173 @@ To regenerate the positive assignments with SciPy, supply
 `--regenerate /tmp/positive177` with a fresh output path. The search
 first tries to reuse the old blocks, then revisits uncovered points
 individually. The exclusion proof is independent of these search
-choices. This classifies existence of a positive integer X. The set
-of all larger feasible X values remains open.
+choices. This classifies existence of a positive integer X. The next
+section determines the largest feasible X in each retained branch.
+
+## Maximum integral bare crossings at 177
+
+Fix support 94, deletion index 35 and peak −20. In the table, the first
+bit is 1 when the broad-only count H is positive. The second bit is 1
+when the count Z of deletions of excess at least 12 is positive.
+Rows give the two nested layer counts. **Zero** means a retained branch
+that forces X = 0. A dash means the branch lies outside the 122 retained
+by the preceding tests.
+
+| Light | Broad | 00 | 01 | 10 | 11 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 25 | 29 | 23 | 27 |
+| 1 | 2 | — | — | 22 | 27 |
+| 1 | 3 | — | — | 21 | 25 |
+| 1 | 4 | — | — | 18 | 22 |
+| 1 | 5 | — | — | 14 | 19 |
+| 1 | 6 | — | — | 10 | 16 |
+| 1 | 7 | — | — | 6 | 12 |
+| 1 | 8 | — | — | 0 | 7 |
+| 1 | 9 | — | — | — | 1 |
+| 2 | 2 | 34 | 35 | 32 | 33 |
+| 2 | 3 | — | — | 31 | 31 |
+| 2 | 4 | — | — | 29 | 28 |
+| 2 | 5 | — | — | 25 | 25 |
+| 2 | 6 | — | — | 21 | 20 |
+| 2 | 7 | — | — | 16 | 16 |
+| 2 | 8 | — | — | 10 | 11 |
+| 2 | 9 | — | — | 4 | 5 |
+| 3 | 3 | 33 | 33 | 31 | 31 |
+| 3 | 4 | — | — | 30 | 30 |
+| 3 | 5 | — | — | 27 | 26 |
+| 3 | 6 | — | — | 22 | 22 |
+| 3 | 7 | — | — | 17 | 18 |
+| 3 | 8 | — | — | 12 | 13 |
+| 3 | 9 | — | — | 6 | 6 |
+| 4 | 4 | 32 | 32 | 30 | 30 |
+| 4 | 5 | — | — | 28 | 28 |
+| 4 | 6 | — | — | 23 | 24 |
+| 4 | 7 | — | — | 18 | 19 |
+| 4 | 8 | — | — | 13 | 14 |
+| 4 | 9 | — | — | 7 | 8 |
+| 4 | 10 | — | — | 0 | — |
+| 5 | 5 | 29 | 29 | 28 | 28 |
+| 5 | 6 | — | — | 24 | 25 |
+| 5 | 7 | — | — | 19 | 21 |
+| 5 | 8 | — | — | 15 | 15 |
+| 5 | 9 | — | — | 8 | 9 |
+| 5 | 10 | — | — | 1 | 1 |
+| 6 | 6 | 25 | 27 | 24 | 25 |
+| 6 | 7 | — | — | 21 | 22 |
+| 6 | 8 | — | — | 16 | 16 |
+| 6 | 9 | — | — | 9 | 10 |
+| 6 | 10 | — | — | 2 | 2 |
+| 7 | 7 | 22 | 23 | 21 | 22 |
+| 7 | 8 | — | — | 16 | 17 |
+| 7 | 9 | — | — | 10 | 11 |
+| 7 | 10 | — | — | 3 | 3 |
+| 8 | 8 | 17 | 17 | 16 | 17 |
+| 8 | 9 | — | — | 11 | 11 |
+| 8 | 10 | — | — | 4 | 4 |
+| 9 | 9 | 11 | 11 | 10 | 10 |
+| 9 | 10 | — | — | 5 | 5 |
+| 10 | 10 | 0 | 3 | 2 | 3 |
+
+The [CSV](maximum177.csv) adds the H and A counts of one maximiser, its
+exact denominator D and a Lean reference. A counts initially degree-eight
+nonlive survivors. For a positive maximum, point number k is in module
+`MaxBlockNN_177` with NN equal to ⌈k/3⌉ written with two digits. The
+three zero rows use [bareProfile177](lean/BareBlocks177.lean) and
+[forcedZero](lean/PositiveExclusion177.lean). Read D as an exact integer
+when importing the CSV.
+
+### Statement and scope
+
+[Maximum177](lean/Maximum177.lean) proves `maximum177` as an
+`IsGreatest` theorem for all retained flags and layer pairs, in either
+incidence mode. The set quantifies over every H, A, D, host list and
+attached assignment accepted by `jointBare`. The first host can be any
+admissible one. [MaxLookup](lean/MaxLookup.lean) defines `maxCrossing`
+with a default of zero for missing entries. Only the theorem's domain
+gives that lookup a maximum interpretation.
+
+* `maximumWitness177` gives one assignment per branch working in both
+  modes. [MaxValid](lean/MaxValid.lean) derives legal H and A from the
+  profile constraints, using disjointness and the terminal count 58D.
+  `maximumObstruction177` excludes every price at the exhibited counts
+  and first host.
+* `maximumClassification177` also handles the excluded branch of the
+  preceding 123-branch first-host region. Its set of counts is empty.
+* `forkMaximum177` and `forkBound177` show that each flag choice peaks
+  only at (2,2), with value 34 + [Z > 0] − 2[H > 0].
+  `crossing35_iff` identifies the unique branch attaining 35.
+* `maximumSpectrum177` gives the union over all retained branches.
+  Each integer 0 through 35 occurs as a maximum. Whether each individual
+  branch has gaps between zero and its maximum is a separate question.
+
+The maximisers have H+A equal to 37, 38 or 39 in 11, 98 or 13 branches
+respectively. The chosen maximisers at 10 (1,5), (1,6) and (1,7) have
+H one above its elementary minimum. Neither H nor the total was fixed
+in the upper proof. No graph realisation is asserted.
+
+### Upper and lower certificates
+
+For the 119 positive branches, [MaxProfile](lean/MaxProfile.lean)
+checks exact rational assignments by clearing denominators. All
+multiplicities are natural numbers. The chosen first host has at least
+D copies at its initial labels. [MaxTail](lean/MaxTail.lean) retains
+the constant parts of the overflow at thresholds from 22 onward,
+including twice the sums of (e−8)₊ and (e−11)₊ in their respective
+contracts. This sharper sufficient check is used in the two blocks
+containing (1,1) with Z positive. It proves the original predicates.
+
+For an upper certificate let x be the proposed maximum, s = H+A and
+h₀ = max([H > 0], broad − light). [MaxScreen](lean/MaxScreen.lean)
+translates a certified price into an affine inequality. For X ≥ x+1
+the following expression must be nonpositive, where i and j denote the
+two layer counts.
+
+```text
+constant + light·i + broad·j + fringe·h₀ + rate·s + bare·(x+1)
+```
+
+The nonnegative bare price uses the identity between X and total bare
+loss on survivors. A negative fringe rate is allowed here only at H = 0.
+A positive price on Z requires the positive Z flag. The constant includes
+the credit for one complete first deletion. The score range is −20
+through 11 for Z = 0 and −20 through 13 otherwise.
+
+[MaxSchedule](lean/MaxSchedule.lean) tests strict positivity on each side
+of an integer split. Below or at the cut, use s = 0 for a nonnegative
+slope and s equal to the cut for a negative slope. Above the cut, use a
+nonnegative slope and s equal to the cut plus one. The two plans can
+coincide. The only nontrivial splits in [MaxRegions](lean/MaxRegions.lean)
+are after 37 or 38. All scores through 6 share one band. The arithmetic
+replay checks 3,930 individual branch and first-score combinations.
+The smallest scaled gap is 41,634 across the selected inequalities.
+
+[MaxVectors](lean/MaxVectors.lean) reuses the certified columns for order
+179. On an active host the change to 177 adds 8 times the active price.
+[MaxColumns](lean/MaxColumns.lean) proves the translation and restricts
+first credit to the initial labels. [MaxCaps](lean/MaxCaps.lean) checks
+both terminal degrees through a bound for their sum, then tests all
+admissible live labels. [MaxStay](lean/MaxStay.lean) splits each
+trajectory cut into terms depending on (q,h) and (q,b), where h here
+is exterior bare degree. Two 105-entry tables per plan suffice.
+[MaxCertificates](lean/MaxCertificates.lean) assembles all 53 plans.
+
+### Reproduction
+
+Run `python3 -B search_maximum177.py` in Cap21Research for the exact
+[replay](search_maximum177.py). It reads the Lean assignments,
+cross-checks the CSV and evaluates the [integer prices](maximum_cuts177.json)
+on the full domain. Each price records its inclusive score endpoints
+and sparse weights. There are 135,744 survivor columns, 23,387 earlier
+deletion columns, 5,253 last columns and 82,995 idle columns. At each
+survivor degree sum the matrix retains the best comparison credit over
+all ordered pairs. The Lean proof checks the bound for each ordered
+pair directly. The idle degree is repeated as required by `jointBare`.
+
+The search used linear programming to propose prices and rational
+reconstruction for attaining assignments. The replay uses integers
+with overflow checks and needs no optimisation solver. The standard
+[verification script](verify.py) includes this replay and all new Lean
+modules. The cap-21 graph endpoint remains 178.
 
 ## Repeating the tests
 

@@ -117,6 +117,19 @@ POSITIVE_GROUPS = [
     ["PositiveExclusion177"],
     ["PositiveObstruction177"],
 ]
+MAXIMUM_GROUPS = [
+    ["MaxProfile", "MaxPlan"],
+    ["MaxCaps", "MaxVectors", "MaxTail"],
+    ["MaxColumns", "MaxStay"],
+    ["MaxRows"], ["MaxBound"], ["MaxScreen"], ["MaxSchedule"], ["MaxRates"],
+    ["MaxRegions"], ["MaxLookup"], ["MaxValid"],
+    [f"MaxBlock{k:02d}_177" for k in range(1, 41)],
+    ["MaxAttained"],
+    [f"MaxVec{k:02d}" for k in range(14)],
+    [f"MaxTag{k}_0" for k in range(53)],
+    [f"MaxStay{k}_0" for k in range(53)],
+    ["MaxCertificates"], ["Maximum177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -125,7 +138,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -553,6 +566,31 @@ REPORTS = {
     "PositiveExclusion177": {"forcedZero"},
     "PositiveObstruction177": {"positiveClassification177", "positiveMinimum177", "positiveCount177",
                                "positiveObstruction177"},
+    **{f"MaxBlock{k:02d}_177": {f"attained{i}" for i in range(3*k-2, min(3*k+1, 120))}
+       for k in range(1, 41)},
+    **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
+    **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
+    **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "MaxProfile": {"sound"},
+    "MaxPlan": {"idleLines"},
+    "MaxCaps": {"linesOK"},
+    "MaxVectors": {"off_ok"},
+    "MaxTail": {"all", "sound"},
+    "MaxColumns": {"deletion"},
+    "MaxStay": {"sound"},
+    "MaxRows": {"inactive", "transport", "survivor"},
+    "MaxBound": {"cancel", "zero_rule", "pair", "row"},
+    "MaxScreen": {"reduce", "funding", "bound", "firstScore", "minimumRate"},
+    "MaxSchedule": {"upper", "sound", "screen_sound"},
+    "MaxRates": {"reduction0"},
+    "MaxRegions": {"grid", "screens", "upper"},
+    "MaxLookup": {"optimal", "maximumGrid177", "maximumRange177", "maximumValues177"},
+    "MaxValid": {"totalSelected", "admissible", "attaining"},
+    "MaxAttained": {"allPoints"},
+    "MaxCertificates": {"allRates"},
+    "Maximum177": {"forkPeakGrid177", "forkBound177", "forkMaximum177", "maximum177", "maximumWitness177",
+                   "maximumClassification177", "maximumSpectrum177", "crossing35_iff",
+                   "maximumObstruction177"},
     "Delayed177": {"delayed_record", "delayedData177", "delayedRejects177"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum_general", "layer_sum"},
@@ -731,6 +769,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_eight177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_bare177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_positive177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_maximum177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -815,7 +854,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))
