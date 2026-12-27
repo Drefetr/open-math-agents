@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Five crossings at 177
+
+[Deleting any vertex of a K₄-free minimal witness](lean/FiveExits.lean)
+leaves at least **five edges** across every partition with witness
+vertices on both sides. A four-edge path is the last possible shape.
+Its colouring extends because the triangle joining the trigger to the two
+inner neighbours of the path centre already has both colours.
+
+For caps through 23 this gives [the extinction-layer bound](lean/FiveBound.lean)
+**5F ≤ MB + (M + 5)δ + 5O** at every peak. At M = 11 both earlier
+assignments fail, with 485 > 405 and 495 > 405 in numerator units.
+Two [new assignments](lean/Five177.lean) pass. One has integral live
+multiplicities, and the other would pass even if the coefficient
+of five were raised to nine throughout the inequality.
+
+[The obstruction theorem](lean/FiveObstruction177.lean) rules out
+every funded combination including both four- and five-crossing rates
+at **(94, 35, −20)**. The cover at 178 is preserved. See the
+[proof and reproducible tests](Refinements.md#five-crossings-at-177).
+
 ## Initial links and four crossings at 177
 
 [The new link argument](lean/InitialBound.lean) counts three distinct
@@ -440,7 +460,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-428 modules, their kernel replays and 925 axiom reports. The permitted axioms
+440 modules, their kernel replays and 959 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction

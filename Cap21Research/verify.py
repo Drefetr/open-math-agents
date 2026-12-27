@@ -40,6 +40,8 @@ TenLights LightDensity ExcessPrices ExcessTerminal Excess177
 ComponentExit TwoExit ExtraEdges FourExits ComponentLayers ComponentCharge ComponentBound ComponentTrial ComponentProfiles
 ComponentPrices ComponentGenerator ComponentTerminal Component177
 FourBound InitialLink LinkLayers InitialBound InitialPrices InitialTerminal InitialProfiles Exits177
+CrossingShape CrossingPath ChainColour ChainReduction FiveExits FiveBound
+FivePrices FiveTerminal FiveProfiles Five177
 PairFit178 PairColumns178 PairTable178 PairSelector178 PairCredit178
 PairLower178 PairedBridge PairTerminal178 PairGate178""".split()
 BATCHES = [f"Batch178_{i}" for i in range(16)]
@@ -48,7 +50,8 @@ PAIR_MODULES = ["Tables178", *BATCHES, *BANDS, "Certified178", "All178"]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
-    "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177"]
+    "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
+    "FiveDual", "FiveObstruction177"]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -132,8 +135,21 @@ REPORTS = {
                  "endpointSixIntegralLive177", "endpointSixWitness177", "endpointSixData177",
                  "exitWitness177", "exitData177", "exitSixIntegralLive177", "exitSixWitness177",
                  "exitSixData177", "exitSteps177", "exitMinima177"},
-    "InitialDual": {"cross_payment", "exitsBy", "exitsObstruction"},
+    "InitialDual": {"cross_payment", "exits_payment", "exitsBy", "exitsObstruction"},
     "ExitObstruction177": {"exitObstruction177", "exitRejects177", "exitNotCovered177", "exitCovered178"},
+    "CrossingShape": {"no_three"},
+    "CrossingPath": {"classify"},
+    "ChainColour": {"extend_chain", "triangles"},
+    "ChainReduction": {"reducible", "impossible"},
+    "FiveExits": {"witness_five", "five_exits"},
+    "FiveBound": {"layer_bound_five", "five_bound"},
+    "FivePrices": {"credit", "lift", "sound"},
+    "FiveTerminal": {"cross_record", "funding", "terminal"},
+    "FiveProfiles": {"fiveAudit177", "fiveRejects177"},
+    "Five177": {"fiveWitness177", "fiveData177", "fiveSixIntegralLive177", "fiveSixWitness177",
+                "fiveSixData177", "fiveMinima177", "fiveSensitivity177", "throughNine177"},
+    "FiveDual": {"five_payment", "fivePaid", "fiveObstruction"},
+    "FiveObstruction177": {"fiveObstruction177", "fiveRejects177", "fiveNotCovered177", "fiveCovered178"},
     "ComponentExit": {"single_exit", "clean_size"},
     "ComponentLayers": {"propagate", "layer_closed", "paid_layer", "layer_sum"},
     "ComponentCharge": {"account", "layer_bound", "layer_bound_four"},
@@ -382,7 +398,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LiveObstruction177"], ["IntrinsicObstruction177"], ["ClientObstruction177"],
                ["LinkObstruction177"], ["IncidenceObstruction177"], ["ExcessObstruction177"],
                ["ExcessBarrier177", "ComponentDual"], ["ComponentObstruction177", "InitialDual"],
-               ["ExitObstruction177"]]
+               ["ExitObstruction177", "FiveDual"], ["FiveObstruction177"]]
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

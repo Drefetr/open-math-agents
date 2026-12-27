@@ -1593,6 +1593,115 @@ python3 -B search_live177.py --exits --reweight exit.json
 python3 -B search_live177.py --exits-fixed six --reweight exit-six.json
 ```
 
+## Five crossings at 177
+
+### A cut in a minimal witness
+
+[FiveExits.lean](lean/FiveExits.lean) proves `witness_five` directly
+for any K₄-free minimal non-colourable witness Q. Remove any vertex x
+and split the remaining vertices into L and R, each meeting the support
+of Q. At least five edges of Q cross between L and R. All steps below
+take place in one witness. This ensures that the triangles used in the
+recolouring argument belong to Q.
+
+Suppose at most four edges cross. If all used a single vertex v on
+one side, apply [two-exit gluing](lean/TwoExit.lean) on the other side
+with exits x and v. The first side could have at most one witness
+vertex. Its degree would be at most five, contradicting minimum degree
+eight. This argument also excludes an empty cut.
+
+[CrossingShape.lean](lean/CrossingShape.lean) now excludes a vertex v
+with three crossing neighbours. There must be a fourth edge wc off v.
+The only possible thirds for wc are x and v. Both are required, so xv is
+absent by K₄-freeness. Each of the two crossings from v avoiding c must
+then have both other neighbours of v as thirds. This forces a K₄.
+
+Some crossing endpoint c is nonadjacent to x. Otherwise a triangle
+avoiding x on any crossing would form a K₄ with x. Orient the cut with
+c on the left. For a crossing cb, the two thirds must lie on opposite
+sides, since neither b nor c has three crossing neighbours. Write them
+as a and d, giving the path a-b-c-d. Apply the same argument to cd to
+obtain de. If e = a, the diagonals ac and bd give a K₄. The four edges
+of a-b-c-d-e exhaust the cut. This [classification](lean/CrossingPath.lean)
+also rules out a four-cycle and disconnected patterns.
+
+### Recolouring the path
+
+The only triangles on the crossings are xab, abc, bcd, cde and xde.
+In particular ab and de require the two end triangles, so xb, bd and
+dx form a triangle even after deleting the four crossings. Minimality
+gives a good colouring of this proper subgraph. Set ab opposite to xb
+and de opposite to dx. The [Boolean extension lemma](lean/ChainColour.lean)
+checks that bc and cd can then be chosen for every colouring of ac
+and ce whenever xb, bd and dx are not monochromatic. The lemma uses
+no axioms. [ChainReduction.lean](lean/ChainReduction.lean) extends the
+colouring symmetrically and checks all triangles, contradicting minimality.
+
+### From the witness to the price
+
+Take an initial witness through a nonempty extinction layer K. At caps
+through 23 it must meet the complement of K ∪ {x}, by the earlier
+[excess argument](lean/FourExits.lean). This is where the cap enters.
+Apply `witness_five` after deleting the trigger x, with K on one side.
+Every crossing of the witness is an extra marked edge of the layer.
+With the [component notation](#components-of-degree-eight-survivors),
+5α ≤ M(b + d) + 5o for every nonnegative integer M. Summing gives
+[the new bound](lean/FiveBound.lean) at every peak.
+
+    5F ≤ MB + (M + 5)δ + 5O
+
+[FivePrices.lean](lean/FivePrices.lean) and
+[FiveTerminal.lean](lean/FiveTerminal.lean) reserve M + 5 units of
+the slack₂ price, add 2(M·boundary − 5·lost) per survivor and charge
+10·max(0, 8 + e − M) at each deletion including the last. The original
+four-crossing rates remain independently available.
+
+### The strengthened cell
+
+[FiveProfiles.lean](lean/FiveProfiles.lean) checks both exclusions at
+M = 11. [Five177.lean](lean/Five177.lean) supplies the replacements.
+All entries below are numerator units with denominator four.
+
+| Profile | F | B | δ | O₁₁ | Five-crossing test at 11 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exit177 | 97 | 35 | 0 | 4 | 485 > 405 |
+| ExitSix177 | 99 | 35 | 0 | 4 | 495 > 405 |
+| Five177 | 104 | 84 | 0 | 5 | 520 ≤ 949 |
+| FiveSix177 | 103 | 49 | 0 | 5 | 515 ≤ 564 |
+
+The minimum surpluses over M = 0,…,23 are 429 and 49 at M = 11.
+Both assignments have N = 20 and E = 22. FiveSix177 has integral
+live multiplicities with four eights, ten nines and six tens, and
+a single last host. Other weights remain fractional. Five177 has
+three eights, twelve nines and five tens, with fractional contact
+multiplicities. The latter attains equality in the sharp incidence
+and excess tests.
+
+Changing just the crossing coefficient has limited effect.
+`throughNine177` verifies that Five177 satisfies
+kF ≤ MB + (M + k)δ + kO for every integer 0 ≤ k ≤ 9 and all 24 thresholds.
+Its surplus at k = 9 is at least 33. At M = 11 it fails by 66 for
+k = 10, while FiveSix177 already fails by 49 for k = 6. These are
+arithmetic tests of hypothetical coefficients. The graph proof establishes five.
+
+[FiveDual.lean](lean/FiveDual.lean) pays both lists of crossing
+prices and all earlier rates on one assignment.
+[FiveObstruction177.lean](lean/FiveObstruction177.lean) proves the
+full fitted-offer obstruction at (94, 35, −20), rejection of every
+generated direction there and preservation of the order-178 cover.
+The order-177 graph question remains open.
+
+The solver-free replay is `python3 -B live177.py`. The optional
+searches reweight the five earlier host and label pools used for the
+four-crossing searches. Neither replacement is an input. The Lean
+obstruction is independent of the search pool.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B search_live177.py --five --reweight five.json
+python3 -B search_live177.py --five-fixed six --reweight five-six.json
+```
+
 ## Using the general interface
 
 [PairedModel.lean](lean/PairedModel.lean) and

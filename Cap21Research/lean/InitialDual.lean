@@ -66,13 +66,18 @@ theorem cross_payment (cs : List Fee) (h : ∀ r, 0 ≤ crossBalance r L U) :
       Nat.cast_ofNat] at ih step ⊢
     linear_combination ih + step
 
-theorem exitsBy {r : Rule} (h : jointLive n D L U)
+def hostPaid (n : ℕ) (D : ℤ) (L : Profile) (U : Entries) (a : Offer) (r : HostRule) : Prop :=
+  D*r.bonus (atOrder n) ≤ tally L U (r.reward a) +
+    ws (withTags L (tags U)) (fun y => (if y.role = last then r.final y.e else 0) +
+      (if y.gone then r.overflow y.e else 0)) +
+    (a.crossing:ℤ)*(jointSeven L (tags U)).crossing + (a.b.paid:ℤ)*(jointSeven L (tags U)).slack2
+
+theorem exits_payment {r : Rule}
     (ok : ∀ t, 0 ≤ componentBalance t L U) (endpoint : 0 ≤ linkBalance L U)
     (four : ∀ t, 0 ≤ crossBalance t L U)
     (paid : profilePaid n D L U (w.reduced a) r)
-    (funded : w.required ≤ a.b.paid) (l : Bounds) :
-    ¬ HostPriced (atOrder n) a (w.combine r) 94 35 (-20) l := by
-  apply obstructionHost h
+    (funded : w.required ≤ a.b.paid) : hostPaid n D L U a (w.combine r) := by
+  unfold hostPaid
   have add := component_payment w.base.charges ok
   have fees := cross_payment w.fees four
   unfold linkBalance at endpoint
@@ -91,6 +96,15 @@ theorem exitsBy {r : Rule} (h : jointLive n D L U)
   dsimp only [Prices.reduced] at paid eq ⊢
   omega
 
+theorem exitsBy {r : Rule} (h : jointLive n D L U)
+    (ok : ∀ t, 0 ≤ componentBalance t L U) (endpoint : 0 ≤ linkBalance L U)
+    (four : ∀ t, 0 ≤ crossBalance t L U)
+    (paid : profilePaid n D L U (w.reduced a) r)
+    (funded : w.required ≤ a.b.paid) (l : Bounds) :
+    ¬ HostPriced (atOrder n) a (w.combine r) 94 35 (-20) l := by
+  apply obstructionHost h
+  exact exits_payment ok endpoint four paid funded
+
 theorem exitsObstruction (a : Offer) (w : Prices)
     (h : jointExits n D L U w.base.base.base.sharp) (l : Bounds) :
     ¬ Fits (atOrder n) a w 94 35 (-20) l := by
@@ -102,6 +116,7 @@ theorem exitsObstruction (a : Offer) (w : Prices)
   exact exitsBy h.1.1.1.1.1.1.1 h.1.2 h.2.1 h.2.2 pay fit.funded l fit.toHostPriced
 
 #print axioms cross_payment
+#print axioms exits_payment
 #print axioms exitsBy
 #print axioms exitsObstruction
 end Erdos151.Cap21.Limit.LiveCell

@@ -53,7 +53,9 @@ def candidates(g):
 
 
 def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, fixed=False,
-           incidence=0, excess=False, pattern=None, thresholds=(), exits=False, reweight=False):
+           incidence=0, excess=False, pattern=None, thresholds=(), exits=False, reweight=False, five=False):
+    exits = exits or five
+    crossings = 5 if five else 4
     if exits:
         thresholds = range(1, 20)
     if excess or pattern or thresholds:
@@ -112,7 +114,8 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
                 for t in range(1, 22):
                     overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
                     bounds.append(0)
-                    columns.append(2*(t*boundary+4*overflow-4*lost)+(t+4)*slack2)
+                    # The strongest crossing constraint implies the weaker ones.
+                    columns.append(2*(t*boundary+crossings*(overflow-lost)) + (t+crossings)*slack2)
             for t in thresholds:
                 coeff = t*(19-t)
                 overflow = ((roles == 1) | (roles == 2))*np.maximum(0, 8+e-t)
@@ -197,9 +200,9 @@ def search(seconds, intrinsic=False, clients=False, seed=False, link_cut=False, 
         _, lhs, rhs = component_counts(result, 0)
         assert lhs <= rhs
         for t in range(24):
-            tests = exit_counts(result, t)
+            tests = exit_counts(result, t, crossings)
             assert all(lhs <= rhs for lhs, rhs in tests)
-            print(f"Four crossings M={t}, {tests[-1][0]} ≤ {tests[-1][1]}")
+            print(f"{crossings} crossings M={t}, {tests[-1][0]} ≤ {tests[-1][1]}")
     return result
 
 
@@ -210,9 +213,12 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=int, default=180)
     parser.add_argument("--reweight", action="store_true",
-                        help="use the five earlier host and label pools with either exit search")
+                        help="use the five earlier host and label pools for a crossing search")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--exits", action="store_true", help="add initial links and all crossing cuts")
+    mode.add_argument("--five", action="store_true", help="include all five-crossing cuts")
+    mode.add_argument("--five-fixed", choices=EXCESS_PATTERNS,
+                      help="include five crossings and require an integral live pattern")
+    mode.add_argument("--exits", action="store_true", help="include links and four crossings")
     mode.add_argument("--exits-fixed", choices=EXCESS_PATTERNS,
                       help="add the exit cuts and require an integral live pattern")
     mode.add_argument("--component14", action="store_true", help="add the M=14 component cut")
@@ -237,9 +243,10 @@ if __name__ == "__main__":
     mode.add_argument("--intrinsic", action="store_true",
                       help="seek a profile meeting the density and four-tens conditions")
     args = parser.parse_args()
-    exits = args.exits or args.exits_fixed is not None
+    five = args.five or args.five_fixed is not None
+    exits = args.exits or args.exits_fixed is not None or five
     if args.reweight and not exits:
-        parser.error("--reweight requires --exits or --exits-fixed")
+        parser.error("--reweight requires an exit or five-crossing search")
     target = 386 if args.incidence_sharp or args.incidence_fixed else 384 if args.incidence else 0
     thresholds = (14,) if args.component14 else ()
     if args.components or args.components_fixed:
@@ -247,8 +254,8 @@ if __name__ == "__main__":
         thresholds = range(1, 20)
     result = search(args.seconds, args.intrinsic, args.clients, args.client_seed, args.link,
                     args.link_fixed or args.incidence_fixed, target, args.excess,
-                    args.excess_fixed or args.components_fixed or args.exits_fixed, thresholds,
-                    exits, args.reweight)
+                    args.excess_fixed or args.components_fixed or args.exits_fixed or args.five_fixed,
+                    thresholds, exits, args.reweight, five)
     if args.components or args.components_fixed:
         _, lhs, rhs = component_counts(result, 0)
         assert lhs <= rhs

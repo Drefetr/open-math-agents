@@ -302,15 +302,15 @@ def component_profiles():
               f"minimum surplus {margin} at M=19 over M=0..19, denominator {DEN}.")
 
 
-def exit_counts(rows, threshold=14):
-    """Two initial-link tests and the three- and four-crossing tests."""
-    assert 0 <= threshold <= 23
+def exit_counts(rows, threshold=14, crossings=4):
+    """Two initial-link tests and the crossing tests from three through the requested bound."""
+    assert 3 <= crossings <= 10 and 0 <= threshold <= 23
     size, lost, boundary, slack2, _ = component_counts(rows)[0]
     misses = Fraction(slack2, 2)
     over = sum(n*max(0, 8+x[4]-threshold) for n, role, x, _ in rows if role in ("pre", "last"))
     return [(11*lost, 8*size+boundary+12*misses),
             (9*lost, 6*size+boundary+10*misses),
-            *((c*lost, threshold*boundary+(threshold+c)*misses+c*over) for c in (3, 4))]
+            *((c*lost, threshold*boundary+(threshold+c)*misses+c*over) for c in range(3, crossings+1))]
 
 
 def exit_profiles():
@@ -351,6 +351,48 @@ def exit_profiles():
               f"minimum four-crossing surplus {minimum[0]} at M={minimum[1]} over M=0..23.")
 
 
+def five_profiles():
+    for name, expected in [("Exit177", (485, 405)), ("ExitSix177", (495, 405))]:
+        rows = archived("Exits177", name)
+        lhs, rhs = exit_counts(rows, 11, 5)[-1]
+        assert (lhs, rhs) == expected and lhs > rhs
+        print(f"{name}, five crossings at M=11, {lhs} > {rhs}.")
+    for name, totals, bounds, minimum, expected, deg, adj, report, scores in [
+        ("Five177", (144, 104, 84, 0, 5), (520, 949), 429,
+         ([8500, 8484], [20, 132], (0, 4, 0, 8, 4), (1285, 1285), (4, 0, 76, 32, 88, 0)),
+         [12, 48, 20], [6, 10, 16], (80, 88, 0, 16, 256, 92), (166, 262, 1544, 240)),
+        ("FiveSix177", (149, 103, 49, 0, 5), (515, 564), 49,
+         ([8500, 8486], [82, 36], (0, 2, 0, 4, 2), (1283, 1283), (2, 0, 76, 32, 88, 0)),
+         [16, 40, 24], [4, 8, 20], (80, 88, 0, 20, 256, 96), (172, 272, 1592, 240)),
+    ]:
+        rows = archived("Five177", name)
+        assert verify(rows) == expected
+        assert intrinsic_counts(rows) == (deg, adj, report)
+        assert report[4] >= 60*DEN and report[5] >= 23*DEN
+        assert (client_counts(rows)[0], link_score(rows), incidence_score(rows),
+                excess_score(rows)) == scores
+        assert all(a >= b*DEN for a, b in zip(scores, (41, 65, 386, 60)))
+        assert [n for n, role, _, _ in rows if role == "last"] == [DEN]
+        if name == "FiveSix177":
+            assert all(n % DEN == 0 for n, _, _, u in rows if u[1])
+        assert component_counts(rows, 11)[0] == totals
+        assert all(a <= b for _, a, b in (component_counts(rows, m) for m in range(20)))
+        tests = [exit_counts(rows, m, 5) for m in range(24)]
+        assert all(a <= b for checks in tests for a, b in checks)
+        assert tests[11][-1] == bounds
+        assert min((checks[-1][1]-checks[-1][0], m) for m, checks in enumerate(tests)) == (minimum, 11)
+        # This varies only the arithmetic coefficient. The graph proof gives five.
+        trial = 9 if name == "Five177" else 5
+        for k in range(5, trial+2):
+            margins = [b-a for m in range(24) for a, b in [exit_counts(rows, m, k)[-1]]]
+            assert min(margins) == margins[11]
+            assert margins[11] == bounds[1]-bounds[0] - (k-5)*(totals[1]-totals[4])
+            assert (min(margins) >= 0) == (k <= trial)
+        print(f"{name}, changing only the crossing coefficient, last passing integer {trial}.")
+        print(f"{name}, five crossings, M=11 totals {totals}, {bounds[0]} ≤ {bounds[1]}, "
+              f"minimum surplus {minimum} at M=11 over M=0..23, denominator {DEN}.")
+
+
 def intrinsic():
     old = intrinsic_counts(archived())[2]
     assert old == (80, 64, 0, 10, 208, 86)
@@ -385,3 +427,4 @@ if __name__ == "__main__":
     excess_profiles()
     component_profiles()
     exit_profiles()
+    five_profiles()
