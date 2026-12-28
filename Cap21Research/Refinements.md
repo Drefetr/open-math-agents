@@ -1,10 +1,69 @@
 # Integer profiles and terminal degrees
 
-The full graph proofs cover [order 175](#priority-walk-at-175), [order 176](#twenty-live-vertices-at-176),
+The full graph proofs cover [order 174](#exact-last-peak-at-174),
+[order 175](#priority-walk-at-175), [order 176](#twenty-live-vertices-at-176),
 [order 177](#capped-suffix-prices-at-177) and [order 178](#the-full-grid-at-178).
 The individual profile tests below concern the cell (70, 26, −18) at
 orders 160 and 161 for cap 20, or (94, 35, −20) at orders 173 through
 178 for cap 21.
+
+## Exact last peak at 174
+
+[DownRun174](lean/DownRun174.lean) chooses a maximiser of 2e + B even
+for the deletion that first makes the remainder colourable. Monotonicity
+of the live set and the remaining bare degree gives all preliminary
+deletions height at least H. The last deletion has height exactly H.
+This keeps the prefix, suffix and terminal estimates of the priority
+walk and narrows the final row maximum to the level set at H.
+
+### Contact deficits
+
+Write A for the initial support of size s and I for its complement.
+A row records a and h bare neighbours in A and I, and q and r marked
+neighbours in those sets. Put
+
+* links = 2(21h + 12a + r),
+* holes = min(30, binom(24 − d, 3) − 1), where d is the full degree,
+* supply = rq on A and rq + 2 holes on I.
+
+For any subset Y of A, [contacts](lean/DownContact174.lean) bounds
+2|Y||I| by total supply, the sum of links over Y and
+2|I| max(0, s − 30). Indeed each inactive vertex has at most
+holes + max(0, s − 30) unhit vertices in Y. Sum the direct contacts
+and paths from Y through a bare edge first. An intermediate vertex
+has at most 20 neighbours in I if inactive, or 12 if active, as it
+already meets the starting vertex and an active one has at least eight
+marked neighbours in A. The remaining marked paths contribute at most
+the sum of rq over all rows.
+
+Select precisely the active rows with links below 288. Since
+288 = 2(174 − 30) and |Y| + |I| ≤ 174, the sum of supply over all
+rows less the sum of max(0, 288 − links) over A is at least
+−348 max(0, s − 30). Each direction has one nonnegative coefficient
+for this inequality. Eleven retained directions use it.
+
+### Reproduction
+
+[down174.py](down174.py) checks the 45 prices from 175 with their old
+last-row test first. The 13,601,250 comparisons leave 16,021 cells.
+On requiring equality the same directions leave 9,021. The optional
+[search](search_down174.py) uses three schedules of 39, 74 and 50 LP
+targets. Each target is still uncovered when selected. All original
+directions remain available during search. The middle pass explores
+additional contact budgets, then the final pass strips those terms
+and covers the 437 reopened cells using only the budget at 30.
+Greedy selection and reverse redundancy removal keep 20 of the
+original directions and 85 new ones.
+
+The [final prices](prices174.json) use 1,310 supporting lines.
+For each of 302,250 cells take the best of the 105 integer margins,
+a total of 31,736,250 comparisons. There are 20,392 selector entries.
+[DownColumns174](lean/DownColumns174.lean) checks the row bounds with
+the shared order-179 columns. This uses k + 5 in the terminal degree
+table and subtracts 20s times the active price in the target.
+[DownSelector174](lean/DownSelector174.lean) and the generated band
+proofs apply these bounds to all supports and counts. The limiting
+cell is checked separately in [Endpoint174](lean/Endpoint174.lean).
 
 ## Priority walk at 175
 

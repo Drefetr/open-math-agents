@@ -1,14 +1,31 @@
-# Erdős 151 · Cap 21 at order 175
+# Erdős 151 · Cap 21 at order 174
 
-Every K₄-free simple graph on **at least 175 vertices** has a safe set of
+Every K₄-free simple graph on **at least 174 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint175.lean](lean/Endpoint175.lean) proves
-`Erdos151.Cap21.Priority.safe22` for a graph on `Fin n` from `175 ≤ n` and
-`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 175
+[Endpoint174.lean](lean/Endpoint174.lean) proves
+`Erdos151.Cap21.Down.safe22` for a graph on `Fin n` from `174 ≤ n` and
+`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 174
 and lifts that exclusion to larger graphs. It then takes a subset of
 exactly 22 vertices. The least possible graph threshold is still unknown.
+
+## Full coverage at order 174
+
+Replaying the 45 order-175 prices covers 286,229 of 302,250 cells.
+Requiring the last deletion to attain the peak reduces the 16,021 gaps
+to 9,021. The [contact bound](lean/DownContact174.lean) then charges the
+active vertices whose direct contacts and bare paths fall short.
+
+[All174.lean](down/All174.lean) covers all 12,090 support and deletion
+counts and all 25 peaks with **105 directions** and 1,310 supporting
+lines. The minimum scaled margin is **26,179** at support 30, preliminary
+count 10 and peak 9, using direction 77 counting from zero. The strict
+degree comparison has minimum margin 30.
+
+[DownGate174](lean/DownGate174.lean) applies the full cover to the graph.
+See the [proof and replay](Refinements.md#exact-last-peak-at-174) for the
+two refinements and the residual search.
 
 ## Full coverage at order 175
 
@@ -903,8 +920,9 @@ replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Capped.sha256](Capped.sha256) pins the 51
 generated sources at 177. [Reach.sha256](Reach.sha256) pins the 61
 generated sources at 176. [Priority.sha256](Priority.sha256) pins the 43
-generated sources at 175. [Verification.txt](Verification.txt) records
-2,221 modules, their kernel replays and 6,189 axiom reports. The permitted axioms
+generated sources at 175. [Down.sha256](Down.sha256) pins the 60
+generated sources at 174. [Verification.txt](Verification.txt) records
+2,291 modules, their kernel replays and 6,475 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -958,7 +976,9 @@ Run `python3 -B frontier177.py` for the marked-contact certificate and the 444 e
 Run `python3 -B capped177.py` for the full order-177 grid.
 Run `python3 -B reach176.py` for the capped replay and the full order-176 grid.
 Run `python3 -B priority175.py` for the 90-direction replay and the full order-175 grid.
+Run `python3 -B down174.py` for the 45-direction replay and the full order-174 grid.
 To regenerate the certificates separately, run
+`python3 -B down174.py /path/to/new-174-directory`,
 `python3 -B priority175.py /path/to/new-175-directory`,
 `python3 -B reach176.py /path/to/new-176-directory`,
 `python3 -B capped177.py /path/to/new-177-directory`,
@@ -970,6 +990,7 @@ versions may affect the chosen prices or profiles. Choose fresh output
 paths and run the commands in this directory.
 
 ```sh
+OPENBLAS_NUM_THREADS=1 python3 -B search_down174.py
 OPENBLAS_NUM_THREADS=1 python3 -B search_priority175.py
 OPENBLAS_NUM_THREADS=1 python3 -B search_reach176.py /tmp/new-prices176.json
 OPENBLAS_NUM_THREADS=1 python3 -B search_capped177.py /tmp/new-prices177.json

@@ -16,6 +16,7 @@ GENERATED = ROOT / "generated"
 PAIRED = ROOT / "paired"
 CAPPED = ROOT / "capped"
 REACH = ROOT / "reach"
+DOWN = ROOT / "down"
 PRIORITY = ROOT / "priority"
 BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
@@ -294,7 +295,18 @@ PRIORITY_GROUPS = [
     ["PriorityBalance175", "PrioritySelector175", "Tables175"],
     ["PriorityLower175"] + PRIORITY_BATCHES + PRIORITY_BANDS,
     ["PriorityGate175", "Certified175"], ["All175"], ["Endpoint175"]]
-HANDWRITTEN = PRIORITY_CORE + REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
+DOWN_CORE = ["Down"+k+"174" for k in (
+    "Run", "Fit", "Contact", "Rows", "Lower", "Gate", "Columns", "Table", "Selector")] + ["Endpoint174"]
+DOWN_AXES = ["DownColactive", "DownColinactive"]
+DOWN_BATCHES = [f"Batch174_{i}" for i in range(35)]
+DOWN_BANDS = [f"Band174_{i}" for i in range(20)]
+DOWN_MODULES = [*DOWN_AXES, "Tables174", *DOWN_BATCHES, *DOWN_BANDS, "Certified174", "All174"]
+DOWN_GROUPS = [
+    ["DownRun174", "DownFit174"], DOWN_AXES + ["DownContact174", "DownRows174"],
+    ["DownColumns174", "DownLower174"], ["DownGate174", "DownTable174"],
+    ["Tables174", "DownSelector174"], DOWN_BATCHES + DOWN_BANDS,
+    ["Certified174"], ["All174"], ["Endpoint174"]]
+HANDWRITTEN = DOWN_CORE + PRIORITY_CORE + REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
@@ -307,6 +319,19 @@ HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    "DownColumns174": {"liveTest_ok", "degreeTest_ok"},
+    "DownContact174": {"contacts", "deficit_bound"},
+    "DownGate174": {"comparison174", "no_colourable174", "terminal", "funding", "upper", "no_cap21_of_covered"},
+    "DownLower174": {"lower"},
+    "DownRows174": {"charge_bound"},
+    "DownRun174": {"maxRun", "exactPeak"},
+    "DownSelector174": {"hit", "row", "bandSound"},
+    "DownTable174": {"sound"},
+    "Endpoint174": {"limiting174", "safe22", "covered174", "no_cap21_174", "no_cap21_of_174_le", "twenty_two"},
+    **{m: {f"valid{j}" for j in range(3*i, 3*i+3)} for i, m in enumerate(DOWN_BATCHES)},
+    **{m: {f"support{s}" for s in range(20+8*i, min(175, 28+8*i))} for i, m in enumerate(DOWN_BANDS)},
+    "Certified174": {"certified"},
+    "All174": {"covered174"},
     "PriorityRun175": {"buildRun", "bill", "threshold"},
     "PriorityEnergy175": {"suffix", "threshold"},
     "PriorityPeak175": {"labels179", "peak175"},
@@ -1154,6 +1179,8 @@ def inputs():
         raise ValueError("Incomplete order-177 certificate set")
     if set(REACH_MODULES) != {f.stem for f in REACH.glob("*.lean")}:
         raise ValueError("Incomplete order-176 certificate set")
+    if set(DOWN_MODULES) != {f.stem for f in DOWN.glob("*.lean")}:
+        raise ValueError("Incomplete order-174 certificate set")
     if set(PRIORITY_MODULES) != {f.stem for f in PRIORITY.glob("*.lean")}:
         raise ValueError("Incomplete order-175 certificate set")
     if set(HANDWRITTEN) != {f.stem for f in SOURCE.glob("*.lean")}:
@@ -1211,6 +1238,11 @@ def arithmetic():
         assert inventory(PRIORITY) == expected175
         print(run(sys.executable, "-B", "priority175.py", priority), end="", flush=True)
         assert inventory(priority) == expected175
+        down = Path(tmp) / "down"
+        expected174 = (ROOT / "Down.sha256").read_text()
+        assert inventory(DOWN) == expected174
+        print(run(sys.executable, "-B", "down174.py", down), end="", flush=True)
+        assert inventory(down) == expected174
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
@@ -1233,7 +1265,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "frontier177.py"), end="", flush=True)
-    print("Verified all five orders, comparison tables and all generated files.", flush=True)
+    print("Verified all six orders, comparison tables and all generated files.", flush=True)
 
 
 def audit(name, src, log):
@@ -1243,8 +1275,8 @@ def audit(name, src, log):
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
     if not reports and not (
-        name.startswith("Col179") or name in REACH_AXES or name in PRIORITY_AXES or name in {
-            "PriorityFit175", "Tables175", "ReachFit176", "Tables176", "CappedFit177",
+        name.startswith("Col179") or name in REACH_AXES or name in DOWN_AXES or name in PRIORITY_AXES or name in {
+            "DownFit174", "Tables174", "PriorityFit175", "Tables175", "ReachFit176", "Tables176", "CappedFit177",
             "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"
         }
     ):
@@ -1300,7 +1332,9 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name in PRIORITY_MODULES:
+        if name in DOWN_MODULES:
+            folder = DOWN
+        elif name in PRIORITY_MODULES:
             folder = PRIORITY
         elif name in REACH_MODULES:
             folder = REACH
@@ -1334,7 +1368,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
                ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
-    groups += CAPPED_GROUPS + REACH_GROUPS + PRIORITY_GROUPS
+    groups += CAPPED_GROUPS + REACH_GROUPS + PRIORITY_GROUPS + DOWN_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))
