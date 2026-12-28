@@ -6,6 +6,8 @@ There is one scope clarification for reusing the greedy construction in Live. Ch
 
 **Revision.** The refreshed `research/ramsey-relative-recurrence` tip and the requested reference were both [abf2f98c4966e44b27619648dad3607abbbc4330](https://github.com/Drefetr/open-math-agents/commit/abf2f98c4966e44b27619648dad3607abbbc4330). The comparison was identical, zero ahead, zero behind, no changed files. Direct Git transport failed certificate validation. I created `research/rr-10-audit` at that SHA via GitHub and used an isolated sparse copy of the pinned source and Python dependencies, checking each downloaded blob with `git hash-object`. All contributions are under `RamseyRelative/Parallel/10-audit/`.
 
+**Follow-up.** [OneContact.md](OneContact.md) resolves the one-deletion question negatively with a different host. Its entire forced support survives each single erasure, and two erasures suffice on that family.
+
 ## 1. Claim ledger and scope
 
 The section numbers in the source column refer to the papers. The last column refers to this report. O, S and L denote Obstruction, Separation and Live above. E denotes [Bipartite/Example](../../Bipartite/Example.md), F denotes [DegreeThree/Forced](../../DegreeThree/Forced.md).
