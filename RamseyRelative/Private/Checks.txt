@@ -1,0 +1,40 @@
+python3 -B RamseyRelative/Private/pivot.py
+Maximal independent site sets ['vt', 'xzt', 'xzuw', 'yuw', 'yv']
+Order, graphs, pivots, unique-row pivots, supports missing a top 3 1 12 12 0
+Order, graphs, pivots, unique-row pivots, supports missing a top 4 23 528 312 84
+Order, graphs, pivots, unique-row pivots, supports missing a top 5 376 40930 6640 13930
+python3 -B RamseyRelative/Private/seven.py
+Independent site sets needing rank tests 19
+Pivots on the failed-middle example 2
+Order, cap, top rows, compatible triples, output order, cap 9 4 5 0 16 5
+Single-centre outputs, variant, near, order, directions demand False 182 8
+Single-centre outputs, variant, near, order, directions shielded False 208 8
+Single-centre outputs, variant, near, order, directions pentagon False 166 8
+Single-centre outputs, variant, near, order, directions open False 171 7
+Single-centre outputs, variant, near, order, directions six False 146 8
+Single-centre outputs, variant, near, order, directions demand True 182 8
+Single-centre outputs, variant, near, order, directions shielded True 208 8
+Single-centre outputs, variant, near, order, directions pentagon True 166 8
+Single-centre outputs, variant, near, order, directions open True 171 7
+Single-centre outputs, variant, near, order, directions six True 146 8
+python3 -B RamseyRelative/Private/four.py
+Minimum degree, support families, triangle, noncritical edge 3 0 0 0
+Minimum degree, support families, triangle, noncritical edge 4 0 0 0
+Minimum degree, support families, triangle, noncritical edge 5 1 0 1
+Minimum degree, support families, triangle, noncritical edge 6 16 1 15
+Critical diameter-two graph, core order, cap, extended order, cap 13 4 17 5
+Residual graph, order, cap, extended order, cap 16 5 20 6
+Residual graph, order, cap, extended order, cap 20 6 24 7
+python3 -B RamseyRelative/Private/core.py
+Order, graphs, with disjoint pair, disconnected among them, path outputs, independent outputs 3 1 1 1 1 1
+Order, graphs, with disjoint pair, disconnected among them, path outputs, independent outputs 4 23 23 19 19 19
+Order, graphs, with disjoint pair, disconnected among them, path outputs, independent outputs 5 376 346 151 211 121
+Order, graphs, with disjoint pair, disconnected among them, path outputs, independent outputs 6 5789 4477 1906 2836 2956
+Product factor order, independent sets, tops, private tops, outside pairs, hitting numbers 12 144 27 12 1521 4 3
+Product example verified: 24 exterior vertices, 31 output vertices, cap 9
+python3 -B RamseyRelative/Private/middle.py
+Four contacts, triangle-free labellings, surviving records 148 8
+Abstract exterior, rank, tops, troublesome traces, outside middle rows 8 4 2 4 0
+python3 -B RamseyRelative/Private/centres.py
+With private witnesses False [('frozen', 122), ('hosts', 2906), ('lower', 228), ('lower_off_p', 82), ('near', 906), ('thin_near', 124), ('thin_top', 18), ('top', 18)]
+With private witnesses True [('hosts', 2906), ('near', 453)]

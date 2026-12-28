@@ -10,6 +10,17 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## A single outside transversal
+
+[The private-maximum construction](Private/README.md) resolves the unique
+outside transversal case for the one-bare alternating root. The pivot
+also gives an induced extension by four vertices at one additional
+unit of cap for triangle-free graphs with a vertex of degree at most
+six, when the original cap is at least three. A separate seven-site
+test can work without any intermediate three-site core. A failure
+now needs both signed exteriors connected, with no outside transversal
+on either shore of either sign.
+
 ## Shared exterior contacts
 
 [Coupling the opposite triangles](Shared/README.md) gives a repair
