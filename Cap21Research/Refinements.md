@@ -3351,6 +3351,134 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Ordered fourth deletion at 177
+
+The [order-177 classification](lean/Fourth177.lean) concerns the cell
+with support 94, 35 preliminary deletions and peak −20. A branch fixes
+the signs of H and Z and the light and broad layer counts. H counts the
+broad-only survivors. Z counts deletions of excess at least 12.
+X counts bare crossings. The table below applies separately to each
+incidence mode.
+
+| H | Z | Prior pairs | Excluded | Retained | Retained branches |
+|---|---|---:|---:|---:|---:|
+| Zero | Zero | 223 | 14 | 209 | 9 |
+| Zero | Positive | 246 | 33 | 213 | 10 |
+| Positive | Zero | 764 | 59 | 705 | 43 |
+| Positive | Positive | 894 | 154 | 740 | 47 |
+| Total | | 2,127 | 260 | 1,867 | 109 |
+
+The only branch to disappear has H and Z positive and layer counts
+(7,10). Its previous range consisted of X = 0 alone. Another 91
+branches lose an upper interval and 18 keep their old range.
+[FourthGrid177](lean/FourthGrid177.lean) checks the table counts and
+[FourthRanges177](lean/FourthRanges177.lean) proves the exact intervals.
+The [summary](fourth_ranges177.csv) includes all 110 input branches.
+Blank endpoints indicate the empty range.
+
+### Reserving the fourth state
+
+A state (m,b,a,q,e,B) records the initial marked and bare degrees,
+the initial bare and marked degrees into the initial support, the
+live marked excess and the bare degree at selection. Its shifted
+score is 3e + 2B − 26. [FourthTrial](lean/FourthTrial.lean) takes four
+distinct preliminary vertices from the adaptive series. Each selected
+score dominates all preliminary scores still to come.
+
+Let u = b₂ − B₂ and v = b₃ − B₃. The bare edge between the first
+two vertices has indicator u. Write i and j for the bare edges
+from the first and second vertices to the third. These are bits
+with i+j = v. The three residual budgets are nonnegative, and
+
+    b₄ − B₄ ≤ min(1, a₁ − u − i) + min(1, a₂ − u − j) + min(1, a₃ − v).
+
+[FourthProfile177](lean/FourthProfile177.lean) checks the two possible
+values of i. With common denominator D, each chosen state must have
+at least D times its multiplicity among the four. Only identical
+states pool their mass. The mass strictly above the fourth score
+equals D times the number of earlier states strictly above it.
+Additional ties at the fourth score are allowed.
+
+[FourthPrices](lean/FourthPrices.lean) adds a nonnegative premium
+for the fourth state and a signed price on the strictly higher mass.
+[FourthBridge](lean/FourthBridge.lean) proves their funding on the
+actual graph. [FourthGenerator](lean/FourthGenerator.lean) enumerates
+compatible states and proves soundness, retaining the previous checker
+for shorter series. [FourthDual](lean/FourthDual.lean) turns any
+matching rational profile into an obstruction to every fitted price
+for these states.
+
+### Five cumulative score tests
+
+Let W(g) be the preliminary numerator mass with shifted score at least
+g. For each g in {2,3,4,5,6} impose
+
+    W(g) ≤ 3D   or   W(g) ≥ 4D.
+
+The theorem `fourthGaps177` proves that adding these five tests to the
+three-deletion relaxation gives exactly the fourth-deletion projection
+on the prior table. This equivalence allows the host and tag weights
+to change. It concerns existence at a given branch and X.
+
+Here is why the additional row information in the price proof follows
+from these tests. [FourthBand](lean/FourthBand.lean) proves that the
+selected prefix reserves its multiplicity in every subset of preliminary
+states. If a subset has exactly its reserved mass, every further
+restriction of it does too. The proof subtracts the lower bound on
+the complementary subset. All rows strictly above the last selected
+score have exactly their reserved mass.
+
+[FourthGap](lean/FourthGap.lean) applies this to a three-state prefix.
+If W(g) ≤ 3D and the third score is below g, the contributing rows
+lie strictly above it. If the third score is at least g, the three
+reserved units already exhaust the upper bound. In either case every
+subcount in this band is integral in units of D. In particular, when
+W(4) < 4D, the mass at score at least 4 with a ≥ 4 is an integral
+multiple of D. This is the extra count used in one branch of the
+price proof. The theorem `fourthBand177` gives the equivalent test
+using the bare-crossing model, five clipped counts and this subcount.
+
+### Full-domain exclusions and attainments
+
+For each [first excluded X](lean/FourthBounds177.lean), the proof
+allows the first host, remaining rows, denominator and integral
+counts to vary. It uses six previous affine prices and 137 new
+[price certificates](fourth_cuts177.json). The 247,379 candidate
+rows comprise 135,744 survivor choices, 23,387 preliminary choices,
+5,253 final choices and 82,995 inactive choices. [FourthVector](lean/FourthVector.lean)
+checks the signed prices on preliminary rows. [FourthFee](lean/FourthFee.lean)
+proves the lower bound for every count interval. A negative weight
+on W(g) requires an upper endpoint below four. The tagged price
+vanishes whenever the clipped count at four could be four.
+
+The [decision trees](lean/FourthQuotes.lean) use 668 first-score bands,
+1,022 count splits and 1,693 pairs of affine bounds. At each leaf the
+two bounds cover complementary integer ranges of H+A. Three leaves
+also split on H. [FourthScreen](lean/FourthScreen.lean) proves the
+tree checker sound. A positive coefficient on X extends each strict
+exclusion to every larger X. Independent integer replay checks
+1,156,680 combinations of first score and ordered clipped counts.
+The minimum scaled strict gap is 26,066.
+
+Only 142 of the 2,127 previous assignments admit a whole fourth
+state with the designated first three states held fixed. All 1,985
+failures have 3D < W(2) < 4D. Of those, 470 also fail at 3 alone
+among the remaining thresholds, and 1,465 fail at both 3 and 4.
+Reweighting recovers 1,725 of the failed pairs.
+
+The 214 [endpoint certificates](lean/FourthEnds177.lean) use a common
+ordered quadruple, H, A and minimum Z at both ends of each nonempty
+range. Four ranges are singletons. [FourthInterval](lean/FourthInterval.lean)
+proves that scaling and concatenating profiles preserves the reserved
+states and attains every intermediate X. The resulting profiles work
+in both incidence modes. They obstruct the full four-deletion checker
+at 177. The graph threshold proved in this project remains 178.
+
+Run `python3 -B search_fourth177.py` in Cap21Research. It reconstructs
+the [complete table](fourth177.csv) from Lean, checks the mixtures and
+recomputes the column maxima and price trees using integer arithmetic.
+No optimization software is required for the replay.
+
 ## Ordered third deletion at 177
 
 The [classification](lean/Third177.lean) is for the cell (94, 35, −20).

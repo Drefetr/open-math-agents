@@ -169,6 +169,24 @@ THIRD_BLOCKS = [
     (49, 52), (53, 54), (55, 57), (58, 59), (60, 62), (63, 64), (66, 67), (69, 70),
     (77, 78), (79, 88), (95, 101), (106, 111), (115, 116), (117, 119), (120, 121), (122,),
 ]
+FOURTH_GROUPS = [
+    ["FourthProfile177", "FourthPlans", "FourthVector", "FourthBounds177"],
+    ["FourthInterval", "FourthTrial", "FourthBand", "FourthPrices", "FourthGrid177"],
+    ["FourthRanges177", "FourthGap", "FourthFee", "FourthDual", "FourthGenerator", "FourthBridge"],
+    ["FourthScreen", *[f"FourthSigned{k}" for k in range(35)]],
+    ["FourthQuotes", *[f"FourthColumns{k:02d}" for k in range(137)]],
+    ["FourthReduce", *[f"FourthBlock{k:02d}_177" for k in range(1, 56)]],
+    ["FourthExclusions", "FourthEnds177"], ["Fourth177"],
+]
+FOURTH_BLOCKS = [
+    (1, 2), (3, 4), (5, 6), (7, 8), (9, 11), (12, 13), (14, 15), (16, 17),
+    (19, 20), (21, 22), (23, 24), (26, 27), (29, 30), (31, 32), (33, 34), (35, 37),
+    (38, 39), (40, 41), (42, 43), (44, 45), (46, 47), (48, 49), (51, 52), (53, 54),
+    (55, 57), (58, 59), (60, 62), (63, 64), (66, 67), (69, 70), (72, 74), (75, 76),
+    (77, 78), (79, 81), (82, 83), (84, 85), (86, 89), (90, 91), (93, 94), (95, 96),
+    (97, 98), (99, 100), (101, 102), (103, 104), (105, 106), (108, 109), (110, 111), (113, 114),
+    (115, 117), (118, 120), (121, 122), (18, 25), (73, 87), (88, 92), (119,),
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -177,7 +195,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -611,6 +629,36 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Fourth177": {"fourthCandidate177", "fourthWitness177", "fourthMinimum177", "fourthTable177",
+                   "fourthRange177", "fourthClassification177", "fourthBand177", "fourthGaps177",
+                   "fourthObstruction177", "fourthCell177", "fourthCheck177", "fourthNotCovered177",
+                   "fourthCovered178"},
+    "FourthBand": {"reserve_three", "reserve", "exact_above", "toBand"},
+    "FourthBounds177": {"distinctCuts"},
+    "FourthBridge": {"columns_sum", "terminal", "select_graph"},
+    "FourthDual": {"paid", "obstructionByFour", "fourthObstruction"},
+    "FourthEnds177": {"fourthEnds177"},
+    "FourthExclusions": {"allQuotes", "barred", "impossible"},
+    "FourthFee": {"chargedRow", "fundedTerm", "pricedBound"},
+    "FourthGap": {"necessary", "saturated", "ofGaps"},
+    "FourthGenerator": {"mem_states", "sound", "checkCell_sound"},
+    "FourthGrid177": {"fourthGrid177", "fourthSize177", "fourthLookup177", "fourthEndFor177"},
+    "FourthInterval": {"appendUnit", "add", "common"},
+    "FourthPlans": {"checkStay"},
+    "FourthPrices": {"inherit_cell"},
+    "FourthProfile177": {"previous", "certify"},
+    "FourthQuotes": {"thresholds", "tests"},
+    "FourthRanges177": {"fourthPartition177", "fourthIntervals177"},
+    "FourthReduce": {"reduced136"},
+    "FourthScreen": {"reuse", "upper", "test_sound", "partition",
+                      "sound", "screen_sound"},
+    "FourthTrial": {"quadruple_record"},
+    "FourthVector": {"pre_bound"},
+    **{f"FourthColumns{k:02d}": {f"checked{k}"} for k in range(137)},
+    **{f"FourthSigned{k}": {f"signed{4*k}"} for k in range(35)},
+    **{f"FourthBlock{k:02d}_177": {f"fourth{side}{i}" for i in indices
+                                    for side in (["Top"] if i in (20, 70, 88, 122) else ["Top", "Zero"])}
+       for k, indices in enumerate(FOURTH_BLOCKS, 1)},
     "Third177": {"thirdFirst177", "thirdCandidate177", "thirdWitness177", "thirdMinimum177", "thirdTable177", "thirdClassification177",
                  "thirdRange177", "thirdBand177", "thirdObstruction177", "thirdCell177", "thirdCheck177", "thirdNotCovered177", "thirdCovered178"},
     "ThirdBand": {"lower", "upper"},
@@ -894,6 +942,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_z177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_second177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_third177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_fourth177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -983,7 +1032,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

@@ -12,6 +12,27 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Ordered fourth deletion at 177
+
+At (94, 35, −20), **1,867 of 2,127 branch/X pairs survive** in both
+incidence modes. The fourth deletion eliminates 260 pairs. One of
+the 110 previous branches disappears, 91 lose an upper interval and
+18 remain unchanged. Every nonempty range starts at zero. The
+[branch summary](fourth_ranges177.csv) gives the exact ranges and the
+[complete table](fourth177.csv) identifies the witnesses and exclusions.
+
+[Fourth177.lean](lean/Fourth177.lean) also proves a shorter test.
+Start with the three-deletion model. For each shifted score threshold
+from 2 through 6, require the cumulative preliminary mass at or above
+that score to be at most three units or at least four. After allowing
+host reweighting, these five tests give exactly the same branch/X
+pairs as reserving a fourth whole deletion state.
+
+The [derivation](Refinements.md#ordered-fourth-deletion-at-177)
+explains the bare-edge budgets, the proof for tied states and the
+full-domain price checks. The surviving profiles rule out coverage
+by the four-deletion checker. The graph theorem at 177 remains open.
+
 ## Ordered third deletion at 177
 
 At (94, 35, −20), reserving a third whole preliminary deletion leaves
@@ -747,7 +768,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-1,198 modules, their kernel replays and 2,986 axiom reports. The permitted axioms
+1,446 modules, their kernel replays and 3,433 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -792,6 +813,7 @@ Run `python3 -B search_spectrum177.py` for every intermediate assignment.
 Run `python3 -B search_z177.py` for the integral Z witnesses and their first deletion types.
 Run `python3 -B search_second177.py` for both ordered units and all five full-domain exclusions.
 Run `python3 -B search_third177.py` for the three-deletion classification and endpoint mixtures.
+Run `python3 -B search_fourth177.py` for the four-deletion table, interval witnesses and signed price trees.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
