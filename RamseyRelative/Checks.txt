@@ -1,0 +1,65 @@
+61 directions cover 8256 pairs and 31 peaks
+255936 cells, minimum integer margin 27514 at s=33, k=13, m=-10
+limiting direction 46, 28355184 comparisons
+81 directions cover 10296 pairs and 34 peaks
+350064 cells, minimum integer margin 35395 at s=67, k=25, m=-15
+Capped replay at 176: 433505 covered, 25406 residual, 112 directions.
+Strict degree comparison at 176: minimum 92.
+Reach cover 90 directions, 12403 rows, 458911 cells, 41301990 comparisons, minimum 113856 at (71, 36) peak -18, table 32.
+Selector length 19641
+Checked 134 packed child values for cap 19
+Checked 147 packed child values for cap 20
+Checked 160 packed child values for cap 21
+C=19 n=147 degree minimum=+19 at d=19
+C=20 n=162 degree minimum=+80 at d=20
+C=21 n=176 degree minimum=+92 at d=21
+C=21 n=173 degree minimum=+1 at d=21
+C=21 n=172 degree minimum=-30 at d=21
+C=21 n=171 degree minimum=-55 at d=21
+C=19 archive   minimum=27514 at (33, 13, -10) better=0 worse=0 uncovered=0
+C=19 scalar    minimum=-471577 at (40, 16, -13) better=98799 worse=108351 uncovered=7
+C=19 joint     minimum=27514 at (33, 13, -10) better=177667 worse=0 uncovered=0
+C=19 crossing  minimum=27514 at (33, 13, -10) better=177667 worse=0 uncovered=0
+extra improvements from crossing: 0
+C=20 archive   minimum=35395 at (67, 25, -15) better=0 worse=0 uncovered=0
+C=20 scalar    minimum=-871439 at (62, 25, -13) better=171174 worse=118797 uncovered=18
+C=20 joint     minimum=302591 at (55, 23, -12) better=213101 worse=0 uncovered=0
+C=20 crossing  minimum=302591 at (55, 23, -12) better=220624 worse=0 uncovered=0
+extra improvements from crossing: 21712
+C=21 archive   minimum=113856 at (71, 36, -18) better=0 worse=0 uncovered=0
+C=21 scalar    minimum=-122099 at (72, 34, -17) better=117889 worse=86871 uncovered=1
+C=21 joint     minimum=117581 at (92, 37, -21) better=166010 worse=0 uncovered=0
+C=21 crossing  minimum=117581 at (92, 37, -21) better=172151 worse=0 uncovered=0
+extra improvements from crossing: 37496
+Exhaustive three-step checks: 3024
+C s k sigma schedule sumR Variable Reach scalar lambda DP refined discount paid
+19 70 23 70 touch -159 20 20 226/11 2/11 22 22 20 902
+19 70 23 70 coupled -67 20 20 226/11 2/11 22 22 20 1086
+19 62 19 80 touch -111 9 9 106/11 1/11 10 10 18 738
+19 62 19 80 coupled -94 9 9 106/11 1/11 10 10 18 772
+20 70 26 42 touch -266 19 19 227/11 3/11 22 22 20 1024
+20 70 26 42 coupled -172 22 22 266/11 4/11 26 26 20 1212
+20 70 26 42 labelled - 45 45 189/4 3/8 50 50
+21 94 35 40 touch -460 21 21 225/11 1/11 22 22 30 1336
+21 94 35 40 coupled -310 21 21 225/11 1/11 22 22 30 1636
+21 94 35 40 labelled - 71 71 763/11 3/11 72 72
+C=19  refunds=(4,11)  only failure t=10  slack t=9,10,11,20: (6, -32, 6, 348)
+C=20  refunds=(4,11)  only failure t=10  slack t=9,10,11,20: (0, -40, 0, 360)
+C=21  refunds=(4,11)  only failure t=10  slack t=9,10,11,20: (18, -24, 18, 396)
+n=1  labelled K4-free graphs=1  safe anchors=2
+n=2  labelled K4-free graphs=2  safe anchors=7
+n=3  labelled K4-free graphs=8  safe anchors=48
+n=4  labelled K4-free graphs=63  safe anchors=654
+n=5  labelled K4-free graphs=958  safe anchors=17329
+n=6  labelled K4-free graphs=27626  safe anchors=872292
+Labelled triangle-free graphs through 6: 6228, one-pair successes: 27841, larger successes: 21375
+C=15, fixed red side 30 -> 34, alpha=15
+C=19, fixed red side 38 -> 42, alpha=19
+C=20, fixed red side 40 -> 44, alpha=20
+C=21, fixed red side 42 -> 46, alpha=21
+C=15, n=31, S=15, alpha=(15,14), red (#max, extends)=[(32, False), (16, True)], simultaneous=(False,False)
+C=19, n=39, S=19, alpha=(19,18), red (#max, extends)=[(32, False), (16, True)], simultaneous=(False,False)
+C=20, n=41, S=20, alpha=(20,19), red (#max, extends)=[(32, False), (16, True)], simultaneous=(False,False)
+C=21, n=43, S=21, alpha=(21,20), red (#max, extends)=[(32, False), (16, True)], simultaneous=(False,False)
+C7: no fixed extension, no full pair, selective (0,3) gives 8 at cap 3
+6228 labelled triangle-free graphs, accepted pairs (degree-two test, local, exact)=[30601, 42658, 44878], local with shared neighbour=12057, joint local passes=3453
