@@ -306,7 +306,112 @@ DOWN_GROUPS = [
     ["DownColumns174", "DownLower174"], ["DownGate174", "DownTable174"],
     ["Tables174", "DownSelector174"], DOWN_BATCHES + DOWN_BANDS,
     ["Certified174"], ["All174"], ["Endpoint174"]]
-HANDWRITTEN = DOWN_CORE + PRIORITY_CORE + REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
+NESTED = ROOT / "nested"
+NESTED_COLS = ["NestedCol" + key for key in (
+    "now0 now1 now2 start0 start1 start2 onroom onH off21 offholes "
+    "offX12 offX16 offX18 offX19 offX20 onX0 onX4 onX6 onX8 onX10 onX12").split()]
+NESTED_LIMITS = [f"NestedColbound{s}" for s in range(25, 36)]
+NESTED_CHILD = [f"Child173_{k}" for k in range(1, 28)]
+NESTED_LINES = [f"Lines173_{i}" for i in (1, 10, 19)]
+NESTED_WALKS = ["Duo", "Trio"]
+NESTED_BATCHES = {
+    "Duo": [4]*58 + [2],
+    "Trio": [4]*21 + [2, 7, 6, 5, 2, 8, 8, 2] + [8]*9 + [5] + [8]*7 + [4] + [8]*4 + [4, 6],
+}
+
+
+def both(*labels):
+    return [walk+key+"173" for walk in NESTED_WALKS for key in labels]
+
+
+def pieces():
+    for walk, sizes in NESTED_BATCHES.items():
+        a = 0
+        for j, count in enumerate(sizes):
+            yield f"{walk}Batch173_{j}", {f"valid{i}" for i in range(a, a+count)}
+            a += count
+        lo, top, step = (44, 174, 8) if walk == "Duo" else (20, 44, 2)
+        for j, start in enumerate(range(lo, top, step)):
+            yield f"{walk}Band173_{j}", {f"support{s}" for s in range(start, min(start+step, top))}
+
+
+NESTED_PARTS = dict(pieces())
+NESTED_GROUPS = [
+    NESTED_COLS + ["NestedContact", "NestedGraph", "TripleFit173", "TripleRun173"],
+    ["NestedFull", "NestedLoss", "NestedRamsey", "TripleCredit173", "TripleEnergy173", "TriplePeak173"],
+    ["NestedChild", "NestedPivot", "TripleCuts173", "TripleRows173"],
+    ["NestedBound", "NestedLink", "TripleBalance173"],
+    ["NestedActive", "NestedCheck", "TripleLast173"],
+    NESTED_CHILD + ["NestedExterior", "NestedLine"],
+    NESTED_LINES + ["NestedRetain"], ["NestedRate", "NestedTwenty"],
+    ["NestedCore"], ["NestedVolume"], ["NestedEqual"], ["NestedLimit"],
+    NESTED_LIMITS + ["NestedState"], ["NestedOffer", "NestedRegions"],
+    both("Fit") + ["NestedVector"], both("Rows", "Terminal") + ["NestedTest"],
+    both("Columns", "Lower"), both("Gate", "Table"), both("Selector", "Tables"),
+    list(NESTED_PARTS), both("Certified"), both("All"), ["Endpoint173"]]
+NESTED_MODULES = (NESTED_COLS + NESTED_LIMITS + NESTED_CHILD + NESTED_LINES
+                  + both("Tables", "Certified", "All") + list(NESTED_PARTS))
+NESTED_CORE = [m for group in NESTED_GROUPS for m in group if m not in NESTED_MODULES]
+NESTED_DATA = NESTED_COLS + NESTED_LIMITS + both("Tables", "Fit") + ["TripleFit173"]
+NESTED_REPORTS = {
+    **NESTED_PARTS,
+    **{f"Child173_{i}": {f"valid{i}"} for i in range(1, 28)},
+    **{f"Lines173_{i}": {f"line{k}" for k in range(i, i+9)} for i in (1, 10, 19)},
+    "DuoAll173": {"covered173"},
+    "DuoCertified173": {"certified"},
+    "DuoColumns173": {"liveTest_ok"},
+    "DuoGate173": {"comparison173", "funding", "no_cap21_of_covered", "no_colourable173", "terminal", "upper"},
+    "DuoLower173": {"lower"},
+    "DuoRows173": {"charge_bound"},
+    "DuoSelector173": {"bandSound", "hit", "row"},
+    "DuoTable173": {"sound"},
+    "DuoTerminal173": {"terminalBy"},
+    "Endpoint173": {"covered173", "limiting173", "no_cap21_173", "no_cap21_of_173_le", "safe22", "twenty_two"},
+    "NestedActive": {"active_cost"},
+    "NestedBound": {"comparison"},
+    "NestedCheck": {"checked"},
+    "NestedChild": {"child_bound"},
+    "NestedContact": {"contacts", "deficit_bound"},
+    "NestedCore": {"full_core"},
+    "NestedEqual": {"equal_bound"},
+    "NestedExterior": {"outside_cost"},
+    "NestedFull": {"room"},
+    "NestedGraph": {"reduce"},
+    "NestedLimit": {"row_limit"},
+    "NestedLine": {"of_cost"},
+    "NestedLink": {"removed_link"},
+    "NestedLoss": {"lost_sum", "reverse_charge"},
+    "NestedOffer": {"extra_le"},
+    "NestedPivot": {"cap_kept", "kept_cost"},
+    "NestedRamsey": {"retain"},
+    "NestedRate": {"rate_ok"},
+    "NestedRegions": {"region_sound"},
+    "NestedRetain": {"small_bound"},
+    "NestedState": {"honest"},
+    "NestedTest": {"degreeTest_ok", "off_ok"},
+    "NestedTwenty": {"full_twenty", "through"},
+    "NestedVector": {"onTerm", "portions"},
+    "NestedVolume": {"large_volume"},
+    "TrioAll173": {"covered173"},
+    "TrioCertified173": {"certified"},
+    "TrioColumns173": {"liveTest_ok"},
+    "TrioGate173": {"comparison173", "funding", "no_cap21_of_covered", "no_colourable173", "terminal", "upper"},
+    "TrioLower173": {"lower"},
+    "TrioRows173": {"charge_bound"},
+    "TrioSelector173": {"bandSound", "hit", "row"},
+    "TrioTable173": {"sound"},
+    "TrioTerminal173": {"terminalBy"},
+    "TripleBalance173": {"sum_charge"},
+    "TripleCredit173": {"bareCrossing", "sevenBound", "splitCredit"},
+    "TripleCuts173": {"cuts_bound"},
+    "TripleEnergy173": {"suffix", "threshold"},
+    "TripleLast173": {"exactPeak", "maxRun"},
+    "TriplePeak173": {"labels179", "peak173"},
+    "TripleRows173": {"charge_bound"},
+    "TripleRun173": {"bill", "buildRun", "threshold"},
+}
+
+HANDWRITTEN = NESTED_CORE + DOWN_CORE + PRIORITY_CORE + REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
@@ -319,6 +424,7 @@ HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    **NESTED_REPORTS,
     "DownColumns174": {"liveTest_ok", "degreeTest_ok"},
     "DownContact174": {"contacts", "deficit_bound"},
     "DownGate174": {"comparison174", "no_colourable174", "terminal", "funding", "upper", "no_cap21_of_covered"},
@@ -1179,6 +1285,8 @@ def inputs():
         raise ValueError("Incomplete order-177 certificate set")
     if set(REACH_MODULES) != {f.stem for f in REACH.glob("*.lean")}:
         raise ValueError("Incomplete order-176 certificate set")
+    if set(NESTED_MODULES) != {f.stem for f in NESTED.glob("*.lean")}:
+        raise ValueError("Incomplete order-173 certificate set")
     if set(DOWN_MODULES) != {f.stem for f in DOWN.glob("*.lean")}:
         raise ValueError("Incomplete order-174 certificate set")
     if set(PRIORITY_MODULES) != {f.stem for f in PRIORITY.glob("*.lean")}:
@@ -1243,6 +1351,11 @@ def arithmetic():
         assert inventory(DOWN) == expected174
         print(run(sys.executable, "-B", "down174.py", down), end="", flush=True)
         assert inventory(down) == expected174
+        nested = Path(tmp) / "nested"
+        expected173 = (ROOT / "Nested.sha256").read_text()
+        assert inventory(NESTED) == expected173
+        print(run(sys.executable, "-B", "descend173.py", nested), end="", flush=True)
+        assert inventory(nested) == expected173
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
@@ -1265,7 +1378,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "frontier177.py"), end="", flush=True)
-    print("Verified all six orders, comparison tables and all generated files.", flush=True)
+    print("Verified all seven orders, comparison tables and all generated files.", flush=True)
 
 
 def audit(name, src, log):
@@ -1275,7 +1388,7 @@ def audit(name, src, log):
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
     if not reports and not (
-        name.startswith("Col179") or name in REACH_AXES or name in DOWN_AXES or name in PRIORITY_AXES or name in {
+        name.startswith("Col179") or name in NESTED_DATA or name in REACH_AXES or name in DOWN_AXES or name in PRIORITY_AXES or name in {
             "DownFit174", "Tables174", "PriorityFit175", "Tables175", "ReachFit176", "Tables176", "CappedFit177",
             "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"
         }
@@ -1332,7 +1445,9 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name in DOWN_MODULES:
+        if name in NESTED_MODULES:
+            folder = NESTED
+        elif name in DOWN_MODULES:
             folder = DOWN
         elif name in PRIORITY_MODULES:
             folder = PRIORITY
@@ -1368,7 +1483,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
                ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
-    groups += CAPPED_GROUPS + REACH_GROUPS + PRIORITY_GROUPS + DOWN_GROUPS
+    groups += CAPPED_GROUPS + REACH_GROUPS + PRIORITY_GROUPS + DOWN_GROUPS + NESTED_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

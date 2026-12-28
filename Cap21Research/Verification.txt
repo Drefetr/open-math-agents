@@ -1,17 +1,18 @@
-Cap 21, full coverage at orders 174, 175, 176, 177, 178 and 179
+Cap 21, full coverage at orders 173, 174, 175, 176, 177, 178 and 179
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lean134, AdaptiveClosure and the cap-20 core from dd8cf0dbcdf33ab13e32cfc9303638d144c039ed
 Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-1790 modules in lean/ and 500 generated modules and one staged WitnessOrder module
-2291 compilations and 2291 leanchecker replays passed
-Compiled and replayed 70 new modules for the exact last peak, contact deficits, full order-174 cover and graph theorem.
+1841 modules in lean/ and 709 generated modules and one staged WitnessOrder module
+2551 compilations and 2551 leanchecker replays passed
+Compiled and replayed 260 new modules for the nested comparison, price tables, full order-173 cover and graph theorem.
 Prior replays of WitnessOrder.FourMasks, FourTens, SharpDensity, SmallDensity, Recipients, ClientFive, Density, Local, Drop, Survival, Response, Payers and Bridge outside the cap-21 count.
-Retained 2221 unchanged module checks from 5e71c71618c39d6806b1effc8a6fe7399ec108f3.
-Replayed verify.py arithmetic and inventories, including regeneration of all six full covers.
-6475 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+Retained 2291 unchanged module checks from db8b6ecfcf2df9ec098198eb096d22f8adf256b9.
+Replayed verify.py arithmetic and inventories, including regeneration of all seven full covers.
+7304 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+The 105 prior prices leave 25408 cells at 173. Two peak scores, 320 direct prices and 217 regional prices cover all 301975 cells.
 The 45 original directions cover 286229 of 302250 cells at 174. The exact last peak and contact discounts give a cover of 105 directions, 1310 lines and 20392 selector entries.
 The 90 original directions cover 428424 of 453102 cells at 175. The new priority walk uses 45 directions, 571 lines and 17930 selector entries.
 The 112 unmodified capped prices cover 433505 of 458911 cells at 176. The 90-direction cover uses 1169 lines and 19641 selector entries.
@@ -67,6 +68,15 @@ Priority replay at 174: 286229 covered, 16021 residual, 45 directions.
 Strict degree comparison at 174: minimum 30.
 Down cover 105 directions, 12090 rows, 302250 cells, 31736250 comparisons, minimum 26179 at (30, 10) peak 9, table 77.
 Selector length 20392
+105 directions replayed, 25408 residual cells out of 298375.
+140 exceptional cells. 63 empty, 63 single-price and 14 split cells.
+2 direct 290875 minimum 891 remaining 0
+2 234 tables 3162 lines 20456 selections
+Duo 59
+3 direct 10960 minimum 299 remaining 140
+3 303 tables 3352 lines 709 selections
+Trio 53
+All 301975 cells at 173 pass. Strict comparison minimum 1.
 177 replay, 29744448 comparisons, 442941 of 464757 covered, 21816 residual, comparison margin 125.
 177 witness at (94, 35, -20), denominator 4, 46 hosts, 12 tags, degrees [8504, 8486], comparisons [48, 0], seven totals (0, 7, 0, 9, 7), marked payment (1332, 1332).
 Parameterized paired replay controls passed for caps 20 and 22.
@@ -217,7 +227,7 @@ Candidate counts [135744  23387   5253  82995]
 Sorted prices, 483 new, 3 reused, 247379 columns, 752 first-score bands, 10953 count splits, 11734 step pairs, 13960128 score/count cases, minimum scaled gap 18900
 Frontier177, 247379 columns, 12188 inactive hosts, 21 thresholds
 Upper 4205779123 < target 4211405765, gap 5626642, all 444 branch/X pairs excluded
-Verified all six orders, comparison tables and all generated files.
+Verified all seven orders, comparison tables and all generated files.
 
 lean/Comparison21.lean
 'Erdos151.Cap21.floor20' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11276,3 +11286,1352 @@ lean/Endpoint174.lean
 'Erdos151.Cap21.Down.no_cap21_of_174_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Down.twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Endpoint174
+nested/NestedColnow0.lean
+replaying NestedColnow0
+nested/NestedColnow1.lean
+replaying NestedColnow1
+nested/NestedColnow2.lean
+replaying NestedColnow2
+nested/NestedColstart0.lean
+replaying NestedColstart0
+nested/NestedColstart1.lean
+replaying NestedColstart1
+nested/NestedColstart2.lean
+replaying NestedColstart2
+nested/NestedColonroom.lean
+replaying NestedColonroom
+nested/NestedColonH.lean
+replaying NestedColonH
+nested/NestedColoff21.lean
+replaying NestedColoff21
+nested/NestedColoffholes.lean
+replaying NestedColoffholes
+nested/NestedColoffX12.lean
+replaying NestedColoffX12
+nested/NestedColoffX16.lean
+replaying NestedColoffX16
+nested/NestedColoffX18.lean
+replaying NestedColoffX18
+nested/NestedColoffX19.lean
+replaying NestedColoffX19
+nested/NestedColoffX20.lean
+replaying NestedColoffX20
+nested/NestedColonX0.lean
+replaying NestedColonX0
+nested/NestedColonX4.lean
+replaying NestedColonX4
+nested/NestedColonX6.lean
+replaying NestedColonX6
+nested/NestedColonX8.lean
+replaying NestedColonX8
+nested/NestedColonX10.lean
+replaying NestedColonX10
+nested/NestedColonX12.lean
+replaying NestedColonX12
+lean/NestedContact.lean
+'Erdos151.Cap21.Nested.Contact.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Contact.deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedContact
+lean/NestedGraph.lean
+'Erdos151.Cap21.Nested.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedGraph
+lean/TripleFit173.lean
+replaying TripleFit173
+lean/TripleRun173.lean
+'Erdos151.Cap21.Triple.buildRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.Run.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.Run.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleRun173
+lean/NestedFull.lean
+'Erdos151.Cap21.Nested.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedFull
+lean/NestedLoss.lean
+'Erdos151.Cap21.Nested.lost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.reverse_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedLoss
+lean/NestedRamsey.lean
+'Erdos151.Cap21.Nested.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedRamsey
+lean/TripleCredit173.lean
+'Erdos151.Cap21.Triple.Run.bareCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.Run.sevenBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.splitCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleCredit173
+lean/TripleEnergy173.lean
+'Erdos151.Cap21.Triple.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleEnergy173
+lean/TriplePeak173.lean
+'Erdos151.Cap21.Triple.Run.labels179' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Triple.Run.peak173' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriplePeak173
+lean/NestedChild.lean
+'Erdos151.Cap21.Nested.child_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedChild
+lean/NestedPivot.lean
+'Erdos151.Cap21.Nested.cap_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.kept_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedPivot
+lean/TripleCuts173.lean
+'Erdos151.Cap21.Triple.cuts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleCuts173
+lean/TripleRows173.lean
+'Erdos151.Cap21.Triple.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleRows173
+lean/NestedBound.lean
+'Erdos151.Cap21.Nested.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedBound
+lean/NestedLink.lean
+'Erdos151.Cap21.Nested.removed_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedLink
+lean/TripleBalance173.lean
+'Erdos151.Cap21.Triple.sum_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleBalance173
+lean/NestedActive.lean
+'Erdos151.Cap21.Nested.active_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedActive
+lean/NestedCheck.lean
+'Erdos151.Cap21.Nested.checked' depends on axioms: [propext, Quot.sound]
+replaying NestedCheck
+lean/TripleLast173.lean
+'Erdos151.Cap21.TripleLast.maxRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.TripleLast.exactPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TripleLast173
+nested/Child173_1.lean
+'Erdos151.Cap21.Nested.valid1' depends on axioms: [propext, Quot.sound]
+replaying Child173_1
+nested/Child173_2.lean
+'Erdos151.Cap21.Nested.valid2' depends on axioms: [propext, Quot.sound]
+replaying Child173_2
+nested/Child173_3.lean
+'Erdos151.Cap21.Nested.valid3' depends on axioms: [propext, Quot.sound]
+replaying Child173_3
+nested/Child173_4.lean
+'Erdos151.Cap21.Nested.valid4' depends on axioms: [propext, Quot.sound]
+replaying Child173_4
+nested/Child173_5.lean
+'Erdos151.Cap21.Nested.valid5' depends on axioms: [propext, Quot.sound]
+replaying Child173_5
+nested/Child173_6.lean
+'Erdos151.Cap21.Nested.valid6' depends on axioms: [propext, Quot.sound]
+replaying Child173_6
+nested/Child173_7.lean
+'Erdos151.Cap21.Nested.valid7' depends on axioms: [propext, Quot.sound]
+replaying Child173_7
+nested/Child173_8.lean
+'Erdos151.Cap21.Nested.valid8' depends on axioms: [propext, Quot.sound]
+replaying Child173_8
+nested/Child173_9.lean
+'Erdos151.Cap21.Nested.valid9' depends on axioms: [propext, Quot.sound]
+replaying Child173_9
+nested/Child173_10.lean
+'Erdos151.Cap21.Nested.valid10' depends on axioms: [propext, Quot.sound]
+replaying Child173_10
+nested/Child173_11.lean
+'Erdos151.Cap21.Nested.valid11' depends on axioms: [propext, Quot.sound]
+replaying Child173_11
+nested/Child173_12.lean
+'Erdos151.Cap21.Nested.valid12' depends on axioms: [propext, Quot.sound]
+replaying Child173_12
+nested/Child173_13.lean
+'Erdos151.Cap21.Nested.valid13' depends on axioms: [propext, Quot.sound]
+replaying Child173_13
+nested/Child173_14.lean
+'Erdos151.Cap21.Nested.valid14' depends on axioms: [propext, Quot.sound]
+replaying Child173_14
+nested/Child173_15.lean
+'Erdos151.Cap21.Nested.valid15' depends on axioms: [propext, Quot.sound]
+replaying Child173_15
+nested/Child173_16.lean
+'Erdos151.Cap21.Nested.valid16' depends on axioms: [propext, Quot.sound]
+replaying Child173_16
+nested/Child173_17.lean
+'Erdos151.Cap21.Nested.valid17' depends on axioms: [propext, Quot.sound]
+replaying Child173_17
+nested/Child173_18.lean
+'Erdos151.Cap21.Nested.valid18' depends on axioms: [propext, Quot.sound]
+replaying Child173_18
+nested/Child173_19.lean
+'Erdos151.Cap21.Nested.valid19' depends on axioms: [propext, Quot.sound]
+replaying Child173_19
+nested/Child173_20.lean
+'Erdos151.Cap21.Nested.valid20' depends on axioms: [propext, Quot.sound]
+replaying Child173_20
+nested/Child173_21.lean
+'Erdos151.Cap21.Nested.valid21' depends on axioms: [propext, Quot.sound]
+replaying Child173_21
+nested/Child173_22.lean
+'Erdos151.Cap21.Nested.valid22' depends on axioms: [propext, Quot.sound]
+replaying Child173_22
+nested/Child173_23.lean
+'Erdos151.Cap21.Nested.valid23' depends on axioms: [propext, Quot.sound]
+replaying Child173_23
+nested/Child173_24.lean
+'Erdos151.Cap21.Nested.valid24' depends on axioms: [propext, Quot.sound]
+replaying Child173_24
+nested/Child173_25.lean
+'Erdos151.Cap21.Nested.valid25' depends on axioms: [propext, Quot.sound]
+replaying Child173_25
+nested/Child173_26.lean
+'Erdos151.Cap21.Nested.valid26' depends on axioms: [propext, Quot.sound]
+replaying Child173_26
+nested/Child173_27.lean
+'Erdos151.Cap21.Nested.valid27' depends on axioms: [propext, Quot.sound]
+replaying Child173_27
+lean/NestedExterior.lean
+'Erdos151.Cap21.Nested.outside_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedExterior
+lean/NestedLine.lean
+'Erdos151.Cap21.Nested.of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedLine
+nested/Lines173_1.lean
+'Erdos151.Cap21.Nested.line1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line9' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lines173_1
+nested/Lines173_10.lean
+'Erdos151.Cap21.Nested.line10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line18' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lines173_10
+nested/Lines173_19.lean
+'Erdos151.Cap21.Nested.line19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.line27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lines173_19
+lean/NestedRetain.lean
+'Erdos151.Cap21.Nested.small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedRetain
+lean/NestedRate.lean
+'Erdos151.Cap21.Nested.rate_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedRate
+lean/NestedTwenty.lean
+'Erdos151.Cap21.Nested.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.full_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedTwenty
+lean/NestedCore.lean
+'Erdos151.Cap21.Nested.full_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedCore
+lean/NestedVolume.lean
+'Erdos151.Cap21.Nested.large_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedVolume
+lean/NestedEqual.lean
+'Erdos151.Cap21.Nested.equal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedEqual
+lean/NestedLimit.lean
+'Erdos151.Cap21.Nested.row_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedLimit
+nested/NestedColbound25.lean
+replaying NestedColbound25
+nested/NestedColbound26.lean
+replaying NestedColbound26
+nested/NestedColbound27.lean
+replaying NestedColbound27
+nested/NestedColbound28.lean
+replaying NestedColbound28
+nested/NestedColbound29.lean
+replaying NestedColbound29
+nested/NestedColbound30.lean
+replaying NestedColbound30
+nested/NestedColbound31.lean
+replaying NestedColbound31
+nested/NestedColbound32.lean
+replaying NestedColbound32
+nested/NestedColbound33.lean
+replaying NestedColbound33
+nested/NestedColbound34.lean
+replaying NestedColbound34
+nested/NestedColbound35.lean
+replaying NestedColbound35
+lean/NestedState.lean
+'Erdos151.Cap21.Nested.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedState
+lean/NestedOffer.lean
+'Erdos151.Cap21.Nested.extra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedOffer
+lean/NestedRegions.lean
+'Erdos151.Cap21.Nested.region_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedRegions
+lean/DuoFit173.lean
+replaying DuoFit173
+lean/TrioFit173.lean
+replaying TrioFit173
+lean/NestedVector.lean
+'Erdos151.Cap21.Nested.onTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.portions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedVector
+lean/DuoRows173.lean
+'Erdos151.Cap21.Nested.Duo.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoRows173
+lean/DuoTerminal173.lean
+'Erdos151.Cap21.Nested.Duo.terminalBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoTerminal173
+lean/TrioRows173.lean
+'Erdos151.Cap21.Nested.Trio.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioRows173
+lean/TrioTerminal173.lean
+'Erdos151.Cap21.Nested.Trio.terminalBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioTerminal173
+lean/NestedTest.lean
+'Erdos151.Cap21.Nested.degreeTest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.off_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NestedTest
+lean/DuoColumns173.lean
+'Erdos151.Cap21.Nested.Duo.liveTest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoColumns173
+lean/DuoLower173.lean
+'Erdos151.Cap21.Nested.Duo.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoLower173
+lean/TrioColumns173.lean
+'Erdos151.Cap21.Nested.Trio.liveTest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioColumns173
+lean/TrioLower173.lean
+'Erdos151.Cap21.Nested.Trio.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioLower173
+lean/DuoGate173.lean
+'Erdos151.Cap21.Nested.Duo.comparison173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.no_colourable173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.no_cap21_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoGate173
+lean/DuoTable173.lean
+'Erdos151.Cap21.Nested.Duo.Table.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoTable173
+lean/TrioGate173.lean
+'Erdos151.Cap21.Nested.Trio.comparison173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.no_colourable173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.no_cap21_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioGate173
+lean/TrioTable173.lean
+'Erdos151.Cap21.Nested.Trio.Table.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioTable173
+lean/DuoSelector173.lean
+'Erdos151.Cap21.Nested.Duo.Table.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.bandSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoSelector173
+nested/DuoTables173.lean
+replaying DuoTables173
+lean/TrioSelector173.lean
+'Erdos151.Cap21.Nested.Trio.Table.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.bandSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioSelector173
+nested/TrioTables173.lean
+replaying TrioTables173
+nested/DuoBatch173_0.lean
+'Erdos151.Cap21.Nested.Duo.valid0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_0
+nested/DuoBatch173_1.lean
+'Erdos151.Cap21.Nested.Duo.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_1
+nested/DuoBatch173_2.lean
+'Erdos151.Cap21.Nested.Duo.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid11' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_2
+nested/DuoBatch173_3.lean
+'Erdos151.Cap21.Nested.Duo.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_3
+nested/DuoBatch173_4.lean
+'Erdos151.Cap21.Nested.Duo.valid16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid19' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_4
+nested/DuoBatch173_5.lean
+'Erdos151.Cap21.Nested.Duo.valid20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_5
+nested/DuoBatch173_6.lean
+'Erdos151.Cap21.Nested.Duo.valid24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_6
+nested/DuoBatch173_7.lean
+'Erdos151.Cap21.Nested.Duo.valid28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_7
+nested/DuoBatch173_8.lean
+'Erdos151.Cap21.Nested.Duo.valid32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_8
+nested/DuoBatch173_9.lean
+'Erdos151.Cap21.Nested.Duo.valid36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid39' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_9
+nested/DuoBatch173_10.lean
+'Erdos151.Cap21.Nested.Duo.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_10
+nested/DuoBatch173_11.lean
+'Erdos151.Cap21.Nested.Duo.valid44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid47' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_11
+nested/DuoBatch173_12.lean
+'Erdos151.Cap21.Nested.Duo.valid48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_12
+nested/DuoBatch173_13.lean
+'Erdos151.Cap21.Nested.Duo.valid52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid55' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_13
+nested/DuoBatch173_14.lean
+'Erdos151.Cap21.Nested.Duo.valid56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_14
+nested/DuoBatch173_15.lean
+'Erdos151.Cap21.Nested.Duo.valid60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid63' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_15
+nested/DuoBatch173_16.lean
+'Erdos151.Cap21.Nested.Duo.valid64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_16
+nested/DuoBatch173_17.lean
+'Erdos151.Cap21.Nested.Duo.valid68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid71' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_17
+nested/DuoBatch173_18.lean
+'Erdos151.Cap21.Nested.Duo.valid72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_18
+nested/DuoBatch173_19.lean
+'Erdos151.Cap21.Nested.Duo.valid76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid79' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_19
+nested/DuoBatch173_20.lean
+'Erdos151.Cap21.Nested.Duo.valid80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid83' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_20
+nested/DuoBatch173_21.lean
+'Erdos151.Cap21.Nested.Duo.valid84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid87' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_21
+nested/DuoBatch173_22.lean
+'Erdos151.Cap21.Nested.Duo.valid88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid91' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_22
+nested/DuoBatch173_23.lean
+'Erdos151.Cap21.Nested.Duo.valid92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid95' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_23
+nested/DuoBatch173_24.lean
+'Erdos151.Cap21.Nested.Duo.valid96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid99' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_24
+nested/DuoBatch173_25.lean
+'Erdos151.Cap21.Nested.Duo.valid100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid103' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_25
+nested/DuoBatch173_26.lean
+'Erdos151.Cap21.Nested.Duo.valid104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid107' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_26
+nested/DuoBatch173_27.lean
+'Erdos151.Cap21.Nested.Duo.valid108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid111' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_27
+nested/DuoBatch173_28.lean
+'Erdos151.Cap21.Nested.Duo.valid112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid115' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_28
+nested/DuoBatch173_29.lean
+'Erdos151.Cap21.Nested.Duo.valid116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid119' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_29
+nested/DuoBatch173_30.lean
+'Erdos151.Cap21.Nested.Duo.valid120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid123' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_30
+nested/DuoBatch173_31.lean
+'Erdos151.Cap21.Nested.Duo.valid124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid127' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_31
+nested/DuoBatch173_32.lean
+'Erdos151.Cap21.Nested.Duo.valid128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid131' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_32
+nested/DuoBatch173_33.lean
+'Erdos151.Cap21.Nested.Duo.valid132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid135' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_33
+nested/DuoBatch173_34.lean
+'Erdos151.Cap21.Nested.Duo.valid136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid139' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_34
+nested/DuoBatch173_35.lean
+'Erdos151.Cap21.Nested.Duo.valid140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid143' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_35
+nested/DuoBatch173_36.lean
+'Erdos151.Cap21.Nested.Duo.valid144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid147' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_36
+nested/DuoBatch173_37.lean
+'Erdos151.Cap21.Nested.Duo.valid148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid151' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_37
+nested/DuoBatch173_38.lean
+'Erdos151.Cap21.Nested.Duo.valid152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid155' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_38
+nested/DuoBatch173_39.lean
+'Erdos151.Cap21.Nested.Duo.valid156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid159' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_39
+nested/DuoBatch173_40.lean
+'Erdos151.Cap21.Nested.Duo.valid160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid163' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_40
+nested/DuoBatch173_41.lean
+'Erdos151.Cap21.Nested.Duo.valid164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid167' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_41
+nested/DuoBatch173_42.lean
+'Erdos151.Cap21.Nested.Duo.valid168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid171' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_42
+nested/DuoBatch173_43.lean
+'Erdos151.Cap21.Nested.Duo.valid172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid175' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_43
+nested/DuoBatch173_44.lean
+'Erdos151.Cap21.Nested.Duo.valid176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid179' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_44
+nested/DuoBatch173_45.lean
+'Erdos151.Cap21.Nested.Duo.valid180' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid181' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid182' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid183' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_45
+nested/DuoBatch173_46.lean
+'Erdos151.Cap21.Nested.Duo.valid184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid187' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_46
+nested/DuoBatch173_47.lean
+'Erdos151.Cap21.Nested.Duo.valid188' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid191' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_47
+nested/DuoBatch173_48.lean
+'Erdos151.Cap21.Nested.Duo.valid192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid193' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid194' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid195' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_48
+nested/DuoBatch173_49.lean
+'Erdos151.Cap21.Nested.Duo.valid196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid198' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid199' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_49
+nested/DuoBatch173_50.lean
+'Erdos151.Cap21.Nested.Duo.valid200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid201' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid203' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_50
+nested/DuoBatch173_51.lean
+'Erdos151.Cap21.Nested.Duo.valid204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid206' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid207' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_51
+nested/DuoBatch173_52.lean
+'Erdos151.Cap21.Nested.Duo.valid208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid211' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_52
+nested/DuoBatch173_53.lean
+'Erdos151.Cap21.Nested.Duo.valid212' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid213' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid214' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid215' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_53
+nested/DuoBatch173_54.lean
+'Erdos151.Cap21.Nested.Duo.valid216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid217' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid219' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_54
+nested/DuoBatch173_55.lean
+'Erdos151.Cap21.Nested.Duo.valid220' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid221' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid223' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_55
+nested/DuoBatch173_56.lean
+'Erdos151.Cap21.Nested.Duo.valid224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid226' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid227' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_56
+nested/DuoBatch173_57.lean
+'Erdos151.Cap21.Nested.Duo.valid228' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid230' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid231' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_57
+nested/DuoBatch173_58.lean
+'Erdos151.Cap21.Nested.Duo.valid232' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.valid233' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBatch173_58
+nested/DuoBand173_0.lean
+'Erdos151.Cap21.Nested.Duo.support44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_0
+nested/DuoBand173_1.lean
+'Erdos151.Cap21.Nested.Duo.support52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_1
+nested/DuoBand173_2.lean
+'Erdos151.Cap21.Nested.Duo.support60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_2
+nested/DuoBand173_3.lean
+'Erdos151.Cap21.Nested.Duo.support68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_3
+nested/DuoBand173_4.lean
+'Erdos151.Cap21.Nested.Duo.support76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support83' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_4
+nested/DuoBand173_5.lean
+'Erdos151.Cap21.Nested.Duo.support84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support91' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_5
+nested/DuoBand173_6.lean
+'Erdos151.Cap21.Nested.Duo.support92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support99' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_6
+nested/DuoBand173_7.lean
+'Erdos151.Cap21.Nested.Duo.support100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support107' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_7
+nested/DuoBand173_8.lean
+'Erdos151.Cap21.Nested.Duo.support108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support115' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_8
+nested/DuoBand173_9.lean
+'Erdos151.Cap21.Nested.Duo.support116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support123' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_9
+nested/DuoBand173_10.lean
+'Erdos151.Cap21.Nested.Duo.support124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support131' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_10
+nested/DuoBand173_11.lean
+'Erdos151.Cap21.Nested.Duo.support132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support139' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_11
+nested/DuoBand173_12.lean
+'Erdos151.Cap21.Nested.Duo.support140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support147' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_12
+nested/DuoBand173_13.lean
+'Erdos151.Cap21.Nested.Duo.support148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support155' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_13
+nested/DuoBand173_14.lean
+'Erdos151.Cap21.Nested.Duo.support156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support163' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_14
+nested/DuoBand173_15.lean
+'Erdos151.Cap21.Nested.Duo.support164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support171' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_15
+nested/DuoBand173_16.lean
+'Erdos151.Cap21.Nested.Duo.support172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Duo.support173' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoBand173_16
+nested/TrioBatch173_0.lean
+'Erdos151.Cap21.Nested.Trio.valid0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_0
+nested/TrioBatch173_1.lean
+'Erdos151.Cap21.Nested.Trio.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_1
+nested/TrioBatch173_2.lean
+'Erdos151.Cap21.Nested.Trio.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid11' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_2
+nested/TrioBatch173_3.lean
+'Erdos151.Cap21.Nested.Trio.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_3
+nested/TrioBatch173_4.lean
+'Erdos151.Cap21.Nested.Trio.valid16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid19' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_4
+nested/TrioBatch173_5.lean
+'Erdos151.Cap21.Nested.Trio.valid20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_5
+nested/TrioBatch173_6.lean
+'Erdos151.Cap21.Nested.Trio.valid24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_6
+nested/TrioBatch173_7.lean
+'Erdos151.Cap21.Nested.Trio.valid28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_7
+nested/TrioBatch173_8.lean
+'Erdos151.Cap21.Nested.Trio.valid32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_8
+nested/TrioBatch173_9.lean
+'Erdos151.Cap21.Nested.Trio.valid36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid39' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_9
+nested/TrioBatch173_10.lean
+'Erdos151.Cap21.Nested.Trio.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_10
+nested/TrioBatch173_11.lean
+'Erdos151.Cap21.Nested.Trio.valid44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid47' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_11
+nested/TrioBatch173_12.lean
+'Erdos151.Cap21.Nested.Trio.valid48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_12
+nested/TrioBatch173_13.lean
+'Erdos151.Cap21.Nested.Trio.valid52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid55' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_13
+nested/TrioBatch173_14.lean
+'Erdos151.Cap21.Nested.Trio.valid56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_14
+nested/TrioBatch173_15.lean
+'Erdos151.Cap21.Nested.Trio.valid60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid63' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_15
+nested/TrioBatch173_16.lean
+'Erdos151.Cap21.Nested.Trio.valid64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_16
+nested/TrioBatch173_17.lean
+'Erdos151.Cap21.Nested.Trio.valid68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid71' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_17
+nested/TrioBatch173_18.lean
+'Erdos151.Cap21.Nested.Trio.valid72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_18
+nested/TrioBatch173_19.lean
+'Erdos151.Cap21.Nested.Trio.valid76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid79' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_19
+nested/TrioBatch173_20.lean
+'Erdos151.Cap21.Nested.Trio.valid80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid83' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_20
+nested/TrioBatch173_21.lean
+'Erdos151.Cap21.Nested.Trio.valid84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid85' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_21
+nested/TrioBatch173_22.lean
+'Erdos151.Cap21.Nested.Trio.valid86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid92' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_22
+nested/TrioBatch173_23.lean
+'Erdos151.Cap21.Nested.Trio.valid93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid98' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_23
+nested/TrioBatch173_24.lean
+'Erdos151.Cap21.Nested.Trio.valid99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid103' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_24
+nested/TrioBatch173_25.lean
+'Erdos151.Cap21.Nested.Trio.valid104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid105' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_25
+nested/TrioBatch173_26.lean
+'Erdos151.Cap21.Nested.Trio.valid106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid113' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_26
+nested/TrioBatch173_27.lean
+'Erdos151.Cap21.Nested.Trio.valid114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid121' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_27
+nested/TrioBatch173_28.lean
+'Erdos151.Cap21.Nested.Trio.valid122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid123' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_28
+nested/TrioBatch173_29.lean
+'Erdos151.Cap21.Nested.Trio.valid124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid131' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_29
+nested/TrioBatch173_30.lean
+'Erdos151.Cap21.Nested.Trio.valid132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid139' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_30
+nested/TrioBatch173_31.lean
+'Erdos151.Cap21.Nested.Trio.valid140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid147' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_31
+nested/TrioBatch173_32.lean
+'Erdos151.Cap21.Nested.Trio.valid148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid155' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_32
+nested/TrioBatch173_33.lean
+'Erdos151.Cap21.Nested.Trio.valid156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid163' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_33
+nested/TrioBatch173_34.lean
+'Erdos151.Cap21.Nested.Trio.valid164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid171' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_34
+nested/TrioBatch173_35.lean
+'Erdos151.Cap21.Nested.Trio.valid172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid179' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_35
+nested/TrioBatch173_36.lean
+'Erdos151.Cap21.Nested.Trio.valid180' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid181' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid182' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid187' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_36
+nested/TrioBatch173_37.lean
+'Erdos151.Cap21.Nested.Trio.valid188' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid193' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid194' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid195' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_37
+nested/TrioBatch173_38.lean
+'Erdos151.Cap21.Nested.Trio.valid196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid198' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid200' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_38
+nested/TrioBatch173_39.lean
+'Erdos151.Cap21.Nested.Trio.valid201' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid206' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid207' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid208' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_39
+nested/TrioBatch173_40.lean
+'Erdos151.Cap21.Nested.Trio.valid209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid211' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid212' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid213' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid214' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid215' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid216' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_40
+nested/TrioBatch173_41.lean
+'Erdos151.Cap21.Nested.Trio.valid217' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid219' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid220' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid221' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid224' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_41
+nested/TrioBatch173_42.lean
+'Erdos151.Cap21.Nested.Trio.valid225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid226' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid227' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid228' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid230' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid232' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_42
+nested/TrioBatch173_43.lean
+'Erdos151.Cap21.Nested.Trio.valid233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid234' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid236' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid238' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid239' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid240' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_43
+nested/TrioBatch173_44.lean
+'Erdos151.Cap21.Nested.Trio.valid241' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid242' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid244' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid246' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid248' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_44
+nested/TrioBatch173_45.lean
+'Erdos151.Cap21.Nested.Trio.valid249' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid250' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid251' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid252' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid255' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid256' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_45
+nested/TrioBatch173_46.lean
+'Erdos151.Cap21.Nested.Trio.valid257' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid258' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid259' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid260' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_46
+nested/TrioBatch173_47.lean
+'Erdos151.Cap21.Nested.Trio.valid261' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid262' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid263' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid264' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid265' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid266' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid267' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid268' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_47
+nested/TrioBatch173_48.lean
+'Erdos151.Cap21.Nested.Trio.valid269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid270' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid271' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid273' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid274' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid275' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid276' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_48
+nested/TrioBatch173_49.lean
+'Erdos151.Cap21.Nested.Trio.valid277' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid278' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid279' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid280' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid281' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid282' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid283' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid284' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_49
+nested/TrioBatch173_50.lean
+'Erdos151.Cap21.Nested.Trio.valid285' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid286' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid287' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid289' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid290' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid291' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid292' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_50
+nested/TrioBatch173_51.lean
+'Erdos151.Cap21.Nested.Trio.valid293' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid294' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid295' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid296' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_51
+nested/TrioBatch173_52.lean
+'Erdos151.Cap21.Nested.Trio.valid297' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid298' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid299' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid301' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.valid302' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBatch173_52
+nested/TrioBand173_0.lean
+'Erdos151.Cap21.Nested.Trio.support20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support21' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_0
+nested/TrioBand173_1.lean
+'Erdos151.Cap21.Nested.Trio.support22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_1
+nested/TrioBand173_2.lean
+'Erdos151.Cap21.Nested.Trio.support24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support25' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_2
+nested/TrioBand173_3.lean
+'Erdos151.Cap21.Nested.Trio.support26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_3
+nested/TrioBand173_4.lean
+'Erdos151.Cap21.Nested.Trio.support28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support29' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_4
+nested/TrioBand173_5.lean
+'Erdos151.Cap21.Nested.Trio.support30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_5
+nested/TrioBand173_6.lean
+'Erdos151.Cap21.Nested.Trio.support32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support33' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_6
+nested/TrioBand173_7.lean
+'Erdos151.Cap21.Nested.Trio.support34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_7
+nested/TrioBand173_8.lean
+'Erdos151.Cap21.Nested.Trio.support36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support37' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_8
+nested/TrioBand173_9.lean
+'Erdos151.Cap21.Nested.Trio.support38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support39' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_9
+nested/TrioBand173_10.lean
+'Erdos151.Cap21.Nested.Trio.support40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_10
+nested/TrioBand173_11.lean
+'Erdos151.Cap21.Nested.Trio.support42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.Trio.support43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioBand173_11
+nested/DuoCertified173.lean
+'Erdos151.Cap21.Nested.Duo.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoCertified173
+nested/TrioCertified173.lean
+'Erdos151.Cap21.Nested.Trio.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioCertified173
+nested/DuoAll173.lean
+'Erdos151.Cap21.Nested.Duo.covered173' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DuoAll173
+nested/TrioAll173.lean
+'Erdos151.Cap21.Nested.Trio.covered173' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrioAll173
+lean/Endpoint173.lean
+'Erdos151.Cap21.Nested.limiting173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.safe22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.covered173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.no_cap21_173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.no_cap21_of_173_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Nested.twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Endpoint173

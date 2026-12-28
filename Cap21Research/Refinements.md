@@ -1,11 +1,109 @@
 # Integer profiles and terminal degrees
 
-The full graph proofs cover [order 174](#exact-last-peak-at-174),
+The full graph proofs cover [order 173](#nested-degree-comparison-at-173),
+[order 174](#exact-last-peak-at-174),
 [order 175](#priority-walk-at-175), [order 176](#twenty-live-vertices-at-176),
 [order 177](#capped-suffix-prices-at-177) and [order 178](#the-full-grid-at-178).
 The individual profile tests below concern the cell (70, 26, −18) at
 orders 160 and 161 for cap 20, or (94, 35, −20) at orders 173 through
 178 for cap 21.
+
+## Nested degree comparison at 173
+
+Replaying the 105 prices from 174 gives 272,967 successes out of
+298,375 cells. The strict comparison for a colourable graph has minimum
+slack one. The remaining argument assumes the graph is not colourable
+and uses the initial support size before choosing a deletion sequence.
+
+| Initial support | Score maximised at every deletion | Peaks | Cells | Direct prices |
+| --- | --- | --- | ---: | ---: |
+| 20–43 | 3e + B | 3–39 | 11,100 | 86 |
+| 44–173 | 2e + B | 2–26 | 290,875 | 234 |
+
+Here e is the current live marked degree minus eight, and B is the bare
+degree in the remaining graph. The last deletion attains the peak.
+[TrioGate173](lean/TrioGate173.lean) and [DuoGate173](lean/DuoGate173.lean)
+each use a single sequence for all the prices applied to it. A change
+of score does not justify transferring individual peaks. We recheck the
+whole grid for each selected range of supports.
+
+### Two successive neighbourhood deletions
+
+Fix a triangle-free terminal side on m vertices with independence
+number at most 21. Removing a vertex x of degree i and all its neighbours
+leaves an induced graph on m−1−i vertices with independence number at
+most 20. Apply a second degree comparison inside it using the edge
+floors for cap 19. [NestedChild](lean/NestedChild.lean) charges each
+surviving vertex by a fee depending on its degree in that induced graph.
+[NestedLoss](lean/NestedLoss.lean) sums the loss of degree of y over all
+choices of x retaining y. The result is the sum of d(z)−1 over neighbours
+z of y. The slopes are nonincreasing with degree, so summing over
+unordered edges gives the lower bound used by
+[NestedBound](lean/NestedBound.lean).
+
+[NestedRate](lean/NestedRate.lean) uses these integer lines for preliminary
+counts 1 through 27. It retains the ordinary comparison at all other
+counts. The finer rounding for eight preliminary deletions is used only
+in the regional checks. Each line has a nonnegative sum on either
+terminal side. This permits the same pair of degree labels and the same
+bare and marked credit identities in the upper bound.
+
+### Contacts and the small-support test
+
+[NestedContact](lean/NestedContact.lean) lets the price choose separate
+weights for first steps into the active and inactive sets. The support
+cutoff in the contact estimate can vary between prices. Independently,
+let u count inactive vertices with 21 bare neighbours. Each initially
+active vertex with b bare neighbours, a of them active, satisfies
+u ≤ 21b−9a by [NestedFull](lean/NestedFull.lean). One may charge this
+inequality at the last deletion or condition on a range of u.
+
+At an initial active vertex x, let d be its degree and q its marked
+degree into the support. Remove its closed neighbourhood, retaining
+p pairwise nonadjacent marked neighbours from the support. The new
+active positions number at most s−1−q−a+p, where s is the support size.
+Fewer than 20 positions imply colourability by the intrinsic witness
+floor. The two signed sides have independence number at most 20 since
+an independent set in either side can be extended by x. The marked and
+exterior loads then bound the initial excess E by
+[NestedRetain.Bound](lean/NestedRetain.lean).
+
+For the equality case choose x maximising q and take p from 1 through 3.
+If no such retention is colourable, each retained graph contains a
+witness on all 20 active positions. Every marked neighbour can be
+included in an independent retention by the
+[three-endpoint argument](lean/NestedTwenty.lean). Thus each has at
+least eight marked neighbours in the common core outside the closed
+neighbourhood. [NestedCore](lean/NestedCore.lean) bounds their capacity
+there. The [volume calculation](lean/NestedVolume.lean) also counts
+the marked edges in the pivot link. Together these give
+
+    8q ≤ (20−p)(q−8)
+    176 + 2q + 16(q−p) + 16 ≤ E + 8s.
+
+[NestedState](lean/NestedState.lean) extracts one common choice of q,
+d, E and u from the graph. [NestedRegions](lean/NestedRegions.lean)
+uses the parity of E and tests either the entire u interval or six
+consecutive subintervals covering 0 through 173.
+
+### Finite certificate
+
+Of 301,975 cells, 301,835 have a direct price. Among the remaining
+140, the common state is impossible in 63, one regional price suffices
+in 63 and 14 use multiple regions. The 217 regional prices bring the
+total to 537 tables with 6,514 supporting lines. The 21,165 direct
+selector entries choose prices by peak coverage. The minimum over
+the best available direct margins is 891 for the larger supports and
+299 for the smaller supports. Among the actual direct selections the
+least margin is 148 at (55, 25, 7), table 62 of the larger supports.
+The minimum regional margin is 16,575. These scaled margins depend
+on the integer normalisation of each price.
+
+[descend173.py](descend173.py) regenerates the entire calculation
+from the stored integer prices. [TrioAll173](nested/TrioAll173.lean)
+and [DuoAll173](nested/DuoAll173.lean) cover all 11,935 pairs of support
+and deletion counts. [Endpoint173](lean/Endpoint173.lean) combines
+them and lifts the graph exclusion to larger orders.
 
 ## Exact last peak at 174
 

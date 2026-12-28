@@ -1,14 +1,29 @@
-# Erdős 151 · Cap 21 at order 174
+# Erdős 151 · Cap 21 at order 173
 
-Every K₄-free simple graph on **at least 174 vertices** has a safe set of
+Every K₄-free simple graph on **at least 173 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint174.lean](lean/Endpoint174.lean) proves
-`Erdos151.Cap21.Down.safe22` for a graph on `Fin n` from `174 ≤ n` and
-`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 174
+[Endpoint173.lean](lean/Endpoint173.lean) proves
+`Erdos151.Cap21.Nested.safe22` for a graph on `Fin n` from `173 ≤ n` and
+`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 173
 and lifts that exclusion to larger graphs. It then takes a subset of
 exactly 22 vertices. The least possible graph threshold is still unknown.
+
+## Full coverage at order 173
+
+At 173 the 105 previous directions leave 25,408 uncovered cells. The
+[refined comparison](Refinements.md#nested-degree-comparison-at-173)
+charges degree losses inside the two terminal sides. The proof chooses
+a deletion score from the initial support size and checks every peak
+for that score. A separate argument handles the case of exactly 20
+active positions after restricting the graph.
+
+The [small](nested/TrioAll173.lean) and [large](nested/DuoAll173.lean)
+support proofs cover **301,975 cells**. Direct prices settle 301,835.
+Of the remaining 140, the order and degree bounds exclude 63, and
+217 regional prices cover the other 77. The least selected margin is
+148. The separate strict degree comparison has slack one.
 
 ## Full coverage at order 174
 
@@ -921,8 +936,9 @@ generated sources at 178. [Capped.sha256](Capped.sha256) pins the 51
 generated sources at 177. [Reach.sha256](Reach.sha256) pins the 61
 generated sources at 176. [Priority.sha256](Priority.sha256) pins the 43
 generated sources at 175. [Down.sha256](Down.sha256) pins the 60
-generated sources at 174. [Verification.txt](Verification.txt) records
-2,291 modules, their kernel replays and 6,475 axiom reports. The permitted axioms
+generated sources at 174. [Nested.sha256](Nested.sha256) pins the 209
+generated sources at 173. [Verification.txt](Verification.txt) records
+2,551 modules, their kernel replays and 7,304 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -977,7 +993,9 @@ Run `python3 -B capped177.py` for the full order-177 grid.
 Run `python3 -B reach176.py` for the capped replay and the full order-176 grid.
 Run `python3 -B priority175.py` for the 90-direction replay and the full order-175 grid.
 Run `python3 -B down174.py` for the 45-direction replay and the full order-174 grid.
+Run `python3 -B descend173.py` for the 105-direction replay and the full order-173 grid.
 To regenerate the certificates separately, run
+`python3 -B descend173.py /path/to/new-173-directory`,
 `python3 -B down174.py /path/to/new-174-directory`,
 `python3 -B priority175.py /path/to/new-175-directory`,
 `python3 -B reach176.py /path/to/new-176-directory`,
