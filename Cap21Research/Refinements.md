@@ -3351,6 +3351,136 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Ordered sixth deletion at 177
+
+At the cell (94, 35, −20) the [new table](sixth177.csv) classifies all
+1,867 branch/X pairs from the five-deletion table. H counts the
+broad-only nonlive survivors, A the degree-eight nonlive survivors,
+X the bare crossing edges and Z the deletions of excess at least 12.
+A branch fixes the positivity flags of H and Z and the two extinction
+layer counts. H, A, X and Z are integers. The remaining host and
+attached row weights may still be rational.
+
+| H positive | Z positive | Prior branches | Remaining branches | Prior pairs | Remaining pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| No | No | 9 | 9 | 209 | 208 |
+| No | Yes | 10 | 9 | 213 | 211 |
+| Yes | No | 43 | 43 | 705 | 694 |
+| Yes | Yes | 47 | 46 | 740 | 735 |
+| Total | | 109 | 107 | 1,867 | 1,848 |
+
+[Sixth177](lean/Sixth177.lean) proves the equivalence for each incidence
+mode in `sixthProjection177`. The [interval table](sixth_ranges177.csv)
+gives every upper endpoint. Every nonempty interval starts at X = 0.
+Ninety branches retain their maximum. Seventeen lose exactly one unit.
+The two branches with positive Z and layer counts (10, 10) lose X = 0
+and become empty. The minimum Z stays at the flag value on every
+surviving pair.
+
+### Six distinct deletions
+
+[SixthTrial](lean/SixthTrial.lean) extracts the first six preliminary
+vertices from any series with at least six preliminary deletions. The
+vertices are distinct even when their states coincide. Each selected
+state consumes a whole unit. For a sixth state y the mass at scores
+strictly above its score equals the number of earlier states strictly
+above it, times the denominator. Ties may have further unreserved
+mass. [SixthBand](lean/SixthBand.lean) proves simultaneous reservation.
+
+[SixthProfile177](lean/SixthProfile177.lean) enumerates six binary
+contacts among the first five vertices. Their bare degree losses
+determine the other four contacts. Each earlier vertex can spend at
+most one remaining unit on vertex six. [SixthContacts](lean/SixthContacts.lean)
+proves equivalence with the existence of a simple bare graph on all
+six positions, with all fifteen edges subject to both endpoint budgets
+and the later endpoint's loss equation. The arithmetic replay tests
+the fifteen edge bits directly.
+
+Of the 1,867 previous assignments, 901 extend with their recorded
+prefix and 966 fail. In 351 cases the mass above or at shifted score
+1 lies strictly between 5D and 6D. These counts concern fixed weights.
+The new 211 endpoint proofs allow reweighting over the entire domain.
+[SixthEnds177](lean/SixthEnds177.lean) matches each endpoint to its
+branch. [SixthInterval](lean/SixthInterval.lean) preserves the ordered
+states, H, A and Z under addition and gives a common denominator for
+all X in each interval. The same assignment works for both incidence
+modes.
+
+### Full-domain exclusions
+
+The six cumulative preliminary counts at shifted scores 1 through 6
+are clipped at six. They form a nonincreasing vector with 924 possible
+values. A clipped count below six gives an equality. At six only a
+lower bound is available, so a negative price there is forbidden.
+[SixthGap](lean/SixthGap.lean) proves that excluding the six open
+intervals (5D, 6D) in the fifth model suffices to produce this vector.
+The theorem `sixthGaps177` gives the same existential projection on
+the previous table. It permits different weights on the two sides.
+
+[SixthScreen](lean/SixthScreen.lean) splits the count vectors and
+bounds the two ranges of H + A at each leaf. The 19 first excluded
+values use 128 bands for the initial score, 819 splits and 947 leaves.
+The [60 prices](lean/SixthQuotes.lean) reuse three existing bounds
+and include 57 new ones. [SixthExclusions](lean/SixthExclusions.lean)
+excludes every profile at or above the named X in its branch, without
+fixing a prefix or denominator. The independent integer replay covers
+247,379 columns and 574,728 score/count cases. Its smallest scaled gap
+is 25,772.
+
+[SixthPrices](lean/SixthPrices.lean) gives a premium for a sixth whole
+state and a signed price on mass strictly above it.
+[SixthBridge](lean/SixthBridge.lean) funds the price on the graph
+trial. [SixthDual](lean/SixthDual.lean) proves that the surviving
+profiles obstruct every such fitted price. The [generator](lean/SixthGenerator.lean)
+inherits the earlier checks for smaller k. At 177 the checker still
+fails on this cell. Coverage at 178 is inherited.
+
+### Immediate losses and subset capacities
+
+After j preliminary deletions let R be their roots and Y the pending
+deletions, including the final vertex. Let h be the next unshifted
+score. Set r(y) = max(0, ⌈(initial(y) − h)/3⌉). The capacity of root
+x is 8 + e(x) + B(x) − (b(x) − a(x)), its live marked degree plus
+its remaining bare degree into the original support. Write δ for the
+sum of missed contacts, which is half the marked slack.
+
+[ImmediateLoss](lean/ImmediateLoss.lean) shows that any marked neighbour
+already nonlive but still present is a survivor. It remains nonlive and
+is counted in the missed contacts when y is deleted. Each earlier root
+can account for at most one edge at y, whether bare or marked. For
+each subset S of the previous roots this gives
+
+    Σ over y in Y of max(0, r(y) − j + |S|) ≤ δ + Σ over x in S of c(x).
+
+[ImmediateProjection](lean/ImmediateProjection.lean) proves that using
+the cheapest subset at each of the j + 1 cardinalities is equivalent
+to testing every subset A of pending vertices against
+
+    Σ over y in A of r(y) ≤ δ + Σ over x in R of min(|A|, c(x)).
+
+[ImmediateFee](lean/ImmediateFee.lean) computes the linear row fees by
+subtracting a whole copy for each previous root. [ImmediateBridge](lean/ImmediateBridge.lean)
+proves the executable test for any scaled representation of the deleted
+rows and marked slack of the trial.
+
+At j = 1 and |S| = 0, the second shifted height is 4 for every archived
+prefix. All [214 fourth](lean/ImmediateFourth.lean),
+[214 fifth](lean/ImmediateFifth.lean) and [211 sixth](lean/ImmediateSixth.lean)
+endpoint assignments violate the test. Strict violation is additive for
+a common prefix, so all 1,867, 1,867 and 1,848 respective mixtures fail.
+
+[Immediate177](lean/Immediate177.lean) supplies two reweighted assignments
+at (5, 5) with H = Z = X = 0 and A = 38. Both keep the ordered states,
+attain a remaining maximum shifted preliminary score of zero and
+pass all 28 fees for j from 0 through 6. With denominator 40, the
+first assignment spends exactly 28/40 missed contacts. The second
+uses denominator 128 and no missed contacts. Thus imposing integer
+missed contacts still leaves this cell feasible. The full projection with these additional
+fees is open. No profile here asserts graph realizability.
+
+Run `python3 -B search_sixth177.py` and `python3 -B immediate177.py`
+from Cap21Research to repeat the exact arithmetic checks.
+
 ## Ordered fifth deletion at 177
 
 At (94, 35, −20), the fifth deletion leaves every previously attainable

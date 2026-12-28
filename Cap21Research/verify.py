@@ -203,6 +203,28 @@ FIFTH_BLOCKS = [
     (91, 92), (93, 94), (95, 96), (97, 98), (99, 100), (101, 102), (103, 104), (105, 106),
     (108, 109), (110, 111), (113, 114), (115, 117), (118, 119), (120, 121), (122,),
 ]
+SIXTH_GROUPS = [
+    ["SixthProfile177", "SixthBounds177", "SixthPlans", "SixthVector", "ImmediateLoss"],
+    ["SixthTrial", "SixthBand", "SixthInterval", "SixthPrices", "SixthGrid177", "ImmediateProjection"],
+    ["SixthGap", "SixthBridge", "SixthGenerator", "SixthContacts", "SixthDual", "SixthFee",
+     "SixthRanges177", "ImmediateFee"],
+    ["SixthScreen", "ImmediateBridge", "Immediate177", "ImmediateFourth", "ImmediateFifth"],
+    ["SixthQuotes", *[f"SixthBlock{k:02d}_177" for k in range(1, 55)]],
+    [f"SixthColumns{k:02d}" for k in range(57)],
+    [f"SixthSigned{k}" for k in range(15)],
+    ["SixthReduce", "SixthEnds177"],
+    ["SixthExclusions", "ImmediateSixth"],
+    ["Sixth177"],
+]
+SIXTH_BLOCKS = [
+    (1, 2), (3, 4), (5, 6), (9, 11), (12, 13), (14, 15), (16, 17), (18, 21),
+    (22, 23), (24, 25), (26, 27), (29, 30), (31, 32), (33, 34), (35, 37), (38, 39),
+    (40, 41), (43, 44), (45, 46), (47, 49), (51, 52), (57, 69), (70, 72), (73, 74),
+    (75, 76), (77, 78), (79, 81), (82, 83), (84, 85), (86, 87), (88, 89), (90, 91),
+    (92, 93), (94, 96), (97, 98), (99, 100), (101, 102), (103, 104), (105, 106), (108, 109),
+    (110, 111), (113, 114), (115, 117), (7, 8), (19, 42), (48, 53), (54, 55), (58, 59),
+    (60, 62), (63, 64), (66, 67), (95, 118), (119, 120), (121,),
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -211,7 +233,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -645,6 +667,47 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Immediate177": {"unit", "reweighted", "remaining", "allFees",
+                      "fractionalSlack", "tightUnit", "tightProfile", "tightRemaining",
+                      "tightFees", "noMissed"},
+    "ImmediateBridge": {"funded"},
+    "ImmediateFee": {"test_iff", "bill_add", "rejected", "inherited"},
+    "ImmediateFifth": {"fifthLosses"},
+    "ImmediateFourth": {"fourthLosses"},
+    "ImmediateLoss": {"subset_capacity", "loss_bill", "sorted_bill"},
+    "ImmediateProjection": {"all_subsets_iff", "sorted_iff"},
+    "ImmediateSixth": {"sixthLosses"},
+    "Sixth177": {"sixthCandidate177", "sixthWitness177", "sixthMinimum177", "sixthTable177",
+                  "sixthProjection177", "sixthRange177", "sixthClassification177", "sixthBand177",
+                  "sixthGaps177", "sixthObstruction177", "sixthCell177", "sixthCheck177",
+                  "sixthNotCovered177", "sixthCovered178"},
+    "SixthBand": {"reserve", "exact_above", "toBand"},
+    "SixthBounds177": {"distinctCuts"},
+    "SixthBridge": {"columns_sum", "terminal", "select_graph"},
+    "SixthContacts": {"pattern_iff", "pattern_of_candidates"},
+    "SixthDual": {"paid", "obstructionBySix", "sixthObstruction"},
+    "SixthEnds177": {"sixthEnds177"},
+    "SixthExclusions": {"allQuotes", "barred", "impossible"},
+    "SixthFee": {"chargedRow", "fundedTerm", "pricedBound"},
+    "SixthGap": {"necessary", "ofGaps"},
+    "SixthGenerator": {"mem_states", "sound", "checkCell_sound"},
+    "SixthGrid177": {"sixthGrid177", "sixthSize177", "sixthLookup177", "sixthEndFor177"},
+    "SixthInterval": {"appendUnit", "add", "common"},
+    "SixthPlans": {"checkStay"},
+    "SixthPrices": {"inherit_cell"},
+    "SixthProfile177": {"previous", "certify"},
+    "SixthQuotes": {"thresholds", "tests"},
+    "SixthRanges177": {"sixthPartition177", "sixthIntervals177"},
+    "SixthReduce": {"reduced56"},
+    "SixthScreen": {"reuse", "upper", "test_sound", "partition",
+                     "sound", "screen_sound"},
+    "SixthTrial": {"sextuple_record"},
+    "SixthVector": {"pre_bound"},
+    **{f"SixthBlock{k:02d}_177": {f"sixth{side}{i}" for i in indices
+                                    for side in (["Top"] if i in (70, 88, 119) else ["Top", "Zero"])}
+       for k, indices in enumerate(SIXTH_BLOCKS, 1)},
+    **{f"SixthColumns{k:02d}": {f"checked{k}"} for k in range(57)},
+    **{f"SixthSigned{k}": {f"signed{4*k}"} for k in range(15)},
     "Fifth177": {"fifthCandidate177", "fifthWitness177", "fifthMinimum177", "fifthRecovery177",
                   "fifthTable177", "fifthRange177", "fifthClassification177", "fifthProjection177",
                   "fifthObstruction177", "fifthCell177", "fifthCheck177", "fifthNotCovered177",
@@ -980,6 +1043,8 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_third177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fourth177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fifth177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_sixth177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -1069,7 +1134,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

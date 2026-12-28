@@ -91,7 +91,7 @@ private theorem capacity5 (x y u v g : Fin n) (hy : y ∈ liveSet G univ)
 
 set_option maxHeartbeats 2000000
 
-private theorem prefix_bare (x y u v g : Fin n) (hx : x ∈ liveSet G univ)
+theorem prefix_bare (x y u v g : Fin n) (hx : x ∈ liveSet G univ)
     (hy : y ∈ liveSet G univ) (hu : u ∈ liveSet G univ) (hv : v ∈ liveSet G univ)
     (hg : g ∈ liveSet G univ)
     (yx : y ≠ x) (ux : u ≠ x) (uy : u ≠ y) (vx : v ≠ x) (vy : v ≠ y) (vu : v ≠ u)

@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Ordered sixth deletion at 177
+
+At (94, 35, −20), **1,848 of 1,867 branch/X pairs survive** the
+sixth ordered deletion in both incidence modes. Of the 109 prior
+branches, 90 keep their full interval, 17 lose just the largest X and
+two lose their only value, X = 0. Both empty branches have ten light
+and ten broad extinction layers and positive Z.
+
+[Sixth177](lean/Sixth177.lean) proves the full-domain classification,
+the minimum Z and a universal obstruction to the six-deletion price
+checker. See the [intervals](sixth_ranges177.csv), [all pairs](sixth177.csv)
+and [proof outline](Refinements.md#ordered-sixth-deletion-at-177).
+
+A separate [immediate-loss test](lean/ImmediateLoss.lean) rejects all
+the archived four-, five- and six-deletion mixtures. Reweighting at
+(5, 5) with H = X = Z = 0 gives [two replacements](lean/Immediate177.lean)
+passing all 28 fees through six roots. One has zero missed contacts. The exact table above concerns
+the six-deletion model before adding those fees. The graph threshold
+remains 178.
+
 ## Ordered fifth deletion at 177
 
 **All 1,867 branch/X pairs on 109 branches survive** at (94, 35, −20).
@@ -788,7 +808,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-1,515 modules, their kernel replays and 3,689 axiom reports. The permitted axioms
+1,671 modules, their kernel replays and 4,057 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -835,6 +855,8 @@ Run `python3 -B search_second177.py` for both ordered units and all five full-do
 Run `python3 -B search_third177.py` for the three-deletion classification and endpoint mixtures.
 Run `python3 -B search_fifth177.py` for the five-deletion table and the fixed-weight tests.
 Run `python3 -B search_fourth177.py` for the four-deletion table, interval witnesses and signed price trees.
+Run `python3 -B search_sixth177.py` for the six-deletion classification.
+Run `python3 -B immediate177.py` for the subset fees and the reweighted assignment.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

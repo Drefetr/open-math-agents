@@ -130,7 +130,7 @@ private theorem quad_pay {t : Trial M.n} {x y u j : Fin M.n} (order : t.quadrupl
   simp only [Fourth.Premium.pay,Fourth.Premium.target,sum_add_distrib]
   exact add_le_add (add_le_add pair many) extra.le
 
-private theorem last_pay {t : Trial M.n} {x y u j g : Fin M.n} (order : t.quintuple x y u j g)
+theorem quint_pay {t : Trial M.n} {x y u j g : Fin M.n} (order : t.quintuple x y u j g)
     (c : Premium) :
     c.target (t.row x) (t.state y) (t.state u) (t.state j) (t.state g) ≤
       ∑ i ∈ t.pre, c.pay (t.row x) (t.state y) (t.state u) (t.state j) (t.state g) (t.row i) (t.e i) (t.B i) := by
@@ -181,7 +181,7 @@ theorem columns_sum {t : Trial M.n} {x y u j g : Fin M.n} {r : HostRule} {size :
     (fit : Columns (t.row x) (t.state y) (t.state u) (t.state j) (t.state g) credit M d r size k m l) :
     (∑ i ∈ t.pre, (pick M d m (t.row i) true (t.e i) (t.B i) +
       r.deletion true (t.e i))) + credit.target (t.row x) (t.state y) (t.state u) (t.state j) (t.state g) ≤ (k:ℤ)*l.pre := by
-  have lower := last_pay order credit
+  have lower := quint_pay order credit
   have mx := order.1.1.1.2.2.2.2.2.1
   refine le_trans (add_le_add le_rfl lower) ?_
   rw [← sum_add_distrib,← ready.erased,← nsmul_eq_mul,← sum_const]
