@@ -3351,6 +3351,126 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Ordered fifth deletion at 177
+
+At (94, 35, −20), the fifth deletion leaves every previously attainable
+bare crossing count X attainable. The [classification](lean/Fifth177.lean)
+allows the full host domain and arbitrary positive denominators. It holds
+in each incidence mode. A branch records the light and broad layer
+counts and the signs of the broad-only survivor count H and the count Z
+of deletions with excess at least 12. A counts the degree-eight nonlive
+survivors.
+
+| H | Z | Branches | Pairs | Old mixtures extending | Old mixtures failing | Pairs after reweighting |
+|---|---|---:|---:|---:|---:|---:|
+| Zero | Zero | 9 | 209 | 189 | 20 | 209 |
+| Zero | Positive | 10 | 213 | 206 | 7 | 213 |
+| Positive | Zero | 43 | 705 | 662 | 43 | 705 |
+| Positive | Positive | 47 | 740 | 727 | 13 | 740 |
+| Total | | 109 | 1,867 | 1,784 | 83 | 1,867 |
+
+The [branch summary](fifth_ranges177.csv) gives every interval, including
+four singletons at X = 0. The [pair table](fifth177.csv) gives the
+ordered states, denominator, endpoint proof names and the outcome on
+the previous mixture. The minimum Z is 0 for 914 pairs and 1 for 953.
+
+### What a fifth state must satisfy
+
+A state (m,b,a,q,e,B) gives the initial marked and bare degrees, the
+initial bare and marked degrees into the initial support, the excess
+in the live marked graph at deletion and the remaining bare degree.
+Its shifted score is 3e + 2B − 26. [FifthTrial](lean/FifthTrial.lean)
+extracts five distinct preliminary vertices from any qualifying series
+of length at least five. At each stage the selected score dominates
+the recorded scores of all remaining preliminary vertices.
+
+Write dᵢ = bᵢ − Bᵢ for the number of earlier bare neighbours of vertex i.
+There is only one possible earlier neighbour for vertex 2. For vertex 3
+choose the bit for its edge to vertex 1. For vertex 4 choose the bits
+for its edges to vertices 1 and 2. The remaining two bits are determined
+by d₃ and d₄. Discard choices outside the binary range or with negative
+residual capacities. If rᵢ is aᵢ less all bare contacts within the first
+four vertices, the remaining condition on vertex 5 is
+
+    d₅ ≤ min(1,r₁) + min(1,r₂) + min(1,r₃) + min(1,r₄).
+
+[The profile test](lean/FifthProfile177.lean) enumerates the eight
+choices. [FifthContacts](lean/FifthContacts.lean) proves that together
+with the individual degree bounds this is exactly the existence of
+ten binary edge indicators with the specified losses and capacities.
+The replay independently tests the simple bare graphs on five vertices.
+
+The denominator D represents one whole vertex. Every occurrence of a
+state reserves D units, including repetitions. Each state must be a
+maximum after the preceding copies are removed. In particular, the
+mass strictly above the fifth score is exactly D times the number of
+earlier states strictly above it. Additional ties are permitted.
+[FifthBand](lean/FifthBand.lean) proves simultaneous reservation for
+every subset of states and equality for subsets strictly above the
+fifth score.
+
+### Why 83 old mixtures fail
+
+The old weights pass the score-only test at every integer threshold.
+No cumulative mass lies strictly between 4D and 5D. The loss of
+integrality occurs within ties.
+
+[FifthPartition](lean/FifthPartition.lean) gives a general test. At any
+shifted threshold g, suppose the mass at or above g is at least 5D.
+All five selected vertices must then be above or at g. Otherwise the
+exact mass above the fifth score would allow at most four units at g
+or higher. For any finite partition of the high rows, write Wᵢ for
+the numerator mass in class i. A whole copy belongs to a single class,
+so necessarily
+
+    ∑ᵢ ⌊Wᵢ / D⌋ ≥ 5.
+
+Take g = 1. Separate the rows at score 1 with a = 4, the rows at
+score 1 with a = 5, and all remaining high rows. These three groups
+suffice to detect every fixed-weight failure in the replay.
+[FifthDiagnostics177](lean/FifthDiagnostics177.lean) evaluates the
+83 distinct mixtures on 16 branches from the old Lean endpoint data.
+It checks the four original states and proves that no ordered five
+states work on those weights. The exact replay separately confirms
+extensions for the other 1,784 previous mixtures.
+
+### Why every pair survives
+
+The 214 positive certificates in the FifthBlock modules cover the
+zero and maximum endpoints of the 109 intervals. Each singleton uses
+one certificate. [FifthEnds177](lean/FifthEnds177.lean) matches the
+first four labels and H, A and Z against the previous endpoint proofs.
+For every branch one fifth label works at both ends. It can be
+(9,12,4,9,1,12) or (9,12,3,9,1,12). All five selected vertices have
+their initial bare degrees and initial marked excesses at deletion.
+
+For an interval [0,u] with u positive, let d and e be the two endpoint
+denominators. At x take e(u−x) copies of the zero endpoint and dx copies
+of the upper endpoint. The denominator is deu. The host and attached
+row weights move together. [FifthInterval](lean/FifthInterval.lean)
+proves that the order, multiplicities, exact masses above the selected
+scores and the other integer counts survive this combination.
+
+Dropping the fifth state recovers the fourth-deletion constraints.
+Consequently all previous full-domain exclusions remain valid.
+The converse on branch/X pairs follows from the new witnesses.
+The theorem `fifthProjection177` gives the size and membership
+equivalence, `fifthRange177` gives the intervals and `fifthMinimum177`
+gives the least Z. The theorem `fifthRecovery177` connects the
+fixed-weight failures to feasible replacements on those same pairs.
+
+[FifthPrices](lean/FifthPrices.lean) conditions prices on the fifth
+state with a nonnegative copy premium and a signed coefficient for
+the exact mass strictly above its score. [FifthBridge](lean/FifthBridge.lean)
+funds them on actual trials. [FifthDual](lean/FifthDual.lean) and the
+[generator](lean/FifthGenerator.lean) give the obstruction to any such
+price list at 177. Coverage at 178 is inherited. These results leave
+the existence of a graph counterexample at 177 open.
+
+Run `python3 -B search_fifth177.py` from Cap21Research to reconstruct
+the certificates and replay both tables using integer arithmetic.
+No optimization software is needed for verification.
+
 ## Ordered fourth deletion at 177
 
 The [order-177 classification](lean/Fourth177.lean) concerns the cell
@@ -3474,6 +3594,7 @@ states and attains every intermediate X. The resulting profiles work
 in both incidence modes. They obstruct the full four-deletion checker
 at 177. The graph threshold proved in this project remains 178.
 
+Run `python3 -B search_fifth177.py` for the five-deletion table and the fixed-weight tests.
 Run `python3 -B search_fourth177.py` in Cap21Research. It reconstructs
 the [complete table](fourth177.csv) from Lean, checks the mixtures and
 recomputes the column maxima and price trees using integer arithmetic.

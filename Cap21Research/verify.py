@@ -187,6 +187,22 @@ FOURTH_BLOCKS = [
     (97, 98), (99, 100), (101, 102), (103, 104), (105, 106), (108, 109), (110, 111), (113, 114),
     (115, 117), (118, 120), (121, 122), (18, 25), (73, 87), (88, 92), (119,),
 ]
+FIFTH_GROUPS = [
+    ["FifthProfile177"],
+    ["FifthInterval", "FifthTrial", "FifthBand", "FifthPrices"],
+    ["FifthRanges177", "FifthPartition", "FifthContacts", "FifthDual", "FifthGenerator", "FifthBridge"],
+    ["FifthDiagnostics177", *[f"FifthBlock{k:02d}_177" for k in range(1, 56)]],
+    ["FifthEnds177"], ["Fifth177"],
+]
+FIFTH_BLOCKS = [
+    (1, 2), (3, 4), (5, 6), (7, 8), (9, 11), (12, 13), (14, 15), (16, 17),
+    (18, 19), (20, 21), (22, 23), (24, 25), (26, 27), (29, 30), (31, 32), (33, 34),
+    (35, 37), (38, 39), (40, 41), (42, 43), (44, 45), (46, 47), (48, 49), (51, 52),
+    (53, 54), (55, 57), (58, 59), (60, 62), (63, 64), (66, 67), (69, 70), (72, 73),
+    (74, 75), (76, 77), (78, 79), (81, 82), (83, 84), (85, 86), (87, 88), (89, 90),
+    (91, 92), (93, 94), (95, 96), (97, 98), (99, 100), (101, 102), (103, 104), (105, 106),
+    (108, 109), (110, 111), (113, 114), (115, 117), (118, 119), (120, 121), (122,),
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -195,7 +211,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -629,6 +645,26 @@ REPORTS = {
     **{f"MaxVec{k:02d}": {f"vectors{4*k}"} for k in range(14)},
     **{f"MaxTag{k}_0": {f"tag_{k}_8"} for k in range(53)},
     **{f"MaxStay{k}_0": {f"stay_{k}_8"} for k in range(53)},
+    "Fifth177": {"fifthCandidate177", "fifthWitness177", "fifthMinimum177", "fifthRecovery177",
+                  "fifthTable177", "fifthRange177", "fifthClassification177", "fifthProjection177",
+                  "fifthObstruction177", "fifthCell177", "fifthCheck177", "fifthNotCovered177",
+                  "fifthCovered178"},
+    "FifthBand": {"reserve", "exact_above", "threshold"},
+    "FifthBridge": {"columns_sum", "terminal", "select_graph"},
+    "FifthContacts": {"pattern_iff", "pattern_of_candidates"},
+    "FifthDiagnostics177": {"census", "rejection"},
+    "FifthDual": {"paid", "obstructionByFive", "fifthObstruction"},
+    "FifthEnds177": {"fifthEnds177"},
+    "FifthGenerator": {"mem_states", "sound", "checkCell_sound"},
+    "FifthInterval": {"appendUnit", "add", "common"},
+    "FifthPartition": {"partition", "impossible"},
+    "FifthPrices": {"inherit_cell"},
+    "FifthProfile177": {"previous", "certify"},
+    "FifthRanges177": {"fifthSize177", "fifthIntervals177"},
+    "FifthTrial": {"next_record", "quintuple_record"},
+    **{f"FifthBlock{k:02d}_177": {f"fifth{side}{i}" for i in indices
+                                    for side in (["Top"] if i in (20, 70, 88, 122) else ["Top", "Zero"])}
+       for k, indices in enumerate(FIFTH_BLOCKS, 1)},
     "Fourth177": {"fourthCandidate177", "fourthWitness177", "fourthMinimum177", "fourthTable177",
                    "fourthRange177", "fourthClassification177", "fourthBand177", "fourthGaps177",
                    "fourthObstruction177", "fourthCell177", "fourthCheck177", "fourthNotCovered177",
@@ -943,6 +979,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_second177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_third177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_fourth177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_fifth177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -1032,7 +1069,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

@@ -12,6 +12,26 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Ordered fifth deletion at 177
+
+**All 1,867 branch/X pairs on 109 branches survive** at (94, 35, −20).
+Each branch retains its entire interval of bare crossing counts and its
+least high-excess deletion count Z. This holds separately in both
+incidence modes over the full host domain.
+
+The distinction between fixed weights and fixed counts matters here.
+Of the previous mixtures, 1,784 already admit a fifth state and 83 fail.
+A [three-group test](lean/FifthPartition.lean) rules out every choice
+of five states on those 83 mixtures. Reweighting restores all 83 while
+keeping the first four labels and H, A and Z. The fifth state can always
+have marked degree 9, bare degree 12 and live excess 1.
+
+[Fifth177.lean](lean/Fifth177.lean) proves the exact projection and
+rules out coverage by the five-deletion price checker at 177.
+See the [branch ranges](fifth_ranges177.csv), [all pairs](fifth177.csv)
+and [derivation](Refinements.md#ordered-fifth-deletion-at-177).
+These are arithmetic profiles. The graph threshold remains 178.
+
 ## Ordered fourth deletion at 177
 
 At (94, 35, −20), **1,867 of 2,127 branch/X pairs survive** in both
@@ -768,7 +788,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-1,446 modules, their kernel replays and 3,433 axiom reports. The permitted axioms
+1,515 modules, their kernel replays and 3,689 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -813,6 +833,7 @@ Run `python3 -B search_spectrum177.py` for every intermediate assignment.
 Run `python3 -B search_z177.py` for the integral Z witnesses and their first deletion types.
 Run `python3 -B search_second177.py` for both ordered units and all five full-domain exclusions.
 Run `python3 -B search_third177.py` for the three-deletion classification and endpoint mixtures.
+Run `python3 -B search_fifth177.py` for the five-deletion table and the fixed-weight tests.
 Run `python3 -B search_fourth177.py` for the four-deletion table, interval witnesses and signed price trees.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
