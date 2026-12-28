@@ -10,6 +10,16 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## When all four outside transversals can be bipartite
+
+[The component argument](Components/README.md) gives a negative
+answer even when all four orientations pass the top and near tests.
+With the two original anchors fixed, the outside support can be
+forced to have size $2(C-3)$. Every component colouring then
+supplies its own missed lower trace. The obstruction survives
+live deletions and all good terminal signings. Changing one anchor
+contact suffices on these examples.
+
 ## Bipartite transversals and the three ranks
 
 [The seven-site investigation](Bipartite/README.md) gives a negative

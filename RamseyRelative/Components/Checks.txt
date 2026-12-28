@@ -1,0 +1,32 @@
+python3 -B RamseyRelative/Components/forcing.py
+Original core states at losses zero and one 2 64
+Path half-sizes 2..7, forbidden neighbour pairs, rejected extensions 91 364
+Split sizes 1..14, target subsets, singleton cases 32766 105
+Two signs, two shores, all flips blocked, n=5..10, s=3..6 384
+python3 -B RamseyRelative/Components/plant.py
+Skeleton n,s,t, vertices, edges, marked, planted top tests, single deletions 64 3 12 1338 3228 208 560 37520
+Skeleton n,s,t, vertices, edges, marked, planted top tests, single deletions 81 4 11 2050 4776 208 712 60520
+Skeleton n,s,t, vertices, edges, marked, planted top tests, single deletions 100 5 16 2352 5614 208 880 92400
+Skeleton n,s,t, vertices, edges, marked, planted top tests, single deletions 128 6 19 3290 7796 208 1120 150080
+python3 -B RamseyRelative/Components/flips.py
+Systems, reducible, zero deficiency, unsatisfiable, maximizing subfamilies 79157 74245 72895 862 249900
+N=198 C=86 edges=2891 triangles=124 anchor choices=4 tops=12 lower=12 projections=[12, 24, 0]
+Bag size, orientation/support tests, feasible 2 4096 340
+N=209 C=90 edges=3135 triangles=124 anchor choices=4 tops=12 lower=12 projections=[12, 36, 36]
+Bag size, orientation/support tests, feasible 3 4096 340
+python3 -B RamseyRelative/Components/gadget.py
+Order, graphs, maximizers, matchings, traces 4 64 208 240 1985
+Order, unions, blocked, minimal, splits, outputs, nonempty lower 4 88 6 6 12 0 0
+Order, graphs, maximizers, matchings, traces 5 1024 2104 3309 43990
+Order, unions, blocked, minimal, splits, outputs, nonempty lower 5 1785 220 220 440 60 0
+Order, graphs, maximizers, matchings, traces 6 32768 115098 158282 2908496
+Order, unions, blocked, minimal, splits, outputs, nonempty lower 6 76181 2895 3255 6510 4260 1440
+Connected family: exterior, cap, output order 6 5 13
+Connected family: exterior, cap, output order 8 6 15
+Connected family: exterior, cap, output order 10 7 17
+python3 -B RamseyRelative/Components/rank.py
+Order, auxiliary tests, passed, smaller witnesses 3 56 40 31
+Order, auxiliary tests, passed, smaller witnesses 4 656 461 437
+Order, auxiliary tests, passed, smaller witnesses 5 12416 10243 9333
+Signed hosts, directions, near, lower, lower needing a centre 2906 23248 248 912 328
+Abstract example tops, near, lower, witness ['01248', '12478'] ['0356'] ['036', '367'] 36

@@ -75,6 +75,10 @@ A success has order $|P|+7=N+1$ at cap $C$.
 
 ## Remaining bridge
 
+**Subsequent result.** [The component argument](../Components/README.md)
+answers the first question below negatively with the original anchors.
+The questions allowing changes to the anchors or site graph remain open.
+
 It remains open whether actual signed hosts **having outside
 bipartite transversals** on both shores of both signs always
 pass the three-rank test on some orientation. The lower-rank
