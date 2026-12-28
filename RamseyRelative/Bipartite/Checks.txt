@@ -1,0 +1,37 @@
+python3 -B RamseyRelative/Bipartite/example_host.py
+local survivors at losses 0,1: 2 64
+N=176 C=78 edges=2463 triangles=124 anchor choices=4 tops=4 lower=4 projections=[0, 0, 0]
+N=178 C=79 edges=2464 triangles=124 anchor choices=4 tops=8 lower=8 projections=[8, 0, 0]
+N=187 C=82 edges=2667 triangles=124 anchor choices=4 tops=12 lower=12 projections=[12, 0, 0]
+N=221 C=94 edges=3558 triangles=124 anchor choices=4 tops=20 lower=20 projections=[20, 0, 0]
+N=266 C=110 edges=4903 triangles=124 anchor choices=4 tops=20 lower=20 projections=[20, 40, 0]
+N=311 C=126 edges=6498 triangles=124 anchor choices=4 tops=20 lower=20 projections=[20, 60, 60]
+N=181 C=80 edges=2471 triangles=124 anchor choices=4 tops=8 lower=8 projections=[8, 16, 0]
+python3 -B RamseyRelative/Bipartite/selector.py
+m, anchors, ordered outside pairs, worst deficits 3 49 98 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 2, 1, 0]]
+m, anchors, ordered outside pairs, worst deficits 4 49 450 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 2, 1, 0]]
+m, anchors, ordered outside pairs, worst deficits 5 49 1922 [[1, 1, 1, 1], [1, 1, 1, 1], [1, 2, 1, 0]]
+python3 -B RamseyRelative/Bipartite/support.py
+Marked contacts, candidate cycle pairs 6 0
+Marked contacts, candidate cycle pairs 7 24
+Marked contacts, candidate cycle pairs 8 1816
+Marked contacts, candidate cycle pairs 9 63960
+Sign, local cover assignments ruled out 0 2187
+Sign, local cover assignments ruled out 1 2187
+Hosts, top, near, lower, lower needing opposite witness 2906 72 496 912 248
+python3 -B RamseyRelative/Bipartite/exchange.py
+Order, local exchanges, strict rank gains, traces 4 579 12 1449
+Order, direct outputs without an outside independent transversal 4 0
+Order, local exchanges, strict rank gains, traces 5 11906 480 39011
+Order, direct outputs without an outside independent transversal 5 0
+Order, local exchanges, strict rank gains, traces 6 375953 24300 1603636
+Order, direct outputs without an outside independent transversal 6 2880
+Two-list tests 28561
+Connected example rows, lower traces, output order and cap ['34', '089', '16', '37', '25', '0489', '16'] 6 17 6
+python3 -B RamseyRelative/Bipartite/live.py
+Mixed neutral bounds tested 40230
+Sole neutral loss cases tested 14400
+Colourable control, r, dummy deletions, added vertices before neutrals 2 2 18
+N=389 C=172 edges=18507 triangles=134 anchor choices=4 tops=12 lower=12 projections=[12, 36, 36]
+Colourable control, r, dummy deletions, added vertices before neutrals 2 2 18
+N=539 C=232 edges=34014 triangles=134 anchor choices=4 tops=20 lower=20 projections=[20, 60, 60]

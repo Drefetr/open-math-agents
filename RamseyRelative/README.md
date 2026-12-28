@@ -10,6 +10,17 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Bipartite transversals and the three ranks
+
+[The seven-site investigation](Bipartite/README.md) gives a negative
+answer with the two original anchor rows fixed. Every outside
+transversal can be forced to contain an induced five-cycle on
+both shores of both signs, even after every live route and every
+good terminal signing. One contact change at an anchor suffices on
+this family when the other five rows are free. There is also a
+uniform neighbourhood exchange, an exact residual colouring test
+and a lower-rank transversal supplied by opposite witnesses.
+
 ## A single outside transversal
 
 [The private-maximum construction](Private/README.md) resolves the unique
