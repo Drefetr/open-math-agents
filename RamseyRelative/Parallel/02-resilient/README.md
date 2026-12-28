@@ -1,4 +1,12 @@
-# A host requiring exactly two anchor contact deletions
+# Resistance to anchor contact deletions
+
+**Follow-up.** [Two.md](Two.md) proves that **two deletions
+do not always suffice**. Its host has exact cost three on all
+four orientations, including the version with every live route
+and every terminal signing. It replaces the pairs below by even
+cycles. The supplementary checks are in [two.py](two.py).
+
+## First construction, with exact cost two
 
 **Theorem.** For arbitrarily large $C$ there are finite K₄-free
 hosts of exact safe cap $C$ with the one-bare alternating root of
@@ -686,9 +694,10 @@ two signs, each shore, and every permitted erasure.
 This is a realized host family. The proof uses the probabilistic
 existence of the separating bare edges. It assumes no extremality,
 completion or independence-criticality. It settles the one-deletion
-test under the four bipartite hypotheses. It leaves open the
-universal sufficiency of two erasures on **other** hosts and
-makes no negative claim about the Ramsey-relative comparison.
+test under the four bipartite hypotheses. The stronger
+[second construction](Two.md) also rules out a universal
+two-erasure guarantee. Neither construction disproves the
+Ramsey-relative comparison.
 
 The isolated branch is `research/rr-02-resilient`. The refreshed
 `research/ramsey-relative-recurrence` tip was
