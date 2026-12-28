@@ -1,0 +1,33 @@
+python3 -B RamseyRelative/Folding/fold.py
+n TF folds eligible through-C5 paths eligible old-xy oriented-eligible gains
+3 7 3 3 0 0 0 0 0 3
+4 41 48 48 0 24 24 12 48 72
+5 388 750 690 60 420 360 180 720 1050
+6 5789 14820 12300 2520 7380 5760 2880 11520 18060
+all 6225 15621 13041 2580 7824 6144 3072 12288 19185
+Unoriented all-endpoint eligible paths: 6144
+Oriented induced eligible paths: 6144
+python3 -B RamseyRelative/Folding/chains.py
+Labelled graphs, critical graphs, independent nonempty packs: 6228 203 25702
+Odd cycle depths, lengths 5 through 13: [0, 1, 2, 3, 4]
+Critical 12-vertex graph, stopping depths: [1, 2]
+Blocked critical 10-vertex example, depth one: pass
+Removing one closed neighbourhood unlocks a fold: pass
+python3 -B RamseyRelative/Folding/plan.py
+Critical inputs with optimal replay through order six: 203
+Order-twelve optimal original centres: [6, 8]
+Odd-cycle plans through the 41-cycle control: pass
+python3 -B RamseyRelative/Folding/credit.py
+Balanced orders: [2, 5, 8, 12, 15] cap-four circulant: pass
+Independent screens, critical folds, mixed plans: 133500 420 840
+Additional mixed plans: 937
+python3 -B RamseyRelative/Folding/critical.py
+Triangle-free bases, orders 2 through 6: 6227
+Alternative neighbourhoods with a new endpoint: 349340
+C4 outputs checked directly, bases through 5: 12164
+Path expansions, critical bases and nonisolated roots: 832
+Two-part hitting sets checked for criticality: 65411
+python3 -B RamseyRelative/Folding/paired.py
+Tight link probes, enlargements, exchanges, remaining heavy: 17556 10340 7186 30
+Common degree-two signings at equality by bare count: [534, 4, 1]
+Direct four-cycle outputs from link exchanges: 17670

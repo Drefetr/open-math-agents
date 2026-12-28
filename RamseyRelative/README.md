@@ -10,6 +10,17 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Degree-two folding and blockers
+
+[The folding study](Folding/README.md) gives an exact odd-cycle
+formula for the maximum number of folds in an independence-critical
+side. Pooling the cap also pays for removals on five-cycles. In a
+one-deletion failure at cap at least four each side has at most two
+degree-two vertices. If there are two they are adjacent, with a
+prescribed external neighbourhood. [The paired argument](Folding/Paired.md)
+uses both actual signs, and [the Ramsey-gap equivalence](Folding/Critical.md)
+explains a limitation of working on just one abstract blocker.
+
 ## Joint trace follow-up
 
 [Coupling both terminal sides](Traces/README.md) gives a full-batch
