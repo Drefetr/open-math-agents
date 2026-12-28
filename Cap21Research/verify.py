@@ -16,6 +16,7 @@ GENERATED = ROOT / "generated"
 PAIRED = ROOT / "paired"
 CAPPED = ROOT / "capped"
 REACH = ROOT / "reach"
+PRIORITY = ROOT / "priority"
 BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
 
@@ -278,7 +279,22 @@ REACH_GROUPS = [["TwentyReach", "ReachEnergy"], REACH_AXES + ["ReachFit176"],
                 ["ReachBalance176", "ReachTable176"], ["ReachLower176", "ReachSelector176", "Tables176"],
                 ["ReachGate176"] + REACH_BATCHES + REACH_BANDS,
                 ["Certified176"], ["All176"], ["Endpoint176"]]
-HANDWRITTEN = REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
+PRIORITY_CORE = ["Priority"+k+"175" for k in (
+    "Run", "Peak", "Energy", "Credit", "Terminal", "Fit", "Cuts", "Rows", "Balance",
+    "Lower", "Gate", "Columns", "Table", "Selector")] + ["Endpoint175"]
+PRIORITY_AXES = ["PriorityCol"+k for k in ("bare", "now0", "now1", "start0", "start1")]
+PRIORITY_BATCHES = [f"Batch175_{i}" for i in range(15)]
+PRIORITY_BANDS = [f"Band175_{i}" for i in range(20)]
+PRIORITY_MODULES = [*PRIORITY_AXES, "Tables175", *PRIORITY_BATCHES, *PRIORITY_BANDS,
+                    "Certified175", "All175"]
+PRIORITY_GROUPS = [
+    PRIORITY_AXES + ["PriorityRun175", "PriorityFit175"],
+    ["PriorityColumns175", "PriorityPeak175", "PriorityEnergy175", "PriorityCredit175"],
+    ["PriorityTable175", "PriorityCuts175", "PriorityRows175", "PriorityTerminal175"],
+    ["PriorityBalance175", "PrioritySelector175", "Tables175"],
+    ["PriorityLower175"] + PRIORITY_BATCHES + PRIORITY_BANDS,
+    ["PriorityGate175", "Certified175"], ["All175"], ["Endpoint175"]]
+HANDWRITTEN = PRIORITY_CORE + REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
@@ -291,6 +307,24 @@ HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    "PriorityRun175": {"buildRun", "bill", "threshold"},
+    "PriorityEnergy175": {"suffix", "threshold"},
+    "PriorityPeak175": {"labels179", "peak175"},
+    "PriorityCredit175": {"bareCrossing", "sevenBound", "splitCredit"},
+    "PriorityTerminal175": {"priorityTerminalBy"},
+    "PriorityCuts175": {"cuts_bound"},
+    "PriorityRows175": {"charge_bound"},
+    "PriorityBalance175": {"sum_charge"},
+    "PriorityLower175": {"lower"},
+    "PriorityGate175": {"comparison175", "no_colourable175", "terminal", "funding", "upper", "no_cap21_of_covered"},
+    "PriorityColumns175": {"liveTest_ok", "degreeTest_ok"},
+    "PriorityTable175": {"sound"},
+    "PrioritySelector175": {"hit", "row", "bandSound"},
+    **{m: {f"valid{j}" for j in range(3*i, 3*i+3)} for i, m in enumerate(PRIORITY_BATCHES)},
+    **{m: {f"support{s}" for s in range(20+8*i, min(176, 28+8*i))} for i, m in enumerate(PRIORITY_BANDS)},
+    "Certified175": {"certified"},
+    "All175": {"covered175"},
+    "Endpoint175": {"limiting175", "safe22", "covered175", "no_cap21_175", "no_cap21_of_175_le", "twenty_two"},
     "TwentyReach": {"twenty"},
     "ReachEnergy": {"suffix", "threshold"},
     "ReachCuts176": {"cuts_bound"},
@@ -1120,6 +1154,8 @@ def inputs():
         raise ValueError("Incomplete order-177 certificate set")
     if set(REACH_MODULES) != {f.stem for f in REACH.glob("*.lean")}:
         raise ValueError("Incomplete order-176 certificate set")
+    if set(PRIORITY_MODULES) != {f.stem for f in PRIORITY.glob("*.lean")}:
+        raise ValueError("Incomplete order-175 certificate set")
     if set(HANDWRITTEN) != {f.stem for f in SOURCE.glob("*.lean")}:
         raise ValueError("Handwritten source inventory differs from the build list")
     return columns
@@ -1170,6 +1206,11 @@ def arithmetic():
         assert inventory(REACH) == expected176
         print(run(sys.executable, "-B", "reach176.py", reach), end="", flush=True)
         assert inventory(reach) == expected176
+        priority = Path(tmp) / "priority"
+        expected175 = (ROOT / "Priority.sha256").read_text()
+        assert inventory(PRIORITY) == expected175
+        print(run(sys.executable, "-B", "priority175.py", priority), end="", flush=True)
+        assert inventory(priority) == expected175
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
@@ -1192,7 +1233,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "frontier177.py"), end="", flush=True)
-    print("Verified all four orders, comparison tables and all generated files.", flush=True)
+    print("Verified all five orders, comparison tables and all generated files.", flush=True)
 
 
 def audit(name, src, log):
@@ -1201,7 +1242,12 @@ def audit(name, src, log):
     reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
-    if not reports and not (name.startswith("Col179") or name in REACH_AXES or name in {"ReachFit176", "Tables176", "CappedFit177", "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
+    if not reports and not (
+        name.startswith("Col179") or name in REACH_AXES or name in PRIORITY_AXES or name in {
+            "PriorityFit175", "Tables175", "ReachFit176", "Tables176", "CappedFit177",
+            "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"
+        }
+    ):
         raise ValueError(f"Missing axiom inspection in {name}")
     required = REPORTS.get(name)
     if name == "LiveGenerator" and {t for t, _ in reports if t.endswith(".sound")} != {
@@ -1254,7 +1300,9 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name in REACH_MODULES:
+        if name in PRIORITY_MODULES:
+            folder = PRIORITY
+        elif name in REACH_MODULES:
             folder = REACH
         elif name in CAPPED_MODULES:
             folder = CAPPED
@@ -1286,7 +1334,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
                ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
-    groups += CAPPED_GROUPS + REACH_GROUPS
+    groups += CAPPED_GROUPS + REACH_GROUPS + PRIORITY_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

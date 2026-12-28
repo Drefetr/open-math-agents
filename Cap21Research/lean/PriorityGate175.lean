@@ -1,0 +1,167 @@
+import PriorityLower175
+import PriorityTerminal175
+import PairedBridge
+import Intrinsic20
+import Lift
+
+/-! Graph exclusion from paired certificates. All sums use the same
+    deletion sequence and the same two terminal graphs. -/
+namespace Erdos151.Cap21.Priority
+open Erdos151.Cap19 (Bounds)
+open Erdos151.Cap21.Paired (child problem)
+open Erdos151.Adaptive
+open Finset Erdos151.General Erdos151.GeneralContactEstimates Erdos151.GeneralLower
+open Erdos151.GeneralLower.PaidDeletion Erdos151.GeneralLower.PaidDeletion.DirectBand
+open Reach (large remnant links supply drop cost gap width off Direction budget twenty)
+open scoped Classical
+noncomputable section
+open Erdos151.GeneralAllowance
+
+variable {n : ℕ}
+open Erdos151.Cap18 in
+theorem comparison175 (f : ℕ) : ComparisonEdgeFloor (N := n) 21 175 f := by
+  apply strict_floor (child := flo20) (by decide) floor20
+  have check : ((List.range 22).all fun d =>
+      decide (175*(d:ℤ)+59 ≤ 2*((d:ℤ)*d + flo20 (175-d-1)))) = true := by decide +kernel
+  intro d hd
+  have := of_decide_eq_true (List.all_eq_true.mp check d (List.mem_range.mpr (by omega)))
+  norm_num at *
+  omega
+
+theorem no_colourable175 {G : SimpleGraph (Fin 175)} (cap : graphCap G 21)
+    (good : Colourable G) : False := by
+  obtain ⟨c,hc⟩ := good
+  have h : GoodColouring (restrict (markedGraph G) univ) c :=
+    ⟨hc.1, fun x y z xy yz zx => hc.2 x y z xy.1 yz.1 zx.1⟩
+  let t := untrimmed h
+  let F := side t false
+  have bad := comparison175 (n := 175) (F.edgeFinset.card+1) univ F
+    (by simp) (side_triangleFree t false) (fun {_ _} e => e.2) (side_cap_of t false cap)
+  omega
+
+
+variable {G : SimpleGraph (Fin 175)} {T : Finset (Fin 175)} {z : Fin 175}
+  {D : Fin 175 → Finset (Fin 175)} {k : ℕ} {p a U m : ℤ}
+  {d : Direction} {l : Bounds}
+
+set_option maxHeartbeats 3000000 in
+theorem terminal (s : Run 21 20 16 G T z D univ k p)
+    (L : Record 21 20 16 G (T.erase z) k p a U) (cap : graphCap G 21) {c}
+    (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
+    (fit : Fits d (supportSize G) k m l) :
+    -(d.b.paid:ℤ)*(graphWidth G-p-2*a) - d.b.inactive*(loadOn G univ (univ \ activeSet G)-U) ≤
+      2*((175-supportSize G:ℕ):ℤ)*l.d0 + 2*((supportSize G-(k+1):ℕ):ℤ)*l.d1 +
+      (∑ y ∈ T.erase z ∩ activeSet G, cost d (cutRow G y) (into (bare G) (T.erase z) y)) +
+      (d.penalty:ℤ)*(∑ y ∈ T.erase z ∩ activeSet G, sevenGap G (T.erase z) y) := by
+  let v := fun i => graphDegree (side (untrimmed good) i)
+  have line (tag : Bool) (j : ℕ) :
+      (problem 175).line d.b.toBid k tag j = d.b.line (k+4) tag j := by
+    simp only [PriceCheck.Model.line,problem,PriceCheck.Paired.model,Bid.line,Z,
+      show 179-1-(k+4) = 175-1-k by omega]
+  have idle := fit.idle
+  have pairs := fit.pair
+  simp only [← line] at idle pairs
+  let offer : PriceCheck.Paired.Offer := ⟨d.b.toBid,0,0,fun _ => 0⟩
+  let extra := fun y => cost d (cutRow G y) (into (bare G) (T.erase z) y) +
+    (d.penalty:ℤ)*sevenGap G (T.erase z) y
+  have pay (y) (hy : y ∈ T.erase z ∩ activeSet G) (on : (cutRow G y).live = true)
+      (hi : v false y ≤ 21) (hj : v true y ≤ 21) :
+      (problem 175).line d.b.toBid k true (v false y) +
+        (problem 175).line d.b.toBid k true (v true y) ≤ 2*l.d1 + 0 + extra y := by
+    let B := into (bare G) (T.erase z) y
+    let t := (v false y:ℤ)+v true y
+    have eq : t = into (markedGraph G) (T.erase z) y + 2*B := by
+      have pair := sides_active_load (singleton_subset_iff.mpr (mem_inter.mp hy).1) (untrimmed good)
+      simp only [loadOn,sum_singleton,weighted] at pair
+      dsimp only [t,v,B]
+      omega
+    have bound : t ≤ width (cutRow G y) B := by
+      have hi := into_mono (markedGraph G) (subset_univ (T.erase z)) y
+      have hm := row_m179 G y
+      unfold width CutRow.width CutRow.d
+      omega
+    have matchGap : gap (cutRow G y) B t = sevenGap G (T.erase z) y := by
+      have split : into (markedGraph G) (T.erase z ∩ activeSet G) y +
+          into (markedGraph G) (activeSet G)ᶜ y = into (markedGraph G) (T.erase z) y := by
+        rw [show T.erase z ∩ activeSet G = T.erase z \ (activeSet G)ᶜ by ext; simp]
+        exact sum_sdiff s.inactiveRemain
+      have hr : ((cutRow G y).r : ℤ) = into (markedGraph G) (activeSet G)ᶜ y := by
+        rw [row_r,into_card]; rfl
+      unfold gap sevenGap
+      omega
+    have h := pairs _ on B _ _ hi hj bound
+    dsimp only [t] at matchGap
+    rw [matchGap] at h
+    unfold extra
+    rw [add_zero,← add_assoc]
+    exact h
+  have step := PriceCheck.Paired.priorityTerminalBy (d:=offer) (l:=l) (child 175) s L cap good idle extra pay
+  simp only [offer,extra,sum_const_zero,add_zero,sum_add_distrib] at step
+  rw [add_assoc,Finset.mul_sum]
+  exact step
+
+theorem funding (s : Run 21 20 16 G T z D univ k p)
+    (L : Record 21 20 16 G (T.erase z) k p a U) (h4 : G.CliqueFree 4)
+    (fund : d.penalty ≤ 2*d.b.paid) :
+    (d.penalty:ℤ)*(∑ y ∈ T.erase z ∩ activeSet G, sevenGap G (T.erase z) y) +
+      (∑ x ∈ univ \ T.erase z, d.toDirection.fee (cutRow G x)) ≤
+      (d.b.paid:ℤ)*(2*a) := by
+  have nn : 0 ≤ ∑ y ∈ T.erase z ∩ activeSet G, sevenGap G (T.erase z) y :=
+    sum_nonneg fun _ _ => le_max_left _ _
+  have price := mul_le_mul_of_nonneg_right
+    (show (d.penalty:ℤ) ≤ 2*d.b.paid by exact_mod_cast fund) nn
+  have paid := mul_le_mul_of_nonneg_left (s.sevenBound h4)
+    (show 0 ≤ 2*(d.b.paid:ℤ) by positivity)
+  rw [splitCredit s L]
+  simp only [Paired.Direction.fee,← mul_sum]
+  linarith only [price,paid]
+
+set_option maxHeartbeats 1200000 in
+theorem upper (s : Run 21 20 16 G T z D univ k p)
+    (L : Record 21 20 16 G (T.erase z) k p a U) (h4 : G.CliqueFree 4) (cap : graphCap G 21)
+    {c} (good : GoodColouring (restrict (markedGraph G) (T.erase z)) c)
+    (fit : Fits d (supportSize G) k m l)
+    (pre : ∀ x ∈ univ \ T, m ≤ levelAt 21 G D x) (last : levelAt 21 G D z ≤ m) :
+    (∑ y, charge G T z D d m y) +
+      (-(d.b.paid:ℤ)*(graphWidth G-p-2*a) -
+        d.b.inactive*(loadOn G univ (univ \ activeSet G)-U)) ≤
+    total l (supportSize G) k + (d.b.paid:ℤ)*(2*a) := by
+  have rows := charge_bound s h4 cap fit pre last
+  rw [root_live] at rows
+  have terms := terminal s L cap good fit
+  have budget := funding (d:=d) s L h4 fit.funded
+  unfold total
+  omega
+
+theorem no_cap21_of_covered (cover : Covered) (h4 : G.CliqueFree 4) (cap : graphCap G 21) :
+    False := by
+  have sz : OrderFloor G 20 := fun _ w => (intrinsic20 h4 w).1
+  have fl : ∀ Q, Witness G Q → 16 ≤ exc Q := fun _ w => (intrinsic20 h4 w).2
+  have bad := no_colourable175 cap
+  have start : ¬ GraphColourable (restrict (markedGraph G) univ) := by
+    rintro ⟨c,sym,good⟩
+    exact bad ⟨c,sym,fun _ _ _ xy yz zx => good _ _ _
+      ⟨xy,mem_univ _,mem_univ _⟩ ⟨yz,mem_univ _,mem_univ _⟩ ⟨zx,mem_univ _,mem_univ _⟩⟩
+  obtain ⟨k,T,z,D,p,a,s,w,c,good⟩ := buildRun (C:=21) h4 sz fl (Walk.root (G:=G)) start
+  simp only [Nat.zero_add,Int.zero_add] at w
+  let U := ∑ x ∈ univ \ T.erase z, inactiveAt G x
+  have L : Record 21 20 16 G (T.erase z) k p a U := ⟨w,⟨c,good⟩,rfl⟩
+  obtain ⟨m,bot,top,low,pre,last⟩ := s.peak175 h4 cap
+  have size := count s
+  rw [root_live] at size
+  have sk : 20+k ≤ supportSize G := by change 20+k ≤ (activeSet G).card; omega
+  have sn : supportSize G ≤ 175 := by
+    change (activeSet G).card ≤ 175
+    simpa only [Fintype.card_fin] using card_le_univ (activeSet G)
+  obtain ⟨d,l,fit⟩ := cover _ _ sk sn _ bot top
+  have bound := (lower s L h4 cap low d).trans (upper s L h4 cap good fit pre last)
+  exact (not_lt_of_ge (le_of_add_le_add_right bound)) fit.strict
+
+#print axioms comparison175
+#print axioms no_colourable175
+#print axioms terminal
+#print axioms funding
+#print axioms upper
+#print axioms no_cap21_of_covered
+end
+end Erdos151.Cap21.Priority

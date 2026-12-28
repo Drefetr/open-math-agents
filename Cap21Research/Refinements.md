@@ -1,10 +1,108 @@
 # Integer profiles and terminal degrees
 
-The full graph proofs cover [order 176](#twenty-live-vertices-at-176),
+The full graph proofs cover [order 175](#priority-walk-at-175), [order 176](#twenty-live-vertices-at-176),
 [order 177](#capped-suffix-prices-at-177) and [order 178](#the-full-grid-at-178).
 The individual profile tests below concern the cell (70, 26, −18) at
 orders 160 and 161 for cap 20, or (94, 35, −20) at orders 173 through
 178 for cap 21.
+
+## Priority walk at 175
+
+### From the original residuals to the new prices
+
+[priority175.py](priority175.py) first evaluates the 90 directions and
+1,169 supporting lines of [prices176.json](prices176.json) on the actual
+order-175 host rows. Of 453,102 cells, 428,424 pass and 24,678 remain
+after 40,779,180 comparisons. The worst best margin is −29,278,784 at
+support 155, preliminary count 44 and peak −23.
+
+The new rule uses H = 2e + B in place of 3e + 2B − 26. For a fixed H,
+each integer e from max(0, H − 13) through floor(H/2) gives a candidate
+label B = H − 2e and old peak 2H − e − 26. The
+[search](search_priority175.py) requires an original gap at the same
+support and count for at least one such label. It also checks that the
+new cell still fails all directions accumulated so far. This relation
+between labels guides the search only. Changing the deletion rule can
+change the count and the terminal live set, so the proof checks the
+entire new grid independently.
+
+To seed the search, replace each old positive height h (the signed peak
+plus 26) by floor(2h/3) and add coefficients at coincident thresholds.
+These 90 seeds leave 31,949 new cells uncovered. The recorded 61 LP
+targets all pass the two residual tests above. Check each candidate
+using integer prices on the full row domains. Greedily cover the grid
+at a minimum surplus of one million, then remove redundant directions
+in reverse order. The resulting [45 directions](prices175.json) comprise
+three rescaled seeds and 42 new directions. No LP calculation enters the
+Lean dependency chain.
+
+For each retained direction the optional search also checks one cell
+where only that direction achieves a million units of margin. Direct
+enumeration of the terminal degree pairs gives at least the certified
+margin in all 45 tests and the same margin in nine. At (79, 30, 2),
+direction 9 has direct margin 6,787,380.
+
+### Graph reduction
+
+[PriorityRun175](lean/PriorityRun175.lean) constructs a walk from a
+failure of colourability of the initial marked graph. At each step it
+deletes a live vertex maximising 2e + B, with e the marked degree into
+the current live set minus eight and B the bare degree into the current
+remaining set. It stops when deleting a vertex allows a colouring.
+The state assigned to each deletion is the actual state when it is
+chosen. Both degrees decrease weakly on later sets, so deletions at
+or above any threshold above the terminal maximum form a prefix.
+
+Immediately before the last deletion the live set has size at least
+twenty and energy at least sixteen. Some live excess is positive.
+Since e, B ≥ 0 and e + B ≤ 13 on live vertices,
+[PriorityPeak175](lean/PriorityPeak175.lean) puts the terminal maximum
+in [2, 26]. For the nineteen other live vertices used in the contact
+bound below, even the bare degree before the last deletion is at most
+this maximum. The reserve and contact terms can use one test.
+
+Consider the first state below a threshold r. A live row there has
+2e + B ≤ r − 1. If E is its initial excess and b its initial bare degree,
+[PriorityEnergy175](lean/PriorityEnergy175.lean) uses the two capacities
+
+```
+max(0, min(E, floor((r − 1 − B')/2)))
+max(0, min(E, floor((r − 1 − b )/2)))
+```
+
+where B' is its bare degree at its own deletion or in the final
+remainder. The first bound follows from B' ≤ B. For the second,
+add the row's bare contacts to the deleted prefix. Summing these
+contacts in reverse order costs at most the bare contacts from that
+prefix to the initial live set. The nonnegative capacities also allow
+rows which have already ceased to be live. Each suffix uses the same
+large-step indicators and the same energy losses as at 176.
+
+[PriorityCredit175](lean/PriorityCredit175.lean) tracks bare crossings,
+missed contacts and seven-neighbour gaps along this walk.
+[PriorityTerminal175](lean/PriorityTerminal175.lean) sums the two
+terminal degrees on each surviving row. [PriorityGate175](lean/PriorityGate175.lean)
+combines these bounds with the [lower estimate](lean/PriorityLower175.lean)
+and proves the strict comparison with margin 59. The order-179 columns
+are reused with deletion index k + 4 and a subtraction of 16sF in the
+target for support s and active multiplier F.
+
+### Replay and certification
+
+Every support s from 20 through 175 admits k from 0 through s − 20
+in the checker. There are 12,246 such pairs and 25 peaks. The integer
+replay runs 13,776,750 comparisons. The best margin over the 45
+directions has minimum 1,036,884 at (79, 30, 2), direction 9. Lean
+checks that specific surplus in `limiting175`. The minimum over all
+cells is computed separately by the replay.
+
+[PriorityColumns175](lean/PriorityColumns175.lean) uses five new
+columns for B and the two parity cases of each capacity.
+[PriorityTable175](lean/PriorityTable175.lean) recovers the scalar
+contracts. The [selector](lean/PrioritySelector175.lean) uses 17,930
+entries. [All175](priority/All175.lean) assembles every support proof
+and [Endpoint175](lean/Endpoint175.lean) proves the exact-size result
+for all n ≥ 175. The certificate leaves the minimum possible order open.
 
 ## Twenty live vertices at 176
 

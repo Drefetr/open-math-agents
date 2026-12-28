@@ -1,14 +1,35 @@
-# Erdős 151 · Cap 21 at order 176
+# Erdős 151 · Cap 21 at order 175
 
-Every K₄-free simple graph on **at least 176 vertices** has a safe set of
+Every K₄-free simple graph on **at least 175 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint176.lean](lean/Endpoint176.lean) proves
-`Erdos151.Cap21.Reach.safe22` for a graph on `Fin n` from `176 ≤ n` and
-`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 176
+[Endpoint175.lean](lean/Endpoint175.lean) proves
+`Erdos151.Cap21.Priority.safe22` for a graph on `Fin n` from `175 ≤ n` and
+`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 175
 and lifts that exclusion to larger graphs. It then takes a subset of
 exactly 22 vertices. The least possible graph threshold is still unknown.
+
+## Full coverage at order 175
+
+The 90 certified order-176 directions cover 428,424 of 453,102 cells at
+175. The remaining **24,678 cells** guided the search. The new
+[walk](lean/PriorityRun175.lean) maximises `2e + B` at each step, where
+e is the current live marked degree minus eight and B is the remaining
+bare degree. This changes both the deletion sequence and the possible
+terminal peaks.
+
+[All175.lean](priority/All175.lean) proves `covered175` independently
+over all 12,246 support and deletion counts and every peak from 2 through
+26. All **306,150 cells** pass with 45 directions and 571 supporting
+lines. The smallest best scaled margin is **1,036,884** at (79, 30, 2),
+direction 9 counting from zero. The separate degree comparison has
+minimum margin 59.
+
+[PriorityGate175](lean/PriorityGate175.lean) applies this cover to the
+graph. The [proof and replay](Refinements.md#priority-walk-at-175)
+explain how the old residuals were used for search and how the new
+walk is certified.
 
 ## Full coverage at order 176
 
@@ -881,8 +902,9 @@ combines the proofs for all 160 support sizes.
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Capped.sha256](Capped.sha256) pins the 51
 generated sources at 177. [Reach.sha256](Reach.sha256) pins the 61
-generated sources at 176. [Verification.txt](Verification.txt) records
-2,163 modules, their kernel replays and 5,953 axiom reports. The permitted axioms
+generated sources at 176. [Priority.sha256](Priority.sha256) pins the 43
+generated sources at 175. [Verification.txt](Verification.txt) records
+2,221 modules, their kernel replays and 6,189 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -935,7 +957,9 @@ Run `python3 -B search_sorted177.py` for the sorted fees and all 1,848 pairs.
 Run `python3 -B frontier177.py` for the marked-contact certificate and the 444 exclusions.
 Run `python3 -B capped177.py` for the full order-177 grid.
 Run `python3 -B reach176.py` for the capped replay and the full order-176 grid.
+Run `python3 -B priority175.py` for the 90-direction replay and the full order-175 grid.
 To regenerate the certificates separately, run
+`python3 -B priority175.py /path/to/new-175-directory`,
 `python3 -B reach176.py /path/to/new-176-directory`,
 `python3 -B capped177.py /path/to/new-177-directory`,
 `python3 -B paired178.py /path/to/new-178-directory` or
@@ -946,6 +970,7 @@ versions may affect the chosen prices or profiles. Choose fresh output
 paths and run the commands in this directory.
 
 ```sh
+OPENBLAS_NUM_THREADS=1 python3 -B search_priority175.py
 OPENBLAS_NUM_THREADS=1 python3 -B search_reach176.py /tmp/new-prices176.json
 OPENBLAS_NUM_THREADS=1 python3 -B search_capped177.py /tmp/new-prices177.json
 OPENBLAS_NUM_THREADS=1 python3 -B search.py /tmp/new-prices179.json

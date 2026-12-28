@@ -1,17 +1,18 @@
-Cap 21, full coverage at orders 176, 177, 178 and 179
+Cap 21, full coverage at orders 175, 176, 177, 178 and 179
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Lean134, AdaptiveClosure and the cap-20 core from dd8cf0dbcdf33ab13e32cfc9303638d144c039ed
 Allowed axioms: propext, Classical.choice, Quot.sound
 Compile each listed source with lean -j1 -s131072 -o <build>/<module>.olean <module>.lean
 Replay each module with leanchecker -v <module>
 
-1765 modules in lean/ and 397 generated modules and one staged WitnessOrder module
-2163 compilations and 2163 leanchecker replays passed
-Compiled and replayed 73 new modules for the twenty-vertex contact bound, shared suffix prices, full order-176 cover and graph theorem.
+1780 modules in lean/ and 440 generated modules and one staged WitnessOrder module
+2221 compilations and 2221 leanchecker replays passed
+Compiled and replayed 58 new modules for the priority walk, full order-175 cover and graph theorem.
 Prior replays of WitnessOrder.FourMasks, FourTens, SharpDensity, SmallDensity, Recipients, ClientFive, Density, Local, Drop, Survival, Response, Payers and Bridge outside the cap-21 count.
-Retained 2090 unchanged module checks from e614d589aa72dbf34169feeca4d9d26e9a7bab2e.
-Ran verify.py --arithmetic-only, including regeneration of all four full covers.
-5953 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+Retained 2163 unchanged module checks from ba4f5c67be557c049fca4b239f1557d428ade9cd.
+Replayed verify.py arithmetic and inventories, including regeneration of all five full covers.
+6189 axiom reports rechecked together from the current modules, including the obstruction, exact-size endpoint and all support proofs.
+The 90 original directions cover 428424 of 453102 cells at 175. The new priority walk uses 45 directions, 571 lines and 17930 selector entries.
 The 112 unmodified capped prices cover 433505 of 458911 cells at 176. The 90-direction cover uses 1169 lines and 19641 selector entries.
 The sorted model admits 444 branch/X pairs on 48 branches. Adding the marked-contact bounds excludes all of them in both incidence modes.
 All 259 original cap-20 certificate hashes retained by the shared generator
@@ -57,6 +58,10 @@ Capped replay at 176: 433505 covered, 25406 residual, 112 directions.
 Strict degree comparison at 176: minimum 92.
 Reach cover 90 directions, 12403 rows, 458911 cells, 41301990 comparisons, minimum 113856 at (71, 36) peak -18, table 32.
 Selector length 19641
+Reach replay at 175: 428424 covered, 24678 residual, 90 directions.
+Strict degree comparison at 175: minimum 59.
+Priority cover 45 directions, 12246 rows, 306150 cells, 13776750 comparisons, minimum 1036884 at (79, 30) peak 2, table 9.
+Selector length 17930
 177 replay, 29744448 comparisons, 442941 of 464757 covered, 21816 residual, comparison margin 125.
 177 witness at (94, 35, -20), denominator 4, 46 hosts, 12 tags, degrees [8504, 8486], comparisons [48, 0], seven totals (0, 7, 0, 9, 7), marked payment (1332, 1332).
 Parameterized paired replay controls passed for caps 20 and 22.
@@ -207,7 +212,7 @@ Candidate counts [135744  23387   5253  82995]
 Sorted prices, 483 new, 3 reused, 247379 columns, 752 first-score bands, 10953 count splits, 11734 step pairs, 13960128 score/count cases, minimum scaled gap 18900
 Frontier177, 247379 columns, 12188 inactive hosts, 21 thresholds
 Upper 4205779123 < target 4211405765, gap 5626642, all 444 branch/X pairs excluded
-Verified all four orders, comparison tables and all generated files.
+Verified all five orders, comparison tables and all generated files.
 
 lean/Comparison21.lean
 'Erdos151.Cap21.floor20' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10488,3 +10493,355 @@ lean/Endpoint176.lean
 'Erdos151.Cap21.Reach.no_cap21_of_176_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Cap21.Reach.twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Endpoint176
+priority/PriorityColbare.lean
+replaying PriorityColbare
+priority/PriorityColnow0.lean
+replaying PriorityColnow0
+priority/PriorityColnow1.lean
+replaying PriorityColnow1
+priority/PriorityColstart0.lean
+replaying PriorityColstart0
+priority/PriorityColstart1.lean
+replaying PriorityColstart1
+lean/PriorityRun175.lean
+'Erdos151.Cap21.Priority.buildRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.Run.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.Run.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityRun175
+lean/PriorityFit175.lean
+replaying PriorityFit175
+lean/PriorityColumns175.lean
+'Erdos151.Cap21.Priority.liveTest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.degreeTest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityColumns175
+lean/PriorityPeak175.lean
+'Erdos151.Cap21.Priority.Run.labels179' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.Run.peak175' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityPeak175
+lean/PriorityEnergy175.lean
+'Erdos151.Cap21.Priority.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityEnergy175
+lean/PriorityCredit175.lean
+'Erdos151.Cap21.Priority.Run.bareCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.Run.sevenBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.splitCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityCredit175
+lean/PriorityTable175.lean
+'Erdos151.Cap21.Priority.Table.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityTable175
+lean/PriorityCuts175.lean
+'Erdos151.Cap21.Priority.cuts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityCuts175
+lean/PriorityRows175.lean
+'Erdos151.Cap21.Priority.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityRows175
+lean/PriorityTerminal175.lean
+'Erdos151.PriceCheck.Paired.priorityTerminalBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityTerminal175
+lean/PriorityBalance175.lean
+'Erdos151.Cap21.Priority.sum_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityBalance175
+lean/PrioritySelector175.lean
+'Erdos151.Cap21.Priority.Table.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.bandSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrioritySelector175
+priority/Tables175.lean
+replaying Tables175
+lean/PriorityLower175.lean
+'Erdos151.Cap21.Priority.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityLower175
+priority/Batch175_0.lean
+'Erdos151.Cap21.Priority.valid0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid2' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_0
+priority/Batch175_1.lean
+'Erdos151.Cap21.Priority.valid3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_1
+priority/Batch175_2.lean
+'Erdos151.Cap21.Priority.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_2
+priority/Batch175_3.lean
+'Erdos151.Cap21.Priority.valid9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid11' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_3
+priority/Batch175_4.lean
+'Erdos151.Cap21.Priority.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_4
+priority/Batch175_5.lean
+'Erdos151.Cap21.Priority.valid15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_5
+priority/Batch175_6.lean
+'Erdos151.Cap21.Priority.valid18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid20' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_6
+priority/Batch175_7.lean
+'Erdos151.Cap21.Priority.valid21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_7
+priority/Batch175_8.lean
+'Erdos151.Cap21.Priority.valid24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid26' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_8
+priority/Batch175_9.lean
+'Erdos151.Cap21.Priority.valid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid29' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_9
+priority/Batch175_10.lean
+'Erdos151.Cap21.Priority.valid30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_10
+priority/Batch175_11.lean
+'Erdos151.Cap21.Priority.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_11
+priority/Batch175_12.lean
+'Erdos151.Cap21.Priority.valid36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid38' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_12
+priority/Batch175_13.lean
+'Erdos151.Cap21.Priority.valid39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid41' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_13
+priority/Batch175_14.lean
+'Erdos151.Cap21.Priority.valid42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.valid44' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch175_14
+priority/Band175_0.lean
+'Erdos151.Cap21.Priority.support20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support27' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_0
+priority/Band175_1.lean
+'Erdos151.Cap21.Priority.support28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support35' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_1
+priority/Band175_2.lean
+'Erdos151.Cap21.Priority.support36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_2
+priority/Band175_3.lean
+'Erdos151.Cap21.Priority.support44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support51' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_3
+priority/Band175_4.lean
+'Erdos151.Cap21.Priority.support52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support59' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_4
+priority/Band175_5.lean
+'Erdos151.Cap21.Priority.support60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_5
+priority/Band175_6.lean
+'Erdos151.Cap21.Priority.support68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_6
+priority/Band175_7.lean
+'Erdos151.Cap21.Priority.support76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support83' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_7
+priority/Band175_8.lean
+'Erdos151.Cap21.Priority.support84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support91' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_8
+priority/Band175_9.lean
+'Erdos151.Cap21.Priority.support92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support99' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_9
+priority/Band175_10.lean
+'Erdos151.Cap21.Priority.support100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support107' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_10
+priority/Band175_11.lean
+'Erdos151.Cap21.Priority.support108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support115' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_11
+priority/Band175_12.lean
+'Erdos151.Cap21.Priority.support116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support123' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_12
+priority/Band175_13.lean
+'Erdos151.Cap21.Priority.support124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support131' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_13
+priority/Band175_14.lean
+'Erdos151.Cap21.Priority.support132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support139' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_14
+priority/Band175_15.lean
+'Erdos151.Cap21.Priority.support140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support147' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_15
+priority/Band175_16.lean
+'Erdos151.Cap21.Priority.support148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support155' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_16
+priority/Band175_17.lean
+'Erdos151.Cap21.Priority.support156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support163' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_17
+priority/Band175_18.lean
+'Erdos151.Cap21.Priority.support164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support171' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_18
+priority/Band175_19.lean
+'Erdos151.Cap21.Priority.support172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.support175' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band175_19
+lean/PriorityGate175.lean
+'Erdos151.Cap21.Priority.comparison175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.no_colourable175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.no_cap21_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PriorityGate175
+priority/Certified175.lean
+'Erdos151.Cap21.Priority.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certified175
+priority/All175.lean
+'Erdos151.Cap21.Priority.covered175' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying All175
+lean/Endpoint175.lean
+'Erdos151.Cap21.Priority.limiting175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.safe22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.covered175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.no_cap21_175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.no_cap21_of_175_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Cap21.Priority.twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Endpoint175
