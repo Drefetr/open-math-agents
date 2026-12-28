@@ -10,6 +10,15 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Controlled boundary rewiring
+
+[The boundary-deletion obstruction](Rewire/README.md) excludes every
+subset of old boundary-edge deletions on both specified signs of
+a 42-vertex host at cap twelve. One link addition suffices there,
+and at any cap when the link contacts into the exterior are bare.
+The proof reduces arbitrary repairs to a smaller transversal problem
+and extends the prescribed live-route equivalence to deletion budgets.
+
 ## Simultaneous blockage on both signs
 
 [The fixed-edge obstruction](Blockage/README.md) gives a 22-vertex
