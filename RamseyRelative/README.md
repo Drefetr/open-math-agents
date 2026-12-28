@@ -10,6 +10,15 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## One bare neighbour and the alternating four-cycle
+
+[The common exterior](Alternating/README.md) gives a repair when one
+sign's maximum and near-maximum lists are contained in the other's,
+and a more general partition test on a missing pair. The original
+two supplements can fail on both signs after every live route.
+The exact test for arbitrary new neighbourhoods distinguishes a
+further constraint two levels below the exterior cap.
+
 ## Degree three on the two actual sides
 
 [Competing transversals and repairs](DegreeThree/README.md) proves the

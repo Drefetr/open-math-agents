@@ -1,0 +1,23 @@
+Switch diagonals [(10, 13), (11, 12)] safe maxima 48
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 1 6 53 38 324 125
+Switch diagonals [] safe maxima 62
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 2 13 68 29 32 4
+Switch diagonals [(10, 13)] safe maxima 54
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 1 9 60 28 137 43
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 1 9 60 42 123 19
+Switch diagonals [(11, 12)] safe maxima 54
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 1 9 60 28 137 43
+Exterior maxima, old 5-sets, old 4-sets, stars, adjacent, nonadjacent: 1 9 60 42 123 19
+One-side control red 10 53 12 0 0
+One-side control blue 5 50 87 751 110
+Two-switch control: identical rows and ranks 4,3. Misses without/with diagonal: 1/0
+Order, exteriors, tuples, first, split, split with overlap, proper only, conflict: 3 1 96 69 51 27 3 45
+Order, exteriors, tuples, first, split, split with overlap, proper only, conflict: 4 23 4652 2656 2584 1450 154 2068
+Order, exteriors, tuples, first, split, split with overlap, proper only, conflict: 5 376 313750 255795 239435 135975 13645 74315
+Seven labelled sites, rank at most three: 13842 by union size [(0, 5022), (3, 5040), (4, 2520), (5, 1260)]
+Diagonals True trimmed pairs, free triples per sign, common ends: 15 27 0
+Diagonals False trimmed pairs, free triples per sign, common ends: 17 62 4
+Near variant, order, cap, forced directed demands, compressed safety cases: False 182 85 8 54210
+Protected order, cap, preserved traces: 208 98 13
+Near variant, order, cap, forced directed demands, compressed safety cases: True 182 85 8 45642
+Protected order, cap, preserved traces: 208 98 13
