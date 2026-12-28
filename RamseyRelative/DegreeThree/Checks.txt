@@ -1,0 +1,31 @@
+python3 -B replay.py
+Tripartite hosts: 1200. Seed: 151003.
+Degree-three roots, tight, pair tests, marked tests: 4848 806 2418 1217
+Failed Q with star alternative, coinciding nonadjacent spoke certificates: 3 812
+Two distinct candidates: named, with stars, with coincidence, free-only: 699 708 708 98
+r, order, cap, both remainder ranks, distinct failed tests by sign: 1 13 7 (6, 6) 12
+r, order, cap, both remainder ranks, distinct failed tests by sign: 3 25 13 (12, 12) 12
+r, order, cap, both remainder ranks, distinct failed tests by sign: 4 31 16 (15, 15) 12
+r, order, cap, both remainder ranks, distinct failed tests by sign: 6 43 22 (21, 21) 12
+Both versions of each example: all six spokes admit multiple replacements.
+python3 -B structural.py
+Labelled bases of orders 2 through 5: 438
+Weighted star constructions: 3658
+Admissible unordered claw rows, critical: 183978 72
+Whole-row five-vertex replacements rejected: 395102
+Two simultaneous splits on a nine-vertex path: passed
+python3 -B links.py
+Spokes per colour, signed links, forced balance: 1 3 0
+Spokes per colour, signed links, forced balance: 2 148 2
+Spokes per colour, signed links, forced balance: 3 75243 438
+Local mixed-only and individually forced examples passed
+Orders 2–6, signed links without isolates, pin sets, mixed-only pairs and triples: 266178 3164812 4680 720
+python3 -B classify.py
+All-marked link patterns: two shores, exchange, exceptional: 74667 504 72
+python3 -B forced.py
+r=1: 64 orientations, 2 good, H ranks 7, unique T maxima of size 6, 24 failed independent-candidate tests
+r=4: 64 orientations, 2 good, H ranks 16, unique T maxima of size 15, 24 failed independent-candidate tests
+Cycle 5: 32 markings, 1024 labelling tests, 242 valid pairs, 2 alternating root checks
+Cycle 7: 128 markings, 16384 labelling tests, 2186 valid pairs, 2 alternating root checks
+Cycle 9: 512 markings, 262144 labelling tests, 19682 valid pairs, 2 alternating root checks
+Totals: 128 spoke assignments, 4 good, 48 candidate failures, 672 cycle markings, 279552 labelling tests, 22110 valid pairs, 6 alternating root checks

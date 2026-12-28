@@ -10,6 +10,17 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Degree three on the two actual sides
+
+[Competing transversals and repairs](DegreeThree/README.md) proves the
+pair and marked-spoke hitting rules and a repair even for coinciding
+solutions at nonadjacent spokes. In a one-step failure any vertex
+without old bare contacts has at least six old marked neighbours.
+At exactly six, only one signed link pattern survives, and it allows
+a reduction to degree two. [Forced-sign examples](DegreeThree/Forced.md)
+separate failure of the proposed local tests under every signing
+from failure to repair the whole side.
+
 ## Degree-two folding and blockers
 
 [The folding study](Folding/README.md) gives an exact odd-cycle
