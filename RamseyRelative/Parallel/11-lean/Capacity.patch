@@ -1,0 +1,8 @@
+--- Capacity.lean
++++ Capacity.lean
+@@ -31 +31 @@
+-  | @edge a b qa qb e =>
++  | @edge b qa qb e =>
+@@ -39 +39 @@
+-  | @step a b c d _ qc qd bc cd ih =>
++  | @step b c d _ qc qd bc cd ih =>
