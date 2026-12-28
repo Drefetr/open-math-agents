@@ -1,9 +1,106 @@
 # Integer profiles and terminal degrees
 
-The full graph proofs cover [order 177](#capped-suffix-prices-at-177)
-and [order 178](#the-full-grid-at-178). The individual profile tests
-below concern the cell (70, 26, −18) at orders 160 and 161 for cap 20,
-or (94, 35, −20) at orders 173 through 178 for cap 21.
+The full graph proofs cover [order 176](#twenty-live-vertices-at-176),
+[order 177](#capped-suffix-prices-at-177) and [order 178](#the-full-grid-at-178).
+The individual profile tests below concern the cell (70, 26, −18) at
+orders 160 and 161 for cap 20, or (94, 35, −20) at orders 173 through
+178 for cap 21.
+
+## Twenty live vertices at 176
+
+### Contacts to a common set
+
+Suppose the cap is 21. Let A be the initially active set, s its size,
+and I its complement. Choose any twenty vertices Y in A. At a vertex,
+write q and r for the numbers of marked neighbours in A and I, and
+a and h for the corresponding bare counts. Let d denote total degree
+and let H(d) = min(20, binom(24 − d, 3) − 1).
+[Reach.twenty](lean/TwentyReach.lean) proves
+
+```
+40(n − s) ≤ Σ_all q r + 2 Σ_I H(d) + 2 Σ_Y (21h + 12a + r).
+```
+
+For each y in I, the first-contact estimate charges two units for
+each of the twenty positions. The bound on vertices missed by the
+neighbourhood of y permits H(d) exceptions. Direct edges from Y to I
+contribute 2(h + r) per chosen vertex. A bare first step from Y to
+a vertex in I leaves at most twenty neighbours in I. A step to a vertex
+in A leaves at most twelve, since that vertex already has eight marked
+neighbours and the bare edge in A. These two contributions together
+give 2(21h + 12a + r). Paths with two marked edges contribute at most
+q r at each intermediate vertex.
+
+[ReachLower176](lean/ReachLower176.lean) chooses the last deletion z
+and nineteen other vertices live just before that deletion. The same
+nineteen receive the reserve credit. If m is the terminal peak and B
+is the bare degree remaining after deleting z, each of these nineteen
+satisfies 2B ≤ m + 26. This allows the row bounds to use one eligibility
+test for both prices.
+
+### Shared suffix losses and terminal degrees
+
+[ReachEnergy](lean/ReachEnergy.lean) calls a preliminary step large
+if at least twelve vertices leave the live set, including the deleted
+vertex. The k preliminary deletions remove at least k live vertices and
+leave at least twenty. Each large step removes at least eleven more,
+so at most floor((s − 20 − k)/11) such steps can occur. A step with
+live marked excess e costs at least 8 + min(8, e) energy. A step that
+is not large pays an additional e. [ReachCuts176](lean/ReachCuts176.lean)
+applies these charges after each high-score prefix. One indicator
+per deletion must work for every suffix. A single price for large
+steps pays for their common count.
+
+[ReachFit176](lean/ReachFit176.lean) uses the actual bare degree B
+remaining on each survivor, and the bare degree at deletion for each
+deleted row. An active survivor whose two terminal degrees sum to t
+satisfies t ≤ q + r + 2B. A negative supporting slope charges the
+shortfall max(0, 7 + r + 2B − t) against the missed marked contacts.
+The penalty is bounded by twice the paid price. The bare crossing
+identity in [ReachBalance176](lean/ReachBalance176.lean) permits a
+signed price because the total bare loss on survivors equals the
+crossing count computed on the deleted side. The graph proof allows
+different terminal degrees on the two sides for an inactive vertex.
+
+### Replay and certification
+
+Run `python3 -B reach176.py` in Cap21Research. The 112 capped suffix
+directions cover 433,505 cells at order 176, leaving 25,406.
+[search_reach176.py](search_reach176.py) optionally proposes new prices
+only at residual cells and reevaluates rounded prices over the full grid.
+The supplied [prices176.json](prices176.json) combines six repriced
+directions from order 177 with 84 further directions. The search can
+find different covers. Only the exact integer data enter verification.
+
+Each direction covers at least one cell missed by the other 89.
+Of these 90 directions, 72 use a positive price on the twenty-vertex
+contact inequality. Removing those 72 leaves 11,579 of the original
+residual cells open. This measures dependence within this particular
+cover. Other prices could give a different count.
+
+Run `python3 -B search_reach176.py --audit-lines` for an optional
+cross-check. It maximises directly over degree pairs at one uniquely
+covered cell per direction. All 90 direct margins meet or exceed the
+corresponding line bounds, with equality at 25 of the sampled cells.
+At the limiting cell, direct enumeration for direction 32 gives 745,032.
+The theorem uses the smaller certified surplus of 113,856.
+
+The 90 directions use 1,169 supporting lines. Across 41,301,990
+comparisons the minimum best surplus is 113,856 at support 71,
+deletion count 36 and peak −18. The selector has 19,641 entries
+across 12,403 rows. The minimum strict degree margin is 92.
+
+Supplying a fresh directory to `reach176.py` regenerates [61 modules](reach).
+Eight columns extend the certified order-179 inputs. In particular the
+three residue columns implement all shifted capacity quotients.
+[ReachColumns176](lean/ReachColumns176.lean) checks both possible
+indicators and [ReachTable176](lean/ReachTable176.lean) recovers scalar
+bounds from the packed columns. The shift of the active host price is
+12s times its coefficient and the degree column uses index k + 3.
+[ReachSelector176](lean/ReachSelector176.lean) checks each row of peaks.
+[All176](reach/All176.lean) assembles all 157 supports and
+[Endpoint176](lean/Endpoint176.lean) proves the exact size theorem
+and checks direction 32 at the limiting cell.
 
 ## Capped suffix prices at 177
 

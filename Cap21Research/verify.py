@@ -15,6 +15,7 @@ SOURCE = ROOT / "lean"
 GENERATED = ROOT / "generated"
 PAIRED = ROOT / "paired"
 CAPPED = ROOT / "capped"
+REACH = ROOT / "reach"
 BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
 
@@ -264,7 +265,20 @@ CAPPED_BANDS = [f"Band177_{i}" for i in range(20)]
 CAPPED_MODULES = ["Tables177", *CAPPED_BATCHES, *CAPPED_BANDS, "Certified177", "All177"]
 CAPPED_GROUPS = [[m] for m in CAPPED_CORE] + [
     ["Tables177"], CAPPED_BATCHES + CAPPED_BANDS, ["Certified177"], ["All177"], ["Endpoint177"]]
-HANDWRITTEN = CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
+REACH_CORE = ["TwentyReach", "ReachEnergy", "ReachFit176", "ReachCuts176", "ReachRows176",
+              "ReachBalance176", "ReachLower176", "ReachGate176", "ReachColumns176",
+              "ReachTable176", "ReachSelector176", "Endpoint176"]
+REACH_AXES = ["ReachCol"+k for k in ("inactive", "active", "paths", "loss", "ex",
+                                    "step0", "step1", "step2")]
+REACH_BATCHES = [f"Batch176_{i}" for i in range(30)]
+REACH_BANDS = [f"Band176_{i}" for i in range(20)]
+REACH_MODULES = [*REACH_AXES, "Tables176", *REACH_BATCHES, *REACH_BANDS, "Certified176", "All176"]
+REACH_GROUPS = [["TwentyReach", "ReachEnergy"], REACH_AXES + ["ReachFit176"],
+                ["ReachCuts176", "ReachRows176", "ReachColumns176"],
+                ["ReachBalance176", "ReachTable176"], ["ReachLower176", "ReachSelector176", "Tables176"],
+                ["ReachGate176"] + REACH_BATCHES + REACH_BANDS,
+                ["Certified176"], ["All176"], ["Endpoint176"]]
+HANDWRITTEN = REACH_CORE + CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
@@ -277,6 +291,21 @@ HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    "TwentyReach": {"twenty"},
+    "ReachEnergy": {"suffix", "threshold"},
+    "ReachCuts176": {"cuts_bound"},
+    "ReachRows176": {"charge_bound"},
+    "ReachBalance176": {"sum_charge"},
+    "ReachLower176": {"lower"},
+    "ReachGate176": {"comparison176", "no_colourable176", "terminal", "funding", "upper", "no_cap21_of_covered"},
+    "ReachColumns176": {"liveTest_ok", "degreeTest_ok"},
+    "ReachTable176": {"sound"},
+    "ReachSelector176": {"hit", "row", "bandSound"},
+    **{m: {f"valid{j}" for j in range(3*i, 3*i+3)} for i, m in enumerate(REACH_BATCHES)},
+    **{m: {f"support{s}" for s in range(20+8*i, min(177, 28+8*i))} for i, m in enumerate(REACH_BANDS)},
+    "Certified176": {"certified"},
+    "All176": {"covered176"},
+    "Endpoint176": {"limiting176", "safe22", "covered176", "no_cap21_176", "no_cap21_of_176_le", "twenty_two"},
     "CappedSuffix": {"suffix", "threshold"},
     "CappedCuts177": {"cuts_bound"},
     "CappedRows177": {"charge_bound", "sum_charge"},
@@ -1089,6 +1118,8 @@ def inputs():
         raise ValueError("Incomplete order-178 certificate set")
     if set(CAPPED_MODULES) != {f.stem for f in CAPPED.glob("*.lean")}:
         raise ValueError("Incomplete order-177 certificate set")
+    if set(REACH_MODULES) != {f.stem for f in REACH.glob("*.lean")}:
+        raise ValueError("Incomplete order-176 certificate set")
     if set(HANDWRITTEN) != {f.stem for f in SOURCE.glob("*.lean")}:
         raise ValueError("Handwritten source inventory differs from the build list")
     return columns
@@ -1134,6 +1165,11 @@ def arithmetic():
         assert inventory(CAPPED) == expected177
         print(run(sys.executable, "-B", "capped177.py", capped), end="", flush=True)
         assert inventory(capped) == expected177
+        reach = Path(tmp) / "reach"
+        expected176 = (ROOT / "Reach.sha256").read_text()
+        assert inventory(REACH) == expected176
+        print(run(sys.executable, "-B", "reach176.py", reach), end="", flush=True)
+        assert inventory(reach) == expected176
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
@@ -1156,7 +1192,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "frontier177.py"), end="", flush=True)
-    print("Verified all three orders, comparison tables and all generated files.", flush=True)
+    print("Verified all four orders, comparison tables and all generated files.", flush=True)
 
 
 def audit(name, src, log):
@@ -1165,7 +1201,7 @@ def audit(name, src, log):
     reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
-    if not reports and not (name.startswith("Col179") or name in {"CappedFit177", "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
+    if not reports and not (name.startswith("Col179") or name in REACH_AXES or name in {"ReachFit176", "Tables176", "CappedFit177", "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
         raise ValueError(f"Missing axiom inspection in {name}")
     required = REPORTS.get(name)
     if name == "LiveGenerator" and {t for t, _ in reports if t.endswith(".sound")} != {
@@ -1218,7 +1254,9 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name in CAPPED_MODULES:
+        if name in REACH_MODULES:
+            folder = REACH
+        elif name in CAPPED_MODULES:
             folder = CAPPED
         elif name == "NineTens":
             folder = out
@@ -1248,7 +1286,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
                ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
-    groups += CAPPED_GROUPS
+    groups += CAPPED_GROUPS + REACH_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

@@ -1,15 +1,35 @@
-# Erdős 151 · Cap 21 at order 177
+# Erdős 151 · Cap 21 at order 176
 
-Every K₄-free simple graph on **at least 177 vertices** has a safe set of
+Every K₄-free simple graph on **at least 176 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint177.lean](lean/Endpoint177.lean) proves
-`Erdos151.Cap21.Capped.safe22` for a graph on `Fin n` from `177 ≤ n` and
-`G.CliqueFree 4`. The theorem `no_cap21_177` excludes the cap at order 177.
-Then `no_cap21_of_177_le` lifts the exclusion to every larger order.
-Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
-The least possible graph threshold is still unknown.
+[Endpoint176.lean](lean/Endpoint176.lean) proves
+`Erdos151.Cap21.Reach.safe22` for a graph on `Fin n` from `176 ≤ n` and
+`G.CliqueFree 4`. The proof first excludes `graphCap G 21` at order 176
+and lifts that exclusion to larger graphs. It then takes a subset of
+exactly 22 vertices. The least possible graph threshold is still unknown.
+
+## Full coverage at order 176
+
+Replaying all 112 capped suffix directions at order 176 covered
+433,505 of 458,911 cells. Only the **25,406 residual cells** were
+targets for new price searches. The strengthened proof counts contacts
+to a chosen set of twenty live vertices, uses the same deletion losses
+across all suffixes and tracks the actual remaining bare degree.
+
+[All176.lean](reach/All176.lean) proves `covered176` over all 12,403
+support and deletion counts and 37 peaks. The final cover uses 90
+directions and 1,169 supporting lines. Six directions reuse prices from
+the original 112. The minimum best integer margin is **113,856** at
+(71, 36, −18), direction 32 counting from zero. The separate strict
+degree comparison has minimum margin 92.
+
+[ReachGate176](lean/ReachGate176.lean) applies this cover to the graph.
+See the [proof and replay](Refinements.md#twenty-live-vertices-at-176)
+for the contact inequality, the shared loss count and the exact arithmetic
+checks. The earlier [order-177 endpoint](lean/Endpoint177.lean) and all
+previous results remain available.
 
 ## Full coverage at order 177
 
@@ -860,8 +880,9 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Capped.sha256](Capped.sha256) pins the 51
-generated sources at 177. [Verification.txt](Verification.txt) records
-2,090 modules, their kernel replays and 5,679 axiom reports. The permitted axioms
+generated sources at 177. [Reach.sha256](Reach.sha256) pins the 61
+generated sources at 176. [Verification.txt](Verification.txt) records
+2,163 modules, their kernel replays and 5,953 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -913,7 +934,9 @@ Run `python3 -B immediate177.py` for the subset fees and the reweighted assignme
 Run `python3 -B search_sorted177.py` for the sorted fees and all 1,848 pairs.
 Run `python3 -B frontier177.py` for the marked-contact certificate and the 444 exclusions.
 Run `python3 -B capped177.py` for the full order-177 grid.
+Run `python3 -B reach176.py` for the capped replay and the full order-176 grid.
 To regenerate the certificates separately, run
+`python3 -B reach176.py /path/to/new-176-directory`,
 `python3 -B capped177.py /path/to/new-177-directory`,
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
@@ -923,6 +946,7 @@ versions may affect the chosen prices or profiles. Choose fresh output
 paths and run the commands in this directory.
 
 ```sh
+OPENBLAS_NUM_THREADS=1 python3 -B search_reach176.py /tmp/new-prices176.json
 OPENBLAS_NUM_THREADS=1 python3 -B search_capped177.py /tmp/new-prices177.json
 OPENBLAS_NUM_THREADS=1 python3 -B search.py /tmp/new-prices179.json
 OPENBLAS_NUM_THREADS=1 python3 -B profiles.py /tmp/Profiles21.lean
