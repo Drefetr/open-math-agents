@@ -1,0 +1,13 @@
+case m tau YV minimum live extraPins singleRow tested upper full
+pin 2 3 4 2 1 0 0 5636 24 0
+empty 2 3 6 4 2 0 2 5889 32 0
+extend 2 3 6 4 2 0 6 25510 92 44
+open 2 3 2 2 1 0 0 1836 12 12
+split 2 3 6 6 2 0 0 10128 284 72
+swap 2 3 8 6 2 1 0 29075 520 60
+path5 3 5 2 2 1 0 0 113240 4122 2088
+n s t d vertices edges marked budgets tops deletions
+64 3 12 1 1468 3485 208 64 548 36716
+81 4 11 1 2216 5105 208 64 700 59500
+100 5 16 2 2661 6231 208 256 864 90720
+128 6 19 5 3950 9158 208 16384 1092 146328
