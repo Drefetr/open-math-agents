@@ -1,0 +1,31 @@
+frames 20 valid labelled cross-edge choices
+id  orbit  edges | frame | minimal near hits | independent near hits
+1 252 01 02 13 24 34 56 | 0351624 | 56 012 013 024 134 234 | -
+2 2520 01 02 03 14 25 36 45 | 0461325 | 36 012 014 025 126 145 146 245 256 | 126
+3 360 01 02 13 24 35 46 56 | 0542613 | 012 013 016 024 025 056 134 135 146 234 235 246 356 456 | -
+4 2520 01 02 03 14 15 24 26 56 | 1234056 | 03 34 124 145 156 246 256 356 | 34 345 346
+5 2520 01 02 03 14 15 24 36 56 | 0541236 | 24 013 015 023 025 036 134 145 156 256 346 356 | -
+6 1260 01 02 03 14 25 36 45 46 | 0562314 | 25 36 012 013 014 126 135 145 146 | 126 135
+7 1260 01 02 03 14 15 24 25 36 46 | 0451236 | 15 25 013 014 023 024 036 146 246 346 356 | -
+8 2520 01 02 03 14 15 24 26 35 56 | 2134065 | 03 14 34 016 026 156 246 256 356 | 34 346
+9 630 01 02 03 14 15 24 25 34 36 56 | 3120465 | 01 02 14 24 036 156 256 346 356 | -
+classes 9 labelled 13842 union histogram [(0, 5022), (3, 5040), (4, 2520), (5, 1260)]
+Boundary class 6 16 masks {3: [''], 2: ['X', 'Y', 'ZT'], 1: ['XYZ', 'XZT']}
+direct graph independent four xzuw, degrees y v 3 4
+outside class 7 independent triples 012 026 125 345 346
+witness class 8 independent triples 012 123 234 345 456
+cover class 4 independent triples 013 014 036 045 056 123 236
+trim class 8 independent triples 036 045 056 145 236
+induced class 2 independent triples 045 056 123 125 134 145 236 256
+old independent triple transversals 14 15 125 134 145
+trace masks (old, extended, empty p with copy), top and near [(4, 2, 1), (32, 27, 7)]
+six-label tops 045 123 nears 04 05 12 13 23 25 34 45
+fixed labelled representatives, unrestricted row counts 0 0 0 0 0 0 0 4 0
+menu completions checked (with multiplicity) 4
+explicit class 8 rows 25 34 34 2 5 0 1 blocked edge 12
+nine-label unrestricted counts 60 594 294 2386 552 2248 564 3684 624
+A A' D D' | outside pairs | repeat completions | witness-template completions
+25 46 125 146 | 28 | 24 | 0
+46 25 146 125 | 28 | 8 | 0
+125 146 25 46 | 8 | 0 | 0
+146 125 46 25 | 8 | 0 | 0
