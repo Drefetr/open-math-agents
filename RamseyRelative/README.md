@@ -4,11 +4,20 @@ The new results here have mathematical proofs and reproducible arithmetic
 or finite graph checks. **The uniform comparison remains open.** The
 most useful change is that a terminal graph can now be enlarged in some
 cases without any numerical Ramsey input. No existing certificate or
-Lean import was changed. The two Lean source drafts are uncompiled.
+Lean import was changed. The isolated Lean source drafts are uncompiled.
 
 This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
+
+## Joint trace follow-up
+
+[Coupling both terminal sides](Traces/README.md) gives a full-batch
+test, a mixed gluing construction, a stronger paid-width inequality,
+and full restoration on several noncolourable families with unbounded
+debt. It also gives live examples with identical original-link trace
+profiles on both sides but arbitrarily different costs of changing
+bare spokes when old guard edges stay. Both admit unrestricted recovery.
 
 ## Results to use first
 

@@ -1,0 +1,39 @@
+python3 -B RamseyRelative/Traces/joint.py
+One-root, two-root plans: 5412 22304
+Joint failures after individual successes: 1564 of which adjacent new vertices: 48
+Minimal failed signing, individually relaxable clauses: 11
+Red repair by releasing one edge and taking its two endpoints: pass
+python3 -B RamseyRelative/Traces/switch.py
+Prism colours 0,1: old alpha 5, new alpha 6
+Prism colours 0,0: old alpha 6, new alpha 7
+Prism colours 1,1: old alpha 6, new alpha 7
+New-slot traces 80, six-deficit comparisons 17461
+Mixed profile contractions 5740
+python3 -B RamseyRelative/Traces/live.py
+Balanced merge identity checked for 1 through 4096 layers
+Small matching merges checked: 1326
+Actual cap 14, order 24, deletion of vertex 23 (colourable control)
+Maximum orders by exact alpha, before adding isolates: [0, 2, 5, 8, 13, 15, 17, 19, 21] [0, 2, 5, 8, 12, 16, 21]
+Red, blue, joint pool: (56, 55, 57) constructed order/alpha: 57 14
+python3 -B RamseyRelative/Traces/blocker.py
+n=2 cap=1 blocked=1 pairs=(1, 1, 0)
+n=4 cap=2 blocked=6 pairs=(21, 12, 0)
+n=5 cap=2 blocked=12 pairs=(78, 12, 0)
+n=6 cap=3 blocked=70 pairs=(2485, 490, 0)
+triangle-free=6228, blocked=89, paired tests=[2585, 515, 0]
+C7: connected, strictly expanding on independent sets, blocked at cap 3
+python3 -B RamseyRelative/Traces/release.py
+Triangle-free stars, all miss a triangle: 243
+Triangle-free stars, all miss a triangle: 225
+Old heights allowing neither, p only, z only, both: [[31, 32, 32, 32], [31, 32, 32, 32]]
+h, guards in one copy, affordable nonedge endpoint: 1 8084 [43]
+h, guards in one copy, affordable nonedge endpoint: 2 13477 [43]
+h, guards in one copy, affordable nonedge endpoint: 5 29656 [43]
+h, guards in one copy, affordable nonedge endpoint: 19 105158 [43]
+python3 -B RamseyRelative/Traces/hitting.py
+Weighted families on three indices, multiple optima: 3429 324
+Equal degree data before and after deletion, m, X, M, prices: 1 350 783537 3 4
+Equal degree data before and after deletion, m, X, M, prices: 2 680 5728232 6 8
+Equal degree data before and after deletion, m, X, M, prices: 3 1010 18752501 9 12
+python3 -B RamseyRelative/Traces/screen.py
+Five-vertex hosts, signed directions, strict term gains, trace-only choices: 958 4176 2162 390
