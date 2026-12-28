@@ -225,6 +225,28 @@ SIXTH_BLOCKS = [
     (110, 111), (113, 114), (115, 117), (7, 8), (19, 42), (48, 53), (54, 55), (58, 59),
     (60, 62), (63, 64), (66, 67), (95, 118), (119, 120), (121,),
 ]
+SORTED_GROUPS = [
+    ["SortedProfile177", "SortedBounds177"],
+    ["SortedInterval", "SortedPlan", "SortedGrid177", "SortedBridge"],
+    ["SortedTags", "SortedRanges177", *[f"SortedBlock{k:02d}_177" for k in range(1, 25)]],
+    ["SortedVector", "SortedEnds177"],
+    ["SortedBand"],
+    ["SortedDebit"],
+    ["SortedFee"],
+    ["SortedScreen"],
+    ["SortedQuotes"],
+    ["SortedCatalog", *[f"SortedRate{k:03d}" for k in range(236)]],
+    [*[f"SortedCertificate{k:02d}" for k in range(40)], *[f"SortedSchedule{k:02d}" for k in range(22)]],
+    ["SortedDecision"],
+    ["SortedExclusions"],
+    ["Sorted177"],
+]
+SORTED_BLOCKS = [
+    (2, 3), (4, 5), (6, 12), (13, 16), (29, 31), (32, 33), (38, 39), (1, 11),
+    (14, 15), (21, 22), (23, 24), (30, 37), (40, 41), (44, 45), (46, 47), (51, 52),
+    (53, 57), (62, 72), (73, 81), (82, 83), (89, 90), (96, 102), (7, 58), (91, 97),
+]
+SORTED_BRANCHES = [i for i in range(1, 123) if i not in (10, 20, 28, 36, 50, 56, 61, 65, 68, 71, 80, 107, 112, 116, 122)]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -233,7 +255,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -677,6 +699,38 @@ REPORTS = {
     "ImmediateLoss": {"subset_capacity", "loss_bill", "sorted_bill"},
     "ImmediateProjection": {"all_subsets_iff", "sorted_iff"},
     "ImmediateSixth": {"sixthLosses"},
+    "Sorted177": {"sortedSingle177", "sortedMaximum177", "sortedWitness177", "sortedMinimum177",
+                   "sortedTable177", "sortedProjection177", "sortedRange177", "sortedClassification177",
+                   "sortedCensus177"},
+    "SortedBand": {"forget", "raised", "toBand"},
+    "SortedBounds177": {"distinctCuts"},
+    "SortedBridge": {"chronological", "fundedPrefixes"},
+    "SortedCatalog": {"selectedValid", "blockedSingle"},
+    "SortedDebit": {"sortedLower", "absorb"},
+    "SortedDecision": {"rejects", "impossibleSingle"},
+    "SortedEnds177": {"sortedEnds177"},
+    "SortedExclusions": {"allValid", "impossible"},
+    "SortedFee": {"chargedRow", "fundedTerm", "pricedBound"},
+    "SortedGrid177": {"sortedGrid177", "sortedSize177", "sortedIntervals177", "sortedLookup177"},
+    "SortedInterval": {"appendUnit", "add", "common"},
+    "SortedPlan": {"reduce", "funding"},
+    "SortedProfile177": {"previous", "certify"},
+    "SortedQuotes": {"catalogSize"},
+    "SortedRanges177": {"sortedPartition177"},
+    "SortedScreen": {"reuse", "upper", "test_sound", "partition",
+                      "sound", "screen_sound"},
+    "SortedTags": {"inactive", "transport", "pair"},
+    "SortedVector": {"deletion"},
+    **{f"SortedBlock{k:02d}_177": {f"sorted{side}{i}" for i in indices
+                                     for side in (["Top"] if i in (16, 24, 41, 73, 91) else ["Top", "Zero"])}
+       for k, indices in enumerate(SORTED_BLOCKS, 1)},
+    **{f"SortedRate{k:03d}": {f"{test}{i}" for test in ("checked", "signed")
+                              for i in (range(3*k, 3*k+3) if k < 12 else range(2*k+12, min(2*k+14, 483)))}
+       for k in range(236)},
+    **{f"SortedCertificate{k:02d}": {f"valid{min(485, (18*k+20 if k < 2 else 12*k+26))}"}
+       for k in range(40)},
+    **{f"SortedSchedule{k:02d}": {f"passes{i}" for i in SORTED_BRANCHES[5*k:5*k+5]}
+       for k in range(22)},
     "Sixth177": {"sixthCandidate177", "sixthWitness177", "sixthMinimum177", "sixthTable177",
                   "sixthProjection177", "sixthRange177", "sixthClassification177", "sixthBand177",
                   "sixthGaps177", "sixthObstruction177", "sixthCell177", "sixthCheck177",
@@ -1045,6 +1099,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_fifth177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sixth177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -1134,7 +1189,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

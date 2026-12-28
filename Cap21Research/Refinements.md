@@ -3351,6 +3351,110 @@ the CSV. It uses no solver. The full-domain upper bounds remain those
 verified by `search_maximum177.py`. These are weighted profiles and do
 not settle whether all K₄-free graphs at order 177 have a safe 22-set.
 
+## Sorted immediate losses at 177
+
+At (94, 35, −20) the [six-deletion table](sixth177.csv) had 1,848
+pairs on 107 branches. H counts the broad-only nonlive survivors, A the
+degree-eight nonlive survivors, X the bare crossings and Z the deletions
+with excess at least 12. A branch records the positivity of H and Z and
+the two layer counts. The same classification holds for each value of
+the incidence flag.
+
+| H positive | Z positive | Prior branches | Remaining branches | Prior pairs | Remaining pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| No | No | 9 | 7 | 208 | 101 |
+| No | Yes | 9 | 6 | 211 | 42 |
+| Yes | No | 43 | 24 | 694 | 246 |
+| Yes | Yes | 46 | 11 | 735 | 55 |
+| Total | | 107 | 48 | 1,848 | 444 |
+
+Every previous branch loses at least one X. Of the 48 nonempty
+branches, five allow only X = 0. The maximum is 20, attained only at
+three light and three broad layers with H = Z = 0.
+
+### One chronology for all fees
+
+[SortedProfile177](lean/SortedProfile177.lean) uses the same six whole
+preliminary deletions as the preceding model. At each prefix of length
+j from 0 through 6, h is the next unshifted score. After six roots the
+model uses the maximum of the remaining preliminary mass. This requires
+positive mass there and zero mass strictly above, without requiring a
+seventh whole copy. The final vertex is pending for the fee and separate
+from the preliminary maximum.
+
+For each pending deletion y put r(y) = max(0, ⌈(initial(y) − h)/3⌉).
+Sort the j root capacities c in increasing order. The capacity is
+8 + e + a − (b − B) for a root with initial bare degree b, initial
+bare degree into the support a and remaining bare degree B.
+For every ℓ from 0 to j the required inequality is
+
+    Σ_pending max(0, r(y) − j + ℓ) ≤ δ + Σ_{i=1}^ℓ cᵢ.
+
+The sum uses profile weights in vertex units. δ is half the marked
+slack. [ImmediateProjection](lean/ImmediateProjection.lean) gives the
+equivalence with all subset-capacity tests. [ImmediateFee](lean/ImmediateFee.lean)
+uses twice the numerator and subtracts each distinguished copy, including
+repetitions. [SortedBridge](lean/SortedBridge.lean) proves that for any
+prefix length shorter than the preliminary series, one chronological
+list of distinct vertices funds all prefix tests and gives the residual
+maximum. Its hypotheses specify the scaled deleted rows, marked slack
+and preliminary score histogram. It makes no claim that the full
+profile model follows from these hypotheses.
+
+### Attainable intervals
+
+All 1,848 archived assignments fail the j = 1, ℓ = 0 test. That failure
+is specific to their weights. New assignments in the 24 SortedBlock
+modules certify [91 endpoints](lean/SortedEnds177.lean). Within each
+branch the two endpoints fix the same six states, next height, H, A and
+least Z. [SortedInterval](lean/SortedInterval.lean) combines them using
+exact integer numerators. Every bill is additive for that fixed history,
+so all 28 tests hold simultaneously throughout the interval.
+
+The [pair table](sorted177.csv) lists both endpoint proofs and a
+denominator for each attainable X. States are in the order (m, b, a, q,
+e, B). The next height is unshifted. [Branch ranges](sorted_ranges177.csv)
+give the first excluded X and leave both endpoints blank on an empty
+branch.
+
+### Full-domain exclusions
+
+[SortedBand](lean/SortedBand.lean) keeps just the j = 1, ℓ = 0 fee at
+the actual second score. For each shifted score threshold from −1 to
+10, the preliminary mass above or at the threshold, clipped at six
+units, is an integer. This follows from the ordered whole copies.
+If at most one unit lies above a proposed second score, that score
+bounds the actual second score from above. Raising the score weakens
+the bill after cancelling the first copy. At shifted height 10 the
+initial cap of 13 already limits every demand to one.
+
+The [plan](lean/SortedPlan.lean) reserves a share of the marked slack
+for the fee. The [dual proof](lean/SortedDebit.lean) and
+[signed count bounds](lean/SortedFee.lean) allow both positive and
+negative prices on counts below the clipping threshold. The separate
+signed price for the exact H + A replaces its lower-bound target.
+[SortedScreen](lean/SortedScreen.lean) splits the ordered counts and,
+where necessary, H and H + A. The bare-crossing coefficient is
+nonnegative. A strict gap at the first excluded X therefore excludes
+every larger X in the branch. No endpoint hosts, denominator or
+chronological tuple are fixed in these upper bounds.
+
+[SortedExclusions](lean/SortedExclusions.lean) validates a catalogue
+of 483 new prices and three earlier prices. [SortedDecision](lean/SortedDecision.lean)
+checks the trees for 752 first-score bands across the 107 branches.
+The independent [integer replay](search_sorted177.py) reconstructs
+the price bounds over 247,379 columns from [integer weights](sorted_cuts177.json)
+and partitions 18,564 explicit count vectors per band. It checks
+13,960,128 score/count cases, with minimum scaled gap 18,900.
+
+In [Sorted177](lean/Sorted177.lean), theorems sortedCensus177 and
+sortedRange177 give the exact table and intervals, sortedMinimum177
+attains the least Z and sortedMaximum177 gives the unique maximizing
+branch. Theorem sortedSingle177 gives the same table under the single
+fee. This equivalence concerns existence after projecting to the branch
+and X. The other fees may still distinguish individual assignments.
+The result leaves the graph threshold at 178.
+
 ## Ordered sixth deletion at 177
 
 At the cell (94, 35, −20) the [new table](sixth177.csv) classifies all

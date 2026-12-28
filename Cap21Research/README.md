@@ -12,6 +12,23 @@ Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
 The paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
 
+## Sorted immediate losses at 177
+
+At (94, 35, −20) the 28 sorted fees leave **444 of 1,848 branch/X
+pairs** on 48 of the 107 branches. Both incidence modes give the same
+table. Each surviving branch admits every integer X from zero to its
+maximum. Only the branch with H = Z = 0 and three layers in each
+selection reaches **X = 20**.
+
+[Sorted177](lean/Sorted177.lean) proves the classification over the full
+host domain. The first fee with j = 1 and ℓ = 0 already gives the same
+projection when added to the six-deletion model. It rejects every old
+assignment, but reweighting recovers the 444 pairs with all 28 fees.
+These are rational profiles. Graph realizability at 177 remains open.
+
+See the [branch intervals](sorted_ranges177.csv), [all pairs](sorted177.csv)
+and [proof outline](Refinements.md#sorted-immediate-losses-at-177).
+
 ## Ordered sixth deletion at 177
 
 At (94, 35, −20), **1,848 of 1,867 branch/X pairs survive** the
@@ -808,7 +825,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-1,671 modules, their kernel replays and 4,057 axiom reports. The permitted axioms
+2,012 modules, their kernel replays and 5,311 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -857,6 +874,7 @@ Run `python3 -B search_fifth177.py` for the five-deletion table and the fixed-we
 Run `python3 -B search_fourth177.py` for the four-deletion table, interval witnesses and signed price trees.
 Run `python3 -B search_sixth177.py` for the six-deletion classification.
 Run `python3 -B immediate177.py` for the subset fees and the reweighted assignment.
+Run `python3 -B search_sorted177.py` for the sorted fees and all 1,848 pairs.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
