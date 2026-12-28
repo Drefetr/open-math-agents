@@ -11,9 +11,10 @@ use the same labelled exterior $P=F\setminus(\{v,p\}\cup W)$.
 
 **The original two supplements cannot be forced uniformly.** Even
 the same exterior maximum can defeat both signs after every live
-route and for every good terminal signing. Whether some two new
-vertices with arbitrary neighbourhoods always replace $v$ on at
-least one sign, keeping all of $H-v$, remains open. An unrestricted
+route and for every good terminal signing. The [subsequent
+study](../Blockage/README.md) exhibits simultaneous failure even
+for arbitrary new neighbourhoods with $H-v$ fixed on a prescribed
+pair of signs. The positive live-debt question remains open. An unrestricted
 repair may also change old edges. All positive conclusions here
 gain one vertex at unchanged cap.
 
@@ -57,10 +58,11 @@ gain one vertex at unchanged cap.
   many on blue. The live construction at arbitrary debt concerns
   the original supplements only.
 
-A remaining target is to exclude simultaneous failure of the exact
-pair test. Any star avoiding $p$ must then use a whole missing pair
-within $W$. One has to control those stars and the possibility
-that all stars require $p$ on **both** signs. For an unrestricted
+In a simultaneous failure of the exact pair test any star avoiding
+$p$ must use a whole missing pair within $W$. The
+[mixed-star analysis](../Blockage/Joint.md) addresses this case.
+The [cap-seven example](../Blockage/Search.md) shows that all
+stars can require $p$ on **both** signs. For an unrestricted
 one-step obstruction one may additionally impose $N=M_3(C)$ and
 all the two-rank restrictions above. None of the examples claims
 such extremality. Paying a larger debt requires further steps.

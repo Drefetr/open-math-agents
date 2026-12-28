@@ -1,0 +1,45 @@
+Host safe sets, cap 4693 7
+Core count, minimum guard contacts without and with both shores [(1, 0, None), (14, 1, None), (73, 2, 2), (179, 3, 2), (215, 4, 3), (120, 5, 4), (25, 6, 5)]
+Exterior counts at sizes 6,5,4 [7, 77, 196]
+Alternating link 6 independent sets, maxima, stars 2517 28 72
+Exterior cutoff, tests, survivors by shores met 6 3 (331, 554, 78)
+Exterior cutoff, tests, survivors by shores met 5 21 (0, 18, 0)
+Exterior cutoff, tests, survivors by shores met 4 28 (0, 0, 0)
+Maximal p-free sets, successive minimal transversal counts 109 [6, 5, 6, 5, 10, 6, 4, 2, 0]
+Edited old graph add 4-13 old seven-sets, new independent sets 25 4702
+Edited old graph delete 1-7 old seven-sets, new independent sets 33 4735
+Alternating link 9 independent sets, maxima, stars 2521 28 84
+Exterior cutoff, tests, survivors by shores met 6 3 (331, 554, 62)
+Exterior cutoff, tests, survivors by shores met 5 20 (0, 24, 0)
+Exterior cutoff, tests, survivors by shores met 4 28 (0, 0, 0)
+Maximal p-free sets, successive minimal transversal counts 114 [6, 4, 5, 7, 5, 8, 5, 1, 0]
+Edited old graph add 4-13 old seven-sets, new independent sets 25 4706
+Edited old graph delete 1-7 old seven-sets, new independent sets 35 4753
+Good signings, signings without an adjacent replacement on either side 82 [(6, 3), (6, 12), (9, 3), (9, 12)]
+b 6 safe sets 4517 at cap 152
+red independent, top, near, stars, stars missing p (2394, 21, 221, 686, 223)
+blue independent, top, near, stars, stars missing p (2461, 31, 250, 73, 1)
+private at 0 (0, 1, 8, 9, 11, 13, 20)
+private at 3 (2, 3, 5, 6, 7, 12, 20)
+b 7 safe sets 13698 at cap 219
+red independent, top, near, stars, stars missing p (7439, 32, 402, 636, 84)
+blue independent, top, near, stars, stars missing p (7419, 35, 397, 324, 1)
+private at 1 (1, 5, 7, 10, 11, 15, 16, 24)
+private at 2 (2, 3, 4, 8, 9, 12, 16, 24)
+Added centres False [('closest', 36), ('lower', 930), ('pairs', 144), ('row repairs', 12104), ('stars', 3328)]
+Added centres True [('closest', 39), ('lower', 616), ('pairs', 147), ('row repairs', 47770), ('stars', 12156), ('triangle choices', 111)]
+Transferred to red at cap 7 (4, 5, 9, 10)
+Transferred to red at cap 8 (6, 9, 11, 13, 14)
+Two-sign coupling added centres False [('compatible', 17760), ('direct', 16740), ('expanded', 17340), ('incompatible', 5244), ('pairs', 11502), ('trim expanded', 22620), ('trim independent', 22620), ('with lower', 1020), ('with upper', 0)]
+Two-sign coupling added centres True [('compatible', 169400), ('direct', 167858), ('expanded', 168704), ('incompatible', 141960), ('pairs', 155680), ('trim expanded', 223660), ('trim independent', 223776), ('with lower', 1542), ('with upper', 480)]
+Coverage m,h,d,subsets 2 0 0 3
+Coverage m,h,d,subsets 4 2 1 15
+Coverage m,h,d,subsets 8 2 1 255
+Coverage m,h,d,subsets 16 5 2 65535
+Coverage m,h,d,subsets 16 8 2 65535
+Lift m,order,cap,link,maxima,maximal p-free 2 25 8 6 61 248
+Lift m,order,cap,link,maxima,maximal p-free 2 25 8 9 58 262
+Lift m,order,cap,link,maxima,maximal p-free 4 31 10 6 209 1006
+Lift m,order,cap,link,maxima,maximal p-free 4 31 10 9 218 1050
+Literal mask and transversal replay, sign and calls 6 220
+Literal mask and transversal replay, sign and calls 9 274

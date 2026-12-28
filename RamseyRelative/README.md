@@ -10,6 +10,16 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Simultaneous blockage on both signs
+
+[The fixed-edge obstruction](Blockage/README.md) gives a 22-vertex
+K₄-free host at cap seven where no two vertices can replace the
+common root on either specified side with all other adjacencies
+fixed. Two shared exterior traces at size $C-3$ finish the obstruction.
+One edge change repairs both sides. The study also gives a transfer
+for mixed transversals, a family of high-degree obstructions and
+an equivalence for prescribed live routes.
+
 ## One bare neighbour and the alternating four-cycle
 
 [The common exterior](Alternating/README.md) gives a repair when one
