@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "lean"
 GENERATED = ROOT / "generated"
 PAIRED = ROOT / "paired"
+CAPPED = ROOT / "capped"
 BASE = ROOT.parent / "Cap19Research/AdaptiveClosure"
 sys.path.insert(0, str(BASE))
 
@@ -256,7 +257,14 @@ FRONTIER_GROUPS = [
     ["FrontierDual", "FrontierGraph"],
     ["Frontier177"],
 ]
-HANDWRITTEN = CORE + END + PAIR_CORE + [
+CAPPED_CORE = ["CappedFit177", "CappedSuffix", "CappedCuts177", "CappedRows177",
+               "CappedLower177", "CappedGate177", "CappedColumns177", "CappedTable177", "CappedSelector177"]
+CAPPED_BATCHES = [f"Batch177_{i}" for i in range(28)]
+CAPPED_BANDS = [f"Band177_{i}" for i in range(20)]
+CAPPED_MODULES = ["Tables177", *CAPPED_BATCHES, *CAPPED_BANDS, "Certified177", "All177"]
+CAPPED_GROUPS = [[m] for m in CAPPED_CORE] + [
+    ["Tables177"], CAPPED_BATCHES + CAPPED_BANDS, ["Certified177"], ["All177"], ["Endpoint177"]]
+HANDWRITTEN = CAPPED_CORE + ["Endpoint177"] + CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
     "ComponentDual", "ComponentObstruction177", "InitialDual", "ExitObstruction177",
@@ -269,6 +277,20 @@ HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
 REPORTS = {
+    "CappedSuffix": {"suffix", "threshold"},
+    "CappedCuts177": {"cuts_bound"},
+    "CappedRows177": {"charge_bound", "sum_charge"},
+    "CappedLower177": {"lower"},
+    "CappedGate177": {"comparison177", "no_colourable177", "terminal", "upper", "no_cap21_of_covered"},
+    "CappedColumns177": {"liveTest_ok", "degreeTest_ok"},
+    "CappedTable177": {"sound"},
+    "CappedSelector177": {"hit", "row", "bandSound"},
+    **{m: {f"valid{j}" for j in range(4*i, 4*i+4)} for i, m in enumerate(CAPPED_BATCHES)},
+    **{m: {f"support{s}" for s in range(20+8*i, min(178, 28+8*i))} for i, m in enumerate(CAPPED_BANDS)},
+    "Certified177": {"certified"},
+    "All177": {"covered177"},
+    "Endpoint177": {"central177", "limiting177", "safe22", "covered177",
+                    "no_cap21_177", "no_cap21_of_177_le", "twenty_two"},
     "Dual21": {"priced_lower", "obstruction"},
     "PairedModel": {"fund"},
     "PairedGenerator": {"pairPrice", "sound"},
@@ -1065,6 +1087,8 @@ def inputs():
         raise ValueError("Incomplete generated module list")
     if set(PAIR_MODULES) != {f.stem for f in PAIRED.glob("*.lean")}:
         raise ValueError("Incomplete order-178 certificate set")
+    if set(CAPPED_MODULES) != {f.stem for f in CAPPED.glob("*.lean")}:
+        raise ValueError("Incomplete order-177 certificate set")
     if set(HANDWRITTEN) != {f.stem for f in SOURCE.glob("*.lean")}:
         raise ValueError("Handwritten source inventory differs from the build list")
     return columns
@@ -1105,6 +1129,11 @@ def arithmetic():
         assert inventory(PAIRED) == expected178
         print(run(sys.executable, "-B", "paired178.py", paired), end="", flush=True)
         assert inventory(paired) == expected178
+        capped = Path(tmp) / "capped"
+        expected177 = (ROOT / "Capped.sha256").read_text()
+        assert inventory(CAPPED) == expected177
+        print(run(sys.executable, "-B", "capped177.py", capped), end="", flush=True)
+        assert inventory(capped) == expected177
     print(run(sys.executable, "-B", "paired177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "link177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "live177.py"), end="", flush=True)
@@ -1136,7 +1165,7 @@ def audit(name, src, log):
     reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
     if "warning:" in log or "error:" in log or len(reports) != src.count("#print axioms "):
         raise ValueError(f"Unclean log for {name}\n{log}")
-    if not reports and not (name.startswith("Col179") or name in {"Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
+    if not reports and not (name.startswith("Col179") or name in {"CappedFit177", "Tables177", "Tables178", "Values179", "Bid179", "Threshold179", "Bid162"}):
         raise ValueError(f"Missing axiom inspection in {name}")
     required = REPORTS.get(name)
     if name == "LiveGenerator" and {t for t, _ in reports if t.endswith(".sound")} != {
@@ -1189,7 +1218,9 @@ def build(out, jobs, deps, cap19, columns, replay):
 
     def one(name):
         folder = SOURCE if name in HANDWRITTEN else PAIRED if name in PAIR_MODULES else GENERATED
-        if name == "NineTens":
+        if name in CAPPED_MODULES:
+            folder = CAPPED
+        elif name == "NineTens":
             folder = out
         elif name in PRIOR:
             folder = ROOT.parent / "Cap20Research/lean"
@@ -1217,6 +1248,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
                ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
+    groups += CAPPED_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

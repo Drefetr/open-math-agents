@@ -1,16 +1,38 @@
-# Erdős 151 · Cap 21 at order 178
+# Erdős 151 · Cap 21 at order 177
 
-Every K₄-free simple graph on **at least 178 vertices** has a safe set of
+Every K₄-free simple graph on **at least 177 vertices** has a safe set of
 **exactly 22 vertices**. A safe set contains no triangle and no bare edge.
 A bare edge belongs to no triangle in the ambient graph.
 
-[Endpoint178.lean](lean/Endpoint178.lean) proves
-`Erdos151.Cap21.Paired.safe22` for a graph on `Fin n` from `178 ≤ n` and
-`G.CliqueFree 4`. First `no_cap21_178` excludes the cap at order 178.
-Then `no_cap21_of_178_le` lifts the exclusion to every larger order.
+[Endpoint177.lean](lean/Endpoint177.lean) proves
+`Erdos151.Cap21.Capped.safe22` for a graph on `Fin n` from `177 ≤ n` and
+`G.CliqueFree 4`. The theorem `no_cap21_177` excludes the cap at order 177.
+Then `no_cap21_of_177_le` lifts the exclusion to every larger order.
 Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
-The original paired checker succeeds at 178 and provably fails at 177. Whether
-the graph theorem holds at 177 remains open here.
+The least possible graph threshold is still unknown.
+
+## Full coverage at order 177
+
+The [suffix estimate](lean/CappedSuffix.lean) charges at least
+**8 + min(e, 8)** energy for each preliminary deletion of live marked
+excess e. Applying it after any high-score prefix gives a stronger
+trajectory price. The old root price keeps its two counters. The new
+suffix price needs no counter discount.
+
+[All177.lean](capped/All177.lean) proves `covered177` for all 12,561
+support and deletion counts and all 37 peaks. The 112 directions with
+1,550 supporting lines cover **464,757 cells**. The minimum of the
+best integer margins is 11,644 at (77, 34, −23), direction 66, with
+directions numbered from zero. The separate strict degree comparison
+has minimum margin 125. [CappedGate177](lean/CappedGate177.lean)
+applies the cover to a graph, allowing unequal terminal degrees at
+initially inactive vertices.
+
+The [proof and replay](Refinements.md#capped-suffix-prices-at-177)
+explain the change of price family. The [original paired proof](lean/Endpoint178.lean)
+at 178 and its [obstruction at 177](lean/Obstruction177.lean) still hold.
+The earlier single-cell results below describe the individual arithmetic
+models in which they were obtained.
 
 ## Marked contacts close one cell at 177
 
@@ -24,8 +46,8 @@ and the target is 4,211,405,765.
 The graph theorem for this cell, `frontierCell177`, allows unequal
 terminal degrees at initially inactive vertices. The separate weighted
 profile theorem, `frontierCensus177`, permits arbitrary denominators and
-host reweighting. The remaining order-177 grid needs its own coverage
-proof. The graph threshold proved here remains 178.
+host reweighting. The full-grid proof uses the suffix estimate
+independently of this cell certificate.
 
 See the [inequality and proof](Refinements.md#marked-contacts-at-a-score-threshold)
 or run `python3 -B frontier177.py` in this directory for the integer replay.
@@ -42,7 +64,7 @@ selection reaches **X = 20**.
 host domain. The first fee with j = 1 and ℓ = 0 already gives the same
 projection when added to the six-deletion model. It rejects every old
 assignment, but reweighting recovers the 444 pairs with all 28 fees.
-These are rational profiles. Graph realizability at 177 remains open.
+These are rational profiles.
 
 See the [branch intervals](sorted_ranges177.csv), [all pairs](sorted177.csv)
 and [proof outline](Refinements.md#sorted-immediate-losses-at-177).
@@ -64,8 +86,7 @@ A separate [immediate-loss test](lean/ImmediateLoss.lean) rejects all
 the archived four-, five- and six-deletion mixtures. Reweighting at
 (5, 5) with H = X = Z = 0 gives [two replacements](lean/Immediate177.lean)
 passing all 28 fees through six roots. One has zero missed contacts. The exact table above concerns
-the six-deletion model before adding those fees. The graph threshold
-remains 178.
+the six-deletion model before adding those fees.
 
 ## Ordered fifth deletion at 177
 
@@ -85,7 +106,7 @@ have marked degree 9, bare degree 12 and live excess 1.
 rules out coverage by the five-deletion price checker at 177.
 See the [branch ranges](fifth_ranges177.csv), [all pairs](fifth177.csv)
 and [derivation](Refinements.md#ordered-fifth-deletion-at-177).
-These are arithmetic profiles. The graph threshold remains 178.
+These are arithmetic profiles.
 
 ## Ordered fourth deletion at 177
 
@@ -106,7 +127,7 @@ pairs as reserving a fourth whole deletion state.
 The [derivation](Refinements.md#ordered-fourth-deletion-at-177)
 explains the bare-edge budgets, the proof for tied states and the
 full-domain price checks. The surviving profiles rule out coverage
-by the four-deletion checker. The graph theorem at 177 remains open.
+by the four-deletion checker.
 
 ## Ordered third deletion at 177
 
@@ -120,7 +141,7 @@ zero. Every surviving pair still attains the minimum allowed Z.
 shorter equivalent test. On the prior table, splitting the preliminary
 score counts at 2, 3 and 4 suffices to obtain the exact projection after
 host reweighting. The remaining profiles obstruct every price in the
-three-deletion checker. The graph threshold remains 178.
+three-deletion checker.
 
 The [branch summary](third_ranges177.csv) lists the old and new ranges.
 The [complete table](third177.csv) records all 2,266 outcomes, the three
@@ -145,7 +166,7 @@ number of preliminary deletions above a score threshold gives the
 same classification after projection to branch and X.
 The [derivation and replay](Refinements.md#ordered-second-deletion-at-177)
 explain the score threshold and the distinction between a profile and
-a graph. The proved graph threshold remains 178.
+a graph.
 
 ## Integral high-excess deletion counts at 177
 
@@ -172,8 +193,7 @@ lists the 122 intervals. The two incidence modes give the same set of
 [**spectrum177**](lean/Spectrum177.lean) proves this equality on the full
 host domain. Within each branch, one choice of the two survivor counts,
 first host and denominator suffices for the whole interval. This is a
-result about rational profiles of the checker. It leaves the order-177
-graph question open. See the [proof and replay](Refinements.md#exact-integral-bare-crossing-counts-at-177).
+result about rational profiles of the checker. See the [proof and replay](Refinements.md#exact-integral-bare-crossing-counts-at-177).
 
 ## Maximum integral bare crossings at 177
 
@@ -194,7 +214,7 @@ survivors. Z counts deletions with excess at least 12.
 | H ≥ 1 | 32 | 33 |
 
 Every integer from 0 through 35 is the maximum of at least one branch.
-These are arithmetic profiles. Graph realisability at 177 remains open.
+These are arithmetic profiles.
 
 ## Positive integral bare crossings at 177
 
@@ -211,7 +231,7 @@ Only (4,10) disappears from the set of layer pairs.
 [The proof](Refinements.md#positive-integral-bare-crossings-at-177)
 uses 36 explicit assignments and 15 separating prices. The exclusions
 allow every first host and every positive denominator. These are
-statements about the arithmetic checker. The graph threshold remains 178.
+statements about the arithmetic checker.
 
 ## Integral bare crossings at 177
 
@@ -505,8 +525,7 @@ integral multiplicities on every live label.
 
 [IncidenceObstruction177.lean](lean/IncidenceObstruction177.lean)
 excludes every fitted offer at this cell for either target and retains
-the order-178 cover. The assignments have fractional weights, so they
-leave graph realisability open. See the
+the order-178 cover. The assignments have fractional weights. See the
 [derivation and replay](Refinements.md#incidences-into-the-tens).
 
 ## Four tens and adjacent eights at 177
@@ -573,7 +592,7 @@ attains equality in both. It has N = E = 20, Z = 0 and J = 4.
 proves `intrinsicObstruction177` for every fitted offer,
 `intrinsicNotCovered177` for the full checker and
 `intrinsicCovered178` for the existing cover. This result concerns weighted
-assignments. The graph problem at 177 remains open. See the
+assignments. See the
 [derivation and replay](Refinements.md#intrinsic-witness-bounds-at-low-peaks).
 
 ## Live survivors at order 177
@@ -595,7 +614,7 @@ units of marked deficit use the entire marked slack.
 the strengthened checker. `liveRejects177` rejects every generated
 direction, `liveNotCovered177` excludes full coverage and
 `liveCovered178` transfers the 178 result. The new witness obstructs
-the arithmetic criterion. It leaves the graph problem at 177 open.
+the arithmetic criterion.
 
 [LiveModel.lean](lean/LiveModel.lean) adds prices for the live reserve,
 live excess and final marked contacts. [LiveTrial.lean](lean/LiveTrial.lean)
@@ -610,8 +629,7 @@ exact enumeration. See the [derivation and search](Refinements.md#live-survivors
 offer exists at **(s, k, m) = (94, 35, −20)**. The strict degree comparison
 still has minimum margin 125, attained at degree 21. Reusing the 64
 directions and 219 lines from 178 covers 442,941 of 464,757 cells
-in 29,744,448 exact comparisons. Only the 21,816 residual cells were
-eligible for further search.
+in 29,744,448 exact comparisons. This leaves 21,816 cells with the original prices.
 
 The [denominator-four profile](lean/Seven177.lean) satisfies
 `jointWithSeven`. Its weighted rows defeat **every** price allowed by
@@ -621,8 +639,7 @@ an unrestricted list of thresholds. In `Erdos151.Cap21.Paired`,
 direction and `notCovered177` rules out full coverage. The companion
 `pairedCovered178` transfers the existing grid to the same interface.
 The [proof and search details](Refinements.md#why-the-paired-checker-fails-at-177)
-explain why this arithmetic obstruction leaves graph realisability,
-minimum denominator and lower orders of the paired checker undecided.
+explain the scope of this obstruction to the original paired checker.
 
 ## Parameterised paired checker
 
@@ -842,8 +859,9 @@ combines the proofs for all 160 support sizes.
 
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
-generated sources at 178. [Verification.txt](Verification.txt) records
-2,029 modules, their kernel replays and 5,383 axiom reports. The permitted axioms
+generated sources at 178. [Capped.sha256](Capped.sha256) pins the 51
+generated sources at 177. [Verification.txt](Verification.txt) records
+2,090 modules, their kernel replays and 5,679 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -894,7 +912,9 @@ Run `python3 -B search_sixth177.py` for the six-deletion classification.
 Run `python3 -B immediate177.py` for the subset fees and the reweighted assignment.
 Run `python3 -B search_sorted177.py` for the sorted fees and all 1,848 pairs.
 Run `python3 -B frontier177.py` for the marked-contact certificate and the 444 exclusions.
-To regenerate either set of certificates separately, run
+Run `python3 -B capped177.py` for the full order-177 grid.
+To regenerate the certificates separately, run
+`python3 -B capped177.py /path/to/new-177-directory`,
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.
 
@@ -903,6 +923,7 @@ versions may affect the chosen prices or profiles. Choose fresh output
 paths and run the commands in this directory.
 
 ```sh
+OPENBLAS_NUM_THREADS=1 python3 -B search_capped177.py /tmp/new-prices177.json
 OPENBLAS_NUM_THREADS=1 python3 -B search.py /tmp/new-prices179.json
 OPENBLAS_NUM_THREADS=1 python3 -B profiles.py /tmp/Profiles21.lean
 ```

@@ -1,9 +1,85 @@
 # Integer profiles and terminal degrees
 
-The cap-20 tests use the single cell `(s,k,m) = (70,26,−18)` at orders
-160 and 161. The cap-21 tests use `(94,35,−20)` at orders 173 through 178.
-The profile tests below concern those cells. The [paired graph
-proof](#the-full-grid-at-178) covers the entire order-178 grid.
+The full graph proofs cover [order 177](#capped-suffix-prices-at-177)
+and [order 178](#the-full-grid-at-178). The individual profile tests
+below concern the cell (70, 26, −18) at orders 160 and 161 for cap 20,
+or (94, 35, −20) at orders 173 through 178 for cap 21.
+
+## Capped suffix prices at 177
+
+Consider a preliminary deletion of a live vertex x. Its live marked
+degree is 8 + e, with e ≥ 0. Write E for the energy before this deletion,
+E′ for the energy after it, and β for the witness excess floor. The two
+indicators a, b from [`excess_step`](../Cap19Research/AdaptiveClosure/lean/Prefix19.lean)
+lie in {0, 1} and satisfy
+
+$$
+ E-E' \ge 8+2e-ea-\max(0,e-(\beta-8))b .
+$$
+
+Even when both indicators are one, the right side is at least
+$8+\min(e,8)$ for β ≥ 16. Sum this estimate along a suffix of length
+ℓ. The terminal witness still requires energy β. Thus the energy at the
+start of that suffix is at least
+
+$$
+ \beta+8\ell+\sum_{\text{suffix}}\min(e_x,8).
+$$
+
+[`suffix` and `threshold`](lean/CappedSuffix.lean) prove these bounds
+for any cap and witness order with the stated floors. For a threshold
+r above the terminal peak m, the deletions scoring at least r form an
+initial segment A. The two existing prefix estimates each bound the
+energy after A. Add 8|A| to each upper bound and subtract the clipped
+excess of the remaining preliminary deletions. Since |A| + ℓ = k,
+both resulting quantities are at least β + 8k. The last vertex stays
+outside the preliminary sum. The equality case at r belongs to A.
+
+### How the checker uses the bound
+
+* [CappedFit177](lean/CappedFit177.lean) and [CappedCuts177](lean/CappedCuts177.lean)
+  use this payment on the two suffix coefficients of each slice. The
+  original root energy coefficient still pays twice the selected excess
+  and takes the old global discount. The target subtracts 8s times the
+  active host price to compensate for the order-179 input columns.
+* [CappedRows177](lean/CappedRows177.lean) and [CappedLower177](lean/CappedLower177.lean)
+  sum these prices over one actual deletion series. [CappedGate177](lean/CappedGate177.lean)
+  uses the two terminal graphs at order 177 − 1 − k. The degree prices
+  are the archived 179 columns at index k + 2. The two terminal degrees
+  of an active survivor share its row. Inactive degrees are bounded
+  separately on each side.
+* [CappedColumns177](lean/CappedColumns177.lean) recovers the clipped
+  payment from the certified column for 2e. [CappedTable177](lean/CappedTable177.lean)
+  checks the required support, deletion and peak entries of each
+  direction against the full host and degree domains. The
+  [selector](lean/CappedSelector177.lean) covers a row of 37 peaks
+  at a time. Each selected bit uses a checked bound and a strict margin.
+* [Endpoint177](lean/Endpoint177.lean) combines this cover with the graph
+  reduction and lifts the exclusion to all larger orders. It also
+  verifies two individual scalar fits and their exact surpluses.
+  The theorem `central177` gives 704,665 for direction 48 at
+  (94, 35, −20). The theorem `limiting177` gives 11,644 for
+  direction 66 at (77, 34, −23). The earlier
+  obstruction theorems concern families that omit the independent
+  suffix price. Their weighted profiles cannot describe an actual
+  counterexample at 177.
+
+### Integer replay
+
+Run `python3 -B capped177.py` in Cap21Research. Given
+[prices177.json](prices177.json), the script checks 112 directions and
+1,550 supporting lines in 52,052,784 comparisons. The 464,757 cells have
+minimum best margin 11,644 at (77, 34, −23) in direction 66. The selector
+uses 15,874 direction references across 12,561 rows. The separate strict
+comparison has minimum margin 125. Supplying a fresh output directory
+regenerates the 51 Lean modules in [capped](capped). The verification
+script checks their hashes and replays the kernel certificates.
+
+[search_capped177.py](search_capped177.py) optionally rediscovers prices
+using column generation. It maximises over both terminal degrees at fixed
+sum, proposes a price for an uncovered cell, then checks the rounded
+integers on the grid. A greedy cover and redundancy pass reduce the 179
+candidates to 112. The proof only consumes the integer prices.
 
 ## Marked contacts at a score threshold
 
@@ -1005,8 +1081,7 @@ the same linear combination to the weighted rows. It excludes every
 fitted offer at this cell, including arbitrary survivor costs, so
 `intrinsicRejects177` excludes every generated direction. The theorem
 `intrinsicCovered178` transfers the earlier cover. The profile has
-fractional row weights. It establishes a limit of this checker and
-leaves the graph theorem at order 177 open.
+fractional row weights. It establishes a limit of this checker.
 
 Run `python3 -B live177.py` for an independent integer replay from
 the Lean lists. An optional search using a fresh path is
@@ -1219,9 +1294,7 @@ side comparison surpluses are 142 and 64 for Link177, and 50 and 26
 for LinkSlack177.
 
 [`linkObstruction`](lean/LinkObstruction177.lean) applies to either
-profile and excludes all fitted offers at this cell. The result leaves
-graph realisability, the minimum denominator and the graph theorem at
-177 open.
+profile and excludes all fitted offers at this cell. The minimum denominator for this model remains open.
 
 Run `python3 -B link177.py` for the census and `python3 -B live177.py`
 for all profile checks. To repeat the optional searches in fresh paths,
@@ -1306,8 +1379,7 @@ only to find assignments. [`incidenceObstruction177`](lean/IncidenceObstruction1
 uses the six-ten assignment against arbitrary fitted prices and bounds.
 It implies rejection of every generated direction at this cell and
 failure of full coverage. Taking the incidence price to be zero lifts
-the order-178 cover. These results leave both graph realisability and
-the smallest denominator at 177 open.
+the order-178 cover. The minimum denominator for this model remains open.
 
 Run `python3 -B link177.py` and `python3 -B live177.py` for independent
 integer replays of the masks and archived assignments. The optional
@@ -1387,8 +1459,7 @@ The five replacements each have integral weights on all live labels
 and a single last host. Other weights include fractions. The first
 assignment also meets the earlier sharp incidence inequality exactly.
 The 21-vertex assignment shows that the weighted checker can meet the
-new price with E = 20. These are arithmetic assignments. The order-177
-graph question and the minimum denominator remain open.
+new price with E = 20. These are arithmetic assignments. The minimum denominator for this model remains open.
 
 [ExcessObstruction177.lean](lean/ExcessObstruction177.lean) proves the
 obstruction for arbitrary fitted offers, independently of the search
@@ -1526,7 +1597,6 @@ generated direction at this cell. The high profile also defeats any
 finite list of extra linear prices on N and E whose inequalities hold
 at (20, 30). Empty component lists lift the order-178 cover unchanged.
 These assignments certify a limitation of the arithmetic model.
-Graph realisability and the graph theorem at 177 remain open here.
 
 Run `python3 -B live177.py` from this directory for a solver-free
 replay of the archived Lean rows. The optional proposal commands use
@@ -1776,7 +1846,6 @@ prices and all earlier rates on one assignment.
 [FiveObstruction177.lean](lean/FiveObstruction177.lean) proves the
 full fitted-offer obstruction at (94, 35, −20), rejection of every
 generated direction there and preservation of the order-178 cover.
-The order-177 graph question remains open.
 
 The solver-free replay is `python3 -B live177.py`. The optional
 searches reweight the five earlier host and label pools used for the
@@ -1893,9 +1962,7 @@ remaining weights can be fractional.
 [NineObstruction177.lean](lean/NineObstruction177.lean) use NineFifths177
 for both incidence targets. It defeats **every funded offer** at
 (94, 35, −20) in this checker, including all generated directions.
-The zero-rate extension still covers order 178. The obstruction leaves
-graph realizability, the minimum denominator and the graph theorem
-at 177 open.
+The zero-rate extension still covers order 178. The minimum denominator for this model remains open.
 
 Run `python3 -B live177.py` for an independent exact replay from the
 Lean data. The optional searches use a shortlist. The denominator-six
@@ -1994,7 +2061,7 @@ from a single assignment. [StageObstruction177.lean](lean/StageObstruction177.le
 uses Stage177 to rule out every funded offer at (94, 35, −20), for
 either incidence target. Every generated direction fails there.
 Setting the new rates to zero retains the cover at 178. The arithmetic
-witnesses leave the graph question at 177 and minimum denominator open.
+witnesses leave the minimum denominator open.
 
 Run `python3 -B live177.py` for the exact replay from Lean data.
 The optional search combines the earlier row pools with the support
@@ -2080,7 +2147,7 @@ the bound already holds with all overflow credit discarded.
 of funded rates. [SplitObstruction177.lean](lean/SplitObstruction177.lean)
 proves `splitFew177` and `splitMany177` separately and retains the
 order-178 cover. The obstruction uses a single assignment throughout.
-The graph question at 177 and the minimum denominator remain open.
+The minimum denominator for this model remains open.
 
 ### A separate test retaining the delayed contacts
 
@@ -2238,7 +2305,6 @@ enumeration is duplicate-free and that these intervals witness 540 of
 fails on each of these pairs, even with independent prices across the
 branches. The theorem `layersCell177` uses only the denominator-10
 assignment. `layersCovered178` preserves the original scalar route.
-The existence of a graph counterexample at 177 remains open.
 
 ### Full-domain arithmetic replay
 
@@ -2383,7 +2449,6 @@ The [Nested177 rows](lean/Layers177.lean) fail the size difference at
 Their denominator is 12, with whole live labels and one last vertex.
 This alone proves [sharedCell177](lean/SharedObstruction177.lean).
 Arbitrary lists of scalar and branch prices fail at (94,35,−20).
-The graph threshold proved here remains 178.
 
 For the wider result [SharedCorners177](lean/SharedCorners177.lean)
 checks eight assignments, using BandOne177 at (1,1) and seven new
@@ -2509,7 +2574,7 @@ assignment. Lean checks every listed acceptance of a profile.
 Both assignments put exactly one numerator unit on deletions with
 e ≥ 4. Each uses a fractional first deletion. Their support totals
 are integral, but the host rows need not be. They are arithmetic
-obstructions to the price checker. Graph existence at 177 remains open.
+obstructions to the price checker.
 
 The [dual proof](lean/ForkDual.lean) handles arbitrary price lists,
 both sharpness choices and all natural thresholds. In each fixed
@@ -2530,7 +2595,6 @@ The vertex assignments are kernel-checked in four files.
 203 final branches obstruct every funded fit. The single Fringe177
 assignment at (3,4) suffices for `forkCell177`, `forkCheck177` and
 `forkNotCovered177`. The last of these concerns the extended checker.
-The formal graph result remains `safe22` for n ≥ 178.
 
 ### Full-domain replay
 
@@ -2623,7 +2687,6 @@ same first host. Thus the 13 checked sharp and non-sharp assignments
 123 indicated branches at their displayed first hosts. In particular
 `firstCell177`, `firstCheck177` and `firstNotCovered177` are unconditional
 Lean theorems. The earlier proof at 178 gives `firstCovered178`.
-The graph threshold remains 178.
 
 ### Smaller replacements
 
@@ -2922,8 +2985,7 @@ every funded fit at the displayed first host and counts. Whole177 alone
 proves the cell obstruction. The strengthened checker fails at 177
 and inherits coverage at 178. This classification needs no external
 column hypotheses for the 123 branches. It leaves the status of the
-earlier 80 exclusions unchanged. Realizability of the profiles as
-graphs and the order-177 graph question remain open.
+earlier 80 exclusions unchanged.
 
 ### Reproduction
 
@@ -3030,7 +3092,7 @@ They do not classify all positive values of X.
 For each retained branch, bareObstruction177 rules out every funded
 fit at the stated counts and first host. The singleObstruction177
 theorem gives the analogous conclusion at X = 1 on the five pairs above.
-The graph threshold remains 178. Fractional host weights need not be
+Fractional host weights need not be
 realizable by graphs.
 
 ### Reproduction
@@ -3305,7 +3367,7 @@ The search used linear programming to propose prices and rational
 reconstruction for attaining assignments. The replay uses integers
 with overflow checks and needs no optimisation solver. The standard
 [verification script](verify.py) includes this replay and all new Lean
-modules. The cap-21 graph endpoint remains 178.
+modules.
 
 ## Exact integral bare crossing counts at 177
 
@@ -3540,7 +3602,6 @@ attains the least Z and sortedMaximum177 gives the unique maximizing
 branch. Theorem sortedSingle177 gives the same table under the single
 fee. This equivalence concerns existence after projecting to the branch
 and X. The other fees may still distinguish individual assignments.
-The result leaves the graph threshold at 178.
 
 ## Ordered sixth deletion at 177
 
@@ -3785,8 +3846,7 @@ state with a nonnegative copy premium and a signed coefficient for
 the exact mass strictly above its score. [FifthBridge](lean/FifthBridge.lean)
 funds them on actual trials. [FifthDual](lean/FifthDual.lean) and the
 [generator](lean/FifthGenerator.lean) give the obstruction to any such
-price list at 177. Coverage at 178 is inherited. These results leave
-the existence of a graph counterexample at 177 open.
+price list at 177. Coverage at 178 is inherited.
 
 Run `python3 -B search_fifth177.py` from Cap21Research to reconstruct
 the certificates and replay both tables using integer arithmetic.
@@ -3913,7 +3973,7 @@ range. Four ranges are singletons. [FourthInterval](lean/FourthInterval.lean)
 proves that scaling and concatenating profiles preserves the reserved
 states and attains every intermediate X. The resulting profiles work
 in both incidence modes. They obstruct the full four-deletion checker
-at 177. The graph threshold proved in this project remains 178.
+at 177.
 
 Run `python3 -B search_fifth177.py` for the five-deletion table and the fixed-weight tests.
 Run `python3 -B search_fourth177.py` in Cap21Research. It reconstructs
