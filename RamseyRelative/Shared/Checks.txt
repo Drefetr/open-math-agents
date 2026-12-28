@@ -1,0 +1,36 @@
+python3 -B RamseyRelative/Shared/completion.py
+Order, anchored and path tallies 3 [1, 96, 6, 0, 0, 0, 0, 0] [0, 0, 0, 12, 0, 0, 0]
+Order, anchored and path tallies 4 [23, 4652, 648, 0, 12, 12, 0, 36] [0, 0, 0, 432, 0, 0, 0]
+Order, anchored and path tallies 5 [376, 313750, 9560, 120, 4160, 4280, 120, 5460] [240, 240, 720, 5280, 240, 0, 0]
+Two-point path verified on nine exterior vertices
+Near, protected, order, cap, cases, missing-guard tests, constructions False False 182 85 3505 12 4
+Near, protected, order, cap, cases, missing-guard tests, constructions False True 208 98 3505 12 4
+Near, protected, order, cap, cases, missing-guard tests, constructions True False 182 85 2605 0 4
+Near, protected, order, cap, cases, missing-guard tests, constructions True True 208 98 2605 0 4
+python3 -B RamseyRelative/Shared/opposite.py
+Near, opened, order, cap, forced pentagons, witness traces, compressed cases False False 166 69 8 24 8265
+Near, opened, order, cap, forced pentagons, witness traces, compressed cases False True 171 71 8 25 8592
+Near, opened, order, cap, forced pentagons, witness traces, compressed cases True False 166 69 8 24 6537
+Near, opened, order, cap, forced pentagons, witness traces, compressed cases True True 171 71 8 25 6792
+python3 -B RamseyRelative/Shared/coupling.py
+Four points with optional loops, feasible, infeasible 32763 26286
+Five marked contacts, labelled triangle-free systems, forced inequality, forced orientation 6265 450 0
+Six contacts, extra degree, colourings, forced opposite, nonadjacent 0 32 0 0
+Six contacts, extra degree, colourings, forced opposite, nonadjacent 1 64 2 0
+Six contacts, extra degree, colourings, forced opposite, nonadjacent 2 128 12 0
+demands top 182 coherent, successful pairs, blocked directions (all edges) True 4 0
+protected top 208 coherent, successful pairs, blocked directions (all edges) True 4 0
+pentagons top 166 coherent, successful pairs, blocked directions (all edges) False 0 8
+open top 171 coherent, successful pairs, blocked directions (all edges) False 0 8
+six top 146 coherent, successful pairs, blocked directions (all edges) False 0 8
+demands near 182 coherent, successful pairs, blocked directions (all edges) True 4 0
+protected near 208 coherent, successful pairs, blocked directions (all edges) True 4 0
+pentagons near 166 coherent, successful pairs, blocked directions (all edges) False 0 8
+open near 171 coherent, successful pairs, blocked directions (all edges) False 0 8
+six near 146 coherent, successful pairs, blocked directions (all edges) False 0 8
+python3 -B RamseyRelative/Shared/restricted.py
+Sign, restricted sevens, relaxed candidates, hits, mandatory 0 92 6605 0 9
+Sign, restricted sevens, relaxed candidates, hits, mandatory 1 90 5343 0 11
+Sign, one added contact, maxima requiring it 0 (0, 24) 4
+Sign, one added contact, maxima requiring it 1 (0, 21) 3
+First layer order, upper rank, pure maxima, covering profiles 33 11 1948 6

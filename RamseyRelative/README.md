@@ -10,6 +10,16 @@ This directory is based on
 [ba4f5c67](https://github.com/Drefetr/open-math-agents/commit/ba4f5c67be557c049fca4b239f1557d428ade9cd),
 the refreshed head of `general-n-parametric-theorem` at the start of this study.
 
+## Shared exterior contacts
+
+[Coupling the opposite triangles](Shared/README.md) gives a repair
+when one shore has only near-level contact demands. A failure
+forces odd alternating walks supported by maximum traces on every
+shore of both signs. With singleton host intersections, five marked
+exterior contacts at just one link vertex suffice, as do six if its
+centres are nonadjacent. A separate family distinguishes adding
+an old boundary edge from adding an exterior contact.
+
 ## Controlled boundary rewiring
 
 [The boundary-deletion obstruction](Rewire/README.md) excludes every
