@@ -9,8 +9,26 @@ A bare edge belongs to no triangle in the ambient graph.
 `G.CliqueFree 4`. First `no_cap21_178` excludes the cap at order 178.
 Then `no_cap21_of_178_le` lifts the exclusion to every larger order.
 Finally `twenty_two` gives at least 22 vertices and `safe22` takes a subset.
-The paired checker succeeds at 178 and provably fails at 177. Whether
+The original paired checker succeeds at 178 and provably fails at 177. Whether
 the graph theorem holds at 177 remains open here.
+
+## Marked contacts close one cell at 177
+
+[Frontier177.lean](lean/Frontier177.lean) rules out **all 444 remaining
+branch/X pairs** at (94, 35, −20) in both incidence modes. One integer
+price works across the full host domain. It compares the marked contacts
+that earlier deletions can supply with the losses required by pending
+deletions and terminal live survivors. The upper bound is 4,205,779,123
+and the target is 4,211,405,765.
+
+The graph theorem for this cell, `frontierCell177`, allows unequal
+terminal degrees at initially inactive vertices. The separate weighted
+profile theorem, `frontierCensus177`, permits arbitrary denominators and
+host reweighting. The remaining order-177 grid needs its own coverage
+proof. The graph threshold proved here remains 178.
+
+See the [inequality and proof](Refinements.md#marked-contacts-at-a-score-threshold)
+or run `python3 -B frontier177.py` in this directory for the integer replay.
 
 ## Sorted immediate losses at 177
 
@@ -825,7 +843,7 @@ combines the proofs for all 160 support sizes.
 [Certificates.sha256](Certificates.sha256) pins the generated sources and
 replay report at 179. [Paired.sha256](Paired.sha256) pins the 39
 generated sources at 178. [Verification.txt](Verification.txt) records
-2,012 modules, their kernel replays and 5,311 axiom reports. The permitted axioms
+2,029 modules, their kernel replays and 5,383 axiom reports. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. No solver is needed to check the proofs.
 
 ## Reproduction
@@ -875,6 +893,7 @@ Run `python3 -B search_fourth177.py` for the four-deletion table, interval witne
 Run `python3 -B search_sixth177.py` for the six-deletion classification.
 Run `python3 -B immediate177.py` for the subset fees and the reweighted assignment.
 Run `python3 -B search_sorted177.py` for the sorted fees and all 1,848 pairs.
+Run `python3 -B frontier177.py` for the marked-contact certificate and the 444 exclusions.
 To regenerate either set of certificates separately, run
 `python3 -B paired178.py /path/to/new-178-directory` or
 `node generate.js /path/to/new-179-directory`.

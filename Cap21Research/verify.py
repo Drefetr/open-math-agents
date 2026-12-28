@@ -247,6 +247,15 @@ SORTED_BLOCKS = [
     (53, 57), (62, 72), (73, 81), (82, 83), (89, 90), (96, 102), (7, 58), (91, 97),
 ]
 SORTED_BRANCHES = [i for i in range(1, 123) if i not in (10, 20, 28, 36, 50, 56, 61, 65, 68, 71, 80, 107, 112, 116, 122)]
+FRONTIER_GROUPS = [
+    ["FrontierPlan"],
+    ["FrontierVectors", "FrontierOff", "FrontierLoss", "FrontierLower"],
+    ["FrontierColumns", "FrontierStay", "FrontierPayment", "FrontierTerminal"],
+    ["FrontierRows", "FrontierTag", "FrontierProfile"],
+    ["FrontierCertificate", "FrontierUpper"],
+    ["FrontierDual", "FrontierGraph"],
+    ["Frontier177"],
+]
 HANDWRITTEN = CORE + END + PAIR_CORE + [
     "Endpoint178", "Obstruction177", "LiveObstruction177", "IntrinsicObstruction177", "ClientObstruction177",
     "LinkObstruction177", "IncidenceObstruction177", "ExcessObstruction177", "ExcessBarrier177",
@@ -255,7 +264,7 @@ HANDWRITTEN = CORE + END + PAIR_CORE + [
     "StageDual", "StageObstruction177", "SplitDual", "Split177", "SplitObstruction177", "Delayed177",
     "LayerDual", "Layers177", "LayerBands177", "LayerObstruction177", "LayerDiagnostics177",
     "SharedDual", "SharedDiagnostics177", "SharedCorner", "SharedCorners177", "SharedObstruction177"] + [
-        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS for m in group]
+        m for group in FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS for m in group]
 HANDWRITTEN.remove("NineTens")  # Staged from WitnessOrder at build time.
 DIRECTIONS = [f"Dir179_{i}" for i in range(1, 53)]
 SUPPORTS = [f"Support179_{s}" for s in range(20, 180)]
@@ -699,6 +708,23 @@ REPORTS = {
     "ImmediateLoss": {"subset_capacity", "loss_bill", "sorted_bill"},
     "ImmediateProjection": {"all_subsets_iff", "sorted_iff"},
     "ImmediateSixth": {"sixthLosses"},
+    "Frontier177": {"frontierCell177", "frontierSorted177", "frontierCensus177"},
+    "FrontierCertificate": {"certified"},
+    "FrontierColumns": {"columns"},
+    "FrontierDual": {"cancel", "noProfile"},
+    "FrontierGraph": {"exclude"},
+    "FrontierLoss": {"marked_frontier"},
+    "FrontierLower": {"lower"},
+    "FrontierOff": {f"off_{i}" for i in range(0, 22)},
+    "FrontierPayment": {"combine", "payment"},
+    "FrontierPlan": {"totals"},
+    "FrontierProfile": {"priced", "funded"},
+    "FrontierRows": {"inactive", "survivor", "deletion"},
+    "FrontierStay": {f"stay_{i}" for i in range(8, 22)},
+    "FrontierTag": {f"tag_{i}" for i in range(8, 22)} | {"sides"},
+    "FrontierTerminal": {"terminal"},
+    "FrontierUpper": {"upper"},
+    "FrontierVectors": {"staircase"},
     "Sorted177": {"sortedSingle177", "sortedMaximum177", "sortedWitness177", "sortedMinimum177",
                    "sortedTable177", "sortedProjection177", "sortedRange177", "sortedClassification177",
                    "sortedCensus177"},
@@ -1100,6 +1126,7 @@ def arithmetic():
     print(run(sys.executable, "-B", "search_sixth177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "immediate177.py"), end="", flush=True)
     print(run(sys.executable, "-B", "search_sorted177.py"), end="", flush=True)
+    print(run(sys.executable, "-B", "frontier177.py"), end="", flush=True)
     print("Verified all three orders, comparison tables and all generated files.", flush=True)
 
 
@@ -1189,7 +1216,7 @@ def build(out, jobs, deps, cap19, columns, replay):
                ["Split177"], ["SplitObstruction177", "Delayed177"],
                ["LayerDual", "Layers177", "LayerBands177"], ["LayerObstruction177"],
                ["LayerDiagnostics177", "SharedDual", "SharedCorner"],
-               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS
+               ["SharedDiagnostics177", "SharedCorners177"], ["SharedObstruction177"]] + FORK_GROUPS + FIRST_GROUPS + FRINGE_GROUPS + EIGHT_GROUPS + BARE_GROUPS + POSITIVE_GROUPS + MAXIMUM_GROUPS + Z_GROUPS + SECOND_GROUPS + THIRD_GROUPS + FOURTH_GROUPS + FIFTH_GROUPS + SIXTH_GROUPS + SORTED_GROUPS + FRONTIER_GROUPS
     with ThreadPoolExecutor(jobs) as pool:
         for group in groups:
             list(pool.map(one, group))

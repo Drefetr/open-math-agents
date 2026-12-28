@@ -5,6 +5,93 @@ The cap-20 tests use the single cell `(s,k,m) = (70,26,−18)` at orders
 The profile tests below concern those cells. The [paired graph
 proof](#the-full-grid-at-178) covers the entire order-178 grid.
 
+## Marked contacts at a score threshold
+
+The cell (94, 35, −20) has 36 deleted vertices, including the last
+vertex z. There are 58 initially active survivors and 83 initially
+inactive vertices. Let V denote the terminal live vertices other than z.
+At deletion, write e for the live marked excess and B for the remaining
+bare degree. The translated score is 3e + 2B. The terminal maximum is
+at most 6. The preliminary deletions choose a current maximum.
+
+Fix an integer H ≥ 6. Let P consist of deletions with translated score
+above H and Q consist of the other deletions. Write q for initial
+marked degree into the initial support. For a vertex of V write g for
+its marked degree into the initially active survivors, J for its
+adjacency to z in the marked graph, h for its terminal live excess and
+b′ for its final bare degree after deleting z. Put
+
+    d(H,l,b) = max(0, l − floor((H − 2b)/3)).
+
+[FrontierLoss.marked_frontier](lean/FrontierLoss.lean) proves the
+following inequality, where δ is the total number of missed marked
+contacts and equals half of `slack2`.
+
+    Σ_Q d(H,q−8,B) + Σ_V d(H,q−g−J+h,b′)
+        ≤ δ + Σ_P (16+2e−q).
+
+**Why earlier deletions pay.** At a stage with remaining set R,
+count the marked contacts from each pending deletion and each vertex
+of V to vertices already removed. Give each pending deletion its own
+missed contacts and its signed balance. The balance is 16+2e−q above
+the threshold and −d(H,q−8,B) otherwise. The potential is the sum of
+these quantities. Its required lower bound is the demand of V.
+
+* At a high step, the departing vertex's past contacts and missed
+  contacts account for at least q−8−e. Adding its balance gives at
+  least 8+e. This pays the increase in past contacts of the other
+  pending vertices and V, since they are all currently live. An edge
+  within the early prefix can therefore supply only one contact.
+* At a low step, each live vertex has live excess at most
+  floor((H−2b)/3) for any lower bound b on its current bare degree.
+  A pending deletion can pay its demand from its past contacts and
+  the missed contacts still present when it is deleted. A currently
+  nonlive neighbour cannot be a pending deletion or become live later.
+  For a vertex of V, at most g+J−8−h neighbours in the remaining
+  initial support can be nonlive. Subtracting that allowance gives
+  exactly the second demand above.
+
+The initial past-contact count is zero. Induction on the series proves
+the inequality even if no preliminary deletion is above H. The proof
+uses neither a fixed prefix length nor a bound on the number of
+extinction layers.
+
+### Integer certificate
+
+[FrontierPlan](lean/FrontierPlan.lean) gives positive integer weights to
+21 thresholds from 16 through 38, omitting 24 and 27. Their sum is
+3,352,803. In doubled units the total marked slack price is 9,764,928.
+The remaining 6,412,125 funds the seven-neighbour deficit. The terminal
+terms also use the 19-survivor floor, the exact last-vertex adjacency
+count and the intrinsic excess inequality E + 2(N−20) ≥ 22.
+
+| Group | Multiplicity | Maximum price per vertex |
+| --- | ---: | ---: |
+| Initially active survivor | 58 | 72,130,950 |
+| Preliminary deletion | 35 | 5,247,746 |
+| Final deletion | 1 | 86,509,526 |
+| Initially inactive | 83 | −2,987,911 |
+
+The weighted sum is at most **4,205,779,123**. The required total
+**4,211,405,765** exceeds this by **5,626,642**. Scaling by any positive
+denominator preserves the strict gap.
+
+[FrontierDual.noProfile](lean/FrontierDual.lean) needs only `jointLive`,
+the excess floor and the new inequalities. [Frontier177](lean/Frontier177.lean)
+specialises it to both incidence modes and all 444 pairs of the sorted
+table. Independently, `frontierCell177` applies the price to a graph
+ledger. [FrontierTerminal](lean/FrontierTerminal.lean) keeps both
+terminal degrees on each inactive vertex. The proof uses every ordered
+degree pair allowed by its width. It does not require the repeated
+inactive degree used by the earlier profile model.
+
+[frontier177.py](frontier177.py) reads the prices from Lean, reconstructs
+all three packed tables, checks the previous branch/X list and recomputes
+the maxima over the full host domain. Lean checks the deletion columns,
+all degree splits and all live labels independently. The conclusion is
+specific to this cell. No other order-177 cell is counted as closed by
+this certificate.
+
 ## What changes at cap 20
 
 The original [profile at 160](../Cap20Research/lean/Profiles20.lean) has
