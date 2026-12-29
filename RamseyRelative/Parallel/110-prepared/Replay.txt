@@ -1,0 +1,265 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+87c8681278f2e15bf684953322c1deff75651eba 94-synthesis
+ec9b64e9a31d416ab6b52807d5f125047a6f5e44 11-lean
+d088ac2f4782c3dd9467429fe48c237daf92fa74 23-lean
+60548606f9a36fb06b48ee57ce06d75a68ba2df0 47-lean
+1ad943d7bbf570823dad75738c089bb58ca2e0e5 59-gap
+47b01e6018049cb6ee91ef9fcd12f11a4a6ed8eb 65-six
+de8c1005d2c2ef5a15981fbef4e486c56ff72199 68-thirteen
+e4864bf5430e5c46b351187b459ea82e0151e535 69-return
+e08a0340ed6071ec9c944cd95fa985c14a8252fe 86-forest
+patching file Capacity.lean
+PASS staged pins and 47, 68, 69 manifests
+site counts [1, 12, 48, 80, 56, 12]
+checked order and alpha 12 4
+checked order and alpha 12 4
+checked order and alpha 20 6
+checked order and alpha 30 8
+checked order and alpha 30 8
+checked order and alpha 38 10
+checked order and alpha 30 8
+checked order and alpha 38 10
+checked order and alpha 48 12
+structure only (88, 20) (110, 24)
+structure only (220, 44) (246, 48)
+structure only (512, 92) (542, 96)
+structure only (1148, 188) (1182, 192)
+63+65 equal 11 [0, 12, 24, 47] four-leaf gain 48
+2 14 14
+4 49 50
+8 141 145
+16 367 375
+PASS 18 edges, 8 retained sites, 4096 masks, 209 independent
+By size [(0, 1), (1, 12), (2, 48), (3, 80), (4, 56), (5, 12)]
+By triple [((0, 4), 8), ((0, 5), 8), ((1, 4), 8), ((1, 5), 8)]
+PASS Candidates 6
+PASS Capacity 1
+PASS FiniteCount 0
+PASS SevenSites 0
+PASS Obstruction 0
+PASS Rank 0
+PASS Assembly 0
+PASS Four 2
+PASS Maximum 0
+PASS Transport 0
+PASS Counting 0
+PASS Low 0
+PASS Seed 0
+PASS Expose 0
+PASS Gap 0
+PASS Threshold 0
+PASS Bridge 0
+PASS Extremal 0
+PASS Signed 0
+PASS Audit59 55
+PASS Block 0
+PASS Critical 0
+PASS Prepare 0
+PASS Matching 0
+PASS PortBound 0
+PASS MergeRows 0
+PASS Merge 0
+PASS Balanced 0
+PASS Budget 0
+PASS DegreeBound 0
+PASS AuditMerge 29
+PASS Translate 0
+PASS CapCheck 0
+PASS Circulants 0
+PASS Strengthened 0
+PASS FourDegrees 0
+PASS AuditCredit 31
+PASS Fifteen 0
+PASS Thirteen 0
+PASS ReturnThree 0
+PASS TripleBudget 0
+PASS Audit69 27
+PASS Audit68 7
+PASS Cut77 4
+PASS Forest86 0
+PASS Audit86 12
+Erdos151.RamseyRelative.Gap.Round94.seven_gain {C : Nat} (hc : 14 ≤ C) (seed : 27 ≤ M 7) : M (C - 7) + 35 ≤ M C
+'Erdos151.RamseyRelative.Gap.Round94.seven_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.six_gain {C : Nat} (hc : 12 ≤ C) (seed : 22 ≤ M 6) : M (C - 6) + 29 ≤ M C
+'Erdos151.RamseyRelative.Gap.Round94.six_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.leaf_charge (w a d : Nat) (lo : 9 ≤ a) (r9 : a = 9 → 14 ≤ d) (r10 : a = 10 → 7 ≤ d)
+  (r11 : a = 11 → 3 ≤ d) : charge w ≤ w * a + d
+'Erdos151.RamseyRelative.Gap.Round94.leaf_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.high_degree {p : Nat} (hp : 12 ≤ p) (seed : 58 ≤ M 12)
+  (secant : (p - 1) * (p - 2) + 16 * (M p - p - 1) ≤ 72 * (p - 1) + 14) : False
+'Erdos151.RamseyRelative.Gap.Round94.high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Joint94 4
+PASS Basic110 0
+PASS Certify110 0
+PASS Seed110 0
+PASS Shape110 0
+PASS Restore110 0
+PASS Expose110 0
+PASS Double110 0
+PASS Iterate110 0
+PASS Audit110 47
+PASS all 46 public theorems covered
+Prepared110.Frame.host {p u : Nat} (A : Frame p u) : Erdos151.RamseyRelative.DegreeThree.Host A.K
+'Prepared110.Frame.host' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.tf {p u : Nat} (A : Frame p u) :
+  Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn A.K Erdos151.RamseyRelative.Triple.allV
+'Prepared110.Frame.tf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.entry {p u : Nat} (A : Frame p u) (i b : Bool) :
+  Erdos151.RamseyRelative.DegreeThree.Independent A.K (endRow A.z i b)
+'Prepared110.Frame.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.outerR {p u : Nat} (A : Frame p u) (i : Bool) :
+  Erdos151.RamseyRelative.DegreeThree.Independent A.K fun a => Forest86.R i (A.z a) = true
+'Prepared110.Frame.outerR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.outerS {p u : Nat} (A : Frame p u) (i : Bool) :
+  Erdos151.RamseyRelative.DegreeThree.Independent A.K fun a => Forest86.S i (A.z a) = true
+'Prepared110.Frame.outerS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.mate_inj {p q v : Nat} (B : Frame q v) (le : p ≤ q) : Function.Injective (mate B le)
+'Prepared110.mate_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.mate_ind {p q v : Nat} (B : Frame q v) (le : p ≤ q) (i j : Fin (p - 2)) : ¬B.K (mate B le i) (mate B le j)
+'Prepared110.mate_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.mate_free {p q v : Nat} (B : Frame q v) (le : p ≤ q) (j : Fin (p - 2)) (i b : Bool) :
+  ¬endRow B.z i b (mate B le j)
+'Prepared110.mate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.cap {p u : Nat} (A : Frame p u) (I : A.V ⊕ EndV → Prop)
+  (hi :
+    Erdos151.RamseyRelative.DegreeThree.Independent (Erdos151.RamseyRelative.Triple.graph A.K endEdge (endRows A.z))
+      I) :
+  (A.d.sum endEnum).card I ≤ p
+'Prepared110.Frame.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.exterior_order {p u : Nat} (A : Frame p u) : A.d.card Erdos151.RamseyRelative.Triple.allV + 4 = u
+'Prepared110.Frame.exterior_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_bound {p u : Nat} (h : Prepared p u) : u ≤ Erdos151.RamseyRelative.Gap.M p
+'Prepared110.prepared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.certify {q n : Nat} {α β γ : Type} {t : Erdos151.RamseyRelative.Direct.Enumeration α} {G : α → α → Prop}
+  (lo : 2 ≤ q) (g : Erdos151.RamseyRelative.Triple.Good t q G) (size : t.card Erdos151.RamseyRelative.Triple.allV = n)
+  (d : Erdos151.RamseyRelative.Direct.Enumeration β) (f : β → α) (e : EndV → α) (z : β → Forest86.Zone)
+  (inj : Function.Injective (Sum.elim f e)) (order : (d.sum endEnum).card Erdos151.RamseyRelative.Triple.allV = n)
+  (ee : ∀ (i j : EndV), G (e i) (e j) ↔ endEdge i j) (ez : ∀ (i : EndV) (a : β), G (e i) (f a) ↔ endRows z i a)
+  (r s : β) (zr : z r = Forest86.Zone.t0) (zs : z s = Forest86.Zone.t1)
+  (rowR : ∀ (a : β), G (f r) (f a) ↔ a = s ∨ Forest86.R false (z a) = true)
+  (rowS : ∀ (a : β), G (f s) (f a) ↔ a = r ∨ Forest86.S false (z a) = true)
+  (h : Erdos151.RamseyRelative.Direct.Enumeration γ) (count : h.card Erdos151.RamseyRelative.Triple.allV = q - 2)
+  (x : γ → β) (ix : Function.Injective x) (ind : ∀ (i j : γ), ¬G (f (x i)) (f (x j)))
+  (free : ∀ (j : γ) (i b : Bool), ¬endRow z i b (x j)) : Prepared q n
+'Prepared110.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.single_blocks {p q n m k j : Nat} (A : Erdos151.RamseyRelative.Gap.Block p m k)
+  (B : Erdos151.RamseyRelative.Gap.Block q n j) (W : Erdos151.RamseyRelative.Gap.Witness B) (le : k ≤ j)
+  (budget : k + j + 2 = p + q) : Prepared (p + q) (m + n + k + 2)
+'Prepared110.single_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.promote_block {q n k : Nat} (B : Erdos151.RamseyRelative.Gap.Block q n k)
+  (W : Erdos151.RamseyRelative.Gap.Witness B) (full : k + 1 = q) : Prepared (q + 1) (n + 4)
+'Prepared110.promote_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_promote {p : Nat} (hp : 3 ≤ p) : Prepared (p + 1) (Erdos151.RamseyRelative.Gap.M p + 4)
+'Prepared110.prepared_promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_single_ordered {p q : Nat} (hp : 1 ≤ p) (hle : p ≤ q) (hq : 3 ≤ q) :
+  Prepared (p + q) (Erdos151.RamseyRelative.Gap.M p + Erdos151.RamseyRelative.Gap.M q + p + 1)
+'Prepared110.prepared_single_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_single {p q : Nat} (hp : 3 ≤ p) (hq : 3 ≤ q) :
+  Prepared (p + q) (Erdos151.RamseyRelative.Gap.M p + Erdos151.RamseyRelative.Gap.M q + min p q + 1)
+'Prepared110.prepared_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.double_shape {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) :
+  Erdos151.RamseyRelative.DegreeThree.Host (joined A B le) ∧
+    Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn (joined A B le) Erdos151.RamseyRelative.Triple.allV
+'Prepared110.double_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.double_bound {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (T : SiteV → Prop)
+  (U : BaseV A B → Prop) (ht : Erdos151.RamseyRelative.DegreeThree.Independent siteEdge T)
+  (hu : Erdos151.RamseyRelative.DegreeThree.Independent (baseEdge A B le) U)
+  (away : ∀ (i : SiteV), T i → Erdos151.RamseyRelative.DegreeThree.Apart U (siteRows A B le i)) :
+  (baseEnum A B).card U + siteEnum.card T ≤ p + q
+'Prepared110.double_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.Frame.anchor_hits {q v : Nat} (B : Frame q v) :
+  ∃ i j, i ≠ j ∧ B.z (B.x i) = Forest86.Zone.r ∧ B.z (B.x j) = Forest86.Zone.s
+'Prepared110.Frame.anchor_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_min {q n : Nat} (h : Prepared q n) : 4 ≤ q
+'Prepared110.prepared_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.relabel_inverse {α : Type} :
+  (∀ (x : (α ⊕ Spare) ⊕ EndV), unpack (relabel x) = x) ∧ ∀ (y : α ⊕ SiteV), relabel (unpack y) = y
+'Prepared110.relabel_inverse' does not depend on any axioms
+Prepared110.prime_end {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (i : EndV) (x : Exterior A B) :
+  joined A B le (Sum.inr (exposeSite i)) (relabel (Sum.inl x)) ↔ endRows (primeZone A B le) i x
+'Prepared110.prime_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prime_r {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (x : Exterior A B) :
+  primeEdge A B le (Sum.inr Spare.a0) x ↔ x = Sum.inr Spare.b0 ∨ Forest86.R false (primeZone A B le x) = true
+'Prepared110.prime_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prime_s {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (x : Exterior A B) :
+  primeEdge A B le (Sum.inr Spare.b0) x ↔ x = Sum.inr Spare.a0 ∨ Forest86.S false (primeZone A B le x) = true
+'Prepared110.prime_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prime_adj {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q)
+  (h : Erdos151.RamseyRelative.DegreeThree.Host (joined A B le)) (x y : Exterior A B ⊕ EndV) :
+  Erdos151.RamseyRelative.Triple.graph (primeEdge A B le) endEdge (endRows (primeZone A B le)) x y ↔
+    joined A B le (relabel x) (relabel y)
+'Prepared110.prime_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.joined_good {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) :
+  Erdos151.RamseyRelative.Triple.Good ((baseEnum A B).sum siteEnum) (p + q) (joined A B le)
+'Prepared110.joined_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.joined_order {p q u v : Nat} (A : Frame p u) (B : Frame q v) :
+  ((baseEnum A B).sum siteEnum).card Erdos151.RamseyRelative.Triple.allV = u + v + p + 2
+'Prepared110.joined_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.anchor_ind {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (i j : Slots p q) :
+  ¬primeEdge A B le (anchor A B i) (anchor A B j)
+'Prepared110.anchor_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.anchor_free {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (j : Slots p q) (i b : Bool) :
+  ¬endRow (primeZone A B le) i b (anchor A B j)
+'Prepared110.anchor_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.doubleFrame {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) : Frame (p + q) (u + v + p + 2)
+'Prepared110.doubleFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.double_anchors {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (s : Slots p q) :
+  ∃ i, (doubleFrame A B le).x i = anchor A B s
+'Prepared110.double_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.double_adj {p q u v : Nat} (A : Frame p u) (B : Frame q v) (le : p ≤ q) (x y : Exterior A B ⊕ EndV) :
+  Erdos151.RamseyRelative.Triple.graph (doubleFrame A B le).K endEdge (endRows (doubleFrame A B le).z) x y ↔
+    joined A B le (relabel x) (relabel y)
+'Prepared110.double_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_double {p q u v : Nat} (a : Prepared p u) (b : Prepared q v) :
+  Prepared (p + q) (u + v + min p q + 2)
+'Prepared110.prepared_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.rules : Forest86.Rules Erdos151.RamseyRelative.Gap.M Prepared
+'Prepared110.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.iterate (t : Forest86.Tree) (h : t.valid) :
+  Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + t.extra ≤ Erdos151.RamseyRelative.Gap.M t.cap ∧
+    (t.tag = 1 → ∃ n, Prepared t.cap n ∧ Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + t.extra ≤ n)
+'Prepared110.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.paired (t : Forest86.Tree) (h : t.valid) (hp : t.pairs = t.leaves / 2) :
+  Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + (t.leaves / 2 - 1) ≤ Erdos151.RamseyRelative.Gap.M t.cap
+'Prepared110.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.one_promotion {p q n : Nat} (h : Prepared p n) (hq : 3 ≤ q) (le : p ≤ q + 1) :
+  Prepared (p + q + 1) (n + Erdos151.RamseyRelative.Gap.M q + p + 6)
+'Prepared110.one_promotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.two_promotions {p q : Nat} (hp : 3 ≤ p) (le : p ≤ q) :
+  Prepared (p + q + 2) (Erdos151.RamseyRelative.Gap.M p + Erdos151.RamseyRelative.Gap.M q + p + 11)
+'Prepared110.two_promotions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.coupled_gain {p q : Nat} (hp : 3 ≤ p) (le : p ≤ q) :
+  Erdos151.RamseyRelative.Gap.M p + Erdos151.RamseyRelative.Gap.M q + p + 11 ≤ Erdos151.RamseyRelative.Gap.M (p + q + 2)
+'Prepared110.coupled_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.four_equal {p : Nat} (hp : 3 ≤ p) : Prepared (4 * p) (4 * Erdos151.RamseyRelative.Gap.M p + 4 * p + 4)
+'Prepared110.four_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.strict_prepared {p n : Nat} (h : Prepared p n)
+  (tight :
+    Erdos151.RamseyRelative.Gap.M (2 * p) ≤ 2 * Erdos151.RamseyRelative.Gap.M p + p + 1 ∨
+      3 ≤ p ∧ Erdos151.RamseyRelative.Gap.M (2 * p + 1) ≤ 2 * Erdos151.RamseyRelative.Gap.M p + p + 5) :
+  n + 1 ≤ Erdos151.RamseyRelative.Gap.M p
+'Prepared110.strict_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.strict_split {p q : Nat} (hp : 1 ≤ p) (le : p ≤ q) (hq : 3 ≤ q)
+  (tight : Erdos151.RamseyRelative.Gap.M (2 * (p + q)) ≤ 2 * Erdos151.RamseyRelative.Gap.M (p + q) + (p + q) + 1) :
+  Erdos151.RamseyRelative.Gap.M p + Erdos151.RamseyRelative.Gap.M q + p + 2 ≤ Erdos151.RamseyRelative.Gap.M (p + q)
+'Prepared110.strict_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.strict_tree (t : Forest86.Tree) (h : t.valid) (node : t.tag = 1)
+  (tight :
+    Erdos151.RamseyRelative.Gap.M (2 * t.cap) ≤ 2 * Erdos151.RamseyRelative.Gap.M t.cap + t.cap + 1 ∨
+      Erdos151.RamseyRelative.Gap.M (2 * t.cap + 1) ≤ 2 * Erdos151.RamseyRelative.Gap.M t.cap + t.cap + 5) :
+  Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + t.extra + 1 ≤ Erdos151.RamseyRelative.Gap.M t.cap
+'Prepared110.strict_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.contacts (t : Forest86.Tree) (ht : t.valid) (h pieces x rest : Nat)
+  (failure : Erdos151.RamseyRelative.Gap.M (t.cap + h) < pieces + x + rest)
+  (small : rest ≤ Erdos151.RamseyRelative.Gap.M h) :
+  (Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + t.extra + 1 + if h = 0 then 0 else min t.cap h + 1) ≤ pieces + x
+'Prepared110.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_contacts (t : Forest86.Tree) (ht : t.valid) (node : t.tag = 1) {h pieces x rest m : Nat}
+  (failure : Erdos151.RamseyRelative.Gap.M (t.cap + h) < pieces + x + rest) (available : Prepared h m)
+  (small : rest ≤ m) : Forest86.Tree.raw Erdos151.RamseyRelative.Gap.M t + t.extra + 1 + (min t.cap h + 2) ≤ pieces + x
+'Prepared110.prepared_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prepared110.prepared_iff (q : Nat) : (∃ n, Prepared q n) ↔ 4 ≤ q
+'Prepared110.prepared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS individual kernel replay of 57 modules
+replaying All110 with --fresh
+PASS fresh replay including imports
