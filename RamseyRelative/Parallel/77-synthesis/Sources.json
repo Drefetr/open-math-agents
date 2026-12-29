@@ -1,0 +1,377 @@
+{
+  "repo": "Drefetr/open-math-agents",
+  "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+  "branches": [
+    {
+      "ref": "research/rr-61-critical",
+      "sha": "65c7c0d59dff685cf7f57bc167385a6d3b358608",
+      "commits": 5,
+      "history": [
+        "e8ec96e1fb35b5022ce1c2c6aa481aae5a937c4a",
+        "8d613d354ed7f9800202794e1a9649ebba30e005",
+        "b69966374b88bf9030e3308c2bf43c09abb5e397",
+        "037b4fb1ca9bd8295b458eec1f8be99c0926a5e6",
+        "65c7c0d59dff685cf7f57bc167385a6d3b358608"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/61-critical/Double.md": "9dbacc03ff94360b50309ba6f189b88609bc937e",
+        "RamseyRelative/Parallel/61-critical/Obstruction.md": "7b5dcca8e2a9c688b9c5b8da9b056597ae031777",
+        "RamseyRelative/Parallel/61-critical/README.md": "155b89b4ab2261343eed12a9db0565ea005f54f9",
+        "RamseyRelative/Parallel/61-critical/Rank.md": "392d5441582cf59b8f2c619dc25181e357dfd631",
+        "RamseyRelative/Parallel/61-critical/check.mjs": "78a47602e10ac2b48d9b003a5d1a6aa96b95489d"
+      }
+    },
+    {
+      "ref": "research/rr-62-component",
+      "sha": "ceac67b2c8108d0a61ed51ccf066d4833bc597e2",
+      "commits": 1,
+      "history": [
+        "ceac67b2c8108d0a61ed51ccf066d4833bc597e2"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/62-component/Local.md": "95e229c49791b751072033c12eba8b89f064ad9c",
+        "RamseyRelative/Parallel/62-component/Obstruction.md": "a10709dc1a501fd1de72e5259d7d18e77fb4a2e2",
+        "RamseyRelative/Parallel/62-component/README.md": "9b928af2a99a7bfa8a5dd8ef910ee9b88561cf3e",
+        "RamseyRelative/Parallel/62-component/check.js": "7b432312413e6af2ed0507e88f86ed7b1b266e94"
+      }
+    },
+    {
+      "ref": "research/rr-63-cuts",
+      "sha": "d14140d844702593c9aad92b248ca8e4cbdc2b38",
+      "commits": 1,
+      "history": [
+        "d14140d844702593c9aad92b248ca8e4cbdc2b38"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/63-cuts/Cuts.md": "015aa0f2392467797e7a8ccc7cb895d56b74223e",
+        "RamseyRelative/Parallel/63-cuts/README.md": "2ab5e04a2f87de010915a41cb486a90c2a5509ff",
+        "RamseyRelative/Parallel/63-cuts/Tops.md": "ff4a7aa8dcc08c71c688e5c9476cee83c41baf1c"
+      }
+    },
+    {
+      "ref": "research/rr-64-thick",
+      "sha": "3d6e18b84202267b304026bfaca1abf3fc0c70d7",
+      "commits": 1,
+      "history": [
+        "3d6e18b84202267b304026bfaca1abf3fc0c70d7"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/64-thick/Controls.md": "10c2e22ec0ea19a880abb76984206d0b01910657",
+        "RamseyRelative/Parallel/64-thick/Degrees.md": "530f1c600ca5aed36b1dd6f0bb9aa4254023fc97",
+        "RamseyRelative/Parallel/64-thick/Pair.md": "a4bf28b6453551f16fb84aae8e1a7ed572041ef9",
+        "RamseyRelative/Parallel/64-thick/README.md": "ba805c617bf079ff41cda166b4c7b24c5bd31f33",
+        "RamseyRelative/Parallel/64-thick/Surplus.md": "27a7b32426965648e9e1fb852adbc60a36adc1c4",
+        "RamseyRelative/Parallel/64-thick/Wheel.md": "1f63c22b280d5f4e741afb1232f22d4c9c0e73a8",
+        "RamseyRelative/Parallel/64-thick/check.mjs": "9d3ee2c575f21cc0fe48c8693a1b8f7570927d25"
+      }
+    },
+    {
+      "ref": "research/rr-65-six",
+      "sha": "47b01e6018049cb6ee91ef9fcd12f11a4a6ed8eb",
+      "commits": 1,
+      "history": [
+        "47b01e6018049cb6ee91ef9fcd12f11a4a6ed8eb"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/65-six/README.md": "cbd6026aeeb87d394b9a9fd51079566d96484198",
+        "RamseyRelative/Parallel/65-six/check.js": "adfd06053d4ff281204e299a41516ee0733cb0ac"
+      }
+    },
+    {
+      "ref": "research/rr-66-weak",
+      "sha": "2b26c97394176943d1d152a1b9890956731a4cfe",
+      "commits": 1,
+      "history": [
+        "2b26c97394176943d1d152a1b9890956731a4cfe"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/66-weak/README.md": "908db6e1df116694ad88d53d0cb7f8514301904f"
+      }
+    },
+    {
+      "ref": "research/rr-67-crossing",
+      "sha": "2c9e63f1979cc5317f9d9a917907874be4f71158",
+      "commits": 1,
+      "history": [
+        "2c9e63f1979cc5317f9d9a917907874be4f71158"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/67-crossing/README.md": "a9c25ace4f9b7bab6476c67811460960c946b39c",
+        "RamseyRelative/Parallel/67-crossing/check_sites.js": "8aca5ef33e40eb5bcfe18b81e3b0538ab0b79198"
+      }
+    },
+    {
+      "ref": "research/rr-68-thirteen",
+      "sha": "de8c1005d2c2ef5a15981fbef4e486c56ff72199",
+      "commits": 2,
+      "history": [
+        "f0ba6b2965d2e38f6650a7f7b04accb4e4470513",
+        "de8c1005d2c2ef5a15981fbef4e486c56ff72199"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/68-thirteen/Audit68.lean": "9026a810afd4154c5b2f47d4c8507d2096c58504",
+        "RamseyRelative/Parallel/68-thirteen/Fifteen.lean": "a95d93d5d04e0069af398a6fb5b5987a2bf24a02",
+        "RamseyRelative/Parallel/68-thirteen/Handoff.json": "bb67369c47abfc7242ac8c56f9e183a673fdd207",
+        "RamseyRelative/Parallel/68-thirteen/Inputs.sha256": "f3947ad0c37a329880ac469f9c345e3e677729b7",
+        "RamseyRelative/Parallel/68-thirteen/README.md": "e71aa9b7a628afa99ec04863329d1071f68f0c42",
+        "RamseyRelative/Parallel/68-thirteen/Replay.txt": "627107a93c3416dbaeec577a8a7038527285cacf",
+        "RamseyRelative/Parallel/68-thirteen/Thirteen.lean": "5891cca7c5dfc07ad73bac0372b4a3cbd45a0195",
+        "RamseyRelative/Parallel/68-thirteen/check.cjs": "8f80fcb4b31cc65a96569a2093ae4bb025ca18e7",
+        "RamseyRelative/Parallel/68-thirteen/replay.sh": "cd29b8384202a7174c2626852ae905412a422b12"
+      }
+    },
+    {
+      "ref": "research/rr-69-return",
+      "sha": "e4864bf5430e5c46b351187b459ea82e0151e535",
+      "commits": 2,
+      "history": [
+        "10063f3e8608b161f5bf75ca24eaad2011ea2245",
+        "e4864bf5430e5c46b351187b459ea82e0151e535"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/69-return/Audit69.lean": "f2585b2f8d254ed68970a498d88be7252d93bc52",
+        "RamseyRelative/Parallel/69-return/Inputs.sha256": "490ffdce8a3afd249d489f464e3a4afe47c8d3a7",
+        "RamseyRelative/Parallel/69-return/README.md": "74f9cd88c180dc1f6a30b5e1be1c2d30eb0a5f75",
+        "RamseyRelative/Parallel/69-return/Replay.txt": "188613bfc8581c4dffc0f808270f539faae3ccce",
+        "RamseyRelative/Parallel/69-return/ReturnThree.lean": "a733f92621ad442693122a93ccedc6a584d459e5",
+        "RamseyRelative/Parallel/69-return/TripleBudget.lean": "0772d6441ca52210fab59bd869d64be7a4e53f54",
+        "RamseyRelative/Parallel/69-return/check.cjs": "ae15098ccadd8fe5121a9da70455bb426ca0b1fe",
+        "RamseyRelative/Parallel/69-return/replay.sh": "bd240dc91ac31b0037adb8f5aec16151a3a07c63"
+      }
+    },
+    {
+      "ref": "research/rr-70-partite",
+      "sha": "b04a3f7678a0f04d8a0deef312ff1a55879a50b0",
+      "commits": 2,
+      "history": [
+        "6250e67120049b7313ed64edfd221a4fb73d180b",
+        "b04a3f7678a0f04d8a0deef312ff1a55879a50b0"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/70-partite/Audit70.lean": "e46218d84e2c5bf1968608238274a32d61730852",
+        "RamseyRelative/Parallel/70-partite/Partite70.lean": "baec3ae6f7be75f3a88f31a502e9babd360f2c54",
+        "RamseyRelative/Parallel/70-partite/README.md": "568d933fa65c5f697986de67329fd67351617a0a",
+        "RamseyRelative/Parallel/70-partite/Replay.txt": "d5cb7ce69636340010c60cecfd99097db6d4f98d",
+        "RamseyRelative/Parallel/70-partite/replay.sh": "6e44249548c94d55f0db1c92c503a1d05f710405"
+      }
+    },
+    {
+      "ref": "research/rr-71-negative",
+      "sha": "dea2121b639888f30cbae02ed45b818fbb115cef",
+      "commits": 5,
+      "history": [
+        "49b208726eb91ff66de7c16195fd9685207c13e0",
+        "60eb1d0e0464b3f8a318a0646bf192a81b437d6a",
+        "77ef848c48a2c416a137ffee933a7937e4babb90",
+        "f6316f0b246e745db4b81f779dd14e3d88fc055f",
+        "dea2121b639888f30cbae02ed45b818fbb115cef"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/71-negative/Audit71.lean": "a5a9f5213ee038dde347f8eac0631e04e088e9ae",
+        "RamseyRelative/Parallel/71-negative/AuditPattern71.lean": "e1d60eac746741a936a7714a1a846dd80a00ef18",
+        "RamseyRelative/Parallel/71-negative/AuditSeparated71.lean": "a7601e90518058735606456869f9baeaadcca68b",
+        "RamseyRelative/Parallel/71-negative/Negative71.lean": "894bd3e641465a75a110c34871d3a7e9386415a1",
+        "RamseyRelative/Parallel/71-negative/NegativeContract71.lean": "e2f5c10c5e2cc39e29fe193cab7926bf733ed9af",
+        "RamseyRelative/Parallel/71-negative/Pattern.md": "853db29d4340240cf23e2347415bdc6784787c52",
+        "RamseyRelative/Parallel/71-negative/Pattern71.lean": "3592174e61a6d33767d9aec1a1ded627be365f65",
+        "RamseyRelative/Parallel/71-negative/PatternReplay.txt": "ad4b944094e0feb314d995d3cd7818f20226e1b7",
+        "RamseyRelative/Parallel/71-negative/README.md": "dbdbbacdde2c5a0eb09d7cc393d2ee8c68770494",
+        "RamseyRelative/Parallel/71-negative/Replay.txt": "7d4ea4574395ce8247aed982367432858bc616de",
+        "RamseyRelative/Parallel/71-negative/Separated.md": "7d32f82400becb67110c0651775994bfa001a81b",
+        "RamseyRelative/Parallel/71-negative/Separated71.lean": "e8fca241d08c0f81a1d4f6e5d78529e7518ad4b9",
+        "RamseyRelative/Parallel/71-negative/SeparatedReplay.txt": "cfec7dc124848434ca94a962ed1f0f7f1a4bec1f",
+        "RamseyRelative/Parallel/71-negative/replay-pattern.sh": "99fd4da6bcb53b24429e7f3ce23fc50e0e014644",
+        "RamseyRelative/Parallel/71-negative/replay-separated.sh": "7ae207dbf05d8482089d5023b5030024006a298a",
+        "RamseyRelative/Parallel/71-negative/replay.sh": "2978d341f05a3859f39b5b1d8c70112949877ea8"
+      }
+    },
+    {
+      "ref": "research/rr-72-core",
+      "sha": "2933f7856173d6a76df58a68269241bb071b285a",
+      "commits": 2,
+      "history": [
+        "443761377a77f9f7e604d3e474b506a41a76d6e2",
+        "2933f7856173d6a76df58a68269241bb071b285a"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/72-core/Audit72.lean": "7b136eff1883f3c7edb2d2129beef4037ed1ebd5",
+        "RamseyRelative/Parallel/72-core/Chain72.lean": "5813ddfa4fdf5f55012d4a90e6c199a0c5b062ce",
+        "RamseyRelative/Parallel/72-core/Core72.lean": "149dbd3bd642e588ed39b089417ec585d6c6364b",
+        "RamseyRelative/Parallel/72-core/Glue72.lean": "e2bb4a4c80930bff4fd646bbe309720615312d53",
+        "RamseyRelative/Parallel/72-core/README.md": "2345ff998204609fa380135d1380c4b64abdd101",
+        "RamseyRelative/Parallel/72-core/Replay.txt": "2153bb266b29ee9f232e4e9782e5de8839e345f7",
+        "RamseyRelative/Parallel/72-core/Rim72.lean": "e1b3f0d02629e36b8ead22788c6f5e582634e1ac",
+        "RamseyRelative/Parallel/72-core/Thin72.lean": "22a586e9ed26715168ed5ac9ce259701bedb5930",
+        "RamseyRelative/Parallel/72-core/Transport72.lean": "772a83c8941f6caad66f98b6c1a2e99e8ac1833e",
+        "RamseyRelative/Parallel/72-core/replay.sh": "dcdd994a9c5799f3c9f9f4738b2a8f27914c1e34"
+      }
+    },
+    {
+      "ref": "research/rr-73-leaves",
+      "sha": "4eb1c3ea72ed252de9eacb50c685e9b35690e78e",
+      "commits": 2,
+      "history": [
+        "c0a9e38454e3d580b2f6430feb1f3be2f78ff30f",
+        "4eb1c3ea72ed252de9eacb50c685e9b35690e78e"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/73-leaves/Audit73.lean": "3e92610d2079cdab83c9c6101b770fd9f73a1f7f",
+        "RamseyRelative/Parallel/73-leaves/Leaves73.lean": "169cf054b1d98a505ebf9501210f99f715f0e3aa",
+        "RamseyRelative/Parallel/73-leaves/Pins.json": "a7ef252a45fa8c5dd9c6115830f97f0e8fd55040",
+        "RamseyRelative/Parallel/73-leaves/README.md": "e7baaa2ea83fb6ee1aee136fef5a3665308f8594",
+        "RamseyRelative/Parallel/73-leaves/Replay.txt": "3346c5d013251eec7f6b4290b9a3cf95529f1dd7",
+        "RamseyRelative/Parallel/73-leaves/replay.sh": "a368629c33d7e25d0d199e6bf80b0e4b4e955321"
+      }
+    },
+    {
+      "ref": "research/rr-74-switches",
+      "sha": "651459e1ab27085224365aad8a75aec784e5060b",
+      "commits": 2,
+      "history": [
+        "6eb63f94daef43aeeb1c484201b53b30f102edc8",
+        "651459e1ab27085224365aad8a75aec784e5060b"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/74-switches/Audit74.lean": "44a66effc016bcfed69358ce6c86034bbf4dcd07",
+        "RamseyRelative/Parallel/74-switches/Integration.md": "3967fc9e0c100b08d9db7f7617f2c57cbfefc711",
+        "RamseyRelative/Parallel/74-switches/Integration.txt": "668aafe5b0a88c133823e7d602b29727ac6efcab",
+        "RamseyRelative/Parallel/74-switches/LayerKit74.lean": "ae6c731a78e8f86348d23bbafd8070ff5dc37454",
+        "RamseyRelative/Parallel/74-switches/Pins.json": "758ce7021c4181eba0295f7f7af532d189e7d1b2",
+        "RamseyRelative/Parallel/74-switches/README.md": "99ae03fbf3deac23e46a85d3a39c9787b3c499df",
+        "RamseyRelative/Parallel/74-switches/Replay.txt": "614cd24ce8af9f282b61e4718c8cd22e9208d8d8",
+        "RamseyRelative/Parallel/74-switches/SwitchBare74.lean": "a61c25d84ed402fb5e29408f971d0aaa74a28ac0",
+        "RamseyRelative/Parallel/74-switches/SwitchBase74.lean": "996904f25c47d179ca238ce5160d56324eca1449",
+        "RamseyRelative/Parallel/74-switches/SwitchCap74.lean": "7b2a28d11902bbf9c0173676659ed6937ee245a0",
+        "RamseyRelative/Parallel/74-switches/SwitchContract74.lean": "21df0512e616182f5b67732398a367eabaaa4a6c",
+        "RamseyRelative/Parallel/74-switches/SwitchCovers74.lean": "2672a07e69d95ee6fc4db8e12a35fe00e62683d3",
+        "RamseyRelative/Parallel/74-switches/SwitchInput74.lean": "d4ffd2b5a3d8c7c937a7258e31a569f2d4b68460",
+        "RamseyRelative/Parallel/74-switches/SwitchMap74.lean": "907b9fa45b66b43689332febbf10c323fad11cfb",
+        "RamseyRelative/Parallel/74-switches/SwitchSelector74.lean": "c40aefbbe7cab9f6f5503d7329d200a623df64a4",
+        "RamseyRelative/Parallel/74-switches/Switches74.lean": "80962b92c87298f0a221692fd2847cde4030b3fc",
+        "RamseyRelative/Parallel/74-switches/replay.sh": "d1bc6f39e407fbe62f18a076f76499db8cd52e9d"
+      }
+    },
+    {
+      "ref": "research/rr-75-outer",
+      "sha": "9819aeb684f1712cbd25679cb5afa51378b76978",
+      "commits": 3,
+      "history": [
+        "5a597252853d8df757cce217f35b006fcef759de",
+        "720308a38a926441cb9fcb2eb705820dd42116a5",
+        "9819aeb684f1712cbd25679cb5afa51378b76978"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/75-outer/Audit75.lean": "8bb1f0190d27ebf199c1e4a259d73b7c71bff25a",
+        "RamseyRelative/Parallel/75-outer/Outer75.lean": "3f95b8ebfeefd1f987a7ca3eb045c82e371d3d82",
+        "RamseyRelative/Parallel/75-outer/OuterCapMap75.lean": "db5687062cfdcfacf131e822829a34d719a6a0a5",
+        "RamseyRelative/Parallel/75-outer/OuterCopies75.lean": "3964ded477cbcc0521e954b20c264601dfcf8107",
+        "RamseyRelative/Parallel/75-outer/OuterGraph75.lean": "4e3645a71079ed4dbc1f083ede54c76d7a13e6d5",
+        "RamseyRelative/Parallel/75-outer/OuterLayout75.lean": "d8028e053f95b6afdea8e79c88b1c794cefe8b28",
+        "RamseyRelative/Parallel/75-outer/OuterMarkers75.lean": "5e1f91dc6ed39bc6a729518a6d9a83e3ee2333df",
+        "RamseyRelative/Parallel/75-outer/OuterRaw75.lean": "8a581f444f9e04608ed60333bc3e10025ad6245b",
+        "RamseyRelative/Parallel/75-outer/OuterSelector75.lean": "03c882922094b2eadc5987a173170aa2d8bc7637",
+        "RamseyRelative/Parallel/75-outer/OuterSignals75.lean": "9cb3445752a74010d490042d9cdaa02c55af47ff",
+        "RamseyRelative/Parallel/75-outer/Pins.json": "f5dda67c284cf5cdf2c54117f972f993255fa7a6",
+        "RamseyRelative/Parallel/75-outer/README.md": "f3a593e3a4f58002b7b9c12e5640839b5b12ed70",
+        "RamseyRelative/Parallel/75-outer/Realise75.lean": "b343bd3fa58439b377af0f1f8329435b44d64dc8",
+        "RamseyRelative/Parallel/75-outer/Replay.txt": "ac08083613b2b39c5bacd82fc2dd8ed3cf130e66",
+        "RamseyRelative/Parallel/75-outer/replay.sh": "ecec13790af6e6e93b6876b3f169cbc6d45d6973"
+      }
+    },
+    {
+      "ref": "research/rr-76-assembly",
+      "sha": "a21a487c56bf9e6e51dea5f64d61adc76ed36759",
+      "commits": 7,
+      "history": [
+        "44291322ce6f39f10d31a222cea50eaa291fb119",
+        "c35eda612a1acef1d472f8ab45da75b3739ac8c3",
+        "d5d707508a4b63e21c0ccd3d10a39c6b01181456",
+        "2b65cb1c1826e5422142be9068dd54876793a076",
+        "d4582eba2aaae353fcff23e98e5ba1938dbcc4da",
+        "03278d8320e9a594c3809f4bd13343d78ec2f500",
+        "a21a487c56bf9e6e51dea5f64d61adc76ed36759"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/76-assembly/Assembly76.lean": "958a2111afc8ee5b2e916db101b07543095adf67",
+        "RamseyRelative/Parallel/76-assembly/Audit76.lean": "b5b5808afb4cc42ae58d9f4f7c28f8c9b99a3d1a",
+        "RamseyRelative/Parallel/76-assembly/AuditContracts76.lean": "92aadbc883caa0aba0d4fca157071cdee8d06f9d",
+        "RamseyRelative/Parallel/76-assembly/Interfaces.md": "e55500e491eb021cb46824a3bbfeccc3ea7871ed",
+        "RamseyRelative/Parallel/76-assembly/Pins.json": "21324acd60b5f9655b3a56c59b6006bee26714af",
+        "RamseyRelative/Parallel/76-assembly/R6Contracts.lean": "9377d3c84fa5514b4f4f2e413af5a064f5312b46",
+        "RamseyRelative/Parallel/76-assembly/README.md": "b3964559acef705585653161abb0d6e44379c7bd",
+        "RamseyRelative/Parallel/76-assembly/Replay.txt": "a98b1ddd7b583e4a3cb7638e8a0f171adfecc837",
+        "RamseyRelative/Parallel/76-assembly/Transport76.lean": "366524cc2cd5431b8b02f7d31b1d908ce2543dc8",
+        "RamseyRelative/Parallel/76-assembly/replay.py": "c5a04e901eb5fc395f3c50d378ef32f1aa1ec791"
+      }
+    }
+  ],
+  "supplement": {
+    "base": "ef91ca1297a9101534ebece183f110f9645d2282",
+    "replaces": "3128f82d9571637ff46daeb236dbcf63f2dfa157",
+    "branch": {
+      "ref": "research/rr-58-audit",
+      "sha": "d387151802181d2f64e2ba4bb207ea3619ef379e",
+      "commits": 2,
+      "history": [
+        "3128f82d9571637ff46daeb236dbcf63f2dfa157",
+        "d387151802181d2f64e2ba4bb207ea3619ef379e"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/58-audit/13.json": "30801b368fe7280afe1310554760ac52883a8740",
+        "RamseyRelative/Parallel/58-audit/35.json": "70da0a8e936e2c64551fb8073a657592b595a51e",
+        "RamseyRelative/Parallel/58-audit/ActualPrice.lean": "df9a864527cb56cd8983db5edb9858ecf31bc412",
+        "RamseyRelative/Parallel/58-audit/Audit58.lean": "77bc094488227d14677cfc9ee0425cd542a15169",
+        "RamseyRelative/Parallel/58-audit/BareModel.lean": "224332faeb4cbdb3082a02a6c92543b714bcb6be",
+        "RamseyRelative/Parallel/58-audit/CubeBase.lean": "554cafd5b7cbd9626354be6824019e55d1781e16",
+        "RamseyRelative/Parallel/58-audit/CubeConnect.lean": "792199f2cb057e7c74e325d2e248d3ee02e884bf",
+        "RamseyRelative/Parallel/58-audit/CubeDesign.lean": "8816b3365bd2fb2252654a74f0fc3828ca4d0ada",
+        "RamseyRelative/Parallel/58-audit/CubeDiameter.lean": "18411d112602a9d2c512b01ab579281a67845bdd",
+        "RamseyRelative/Parallel/58-audit/CubeDiameterUnion.lean": "802dda9738dee6e86a511b1708f6695fbc7a5bf6",
+        "RamseyRelative/Parallel/58-audit/CubeGeometry.lean": "39a235cc8e307e34e449f1483b84c86d19c2c1da",
+        "RamseyRelative/Parallel/58-audit/CubeHomes.lean": "314006d69afc8d6515a6361eb088058223583978",
+        "RamseyRelative/Parallel/58-audit/CubeMajority.lean": "53d79fcd689c62bcd11478b3ac1b37b09c92eb84",
+        "RamseyRelative/Parallel/58-audit/CubeSupport.lean": "ba500adc4582c08f4c3a81ba896db52b1585619a",
+        "RamseyRelative/Parallel/58-audit/ExtensionGraph.lean": "6df60d53bd6738bcdcb4868ea34227fe56cae6bb",
+        "RamseyRelative/Parallel/58-audit/Finite.md": "7b408bb8c82aaeb2715811153091d829f1a304a8",
+        "RamseyRelative/Parallel/58-audit/GroupBase.lean": "c34737da0e08cd81c94d85c7ef655539c06ef5c5",
+        "RamseyRelative/Parallel/58-audit/GroupChoice.lean": "028fbe034868d719def71c03dd0c2c965e9524ed",
+        "RamseyRelative/Parallel/58-audit/GroupDamage.lean": "cedc291e04973dcc97e5a257ed6ff029ca40bf3e",
+        "RamseyRelative/Parallel/58-audit/GroupLower.lean": "7722cd7301d7821364f62be1952852bb6b4662b9",
+        "RamseyRelative/Parallel/58-audit/GroupPair.lean": "e31e1deb1e3b3316a0a1a93d02ca7a2d1964976d",
+        "RamseyRelative/Parallel/58-audit/GroupProfile.lean": "d5f59162dcc1cdb92d0f9cb3d848e909351a0913",
+        "RamseyRelative/Parallel/58-audit/HostCap.lean": "5af7d6feb471a736e985aedb3fc3ee71d083e48f",
+        "RamseyRelative/Parallel/58-audit/HostData.lean": "3933c6eab308bf7733d5666ef5763c96567bef95",
+        "RamseyRelative/Parallel/58-audit/HostPrice.lean": "1ada0cf6e5feecb269c1d783232e9fc9764e4d9f",
+        "RamseyRelative/Parallel/58-audit/LayerResponse.lean": "8d47390386ad23d5d26821a18bada505bdb8aa33",
+        "RamseyRelative/Parallel/58-audit/Lean.md": "00c4a3f3c884f80cf5c1642aa1e5c0ab5b79b6e1",
+        "RamseyRelative/Parallel/58-audit/Lean.txt": "e71016cb8b05b38f27bc88712cc356deef75cc87",
+        "RamseyRelative/Parallel/58-audit/OuterBase.lean": "c8efd75550956c1e24059b1c67b91f5394d01aa2",
+        "RamseyRelative/Parallel/58-audit/OuterCap.lean": "67f2299f286590daecf1732f39e78b272358a429",
+        "RamseyRelative/Parallel/58-audit/Pentagons.lean": "446f81b4d76d19ef6a075ccaca754d6ef4f45c2f",
+        "RamseyRelative/Parallel/58-audit/PriceIndex.lean": "9664fd7c29b63ca2f30c286eb479f07bc7ccdc2f",
+        "RamseyRelative/Parallel/58-audit/README.md": "da18a0c1c0645a856fea7ac230c54bb38abe6098",
+        "RamseyRelative/Parallel/58-audit/Replay.txt": "296737fc5951f195ec36864cf4d53affed2e2f38",
+        "RamseyRelative/Parallel/58-audit/RootWalk.lean": "f922e2a9d946d311e73dcd5ad34f44c407024801",
+        "RamseyRelative/Parallel/58-audit/SelectorData.lean": "b604c66690a03b455dc380ef8a82ecf93a5b839f",
+        "RamseyRelative/Parallel/58-audit/SenderCentre.lean": "5c2df97e6a330efb5d31ddba819fed9aed9d8c16",
+        "RamseyRelative/Parallel/58-audit/SidePrice.lean": "e65f265e133b579dce2be0bfd9cec08b8251bf58",
+        "RamseyRelative/Parallel/58-audit/SignalLinks.lean": "4f599162ff8d1a82f65bf9aff7b08f5cb5c8225d",
+        "RamseyRelative/Parallel/58-audit/Signing.lean": "47eecdd6d0f20cdc0baa28f0f05026b22adaf7bd",
+        "RamseyRelative/Parallel/58-audit/StarGraph.lean": "4c9eacfb1e9ffa4a4db2369168dc9fdc0bb9cf9c",
+        "RamseyRelative/Parallel/58-audit/StarTrace.lean": "450114bfe3da1bf0d61bd21dcaf51e622fccc050",
+        "RamseyRelative/Parallel/58-audit/Transfer.md": "fe3a16f59b904b973a0cf5c4c31d265b68c8caaa",
+        "RamseyRelative/Parallel/58-audit/andrasfai0.json": "19d0c1006889f9e5f23ffb8d679c8306290b7517",
+        "RamseyRelative/Parallel/58-audit/andrasfai1.json": "6ee3926d5e383e0b7a4758c8f40ce06dad657a65",
+        "RamseyRelative/Parallel/58-audit/andrasfai2.json": "e1319b6f1d38f14ca2694059e7848477a3940397",
+        "RamseyRelative/Parallel/58-audit/bipartite.json": "87a6fb0d8381f1262106a53818483910ac5b0192",
+        "RamseyRelative/Parallel/58-audit/cheap.json": "21db3206f9b15b914be9ffb258ba059890c677e9",
+        "RamseyRelative/Parallel/58-audit/check-lean.sh": "f76609cc0e796ef8f53476b765f57b14df9c5128",
+        "RamseyRelative/Parallel/58-audit/controls.py": "c0a907135a0d97c411c57743ab445f74d6fa48fa",
+        "RamseyRelative/Parallel/58-audit/examples.py": "934860f1902efa51888baed5e4e7741c63c69a19",
+        "RamseyRelative/Parallel/58-audit/permuted.json": "4c489fc110f2dab4413ea911b9266406f93c93d4",
+        "RamseyRelative/Parallel/58-audit/replay.sh": "4ac86dab9ee0e18ff6250bf99461256a01bd78eb",
+        "RamseyRelative/Parallel/58-audit/verify.py": "b4dd70ddb5a5b75247c889d70ca84af8b16a50c4"
+      }
+    }
+  }
+}

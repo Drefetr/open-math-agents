@@ -1,0 +1,127 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Joint imports Audit77
+CubeBase 0
+CubeMajority 0
+PriceIndex 0
+CubeConnect 0
+CubeDiameterUnion 0
+CubeGeometry 0
+GroupBase 0
+CubeDiameter 0
+CubeHomes 0
+ExtensionGraph 0
+GroupDamage 0
+LayerResponse 0
+RootWalk 0
+CubeDesign 0
+GroupProfile 0
+Pentagons 0
+SelectorData 0
+SenderCentre 0
+GroupLower 0
+OuterBase 0
+CubeSupport 0
+GroupPair 0
+OuterCap 0
+BareModel 0
+GroupChoice 0
+HostCap 0
+Signing 0
+StarGraph 0
+SignalLinks 0
+StarTrace 0
+HostData 0
+SidePrice 0
+ActualPrice 0
+Partite70 0
+Audit70 2
+HostPrice 0
+Negative71 0
+Audit58 28
+Glue72 0
+Leaves73 0
+OuterCapMap75 0
+OuterMarkers75 0
+OuterSelector75 0
+OuterSignals75 0
+R6Contracts 0
+Rim72 0
+Thin72 0
+Transport72 0
+Audit73 56
+AuditContracts76 12
+Chain72 0
+LayerKit74 0
+NegativeContract71 0
+OuterLayout75 0
+SwitchInput74 0
+SwitchMap74 0
+Transport76 0
+Audit71 6
+Core72 0
+OuterGraph75 0
+SwitchBase74 0
+SwitchContract74 0
+Audit72 100
+OuterRaw75 0
+Separated71 0
+SwitchBare74 0
+SwitchCap74 0
+SwitchCovers74 0
+AuditSeparated71 14
+OuterCopies75 0
+Pattern71 0
+SwitchSelector74 0
+AuditPattern71 8
+Outer75 0
+Switches74 0
+Assembly76 0
+Audit74 58
+Realise75 0
+Audit75 53
+Audit76 43
+PatternHost77 0
+Price58.R6.Plant77.four {h : ℕ} {W : Type} [Fintype W] (C : Price58.R6.Contracts.CoreKit h) (H : Price58.Graph W)
+  (k : Price58.Walk.FourFreeOn H Finset.univ) : Price58.Walk.FourFreeOn (Price58.R6.Plant77.graph C H) Finset.univ
+'Price58.R6.Plant77.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Plant77.kit {h : ℕ} {W : Type} [Fintype W] [DecidableEq W] (C : Price58.R6.Contracts.CoreKit h)
+  (H : Price58.Graph W) (k : Price58.Walk.FourFreeOn H Finset.univ) (t : Price58.R6.Paint72 H) :
+  Price58.R6.Contracts.CoreKit h
+'Price58.R6.Plant77.kit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Plant77.attach {h : ℕ} {W : Type} [Fintype W] [DecidableEq W] (C : Price58.R6.Contracts.CoreKit h)
+  (H : Price58.Graph W) (k : Price58.Walk.FourFreeOn H Finset.univ) (t : Price58.R6.Paint72 H) (pos : 0 < h) {V : Type}
+  [Fintype V] [DecidableEq V] (D : Price58.Design V h) (rank : Price58.Ranked D) :
+  ∃ m₀,
+    ∀ m ≥ m₀,
+      ∃ U x x_1 G e,
+        Price58.Walk.Target G (D.S.card * m) h D.S.card ∧
+          (∀ (x y : W), G.oldPart.adj (e x) (e y) ↔ H.adj x y) ∧
+            ∀ (z : Price58.R6.Paint72 H), ∃ s, ∀ (x y : W), s.c (e x) (e y) = z.c x y
+'Price58.R6.Plant77.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Pattern71.common {X : Type} {J : Price58.Graph X} {c : Price58.R6.Paint72 J} (P : Price58.R6.Pattern71 c 4)
+  (x y : X) (a : J.adj x y) : ∃ w, P.H.adj w (P.emb x) ∧ P.H.adj w (P.emb y)
+'Price58.R6.Pattern71.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Price58.R6.Planted : {X : Type} →
+  {J : Price58.Graph X} → {U : Type} → Price58.Graph (U ⊕ Fin 3) → (X ↪ U) → Price58.R6.Paint72 J → Prop :=
+fun {X} {J} {U} G e paint =>
+  (∀ (x y : X), G.oldPart.adj (e x) (e y) ↔ J.adj x y) ∧
+    (∀ (x y : X), J.adj x y → Price58.Walk.Marked G (Sum.inl (e x)) (Sum.inl (e y))) ∧
+      (∀ (s : Price58.Walk.Signing G),
+          ∃ b, ∀ (x y : X), J.adj x y → s.c (e x) (e y) = if b = true then paint.c x y else !paint.c x y) ∧
+        ∀ (b : Bool), ∃ s, ∀ (x y : X), s.c (e x) (e y) = if b = true then paint.c x y else !paint.c x y
+Price58.R6.Planted {X : Type} {J : Price58.Graph X} {U : Type} (G : Price58.Graph (U ⊕ Fin 3)) (e : X ↪ U)
+  (paint : Price58.R6.Paint72 J) : Prop
+'Price58.R6.Planted' does not depend on any axioms
+Price58.R6.patterned_hosts (h : ℕ) (pos : 0 < h) :
+  ∃ r,
+    h < r ∧
+      ∀ {W : Type} [inst : Fintype W] [DecidableEq W] {H : Price58.Graph W},
+        Price58.Walk.FourFreeOn H Finset.univ →
+          ∀ (t : Price58.R6.Paint72 H),
+            ∃ m₀, ∀ m ≥ m₀, ∃ U x x_1 G e, Price58.Walk.Target G (r * m) h r ∧ Price58.R6.Planted G e t
+'Price58.R6.patterned_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit77 6
+PASS 82 sources, 386 axiom reports
+replaying Audit77 with --fresh
+PASS fresh joint kernel replay

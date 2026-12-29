@@ -1,0 +1,305 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+patching file Capacity.lean
+PASS input hashes. Compiling 44 modules
+PASS Candidates
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Rank
+PASS Assembly
+PASS Four
+PASS Maximum
+PASS Transport
+PASS Counting
+PASS Low
+PASS Seed
+PASS Expose
+PASS Gap
+PASS Threshold
+PASS Bridge
+PASS Extremal
+PASS Signed
+PASS Audit59
+PASS Block
+PASS Critical
+PASS Prepare
+PASS Matching
+PASS PortBound
+PASS MergeRows
+PASS Merge
+PASS Balanced
+PASS Budget
+PASS DegreeBound
+PASS AuditMerge
+PASS Translate
+PASS CapCheck
+PASS Circulants
+PASS Strengthened
+PASS FourDegrees
+PASS AuditCredit
+PASS Fifteen
+PASS Thirteen
+PASS ReturnThree
+PASS TripleBudget
+PASS Audit69
+structure Erdos151.RamseyRelative.Gap.RootCover {α : Type} (G H : α → α → Prop) (D F X : α → Prop) : Prop
+number of parameters: 6
+fields:
+  Erdos151.RamseyRelative.Gap.RootCover.inside : Inside X F
+  Erdos151.RamseyRelative.Gap.RootCover.bare : ∀ (r u : α), D r → F u → G r u → ¬Marked G r u → X u
+  Erdos151.RamseyRelative.Gap.RootCover.link : ∀ (r u v : α),
+      D r → F u → F v → G r u → G r v → G u v → ¬H u v → X u ∨ X v
+constructor:
+  Erdos151.RamseyRelative.Gap.RootCover.mk {α : Type} {G H : α → α → Prop} {D F X : α → Prop} (inside : Inside X F)
+    (bare : ∀ (r u : α), D r → F u → G r u → ¬Marked G r u → X u)
+    (link : ∀ (r u v : α), D r → F u → F v → G r u → G r v → G u v → ¬H u v → X u ∨ X v) : RootCover G H D F X
+def Erdos151.RamseyRelative.Gap.tripleBudget : Nat → Nat → Nat :=
+fun C j => max (strongBudget C j) (4 * j + j / 3)
+Erdos151.RamseyRelative.Gap.return_safe {α : Type} {G H : α → α → Prop} {D F X I : α → Prop} (g : Host G)
+  (s : Side G H F) (roots : Independent G D) (cov : RootCover G H D F X) (sub : Inside I fun z => F z ∧ ¬X z)
+  (ind : Independent H I) : Safe G (Components.BothRows D I)
+'Erdos151.RamseyRelative.Gap.return_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_cap {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop} {C : Nat}
+  (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (roots : Independent G D)
+  (sep : Apart D F) (cov : RootCover G H D F X) : Capped H d.card (C - d.card D) fun z => F z ∧ ¬X z
+'Erdos151.RamseyRelative.Gap.return_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_restriction {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (roots : Independent G D)
+  (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) :
+  Realized (C - d.card D) (d.card fun z => F z ∧ ¬X z) ∧
+    d.card allV = d.card D + (d.card X + d.card fun z => F z ∧ ¬X z)
+'Erdos151.RamseyRelative.Gap.return_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_three_bound_of_gap {α : Type} {d : Enumeration α} {G H : α → α → Prop}
+  {D F X : α → Prop} {C : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (g : Host G) (s : Side G H F)
+  (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C) (roots : Independent G D) (size : d.card D = 3)
+  (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) : d.card allV + 10 ≤ M C + d.card X
+'Erdos151.RamseyRelative.Gap.return_three_bound_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_three_of_gap {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (g : Host G) (s : Side G H F)
+  (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C) (roots : Independent G D) (size : d.card D = 3)
+  (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) (cost : d.card X ≤ 10) : Realized C (d.card allV)
+'Erdos151.RamseyRelative.Gap.return_three_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_eleven_of_gap {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (g : Host G) (s : Side G H F)
+  (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C) (roots : Independent G D) (size : d.card D = 3)
+  (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) (cost : d.card X = 11) (order : d.card allV = M C + 1) :
+  M C = M (C - 3) + 13 ∧ (d.card fun z => F z ∧ ¬X z) = M (C - 3)
+'Erdos151.RamseyRelative.Gap.return_eleven_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.iterated_thirteen_of_gap {q : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3))
+  (hq : 3 ≤ q) (j : Nat) : M q + 4 * j + j / 3 ≤ M (q + j)
+'Erdos151.RamseyRelative.Gap.iterated_thirteen_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.two_block_triples {p q : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (hp : 1 ≤ p)
+  (pq : p ≤ q) (hq : 3 ≤ q) (j : Nat) : M p + M q + p + 1 + 4 * j + j / 3 ≤ M (p + q + j)
+'Erdos151.RamseyRelative.Gap.two_block_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.triple_budget_gap {C j : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3))
+  (room : j + 3 ≤ C) : M (C - j) + tripleBudget C j ≤ M C
+'Erdos151.RamseyRelative.Gap.triple_budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.triple_repair {C j n r : Nat} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3))
+  (room : j + 3 ≤ C) (old : Realized (C - j) r) (cost : n ≤ r + tripleBudget C j) : Realized C n
+'Erdos151.RamseyRelative.Gap.triple_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_budget {C : Nat} {α : Type} {d : Enumeration α} {G H : α → α → Prop}
+  {D F X : α → Prop} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (g : Host G) (s : Side G H F)
+  (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (roots : Independent G D) (part : ∀ (z : α), F z ↔ ¬D z)
+  (cov : RootCover G H D F X) (room : d.card D + 3 ≤ C) (cost : d.card D + d.card X ≤ tripleBudget C (d.card D)) :
+  Realized C (d.card allV)
+'Erdos151.RamseyRelative.Gap.return_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.triple_closed {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop} {I : α → Prop}
+  (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (h : Good d C Q) (ext : d.card allV = M C) (ind : Independent Q I)
+  (room : d.card I + 3 ≤ C) : tripleBudget C (d.card I) ≤ d.card (closed Q I)
+'Erdos151.RamseyRelative.Gap.triple_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.closed_three {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop} {I : α → Prop}
+  (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (h : Good d C Q) (ext : d.card allV = M C) (hC : 6 ≤ C)
+  (ind : Independent Q I) (size : d.card I = 3) : 13 ≤ d.card (closed Q I)
+'Erdos151.RamseyRelative.Gap.closed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.degree_sum_three {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (h : Good d C Q) (ext : d.card allV = M C) (hC : 6 ≤ C)
+  (v : Fin 3 → α) (inj : Function.Injective v) (ind : ∀ (i j : Fin 3), ¬Q (v i) (v j)) :
+  have s := d.card (Q (v 0)) + d.card (Q (v 1)) + d.card (Q (v 2));
+  10 ≤ s ∧
+    (s = 10 → ∀ (i j : Fin 3), i ≠ j → Apart (DegreeThree.Insert (v i) (Q (v i))) (DegreeThree.Insert (v j) (Q (v j))))
+'Erdos151.RamseyRelative.Gap.degree_sum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.independent_cubic_bound_of_gap {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (h : Good d C Q) (ext : d.card allV = M C)
+  (hC : 6 ≤ C) (sub : Inside I (cubic d Q)) (ind : Independent Q I) : d.card I ≤ 2
+'Erdos151.RamseyRelative.Gap.independent_cubic_bound_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.cubic_row_bound {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop} (h : Good d C Q)
+  (ext : d.card allV = M C) (hC : 5 ≤ C) (x : α) : (d.card fun y => cubic d Q y ∧ Q x y) ≤ 1
+'Erdos151.RamseyRelative.Gap.cubic_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.at_most_four_cubic_of_gap {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (h : Good d C Q) (ext : d.card allV = M C) (hC : 6 ≤ C) :
+  d.card (cubic d Q) ≤ 4
+'Erdos151.RamseyRelative.Gap.at_most_four_cubic_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.preceding_hit_of_gap {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  {D : α → Prop} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (hC : 8 ≤ C) (step : M C = M (C - 1) + 4)
+  (h : Good d (C - 1) Q) (ext : d.card allV = M (C - 1)) (size : d.card D = 4) (hit : Hits Q d.card (C - 1) allV D) :
+  (Capped Q d.card (C - 2) fun y => ¬D y) ∧
+    (d.card fun y => ¬D y) = M (C - 2) ∧
+      M (C - 3) + 5 ≤ M (C - 2) ∧ M (C - 4) + 10 ≤ M (C - 2) ∧ ∀ (x : α), ¬D x → 4 ≤ d.card fun y => ¬D y ∧ Q x y
+'Erdos151.RamseyRelative.Gap.preceding_hit_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.preceding_incidence {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  {D : α → Prop} (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (hC : 8 ≤ C) (step : M C = M (C - 1) + 4)
+  (h : Good d (C - 1) Q) (ext : d.card allV = M (C - 1)) (size : d.card D = 4) (hit : Hits Q d.card (C - 1) allV D) :
+  Inside (cubic d Q) D ∧ ∀ (x : α), ¬D x → d.card (Q x) = 4 → Apart (Q x) D
+'Erdos151.RamseyRelative.Gap.preceding_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.preceding_cubics {C : Nat} {α : Type} {d : Enumeration α} {Q : α → α → Prop}
+  (gap : ∀ (q : Nat), 3 ≤ q → M q + 13 ≤ M (q + 3)) (hC : 8 ≤ C) (step : M C = M (C - 1) + 4) (h : Good d (C - 1) Q)
+  (ext : d.card allV = M (C - 1)) : (∀ (x y : α), cubic d Q x → cubic d Q y → x ≠ y → Q x y) ∧ d.card (cubic d Q) ≤ 2
+'Erdos151.RamseyRelative.Gap.preceding_cubics' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_three_bound {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C)
+  (roots : Independent G D) (size : d.card D = 3) (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) :
+  d.card allV + 10 ≤ M C + d.card X
+'Erdos151.RamseyRelative.Gap.return_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_three {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C)
+  (roots : Independent G D) (size : d.card D = 3) (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X)
+  (cost : d.card X ≤ 10) : Realized C (d.card allV)
+'Erdos151.RamseyRelative.Gap.return_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.return_eleven {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (hC : 6 ≤ C)
+  (roots : Independent G D) (size : d.card D = 3) (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X)
+  (cost : d.card X = 11) (order : d.card allV = M C + 1) :
+  M C = M (C - 3) + 13 ∧ (d.card fun z => F z ∧ ¬X z) = M (C - 3)
+'Erdos151.RamseyRelative.Gap.return_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.iterated_thirteen {q : Nat} (hq : 3 ≤ q) (j : Nat) : M q + 4 * j + j / 3 ≤ M (q + j)
+'Erdos151.RamseyRelative.Gap.iterated_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.independent_cubic_bound {α : Type} {d : Enumeration α} {Q : α → α → Prop} {I : α → Prop}
+  {C : Nat} (h : Good d C Q) (ext : d.card allV = M C) (hC : 6 ≤ C) (sub : Inside I (cubic d Q))
+  (ind : Independent Q I) : d.card I ≤ 2
+'Erdos151.RamseyRelative.Gap.independent_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.at_most_four_cubic {α : Type} {d : Enumeration α} {Q : α → α → Prop} {C : Nat}
+  (h : Good d C Q) (ext : d.card allV = M C) (hC : 6 ≤ C) : d.card (cubic d Q) ≤ 4
+'Erdos151.RamseyRelative.Gap.at_most_four_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.preceding_hit {α : Type} {d : Enumeration α} {Q : α → α → Prop} {D : α → Prop} {C : Nat}
+  (hC : 8 ≤ C) (step : M C = M (C - 1) + 4) (h : Good d (C - 1) Q) (ext : d.card allV = M (C - 1)) (size : d.card D = 4)
+  (hit : Hits Q d.card (C - 1) allV D) :
+  (Capped Q d.card (C - 2) fun y => ¬D y) ∧
+    (d.card fun y => ¬D y) = M (C - 2) ∧
+      M (C - 3) + 5 ≤ M (C - 2) ∧ M (C - 4) + 10 ≤ M (C - 2) ∧ ∀ (x : α), ¬D x → 4 ≤ d.card fun y => ¬D y ∧ Q x y
+'Erdos151.RamseyRelative.Gap.preceding_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit68
+def Erdos151.RamseyRelative.Gap.siteTest : {n : Nat} → (Fin n → Fin n → Bool) → Nat → Nat → List (Fin n) → Bool :=
+fun {n} D x x_1 x_2 => Nat.brecOn (motive := fun x => Nat → List (Fin n) → Bool) x (siteTest._f D) x_1 x_2
+def Erdos151.RamseyRelative.Gap.fifteenNeighbours : Nat → List Nat :=
+fun x =>
+  match x with
+  | 0 => [5, 6, 7, 8, 11]
+  | 1 => [4, 7, 10, 11, 13]
+  | 2 => [3, 5, 8, 11, 14]
+  | 3 => [2, 6, 9, 12, 13]
+  | 4 => [1, 8, 9, 12, 14]
+  | 5 => [0, 2, 9, 10, 13]
+  | 6 => [0, 3, 10, 14]
+  | 7 => [0, 1, 12, 14]
+  | 8 => [0, 2, 4, 13]
+  | 9 => [3, 4, 5, 11]
+  | 10 => [1, 5, 6, 12]
+  | 11 => [0, 1, 2, 9]
+  | 12 => [3, 4, 7, 10]
+  | 13 => [1, 3, 5, 8]
+  | 14 => [2, 4, 6, 7]
+  | x => []
+def Erdos151.RamseyRelative.Gap.siteClass : Fin 15 → SiteClass :=
+fun i =>
+  if ↑i < 3 then SiteClass.r
+  else if ↑i < 6 then SiteClass.s else if ↑i = 6 then SiteClass.solo else if ↑i < 11 then SiteClass.p else SiteClass.q
+def Erdos151.RamseyRelative.Gap.classRow : {q n k : Nat} → (B : Block q n k) → Witness B → SiteClass → B.V → Prop :=
+fun {q n k} B w x =>
+  match (motive := SiteClass → B.V → Prop) x with
+  | SiteClass.p => B.U false
+  | SiteClass.q => B.U true
+  | SiteClass.r => Four.outer B.K B.U w.z
+  | SiteClass.s => Four.outer B.K B.U w.w
+  | SiteClass.solo => fun x => False
+def Erdos151.RamseyRelative.Gap.Realized : Nat → Nat → Prop :=
+fun q n => ∃ α d Q, Triple.Good d q Q ∧ d.card Triple.allV = n
+def Erdos151.RamseyRelative.Gap.M : Nat → Nat :=
+fun q => Classical.choose ⋯
+Erdos151.RamseyRelative.Gap.siteTest_sound {n : Nat} {D : Fin n → Fin n → Bool} {I : Fin n → Prop}
+  (ind : DegreeThree.Independent (fun i j => D i j = true) I) (r q : Nat) (xs : List (Fin n))
+  (ok : siteTest D r q xs = true) : Direct.weight I xs ≤ q
+'Erdos151.RamseyRelative.Gap.siteTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.fifteen_shape :
+  DegreeThree.Host fifteenLink ∧ DegreeThree.TriangleFreeOn fifteenLink Triple.allV
+'Erdos151.RamseyRelative.Gap.fifteen_shape' does not depend on any axioms
+Erdos151.RamseyRelative.Gap.fifteen_classes (i j : Fin 15) : fifteenLink i j → siteClass i ≠ siteClass j
+'Erdos151.RamseyRelative.Gap.fifteen_classes' does not depend on any axioms
+Erdos151.RamseyRelative.Gap.fifteen_caps (S : Fin 15 → Prop) (s : DegreeThree.Independent fifteenLink S) :
+  (OmitsClass S SiteClass.p → OmitsClass S SiteClass.q → (indices 15).card S ≤ 3) ∧
+    (OmitsClass S SiteClass.p → (indices 15).card S ≤ 4) ∧
+      (OmitsClass S SiteClass.q → (indices 15).card S ≤ 4) ∧
+        (OmitsClass S SiteClass.r → OmitsClass S SiteClass.s → (indices 15).card S ≤ 4) ∧ (indices 15).card S ≤ 5
+'Erdos151.RamseyRelative.Gap.fifteen_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirteen_block {q n k : Nat} (B : Block q n k) (w : Witness B) : WithSquare (q + 3) (n + 13)
+'Erdos151.RamseyRelative.Gap.thirteen_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirteen_gap {q : Nat} (hq : 3 ≤ q) : M q + 13 ≤ M (q + 3)
+'Erdos151.RamseyRelative.Gap.thirteen_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirteen_repair {q n : Nat} (hq : 3 ≤ q) (h : Realized q n) : Realized (q + 3) (n + 13)
+'Erdos151.RamseyRelative.Gap.thirteen_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cut77
+Erdos151.RamseyRelative.Gap.return_independent {α : Type} {d : Enumeration α} {G H : α → α → Prop} {D F X : α → Prop}
+  {C : Nat} (g : Host G) (s : Side G H F) (cap : ∀ (U : α → Prop), Safe G U → d.card U ≤ C) (roots : Independent G D)
+  (part : ∀ (z : α), F z ↔ ¬D z) (cov : RootCover G H D F X) (room : d.card D + 3 ≤ C)
+  (cost : d.card D + d.card X ≤ tripleBudget C (d.card D)) : Realized C (d.card allV)
+'Erdos151.RamseyRelative.Gap.return_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_thirteen {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) (j : Nat) :
+  M p + M q + p + 1 + 4 * j + j / 3 ≤ M (p + q + j)
+'Erdos151.RamseyRelative.Gap.merge_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.cut_return {a b u v t σ z f : Nat} (ha : 2 ≤ a) (hb : 3 ≤ b) (ab : a ≤ b)
+  (order : u + v + t = M (a + b) + 1) (small : u ≤ M a) (large : v ≤ M b) (row : z ≤ t)
+  (ret : u + f + σ ≤ M (a - 1) + a + 1) (degree : M (a + b) + f + σ ≤ M (a + b - 1) + a + z)
+  (full : σ = 0 → v + z ≤ M b) (one : σ = 1 → v + z ≤ M (b + 1))
+  (miss : σ = 1 → z < t → u + f + σ + v ≤ M (a - 1) + a + M b) : M (a + b) + f + 2 ≤ M (a + b - 1) + t
+'Erdos151.RamseyRelative.Gap.cut_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.tight_rows {a b y : Nat} (ha : 3 ≤ a) (hb : 3 ≤ b)
+  (tight : M (a + b) = M a + M b + min a b + 1) (left : M a + 3 ≤ M (a - 1) + a) (right : M b + y + 2 ≤ M b + b)
+  (small : M b + y ≤ M (b + 1)) : y + 2 ≤ min a b
+'Erdos151.RamseyRelative.Gap.tight_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 38 synthesis and Round 6 axiom reports
+replaying Candidates
+replaying Capacity
+replaying FiniteCount
+replaying SevenSites
+replaying Obstruction
+replaying Rank
+replaying Assembly
+replaying Four
+replaying Maximum
+replaying Transport
+replaying Counting
+replaying Low
+replaying Seed
+replaying Expose
+replaying Gap
+replaying Threshold
+replaying Bridge
+replaying Extremal
+replaying Signed
+replaying Audit59
+replaying Block
+replaying Critical
+replaying Prepare
+replaying Matching
+replaying PortBound
+replaying MergeRows
+replaying Merge
+replaying Balanced
+replaying Budget
+replaying DegreeBound
+replaying AuditMerge
+replaying Translate
+replaying CapCheck
+replaying Circulants
+replaying Strengthened
+replaying FourDegrees
+replaying AuditCredit
+replaying Fifteen
+replaying Thirteen
+replaying ReturnThree
+replaying TripleBudget
+replaying Audit69
+replaying Audit68
+replaying Cut77
+replaying Cut77 with --fresh
+PASS individual checks and fresh joint Std replay
