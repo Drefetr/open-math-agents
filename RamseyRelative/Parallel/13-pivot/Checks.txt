@@ -1,0 +1,6 @@
+core: extra 144 triangles 132 occupancies [(31, 128), (32, 4)]
+hub block checks 297
+05 section 4: sole top [1, 2, 3, 4, 5] proposed row [0, 2, 3] contains edge 0-2
+order 3 {'common': 6, 'direct': 912, 'graphs': 1, 'nested': 33, 'ordinary': 24, 'rejected': 15, 'relaxed': 24, 'repair': 12, 'tuples': 66}
+order 4 {'common': 72, 'direct': 102536, 'graphs': 23, 'nested': 1420, 'ordinary': 2004, 'rejected': 2092, 'relaxed': 1584, 'repair': 120, 'tuples': 3206}
+order 5 {'common': 8760, 'direct': 14938650, 'graphs': 376, 'nested': 48995, 'ordinary': 172870, 'rejected': 50225, 'repair': 16320, 'tuples': 181240}
