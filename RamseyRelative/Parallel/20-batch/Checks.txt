@@ -1,0 +1,26 @@
+cover inputs=881 direct graphs=14096 feasible=877
+one common cover: required ac,ad conflict through cd
+edges=9 masks=27 excess=['uwxz', 'vy'] successor=['wxz', 'wz']
+edges=8 masks=29 excess=['uwxz', 'vy'] successor=['wxz', 'wz']
+ports d=2 shared=0 edges=4 max charged score=2
+ports d=2 shared=1 edges=1 max charged score=2
+ports d=3 shared=0 edges=6 max charged score=3
+ports d=3 shared=1 edges=3 max charged score=3
+ports d=4 shared=0 edges=8 max charged score=4
+ports d=4 shared=1 edges=5 max charged score=4
+ports d=5 shared=0 edges=10 max charged score=5
+ports d=5 shared=1 edges=7 max charged score=5
+ports d=6 shared=0 edges=12 max charged score=6
+ports d=6 shared=1 edges=9 max charged score=6
+sign=0 port0 legal=37 minimal planted clauses=8 minimum=4
+sign=0 port1 legal=36 minimal planted clauses=1 minimum=1
+sign=0 empty legal=34 minimal planted clauses=5 minimum=4
+sign=1 port0 legal=37 minimal planted clauses=8 minimum=4
+sign=1 port1 legal=36 minimal planted clauses=1 minimum=1
+sign=1 empty legal=34 minimal planted clauses=5 minimum=4
+d=2 host=374 cap=162 tops=16 rank tests=656 list vectors=36 witnesses=158
+d=3 host=576 cap=248 tops=48 rank tests=6384 list vectors=5488 witnesses=30942
+d=2 local=27 independent tuples=612 tight=82
+d=2 skeleton=356 tops=16 deletion tests=128 lower witnesses=18
+d=3 local=27 independent tuples=14744 tight=646
+d=3 skeleton=552 tops=48 deletion tests=288 lower witnesses=128
