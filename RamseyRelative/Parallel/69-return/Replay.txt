@@ -1,0 +1,38 @@
+Round 6 / 69
+Base ec36dac83749dea747cebcba658966d24645b8a3
+Lean source commit 10063f3e8608b161f5bf75ca24eaad2011ea2245
+GitHub connector reads and JavaScript checks in a temporary in-memory staging area
+
+MATCH 7 original inputs from 47/Inputs.sha256
+MATCH two Capacity.patch hunks at original lines 31 and 39 in memory
+MATCH 20 staged module hashes against 59/Replay.txt
+MATCH 31 staged module hashes against 59/MergeReplay.txt
+MATCH 37 staged module hashes against 59/CreditReplay.txt
+MATCH pinned 59 chain and replay order, including 12 original and 11 merge files compared byte for byte to the credit sources
+MATCH 68/Inputs.sha256 including Fifteen.lean and Thirteen.lean
+MATCH all 42 SHA-256 rows in 69/Inputs.sha256
+MATCH 42 modules in import order, all imports local or Std
+MATCH 27 public theorems to ordered #check and #print axioms pairs
+PASS forbidden declaration and proof token scan on 42 modules
+MATCH 20 audit pairs in the core selection
+
+Independent finite regression output from check.cjs under V8
+independent three roots on seven labels {"graphs":262144,"sides":1636860,"covers":9725205,"sets":25026820}
+unsafe sets after dropping one condition {"missingBare":21679353,"missingLink":3899380}
+five-label matchings with independent triple 26
+iteration identity for j = 0 through 100000 "OK"
+
+Build status
+The selected workspace failed before the command server started.
+"Noise harness handshake failed before connection became ready: Noise relay stream reset"
+Subsequent command attempts reported that the selected environment was unavailable.
+No shell command, Lean elaboration, axiom report or kernel replay succeeded in this session.
+The checks above ran directly on source text. They are not output from replay.sh.
+The 59 transcripts were used only for their recorded source hashes.
+Both 68 and 69 still require Lean 4.33.1 verification.
+
+Reproduction in a checkout with the pinned objects
+node RamseyRelative/Parallel/69-return/check.cjs
+bash RamseyRelative/Parallel/69-return/replay.sh --sources
+bash RamseyRelative/Parallel/69-return/replay.sh --core
+bash RamseyRelative/Parallel/69-return/replay.sh
