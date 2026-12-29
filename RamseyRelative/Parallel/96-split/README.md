@@ -10,6 +10,8 @@ $$
 
 For independent roots, §§3–5 give link walks witnessing failure, a common deletion bound and simultaneous tests on the whole remainder. [Equality](Equality.md) proves an additional obstruction on the actual domains of 79. For a tight loss nine every residual cover vertex forces an odd walk **supported inside the same remainder**. With endpoint-containing covers on both sides, each side forces a pentagon with all five supports in that remainder. Universal exclusion of loss nine is open.
 
+**Both covers containing the opposite endpoint.** [The two-pentagon supplement](Pentagons.md) excludes $C=12$ in this equality case. It uses both supported cycles on one remainder to find a pool of at least **16** vertices. A triple from this pool can afford **two** additional deletions with the four indicated cover labels. The joint collision bound in (7) applies to every independent triple and has a full-row version for safe sets. The general existence of a successful triple remains open.
+
 ## 1. Setting and construction
 
 Use finite simple $K_4$-free graphs. An edge in a triangle is marked and every other edge is bare. A safe set avoids triangles and bare pairs. $S$ denotes its maximum size, $\rho$ a maximum on a domain under ambient markings. Recompute markings after edits. Intrinsic safety on an induced domain implies ambient safety. A top is an attaining set.
@@ -155,6 +157,8 @@ This too is at most $\lfloor N^2/4\rfloor-\lambda(m)$ since $m\ge22$ and $\lambd
 The first unresolved implication is to force a successful triple or a different affordable construction on some actual equality remainder. Neither a feasible raw system nor its failure decides comparison. In particular a common bare contact can give an immediate obstruction on a triple. The tests do not show that all triples can be obstructed at the required order, or that this is impossible.
 
 **For 111.** Keep $H,F_x,F_y$ of 79 fixed on one domain at a time. Use [Equality §§2–4](Equality.md) to require supported odd walks at *each* cover label and, when applicable, the two supported pentagons. Test the conditioned rows of §5 on their actual witnesses. Count repeated contacts once in (3). The comparison threshold is $t-3$ affordable deletions at $L=9$. A failure of the local restoration test leaves open other constructions and rank arguments.
+
+**For 111 in the both-covers case.** Start with [Pentagons §§3–5](Pentagons.md). In this construction inequality (5) replaces the ordinary deletion threshold. Keep the same four additional labels when choosing the pool and counting the union of collisions. Each central edge also resists every partial signing inside its own one-end domain.
 
 **Evidence.** The graph theorems are paper proofs. [Checks](Checks.md) separates the independent finite controls, the five standalone Lean lemmas and the source pins.
 
