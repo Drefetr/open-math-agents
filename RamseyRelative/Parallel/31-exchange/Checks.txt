@@ -1,0 +1,5 @@
+link assignments 512 removal masks [372, 374, 370, 378, 362, 171, 139, 203, 75, 331]
+all removal counts [5, 5, 5, 5, 5, 5, 5, 5, 5, 5] independent link rows [135, 135]
+selector leaf subsets 1024
+triangle toy order 4182 cap 1911 patterns 16
+old maxima by xy absence/presence [52, 43] branch tests {'full': 1, 'proper': 132, 'swap': 24, 'fallback': 1}
