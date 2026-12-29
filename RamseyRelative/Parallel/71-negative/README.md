@@ -1,5 +1,7 @@
 # An adjacent negative sender
 
+[Separated senders](Separated.md) extends this result using 72’s chains. For every natural distance, it constructs both polarities and proves exactly which ordered signal assignments extend.
+
 [Negative71.lean](Negative71.lean) proves `Price58.R6.adjacent_negative` without premises. It gives a finite graph with a good symmetric Boolean signing, no four-clique, and distinct vertices $v,x,y$ with $vx,vy$ present and $xy$ absent. Every good signing gives $vx$ and $vy$ opposite signs. In fact $v$ is the **only** common neighbour of the tips.
 
 ## Using the result in 72

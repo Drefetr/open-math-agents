@@ -1,0 +1,150 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+58-audit d387151802181d2f64e2ba4bb207ea3619ef379e
+70-partite b04a3f7678a0f04d8a0deef312ff1a55879a50b0
+72-core 2933f7856173d6a76df58a68269241bb071b285a
+76-assembly 44291322ce6f39f10d31a222cea50eaa291fb119
+41bbee00dc6a61e22cc300198633e8f80dd45dc90421fbe75d78a72289bc68b2  Partite70.lean
+79ecbd88b7026d2a0af659a411289604002993d0a951f1b25d21d3871b1f2254  R6Contracts.lean
+a9485dc37c3954787eb306ceb8cdce0fb00b356a7630ecab44df041eac4b89df  Negative71.lean
+6c2c9a030f660738acb23a7f9c5ad8e466ecec0675c080723115aad3ba9b2b92  Glue72.lean
+706650b36ecd1ef08b384e0d5858a643c8f27089ca2572c06821de1855df5d5f  Chain72.lean
+049ba627c74638eab9ef6e7719efdaa532d5ef5a682019aad072d0f344da00a8  Rim72.lean
+e18122426d70c3a5bb5a82742a7c5c0d8ec384e45deecacd9dfd69f52f284e5c  Transport72.lean
+fc21d5991ac10ab6a253eff0146419e8918582b3b315698328cf9e6969208197  Thin72.lean
+7be3e1c1a8eeae223022de378dde12519094c33a280a495a9136e6c7c7c6247f  Core72.lean
+2ab1f68452a2cd3e90f6099a6c7e584a83ec42211bd037e132ea092831484c65  Separated71.lean
+26d3557c8da3858304cc0e87aad8ab04ff882cfa7dd148aa462ea7f6533e84ed  AuditSeparated71.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Partite70
+checking R6Contracts
+checking Negative71
+checking Glue72
+checking Chain72
+checking Rim72
+checking Transport72
+checking Thin72
+checking Core72
+checking Separated71
+checking AuditSeparated71
+structure Price58.R6.Separated71 (same : Bool) (d : ℕ) : Type 1
+number of parameters: 2
+fields:
+  Price58.R6.Separated71.V : Type
+  Price58.R6.Separated71.fin : Fintype self.V
+  Price58.R6.Separated71.dec : DecidableEq self.V
+  Price58.R6.Separated71.H : Price58.Graph self.V
+  Price58.R6.Separated71.four : Price58.Walk.FourFreeOn self.H Finset.univ
+  Price58.R6.Separated71.path : Fin (d + 3) → self.V
+  Price58.R6.Separated71.inj : Function.Injective self.path
+  Price58.R6.Separated71.induced : ∀ (i j : Fin (d + 3)),
+      self.H.adj (self.path i) (self.path j) ↔ ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+  Price58.R6.Separated71.level : self.V → ℕ
+  Price58.R6.Separated71.step : ∀ (x y : self.V), self.H.adj x y → self.level y ≤ self.level x + 1
+  Price58.R6.Separated71.height : ∀ (i : Fin (d + 3)), self.level (self.path i) = ↑i
+  Price58.R6.Separated71.extend : ∀ (a b : Bool),
+      (a = b ↔ same = true) →
+        ∃ s, s.c (self.path 0) (self.path 1) = a ∧ s.c (self.path ⟨d + 1, ⋯⟩) (self.path ⟨d + 2, ⋯⟩) = b
+  Price58.R6.Separated71.forces : ∀ (s : Price58.R6.Paint72 self.H),
+      s.c (self.path 0) (self.path 1) = s.c (self.path ⟨d + 1, ⋯⟩) (self.path ⟨d + 2, ⋯⟩) ↔ same = true
+constructor:
+  Price58.R6.Separated71.mk {same : Bool} {d : ℕ} (V : Type) [fin : Fintype V] [dec : DecidableEq V]
+    (H : Price58.Graph V) (four : Price58.Walk.FourFreeOn H Finset.univ) (path : Fin (d + 3) → V)
+    (inj : Function.Injective path)
+    (induced : ∀ (i j : Fin (d + 3)), H.adj (path i) (path j) ↔ ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i) (level : V → ℕ)
+    (step : ∀ (x y : V), H.adj x y → level y ≤ level x + 1) (height : ∀ (i : Fin (d + 3)), level (path i) = ↑i)
+    (extend :
+      ∀ (a b : Bool),
+        (a = b ↔ same = true) → ∃ s, s.c (path 0) (path 1) = a ∧ s.c (path ⟨d + 1, ⋯⟩) (path ⟨d + 2, ⋯⟩) = b)
+    (forces :
+      ∀ (s : Price58.R6.Paint72 H), s.c (path 0) (path 1) = s.c (path ⟨d + 1, ⋯⟩) (path ⟨d + 2, ⋯⟩) ↔ same = true) :
+    Price58.R6.Separated71 same d
+def Price58.R6.Separated71.Realises : {same : Bool} → {d : ℕ} → Price58.R6.Separated71 same d → Bool → Bool → Prop :=
+fun {same} {d} S a b => ∃ t, t.c (S.path 0) (S.path 1) = a ∧ t.c (S.path ⟨d + 1, ⋯⟩) (S.path ⟨d + 2, ⋯⟩) = b
+Price58.R6.Separated71 (same : Bool) (d : ℕ) : Type 1
+'Price58.R6.Separated71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.Realises {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) (a b : Bool) : Prop
+'Price58.R6.Separated71.Realises' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.realises_iff {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) (a b : Bool) :
+  S.Realises a b ↔ (a = b ↔ same = true)
+'Price58.R6.Separated71.realises_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.signable {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) : Price58.Walk.Signable S.H
+'Price58.R6.Separated71.signable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.signals {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) :
+  S.H.adj (S.path 0) (S.path 1) ∧
+    S.H.adj (S.path ⟨d + 1, ⋯⟩) (S.path ⟨d + 2, ⋯⟩) ∧
+      ¬Price58.SamePair (S.path 0) (S.path 1) (S.path ⟨d + 1, ⋯⟩) (S.path ⟨d + 2, ⋯⟩)
+'Price58.R6.Separated71.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.distance {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) (i j : Fin (d + 3))
+  (hi : ↑i < 2) (hj : d + 1 ≤ ↑j) (f : ℕ → S.V) (m : ℕ) (a : f 0 = S.path i) (b : f m = S.path j)
+  (e : ∀ k < m, S.H.adj (f k) (f (k + 1))) : d ≤ m
+'Price58.R6.Separated71.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.attain {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) :
+  ∃ f, f 0 = S.path 1 ∧ f d = S.path ⟨d + 1, ⋯⟩ ∧ ∀ k < d, S.H.adj (f k) (f (k + 1))
+'Price58.R6.Separated71.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Separated71.toDistant72 {same : Bool} {d : ℕ} (S : Price58.R6.Separated71 same d) (large : 4 ≤ d) :
+  Price58.R6.Distant72 same
+'Price58.R6.Separated71.toDistant72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.ChainExtension71.build (n : Price58.R6.Negative72) (same : Bool) (d : ℕ) : Price58.R6.Separated71 same d
+'Price58.R6.ChainExtension71.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.separated71 (same : Bool) (d : ℕ) : Price58.R6.Separated71 same d
+'Price58.R6.separated71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.separated_sender (same : Bool) (d : ℕ) : Nonempty (Price58.R6.Separated71 same d)
+'Price58.R6.separated_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.positive_sender (d : ℕ) : ∃ S, ∀ (a b : Bool), S.Realises a b ↔ a = b
+'Price58.R6.positive_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.negative_sender (d : ℕ) : ∃ S, ∀ (a b : Bool), S.Realises a b ↔ a ≠ b
+'Price58.R6.negative_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.distant_sender (same : Bool) (d : ℕ) :
+  ∃ D,
+    ∀ (i j : Fin 4),
+      ↑i < 2 →
+        2 ≤ ↑j → ∀ (f : ℕ → D.V) (m : ℕ), f 0 = D.p i → f m = D.p j → (∀ k < m, D.H.adj (f k) (f (k + 1))) → d ≤ m
+'Price58.R6.distant_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+14 axiom reports checked
+replaying Partite70
+replaying R6Contracts
+replaying Negative71
+replaying Glue72
+replaying Chain72
+replaying Rim72
+replaying Transport72
+replaying Thin72
+replaying Core72
+replaying Separated71
+replaying AuditSeparated71
+replaying AuditSeparated71 with --fresh
+kernel replay passed
