@@ -5,7 +5,8 @@ large safe caps there are K₄-free signed hosts satisfying all four
 outside bipartite hypotheses, with no independent outside transversal,
 on which $T$ must be nonempty even allowing arbitrary $Y$. This holds
 for both anchor orders on both shores of both signs. Yet $xv$ deletion
-works in all eight cases with $Y$ empty. In fact one other assignment
+works in all eight cases with $Y$ empty. Allowing $Y$ to vary, the
+[minimum size of $T$ is exactly one](Pivot.md) in every case. In fact one other assignment
 per case works on the original graph and after **any** single edge
 deletion, and $T$ is necessary throughout. See the
 [construction and proof](Separation.md).
@@ -13,8 +14,14 @@ deletion, and $T$ is necessary throughout. See the
 This answers the restricted question in
 [Batches §5](../12-synthesis/Batches.md) negatively.
 **The unrestricted universal implication remains open.**
-Sections 2–3 give an exact last-row test and simultaneous choices
-for the other rows, including necessary conditions on any failure.
+The [one-centre theorem](Pivot.md) gives four free rows passing
+**every test avoiding $v$** on at least four of the eight orders.
+It gives an exact splitting test for a further family of completions.
+The [ambient contact test](Contacts.md) gives all ranks except possibly
+the lower one at the minimum of 18 marked link-to-exterior incidences.
+There it also gives full repairs under extra conditions on bare contacts.
+Sections 2–3 give the general last-row test and other sufficient
+conditions.
 The results are paper proofs with separate finite controls. There
 is no new Lean formalization.
 
@@ -141,16 +148,28 @@ completion must use one of those members. A negative answer for a
 host must cover all eight ordered cases of the same signing. The
 [reference implementation](check.py) keeps even nonmaximal choices.
 
-## 3. Two simultaneous choices of centres
+## 3. Two centres and the common-neighbour condition
 
 Write $N(q)$ for the open neighbourhood in $J$ and $N[S]$ for
-the closed neighbourhood of a set. For any two distinct nonadjacent
-$q,s\in Z$ set
+the closed neighbourhood of a set. For two distinct $q,s\in Z$
+**at distance at least three in $J$** (including infinite distance) set
 $$
  Y=\{q,s\},\quad U=N(q)\cup\{s\},\quad
  W=N(s)\cup\{q\},\quad K=N[\{q,s\}].
 $$
-The rows $Y,U,W$ are independent since $J$ is triangle-free. Each of
+The rows $Y,U,W$ are independent. The neighbourhoods are independent
+by triangle-freeness, and adding the opposite centre requires
+$N(q)\cap N(s)=\varnothing$.
+
+**Correction to the first revision.** Nonadjacency alone was
+insufficient. On a path $q$--$h$--$s$, the old $U$ would contain
+the edge $hs$. This is the same common-neighbour issue independently
+identified for a different construction in
+[14 §3](https://github.com/Drefetr/open-math-agents/blob/6bd3994f5518cca5f34205db44e5f6a140adb749/RamseyRelative/Parallel/14-fourrows/README.md).
+The unqualified clique and cardinality conclusions have been withdrawn.
+[Pivot §4](Pivot.md) gives tests also for the shorter distances.
+
+Each of
 $Y\cup U,Y\cup W$ contains a closed neighbourhood, so hits all
 tops by maximality. A near missing $K$ could gain both centres,
 exceeding $b$. A lower trace in $Z$ missing $K$ could gain $q$ to
@@ -165,22 +184,20 @@ If $Z-N[V_0\cup T_0]$ contains such a pair, take $V=V_0,T=T_0$.
 The remaining tests hold immediately. If the two centres occur
 in exactly the same tops, $Y$ may also be emptied, since a top
 missing $N(q)$ must contain $q$ and hence $s$ (and conversely).
-Consequently universal failure requires **a clique of size at
-most two** in place of $Z-N[V_0\cup T_0]$ for every admissible
-pair of rows on every ordered orientation.
+Consequently universal failure requires that every two distinct
+points of $Z-N[V_0\cup T_0]$ have distance at most two in $J$,
+for every admissible pair of rows on every ordered orientation.
 
 **Second choice.** Let $L$ be an independent top transversal off
-$A'$, for instance $D$. Take the centres in $L\cap Z$. Set
+$A'$, for instance $D$. Take the centres in $L\cap Z$ at distance at least three. Set
 $$
                    V=L-\{q,s\},\qquad T=A'-K.
 $$
 Here $Y\cup V=L$. This works exactly when every top missed by $V$
 and every near missed by $A\cup V$ has an $A'$ contact outside
 $K$. In particular it works if both centres miss $N(A')$, the
-union of open neighbourhoods of the points of $A'$. Failure forces
-$$
-                |(L\cap Z)-N(A')|\le1
-$$
+union of open neighbourhoods of the points of $A'$. Failure forces any two distinct
+points of $(L\cap Z)-N(A')$ to have a common neighbour
 for **every** such $L$. This condition uses no assumption on $E$.
 More generally for these fixed centre rows every possible last
 row $V$ has $L=Y\cup V$ independent off $A'$ since $V$ avoids
@@ -199,8 +216,8 @@ lose contacts only to $N(s)$. Every arc witness has at least two
 neighbours of $s$ in the trace. Otherwise replace its unique such
 neighbour (an $A'$ contact) by $s$, producing a top missing $A'$
 or a near missing both anchors. Thus failure even in this small
-family forces an arc over every unordered pair. Neither this nor
-the clique test proves failure of the full §2 search.
+family forces an arc over every pair at distance at least three.
+Neither this nor the distance test proves failure of the full §2 search.
 
 ## 4. Symmetries and positive controls
 
@@ -259,6 +276,8 @@ here=RamseyRelative/Parallel/16-edge
 out=$(mktemp)
 python3 -B "$here/check.py" > "$out"
 python3 -B "$here/plant.py" >> "$out"
+python3 -B "$here/pivot.py" >> "$out"
+python3 -B "$here/contacts.py" >> "$out"
 diff -u "$here/Checks.txt" "$out"
 ~~~
 
@@ -287,6 +306,12 @@ There are no third-party dependencies or solver assumptions.
   These local parameters exercise the gadgets only. They are not
   a finite instance of the asymptotic cap theorem. Its global
   existence and upper bound are proved in [Separation](Separation.md).
+* [pivot.py](pivot.py) checks the common-neighbour correction,
+  the single-centre reduction and its simultaneous reassignment of
+  contacts. See [Pivot §5](Pivot.md) for its input domain.
+* [contacts.py](contacts.py) independently enumerates the local
+  profiles through four marked contacts and at five opposite two
+  fours as described in [Contacts §2](Contacts.md).
 
 **Provenance.** The refreshed source
 [research/rr-12-synthesis](https://github.com/Drefetr/open-math-agents/commit/c2abbfcc9dec9371162213c0e5f47e5d15284953)

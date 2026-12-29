@@ -29,3 +29,17 @@ sign x z L pairs top projections 1 3 2 2324 908 86 87
 sign x z L pairs top projections 0 2 3 2324 908 86 87
 sign x z L pairs top projections 1 2 3 2324 908 86 87
 prescribed graph only; no sampled edges or global cap test
+path 0-1-2: centres 0,2 independent; old U={1,2} rejected
+C 4 n 3 graphs=7 anchors=196 pivots=351 assignments=756 splits=426 split_yes=339 singleton=60 adjacent=21 short=0 far=0
+C 4 n 4 graphs=40 anchors=1720 pivots=5536 assignments=15496 splits=4788 split_yes=2124 singleton=288 adjacent=132 short=0 far=0
+C 4 n 5 graphs=322 anchors=8490 pivots=44340 assignments=159960 splits=12720 split_yes=2160 singleton=0 adjacent=120 short=0 far=0
+C 4 n 6 graphs=2812 anchors=10800 pivots=90000 assignments=423360 splits=0 split_yes=0 singleton=0 adjacent=0 short=0 far=0
+C 5 n 3 graphs=7 anchors=246 pivots=849 assignments=2310 splits=1278 split_yes=1278 singleton=150 adjacent=39 short=12 far=33
+C 5 n 4 graphs=41 anchors=3661 pivots=30740 assignments=134688 splits=56416 split_yes=55296 singleton=4968 adjacent=1458 short=708 far=936
+C 5 n 5 graphs=65 anchors=19495 pivots=343125 assignments=2833355 splits=525630 split_yes=414810 singleton=10560 adjacent=3510 short=1080 far=2700
+marked 0 profiles 0 patterns 0
+marked 1 profiles 0 patterns 0
+marked 2 profiles 0 patterns 0
+marked 3 profiles 0 patterns 0
+marked 4 profiles 1 patterns 13
+five opposite two fours profiles 2 patterns 4
