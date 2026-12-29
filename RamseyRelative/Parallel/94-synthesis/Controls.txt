@@ -1,0 +1,189 @@
+== 78-return/check.py
+Graphs, nonempty safe sets, erasure tests 1099 18258 166767
+K(3,t,t) with t = 3 passed four direct minima
+K(3,t,t) with t = 4 passed four direct minima
+K(3,t,t) with t = 5 passed four direct minima
+== 79-tips/check.py
+thin-spoke test: cap 4, records {2},{3}, genuine {2}, 345 survives
+singleton test: cap 5, records and genuine {2},{2,3}
+rectangle k=3: cap 5, 3 joint records, hit 2, loss 6
+rectangle k=4: cap 6, 4 joint records, hit 2, loss 6
+rectangle k=5: cap 7, 5 joint records, hit 2, loss 6
+rectangle k=6: cap 8, 6 joint records, hit 2, loss 6
+rectangle k=7: cap 9, 7 joint records, hit 2, loss 6
+== 80-completion/check.py
+k=1 n=17 C=11 witnesses=2 per_orientation=1 after_matching=0
+k=2 n=25 C=16 witnesses=4 per_orientation=1 after_matching=0
+== 81-weak/control.py
+four mate placements and twenty cuts checked
+sixteen path masks and thirty-two cycle masks checked
+seven labelled sole-blocker tests checked
+== 82-incidence/check.py
+Heawood: 28 central hexagons, 4 per closed-neighbourhood avoidance test
+3 tree edges: 16 labelled trees, singleton bound 1
+4 tree edges: 125 labelled trees, singleton bound 2
+5 tree edges: 1296 labelled trees, singleton bound 7
+degree 6, rim 5: at least 4 forbidden singleton corners
+degree 7, rim 5: at least 3 forbidden singleton corners
+degree 8, rim 5: at least 2 forbidden singleton corners
+degree 7, rim 4: at least 3 forbidden singleton corners
+degree 8, rim 4: at least 2 forbidden singleton corners
+== 83-deficit/check.py
+ordinary 9 [232, 197] slope 35 order 26
+ordinary 10 [320, 285, 238] slope 35 order 38
+ordinary 11 [408, 381, 334, 283] slope 27 order 49
+ordinary 12 [512, 477, 438, 387, 344] slope 35 order 62
+shifted 11 [38, 34, 14, -10]
+shifted 12 [82, 80, 74, 56, 46]
+next shifted 12 [50, 42, 34, 18, 10]
+next shifted 13 [86, 92, 86, 84, 82, 65]
+components 2 15
+components 4 53
+components 8 152
+components 16 395
+51 polynomial [1, 51, 1003, 10132, 58922, 208692, 462179, 643008, 552721, 280653, 76347, 8568]
+51 layers [1123, 1123, 953] [(6, 1), (7, 952), (8, 10336), (9, 26231), (10, 22321), (11, 6120)]
+58 polynomial [1, 58, 1305, 15196, 103211, 436682, 1196656, 2167605, 2604432, 2042818, 1000123, 275993, 32625]
+58 layers [14153, 17517] [(10, 47), (11, 796), (12, 1594)]
+== 84-rows/check52.py
+independent sets, sizes 0..12 [1, 52, 1043, 10750, 63897, 232202, 530788, 767882, 691176, 368199, 103478, 11303, 0]
+maximal independent sets, sizes 0..12 [0, 0, 0, 0, 0, 0, 0, 7, 83, 1223, 17278, 11303, 0]
+both checks passed, triangle-free on 52 vertices with alpha = 11
+== 85-critical/check.py
+labels 14 subsets 16384 edges 135 max avoided 8
+contacts by (shore 0=A or 1=B, minimum witness size) [((0, 1), 14), ((0, 4), 31), ((1, 2), 54)]
+== 85-critical/order52.py
+all independent sets from size zero (1, 52, 1043, 10750, 63897, 232202, 530788, 767882, 691176, 368199, 103478, 11303)
+maximal independent sets [(7, 7), (8, 83), (9, 1223), (10, 17278), (11, 11303)]
+order 52, 283 edges, triangle-free, independence number 11
+== 86-forest/check.py
+site counts [1, 12, 48, 80, 56, 12]
+checked order and alpha 12 4
+checked order and alpha 12 4
+checked order and alpha 20 6
+checked order and alpha 30 8
+checked order and alpha 30 8
+checked order and alpha 38 10
+checked order and alpha 30 8
+checked order and alpha 38 10
+checked order and alpha 48 12
+structure only (88, 20) (110, 24)
+structure only (220, 44) (246, 48)
+structure only (512, 92) (542, 96)
+structure only (1148, 188) (1182, 192)
+63+65 equal 11 [0, 12, 24, 47] four-leaf gain 48
+2 14 14
+4 49 50
+8 141 145
+16 367 375
+== 87-twins/control.py
+original edges/triangles/marks 47 26 38 safe counts 1 16 111 420 943 1292 1082 539 147 17
+remainder edges/triangles/marks 32 16 28 safe counts 1 13 74 228 401 400 213 51 3
+repaired edges/triangles/marks 43 16 28 safe counts 1 16 105 362 710 813 538 195 34 2
+checked 400 safe T traces
+compressed edges/triangles/marks 24 10 20 safe counts 1 12 62 172 273 246 119 28 3
+single drop cases 256
+packing/cover families 1024 1024 32 2
+== 88-six/check.py
+six labels 1683 four-set counts [(10, 288), (12, 540), (13, 360), (14, 495)]
+tip deletions 170 surviving sizes [(2, 2, 2, 2, 2)]
+scores [(('R', False), 104), (('R', True), 122), (('T', False), 96), (('T', True), 110), (('ordinary', False), 92), (('ordinary', True), 101)]
+== 89-unequal/check.py
+two checks each: (63,13), (35,8), (47,11), induced edges 7 -> 10
+exposure 13 margin 10
+exposure 14 margin 20
+exposure 15 margin 52
+two copies [1, 12, 48, 80, 56, 12]
+auxiliary choices t=1..9 OK
+shore table verified, maximum 326
+simultaneous triples, order 27 alpha 10
+coupled 1 0 order 28 alpha 8
+coupled 1 1 order 29 alpha 8
+coupled 1 2 order 30 alpha 8
+coupled 2 1 order 39 alpha 10
+coupled 3 0 order 48 alpha 12
+== 90-path/check.py
+two sixes [1, 12, 48, 80, 56, 12]
+ab cd 17 1/0 1/03 1/04 15/0 35/0 15/03 15/04 15/34 25/24 25/34 35/03 35/04 35/24 35/34 125/34 15/034 35/034
+ab dc 16 1/1 1/15 1/35 12/1 15/1 12/15 12/35 15/15 15/35 25/25 25/35 35/25 35/35 125/15 125/35 25/125
+ba cd 16 0/0 0/04 0/24 03/0 04/0 03/04 03/24 04/04 04/24 24/24 24/34 34/24 34/34 034/04 034/24 34/034
+ba dc 17 0/1 0/12 0/15 04/1 24/1 04/12 04/15 04/25 24/12 24/15 24/25 24/35 34/25 34/35 034/25 04/125 24/125
+eleven [1, 11, 37, 48, 22, 2]
+basic, single, joint [95, 24, 2]
+C7 original n 24 alpha 8 sets 6020
+collision n 31 alpha 12 sets 286508
+C7 repaired n 24 alpha 7 sets 4797
+permuted n 31 alpha 11 sets 281906
+== 91-redirect/audit91.py
+Counter({'labels': 6031, 'systems': 951, 'collision_ok': 91, 'labelled_systems': 70, 'residual': 4})
+Counter({(4, 1, 0, 3): 4})
+== 91-redirect/check.py
+sites 1 11 37 48 22 2 requests 26
+split - 1 2 3 4
+same-side - 1 2 3 4 14
+orders 10 10 -> 31 alpha 11
+orders 10 10 -> 31 alpha 11
+literal matchings 48
+orders 17 17 -> 50 alpha 21
+orders 22 22 -> 60 alpha 21
+== 91-redirect/four.py
+generated 35891
+quartets 5287
+shapes 91
+labeled shapes 70
+labels 56079
+spare 56055
+exchange [((4, 1, 3), 24)]
+example n, s, k, maxima 25 7 4 11
+== 92-equality/check.py
+12 sites 1 12 48 80 56 12
+24 24 52 after removing surplus singletons 37
+24 35 52 after removing surplus singletons 37
+35 24 52 after removing surplus singletons 37
+35 35 52 after removing surplus singletons 37
+11 sites 1 11 35 40 15 1
+sole exception 3469A
+23 vertices, independence histogram [(7, 8)]
+== 93-twostep/check.py
+four groups 1 16 80 164 160 80 16
+Lean table, 16 profiles and 8 symmetries OK
+path 1 14 64 127 123 60 12
+path 256 exterior masks and reversal OK
+path 16 partitions OK
+two edges 1 13 52 78 39
+two edges 16 masks OK
+order 22 counts 1 22 165 550 880 660 187
+order 27 counts 1 27 259 1162 2675 3203 1864 410
+== 91-redirect/audit91.py --full
+Counter({'labels': 226380, 'systems': 951, 'residual': 96, 'collision_ok': 91, 'labelled_systems': 70})
+Counter({(4, 1, 0, 3): 96})
+== 94-synthesis/check.py
+order edges alpha maxima
+22 66 6 187
+27 92 7 410
+35 140 8 3360
+45 225 10 1539
+52 283 11 11303
+58 348 12 32625
+63 378 13 20790
+rank 9 rows [232, 197] order <= 25
+rank 10 rows [320, 285, 238] order <= 38
+rank 11 rows [408, 381, 334, 283] order <= 49
+rank 12 rows [512, 477, 438, 387, 344] order <= 62
+pieces 2 contacts >= 15
+pieces 4 contacts >= 54
+pieces 8 contacts >= 157
+pieces 16 contacts >= 408
+cap 12 prefix 5 T4 <= 13
+cap 13 prefix 6 T4 <= 16
+cap 14 prefix 7 T4 <= 18
+five extensions at slack two checked
+exposure at 12 [(0, 4), (1, 5), (16, 45), (17, 46), (19, 53), (43, 56)] score 76
+cut 15, protected / unrestricted 19 21
+Ramsey floors up to 64 0 2 5 8 13 17 22 27 35 39 45 52 58 63 67 71 79 83 89 96 102 108 116 122 129 134 140 144 150 156 162 167 176 180 187 193 200 206 213 219 226 233 240 247 256 262 269 276 284 289 295 301 308 312 318 324 331 337 344 349 356 363 370 376 386
+threshold 4 cap >= 14 prefix 7 bound 18
+threshold 5 cap >= 32 prefix 16 bound 47
+threshold 6 cap >= 126 prefix 64 bound 189
+full rows on five vertices, h/t counts 1/1=4790 1/2=7440 1/3=3710 1/4=430 1/5=1 2/3=3710 2/4=430 2/5=1
+positive spoke counts 3110
+four tops, shapes / labellings / forced exchange 91 226380 96

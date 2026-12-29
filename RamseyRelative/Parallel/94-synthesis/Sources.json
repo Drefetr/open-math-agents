@@ -1,0 +1,577 @@
+{
+  "repo": "Drefetr/open-math-agents",
+  "base": "2769369847204c86047042aa5c5c99864268f210",
+  "tree": "74de6b7f5a1b0aa5eb8c25ea9841e05582e2ac91",
+  "branches": [
+    {
+      "ref": "research/rr-78-return",
+      "sha": "c916d9f8913a85ffe64ab36710e451eb3e782f6a",
+      "commits": 1,
+      "history": [
+        "c916d9f8913a85ffe64ab36710e451eb3e782f6a"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/78-return/Checks.md": [
+          "100644",
+          "76efe30cbc04323fd11a51cc75698050082a9570"
+        ],
+        "RamseyRelative/Parallel/78-return/Local.lean": [
+          "100644",
+          "a3149212da0f4e751c62bede08333fae211a222b"
+        ],
+        "RamseyRelative/Parallel/78-return/Ordered.lean": [
+          "100644",
+          "f9397e7de32bc2e12f857aa5914862ea76d37761"
+        ],
+        "RamseyRelative/Parallel/78-return/Pack.lean": [
+          "100644",
+          "fec5216df986c4b34e56d9183d5ab1d7bd53cbcc"
+        ],
+        "RamseyRelative/Parallel/78-return/Packing.md": [
+          "100644",
+          "6c725a4b799df7bf0b2c9b89e365f554fffb72c0"
+        ],
+        "RamseyRelative/Parallel/78-return/Pair.lean": [
+          "100644",
+          "a6fbaf767f842d667848c11704d139aed09859d2"
+        ],
+        "RamseyRelative/Parallel/78-return/PairCount.lean": [
+          "100644",
+          "f9b0503b589681bdc7236e693f142d75bdf1dac1"
+        ],
+        "RamseyRelative/Parallel/78-return/README.md": [
+          "100644",
+          "3dff4591b58077e15d94967fdf3213c571b3cd04"
+        ],
+        "RamseyRelative/Parallel/78-return/Return.lean": [
+          "100644",
+          "b817a27b5da54e273317c2c0f91fa583402a08b6"
+        ],
+        "RamseyRelative/Parallel/78-return/Returns.md": [
+          "100644",
+          "1203581a0d931381f641da5e7463b323dcc0d1ee"
+        ],
+        "RamseyRelative/Parallel/78-return/check.py": [
+          "100644",
+          "a841440eab36d923ed781669926ba18ac314e5ca"
+        ],
+        "RamseyRelative/Parallel/78-return/replay.sh": [
+          "100644",
+          "a90da6f6601c9ca4ab38b245ee6d08ad541688d0"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-79-tips",
+      "sha": "eff1dafaa2dd77c9d8a6ee60eccccbe398d8df10",
+      "commits": 1,
+      "history": [
+        "eff1dafaa2dd77c9d8a6ee60eccccbe398d8df10"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/79-tips/Equality.md": [
+          "100644",
+          "8fab897cc1ac18f5c587481f04a380660e00186b"
+        ],
+        "RamseyRelative/Parallel/79-tips/Examples.md": [
+          "100644",
+          "a72e9d8ad157cd205e08b6a4025528d7b9c7e81a"
+        ],
+        "RamseyRelative/Parallel/79-tips/README.md": [
+          "100644",
+          "5cb165221583bc7f13dfefa5e97241cb62faba11"
+        ],
+        "RamseyRelative/Parallel/79-tips/Tips79.lean": [
+          "100644",
+          "8c821ac07a0d6b81e5f1eab376d4e43d1b4b3ffb"
+        ],
+        "RamseyRelative/Parallel/79-tips/check.py": [
+          "100644",
+          "0c36ab160f4de8c0f49f2cde60629d2afded46f8"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-80-completion",
+      "sha": "0fe67d50affbef0b5b46cffd2d7aa4abad9cd77a",
+      "commits": 1,
+      "history": [
+        "0fe67d50affbef0b5b46cffd2d7aa4abad9cd77a"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/80-completion/Checks.md": [
+          "100644",
+          "b29ddffc4fb3579cfcbf8e58e813d86a987595fa"
+        ],
+        "RamseyRelative/Parallel/80-completion/Completion80.lean": [
+          "100644",
+          "51f89f6773df0d6634423b87d3a48afde422d2a6"
+        ],
+        "RamseyRelative/Parallel/80-completion/Exchanges.md": [
+          "100644",
+          "49a19a7fad02755b7a9a3717eb459ace53a03fcb"
+        ],
+        "RamseyRelative/Parallel/80-completion/README.md": [
+          "100644",
+          "81fc6db5b025c7bf0381ca38aebcdc4bdb00fdf8"
+        ],
+        "RamseyRelative/Parallel/80-completion/Slots80.lean": [
+          "100644",
+          "4b24f188c92dd4d76a6d5d8b1fa0bfb4b7dd0e67"
+        ],
+        "RamseyRelative/Parallel/80-completion/Stars80.lean": [
+          "100644",
+          "2502d618c855d0a09ce5b2b6b9ee4dc35df91e5d"
+        ],
+        "RamseyRelative/Parallel/80-completion/check.py": [
+          "100644",
+          "d945eb59adbb2dfc199a22ffdb1ca3c95b10daa1"
+        ],
+        "RamseyRelative/Parallel/80-completion/replay.sh": [
+          "100644",
+          "b99340dc988fbb7de95acdd78ecf75f8029bbaf9"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-81-weak",
+      "sha": "047ce34eab399fc72419b77a6649a0c28101d95a",
+      "commits": 1,
+      "history": [
+        "047ce34eab399fc72419b77a6649a0c28101d95a"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/81-weak/Contacts81.lean": [
+          "100644",
+          "ed6ee4a87424d3bb1247a50a4e61c55d73a139ef"
+        ],
+        "RamseyRelative/Parallel/81-weak/README.md": [
+          "100644",
+          "afc06ad5501d22652e8f2994ab245f00d6b9fa86"
+        ],
+        "RamseyRelative/Parallel/81-weak/control.py": [
+          "100644",
+          "272c9a76be21e9033aa9cc2ee76b55ba340f0a21"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-82-incidence",
+      "sha": "584d471f57afe5082057864ff2a36494340a0f9a",
+      "commits": 1,
+      "history": [
+        "584d471f57afe5082057864ff2a36494340a0f9a"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/82-incidence/Matching.md": [
+          "100644",
+          "7acae7ef909a848e28d32c25536031d701435712"
+        ],
+        "RamseyRelative/Parallel/82-incidence/README.md": [
+          "100644",
+          "5dd3923278c69ada318eec4d776f0c40794d73bc"
+        ],
+        "RamseyRelative/Parallel/82-incidence/Sink.md": [
+          "100644",
+          "e8a71fccaea074dcf2dc098263954dc50e8ad0f0"
+        ],
+        "RamseyRelative/Parallel/82-incidence/Source.md": [
+          "100644",
+          "14559784eeddd423d326dd3da011a3a2baae7b21"
+        ],
+        "RamseyRelative/Parallel/82-incidence/Wheel82.lean": [
+          "100644",
+          "8954bd1df972a384e2af84cf5588a7b8dd81319d"
+        ],
+        "RamseyRelative/Parallel/82-incidence/check.py": [
+          "100644",
+          "81248a30b66e014540a707382643511149b12d9f"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-83-deficit",
+      "sha": "c30c53012ec90dea256fc8fc9713293cc11dc0eb",
+      "commits": 1,
+      "history": [
+        "c30c53012ec90dea256fc8fc9713293cc11dc0eb"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/83-deficit/Deficit83.lean": [
+          "100644",
+          "7ab84b1fc263bcd6c92dc7a3236231df3785c714"
+        ],
+        "RamseyRelative/Parallel/83-deficit/README.md": [
+          "100644",
+          "c9c2a82b2f76295196d9fbd9afd8ad2b1c2a1128"
+        ],
+        "RamseyRelative/Parallel/83-deficit/check.py": [
+          "100644",
+          "66081437854d19a809a02a58deba9b03cd3bc8cf"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-84-rows",
+      "sha": "96bbc2fa43f0dc7b7ca443b39daf380518e9a474",
+      "commits": 1,
+      "history": [
+        "96bbc2fa43f0dc7b7ca443b39daf380518e9a474"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/84-rows/Checks.md": [
+          "100644",
+          "1d6201a51de291ba186048e92120717f9295280d"
+        ],
+        "RamseyRelative/Parallel/84-rows/Cut84.lean": [
+          "100644",
+          "927bb0ebd10fefb6464fe54319c1a593e6e7ab38"
+        ],
+        "RamseyRelative/Parallel/84-rows/README.md": [
+          "100644",
+          "b10a2574f5e9043da1a545ac1bbd76676a435417"
+        ],
+        "RamseyRelative/Parallel/84-rows/Rank.md": [
+          "100644",
+          "68bfd3b3abe8013c056f1f4ade24c21ee72523fe"
+        ],
+        "RamseyRelative/Parallel/84-rows/Rank84.lean": [
+          "100644",
+          "56815a0fbbdb006639a898d7858b937491c7ad1a"
+        ],
+        "RamseyRelative/Parallel/84-rows/Rows.md": [
+          "100644",
+          "325229bb56578b50c5061dc4d633b2a9eee0412b"
+        ],
+        "RamseyRelative/Parallel/84-rows/Rows84.lean": [
+          "100644",
+          "799d826e50828fd47c4b05b0ee22376b9724bb18"
+        ],
+        "RamseyRelative/Parallel/84-rows/Slots84.lean": [
+          "100644",
+          "00f4c721bf6362cf0c39677288f72a8bacc55490"
+        ],
+        "RamseyRelative/Parallel/84-rows/check52.py": [
+          "100644",
+          "dad18a4de237214db616c1302e6ae705ea3db430"
+        ],
+        "RamseyRelative/Parallel/84-rows/kolodyazhny52.g6": [
+          "100644",
+          "2eb0ec93a32aab99605572900d5329505746157f"
+        ],
+        "RamseyRelative/Parallel/84-rows/replay.sh": [
+          "100644",
+          "50265d1a88d6e6c0ea122f6e2be254aaae7ed089"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-85-critical",
+      "sha": "6e1828b8c932a7ea9dfe78d028384400a4f92ad6",
+      "commits": 2,
+      "history": [
+        "150c473b32a8ba705c730c43957d360f29292810",
+        "6e1828b8c932a7ea9dfe78d028384400a4f92ad6"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/85-critical/Contacts.md": [
+          "100644",
+          "d76bbd9318231c0ad106f7391b2da9b06e0123e0"
+        ],
+        "RamseyRelative/Parallel/85-critical/Critical85.lean": [
+          "100644",
+          "3387ef45bcb659d9a6168aaa1230fee3190e6612"
+        ],
+        "RamseyRelative/Parallel/85-critical/README.md": [
+          "100644",
+          "08c45aeb36301caaab50546baec605d893981778"
+        ],
+        "RamseyRelative/Parallel/85-critical/RankEleven.md": [
+          "100644",
+          "2dfc2853ebfa9312e75f342cb6a9aa0d6aa0dd89"
+        ],
+        "RamseyRelative/Parallel/85-critical/RankEleven85.lean": [
+          "100644",
+          "420ab73ebddaf8bbe0d20cebced586a5f0d77ad1"
+        ],
+        "RamseyRelative/Parallel/85-critical/check.py": [
+          "100644",
+          "0fb98c9d5d357023e1ec516294048ba76b390e35"
+        ],
+        "RamseyRelative/Parallel/85-critical/order52.py": [
+          "100644",
+          "c7076a4c91258a564200152c951ce68eed35ab11"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-86-forest",
+      "sha": "e08a0340ed6071ec9c944cd95fa985c14a8252fe",
+      "commits": 1,
+      "history": [
+        "e08a0340ed6071ec9c944cd95fa985c14a8252fe"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/86-forest/Audit86.lean": [
+          "100644",
+          "9eb429b6791b7a474d0ffc2a0bf0b152c32b1946"
+        ],
+        "RamseyRelative/Parallel/86-forest/Forest86.lean": [
+          "100644",
+          "f29c5cf141775038f6efe91aa52e08577cdb4a1b"
+        ],
+        "RamseyRelative/Parallel/86-forest/Merge.md": [
+          "100644",
+          "7e127b8b8b87149f6ea12f282a74e7f0ba90443a"
+        ],
+        "RamseyRelative/Parallel/86-forest/README.md": [
+          "100644",
+          "9745229418e73fbe8caa6dfce5ce6c01d6b49262"
+        ],
+        "RamseyRelative/Parallel/86-forest/Tops.md": [
+          "100644",
+          "bd010c0adc22e948a64380dc5a4bf1e5ef796d07"
+        ],
+        "RamseyRelative/Parallel/86-forest/check.py": [
+          "100644",
+          "4e9cdfa93d96abe3c0f6005efd44932bdc6b371b"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-87-twins",
+      "sha": "44abcad368c396cfa9cc00f8f6fd1b5b5b994544",
+      "commits": 1,
+      "history": [
+        "44abcad368c396cfa9cc00f8f6fd1b5b5b994544"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/87-twins/Masks.md": [
+          "100644",
+          "3c8cda9f2ccb3aae75c80acf4d782505984c0608"
+        ],
+        "RamseyRelative/Parallel/87-twins/README.md": [
+          "100644",
+          "6dd75098a7235242836e6c93a3839be17d272dc1"
+        ],
+        "RamseyRelative/Parallel/87-twins/Rows.md": [
+          "100644",
+          "2c3e9411e5bbad49f8c182470252c89bcbd92fef"
+        ],
+        "RamseyRelative/Parallel/87-twins/Twins87.lean": [
+          "100644",
+          "5974ff916c4a6c428aa6b480568d9726692af002"
+        ],
+        "RamseyRelative/Parallel/87-twins/control.py": [
+          "100644",
+          "06236296b2777bae3b73cb63a58730a13d0610f1"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-88-six",
+      "sha": "4f8319fed8d87877231256b06322bb32817669b1",
+      "commits": 1,
+      "history": [
+        "4f8319fed8d87877231256b06322bb32817669b1"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/88-six/Exterior.md": [
+          "100644",
+          "48254eca83a6c4e023de323f5acec3df4b8604c4"
+        ],
+        "RamseyRelative/Parallel/88-six/Four.md": [
+          "100644",
+          "4a16b05dec4daebd39e2683f931801cf8b31e81d"
+        ],
+        "RamseyRelative/Parallel/88-six/Gap.md": [
+          "100644",
+          "ce25d5bf49f332202438e9bda5f51a09894a5911"
+        ],
+        "RamseyRelative/Parallel/88-six/README.md": [
+          "100644",
+          "63c3746a093d7ed3f6c774fa3eecddd68fd36d80"
+        ],
+        "RamseyRelative/Parallel/88-six/Trace88.lean": [
+          "100644",
+          "880afa1114bd00f49402e6385890ecbd5c44803d"
+        ],
+        "RamseyRelative/Parallel/88-six/check.py": [
+          "100644",
+          "6585a51aa8d8488b8c55aaf9b9f2704c88f82f65"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-89-unequal",
+      "sha": "124e15a2c18e23d1e6425cbbfcb5c98dfd05f4ea",
+      "commits": 1,
+      "history": [
+        "124e15a2c18e23d1e6425cbbfcb5c98dfd05f4ea"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/89-unequal/Exposure.lean": [
+          "100644",
+          "a4b19725d0c844a1fdc0368773992ad89c67f969"
+        ],
+        "RamseyRelative/Parallel/89-unequal/README.md": [
+          "100644",
+          "ea718ac7f938320a6dd28a55f78b75aa4a7a2e2e"
+        ],
+        "RamseyRelative/Parallel/89-unequal/Shore.md": [
+          "100644",
+          "22324d5b66d96f90ac37a25442a3b1d8e777a2fa"
+        ],
+        "RamseyRelative/Parallel/89-unequal/check.py": [
+          "100644",
+          "cee533400820a27edcf01ac958f9c086470b1652"
+        ],
+        "RamseyRelative/Parallel/89-unequal/replay.sh": [
+          "100644",
+          "a25b854e542a3d798e13b9915ddb1331f8e78313"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-90-path",
+      "sha": "466cef0b94e3c23aabb1f82e6fe34ed23cc8412e",
+      "commits": 1,
+      "history": [
+        "466cef0b94e3c23aabb1f82e6fe34ed23cc8412e"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/90-path/Path90.lean": [
+          "100644",
+          "adb5aad19da7c828c68ea8e978c436334ebc57b7"
+        ],
+        "RamseyRelative/Parallel/90-path/README.md": [
+          "100644",
+          "816f05dade5ed4762be4af56b5d5600a2cb3b0a6"
+        ],
+        "RamseyRelative/Parallel/90-path/check.py": [
+          "100644",
+          "371d68e0068f62727330ca00b0b75c400cb1021d"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-91-redirect",
+      "sha": "3778ff131de1949b36fceb777a18c68e78fb1c91",
+      "commits": 2,
+      "history": [
+        "e62aeba29675886dd8975ced92145e3a7caf1a89",
+        "3778ff131de1949b36fceb777a18c68e78fb1c91"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/91-redirect/Four.lean": [
+          "100644",
+          "c18e534287902321614ab42f61940adaf98ad94b"
+        ],
+        "RamseyRelative/Parallel/91-redirect/Four.md": [
+          "100644",
+          "3eefc0fe548aefb208bb16d743a6fe85cc4252b7"
+        ],
+        "RamseyRelative/Parallel/91-redirect/Profile.lean": [
+          "100644",
+          "8ed84ac26ce3cf18f7d3715ae514e5de7567d860"
+        ],
+        "RamseyRelative/Parallel/91-redirect/README.md": [
+          "100644",
+          "537a7c9108b8f29e1190668ccd7f9035c9486394"
+        ],
+        "RamseyRelative/Parallel/91-redirect/Refill.lean": [
+          "100644",
+          "13127e4808598fbcab3714e898c16a2b61c525e6"
+        ],
+        "RamseyRelative/Parallel/91-redirect/audit91.py": [
+          "100644",
+          "a050624c80c2b5a7d0c871bbc278046610690495"
+        ],
+        "RamseyRelative/Parallel/91-redirect/check.py": [
+          "100644",
+          "ff39ad8f6feb63265f56dc848fbbf05480c2f7f8"
+        ],
+        "RamseyRelative/Parallel/91-redirect/four.py": [
+          "100644",
+          "812865ca0e584bdba1d7c8de5ba9168b36a93a1d"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-92-equality",
+      "sha": "82742033da2a8bb0d360d04cbb9acf8998986f48",
+      "commits": 1,
+      "history": [
+        "82742033da2a8bb0d360d04cbb9acf8998986f48"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/92-equality/Audit92.lean": [
+          "100644",
+          "e95bd0eba5c4bb8f3e181252d4cd7a87db69e782"
+        ],
+        "RamseyRelative/Parallel/92-equality/Inputs.txt": [
+          "100644",
+          "2e789d34cc3fdfa2e2546a95160ffc70f57c70f3"
+        ],
+        "RamseyRelative/Parallel/92-equality/Pairs92.lean": [
+          "100644",
+          "15bd1a43b0f09c65a838c8755aeb122acc02f4d9"
+        ],
+        "RamseyRelative/Parallel/92-equality/README.md": [
+          "100644",
+          "c5b563006215080a81d79ca682fefbdacbffa462"
+        ],
+        "RamseyRelative/Parallel/92-equality/Replay.txt": [
+          "100644",
+          "075891766242e271451f7ee27f986ed326074f01"
+        ],
+        "RamseyRelative/Parallel/92-equality/Return92.lean": [
+          "100644",
+          "0ad0d1b1db8f9af0bb4e001eb824e849aa69623b"
+        ],
+        "RamseyRelative/Parallel/92-equality/Three92.lean": [
+          "100644",
+          "c06d4ed88d75f3fdd7bf518a4705e091dee6867e"
+        ],
+        "RamseyRelative/Parallel/92-equality/Witnesses.md": [
+          "100644",
+          "b603668a0b2cb9a07983e5df1fab932610589670"
+        ],
+        "RamseyRelative/Parallel/92-equality/check.py": [
+          "100644",
+          "02bfd9860fef16aefea7e6b5f6bb99809df0c309"
+        ],
+        "RamseyRelative/Parallel/92-equality/replay.sh": [
+          "100644",
+          "25efbd273c11b4838931586c418d3e70b759631d"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-93-twostep",
+      "sha": "fcb01ea387cb964319f4c494297b63a7122797f7",
+      "commits": 1,
+      "history": [
+        "fcb01ea387cb964319f4c494297b63a7122797f7"
+      ],
+      "files": {
+        "RamseyRelative/Parallel/93-twostep/README.md": [
+          "100644",
+          "9baf45e5a1297d9931bcb004b3d2a2f4dcbe198f"
+        ],
+        "RamseyRelative/Parallel/93-twostep/Shared93.lean": [
+          "100644",
+          "196d8255fd05a8449f242073a110c1a28d217a4f"
+        ],
+        "RamseyRelative/Parallel/93-twostep/check.py": [
+          "100644",
+          "eb7359ee16c85293ef5838a6602f2be9307a650d"
+        ],
+        "RamseyRelative/Parallel/93-twostep/replay.sh": [
+          "100644",
+          "bd3d11fc504b179142940b3a3348f445eea23979"
+        ]
+      }
+    }
+  ]
+}

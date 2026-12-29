@@ -1,0 +1,17 @@
+c916d9f8913a85ffe64ab36710e451eb3e782f6a 78-return 1 commits 12 files verified
+eff1dafaa2dd77c9d8a6ee60eccccbe398d8df10 79-tips 1 commits 5 files verified
+0fe67d50affbef0b5b46cffd2d7aa4abad9cd77a 80-completion 1 commits 8 files verified
+047ce34eab399fc72419b77a6649a0c28101d95a 81-weak 1 commits 3 files verified
+584d471f57afe5082057864ff2a36494340a0f9a 82-incidence 1 commits 6 files verified
+c30c53012ec90dea256fc8fc9713293cc11dc0eb 83-deficit 1 commits 3 files verified
+96bbc2fa43f0dc7b7ca443b39daf380518e9a474 84-rows 1 commits 11 files verified
+6e1828b8c932a7ea9dfe78d028384400a4f92ad6 85-critical 2 commits 7 files verified
+e08a0340ed6071ec9c944cd95fa985c14a8252fe 86-forest 1 commits 6 files verified
+44abcad368c396cfa9cc00f8f6fd1b5b5b994544 87-twins 1 commits 5 files verified
+4f8319fed8d87877231256b06322bb32817669b1 88-six 1 commits 6 files verified
+124e15a2c18e23d1e6425cbbfcb5c98dfd05f4ea 89-unequal 1 commits 5 files verified
+466cef0b94e3c23aabb1f82e6fe34ed23cc8412e 90-path 1 commits 3 files verified
+3778ff131de1949b36fceb777a18c68e78fb1c91 91-redirect 2 commits 8 files verified
+82742033da2a8bb0d360d04cbb9acf8998986f48 92-equality 1 commits 10 files verified
+fcb01ea387cb964319f4c494297b63a7122797f7 93-twostep 1 commits 4 files verified
+Round 7: 16 heads 18 commits 102 additions

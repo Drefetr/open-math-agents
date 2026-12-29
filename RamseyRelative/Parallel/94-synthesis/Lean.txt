@@ -1,0 +1,58 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Return 2 reports
+Pack 1 reports
+Ordered 4 reports
+Pair 3 reports
+PairCount 3 reports
+Local 3 reports
+PASS math 6 new modules, 16 reports and individual checks
+replaying All94 with --fresh
+PASS fresh replay math
+Four 4 reports
+PASS four 1 new modules, 4 reports and individual checks
+replaying All94 with --fresh
+PASS fresh replay four
+patching file Capacity.lean
+Base 44 modules, source hashes matched
+Tips79 4 reports
+Completion80 4 reports
+Slots80 3 reports
+Stars80 6 reports
+Contacts81 4 reports
+Wheel82 2 reports
+Deficit83 9 reports
+Cut84 2 reports
+Rank84 1 reports
+Rows84 2 reports
+Slots84 3 reports
+Critical85 10 reports
+RankEleven85 9 reports
+Forest86 0 reports
+Twins87 9 reports
+Trace88 4 reports
+Exposure 4 reports
+Path90 4 reports
+Profile 2 reports
+Refill 3 reports
+Return92 0 reports
+Shared93 4 reports
+Erdos151.RamseyRelative.Gap.Round94.seven_gain {C : Nat} (hc : 14 ≤ C) (seed : 27 ≤ M 7) : M (C - 7) + 35 ≤ M C
+'Erdos151.RamseyRelative.Gap.Round94.seven_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.six_gain {C : Nat} (hc : 12 ≤ C) (seed : 22 ≤ M 6) : M (C - 6) + 29 ≤ M C
+'Erdos151.RamseyRelative.Gap.Round94.six_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.leaf_charge (w a d : Nat) (lo : 9 ≤ a) (r9 : a = 9 → 14 ≤ d) (r10 : a = 10 → 7 ≤ d)
+  (r11 : a = 11 → 3 ≤ d) : charge w ≤ w * a + d
+'Erdos151.RamseyRelative.Gap.Round94.leaf_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round94.high_degree {p : Nat} (hp : 12 ≤ p) (seed : 58 ≤ M 12)
+  (secant : (p - 1) * (p - 2) + 16 * (M p - p - 1) ≤ 72 * (p - 1) + 14) : False
+'Erdos151.RamseyRelative.Gap.Round94.high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint94 4 reports
+Audit86 12 reports
+Three92 0 reports
+Pairs92 0 reports
+Audit92 10 reports
+PASS main 27 new modules, 115 reports and individual checks
+replaying All94 with --fresh
+PASS fresh replay main
+PASS all 33 participant modules plus Joint94
