@@ -1,0 +1,8 @@
+13 supports A B P 27 12 12
+13 masks hits compatible_pairs damage_cases 8192 79 407 2030
+13 mu delta price 4 4 4
+13 path separate shared forbidden 5 4 []
+13 path separate shared forbidden 8 8 [1, 2, 6, 9]
+cube 7 degree A B F single 29 99 29 13 24
+cube 7 single pairs min_misses 8128 4
+cube 7 B pairs min_misses 8001 6
