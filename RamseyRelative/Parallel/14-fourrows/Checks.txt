@@ -1,0 +1,19 @@
+independent masks: - x y z u v w t xz xu yu zu yv xw yw zw uw xt zt vt xzu xzw xuw yuw zuw xzt xzuw
+triangle patterns 128, trace tests 384, both elimination orders agree
+orders 3-5: {'graphs': 400, 'pairs': 9860, 'far': 4358, 'triples': 60}
+K5,4: 47 rows, none meeting both given traces, four rows impossible
+four-contact profile ((0, 0, -1), (0, 1, -1), (1, -1, 0), (1, -1, 1)) patterns 13
+opposite two fours, five-contact profiles 2 patterns 4
+total, both signs, sign 0 only, sign 1 only, unresolved
+4+4 vs 6+5: 259584 257344 928 928 384
+4+5 vs 5+5: 137540 117402 9999 9999 140
+loss at most one verified on each sign of every tuple
+ambient n, bare, marked, triangles: 1508 2449 560 400
+base cap <= 22, forced wheel incidences: 40
+guards: 320 exterior rank bound 665 safe cap bound 666
+sign 0 both shores blocked for independent rows, both bipartite OK
+type words 78125 after forced conflicts 1817 survivors 0
+free rows [[11, 19, 38, 39, 40, 47, 48, 49, 50, 56, 58, 63, 64, 65], [6, 7, 8, 9, 26, 27, 28, 29, 30, 32, 34, 41], [11, 19, 38, 39, 40, 47, 48, 49, 50, 56, 58, 60], [6, 7, 8, 9, 26, 27, 28, 29, 30, 32, 34, 41, 63, 64, 65], [], [6, 7, 8, 9, 26, 27, 28, 29, 30, 32, 34, 41, 61], [11, 19, 38, 39, 40, 47, 48, 49, 50, 56, 58]] masks 27
+sign 1 both shores blocked for independent rows, both bipartite OK
+type words 78125 after forced conflicts 1817 survivors 0
+free rows [[10, 18, 41, 42, 43, 51, 52, 53, 54, 55, 57, 59, 63, 64, 65], [14, 15, 16, 17, 26, 27, 28, 29, 30, 32, 34, 38], [10, 18, 41, 42, 43, 51, 52, 53, 54, 55, 57, 59, 60], [14, 15, 16, 17, 26, 27, 28, 29, 30, 32, 34, 38, 63, 64, 65], [], [14, 15, 16, 17, 26, 27, 28, 29, 30, 32, 34, 38, 61], [10, 18, 41, 42, 43, 51, 52, 53, 54, 55, 57, 59]] masks 27
