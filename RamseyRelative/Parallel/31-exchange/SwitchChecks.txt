@@ -1,0 +1,5 @@
+masks 8192 independent 183 maxima 39
+pure 0, pure 1, mixed 14 11 14
+rows 599 only 0, only 1, both 89 44 466
+required 0 avoiding both gaps 76
+two-erasure row [1, 4, 7, 8, 10, 11] edges [(7, 8), (10, 11)] pure supports hit 25

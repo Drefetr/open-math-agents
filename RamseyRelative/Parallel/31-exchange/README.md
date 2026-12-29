@@ -1,5 +1,9 @@
 # 31 · A removable spoke clause need not give an induced extension
 
+**Follow-up.** [Two.md](Two.md) gives a different family requiring exactly
+**two** old pair changes. Even arbitrary additions without erasures fail
+there. The one-change optimum below concerns the original family.
+
 **No.** For every sufficiently large exact safe cap $C$ there is a finite
 K₄-free noncolourable host with a strict first payment maximiser $a$.
 Deleting $a$ terminates the walk. For **every** good signing of the
@@ -365,10 +369,9 @@ full-pattern witnesses are themselves blocked by bare spokes, and a
 separate maximum answers rows that abandon those spokes. No protected
 incidences are assumed in §4.
 
-The construction settles the unchanged-side question. It leaves open
-whether an arbitrary one-deletion instance under the removable-clause
-hypothesis always has a comparison after **one** old pair change, or
-even an unrestricted comparison in full generality. There is no
+The construction settles the unchanged-side question. The [follow-up](Two.md)
+refutes universal sufficiency of one old pair change. The unrestricted
+comparison in full generality remains open. There is no
 alternating boundary, outside saturation or criticality hypothesis in
 the proof, and no inference about a longer walk.
 
