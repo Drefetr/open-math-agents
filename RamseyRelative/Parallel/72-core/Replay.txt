@@ -1,0 +1,430 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+58-audit d387151802181d2f64e2ba4bb207ea3619ef379e
+70-partite b04a3f7678a0f04d8a0deef312ff1a55879a50b0
+71-negative 49b208726eb91ff66de7c16195fd9685207c13e0
+76-assembly 44291322ce6f39f10d31a222cea50eaa291fb119
+41bbee00dc6a61e22cc300198633e8f80dd45dc90421fbe75d78a72289bc68b2  Partite70.lean
+a9485dc37c3954787eb306ceb8cdce0fb00b356a7630ecab44df041eac4b89df  Negative71.lean
+79ecbd88b7026d2a0af659a411289604002993d0a951f1b25d21d3871b1f2254  R6Contracts.lean
+6c2c9a030f660738acb23a7f9c5ad8e466ecec0675c080723115aad3ba9b2b92  Glue72.lean
+706650b36ecd1ef08b384e0d5858a643c8f27089ca2572c06821de1855df5d5f  Chain72.lean
+049ba627c74638eab9ef6e7719efdaa532d5ef5a682019aad072d0f344da00a8  Rim72.lean
+e18122426d70c3a5bb5a82742a7c5c0d8ec384e45deecacd9dfd69f52f284e5c  Transport72.lean
+fc21d5991ac10ab6a253eff0146419e8918582b3b315698328cf9e6969208197  Thin72.lean
+7be3e1c1a8eeae223022de378dde12519094c33a280a495a9136e6c7c7c6247f  Core72.lean
+06699b5068f97eda9ed8d891373eef42027aea427e492e6f7bfa531861b80252  Audit72.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Partite70
+checking Negative71
+checking R6Contracts
+checking Glue72
+checking Chain72
+checking Rim72
+checking Transport72
+checking Thin72
+checking Core72
+checking Audit72
+Price58.R6.Paint72 {X : Type} (H : Price58.Graph X) : Type
+'Price58.R6.Paint72' does not depend on any axioms
+Price58.R6.Negative72 : Type 1
+'Price58.R6.Negative72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Distant72 (same : Bool) : Type 1
+'Price58.R6.Distant72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72 {X I T : Type} (G : Price58.Graph X) (V : I → Type) : Type
+'Price58.R6.Glue72' does not depend on any axioms
+Price58.R6.Glue72.Space {I : Type} (X : Type) (V : I → Type) : Type
+'Price58.R6.Glue72.Space' does not depend on any axioms
+Price58.R6.Glue72.emb {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I)
+  (v : V i) : Price58.R6.Glue72.Space X V
+'Price58.R6.Glue72.emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.port {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I) (a : T) :
+  g.emb i (g.l i a) = Sum.inl (g.r i a)
+'Price58.R6.Glue72.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.cases_emb {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I)
+  (v : V i) : (∃ a, v = g.l i a) ∨ g.emb i v = Sum.inr ⟨i, v⟩
+'Price58.R6.Glue72.cases_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.injective {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I) :
+  Function.Injective (g.emb i)
+'Price58.R6.Glue72.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.boundary {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) {i : I}
+  {v : V i} {x : X} (e : g.emb i v = Sum.inl x) : ∃ a, v = g.l i a ∧ x = g.r i a
+'Price58.R6.Glue72.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.overlap {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) {i j : I}
+  (ne : i ≠ j) {u : V i} {v : V j} (e : g.emb i u = g.emb j v) : ∃ a, u = g.l i a
+'Price58.R6.Glue72.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.copy {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I) :
+  Price58.Graph (Price58.R6.Glue72.Space X V)
+'Price58.R6.Glue72.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.graph {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) :
+  Price58.Graph (Price58.R6.Glue72.Space X V)
+'Price58.R6.Glue72.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.edges {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V)
+  {x y : Price58.R6.Glue72.Space X V} (e : g.graph.adj x y) :
+  (∃ a b, x = Sum.inl a ∧ y = Sum.inl b ∧ G.adj a b) ∨ ∃ i u v, x = g.emb i u ∧ y = g.emb i v ∧ (g.H i).adj u v
+'Price58.R6.Glue72.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.base_iff {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (x y : X) :
+  g.graph.adj (Sum.inl x) (Sum.inl y) ↔ G.adj x y
+'Price58.R6.Glue72.base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.push {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I)
+  {x y : V i} (h : (g.H i).adj x y) : (g.copy i).adj (g.emb i x) (g.emb i y)
+'Price58.R6.Glue72.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.part_iff {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) (i : I)
+  (x y : V i) : g.graph.adj (g.emb i x) (g.emb i y) ↔ (g.H i).adj x y
+'Price58.R6.Glue72.part_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.clique {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) {i : I}
+  {v : V i} (C : Set (Price58.R6.Glue72.Space X V)) (mem : Sum.inr ⟨i, v⟩ ∈ C) (other : ∃ y ∈ C, Sum.inr ⟨i, v⟩ ≠ y)
+  (adj : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → g.graph.adj x y) (x : Price58.R6.Glue72.Space X V) : x ∈ C → ∃ u, x = g.emb i u
+'Price58.R6.Glue72.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.four {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V) [Fintype X]
+  [Fintype I] [(i : I) → Fintype (V i)] (b : Price58.Walk.FourFreeOn G Finset.univ)
+  (p : ∀ (i : I), Price58.Walk.FourFreeOn (g.H i) Finset.univ) : Price58.Walk.FourFreeOn g.graph Finset.univ
+'Price58.R6.Glue72.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Glue72.paint {X I T : Type} {G : Price58.Graph X} {V : I → Type} (g : Price58.R6.Glue72 G V)
+  (b : Price58.R6.Paint72 G) (p : (i : I) → Price58.R6.Paint72 (g.H i))
+  (ok : ∀ (i : I) (a d : T), (g.H i).adj (g.l i a) (g.l i d) → (p i).c (g.l i a) (g.l i d) = b.c (g.r i a) (g.r i d)) :
+  ∃ s, ∀ (x y : X), s.c (Sum.inl x) (Sum.inl y) = b.c x y
+'Price58.R6.Glue72.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.chain72 (n : Price58.R6.Negative72) (same : Bool) : Price58.R6.Distant72 same
+'Price58.R6.chain72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.chain72_path (n : Price58.R6.Negative72) (same : Bool) :
+  have N := if same = true then 6 else 7;
+  have d := Price58.R6.chain72 n same;
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (j : Fin 4) (x : Fin (N + 2)), (↑x = if ↑j < 2 then ↑j else N + ↑j - 2) → f x = d.p j) ∧
+        (∀ (x y : Fin (N + 2)), d.H.adj (f x) (f y) ↔ ↑x + 1 = ↑y ∨ ↑y + 1 = ↑x) ∧
+          ∀ (x y : Fin (N + 2)), ↑x + 2 = ↑y → ¬d.H.adj (f x) (f y)
+'Price58.R6.chain72_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Rim72.Base : Type
+'Price58.R6.Rim72.Base' does not depend on any axioms
+Price58.R6.Rim72.base : Price58.Graph Price58.R6.Rim72.Base
+'Price58.R6.Rim72.base' depends on axioms: [propext]
+Price58.R6.Rim72.base_tri : Price58.R6.Rim72.base.TriangleFree
+'Price58.R6.Rim72.base_tri' depends on axioms: [propext, Quot.sound]
+Price58.R6.Rim72.colour : Price58.R6.Rim72.Base → Price58.R6.Rim72.Base → Bool
+'Price58.R6.Rim72.colour' depends on axioms: [propext, Quot.sound]
+Price58.R6.Rim72.colour_sym (x y : Price58.R6.Rim72.Base) : Price58.R6.Rim72.colour x y = Price58.R6.Rim72.colour y x
+'Price58.R6.Rim72.colour_sym' depends on axioms: [propext, Quot.sound]
+Price58.R6.Rim72.colour_rim (i : Fin 10) :
+  Price58.R6.Rim72.colour (Sum.inl (Price58.FiveIndex.left i)) (Sum.inl (Price58.FiveIndex.right i)) =
+    Price58.FiveIndex.present false i
+'Price58.R6.Rim72.colour_rim' depends on axioms: [propext, Quot.sound]
+Price58.R6.Rim72.adjoin {U : Type} (H : Price58.Graph U) (f : Fin 9 → U) : Price58.Graph (U ⊕ Fin 3)
+'Price58.R6.Rim72.adjoin' does not depend on any axioms
+Price58.R6.Rim72.free {U : Type} (H : Price58.Graph U) (f : Fin 9 → U) :
+  (Price58.R6.Rim72.adjoin H f).Free (Price58.Walk.roots U)
+'Price58.R6.Rim72.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Rim72.four {U : Type} (H : Price58.Graph U) (f : Fin 9 → U)
+  (induced : ∀ (x y : Fin 9), H.adj (f x) (f y) ↔ Price58.R6.Rim72.base.adj (Sum.inl x) (Sum.inl y)) [Fintype U]
+  (k : Price58.Walk.FourFreeOn H Finset.univ) : Price58.Walk.FourFreeOn (Price58.R6.Rim72.adjoin H f) Finset.univ
+'Price58.R6.Rim72.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Rim72.exact_rim {U : Type} (H : Price58.Graph U) (f : Fin 9 → U)
+  (induced : ∀ (x y : Fin 9), H.adj (f x) (f y) ↔ Price58.R6.Rim72.base.adj (Sum.inl x) (Sum.inl y)) (a : Fin 3)
+  (x y : U) :
+  Price58.Walk.rim (Price58.R6.Rim72.adjoin H f) a x y ↔
+    ∃ i, Price58.SamePair x y (f (Price58.FiveIndex.left i)) (f (Price58.FiveIndex.right i))
+'Price58.R6.Rim72.exact_rim' depends on axioms: [propext]
+Price58.R6.liftedLink {U V : Type} (f : U → V) (link : U → U → Prop) (x y : V) : Prop
+'Price58.R6.liftedLink' does not depend on any axioms
+Price58.R6.CoreEmbedding {U V : Type} (G : Price58.Graph (U ⊕ Fin 3)) (K : Price58.Graph (V ⊕ Fin 3)) (f : U → V) : Prop
+'Price58.R6.CoreEmbedding' does not depend on any axioms
+Price58.R6.CoreEmbedding.old {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)} {f : U → V}
+  (e : Price58.R6.CoreEmbedding G K f) (x y : U) : K.oldPart.adj (f x) (f y) ↔ G.oldPart.adj x y
+'Price58.R6.CoreEmbedding.old' does not depend on any axioms
+Price58.R6.CoreEmbedding.marked_iff {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} (e : Price58.R6.CoreEmbedding G K f) (x y : U ⊕ Fin 3) :
+  Price58.Walk.Marked K (Sum.map f id x) (Sum.map f id y) ↔ Price58.Walk.Marked G x y
+'Price58.R6.CoreEmbedding.marked_iff' does not depend on any axioms
+Price58.R6.CoreEmbedding.bare_iff {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} (e : Price58.R6.CoreEmbedding G K f) (x y : U ⊕ Fin 3) :
+  Price58.Walk.Bare K (Sum.map f id x) (Sum.map f id y) ↔ Price58.Walk.Bare G x y
+'Price58.R6.CoreEmbedding.bare_iff' does not depend on any axioms
+Price58.R6.CoreEmbedding.rim_iff {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} (e : Price58.R6.CoreEmbedding G K f) (a : Fin 3) (x y : V) :
+  Price58.Walk.rim K a x y ↔ Price58.R6.liftedLink f (Price58.Walk.rim G a) x y
+'Price58.R6.CoreEmbedding.rim_iff' does not depend on any axioms
+Price58.R6.CoreEmbedding.free {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)} {f : U → V}
+  (e : Price58.R6.CoreEmbedding G K f) (b : G.Free (Price58.Walk.roots U)) : K.Free (Price58.Walk.roots V)
+'Price58.R6.CoreEmbedding.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.CoreEmbedding.four {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)} {f : U → V}
+  (e : Price58.R6.CoreEmbedding G K f) [Fintype U] [Fintype V] (b : Price58.Walk.FourFreeOn G Finset.univ) :
+  Price58.Walk.FourFreeOn K Finset.univ
+'Price58.R6.CoreEmbedding.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.CoreEmbedding.signing {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} (e : Price58.R6.CoreEmbedding G K f) (s : Price58.Walk.Signing G) : Price58.Walk.Signing K
+'Price58.R6.CoreEmbedding.signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.CoreEmbedding.signing_eq {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} (e : Price58.R6.CoreEmbedding G K f) (s : Price58.Walk.Signing G) (x y : U) :
+  (e.signing s).c (f x) (f y) = s.c x y
+'Price58.R6.CoreEmbedding.signing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.CoreEmbedding.signals {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} {h : ℕ} {link : U → U → Prop} (e : Price58.R6.CoreEmbedding G K f) (d : Price58.Walk.Signals G h link) :
+  Price58.Walk.Signals K h (Price58.R6.liftedLink f link)
+'Price58.R6.CoreEmbedding.signals' depends on axioms: [propext, Classical.choice]
+Price58.R6.CoreEmbedding.reference_eq {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} {h : ℕ} {link : U → U → Prop} (e : Price58.R6.CoreEmbedding G K f) (d : Price58.Walk.Signals G h link)
+  (u v : U) (q : link u v) :
+  have S := (e.signals d).copies (f u) (f v) ⋯;
+  have T := d.copies u v q;
+  S.a = f T.a ∧ S.b = f T.b ∧ S.same = T.same
+'Price58.R6.CoreEmbedding.reference_eq' depends on axioms: [propext, Classical.choice]
+Price58.R6.CoreEmbedding.copy_eq {U V : Type} {G : Price58.Graph (U ⊕ Fin 3)} {K : Price58.Graph (V ⊕ Fin 3)}
+  {f : U → V} {h : ℕ} {link : U → U → Prop} (e : Price58.R6.CoreEmbedding G K f) (d : Price58.Walk.Signals G h link)
+  (u v : U) (q : link u v) (i : Fin h) :
+  (((e.signals d).copies (f u) (f v) ⋯).copy i).adj = Price58.R6.liftedLink f ((d.copies u v q).copy i).adj
+'Price58.R6.CoreEmbedding.copy_eq' depends on axioms: [propext, Classical.choice]
+Price58.R6.Thin72.second_marked {U : Type} {h : ℕ} {x y : U} {G : Price58.Graph (U ⊕ Fin 3)}
+  (S : Price58.Senders G.oldPart x y h) (s : Price58.Walk.Signing G) (pos : 0 < h) :
+  Price58.Walk.Marked G (Sum.inl S.a) (Sum.inl S.b)
+'Price58.R6.Thin72.second_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.trim {U : Type} [Fintype U] (G : Price58.Graph (U ⊕ Fin 3)) : Price58.Graph (U ⊕ Fin 3)
+'Price58.R6.Thin72.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.adj {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U] (x y : U ⊕ Fin 3) :
+  (Price58.R6.Thin72.trim G).adj x y ↔ Price58.Walk.Marked G x y
+'Price58.R6.Thin72.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.marked {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U] (x y : U ⊕ Fin 3)
+  (e : (Price58.R6.Thin72.trim G).adj x y) : Price58.Walk.Marked (Price58.R6.Thin72.trim G) x y
+'Price58.R6.Thin72.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.free {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U] (b : G.Free (Price58.Walk.roots U)) :
+  (Price58.R6.Thin72.trim G).Free (Price58.Walk.roots U)
+'Price58.R6.Thin72.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.four {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U]
+  (b : Price58.Walk.FourFreeOn G Finset.univ) : Price58.Walk.FourFreeOn (Price58.R6.Thin72.trim G) Finset.univ
+'Price58.R6.Thin72.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.signing {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U] (s : Price58.Walk.Signing G) :
+  Price58.Walk.Signing (Price58.R6.Thin72.trim G)
+'Price58.R6.Thin72.signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.rim_iff {U : Type} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U] (a : Fin 3) (x y : U) :
+  Price58.Walk.rim (Price58.R6.Thin72.trim G) a x y ↔ Price58.Walk.rim G a x y
+'Price58.R6.Thin72.rim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.senders {U : Type} {h : ℕ} {x y : U} {G : Price58.Graph (U ⊕ Fin 3)} [Fintype U]
+  (S : Price58.Senders G.oldPart x y h) (s : Price58.Walk.Signing G) (pos : 0 < h)
+  (m : Price58.Walk.Marked G (Sum.inl x) (Sum.inl y)) : Price58.Senders (Price58.R6.Thin72.trim G).oldPart x y h
+'Price58.R6.Thin72.senders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Thin72.signals {U : Type} {h : ℕ} {G : Price58.Graph (U ⊕ Fin 3)} {link : U → U → Prop} [Fintype U]
+  (d : Price58.Walk.Signals G h link) (s : Price58.Walk.Signing G) (pos : 0 < h) :
+  Price58.Walk.Signals (Price58.R6.Thin72.trim G) h link
+'Price58.R6.Thin72.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Distant72.distance {s : Bool} (d : Price58.R6.Distant72 s) (i j : Fin 4) (hi : ↑i < 2) (hj : 2 ≤ ↑j)
+  (f : ℕ → d.V) (m : ℕ) (a : f 0 = d.p i) (b : f m = d.p j) (e : ∀ k < m, d.H.adj (f k) (f (k + 1))) : 4 ≤ m
+'Price58.R6.Distant72.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Distant72.no_bridge {s : Bool} (d : Price58.R6.Distant72 s) (i j : Fin 4) (hi : ↑i < 2) (hj : 2 ≤ ↑j)
+  (z : d.V) (xz : d.H.adj (d.p i) z) (zy : d.H.adj z (d.p j)) : False
+'Price58.R6.Distant72.no_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Distant72.no_cross {s : Bool} (d : Price58.R6.Distant72 s) (i j : Fin 4) (hi : ↑i < 2) (hj : 2 ≤ ↑j)
+  (e : d.H.adj (d.p i) (d.p j)) : False
+'Price58.R6.Distant72.no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.pin (i : Fin 10) : Fin 4 → Price58.R6.Rim72.Base
+'Price58.R6.Common72.pin' depends on axioms: [propext]
+Price58.R6.Common72.Designs : Type 1
+'Price58.R6.Common72.Designs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.Index (h : ℕ) : Type
+'Price58.R6.Common72.Index' does not depend on any axioms
+Price58.R6.Common72.piece (D : Price58.R6.Common72.Designs) (h : ℕ) (k : Price58.R6.Common72.Index h) :
+  Price58.R6.Distant72 (Price58.FiveIndex.present false k.1)
+'Price58.R6.Common72.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.Fibre (D : Price58.R6.Common72.Designs) (h : ℕ) (k : Price58.R6.Common72.Index h) : Type
+'Price58.R6.Common72.Fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.Old (D : Price58.R6.Common72.Designs) (h : ℕ) : Type
+'Price58.R6.Common72.Old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.glue (D : Price58.R6.Common72.Designs) (h : ℕ) :
+  Price58.R6.Glue72 Price58.R6.Rim72.base (Price58.R6.Common72.Fibre D h)
+'Price58.R6.Common72.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.label (D : Price58.R6.Common72.Designs) (h : ℕ) (j : Fin 9) : Price58.R6.Common72.Old D h
+'Price58.R6.Common72.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.ref (D : Price58.R6.Common72.Designs) (h : ℕ) (a : Bool) : Price58.R6.Common72.Old D h
+'Price58.R6.Common72.ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.G (D : Price58.R6.Common72.Designs) (h : ℕ) : Price58.Graph (Price58.R6.Common72.Old D h ⊕ Fin 3)
+'Price58.R6.Common72.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.link (D : Price58.R6.Common72.Designs) (h : ℕ) (x y : Price58.R6.Common72.Old D h) : Prop
+'Price58.R6.Common72.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.rim_eq (D : Price58.R6.Common72.Designs) (h : ℕ) (a : Fin 3) (x y : Price58.R6.Common72.Old D h) :
+  Price58.Walk.rim (Price58.R6.Common72.G D h) a x y ↔ Price58.R6.Common72.link D h x y
+'Price58.R6.Common72.rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.k4 (D : Price58.R6.Common72.Designs) (h : ℕ) :
+  Price58.Walk.FourFreeOn (Price58.R6.Common72.G D h) Finset.univ
+'Price58.R6.Common72.k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.signed (D : Price58.R6.Common72.Designs) (h : ℕ) :
+  ∃ s,
+    s.c (Price58.R6.Common72.ref D h false) (Price58.R6.Common72.ref D h true) = true ∧
+      ∀ (i : Fin 10),
+        s.c (Price58.R6.Common72.label D h (Price58.FiveIndex.left i))
+            (Price58.R6.Common72.label D h (Price58.FiveIndex.right i)) =
+          Price58.FiveIndex.present false i
+'Price58.R6.Common72.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.forced (D : Price58.R6.Common72.Designs) (h : ℕ) (i : Fin 10) (j : Fin h)
+  (s : Price58.R6.Paint72 ((Price58.R6.Common72.glue D h).copy (i, j))) :
+  s.c (Price58.R6.Common72.label D h (Price58.FiveIndex.left i))
+        (Price58.R6.Common72.label D h (Price58.FiveIndex.right i)) =
+      s.c (Price58.R6.Common72.ref D h false) (Price58.R6.Common72.ref D h true) ↔
+    Price58.FiveIndex.present false i = true
+'Price58.R6.Common72.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.private_separation (D : Price58.R6.Common72.Designs) (h : ℕ)
+  (z : (k : Price58.R6.Common72.Index h) × Price58.R6.Common72.Fibre D h k) (x : Fin 9) (b : Bool)
+  (e : (Price58.R6.Common72.G D h).oldPart.adj (Sum.inr z) (Price58.R6.Common72.label D h x)) :
+  ¬(Price58.R6.Common72.G D h).oldPart.adj (Sum.inr z) (Price58.R6.Common72.ref D h b)
+'Price58.R6.Common72.private_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.apart (D : Price58.R6.Common72.Designs) (h : ℕ) (k t : Price58.R6.Common72.Index h) (ne : k ≠ t)
+  (u v w : Price58.R6.Common72.Old D h) (a : ((Price58.R6.Common72.glue D h).copy k).adj u v)
+  (b : ((Price58.R6.Common72.glue D h).copy t).adj u w) : ∃ j, u = Sum.inl (Price58.R6.Common72.pin k.1 j)
+'Price58.R6.Common72.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.signals (D : Price58.R6.Common72.Designs) (h : ℕ) :
+  Price58.Walk.Signals (Price58.R6.Common72.G D h) h (Price58.R6.Common72.link D h)
+'Price58.R6.Common72.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.reference (D : Price58.R6.Common72.Designs) (h : ℕ) {x y : Price58.R6.Common72.Old D h} (i : Fin 10)
+  (p :
+    Price58.SamePair x y (Price58.R6.Common72.label D h (Price58.FiveIndex.left i))
+      (Price58.R6.Common72.label D h (Price58.FiveIndex.right i)))
+  (l : Price58.R6.Common72.link D h x y) :
+  have S := (Price58.R6.Common72.signals D h).copies x y l;
+  S.a = Price58.R6.Common72.ref D h false ∧
+    S.b = Price58.R6.Common72.ref D h true ∧
+      S.same = Price58.FiveIndex.present false i ∧ ∀ (j : Fin h), S.copy j = (Price58.R6.Common72.glue D h).copy (i, j)
+'Price58.R6.Common72.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.centres (D : Price58.R6.Common72.Designs) (h : ℕ)
+  (s : Price58.Walk.Signing (Price58.R6.Common72.G D h)) (b : Bool) (x y : Price58.R6.Common72.Old D h)
+  (l : Price58.R6.Common72.link D h x y) :
+  ∃ Z,
+    h ≤ Z.card ∧
+      ∀ z ∈ Z,
+        (Price58.R6.Common72.G D h).oldPart.adj x z ∧
+          (Price58.R6.Common72.G D h).oldPart.adj y z ∧
+            ((s.side b).adj x z ↔ ¬(s.side b).adj x y) ∧ ((s.side b).adj y z ↔ ¬(s.side b).adj x y)
+'Price58.R6.Common72.centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.triangle (D : Price58.R6.Common72.Designs) (h : ℕ) :
+  ∃ x y z,
+    (Price58.R6.Common72.G D h).adj x y ∧ (Price58.R6.Common72.G D h).adj x z ∧ (Price58.R6.Common72.G D h).adj y z
+'Price58.R6.Common72.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Negative.Sender.toNegative72 {U : Type} [Fintype U] [DecidableEq U] {H : Price58.Graph U} {v x y : U}
+  (s : Price58.R6.Negative.Sender H v x y) : Price58.R6.Negative72
+'Price58.R6.Negative.Sender.toNegative72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.negative72_exists : Nonempty Price58.R6.Negative72
+'Price58.R6.negative72_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.ten (D : Price58.R6.Common72.Designs) {h : ℕ} (positive : 0 < h) :
+  Price58.Walk.Ten (Price58.R6.Common72.G D h)
+'Price58.R6.Common72.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.one_root (D : Price58.R6.Common72.Designs) {h : ℕ} (positive : 0 < h) (a : Fin 3) :
+  ¬Price58.Walk.Signable
+      (Price58.Walk.frozen (Price58.R6.Common72.G D h)
+        (insert (Sum.inr a) (Finset.univ \ Price58.Walk.roots (Price58.R6.Common72.Old D h))))
+'Price58.R6.Common72.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Common72.old_triangle (D : Price58.R6.Common72.Designs) {h : ℕ} (positive : 0 < h) :
+  ∃ x y z,
+    Price58.R6.Common72.link D h x y ∧
+      (Price58.R6.Common72.G D h).oldPart.adj x y ∧
+        (Price58.R6.Common72.G D h).oldPart.adj x z ∧ (Price58.R6.Common72.G D h).oldPart.adj y z
+'Price58.R6.Common72.old_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.ofContract (s : Price58.R6.Contracts.NegativeSender) : Price58.R6.Negative72
+'Price58.R6.Core72.ofContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.kit (n : Price58.R6.Negative72) (h : ℕ) (pos : 0 < h) : Price58.R6.Contracts.CoreKit h
+'Price58.R6.Core72.kit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.all_marked (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h)
+  (x y : (Price58.R6.Core72.kit n h pos).M ⊕ Fin 3) :
+  (Price58.R6.Core72.kit n h pos).Q.adj x y → Price58.Walk.Marked (Price58.R6.Core72.kit n h pos).Q x y
+'Price58.R6.Core72.all_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.no_bare (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h)
+  (x : (Price58.R6.Core72.kit n h pos).M ⊕ Fin 3) :
+  Price58.Walk.bareCount (Price58.R6.Core72.kit n h pos).Q Finset.univ x = 0
+'Price58.R6.Core72.no_bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.common_rim (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h) (a : Fin 3)
+  (x y : (Price58.R6.Core72.kit n h pos).M) :
+  Price58.Walk.rim (Price58.R6.Core72.kit n h pos).Q a x y ↔ (Price58.R6.Core72.kit n h pos).link x y
+'Price58.R6.Core72.common_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.reference_both (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h) (a : Fin 3) (i : Fin 10)
+  (x y : (Price58.R6.Core72.kit n h pos).M)
+  (e :
+    Price58.SamePair x y ((Price58.R6.Core72.kit n h pos).signals.label a (Price58.FiveIndex.left i))
+      ((Price58.R6.Core72.kit n h pos).signals.label a (Price58.FiveIndex.right i)))
+  (l : (Price58.R6.Core72.kit n h pos).link x y) :
+  have d := (Price58.R6.Core72.kit n h pos).signals;
+  have S := d.copies x y l;
+  S.a = d.u ∧ S.b = d.v ∧ S.same = Price58.FiveIndex.present false i
+'Price58.R6.Core72.reference_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.copy_edges (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h) (a : Fin 3) (i : Fin 10)
+  (x y : (Price58.R6.Core72.kit n h pos).M)
+  (e :
+    Price58.SamePair x y ((Price58.R6.Core72.kit n h pos).signals.label a (Price58.FiveIndex.left i))
+      ((Price58.R6.Core72.kit n h pos).signals.label a (Price58.FiveIndex.right i)))
+  (l : (Price58.R6.Core72.kit n h pos).link x y) (j : Fin h) (u v : (Price58.R6.Core72.kit n h pos).M) :
+  (((Price58.R6.Core72.kit n h pos).signals.copies x y l).copy j).adj u v ↔
+    ((Price58.R6.Common72.glue (Price58.R6.chain72 n) h).copy (i, j)).adj u v ∧
+      (Price58.R6.Core72.kit n h pos).Q.oldPart.adj u v
+'Price58.R6.Core72.copy_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.centres (n : Price58.R6.Negative72) {h : ℕ} (pos : 0 < h)
+  (s : Price58.Walk.Signing (Price58.R6.Core72.kit n h pos).Q) (b : Bool) {x y : (Price58.R6.Core72.kit n h pos).M}
+  (l : (Price58.R6.Core72.kit n h pos).link x y) :
+  ∃ Z,
+    h ≤ Z.card ∧
+      ∀ z ∈ Z,
+        (Price58.R6.Core72.kit n h pos).Q.oldPart.adj x z ∧
+          (Price58.R6.Core72.kit n h pos).Q.oldPart.adj y z ∧
+            ((s.side b).adj x z ↔ ¬(s.side b).adj x y) ∧ ((s.side b).adj y z ↔ ¬(s.side b).adj x y)
+'Price58.R6.Core72.centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.makeCore72 : Price58.R6.Contracts.MakeCore
+'Price58.R6.makeCore72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.core72 (h : ℕ) (pos : 0 < h) : Price58.R6.Contracts.CoreKit h
+'Price58.R6.core72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.core72_exists (h : ℕ) (pos : 0 < h) : Nonempty (Price58.R6.Contracts.CoreKit h)
+'Price58.R6.core72_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.ten {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) (pos : 0 < h) : Price58.Walk.Ten C.Q
+'Price58.R6.Core72.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.one_root {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) (pos : 0 < h) (a : Fin 3) :
+  ¬Price58.Walk.Signable (Price58.Walk.frozen C.Q (insert (Sum.inr a) (Finset.univ \ Price58.Walk.roots C.M)))
+'Price58.R6.Core72.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.transport {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) {V : Type} [Fintype V]
+  {K : Price58.Graph (V ⊕ Fin 3)} {f : C.M ↪ V} (e : Price58.R6.CoreEmbedding C.Q K ⇑f) :
+  K.Free (Price58.Walk.roots V) ∧
+    Price58.Walk.FourFreeOn K Finset.univ ∧
+      Nonempty (Price58.Walk.Signing K) ∧ Nonempty (Price58.Walk.Signals K h (Price58.R6.imageLink f C.link))
+'Price58.R6.Core72.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.layer_embedding {h : ℕ} {C : Price58.R6.Contracts.CoreKit h} (L : Price58.R6.Contracts.LayerKit C) :
+  Price58.R6.CoreEmbedding C.Q L.G ⇑L.e
+'Price58.R6.Core72.layer_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Core72.outer_embedding {h : ℕ} {V : Type} [DecidableEq V] {D : Price58.Design V h}
+  {C : Price58.R6.Contracts.CoreKit h} {L : Price58.R6.Contracts.LayerKit C} {m : ℕ}
+  (F : Price58.R6.Contracts.OuterFrame D L m) : Price58.R6.CoreEmbedding C.Q F.G ⇑F.f
+'Price58.R6.Core72.outer_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+100 public declarations checked, including all public theorems
+replaying Glue72
+replaying Chain72
+replaying Rim72
+replaying Transport72
+replaying Thin72
+replaying Core72
+replaying Audit72
+replaying Audit72 with --fresh
+kernel replay passed
