@@ -1,0 +1,293 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Synthesis ef91ca1297a9101534ebece183f110f9645d2282
+Four-point proof d4842674e2416166b135930b6c569a277825db1a
+Additional inputs ec9b64e9a31d416ab6b52807d5f125047a6f5e44 d088ac2f4782c3dd9467429fe48c237daf92fa74 60548606f9a36fb06b48ee57ce06d75a68ba2df0
+Candidates.lean: OK
+Capacity.patch: OK
+FiniteCount.lean: OK
+SevenSites.lean: OK
+Obstruction.lean: OK
+Rank.lean: OK
+Capacity.lean: OK
+patching file Capacity.lean
+MATCH 20 earlier module hashes
+Staged SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+079010f1188c48b304b660c7d07b798337f68d0e69e6ce1f59e6ee8c8af423f3  Rank.lean
+5d5687582e2d73299369a75af3cf288717836aa5cad3e7e07cad8bd211b1448c  Assembly.lean
+ba550b3251f0f41614cca612cdcc6bcec791bc5ea2c96de0478c8a2877aae534  Four.lean
+41ae379d93b32b42ad16cbdd1a5c3ff11bdc0279d448dafd11194f51d548288c  Maximum.lean
+1b76645c7ed42de2d7c9791ce1df43a2ff4bc978fc6f9e06f6c6c89b45520269  Transport.lean
+00146d021b8168637d2003e479357f88beafec60d0a3f6521d3f0e8985004c79  Counting.lean
+ac31a726be3948be28e8f181c43132efd97b894b1acf6af777cec83298d8af80  Low.lean
+ee7323b79d5fa6a8b2faf76fcf17e5eb12ba6fcfe8176b75ed191542ec1ab0f9  Seed.lean
+59fa91cfde8d5af9411cd844239afa6fee8b464f13a822014ede44c26c89a028  Expose.lean
+4e18305b197ff498c042d976f2a351e5bf48ed08360ab4fb7e00df683962b507  Gap.lean
+5c45dc2f0c89aab94693f387e43af9c66f15e6596c8e1204d8aa8a8b34058f22  Threshold.lean
+03b82a45660ccca7eaa6674191d257e83261fc3294368f2a5fa7197f53b1d7d3  Bridge.lean
+a540e818949707a82986c05843e5210491ce9568910b34620ee5e71e4dec3740  Extremal.lean
+cf39e8ca0e1631c49bcd0ddae2049af53e78a23248b3dff7de4faf5b00585f67  Signed.lean
+18092ca02a46f3e46f7014d7a865be6173a8434471befee72eeeb4b3cc989535  Audit59.lean
+2890667148b06b363f44cebfb72205974c816b4b5e52b8232283c682bee9eabc  Block.lean
+7b981411d9663f3266c45f138bbb5799245ab5d36c2ba47b478aa75d615a84e1  Critical.lean
+6f12b1686d8225cbc4efa0cec24844d8b702e264f550b4c90d6f72e8096e1c82  Prepare.lean
+081fdec2ab478f86c1d25d998b8e8543a63ae606861b99cd01b2b6e7b562a4d7  Matching.lean
+2c459174c96ecc00e7ba70e979c22dffa3a5a96e861e20268d3f1bddb2338a20  PortBound.lean
+ac9d2766e83e53acecf96d0729003177b29973ced1b4e8fe201a60d36cc3bb53  MergeRows.lean
+9ad01972220e7700c3ef8a5bd49b9e83ee61626ee74110b2d59b6a85d8172498  Merge.lean
+1c898a5233efaacf1d4bd7e59f7cac48b2e24de9143ac430d9aa302c37f2eb6b  Balanced.lean
+edd4cfa8fe97917c78f1c9c0289c0f401f1813399fd2e97a5c050f227ffb45fd  Budget.lean
+cbd4010621fa190ff0fe29ad1f90fb61b27d4697ca5cd683b83049f36d649e94  DegreeBound.lean
+f19f5209fa819ac2ed9f142a27da07dca622249797774025eb1ea80884043e9d  AuditMerge.lean
+PASS Candidates
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Rank
+PASS Assembly
+PASS Four
+PASS Maximum
+PASS Transport
+PASS Counting
+PASS Low
+PASS Seed
+PASS Expose
+PASS Gap
+PASS Threshold
+PASS Bridge
+PASS Extremal
+PASS Signed
+PASS Audit59
+PASS Block
+PASS Critical
+PASS Prepare
+PASS Matching
+PASS PortBound
+PASS MergeRows
+PASS Merge
+PASS Balanced
+PASS Budget
+PASS DegreeBound
+PASS AuditMerge
+def Erdos151.RamseyRelative.Gap.Realized : Nat → Nat → Prop :=
+fun q n => ∃ α d Q, Triple.Good d q Q ∧ d.card Triple.allV = n
+def Erdos151.RamseyRelative.Gap.Maximum : Nat → Nat → Prop :=
+fun q n => Realized q n ∧ ∀ (m : Nat), Realized q m → m ≤ n
+def Erdos151.RamseyRelative.Gap.M : Nat → Nat :=
+fun q => Classical.choose ⋯
+def Erdos151.RamseyRelative.Gap.WithSquare : Nat → Nat → Prop :=
+fun q n => ∃ β t K, Triple.Good t q K ∧ t.card Triple.allV = n ∧ Square K
+def Erdos151.RamseyRelative.Gap.Critical : {α : Type} → Direct.Enumeration α → Nat → (α → α → Prop) → Prop :=
+fun {α} d p P =>
+  ∀ (a b : α),
+    P a b → ∃ S, DegreeThree.Independent P S ∧ p - 1 ≤ d.card S ∧ ∀ (x : α), S x → off a b x ∧ ¬P a x ∧ ¬P b x
+structure Erdos151.RamseyRelative.Gap.Block (p n k : Nat) : Type 1
+number of parameters: 3
+fields:
+  Erdos151.RamseyRelative.Gap.Block.V : Type
+  Erdos151.RamseyRelative.Gap.Block.d : Direct.Enumeration self.V
+  Erdos151.RamseyRelative.Gap.Block.K : self.V → self.V → Prop
+  Erdos151.RamseyRelative.Gap.Block.U : Bool → self.V → Prop
+  Erdos151.RamseyRelative.Gap.Block.good : Triple.Good (self.d.sum Four.ends) p (Triple.graph self.K Four.pair self.U)
+  Erdos151.RamseyRelative.Gap.Block.size : (self.d.sum Four.ends).card Triple.allV = n
+  Erdos151.RamseyRelative.Gap.Block.x : Fin k → self.V
+  Erdos151.RamseyRelative.Gap.Block.inj : Function.Injective self.x
+  Erdos151.RamseyRelative.Gap.Block.ind : ∀ (i j : Fin k), ¬self.K (self.x i) (self.x j)
+  Erdos151.RamseyRelative.Gap.Block.free : ∀ (i : Fin k) (b : Bool), ¬self.U b (self.x i)
+constructor:
+  Erdos151.RamseyRelative.Gap.Block.mk {p n k : Nat} (V : Type) (d : Direct.Enumeration V) (K : V → V → Prop)
+    (U : Bool → V → Prop) (good : Triple.Good (d.sum Four.ends) p (Triple.graph K Four.pair U))
+    (size : (d.sum Four.ends).card Triple.allV = n) (x : Fin k → V) (inj : Function.Injective x)
+    (ind : ∀ (i j : Fin k), ¬K (x i) (x j)) (free : ∀ (i : Fin k) (b : Bool), ¬U b (x i)) : Block p n k
+structure Erdos151.RamseyRelative.Gap.Witness {k p n : Nat} (B : Block p n k) : Type
+number of parameters: 4
+fields:
+  Erdos151.RamseyRelative.Gap.Witness.z : B.V
+  Erdos151.RamseyRelative.Gap.Witness.w : B.V
+  Erdos151.RamseyRelative.Gap.Witness.hz : ∃ i, B.U i self.z
+  Erdos151.RamseyRelative.Gap.Witness.hw : ∃ i, B.U i self.w
+  Erdos151.RamseyRelative.Gap.Witness.sep : DegreeThree.Apart (Four.outer B.K B.U self.z) (Four.outer B.K B.U self.w)
+constructor:
+  Erdos151.RamseyRelative.Gap.Witness.mk {k p n : Nat} {B : Block p n k} (z w : B.V) (hz : ∃ i, B.U i z)
+    (hw : ∃ i, B.U i w) (sep : DegreeThree.Apart (Four.outer B.K B.U z) (Four.outer B.K B.U w)) : Witness B
+def Erdos151.RamseyRelative.Gap.matching : {α β γ : Type} → (γ → α) → (γ → β) → β → α → Prop :=
+fun {α β γ} x y b a => ∃ i, x i = a ∧ y i = b
+def Erdos151.RamseyRelative.Gap.field : {α β γ : Type} →
+  (α → α → Prop) → (β → β → Prop) → (γ → α) → (γ → β) → (α ⊕ β) ⊕ γ → (α ⊕ β) ⊕ γ → Prop :=
+fun {α β γ} P Q x y =>
+  Triple.graph (Triple.graph P Q (matching x y)) (fun x x_1 => False) fun i => Sum.elim (P (x i)) (Q (y i))
+def Erdos151.RamseyRelative.Gap.redirect : {p q n m k : Nat} →
+  (A : Block p n k) → (B : Block q m k) → B.V → A.V → Prop :=
+fun {p q n m k} A B v a => ∃ i, A.x i = a ∧ Four.outer B.K B.U v (B.x i)
+def Erdos151.RamseyRelative.Gap.leftRow : {p q n m k : Nat} →
+  (A : Block p n k) → (B : Block q m k) → Witness B → Four.Port → A.V → Prop :=
+fun {p q n m k} A B W x =>
+  match (motive := Four.Port → A.V → Prop) x with
+  | Four.Port.a => A.U false
+  | Four.Port.e => A.U false
+  | Four.Port.b => A.U true
+  | Four.Port.f => A.U true
+  | Four.Port.c => redirect A B W.w
+  | Four.Port.d => redirect A B W.z
+def Erdos151.RamseyRelative.Gap.mergeRow : {p q n m k : Nat} →
+  (A : Block p n k) → (B : Block q m k) → Witness B → Four.Port → FloorV A B → Prop :=
+fun {p q n m k} A B W s => Sum.elim (Sum.elim (leftRow A B W s) (Four.rows B.K B.U W.z W.w s)) fun x => False
+def Erdos151.RamseyRelative.Gap.budget : Nat → Nat → Nat :=
+fun q j => 4 * j + (min j (q - j) - 3)
+def Erdos151.RamseyRelative.Gap.cubic : {α : Type} → Direct.Enumeration α → (α → α → Prop) → α → Prop :=
+fun {α} d Q x => d.card (Q x) = 3
+Erdos151.RamseyRelative.Gap.card_labels {α : Type} (d : Direct.Enumeration α) : d.card Triple.allV = d.labels.length
+'Erdos151.RamseyRelative.Gap.card_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.card_indices (k : Nat) : (indices k).card Triple.allV = k
+'Erdos151.RamseyRelative.Gap.card_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.index_set {α : Type} {k : Nat} {d : Direct.Enumeration α} {S : α → Prop}
+  (le : k ≤ d.card S) : ∃ x, Function.Injective x ∧ ∀ (i : Fin k), S (x i)
+'Erdos151.RamseyRelative.Gap.index_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.block_order {k p n : Nat} (B : Block p n k) : B.d.card Triple.allV + 2 = n
+'Erdos151.RamseyRelative.Gap.block_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.double_lower (p : Nat) : 2 * p ≤ M p
+'Erdos151.RamseyRelative.Gap.double_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.critical_maximum {p : Nat} :
+  ∃ α d P, Triple.Good d p P ∧ d.card Triple.allV = M p ∧ Critical d p P
+'Erdos151.RamseyRelative.Gap.critical_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.first_block {p k : Nat} (hp : 1 ≤ p) (le : k ≤ p - 1) : Nonempty (Block p (M p) k)
+'Erdos151.RamseyRelative.Gap.first_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.second_block {q k : Nat} (hq : 3 ≤ q) (le : k ≤ q - 1) : ∃ B, Nonempty (Witness B)
+'Erdos151.RamseyRelative.Gap.second_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.field_shape {α β γ : Type} {P : α → α → Prop} {Q : β → β → Prop} {x : γ → α} {y : γ → β}
+  (gp : DegreeThree.Host P) (gq : DegreeThree.Host Q) (fp : DegreeThree.TriangleFreeOn P Triple.allV)
+  (fq : DegreeThree.TriangleFreeOn Q Triple.allV) (ix : Function.Injective x) (iy : Function.Injective y)
+  (px : ∀ (i j : γ), ¬P (x i) (x j)) (qy : ∀ (i j : γ), ¬Q (y i) (y j)) :
+  DegreeThree.Host (field P Q x y) ∧ DegreeThree.TriangleFreeOn (field P Q x y) Triple.allV
+'Erdos151.RamseyRelative.Gap.field_shape' does not depend on any axioms
+Erdos151.RamseyRelative.Gap.refill {α β γ : Type} {P : α → α → Prop} {Q : β → β → Prop} {x : γ → α} {y : γ → β}
+  (d : Direct.Enumeration α) (e : Direct.Enumeration β) (t : Direct.Enumeration γ) (gp : DegreeThree.Host P)
+  (gq : DegreeThree.Host Q) (ix : Function.Injective x) (iy : Function.Injective y) (px : ∀ (i j : γ), ¬P (x i) (x j))
+  (qy : ∀ (i j : γ), ¬Q (y i) (y j)) {U : (α ⊕ β) ⊕ γ → Prop} (ind : DegreeThree.Independent (field P Q x y) U) :
+  ∃ I J,
+    DegreeThree.Independent P I ∧
+      DegreeThree.Independent Q J ∧
+        d.card I + e.card J = ((d.sum e).sum t).card U ∧
+          (∀ (a : α), I a → U (Sum.inl (Sum.inl a)) ∨ ∃ i, x i = a) ∧
+            ∀ (b : β), J b → U (Sum.inl (Sum.inr b)) ∨ ∃ i, y i = b ∧ U (Sum.inl (Sum.inl (x i)))
+'Erdos151.RamseyRelative.Gap.refill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.port_shape : DegreeThree.Host Four.link ∧ DegreeThree.TriangleFreeOn Four.link Triple.allV
+'Erdos151.RamseyRelative.Gap.port_shape' depends on axioms: [propext]
+Erdos151.RamseyRelative.Gap.port_bound {α β : Type} {d : Direct.Enumeration α} {e : Direct.Enumeration β}
+  {P : α → α → Prop} {Q : β → β → Prop} {A : Bool → α → Prop} {C : Bool → β → Prop} {p q : Nat} {z w : β}
+  (hp : Triple.Good (d.sum Four.ends) p (Triple.graph P Four.pair A))
+  (hq : Triple.Good (e.sum Four.ends) q (Triple.graph Q Four.pair C)) (hz : ∃ i, C i z) (hw : ∃ i, C i w)
+  {S : Four.Port → Prop} {I : α → Prop} {J : β → Prop} (s : DegreeThree.Independent Four.link S)
+  (hi : DegreeThree.Independent P I) (hj : DegreeThree.Independent Q J)
+  (ma : S Four.Port.a ∨ S Four.Port.e → DegreeThree.Apart I (A false))
+  (mb : S Four.Port.b ∨ S Four.Port.f → DegreeThree.Apart I (A true))
+  (mc : S Four.Port.c ∨ S Four.Port.e → DegreeThree.Apart J (C false))
+  (md : S Four.Port.d ∨ S Four.Port.f → DegreeThree.Apart J (C true))
+  (mr : S Four.Port.a → S Four.Port.d → DegreeThree.Apart J (Four.outer Q C z))
+  (ms : S Four.Port.b → S Four.Port.c → DegreeThree.Apart J (Four.outer Q C w)) :
+  d.card I + e.card J + Four.sites.card S ≤ p + q
+'Erdos151.RamseyRelative.Gap.port_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_rows {p q n m k : Nat} (A : Block p n k) (B : Block q m k) (W : Witness B) :
+  (∀ (s : Four.Port), DegreeThree.Independent (field A.K B.K A.x B.x) (mergeRow A B W s)) ∧
+    ∀ (s t : Four.Port), Four.link s t → DegreeThree.Apart (mergeRow A B W s) (mergeRow A B W t)
+'Erdos151.RamseyRelative.Gap.merge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_bound {p q n m k : Nat} (A : Block p n k) (B : Block q m k) (W : Witness B)
+  (S : Four.Port → Prop) (U : FloorV A B → Prop) (s : DegreeThree.Independent Four.link S)
+  (u : DegreeThree.Independent (field A.K B.K A.x B.x) U)
+  (away : ∀ (i : Four.Port), S i → DegreeThree.Apart U (mergeRow A B W i)) :
+  (floorEnum A B).card U + Four.sites.card S ≤ p + q
+'Erdos151.RamseyRelative.Gap.merge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_good {p q n m k : Nat} (A : Block p n k) (B : Block q m k) (W : Witness B) :
+  Triple.Good ((floorEnum A B).sum Four.sites) (p + q) (Triple.graph (field A.K B.K A.x B.x) Four.link (mergeRow A B W))
+'Erdos151.RamseyRelative.Gap.merge_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_order {p q n m k : Nat} (A : Block p n k) (B : Block q m k) :
+  ((floorEnum A B).sum Four.sites).card Triple.allV = n + m + k + 2
+'Erdos151.RamseyRelative.Gap.merge_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_blocks {p q n m k : Nat} (A : Block p n k) (B : Block q m k) (W : Witness B) :
+  WithSquare (p + q) (n + m + k + 2)
+'Erdos151.RamseyRelative.Gap.merge_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.balanced_square {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) :
+  WithSquare (p + q) (M p + M q + p + 1)
+'Erdos151.RamseyRelative.Gap.balanced_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.two_block {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) : M p + M q + p + 1 ≤ M (p + q)
+'Erdos151.RamseyRelative.Gap.two_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.two_block_iterated {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) (j : Nat) :
+  M p + M q + p + 1 + 4 * j ≤ M (p + q + j)
+'Erdos151.RamseyRelative.Gap.two_block_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.two_block_witness {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) (j : Nat) :
+  WithSquare (p + q + j) (M p + M q + p + 1 + 4 * j)
+'Erdos151.RamseyRelative.Gap.two_block_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.two_block_threshold {p q : Nat} (hp : 1 ≤ p) (pq : p ≤ q) (hq : 3 ≤ q) (j : Nat) :
+  R3 (p + 1) + R3 (q + 1) + p + 4 * j ≤ R3 (p + q + j + 1)
+'Erdos151.RamseyRelative.Gap.two_block_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.merge_credit {q j n : Nat} (pos : 1 ≤ j) (room : j + 3 ≤ q) (lower : n ≤ M j) :
+  M (q - j) + n + min j (q - j) + 1 ≤ M q
+'Erdos151.RamseyRelative.Gap.merge_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.budget_gap {q j : Nat} (room : j + 3 ≤ q) : M (q - j) + budget q j ≤ M q
+'Erdos151.RamseyRelative.Gap.budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.budget_repair {q j n : Nat} (room : j + 3 ≤ q) (r : Realized (q - j) n) :
+  Realized q (n + budget q j)
+'Erdos151.RamseyRelative.Gap.budget_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.closed_budget {q : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ q) : budget q (d.card I) ≤ d.card (closed Q I)
+'Erdos151.RamseyRelative.Gap.closed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.budget_tight {q : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ q) (tight : d.card (closed Q I) ≤ budget q (d.card I)) :
+  M q = M (q - d.card I) + budget q (d.card I) ∧ d.card (outside Q I) = M (q - d.card I)
+'Erdos151.RamseyRelative.Gap.budget_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.budget_missed_top {q : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ q) (tight : d.card (closed Q I) ≤ budget q (d.card I)) (A : α → Prop)
+  (row : DegreeThree.Independent Q fun x => outside Q I x ∧ A x) :
+  ∃ S,
+    DegreeThree.Inside S (outside Q I) ∧ DegreeThree.Independent Q S ∧ d.card S = q - d.card I ∧ DegreeThree.Apart S A
+'Erdos151.RamseyRelative.Gap.budget_missed_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.at_most_six_cubic {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop} {q : Nat}
+  (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (hq : 8 ≤ q) : d.card (cubic d Q) ≤ 6
+'Erdos151.RamseyRelative.Gap.at_most_six_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH Audit59.log in Replay.txt
+PASS 29 new signature and axiom reports
+27 Classical.choice, Quot.sound, propext
+1 none
+1 propext
+replaying Candidates
+replaying Capacity
+replaying FiniteCount
+replaying SevenSites
+replaying Obstruction
+replaying Rank
+replaying Assembly
+replaying Four
+replaying Maximum
+replaying Transport
+replaying Counting
+replaying Low
+replaying Seed
+replaying Expose
+replaying Gap
+replaying Threshold
+replaying Bridge
+replaying Extremal
+replaying Signed
+replaying Audit59
+replaying Block
+replaying Critical
+replaying Prepare
+replaying Matching
+replaying PortBound
+replaying MergeRows
+replaying Merge
+replaying Balanced
+replaying Budget
+replaying DegreeBound
+replaying AuditMerge
+PASS kernel replay of 31 modules
+replaying AuditMerge with --fresh
+PASS fresh kernel replay of AuditMerge with imports

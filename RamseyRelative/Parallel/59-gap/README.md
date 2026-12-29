@@ -1,4 +1,16 @@
-# Four more vertices at one unit of independence
+# Two-block Ramsey comparison and four-point iteration
+
+**The stronger merge is now proved in Lean.** For all natural $1\le p\le q$, $q\ge3$ and $j\ge0$, [Balanced.lean](Balanced.lean) proves
+
+$$
+M(p+q+j)\ge M(p)+M(q)+p+1+4j.
+$$
+
+Use `Erdos151.RamseyRelative.Gap.two_block_iterated` for the inequality and `two_block_witness` for a triangle-free graph of the exact lower order with a four-cycle. The proof uses the checked iteration below. [Merge.md](Merge.md) gives the argument, signatures, commands and synthesis handoff. [MergeReplay.txt](MergeReplay.txt) records the combined audit and kernel replay.
+
+[Budget.lean](Budget.lean) now proves the general deletion budget from [Bridge §1](../48-synthesis/Bridge.md). [DegreeBound.lean](DegreeBound.lean) deduces that an extremal triangle-free graph at cap at least eight has at most six degree-three vertices.
+
+## Four more vertices at one unit of independence
 
 **Lean proves the unconditional comparison.** For every natural $q\ge3$ and every finite simple triangle-free graph $Q$ of order $n$ and independence at most $q$, there exists a finite simple triangle-free graph of **exactly** $n+4$ vertices, with independence at most $q+1$ and a four-cycle. The output may change every label and edge. This includes the empty input. The cycle is available for another step.
 
@@ -13,7 +25,7 @@ Existence of the maxima and the threshold characterization are proved internally
 
 ## Interface for synthesis
 
-Use `Erdos151.RamseyRelative.Gap` with [Gap.lean](Gap.lean) for the construction and maxima, [Threshold.lean](Threshold.lean) for Ramsey thresholds. [Replay.txt](Replay.txt) prints the key definitions, all 55 public theorem signatures and their individual `#print axioms` results. In the following signatures open `Direct` and `Triple` from `Erdos151.RamseyRelative`.
+Use `Erdos151.RamseyRelative.Gap` with [Gap.lean](Gap.lean) for the construction and maxima, [Threshold.lean](Threshold.lean) for Ramsey thresholds. [Replay.txt](Replay.txt) prints the key definitions, all 55 original public theorem signatures and their individual `#print axioms` results. In the following signatures open `Direct` and `Triple` from `Erdos151.RamseyRelative`.
 
 ```lean
 four_point {α : Type} {d : Enumeration α} {Q : α → α → Prop} {q : Nat}
@@ -73,11 +85,13 @@ The two open neighbourhoods in $F$ are disjoint and contain both endpoints betwe
 
 ## Boundary of the result
 
-The one-step theorem and the applications above are kernel-checked. The stronger two-block merge in [39, Balanced §§1–3](https://github.com/Drefetr/open-math-agents/blob/3fe814e16894b2e9281cd7eca29f9af336de1719/RamseyRelative/Parallel/39-separator/Balanced.md) remains a paper input for other work. Its extra term in the general deletion budget of [Bridge §1](../48-synthesis/Bridge.md) is outside this proof. In particular the four-point theorem alone supplies $16$ at $j=4$, without the stronger $18$ used there.
+Both the one-step theorem and [the two-block extension](Merge.md) are kernel-checked. At $q\ge8$ and $j=4$, iteration supplies 16 and the general two-block budget supplies 17. To obtain 18 by `merge_credit`, one would separately supply $13\le M(4)$. The proof of the six-vertex bound already works with 17.
 
 **First open bridge implication.** Suppose a side after one deletion has order $M(q)$ with $q\ge4$. If removing four further labels from this side gives cap $q-1$, the inequalities here allow the remainder to be extremal. Applying the four-point theorem there returns exactly $M(q)$ vertices. To reach $M(q)+1$ one must obtain another vertex or rule out the tight configuration using further host information. The unrestricted $K_4$-free safe-set comparison remains open.
 
 ## Reproduction and provenance
+
+For the combined build see [the merge replay instructions](Merge.md#reproduction). The following commands reproduce the original four-point proof.
 
 The refreshed `research/rr-48-synthesis` head at start was `ef91ca1297a9101534ebece183f110f9645d2282`, identical to the reference. The target `research/rr-59-gap` was absent. After an initial Git TLS failure, the GitHub connector verified the head. Git with the environment CA bundle independently confirmed both refs. Work used an isolated sparse checkout backed by cached Git objects. A Git push dry run lacked credentials, so publication uses the GitHub connector. Only `RamseyRelative/Parallel/59-gap/` is added.
 
@@ -104,4 +118,4 @@ diff -u "$d/Replay.txt" "$out/replay"
 
 [replay.sh](replay.sh) pins the version, uses `lean -j2 -o MODULE.olean MODULE.lean`, checks the complete public theorem list against [Audit59](Audit59.lean), and runs `leanchecker -v MODULE` serially followed by `leanchecker -v --fresh Audit59`. The original replay has a 400-second outer limit. Each compilation and individual module replay in the new build has 90 seconds, and the fresh replay has 600 seconds. No extra memory limit was imposed by the script. A timeout or a missing report fails verification.
 
-**Checked run.** Native Lean 4.33.1 compiled all 20 modules without warnings. All 55 signature and axiom reports passed. Three use no axioms, one uses only `propext`, and 51 use `propext`, `Classical.choice` and `Quot.sound`. Individual replay of every module and fresh replay of the full import closure succeeded. Both checks use Lean's kernel. The full command took 199.74 seconds with maximum child RSS 969,540 KiB as reported by Python 3.12.16 on this run. The finite octagon checks are proof terms checked by the kernel. There is no separate search verdict, negative computation or external solver assumption.
+**Checked four-point run.** Native Lean 4.33.1 compiled all 20 modules without warnings. All 55 signature and axiom reports passed. Three use no axioms, one uses only `propext`, and 51 use `propext`, `Classical.choice` and `Quot.sound`. Individual replay of every module and fresh replay of the full import closure succeeded. Both checks use Lean's kernel. The full command took 199.74 seconds with maximum child RSS 969,540 KiB as reported by Python 3.12.16 on this run. The finite octagon checks are proof terms checked by the kernel. There is no separate search verdict, negative computation or external solver assumption.
