@@ -1,0 +1,7 @@
+independent site masks=29 trace patterns=64
+abstract orders 3,4 anchor tuples=5577 first=4741 full=4072
+family=1 n=256 vertices=5496 edges=6434 triangles=244
+shore tops=8 original nears=64 string nears=0 leaf nears=0
+family=2 n=256 vertices=17802 edges=27066 triangles=244
+shore tops=8 original nears=64 string nears=32 leaf nears=2148
+strings=4 group limit=128 targets=9 forced=1079 first witness=1085 top=1089 lower=1087
