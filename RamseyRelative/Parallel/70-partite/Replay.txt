@@ -1,0 +1,54 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+58-audit d387151802181d2f64e2ba4bb207ea3619ef379e
+41bbee00dc6a61e22cc300198633e8f80dd45dc90421fbe75d78a72289bc68b2  Partite70.lean
+13fcfd4c04cec4b1778b0860589e5e2e896168542646ce967a643e56ed6cefdc  Audit70.lean
+checking PriceIndex
+checking GroupBase
+checking RootWalk
+checking GroupDamage
+checking SenderCentre
+checking LayerResponse
+checking ExtensionGraph
+checking GroupProfile
+checking OuterBase
+checking OuterCap
+checking HostCap
+checking Signing
+checking Pentagons
+checking SignalLinks
+checking SelectorData
+checking HostData
+checking Partite70
+checking Audit70
+Price58.R6.amplify_pair {U : Type} [Fintype U] [DecidableEq U] (G : Price58.Graph U) (f : U → Fin 5)
+  (h4 : Price58.Walk.FourFreeOn G Finset.univ) (hf : ∀ (x y : U), G.adj x y → f x ≠ f y) (a b : Fin 5) (hab : a ≠ b) :
+  ∃ V x x_1 H g,
+    Price58.Walk.FourFreeOn H Finset.univ ∧
+      (∀ (s t : V), H.adj s t → g s ≠ g t) ∧
+        ∀ (c : V → V → Bool),
+          (∀ (s t : V), c s t = c t s) →
+            ∃ e,
+              Function.Injective e ∧
+                (∀ (x : U), g (e x) = f x) ∧
+                  (∀ (x y : U), H.adj (e x) (e y) ↔ G.adj x y) ∧
+                    ∃ k, ∀ (x y : U), G.adj x y → Price58.SamePair (f x) (f y) a b → c (e x) (e y) = k
+'Price58.R6.amplify_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.amplify {U : Type} [Fintype U] [DecidableEq U] (G : Price58.Graph U) (f : U → Fin 5)
+  (h4 : Price58.Walk.FourFreeOn G Finset.univ) (hf : ∀ (x y : U), G.adj x y → f x ≠ f y) :
+  ∃ V x x_1 H g,
+    Price58.Walk.FourFreeOn H Finset.univ ∧
+      (∀ (x y : V), H.adj x y → g x ≠ g y) ∧
+        ∀ (c : V → V → Bool),
+          (∀ (x y : V), c x y = c y x) →
+            ∃ e,
+              Function.Injective e ∧
+                (∀ (x : U), g (e x) = f x) ∧
+                  (∀ (x y : U), H.adj (e x) (e y) ↔ G.adj x y) ∧
+                    ∃ d, (∀ (a b : Fin 5), d a b = d b a) ∧ ∀ (x y : U), G.adj x y → c (e x) (e y) = d (f x) (f y)
+'Price58.R6.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 axiom reports checked
+replaying Partite70
+replaying Audit70
+replaying Audit70 with --fresh
+kernel replay passed
