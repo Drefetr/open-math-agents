@@ -1,0 +1,33 @@
+01 02 03 14 25 36 45 46 triples 056 123 126 135 156 234
+03 04 13 14 23 24 05 16 56 triples 012 026 125 345 346
+02 15 16 24 25 34 35 46 triples 013 014 036 045 056 123 236
+01 02 13 16 24 25 34 35 46 triples 036 045 056 145 236
+01 02 03 24 35 16 46 triples 045 056 123 125 134 145 236 256
+two templates, 128 hit masks at each rank
+signed four-label graphs with forbidden sets 11568 infeasible 4725
+link incidence types 61 directions [(0, 5), (1, 16), (2, 32), (3, 8)]
+two bare, both pairs can be hit per sign, uncovered [(2, 4), (3, 40), (4, 146), (5, 136), (6, 60), (7, 16), (8, 5)]
+two remaining (type, type, direction indices) [('.+.-', '+.-.', [2, 3]), ('.+-.', '+..-', [4, 5]), ('.-.+', '-.+.', [0, 1]), ('.-+.', '-..+', [6, 7])]
+anchors 25 46 supports 12 [('middle', 528), ('ordered', 28), ('overlap', 2), ('repeat', 6), ('split', 0)]
+  repeat 01 37 46 18
+anchors 46 25 supports 12 [('middle', 528), ('ordered', 28), ('overlap', 2), ('repeat', 4), ('split', 0)]
+  repeat 01 37 25 18
+anchors 125 146 supports 4 [('middle', 188), ('ordered', 8), ('overlap', 0), ('repeat', 0), ('split', 0)]
+anchors 146 125 supports 4 [('middle', 188), ('ordered', 8), ('overlap', 0), ('repeat', 0), ('split', 0)]
+base edges=395 triangles=200 safe 21/22/23=5810/214/0
+sign 0 old exterior tops=2 nears=51
+  w=2 inside=0x7ffc03fc0 packed=[10, 11],[12, 35] centre=6 witnesses=[38]
+  w=3 inside=0x7ffc03fc0 packed=[6],[7, 35] centre=11 witnesses=[35]
+  w=4 inside=0xfff81f800000840 packed=[11],[7, 38] centre=6 witnesses=[10]
+  w=5 inside=0xfff81f800000840 packed=[6],[7, 35] centre=11 witnesses=[7]
+sign 1 old exterior tops=3 nears=82
+  w=2 inside=0x7ffffc000 packed=[18],[19, 41] centre=15 witnesses=[8, 9, 41]
+  w=3 inside=0x7ffffc000 packed=[14, 15],[16, 27, 41] centre=18 witnesses=[12, 13, 44]
+  w=4 inside=0xffffe0000048000 packed=[15],[14, 44] centre=18 witnesses=[14, 36, 37]
+  w=5 inside=0xffffe0000048000 packed=[18],[27, 41] centre=15 witnesses=[19, 39, 40]
+host n=24716 C=8217 edges=19119356 private pairs per group=2047 group size=2067 padding=8195
+reserve=24714,24715
+sign 0 pair=2,4 near=8215 sole p-hit=60 J-blockers=[30, 52]
+sign 1 pair=2,5 near=8215 sole p-hit=60 J-blockers=[16, 47]
+sign 1 pair=3,4 near=8215 sole p-hit=61 J-blockers=[18, 10]
+sign 0 pair=3,5 near=8215 sole p-hit=61 J-blockers=[10, 19]
