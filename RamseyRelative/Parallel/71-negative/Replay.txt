@@ -1,0 +1,116 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+58-audit d387151802181d2f64e2ba4bb207ea3619ef379e
+70-partite b04a3f7678a0f04d8a0deef312ff1a55879a50b0
+76-assembly 44291322ce6f39f10d31a222cea50eaa291fb119
+41bbee00dc6a61e22cc300198633e8f80dd45dc90421fbe75d78a72289bc68b2  Partite70.lean
+79ecbd88b7026d2a0af659a411289604002993d0a951f1b25d21d3871b1f2254  R6Contracts.lean
+a9485dc37c3954787eb306ceb8cdce0fb00b356a7630ecab44df041eac4b89df  Negative71.lean
+26d1a281bad77ed007c279e2273a509c01c2aa9f943065b4e6f4d5e740c4c254  NegativeContract71.lean
+7129a06691c82943e7adb457bff61292e287ab550e5821735604e787c0bb9b19  Audit71.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Partite70
+checking R6Contracts
+checking Negative71
+checking NegativeContract71
+checking Audit71
+def Price58.R6.Negative.FibreAmplification : Prop :=
+∀ {X : Type} [inst : Fintype X] [DecidableEq X] (G : Price58.Graph X) (f : X → Fin 5),
+  Price58.Walk.FourFreeOn G Finset.univ →
+    (∀ (x y : X), G.adj x y → f x ≠ f y) →
+      ∃ Y x x_1 K g,
+        Price58.Walk.FourFreeOn K Finset.univ ∧
+          (∀ (x y : Y), K.adj x y → g x ≠ g y) ∧
+            ∀ (c : Y → Y → Bool),
+              (∀ (x y : Y), c x y = c y x) →
+                ∃ e,
+                  Function.Injective e ∧
+                    (∀ (x : X), g (e x) = f x) ∧
+                      (∀ (x y : X), K.adj (e x) (e y) ↔ G.adj x y) ∧
+                        ∃ d, (∀ (a b : Fin 5), d a b = d b a) ∧ ∀ (x y : X), G.adj x y → c (e x) (e y) = d (f x) (f y)
+structure Price58.R6.Negative.Sender {U : Type} [Fintype U] (G : Price58.Graph U) (v x y : U) : Prop
+number of parameters: 6
+fields:
+  Price58.R6.Negative.Sender.four : Price58.Walk.FourFreeOn G Finset.univ
+  Price58.R6.Negative.Sender.hubLeft : v ≠ x
+  Price58.R6.Negative.Sender.hubRight : v ≠ y
+  Price58.R6.Negative.Sender.tips : x ≠ y
+  Price58.R6.Negative.Sender.leftEdge : G.adj v x
+  Price58.R6.Negative.Sender.rightEdge : G.adj v y
+  Price58.R6.Negative.Sender.gap : ¬G.adj x y
+  Price58.R6.Negative.Sender.onlyHub : ∀ (z : U), G.adj x z → G.adj y z → z = v
+  Price58.R6.Negative.Sender.signable : Price58.Walk.Signable G
+  Price58.R6.Negative.Sender.forces : ∀ (c : U → U → Bool),
+      (∀ (a b : U), c a b = c b a) →
+        (∀ (a b d : U), G.adj a b → G.adj b d → G.adj d a → ¬(c a b = c b d ∧ c b d = c d a)) → c v x ≠ c v y
+constructor:
+  Price58.R6.Negative.Sender.mk {U : Type} [Fintype U] {G : Price58.Graph U} {v x y : U}
+    (four : Price58.Walk.FourFreeOn G Finset.univ) (hubLeft : v ≠ x) (hubRight : v ≠ y) (tips : x ≠ y)
+    (leftEdge : G.adj v x) (rightEdge : G.adj v y) (gap : ¬G.adj x y)
+    (onlyHub : ∀ (z : U), G.adj x z → G.adj y z → z = v) (signable : Price58.Walk.Signable G)
+    (forces :
+      ∀ (c : U → U → Bool),
+        (∀ (a b : U), c a b = c b a) →
+          (∀ (a b d : U), G.adj a b → G.adj b d → G.adj d a → ¬(c a b = c b d ∧ c b d = c d a)) → c v x ≠ c v y) :
+    Price58.R6.Negative.Sender G v x y
+Price58.R6.Negative.Sender.extend {U : Type} [Fintype U] {G : Price58.Graph U} {v x y : U}
+  (h : Price58.R6.Negative.Sender G v x y) (p q : Bool) (opp : p ≠ q) :
+  ∃ c,
+    (∀ (a b : U), c a b = c b a) ∧
+      (∀ (a b d : U), G.adj a b → G.adj b d → G.adj d a → ¬(c a b = c b d ∧ c b d = c d a)) ∧ c v x = p ∧ c v y = q
+'Price58.R6.Negative.Sender.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Negative.of_amplification (amp : Price58.R6.Negative.FibreAmplification) :
+  ∃ U x x_1 G v x_2 y, Price58.R6.Negative.Sender G v x_2 y
+'Price58.R6.Negative.of_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.adjacent_negative : ∃ U x x_1 G v x_2 y, Price58.R6.Negative.Sender G v x_2 y
+'Price58.R6.adjacent_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Price58.R6.Contracts.MakeNegative : Prop :=
+Price58.R6.Contracts.FibreAmplification → Nonempty Price58.R6.Contracts.NegativeSender
+Price58.R6.Negative.contract (amp : Price58.R6.Contracts.FibreAmplification) :
+  ∃ S, Price58.R6.Negative.Sender S.H S.y S.x S.z
+'Price58.R6.Negative.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Negative.makeNegative : Price58.R6.Contracts.MakeNegative
+'Price58.R6.Negative.makeNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Negative.realised : ∃ S, Price58.R6.Negative.Sender S.H S.y S.x S.z
+'Price58.R6.Negative.realised' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 axiom reports checked
+replaying Partite70
+replaying R6Contracts
+replaying Negative71
+replaying NegativeContract71
+replaying Audit71
+replaying Audit71 with --fresh
+kernel replay passed
