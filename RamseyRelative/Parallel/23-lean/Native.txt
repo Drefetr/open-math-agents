@@ -1,0 +1,279 @@
+Pinned inputs from the synthesis and ec9b64e9a31d416ab6b52807d5f125047a6f5e44
+Candidates.lean: OK
+Capacity.lean: OK
+Capacity.patch: OK
+FiniteCount.lean: OK
+SevenSites.lean: OK
+Obstruction.lean: OK
+wasm.py: OK
+wasm33.cjs: OK
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+2dc0db35e48523c7b49dde2d365ed45130d29971abc584cb41332a9eee554a9f  Capacity.lean
+2d4f22c3b8dad0093a7bdbffc007b3ced93c8245421ccc6f9ca1f53fde71dec2  Capacity.patch
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+1c300fd3b07d44bfb7f24bdc18b58d8b8f031da391e67f0f5278e25ba9887b49  wasm.py
+3d31c50855e186f06fbcda49efdb149c5042ce1e4fd3a7158db9865430de7449  wasm33.cjs
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+patching file Capacity.lean
+Staged SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+9fd962f97e651b8e4cbeda66f5117a96d47601489ee447d97e5309986d7c14b8  Join.lean
+079010f1188c48b304b660c7d07b798337f68d0e69e6ce1f59e6ee8c8af423f3  Rank.lean
+06dee1e58e4372f155eccebb6917e853d31d143163513bba36acc77950046ca7  Masks.lean
+901437781013972e0a635b1a224e902280eb4daf7d037c2c17ae185076ee88c7  Criterion.lean
+b4c9de96f53426d5e9fa76ed4e162af87b56b364e02028269685908e45a78325  Shore.lean
+8a2d0f0d460bc61c0db8f3fa5f716300e56839ba296032cd117e82c0fd289445  Variants.lean
+401f63ad3ac3e46f6ee2aecd14eb107d2c57c09547482c6cd82a594c199f7ec8  Star.lean
+70cc550c6ef39973c9ae32d2733d7852d4a4babea91a0e16b14f23acc396eab0  Audit.lean
+Checking Candidates
+'Erdos151.RamseyRelative.DegreeThree.root_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.residual_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.neighbours_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.spoke_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.two_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.repair_cap' depends on axioms: [propext, Quot.sound]
+PASS Candidates
+Checking Capacity
+'Erdos151.RamseyRelative.Components.lower_obstruction' depends on axioms: [propext, Quot.sound]
+PASS Capacity
+Checking FiniteCount
+PASS FiniteCount
+Checking SevenSites
+PASS SevenSites
+Checking Obstruction
+PASS Obstruction
+Checking Join
+PASS Join
+Checking Rank
+PASS Rank
+Checking Masks
+PASS Masks
+Checking Criterion
+PASS Criterion
+Checking Shore
+PASS Shore
+Checking Variants
+PASS Variants
+Checking Star
+PASS Star
+Checking Audit
+Erdos151.RamseyRelative.Repair.region_card {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α)
+  (P : α → Prop) :
+  (Erdos151.RamseyRelative.Direct.sites.sum d).card (Erdos151.RamseyRelative.Direct.region P) = d.card P + 7
+'Erdos151.RamseyRelative.Repair.region_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.exterior_iff {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} (i j : α) : graph B J R (Sum.inr i) (Sum.inr j) ↔ J i j
+'Erdos151.RamseyRelative.Repair.exterior_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.graph_symm {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} {P : α → Prop}
+  (bs : ∀ (a b : Erdos151.RamseyRelative.Direct.Site), B a b → B b a) (js : ∀ (i j : α), P i → P j → J i j → J j i)
+  (a b : Erdos151.RamseyRelative.Direct.Site ⊕ α) :
+  Erdos151.RamseyRelative.Direct.region P a →
+    Erdos151.RamseyRelative.Direct.region P b → graph B J R a b → graph B J R b a
+'Erdos151.RamseyRelative.Repair.graph_symm' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.graph_irr {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} {P : α → Prop} (bi : ∀ (a : Erdos151.RamseyRelative.Direct.Site), ¬B a a)
+  (ji : ∀ (i : α), P i → ¬J i i) (a : Erdos151.RamseyRelative.Direct.Site ⊕ α) :
+  Erdos151.RamseyRelative.Direct.region P a → ¬graph B J R a a
+'Erdos151.RamseyRelative.Repair.graph_irr' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.independent_iff {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} (D : Erdos151.RamseyRelative.Direct.Site ⊕ α → Prop) :
+  Erdos151.RamseyRelative.DegreeThree.Independent (graph B J R) D ↔
+    (Erdos151.RamseyRelative.DegreeThree.Independent B fun s => D (Sum.inl s)) ∧
+      (Erdos151.RamseyRelative.DegreeThree.Independent J fun i => D (Sum.inr i)) ∧
+        Erdos151.RamseyRelative.Direct.Avoids R (fun s => D (Sum.inl s)) fun i => D (Sum.inr i)
+'Erdos151.RamseyRelative.Repair.independent_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.cap_iff {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} {P : α → Prop} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {C : Nat} :
+  Erdos151.RamseyRelative.DegreeThree.Capped (graph B J R) (Erdos151.RamseyRelative.Direct.sites.sum d).card C
+      (Erdos151.RamseyRelative.Direct.region P) ↔
+    Occupation B d J P C R
+'Erdos151.RamseyRelative.Repair.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.triangle_iff {α : Type}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {J : α → α → Prop}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} {P : α → Prop}
+  (siteTF : Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn B fun x => True)
+  (sub : ∀ (s : Erdos151.RamseyRelative.Direct.Site), Erdos151.RamseyRelative.DegreeThree.Inside (R s) P) :
+  Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn (graph B J R) (Erdos151.RamseyRelative.Direct.region P) ↔
+    Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn J P ∧ Legal B J R
+'Erdos151.RamseyRelative.Repair.triangle_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.extract_rank {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α} {k : Nat}
+  (I : α → Prop) (le : k ≤ d.card I) : ∃ S, Erdos151.RamseyRelative.DegreeThree.Inside S I ∧ d.card S = k
+'Erdos151.RamseyRelative.Repair.extract_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.hits_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α} {J : α → α → Prop}
+  {P R : α → Prop} {k : Nat} :
+  Erdos151.RamseyRelative.DegreeThree.Hits J d.card k P R ↔
+    ∀ (I : α → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Inside I P →
+        Erdos151.RamseyRelative.DegreeThree.Independent J I →
+          Erdos151.RamseyRelative.DegreeThree.Apart I R → d.card I < k
+'Erdos151.RamseyRelative.Repair.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.link_edits (e : Bool) (a b : Erdos151.RamseyRelative.Direct.Site) :
+  Link e a b ↔
+    Erdos151.RamseyRelative.Direct.Adj a b ∧
+        ¬(a = Erdos151.RamseyRelative.Direct.Site.x ∧ b = Erdos151.RamseyRelative.Direct.Site.v ∨
+            a = Erdos151.RamseyRelative.Direct.Site.v ∧ b = Erdos151.RamseyRelative.Direct.Site.x) ∨
+      e = true ∧
+        (a = Erdos151.RamseyRelative.Direct.Site.x ∧ b = Erdos151.RamseyRelative.Direct.Site.u ∨
+          a = Erdos151.RamseyRelative.Direct.Site.u ∧ b = Erdos151.RamseyRelative.Direct.Site.x)
+'Erdos151.RamseyRelative.Repair.link_edits' depends on axioms: [propext]
+Erdos151.RamseyRelative.Repair.link_symm (e : Bool) (a b : Erdos151.RamseyRelative.Direct.Site) :
+  Link e a b → Link e b a
+'Erdos151.RamseyRelative.Repair.link_symm' depends on axioms: [propext]
+Erdos151.RamseyRelative.Repair.link_irr (e : Bool) (a : Erdos151.RamseyRelative.Direct.Site) : ¬Link e a a
+'Erdos151.RamseyRelative.Repair.link_irr' depends on axioms: [propext]
+Erdos151.RamseyRelative.Repair.link_triangle (e : Bool) :
+  Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn (Link e) fun x => True
+'Erdos151.RamseyRelative.Repair.link_triangle' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Repair.allowed_iff (e : Bool) (M : Erdos151.RamseyRelative.Direct.Site → Bool) :
+  allowed e M = true ↔ Erdos151.RamseyRelative.DegreeThree.Independent (Link e) fun s => M s = true
+'Erdos151.RamseyRelative.Repair.allowed_iff' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Repair.mask_table (e a b c d f g h : Bool) :
+  allowed e (bits a b c d f g h) = true → Pattern e (bits a b c d f g h)
+'Erdos151.RamseyRelative.Repair.mask_table' depends on axioms: [propext]
+Erdos151.RamseyRelative.Repair.mask_counts : census false = 29 ∧ census true = 25
+'Erdos151.RamseyRelative.Repair.mask_counts' depends on axioms: [propext]
+Erdos151.RamseyRelative.Repair.masks {e : Bool} {S : Erdos151.RamseyRelative.Direct.Site → Prop}
+  (ind : Erdos151.RamseyRelative.DegreeThree.Independent (Link e) S) :
+  Erdos151.RamseyRelative.Direct.sites.card S ≤ 1 ∨
+    Erdos151.RamseyRelative.Direct.sites.card S = 2 ∧
+        (S Erdos151.RamseyRelative.Direct.Site.x ∨
+          S Erdos151.RamseyRelative.Direct.Site.z ∨
+            S Erdos151.RamseyRelative.Direct.Site.u ∨
+              S Erdos151.RamseyRelative.Direct.Site.v ∨ S Erdos151.RamseyRelative.Direct.Site.w) ∨
+      Erdos151.RamseyRelative.Direct.sites.card S = 3 ∧
+          (S Erdos151.RamseyRelative.Direct.Site.x ∧ S Erdos151.RamseyRelative.Direct.Site.z ∨
+            S Erdos151.RamseyRelative.Direct.Site.x ∧ S Erdos151.RamseyRelative.Direct.Site.v ∨
+              S Erdos151.RamseyRelative.Direct.Site.u ∧ S Erdos151.RamseyRelative.Direct.Site.w) ∨
+        Erdos151.RamseyRelative.Direct.sites.card S = 4 ∧
+          e = false ∧
+            S Erdos151.RamseyRelative.Direct.Site.x ∧
+              S Erdos151.RamseyRelative.Direct.Site.z ∧
+                S Erdos151.RamseyRelative.Direct.Site.u ∧ S Erdos151.RamseyRelative.Direct.Site.w
+'Erdos151.RamseyRelative.Repair.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.inserted_rank : ExactRank true 3
+'Erdos151.RamseyRelative.Repair.inserted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.deleted_rank : ExactRank false 4
+'Erdos151.RamseyRelative.Repair.deleted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.simple_on {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P : α → Prop} {C : Nat} (h : Exterior d J P C) (e : Bool)
+  (R : Erdos151.RamseyRelative.Direct.Rows α) :
+  (∀ (a b : Erdos151.RamseyRelative.Direct.Site ⊕ α),
+      Erdos151.RamseyRelative.Direct.region P a →
+        Erdos151.RamseyRelative.Direct.region P b → graph (Link e) J R a b → graph (Link e) J R b a) ∧
+    ∀ (a : Erdos151.RamseyRelative.Direct.Site ⊕ α), Erdos151.RamseyRelative.Direct.region P a → ¬graph (Link e) J R a a
+'Erdos151.RamseyRelative.Repair.simple_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.forced_hit {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P : α → Prop} {C : Nat} {R : Erdos151.RamseyRelative.Direct.Rows α}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {Q A : α → Prop} {k : Nat}
+  (occ : Occupation B d J P C R) (sub : Erdos151.RamseyRelative.DegreeThree.Inside Q P)
+  (S : Erdos151.RamseyRelative.Direct.Site → Prop) (ind : Erdos151.RamseyRelative.DegreeThree.Independent B S)
+  (large : C < Erdos151.RamseyRelative.Direct.sites.card S + k)
+  (cover : ∀ (s : Erdos151.RamseyRelative.Direct.Site), S s → ∀ (i : α), Q i → R s i → A i) :
+  Erdos151.RamseyRelative.DegreeThree.Hits J d.card k Q A
+'Erdos151.RamseyRelative.Repair.forced_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.deleted_xv_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (U V W : α → Prop) :
+  Works false d J P C (rows X X' U V W) ↔
+    Tests d J P C X X' U V W ∧
+      Erdos151.RamseyRelative.DegreeThree.Hits J d.card (C - 3) (Erdos151.RamseyRelative.Direct.outside P X X')
+        (Erdos151.RamseyRelative.Components.BothRows U W)
+'Erdos151.RamseyRelative.Repair.deleted_xv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.inserted_xu_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (U V W : α → Prop) :
+  Works true d J P C (rows X X' U V W) ↔ Tests d J P C X X' U V W ∧ Erdos151.RamseyRelative.DegreeThree.Apart X U
+'Erdos151.RamseyRelative.Repair.inserted_xu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.realizable_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X') (e : Bool) :
+  Realizable e d J P C X X' ↔
+    ∃ U V W,
+      Tests d J P C X X' U V W ∧
+        if e = true then Erdos151.RamseyRelative.DegreeThree.Apart X U
+        else
+          Erdos151.RamseyRelative.DegreeThree.Hits J d.card (C - 3) (Erdos151.RamseyRelative.Direct.outside P X X')
+            (Erdos151.RamseyRelative.Components.BothRows U W)
+'Erdos151.RamseyRelative.Repair.realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.shore_tests {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' D D' : α → Prop} {C : Nat} (anc : Anchors d J P C X X') (sh : Shore d J P C X X' D D') :
+  Tests d J P C X X' D' D X'
+'Erdos151.RamseyRelative.Repair.shore_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.disjoint_shore {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' D D' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (sh : Shore d J P C X X' D D') :
+  Works true d J P C (rows X X' D' D X') ∧
+    ExactRank true 3 ∧
+      (Erdos151.RamseyRelative.Direct.sites.sum d).card (Erdos151.RamseyRelative.Direct.region P) = d.card P + 7
+'Erdos151.RamseyRelative.Repair.disjoint_shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.disjoint_shore_deleted_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' D D' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (sh : Shore d J P C X X' D D') :
+  Works false d J P C (rows X X' D' D X') ↔
+    Erdos151.RamseyRelative.DegreeThree.Hits J d.card (C - 3) (Erdos151.RamseyRelative.Direct.outside P X X') D'
+'Erdos151.RamseyRelative.Repair.disjoint_shore_deleted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.cap_hits_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P : α → Prop}
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop} {C : Nat}
+  {R : Erdos151.RamseyRelative.Direct.Rows α} :
+  Erdos151.RamseyRelative.DegreeThree.Capped (graph B J R) (Erdos151.RamseyRelative.Direct.sites.sum d).card C
+      (Erdos151.RamseyRelative.Direct.region P) ↔
+    ∀ (S : Erdos151.RamseyRelative.Direct.Site → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Independent B S →
+        Erdos151.RamseyRelative.DegreeThree.Hits J d.card (C + 1 - Erdos151.RamseyRelative.Direct.sites.card S) P
+          (covered R S)
+'Erdos151.RamseyRelative.Repair.cap_hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.old_common (a b : Erdos151.RamseyRelative.Direct.Site) (ne : a ≠ b)
+  (non : ¬Erdos151.RamseyRelative.Direct.Adj a b) :
+  ∃ c, Erdos151.RamseyRelative.Direct.Adj b c ∧ Erdos151.RamseyRelative.Direct.Adj c a
+'Erdos151.RamseyRelative.Repair.old_common' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Repair.two_edits_needed
+  {B : Erdos151.RamseyRelative.Direct.Site → Erdos151.RamseyRelative.Direct.Site → Prop}
+  (tf : Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn B fun x => True)
+  (rank :
+    ∀ (S : Erdos151.RamseyRelative.Direct.Site → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Independent B S → Erdos151.RamseyRelative.Direct.sites.card S ≤ 3) :
+  (∃ a b, B a b ∧ ¬Erdos151.RamseyRelative.Direct.Adj a b) ∧ ∃ a b, Erdos151.RamseyRelative.Direct.Adj a b ∧ ¬B a b
+'Erdos151.RamseyRelative.Repair.two_edits_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Star.separation :
+  Exterior Star.d Star.J Star.P 4 ∧
+    Anchors Star.d Star.J Star.P 4 Star.X Star.X' ∧
+      Shore Star.d Star.J Star.P 4 Star.X Star.X' Star.D Star.D' ∧
+        Erdos151.RamseyRelative.DegreeThree.Hits Star.J Star.d.card 2 Star.P
+            (Erdos151.RamseyRelative.Components.BothRows Star.D Star.D') ∧
+          Works true Star.d Star.J Star.P 4 (rows Star.X Star.X' Star.D' Star.D Star.X') ∧
+            ¬Realizable false Star.d Star.J Star.P 4 Star.X Star.X'
+'Erdos151.RamseyRelative.Repair.Star.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Star.free_rows :
+  Star.loose Erdos151.RamseyRelative.Direct.Site.x = Star.X ∧
+    Star.loose Erdos151.RamseyRelative.Direct.Site.z = Star.X' ∧ Works false Star.d Star.J Star.P 4 Star.loose
+'Erdos151.RamseyRelative.Repair.Star.free_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit
+PASS 32 signature and axiom checks
+replaying Audit
+replaying Star
+replaying Variants
+replaying Shore
+replaying Criterion
+replaying Masks
+replaying Rank
+replaying Join
+replaying Obstruction
+replaying SevenSites
+replaying FiniteCount
+replaying Capacity
+replaying Candidates
+PASS kernel replay of 13 modules
+PASS native
