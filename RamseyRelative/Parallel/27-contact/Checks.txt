@@ -1,0 +1,11 @@
+masks [1, 7, 13, 7, 1] matching rule 1..5 passed
+guard safe selections 84 budget 5
+old core full words 2
+k,d 1 1 target lists 956 families 956 charges 1300 600 388
+skeleton vertices, edges, triangles, b 20924 63094 14596 5889
+k,d 1 2 target lists 956 families 1912 charges 2600 1200 776
+skeleton vertices, edges, triangles, b 41280 165862 28636 11523
+k,d 2 2 target lists 1820 families 3640 charges 4904 2064 1608
+skeleton vertices, edges, triangles, b 77892 312874 53676 21789
+k,d 2 3 target lists 1820 families 5460 charges 7356 3096 2412
+skeleton vertices, edges, triangles, b 116328 584850 80020 32447
