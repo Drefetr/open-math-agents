@@ -1,6 +1,8 @@
 # Paying three actual deletions with the old side induced
 
-**No. Both sides can gain exactly two, for every good signing after a genuine three-step walk.** The entire obstruction disappears on erasing **one** old marked edge. In particular this is no obstruction to the unrestricted order comparison.
+**Follow-up.** [TwoEdits.md](TwoEdits.md) resolves the one-edit question negatively. On a new family both signs gain exactly two even allowing one old change. Two old marked-edge erasures pay all three. The construction and controls below give the inner copies used there.
+
+**Original induced question.** Both sides can have maximum gain exactly two, for every good signing after a genuine three-step walk. On the first family below this obstruction disappears on erasing **one** old marked edge. In particular this is no obstruction to the unrestricted order comparison.
 
 More generally, for any integers $d\ge1$ and $g\ge0$ there is a finite noncolourable K₄-free host of exact safe cap $C\ge4$ with the following properties.
 
@@ -158,7 +160,7 @@ The prescribed projected batch plus the designated restoration has optimum $C+1$
 * Use $H_0\cup M_0\cup E^*\cup\{f\}$ for the designated label, and $H_0$ plus the respective pair of private neutrals for each other label. Each row is independent because its contacts are bare in the original host.
 * With one represented neutral class, the two undesignated rows consume different missing private points, and the designated one consumes a missing free point. These charges are separate from those for surviving auxiliary and opposite-core points. In (6) of 20 the boundary allowances are $1+a_i$, and each remaining old boundary uses at most its allowance. This proves the cap even with all three new vertices. With both or neither class the exterior bound is $c-8$. The two old signed boundaries have matchings of size three each, so at most $c-8+6+3\le C$ points occur.
 
-**First open implication here.** Does one old-pair change always suffice to reach $N+3$ on some sign under the original pair premise on an arbitrary genuine three-step route? We prove that one is sometimes necessary and sufficient. The unrestricted $N+d$ comparison on arbitrary walks also remains open. In particular the parameter $g=0$ rules out a general induced first step, without ruling out comparisons on a smaller fixed exterior or after edits.
+**Edit cost.** The present family needs one old change when $g<d$. The [two-copy construction](TwoEdits.md) needs exactly two even with a pair gain at debt three. Whether two always suffice under that premise remains open. The unrestricted $N+d$ comparison on arbitrary walks also remains open. In particular the parameter $g=0$ rules out a general induced first step, without ruling out comparisons on a smaller fixed exterior or after edits.
 
 ## 7. Controls and provenance
 

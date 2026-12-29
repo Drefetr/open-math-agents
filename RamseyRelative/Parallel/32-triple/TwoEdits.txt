@@ -1,0 +1,12 @@
+block independent counts intact/bare 3137 3208 tops 7 track words blocked 32
+inner n N cap 2523 2520 765 covered vertices 2520 replacement tops 1260
+outer unforced n N cap 20167 20164 5807 near pairs 5042 free rows [[15120, 20162], [15121, 20163]]
+retained pair, third row [0, 3, 12, 315, 318, 327, 2520, 2523, 2532, 2835, 2838, 2847]
+inner signs 0 0 erase [[0, 3], [2520, 2523]]
+inner signs 0 1 erase [[0, 3], [2835, 2838]]
+inner signs 1 0 erase [[315, 318], [2520, 2523]]
+inner signs 1 1 erase [[315, 318], [2835, 2838]]
+erased endpoints free 0 0 projections/pairs/triples 2 1 0
+erased endpoints free 0 1 projections/pairs/triples 3 2 0
+erased endpoints free 1 0 projections/pairs/triples 3 2 0
+erased endpoints free 1 1 projections/pairs/triples 5 4 0
