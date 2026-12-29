@@ -1,0 +1,10 @@
+MATCH Negative.txt
+75d9ac5e1ee1998192887d18be652162796e0dbfb84ea705bb6210f6f95788b3  -
+Original.lean:31:2: error: Too many variable names provided at alternative `edge`: 5 provided, but 4 expected
+Original.lean:39:2: error: Too many variable names provided at alternative `step`: 10 provided, but 9 expected
+EXPECTED FAILURE unpatched Capacity
+MATCH Native.txt
+896da5ce2c70cebc49adcaf2d7574a9805641c1e784a9730e284a2438e8c3ae5  -
+PASS kernel replay of 23 modules
+replaying Audit35 with --fresh
+PASS fresh kernel replay of Audit35 with imports

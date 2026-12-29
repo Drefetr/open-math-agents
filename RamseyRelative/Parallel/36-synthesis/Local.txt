@@ -1,0 +1,5 @@
+projection pairs including equal [39, 112, 308, 816, 2096, 5248, 12864]
+switch subsets 8190
+boundary charges 470
+site counts {None: 27, 'xy': 31, 'yz': 31, 'xv': 29, 'zv': 29, 'yt': 29, 'uv': 29, 'vw': 29, 'wt': 31, 'tu': 31}
+duplicated isolates and empty last lists passed

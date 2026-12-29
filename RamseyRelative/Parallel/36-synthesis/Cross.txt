@@ -1,0 +1,13 @@
+order 000 001 010 011 100 101 110 111
+fields tau, tau_E, repeat, size T from 26 using D (. if no such triple)
+edge 00+1 00+1 00+1 00+1 00+1 00+1 00+1 00+1
+cycle5 00-6 00-6 00-6 00-6 00-6 00-6 00-6 00-6
+overlap 00+1 00+1 00+1 00+1 00+1 00+1 00+1 00+1
+pair 00+22 11+9 00+31 00+20 00+15 00+20 00+9 00+23
+pair2 00+22 11+9 00+31 00+20 00+15 00+20 00+9 00+23
+pack 00-22 11+10 00+30 00+19 00+15 00+20 00+14 00+23
+two 00+22 12+9 00+31 00+20 00+15 00+20 00+9 00+23
+eight 12+. 12+. 12+. 12+. 12+147 12+. 12+. 12+134
+pentagon 00+1 00+1 00+1 00+1 00+1 00+1 00+1 00+1
+nine hosts [('+', 728), ('-', 78)]
+witness occurrences including centres, before normalizing [('dup-K', 391), ('empty-active', 48), ('empty-last', 12), ('pin-T', 81), ('pin-V', 61), ('witness', 497)]
