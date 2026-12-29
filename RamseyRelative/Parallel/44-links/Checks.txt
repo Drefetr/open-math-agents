@@ -1,0 +1,12 @@
+J masks 8192 independent 183 tops 39 pure 14+11
+one-edge rows 599 only-off only-on both 89 44 466 clean 76
+layer zero Hall by size [1, 9, 26, 29, 11]
+layer one strict margins 64/64
+pentagons domain 9 assignments 512 single failures [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+  inversion trials 55 uncorrected []
+four-paths domain 8 assignments 256 single failures [2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  inversion trials 55 uncorrected []
+short domain 8 assignments 256 single failures [9, 2, 2, 2, 2, 2, 2, 2, 2, 9]
+  inversion trials 55 uncorrected []
+long domain 8 assignments 256 single failures [1, 6, 6, 2, 2, 2, 2, 6, 6, 1]
+  inversion trials 55 uncorrected [((0, 1), (2, 3))]

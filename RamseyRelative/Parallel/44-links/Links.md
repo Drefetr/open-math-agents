@@ -1,0 +1,86 @@
+# Ten clauses on one or more roots
+
+## 1. Classification on paper
+
+The link is a simple triangle-free graph by K₄ exclusion. An edge of sign $s$ forbids the spoke word $ss$ on its ends. In a minimally inconsistent formula the participating graph is connected, since otherwise one component already fails. Each participating vertex sees both signs. If only sign $s$ occurs there, assigning $1-s$ extends any solution off the vertex. Hence the minimum degree is two and there are at most ten participating vertices. Isolated variables on a larger domain are arbitrary. In the stated walk there are none among genuine marked neighbours, since every triangle witnessing a marked spoke has its other endpoint in $F$ by independence of the roots.
+
+The graph cannot become bipartite by dropping one edge. A proper two-colouring would solve all remaining clauses and global inversion if necessary would satisfy the dropped one too. We give the exhaustion for **at most ten edges** so it applies also to a minimal subformula after changing signs.
+
+**Two edge-disjoint odd cycles.** Both must be pentagons and exhaust the edges. They meet by connectedness. Two common vertices adjacent on one cycle would have distance two on the other, making a triangle. So the common vertices are independent on each cycle. There are one or two, giving either 31's figure-eight or four internally disjoint paths of lengths $2,2,3,3$ between two hubs.
+
+**No two edge-disjoint odd cycles.** Take a shortest odd cycle $P$. It is induced, with length at least five. Each outside component is bipartite. Count its internal edges and contacts (edges to $P$) against the remaining budget. A component costs at least two edges. In this small budget it is a tree whenever it has at most three internal edges. A cyclic component needs at least four internal edges plus a contact, so would use the entire remaining budget with just one contact. Such a component imposes no constraint when properly colouring after a cycle edge deletion.
+
+An outside component meeting at most two distinct cycle vertices, with consistent bipartition requirements at each, can be accommodated on its own by deleting one cycle edge. With two distinct terminals it specifies a parity between them, and the two cycle arcs have opposite parities. Delete on the unwanted arc. In particular this applies with one or two contacts, since if two contacts go to the same terminal the outside path joining their ends has length at most three. A length one gives a triangle and a length three would make a pentagon disjoint in edges from $P$.
+
+For $|P|\ge7$ at most three edges remain. There is at most one component. Three contacts require a single outside vertex on a 7-cycle. The gaps between its pairwise nonadjacent neighbours are $2,2,3$, making a shorter odd cycle. The other cases were just excluded.
+
+For $|P|=5$ each outside vertex sees at most two cycle vertices. If there are two components their costs are $2+2$ or $2+3$. Each is a path between cycle vertices by minimum degree and the contact bound. For a path of length $\ell$, the eligible edges to delete on $P$ form the arc whose parity is opposite to $\ell$. For length two this arc has length three, for length three at least two. Unless the arcs partition the cycle they intersect, giving a common deletion. If they partition it the two outside paths have identical terminals and together form an edge-disjoint pentagon, also excluded.
+
+A single component must now have at least three contacts and at most two internal edges. Four contacts require one internal edge, with two contacts at each end and all terminals different by triangle exclusion. Around $P$ the ends contacted occur alternately with one blank position (start just after the blank). Deleting a cycle edge at the blank makes a proper two-colouring possible. With three contacts the outside tree has one or two internal edges. A repeated terminal can only meet the two ends of a two-edge path, so gives consistent requirements and reduces to the earlier two-terminal argument.
+
+Three distinct contacts give a subdivision of $K_4$, with three hubs on $P$ and one branching hub outside. The three triangles through the outside hub have odd total length by parity on $P$. If just one is odd, deleting an edge on its cycle arc suffices. The other two even triangles ensure consistent colours on all remaining paths, with the cut path reduced to stubs. Thus all four triangles are odd. They have lengths at least five summing to twice the edge count, so all four have length five and the graph uses ten edges. Subtracting the equal triangle sums gives equal lengths on opposite edges. The three lengths are $1,1,3$ or $1,2,2$.
+
+**Signs.** Every internal degree-two vertex forces alternation of clause signs. Such a path forbids exactly the pair of terminal signs on its two ends. Starting with the forbidden first value propagates all the way, and if either end differs, start at the other end and satisfy the path. Removing an edge frees both stubs. This reasoning also works for a path returning to the same hub.
+
+* Two pentagons at one hub must force opposite values, giving $01010$ and $10101$ around the cycles from that hub.
+* The four paths must forbid all four words. The two length-two paths forbid $01,10$ and the two length-three paths forbid $00,11$.
+* On the subdivided $K_4$ change hub variables by bits $\tau_v$ satisfying $\tau_u\mathbin{\mathrm{xor}}\tau_v=(\ell_{uv}-1)\bmod 2$. This is consistent because every triangle length is odd. The two forbidden bits on each compressed edge now agree. Each hub still sees both forbidden values. Thus the graph of edges forbidding $00$ has degrees one or two, so is a four-vertex path, a four-cycle or a perfect matching. For a path assign zero precisely at its ends, giving a solution. Up to global inversion the remaining case forbids $00$ on a matching and $11$ elsewhere. It fails because selecting a one from each matched pair creates a forbidden cross edge. It is minimal. After dropping a matching edge use only one one on the other matching edge. After dropping a cross edge put ones on just its ends.
+* Lengths $1,1,3$ allow constant $\tau$. Each path contributes its initial sign once more than the other, giving imbalance two. For $1,2,2$ the two short edges have opposite original signs and the others alternate, hence balance. Label the short edges $01,23$ on hubs $0,1,2,3$ and take $\tau=(0,0,1,1)$. The forbidden-$00$ matching is short or long. Swapping the ends of a short edge interchanges the two long choices.
+
+This proves the four balanced types below, with no graph generation or unverified orbit reduction. Every inconsistent signing on one of these supports is minimal since the exhaustion rules out a smaller inconsistent graph.
+
+| Type | Support | Number of assignments failing exactly one specified edge |
+|---|---:|---|
+| Two pentagons, one common vertex | 9 | 5 on every edge |
+| Four paths | 8 | 2 on a length-two path, 3 on a length-three path |
+| Short matching | 8 | 9 on a short edge, 2 otherwise |
+| Long matching | 8 | 1 on a short edge, 6 on a matched path, 2 on the other long paths |
+
+The counts are finite checks. Multiply by $2^j$ for $j$ extra isolated variables. Each ordinary unsigned support has independence four. For the pentagon unions use two per pentagon and choose four away from shared hubs. For the subdivision the four internal vertices suffice and each selected hub removes two such vertices, with at most two hubs possible. Hence any two or three supports sharing five labels share a clause. Distinct supports cannot contain one another (same edge count and no isolates), and share at most eight edges by minimum degree.
+
+## 2. Joint tests from the actual formulas
+
+Use the [first note of 31 §1](https://github.com/Drefetr/open-math-agents/blob/dc80d1ed5bb5b98754b7bc2f761c1c1ae2338500/RamseyRelative/Parallel/31-exchange/README.md) on each root $d$. Denote its bare contacts by $B_d$ and its marked support by $M_d$. A bare contact has no host neighbour among the other contacts. For each assignment failing just $xy$ of sign $i$ put $U$ equal to its spokes of sign $i$.
+
+* On $H_i$, $W=B_d\cup U$ hits every top, spans just $xy$, and covers all opposite clauses. Removing $h=x$ or $y$ gives an independent row. Every missed top must contain $h$ and some $z\in M_d-U$ with $hz$ opposite. Among such $z$ at least one has an $H_i$ neighbour in the retained row, since otherwise adding them all solves the formula (they are mutually nonadjacent).
+* On $H_{1-i}$, $B_d\cup(M_d-U)$ is independent. A missed top must contain $xy$ as its only host edge within $M_d$.
+
+Indeed a top avoiding bare contacts would accept $d$ safely without a link edge. The single-failure condition identifies all possible such edges. These are necessary trace conditions. Which top witnesses exist depends on the host. [check.py](check.py) with the rows option emits **all** words, both marked rows, the required opposite pair and the list of possible $z$ for each drop. Read each word in increasing vertex order, with long paths indexed by internal vertices $4,5,6,7$ in order $02,03,12,13$ in the subdivision. The four-path internal vertices are $2$ and $3$, then $4,5$ and $6,7$. Enumerate on each actual link by the exhibited isomorphism and sign inversion, and take the Cartesian product of the three lists. Spokes at distinct roots are different variables even on the same label. A clause edge repeated across formulas costs **one** old toggle. Mere occurrence in a formula marks the old pair, even if every witnessing root was deleted.
+
+For a common failed edge, on its opposite side any independent $X$ missing the corresponding rows for a nonempty subset $I$ of roots satisfies
+$$
+ |X|\le C-|I|+\mathbf1_{\{x,y\}\subseteq X}.
+$$
+Drop $x$ if both ends occur and insert all roots of $I$ safely. In particular a top misses at most one row. More generally, for any root list $J$ one can pay $|X\cap\bigcup_{d\in J} B_d|$ deletions, then the vertex-cover number of the union of surviving opposite clauses inside that reduced $X$, to insert $J$. This counts a common conflict once.
+
+**A positive overlap case.** Suppose all three links agree and on some side the graph on the roots joining $d,e$ when $B_d\cup B_e$ is independent has no isolated vertex. Choose a partner $p(d)$ for each and distinct opposite clauses $f_d$. Take the independent marked row missing just $f_d$ as above, with both $B_d,B_{p(d)}$. These three rows give unedited gain three with no new edges. A missed top can drop one point and take both partners. An independent set missing any two rows has no surviving clause, so can take both corresponding roots. Missing all three it can take all three. This proves all ranks. The counterexample with identical links must and does violate the bare-contact hypothesis. The root $a$ has no compatible partner since each class point over a free label sees a private top containing a bare contact of $a$ (marker or assigned point).
+
+**Using an actual winning pair.** For any two roots suppose an independent row $R$ contains their bare contacts and the union of opposite clauses it misses is covered by one point. It hits tops by the same one-drop argument. If an adjacent winning pair on this side has rows $A,B$ each meeting every one of those missed edges, use $R$ as the third row. A near missing $R$ and either partner can take both real roots, and the pair edge excludes the triple. For a winning nonedge with both hits, one must also hit all $(C-2)$-sets by the three rows unless a disjoint pair can be joined. For instance the lower test passes if all three links agree and the three bare neighbourhoods are covered by the union. These criteria refer to a single successful pair, without assuming such rows come from the original spokes.
+
+## 3. Moving or erasing clauses
+
+One or two old link edges meet all three formulas precisely when some clause is shared by at least two roots. For disjoint edge sets this way of solving all three by clause removal costs three, even if the supports touch. Removing a meeting set solves the reduced formulas by minimality. **Inverting** the signs instead also solves all three except if the two chosen edges are the two short edges of a long-matching type in some hit root. Indeed the figure-eight allows only global reversal, the four paths can interchange signs on equal-length paths (cost at least four), and the compressed matching can change to another matching or its complement. Different matchings differ on four paths. After complementing they differ on the remaining two, of total length two only when these are the short edges. This also follows by the 55 explicit inversion tests per representative.
+
+If the resulting signing split all surviving triangles and solved all links, independent choices at the roots would give a full signing. Hence a noncolourable host requires a spoiled old triangle or the stated exception. In particular a common edge has an opposite centre in $F$. An edge marked only by the deleted roots has none, so cannot be common to all three in this situation. With a unique opposite centre $z$ at a common $xy$, $z$ sees no root by K₄ exclusion. Neither leg is in any link. Flipping $xy$ and one leg solves every formula, so each leg must itself have a blocking opposite centre other than the remaining endpoint. This last conclusion is about recolouring, not arbitrary graph repair.
+
+For a common edge of sign $i$, erasing it on $H_i$ and using all three rows $W$ above with no new edges is valid **iff** the edited old graph has rank at most $C$. Any set taking a new vertex avoids both erased endpoints and is safe with all its selected roots. The old failure is exactly an independent $(C-1)$-set off the two closed neighbourhoods before erasure. With one additional insertion require final triangle-freeness, including row independence, and that the inserted pair lies in every resulting old $(C+1)$-set before insertion. In particular a legal leg suffices if its centre occurs in them all. Another erasure cannot cure an old overshoot.
+
+For two same-sign erasures hitting all roots, choose one failed assignment per root at an incident erased clause. If each row meets both erased edges, the same old-rank-only rule applies. This includes two incident erased edges when each chosen clause uses their common endpoint. In general recompute on $K$ after **all** toggles. For any independent new set $I$ on a chosen triangle-free new graph, require
+$$
+             |I|+\alpha(K-\bigcup_{j\in I}R_j)\le C ,
+$$
+including $I=\varnothing$, independent rows and disjointness along new edges. This is exact by maximizing the old part. It covers mixed signs, nonextendible traces and arbitrary row reselection. A different edit per trace is invalid.
+
+In the [counterexample](README.md) none of the prescribed edges can be changed even with one auxiliary toggle. This obstruction to the clause moves already holds on the old labels. On the unedited sides the private tops for $a$ are concrete. Use $U_i$ and the full layer-$i$ selector witness for the triangle $axy$ with $a$ omitted, when $xy$ is opposite the chosen side. Its only link points are $x,y$ and it avoids all bare contacts of $a$. It misses every indicated opposite row and gives the dropped-endpoint witnesses by using $hz$ instead. The two other roots have successful bare rows together. Sections 5–7 of the main proof exclude even replacing the pair and changing two unrelated old pairs. The guard against the two cross erasures uses no assumption on link intersections.
+
+## 4. Endpoint exchange
+
+For any $X\subseteq F$ meeting the supports of a set $J$ of roots, restore $J$ on $F-X$ with the restricted old signing. At each root choose a clause incident to a deleted label and use any almost-assignment there. All surviving clauses hold. This works simultaneously because the roots are independent. In particular for all three roots the two signed sides now have order $N+3-|X|$ and independence at most $C$. A common vertex gives order $N+2$. If $M_3(C)<N+2$ this alone contradicts the hypothesised host. In the identical-link examples even deleting one common vertex suffices for colourability. These are alternative deletion sets, with no claim of adaptive selection.
+
+For a single swap $x\leftrightarrow d$ transport $d$ to the old label $x$. On sign $i$ the changed old pairs are exactly
+$$
+ \{xv:v\in N_{H_i}(x)\mathbin{\triangle} R_d\},
+$$
+where $R_d$ includes the surviving bare contacts and chosen sign-$i$ spokes on $F-x$. For several swaps by a bijection from $X$ to restored roots, sum these star differences restricted to $F-X$ and add exactly the old edges inside $X$ (the roots have no mutual edges). This can exceed two.
+
+Alternatively leave all three restored roots in place on the signed side $J'$ over $F-x$ for a common $x$. Reinsert $x$ using any independent transversal $T$ of the $C$-sets of $J'$. This pays the last vertex with exactly $|(T\cap(F-x))\mathbin{\triangle} N_{H_i}(x)|$ old edits. This test is exact for the fixed reconstruction off $x$. It includes near and lower demands via the root part of each $C$-set. A failure of this restricted test would not by itself exclude another old graph or other new rows.
