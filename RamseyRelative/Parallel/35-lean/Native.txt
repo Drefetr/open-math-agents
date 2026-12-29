@@ -1,0 +1,406 @@
+Pinned inputs from the synthesis and ec9b64e9a31d416ab6b52807d5f125047a6f5e44
+Candidates.lean: OK
+Capacity.lean: OK
+Capacity.patch: OK
+FiniteCount.lean: OK
+SevenSites.lean: OK
+Obstruction.lean: OK
+wasm.py: OK
+wasm33.cjs: OK
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+2dc0db35e48523c7b49dde2d365ed45130d29971abc584cb41332a9eee554a9f  Capacity.lean
+2d4f22c3b8dad0093a7bdbffc007b3ced93c8245421ccc6f9ca1f53fde71dec2  Capacity.patch
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+1c300fd3b07d44bfb7f24bdc18b58d8b8f031da391e67f0f5278e25ba9887b49  wasm.py
+3d31c50855e186f06fbcda49efdb149c5042ce1e4fd3a7158db9865430de7449  wasm33.cjs
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+patching file Capacity.lean
+Base 11e151991283a453d6fa95bc38288f297f328b7a
+Round 23 d088ac2f4782c3dd9467429fe48c237daf92fa74
+Staged SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+9fd962f97e651b8e4cbeda66f5117a96d47601489ee447d97e5309986d7c14b8  Join.lean
+079010f1188c48b304b660c7d07b798337f68d0e69e6ce1f59e6ee8c8af423f3  Rank.lean
+06dee1e58e4372f155eccebb6917e853d31d143163513bba36acc77950046ca7  Masks.lean
+901437781013972e0a635b1a224e902280eb4daf7d037c2c17ae185076ee88c7  Criterion.lean
+b4c9de96f53426d5e9fa76ed4e162af87b56b364e02028269685908e45a78325  Shore.lean
+8a2d0f0d460bc61c0db8f3fa5f716300e56839ba296032cd117e82c0fd289445  Variants.lean
+401f63ad3ac3e46f6ee2aecd14eb107d2c57c09547482c6cd82a594c199f7ec8  Star.lean
+70cc550c6ef39973c9ae32d2733d7852d4a4babea91a0e16b14f23acc396eab0  Audit.lean
+0d15399d0ac28e97a322539b563295e2776c68314a7dda8452a06b896164b077  FreeRows.lean
+01148ced53fcb9257914ea0fbf113b08481fb12d4bf8aafb51a412a81167503b  FiveRows.lean
+8a1c15a20c18ae5c9119271992518a7f24e00a4004d643b61637d4d08510b9d1  Last.lean
+ffcf1565ad46dd716a88aa7b5022accb03ae2388a4332a9e6a25cf9239735b37  Reduction.lean
+9597534a5261ca3686b53f75438c2d70fe4b9297b5770c0a5ab4383c057d87fc  Centre.lean
+bdf0c71361014f9f9971b4e8de8a2658e55ab909264a52aa4cff666fe822e298  Branches.lean
+c63d94e58448371fc369d09eab8723bbda46605aadfa59c0aca1b1cf403e4e4d  RowExamples.lean
+f5647b3404250adef6262fad13fa5056f4dfdee5fdbfb4dd387eb74aadcbd2db  Conflict.lean
+7245d51b0ce617934a14ae45a65fe4d1a241ffa472bddc5786d5d3c4a98dd3f6  Applications.lean
+566c112b1d89c493cdbc58beaba63d21b153d1744e3c5930543ede0d1aa67a3e  Audit35.lean
+PASS Candidates
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Join
+PASS Rank
+PASS Masks
+PASS Criterion
+PASS Shore
+PASS Variants
+PASS Star
+PASS Audit
+PASS FreeRows
+PASS FiveRows
+PASS Last
+PASS Reduction
+PASS Centre
+PASS Branches
+PASS RowExamples
+PASS Conflict
+PASS Applications
+PASS Audit35
+MATCH pinned Audit.log
+Erdos151.RamseyRelative.Repair.five_rows_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (Y U V W T : α → Prop) :
+  Works false d J P C (freeRows X X' Y U V W T) ↔ Preliminary d J P C X X' Y U W T ∧ LastRow d J P C X X' Y U V W T
+'Erdos151.RamseyRelative.Repair.five_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.empty_rows_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' : α → Prop} {C : Nat} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (U V W : α → Prop) :
+  ((Preliminary d J P C X X' (fun x => False) U W fun x => False) ∧
+      LastRow d J P C X X' (fun x => False) U V W fun x => False) ↔
+    Tests d J P C X X' U V W ∧
+      Erdos151.RamseyRelative.DegreeThree.Hits J d.card (C - 3) (Erdos151.RamseyRelative.Direct.outside P X X')
+        (Erdos151.RamseyRelative.Components.BothRows U W)
+'Erdos151.RamseyRelative.Repair.empty_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.last_row_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y U V W T : α → Prop} :
+  LastRow d J P C X X' Y U V W T ↔
+    TransversalFor J (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+      (Demands d J P C X Y T
+        (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+      V
+'Erdos151.RamseyRelative.Repair.last_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.exists_last_row_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y U W T : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (p : Preliminary d J P C X X' Y U W T) :
+  (∃ V, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    ∃ V,
+      TransversalFor J (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+        (Demands d J P C X Y T
+          (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+        V
+'Erdos151.RamseyRelative.Repair.exists_last_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.empty_projection_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X Y T R : α → Prop} :
+  (Demands d J P C X Y T R fun x => False) ↔
+    ∃ I, Required d J P C X Y T I ∧ Erdos151.RamseyRelative.DegreeThree.Apart I R
+'Erdos151.RamseyRelative.Repair.empty_projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.empty_projection_blocks {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y U W T : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (empty :
+    Demands d J P C X Y T
+      (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)) fun x => False) :
+  ¬∃ V, Works false d J P C (freeRows X X' Y U V W T)
+'Erdos151.RamseyRelative.Repair.empty_projection_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.exists_five_rows_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X') :
+  (∃ Y U V W T, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    ∃ Y U W T,
+      Preliminary d J P C X X' Y U W T ∧
+        ∃ V,
+          TransversalFor J
+            (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+            (Demands d J P C X Y T
+              (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+            V
+'Erdos151.RamseyRelative.Repair.exists_five_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.free_realizable_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X') :
+  (∃ L,
+      L Erdos151.RamseyRelative.Direct.Site.x = X ∧
+        L Erdos151.RamseyRelative.Direct.Site.z = X' ∧ Works false d J P C L) ↔
+    ∃ Y U W T,
+      Preliminary d J P C X X' Y U W T ∧
+        ∃ V,
+          TransversalFor J
+            (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+            (Demands d J P C X Y T
+              (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+            V
+'Erdos151.RamseyRelative.Repair.free_realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.trim_t {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α} {J : α → α → Prop}
+  {C : Nat} {P X X' Y U V W T : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (ok : Works false d J P C (freeRows X X' Y U V W T)) : Works false d J P C (freeRows X X' Y U V W fun i => T i ∧ ¬V i)
+'Erdos151.RamseyRelative.Repair.trim_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.disjoint_vt_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (Y U V W : α → Prop) :
+  (∃ T, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    ∃ T, Erdos151.RamseyRelative.DegreeThree.Apart V T ∧ Works false d J P C (freeRows X X' Y U V W T)
+'Erdos151.RamseyRelative.Repair.disjoint_vt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.outside_bound {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y U W T L : α → Prop} (p : Preliminary d J P C X X' Y U W T)
+  (sub :
+    Erdos151.RamseyRelative.DegreeThree.Inside L
+      (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+  (off : Erdos151.RamseyRelative.DegreeThree.Apart L X) (ind : Erdos151.RamseyRelative.DegreeThree.Independent J L) :
+  d.card L < C - 3
+'Erdos151.RamseyRelative.Repair.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.small_choice_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y U W T : α → Prop} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (p : Preliminary d J P C X X' Y U W T) :
+  (∃ V, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    have R := Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W);
+    ∃ L,
+      Erdos151.RamseyRelative.DegreeThree.Inside L R ∧
+        Erdos151.RamseyRelative.DegreeThree.Apart L X ∧
+          Erdos151.RamseyRelative.DegreeThree.Independent J L ∧
+            d.card L ≤ C - 4 ∧ ∀ (D : α → Prop), Demands d J P C X Y T R D → ∃ i, D i ∧ completeIn J R X L i
+'Erdos151.RamseyRelative.Repair.small_choice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.domain_four {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' Y U W T : α → Prop} (ext : Exterior d J P 4) (p : Preliminary d J P 4 X X' Y U W T) :
+  Erdos151.RamseyRelative.DegreeThree.Inside
+    (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)) X
+'Erdos151.RamseyRelative.Repair.domain_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.four_iff_no_empty {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {P X X' Y U W T : α → Prop} (ext : Exterior d J P 4) (anc : Anchors d J P 4 X X')
+  (p : Preliminary d J P 4 X X' Y U W T) :
+  (∃ V, Works false d J P 4 (freeRows X X' Y U V W T)) ↔
+    ¬Demands d J P 4 X Y T
+        (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)) fun x => False
+'Erdos151.RamseyRelative.Repair.four_iff_no_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.centre_pre_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y₀ W₀ T : α → Prop} {q : α} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  (hq : Erdos151.RamseyRelative.Direct.outside P X X' q) (ny : ¬Y₀ q) (nw : ¬W₀ q) :
+  Preliminary d J P C X X' (Erdos151.RamseyRelative.DegreeThree.Insert q Y₀) (centreN J P q)
+      (Erdos151.RamseyRelative.DegreeThree.Insert q W₀) T ↔
+    CentrePre d J P C X X' q Y₀ W₀ T
+'Erdos151.RamseyRelative.Repair.centre_pre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.centre_last_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y₀ V W₀ T : α → Prop} {q : α} :
+  LastRow d J P C X X' (Erdos151.RamseyRelative.DegreeThree.Insert q Y₀) (centreN J P q) V
+      (Erdos151.RamseyRelative.DegreeThree.Insert q W₀) T ↔
+    CentreLast d J P C X X' q Y₀ V W₀ T
+'Erdos151.RamseyRelative.Repair.centre_last_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.centre_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y₀ V W₀ T : α → Prop} {q : α} (ext : Exterior d J P C)
+  (anc : Anchors d J P C X X') (hq : Erdos151.RamseyRelative.Direct.outside P X X' q) (ny : ¬Y₀ q) (nw : ¬W₀ q) :
+  Preliminary d J P C X X' (Erdos151.RamseyRelative.DegreeThree.Insert q Y₀) (centreN J P q)
+        (Erdos151.RamseyRelative.DegreeThree.Insert q W₀) T ∧
+      LastRow d J P C X X' (Erdos151.RamseyRelative.DegreeThree.Insert q Y₀) (centreN J P q) V
+        (Erdos151.RamseyRelative.DegreeThree.Insert q W₀) T ↔
+    CentrePre d J P C X X' q Y₀ W₀ T ∧ CentreLast d J P C X X' q Y₀ V W₀ T
+'Erdos151.RamseyRelative.Repair.centre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.centre_pre_of_transversal {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' : α → Prop} {q : α} (ext : Exterior d J P C) (anc : Anchors d J P C X X')
+  {L : α → Prop} (tr : Erdos151.RamseyRelative.DegreeThree.Candidate J d.card (C - 1) P L)
+  (off : Erdos151.RamseyRelative.DegreeThree.Apart L X) (ql : L q) (qz : ¬X' q) :
+  Preliminary d J P C X X' (Erdos151.RamseyRelative.DegreeThree.Insert q fun i => L i ∧ ¬X' i ∧ i ≠ q) (centreN J P q)
+    (Erdos151.RamseyRelative.DegreeThree.Insert q fun i => X' i ∧ ¬J q i) fun x => False
+'Erdos151.RamseyRelative.Repair.centre_pre_of_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.split_iff {α : Type} {J : α → α → Prop} {R D : α → Prop} {F : (α → Prop) → Prop}
+  (req : F D) :
+  (∃ V, TransversalFor J R F V) ↔ ∃ q, D q ∧ R q ∧ ¬J q q ∧ ∃ L, TransversalFor J (remaining J R q) (pending F q) L
+'Erdos151.RamseyRelative.Repair.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Refutes.sound {α : Type} {J : α → α → Prop} {R : α → Prop} {F : (α → Prop) → Prop}
+  (h : Refutes J R F) : ¬∃ V, TransversalFor J R F V
+'Erdos151.RamseyRelative.Repair.Refutes.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Refutes.complete {α : Type} {J : α → α → Prop} {R : α → Prop} {F : (α → Prop) → Prop}
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) (no : ¬∃ V, TransversalFor J R F V) : Refutes J R F
+'Erdos151.RamseyRelative.Repair.Refutes.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.refutes_iff {α : Type} {J : α → α → Prop} {R : α → Prop} {F : (α → Prop) → Prop}
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) : Refutes J R F ↔ ¬∃ V, TransversalFor J R F V
+'Erdos151.RamseyRelative.Repair.refutes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.conflicting_singletons {α : Type} {J : α → α → Prop} {R : α → Prop}
+  {F : (α → Prop) → Prop} {a b : α} (edge : J a b) (fa : F fun i => i = a) (fb : F fun i => i = b) : Refutes J R F
+'Erdos151.RamseyRelative.Repair.conflicting_singletons' does not depend on any axioms
+Erdos151.RamseyRelative.Repair.no_last_row_iff {α : Type} {J : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {P X X' Y U W T : α → Prop} (ext : Exterior d J P C)
+  (anc : Anchors d J P C X X') (p : Preliminary d J P C X X' Y U W T) :
+  (¬∃ V, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    Refutes J (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+      (Demands d J P C X Y T
+        (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+'Erdos151.RamseyRelative.Repair.no_last_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.no_five_rows_iff {α : Type} {J : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {P X X' : α → Prop} (ext : Exterior d J P C)
+  (anc : Anchors d J P C X X') :
+  (¬∃ Y U V W T, Works false d J P C (freeRows X X' Y U V W T)) ↔
+    ∀ (Y U W T : α → Prop),
+      Preliminary d J P C X X' Y U W T →
+        Refutes J (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W))
+          (Demands d J P C X Y T
+            (Erdos151.RamseyRelative.Direct.outside P X' (Erdos151.RamseyRelative.Components.BothRows U W)))
+'Erdos151.RamseyRelative.Repair.no_five_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.exterior : Exterior RowExamples.d RowExamples.J RowExamples.P 4
+'Erdos151.RamseyRelative.Repair.RowExamples.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.anchors {X X' : RowExamples.Point → Prop} (xa : X RowExamples.Point.a)
+  (z : X' RowExamples.Point.a ∨ X' RowExamples.Point.b) (xb : X RowExamples.Point.b ∨ X' RowExamples.Point.b) :
+  Anchors RowExamples.d RowExamples.J RowExamples.P 4 X X'
+'Erdos151.RamseyRelative.Repair.RowExamples.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.preliminary {X X' Y T : RowExamples.Point → Prop}
+  (xa : X RowExamples.Point.a) (xc : ¬X RowExamples.Point.c) (zc : ¬X' RowExamples.Point.c)
+  (ys : Erdos151.RamseyRelative.DegreeThree.Inside Y RowExamples.D)
+  (ts : Erdos151.RamseyRelative.DegreeThree.Inside T RowExamples.A) :
+  Preliminary RowExamples.d RowExamples.J RowExamples.P 4 X X' Y RowExamples.K RowExamples.K T
+'Erdos151.RamseyRelative.Repair.RowExamples.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.positive :
+  Anchors RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A ∧
+    Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.D RowExamples.K
+        RowExamples.K RowExamples.A ∧
+      LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.D RowExamples.K
+        RowExamples.E RowExamples.K RowExamples.A
+'Erdos151.RamseyRelative.Repair.RowExamples.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.top_gap {Y T : RowExamples.Point → Prop}
+  (ys : Erdos151.RamseyRelative.DegreeThree.Inside Y RowExamples.D)
+  (ts : Erdos151.RamseyRelative.DegreeThree.Inside T RowExamples.A)
+  (missing :
+    Erdos151.RamseyRelative.DegreeThree.Apart RowExamples.P Y ∨
+      Erdos151.RamseyRelative.DegreeThree.Apart RowExamples.P T) :
+  Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A Y RowExamples.K RowExamples.K T ∧
+    ¬∃ V,
+        LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A Y RowExamples.K V RowExamples.K
+          T
+'Erdos151.RamseyRelative.Repair.RowExamples.top_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.or_gaps :
+  (Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.D RowExamples.K
+        RowExamples.K RowExamples.E ∧
+      ¬∃ V,
+          LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.D RowExamples.K V
+            RowExamples.K RowExamples.E) ∧
+    Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.E RowExamples.K
+        RowExamples.K RowExamples.A ∧
+      ¬∃ V,
+          LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.A RowExamples.E RowExamples.K V
+            RowExamples.K RowExamples.A
+'Erdos151.RamseyRelative.Repair.RowExamples.or_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.overlap :
+  Anchors RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.B ∧
+    Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.B RowExamples.E RowExamples.K
+        RowExamples.K RowExamples.A ∧
+      LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.B RowExamples.E RowExamples.K
+        RowExamples.A RowExamples.K RowExamples.A
+'Erdos151.RamseyRelative.Repair.RowExamples.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.near_gap :
+  Anchors RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.A RowExamples.B ∧
+    Preliminary RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.A RowExamples.B RowExamples.D RowExamples.K
+        RowExamples.K RowExamples.E ∧
+      Erdos151.RamseyRelative.DegreeThree.Inside RowExamples.A
+          (Erdos151.RamseyRelative.Direct.outside RowExamples.P RowExamples.B
+            (Erdos151.RamseyRelative.Components.BothRows RowExamples.K RowExamples.K)) ∧
+        Erdos151.RamseyRelative.DegreeThree.Hits RowExamples.J RowExamples.d.card 3 RowExamples.P RowExamples.A ∧
+          ¬∃ V,
+              LastRow RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.A RowExamples.B RowExamples.D
+                RowExamples.K V RowExamples.K RowExamples.E
+'Erdos151.RamseyRelative.Repair.RowExamples.near_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Conflict.inputs :
+  Exterior Conflict.enum Conflict.J Conflict.P 5 ∧
+    Anchors Conflict.enum Conflict.J Conflict.P 5 (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.d) ∧
+      Preliminary Conflict.enum Conflict.J Conflict.P 5 (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.d)
+        Conflict.E (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.e) Conflict.E
+'Erdos151.RamseyRelative.Repair.Conflict.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Conflict.nonempty (D : Conflict.Point → Prop) (h : Conflict.F D) : ∃ i, D i
+'Erdos151.RamseyRelative.Repair.Conflict.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Conflict.singletons :
+  Conflict.F (Conflict.pt Conflict.Point.a) ∧
+    Conflict.F (Conflict.pt Conflict.Point.b) ∧ Conflict.J Conflict.Point.a Conflict.Point.b
+'Erdos151.RamseyRelative.Repair.Conflict.singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.centre_works_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {J : α → α → Prop} {C : Nat} {P X X' Y₀ V W₀ T : α → Prop} {q : α} (ext : Exterior d J P C)
+  (anc : Anchors d J P C X X') (hq : Erdos151.RamseyRelative.Direct.outside P X X' q) (ny : ¬Y₀ q) (nw : ¬W₀ q) :
+  Works false d J P C
+      (freeRows X X' (Erdos151.RamseyRelative.DegreeThree.Insert q Y₀) (centreN J P q) V
+        (Erdos151.RamseyRelative.DegreeThree.Insert q W₀) T) ↔
+    CentrePre d J P C X X' q Y₀ W₀ T ∧ CentreLast d J P C X X' q Y₀ V W₀ T
+'Erdos151.RamseyRelative.Repair.centre_works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.successes :
+  Works false RowExamples.d RowExamples.J RowExamples.P 4
+      (freeRows RowExamples.AB RowExamples.A RowExamples.D RowExamples.K RowExamples.E RowExamples.K RowExamples.A) ∧
+    Works false RowExamples.d RowExamples.J RowExamples.P 4
+        (freeRows RowExamples.AB RowExamples.B RowExamples.E RowExamples.K RowExamples.A RowExamples.K RowExamples.A) ∧
+      Works false RowExamples.d RowExamples.J RowExamples.P 4
+        (freeRows RowExamples.AB RowExamples.B RowExamples.E RowExamples.K RowExamples.A RowExamples.K RowExamples.E)
+'Erdos151.RamseyRelative.Repair.RowExamples.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.empty_demands :
+  Demands RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.D RowExamples.E
+      (Erdos151.RamseyRelative.Direct.outside RowExamples.P RowExamples.A
+        (Erdos151.RamseyRelative.Components.BothRows RowExamples.K RowExamples.K))
+      RowExamples.E ∧
+    Demands RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.AB RowExamples.E RowExamples.A
+        (Erdos151.RamseyRelative.Direct.outside RowExamples.P RowExamples.A
+          (Erdos151.RamseyRelative.Components.BothRows RowExamples.K RowExamples.K))
+        RowExamples.E ∧
+      Demands RowExamples.d RowExamples.J RowExamples.P 4 RowExamples.A RowExamples.D RowExamples.E
+        (Erdos151.RamseyRelative.Direct.outside RowExamples.P RowExamples.B
+          (Erdos151.RamseyRelative.Components.BothRows RowExamples.K RowExamples.K))
+        RowExamples.E
+'Erdos151.RamseyRelative.Repair.RowExamples.empty_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.failures :
+  (¬∃ V,
+        Works false RowExamples.d RowExamples.J RowExamples.P 4
+          (freeRows RowExamples.AB RowExamples.A RowExamples.D RowExamples.K V RowExamples.K RowExamples.E)) ∧
+    (¬∃ V,
+          Works false RowExamples.d RowExamples.J RowExamples.P 4
+            (freeRows RowExamples.AB RowExamples.A RowExamples.E RowExamples.K V RowExamples.K RowExamples.A)) ∧
+      ¬∃ V,
+          Works false RowExamples.d RowExamples.J RowExamples.P 4
+            (freeRows RowExamples.A RowExamples.B RowExamples.D RowExamples.K V RowExamples.K RowExamples.E)
+'Erdos151.RamseyRelative.Repair.RowExamples.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.RowExamples.near_trigger :
+  (∃ i, RowExamples.AB i ∧ RowExamples.A i) ∧
+    Erdos151.RamseyRelative.DegreeThree.Apart RowExamples.AB RowExamples.D ∧
+      RowExamples.d.card RowExamples.AB = 2 ∧
+        ¬∃ V,
+            Works false RowExamples.d RowExamples.J RowExamples.P 4
+              (freeRows RowExamples.AB RowExamples.A RowExamples.D RowExamples.D V RowExamples.D RowExamples.A)
+'Erdos151.RamseyRelative.Repair.RowExamples.near_trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Conflict.certificate : Refutes Conflict.J Conflict.R Conflict.F
+'Erdos151.RamseyRelative.Repair.Conflict.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Repair.Conflict.separation :
+  Exterior Conflict.enum Conflict.J Conflict.P 5 ∧
+    Anchors Conflict.enum Conflict.J Conflict.P 5 (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.d) ∧
+      Preliminary Conflict.enum Conflict.J Conflict.P 5 (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.d)
+          Conflict.E (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.e) Conflict.E ∧
+        (∀ (D : Conflict.Point → Prop), Conflict.F D → ∃ i, D i) ∧
+          ¬∃ V,
+              Works false Conflict.enum Conflict.J Conflict.P 5
+                (freeRows (Conflict.pt Conflict.Point.c) (Conflict.pt Conflict.Point.d) Conflict.E
+                  (Conflict.pt Conflict.Point.c) V (Conflict.pt Conflict.Point.e) Conflict.E)
+'Erdos151.RamseyRelative.Repair.Conflict.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 32 signature and axiom checks in Audit
+PASS 43 signature and axiom checks in Audit35
+replaying Candidates
+replaying Capacity
+replaying FiniteCount
+replaying SevenSites
+replaying Obstruction
+replaying Join
+replaying Rank
+replaying Masks
+replaying Criterion
+replaying Shore
+replaying Variants
+replaying Star
+replaying Audit
+replaying FreeRows
+replaying FiveRows
+replaying Last
+replaying Reduction
+replaying Centre
+replaying Branches
+replaying RowExamples
+replaying Conflict
+replaying Applications
+replaying Audit35
+PASS kernel replay of 23 modules
+replaying Audit35 with --fresh
+PASS fresh kernel replay of Audit35 with imports
