@@ -1,0 +1,69 @@
+off-blocked
+  tops 5 mixed 3 C-sets 34 independent neighbourhoods tested 366
+  outside (tau, independent hit) [(2, False), (2, False)]
+  07 inputs passing (r,no r) [0, 0] nonmaximal passing without r 0
+  reduced (r,p,qa) [0, 0, 0] all extensions by site alpha (3,4) [0, 0]
+  matched pentagons [4, 4] comparison two rows {a,a',7} {0} {d,d',2}
+on-blocked
+  tops 2 mixed 2 C-sets 15 independent neighbourhoods tested 97
+  outside (tau, independent hit) [('inf', False), ('inf', False)]
+  07 inputs passing (r,no r) [0, 0] nonmaximal passing without r 0
+  reduced (r,p,qa) [0, 0, 0] all extensions by site alpha (3,4) [0, 0]
+  matched pentagons [0, 0] comparison cycle rows {a} {a'} {d',2} {d,3}
+nonmax-q-a
+  tops 3 mixed 3 C-sets 19 independent neighbourhoods tested 588
+  outside (tau, independent hit) [(1, True), ('inf', False)]
+  07 inputs passing (r,no r) [0, 1] nonmaximal passing without r 1
+  reduced (r,p,qa) [0, 0, 1] all extensions by site alpha (3,4) [0, 1]
+  first per reduced case - - {a,0,3,8}
+  matched pentagons [6, 0] comparison cycle rows {a} {a'} {d',2,7} {d,4}
+off-q-a
+  tops 4 mixed 2 C-sets 28 independent neighbourhoods tested 339
+  outside (tau, independent hit) [(2, False), (2, True)]
+  07 inputs passing (r,no r) [0, 2] nonmaximal passing without r 1
+  reduced (r,p,qa) [0, 0, 2] all extensions by site alpha (3,4) [0, 2]
+  first per reduced case - - {a',0,5,6}
+  matched pentagons [5, 4] comparison one-A rows {a,a',2,6} {0} {d,d',3}
+only-r
+  tops 2 mixed 1 C-sets 26 independent neighbourhoods tested 733
+  outside (tau, independent hit) [(1, True), (1, True)]
+  07 inputs passing (r,no r) [3, 0] nonmaximal passing without r 0
+  reduced (r,p,qa) [16, 0, 0] all extensions by site alpha (3,4) [0, 16]
+  first per reduced case {r,1,2,6} - -
+  matched pentagons [6, 9] comparison cycle rows {a} {a'} {d',6,7,9} {d,3}
+only-p
+  tops 1 mixed 2 C-sets 14 independent neighbourhoods tested 95
+  outside (tau, independent hit) [(1, True), ('inf', False)]
+  07 inputs passing (r,no r) [0, 1] nonmaximal passing without r 1
+  reduced (r,p,qa) [0, 1, 0] all extensions by site alpha (3,4) [2, 0]
+  first per reduced case - {p,d',3} -
+  matched pentagons [0, 1] comparison cycle rows {a} {a'} {d'} {d,1}
+mixed
+  tops 2 mixed 1 C-sets 14 independent neighbourhoods tested 223
+  outside (tau, independent hit) [(1, True), (1, True)]
+  07 inputs passing (r,no r) [6, 26] nonmaximal passing without r 19
+  reduced (r,p,qa) [14, 20, 3] all extensions by site alpha (3,4) [16, 55]
+  first per reduced case {r,d,1} {p,1} {a',d',0,4}
+  matched pentagons [1, 1] comparison cycle rows {a} {a'} {d',1,2} {d,3}
+both-overlaps
+  tops 2 mixed 0 C-sets 15 independent neighbourhoods tested 237
+  outside (tau, independent hit) [(1, True), (1, True)]
+  07 inputs passing (r,no r) [2, 11] nonmaximal passing without r 8
+  reduced (r,p,qa) [9, 11, 0] all extensions by site alpha (3,4) [8, 12]
+  first per reduced case {r,2,4} {p,d,2} -
+  matched pentagons [2, 2] comparison one-A rows {a,a',4,6} {0} {d,d',1}
+pentagon-cut
+  tops 2 mixed 3 C-sets 16 independent neighbourhoods tested 561
+  outside (tau, independent hit) [(1, True), (1, True)]
+  07 inputs passing (r,no r) [7, 39] nonmaximal passing without r 33
+  reduced (r,p,qa) [20, 17, 12] all extensions by site alpha (3,4) [14, 80]
+  first per reduced case {r,d,d'} {p,1,2} {a,a',0}
+  matched pentagons [0, 0] comparison cycle rows {a} {a'} {d',2,6} {d,1,5}
+reversed
+  tops 4 mixed 2 C-sets 27 independent neighbourhoods tested 338
+  outside (tau, independent hit) [(2, True), (2, False)]
+  07 inputs passing (r,no r) [1, 2] nonmaximal passing without r 1
+  reduced (r,p,qa) [1, 1, 1] all extensions by site alpha (3,4) [2, 6]
+  first per reduced case {r,d',5,6} {p,d',5,6} {a',d',0,5,6}
+  matched pentagons [4, 5] comparison one-D rows {a,a',3} {0} {d,d',2,6}
+All direct and reduced existence tests agree. All comparisons checked.
