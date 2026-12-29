@@ -1,0 +1,9 @@
+masks 0 -
+masks 1 t u v w x y z
+masks 2 uw vt xt xu xv xw xz yu yv yw zt zu zw
+masks 3 xuw xvt xzt xzu xzw yuw zuw
+masks 4 xzuw
+support 3 {'anchors': 46, 'tuples': 12185, 'supports': 1809, 'feasible': 57}
+support 4 {'anchors': 1419, 'tuples': 2175517, 'supports': 243405, 'feasible': 10674}
+edge 4 {'tested': 1440, 'feasible': 96}
+edge 5 {'tested': 70020, 'feasible': 13920, 'extra_matters': 360}
