@@ -92,6 +92,8 @@ import Realise75
 
 #check Price58.R6.Outer75.Plan.host
 #print axioms Price58.R6.Outer75.Plan.host
+#check Price58.R6.Outer75.Plan.classBare
+#print axioms Price58.R6.Outer75.Plan.classBare
 #check Price58.R6.Outer75.Plan.frame
 #print axioms Price58.R6.Outer75.Plan.frame
 #check Price58.R6.Outer75.Plan.realised
@@ -107,6 +109,8 @@ import Realise75
 #print axioms Price58.R6.fullLayer75
 #check Price58.R6.frame75
 #print axioms Price58.R6.frame75
+#check Price58.R6.chosen75
+#print axioms Price58.R6.chosen75
 #check Price58.R6.realise75
 #print axioms Price58.R6.realise75
 #check Price58.R6.achieved75

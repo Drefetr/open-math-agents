@@ -1,0 +1,116 @@
+{
+  "repository": "Drefetr/open-math-agents",
+  "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+  "branch": "research/rr-75-outer",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "reading": {
+    "57-amplify": "ec96887dc651a428d7398f4a6a75483e5f1ecac2"
+  },
+  "sources": [
+    {
+      "folder": "58-audit",
+      "commit": "d387151802181d2f64e2ba4bb207ea3619ef379e",
+      "tree": "ab06feea63103c0b0327162d7f3f5146aff93d0b",
+      "modules": [
+        "PriceIndex",
+        "CubeBase",
+        "CubeConnect",
+        "CubeDiameterUnion",
+        "CubeDiameter",
+        "CubeGeometry",
+        "CubeHomes",
+        "CubeMajority",
+        "CubeDesign",
+        "GroupBase",
+        "GroupDamage",
+        "GroupProfile",
+        "GroupLower",
+        "OuterBase",
+        "OuterCap",
+        "CubeSupport",
+        "GroupPair",
+        "GroupChoice",
+        "StarGraph",
+        "StarTrace",
+        "BareModel",
+        "SidePrice",
+        "ExtensionGraph",
+        "ActualPrice",
+        "RootWalk",
+        "HostCap",
+        "LayerResponse",
+        "SelectorData",
+        "Pentagons",
+        "SenderCentre",
+        "Signing",
+        "SignalLinks",
+        "HostData",
+        "HostPrice"
+      ]
+    },
+    {
+      "folder": "76-assembly",
+      "commit": "44291322ce6f39f10d31a222cea50eaa291fb119",
+      "tree": "0fe8093ac40891b12d7e8a4fe1f4ecec0af76ef0",
+      "modules": [
+        "R6Contracts"
+      ]
+    },
+    {
+      "folder": "70-partite",
+      "commit": "b04a3f7678a0f04d8a0deef312ff1a55879a50b0",
+      "tree": "dcfa527310309999a8fbc7a4559a223880508166",
+      "modules": [
+        "Partite70"
+      ]
+    },
+    {
+      "folder": "71-negative",
+      "commit": "60eb1d0e0464b3f8a318a0646bf192a81b437d6a",
+      "tree": "3d9dfe1e84cf0be2062eaec6923cfabe87982317",
+      "modules": [
+        "Negative71"
+      ]
+    },
+    {
+      "folder": "72-core",
+      "commit": "443761377a77f9f7e604d3e474b506a41a76d6e2",
+      "tree": "b4ccdf199cf1f46d5c8b0ccf2617a0a14ecc1740",
+      "modules": [
+        "Glue72",
+        "Chain72",
+        "Rim72",
+        "Transport72",
+        "Thin72",
+        "Core72"
+      ]
+    },
+    {
+      "folder": "73-leaves",
+      "commit": "4eb1c3ea72ed252de9eacb50c685e9b35690e78e",
+      "tree": "e46f795c6f20738315fa2fdb97ba413d1a915b1a",
+      "modules": [
+        "Leaves73"
+      ]
+    },
+    {
+      "folder": "74-switches",
+      "commit": "6eb63f94daef43aeeb1c484201b53b30f102edc8",
+      "tree": "134ddc25e4fdf3e66340df7b6ed56caabce7038e",
+      "modules": [
+        "LayerKit74",
+        "SwitchInput74",
+        "SwitchMap74",
+        "SwitchBase74",
+        "SwitchBare74",
+        "SwitchCap74",
+        "SwitchCovers74",
+        "SwitchSelector74",
+        "SwitchContract74",
+        "Switches74"
+      ]
+    }
+  ]
+}

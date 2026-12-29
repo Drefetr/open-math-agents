@@ -34,6 +34,16 @@ def host (pos : 0 < h) : Host p.D (p.G m hm) (p.D.S.card * m) where
   oneCap i hi := p.oneCap m hm ⟨i,hi⟩
   markerCap := p.markerCap m hm
 
+omit [Fintype V] in
+/-- Class contacts are bare even with all three roots present. -/
+theorem classBare (j : V) (x : p.U m) (hx : x ∈ p.cls m j) (z : p.U m ⊕ Fin 3)
+    (edge : (p.G m hm).adj (inl x) z) : Bare (p.G m hm) (inl x) z := by
+  refine ⟨edge,fun a => ?_⟩
+  have mem := inl_mem_disjSum.mp (p.only m hm _ _ ⟨edge,a⟩)
+  obtain ⟨_,rfl⟩ := p.cls_mem m hx
+  obtain ⟨_,_,e⟩ := mem_map.mp mem
+  cases e
+
 /-- The stronger frame contract requests induced copies on *all* local
 labels, including any outside the selector and the core. Exhaustion
 suffices for this additional interface. It is not required by host. -/
