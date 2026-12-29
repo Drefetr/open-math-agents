@@ -1,0 +1,25 @@
+independent counts by size [1, 35, 455, 2905, 10150, 20265, 22995, 13760, 3360]
+state counts 630 622
+edges 0 neither/only0/only1/both [0, 298, 293, 73335] total 73926
+forced X, Y by intersection size [21746, 25133, 16269] [21832, 25132, 16096]
+edges 1 neither/only0/only1/both [0, 2570, 2326, 388539] total 393435
+forced X, Y by intersection size [91670, 130135] [92048, 130117]
+edges 2 neither/only0/only1/both [0, 10570, 9633, 1127412] total 1147615
+forced X, Y by intersection size [220358] [221331]
+edges 3 neither/only0/only1/both [0, 38118, 35214, 2705423] total 2778755
+edges 4 neither/only0/only1/both [0, 108725, 101881, 5445849] total 5656455
+pure price 5 [0, 1, 3, 4, 6, 10, 19, 23, 25, 29] [(0, 23), (1, 19), (4, 25), (6, 23), (6, 29)]
+state 0 hit with X cost 3 [0, 3, 4, 7, 9, 13, 29, 33] [0, 4, 7]
+protected [3] state 0 completion [0, 1, 2, 3, 4, 5, 6, 7]
+protected [8] state 0 completion [1, 2, 4, 5, 6, 7, 8, 11]
+protected [9] state 0 completion [0, 2, 4, 5, 6, 7, 9, 11]
+protected [10] state 0 completion [0, 1, 4, 5, 6, 7, 10, 11]
+protected [12, 31] state 0 completion [1, 2, 5, 6, 7, 11, 12, 31]
+protected [13, 26] state 0 completion [0, 2, 4, 6, 7, 11, 13, 26]
+protected [14, 16, 20, 27] state 0 completion [1, 5, 7, 11, 14, 16, 20, 27]
+protected [15, 17] state 1 completion [15, 17, 18, 19, 21, 22, 24, 28]
+protected [29, 30, 32, 33, 34] state 0 completion [0, 1, 4, 29, 30, 32, 33, 34]
+pure supports cover each permitted index
+inversion 0 single-clause solutions [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+inversion 1 single-clause solutions [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+old switch 25 pure tops hit with [(7, 8), (10, 11)]
