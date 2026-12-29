@@ -84,3 +84,17 @@ import Assembly76
 #print axioms Price58.R6.realise75
 #check Price58.R6.unbounded_price75
 #print axioms Price58.R6.unbounded_price75
+
+#check Price58.R6.chosen_constructors
+#print axioms Price58.R6.chosen_constructors
+#check Price58.R6.chosen75
+#print axioms Price58.R6.chosen75
+
+/-- Independent route through the supplied selector of 73, without
+requiring a frame for arbitrary enlarged local types. -/
+theorem Price58.R6.via_chosen75 :
+    ∀ h : ℕ, 0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Achieved h r m :=
+  Price58.R6.chosen_constructors Price58.R6.chosen75
+
+#check Price58.R6.via_chosen75
+#print axioms Price58.R6.via_chosen75

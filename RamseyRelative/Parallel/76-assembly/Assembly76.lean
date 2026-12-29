@@ -201,4 +201,22 @@ theorem unbounded_three_roots :
     ∀ h : ℕ, 0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Walk.Achieved h r m :=
   Walk.unbounded_host fun _ pos _ _ D _ _ => realise_design pos D
 
+/-- Suffices to extend the particular core provided by 72 and accept 73's
+selector. The outer construction need only handle the chosen layer. -/
+theorem chosen_constructors
+    (layer : ∀ (h : ℕ) (pos : 0 < h) {T : Type} [Fintype T] [DecidableEq T],
+      Price58.R6.LeafKit (core72 h pos).Q T →
+      ∃ L : Contracts.LayerKit (core72 h pos), ∀ k : ℕ, h < k →
+        ∀ D : Design (Finset (Fin (3*k+1))) h, IsCube k D → Ranked D →
+          ∃ m₀, ∀ m ≥ m₀, Nonempty (OuterFrame D L m)) :
+    ∀ h : ℕ, 0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Achieved h r m := by
+  apply unbounded_host
+  intro h pos k hk D cube rank
+  obtain ⟨T,fin,dec,⟨K⟩⟩ := hasLeafKit _ (core72 h pos).triangle
+  obtain ⟨L,outer⟩ := layer h pos K
+  obtain ⟨m₀,build⟩ := outer k hk D cube rank
+  refine ⟨m₀,fun m hm => ?_⟩
+  obtain ⟨F⟩ := build m hm
+  exact F.realised pos
+
 end Price58.R6
