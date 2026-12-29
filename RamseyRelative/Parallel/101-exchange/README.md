@@ -7,6 +7,8 @@
 * [Chains.md](Chains.md) gives an exact decomposition before completion, a recolouring bound with a separate charge at each layer of a path, and a two-point test for varying fibres. [Example.md](Example.md) gives a spanning family where every compulsory list is empty and every far matching fails. Two simultaneous stars outside the intersection suffice. Conversely, even if each witness contains a far pair, simultaneous insertion can fail with a compulsory tip or with just the two ends compulsory. The latter examples are below extremal order.
 * [Checks.md](Checks.md) separates paper proofs, finite controls and the five Lean results. No exhaustion is a premise of the theorems.
 
+**Follow-up on a single $K_2$.** [Balanced.md](Balanced.md) proves that a fixed available balanced component preserves the literal tip records under insertions on it, yet the two link covers let one replace $h_I$ in (8) by **one**. At cost one, simultaneous exchanges of covered vertices for exterior supports and residual triangle tests can save the last unit. [BalancedChecks.md](BalancedChecks.md) gives the new Lean results, three spanning controls and reproduction instructions.
+
 ## 1. Setting and scope
 
 Graphs are finite, simple and $K_4$-free. A marked edge belongs to a triangle. A bare edge belongs to none. A safe set contains no triangle or bare edge. $S$ denotes maximum safe size, and a top attains that size. Use the current graph's markings, including after erasure. A set safe intrinsically on an induced domain is safe in the host because all its edge supports persist.
@@ -180,7 +182,7 @@ A legal full hit contradicts the global minimum at exactly $n$ without a signing
 
 The first unresolved implication is whether every minimum-marked first failure has **some** marked erasure admitting a full hit or an affordable return. Even a surviving witness with no far pair can occur in the local tests. The local [guarded examples of 37][ob] caution against inferring the order regime from this obstruction. The example here instead separates two positive insertion tests.
 
-For 111, use the same $R_0$ for the matching in (7) and the blocked occupied points. Choose the two covers first, then test independent subsets of their union for a drop of $h_I$ in (8). At a balanced biclique obstruction, record which exterior vertices support its perfect matching in each fibre and which tips survive. A support on one fibre does not pay on a different one.
+For the latest hand-off to 111 see [Balanced §5](Balanced.md). For varying fibres, use the same $R_0$ for the matching in (7) and the blocked occupied points. Choose the two covers first, then test independent subsets of their union for a drop of $h_I$ in (8). At a balanced biclique obstruction, record which exterior vertices support its perfect matching in each fibre and which tips survive. A support on one fibre does not pay on a different one.
 
 [37]: https://github.com/Drefetr/open-math-agents/blob/79be93ee8aaaa694c942c6a3cce9547424869259/RamseyRelative/Parallel/37-descent/README.md
 [ob]: https://github.com/Drefetr/open-math-agents/blob/79be93ee8aaaa694c942c6a3cce9547424869259/RamseyRelative/Parallel/37-descent/Obstruction.md

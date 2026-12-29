@@ -72,14 +72,15 @@ realized rows, total intrinsic witnesses 51 97
 
 For the last three declarations take the vertex type to be the available pool of a fixed fibre. Maximum independence supplies `NoGain`, and the Hall argument supplies the distinct neighbours for a cube switch. Constructing the fibres, proving these hypotheses, counting the recovered traces, the matching arguments and the comparison consequences remain paper results.
 
-## Git verification
+## Git verification of the initial report
 
-With the published branch fetched, the following should print the base as sole parent, give no whitespace diagnostics and list only the seven additions in this directory.
+The initial report has the base as sole parent and seven additions. For its follow-up, including the full branch check, see [BalancedChecks.md](BalancedChecks.md).
 
 ~~~bash
 base=87c8681278f2e15bf684953322c1deff75651eba
 git fetch --no-tags origin refs/heads/research/rr-101-exchange
-git show -s --format=%P FETCH_HEAD
-git diff --check "$base" FETCH_HEAD
-git diff --name-status "$base" FETCH_HEAD
+initial=0228b1c81439e53731ed66bae67b60335dc944fa
+git show -s --format=%P "$initial"
+git diff --check "$base" "$initial"
+git diff --name-status "$base" "$initial"
 ~~~
