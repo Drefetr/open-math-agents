@@ -1,0 +1,206 @@
+{
+  "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "sources": {
+    "57-amplify": {
+      "base": "ef91ca1297a9101534ebece183f110f9645d2282",
+      "head": "ec96887dc651a428d7398f4a6a75483e5f1ecac2",
+      "history": [
+        "14250e3054a6c5fa73b8be29705905fa39a0e2b0",
+        "ec96887dc651a428d7398f4a6a75483e5f1ecac2"
+      ],
+      "tree": "35f36285b9de4a299829b783d9e9914cf3e74609",
+      "additions": [
+        "Centres.md",
+        "Core.md",
+        "Exact.md",
+        "Geometry.md",
+        "Independent.md",
+        "README.md",
+        "Transfer.md"
+      ]
+    },
+    "58-audit": {
+      "base": "ef91ca1297a9101534ebece183f110f9645d2282",
+      "head": "d387151802181d2f64e2ba4bb207ea3619ef379e",
+      "history": [
+        "3128f82d9571637ff46daeb236dbcf63f2dfa157",
+        "d387151802181d2f64e2ba4bb207ea3619ef379e"
+      ],
+      "tree": "ab06feea63103c0b0327162d7f3f5146aff93d0b",
+      "additions": [
+        "13.json",
+        "35.json",
+        "ActualPrice.lean",
+        "Audit58.lean",
+        "BareModel.lean",
+        "CubeBase.lean",
+        "CubeConnect.lean",
+        "CubeDesign.lean",
+        "CubeDiameter.lean",
+        "CubeDiameterUnion.lean",
+        "CubeGeometry.lean",
+        "CubeHomes.lean",
+        "CubeMajority.lean",
+        "CubeSupport.lean",
+        "ExtensionGraph.lean",
+        "Finite.md",
+        "GroupBase.lean",
+        "GroupChoice.lean",
+        "GroupDamage.lean",
+        "GroupLower.lean",
+        "GroupPair.lean",
+        "GroupProfile.lean",
+        "HostCap.lean",
+        "HostData.lean",
+        "HostPrice.lean",
+        "LayerResponse.lean",
+        "Lean.md",
+        "Lean.txt",
+        "OuterBase.lean",
+        "OuterCap.lean",
+        "Pentagons.lean",
+        "PriceIndex.lean",
+        "README.md",
+        "Replay.txt",
+        "RootWalk.lean",
+        "SelectorData.lean",
+        "SenderCentre.lean",
+        "SidePrice.lean",
+        "SignalLinks.lean",
+        "Signing.lean",
+        "StarGraph.lean",
+        "StarTrace.lean",
+        "Transfer.md",
+        "andrasfai0.json",
+        "andrasfai1.json",
+        "andrasfai2.json",
+        "bipartite.json",
+        "cheap.json",
+        "check-lean.sh",
+        "controls.py",
+        "examples.py",
+        "permuted.json",
+        "replay.sh",
+        "verify.py"
+      ]
+    },
+    "70-partite": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "b04a3f7678a0f04d8a0deef312ff1a55879a50b0",
+      "history": [
+        "6250e67120049b7313ed64edfd221a4fb73d180b",
+        "b04a3f7678a0f04d8a0deef312ff1a55879a50b0"
+      ],
+      "tree": "dcfa527310309999a8fbc7a4559a223880508166",
+      "additions": [
+        "Audit70.lean",
+        "Partite70.lean",
+        "README.md",
+        "Replay.txt",
+        "replay.sh"
+      ]
+    },
+    "71-negative": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "77ef848c48a2c416a137ffee933a7937e4babb90",
+      "history": [
+        "49b208726eb91ff66de7c16195fd9685207c13e0",
+        "60eb1d0e0464b3f8a318a0646bf192a81b437d6a",
+        "77ef848c48a2c416a137ffee933a7937e4babb90"
+      ],
+      "tree": "86bb392efd2ca5e480948102517d993ca70ff1cd",
+      "additions": [
+        "Audit71.lean",
+        "Negative71.lean",
+        "NegativeContract71.lean",
+        "README.md",
+        "Replay.txt",
+        "replay.sh"
+      ]
+    },
+    "72-core": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "2933f7856173d6a76df58a68269241bb071b285a",
+      "history": [
+        "443761377a77f9f7e604d3e474b506a41a76d6e2",
+        "2933f7856173d6a76df58a68269241bb071b285a"
+      ],
+      "tree": "19642035c4519d6728065015175da328fbbd728c",
+      "additions": [
+        "Audit72.lean",
+        "Chain72.lean",
+        "Core72.lean",
+        "Glue72.lean",
+        "README.md",
+        "Replay.txt",
+        "Rim72.lean",
+        "Thin72.lean",
+        "Transport72.lean",
+        "replay.sh"
+      ]
+    },
+    "73-leaves": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "4eb1c3ea72ed252de9eacb50c685e9b35690e78e",
+      "history": [
+        "c0a9e38454e3d580b2f6430feb1f3be2f78ff30f",
+        "4eb1c3ea72ed252de9eacb50c685e9b35690e78e"
+      ],
+      "tree": "e46f795c6f20738315fa2fdb97ba413d1a915b1a",
+      "additions": [
+        "Audit73.lean",
+        "Leaves73.lean",
+        "Pins.json",
+        "README.md",
+        "Replay.txt",
+        "replay.sh"
+      ]
+    },
+    "74-switches": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "6eb63f94daef43aeeb1c484201b53b30f102edc8",
+      "history": [
+        "6eb63f94daef43aeeb1c484201b53b30f102edc8"
+      ],
+      "tree": "134ddc25e4fdf3e66340df7b6ed56caabce7038e",
+      "additions": [
+        "Audit74.lean",
+        "LayerKit74.lean",
+        "Pins.json",
+        "SwitchBare74.lean",
+        "SwitchBase74.lean",
+        "SwitchCap74.lean",
+        "SwitchContract74.lean",
+        "SwitchCovers74.lean",
+        "SwitchInput74.lean",
+        "SwitchMap74.lean",
+        "SwitchSelector74.lean",
+        "Switches74.lean",
+        "replay.sh"
+      ]
+    },
+    "75-outer": {
+      "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+      "head": "5a597252853d8df757cce217f35b006fcef759de",
+      "history": [
+        "5a597252853d8df757cce217f35b006fcef759de"
+      ],
+      "tree": "2dde2b21fb54c0c2dd6ce15352f02a8dac9a0c1d",
+      "additions": [
+        "Audit75.lean",
+        "Outer75.lean",
+        "OuterCapMap75.lean",
+        "OuterCopies75.lean",
+        "OuterGraph75.lean",
+        "OuterLayout75.lean",
+        "OuterMarkers75.lean",
+        "OuterRaw75.lean",
+        "OuterSelector75.lean",
+        "OuterSignals75.lean",
+        "Realise75.lean"
+      ]
+    }
+  }
+}
