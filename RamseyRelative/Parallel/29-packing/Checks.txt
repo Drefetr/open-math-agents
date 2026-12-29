@@ -1,0 +1,35 @@
+ordinary positions 917568
+  bare, signs 0/1, triangles 1889628 4972 4972 6052
+  sign 0 link 2 row, pairs 67554 40446
+  sign 0 link 3 row, pairs 67554 40446
+  sign 0 link 4 row, pairs 67554 40446
+  sign 0 link 5 row, pairs 67554 40446
+  sign 1 link 2 row, pairs 67554 40446
+  sign 1 link 3 row, pairs 67554 40446
+  sign 1 link 4 row, pairs 67554 40446
+  sign 1 link 5 row, pairs 67554 40446
+  structure, payments and projections OK
+special positions 924676
+  bare, signs 0/1, triangles 1910250 5624 5576 6844
+  core (2, 3) safe 32,31 2 64
+  core (4, 5) safe 32,31 2 64
+  sign 0 link 2 row, pairs 69285 40458
+  sign 0 link 3 row, pairs 69285 40458
+  sign 0 link 4 row, pairs 69285 40458
+  sign 0 link 5 row, pairs 69285 40458
+  sign 1 link 2 row, pairs 69285 40458
+  sign 1 link 3 row, pairs 69285 40458
+  sign 1 link 4 row, pairs 69285 40458
+  sign 1 link 5 row, pairs 69285 40458
+  structure, payments and projections OK
+  repair triangle checks on all eight orders OK
+field 32 degree 31 nonconstant spectral radius 9
+separation inequalities at exponent 96 OK
+pairs 1 rows 3 disjoint assignments 7 isolated ordered misses 2
+pairs 2 rows 9 disjoint assignments 49 isolated ordered misses 4
+pairs 3 rows 27 disjoint assignments 343 isolated ordered misses 8
+pairs 4 rows 81 disjoint assignments 2401 isolated ordered misses 16
+pairs 5 rows 243 disjoint assignments 16807 isolated ordered misses 32
+pairs 6 rows 729 disjoint assignments 117649 isolated ordered misses 64
+independent pairs/triples [(12, 5), (13, 7), (13, 6)]
+near patterns 144 unrestricted types 9 OK
