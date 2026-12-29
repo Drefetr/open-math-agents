@@ -1,5 +1,12 @@
 # 38 · Further restrictions from the two deleted links
 
+**Weak-edge follow-up.** [Weak.md](Weak.md) gives degree-sum bounds at
+both six-point link shapes. At the lower bare-degree bound it forces two
+specified pairs to have large residual links by smaller-cap induction.
+Two degree-six endpoints require four separate crossing tests, including
+an intrinsic over-cap witness after each prescribed erasure. The full
+weak-edge exclusion remains open.
+
 This supplement to [report 38](../README.md) can be read independently.
 Sections 1–2 give the conventions and the transition from single to
 pair failure. The main additional tests are the induced four-cycle and
