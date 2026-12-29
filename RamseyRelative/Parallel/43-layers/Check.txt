@@ -1,0 +1,6 @@
+predecessor g 2 cap 29 states 8002 mask/rank 0/29 1/28 2/28 3/27 4/28 5/27 6/27 7/26
+default g 2 cap 29 states 5255 mask/rank 0/29 1/28 2/28 3/27 4/28 5/27 6/27 7/26
+enlarge g 1 cap 28 states 3402 mask/rank 0/28 1/27 2/27 3/26
+enlarge g 2 cap 29 states 5184 mask/rank 0/29 1/28 2/28 3/27 4/28 5/27 6/27 7/26
+free g 2 cap 29 states 2723 mask/rank 0/29 1/28 2/28 4/27 5/27 6/27
+three g 0 cap 27 states 2172 mask/rank 0/27 1/26
