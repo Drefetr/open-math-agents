@@ -1,4 +1,31 @@
-# Two-block Ramsey comparison and four-point iteration
+# Strengthened deletion budgets for triangle-free orders
+
+**Lean proves both strengthened budgets.** For every natural $C$,
+
+$$
+\begin{aligned}
+ C\ge8  &\implies M(C)\ge M(C-4)+18,\\
+ C\ge16 &\implies M(C)\ge M(C-8)+44 .
+\end{aligned}
+$$
+
+In [Strengthened.lean](Strengthened.lean) use `gap_four` and `gap_eight` in `Erdos151.RamseyRelative.Gap`. The inequalities allow arbitrary relabelling and rewiring. They require no signing, minimality or small Ramsey values.
+
+For natural $C,j$ with $j+3\le C$, put $m=\min(j,C-j)$. The checked `strong_gap` gives $M(C)\ge M(C-j)+g_C(j)$ with the following choice of `strongBudget`, applying the substitution rule in [Bridge §1](../48-synthesis/Bridge.md).
+
+| Range | $g_C(j)$ |
+|---|---|
+| $0\le j\le3$ | $4j$ |
+| $4\le j\le7$ | $4j+m-2$ |
+| $8\le j$ | $4j+m+4$ |
+
+[Circulants.lean](Circulants.lean) proves that the graphs on 13 and 35 vertices have independence exactly four and eight respectively. Each is triangle-free by the sum condition on the allowed differences. Translation reduces the cap proof to sets containing zero. An exhaustive include-or-skip recursion bounds those sets, and the neighbours of zero attain the bound. Iterate the four-point theorem on either graph to get order $13+4(j-4)$ or $35+4(j-8)$ at cap $j$. Now merge with the block at cap $C-j$ and use the extra $m+1$ vertices. This gives the last two rows. For $j\le3$ the original iteration suffices.
+
+**Handoff.** Apply `strong_repair` to a realized order $r$ at cap $C-j$ for any desired order up to $r+g_C(j)$ at cap $C$. For a deficit of exactly one at target $M(C)+1$, `one_short` forces an extremal remainder and a missed maximum for every independent row. On an extremal triangle-free graph, `strong_closed` gives $|N[I]|\ge g_C(j)$ for independent $j$-sets. [FourDegrees.lean](FourDegrees.lean) gives degree sums at least 14 for four independent vertices at $C\ge8$ and 36 for eight independent vertices at $C\ge16$, with disjoint closed neighbourhoods at equality.
+
+See [Credit.md](Credit.md) for the proof, scope and [replay instructions](Credit.md#reproduction). [CreditReplay.txt](CreditReplay.txt) contains the exact signatures, dependencies and kernel transcript.
+
+## Two-block Ramsey comparison and four-point iteration
 
 **The stronger merge is now proved in Lean.** For all natural $1\le p\le q$, $q\ge3$ and $j\ge0$, [Balanced.lean](Balanced.lean) proves
 
@@ -85,13 +112,13 @@ The two open neighbourhoods in $F$ are disjoint and contain both endpoints betwe
 
 ## Boundary of the result
 
-Both the one-step theorem and [the two-block extension](Merge.md) are kernel-checked. At $q\ge8$ and $j=4$, iteration supplies 16 and the general two-block budget supplies 17. To obtain 18 by `merge_credit`, one would separately supply $13\le M(4)$. The proof of the six-vertex bound already works with 17.
+At $C\ge8$ and $j=4$, iteration supplies 16, the basic two-block budget supplies 17 and the verified 13-vertex graph gives 18. At $C\ge16$ and $j=8$, the corresponding bounds are 32, 37 and 44. These are lower bounds on the actual order differences. The exact independence numbers of the two graphs do not establish exact values of $M(4)$ or $M(8)$.
 
 **First open bridge implication.** Suppose a side after one deletion has order $M(q)$ with $q\ge4$. If removing four further labels from this side gives cap $q-1$, the inequalities here allow the remainder to be extremal. Applying the four-point theorem there returns exactly $M(q)$ vertices. To reach $M(q)+1$ one must obtain another vertex or rule out the tight configuration using further host information. The unrestricted $K_4$-free safe-set comparison remains open.
 
 ## Reproduction and provenance
 
-For the combined build see [the merge replay instructions](Merge.md#reproduction). The following commands reproduce the original four-point proof.
+For the complete build see [the budget replay](Credit.md#reproduction). The earlier [merge replay](Merge.md#reproduction) stops at the two-block extension. The following commands reproduce the original four-point proof.
 
 The refreshed `research/rr-48-synthesis` head at start was `ef91ca1297a9101534ebece183f110f9645d2282`, identical to the reference. The target `research/rr-59-gap` was absent. After an initial Git TLS failure, the GitHub connector verified the head. Git with the environment CA bundle independently confirmed both refs. Work used an isolated sparse checkout backed by cached Git objects. A Git push dry run lacked credentials, so publication uses the GitHub connector. Only `RamseyRelative/Parallel/59-gap/` is added.
 

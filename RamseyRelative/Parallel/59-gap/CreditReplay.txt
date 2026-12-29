@@ -1,0 +1,282 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Synthesis ef91ca1297a9101534ebece183f110f9645d2282
+Four-point proof d4842674e2416166b135930b6c569a277825db1a
+Two-block proof 9aea11366e58f10a979aa898329775920fad68a4
+Additional inputs ec9b64e9a31d416ab6b52807d5f125047a6f5e44 d088ac2f4782c3dd9467429fe48c237daf92fa74 60548606f9a36fb06b48ee57ce06d75a68ba2df0
+Candidates.lean: OK
+Capacity.patch: OK
+FiniteCount.lean: OK
+SevenSites.lean: OK
+Obstruction.lean: OK
+Rank.lean: OK
+Capacity.lean: OK
+patching file Capacity.lean
+MATCH 20 earlier module hashes
+MATCH 31 earlier module hashes
+Staged SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+079010f1188c48b304b660c7d07b798337f68d0e69e6ce1f59e6ee8c8af423f3  Rank.lean
+5d5687582e2d73299369a75af3cf288717836aa5cad3e7e07cad8bd211b1448c  Assembly.lean
+ba550b3251f0f41614cca612cdcc6bcec791bc5ea2c96de0478c8a2877aae534  Four.lean
+41ae379d93b32b42ad16cbdd1a5c3ff11bdc0279d448dafd11194f51d548288c  Maximum.lean
+1b76645c7ed42de2d7c9791ce1df43a2ff4bc978fc6f9e06f6c6c89b45520269  Transport.lean
+00146d021b8168637d2003e479357f88beafec60d0a3f6521d3f0e8985004c79  Counting.lean
+ac31a726be3948be28e8f181c43132efd97b894b1acf6af777cec83298d8af80  Low.lean
+ee7323b79d5fa6a8b2faf76fcf17e5eb12ba6fcfe8176b75ed191542ec1ab0f9  Seed.lean
+59fa91cfde8d5af9411cd844239afa6fee8b464f13a822014ede44c26c89a028  Expose.lean
+4e18305b197ff498c042d976f2a351e5bf48ed08360ab4fb7e00df683962b507  Gap.lean
+5c45dc2f0c89aab94693f387e43af9c66f15e6596c8e1204d8aa8a8b34058f22  Threshold.lean
+03b82a45660ccca7eaa6674191d257e83261fc3294368f2a5fa7197f53b1d7d3  Bridge.lean
+a540e818949707a82986c05843e5210491ce9568910b34620ee5e71e4dec3740  Extremal.lean
+cf39e8ca0e1631c49bcd0ddae2049af53e78a23248b3dff7de4faf5b00585f67  Signed.lean
+18092ca02a46f3e46f7014d7a865be6173a8434471befee72eeeb4b3cc989535  Audit59.lean
+2890667148b06b363f44cebfb72205974c816b4b5e52b8232283c682bee9eabc  Block.lean
+7b981411d9663f3266c45f138bbb5799245ab5d36c2ba47b478aa75d615a84e1  Critical.lean
+6f12b1686d8225cbc4efa0cec24844d8b702e264f550b4c90d6f72e8096e1c82  Prepare.lean
+081fdec2ab478f86c1d25d998b8e8543a63ae606861b99cd01b2b6e7b562a4d7  Matching.lean
+2c459174c96ecc00e7ba70e979c22dffa3a5a96e861e20268d3f1bddb2338a20  PortBound.lean
+ac9d2766e83e53acecf96d0729003177b29973ced1b4e8fe201a60d36cc3bb53  MergeRows.lean
+9ad01972220e7700c3ef8a5bd49b9e83ee61626ee74110b2d59b6a85d8172498  Merge.lean
+1c898a5233efaacf1d4bd7e59f7cac48b2e24de9143ac430d9aa302c37f2eb6b  Balanced.lean
+edd4cfa8fe97917c78f1c9c0289c0f401f1813399fd2e97a5c050f227ffb45fd  Budget.lean
+cbd4010621fa190ff0fe29ad1f90fb61b27d4697ca5cd683b83049f36d649e94  DegreeBound.lean
+f19f5209fa819ac2ed9f142a27da07dca622249797774025eb1ea80884043e9d  AuditMerge.lean
+ac5e17198231bd5c0b6a95dd24ba78b345e05fc1d888fd7a77b7489c850a6e50  Translate.lean
+20bdd7980b767e1b1191c714e0d38f0de0914147296492009671848d83232194  CapCheck.lean
+569ad9611fe51158ef75383aa75c5cbcac98b1e45f053521682d174a128055f1  Circulants.lean
+eb6248e5cdff34673cc99e8d8e453688d74170a374ac0909d468b3d51f012a61  Strengthened.lean
+05a18bffde803639cc017e1f2e8d7b602930a4cb0bb98493e01331135ca80c02  FourDegrees.lean
+01503781042c50afd0ea21aaaf8a55accbf311c14bf3deaafaa7a7e5983be6dc  AuditCredit.lean
+PASS Candidates
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Rank
+PASS Assembly
+PASS Four
+PASS Maximum
+PASS Transport
+PASS Counting
+PASS Low
+PASS Seed
+PASS Expose
+PASS Gap
+PASS Threshold
+PASS Bridge
+PASS Extremal
+PASS Signed
+PASS Audit59
+PASS Block
+PASS Critical
+PASS Prepare
+PASS Matching
+PASS PortBound
+PASS MergeRows
+PASS Merge
+PASS Balanced
+PASS Budget
+PASS DegreeBound
+PASS AuditMerge
+PASS Translate
+PASS CapCheck
+PASS Circulants
+PASS Strengthened
+PASS FourDegrees
+PASS AuditCredit
+def Erdos151.RamseyRelative.Triple.Good : {α : Type} → Direct.Enumeration α → Nat → (α → α → Prop) → Prop :=
+fun {α} d C K =>
+  DegreeThree.Host K ∧ DegreeThree.TriangleFreeOn K Triple.allV ∧ DegreeThree.Capped K d.card C Triple.allV
+def Erdos151.RamseyRelative.Gap.Realized : Nat → Nat → Prop :=
+fun q n => ∃ α d Q, Triple.Good d q Q ∧ d.card Triple.allV = n
+def Erdos151.RamseyRelative.Gap.Maximum : Nat → Nat → Prop :=
+fun q n => Realized q n ∧ ∀ (m : Nat), Realized q m → m ≤ n
+def Erdos151.RamseyRelative.Gap.M : Nat → Nat :=
+fun q => Classical.choose ⋯
+def Erdos151.RamseyRelative.Gap.budget : Nat → Nat → Nat :=
+fun q j => 4 * j + (min j (q - j) - 3)
+def Erdos151.RamseyRelative.Gap.circulant : {n : Nat} → (Fin n → Bool) → Fin n → Fin n → Prop :=
+fun {n} D x y => D (y - x) = true
+Erdos151.RamseyRelative.Gap.circulant_shape {n : Nat} [NeZero n] {D : Fin n → Bool} (loop : D 0 = false)
+  (neg : ∀ (a : Fin n), D a = D (-a)) (sum : ∀ (a b : Fin n), D a = true → D b = true → D (a + b) = false) :
+  DegreeThree.Host (circulant D) ∧ DegreeThree.TriangleFreeOn (circulant D) Triple.allV
+'Erdos151.RamseyRelative.Gap.circulant_shape' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.translate_zero {n : Nat} [NeZero n] {D : Fin n → Bool} {q : Nat}
+  (bound : ∀ (I : Fin n → Prop), DegreeThree.Independent (circulant D) I → I 0 → (indices n).card I ≤ q) :
+  DegreeThree.Capped (circulant D) (indices n).card q Triple.allV
+'Erdos151.RamseyRelative.Gap.translate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos151.RamseyRelative.Gap.clearRow : {n : Nat} → (Fin n → Bool) → Fin n → List (Fin n) → List (Fin n) :=
+fun {n} D x xs => List.filter (fun y => !D (y - x)) xs
+def Erdos151.RamseyRelative.Gap.capTest : {n : Nat} → (Fin n → Bool) → Nat → Nat → List (Fin n) → Bool :=
+fun {n} D x x_1 x_2 => Nat.brecOn (motive := fun x => Nat → List (Fin n) → Bool) x (capTest._f D) x_1 x_2
+def Erdos151.RamseyRelative.Gap.checkZero : {n : Nat} → [NeZero n] → (Fin n → Bool) → Nat → Bool :=
+fun {n} [NeZero n] D q => capTest D n q (clearRow D 0 (List.finRange n).tail)
+Erdos151.RamseyRelative.Gap.capTest_sound {n : Nat} {D : Fin n → Bool} {I : Fin n → Prop}
+  (ind : DegreeThree.Independent (circulant D) I) (r q : Nat) (xs : List (Fin n)) (ok : capTest D r q xs = true) :
+  Direct.weight I xs ≤ q
+'Erdos151.RamseyRelative.Gap.capTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.checked_cap {n : Nat} {D : Fin n → Bool} [NeZero n] {q : Nat} (ok : checkZero D q = true) :
+  DegreeThree.Capped (circulant D) (indices n).card (q + 1) Triple.allV
+'Erdos151.RamseyRelative.Gap.checked_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.exact_row {n : Nat} {D : Fin n → Bool} [NeZero n]
+  (shape : DegreeThree.Host (circulant D) ∧ DegreeThree.TriangleFreeOn (circulant D) Triple.allV) :
+  DegreeThree.Independent (circulant D) (circulant D 0) ∧
+    (indices n).card (circulant D 0) = (List.filter D (List.finRange n)).length
+'Erdos151.RamseyRelative.Gap.exact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos151.RamseyRelative.Gap.steps13 : Fin 13 → Bool :=
+fun x => [1, 5, 8, 12].contains ↑x
+def Erdos151.RamseyRelative.Gap.steps35 : Fin 35 → Bool :=
+fun x => [8, 12, 14, 17, 18, 21, 23, 27].contains ↑x
+Erdos151.RamseyRelative.Gap.test13 : checkZero steps13 3 = true
+'Erdos151.RamseyRelative.Gap.test13' depends on axioms: [propext]
+Erdos151.RamseyRelative.Gap.thirteen_good : Triple.Good (indices 13) 4 (circulant steps13)
+'Erdos151.RamseyRelative.Gap.thirteen_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirteen_exact :
+  DegreeThree.Independent (circulant steps13) (circulant steps13 0) ∧ (indices 13).card (circulant steps13 0) = 4
+'Erdos151.RamseyRelative.Gap.thirteen_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirteen_lower : 13 ≤ M 4
+'Erdos151.RamseyRelative.Gap.thirteen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.test35 : checkZero steps35 7 = true
+'Erdos151.RamseyRelative.Gap.test35' depends on axioms: [propext]
+Erdos151.RamseyRelative.Gap.thirtyFive_good : Triple.Good (indices 35) 8 (circulant steps35)
+'Erdos151.RamseyRelative.Gap.thirtyFive_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirtyFive_exact :
+  DegreeThree.Independent (circulant steps35) (circulant steps35 0) ∧ (indices 35).card (circulant steps35 0) = 8
+'Erdos151.RamseyRelative.Gap.thirtyFive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.thirtyFive_lower : 35 ≤ M 8
+'Erdos151.RamseyRelative.Gap.thirtyFive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos151.RamseyRelative.Gap.seedOrder : Nat → Nat :=
+fun j => if 8 ≤ j then 35 + 4 * (j - 8) else 13 + 4 * (j - 4)
+def Erdos151.RamseyRelative.Gap.strongBudget : Nat → Nat → Nat :=
+fun C j => if 4 ≤ j then max (budget C j) (seedOrder j + min j (C - j) + 1) else budget C j
+Erdos151.RamseyRelative.Gap.seed_lower {j : Nat} (hj : 4 ≤ j) : seedOrder j ≤ M j
+'Erdos151.RamseyRelative.Gap.seed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.budget_le_strong (C j : Nat) : budget C j ≤ strongBudget C j
+'Erdos151.RamseyRelative.Gap.budget_le_strong' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_gap {C j : Nat} (room : j + 3 ≤ C) : M (C - j) + strongBudget C j ≤ M C
+'Erdos151.RamseyRelative.Gap.strong_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_middle {C j : Nat} (hj : 4 ≤ j) (small : j < 8) (room : j + 3 ≤ C) :
+  strongBudget C j = 4 * j + min j (C - j) - 2
+'Erdos151.RamseyRelative.Gap.strong_middle' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_large {j : Nat} (hj : 8 ≤ j) (C : Nat) : strongBudget C j = 4 * j + min j (C - j) + 4
+'Erdos151.RamseyRelative.Gap.strong_large' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_four {C : Nat} (hC : 8 ≤ C) : strongBudget C 4 = 18
+'Erdos151.RamseyRelative.Gap.strong_four' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_eight {C : Nat} (hC : 16 ≤ C) : strongBudget C 8 = 44
+'Erdos151.RamseyRelative.Gap.strong_eight' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Gap.gap_four {C : Nat} (hC : 8 ≤ C) : M (C - 4) + 18 ≤ M C
+'Erdos151.RamseyRelative.Gap.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.gap_eight {C : Nat} (hC : 16 ≤ C) : M (C - 8) + 44 ≤ M C
+'Erdos151.RamseyRelative.Gap.gap_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_repair {C j r n : Nat} (room : j + 3 ≤ C) (old : Realized (C - j) r)
+  (cost : n ≤ r + strongBudget C j) : Realized C n
+'Erdos151.RamseyRelative.Gap.strong_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.one_short {C j : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  (room : j + 3 ≤ C) (h : Triple.Good d (C - j) Q) (loss : d.card Triple.allV + (strongBudget C j + 1) = M C + 1) :
+  M C = M (C - j) + strongBudget C j ∧
+    d.card Triple.allV = M (C - j) ∧
+      ∀ (A : α → Prop),
+        DegreeThree.Independent Q A → ∃ S, DegreeThree.Independent Q S ∧ d.card S = C - j ∧ DegreeThree.Apart S A
+'Erdos151.RamseyRelative.Gap.one_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_closed {C : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d C Q) (ext : d.card Triple.allV = M C) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ C) : strongBudget C (d.card I) ≤ d.card (closed Q I)
+'Erdos151.RamseyRelative.Gap.strong_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_tight {C : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d C Q) (ext : d.card Triple.allV = M C) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ C) (tight : d.card (closed Q I) ≤ strongBudget C (d.card I)) :
+  M C = M (C - d.card I) + strongBudget C (d.card I) ∧ d.card (outside Q I) = M (C - d.card I)
+'Erdos151.RamseyRelative.Gap.strong_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.strong_missed_top {C : Nat} {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop}
+  {I : α → Prop} (h : Triple.Good d C Q) (ext : d.card Triple.allV = M C) (ind : DegreeThree.Independent Q I)
+  (room : d.card I + 3 ≤ C) (tight : d.card (closed Q I) ≤ strongBudget C (d.card I)) (A : α → Prop)
+  (row : DegreeThree.Independent Q fun x => outside Q I x ∧ A x) :
+  ∃ S,
+    DegreeThree.Inside S (outside Q I) ∧ DegreeThree.Independent Q S ∧ d.card S = C - d.card I ∧ DegreeThree.Apart S A
+'Erdos151.RamseyRelative.Gap.strong_missed_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.independent_degree_sum {α γ : Type} {d : Direct.Enumeration α} {Q : α → α → Prop} {q : Nat}
+  (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (t : Direct.Enumeration γ) (v : γ → α)
+  (inj : Function.Injective v) (ind : ∀ (i j : γ), ¬Q (v i) (v j)) :
+  have s := (List.map (fun i => d.card (Q (v i))) t.labels).sum;
+  have k := t.card Triple.allV;
+  M q ≤ M (q - k) + k + s ∧
+    (M (q - k) + k + s ≤ M q →
+      ∀ (i j : γ), i ≠ j → DegreeThree.Apart (DegreeThree.Insert (v i) (Q (v i))) (DegreeThree.Insert (v j) (Q (v j))))
+'Erdos151.RamseyRelative.Gap.independent_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.degree_sum_four {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop} {q : Nat}
+  (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (hq : 8 ≤ q) (v : Fin 4 → α) (inj : Function.Injective v)
+  (ind : ∀ (i j : Fin 4), ¬Q (v i) (v j)) :
+  have s := d.card (Q (v 0)) + d.card (Q (v 1)) + d.card (Q (v 2)) + d.card (Q (v 3));
+  14 ≤ s ∧
+    (s = 14 →
+      ∀ (i j : Fin 4),
+        i ≠ j → DegreeThree.Apart (DegreeThree.Insert (v i) (Q (v i))) (DegreeThree.Insert (v j) (Q (v j))))
+'Erdos151.RamseyRelative.Gap.degree_sum_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.fourth_degree {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop} {q : Nat}
+  (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (hq : 8 ≤ q) (v : Fin 4 → α) (inj : Function.Injective v)
+  (ind : ∀ (i j : Fin 4), ¬Q (v i) (v j)) (a : d.card (Q (v 0)) = 3) (b : d.card (Q (v 1)) = 3)
+  (c : d.card (Q (v 2)) = 3) :
+  5 ≤ d.card (Q (v 3)) ∧
+    (d.card (Q (v 3)) = 5 →
+      ∀ (i j : Fin 4),
+        i ≠ j → DegreeThree.Apart (DegreeThree.Insert (v i) (Q (v i))) (DegreeThree.Insert (v j) (Q (v j))))
+'Erdos151.RamseyRelative.Gap.fourth_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.degree_sum_eight {α : Type} {d : Direct.Enumeration α} {Q : α → α → Prop} {q : Nat}
+  (h : Triple.Good d q Q) (ext : d.card Triple.allV = M q) (hq : 16 ≤ q) (v : Fin 8 → α) (inj : Function.Injective v)
+  (ind : ∀ (i j : Fin 8), ¬Q (v i) (v j)) :
+  have s := (List.map (fun i => d.card (Q (v i))) (indices 8).labels).sum;
+  36 ≤ s ∧
+    (s = 36 →
+      ∀ (i j : Fin 8),
+        i ≠ j → DegreeThree.Apart (DegreeThree.Insert (v i) (Q (v i))) (DegreeThree.Insert (v j) (Q (v j))))
+'Erdos151.RamseyRelative.Gap.degree_sum_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH Audit59.log in Replay.txt
+MATCH AuditMerge.log in MergeReplay.txt
+PASS 31 new signature and axiom reports
+23 Classical.choice, Quot.sound, propext
+6 Quot.sound, propext
+2 propext
+replaying Candidates
+replaying Capacity
+replaying FiniteCount
+replaying SevenSites
+replaying Obstruction
+replaying Rank
+replaying Assembly
+replaying Four
+replaying Maximum
+replaying Transport
+replaying Counting
+replaying Low
+replaying Seed
+replaying Expose
+replaying Gap
+replaying Threshold
+replaying Bridge
+replaying Extremal
+replaying Signed
+replaying Audit59
+replaying Block
+replaying Critical
+replaying Prepare
+replaying Matching
+replaying PortBound
+replaying MergeRows
+replaying Merge
+replaying Balanced
+replaying Budget
+replaying DegreeBound
+replaying AuditMerge
+replaying Translate
+replaying CapCheck
+replaying Circulants
+replaying Strengthened
+replaying FourDegrees
+replaying AuditCredit
+PASS kernel replay of 37 modules
+replaying AuditCredit with --fresh
+PASS fresh kernel replay of AuditCredit with imports
