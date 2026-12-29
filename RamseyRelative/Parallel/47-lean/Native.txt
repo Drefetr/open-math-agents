@@ -1,0 +1,367 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Inputs 382a8ce89e9e4bf649b2d4606ebbce60a40b5b1b ec9b64e9a31d416ab6b52807d5f125047a6f5e44 d088ac2f4782c3dd9467429fe48c237daf92fa74
+Candidates.lean: OK
+Capacity.patch: OK
+FiniteCount.lean: OK
+SevenSites.lean: OK
+Obstruction.lean: OK
+Rank.lean: OK
+Capacity.lean: OK
+PASS Candidates
+Original.lean:31:2: error: Too many variable names provided at alternative `edge`: 5 provided, but 4 expected
+Original.lean:39:2: error: Too many variable names provided at alternative `step`: 10 provided, but 9 expected
+EXPECTED FAILURE unpatched Capacity
+patching file Capacity.lean
+Staged SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+079010f1188c48b304b660c7d07b798337f68d0e69e6ce1f59e6ee8c8af423f3  Rank.lean
+5d5687582e2d73299369a75af3cf288717836aa5cad3e7e07cad8bd211b1448c  Assembly.lean
+7fc97a37844d8a9ed62f395ba1e5ebcc30eda54fd1e0001b56fbf1cbec89f99e  Ranks.lean
+c8f301977a4a277c595270d364345430596441b7db66cb030b181b7129965792  Internal.lean
+48d9238db726d0cf2ac187c75acad60666f356aa1c24430e1fd2c50863ff3360  Erasure.lean
+c755853d435a2af62038b00a88e15563f13b18da47edc57b1a6f0de9066e67d1  Edits.lean
+b3ce8c097dc1af2502577e77cdc76b127b5c81f92622d7558621a39ac408ae6c  Signing.lean
+80add3ae75bbcd2438bed1ff889341356e3852b2956431f87c744ea041c15cee  FiniteSearch.lean
+d395f25a8e2007a6c5400f2753de7aa602d2f971d8da11d8b38a15282ca3d1b5  CheckGraph.lean
+e446ab73fe9b33bcfdaa92dd8c2a55431cfe581b85cc261bba964517b6f8d392  Decision.lean
+883a2921f4af95b07888c29669b3d8c38396311713ce9bb7922c1d7704106008  Controls.lean
+91cbb282fd84c0993554668436b12f5a5ae09b9838c5c11e1354b352a3b7d395  Audit47.lean
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Rank
+PASS Assembly
+PASS Ranks
+PASS Internal
+PASS Erasure
+PASS Edits
+PASS Signing
+PASS FiniteSearch
+PASS CheckGraph
+PASS Decision
+PASS Controls
+PASS Audit47
+Erdos151.RamseyRelative.Triple.graph_host {α β : Type} {K : α → α → Prop} {L : β → β → Prop} {R : β → α → Prop}
+  (hk : Erdos151.RamseyRelative.DegreeThree.Host K) (hl : Erdos151.RamseyRelative.DegreeThree.Host L) :
+  Erdos151.RamseyRelative.DegreeThree.Host (graph K L R)
+'Erdos151.RamseyRelative.Triple.graph_host' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.graph_host_iff {α β : Type} {K : α → α → Prop} {L : β → β → Prop} {R : β → α → Prop} :
+  Erdos151.RamseyRelative.DegreeThree.Host (graph K L R) ↔
+    Erdos151.RamseyRelative.DegreeThree.Host K ∧ Erdos151.RamseyRelative.DegreeThree.Host L
+'Erdos151.RamseyRelative.Triple.graph_host_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.decompose {α β : Type} {A : α ⊕ β → α ⊕ β → Prop}
+  (h : Erdos151.RamseyRelative.DegreeThree.Host A) :
+  (graph (fun x y => A (Sum.inl x) (Sum.inl y)) (fun i j => A (Sum.inr i) (Sum.inr j)) fun i x =>
+      A (Sum.inr i) (Sum.inl x)) =
+    A
+'Erdos151.RamseyRelative.Triple.decompose' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.independent_iff {α β : Type} {K : α → α → Prop} {L : β → β → Prop} {R : β → α → Prop}
+  (U : α ⊕ β → Prop) :
+  Erdos151.RamseyRelative.DegreeThree.Independent (graph K L R) U ↔
+    (Erdos151.RamseyRelative.DegreeThree.Independent L fun i => U (Sum.inr i)) ∧
+      (Erdos151.RamseyRelative.DegreeThree.Independent K fun x => U (Sum.inl x)) ∧
+        ∀ (i : β), U (Sum.inr i) → Erdos151.RamseyRelative.DegreeThree.Apart (fun x => U (Sum.inl x)) (R i)
+'Erdos151.RamseyRelative.Triple.independent_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.cap_iff {α β : Type} {K : α → α → Prop} {L : β → β → Prop} {R : β → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {e : Erdos151.RamseyRelative.Direct.Enumeration β} {C : Nat} :
+  Erdos151.RamseyRelative.DegreeThree.Capped (graph K L R) (d.sum e).card C allV ↔
+    ∀ (S : β → Prop) (I : α → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Independent L S →
+        Erdos151.RamseyRelative.DegreeThree.Independent K I →
+          (∀ (i : β), S i → Erdos151.RamseyRelative.DegreeThree.Apart I (R i)) → d.card I + e.card S ≤ C
+'Erdos151.RamseyRelative.Triple.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.triangle_iff {α β : Type} {K : α → α → Prop} {L : β → β → Prop} {R : β → α → Prop} :
+  Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn (graph K L R) allV ↔
+    Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn K allV ∧
+      Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn L allV ∧
+        (∀ (i : β), Erdos151.RamseyRelative.DegreeThree.Independent K (R i)) ∧
+          ∀ (i j : β), L i j → Erdos151.RamseyRelative.DegreeThree.Apart (R i) (R j)
+'Erdos151.RamseyRelative.Triple.triangle_iff' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.region_card {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α) :
+  (d.sum ports).card allV = d.card allV + 3
+'Erdos151.RamseyRelative.Triple.region_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.cap_rank_iff {α β : Type} {K : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {e : Erdos151.RamseyRelative.Direct.Enumeration β}
+  {L : β → β → Prop} {R : β → α → Prop} :
+  Erdos151.RamseyRelative.DegreeThree.Capped (graph K L R) (d.sum e).card C allV ↔
+    ∀ (S : β → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Independent L S →
+        Erdos151.RamseyRelative.DegreeThree.Hits K d.card (C + 1 - e.card S) allV (covered R S)
+'Erdos151.RamseyRelative.Triple.cap_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.ranks_iff {α : Type} {K : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {L : Port → Port → Prop} {R : Port → α → Prop}
+  (hl : Erdos151.RamseyRelative.DegreeThree.Host L) :
+  Erdos151.RamseyRelative.DegreeThree.Capped (graph K L R) (d.sum ports).card C allV ↔ Ranks d K C R L
+'Erdos151.RamseyRelative.Triple.ranks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.triple_works_iff {α : Type} {K : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {L : Port → Port → Prop} {R : Port → α → Prop} :
+  Good (d.sum ports) C (graph K L R) ↔
+    Erdos151.RamseyRelative.DegreeThree.Host K ∧
+      Erdos151.RamseyRelative.DegreeThree.Host L ∧
+        Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn K allV ∧
+          Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn L allV ∧
+            (∀ (i : Port), Erdos151.RamseyRelative.DegreeThree.Independent K (R i)) ∧
+              (∀ (i j : Port), L i j → Erdos151.RamseyRelative.DegreeThree.Apart (R i) (R j)) ∧ Ranks d K C R L
+'Erdos151.RamseyRelative.Triple.triple_works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.forced_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} (i j : Port) :
+  Forced d K C R i j ↔
+    i ≠ j ∧
+      ∃ I,
+        Erdos151.RamseyRelative.DegreeThree.Independent K I ∧
+          d.card I = C - 1 ∧
+            Erdos151.RamseyRelative.DegreeThree.Apart I (R i) ∧ Erdos151.RamseyRelative.DegreeThree.Apart I (R j)
+'Erdos151.RamseyRelative.Triple.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.forced_host {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} : Erdos151.RamseyRelative.DegreeThree.Host (Forced d K C R)
+'Erdos151.RamseyRelative.Triple.forced_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.forced_required {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} {L : Port → Port → Prop} (ok : Good (d.sum ports) C (graph K L R))
+  (i j : Port) : Forced d K C R i j → L i j
+'Erdos151.RamseyRelative.Triple.forced_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.test_of_good {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} {L : Port → Port → Prop}
+  (ok : Good (d.sum ports) C (graph K L R)) : Test d K C R
+'Erdos151.RamseyRelative.Triple.test_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.use_forced {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} (h : Test d K C R)
+  (pay : HasEdge (Forced d K C R) ∨ Lower d K C R) : Good (d.sum ports) C (graph K (Forced d K C R) R)
+'Erdos151.RamseyRelative.Triple.use_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.use_any_legal {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} (h : Test d K C R) (none : ¬HasEdge (Forced d K C R)) {u v : Port}
+  (pair : LegalPair R u v) : Good (d.sum ports) C (graph K (just u v) R)
+'Erdos151.RamseyRelative.Triple.use_any_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.exists_internal_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {R : Port → α → Prop} : (∃ L, Good (d.sum ports) C (graph K L R)) ↔ Test d K C R
+'Erdos151.RamseyRelative.Triple.exists_internal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.prune_host {α : Type} {B : α → α → Prop} {T : α → Prop}
+  (b : Erdos151.RamseyRelative.DegreeThree.Host B) : Erdos151.RamseyRelative.DegreeThree.Host (prune B T)
+'Erdos151.RamseyRelative.Triple.prune_host' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.prune_removed {α : Type} {B : α → α → Prop} {T : α → Prop} (x y : α) :
+  B x y ∧ ¬prune B T x y ↔ B x y ∧ T x ∧ T y
+'Erdos151.RamseyRelative.Triple.prune_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.prune_largest {α : Type} {B K : α → α → Prop} {T : α → Prop}
+  (sub : ∀ (x y : α), K x y → B x y) (free : Erdos151.RamseyRelative.DegreeThree.Independent K T) (x y : α) :
+  K x y → prune B T x y
+'Erdos151.RamseyRelative.Triple.prune_largest' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.prune_hits_iff {α : Type} {B : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {T : α → Prop} {C : Nat} :
+  Erdos151.RamseyRelative.DegreeThree.Hits (prune B T) d.card C allV T ↔
+    Erdos151.RamseyRelative.DegreeThree.Hits B d.card C allV T
+'Erdos151.RamseyRelative.Triple.prune_hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.last_iff {α : Type} {K : α → α → Prop} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {T : α → Prop} {C : Nat} :
+  LastWorks d K C T ↔
+    Erdos151.RamseyRelative.DegreeThree.Host K ∧
+      Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn K allV ∧
+        Erdos151.RamseyRelative.DegreeThree.Independent K T ∧
+          Erdos151.RamseyRelative.DegreeThree.Capped K d.card C allV ∧
+            Erdos151.RamseyRelative.DegreeThree.Hits K d.card C allV T
+'Erdos151.RamseyRelative.Triple.last_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.one_row_erasure_iff {α : Type} {B : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {F T : α → Prop} {C : Nat}
+  (b : Erdos151.RamseyRelative.DegreeThree.Host B) (tf : Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn B allV)
+  (Pay : (α → α → Prop) → Prop) (down : ∀ (U V : α → α → Prop), (∀ (x y : α), U x y → V x y) → Pay V → Pay U) :
+  (∃ K,
+      (∀ (x y : α), K x y → B x y) ∧
+        (∀ (x y : α), B x y → ¬K x y → F x ∧ F y) ∧ (Pay fun x y => B x y ∧ ¬K x y) ∧ LastWorks d K C T) ↔
+    (∀ (x y : α), B x y → T x → T y → F x ∧ F y) ∧
+      (Pay fun x y => B x y ∧ T x ∧ T y) ∧
+        Erdos151.RamseyRelative.DegreeThree.Capped (prune B T) d.card C allV ∧
+          Erdos151.RamseyRelative.DegreeThree.Hits B d.card C allV T
+'Erdos151.RamseyRelative.Triple.one_row_erasure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.pairs_nodup {α : Type} {xs : List α} (h : xs.Nodup) : (pairs xs).Nodup
+'Erdos151.RamseyRelative.Triple.pairs_nodup' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.pairs_asymm {α : Type} {xs : List α} (h : xs.Nodup) (x y : α) :
+  (x, y) ∈ pairs xs → ¬(y, x) ∈ pairs xs
+'Erdos151.RamseyRelative.Triple.pairs_asymm' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.pairs_cover {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α) {x y : α}
+  (ne : x ≠ y) : (x, y) ∈ pairs d.labels ∨ (y, x) ∈ pairs d.labels
+'Erdos151.RamseyRelative.Triple.pairs_cover' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.distance_zero_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {H K : α → α → Prop} (h : Erdos151.RamseyRelative.DegreeThree.Host H)
+  (k : Erdos151.RamseyRelative.DegreeThree.Host K) : distance d H K = 0 ↔ H = K
+'Erdos151.RamseyRelative.Triple.distance_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.exists_edits_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {H : α → α → Prop} {C budget : Nat} : Gain d H C budget ↔ ∃ K, distance d H K ≤ budget ∧ ∃ R, Test d K C R
+'Erdos151.RamseyRelative.Triple.exists_edits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.exists_two_edits_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {H : α → α → Prop} {C : Nat} : Gain d H C 2 ↔ ∃ K, distance d H K ≤ 2 ∧ ∃ R, Test d K C R
+'Erdos151.RamseyRelative.Triple.exists_two_edits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.no_two_edits_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {H : α → α → Prop} {C : Nat} :
+  ¬Gain d H C 2 ↔ ∀ (K : α → α → Prop), distance d H K ≤ 2 → ∀ (R : Port → α → Prop), ¬Test d K C R
+'Erdos151.RamseyRelative.Triple.no_two_edits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.neither_side_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat}
+  (sides : Bool → α → α → Prop) :
+  (¬∃ sign, Gain d (sides sign) C 2) ↔
+    ∀ (sign : Bool) (K : α → α → Prop), distance d (sides sign) K ≤ 2 → ∀ (R : Port → α → Prop), ¬Test d K C R
+'Erdos151.RamseyRelative.Triple.neither_side_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.one_row_budget_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {C budget : Nat} {B : α → α → Prop} {F T : α → Prop} (b : Erdos151.RamseyRelative.DegreeThree.Host B)
+  (tf : Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn B allV) :
+  (∃ K,
+      (∀ (x y : α), K x y → B x y) ∧
+        (∀ (x y : α), B x y → ¬K x y → F x ∧ F y) ∧
+          (pairCount d fun x y => B x y ∧ ¬K x y) ≤ budget ∧ LastWorks d K C T) ↔
+    (∀ (x y : α), B x y → T x → T y → F x ∧ F y) ∧
+      (pairCount d fun x y => B x y ∧ T x ∧ T y) ≤ budget ∧
+        Erdos151.RamseyRelative.DegreeThree.Capped (prune B T) d.card C allV ∧
+          Erdos151.RamseyRelative.DegreeThree.Hits B d.card C allV T
+'Erdos151.RamseyRelative.Triple.one_row_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.pair_internal_iff {α : Type} {H : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} {R : Bool → α → Prop} :
+  (∃ L, Good (d.sum pairSites) C (graph H L R)) ↔ PairTest d H C R
+'Erdos151.RamseyRelative.Triple.pair_internal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.pair_gain_iff {α : Type} {H : α → α → Prop}
+  {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat} : PairGain d H C ↔ ∃ R, PairTest d H C R
+'Erdos151.RamseyRelative.Triple.pair_gain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.obstruction_iff {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α} {C : Nat}
+  (sides : Bool → α → α → Prop) :
+  ((∃ s, PairGain d (sides s) C) ∧ ¬∃ s, Gain d (sides s) C 2) ↔
+    (∃ s R, PairTest d (sides s) C R) ∧
+      ∀ (s : Bool) (K : α → α → Prop), distance d (sides s) K ≤ 2 → ∀ (R : Port → α → Prop), ¬Test d K C R
+'Erdos151.RamseyRelative.Triple.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.labels_all {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α) (p : α → Bool) :
+  d.labels.all p = true ↔ ∀ (x : α), p x = true
+'Erdos151.RamseyRelative.Triple.labels_all' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.labels_any {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α) (p : α → Bool) :
+  d.labels.any p = true ↔ ∃ x, p x = true
+'Erdos151.RamseyRelative.Triple.labels_any' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.filter_card {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α)
+  (p : α → Bool) : (List.filter p d.labels).length = d.card fun x => p x = true
+'Erdos151.RamseyRelative.Triple.filter_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.predicates_complete {α : Type} [DecidableEq α]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) (S : α → Prop) : ∃ p, p ∈ predicates d ∧ (fun x => p x = true) = S
+'Erdos151.RamseyRelative.Triple.predicates_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.relations_complete {α β : Type} [DecidableEq α] [DecidableEq β]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) (e : Erdos151.RamseyRelative.Direct.Enumeration β)
+  (R : α → β → Prop) : ∃ r, r ∈ relations d e ∧ (fun x y => r x y = true) = R
+'Erdos151.RamseyRelative.Triple.relations_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.checkGraph_iff {α : Type} [DecidableEq α]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) (C : Nat) (A : α → α → Bool) :
+  checkGraph d C A = true ↔ Good d C fun x y => A x y = true
+'Erdos151.RamseyRelative.Triple.checkGraph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.choices_complete {α : Type} (xs : List α) (p : α → Bool) (n : Nat)
+  (le : (List.filter p xs).length ≤ n) : List.filter p xs ∈ choices xs n
+'Erdos151.RamseyRelative.Triple.choices_complete' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.changes_length {α : Type} (d : Erdos151.RamseyRelative.Direct.Enumeration α)
+  (H K : α → α → Bool) : (changes d H K).length = distance d (rel H) (rel K)
+'Erdos151.RamseyRelative.Triple.changes_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.toggle_changes {α : Type} [DecidableEq α]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) {H K : α → α → Bool}
+  (h : Erdos151.RamseyRelative.DegreeThree.Host (rel H)) (k : Erdos151.RamseyRelative.DegreeThree.Host (rel K)) :
+  toggle H (changes d H K) = K
+'Erdos151.RamseyRelative.Triple.toggle_changes' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.variants_complete {α : Type} [DecidableEq α]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) {H : α → α → Bool}
+  (h : Erdos151.RamseyRelative.DegreeThree.Host (rel H)) {K : α → α → Prop}
+  (k : Erdos151.RamseyRelative.DegreeThree.Host K) {n : Nat} (le : distance d (rel H) K ≤ n) :
+  ∃ A, A ∈ variants d H n ∧ rel A = K
+'Erdos151.RamseyRelative.Triple.variants_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.layouts_complete {L : Port → Port → Prop}
+  (l : Erdos151.RamseyRelative.DegreeThree.Host L) : ∃ A, A ∈ layouts ∧ rel A = L
+'Erdos151.RamseyRelative.Triple.layouts_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.joinBits_rel {α : Type} (K : α → α → Bool) (L : Port → Port → Bool)
+  (R : Port → α → Bool) : rel (joinBits K L R) = graph (rel K) (rel L) (rel R)
+'Erdos151.RamseyRelative.Triple.joinBits_rel' depends on axioms: [Quot.sound]
+Erdos151.RamseyRelative.Triple.search_iff {α : Type} [DecidableEq α] (d : Erdos151.RamseyRelative.Direct.Enumeration α)
+  {H : α → α → Bool} (h : Erdos151.RamseyRelative.DegreeThree.Host (rel H)) (C budget : Nat) :
+  search d H C budget = true ↔ Gain d (rel H) C budget
+'Erdos151.RamseyRelative.Triple.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.search_false_iff {α : Type} [DecidableEq α]
+  (d : Erdos151.RamseyRelative.Direct.Enumeration α) {H : α → α → Bool}
+  (h : Erdos151.RamseyRelative.DegreeThree.Host (rel H)) (C budget : Nat) :
+  search d H C budget = false ↔ ¬Gain d (rel H) C budget
+'Erdos151.RamseyRelative.Triple.search_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.empty_projection_blocks {α : Type} {d : Erdos151.RamseyRelative.Direct.Enumeration α}
+  {K : α → α → Prop} {C : Nat} {L : Port → Port → Prop} {R : Port → α → Prop} {i : Port} {I : α → Prop}
+  (ind : Erdos151.RamseyRelative.DegreeThree.Independent K I) (sz : d.card I = C)
+  (empty : Erdos151.RamseyRelative.DegreeThree.Apart I (domain L R i)) : ¬Good (d.sum ports) C (graph K L R)
+'Erdos151.RamseyRelative.Triple.empty_projection_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.leaves_size : (Controls.labels 6).card Controls.leaves = 4
+'Erdos151.RamseyRelative.Triple.Controls.leaves_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.centres_size : (Controls.labels 6).card Controls.centres = 2
+'Erdos151.RamseyRelative.Triple.Controls.centres_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.leaves_free (e : Bool) :
+  Erdos151.RamseyRelative.DegreeThree.Independent (rel (Controls.stars e)) Controls.leaves
+'Erdos151.RamseyRelative.Triple.Controls.leaves_free' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.centres_maximal :
+  Erdos151.RamseyRelative.DegreeThree.Independent (rel (Controls.stars false)) Controls.centres ∧
+    ∀ (I : Fin 6 → Prop),
+      Erdos151.RamseyRelative.DegreeThree.Independent (rel (Controls.stars false)) I →
+        Erdos151.RamseyRelative.DegreeThree.Inside Controls.centres I →
+          Erdos151.RamseyRelative.DegreeThree.Inside I Controls.centres
+'Erdos151.RamseyRelative.Triple.Controls.centres_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.edit_cost :
+  distance (Controls.labels 6) (rel (Controls.stars true)) (rel (Controls.stars false)) = 1
+'Erdos151.RamseyRelative.Triple.Controls.edit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.before :
+  Good ((Controls.labels 6).sum ports) 4 (graph (rel (Controls.stars true)) Controls.noLinks Controls.rows6)
+'Erdos151.RamseyRelative.Triple.Controls.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.after :
+  Good (Controls.labels 6) 4 (rel (Controls.stars false)) ∧
+    (∀ (i : Port), Erdos151.RamseyRelative.DegreeThree.Independent (rel (Controls.stars false)) (Controls.rows6 i)) ∧
+      (∀ (i : Port),
+          Erdos151.RamseyRelative.DegreeThree.Hits (rel (Controls.stars false)) (Controls.labels 6).card 4 allV
+            (Controls.rows6 i)) ∧
+        (∀ (i j : Port), Near (Controls.labels 6) (rel (Controls.stars false)) 4 Controls.rows6 i j) ∧
+          ¬∃ L, Good ((Controls.labels 6).sum ports) 4 (graph (rel (Controls.stars false)) L Controls.rows6)
+'Erdos151.RamseyRelative.Triple.Controls.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.successful_pair :
+  Good ((Controls.labels 6).sum pairSites) 4
+    (graph (rel (Controls.stars false)) (fun x x_1 => False) fun x => Controls.leaves)
+'Erdos151.RamseyRelative.Triple.Controls.successful_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.projected (T : Fin 6 → Prop) :
+  domain (just Port.c Port.a) (Controls.third T) Port.c 4 ∧
+    Erdos151.RamseyRelative.DegreeThree.Apart Controls.leaves (domain (just Port.c Port.a) (Controls.third T) Port.c) ∧
+      ¬Good ((Controls.labels 6).sum ports) 4
+          (graph (rel (Controls.stars false)) (just Port.c Port.a) (Controls.third T))
+'Erdos151.RamseyRelative.Triple.Controls.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.mixed :
+  Good ports 4 (rel (Controls.fan Port.a)) ∧
+    distance ports (rel (Controls.fan Port.a)) (rel (Controls.fan Port.b)) = 2 ∧
+      ¬Erdos151.RamseyRelative.DegreeThree.TriangleFreeOn
+            (fun x y => rel (Controls.fan Port.a) x y ∨ rel (Controls.fan Port.b) x y) allV ∧
+        Good (ports.sum ports) 4 (graph (rel (Controls.fan Port.b)) (rel (Controls.fan Port.a)) fun x x_1 => False)
+'Erdos151.RamseyRelative.Triple.Controls.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.forced_triangle :
+  (∀ (i j : Port), i ≠ j → LegalPair (fun x x_1 => False) i j) ∧
+    ¬∃ L, Good (ports.sum ports) 4 (graph Controls.noLinks L fun x x_1 => False)
+'Erdos151.RamseyRelative.Triple.Controls.forced_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.edge_simple : Erdos151.RamseyRelative.DegreeThree.Host (rel Controls.edgeBits)
+'Erdos151.RamseyRelative.Triple.Controls.edge_simple' does not depend on any axioms
+Erdos151.RamseyRelative.Triple.Controls.search_yes : Gain pairSites (rel Controls.edgeBits) 4 2
+'Erdos151.RamseyRelative.Triple.Controls.search_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Triple.Controls.search_no : ¬Gain pairSites (rel Controls.edgeBits) 1 2
+'Erdos151.RamseyRelative.Triple.Controls.search_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 64 signature and axiom reports
+47 Classical.choice, Quot.sound, propext
+1 Quot.sound
+9 Quot.sound, propext
+7 none
+replaying Candidates
+replaying Capacity
+replaying FiniteCount
+replaying SevenSites
+replaying Obstruction
+replaying Rank
+replaying Assembly
+replaying Ranks
+replaying Internal
+replaying Erasure
+replaying Edits
+replaying Signing
+replaying FiniteSearch
+replaying CheckGraph
+replaying Decision
+replaying Controls
+replaying Audit47
+PASS kernel replay of 17 modules
+replaying Audit47 with --fresh
+PASS fresh kernel replay of Audit47 with imports
