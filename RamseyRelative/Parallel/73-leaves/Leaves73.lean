@@ -496,4 +496,227 @@ theorem hasLeafKit (Q : Graph (M ⊕ Fin 3)) (h : ∃ x y z, Q.adj x y ∧ Q.adj
     card_pos.mpr ⟨_,(mem_triangles Q _).mpr ⟨x,y,z,xy,xz,yz,rfl⟩⟩
   exact ⟨LeafType Q,inferInstance,inferInstance,⟨leafKit Q pos⟩⟩
 
+namespace LeafKit
+
+variable (K : LeafKit Q T)
+
+/-- The actual enlarged graph on the disjoint sum. -/
+def enlarged := Leaves.join Q K.H K.marker
+
+theorem grouped (i : ℕ) (a : Fin 3) (h : K.marker (inr a) ∈ K.part i) : i = K.last := by
+  by_contra ne
+  exact disjoint_left.mp (K.apart _ _ ne) h ((K.final_part _).mpr ⟨a,rfl⟩)
+
+theorem parts : K.O.biUnion K.part = univ :=
+  eq_univ_of_forall fun u => mem_biUnion.mpr (K.cover u)
+
+theorem bare (u : T) (v : (M ⊕ Fin 3) ⊕ T) (e : K.enlarged.adj (inr u) v) :
+    Walk.Bare K.enlarged (inr u) v := by
+  cases v with
+  | inl x =>
+    change u = K.marker x at e
+    subst u
+    exact ⟨rfl,fun ⟨w,h,g⟩ => (bare_contact Q K.H K.marker x).2 ⟨w,g,h⟩⟩
+  | inr v => exact bare_inside Q K.H K.marker K.tf e
+
+/-- Local transfer into any larger graph. Only the indicated edges have to
+survive. It is enough that the private edges and matching remain bare.
+Even disjointness of the two embeddings is unnecessary for this inequality. -/
+theorem embedded_cap {U : Type} (G : Graph U) (f : (M ⊕ Fin 3) ↪ U) (g : T ↪ U)
+    (core : ∀ x y, Q.adj x y → G.adj (f x) (f y))
+    (inside : ∀ u v, K.H.adj u v → Walk.Bare G (g u) (g v))
+    (contacts : ∀ x, Walk.Bare G (f x) (g (K.marker x)))
+    {s : Finset U} (safe : Walk.Safe G s)
+    (S : Finset (M ⊕ Fin 3)) (P : Finset T)
+    (sS : S.map f ⊆ s) (sP : P.map g ⊆ s) : S.card + P.card ≤ K.c := by
+  have sc x (hx : x ∈ S) := sS (mem_map_of_mem f hx)
+  have sp u (hu : u ∈ P) := sP (mem_map_of_mem g hu)
+  refine K.cap S P ?_ (fun u hu v hv e => safe.1 _ (sp u hu) _ (sp v hv) (inside u v e))
+    (fun x hx h => safe.1 _ (sc x hx) _ (sp _ h) (contacts x))
+  rintro _ ⟨x,y,z,xy,xz,yz,rfl⟩ sub
+  exact safe.2 _ (sc x (sub (by simp))) _ (sc y (sub (by simp))) _ (sc z (sub (by simp)))
+    (core _ _ xy) (core _ _ yz) (G.symm (core _ _ xz))
+
+theorem safe_cap (s : Finset ((M ⊕ Fin 3) ⊕ T)) (safe : Walk.Safe K.enlarged s) :
+    s.card ≤ K.c := by
+  rw [← card_toLeft_add_card_toRight]
+  exact K.embedded_cap K.enlarged .inl .inr (fun _ _ e => e)
+    (fun _ _ e => bare_inside Q K.H K.marker K.tf e)
+    (bare_contact Q K.H K.marker) safe _ _
+    (map_inl_subset_iff_subset_toLeft.mpr Subset.rfl)
+    (map_inr_subset_iff_subset_toRight.mpr Subset.rfl)
+
+theorem tight :
+    ∃ s : Finset ((M ⊕ Fin 3) ⊕ T), K.enlarged.Free s ∧ Walk.Safe K.enlarged s ∧
+      s.card = K.c := by
+  have f : K.enlarged.Free (K.full.map .inr) := by
+    intro u hu v hv
+    obtain ⟨x,hx,rfl⟩ := mem_map.mp hu
+    obtain ⟨y,hy,rfl⟩ := mem_map.mp hv
+    exact K.full_free x hx y hy
+  exact ⟨_,f,⟨fun _ hx _ hy e => f _ hx _ hy e.1,
+    fun _ hx _ hy _ _ e => False.elim (f _ hx _ hy e)⟩, by rw [card_map,K.full_size]⟩
+
+/-- A single function of the unordered set. Reordering a triangle does not
+reselect the private witness. -/
+noncomputable def D (A : Finset (M ⊕ Fin 3)) : Finset T := by
+  classical
+  exact if h : IsTri Q A then (K.witness A h).choose else ∅
+
+theorem D_spec {A : Finset (M ⊕ Fin 3)} (h : IsTri Q A) :
+    K.H.Free (K.D A) ∧ (K.D A).card + 2 = K.c ∧
+    ∀ x, K.marker x ∈ K.D A ↔ x ∉ A := by
+  rw [D, dif_pos h]
+  exact (K.witness A h).choose_spec
+
+theorem triangleLeaf {A : Finset (M ⊕ Fin 3)} (h : IsTri Q A) :
+    (K.D A).card = Fintype.card (M ⊕ Fin 3) + (triangles Q).card - 3 ∧
+    (A.disjSum (K.D A)).card = K.c + 1 ∧
+    (∀ x ∈ A, K.marker x ∉ K.D A) ∧
+    ∀ u ∈ K.D A, ∀ v ∈ A.disjSum (K.D A), ¬ K.enlarged.adj (inr u) v := by
+  obtain ⟨free,sz,marks⟩ := K.D_spec h
+  have excluded : ∀ x ∈ A, K.marker x ∉ K.D A := fun x hx m => (marks x).mp m hx
+  refine ⟨by have := K.size; omega, ?_, excluded, ?_⟩
+  · rw [card_disjSum, tri_size Q h]
+    omega
+  · rintro u hu (x|v) hv e
+    · change u = K.marker x at e
+      exact excluded _ (inl_mem_disjSum.mp hv) (e ▸ hu)
+    · exact free u hu v (inr_mem_disjSum.mp hv) e
+
+/-- Private part for the full pattern on an actual rim of the same Q. -/
+noncomputable def rimWitness (a : Fin 3) (x y : M) : Finset T :=
+  K.D {inr a,inl x,inl y}
+
+theorem rimLeaf (a : Fin 3) (x y : M) (r : Walk.rim Q a x y) :
+    K.H.Free (K.rimWitness a x y) ∧ (K.rimWitness a x y).card + 2 = K.c ∧
+    K.marker (inr a) ∉ K.rimWitness a x y ∧
+    K.marker (inl x) ∉ K.rimWitness a x y ∧ K.marker (inl y) ∉ K.rimWitness a x y ∧
+    ∀ u ∈ K.rimWitness a x y, ∃ i ∈ K.O, u ∈ K.part i := by
+  have tri : IsTri Q {inr a,inl x,inl y} := ⟨_,_,_,r.1,r.2.1,r.2.2,rfl⟩
+  obtain ⟨f,sz,mark⟩ := K.D_spec tri
+  exact ⟨f,sz,fun h => (mark _).mp h (by simp),fun h => (mark _).mp h (by simp),
+    fun h => (mark _).mp h (by simp),fun u _ => K.cover u⟩
+
+section Transport
+
+variable {U : Type} [DecidableEq U] (G : Graph U) (f : M ↪ U) (g : T ↪ U)
+    (dis : ∀ u x, g u ≠ f x)
+    (back : ∀ u v, G.adj (g u) (g v) → K.H.adj u v)
+    (contact : ∀ u x, G.adj (g u) (f x) → u = K.marker (inl x))
+
+omit [DecidableEq U] in
+private theorem map_free {B : Finset T} (h : K.H.Free B)
+    (same : ∀ u v, G.adj (g u) (g v) → K.H.adj u v) : G.Free (B.map g) := by
+  intro s hs t ht e
+  obtain ⟨u,hu,rfl⟩ := mem_map.mp hs
+  obtain ⟨v,hv,rfl⟩ := mem_map.mp ht
+  exact h _ hu _ hv (same _ _ e)
+
+include dis back contact in
+/-- Put just x,y back on old labels. No assumption on the edge between
+their images is made here. -/
+theorem map_rim (a : Fin 3) (x y : M) (r : Walk.rim Q a x y) :
+    let B := (K.rimWitness a x y).map g
+    (B ∪ {f x,f y}).card = K.c ∧ G.Free B ∧
+    (∀ u ∈ B, ¬ G.adj u (f x) ∧ ¬ G.adj u (f y)) ∧ g (K.marker (inr a)) ∉ B ∧
+    ∀ u ∈ B, ∃ i ∈ K.O, u ∈ (K.part i).map g := by
+  obtain ⟨free,sz,ma,mx,my,cov⟩ := K.rimLeaf a x y r
+  have apart : Disjoint ((K.rimWitness a x y).map g) {f x,f y} := by
+    refine disjoint_left.mpr ?_
+    intro v hv h
+    obtain ⟨u,_,rfl⟩ := mem_map.mp hv
+    exact (mem_insert.mp h).elim (dis u x) (fun eq => dis u y (mem_singleton.mp eq))
+  have ne : f x ≠ f y := fun e => Q.oldPart.loop y (f.injective e ▸ r.2.2)
+  refine ⟨?_,K.map_free G g free back,?_,?_,?_⟩
+  · rw [card_union_of_disjoint apart, card_map, card_pair ne]
+    exact sz
+  · intro v hv
+    obtain ⟨u,hu,rfl⟩ := mem_map.mp hv
+    exact ⟨fun e => mx (contact u x e ▸ hu),fun e => my (contact u y e ▸ hu)⟩
+  · intro h
+    obtain ⟨u,hu,eq⟩ := mem_map.mp h
+    exact ma (g.injective eq ▸ hu)
+  · intro v hv
+    obtain ⟨u,hu,rfl⟩ := mem_map.mp hv
+    obtain ⟨i,hi,mem⟩ := cov u hu
+    exact ⟨i,hi,mem_map_of_mem g mem⟩
+
+include dis back contact in
+/-- The old-label version for a triangle of nonroots, including every link
+edge with a common centre. Only adjacencies incident to private points
+are tested in the target graph. -/
+theorem map_triangle (x y z : M) (xy : Q.oldPart.adj x y) (xz : Q.oldPart.adj x z)
+    (yz : Q.oldPart.adj y z) :
+    let B := (K.D {inl x,inl y,inl z}).map g
+    (B ∪ {f x,f y,f z}).card = K.c + 1 ∧
+    ∀ u ∈ B, ∀ v ∈ B ∪ {f x,f y,f z}, ¬ G.adj u v := by
+  have tri : IsTri Q {inl x,inl y,inl z} := ⟨_,_,_,xy,xz,yz,rfl⟩
+  obtain ⟨free,sz,marks⟩ := K.D_spec tri
+  let B := (K.D {inl x,inl y,inl z}).map g
+  have apart : Disjoint B {f x,f y,f z} := by
+    refine disjoint_left.mpr ?_
+    intro v hv h
+    obtain ⟨u,_,rfl⟩ := mem_map.mp hv
+    simp [dis u] at h
+  have ne {a b : M} (e : Q.oldPart.adj a b) : f a ≠ f b :=
+    fun eq => Q.oldPart.loop b (f.injective eq ▸ e)
+  refine ⟨?_,?_⟩
+  · rw [card_union_of_disjoint apart, card_map,
+      card_insert_of_notMem (by simp [ne xy,ne xz]),card_pair (ne yz)]
+    omega
+  · intro u hu v hv e
+    rcases mem_union.mp hv with h|h
+    · exact K.map_free G g free back u hu v h e
+    obtain ⟨t,ht,rfl⟩ := mem_map.mp hu
+    simp only [mem_insert,mem_singleton] at h
+    rcases h with rfl|rfl|rfl
+    · exact (marks _).mp (contact t x e ▸ ht) (by simp)
+    · exact (marks _).mp (contact t y e ▸ ht) (by simp)
+    · exact (marks _).mp (contact t z e ▸ ht) (by simp)
+
+end Transport
+end LeafKit
+
+namespace Leaves
+
+/-- Locate A in the enumeration by its unordered set of labels. -/
+noncomputable def index (d : Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : IsTri Q A) :
+    Fin (n+1) := ((d.exact_tri A).mp h).choose
+
+omit [Fintype M] in
+theorem index_spec (d : Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : IsTri Q A) (j : Fin (n+1)) :
+    d.A j = A ↔ j = index d h := by
+  have eq : d.A (index d h) = A := ((d.exact_tri A).mp h).choose_spec
+  exact ⟨fun e => d.injective (e.trans eq.symm),fun e => e.symm ▸ eq⟩
+
+/-- The specific comb choice, with its exact pair and leaf occupancies.
+The abstract kit exposes just the independence, marker and size data. -/
+theorem precise (d : Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : IsTri Q A) :
+    let j := index d h
+    let B := witness d.A j
+    let K := leavesOfListing d
+    K.H.Free B ∧ B.card = Fintype.card (M ⊕ Fin 3) + (triangles Q).card - 3 ∧
+    (∀ x, K.marker x ∈ B ↔ x ∉ A) ∧
+    (∀ l, leaf _ l ∈ B ↔ l = j) ∧
+    (∀ i, inr (inr (inl i)) ∈ B ↔ i.castSucc ≠ j) ∧
+    (∀ i, inr (inr (inr i)) ∈ B ↔ i.castSucc = j) ∧
+    ∀ x ∈ A, ∀ u ∈ B, ¬ K.enlarged.adj (inr u) (inl x) := by
+  let j := index d h
+  have eq : d.A j = A := (index_spec d h j).mpr rfl
+  obtain ⟨free,sz,_,marks⟩ := witness_spec d.A j (tri_size Q (Listing.valid Q d j))
+  rw [eq] at marks
+  refine ⟨free,?_,marks,?_,?_,?_,?_⟩
+  · rw [Listing.count Q d]
+    change (witness d.A j).card = Fintype.card (M ⊕ Fin 3) + (n+1) - 3
+    omega
+  · simp [leaf,witness,pack]
+  · simp [witness,pack]
+  · simp [witness,pack]
+  · intro x hx u hu e
+    change u = marker _ n x at e
+    exact (marks x).mp (e ▸ hu) hx
+
+end Leaves
+
 end Price58.R6

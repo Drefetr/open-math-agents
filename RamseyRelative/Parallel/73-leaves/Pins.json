@@ -1,0 +1,29 @@
+{
+  "repository": "Drefetr/open-math-agents",
+  "source": {
+    "branch": "research/rr-60-synthesis",
+    "commit": "ec36dac83749dea747cebcba658966d24645b8a3",
+    "reference": "ec36dac83749dea747cebcba658966d24645b8a3",
+    "start": "ec36dac83749dea747cebcba658966d24645b8a3"
+  },
+  "paper": {
+    "branch": "research/rr-57-amplify",
+    "commit": "ec96887dc651a428d7398f4a6a75483e5f1ecac2",
+    "path": "RamseyRelative/Parallel/57-amplify/Core.md",
+    "blob": "3bbca427cdd2a2a4bbc827cb2757db54e12db7b6"
+  },
+  "imports": {
+    "branch": "research/rr-58-audit",
+    "commit": "d387151802181d2f64e2ba4bb207ea3619ef379e",
+    "path": "RamseyRelative/Parallel/58-audit",
+    "tree": "ab06feea63103c0b0327162d7f3f5146aff93d0b",
+    "entry": "HostPrice",
+    "check-lean.sh_sha256": "e01b2f1d38a5b28a5d28e48e9026e07a899413953ccf3904957172a6d181bd59",
+    "Lean.txt_sha256": "beba18d0cc7f25d056aefcac0fffe4c723c13297ca810aac1656497c46ee05bd"
+  },
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}

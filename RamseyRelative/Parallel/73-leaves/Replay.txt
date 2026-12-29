@@ -1,0 +1,265 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HostPrice d387151802181d2f64e2ba4bb207ea3619ef379e
+8b701fb179241917a306996104f9dd210346bc787c5811adebb064e86455b64e  Leaves73.lean
+cd5d0c497b3ea495329116de73096b105bb5e2e5b9f83a30a797d25268a0f247  Audit73.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Leaves73
+checking Audit73
+Price58.R6.Leaves.graph {X : Type} {n : ℕ} (A : Fin (n + 1) → Finset X) : Price58.Graph (Price58.R6.Leaves.Point X n)
+'Price58.R6.Leaves.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.triangleFree {X : Type} {n : ℕ} (A : Fin (n + 1) → Finset X) :
+  (Price58.R6.Leaves.graph A).TriangleFree
+'Price58.R6.Leaves.triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.marker_free {X : Type} {n : ℕ} (A : Fin (n + 1) → Finset X) (x y : X) :
+  ¬(Price58.R6.Leaves.graph A).adj ((Price58.R6.Leaves.marker X n) x) ((Price58.R6.Leaves.marker X n) y)
+'Price58.R6.Leaves.marker_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.pack_free {X : Type} {n : ℕ} (A : Fin (n + 1) → Finset X) (B : Finset X) (J : Finset (Fin (n + 1)))
+  (L R : Finset (Fin n)) (excl : ∀ j ∈ J, ∀ x ∈ B, x ∉ A j) (apart : Disjoint L R) (left : ∀ i ∈ L, i.castSucc ∉ J)
+  (right : ∀ i ∈ R, ∀ j ∈ J, ¬↑i < ↑j) : (Price58.R6.Leaves.graph A).Free (Price58.R6.Leaves.pack B J L R)
+'Price58.R6.Leaves.pack_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.full_spec {X : Type} {n : ℕ} [Fintype X] (A : Fin (n + 1) → Finset X) :
+  (Price58.R6.Leaves.graph A).Free (Price58.R6.Leaves.full X n) ∧
+    (Price58.R6.Leaves.full X n).card = Fintype.card X + n ∧
+      ∀ (x : X), (Price58.R6.Leaves.marker X n) x ∈ Price58.R6.Leaves.full X n
+'Price58.R6.Leaves.full_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.witness {X : Type} {n : ℕ} [Fintype X] [DecidableEq X] (A : Fin (n + 1) → Finset X)
+  (j : Fin (n + 1)) : Finset (Price58.R6.Leaves.Point X n)
+'Price58.R6.Leaves.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.witness_spec {X : Type} {n : ℕ} [Fintype X] [DecidableEq X] (A : Fin (n + 1) → Finset X)
+  (j : Fin (n + 1)) (size : (A j).card = 3) :
+  (Price58.R6.Leaves.graph A).Free (Price58.R6.Leaves.witness A j) ∧
+    (Price58.R6.Leaves.witness A j).card + 2 = Fintype.card X + n ∧
+      Price58.R6.Leaves.leaf X j ∈ Price58.R6.Leaves.witness A j ∧
+        ∀ (x : X), (Price58.R6.Leaves.marker X n) x ∈ Price58.R6.Leaves.witness A j ↔ x ∉ A j
+'Price58.R6.Leaves.witness_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.comb_count {n : ℕ} (J : Finset (Fin (n + 1))) (L R : Finset (Fin n)) (apart : Disjoint L R)
+  (left : ∀ i ∈ L, i.castSucc ∉ J) (right : ∀ i ∈ R, ∀ j ∈ J, ¬↑i < ↑j) :
+  J.card + (L.card + R.card) ≤ n + if J.Nonempty then 1 else 0
+'Price58.R6.Leaves.comb_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.local_cap {X : Type} {n : ℕ} [Fintype X] [DecidableEq X] (A : Fin (n + 1) → Finset X) (S : Finset X)
+  (P : Finset (Price58.R6.Leaves.Point X n)) (tri : ∀ (j : Fin (n + 1)), ¬A j ⊆ S)
+  (free : (Price58.R6.Leaves.graph A).Free P) (cross : ∀ x ∈ S, (Price58.R6.Leaves.marker X n) x ∉ P) :
+  S.card + P.card ≤ Fintype.card X + n
+'Price58.R6.Leaves.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.mem {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (u : Y) (i : ℕ) :
+  u ∈ Price58.R6.Leaves.Coord.part f i ↔ Price58.R6.Leaves.Coord.coord f u = i
+'Price58.R6.Leaves.Coord.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.valid {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (u : Y) :
+  Price58.R6.Leaves.Coord.coord f u ∈ Price58.R6.Leaves.Coord.O f
+'Price58.R6.Leaves.Coord.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.nonempty {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) {i : ℕ} :
+  (Price58.R6.Leaves.Coord.part f i).Nonempty ↔ i ∈ Price58.R6.Leaves.Coord.O f
+'Price58.R6.Leaves.Coord.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.outside {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) {i : ℕ} (hi : i ∉ Price58.R6.Leaves.Coord.O f) :
+  Price58.R6.Leaves.Coord.part f i = ∅
+'Price58.R6.Leaves.Coord.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.apart {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) {i j : ℕ} (ne : i ≠ j) :
+  Disjoint (Price58.R6.Leaves.Coord.part f i) (Price58.R6.Leaves.Coord.part f j)
+'Price58.R6.Leaves.Coord.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.covers {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (u : Y) :
+  ∃ i ∈ Price58.R6.Leaves.Coord.O f, u ∈ Price58.R6.Leaves.Coord.part f i
+'Price58.R6.Leaves.Coord.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.cover {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) [DecidableEq Y] :
+  (Price58.R6.Leaves.Coord.O f).biUnion (Price58.R6.Leaves.Coord.part f) = Finset.univ
+'Price58.R6.Leaves.Coord.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.final_part {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) :
+  Price58.R6.Leaves.Coord.part f (Price58.R6.Leaves.Coord.last Y) = Finset.map f Finset.univ
+'Price58.R6.Leaves.Coord.final_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.root {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (a : Fin 3) :
+  Price58.R6.Leaves.Coord.coord f (f a) = Price58.R6.Leaves.Coord.last Y
+'Price58.R6.Leaves.Coord.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.last_mem {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) :
+  Price58.R6.Leaves.Coord.last Y ∈ Price58.R6.Leaves.Coord.O f
+'Price58.R6.Leaves.Coord.last_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.greatest {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (i : ℕ) (hi : i ∈ Price58.R6.Leaves.Coord.O f) :
+  i ≤ Price58.R6.Leaves.Coord.last Y
+'Price58.R6.Leaves.Coord.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.two {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (w : Y) (hw : ∀ (a : Fin 3), w ≠ f a) :
+  2 ≤ (Price58.R6.Leaves.Coord.O f).card
+'Price58.R6.Leaves.Coord.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.singleton {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (i : ℕ) (hi : i ∈ Price58.R6.Leaves.Coord.O f)
+  (ne : i ≠ Price58.R6.Leaves.Coord.last Y) : ∃ u, Price58.R6.Leaves.Coord.part f i = {u}
+'Price58.R6.Leaves.Coord.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Coord.free {Y : Type} [Fintype Y] (f : Fin 3 ↪ Y) (H : Price58.Graph Y)
+  (roots : ∀ (a b : Fin 3), ¬H.adj (f a) (f b)) (i : ℕ) : H.Free (Price58.R6.Leaves.Coord.part f i)
+'Price58.R6.Leaves.Coord.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.join {X T : Type} (Q : Price58.Graph X) (H : Price58.Graph T) (p : X ↪ T) : Price58.Graph (X ⊕ T)
+'Price58.R6.Leaves.join' does not depend on any axioms
+Price58.R6.Leaves.core_marked {X T : Type} (Q : Price58.Graph X) (H : Price58.Graph T) (p : X ↪ T) (x y : X) :
+  Price58.Walk.Marked (Price58.R6.Leaves.join Q H p) (Sum.inl x) (Sum.inl y) ↔ Price58.Walk.Marked Q x y
+'Price58.R6.Leaves.core_marked' does not depend on any axioms
+Price58.R6.Leaves.core_centre {X T : Type} (Q : Price58.Graph X) (H : Price58.Graph T) (p : X ↪ T) (x y : X)
+  (e : Q.adj x y) (w : X ⊕ T) (a : (Price58.R6.Leaves.join Q H p).adj w (Sum.inl x))
+  (b : (Price58.R6.Leaves.join Q H p).adj w (Sum.inl y)) : ∃ z, w = Sum.inl z ∧ Q.adj z x ∧ Q.adj z y
+'Price58.R6.Leaves.core_centre' does not depend on any axioms
+Price58.R6.Leaves.bare_contact {X T : Type} (Q : Price58.Graph X) (H : Price58.Graph T) (p : X ↪ T) (x : X) :
+  Price58.Walk.Bare (Price58.R6.Leaves.join Q H p) (Sum.inl x) (Sum.inr (p x))
+'Price58.R6.Leaves.bare_contact' does not depend on any axioms
+Price58.R6.Leaves.bare_inside {X T : Type} (Q : Price58.Graph X) (H : Price58.Graph T) (p : X ↪ T) (tf : H.TriangleFree)
+  {u v : T} (e : H.adj u v) : Price58.Walk.Bare (Price58.R6.Leaves.join Q H p) (Sum.inr u) (Sum.inr v)
+'Price58.R6.Leaves.bare_inside' does not depend on any axioms
+Price58.R6.Leaves.tri_size {X : Type} (Q : Price58.Graph X) [DecidableEq X] {A : Finset X}
+  (h : Price58.R6.Leaves.IsTri Q A) : A.card = 3
+'Price58.R6.Leaves.tri_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.mem_triangles {X : Type} (Q : Price58.Graph X) [DecidableEq X] [Fintype X] (A : Finset X) :
+  A ∈ Price58.R6.Leaves.triangles Q ↔ Price58.R6.Leaves.IsTri Q A
+'Price58.R6.Leaves.mem_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.Listing {X : Type} [DecidableEq X] (Q : Price58.Graph X) (n : ℕ) : Type
+'Price58.R6.Leaves.Listing' depends on axioms: [propext, Quot.sound]
+Price58.R6.Leaves.Listing.valid {X : Type} (Q : Price58.Graph X) [DecidableEq X] {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) (j : Fin (n + 1)) : Price58.R6.Leaves.IsTri Q (d.A j)
+'Price58.R6.Leaves.Listing.valid' depends on axioms: [propext, Quot.sound]
+Price58.R6.Leaves.Listing.count {X : Type} (Q : Price58.Graph X) [DecidableEq X] [Fintype X] {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) : (Price58.R6.Leaves.triangles Q).card = n + 1
+'Price58.R6.Leaves.Listing.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.enumerate {X : Type} (Q : Price58.Graph X) [DecidableEq X] [Fintype X] {n : ℕ}
+  (h : (Price58.R6.Leaves.triangles Q).card = n + 1) : Price58.R6.Leaves.Listing Q n
+'Price58.R6.Leaves.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit {M : Type} [Fintype M] [DecidableEq M] (Q : Price58.Graph (M ⊕ Fin 3)) (T : Type) [Fintype T]
+  [DecidableEq T] : Type
+'Price58.R6.LeafKit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.leavesOfListing {M : Type} [Fintype M] [DecidableEq M] {Q : Price58.Graph (M ⊕ Fin 3)} {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) : Price58.R6.LeafKit Q (Price58.R6.Leaves.Point (M ⊕ Fin 3) n)
+'Price58.R6.leavesOfListing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafType {M : Type} [Fintype M] [DecidableEq M] (Q : Price58.Graph (M ⊕ Fin 3)) : Type
+'Price58.R6.LeafType' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.leafKit {M : Type} [Fintype M] [DecidableEq M] (Q : Price58.Graph (M ⊕ Fin 3))
+  (h : 0 < (Price58.R6.Leaves.triangles Q).card) : Price58.R6.LeafKit Q (Price58.R6.LeafType Q)
+'Price58.R6.leafKit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.hasLeafKit {M : Type} [Fintype M] [DecidableEq M] (Q : Price58.Graph (M ⊕ Fin 3))
+  (h : ∃ x y z, Q.adj x y ∧ Q.adj x z ∧ Q.adj y z) : ∃ T x x_1, Nonempty (Price58.R6.LeafKit Q T)
+'Price58.R6.hasLeafKit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.enlarged {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) : Price58.Graph ((M ⊕ Fin 3) ⊕ T)
+'Price58.R6.LeafKit.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.grouped {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (i : ℕ) (a : Fin 3)
+  (h : K.marker (Sum.inr a) ∈ K.part i) : i = K.last
+'Price58.R6.LeafKit.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.parts {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) : K.O.biUnion K.part = Finset.univ
+'Price58.R6.LeafKit.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.bare {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (u : T) (v : (M ⊕ Fin 3) ⊕ T)
+  (e : K.enlarged.adj (Sum.inr u) v) : Price58.Walk.Bare K.enlarged (Sum.inr u) v
+'Price58.R6.LeafKit.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.embedded_cap {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) {U : Type} (G : Price58.Graph U) (f : M ⊕ Fin 3 ↪ U)
+  (g : T ↪ U) (core : ∀ (x y : M ⊕ Fin 3), Q.adj x y → G.adj (f x) (f y))
+  (inside : ∀ (u v : T), K.H.adj u v → Price58.Walk.Bare G (g u) (g v))
+  (contacts : ∀ (x : M ⊕ Fin 3), Price58.Walk.Bare G (f x) (g (K.marker x))) {s : Finset U}
+  (safe : Price58.Walk.Safe G s) (S : Finset (M ⊕ Fin 3)) (P : Finset T) (sS : Finset.map f S ⊆ s)
+  (sP : Finset.map g P ⊆ s) : S.card + P.card ≤ K.c
+'Price58.R6.LeafKit.embedded_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.safe_cap {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (s : Finset ((M ⊕ Fin 3) ⊕ T))
+  (safe : Price58.Walk.Safe K.enlarged s) : s.card ≤ K.c
+'Price58.R6.LeafKit.safe_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.tight {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) :
+  ∃ s, K.enlarged.Free s ∧ Price58.Walk.Safe K.enlarged s ∧ s.card = K.c
+'Price58.R6.LeafKit.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.D {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (A : Finset (M ⊕ Fin 3)) : Finset T
+'Price58.R6.LeafKit.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.D_spec {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) {A : Finset (M ⊕ Fin 3)}
+  (h : Price58.R6.Leaves.IsTri Q A) :
+  K.H.Free (K.D A) ∧ (K.D A).card + 2 = K.c ∧ ∀ (x : M ⊕ Fin 3), K.marker x ∈ K.D A ↔ x ∉ A
+'Price58.R6.LeafKit.D_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.triangleLeaf {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) {A : Finset (M ⊕ Fin 3)}
+  (h : Price58.R6.Leaves.IsTri Q A) :
+  (K.D A).card = Fintype.card (M ⊕ Fin 3) + (Price58.R6.Leaves.triangles Q).card - 3 ∧
+    (A.disjSum (K.D A)).card = K.c + 1 ∧
+      (∀ x ∈ A, K.marker x ∉ K.D A) ∧ ∀ u ∈ K.D A, ∀ v ∈ A.disjSum (K.D A), ¬K.enlarged.adj (Sum.inr u) v
+'Price58.R6.LeafKit.triangleLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.rimWitness {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (a : Fin 3) (x y : M) : Finset T
+'Price58.R6.LeafKit.rimWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.rimLeaf {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) (a : Fin 3) (x y : M) (r : Price58.Walk.rim Q a x y) :
+  K.H.Free (K.rimWitness a x y) ∧
+    (K.rimWitness a x y).card + 2 = K.c ∧
+      K.marker (Sum.inr a) ∉ K.rimWitness a x y ∧
+        K.marker (Sum.inl x) ∉ K.rimWitness a x y ∧
+          K.marker (Sum.inl y) ∉ K.rimWitness a x y ∧ ∀ u ∈ K.rimWitness a x y, ∃ i ∈ K.O, u ∈ K.part i
+'Price58.R6.LeafKit.rimLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.map_rim {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) {U : Type} [DecidableEq U] (G : Price58.Graph U)
+  (f : M ↪ U) (g : T ↪ U) (dis : ∀ (u : T) (x : M), g u ≠ f x) (back : ∀ (u v : T), G.adj (g u) (g v) → K.H.adj u v)
+  (contact : ∀ (u : T) (x : M), G.adj (g u) (f x) → u = K.marker (Sum.inl x)) (a : Fin 3) (x y : M)
+  (r : Price58.Walk.rim Q a x y) :
+  have B := Finset.map g (K.rimWitness a x y);
+  (B ∪ {f x, f y}).card = K.c ∧
+    G.Free B ∧
+      (∀ u ∈ B, ¬G.adj u (f x) ∧ ¬G.adj u (f y)) ∧
+        g (K.marker (Sum.inr a)) ∉ B ∧ ∀ u ∈ B, ∃ i ∈ K.O, u ∈ Finset.map g (K.part i)
+'Price58.R6.LeafKit.map_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LeafKit.map_triangle {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) {U : Type} [DecidableEq U] (G : Price58.Graph U)
+  (f : M ↪ U) (g : T ↪ U) (dis : ∀ (u : T) (x : M), g u ≠ f x) (back : ∀ (u v : T), G.adj (g u) (g v) → K.H.adj u v)
+  (contact : ∀ (u : T) (x : M), G.adj (g u) (f x) → u = K.marker (Sum.inl x)) (x y z : M) (xy : Q.oldPart.adj x y)
+  (xz : Q.oldPart.adj x z) (yz : Q.oldPart.adj y z) :
+  have B := Finset.map g (K.D {Sum.inl x, Sum.inl y, Sum.inl z});
+  (B ∪ {f x, f y, f z}).card = K.c + 1 ∧ ∀ u ∈ B, ∀ v ∈ B ∪ {f x, f y, f z}, ¬G.adj u v
+'Price58.R6.LeafKit.map_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.index {M : Type} [DecidableEq M] {Q : Price58.Graph (M ⊕ Fin 3)} {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : Price58.R6.Leaves.IsTri Q A) : Fin (n + 1)
+'Price58.R6.Leaves.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.index_spec {M : Type} [DecidableEq M] {Q : Price58.Graph (M ⊕ Fin 3)} {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : Price58.R6.Leaves.IsTri Q A) (j : Fin (n + 1)) :
+  d.A j = A ↔ j = Price58.R6.Leaves.index d h
+'Price58.R6.Leaves.index_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Leaves.precise {M : Type} [Fintype M] [DecidableEq M] {Q : Price58.Graph (M ⊕ Fin 3)} {n : ℕ}
+  (d : Price58.R6.Leaves.Listing Q n) {A : Finset (M ⊕ Fin 3)} (h : Price58.R6.Leaves.IsTri Q A) :
+  have j := Price58.R6.Leaves.index d h;
+  have B := Price58.R6.Leaves.witness d.A j;
+  have K := Price58.R6.leavesOfListing d;
+  K.H.Free B ∧
+    B.card = Fintype.card (M ⊕ Fin 3) + (Price58.R6.Leaves.triangles Q).card - 3 ∧
+      (∀ (x : M ⊕ Fin 3), K.marker x ∈ B ↔ x ∉ A) ∧
+        (∀ (l : Fin (n + 1)), Price58.R6.Leaves.leaf (M ⊕ Fin 3) l ∈ B ↔ l = j) ∧
+          (∀ (i : Fin n), Sum.inr (Sum.inr (Sum.inl i)) ∈ B ↔ i.castSucc ≠ j) ∧
+            (∀ (i : Fin n), Sum.inr (Sum.inr (Sum.inr i)) ∈ B ↔ i.castSucc = j) ∧
+              ∀ x ∈ A, ∀ u ∈ B, ¬K.enlarged.adj (Sum.inr u) (Sum.inl x)
+'Price58.R6.Leaves.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+43 public theorems covered, 56 axiom reports checked
+replaying Leaves73
+replaying Audit73
+replaying Audit73 with --fresh
+kernel replay passed
