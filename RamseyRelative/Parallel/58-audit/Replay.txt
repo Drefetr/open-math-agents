@@ -1,0 +1,41 @@
+alpha, tops, avoiding 0, containing 0, single 4 39 27 12 12
+all masks, cheap, accepted, rejected 8192 1951 79 1872
+compatible pairs including repetitions, unordered and ordered 407 735
+small sets and exceptional sets 378 [[2, 6, 7], [3, 4, 9], [4, 9, 10], [6, 7, 11]]
+star transversal, degree 4
+supports A B P 2592 768 750
+edges 0 masks 73926 eligible 1
+edges 1 masks 393435 eligible 8
+edges 2 masks 1147615 eligible 27
+edges 3 masks 2778755 eligible 93
+edges 4 masks 5656455 eligible 206
+edges 5 masks 10491537 eligible 540
+edges 6 masks 17854970 eligible 1117
+edges 7 masks 28487345 eligible 2576
+eligible 4568 compatible unordered pairs 176525
+small sets 8731848 exceptional 9396 refinements 553122
+verified projection at seven edits and eight-edge star
+independence, A, B, P 8 2592 768 750
+eligible by price [(0, 1), (1, 8), (2, 27), (3, 93), (4, 206), (5, 540), (6, 1117), (7, 2576)]
+independent lists agree
+all unordered pairs with repetitions 10435596
+loss sets, nonautomatic 8731848 9396
+13 checked
+bipartite checked
+andrasfai0 checked
+andrasfai1 checked
+andrasfai2 checked
+cheap checked
+35 checked
+permuted checked
+13 literal exceptions [[2, 6, 7], [3, 4, 9], [4, 9, 10], [6, 7, 11]]
+direct 13 79 407 0 1
+direct bipartite 16 100 -3 -1
+direct andrasfai0 128 8256 -7 2
+direct andrasfai1 1600 298365 -7 1
+direct andrasfai2 6580 2633700 -8 -1
+external list 35 4568 176525 1
+external list cheap 335 3602 4
+external list permuted 4568 176525 1
+three corrupt lists, two corrupt reports, duplicate edge, four structural failures checked
+zero limit {'reason': 'TimeoutError', 'status': 'UNKNOWN'}
