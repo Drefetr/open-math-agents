@@ -2,6 +2,8 @@
 
 **Theorem.** In any finite simple $K_4$-free graph, an induced domain of ambient safe rank at most twelve with no good edge signing has **at most 59 vertices**. A checked triangle-free graph gives $M(12)\ge60$. Thus the unrestricted comparison holds through twelve, and an unsignable domain at this budget has order at most $M(12)-1$. The proof gives ceilings 36 and 48 at budgets ten and eleven as well.
 
+**Rank thirteen update.** The [continuation](Thirteen.md) extends the common rows through slack five and proves an absolute ceiling of **71** at thirteen. The checked 66-point graph leaves a full-order domain possible only at orders 66–71. The first unresolved failure order is 67.
+
 No edge optimization, first failure or inductive hypothesis is used for the ceilings. A first failure now has $C\ge13$. In such a failure two anticomplete unsignable shores require at least **16** other vertices. Four mutually anticomplete nontrivial marked components in a minimum-marked first failure require at least **58** distinct outside neighbours for every tuple of tops. Section 7 separates the latter strengthening from the small-rank proof.
 
 ## 1. Inputs and conventions
@@ -324,6 +326,6 @@ cp "$p/Deficit104.lean" "$out/"
 )
 ~~~
 
-**First open implication and hand-off.** Use absolute ceilings $(25,36,48,59)$ and deficits at least $(14,9,4,1)$ at budgets nine through twelve. Replace the fifteen-cut and four-piece equality analyses as in §7. The next comparison case is thirteen. At its first failing order $N=M(13)+1\ge65$, (10) forces every one-point return of loss $<N-59$ to hit every unsignable subgraph. In particular loss at most five already suffices. This does not force such a return missing one witness, nor a cut. To extend the common row proof to thirteen, address slack five in §2 and groups with ten edges, where a degree-five star can leave another degree-five vertex outside its closed neighbourhood. The present argument supplies no unrestricted comparison above twelve.
+**First open implication and hand-off.** Use absolute ceilings $(25,36,48,59)$ and deficits at least $(14,9,4,1)$ at budgets nine through twelve. Replace the fifteen-cut and four-piece equality analyses as in §7. The next comparison case is thirteen. At its first failing order $N=M(13)+1\ge67$, (10) forces every one-point return of loss $<N-59$ to hit every unsignable subgraph. In particular loss at most seven already suffices. This does not force such a return missing one witness, nor a cut. The [rank-thirteen extension](Thirteen.md) excludes ten-edge groups and counts the no-contact set against every assignment. Its last two sections give the updated open cases and checks. Unrestricted comparison above twelve remains open.
 
 **Provenance.** The isolated checkout uses the refreshed research/rr-94-synthesis commit 87c8681278f2e15bf684953322c1deff75651eba. At the source recheck it still matched the reference. The four historical inputs were read at the pins in §1. Direct Git transport failed TLS verification, so the GitHub connector supplied remote checks and publication. All additions are confined to RamseyRelative/Parallel/104-deficit/ on research/rr-104-deficit.
