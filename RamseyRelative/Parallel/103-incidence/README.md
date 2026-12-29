@@ -1,6 +1,6 @@
 # 103 · Triangle surplus pays for returns
 
-**At a least failing cap, a minimum-marked host in which every vertex has a marked neighbour must have $C\ge13$.** This part even allows weak edges. For the no-weak-edge case we give three uniform tests on the same host, including a lower bound on the size of a matching of expensive edges. We also exclude the four-double source. **The unrestricted comparison remains open.**
+**At a least failing cap, a minimum-marked host in which every vertex has a marked neighbour must have $C\ge13$.** This part even allows weak edges. For the no-weak-edge case we give uniform tests on the same host, including a lower bound on the size of a matching of expensive edges. We also exclude the four-double source. **The unrestricted comparison remains open.**
 
 ## Theorem and setting
 
@@ -29,6 +29,23 @@ Let $k_x=d_G(x)-f_x$ where $f_x$ is the largest independent subset size among it
    [Matching](Matching.md) proves these inequalities using the Tutte–Berge formula, link nonbipartiteness and cancellation of arrows between vertices of cost exactly $\Delta_2(C)/2$. For the full spanning marked graph take $s=n$, counting vertices once. In the second inequality doubles cost only one unit each on the scale $3s$. One must not sum matchings across components sharing vertices.
 3. **Tight sources.** For any nonempty family $U$ of marked edges meeting exactly $|U|$ triangles, each source block for any perfect matching of its incidence matrix has at least **five** ambient doubles. With $a$ sources, $a_0$ without a central decagon and $b$ sinks, $D(U)\ge5a+a_0$ by the six-double refinement of 82. If closed, also $D(U)\ge12b$ by 82. Use the maximum. [Wheel](Wheel.md) excludes four even in the central pentagonal case by lifting cycles with their port distances, before any cost restrictions. [Returns §2](Returns.md) independently forces an expensive edge on any such wheel in a source with at most nine doubles.
 
+## Follow-up · A simultaneous return at zero doubles
+
+**Three disjoint expensive edges can be chosen in one neighbourhood** when $D_A=0$. Thus all six endpoints are safe together. This is an existence statement, separate from the size bound for an arbitrary maximum matching.
+
+For a marked pair $uv$ let $X_{uv}$ delete its two ends, all common tips, all bare contacts and a minimum cover of each remaining endpoint link. Write $\lambda_{uv}=|X_{uv}|$, the loss for returning both roots to every ambient-safe subset off that deletion. This can exceed the minimum intrinsic loss. It is distinct from $k_u+k_v$.
+
+Choose any two or all three of the edges above. A crossing edge joins roots in different pairs. Call it active if some tip survives the union of the chosen rows. Let $E$ be the sum of $m_e-3$ on **active crossings only**, recomputed for this choice. Then either inequality
+$$
+ \lambda_1+\lambda_2+E\le19,\qquad
+ \lambda_1+\lambda_2+\lambda_3+E\le31
+$$
+gives comparison for the corresponding choice. Each active crossing forces two repeated endpoint deletions. Together with the common neighbour this pays for all its tips up to multiplicity three. [Pairs §§1–3](Pairs.md) proves the tests and gives the correction for individual intrinsic deletions.
+
+* If all three losses are nine, re-pairing with the untouched third edge forces some crossing active in a two-pair test to have **loss at least eleven**. It is expensive or has two cost-four endpoints and at least six tips. See [Pairs §6](Pairs.md).
+* In any matching at most **five** pairs have loss nine, and at most **three** in one neighbourhood. Thus a maximum expensive matching has at least $\lceil6s/(2C+11)\rceil-5$ edges of loss at least ten. [Pairs §4](Pairs.md) limits losses at most ten to 24 pairs, or 15 if any nine occurs.
+* The local surcharge is sharp. [Pairs §5](Pairs.md) gives two pairs of loss nine with four costs of five and one crossing of multiplicity five. They need nineteen deletions even intrinsically. Every edge has at least three tips, the triangle component spans, and every link is connected and nonbipartite. The example does not impose minimum marks or the order of a first failure.
+
 ## Why the incidence hypotheses apply
 
 A partial signing labels marked edges $+, -, 0$ and requires both nonzero signs in each touched triangle. Erasing the positive edges makes every negative edge bare, preserves old bare edges and pays for every lost triangle inside that triple. A nonempty such signing contradicts minimum marks. Thus every triangle-by-edge matrix with positive incidence entries has full column rank, since signs of a nonzero kernel vector would split all touched rows. This also explains link nonbipartiteness and unsignability. No induced remainder is assumed optimal.
@@ -41,6 +58,6 @@ For the source argument, equality gives a square matrix. All perfect matchings h
 
 At $C\ge13$ the inequalities allow large $k_x$ and a large expensive matching. We have no proof that some star, joint hit or other deletion then costs at most its actual gap. The four-cycle result charges a surviving defect. It does not assert that the two tips alone hit all records. At twelve a hypothetical minimum-marked failure must have a vertex incident only to bare edges or isolated. The proof of the order bound uses the marked-neighbour hypothesis on all vertices.
 
-For 111, retain the matching and the actual witnesses from Returns §2. On a disjoint subfamily choose tips and covers together, and test the savings from repeated contacts and disappearing last witnesses on one induced remainder. Check cross edges when uniting stars. A useful next target is to bound the overlap term in (1) from below on those same labels or to force a violation of 94 §5 on the resulting remainder. No simultaneous signing deletion, separator or extra unit of Ramsey gain is available.
+For 111, use the three edges in one link from [Pairs](Pairs.md). At two losses of nine a single active crossing must have at least five tips. When exactly five, the two rows meet only in the hub and the two crossing endpoints, and all four other tips must be unpaid. Try to force a saving there from minimum marks, or use the third pair to rule out the price-eleven crossing in §6. For larger rows the first missing step is to bound the actual common deletion below the payment threshold, allowing supports of link edges to disappear after the union. The model in §5 explains why thickness and the two individual prices alone cannot do this.
 
 [Checks and sources](Checks.md) separates paper proofs, finite controls and the Lean result and records the pinned inputs.

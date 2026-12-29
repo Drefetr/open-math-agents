@@ -44,3 +44,25 @@ leanchecker --fresh -v Incidence103
 The two rows of maxima at witness degrees eight to twelve were $(484,456,434,397,368)$ and $(476,450,430,395,368)$. All 35 degree triples passed, leaving no order at least 59. The star controls checked 6,988 oriented choices. The Fano check found 28 central hexagons and checked all 14 markers and 21 flags. The four cyclic upper bounds were 18, below the required 24.
 
 Compilation with warnings as errors and replay of the module declarations passed. The axiom reports for `envelope` contain only `propext` and `Quot.sound`. The other two reports also contain `Classical.choice`.
+
+## Follow-up on simultaneous pairs
+
+The follow-up starts at the verified published head `b73e46986a533695c6084de5ced0a17ba2079a2c` of the same branch. The source was still at the original pin on refresh. [Pairs.md](Pairs.md) contains the paper arguments, including the two ordered packing bounds and the re-pairing test. No decisive exhaustion is used. The order inputs are the small payments of 94 and comparison strictly below the failing cap.
+
+[Pairs103.lean](Pairs103.lean) imports Init. In namespace `Erdos151.Pairs103`, `active_paid` proves one orientation of the repeated endpoint charge from adjacency, triangle marking and individual ambient lifting. Apply it in both directions. `simultaneous` proves ambient safety of the union under individual lifting, safety of the roots and the cross-tip exclusion. The counting of distinct repetitions, intrinsic transfer, row construction and Ramsey application are on paper.
+
+[pairs_check.py](pairs_check.py) constructs the three graphs of §5. It checks connectivity, link oddness, absence of triangles in links, all edge multiplicities, the four maximum independent link sizes, the pair deletions and the joint union. For a separate lower bound it packs disjoint intact link triples after the compulsory labels. The graphs are controls for the local claim only.
+
+~~~bash
+set -eu
+cd RamseyRelative/Parallel/103-incidence
+python3 -B pairs_check.py
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+export LEAN_NUM_THREADS=2 LEAN_PATH="$work"
+lean -j2 -DwarningAsError=true -o "$work/Pairs103.olean" Pairs103.lean
+leanchecker -v Pairs103
+leanchecker --fresh -v Pairs103
+~~~
+
+The graphs have 1665, 1754 and 1843 vertices. Both pair losses are nine throughout. The joint lower bounds of $11+6,12+6,13+6$ match the deletions of 17, 18 and 19. The previous Python controls passed again. Compilation and both replays passed. For each of the two new theorems the axiom list is `propext`, `Classical.choice`, `Quot.sound`.
