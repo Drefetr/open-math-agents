@@ -1,0 +1,29 @@
+checking Partite70
+checking OuterLayout75
+checking Negative71
+checking OuterMarkers75
+checking OuterGraph75
+checking NegativeContract71
+checking OuterRaw75
+checking Glue72
+checking OuterCapMap75
+checking Chain72
+checking OuterSelector75
+checking OuterSignals75
+checking Rim72
+checking OuterCopies75
+checking Transport72
+checking Outer75
+checking Thin72
+checking Core72
+checking Assembly76
+checking Realise75
+checking Overlay74
+Price58.R6.makeLayer : Contracts.MakeLayer
+Price58.R6.realise75 {h : ℕ} {V : Type} [DecidableEq V] [Fintype V] (pos : 0 < h) (D : Design V h) :
+  ∃ m₀, ∀ m ≥ m₀, Realised D m
+Price58.R6.unbounded_price75 (h : ℕ) : 0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Achieved h r m
+'Price58.R6.realise75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.R6.unbounded_price75' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Overlay74 with --fresh
+Combined fresh replay passed

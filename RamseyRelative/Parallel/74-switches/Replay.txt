@@ -1,0 +1,352 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HostPrice d387151802181d2f64e2ba4bb207ea3619ef379e
+Leaves73 4eb1c3ea72ed252de9eacb50c685e9b35690e78e
+R6Contracts 44291322ce6f39f10d31a222cea50eaa291fb119
+8b701fb179241917a306996104f9dd210346bc787c5811adebb064e86455b64e  Leaves73.lean
+79ecbd88b7026d2a0af659a411289604002993d0a951f1b25d21d3871b1f2254  R6Contracts.lean
+fb5d9d9709ab6b61dc6b918ee43d278bc7e24b7edbb91ed56e70eb20b1d2c0f3  Audit74.lean
+62d10bff424c0eca9215015ba6fb689d2bf4a87b655ffb57f61662fecb032fc7  LayerKit74.lean
+4c3459b8c79a8e3ea59bea5cac6681d71bb76bcbdc69b4ff9afd9bf185c5695e  SwitchBare74.lean
+4aaa77d5eaefed4ac569ce67ba68e4dc9514a9c40448c0b4d3176b729b12b825  SwitchBase74.lean
+1731d1b582dc69a1ec9c352079e9327bbe58cb850ed3ba135f23ced1ca39db23  SwitchCap74.lean
+f72d95bf79c566acb8f207c840adb41334f216e351b5ea94264ba69f9d2e84a7  SwitchContract74.lean
+3b4c7c8dfb70fa6f6a4605e185042db625c3df9cc7f94717ee4a0f398a44427b  SwitchCovers74.lean
+4562aa2e191e7b89d9ed9e21ab70fc5f5f761b767cd2b0c12b201e63d0f823ed  SwitchInput74.lean
+74bb7ffa6b0c04678faad34bbd353136d7221c8fe12a4665b340ff0f9b3d3026  SwitchMap74.lean
+f674a9e6af332b54bb88649538b92fd7cf3e9997562029718fba00cd55f49ed5  SwitchSelector74.lean
+163d031a00d1817f683cd2c1844351bbf5f514c54721135f8168956d82dbd911  Switches74.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Leaves73
+checking R6Contracts
+checking SwitchInput74
+checking SwitchBase74
+checking SwitchBare74
+checking SwitchCap74
+checking SwitchCovers74
+checking SwitchSelector74
+checking SwitchMap74
+checking LayerKit74
+checking SwitchContract74
+checking Switches74
+checking Audit74
+Price58.R6.Switches.Input.ofLeaves {M : Type} [Fintype M] [DecidableEq M] {T : Type} [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) : Price58.R6.Switches.Input Q T
+'Price58.R6.Switches.Input.ofLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.Input.ofContract {T : Type} [Fintype T] [DecidableEq T] {h : ℕ} (C : Price58.R6.Contracts.CoreKit h)
+  (K : Price58.R6.Contracts.LeafKit C T) : Price58.R6.Switches.Input C.Q T
+'Price58.R6.Switches.Input.ofContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.Input.markers {M : Type} [Fintype M] [DecidableEq M] {T : Type} [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (x y : M ⊕ Fin 3) :
+  ¬K.H.adj (K.marker x) (K.marker y)
+'Price58.R6.Switches.Input.markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.Input.grouped {M : Type} [Fintype M] [DecidableEq M] {T : Type} [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (i : ℕ) (a : Fin 3)
+  (h : K.marker (Sum.inr a) ∈ K.part i) : i = K.last
+'Price58.R6.Switches.Input.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.Input.parts {M : Type} [Fintype M] [DecidableEq M] {T : Type} [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) : K.O.biUnion K.part = Finset.univ
+'Price58.R6.Switches.Input.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.pick {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (P : Finset ℕ) : Finset T
+'Price58.R6.Switches.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.pick_sub {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (P : Finset ℕ) :
+  Price58.R6.Switches.pick K P ⊆ P.biUnion K.part
+'Price58.R6.Switches.pick_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.pick_free {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (P : Finset ℕ) :
+  K.H.Free (Price58.R6.Switches.pick K P)
+'Price58.R6.Switches.pick_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.pick_max {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (P : Finset ℕ) (A : Finset T)
+  (sub : A ⊆ P.biUnion K.part) (free : K.H.Free A) : A.card ≤ (Price58.R6.Switches.pick K P).card
+'Price58.R6.Switches.pick_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.fiber_size {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Price58.R6.Switches.b K * (↑p).card + (Price58.R6.Switches.pick K ↑p).card +
+      (Fintype.card (M ⊕ Fin 3) + Price58.R6.Switches.surplus K p) =
+    Price58.R6.Switches.c K
+'Price58.R6.Switches.fiber_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.valid {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Price58.R6.Switches.first K p ∈ K.O
+'Price58.R6.Switches.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.omitted {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Price58.R6.Switches.first K p ∉ ↑p
+'Price58.R6.Switches.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.last_only {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K)
+  (h : Price58.R6.Switches.first K p = K.last) (i : ℕ) (hi : i ∈ K.O) (ne : i ≠ K.last) : i ∈ ↑p
+'Price58.R6.Switches.last_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.l_large {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) :
+  Fintype.card (M ⊕ Fin 3) + Fintype.card T + Fintype.card (Price58.R6.Switches.Extra K) +
+      Fintype.card (Price58.R6.Switches.Z K) ≤
+    Price58.R6.Switches.l K
+'Price58.R6.Switches.l_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.graph {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) : Price58.Graph (Price58.R6.Switches.Y K)
+'Price58.R6.Switches.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mem_group {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (i : ℕ) (y : Price58.R6.Switches.Y K) :
+  y ∈ Price58.R6.Switches.group K i ↔ Price58.R6.Switches.inGroup K i y
+'Price58.R6.Switches.mem_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mem_zero {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (i : ℕ) (y : Price58.R6.Switches.Y K) :
+  y ∈ Price58.R6.Switches.zero K i ↔ Price58.R6.Switches.onShore K i false y
+'Price58.R6.Switches.mem_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mem_one {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (i : ℕ) (y : Price58.R6.Switches.Y K) :
+  y ∈ Price58.R6.Switches.one K i ↔ Price58.R6.Switches.onShore K i true y
+'Price58.R6.Switches.mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.tf {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) : (Price58.R6.Switches.graph K).TriangleFree
+'Price58.R6.Switches.tf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.unique {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (y : Price58.R6.Switches.Y K) (x v : M ⊕ Fin 3)
+  (hx : Price58.R6.Switches.contact K y x) (hv : Price58.R6.Switches.contact K y v) : x = v
+'Price58.R6.Switches.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.fibres {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (u v : Price58.R6.Switches.Y K) (x : M ⊕ Fin 3)
+  (hu : Price58.R6.Switches.contact K u x) (hv : Price58.R6.Switches.contact K v x) :
+  ¬(Price58.R6.Switches.graph K).adj u v
+'Price58.R6.Switches.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.cap {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (S : Finset (M ⊕ Fin 3))
+  (B : Finset (Price58.R6.Switches.Y K)) (miss : Price58.R6.Leaves.Misses Q S)
+  (free : (Price58.R6.Switches.graph K).Free B) (apart : ∀ x ∈ S, ∀ y ∈ B, ¬Price58.R6.Switches.contact K y x) :
+  S.card + B.card ≤ Price58.R6.Switches.k K
+'Price58.R6.Switches.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.strict_dominance {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (a : Fin 3) (x : M) :
+  {u | Price58.R6.Switches.contact K u (Sum.inl x)}.card + 4 * (Fintype.card (M ⊕ Fin 3) - 1) <
+    {u | Price58.R6.Switches.contact K u (Sum.inr a)}.card
+'Price58.R6.Switches.strict_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.dominance {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (a : Fin 3) (x : M) :
+  {u | Price58.R6.Switches.contact K u (Sum.inl x)}.card ≤ {u | Price58.R6.Switches.contact K u (Sum.inr a)}.card
+'Price58.R6.Switches.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.points_size {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  (Price58.R6.Switches.points K p).card =
+    Price58.R6.Switches.c K - Price58.R6.Switches.b K * (↑p).card - (Price58.R6.Switches.pick K ↑p).card
+'Price58.R6.Switches.points_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mem_points {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K)
+  (z : Price58.R6.Switches.Z K) : Sum.inr (Sum.inr (Sum.inl z)) ∈ Price58.R6.Switches.points K p ↔ z.fst = p
+'Price58.R6.Switches.mem_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.of_points {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K)
+  (u : Price58.R6.Switches.Y K) (hu : u ∈ Price58.R6.Switches.points K p) :
+  ∃ z, z.fst = p ∧ u = Sum.inr (Sum.inr (Sum.inl z))
+'Price58.R6.Switches.of_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Finset (Price58.R6.Switches.Y K)
+'Price58.R6.Switches.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.points_subset {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Price58.R6.Switches.points K p ⊆ Price58.R6.Switches.proper K p
+'Price58.R6.Switches.points_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper_size {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  (Price58.R6.Switches.proper K p).card = Price58.R6.Switches.k K
+'Price58.R6.Switches.proper_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper_avoids {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Disjoint (Price58.R6.Switches.proper K p) (Price58.R6.Switches.group K (Price58.R6.Switches.first K p))
+'Price58.R6.Switches.proper_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper_shape {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K)
+  (x : Price58.R6.Switches.Y K) (hx : x ∈ Price58.R6.Switches.proper K p) :
+  x ∈ Price58.R6.Switches.points K p ∨
+    ∃ i ∈ K.O,
+      i ∈ ↑p ∧ (x ∈ Price58.R6.Switches.group K i ∨ x ∈ Price58.R6.Switches.one K i) ∨
+        i ∉ ↑p ∧ x ∈ Price58.R6.Switches.zero K i
+'Price58.R6.Switches.proper_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper_core {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K)
+  (u : Price58.R6.Switches.Y K) (hu : u ∈ Price58.R6.Switches.proper K p) (v : M ⊕ Fin 3)
+  (e : Price58.R6.Switches.contact K u v) :
+  u = Sum.inl (K.marker v) ∨ u ∈ Price58.R6.Switches.points K p ∧ Price58.R6.Switches.assign K u = v
+'Price58.R6.Switches.proper_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.proper_free {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  (Price58.R6.Switches.graph K).Free (Price58.R6.Switches.proper K p)
+'Price58.R6.Switches.proper_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.full {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) : Finset (Price58.R6.Switches.Y K)
+'Price58.R6.Switches.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.full_size {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) :
+  (Price58.R6.Switches.full K).card = Price58.R6.Switches.k K
+'Price58.R6.Switches.full_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.full_free {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) :
+  (Price58.R6.Switches.graph K).Free (Price58.R6.Switches.full K)
+'Price58.R6.Switches.full_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.full_touch {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (x : M ⊕ Fin 3) :
+  ∃ z ∈ Price58.R6.Switches.full K, Price58.R6.Switches.contact K z x
+'Price58.R6.Switches.full_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.covers {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (y : Price58.R6.Switches.Y K) :
+  ∃ B,
+    y ∈ B ∧
+      B.card = Price58.R6.Switches.k K ∧
+        (Price58.R6.Switches.graph K).Free B ∧ ∀ (x : M ⊕ Fin 3), ∃ z ∈ B, Price58.R6.Switches.contact K z x
+'Price58.R6.Switches.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.full_witness {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (A : Finset (M ⊕ Fin 3))
+  (hA : Price58.R6.Leaves.IsTri Q A) :
+  ∃ B,
+    B.card + 2 = Price58.R6.Switches.k K ∧
+      (Price58.R6.Switches.graph K).Free B ∧
+        (∀ x ∈ A, ∀ z ∈ B, ¬Price58.R6.Switches.contact K z x) ∧
+          ∀ z ∈ B, ∃ i ∈ K.O, z ∈ Price58.R6.Switches.group K i ∪ Price58.R6.Switches.one K i
+'Price58.R6.Switches.full_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.pattern {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (p : Price58.R6.Switches.Pat K) :
+  Price58.ProperPattern (Price58.R6.Switches.old K) (Finset.univ.disjSum ∅) (Price58.R6.Switches.liftSet K Finset.univ)
+    (Price58.R6.Switches.k K) K.O (↑p) K.last (fun i => Price58.R6.Switches.liftSet K (Price58.R6.Switches.zero K i))
+    (fun i => Price58.R6.Switches.liftSet K (Price58.R6.Switches.one K i))
+    (fun i => Price58.R6.Switches.liftSet K (Price58.R6.Switches.group K i)) (Price58.R6.Switches.mark K)
+'Price58.R6.Switches.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.selector {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) :
+  Price58.SelectorData (Price58.R6.Switches.old K) (Finset.univ.disjSum ∅) (Price58.R6.Switches.liftSet K Finset.univ)
+    (Price58.R6.Switches.localLink K) (Price58.R6.Switches.k K) (Price58.R6.Switches.localRim K)
+'Price58.R6.Switches.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.triangle {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) (x y z : M) (xy : Q.oldPart.adj x y)
+  (xz : Q.oldPart.adj x z) (yz : Q.oldPart.adj y z) :
+  ∃ B ⊆ Price58.R6.Switches.liftSet K Finset.univ,
+    (B ∪ {Sum.inl x, Sum.inl y, Sum.inl z}).card = Price58.R6.Switches.k K + 1 ∧
+      ∀ u ∈ B, ∀ v ∈ B ∪ {Sum.inl x, Sum.inl y, Sum.inl z}, ¬(Price58.R6.Switches.old K).adj u v
+'Price58.R6.Switches.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mapSelector {M Y U : Type} [Fintype M] [Fintype Y] [DecidableEq M] [DecidableEq Y] [DecidableEq U]
+  {H : Price58.Graph (M ⊕ Y)} {k : ℕ} {l : M ⊕ Y → M ⊕ Y → Prop} {r : Fin 3 → M ⊕ Y → M ⊕ Y → Prop}
+  (s : Price58.SelectorData H (Finset.univ.disjSum ∅) (∅.disjSum Finset.univ) l k r) (G : Price58.Graph U) (f : M ↪ U)
+  (g : Y ↪ U) (dis : ∀ (u : Y) (x : M), g u ≠ f x)
+  (inside : ∀ (u v : Y), H.adj (Sum.inr u) (Sum.inr v) ↔ G.adj (g u) (g v))
+  (cross : ∀ (u : Y) (x : M), H.adj (Sum.inr u) (Sum.inl x) ↔ G.adj (g u) (f x)) (link : U → U → Prop)
+  (rim : Fin 3 → U → U → Prop) (links : ∀ (x y : M), l (Sum.inl x) (Sum.inl y) → link (f x) (f y))
+  (reflect : ∀ (a : Fin 3) (u v : U), rim a u v → ∃ x y, f x = u ∧ f y = v ∧ r a (Sum.inl x) (Sum.inl y)) :
+  Price58.SelectorData G (Finset.map f Finset.univ) (Finset.map g Finset.univ) link k rim
+'Price58.R6.Switches.mapSelector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.mapTriangle {M Y U : Type} [Fintype Y] [DecidableEq M] [DecidableEq Y] [DecidableEq U]
+  {H : Price58.Graph (M ⊕ Y)} {k : ℕ} {Q : Price58.Graph (M ⊕ Fin 3)}
+  (tri :
+    ∀ (x y z : M),
+      Q.oldPart.adj x y →
+        Q.oldPart.adj x z →
+          Q.oldPart.adj y z →
+            ∃ B ⊆ ∅.disjSum Finset.univ,
+              (B ∪ {Sum.inl x, Sum.inl y, Sum.inl z}).card = k + 1 ∧
+                ∀ u ∈ B, ∀ v ∈ B ∪ {Sum.inl x, Sum.inl y, Sum.inl z}, ¬H.adj u v)
+  (G : Price58.Graph U) (f : M ↪ U) (g : Y ↪ U) (dis : ∀ (u : Y) (x : M), g u ≠ f x)
+  (inside : ∀ (u v : Y), H.adj (Sum.inr u) (Sum.inr v) ↔ G.adj (g u) (g v))
+  (cross : ∀ (u : Y) (x : M), H.adj (Sum.inr u) (Sum.inl x) ↔ G.adj (g u) (f x)) (x y z : M) (xy : Q.oldPart.adj x y)
+  (xz : Q.oldPart.adj x z) (yz : Q.oldPart.adj y z) :
+  ∃ B ⊆ Finset.map g Finset.univ, (B ∪ {f x, f y, f z}).card = k + 1 ∧ ∀ u ∈ B, ∀ v ∈ B ∪ {f x, f y, f z}, ¬G.adj u v
+'Price58.R6.Switches.mapTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.enlarged {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) : Price58.Graph ((M ⊕ Fin 3) ⊕ Y)
+'Price58.R6.LayerKit.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.induced {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) (x y : M ⊕ Fin 3) :
+  L.enlarged.adj (Sum.inl x) (Sum.inl y) ↔ Q.adj x y
+'Price58.R6.LayerKit.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.bare {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) (u : Y) (v : (M ⊕ Fin 3) ⊕ Y)
+  (e : L.enlarged.adj (Sum.inr u) v) : Price58.Walk.Bare L.enlarged (Sum.inr u) v
+'Price58.R6.LayerKit.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.embedded_cap {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) {U : Type} (G : Price58.Graph U) (f : M ⊕ Fin 3 ↪ U)
+  (g : Y ↪ U) (core : ∀ (x y : M ⊕ Fin 3), Q.adj x y → G.adj (f x) (f y))
+  (inside : ∀ (u v : Y), L.H.adj u v → Price58.Walk.Bare G (g u) (g v))
+  (cross : ∀ (u : Y) (x : M ⊕ Fin 3), L.contact u x → Price58.Walk.Bare G (g u) (f x)) {s : Finset U}
+  (hs : Price58.Walk.Safe G s) (S : Finset (M ⊕ Fin 3)) (B : Finset Y) (ss : Finset.map f S ⊆ s)
+  (sb : Finset.map g B ⊆ s) : S.card + B.card ≤ L.k
+'Price58.R6.LayerKit.embedded_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.safe_cap {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) (s : Finset ((M ⊕ Fin 3) ⊕ Y))
+  (hs : Price58.Walk.Safe L.enlarged s) : s.card ≤ L.k
+'Price58.R6.LayerKit.safe_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.tight {M : Type} [Fintype M] [DecidableEq M] {Y : Type} [Fintype Y] [DecidableEq Y]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (L : Price58.R6.LayerKit Q Y) (y : Y) :
+  ∃ B, Sum.inr y ∈ B ∧ B ⊆ ∅.disjSum Finset.univ ∧ B.card = L.k ∧ L.enlarged.Free B ∧ Price58.Walk.Safe L.enlarged B
+'Price58.R6.LayerKit.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.LayerKit.toContract {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) {Y : Type} [Fintype Y] [DecidableEq Y]
+  (L : Price58.R6.LayerKit C.Q Y) : Price58.R6.Contracts.LayerKit C
+'Price58.R6.LayerKit.toContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Switches.build {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.Switches.Input Q T) : Price58.R6.LayerKit Q (Price58.R6.Switches.Y K)
+'Price58.R6.Switches.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.layerKit {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T] {Q : Price58.Graph (M ⊕ Fin 3)}
+  (K : Price58.R6.LeafKit Q T) : Price58.R6.LayerKit Q (Price58.R6.Switches.Y (Price58.R6.Switches.Input.ofLeaves K))
+'Price58.R6.layerKit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.layer_parameters {M T : Type} [Fintype M] [DecidableEq M] [Fintype T] [DecidableEq T]
+  {Q : Price58.Graph (M ⊕ Fin 3)} (K : Price58.R6.LeafKit Q T) :
+  have D := Price58.R6.Switches.Input.ofLeaves K;
+  Fintype.card T + 12 * Fintype.card (M ⊕ Fin 3) + 10 < Price58.R6.Switches.b D ∧
+    Price58.R6.Switches.c D =
+        Price58.R6.Switches.b D * K.O.card + (Fintype.card (M ⊕ Fin 3) + (Price58.R6.Leaves.triangles Q).card - 1) ∧
+      (Price58.R6.layerKit K).k = Price58.R6.Switches.c D + K.O.card * Price58.R6.Switches.l D
+'Price58.R6.layer_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.hasLayerKit {M : Type} [Fintype M] [DecidableEq M] (Q : Price58.Graph (M ⊕ Fin 3))
+  (tri : ∃ x y z, Q.adj x y ∧ Q.adj x z ∧ Q.adj y z) : ∃ Y x x_1, Nonempty (Price58.R6.LayerKit Q Y)
+'Price58.R6.hasLayerKit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.makeLayer : Price58.R6.Contracts.MakeLayer
+'Price58.R6.makeLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.layerForCore {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) : Nonempty (Price58.R6.Contracts.LayerKit C)
+'Price58.R6.layerForCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+45 public theorems covered, 58 axiom reports checked
+replaying SwitchInput74
+replaying SwitchBase74
+replaying SwitchBare74
+replaying SwitchCap74
+replaying SwitchCovers74
+replaying SwitchSelector74
+replaying SwitchMap74
+replaying LayerKit74
+replaying SwitchContract74
+replaying Switches74
+replaying Audit74
+replaying Audit74 with --fresh
+kernel replay passed
