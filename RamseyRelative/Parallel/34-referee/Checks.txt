@@ -1,0 +1,50 @@
+python3 -B matching.py
+prescribed n f d r 1200 490 54 667 penalties per class [204]
+vertices bare sign0 sign1 triangles 17960 14482 5624 5576 6844
+core 0 candidates 7424 safe by (size,bans) {(31, 1): 8, (31, 2): 56, (32, 2): 2}
+core 1 candidates 7424 safe by (size,bans) {(31, 1): 8, (31, 2): 56, (32, 2): 2}
+8 orders verified on prescribed supports, pairs per matching 668
+single-sign special link rows, conditional high traces checked 8
+base uw vt xt xu xw xz yu yv yw zt zu zw xuw xzt xzu xzw yuw zuw xzuw
+xy xy xyu xyw xyuw
+yz yz yzu yzw yzuw
+xv xv xvt
+zv zv zvt
+yt yt yvt
+uv uv yuv
+vw vw yvw
+wt wt xwt zwt xzwt
+tu ut xut zut xzut
+python3 -B debt.py
+one violation, edge indices 0..9 [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+first witnesses 001010101 011010101 010010101 010110101 010100101 100101010 100100010 100100110 100100100 100100101
+blocks, combined graphs, independent site selections 2 12 6924
+blocks, combined graphs, independent site selections 3 432 5007952
+blocks, combined graphs, independent site selections 4 9 2006704
+singleton / all-label menu checks 38416
+python3 -B host.py
+one violation, edge indices 0..9 [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+first witnesses 001010101 011010101 010010101 010110101 010100101 100101010 100100010 100100110 100100100 100100101
+sender-free blocks, menus, order, C, triangles 2 [1] 1934 682 464
+side, arcs, lower witnesses, greatest excess 0 [] 8 1
+side, arcs, lower witnesses, greatest excess 0 [(1, 0)] 6 1
+side, arcs, lower witnesses, greatest excess 1 [] 8 1
+side, arcs, lower witnesses, greatest excess 1 [(1, 0)] 6 1
+sender-free blocks, menus, order, C, triangles 2 [3] 1934 682 464
+side, arcs, lower witnesses, greatest excess 0 [] 8 1
+side, arcs, lower witnesses, greatest excess 0 [(1, 0)] 6 0
+side, arcs, lower witnesses, greatest excess 1 [] 8 1
+side, arcs, lower witnesses, greatest excess 1 [(1, 0)] 6 0
+sender-free blocks, menus, order, C, triangles 3 [1, 2] 2376 848 860
+side, arcs, lower witnesses, greatest excess 0 [] 32 2
+side, arcs, lower witnesses, greatest excess 0 [(1, 0), (2, 0), (2, 1)] 16 1
+side, arcs, lower witnesses, greatest excess 1 [] 32 2
+side, arcs, lower witnesses, greatest excess 1 [(1, 0), (2, 0), (2, 1)] 16 1
+python3 -B rows.py
+['xy', 'yz', 'xv', 'zv', 'yt', 'uv', 'vw', 'wt', 'tu'] | xz xu xw xt yu yv yw zu zw zt uw vt | xzu xzw xzt xuw yuw zuw | xzuw
+['xy', 'yz', 'zv', 'yt', 'uv', 'vw', 'wt', 'tu'] | xz xu xv xw xt yu yv yw zu zw zt uw vt | xzu xzw xzt xuw xvt yuw zuw | xzuw
+['01', '02', '03', '14', '25', '36', '45', '46'] | 04 05 06 12 13 15 16 23 24 26 34 35 56 | 056 123 126 135 156 234
+shared neighbour n,b,tuples 5 4 1500
+sides n,b 3 3 {'one/class6': 96, 'one/erase': 24, 'one/in-E': 84, 'one/links': 792, 'overlap-off-neighbours': 240, 'private': 162, 'tuples': 1584, 'two/class6': 108, 'two/erase': 36, 'two/in-E': 96, 'two/links': 840}
+sides n,b 4 3 {'one/class6': 288, 'one/erase': 336, 'one/in-E': 192, 'one/links': 1344, 'overlap-off-neighbours': 1440, 'private': 2664, 'strict': 216, 'tuples': 12324, 'two/class6': 456, 'two/erase': 672, 'two/in-E': 336, 'two/links': 1896}
+two-link witness {'tuples': 1, 'strict': 1, 'two/links': 1}
