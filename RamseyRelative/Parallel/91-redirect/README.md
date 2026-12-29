@@ -6,7 +6,9 @@ $$
  p\ge10,\qquad M(2p+1)<2m+p+6. \tag{E}
 $$
 
-In every edge-minimal triangle-free extremizer at $p$ the maximum degree is at least eight. **On every edge incident to a vertex of degree at least eight there are at least four distinct choices of the entire critical anchor set.** Each such vertex $c$ belongs to at least $4d(c)$ distinct independent $p$-sets. There are also quadratic overlap requirements on the rows at each exposure (§§5–6).
+In every edge-minimal triangle-free extremizer at $p$ the maximum degree is at least eight. **On every edge incident to a vertex of degree at least eight there are at least five distinct choices of the entire critical anchor set.** Each such vertex $c$ belongs to at least $5d(c)$ distinct independent $p$-sets. There are also quadratic overlap requirements on the rows at each exposure (§§5–6).
+
+**[Four.md](Four.md) proves the fifth choice** by treating exactly four exterior tops. It also gives a nonextremal obstruction to the narrower transversal dichotomy. The proof through four choices is retained below.
 
 The construction giving this restriction works with two different graphs. Its exact matching test uses a single bijection for the whole table. There are three improvements over [65 §4](https://github.com/Drefetr/open-math-agents/blob/47b01e6018049cb6ee91ef9fcd12f11a4a6ed8eb/RamseyRelative/Parallel/65-six/README.md).
 
@@ -14,7 +16,7 @@ The construction giving this restriction works with two different graphs. Its ex
 * Either five-set can return both extra witnesses in one copy. In that case the traces of 1 and 4 may overlap arbitrarily.
 * A row can certify a rank drop by hitting every maximum of the exterior. Swapping a small such row with spare anchors lets three transversals do the work of four. This forces at least four choices of the anchor set at high degree.
 
-Sections 1–7 are paper arguments. Section 8 describes the finite and Lean checks separately.
+Sections 1–7 below give the initial paper arguments. [Four §6](Four.md#6-reproduction-and-proof-scope) gives the additional finite proof and Lean scope for the strengthened bound. Section 8 describes the finite and Lean checks separately.
 
 ## 1. Inputs and output
 
@@ -222,7 +224,7 @@ Indeed $r(r-1)\le(D_*+1)r-2D_*$ between the two endpoints of that interval, and 
 
 By [77, Bridge §1](../77-synthesis/Bridge.md) we may use $M(10)\ge45$ and the four-point step, giving $m\ge4p+5$ and $n\ge3p+4$. If all degrees were at most seven use seven as the upper bound in both places above. This gives $(p-1)(p-2)\le14p-100$, contrary to $4(p^2-17p+102)=(2p-17)^2+119>0$. Thus $D_*\ge8$.
 
-In an edge-minimal extremizer every incident edge at such a $c$ is critical. For each one, $s=d(c)-1\ge7$, so §5 supplies at least four different anchor sets under (E). They yield distinct maxima containing $c$ even across different mates $d$. A common maximum for two mates would let both replace $c$ together, since neighbours of $c$ are independent. This proves the opening assertion.
+In an edge-minimal extremizer every incident edge at such a $c$ is critical. For each one, $s=d(c)-1\ge7$, so §5 supplies at least four different anchor sets under (E). They yield distinct maxima containing $c$ even across different mates $d$. A common maximum for two mates would let both replace $c$ together, since neighbours of $c$ are independent. This gives four times the degree. Applying [the four-top exclusion](Four.md) on every one of the same edges gives the stated five times the degree.
 
 ## 7. Examples and hand-off to 94
 
@@ -241,7 +243,7 @@ The two overlapping row pairs on either side share an index. No permutation can 
 
 **Application to the host.** Only here assume the least-failing-cap setup of [77](../77-synthesis/README.md) and the six crossing constraints of 65 §1. In the residual case the two ambient ranks are $p+1$, $p\ge10$, the cap is $2p+1$, and the order is $2m+p+6=M(2p+1)+1$. Thus (E) holds. Any successful test on rank-$p$ extremizers pays the whole host by (1). The two inputs can be chosen afresh. No edges or traces are inherited by order comparison. No consecutive gap of five or additional edge optimization on the host enters this argument.
 
-**To 94.** At each high-degree vertex use (6) on every choice of exposed neighbour, then (7) on every four-cycle of the disjointness graph. Keep the full family of tops. On the first remaining size $k=4$ each pruned row in §5 intersects at most four others and the common intersection of the tops has size at most two by (5). A natural next test is whether the four top memberships admit either four disjoint transversals or the three in (5), starting at $s=7$. It remains unproved that some pair of exposures in every residual case passes a test. The balanced inequality in full and the unrestricted safe-set comparison remain open.
+**To 94.** At each high-degree vertex use (6) on every choice of exposed neighbour, then (7) on every four-cycle of the disjointness graph. Keep the full family of tops. [Four.md](Four.md) now excludes $k=4$ for $s\ge7$, so start at $k=5$ in that range. It remains unproved that some pair of exposures in every residual case passes a test. The balanced inequality in full and the unrestricted safe-set comparison remain open.
 
 ## 8. Verification and provenance
 
