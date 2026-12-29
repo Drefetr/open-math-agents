@@ -1,0 +1,107 @@
+edge proofs reproduced
+cycle5 proofs reproduced
+overlap proofs reproduced
+pair proofs reproduced
+pair2 proofs reproduced
+All replays matched
+Cross.txt matched
+eight host reconstructed
+pack host reconstructed
+two host reconstructed
+eligible fixed packings 32
+order columns empty zero one E1 E five repeat [price priceE at 2]
+edge
+n N C bare marked triangles marked-only-through-deleted 62 62 23 196 200 200 0
+ sign 0 ranks 4 104 1299 old C 26 connected False E [] overlap [[], []] mixed [(2, 4, 0), (3, 5, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 +++++++
+    0/0/1 +++++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++
+    0/1/1 +++++++
+ sign 1 ranks 6 167 2446 old C 34 connected False E [] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++
+    1/0/1 +++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++
+    1/1/1 +++++++
+ tests 86 yes/no/unknown 82 4 0
+cycle5
+n N C bare marked triangles marked-only-through-deleted 85 85 28 445 200 200 0
+ sign 0 ranks 120 3011 36577 old C 780 connected True E [] overlap [[], []] mixed [(2, 4, 0), (3, 5, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip --
+    0/0/0 ++++++-
+    0/0/1 ++++++-
+  shore 1 ind/bip --
+    0/1/0 ++++++-
+    0/1/1 ++++++-
+ sign 1 ranks 123 3273 44581 old C 792 connected True E [] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip --
+    1/0/0 ++++++-
+    1/0/1 ++++++-
+  shore 1 ind/bip --
+    1/1/0 ++++++-
+    1/1/1 ++++++-
+ tests 86 yes/no/unknown 70 16 0
+overlap
+n N C bare marked triangles marked-only-through-deleted 73 73 23 321 200 200 0
+ sign 0 ranks 4 126 2030 old C 54 connected False E [62] overlap [[30], [59]] mixed [(2, 4, 2), (3, 5, 2)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 +++++++
+    0/0/1 +++++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++
+    0/1/1 +++++++
+ sign 1 ranks 28 1760 33249 old C 184 connected False E [62] overlap [[30], [59]] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++
+    1/0/1 +++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++
+    1/1/1 +++++++
+ tests 86 yes/no/unknown 82 4 0
+pair
+n N C bare marked triangles marked-only-through-deleted 160 160 50 1377 254 230 0
+ sign 0 ranks 8 426 11310 old C 46 connected True E [60] overlap [[], []] mixed [(2, 4, 0), (3, 5, 2)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 +++++++
+    0/0/1 --+++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++
+    0/1/1 +++++++
+ sign 1 ranks 12 658 18314 old C 52 connected True E [60] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++
+    1/0/1 +++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++
+    1/1/1 +++++++
+ tests 86 yes/no/unknown 80 6 0
+pair2
+n N C bare marked triangles marked-only-through-deleted 164 164 52 1381 254 230 0
+ sign 0 ranks 32 1736 46952 old C 184 connected True E [60] overlap [[], []] mixed [(2, 4, 0), (3, 5, 8)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 +++++++
+    0/0/1 --+++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++
+    0/1/1 +++++++
+ sign 1 ranks 48 2680 75900 old C 208 connected True E [60] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++
+    1/0/1 +++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++
+    1/1/1 +++++++
+ tests 86 yes/no/unknown 80 6 0

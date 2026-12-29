@@ -1,0 +1,73 @@
+order columns empty zero one E1 E five repeat [price priceE at 2]
+eight
+n N C bare marked triangles marked-only-through-deleted 920 920 221 72380 200 200 0
+ sign 0 ranks 8 1880 219014 old C 130 connected True E [62, 65, 73, 76, 84, 87, 95, 98] overlap [[], []] mixed [(2, 4, 4), (3, 5, 4)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 --+-+++++
+    0/0/1 --+-+++++
+  shore 1 ind/bip -+
+    0/1/0 --+-+++++
+    0/1/1 --+-+++++
+  link 2 local V choices 76 nears 22 required E pair [62, 65] outside/packing minima 2/3
+  link 3 local V choices 76 nears 22 required E pair [73, 76] outside/packing minima 2/3
+  link 4 local V choices 76 nears 22 required E pair [84, 87] outside/packing minima 2/3
+  link 5 local V choices 76 nears 22 required E pair [95, 98] outside/packing minima 2/3
+ rejected T overflow
+ rejected T outside E
+ rejected uncovered trace
+ rejected leaf still has a hit
+ unknown remains ?
+ sign 1 ranks 12 2798 324356 old C 168 connected True E [62, 65, 73, 76, 84, 87, 95, 98] overlap [[], []] mixed [(2, 5, 10), (3, 4, 10)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 --+-+++++
+    1/0/1 --+-+++++
+  shore 1 ind/bip -+
+    1/1/0 --+-+++++
+    1/1/1 --+-+++++
+  link 2 local V choices 76 nears 22 required E pair [62, 65] outside/packing minima 2/3
+  link 3 local V choices 76 nears 22 required E pair [73, 76] outside/packing minima 2/3
+  link 4 local V choices 76 nears 22 required E pair [84, 87] outside/packing minima 2/3
+  link 5 local V choices 76 nears 22 required E pair [95, 98] outside/packing minima 2/3
+ tests 102 yes/no/unknown 74 28 0
+pack
+n N C bare marked triangles marked-only-through-deleted 160 160 50 1358 262 238 0
+ sign 0 ranks 4 209 5426 old C 18 connected True E [60] overlap [[], []] mixed [(2, 4, 0), (3, 5, 2)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 ++++++-
+    0/0/1 --+++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++
+    0/1/1 +++++++
+  two conflict tops, third-row distance 3, single/double trims passed 39/38
+ sign 1 ranks 8 430 11709 old C 46 connected True E [60] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++
+    1/0/1 +++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++
+    1/1/1 +++++++
+ tests 86 yes/no/unknown 79 7 0
+ rejected coverage 0/0/0/empty
+two
+n N C bare marked triangles marked-only-through-deleted 171 171 54 1406 254 230 0
+ sign 0 ranks 96 5400 151328 old C 268 connected True E [163, 166] overlap [[], []] mixed [(2, 4, 0), (3, 5, 8)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    0/0/0 +++++++++
+    0/0/1 --+-+++++
+  shore 1 ind/bip -+
+    0/1/0 +++++++++
+    0/1/1 +++++++++
+ sign 1 ranks 144 8328 243864 old C 298 connected True E [163, 166] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -+
+    1/0/0 +++++++++
+    1/0/1 +++++++++
+  shore 1 ind/bip -+
+    1/1/0 +++++++++
+    1/1/1 +++++++++
+ tests 102 yes/no/unknown 95 7 0
