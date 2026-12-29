@@ -1,0 +1,68 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking Audit58
+'Price58.ball_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.cube_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.cube_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.common_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Majority.exact_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.majority_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.cube_homes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.grouped_cube_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.unbounded_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Graph.repair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Graph.affordable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.DoubleFive.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.DoubleFive.minimal' depends on axioms: [propext]
+'Price58.Senders.centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.layer_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Grouped.common_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Grouped.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Outer.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.StarChoice.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.grouped_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.unbounded_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.unbounded_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Walk.Three.execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Walk.safe_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Walk.Host.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Walk.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.Walk.unbounded_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price58.cube_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+28 axiom reports checked
+replaying Audit58 with --fresh
+kernel replay passed
