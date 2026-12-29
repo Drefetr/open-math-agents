@@ -1,5 +1,7 @@
 # 46 · Referee report on the two-edit lower bound
 
+**Follow-up.** [The two-insertion question is false](Insertions.md). A new three-deletion host with the same full 31 pattern admits an unedited pair on both signs of every terminal signing. No number of insertions alone buys a third vertex. One erasure needs exactly two insertions, and two bare erasures suffice on their own. [Finite controls](InsertionChecks.md) check the outer argument. The original Walk family in §6 below still admits its two-insertion repair.
+
 **Verdict.** The lower bound and the two bare erasures in [Walk](../36-synthesis/Walk.md) stand. No Round 3 conclusion in scope needs withdrawal. The word *adaptive*, the agreement hypothesis for the divisibility shortcut, and the distinction between 31's two different constructions all matter.
 
 **Additional result.** In Walk with $d\ge2$, the price of the next vertex above $g$ is exactly two **even with insertions only**. The two insertions, a mixed pair, or the two erasures can be chosen uniformly over both signs of every terminal signing. Thus for $d=3,g=2$ all three edit types attain the lower bound while keeping the exhibited pair. This separates Walk from the additions-only obstruction in 31, Two. Sections 6–8 also give an exact test for the specified predecessor repair and an unrestricted comparison with more than $2C$ vertices to spare. [Small](Small.md) strengthens 32's small-order conclusion to **both** signs.
@@ -181,6 +183,6 @@ For Walk $m\ge 2b$ and $|Q|<k$, so $n=3m-g+2b+|Q|<4C$. Both 32 families have the
 
 Carry forward the lower bound with all-signing quantifiers on the specified adaptive remainder. For $d=3,g=2$ record three ways to attain it here. A higher example using this architecture would have to handle the centre-to-extra insertions as well as switch and cross erasures. Section 7 diagnoses the exact four-corner row only.
 
-**First open implication.** For a genuine adaptive three-deletion walk with independent roots and the specified ten minimally inconsistent full clauses per root, if one side of a fixed terminal signing gains two unchanged, must some side of that signing gain three with at most two old toggles? This remains open here, including for the narrower cycle pattern with possible overlaps. Neither the unrestricted bridge nor a new numerical threshold is inferred.
+**First open implication.** For a genuine adaptive three-deletion walk with independent roots and the specified ten minimally inconsistent full clauses per root, if one side of a fixed terminal signing gains two unchanged, must some side of that signing gain three with at most two old toggles? This remains open here, including for the narrower cycle pattern with possible overlaps. The [follow-up](Insertions.md) shows that any positive answer with two toggles must allow both to be erasures. Neither the unrestricted bridge nor a new numerical threshold is inferred.
 
 [Reproduction and provenance](Replay.md) covers commits, checks, resource limits and the verification boundary.

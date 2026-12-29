@@ -1,0 +1,6 @@
+old order, rank 112 37
+pair order, rank 114 37
+two erasures order, rank 115 37
+one erasure two insertions order, rank 115 37
+no erasure, unlimited insertions: projections, remaining, triples 34 2 4
+one erasure and at most one insertion: erasures, projections, remaining, triples 1424 51782 3014 6846
