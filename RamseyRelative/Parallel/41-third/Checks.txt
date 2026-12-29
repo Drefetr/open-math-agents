@@ -1,0 +1,11 @@
+alpha, tops, avoiding 0, containing 0, single 4 39 27 12 12
+all masks, cheap, accepted, rejected 8192 1951 79 1872
+compatible pairs including repetitions, unordered and ordered 407 735
+small sets and exceptional sets 378 [[2, 6, 7], [3, 4, 9], [4, 9, 10], [6, 7, 11]]
+star transversal, degree 4
+six-point pair graphs and rows 5617 179568
+path order and ranks 3 [4, 4, 4, 5]
+path order and ranks 5 [4, 4, 4, 5]
+mixed example passed
+Walk subsets with free labels 32
+32 rung ranks, all, missing row, using both 9 8 8
