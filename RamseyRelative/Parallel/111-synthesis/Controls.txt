@@ -1,0 +1,330 @@
+-- 95 --
+signed 4 60960 full minority pairs 594 unsigned pairs 594
+signed 5 665845 full minority pairs 42400 unsigned pairs 51160
+returns 5 20650 restored selections 0
+seven-point lift lost its sole support OK
+side 5 69040 with adjacent labels 23080
+mixed 4 4438 with adjacent labels 1752 crossing 660
+split pentagon profiles 1..7 OK
+tips 28312 new sets 192 uniform exterior 144
+PASS 95
+-- 96 --
+counterexample: n=23 edges=46 cap=11, checked 64 omitting rows
+one-site controls 4317 including erasures 1842
+small controls {'all': 1092, 'conflicts': 188, 'disjoint': 30672, 'exact': 2138, 'inputs': 793}
+coupled model 16 14 [15, 15] 21 14
+pool incidence patterns 161 survivors 0
+collision probabilities 2187
+local inputs 8628 assignments 31132 relaxed 7618
+PASS 96
+-- 97 --
+93 table: 16 profiles, 517 independent sets
+shared edge, 3 to 7 marks, cap breach 9 > 6+2, sites [0, 2, 6, 7, 12]
+literal spoke gap: 18 unequal, 30 repeated, 54 majority
+six vertices: 13269 R, 26538 instances, 15939 distinct inputs, 2513164 row tables
+PASS 97
+-- 98 --
+K4-free graphs / strip checks / means / strict best trims 958 9580 5748 1140
+link extensions / surviving local types 215 [(2, (3, 3)), (4, (2, 2, 2, 2))]
+copy and last-support checks 56
+degree profiles ruled out after preliminary inequalities 499
+ordinary floors 20 20 18 17
+joint floors, x = 2 (51, 32, 28, 31)
+joint floors, x = 3 (28, 26, 24, 23)
+PASS 98
+-- 99 --
+order 5: hosts, safe nonempty roots, deletions, exact < joint: 958 16371 90231 960
+79 book 8 cap 4 costs (2, 2, 2)
+79 book 9 cap 5 costs (1, 1, 1)
+79 tripartite 3..7: all costs 2
+diamond: costs 1 1 0
+tie: tip 2 costs 1, tip 3 costs 2. Joint optima 2,4,5. Exact optima 2,3,4,5
+blocks: j, r, thin tips, order, cap, projections: 2 1 0 65 21 15
+blocks: j, r, thin tips, order, cap, projections: 2 1 2 65 21 15
+blocks: j, r, thin tips, order, cap, projections: 2 2 0 78 25 15
+blocks: j, r, thin tips, order, cap, projections: 3 2 0 92 30 15
+PASS 99
+-- 100 --
+t=1 n=12 e=22 gain=11 profiles=2
+t=2 n=15 e=33 gain=13 profiles=4
+t=3 n=18 e=47 gain=15 profiles=8
+t=4 n=21 e=59 gain=17 profiles=16
+t=5 n=25 e=83 gain=20 profiles=160
+t=6 n=28 e=107 gain=22 profiles=64
+t=7 n=32 e=142 gain=25 profiles=640
+Lean row masks agree
+t=4 n=18 e=41 gain=14 profiles=16
+shift violation [0, 2, 4, 6, 8, 10, 12, 14]
+six labels 4614 with marked spokes 4
+shared=3 cap 11 11 marks 18 36
+trims 27841 best marks [36, 27, 18, 9, 0]
+pentagon old witnesses 5 cap 12 15 loads [5, 0, 0, 0]
+pentagon old witnesses 4 cap 12 14 loads [0, 0, 0, 0]
+w classes types pair_compatible_tuples profile_valid triangle_nodes
+6 15 1543 4079 107 429
+7 9 110 0 0 0
+8 3 2 0 0 0
+All three necessary subprofiles excluded.
+w types pairs contradictions
+6 614 19379 56
+6 181 1706 49
+6 4 0 0
+6 10 27 2
+6 7 11 0
+6 10 20 0
+7 10 0 0
+PASS 100
+-- 101 --
+triangle-free graphs, matching equality, missed traces, cube outputs, extra outputs
+6229 6145 88461 138103 16070
+K4-free six-vertex hosts, marked erasures, raw, genuine, nonempty pools, supported rows
+27626 120495 22245 0 3960 360
+four-vertex bipartite graphs with pins and deletions 167936
+quotient G,H edges/triangles/bare 145/68/24 144/58/28
+cycle supports 322 x 322, full orientations 4, h=10 maxima 122 123 122
+independent adjacency check: four witnesses, K={x,y}, six far label pairs each
+expanded H: 252 vertices, four single-clone contacts jointly bare
+two compulsory ends: eight witnesses, xp and xq conflict
+realized rows, total intrinsic witnesses 51 97
+order cap witnesses lifts tip-cost mixed-cost lifts-after-peel
+23 16 2 1 1 1 0
+26 18 2 1 1 2 0
+27 17 6 3 2 1 0
+surviving mixed-cover assignments 948
+PASS 101
+-- 102 --
+repair checks: 64
+tight mixed projections: 4
+order, edges, alpha, maxima: 35 140 8 3360
+order, edges, alpha, maxima: 45 225 10 1539
+order, edges, alpha, maxima: 52 283 11 11303
+order, edges, alpha, maxima: 58 348 12 32625
+order, edges, alpha, maxima: 63 378 13 20790
+floors: 58 63 67 71 79 83 89 96 102 108 116 122 129 134 140 144 150 156 161 167
+rank, order, edges, vertex calls, gap calls: 14 71 497 5239 2659
+rank, order, edges, vertex calls, gap calls: 15 77 539 15783 3137
+rank, order, edges, vertex calls, gap calls: 16 85 680 11098 5125
+rank, order, edges, vertex calls, gap calls: 17 90 675 48098 21997
+rank, order, edges, vertex calls, gap calls: 18 98 882 37240 9391
+rank, order, edges, vertex calls, gap calls: 20 115 1150 173174 66206
+merge bounds: 58 63 71 77 85 90 98 102 115 119 123 127 133 138 144 150 157 163 171 178
+extra exclusions: (78, 522) (80, 543) (81, 547) (82, 552) (83, 557) (100, 679) (101, 684) (102, 690)
+checked ranks 111 through 150 and stride 40
+rank order edges vertex_calls clique_calls
+12 58 348 13771 41788
+13 66 420 37133 63465
+14 73 486 92072 173992
+15 81 567 354164 2093447
+16 91 728 57238 52694
+17 97 776 180158 50801
+18 105 945 158622 143468
+20 121 1210 1234457 266556
+23 142 1633 2181344 2850767
+26 171 2223 35802344 3850812
+PASS 102
+-- 103 --
+h = 8 through 12 (484, 456, 434, 397, 368)
+h = 8 through 12 (476, 450, 430, 395, 368)
+35 degree triples, zero surviving orders >= 59
+16 tripartite-based controls, 6988 oriented star choices
+Heawood: 28 central hexagons, all 14 markers and 21 flags checked
+s=3, weights (2, 2) cyclic bound 18
+s=3, weights (2, 3) cyclic bound 18
+s=3, weights (3, 2) cyclic bound 18
+s=3, weights (3, 3) cyclic bound 18
+1665 vertices, 3 cross tips, pair losses [9, 9] joint 17 = 11 + 6
+1754 vertices, 4 cross tips, pair losses [9, 9] joint 18 = 12 + 6
+1843 vertices, 5 cross tips, pair losses [9, 9] joint 19 = 13 + 6
+PASS 103
+-- 104 --
+budget 10 row maxima [320, 276, 228]
+budget 11 row maxima [408, 372, 324, 272]
+budget 12 row maxima [512, 468, 428, 376, 320]
+60: q 23..38, all 34 (N,q,E,D upper) rows excluded
+q  E_min  t  X_max  margin before exceptional cases
+23 16 2 4 -36
+24 18 2 1 93
+25 18 2 5 125
+26 18 2 19 59
+27 20 3 0 57
+28 16 3 7 -24
+29 16 3 9 21
+30 16 3 12 54
+31 16 3 16 60
+32 16 3 22 26
+33 16 4 10 -16
+34 16 4 11 27
+35 16 4 12 66
+36 16 4 13 101
+37 16 4 16 87
+38 16 4 19 68
+60: 349 edges, independent sets [1, 60, 1421, 17699, 130411, 605568, 1837752, 3712206, 5002642, 4425602, 2459537, 776890, 106246]
+60: maximal sets [(9, 43), (10, 2108), (11, 21425), (12, 106246)]
+edge floors 1 [0, 0, 1]
+edge floors 2 [0, 0, 0, 1, 2, 5]
+edge floors 3 [0, 0, 0, 0, 1, 2, 3, 6, 10]
+edge floors 4 [0, 0, 0, 0, 0, 1, 2, 3, 4, 7, 10, 15, 20, 26]
+edge floors 5 [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 8, 11, 15, 19, 25, 31, 38, 45]
+edge floors 6 [0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 9, 12, 15, 20, 24, 29, 35, 42, 49, 57, 66]
+row 8 upper 29669/50
+row 9 upper 11209/20
+row 10 upper 3706/7
+row 11 upper 4977/10
+row 12 upper 466
+row 13 upper 861/2
+forward, pruning and reverse inequalities passed
+order 66 per exterior 87 support ceiling 53
+order 67 per exterior 87 support ceiling 52
+order 68 per exterior 84 support ceiling 50
+order 69 per exterior 84 support ceiling 49
+order 70 per exterior 84 support ceiling 48
+order 71 per exterior 84 support ceiling 47
+66 vertices, 420 edges, alpha 13, maximum sets 69092
+seven induced edges and six anchors verified
+150: 1650 edges, alpha <= 23, clique partition 116095366 calls
+gap 1, cumulative matching recursion 116327363 nodes
+gap 2, cumulative matching recursion 128351520 nodes
+gap 3, cumulative matching recursion 129531593 nodes
+gap 4, cumulative matching recursion 129737468 nodes
+gap 6, cumulative matching recursion 129939967 nodes
+PASS 104
+-- 105 --
+order 5, edges 5, alpha 2, tops 5
+order 8, edges 12, alpha 3, tops 8
+order 13, edges 26, alpha 4, tops 39
+order 35, edges 140, alpha 8, tops 3360
+order 60, edges 349, alpha 12, tops 106246
+edge 0-6, anchor traces [3, 14, 19], [33]
+edge 1-21, anchor traces [45], [4]
+edge 2-11, anchor traces [4, 14, 31], [16, 19, 33, 45]
+sites: 17 independent masks, 4913 simultaneous choices
+minimum margins by first rank {15: 6, 16: 2, 20: 48, 36: 126}
+cover: triangle-free, no independent 25-set
+gaps: triangle-free, no independent 25-set
+PASS 105
+-- 106 --
+A  order 159  cap 24  orbits 67
+A  order 176  cap 26  orbits 110
+A  order 193  cap 28  orbits 82
+A  order 200  cap 29  orbits 85
+A  order 210  cap 30  orbits 91
+A  order 220  cap 31  orbits 94
+B  order 159  cap 24  orbits 67
+B  order 176  cap 26  orbits 110
+B  order 193  cap 28  orbits 82
+B  order 200  cap 29  orbits 85
+B  order 210  cap 30  orbits 91
+B  order 220  cap 31  orbits 94
+60 points, cap 12, 56 induced trace bounds at cap 10
+58 points, all five shifted exposures
+89 (4) margin 15 3
+89 (4) margin 16 60
+rank, upper, shifted lower 12 69 159
+rank, upper, shifted lower 13 79 163
+rank, upper, shifted lower 14 89 176
+rank, upper, shifted lower 15 100 180
+rank, upper, shifted lower 16 111 193
+rank, upper, shifted lower 17 122 200
+rank, upper, shifted lower 18 134 210
+gain 77: no residual in 18..111, least path margin 17
+no residual in 19..111, 31 starting ranks for the tail
+site pairs by size [1, 12, 48, 80, 56, 12] forced right returns [4, 4, 4, 4]
+G60 triangle-free, alpha 12
+h 1 exterior sets 129030 tight 310 prepared and trace orders 122 through 133
+h 2 exterior sets 189413 tight 865 prepared and trace orders 124 through 134
+h 3 exterior sets 220793 tight 1269 prepared and trace orders 126 through 135
+h 4 exterior sets 250329 tight 1746 prepared and trace orders 128 through 136
+h 5 exterior sets 257550 tight 2661 prepared and trace orders 130 through 137
+h 6 exterior sets 293728 tight 4664 prepared and trace orders 132 through 138
+h 7 exterior sets 265034 tight 5300 prepared and trace orders 134 through 139
+M upper bounds at ranks 1 through 18: 2 5 8 13 18 23 29 36 44 52 60 69 79 89 100 111 122 134
+With the small-rank edge bound: 2 5 8 13 18 23 29 36 43 51 60 69 78 88 99 110 121 133
+deficiency ceilings [2, 5, 8, 13, 18, 23, 29, 36, 44, 52, 60, 69, 79, 89, 100, 111, 122, 134]
+smallest gaps [(2, 22, 157, 155), (2, 27, 183, 181), (3, 23, 162, 159), (3, 24, 167, 164), (3, 25, 172, 169), (3, 26, 177, 174), (4, 21, 153, 149), (5, 19, 145, 140), (5, 20, 149, 144), (5, 34, 233, 228)]
+rank 18 without four edges and eight anchors 133
+With the two rank-8 bounds [2, 5, 8, 13, 18, 23, 29, 36, 44, 52, 60, 69, 79, 89, 100, 110, 121, 133]
+ranks 93 tail margin 1
+star cap 12, rows and sites OK, joint traces 10 double triples []
+path4 cap 12, rows and sites OK, joint traces 11 double triples [((0, 1), (4, 1))]
+path6 cap 12, rows and sites OK, joint traces 13 double triples [((0, 1), (1, 1)), ((0, 0), (4, 1)), ((1, 0), (4, 0))]
+star site selections by triple count [142253, 26380, 0] row checks 3584
+path4 site selections by triple count [128983, 24742, 27] row checks 3611
+path6 site selections by triple count [115924, 23000, 99] row checks 3569
+PASS 106
+-- 107 --
+2048 masks, independent by size [1, 11, 35, 40, 15, 1]
+extra requests 18 require site 4 protection ['0479', '3469X']
+inputs 8 8 output 25 7 clear anchors 5
+inputs 13 13 output 36 9 clear anchors 7
+inputs 8 13 output 30 8 clear anchors 6
+large clique charges [16, 20, 24, 28, 34]
+before repeated pairs [(49, 2, (3,))]
+order 66, edges 420, independence 13, tops 69092
+0 1
+1 66
+2 1725
+3 23814
+4 195382
+5 1014849
+6 3462041
+7 7911592
+8 12183468
+9 12537897
+10 8393031
+11 3450928
+12 772583
+13 69092
+PASS 107
+-- 108 --
+far 1 13 56 106 95 37 4
+one 1 13 57 114 115 58 13 1
+both 1 13 56 109 107 53 12 1
+three pairings 1 11 35 39 12
+endpoint hits 1 11 35 39 13
+retained patterns 15 20 15 6 1
+after site tests 7 10 10 4 1
+order bound 1 2 last edge bounds 0 0 1
+order bound 2 5 last edge bounds 0 1 2 5
+order bound 3 8 last edge bounds 2 3 6 10
+order bound 4 13 last edge bounds 10 15 20 26
+order bound 5 18 last edge bounds 25 31 38 45
+order bound 6 23 last edge bounds 42 49 57 66
+order bound 7 29 last edge bounds 69 77 86 97
+order bound 8 36 last edge bounds 108 118 129 140
+order bound 9 43 last edge bounds 150 162 174 187
+order bound 10 51 last edge bounds 207 220 234 249
+35 through 0 1 26 249 1160 2895 3942 2752 768
+45 through 0 1 34 436 2800 10021 20838 25102 16528 4983 342
+52 edges 283 cap 11 tops 11303
+60 edges 349 cap 12 tops 106246
+relaxed ceiling 59 edges at 58 and 59 [300, 316]
+integral ceiling 59 edges at 58 and 59 [300, 316]
+1155 0 0 0
+1245 4 0 0
+1335 40 0 0
+1344 40 8 0
+2235 100 16 0
+2244 100 120 0
+2334 670 320 0
+3333 3534 4536 0
+two shared 1 14 61 105 75 19
+three shared 1 11 35 39 14 1
+paired 1 11 34 36 11
+52 edges 281 cap 11 tops 12099
+all edges critical, far [(3, 36), (17, 23), (17, 27), (23, 36), (27, 50), (35, 47), (47, 50)] no single hits
+seven labels 1 16 9 29 4 13 41
+61 edges 368 cap 13 tops 18217
+66 edges 420 cap 13 tops 69092
+PASS 108
+-- 109 --
+Pentagon colour triples and cyclic shift checked
+Shared93 sites 13 independent sets by size [1, 13, 52, 81, 52, 13]
+Shared93 sites 16 independent sets by size [1, 16, 80, 164, 160, 80, 16]
+Twin and cyclic profiles checked for 0 through 5 groups
+Five labels {'hosts': 958, 'rows': 761920, 'outputs': 1538705, 'adjacent roots': 28890, 'positive exterior and sigma': 7680, 'extra descent h=1': 122460, 'extra descent h=2': 120000}
+PASS 109
+-- 110 --
+PASS 18 edges, 8 retained sites, 4096 masks, 209 independent
+By size [(0, 1), (1, 12), (2, 48), (3, 80), (4, 56), (5, 12)]
+By triple [((0, 4), 8), ((0, 5), 8), ((1, 4), 8), ((1, 5), 8)]
+PASS 110

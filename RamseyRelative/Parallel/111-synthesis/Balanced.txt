@@ -1,0 +1,39 @@
+patching file Capacity.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PASS Candidates
+PASS Capacity
+PASS FiniteCount
+PASS SevenSites
+PASS Obstruction
+PASS Rank
+PASS Assembly
+PASS Four
+PASS Maximum
+PASS Transport
+PASS Counting
+PASS Low
+PASS Seed
+PASS Expose
+PASS Gap
+PASS Threshold
+PASS Block
+PASS Critical
+PASS Prepare
+PASS Matching
+PASS MergeRows
+PASS Table107
+PASS Refill107
+PASS Rows107
+PASS Balanced107
+Erdos151.RamseyRelative.Gap.Round107.output_good {p n k : Nat} {B : Block p n k} (H : Witness B) :
+  Good ((floorList B).sum sites) (2 * p + 1) (output H)
+'Erdos151.RamseyRelative.Gap.Round107.output_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round107.doubled {p n k : Nat} (B : Block p n k) (H : Witness B) :
+  2 * n + k + 7 ≤ M (2 * p + 1)
+'Erdos151.RamseyRelative.Gap.Round107.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round107.balanced_gain {p : Nat} (hp : 3 ≤ p) : 2 * M p + p + 6 ≤ M (2 * p + 1)
+'Erdos151.RamseyRelative.Gap.Round107.balanced_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Gap.Round107.no_residual {p : Nat} (hp : 3 ≤ p) (eq : M (2 * p + 1) = 2 * M p + p + 5) : False
+'Erdos151.RamseyRelative.Gap.Round107.no_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Balanced107 with --fresh
+PASS fresh kernel replay

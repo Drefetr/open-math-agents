@@ -1,0 +1,24 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Exchange95 4
+Split96 5
+Owners97 14
+Trim98 6
+Support99 9
+Round100 5
+Balanced101 2
+Exchange101 5
+Weak102 5
+Incidence103 3
+Pairs103 2
+Deficit104 3
+Thirteen 2
+Separator105 5
+Rank106 8
+Sixteen 4
+Endpoints 3
+Nine 8
+Bridge111 1
+Crossing102 7
+Equality102 9
+replaying All111 with --fresh
+PASS 21 modules, 110 reports, individual and fresh replay

@@ -1,0 +1,51 @@
+60 excluded by 48 strict multiplier certificates with minimum scaled margin 4
+rank 13 integral parameter maxima 53389/90, 2802/5, 3706/7, 4977/10, 466, 861/2
+72 excluded after minimum contact test at (72, 30, 130)
+rank 14 integral parameter maxima 3546/5, 6089/9, 641, 4255/7, 1720/3, 2713/5, 512
+88 excluded by rank 14 projection and E >= 16
+rank 14 integral parameter maxima 3526/5, 6053/9, 637, 4255/7, 1720/3, 2713/5, 512
+87 excluded by incompatible support bounds 56 54
+H11 and H14 verified, passing row quadruples 0 across 8 profiles
+Order ceilings, ranks 1 through 11 2 5 8 13 18 23 29 36 43 51 59
+Order 58 side edge floor 300 marked edges at most 38
+Order 59 side edge floor 316 marked edges at most 16
+Pruned rank 13 discounts [30, 24, 18, 10, 2, 0] ceiling with one exception 65
+Pruned rank 14 discounts [36, 30, 24, 18, 8, 1, 0] ceiling with one exception 79
+Pruned rank 15 discounts [42, 36, 30, 24, 18, 6, 0, 0] ceiling with one exception 94
+Pruned rank 16 discounts [48, 42, 36, 30, 18, 2, 4, -1, 0] ceiling with one exception 109
+Mark losses at orders 17 through 20 verified
+Order ceilings [0, 2, 5, 8, 13, 18, 23, 29, 36, 43, 51, 59, 69, 79, 89, 99, 111, 122, 134, 147, 160, 173]
+Achievable [0, 2, 5, 8, 13, 17, 22, 27, 35, 39, 45, 52, 60, 66, 73, 81, 91, 97, 105, 109, 121, 125, 129, 150, 159, 163, 176, 180, 193, 200, 210, 220, 224, 228, 233, 238, 243, 249, 255, 264, 270, 277, 287, 297, 301, 308, 324, 333, 343, 350, 360, 367, 379, 384, 396, 404, 415, 423, 432, 442, 451, 461, 472, 477, 482]
+Basic floor 2 16
+Basic floor 4 57
+Basic floor 8 163
+Basic floor 16 422
+Four components 78 pairs, tight lower tests [(12, 19), (15, 16)]
+Packing 4 cap >= 14 prefix 7 ceiling 18
+Packing 5 cap >= 23 prefix 12 ceiling 34
+Packing 6 cap >= 38 prefix 20 ceiling 60
+Packing 7 cap >= 59 prefix 30 ceiling 89
+Packing 7 cap >= 58 prefix 31 ceiling 90
+60 349 12 106246
+66 420 13 69092
+Site profile 1 12 sites, gain 11
+Site profile 2 15 sites, gain 13
+Site profile 3 18 sites, gain 15
+Site profile 4 21 sites, gain 17
+Site profile 5 25 sites, gain 20
+Site profile 6 28 sites, gain 22
+Site profile 7 32 sites, gain 25
+Eleven sites [1, 11, 35, 40, 15, 1]
+Order 66, cap 13, widths 1 through 7, 56 right tests at cap 11
+m 67 width 3 ordinary tail 40 shifted tail 40 cut excluded from 19
+m 68 width 4 ordinary tail 46 shifted tail 33 cut excluded from 26
+m 69 width 5 ordinary tail 235 shifted tail 201 cut excluded from 125
+m 70 width 6 ordinary tail 1855 shifted tail 1822 cut excluded from 1822
+m 71 width 7 ordinary tail 13002 shifted tail 12844 cut excluded from 12844
+Verified 56 independent trace tests on the 104 file
+Width 3 ordinary tail 40 shifted from 19 direct counts 21
+Width 4 ordinary tail 46 shifted from 26 direct counts 6
+Width 5 ordinary tail 235 shifted from 125 direct counts 76
+Width 6 ordinary tail 1855 shifted from 1822 direct counts 0
+Width 7 ordinary tail 13002 shifted from 12844 direct counts 0
+PASS additional checks
