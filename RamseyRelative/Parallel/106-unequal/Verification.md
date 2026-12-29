@@ -72,3 +72,33 @@ Both give the following order ceilings at ranks 1 through 18.
 [Rank106.lean](Rank106.lean) imports only Init. It proves the private-representative and nesting facts, the 31-step propagation, the large-rank residual inequality, the rank bridge conditional on its graph and finite inputs, the strict-cut arithmetic and both four-piece deductions. The graph constructions, private-row counting proof and finite graph and integer tests are outside Lean. The eight dependency reports use only subsets of `propext`, `Classical.choice` and `Quot.sound`. The replay treats warnings as errors and runs individual and fresh kernel checks.
 
 The refreshed source `research/rr-94-synthesis` matched the [requested base](https://github.com/Drefetr/open-math-agents/commit/87c8681278f2e15bf684953322c1deff75651eba), tree `05d868069cad3235d1ec9783d77e9770db1e0292`. Direct GitHub Git transport failed. The isolated checkout used that exact object from a local Git cache, and the GitHub connector supplied remote checks and the separate pinned studies. The assignment branch was absent on inspection. The references in the paper pin 59, 65, 83, 86 and 89. The source was unchanged on a separate pre-publication refresh. All changes belong to `RamseyRelative/Parallel/106-unequal/`. No other Round 8 work enters the proof.
+
+## Extension to the sixteen-cut
+
+The continuation starts at [8c24393](https://github.com/Drefetr/open-math-agents/commit/8c24393ff6d3b99857a696c40ca770e286e35464), the direct child of the requested synthesis base. A separate refresh still gave `87c8681278f2e15bf684953322c1deff75651eba` on the source branch. [Sixteen §§1–4](Sixteen.md) give the new tables, proof, and two verification routes. The same replay command includes both path checks, the strengthened rank tests, and [Sixteen.lean](Sixteen.lean). Its four dependency reports again use only subsets of `propext`, `Classical.choice` and `Quot.sound`. The graph-level assumptions of the Lean bridge remain explicit.
+
+### A small-rank edge bound for the rank-thirteen alternative
+
+For the last restriction on the partner in [Sixteen §5](Sixteen.md#5-comparison-and-hand-off-to-111), one can sharpen the order ceilings at ranks 16, 17, 18 to $110,121,133$. This is independent of the path-merge proof of (9). We give the details to avoid using any tabulated Ramsey upper bound.
+
+Use the inequality of Radziszowski and Kreher, [Minimum Triangle-Free Graphs](https://combinatorialpress.com/ars-articles/volume-031-ars-articles/minimum-triangle-free-graphs/), in the following restricted form. We include a small-rank proof.
+
+**Lemma.** A triangle-free graph of order $n$ and independence at most $r\le8$ has $m\ge6n-13r$ edges. At equality every vertex has degree at least three.
+
+Induct on $r$, starting with the empty graph at zero. It suffices to consider nonempty connected graphs with independence exactly $r$, by lowering the budget if possible and by additivity over components. Suppose $m=6n-13r-c$ with $c\ge0$. Deleting the closed neighbourhood of a vertex $v$ of degree $d$ drops the budget by one. It deletes exactly $Z(v)=\sum_{u\sim v}d(u)$ edges, so
+$$
+ Z(v)\le6d-7-c.
+$$
+Equality here means the remaining graph attains the inductive edge bound. The minimum degree is at least two.
+
+A degree-two vertex $v$ cannot have two degree-two neighbours $a,b$. They are independent. Delete $N[a]\cup N[b]$, of size at most five, with a budget drop of two. By induction the edge loss is at most $6\cdot5-26=4$. If their other neighbours coincide the deletion size is only four, already impossible. Otherwise the two other neighbours have at least one more incident edge between them or to the rest, besides the four edges at $a,b$. This is also impossible. Hence $Z(v)\le5-c$ forces neighbour degrees two and three, $c=0$ and tightness after deleting $N[v]$. The degree-two neighbour has a further neighbour of degree three, by the same degree argument. It survives the deletion and loses at least one edge, contradicting the equality clause at lower rank. This proves the minimum-degree claim for all $c\ge0$.
+
+Assume now $c\ge1$. A degree-three vertex sees degrees $3,3,3$ or $3,3,4$. The latter gives tightness on deletion. But a degree-three neighbour has another degree-three neighbour beyond $N[v]$, by the same bound on $Z$. This again contradicts tightness. Thus if there is a degree-three vertex, connectedness makes the graph cubic. A deletion then has $Z(v)=9$ and cannot be tight since some surviving degree drops to two. Hence $c=1$, so $9n=26r+2$. This gives $r\equiv2\pmod9$, forcing $r=2,n=6$, contrary to $M(2)\le5$.
+
+Otherwise the minimum degree $\delta$ satisfies $\delta^2\le6\delta-8$, so $\delta=4$. Every vertex of degree four has only degree-four neighbours. The graph is 4-regular, $c=1$, and $4n=13r+1$. All closed-neighbourhood deletions are tight. Hence no four-cycle exists, as its opposite vertex would retain degree at most two. The congruence gives $(r,n)=(3,10)$ or $(7,23)$, and $M(3)\le8$ excludes the former.
+
+In the latter graph take any two-edge path $x,v,y$. The union of the open neighbourhoods of $x,y$ has seven vertices and the closed union has nine. If there are $t$ edges in the open union, deleting the closed union leaves $46-28+t=18+t$ edges on fourteen vertices of cap five. By induction this is at least 19. Equality would require minimum degree three, hence at least 21 edges. Thus $t\ge2$, and $t$ counts exactly the pentagons through the path.
+
+For any $v$ let $T$ be its twelve distance-two points and $U$ the other six beyond $N[v]\cup T$. The edge count $e(T)$ is the number of pentagons through $v$, at least $2\binom42=12$. Counting degrees gives $e(T,U)=36-2e(T)$ and $e(U)=e(T)-6$. A graph on six vertices without triangles or four-cycles has at most six edges. Indeed a shortest cycle has length five or six and is chordless, and a sixth point outside a pentagon has at most one neighbour on it. So $e(T)=12$ for every $v$, contradicting $5\nmid23\cdot12$. This completes the induction.
+
+For the strengthened run [degree_dp.py](degree_dp.py) takes the maximum with $6n-13r$ at each entry through rank eight. In a separate run [envelope.py](envelope.py) inserts just the two bounds at rank eight and orders 25 and 26, respectively 46 and 52. Both give the three claimed ceilings. The old runs without these extra inequalities are retained.

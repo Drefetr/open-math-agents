@@ -123,6 +123,13 @@ def direct(r, n):
                 for x, y in ((a, c), (c, a)):
                     t = max(0, (x-8)//4+1)
                     cost = t*(d-a-c+4*(x-r))-6*t*(t-1)
+                    if r == 18:
+                        # Two estimates on the same number of vertices
+                        # with more than j contacts into the target row.
+                        g = d-a-c
+                        cost = sum(max(0, 2*g-4*r+4*(x-r+1-2*j),
+                                       g+4*(x-r-3*j) if 4*j+8 <= x else 0)
+                                   for j in range((x-8)//3+1))
                     if cost > x*(r-y):
                         break
                 else:
@@ -171,6 +178,14 @@ def main():
         print('rank, upper, shifted lower', b, hi[b], t[b+12])
     for b in range(19,112):
         direct(b, max(t[b], t[b+12]-75))
+    assert all(t[b+12] >= hi[b]+77 for b in range(12,18))
+    margins = []
+    for b in range(18,112):
+        n = max(t[b], t[b+12]-76)
+        direct(b,n)
+        margins.append(3*n - 19*b - 16)
+    assert min(margins) > 0
+    print("gain 77: no residual in 18..111, least path margin", min(margins))
     assert all(t[b] > 8*b-12 for b in range(112,143))
     assert t[31]+32 >= 8*31
     print('no residual in 19..111, 31 starting ranks for the tail')

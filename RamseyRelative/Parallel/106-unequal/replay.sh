@@ -12,11 +12,15 @@ python3 -B check.py
 python3 -B outputs.py graph60.txt
 python3 -B degree_dp.py
 python3 -B envelope.py
+python3 -B paths.py
+python3 -B audit_paths.py
 
 if [[ ${1:-} == --lean ]]; then
     export LEAN_PATH="$work"
     lean --version
-    lean -DwarningAsError=true -o "$work/Rank106.olean" Rank106.lean
-    leanchecker Rank106
-    leanchecker --fresh Rank106
+    for module in Rank106 Sixteen; do
+        lean -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
+        leanchecker "$module"
+        leanchecker --fresh "$module"
+    done
 fi

@@ -1,10 +1,17 @@
 # 106 · The rank-twelve merge
 
-**For every integer $b\ge12$,**
+**Theorem. For every integer $b\ge12$,**
 $$
-\boxed{M(b+12)\ \ge\ M(b)+76.} \tag{1}
+\boxed{M(b+12)\ge M(b)+77.} \tag{9}
 $$
-**Consequently, if $M(12)\le62$, then $M(b+12)\ge M(b)+M(12)+14$ throughout this range.** The hypothesis on $M(12)$ is supplied separately by each of the two host equalities below. We do not establish it as a Ramsey upper bound.
+
+The [path extension](Sixteen.md) proves (9) by allowing a path on six vertices across three of the exposed edges and charging all private contacts to one anchor set. At $M(12)=62$ this gives the two orders plus **fifteen**. The smaller-rank-twelve case of a sixteen-cut is excluded even without the assumption on $M(12)$. See [Sixteen §5](Sixteen.md#5-comparison-and-hand-off-to-111) for the remaining rank-thirteen equality.
+
+The original argument below supplies the inputs of (9) and the intermediate result
+$$
+ M(b+12)\ge M(b)+76\qquad(b\ge12). \tag{1}
+$$
+Thus $M(12)\le62$ suffices for the original $M(b)+M(12)+14$ target already by (1). Each of the two host equalities below supplies that hypothesis separately. We do not establish it as a Ramsey upper bound.
 
 Here $M(r)=R(3,r+1)-1$ is the maximum order of a finite simple triangle-free graph of independence number at most $r$, and $M(0)=0$. Write $\Delta_j(r)=M(r)-M(r-j)$ and $\Delta=\Delta_1$. Orders in (1) use arbitrary rewiring. The proof combines a graph construction, small explicit examples, a counting argument on a **single** extremizer and finite integer inequalities. [Verification](Verification.md) gives the finite proofs, independent checks, sources, reproduction and precise Lean scope.
 
@@ -26,7 +33,7 @@ $$
 
 All four brackets are nonnegative. Each ordinary bracket is positive by (1). Independently, the construction in §§2–3 gives **$P(24)\ge139$ with a reusable seven-edge exposure**, whereas $2m+13\le137$. This last contradiction uses only the 60-point graph and the prepared rules. It bypasses the larger numerical checks.
 
-**For 111.** Replace 15 and 54 by 16 and 55 in the corresponding conclusions of 94, keeping the hypotheses distinct. The first unresolved separator case is sixteen. For instance at smaller rank twelve and zero slack in rank, the compulsory one-point order shortfall permits $M(b+12)=M(b)+M(12)+14$. A full rank-twelve domain in this case would require $M(12)=62$ and equality in (1), hence $b\ge18$ by the small-rank margins in §5. A smaller rank of thirteen is a separate possibility. No argument here supplies a separator in a spanning minimum-marked failure. The unrestricted comparison remains open.
+**For 111.** Keep the hypotheses for 16 and 55 distinct. At sixteen separator vertices the smaller rank must now be **thirteen**, $b\ge16$, $67\le M(13)\le\min(76,M(12)+10)$ and $M(13+b)=M(13)+M(b)+14$. At $M(12)=62$ this requires $b\ge19$. The first open step is to contradict that equality under the [joint restrictions](Sixteen.md#5-comparison-and-hand-off-to-111). No argument here supplies a separator in a spanning minimum-marked failure. The unrestricted comparison remains open.
 
 ## 2. A merge using overlapping rows
 

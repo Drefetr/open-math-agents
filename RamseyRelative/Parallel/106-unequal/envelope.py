@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import combinations_with_replacement
 
 
-def deficiency():
+def deficiency(extra=False):
     """Minimum edge lower bounds from deficiency via supporting lines."""
     prev = [0]
     bounds = []
@@ -23,7 +23,10 @@ def deficiency():
                 if g > h:
                     slopes.add(Fraction(y-x, g-h))
             mean = max(min(d+t*g for d,g in rows) for t in slopes)
-            cur.append(-((-n*mean)//2))
+            value = -((-n*mean)//2)
+            if extra and r == 8 and n in (25,26):
+                value = max(value, {25:46,26:52}[n])
+            cur.append(value)
         prev = cur
         bounds.append(len(cur)-1)
     assert bounds[8] <= 44
@@ -58,6 +61,24 @@ def limit(b):
     return n
 
 
+def eighteen():
+    # D <= 108. Each linear choice below is a lower bound on the
+    # contact count for this threshold. Maximize D subject to every
+    # combination of choices, by solving each line separately.
+    def ceiling(x,y):
+        lines = [(0,0)]
+        for j in range(3):
+            choices = [(0,0)]
+            if x >= 8+4*j:
+                choices.append((1,4*(x-18-3*j)-x-y))
+            if x >= 8+3*j:
+                choices.append((2,4*(x-17-2*j)-72-2*x-2*y))
+            lines = [(a+c,d+e) for a,d in lines for c,e in choices]
+        return min([(x*(18-y)-z)//m for m,z in lines if m] + [108])
+    return 44 + max(min((108+3*(x+y))//2, ceiling(x,y), ceiling(y,x))
+                    for x in range(1,17) for y in range(1,17))
+
+
 def audit():
     upper_rows = [0] + deficiency()
     print('deficiency ceilings', upper_rows[1:])
@@ -71,6 +92,18 @@ def audit():
         gaps.append((lower-upper, b, lower, upper))
     print('smallest gaps', sorted(gaps)[:10])
     assert min(gaps)[0] > 0
+    assert all(T[b+12] - upper_rows[b] >= 77 for b in range(12,18))
+    print("rank 18 without four edges and eight anchors", eighteen())
+    for b in range(18,112):
+        u = eighteen() if b == 18 else limit(b)
+        # Independently maximize n with both path-count constraints.
+        u = max(u, max(5*b+(s*b+(s-6)*(16 if s==8 else s))//(2*(s-5))
+                       for s in range(8,b-3)))
+        assert u < T[b] or u+76 < T[b+12]
+    tighter = deficiency(extra=True)
+    print("With the two rank-8 bounds", tighter)
+    assert tighter[-3:] == [110,121,133]
+    assert all(T[b+13]-14-tighter[b-1] > 72 for b in range(13,19))
     print('ranks',len(gaps),'tail margin', min(T[b]-8*b+12 for b in range(112,143)))
 
 
