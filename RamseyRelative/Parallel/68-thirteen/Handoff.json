@@ -1,0 +1,73 @@
+{
+  "for": "Round 6 synthesis and 69-return",
+  "branch": "research/rr-68-thirteen",
+  "base": "ec36dac83749dea747cebcba658966d24645b8a3",
+  "source_commit": "f0ba6b2965d2e38f6650a7f7b04accb4e4470513",
+  "folder": "RamseyRelative/Parallel/68-thirteen/",
+  "module": "Thirteen",
+  "namespace": "Erdos151.RamseyRelative.Gap",
+  "lean": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "status": "Uncompiled. Static checks and independent enumeration passed. Lean and leanchecker pending.",
+  "signatures_from_source": [
+    "theorem thirteen_block {q n k : Nat} (B : Block q n k) (w : Witness B) : WithSquare (q+3) (n+13)",
+    "theorem thirteen_gap {q : Nat} (hq : 3 ≤ q) : M q + 13 ≤ M (q+3)",
+    "theorem thirteen_repair {q n : Nat} (hq : 3 ≤ q) (h : Realized q n) : Realized (q+3) (n+13)"
+  ],
+  "inputs": {
+    "11-lean": "ec9b64e9a31d416ab6b52807d5f125047a6f5e44",
+    "23-lean": "d088ac2f4782c3dd9467429fe48c237daf92fa74",
+    "47-lean": "60548606f9a36fb06b48ee57ce06d75a68ba2df0",
+    "48-synthesis": "ef91ca1297a9101534ebece183f110f9645d2282",
+    "59-gap": "1ad943d7bbf570823dad75738c089bb58ca2e0e5"
+  },
+  "construction": {
+    "54-joint": "f14928a36691260d92e7a5718dacfa33156f2ea3"
+  },
+  "predecessors": [
+    "Candidates",
+    "Capacity",
+    "FiniteCount",
+    "SevenSites",
+    "Obstruction",
+    "Rank",
+    "Assembly",
+    "Four",
+    "Maximum",
+    "Transport",
+    "Counting",
+    "Low",
+    "Seed",
+    "Expose",
+    "Gap",
+    "Threshold",
+    "Block",
+    "Critical",
+    "Prepare"
+  ],
+  "modules": [
+    {
+      "name": "Fifteen",
+      "blob": "a95d93d5d04e0069af398a6fb5b5987a2bf24a02",
+      "imports": [
+        "Block"
+      ]
+    },
+    {
+      "name": "Thirteen",
+      "blob": "5891cca7c5dfc07ad73bac0372b4a3cbd45a0195",
+      "imports": [
+        "Fifteen",
+        "Prepare"
+      ]
+    },
+    {
+      "name": "Audit68",
+      "blob": "9026a810afd4154c5b2f47d4c8507d2096c58504",
+      "imports": [
+        "Thirteen"
+      ]
+    }
+  ],
+  "hashes": "Inputs.sha256"
+}

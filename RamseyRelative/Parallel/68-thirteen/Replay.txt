@@ -1,0 +1,41 @@
+Round 6 / 68    Source checks and finite transcript
+Lean status     BLOCKED before execution
+Base            ec36dac83749dea747cebcba658966d24645b8a3
+Source pin      f0ba6b2965d2e38f6650a7f7b04accb4e4470513
+
+Environment startup error
+exec-server connection attempt failed: Noise harness handshake failed before connection became ready: Noise relay stream reset
+
+Subsequent shell probes reported the selected environment unavailable.
+No Lean version command, compilation, signature output, axiom report, shell
+replay or leanchecker result is claimed here. No compiled artifacts were used.
+
+Source checks (JavaScript, GitHub reads pinned by commit, patch in memory)
+PASS 22 Lean modules in dependency order, Std is the only external import
+PASS source scan across 22 modules for placeholders, new axiom declarations and native_decide
+PASS 7 pre-patch files match 47/Inputs.sha256
+PASS 19 staged hashes match 59/CreditReplay.txt in order after the two patch hunks
+PASS all staged file hashes match the 68 manifest
+PASS retrieved 54 and 59 files match 60/Sources.json blob IDs
+PASS 7 public names match both audit command lists
+PASS requested theorem declaration and both companion names found
+PASS proof source has the single parent ec36dac83749dea747cebcba658966d24645b8a3
+PASS all three Lean files read back byte-for-byte from f0ba6b2965d2e38f6650a7f7b04accb4e4470513
+
+check.cjs (V8, readFileSync supplied the pinned Fifteen.lean text in memory)
+MATCH rows 0..14, edges 33
+PASS simple, triangle-free, independent classes, square 7 0 11 1
+PASS 32768 subsets, counts by size 1 15 72 140 113 30
+PASS 16 hit masks in UVRS bit order (U low), maxima 5 4 4 3 5 4 4 3 5 4 4 3 4 4 4 1
+W max 3 REJECT 2 witness 0 1 2
+L-P max 4 REJECT 3 witness 3 4 5 11
+L-Q max 4 REJECT 3 witness 3 4 5 7
+L-(R0+S0) max 4 REJECT 3 witness 6 7 8 9
+L max 5 REJECT 4 witness 3 4 5 7 11
+
+Additional negative controls on in-memory copies
+Rejected mutation: row 0
+Rejected mutation: class 10
+
+The first mutation removes 11 from the list at 0. The second changes
+the upper cutoff for P from 11 to 10. Neither was written to the branch.
