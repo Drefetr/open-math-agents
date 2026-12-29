@@ -1,0 +1,76 @@
+n N C bare marked triangles marked-only-through-deleted 60 60 22 195 200 200 0
+ sign 0 ranks 2 51 624 old C 13 connected True E [] overlap [[], []] mixed [(2, 4, 0), (3, 5, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -- empty/five orders 0,1 ++ ++
+  shore 1 ind/bip -- empty/five orders 0,1 ++ ++
+ sign 1 ranks 3 82 1182 old C 17 connected True E [] overlap [[], []] mixed [(2, 5, 0), (3, 4, 0)]
+  whole direct types + + +++++++++
+  shore 0 ind/bip -- empty/five orders 0,1 ++ ++
+  shore 1 ind/bip -- empty/five orders 0,1 ++ ++
+ tests 46 yes/no/unknown 38 8 0
+14-base N 60 C 22
+ sign 0 connected True ranks 2 51 624 C-sets 13 whole row 1 6 7
+  0/0/0 15-V + 23-empty + 17-repeat .
+  0/0/1 15-V + 23-empty + 17-repeat .
+  0/1/0 15-V + 23-empty + 17-repeat .
+  0/1/1 15-V + 23-empty + 17-repeat .
+ sign 1 connected True ranks 3 82 1182 C-sets 17 whole row 1 15 41
+  1/0/0 15-V + 23-empty + 17-repeat .
+  1/0/1 15-V + 23-empty + 17-repeat .
+  1/1/0 15-V + 23-empty + 17-repeat .
+  1/1/1 15-V + 23-empty + 17-repeat .
+edge N 62 C 23
+ sign 0 connected False ranks 4 104 1299 C-sets 26 whole row 1 6 7
+  0/0/0 15-V + 23-empty + 17-repeat +
+  0/0/1 15-V + 23-empty + 17-repeat +
+  0/1/0 15-V + 23-empty + 17-repeat +
+  0/1/1 15-V + 23-empty + 17-repeat +
+ sign 1 connected False ranks 6 167 2446 C-sets 34 whole row 1 15 41
+  1/0/0 15-V + 23-empty + 17-repeat +
+  1/0/1 15-V + 23-empty + 17-repeat +
+  1/1/0 15-V + 23-empty + 17-repeat +
+  1/1/1 15-V + 23-empty + 17-repeat +
+cycle5 N 85 C 28
+ sign 0 connected True ranks 120 3011 36577 C-sets 780 whole row 1 6 7
+  0/0/0 15-V + 23-empty + 17-repeat .
+  0/0/1 15-V + 23-empty + 17-repeat .
+  0/1/0 15-V + 23-empty + 17-repeat .
+  0/1/1 15-V + 23-empty + 17-repeat .
+ sign 1 connected True ranks 123 3273 44581 C-sets 792 whole row 1 15 41
+  1/0/0 15-V + 23-empty + 17-repeat .
+  1/0/1 15-V + 23-empty + 17-repeat .
+  1/1/0 15-V + 23-empty + 17-repeat .
+  1/1/1 15-V + 23-empty + 17-repeat .
+overlap N 73 C 23
+ sign 0 connected False ranks 4 126 2030 C-sets 54 whole row 27 47
+  0/0/0 15-V + 23-empty + 17-repeat +
+  0/0/1 15-V + 23-empty + 17-repeat +
+  0/1/0 15-V + 23-empty + 17-repeat +
+  0/1/1 15-V + 23-empty + 17-repeat +
+ sign 1 connected False ranks 28 1760 33249 C-sets 184 whole row 3 16 44
+  1/0/0 15-V + 23-empty + 17-repeat +
+  1/0/1 15-V + 23-empty + 17-repeat +
+  1/1/0 15-V + 23-empty + 17-repeat +
+  1/1/1 15-V + 23-empty + 17-repeat +
+pair N 160 C 50
+ sign 0 connected True ranks 8 426 11310 C-sets 46 whole row 1 6 7
+  0/0/0 15-V + 23-empty + 17-repeat +
+  0/0/1 15-V - 23-empty - 17-repeat +
+  0/1/0 15-V + 23-empty + 17-repeat +
+  0/1/1 15-V + 23-empty + 17-repeat +
+ sign 1 connected True ranks 12 658 18314 C-sets 52 whole row 1 14 41
+  1/0/0 15-V + 23-empty + 17-repeat +
+  1/0/1 15-V + 23-empty + 17-repeat +
+  1/1/0 15-V + 23-empty + 17-repeat +
+  1/1/1 15-V + 23-empty + 17-repeat +
+pair2 N 164 C 52
+ sign 0 connected True ranks 32 1736 46952 C-sets 184 whole row 1 6 7
+  0/0/0 15-V + 23-empty + 17-repeat +
+  0/0/1 15-V - 23-empty - 17-repeat +
+  0/1/0 15-V + 23-empty + 17-repeat +
+  0/1/1 15-V + 23-empty + 17-repeat +
+ sign 1 connected True ranks 48 2680 75900 C-sets 208 whole row 1 14 41
+  1/0/0 15-V + 23-empty + 17-repeat +
+  1/0/1 15-V + 23-empty + 17-repeat +
+  1/1/0 15-V + 23-empty + 17-repeat +
+  1/1/1 15-V + 23-empty + 17-repeat +

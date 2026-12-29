@@ -1,0 +1,12 @@
+matching 1 rows 3 isolated demands 2
+matching 2 rows 9 isolated demands 4
+matching 3 rows 27 isolated demands 8
+matching 4 rows 81 isolated demands 16
+matching 5 rows 243 isolated demands 32
+matching 6 rows 729 isolated demands 64
+matching 7 rows 2187 isolated demands 128
+matching 8 rows 6561 isolated demands 256
+independent masks by size 1 7 13 7 1
+positive new counts 1..500 and outside counts 0..500 passed
+relaxed debt count, blocks 2 graphs/list/reservation cases 72
+relaxed debt count, blocks 3 graphs/list/reservation cases 21952

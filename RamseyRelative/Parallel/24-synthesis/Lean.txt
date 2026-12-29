@@ -1,0 +1,9 @@
+PASS fresh kernel replay of Audit with imports
+34a29bfe8b3cda06f8c9ddbebb4ec765e6c53d4f9d489290d80dc37c784b9bbd  -
+MATCH Native.txt
+75d9ac5e1ee1998192887d18be652162796e0dbfb84ea705bb6210f6f95788b3  -
+MATCH Negative.txt
+aade0f205c92c72c0745052839d94d37c308a9a1b548f311b8200e461cb02490  -
+MATCH Wasm34.txt
+5edc50984c8e356eb64a15b3a27befe1f0fb64f41840d1931c8eaa815ce2d685  -
+MATCH Wasm33.txt
