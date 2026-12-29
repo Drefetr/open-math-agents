@@ -1,5 +1,9 @@
 # 85 · Critical contacts at fourteen bare separator vertices
 
+**Follow-up for 94. The fourteen-cut is excluded.** [RankEleven.md](RankEleven.md) proves that every unsignable domain of ambient safe rank at most eleven has order at most **49**. [order52.py](order52.py) checks $M(11)\ge52$ by two independent enumerations. The deficit is at least three, contradicting both the full shore at $b=11$ and the deficient shore at $a=11$. This includes the all-pairs case and gives comparison through cap eleven. In the least-failure setting of 77 the uniform two-unsignable-shore separator bound rises to **15**, and the lesser-rank-eleven case requires **17**. The unrestricted bridge remains open.
+
+The new proof uses isolated exchanges on full and unextendible neighborhoods and then counts bare paths from a common set of centers. [RankEleven85.lean](RankEleven85.lean) verifies the arithmetic from the graph inequalities. [RankEleven §7](RankEleven.md#7-what-the-eight-label-and-pair-tests-give-directly) separately gives a simultaneous lift for the eight-label case. The original contact results below are conditional tools for other budgets and possible cuts.
+
 **Paper theorem.** In the tight cut below, every safe $(a-1)$-set of the deficient shore misses at most **eight** rows. More strongly, every nine labels contain a subset $D$ with
 $$
  f_B(D)=|D|-2,\qquad f_B(D-y)=f_B(D)\quad(y\in D),\qquad f_A(D)\ge2.
@@ -8,7 +12,7 @@ One can take $3\le |D|\le9$, or **at most eight if $b=11$**. No union of two ind
 
 For **every** contact on either shore, its inclusion-minimal witness sets lie on explicit levels of the *opposite* shore. Every deletion on such a set preserves the opposite loss. Section 3 bounds their sizes by order. Section 4 forces witnesses back into specified families when a contact-union bound is tight. [Contacts](Contacts.md) gives joint trace tests, including repeated pairs, shared contacts and simultaneous row changes.
 
-The cut is still open. Section 5 gives an actual edge-critical graph with ranks $11,11$, fourteen labels, all 54 opposite contacts witnessed on pairs, and 31 deficient-side contacts requiring four labels. It separates these local tests from the order and unsignability requirements.
+Section 5 gives an actual edge-critical graph with ranks $11,11$, fourteen labels, all 54 opposite contacts witnessed on pairs, and 31 deficient-side contacts requiring four labels. It separates these local tests from the order and unsignability requirements.
 
 ## 1. Setting and the exact test
 
@@ -138,11 +142,13 @@ This model has orders $26,22$ and signable shores. It fails (7) already at $|W|=
 
 ## 6. Comparison consequence and hand-off to 94
 
-Any bipartite nine labels, or even nine rows covered by two independent hits, rule out this tight separator. The resulting bound in the bare two-unsignable-shore setting is at least fifteen whenever the fourteen-label alternative fails these tests. There is no assertion of an available separator. The first missing step even here is to show that full-order unsignable $B$ and deficient unsignable $A$ cannot realize the opposite demands together, or to find a cheaper simultaneous choice of rows.
+The row tests alone exclude any bipartite nine labels, or even nine rows covered by two independent hits. The follow-up excludes both orientations using the rank-eleven order bound, without needing a bipartite nine-set. There is no assertion of an available separator. The first open deficit question for the same argument is rank twelve.
 
-For 94, take the inclusion-minimal $h_B\ge2$ sets as a hypergraph on the fourteen labels. Its independence number is at most eight. Test all its independent sets against (4) and the order part of (7), which only need $F_B(W)\le1$. Use an actual common $A$-near for the lift in §4. At size eight enforce the same witness degrees across every such set. For each row use [the single transversal family](Contacts.md#4-joint-changes) through **all** demand levels before assuming a cheaper row can be installed. The level-one $B$-contact question alone has a positive local model.
+For 94, use $d(11)=3$ in the deficit table of 77. For future budgets the inclusion-minimal $h_B\ge2$ sets give a hypergraph on the labels. Test its independent sets against (4) and the order part of (7), which only need $F_B(W)\le1$, recalculating the numerical thresholds at the new budgets. Use an actual common $A$-near for the lift in §4. For each row use [the single transversal family](Contacts.md#4-joint-changes) through **all** demand levels before assuming a cheaper row can be installed. The level-one $B$-contact question alone has a positive local model.
 
 ## 7. Scope and reproduction
+
+The following checks cover the initial contact results. See [RankEleven §8](RankEleven.md#8-verification-scope-and-commands) for the additional proof and control.
 
 **Lean.** [Critical85.lean](Critical85.lean) imports only `Std`. In `Erdos151.RamseyRelative.Critical85` take `Profile.left` and `right` to be the contacted and opposite avoiding ranks, and `n` to count labels. A `Lift` records the total and the two availability inequalities supplied by the actual selection (2). The reusable implication `all_deletions` says that if this lift admits no proper restriction with the same contacted selection size then every one-label deletion preserves the opposite avoiding rank. A restricted lift of the same size is realized by the original selection by §2. The module also proves the exact step, descent, minimality, singleton reduction and `threshold_test` for one common antitone replacement rank. The last four theorems check the order arithmetic, including the strict improvement in (6), given the stated degree, return and shift inequalities. Graph constructions, the identification of the rank inputs, the intrinsic witness theorem and Ramsey merges remain paper steps or prior inputs.
 
