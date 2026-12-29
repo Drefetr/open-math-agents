@@ -1,0 +1,3 @@
+{"n":13,"r":4,"h":3,"supports":[27,12,12],"masks":1951,"cost":[1,4,10,64],"pairs":407,"damage":378,"exceptional":4,"refined":48}
+{"n":35,"r":8,"h":4,"supports":[2592,768,750],"masks":10050186,"cost":[1,8,27,93,206],"pairs":3602,"damage":59536,"exceptional":0,"refined":0}
+{"n":35,"r":8,"h":7,"supports":[2592,768,750],"masks":66884038,"cost":[1,8,27,93,206,540,1117,2576],"pairs":176525,"damage":8731848,"exceptional":9396,"refined":553122}

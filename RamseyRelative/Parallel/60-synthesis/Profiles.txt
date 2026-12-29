@@ -1,0 +1,5 @@
+54 33 1,15,72,140,113,30
+52 856 194,482,297,49,2
+57 both strict inequalities
+port bound 2 {"bodies":1,"extensible":0,"groups":0,"pairs":0}
+port bound 3 {"bodies":11,"extensible":5,"groups":10,"pairs":20}

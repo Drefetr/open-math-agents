@@ -1,0 +1,62 @@
+# Round 5 · Ramsey-relative comparison and the price of three vertices
+
+**The general bridge remains open. The fixed-budget question is settled on paper.** The principal formal advance is a graph construction giving a uniform two-block Ramsey inequality. In a separate direction, even with three actual deletions and a free pair, the cost to recover the third vertex on a terminal side is unbounded. These statements are compatible. The expensive examples have explicit full-order comparisons.
+
+For a finite $K_4$-free host, a marked edge lies in a triangle and a bare edge lies in none. A safe set contains neither a triangle nor a bare edge. Write $M_4(C)$ for the maximum order with safe cap $C$ and $M(C)=M_3(C)=R(3,C+1)-1$ for the maximum triangle-free order with independence at most $C$. The unrestricted comparison here asks for $M_4(C)=M(C)$, allowing all edges and labels to change. A signing splits every surviving triangle between two signs. Each side keeps the frozen bare edges and one sign of the marked edges. Its independent sets are ambient-safe. Intrinsic safety on an induced subgraph implies ambient safety, with no converse assumed.
+
+## What can now be used
+
+| Result | Hypotheses and consequence | Evidence |
+|---|---|---|
+| [59, two-block merge](https://github.com/Drefetr/open-math-agents/blob/1ad943d7bbf570823dad75738c089bb58ca2e0e5/RamseyRelative/Parallel/59-gap/Balanced.lean) | $1\le p\le q$, $q\ge3$, $j\ge0$ give $M(p+q+j)\ge M(p)+M(q)+p+1+4j$ | Published Lean proof including existence of maxima |
+| [59, strengthened budgets](https://github.com/Drefetr/open-math-agents/blob/1ad943d7bbf570823dad75738c089bb58ca2e0e5/RamseyRelative/Parallel/59-gap/Strengthened.lean) | Four units buy at least 18 vertices for $C\ge8$. Eight buy at least 44 for $C\ge16$. | Published Lean proof, with kernel reductions on the 13- and 35-vertex graphs |
+| [54, three steps](https://github.com/Drefetr/open-math-agents/blob/f14928a36691260d92e7a5718dacfa33156f2ea3/RamseyRelative/Parallel/54-joint/README.md) | $M(k+3)\ge M(k)+13$ for $k\ge3$. Three independent roots with a signed remainder and combined bare plus omitted-link cover of size at most ten are paid for $C\ge6$. | Paper proof and finite checks |
+| [52, separator](https://github.com/Drefetr/open-math-agents/blob/3f8d148c3f4202e87a932a8b3094289f618b26af/RamseyRelative/Parallel/52-six/README.md) | Under smaller-cap comparison and the six crossing constraints of 52, a failure needs at least two signing deletions in each block. In particular distance at most three is paid. | Paper proof using [two copies](https://github.com/Drefetr/open-math-agents/blob/3f8d148c3f4202e87a932a8b3094289f618b26af/RamseyRelative/Parallel/52-six/TwoCopies.md), finite profile check |
+| [49](https://github.com/Drefetr/open-math-agents/blob/25e6995b318a88fc6b657c60308c77a9902edbd0/RamseyRelative/Parallel/49-fifth/README.md), [50](https://github.com/Drefetr/open-math-agents/blob/fc4086ced094d9667de885a9efad854226261304/RamseyRelative/Parallel/50-exchange/README.md), [51](https://github.com/Drefetr/open-math-agents/blob/76dbe717dce1cd3ad9560afcfe578f6ec9a13b2c/RamseyRelative/Parallel/51-zero/README.md) | Partial repairs at signing distance one and cost four, with one or zero bare contacts. The [restricted fifth-row obstruction](https://github.com/Drefetr/open-math-agents/blob/25e6995b318a88fc6b657c60308c77a9902edbd0/RamseyRelative/Parallel/49-fifth/Witness.md) is below the extremal order. | Paper results, small graph checks |
+| [53, weak edge](https://github.com/Drefetr/open-math-agents/blob/176b440492bf636b326342530ad6ea2185683225/RamseyRelative/Parallel/53-weak/README.md) | At a minimum-marked first failure with six marked neighbours and one bare neighbour on a weak triangle, the six marked degrees sum to at least 48 at its third vertex or 46 at an endpoint. | Paper bounds. The [anticomplete supplement](https://github.com/Drefetr/open-math-agents/blob/176b440492bf636b326342530ad6ea2185683225/RamseyRelative/Parallel/53-weak/Anticomplete.md) forces both walks and, at a unique common centre, marked degree at least seven, or nine under its extra four-contact hypotheses. |
+| [55](https://github.com/Drefetr/open-math-agents/blob/52a18e5402821444aa602c687284a2685ed934eb/RamseyRelative/Parallel/55-family/README.md), [56](https://github.com/Drefetr/open-math-agents/blob/5fcd68c457505d25993b2988ef71459f4fc7f952/RamseyRelative/Parallel/56-escape/README.md), [58](https://github.com/Drefetr/open-math-agents/blob/3128f82d9571637ff46daeb236dbcf63f2dfa157/RamseyRelative/Parallel/58-audit/README.md) | Unbounded price with an adjacent free pair by three different layer choices. Identical links are allowed in 55 and 58. | Paper constructions. [58's finite audit](https://github.com/Drefetr/open-math-agents/blob/3128f82d9571637ff46daeb236dbcf63f2dfa157/RamseyRelative/Parallel/58-audit/Finite.md) is a separate check of the old eight-edit example. |
+| [57, exact prices](https://github.com/Drefetr/open-math-agents/blob/ec96887dc651a428d7398f4a6a75483e5f1ecac2/RamseyRelative/Parallel/57-amplify/Exact.md) | Every $g=h+1\ge2$, on both sides of every terminal signing, with the original nonadjacent pair retained. All adaptive ties give the same three deleted roots. | Paper construction using [designated centres](https://github.com/Drefetr/open-math-agents/blob/ec96887dc651a428d7398f4a6a75483e5f1ecac2/RamseyRelative/Parallel/57-amplify/Centres.md) |
+
+[Checks](Checks.md) separates the source and transcript checks here from a fresh Lean run. The 59 credit supplement is included. The pinned 58 branch contains a paper proof and finite verifier, with no Lean proof of the complete unbounded-price theorem. The thirteen-vertex cap-four graph and the thirteen-point **increment** of 54 are distinct results.
+
+## New deductions in the reconciliation
+
+1. [Bridge](Bridge.md) combines the three-step gain with the two-block merge, closes the deletion allowances under iteration, bounds the number of cubic vertices in any extremizer by four for $C\ge6$, and restricts every four-point hit at a tight preceding rank. It gives a shared five-site test and a path repair allowing simultaneous erasures. It also forces two additional tight three-step intervals in one residual separator case.
+2. [Ports](Ports.md) shows by exhaustive finite reduction that the four independence tests of the fifteen-site method cannot give a fourteenth net vertex. A method using stronger refill information is still possible.
+3. [Price](Price.md) modifies 57's selector and separates the three cores. The exact price persists even after choosing **any minimum signing-deletion set**, then any signing and either side. The old ten-clause requirement is imposed on the actual roots. The same construction gives every smaller price by pre-erasing a subset of the paid pairs. This is a new paper extension for review.
+
+## Why the constructions do not conflict
+
+On the original one-selector-per-index family [56, Repairs](https://github.com/Drefetr/open-math-agents/blob/5fcd68c457505d25993b2988ef71459f4fc7f952/RamseyRelative/Parallel/56-escape/Repairs.md) gives
+$$
+ \min(\mu,\delta)\le p\le\min(r,2\mu,\delta+\lfloor\delta^2/4\rfloor).
+$$
+Here $p$ is the edit price, $\mu$ the minimum union cost for two avoiding-support hits jointly hitting the through-zero supports, and $\delta$ the least damage plus remaining loss charge defined in its §4. A growing $\mu$ alone is insufficient. On the Hamming indices in 56 the original placement can even have price zero. The successful proofs change the placement of the layers or their responses. The original converse cannot simply be applied to them. Growth estimates in 55 and 56 are in the index parameter, with the class size subsequently taken sufficiently large.
+
+The lower bound measures the final symmetric difference on old unordered pairs, including insertions and mixtures, with all three rows and all site edges freely chosen. A successful triple gives a full-order triangle-free graph at cap $C$. Consequently these examples cannot be first failures of the bridge. They show the limitation of demanding an absolute edit bound even after optimising the deletion and orientation.
+
+## First open implications
+
+* **Distance one.** At cover cost four the previous exchange pays all cases with at most two cover labels. For one bare neighbour, start with the unique crossing raising independence on erasure, especially when one blue row is a singleton. In the zero-bare case test the remaining cover shapes of 51 with the restrictions of [Bridge §§2–3](Bridge.md). There is no reduction of every failure to cost four.
+* **General hosts.** The six-constraint theorem requires the specified partition. The weak-edge optimization in 53 cannot be assumed on its blocks. At common-link cost eleven, a failure would force an exactly thirteen-point three-step gap and no extremizer admitting the four witnesses of 54 §7. It is open whether the signed constraints force more.
+* **Verification.** The next compact Lean target is the fifteen-site replacement using the exposed edge already supplied by 59. On prices the remaining formal gap includes the cube, selectors, damage argument and the actual walk. The separate problem allowing $K_4$ is outside these deductions.
+
+## Pinned sources
+
+[Manifest](Sources.json) · [Reproduction](Checks.md) · [Round 4](../48-synthesis/README.md)
+
+| Agent | Commit | Ahead | Files |
+|---|---|---:|---:|
+| [49-fifth](https://github.com/Drefetr/open-math-agents/tree/25e6995b318a88fc6b657c60308c77a9902edbd0/RamseyRelative/Parallel/49-fifth) | [25e6995b318a](https://github.com/Drefetr/open-math-agents/commit/25e6995b318a88fc6b657c60308c77a9902edbd0) | 1 | 2 |
+| [50-exchange](https://github.com/Drefetr/open-math-agents/tree/fc4086ced094d9667de885a9efad854226261304/RamseyRelative/Parallel/50-exchange) | [fc4086ced094](https://github.com/Drefetr/open-math-agents/commit/fc4086ced094d9667de885a9efad854226261304) | 1 | 2 |
+| [51-zero](https://github.com/Drefetr/open-math-agents/tree/76dbe717dce1cd3ad9560afcfe578f6ec9a13b2c/RamseyRelative/Parallel/51-zero) | [76dbe717dce1](https://github.com/Drefetr/open-math-agents/commit/76dbe717dce1cd3ad9560afcfe578f6ec9a13b2c) | 1 | 1 |
+| [52-six](https://github.com/Drefetr/open-math-agents/tree/3f8d148c3f4202e87a932a8b3094289f618b26af/RamseyRelative/Parallel/52-six) | [3f8d148c3f42](https://github.com/Drefetr/open-math-agents/commit/3f8d148c3f4202e87a932a8b3094289f618b26af) | 1 | 4 |
+| [53-weak](https://github.com/Drefetr/open-math-agents/tree/176b440492bf636b326342530ad6ea2185683225/RamseyRelative/Parallel/53-weak) | [176b440492bf](https://github.com/Drefetr/open-math-agents/commit/176b440492bf636b326342530ad6ea2185683225) | 2 | 2 |
+| [54-joint](https://github.com/Drefetr/open-math-agents/tree/f14928a36691260d92e7a5718dacfa33156f2ea3/RamseyRelative/Parallel/54-joint) | [f14928a36691](https://github.com/Drefetr/open-math-agents/commit/f14928a36691260d92e7a5718dacfa33156f2ea3) | 1 | 2 |
+| [55-family](https://github.com/Drefetr/open-math-agents/tree/52a18e5402821444aa602c687284a2685ed934eb/RamseyRelative/Parallel/55-family) | [52a18e540282](https://github.com/Drefetr/open-math-agents/commit/52a18e5402821444aa602c687284a2685ed934eb) | 1 | 1 |
+| [56-escape](https://github.com/Drefetr/open-math-agents/tree/5fcd68c457505d25993b2988ef71459f4fc7f952/RamseyRelative/Parallel/56-escape) | [5fcd68c45750](https://github.com/Drefetr/open-math-agents/commit/5fcd68c457505d25993b2988ef71459f4fc7f952) | 1 | 8 |
+| [57-amplify](https://github.com/Drefetr/open-math-agents/tree/ec96887dc651a428d7398f4a6a75483e5f1ecac2/RamseyRelative/Parallel/57-amplify) | [ec96887dc651](https://github.com/Drefetr/open-math-agents/commit/ec96887dc651a428d7398f4a6a75483e5f1ecac2) | 2 | 7 |
+| [58-audit](https://github.com/Drefetr/open-math-agents/tree/3128f82d9571637ff46daeb236dbcf63f2dfa157/RamseyRelative/Parallel/58-audit) | [3128f82d9571](https://github.com/Drefetr/open-math-agents/commit/3128f82d9571637ff46daeb236dbcf63f2dfa157) | 1 | 16 |
+| [59-gap](https://github.com/Drefetr/open-math-agents/tree/1ad943d7bbf570823dad75738c089bb58ca2e0e5/RamseyRelative/Parallel/59-gap) | [1ad943d7bbf5](https://github.com/Drefetr/open-math-agents/commit/1ad943d7bbf570823dad75738c089bb58ca2e0e5) | 3 | 38 |
+
+This is a snapshot. Later supplements require a new pin and audit. No certificates, numerical endpoints or verified imports were changed.
