@@ -1,0 +1,14 @@
+Grid strip matching and independent witnesses 1408
+Single-copy deficits (psi packets 1,3 and both triggers), rivals 0..7
+original [12, 13, 13, 13, 13, 14, 14, 14]
+short [3, 4, 4, 4, 4, 5, 5, 5]
+Three rival lists, Hall / deficient / joint tests 247 96 657514
+Negative control lists [1,1,2] as bit masks, deficits [1, 1, 0]
+k, occupancy tests, maximum refunds by vacancies 1 27 [0, 1, 1]
+k, occupancy tests, maximum refunds by vacancies 2 2916 [0, 1, 2, 2]
+k, occupancy tests, maximum refunds by vacancies 3 2657205 [0, 1, 2, 3, 3]
+k, one-cycle vacancy schedules 1 5
+k, one-cycle vacancy schedules 2 46
+k, one-cycle vacancy schedules 3 697
+k, one-cycle vacancy schedules 4 15276
+Upper and exact site-mask comparisons 1055

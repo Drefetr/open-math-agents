@@ -1,0 +1,212 @@
+Input SHA-256
+5004b05bc8707731caf20ffe566f51743507277c5486b95f6bceea00f6df7a62  Candidates.lean
+2dc0db35e48523c7b49dde2d365ed45130d29971abc584cb41332a9eee554a9f  Capacity.lean
+68b4b7aee0afca51744e5a1f7e547fdb957b6a36a58ec0b5981866997a4e6da1  Exchange.lean
+d579d1fd95abddff0887f7068a4078d864d95e531ed6bc53fe199c8378dba340  Pivot.lean
+2d4f22c3b8dad0093a7bdbffc007b3ced93c8245421ccc6f9ca1f53fde71dec2  Capacity.patch
+patching file Capacity.lean
+Lean (version 4.34.1, wasm32-unknown-emscripten, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Staged SHA-256
+f7e0535e64e146ba0e4221c83e43f9786716debb7873d23a65bf7c8a40a378db  Candidates.lean
+4416e16cd73b1011927bf69a97dcf4e4949536e68483422f3861547af33df17d  Capacity.lean
+68b4b7aee0afca51744e5a1f7e547fdb957b6a36a58ec0b5981866997a4e6da1  Exchange.lean
+d579d1fd95abddff0887f7068a4078d864d95e531ed6bc53fe199c8378dba340  Pivot.lean
+4a03c74e27358da391f3535f59c349f3258b712466a1d1d8113cd31439324960  FiniteCount.lean
+deb6f1aaa0c1f2076d82879d6ee862c2f356bd690d27445929f008d0c385916c  SevenSites.lean
+20f889064d960f3044a28233dd4caa9a47f939ac324c5d948a12c2c7ce85df57  Obstruction.lean
+17b374c41085cdccdb87ab130ce647df24f2938f6ad8a7b57d533b195fd4f3b7  LowerTrace.lean
+4d1706861411f74c9eb7d12aa935a9d3f72f47f7b6aa3ff407ac2a613c94cb1b  Deletion.lean
+71b48e27b386e460c68a6e1aee0a3928c6f56831976bb99af0fafc077af9312e  Budget.lean
+14ae82ddd22d0a3b031fdb21e2c32d13b2289360433fd86c26eb5ee419e90aea  Audit.lean
+Checking Candidates
+'Erdos151.RamseyRelative.DegreeThree.root_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.residual_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.neighbours_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.spoke_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.two_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.DegreeThree.repair_cap' depends on axioms: [propext, Quot.sound]
+PASS Candidates
+Unpatched Capacity diagnostics (separate negative control)
+/src/Original.lean:31:2: error: Too many variable names provided at alternative `edge`: 5 provided, but 4 expected
+/src/Original.lean:39:2: error: Too many variable names provided at alternative `step`: 10 provided, but 9 expected
+Checking Capacity
+'Erdos151.RamseyRelative.Components.lower_obstruction' depends on axioms: [propext, Quot.sound]
+PASS Capacity
+Checking Exchange
+'Erdos151.RamseyRelative.Bipartite.exchange_bound' depends on axioms: [propext, Quot.sound]
+'Erdos151.RamseyRelative.Bipartite.seven_bound' depends on axioms: [propext, Quot.sound]
+PASS Exchange
+Checking Pivot
+'Erdos151.RamseyRelative.PrivatePivot.first_pair' depends on axioms: [propext, Quot.sound]
+'Erdos151.RamseyRelative.PrivatePivot.second_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.PrivatePivot.pivot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Pivot
+Checking FiniteCount
+PASS FiniteCount
+Checking SevenSites
+PASS SevenSites
+Checking Obstruction
+PASS Obstruction
+Checking LowerTrace
+PASS LowerTrace
+Checking Deletion
+PASS Deletion
+Checking Budget
+'Erdos151.RamseyRelative.Direct.no_budget_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.Direct.y_pair_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.Direct.incompatible_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.RamseyRelative.Direct.no_extension_of_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Budget
+Checking Audit
+Erdos151.RamseyRelative.Components.odd_colours {α : Type} {J : α → α → Prop} {Q Y V : α → Prop}
+  (cov : Inside Q (BothRows Y V)) (yi : Independent J Y) (vi : Independent J V) {a b : α} (path : OddOn J Q a b) :
+  Y a ∧ V b ∨ V a ∧ Y b
+'Erdos151.RamseyRelative.Components.odd_colours' does not depend on any axioms
+Erdos151.RamseyRelative.Components.blocked_points_avoided {α : Type} {J : α → α → Prop} {Q Y V : α → Prop}
+  (cov : Inside Q (BothRows Y V)) (yi : Independent J Y) (vi : Independent J V) : Apart (BothRows Y V) (Excluded J Q)
+'Erdos151.RamseyRelative.Components.blocked_points_avoided' does not depend on any axioms
+Erdos151.RamseyRelative.Components.force_points {α : Type} {J : α → α → Prop} {m : (α → Prop) → Nat}
+  {P Z S B R : α → Prop} {r : Nat} (family : Witnesses J m r P Z S B) (hit : Hits J m r P R) (sub : Inside R Z)
+  (avoid : Apart R B) : Inside S R
+'Erdos151.RamseyRelative.Components.force_points' does not depend on any axioms
+Erdos151.RamseyRelative.Components.lower_obstruction {α : Type} {J : α → α → Prop} {m : (α → Prop) → Nat}
+  {P Z Q L Y V K : α → Prop} {k : Nat} (mono : ∀ (A B : α → Prop), Inside A B → m A ≤ m B)
+  (union_le : ∀ (A B : α → Prop), m (BothRows A B) ≤ m A + m B) (cap : Capped J m k Z)
+  (pins : Witnesses J m (k + 2) P Z Q fun x => False) (rest : Witnesses J m (k + 2) P Z L (Excluded J Q))
+  (size : m L = 2 * k) (yi : Independent J Y) (vi : Independent J V) (yz : Inside Y Z) (vz : Inside V Z)
+  (top : Hits J m (k + 2) P (BothRows Y V)) (disjoint : Apart V K) : ¬Hits J m k Z K
+'Erdos151.RamseyRelative.Components.lower_obstruction' depends on axioms: [propext, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_nil {α : Type} (S : α → Prop) : weight S [] = 0
+'Erdos151.RamseyRelative.Direct.weight_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_cons {α : Type} (S : α → Prop) (a : α) (xs : List α) :
+  weight S (a :: xs) = (if S a then 1 else 0) + weight S xs
+'Erdos151.RamseyRelative.Direct.weight_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_append {α : Type} (S : α → Prop) (xs ys : List α) :
+  weight S (xs ++ ys) = weight S xs + weight S ys
+'Erdos151.RamseyRelative.Direct.weight_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_map {α β : Type} (S : β → Prop) (f : α → β) (xs : List α) :
+  weight S (List.map f xs) = weight (fun a => S (f a)) xs
+'Erdos151.RamseyRelative.Direct.weight_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_mono {α : Type} (xs : List α) (A B : α → Prop) (h : Inside A B) :
+  weight A xs ≤ weight B xs
+'Erdos151.RamseyRelative.Direct.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_union_le {α : Type} (xs : List α) (A B : α → Prop) :
+  weight (BothRows A B) xs ≤ weight A xs + weight B xs
+'Erdos151.RamseyRelative.Direct.weight_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.weight_insert {α : Type} (x : α) (S : α → Prop) (hx : ¬S x) (xs : List α)
+  (nd : xs.Nodup) : weight (Erdos151.RamseyRelative.DegreeThree.Insert x S) xs = weight S xs + if x ∈ xs then 1 else 0
+'Erdos151.RamseyRelative.Direct.weight_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.Enumeration.mono {α : Type} (d : Enumeration α) (A B : α → Prop) (h : Inside A B) :
+  d.card A ≤ d.card B
+'Erdos151.RamseyRelative.Direct.Enumeration.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.Enumeration.union_le {α : Type} (d : Enumeration α) (A B : α → Prop) :
+  d.card (BothRows A B) ≤ d.card A + d.card B
+'Erdos151.RamseyRelative.Direct.Enumeration.union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.Enumeration.counts {α : Type} (d : Enumeration α) : Counts d.card
+'Erdos151.RamseyRelative.Direct.Enumeration.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.Enumeration.card_sum {α β : Type} (d : Enumeration α) (e : Enumeration β)
+  (S : α ⊕ β → Prop) : (d.sum e).card S = (d.card fun i => S (Sum.inl i)) + e.card fun i => S (Sum.inr i)
+'Erdos151.RamseyRelative.Direct.Enumeration.card_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.adj_symm (a b : Site) : Adj a b → Adj b a
+'Erdos151.RamseyRelative.Direct.adj_symm' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.adj_irr (a : Site) : ¬Adj a a
+'Erdos151.RamseyRelative.Direct.adj_irr' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.neighbours_independent (s : Site) : Independent Adj (Adj s)
+'Erdos151.RamseyRelative.Direct.neighbours_independent' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.degree_y : degree Site.y = 3
+'Erdos151.RamseyRelative.Direct.degree_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.degree_v : degree Site.v = 4
+'Erdos151.RamseyRelative.Direct.degree_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.pairYV_independent : Independent Adj pairYV
+'Erdos151.RamseyRelative.Direct.pairYV_independent' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.card_pairYV : sites.card pairYV = 2
+'Erdos151.RamseyRelative.Direct.card_pairYV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.independent_iff {α : Type} {J : α → α → Prop} {R : Rows α} (D : Site ⊕ α → Prop) :
+  Independent (graph J R) D ↔
+    (Independent Adj fun s => D (Sum.inl s)) ∧
+      (Independent J fun i => D (Sum.inr i)) ∧ Avoids R (fun s => D (Sum.inl s)) fun i => D (Sum.inr i)
+'Erdos151.RamseyRelative.Direct.independent_iff' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.cap_iff {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop} {d : Enumeration α}
+  {C : Nat} : Capped (graph J R) (sites.sum d).card C (region P) ↔ Occupation d J P C R
+'Erdos151.RamseyRelative.Direct.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.triangle_iff {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop}
+  (sub : ∀ (s : Site), Inside (R s) P) : TriangleFreeOn (graph J R) (region P) ↔ TriangleFreeOn J P ∧ Legal J R
+'Erdos151.RamseyRelative.Direct.triangle_iff' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.fits_of_graph {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop}
+  {d : Enumeration α} {C : Nat} (sub : ∀ (s : Site), Inside (R s) P) (tf : TriangleFreeOn (graph J R) (region P))
+  (cap : Capped (graph J R) (sites.sum d).card C (region P)) : Fits d J P C R
+'Erdos151.RamseyRelative.Direct.fits_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.row_neighbours_independent {α : Type} {J : α → α → Prop} {R : Rows α} (law : Legal J R)
+  (s : Site) : Independent (graph J R) (Sum.elim (Adj s) (R s))
+'Erdos151.RamseyRelative.Direct.row_neighbours_independent' depends on axioms: [propext]
+Erdos151.RamseyRelative.Direct.row_degree {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop} {d : Enumeration α}
+  {C : Nat} (h : Fits d J P C R) (s : Site) : d.card (R s) + degree s ≤ C
+'Erdos151.RamseyRelative.Direct.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.y_bound {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop} {d : Enumeration α}
+  {C : Nat} (h : Fits d J P C R) : d.card (R Site.y) ≤ C - 3
+'Erdos151.RamseyRelative.Direct.y_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.v_bound {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop} {d : Enumeration α}
+  {C : Nat} (h : Fits d J P C R) : d.card (R Site.v) ≤ C - 4
+'Erdos151.RamseyRelative.Direct.v_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.pair_hits_tops {α : Type} {J : α → α → Prop} {R : Rows α} {P : α → Prop}
+  {d : Enumeration α} {C : Nat} (h : Fits d J P C R) : Hits J d.card (C - 1) P (BothRows (R Site.y) (R Site.v))
+'Erdos151.RamseyRelative.Direct.pair_hits_tops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.two_colour_union {α : Type} {J : α → α → Prop} {Y V : α → Prop} (yi : Independent J Y)
+  (vi : Independent J V) : TwoColourable J (BothRows Y V)
+'Erdos151.RamseyRelative.Direct.two_colour_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.rows_outside {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop}
+  {R : Rows α} {C : Nat} (h : Fits d J P C R) :
+  Inside (BothRows (R Site.y) (R Site.v)) (outside P (R Site.x) (R Site.z))
+'Erdos151.RamseyRelative.Direct.rows_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.rows_support {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop}
+  {R : Rows α} {C : Nat} (h : Fits d J P C R) :
+  Support d J P (outside P (R Site.x) (R Site.z)) C (BothRows (R Site.y) (R Site.v))
+'Erdos151.RamseyRelative.Direct.rows_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.support_bound {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop}
+  {R : Rows α} {C : Nat} (h : Fits d J P C R) : d.card (BothRows (R Site.y) (R Site.v)) + 1 ≤ 2 * (C - 3)
+'Erdos151.RamseyRelative.Direct.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.no_fit {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop} {R : Rows α}
+  {C : Nat} (big : Large d J P (outside P (R Site.x) (R Site.z)) C) : ¬Fits d J P C R
+'Erdos151.RamseyRelative.Direct.no_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.no_extension {α : Type} {J : α → α → Prop} {d : Enumeration α} {P X X' : α → Prop}
+  {C : Nat} (big : Large d J P (outside P X X') C) : ¬Extension d J P C X X'
+'Erdos151.RamseyRelative.Direct.no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.force_both {α : Type} {J : α → α → Prop} {d : Enumeration α} {P Z Q B L : α → Prop}
+  {C : Nat} (pins : Witnesses J d.card (C - 1) P Z Q fun x => False)
+  (rest : Witnesses J d.card (C - 1) P Z B (Excluded J Q)) (h : Support d J P Z C L) : Inside (BothRows Q B) L
+'Erdos151.RamseyRelative.Direct.force_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.large_of_witnesses {α : Type} {J : α → α → Prop} {d : Enumeration α} {P Z Q B : α → Prop}
+  {C : Nat} (pins : Witnesses J d.card (C - 1) P Z Q fun x => False)
+  (rest : Witnesses J d.card (C - 1) P Z B (Excluded J Q)) (size : 2 * (C - 3) ≤ d.card (BothRows Q B)) :
+  Large d J P Z C
+'Erdos151.RamseyRelative.Direct.large_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.witness_obstruction {α : Type} {J : α → α → Prop} {d : Enumeration α}
+  {P X X' Q B : α → Prop} {C : Nat} (pins : Witnesses J d.card (C - 1) P (outside P X X') Q fun x => False)
+  (rest : Witnesses J d.card (C - 1) P (outside P X X') B (Excluded J Q)) (size : 2 * (C - 3) ≤ d.card (BothRows Q B)) :
+  ¬Extension d J P C X X'
+'Erdos151.RamseyRelative.Direct.witness_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.lower_hit {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop} {R : Rows α}
+  {C : Nat} (h : Fits d J P C R) :
+  Hits J d.card (C - 3) (outside P (R Site.x) (R Site.z)) (BothRows (R Site.u) (R Site.w))
+'Erdos151.RamseyRelative.Direct.lower_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.lower_trace_obstruction {α : Type} {J : α → α → Prop} {d : Enumeration α}
+  {P Q L X X' : α → Prop} {k : Nat} (cap : Capped J d.card k (outside P X X'))
+  (pins : Witnesses J d.card (k + 2) P (outside P X X') Q fun x => False)
+  (rest : Witnesses J d.card (k + 2) P (outside P X X') L (Excluded J Q)) (size : d.card L = 2 * k) :
+  ¬Extension d J P (k + 3) X X'
+'Erdos151.RamseyRelative.Direct.lower_trace_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.outside_edit {α : Type} {P A A' X X' : α → Prop} (edit : Edit A A' X X') :
+  Inside (outside P X X') (outside P A A') ∨
+    ∃ a, Exclusive A A' a ∧ Inside (outside P X X') (Erdos151.RamseyRelative.DegreeThree.Insert a (outside P A A'))
+'Erdos151.RamseyRelative.Direct.outside_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.large_restrict {α : Type} {J : α → α → Prop} {d : Enumeration α} {P : α → Prop} {C : Nat}
+  {Z Z' : α → Prop} (big : Large d J P Z C) (sub : Inside Z' Z) : Large d J P Z' C
+'Erdos151.RamseyRelative.Direct.large_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.RamseyRelative.Direct.no_single_deletion {α : Type} {J : α → α → Prop} {d : Enumeration α} {P A A' : α → Prop}
+  {C : Nat} (old : Large d J P (outside P A A') C)
+  (released :
+    ∀ (a : α), Exclusive A A' a → Large d J P (Erdos151.RamseyRelative.DegreeThree.Insert a (outside P A A')) C)
+  (X X' : α → Prop) : Edit A A' X X' → ¬Extension d J P C X X'
+'Erdos151.RamseyRelative.Direct.no_single_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit
+PASS wasm34

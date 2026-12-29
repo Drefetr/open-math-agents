@@ -1,0 +1,59 @@
+Components  14e3e56b03c910133d5465c190097095e6c2835109e4da5389bef1075a8a2635  exact
+Parallel/01-release  56e4b9324f4b100cca0e764da437a9030f41b7c0f85e53ee1d23481622ccc97d  ran
+rank b-0: xz xu xw xt yu yv yw zu zw zt uw vt
+rank b-1: xzu xzw xzt xuw yuw zuw
+rank b-2: xzuw
+site masks: 128 independent: 27 trace tests: 576
+core selections passing guard test at 32,31: 2 64
+cycle contact tests: 288
+local slots: 1202 sign/release cases: 4948 losing zero/one cycle labels: 3940 1008
+Parallel/02-resilient  2032eaa5ba845f008010cb171959fa1b7fedd6bac6318a4aa2e8158c673785d9  ran
+Sites: independent sets by size [1, 7, 12, 6, 1, 0, 0, 0]
+Boundary and cores: vertices, edges, triangles, full safe choices 246 801 364 12
+Block None rank, releases covered, witness patterns 115176 921120 1924
+Block 0 rank, releases covered, witness patterns 47 368 44
+Block 1 rank, releases covered, witness patterns 47 368 44
+Paths: s, pairs, endpoint releases, pin tests 6 56 112 36
+Paths: s, pairs, endpoint releases, pin tests 8 106 212 64
+Paths: s, pairs, endpoint releases, pin tests 10 172 344 100
+Cycle formula, forbidden subsets 87376
+Cycle rank, decoys, distinct pairs 606000 100 4950
+Opposite-parity erasure patterns including all five choices 550
+Slots, labels, penalty cycles, block rank 3 3 7425 4499550003
+Slots, labels, penalty cycles, block rank 128 160 10318400 6252950400128
+Reduced block loss tests 32768
+Path length, cycles, release multisets 6 138 38503
+Path length, cycles, release multisets 8 255 130816
+Path length, cycles, release multisets 10 408 334153
+Parallel/03-frontier  9879352d1ffbf04f2d88e45d3349df4128a8ac81b6d4ac0deacd386b9c8bf336  exact
+Parallel/04-signed  c2f0c998a881c04f103095ae2b0a9351afe1c189fbac53c07f0e4110a3861530  ran
+prescribed vertices=11626 edges=147737 triangles=96
+selector units=4 full cuts=144 length=420
+projections=36 candidate subsets=1024 independent covers=0
+directed pairs=8 private top incidences=192 cycle checks=49104
+opposite-centre payments=8 contacts removed per payment=8
+site sets=27 occupation checks on displayed sets=63936
+Parallel/05-free  299152821e42667e7e1a3c1ce4996b51b4c94c6e33b7c373beae46ab731ee7ad  ran
+gadgets: 512 prefix subsets, 8 token subsets, 9 path contacts
+residual: fixed=44127, assignments=2311519, feasible=6524
+pivot: tuples=88534, ordinary=76852, nested=11682
+three pivots: pairs=9860, constructions=60
+Parallel/06-topology  c76d51a18b8ce2eea70b189c022eafafd2914228cb28023518e8815334a6a3fc  exact
+Parallel/08-batch  96c8c6be8dc7466b7f58e5b3e6270b2b1844d0f16df1e641be3f3b36e6bc6920  ran
+d=2 local=27 independent tuples=612 tight=82
+d=2 skeleton=356 tops=16 deletion tests=128 lower witnesses=18
+d=3 local=27 independent tuples=14744 tight=646
+d=3 skeleton=552 tops=48 deletion tests=288 lower witnesses=128
+Parallel/09-search  fd984dcb1ce52bce6e1577faac49b509b8e1d2237dda5c0f959419b09bbc593a  exact
+verified 104 tests
+Parallel/10-audit  0fb960da70c646710632c4419c1a819cae14040851a27a9edc6db5689f9b1f7f  ran
+Independent site sets by size 0..4 1 7 12 6 1
+Boundary plus cores: edges, bare, marked, triangles 273 65 208 124
+Core (2, 3) safe counts by 0/1/2 prohibited opposite vertices at sizes 32,31,30 (0, 0, 2) (0, 8, 56) (12, 260, 756)
+Core (4, 5) safe counts by 0/1/2 prohibited opposite vertices at sizes 32,31,30 (0, 0, 2) (0, 8, 56) (12, 260, 756)
+Unrestricted samples, stars, conditional tables, losses by cause, excess counts 23352 116760 14200 (50880, 43480, 43480) 27000
+External pin samples, stars, conditional tables, losses by cause, excess counts 5090 25450 9236 (1732, 3910, 3910) 760
+Leaf block maxima at 0,1,2 slots occupied [46, 47, 47] avoided, replaced 80 12
+Path block maxima at 0,1,2 slots occupied [56, 57, 57] avoided, replaced 318 24
+Admissible designated hitting sets across two shores 6
+Independent site sets by size [1, 7, 12, 6, 1]

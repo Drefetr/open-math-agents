@@ -1,0 +1,22 @@
+python3 -B device.py
+Local packets, full choices, circular loss tests 5 5 64
+External pressure intervals 10
+Small coordinate multiplicity tests 20764
+python3 -B hybrid.py
+k d+ d- partner-tests budget-tests local-edits projected-row-pairs
+1 2 3 22 1280 38 3764
+2 4 3 76 5120 292 15524
+3 4 5 212 20480 2150 63044
+4 6 5 524 81920 16274 254084
+python3 -B batches.py
+distinct-row rank patterns=64
+site-edits=1 rank=4 masks=29 trace-tests=348
+distinct-row rank patterns=64
+site-edits=2 rank=3 masks=25 trace-tests=500
+n=3 triangle-free=7 single=6 double=0 clone-tests=56
+n=4 triangle-free=41 single=72 double=0 clone-tests=656
+n=5 triangle-free=388 single=960 double=0 clone-tests=12416
+n=6 triangle-free=5789 single=16920 double=2520 clone-tests=0
+n=9 fixed triples with all admissible cross edges=283
+adjacent centres leaves-each=6 before=12 after=13
+adjacent centres leaves-each=7 before=14 after=14
