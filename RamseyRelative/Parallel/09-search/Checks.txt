@@ -1,0 +1,94 @@
+python3 -B local_bound.py
+contacts, profiles, labelled edge patterns 0 0 0
+contacts, profiles, labelled edge patterns 1 0 0
+contacts, profiles, labelled edge patterns 2 0 0
+contacts, profiles, labelled edge patterns 3 0 0
+contacts, profiles, labelled edge patterns 4 1 13
+with opposite shore 4 4 5 2 4
+simultaneous local model 4 4 5 5 OK (no cap claim)
+python3 -B family.py
+Base safe maxima, distinct exterior parts 214 114
+Ambient rows R,S both hit every safe 19-set in the core
+Independent neighbourhoods, capped, rejected 4249546 1114844 3134702
+Sign, core tops, residual ranks off K and off T 0 2 16 17
+Sign, core tops, residual ranks off K and off T 1 3 16 17
+Connected accepted hosts x orientation/edit tests 1114844 x 96
+Sign, anchor shore, opposite row, shared label, candidates, min rank, K
+0 0 0 6 831 15 [7, 8, 9, 10, 11, 23, 24, 27, 28, 29, 30, 33, 38, 39, 40, 48, 50]
+0 0 1 11 1062 15 [6, 7, 10, 12, 13, 14, 22, 26, 28, 30, 31, 35, 36, 37, 51, 52, 53]
+0 1 0 6 936 15 [10, 11, 12, 13, 22, 24, 35, 36, 37, 38, 47, 50, 52, 53, 54, 59]
+0 1 1 11 970 15 [6, 7, 8, 9, 26, 27, 28, 35, 38, 39, 40, 41, 48, 51, 53, 55, 58, 59]
+1 0 0 18 1503 17 [6, 7, 14, 15, 20, 21, 24, 25, 27, 29, 31, 32, 33, 45, 46, 50]
+1 0 1 15 1616 17 [8, 9, 14, 16, 17, 18, 19, 26, 27, 28, 29, 31, 32, 34, 42, 43, 53]
+1 1 0 15 1336 17 [18, 19, 22, 24, 25, 35, 41, 44, 45, 46, 50, 52, 53, 54, 56, 57]
+1 1 1 18 1577 17 [14, 15, 16, 17, 27, 28, 29, 38, 41, 42, 43, 44, 48, 49, 53, 55, 57, 58]
+python3 -B slots.py
+Four mixed base tests at safe size 20 passed
+Sign, shore, top in anchors, opposite point 0 0 [6, 7, 8, 9, 10, 11, 12, 13, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] 35
+Sign, shore, top in anchors, opposite point 0 1 [6, 11, 35, 36, 37, 38, 39, 40, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] 7
+Sign, shore, top in anchors, opposite point 1 0 [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] 41
+Sign, shore, top in anchors, opposite point 1 1 [15, 18, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] 14
+order  edgeless  blocked-bip  nonbip  edits-yes/no by category (including keep)
+2 1 1 0 [[104, 0], [96, 0], [0, 0]]
+3 1 6 0 [[120, 0], [648, 0], [0, 0]]
+4 1 40 0 [[144, 0], [4992, 0], [0, 0]]
+5 0 225 12 [[0, 0], [32000, 0], [1488, 144]]
+6 0 355 180 [[0, 0], [56280, 0], [22320, 6480]]
+7 0 35 0 [[0, 0], [5880, 0], [0, 0]]
+8 0 35 0 [[0, 0], [6720, 0], [0, 0]]
+python3 -B check.py
+Tiny seven-row no/yes, outside comparisons 71 206 554
+All 1024 labelled graphs on five points passed the safe-set comparison
+Nonterminal marking, empty ranks, coverage, six host rejections and three bad proofs checked
+Abstract selector m, proof leaves (keep then erasures) 3 [277, 140, 140, 140, 140]
+Abstract selector m, proof leaves (keep then erasures) 4 [777, 390, 354, 390, 354]
+Abstract selector m, proof leaves (keep then erasures) 5 [1761, 882, 802, 882, 802]
+Blockage n, N, C, bare, marked, triangles 22 22 7 55 8 4
+ sign 0 top near lower 7 77 196
+ shore 0 ind bip keep 1 1 1 one-edit yes/total 7 7
+ shore 1 ind bip keep 1 1 1 one-edit yes/total 7 7
+ sign 1 top near lower 7 77 196
+ shore 0 ind bip keep 1 1 1 one-edit yes/total 7 7
+ shore 1 ind bip keep 1 1 1 one-edit yes/total 7 7
+base n, N, C, bare, marked, triangles 60 60 22 195 200 200
+ sign 0 top near lower 2 51 624
+ shore 0 ind bip keep 0 0 0 one-edit yes/total 21 23
+ shore 1 ind bip keep 0 0 0 one-edit yes/total 21 23
+ sign 1 top near lower 3 82 1182
+ shore 0 ind bip keep 0 0 0 one-edit yes/total 21 23
+ shore 1 ind bip keep 0 0 0 one-edit yes/total 21 23
+edge n, N, C, bare, marked, triangles 62 62 23 196 200 200
+ sign 0 top near lower 4 104 1299
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 23 23
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 23 23
+ sign 1 top near lower 6 167 2446
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 23 23
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 23 23
+bridge n, N, C, bare, marked, triangles 63 63 23 200 200 200
+ sign 0 top near lower 7 182 2277
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 23 23
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 23 23
+ sign 1 top near lower 9 272 4094
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 23 23
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 23 23
+Four mixed base tests at safe size 20 passed
+Sign, shore, top in anchors, opposite point 0 0 [6, 7, 8, 9, 10, 11, 12, 13, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] 35
+Sign, shore, top in anchors, opposite point 0 1 [6, 11, 35, 36, 37, 38, 39, 40, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] 7
+Sign, shore, top in anchors, opposite point 1 0 [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] 41
+Sign, shore, top in anchors, opposite point 1 1 [15, 18, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] 14
+cycle4 n, N, C, bare, marked, triangles 72 72 25 285 200 200
+ sign 0 top near lower 24 576 6677
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 27 27
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 27 27
+ sign 1 top near lower 28 705 9180
+ shore 0 ind bip keep 0 1 1 one-edit yes/total 27 27
+ shore 1 ind bip keep 0 1 1 one-edit yes/total 27 27
+ all 112 predictions confirmed
+cycle5 n, N, C, bare, marked, triangles 85 85 28 445 200 200
+ sign 0 top near lower 120 3011 36577
+ shore 0 ind bip keep 0 0 0 one-edit yes/total 31 33
+ shore 1 ind bip keep 0 0 0 one-edit yes/total 31 33
+ sign 1 top near lower 123 3273 44581
+ shore 0 ind bip keep 0 0 0 one-edit yes/total 31 33
+ shore 1 ind bip keep 0 0 0 one-edit yes/total 31 33
+ all 136 predictions confirmed
