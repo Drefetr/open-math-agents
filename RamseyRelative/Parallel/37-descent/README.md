@@ -7,7 +7,9 @@
 * There are joint order bounds for a whole star of unique edges in terms of actual Ramsey differences. They use the surviving triangle witnesses in the remainder.
 * The local conditions alone have a sharp limitation. For any fixed budget of old bare adjacencies one may erase, [Obstruction](Obstruction.md) gives saturated noncolourable hosts with exactly one unique edge resisting **every** reduction of the marked count within that budget. A variant forces arbitrarily many simultaneous defects. These hosts have explicit full comparisons.
 
-All results here are paper proofs. The two companion notes contain the incidence argument and the construction.
+**Follow-up on six thick neighbours.** [Six.md](Six.md) constructs a cap-$(C-1)$ host on $n-3$ labels when the row graph on $A'$ is connected and no four-cycle on $52$ has its two intermediate points in $P$. Smaller-cap induction and an edge merge then give the full comparison. The note also treats simultaneous private-witness demands, gives a second exclusion at the tight order bound and constructs a saturated six-neighbour example below first-failure order.
+
+All results here are paper proofs. The companion notes contain the incidence argument, the obstruction and the six-neighbour analysis.
 
 ## 1. Optimization and markings
 
@@ -166,19 +168,20 @@ For a safe set using $r$ roots, the part in each layer together with the remaini
 
 ## 8. Handoff and provenance
 
-The first open implication is whether, at $n=M_3(C)+1$, one can exclude the **six-thick-neighbour** case of §5 or construct a descent there. The incidence equality supplies a private witness for every triangle at $z$. One concrete next test is to use the two families of $(C-1)$-sets in §5 against a replacement row at $z$ after the second singleton $z5$ appears. A putative repair must account for the witnesses lost at the first step too. For general $h_z$, pass the excesses (2), the root multiplicities (3), (6) and the joint costs (4), (8) to synthesis. [Obstruction](Obstruction.md) shows that bounding bare losses independently of the order cannot follow from saturation, local rigidity and private witnesses alone. Exploiting the actual order is still necessary for that approach.
+For the **six-thick-neighbour** case the remaining implications are in [Six §6](Six.md#6-scope-and-handoff). The incidence equality supplies a private witness for every triangle at $z$. A putative repair must account for witnesses at both stages of the peeling. For general $h_z$, pass the excesses (2), the root multiplicities (3), (6) and the joint costs (4), (8) to synthesis. [Obstruction](Obstruction.md) shows that bounding bare losses independently of the order cannot follow from saturation, local rigidity and private witnesses alone. Exploiting the actual order is still necessary for that approach.
 
 * Refreshed branch `research/rr-36-synthesis` at `382a8ce89e9e4bf649b2d4606ebbce60a40b5b1b`, identical to the reference. New isolated checkout and branch `research/rr-37-descent`. Only `RamseyRelative/Parallel/37-descent/` is added.
 * [31][31] was read separately at `dc80d1ed5bb5b98754b7bc2f761c1c1ae2338500`. Its README blob is `a64d9b4dcda2ce27925a65b2efe1eaf7a7665de6` as in [Sources.json](../36-synthesis/Sources.json). Other inputs are [the induction](../../README.md#target-and-induction), [Contact](../../Contact.md), [Paired §3](../../Folding/Paired.md), [Blocker §4](../../Traces/Blocker.md), [36](../36-synthesis/README.md) and [Walk](../36-synthesis/Walk.md). Blocker's edge criticality is for an independent set on one side. The witnesses in §2 instead use the intrinsic graph after deletion.
-* **Finite evidence and kernel checks.** No finite search, solver, numerical endpoint calculation or Lean claim is used. The forcing tests above are proofs for the stated families. No search limits or negative computation certificates arise. The following are Git provenance checks only, from a checkout with both commit objects.
+* **Finite evidence and kernel checks.** No finite search, solver, numerical endpoint calculation or Lean claim is used. The forcing tests above are proofs for the stated families. No search limits or negative computation certificates arise. The following are Git provenance checks for the initial report, from a checkout with the indicated commit objects. The follow-up checks are in [Six §6](Six.md#6-scope-and-handoff).
 
 ```bash
 base=382a8ce89e9e4bf649b2d4606ebbce60a40b5b1b
 pin=dc80d1ed5bb5b98754b7bc2f761c1c1ae2338500
 git rev-parse "$pin:RamseyRelative/Parallel/31-exchange/README.md"
-git rev-parse HEAD^
-git diff --check "$base" HEAD
-git diff --name-status "$base" HEAD
+report=43a8d15d6ae446ed1e90314cde3b60411534abe5
+git rev-parse "$report^"
+git diff --check "$base" "$report"
+git diff --name-status "$base" "$report"
 ```
 
 Expected at the report commit are the README blob above, the base SHA, no whitespace diagnostics and just three additions in this directory, `Incidence.md`, `Obstruction.md` and `README.md`.
