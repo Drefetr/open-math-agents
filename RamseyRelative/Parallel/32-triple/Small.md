@@ -1,0 +1,21 @@
+# A positive range from forced vertices
+
+For any terminal set of a noncolourable K₄-free host with three deletions and $N\le 2C-1$, **at least one sign gains three** with its whole side induced, for every good terminal signing. No pair hypothesis or selection rule is needed here. This auxiliary paper result contrasts with the large examples in the [main proof](README.md).
+
+## One side
+
+If a vertex $u$ belongs to every maximum of a tight side $H$, put $S=H-u$. Its rank is $C-1$. If $S$ has an independent transversal $B$ of its maxima, take rows $\{u\},B$. Both hit the tops of $H$. Their union hits every near since one avoiding $u$ is a maximum in $S$. The two new vertices may therefore be adjacent or nonadjacent. If $u$ has an old neighbour, omit the new edge and obtain a path of length two from the new leaf at $u$. If $u$ is isolated, use the edge and start the path at $u$. Either way add a third vertex by [Batches §1](../12-synthesis/Batches.md). Explicitly for such a path $p,r,a$ with leaf $p$, use row $\{p\}\cup(N(a)-\{r\})$ on the pair extension. Any independent set using the added vertex can replace it by $p$ and, if necessary, replace $r$ by $a$.
+
+Thus in a failure $H-u$ is blocked at $C-1$ for **every** forced $u$. When $N<2C$ a forced vertex exists. Here is the intersection argument. Accumulate the union $U$ and intersection $I$ of a nonempty family of maxima. Adding another maximum $T$ gives $|T-U|\ge|I-T|$ since $(T\cap U)\cup I$ is independent. So $|U|+|I|\ge2C$ throughout. By [Blocker §1](../../Traces/Blocker.md), $|S|\ge2(C-1)$, with equality only for a union of balanced complete bipartite components. The nontight case is paid by the padding argument in the main proof. This leaves only $N=2C-1$ in a failure.
+
+If $u$ is isolated and $S$ has two components containing edges $xy,zt$ respectively, take rows $\{u,x,z\},\{u,y,z\},\{u,x,t\}$ with no new edges. Each pair of rows covers both ends of an edge, and the triple covers both edges. Missing both ends decreases rank by one in each corresponding balanced component, in addition to losing $u$. Thus only an isolate plus $K_{C-1,C-1}$ can fail in this case.
+
+Otherwise let $u$ see $y$ of a component $A:B$ in $S$, with $y\in B$. Every top contains $u$ and hence takes all of $A$. Fix $v\in A$. Now $H-v$ too is a union of balanced complete bipartite components. In $H-\{u,v\}$ the only unbalanced component is $(A-\{v\}):B$, allowing a singleton. This must also be the component left by removing $u$ from its balanced component in $H-v$. Hence $u$ sees exactly $B$ there, and $uv$ is absent. If another component has edge $xz$, take rows $\{u,x\},\{u,z\},\{v\}$ and join the third to both others. They hit all tops and the first two together hit all nears by the loss of $u$ in the larger shore and the loss in the other component. Thus only $K_{C,C-1}$ can fail.
+
+Both exceptional forms really do fail as abstract sides. For the first, all rows contain the isolate and two of any three miss the same whole shore. For the second, all rows must lie in the larger shore and every pair forces an edge. In the first case two rows containing the isolate and separate endpoints of one edge work. In the second case two distinct singleton rows on the larger shore and a new edge work.
+
+## Put the signs together
+
+If both sides fail, each is complete bipartite on all but at most one point. On the domain active in both partitions each shore still occurs. Three occupied cells in their two-by-two intersection would give a host triangle with a diagonal edge common to both sides. That edge is bare, impossible. Thus exactly two cells occur and the partitions agree there up to reversal. Any remaining point has its neighbours in at most one common shore, and no two remaining points are adjacent. As the union of the sides is the whole terminal host, $G[F]$ is triangle-free.
+
+Finally any K₄-free graph on such an $F$ plus three labels is colourable. If both parts are triangle-free, colour edges inside parts red and across blue. For a deleted triangle $abc$, colour $ab$ red, $ac,bc$ blue and the edges to $F$ blue from $a,b$ and red from $c$. Inside $F$ colour red except for blue on edges with both ends adjacent to $c$. Such a blue edge cannot have $a$ or $b$ as common neighbour by the K₄ exclusion. All triangles split, contradicting the hypothesis.

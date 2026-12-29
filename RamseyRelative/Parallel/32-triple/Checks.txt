@@ -1,0 +1,13 @@
+five old vertices, cap 4, cases 5 pairs/pass triples/pass 829 777 5547 4273
+K(4,3) pairs/pass triples/pass 120 25 680 0
+K(4,2) pairs/pass triples/pass 120 116 680 255
+variable debt 4 availability masks 9 cuts 16
+variable debt 5 availability masks 11 cuts 32
+variable debt 6 availability masks 11 cuts 64
+block independent counts intact/bare 3137 3208 tops 7 track words blocked 32
+finite unforced model n N cap edges marked 2527 2524 767 573047 150
+sign 0 forced cross partners 632 private tops 630 free nears 2 pair [[1890, 2522], [1891, 2523]] erase [0, 3] add row [0, 3, 12, 315, 318, 327]
+sign 1 forced cross partners 632 private tops 630 free nears 2 pair [[1890, 2522], [1891, 2523]] erase [315, 318] add row [0, 3, 12, 315, 318, 327]
+Debt pre-sender n N C 1934 1931 682 bare rows 407 402 402
+sign 0 prescribed lower witness 683 unchanged side +3 682 class/subset checks 16
+sign 1 prescribed lower witness 683 unchanged side +3 682 class/subset checks 16
