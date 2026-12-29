@@ -226,17 +226,27 @@ G52 = 's?AEa_?y???FEI?CY@?F?QIR?_?KGOLO@?B?DE@@@@Ca?`g?_?CCAPADwk_??C_WiO?wtG@@?
 G60 = '{?@KIchdISchChAC_dGCh?Ac?dG?dG?Qe?ChO?dH?ASq?ChQ?ChGOASaO?dGO?Ch?O?QcAO?dG?O?dGH??Qc?Q?Ch?AO?dK?G?ASg?Q?ChG?Q?Chc?H?ASh?AO?dH??Q?ChC_@G?QcG?AO?dG??AO?dGC_@G?Qc?G?Q?Ch?O?A??dG?c?H?AS_@G?Q?Ch{?H?AO?cO?c?H?ASCGH?AO?dKh??A??ChQ?C_@G?QED?????QdHs?H?AO?_GQ?C_@G?Q_C_@G?Q?EgHOAO?c?HQC?H?AO?c?FiSh?AO?c?G'
 
 
-def witness(data, n, cap, m):
+def witness(data, n, cap, m, remove=()):
     codes = [ord(c)-63 for c in data]
-    assert codes[0] == n and all(0 <= c < 64 for c in codes)
-    bits = ''.join(f"{c:06b}" for c in codes[1:])
-    assert len(bits) == n*(n-1)//2
+    assert all(0 <= c < 64 for c in codes)
+    if n <= 62:
+        assert codes[0] == n
+        start = 1
+    else:
+        assert codes[0] == 63 and 4096*codes[1] + 64*codes[2] + codes[3] == n
+        start = 4
+    bits = ''.join(f"{c:06b}" for c in codes[start:])
+    size = n*(n-1)//2
+    assert len(bits) >= size and bits[size:] == '0'*(-size % 6)
     g = [set() for _ in range(n)]
     for j in range(n):
         for i in range(j):
             if bits[j*(j-1)//2+i] == '1':
                 g[i].add(j)
                 g[j].add(i)
+    for i, j in remove:
+        g[i].remove(j)
+        g[j].remove(i)
     assert sum(map(len, g)) == 2*m
     assert all(i not in g[i] and all(i in g[j] and not g[i] & g[j]
                                      for j in g[i]) for i in range(n))
@@ -256,7 +266,7 @@ def witness(data, n, cap, m):
     # of size >= cap, choosing the next vertex in increasing bit order.
     nz = [0]*n
     code = int.from_bytes(data.encode(), "big")  # ordinary ASCII, six bits per value below
-    pos = 0
+    pos = -size % 6
     for hi in range(n-1, 0, -1):
         for lo in range(hi-1, -1, -1):
             byte = (code >> (8*(pos//6))) & 255
@@ -264,6 +274,9 @@ def witness(data, n, cap, m):
                 nz[hi] |= 1 << lo
                 nz[lo] |= 1 << hi
             pos += 1
+    for i, j in remove:
+        nz[i] ^= 1 << j
+        nz[j] ^= 1 << i
     assert nz == [sum(1 << j for j in ns) for ns in g]
 
     def count(available, need):
@@ -280,6 +293,7 @@ def witness(data, n, cap, m):
     tops = count((1 << n)-1, cap)
     assert tops > 0
     print(n, "edges", m, "cap", cap, "tops", tops)
+    return nz, tops
 
 
 if __name__ == "__main__":
