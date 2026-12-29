@@ -1,0 +1,12 @@
+supports A B P 2592 768 750
+edges 0 masks 73926 eligible 1
+edges 1 masks 393435 eligible 8
+edges 2 masks 1147615 eligible 27
+edges 3 masks 2778755 eligible 93
+edges 4 masks 5656455 eligible 206
+edges 5 masks 10491537 eligible 540
+edges 6 masks 17854970 eligible 1117
+edges 7 masks 28487345 eligible 2576
+eligible 4568 compatible unordered pairs 176525
+small sets 8731848 exceptional 9396 refinements 553122
+verified projection at seven edits and eight-edge star

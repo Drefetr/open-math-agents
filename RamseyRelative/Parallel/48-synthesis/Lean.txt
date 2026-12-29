@@ -1,0 +1,9 @@
+MATCH 47-lean/Native.txt
+dac28df19d9c3583cd85aa3d78d2948c40260cdf19d500c7aa7bb49b92a28719  -
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+EXPECTED FAILURE unpatched Capacity
+PASS 64 signature and axiom reports
+47 Classical.choice, Quot.sound, propext
+7 none
+PASS kernel replay of 17 modules
+PASS fresh kernel replay of Audit47 with imports

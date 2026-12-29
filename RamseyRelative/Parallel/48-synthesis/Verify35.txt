@@ -1,0 +1,5 @@
+independence, A, B, P 8 2592 768 750
+eligible by price [(0, 1), (1, 8), (2, 27), (3, 93), (4, 206), (5, 540), (6, 1117), (7, 2576)]
+independent lists agree
+all unordered pairs with repetitions 10435596
+loss sets, nonautomatic 8731848 9396
