@@ -1,14 +1,20 @@
 # One excess unit across a separator
 
-**Paper theorem.** At a first failure, let the two nonempty blocks outside $s$ deleted vertices have ambient safe ranks $2\le a,b<C$ with $a+b=C+1$. Put $m=\min(a,b)$. If $s\le m-2$, there must be **at least five crossing constraints**. A list of five still guarantees comparison if $a\ne b$. In fact count only a minimum list witnessing conflicts of all pairs of maxima. Bare pairs and triangles can be mixed in this list. No point common to all maxima is needed.
+**The balanced five-constraint case is proved.** Let $a,b$ be the two ambient block ranks outside $s$ deleted vertices, $2\le a,b<C$, $a+b=C+1$, and put $m=\min(a,b)$. Assume comparison at every smaller cap. If $s\le m-2$, a list of **five** crossing constraints witnessing every pair of block maxima suffices for comparison, even with no forced point or signing on either block. Six suffice if $a\ne b$. The list may mix bare pairs and triangles.
 
-For an arbitrary interface the more useful bound is
+[Balanced](Balanced.md) proves the two remaining equal-rank cases $(2,4),(3,3)$ directly. It gives a stronger triangle-free merge, independently of the safe-set problem. Write $M=M_3$. For all integers $1\le p\le q$, $q\ge3$ and $j\ge0$,
 $$
- \boxed{\quad |U|-M(a-1)+|V|-M(b-1)\ \ge\ m+4-s\quad}             \tag{1}
+                    M(p+q+j)\ \ge\ M(p)+M(q)+p+1+4j .            \tag{B+}
 $$
-at failure, where $M=M_3$. The left side is at most the sum of the two cheapest vertex deletion costs to drop rank. With a list of $k$ conflicts that sum is at most $k+1$. In particular **$s+k\le m+2$ suffices**. These conclusions use the two drops together. A four-cycle attached *after* merging pays the unit left over. There is no assumption on consecutive Ramsey gaps beyond what is constructed here.
+This includes a proof of $M(q+1)\ge M(q)+4$ for $q\ge3$ by taking $p=1$ and $j=0$. Neither the merge nor the separator proof assumes a consecutive Ramsey gap.
 
-[Interface](Interface.md) gives further results for small vertex covers, transfers, and near-maxima. For example, a two-vertex cover on the $U$ side pays the target if $\min(a-1,b)\le7$, or under a link condition with no rank bound. This allows arbitrarily many crossing triangles. [Cubes](Cubes.md) gives a noncolourable family with equal block ranks, **unbounded minimum hitting cost on both sides**, no forced point, and a near-maximum on each side missing every matching endpoint. The family has a direct comparison even at $s=m-2$.
+For an arbitrary interface, failure forces
+$$
+ \boxed{\quad |U|-M(a-1)+|V|-M(b-1)\ \ge\ m+5-s\quad}             \tag{1}
+$$
+and the left side is at most the sum of the two cheapest vertex deletion costs to drop rank. A list of $k$ conflicts bounds that sum by $k+1$. In particular **$s+k\le m+3$ suffices**.
+
+[Interface](Interface.md) gives further results for small vertex covers, transfers, and near-maxima. For example, covers of size two pay unconditionally at the target. A three-vertex cover on the $U$ side pays if $\min(a-1,b)\le7$, or under a link condition with no rank bound. This allows arbitrarily many crossing triangles. [Cubes](Cubes.md) gives a noncolourable family with equal block ranks, **unbounded minimum hitting cost on both sides**, no forced point, and a near-maximum on each side missing every matching endpoint. The family has a direct comparison even at $s=m-2$.
 
 ## 1. Scope and basic constructions
 
@@ -42,7 +48,7 @@ If $a,b>0$ and $a+b\le C$, induction and the ordinary merge give order at least 
 $$
  u+v+2h+\max_{0\le j\le h}\min(a+j,b+h-j).
 $$
-If $\max(a,b)\ge2$, (2a) also gives $u+v+m+4h$. In particular the benchmark applies when no bare pair or triangle in $U\cup V$ crosses, since the two maxima then unite. A marked crossing edge alone forbids nothing. See also [Gluing §2](../../Gluing.md).
+If $\max(a,b)\ge2$, (2a) also gives $u+v+m+4h$. For $\max(a,b)\ge3$, (B+) improves this to $u+v+m+1+4h$. In particular the benchmark applies when no bare pair or triangle in $U\cup V$ crosses, since the two maxima then unite. A marked crossing edge alone forbids nothing. See also [Gluing §2](../../Gluing.md).
 
 ## 2. The joint inequality
 
@@ -53,17 +59,17 @@ $$
 $$
 The $c$ values can be negative. By induction $c_U\le t_U$, $c_V\le t_V$ and both $e$ values are nonnegative. A cheaper intrinsic deletion or a larger constructed comparison at a lower budget improves the same bounds.
 
-The following are independent sufficient tests, with the first two coming from one drop and the last from two.
+The following strengthened tests are independently sufficient when $\max(a,b)\ge4$.
 $$
 \begin{aligned}
- s+c_U &\le \min(a-1,b)+e_V,\\
- s+c_V &\le \min(a,b-1)+e_U,\\
- s+c_U+c_V &\le m+3 \qquad(\max(a,b)\ge3).
+ s+c_U &\le \min(a-1,b)+1+e_V,\\
+ s+c_V &\le \min(a,b-1)+1+e_U,\\
+ s+c_U+c_V &\le m+4.
 \end{aligned}                                                       \tag{3}
 $$
-Indeed use the ordinary merge at $(a-1,b)$ or $(a,b-1)$, or (2) at $(a-1,b-1)$ with the smaller budget first. This proves (1) by integrality. When $a=b=2$, $C=3$, the whole host has a good signing by the elementary link argument in [Interface §2](Interface.md), so there is no exception to (1) at failure.
+Use (B+) with the smaller budget first. For the first two tests take $(a-1,b)$ or $(a,b-1)$ with $j=0$. For the last take $(a-1,b-1)$ with $j=1$, giving a gain of $(m-1)+1+4=m+4$. All inputs are extremal triangle-free graphs chosen anew. This proves (1) by integrality. When $\max(a,b)\le3$, $C\le5$ and the full host has a good signing by [Interface §2](Interface.md), so there is no exception at failure.
 
-In particular $s+t_U\le\min(a-1,b)$ suffices, and likewise on the other side. If a single crossing constraint witnesses every top pair, **all** its points on each side occur in every top there, so both costs are one. If either block already drops rank on recomputing markings, its $c$ is at most zero. At the target $s\le m-2$ one can therefore assume both intrinsic ranks are full. For a first failure one can rerun the conflict count below using just the two families of intrinsic full tops, or any larger subfamilies of ambient tops containing these. To justify this variant, after hitting all intrinsic tops take the induced subgraph of the block with the hit removed. A safe set there stays safe in the original induced block.
+In particular $s+t_U\le\min(a-1,b)+1$ suffices, and likewise on the other side. If a single crossing constraint witnesses every top pair, **all** its points on each side occur in every top there, so both costs are one. If either block already drops rank on recomputing markings, its $c$ is at most zero. At the target $s\le m-2$ one can therefore assume both intrinsic ranks are full. For a first failure one can rerun the conflict count below using just the two families of intrinsic full tops, or any larger subfamilies of ambient tops containing these. To justify this variant, after hitting all intrinsic tops take the induced subgraph of the block with the hit removed. A safe set there stays safe in the original induced block.
 
 ### Counting conflicts rather than endpoints
 
@@ -75,13 +81,13 @@ $$
 $$
 In a matching the unrestricted costs also obey $t_U\le b$, $t_V\le a$ by taking mates of a single opposite top. More generally (4) applies to any certified list of products of subfamilies covering the top pairs, provided each factor has a point common to its members. For example conflicts may be grouped when both factors can be enlarged to the families containing one respective representative and the enlarged products still witness violations.
 
-Equations (3)–(4) prove the stated $s+k$ bound. They also give a condition with no count of crossings. At $s\le m-2$ it suffices that $t_U+t_V\le5$. In particular two costs of two, or two and three, work even in a balanced split with neither block having a forced point. For unequal ranks the cost on the larger block alone may be two.
+Equations (3)–(4) prove the stated $s+k$ bound. At $s\le m-2$ it suffices that $t_U+t_V\le6$, independent of the number of crossings. In particular both $(2,4)$ and $(3,3)$ work for equal ranks. [Balanced §4](Balanced.md#4-balanced-separators) also proves them using the single-drop merge, including a one-vertex improvement on an actual block at costs $(3,3)$.
 
-## 3. Tight lists and five constraints
+## 3. Tight lists and six constraints
 
-Suppose $s=m-2$, $k=5$ and comparison fails. Smaller $s$ was covered above. All inequalities in
+Suppose $s=m-2$, $k=6$ and comparison fails. Smaller $s$ was covered above. All inequalities in
 $$
- 6\le c_U+c_V\le t_U+t_V\le h_U+h_V\le6
+ 7\le c_U+c_V\le t_U+t_V\le h_U+h_V\le7
 $$
 are tight, with equality termwise on the two sides. The next observations apply for any $k$ with $t_U+t_V=h_U+h_V=k+1$.
 
@@ -89,40 +95,36 @@ are tight, with equality termwise on the two sides. The next observations apply 
 * If both costs are at least two, the constraints are vertex-disjoint. Two sharing a $U$ point could be included in an $h_U$-set, saving a point in its realization as a transversal. The same holds on $V$.
 * When both costs are at least two, choose one representative on each side of each constraint. Every $U$ maximum contains at least $h_V$ of its representatives, and every $h_V$-set of representatives is simultaneously safe. The analogous facts hold on $V$. These assertions concern actual host incidences, even when a constraint is a triangle.
 
-Order $a\le b$. At failure each cost is at least two, and for $a<b$ the larger block has $t_V\ge3$ by (3). Thus $(t_U,t_V)$ is $(3,3)$ or $(2,4)$ for unequal ranks. We prove $e_U\ge t_V-2$ in both cases, precisely enough to drop $V$ in (3).
+Order $a\le b$. At failure each cost is at least three by the first two tests in (3). If $a<b$, then $t_V\ge4$ by the second test, giving $(t_U,t_V)=(3,4)$. For $a=b$ put the cost-three block first by symmetry.
 
-**Three and three.** The five $U$ representatives induce a triangle-free graph with all edges ambient-marked. If some three are independent, attach a new point to those three only in $G[U]$. Its contacts are bare and hit every top. Otherwise the graph is a five-cycle. Indeed each neighbourhood has size at most two, and the non-neighbours other than the vertex form a clique of size at most two. Attach a new point to the whole cycle. This is $K_4$-free and every old ambient top contains an edge of the cycle, making a triangle with the new point. In either construction no old ambient bare edge becomes marked. Every safe set in the new host has at most $a$ points. Induction gives $e_U\ge1$.
+Every $U$ top uses at least four of the six representatives, and every four of them are simultaneously safe. Hence these six points induce a triangle-free graph. They contain an independent triple. Indeed either some vertex has three neighbours or a vertex has at least three non-neighbours other than itself, two of which must be nonadjacent. In the first case take three neighbours, and in the second take the vertex and the nonadjacent pair. Add a point to $G[U]$ adjacent just to this independent triple. No new triangle is created, the three bare contacts meet every $U$ top and the recomputed cap is at most $a$. Thus $e_U\ge1$. When $a<b$ the second test now pays, since $s+t_V=a+2$ and $\min(a,b-1)+1+e_U\ge a+2$.
 
-**Two and four.** The same five-point graph is triangle-free. It has two disjoint nonadjacent pairs. Otherwise every pair of edges in its complement intersects, so all complement edges lie in a star or a triangle, leaving a triangle in the original graph. Add two adjacent points with these disjoint independent pairs as their respective rows. No new triangle occurs. Each row hits all tops since they use at least four representatives. At most one new point is usable, giving $e_U\ge2$ by induction.
-
-These proofs apply with the roles reversed whenever the corresponding costs occur. This finishes the unequal-rank assertion. At equal ranks the tests are short by **at most one vertex**. The first unresolved list size for this method is five at $a=b$, $s=a-2$, with costs $(2,4)$ up to exchange or $(3,3)$. Necessary equalities include
+At $a=b$ these arguments reach at least the desired order minus one. A failure would have $p=a-1$ and
 $$
  \begin{gathered}
- u=M(a-1)+t_U,\qquad v=M(a-1)+t_V,\\
- M(2a-1)=2M(a-1)+a+3,\qquad M(a)-M(a-1)\le4 .
+ u=M(p)+3,\qquad v=M(p)+4,\\
+ M(2p+1)=2M(p)+p+5,\qquad M(p+1)-M(p)=4 .
  \end{gathered}                                                     \tag{5}
 $$
-For the second line, (2) reaches exactly $u+v+s-1$ using the first line, and any larger order suffices. Merging at $(a-1,a)$ gives the gap bound. The $\max(a,b)=2$ exception never arises here. Conversely a cost of four forces $M(a)\ge M(a-1)+4$ by the order of that block. For $(3,3)$ the extra point on either side gives the same lower bound. Thus **every five-constraint exception requires a gap of exactly four**. There is a further constraint on the lower ranks. In (2a) take $p=q=a-1-i$, $j=1+2i$. Comparing with (5) shows
-$$
- M(a-1)-M(a-1-i)\ \ge\ \lceil 7i/2\rceil\qquad (1\le i\le a-3).
-$$
-In particular the preceding gap is at least four for $a\ge4$. These are deductions under failure, with no assumed gap theorem.
+Indeed (B+) at $(p,p,1)$ attains the putative failing order minus one. Applying it at $(p,p+1,0)$ bounds the gap by four, while $v$ forces at least four. Small caps were already signed above. In particular $e_U=1$ and $e_V=0$. The six representatives on $V$ cannot have an independent four-set, since it would hit each $V$ top and allow the same bare attachment. On $U$ they cannot split into two independent triples, since two adjacent new vertices with those disjoint rows would give $e_U\ge2$.
 
 ## 4. What to pass to synthesis
 
-Use (2) as a second merge option with one spare unit. For a partition first test (3) with actual rank drops, then count only conflicts still needed for the top pairs. At target debt a failure has
-$$
- k\ge m+3-s,\qquad c_U+c_V\ge m+4-s .
-$$
-At equality in the list bound both costs are at least two by the single-drop tests, so use the disjointness and exact trace conclusions of §3. The small-cover, near-maximum, and repeated-split tests in [Interface](Interface.md) can then be run on each surviving partition, including after moving the interface. They do not rely on simultaneous realization of rows in two unrelated inductive comparisons.
+Use [the six-site merge](Balanced.md) on any two smaller **extremal** triangle-free blocks in its range. In applications with only lower orders certified, replace by extremal inputs before choosing the edges and anchors. The matching uses $p-1$ anchors on each side. To bound independence, each chosen site is exchanged for an original vertex. In a three-site selection the prescribed choice of mate is important.
 
-**First open implication.** For the five disjoint conflicts in (5), can one improve either rank-drop order by one, or gain one beyond (2) on a constructed pair of blocks? In particular for a bare matching the two minimum trace layers would have to be the complete complementary-size layers on five labels. The arbitrary matching and general separator target remain open. The [family with expensive transversals](Cubes.md) refutes a bounded deletion-cost shortcut. It satisfies the comparison.
+At a first failure, every split in the excess-one regime has
+$$
+ k\ge m+4-s,\qquad c_U+c_V\ge m+5-s .
+$$
+At $s\le m-2$, failure requires at least six witnessing conflicts, and at least seven if the ranks differ. For tight lists use the exact traces in §3. The small-cover, near-maximum and repeated-split tests in [Interface](Interface.md) can be run on each surviving partition, including after moving the interface.
+
+**First open implication for this method.** Can one recover one more point for the six disjoint conflicts in (5), with equal ranks and costs $(3,4)$? The general unrestricted matching and separator targets remain open. The [family with expensive transversals](Cubes.md) refutes a bounded deletion-cost shortcut and admits the comparison.
 
 ## 5. Provenance and status
 
 The refreshed fork branch `research/rr-36-synthesis` and the supplied reference both gave `382a8ce89e9e4bf649b2d4606ebbce60a40b5b1b`, with no intervening changes. Work started in a separate sparse checkout on the previously absent `research/rr-39-separator`. The only report directory is `RamseyRelative/Parallel/39-separator/`. The inputs are the [Round 3 synthesis](../36-synthesis/README.md), [Gluing](../../Gluing.md), [Live](../../Traces/Live.md), [Switch](../../Traces/Switch.md), [Credit](../../Folding/Credit.md) and [Contact](../../Contact.md). No historical overlay is needed.
 
-All new results are paper arguments. There is no numerical search or negative computational claim, no solver dependency, and no new kernel-checked result. No build or computation is needed to verify the proofs. For a repository check from the root with this branch checked out run
+The follow-up starts at `96c9ad92a9d26d087a6e17598c7395b05354abeb`, with both remote branches rechecked and unchanged. All theorems are paper arguments. [Balanced §5](Balanced.md#5-scope-and-verification) records positive finite checks, inputs, resource limits and output. No negative search result or solver assumption is used. There is no new kernel-checked result. For a repository check from the root with this branch checked out run
 
 ```bash
 base=382a8ce89e9e4bf649b2d4606ebbce60a40b5b1b
