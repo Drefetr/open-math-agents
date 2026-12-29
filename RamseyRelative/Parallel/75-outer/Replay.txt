@@ -1,0 +1,339 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+58-audit d387151802181d2f64e2ba4bb207ea3619ef379e ab06feea63103c0b0327162d7f3f5146aff93d0b
+76-assembly 44291322ce6f39f10d31a222cea50eaa291fb119 0fe8093ac40891b12d7e8a4fe1f4ecec0af76ef0
+70-partite b04a3f7678a0f04d8a0deef312ff1a55879a50b0 dcfa527310309999a8fbc7a4559a223880508166
+71-negative 60eb1d0e0464b3f8a318a0646bf192a81b437d6a 3d9dfe1e84cf0be2062eaec6923cfabe87982317
+72-core 443761377a77f9f7e604d3e474b506a41a76d6e2 b4ccdf199cf1f46d5c8b0ccf2617a0a14ecc1740
+73-leaves 4eb1c3ea72ed252de9eacb50c685e9b35690e78e e46f795c6f20738315fa2fdb97ba413d1a915b1a
+74-switches 6eb63f94daef43aeeb1c484201b53b30f102edc8 134ddc25e4fdf3e66340df7b6ed56caabce7038e
+d84dc5cfd077204e62d633f54eef1521a3094c6c1097088c30aec1a57411c083  OuterMarkers75.lean
+2ed1447781ec19ac2694a35c08d1d61d7c91f3af8433ed8898df881282bb0528  OuterSignals75.lean
+3728477b0807108c065f70005c9238b8e551b114b5cf0bab3d557ce47f4d3cf1  OuterSelector75.lean
+e51ccaa71613c2ce65c26333a1ad371f35a42e203f7bf121250d5357fd209c22  OuterCapMap75.lean
+f9ad2bad7854e95588e69a33302d1862c94251767185ca49f254781d4b4e67ea  OuterLayout75.lean
+82a6e64e4df37505c09474034ca7bc92a1c4ee8ed662116aaaaa45bb9d55d437  OuterGraph75.lean
+32e41eb6e299ec456e9d87f33458b4c16a9185d2ad30ed00880ea5853f350db4  OuterRaw75.lean
+f1c1c8c5252611fee6f8a19de7ddb8d200779f129751e550a1b4e987496eddb1  OuterCopies75.lean
+a92a35f456b47b3820cf7f63168463a2edbd8915f78bdbe5fe404cdd59097d3c  Outer75.lean
+33707228a4d5c8fa94a9c325b0e43f92590b906f06861da743a2cc5aa8a8a70a  Realise75.lean
+fda3a2034b5953a7a0a6160b95dd1820732a9d3d54f0769c6ea688ee617ba5dc  Audit75.lean
+checking PriceIndex
+checking CubeBase
+checking CubeConnect
+checking CubeDiameterUnion
+checking CubeDiameter
+checking CubeGeometry
+checking CubeHomes
+checking CubeMajority
+checking CubeDesign
+checking GroupBase
+checking GroupDamage
+checking GroupProfile
+checking GroupLower
+checking OuterBase
+checking OuterCap
+checking CubeSupport
+checking GroupPair
+checking GroupChoice
+checking StarGraph
+checking StarTrace
+checking BareModel
+checking SidePrice
+checking ExtensionGraph
+checking ActualPrice
+checking RootWalk
+checking HostCap
+checking LayerResponse
+checking SelectorData
+checking Pentagons
+checking SenderCentre
+checking Signing
+checking SignalLinks
+checking HostData
+checking HostPrice
+checking R6Contracts
+checking Partite70
+checking Negative71
+checking Glue72
+checking Chain72
+checking Rim72
+checking Transport72
+checking Thin72
+checking Core72
+checking Leaves73
+checking LayerKit74
+checking SwitchInput74
+checking SwitchMap74
+checking SwitchBase74
+checking SwitchBare74
+checking SwitchCap74
+checking SwitchCovers74
+checking SwitchSelector74
+checking SwitchContract74
+checking Switches74
+checking OuterMarkers75
+checking OuterSignals75
+checking OuterSelector75
+checking OuterCapMap75
+checking OuterLayout75
+checking OuterGraph75
+checking OuterRaw75
+checking OuterCopies75
+checking Outer75
+checking Realise75
+checking Audit75
+Price58.R6.markerCap75 {X U : Type} [Fintype X] [DecidableEq U] {n : ℕ} (G : Price58.Graph (U ⊕ Fin 3)) (f : X ↪ U)
+  (w : (X ⊕ Fin 3) ⊕ Fin 3 × Fin n ↪ U)
+  (bare : ∀ (t : X ⊕ Fin 3), Price58.Walk.Bare G (Sum.map (⇑f) id t) (Sum.inl (w (Sum.inl t))))
+  (s : Finset (U ⊕ Fin 3)) :
+  Price58.Walk.Safe G s →
+    s ⊆ (Finset.map f Finset.univ ∪ Finset.map w Finset.univ).disjSum Finset.univ →
+      s.card ≤ (Finset.map w Finset.univ).card
+'Price58.R6.markerCap75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.surplus75 {X Y U : Type} [Fintype X] [DecidableEq U] {n : ℕ} (G : Price58.Graph (U ⊕ Fin 3)) (f : X ↪ U)
+  [Fintype Y] [Fintype U] (p : Y ↪ U) (w : (X ⊕ Fin 3) ⊕ Fin 3 × Fin n ↪ U)
+  (size : Fintype.card X + Fintype.card Y + 4 + 3 * (Fintype.card X + 3) < n)
+  (upper :
+    ∀ (x : X) (z : U ⊕ Fin 3),
+      G.adj (Sum.inl (f x)) z →
+        z ∈ (Finset.map f Finset.univ ∪ Finset.map p Finset.univ ∪ {w (Sum.inl (Sum.inl x))}).disjSum Finset.univ)
+  (lower : ∀ (a : Fin 3) (j : Fin n), Price58.Walk.Bare G (Sum.inr a) (Sum.inl (w (Sum.inr (a, j))))) (x : U ⊕ Fin 3) :
+  x ∈ Price58.Walk.roots U →
+    ∀ y ∈ (Finset.map f Finset.univ).disjSum Finset.univ,
+      y ∉ Price58.Walk.roots U →
+        Price58.Walk.bareCount G Finset.univ y + 3 * (((Finset.map f Finset.univ).disjSum Finset.univ).card - 1) <
+          Price58.Walk.bareCount G Finset.univ x
+'Price58.R6.surplus75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftFree75 {X U : Type} (f : X ↪ U) {K : Price58.Graph (X ⊕ Fin 3)} {G : Price58.Graph (U ⊕ Fin 3)}
+  (induced : ∀ (x y : X ⊕ Fin 3), G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ K.adj x y)
+  (free : K.Free (Price58.Walk.roots X)) : G.Free (Price58.Walk.roots U)
+'Price58.R6.liftFree75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.rim75 {X U : Type} (f : X ↪ U) {K : Price58.Graph (X ⊕ Fin 3)} {G : Price58.Graph (U ⊕ Fin 3)}
+  (induced : ∀ (x y : X ⊕ Fin 3), G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ K.adj x y) [Fintype X]
+  (only : ∀ (x y : U ⊕ Fin 3), Price58.Walk.Marked G x y → x ∈ (Finset.map f Finset.univ).disjSum Finset.univ)
+  (a : Fin 3) (u v : U) : Price58.Walk.rim G a u v ↔ Price58.R6.liftLink75 f (Price58.Walk.rim K a) u v
+'Price58.R6.rim75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftStart75 {X U : Type} (f : X ↪ U) {K : Price58.Graph (X ⊕ Fin 3)} {G : Price58.Graph (U ⊕ Fin 3)}
+  (induced : ∀ (x y : X ⊕ Fin 3), G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ K.adj x y) [Fintype X]
+  (only : ∀ (x y : U ⊕ Fin 3), Price58.Walk.Marked G x y → x ∈ (Finset.map f Finset.univ).disjSum Finset.univ)
+  (s : Price58.Walk.Signing K) : Price58.Walk.Signing G
+'Price58.R6.liftStart75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftSignals75 {X U : Type} (f : X ↪ U) {K : Price58.Graph (X ⊕ Fin 3)} {G : Price58.Graph (U ⊕ Fin 3)}
+  (induced : ∀ (x y : X ⊕ Fin 3), G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ K.adj x y) {h : ℕ}
+  {link : X → X → Prop} [Fintype X]
+  (only : ∀ (x y : U ⊕ Fin 3), Price58.Walk.Marked G x y → x ∈ (Finset.map f Finset.univ).disjSum Finset.univ)
+  (s : Price58.Walk.Signals K h link) : Price58.Walk.Signals G h (Price58.R6.liftLink75 f link)
+'Price58.R6.liftSignals75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftFour75 {X U : Type} (f : X ↪ U) {K : Price58.Graph (X ⊕ Fin 3)} {G : Price58.Graph (U ⊕ Fin 3)}
+  (induced : ∀ (x y : X ⊕ Fin 3), G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ K.adj x y) [Fintype X]
+  (four : Price58.Walk.FourFreeOn K Finset.univ) :
+  Price58.Walk.FourFreeOn G ((Finset.map f Finset.univ).disjSum Finset.univ)
+'Price58.R6.liftFour75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.transportSelector75 {T U : Type} {H : Price58.Graph T} {J : Price58.Graph U} [DecidableEq T] [DecidableEq U]
+  {M Y : Finset T} {k : ℕ} {link : T → T → Prop} {rim : Fin 3 → T → T → Prop}
+  (s : Price58.SelectorData H M Y link k rim) (f : T ↪ U)
+  (induced : ∀ x ∈ M ∪ Y, ∀ y ∈ M ∪ Y, J.adj (f x) (f y) ↔ H.adj x y) {link' : U → U → Prop}
+  {rim' : Fin 3 → U → U → Prop} (links : ∀ (x y : T), link x y → link' (f x) (f y))
+  (rims : ∀ (a : Fin 3) (u v : U), rim' a u v → ∃ x y, rim a x y ∧ f x = u ∧ f y = v) :
+  Price58.SelectorData J (Finset.map f M) (Finset.map f Y) link' k rim'
+'Price58.R6.transportSelector75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftCap75 {T U : Type} [DecidableEq T] [DecidableEq U] {H : Price58.Graph (T ⊕ Fin 3)}
+  {G : Price58.Graph (U ⊕ Fin 3)} {M Y : Finset T} {k : ℕ} (f : T ↪ U)
+  (induced :
+    ∀ x ∈ (M ∪ Y).disjSum Finset.univ,
+      ∀ y ∈ (M ∪ Y).disjSum Finset.univ, G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ H.adj x y)
+  (only : ∀ (x y : U ⊕ Fin 3), Price58.Walk.Marked G x y → x ∈ (Finset.map f M).disjSum Finset.univ)
+  (cap : ∀ (s : Finset (T ⊕ Fin 3)), Price58.Walk.Safe H s → s ⊆ (M ∪ Y).disjSum Finset.univ → s.card ≤ k)
+  (s : Finset (U ⊕ Fin 3)) :
+  Price58.Walk.Safe G s → s ⊆ (Finset.map f M ∪ Finset.map f Y).disjSum Finset.univ → s.card ≤ k
+'Price58.R6.liftCap75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.liftTriangle75 {T U : Type} [DecidableEq T] [DecidableEq U] {H : Price58.Graph (T ⊕ Fin 3)}
+  {G : Price58.Graph (U ⊕ Fin 3)} {M Y : Finset T} {k : ℕ} (f : T ↪ U)
+  (induced :
+    ∀ x ∈ (M ∪ Y).disjSum Finset.univ,
+      ∀ y ∈ (M ∪ Y).disjSum Finset.univ, G.adj (Sum.map (⇑f) id x) (Sum.map (⇑f) id y) ↔ H.adj x y)
+  (only : ∀ (x y : U ⊕ Fin 3), Price58.Walk.Marked G x y → x ∈ (Finset.map f M).disjSum Finset.univ)
+  {link : T → T → Prop} {link' : U → U → Prop}
+  (links : ∀ (u v : U), link' u v → ∃ x ∈ M, ∃ y ∈ M, link x y ∧ H.oldPart.adj x y ∧ f x = u ∧ f y = v)
+  (tri :
+    ∀ (x y z : T),
+      link x y →
+        H.oldPart.adj x z →
+          H.oldPart.adj y z → ∃ B ⊆ Y, (B ∪ {x, y, z}).card = k + 1 ∧ ∀ u ∈ B, ∀ v ∈ B ∪ {x, y, z}, ¬H.oldPart.adj u v)
+  (x y z : U) :
+  link' x y →
+    G.oldPart.adj x z →
+      G.oldPart.adj y z →
+        ∃ B ⊆ Finset.map f Y, (B ∪ {x, y, z}).card = k + 1 ∧ ∀ u ∈ B, ∀ v ∈ B ∪ {x, y, z}, ¬G.oldPart.adj u v
+'Price58.R6.liftTriangle75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.threshold {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) : ℕ
+'Price58.R6.Outer75.Plan.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.layer_eq {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (i : ↥p.D.S) : p.layer m ↑i = Finset.map (p.put m i) Finset.univ
+'Price58.R6.Outer75.Plan.layer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.layer_mem {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) {i : V}
+  (hi : i ∈ p.D.S) {x : p.U m} (hx : x ∈ p.layer m i) : ∃ y, (p.put m ⟨i, hi⟩) y = x
+'Price58.R6.Outer75.Plan.layer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.cls_mem {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) {j : V}
+  {x : p.U m} (hx : x ∈ p.cls m j) : ∃ t, (p.point m) ((p.slot m j) t) = x
+'Price58.R6.Outer75.Plan.cls_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.cls_card {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) (j : V) :
+  (p.cls m j).card = p.n m j
+'Price58.R6.Outer75.Plan.cls_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.extra_card {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) :
+  (p.extra m).card = p.e
+'Price58.R6.Outer75.Plan.extra_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.room {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (j : V) : p.debit j ≤ m ∧ h ≤ p.n m j ∧ Fintype.card p.Y * (p.e + 3) ≤ p.n m j
+'Price58.R6.Outer75.Plan.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.cover {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) (x : p.U m)
+  (hx : ∀ (j : V), x ∉ p.cls m j) : x ∈ p.extra m
+'Price58.R6.Outer75.Plan.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.parts {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) :
+  p.extra m ⊆ p.M m ∪ p.W m ∪ p.D.S.biUnion (p.layer m)
+'Price58.R6.Outer75.Plan.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.pick_slot {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (j : V) (y : p.Y) (t : Fin (p.e + 3)) :
+  p.pick m hm ((p.slot m j) ((p.tickets m hm j) (y, t))) = y
+'Price58.R6.Outer75.Plan.pick_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.pool_spec {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (y : p.Y) :
+  p.pool y ⊆ p.L.Y ∧ ↑y ∈ p.pool y ∧ (p.pool y).card = p.L.k ∧ p.L.G.oldPart.Free (p.pool y)
+'Price58.R6.Outer75.Plan.pool_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.G {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) : Price58.Graph (p.U m ⊕ Fin 3)
+'Price58.R6.Outer75.Plan.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.induced {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (x y : p.Q) :
+  (p.G m hm).adj (Sum.map (⇑(p.f m)) id x) (Sum.map (⇑(p.f m)) id y) ↔ p.C.Q.adj x y
+'Price58.R6.Outer75.Plan.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.only {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (x y : p.U m ⊕ Fin 3) : Price58.Walk.Marked (p.G m hm) x y → x ∈ (p.M m).disjSum Finset.univ
+'Price58.R6.Outer75.Plan.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.marker_bare {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (w : p.Marker) :
+  Price58.Walk.Bare (p.G m hm) (Sum.map (⇑(p.f m)) id (p.owner w)) (Sum.inl ((p.mark m) w))
+'Price58.R6.Outer75.Plan.marker_bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.markerCap {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (s : Finset (p.U m ⊕ Fin 3)) :
+  Price58.Walk.Safe (p.G m hm) s → s ⊆ (p.M m ∪ p.W m).disjSum Finset.univ → s.card ≤ (p.W m).card
+'Price58.R6.Outer75.Plan.markerCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.surplus {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) [Fintype V] (x : p.U m ⊕ Fin 3) :
+  x ∈ Price58.Walk.roots (p.U m) →
+    ∀ y ∈ (p.M m).disjSum Finset.univ,
+      y ∉ Price58.Walk.roots (p.U m) →
+        Price58.Walk.bareCount (p.G m hm) Finset.univ y + 3 * (((p.M m).disjSum Finset.univ).card - 1) <
+          Price58.Walk.bareCount (p.G m hm) Finset.univ x
+'Price58.R6.Outer75.Plan.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.off {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) :
+  Disjoint (p.M m) (p.W m)
+'Price58.R6.Outer75.Plan.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.repeatCover {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (i : V) (hi : i ∈ p.D.S) (j : V) (adj : p.D.home i ∈ p.D.N j) (y : p.U m)
+  (hy : y ∈ p.layer m i) : ∃ a ⊆ p.cls m j, (p.extra m).card + 2 < a.card ∧ ∀ x ∈ a, (p.G m hm).oldPart.adj x y
+'Price58.R6.Outer75.Plan.repeatCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.raw {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) : Price58.Raw p.D (p.U m) (p.D.S.card * m)
+'Price58.R6.Outer75.Plan.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.slack {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) : (p.extra m).card + p.D.S.card + 4 < m
+'Price58.R6.Outer75.Plan.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.copy_e {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) (i : ↥p.D.S)
+  (v : p.C.M) : (p.copy m i) (p.L.e v) = (p.f m) v
+'Price58.R6.Outer75.Plan.copy_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.copy_y {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ) (i : ↥p.D.S)
+  (v : p.Y) : (p.copy m i) ↑v = (p.put m i) v
+'Price58.R6.Outer75.Plan.copy_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.mapped_core {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (i : ↥p.D.S) : Finset.map (p.copy m i) (Finset.map p.L.e Finset.univ) = p.M m
+'Price58.R6.Outer75.Plan.mapped_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.mapped_layer {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (i : ↥p.D.S) : Finset.map (p.copy m i) p.L.Y = p.layer m ↑i
+'Price58.R6.Outer75.Plan.mapped_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.copy_induced {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (i : ↥p.D.S) (x : p.L.U ⊕ Fin 3) :
+  x ∈ p.region →
+    ∀ y ∈ p.region, (p.G m hm).adj (Sum.map (⇑(p.copy m i)) id x) (Sum.map (⇑(p.copy m i)) id y) ↔ p.L.G.adj x y
+'Price58.R6.Outer75.Plan.copy_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.privateLayer {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (i : ↥p.D.S) :
+  Price58.SelectorData (p.G m hm).oldPart (p.M m) (p.layer m ↑i) (Price58.R6.imageLink (p.f m) p.C.link) p.L.k
+    (Price58.Walk.rim (p.G m hm))
+'Price58.R6.Outer75.Plan.privateLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.triangleLeaf {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (i : ↥p.D.S) (x y z : p.U m) :
+  Price58.R6.imageLink (p.f m) p.C.link x y →
+    (p.G m hm).oldPart.adj x z →
+      (p.G m hm).oldPart.adj y z →
+        ∃ B ⊆ p.layer m ↑i, (B ∪ {x, y, z}).card = p.L.k + 1 ∧ ∀ u ∈ B, ∀ v ∈ B ∪ {x, y, z}, ¬(p.G m hm).oldPart.adj u v
+'Price58.R6.Outer75.Plan.triangleLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.oneCap {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (i : ↥p.D.S) (s : Finset (p.U m ⊕ Fin 3)) :
+  Price58.Walk.Safe (p.G m hm) s → s ⊆ (p.M m ∪ p.layer m ↑i).disjSum Finset.univ → s.card ≤ p.L.k
+'Price58.R6.Outer75.Plan.oneCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.signals {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) : Price58.Walk.Signals (p.G m hm) h (Price58.R6.imageLink (p.f m) p.C.link)
+'Price58.R6.Outer75.Plan.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.host {V : Type} [DecidableEq V] [Fintype V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (pos : 0 < h) : Price58.Walk.Host p.D (p.G m hm) (p.D.S.card * m)
+'Price58.R6.Outer75.Plan.host' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.classBare {V : Type} [DecidableEq V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (j : V) (x : p.U m) (hx : x ∈ p.cls m j) (z : p.U m ⊕ Fin 3)
+  (edge : (p.G m hm).adj (Sum.inl x) z) : Price58.Walk.Bare (p.G m hm) (Sum.inl x) z
+'Price58.R6.Outer75.Plan.classBare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.frame {V : Type} [DecidableEq V] [Fintype V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h) (m : ℕ)
+  (hm : p.threshold ≤ m) (all : ∀ (x : p.L.U), x ∈ Finset.map p.L.e Finset.univ ∪ p.L.Y) :
+  Price58.R6.Contracts.OuterFrame p.D p.L m
+'Price58.R6.Outer75.Plan.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.Outer75.Plan.realised {V : Type} [DecidableEq V] [Fintype V] {h : ℕ} (p : Price58.R6.Outer75.Plan V h)
+  (m : ℕ) (hm : p.threshold ≤ m) (pos : 0 < h) : Price58.Walk.Realised p.D m
+'Price58.R6.Outer75.Plan.realised' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.outer75 {V : Type} [DecidableEq V] [Fintype V] {h : ℕ} (pos : 0 < h) (D : Price58.Design V h)
+  (C : Price58.R6.Contracts.CoreKit h) (L : Price58.R6.Contracts.LayerKit C) : ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Realised D m
+'Price58.R6.outer75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.target75 {V : Type} [DecidableEq V] [Fintype V] {h : ℕ} (pos : 0 < h) (D : Price58.Design V h)
+  (rank : Price58.Ranked D) (C : Price58.R6.Contracts.CoreKit h) (L : Price58.R6.Contracts.LayerKit C) :
+  ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Achieved h D.S.card m
+'Price58.R6.target75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.unbounded75 (kits : ∀ (h : ℕ), 0 < h → ∃ C, Nonempty (Price58.R6.Contracts.LayerKit C)) (h : ℕ) :
+  0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Achieved h r m
+'Price58.R6.unbounded75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.fullLayer75 {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) :
+  ∃ L, ∀ (x : L.U), x ∈ Finset.map L.e Finset.univ ∪ L.Y
+'Price58.R6.fullLayer75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.frame75 {h : ℕ} (C : Price58.R6.Contracts.CoreKit h) :
+  ∃ L,
+    ∀ (V : Type) [inst : DecidableEq V] [Fintype V] (D : Price58.Design V h),
+      ∃ m₀, ∀ m ≥ m₀, Nonempty (Price58.R6.Contracts.OuterFrame D L m)
+'Price58.R6.frame75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.chosen75 (h : ℕ) (pos : 0 < h) {T : Type} [Fintype T] [DecidableEq T]
+  (K : Price58.R6.LeafKit (Price58.R6.core72 h pos).Q T) :
+  ∃ L,
+    ∀ (k : ℕ),
+      h < k →
+        ∀ (D : Price58.Design (Finset (Fin (3 * k + 1))) h),
+          Price58.IsCube k D → Price58.Ranked D → ∃ m₀, ∀ m ≥ m₀, Nonempty (Price58.R6.Contracts.OuterFrame D L m)
+'Price58.R6.chosen75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.realise75 {h : ℕ} {V : Type} [DecidableEq V] [Fintype V] (pos : 0 < h) (D : Price58.Design V h) :
+  ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Realised D m
+'Price58.R6.realise75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.achieved75 {h : ℕ} {V : Type} [DecidableEq V] [Fintype V] (pos : 0 < h) (D : Price58.Design V h)
+  (rank : Price58.Ranked D) : ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Achieved h D.S.card m
+'Price58.R6.achieved75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price58.R6.unbounded_price75 (h : ℕ) : 0 < h → ∃ r, h < r ∧ ∃ m₀, ∀ m ≥ m₀, Price58.Walk.Achieved h r m
+'Price58.R6.unbounded_price75' depends on axioms: [propext, Classical.choice, Quot.sound]
+53 axiom reports checked, including all 43 public theorems
+replaying OuterMarkers75
+replaying OuterSignals75
+replaying OuterSelector75
+replaying OuterCapMap75
+replaying OuterLayout75
+replaying OuterGraph75
+replaying OuterRaw75
+replaying OuterCopies75
+replaying Outer75
+replaying Realise75
+replaying Audit75
+replaying Audit75 with --fresh
+kernel replay passed
