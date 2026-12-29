@@ -1,5 +1,7 @@
 # 102 supplement · Crossing transversals and simultaneous tip records
 
+**Later result.** [Equality.md](Equality.md) now excludes the prescribed link at every cap. Section 4 below gives the matching and the simultaneous blockers used in that proof.
+
 **One deletion is impossible even without anticompleteness.** The proof uses the previous Ramsey floor and a moving deletion that forces a new support outside the selected set. More generally, in the weak-link setting of [102, §§1–2](README.md), let $L=P_2\cup P_3$. Then
 
 $$
@@ -15,7 +17,7 @@ Six additional triangle-free witnesses give the following consequences. The same
 | $14\le C\le15$ | 8 |
 | $C\ge16$ | 9 |
 
-**The six-label link is excluded at every $C\ge111$**, and at $78,80,81,82,83,100,101,102$, regardless of the crossing size. The proof of (6) and the one-deletion exclusion do not depend on the six new examples. The general weak-link case with large crossing transversals at the remaining caps is open.
+**The six-label link is excluded at every $C\ge111$**, and at $78,80,81,82,83,100,101,102$, regardless of the crossing size. The proof of (6) and the one-deletion exclusion do not depend on the six new examples. These bounds alone leave larger transversals at the remaining caps.
 
 ## 1. The domain and the two projections
 
@@ -166,7 +168,7 @@ The following extra applications of the same criterion are direct. Intermediate 
 
 At $C=20$ the example of order 115 already forces the equality restrictions of (9) if the configuration survives.
 
-**For study 111.** One can now start with any such matching and the supports in (8). When testing a small deletion, use both projected records from exactly the same selected link. The first missing implication is a way to make a large crossing matching incompatible with the order and the supported record requirements. The matching need not consist of bare edges, and deleting one common third vertex could eliminate several of its triangles. No claim about the full weak-edge case or the unrestricted comparison follows without another argument.
+**For study 111.** [The equality argument](Equality.md) applies the blocker rule to the two matched shores, then counts contacts at all six labels to remove the remaining cases. No matching of vertex-disjoint triangles is needed.
 
 ## 5. Formal scope and reproduction
 
@@ -178,7 +180,7 @@ The start of this supplement was `2bf9a8fbdafbee240ea82e684d9610d54a23b380` on `
 set -eu
 base=87c8681278f2e15bf684953322c1deff75651eba
 first=2bf9a8fbdafbee240ea82e684d9610d54a23b380
-test "$(git show -s --format=%P HEAD)" = "$first"
+test "$(git show -s --format=%P abe4596d7f5f9a392a230ee00bcd2895c3783506)" = "$first"
 test "$(git show -s --format=%P "$first")" = "$base"
 git diff --check "$base" HEAD
 git diff --name-status "$base" HEAD

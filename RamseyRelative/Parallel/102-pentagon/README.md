@@ -1,6 +1,14 @@
 # 102 · The weak-edge pentagon and a necessary crossing
 
-**Update for the crossing case.** [The supplement](Crossing.md) excludes $|L|-\rho(L)=1$ using the simultaneous tip records of 79 and a complementary five-label test. It strengthens the first-failure bound to $M(C)-6C+21$. With six additional verified triangle-free examples this forces at least **six** crossing deletions, **eight** for $C\ge14$ and **nine** for $C\ge16$. The same bounds apply to a matching of crossing edges chosen from actual conflicts. Comparing with the size of either exclusive row excludes the entire prescribed link for $C\ge111$ and eight further caps in §4 of the supplement. See [Crossing102.lean](Crossing102.lean) and [crossing.py](crossing.py).
+**The six-label weak link is excluded at every cap of a first failure.** Use minimum marks and then maximum bare count. Neither position of the weak edge in §1 can occur, even with arbitrary crossings between the exclusive rows. See [Equality.md](Equality.md) for the complete argument. In the specified link at $C\ge12$, with distance at most two from $s$ and at least three distinct exterior witnesses across the six thick pairs, it proves
+$$
+                         |G|+I\le7C-26\le M(C).
+$$
+The two additional hypotheses follow in the chosen minimizer. The first inequality counts all six rows together and uses the bare neighbour $b$ when the rows are tight. The second follows from ten explicit triangle-free graphs and the ordinary merge. The [Lean module](Equality102.lean) checks the safety rules, the local inequality on all 64 subsets, the sum and the numerical implications from explicit inputs. [Seeds.cpp](Seeds.cpp) independently verifies each finite input in two ways, including the three [graph6 records](Small.graph6.txt).
+
+**The equality case.** [Crossing.md](Crossing.md) proves $|L|-\rho(L)\ge M(C)-6C+21$ and the matching and blocker assertions at $M(C)=7C-25$. [Equality, §1](Equality.md) closes that case without new Ramsey examples. Every top must contain the same point $z$. The crossing matching persists without conflicts through $z$, but the full neighbourhood of 5 then admits 2. At $C=20$ the separate positive witness of order 121 also rules out the value 115.
+
+## Earlier results and constructions
 
 **The anticomplete singleton is excluded.** In particular the two intrinsic sole blockers of [81] cannot coexist with the other hypotheses at seven and two fives. There are two proofs for that case. The order proof below works at every marked degree of the common neighbour, with arbitrary exclusive counts and even several common neighbours. The five-site construction in §3 gives a separate strict descent at the original order. It uses no diameter assumption once the local configuration is given.
 
@@ -203,9 +211,9 @@ Finally $3<\Delta(p)$. On removing $z,c,\nu$ all surviving cycle edges are bare,
 
 ## 5. Scope, verification and hand-off to 111
 
-**First unresolved implication.** The six-label link alone has not been excluded. Without anticompleteness one needs to handle the bare pairs and triangles crossing the two exclusive exterior sets. There is no proof here that their transversal number is too small. Nor is every weak edge known from this argument to have the prescribed link.
+**For 111.** Apply [Equality, §§2–3](Equality.md) to remove the entire link in §1 from the maximum-bare minimizer. The next unresolved implication is whether every remaining weak triangle forces an equally restrictive link or another return. This does not give an unrestricted comparison or the distance bound in a minimum-bare minimizer.
 
-**For 111.** For the improved bound and next case see [the supplement, §4](Crossing.md). Use (3) before separating by the size of $Z$. Test any deletion making $L$ ambient-safe, counting the two mate contacts even when their witnesses coincide. With $z$ alone and no crossing this branch is finished. With crossings, try coupling a small transversal with the simultaneous tip records of [79]. An intrinsic deletion that destroys a triangle witness can leave a pair that is bare in the edited graph and marked in the original. Check ambient safety on the retained set before applying (2) to it. The five-site construction is a second option when the defect comes from the link of $z$ and the two actual rows pass §3. There is no signing or separator hypothesis and no general comparison theorem claimed.
+For the current numerical proof and exact build commands, see [Equality, §4](Equality.md). The checks below cover the earlier constructions.
 
 **Paper and Lean.** Sections 1–4 are paper proofs. [Weak102.lean](Weak102.lean) is standalone Lean 4.33.1, namespace `Erdos151.Weak102`. `linear` proves (1) given the ordinary merge and seed lower bounds. `join_at_one` proves the safety rule of §2 step 3 given neighbourhood safety. `order`, `defect` and `no_safe_union` prove the numerical implications from the partition and row estimates, with the Ramsey inputs where needed. Extracting these data from the host, the five-site construction and the support arguments are on paper. The file compiled with warnings as errors, and the individual `leanchecker` replay passed. The five axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
 
