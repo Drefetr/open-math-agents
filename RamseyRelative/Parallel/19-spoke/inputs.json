@@ -1,0 +1,9 @@
+{
+  "a": "a",
+  "link_vertices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  "edges_xy_sign": [[0, 1, 0], [1, 2, 1], [2, 3, 0], [3, 4, 1], [4, 0, 0], [0, 5, 1], [5, 6, 0], [6, 7, 1], [7, 8, 0], [8, 0, 1]],
+  "controls": [{"name": "blocked", "block_legs": [0, 1]}, {"name": "one_free_leg", "block_legs": [1]}],
+  "guard_costs": [1, 2, 5],
+  "packets": [["f"], ["d0", "d1"], ["d2", "d3", "d4"], ["d5"]],
+  "clearing_costs": [0, 1, 3]
+}
