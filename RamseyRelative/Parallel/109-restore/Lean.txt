@@ -1,0 +1,196 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+patching file Capacity.lean
+Pinned modules 46 hashes matched
+PASS dependencies and individual replays 46
+PASS SiteBase109
+Erdos151.Restore109.card_le_of_inj {V W : Type} (d : Enumeration V) (e : Enumeration W) {P : V → Prop} {Q : W → Prop}
+  {f : V → W} (inj : Function.Injective f) (sub : ∀ (x : V), P x → Q (f x)) : d.card P ≤ e.card Q
+'Erdos151.Restore109.card_le_of_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.induced_bounds {V W : Type} {G : Graph V} {e : Enumeration V} {C : Nat} (k : K4Free G)
+  (c : Cap G e C) (d : Enumeration W) {f : W → V} (inj : Function.Injective f) :
+  K4Free (induce G f) ∧ Cap (induce G f) d C ∧ marks (induce G f) d ≤ marks G e
+'Erdos151.Restore109.induced_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.trim {V : Type} {G : Graph V} {e : Enumeration V} {C n : Nat} (k : K4Free G) (c : Cap G e C)
+  (le : n ≤ e.card allV) : ∃ W H d, K4Free H ∧ Cap H d C ∧ d.card allV = n ∧ marks H d ≤ marks G e
+'Erdos151.Restore109.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Trim109
+Erdos151.Restore109.twinProfile {I : Type} (d : Enumeration I) :
+  Profile (twinSites I) d (twinEnum d) 1 (d.card allV + 2)
+'Erdos151.Restore109.twinProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.fourProfile : Profile fourSites (indices 4) (indices 16) 2 12
+'Erdos151.Restore109.fourProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sites109
+Erdos151.Restore109.cyclicProfile (t : Nat) : Profile (cyclicSites t) (indices t) (cyclicEnum t) 2 (2 * t + 3)
+'Erdos151.Restore109.cyclicProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cyclic109
+Erdos151.Restore109.copy_count {I S W : Type} {F : Sites I S} {e : Enumeration I} {f : Enumeration S} {g h : Nat}
+  (p : Profile F e f h g) (d : Enumeration W) (N : I → W → Prop) :
+  ((prodEnum f d).card fun z => ∃ i, F.owner z.fst = some i ∧ N i z.snd) =
+    (h + 1) * (prodEnum e d).card fun z => N z.fst z.snd
+'Erdos151.Restore109.copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.block_count {I W V : Type} (d : Enumeration V) (e : Enumeration I) (w : Enumeration W) {old : W → V}
+  {root : I → V} (ho : Function.Injective old) (hr : Function.Injective root) (off : ∀ (i : I) (x : W), root i ≠ old x)
+  (P : W × W → Prop) (B : I × W → Prop) :
+  (prodEnum d d).card (blocks old root P B) = (prodEnum w w).card P + 2 * (prodEnum e w).card B
+'Erdos151.Restore109.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Fibres109
+Erdos151.Restore109.Rows.root_mem {V I : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (i : I) : R (D.root i)
+'Erdos151.Restore109.Rows.root_mem' does not depend on any axioms
+Erdos151.Restore109.Rows.site_bare {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (F : Sites I S)
+  (s t : S) : ¬MarkedIn (D.J F) allV (Sum.inr s) (Sum.inr t)
+'Erdos151.Restore109.Rows.site_bare' does not depend on any axioms
+Erdos151.Restore109.Rows.old_mark {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (F : Sites I S)
+  (x y : D.Old) (m : MarkedIn (D.J F) allV (Sum.inl x) (Sum.inl y)) : MarkedIn G R x.val y.val
+'Erdos151.Restore109.Rows.old_mark' does not depend on any axioms
+Erdos151.Restore109.Rows.spoke_iff {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (F : Sites I S) (s : S)
+  (x : D.Old) : MarkedIn (D.J F) allV (Sum.inr s) (Sum.inl x) ↔ ∃ i, F.owner s = some i ∧ D.active i x
+'Erdos151.Restore109.Rows.spoke_iff' does not depend on any axioms
+Erdos151.Restore109.Rows.active_mark {V I : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (i : I) (x : D.Old)
+  (a : D.active i x) : MarkedIn G R (D.root i) x.val
+'Erdos151.Restore109.Rows.active_mark' does not depend on any axioms
+Erdos151.Restore109.Rows.k4 {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (F : Sites I S)
+  (k : K4Free G) : K4Free (D.J F)
+'Erdos151.Restore109.Rows.k4' does not depend on any axioms
+Erdos151.Restore109.Rows.restore_groups {V I S : Type} {G : Graph V} {R : V → Prop} {D : Rows G R I} {F : Sites I S}
+  {A : D.Output S → Prop} (ha : Safe (D.J F) A) : SafeIn G R (BothRows (D.oldPart A) (D.usedRoots F A))
+'Erdos151.Restore109.Rows.restore_groups' does not depend on any axioms
+Erdos151.Restore109.Rows.cap {V I S : Type} {G : Graph V} {R : V → Prop} {F : Sites I S} {d : Enumeration V}
+  {e : Enumeration I} {f : Enumeration S} {q h g : Nat} (D : Rows G R I) (p : Profile F e f h g) (c : CapIn G d R q) :
+  Cap (D.J F) (D.enum d f) (q + h)
+'Erdos151.Restore109.Rows.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.order {V I S : Type} {G : Graph V} {R : V → Prop} {F : Sites I S} {e : Enumeration I}
+  {f : Enumeration S} {h g : Nat} (D : Rows G R I) (d : Enumeration V) (p : Profile F e f h g) :
+  (D.enum d f).card allV + d.card D.X = d.card R + g
+'Erdos151.Restore109.Rows.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Restore109
+Erdos151.Restore109.twice {V : Type} {P : V × V → Prop} (d : Enumeration V) (sym : ∀ (x y : V), P (x, y) → P (y, x))
+  (irr : ∀ (x : V), ¬P (x, x)) : (prodEnum d d).card P = 2 * unordered d P
+'Erdos151.Restore109.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Unordered109
+Erdos151.Restore109.threeProfile : Profile threeSites (indices 3) (indices 13) 2 10
+'Erdos151.Restore109.threeProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Three109
+Erdos151.Restore109.return_cap {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {D R : V → Prop} (c : Cap G d C)
+  (ret : Returns G D R) (dis : Apart D R) : d.card D ≤ C ∧ CapIn G d R (C - d.card D)
+'Erdos151.Restore109.return_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.hits_cap {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {D X : V → Prop} (c : Cap G d C)
+  (safe : Safe G D) (hits : Hits G D X) : d.card D ≤ C ∧ CapIn G d (remainder D X) (C - d.card D)
+'Erdos151.Restore109.hits_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.ordered_cap {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {L : List V} {U : V → V → Prop}
+  (c : Cap G d C) (rows : ∀ (x : V), x ∈ L → Row G x (U x)) (adm : Admissible U L) :
+  L.length ≤ C ∧ CapIn G d (Outside U L) (C - L.length)
+'Erdos151.Restore109.ordered_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.record_cap {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {D R P H : V → Prop}
+  (small : d.card D ≤ C) (paid : Tips79.Paid G.adj Tips79.allV D) (dis : Apart D H)
+  (hit : ∀ (W : Tips79.Domain V), Tips79.Record G.adj D W → d.card W = C + 1 → ∃ x, W x ∧ H x)
+  (rem : Tips79.Sub R (Tips79.Rem G.adj D H)) (sub : Tips79.Sub R P)
+  (covers : ∀ (s : V), D s → ∃ F, Tips79.Cover G.adj s P F ∧ Apart R F) : CapIn G d R (C - d.card D)
+'Erdos151.Restore109.record_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.pair_rem_cap {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {H : V → Prop} {x y : V}
+  {F J : V → Prop} (lo : 2 ≤ C) (edge : MarkedIn G Tips79.allV x y) (dis : Apart (Tips79.Ends x y) H)
+  (hit : ∀ (W : Tips79.Domain V), Tips79.Record G.adj (Tips79.Ends x y) W → d.card W = C + 1 → ∃ z, W z ∧ H z)
+  (fx : Tips79.Cover G.adj x (Tips79.Rem G.adj (Tips79.Ends x y) H) F)
+  (jy : Tips79.Cover G.adj y (Tips79.Rem G.adj (Tips79.Ends x y) H) J) :
+  CapIn G d (fun v => Tips79.Rem G.adj (Tips79.Ends x y) H v ∧ ¬F v ∧ ¬J v) (C - 2)
+'Erdos151.Restore109.pair_rem_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FromReturn109
+Erdos151.Restore109.marks_twice {V : Type} (G : Graph V) (d : Enumeration V) : marks G d = 2 * mu G d
+'Erdos151.Restore109.marks_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.old_iff {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) {F : Sites I S}
+  {e : Enumeration I} {f : Enumeration S} {h g : Nat} (p : Profile F e f h g) (x y : D.Old) :
+  MarkedIn (D.J F) allV (Sum.inl x) (Sum.inl y) ↔ D.oldPair (x, y)
+'Erdos151.Restore109.Rows.old_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.spoke_count {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) {F : Sites I S}
+  {e : Enumeration I} {f : Enumeration S} {h g : Nat} (d : Enumeration V) (p : Profile F e f h g) :
+  ((prodEnum f (select d D.T)).card fun z => MarkedIn (D.J F) allV (Sum.inr z.fst) (Sum.inl z.snd)) =
+    (h + 1) * D.sigma d e
+'Erdos151.Restore109.Rows.spoke_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.exterior_le {V I : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) (d : Enumeration V) :
+  m₀ G d R ≤ D.lost d
+'Erdos151.Restore109.Rows.exterior_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.mark_identity {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) {F : Sites I S}
+  {e : Enumeration I} {f : Enumeration S} {h g : Nat} (d : Enumeration V) (p : Profile F e f h g) :
+  mu (D.J F) (D.enum d f) + D.lost d = mu G d + h * D.sigma d e
+'Erdos151.Restore109.Rows.mark_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.mark_bound {V I S : Type} {G : Graph V} {R : V → Prop} (D : Rows G R I) {F : Sites I S}
+  {e : Enumeration I} {f : Enumeration S} {h g : Nat} (d : Enumeration V) (p : Profile F e f h g) :
+  mu (D.J F) (D.enum d f) + m₀ G d R ≤ mu G d + h * D.sigma d e
+'Erdos151.Restore109.Rows.mark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Marks109
+Erdos151.Restore109.Rows.smaller_bound {V I S : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C j h g : Nat}
+  {F : Sites I S} {e : Enumeration I} {f : Enumeration S} (D : Rows G R I) (p : Profile F e f h g) (k : K4Free G)
+  (ord : d.card allV = M C + 1) (c : CapIn G d R (C - j)) (jc : j ≤ C) (lt : h < j) (sm : Smaller C) :
+  1 + (M C - M (C - (j - h))) + g ≤ loss d R + d.card D.X
+'Erdos151.Restore109.Rows.smaller_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.equal_test {V I S : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C h g : Nat}
+  {F : Sites I S} {e : Enumeration I} {f : Enumeration S} (D : Rows G R I) (p : Profile F e f h g) (k : K4Free G)
+  (c : CapIn G d R (C - h)) (hc : h ≤ C) (mn : Minimum G d C) (cost : loss d R + d.card D.X ≤ g) :
+  D.lost d ≤ h * D.sigma d e
+'Erdos151.Restore109.Rows.equal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.equal_bound {V I S : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C h g : Nat}
+  {F : Sites I S} {e : Enumeration I} {f : Enumeration S} (D : Rows G R I) (p : Profile F e f h g) (k : K4Free G)
+  (c : CapIn G d R (C - h)) (hc : h ≤ C) (mn : Minimum G d C) (descent : h * D.sigma d e < m₀ G d R) :
+  1 + g ≤ loss d R + d.card D.X
+'Erdos151.Restore109.Rows.equal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.one_rank {V I : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C : Nat}
+  (D : Rows G R I) (e : Enumeration I) (k : K4Free G) (ord : d.card allV = M C + 1) (hc : 4 ≤ C)
+  (c : CapIn G d R (C - 2)) (sm : Smaller C) : e.card allV + 7 ≤ loss d R + d.card D.X
+'Erdos151.Restore109.Rows.one_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.two_rank {V : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C : Nat}
+  (D : Rows G R (Fin 4)) (k : K4Free G) (hc : 2 ≤ C) (c : CapIn G d R (C - 2)) (mn : Minimum G d C)
+  (descent : 2 * D.sigma d (indices 4) < D.lost d) : 13 ≤ loss d R + d.card D.X
+'Erdos151.Restore109.Rows.two_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.loss_nine {V : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C : Nat}
+  (D : Rows G R (Fin 4)) (k : K4Free G) (ord : d.card allV = M C + 1) (hc : 4 ≤ C) (c : CapIn G d R (C - 2))
+  (sm : Smaller C) (mn : Minimum G d C) (nine : loss d R = 9) :
+  2 ≤ d.card D.X ∧ (2 * D.sigma d (indices 4) < m₀ G d R → 4 ≤ d.card D.X)
+'Erdos151.Restore109.Rows.loss_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.loss_fourteen {V : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C : Nat}
+  (D : Rows G R (Fin 4)) (k : K4Free G) (ord : d.card allV = M C + 1) (hc : 4 ≤ C) (c : CapIn G d R (C - 3))
+  (sm : Smaller C) (cost : loss d R = 14) : 3 ≤ d.card D.X
+'Erdos151.Restore109.Rows.loss_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.two_profile (t : Nat) : ∃ S F f, Profile F (indices t) f 2 (gain t)
+'Erdos151.Restore109.Rows.two_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Compare109
+Erdos151.Restore109.five_colour {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} (c : Cap G d C) (r : V → Fin 5)
+  (ok : ∀ (x y : V), MarkedIn G allV x y → r x ≠ r y) : d.card allV ≤ M C
+'Erdos151.Restore109.five_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.five_neighbours {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} (c : Cap G d C)
+  (large : M C < d.card allV) : ∃ x, FiveAt G x
+'Erdos151.Restore109.five_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.trim_credit {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} (k : K4Free G) (c : Cap G d C)
+  (s : Nat) (size : d.card allV = M C + 1 + s) :
+  ∃ W H w, K4Free H ∧ Cap H w C ∧ w.card allV = M C + 1 ∧ mu H w + 5 * s ≤ mu G d
+'Erdos151.Restore109.trim_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.surplus_test {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {I S : Type} {R : V → Prop}
+  {F : Sites I S} {e : Enumeration I} {f : Enumeration S} {h g : Nat} (D : Rows G R I) (p : Profile F e f h g)
+  (k : K4Free G) (ord : d.card allV = M C + 1) (c : CapIn G d R (C - h)) (hc : h ≤ C) (mn : Minimum G d C)
+  (cost : loss d R + d.card D.X ≤ g) : D.lost d + 5 * (g - (loss d R + d.card D.X)) ≤ h * D.sigma d e
+'Erdos151.Restore109.Rows.surplus_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.Rows.nine_tradeoff {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} {R : V → Prop}
+  (D : Rows G R (Fin 4)) (k : K4Free G) (ord : d.card allV = M C + 1) (hc : 2 ≤ C) (c : CapIn G d R (C - 2))
+  (mn : Minimum G d C) (nine : loss d R = 9) (small : d.card D.X ≤ 3) :
+  D.lost d + 5 * (3 - d.card D.X) ≤ 2 * D.sigma d (indices 4)
+'Erdos151.Restore109.Rows.nine_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Surplus109
+Erdos151.Restore109.canonical_X {V I : Type} {G : Graph V} {R : V → Prop} {v : I → V} (inj : Function.Injective v)
+  (a : SafeIn G R (image v allV)) : (canonical inj a).X = shared G R v
+'Erdos151.Restore109.canonical_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.three_shared {V : Type} {G : Graph V} {R : V → Prop} {d : Enumeration V} {C : Nat} (k : K4Free G)
+  (ord : d.card allV = M C + 1) (hc : 4 ≤ C) (sm : Smaller C) (c : CapIn G d R (C - 3)) (cost : loss d R = 14)
+  {v : Fin 4 → V} (inj : Function.Injective v) (a : SafeIn G R (image v allV)) : 3 ≤ d.card (shared G R v)
+'Erdos151.Restore109.three_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos151.Restore109.pair_obstruction {V : Type} {G : Graph V} {d : Enumeration V} {C : Nat} (k : K4Free G)
+  (ord : d.card allV = M C + 1) (hc : 4 ≤ C) (sm : Smaller C) (mn : Minimum G d C) {x y : V} {H F J : V → Prop}
+  (edge : MarkedIn G allV x y) (dis : Apart (Ends x y) H)
+  (hit : ∀ (W : RamseyRelative.Tips79.Domain V), Record G.adj (Ends x y) W → d.card W = C + 1 → ∃ z, W z ∧ H z)
+  (fx : Cover G.adj x (Rem G.adj (Ends x y) H) F) (jy : Cover G.adj y (Rem G.adj (Ends x y) H) J)
+  (D : Rows G (pairR G x y H F J) (Fin 4)) :
+  have cost := loss d (pairR G x y H F J) + d.card D.X;
+  11 ≤ cost ∧ (cost ≤ 12 → D.lost d + 5 * (12 - cost) ≤ 2 * D.sigma d (indices 4))
+'Erdos151.Restore109.pair_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Apply109
+PASS local modules 13 axiom reports 46
+replaying All109 with --fresh
+PASS fresh replay All109

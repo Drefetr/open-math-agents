@@ -1,0 +1,5 @@
+Pentagon colour triples and cyclic shift checked
+Shared93 sites 13 independent sets by size [1, 13, 52, 81, 52, 13]
+Shared93 sites 16 independent sets by size [1, 16, 80, 164, 160, 80, 16]
+Twin and cyclic profiles checked for 0 through 5 groups
+Five labels {'hosts': 958, 'rows': 761920, 'outputs': 1538705, 'adjacent roots': 28890, 'positive exterior and sigma': 7680, 'extra descent h=1': 122460, 'extra descent h=2': 120000}
