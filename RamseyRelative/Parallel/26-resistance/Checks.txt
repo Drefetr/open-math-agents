@@ -1,0 +1,17 @@
+ambient 160 bare 1377 marked 254 triangles 230 upper 50
+tree 135545 2f1fa53a691cefcbc5b843a8f09c2fae4cf4aef2e6291dced70ac27a80d3e955
+sign 0 ranks 8 426 11310 whole 46 extension (1, 6, 7)
+ x,z 2 3 centres (14, 35, 87) |T| 22 cross (48, 137, 157) double pivot 19
+ x,z 3 2 centres (19, 38, 157) |T| 9 cross None double pivot 14
+  two complete projections and singleton repair verified
+ x,z 4 5 centres (7, 26, 68) |T| 31 cross None double pivot 10
+ x,z 5 4 centres (7, 10, 114) |T| 20 cross None double pivot 7
+sign 1 ranks 12 658 18314 whole 52 extension (1, 14, 41)
+ x,z 2 3 centres (7, 44, 135) |T| 15 cross None double pivot 10
+ x,z 3 2 centres (10, 51, 75) |T| 20 cross None double pivot 7
+ x,z 4 5 centres (12, 19, 157) |T| 9 cross None double pivot 14
+ x,z 5 4 centres (8, 14, 77) |T| 23 cross (8, 75, 158) double pivot 19
+eight orders and both whole extensions verified
+pairs 1 order 682 cap 307 triangles 308 exceptional incidences 16 active per sign 676
+pairs 4 order 688 cap 310 triangles 356 exceptional incidences 64 active per sign 682
+pairs 32 order 744 cap 338 triangles 804 exceptional incidences 512 active per sign 738
