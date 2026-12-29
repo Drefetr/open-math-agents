@@ -1,0 +1,36 @@
+{
+  "repository": "Drefetr/open-math-agents",
+  "source": {
+    "branch": "research/rr-60-synthesis",
+    "reference": "ec36dac83749dea747cebcba658966d24645b8a3",
+    "start": "ec36dac83749dea747cebcba658966d24645b8a3"
+  },
+  "paper": {
+    "branch": "research/rr-57-amplify",
+    "commit": "ec96887dc651a428d7398f4a6a75483e5f1ecac2",
+    "path": "RamseyRelative/Parallel/57-amplify/Core.md"
+  },
+  "HostPrice": {
+    "branch": "research/rr-58-audit",
+    "commit": "d387151802181d2f64e2ba4bb207ea3619ef379e",
+    "path": "RamseyRelative/Parallel/58-audit",
+    "object": "ab06feea63103c0b0327162d7f3f5146aff93d0b"
+  },
+  "Leaves73": {
+    "branch": "research/rr-73-leaves",
+    "commit": "4eb1c3ea72ed252de9eacb50c685e9b35690e78e",
+    "path": "RamseyRelative/Parallel/73-leaves/Leaves73.lean",
+    "object": "169cf054b1d98a505ebf9501210f99f715f0e3aa"
+  },
+  "R6Contracts": {
+    "branch": "research/rr-76-assembly",
+    "commit": "44291322ce6f39f10d31a222cea50eaa291fb119",
+    "path": "RamseyRelative/Parallel/76-assembly/R6Contracts.lean",
+    "object": "9377d3c84fa5514b4f4f2e413af5a064f5312b46"
+  },
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}
