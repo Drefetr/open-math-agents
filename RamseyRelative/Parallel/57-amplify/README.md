@@ -1,4 +1,8 @@
-# Unbounded cost of the third vertex
+# Exact and unbounded cost of the third vertex
+
+**Follow-up theorem.** [Exact](Exact.md) modifies family II to realise every price $h+1$ for $h\ge1$. The pair is nonadjacent and the optimal repair preserves both rows and their nonedge. The same $h+1$ bare erasures work on both sides of every terminal signing after every adaptive execution. All three new sites can be independent. The lower bound covers all old-pair changes and all choices of the new graph. [Centres](Centres.md) proves the new geometric input and includes the two exact arithmetic checks. The original families and their separate bounds follow below.
+
+## Original families
 
 An old pair is charged once when its final adjacency differs from the starting side. There is **no absolute budget** for gaining three sites, even when the free pair must be nonadjacent.
 
@@ -127,7 +131,7 @@ In II [Independent §4](Independent.md#4-all-ranks-and-the-upper-star) verifies 
 
 Use **both** families in synthesis. The common-near argument by itself is incompatible with a successful nonadjacent pair. In II the repeated compulsory singleton forbids adjacency, and the five-cycles pay the simultaneous rank when both sites are used. The witnesses are coupled across the entire support system. A row cannot focus on one factor of a disjoint union.
 
-[Transfer](Transfer.md) checks the separate relaxed projection implication from Eight, including the insertion sum, and gives the obstruction to amplification by merely changing multiplicities of a fixed quotient. The new families instead change the support system and the indices with core layers. The estimate here is an interval, with no assertion of exact price. The star itself gives a full-order comparison on these examples. The first remaining comparison question is whether the three-root, full-link and unedited-pair hypotheses alone always permit a triangle-free graph of the full order and cap under **unrestricted** rewiring. The price result gives no failure of the Ramsey-relative bridge or of any numerical endpoint.
+[Transfer](Transfer.md) checks the separate relaxed projection implication from Eight, including the insertion sum, and gives the obstruction to amplification by merely changing multiplicities of a fixed quotient. The new families instead change the support system and the indices with core layers. The bounds for the two original families are intervals. The modified family in [Exact](Exact.md) has matching bounds. The star itself gives a full-order comparison on these examples. The first remaining comparison question is whether the three-root, full-link and unedited-pair hypotheses alone always permit a triangle-free graph of the full order and cap under **unrestricted** rewiring. The price result gives no failure of the Ramsey-relative bridge or of any numerical endpoint.
 
 These are paper proofs. No finite search, solver answer, quantitative endpoint or new Lean theorem is used. The probability arguments prove existence for all sufficiently large parameters. No table, random seed, timeout or negative computation enters the result. The existing walk definitions are used mathematically. The new implications have not been kernel-checked.
 
@@ -141,7 +145,7 @@ The refreshed source was [research/rr-48-synthesis at ef91ca1297a9101534ebece183
 | [43](https://github.com/Drefetr/open-math-agents/blob/4c07b64aa2b3f0b05aafe5ab630c614d38f8db34/RamseyRelative/Parallel/43-layers/README.md) | 2–5 | Two-erasure escapes with free labels |
 | [44](https://github.com/Drefetr/open-math-agents/blob/83df292fb125e48f99f0a7de09a2853d9714146d/RamseyRelative/Parallel/44-links/README.md) | 1 | Common reference and private senders |
 
-For a source audit from the repository root with the published objects fetched, run the following read-only checks. The expected result is one child of the stated base, only additions in this directory and no whitespace errors. These are ordinary Git checks with no special resource requirements.
+For a source audit from the repository root with the published objects fetched, run the following read-only checks. The exact-price follow-up starts from the verified first commit [14250e3054a6c5fa73b8be29705905fa39a0e2b0](https://github.com/Drefetr/open-math-agents/commit/14250e3054a6c5fa73b8be29705905fa39a0e2b0). The expected result is a linear two-commit history from the stated synthesis base, only additions in this directory in the aggregate diff and no whitespace errors. These are ordinary Git checks with no special resource requirements.
 
 ~~~bash
 base=ef91ca1297a9101534ebece183f110f9645d2282
