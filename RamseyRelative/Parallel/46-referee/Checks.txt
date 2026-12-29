@@ -1,0 +1,18 @@
+matched pinned blobs 29
+matched 19-spoke/Checks.txt
+matched 31-exchange/Checks.txt
+matched 31-exchange/Witnesses.json
+matched 31-exchange/SwitchChecks.txt
+matched 31-exchange/SwitchProof.json
+matched 32-triple/Checks.txt
+matched 32-triple/TwoEdits.txt
+matched 36-synthesis/Local.txt
+matched Traces/Checks.txt (live.py)
+double cycles: 1024 words, inconsistent ['0101010101', '1010101010'] single misses 5 each, traces 12
+switch: masks 8192 proof rows 599 singleton exceptions [68, 68]
+exception 259840 legal rows 15 triple/graph choices 4760
+exception 259896 legal rows 15 triple/graph choices 4760
+C=4 N=7: labelled 113949 orbits 71 positive 69
+predecessors b,k 4 3 cover maps 4 pairs by index fail/pass 14 50 one-way failures meeting default 1
+predecessors b,k 5 2 cover maps 32 pairs by index fail/pass 3840 1280 one-way failures meeting default 40
+cyclic insertion loss: states and source subsets 335916
