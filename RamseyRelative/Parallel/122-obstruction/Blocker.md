@@ -256,7 +256,5 @@ two-spoke example marks 596
 
 The proof uses the finite clique check above and no new compiled Lean.
 These are local examples, with no assertion of first-failure minimality.
-What remains open is whether additional first-failure restrictions exclude
-this obstruction or a different comparison works. In particular allowing
-shared contacts on adjacent rows would also mark site edges and falls
-outside the paid-spoke model used here.
+The [shared-contact repair](Shared.md) allows a single overlap on
+adjacent rows and excludes this family from minimum-marked failures.

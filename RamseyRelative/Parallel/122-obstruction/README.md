@@ -1,4 +1,14 @@
-# 122 · A mixed host defeating paid spokes at arbitrary sites
+# 122 · One shared contact repairs Blocker
+
+**[Sharp repair with a shared contact](Shared.md).** Five added spokes
+preserve the exact safe cap throughout the Blocker family and for all
+four class choices. Sites 4 and 14 share one point. The repair adds
+six marks to the ordinary output, including the site edge. Both five
+additions and six mark gains are optimal even with arbitrary overlaps.
+At order 201 the cap stays 90 and marks fall from 1165 to 600.
+Run [shared.py](shared.py) with `python -B shared.py`.
+
+## Earlier result · A mixed host defeating paid spokes at arbitrary sites
 
 **[Paid-spoke obstruction](Blocker.md).** For every integer $t\ge40$
 there is a mixed host of order $2t+121$ and cap $C=t+50$ where every
