@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [interference across components at arbitrary deficit](ComponentInterference.md).** One graph of conflicts gives matching bounds for every component cut and simultaneous contact prices for both endpoint choices of each erasure. See [finite checks](component_interference.py).
+**Start with [crossing separators and expansion through outside conflicts](CrossingSeparators.md).** One compression prices every separator and gives a path packing even for connected crossing graphs. At a maximum this becomes a common-neighbour count plus a private-neighbourhood matching. See [finite checks](crossing_separators.py).
+
+[Interference across components at arbitrary deficit](ComponentInterference.md) treats the undeleted case. One graph of conflicts gives matching bounds for every component cut and simultaneous contact prices for both endpoint choices of each erasure. See [finite checks](component_interference.py).
 
 [Crossing erasures and simultaneous pivot obstruction](CrossingErasures.md) supplies the witnesses. One fixed family of erasure witnesses forces exchange paths and joint cut prices across openings. Sections 6–7 constrain rank-one gaps and the components of a common surviving selection. See [finite checks](crossing_erasures.py).
 
