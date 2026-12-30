@@ -1,9 +1,11 @@
 # 120 · Transport through the common exterior
 
+**Supplement.** [Both signable wings](Wings.md) combines the minority and live-pair tests on one path. It compares independent signings through common tops or directed walks of disagreements between the wings.
+
 **Paper theorem.** In the exceptional bare five-tip case of a minimum-marked first failure, all three order comparisons are equalities. On either signable nine-row remainder every surviving ambient mark keeps a witness. If **any** of the three domains is signable, each arm must pass the following stronger version of the path test, even the arm whose root was deleted.
 
 * In **every** signing of the common exterior, each arm needs a path from its crossing tips in $R$ to those in $T$ with alternating minority edges, starting with either prescribed sign. The minority triangles must lie in the exterior. Consecutive triangles must use different third vertices.
-* On a side coming from a signable nine-row remainder one can also demand a path whose even edges occur in extremal selections of the actual restricted side as specified in §4. This second path need not be the first one.
+* On a side coming from a signable nine-row remainder one can also demand a path whose even edges occur in extremal selections of the actual restricted side as specified in §4. The [supplement, §2](Wings.md) proves that a single path can satisfy both demands.
 * Without signability, both arms must pass a directed path test after the **same** admissible deletion of edges in the two links, for every such deletion (§5). This excludes the joint support arrangement in the linked control as a first failure.
 
 These are necessary conditions. They do not decide unrestricted coexistence. In particular, the first test rules out all signable patterns if even one arm has a common **sole** exterior witness on all its supported edges.
