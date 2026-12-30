@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [moving exterior tips into the return pool](TipRelease.md).** A single isolation test prices every release, including newly available vertices. The last retained vertex imposes a robust link condition. See [finite checks](tip_release.py).
+**Start with [layer signing and separator prices](LayerPrices.md).** Only original bare crossings pay for a cut after the prescribed erasures. Fixing maxima off separated layers gives a second price before repair. See [finite checks](layer_prices.py).
+
+[Moving exterior tips into the return pool](TipRelease.md) supplies the singleton comparison. A single isolation test prices every release, including newly available vertices. The last retained vertex imposes a robust link condition. See [finite checks](tip_release.py).
 
 [Inductive returns on mandatory pairs and triangles](InductiveReturns.md) supplies the signing method. An edge signing permits smaller-cap comparison on unrestricted returns. Two-shore obstructions require distinct exterior tips. See [finite checks](inductive_returns.py).
 
