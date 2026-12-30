@@ -8,6 +8,8 @@ Paper results at [the pin](https://github.com/Drefetr/open-math-agents/commit/6c
 
 [Local obstruction with both paths](Obstruction.md) gives a family where the original rank sum is tight and every Conversion cross pair is illegal. The first-failure order and global minimality remain essential distinctions.
 
+[Excluding the common witnesses](Payment.md) repairs that family by changing the bare spokes before completion. First-failure order also rules out any cover of the surviving tight remainder by four neighbourhoods.
+
 ## Setting and result
 
 Assume the minimum-marked first failure at $n=M(C)+1$, $S(G)\le C$, and the exceptional mixed five-tip hypotheses of [Bare §§1–2](../../JointRepair/Bare.md), including all its root return and crossing conditions. Marks mean triangle edges. Safety forbids bare edges and triangles. Write $\rho$ for safety rank using **original ambient** marks. Intrinsic safety uses the indicated graph's own triangles and marks. Use the cycle $x,u,y,v,w,l$ and the price rows $10,9,9$ at $ux,yv,wl$. The last two leave $D$ of order $n-15$. Write
