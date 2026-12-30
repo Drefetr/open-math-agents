@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [directed paths at arbitrary permanent width](DirectedReturns.md).** The implication subsystem has an exact path packing. Minimizing over endpoint choices extends it to the full return formula. See [finite checks](directed_returns.py).
+**Start with [reorientation and live alternatives](SignedReturns.md).** One matching gives the best genuine path packing over all flips. The residual price forces distinct tips on inconsistent cycles of available alternatives. See [finite checks](signed_returns.py).
+
+[Directed paths at arbitrary permanent width](DirectedReturns.md) gives the pinning formula. The implication subsystem has an exact path packing. Minimizing over endpoint choices extends it to the full return formula. See [finite checks](directed_returns.py).
 
 [Treewidth and contact costs](WidthReturns.md) gives the earlier decomposition bounds. Disjoint contradictions can be charged on variables and exterior contacts together. Few cores force distinct triangle tips relative to a chosen base graph. See [finite checks](width_returns.py).
 
