@@ -1,0 +1,22 @@
+Return.lean SHA-256 verified 2652cfd6b54ea034b8f9b4c5f4fe636f0065bef8f2f4e9a4ac7a550ec652dc93
+$ lean --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ lean -DwarningAsError=true -o Return.olean Return.lean
+'Erdos151.Return78.returns_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Return78.returns_iff_pairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Closure.olean Closure.lean
+'Erdos151.Closure127.forcedClosure' does not depend on any axioms
+'Erdos151.Closure127.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.walk_iff' does not depend on any axioms
+'Erdos151.Closure127.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.adapter' does not depend on any axioms
+'Erdos151.Closure127.incidentPartner' does not depend on any axioms
+'Erdos151.Closure127.Examples.positive' depends on axioms: [propext]
+'Erdos151.Closure127.Examples.obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v --fresh Closure
+replaying Closure with --fresh
+PASS
