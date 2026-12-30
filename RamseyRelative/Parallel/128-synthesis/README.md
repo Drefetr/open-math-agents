@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [colouring independent rows with deficits](DeficitColouring.md).** Alternating paths give a simultaneous slot bound. Weighted blocked sets prove it sharp on a family where ideal colouring first fails at arbitrarily large depth. See [finite checks](deficit_colouring.py).
+**Start with [splitting forbidden-set packings](ForbiddenPackings.md).** Partial exchanges of bare edges and triangles define a matroid on the row. Section 4 proves when deleting the region subsumes the Ramsey recovery, and §5 gives a single component with an unbounded splitting gap. See [finite checks](forbidden_packings.py).
+
+[Colouring independent rows with deficits](DeficitColouring.md) treats bare edges. Alternating paths give a simultaneous slot bound. Weighted blocked sets prove it sharp on a family where ideal colouring first fails at arbitrarily large depth. See [finite checks](deficit_colouring.py).
 
 [Recovering sites from simultaneous row losses](ReturnSlots.md) gives the underlying construction. Disjoint subrows paying together give a Ramsey construction with different returns for different selections. Section 4 bounds the packing of bipartite links after arbitrary deletions. See [finite checks](return_slots.py).
 
