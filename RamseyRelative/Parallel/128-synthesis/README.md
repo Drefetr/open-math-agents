@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [coupled separator and pivot tests](CoupledSeparators.md).** These combine Hall shortages and deletion prices, using the [weighted separator theorem and simultaneous loss test](ArbitraryOpenings.md). They apply to any number of demands. Every minimum-marked first failure would be at least four-vertex-connected. The general dichotomy remains open.
+**Start with [forced shores and alternative openings](ForcedShores.md).** The new support price bounds the cost of breaking all 2-SAT contradictions at once. The alternative opening test uses actual losses on overlapping regions. A connected family separates these tests for implication paths of unrestricted length. See [finite module checks](forced_shores.py).
+
+The [coupled separator and pivot tests](CoupledSeparators.md) give the earlier setup. These combine Hall shortages and deletion prices, using the [weighted separator theorem and simultaneous loss test](ArbitraryOpenings.md). They apply to any number of demands. Every minimum-marked first failure would be at least four-vertex-connected. The general dichotomy remains open.
 
 [The sixteen boundary](Sixteen.md) is retained for regression. The lower bound for four demands is $s+2r\ge16$. Equality has four cubic replacement patterns and restricted noncubic budgets. The unrestricted comparison remains open. These follow-ups are paper arguments with finite Python checks. They are separate from the original Lean theorem below.
 

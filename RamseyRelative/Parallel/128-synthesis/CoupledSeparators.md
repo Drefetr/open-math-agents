@@ -149,7 +149,7 @@ Every top of $H$ missed by $I$ contains all of $U$. If $q$ were missing, adding 
 $$
  U\subseteq B\subseteq W-(I\cap W).
 $$
-If $U$ is unsafe in $H$, or the interval is empty, this already repairs $p$. Otherwise put $J=I\cap W$ and use menus of legal rows containing $I\cap V_i$. All the previous shortage and contact tests apply inside this interval. Extra fixed boundary contacts may be added to $J$ if the union with $I$ stays independent.
+An unsafe $U$ makes the forcing clauses inconsistent by [Forced shores §1](ForcedShores.md#1-the-forcing-system-and-its-scope). An empty interval after a successful row already repairs $p$. Otherwise put $J=I\cap W$ and use menus of legal rows containing $I\cap V_i$. All the previous shortage and contact tests apply inside this interval. Extra fixed boundary contacts may be added to $J$ if the union with $I$ stays independent.
 
 For example, suppose $J=W-U$ and $I$ forces $U$. Then $U$ itself must be tight with every conditional maximum size retained after opening. In **every** piece, every legal extension of the fixed row must miss some conditional maximum there. Otherwise the row in that piece together with the fixed rows elsewhere repairs $p$. Thus if $Y\subseteq Z_{\{i\}}-U$ has $N_G(Y)\cap V_i$ compatible with the fixed row and $J$, meaning their union is independent in $H$, then
 $$
