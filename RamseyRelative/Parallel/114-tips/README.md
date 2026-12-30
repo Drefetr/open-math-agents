@@ -1,6 +1,6 @@
 # 114 · Returning both families on one selection
 
-**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally.
+**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure.
 
 ## 1. Inputs and forced tips
 
@@ -86,3 +86,84 @@ Local joint lifts 128 caps 21 14 14 marks 70 to 14
 The first two lines use [guard.py](../../JointRepair/guard.py) unchanged, including [GuardFamily §4](../../JointRepair/GuardFamily.md)'s shared-witness control. The last line gives input, base and extended caps. The script checks common-neighbour independence on each edge, the stated minimum rows by enumerating smaller exclusive covers after mandatory bare contacts, all three placements per critical point, the individual conflicts, and every subset of the eligible domain for the joint lift. Marks are recomputed on each graph. The imported cap solver groups independent twins and branches on a forbidden pair or triangle, deleting one whole class at its weight and minimizing recursively. A surviving twin can always be duplicated, so this covers an optimum. The script is a local test, not a finite-order Ramsey exclusion.
 
 **Scope.** These are paper proofs with deterministic Python checks. No new Lean compilation or conjectural computational exclusion is claimed. The starting commit on `research/rr-joint-repair` was `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment branch was absent at initial refresh. No later source changes are incorporated.
+
+## 6. Both paths survive every independent-row guard on the unedited exterior
+
+**Answer to the follow-up (paper theorem).** Yes under the local hypotheses. For each $m\ge21$ and independently $1\le |Y|,|L|\le4$ there is a host of order $2m+63$ and exact cap $C=m+34$, with $J=\varnothing$, both alternating paths with the same witness, and the following property. For **every** legal extension in §3, even allowing the Bare enlargements of $A,B$, the output has safe size exactly $C+1$. One fixed list of four sites works throughout. The exterior maximum can depend on the rows. On it there are disjoint records for every label in $P$ simultaneously. The conclusion includes one tip of each type. This is a structural separation of the tests. Section 8 actually repairs these hosts after a change in $D$, so they cannot be minimum-marked failures.
+
+### Specification
+
+Use [GuardFamily §§1,4](../../JointRepair/GuardFamily.md) at parameter $m$ in its shared-witness version, with the following changes. In this section call its sets of four private labels $Y^*,L^*$ and reserve $Y,L$ for the active subsets. Write $q_0,q_1,q_2,q_3$ for the four points of $Q$ in construction order. Write $c,d,e$ for the three singletons of the hub block.
+
+* Keep $w$ adjacent to just the first $|Y|$ labels of $Y^*$ and $v$ to just the first $|L|$ of $L^*$. Keep all own-pair contacts.
+* Replace $cy$ by $cx$. Move the added contacts $x,q_0,q_1,z$ of $e$ to $c$ (including $cx$ just once). Thus $s_x=c$. Join $c,e$ to $A_2$, and $d$ to $A_1$. Add $dq_2,eq_3$.
+* In each of the other two blocks join its first part to $A_1,q_1$, second to $A_2,q_2$, third to $A_2,q_3$, retaining old joins. Subscripts on $A,B$ here denote the parts of GuardFamily.
+* Increase $B_0$ by four independent twins, so $|B|=m+4$. No other changes.
+
+[The checker](survive.py) constructs this literally from the pinned builder. It certifies clique exclusion, the exact rows and prices, root contacts, and all 16 choices of active sizes at $m=21$. This is sufficient for these local assertions at every $m$ because the only changes are further independent twins in the residual $A_0$ and in $B_0$. A clique uses each twin class at most once. The displayed covers still cover the duplicated links, and restricting a cheaper cover to the old vertices would contradict minimality there (marks on old edges are unchanged). In both classes all root spokes are already marked. No duplicated label is a tip of an own pair.
+
+The two paths are
+$$
+ a_1,q_0,s_u,q_1\qquad b_1,q_0,c,q_1
+ \quad (a_1\in A_1,\ b_1\in B_1).
+$$
+They lie respectively in the $u,x$ links on $D$. The ends see the corresponding partner $y,l$, the internal vertices miss it, and $z\in D$ witnesses **all six edges**. Thus [Guard §2](../../JointRepair/Guard.md) really has an obstruction on both arms. Moreover every $H,B$ pair has a common witness in $D$, even for $B$ enlarged by $c$, and the $p$ link on $D$ is edgeless. For $p$ use $z$ or $r$, for $H_0$ use the residual $A_0$ or (against $c$) $q_0$. Thus the specific thinning and completion of Bare §5 do not remove the obstruction.
+
+### Paper upper bound
+
+Here are details to account for changes in marks. Budget $m+4$ for the arms (count $s_u$ with $A$), 22 for the three complete tripartite blocks, four for $Q,H_0$, one for $p,z,r$, and three for the six roots and hub. This sums to $C$. The blocks respect their bounds since a selection misses one whole part in each. The join of $H_0$ to $Q$ stays bare. The edges $pz,pr$ are bare, giving at most two auxiliaries. At most six roots and hub together are possible, since the hub restricts the roots to an independent set on the cycle.
+
+First account for the last three budgets.
+
+* If neither $Q$ nor $H_0$ is hit, the four unused units pay for all excess.
+* If $Q$ is hit, $r$ is excluded by bare edges. The edge $zq_3$ remains bare, so using $z$ costs a missing $Q$ point. With only $q_0$ hit the three missing points already pay for the entire root excess. Otherwise $uy,xl$ cannot be taken in full, giving at most four roots and hub together. Without $p$ the fourth is paid by the spare auxiliary unit or a missing $Q$ point. With $p$, $u$ is forbidden and $vw$ cannot be taken in full. Four then requires $a,x,y,w$, excluding both $c,d$ by triangles and losing one in the first block.
+* If $H_0$ and $B$ are hit the forbidden pairs are $vw,xl$, giving the same bound of four and the same first-block charge with $p$. Without $p$ at most one extra unit remains to pay if both $z,r$ occur. With $H_0$ but no $B$ allow all four excess units below.
+
+It remains to pay for private labels and any outstanding excess. The residual $A_0$ has a bare join to $B$, and $B_0$ to $A_1,A_2,s_u$. These joins have no common witness by the construction. So when both arms are hit at most 21 arm points occur and $Y^*$ is excluded by its bare join to the selected part of $B_1\cup B_2$. The saving of at least four pays for $L^*$. With $H_0$ hit as well, only $s_u,A_1$ remain possible on the first arm, increasing the saving to at least nine.
+
+With just the first arm hit there are at most $m$ points, saving four for $L^*$. Any $Y^*$ costs at least five more, since either one of $A_1,A_2$ is missing or both first parts of the $Y^*$ block are excluded by triangles. With $H_0$ present there are at most six arm points, enough slack even for eight private labels and four excess units. The empty-arm case is immediate by the same count.
+
+With just $B$ hit but $B_0$ absent at most ten arm points occur. Otherwise $B_0$ excludes $r$ by bare edges. Any $Y^*$ excludes all ten of $B_1,B_2$. If $Y^*$ is absent, a point of $L^*$ **or** $z$ costs five by $B_1,B_2$ and the first two parts of the $L^*$ block. This pays for all of $L^*$ and even a separate charge for $z$. These charges avoid the hub block. This proves $S(G)\le C$ without a solver.
+
+## 7. One list defeats every extension
+
+Fix $I=\{0,6,12,14\}$. It is independent. Each of its sites has a neighbour in the $B$ group and one in the $H$ group, so no row there can contain a $B$ or $H$ point. Every block point sees both $A$ and $Q$, hence cannot occur at 6, 12 or 14. Site 0 has an independent row, meeting at most one part in each block. Omit that part (any one if untouched) and let $K'$ be the other two parts from each block. Use
+$$
+ E=H\cup B\cup K',
+$$
+where $B$ here is the actual $xl$ class, even if the prescribed group was enlarged. The argument works for enlargements since these only impose additional row constraints.
+
+This set avoids even the union of the four rows. It has size $5+(m+4)+22=C-3$. It is intrinsically safe in $D$ since within-block edges have an omitted witness, and the only further edges are from the $L^*$ block to $B_1,B_2$, witnessed by $z$. No selected triangle occurs. Returning $y,l,v$ proves equality in the input cap and maximality in $D$. The four sites give $C+1$. The Bare profile in §3 bounds the output by $C+1$ since the only underpaid lists have four sites and always return three roots.
+
+More explicitly, take one tip of each type. The hub has a singleton in $E\cap\{c,d\}$ via $x$ or $w$. A selected first or second part of the $L^*$ block supplies a supported pair with its corresponding $B_i$ for $t$. Choose a bare $s$ contact from the **other** $B_i$. These records are disjoint. For multiplicities the selected part and its corresponding $B_i$ contain a complete bipartite graph with five vertices per side. Use distinct edges of a matching for all $L$, and distinct points on the other $B_i$ for all $Y$. They work simultaneously with the hub, even using only $I_t$ for $L$. Thus the full transversal inequalities hold by a packing, with no dependence on a separate selection for each subfamily.
+
+## 8. A repair by erasing at a hub contact
+
+There is a stronger necessary condition at minimum marks. Keep $J=\varnothing$. In $G[D]$ choose **any** centre $f$. In any collection of nontrivial bipartite components of its link choose one shore per component and erase the spokes to those shores. Repeat if desired on the current graph. Call the result $D'$ on the same vertex set.
+
+**Transfer.** The trace and all inequalities of §3 must still hold for every installation legal on $D'$, with $E$ intrinsically safe in $D'$. Use the original classes and the original records. Indeed each erasure lifts safe sets to the preceding graph by the argument of [Bare §5](../../JointRepair/Bare.md). Every erased edge was marked, and in every destroyed triangle the spoke to the retained shore is now bare because all its link neighbours were on the erased shore. No old bare edge was erased. Thus the final selection lifts all the way to $G[D]$. All site tests of independence are on $D'$, and output marks are exactly marks of $D'$, still strictly fewer than in $G$. The original record tests remain sufficient. In particular do **not** simply drop conflicts from erased edges of $G[D]$, since their ends might now both be selected. More sharply a pair record may be discarded if the edge survives but is bare at any stage through which the selection lifts.
+
+**One-centre corollary.** Suppose the hub contacts $Z=N(a)\cap D$ have a point $f$ with $Z\setminus\{f\}$ independent. Then a minimum-marked failure requires, in the link of $f$ on $D$, an isolated $A$ neighbour, a nonbipartite component meeting $A$, or two $A$ neighbours on opposite shores of a bipartite component. Otherwise erase the shores meeting $A$, put $f$ at 6 and all other hub contacts at both 0 and 3. These rows are legal since $Z$ misses the four prescribed classes by tip independence, and now $f$ misses $A$. The exceptional lists miss all hub contacts and return $a,x,y,w$. The same conclusion holds with $Q$ replacing $A$, using 12 and 14 instead of 6. More generally the obstruction must persist after every prior sequence of the indicated erasures, using the current link and current independence but the original $Z$.
+
+In §6 take $f=c$. Its link in $D$ is connected and bipartite with shores
+$$
+ A_2\cup\{q_0,q_1,d\},\qquad \{e,z\}.
+$$
+Indeed $e$ sees $d,A_2$ there, and $z$ sees $A_2,q_0,q_1$. Erase the first shore. The remaining spokes to $e,z$ are bare. Now $Z=\{c,d\}$ is covered by $c$ at 6 and $d$ at both 0 and 3. This gives a same-order strict mark decrease at cap $C$ for the entire family, despite the failure of **every** independent-row extension before erasure.
+
+The first open issue is whether both alternating paths can coexist at minimum marks with the simultaneous inequalities for all guards **after** such exterior changes. The examples settle the question on the unedited domain only. Paths and witnesses in §§6–7 are all in the original $D$. They are not asserted to survive the repair.
+
+### Reproduction
+
+Run `python -B survive.py` from this directory. This uses the same pinned Python controls as §5. Output with Python 3.13.4 follows.
+
+~~~text
+parameter 21 order 105 cap 55 base 56 marks 791 to 442 traces 27
+after erasure and hub guard 55 marks 426
+multiplicity pairs 16 traces 432
+parameter 25 order 113 cap 59 base 60 marks 807 to 442 traces 27
+after erasure and hub guard 59 marks 426
+multiplicity pairs 16 traces 432
+~~~
+
+For each parameter the exact solver checks the input, base and edited caps for the one-tip case. For each multiplicity pair the script checks every one of the $3^3$ omitted-part choices, the disjoint record supplies, the masks excluding further placements on the fixed list, the link erasure and final mark recount. The all-guard quantifier is proved by the reduction to these omissions in §7. No Ramsey endpoint or new compiled Lean result is used.
