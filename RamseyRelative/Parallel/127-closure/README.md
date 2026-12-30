@@ -6,6 +6,110 @@ The upstream dependencies are Return from 78 and JointRepair. The mathematical s
 [Guard §2](../../JointRepair/Guard.md), [paths.py](../../JointRepair/paths.py)
 and [GuardFamily §4](../../JointRepair/GuardFamily.md).
 
+## Mixed rows from the first-failure hypotheses
+
+Start at **Mixed.reduction** in [MixedRows.lean](MixedRows.lean). It takes
+a Failure and an Input and produces a Cycle q and a Result for the same
+three deletion lists. All supplementary declarations are under
+Erdos151.Closure127.Mixed. The proof follows
+[MixedRows §§1–2](../../JointRepair/MixedRows.md) with a direct argument
+for the double-crossing case.
+
+* Input gives three disjoint edges in one hub neighbourhood and any fixed
+  minimum ambient rows A,B,C of sizes 10,9,9. The input has no cyclic
+  ordering, activity, intersection or union-size hypothesis. Each edge
+  may be reversed when forming q. The row lists stay fixed.
+* In the output, ux, yv, wl are the original pairs in order A,B,C.
+  Each two-row test has exactly one active crossing. The three crossings
+  uy, xl, vw have witnesses **outside all three rows**, and together
+  form a perfect matching. Witness uniqueness is not claimed.
+* The two nines have union exactly 15. The full union has size 19 or 20.
+  Result.data plugs directly into Ambient.frames. Result.exterior gives
+  an enumeration of the common exterior D of B,C with |D|+15 = n.
+* Result.paths proves both located path conclusions given just the
+  additional exceptional-case inputs p in D with up bare and four
+  distinct ux tips in D, in this orientation. The earlier witnesses,
+  enumeration and size inputs are discharged inside the proof.
+
+### What Failure requires
+
+The finite simple graph is enumerated at order n, K₄-free and bounded
+by cap C. At caps C−3 and C−4, the allowed orders are at most n−14
+and n−19 respectively. **smallerOrders** derives these inequalities
+from n = M(C)+1, Δ₃ ≥ 13, Δ₄ ≥ 18 and the two order comparisons. These
+are the only smaller-cap assumptions.
+
+At order n and cap at most C the host globally minimizes marked edges.
+Failure.minimum fixes a single duplicate-free exact list of the host's
+directed marks. Every competing K₄-free induced domain of order n and
+cap at most C must exhibit at least that many distinct directed marks
+with witnesses in its own domain. Both directions count, so this is
+the same comparison as for undirected edges. The competitor need only
+exhibit a subset of its marks. **selfMarks** checks the host against
+itself using its own list. This condition makes no tie-break assumption.
+
+### Proof and finite certificate
+
+1. [Budget.lean](Budget.lean) proves **price** for the site constructions.
+   Cut records clean root contacts on the exterior. For every independent
+   site list, Plan supplies a list of roots to forgo. Every mixed triangle
+   with two remaining roots meets a selected site row. Filtering out the
+   forgone roots and restoring the rest proves the cap bound, including
+   for arbitrary lists of old and new vertices. With k sites the lower
+   bounds on deletion size are k+14 for a cap drop of three and k+19 for
+   a drop of four. At unchanged cap the bound is k+1. Indeed, if the
+   output has at least n labels, restrict it to n. All surviving marks
+   are old marks because no triangle uses a site. A deleted marked edge
+   is lost, contradicting minimum marks. The restriction uses intrinsic
+   safety and recomputes marks. **isolated** applies this to any chosen
+   list of owners covering the active crossings.
+2. [Sites.lean](Sites.lean) encodes the 18-site graph of
+   [Surrogates §2](../../JointRepair/Surrogates.md) as full adjacency
+   masks, least significant bit first. Vertices 0–5 form the body.
+   Vertices 6–9, 10–13 and 14–17 are the three groups. Lean checks
+   symmetry, loop exclusion, triangle exclusion and independence within
+   each group. The include/exclude recurrence adapted from
+   [Fifteen.lean](../../JointRepair/Fifteen.lean) bounds every independent
+   list in every restriction to the body plus a subset of groups. For
+   zero through three available groups the upper bounds are 3,4,5,6.
+   All eight restrictions are proved by kernel reduction. Thus a selection
+   can forgo one root per missed group and still restore enough roots.
+   **Sites.eighteen** gives a cost of at least 19 for three disjoint
+   independent guard classes assigned to roots. No optimality or
+   fixed-order host search is used.
+3. [Rows.lean](Rows.lean) obtains each pairwise crossing. Without one,
+   four roots return without sites, requiring 19 deletions, but the rows
+   share the hub and cost at most 18 together. Root triangle freedom
+   makes the crossings between two pairs a matching. Assign weight one
+   to a unique crossing and two to a double. Each forces reciprocal
+   memberships. In each row trim the hub, its own pair and the forced
+   labels from the other pairs. The remaining lists plus the seven common
+   labels cover the union. Thus for union size L and weight sum w,
+   **accounting** gives L + 2w ≤ 26. In particular L ≤ 20, so a two-root
+   cover is impossible by two isolated sites at cap C−4.
+4. [Crossings.lean](Crossings.lean) excludes any double. Temporarily
+   name the pairs (a,b), (c,d), (e,g), with the hub named h. Orient a
+   double as ac,bd and choose ae in the other test, exchanging ends as
+   needed. The neighbours b,c,e of a are independent in the hub link.
+   Thus a,d,g cover all crossings, forcing L ≥ 17 by three isolated
+   sites. Accounting now makes both other tests unique. A crossing
+   missing a,d must be cg, since ce would form a triangle with a.
+   The remaining possible crossings are ac,bd,ae,cg. Assign exterior
+   cg tips to c, bd tips to b, and all exterior neighbours of a except
+   cg tips to a. No exterior point sees a whole original pair. This
+   proves disjointness and ensures ae tips stay assigned to a. An ac
+   tip assigned to c is also covered. The 18 sites give L ≥ 19 while
+   a double requires L ≤ 18. Permuting the pairs excludes every double.
+5. For each of the three unique crossings, choose one endpoint of each
+   of the other two. **missTwo** finds an exterior triangle avoiding both
+   chosen roots. **simultaneous** uses these triangles to prove survival
+   and distinctness of the two crossing ends at every original pair.
+   One isolated site now gives a union lower bound of 15 for each pair
+   of rows. For the two nines, the hub and two reciprocal hits give
+   the matching upper bound. For the full union the three surviving
+   tip classes are disjoint, giving 19 by the 18-site theorem. This
+   completes the bounds and the orientation in **reduction**.
+
 ## Lean theorem and interface
 
 [Closure.lean](Closure.lean) uses namespace Erdos151.Closure127. P is membership
@@ -232,11 +336,12 @@ retains the simple walk, its length and its support requirements in D.
 the two paths simultaneously for (u,y) and (x,l). No mark decrease or
 additional induction hypothesis enters this deduction.
 
-### Paper boundary and first remaining obstruction
+### First remaining obstruction
 
-The prior mixed-case reduction to the stated surviving witnesses,
-union bound and exceptional configuration remains an input. The numeric
-row prices alone are insufficient as a description of those hypotheses.
+The mixed reduction now supplies the active cycle, surviving witnesses,
+and union sizes. Deriving the exceptional five-tip configuration and its
+bare contact from earlier structural conditions remains outside these
+Lean results. Result.paths is conditional on those local inputs.
 The next structural obstruction is simultaneous paths, illustrated by
 a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁ in GuardFamily §4. Excluding such paths at
 a least failure or changing the return rule remains open here.
@@ -248,9 +353,10 @@ With Python 3, Git and Lean 4.33.1 (including leanchecker) on PATH, run
 copy of Return.lean. Otherwise the script tries Git then GitHub at
 c916d9f8913a85ffe64ab36710e451eb3e782f6a and checks the SHA-256 from
 [JointRepair/replay.sh](../../JointRepair/replay.sh) in all cases.
-The fresh staging directory contains only Return.lean, JointRepair.lean,
-Closure.lean, Transfer.lean and Ambient.lean plus their build products.
-[Replay.txt](Replay.txt) records the compiler, principal axiom reports and
-fresh kernel checks on Closure, Transfer and Ambient. These three checks
-run independently in parallel after all five modules compile with warnings
-treated as errors.
+The only upstream sources staged are Return.lean and JointRepair.lean.
+The local modules in dependency order are Closure, Transfer, Ambient,
+Budget, Sites, Rows, Crossings and MixedRows. The script compiles all
+ten modules with warnings as errors, then runs leanchecker -v --fresh
+on each local module with at most four checks at once. Everything is
+built in a fresh temporary directory. [Replay.txt](Replay.txt) records
+the actual compiler output, principal axiom reports and kernel checks.

@@ -55,10 +55,43 @@ $ lean -DwarningAsError=true -o Ambient.olean Ambient.lean
 'Erdos151.Closure127.Ambient.Five.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Closure127.Ambient.Five.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Closure127.Ambient.bothPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Budget.olean Budget.lean
+'Erdos151.Closure127.Mixed.Plan.capBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Sites.olean Sites.lean
+'Erdos151.Closure127.Mixed.Sites.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.Sites.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Rows.olean Rows.lean
+'Erdos151.Closure127.Mixed.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Crossings.olean Crossings.lean
+'Erdos151.Closure127.Mixed.missTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o MixedRows.olean MixedRows.lean
+'Erdos151.Closure127.Mixed.smallerOrders' depends on axioms: [propext, Quot.sound]
+'Erdos151.Closure127.Mixed.selfMarks' does not depend on any axioms
+'Erdos151.Closure127.Mixed.pairUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.tripleUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.Result.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Mixed.Result.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker -v --fresh Closure
 $ leanchecker -v --fresh Transfer
 $ leanchecker -v --fresh Ambient
-replaying Closure with --fresh
+$ leanchecker -v --fresh Budget
 replaying Ambient with --fresh
+$ leanchecker -v --fresh Sites
+replaying Budget with --fresh
+$ leanchecker -v --fresh Rows
+replaying Closure with --fresh
+$ leanchecker -v --fresh Crossings
 replaying Transfer with --fresh
+$ leanchecker -v --fresh MixedRows
+replaying Sites with --fresh
+replaying MixedRows with --fresh
+replaying Rows with --fresh
+replaying Crossings with --fresh
 PASS

@@ -32,7 +32,10 @@ with TemporaryDirectory() as tmp:
     (stage / "Return.lean").write_bytes(data)
     upstream = here.parents[1] / "JointRepair" / "JointRepair.lean"
     (stage / upstream.name).write_bytes(upstream.read_bytes())
-    for name in ("Closure.lean", "Transfer.lean", "Ambient.lean"):
+    local = ("Closure", "Transfer", "Ambient", "Budget", "Sites", "Rows",
+             "Crossings", "MixedRows")
+    for mod in local:
+        name = mod + ".lean"
         (stage / name).write_bytes((here / name).read_bytes())
 
     def check(*args):
@@ -47,12 +50,12 @@ with TemporaryDirectory() as tmp:
     print("Return.lean SHA-256 verified", digest)
     if b"version 4.33.1," not in check("lean", "--version"):
         sys.exit("Expected Lean 4.33.1")
-    for mod in ("Return", "JointRepair", "Closure", "Transfer", "Ambient"):
+    for mod in ("Return", "JointRepair", *local):
         check("lean", "-DwarningAsError=true", "-o", mod + ".olean", mod + ".lean")
     # Each fresh kernel replay reads the same immutable build products.
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(check, "leanchecker", "-v", "--fresh", mod)
-                for mod in ("Closure", "Transfer", "Ambient")]
+                for mod in local]
         for job in jobs:
             job.result()
     print("PASS")
