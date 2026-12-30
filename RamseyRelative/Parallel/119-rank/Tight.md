@@ -82,12 +82,12 @@ $$
 where $P\subseteq U$. In particular a single such maximum missing all $H_0$ contacts to the two terminal tips forces one unit per **distinct** terminal on the $W_0$ side. More generally for every $p$-compatible pair of tops $L,P$, the points of $Q$ can be matched to distinct neighbours in $L\cup(P\cap H_0)$. For any $Q'$ delete its neighbours there and insert $Q'$ alongside $p$. The remaining set is safe by the same argument and takes three roots, so at least $|Q'|$ deletions were necessary. This is Hall's condition. No witness is presumed selected.
 
 **Simultaneous matching.** In fact match **all** of $I_u$ into $L\cup P$ at once with the following allowed neighbours, intersected with $L\cup P$:
-$
+$$
 \begin{array}{c|l}
 t\in Q & N(t)\cap((W_0-N(u))\cup H_0)\\
 t\in A\cup X_u & N(t)-N(u).
 \end{array}
-$
+$$
 Here $L,P$ are any ambient tops separately compatible with $p$. For any subset of requests delete the union of their allowed neighbours and insert the requests with $p$. At an inserted old contact all remaining neighbours inside the selection are in $N(u)$, so spokes are marked and there is no triangle. This also disposes of triangles involving both kinds of requests. At an inserted $Q$ point the remaining old neighbours are in $B$ or in $W_0\cap N(u)$. Each class is independent, they are anticomplete to each other, and spokes are marked via $x$ or $u$. The point $p$ sees no request. Hence Hall's condition follows from the same three-root return. In particular neither $J$ nor any $u$ contact in $L$ can pay even one request. Without requiring compatibility with $p$, arbitrary tops admit the same matching with at most one unmatched request (add a universal dummy on the supply side and omit $p$ in the proof).
 
 One may instead use $N(t)-N(u)$ for **every** request, including $Q$. Then all surviving contacts of a request are in the triangle-free link of $u$. This second version can charge $B$ for $Q$ but spares all of $H_0\cap N(u)$. The two matchings need not agree.
@@ -96,7 +96,7 @@ One may instead use $N(t)-N(u)$ for **every** request, including $Q$. Then all s
 
 Write $Z=A\cup Q\cup X$. For each $V=W_0,U$ let $V^-=V-(N(I_u)-N(u))$, and write $a=\rho(W_0^-)$ and $b=\rho(U^-)$.
 All contacts retained in either part are in $N(u)$, so each ambient-safe selection there accepts $I_u$ by the second matching argument. Then
-$
+$$
 a+b\le q+1-|I_u|\le C-4-k_u-|X_u|\le C-6.
 $$
 Consequently with $c=|(W_0\cup U)\cap (N(I_u)-N(u))|$,
