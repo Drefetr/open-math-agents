@@ -367,6 +367,77 @@ The mixed condition matters. If $xy$ crosses with $y\in E$, activating $x$ force
 
 For each admissible choice of $E,F$ with satisfiable fixed formula, every right shore choice must leave a bad singleton, a residual bad pair with a common neighbour in the working host, or a triangle after the simultaneous additions. When every residual pair has no common neighbour, such a triangle needs at least two added edges. The theorem does not eliminate fixed contradictory cycles or guarantee a choice avoiding these residual obstructions. General equality remains open.
 
+## 11. Two choices of top from a signing
+
+Continue at $|P|=m+2+\beta$. We give a way of avoiding singletons even on nonbipartite components of §7, and a way of handling mixed pairs **after** selecting the first top. The signing tests below concern the actual working hosts with an extra site, not the original graph or a Ramsey extremizer chosen afresh.
+
+### The two traces
+
+On one side let $r_0$ be its budget ($i$ or $j$), and let $B_0$ be its full working host, including the $H$ site on the right. Adjoin a site $q_0$ with the entire row $N_L$ or $N_R$ respectively, missing the $H$ site. Call the result $B^+$. It is $K_4$-free, has order $M(r_0)+1$, and has intrinsic safe cap exactly $r_0+1$. Indeed the projection to the side is ambient-safe, with the $H$ bonus when appropriate, by the site argument of §6. Smaller-cap comparison supplies the reverse inequality. Every intrinsic selection above $r_0$ therefore uses $q_0$ and gives a top admitting $z$. Its trace consists of the selected neighbours of $q_0$.
+
+A partial signing assigns signs to some marked edges and gives **both** signs to every triangle containing a signed edge. With one such signing fixed, for either sign there exists a returning top whose trace avoids every vertex with a spoke of that sign. To prove this, retain that sign and erase all edges of the opposite sign. Each lost triangle retains an edge now bare, since every triangle on a retained signed edge lost an edge. Old bare edges persist. Thus intrinsic safety after erasure implies intrinsic safety before erasure. Apply smaller-cap comparison to the edited host, still of order $M(r_0)+1$. The resulting large selection gives the required top because the retained signed spokes are bare. Originally bare spokes are avoided in both choices.
+
+In particular, if every marked spoke is signed, there are **two disjoint traces**. The tops themselves need not be disjoint. More locally, for any specified labels it suffices to sign their marked spokes to get disjointness on those labels.
+
+* A singleton $v$ that occurs in every returning trace must have a marked spoke which no partial signing touches. This can be tested at the other endpoint: the component containing $q_0$ in the link of $v$ in $B^+$ must be nonbipartite. Otherwise sign the spokes from $v$ into that component by a bipartition. This gives a partial signing even when the link at $q_0$ has an odd cycle.
+* A further necessary test uses the triangle-edge incidence matrix of $B^+$ on its marks. Every vector in its real kernel must vanish on that spoke, since the signs of the nonzero entries give a partial signing. Equivalently the column of that spoke is outside the span of the other columns.
+
+These assertions also apply after the auxiliary constructions of §§7 and 10 whenever the stated projection and avoidance properties have been proved. In that case the two choices both obey the prescribed exclusions. A neighbour whose spoke was omitted from the row is not automatically avoided: use the disjointness claim only on present spokes.
+
+### When a full signing is automatic
+
+For the unedited $B^+$ it suffices that $r_0\le9$. For $r_0+1\le8$ use the small-rank witness bound of [Domains](../111-synthesis/Domains.md). At $r_0=8,9$ the orders are at least $36,40$, above the unsignable ceilings $25,36$ at budgets nine and ten. These are ceilings for intrinsic ranks, applied to the graph of the indicated order.
+
+There is a second range. If $B_0$ is signable and $q_0$ has at most seven marked spokes in $B^+$, then $B^+$ is signable. An edge-minimal unsignable subgraph would have to involve $q_0$, and would require degree at least eight there by the same witness bound. Every edge of that subgraph lies in a triangle of it, by minimality. In particular this test applies for $r_0\le12$ with at most seven marked spokes: $B_0$ is signable through eight, and for nine through twelve its order $M(r_0)$ exceeds $25,36,48,59$ respectively by the achievable row of Domains. Count the nonisolated vertices of the **original** link for this spoke test, before the support pruning.
+
+The first range $r_0\le9$ applies also to a §10 construction which satisfies its projection checks. Its order and intrinsic cap are the same. For the second range after edits, check signability of the graph with the new site removed separately, since promotions by the site need not be the only changes.
+
+### Four combinations and the cost of mixed conflicts
+
+First, without using the formula, every left and right returning trace must have an actual crossing edge between them. Otherwise combine the tops through $z$ with the bonus as in §7. If both augmented sides have disjoint trace pairs on the crossing endpoints, the four combinations need **four different crossing edges**. If just one side has such a pair, every returning trace on the opposite side must see at least two distinct endpoints on the first side. In particular a single crossing edge requires *both* its spokes to fail even the local partial-signing tests above.
+
+Now take the satisfiable formula $\Psi$ of §10. The same argument counts bad singletons and pairs. Suppose we have two traces per side disjoint on the labels involved in the conflicts. A singleton or a same-side pair spoils at most one of the two choices on that side. A mixed pair spoils at most one combination. If $s_L,s_R$ count the distinct choices spoiled by singletons or same-side pairs, at least
+$$
+                         (2-s_L)(2-s_R) \tag{16}
+$$
+different mixed bad pairs are needed, by (15). Only conflicts actually present in the four traces count. For example, with no same-side conflicts and just one bad singleton on the left, one mixed pair cannot suffice. When there are no mixed conflicts, a lone bad singleton on each side cannot suffice either. This does not require all choices to arise from the same signing across the cut.
+
+## 12. Choosing the second top in response to the first
+
+Here is a stronger use of varying both tops. It can handle arbitrarily many mixed pairs. Call a combination incompatible if it contains any of a specified list of forbidden singletons and pairs, where avoiding the whole list gives a contradiction. There are two applications:
+
+* With satisfiable $\Psi$, use the bad singletons and pairs in (15) for the combined units.
+* Without any formula hypothesis, use just the actual crossing edges of the link as mixed pairs, by the direct combination argument of §11.
+
+Fix two available right returning traces $I_0,I_1$, for instance the two sign choices of §11. For each $t=0,1$, if the trace contains a forbidden right singleton or right pair, discard that response. Otherwise put
+$$
+ Z_t=\{x\in N_L:\text{ some }y\in I_t\text{ forms a forbidden mixed pair with }x\}.
+$$
+We may replace $I_t$ in these tests by any known superset, such as the set of neighbours with a spoke of the erased sign in a full signing. Assume both responses remain. On the left, in addition to its original prohibitions, forbid
+$$
+ Z_0\cap Z_1\quad\text{as singletons},\qquad
+ \{uv:u\in Z_0\setminus Z_1,\ v\in Z_1\setminus Z_0\}\quad\text{as pairs}. \tag{17}
+$$
+With only one response remaining, forbid its entire $Z_t$ as singletons instead.
+
+**Response lemma.** It suffices to obtain one returning left trace avoiding these left prohibitions. Indeed it then misses some $Z_t$, since hitting both would select a common point or a pair in (17). Use response $t$. No mixed conflict and no one-side conflict remains. This is exact for the two actual traces, and sufficient with supersets. The two roles can be interchanged.
+
+This gives a concrete procedure. Discard adjacent forbidden pairs on the left, since the trace is independent. Use §7 to forbid available shores, then add the remaining forbidden pairs under §10's checks. If a single prohibited vertex remains, it suffices that its spoke is present and is bare or can be touched by a partial signing **of this modified host**. More generally several remaining vertices can be avoided when their present marked spokes can be given the same sign together and the other remaining spokes are present and bare. The edited host still has order $M(i)+1$ and the projection proof of §10 applies to the resulting selections, which are intrinsically safe also in the host just before the signing erasure. Thus one can resolve mixed pairs by adding edges within just one side, without joining the two working hosts.
+
+### An exclusion with no bound on the number of crossing edges
+
+Suppose the right augmented host admits a partial signing covering the marked spokes on the right crossing endpoints. Suppose further that the crossing edges in the link form a matching, and that the left endpoints lie in distinct components of the original left link and pairwise have no common neighbour in $G[L]$. **Equality is impossible.**
+
+Use the direct application. The two right traces are disjoint on the relevant labels, so the matching makes $Z_0,Z_1$ disjoint. Add all pairs between these sets to $G[L]$ before copying the entire left row. They have no old common neighbour. No triangle appears in the enlarged link: a triangle with exactly one new edge would give an old common neighbour, and one with two or more new edges would lie among endpoints, where the graph is bipartite since the endpoints were independent. Here no shore erasures are needed. An originally isolated link vertex gaining an edge is a crossing endpoint, so its spoke to $z$ was already ambient-marked via the opposite endpoint. All ambient bare contacts therefore still have bare site spokes. The projection proof of §10 gives a returning left trace missing one of the sets, as required. In fact independence of the left endpoints suffices in place of distinct link components. Only pairs **across** the two response classes need the common-neighbour check.
+
+For example, allow four matched crossing edges with the left endpoints in four separate supported odd cycles. The right endpoints can also lie on nonbipartite components. At $j\le9$ the right signing is automatic. Provided the stated common-neighbour check holds, the response lemma excludes this pattern even though the edge count in (16) for four clean combinations would permit four conflicts and the supported shore choices alone cannot remove a crossing edge between nonbipartite components. This is a conditional pattern exclusion, without an assertion of realization.
+
+### A common endpoint can also be handled
+
+If the two right responses instead give exactly one common left endpoint $v$, add the pairs between the two differences in (17) subject to §10. With the full left row copied, it suffices that the component of the new site in the link of $v$ is bipartite in the resulting host. The partial signing at $v$ then removes the last singleton obstruction. None of the added edges touches $v$, although they can change its link, so this test is made after the additions.
+
+The first remaining difficulty is a side where no suitable partial signing or shore choice separates the compulsory labels, or response classes whose conflicts cannot be avoided simultaneously by the permitted auxiliary edits. The argument does not prove that every equality cut admits compatible tops.
+
 ## Dependencies and verification
 
 The local arguments use [Bare](../../JointRepair/Bare.md), [Guard](../../JointRepair/Guard.md), [MixedRows](../../JointRepair/MixedRows.md) and [Trace](../../JointRepair/Trace.md) at the base above. See [Bridge §§1–4](../111-synthesis/Bridge.md) and [Domains](../111-synthesis/Domains.md) for the comparison through twelve and the scope of the unsignable-shore bounds. Here $U$ is bipartite. No two-unsignable-shore hypothesis is used. The ordinary merge is [110 §1](https://github.com/Drefetr/open-math-agents/blob/c49d28aa29e230de06c724853e5eb024c332f4fe/RamseyRelative/Parallel/110-prepared/README.md), and the gap is recorded in [103](https://github.com/Drefetr/open-math-agents/blob/3c293b9f7710ee01f42ce5e93659e3fe4d2c6242/RamseyRelative/Parallel/103-incidence/Pairs.md). The unequal 107 bound is a paper input. These constructions concern fresh triangle-free graphs only.
