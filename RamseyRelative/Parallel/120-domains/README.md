@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Multiple pins.** [Several pins on the same repair](Coupled.md) couples alternating conflicts to incoming even cycles chosen on critical maximum sets. Opposite-end exchanges for distinct pins require two vertex-disjoint alternating paths for every perfect matching. A repeated pin requires a separate path outside the common contact. The general exclusion remains open.
+
 **Beyond the exchange.** [Continuing through private pins](Through.md) lets both full stars change simultaneously at either endpoint of any dispute. Closest signings force two odd walks in a combined link, and actual pins receive minority chains from even cycles. If deleting the private position leaves a bipartite link, two distinct same-sign cycle tests apply there. Section 6 jointly recolours both endpoint stars and forces alternating conflicts on the tips. These give further conditional exclusions.
 
 **Tight exchanges.** [External witnesses at equality](Tight.md) tests each outsider against every minimum cover. For a tight matching, positive witnesses at the reused label must conflict with the fixed part. A return through the same private label along shared positive witness spokes to a second-only endpoint spoke forces two disjoint conflicts there and an odd cycle in the external witness's link. The exclusion remains conditional.
