@@ -1,5 +1,16 @@
 # Round 9 · Comparison after the mixed matching
 
+## Follow-up for reviewers
+
+**Start with [the sixteen boundary](Sixteen.md).** The current lower bound for four demands is $s+2r\ge16$. Equality has four cubic replacement patterns and restricted noncubic budgets. The unrestricted comparison remains open. These follow-ups are paper arguments with finite Python checks. They are separate from the original Lean theorem below.
+
+* [Selection](Selection.md), [simultaneous ownership](SimultaneousOwnership.md), [full sharpness](FullySharp.md) and [distance two](DistanceTwo.md) develop the symbolic first-failure setting.
+* [Four demands](FourDemands.md) defines the counts and placements. Read [A](PlacementA.md), [B](PlacementB.md), [fourteen](Fourteen.md), [simultaneous replacements](SimultaneousReplacements.md), [fifteen](Fifteen.md) and [sixteen](Sixteen.md) in order. Earlier open-case statements record the state at that step.
+* For the current finite checks run python fourteen.py, python fifteen.py and python sixteen.py from this directory. The last requires python-sat. See [verification details](Sixteen.md#4-reproducible-finite-check).
+* The earlier [trace window](TraceWindow.md), [simultaneous exchanges](Simultaneous.md) and boundaries [11](Boundary11.md), [12](Boundary12.md) and [13](Boundary13.md) are archived here for context. The symbolic proofs do not depend on continuing that programme.
+
+## Original reconciliation
+
 **All 16 source histories recovered. The comparison remains open.** The [integrated proof](Bridge.md) gives the reductions, their domains and the cases still requiring a proof. [Sources.json](Sources.json) pins 80 commits and 114 final files at the [JointRepair base](https://github.com/Drefetr/open-math-agents/commit/6c673c32fa0c636a110600bbd9a2e112e86d5bea). [Checks](Checks.md) separates replayed evidence from paper inputs.
 
 * **Five tips.** In a minimum-marked first failure with the actual mixed matching, a private bare contact witnesses the opposite crossing. Both supported paths are necessary. At least two unshared exterior tips see crossing partners. Thus at most two tips are shared at union 20 and at most one at 19. At 19 both paths have length three or five. No universal repair follows.
