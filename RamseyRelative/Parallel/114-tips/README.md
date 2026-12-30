@@ -1,6 +1,6 @@
 # 114 · Returning both families on one selection
 
-**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair. [Sections 12–13](#12-no-isolated-matching-can-pay-for-any-deletion) rule out every isolated-matching repair in a new family, even after erasures.
+**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair. [Sections 12–13](#12-no-isolated-matching-can-pay-for-any-deletion) rule out every isolated-matching repair in a new family, even after erasures. [Sections 14–17](#14-a-globally-rigid-example-without-a-matching-repair) give a family with all these obstructions and no nonempty global partial signing.
 
 ## 1. Inputs and forced tips
 
@@ -359,3 +359,177 @@ types 330 outside 807 traces 27 replacement checks 144
 ~~~
 
 The program keeps individually assigned vertices separate and represents unused independent twins of a type by a single weighted vertex. It checks the seed cap, clique exclusion, minimum prices, allowed contacts and star weights, initial link moves, both supported paths, all 27 omissions and all subsets of both alternating triples for each ordinary star. The loss calculation checks the $4^3$ pool counts against every root deletion mask. The arbitrary-deletion proof above supplies the quantifier over all other vertices. The large cap and guard output are calculated from the proven formulas. This is a structural construction with Python controls, with no new Lean compilation.
+
+## 14. A globally rigid example without a matching repair
+
+**Answer under the local hypotheses.** Yes. For every $h\ge0$ there is a finite host with $J=\varnothing$, one tip of each type and both alternating paths, admitting sequences of $h$ nonempty exterior link erasures. For **every** sequence, write $G'$ for the input with just those erasures. Then all the following hold together.
+
+1. The two paths retain their common witness. Every legal independent-row guard of §3 has output cap exactly $C+1$. On one exterior maximum missing the four selected rows there are simultaneous disjoint records for $a,s,t$, using the cheaper test for $t$.
+2. $S(G')=C$ and $S(G'-F)>C-|F|/2$ for **every** nonempty vertex set $F$. This excludes every isolated-matching repair of §11, with marks recomputed.
+3. **No nonempty global partial signing exists on $G'$**. Here a partial signing assigns signs to a subset of marked edges and every triangle it touches must contain both signs. The quantifier is over the whole host, including the six roots and the hub.
+
+The examples need not minimize marks among all graphs of their order and cap. We use the edge Folkman existence theorem in §10, with no claim to have computed a minimal Folkman graph. The finite part of the construction and its checks are in [rigid.py](rigid.py).
+
+### Why rigidity now extends across the roots
+
+The construction will make every marked edge with two nonroot ends unsigned in any partial signing. The hub counts as a nonroot. Here is the additional argument needed at the six roots.
+
+For each root $r$ let $T_r$ be the five tips of its paid pair. In the link of $r$ restricted to nonroots, all of $T_r$ lie on the same side of one connected bipartite component. Indeed they are independent and one distinguished tip has a common link neighbour with every other tip. The other nonroot contacts are independent off $T_r$. Through a link edge, unsigned on its own, the two spokes must either both be unsigned or have opposite signs. Therefore the spokes to $T_r$ have a common value $b_r\in\{0,+1,-1\}$, and a nonroot contact adjacent in the link to $T_r$ has value $-b_r$.
+
+At each crossing $rr^*$, all four combinations of those two kinds of contact occur among its tips, with the stated adjacency for every second kind. Thus the crossing sign $c$ has to work with **all** rows
+$$
+ (\pm b_r,\pm b_{r^*},c)
+$$
+with independent sign choices. If any entry is nonzero, choose the signs to make all nonzero entries agree, impossible. Consequently the crossing edges and these spokes are unsigned. Each remaining marked spoke has its other end on the crossing, so the crossing triangle forces it unsigned too. Each paid edge is then unsigned by its hub triangle. This proves global rigidity once the nonroot edges are handled.
+
+### The 144-point core
+
+Use numerical labels as in `core()`. The six roots $0,1,2,3,4,5$ are $x,u,y,v,w,l$, with the cycle edges. Join each end of a paid pair to its row of tips below. The last column gives a reserve for each root in the listed order. The neutral labels will be selected in the ordinary stars.
+
+| Pair | Tips | Neutral labels | Reserves |
+|---|---|---|---|
+| $x,u$ | $6,16,17,18,19$ | $16,17$ | $19,18$ |
+| $y,v$ | $6,7,8,9,10$ | $9,10$ | $7,8$ |
+| $w,l$ | $6,11,12,13,14$ | $13,14$ | $12,11$ |
+
+The hub is 6, $s=7,t=11,p=15$. Add edges from each left entry to every right entry.
+
+~~~text
+ 7   4 13
+11   3 9
+ 8   1 16
+12   0 16
+18   2 5 9 13
+15   1 3 4 9
+20   1 16 18
+21   0 16 18
+22   16 18 20 21 23 24
+23   1 2 16
+24   0 5 16
+~~~
+
+The two paths are $23,16,20,18$ and $24,16,21,18$. Point 22 witnesses all their edges in the exterior. Point 18 sees both crossing partners $y,l$ and 16 misses both.
+
+Start a fixed set $P$ with $15,24$. In the following rules use fresh consecutive labels and keep all old edges.
+
+* For each root in numerical order, take the first neutral point of its pair. For each other tip of that pair in numerical order add a vertex on the root, the first neutral point and that tip. For each crossing $xl,uy,vw$ in that order add a vertex on both roots and the second neutral point of each of their paid pairs.
+* For each $i=6,11,12,13,14$ in order add a triangle $c_i,d_i,e_i$. Join the first two points to $17,i$ and the third to 19. For each triangle point add a vertex on that point and $1,2,16$. For $i=6$ add $c_6x,d_6w,d_6\,13$. Otherwise for each of $c_i,d_i$ add to $P$ a separate new label on that point, $i$ and the two ends of $xl$ (use $vw$ instead for $i=12$).
+* List in increasing order the 54 nonroots so far outside $P$, the five triangles and $\{6,11,12,13,14\}$. For each listed $v$ add to $P$ one new vertex on $v$, a crossing and an extra tip. Try $xl$ with extra tips $16,17,19,11,13,14$ in order, then $vw$ with $8,9,10,12,13,14$. Take the first choice with $v$ missing both crossing ends and distinct from and nonadjacent to the extra tip.
+* For each point of $P$ seeing $v,w$ (here $v$ is root 3), consider the lists $(8,9,10)$ then $(12,13,14)$. If the point misses a list entirely, join it to the first entry with no common **nonroot** neighbour with it. This provides support after losing either end of $vw$ in the deletion proof.
+
+The finite checks verify that the choices exist, $|P|=64$, $P$ is independent and contained in $B\cup H$, and the 54 last pairing edges are bare. They check clique exclusion on every edge, the minimum prices by the §5 method, the bare spoke, all four combinations at each crossing and the link incidences required above. The core row union has size 20 and the paid nines delete exactly labels 0 through 14. The only private tips at $vw$ are 7 and 11.
+
+## 15. Completing the graph
+
+### Nine ordinary choices
+
+For $j=1,\ldots,9$, for each of the 132 core nonroots other than the six neutral labels, add a distinct helper adjacent to just that nonroot at this step. Denote these sets by $U_j$. For each root $r$ add $z_{jr}$ adjacent to $r$, its reserve $b(r)$ from the table and one neutral point $t_{jr}$ of its pair. In odd choices assign the two neutral points in order to the two roots and in even choices interchange them. The notation $b(r)$ denotes a vertex, independent of the sign variable $b_r$ above. Set $Z_j=\{z_{jr}:r=0,\ldots,5\}$.
+
+### Two classes and the nonroot edges
+
+Use two temporary representative points $B_*,H_*$ on the respective rows
+$$
+ \{x,l,19,11\},\qquad \{v,w,8,12\}.
+$$
+They are independent. They will be replaced by independent classes. In particular the new neighbours at $xl,vw$ have **both** their root spokes linked to paid tips. This prevents the single-spoke edit of §13.
+
+Add $h$ disjoint new triangles. On the three sides of each attach respectively 7, 9 and 10 as common neighbours, one per side. These three labels are independent. There are no other contacts at these triangles before the next step.
+
+Take an edge-minimal $K_4$-free edge-Ramsey graph for triangles as in §10, denoted $L_*$, and fix one of its edges. Use the following two rounds of attachments, always identifying just the distinguished edge and otherwise using fresh vertices.
+
+1. Along each currently marked edge with two nonroot ends attach $L_*$, **except** for the three sides of each of the $h$ new triangles. This includes the edges from their corners to the private labels. It includes the marked edges from the temporary representatives to nonroots.
+2. For each first-round copy with a base endpoint outside the exterior (labels 6 through 14), attach $L_*$ along every edge of that copy having both ends in the exterior. These second-round copies lie wholly in the exterior.
+
+No new clique of size four can span a gluing, and no old bare edge is promoted. In particular the helper edges stay bare. The added triangles are attached to independent private labels each seeing just two of their three corners. As in §10 any signed edge in an intact copy would restrict to an impossible partial signing there. The three sides excepted above are also forced unsigned by their triangles with private labels. This reasoning will still apply if one side is removed.
+
+### Replacing the representatives and specifying all remaining contacts
+
+Use the eleven indices, four-subset types, complete joins between disjoint types and stars $K_i$ of §12. Let $N$ be the number of points outside the types, counting one final vertex $f$ below but **excluding** the two representatives. Choose any even $W_*>4(N+200)$. Give each type $W_*$ points. Make a list by repeating $1,\ldots,9$ eleven times then appending 10, and repeat this whole list three times. Split into 100 successive triples. For each triple add one vertex to the type formed by that triple and 0. Thus
+$$
+ |K_0|=120W_*+100,\qquad |K_j|=120W_*+33\ (1\le j\le9),
+ \qquad |K_{10}|=120W_*+3.
+$$
+Split each type containing 0 as evenly as possible between $B_*,H_*$. Replace each representative by its entire class of independent twins, including its contacts in all attachments. Add the type joins. Type vertices outside $K_0$ have no neighbours in the finite part.
+
+Require the following exclusions, using bare edges.
+
+* Each helper or $z$ of choice $j$ is forbidden at every index except $j$.
+* All fresh vertices of the two attachment rounds and all $3h$ corners are forbidden at every index.
+
+For each such point $b$ and each forbidden index $i$, take a separate unused point of $K_0$ whose type contains $i$ and avoids the allowed index if any. Choose its class so it has neither adjacency to $b$ nor any common neighbour with $b$ before adding these exclusions. Join it to $b$. All requests can use distinct points. Here are details of feasibility.
+
+* A helper or $z$ misses at least one of the two representative rows in its neighbourhood, as checked in `template()`. Corners miss both rows except that a corner may see 7, which is in neither row.
+* Before attachment no marked nonroot edge runs between $\{B_*,19,11\}$ and $\{H_*,8,12\}$. This is checked on the finite template, and the added corners have no such contact. In either round each copy therefore meets at most one of these two sets. For the second round this follows by containment of its base in the parent copy. For a fresh vertex choose the opposite class to the one its copy meets, either if neither. If it is also a base vertex in the next round, its new neighbours belong to that same parent construction and cannot create a contact to the opposite class. No fresh point sees a root.
+* The eligible types exist by filling out four indices. For a given point and chosen class use distinct eligible types for distinct requested indices if desired, or collapse repeated requests for the same type and class. In fact for each type and class at most $N$ points are needed after collapsing, less than its supply. Previously added edges cannot introduce a common neighbour because the entire star is independent and an assigned star point is used only once.
+
+Finally $f$ sees precisely $K_0\cup P$, an independent set. It gives every selected $H,B$ pair a common witness, and is excluded whenever all types of any star are touched.
+
+The type joins are bare. Three disjoint four-sets do not fit, and only points of $K_0$ have neighbours outside the types. The new exclusions are bare by construction. Thus any representative copy of $L_*$ extends through a specified twin on any of its edges by choosing that twin as representative. No marked edge escapes the unsigned-edge argument by this expansion. The new root spokes at $z_{jr}$ see their own tips, and the representative spokes see the corresponding reserves. They meet the link requirements of §14. The extra spokes preserve the old minimum rows, since each new neighbour is adjacent in its root link only to an own tip or the already covered crossing partner, and old marks have not changed. The new graph has order $330W_*+100+N$.
+
+### Erasures and rigidity in the same graph
+
+Every marked exterior edge except the $3h$ sides belongs to a copy wholly within the exterior. Indeed an edge from an incomplete first-round copy is covered by the second round. For each edge of an intact copy the link component at either endpoint containing the other endpoint must be nonbipartite already in that copy. Otherwise opposite signs on the spokes of that component would give a nonempty partial signing there. The component is nontrivial since every copy edge is in a triangle. Consequently a first link erasure touching such an edge is impossible.
+
+In the exterior the only common neighbour of the endpoints of a free side is the third corner. At each corner the two other corners form a separate two-point link component. Thus one can erase any single side per triangle, after which the two remaining sides are exterior-bare. There are $4^h$ reachable edge sets. In the **whole** graph each surviving side is still forced unsigned via its private witness, since both edges to that witness remain in intact first-round copies. All other marked nonroot edges remain protected too. The argument of §14 therefore proves absence of global partial signings at every stage. This distinguishes an exterior link erasure from an erasure in the whole host.
+
+## 16. Caps and simultaneous records
+
+Write $C=120W_*+177$. The intersecting-family proof in §12 applies unchanged. A safe set touching at most 119 types has size at most $119W_*+100+N<C$. Otherwise it touches all 120 types of some star, excluding $f$. Charge each selected forbidden finite point to its own omitted neighbour in that star. This is injective, so we may discard those points in the upper count.
+
+In the special star, neither representative class can be missed in a violation, since losing even half a basic type costs more than $N$. Hence $xl$ and $vw$ cannot be taken in full. Only the 144-point core remains to count. The budget is
+$$
+ 64+10+3=77.
+$$
+The 54 bare pairs use at most 54, with their $P$ ends counted in the 64. For each of the four nonhub blocks, its triangle and two dedicated $P$ points use at most four. This still holds including its label $i$: selecting $i$ allows at most one of each of the pairs consisting of $c_i$ or $d_i$ and its dedicated point, plus $e_i$. These charges pay for all four tips of $wl$ other than the hub. The remaining fixed points are 15 and 24.
+
+The hub block itself uses at most two. With 15 absent its spare unit pays for a fourth root or hub. With 15 present, $u$ is forbidden. Four roots and hub in total now require $a,x,y,w$, since $xl,vw$ are forbidden and the hub restricts selected roots to an independent set on the cycle. The triangles through $ax,aw$ then exclude $c_6,d_6$, saving one. This proves the special bound.
+
+At ordinary index $j$ the 132 helper pairs use at most 132. The other points are in the six disjoint triangles $\{r,z_{jr},t_{jr}\}$, giving 12 more. At 10 at most the 144 core points are available. These bounds prove the cap at every stage, without projecting a whole-host selection through an exterior erasure. Equality holds for each ordinary star together with $U_j,Z_j$ and all six neutral tips. The selected $z$–tip pairs have witnesses in their attached copies. The only reason they required a copy is that the root witness could be absent after a later vertex deletion.
+
+### Every guard
+
+Let $E$ consist of $K_0,P$ and any two points per block. Its size is $C-3$. Within each block edges have an omitted witness, and each selected marked edge with two nonroot ends in the exterior has a witness in an attached copy in the exterior. The finite trace check verifies that no triangle or bare edge occurs. The special star is isolated on this selection. It accepts $y,l,v$ back in the input. Both paths in §14 retain every support.
+
+As in §7 use sites $0,6,12,14$. Every point in $K_0\cup P$ belongs to $B\cup H$. Every block point sees $A$ and $Q$, since it sees its own new $uy$ point and 17 or 19. These contacts persist. Only site 0 can meet a block, and only in one point. Omit that point, making an arbitrary omission in untouched blocks. Thus **one** $E$ works against the four rows for every legal extension. It gives output size $C+1$, also an upper bound by the original profile. The three disjoint records are a selected $c_6$ or $d_6$ for the hub, the bare contact 90 for $s=7$, and a selected $c_{11}$ or $d_{11}$ with its dedicated point for $t=11$. The last pair is supported in the exterior by its attachment. This proves all simultaneous inequalities, including the cheaper one at $t$.
+
+## 17. No matching repair, even after erasures
+
+Fix any nonempty $F$ in the current whole host. Choose $j$ uniformly from the nine ordinary indices and independently choose one alternating triple of roots with equal probability. Start with the ordinary maximum. Keep surviving star points, helpers, $z$ points and neutral tips. For each deleted neutral tip insert its assigned root $r$ if the root is in the chosen triple and **both $r$ and its reserve survive**.
+
+The inserted roots are independent. Their selected star contacts and their own $z_{jr}$ have the reserve as witness. The only other neutral contact of an inserted root is the tip assigned to its paid mate. That tip misses the selected star and the inserted root's $z$ point. Thus no new triangle occurs. For intrinsic marks the remaining charges are as follows.
+
+* For a selected $z$–tip pair use a fixed fresh common neighbour in its first-round copy. If deleted, drop the tip as needed. Such a witness can cost at most $1/9$ in expectation. These witnesses are distinct and the edges to them survive every exterior erasure in the construction.
+* For a root spoke to the other neutral tip of its pair use the four or five $z_{ir}$ assigned to that tip over the nine choices. If all are deleted, drop the tip and charge at most $1/4$ to each such witness. Each $z_{ir}$ serves only one root-tip combination. Its total cost including its own absence is at most $1/9+1/4<1/2$.
+
+A deleted helper costs at most $1/9$, a deleted star vertex at most $4/9$. All deleted points outside the roots, neutral tips and reserves therefore cost strictly less than half a unit each. Dropping a point from a selection does not delete it from the graph supporting the remaining edges.
+
+Each deleted neutral tip costs half a unit in expectation from the alternating triple, plus the possible failure of the root or reserve test. For fixed $j$ that additional expected cost is at most half per missing root or reserve, since each belongs to just one slot. Hence the expected loss is at most $|F|/2$. For equality there must be no deletions outside these 18 points, at most one deletion from each root-reserve pair, and **both neutral tips** of a paid pair must be deleted whenever a root or reserve there is deleted. The last condition uses the interchange of assignments between odd and even choices.
+
+If $|F|>6$ the intact special $E$ already beats $C-|F|/2$. Its edges keep their nonroot witnesses, since the only deleted nonroots in this equality case are pool points or reserves and the fresh copy witnesses remain. For smaller equality cases take those of $x,y,w$ that survive together with their crossing mates. Each represents a different crossing. They return to $E$ using only the hub and crossing mates as spoke witnesses, as checked in `rigid.py` even with all twelve neutral and reserve labels absent.
+
+If $d$ roots are deleted, this triple gives at least $3-d$ returns. For $d=0$ this suffices. For $d=1$ equality requires two deleted neutral points too, so two returns suffice. For $d=2$ and $|F|\ge5$ one return suffices. Three deleted roots would require four deleted neutral points and hence $|F|\ge7$. The only outstanding cases delete both roots of one paid pair and both of its neutral tips. The following two returns beat the required bound in each case.
+
+| Deleted | Return | Support if the crossing mate is absent |
+|---|---|---|
+| $x,u,16,17$ | $y,v$ | $y$ has no contact in $E$, and $yv$ has the hub |
+| $y,v,9,10$ | $x,w$ | the added second-list contacts at $P\cap H$, and 12 at $H_*$ |
+| $w,l,13,14$ | $y,v$ | the first-list contacts at $P\cap H$, and 8 at $H_*$ |
+
+These checks use the special support step in §14. In every case some selection loses strictly less than $|F|/2$. This proves the matching assertion for all $F$.
+
+### Scope
+
+This resolves coexistence of the listed tests on local hosts. The first-failure order and global optimization remain essential. For example even these hosts admit a same-order strict decrease by replacing the graph entirely. Use as many disjoint copies as fit of the circulant on 13 points with differences $\pm1,\pm5$, leaving fewer than 13 isolated vertices. It is triangle-free with independence number four (checked by enumerating subsets below). Its resulting cap is at most $4(330W_*+100+N)/13+12<C$ by the choice of $W_*$. This last observation only separates global optimality from the local tests.
+
+### Reproduction and dependencies
+
+Run `python -B rigid.py` here with the pinned inputs. The output on Python 3.13.4 is
+
+~~~text
+core 144 fixed 64 excluded 54
+traces 243
+ordinary pairs 132 replacement checks 144
+small nonempty equality cases 423
+~~~
+
+The script enumerates the $3^5$ block omissions, all nine choices with every subset of each alternating triple, the 27 possible crossing sign triples and the small equality masks. The two representative vertices stand for whole independent classes. For the finite trace tests one never-selected witness per marked nonroot edge models a fresh common neighbour of the corresponding copy. This suffices for the support check only. Rigidity and existence of the copies use the paper proof and the [edge Folkman theorem cited in §10](https://rucinski.home.amu.edu.pl/tra/zima11/DR.pdf). The script does not search for or instantiate a Folkman graph. There is no new Lean compilation.
