@@ -10,6 +10,8 @@ Take **any one** triangle-free graph $J$ of order $m$ and independence number at
 * For every vertex $z$, among the vertices outside $N[z]$, **each two- or three-element trace on $N(z)$ occurs at most once**. Equivalently for every fixed set $S$ of two or three vertices, the pairs with common neighbourhood exactly $S$ form a matching.
 * These restrictions hold simultaneously with the endpoint tests in §4. The matching assertion needs just the failure of nine at $q$, without the preceding five.
 
+The [follow-up on overlapping neighbourhoods](Overlap.md) forces an anchor through a second common neighbour for every triple with the same singleton trace. It also proves an antichain test after one endpoint hit.
+
 The construction below pays nine even with arbitrarily many extra contacts on the third pair. I do not exclude (1) in full.
 
 ## 1. From the mixed host to (1)
