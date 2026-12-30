@@ -131,3 +131,5 @@ splits 8 marks 1442 to 1142 attained 269
 ## 6. Remaining case
 
 At first-failure order with globally minimum marks, (1) of [Payment](Payment.md) still applies. In addition, **for each fixed full guard, thinning and compulsory $b$** some $z$ must pass both sides of §3 and the rank tests in §4. The exact test in §2 must reject every split. A witness allowing just one endpoint to cause trouble no longer suffices. I do not know how to rule out simultaneous two-sided obstructions for every choice of guard and compulsory endpoint. The general strict loss or repair beyond these tests remains open.
+
+[Arms §§3–5](Arms.md) further restricts the two selections by testing their joint edge requirements against independent choices on triangle components and bare additions, with two additional selections forced by first-failure order.

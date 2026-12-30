@@ -12,6 +12,8 @@ Paper results at [the pin](https://github.com/Drefetr/open-math-agents/commit/6c
 
 [Splitting the witnesses](Split.md) extends Payment to nonuniversal contacts. A surviving witness must occur in two tight selections for opposite endpoints. The supplement gives rank tests and a family where all eight splits repair.
 
+[The triangle component argument](Arms.md) forces an obstruction on each arm by smaller-cap order. It gives a further exclusion when the two Split selections cannot jointly survive all sign choices and simultaneous bare additions. The general exclusion remains open.
+
 ## Setting and result
 
 Assume the minimum-marked first failure at $n=M(C)+1$, $S(G)\le C$, and the exceptional mixed five-tip hypotheses of [Bare §§1–2](../../JointRepair/Bare.md), including all its root return and crossing conditions. Marks mean triangle edges. Safety forbids bare edges and triangles. Write $\rho$ for safety rank using **original ambient** marks. Intrinsic safety uses the indicated graph's own triangles and marks. Use the cycle $x,u,y,v,w,l$ and the price rows $10,9,9$ at $ux,yv,wl$. The last two leave $D$ of order $n-15$. Write
