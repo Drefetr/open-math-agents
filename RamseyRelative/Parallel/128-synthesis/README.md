@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recursive spoke elimination](SpokePeeling.md).** Competing contacts must survive repeated elimination. A clash whose deletion restores bipartiteness needs a unique-triangle witness. See [checks](spoke_peeling.py).
+**Start with [cuts from mark erasures](ErasureRows.md).** Eliminate the special column in two branches. An arbitrarily highly connected family defeats every witness row test but admits bare-contact repairs on those same cuts. See [checks](erasure_rows.py).
+
+[Recursive spoke elimination](SpokePeeling.md) gives the preceding framework. Competing contacts must survive repeated elimination. A clash whose deletion restores bipartiteness needs a unique-triangle witness. See [checks](spoke_peeling.py).
 
 [Contact closure and outside tips](ContactClosure.md) gives the preceding framework. Every marked component must be spanned by a 5-edge-connected graph of multiply supported triangles. An odd-cycle family separates original contacts from unrestricted repair. See [checks](contact_closure.py).
 
