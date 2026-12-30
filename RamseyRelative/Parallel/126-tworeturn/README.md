@@ -2,6 +2,33 @@
 
 [Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
+## One site gives the union lower bound
+
+Import `PaidRows` and use `Erdos151.TwoReturn.nines_one_site_contradiction` to start without a numerical union bound.
+
+```lean
+nines_one_site_contradiction free nd hub yv lw left right uy xl vw yl
+  ej ek eu nj nk row capG allV ram order gap smaller
+```
+
+The inputs are those of `nines_gap_contradiction` below with `big` removed and the following crossing condition supplied.
+
+```lean
+yl : ∀ z, ¬ J z → ¬ K z → ¬ Triangle G s.y s.l z
+```
+
+This is the part of [MixedRows §1](../../JointRepair/MixedRows.md) saying that yl is inactive in the two-nine test. It allows an edge yl with no exterior tip. Existence of the displayed vw tip alone gives no uniqueness proof here. The argument uses neither an overlap bound nor the conclusion of `of_nines` to establish the lower bound.
+
+1. The hub makes the four roots safe. Edges yw and lv would give root triangles with v and w respectively. The individual paid returns rule out exterior tips of yv and lw, bare spokes, and triangles with just one paid root and two exterior vertices. With yl inactive, only vw needs a guard.
+2. `one_site_return` adds one vertex adjacent to the exterior tips of vw. These tips are independent by K₄ exclusion, so site spokes are bare. The induced domain `oneDomain` retains only the false label of the two Boolean labels. This lets both transfers use exactly the same smaller-cap comparison. The proof projects an arbitrary safe list and restores y,l,v when the site is absent. When present, the site excludes all vw tips and w returns too. Thus the graph has order |D| + 1, is K₄-free and has safe cap at most C − 3.
+3. `exterior_partition` gives |D| + |J ∪ K| = n for the full exterior. Applying the order comparison gives |D| + 1 ≤ M(C − 3). With n = M(C) + 1 and the given gap, `one_site_union_lower` proves
+
+$$
+|J \cup K| \ge M(C)-M(C-3)+2 = \Delta_3(C)+2 \ge 15.
+$$
+
+The lower bound uses no nine-row lengths, admissible row or closure. The combined theorem then passes the bound to `nines_gap_contradiction`. It still requires one admissible row on either arm for the two-site step.
+
 ## Starting from two paid nine-rows
 
 Import `PaidRows` and use `Erdos151.TwoReturn.nines_gap_contradiction`. This theorem concludes `False` in one call.
@@ -100,6 +127,6 @@ The second projection works with `s.armX`. The derivation uses these inputs.
 
 ## Scope and replay
 
-The first remaining obstruction is obtaining a row on at least one arm. The numerical version assumes the ambient returns, active tips and union bound from the mixed-row setting. No claim here derives those inputs from minimality. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
+The first remaining obstruction is obtaining a row on at least one arm. The one-site version assumes the ambient returns, active tips and inactivity of yl from the mixed-row setting. Deriving those inputs from minimality remains outside this module. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
 
 Run `bash replay.sh` with Lean 4.33.1 and leanchecker on PATH. An optional argument names a local Return.lean. The script verifies the SHA-256 from JointRepair/replay.sh for commit `c916d9f8913a85ffe64ab36710e451eb3e782f6a`, stages only Return, JointRepair, TwoReturn and PaidRows in a fresh temporary directory, compiles with warnings as errors, prints axiom dependencies and runs `leanchecker -v --fresh` separately on TwoReturn and PaidRows. See [replay.log](replay.log) for the combined transcript.

@@ -88,7 +88,8 @@ private theorem PaidRows.shared (h : PaidRows G J K D s) (hi : i ∈ s.all)
     exact (G.loopless _ (h.hub _ hi)).elim
   · exact e
 
-private theorem PaidRows.clean (h : PaidRows G J K D s) (hi : i ∈ s.base)
+private theorem base_clean (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (ext : ∀ w, D w → ¬ J w ∧ ¬ K w) (hi : i ∈ s.base)
     (dz : D z) :
     (G.adj i z → MarkedIn G (fun _ => True) i z) ∧
     (∀ t, D t → ¬ Triangle G i t z) := by
@@ -101,10 +102,10 @@ private theorem PaidRows.clean (h : PaidRows G J K D s) (hi : i ∈ s.base)
       fun t dt tri => off t dt (paid.force mem (off z dz) tri).1⟩
   simp [Six.base] at hi
   rcases hi with rfl|rfl|rfl|rfl
-  · exact aux h.left (.inl rfl) fun w d => (h.exterior w d).1
-  · exact aux h.right (.inl rfl) fun w d => (h.exterior w d).2
-  · exact aux h.left (.inr rfl) fun w d => (h.exterior w d).1
-  · exact aux h.right (.inr rfl) fun w d => (h.exterior w d).2
+  · exact aux left (.inl rfl) fun w d => (ext w d).1
+  · exact aux right (.inl rfl) fun w d => (ext w d).2
+  · exact aux left (.inr rfl) fun w d => (ext w d).1
+  · exact aux right (.inr rfl) fun w d => (ext w d).2
 
 private theorem PaidRows.ends (h : PaidRows G J K D s)
     (hi : i ∈ s.base) (ht : t ∈ s.base) (dz : D z) (tri : Triangle G i t z) :
@@ -157,8 +158,8 @@ private theorem PaidRows.arm (h : PaidRows G J K D s) (r c : V)
     · exact nk h.xk
   · exact fun i j hi hj => h.safe.2.1 i j (inc.subset hi) (inc.subset hj)
   · exact fun i j k hi hj hk => h.safe.2.2 i j k (inc.subset hi) (inc.subset hj) (inc.subset hk)
-  · exact fun _ hi _ dz => (h.clean hi dz).1
-  · exact fun _ hi z _ dz dt => (h.clean hi dt).2 z dz
+  · exact fun _ hi _ dz => (base_clean h.left h.right h.exterior hi dz).1
+  · exact fun _ hi z _ dz dt => (base_clean h.left h.right h.exterior hi dt).2 z dz
   · intro i hi t ht z dz tri
     have e := h.base_crossing hi ht dz tri
     exact ⟨e.1,dz,e.2⟩
@@ -317,14 +318,11 @@ theorem paid_row_contradiction (paid : PaidRows G J K D s)
   · exact boundary ox hx capG enumD ram size smaller
 
 /-- Enumerate the full exterior and count it without assuming a subtraction formula. -/
-theorem paid_exterior_size {vertices union : List V}
+theorem exterior_partition {vertices union : List V}
     (allV : Enum (fun _ => True) vertices)
     (eu : Enum (fun z => J z ∨ K z) union)
     (outside : ∀ z, D z ↔ ¬ J z ∧ ¬ K z)
-    {C : Nat} (ram : Nat → Nat) (order : vertices.length = ram C + 1)
-    (fifteen : union.length = 15) (gap : 13 ≤ ram C - ram (C-3)) :
-    ∃ old : List V, Enum D old ∧ old.length + 15 = vertices.length ∧
-      ram (C-3) - 1 ≤ old.length := by
+    : ∃ old : List V, Enum D old ∧ old.length + union.length = vertices.length := by
   classical
   let old := vertices.filter (fun z => decide (D z))
   have ed : Enum D old := by
@@ -347,7 +345,19 @@ theorem paid_exterior_size {vertices union : List V}
   have back : old ++ union ⊆ vertices := fun z _ => (allV.2 z).mpr trivial
   have count := Nat.le_antisymm (nd.length_le_of_subset back)
     (allV.1.length_le_of_subset cover)
-  rw [List.length_append,fifteen] at count
+  rw [List.length_append] at count
+  exact ⟨old,ed,count⟩
+
+theorem paid_exterior_size {vertices union : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (eu : Enum (fun z => J z ∨ K z) union)
+    (outside : ∀ z, D z ↔ ¬ J z ∧ ¬ K z)
+    {C : Nat} (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (fifteen : union.length = 15) (gap : 13 ≤ ram C - ram (C-3)) :
+    ∃ old : List V, Enum D old ∧ old.length + 15 = vertices.length ∧
+      ram (C-3) - 1 ≤ old.length := by
+  obtain ⟨old,ed,count⟩ := exterior_partition allV eu outside
+  rw [fifteen] at count
   exact ⟨old,ed,count,by omega⟩
 
 /-- At first-failure order the fifteen-label deletion and the gap supply
@@ -401,6 +411,194 @@ theorem nines_gap_contradiction
   exact paid_row_gap_contradiction paid (fun _ nj' nk' => ⟨nj',nk'⟩)
     row capG allV eu ram order fifteen gap smaller
 
+/-- An exterior tip of yl would be a second active crossing.
+No overlap or union bound is used to exclude the other pairs. -/
+private theorem base_cover
+    (free : NoFour G (fun _ => True)) (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w) (vw : G.adj s.v s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (ext : ∀ z, D z → ¬ J z ∧ ¬ K z)
+    (yl : ∀ z, D z → ¬ Triangle G s.y s.l z) :
+    Covers G D (fun i => i ∈ s.base) (fun i z => i = s.w ∧ Triangle G s.v s.w z) := by
+  have safe : Safe G (fun i => i ∈ s.base) := by
+    have seen : ∀ i ∈ s.base, G.adj s.hub i :=
+      fun i hi => hub i (List.mem_append_left _ hi)
+    refine ⟨fun _ _ => trivial,?_,?_⟩
+    · exact fun i j hi hj e => ⟨e,s.hub,trivial,G.symm (seen i hi),G.symm (seen j hj)⟩
+    · intro i j k hi hj hk tr
+      exact free s.hub i j k trivial trivial trivial trivial
+        (seen i hi) (seen j hj) (seen k hk) tr.1 tr.2.1 tr.2.2
+  refine ⟨safe,?_,?_,?_⟩
+  · exact fun _ _ hi dz e _ => (base_clean left right ext hi dz).1 e
+  · exact fun _ z _ hi dz dt tr _ => ((base_clean left right ext hi dt).2 z dz tr).elim
+  intro i j z hi hj dz tr
+  have yw : ¬ G.adj s.y s.w := fun e =>
+    safe.2.2 s.y s.v s.w (by simp [Six.base]) (by simp [Six.base])
+      (by simp [Six.base]) ⟨yv,e,vw⟩
+  have lv : ¬ G.adj s.l s.v := fun e =>
+    safe.2.2 s.l s.v s.w (by simp [Six.base]) (by simp [Six.base])
+      (by simp [Six.base]) ⟨e,lw,vw⟩
+  have nyv : ¬ Triangle G s.y s.v z := fun t =>
+    (left.force (.inl rfl) (ext z dz).1 t).2 (.inr rfl)
+  have nlw : ¬ Triangle G s.l s.w z := fun t =>
+    (right.force (.inl rfl) (ext z dz).2 t).2 (.inr rfl)
+  have rev : Triangle G j i z := ⟨G.symm tr.1,tr.2.2,tr.2.1⟩
+  have neq : i ≠ j := by
+    rintro rfl
+    exact G.loopless _ tr.1
+  have no := yl z dz
+  have ij := tr.1
+  have ji := rev.1
+  simp [Six.base] at hi hj
+  grind
+
+def oneDomain (D : V → Prop) : Sum V Bool → Prop := parts D (· = false)
+def oneLabels (old : List V) : List (Sum V Bool) := old.map Sum.inl ++ [.inr false]
+def oneGraph (G : Graph V) (s : Six V) :=
+  output G empty (fun _ z => Triangle G s.v s.w z)
+
+/-- The domain retains only the false site, so the same comparison
+on Sum V Bool applies to both the one-site and two-site graphs. -/
+theorem one_site_return
+    (free : NoFour G (fun _ => True)) (nd : s.all.Nodup)
+    (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w) (vw : G.adj s.v s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (ext : ∀ z, D z → ¬ J z ∧ ¬ K z)
+    (yl : ∀ z, D z → ¬ Triangle G s.y s.l z)
+    {C : Nat} (capG : Cap G C) {old : List V} (ed : Enum D old) :
+    Enum (oneDomain D) (oneLabels old) ∧ (oneLabels old).length = old.length + 1 ∧
+    NoFour (oneGraph G s) (oneDomain D) ∧ Bound (oneGraph G s) (oneDomain D) C := by
+  have law : Legal G D empty (fun _ z => Triangle G s.v s.w z) := by
+    refine ⟨fun _ _ _ t => t.1,?_,fun _ _ _ h => h.elim⟩
+    intro _ x y _ _ a b
+    exact free s.v s.w x y trivial trivial trivial trivial vw a.2.1 b.2.1 a.2.2 b.2.2
+  have sub : ∀ z, oneDomain D z → domain D z := by
+    rintro (z|b) h
+    · exact h
+    · trivial
+  have nf := no_four G D _ _ law
+    (fun a b c d _ _ _ _ => free a b c d trivial trivial trivial trivial)
+  refine ⟨⟨?_,?_⟩,by simp [oneLabels],?_,?_⟩
+  · have inc : (oneLabels old).Sublist (labels old) :=
+      (List.Sublist.refl _).append (.cons_cons _ (.cons _ .slnil))
+    exact inc.nodup (enumerate ed).1
+  · rintro (z|b)
+    · simp [oneLabels,oneDomain,parts,ed.2]
+    · simp [oneLabels,oneDomain,parts]
+  · exact fun a b c d ha hb hc hd => nf a b c d (sub a ha) (sub b hb) (sub c hc) (sub d hd)
+  intro l hl ok
+  obtain ⟨a,b,ha,hb,len,eq⟩ := split l hl
+  rw [eq] at ok
+  have only : b ⊆ [false] := by
+    intro i hi
+    exact List.mem_singleton.mpr (ok.1 (.inr i) hi)
+  have lifted : SafeIn (oneGraph G s) (domain D)
+      (parts (fun z => z ∈ a) (fun i => i ∈ b)) := by
+    refine ⟨fun z h => sub _ (ok.1 z h),?_,ok.2.2⟩
+    intro x y hx hy e
+    obtain ⟨_,z,hz,xz,yz⟩ := ok.2.1 x y hx hy e
+    exact ⟨e,z,sub z hz,xz,yz⟩
+  obtain ⟨oldSafe,_,miss⟩ := project G D _ _ law lifted
+  have cov := base_cover free hub yv lw vw left right ext yl
+  have out : ∀ i ∈ s.base, ¬ D i := by
+    intro i hi di
+    obtain ⟨nj,nk⟩ := ext i di
+    simp [Six.base] at hi
+    rcases hi with rfl|rfl|rfl|rfl
+    · exact nj left.first
+    · exact nk right.first
+    · exact nj left.second
+    · exact nk right.second
+  have baseND : s.base.Nodup := (List.nodup_append.mp nd).1
+  have pay : ∀ k : List V, k.Sublist s.base → (s.w ∈ k → false ∈ b) →
+      b.length + 3 ≤ k.length → l.length + 3 ≤ C := by
+    intro k sk w le
+    have back := restore G D cov (D := fun i => i ∈ k) oldSafe
+      (fun _ hi => sk.subset hi) (by
+        rintro i z hi hz ⟨rfl,t⟩
+        exact miss false z (w hi) hz t)
+    have dup : (a ++ k).Nodup := List.nodup_append.mpr
+      ⟨ha,sk.nodup baseND,fun x hx y hy e => out y (sk.subset hy) (e ▸ oldSafe.1 x hx)⟩
+    have bound := capG _ dup (by simp only [List.mem_append]; exact back)
+    rw [List.length_append] at bound
+    omega
+  by_cases used : false ∈ b
+  · apply pay s.base (.refl _) (fun _ => used)
+    have le : b.length ≤ 1 := hb.length_le_of_subset only
+    simpa [Six.base] using le
+  · have short : [s.y,s.l,s.v].Sublist s.base :=
+      .cons_cons _ (.cons_cons _ (.cons_cons _ (.cons _ .slnil)))
+    apply pay _ short
+    · simp [Six.base] at baseND
+      simp
+      grind
+    · have le : b.length ≤ 0 := hb.length_le_of_subset (show b ⊆ [] by
+        intro i hi
+        have e := List.mem_singleton.mp (only hi)
+        exact (used (e ▸ hi)).elim)
+      simpa using le
+
+/-- The one-site test before using either the nine-row counts or the
+admissible row. The only potentially active base crossing is vw. -/
+theorem one_site_union_lower
+    (free : NoFour G (fun _ => True)) (nd : s.all.Nodup)
+    (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w) (vw : G.adj s.v s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (yl : ∀ z, ¬ J z → ¬ K z → ¬ Triangle G s.y s.l z)
+    {union : List V} (eu : Enum (fun z => J z ∨ K z) union)
+    {C : Nat} (capG : Cap G C) {vertices : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (gap : 13 ≤ ram C - ram (C-3))
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) :
+    ram C - ram (C-3) + 2 ≤ union.length ∧ 15 ≤ union.length := by
+  obtain ⟨old,ed,count⟩ := exterior_partition (D := fun z => ¬ J z ∧ ¬ K z)
+    allV eu (fun _ => Iff.rfl)
+  obtain ⟨en,len,nf,bd⟩ := one_site_return free nd hub yv lw vw left right
+    (fun _ h => h) (fun z h => yl z h.1 h.2) capG ed
+  have le := smaller _ _ _ en nf (by
+    intro xs hx ok
+    have := bd xs hx ok
+    omega)
+  omega
+
+/-- Combine the one-site comparison with the two-site contradiction.
+The inactive yl diagonal replaces the numerical union hypothesis. -/
+theorem nines_one_site_contradiction
+    (free : NoFour G (fun _ => True)) (nd : s.all.Nodup)
+    (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (uy : ∃ z, ¬ J z ∧ Triangle G s.u s.y z)
+    (xl : ∃ z, ¬ K z ∧ Triangle G s.x s.l z)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z)
+    (yl : ∀ z, ¬ J z → ¬ K z → ¬ Triangle G s.y s.l z)
+    {j k union : List V} (ej : Enum J j) (ek : Enum K k)
+    (eu : Enum (fun z => J z ∨ K z) union)
+    (nj : j.length = 9) (nk : k.length = 9)
+    (row : (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armU) ∨
+           (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armX))
+    {C : Nat} (capG : Cap G C) {vertices : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (gap : 13 ≤ ram C - ram (C-3))
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) : False := by
+  have edge : G.adj s.v s.w := by
+    obtain ⟨_,_,_,t⟩ := vw
+    exact t.1
+  have big := (one_site_union_lower free nd hub yv lw edge left right yl eu
+    capG allV ram order gap smaller).2
+  exact nines_gap_contradiction free nd hub yv lw left right uy xl vw
+    ej ek eu nj nk big row capG allV ram order gap smaller
+
 #print axioms Paid.force
 #print axioms of_active
 #print axioms of_nines
@@ -412,4 +610,8 @@ theorem nines_gap_contradiction
 #print axioms paid_exterior_size
 #print axioms paid_row_gap_contradiction
 #print axioms nines_gap_contradiction
+#print axioms exterior_partition
+#print axioms one_site_return
+#print axioms one_site_union_lower
+#print axioms nines_one_site_contradiction
 end Erdos151.TwoReturn
