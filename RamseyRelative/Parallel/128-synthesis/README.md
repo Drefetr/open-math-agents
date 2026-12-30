@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovery from boundary incompatibility](BoundaryGain.md).** The Hall test gives simultaneous losses from crossing constraints. The connected sharp examples recover using only boundary increases even when no deletion within the opening and region pays. See [finite checks](boundary_gain.py).
+**Start with [deletion robustness and simultaneous slots](CoupledTraces.md).** One family of near-maxima with actual witnesses controls every split between deletion and recovery. Section 4 gives the packing bounds and an exact test on maximal selections. Section 7 proves an unbounded gap for ordinary disjoint packing. See [finite checks](coupled_traces.py).
+
+[Recovery from boundary incompatibility](BoundaryGain.md) introduces the boundary test. The Hall test gives simultaneous losses from crossing constraints. The connected sharp examples recover using only boundary increases even when no deletion within the opening and region pays. See [finite checks](boundary_gain.py).
 
 [Splitting forbidden-set packings](ForbiddenPackings.md) establishes the earlier deletion comparison. Partial exchanges of bare edges and triangles define a matroid on the row. Section 4 proves when deleting the region subsumes the Ramsey recovery, and §5 gives a single component with an unbounded splitting gap. See [finite checks](forbidden_packings.py).
 
