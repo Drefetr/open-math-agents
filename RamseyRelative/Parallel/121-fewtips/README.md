@@ -6,7 +6,7 @@
 * For both at $u$, the pentagon of [Twenty §4](../../JointRepair/Twenty.md) can be chosen with **all four non-$y$ vertices adjacent to $Q$**. Every exclusive missing $y$ also sees $H$. In the pentagon through a common neighbour of the exclusives there must even be a common neighbour seeing both $Q$ and $H$ (possibly different from the one satisfying the support test). Again $|Q|\ge2$.
 * In either placement, every arm with no private exclusive except possibly an isolated bare contact in its link has the alternating path obstruction in §4 below. This includes the bare exception on its bare arm.
 
-Here seeing a set means having a neighbour in it. The first two claims strengthen the forced contacts of Twenty. Ordinary adjacency to a guard class need not have support. No placement at 20 is claimed impossible in full. Sections 6–7 below give a stronger exclusion test at both unions when the double has exactly two unshared tips.
+Here seeing a set means having a neighbour in it. The first two claims strengthen the forced contacts of Twenty. Ordinary adjacency to a guard class need not have support. No placement at 20 is claimed impossible in full. Sections 6–9 give stronger exclusion tests when the double has exactly two unshared tips. Section 8 forces simultaneous old witnesses at union 19 and gives an exchange test for those witnesses. Section 9 describes the transfer to 20.
 
 ## 1. Domain and costs
 
@@ -172,3 +172,105 @@ python RamseyRelative/Parallel/121-fewtips/profile.py
 ~~~
 
 The script checks the triangle-free site graph and independent groups, enumerates all site subsets, then maximizes compatible size separately for each hit pattern. It checks only the site inequalities, with no host enumeration.
+
+## 8. Union 19 first: old witnesses and an exchange at the same maximum
+
+Keep the orientation of §6. This section strengthens the conditional exclusion, without assuming that bipartite link deletion finishes the job. Write
+$$
+ H_0=H\cap R,\qquad Z=Z_x,\qquad
+ A_0=(N(u)\cap R)\setminus H_0,\qquad
+ W=R\setminus(H_0\cup Z\cup A_0).
+$$
+At 19 we have $H=H_0$ because $T=Q$ and neither exclusive is in $H$. Fix the clean-path endpoint $p$. The following test uses only $R$ and this one reopened point. In particular it eliminates **all** cases in which the simultaneous witnesses between selected opposite and clean crossing tips require $q,b,c$.
+
+**Theorem.** At 19 choose any independent $P_0\subseteq W$ anticomplete to $A_0$, including the empty set. Work on $D_1=R\cup\{p\}$. Protect every edge from $p$ to $H_0\cap N(u)$ and perform any sequence of §7 link deletions on $D_1$. Call the result $D_1^*$. There is a selection
+$$
+ E=\{p\}\sqcup H'\sqcup Z'\sqcup T_0,\qquad |E|=C-3
+$$
+intrinsically safe on $G[D_1]$ and $G[D]$, with nonempty $H'\subseteq H_0$, nonempty $Z'\subseteq Z$, and $T_0\subseteq W\setminus P_0$. Some $h\in H'$ sees both $p,u$. Every pair in $H'\times(\{p\}\cup Z')$ has a common neighbour in $D_1^*$ **in $R$**. For every such $h$ the exchange inequalities below must hold on this very selection.
+
+**Proof of the selection.** On reopening only $p$, the exterior has loss 18. The only $ux$ tip is $p$, the $xl$ tips are $Z\cup\{p\}$, the $vw$ tips are $H_0$, and the $uy$ tips are old and contained in $A_0$. In particular $p$ misses $y$ by §6. Old root neighbourhoods are independent with marked spokes. No additional chord acquires a tip on this smaller domain.
+
+Complete missing pairs between $H_0$ and $Z\cup\{p\}$ with no common neighbour in $D_1^*$ as in §7. Use the eighteen sites of [Surrogates §2](../../JointRepair/Surrogates.md) with rows
+$$
+ A_0\cup P_0,\qquad Z\cup\{p\},\qquad H_0 .
+$$
+These are disjoint independent sets, using tip independence at $xl$ for the middle one. If $m$ rows are missed the site count is at most $3+m$. The graph has the original order, no four-clique and fewer marks. Some selection therefore exceeds the cap. Its exterior part is intrinsically safe before the edits. It stays intrinsically safe on enlarging the domain to $D$, since adding possible witnesses cannot make an old marked edge bare.
+
+Always return $y,l,v$. Missing the third row restores $w$, missing the second restores $x$, and missing the first restores $u$ unless both other rows are hit. Indeed the only possible contacts at $u$ after missing the first are $p$ and old members of $H_0$, none seeing $y$. If both $u,x$ return, $p$ is absent. Consequently the only excess has exactly the first row missed and four sites. The exterior part has size $C-3$. Failure to restore $u$ gives $p,h$ as claimed. Without an old $xl$ tip we could discard $p$ and add $u,x,y,l,v$, impossible. Finally the completion enforces all the common neighbours. None can be $p$ even for an $H',Z'$ pair, because $p$ misses $Z$. This proves the assertion. In particular an edge erased at an earlier step cannot serve as a witness spoke in $D_1^*$.
+
+### A simultaneous exchange, including nonadjacent pairs
+
+Fix one of the forced $h$. With neighbourhoods in $D_1^*$ put
+$$
+ F=N_*(h)\cap N_*(p),\qquad
+ G_z=N_*(h)\cap N_*(z)\quad(z\in Z'),\qquad
+ L=F\cup\bigcup_{z\in Z'}G_z .
+$$
+Each set in this union is nonempty. Count distinct vertices only. All lie in $W$. Indeed they are old, and seeing $h$ prevents them from seeing $u$ by the old return, or $v,w$ by the paid returns. Seeing $p$ or $z$ prevents them from seeing $l$ by the paid return. In particular $F$ misses $E$ by the triangle $phf$ for each $f\in F$. A member of $G_z$ can already be in $E$ if $hz$ is absent. We make no assumption that $F,G_z$ are disjoint or that a witness of $hz$ differs from a witness of $ph$.
+
+The key fact is that **the entire union $L$ is ambient-safe**, as a subset of $N_G(h)$. Each internal edge has ambient witness $h$ and an internal triangle would complete a four-clique. There is no need to choose just one witness or to assume independence of the union. One may enlarge $L$ all the way to $W\cap N_G(h)$.
+
+Here is an explicit obstruction to survival. Let $s=|H'|$, $t=|Z'|$. For each $Y\subseteq L\setminus T_0$, let $\tau(Y)$ be the minimum number of points deleted from $T_0$ to make the remainder safe together with $Y$ using **ambient** marks. This is a cover number on $T_0$. Its constraints are as follows.
+
+* force every point making a bare edge with $Y$ or a triangle with two members of $Y$,
+* cover every edge of $G[T_0]$ whose ends have a common neighbour in $Y$.
+
+The two sets separately are safe, so this lists every mixed conflict. Then necessarily
+$$
+ \boxed{\quad |Y|\le s+t-2+\tau(Y).\quad} \tag{8}
+$$
+Indeed every ambient-safe subset of $W$ accepts all six roots. The original rows return on $R$, and all active tips are excluded by the definition of $W$. Thus $\rho(W)\le C-6$. We have $|T_0|=C-4-s-t$. After the minimum deletion, adjoining $Y$ and the six roots gives (8). In particular the exchange discards **both** the selected opposite and clean crossing tips and credits one root for each cleared crossing. An argument discarding $p$ alone does not get these two credits.
+
+A sharper version can keep part of either crossing. For $U\subseteq H'\cup Z'$ take $\tau_U(Y)$ by the same instructions on $(E\setminus\{p\})\setminus U$. Then
+$$
+ |Y|+[H'\subseteq U]+[Z'\subseteq U]\le |U|+\tau_U(Y). \tag{9}
+$$
+The old part now admits $u,y,l,v$, also $w$ if $H'$ was removed and $x$ if $Z'$ was removed. The witnesses introduce no new crossing tip. This proves (9) even if the cover clears a further crossing whose credit was not counted.
+
+**Exclusions.** With just one selected tip of each kind, every $f\in F$ needs a bare conflict or a triangle on $T_0$ itself. The discarded triangle $phf$ and even conflicts using the old $z$ no longer help. If $hz$ is an edge, $G_z$ also misses $E$. Two distinct witnesses in $F\cup G_z$ cannot have all their mixed conflicts with $T_0$ covered by one label, including conflicts using both witnesses. In general any choice of $U,Y$ violating (9) excludes the proposed selection.
+
+### A sufficient exclusion test without constructing a maximum
+
+The following weaker test needs no knowledge of $T_0$. Choose $P_0$ and the deletions first. Range over nonempty $H',Z'$ with the common-neighbour requirements above and with $\{p\}\cup H'\cup Z'$ intrinsically safe on $G[D_1]$. Require also at least one protected $ph$ with $h\in H'$. For each such $h$ form $L$ as above and put
+$$
+ Y=F\cup (L\cap P_0)\cup\bigcup_{z\in Z':\,hz\in E(G)}G_z .
+$$
+All these vertices are outside $E$ for any realizing selection. In $W\setminus(P_0\cup Y)$ force and cover the same mixed conflicts with $Y$ as for (8), calling the minimum $\kappa$. No safety of this larger domain is assumed. Restricting its cover to $T_0$ shows $\tau(Y)\le\kappa$. Thus if **every** candidate pair of sets admits even one such $h$ with
+$$
+ |Y|>|H'|+|Z'|-2+\kappa ,
+$$
+the one-end placement is impossible. This is a sufficient incidence test, with no search over graphs of a fixed order. For example, when all candidates have $s=t=1$ and $hz$ is an edge, a single cover point for the mixed conflicts on the larger domain suffices for exclusion whenever the two witness sets together have at least two distinct members.
+
+### A second test at 19 with an unrestricted independent guard
+
+One can drop the anticompleteness condition on $P_0$ by giving up the guarantee that every $G_z$ is nonempty. This version is useful for ruling out simple conflicts at a $ph$ witness. Use the **full** $D$ at 19, the partition $I,B$ of §6, and the fifteen sites with the following classes in the order of the profile.
+$
+ A_{\rm site}=B,\quad B_{\rm site}=\{p\}\cup Z,\quad
+ H_{\rm site}=H,\quad Q_{\rm site}=\{q\}\cup I,\quad P_{\rm site}=P_0 .
+$
+Here $P_0$ is any independent subset of $W$. The classes are disjoint since $S_u$ consists of $A_0$ and the two exclusives. Repeat the deletions of §7 and its completion between $H$ and $\{p\}\cup Z$. The permanent three roots and the cases missing $H$ work as in §6 with the two arms interchanged in the profile. More explicitly, off $Q_{\rm site}$, missing $B_{\rm site}$ restores $x$ **even when $H$ is hit**, since $T=Q$ and all remaining neighbours at $x$ are old with no $xl$ tip. Missing $A_{\rm site}$ restores $u$ when $H$ is missed. Both returns together exclude every $ux$ tip. Hence the only excess requires $H,B_{\rm site}$ hit, $Q_{\rm site},A_{\rm site},P_0$ missed and four sites. The same argument gives the $C-3$ selection with $p,h$ and an old $z$, now avoiding this arbitrary $P_0$. Use only old members of $G_z$ for the exchange. The selections in the two tests need not coincide.
+
+**A link obstruction for a unique opposite contact.** Suppose there is only one possible protected endpoint $h$ after the chosen deletions on $D$ (only one protected edge still supported), and every possible selection above has $s=t=1$, for instance by the completion tests alone. Then for **each** surviving $ph$ witness $f$, the graph on $N_G(f)\cap W$ contains an odd cycle. Otherwise take $P_0$ to be one shore in each bipartite component together with all isolated vertices of that graph. It is independent and contains every bare neighbour of $f$ in $W$, since those are isolated there. The remaining neighbours are independent. Thus adjoining $f$ to $T_0$ costs zero deletions, violating (8). More generally it suffices for exclusion to have one independent $P_0$ simultaneously covering the bare neighbours and link edges in $W$ for one surviving witness per possible $h$, under the same singleton condition. This test removes the two selected crossing classes from the link before testing for odd cycles. Odd cycles through $h$ in §7 alone do not satisfy it.
+
+## 9. What transfers to 20
+
+At 20 reopening $p$ alone leaves loss 19, so the eighteen-site argument of §8 does not pay. Use instead the §6 selection after §7 on the full $D$. Write $H'=E\cap H_0$, $Z'=E\cap Z$, $\epsilon=[j\in E]$, and $T_0=E\setminus(\{p,j\}\cup H'\cup Z')$. We still have $h\in H'$ and $|Z'|+\epsilon\ge1$. Keep every surviving witness of $ph$ (all are old), but intersect each $G_z$ with $R$ and allow it to be empty. A common neighbour on $D$ need not survive this restriction.
+
+Now $T_0\subseteq W$ has size $C-4-s-t-\epsilon$. The proof of (8) gives
+$$
+ |Y|\le s+t+\epsilon-2+\tau(Y).
+$$
+For (9) discard $j$ if present before taking the cover, adding $\epsilon$ to the right side. If $Z'$ is empty the $x$ credit applies automatically after this deletion. Thus even when the only substitute for an old clean tip is the shared tip and $s=1$, every $ph$ witness needs a conflict on $T_0$ itself. No old $hz$ witness is then promised.
+
+**First remaining obstruction.** These arguments do not yet exclude every surviving triangle. At 19 there could still be a simultaneous old witness family whose conflicts on the rest of the maximum selection cost enough to satisfy (8) and (9), including the possibility of the same witness serving several pairs. At 20 the shared-tip alternative and loss of old witnesses add the exceptions above. No unconditional exclusion or existence claim is made.
+
+### Verification for the continuation
+
+The deductions in §§8–9 are paper proofs. No new Lean result or conjectural exclusion is used. The additional check in [profile.py](profile.py) constructs the eighteen sites from the three rows of masks in Surrogates, checks triangle freedom and group independence, and enumerates all $2^{18}$ subsets. The second line gives the maximum independent size with the allowed groups in binary order, body always allowed. The first line replays the earlier fifteen-site calculation.
+
+~~~text
+python RamseyRelative/Parallel/121-fewtips/profile.py
+366 independent lists, 32 hit patterns, 30 tight
+18 sites, maxima by allowed groups: 3 4 4 5 4 5 5 6
+~~~
