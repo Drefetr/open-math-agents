@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [support losses and alternative openings](SupportRectangles.md).** One matching compares the four deletion states. Rotating the opening of a sharp triangle forces two support losses, and balanced exchanges give an adaptive deletion test. See [finite checks](support_rectangles.py).
+**Start with [adaptive returns on arbitrary matched regions](ForestReturns.md).** Tightness is unnecessary. A single exterior selection must activate disjoint local contradictions on the clause forest. See [finite checks](forest_returns.py).
+
+[Support losses and alternative openings](SupportRectangles.md) supplies the common matching. One matching compares the four deletion states. Rotating the opening of a sharp triangle forces two support losses, and balanced exchanges give an adaptive deletion test. See [finite checks](support_rectangles.py).
 
 [Joint precolouring and minimal exchanges](JointPrecolouring.md) supplies the projection method. Every mixed pair projection exposes simultaneous blockers. Sections 3–6 separate ambient minimal exchanges from exchanges preserving the actual opening. See [finite checks](joint_precolouring.py).
 
