@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [private rectangles and blocker costs](PrivateRectangles.md).** Jointly critical contacts either share an exposure or require extra contacts. The original cap gives a separate charge for endpoints with one old blocker. See [local checks](private_rectangles.py).
+**Start with [contact closure and outside tips](ContactClosure.md).** Every marked component must be spanned by a 5-edge-connected graph of multiply supported triangles. An odd-cycle family separates original contacts from unrestricted repair. See [checks](contact_closure.py).
+
+[Private rectangles and blocker costs](PrivateRectangles.md) gives the preceding results. Jointly critical contacts either share an exposure or require extra contacts. The original cap gives a separate charge for endpoints with one old blocker. See [local checks](private_rectangles.py).
 
 [Matching batches and blocked rectangles](BatchSwitches.md) gives the preceding framework. Alternating paths resolve a strict single-cell plateau. At a stalled cut the other certificates must block a whole rectangle, and Ramsey order charges distinct contacts and neighbouring deficits. See [targeted checks](batch_switches.py).
 
