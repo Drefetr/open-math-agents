@@ -6,7 +6,7 @@
 * For both at $u$, the pentagon of [Twenty §4](../../JointRepair/Twenty.md) can be chosen with **all four non-$y$ vertices adjacent to $Q$**. Every exclusive missing $y$ also sees $H$. In the pentagon through a common neighbour of the exclusives there must even be a common neighbour seeing both $Q$ and $H$ (possibly different from the one satisfying the support test). Again $|Q|\ge2$.
 * In either placement, every arm with no private exclusive except possibly an isolated bare contact in its link has the alternating path obstruction in §4 below. This includes the bare exception on its bare arm.
 
-Here seeing a set means having a neighbour in it. The first two claims strengthen the forced contacts of Twenty. Ordinary adjacency to a guard class need not have support. No placement at 20 is claimed impossible in full.
+Here seeing a set means having a neighbour in it. The first two claims strengthen the forced contacts of Twenty. Ordinary adjacency to a guard class need not have support. No placement at 20 is claimed impossible in full. Sections 6–7 below give a stronger exclusion test at both unions when the double has exactly two unshared tips.
 
 ## 1. Domain and costs
 
@@ -87,4 +87,88 @@ Reflect at 19 so the additional nonroot $d$ belongs to $X_i,X_j$. MixedRows §§
 
 For completeness the remaining **lower** tip counts follow by subtracting the compulsory partners. With $h$ total tips there are $6-h$ extra slots, at most two per arm. At 20, three tips require $(2,1)$ up to reflection and two tips require $(2,2)$ in private counts, with $h-1$ private tips. At 19 at most one slot is shared and at most two private, all private exclusives at $x$ on the ten. Thus only three tips remain below four, with $d\in C_u$, two private exclusives at $x$ and two private tips. The same reflected double conclusion as for a shared tip applies because $d$ is outside $D$. At 20 with fewer tips the other arm of a double need no longer be clean. The general walk test still applies. These are necessary residual cases, with no existence claim.
 
-**Verification status.** All new arguments are paper proofs. The only site profile invoked is the existing one in [Twenty §1](../../JointRepair/Twenty.md) and [Guard §1](../../JointRepair/Guard.md). No new computation, tested conjecture or compiled Lean result is used. The base is 6c673c32fa0c636a110600bbd9a2e112e86d5bea on research/rr-joint-repair.
+**Verification status for §§1–5.** All new arguments are paper proofs. The only site profile invoked is the existing one in [Twenty §1](../../JointRepair/Twenty.md) and [Guard §1](../../JointRepair/Guard.md). No new computation, tested conjecture or compiled Lean result is used. The base is 6c673c32fa0c636a110600bbd9a2e112e86d5bea on research/rr-joint-repair.
+
+## 6. Two unshared tips and the clean arm
+
+**Continuation theorem (conditional exclusion at both unions).** Orient the double at $u$ and the clean arm at $x$, reflecting §5 at union 19. Take four total tips and $|Q|=2$. At 19 this is the case of the shared row label being a tip, so $T=Q$. At 20 write $T=Q\cup\{j\}$, where $j\in H$. In this section $j$ as a vertex denotes only that shared tip. Put
+$$
+ Z_x=R\cap T_{xl},\qquad H_u=H\cap N(u).
+$$
+
+For **every** $p\in Q\cap N(l)$, writing $Q=\{p,q\}$, there must be an intrinsically safe selection $E$ of size $C-3$ on $D$ with all of the following properties.
+
+1. It contains $p$ and some $h\in H_u\cap R$ adjacent to $p$. It avoids $\{q\}\cup S_u$.
+2. It meets $Z_x$ at 19, and meets $Z_x\cup\{j\}$ at 20.
+3. Every selected member of $H$ shares a neighbour in $D$ with $p$ and with every selected member of $Z_x$. In particular $ph$ must have a surviving witness. Section 7 strengthens this to witnesses surviving repeated deletions.
+
+The quantifier is nonvacuous by the clean path. Thus the double is excluded, for example, if for even one such $p$ there is no supported edge to $H_u$, or if the link reduction in §7 eliminates all such support. Here $p$ is a marked **tip** of $ux$, unrelated to the bare label in Guard.
+
+### Combining the two links
+
+In either pentagon the four vertices in order away from $y$ each see exactly one of the two tips of $Q$, alternating along the path. Indeed consecutive vertices see disjoint nonempty subsets by clique exclusion at $u$. The first and last therefore see different tips. As both endpoints see $y$, neither tip can see $y$ (the link of $u$ is triangle-free). In particular the clean path ends at a tip missing $y$.
+
+At 19 that path has the form $z,q,d,p$ with $z\in Z_x$, $d\in R\cap N(x)$ and $qd$ supported on $D$. Here $q$ misses $l$ and $p$ sees it. At 20 take a shortest path of §4. It has form $z,t,d,p$ or $z,t,d,t',d',p$ with the intermediate tips in $T$ missing $l$ (otherwise truncate), the intermediate old vertices in $R\cap N(x)$, and even steps supported on $D$. In particular a length-five path uses the shared tip internally. The proof below works for any $p$ seeing $l$, even if another choice already ends a shorter path.
+
+**Partition.** Write $S_u=I\sqcup B$ with $I,B$ independent and $I$ missing $N(q)$. The following choices prove existence, using $U=S_u\setminus\{b,c\}$ as in §3.
+
+* If neither exclusive sees $y$, they are adjacent. Name the one seeing $q$ by $c$. Take $I=S_u\cap N(c)$. This contains $b$, is independent in the triangle-free link, and misses $N(q)$ by the edge $cq$ in that link. The rest is $c$ and old vertices missing $c$.
+* If one sees $y$, the two exclusives are nonadjacent and see the same tip by their distance two on the path. If they see $p$, take $I=\{b,c\}$. If they see $q$, take $I=U\cap(N(b)\cup N(c))$. In the latter case $I$ misses $N(q)$ by triangle freedom in the link and the remaining old vertices miss both exclusives.
+
+This partition uses ordinary edges even when unsupported. It allows the clean tip $p$ to leave the common guard altogether.
+
+### Moving the clean tip
+
+Keep the fifteen sites of [Twenty §1](../../JointRepair/Twenty.md), with their five disjoint classes now given by
+$$
+ A=\{p\}\cup(S_x\setminus N(p)),\quad
+ P=S_x\cap N(p),\quad B=S_u\setminus I,\quad H,\quad Q'=\{q\}\cup I .
+$$
+Here $S_x$ is entirely old and independent, and $Z_x\subseteq A$ by tip independence at $xl$. All five classes are independent. The letter $Q'$ replaces the site's original $Q$ class only. Actual tips and all witnesses are still computed on $D$.
+
+For clarity, the only profile bounds used from Twenty are as follows. A hit means that the old selection meets the indicated class.
+
+| Condition | Maximum allowed sites |
+|---|---:|
+| $H,Q'$ missed | $6-[A\text{ hit}]-[B\text{ hit}]$ |
+| $H$ missed, $Q'$ hit | 4 |
+| $H,Q'$ hit | 3 |
+| $H$ hit, $Q'$ missed | 4, reduced to 3 if $B$ and at least one of $A,P$ are hit |
+
+We can first replace $G[D]$ by any graph on $D$ whose intrinsic safe selections stay intrinsically safe in $G[D]$, with the five classes still independent and no new marks or four-cliques. Section 7 supplies such edits. All site edges are bare and the old mark $yv$ disappears. Hence some safe selection with old part $E$ and $k$ sites has $|E|+k>C$. Always return $y,l,v$, so $|E|\le C-3$.
+
+* Missing $H$ restores $w$. If $Q'$ is missed too, missing $A$ restores $x$ and missing $B$ restores $u$. At $x$ only old neighbours remain and no $xl$ tip. At $u$ only $p$ can remain as a neighbour, and it misses $y$. If both return, no $ux$ tip remains. Thus this case pays in full.
+* Hitting both $H,Q'$ pays with the three permanent roots. When $H$ is hit and $Q'$ missed, missing both $A,P$ restores $x$ because all its remaining neighbours lie in $H$, with marked spokes and no $xl$ tip. This is the backup quartet $y,l,v,x$.
+* The only possible excess now has $B,Q'$ missed, $k=4$ and $|E|=C-3$. At $u$ only $p$ and neighbours in $H$ remain. All spokes are marked, and none of these neighbours sees $y$. Failure to return $u$ forces $p,h\in E$ with $h\in H_u$ and $ph$ an edge. A shared tip misses $p$, so $h$ is old.
+
+If $E$ misses both $Z_x$ and any shared tip, discard $p$. Now $x$ has only old neighbours and no $xl$ tip, $u$ has only neighbours in $H$, and $ux$ has no tip left. Adding $u,x,y,l,v$ gives $C+1$, impossible. This proves the first two assertions. In particular at 19 the forced old tip need not be the starting vertex of the clean path. The argument does not identify them.
+
+## 7. Surviving support on the same selection
+
+Fix $p$ as above. Start at $G[D]$ and **protect** the original edges $ph$ for $h\in H_u\cap N(p)$. Use the following operation any number of times, recomputing links in the current graph. It extends the single-link deletion of [Bare §5](../../JointRepair/Bare.md).
+
+At any vertex $s$, take a connected bipartite component with an edge in the current link of $s$. Erase the spokes from $s$ to one shore, provided none of those spokes is protected. Only marked edges are erased. Every triangle destroyed has a retained spoke to the opposite shore, now bare because all its witnesses lay on the erased shore. Thus each new intrinsic safe selection was safe before the operation. This explains why the test protects $ph$ itself. Simply deleting that edge could otherwise make its two endpoints selectable together without support.
+
+Call the resulting graph $D_*$, on the same vertex set $D$. For the final site comparison add every missing $H,A$ edge whose ends have no common neighbour in $D_*$. These additions are bare. A triangle with one new edge contradicts the common-neighbour test, and one with two or more contradicts independence of the two classes. The classes remain independent and every safe selection still projects back. Hence §6 applies. Every selected $H,A$ pair has a common neighbour in $D_*$, since otherwise it is now bare. This proves assertion 3 even after **any** such sequence, with $E$ allowed to depend on the sequence. In particular the protected $ph$ forced on $E$ lies in a triangle $phf$ in $D_*$. Its witness $f$ lies in $R$ and misses $u$ by clique exclusion at $u$ in the original graph, since every reopened point sees $u$. It lies outside $E$.
+
+**Explicit exclusion test.** Continue until no legal deletion remains, which terminates by strict edge decrease. In every such terminal graph a triangle $phf$ as above must survive with the following properties.
+
+* In the links of $h$ and $f$ the components containing respectively $pf$ and $ph$ both contain odd cycles. Indeed at any centre other than $p$ at most one incident spoke is protected, so a bipartite component with an edge would admit a deletion on the other shore.
+* In the link of $p$ the component containing $hf$ either contains an odd cycle or contains an odd path from $h$ to another protected neighbour. In the bipartite case both shores must meet the protected set. Such a path has length at least three by independence of $H$.
+
+Consequently it also suffices for exclusion that, in the original link at $p$, every component meeting a protected neighbour is bipartite with all its protected neighbours on one shore. Another sufficient condition is that for every original triangle $phf$ at a protected edge, at least one of the indicated components at $h,f$ is bipartite. Deletions cannot create odd cycles. These tests concern actual link graphs on $D$, without an assumption of bipartiteness.
+
+**Remaining obstruction.** At 19 one still has to exclude a surviving supported $ph$ on a maximum selection with an old $xl$ tip and the simultaneous common neighbours just proved. At 20 the same obstruction can instead use the shared tip, and if both members of $Q$ see $l$ the test applies separately to each. The clean path alone does not locate the witnesses outside these residual components. Neither union is excluded unconditionally here.
+
+Sections 6–7 are paper arguments using only the previously verified site profile. There is no new Lean theorem or computational exclusion.
+
+### Independent profile replay
+
+Run from the repository root with Python 3.10 or later and assertions enabled.
+
+~~~text
+python RamseyRelative/Parallel/121-fewtips/profile.py
+366 independent lists, 32 hit patterns, 30 tight
+~~~
+
+The script checks the triangle-free site graph and independent groups, enumerates all site subsets, then maximizes compatible size separately for each hit pattern. It checks only the site inequalities, with no host enumeration.
