@@ -1,6 +1,6 @@
 # 124 · Cutting the paid exterior
 
-These are paper proofs. The main result is the cut bound (4) below. It applies even when the two blocks have arbitrarily many edges between them. It uses the actual obstruction to safety across the cut. A second result, §4, lets one start a Trace argument without knowing the rank sum, and explains the cost of the seventh constraint.
+These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. Section 6 varies the independent guard at the new boundary. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
 
 Use the [joint repair base](https://github.com/Drefetr/open-math-agents/tree/6c673c32fa0c636a110600bbd9a2e112e86d5bea/RamseyRelative/JointRepair). Work at a least failing cap $C$, order $M(C)+1$, minimizing marks globally there. Graphs are finite, simple and $K_4$-free. An edge in a triangle is marked. Safety forbids triangles and unmarked (bare) edges. All ranks $\rho$ and tops use **ambient** safety. On restriction, intrinsic safety implies ambient safety, since surviving marks have surviving witnesses. We use smaller-cap induction only for order. Write $M(i)=R(3,i+1)-1$, $M(0)=0$, $\Delta_j(C)=M(C)-M(C-j)$.
 
@@ -83,7 +83,7 @@ Indeed the left projection is confined to $W_0$, and the sum of the budgets is a
 
 For example, **even with unrestricted incidences inside $X_R$**, at $d=1$, $r\ge g_*+2$, an independent $X_L\cup P$ and at most $g_*+2$ deleted contacts suffice for comparison. With (3) even $g_*+3$ suffice. This conclusion allows either cause of the lost unit and uses neither signability nor a lower bound on the size of an unsignable component. It also applies when the initial crossing list is much longer than seven.
 
-A useful sharp form of the boundary test follows. Under (5), at $|P|=m+1$ every deleted point must complete a triangle across the cut. In fact each must increase both budgets, or it could be counted once. For **every pair** of increasing selections through that point a triangle through it must occur, by the proof of (3). This gives a containment cover on the two enlarged sides with the common point identified. These overlapping sides are not a Trace partition.
+Before the improvement in §5, (4) leaves a boundary at $|P|=m+1$. Every deleted point would have to complete a triangle across the cut. In fact each must increase both budgets, or it could be counted once. For **every pair** of increasing selections through that point a triangle through it must occur, by the proof of (3). This gives a containment cover on the two enlarged sides with the common point identified. These overlapping sides are not a Trace partition.
 
 ### The corresponding disjoint crossing cover
 
@@ -102,6 +102,63 @@ Indeed if the sum is at most $C$, both ranks are smaller and the ordinary merge 
 For larger leftovers one needs a separate argument. Put $c_1,c_2$ equal to the two orders minus $M(a-1),M(b-1)$ respectively. The free merge of [107 §1](https://github.com/Drefetr/open-math-agents/blob/b5aa8ef152de1347b0387403227c4d233e8f4421/RamseyRelative/Parallel/107-balanced/Reuse.md) gives $M(C)\ge M(a-1)+M(b-1)+a+5$. Failure implies $c_1+c_2\ge a+6-s'$. But the two hitting numbers on traces of whole parts sum to at most $f'+1$: take a shortest left trace, which hits the right family, and use its complement plus one of its indices to hit the left family. Each hitting number bounds its cost from above by deleting representatives and applying smaller-cap comparison. This contradicts $s'+f'\le a+4$. This argument uses no positivity of the costs.
 
 At $s=m-2,f=7$, if the sum already equals $C+1$, §1 applies when $a=m$ and Trace settles $a>m$. If the sum is larger, **any unprotected point on two listed constraints** can be removed first, saving one unit beyond the usual count and giving the sweep criterion. In particular for the guard top one can try different independent guards to free a repeated contact. The first unresolved case for this procedure is a tight count with no such saving and no increase in the smaller rank floor. We have no proof that local repair failure forces a cheap cut, or excludes the remaining seven patterns.
+
+## 5. The tight cut is impossible
+
+**Theorem.** In every cut of §2, $|P|=m+1$ is impossible, including when every deleted point completes a crossing triangle. In fact put $b=\max(i,j)$ and define
+$$
+ \beta=\begin{cases}
+ 1 & m=1,2,\\
+ [b>m]+[b\ge m+3] & m\ge3 .
+ \end{cases}
+$$
+Let $k_0$ count points that can be put back on blocked sides, at most one per side and with distinct points, as in §2. Use zero if none can be put back. Then
+$$
+ \boxed{|P|\ge m+2+\beta+k_0.} \tag{6}
+$$
+Equality requires $i+j=C-3$. In particular in (5) with $d=1$ and $r>g_*+2$ one needs at least $g_*+5$ deleted contacts, even without (3).
+
+**Free Ramsey calculation.** The extra unit comes from allocating the three unused ranks *before* the merge. We claim
+$$
+ M(C)\ge M(m)+M(b)+m+15+\beta. \tag{7}
+$$
+For $m\ge3$, [110 §1](https://github.com/Drefetr/open-math-agents/blob/c49d28aa29e230de06c724853e5eb024c332f4fe/RamseyRelative/Parallel/110-prepared/README.md) gives prepared graphs of ranks $m+2,b+1$ and orders at least $M(m)+8,M(b)+4$. Indeed promotion at $m$ gives $M(m+1)\ge M(m)+4$, and promotion at $m+1$ starts afresh from the maximum there. Now use the prepared double merge. Its bonus is $\min(m+2,b+1)+2$, giving
+$$
+ M(m+b+3)\ge M(m)+M(b)+m+15+[b>m].
+$$
+If $b\ge m+3$, instead merge $m+3,b$ by the ordinary rule. The three-rank gain at $m+3$ is at least 13: use the uniform three-rank construction for $m\ge3$ recorded in [94, Bridge](https://github.com/Drefetr/open-math-agents/blob/87c8681278f2e15bf684953322c1deff75651eba/RamseyRelative/Parallel/94-synthesis/Bridge.md) and [111, Bridge §2](../111-synthesis/Bridge.md). This gives $13+(m+4)=m+17$. For the small inputs $m=1,2$ use $M(1)=1,M(2)=5$ and $\Delta_4(C)\ge18,\Delta_5(C)\ge23$ respectively from [103](https://github.com/Drefetr/open-math-agents/blob/3c293b9f7710ee01f42ce5e93659e3fe4d2c6242/RamseyRelative/Parallel/103-incidence/Pairs.md), since $b\le C-m-3$. In every case slack in $i+j\le C-3$ makes (7) strict, by strict growth of $M$ (add an isolate).
+
+**Host calculation.** The two induced hosts, with the $H$ site on the right and the $k_0$ blocked points restored, have total order $|G|-14-|P|+k_0$. Smaller-cap comparison bounds this by $M(i)+M(j)$. Substitution of (7) proves (6). Equality forces both working hosts individually to attain their order bounds. There is no assertion that they are prepared. Neither guard variation nor a blocked point is necessary to settle the old boundary.
+
+## 6. Varying guards at the next boundary
+
+Consider $|P|=m+2+\beta$ in §5. Both original working hosts are full, of orders $M(i),M(j)$ including the site on the right, and $i+j=C-3$. No point of $P$ is blocked. The following two tests strengthen the crossing-triangle condition at this boundary.
+
+### Choosing forbidden neighbours independently on the two sides
+
+Fix $z\in P$. On each side $S=L,R'$ form the graph $K_S=G[N(z)\cap S]$. Choose any union of bipartite components of $K_S$ and one shore of each chosen component to forbid. An isolated vertex may always be forbidden. There exists a top of that side (weighted on the right) avoiding the forbidden vertices and admitting $z$ in ambient safety.
+
+Indeed add a new site to the full working host, seeing all vertices of $K_S$ except the *opposite* shores of the chosen components. It misses the old $H$ site if present. Its row is triangle-free by clique exclusion. No old edge promoted by it was ambient-bare, since $z$ was a witness, and the $H$ spokes remain bare. By smaller-cap comparison the enlarged host must have an intrinsically safe selection exceeding the old budget. Without the new site every selection still projects within the budget, so the selection uses it and attains the old budget on removal. On the right interpret selection of the $H$ site by the bonus; the weighted size cannot exceed $j$. Forbidden vertices have bare spokes and are absent. All ambient bare contacts of $z$ are isolated in the link and have bare spokes as well. Every link edge either meets a forbidden vertex or has both ends copied, so no selected pair can complete a triangle with $z$. This proves the assertion.
+
+Consequently the crossing edges between $K_L,K_{R'}$ cannot all be covered by such shore choices: the two resulting tops would combine through $z$ and exceed $C-3$ with the bonus. In particular **some nonbipartite component of the full link on $L\cup R'$ must contain a crossing edge**. Otherwise choose one global colour in each crossing component and restrict it to the two sides. This test works for every $z$, independently of (5).
+
+### Forcing a specified contact with the Bare guard
+
+Now assume the split and independence in (5), and $d\ge1$. Fix $z\in P$ and choose $Y\subseteq X_R$ of size at most $d-1$. Suppose
+$$
+ I_0=X_L\cup(P\setminus\{z\})\cup(X_R\setminus Y)
+$$
+is independent. For **every** $F\subseteq W_0$ with $I_0\cup F$ independent, apply (1) with that guard. Outside $U\cup\{p\}$ the witness needs at least $r+d$ labels, and it has at most $r$ in $W_0$ and at most $1+|Y|$ elsewhere. Thus $|Y|=d-1$, all of $Y\cup\{z\}$ occur, and the $W_0$ projection is an $i=r$ top admitting $z$ and missing $F$. The case $|Y|<d-1$ is already impossible. This replaces the guard containing $z$ by one which forces $z$ into the witness.
+
+For any right shore choice as above, let $B_z$ be the vertices of $W_0\cap N(z)$ with a neighbour in the unforbidden part of $K_{R'}$. Then
+$$
+ \boxed{I_0\cup B_z\text{ cannot be independent}.} \tag{8}
+$$
+Otherwise take $F=B_z$ and combine that left projection through $z$ with the right top from the site argument. All possible crossing triangles through $z$ have been excluded. This contradicts the weighted cap. The guard witness itself has only $j-1$ points on the right including $p$, so the independent choice of a right top matters.
+
+For example at $d=1$ suppose $X-\{z\}$ is independent. Choose $Y=\varnothing$. Even with all right neighbours left unforbidden, if the crossing triangles through $z$ on $W_0,R'$ use only a single left endpoint, it must see a member of $X-\{z\}$. More generally an independent set of such endpoints anticomplete to $X-\{z\}$ suffices for comparison. This argument uses the freedom to guard vertices of $W_0$ adjacent to $z$, which was unavailable while guarding all of $P$.
+
+The remaining obstruction for this approach is a cut at the increased bound with full working hosts, unavoidable crossing edges after the shore choices, and no admissible guard in (8) covering the remaining endpoints. In particular (8) needs a suitable $I_0$ and does not assert its existence for every contact. No general small-cut theorem follows.
 
 ## Dependencies and verification
 
