@@ -1,5 +1,7 @@
 # 112 · Simultaneous conflicts at the bare crossing
 
+[Supplement](Supplement.md) rules out a joint one-point cover for the hub and one private quartet after guarding the two path interiors. It also gives a clique constraint for several private labels.
+
 **Paper result.** A deficit of $d$ in the joint conflict cover after guarding
 a common-neighbour set forces a matching of size $d$ from that set to
 tips of $wt$ seeing both arms of the site restrictions. Here $t$ ranges
