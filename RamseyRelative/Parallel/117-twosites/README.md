@@ -1,5 +1,7 @@
 # Two sites across the two supported paths
 
+The [independent return results](FreeReturns.md) resolve all one-edge examples using private tips. With only the cycle and hub available for returns, the sharp cost is one fresh exterior point when $J$ is empty and zero otherwise in these examples. Neither singleton has compulsory roots.
+
 See [the supplement](Supplement.md) for a split of the crossing tips that allows edges between $H$ and $B$ and handles shared tips $J$. It also gives a one-edge obstruction for adaptive returns with $vw$ compulsory on the first singleton.
 
 **Paper result.** Every linked host of [GuardFamily §4](../../JointRepair/GuardFamily.md), for all $t\ge21$, admits two nonadjacent sites on the unchanged $G[D]$ at cap $C-3$. Two constructions work. The first restores outside labels only, with no discards. The second keeps the first row exactly $H$ and uses exchanges in $D$. Neither uses the fifteen-site repair. With first row $H$, even adaptive restoration from the cycle and hub alone has a joint obstruction for nonadjacent sites without exchanges.
