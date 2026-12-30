@@ -1,6 +1,7 @@
 """Local checks for PrivateRectangles.md, with assertions enabled."""
 from itertools import product
 from cut_rewiring import edge, powers, matching, safe, rank
+from hole_projections import check_wiring
 
 
 def rect(f, x, y):
@@ -47,6 +48,7 @@ def check_holes():
     v = a | b
     grid = set(product(a, b))
     tests = positive = sharp = 0
+    slacks = {}
     for inside in powers([edge(0, 1), edge(2, 3), edge(3, 4), edge(2, 4)]):
         def clashes(e, f):
             i, j = e
@@ -77,6 +79,27 @@ def check_holes():
                     single = {i for i in hit if sum(i in z for z in f) == 1
                               and any(i in z for z in old & f)}
                     positive += bool(single)
+                    report, = check_wiring(a, b, g, f, cap, [(u, w)])
+                    s = len(hit)-j
+                    slacks[s] = slacks.get(s, 0)+1
+                    assert report.slack == s and report.endpoints == hit
+                    assert report.violation is None
+                    free = hit-report.singletons
+                    assert single <= free
+                    for subset in powers(hit):
+                        direct = ((u | w)-hit) | subset
+                        assert (direct in safe(v, g)) == (not any(
+                            p <= subset for p in report.sources))
+                    if s == 0:
+                        assert not free
+                    if s == 1:
+                        assert len(free) <= 3
+                        assert all(p in report.sources and p in g
+                                   for p in powers(free) if len(p) == 2)
+                    for shore in (u, w):
+                        # M(0), M(1), M(2), M(3); the local host has five vertices.
+                        if s < 4:
+                            assert len(shore & free) <= (0, 2, 5, 8)[s]
                     for keep in powers(single):
                         if any(e <= keep for e in g):
                             continue
@@ -85,7 +108,8 @@ def check_holes():
                         assert len(hit) >= j+len(keep)
                         sharp += bool(keep) and len(hit) == j+len(keep)
     print(tests, "positive holes,", positive, "with old singletons,", sharp, "tight charges")
-    assert sharp
+    print("projected holes by slack", slacks)
+    assert sharp and 0 in slacks and 1 in slacks
 
 
 if __name__ == "__main__":

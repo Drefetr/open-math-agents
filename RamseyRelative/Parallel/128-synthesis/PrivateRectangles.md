@@ -109,6 +109,25 @@ $$
 $$
 Each assigned contact can count in at most one category. Equation (9) holds for every hole and every such subfamily with one common assignment. It charges distinct inside endpoints, whereas (3) charges distinct exterior neighbours. If one does not know $\alpha(G[L])$, each of the two shores of $L$ is triangle-free, so a shore of size above $M(t)$ suffices to charge at least $t+1$.
 
+### Regression filter using original forbidden cliques
+
+Fix the original graph, the cut and **one** legal wiring $F$ for all holes. For each blocked hole write $W=U_0\cup V_0$, choose $Z$ as above and set $s=|Z|-j$. Use the original bare edges and triangles contained in $W$, with bare status computed in all of $G$. Both shore selections are intrinsically safe, so every such conflict crosses. Every crossing cell in the hole is blocked at one of its endpoints. Thus each conflict $f$ has a nonempty projection $f\cap Z$.
+
+Keep all sources for each projected set in the hypergraph $\mathcal P$ on $Z$. Let $H$ be the points occurring as singleton projections. For $I\subseteq Z$ the following conditions are equivalent.
+
+* $I$ contains no member of $\mathcal P$.
+* $(W-Z)\cup I$ is safe in the original graph.
+
+Indeed $f$ is contained in this union exactly when $f\cap Z\subseteq I$. Since $|W-Z|=C-s$, the original cap requires $\alpha(\mathcal P)\le s$. This is exact for selections containing all of $W-Z$. It does not certify the cap on arbitrary selections. A negative slack already gives an excess in $W-Z$. Otherwise a violation gives $s+1$ points in $Z-H$ extending $W-Z$ to an actual safe $(C+1)$-set.
+
+* At $s=0$ one needs $H=Z$. Every endpoint needs a specific original conflict meeting $Z$ there alone, even for new or multiple blockers.
+* At $s=1$ every pair of $Z-H$ must itself be a projection. Adjacency alone is insufficient. Each projected pair is an original edge, so $Z-H$ is a clique of size at most three.
+* For general nonnegative $s$, an independent set in $G[Z-H]$ avoids all projections. Each shore of $Z-H$ is triangle-free, so each has at most $M(s)$ points. The earlier set $L$ is contained in $Z-H$ by the singleton old-blocker argument, recovering (8).
+
+Using all active blockers for a hole suffices for this filter. A covering subfamily can only shrink $Z$, so any violating selection containing its larger fixed complement also contains the original fixed complement. Keep the same original witnesses and wiring when moving to another hole. Rejection identifies a failed original-cap assumption for the supplied data, not a repair of that wiring.
+
+The [projection checker](hole_projections.py) accepts a list of holes on one wiring, records their source cliques and returns a violating selection when present. Its controls include two different holes on one wiring, loss of bare status through an outside tip, a triangle witnessing a multiple-blocker endpoint, and adjacent vertices with and without a projected pair. These are conditional tests, including deliberate cap failures. The [private-rectangle regression](private_rectangles.py) also compares the equivalence above for every endpoint subset on the existing 261 positive holes, with 12 at slack zero, 201 at one and 48 at two.
+
 ## 5. Can the prices coexist at Ramsey order?
 
 Yes if one retains the order and shore ranks but drops the **original global cap**. For every $C\ge13$ take $A$ a triangle-free extremizer of order $M(C-1)$ and independence number $C-1$. Take $B$ a maximum matching plus a possible isolate on $\Delta_1(C)+1$ vertices. Both shore ranks are below $C$ by the [inherited jump bounds](CrossingErasures.md#6-rigidity-at-partition-gap-one), $4\le\Delta_1(C)\le C+1$. Connect one endpoint of a matched edge of $B$ to both ends of one edge of $A$. This is a marked cut in a $K_4$-free graph of exactly the target order.
