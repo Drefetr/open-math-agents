@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [crossing erasures and simultaneous pivot obstruction](CrossingErasures.md).** One fixed family of erasure witnesses forces exchange paths and joint cut prices across openings. Sections 6–7 constrain rank-one gaps and the components of a common surviving selection. See [finite checks](crossing_erasures.py).
+**Start with [interference across components at arbitrary deficit](ComponentInterference.md).** One graph of conflicts gives matching bounds for every component cut and simultaneous contact prices for both endpoint choices of each erasure. See [finite checks](component_interference.py).
+
+[Crossing erasures and simultaneous pivot obstruction](CrossingErasures.md) supplies the witnesses. One fixed family of erasure witnesses forces exchange paths and joint cut prices across openings. Sections 6–7 constrain rank-one gaps and the components of a common surviving selection. See [finite checks](crossing_erasures.py).
 
 [Pooled returns at the full refinement price](PooledReturns.md) gives the preceding pool test. A common pool can pay for missing colours even when every pair in the pool resists repair and every permanent grouping fails. Section 2 gives a constructive search bound and the stronger simultaneous obstruction required of a global zero-label state. See [finite checks](pooled_returns.py).
 
