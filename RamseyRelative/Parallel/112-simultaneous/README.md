@@ -1,5 +1,7 @@
 # 112 · Simultaneous conflicts at the bare crossing
 
+[Parity](Parity.md) gives a common-cover criterion beyond single-centre erasure and forces ten excess triangle incidences in a surviving private obstruction.
+
 [Upper](Upper.md) gives an unbounded local obstruction to the common one-point cover on the original exterior and a sufficient condition after erasing marked spokes. The global first-failure implication remains open.
 
 [Supplement](Supplement.md) rules out a joint one-point cover for the hub and one private quartet after guarding the two path interiors. It also gives a clique constraint for several private labels.
