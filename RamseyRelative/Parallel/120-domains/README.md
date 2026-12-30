@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Beyond the four tips.** [Following the additional dispute](OffTips.md) gives a smaller-domain rank bound and a second directed step on exchanged maximum sets. Under the one-contact condition the new pair cannot be pinned by the reused witness.
+
 **Witness reuse.** The [third supplement](Reuse.md) combines minimal private constraints with exchanges of live selections. Section 5 excludes direct reuse under explicit cap tests and forces an additional disputed pair off the four tips in the foreign-arm case.
 
 **Private terminals.** The [second supplement](PrivateEnds.md) forces disagreement walks to reach private witnesses in both wings. It excludes simultaneous blocking under explicit link or degree conditions, including the incidence bounds 8, 14, 16 and 19.
