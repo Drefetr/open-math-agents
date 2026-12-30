@@ -27,7 +27,13 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'Erdos151.SixCycle.fewer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.SixCycle.output_enum' depends on axioms: [propext, Quot.sound]
 'Erdos151.SixCycle.recover_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying Cycle with --fresh
+'Erdos151.Mixed.tri' depends on axioms: [propext]
+'Erdos151.Mixed.Valid.bhp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Mixed.Tests.legal' depends on axioms: [propext]
+'Erdos151.Mixed.Tests.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Mixed.fewer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Mixed.recover_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Twenty with --fresh
 Pentagon links checked 91 surviving (order, size) {(7, 9)}
 Support degree tests exclude fewer than 54 marks
 degree 7 max U 1594/3 link adjustment -15 adjusted 1549/3
@@ -50,3 +56,28 @@ pair (0, 1) labels 31 marks 90 to 6 patterns 16 selections 15876
 pair (2, 3) labels 31 marks 90 to 6 patterns 16 selections 15876
 pair (4, 5) labels 31 marks 90 to 6 patterns 16 selections 15876
 Three simultaneous orientations checked 47628
+guard edges 34 independent sets 366 hit masks 32
+0 6 5 5 4
+1 4 4 4 3
+2 4 4 4 4
+3 3 3 3 2
+4 6 5 5 4
+5 4 4 3 3
+6 4 4 4 4
+7 3 3 3 1
+opposite edges 33 independent sets 384 hit masks 32
+0 5 5 5 4
+1 5 4 4 3
+2 4 4 4 4
+3 3 3 3 2
+4 4 3 4 3
+5 3 3 3 2
+6 4 3 4 3
+7 3 3 3 2
+split example order 34 masks 32 selections 105084 marks 97 to 12
+bare example 3 order 39 input 20 outputs 21 21 21 20
+bare example 3 order 40 input 20 outputs 21 21 21 20
+bare example 4 order 41 input 21 outputs 22 22 22 21
+bare example 4 order 42 input 21 outputs 22 22 22 21
+bare example 7 order 47 input 24 outputs 25 25 25 24
+bare example 7 order 48 input 24 outputs 25 25 25 24
