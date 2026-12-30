@@ -1,5 +1,7 @@
 # 112 · Simultaneous conflicts at the bare crossing
 
+[Upper](Upper.md) gives an unbounded local obstruction to the common one-point cover on the original exterior and a sufficient condition after erasing marked spokes. The global first-failure implication remains open.
+
 [Supplement](Supplement.md) rules out a joint one-point cover for the hub and one private quartet after guarding the two path interiors. It also gives a clique constraint for several private labels.
 
 **Paper result.** A deficit of $d$ in the joint conflict cover after guarding
