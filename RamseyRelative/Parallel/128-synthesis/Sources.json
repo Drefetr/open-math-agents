@@ -1,0 +1,1300 @@
+{
+  "repo": "Drefetr/open-math-agents",
+  "base": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+  "tree": "c38886ba1f09be7e3548ca10433c69ad3e33b164",
+  "branches": [
+    {
+      "ref": "research/rr-112-simultaneous",
+      "sha": "b2c72d3df1c931d2f244989a1c2ab6287d7f9096",
+      "commits": 5,
+      "history": [
+        {
+          "sha": "39e39861b011fc3cc458103b5006a06439f9e95b",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 9b7cd025c53028666bd1f159fee0b3c45f2f6252 A\tRamseyRelative/Parallel/112-simultaneous/README.md"
+          ]
+        },
+        {
+          "sha": "050ba106e3b53aad53f047fdf99e3a0bf0888b61",
+          "parent": "39e39861b011fc3cc458103b5006a06439f9e95b",
+          "changes": [
+            ":100644 100644 9b7cd025c53028666bd1f159fee0b3c45f2f6252 b3791c9b72d2d9b9f90e77c5a50f6ee141e16fa7 M\tRamseyRelative/Parallel/112-simultaneous/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 12a800d8a6d7cefc4db31516e929510265340aa1 A\tRamseyRelative/Parallel/112-simultaneous/Supplement.md"
+          ]
+        },
+        {
+          "sha": "b299344072688d5d65840c591b424e2f28893ed4",
+          "parent": "050ba106e3b53aad53f047fdf99e3a0bf0888b61",
+          "changes": [
+            ":100644 100644 b3791c9b72d2d9b9f90e77c5a50f6ee141e16fa7 c7d8d4f4add9ef4d32ed6e1d2c0d295a4b721d07 M\tRamseyRelative/Parallel/112-simultaneous/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 e2a64e93c49c154af04274a1320c7aac49273eb1 A\tRamseyRelative/Parallel/112-simultaneous/Upper.md",
+            ":000000 100644 0000000000000000000000000000000000000000 2a585e967d7453caec592b0f2ba8ccca9095c5ad A\tRamseyRelative/Parallel/112-simultaneous/shared.py"
+          ]
+        },
+        {
+          "sha": "6acc920b0d3015e6e63fbca264b8d7fd6e9d3c87",
+          "parent": "b299344072688d5d65840c591b424e2f28893ed4",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 a02a0cf703322c8070f9092b019807b4c4b66673 A\tRamseyRelative/Parallel/112-simultaneous/Parity.md",
+            ":100644 100644 c7d8d4f4add9ef4d32ed6e1d2c0d295a4b721d07 68bd10896bc5a647f9386a0bdf679efa0536d4e3 M\tRamseyRelative/Parallel/112-simultaneous/README.md"
+          ]
+        },
+        {
+          "sha": "b2c72d3df1c931d2f244989a1c2ab6287d7f9096",
+          "parent": "6acc920b0d3015e6e63fbca264b8d7fd6e9d3c87",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 d30e9453d37d95fe7581c75d2e4308db84830bd0 A\tRamseyRelative/Parallel/112-simultaneous/Density.md",
+            ":100644 100644 68bd10896bc5a647f9386a0bdf679efa0536d4e3 643bf41cdb0d126603eade9cb834f463c95eabde M\tRamseyRelative/Parallel/112-simultaneous/README.md"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/112-simultaneous/Density.md": [
+          "100644",
+          "d30e9453d37d95fe7581c75d2e4308db84830bd0"
+        ],
+        "RamseyRelative/Parallel/112-simultaneous/Parity.md": [
+          "100644",
+          "a02a0cf703322c8070f9092b019807b4c4b66673"
+        ],
+        "RamseyRelative/Parallel/112-simultaneous/README.md": [
+          "100644",
+          "643bf41cdb0d126603eade9cb834f463c95eabde"
+        ],
+        "RamseyRelative/Parallel/112-simultaneous/Supplement.md": [
+          "100644",
+          "12a800d8a6d7cefc4db31516e929510265340aa1"
+        ],
+        "RamseyRelative/Parallel/112-simultaneous/Upper.md": [
+          "100644",
+          "e2a64e93c49c154af04274a1320c7aac49273eb1"
+        ],
+        "RamseyRelative/Parallel/112-simultaneous/shared.py": [
+          "100644",
+          "2a585e967d7453caec592b0f2ba8ccca9095c5ad"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-113-adaptive",
+      "sha": "467063c892f3acf66ac277586b50b929f11423d0",
+      "commits": 7,
+      "history": [
+        {
+          "sha": "74c45ed2240bdcd5c7eef7fd6f0106ea9cb529c1",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 7b1123d1518e51ce462137e19f34aae64ecaf425 A\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 0073c383f03bc1eecd2db4025e148e7beb2a20b2 A\tRamseyRelative/Parallel/113-adaptive/adaptive.py"
+          ]
+        },
+        {
+          "sha": "266ae3adfc1b632ab76d718e74edf457c5284018",
+          "parent": "74c45ed2240bdcd5c7eef7fd6f0106ea9cb529c1",
+          "changes": [
+            ":100644 100644 7b1123d1518e51ce462137e19f34aae64ecaf425 e1398359898816113323c188c6d46b466087ba57 M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":100644 100644 0073c383f03bc1eecd2db4025e148e7beb2a20b2 7d11c94263f4deb5a8517892819264bbdcac6c6b M\tRamseyRelative/Parallel/113-adaptive/adaptive.py",
+            ":000000 100644 0000000000000000000000000000000000000000 c1e3a075ab4a6b0efaeb224b8ff73075241e8f09 A\tRamseyRelative/Parallel/113-adaptive/tight.py"
+          ]
+        },
+        {
+          "sha": "bda3f10b0ee7bf09b7dc63d39d4ac5a7d7a39111",
+          "parent": "266ae3adfc1b632ab76d718e74edf457c5284018",
+          "changes": [
+            ":100644 100644 e1398359898816113323c188c6d46b466087ba57 25544b6ca49a11656f69b12d58a3905d9e14d146 M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":100644 100644 7d11c94263f4deb5a8517892819264bbdcac6c6b 219fc7e80215203fa48f33321c3c3a42fc22ebcd M\tRamseyRelative/Parallel/113-adaptive/adaptive.py",
+            ":000000 100644 0000000000000000000000000000000000000000 24ae04e5a07c116df9230fe04202c47c62c82991 A\tRamseyRelative/Parallel/113-adaptive/combined.py"
+          ]
+        },
+        {
+          "sha": "2dc2437309e7c87ad174365ebdb29e8cdfd49b2a",
+          "parent": "bda3f10b0ee7bf09b7dc63d39d4ac5a7d7a39111",
+          "changes": [
+            ":100644 100644 25544b6ca49a11656f69b12d58a3905d9e14d146 68b59e36906cffdb6ab802c27eeefbe8d7198363 M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 1efd43d40513b10e5c4e9196043a040a5a2cb0bd A\tRamseyRelative/Parallel/113-adaptive/three.py"
+          ]
+        },
+        {
+          "sha": "b4dde3d40afa3a33a8ed7a64a4034b5c2f942c8f",
+          "parent": "2dc2437309e7c87ad174365ebdb29e8cdfd49b2a",
+          "changes": [
+            ":100644 100644 68b59e36906cffdb6ab802c27eeefbe8d7198363 27453048edd4d7419348421f8c8f468d74a2ec1c M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 1f90a1b19b2e301ef65ecc5aed4da3ff9d7685c0 A\tRamseyRelative/Parallel/113-adaptive/four.py",
+            ":100644 100644 1efd43d40513b10e5c4e9196043a040a5a2cb0bd d43c523ca73c10799504f12e20df543a84392960 M\tRamseyRelative/Parallel/113-adaptive/three.py",
+            ":000000 100644 0000000000000000000000000000000000000000 392219a7698294bed8e51b1633f92707598151a1 A\tRamseyRelative/Parallel/113-adaptive/threshold.py"
+          ]
+        },
+        {
+          "sha": "bc0e5e30caac267417b349d71a1b972bb16ca39e",
+          "parent": "b4dde3d40afa3a33a8ed7a64a4034b5c2f942c8f",
+          "changes": [
+            ":100644 100644 27453048edd4d7419348421f8c8f468d74a2ec1c 904b400c8c0543ef4679bbaced478617a9465d27 M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 fb49a334da802146ee31dae1a2bf2a4caaf3176c A\tRamseyRelative/Parallel/113-adaptive/five.py",
+            ":100644 100644 392219a7698294bed8e51b1633f92707598151a1 569ef7c7a2add6ad6ca457dd5997b2e59c726123 M\tRamseyRelative/Parallel/113-adaptive/threshold.py"
+          ]
+        },
+        {
+          "sha": "467063c892f3acf66ac277586b50b929f11423d0",
+          "parent": "bc0e5e30caac267417b349d71a1b972bb16ca39e",
+          "changes": [
+            ":100644 100644 904b400c8c0543ef4679bbaced478617a9465d27 befb54c38f0b23511510adab8ab495bfd3ea7b16 M\tRamseyRelative/Parallel/113-adaptive/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 7e656bdb0de39469cb29d04d04aea5e9c9059d46 A\tRamseyRelative/Parallel/113-adaptive/six.py",
+            ":100644 100644 569ef7c7a2add6ad6ca457dd5997b2e59c726123 cba27b4d13bd3f04be17e3a719aea7af8d85899d M\tRamseyRelative/Parallel/113-adaptive/threshold.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/113-adaptive/README.md": [
+          "100644",
+          "befb54c38f0b23511510adab8ab495bfd3ea7b16"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/adaptive.py": [
+          "100644",
+          "219fc7e80215203fa48f33321c3c3a42fc22ebcd"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/combined.py": [
+          "100644",
+          "24ae04e5a07c116df9230fe04202c47c62c82991"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/five.py": [
+          "100644",
+          "fb49a334da802146ee31dae1a2bf2a4caaf3176c"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/four.py": [
+          "100644",
+          "1f90a1b19b2e301ef65ecc5aed4da3ff9d7685c0"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/six.py": [
+          "100644",
+          "7e656bdb0de39469cb29d04d04aea5e9c9059d46"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/three.py": [
+          "100644",
+          "d43c523ca73c10799504f12e20df543a84392960"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/threshold.py": [
+          "100644",
+          "cba27b4d13bd3f04be17e3a719aea7af8d85899d"
+        ],
+        "RamseyRelative/Parallel/113-adaptive/tight.py": [
+          "100644",
+          "c1e3a075ab4a6b0efaeb224b8ff73075241e8f09"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-114-tips",
+      "sha": "1dfa7b0b28cb4202074d9f168d3389a16beadb5d",
+      "commits": 6,
+      "history": [
+        {
+          "sha": "0dd9ba41a6c824e5c5b02db73ebb397345646ca3",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 4a6955a064b44026d314481809b99b2e2000fa0d A\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 ace87081dc585bac9432bfb77469a9fdddb8b067 A\tRamseyRelative/Parallel/114-tips/tips.py"
+          ]
+        },
+        {
+          "sha": "4a7817aa79af9e0a2fad5702f5b18af94912a669",
+          "parent": "0dd9ba41a6c824e5c5b02db73ebb397345646ca3",
+          "changes": [
+            ":100644 100644 4a6955a064b44026d314481809b99b2e2000fa0d 73b738d8e3911d0438859183e2daded09c119c4d M\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 092e67b890ed3c6870727b6b8c280377641a55b7 A\tRamseyRelative/Parallel/114-tips/survive.py"
+          ]
+        },
+        {
+          "sha": "17bd4dc1e16c96e64eba0fac0515e5ae97186736",
+          "parent": "4a7817aa79af9e0a2fad5702f5b18af94912a669",
+          "changes": [
+            ":100644 100644 73b738d8e3911d0438859183e2daded09c119c4d 4620e3139a0efa98490855f05ccddac6902de656 M\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 fe22b103e9ce5b9fb0a757e5880c06868a0ae5e7 A\tRamseyRelative/Parallel/114-tips/protected.py"
+          ]
+        },
+        {
+          "sha": "99b1f13a17d03a68803a5f7e526e83e2e332a2a7",
+          "parent": "17bd4dc1e16c96e64eba0fac0515e5ae97186736",
+          "changes": [
+            ":100644 100644 4620e3139a0efa98490855f05ccddac6902de656 102b2c1a1564aeb2172edbab6e693d091d340de5 M\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 3b7e2d0eacb5a40b1e74d82d6322d8ed390a6f76 A\tRamseyRelative/Parallel/114-tips/matching.py"
+          ]
+        },
+        {
+          "sha": "c62f64a9a73befeec9fb685aca3c60f3bc97fe06",
+          "parent": "99b1f13a17d03a68803a5f7e526e83e2e332a2a7",
+          "changes": [
+            ":100644 100644 102b2c1a1564aeb2172edbab6e693d091d340de5 b6687853f65a595e2ad73338b867531a8bfb76cb M\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 e96603e21305d30b834ecc1b56ba14f0a5fdfed2 A\tRamseyRelative/Parallel/114-tips/rigid.py"
+          ]
+        },
+        {
+          "sha": "1dfa7b0b28cb4202074d9f168d3389a16beadb5d",
+          "parent": "c62f64a9a73befeec9fb685aca3c60f3bc97fe06",
+          "changes": [
+            ":100644 100644 b6687853f65a595e2ad73338b867531a8bfb76cb 5bb726f5772269ebe4f4a0ba28fd1015c373a827 M\tRamseyRelative/Parallel/114-tips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 6ecfe2a2a346dbb0b4207f0b09a5285b1dc495dd A\tRamseyRelative/Parallel/114-tips/saturation.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/114-tips/README.md": [
+          "100644",
+          "5bb726f5772269ebe4f4a0ba28fd1015c373a827"
+        ],
+        "RamseyRelative/Parallel/114-tips/matching.py": [
+          "100644",
+          "3b7e2d0eacb5a40b1e74d82d6322d8ed390a6f76"
+        ],
+        "RamseyRelative/Parallel/114-tips/protected.py": [
+          "100644",
+          "fe22b103e9ce5b9fb0a757e5880c06868a0ae5e7"
+        ],
+        "RamseyRelative/Parallel/114-tips/rigid.py": [
+          "100644",
+          "e96603e21305d30b834ecc1b56ba14f0a5fdfed2"
+        ],
+        "RamseyRelative/Parallel/114-tips/saturation.py": [
+          "100644",
+          "6ecfe2a2a346dbb0b4207f0b09a5285b1dc495dd"
+        ],
+        "RamseyRelative/Parallel/114-tips/survive.py": [
+          "100644",
+          "092e67b890ed3c6870727b6b8c280377641a55b7"
+        ],
+        "RamseyRelative/Parallel/114-tips/tips.py": [
+          "100644",
+          "ace87081dc585bac9432bfb77469a9fdddb8b067"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-115-hub",
+      "sha": "d45105e2145588a688de0a3e9a21c902eaa51a72",
+      "commits": 3,
+      "history": [
+        {
+          "sha": "b61582ecc9c7d4b76aabd25abbf17bad043bc1ad",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 56d65c5e869dfa0f9a5160fee9bf33354b0c34ed A\tRamseyRelative/Parallel/115-hub/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 3229a10ee7d95a2d9a1bf446edf3883b9ada7555 A\tRamseyRelative/Parallel/115-hub/hub.py"
+          ]
+        },
+        {
+          "sha": "ef04376803fb018e921f2e23ed643fd1c7e97f8c",
+          "parent": "b61582ecc9c7d4b76aabd25abbf17bad043bc1ad",
+          "changes": [
+            ":100644 100644 56d65c5e869dfa0f9a5160fee9bf33354b0c34ed 9cac993669808a9b5ae528e53b552a65578b711f M\tRamseyRelative/Parallel/115-hub/README.md",
+            ":100644 100644 3229a10ee7d95a2d9a1bf446edf3883b9ada7555 f29b2e83690eae762d5de6a0da6baf9f3e7d7dee M\tRamseyRelative/Parallel/115-hub/hub.py"
+          ]
+        },
+        {
+          "sha": "d45105e2145588a688de0a3e9a21c902eaa51a72",
+          "parent": "ef04376803fb018e921f2e23ed643fd1c7e97f8c",
+          "changes": [
+            ":100644 100644 9cac993669808a9b5ae528e53b552a65578b711f e1abb5bbd6d81adf83e59a548e0914538406f85f M\tRamseyRelative/Parallel/115-hub/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 07b937b577d3da77af460de6c131023579b9ac9b A\tRamseyRelative/Parallel/115-hub/fourth.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/115-hub/README.md": [
+          "100644",
+          "e1abb5bbd6d81adf83e59a548e0914538406f85f"
+        ],
+        "RamseyRelative/Parallel/115-hub/fourth.py": [
+          "100644",
+          "07b937b577d3da77af460de6c131023579b9ac9b"
+        ],
+        "RamseyRelative/Parallel/115-hub/hub.py": [
+          "100644",
+          "f29b2e83690eae762d5de6a0da6baf9f3e7d7dee"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-116-witness",
+      "sha": "a327bdd1c930959878decbbf00fce0323a6f2400",
+      "commits": 5,
+      "history": [
+        {
+          "sha": "b167107a2159fbad7c3100872021a75cc0d513c0",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 966c6de579610c949bcfb2bc76c6d858fe76a168 A\tRamseyRelative/Parallel/116-witness/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 35c428f04e10d4c49e6d40cd8b7f027eb8d2260d A\tRamseyRelative/Parallel/116-witness/check116.py"
+          ]
+        },
+        {
+          "sha": "b8b420311eee5b9bdda0c18727a23a816e65c41c",
+          "parent": "b167107a2159fbad7c3100872021a75cc0d513c0",
+          "changes": [
+            ":100644 100644 966c6de579610c949bcfb2bc76c6d858fe76a168 a6c83c6cc79de6555a242f8312e42a1f135bb36a M\tRamseyRelative/Parallel/116-witness/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 67f06387ee71cc7788f4a9e64740c2fd64a38799 A\tRamseyRelative/Parallel/116-witness/locked.py"
+          ]
+        },
+        {
+          "sha": "f3a32aac63d998f52e3232b8e81aa2d1bb0537d7",
+          "parent": "b8b420311eee5b9bdda0c18727a23a816e65c41c",
+          "changes": [
+            ":100644 100644 a6c83c6cc79de6555a242f8312e42a1f135bb36a 258dc51988142f8f71e84c76e6f8070b3e52ebb9 M\tRamseyRelative/Parallel/116-witness/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 4a31628dd5a6ad147da5bbfbf5a73e81977754c5 A\tRamseyRelative/Parallel/116-witness/boundary.py"
+          ]
+        },
+        {
+          "sha": "b0271b67b5713329a8e6ec80bc4b5c2fbdf8471a",
+          "parent": "f3a32aac63d998f52e3232b8e81aa2d1bb0537d7",
+          "changes": [
+            ":100644 100644 258dc51988142f8f71e84c76e6f8070b3e52ebb9 8074a221d743870a1bffe7c9d3a8bc5efff45aef M\tRamseyRelative/Parallel/116-witness/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 6d8162fe03934293a47f0c705ca2927203c783ca A\tRamseyRelative/Parallel/116-witness/overlap.py"
+          ]
+        },
+        {
+          "sha": "a327bdd1c930959878decbbf00fce0323a6f2400",
+          "parent": "b0271b67b5713329a8e6ec80bc4b5c2fbdf8471a",
+          "changes": [
+            ":100644 100644 8074a221d743870a1bffe7c9d3a8bc5efff45aef 239b40e6238e808486ac0b2355e4a3de9bf8f807 M\tRamseyRelative/Parallel/116-witness/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 c5eef5d21300269550e2f7cfaf02ce4742b256f6 A\tRamseyRelative/Parallel/116-witness/three.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/116-witness/README.md": [
+          "100644",
+          "239b40e6238e808486ac0b2355e4a3de9bf8f807"
+        ],
+        "RamseyRelative/Parallel/116-witness/boundary.py": [
+          "100644",
+          "4a31628dd5a6ad147da5bbfbf5a73e81977754c5"
+        ],
+        "RamseyRelative/Parallel/116-witness/check116.py": [
+          "100644",
+          "35c428f04e10d4c49e6d40cd8b7f027eb8d2260d"
+        ],
+        "RamseyRelative/Parallel/116-witness/locked.py": [
+          "100644",
+          "67f06387ee71cc7788f4a9e64740c2fd64a38799"
+        ],
+        "RamseyRelative/Parallel/116-witness/overlap.py": [
+          "100644",
+          "6d8162fe03934293a47f0c705ca2927203c783ca"
+        ],
+        "RamseyRelative/Parallel/116-witness/three.py": [
+          "100644",
+          "c5eef5d21300269550e2f7cfaf02ce4742b256f6"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-117-twosites",
+      "sha": "6cf6ed24754fd18413d2807425a6faf640d3057d",
+      "commits": 3,
+      "history": [
+        {
+          "sha": "d95cbb9fbe41c52c975420b106d74bef9c0b1e55",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 7dc31187a15ab1512d13637708cba5ecb939e1b1 A\tRamseyRelative/Parallel/117-twosites/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 f4c6806291ac87c3fa62219721570b98cc7a8a1b A\tRamseyRelative/Parallel/117-twosites/verify.py"
+          ]
+        },
+        {
+          "sha": "92212e8d8556afe587e66896bd7b63a842cdaacb",
+          "parent": "d95cbb9fbe41c52c975420b106d74bef9c0b1e55",
+          "changes": [
+            ":100644 100644 7dc31187a15ab1512d13637708cba5ecb939e1b1 43b13f5b115c03244705b3d8c997d4101259a532 M\tRamseyRelative/Parallel/117-twosites/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 ed99e80b1b54a51de9e9c550eff9a5bb6d7f1ef5 A\tRamseyRelative/Parallel/117-twosites/Supplement.md",
+            ":000000 100644 0000000000000000000000000000000000000000 0feca6be48595a46cb3de71c9b829a0143ef8550 A\tRamseyRelative/Parallel/117-twosites/supplement.py"
+          ]
+        },
+        {
+          "sha": "6cf6ed24754fd18413d2807425a6faf640d3057d",
+          "parent": "92212e8d8556afe587e66896bd7b63a842cdaacb",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 942dd6bbcd9703866c91d56aad556d6cca3c5a5b A\tRamseyRelative/Parallel/117-twosites/FreeReturns.md",
+            ":100644 100644 43b13f5b115c03244705b3d8c997d4101259a532 37edc5f796c21773cb4b2e6fa3364937d44d0623 M\tRamseyRelative/Parallel/117-twosites/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 94e4f4e0bdc89d0cc1d54bdb170da64269fad863 A\tRamseyRelative/Parallel/117-twosites/free_returns.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/117-twosites/FreeReturns.md": [
+          "100644",
+          "942dd6bbcd9703866c91d56aad556d6cca3c5a5b"
+        ],
+        "RamseyRelative/Parallel/117-twosites/README.md": [
+          "100644",
+          "37edc5f796c21773cb4b2e6fa3364937d44d0623"
+        ],
+        "RamseyRelative/Parallel/117-twosites/Supplement.md": [
+          "100644",
+          "ed99e80b1b54a51de9e9c550eff9a5bb6d7f1ef5"
+        ],
+        "RamseyRelative/Parallel/117-twosites/free_returns.py": [
+          "100644",
+          "94e4f4e0bdc89d0cc1d54bdb170da64269fad863"
+        ],
+        "RamseyRelative/Parallel/117-twosites/supplement.py": [
+          "100644",
+          "0feca6be48595a46cb3de71c9b829a0143ef8550"
+        ],
+        "RamseyRelative/Parallel/117-twosites/verify.py": [
+          "100644",
+          "f4c6806291ac87c3fa62219721570b98cc7a8a1b"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-118-shared",
+      "sha": "398567788f2391067af8a7c22d98a689894de7cf",
+      "commits": 2,
+      "history": [
+        {
+          "sha": "9ab91b5184b5ac990b3955596835a70e655908e1",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 0daac173f277745152fdec9a405c2908daaee527 A\tRamseyRelative/Parallel/118-shared/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 8f4426fb0d40a964166101224bb4807fca244dad A\tRamseyRelative/Parallel/118-shared/shared.py"
+          ]
+        },
+        {
+          "sha": "398567788f2391067af8a7c22d98a689894de7cf",
+          "parent": "9ab91b5184b5ac990b3955596835a70e655908e1",
+          "changes": [
+            ":100644 100644 0daac173f277745152fdec9a405c2908daaee527 02079c044685379573462762b14ba858cb42fe44 M\tRamseyRelative/Parallel/118-shared/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 b297c8fa1f94eff942715e7f566f22998a893c3b A\tRamseyRelative/Parallel/118-shared/singleton.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/118-shared/README.md": [
+          "100644",
+          "02079c044685379573462762b14ba858cb42fe44"
+        ],
+        "RamseyRelative/Parallel/118-shared/shared.py": [
+          "100644",
+          "8f4426fb0d40a964166101224bb4807fca244dad"
+        ],
+        "RamseyRelative/Parallel/118-shared/singleton.py": [
+          "100644",
+          "b297c8fa1f94eff942715e7f566f22998a893c3b"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-119-rank",
+      "sha": "9ea62883ec3794ce1c3abb742f7ee81d98cebb95",
+      "commits": 8,
+      "history": [
+        {
+          "sha": "b34c935f009c01f00c592cdc86690363e3f7a0ef",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 207c951b4336e14d733566d18513ae38a4bb33cc A\tRamseyRelative/Parallel/119-rank/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 1b834199a4f26e11457095abea138aecbc094b23 A\tRamseyRelative/Parallel/119-rank/control.py"
+          ]
+        },
+        {
+          "sha": "7e9188d614da1e32a4403aea11de9375fdcde9b6",
+          "parent": "b34c935f009c01f00c592cdc86690363e3f7a0ef",
+          "changes": [
+            ":100644 100644 207c951b4336e14d733566d18513ae38a4bb33cc a38ebbab7f12c1a9ad0e48c58cf74808fa95bdc9 M\tRamseyRelative/Parallel/119-rank/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 fc20b0b30375b12f2493fa342b7ff5a34d11b1a3 A\tRamseyRelative/Parallel/119-rank/Tight.md"
+          ]
+        },
+        {
+          "sha": "f39bd608853469ab974214042a140dd491414ff4",
+          "parent": "7e9188d614da1e32a4403aea11de9375fdcde9b6",
+          "changes": [
+            ":100644 100644 fc20b0b30375b12f2493fa342b7ff5a34d11b1a3 53a2533a92db2e8a13fb9a3b8c8a55b2424323c5 M\tRamseyRelative/Parallel/119-rank/Tight.md"
+          ]
+        },
+        {
+          "sha": "4b42b1bdc4b51aff9f3ff1cb8e427ff5c864ce1c",
+          "parent": "f39bd608853469ab974214042a140dd491414ff4",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 7c4474d034bc6e2e0741055388ea0d0bcba4b5f8 A\tRamseyRelative/Parallel/119-rank/Conversion.md",
+            ":100644 100644 a38ebbab7f12c1a9ad0e48c58cf74808fa95bdc9 aefe7c44d907470b78a23d6284d1379a32fef596 M\tRamseyRelative/Parallel/119-rank/README.md"
+          ]
+        },
+        {
+          "sha": "a5b32ea600109b87f4fb7177df2c888707bc987b",
+          "parent": "4b42b1bdc4b51aff9f3ff1cb8e427ff5c864ce1c",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 684e827dc508b98cdea63e4d7221801c4b3a714d A\tRamseyRelative/Parallel/119-rank/Obstruction.md",
+            ":100644 100644 aefe7c44d907470b78a23d6284d1379a32fef596 2bc3c63af1e5e955480e6ca2b249a9304975e502 M\tRamseyRelative/Parallel/119-rank/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 1ed686e2db765eb4721586fa90fd9e17e0bd90e5 A\tRamseyRelative/Parallel/119-rank/obstruction.py"
+          ]
+        },
+        {
+          "sha": "25b48f7a8bae6da9334e3d48dbd60f64d0461a65",
+          "parent": "a5b32ea600109b87f4fb7177df2c888707bc987b",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 3956b5928f32a78de57f49058a3f75520f2296a8 A\tRamseyRelative/Parallel/119-rank/Payment.md",
+            ":100644 100644 2bc3c63af1e5e955480e6ca2b249a9304975e502 55ea6be9e07ec243e51177d47d4856fe43973a28 M\tRamseyRelative/Parallel/119-rank/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 80f937d487f2b41cf768e17bd10fb5b591d29588 A\tRamseyRelative/Parallel/119-rank/pay.py"
+          ]
+        },
+        {
+          "sha": "5f45e91086272fd8b7dcced24e81a7844bd5ee5b",
+          "parent": "25b48f7a8bae6da9334e3d48dbd60f64d0461a65",
+          "changes": [
+            ":100644 100644 3956b5928f32a78de57f49058a3f75520f2296a8 0c0ed4509664b53f65629876572e079d5b7e1c03 M\tRamseyRelative/Parallel/119-rank/Payment.md",
+            ":100644 100644 55ea6be9e07ec243e51177d47d4856fe43973a28 e1ad39f1edfc461b7c69a59db54b169236edaedf M\tRamseyRelative/Parallel/119-rank/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 dea9e208571df6b084b436ddfae4fdb7a5975156 A\tRamseyRelative/Parallel/119-rank/Split.md",
+            ":000000 100644 0000000000000000000000000000000000000000 d3b20b984b84d85f841cf4141cd61108ba2ef312 A\tRamseyRelative/Parallel/119-rank/split.py"
+          ]
+        },
+        {
+          "sha": "9ea62883ec3794ce1c3abb742f7ee81d98cebb95",
+          "parent": "5f45e91086272fd8b7dcced24e81a7844bd5ee5b",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 2bda89eeb6222b595a9990f28ee8dac447aa0920 A\tRamseyRelative/Parallel/119-rank/Arms.md",
+            ":100644 100644 e1ad39f1edfc461b7c69a59db54b169236edaedf e0360c2ca16b9fb233ddfb0c7955b982f7025438 M\tRamseyRelative/Parallel/119-rank/README.md",
+            ":100644 100644 dea9e208571df6b084b436ddfae4fdb7a5975156 b32abfb45471d3255a75228bf18916aa8862b2cb M\tRamseyRelative/Parallel/119-rank/Split.md"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/119-rank/Arms.md": [
+          "100644",
+          "2bda89eeb6222b595a9990f28ee8dac447aa0920"
+        ],
+        "RamseyRelative/Parallel/119-rank/Conversion.md": [
+          "100644",
+          "7c4474d034bc6e2e0741055388ea0d0bcba4b5f8"
+        ],
+        "RamseyRelative/Parallel/119-rank/Obstruction.md": [
+          "100644",
+          "684e827dc508b98cdea63e4d7221801c4b3a714d"
+        ],
+        "RamseyRelative/Parallel/119-rank/Payment.md": [
+          "100644",
+          "0c0ed4509664b53f65629876572e079d5b7e1c03"
+        ],
+        "RamseyRelative/Parallel/119-rank/README.md": [
+          "100644",
+          "e0360c2ca16b9fb233ddfb0c7955b982f7025438"
+        ],
+        "RamseyRelative/Parallel/119-rank/Split.md": [
+          "100644",
+          "b32abfb45471d3255a75228bf18916aa8862b2cb"
+        ],
+        "RamseyRelative/Parallel/119-rank/Tight.md": [
+          "100644",
+          "53a2533a92db2e8a13fb9a3b8c8a55b2424323c5"
+        ],
+        "RamseyRelative/Parallel/119-rank/control.py": [
+          "100644",
+          "1b834199a4f26e11457095abea138aecbc094b23"
+        ],
+        "RamseyRelative/Parallel/119-rank/obstruction.py": [
+          "100644",
+          "1ed686e2db765eb4721586fa90fd9e17e0bd90e5"
+        ],
+        "RamseyRelative/Parallel/119-rank/pay.py": [
+          "100644",
+          "80f937d487f2b41cf768e17bd10fb5b591d29588"
+        ],
+        "RamseyRelative/Parallel/119-rank/split.py": [
+          "100644",
+          "d3b20b984b84d85f841cf4141cd61108ba2ef312"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-120-domains",
+      "sha": "82a46f0f182eb635c38569d01dd00b914b5c513f",
+      "commits": 10,
+      "history": [
+        {
+          "sha": "d8648089ee1892c51aab91516afb1ad484a37d4f",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 3da9c93b371f09e0466e1907d6cf2ca011febf72 A\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 7c999a791d7047b4780816b9b7574ca03f84e0ef A\tRamseyRelative/Parallel/120-domains/control.py"
+          ]
+        },
+        {
+          "sha": "2398e7cd43ac615e80828cd6969b2ee29f737efb",
+          "parent": "d8648089ee1892c51aab91516afb1ad484a37d4f",
+          "changes": [
+            ":100644 100644 3da9c93b371f09e0466e1907d6cf2ca011febf72 d94f4eaed46201b346ce6a86b490d910863e8270 M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 2d9d573d9aedad3e6898a22ab244f137178629d0 A\tRamseyRelative/Parallel/120-domains/Wings.md",
+            ":000000 100644 0000000000000000000000000000000000000000 77d64603954adcba27ecdbac0d28b660dc20a2e2 A\tRamseyRelative/Parallel/120-domains/wing_rules.py"
+          ]
+        },
+        {
+          "sha": "72cb0107fff2b9366e09b0d783a1171e6ad143e4",
+          "parent": "2398e7cd43ac615e80828cd6969b2ee29f737efb",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 231d58fffd91a4af846a95516ab60954045c44dd A\tRamseyRelative/Parallel/120-domains/PrivateEnds.md",
+            ":100644 100644 d94f4eaed46201b346ce6a86b490d910863e8270 caaaa58d63a49d4c1c374bc8025f909669260b49 M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 4719f9efe4fde884a66fb651125caea00aaed21c A\tRamseyRelative/Parallel/120-domains/private_ends.py"
+          ]
+        },
+        {
+          "sha": "2beb48ce1512d0a06f1308c61b69265d3cef1723",
+          "parent": "72cb0107fff2b9366e09b0d783a1171e6ad143e4",
+          "changes": [
+            ":100644 100644 caaaa58d63a49d4c1c374bc8025f909669260b49 beeb1ac91af255152e57c3c49066bd2e603cbb2c M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 0d3bae2ffe2712f66ce369945a7fda1d8f6bb6dd A\tRamseyRelative/Parallel/120-domains/Reuse.md",
+            ":000000 100644 0000000000000000000000000000000000000000 207f3100c3a787735142683a1659f524b28d24c4 A\tRamseyRelative/Parallel/120-domains/reuse.py"
+          ]
+        },
+        {
+          "sha": "58c4529d69d2532996b37477a46563b82d7565bb",
+          "parent": "2beb48ce1512d0a06f1308c61b69265d3cef1723",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 934a8b8893071a48935fd72c3be94d0338850c2f A\tRamseyRelative/Parallel/120-domains/OffTips.md",
+            ":100644 100644 beeb1ac91af255152e57c3c49066bd2e603cbb2c 80616977fb064dcf45aa40847eef950b4d10f74c M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 dfc3296554671fd4d11e30899e85bb2f1d0681ac A\tRamseyRelative/Parallel/120-domains/off_tips.py"
+          ]
+        },
+        {
+          "sha": "ff543898d421f452416b74e088340b7bcd2fcae2",
+          "parent": "58c4529d69d2532996b37477a46563b82d7565bb",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 eac9e3cc1751b5379e8cbf94b2cf7254a6878c7b A\tRamseyRelative/Parallel/120-domains/Batches.md",
+            ":100644 100644 80616977fb064dcf45aa40847eef950b4d10f74c 3597ed82b9607d98383979e329b0610777636d20 M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 706bb04055e4c5daeb4841f1a6ba3ef74902e889 A\tRamseyRelative/Parallel/120-domains/batches.py"
+          ]
+        },
+        {
+          "sha": "d98818108a0ec0fb67a1d154c7bdcfe1ed3f67eb",
+          "parent": "ff543898d421f452416b74e088340b7bcd2fcae2",
+          "changes": [
+            ":100644 100644 3597ed82b9607d98383979e329b0610777636d20 4f13074bcfa5c8fe5cbcc86f96150f841e28c38f M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 d780c276cba9dec9a938c9cbabd834a7a71c1907 A\tRamseyRelative/Parallel/120-domains/Tight.md",
+            ":000000 100644 0000000000000000000000000000000000000000 d2bc33cb19513d0e77fc35982a7947ee5498dba6 A\tRamseyRelative/Parallel/120-domains/tight.py"
+          ]
+        },
+        {
+          "sha": "c0a79a626830d89d2822754e0d447daa27104eb2",
+          "parent": "d98818108a0ec0fb67a1d154c7bdcfe1ed3f67eb",
+          "changes": [
+            ":100644 100644 4f13074bcfa5c8fe5cbcc86f96150f841e28c38f 9f7b80a6ec550627c3ca63fe233ed185dce7c502 M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 622c7d3f2133124d0b099cb49135c66907f93d5e A\tRamseyRelative/Parallel/120-domains/Through.md",
+            ":000000 100644 0000000000000000000000000000000000000000 c8892a9b8037efe2b927e74174b3962745a4e067 A\tRamseyRelative/Parallel/120-domains/through.py"
+          ]
+        },
+        {
+          "sha": "7452e537f77e9d9c9d772ecc9e4c15d5bbe0012e",
+          "parent": "c0a79a626830d89d2822754e0d447daa27104eb2",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 e937d5f8843c5f7d0993845552a1c57dcf36c79c A\tRamseyRelative/Parallel/120-domains/Coupled.md",
+            ":100644 100644 9f7b80a6ec550627c3ca63fe233ed185dce7c502 4e199d632b12c16537ae7822e126e39a51daf61d M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 681219dd96df95eed909858dcf8eba378238057e A\tRamseyRelative/Parallel/120-domains/coupled.py"
+          ]
+        },
+        {
+          "sha": "82a46f0f182eb635c38569d01dd00b914b5c513f",
+          "parent": "7452e537f77e9d9c9d772ecc9e4c15d5bbe0012e",
+          "changes": [
+            ":100644 100644 4e199d632b12c16537ae7822e126e39a51daf61d 1580412cdbc43c06707faee7110f232342060b15 M\tRamseyRelative/Parallel/120-domains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 73bdb2d9877d9c60fdcf4ed1bf5172ef9fd900ba A\tRamseyRelative/Parallel/120-domains/Routed.md",
+            ":000000 100644 0000000000000000000000000000000000000000 4975f44d09ac02bdec50b6b94fd01570d9202864 A\tRamseyRelative/Parallel/120-domains/routed.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/120-domains/Batches.md": [
+          "100644",
+          "eac9e3cc1751b5379e8cbf94b2cf7254a6878c7b"
+        ],
+        "RamseyRelative/Parallel/120-domains/Coupled.md": [
+          "100644",
+          "e937d5f8843c5f7d0993845552a1c57dcf36c79c"
+        ],
+        "RamseyRelative/Parallel/120-domains/OffTips.md": [
+          "100644",
+          "934a8b8893071a48935fd72c3be94d0338850c2f"
+        ],
+        "RamseyRelative/Parallel/120-domains/PrivateEnds.md": [
+          "100644",
+          "231d58fffd91a4af846a95516ab60954045c44dd"
+        ],
+        "RamseyRelative/Parallel/120-domains/README.md": [
+          "100644",
+          "1580412cdbc43c06707faee7110f232342060b15"
+        ],
+        "RamseyRelative/Parallel/120-domains/Reuse.md": [
+          "100644",
+          "0d3bae2ffe2712f66ce369945a7fda1d8f6bb6dd"
+        ],
+        "RamseyRelative/Parallel/120-domains/Routed.md": [
+          "100644",
+          "73bdb2d9877d9c60fdcf4ed1bf5172ef9fd900ba"
+        ],
+        "RamseyRelative/Parallel/120-domains/Through.md": [
+          "100644",
+          "622c7d3f2133124d0b099cb49135c66907f93d5e"
+        ],
+        "RamseyRelative/Parallel/120-domains/Tight.md": [
+          "100644",
+          "d780c276cba9dec9a938c9cbabd834a7a71c1907"
+        ],
+        "RamseyRelative/Parallel/120-domains/Wings.md": [
+          "100644",
+          "2d9d573d9aedad3e6898a22ab244f137178629d0"
+        ],
+        "RamseyRelative/Parallel/120-domains/batches.py": [
+          "100644",
+          "706bb04055e4c5daeb4841f1a6ba3ef74902e889"
+        ],
+        "RamseyRelative/Parallel/120-domains/control.py": [
+          "100644",
+          "7c999a791d7047b4780816b9b7574ca03f84e0ef"
+        ],
+        "RamseyRelative/Parallel/120-domains/coupled.py": [
+          "100644",
+          "681219dd96df95eed909858dcf8eba378238057e"
+        ],
+        "RamseyRelative/Parallel/120-domains/off_tips.py": [
+          "100644",
+          "dfc3296554671fd4d11e30899e85bb2f1d0681ac"
+        ],
+        "RamseyRelative/Parallel/120-domains/private_ends.py": [
+          "100644",
+          "4719f9efe4fde884a66fb651125caea00aaed21c"
+        ],
+        "RamseyRelative/Parallel/120-domains/reuse.py": [
+          "100644",
+          "207f3100c3a787735142683a1659f524b28d24c4"
+        ],
+        "RamseyRelative/Parallel/120-domains/routed.py": [
+          "100644",
+          "4975f44d09ac02bdec50b6b94fd01570d9202864"
+        ],
+        "RamseyRelative/Parallel/120-domains/through.py": [
+          "100644",
+          "c8892a9b8037efe2b927e74174b3962745a4e067"
+        ],
+        "RamseyRelative/Parallel/120-domains/tight.py": [
+          "100644",
+          "d2bc33cb19513d0e77fc35982a7947ee5498dba6"
+        ],
+        "RamseyRelative/Parallel/120-domains/wing_rules.py": [
+          "100644",
+          "77d64603954adcba27ecdbac0d28b660dc20a2e2"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-121-fewtips",
+      "sha": "4423f0b51d9629a71613cb7c61cce495378345c9",
+      "commits": 3,
+      "history": [
+        {
+          "sha": "477890734510881b5b1264e28b3aacc0be0c0521",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 44026d9a525363f43029b79781c344f2a159f932 A\tRamseyRelative/Parallel/121-fewtips/README.md"
+          ]
+        },
+        {
+          "sha": "0ddf826a0a0ff44c0765d4d72196dd861cf34c26",
+          "parent": "477890734510881b5b1264e28b3aacc0be0c0521",
+          "changes": [
+            ":100644 100644 44026d9a525363f43029b79781c344f2a159f932 6c80adc8008bddd5f9d5a02623e196ecb6260471 M\tRamseyRelative/Parallel/121-fewtips/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 c294ca84277257c94f091774fdbc2c005a2e64cf A\tRamseyRelative/Parallel/121-fewtips/profile.py"
+          ]
+        },
+        {
+          "sha": "4423f0b51d9629a71613cb7c61cce495378345c9",
+          "parent": "0ddf826a0a0ff44c0765d4d72196dd861cf34c26",
+          "changes": [
+            ":100644 100644 6c80adc8008bddd5f9d5a02623e196ecb6260471 0991dd295adaf10f649eb2c706225a6eb7cb2c7e M\tRamseyRelative/Parallel/121-fewtips/README.md",
+            ":100644 100644 c294ca84277257c94f091774fdbc2c005a2e64cf c65e2630d2ea247f0824d0c34dabeb51a6290b8f M\tRamseyRelative/Parallel/121-fewtips/profile.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/121-fewtips/README.md": [
+          "100644",
+          "0991dd295adaf10f649eb2c706225a6eb7cb2c7e"
+        ],
+        "RamseyRelative/Parallel/121-fewtips/profile.py": [
+          "100644",
+          "c65e2630d2ea247f0824d0c34dabeb51a6290b8f"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-122-obstruction",
+      "sha": "725d1a4760b78d1c96252adf227b81d52dc0238f",
+      "commits": 5,
+      "history": [
+        {
+          "sha": "6cb89cecde60fb27d1b6f08336dda5e6e0802537",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 eff460e204dd1180b01b82bc230d92ffadfec18f A\tRamseyRelative/Parallel/122-obstruction/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 1169d5b9c3098d0bcfb7a6bb3b7c7069728a6069 A\tRamseyRelative/Parallel/122-obstruction/test_guard.py",
+            ":000000 100644 0000000000000000000000000000000000000000 b93ac004578b1ad82acc40abefd33daabbec31fa A\tRamseyRelative/Parallel/122-obstruction/verify.py"
+          ]
+        },
+        {
+          "sha": "9a4b91f8d05bdd9abad8a0d89d71e76c1e614e71",
+          "parent": "6cb89cecde60fb27d1b6f08336dda5e6e0802537",
+          "changes": [
+            ":100644 100644 eff460e204dd1180b01b82bc230d92ffadfec18f 933596df914679f563beb954b279397ecdd73404 M\tRamseyRelative/Parallel/122-obstruction/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 70277dfbc410c25599800413d1f7b7060c377f98 A\tRamseyRelative/Parallel/122-obstruction/Rise.md",
+            ":000000 100644 0000000000000000000000000000000000000000 6f3416037372019c67c76f28aac172fb35b83582 A\tRamseyRelative/Parallel/122-obstruction/rise.py"
+          ]
+        },
+        {
+          "sha": "0bfaf31ca54ecb18e2913cac8faedefc41b44bc1",
+          "parent": "9a4b91f8d05bdd9abad8a0d89d71e76c1e614e71",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 edc9ce9834e78b18238c66f08f6f87f7a18d525c A\tRamseyRelative/Parallel/122-obstruction/Paid.md",
+            ":100644 100644 933596df914679f563beb954b279397ecdd73404 66ae87e6e07ec5bb0c47b8cc975f5d470f2a55d1 M\tRamseyRelative/Parallel/122-obstruction/README.md",
+            ":100644 100644 70277dfbc410c25599800413d1f7b7060c377f98 5c2a403c206137b2038fd65e5294af362dc736f2 M\tRamseyRelative/Parallel/122-obstruction/Rise.md",
+            ":000000 100644 0000000000000000000000000000000000000000 be887528aa16137a72cebb415481b4f764105905 A\tRamseyRelative/Parallel/122-obstruction/paid.py",
+            ":100644 100644 6f3416037372019c67c76f28aac172fb35b83582 db5c59bf64554818f98e691ab51a54679c350cc9 M\tRamseyRelative/Parallel/122-obstruction/rise.py"
+          ]
+        },
+        {
+          "sha": "9531728bed1269b99edc5b8557d74f7da76d482b",
+          "parent": "0bfaf31ca54ecb18e2913cac8faedefc41b44bc1",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 ed6d1235dc1c3f75addc7fd68577271ddeadb421 A\tRamseyRelative/Parallel/122-obstruction/Blocker.md",
+            ":100644 100644 edc9ce9834e78b18238c66f08f6f87f7a18d525c a2acdbb29fa6ebf84aadcb5cdd8d87327bf75063 M\tRamseyRelative/Parallel/122-obstruction/Paid.md",
+            ":100644 100644 66ae87e6e07ec5bb0c47b8cc975f5d470f2a55d1 4b7b8f06ff14a271902f28ecf9f065e554163721 M\tRamseyRelative/Parallel/122-obstruction/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 01ab021a5ab9cd778ea1b4821ff79c0151c66ddc A\tRamseyRelative/Parallel/122-obstruction/blocker.py"
+          ]
+        },
+        {
+          "sha": "725d1a4760b78d1c96252adf227b81d52dc0238f",
+          "parent": "9531728bed1269b99edc5b8557d74f7da76d482b",
+          "changes": [
+            ":100644 100644 ed6d1235dc1c3f75addc7fd68577271ddeadb421 0804068ce9dc5850cb5bec0554f4dd61563fa6d4 M\tRamseyRelative/Parallel/122-obstruction/Blocker.md",
+            ":100644 100644 4b7b8f06ff14a271902f28ecf9f065e554163721 0e6b26241a322926d2a7b053c75538c0abd042e0 M\tRamseyRelative/Parallel/122-obstruction/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 3fd39e2d709c85aae8b6fd32650f50a95649d3a8 A\tRamseyRelative/Parallel/122-obstruction/Shared.md",
+            ":000000 100644 0000000000000000000000000000000000000000 0cc1c1321d30d1dd7cbbc12a395f39024f04f331 A\tRamseyRelative/Parallel/122-obstruction/shared.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/122-obstruction/Blocker.md": [
+          "100644",
+          "0804068ce9dc5850cb5bec0554f4dd61563fa6d4"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/Paid.md": [
+          "100644",
+          "a2acdbb29fa6ebf84aadcb5cdd8d87327bf75063"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/README.md": [
+          "100644",
+          "0e6b26241a322926d2a7b053c75538c0abd042e0"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/Rise.md": [
+          "100644",
+          "5c2a403c206137b2038fd65e5294af362dc736f2"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/Shared.md": [
+          "100644",
+          "3fd39e2d709c85aae8b6fd32650f50a95649d3a8"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/blocker.py": [
+          "100644",
+          "01ab021a5ab9cd778ea1b4821ff79c0151c66ddc"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/paid.py": [
+          "100644",
+          "be887528aa16137a72cebb415481b4f764105905"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/rise.py": [
+          "100644",
+          "db5c59bf64554818f98e691ab51a54679c350cc9"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/shared.py": [
+          "100644",
+          "0cc1c1321d30d1dd7cbbc12a395f39024f04f331"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/test_guard.py": [
+          "100644",
+          "1169d5b9c3098d0bcfb7a6bb3b7c7069728a6069"
+        ],
+        "RamseyRelative/Parallel/122-obstruction/verify.py": [
+          "100644",
+          "b93ac004578b1ad82acc40abefd33daabbec31fa"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-123-selection",
+      "sha": "e247bf91fc990cdcafee6cbf005bc421b52989d1",
+      "commits": 3,
+      "history": [
+        {
+          "sha": "358df019a361065235b7f0266e9af371a0b4a28b",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 2cf628a10852e53779938f0445b09fb0f3da84b3 A\tRamseyRelative/Parallel/123-selection/README.md"
+          ]
+        },
+        {
+          "sha": "c823113282ddec426950c22a78d2052c7ae53b62",
+          "parent": "358df019a361065235b7f0266e9af371a0b4a28b",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 0f482b57624b194250cbf1e2c2ae0d22059a539b A\tRamseyRelative/Parallel/123-selection/NineTenTen.md",
+            ":100644 100644 2cf628a10852e53779938f0445b09fb0f3da84b3 43cc5571c56be98210adb638bc5e8c9665219f59 M\tRamseyRelative/Parallel/123-selection/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 34f30e0e3b098180a7e5a16790151214893c86cb A\tRamseyRelative/Parallel/123-selection/sites.py"
+          ]
+        },
+        {
+          "sha": "e247bf91fc990cdcafee6cbf005bc421b52989d1",
+          "parent": "c823113282ddec426950c22a78d2052c7ae53b62",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 0ff9b14b4d12a3346eff65ebf93f83e2e5f66562 A\tRamseyRelative/Parallel/123-selection/Double.md",
+            ":100644 100644 43cc5571c56be98210adb638bc5e8c9665219f59 fb648d8e8f695e7460bad1a78560e5023e1b648b M\tRamseyRelative/Parallel/123-selection/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 79115ed1b1723b6b0f156b5e9fdc1a10cbe93168 A\tRamseyRelative/Parallel/123-selection/double_sites.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/123-selection/Double.md": [
+          "100644",
+          "0ff9b14b4d12a3346eff65ebf93f83e2e5f66562"
+        ],
+        "RamseyRelative/Parallel/123-selection/NineTenTen.md": [
+          "100644",
+          "0f482b57624b194250cbf1e2c2ae0d22059a539b"
+        ],
+        "RamseyRelative/Parallel/123-selection/README.md": [
+          "100644",
+          "fb648d8e8f695e7460bad1a78560e5023e1b648b"
+        ],
+        "RamseyRelative/Parallel/123-selection/double_sites.py": [
+          "100644",
+          "79115ed1b1723b6b0f156b5e9fdc1a10cbe93168"
+        ],
+        "RamseyRelative/Parallel/123-selection/sites.py": [
+          "100644",
+          "34f30e0e3b098180a7e5a16790151214893c86cb"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-124-crossing",
+      "sha": "f1a8f8687c038be5e09169c138f6cb50e5232161",
+      "commits": 6,
+      "history": [
+        {
+          "sha": "c69e4c6989078abe2e477f7b419ce4a06f40cae6",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 603276bc782137c8bd5f9993cc35fa314c588746 A\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        },
+        {
+          "sha": "b9eeb71d5589e10843a1cc357f3d0cf0b43d915e",
+          "parent": "c69e4c6989078abe2e477f7b419ce4a06f40cae6",
+          "changes": [
+            ":100644 100644 603276bc782137c8bd5f9993cc35fa314c588746 deed83d57c5ed1deab2612b119b317769e21d41c M\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        },
+        {
+          "sha": "aebcc85e4df9b5dc54b7bd50a14315e31d0ad8e8",
+          "parent": "b9eeb71d5589e10843a1cc357f3d0cf0b43d915e",
+          "changes": [
+            ":100644 100644 deed83d57c5ed1deab2612b119b317769e21d41c 50be67cc8720656a538afc26ab779a8b2d8aa929 M\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        },
+        {
+          "sha": "0f7122138cb545993ab36326b20cee2b7dfb51cc",
+          "parent": "aebcc85e4df9b5dc54b7bd50a14315e31d0ad8e8",
+          "changes": [
+            ":100644 100644 50be67cc8720656a538afc26ab779a8b2d8aa929 d85f8a1651f835a1ce3917100238baad0c02185a M\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        },
+        {
+          "sha": "c47c8bb7dfa99ce45340d2982dd746cf0cb79f9a",
+          "parent": "0f7122138cb545993ab36326b20cee2b7dfb51cc",
+          "changes": [
+            ":100644 100644 d85f8a1651f835a1ce3917100238baad0c02185a 52d46c26f977c3565475728c5e1cb42d88da3592 M\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        },
+        {
+          "sha": "f1a8f8687c038be5e09169c138f6cb50e5232161",
+          "parent": "c47c8bb7dfa99ce45340d2982dd746cf0cb79f9a",
+          "changes": [
+            ":100644 100644 52d46c26f977c3565475728c5e1cb42d88da3592 c9450403b4403e4da5fff959486d2bae6c02c280 M\tRamseyRelative/Parallel/124-crossing/README.md"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/124-crossing/README.md": [
+          "100644",
+          "c9450403b4403e4da5fff959486d2bae6c02c280"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-125-gains",
+      "sha": "1fa5475c4851b7c477fbe5bb1d705007c79c9f21",
+      "commits": 2,
+      "history": [
+        {
+          "sha": "0fa8436551088fa88dd284e67e578ddfa259290b",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 cb5ec8cc68fd5647902959c6c6dfaee30b38b8b5 A\tRamseyRelative/Parallel/125-gains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 2be5990ea55b241f4fa8c511da5c66dd94d0c94a A\tRamseyRelative/Parallel/125-gains/check.py"
+          ]
+        },
+        {
+          "sha": "1fa5475c4851b7c477fbe5bb1d705007c79c9f21",
+          "parent": "0fa8436551088fa88dd284e67e578ddfa259290b",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 3d3e5e140d76e5e2bdf72fa2dcc6425a00c32a57 A\tRamseyRelative/Parallel/125-gains/Overlap.md",
+            ":100644 100644 cb5ec8cc68fd5647902959c6c6dfaee30b38b8b5 59fc7e6ff110ac4927ce32dfd151cdcfad0244b6 M\tRamseyRelative/Parallel/125-gains/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 4e45c2b1949894c5deba9ec5f8207f9e32755a8b A\tRamseyRelative/Parallel/125-gains/singleton.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/125-gains/Overlap.md": [
+          "100644",
+          "3d3e5e140d76e5e2bdf72fa2dcc6425a00c32a57"
+        ],
+        "RamseyRelative/Parallel/125-gains/README.md": [
+          "100644",
+          "59fc7e6ff110ac4927ce32dfd151cdcfad0244b6"
+        ],
+        "RamseyRelative/Parallel/125-gains/check.py": [
+          "100644",
+          "2be5990ea55b241f4fa8c511da5c66dd94d0c94a"
+        ],
+        "RamseyRelative/Parallel/125-gains/singleton.py": [
+          "100644",
+          "4e45c2b1949894c5deba9ec5f8207f9e32755a8b"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-126-tworeturn",
+      "sha": "1c0de7d152a24a8faef90a0ef78a59d582f98d66",
+      "commits": 7,
+      "history": [
+        {
+          "sha": "1729fd5f0b5290026db68f16c7b47f71a8665b46",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 1c4de9a0eb06db028d58c54408e58b13df71242d A\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 04885e79a79adec9092987371738e497f226c7c0 A\tRamseyRelative/Parallel/126-tworeturn/TwoReturn.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 c18e37e683056e971641fb8316441196c9725413 A\tRamseyRelative/Parallel/126-tworeturn/replay.log",
+            ":000000 100755 0000000000000000000000000000000000000000 6753d943a723ca0dadcbb9a41e3ebac86a0bae5c A\tRamseyRelative/Parallel/126-tworeturn/replay.sh"
+          ]
+        },
+        {
+          "sha": "e32ac758b8f62b4edbacc0738f7cec31ce98d482",
+          "parent": "1729fd5f0b5290026db68f16c7b47f71a8665b46",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 b92dd2f8131812b36a92afb05526d274f4a823b7 A\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 1c4de9a0eb06db028d58c54408e58b13df71242d 8655c0360ca9fb2e6b764d74d74f02b38f06333c M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 c18e37e683056e971641fb8316441196c9725413 00d70597100fc1113516698a45608d3e8b5f2ff5 M\tRamseyRelative/Parallel/126-tworeturn/replay.log",
+            ":100755 100755 6753d943a723ca0dadcbb9a41e3ebac86a0bae5c 3eaf2b3943bf2955ba193cafa829f5d87fb03369 M\tRamseyRelative/Parallel/126-tworeturn/replay.sh"
+          ]
+        },
+        {
+          "sha": "76d9c1566621b963bb34e05247f5d26a6d651c18",
+          "parent": "e32ac758b8f62b4edbacc0738f7cec31ce98d482",
+          "changes": [
+            ":100644 100644 b92dd2f8131812b36a92afb05526d274f4a823b7 df531cfb0432f1199bf86961daae8584a4ed9181 M\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 8655c0360ca9fb2e6b764d74d74f02b38f06333c 3ec0cf9bce45ffe8e76718b97e1728fe11454090 M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 00d70597100fc1113516698a45608d3e8b5f2ff5 b288889c09d28142a673b9cf121d314040f03d9d M\tRamseyRelative/Parallel/126-tworeturn/replay.log"
+          ]
+        },
+        {
+          "sha": "79711aa6571c6f0a740c230a0eeaf451bac4dc75",
+          "parent": "76d9c1566621b963bb34e05247f5d26a6d651c18",
+          "changes": [
+            ":100644 100644 df531cfb0432f1199bf86961daae8584a4ed9181 5818aca581e27dfc1328cf3e263c61b44f4e8367 M\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 3ec0cf9bce45ffe8e76718b97e1728fe11454090 369c481be6e74751036da9b994355c13ffda2c58 M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 b288889c09d28142a673b9cf121d314040f03d9d 2f52ea55828051c8d401d12f772b2141164e4c86 M\tRamseyRelative/Parallel/126-tworeturn/replay.log"
+          ]
+        },
+        {
+          "sha": "7db46e95998b927b7360d660744c7846162dab2f",
+          "parent": "79711aa6571c6f0a740c230a0eeaf451bac4dc75",
+          "changes": [
+            ":100644 100644 5818aca581e27dfc1328cf3e263c61b44f4e8367 a369f3d37d38df07b90e4d822be7e11bd80c72f8 M\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 369c481be6e74751036da9b994355c13ffda2c58 d0d69b67872c1b300a5e5ea1954dc603d64001ca M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 2f52ea55828051c8d401d12f772b2141164e4c86 2d2559baa78ba399b0da54485fb16ad60b1c2b80 M\tRamseyRelative/Parallel/126-tworeturn/replay.log"
+          ]
+        },
+        {
+          "sha": "ef6aba5240a704ba330b7f8ac51a525b261f3676",
+          "parent": "7db46e95998b927b7360d660744c7846162dab2f",
+          "changes": [
+            ":100644 100644 a369f3d37d38df07b90e4d822be7e11bd80c72f8 26ccae2cb36357724f2e5631c867747ce3f370ad M\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 d0d69b67872c1b300a5e5ea1954dc603d64001ca d7d300230b4f7dcd121482122040dd179ae86afb M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 2d2559baa78ba399b0da54485fb16ad60b1c2b80 237f2cdbb82160b569982479f805534ba95ade7d M\tRamseyRelative/Parallel/126-tworeturn/replay.log"
+          ]
+        },
+        {
+          "sha": "1c0de7d152a24a8faef90a0ef78a59d582f98d66",
+          "parent": "ef6aba5240a704ba330b7f8ac51a525b261f3676",
+          "changes": [
+            ":100644 100644 26ccae2cb36357724f2e5631c867747ce3f370ad 7575cf2dc41dc8a3892eaff363dd8c39a569a55f M\tRamseyRelative/Parallel/126-tworeturn/PaidRows.lean",
+            ":100644 100644 d7d300230b4f7dcd121482122040dd179ae86afb c6d50efa0a2778b7f80b55f7d873ffdac17d30c0 M\tRamseyRelative/Parallel/126-tworeturn/README.md",
+            ":100644 100644 237f2cdbb82160b569982479f805534ba95ade7d 9e2e2ae9a9ad59505b57195443b1d3c93736c9a5 M\tRamseyRelative/Parallel/126-tworeturn/replay.log"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/126-tworeturn/PaidRows.lean": [
+          "100644",
+          "7575cf2dc41dc8a3892eaff363dd8c39a569a55f"
+        ],
+        "RamseyRelative/Parallel/126-tworeturn/README.md": [
+          "100644",
+          "c6d50efa0a2778b7f80b55f7d873ffdac17d30c0"
+        ],
+        "RamseyRelative/Parallel/126-tworeturn/TwoReturn.lean": [
+          "100644",
+          "04885e79a79adec9092987371738e497f226c7c0"
+        ],
+        "RamseyRelative/Parallel/126-tworeturn/replay.log": [
+          "100644",
+          "9e2e2ae9a9ad59505b57195443b1d3c93736c9a5"
+        ],
+        "RamseyRelative/Parallel/126-tworeturn/replay.sh": [
+          "100755",
+          "3eaf2b3943bf2955ba193cafa829f5d87fb03369"
+        ]
+      }
+    },
+    {
+      "ref": "research/rr-127-closure",
+      "sha": "953e9c4b0e7f3990f4878e34ee42666455e38b9e",
+      "commits": 5,
+      "history": [
+        {
+          "sha": "e7f0423149ea67c700b0ae24017a81aad07c2cf2",
+          "parent": "6c673c32fa0c636a110600bbd9a2e112e86d5bea",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 afb5978da112839fd9668be7ec239d929c01157c A\tRamseyRelative/Parallel/127-closure/Closure.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 d2ddb14cc6d6dc27aa6552a7cfd6ebf523ea9e11 A\tRamseyRelative/Parallel/127-closure/README.md",
+            ":000000 100644 0000000000000000000000000000000000000000 37edcdd87f13b2fcc4022055a76e124a1f8e989e A\tRamseyRelative/Parallel/127-closure/Replay.txt",
+            ":000000 100644 0000000000000000000000000000000000000000 ca1955a0f3fadae8ff9c06355e8e469350d2c2f5 A\tRamseyRelative/Parallel/127-closure/replay.py"
+          ]
+        },
+        {
+          "sha": "26d86e908cd4829c9d5b67f0c4a1e1940add73e0",
+          "parent": "e7f0423149ea67c700b0ae24017a81aad07c2cf2",
+          "changes": [
+            ":100644 100644 d2ddb14cc6d6dc27aa6552a7cfd6ebf523ea9e11 3c6cf742544d216df0a921a75ad50bf59ce9ea8d M\tRamseyRelative/Parallel/127-closure/README.md",
+            ":100644 100644 37edcdd87f13b2fcc4022055a76e124a1f8e989e 3a664766b540ae783c2f1e726a326bd162d7bfb8 M\tRamseyRelative/Parallel/127-closure/Replay.txt",
+            ":000000 100644 0000000000000000000000000000000000000000 5126e33e078ac2471b841527587f252d1bce94f1 A\tRamseyRelative/Parallel/127-closure/Transfer.lean",
+            ":100644 100644 ca1955a0f3fadae8ff9c06355e8e469350d2c2f5 7aeaa6618438904bc84ccd7dd90510a548cd5704 M\tRamseyRelative/Parallel/127-closure/replay.py"
+          ]
+        },
+        {
+          "sha": "0fbc2f6e74e33f381d73fb307b8f2708c6eccbbc",
+          "parent": "26d86e908cd4829c9d5b67f0c4a1e1940add73e0",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 4104728fc4fe3c8055532bf4008740d2704f50a2 A\tRamseyRelative/Parallel/127-closure/Ambient.lean",
+            ":100644 100644 3c6cf742544d216df0a921a75ad50bf59ce9ea8d 3c8f9222ae1f0ecf0042515daecb62311efdda76 M\tRamseyRelative/Parallel/127-closure/README.md",
+            ":100644 100644 3a664766b540ae783c2f1e726a326bd162d7bfb8 d4a64e847714fc3894763c16f254c3f36cfce491 M\tRamseyRelative/Parallel/127-closure/Replay.txt",
+            ":100644 100644 7aeaa6618438904bc84ccd7dd90510a548cd5704 e84dccf1eb049236229e697069a5c924a9758ba3 M\tRamseyRelative/Parallel/127-closure/replay.py"
+          ]
+        },
+        {
+          "sha": "deb5baf7575d319c69d12ae46fe60e93aa7d17f5",
+          "parent": "0fbc2f6e74e33f381d73fb307b8f2708c6eccbbc",
+          "changes": [
+            ":000000 100644 0000000000000000000000000000000000000000 cd4bd9271d30284612cc86693bedf37a0f60748f A\tRamseyRelative/Parallel/127-closure/Budget.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 db75c0ce3551c09a9b805b439c72e0a1e3850e51 A\tRamseyRelative/Parallel/127-closure/Crossings.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 25712d3937ddd7857b8f5bcbade580a50ff386bc A\tRamseyRelative/Parallel/127-closure/MixedRows.lean",
+            ":100644 100644 3c8f9222ae1f0ecf0042515daecb62311efdda76 3e5c3a2c359dc4cc5afcd7bc1f62287bf8a7ce35 M\tRamseyRelative/Parallel/127-closure/README.md",
+            ":100644 100644 d4a64e847714fc3894763c16f254c3f36cfce491 54260650a67fa55da5ee8a8ab00bf498e1df30e8 M\tRamseyRelative/Parallel/127-closure/Replay.txt",
+            ":000000 100644 0000000000000000000000000000000000000000 df8a9ff753b36a0b6019cc56d77e588bb246dcff A\tRamseyRelative/Parallel/127-closure/Rows.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 aa593179fb1a37af2686163bb79c56fe5c91b6e7 A\tRamseyRelative/Parallel/127-closure/Sites.lean",
+            ":100644 100644 e84dccf1eb049236229e697069a5c924a9758ba3 408e2f8e93d1df3d0d112b1bfa4dbe07dccab077 M\tRamseyRelative/Parallel/127-closure/replay.py"
+          ]
+        },
+        {
+          "sha": "953e9c4b0e7f3990f4878e34ee42666455e38b9e",
+          "parent": "deb5baf7575d319c69d12ae46fe60e93aa7d17f5",
+          "changes": [
+            ":100644 100644 4104728fc4fe3c8055532bf4008740d2704f50a2 1e5a64e1aa26cd40c5dc8a58e495a3a302787fd9 M\tRamseyRelative/Parallel/127-closure/Ambient.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 9ffca9f73fa56f5415de5d2f45d186c4b0bcc30a A\tRamseyRelative/Parallel/127-closure/BareContact.lean",
+            ":100644 100644 cd4bd9271d30284612cc86693bedf37a0f60748f da6f730875ef95dd5c82917e80adb626af5822cc M\tRamseyRelative/Parallel/127-closure/Budget.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 0850eb97ac4b3691c483bf9585ceb26b11f99882 A\tRamseyRelative/Parallel/127-closure/Exceptional.lean",
+            ":000000 100644 0000000000000000000000000000000000000000 c649d185e125fafe811beebf0d477909338658b3 A\tRamseyRelative/Parallel/127-closure/FiveTips.lean",
+            ":100644 100644 3e5c3a2c359dc4cc5afcd7bc1f62287bf8a7ce35 d30b93f8b6d3cc410153ac1ced69ce6ac6587dfa M\tRamseyRelative/Parallel/127-closure/README.md",
+            ":100644 100644 54260650a67fa55da5ee8a8ab00bf498e1df30e8 46eb4d27756cc4075b0d0ce87a7129b46bbcfcf0 M\tRamseyRelative/Parallel/127-closure/Replay.txt",
+            ":000000 100644 0000000000000000000000000000000000000000 f95cbdc5c884f308ee4547d44bb8227c19f58ff5 A\tRamseyRelative/Parallel/127-closure/SplitGuard.lean",
+            ":100644 100644 408e2f8e93d1df3d0d112b1bfa4dbe07dccab077 841a5879245501fcd42bb17a3e09dbb79d4e2e26 M\tRamseyRelative/Parallel/127-closure/replay.py"
+          ]
+        }
+      ],
+      "files": {
+        "RamseyRelative/Parallel/127-closure/Ambient.lean": [
+          "100644",
+          "1e5a64e1aa26cd40c5dc8a58e495a3a302787fd9"
+        ],
+        "RamseyRelative/Parallel/127-closure/BareContact.lean": [
+          "100644",
+          "9ffca9f73fa56f5415de5d2f45d186c4b0bcc30a"
+        ],
+        "RamseyRelative/Parallel/127-closure/Budget.lean": [
+          "100644",
+          "da6f730875ef95dd5c82917e80adb626af5822cc"
+        ],
+        "RamseyRelative/Parallel/127-closure/Closure.lean": [
+          "100644",
+          "afb5978da112839fd9668be7ec239d929c01157c"
+        ],
+        "RamseyRelative/Parallel/127-closure/Crossings.lean": [
+          "100644",
+          "db75c0ce3551c09a9b805b439c72e0a1e3850e51"
+        ],
+        "RamseyRelative/Parallel/127-closure/Exceptional.lean": [
+          "100644",
+          "0850eb97ac4b3691c483bf9585ceb26b11f99882"
+        ],
+        "RamseyRelative/Parallel/127-closure/FiveTips.lean": [
+          "100644",
+          "c649d185e125fafe811beebf0d477909338658b3"
+        ],
+        "RamseyRelative/Parallel/127-closure/MixedRows.lean": [
+          "100644",
+          "25712d3937ddd7857b8f5bcbade580a50ff386bc"
+        ],
+        "RamseyRelative/Parallel/127-closure/README.md": [
+          "100644",
+          "d30b93f8b6d3cc410153ac1ced69ce6ac6587dfa"
+        ],
+        "RamseyRelative/Parallel/127-closure/Replay.txt": [
+          "100644",
+          "46eb4d27756cc4075b0d0ce87a7129b46bbcfcf0"
+        ],
+        "RamseyRelative/Parallel/127-closure/Rows.lean": [
+          "100644",
+          "df8a9ff753b36a0b6019cc56d77e588bb246dcff"
+        ],
+        "RamseyRelative/Parallel/127-closure/Sites.lean": [
+          "100644",
+          "aa593179fb1a37af2686163bb79c56fe5c91b6e7"
+        ],
+        "RamseyRelative/Parallel/127-closure/SplitGuard.lean": [
+          "100644",
+          "f95cbdc5c884f308ee4547d44bb8227c19f58ff5"
+        ],
+        "RamseyRelative/Parallel/127-closure/Transfer.lean": [
+          "100644",
+          "5126e33e078ac2471b841527587f252d1bce94f1"
+        ],
+        "RamseyRelative/Parallel/127-closure/replay.py": [
+          "100644",
+          "841a5879245501fcd42bb17a3e09dbb79d4e2e26"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+## JointRepair/minority.py
+Pentagon links checked 91 surviving (order, size) {(7, 9)}
+Support degree tests exclude fewer than 54 marks
+degree 7 max U 1594/3 link adjustment -15 adjusted 1549/3
+degree 8 max U 502 link adjustment 10 adjusted 512
+degree 9 max U 3292/7 link adjustment 35 adjusted 3537/7
+degree 10 max U 1322/3 link adjustment 60 adjusted 1502/3
+degree 11 max U 2058/5 link adjustment 95 adjusted 2533/5
+degree 12 max U 380 link adjustment 130 adjusted 510
+Integer rows checked 132704 order at most 64
+## JointRepair/check.py
+18-site profile [3, 4, 4, 5, 4, 5, 5, 6]
+Crossing shapes by edge count {3: 8, 4: 24}
+Reopening hosts by case {'bare': 2234, 'link': 12704, 'tip': 2416} safe selections 265170
+Two-class adaptive return checked for m=1 to 7
+Trace graphs 133501 full-row cases {4: 13842} replacements 677717
+## JointRepair/private.py
+vertices 15 edges 33 independent 387
+groups [[1, 6, 7], [4, 5], [8, 9, 10, 11], [12, 13, 14]]
+profile 6 5 5 4 4 4 4 3 4 4 4 4 3 3 3 2
+restored 6 5 5 4 4 4 4 3 4 4 4 4 3 3 3 3
+## JointRepair/witnesses.py
+pair (0, 1) labels 31 marks 90 to 6 patterns 16 selections 15876
+pair (2, 3) labels 31 marks 90 to 6 patterns 16 selections 15876
+pair (4, 5) labels 31 marks 90 to 6 patterns 16 selections 15876
+Three simultaneous orientations checked 47628
+## JointRepair/bare.py
+guard edges 34 independent sets 366 hit masks 32
+0 6 5 5 4
+1 4 4 4 3
+2 4 4 4 4
+3 3 3 3 2
+4 6 5 5 4
+5 4 4 3 3
+6 4 4 4 4
+7 3 3 3 1
+opposite edges 33 independent sets 384 hit masks 32
+0 5 5 5 4
+1 5 4 4 3
+2 4 4 4 4
+3 3 3 3 2
+4 4 3 4 3
+5 3 3 3 2
+6 4 3 4 3
+7 3 3 3 2
+## JointRepair/mixed.py
+split example order 34 masks 32 selections 105084 marks 97 to 12
+bare example 3 order 39 input 20 outputs 21 21 21 20
+bare example 3 order 40 input 20 outputs 21 21 21 20
+bare example 4 order 41 input 21 outputs 22 22 22 21
+bare example 4 order 42 input 21 outputs 22 22 22 21
+bare example 7 order 47 input 24 outputs 25 25 25 24
+bare example 7 order 48 input 24 outputs 25 25 25 24
+## JointRepair/guard.py
+Forced selections [[0, 3, 6, 12], [0, 6, 7, 14], [0, 6, 12, 14], [1, 3, 6, 12]]
+Guard family 20 linked False order 99 input 50 profiles 51 51 51 repaired 50 marks 599 to 293 traces 81
+Guard family 24 linked False order 107 input 54 profiles 55 55 55 repaired 54 marks 615 to 293 traces 81
+Guard family 32 linked False order 123 input 62 profiles 63 63 63 repaired 62 marks 647 to 293 traces 81
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+Guard family 24 linked True order 107 input 54 profiles 55 55 55 repaired 54 marks 631 to 311 traces 45
+Guard family 32 linked True order 123 input 62 profiles 63 63 63 repaired 62 marks 663 to 311 traces 45
+## JointRepair/paths.py
+Bipartite link controls 150472 feasible 145960 blocked at length 3 4448 length 5 64
+## 112-simultaneous/shared.py
+order 146 marks 951
+cap 74 traces 29 joint lower bound 7
+D marks 536 to 294 residual hub singleton 108
+order 160 marks 1154
+cap 82 traces 29 joint lower bound 8
+D marks 691 to 374 residual hub singleton 116
+## 113-adaptive/adaptive.py
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+order 46 cap 31 prices 10 9 9 marks 267 to 106
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+no universal common quartet
+## 113-adaptive/combined.py
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 167 prices 10 9 9 exterior 92
+blocks 25 traces 847288609443
+caps 95 96 95 marks 879 472 472
+## 113-adaptive/five.py
+traces 230600956736520158969101337228209122190565088220089 size 169
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 461 prices 10 9 9 caps 172 173 172 marks 1343 980
+minimum optional labels 5
+## 113-adaptive/four.py
+traces 43407563040600722352878079670827180097536 size 157
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 403 prices 10 9 9 caps 160 161 160 marks 1005 664
+minimum optional labels 4
+## 113-adaptive/six.py
+traces 89170169487909093072237831253363455150997791360000000000000000000000000000 size 293
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 863 prices 10 9 9 caps 296 297 296 marks 1969 1584
+minimum optional labels 6
+## 113-adaptive/three.py
+traces 17951812744140625000000 size 89
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 195 prices 10 9 9 caps 92 93 92 marks 643 324
+minimum optional labels 3
+## 113-adaptive/threshold.py
+## 113-adaptive/tight.py
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 84 prices 10 9 9 exterior 45
+caps 48 49 48 marks 468 231 231
+## 114-tips/matching.py
+loss profiles 4096 nonempty equality cases 8
+seed cap 55 copies 60 order 331562 cap 120295 guarded 120296
+types 330 outside 807 traces 27 replacement checks 144
+## 114-tips/protected.py
+tips 1 1 copies 42 pairs 422 order 949 cap 477 guarded 478
+states 9 traces 243 ambient marks 3561 after detaching 791
+tips 4 4 copies 42 pairs 422 order 949 cap 477 guarded 478
+states 9 traces 243 ambient marks 3567 after detaching 797
+## 114-tips/rigid.py
+core 144 fixed 64 excluded 54
+traces 243
+ordinary pairs 132 replacement checks 144
+small nonempty equality cases 423
+## 114-tips/saturation.py
+five-point link tests 9796 blocked 552
+ordinary excess over 120W at most 173 required 174
+## 114-tips/survive.py
+parameter 21 order 105 cap 55 base 56 marks 791 to 442 traces 27
+after erasure and hub guard 55 marks 426
+multiplicity pairs 16 traces 432
+parameter 25 order 113 cap 59 base 60 marks 807 to 442 traces 27
+after erasure and hub guard 59 marks 426
+multiplicity pairs 16 traces 432
+## 114-tips/tips.py
+Forced selections [[0, 3, 6, 12], [0, 6, 7, 14], [0, 6, 12, 14], [1, 3, 6, 12]]
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+Local joint lifts 128 caps 21 14 14 marks 70 to 14
+## 115-hub/fourth.py
+C5 independent sets 11 single-row solutions [31]
+independent masks 366 exceptional 4
+m 5 order 106 marks 636 intrinsic 323 one 328 two 333 saving 303
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+m 307 order 408 marks 2146 intrinsic 1531 one 1838 two 2145 saving 1
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+tie caps (host, one, two) 359 360 359
+path control marks 2147 to 1839 saving 308
+edgeless control marks 2081 to 1465 saving 616
+m 308 order 409 marks 2151 intrinsic 1535 one 1843 two 2151 saving 0
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+m 309 order 410 marks 2156 intrinsic 1539 one 1848 two 2157 saving -1
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+## 115-hub/hub.py
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+cycle order 106 marks 639 intrinsic 326 output 336
+cycle caps 56 56
+independent masks 366 exceptional 4
+input cap 56
+split m 5 marks 331 saving 308 cap 56
+tips m 5 marks 326 saving 313 cap 56
+cycle order 408 marks 2149 intrinsic 1534 output 2148
+cycle order 409 marks 2154 intrinsic 1538 output 2154
+input cap 359
+split m 308 marks 1846 saving 308 cap 359
+tips m 308 marks 1538 saving 616 cap 359
+cycle order 410 marks 2159 intrinsic 1542 output 2160
+input cap 360
+split m 309 marks 1851 saving 308 cap 360
+tips m 309 marks 1542 saving 617 cap 360
+modified host
+cycle order 409 marks 2186 intrinsic 1570 output 2186
+input cap 359
+split m 308 marks 1878 saving 308 cap 359
+## 116-witness/boundary.py
+Cases with at least two large blocks 925080
+Bounds by k 168 156 144 132 120 108 96 85 84 80 80 79 83 85 91
+Minimum 79 matching 27
+Gain on fourteen intact interiors 194
+## 116-witness/check116.py
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+21 u edges 7 order 88 cap 48
+21 x edges 7 order 88 cap 48
+24 u edges 7 order 94 cap 51
+24 x edges 7 order 94 cap 51
+32 u edges 7 order 110 cap 59
+32 x edges 7 order 110 cap 59
+## 116-witness/locked.py
+21 locked spokes 14 paths 10 site patterns 810
+24 locked spokes 14 paths 10 site patterns 810
+32 locked spokes 14 paths 10 site patterns 810
+## 116-witness/overlap.py
+Local contact graphs 7
+rank  interior  outside  required deficit  obtained deficit
+7 20 21 7 6
+8 26 29 6 6
+9 31 34 5 5
+10 37 39 4 6
+11 43 47 3 5
+12 51 54 2 6
+13 58 62 1 4
+cap 16 or larger, hit at least 30
+cap 17 or larger, hit at least 31
+cap 18 or larger, hit at least 32
+cap 19 or larger, hit at least 33
+cap 20 or larger, hit at least 34
+## 116-witness/three.py
+Single arms 712 pairs 506944 feasible 407168
+21 deletions tested 86 only q0 patterns 8 order 88 cap 48
+24 deletions tested 92 only q0 patterns 8 order 94 cap 51
+32 deletions tested 108 only q0 patterns 8 order 110 cap 59
+## 117-twosites/free_returns.py
+21 private 3, seven alone 2, one insertion 1, exclusion certificate 1
+24 private 3, seven alone 2, one insertion 1, exclusion certificate 1
+32 private 3, seven alone 2, one insertion 1, exclusion certificate 1
+## 117-twosites/supplement.py
+21 3 repairs, 3 obstruction checks
+24 3 repairs, 3 obstruction checks
+32 3 repairs, 3 obstruction checks
+## 117-twosites/verify.py
+21 88 48 48
+24 94 51 51
+32 110 59 59
+## 118-shared/shared.py
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+J 3 prices 10 9 9, both paths, hub conflict, both cuts repaired
+J 2 prices 10 9 9, both paths, hub conflict, both cuts repaired
+J 1 prices 10 9 9, both paths, hub conflict, both cuts repaired
+## 118-shared/singleton.py
+prices 10 9 9, J 3, both arms blocked on all 8 cuts
+net gain 2, all site edges bare, all 6 site sets restore
+## 119-rank/control.py
+Forced selections [[0, 3, 6, 12], [0, 6, 7, 14], [0, 6, 12, 14], [1, 3, 6, 12]]
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+X = beta 13 W0 23 g = g_star 25 output 51 marks 311
+## 119-rank/obstruction.py
+order 243 prices 10 9 9
+W0 108 X = beta 36 r 72 g = g_star 69 cap 145
+protected edges 182 legal cross pairs 0 witness size 146
+marks 1430 to 1142
+## 119-rank/pay.py
+order 243 prices 10 9 9
+W0 108 X = beta 36 r 72 g = g_star 69 cap 145
+protected edges 182 legal cross pairs 0 witness size 146
+marks 1430 to 1142
+order arithmetic 13..43 and step 31 OK
+H hit, Q hit 0 maxima 4 4 4 3
+H hit, Q hit 1 maxima 3 3 3 2
+erased 3 completed 10 marks 1142 attained 145 old violation blocked
+direct repair marks 1428 attained 145
+## 119-rank/split.py
+order 243 prices 10 9 9
+W0 108 X = beta 36 r 72 g = g_star 69 cap 145
+protected edges 182 legal cross pairs 0 witness size 146
+marks 1430 to 1142
+mask 64 p [4, 5, 7, 12, 13] b [2, 3, 7, 8, 9, 10, 11]
+mask 9 p [4, 5, 7, 12, 13, 14] b [2, 3, 7, 8, 9, 10, 11, 12, 14]
+mask 20480 p [4, 5, 12, 13, 14] b [3, 8, 9, 10, 11, 12, 14]
+modified order 246 cap 145 C-set bounds 131 131 131
+splits 8 marks 1430 to 1142 attained 145
+## 120-domains/batches.py
+excursion 5 steps, 7 hybrids, 128 subsets
+tips 1 cost 2 safe maximum 4
+tips 2 cost 2 safe maximum 5
+## 120-domains/control.py
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+j lost marks 0 inside D 0
+k lost marks 1 inside D 0
+links 7 7 erased 14 destroyed triangles 14 bare blockers [(16, 18), (16, 64), (16, 65), (16, 70)]
+u shortest path 3 -> absent
+x shortest path 3 -> absent
+## 120-domains/coupled.py
+exchange deficits 0 to 3 1200 2064 768 64
+requests 1288 infeasible 42
+## 120-domains/off_tips.py
+ambient 4 P, augmented P, second side 4 3 3
+walk ab bz cz new set cdz
+walk ab az dz new set cdz
+second confined tip permits cdwz
+## 120-domains/private_ends.py
+fixed roots [6, 11, 15, 18] free roots [8, 14, 16, 19]
+pentagon link cases 202
+two local blocking arcs, one private witness per wing
+## 120-domains/reuse.py
+minimal link 10 constraints, both pins, both walks
+local exchanges 8 containing both pins 2
+## 120-domains/routed.py
+rank eligible 2054 require permutation 140
+split links 249 extra reversals 9
+## 120-domains/through.py
+pentagons agree, forced, exchange 1022 2 0
+paths agree, forced, exchange 1020 0 4
+three terminals, impossible insertions 961
+## 120-domains/tight.py
+bipartite tests 1248 independent blockers 192
+double blocker 8 tops, safe maximum 8
+sign reversing arcs 36
+## 120-domains/wing_rules.py
+pairs by disagreement count 6 12 12 6
+closed flips 78 blocking arcs 18
+## 121-fewtips/profile.py
+366 independent lists, 32 hit patterns, 30 tight
+18 sites, maxima by allowed groups: 3 4 4 5 4 5 5 6
+## 122-obstruction/blocker.py
+order 201 input 90 prices 10 9 9, paths 3 3, marks 1165 594
+maximum exterior 87 traces 9 row-0 patterns 49
+two-spoke example marks 596
+4 enlargements, 2 opposite traces, ordinary cap 91 paid output lower bound 91
+## 122-obstruction/paid.py
+column patterns 16807 unique obstruction [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+t 5 weights (7, 6) 4 enlargements, cap 143 marks 4173 to 2933 or 2936
+t 5 weights (1, 12) 4 enlargements, cap 143 marks 5673 to 4433 or 4436
+t 6 weights (12, 1) 4 enlargements, cap 144 marks 5677 to 4433 or 4436
+t 7 weights (7, 7) 4 enlargements, cap 155 marks 4656 to 3318 or 3321
+## 122-obstruction/rise.py
+order 233 prices 10 9 9, paths 3 3, marks 4173 2923
+ordinary maximum 13 block maxima 10/9 times (7, 6) host cap 143 trace sizes [140, 140, 140]
+local omissions 243 x 243, enlargements 4, site lists 366 universal output cap 144
+## 122-obstruction/shared.py
+site sets 394 using both 4 and 14 28 critical 4
+t 40 order 201 4 enlargements, input and output cap 90 marks 1165 to 600 site-6 pairs per enlargement 180
+t 41 order 203 4 enlargements, input and output cap 91 marks 1169 to 600 site-6 pairs per enlargement 180
+## 122-obstruction/test_guard.py
+## 122-obstruction/verify.py
+Guard family 20 linked False order 99 input 50 profiles 51 51 51 repaired 50 marks 599 to 293 traces 81
+chi 0 order 99 cap 50 safe 1171 feasible [100] marks 599 293
+chi 4 order 132 cap 72 safe 1171 feasible [100] marks 762 357
+chi 5 order 168 cap 96 safe 1171 feasible [0] marks 969 456
+chi 6 order 240 cap 144 safe 1171 feasible [0] marks 1446 717
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+chi 0 order 101 cap 51 safe 1171 feasible [100, 100, 100, 100] marks 619 311
+chi 4 order 134 cap 73 safe 1171 feasible [100, 100, 100, 100] marks 782 375
+chi 5 order 170 cap 97 safe 1171 feasible [0, 0, 0, 0] marks 989 474
+chi 6 order 242 cap 145 safe 1171 feasible [0, 0, 0, 0] marks 1466 735
+## 123-selection/double_sites.py
+independent site sets 366
+hit patterns 64 slack counts [(0, 56), (1, 6), (2, 2)]
+## 123-selection/sites.py
+4 groups, 21 sites, 16 profile checks passed
+5 groups, 25 sites, 32 profile checks passed
+## 125-gains/check.py
+12 [1, 16, 81, 170, 160, 66, 10]
+123 [1, 16, 80, 163, 144, 53, 7]
+## 125-gains/singleton.py
+independent [1, 14, 64, 128, 127, 64, 13, 0, 0, 0, 0, 0, 0, 0, 0]
+exceptions [('0467', 'dz', True)]
