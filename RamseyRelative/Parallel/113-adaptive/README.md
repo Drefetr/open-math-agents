@@ -1,0 +1,95 @@
+# 113 · Choose the quartet after seeing the sites
+
+**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The example is local and has slack at its actual cap.
+
+Base commit `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. This is a paper proof with a Python replay. No new compiled Lean or conjectural step is used.
+
+## Transfer theorem
+
+Use [Bare §§1–2](../../JointRepair/Bare.md) with the original finite simple $K_4$-free graph $G$, $S(G)\le C$, safe cycle roots $x,u,y,v,w,l$ about $a$, fixed minimum ambient rows of losses $10,9,9$ and the bare five-tip data. Thus $D=V\setminus(X_j\cup X_k)$ leaves fifteen labels outside, including all roots. Write $T_{rs}=N(r)\cap N(s)$, $H=D\cap T_{vw}$ including $p$, $T=D\cap T_{ux}$ of size four, $J=H\cap T$, $Q=T\setminus J$, $R=D\setminus(T\cup\{p\})$. Here $up$ is bare and $x$ misses $p$. For $r=u,x$ respectively take $A,B$ inside $(R\cap N(r))\setminus H$, including the tips in $R$ with partner $y,l$ respectively and all such domain points joined to $J$ by an edge supported in $D$. Support always means a common neighbour in $D$.
+
+For a family of deleted labels require ambient safety and the following coverage with guards $W_r\subseteq D$.
+
+1. Each bare contact of $r$ in $D$ belongs to $W_r$.
+2. Each supported edge in $G[D\cap N(r)]$ meets $W_r$.
+3. Each tip in $D$ of an edge $rs$ within the family belongs to $W_r\cup W_s$.
+
+Assume this explicitly for the six roots with empty guards at $y,l,v$, $H$ at $w$, $A\cup H\cup Q$ at $u$, and $B\cup Q$ at $x$. These are the ordinary hypotheses of [Guard.lean](../../JointRepair/Guard.lean). For any subfamily whose guards a selection avoids, we can adjoin it to an intrinsically safe selection in $G[D]$. Marks there persist in $G$, and the tests exclude every mixed bare edge and both types of mixed triangle.
+
+Use the triangle-free graph $F$ given by GUARD in [bare.py](../../JointRepair/bare.py), bits numbered from zero. Prescribe $A,B,H,Q$ on the sites of masks $192,52,3840,28672$ respectively. Choose final rows $U_i\subseteq D$ containing their prescriptions, independent in $G[D]$, with disjoint rows across each site edge. **Fix these rows once.** For each list below require a safe quartet $P_I\subset V\setminus D$ passing the three tests with the same guard $K_I=\bigcup_{i\in I}U_i$ at each of its members.
+
+| List | Sites | Payment in the example |
+|---|---|---|
+| 1 | 0,3,6,12 | $x,y,w,a$ |
+| 2 | 0,6,7,14 | $x,y,w,a$ |
+| 3 | 0,6,12,14 | $x,y,w,11$ |
+| 4 | 1,3,6,12 | $x,y,w,a$ |
+
+Then replacing the fifteen deleted labels by $F$ with these rows preserves order, clique exclusion and cap and strictly decreases marks.
+
+**Proof.** Keep $G[D]$ unchanged. No triangle meets a site by the three legality conditions. Thus all new edges are bare, and recomputing marks gives exactly the intrinsic marks of $G[D]$, losing at least the marked edge $yv$. A safe output projects to an intrinsically safe $E$ in $D$ and independent sites avoiding all contacts with $E$. Start with $y,l,v$. Add $w$ if the list hits the $H$ group, $u$ if it hits all of $H,Q,A$ groups, and $x$ if it hits both $Q,B$ groups. Their guards are missed. The replay enumerates all $2^{15}$ masks, retaining precisely independent ones and comparing their sizes with this count. Exactly the four displayed sets fall short. Each misses $E$ in its full row union and so returns its own quartet. This proves the cap. The order is $|D|+15=|R|+20$. At a least failing cap and order $M(C)+1$ with globally minimum marks this contradicts minimality. No structural induction hypothesis is used.
+
+Every displayed list contains 6 and meets both $\{0,3\}$ and $\{12,14\}$. Hence every union contains Guard's
+$U_6\cup(U_0\cap U_3)\cup(U_{12}\cap U_{14})$, proving inclusion.
+
+## Exact simultaneous constraints
+
+Assign to each $z\in D$ one set $L_z$ of sites containing its mandatory mask (bitwise union of applicable groups). Require $L_z$ independent in $F$ and $L_z\cap L_t=\varnothing$ on every $zt\in G[D]$. These are exactly legality by transposition. For each safe candidate quartet $P$ form a family $\mathcal B(P)$ of singletons from tests 1 and 3 and endpoint pairs from test 2, without filtering by guards. Require for each displayed $I$
+
+$$
+\bigvee_P\ \bigwedge_{b\in\mathcal B(P)}
+\left(I\cap\bigcup_{z\in b}L_z\ne\varnothing\right).
+$$
+
+This is necessary and sufficient for the stated test, with $U_i=\{z:i\in L_z\}$. A single site in $I$ suffices for each term. It is also exact for universal restoration of a fixed $P$ to every compatible $E$. A missed singleton itself witnesses failure, and a missed pair is intrinsically safe by support. The empty selection checks $P$ itself.
+
+**Allowing dependence on the selection.** The three free roots give $|E|\le C-3$. Sizes at most $C-4$ already fit four sites. Only $|E|=C-3$ needs a fourth label for the cap argument. For these sizes and each compatible $I$ one may ask for any safe $P$ with no $b\in\mathcal B(P)$ contained in $E$. This is exactly safety of $E\cup P$ by the mixed-conflict proof above. In fact the input cap rules out such a quartet at equality. Consequently the exact simultaneous constraint for this version is just
+
+$$
+ I\cap\bigcup_{z\in E} L_z\ne\varnothing
+$$
+
+for every displayed list and every intrinsically safe $E$ of size $C-3$. It is necessary even for the output cap itself since a missed selection combines with all four sites. It suffices by the ordinary argument. One may restrict to $E$ missing $A,Q$ since those contacts are mandatory. Such a tight selection must contain $p$ and meet $B,H$ by [Bare §2](../../JointRepair/Bare.md) (otherwise add $u$ when $p$ is absent, $x$ when $B$ is missed or $w$ when $H$ is missed). For $u$, all remaining contacts lie in $R$ or $J$, with marked spokes, and supported edges between these parts are covered by $A$, as are the crossing tips at $uy$. This uses Bare's crossing and return assumptions. No row may change between selections.
+
+## A realizable separation
+
+Use labels 0 through 5 for the cycle in order, 6 for the hub, $Y=7,\ldots,10$ and $L=11,\ldots,14$. In $D$ take $H=\{p\}=\{15\}$, $A=\{16,17\}$, $B=\{18,19\}$ and $Q=\{20,21,22,23\}$. Besides cycle and hub spokes give $Y,L,p,A,B,Q$ respectively the root neighbourhoods
+$\{y,v,w\},\{v,w,l\},\{u,v,w\},\{u,y\},\{x,l\},\{x,u,y,l\}$.
+
+Add two disjoint copies $Z,Z'$ starting at labels 24 and 35 of the Mycielski graph of a pentagon. In local order take cycle vertices $v_i$, their copies $d_i$ seeing $v_{i\pm1}$, then one apex seeing all copies. Join $Z$ completely to $Y\cup\{a\}\cup Q$ and $Z'$ to $L\cup A$. Include no further edges. The replay checks clique exclusion by independent common neighbourhoods, the ordinary tests, and the three minimum prices. For each pair delete endpoints and all tips, then at each end delete bare contacts and cover the remaining link edges. This is exact for ambient pair return since each remaining link edge is ambient-marked by the end itself. The two exclusive sides are disjoint. The replay tries every smaller cover on each side. Chosen extra deletions are $l,y,p$ for $ux$, $u,w$ for $yv$, and $v,x$ for $wl$. Thus $J$ is empty and the chosen rows have the required exteriors.
+
+Colour each block with classes $a_1,a_2,a_3,a_4$ by putting cycle indices $\{0,2\},\{1,3\},\{4\}$ with their corresponding copies in the first three classes and the apex in the fourth. Write primes for the second block. Add exactly these contacts to the prescribed rows.
+
+| Site | Added contacts |
+|---|---|
+| 0 | $a_3\cup a'_1$ |
+| 1 | $a_4$ |
+| 3 | $a_2$ |
+| 6 | $a_1$ |
+| 7 | $a_4$ |
+| 12 | $a'_2$ |
+| 14 | $a'_3$ |
+
+The rows are legal (in particular 1 and 7 are nonadjacent). Lists 1, 2 and 4 cover three colours of $Z$ each. List 3 covers three of $Z'$. The remaining class is independent. The designated top has only its block in $D$, all spokes marked, and no shared exterior contact with $x,y,w$. Those three are independent with independent marked exterior neighbourhoods. This verifies the payment table.
+
+**Why no legal redesign can use one quartet.** Every site in these lists has a neighbour in each of the $B,H$ site groups, as checked from $F$. Thus no such union contains any point of $B$ or $p$. Among roots, $u$ is excluded by $up$, and at most one each of $x,l$ and $v,w$ is possible by their uncovered tips. At most three roots qualify.
+
+Every other deleted label sees an entire block whose edges are all supported in $D$ via $Q$ or $A$. Covering its link needs at least three independent rows on that block. Otherwise the rows and the independent uncovered remainder would three-colour it. In a three-colouring the copies avoid the apex colour, so replacing each cycle vertex of apex colour by its copy's colour properly two-colours the odd cycle, impossible.
+
+For list 2, sites 6 and 7 already see $A$, excluding $Z'$. Only two rows remain for that block. For list 3, sites 12 and 14 already see $Q$, excluding $Z$. Thus list 2 must use a top from $Y\cup\{a\}$ and list 3 a top from $L$, with neither allowed to use the other's type. This proves the first forced split at list 3 in the displayed order, for all assignments. It excludes Guard §1's common shield by inclusion. The argument also persists on adding arbitrarily many extra exterior vertices seeing just $v,w$ to $H$. They require only the prescribed $H$ rows, and introduce no new conflicts for the payments (the new spokes are marked). The original price lower bounds persist by the same exclusive link edges and bare $up$, and the same covers work.
+
+## Replay and limits
+
+Run `python -B adaptive.py` here with Python 3.10+ and assertions enabled, standard library only. It imports the pinned JointRepair modules including [guard.py](../../JointRepair/guard.py) and runs the linked [GuardFamily](../../JointRepair/GuardFamily.md) control. Exact cap computations group identical open neighbourhoods (any selected twin allows all twins), then minimize deleted weight hitting every bare pair and triangle by branching on deleting or retaining a class. Retaining it removes it from constraints and forces out every pair partner. Counts below are unoriented.
+
+```text
+Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 marks 619 to 311 traces 45
+order 46 cap 31 prices 10 9 9 marks 267 to 106
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+no universal common quartet
+```
+
+The first remaining obstruction is simultaneous hitting of the tight selections under row legality in a minimum-marked failure. In the example even $D$ minus $A,Q$ has only 25 points, below 28. The separation concerns the coverage hypotheses alone. It gives no separation from other edits or a failure of Ramsey comparison. [JointRepair.lean](../../JointRepair/JointRepair.lean) and [SplitSites.lean](../../JointRepair/SplitSites.lean) supply the existing projection and profile background. The list-dependent change is proved above independently.
