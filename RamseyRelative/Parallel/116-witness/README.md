@@ -3,6 +3,8 @@
 Base **6c673c32fa0c636a110600bbd9a2e112e86d5bea** on research/rr-joint-repair.
 The source refresh matched the pin. The assignment branch was absent.
 
+**First failure.** [Section 7](#7-first-failure-excludes-the-construction-of-6) excludes the individual edge gluings and gives necessary crossing constraints for embedded copies.
+
 **Continuation.** [Section 6](#6-a-shared-sole-witness-does-not-suffice-continuation) proves that the shared sole-witness hypothesis alone is insufficient, even for a simultaneous erasure anywhere in the exterior.
 
 **Result (paper).** In the linked [GuardFamily §4](../../JointRepair/GuardFamily.md)
@@ -345,8 +347,7 @@ This is a local counterexample to the sufficiency of a shared
 sole-witness transversal. It does not assert first-failure order,
 minimum marks, or failure of cap-only comparisons allowing different
 returns or discards. In particular, the obstruction uses an
-edge-Ramsey subgraph. Whether additional extremal hypotheses exclude
-this mechanism is left open.
+edge-Ramsey subgraph. Section 7 treats the additional first-failure hypotheses.
 
 ### Finite interface check
 
@@ -364,3 +365,170 @@ absent, bare or marked spoke states per path, including unrealizable
 ones, testing the local contradiction. The Folkman input and the
 universal exclusion are paper arguments. The script does not construct
 a Folkman graph or require a solver. No Lean claim is made.
+
+## 7. First failure excludes the construction of §6
+
+**Answer (paper).** Yes for the Folkman copies glued along the
+individual spokes as in §6. There are two independent reasons.
+The private leaves give a strict decrease of marks. Even after dropping
+the leaves, a copy attached only through its two endpoints is separated
+too cheaply. More generally the fourteen interiors together require
+at least **79** further vertices to hit the crossing constraints defined
+below, even allowing hits inside the copies.
+
+We distinguish a copy glued along an edge (no other attachments) from
+a subgraph on the same vertices with arbitrary external incidences.
+The latter still gives the rigidity argument of §6. The bounds below
+constrain such embeddings and do not exclude all of them.
+
+### Same-order descent on the stated host
+
+Pick one copy and write $I$ for its vertices other than the endpoints
+$z,i$. Delete every edge incident to $I$ except the private leaf
+edges. In particular keep $zi$. This deletes marks and creates none.
+The output is a spanning subgraph, hence remains $K_4$-free.
+
+In any output-safe set replace every selected interior vertex by
+its own leaf. The leaf was absent because the leaf edge is bare,
+and distinct replacements are disjoint. The resulting set misses
+$I$ and is safe in the input. Indeed the leaves now have no selected
+neighbour, and off $I$ the induced edges are unchanged, with every
+output mark also an input mark. Thus the order stays $n$, the cap
+stays at most $C$, and the mark count drops strictly. This contradicts
+global minimum marks. The argument works with extra edges at the
+interior vertices provided the leaves remain private. It uses an
+exchange of selected labels, which §6 did not permit in its identity
+projection test.
+
+### Boundaries without leaves
+
+Assume a least failing cap $C$, order $M(C)+1$ and smaller-cap
+comparison for order only. We no longer need minimum marks.
+Suppose the fourteen edges $zi$ of §6 belong to fourteen copies of
+edge-minimal unsignable graphs inside $D$ with disjoint interiors,
+each interior avoiding the fifteen endpoints
+$P_*=\{z\}\cup B_*$. The copies need not be induced or isomorphic.
+Allow arbitrary additional incidences consistent with the host.
+Write $I_i$ for the interiors. Each has at least 17 vertices and
+contains at least seven neighbours of $z$, by the order and degree
+bounds $q\ge19$, $h_v\ge8$ for an edge-minimal unsignable subgraph
+in [111, Domains, opening](../111-synthesis/Domains.md).
+These bounds apply to the copies, independently of the ambient
+marked degrees. Any subset of $N_G(z)$ is ambient-safe by clique
+exclusion and the witness $z$. In particular $C\ge112$ by counting
+the fourteen endpoints other than $z$ and seven interior neighbours
+per copy.
+
+For any chosen collection of copies remove $z$ and their other
+endpoints. Use one block for each chosen interior and a last block
+for all remaining vertices. A **crossing constraint** is an ambient
+bare edge or an input triangle wholly outside the removed endpoints
+and meeting at least two blocks. A hit $X$ is a subset of those
+blocks meeting every crossing constraint. In particular a marked
+edge across blocks with all its witnesses removed costs nothing here.
+
+After removing $X$ take the actual ambient ranks of the surviving
+blocks. They sum to at most $C$, since ambient-safe sets on them
+unite. Whenever at least two blocks survive, each has rank below
+$C$. Its induced safe cap is at most that rank, so its order is at
+most the corresponding $M$ by induction. If merging triangle-free
+maxima at these ranks earns a total gain $g$ over the sum of their
+orders, then the total number $s$ removed satisfies
+$$s\ge g+1.$$
+Indeed $M(C)\ge \sum M(r)+g$ by monotonicity, whereas
+$M(C)+1-s\le\sum M(r)$. All ranks here retain the ambient marks
+while counting, even if some witnesses have been removed.
+
+We use the ordinary and prepared merges of
+[111, Bridge §§2,4](../111-synthesis/Bridge.md) and
+[110, §1](https://github.com/Drefetr/open-math-agents/blob/c49d28aa29e230de06c724853e5eb024c332f4fe/RamseyRelative/Parallel/110-prepared/README.md).
+Two positive ranks with larger at least three earn the smaller plus
+one. Two prepared children earn one more. For $k\ge2$ ranks
+$r_0\ge\cdots\ge r_{k-1}\ge3$ a gain of
+$$g_k=k-1+\lfloor k/2\rfloor-1+
+\sum_{j=0}^{k-1}\operatorname{popcount}(j)r_j$$
+follows by splitting recursively at the largest power of two strictly
+below the length. Each right subtree has smaller or equal rank sum.
+Each right turn charges the rank once, and there are $\lfloor k/2\rfloor-1$
+nodes with two internal children (the bottom pairs number
+$\lfloor k/2\rfloor$). At an ordinary node one may restart with
+maxima of its children's ranks, retaining at least the orders already
+earned. This uses no prepared structure on an arbitrary maximum.
+
+**One copy.** Even a single copy isolated at its endpoints in a host
+with the six safe roots outside it is impossible. Its interior has
+rank at least seven, the other block at least six, so $s=2$ cannot
+pay the required eight. This argument needs neither the other copies
+nor the linked family's hub repair. In the fourteen-copy setting,
+for the partition of any one copy a hit has size at least four.
+Indeed three or fewer hits leave rank at least four inside and at
+least $13\cdot7-3$ outside, requiring $s\ge6$ when $s\le5$.
+A hit confined outside that interior needs at least seven labels,
+since six or fewer leave both ranks at least seven.
+
+**All copies.** Now remove all fifteen endpoints. If $X$ avoids the
+interiors the fourteen ranks are at least seven. Their gain is at
+least $g_{14}(7,\ldots,7)=194$. A remaining outside block can be
+merged without losing anything, so $15+|X|\ge195$ and
+**at least 180 outside labels** are needed.
+
+Allow arbitrary hits. If $d$ labels of an interior are hit, the
+following lower bounds apply to its remaining ambient rank.
+
+| $d$ | 0 | 1 | 2–3 | 4–8 | 9–11 | 12–14 | 15–16 | 17 or more |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rank floor | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+
+Use the $7-d$ surviving neighbours and order at least $17-d$.
+For the order test, $M(1),\ldots,M(4)$ are at most $2,5,8,13$.
+The first two bounds follow from the elementary triangle-free
+Ramsey recurrence starting at $R(3,2)=3$. For the third, a
+triangle-free nine-vertex graph with independence at most three
+would have degrees at most three and at most five nonneighbours
+per vertex, forcing odd total degree. One more recurrence gives
+the fourth. Smaller-cap induction therefore gives the displayed
+rank floors. The last block contains the six safe roots and the hub
+before hits. For $e\le6$ hits there it retains rank at least
+$\max(1,6-e)$, and for $e\ge7$ use zero.
+
+Here is the full finite minimization. Round each deletion count down
+to the start of its bin, truncating $e$ at seven. Their sum $D_0$
+is a lower bound on $|X|$. Sort the $k$ interior floors at least
+three in decreasing order. At $k\ge2$ apply $g_k$ to them, then add
+$r+1$ for each other positive floor $r$, including the last block.
+Call the result $g$. Each sorted actual rank dominates its sorted
+floor, and subsequent ordinary merges earn at least the indicated
+amount since the initial total is at least six. Ignore zero floors,
+merging any such surviving blocks for free. Hence
+$$|X|\ge\max(D_0,g+1-15).$$
+For $k<2$ use only $D_0$. Permuting the fourteen counts has no
+effect, so the eight-bin multisets exhaust the cases.
+
+Run `python -B boundary.py` in this directory. The deterministic
+[checker](boundary.py) also compares the formula to recursive
+merging on every large-block list. Output on Python 3.13.4 follows.
+
+~~~text
+Cases with at least two large blocks 925080
+Bounds by k 168 156 144 132 120 108 96 85 84 80 80 79 83 85 91
+Minimum 79 matching 27
+Gain on fourteen intact interiors 194
+~~~
+
+Thus every hit has size at least 79. The union of a maximal disjoint
+family of crossing constraints is a hit, so at least **27 pairwise
+vertex-disjoint crossing constraints** must exist. This is a necessary
+condition, with no claim of sharpness. The unmodified §6 construction
+already fails the same two-block inequality with the leaves of one
+copy included in its interior block. In the all-copy test the leaves would instead
+count as outside contacts, so this regrouping matters.
+
+**Remaining question.** An edge-minimal Folkman subgraph somewhere
+in the host is unavoidable in a failure, since a good signing would
+give comparison by either triangle-free side. What is excluded here
+is the specific separated attachment used to protect the spokes.
+The proof does not decide whether overlapping copies, copies with
+enough crossing constraints, or another rigid subgraph can protect a
+shared sole witness in a minimizer. The descent and inequalities are
+paper proofs with the displayed finite arithmetic check. No new Lean
+compilation is claimed.
