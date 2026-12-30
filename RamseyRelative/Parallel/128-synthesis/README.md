@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [matching batches and blocked rectangles](BatchSwitches.md).** Alternating paths resolve a strict single-cell plateau. At a stalled cut the other certificates must block a whole rectangle, and Ramsey order charges distinct contacts and neighbouring deficits. See [targeted checks](batch_switches.py).
+**Start with [private rectangles and blocker costs](PrivateRectangles.md).** Jointly critical contacts either share an exposure or require extra contacts. The original cap gives a separate charge for endpoints with one old blocker. See [local checks](private_rectangles.py).
+
+[Matching batches and blocked rectangles](BatchSwitches.md) gives the preceding framework. Alternating paths resolve a strict single-cell plateau. At a stalled cut the other certificates must block a whole rectangle, and Ramsey order charges distinct contacts and neighbouring deficits. See [targeted checks](batch_switches.py).
 
 [Whole-cut rewiring](CutRewiring.md) gives the underlying criterion. The same contact graph must meet simultaneous matching requirements. Four crossing contacts suffice on the protected family even when arbitrarily many old bare edges must go. See [finite checks](cut_rewiring.py).
 
