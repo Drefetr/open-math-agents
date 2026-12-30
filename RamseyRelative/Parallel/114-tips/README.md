@@ -1,6 +1,6 @@
 # 114 · Returning both families on one selection
 
-**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair. [Sections 12–13](#12-no-isolated-matching-can-pay-for-any-deletion) rule out every isolated-matching repair in a new family, even after erasures. [Sections 14–17](#14-a-globally-rigid-example-without-a-matching-repair) give a family with all these obstructions and no nonempty global partial signing.
+**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair. [Sections 12–13](#12-no-isolated-matching-can-pay-for-any-deletion) rule out every isolated-matching repair in a new family, even after erasures. [Sections 14–17](#14-a-globally-rigid-example-without-a-matching-repair) give a family with all these obstructions and no nonempty global partial signing. [Sections 18–21](#18-what-changes-at-a-first-failure) exclude that entire family at first-failure order and give six necessary walks or paths with maximum-set witnesses.
 
 ## 1. Inputs and forced tips
 
@@ -533,3 +533,110 @@ small nonempty equality cases 423
 ~~~
 
 The script enumerates the $3^5$ block omissions, all nine choices with every subset of each alternating triple, the 27 possible crossing sign triples and the small equality masks. The two representative vertices stand for whole independent classes. For the finite trace tests one never-selected witness per marked nonroot edge models a fresh common neighbour of the corresponding copy. This suffices for the support check only. Rigidity and existence of the copies use the paper proof and the [edge Folkman theorem cited in §10](https://rucinski.home.amu.edu.pl/tra/zima11/DR.pdf). The script does not search for or instantiate a Folkman graph. There is no new Lean compilation.
+
+## 18. What changes at a first failure
+
+**Status.** I do not have a proof or a counterexample for coexistence at a genuinely minimum-marked first failure. There is a stronger necessary condition, using the order part of that hypothesis, which **rules out every example of §§14–17**. It also forces two further short alternating paths, one on each price-nine remainder, and odd walks at both private tips on the original $D$. The even steps must occur in actual maximum safe selections. Merely having surviving triangle witnesses is insufficient for this test.
+
+Assume the standing first-failure hypotheses of §1, $J=\varnothing$, $L=\{t\}$ and $Y=\{s\}$. Throughout §§18–21 write
+$$
+ q=C-3,\qquad R_j=G-X_j,\quad R_k=G-X_k.
+$$
+These subscripts distinguish the two single-row remainders from the old three-row exterior $R$. The two nines and their unique active crossing give $\Delta_2=8,\Delta_3=13$ by [MixedRows §2](../../JointRepair/MixedRows.md). Thus
+$$
+ |R_j|=|R_k|=M(q+1),\qquad |D|=M(q)-1.
+$$
+These statements use the pinned gain bounds, not a classification of lower-cap extremizers.
+
+### An avoidance condition on the same exterior
+
+Let $D'$ be the current graph on $D$ after **any** sequence of link erasures as in §8. Write $\mathcal E$ for its intrinsic safe $q$-sets. Every such set meets $H$, since otherwise it accepts all four paid roots in $G$. All safe sets of $D'$ have size at most $q$, by lifting and returning $y,l,v$.
+
+**Proposition.** No two disjoint independent sets of $D'$ can both meet every member of $\mathcal E$. In particular, for every independent $I$ disjoint from $H$ there is a member avoiding $I$. This includes $I=B$, $I=D\cap N_G(l)$ and $I=D\cap N_G(y)$ separately.
+
+Indeed add two adjacent sites with those two independent, disjoint rows. All new edges are bare. A violation of cap $q$ must use exactly one site and a member of $\mathcal E$ avoiding its row. A violation exists because the graph is $K_4$-free of order $M(q)+1$ and $q<C$. Now use $H$ as one row. The three example rows are independent by the paid-pair properties, remain independent after erasures and miss $H$.
+
+In particular **every independent transversal** $I$ of $\mathcal E$ gives a graph of order $M(q)$ and cap $q$ on adjoining one site on $I$. For the lower bound on its cap apply the proposition with the other row empty. In particular the family of these transversals is intersecting, and any transversal, independent or not, has size at least $\Delta_4-14\ge4$ because removing it leaves intrinsic cap at most $C-4$ and order $n-15-|I|$.
+
+A direct consequence on one and the same $E\in\mathcal E$ avoiding $D\cap N_G(l)$ is useful. Choose any private tips of $wl$, including tips not seeing $v$. Allow $x$ as an additional label precisely when it misses every chosen tip, since otherwise there is a triangle through $xl$. For each chosen label count as records its bare contacts in $E$ and the pairs of its neighbours forming an edge in $E$, using $G$. For every such choice of $b$ labels, at least $b$ deletions are needed to hit the records. Indeed $y,l,v$ return, and the tips are independent, see $l$ on marked edges, and lie outside $X_j,X_i$. There is no crossing conflict through $l$ on $E$, and the other paid contacts and possible chord are covered as in §2. Delete the hit and return all chosen labels. At $x$ alone the only possible record is a supported pair from $Q$ to $R\cap N(x)$ since $x$ misses $p$. Thus a maximum missing even the whole old $l$ neighbourhood must use such a pair, and on that selection **every** private tip of $wl$ has its own bare or pair obstruction. The same argument on missing $N_G(y)$ uses the private tips of $yv$ and $u$, now counting the bare singleton $p$ at $u$ as well.
+
+### Why the preceding globally rigid family fails
+
+In §§14–17 let $B_*$ be the entire first representative class. It lies in $B$, so the proposition would require an intrinsic safe set of size $C-3=120W_*+174$ in the exterior avoiding $B_*$. This is impossible for **all** the erasure states of that family.
+
+Use the §16 occupied-type count. At most 119 types cost at most $119W_*+100+N$, too few. At 120 types the special star has lost at least half a basic type by omission of $B_*$, again too few. At star 10 the excess over $120W_*$ is at most $3+144$. At any ordinary star it is at most
+$$
+ 33+132+2+6=173.
+$$
+Indeed the omitted-point charges for forbidden finite points are unchanged, and the 132 helper pairs still contribute at most 132. None of the six roots remains and only **two** of the six neutral labels are in $D$, leaving these two and the six $z$ points. The helper edges and the charges are bare in the exterior. Thus the adjacent sites on $H,B_*$ give a strict order contradiction at a first failure without a wholesale replacement of the host. This argument depends on the first-failure order equation, which the examples themselves do not have.
+
+## 19. A maximum-set version of the alternating path test
+
+Call an intrinsic safe set of size $m$ a top in this section. Let $K$ be a graph of order $M(m)$, $m<C$, of intrinsic cap at most $m$. Take a contact set $V$ inducing a triangle-free link $L_0$ in $K$. Assume that after adding a new vertex on any subset of $V$, every safe selection **omitting the new vertex** has size at most $m$, with all marks recomputed. It is enough that every promoted old edge has an ambient witness and the old cap argument works with those ambient marks.
+
+Let $F\subseteq V$ be independent. Suppose every top in $K$ avoiding $F$ contains both ends of some edge of $L_0$. The following stronger condition is necessary.
+
+* For every independent $X$ between $F$ and $V$, put $Y_X=N_{L_0}(X)$. There is a top $E$ missing $X$ such that **all** its selected link edges meet $Y_X$ and there is at least one such edge. Every selected point of $V\setminus Y_X$ must have a neighbour in $V\setminus Y_X$ in the link, whether or not that neighbour is selected.
+* There is an odd walk between forced points, with every even step contained in a top missing $F$. In a bipartite link this can be taken to be a simple path, with **distinct** tops for its even steps. Each such top omits both endpoints of the path.
+
+**Proof.** Attach the new vertex to $U=V\setminus Y_X$. The graph has no four-clique and order $M(m)+1$. An intrinsic safe set of size $m+1$ is forced by smaller-cap comparison. It uses the new vertex. Its remaining $m$ points form a top already in $K$, since any pair newly marked by the site cannot be selected with it. Spokes to $X$ are bare. Any link edge selected has an end outside $U$, and a selected contact in $U$ cannot be isolated there. This proves the first assertion.
+
+Start with $X=F$, and store an empty walk at each forced vertex. Take such a top. Choose a selected link edge $bc$ with $b\in Y_X$, and take $a\in X$ adjacent to $b$. If $c\notin Y_X$, add $c$ to $X$, storing the walk to $a$ followed by $a,b,c$, with this top certifying $bc$. Independence persists. No subsequent top can be this one because $c$ is now forbidden. When $c\in Y_X$, choose $d\in X$ adjacent to $c$ and concatenate the walk to $a$, the segment $a,b,c,d$, and the reversed walk to $d$. The process has to stop since each continuation adds a point. This proves the odd-walk claim. In a bipartite link the two stored walks are on opposite sides at their even positions, so cannot share a stored extension. Their certificates and the last one are distinct. Repetitions can be removed in even-length segments without changing step parity. Since the forced set is independent, the path has length at least three. $\square$
+
+An extra independent set anticomplete to $V$ may be attached to the site as well, whenever the same cap argument holds. This forces all these tops to miss that set. For a bare row in the first assertion there is no issue with promotion. For marked rows one cannot automatically start with an arbitrary erasure of $K$, since the site might re-mark a spoke on which the lifting argument depended.
+
+## 20. Six applications at the first failure
+
+Use unedited graphs in the marked-row tests below. All six applications use §19 on an **actual** remainder or on the specified one-site extension. In particular they do not replace a remainder by a triangle-free Ramsey maximizer.
+
+### The two arms
+
+Adjoin to $D$ a vertex $h_*$ with row $H$, obtaining $K$ of order $M(q)$. It has cap at most $q$ since $y,l,v$ return and using $h_*$ permits $w$ too. Apply §19 at $m=q$ for $r=x,u$ with
+$$
+ V=D\cap N_G(r),\quad
+ F=(D\cap T_{rc})\cup\{z\in D:rz\text{ bare in }G\},\qquad
+ (r,c)=(x,l),(u,y).
+$$
+Promoted edges are witnessed by $r$ and the old spokes at $h_*$ stay bare. If a top misses $F$ and uses no link edge, return also $r$, contradicting the cap. This uses the chord rule and the fact that no tip of $vw$ in $D$ sees $y,l$. The link is bipartite on $Q$ and the other contacts, with $p$ isolated at $u$. Consequently the paths of [Guard §2](../../JointRepair/Guard.md) must have length 3, 5 or 7 with the stronger certificates of §19. Their even edges are supported in $D$, since both endpoints cannot be in the independent $H$. Each certificate projects either to a $q$-set in $D$ meeting $H$, or a $(q-1)$-set there missing $H$.
+
+### The two private tips
+
+Use the same $K$ and $m=q$. For $(b,c)=(t,l),(s,y)$ take
+$$
+ V=(D\cap N_G(b))\cup\{h_*\},\qquad
+ F=\{h_*\}\cup(D\cap T_{bc})\cup\{z\in D:bz\text{ bare in }G\}.
+$$
+The site on $H$ is isolated **in this link** since $b$ misses every member of $H$. The other forced points are independent by clique exclusion and bareness. Promotions in $D$ have witness $b$, and no edge of the old site is promoted. A top missing $F$ lies wholly in $D$. If it has no link edge, return $y,l,v,t$ or $y,w,l,s$ respectively. In the first case $t$ lies off $X_j$, and the possible common contacts with $l$ were forced out. The second uses $s$ off $X_k$ and forces out common contacts with $y$. The chord $yl$ if present has only tip $a$.
+
+Thus at **each** private tip there is an odd walk in its link on $D$ between points of $D\cap T_{bc}$, possibly with the same start and end. The other forced points are isolated. Every even step belongs to an intrinsic $q$-set on $D$ missing **all** the indicated bare contacts and common contacts with $c$, and meeting $H$. In particular each private tip has a common contact with its own outer root in $D$ that has a neighbour in this link. If the link is bipartite, the two ends must be different. This is a rank-based obstruction even when the independent-site quartet test fails.
+
+There is also an opposite kind of maximum. Attach the site on **all** of $V$ instead. Again a $(q+1)$-set is forced, using the new vertex, hence missing $h_*$. Its old part $E$ is a $q$-set on $D$ meeting $H$, and $E+b$ is intrinsically safe on $D+b$ by copying the site. Thus $E$ must meet $T_{bc}$ by the corresponding quartet. For $b=t$, trying $x,y,v,t$ forces an edge from $Q$ to $(E\cap R)\cup\{t\}$ in the $x$ link on $E+t$. Indeed $x$ misses $p$, and its contacts off $X_i$ are independent and marked. For $b=s$ use $u,w,l,s$ and obtain either $p\in E$ or an edge from $Q$ to $(E\cap R)\cup\{s\}$ in the $u$ link on $E+s$. This follows from the same row check, now retaining the bare-spoke exception. An edge to the private tip here need not be supported on $D$.
+
+### Two further short paths on the single-row remainders
+
+For the first orientation take $K=R_j$, $m=q+1$, $r=w$, $b=t$ and $c=l$. For the other take $K=R_k$, $r=v$, $b=s$ and $c=y$. In both cases use
+$$
+ V=K\cap N_G(r),\qquad F=K\cap T_{vw}=H\cup\{b\},
+$$
+identifying a graph with its vertex set in intersections. The equality for $F$ uses the singleton hypothesis and the exact private memberships. Indeed the extra labels of the opposite row are the two remaining roots and its four private labels. Of those only the private own-pair tips seeing the crossing can be common neighbours. In the first orientation $x,l$ cannot see both $v,w$, and an exclusive at $l$ misses $w$. In the second $u,y$ cannot see both, and an exclusive at $y$ misses $v$.
+
+The paid pair returns to any ambient-safe selection of $K$, so the promotion test holds with witness $r$. All spokes at $r$ are marked by its unit cost. A top avoiding $F$ with no link edge accepts $r$ as well, impossible. The link has shores $T_{rc}\cap K$ and its complement in $V$ by that same unit cost, since the opposite crossing root is absent. The forced points on the first shore consist of just $b$, and on the other shore they are $H$. Therefore there must be a simple odd path
+$$
+ b\longrightarrow H
+$$
+of length 3, 5 or 7, with a distinct intrinsic $(C-2)$-set on **this single-row remainder** missing $H,b$ for each even step. The length bound uses at most four private tips on the first shore. In particular each arm of the nine-nine crossing needs at least one further private own-pair tip.
+
+There is a complementary forced maximum here too. Put $O=V\setminus T_{rc}$. For **every** independent extension $I\supseteq O$ in $K$, add a site on $I$. It forces a $(C-2)$-set $E$ in $K$ avoiding $I$. Every such maximum contains $b$, since the remaining contacts at $r$ are independent and the only possible crossing obstruction is $b$. Thus $E$ avoids $H$ and contains $b$. The set $E$ with the paid pair and $r$ added has size $C+1$, no bare edge and **exactly one triangle**, $vwt$ or $vws$. Also $E-b$ must contain a label outside $D$, since it has size $q$ and misses $H$, while ambient-safe sets on $D$ missing $H$ have size at most $q-1$. These maxima are not asserted to coincide with the even-step certificates.
+
+## 21. Boundary and checks
+
+At a genuine minimum-marked first failure, the earlier guard and transversal conclusions are already necessary. The new restrictions use **smaller-cap induction**, once the exact row costs and gaps have been obtained. They explain why the previous construction, even with global signing rigidity and the strict matching bound, does not extend to the first-failure order. The missing step is to rule out the simultaneous maximum families of §§18–20 or construct a genuine first failure. The forced sets may change with the site row. No argument here identifies all their witnesses on one selection.
+
+Run `python -B saturation.py` from this directory. Output with Python 3.13.4 follows.
+
+~~~text
+five-point link tests 9796 blocked 552
+ordinary excess over 120W at most 173 required 174
+~~~
+
+The control enumerates all labelled triangle-free links on five points and all subgraphs designating possible pair records, with forced sets $\{0\}$ and $\{0,1\}$ when independent. For the abstract family of forced singletons and designated pairs missing the forced set, it compares direct enumeration of all contact rows, the growing-walk algorithm and the pinned closure. It also checks the numerical offsets of §18. These are small algorithm controls only. The order implications and all six applications are paper proofs. No new Lean compilation or fixed-order Ramsey exclusion is claimed.
