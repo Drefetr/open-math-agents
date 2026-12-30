@@ -89,9 +89,15 @@ More generally in a minimum-marked failure every $h\in H$ has $vw$ in a nonbipar
 
 There is a joint restriction from the price rows. Every $h\in H$ must see a private tip of $yv$ missing $w$ or a private tip of $wl$ missing $v$. Indeed some link neighbour must leave the edge $vw$ at $v$ or $w$. At $v$ such a point belongs to $T_{yv}$. To see this, $y$ misses $h$, the old contacts outside the mate and tips have the singleton exclusive cover $w$ by [MixedRows §3](../../JointRepair/MixedRows.md), and the leaving edge avoids $w$. The hub and all other tips seeing $w$ miss $h$ by independence of $T_{vw}$. The remaining tips are private by the exact intersections. The same argument holds at $w$. By the signing argument of [Reopening §2](../../JointRepair/Reopening.md) at least one private tip on each side sees both $v,w$. Of at most four private tips per side, at most three per side therefore remain available to meet $H$. The family has none available.
 
-## 5. Scope and replay
+## 5. Nonuniversal contacts after completion
 
-The original family and its universal bare-witness mechanism are excluded. The proof does not settle an arbitrary configuration with both supported paths. A larger set of witnesses with more complicated contacts to $H'$ could defeat the payment lemma while $W_0$ has no four-neighbourhood cover. No exclusion of that case is claimed.
+[Split §§1–4](Split.md) extends the repair to contacts that can coexist with other tips. Fix the completed full-guard output $K$ at equality and a compulsory $b\in B$. If $K$ violates, partition its common witnesses at $p,b$. For each witness erase one of the two spokes, then ensure $pb$ is present and bare. This time the edit follows completion. It uses just one partition for the entire graph.
+
+**Consequence.** Either $r+g\le C-5$, a same-order repair exists, or for every such choice there is one common witness $z$ and two possibly different safe $C$-sets off $p,b$ in $K$ containing $z$. One set must hit both $H'$ and $A\cup Q\cup J$. The other must hit $(B-\{b\})\cup Q$. Each must satisfy the corresponding site and rank tests in Split. In particular, if each common witness has at most $g-1$ points in $(A\cup Q\cup X\cup U)-\{b\}$ outside its bare neighbourhood in $K$, erasing all the $p$ spokes to the common witnesses repairs in the equality case. With at most $g-2$ points every split repairs.
+
+The proof uses minimal sets of erasures separately at each endpoint. It permits marked spokes and does not transfer any selection between guards. [Split §5](Split.md) gives a family with nonuniversal witnesses where the missing contacts cannot simply be filled as bare edges. Excluding the two-sided obstruction in general remains open.
+
+## 6. Scope and replay
 
 These are paper results with no new Lean claim. From this directory run the following with Python 3.10 or later. [pay.py](pay.py) imports the [obstruction checker](obstruction.py), then enumerates all compatible independent site subsets in each hit pattern, computes the spoke edits and completion, recomputes marks, audits clique exclusion and checks attaining sets. The order check verifies the arithmetic on the cited inputs. The upper cap proofs are in §§2–4.
 
