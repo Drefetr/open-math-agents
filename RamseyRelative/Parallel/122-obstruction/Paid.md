@@ -180,5 +180,4 @@ clique exclusion and equality witnesses. These finite checks supplement
 the family proof. No new compiled Lean result is claimed.
 
 This excludes Rise from minimum-marked failures at its stated order and
-cap. The open structural question is whether another mixed host can
-defeat paid rows at arbitrary sites with a strict total mark budget.
+cap. The [subsequent construction](Blocker.md) defeats arbitrary paid rows on a different mixed family.

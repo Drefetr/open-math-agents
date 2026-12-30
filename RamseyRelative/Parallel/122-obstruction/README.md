@@ -1,4 +1,15 @@
-# 122 · Ten paid marks repair the entire Rise family
+# 122 · A mixed host defeating paid spokes at arbitrary sites
+
+**[Paid-spoke obstruction](Blocker.md).** For every integer $t\ge40$
+there is a mixed host of order $2t+121$ and cap $C=t+50$ where every
+four-clique-free augmentation with disjoint rows at adjacent sites
+has safe size at least $C+1$. This includes marks on prescribed spokes,
+all four class enlargements and every strict total mark budget.
+The proof works even without a budget. Nine exterior selections suffice
+for all rows. The example of order 201 has cap 90 and forces at least
+91. Run [blocker.py](blocker.py) with `python -B blocker.py`.
+
+## Earlier result · Ten paid marks repair the entire Rise family
 
 **[Paid repairs and sharp lower bound](Paid.md).** With prescribed
 spokes kept bare, ten marked spokes at site 0 plus two bare additions
