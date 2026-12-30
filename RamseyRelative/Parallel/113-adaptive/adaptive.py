@@ -55,8 +55,7 @@ def covers(P, rows):
     return True
 
 
-def run():
-    guard.run(21,True)
+def build():
     for i in range(6):
         edge(g,i,(i+1)%6)
     join(mask(6),63)
@@ -68,6 +67,12 @@ def run():
     join(Q,mask(0,1,2,5))
     a,b,c,d = block(24,Y | mask(6),Q)
     e,f,h,_ = block(35,L,A)
+    return a,b,c,d,e,f,h
+
+
+def run():
+    guard.run(21,True)
+    a,b,c,d,e,f,h = build()
     before = audit(g,V)
     i = price(g,0,1,(mask(5),mask(2,15)))
     j = price(g,2,3,(mask(1),mask(4)))

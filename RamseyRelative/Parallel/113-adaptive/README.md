@@ -1,12 +1,12 @@
-# 113 · Choose the quartet after seeing the sites
+# 113 Â· Choose the quartet after seeing the sites
 
-**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The example is local and has slack at its actual cap.
+**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard Â§1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. Both examples are local.
 
 Base commit `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. This is a paper proof with a Python replay. No new compiled Lean or conjectural step is used.
 
 ## Transfer theorem
 
-Use [Bare §§1–2](../../JointRepair/Bare.md) with the original finite simple $K_4$-free graph $G$, $S(G)\le C$, safe cycle roots $x,u,y,v,w,l$ about $a$, fixed minimum ambient rows of losses $10,9,9$ and the bare five-tip data. Thus $D=V\setminus(X_j\cup X_k)$ leaves fifteen labels outside, including all roots. Write $T_{rs}=N(r)\cap N(s)$, $H=D\cap T_{vw}$ including $p$, $T=D\cap T_{ux}$ of size four, $J=H\cap T$, $Q=T\setminus J$, $R=D\setminus(T\cup\{p\})$. Here $up$ is bare and $x$ misses $p$. For $r=u,x$ respectively take $A,B$ inside $(R\cap N(r))\setminus H$, including the tips in $R$ with partner $y,l$ respectively and all such domain points joined to $J$ by an edge supported in $D$. Support always means a common neighbour in $D$.
+Use [Bare Â§Â§1â€“2](../../JointRepair/Bare.md) with the original finite simple $K_4$-free graph $G$, $S(G)\le C$, safe cycle roots $x,u,y,v,w,l$ about $a$, fixed minimum ambient rows of losses $10,9,9$ and the bare five-tip data. Thus $D=V\setminus(X_j\cup X_k)$ leaves fifteen labels outside, including all roots. Write $T_{rs}=N(r)\cap N(s)$, $H=D\cap T_{vw}$ including $p$, $T=D\cap T_{ux}$ of size four, $J=H\cap T$, $Q=T\setminus J$, $R=D\setminus(T\cup\{p\})$. Here $up$ is bare and $x$ misses $p$. For $r=u,x$ respectively take $A,B$ inside $(R\cap N(r))\setminus H$, including the tips in $R$ with partner $y,l$ respectively and all such domain points joined to $J$ by an edge supported in $D$. Support always means a common neighbour in $D$.
 
 For a family of deleted labels require ambient safety and the following coverage with guards $W_r\subseteq D$.
 
@@ -49,7 +49,7 @@ $$
  I\cap\bigcup_{z\in E} L_z\ne\varnothing
 $$
 
-for every displayed list and every intrinsically safe $E$ of size $C-3$. It is necessary even for the output cap itself since a missed selection combines with all four sites. It suffices by the ordinary argument. One may restrict to $E$ missing $A,Q$ since those contacts are mandatory. Such a tight selection must contain $p$ and meet $B,H$ by [Bare §2](../../JointRepair/Bare.md) (otherwise add $u$ when $p$ is absent, $x$ when $B$ is missed or $w$ when $H$ is missed). For $u$, all remaining contacts lie in $R$ or $J$, with marked spokes, and supported edges between these parts are covered by $A$, as are the crossing tips at $uy$. This uses Bare's crossing and return assumptions. No row may change between selections.
+for every displayed list and every intrinsically safe $E$ of size $C-3$. It is necessary even for the output cap itself since a missed selection combines with all four sites. It suffices by the ordinary argument. One may restrict to $E$ missing $A,Q$ since those contacts are mandatory. Such a tight selection must contain $p$ and meet $B,H$ by [Bare Â§2](../../JointRepair/Bare.md) (otherwise add $u$ when $p$ is absent, $x$ when $B$ is missed or $w$ when $H$ is missed). For $u$, all remaining contacts lie in $R$ or $J$, with marked spokes, and supported edges between these parts are covered by $A$, as are the crossing tips at $uy$. This uses Bare's crossing and return assumptions. No row may change between selections.
 
 ## A realizable separation
 
@@ -76,7 +76,7 @@ The rows are legal (in particular 1 and 7 are nonadjacent). Lists 1, 2 and 4 cov
 
 Every other deleted label sees an entire block whose edges are all supported in $D$ via $Q$ or $A$. Covering its link needs at least three independent rows on that block. Otherwise the rows and the independent uncovered remainder would three-colour it. In a three-colouring the copies avoid the apex colour, so replacing each cycle vertex of apex colour by its copy's colour properly two-colours the odd cycle, impossible.
 
-For list 2, sites 6 and 7 already see $A$, excluding $Z'$. Only two rows remain for that block. For list 3, sites 12 and 14 already see $Q$, excluding $Z$. Thus list 2 must use a top from $Y\cup\{a\}$ and list 3 a top from $L$, with neither allowed to use the other's type. This proves the first forced split at list 3 in the displayed order, for all assignments. It excludes Guard §1's common shield by inclusion. The argument also persists on adding arbitrarily many extra exterior vertices seeing just $v,w$ to $H$. They require only the prescribed $H$ rows, and introduce no new conflicts for the payments (the new spokes are marked). The original price lower bounds persist by the same exclusive link edges and bare $up$, and the same covers work.
+For list 2, sites 6 and 7 already see $A$, excluding $Z'$. Only two rows remain for that block. For list 3, sites 12 and 14 already see $Q$, excluding $Z$. Thus list 2 must use a top from $Y\cup\{a\}$ and list 3 a top from $L$, with neither allowed to use the other's type. This proves the first forced split at list 3 in the displayed order, for all assignments. It excludes Guard Â§1's common shield by inclusion. The argument also persists on adding arbitrarily many extra exterior vertices seeing just $v,w$ to $H$. They require only the prescribed $H$ rows, and introduce no new conflicts for the payments (the new spokes are marked). The original price lower bounds persist by the same exclusive link edges and bare $up$, and the same covers work.
 
 ## Replay and limits
 
@@ -92,4 +92,61 @@ order 46 cap 31 prices 10 9 9 marks 267 to 106
 no universal common quartet
 ```
 
-The first remaining obstruction is simultaneous hitting of the tight selections under row legality in a minimum-marked failure. In the example even $D$ minus $A,Q$ has only 25 points, below 28. The separation concerns the coverage hypotheses alone. It gives no separation from other edits or a failure of Ramsey comparison. [JointRepair.lean](../../JointRepair/JointRepair.lean) and [SplitSites.lean](../../JointRepair/SplitSites.lean) supply the existing projection and profile background. The list-dependent change is proved above independently.
+The first remaining obstruction is simultaneous hitting of the tight selections under row legality in a minimum-marked failure. In the original example even $D$ minus $A,Q$ has only 25 points, below 28. The separation concerns the coverage hypotheses alone. It gives no separation from other edits or a failure of Ramsey comparison. [JointRepair.lean](../../JointRepair/JointRepair.lean) and [SplitSites.lean](../../JointRepair/SplitSites.lean) supply the existing projection and profile background. The list-dependent change is proved above independently.
+
+## Tight separation at the input cap
+
+**Theorem.** There is a mixed host on 84 vertices with minimum prices $10,9,9$ and exact safe cap 48. The prescribed rows alone give exact cap 49. List-dependent coverage gives exact cap 48 with 231 marked edges in place of 468. No legal choice of rows admits Guard Â§1's universal backup quartet, even with the four full unions tested separately for one common quartet.
+
+### Extension of the example
+
+Keep the labels and joins of the 46-vertex example, with the following changes. When enlarging a vertex use independent twins with the same open neighbourhood, extending joins completely between enlarged classes.
+
+* Enlarge $B$ to three vertices and join $A$ completely to $B$. Add five points $H_0$ seeing precisely $v,w$ and all of $Q$. Now $H=H_0\cup\{p\}$.
+* In $Z$ enlarge $d_0$ and the apex to five vertices each. In $Z'$ enlarge the corresponding vertices to four each. Write $X$ for these four classes together, of total size 18.
+* Give each of the other nine vertices in each block its own new pendant neighbour. Let $W$ be these 18 leaves.
+
+All the new joins between $A,B$ and between $H_0,Q$ are bare by disjoint neighbourhoods. The leaves have bare spokes. A twin expansion preserves clique exclusion, and each point of $H_0$ has triangle-free neighbourhood. The new bare joins cannot create a clique of size four. Root contacts give exactly the same extra price deletions as above. The replay repeats minimum-cover verification, the ordinary tests and the clique audit on this graph. In particular $J$ stays empty, $up$ stays bare and $|D|=69$, $|R|=64$.
+
+### Exact input cap
+
+Use the following disjoint partition of the entire host. All bounds use ambient marks.
+
+| Part | Bound | Reason |
+|---|---:|---|
+| $A,B,x,l$ | 4 | At most one shore of the bare join. Taking any $B$ forbids the full pair $xl$, and $|A|=2$. |
+| $Q,H_0,v,w$ | 6 | The same argument with $|Q|=4$ and $|H_0|=5$. |
+| $u,p$ | 1 | Bare edge |
+| $y$ | 1 | Singleton |
+| The 18 leaf pairs | 18 | One per bare pair |
+| $Y\cup\{a\}$ and the two enlarged classes in $Z$ | 10 | Three parts of size five with all cross edges |
+| $L$ and the two enlarged classes in $Z'$ | 8 | Three parts of size four with all cross edges |
+
+A selection meeting all three parts in either last row contains a triangle. Summing gives 48. Set
+$$
+ E=B\cup H\cup X\cup W.
+$$
+It has size 45 and is intrinsically safe on $D$. Its only edges are the two complete bipartite joins between enlarged classes, supported respectively by $Q$ and $A$ within $D$. Adjoin $y,l,v$ by ordinary coverage to attain 48 in the input.
+
+### Both output caps and the universal exclusion
+
+With just the prescribed rows $E$ avoids the contacts of **each** exceptional list, so all four give 49. No list can give more. Ordinary lists transfer in full, and every exceptional list transfers three of its four sites by the free roots.
+
+Use the payment table and row additions above, giving each twin the colour of its original and no added contacts to leaves. Prescribe the enlarged $B,H$ in full. The same three-colour covers of the relevant block still work because each omitted colour is independent. The replay verifies legality and all coverage tests directly. The transfer gives at most 48. For equality use $E$ with sites $12,13,14$, which are independent and see only $Q$ and possibly the second and third colours of $Z'$, all missed. Neither output has any triangle through a site. Recomputing the intrinsic marks on $D$ gives 231 in both.
+
+The exclusion proof survives every optional row redesign. The same $B,p$ restrictions limit root-only payments to three. In list 2 the two $A$ sites still exclude all of $Z'$, and in list 3 the two $Q$ sites still exclude all of $Z$. Each block contains its original eleven vertices with all original edges supported in $D$. Two independent rows cannot cover these edges by the pentagon argument. Thus the forced split holds on the very host with cap overshoot.
+
+This is a separation of **Guard Â§1 coverage**, with real overshoot before augmentation. A weaker test asking only to hit all tight selections can succeed with a single contact here. In fact any intrinsic selection of size 45 compatible with a prescribed exceptional list extends by $y,l,v$ to equality in every partition bound. Since no top is then selected it contains all of $X$. Site 6 alone can therefore hit every such selection by one point of the enlarged $d_0$ in $Z$, which misses $A$ and belongs to no prescribed group. This distinction leaves open the general simultaneous hitting problem in a first failure.
+
+### Tight replay
+
+Run `python -B tight.py` in this directory with the same dependencies. It uses the shared constructor from adaptive.py, verifies the partition bounds by ambient subset enumeration on the small parts and complete joins on the large ones, checks the attaining sets, and repeats the independent-list and two-row exclusions. The upper bounds for the outputs follow from the transfer proof. This is a paper argument with a deterministic replay, with no new Lean claim.
+
+```text
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 84 prices 10 9 9 exterior 45
+caps 48 49 48 marks 468 231 231
+```
