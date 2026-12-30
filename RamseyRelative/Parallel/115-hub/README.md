@@ -1,6 +1,6 @@
 # 115 · Paying for two copies of a hub contact
 
-A supported odd cycle can force marked rows at **both 0 and 3**. One copy is paid by the deleted hub spokes. The second can use other deleted marks. On the family below the minimum cost of the two copies is exact, even allowing unequal extra rows. The first tie is at 308 added vertices.
+A supported odd cycle can force marked rows at **both 0 and 3**. One copy is paid by the deleted hub spokes. The second can use other deleted marks. On the family below the minimum cost of the two copies is exact, even allowing unequal extra rows. The first tie is at 308 added vertices under the fixed hub return. **Switching quartets saves 308 marks at the tie** and is optimal on a modified family below.
 
 ## Paper theorem
 
@@ -59,7 +59,60 @@ The two original hub contacts $c_a,d_a$ are forced by $y,w$. Keep $c_a$ at 6 and
 
 Indeed none can occur at 6,7,12,14 since that would mark a core spoke. For $\{0,6,12,14\}$ only 0 remains. Every edge must have an endpoint at 0, and if exactly one occurs there its spoke must be bare. Otherwise the two endpoints and these sites are safe but cannot return the hub. If any vertex is absent at 0, its neighbours are present on bare spokes, so all their neighbours are absent. Propagating along paths gives a bipartition, impossible. Thus all occur and all are marked. Site 1 is adjacent to 0, excluding these vertices there. Now $\{1,3,6,12\}$ leaves only 3 and the identical argument forces the second copy.
 
-In the family, the intrinsic count starts at 311, the host count at 619. With $e$ edges of the enlarged cycle the increments are $e+2m$ intrinsically and $e+3m$ in the host, since every added edge is marked and no old edge changes status. The construction attains the lower bound of $2m$ new spokes. Hence the best saving under these rules is $308-m$. At 308 the tie cannot contradict minimality. This obstruction concerns universal restoration by the specified quartet. Other returns, changes to the core or direct cap arguments remain open here. These are local hosts with no claim of first failure.
+In the family, the intrinsic count starts at 311, the host count at 619. With $e$ edges of the enlarged cycle the increments are $e+2m$ intrinsically and $e+3m$ in the host, since every added edge is marked and no old edge changes status. The construction attains the lower bound of $2m$ new spokes. Hence the best saving under these rules is $308-m$. At 308 the tie cannot contradict minimality. This obstruction concerns universal restoration by the specified quartet. The next section changes the returns. These are local hosts with no claim of first failure.
+
+## Switching quartets breaks the tie
+
+**One-copy theorem.** Keep $D,F$ and the core rows above. Use disjoint sets $S,W,U,V$ outside the core classes in $D$, with $S,U,V$ independent, $S$ anticomplete to $A$ and $W\subseteq Z$. Add exactly
+
+| Site | Extra contacts |
+|---|---|
+| 0 | $W$ |
+| 6 | $S$ |
+| 3 | $U$ |
+| 1 | $V$ |
+
+Choose a safe quartet $L$ outside $D$. The required returns are
+
+| Exceptional set | Return |
+|---|---|
+| $\{0,3,6,12\}$ | $a,x,y,w$ |
+| $\{0,6,7,14\}$ | $a,x,y,w$ |
+| $\{0,6,12,14\}$ | $a,x,y,w$ |
+| $\{1,3,6,12\}$ | $L$ |
+
+The following are sufficient input tests. Compute the old support graph by taking the edges of $G[D]$ with a witness in $D$ together with **all** edges of $G[W]$.
+
+* Check ordinary returns as above using this support. Require $a,x,y,w$ safe. For that quartet check bare contacts and tips against $A\cup Q\cup S$ together with the isolates of $G[W]$. Check each supported link edge against this same set, exempting edges internal to $W$.
+* For $L$ check bare contacts, tips and supported link edges against $A\cup Q\cup S\cup U\cup V$, with no exemption. For any such test all bare contacts and tips must belong to the indicated set and every required edge must meet it.
+
+Then the output has the original order, remains $K_4$-free, preserves the safe cap and **strictly decreases marks without a size restriction on $W$**.
+
+**Proof.** The independent added rows away from 0 need not be hub neighbours. They create no triangles, since the only nonempty core among these sites is $A$ at 6 and adjacent rows are disjoint. Only 0 can witness old edges. Its link is triangle-free and all edges there have original witness $a$. Hence old support is exactly as specified and projection is ambient-safe. The first three sets always use 0, which blocks each jointly selected edge of $W$. The fourth uses both 1 and 3, so both independent rows are bare blockers even if they see one another, $A$ or $Q$. Every exceptional set uses 6 and a $Q$ site. The original restoration proof now applies set by set. Match each new marked spoke $0z$ to $az$, which is marked since $z$ has a neighbour in $W$. The deleted mark $yv$ is spare. This proof also covers $J$ when all tests pass, including the ordinary and exceptional $x$ links.
+
+### On the original obstruction family
+
+Take $L$ to be the four private $wl$ tips (labels 11–14), $S=c_a$, $W=d_a\cup P$, $U=c_L$, $V=d_L$, using the parts of [GuardFamily §1](../../JointRepair/GuardFamily.md). Here $c_a,d_a$ are singleton parts. The hub return has exactly its earlier protection at 6 and 0. For $L$ there are no internal edges. Its exterior contacts are $A',B',c_L,d_L$. After blocking $A,c_L,d_L$ only $B'$ remains, independent with spokes marked via $l$. This distinction matters since the four private $yv$ tips have **bare** contacts in $B_1$.
+
+Neither chosen quartet works everywhere on this split output. With $\{0,6,7,14\}$ one may select a $c_L,d_L$ pair supported by $z$, forbidding $L$. With $\{1,3,6,12\}$ one may select an edge of $P$, forbidding $a$. Each pair is checked directly in `alternatives`. The cost is $m$ marked spokes, for a saving of 308 at every $m$.
+
+There is a still cheaper **different output** on this particular family. Use only $d_L$ at 6 and $c_L$ at 0 and 3. The part $d_L$ misses $A$, so every extra spoke is bare. Every exceptional set blocks both parts and can return $L$. Ordinary restoration retains its core guards and old support can only shrink. The saving is $308+m$, optimal with $G[D]$ retained because every intrinsic mark persists.
+
+### A family where switching is necessary
+
+Modify the host before repair. Join both $c_L,d_L$ completely to the least actual $A$ vertex in $A_0$. Also join $c_L$ to $q_2$ and $d_L$ to $q_3$ (index $Q$ from zero). The three minimum rows persist because each added edge has an endpoint seeing no cycle root, so root neighbourhoods and their induced graphs are unchanged. All changed edges and newly marked old edges are internal to $D$ with intrinsic witnesses. To see the last assertion, every new triangle uses an added edge, whose block endpoint has outside neighbours only in $L$, and none of $L$ sees the new opposite endpoint. Clique exclusion and the local premises below are checked by `audit` and `check_lower_bound` at $m=308$. Other $m$ just change the multiplicity of an independent twin class, preserving clique exclusion and the tests. The deleted mark budget remains $308+m$.
+
+The same split works. In particular the new joins to the block parts prevent putting either part at 6 but leave sites 1 and 3 available. The $L$ argument is unchanged. To account for every newly supported old edge, including $A_0,B_i$ edges, the full output-support checks in `verify` certify every return at 308 on both the split and the two-copy outputs. Changing the multiplicity of a cycle twin preserves this certificate since its neighbours, site incidences and link conflicts are duplicated and every class remains nonempty.
+
+**Optimality.** Fix $F$, unchanged $G[D]$, bare site edges and bare core spokes. Allow arbitrary extra contacts and a quartet of deleted labels per exceptional set, required to restore every compatible old selection without dropping old vertices. On this modified family the best saving is **308**. With one common quartet it is **$308-m$**.
+
+To prove this, consider $I_*=\{0,6,12,14\}$. Each site in it has a neighbour in the $B$ group and one in the $H$ group, so cannot contact $B$ or $H$ without marking a site edge. Thus each singleton in those classes is compatible.
+
+1. The private $yv$ tips are impossible by bare $B_1$ contacts. Root $u$ is impossible by $p\in H$. No return can include both $x,l$ or both $v,w$ by their respective $B,H$ tips. The six roots therefore contribute at most three.
+2. Each $t\in L$ sees every vertex $s$ of $c_L\cup d_L$. There is a $b\in B_1$ or $B_2$ respectively with $t,s,b$ a triangle and $sb$ supported by $z$ in $D$. No site of $I_*$ sees $b$, so blocking this pair requires a bare spoke to $s$. Since $s$ sees both $A,Q$, only 0 is available. Putting both complete shores there makes every such spoke marked. Hence even one $t$ is impossible.
+3. These exhaust the deleted labels except $a$, so every quartet for $I_*$ contains $a$. The connected odd-cycle argument above forces all $m$ marked spokes at 0. If the same quartet serves the fourth set, it too contains $a$, forcing another $m$ at 3. The split attains the first bound and the original two-copy operation attains the second (its ordinary and hub returns are also checked on the modified graph).
+
+Thus at $m=308$ switching is essential within these rules. A first remaining obstruction to this method would need to defeat the fourth return as well, for example by preventing every alternative quartet from passing the two independent row tests at 1 and 3. No claim is made that all mixed hosts admit such a quartet, or that these lower bounds apply to cap arguments that can discard old vertices.
 
 ## Reproduction
 
@@ -70,10 +123,24 @@ Guard family 21 linked True order 101 input 51 profiles 52 52 52 repaired 51 mar
 cycle order 106 marks 639 intrinsic 326 output 336
 cycle caps 56 56
 independent masks 366 exceptional 4
+input cap 56
+split m 5 marks 331 saving 308 cap 56
+tips m 5 marks 326 saving 313 cap 56
 cycle order 408 marks 2149 intrinsic 1534 output 2148
 cycle order 409 marks 2154 intrinsic 1538 output 2154
+input cap 359
+split m 308 marks 1846 saving 308 cap 359
+tips m 308 marks 1538 saving 616 cap 359
+cycle order 410 marks 2159 intrinsic 1542 output 2160
+input cap 360
+split m 309 marks 1851 saving 308 cap 360
+tips m 309 marks 1542 saving 617 cap 360
+modified host
+cycle order 409 marks 2186 intrinsic 1570 output 2186
+input cap 359
+split m 308 marks 1878 saving 308 cap 359
 ~~~
 
-The first line runs the original control. `mixed.price` includes forced bare contacts and checks every smaller additional cover on each exclusive neighbourhood. `witnesses.audit` checks independence of every edge's tips and counts marks afresh. At 106 vertices `verify` checks allowed singletons and every marked pair compatible with each site set. The cap values use `guard.cap` on the two small instances and control outputs only. Equal open neighbourhoods allow taking all twins whenever one is taken, since twins are independent and interchangeable. On these weighted classes the forbidden sets are bare pairs and triangles. The solver branches on deleting a class or keeping it, forcing out its pair partners and shrinking its triples. The empty constraint family costs zero, proving exactness by induction. The larger examples check prices and marks only.
+The first line runs the original control. `mixed.price` includes forced bare contacts and checks every smaller additional cover on each exclusive neighbourhood. `witnesses.audit` checks independence of every edge's tips and counts marks afresh. For each alternative and the two-copy cases at 106 vertices and on the modified host, `verify` checks allowed singletons and every marked pair compatible with each site set. The cap values use `guard.cap` where printed. Equal open neighbourhoods allow taking all twins whenever one is taken, since twins are independent and interchangeable. On these weighted classes the forbidden sets are bare pairs and triangles. The solver branches on deleting a class or keeping it, forcing out its pair partners and shrinking its triples. The empty constraint family costs zero, proving exactness by induction. The 307 case checks prices and marks only. The two-copy mark counts above the tie are diagnostics, with no strict descent claimed for that operation.
 
 This is a paper proof with deterministic checks. No conjectural computation or new compiled Lean result is used. [JointRepair.lean](../../JointRepair/JointRepair.lean) requires independent rows for its projection theorem and does not justify the marked rows here.
