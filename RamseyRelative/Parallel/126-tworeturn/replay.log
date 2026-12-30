@@ -33,6 +33,7 @@ Compiling PaidRows
 'Erdos151.TwoReturn.paid_row_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.paid_exterior_size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.paid_row_gap_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.nines_gap_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker -v --fresh TwoReturn
 replaying TwoReturn with --fresh
 leanchecker -v --fresh PaidRows

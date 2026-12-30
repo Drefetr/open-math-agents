@@ -219,7 +219,7 @@ theorem of_active
     (left.force (.inl rfl) nj ⟨G.symm a.1,a.2.2,a.2.1⟩).1,
     (right.force (.inl rfl) nk ⟨G.symm b.1,b.2.2,b.2.1⟩).1⟩
 
-private theorem four_shared {j k union : List V}
+private theorem shared_count {j k union : List V}
     (ej : Enum J j) (ek : Enum K k) (eu : Enum (fun x => J x ∨ K x) union)
     (l : List V) (nd : l.Nodup) (sub : ∀ x ∈ l, J x ∧ K x) :
     union.length + l.length ≤ j.length + k.length := by
@@ -243,6 +243,34 @@ private theorem four_shared {j k union : List V}
   have common := nd.length_le_of_subset same
   omega
 
+private theorem shared_three
+    (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z) :
+    [s.hub,s.v,s.w].Nodup ∧ ∀ t ∈ [s.hub,s.v,s.w], J t ∧ K t := by
+  obtain ⟨z,dj,dk,tr⟩ := vw
+  have jw := (left.force (.inr rfl) dj tr).1
+  have kv := (right.force (.inr rfl) dk ⟨G.symm tr.1,tr.2.2,tr.2.1⟩).1
+  have hv := hub s.v (by simp [Six.all,Six.base])
+  have hw := hub s.w (by simp [Six.all,Six.base])
+  have ja : J s.hub := Classical.byContradiction fun n =>
+    (left.force (.inl rfl) n
+      ⟨yv,G.symm (hub s.y (by simp [Six.all,Six.base])),G.symm hv⟩).2 (.inr rfl)
+  have ka : K s.hub := Classical.byContradiction fun n =>
+    (right.force (.inl rfl) n
+      ⟨lw,G.symm (hub s.l (by simp [Six.all,Six.base])),G.symm hw⟩).2 (.inr rfl)
+  have ne : ∀ {r t}, G.adj r t → r ≠ t := by
+    rintro r _ e rfl
+    exact G.loopless _ e
+  refine ⟨by simp [ne hv,ne hw,ne tr.1],?_⟩
+  intro t ht
+  simp at ht
+  rcases ht with rfl|rfl|rfl
+  · exact ⟨ja,ka⟩
+  · exact ⟨left.second,kv⟩
+  · exact ⟨jw,right.second⟩
+
 /-- The active vw crossing accounts for v,w in the intersection.
 The hub is compulsory for each paid pair. No fourth point fits. -/
 theorem of_nines
@@ -259,34 +287,17 @@ theorem of_nines
     (nj : j.length = 9) (nk : k.length = 9) (big : 15 ≤ union.length) :
     PaidRows G J K D s := by
   refine of_active free nd hub yv lw left right exterior ?_ uy xl
-  obtain ⟨z,dj,dk,tr⟩ := vw
-  have jw := (left.force (.inr rfl) dj tr).1
-  have kv := (right.force (.inr rfl) dk ⟨G.symm tr.1,tr.2.2,tr.2.1⟩).1
-  have hv := hub s.v (by simp [Six.all,Six.base])
-  have hw := hub s.w (by simp [Six.all,Six.base])
-  have ja : J s.hub := Classical.byContradiction fun n =>
-    (left.force (.inl rfl) n
-      ⟨yv,G.symm (hub s.y (by simp [Six.all,Six.base])),G.symm hv⟩).2 (.inr rfl)
-  have ka : K s.hub := Classical.byContradiction fun n =>
-    (right.force (.inl rfl) n
-      ⟨lw,G.symm (hub s.l (by simp [Six.all,Six.base])),G.symm hw⟩).2 (.inr rfl)
+  obtain ⟨distinct,common⟩ := shared_three hub yv lw left right vw
   intro x jx kx
   apply Classical.byContradiction
   intro n
-  have ne : ∀ {r t}, G.adj r t → r ≠ t := by
-    rintro r _ e rfl
-    exact G.loopless _ e
-  have distinct : [x,s.hub,s.v,s.w].Nodup := by
-    simp [ne hv,ne hw,ne tr.1]
-    grind
-  have count := four_shared ej ek eu _ distinct (by
+  have four : [x,s.hub,s.v,s.w].Nodup :=
+    List.nodup_cons.mpr ⟨by simpa using n,distinct⟩
+  have count := shared_count ej ek eu _ four (by
     intro t ht
-    simp at ht
-    rcases ht with rfl|rfl|rfl|rfl
+    rcases List.mem_cons.mp ht with rfl|h
     · exact ⟨jx,kx⟩
-    · exact ⟨ja,ka⟩
-    · exact ⟨left.second,kv⟩
-    · exact ⟨jw,right.second⟩)
+    · exact common t h)
   simp [nj,nk] at count
   omega
 
@@ -358,6 +369,38 @@ theorem paid_row_gap_contradiction (paid : PaidRows G J K D s)
   obtain ⟨_,ed,_,size⟩ := paid_exterior_size allV eu outside ram order fifteen gap
   exact paid_row_contradiction paid row capG ed ram size smaller
 
+/-- Start with the two paid nines and active tips. The row is on
+the full common exterior, and only a lower bound on the union is needed. -/
+theorem nines_gap_contradiction
+    (free : NoFour G (fun _ => True)) (nd : s.all.Nodup)
+    (hub : ∀ i ∈ s.all, G.adj s.hub i)
+    (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (uy : ∃ z, ¬ J z ∧ Triangle G s.u s.y z)
+    (xl : ∃ z, ¬ K z ∧ Triangle G s.x s.l z)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z)
+    {j k union : List V} (ej : Enum J j) (ek : Enum K k)
+    (eu : Enum (fun z => J z ∨ K z) union)
+    (nj : j.length = 9) (nk : k.length = 9) (big : 15 ≤ union.length)
+    (row : (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armU) ∨
+           (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armX))
+    {C : Nat} (capG : Cap G C) {vertices : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (gap : 13 ≤ ram C - ram (C-3))
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) : False := by
+  have paid := of_nines (D := fun z => ¬ J z ∧ ¬ K z) free nd hub yv lw left right
+    (fun _ h => h) uy xl vw ej ek eu nj nk big
+  obtain ⟨distinct,common⟩ := shared_three hub yv lw left right vw
+  have count := shared_count ej ek eu _ distinct common
+  simp [nj,nk] at count
+  have fifteen : union.length = 15 := by omega
+  exact paid_row_gap_contradiction paid (fun _ nj' nk' => ⟨nj',nk'⟩)
+    row capG allV eu ram order fifteen gap smaller
+
 #print axioms Paid.force
 #print axioms of_active
 #print axioms of_nines
@@ -368,4 +411,5 @@ theorem paid_row_gap_contradiction (paid : PaidRows G J K D s)
 #print axioms paid_row_contradiction
 #print axioms paid_exterior_size
 #print axioms paid_row_gap_contradiction
+#print axioms nines_gap_contradiction
 end Erdos151.TwoReturn

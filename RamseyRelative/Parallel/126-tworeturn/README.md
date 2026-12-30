@@ -2,6 +2,22 @@
 
 [Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
+## Starting from two paid nine-rows
+
+Import `PaidRows` and use `Erdos151.TwoReturn.nines_gap_contradiction`. This theorem concludes `False` in one call.
+
+```lean
+nines_gap_contradiction free nd hub yv lw left right uy xl vw
+  ej ek eu nj nk big row capG allV ram order gap smaller
+```
+
+* Give a K₄-free graph with six distinct neighbours of the hub, edges yv and lw, and ambient paid returns for yv on the complement of J and lw on the complement of K. Supply a uy tip outside J, an xl tip outside K and a vw tip outside both.
+* Enumerate J, K and their union without duplicates. The two lengths are nine and `big` requires union length at least 15. For a known equality `fifteen`, use `(by omega)`.
+* Supply one admissible row on either arm, using the domain `fun z => ¬ J z ∧ ¬ K z`. Use `.inl ⟨_,hu⟩` for u or `.inr ⟨_,hx⟩` for x. Closure is independent of this theorem.
+* Give the ambient cap, full vertex enumeration, order function, first-failure order, three-step gap and smaller-cap comparison as below.
+
+The proof obtains `PaidRows` from `of_nines`. The hub and the two endpoints v,w are distinct shared labels, so the union length plus three is at most 9 + 9. Together with `big` this gives equality at 15. The theorem then applies `paid_row_gap_contradiction` on the full common exterior. The caller need not supply the overlap, a separate exterior enumeration or any `Ordinary` hypotheses.
+
 ## From the fifteen-label union to the contradiction
 
 Use `Erdos151.TwoReturn.paid_row_gap_contradiction` from `PaidRows` at first-failure order. The call is
