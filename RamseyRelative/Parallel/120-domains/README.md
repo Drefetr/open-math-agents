@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Joint arm repair.** [Routing the blockers and changing the tips](Routed.md) assigns distinct blockers on both shores of the same disjoint paths. Section 6 changes both arm bases together. With sole positive pins and no further interfering pin, the forced conflicts must cost at least two old agreements plus one per additional dispute resolved. The unrestricted case remains open.
+
 **Multiple pins.** [Several pins on the same repair](Coupled.md) couples alternating conflicts to incoming even cycles chosen on critical maximum sets. Opposite-end exchanges for distinct pins require two vertex-disjoint alternating paths for every perfect matching. A repeated pin requires a separate path outside the common contact. The general exclusion remains open.
 
 **Beyond the exchange.** [Continuing through private pins](Through.md) lets both full stars change simultaneously at either endpoint of any dispute. Closest signings force two odd walks in a combined link, and actual pins receive minority chains from even cycles. If deleting the private position leaves a bipartite link, two distinct same-sign cycle tests apply there. Section 6 jointly recolours both endpoint stars and forces alternating conflicts on the tips. These give further conditional exclusions.
