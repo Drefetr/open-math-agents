@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering sites from simultaneous row losses](ReturnSlots.md).** Disjoint subrows paying together give a Ramsey construction with different returns for different selections. Section 4 bounds the packing of bipartite links after arbitrary deletions. See [finite checks](return_slots.py).
+**Start with [colouring independent rows with deficits](DeficitColouring.md).** Alternating paths give a simultaneous slot bound. Weighted blocked sets prove it sharp on a family where ideal colouring first fails at arbitrarily large depth. See [finite checks](deficit_colouring.py).
+
+[Recovering sites from simultaneous row losses](ReturnSlots.md) gives the underlying construction. Disjoint subrows paying together give a Ramsey construction with different returns for different selections. Section 4 bounds the packing of bipartite links after arbitrary deletions. See [finite checks](return_slots.py).
 
 [Forced shores and alternative openings](ForcedShores.md) develops the earlier tests. The new support price bounds the cost of breaking all 2-SAT contradictions at once. The alternative opening test uses actual losses on overlapping regions. A connected family separates these tests for implication paths of unrestricted length. See [finite module checks](forced_shores.py).
 
