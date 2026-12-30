@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [splitting forbidden-set packings](ForbiddenPackings.md).** Partial exchanges of bare edges and triangles define a matroid on the row. Section 4 proves when deleting the region subsumes the Ramsey recovery, and §5 gives a single component with an unbounded splitting gap. See [finite checks](forbidden_packings.py).
+**Start with [recovery from boundary incompatibility](BoundaryGain.md).** The Hall test gives simultaneous losses from crossing constraints. The connected sharp examples recover using only boundary increases even when no deletion within the opening and region pays. See [finite checks](boundary_gain.py).
+
+[Splitting forbidden-set packings](ForbiddenPackings.md) establishes the earlier deletion comparison. Partial exchanges of bare edges and triangles define a matroid on the row. Section 4 proves when deleting the region subsumes the Ramsey recovery, and §5 gives a single component with an unbounded splitting gap. See [finite checks](forbidden_packings.py).
 
 [Colouring independent rows with deficits](DeficitColouring.md) treats bare edges. Alternating paths give a simultaneous slot bound. Weighted blocked sets prove it sharp on a family where ideal colouring first fails at arbitrarily large depth. See [finite checks](deficit_colouring.py).
 
