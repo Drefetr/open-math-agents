@@ -1,6 +1,6 @@
 # 113 · Choose the quartet after seeing the sites
 
-**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. The [combined example](#simultaneous-failure-of-all-single-independent-guards) also defeats every single independent guard on one tight host. All examples are local.
+**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. The [combined example](#simultaneous-failure-of-all-single-independent-guards) also defeats every single independent guard on one tight host. The [three-label example](#three-optional-labels-are-necessary-and-sufficient) additionally defeats every two-label cap repair, including adjacent pairs. All examples are local.
 
 Base commit `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. This is a paper proof with a Python replay. No new compiled Lean or conjectural step is used.
 
@@ -214,3 +214,94 @@ order 167 prices 10 9 9 exterior 92
 blocks 25 traces 847288609443
 caps 95 96 95 marks 879 472 472
 ```
+
+## Three optional labels are necessary and sufficient
+
+**Theorem.** There is a single mixed host of order 195 with input cap 92, prescribed output cap 93 and adaptive output cap 92. Every legal repair using at most two distinct optional exterior labels has cap 93, including adjacent labels placed at arbitrarily many sites. The same holds for any number of optional labels forming an independent set. No universal quartet passes Guard §1 under any legal redesign. The four list-dependent payments work on one fixed output, reducing the marked-edge count from 643 to 324. For cap preservation alone the exact minimum number of optional labels is three.
+
+Here we keep the fixed rows of the mixed instance, the unedited exterior, the graph $F$ and the four prescribed site groups of the transfer theorem. We count the distinct exterior points in added incidences, even allowing extra incidences of already prescribed points. The 167-vertex example itself admits the two-label repair proved above. The construction below replaces the blocks responsible for that repair.
+
+### Local choices
+
+Use the square of a seven-cycle, with vertices numbered modulo seven and edges at cyclic distance one or two. Call $c=\{0\}$ and $d=\{1,5\}$ its two designated sets. Each is independent. All edges are marked and the triangles are exactly the consecutive triples. A safe set therefore has size at most four by summing the seven triple constraints. The maximum sets are the rotations of the two sets with masks 27 and 43 (bit zero first in significance). This can also be checked by testing the 128 masks. For every pair there is a maximum set missing it. Indeed the omitted triples of the representatives are $\{2,5,6\}$ and $\{2,4,6\}$, and between them they realize all three cyclic distances. An independent set has size at most two by spacing. Every maximum set hits $c\cup d$, since its complement $\{2,3,4,6\}$ contains a triangle.
+
+The other local choice is a bare five-cycle. Its five maximum safe sets are its nonedges, each of size two. Deleting any pair leaves a nonedge by triangle-freeness, and again every independent set has size at most two. We will preserve all these local safety rules when attaching the blocks.
+
+### Host
+
+Take the cycle, hub and deleted sets $Y,L$ as in the 46-vertex example. Use the following exterior sets with just the indicated root neighbours. All are independent.
+
+| Set | Size | Roots |
+|---|---:|---|
+| $\{p\}$ | 1 | $u,v,w$ |
+| $A$ | 2 | $u,y$ |
+| $B=B_1\sqcup B_2$ | $7+7$ | $x,l$ |
+| $H_0$ | 6 | $v,w$ |
+| $Q$ | 4 | $x,u,y,l$ |
+| $\{z\}$ | 1 | none |
+
+Join $B$ completely to $A\cup Y\cup L\cup\{z\}$ and $H_0$ completely to $Q$. Take six disjoint seven-cycle squares.
+
+* In the first, join $c_a,d_a$ to $a$, and separately join $c_a$ to $y$ and $d_a$ to $w$.
+* In each of the other five join both designated sets to $L\cup\{z\}$, and separately join $c$ to $B_1$ and $d$ to $B_2$. Denote the respective unions over these five blocks by $c_L,d_L$.
+
+Add the original eleven-vertex Mycielski graphs $Z,Z'$ joined respectively to $Y\cup\{a\}\cup Q$ and $L\cup A$. Through each of their 22 points put a separate five-cycle using four fresh vertices. Add no other edges. Each of these cycle edges stays bare. All edges in the seven-cycle squares were already marked.
+
+[three.py](three.py) builds the graph, tests every edge for an independent common neighbourhood, checks ordinary coverage and recomputes the minimum prices using the exclusive-link cover procedure above. The same extra deletions $l,y,p$ for $ux$, $u,w$ for $yv$ and $v,x$ for $wl$ give the chosen rows. Here $D$ has order 180, $H=H_0\cup\{p\}$, $T=Q$, $J$ is empty and $R$ has order 175. The full $u,x$ neighbourhoods on $R$ are exactly the two crossing sets $A,B$, leaving no arm enlargement. All support checks below are on this $D$.
+
+### Upper bound by disjoint parts
+
+First leave out the hub $a$. Bound the contribution from each of the following disjoint parts in any ambient-safe selection.
+
+| Part | Upper bound |
+|---|---:|
+| $A,B,x,l,Y,L,z$ and the five squares at $L$ | 35 |
+| $H_0,Q,v,w$ | 7 |
+| $u,p$ | 1 |
+| $y$ | 1 |
+| The square at $a$ | 4 |
+| The 22 five-cycles, including their centres | 44 |
+
+For the first part the squares allow 20. If $B$ is missed, the remaining labels contribute at most $2+2+4+4+1=13$. If $B$ is hit, bare joins exclude $A,Y$, and $xl$ cannot be taken in full. With only one $B$ shore hit, at most $7+1+5=13$ remain outside the squares. With both shores hit, $B,x,l$ contribute at most 15. Taking even one point of $L\cup\{z\}$ then forbids every designated point of the five squares by triangles with the two selected shores. Each square loses at least one, paying for all five possible extra labels.
+
+In the second part, hitting $H_0$ excludes $Q$ by bare edges and forbids the full pair $vw$. Missing $H_0$ gives at most six. The third bound uses bare $up$. This proves the tabulated sum 92. If the hub is taken, exceeding 92 requires equality in every part. Then $y$ is taken, and the second part requires one of $v,w$. The hub and $y$ forbid $v$, so $w$ is taken. Triangles through the hub and $y,w$ now forbid $c_a,d_a$ respectively, contradicting equality in the hub square.
+
+### Tight selections defeat all pairs
+
+Take $E$ to be $B\cup H$ together with any local maximum in every square and every five-cycle. Its size is $14+7+24+44=89$. All these choices are intrinsically safe simultaneously in the following precise sense. In the union of the possible selections all bare pairs are internal to individual blocks, and every triangle is internal too. Edges from $B$ to the designated points of the five squares are supported by $z$. Edges between centres are supported by $Q$ or $A$. Neither type has a selected witness. The replay checks these statements by inspecting all edges and common neighbours on the union, including preservation of marks in $D$. Thus there are $14^6 5^{22}$ certified choices. Each accepts $y,l,v$ by ordinary coverage, proving input equality.
+
+For any proposed pair of optional labels choose the local maximum in each block to miss the labels there. The same choice rule works for an arbitrary independent guard because its restriction to each block has size at most two. Points outside the blocks are either always missed or in $B\cup H$. Every site in every exceptional list is adjacent in $F$ to a mandatory $B$ site and a mandatory $H$ site. Thus points of the fixed portion $B\cup H$ cannot be added to any such site, regardless of how many incidences are allowed. All four lists now work with this same $E$, giving 93. The ordinary transfer and the free triple give the matching upper bound. This handles all legal placements, including any single independent guard of Bare §2.
+
+### Two repairs and their different guarantees
+
+For the **three-label cap repair**, add $c_a$ to site 6 and $d_a$ to both 0 and 3. The rows are legal. Every exceptional list misses these three points in its compatible exterior selection. If that selection had size 89, adjoining $y,l,v$ would attain 92 without the hub. The partition would require four points in the hub square, impossible without a designated point. This proves the cap and the sharp threshold of three.
+
+For **adaptive coverage**, keep those additions and also put the following sets on the indicated sites, using the original colour notation for $Z,Z'$.
+
+| Site | Further contacts |
+|---|---|
+| 0 | $a_3\cup a'_1\cup c_L$ |
+| 1 and 7 | $a_4$ at each |
+| 3 | $a_2$ |
+| 6 | $a_1$ |
+| 12 | $a'_2\cup d_L$ |
+| 14 | $a'_3$ |
+
+Lists 1, 2 and 4 return $x,y,w,a$. They cover all designated hub contacts and three colours of $Z$. List 3 returns $x,y,w,11$, covering $c_L,d_L$ and three colours of $Z'$. Its remaining contacts at 11 in $B$ are independent and marked via $l$. The script checks the three tests directly, legality of both repairs and the recomputed marks. For equality in both outputs choose $E$ avoiding $d_L$ and all centres by the local avoidance property, and use sites 12, 13 and 14.
+
+The universal exclusion is unchanged. The uncovered fixed points $p,B,H$ rule out a quartet of roots. Any other label sees all of $Z$ or all of $Z'$. List 2 has two sites already seeing $A$ and list 3 has two already seeing $Q$. They cannot cover the supported edges of $Z'$ and $Z$ respectively with the remaining two independent rows, by the three-colouring contradiction. Thus list 2 needs a top from $Y\cup\{a\}$ and list 3 needs one from $L$, excluding a common quartet for any legal redesign.
+
+### Replay and scope
+
+Run `python -B three.py` with the same pinned dependencies. It checks all local subsets in the actual graph and the compatibility of the product family, avoiding enumeration of the full product. The upper bounds and the quantifier over row assignments use the paper arguments above.
+
+```text
+traces 17951812744140625000000 size 89
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 195 prices 10 9 9 caps 92 93 92 marks 643 324
+```
+
+This local separation gives no bound on the number of optional labels needed in general. The simultaneous hitting question at a first failure remains open. No new Lean result is claimed.
