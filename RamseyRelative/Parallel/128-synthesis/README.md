@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [marginal prices, recolouring and reinsertion](MarginalPrices.md).** The new upper bounds compare every withdrawal length, restrict the location of a curve minimum and separate individual reassignment from whole-class moves at the actual price. See [finite checks](marginal_prices.py).
+**Start with [fixed-cap refinement and alternative pivots](DepthRefinement.md).** One state across all full-cap openings must resist strict improvements and upward ties. Section 5 treats zero labels and the compulsory tests at every further pivot after a first tie. See [finite checks](depth_refinement.py).
+
+[Marginal prices, recolouring and reinsertion](MarginalPrices.md) treats changes of output cap. The new upper bounds compare every withdrawal length, restrict the location of a curve minimum and separate individual reassignment from whole-class moves at the actual price. See [finite checks](marginal_prices.py).
 
 [Deletion robustness and simultaneous slots](CoupledTraces.md) gives the underlying budget. One family of near-maxima with actual witnesses controls every split between deletion and recovery. Section 4 gives the packing bounds and an exact test on maximal selections. Section 7 proves an unbounded gap for ordinary disjoint packing. See [finite checks](coupled_traces.py).
 
