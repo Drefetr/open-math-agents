@@ -3,6 +3,8 @@
 Base **6c673c32fa0c636a110600bbd9a2e112e86d5bea** on research/rr-joint-repair.
 The source refresh matched the pin. The assignment branch was absent.
 
+**Overlap.** [Section 8](#8-overlapping-copies-at-the-common-witness) excludes overlapping copies glued through the same fifteen labels. It also gives a necessary hit of size at least 30 for embedded copies.
+
 **First failure.** [Section 7](#7-first-failure-excludes-the-construction-of-6) excludes the individual edge gluings and gives necessary crossing constraints for embedded copies.
 
 **Continuation.** [Section 6](#6-a-shared-sole-witness-does-not-suffice-continuation) proves that the shared sole-witness hypothesis alone is insufficient, even for a simultaneous erasure anywhere in the exterior.
@@ -527,8 +529,224 @@ count as outside contacts, so this regrouping matters.
 in the host is unavoidable in a failure, since a good signing would
 give comparison by either triangle-free side. What is excluded here
 is the specific separated attachment used to protect the spokes.
-The proof does not decide whether overlapping copies, copies with
+Section 8 addresses overlap. The §7 proof alone does not decide whether copies with
 enough crossing constraints, or another rigid subgraph can protect a
 shared sole witness in a minimizer. The descent and inequalities are
 paper proofs with the displayed finite arithmetic check. No new Lean
 compilation is claimed.
+
+## 8. Overlapping copies at the common witness
+
+**Result (paper).** Arbitrary overlap of the copies in the §6 gluing
+does not rescue the construction. Even without private leaves, they
+cannot be attached through those fifteen labels in a first failure.
+The interiors may share vertices and edges, and a copy may use other
+attachment labels. We give a separate obstruction for embeddings with
+additional incidences. In that case already one copy at $zq_0$ forces
+a hit of size at least **30** for every seven-neighbour choice below.
+
+Use the mixed bare five-tip setting of §1, the full link tables of §3
+**before** erasure, and the fourteen distinct endpoints $B_*$ of §6.
+Put $P_*=\{z\}\cup B_*$. We use no other edges or estimates from the
+example family. In particular we do not assume its hub repair, part
+sizes outside the displayed paths or exact input cap. Both links are
+on the full $D$. Their edges have sole witness $z$ there. Use least
+failure at $n=M(C)+1$ and smaller-cap comparison for order only.
+The argument therefore also applies at global minimum marks.
+
+### What a copy at the middle spoke forces
+
+Let $F$ be an edge-minimal unsignable subgraph in $G[D]$ containing
+$zq_0$. As in §7 its minimum degree is at least eight. Every edge of
+$F$ has two or more common neighbours in $F$, since a signing after
+its deletion could otherwise be extended by choosing its sign.
+Now $q_0$ sees each of the twelve non-$T$ path vertices, but these
+edges are all thin in $D$, so none belongs to $F$. It misses $q_1$
+by independence of $T$. Consequently
+$$L=N_F(q_0)\setminus\{z\}\subseteq D\setminus P_*,
+\qquad |L|\ge7.$$
+At least two members of $L$ see $z$ by thickness of $zq_0$. Together
+with $B_*$ they give $C\ge16$, since an open neighbourhood is
+ambient-safe. Every member of $L$ misses all twelve non-$T$ endpoints
+by the singleton witness table. It also misses $u,x$ since otherwise
+it occurs on a further link edge at $q_0$.
+
+### A test even for fully embedded copies
+
+Choose **any** seven points $S\subseteq L$. Let
+$V_0=D\setminus(P_*\cup S)$. For every ambient bare edge or triangle
+in $S\cup V_0$ meeting both parts, record its intersection with $V_0$.
+This gives singletons and pairs. For every transversal $X\subseteq V_0$
+of this family,
+$$
+ |X|\ \ge\ 1+\Delta_{10}(C)-23
+ \ge\ 24+\min(10,C-10)\ \ge\ 30. \tag{8.1}
+$$
+In particular there are at least fifteen records disjoint on the
+$V_0$ side, by taking a maximal disjoint collection. They need not be
+disjoint on $S$. One can check the hit test by taking all forced
+singletons and covering the remaining pairs.
+
+For the proof restore the twelve non-$T$ endpoints to the working
+domain, that is, take
+$$E=D\setminus(S\cup\{q_0,q_1,z\}\cup X).$$
+The choice of $X$ still protects $S$ because no member of $S$ sees
+any of those twelve endpoints. Keep $G[E]$ and add two nonadjacent sites
+with rows $E\cap N(u)$ and $E\cap N(x)$. Both rows are independent
+by the full tables, so all new edges are bare and clique exclusion
+holds. Every safe selection restricts to an ambient-safe subset of
+$E$, which accepts $S$ by the hit test and neighbourhood safety.
+Return $y,l,v$ always by the paid rows. Return $u,x$ for the two
+respective sites selected. Each such root misses $S$ and all selected
+old points, and the roots are safe together. This proves cap at most
+$C-10$ at order $n-15-7-3-|X|+2=n-23-|X|$.
+Use induction, then the ordinary merge of §7 at $10,C-10$ with
+$M(10)\ge45$. The estimate reaches 34 at $C\ge20$.
+No separation or hypothesis on bare edges inside the copies' union
+is used in (8.1).
+
+### A single interior block, regardless of multiplicity
+
+Here is the precise cut exclusion. Take any
+$I\subseteq D\setminus P_*$ containing seven points of $L$, and put
+$B=V(G)\setminus(P_*\cup I)$. Suppose
+
+1. every edge inside $I$ is marked in $G$, and
+2. no ambient bare edge or triangle meeting both $I$ and $B$ survives
+   removal of $P_*\setminus\{z\}$.
+
+These conditions are impossible. The second condition even allows
+marked edges across the two blocks if all their triangles are lost
+in that removal. In the gluing take $I$ to be the union of all copy
+vertices outside $P_*$. Every interior edge supplied by a copy is
+marked, and gluing supplies no edges from $I$ to $B$. This verifies
+both conditions with any amount of overlap. Extra private leaves as
+in §6 are handled directly by the descent of §7, using the union of
+the interiors when each vertex has its own private leaf.
+
+Write $a=\rho(I)$ and $b=\rho(B)$ locally, using $a$ for a rank
+instead of the hub. We have $a\ge7$ by $L$. Also $b\ge7$ because
+$y$ sees seven labels of $X_j$: its mate $v$, all common tips and
+the exclusive part at $y$. The exclusive part at $v$ is just $w$ by
+[MixedRows §3](../../JointRepair/MixedRows.md). The analogous count
+holds at $l$. The blocks' tops unite, so $a+b\le C$. In particular
+both ranks admit smaller-cap order comparison. Set
+$d_I=M(a)-|I|$, $d_B=M(b)-|B|$ and $j=C-a-b$.
+The ordinary merge followed by adding $j$ isolated vertices gives
+$$
+ 15\ \ge\ \min(a,b)+2+d_I+d_B+j. \tag{8.2}
+$$
+Indeed $|I|+|B|+15=M(C)+1$. We need consider only smaller rank
+7 through 13.
+
+### The interior estimate
+
+In **any** domain of ambient rank $a$ with no ambient bare edges
+inside it, choose a maximum safe set $U$. Let $h$ count the nonisolated
+points of $G[U]$, and $e$ its edges. For each exterior vertex of the
+domain count its contacts $t$ among these $h$ points. They contain
+an edge, or the vertex could be added. When $t=2$ charge both ends
+of that edge. When $t=3$ charge one point meeting all contact edges,
+which exists since $U$ has no triangle. Each charged point could be
+replaced by the requester alone. Two nonadjacent requesters there
+would replace it together, an increase. Thus its requesters form a
+clique in its neighbourhood and there are at most two. This uses
+the absence of bare constraints in the domain.
+
+Each requester costs at least four in contacts plus charges, including
+those with $t\ge4$. Each of the $h$ positions has domain degree at
+most $a$ by neighbourhood safety. Hence
+$$
+ 4(|I|-a)\le ha-2e+2h\le h(a+2)-2\lceil h/2\rceil.
+$$
+This estimate needs no information about which copies supplied the
+marks. The resulting bounds below give $d_I\ge14-a$ whenever
+$a\le13$, contradicting (8.2) if $a$ is the smaller rank.
+
+### Three independent sites on the other block
+
+Put $E=B\cap D$. The fifteen paid labels are in $B$. On $G[E]$
+place three mutually nonadjacent sites with rows
+$H\cap E,N(u)\cap E,N(x)\cap E$. The rows are independent since
+all link edges meet $P_*$. They may overlap. All new edges are bare.
+Return $y,l,v$ always, $w$ for the first site since it excludes all
+remaining tips of $vw$, and $u,x$ for their respective sites since
+they then miss the entire selected exterior. This uses only labels
+of $B$ and proves cap at most $b-3$. Thus
+$$ |B|\le M(b-3)+12.$$
+For $8\le b\le13$ this gives $d_B\ge14-b$, again impossible when
+$b$ is the smaller rank.
+
+**Rank seven.** The following bound applies also with $z$ adjoined
+to $B$ if the enlarged rank is seven. Write $B'$ for either such
+block. Neither $y$ nor $l$ sees a point of $B'\cap D$, since each
+already has seven neighbours among the paid labels. The vertex $v$
+sees $y,w$ and at least three tips of $yv$ among the paid labels
+by [MixedRows §§2–3](../../JointRepair/MixedRows.md), using
+$c_y\le3$ and $c_v=1$. Hence at most two points of $H$ remain
+in $B'$. At most two points of $T$ remain since $q_0,q_1$ are gone
+and $z$ misses $u,x$. Off $H\cup T$ all six roots return together:
+the two extra root neighbourhoods are independent, $p$ is absent,
+and the other crossings are excluded by the paid rows and the absence
+of contacts at $y,l$. The remaining exterior has rank at most one
+and order at most two. Therefore $|B'|\le15+2+2+2=21$.
+
+At $b=7$ this gives $d_B\ge6$, leaving only $j=d_I=0$ and
+$|B|=21$ in (8.2). Adjoining $z$ to $I$ cannot preserve rank by
+smaller-cap comparison since $|I|=M(a)$. Adjoining it to $B$ cannot
+preserve rank by the preceding bound. Two increased selections both
+contain $z$ and unite by condition 2, giving size $a+b+1>C$.
+This finishes the exclusion.
+
+**Checking every possible interior at once.** On the vertices outside
+$P_*$ join two labels if they occur together in an ambient bare edge
+or triangle avoiding $P_*\setminus\{z\}$. In particular a triangle
+through $z$ joins its two remaining points. Condition 2 is exactly
+that $I$ be a union of components of this auxiliary graph. Discard
+components meeting the paid labels or containing an ambient bare edge.
+The union of all remaining components lies in $D$ and contains no
+ambient bare edge, since such an edge would itself connect the parts.
+It is therefore the largest set satisfying both conditions before
+requiring seven points of $L$. This union can contain **at most six**
+members of $L$ in a first failure. Equivalently, all but at most six
+of those neighbours must connect by the indicated constraints to a
+paid label or a bare edge. This is a component search on the host,
+independent of how the copies overlap.
+
+### Arithmetic and scope
+
+The small Ramsey entries use the [classical table through
+$R(3,9)$](https://link.springer.com/article/10.1007/s00373-024-02755-y),
+the [upper bounds of Radziszowski and
+Kreher](https://repository.rit.edu/article/651/) and the achievable
+orders in [111, Domains](../111-synthesis/Domains.md). Run
+`python -B overlap.py` here. The last two columns compare the required
+deficit with the weaker of the two estimates. Rank seven needs the
+extra argument above.
+
+~~~text
+Local contact graphs 7
+rank  interior  outside  required deficit  obtained deficit
+7 20 21 7 6
+8 26 29 6 6
+9 31 34 5 5
+10 37 39 4 6
+11 43 47 3 5
+12 51 54 2 6
+13 58 62 1 4
+cap 16 or larger, hit at least 30
+cap 17 or larger, hit at least 31
+cap 18 or larger, hit at least 32
+cap 19 or larger, hit at least 33
+cap 20 or larger, hit at least 34
+~~~
+
+[overlap.py](overlap.py) checks the local charge cases and the integer
+arithmetic. This is a paper result, with no new Lean compilation.
+The conclusion concerns the §6 interface. A general embedding can
+have extra bare edges between interior labels or constraints crossing
+the union. It must pass (8.1) and violate at least one cut condition
+for **every** eligible $I$. Whether such an embedding occurs in a
+minimum-mark first failure remains open. The singleton condition on
+one displayed middle edge alone does not supply the full tables used
+here.
