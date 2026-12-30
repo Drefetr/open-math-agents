@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [treewidth and contact costs](WidthReturns.md).** Disjoint contradictions can be charged on variables and exterior contacts together. Few cores force distinct triangle tips relative to a chosen base graph. See [finite checks](width_returns.py).
+**Start with [directed paths at arbitrary permanent width](DirectedReturns.md).** The implication subsystem has an exact path packing. Minimizing over endpoint choices extends it to the full return formula. See [finite checks](directed_returns.py).
+
+[Treewidth and contact costs](WidthReturns.md) gives the earlier decomposition bounds. Disjoint contradictions can be charged on variables and exterior contacts together. Few cores force distinct triangle tips relative to a chosen base graph. See [finite checks](width_returns.py).
 
 [Adaptive returns on arbitrary matched regions](ForestReturns.md) gives the forest case. Tightness is unnecessary. A single exterior selection must activate disjoint local contradictions on the clause forest. See [finite checks](forest_returns.py).
 
