@@ -1,5 +1,7 @@
 # 112 · Simultaneous conflicts at the bare crossing
 
+[Density](Density.md) concentrates the conflicts on a basis of triangle incidence columns, forces twelve aggregate excess incidences and ties the rank-two case to individual compulsory selections.
+
 [Parity](Parity.md) gives a common-cover criterion beyond single-centre erasure and forces ten excess triangle incidences in a surviving private obstruction.
 
 [Upper](Upper.md) gives an unbounded local obstruction to the common one-point cover on the original exterior and a sufficient condition after erasing marked spokes. The global first-failure implication remains open.
