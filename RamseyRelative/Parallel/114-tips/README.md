@@ -1,6 +1,6 @@
 # 114 · Returning both families on one selection
 
-**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair.
+**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair. [Sections 12–13](#12-no-isolated-matching-can-pay-for-any-deletion) rule out every isolated-matching repair in a new family, even after erasures.
 
 ## 1. Inputs and forced tips
 
@@ -236,3 +236,126 @@ states 9 traces 243 ambient marks 3567 after detaching 797
 ~~~
 
 The checker uses $m=21$ and one additional tip on each middle edge. For each of the nine states it two-colours every nontrivial link component, checking both possible shores of every bipartite component against the claimed transitions. It checks all 27 omissions in each state and recounts marks before and after detachment. The cap lines use the exact transfer proof above and the §6 base cap. The all-guard assertion follows from §7. Section 10 is a paper argument only. No numerical Ramsey exclusion or Lean compilation is claimed.
+
+## 12. No isolated matching can pay for any deletion
+
+**Follow-up theorem (local hypotheses, paper proof).** Yes. There are hosts with $J=\varnothing$, exactly one tip of each type, and both supported paths, for which every guard of §3 after every sequence of §8 link erasures still costs $C+1$, with simultaneous disjoint records on a single exterior maximum. In addition, for the input and even for the host $G'$ obtained by making just those exterior erasures inside the input,
+$$
+ S(G')=C,\qquad S(G'-F)> C-|F|/2\quad
+ (\varnothing\ne F\subseteq V).
+$$
+The safe number on the left uses **recomputed** marks. Thus for every $k\ge1$, no deletion of $2k$ points can be paid for by installing $k$ disjoint isolated edges. This covers arbitrary choices of deleted vertices, with no requirement that they start out paired. The matching operation here is that of §11.
+
+There are arbitrarily long nonempty erasure sequences. The examples still admit a different strict mark decrease, described at the end. Nothing here asserts global minimum marks.
+
+### Method
+
+Use a large triangle-free graph with eleven families of maximum independent sets before weighting. One family supplies the old compulsory selections. Nine others supply different maximum safe sets with controlled losses under deletions. Within these nine choices a missing tip can sometimes be replaced by a root. The last index helps us specify which old labels are available. This avoids paying for protective attachments with disjoint pairs as in §9.
+
+### The finite part
+
+All labels and edges are as follows, with no unlisted joins. See [matching.py](matching.py) for an executable specification.
+
+1. Take §6 at $m=21$, one active tip of each type (labels 7 and 11). Remove the four edges from $q_2,q_3$ to $y,l$. Call this 105-point graph the seed. Its cap is still 55. The lower selections of §7 are unchanged. For the upper bound the only change to the count in §6 is when $Q$ is hit without $q_1$. Then $ux$ is forbidden in full. With $p$ present, $u$ is forbidden and $vw$ is forbidden in full, allowing at most four roots and hub together, paid by the missing $q_1$. Without $p$ at most five are possible. Use the missing $q_1$ and either the unused auxiliary unit or the missing $q_3$ when $z$ is used. The $r,Q$ join and $zq_3$ are still bare. All arm charges are unchanged. The script independently checks the seed cap.
+2. Protect its exterior $D_0$ by the 42 icosahedra on class pairs of §9. Add $h\ge0$ extra tips alternately on the two middle edges, starting at $q_0s_u$. **Omit** the vertices $b_i$ of §9. The extra tips in this step refer to edges inside $D_0$, unrelated to $Y,L$.
+3. For each paid pair, in the order $(x,u),(y,v),(w,l)$, take a pool of three labels. They are respectively $(q_0,q_2,q_3)$, the three inactive private tips of $yv$, and the three inactive private tips of $wl$, in construction order. Each sees exactly its paid pair among the roots. Write $P_9$ for the union of the pools. The crossing mate $r^*$ of a root $r$ is its partner in $xl,uy,vw$.
+4. For each ordinary index $j=1,\ldots,9$, assign to the first and second root of each paid pair the pool points at positions $j-1,j$ modulo three, starting positions at zero. Denote these six distinct labels by $t_{jr}$. Add a vertex $e_j$ seeing only $a$ at this step. For each root add $z_{jr}$ on $r,r^*,t_{jr}$ and $d_{jr}$ on $z_{jr},t_{jr}$. Thus $d_{jr}$ supports a selected edge when neither root is used. Whenever $r=x,u$, attach a fresh icosahedron along the triangular face $t_{jr},z_{jr},d_{jr}$, adding nine vertices. This uses 18 further icosahedra. For the other four roots the assigned tip lies outside the exterior. The $z_{jr}$ here are new labels, distinct from the old common witness $z$.
+
+These steps give $804+h$ vertices. The new triangles through a root are on its crossing and on its assigned tip. The mate $r^*$ misses $t_{jr}$. The added $z_{jr}$ are independent, and any four-clique using an interior point of a face attachment would lie in that icosahedron. No old bare edge is promoted. The row covers remain valid because at each endpoint the crossing neighbour is covered and own tips are already deleted.
+
+### The eleven stars
+
+Set $W_*=1000+h$. Take all 330 four-subsets $S$ of $\{0,1,\ldots,10\}$ as types. Each type is an independent class of size initially $W_*$. Completely join two classes exactly when their types are disjoint. The star $K_i$ is the union of types containing $i$. Increase class sizes as follows.
+
+* Add ten to each cyclic interval of length four on $1,\ldots,9$.
+* Add one for each of five successive groups of four in the list $1,\ldots,10,1,\ldots,10$.
+
+Thus there are 95 additional points. The star sizes are $120W_*$ at 0, $120W_*+42$ at ordinary indices, and $120W_*+2$ at 10. The added increments are cumulative. No three types are pairwise disjoint.
+
+For each nonroot of the finite part specify its allowed indices. This includes the hub among nonroots.
+
+| Vertex | Allowed indices |
+|---|---|
+| Seed nonroot outside $P_9$ | 0 |
+| $t\in P_9$ | 0 and each ordinary $j$ assigning $t$ |
+| $z_{jr},e_j$ | $j$ only |
+| All remaining finite nonroots | none |
+
+For each such vertex $b$ and each forbidden index $i$, choose the lexicographically first four-subset containing $10,i$ and avoiding all allowed indices of $b$. This exists since at most seven indices are allowed and 10 is always forbidden. Collapse repeated choices for that vertex. In each chosen type give $b$ one neighbour, using distinct vertices for distinct requests within a type. There are fewer requests per type than $W_*$. Every vertex of $K_0$, including the unused ones, is also joined to $x,l$ unless its assigned nonroot sees either of those two, in which case join it to $v,w$ instead. In that case the nonroot misses both $v,w$, since no seed vertex receives an assignment in $K_0$, and the only possible offending new nonroot is a $z_{jr}$ on $xl$. No other stars receive root contacts except through their intersection with $K_0$.
+
+Finally add one vertex $f$ seeing $K_0$, the original $B,H$ of the seed and the singleton $c=s_x$. This neighbourhood is independent. In particular $f$ supplies a common witness for every selected $H,B$ pair in the special traces, also against $c$ if the second arm is enlarged. Its edges are bare.
+
+All edges between types are bare. A common finite nonroot would require both types to contain 10, a common root would require both to contain 0, and $f$ only sees star vertices in $K_0$. Likewise each assigned edge to a nonroot is bare, since there is only one assignment per vertex of a type and its two possible root contacts were chosen to miss that nonroot. Thus the only new triangles in this step have an edge $xl$ or $vw$ and a point of $K_0$. This verifies clique exclusion and leaves all old marks unchanged. The new root contacts are marked via the crossing partner, so the original rows still suffice. Restriction proves minimality of their prices. The paid tips, $p$, the intersection data and the original alternating paths are unchanged. In particular the assignments add no bare spoke at a root.
+
+### Exact cap
+
+The resulting order and cap are
+$$
+ n=330W_*+95+805+h,\qquad C=120W_*+55.
+$$
+
+Here is a short proof of the needed intersecting-family bound including equality. In any cyclic order of eleven points, the starting positions of pairwise intersecting four-intervals have pairwise circular distance at most three. They fit into four successive positions because, relative to one start, the extreme offsets on the two sides have sum of absolute values at most six, so distance at most three forces that sum at most three. Thus at most four intervals occur. Averaging over cyclic orders gives at most $330\cdot4/11=120$ types.
+
+At equality every order gives exactly the four intervals through a unique point. Swapping adjacent labels away from that point preserves its identity. Indeed only the two starts four positions apart at the swap boundaries can change membership, so at most one of the chosen four starts is lost. A change of centre by one position requires exchanging the two extreme starts of the union of the old and new runs. Those starts determine the swap uniquely, and the swap would involve the old centre. Larger shifts cannot retain three starts. Adjacent swaps on the other ten positions generate every order fixing that centre. Hence all four-sets through that label occur, proving equality only for a star.
+
+Any safe set uses pairwise intersecting types. At most 119 types give size at most $119W_*+95+805+h<C$. Otherwise all 120 types of a star are touched. Thus $f$ is excluded by a point of a touched type containing 0. Individual assigned neighbours may be missing even in occupied types. For every selected forbidden nonroot charge one missing assigned neighbour in a type of this star. The charges are injective by construction. Discard those nonroots in the count, paying them from the missing star points. The remaining finite selection is safe in the original finite part, since no marks there changed.
+
+At 0 the seed contributes at most 55. At 10 at most six roots remain. At $j=1,\ldots,9$ the available points split into six disjoint triangles
+$$
+ \{r,z_{jr},t_{jr}\}
+$$
+and the one point $e_j$, since $a$ is forbidden at this index. Thus at most 13 points remain. Equality is attained with all of $K_j$, its $e_j$, all six $z_{jr}$ and all six assigned tips. The only selected edges are $z_{jr}t_{jr}$, supported by their respective $d_{jr}$. This proves the cap. The special star also attains it, as shown next.
+
+## 13. Erasures, guards and arbitrary vertex deletions
+
+### Exterior edits
+
+Every marked edge of $D_0$ still lies in a representative icosahedron. The only new triangles in the exterior outside the 42 attachments and the extra $h$ tips are the 18 face attachments, including their base faces. Indeed each $z_{jr}$ sees just its assigned tip and its witness among the finite exterior before attachments, or just its witness when that tip is outside. The star edges and the edges at $f$ within the exterior are bare. Thus the proof of §9 applies to all 60 copies. The only nontrivial link erasures are at the $h$ extra tips, independently removing at most one spoke per tip. Each such step also lifts safety in the whole host, since the only triangle through that tip is the one being broken and its other spoke becomes bare. The ordinary maximum selections use no such tip or support. Consequently $S(G')=C$ throughout.
+
+For any legal installation in the resulting exterior, take the special star and the old selection from §7,
+$$
+ E=K_0\cup B\cup H\cup K'.
+$$
+Here $B,H$ refer just to the seed, and $K'$ takes two parts per block avoiding site 0. Every point of $K_0$ belongs to the actual $B$ or $H$ of the new graph. So the same four sites avoid all of $E$ by the old mask argument. No assigned contact of $K_0$ lies in the seed. Thus $E$ is intrinsically safe of size $C-3$, still accepting $y,l,v$. The only additional selected root spokes are marked via $x$ or $w$, neither selected. The records of §7 for $a,s,t$ persist unchanged on this selection, including the supported pair for $t$ and the bare singleton for $s$. Hence all the inequalities hold on this one maximum, and the output cap is exactly $C+1$ by the profile. All claims use the current graph for exterior supports. In particular $z$ still witnesses the six path edges. The original $H,B$ common-neighbour completion cannot forbid these traces because of $f$.
+
+### Deletion proof
+
+Fix any nonempty deletion set $F$ in $G'$. We give a finite averaging argument over nine ordinary stars and two alternating triples of roots. All witnesses used below must survive in $G'-F$.
+
+Choose $j$ uniformly from $1,\ldots,9$ and independently choose $x,y,w$ or $u,v,l$ with equal probability. Start with the ordinary maximum above. Retain surviving star points, $e_j$ and $z_{jr}$. For each assigned tip retain it if present. If deleted, replace it by its assigned root $r$ precisely when $r$ belongs to the chosen triple and **both** $r,r^*$ survive. This is an injection into different unselected labels.
+
+Before accounting for lost witnesses, there is no triangle or ambient bare pair. Inserted roots are independent. At an inserted root the contacts among selected $z$ points are the two on its crossing, and its star contacts are on the same crossing. Its only possible selected pool neighbour is the other assigned tip of its paid pair, because its own tip was deleted. That other tip sees none of these crossing contacts. This uses the distinct assignments within a pair and the fact that mates on a crossing come from different paid pairs. No selected star point sees an available finite nonroot. The following list accounts for **all** selected edges and their intrinsic support.
+
+* A spoke from an inserted root to a star point or to one of the two crossing $z$ points has the surviving witness $r^*$.
+* The pair $z_{jr},t_{jr}$ has witness $d_{jr}$. If this witness was deleted, drop the selected tip if necessary. A deleted $d_{jr}$ costs at most $1/9$ in expectation.
+* For a spoke from an inserted root $r$ to the other selected tip $t$ of its pair, there are three distinct witnesses $z_{ir}$ with $t_{ir}=t$. If all three were deleted, drop $t$, charging one third to each witness. Each $z_{ir}$ serves just one such root-tip combination, so its total expected charge, including its own possible absence, is at most $1/3+1/9=4/9$.
+
+Dropping selected points in this count does not remove them from the graph used for support. A deleted star vertex costs at most $4/9$ since its type contains at most four ordinary indices. A deleted $e_j$ costs at most $1/9$. Every deleted point **outside** the six roots and $P_9$ therefore costs strictly less than half a unit in expectation, including points with zero charge.
+
+For each paid pair $i$ let $b_i$ now denote the number of deleted points of its pool, between zero and three. Let $i(r)$ be the paid pair at $r$. Put $h_r=1$ if the crossing of $r$ has a deleted endpoint, zero otherwise. Write $d$ for the number of deleted roots. The probability of a missing tip in slot $r$ is $b_{i(r)}/3$. Conditional on that event, the probability it goes unreplaced is $(1+h_r)/2$. Hence the remaining expected loss is
+$$
+ \sum_r\frac{b_{i(r)}(1+h_r)}6
+ =\frac13\sum_i b_i+\frac16\sum_r h_r b_{i(r)}
+ \le \frac12\left(\sum_i b_i+d\right).
+$$
+Indeed $\sum_r h_r b_{i(r)}\le2\sum_i b_i$ and also $\sum_r h_r b_{i(r)}\le6d$. Averaging these two bounds gives the inequality.
+
+For equality every pair with a deleted pool point must have both crossings hit. Every hit crossing must have exactly one deleted root and both incident pools entirely deleted. Because the three paid pairs form a cycle under the crossings, the only nonempty equality case without other deletions has **all nine pool points and exactly one root per crossing deleted**. In this case use the special $E$ itself. Its $C-3$ points avoid the deletions and remain intrinsically safe, since its only needed witnesses are omitted block points and the old $z$. This beats $C-12/2$.
+
+In every other case the expected loss is strictly below $|F|/2$, so some choice attains the claimed strict inequality. This proves the theorem for arbitrary vertex deletions, independently of the finite checks.
+
+### Scope and remaining obstruction
+
+The examples still fail global mark minimality for a simple reason. Take an unassigned vertex of a type containing 0. Its only marked spokes are to $x,l$ and the sole witness of its spoke to $l$ is $x$. Erase its spoke to $x$. The other spoke becomes bare and every output safe set lifts. This is a strict same-order decrease even though no isolated-matching replacement works. In particular avoiding the matching repair alone does not imply rigidity under partial signings of the **whole** graph. Coexistence in a genuine minimum-marked first failure remains open. No Ramsey endpoint is inferred from the orders here.
+
+### Deterministic checks
+
+Run `python -B matching.py` in this directory with Python 3.13.4 and the pinned controls. The following output uses two extra tips.
+
+~~~text
+loss profiles 4096 nonempty equality cases 8
+seed cap 55 copies 60 order 331562 cap 120295 guarded 120296
+types 330 outside 807 traces 27 replacement checks 144
+~~~
+
+The program keeps individually assigned vertices separate and represents unused independent twins of a type by a single weighted vertex. It checks the seed cap, clique exclusion, minimum prices, allowed contacts and star weights, initial link moves, both supported paths, all 27 omissions and all subsets of both alternating triples for each ordinary star. The loss calculation checks the $4^3$ pool counts against every root deletion mask. The arbitrary-deletion proof above supplies the quantifier over all other vertices. The large cap and guard output are calculated from the proven formulas. This is a structural construction with Python controls, with no new Lean compilation.
