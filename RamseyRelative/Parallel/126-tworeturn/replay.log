@@ -22,6 +22,16 @@ Compiling TwoReturn
 'Erdos151.TwoReturn.enumerate' depends on axioms: [propext, Quot.sound]
 'Erdos151.TwoReturn.two_site_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling PaidRows
+'Erdos151.TwoReturn.Paid.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.of_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.of_nines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.PaidRows.base_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.PaidRows.ordinary_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.PaidRows.ordinary_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.ordinary_both' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker -v --fresh TwoReturn
 replaying TwoReturn with --fresh
+leanchecker -v --fresh PaidRows
+replaying PaidRows with --fresh
 Replay passed

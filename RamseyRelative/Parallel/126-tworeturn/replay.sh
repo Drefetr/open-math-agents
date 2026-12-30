@@ -13,16 +13,18 @@ elif git -C "$here" cat-file -e "$pin:$file" 2>/dev/null; then
 else
     curl -fsSL "https://raw.githubusercontent.com/Drefetr/open-math-agents/$pin/$file" -o "$build/Return.lean"
 fi
-cp "$here/../../JointRepair/JointRepair.lean" "$here/TwoReturn.lean" "$build/"
+cp "$here/../../JointRepair/JointRepair.lean" "$here/TwoReturn.lean" "$here/PaidRows.lean" "$build/"
 cd "$build"
 echo '2652cfd6b54ea034b8f9b4c5f4fe636f0065bef8f2f4e9a4ac7a550ec652dc93  Return.lean' | sha256sum -c -
 export LEAN_PATH=.
 lean --version | tee version
 grep -q 'version 4\.33\.1,' version
-for mod in Return JointRepair TwoReturn; do
+for mod in Return JointRepair TwoReturn PaidRows; do
     echo "Compiling $mod"
     lean -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 echo 'leanchecker -v --fresh TwoReturn'
 leanchecker -v --fresh TwoReturn
+echo 'leanchecker -v --fresh PaidRows'
+leanchecker -v --fresh PaidRows
 echo 'Replay passed'

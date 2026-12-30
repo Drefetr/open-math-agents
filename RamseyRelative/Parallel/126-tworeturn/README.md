@@ -1,6 +1,6 @@
 # Two sites at cap C − 3
 
-[Guard §2](../../JointRepair/Guard.md) supplies the application. The importable module is `TwoReturn`, namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
+[Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
 ## Statement and adapter
 
@@ -10,6 +10,31 @@ Use `Return78.Graph`, `SafeIn`, `MarkedIn` and `JointRepair.NoFour`. A graph on 
 * H consists of D tips of vw. `vertex` is D ∩ N(r), L is adjacency with both endpoints there, and M is L with a common neighbour in D. F consists of link vertices that are tips of rc or have a bare r-spoke in the ambient graph. `Row` requires U inside `vertex`, every F point in U with no L-neighbour in U, and an endpoint with that same isolation property on each M-edge not wholly in U. An external interface using different predicates can rewrite by pointwise equivalence (funext and propext). No bipartition, independent U, disjointness from H or closure execution is required.
 
 `two_site_return` enumerates the domain by the old list followed by false and true, proves order |D| + 2 and K₄ exclusion, and gives |s| + 3 ≤ C for **every** duplicate-free list s safe with marks recomputed on that domain. `split` handles any interleaving. The local `Enum` and `Cap` have the same bodies as the corresponding SixCycle predicates. No choice of a maximum is needed.
+
+## Deriving both arms in PaidRows.lean
+
+For the [MixedRows §§1–2](../../JointRepair/MixedRows.md) configuration, `ordinary_both h` proves
+`Ordinary G D s.armU ∧ Ordinary G D s.armX` from `h : PaidRows G J K D s`. Here J and K name the **paid rows** Xⱼ and Xₖ. The letter J in this Lean interface is unrelated to the shared tip class in Guard. The `Six` fields in order are hub, x,u,y,v,w,l. Use either conclusion directly, for example
+
+```lean
+import PaidRows
+open Erdos151.Return78 Erdos151.TwoReturn Erdos151.JointRepair
+variable {V : Type} {G : Graph V} {J K D U : V → Prop} {s : Six V}
+    {C : Nat} {a : List V}
+
+example (h : PaidRows G J K D s) (u : Row G D U s.armU)
+    (b : Cap G C) (e : Enum D a) : Bound (graph G D U s.armU) (domain D) C :=
+  (two_site_return (ordinary_both h).1 u b e).2.2.2
+```
+
+The second projection works with `s.armX`. The derivation uses these inputs.
+
+* The host is K₄-free. The six distinct roots all see the hub. Use the edges uy, yv, xl, lw. The common exterior D may be any subset of the complement of J ∪ K.
+* `Paid G J y v` requires both endpoints in J and ambient return of y,v to every ambient-safe selection outside J. The right row satisfies the same condition for l,w outside K. The `back` field unfolds [Cycle.lean](../../JointRepair/Cycle.lean)'s `SixCycle.ReturnsAt` on the individual complement. A return restricted to D would miss the two-point tests using a root in the other row.
+* `PaidRows` takes u ∈ J, x ∈ K and J ∩ K ⊆ {hub,v,w}. Alternatively `of_active` derives the memberships and edges uy,xl from a tip of uy outside J and a tip of xl outside K.
+* `of_nines` further derives the overlap inclusion. Give those two active tips, a vw tip outside both rows, duplicate-free enumerations of J, K and their union, row sizes 9 and union size at least 15. The hub is forced into both rows by the paid edges. The vw tip forces w into J and v into K. Filtering the J list by K shows that the union size plus the size of any distinct common sublist is at most 18. Hence no fourth shared point exists.
+
+**Proof.** The hub marks every root edge and excludes root triangles by K₄-freeness. A singleton outside a row forces marked spokes and rules out a tip of the paid edge. If a paid root i makes a triangle with t,z and z is outside its row, then t must be paid too. Otherwise {t,z} is ambient-safe via i and returning i creates a triangle. This is `Paid.force`. It rules out every one-root triangle on D. For a two-base-root triangle over D, each endpoint must belong to both rows because the endpoints cannot be mates. Only v,w can occur. For the u arm, u lies outside K by the overlap bound, so neither l nor w can participate. Edge uv would give the root triangle uyv. Only y remains. For x the same argument excludes y,v using J and excludes w via xlw. Only l remains. Restricting the six-root list gives distinctness, safety and externality on each arm.
 
 ## Proof in TwoReturn.lean
 
@@ -29,6 +54,6 @@ Use `Return78.Graph`, `SafeIn`, `MarkedIn` and `JointRepair.NoFour`. A graph on 
 
 ## Scope and replay
 
-The first remaining obstruction is obtaining a row on at least one arm. This transfer neither proves the ordinary conditions from the price rows nor constructs U. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
+The first remaining obstruction is obtaining a row on at least one arm. The numerical version assumes the ambient returns, active tips and union bound from the mixed-row setting. No claim here derives those inputs from minimality. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
 
-Run `bash replay.sh` with Lean 4.33.1 and leanchecker on PATH. An optional argument names a local Return.lean. The script verifies the SHA-256 from JointRepair/replay.sh for commit `c916d9f8913a85ffe64ab36710e451eb3e782f6a`, stages only Return, JointRepair and TwoReturn in a fresh temporary directory, compiles with warnings as errors, prints axiom dependencies and runs `leanchecker -v --fresh TwoReturn`. See [replay.log](replay.log) for the combined transcript.
+Run `bash replay.sh` with Lean 4.33.1 and leanchecker on PATH. An optional argument names a local Return.lean. The script verifies the SHA-256 from JointRepair/replay.sh for commit `c916d9f8913a85ffe64ab36710e451eb3e782f6a`, stages only Return, JointRepair, TwoReturn and PaidRows in a fresh temporary directory, compiles with warnings as errors, prints axiom dependencies and runs `leanchecker -v --fresh` separately on TwoReturn and PaidRows. See [replay.log](replay.log) for the combined transcript.
