@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [contact closure and outside tips](ContactClosure.md).** Every marked component must be spanned by a 5-edge-connected graph of multiply supported triangles. An odd-cycle family separates original contacts from unrestricted repair. See [checks](contact_closure.py).
+**Start with [recursive spoke elimination](SpokePeeling.md).** Competing contacts must survive repeated elimination. A clash whose deletion restores bipartiteness needs a unique-triangle witness. See [checks](spoke_peeling.py).
+
+[Contact closure and outside tips](ContactClosure.md) gives the preceding framework. Every marked component must be spanned by a 5-edge-connected graph of multiply supported triangles. An odd-cycle family separates original contacts from unrestricted repair. See [checks](contact_closure.py).
 
 [Private rectangles and blocker costs](PrivateRectangles.md) gives the preceding results. Jointly critical contacts either share an exposure or require extra contacts. The original cap gives a separate charge for endpoints with one old blocker. See [local checks](private_rectangles.py).
 
