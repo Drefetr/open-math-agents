@@ -55,6 +55,8 @@ Between different groups join exactly the pairs with disjoint masks. The graph h
 
 ## 3. Three disjoint pairs of loss nine in a single link
 
+The follow-up [Private §4](Private.md) excludes this configuration and lowers the matching bound at the end of this section to two. The row and intersection arguments remain useful.
+
 **Rigidity theorem.** Suppose three disjoint edges $e_i$ among the neighbours of $a$ have $\lambda_{e_i}=9$. Fix any minimum ambient rows $X_i$. Then $L=19$. The active crossings form a perfect matching, one between each two original pairs. Together the two matchings form a spanning alternating six-cycle on $S$. This need not describe every edge of $G[S]$.
 
 For each $i\ne j$, $X_i\cap X_j$ consists of $a$ and the two ends of the crossing between $e_i,e_j$. That crossing is also the only active crossing in the two-pair test. It has at least four tips off $X_i\cup X_j$ and has minimum ambient loss at least eleven. The successive one-rank gains at $C,C-1,C-2$ are $4,4,5$.

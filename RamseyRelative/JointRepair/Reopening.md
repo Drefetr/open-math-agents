@@ -72,7 +72,7 @@ Only the three diagonals $xv,uw,yl$ could be chords by triangle freedom. If $xv$
 
 In fact **any such chord has only the hub as a tip**. For $xv$ note that $v$ lies outside $X_i$ and $x$ outside $X_j$. Each tip must lie in $X_i$, since otherwise the safe pair consisting of it and $v$ blocks insertion of $x$. Likewise every tip lies in $X_j$. Of the three intersection labels $a,u,y$ only $a$ sees both endpoints. Thus in the setting of [103 §1][103] where the expensive matching is produced with no weak edges, the cycle is induced whenever all three prices are nine.
 
-These deductions leave the chordless case, and also the one-chord case if weak edges are allowed. They do not force the existence of a matching with these prices.
+The construction in [Private §4](Private.md) now excludes both the chordless case and the one-chord case, using the unit costs in §2. There is still no guarantee of a matching with these three prices.
 
 ## 4. A gain from making the choice after seeing the selection
 

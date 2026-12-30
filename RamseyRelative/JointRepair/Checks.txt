@@ -7,7 +7,27 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'Erdos151.JointRepair.project' does not depend on any axioms
 'Erdos151.JointRepair.restore' does not depend on any axioms
 'Erdos151.JointRepair.cap' depends on axioms: [propext, Quot.sound]
-replaying JointRepair with --fresh
+'Erdos151.SixCycle.tri' depends on axioms: [propext]
+'Erdos151.SixCycle.sep' depends on axioms: [propext]
+'Erdos151.SixCycle.Valid.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.ht' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.abh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.repair_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.repair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.old_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.lost_mark' depends on axioms: [propext]
+'Erdos151.SixCycle.Rows.input' depends on axioms: [propext]
+'Erdos151.SixCycle.fewer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.output_enum' depends on axioms: [propext, Quot.sound]
+'Erdos151.SixCycle.recover_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cycle with --fresh
 Pentagon links checked 91 surviving (order, size) {(7, 9)}
 Support degree tests exclude fewer than 54 marks
 degree 7 max U 1594/3 link adjustment -15 adjusted 1549/3
@@ -22,3 +42,11 @@ Crossing shapes by edge count {3: 8, 4: 24}
 Reopening hosts by case {'bare': 2234, 'link': 12704, 'tip': 2416} safe selections 265170
 Two-class adaptive return checked for m=1 to 7
 Trace graphs 133501 full-row cases {4: 13842} replacements 677717
+vertices 15 edges 33 independent 387
+groups [[1, 6, 7], [4, 5], [8, 9, 10, 11], [12, 13, 14]]
+profile 6 5 5 4 4 4 4 3 4 4 4 4 3 3 3 2
+restored 6 5 5 4 4 4 4 3 4 4 4 4 3 3 3 3
+pair (0, 1) labels 31 marks 90 to 6 patterns 16 selections 15876
+pair (2, 3) labels 31 marks 90 to 6 patterns 16 selections 15876
+pair (4, 5) labels 31 marks 90 to 6 patterns 16 selections 15876
+Three simultaneous orientations checked 47628
