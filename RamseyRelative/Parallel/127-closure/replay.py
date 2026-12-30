@@ -30,10 +30,12 @@ with TemporaryDirectory() as tmp:
     if sha256(data).hexdigest() != digest:
         sys.exit("Return.lean SHA-256 mismatch")
     (stage / "Return.lean").write_bytes(data)
-    upstream = here.parents[1] / "JointRepair" / "JointRepair.lean"
-    (stage / upstream.name).write_bytes(upstream.read_bytes())
+    upstream = ("JointRepair", "Fifteen", "SixRoots", "Cycle", "SplitSites", "Twenty")
+    for mod in upstream:
+        name = mod + ".lean"
+        (stage / name).write_bytes((here.parents[1] / "JointRepair" / name).read_bytes())
     local = ("Closure", "Transfer", "Ambient", "Budget", "Sites", "Rows",
-             "Crossings", "MixedRows")
+             "Crossings", "MixedRows", "SplitGuard", "BareContact", "FiveTips", "Exceptional")
     for mod in local:
         name = mod + ".lean"
         (stage / name).write_bytes((here / name).read_bytes())
@@ -50,7 +52,7 @@ with TemporaryDirectory() as tmp:
     print("Return.lean SHA-256 verified", digest)
     if b"version 4.33.1," not in check("lean", "--version"):
         sys.exit("Expected Lean 4.33.1")
-    for mod in ("Return", "JointRepair", *local):
+    for mod in ("Return", *upstream, *local):
         check("lean", "-DwarningAsError=true", "-o", mod + ".olean", mod + ".lean")
     # Each fresh kernel replay reads the same immutable build products.
     with ThreadPoolExecutor(max_workers=4) as pool:

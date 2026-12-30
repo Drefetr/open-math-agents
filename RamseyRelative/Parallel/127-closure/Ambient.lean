@@ -352,7 +352,21 @@ theorem Five.saturate (h : Five G q I J K p) :
   · intro z dz iz
     exact (cover z dz iz).imp_right (tips z)
 
-theorem Five.cross (h : Five G q I J K p) (arm : pair q.u q.x r) :
+/-- Only the cover and the private part of I matter for the path argument.
+The shore may have fewer than four vertices. -/
+structure PathData (G : Graph V) (q : Cycle V) (I J K : List V) (p : V) : Prop where
+  data : Data G q J K
+  i : Minimum G q.u q.x I 10
+  ux : G.adj q.u q.x
+  up : G.adj q.u p
+  bare : ¬ MarkedIn G (fun _ => True) q.u p
+  miss : ¬ G.adj q.x p
+  saturate : Four (shore G q J K) ∧ ∀ z, ext J K z → z ∈ I → z = p ∨ shore G q J K z
+
+theorem Five.pathData (h : Five G q I J K p) : PathData G q I J K p :=
+  ⟨h.data,h.i,h.ux,h.up,h.bare,h.miss,h.saturate⟩
+
+theorem PathData.cross (h : PathData G q I J K p) (arm : pair q.u q.x r) :
     Cross (edge G (ext J K) r) (shore G q J K) := by
   have off : ∀ a b, edge G (ext J K) r a b → a ≠ p := by
     rintro a b ⟨ha,hb,e⟩ rfl
@@ -371,6 +385,9 @@ theorem Five.cross (h : Five G q I J K p) (arm : pair q.u q.x r) :
     exact (h.saturate.2 x e.1.1 xi).resolve_left (off x y e)
 
 
+theorem Five.cross (h : Five G q I J K p) (arm : pair q.u q.x r) :
+    Cross (edge G (ext J K) r) (shore G q J K) := h.pathData.cross arm
+
 def Located (G : Graph V) (q : Cycle V) (I J K : List V) (r c : V) :=
   let old := fun z => ext J K z ∧ z ∉ I ∧ G.adj r z ∧ G.adj c z
   let tip := fun z => shore G q J K z ∧ ¬ (G.adj q.v z ∧ G.adj q.w z) ∧ G.adj c z
@@ -378,7 +395,7 @@ def Located (G : Graph V) (q : Cycle V) (I J K : List V) (r c : V) :=
     xs.Nodup ∧ (xs.length - 1 = 3 ∨ xs.length - 1 = 5 ∨ xs.length - 1 = 7) ∧
     ((old a ∧ tip b) ∨ (old b ∧ tip a))
 
-theorem Five.locate (h : Five G q I J K p) {c : V} (arm : pair q.u q.x r)
+theorem PathData.locate (h : PathData G q I J K p) {c : V} (arm : pair q.u q.x r)
     (partner : pair q.y q.l c)
     (path : Short (forced G (ext J K) r c) (edge G (ext J K) r)
       (supported G (ext J K) r)) : Located G q I J K r c := by
@@ -405,6 +422,12 @@ theorem Five.locate (h : Five G q I J K p) {c : V} (arm : pair q.u q.x r)
     rcases arm with rfl|rfl
     · exact h.bare ⟨h.up,y,trivial,e.2.1.2,e.2.2⟩
     · exact h.miss e.1.2
+
+theorem Five.locate (h : Five G q I J K p) {c : V} (arm : pair q.u q.x r)
+    (partner : pair q.y q.l c)
+    (path : Short (forced G (ext J K) r c) (edge G (ext J K) r)
+      (supported G (ext J K) r)) : Located G q I J K r c :=
+  h.pathData.locate arm partner path
 
 theorem bothPaths (h : Five G q I J K p)
     {C : Nat} (bound : Cap G (fun _ => True) C) {l : List V} (d : Enum (ext J K) l)

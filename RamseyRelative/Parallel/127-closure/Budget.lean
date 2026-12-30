@@ -43,7 +43,7 @@ theorem mapClean {A B : Type} (m : A → B) {xs : List A} (nd : xs.Nodup)
   List.pairwise_map.mpr (List.Pairwise.imp_of_mem
     (fun _ _ ne eq => ne (inj _ _ eq)) nd)
 
-private theorem splitList {A B : Type} (xs : List (Sum A B)) (nd : xs.Nodup) :
+theorem splitList {A B : Type} (xs : List (Sum A B)) (nd : xs.Nodup) :
     ∃ (a : List A) (b : List B), a.Nodup ∧ b.Nodup ∧ xs.length = a.length + b.length ∧
       (fun x => x ∈ xs) = parts (fun x => x ∈ a) (fun x => x ∈ b) := by
   induction xs with

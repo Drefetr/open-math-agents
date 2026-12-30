@@ -10,6 +10,37 @@ $ lean -DwarningAsError=true -o JointRepair.olean JointRepair.lean
 'Erdos151.JointRepair.project' does not depend on any axioms
 'Erdos151.JointRepair.restore' does not depend on any axioms
 'Erdos151.JointRepair.cap' depends on axioms: [propext, Quot.sound]
+$ lean -DwarningAsError=true -o Fifteen.olean Fifteen.lean
+'Erdos151.SixCycle.tri' depends on axioms: [propext]
+'Erdos151.SixCycle.sep' depends on axioms: [propext]
+'Erdos151.SixCycle.Valid.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.ht' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.Valid.abh' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o SixRoots.olean SixRoots.lean
+'Erdos151.SixCycle.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.repair_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.repair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.old_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.lost_mark' depends on axioms: [propext]
+$ lean -DwarningAsError=true -o Cycle.olean Cycle.lean
+'Erdos151.SixCycle.Rows.input' depends on axioms: [propext]
+'Erdos151.SixCycle.fewer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.SixCycle.output_enum' depends on axioms: [propext, Quot.sound]
+'Erdos151.SixCycle.recover_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o SplitSites.olean SplitSites.lean
+'Erdos151.Mixed.tri' depends on axioms: [propext]
+'Erdos151.Mixed.Valid.bhp' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Twenty.olean Twenty.lean
+'Erdos151.Mixed.Tests.legal' depends on axioms: [propext]
+'Erdos151.Mixed.Tests.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Mixed.fewer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Mixed.recover_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ lean -DwarningAsError=true -o Closure.olean Closure.lean
 'Erdos151.Closure127.forcedClosure' does not depend on any axioms
 'Erdos151.Closure127.build' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,20 +109,54 @@ $ lean -DwarningAsError=true -o MixedRows.olean MixedRows.lean
 'Erdos151.Closure127.Mixed.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Closure127.Mixed.Result.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Closure127.Mixed.Result.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o SplitGuard.olean SplitGuard.lean
+'Erdos151.Closure127.Exceptional.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.noSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o BareContact.olean BareContact.lean
+'Erdos151.Closure127.Exceptional.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BareContact.0.Erdos151.Closure127.Exceptional.partitionLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos151.Closure127.Exceptional.bareAtLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.eitherArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o FiveTips.olean FiveTips.lean
+'Erdos151.Closure127.Exceptional.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.countExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Exceptional.olean Exceptional.lean
+'Erdos151.Closure127.Exceptional.onlyBare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.pathInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.atTwenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.fiveTips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.allMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Exceptional.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker -v --fresh Closure
 $ leanchecker -v --fresh Transfer
 $ leanchecker -v --fresh Ambient
 $ leanchecker -v --fresh Budget
-replaying Ambient with --fresh
-$ leanchecker -v --fresh Sites
 replaying Budget with --fresh
-$ leanchecker -v --fresh Rows
+$ leanchecker -v --fresh Sites
 replaying Closure with --fresh
-$ leanchecker -v --fresh Crossings
+$ leanchecker -v --fresh Rows
 replaying Transfer with --fresh
+$ leanchecker -v --fresh Crossings
+replaying Ambient with --fresh
 $ leanchecker -v --fresh MixedRows
 replaying Sites with --fresh
-replaying MixedRows with --fresh
+$ leanchecker -v --fresh SplitGuard
 replaying Rows with --fresh
+$ leanchecker -v --fresh BareContact
 replaying Crossings with --fresh
+$ leanchecker -v --fresh FiveTips
+replaying MixedRows with --fresh
+$ leanchecker -v --fresh Exceptional
+replaying BareContact with --fresh
+replaying SplitGuard with --fresh
+replaying FiveTips with --fresh
+replaying Exceptional with --fresh
 PASS

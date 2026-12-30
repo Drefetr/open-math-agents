@@ -2,15 +2,108 @@
 
 Based on research/rr-joint-repair at 6c673c32fa0c636a110600bbd9a2e112e86d5bea.
 The refreshed source and prepublication check both gave that commit.
-The upstream dependencies are Return from 78 and JointRepair. The mathematical starting points are
+The proofs use Return from 78 and the JointRepair modules through Twenty.
+The mathematical starting points are
 [Guard §2](../../JointRepair/Guard.md), [paths.py](../../JointRepair/paths.py)
 and [GuardFamily §4](../../JointRepair/GuardFamily.md).
+
+## Five tips force a bare contact on the opposite crossing
+
+The entry point is **Exceptional.dichotomy** in [Exceptional.lean](Exceptional.lean).
+It takes only Mixed.Failure and Mixed.Input as defined below. The conclusion
+enumerates the common neighbours of the ten-row edge in the original host.
+Either there are at most four or there are exactly five with the following
+properties, after reflecting the cycle if necessary.
+
+* The row of ux consists exactly of u, x, y, l, the five common neighbours
+  and one further point p. The displayed decomposition is duplicate-free.
+* The point p is private to the ten. It lies in D, sees u, misses x and
+  sees both v and w. The spoke up has no common neighbour anywhere in G.
+  **onlyBare** proves that this is the unique bare contact from either
+  u or x into D.
+* Both arms have the supported simple paths of lengths 3, 5 or 7 with
+  their endpoints in the specified geometric classes. The configuration
+  retains the same three original minimum rows, allowing the two nines
+  to exchange roles under reflection.
+
+**fiveTips** accepts any list of at least five distinct common neighbours.
+It proves that the list is complete and has length five. In particular
+there cannot be six tips. **allMarked** gives the four-tip upper bound
+when both ends have only marked incident edges. The mixed prices do not
+supply a five-tip lower bound in these results.
+
+### Counting ambient and exterior tips
+
+Write I for the ten-row deletion, D for the complement of the union of
+the two nines, T for the ux tips in D and L for the size of the union of
+all three deletions. In the five-tip branch, **countExterior** proves
+
+    I ∩ D = T ∪ {p}       and       L = 15 + 1 + |T|.
+
+The set equality uses Shape.only, the compulsory membership of p and
+tipIn. The length equality uses disjoint enumerations in Lean. Thus
+the two union sizes in MixedRows give the following conditional counts.
+
+| L | Ambient ux tips | ux tips in D | Order outside the three rows |
+|---|---|---|---|
+| 19 | 5 | 3 | n−19 |
+| 20 | 5 | 4 | n−20 |
+
+[Guard §2](../../JointRepair/Guard.md) uses four exterior tips. **atTwenty**
+supplies the original Ambient.Five interface in the second line. This
+proof does not assume or assert that the first line is realizable.
+It uses Ambient.PathData for the shared argument, since an upper bound
+of four suffices. The original Five.cross and Five.locate remain available.
+
+### Proof of the compulsory contact
+
+1. [FiveTips.lean](FiveTips.lean) uses the surviving uy and xl witnesses
+   to place y and l in I by reciprocity. Root safety prevents either
+   partner from being a ux tip. The four roots and five distinct tips
+   therefore occupy nine positions in I. Every remaining point in D ∩ I
+   outside T must occupy the last position. This gives **Single**, which
+   allows no such point at all. No minimum-cover decomposition is assumed.
+2. [BareContact.lean](BareContact.lean) proves **eitherArm** from Single.
+   If a private nontip sees x, reflect the cycle and interchange the
+   nine-label rows. In the chosen orientation every private nontip misses
+   x. Assume there is no private nontip p with up bare and p in H, where
+   H is the set of vw tips in D. All spokes to H from u,x are then marked.
+   Indeed, a bare contact lies in I by ambient return, and a common tip
+   has a witness via the mate. The exclusive side of x outside H is old,
+   hence independent.
+3. On the exclusive side of u outside H, call a point forced if it sees y
+   or has a bare spoke to u. The forced points are independent. An edge
+   between two would mark both spokes, making both ends tips of uy and
+   creating a four-clique. If a forced point was reopened from I, take
+   precisely the forced points as the front class. The back class is
+   then old. Otherwise take all old points on that side as the front.
+   The back class then has at most one point. In both cases the two
+   classes are independently safe to use as site rows, and every back
+   point has a marked spoke and misses y.
+4. [SplitGuard.lean](SplitGuard.lean) assigns tags 1,2,3,4,5 to the front,
+   the x side, H, T outside H, and the back respectively. It proves
+   both Covers assignments of [Twenty §§1–3](../../JointRepair/Twenty.md)
+   on the same exterior. An unguarded u-contact lies in the back class
+   or in H according to the assignment. An unguarded x-contact can
+   only be in H in the first assignment. These independent sets rule
+   out every one-root triangle, even without testing its support.
+   The paid frames and the absence of y,l contacts to H handle the
+   other crossings. Shared ux and vw tips receive only tag 3.
+5. **impossible** uses [Twenty.lean](../../JointRepair/Twenty.lean)
+   directly. Its fifteen sites on D give order n because |D|+15=n.
+   Tests.cap bounds arbitrary selections via Mixed.splitList. The legal
+   rows exclude four-cliques, and fewer_marks contradicts global minimum
+   marks at that order and cap. No assumption about the number of
+   reopened points enters this transfer. This forces existence and
+   bareness of p, even in the case in which Single initially allowed
+   an empty exceptional set. Filling the last position now proves the
+   exact row and excludes every further tip.
 
 ## Mixed rows from the first-failure hypotheses
 
 Start at **Mixed.reduction** in [MixedRows.lean](MixedRows.lean). It takes
 a Failure and an Input and produces a Cycle q and a Result for the same
-three deletion lists. All supplementary declarations are under
+three deletion lists. The mixed-row reduction is under
 Erdos151.Closure127.Mixed. The proof follows
 [MixedRows §§1–2](../../JointRepair/MixedRows.md) with a direct argument
 for the double-crossing case.
@@ -338,13 +431,10 @@ additional induction hypothesis enters this deduction.
 
 ### First remaining obstruction
 
-The mixed reduction now supplies the active cycle, surviving witnesses,
-and union sizes. Deriving the exceptional five-tip configuration and its
-bare contact from earlier structural conditions remains outside these
-Lean results. Result.paths is conditional on those local inputs.
 The next structural obstruction is simultaneous paths, illustrated by
 a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁ in GuardFamily §4. Excluding such paths at
-a least failure or changing the return rule remains open here.
+a least failure or changing the return rule remains open here. The
+branch with at most four ambient tips is also unresolved.
 
 ## Replay
 
@@ -353,10 +443,11 @@ With Python 3, Git and Lean 4.33.1 (including leanchecker) on PATH, run
 copy of Return.lean. Otherwise the script tries Git then GitHub at
 c916d9f8913a85ffe64ab36710e451eb3e782f6a and checks the SHA-256 from
 [JointRepair/replay.sh](../../JointRepair/replay.sh) in all cases.
-The only upstream sources staged are Return.lean and JointRepair.lean.
+The fresh build stages Return.lean and the dependency chain JointRepair,
+Fifteen, SixRoots, Cycle, SplitSites and Twenty from the pinned source.
 The local modules in dependency order are Closure, Transfer, Ambient,
-Budget, Sites, Rows, Crossings and MixedRows. The script compiles all
-ten modules with warnings as errors, then runs leanchecker -v --fresh
-on each local module with at most four checks at once. Everything is
-built in a fresh temporary directory. [Replay.txt](Replay.txt) records
-the actual compiler output, principal axiom reports and kernel checks.
+Budget, Sites, Rows, Crossings, MixedRows, SplitGuard, BareContact,
+FiveTips and Exceptional. The script compiles all 19 modules with warnings
+as errors, then runs leanchecker -v --fresh on each of the 12 local
+modules with at most four checks at once. [Replay.txt](Replay.txt)
+records the compiler output, principal axiom reports and kernel checks.
