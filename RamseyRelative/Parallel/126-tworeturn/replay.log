@@ -1,0 +1,27 @@
+Return.lean: OK
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiling Return
+'Erdos151.Return78.returns_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Return78.returns_iff_pairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling JointRepair
+'Erdos151.JointRepair.no_site_triangle' does not depend on any axioms
+'Erdos151.JointRepair.no_four' does not depend on any axioms
+'Erdos151.JointRepair.project' does not depend on any axioms
+'Erdos151.JointRepair.restore' does not depend on any axioms
+'Erdos151.JointRepair.cap' depends on axioms: [propext, Quot.sound]
+Compiling TwoReturn
+'Erdos151.TwoReturn.clique' does not depend on any axioms
+'Erdos151.TwoReturn.old_edge' does not depend on any axioms
+'Erdos151.TwoReturn.ambient' does not depend on any axioms
+'Erdos151.TwoReturn.missH' does not depend on any axioms
+'Erdos151.TwoReturn.missIso' does not depend on any axioms
+'Erdos151.TwoReturn.single_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.putBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.split' depends on axioms: [propext, Quot.sound]
+'Erdos151.TwoReturn.enumerate' depends on axioms: [propext, Quot.sound]
+'Erdos151.TwoReturn.two_site_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v --fresh TwoReturn
+replaying TwoReturn with --fresh
+Replay passed
