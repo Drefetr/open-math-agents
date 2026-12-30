@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [layer signing and separator prices](LayerPrices.md).** Only original bare crossings pay for a cut after the prescribed erasures. Fixing maxima off separated layers gives a second price before repair. See [finite checks](layer_prices.py).
+**Start with [binary kernel supports and global mark descent](KernelDescent.md).** The pairing test is contained in real column independence. Actual excess sets force a stronger pair of implication paths and an intrinsic separator restriction. See [finite checks](kernel_descent.py).
+
+[Layer signing and separator prices](LayerPrices.md) gives the preceding local test. Only original bare crossings pay for a cut after the prescribed erasures. Fixing maxima off separated layers gives a second price before repair. See [finite checks](layer_prices.py).
 
 [Moving exterior tips into the return pool](TipRelease.md) supplies the singleton comparison. A single isolation test prices every release, including newly available vertices. The last retained vertex imposes a robust link condition. See [finite checks](tip_release.py).
 
