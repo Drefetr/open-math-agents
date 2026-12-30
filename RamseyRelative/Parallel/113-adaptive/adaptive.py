@@ -19,14 +19,14 @@ A, B, H, Q = mask(16,17), mask(18,19), mask(15), mask(20,21,22,23)
 Y, L = mask(*range(7,11)), mask(*range(11,15))
 
 
-def join(m, n):
+def join(m, n, g=g):
     assert not m & n
     for i in members(m):
         for j in members(n):
             edge(g, i, j)
 
 
-def block(b, tops, support):
+def block(b, tops, support, g=g):
     for i in range(5):
         j = (i+1)%5
         edge(g,b+i,b+j)
@@ -34,12 +34,12 @@ def block(b, tops, support):
         edge(g,b+j,b+5+i)
         edge(g,b+10,b+5+i)
     vertices = mask(*range(b,b+11))
-    join(vertices,tops | support)
+    join(vertices,tops | support,g)
     return [mask(b+i,b+i+5,b+j,b+j+5) for i,j in [(0,2),(1,3)]] + [
         mask(b+4,b+9),mask(b+10)]
 
 
-def covers(P, rows):
+def covers(P, rows, g=g, V=V, D=D):
     if not safe(g,V,P):
         return False
     for i in members(P):
