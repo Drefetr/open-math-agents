@@ -1,4 +1,16 @@
-# 122 · A common supported link blocks every quartet
+# 122 · A family where every legal Guard augmentation raises the cap
+
+**[Actual cap obstruction](Rise.md).** A second family forces an exact
+rise from C to C+1 for every legal choice of independent rows, including
+all four class enlargements. For each choice a single maximum exterior
+selection works with both lists {0,6,7,14} and {0,6,12,14}. The example
+of order 233 has input cap 143 and output cap 144. Run
+[the deterministic verifier](rise.py) with `python -B rise.py`. The proof and
+full output are in [Rise.md](Rise.md). The remaining issue is whether
+the additional constraints of a minimum-marked first failure exclude
+such obstructions or allow a different comparison.
+
+## Earlier result · A common supported link blocks every quartet
 
 **Paper theorem.** Start with either [GuardFamily](../../JointRepair/GuardFamily.md)
 host, basic for $t\ge20$ or shared witness for $t\ge21$. Let $Z$ be any
@@ -204,9 +216,8 @@ These are paper proofs and deterministic Python checks. No new compiled
 Lean or conjectural computation is claimed. The existing Guard.lean
 theorem gives the positive transfer from its Rows hypotheses.
 
-**First remaining obstruction.** Actual failure for every legal augmentation
+**Why the earlier family falls short.** Actual failure for every legal augmentation
 would require, for every row choice, some exceptional list compatible
 with a size $C-3$ intrinsic selection. Indeed the ordinary cases already
 pay and $y,l,v$ always return. Conversely that size with four sites
-suffices. Our four-point witnesses need not extend to this size. Finding
-such a uniformly tight host or proving it impossible remains open.
+suffices. Our four-point witnesses need not extend to this size. The [new construction](Rise.md) achieves this uniform tightness.
