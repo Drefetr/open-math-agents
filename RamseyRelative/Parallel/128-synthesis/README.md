@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forced shores and alternative openings](ForcedShores.md).** The new support price bounds the cost of breaking all 2-SAT contradictions at once. The alternative opening test uses actual losses on overlapping regions. A connected family separates these tests for implication paths of unrestricted length. See [finite module checks](forced_shores.py).
+**Start with [recovering sites from simultaneous row losses](ReturnSlots.md).** Disjoint subrows paying together give a Ramsey construction with different returns for different selections. Section 4 bounds the packing of bipartite links after arbitrary deletions. See [finite checks](return_slots.py).
+
+[Forced shores and alternative openings](ForcedShores.md) develops the earlier tests. The new support price bounds the cost of breaking all 2-SAT contradictions at once. The alternative opening test uses actual losses on overlapping regions. A connected family separates these tests for implication paths of unrestricted length. See [finite module checks](forced_shores.py).
 
 The [coupled separator and pivot tests](CoupledSeparators.md) give the earlier setup. These combine Hall shortages and deletion prices, using the [weighted separator theorem and simultaneous loss test](ArbitraryOpenings.md). They apply to any number of demands. Every minimum-marked first failure would be at least four-vertex-connected. The general dichotomy remains open.
 
