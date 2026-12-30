@@ -2,6 +2,18 @@
 
 [Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
+## Smaller-cap contradiction on either arm
+
+Import `PaidRows` and use `Erdos151.TwoReturn.paid_row_contradiction`. Given `paid : PaidRows G J K D s`, the row premise is
+
+```lean
+(∃ U, Row G D U s.armU) ∨ (∃ U, Row G D U s.armX)
+```
+
+Only one witness is needed. With an admissible row proof `hu` on the u arm, use `paid_row_contradiction paid (.inl ⟨_, hu⟩) capG enumD ram size smaller`. On the x arm use `.inr ⟨_, hx⟩`. A caller starting with the nine-row data can obtain `paid` from `of_nines`.
+
+The remaining arguments give the ambient cap C, a duplicate-free enumeration of D, the order function ram, the inequality |D| ≥ ram(C − 3) − 1 and the order comparison at cap C − 3 for K₄-free predicate domains on `Sum V Bool`. The conclusion is `False`. The proof derives both ordinary packages using `ordinary_both` and applies `boundary` on the witnessed arm. The output has at least ram(C − 3) + 1 vertices while the comparison allows at most ram(C − 3). Constructing the row remains separate.
+
 ## Statement and adapter
 
 Use `Return78.Graph`, `SafeIn`, `MarkedIn` and `JointRepair.NoFour`. A graph on a domain means the induced graph on that predicate. Give a duplicate-free list enumerating exactly D and an ambient cap C on every duplicate-free safe list. For the two choices of arm, fill `Roots` in field order with (y,l,v,w,u,y) or (y,l,v,w,x,l). Only the chosen arm occurs. The following are the full graph inputs.

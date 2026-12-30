@@ -30,6 +30,7 @@ Compiling PaidRows
 'Erdos151.TwoReturn.PaidRows.ordinary_u' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.PaidRows.ordinary_x' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.ordinary_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.paid_row_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker -v --fresh TwoReturn
 replaying TwoReturn with --fresh
 leanchecker -v --fresh PaidRows

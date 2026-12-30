@@ -290,6 +290,21 @@ theorem of_nines
   simp [nj,nk] at count
   omega
 
+/-- A supplied row on either arm contradicts the smaller-cap order bound.
+The row witness is local to its arm. No closure hypothesis is needed. -/
+theorem paid_row_contradiction (paid : PaidRows G J K D s)
+    (row : (∃ U, Row G D U s.armU) ∨ (∃ U, Row G D U s.armX))
+    {C : Nat} (capG : Cap G C) {old : List V} (enumD : Enum D old)
+    (ram : Nat → Nat) (size : ram (C-3) - 1 ≤ old.length)
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) : False := by
+  obtain ⟨ou,ox⟩ := ordinary_both paid
+  rcases row with ⟨_,hu⟩ | ⟨_,hx⟩
+  · exact boundary ou hu capG enumD ram size smaller
+  · exact boundary ox hx capG enumD ram size smaller
+
 #print axioms Paid.force
 #print axioms of_active
 #print axioms of_nines
@@ -297,4 +312,5 @@ theorem of_nines
 #print axioms PaidRows.ordinary_u
 #print axioms PaidRows.ordinary_x
 #print axioms ordinary_both
+#print axioms paid_row_contradiction
 end Erdos151.TwoReturn
