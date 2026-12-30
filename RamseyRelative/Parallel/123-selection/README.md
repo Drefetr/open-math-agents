@@ -1,5 +1,7 @@
 # 123 · Selecting links and charging the surviving supports
 
+The [supplement on one nine and two tens](NineTenTen.md) couples the four unions, gives supported-walk and witness-matching obstructions, and tests strict mark descent with up to two extra exterior roots.
+
 **Paper result.** There is a uniform alternative to finding a mixed triple. In the spanning zero-double setting below, if any nine occurs in the component, **every** supported link has three disjoint expensive edges. At least
 $$
  n-\lfloor15C/4\rfloor
