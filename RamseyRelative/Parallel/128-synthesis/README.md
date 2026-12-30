@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joint precolouring and minimal exchanges](JointPrecolouring.md).** Every mixed pair projection exposes simultaneous blockers. Sections 3–6 separate ambient minimal exchanges from exchanges preserving the actual opening. See [finite checks](joint_precolouring.py).
+**Start with [support losses and alternative openings](SupportRectangles.md).** One matching compares the four deletion states. Rotating the opening of a sharp triangle forces two support losses, and balanced exchanges give an adaptive deletion test. See [finite checks](support_rectangles.py).
+
+[Joint precolouring and minimal exchanges](JointPrecolouring.md) supplies the projection method. Every mixed pair projection exposes simultaneous blockers. Sections 3–6 separate ambient minimal exchanges from exchanges preserving the actual opening. See [finite checks](joint_precolouring.py).
 
 [Private restoration](PrivateRestoration.md) supplies the preceding split test. The two private ranks already pay the crossing price at a top. A separate restoration test controls simultaneous erasure and exposes the role of common-neighbour tips. See [finite checks](private_restoration.py).
 
