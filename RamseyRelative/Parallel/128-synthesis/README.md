@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the sixteen boundary](Sixteen.md).** The current lower bound for four demands is $s+2r\ge16$. Equality has four cubic replacement patterns and restricted noncubic budgets. The unrestricted comparison remains open. These follow-ups are paper arguments with finite Python checks. They are separate from the original Lean theorem below.
+**Start with [arbitrary openings across a separator](ArbitraryOpenings.md).** The current direction is a symbolic separator and pivot-transfer argument with no limit on the number of demands. The note proves a weighted separator bound and an exact simultaneous loss test. The unrestricted comparison remains open.
+
+[The sixteen boundary](Sixteen.md) is retained for regression. The lower bound for four demands is $s+2r\ge16$. Equality has four cubic replacement patterns and restricted noncubic budgets. The unrestricted comparison remains open. These follow-ups are paper arguments with finite Python checks. They are separate from the original Lean theorem below.
 
 * [Selection](Selection.md), [simultaneous ownership](SimultaneousOwnership.md), [full sharpness](FullySharp.md) and [distance two](DistanceTwo.md) develop the symbolic first-failure setting.
 * [Four demands](FourDemands.md) defines the counts and placements. Read [A](PlacementA.md), [B](PlacementB.md), [fourteen](Fourteen.md), [simultaneous replacements](SimultaneousReplacements.md), [fifteen](Fifteen.md) and [sixteen](Sixteen.md) in order. Earlier open-case statements record the state at that step.
