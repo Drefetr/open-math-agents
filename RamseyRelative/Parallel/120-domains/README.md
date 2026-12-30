@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Private terminals.** The [second supplement](PrivateEnds.md) forces disagreement walks to reach private witnesses in both wings. It excludes simultaneous blocking under explicit link or degree conditions, including the incidence bounds 8, 14, 16 and 19.
+
 **Supplement.** [Both signable wings](Wings.md) combines the minority and live-pair tests on one path. It compares independent signings through common tops or directed walks of disagreements between the wings.
 
 **Paper theorem.** In the exceptional bare five-tip case of a minimum-marked first failure, all three order comparisons are equalities. On either signable nine-row remainder every surviving ambient mark keeps a witness. If **any** of the three domains is signable, each arm must pass the following stronger version of the path test, even the arm whose root was deleted.
