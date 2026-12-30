@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with the [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md).** The comparison remains open. No new order threshold or general Lean theorem follows from the recent paper results. Signing and top selection are paused.
+**Start with [whole-cut rewiring](CutRewiring.md).** The same contact graph must meet simultaneous matching requirements. Four crossing contacts suffice on the protected family even when arbitrarily many old bare edges must go. See [finite checks](cut_rewiring.py).
+
+The [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md) consolidate the preceding work. The comparison remains open. No new order threshold or general Lean theorem follows from the recent paper results. Signing and top selection are paused.
 
 Keep the [cumulative gain identity and exact survivor graph](StructuralGuide.md#two-smaller-cap-results-to-retain) for future reductions. The [eight-vertex counterexample](RegressionGuide.md#eight-vertex-counterexample-to-sparsest-top-selection) shows why choosing a sparsest top can lose linearly many survivors.
 
