@@ -1,6 +1,6 @@
 # 124 · Cutting the paid exterior
 
-These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. At the new boundary §7 strengthens the necessary odd-cycle test and rules out the particular guard of §6 by counting the right contacts. Section 8 gives a replacement using the family of possible right projections. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
+These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. At the new boundary §7 strengthens the necessary odd-cycle test and rules out the particular guard of §6 by counting the right contacts. Section 8 gives a replacement using the family of possible right projections. Section 9 constructs such transversals by a two-literal clause test, excluding a pattern with supported odd cycles on both sides. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
 
 Use the [joint repair base](https://github.com/Drefetr/open-math-agents/tree/6c673c32fa0c636a110600bbd9a2e112e86d5bea/RamseyRelative/JointRepair). Work at a least failing cap $C$, order $M(C)+1$, minimizing marks globally there. Graphs are finite, simple and $K_4$-free. An edge in a triangle is marked. Safety forbids triangles and unmarked (bare) edges. All ranks $\rho$ and tops use **ambient** safety. On restriction, intrinsic safety implies ambient safety, since surviving marks have surviving witnesses. We use smaller-cap induction only for order. Write $M(i)=R(3,i+1)-1$, $M(0)=0$, $\Delta_j(C)=M(C)-M(C-j)$.
 
@@ -224,6 +224,71 @@ Otherwise guard just this union. The same count now leaves an $i$-top anywhere o
 For example, suppose $\mathcal T$ has a compulsory contact $x\in X_R$. For each $z\in P$ such that $x$ misses $P\setminus\{z\}$, every such $V$ must leave $D_z(V)$ containing an edge or meeting the neighbourhood of $(P\setminus\{z\})\cup\{x\}$. In particular if $x$ sees exactly one point of $P$ this tests precisely that point. This applies even when other right tops omit $x$. More generally (12) tests independent transversals of the entire restricted family, allowing arbitrarily many unused contacts.
 
 The remaining case has a large right contact set, internally supported links on both sides as required in §7, and no transversal forbidden by (12). We do not know that such a transversal exists. The argument does not exclude equality in general.
+
+## 9. Constructing the transversal from the two links
+
+Use the equality and contact split of §8. Here is a sufficient test for the independent transversal in (12). It uses two different graphs on the right. The **full supported link** produces a top for the recombination. A smaller graph describes conflicts with $z$ that an eligible top can actually contain. This distinction permits an exclusion even when both supported links are connected and nonbipartite.
+
+Fix $z\in P$. Write $N_L,N_R$ for its neighbours in $L,R'$ and $P^-=P\setminus\{z\}$. Let $E\subseteq N_R$ contain every vertex of $N_R$ used by any $S\in\mathcal T$. One can always take
+$$
+ E=N_R\setminus(A\cup Q).
+$$
+Let $F$ be a graph on $E$ consisting of link edges and containing every edge of $G[S\cap N_R]$ for every $S\in\mathcal T$. The simple choice is $F=G[E]$. Even an edge unsupported in $R'$ must be included if it can be used: $z$ itself is a witness in $D$. We can shrink $E,F$ without listing the tops. For a singleton or edge to be used, it must be possible to add $p$, some $b\in B$ and some $h\in H_0\cup J$ to it (allowing coincidences) with the union intrinsically safe in $D$, and $b$ sharing a neighbour in $D$ with each of $p,h$ separately. This is necessary by restriction of a member of $\mathcal T$. Failure of this test permits omission.
+
+Choose forbidden shores $F_L,F_R$ in $J_L(z),J_{R'}(z)$ respectively as in §7. Define two sets of endpoints using **all** crossing edges:
+$$
+ D^*=N_L\cap N(N_R\setminus F_R),\qquad
+ Y=E\cap N(N_L\setminus F_L).
+$$
+On the right require a set $K$ with the following properties:
+$$
+ \begin{aligned}
+ &K\subseteq E\cap X_R,\qquad
+ Y\cup\{y\in E:zy\text{ ambient-bare}\}\subseteq K,\\
+ &K\text{ covers every edge of }F,\qquad
+ P^-\cup D^*\cup K\text{ is independent in }G .
+ \end{aligned} \tag{13}
+$$
+
+**Theorem.** A solution of (13) constructs an independent transversal of $\mathcal T$ satisfying the guard conditions for (12), and hence proves the order comparison.
+
+By §7 take a left top $T$ admitting $z$ and missing $F_L$. If $S\in\mathcal T$ misses $K$, it admits $z$: every possible selected bare contact was required in $K$, and a pair completing a triangle was covered by $K$. The sets $T,S$ combine by the cut. Any triangle in their union with $z$ must cross, and its right endpoint would lie in $Y$, impossible. This would give $i+j+1>C-3$ in $D$. Thus $K$ hits **every** $S$.
+
+Independently take a weighted right top $V$ admitting $z$ and missing $F_R$ by §7. Now $D_z(V)\subseteq D^*$. The last requirement of (13) contradicts (12). Equivalently, guarding that independent union forces $z$ and a left top missing $D^*$, which combines through $z$ with $V$. The first left top and this last one can differ. In particular the right top used for recombination need not be eligible.
+
+### How to check the test
+
+For the simple choice $F=G[E]$ and fixed shores, $K$ must take exactly one end of each edge. Thus each nontrivial component must be bipartite and one colour class must contain all required vertices there while avoiding every unavailable vertex. A vertex is unavailable if it is outside $X_R$ or sees $P^-\cup D^*$. Check independence of $P^-\cup D^*$ separately. On isolated vertices take just the required ones. This gives both directions of the test.
+
+Even with the smaller $F$, the simultaneous search over both shore choices and $K$ uses only clauses of at most two literals. For each bipartite component use a Boolean orientation to forbid one of its shores, so membership in $F_L,F_R$ is a literal. One may always choose a shore rather than skip the component, since enlarging either forbidden set only shrinks the demands. Forbid isolated vertices and use constant false on nonbipartite components. Introduce membership variables $k_y$ for $K$ and $d_x$ for a superset of $D^*$. For every crossing edge $xy$ with $x$ on the left impose
+$$
+ (y\in F_R)\lor d_x,\qquad
+ (x\in F_L)\lor k_y\quad\text{if }y\in E
+$$
+where the first clause applies regardless of $E$. Set $k_y$ false for vertices outside $X_R$ and require the bare contacts. Add $k_y\lor k_{y'}$ for edges of $F$. For every host edge among candidates prohibit taking both ends, including edges omitted from $F$, and prohibit any candidate seeing $P^-$. These clauses are equivalent to feasibility: a solution may shrink the selected left set to $D^*$, and conversely (13) gives an assignment using that set. No finite enumeration is needed.
+
+### A surviving odd-cycle pattern that is excluded
+
+Suppose the only crossing edge in the link of some $z$ is $xy$, with $x\in L$, $y\in A\cup Q$, and $x$ missing $P^-$. By §7 both endpoints must lie in nonbipartite supported components on their own sides; otherwise one can forbid an endpoint. Nevertheless for $E=N_R\setminus(A\cup Q)$ we have $Y=\varnothing$ and $D^*=\{x\}$. No point of $E$ sees $x$. Thus equality requires at least one of the following:
+
+* $G[E]$ has an odd cycle.
+* Some component cannot put all ambient bare contacts of $z$ on one shore and all points outside $X_R$ or seeing $P^-$ on the other. This includes a required isolated vertex which is unavailable.
+
+Indeed otherwise the indicated shores give (13). For example let the entire right link be a supported pentagon $y,a,b,c,e,y$ with $y\in A$, $b\in B$ and $a,c,e\in X_R$, with $a,c$ missing $P^-$. The left link may itself be a supported pentagon through $x$. No vertex on either pentagon can be forbidden by §7. Yet deleting the ineligible $y$ leaves the path $a,b,c,e$ and $K=\{a,c\}$ works. All five right spokes are marked by the cycle. The unique crossing edge forces $x$ to miss $K$. This is a conditional exclusion of a link pattern, with no claim of a realizing failure.
+
+### Allowing the guard to depend on the returning top
+
+There is a useful relaxation of the $D^*$ requirement. Keep $F_L,F_R$ as above. In place of $D^*$ take
+$$
+ D(I)=N_L\cap N(I)
+$$
+for each maximal independent set $I$ of the **original** graph on $N_R\setminus F_R$. It suffices to solve (13) for each such $I$ separately, allowing different $K$. Indeed take the returning top $V$ first. Its neighbours of $z$ form an independent set, since $V$ admits $z$. Extend those neighbours to one such $I$. Then $D_z(V)\subseteq D(I)$, and the transversal argument applies with the corresponding $K$. This relaxation is a family of tests, with no assertion of a polynomial bound on the number of maximal sets.
+
+For instance suppose all crossing edges end on the right in $A\cup Q$, all their left endpoints miss $P^-$, and whenever two left endpoints are adjacent their sets of right crossing neighbours are disjoint and complete to one another. Then $D(I)$ is independent for every $I$. It misses $E=N_R\setminus(A\cup Q)$ by the crossing assumption. Thus it suffices to find the required independent vertex cover on $E$ avoiding $N(P^-)$, even if the left endpoints taken together contain edges. Concretely, take two internally supported pentagons, joined only by a matching between two consecutive vertices on each cycle. Let the matched right vertices belong to $A,Q$ respectively and let the three remaining right vertices in path order belong to $B,X_R,X_R$. If the middle one misses $P^-$, it alone supplies $K$. Both matched left vertices are in $D^*$ and adjacent, so (13) with the full $D^*$ would fail. A returning top uses at most one of the matched right vertices, resolving this conflict.
+
+### Scope of the construction
+
+The supported-link obstruction alone does not imply feasibility of this particular test. If all right neighbours are eligible candidates and $F$ is the full link, a solution would furnish a forbidden shore cover already ruled out in §7: on the right restrict the independent vertex cover $K$ to each supported component (isolates can all be forbidden), and on the left take $F_L$. Every crossing edge is covered by the definition of $Y$. Thus the eligibility restrictions, or a different transversal argument, are essential here. Failure of (13) does not decide the existence of an arbitrary transversal in (12). A general contradiction at equality remains open.
 
 ## Dependencies and verification
 
