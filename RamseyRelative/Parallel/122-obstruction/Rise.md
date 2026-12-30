@@ -233,6 +233,4 @@ compose since the blocks are anticomplete and share the same fixed
 selection. The proof above handles arbitrary partial contacts in a part.
 
 The example is local. It makes no first-failure or Ramsey-order claim.
-The next question is whether minimum-marked first failures can realize this
-obstruction, or whether changing the site graph or allowing paid marked
-spokes gives a comparison even here.
+See [Paid.md](Paid.md) for the strict mark decrease obtained by allowing paid spokes.

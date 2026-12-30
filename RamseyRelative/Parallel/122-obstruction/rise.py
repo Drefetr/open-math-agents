@@ -9,7 +9,7 @@ from paths import closure, path
 from witnesses import audit
 
 
-def verify(t=5, weights=(7, 6)):
+def build(t=5, weights=(7, 6)):
     assert t >= 5 and len(weights) == 2 and min(weights) >= 1 and sum(weights) >= 13
     g = [0]*21
 
@@ -52,7 +52,6 @@ def verify(t=5, weights=(7, 6)):
     join(z, p | aa | bb | su | sx | q0 | q1)
     join(r, p | B0)
     join(d, A0 | Qp)
-    core = (1 << len(g))-1
     common = a | Y | L | r | d
     colours = list(map(mask, list(members(A0))[:3]))
     qs = [q1, q2, q3]
@@ -71,6 +70,21 @@ def verify(t=5, weights=(7, 6)):
                 if h < 2:
                     join(part, parts[h][(j+1) % 5] | common | special)
 
+    return g, A, B, H, Q, prisms
+
+
+def verify(t=5, weights=(7, 6)):
+    g, A, B, H, Q, prisms = build(t, weights)
+    x, u, y, v, w, l, a = map(mask, range(7))
+    Y, L = mask(*range(7, 11)), mask(*range(11, 15))
+    p, z, r, d, su, sx = map(mask, range(15, 21))
+    common = a | Y | L | r | d
+    core = (1 << (len(g)-15*sum(weights)))-1
+    H0 = H ^ p
+    q0 = Q & -Q
+    q1 = q0 << 1
+    aa, bb = g[next(members(q0))] & A, g[next(members(q0))] & B
+    assert aa.bit_count() == bb.bit_count() == 1
     V = (1 << len(g))-1
     D = V ^ 32767
     R = D & ~(p | Q)

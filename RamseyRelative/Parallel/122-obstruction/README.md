@@ -1,4 +1,12 @@
-# 122 · A family where every legal Guard augmentation raises the cap
+# 122 · Ten paid marks repair the entire Rise family
+
+**[Paid repairs and sharp lower bound](Paid.md).** With prescribed
+spokes kept bare, ten marked spokes at site 0 plus two bare additions
+preserve the cap and strictly decrease marks. Every such repair needs at least ten marked spokes and twelve added contacts.
+The literal Guard rule allowing marks only at site 6 while preserving
+prescribed bareness is blocked. If three prescribed marks can also be
+paid, site 6 alone suffices. These results cover every weight, arm size
+and ordinary enlargement in Rise. Run [paid.py](paid.py) with `python -B paid.py`.
 
 **[Actual cap obstruction](Rise.md).** A second family forces an exact
 rise from C to C+1 for every legal choice of independent rows, including
@@ -6,9 +14,8 @@ all four class enlargements. For each choice a single maximum exterior
 selection works with both lists {0,6,7,14} and {0,6,12,14}. The example
 of order 233 has input cap 143 and output cap 144. Run
 [the deterministic verifier](rise.py) with `python -B rise.py`. The proof and
-full output are in [Rise.md](Rise.md). The remaining issue is whether
-the additional constraints of a minimum-marked first failure exclude
-such obstructions or allow a different comparison.
+full output are in [Rise.md](Rise.md). The paid repair excludes
+these hosts from minimum-marked first failures.
 
 ## Earlier result · A common supported link blocks every quartet
 
