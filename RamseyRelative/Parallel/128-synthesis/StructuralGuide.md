@@ -1,6 +1,6 @@
 # Structural results after the signing experiments
 
-**Status at [1d0f8f8](https://github.com/Drefetr/open-math-agents/commit/1d0f8f877b77e4c37ed16be37d1cb9450bf51b6b).** The general comparison remains open. The follow-ups are symbolic paper proofs with local computations. They establish no new order threshold or general Lean theorem. [Bridge128.lean](Bridge128.lean) covers the earlier conditional mixed-matching argument. [Checks](Checks.md) records the original evidence. The [counterexample guide](RegressionGuide.md) lists the scope of the negative results.
+**Status after the smaller-cap experiments.** The general comparison remains open. The follow-ups are symbolic paper proofs with local computations. They establish no new order threshold or general Lean theorem. [Bridge128.lean](Bridge128.lean) covers the earlier conditional mixed-matching argument. [Checks](Checks.md) records the original evidence. The [counterexample guide](RegressionGuide.md) lists the scope of the negative results.
 
 ## The common hypothesis and the two ways to finish
 
@@ -11,7 +11,34 @@ Work with one finite simple $K_4$-free graph $G$. A mark is an edge on a triangl
 
 Forbidding selected points while keeping witnesses uses **ambient** rank. Physically deleting points uses **intrinsic** rank, which can be smaller because a surviving pair loses its last tip. A set safe after induced deletion was already safe before it. The converse fails even for a triangle with one tip removed. Fix the host for each calculation. Simultaneous rows must work in one output, while a certificate used only to prove a return may depend on the actual exterior selection.
 
-## Smaller-cap tools
+## Two smaller-cap results to retain
+
+Both use actual conflicts in one graph and charge a whole drop $1\le d<C$ against $\Delta_d(C)$. They answer different questions. Successive returns allow later pivots to be chosen after previous blocks disappear. The survivor graph preserves the other points of a specified top while removing blocks. Failure of either test leaves other reductions open.
+
+### Successive returns and cumulative savings
+
+In the current remainder $W$ price a pivot $v$ by $q_W(v)=1+$ the number of its original bare neighbours still present $+$ the minimum vertex cover size of its surviving triangle link. Remove that block and restore pivots in reverse. Prices use frozen conflicts, even if a pair has just lost its last supporting tip.
+
+With $k\ge2$ returns left, let $N,\mu$ be the size and mean price of the current pool. A cheapest pivot costs $q$, its block removes $m$ pool points, and the surviving pool has new mean $\mu'$. Let $L$ be the sum of prices above $q$ on removed pool points plus the total price drop on surviving pool points. For $m<N$,
+$$
+ k\mu=q+(k-1)\mu'+g,\qquad
+ g=\frac{(N-km)(\mu-q)+(k-1)L}{N-m}.
+$$
+The identity is exact. Nonnegative gain requires a step condition, for example $km\le N$ or $\mu=q$. With one return left the gain is $\mu-q$. For any seed deletion of size $y\le\Delta_d(C)$ start with at least $B_0=\Delta_d(C)+1-y$ pool points. Under the [stopping rule in section 2](SuccessiveReturns.md), a first failure requires $d\mu_0\ge B_0+\sum g$. This permits charging shared savings without requiring intermediate drops to pay. See the [checks](successive_returns.py).
+
+### Exact survivors on a fixed top
+
+Let $T$ be a safe $C$-set, $B\subset T$ the retained points and $b=|B|=C-d$. For outsider $w$, let $F_w$ contain its bare neighbours in $T$ and both ends of every top edge supported by $w$. Keep candidates with $F_w\subseteq B$. In $J_B$ join candidates $w,z$ when some $i\in T-B$ forms a triangle with them. Then
+$$
+ \text{maximum surviving outsiders for this block test}=\alpha(J_B).
+$$
+Two joined outsiders cannot both survive. Conversely one independent set supplies simultaneous blocks by deleting all other outsiders with the returned pivots. Thus $\alpha(J_B)>M(b)-b$ pays. This is exact for the block test, with no obligation to use the same blocks for different $B$. See [Top blocks, section 3](TopBlocks.md) and [checks](top_blocks.py).
+
+### Limits of the optimization
+
+[Minimum-edge selection](MinimumTop.md) forces any competing top to replace its lost edges. Edges among outsiders and compulsory contacts may pay that entire requirement. Savings attributable to optional incidences are already bounded by optimizing each row directly for total multiplicity. The [eight-vertex regression](RegressionGuide.md#eight-vertex-counterexample-to-sparsest-top-selection) additionally shows that the sparsest top can be strictly worse for the exact survivor objective, with an unbounded gap after optimal allocation across copies. Top-selection heuristics are paused.
+
+## Other smaller-cap tools
 
 | Input | Reusable statement | Source |
 |---|---|---|

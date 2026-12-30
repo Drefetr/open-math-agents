@@ -2,15 +2,17 @@
 
 ## Follow-up for reviewers
 
-**Start with [minimum-edge tops and replacement costs](MinimumTop.md).** Ramsey order forces optional savings to spread when compulsory and outside edges cannot replace lost top edges. Direct row optimization already captures these total savings. The top-selection branch is paused. See [finite checks](minimum_top.py).
+**Start with the [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md).** The comparison remains open. No new order threshold or general Lean theorem follows from the recent paper results. Signing and top selection are paused.
+
+Keep the [cumulative gain identity and exact survivor graph](StructuralGuide.md#two-smaller-cap-results-to-retain) for future reductions. The [eight-vertex counterexample](RegressionGuide.md#eight-vertex-counterexample-to-sparsest-top-selection) shows why choosing a sparsest top can lose linearly many survivors.
+
+## Research notes in reverse order
+
+[Minimum-edge tops and replacement costs](MinimumTop.md) examines compatible exchanges. Ramsey order forces optional savings to spread when compulsory and outside edges cannot replace lost top edges. Direct row optimization already captures these total savings. The top-selection branch is paused. See [finite checks](minimum_top.py).
 
 [Joint return blocks on one maximum safe set](TopBlocks.md) supplies the underlying construction. Forced owners and common tips price shared deletions. Equations (3) and (8) distinguish one fixed family from choosing the subset and blocks together. See [local checks](top_blocks.py).
 
 [Successive returns at smaller cap](SuccessiveReturns.md) gives the preceding result. The cheapest pool pays for a whole rank drop if its mean is low enough. At equality, every surviving outsider has a limited budget for lost contacts. See [finite checks](successive_returns.py).
-
-The [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md) consolidate the preceding work. The general comparison remains open. No new order threshold or general Lean theorem follows from these paper results. The signing line is paused.
-
-## Research notes in reverse order
 
 [Arbitrary erasures and the Ramsey obstruction](RankThree.md) closes the signing investigation. A successful restoration must leave an edge-Ramsey graph among the untouched triangles. See the [circulant control](rank_three.py).
 

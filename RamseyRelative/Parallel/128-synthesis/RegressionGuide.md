@@ -2,6 +2,27 @@
 
 Use alongside the [structural guide](StructuralGuide.md). Each example tests a specific inference. None realizes a minimum-marked first failure. Sections refer to the linked paper. The scripts check finite instances of the arguments.
 
+## Eight-vertex counterexample to sparsest-top selection
+
+On vertices 0 through 7 take edges `01 05 06 13 16 17 24 34 35 56 67`. The triangles are 016, 056 and 167. The bare edges are 13, 24, 34 and 35. The cap is five. Write $p_T(b)$ for the largest $\alpha(J_B)$ over the $b$-subsets $B$ of a fixed maximum safe set $T$, using the [exact return-block test](TopBlocks.md). Endpoints $b=0,5$ are included because an allocation may use either in a component.
+
+| Top | Induced edges | $p_T(0)$ | $p_T(1)$ | $p_T(2)$ | $p_T(3)$ | $p_T(4)$ | $p_T(5)$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 02367 | 2 | 0 | 0 | 1 | 1 | 2 | 3 |
+| 01457 | 3 | 0 | 1 | 1 | 2 | 2 | 3 |
+| 01257 | 3 | 0 | 1 | 1 | 2 | 2 | 3 |
+
+For example, in the sparse top the outsiders $1,4,5$ force respectively $\{0,3,6,7\},\{2,3\},\{0,3,6\}$. No two fit into three retained points. In top 01457 keep 145 to retain outsiders 2 and 3. In top 01257 keep 125 to retain 3 and 4. Neither outsider pair has a triangle with a returned pivot.
+
+**Optimal allocation over copies.** In $h$ disjoint copies a maximum takes a top in each copy. Conflicts are local, so for total retention $b$ the optimum is the maximum sum of the profile entries over allocations summing to $b$. There is no assumption of equal allocation.
+
+* The unique sparsest choice in every copy yields $\lfloor 3b/5\rfloor$. Each entry is at most three fifths of its cost. Fill copies to five, then use the remainder in one copy to attain the bound.
+* Choosing either denser top in every copy yields $\min(b,\lfloor(b+h)/2\rfloor)$. Each copy returns at most its retained count and at most half that count plus one half. Give one retained point to as many copies as possible. After all copies have one, each further pair buys one more outsider up to five points per copy. An odd leftover costs one point without increasing the value. The sparse profile is dominated entrywise, so mixing in sparse tops cannot improve this optimum.
+
+At $b=3h$ the values are $\lfloor9h/5\rfloor$ and $2h$. The loss is exactly **$\lceil h/5\rceil$ outsiders**. The order $8h$ is below $M(5h)+1$ since disjoint edges give $M(5h)\ge10h$. This disproves sparsity as an unconditional optimization rule for this construction. It does not rule out a theorem using extra first-failure hypotheses.
+
+The [standalone check](top_regression.py) enumerates all 256 vertex subsets, compares direct conflict coverage with the independent sets of $J_B$ on all 96 retained subsets of the three tops, and checks the allocation formulas by dynamic programming through 100 copies. The argument above covers arbitrary multiplicity.
+
 ## Deletion and changes of contact
 
 | Construction | What fails | What still works or remains untested |
