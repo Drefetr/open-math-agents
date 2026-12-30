@@ -3,6 +3,8 @@
 Base **6c673c32fa0c636a110600bbd9a2e112e86d5bea** on research/rr-joint-repair.
 The source refresh matched the pin. The assignment branch was absent.
 
+**Fully interconnected copies.** [Section 9](#9-fully-interconnected-embeddings-are-excluded) rules out the entire §8 configuration. Delete the common tip and add three sites at cap $C-3$. No separation assumption is needed.
+
 **Overlap.** [Section 8](#8-overlapping-copies-at-the-common-witness) excludes overlapping copies glued through the same fifteen labels. It also gives a necessary hit of size at least 30 for embedded copies.
 
 **First failure.** [Section 7](#7-first-failure-excludes-the-construction-of-6) excludes the individual edge gluings and gives necessary crossing constraints for embedded copies.
@@ -746,7 +748,165 @@ arithmetic. This is a paper result, with no new Lean compilation.
 The conclusion concerns the §6 interface. A general embedding can
 have extra bare edges between interior labels or constraints crossing
 the union. It must pass (8.1) and violate at least one cut condition
-for **every** eligible $I$. Whether such an embedding occurs in a
-minimum-mark first failure remains open. The singleton condition on
+for **every** eligible $I$. Section 9 excludes it by a different return. The singleton condition on
 one displayed middle edge alone does not supply the full tables used
 here.
+
+## 9. Fully interconnected embeddings are excluded
+
+**Theorem (paper).** No first failure satisfies the full §8 link
+tables. In particular no Folkman embedding protecting the shared
+witness there can survive, even with arbitrary extra bare edges and
+crossing constraints and even if it passes both §8 tests. Neither the
+existence of a Folkman subgraph nor minimum marks is needed for this
+conclusion. The input is the mixed bare five-tip setting of §1, the
+two full links of §3 on the same $D$, $n=M(C)+1$, $\Delta_3(C)\ge13$
+and comparison at smaller caps. The gap and the row incidences are
+those of [MixedRows §§1–3](../../JointRepair/MixedRows.md) and
+[Guard §2](../../JointRepair/Guard.md).
+
+### Delete the tip, keep the witness
+
+Use $c(u)=y,c(x)=l$. In the obstructed case the two paths end at
+$q_1$, which therefore sees both $y$ and $l$. Indeed in either
+full link the only simple odd paths of length at least three are
+$i,q_0,s_r,q_1$ and their reversals, for $i$ in the corresponding
+five-point part. A shorter obstruction is impossible by independence
+of $F_r$. If either arm has no supported forced path, Guard §2 already
+gives the contradiction on $D$ with two sites. This also handles the
+case when only the link tables and no endpoint flags are specified.
+
+Set $E=D\setminus\{q_0\}$ and $T'=T\cap E$. Keep $G[E]$ unchanged.
+Add **three mutually nonadjacent sites** with these rows:
+
+| Site | Row in $E$ | Additional root when selected |
+|---|---|---|
+| $h$ | $H\cap E$ | $w$ |
+| $b_u$ | $T'\cup(F_u\cap E)$ | $u$ |
+| $b_x$ | $T'\cup(F_x\cap E)$ | $x$ |
+
+Here $F_r=(D\cap T_{r c(r)})\cup\{i\in D:ri\text{ is bare in }G\}$.
+In particular $p$ belongs to both the first and second rows.
+The last two rows share all remaining tips of $ux$.
+
+The only link edge left on arm $r$ is $s_rq_1$. Its full witness
+set in $E$ is still $\{z\}$. But $s_r$ misses $c(r)$, since otherwise
+$r,c(r),s_r,q_1$ form a four-clique. Also $rs_r$ is marked via $q_1$.
+So $s_r$ is outside the row and $q_1$ belongs to it. This proves
+independence of each arm row and coverage of its one remaining edge.
+The first row is independent by clique exclusion at $vw$.
+
+**Projection for all eight patterns.** All site spokes are bare.
+No triangle uses a site, so the graph is $K_4$-free and the markings
+on its old part are precisely those of $G[E]$. Deleting $q_0$ can
+lose old marks. This only restricts safe selections there. Even
+shared contacts of different sites gain no new mark.
+
+Take an output-safe selection with site part $I$ and old part $U$.
+The latter is ambient-safe in $G$. Return $y,l,v$ always, then exactly
+the roots specified by $I$. The paid rows allow the base three and
+adding $w$ requires only missing $H$, guaranteed by $h$. For each
+returned $r=u,x$, the old bare contacts and crossing tips with
+$c(r)$ are excluded by its row. No selected pair can form a triangle
+with $r$ because the sole link edge meets that row. If both arms are
+returned then $U$ misses $T'$, excluding every triangle through $ux$.
+Other root crossings have no exterior tip by the row hypotheses.
+All six roots are safe together in the original hub neighbourhood.
+Thus the returned selection has size $|U|+3+|I|$ with no discard.
+
+The output has cap at most $C-3$ and order
+$$
+ |D|-1+3=n-13=M(C-3)+\Delta_3(C)-12\ge M(C-3)+1.
+$$
+This contradicts smaller-cap comparison. At the tight budget
+$|D|=M(C-3)-1$ the third site pays exactly for the deletion.
+The two-site identity-erasure obstruction in §6 is unaffected:
+this comparison removes a vertex and restores both arms conditionally.
+
+### A simultaneous test beyond the table
+
+Here is a criterion for any **one** deletion $d\in D$. Use
+$E=D\setminus\{d\}$ throughout, $T'=T\cap E$, and restrict $F_r$ to
+$E$ using the original root marks. Let $L_r$ be the link on
+$E\cap N_G(r)$ and $M_r$ its edges with a common neighbour in $E$.
+Write $N_L(X)$ for the union of the indicated link neighbourhoods.
+On each arm start $X_r=F_r\setminus T'$ (with $F_r$ now restricted)
+and iterate
+$$
+ X_r\gets X_r\cup N_{M_r}(N_{L_r}(X_r)).
+$$
+The stable set lies on the non-tip shore. Put $Y_r=N_{L_r}(X_r)
+\subseteq T'$. The test is
+$$
+ F_u\cap Y_u=F_x\cap Y_x=Y_u\cap Y_x=\varnothing. \tag{9.1}
+$$
+
+**Exact scope.** Fix the three nonadjacent sites, the $H\cap E$
+row and the return rule in the table. Let the two other rows be
+arbitrary subsets of their own root neighbourhoods in $E$, even
+allowing marked spokes. Every output-safe selection must accept the
+specified returns with the same old labels. Such rows exist exactly
+when (9.1) holds.
+
+For sufficiency choose $X_r\cup(T'\setminus Y_r)$. This is independent
+by construction and contains $F_r$. Every supported link edge is
+covered: a tip in $Y_r$ forces its supported neighbours into $X_r$.
+An uncovered link edge has no witness in $E$ and gains none from
+the independent rows. Hence it is bare and cannot be selected.
+The last disjointness in (9.1) puts each tip in at least one row.
+The eight-pattern proof above applies with this joint
+coverage. In particular support must be recomputed after deleting
+$d$, even when $d$ is outside both links.
+
+For necessity each forced point needs a bare spoke, by testing it
+with just its site. Neighbours of bare spokes in the link must be
+omitted. A supported edge at an omitted point forces a bare spoke
+at its other end, since otherwise the site and both endpoints would
+be safe and returning its root would create a triangle. Support
+in $E$ persists under any allowed site additions. Induction forces
+bare spokes on $X_r$ and omissions on $Y_r$. Thus a forced point
+cannot lie in $Y_r$. A tip omitted on both arms could be selected
+with both arm sites, contradicting return of $ux$. This proves
+necessity without an independence restriction on the candidate rows.
+
+Consequently a first failure must fail (9.1) for **every** deletion.
+A useful support-free corollary takes the union over the two arms
+of the tips adjacent in their links to forced non-tip contacts.
+If this union has at most one point, delete that point (any one tip
+if empty). Then both $Y_r$ are empty, whatever the witness sets.
+This already excludes the §8 obstruction: only $q_0$ can belong
+to that union. A shared witness on a different pair of links need
+not imply this common-tip condition.
+
+### Deterministic controls
+
+From this directory run `python -B three.py`. Output on Python 3.13.4 follows.
+
+~~~text
+Single arms 712 pairs 506944 feasible 407168
+21 deletions tested 86 only q0 patterns 8 order 88 cap 48
+24 deletions tested 92 only q0 patterns 8 order 94 cap 51
+32 deletions tested 108 only q0 patterns 8 order 110 cap 59
+~~~
+
+[three.py](three.py) varies each of four possible edges on a
+two-by-two link through absent, unsupported and supported, and takes
+all independent forced sets. For each state it checks all sixteen
+copied rows, recording the tips with bare spokes when the forced and
+supported-pair tests pass. Each ordered pair of states shares the
+two tips and has separate non-tip shores. The Cartesian product of
+those row choices must cover both tips. This checks the abstract
+criterion including unrealizable support flags. No second arm site
+can support an edge of the first link since the two domains intersect
+only on the independent tip set.
+
+On the linked family the script tests (9.1) at each deletion and
+constructs the successful graph. It verifies the residual witness
+tables, clique exclusion, bare spokes, all eight patterns by the
+minimal-conflict test of §5, and exact caps by the same twin recurrence.
+These controls do not assume any control graph is a first failure.
+The general exclusion and row criterion are paper proofs. No Lean
+compilation is claimed. The remaining problem for this method is
+a different pair of full links failing (9.1) for every deletion,
+possibly through several distinct tips. The exact tables in §6 cannot
+supply it.
