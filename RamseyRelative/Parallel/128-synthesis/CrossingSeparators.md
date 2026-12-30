@@ -2,6 +2,8 @@
 
 Fix one minimum-marked first failure $G$ of order $M(C)+1$, a safe set $T$ of size $C-d$, and the spanning graph $K_T$ of all edges between $T$ and its complement $O$. We use [the same order inputs](CrossingErasures.md#6-rigidity-at-partition-gap-one), including $C\ge13$. Throughout, ranks $s$ use the original forbidden sets (bare edges and triangles), even when a selected edge loses its last supporting tip to a deletion.
 
+**Follow-up correction.** For a top with no selected deletion the private ranks already give $|Q|\ge p+2$. The low-common-neighbour alternative below is vacuous in that case. See [private restoration](PrivateRestoration.md) for the direct proof and the adversarial compression test.
+
 **Result.** One outside graph chosen before *any* separator gives the joint price and a path packing for every split of the surviving selected vertices. With all three edges of each chosen outside triangle retained, either the crossing graph already supplies the basic price in direct paths or the combined price rises by at least one. At a maximum the extra paths reduce to a matching between private neighbourhoods.
 
 ## 1. The separator price
@@ -86,6 +88,6 @@ For $|A|\le C/2$ this is at least $M(|A|)+2$. Large private neighbourhoods alone
 
 ## 5. Scope and checks
 
-The argument forces expansion in the augmented graph. It does not force the original crossing graph by itself to supply enough common neighbours, nor exhibit a split violating (4) or (5) in every first failure. The remaining possibility is that each thin crossing cut is compensated by the required disjoint paths through outside conflicts, for every allowed compression. The graph used for (3) is fixed during minimization. Optimizing over independently rebuilt graphs $H_Z$ is a different problem.
+The argument forces expansion in the augmented graph. For positive residual deficit it leaves open whether the original crossing graph itself supplies enough common neighbours. The remaining possibility is that each thin crossing cut is compensated by the required disjoint paths through outside conflicts, for every allowed compression. The graph used for (3) is fixed during minimization. Optimizing over independently rebuilt graphs $H_Z$ is a different problem.
 
 Run [crossing_separators.py](crossing_separators.py) with assertions enabled. On all labelled five-vertex $K_4$-free graphs it checks the universal rank inequality over all cuts and deletions with selected points on both sides, including deletions meeting $T$. It allows an adversarial choice per minimal set. A crossing triangle admits a noncrossing tree after deletion exactly when its third point is deleted. The checks also test the restoration alternatives whenever the two rank increases occur and the side ranks sum to the cap. There were 127,980 splits including 37,305 from connected crossing graphs, 44,745 with selected deletions and 4,685 restorations. In 60 restorations the tree-centre alternative was necessary. For one deterministic full-conflict projection the script independently compares direct separator-plus-matching minimization with explicit path packing on 40,540 splits and a further 56 on a seven-cycle, including 14 with paths through neutral vertices. These are local checks. The symbolic conclusions are paper proofs.
