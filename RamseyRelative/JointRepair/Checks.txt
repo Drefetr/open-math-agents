@@ -1,0 +1,24 @@
+Return.lean: OK
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Erdos151.Return78.returns_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Return78.returns_iff_pairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.JointRepair.no_site_triangle' does not depend on any axioms
+'Erdos151.JointRepair.no_four' does not depend on any axioms
+'Erdos151.JointRepair.project' does not depend on any axioms
+'Erdos151.JointRepair.restore' does not depend on any axioms
+'Erdos151.JointRepair.cap' depends on axioms: [propext, Quot.sound]
+replaying JointRepair with --fresh
+Pentagon links checked 91 surviving (order, size) {(7, 9)}
+Support degree tests exclude fewer than 54 marks
+degree 7 max U 1594/3 link adjustment -15 adjusted 1549/3
+degree 8 max U 502 link adjustment 10 adjusted 512
+degree 9 max U 3292/7 link adjustment 35 adjusted 3537/7
+degree 10 max U 1322/3 link adjustment 60 adjusted 1502/3
+degree 11 max U 2058/5 link adjustment 95 adjusted 2533/5
+degree 12 max U 380 link adjustment 130 adjusted 510
+Integer rows checked 132704 order at most 64
+18-site profile [3, 4, 4, 5, 4, 5, 5, 6]
+Crossing shapes by edge count {3: 8, 4: 24}
+Reopening hosts by case {'bare': 2234, 'link': 12704, 'tip': 2416} safe selections 265170
+Two-class adaptive return checked for m=1 to 7
+Trace graphs 133501 full-row cases {4: 13842} replacements 677717
