@@ -2,6 +2,24 @@
 
 [Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
+## From the fifteen-label union to the contradiction
+
+Use `Erdos151.TwoReturn.paid_row_gap_contradiction` from `PaidRows` at first-failure order. The call is
+
+```lean
+paid_row_gap_contradiction paid full row capG allV eu ram order fifteen gap smaller
+```
+
+Here `allV` enumerates every vertex and `eu` enumerates exactly the union of the two paid rows J and K, each without duplicates. The original `PaidRows` hypothesis allows any subset D of the common exterior. Counting the whole exterior also needs `full : ∀ z, ¬ J z → ¬ K z → D z`. For D defined by that conjunction, use `fun _ nj nk => ⟨nj,nk⟩`.
+
+The numerical inputs are n = ram(C) + 1 for the length of the full list, union length 15 and 13 ≤ ram(C) − ram(C − 3). The lemma `paid_exterior_size` filters the full list by D, proves the resulting list and the paid union form a disjoint enumeration of all vertices, and obtains
+
+$$
+|D| + 15 = n, \qquad |D| + 1 = \mathrm{ram}(C) - 13 \ge \mathrm{ram}(C-3).
+$$
+
+Lean proves the required bound `ram (C-3) - 1 ≤ old.length` with natural-number subtraction, including the zero case. The combined theorem passes the constructed enumeration and bound to `paid_row_contradiction`. Its remaining inputs are the same paid rows, either-arm witness, ambient cap and smaller-cap comparison described below. It uses no closure result.
+
 ## Smaller-cap contradiction on either arm
 
 Import `PaidRows` and use `Erdos151.TwoReturn.paid_row_contradiction`. Given `paid : PaidRows G J K D s`, the row premise is

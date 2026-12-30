@@ -305,6 +305,59 @@ theorem paid_row_contradiction (paid : PaidRows G J K D s)
   · exact boundary ou hu capG enumD ram size smaller
   · exact boundary ox hx capG enumD ram size smaller
 
+/-- Enumerate the full exterior and count it without assuming a subtraction formula. -/
+theorem paid_exterior_size {vertices union : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (eu : Enum (fun z => J z ∨ K z) union)
+    (outside : ∀ z, D z ↔ ¬ J z ∧ ¬ K z)
+    {C : Nat} (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (fifteen : union.length = 15) (gap : 13 ≤ ram C - ram (C-3)) :
+    ∃ old : List V, Enum D old ∧ old.length + 15 = vertices.length ∧
+      ram (C-3) - 1 ≤ old.length := by
+  classical
+  let old := vertices.filter (fun z => decide (D z))
+  have ed : Enum D old := by
+    refine ⟨List.filter_sublist.nodup allV.1,?_⟩
+    intro z
+    simp [old,allV.2]
+  have nd : (old ++ union).Nodup := by
+    refine List.nodup_append.mpr ⟨ed.1,eu.1,?_⟩
+    intro x hx y hy eq
+    subst y
+    obtain ⟨nj,nk⟩ := (outside x).mp ((ed.2 x).mp hx)
+    exact ((eu.2 x).mp hy).elim nj nk
+  have cover : vertices ⊆ old ++ union := by
+    intro z _
+    apply List.mem_append.mpr
+    by_cases h : J z ∨ K z
+    · exact .inr ((eu.2 z).mpr h)
+    · exact .inl ((ed.2 z).mpr ((outside z).mpr
+        ⟨fun j => h (.inl j), fun k => h (.inr k)⟩))
+  have back : old ++ union ⊆ vertices := fun z _ => (allV.2 z).mpr trivial
+  have count := Nat.le_antisymm (nd.length_le_of_subset back)
+    (allV.1.length_le_of_subset cover)
+  rw [List.length_append,fifteen] at count
+  exact ⟨old,ed,count,by omega⟩
+
+/-- At first-failure order the fifteen-label deletion and the gap supply
+the entire size input to the either-arm comparison. -/
+theorem paid_row_gap_contradiction (paid : PaidRows G J K D s)
+    (full : ∀ z, ¬ J z → ¬ K z → D z)
+    (row : (∃ U, Row G D U s.armU) ∨ (∃ U, Row G D U s.armX))
+    {C : Nat} (capG : Cap G C) {vertices union : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (eu : Enum (fun z => J z ∨ K z) union)
+    (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (fifteen : union.length = 15) (gap : 13 ≤ ram C - ram (C-3))
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) : False := by
+  have outside : ∀ z, D z ↔ ¬ J z ∧ ¬ K z :=
+    fun z => ⟨paid.exterior z, fun h => full z h.1 h.2⟩
+  obtain ⟨_,ed,_,size⟩ := paid_exterior_size allV eu outside ram order fifteen gap
+  exact paid_row_contradiction paid row capG ed ram size smaller
+
 #print axioms Paid.force
 #print axioms of_active
 #print axioms of_nines
@@ -313,4 +366,6 @@ theorem paid_row_contradiction (paid : PaidRows G J K D s)
 #print axioms PaidRows.ordinary_x
 #print axioms ordinary_both
 #print axioms paid_row_contradiction
+#print axioms paid_exterior_size
+#print axioms paid_row_gap_contradiction
 end Erdos151.TwoReturn
