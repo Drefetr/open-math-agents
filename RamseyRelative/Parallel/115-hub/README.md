@@ -1,6 +1,6 @@
 # 115 · Paying for two copies of a hub contact
 
-A supported odd cycle can force marked rows at **both 0 and 3**. One copy is paid by the deleted hub spokes. The second can use other deleted marks. On the family below the minimum cost of the two copies is exact, even allowing unequal extra rows. The first tie is at 308 added vertices under the fixed hub return. **Switching quartets saves 308 marks at the tie** and is optimal on a modified family below.
+A supported odd cycle can force marked rows at **both 0 and 3**. One copy is paid by the deleted hub spokes. The second can use other deleted marks. On the family below the minimum cost of the two copies is exact, even allowing unequal extra rows. The first tie is at 308 added vertices under the fixed hub return. **Switching quartets saves 308 marks at the tie** and is optimal on a modified family below. A further family **rules out every alternative fourth quartet**. There the tie persists even for returns chosen after the old selection is known.
 
 ## Paper theorem
 
@@ -112,7 +112,88 @@ To prove this, consider $I_*=\{0,6,12,14\}$. Each site in it has a neighbour in 
 2. Each $t\in L$ sees every vertex $s$ of $c_L\cup d_L$. There is a $b\in B_1$ or $B_2$ respectively with $t,s,b$ a triangle and $sb$ supported by $z$ in $D$. No site of $I_*$ sees $b$, so blocking this pair requires a bare spoke to $s$. Since $s$ sees both $A,Q$, only 0 is available. Putting both complete shores there makes every such spoke marked. Hence even one $t$ is impossible.
 3. These exhaust the deleted labels except $a$, so every quartet for $I_*$ contains $a$. The connected odd-cycle argument above forces all $m$ marked spokes at 0. If the same quartet serves the fourth set, it too contains $a$, forcing another $m$ at 3. The split attains the first bound and the original two-copy operation attains the second (its ordinary and hub returns are also checked on the modified graph).
 
-Thus at $m=308$ switching is essential within these rules. A first remaining obstruction to this method would need to defeat the fourth return as well, for example by preventing every alternative quartet from passing the two independent row tests at 1 and 3. No claim is made that all mixed hosts admit such a quartet, or that these lower bounds apply to cap arguments that can discard old vertices.
+Thus at $m=308$ switching is essential within these rules. The next family defeats every alternative fourth quartet.
+
+## No universal fourth quartet in the mixed case
+
+**Counterexample and exact boundary.** There are genuine mixed hosts with $J=\varnothing$ where no hub-free fourth quartet works. If site 0 pays for the hub on the first three sets, then at the fourth set even a quartet containing the hub needs a second full payment. This holds even if one chooses the quartet *after* seeing the compatible old selection.
+
+Here and below keep $G[D]$, $F$, bare site edges and all prescribed core spokes bare. Extra contacts can be arbitrary, including marked spokes. Require restoration of every compatible old selection by adjoining four of the fifteen deleted labels for each exceptional set, with ordinary returns as before. The lower bounds only use exceptional sets. For the family below the maximum saving is exactly
+
+| Graph on the ten contacts $W$ | Minimum extra marks over $\mu(G[D])$ | Best saving |
+|---|---:|---:|
+| Edgeless | 0 | $308+m$ |
+| Bipartite with an edge | $m$ | $308$ |
+| Nonbipartite | $2m$ | $308-m$ |
+
+Here $W$ is a new local name for a part of the private-tip link, separate from the hub contacts $P$. The last line defeats strict descent at every $m\ge308$. At $m=308$ the order is 409, the cap is 359 and the optimal two-copy output ties at 2151 marks. These are local mixed hypotheses. Global minimum marks or a first failure are not asserted.
+
+### Construction and input audit
+
+Start from the **original** shared-witness obstruction with the enlarged cycle $P$ of size $m\ge5$, before the modification to $c_L,d_L$ above. Let $W=c_L\cup d_L$. Remove all edges inside $W$ and all edges from $W$ to $B'=B_1\cup B_2$. Keep the complete joins from $W$ to $L,\{z\},e_L$. Split $W$ and $B'$ in increasing label order into five pairs $W_i,B'_i$ respectively, indexed from zero.
+
+* Inside $W$ allow any subset of the five complete joins between cyclically consecutive pairs. Use all five joins for the counterexample.
+* Join $W_i$ to $B'_i$, the least actual $A$ vertex in $A_0$, and $q_{f(i)}$ where $f=(1,2,1,2,3)$. Leave every other edge unchanged.
+
+The full case at $m=5$ has a finite certificate in [fourth.py](fourth.py). `audit` tests independence of the common neighbours of every edge. `check_rows` certifies the three minimum rows and their exact labels, the bare edge $up$, the four tips in $D$, and the actual classes. The construction never changes the neighbourhood of a cycle root or any edge within such a neighbourhood, since the edited edges meet $W$ and no cycle root sees $W$. Other cases follow by duplicating an independent twin in $P$ and deleting edges within $W$. These preserve clique exclusion and the three prices. In particular $D$ still omits exactly the six roots, $a$, the four private $yv$ tips $Y$ and the four private $wl$ tips $L$.
+
+The available budget $\mu(G)-\mu(G[D])$ is $636-323=313$ at the full five-cycle base. Each extra twin adds one to the difference, its marked hub spoke. All its other edges are intrinsically marked and duplication cannot change an old edge's status. Deleting edges inside $W$ leaves the difference unchanged. Each removed edge had an intrinsic witness $z$. Triangles lost with a deleted label use a member of $L$, and the spokes from $L$ to $W_i$ stay marked via $B'_i$. No other old edge can lose intrinsic support while retaining only a deleted witness through this edit, since the only deleted neighbours of $W$ are $L$ and their other exterior contacts are $A',B'$. The only such part adjacent to a given $W_i$ is $B'_i$, supported there via $z$. Thus the budget is $308+m$.
+
+### The obstruction
+
+Write $I_3=\{0,6,12,14\}$ and $I_4=\{1,3,6,12\}$. Every site in any exceptional set has neighbours in both the $B$ and $H$ groups, so it cannot see any $b\in B$ or $p\in H$ without marking a site edge. Each member of $W\cup P$ sees both $A$ and $Q$, so it cannot occur at any $A$ or $Q$ site without marking a core spoke. The only available sites for these contacts in $I_3$ and $I_4$ are therefore respectively $\{0\}$ and $\{1,3\}$.
+
+For $s\in W_i$ take one $b\in B'_i$ and put
+$$
+E_s=\{p,b,s\}.
+$$
+This is intrinsically safe, with $bs$ supported by $z$. It is compatible with the selected sites unless a **bare** selected spoke blocks $s$. Indeed neither $b$ nor $p$ can meet any selected site. Each site's bare contacts are independent, since two adjacent contacts mark both spokes. Consequently if $G[W]$ has an edge there is an unblocked $s$ for $I_3$. If it is nonbipartite there is one for $I_4$ as well, since two independent sets covering $W$ would give a two-colouring.
+
+Now $E_s$ forces every returning quartet to contain $a$.
+
+* $p$ excludes $u$ by a bare edge and excludes taking $v,w$ together by a triangle.
+* $b$ excludes taking $x,l$ together, and every member of $Y$ has a bare spoke to $b$.
+* The edge $bs$ makes a triangle with every member of $L$.
+
+This leaves only $y$, at most one of $v,w$, and at most one of $x,l$ besides the hub. In particular there is no alternate combination of roots and private tips. These three labels can in fact be taken as $y,w,x$ with $a$.
+
+For **any** edge $rr'$ of $P$, the larger selection $E_s\cup\{r,r'\}$ is intrinsically safe since $P$ misses $E_s$ and has intrinsic support on all its edges. It admits **no quartet** because the added edge excludes $a$. Thus every such edge must actually be blocked by the sites. There is no possible cross triangle with $E_s$ to help.
+
+For $I_3$ only 0 can do this. The connected nonbipartite argument above forces every member of $P$ into row 0 on a marked spoke. Now 1 is adjacent to 0 and so misses $P$. For nonbipartite $G[W]$ only 3 remains at $I_4$, forcing the second full copy. The same argument at $I_4$ applies directly whenever 0 already carries $P$. In particular, at the tie no strict budget can pay for a suitable fourth quartet after that first payment. The proof uses one unblocked $s$ for the row assignment under consideration, so allowing the return to depend on the old selection cannot evade it.
+
+The five-cycle is minimal among nonbipartite triangle-free graphs in number of vertices. In this family its role is exactly to prevent coverage by the two available independent sets of bare contacts. A transversal of the five pairs already suffices.
+
+### Attainment
+
+Keep the ordinary core rows. The following extra rows attain the bounds.
+
+* If $W$ is independent, put all of it at 0 and 3. Return $L$ throughout.
+* For a bipartition of $W$ with an edge, put its shores at 1 and 3. Use $c_a$ at 6 and $d_a\cup P$ at 0. Return $L$ only at $I_4$ and $a,x,y,w$ on the first three sets.
+* Otherwise use the original two-copy rule, with $c_a$ at 6 and $d_a\cup P$ at 0 and 3. Return $a,x,y,w$ throughout.
+
+For $L$, blocking $W$ and $A$ leaves only independent $B'$ contacts, marked via $l$. The hub returns block both original forced contacts and every selected pair in $P$. Ordinary returns retain their core guards. The only new triangles through sites use edges of $P$, already supported in $D$. For completeness `verify` certifies all 366 site masks on the full graph with two copies, on the path control with one copy and on the edgeless control. The same arguments apply to every allowed subgraph on $W$ since no ordinary or hub root sees $W$, and every return using $L$ blocks it entirely. Each copy of $P$ costs exactly $m$, and all intrinsic marks persist.
+
+This rules out the quartet strategy under the stated constraints. It does not rule out changing the core, dropping old vertices in an exchange, or a direct cap comparison. For the explicit one-copy attempt with no extra fourth-set guards, the cap itself increases by one. That last computation concerns just this output.
+
+### Counterexample reproduction
+
+Run `python -B fourth.py` in this directory. At each size it checks all $\binom{15}{4}=1365$ quartets for each of ten $E_s$ and their extensions by a representative edge of $P$. The proof above covers arbitrary row additions and all edges of $P$. The exact cap recursion is the one documented below. The path control removes the entire join between $W_4$ and $W_0$. The edgeless control removes the remaining joins.
+
+~~~text
+C5 independent sets 11 single-row solutions [31]
+independent masks 366 exceptional 4
+m 5 order 106 marks 636 intrinsic 323 one 328 two 333 saving 303
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+m 307 order 408 marks 2146 intrinsic 1531 one 1838 two 2145 saving 1
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+tie caps (host, one, two) 359 360 359
+path control marks 2147 to 1839 saving 308
+edgeless control marks 2081 to 1465 saving 616
+m 308 order 409 marks 2151 intrinsic 1535 one 1843 two 2151 saving 0
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+m 309 order 410 marks 2156 intrinsic 1539 one 1848 two 2157 saving -1
+quartets checked per witness 1365 witnesses 10 survivors with hub edge 0
+~~~
 
 ## Reproduction
 
