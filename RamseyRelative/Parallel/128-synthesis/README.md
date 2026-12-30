@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adaptive returns on arbitrary matched regions](ForestReturns.md).** Tightness is unnecessary. A single exterior selection must activate disjoint local contradictions on the clause forest. See [finite checks](forest_returns.py).
+**Start with [treewidth and contact costs](WidthReturns.md).** Disjoint contradictions can be charged on variables and exterior contacts together. Few cores force distinct triangle tips relative to a chosen base graph. See [finite checks](width_returns.py).
+
+[Adaptive returns on arbitrary matched regions](ForestReturns.md) gives the forest case. Tightness is unnecessary. A single exterior selection must activate disjoint local contradictions on the clause forest. See [finite checks](forest_returns.py).
 
 [Support losses and alternative openings](SupportRectangles.md) supplies the common matching. One matching compares the four deletion states. Rotating the opening of a sharp triangle forces two support losses, and balanced exchanges give an adaptive deletion test. See [finite checks](support_rectangles.py).
 
