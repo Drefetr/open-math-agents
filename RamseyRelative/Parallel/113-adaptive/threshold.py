@@ -6,11 +6,69 @@ from adaptive import (F, groups, lists, mask, members, independent, edge, safe,
                       price, audit, block, covers, subsets, join, Y, L)
 
 
+def cyclic_maxima(graph, threshold, target):
+    """Enumerate through vertex zero, then close under verified rotations."""
+    n = len(graph)
+    domain = (1<<n)-1
+
+    def rotate(m):
+        return ((m<<1) & domain) | (m>>(n-1))
+
+    assert all(rotate(row) == graph[(i+1)%n] for i,row in enumerate(graph))
+    bare = [sum(1<<j for j in members(row) if not row & graph[j]) for row in graph]
+    best = set()
+
+    def extend(chosen, pool, need):
+        if not need:
+            # Every point left in the pool would extend this safe set.
+            assert not pool
+            best.add(chosen)
+            return
+        while pool.bit_count() >= need:
+            bit = pool & -pool
+            pool ^= bit
+            i = bit.bit_length()-1
+            rest = pool & ~bare[i]
+            for j in members(graph[i] & chosen):
+                rest &= ~(graph[i] & graph[j])
+            extend(chosen | bit, rest, need-1)
+
+    extend(1,domain & ~1 & ~bare[0],target-1)
+    assert best
+    for m in list(best):
+        for _ in range(n-1):
+            m = rotate(m)
+            best.add(m)
+    best = sorted(best)
+    assert all(m.bit_count() == target and safe(graph,domain,m) for m in best)
+    # For each point record which maximizers avoid it.
+    avoid = [sum(1<<j for j,m in enumerate(best) if not (m>>i)&1) for i in range(n)]
+    assert 2 <= threshold <= n
+    for drop in combinations(range(1,n),threshold-2):
+        options = avoid[0]
+        for i in drop:
+            options &= avoid[i]
+        assert options
+
+    def independent_drops(pool, options):
+        assert options
+        while pool:
+            bit = pool & -pool
+            pool ^= bit
+            i = bit.bit_length()-1
+            independent_drops(pool & ~graph[i], options & avoid[i])
+
+    independent_drops(domain & ~1 & ~graph[0],avoid[0])
+    return target,best
+
+
 @cache
-def local_maxima(graph, threshold):
+def local_maxima(graph, threshold, target):
     """Exact local test, keyed by the full ordered adjacency matrix."""
     n = len(graph)
     domain = (1<<n)-1
+    if n > 22:
+        return cyclic_maxima(graph,threshold,target)
     sets = [0]
     for i in range(n):
         # Safety is hereditary with marks fixed on the whole domain.
@@ -93,6 +151,8 @@ def verify(threshold, first, shores, second):
     small = base.copy()
     for s,m in [(6,ca),(0,da),(3,da)]:
         small[s] |= m
+    assert set.intersection(*map(set,lists)) == {6}
+    assert sum((r & ~m).bit_count() for r,m in zip(small,base)) == threshold + da.bit_count()
     U = small.copy()
     for s,m in [(6,a),(3,b),(0,c|e|cl),(1,d),(7,d),(12,f|dl),(14,h)]:
         U[s] |= m
@@ -123,7 +183,7 @@ def verify(threshold, first, shores, second):
             vertices = list(members(M))
             graph = tuple(mask(*(i for i,v in enumerate(vertices) if g[u] & mask(v)))
                           for u in vertices)
-            maximum,local = local_maxima(graph,threshold)
+            maximum,local = local_maxima(graph,threshold,k)
             assert maximum == k and len(local) == count
             best = [mask(*(vertices[i] for i in members(m))) for m in local]
             if M in attached:

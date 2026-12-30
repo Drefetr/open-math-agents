@@ -1,6 +1,15 @@
 # 113 · Choose the quartet after seeing the sites
 
-**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. The [combined example](#simultaneous-failure-of-all-single-independent-guards) also defeats every single independent guard on one tight host. The [three-label example](#three-optional-labels-are-necessary-and-sufficient) additionally defeats every two-label cap repair, including adjacent pairs. The [four-label example](#four-optional-labels-are-necessary-and-sufficient) raises the exact threshold to four while retaining all previous failures. The [five-label example](#five-optional-labels-are-necessary-and-sufficient) defeats every placement of four labels. All examples are local.
+**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [six-label example](#six-optional-labels-are-necessary-and-sufficient) gives the strongest simultaneous separation here. All examples are local.
+
+| Host order | Exact optional labels needed for cap preservation | Input, prescribed and repaired caps |
+|---|---:|---|
+| [84](#tight-separation-at-the-input-cap) | 1 | 48, 49, 48 |
+| [167](#simultaneous-failure-of-all-single-independent-guards) | 2 | 95, 96, 95 |
+| [195](#three-optional-labels-are-necessary-and-sufficient) | 3 | 92, 93, 92 |
+| [403](#four-optional-labels-are-necessary-and-sufficient) | 4 | 160, 161, 160 |
+| [461](#five-optional-labels-are-necessary-and-sufficient) | 5 | 172, 173, 172 |
+| [863](#six-optional-labels-are-necessary-and-sufficient) | 6 | 296, 297, 296 |
 
 Base commit `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. This is a paper proof with a Python replay. No new compiled Lean or conjectural step is used.
 
@@ -447,3 +456,81 @@ minimum optional labels 5
 ```
 
 The minimum is specific to this local host and template. Whether the number of optional labels required can grow without bound, and how to hit the tight selections in a minimum-marked first failure, remain open.
+
+## Six optional labels are necessary and sufficient
+
+**Theorem.** One mixed host of order 863 has safe cap 296. The prescribed output and every legal repair using at most five distinct optional labels have cap 297. This includes all adjacency patterns and unlimited repetitions at different sites. Every independent guard, regardless of size, also fails. Guard §1 admits no universal quartet for any legal assignment. The list-dependent repair has cap 296 and reduces the marked-edge count from 1969 to 1584. For cap preservation alone, the minimum is **six distinct labels and seven added incidences**, attained together.
+
+We keep the ordered mixed rows, $G[D]$, the fifteen-site graph $F$ and every mandatory contact. An optional label is any exterior point used in an added incidence, including a point prescribed elsewhere. The 461-vertex example has a five-label repair. Here we replace its blocks to obtain all the stated properties on one graph.
+
+### Construction and local checks
+
+Use the host construction of **Three optional labels** above with the following substitutions. Steps denote both signs modulo the indicated order.
+
+| Block | Copies | Order | Cyclic steps | Safe cap | Maximizers |
+|---|---:|---:|---|---:|---:|
+| Attached at $a$ and $L$ | 6 | 34 | 6, 7, 8, 10, 12, 13 | 16 | 6460 |
+| Through individual points of $Z,Z'$ | 22 | 28 | 7, 12, 13 | 8 | 210 |
+
+In each attached block use $c=\{7,21,22,24,26\}$ and $d=\{0\}$. Both are independent. Their union induces a star centred at zero. In the hub block join $c_a,d_a$ to $a$ and separately to $y,w$ respectively. In each of the other five join both sets to $L\cup\{z\}$ and separately to $B_1,B_2$ respectively. Use $c_L,d_L$ for their respective unions. In each order-28 block use its centre in $Z$ or $Z'$ as residue zero.
+
+The order is $43+6\cdot34+22\cdot28=863$. The checker audits clique exclusion, the ordinary coverage tests and minimum ambient prices $10,9,9$. The same chosen row unions have sizes 15 and 20, giving $|D|=848$ and $|R|=843$. Here $T=Q$, $J$ is empty, $up$ is bare and the two arm sets are forced.
+
+The two block types satisfy the following local facts.
+
+* Every set of at most five points misses some maximum safe set. The same holds for every independent set of any size.
+* Every maximum safe set in an attached block meets $c\cup d$.
+* Internal edges of attached blocks are marked, and those of the other blocks are bare. Their status agrees inside the block and in the whole host.
+
+**Exhaustive certificate.** [six.py](six.py) supplies the data to [threshold.py](threshold.py). The checker reads back the ordered adjacency matrix of every block, checks internal and ambient support edge by edge, and reuses local calculations only for identical matrices and parameters. The routine `cyclic_maxima` verifies that shifting all labels by one preserves adjacency. Hence every nonempty set has a translate containing zero, and block safety is invariant under translation.
+
+For each stated cap $k$, enumerate safe sets of size $k$ through zero in increasing order. The candidate pool consists of later points individually safe to append. Initially remove zero and its bare neighbours. When appending $i$, discard its bare neighbours and every common neighbour of $i$ and an already chosen neighbour of $i$. This removes precisely the newly forbidden pairs and triangles. The loop branches on each possible next point until too few remain. A nonempty pool at size $k$ would exhibit a larger safe set, and conversely the first $k$ points of any larger safe set through zero would leave such a pool. The checker requires all terminal pools at size $k$ to be empty and at least one attaining set. It takes all rotations, deduplicates and directly checks safety and the two counts in the table.
+
+For each point store the indices of all maximizers avoiding it. Intersect these index sets for every five-subset containing zero, giving $\binom{33}{4}=40920$ and $\binom{27}{4}=17550$ tests. Every intersection must be nonempty. Smaller sets extend to five. A separate recursion visits every independent set through zero by removing neighbours of each selected point and testing the intersection at every node. Translation covers all remaining cases. Finally the checker maps all maximizers back to each attached copy and tests the designated intersection there.
+
+### Input cap and the obstruction for each individual list
+
+Apply the disjoint partition proof of the four-label example with $s=16,t=8$. Off the hub the bounds sum to
+$$
+ (15+5\cdot16)+7+1+1+16+22\cdot8=296.
+$$
+In the first part the five attached blocks allow 80. With $B$ absent or only one shore present, the remaining contribution is at most 13. With both shores present, $A,Y$ are excluded and $B,x,l$ contribute at most 15. Any point of $L\cup\{z\}$ then excludes $c_L,d_L$ by triangles, losing at least five over the five blocks to pay for those extra points. The next three bounds use the bare $H_0,Q$ join, the $vw$ tips, bare $up$ and the singleton $y$. Exceeding the sum with the hub requires equality everywhere. This forces $y$ and one of $v,w$. The hub rules out $v$ with $y$, so $w$ is taken. The resulting hub triangles exclude $c_a,d_a$, contradicting equality in the hub block.
+
+Let $E$ contain $B\cup H$ and any one maximizer in each block. This gives $21+96+176=293$ points. The joins to $B$ have support at $z$, and the edges between centres have support in $Q$ or $A$. All these witnesses are omitted. The checker inspects the whole union of possible choices, verifying that no marked edge loses its last witness on $D$ and every bare pair or triangle in the union lies inside an individual block. Thus all $6460^6 210^{22}$ choices are intrinsically safe. Adjoining $y,l,v$ attains 296.
+
+Fix even **one** exceptional list $I$ and consider just the optional labels used at its sites. If there are at most five, choose the local maximizer in each block to avoid its share of those labels. The same choice is possible if the labels form any independent set. The fixed part $B\cup H$ cannot appear at any site in $I$, since each has neighbours in both mandatory groups. The remaining exterior points outside the blocks are omitted. Hence $E$ combines with $I$ to attain 297. The ordinary payments and the free triple give the matching upper bound. For a global choice of at most five labels or a single independent guard, the same $E$ can avoid the full choice and work with every exceptional list.
+
+It follows that every exceptional list must see at least six distinct optional labels in a successful cap repair. If there were just six added incidences globally, each of them would have to be on every list. Their common site set is $\{6\}$. All six labels would therefore belong to one independent row, which the preceding obstruction also excludes. This proves the seven-incidence lower bound.
+
+### Attainment and adaptive payments
+
+Put $c_a$ at site 6 and $d_a$ at both 0 and 3. These are six labels in seven incidences. Every exceptional list forces the compatible exterior to miss all six. If such an exterior had size 293, adjoining $y,l,v$ would attain 296 without the hub. The partition would force 16 points in the hub block, contradicting the designated intersection. This proves both minima for cap preservation.
+
+For adaptive coverage keep those additions and also put $a_3\cup a'_1\cup c_L$ at 0, $a_4$ at 1 and 7, $a_2$ at 3, $a_1$ at 6, $a'_2\cup d_L$ at 12 and $a'_3$ at 14. Here the colours are the original ones on $Z,Z'$. Fix all rows once.
+
+| Sites | Payment |
+|---|---|
+| 0,3,6,12 | $x,y,w,a$ |
+| 0,6,7,14 | $x,y,w,a$ |
+| 0,6,12,14 | $x,y,w,11$ |
+| 1,3,6,12 | $x,y,w,a$ |
+
+The hub lists cover the designated hub contacts and three colours of $Z$. The third list covers the designated $L$ contacts and three colours of $Z'$. Label 11 has its remaining contacts in $B$ marked via $l$. The checker verifies the three coverage tests with each full union, legality and recomputed marks. For equality in both repaired outputs choose $E$ avoiding $d_L$ and all centres, requiring just one omission per affected block. Sites 12, 13 and 14 then attain 296 with $E$.
+
+For every legal redesign, missing $p,B,H$ in the guards limits root-only payments to three. All other deleted labels see an entire supported $Z$ or $Z'$. List 2 has two mandatory $A$ rows that cannot touch $Z'$, and list 3 has two mandatory $Q$ rows that cannot touch $Z$. The two remaining independent rows cannot cover the respective edges, by the Mycielski proof and the replayed two-row exclusion. Thus list 2 needs a top from $Y\cup\{a\}$ and list 3 needs one from $L$, with the other type excluded. Even a common quartet tested separately against all four unions is impossible.
+
+### Replay and scope
+
+Run `python -B six.py` in this directory with the same pinned dependencies. The partition proof and the quantifier over placements are paper arguments supported by the deterministic checks. No new Lean result is claimed.
+
+```text
+traces 89170169487909093072237831253363455150997791360000000000000000000000000000 size 293
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 863 prices 10 9 9 caps 296 297 296 marks 1969 1584
+minimum optional labels 6
+```
+
+This proves an exact threshold for this local host and template. The existence of an unbounded sequence of thresholds and the simultaneous hitting problem in a minimum-marked first failure remain open.
