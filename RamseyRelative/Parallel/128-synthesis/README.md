@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with the [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md).** The general comparison remains open. No new order threshold or general Lean theorem follows from these paper results. The signing line is paused.
+**Start with [successive returns at smaller cap](SuccessiveReturns.md).** The cheapest pool pays for a whole rank drop if its mean is low enough. At equality, every surviving outsider has a limited budget for lost contacts. See [finite checks](successive_returns.py).
+
+The [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md) consolidate the preceding work. The general comparison remains open. No new order threshold or general Lean theorem follows from these paper results. The signing line is paused.
 
 ## Research notes in reverse order
 
