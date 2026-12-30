@@ -2,6 +2,28 @@
 
 [Guard §2](../../JointRepair/Guard.md) supplies the application. Import `PaidRows` for both arms or `TwoReturn` for the transfer alone. Both use namespace `Erdos151.TwoReturn`. Source branch `research/rr-joint-repair` was refreshed at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. The assignment starts at that commit.
 
+## From the mixed rows to the contradiction
+
+Import `PaidRows` and use `Erdos151.TwoReturn.mixed_rows_contradiction`.
+
+```lean
+mixed_rows_contradiction free nd hub ux yv lw ten left right uy xl vw
+  ei ej ek et ni nj nk large row capG allV ram order gap smaller
+```
+
+The predicates I, J and K denote the paid rows of ux, yv and lw, respectively. Assume six distinct roots adjacent to the hub, the three paid edges and ambient returns on the individual row complements. The active uy tip must be outside I and J, the xl tip outside I and K, and the vw tip outside J and K. The witnesses may differ. Give duplicate-free enumerations of the three rows and their union, row sizes 10, 9, 9, and the [MixedRows §1](../../JointRepair/MixedRows.md) lower bound `large` of 19 on the **three-row** union. The proof constructs the two-nine union list by filtering the full union.
+
+**Inactivity of yl.** Suppose a tip of yl lies outside J and K. It may belong to I. The two-point return test `Paid.force` gives l ∈ J and y ∈ K. The vw tip similarly gives w ∈ J and v ∈ K. The hub is a tip of every paid edge and belongs to every row. Two applications of the list counting lemma now give
+
+| Intersection | Five distinct members | Consequence |
+| --- | --- | --- |
+| J ∩ K | hub, v, w, y, l | size of J ∪ K plus 5 is at most 18 |
+| I ∩ (J ∪ K) | hub, u, x, y, l | size of I ∪ J ∪ K plus 5 is at most 10 plus the size of J ∪ K |
+
+The second row follows by reciprocal membership at uy and xl. Each count merges two lists, so a label in all three rows correctly contributes twice. Lean proves the sum as `mixed_double_bound` for arbitrary row lengths. At 10, 9, 9 it gives at most 18 labels, contradicting `large`. Thus `mixed_yl_inactive` rules out the whole exterior crossing without assuming the two-nine union size or the shape of the triple intersection.
+
+The combined theorem passes this result to `nines_one_site_contradiction`. It uses the same K₄ exclusion, either-arm admissible row on the complement of J ∪ K, cap, full vertex enumeration, order, gap and smaller-cap comparison as below. Closure remains separate.
+
 ## One site gives the union lower bound
 
 Import `PaidRows` and use `Erdos151.TwoReturn.nines_one_site_contradiction` to start without a numerical union bound.
@@ -127,6 +149,6 @@ The second projection works with `s.armX`. The derivation uses these inputs.
 
 ## Scope and replay
 
-The first remaining obstruction is obtaining a row on at least one arm. The one-site version assumes the ambient returns, active tips and inactivity of yl from the mixed-row setting. Deriving those inputs from minimality remains outside this module. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
+The first remaining obstruction is obtaining a row on at least one arm. The mixed theorem assumes the three ambient returns, the indicated active tips and the three-row union lower bound of 19. Deriving these from minimality, including the eighteen-site comparison in MixedRows §1, remains outside this module. The closure and alternating paths in Guard are outside the theorem. There are no experimental exclusions or conjectures used here.
 
 Run `bash replay.sh` with Lean 4.33.1 and leanchecker on PATH. An optional argument names a local Return.lean. The script verifies the SHA-256 from JointRepair/replay.sh for commit `c916d9f8913a85ffe64ab36710e451eb3e782f6a`, stages only Return, JointRepair, TwoReturn and PaidRows in a fresh temporary directory, compiles with warnings as errors, prints axiom dependencies and runs `leanchecker -v --fresh` separately on TwoReturn and PaidRows. See [replay.log](replay.log) for the combined transcript.

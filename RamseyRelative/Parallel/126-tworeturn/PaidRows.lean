@@ -599,6 +599,123 @@ theorem nines_one_site_contradiction
   exact nines_gap_contradiction free nd hub yv lw left right uy xl vw
     ej ek eu nj nk big row capG allV ram order gap smaller
 
+variable {I : V → Prop}
+
+private theorem nine_union_enum {total : List V}
+    (et : Enum (fun z => I z ∨ J z ∨ K z) total) :
+    ∃ union : List V, Enum (fun z => J z ∨ K z) union := by
+  classical
+  refine ⟨total.filter (fun z => decide (J z ∨ K z)),List.filter_sublist.nodup et.1,?_⟩
+  intro z
+  simp [et.2]
+  grind
+
+/-- A second active crossing in the two-nine test costs ten repetitions
+across the three rows. The proposed yl tip may lie in the ten-row. -/
+theorem mixed_double_bound
+    (nd : s.all.Nodup) (hub : ∀ r ∈ s.all, G.adj s.hub r)
+    (ux : G.adj s.u s.x) (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (ten : Paid G I s.u s.x) (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (uy : ∃ z, ¬ I z ∧ ¬ J z ∧ Triangle G s.u s.y z)
+    (xl : ∃ z, ¬ I z ∧ ¬ K z ∧ Triangle G s.x s.l z)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z)
+    {i j k total : List V} (ei : Enum I i) (ej : Enum J j) (ek : Enum K k)
+    (et : Enum (fun z => I z ∨ J z ∨ K z) total)
+    {z : V} (dj : ¬ J z) (dk : ¬ K z) (yl : Triangle G s.y s.l z) :
+    total.length + 10 ≤ i.length + j.length + k.length := by
+  obtain ⟨union,eu⟩ := nine_union_enum et
+  obtain ⟨_,common⟩ := shared_three hub yv lw left right vw
+  have away : s.hub ∉ s.all := fun h => G.loopless _ (hub _ h)
+  have distinct := nd
+  simp [Six.all,Six.base] at away distinct
+  have five : [s.hub,s.v,s.w,s.y,s.l].Nodup := by
+    simp
+    grind
+  have jl := (left.force (.inl rfl) dj yl).1
+  have ky := (right.force (.inl rfl) dk ⟨G.symm yl.1,yl.2.2,yl.2.1⟩).1
+  have pairCount := shared_count ej ek eu _ five (by
+    intro r hr
+    simp at hr
+    rcases hr with rfl|rfl|rfl|rfl|rfl
+    · exact common _ (by simp)
+    · exact common _ (by simp)
+    · exact common _ (by simp)
+    · exact ⟨left.first,ky⟩
+    · exact ⟨jl,right.first⟩)
+  have ia : I s.hub := Classical.byContradiction fun n =>
+    (ten.force (.inl rfl) n ⟨ux,G.symm (hub s.u (by simp [Six.all])),
+      G.symm (hub s.x (by simp [Six.all]))⟩).2 (.inr rfl)
+  obtain ⟨p,ip,jp,a⟩ := uy
+  obtain ⟨q,iq,kq,b⟩ := xl
+  have iy := (ten.force (.inl rfl) ip a).1
+  have il := (ten.force (.inr rfl) iq b).1
+  have ju := (left.force (.inl rfl) jp ⟨G.symm a.1,a.2.2,a.2.1⟩).1
+  have kx := (right.force (.inl rfl) kq ⟨G.symm b.1,b.2.2,b.2.1⟩).1
+  have more : [s.hub,s.u,s.x,s.y,s.l].Nodup := by
+    simp
+    grind
+  have totalCount := shared_count ei eu et _ more (by
+    intro r hr
+    simp at hr
+    rcases hr with rfl|rfl|rfl|rfl|rfl
+    · exact ⟨ia,.inl (common s.hub (by simp)).1⟩
+    · exact ⟨ten.first,.inl ju⟩
+    · exact ⟨ten.second,.inr kx⟩
+    · exact ⟨iy,.inl left.first⟩
+    · exact ⟨il,.inr right.first⟩)
+  simp only [List.length_cons,List.length_nil] at pairCount totalCount
+  omega
+
+/-- The mixed three-row lower bound excludes yl on the full two-row exterior. -/
+theorem mixed_yl_inactive
+    (nd : s.all.Nodup) (hub : ∀ r ∈ s.all, G.adj s.hub r)
+    (ux : G.adj s.u s.x) (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (ten : Paid G I s.u s.x) (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (uy : ∃ z, ¬ I z ∧ ¬ J z ∧ Triangle G s.u s.y z)
+    (xl : ∃ z, ¬ I z ∧ ¬ K z ∧ Triangle G s.x s.l z)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z)
+    {i j k total : List V} (ei : Enum I i) (ej : Enum J j) (ek : Enum K k)
+    (et : Enum (fun z => I z ∨ J z ∨ K z) total)
+    (ni : i.length = 10) (nj : j.length = 9) (nk : k.length = 9)
+    (large : 19 ≤ total.length)
+    : ∀ z, ¬ J z → ¬ K z → ¬ Triangle G s.y s.l z := by
+  intro z dj dk yl
+  have bound := mixed_double_bound nd hub ux yv lw ten left right uy xl vw
+    ei ej ek et dj dk yl
+  omega
+
+/-- From mixed-row data through the one-site lower bound to the two-site
+contradiction. Neither the two-row union size nor yl inactivity is an input. -/
+theorem mixed_rows_contradiction
+    (free : NoFour G (fun _ => True))
+    (nd : s.all.Nodup) (hub : ∀ r ∈ s.all, G.adj s.hub r)
+    (ux : G.adj s.u s.x) (yv : G.adj s.y s.v) (lw : G.adj s.l s.w)
+    (ten : Paid G I s.u s.x) (left : Paid G J s.y s.v) (right : Paid G K s.l s.w)
+    (uy : ∃ z, ¬ I z ∧ ¬ J z ∧ Triangle G s.u s.y z)
+    (xl : ∃ z, ¬ I z ∧ ¬ K z ∧ Triangle G s.x s.l z)
+    (vw : ∃ z, ¬ J z ∧ ¬ K z ∧ Triangle G s.v s.w z)
+    {i j k total : List V} (ei : Enum I i) (ej : Enum J j) (ek : Enum K k)
+    (et : Enum (fun z => I z ∨ J z ∨ K z) total)
+    (ni : i.length = 10) (nj : j.length = 9) (nk : k.length = 9)
+    (large : 19 ≤ total.length)
+    (row : (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armU) ∨
+           (∃ U, Row G (fun z => ¬ J z ∧ ¬ K z) U s.armX))
+    {C : Nat} (capG : Cap G C) {vertices : List V}
+    (allV : Enum (fun _ => True) vertices)
+    (ram : Nat → Nat) (order : vertices.length = ram C + 1)
+    (gap : 13 ≤ ram C - ram (C-3))
+    (smaller : ∀ (g : Graph (Sum V Bool)) (d : Sum V Bool → Prop) (l : List (Sum V Bool)),
+      Enum d l → NoFour g d →
+      (∀ xs : List (Sum V Bool), xs.Nodup → SafeIn g d (fun z => z ∈ xs) → xs.length ≤ C-3) →
+      l.length ≤ ram (C-3)) : False := by
+  have yl := mixed_yl_inactive nd hub ux yv lw ten left right uy xl vw
+    ei ej ek et ni nj nk large
+  obtain ⟨union,eu⟩ := nine_union_enum et
+  obtain ⟨p,_,jp,a⟩ := uy
+  obtain ⟨q,_,kq,b⟩ := xl
+  exact nines_one_site_contradiction free nd hub yv lw left right
+    ⟨p,jp,a⟩ ⟨q,kq,b⟩ vw yl ej ek eu nj nk row capG allV ram order gap smaller
+
 #print axioms Paid.force
 #print axioms of_active
 #print axioms of_nines
@@ -614,4 +731,7 @@ theorem nines_one_site_contradiction
 #print axioms one_site_return
 #print axioms one_site_union_lower
 #print axioms nines_one_site_contradiction
+#print axioms mixed_double_bound
+#print axioms mixed_yl_inactive
+#print axioms mixed_rows_contradiction
 end Erdos151.TwoReturn

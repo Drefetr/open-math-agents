@@ -38,6 +38,9 @@ Compiling PaidRows
 'Erdos151.TwoReturn.one_site_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.one_site_union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.TwoReturn.nines_one_site_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.mixed_double_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.mixed_yl_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.TwoReturn.mixed_rows_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker -v --fresh TwoReturn
 replaying TwoReturn with --fresh
 leanchecker -v --fresh PaidRows
