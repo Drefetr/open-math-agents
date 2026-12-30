@@ -4,6 +4,8 @@ Paper results at [the pin](https://github.com/Drefetr/open-math-agents/commit/6c
 
 [Tight equality with both supported paths](Tight.md) gives a further repair test and forces at least two units of ambient rank loss on restricted subsets.
 
+[Conversion to the original ranks](Conversion.md) gives conditional strict-loss and repair criteria, including a simultaneous test using pairs of exclusions. The unconditional step is open.
+
 ## Setting and result
 
 Assume the minimum-marked first failure at $n=M(C)+1$, $S(G)\le C$, and the exceptional mixed five-tip hypotheses of [Bare §§1–2](../../JointRepair/Bare.md), including all its root return and crossing conditions. Marks mean triangle edges. Safety forbids bare edges and triangles. Write $\rho$ for safety rank using **original ambient** marks. Intrinsic safety uses the indicated graph's own triangles and marks. Use the cycle $x,u,y,v,w,l$ and the price rows $10,9,9$ at $ux,yv,wl$. The last two leave $D$ of order $n-15$. Write
