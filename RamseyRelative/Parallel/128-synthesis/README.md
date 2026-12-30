@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [whole-cut rewiring](CutRewiring.md).** The same contact graph must meet simultaneous matching requirements. Four crossing contacts suffice on the protected family even when arbitrarily many old bare edges must go. See [finite checks](cut_rewiring.py).
+**Start with [matching batches and blocked rectangles](BatchSwitches.md).** Alternating paths resolve a strict single-cell plateau. At a stalled cut the other certificates must block a whole rectangle, and Ramsey order charges distinct contacts and neighbouring deficits. See [targeted checks](batch_switches.py).
+
+[Whole-cut rewiring](CutRewiring.md) gives the underlying criterion. The same contact graph must meet simultaneous matching requirements. Four crossing contacts suffice on the protected family even when arbitrarily many old bare edges must go. See [finite checks](cut_rewiring.py).
 
 The [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md) consolidate the preceding work. The comparison remains open. No new order threshold or general Lean theorem follows from the recent paper results. Signing and top selection are paused.
 
