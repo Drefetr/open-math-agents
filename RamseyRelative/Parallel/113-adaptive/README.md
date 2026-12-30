@@ -1,6 +1,6 @@
 # 113 · Choose the quartet after seeing the sites
 
-**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. The [combined example](#simultaneous-failure-of-all-single-independent-guards) also defeats every single independent guard on one tight host. The [three-label example](#three-optional-labels-are-necessary-and-sufficient) additionally defeats every two-label cap repair, including adjacent pairs. The [four-label example](#four-optional-labels-are-necessary-and-sufficient) raises the exact threshold to four while retaining all previous failures. All examples are local.
+**Two quartets are sometimes necessary and sufficient.** For the fixed ordered mixed rows and fifteen-site template of [Guard §1](../../JointRepair/Guard.md), the list-dependent coverage test strictly contains the common-guard test, even allowing the latter to redesign every optional contact and choose any four deleted labels. The separation below also rules out one quartet tested separately against all four full unions. This compares universal coverage tests. The [tight extension](#tight-separation-at-the-input-cap) has exact caps 48, 49 and 48 for input, prescribed output and repaired output. The [combined example](#simultaneous-failure-of-all-single-independent-guards) also defeats every single independent guard on one tight host. The [three-label example](#three-optional-labels-are-necessary-and-sufficient) additionally defeats every two-label cap repair, including adjacent pairs. The [four-label example](#four-optional-labels-are-necessary-and-sufficient) raises the exact threshold to four while retaining all previous failures. The [five-label example](#five-optional-labels-are-necessary-and-sufficient) defeats every placement of four labels. All examples are local.
 
 Base commit `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. This is a paper proof with a Python replay. No new compiled Lean or conjectural step is used.
 
@@ -293,7 +293,7 @@ The universal exclusion is unchanged. The uncovered fixed points $p,B,H$ rule ou
 
 ### Replay and scope
 
-Run `python -B three.py` with the same pinned dependencies. It checks all local subsets in the actual graph and the compatibility of the product family, avoiding enumeration of the full product. The upper bounds and the quantifier over row assignments use the paper arguments above.
+Run `python -B three.py` with the same pinned dependencies. It checks all local safe sets in the actual graph and the compatibility of the product family, avoiding enumeration of the full product. The upper bounds and the quantifier over row assignments use the paper arguments above.
 
 ```text
 traces 17951812744140625000000 size 89
@@ -330,7 +330,7 @@ The local facts driving the construction are the following.
 2. In each order-16 block every maximum safe set meets $c\cup d$.
 3. Internal edges retain exactly their intrinsic marks after the joins. The order-16 edges are marked, and the order-12 edges are bare.
 
-These are finite checks with a short exhaustive certificate in [threshold.py](threshold.py), called by [four.py](four.py). For each actual block $M$ the checker compares internal and ambient support on every edge. It enumerates every nonempty submask of $M$, retaining exactly those that contain no triangle and no ambient bare pair. It checks the largest size and number of maximizers against the table. For every nonempty submask of size below four **or** independent it finds a disjoint maximizer. The empty case is immediate. For each first-type block it also tests all maximizers against its designated four points. No symmetry reduction or sampled support assignment is used.
+These are finite checks with a short exhaustive certificate in [threshold.py](threshold.py), called by [four.py](four.py). For each actual block $M$ the checker compares internal and ambient support on every edge. It enumerates the safe subsets of $M$ by extending each safe prefix with or without the next vertex, always testing marks on the entire block. It checks the largest size and number of maximizers against the table. For every triple and every independent set it finds a disjoint maximizer. Smaller sets extend to triples. For each first-type block it also tests all maximizers against its designated four points. No symmetry reduction or sampled support assignment is used.
 
 The same replay audits clique exclusion, ordinary coverage, the minimum ambient prices $10,9,9$ and their union sizes. Here $|D|=388$, $|R|=383$, $T=Q$, $J=\varnothing$ and the only possible arm sets are $A,B$. In particular the change does not create an extra choice of prescriptions.
 
@@ -380,3 +380,70 @@ minimum optional labels 4
 ```
 
 The threshold is exact for this local host. A general bound on optional labels and the simultaneous hitting problem in a minimum-marked first failure remain open.
+
+## Five optional labels are necessary and sufficient
+
+**Theorem.** A single 461-vertex mixed host has exact safe cap 172. Its prescribed output and every legal repair using at most four distinct optional exterior labels have cap 173. This includes every adjacency pattern and arbitrarily many incidences per label. Every independent guard of any size fails, and every universal Guard §1 quartet assignment fails even after redesigning the rows. Both a five-label cap repair and the fixed adaptive rows below give exact cap 172. The adaptive output has 980 marked edges, down from 1343.
+
+We keep the same comparison class throughout. The graph on $D$, the site graph $F$, and the mandatory contacts stay fixed. Count every distinct exterior point used in added incidences, including a point already prescribed elsewhere. The previous 403-vertex host admits a four-label repair, so we use a new instance of the replacement rule.
+
+### Blocks and certificate
+
+Keep the entire host construction of **Three optional labels**, replacing the same blocks as in **Four optional labels**. The following data specify the new blocks completely. Steps mean both signs modulo the order.
+
+| Role | Copies | Order | Steps | Maximum safe size | Maximizers |
+|---|---:|---:|---|---:|---:|
+| Attached at $a$ and $L$ | 6 | 22 | 5, 6, 8, 9, 10 | 10 | 363 |
+| Through individual points of $Z,Z'$ | 22 | 13 | 4, 6 | 4 | 39 |
+
+In each attached block take $c=\{0,4\}$ and $d=\{9,12,16\}$. These are disjoint independent sets. As above, $c_a,d_a$ belong to the hub block, and $c_L,d_L$ denote unions over the other five attached blocks. In each order-13 block the centre is residue zero. The two kinds of internal edges are respectively all marked and all bare, both within their own blocks and in the full host.
+
+The decisive local checks are as follows.
+
+* In each block every four points miss some maximizer. Every independent set, regardless of size, also misses some maximizer.
+* Every maximizer of an attached block meets $c\cup d$.
+
+[five.py](five.py) supplies the data to [threshold.py](threshold.py). For each actual block the checker compares every internal edge's support before and after attachment. It extracts the ordered adjacency matrix and reuses a local calculation only for an identical matrix and threshold. Starting with the empty set, it processes the vertices in order, keeping each existing set and also its extension if safe. This is exhaustive because safety with fixed marks is hereditary. All tests use the entire block for marks, including vertices yet to be processed. The checker takes every largest set, verifies the table counts and finds a disjoint maximizer for each of the $\binom{22}{4}=7315$ or $\binom{13}{4}=715$ four-subsets. Smaller sets extend to four. All independent sets occur among the safe sets and are tested separately. Finally the checker maps each maximizer back to the actual block and verifies the designated intersection in every attached copy.
+
+The order is $43+6\cdot22+22\cdot13=461$. The replay checks clique exclusion, the ordinary coverage hypotheses, the same minimum prices $10,9,9$ and the same row unions. In particular $|D|=446$, $|R|=441$, $T=Q$, $J=\varnothing$, $up$ is bare and the arms admit no enlargement.
+
+### Exact cap and simultaneous obstruction
+
+Use the partition proof of the four-label example with $s=10,t=4$. The six bounds off the hub are $65,7,1,1,10,88$, summing to 172. In the first part the five attached blocks allow 50. Selecting any of $L\cup\{z\}$ with both $B$ shores represented excludes $c_L\cup d_L$ by triangles, losing at least one per block. Otherwise the same bare joins and $xl$ tips give the bound as before. Exceeding the sum with the hub would force equality everywhere, hence $y,w$ and the hub together. Their triangles exclude $c_a\cup d_a$, contradicting equality in the hub block.
+
+Choose $E$ consisting of $B\cup H$ and one arbitrary maximizer in each block. Its size is $21+60+88=169$. The choices are independent of one another. Edges from $B$ to the designated points are supported by $z$, and edges between centres are supported by $Q$ or $A$. The witnesses are absent. The replay checks on the entire union that every ambient marked edge remains supported in $D$, every bare edge is internal to a block and every triangle is internal to a block. Thus all $363^6 39^{22}$ choices are intrinsically safe. Returning $y,l,v$ proves input equality.
+
+Now fix any legal rows with at most four optional labels. In each block choose a maximizer missing the restriction of those labels. This works equally for an arbitrary independent guard. The only selected points outside the blocks are in $B\cup H$. Each exceptional site has a neighbour in both mandatory site groups for $B,H$, so those points cannot be added there. This same $E$ therefore accepts **all four** exceptional lists, giving 173. The ordinary assignment and the free triple give the matching upper bound. The argument covers all placements without any restriction on how the added incidences are distributed.
+
+### Two attaining repairs
+
+For cap preservation alone, put $c_a$ at 6 and $d_a$ at both 0 and 3. These are five distinct labels in eight incidences. Every exceptional list excludes all five from its compatible exterior. A selection of size 169 would attain the input cap with $y,l,v$ without the hub, forcing ten points in the hub block. That contradicts the designated intersection. The lower bound above makes this five-label repair optimal.
+
+For adaptive coverage, keep those additions and use the further contacts in the three-label table with the present $c_L,d_L$. Fix all rows before selecting sites. The full unions give the following payments.
+
+| Sites | Payment |
+|---|---|
+| 0,3,6,12 | $x,y,w,a$ |
+| 0,6,7,14 | $x,y,w,a$ |
+| 0,6,12,14 | $x,y,w,11$ |
+| 1,3,6,12 | $x,y,w,a$ |
+
+The hub lists cover both designated hub sets and three colours of $Z$. The third list covers both designated sets at $L$ and three colours of $Z'$. Label 11 has its remaining contacts in $B$ marked via $l$. The replay checks all three tests, legality and the recomputed output marks. For equality in both repairs choose $E$ avoiding $d_L$ and all centres. This requires avoiding at most three labels per block. Sites 12, 13 and 14 then give 172.
+
+For every legal redesign, the same compulsory exclusions of $p,B,H$ limit a root-only payment to three. Every other deleted label sees all of $Z$ or all of $Z'$. List 2 has two mandatory $A$ rows that cannot touch $Z'$, while list 3 has two mandatory $Q$ rows that cannot touch $Z$. In each case two independent rows cannot cover the remaining supported link by the Mycielski argument, also checked exhaustively. Hence list 2 requires a top in $Y\cup\{a\}$ and list 3 requires one in $L$, with the opposite types excluded. This rules out a common quartet even for the separate full unions.
+
+### Replay and scope
+
+Run `python -B five.py` here, with assertions enabled and the same pinned dependencies. The local search and graph checks support the partition and transfer proofs above. No new Lean result is claimed.
+
+```text
+traces 230600956736520158969101337228209122190565088220089 size 169
+(0, 3, 6, 12) -> (0, 2, 4, 6)
+(0, 6, 7, 14) -> (0, 2, 4, 6)
+(0, 6, 12, 14) -> (0, 2, 4, 11)
+(1, 3, 6, 12) -> (0, 2, 4, 6)
+order 461 prices 10 9 9 caps 172 173 172 marks 1343 980
+minimum optional labels 5
+```
+
+The minimum is specific to this local host and template. Whether the number of optional labels required can grow without bound, and how to hit the tight selections in a minimum-marked first failure, remain open.

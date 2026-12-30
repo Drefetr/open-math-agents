@@ -1,8 +1,32 @@
 """Common replay for the optional-label threshold examples."""
+from functools import cache
 from itertools import combinations
 from math import prod
 from adaptive import (F, groups, lists, mask, members, independent, edge, safe,
                       price, audit, block, covers, subsets, join, Y, L)
+
+
+@cache
+def local_maxima(graph, threshold):
+    """Exact local test, keyed by the full ordered adjacency matrix."""
+    n = len(graph)
+    domain = (1<<n)-1
+    sets = [0]
+    for i in range(n):
+        # Safety is hereditary with marks fixed on the whole domain.
+        sets += [m | (1<<i) for m in sets if safe(graph,domain,m | (1<<i))]
+    k = max(map(int.bit_count,sets))
+    best = [m for m in sets if m.bit_count() == k]
+    # Every smaller subset extends to one of this size. Independent
+    # sets of any size are among the safe sets already enumerated.
+    assert threshold <= n
+    for drop in combinations(range(n), threshold-1):
+        forbidden = mask(*drop)
+        assert any(not m & forbidden for m in best)
+    for forbidden in sets:
+        if independent(graph,forbidden):
+            assert any(not m & forbidden for m in best)
+    return k,best
 
 
 def verify(threshold, first, shores, second):
@@ -96,13 +120,12 @@ def verify(threshold, first, shores, second):
             for v in members(M):
                 for w in members(M & g[v]):
                     assert bool(g[v] & g[w]) == bool(g[v] & g[w] & M) == (M in attached)
-            sets = [m for m in subsets(M) if safe(g,V,m)]
-            assert max(m.bit_count() for m in sets) == k
-            best = [m for m in sets if m.bit_count() == k]
-            assert len(best) == count
-            for m in subsets(M):
-                if m.bit_count() < threshold or independent(g,m):
-                    assert any(not m & t for t in best)
+            vertices = list(members(M))
+            graph = tuple(mask(*(i for i,v in enumerate(vertices) if g[u] & mask(v)))
+                          for u in vertices)
+            maximum,local = local_maxima(graph,threshold)
+            assert maximum == k and len(local) == count
+            best = [mask(*(vertices[i] for i in members(m))) for m in local]
             if M in attached:
                 assert all(t & (ca|da|cl|dl) for t in best)
             choices.append(best)
