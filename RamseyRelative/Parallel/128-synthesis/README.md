@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [cuts from mark erasures](ErasureRows.md).** Eliminate the special column in two branches. An arbitrarily highly connected family defeats every witness row test but admits bare-contact repairs on those same cuts. See [checks](erasure_rows.py).
+**Start with [independent pools and bare-contact transfers](PoolTransfers.md).** Screen candidate obstructions by closed neighbourhoods first. Ramsey order forces specified intersections with a donor row even after deleting proposed replacements. See [checks](pool_transfers.py).
+
+[Cuts from mark erasures](ErasureRows.md) gives the preceding construction. Eliminate the special column in two branches. An arbitrarily highly connected family defeats every witness row test but admits bare-contact repairs on those same cuts. See [checks](erasure_rows.py).
 
 [Recursive spoke elimination](SpokePeeling.md) gives the preceding framework. Competing contacts must survive repeated elimination. A clash whose deletion restores bipartiteness needs a unique-triangle witness. See [checks](spoke_peeling.py).
 
