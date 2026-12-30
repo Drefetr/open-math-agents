@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Tight exchanges.** [External witnesses at equality](Tight.md) tests each outsider against every minimum cover. For a tight matching, positive witnesses at the reused label must conflict with the fixed part. A return through the same private label along shared positive witness spokes to a second-only endpoint spoke forces two disjoint conflicts there and an odd cycle in the external witness's link. The exclusion remains conditional.
+
 **Simultaneous exchanges.** [Batches](Batches.md) treats disjoint disputed pairs, multiple contacts and walks leaving the smaller domain. At a minimal set of violations a batch of $k$ distinct tips must cost at least $k+1$ old labels. Criticality forces further witnesses outside the exchange when every remaining step ends at the reused label. This gives conditional exclusions. General reuse remains open.
 
 **Beyond the four tips.** [Following the additional dispute](OffTips.md) gives a smaller-domain rank bound and a second directed step on exchanged maximum sets. Under the one-contact condition the new pair cannot be pinned by the reused witness.
