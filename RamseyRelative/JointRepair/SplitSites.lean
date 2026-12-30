@@ -150,6 +150,32 @@ theorem Valid.bhp {b : List Site} (h : Valid b) (hb : Avoid b 2) (hh : Avoid b 3
     (hp : Avoid b 5) : b.length ≤ 3 :=
   Nat.le_trans (restricted h [2, 3, 5] (by simp [hb, hh, hp])) (by decide +kernel)
 
+
+/-- Every independent four-set missing the B and H sites uses 6
+and meets both pairs of sites used for the auxiliary contacts. -/
+theorem Valid.forced {b : List Site} (h : Valid b) (hb : Avoid b 2)
+    (hh : Avoid b 3) (four : 4 ≤ b.length) :
+    6 ∈ b ∧ (0 ∈ b ∨ 3 ∈ b) ∧ (12 ∈ b ∨ 14 ∈ b) := by
+  have hit : ∀ (ban : List Site),
+      bound 15 ((domain [2, 3]).filter (fun i => !(i ∈ ban))) ≤ 3 →
+      ∃ i ∈ b, i ∈ ban := by
+    intro ban k
+    apply Classical.byContradiction
+    intro no
+    have sub : b ⊆ (domain [2, 3]).filter (fun i => !(i ∈ ban)) := by
+      intro i hi
+      have noTag : tag i ∉ [2, 3] := by simp [hb i hi, hh i hi]
+      have ok : i ∉ ban := fun h => no ⟨i,hi,h⟩
+      exact List.mem_filter.mpr ⟨List.mem_filter.mpr
+        ⟨List.mem_finRange i, by simp [noTag]⟩, by simp [ok]⟩
+    have small := Nat.le_trans (sound h 15 _ sub) k
+    omega
+  have a := hit [6] (by decide +kernel)
+  have c := hit [0,3] (by decide +kernel)
+  have q := hit [12,14] (by decide +kernel)
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at a c q
+  grind
+
 #print axioms tri
 #print axioms Valid.bhp
 end Erdos151.Mixed
