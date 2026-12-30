@@ -1,4 +1,5 @@
 """Replay in a fresh directory. Optional argument supplies the pinned Return.lean."""
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 from subprocess import run, PIPE, STDOUT
@@ -31,7 +32,7 @@ with TemporaryDirectory() as tmp:
     (stage / "Return.lean").write_bytes(data)
     upstream = here.parents[1] / "JointRepair" / "JointRepair.lean"
     (stage / upstream.name).write_bytes(upstream.read_bytes())
-    for name in ("Closure.lean", "Transfer.lean"):
+    for name in ("Closure.lean", "Transfer.lean", "Ambient.lean"):
         (stage / name).write_bytes((here / name).read_bytes())
 
     def check(*args):
@@ -46,8 +47,12 @@ with TemporaryDirectory() as tmp:
     print("Return.lean SHA-256 verified", digest)
     if b"version 4.33.1," not in check("lean", "--version"):
         sys.exit("Expected Lean 4.33.1")
-    for mod in ("Return", "JointRepair", "Closure", "Transfer"):
+    for mod in ("Return", "JointRepair", "Closure", "Transfer", "Ambient"):
         check("lean", "-DwarningAsError=true", "-o", mod + ".olean", mod + ".lean")
-    check("leanchecker", "-v", "--fresh", "Closure")
-    check("leanchecker", "-v", "--fresh", "Transfer")
+    # Each fresh kernel replay reads the same immutable build products.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = [pool.submit(check, "leanchecker", "-v", "--fresh", mod)
+                for mod in ("Closure", "Transfer", "Ambient")]
+        for job in jobs:
+            job.result()
     print("PASS")

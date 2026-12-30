@@ -61,7 +61,7 @@ With M empty the endpoints alone form a row. With just 1–2 supported, the
 displayed chain is a blocking walk. These are proofs. No computational
 exclusion or tested conjecture is used.
 
-## Real link and boundary of the result
+## Real link
 
 The compiled adapter uses Return78.Graph. Fix (r,c) = (u,y) or (x,l).
 Use contact = D ∩ N(r), edge = induced adjacency there, and supported =
@@ -70,14 +70,9 @@ spoke to r in the ambient G. All predicates refer to one graph. The lemma
 incidentPartner shows that any incident forced point sees c, since a link
 neighbour already witnesses the root spoke.
 
-To apply endpoints, supply Cross and the classification of incident forced
-points. In the exceptional case assume the four-tip bound, independence of
-F, the bipartition T versus the remaining contacts, D = T ∪ R ∪ {p}
-with these parts disjoint, up bare, xp absent, and no J point seeing c.
-Then p cannot be incident, a T endpoint belongs to Q ∩ N(c), and the
-other belongs to R ∩ T_rc (contained in A or B). The compiled endpoints lemma gives
-either orientation. Reading an odd path backwards preserves even edge
-numbers. This application of the geometric hypotheses is on paper.
+The generic endpoints lemma allows either orientation. Reading an odd
+path backwards preserves the parity of its edge numbers. The geometric
+classification for both arms is proved below in Ambient.Five.locate.
 
 ## Compiled two-site transfer
 
@@ -107,9 +102,8 @@ The first four are called paid. Frame requires all of the following.
 * A triangle on two paid vertices and x in D involves w and has x in H.
   A triangle on r, a paid vertex and x in D implies that x sees c.
 
-These are local graph tests. The last two crossing tests follow on paper
-when the only active paid crossing is vw and the only active crossing
-from r to the paid vertices is rc. The choice of c is a parameter.
+These are local graph tests. Ambient.frames proves them simultaneously
+with (r,c) = (u,y) and (x,l) from the paid rows and mixed-cycle data.
 Neither bipartiteness nor a four-tip bound is required for transfer.
 
 ### Why adjacent contacts work
@@ -141,7 +135,7 @@ The full contact set satisfies Row and any link edge there makes an
 actual triangle with the true site. This explains why the older
 JointRepair.Legal.row interface cannot replace Fits in general.
 
-### Smaller-cap consequence and remaining obstruction
+### Smaller-cap consequence
 
 **obstruction** uses the proven criterion and transfer. Given Cross, Four
 and independent F, a bound m on the order of any enumerated K₄-free
@@ -153,14 +147,99 @@ Indeed two adjacent forced points both see c by incidentPartner,
 giving a four-clique with r,c. The conclusion is the simple supported
 path of length 3, 5 or 7 for the chosen arm.
 
-Applying gap13 separately to (u,y) and (x,l) requires the stated Frame
-and shore data for each in the same graph. Deriving these inputs from
-minimum ambient rows and identifying the geometric endpoints remain
-paper applications here. The next structural obstruction is simultaneous
-paths, illustrated by a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁ in GuardFamily §4.
-The local tests alone do not resolve this case. Excluding it at a least
-failure or changing the return rule remains open. No strict mark
-decrease is needed for this smaller-cap argument.
+## Compiled derivation from ambient rows
+
+[Ambient.lean](Ambient.lean) imports Transfer. Its namespace is
+Erdos151.Closure127.Ambient. **frames** gives the conjunction of the two
+Frame propositions on exactly the same D. **bothPaths** composes them
+with the ten-label row, transfer and closure to give two Located paths.
+
+### Inputs to frames
+
+The lists I,J,K in this module denote Xᵢ,Xⱼ,Xₖ. In particular the list J
+is the yv deletion, distinct from the geometric shared-tip set in Guard.
+Valid requires both endpoints in the deletion and simultaneous return
+of the pair to every disjoint ambient-safe selection. Minimum adds a
+duplicate-free enumeration of the specified size and a lower bound on
+the length of every duplicate-free valid competitor. These definitions
+use Safe in G throughout, as in [Surrogates §1](../../JointRepair/Surrogates.md).
+
+Data takes the following inputs from the oriented mixed case of
+[MixedRows §§1–2](../../JointRepair/MixedRows.md).
+
+* The host is K₄-free. The six distinct roots x,u,y,v,w,l see a common
+  hub a. The edges yv and wl are present.
+* J and K are minimum ambient rows of size nine for yv and wl.
+  Their union has a duplicate-free enumeration of length at least 15.
+  D is defined as the complement of this union.
+* Each of uy, xl and vw has a triangle witness in D. They need not be
+  specified in advance, and the proof assumes no exclusion of other
+  active crossings.
+
+The row arguments use validity and the sizes. Consequently the proof
+works independently of how ties for the minimum were resolved. The
+ten-label row and its exceptional bare contact are unnecessary for frames.
+
+### Derivation of all fields
+
+1. Hub adjacency marks every root edge. Any root triangle together with
+   the hub would be a K₄. This proves hubSafe and gives safety of each
+   five-root subset.
+2. The ambient singleton test forces every pair tip into its row and
+   marks all exterior spokes. For a triangle t,b,z with t a row endpoint
+   and z outside, b must be in that row. Otherwise the ambient-safe pair
+   b,z, marked via t, blocks return. This is Valid.reciprocal. In
+   particular two exterior neighbours of one endpoint cannot be adjacent.
+3. The three witnessed crossings give u,w in J and x,v in K. Thus all
+   six roots are outside D. The two rows share a,v,w. For any list B
+   of distinct shared labels, let L enumerate the union minus K. The
+   union is covered by L ++ K, so |L| ≥ 6. Also L ++ B has no repeats
+   and lies in J, so |B| ≤ 3. Applying this count with any additional
+   shared root proves Data.intersection.
+4. Two ends of the same paid pair cannot have a surviving tip. For a
+   triangle across the paid pairs, reciprocity puts both ends in the
+   intersection, leaving only vw. At u, a triangle with w or l and a
+   point of D would put u in K as well as J. The edge uv would form a
+   root triangle with y. This leaves only y. At x, exclusion from J
+   rules out a surviving tip with y or v, and the root triangle with l
+   excludes xw. This leaves only l. Data.assemble supplies the fields
+   of the two existing Frame structures without assuming either one.
+
+### The exceptional ten and both endpoints
+
+Five adds the ux edge and its minimum size-ten row I, witnesses for uy
+and xl outside I, a point p in D with up bare, and four distinct members
+of T = D ∩ Tᵤₓ. The witnesses outside I may differ from those in Data.
+A common witness for each crossing off all three rows suffices for both
+requirements. The application allows p itself to witness vw.
+
+Five.saturate puts a,u,x,y,l in I by the pair deletion, tip and
+reciprocal tests. Bareness puts p in I and excludes xp. The four tips
+in D are in I and distinct from p. The ten positions are now occupied.
+Thus D ∩ I = T ∪ {p}, and the same four labels cover T on both arms.
+An edge of either link cannot meet p. Its ends cannot both be tips by
+K₄ exclusion, or both lie outside I by ambient return of ux. This proves
+Five.cross for both arms.
+
+For an incident forced point the crossing partner is adjacent. On the
+tip shore, a point also seeing v,w would have been deleted by J or K.
+Off that shore the point is outside I. Five.locate therefore gives one
+end in Q ∩ N(c) and the other in R ∩ T_rc, where R = D ∖ I. Located
+retains the simple walk, its length and its support requirements in D.
+
+**bothPaths** takes Five, the ambient cap, an enumeration of D with
+|D|+15 = M(C)+1, the order comparison at C−3 and Δ₃ ≥ 13. It returns
+the two paths simultaneously for (u,y) and (x,l). No mark decrease or
+additional induction hypothesis enters this deduction.
+
+### Paper boundary and first remaining obstruction
+
+The prior mixed-case reduction to the stated surviving witnesses,
+union bound and exceptional configuration remains an input. The numeric
+row prices alone are insufficient as a description of those hypotheses.
+The next structural obstruction is simultaneous paths, illustrated by
+a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁ in GuardFamily §4. Excluding such paths at
+a least failure or changing the return rule remains open here.
 
 ## Replay
 
@@ -170,7 +249,8 @@ copy of Return.lean. Otherwise the script tries Git then GitHub at
 c916d9f8913a85ffe64ab36710e451eb3e782f6a and checks the SHA-256 from
 [JointRepair/replay.sh](../../JointRepair/replay.sh) in all cases.
 The fresh staging directory contains only Return.lean, JointRepair.lean,
-Closure.lean and Transfer.lean plus their build products.
+Closure.lean, Transfer.lean and Ambient.lean plus their build products.
 [Replay.txt](Replay.txt) records the compiler, principal axiom reports and
-fresh kernel checks on Closure and Transfer. All four modules compile
-with warnings treated as errors.
+fresh kernel checks on Closure, Transfer and Ambient. These three checks
+run independently in parallel after all five modules compile with warnings
+treated as errors.

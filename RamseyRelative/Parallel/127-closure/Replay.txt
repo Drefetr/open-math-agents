@@ -39,8 +39,26 @@ $ lean -DwarningAsError=true -o Transfer.olean Transfer.lean
 'Erdos151.Closure127.Two.forcedIndependent' does not depend on any axioms
 'Erdos151.Closure127.Two.adjacentExample' does not depend on any axioms
 'Erdos151.Closure127.Two.gap13' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Ambient.olean Ambient.lean
+'Erdos151.Closure127.Ambient.Valid.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Valid.mark' does not depend on any axioms
+'Erdos151.Closure127.Ambient.Valid.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Data.hubSafe' does not depend on any axioms
+'Erdos151.Closure127.Ambient.Data.members' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Data.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Data.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Data.leftExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Data.rightExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Five.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Five.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.Five.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Ambient.bothPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker -v --fresh Closure
-replaying Closure with --fresh
 $ leanchecker -v --fresh Transfer
+$ leanchecker -v --fresh Ambient
+replaying Closure with --fresh
+replaying Ambient with --fresh
 replaying Transfer with --fresh
 PASS
