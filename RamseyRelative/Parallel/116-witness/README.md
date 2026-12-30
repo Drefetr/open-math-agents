@@ -3,6 +3,8 @@
 Base **6c673c32fa0c636a110600bbd9a2e112e86d5bea** on research/rr-joint-repair.
 The source refresh matched the pin. The assignment branch was absent.
 
+**Continuation.** [Section 6](#6-a-shared-sole-witness-does-not-suffice-continuation) proves that the shared sole-witness hypothesis alone is insufficient, even for a simultaneous erasure anywhere in the exterior.
+
 **Result (paper).** In the linked [GuardFamily §4](../../JointRepair/GuardFamily.md)
 for every $t\ge21$, erase just $zs_u$ in $G[D]$. Add two nonadjacent
 vertices on $H$ and $F_u$ respectively. This has order $2t+46$ and
@@ -202,8 +204,8 @@ There is no automatic credit for the deleted witness.
 **First remaining obstruction.** A sole witness on each critical step
 may lie in a nonbipartite link component and the arm contacts may
 also fail the parity test above. Partial erasures can leave lost
-triangles with all surviving edges marked. It remains open here
-whether a shared transversal alone always allows an affordable edit.
+triangles with all surviving edges marked. Section 6 resolves the shared-transversal question for partial
+erasures with identity projection.
 The residual path condition concerns the stated thinning operations
 only.
 
@@ -236,3 +238,129 @@ both possibilities. Thirteen isolated array placeholders contribute
 exactly thirteen to the raw optimum and are subtracted.
 These finite checks illustrate the paper proofs. No conjecture is
 used as a lemma and no Lean compilation is claimed.
+
+## 6. A shared sole witness does not suffice (continuation)
+
+**Theorem (paper).** For every $t\ge21$ there is a finite local host
+with the mixed minimum rows and the five-tip configuration in which
+every link edge on both arms has the *same singleton* witness set
+$\{z\}$ in $D$. Each arm has five obstructing paths. No simultaneous
+edge erasure anywhere in $G[D]$ preserving identity projection of safe
+selections can destroy even one of them. This remains true if projection
+is tested only after the sites are installed. In particular it rules out
+zero-cost partial signing erasures, including erasures at labels other
+than $z$ and erasures of link edges themselves.
+
+Here identity projection only requires that a safe selection using
+neither site is ambient-safe on the same labels. For the stronger
+conclusion that the sites fail, require the fixed returns of §1.
+Edges of the final graph on $D$ must be a subset of the original ones.
+We allow arbitrary site rows in the impossibility proof. There is no
+assumption on the order in which edges are erased.
+
+### Why an edge can be protected
+
+Use the classical edge Folkman theorem for triangles. A finite
+$K_4$-free graph exists in which every red-blue edge colouring has a
+monochromatic triangle. See [Dudek and Rödl, On the Folkman Number
+f(2,3,4)](https://rucinski.home.amu.edu.pl/tra/zima11/DR.pdf).
+Take an edge-minimal such graph $F_*$ without isolates. This specifies
+a finite construction even without a particular numerical bound.
+For a canonical choice enumerate simple labelled graphs in increasing
+order, then edge count, then lexicographic adjacency string, testing
+cliques and all two-colourings, and take the first success. The theorem
+ensures termination. No numerical search is needed here.
+
+A partial signing colours some edges red or blue, requiring both
+colours on each triangle containing a coloured edge. On $F_*$ it must
+be empty. Otherwise the uncoloured edges form a proper subgraph and
+can be coloured without a monochromatic triangle by minimality.
+Combining the colourings gives a contradiction. Also every edge lies
+in a triangle, since an edge in none could be removed. This is the
+rigidity argument of [99, Rigid](https://github.com/Drefetr/open-math-agents/blob/1b27b1d5e1ced88a07cbbd53766802ee28a90a96/RamseyRelative/Parallel/99-support/Rigid.md).
+
+To apply it, take **any** original triangle wholly in $D$. Colour
+erased edges red, retained edges bare in the final graph blue, and
+leave retained marked edges blank. A triangle touched by blue must
+have a red edge or it would still mark all its edges. A triangle
+touched by red must have a blue edge, since otherwise its three
+vertices by themselves are safe in the output and forbidden in the
+input. This uses the final marks, even those supplied by unselected
+sites. Restriction to any copy of $F_*$ inside $D$ therefore forces
+all its edges to survive marked. The argument also applies directly
+to abstract partial signings.
+
+### Construction and accounting
+
+Start with the unedited linked family of §3. Let $B_*$ be the union
+of the endpoints of all link edges on the two arms. Explicitly
+$$B_*=A_1\cup B_1\cup\{q_0,q_1,s_u,s_x\},\qquad |B_*|=14.$$
+For every $i\in B_*$ glue a fresh copy of $F_*$ along the edge $zi$,
+identifying just the endpoints of one copy edge with $z,i$.
+Interiors are pairwise disjoint. Each new interior vertex gets one
+new private leaf adjacent only to it. Make no further changes.
+
+* An interior vertex sees old labels only among the endpoints of
+  its gluing edge. A clique of size four involving an interior would
+  therefore lie in one copy. Leaves are harmless. The only old edges
+  gaining witnesses are the gluing edges, already marked via link
+  neighbours. No root sees a new vertex, hence each root neighbourhood,
+  its induced link, the bare root contacts and the ambient pair prices
+  are unchanged. Equivalently the old rows still work and every old
+  obstruction to a cheaper row persists. All new labels lie in $D$.
+* Neither arm acquires a new link vertex. The witness $z$ is outside
+  both links. No interior sees two endpoints of a link edge, so
+  the **entire** witness table in §3 before erasure remains exact.
+  In particular the end edges as well as the even steps have sole
+  witness $z$.
+* Put $m=14(|V(F_*)|-2)$. The order becomes $2t+59+2m$ and the
+  exact cap is $C'=t+30+m$. Each interior-leaf pair contributes at
+  most one by its bare edge. Restriction to the old labels is safe
+  there because their marks did not change. Conversely append all
+  leaves to an old maximum selection. The same argument gives
+  $S(G[D])=C'-3$ using $E_1$ and the three automatic returns.
+  These leaves are part of the input construction. The proposed
+  erasure is allowed no extra labels to spend.
+
+### Exhaustion of the erasures and site choices
+
+Every $zi$ above stays marked by rigidity. For any link edge $ij$,
+the triangle $zij$ now has two blank edges. The third cannot be
+coloured either. Hence $ij$ survives and still has witness $z$
+inside the edited exterior itself. This proves the exclusion
+simultaneously for all deletions without enumerating their subsets.
+Even a sequence projecting at each stage composes to the same
+identity projection.
+
+For clarity, fix any one of the ten paths $i,q_0,s,q_1$ and a site
+$b$ returning $r$ along with $y,l,v$. The site paired with either
+endpoint must be unsafe, since the returned crossing $rc$ makes
+a triangle with that endpoint. Thus both endpoint spokes are bare.
+The retained end edges force $q_0,s$ both outside the row of $b$.
+But $\{b,q_0,s\}$ is then safe because $q_0s$ is marked, and returning
+$r$ makes a triangle. This rules out every such row even if the
+other site is joined to $b$ or supplies additional marks.
+
+This is a local counterexample to the sufficiency of a shared
+sole-witness transversal. It does not assert first-failure order,
+minimum marks, or failure of cap-only comparisons allowing different
+returns or discards. In particular, the obstruction uses an
+edge-Ramsey subgraph. Whether additional extremal hypotheses exclude
+this mechanism is left open.
+
+### Finite interface check
+
+Run `python -B locked.py` next to the §5 check. Output on Python 3.13.4 follows.
+
+~~~text
+21 locked spokes 14 paths 10 site patterns 810
+24 locked spokes 14 paths 10 site patterns 810
+32 locked spokes 14 paths 10 site patterns 810
+~~~
+
+[locked.py](locked.py) checks the full directed witness tables before
+gluing and the forced endpoint data. It traverses all $3^4$ possible
+absent, bare or marked spoke states per path, including unrealizable
+ones, testing the local contradiction. The Folkman input and the
+universal exclusion are paper arguments. The script does not construct
+a Folkman graph or require a solver. No Lean claim is made.
