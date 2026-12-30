@@ -2,7 +2,7 @@
 
 ## Follow-up for reviewers
 
-**Start with [arbitrary openings across a separator](ArbitraryOpenings.md).** The current direction is a symbolic separator and pivot-transfer argument with no limit on the number of demands. The note proves a weighted separator bound and an exact simultaneous loss test. The unrestricted comparison remains open.
+**Start with [coupled separator and pivot tests](CoupledSeparators.md).** These combine Hall shortages and deletion prices, using the [weighted separator theorem and simultaneous loss test](ArbitraryOpenings.md). They apply to any number of demands. Every minimum-marked first failure would be at least four-vertex-connected. The general dichotomy remains open.
 
 [The sixteen boundary](Sixteen.md) is retained for regression. The lower bound for four demands is $s+2r\ge16$. Equality has four cubic replacement patterns and restricted noncubic budgets. The unrestricted comparison remains open. These follow-ups are paper arguments with finite Python checks. They are separate from the original Lean theorem below.
 
