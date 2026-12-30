@@ -2,7 +2,7 @@
 
 Based on research/rr-joint-repair at 6c673c32fa0c636a110600bbd9a2e112e86d5bea.
 The refreshed source and prepublication check both gave that commit.
-The only imported module is Return from 78. The mathematical starting points are
+The upstream dependencies are Return from 78 and JointRepair. The mathematical starting points are
 [Guard §2](../../JointRepair/Guard.md), [paths.py](../../JointRepair/paths.py)
 and [GuardFamily §4](../../JointRepair/GuardFamily.md).
 
@@ -75,29 +75,92 @@ points. In the exceptional case assume the four-tip bound, independence of
 F, the bipartition T versus the remaining contacts, D = T ∪ R ∪ {p}
 with these parts disjoint, up bare, xp absent, and no J point seeing c.
 Then p cannot be incident, a T endpoint belongs to Q ∩ N(c), and the
-other belongs to R ∩ T_rc (A or B). The compiled endpoints lemma gives
+other belongs to R ∩ T_rc (contained in A or B). The compiled endpoints lemma gives
 either orientation. Reading an odd path backwards preserves even edge
 numbers. This application of the geometric hypotheses is on paper.
 
-## Paper-only transfer consequence and first remaining obstruction
+## Compiled two-site transfer
 
-Under the two-site safe-set transfer of Guard §2, a feasible row for even
-one arm would give order n−15+2 at cap C−3. At n = M(C)+1 and Δ₃ ≥ 13
-this exceeds M(C−3), so smaller-cap comparison would force paths on both
-arms. The transfer must recompute marks on the edited graph. In particular
-an old link pair wholly copied gains a site witness and forms a triangle
-if selected with that site. An incompletely copied pair needs support
-inside D, so pair supplies an isolated endpoint with a bare site spoke.
+[Transfer.lean](Transfer.lean) is in Erdos151.Closure127.Two. It imports
+Closure and [JointRepair](../../JointRepair/JointRepair.lean). The sites
+are the two Booleans, with no edge between them. The false site sees
+H = D ∩ N(v) ∩ N(w), the true site sees U. The rows may overlap. The
+graph is JointRepair.output on the induced domain D plus the two sites.
+Fits is an abbreviation for the existing Row on the real link.
 
-The first missing graph step is the transfer for that possibly adjacent
-row. [JointRepair.Legal.row](../../JointRepair/JointRepair.lean) requires
-independent rows, which cannot be inferred from Row. A transfer must
-separately prove clique exclusion and ambient-safe projection and restoration
-for the two nonadjacent sites. Even with this transfer the local hypotheses
-allow simultaneous paths, as illustrated by a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁
-in GuardFamily §4. Excluding those configurations at a least failure or
-changing the return rule remains open here. No mark decrease or cap theorem
-is asserted.
+**transfer** takes Frame, Fits, an ambient cap C and a duplicate-free
+enumeration of D. It gives an enumeration of the output of length |D| + 2,
+NoFour on that domain and cap C−3 for every duplicate-free list safe in
+the edited domain. Cap here counts arbitrary lists of the sum type, so
+no hypothesis about splitting a selection is required.
+
+### Hypotheses for one fixed arm
+
+Use Arm with the five returned vertices y,l,v,w,r and partner c.
+The first four are called paid. Frame requires all of the following.
+
+* The ambient graph is K₄-free, vw is an edge, and the five vertices
+  are distinct, outside D and together ambient-safe.
+* For each paid vertex every spoke into D is ambient-marked and its
+  neighbours in D are independent. In particular the latter test includes
+  edges which have no witness in D.
+* A triangle on two paid vertices and x in D involves w and has x in H.
+  A triangle on r, a paid vertex and x in D implies that x sees c.
+
+These are local graph tests. The last two crossing tests follow on paper
+when the only active paid crossing is vw and the only active crossing
+from r to the paid vertices is rc. The choice of c is a parameter.
+Neither bipartiteness nor a four-tip bound is required for transfer.
+
+### Why adjacent contacts work
+
+1. The map back fixes old vertices and sends the sites to w,r respectively.
+   Every edited edge maps to an ambient edge. Thus a four-clique would
+   give an ambient four-clique. For a selected old pair its edited witness
+   maps to an ambient witness, even when the witness is a new site.
+   The old selection is ambient-safe (project). Its safety intrinsic to D
+   is never assumed.
+2. The vw edge and clique exclusion make H independent. A selected false
+   site excludes H. A selected true site excludes every L-isolated point
+   of U. In each case any witness for the spoke would have to be an old
+   neighbour in the same row, impossible by independence or isolation.
+3. For a selected true site, noLink rules out a selected edge between
+   contacts of r. Two copied ends form a selected triangle. Otherwise
+   their edited witness cannot be the true site, and cannot be the false
+   site by independence of H. The remaining witness is inside D, hence
+   Row.pair gives an isolated selected endpoint, contradicting step 2.
+4. Restore y,l,v always and w,r exactly when their respective sites occur.
+   Forced isolation excludes bare spokes to r and its crossing tips.
+   The paid tests and exclusion of H handle the other mixed triangles.
+   Safety of the roots handles the all-root case. This proves restore.
+   For a selected list a, liftSelection proves that [y,l,v] followed by
+   a.map back is duplicate-free and ambient-safe. Its length is |a|+3.
+
+The compiled adjacentExample checks the case of no forced contacts.
+The full contact set satisfies Row and any link edge there makes an
+actual triangle with the true site. This explains why the older
+JointRepair.Legal.row interface cannot replace Fits in general.
+
+### Smaller-cap consequence and remaining obstruction
+
+**obstruction** uses the proven criterion and transfer. Given Cross, Four
+and independent F, a bound m on the order of any enumerated K₄-free
+induced domain at cap C−3 forces Short whenever m < |D|+2.
+**gap13** takes an arbitrary order function M, comparison at C−3 only,
+|D|+15 = M(C)+1 and Δ₃ ≥ 13. It derives the strict inequality and
+uses the edge rc to discharge independence via forcedIndependent.
+Indeed two adjacent forced points both see c by incidentPartner,
+giving a four-clique with r,c. The conclusion is the simple supported
+path of length 3, 5 or 7 for the chosen arm.
+
+Applying gap13 separately to (u,y) and (x,l) requires the stated Frame
+and shore data for each in the same graph. Deriving these inputs from
+minimum ambient rows and identifying the geometric endpoints remain
+paper applications here. The next structural obstruction is simultaneous
+paths, illustrated by a₁,q₀,sᵤ,q₁ and b₁,q₀,sₓ,q₁ in GuardFamily §4.
+The local tests alone do not resolve this case. Excluding it at a least
+failure or changing the return rule remains open. No strict mark
+decrease is needed for this smaller-cap argument.
 
 ## Replay
 
@@ -106,6 +169,8 @@ With Python 3, Git and Lean 4.33.1 (including leanchecker) on PATH, run
 copy of Return.lean. Otherwise the script tries Git then GitHub at
 c916d9f8913a85ffe64ab36710e451eb3e782f6a and checks the SHA-256 from
 [JointRepair/replay.sh](../../JointRepair/replay.sh) in all cases.
-Only Return.lean and Closure.lean are staged in a fresh temporary directory.
+The fresh staging directory contains only Return.lean, JointRepair.lean,
+Closure.lean and Transfer.lean plus their build products.
 [Replay.txt](Replay.txt) records the compiler, principal axiom reports and
-fresh kernel check. Both modules compile with warnings treated as errors.
+fresh kernel checks on Closure and Transfer. All four modules compile
+with warnings treated as errors.

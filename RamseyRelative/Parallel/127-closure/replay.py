@@ -29,7 +29,10 @@ with TemporaryDirectory() as tmp:
     if sha256(data).hexdigest() != digest:
         sys.exit("Return.lean SHA-256 mismatch")
     (stage / "Return.lean").write_bytes(data)
-    (stage / "Closure.lean").write_bytes((here / "Closure.lean").read_bytes())
+    upstream = here.parents[1] / "JointRepair" / "JointRepair.lean"
+    (stage / upstream.name).write_bytes(upstream.read_bytes())
+    for name in ("Closure.lean", "Transfer.lean"):
+        (stage / name).write_bytes((here / name).read_bytes())
 
     def check(*args):
         print("$", *args, flush=True)
@@ -43,7 +46,8 @@ with TemporaryDirectory() as tmp:
     print("Return.lean SHA-256 verified", digest)
     if b"version 4.33.1," not in check("lean", "--version"):
         sys.exit("Expected Lean 4.33.1")
-    for mod in ("Return", "Closure"):
+    for mod in ("Return", "JointRepair", "Closure", "Transfer"):
         check("lean", "-DwarningAsError=true", "-o", mod + ".olean", mod + ".lean")
     check("leanchecker", "-v", "--fresh", "Closure")
+    check("leanchecker", "-v", "--fresh", "Transfer")
     print("PASS")

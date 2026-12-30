@@ -4,6 +4,12 @@ Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7a
 $ lean -DwarningAsError=true -o Return.olean Return.lean
 'Erdos151.Return78.returns_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos151.Return78.returns_iff_pairTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o JointRepair.olean JointRepair.lean
+'Erdos151.JointRepair.no_site_triangle' does not depend on any axioms
+'Erdos151.JointRepair.no_four' does not depend on any axioms
+'Erdos151.JointRepair.project' does not depend on any axioms
+'Erdos151.JointRepair.restore' does not depend on any axioms
+'Erdos151.JointRepair.cap' depends on axioms: [propext, Quot.sound]
 $ lean -DwarningAsError=true -o Closure.olean Closure.lean
 'Erdos151.Closure127.forcedClosure' does not depend on any axioms
 'Erdos151.Closure127.build' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,6 +23,24 @@ $ lean -DwarningAsError=true -o Closure.olean Closure.lean
 'Erdos151.Closure127.incidentPartner' does not depend on any axioms
 'Erdos151.Closure127.Examples.positive' depends on axioms: [propext]
 'Erdos151.Closure127.Examples.obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -o Transfer.olean Transfer.lean
+'Erdos151.Closure127.Two.hom' does not depend on any axioms
+'Erdos151.Closure127.Two.free' does not depend on any axioms
+'Erdos151.Closure127.Two.project' does not depend on any axioms
+'Erdos151.Closure127.Two.independentH' does not depend on any axioms
+'Erdos151.Closure127.Two.avoidH' does not depend on any axioms
+'Erdos151.Closure127.Two.avoidIso' does not depend on any axioms
+'Erdos151.Closure127.Two.noLink' does not depend on any axioms
+'Erdos151.Closure127.Two.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Two.liftSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Two.enumerate' depends on axioms: [propext, Quot.sound]
+'Erdos151.Closure127.Two.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Two.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos151.Closure127.Two.forcedIndependent' does not depend on any axioms
+'Erdos151.Closure127.Two.adjacentExample' does not depend on any axioms
+'Erdos151.Closure127.Two.gap13' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker -v --fresh Closure
 replaying Closure with --fresh
+$ leanchecker -v --fresh Transfer
+replaying Transfer with --fresh
 PASS
