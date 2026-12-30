@@ -1,5 +1,7 @@
 # 123 · Selecting links and charging the surviving supports
 
+[The double crossing](Double.md) forces a private bare tip on each arm when the nine lies outside the double. It gives the simultaneous contact restrictions on those tips and a fifteen-site certificate for the marked cases.
+
 The [supplement on one nine and two tens](NineTenTen.md) couples the four unions, gives supported-walk and witness-matching obstructions, and tests strict mark descent with up to two extra exterior roots.
 
 **Paper result.** There is a uniform alternative to finding a mixed triple. In the spanning zero-double setting below, if any nine occurs in the component, **every** supported link has three disjoint expensive edges. At least
