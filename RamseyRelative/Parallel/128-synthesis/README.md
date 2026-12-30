@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [fixed-cap refinement and alternative pivots](DepthRefinement.md).** One state across all full-cap openings must resist strict improvements and upward ties. Section 5 treats zero labels and the compulsory tests at every further pivot after a first tie. See [finite checks](depth_refinement.py).
+**Start with [pooled returns at the full refinement price](PooledReturns.md).** A common pool can pay for missing colours even when every pair in the pool resists repair and every permanent grouping fails. Section 2 gives a constructive search bound and the stronger simultaneous obstruction required of a global zero-label state. See [finite checks](pooled_returns.py).
+
+[Fixed-cap refinement and alternative pivots](DepthRefinement.md) treats the earlier grouped mechanism. One state across all full-cap openings must resist strict improvements and upward ties. Section 5 treats zero labels and the compulsory tests at every further pivot after a first tie. See [finite checks](depth_refinement.py).
 
 [Marginal prices, recolouring and reinsertion](MarginalPrices.md) treats changes of output cap. The new upper bounds compare every withdrawal length, restrict the location of a curve minimum and separate individual reassignment from whole-class moves at the actual price. See [finite checks](marginal_prices.py).
 
