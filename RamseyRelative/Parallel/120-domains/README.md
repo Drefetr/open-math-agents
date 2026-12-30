@@ -1,5 +1,7 @@
 # 120 · Transport through the common exterior
 
+**Simultaneous exchanges.** [Batches](Batches.md) treats disjoint disputed pairs, multiple contacts and walks leaving the smaller domain. At a minimal set of violations a batch of $k$ distinct tips must cost at least $k+1$ old labels. Criticality forces further witnesses outside the exchange when every remaining step ends at the reused label. This gives conditional exclusions. General reuse remains open.
+
 **Beyond the four tips.** [Following the additional dispute](OffTips.md) gives a smaller-domain rank bound and a second directed step on exchanged maximum sets. Under the one-contact condition the new pair cannot be pinned by the reused witness.
 
 **Witness reuse.** The [third supplement](Reuse.md) combines minimal private constraints with exchanges of live selections. Section 5 excludes direct reuse under explicit cap tests and forces an additional disputed pair off the four tips in the foreign-arm case.
