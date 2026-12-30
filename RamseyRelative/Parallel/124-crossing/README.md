@@ -1,6 +1,6 @@
 # 124 · Cutting the paid exterior
 
-These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. At the new boundary §7 strengthens the necessary odd-cycle test and rules out the particular guard of §6 by counting the right contacts. Section 8 gives a replacement using the family of possible right projections. Section 9 constructs such transversals by a two-literal clause test, excluding a pattern with supported odd cycles on both sides. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
+These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. At the new boundary §7 strengthens the necessary odd-cycle test and rules out the particular guard of §6 by counting the right contacts. Section 8 gives a replacement using the family of possible right projections. Section 9 constructs such transversals by a two-literal clause test. Section 10 reduces contradictions caused by the returning top to single vertices and pairs, then changes the auxiliary host to avoid conflicting pairs. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
 
 Use the [joint repair base](https://github.com/Drefetr/open-math-agents/tree/6c673c32fa0c636a110600bbd9a2e112e86d5bea/RamseyRelative/JointRepair). Work at a least failing cap $C$, order $M(C)+1$, minimizing marks globally there. Graphs are finite, simple and $K_4$-free. An edge in a triangle is marked. Safety forbids triangles and unmarked (bare) edges. All ranks $\rho$ and tops use **ambient** safety. On restriction, intrinsic safety implies ambient safety, since surviving marks have surviving witnesses. We use smaller-cap induction only for order. Write $M(i)=R(3,i+1)-1$, $M(0)=0$, $\Delta_j(C)=M(C)-M(C-j)$.
 
@@ -289,6 +289,83 @@ For instance suppose all crossing edges end on the right in $A\cup Q$, all their
 ### Scope of the construction
 
 The supported-link obstruction alone does not imply feasibility of this particular test. If all right neighbours are eligible candidates and $F$ is the full link, a solution would furnish a forbidden shore cover already ruled out in §7: on the right restrict the independent vertex cover $K$ to each supported component (isolates can all be forbidden), and on the left take $F_L$. Every crossing edge is covered by the definition of $Y$. Thus the eligibility restrictions, or a different transversal argument, are essential here. Failure of (13) does not decide the existence of an arbitrary transversal in (12). A general contradiction at equality remains open.
+
+## 10. Which implication cycles can a returning top avoid?
+
+Continue at equality with the split of §8 and the choices $z,E,F$ of §9. We give a test stronger than checking all maximal independent traces in §9. The only extra objects needed on the right are individual neighbours and pairs of neighbours. In particular when the fixed clauses are satisfiable and there are no singleton conflicts, a lone residual contradictory pair with no common neighbour in the right working host cannot sustain equality.
+
+### The fixed clauses and the demands of a top
+
+Write $C_y=N_L\cap N(y)$ for $y\in N_R$. Retain the following fixed 2-CNF formula $\Phi$ from §9.
+
+* Choose the left forbidden shores with one orientation variable per nontrivial bipartite component of $J_L(z)$, forbidding isolates and no vertices of nonbipartite components. Keep the clauses $(x\in F_L)\lor k_y$ for $y\in E$, $x\in C_y$.
+* Keep all requirements on $K$ from the bare contacts, $X_R$ and the edge cover of $F$. Use variables $d_x$ on $N_L$ and impose independence of the selected $d$ and $k$ vertices together with $P^-$, including the exclusions by $P^-$. Here $P^-$ itself is independent.
+* Omit the right orientation variables and all their clauses. To activate $y\in N_R$ impose the units $U_y=\{d_x:x\in C_y\}$.
+
+For a set $I\subseteq N_R$ write $\Phi[I]$ for the result of activating its vertices. For **every** weighted right top $V$ admitting $z$ we must have
+$$
+             \Phi[V\cap N_R]\ \text{unsatisfiable}. \tag{14}
+$$
+Indeed the activated units give $D_z(V)$, and the left shore and $K$ in a solution prove transversality exactly as in (13). The independent union then contradicts (12). In particular the left orientation as well as the guard may depend on the right top.
+
+If $\Phi$ itself is inconsistent, varying just the right demands cannot help this test. Suppose henceforth that $\Phi$ is satisfiable. In its implication graph a clause $a\lor b$ gives $\neg a\to b,\neg b\to a$ and units use repeated literals. Mark a vertex $y$ bad if $\Phi[\{y\}]$ fails. Among the remaining vertices mark a pair $y,y'$ bad if $\Phi[\{y,y'\}]$ fails. Then
+$$
+ \Phi[I]\text{ fails}\quad\Longleftrightarrow\quad
+ I\text{ contains a bad vertex or a bad pair}. \tag{15}
+$$
+To see this, close all imposed units under implications of the fixed graph. If the closure contains opposite literals, paths from two units suffice, allowing the same unit twice. Equivalently some imposed unit reaches the negation of another by reversing and complementing a path. Conversely a consistent closure extends to a model: start with a model of $\Phi$, set the closure true and its complements false, and leave the rest unchanged. A clause spoiled by changing one literal to false would have its other literal forced true. Thus every contradiction uses units from at most two activated vertices. This proves (15) including arbitrary chains through the left orientations. It is a statement about the sources of contradictions, not a bound on path length.
+
+### Forcing a top to avoid all bad pairs at once
+
+Choose forbidden right shores $F_R$ by §7, including the isolated vertices of $J_{R'}(z)$. Put $W'=N_R\setminus F_R$. A returning trace there is independent in the original link, so discard bad pairs which are edges. Let $\mathcal B$ be the remaining bad pairs inside $W'$. Let $H'$ denote the original right working host on $R'$ with the extra $H$ site, before the erasures of §7. In particular two members of $H$ have a common neighbour in $H'$.
+
+**Pair exclusion theorem.** The following three conditions together give the order contradiction.
+
+1. $W'$ contains no bad vertex.
+2. No pair in $\mathcal B$ has a common neighbour in $H'$.
+3. Adding $\mathcal B$ to $G[N_R]$ leaves it triangle-free.
+
+Thus the test also treats the case of no remaining bad pairs, without enumerating maximal independent sets. With a single remaining pair condition 2 already implies condition 3.
+
+**Proof.** Perform the right construction of §7 with forbidden set $F_R$ and opposite shores $O$. After erasing unsupported link edges incident to $F_R$, add every edge in $\mathcal B$ to the old host. Then attach the new site with row $N_R\setminus O$. Only this auxiliary graph changes.
+
+No triangle on old vertices was created. A triangle using just one added edge would violate condition 2, and one using two or more would lie in $N_R$, violating condition 3. The site row is still triangle-free by condition 3, so the result is $K_4$-free. Each added edge either stays bare or makes a triangle with the site. This includes the case where an endpoint lies on an omitted shore.
+
+The order is $M(j)+1$, so smaller-cap comparison forces a selection above budget. Its old projection is ambient-safe. Indeed all original triangles survived, any originally present edge promoted by the site was marked via $z$ in the ambient graph, and the edges of $\mathcal B$ were originally absent. The $H$ spokes are still bare. Consequently the selection uses the site and its projection gives a weighted right top $V$.
+
+For clarity, the top still admits $z$. No added edge meets $F_R$, so the forbidden spokes are bare as before. Every ambient bare contact of $z$ is an isolated vertex of the supported link, hence forbidden. An original link edge avoiding $F_R$ either has both ends copied or touches $O$ and stays intrinsically bare by the no-new-old-triangle check. Thus it cannot be selected. Finally *no pair in $\mathcal B$ is selected*, by bareness or the triangle with the selected site. We have obtained a trace in $W'$ avoiding all the obstructions in (15), contradicting (14).
+
+The same proof allows adding **any subfamily** passing conditions 2–3. If condition 1 holds, at equality each such choice forces a returning top containing a bad pair outside the subfamily and none inside. For example, if all but one pair can be added, that last pair must actually occur together in a returning top. Just finding a contradictory path for two hypothetical neighbours does not establish this.
+
+**Allowing some common neighbours.** Condition 2 may be weakened. Keep condition 3. For any added pair $ab$ with common neighbours in $H'$, require **both ends in the copied row** $N_R\setminus O$. Require also that its common neighbours are vertices of $R'$ with both incident edges ambient-marked, and form an independent set in $H'$. These neighbours are outside $N_R$ by condition 3. The only new triangles before attaching the site are $abw$ at those neighbours, so they promote no ambient bare edge and no edge internal to the original link. A four-clique there would either contain three link vertices or two adjacent common neighbours of one added pair. Neither is possible. The added pair itself is now marked even before the site is installed, which is why both ends must be copied: they cannot occur together with the selected site. The rest of the proof is unchanged.
+
+### A contradictory cycle through the guard variables
+
+Here is a pattern where even the maximal-independent-set relaxation of §9 has an infeasible trace. Suppose the entire left link is the supported path $x_1,s,t,x_2$ and the entire right link the supported seven-cycle in order
+$$
+       y_1,\ k_2,\ k_1,\ y_2,\ a,\ c,\ e,\ y_1 .
+$$
+The crossing edges are exactly $x_i y_i,x_i k_i$ for $i=1,2$. Assume $y_1,y_2\in A$, $k_1,k_2,c\in X_R$, $a,e\in B$, and $x_1,x_2,k_1,k_2,c$ all miss $P^-$. Assume $y_1,y_2$ have no common neighbour in $R'$ (neither sees the $H$ site). These are conditional incidences only. In particular a common neighbour outside the right working host, such as $z$, does not invalidate this assumption.
+
+Take $E=N_R\setminus(A\cup Q)$ and $F=G[E]$. Its edges are $k_1k_2,ac,ce$. We must select $c$ and exactly one of $k_1,k_2$ in the guard. The path endpoints are on opposite shores, so either choice works in $\Phi$ by forbidding the endpoint corresponding to the unselected $k_i$. Neither right shore pruning nor the left orientation alone covers the crossing edges.
+
+Activating either $y_i$ or $k_i$ demands $d_{x_i}$, forbidding guard member $k_i$. Activating both groups creates the contradiction: $d_{x_1}$ forces $\neg k_1$, hence $k_2$, hence $\neg d_{x_2}$, writing vertex names also for guard literals. Conversely if at most one group is active choose the other guard member with $c$. Thus no singleton is bad. Of the four bad pairs across the two groups three are already edges, leaving precisely $y_1y_2$. This nonedge extends to a maximal independent set of the right link, so testing every such set would fail. Adding it passes the theorem. It closes no triangle in the seven-cycle and the common-neighbour condition holds by hypothesis. The resulting top avoids the contradictory pair. This excludes the pattern without assuming the two left demands are themselves adjacent.
+
+### Varying both tops
+
+Even when $\Phi$ fails because the left orientation is too restrictive, a smaller fixed formula can work. Drop the left orientation variables and their crossing clauses too, keeping the guard, cover, and independence requirements. Call the result $\Psi$. In addition to the right units $U_y$, give each left vertex $x\in N_L$ the units
+$$
+                  U_x=\{k_y:y\in E\cap N(x)\}.
+$$
+Activate only the vertices in the two actual traces $T\cap N_L,V\cap N_R$, where the left and right tops separately admit $z$. Any solution again contradicts equality: a member of $\mathcal T$ missing the guard admits $z$ and has no crossing triangle through $z$ with this particular $T$. The units from $V$ still guarantee (12)'s independence condition. The two tops need not combine with one another.
+
+When $\Psi$ is satisfiable, (15) applies to the combined list of units. Choose forbidden shores on both sides, including all isolates. Delete forbidden vertices from consideration. Suppose there are no remaining bad singletons or bad pairs with one vertex on each side. On each side discard adjacent bad pairs and apply conditions 2–3 to its remaining pairs in its own host, using $G[L]$ on the left. If both tests pass, equality is impossible. Indeed the auxiliary constructions independently produce two tops avoiding all same-side contradictions. Since no mixed conflict remains, their combined units extend to a solution of $\Psi$.
+
+The mixed condition matters. If $xy$ crosses with $y\in E$, activating $x$ forces $k_y$ and activating $y$ forces $d_x$, which cannot coexist. Even for nonadjacent $x,y$ a longer implication path can make the pair bad. No edges between the two auxiliary hosts have been added.
+
+### Remaining obstruction
+
+For each admissible choice of $E,F$ with satisfiable fixed formula, every right shore choice must leave a bad singleton, a residual bad pair with a common neighbour in the working host, or a triangle after the simultaneous additions. When every residual pair has no common neighbour, such a triangle needs at least two added edges. The theorem does not eliminate fixed contradictory cycles or guarantee a choice avoiding these residual obstructions. General equality remains open.
 
 ## Dependencies and verification
 
