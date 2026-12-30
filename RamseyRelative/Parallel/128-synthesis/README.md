@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [inductive returns on mandatory pairs and triangles](InductiveReturns.md).** An edge signing permits smaller-cap comparison on unrestricted returns. Two-shore obstructions require distinct exterior tips. See [finite checks](inductive_returns.py).
+**Start with [moving exterior tips into the return pool](TipRelease.md).** A single isolation test prices every release, including newly available vertices. The last retained vertex imposes a robust link condition. See [finite checks](tip_release.py).
+
+[Inductive returns on mandatory pairs and triangles](InductiveReturns.md) supplies the signing method. An edge signing permits smaller-cap comparison on unrestricted returns. Two-shore obstructions require distinct exterior tips. See [finite checks](inductive_returns.py).
 
 [Reorientation and live alternatives](SignedReturns.md) treats the paired restriction. One matching gives the best genuine path packing over all flips. The residual price forces distinct tips on inconsistent cycles of available alternatives. See [finite checks](signed_returns.py).
 
