@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reorientation and live alternatives](SignedReturns.md).** One matching gives the best genuine path packing over all flips. The residual price forces distinct tips on inconsistent cycles of available alternatives. See [finite checks](signed_returns.py).
+**Start with [inductive returns on mandatory pairs and triangles](InductiveReturns.md).** An edge signing permits smaller-cap comparison on unrestricted returns. Two-shore obstructions require distinct exterior tips. See [finite checks](inductive_returns.py).
+
+[Reorientation and live alternatives](SignedReturns.md) treats the paired restriction. One matching gives the best genuine path packing over all flips. The residual price forces distinct tips on inconsistent cycles of available alternatives. See [finite checks](signed_returns.py).
 
 [Directed paths at arbitrary permanent width](DirectedReturns.md) gives the pinning formula. The implication subsystem has an exact path packing. Minimizing over endpoint choices extends it to the full return formula. See [finite checks](directed_returns.py).
 
