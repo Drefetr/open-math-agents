@@ -1,6 +1,6 @@
 # 114 · Returning both families on one selection
 
-**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure.
+**Paper result.** In the exceptional five-tip configuration with $J=\varnothing$, a minimum-marked failure forces simultaneous transversal inequalities on the **same** exterior maximum for every legal guard. With $k$ private tips of either or both types, fewer than $k$ deletions cannot clear their combined conflicts. The hub may be counted as one more label. In particular two tips can pay for a shared obstruction by discarding one old point and returning five. This works even if neither of their usual four-label covers nor the hub cover is possible. Section 5 separates the tests locally. [Sections 6–8](#6-both-paths-survive-every-independent-row-guard-on-the-unedited-exterior) give a family defeating every guard on the unedited exterior with both paths present, and a repair by link erasure. [Sections 9–11](#9-both-paths-and-all-guards-after-arbitrary-sequences-of-link-erasures) give examples surviving arbitrary sequences of erasures and a separate global repair.
 
 ## 1. Inputs and forced tips
 
@@ -151,7 +151,7 @@ $$
 $$
 Indeed $e$ sees $d,A_2$ there, and $z$ sees $A_2,q_0,q_1$. Erase the first shore. The remaining spokes to $e,z$ are bare. Now $Z=\{c,d\}$ is covered by $c$ at 6 and $d$ at both 0 and 3. This gives a same-order strict mark decrease at cap $C$ for the entire family, despite the failure of **every** independent-row extension before erasure.
 
-The first open issue is whether both alternating paths can coexist at minimum marks with the simultaneous inequalities for all guards **after** such exterior changes. The examples settle the question on the unedited domain only. Paths and witnesses in §§6–7 are all in the original $D$. They are not asserted to survive the repair.
+The question beyond this family is whether both alternating paths can coexist at minimum marks with the simultaneous inequalities for all guards **after** such exterior changes. The examples settle the question on the unedited domain only. Paths and witnesses in §§6–7 are all in the original $D$. They are not asserted to survive the repair.
 
 ### Reproduction
 
@@ -167,3 +167,72 @@ multiplicity pairs 16 traces 432
 ~~~
 
 For each parameter the exact solver checks the input, base and edited caps for the one-tip case. For each multiplicity pair the script checks every one of the $3^3$ omitted-part choices, the disjoint record supplies, the masks excluding further placements on the fixed list, the link erasure and final mark recount. The all-guard quantifier is proved by the reduction to these omissions in §7. No Ramsey endpoint or new compiled Lean result is used.
+
+## 9. Both paths and all guards after arbitrary sequences of link erasures
+
+**Answer under the local hypotheses.** Yes, including $J=\varnothing$ and $|Y|=|L|=1$. For each pair of sizes in §§6–7 and any integer $h\ge0$, there is a host admitting sequences of $h$ nonempty link erasures on its exterior. After **every** sequence, including a maximal one, the following hold.
+
+* Both paths survive with the same middle-edge witness and indeed all six original supports.
+* Every legal independent-row extension of the prescribed masks, including the Bare enlargements, gives safe size exactly one above the input cap. The list $\{0,6,12,14\}$ still suffices.
+* One exterior maximum avoiding all four rows satisfies every simultaneous inequality by disjoint records, including the cheaper $L$ test and the hub. It may be chosen after seeing the rows.
+
+The construction below is explicit. Section 10 gives a separate strengthening for general edge deletions, using one classical existence theorem. Neither construction is a minimum-marked failure. Section 11 gives a strict repair that works for both.
+
+### Attachments and their cost
+
+Use the host of §6 and call its exterior $D_0$, its cap $C_0=m+34$. Partition $D_0$ by identical open neighbourhoods in the whole host. Each class is independent, and two classes are completely joined or anticomplete. For each pair of joined classes whose edges are marked **in $D_0$**, attach one copy of the following graph along that pair. Replace the ends of its distinguished edge by the two classes, retaining their old join. All other vertices are fresh, with no other contacts at this step. The same construction works using singleton classes.
+
+Take the icosahedron graph. Use a north pole adjacent to the upper pentagon, a south pole adjacent to the lower pentagon, and edges from lower point $i$ to upper points $i,i+1$ modulo five. Distinguish the edge from the north pole to upper point zero. Every neighbourhood is a five-cycle, by inspection of the two poles and the two rings, so there is no four-clique. In a copy with duplicated ends every edge still belongs to an ordinary copy, by choosing representatives including its endpoints.
+
+Also add $h$ fresh vertices, each joined to just the ends of one of the two middle edges $q_0s_u,q_0c$ of §6. The assignment between those edges is arbitrary. Let $U$ consist of all fresh vertices so far, including these $h$ additional tips, and put $k=|U|$. For each $i\in U$ add one more vertex $b_i$ with neighbourhood exactly
+$$
+ \{i,x,l,r,a_0\},
+$$
+where $r$ is the auxiliary of GuardFamily and $a_0$ is a fixed point of the residual $A_0$. Denote the new $B$ points by $B^+=\{b_i:i\in U\}$. The new exterior is $D=D_0\cup U\cup B^+$.
+
+**Verification.** Neither $r$ nor $a_0$ is incident with an edge marked in $D_0$. For $r$ its exterior neighbours are $p,B_0,Q$, independent by construction. For $a_0$ they are $B,H_0$, again independent. Neither is an end of the two middle edges. Hence neither sees $U$. In the displayed neighbourhood of $b_i$ the only edge is $xl$. In particular $ib_i$ is bare. A clique containing a fresh point of $U$ and avoiding $B^+$ is confined to its attachment (or its single added triangle). The enlarged host is $K_4$-free. The only old edges receiving new witnesses are already marked, including $xl$ via the hub. In the exterior every old bare edge stays bare.
+
+The three rows stay minimum. The only new root spokes go from $x,l$ to $B^+$ and are marked via $xl$. The fixed covers at $x,l$ already contain $l,x$ respectively. No own-pair tips are added, and a cheaper cover would restrict to a cheaper old one. Thus the same prices, $J$, tip sets and bare spoke apply. The actual $A$ is unchanged and the actual second arm is $B\cup B^+$. For the common-neighbour check against $B^+$ use $r$ for $p$ and $a_0$ for every point of $H_0$. These edges are bare in the exterior, so this check persists under link erasures.
+
+A safe set projects to a safe set in the old host because its old marks are unchanged. It uses at most one point of each $\{i,b_i\}$. Hence the cap is at most $C_0+k$ at order $2m+63+2k$. Equality will follow from the selections below. This cost calculation needs no estimate on the safe size of the attachments.
+
+### Why no sequence reaches the old marked edges
+
+Consider the first erasure deleting any edge of an attached icosahedron, counting the distinguished old edges too. At the centre of that erasure the other endpoint lies in a five-cycle of the current link, from a representative copy containing the edge. That entire cycle is still present by the first-deletion choice. Its component is nonbipartite, a contradiction. Every marked edge of $D_0$ is covered, and bare edges cannot be deleted by the rule.
+
+In fact the only possible steps are at the additional $h$ tips. As long as both spokes of such a tip remain, its link contains just their opposite edge and the isolated $b_i$. At either old endpoint the tip belongs to the component of the other old endpoint, already nonbipartite. After removing either spoke the other becomes bare. Thus each of the $h$ tips can be left intact or lose either one spoke, independently. There are precisely $3^h$ reachable edge sets, and maximal sequences have length $h$. In particular this is not just an example with no legal first step.
+
+Now choose the four rows as in §7 after any sequence and any legal installation. The blocks, all their inhibiting contacts with $A,Q$, and all supports inside $D_0$ are unchanged. Each of the four sites is adjacent to a prescribed $B$ site, so cannot see $B^+$. Omit the parts touched by site 0 as before. Enlarge the old selection $E$ by **all** of $B^+$. None of $r,a_0,U$ is selected, hence these extra points are isolated in the selection. It is intrinsically safe in the current exterior, has size $C_0+k-3$, and still accepts $y,l,v$ in the original enlarged host (the new $l$ spokes are marked via $x$). This proves the asserted input cap and exterior maximum. The same disjoint records work because their old spokes and pair witnesses persist. The four sites add one too many, and the profile upper bound still applies by safe-set lifting through the erasures. All output marks are marks of the current exterior, with at least $yv$ lost.
+
+## 10. An obstruction for all deletions admitting identity lifts
+
+Here the preservation condition on a spanning subgraph $D'$ requires that every intrinsically safe set **after** deletion must be intrinsically safe **before**, with exactly the same labels. This allows more than the link procedure.
+
+**Characterization.** Such a deletion cannot erase a bare edge, by testing the pair. Every triangle it breaks must contain a surviving edge now bare, by testing the triple. These conditions suffice since they address all original forbidden pairs and triples. Equivalently sign the deleted edges positive and the surviving formerly marked edges now bare negative. Every touched triangle contains both signs (a negative edge has lost every witness). Conversely such a partial signing on marked edges permits deleting its positives. This is the local form of [111 Returns §4](../111-synthesis/Returns.md).
+
+For a second construction replace the icosahedron by an edge-minimal $K_4$-free graph $F$ in which every two-colouring of the edges has a monochromatic triangle. Such graphs exist by the edge Folkman theorem, for example see [Dudek and Rödl, *On the Folkman Number f(2, 3, 4)*, Introduction](https://rucinski.home.amu.edu.pl/tra/zima11/DR.pdf). Minimize by deleting edges and discard isolated vertices. Every edge is in a triangle, since otherwise any good colouring without it would extend. Distinguish any edge.
+
+No nonempty partial signing can touch $F$. Otherwise colour the proper subgraph of unsigned edges with no monochromatic triangle by minimality. Together with the signs this colours all edges, with every touched triangle already split, impossible. A signing in the larger graph restricts to a signing on each representative copy. Thus no deletion satisfying the characterization can remove a copy edge, even if many edges are removed together. This holds throughout a sequence by composition. Old bare edges are protected by the pair test. The only possible removals are again one spoke per additional tip at most, since deleting both would leave its original triangle with just the still marked old edge. Section 9 now applies, including the exact set of reachable states.
+
+For these hosts one can even require only that sets safe after the edit lift unchanged to **ambient** safety on the input. Indeed every edge of $D_0$ marked in the host is already marked in $D_0$. The checker verifies this at $m=21$ with all private tips active, which suffices because switching off tips does not change $D_0$ or add witnesses, and increasing $m$ only duplicates existing classes. Every new exterior triangle witness needed for a new mark is inside $D$ as well. Thus ambient and intrinsic forbidden pairs on the input exterior coincide. This strengthening concerns identity lifts, and does not restrict arbitrary changes of labels during restoration.
+
+## 11. Why these examples do not settle minimum marks
+
+There is a direct same-order repair for both constructions. Detach the $k$ pairs $ib_i$ by keeping just their matching on the added vertices and deleting their contacts to the old graph. The old host and the matching now form a disjoint union with cap $C_0+k$. The old marks are unchanged and every $xb_i$ mark is lost. This is a strict decrease. It uses a global cap calculation and need not preserve individual safe selections on the old exterior.
+
+More generally if deleting $2k$ vertices leaves intrinsic cap at most $C-k$ and any incident mark was lost, replacing them by an isolated matching gives the same contradiction. At a least failure the order bound by itself rules out that cheap remainder for $1\le k\le C$ since adjoining $k$ isolated edges to a triangle-free extremal graph gives $M(C)\ge M(C-k)+2k$, so the remainder has order greater than $M(C-k)$. This uses only smaller-cap induction.
+
+The remaining issue is a genuinely minimum-marked failure. Even the stronger identity-lift deletion test on $D$ cannot alone enforce the missing unit from these local hypotheses. The examples exploit vertices that can be detached in pairs at exact cost. They give no evidence that the same obstruction survives the smaller-cap order bounds on every remainder.
+
+### Reproduction of the explicit construction
+
+Run `python -B protected.py` here after the earlier controls. Output with Python 3.13.4 follows.
+
+~~~text
+tips 1 1 copies 42 pairs 422 order 949 cap 477 guarded 478
+states 9 traces 243 ambient marks 3561 after detaching 791
+tips 4 4 copies 42 pairs 422 order 949 cap 477 guarded 478
+states 9 traces 243 ambient marks 3567 after detaching 797
+~~~
+
+The checker uses $m=21$ and one additional tip on each middle edge. For each of the nine states it two-colours every nontrivial link component, checking both possible shores of every bipartite component against the claimed transitions. It checks all 27 omissions in each state and recounts marks before and after detachment. The cap lines use the exact transfer proof above and the §6 base cap. The all-guard assertion follows from §7. Section 10 is a paper argument only. No numerical Ramsey exclusion or Lean compilation is claimed.
