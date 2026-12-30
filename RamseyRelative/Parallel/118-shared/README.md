@@ -1,6 +1,8 @@
 # 118 · Shared tips and surviving witnesses
 
-**Paper result.** In the exceptional mixed case, every cut described below on **each** arm has a nonempty set of surviving supported edges, even after repeated witness deletions from either end. Each surviving edge requires an odd cycle or a second surviving edge joined to it by an odd path in the appropriate link at **each** endpoint. In particular, if the relevant links are bipartite, the surviving edges contain an even cycle. A cut passing the deletion test gives a two-vertex return. The test strictly strengthens the two ordinary path requirements on local hosts for all three positive overlap sizes. I do not exclude any entire size.
+**Three shared tips are excluded.** The [singleton return](#singleton-return-on-the-common-exterior) replaces one exterior label by three sites and yields a net two-vertex gain at cap $C-3$. It works even when both arms resist support pruning on the same graph.
+
+**Additional paper result.** In the exceptional mixed case, every cut described below on **each** arm has a nonempty set of surviving supported edges, even after repeated witness deletions from either end. Each surviving edge requires an odd cycle or a second surviving edge joined to it by an odd path in the appropriate link at **each** endpoint. In particular, if the relevant links are bipartite, the surviving edges contain an even cycle. A cut passing the deletion test gives a two-vertex return. The test strictly strengthens the two ordinary path requirements on local hosts for all three positive overlap sizes.
 
 ## Domain and first test
 
@@ -13,6 +15,52 @@ $$
 Use the original link $L$ at $r$ on $D$. Its edges run between $O$ and $T$ by the ten row and clique exclusion. The extra contact $p$ at $u$ is isolated. The two nines give independent marked contact sets on $D$ for each paid root. Thus $H$ misses $y,l$ and $F\subseteq Q$. The only possible crossing tips in $D$ on root edges are for $ux,uy,xl,vw$. In particular a chord can have only tip $a$ by reciprocal membership and the exact intersections. These restrictions precede all tests below.
 
 By [Guard §2](../../JointRepair/Guard.md) a simple path from $Z$ to $F$ of length 3, 5 or 7 with every even edge supported in $G[D]$ is necessary on both arms. Shorten at the first tip seeing $c$. No earlier tip need be outside $J$. Four shared tips are impossible. For three the **same** singleton $q$ must see **both** $y,l$, hence precisely $x,u,y,l$ among the roots. Seeing $v$ or $w$ would violate a paid row. The chords $xv,uw,yl$ are all absent in this case by the tips $p$ (for $uw$), $q$ (for $yl$) and any shared tip (for $xv,uw$). For two and one, mark each point of $Q$ by the subset of $\{y,l\}$ it sees. The union must be full, with either a double or two separate providers. All three sizes pass the path test locally as checked below.
+
+## Singleton return on the common exterior
+
+**Theorem (continuation).** Under the domain hypotheses above,
+$
+ |Q\cap(N(y)\cup N(l))|\ge 2.
+$
+In particular $|J|=3$ is impossible. For two shared tips, both unshared tips must see a crossing partner. For one shared tip, at most one unshared tip can miss both partners. Guard §2 still requires each partner to occur. The conclusion holds for every admissible row choice.
+
+**Proof.** Write $O_r=N(r)\cap R$ for $r=u,x$. Suppose at most one point of $Q$ sees either partner. Delete that point from $D$ if it exists and call the remaining domain $D^-$. At three shared tips this deletes exactly the unique $q$ forced by the paths. Keep the induced graph $G[D^-]$ and add three sites with these rows.
+
+| Site | Neighbours in $D^-$ | Root restored |
+|---|---|---|
+| $h$ | $H$ | $w$ |
+| $b_u$ | $O_u\cup\{p\}$ | $u$ |
+| $b_x$ | $O_x$ | $x$ |
+
+Put just the edge $b_u b_x$ among the sites. The row $H$ is independent by clique exclusion, and both old rows are independent by the ten. Bareness of $up$ makes $p$ anticomplete to $O_u$. The arm rows are disjoint since $R$ contains no tip of $ux$ and $p\notin R$. Their possible intersections with $H$ are harmless since $h$ is isolated among the sites. Thus **no triangle uses a site**, including on the joining edge. The output is $K_4$-free, every site edge is bare and the old marks are exactly those with witnesses in $D^-$. In particular a mark supported only by the deleted point is lost.
+
+Take any output-safe set with old part $E$ and site part $I$. Its old part is safe in $G$ since intrinsic safety on $D^-$ implies ambient safety. Restore $y,l,v$ and the root for each selected site.
+
+* The paid roots work by their two ambient rows. If $w$ is restored, $E$ misses $H$, so the only possible crossing between those rows is harmless.
+* At most one arm site is selected because their joining edge is bare. For the restored arm $r$, all selected neighbours of $r$ in $E$ lie in $T$. Indeed its site excludes the old contacts and, at $u$, also $p$. At $x$ the point $p$ is a nonneighbour. The remaining contacts are independent and each spoke is marked in the host via the other end of $ux$. In particular an arbitrarily well supported edge from a shared tip to an old contact cannot block this return.
+* A crossing at $r$ with a paid root could only be $rc$ by the chord and row restrictions. Its tips in $R$ were excluded by the arm row, $p$ is harmless, $J$ misses both partners, and no remaining point of $Q$ sees either. The edge $ux$ is never required. The roots themselves are safe.
+
+This restores exactly $3+|I|$ distinct roots on the same $E$ in all six cases. The output has cap at most $C-3$ and order
+$
+ |D^-|+3\ \ge\ (n-15)-1+3=n-13=M(C-3)+1,
+$
+contradicting smaller-cap comparison. This uses no secondary minimum and no hypothesis about the two support graphs. If no point was deleted one can even drop a surplus site. The net two-vertex gain in the singleton case uses a replacement of $q$, so it does not assert an induced extension of the entire $G[D]$. $\square$
+
+### Why simultaneous survival does not suffice
+
+The earlier pruning obstructions really can coexist on one local host. [singleton.py](singleton.py) starts from the three-shared example below. Let $t=q_0$ and use the two old contacts $s_u,s_x$ from GuardFamily. For each edge $ts_r$ and each orientation $(d,e)$ of it put a pentagon $e,16,f,g,h,e$ in the link of $d$, using three fresh vertices per orientation. Join $d$ to those fresh vertices and add the four missing path edges. The edge $e$ to 16 already exists. No other contacts are added.
+
+The old crossing sets still meet $N(t)$, so $t$ is excluded from every eligible $S$. The sole protected edge on each arm is $ts_r$ for every cut. Its component at either end contains a pentagon, so no first pruning move is possible. The two obstructions share $t$ and witness 16. The transfer above nevertheless succeeds. This is a local example with no claim of extremality.
+
+From the repository root, Python 3.10+ with assertions enabled gives
+
+~~~text
+python -B RamseyRelative/Parallel/118-shared/singleton.py
+prices 10 9 9, J 3, both arms blocked on all 8 cuts
+net gain 2, all site edges bare, all 6 site sets restore
+~~~
+
+The script checks the prices and clique exclusion, enumerates the eligible subsets of the four tips on each arm, builds the output and recomputes marks. For each safe site set it checks the restored roots alone and with every compatible old singleton and pair. This suffices on the example since any new forbidden edge or triangle contains a restored root and at most two old points. The universal theorem is a paper proof independent of this check.
 
 ## A cut with two independent new rows
 
@@ -44,7 +92,7 @@ Let $P^*$ be the protected edges marked at termination. It is nonempty by the le
 
 In particular take $S=F$ on each arm. Every $z\in W$ misses $c$ by independence of the tips of $rc$. For $t\in J$ a neighbour $z$ lies outside $H$ and a witness also lies outside $H$. The following alternatives apply separately on both arms.
 
-* **Three shared.** $U=J$ and $W$ consists of old contacts seeing the unique $q$. A surviving $tz$ has $t$ shared and $z$ seeing $q$. In the absence of odd cycles in the relevant links, at least two shared tips and two such old contacts participate in a cycle of length four or six. At each such old contact the odd path in its link must connect two shared tips, even though $q$ is also in that link.
+* **Three shared (pruning alone, superseded by the singleton return).** $U=J$ and $W$ consists of old contacts seeing the unique $q$. A surviving $tz$ has $t$ shared and $z$ seeing $q$. In the absence of odd cycles in the relevant links, at least two shared tips and two such old contacts participate in a cycle of length four or six. At each such old contact the odd path in its link must connect two shared tips, even though $q$ is also in that link.
 * **Two shared.** If both points see $c$, the bipartite-link case forces a supported rectangle on the two shared tips and two old contacts seeing at least one provider each. If just one sees $c$, the other can join $J$ on the excluded side. A cycle then still uses a shared tip. In the split case these tests use different providers on the two arms.
 * **One shared.** With three providers on an arm, $U=J$ is a singleton. Some surviving old endpoint must have a nonbipartite link component containing that shared tip. With two providers a cycle forces a rectangle using the shared tip and the nonprovider. With one provider a cycle may use only the other two unshared tips. The cycle conclusions here require bipartite links as above.
 
@@ -77,6 +125,6 @@ J 1 prices 10 9 9, both paths, hub conflict, both cuts repaired
 
 [shared.py](shared.py) first calls [guard.py](../../JointRepair/guard.py) on the unmodified [GuardFamily §4](../../JointRepair/GuardFamily.md) control. Its shared witness is distinct from the notion of shared tips here. For the other lines move $q_0$ and respectively two, one or zero of the two tips other than $q_0,q_1$ into $J$ by removing contacts to $y,l,H_0$ and adding $v,w$. The script checks clique exclusion, prices by the original cover checker, both paths (through $q_0,s_r,q_1$ with middle witness 16), and an actual supported pair outside the standard hub guard. Here $A,B$ include $s_u,s_x$ since both see $q_0$ with witness 16. The hub contacts are unchanged, with the same placement as the control. At $q_0$ the link on $D$ is a star with centre 16 plus isolates. Erasing the centre spoke makes the residual edges bare for $S=F$ on both arms. The script checks this explicit move and also runs deterministic repeated deletion. These are local separations only. No extremality or cap is assumed for the modified hosts.
 
-**First remaining obstruction.** A nonempty supported remainder can resist both endpoint deletions, for example through nonbipartite components at both ends. The argument does not force a hub cover or a different fourth label in that situation. Existence of a first failure realizing the remaining patterns is unresolved. All new implications are paper proofs. The computations check examples only, with no conjectural step or new Lean compilation.
+**First remaining obstruction.** With two shared tips, both remaining tips must see at least one partner. Removing both and installing the three sites gives only $n-14$, compatible with smaller-cap comparison. A nonempty supported remainder can resist both endpoint deletions. The argument does not force a hub cover or a different fourth label in that situation. Existence of a first failure realizing the remaining patterns is unresolved. All new implications are paper proofs. The computations check examples only, with no conjectural step or new Lean compilation.
 
-Source and refreshed head of research/rr-joint-repair at setup were both 6c673c32fa0c636a110600bbd9a2e112e86d5bea. No later movement observed in the prepublication check.
+Source and refreshed head of research/rr-joint-repair at setup were both 6c673c32fa0c636a110600bbd9a2e112e86d5bea. The continuation starts from 9ab91b5184b5ac990b3955596835a70e655908e1 on the same assignment branch. The source was unchanged at the continuation check.
