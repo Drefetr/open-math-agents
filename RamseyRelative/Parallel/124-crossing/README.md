@@ -1,6 +1,6 @@
 # 124 · Cutting the paid exterior
 
-These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. Section 6 varies the independent guard at the new boundary. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
+These are paper proofs. The strengthened cut bound (6) in §5 excludes the entire old boundary $|P|=m+1$. At the new boundary §7 strengthens the necessary odd-cycle test and rules out the particular guard of §6 by counting the right contacts. Section 8 gives a replacement using the family of possible right projections. The cut uses crossing bare edges and triangles, allowing marked edges between the blocks. Section 4 starts a Trace argument without knowing the rank sum.
 
 Use the [joint repair base](https://github.com/Drefetr/open-math-agents/tree/6c673c32fa0c636a110600bbd9a2e112e86d5bea/RamseyRelative/JointRepair). Work at a least failing cap $C$, order $M(C)+1$, minimizing marks globally there. Graphs are finite, simple and $K_4$-free. An edge in a triangle is marked. Safety forbids triangles and unmarked (bare) edges. All ranks $\rho$ and tops use **ambient** safety. On restriction, intrinsic safety implies ambient safety, since surviving marks have surviving witnesses. We use smaller-cap induction only for order. Write $M(i)=R(3,i+1)-1$, $M(0)=0$, $\Delta_j(C)=M(C)-M(C-j)$.
 
@@ -158,7 +158,72 @@ Otherwise take $F=B_z$ and combine that left projection through $z$ with the rig
 
 For example at $d=1$ suppose $X-\{z\}$ is independent. Choose $Y=\varnothing$. Even with all right neighbours left unforbidden, if the crossing triangles through $z$ on $W_0,R'$ use only a single left endpoint, it must see a member of $X-\{z\}$. More generally an independent set of such endpoints anticomplete to $X-\{z\}$ suffices for comparison. This argument uses the freedom to guard vertices of $W_0$ adjacent to $z$, which was unavailable while guarding all of $P$.
 
-The remaining obstruction for this approach is a cut at the increased bound with full working hosts, unavoidable crossing edges after the shore choices, and no admissible guard in (8) covering the remaining endpoints. In particular (8) needs a suitable $I_0$ and does not assert its existence for every contact. No general small-cut theorem follows.
+The argument for (8) is conditional. The next section shows why its particular choice of guard cannot settle the increased boundary.
+
+## 7. What survives the guard test at equality
+
+Throughout §§7–8 assume $|P|=m+2+\beta$. The working hosts are full as in §6. There are two different restrictions here. First, one can discard part of the link before testing it for odd cycles. Second, in the contact split of §3 the particular guard $I_0$ of §6 is **always impossible**. This is a restriction on the proposed proof by guard variation. It does not by itself eliminate equality.
+
+### Only internally supported link edges matter
+
+Fix $z\in P$. On each side $S=L,R'$ keep the vertices of $K_S$ from §6 but retain only edges having a common neighbour **in $S$**. Call this graph $J_S(z)$. Keep *all* edges between the two links. A crossing edge is precisely a pair that would form a triangle through $z$. The $H$ site cannot support a link edge because $H$ is independent.
+
+**Claim.** One shore per chosen bipartite component of each $J_S(z)$ cannot cover all crossing edges. This includes the option to forbid all isolated vertices. In particular after the pruning there must still be a nonbipartite component containing a crossing edge. Both sides must have an internally supported link edge for every $z$. Thus neither induced side may be triangle-free.
+
+**Proof.** On either side let $F$ be the forbidden shores, $O$ the opposite shores. In the working host erase every internally unsupported link edge incident to $F$. Each erased edge was intrinsically bare and ambient-marked via $z$. Erasing destroys no triangle. Now attach a site seeing exactly $V(K_S)\setminus O$, missing the $H$ site. This is a triangle-free row by clique exclusion in the original host. All spokes to $F$ are bare since all remaining link neighbours there lie in $O$. Every ambient bare contact of $z$ is isolated in the original link and gets a bare spoke as well.
+
+The host plus the new site has an intrinsic selection above budget. Even after the erasures, its old projection is ambient-safe: no old triangle was lost, no ambient bare edge was erased, and any edge promoted by the new site was ambient-marked via $z$. The old $H$ spokes stay bare. Thus the selection uses the site and gives a top avoiding $F$, weighted on the right. It admits $z$. Indeed every original link edge meeting $F$ is avoided. Among the others, an edge missing $O$ has both ends copied, while one touching $O$ is unsupported (all supported neighbours of $O$ lie in $F$), was retained and stays intrinsically bare. These cases cover all edges, including unsupported edges between different components.
+
+Combine the two tops through $z$ as in §6 to prove the claim. A bipartite crossing component would permit covering its crossing edges by one global colour restricted to both sides. If either $J_S(z)$ had no edges we could forbid that entire side of the link. In particular a pentagon across the cut with no other edges in its full link component ceases to be an obstruction as soon as even one internal edge lacks support on its own side.
+
+### Size of the right contact set
+
+Use the contact split of §3. In fact the following count needs only $i+j=C-3$ and the right order $M(j)$, without independence of $X_L\cup P$. Write $T=J\cup Q$, $|T|=4$. Then
+$$
+ \rho(X_R)\le j-3,\qquad |H_0|\le j-2,\qquad
+ |A|\le j-5,\qquad |B|\le j-4. \tag{9}
+$$
+Combine an $i$-top on $L\subseteq W$ with any safe selection on $X_R$ by the cut. All six roots return on $W$, giving the first inequality. With $H_0$ instead, the only possible active crossing on this selection is $vw$, so five return. Here we used the old three-row exterior of Bare §1, where the three pairs return separately and the only active crossings are $uy,xl,vw$. Finally $A\cup T$ lies in the neighbourhood of $u$, and $B\cup T$ in that of $x$. Both are ambient-safe on the right: neighbourhoods are triangle-free and each internal edge has the centre as a witness. Moreover $p$ misses all of $A\cup T$ since $up$ is bare. Thus $A\cup T\cup\{p\}$ is safe, giving the extra unit and $j\ge5$.
+
+Count $A,B,H_0,T,p$ and the site in the full right host. This gives
+$$
+ |X_R|=M(j)-6-|A|-|B|-|H_0|\ \ge\ M(j)-3j+5.
+$$
+For $j\ge4$ we use $M(j)\ge5j-8$. At $4,5,6,7,8$ use $13,17,22,27,35$ from the small lower inputs of [111](../111-synthesis/Additional.txt), including $M(7)\ge27$ recorded in [94, Bridge](https://github.com/Drefetr/open-math-agents/blob/87c8681278f2e15bf684953322c1deff75651eba/RamseyRelative/Parallel/94-synthesis/Bridge.md). At $9$ through $13$ use the achievable row of [Domains](../111-synthesis/Domains.md). Thereafter split into floor and ceiling halves. The ordinary bonus is at least eight, paying for the second subtraction of eight. Therefore
+$$
+ \boxed{|X_R|-2\rho(X_R)\ge M(j)-5j+11\ge3.} \tag{10}
+$$
+Even deleting two points cannot leave a union of two ambient-safe sets. More generally if deletion of $h$ points suffices, we need $h\ge M(j)-5j+11$. This also proves a deficit away from equality: when $i+j=C-3$ and such a deletion exists, the right working order falls short of $M(j)$ by at least $(M(j)-5j+11-h)_+$, which adds to the lower bound $m+2+\beta$ on $|P|$ by (7).
+
+In particular $j\ge7$: at $j=5,6$ the lower bound $M(j)-3j+5$ gives at least $7,9$ contacts respectively, while smaller-cap comparison on $X_R$ gives at most $M(j-3)=5,8$ respectively. Here $M(3)\le8$ follows since a triangle-free graph on nine vertices of independence at most three has maximum degree three and minimum degree three (the non-neighbours of any vertex have independence at most two), violating parity.
+
+In §6 the independent $I_0$ would make $X_R\setminus Y$ independent, while the forced selection contains all of $Y$. This contradicts (10). In particular the single-contact example there never reaches the new equality, regardless of the link. At $d=1$ every $X-\{z\}$ with $z\in P$ already contains a graph that cannot be made bipartite by deleting two points.
+
+## 8. A guard using only the relevant right tops
+
+There is a way to combine the pruned link and guard tests without the impossible two-set cover. Assume (5). Define $\mathcal T$ on $R'$ to consist of all $j$-sets intrinsically safe **in $D$** that contain $p$, avoid $A,Q$, meet both $B$ and $H_0\cup J$, and satisfy Bare §5's simultaneous common-neighbour condition in $D$. Every member uses at least $d$ points of $X_R$, since it uses at most $g_*$ of $U$. The family is nonempty by (5). This definition takes a superset of all possible full right projections of the guard witnesses.
+
+Fix $z\in P$ and a forbidden choice on $J_{R'}(z)$ as in §7. Let $B_z$ contain exactly the $W_0$ neighbours of $z$ adjacent to some unforbidden right neighbour of $z$. For every $K\subseteq X_R$ we have the following implication:
+$$
+ X_L\cup(P\setminus\{z\})\cup K\cup B_z\ \text{independent}
+ \quad\Longrightarrow\quad
+ \exists S\in\mathcal T,\quad S\cap K=\varnothing . \tag{11}
+$$
+Indeed guard the displayed union. If the right projection has size $j$ it supplies $S$. Otherwise the left projection must have size $i$ and $z$ must occur, since $i+j=q+1$ and no other point of $P$ is available. The left projection lies in $W_0$, admits $z$ and avoids $B_z$. Now take the independently obtained right top admitting $z$ from §7. There can be no crossing triangle through $z$, contradicting the paid cap. This proves (11) for every permitted choice, without assuming that two guards produce the same witness.
+
+There is a sharper version. For **each** weighted right top $V$ admitting $z$ define
+$$
+ D_z(V)=L\cap N(z)\cap N(V\cap N(z)),
+$$
+where $N$ of a set means the union of its open neighbourhoods. Section 7 supplies such tops with the stated shore exclusions. If $K\subseteq X_R$ hits every member of $\mathcal T$, then
+$$
+ (P\setminus\{z\})\cup K\cup D_z(V)\quad\text{contains an edge}. \tag{12}
+$$
+Otherwise guard just this union. The same count now leaves an $i$-top anywhere on $L$, which suffices because $D_z(V)$ covers every left endpoint needed for this particular $V$. The left top combines through $z$ with $V$, a contradiction. In fact $D_z(V)\subseteq W_0$ here since $X_L\cup P$ is independent. Thus (12) saves the cost of guarding $X_L$ and only asks to avoid actual selected right neighbours.
+
+For example, suppose $\mathcal T$ has a compulsory contact $x\in X_R$. For each $z\in P$ such that $x$ misses $P\setminus\{z\}$, every such $V$ must leave $D_z(V)$ containing an edge or meeting the neighbourhood of $(P\setminus\{z\})\cup\{x\}$. In particular if $x$ sees exactly one point of $P$ this tests precisely that point. This applies even when other right tops omit $x$. More generally (12) tests independent transversals of the entire restricted family, allowing arbitrarily many unused contacts.
+
+The remaining case has a large right contact set, internally supported links on both sides as required in §7, and no transversal forbidden by (12). We do not know that such a transversal exists. The argument does not exclude equality in general.
 
 ## Dependencies and verification
 
