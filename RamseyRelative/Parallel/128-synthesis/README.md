@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [binary kernel supports and global mark descent](KernelDescent.md).** The pairing test is contained in real column independence. Actual excess sets force a stronger pair of implication paths and an intrinsic separator restriction. See [finite checks](kernel_descent.py).
+**Start with [arbitrary erasures and the Ramsey obstruction](RankThree.md).** A successful restoration must leave an edge-Ramsey graph among the untouched triangles. This line is paused. See the [circulant control](rank_three.py).
+
+[Binary kernel supports and global mark descent](KernelDescent.md) gives the preceding test. The pairing test is contained in real column independence. Actual excess sets force a stronger pair of implication paths and an intrinsic separator restriction. See [finite checks](kernel_descent.py).
 
 [Layer signing and separator prices](LayerPrices.md) gives the preceding local test. Only original bare crossings pay for a cut after the prescribed erasures. Fixing maxima off separated layers gives a second price before repair. See [finite checks](layer_prices.py).
 
