@@ -1,8 +1,10 @@
 # Two sites across the two supported paths
 
-**Paper result.** Every linked host of [GuardFamily ?4](../../JointRepair/GuardFamily.md), for all $t\ge21$, admits two nonadjacent sites on the unchanged $G[D]$ at cap $C-3$. Two constructions work. The first restores outside labels only, with no discards. The second keeps the first row exactly $H$ and uses exchanges in $D$. Neither uses the fifteen-site repair. With first row $H$, even adaptive restoration from the cycle and hub alone has a joint obstruction for nonadjacent sites without exchanges.
+See [the supplement](Supplement.md) for a split of the crossing tips that allows edges between $H$ and $B$ and handles shared tips $J$. It also gives a one-edge obstruction for adaptive returns with $vw$ compulsory on the first singleton.
 
-Use [Bare ??1?3](../../JointRepair/Bare.md) with cycle $x,u,y,v,w,l$ and hub $a$. Thus $D$ omits the two paid rows of union size 15, $T=D\cap T_{ux}$ has size four, $H=D\cap T_{vw}$ contains the bare neighbour $p$ of $u$, $J=T\cap H$, $Q=T-J$, $H_0=H-(J\cup\{p\})$, and $R=D-(T\cup\{p\})$. Use the minimal Bare choices $A=R\cap T_{uy}, B=R\cap T_{xl}$ when $J$ is empty. Put $P=\{y,l,v\}$ and $F=P\cup\{w\}$. A safe set contains neither a triangle nor an edge with no common neighbour in the stated graph.
+**Paper result.** Every linked host of [GuardFamily §4](../../JointRepair/GuardFamily.md), for all $t\ge21$, admits two nonadjacent sites on the unchanged $G[D]$ at cap $C-3$. Two constructions work. The first restores outside labels only, with no discards. The second keeps the first row exactly $H$ and uses exchanges in $D$. Neither uses the fifteen-site repair. With first row $H$, even adaptive restoration from the cycle and hub alone has a joint obstruction for nonadjacent sites without exchanges.
+
+Use [Bare §§1–3](../../JointRepair/Bare.md) with cycle $x,u,y,v,w,l$ and hub $a$. Thus $D$ omits the two paid rows of union size 15, $T=D\cap T_{ux}$ has size four, $H=D\cap T_{vw}$ contains the bare neighbour $p$ of $u$, $J=T\cap H$, $Q=T-J$, $H_0=H-(J\cup\{p\})$, and $R=D-(T\cup\{p\})$. Use the minimal Bare choices $A=R\cap T_{uy}, B=R\cap T_{xl}$ when $J$ is empty. Put $P=\{y,l,v\}$ and $F=P\cup\{w\}$. A safe set contains neither a triangle nor an edge with no common neighbour in the stated graph.
 
 At a least failing cap with $C\ge3$, $n=M(C)+1$, the output has order $n-13=M(C)-12$. If $\Delta_3(C)\ge13$, this exceeds $M(C-3)$, impossible by smaller-cap induction. This uses only its order bound, with $M(r)=R(3,r+1)-1$ and $M(0)=0$. No marked-edge descent or numerical gap estimate is assumed. The linked hosts are local models, not asserted first failures.
 
@@ -25,7 +27,7 @@ For each line test all exterior sets $E$ avoiding old triangles and old edges ba
 
 For any menu take all indicated sets safe in **ambient $G$**, with plus denoting union. The unrestricted menu uses every safe subset of $G-D$ of the required size. For each candidate $W$ list the inclusion-minimal $Z\subseteq D$ of size at most two for which $W\cup Z$ is unsafe in $G$, including bare old edges if needed. A line fails exactly when one can choose one listed blocker per candidate with viable union on that line. Indeed every failed candidate has such a blocker by the sizes of forbidden sets, and viability is hereditary for fixed sites. An empty blocker list guarantees success. Thus for two arm choices just cross the lists and test unions of size at most four. This also works with rerouted or joined sites using the actual viability tests above. For a join the initial menu is only a proposed test since $s$ might no longer exclude $H$.
 
-This is an equivalence for the given no-discard menu, extending the local checks of [Reopening ?1](../../JointRepair/Reopening.md) and [111 ?3](../111-synthesis/Returns.md). Success gives $|E|+|I|+3\le C$ for every selected site set $I$. With exchanges one must instead exhibit a safe set in $G$ of at least that size, counting only fresh additions and subtracting all losses.
+This is an equivalence for the given no-discard menu, extending the local checks of [Reopening §1](../../JointRepair/Reopening.md) and [111 §3](../111-synthesis/Returns.md). Success gives $|E|+|I|+3\le C$ for every selected site set $I$. With exchanges one must instead exhibit a safe set in $G$ of at least that size, counting only fresh additions and subtracting all losses.
 
 ## 2. Why choosing either arm can still fail
 
@@ -58,7 +60,7 @@ With only the second site, $E\subseteq R$. If $H_0$ is missed use $F$. If $A$ or
 
 With both sites $E$ misses $H,Q$. Remove $z,r$ if present and insert all four points of $Q$. The remaining contacts of $Q$ in the selection lie in $A_1,B_1,\{s_u,s_x\}$, jointly independent, with all incident $Q$ edges supported by $z$ in $D$. Removing $z$ **from the selection** leaves that support intact. Thus the modified selection is intrinsically safe, gains at least two and accepts $P$. This pays five. All exchanges take place only in the comparison with $G$.
 
-Both caps are sharp. The intrinsic $E_1$ of GuardFamily ?4 has size $t+27=C-3$ and survives with neither site selected.
+Both caps are sharp. The intrinsic $E_1$ of GuardFamily §4 has size $t+27=C-3$ and survives with neither site selected.
 
 ## 5. Checks and boundary
 
@@ -78,6 +80,6 @@ Run `python -B verify.py` for $t$, output order, rerouted cap and fixed-first-ro
 
 The script checks transfers on all retained singletons and pairs, the exchange premises, clique exclusion and marked counts. It uses the pinned control's exact cap routine on the actual outputs with thirteen isolated padding slots subtracted. Equal open-neighbourhood classes are independent and any selected twin permits all its twins, so weighted branching on whole classes is exact. Each branch deletes a class or keeps it and forces out its bare partners, shortening incident forbidden triples to pairs. The control checks the resulting witness. These runs illustrate the paper results. No Lean compilation or conjectural computational exclusion is claimed.
 
-The first missing implication in ?3 is already the absence of edges between $H$ and $B$. Even with independent rows one still needs the quartet or a successful alternative menu. For ?4 a simultaneous hit on $H_0,A,B$ need not supply a large replacement class, and reinserting $Q$ may cost more than two deletions. The local mixed losses and two paths alone have not been shown to imply either construction, especially with shared tips $J$. General two-site existence remains open here.
+The first missing implication in §3 is already the absence of edges between $H$ and $B$. Even with independent rows one still needs the quartet or a successful alternative menu. For §4 a simultaneous hit on $H_0,A,B$ need not supply a large replacement class, and reinserting $Q$ may cost more than two deletions. The local mixed losses and two paths alone have not been shown to imply either construction, especially with shared tips $J$. General two-site existence remains open here.
 
 The base was `research/rr-joint-repair` at `6c673c32fa0c636a110600bbd9a2e112e86d5bea`. No later movement observed at the pre-publication check.
