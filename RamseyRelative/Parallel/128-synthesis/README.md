@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [successive returns at smaller cap](SuccessiveReturns.md).** The cheapest pool pays for a whole rank drop if its mean is low enough. At equality, every surviving outsider has a limited budget for lost contacts. See [finite checks](successive_returns.py).
+**Start with [joint return blocks on one maximum safe set](TopBlocks.md).** Forced owners and common tips price shared deletions. Equations (3) and (8) distinguish one fixed family from choosing the subset and blocks together. See [local checks](top_blocks.py).
+
+[Successive returns at smaller cap](SuccessiveReturns.md) gives the preceding result. The cheapest pool pays for a whole rank drop if its mean is low enough. At equality, every surviving outsider has a limited budget for lost contacts. See [finite checks](successive_returns.py).
 
 The [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md) consolidate the preceding work. The general comparison remains open. No new order threshold or general Lean theorem follows from these paper results. The signing line is paused.
 
