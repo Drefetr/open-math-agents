@@ -2,7 +2,11 @@
 
 ## Follow-up for reviewers
 
-**Start with [arbitrary erasures and the Ramsey obstruction](RankThree.md).** A successful restoration must leave an edge-Ramsey graph among the untouched triangles. This line is paused. See the [circulant control](rank_three.py).
+**Start with the [structural guide](StructuralGuide.md) and [counterexamples](RegressionGuide.md).** The general comparison remains open. No new order threshold or general Lean theorem follows from these paper results. The signing line is paused.
+
+## Research notes in reverse order
+
+[Arbitrary erasures and the Ramsey obstruction](RankThree.md) closes the signing investigation. A successful restoration must leave an edge-Ramsey graph among the untouched triangles. See the [circulant control](rank_three.py).
 
 [Binary kernel supports and global mark descent](KernelDescent.md) gives the preceding test. The pairing test is contained in real column independence. Actual excess sets force a stronger pair of implication paths and an intrinsic separator restriction. See [finite checks](kernel_descent.py).
 
