@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adversarial compression and private restoration](PrivateRestoration.md).** The two private ranks already pay the crossing price at a top. A separate restoration test controls simultaneous erasure and exposes the role of common-neighbour tips. See [finite checks](private_restoration.py).
+**Start with [joint precolouring and minimal exchanges](JointPrecolouring.md).** Every mixed pair projection exposes simultaneous blockers. Sections 3–6 separate ambient minimal exchanges from exchanges preserving the actual opening. See [finite checks](joint_precolouring.py).
+
+[Private restoration](PrivateRestoration.md) supplies the preceding split test. The two private ranks already pay the crossing price at a top. A separate restoration test controls simultaneous erasure and exposes the role of common-neighbour tips. See [finite checks](private_restoration.py).
 
 [Crossing separators and expansion through outside conflicts](CrossingSeparators.md) covers general deficits. One compression prices every separator and gives a path packing even for connected crossing graphs. At a maximum this becomes a common-neighbour count plus a private-neighbourhood matching. See [finite checks](crossing_separators.py).
 
