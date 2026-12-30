@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joint return blocks on one maximum safe set](TopBlocks.md).** Forced owners and common tips price shared deletions. Equations (3) and (8) distinguish one fixed family from choosing the subset and blocks together. See [local checks](top_blocks.py).
+**Start with [minimum-edge tops and replacement costs](MinimumTop.md).** Ramsey order forces optional savings to spread when compulsory and outside edges cannot replace lost top edges. Direct row optimization already captures these total savings. The top-selection branch is paused. See [finite checks](minimum_top.py).
+
+[Joint return blocks on one maximum safe set](TopBlocks.md) supplies the underlying construction. Forced owners and common tips price shared deletions. Equations (3) and (8) distinguish one fixed family from choosing the subset and blocks together. See [local checks](top_blocks.py).
 
 [Successive returns at smaller cap](SuccessiveReturns.md) gives the preceding result. The cheapest pool pays for a whole rank drop if its mean is low enough. At equality, every surviving outsider has a limited budget for lost contacts. See [finite checks](successive_returns.py).
 
