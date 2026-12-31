@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [removing the tips of the requested pairs](CleanPairs.md).** Every remaining pair must face polynomially many disjoint conflicts through a single endpoint. See [checks](clean_pairs.py).
+**Start with [the exterior of a stalled maximum](ExteriorContacts.md).** One clearing gives logarithmic simultaneous omission prices and a higher active contact scale for near maxima. See [checks](exterior_contacts.py).
+
+[Removing the tips of the requested pairs](CleanPairs.md) forces polynomially many disjoint conflicts through a single endpoint of every remaining pair. See [checks](clean_pairs.py).
 
 [Spreading one exact maximum by separated requests](SpreadRequests.md) rules out concentration and couples two triangle families at the same owners. See [checks](spread_requests.py).
 
