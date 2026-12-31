@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [counting responses across all live excesses](ResponseLoads.md).** A common list of transfers counts every blocked incidence with response capacity two. Splitting rows can increase the count by a linear factor. See [checks](response_loads.py).
+**Start with [balanced ownership requests at the deletion price](BalancedRequests.md).** Matching sizes add to the unused surplus less one. Tight covers must be safe once each event supplies three disjoint requests. See [checks](balanced_requests.py).
+
+[Counting responses across all live excesses](ResponseLoads.md). A common list of transfers counts every blocked incidence with response capacity two. Splitting rows can increase the count by a linear factor. See [checks](response_loads.py).
 
 [Simultaneous switches at one optimal assignment](CommonCentre.md). All batches from each live excess obey one counting test. A triangle-count bound gives single flips with distinct responses. See [checks](common_centre.py).
 
