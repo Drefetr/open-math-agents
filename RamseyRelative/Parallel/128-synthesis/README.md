@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [connectivity through common triangle tips](TipConnectivity.md).** The Ramsey jump forces disjoint paths through bare edges and shared triangle supports. Equality isolates a bare pair and forces simultaneous blocking edges in every restored maximum. See [checks](tip_connectivity.py).
+**Start with [simultaneous restorations and forced supports](ForcedSupports.md).** The order bound counts restored tips after a common deletion and repeated contact replacements. A tight separator requires blocking triangles that survive at all three vertices. See [checks](forced_supports.py).
+
+[Connectivity through common triangle tips](TipConnectivity.md) gives the preceding result. The Ramsey jump forces disjoint paths through bare edges and shared triangle supports. Equality isolates a bare pair and forces simultaneous blocking edges in every restored maximum. See [checks](tip_connectivity.py).
 
 [Choosing exterior contacts simultaneously](JointRouting.md) gives the preceding results. A relation on return positions reduces joint projection choices to 2-SAT for each template. The minimum deletion price counts actual surviving tips and implication certificates. See [checks](joint_routing.py).
 
