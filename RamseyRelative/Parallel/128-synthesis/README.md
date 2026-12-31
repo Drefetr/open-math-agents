@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adaptive sampling](AdaptiveSampling.md).** Conditional weights give a square-root logarithmic bound for triangle blockers and repeated partner matchings with no repeated outsider pair. See [checks](adaptive_sampling.py).
+**Start with [splitting competing users](LinkSplitting.md).** Weighted independent classes inside a link force order $\log C/\log\log C$ disjoint triangle blockers in the sparse bare-contact case. See [checks](link_splitting.py).
+
+[Adaptive sampling](AdaptiveSampling.md). Conditional weights give a square-root logarithmic bound for triangle blockers and repeated partner matchings with no repeated outsider pair. See [checks](adaptive_sampling.py).
 
 [Sampling groups of deletions](BundleSampling.md). A linear total size of deletion sets restricts how few groups explain each entry. A new control passes the robust triangle test but uses just two groups. See [checks](bundle_sampling.py).
 
