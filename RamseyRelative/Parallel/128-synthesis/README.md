@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returning the used pivots](PivotRows.md).** The one-site exception is handled by deleting pivots and returning the represented colours. At Ramsey order nearly all pivots in the stated regime need exponential exterior diversity or robust length-three paths with actual availability. See [checks](pivot_rows.py).
+**Start with [private witnesses after common payment](PrivatePivotRows.md).** A pivot needs to block only the hard exact maxima. Each remaining interference path can carry a private exact witness, and the test permits common and pivot-specific payments. See [checks](private_pivot_rows.py).
+
+[Returning the used pivots](PivotRows.md). The one-site exception is handled by deleting pivots and returning the represented colours. At Ramsey order nearly all pivots in the stated regime need exponential exterior diversity or robust length-three paths with actual availability. See [checks](pivot_rows.py).
 
 [Paired sites and exact maxima](PairedSites.md). Two sites can pay against every completion of an exterior by jointly excluding closed stars. Only exact maxima remain for the one-site test. See [checks](paired_sites.py).
 
