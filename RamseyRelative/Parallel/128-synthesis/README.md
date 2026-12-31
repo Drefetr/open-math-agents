@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paid stars and Ramsey-scale recovery](PaidStars.md).** A common payment covers small site selections and permits growing template degrees. In the upper deficit window bounded-degree links force exponential exterior diversity even with no one-site assumption. See [checks](paid_stars.py).
+**Start with [logarithmic rank slack on arbitrary links](LogSlack.md).** Linear bills force exponentially many link traces within logarithmic distance of the cap, robust to prescribed payments. A family shows the window is necessary for the attachment method. See [checks](log_slack.py).
+
+[Paid stars and Ramsey-scale recovery](PaidStars.md). A common payment covers small site selections and permits growing template degrees. In the upper deficit window bounded-degree links force exponential exterior diversity even with no one-site assumption. See [checks](paid_stars.py).
 
 [Private witnesses after common payment](PrivatePivotRows.md). A pivot needs to block only the hard exact maxima. Each remaining interference path can carry a private exact witness, and the test permits common and pivot-specific payments. See [checks](private_pivot_rows.py).
 
