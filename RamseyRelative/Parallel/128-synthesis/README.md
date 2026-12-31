@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for many sets with a smaller Ramsey template](ReservedCopies.md).** Disjoint blocker reservations on each set permit adaptive copying across many sets. Failure of recovery forces separated uncovered selections at a controlled deficit. See [checks](reserved_copies.py).
+**Start with [a common rank after arbitrary small restorations](RestorationBand.md).** Ramsey order forces a narrow band of escaping selections and a shared bound on all rank improvements there. See [checks](restoration_band.py).
+
+[Paying for many sets with a smaller Ramsey template](ReservedCopies.md). Disjoint blocker reservations on each set permit adaptive copying across many sets. Failure of recovery forces separated uncovered selections at a controlled deficit. See [checks](reserved_copies.py).
 
 [Paying for a deletion with matched template sites](MatchedContacts.md). A full Ramsey template can recover extra vertices while keeping contact rows. This excludes coverage by two safe near-maxima at the basic deficit threshold. See [checks](matched_contacts.py).
 
