@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reattaching the boundary of a tight return](TightBoundary.md).** A two-class return with full residual order excludes a triangle-free edge-critical remainder. An independent boundary subset can be reattached in one smaller-cap test, charging exceptional edges and their actual supports. See [checks](tight_boundary.py).
+**Start with [reattaching vertices while retaining triangles](LiveBoundary.md).** Ramsey order prices a joint cover of root-supported pairs and their new tips. Minimal retained rows force private excess selections and nonbipartite components. The construction always starts for sites anticomplete to the roots. See [checks](live_boundary.py).
+
+[Reattaching the boundary of a tight return](TightBoundary.md). A two-class return with full residual order excludes a triangle-free edge-critical remainder. An independent boundary subset can be reattached in one smaller-cap test, charging exceptional edges and their actual supports. See [checks](tight_boundary.py).
 
 [Returning the unfinished part of a pool](PoolRounds.md) gives the preceding results. Every independent pool admits ordered disjoint contacts in doubly logarithmically many rounds. A flow formula tests all subpools for each projection. See [checks](pool_rounds.py).
 
