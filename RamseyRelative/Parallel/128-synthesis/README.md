@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [complementary rows and the factor two](ComplementRows.md).** For arbitrary triangle links, every recovery bill strictly below twice the deficit by a fixed proportion forces exponentially many separated maximal selections. The quadratic prefix method has exact limiting coefficient two. See [checks](complement_rows.py).
+**Start with [joint blocker coverage](JointShadows.md).** Counting blockers covered by the entire selection removes the ordered matching alternative for arbitrary fixed bill-to-deficit ratios. Uniform templates also give a superlinear range. See [checks](joint_shadows.py).
+
+[Complementary rows and the factor two](ComplementRows.md). For arbitrary triangle links, every recovery bill strictly below twice the deficit by a fixed proportion forces exponentially many separated maximal selections. The quadratic prefix method has exact limiting coefficient two. See [checks](complement_rows.py).
 
 [Maximal link traces and ordered matchings](MaximalLinkTraces.md). Reusing whole blockers across levels forces many separated inclusion-maximal selections or a long sequence of triangle matchings in one link. See [checks](maximal_link_traces.py).
 
