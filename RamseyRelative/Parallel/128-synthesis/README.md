@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returning copies after paying for projection errors](ProjectionPrices.md).** Rank slack pays for lost triangles. Failure forces disjoint original conflicts in one excess. An infinite family separates two failing installations from a successful one. See [checks](projection_prices.py).
+**Start with [choosing the sample and assigning triangle tips](TipAssignment.md).** Protected labels force distinct competitors in each failed sample. Assigning groups of tips repairs a family defeating all mandatory sample contacts. See [checks](tip_assignment.py).
+
+[Returning copies after paying for projection errors](ProjectionPrices.md). Rank slack pays for lost triangles. Failure forces disjoint original conflicts in one excess. An infinite family separates two failing installations from a successful one. See [checks](projection_prices.py).
 
 [Choosing shores when adding copies](ShoreCopies.md). An exact projection rule permits simultaneous restricted copies and repairs the repeated-tip example. Failure requires competing choices or odd link cycles at both ends of disjoint missed requests. See [checks](shore_copies.py).
 
