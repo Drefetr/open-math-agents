@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing completions while withdrawing contacts](CompletionVetoes.md).** At tight price one full-order graph forces returns through every unused label with prescribed vetoes. The arbitrary-demand controls admit a gain. See [checks](completion_vetoes.py).
+**Start with [spending the mark saving on simultaneous returns](MarkedDepth.md).** Greedy openings exclude the tight eligible rank and force common selections at the largest deficit. A two-row test gives active common neighbours, with a conditional level one below the ceiling. See [checks](marked_depth.py).
+
+[Forcing completions while withdrawing contacts](CompletionVetoes.md). At tight price one full-order graph forces returns through every unused label with prescribed vetoes. The arbitrary-demand controls admit a gain. See [checks](completion_vetoes.py).
 
 [Common tips paid by actual selections](TipRecords.md). Matching witnesses survive independent list reductions. At zero slack both demand families come from one fixed graph. Arbitrary demand families occur below Ramsey order. See [checks](tip_records.py).
 
