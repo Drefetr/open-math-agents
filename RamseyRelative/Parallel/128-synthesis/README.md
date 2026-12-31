@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [frequently demanded contacts](TraceCore.md).** A common peeling and completion argument forces one surviving trace to use many contacts that each occur in exponentially many separated demands. See [checks](trace_core.py).
+**Start with [maximal link traces and ordered matchings](MaximalLinkTraces.md).** Reusing whole blockers across levels forces many separated inclusion-maximal selections or a long sequence of triangle matchings in one link. See [checks](maximal_link_traces.py).
+
+[Frequently demanded contacts](TraceCore.md). A common peeling and completion argument forces one surviving trace to use many contacts that each occur in exponentially many separated demands. See [checks](trace_core.py).
 
 [Paying once for shared contacts](CollisionRecovery.md). One adaptive deletion works across all template levels. The resulting codegree bound survives arbitrary removal of the most heavily used contacts. See [checks](collision_recovery.py).
 
