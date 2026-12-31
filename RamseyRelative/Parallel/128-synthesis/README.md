@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous switches at one optimal assignment](CommonCentre.md).** All batches from each live excess obey one counting test. A triangle-count bound gives single flips with distinct responses. See [checks](common_centre.py).
+**Start with [counting responses across all live excesses](ResponseLoads.md).** A common list of transfers counts every blocked incidence with response capacity two. Splitting rows can increase the count by a linear factor. See [checks](response_loads.py).
+
+[Simultaneous switches at one optimal assignment](CommonCentre.md). All batches from each live excess obey one counting test. A triangle-count bound gives single flips with distinct responses. See [checks](common_centre.py).
 
 [Exact switches and supported squares](ExactSwitches.md). Actual excesses exchange on a single ownership bit or a two-bit face with four forced supports. The comparisons recur on disjoint site pairs. See [checks](exact_switches.py).
 
