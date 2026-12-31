@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [two scales of local sparsity](TwoScales.md).** The same residual graph limits all edges on small sets. Every large region retains a subgraph with linear minimum degree and growing expansion on small sets. See [checks](two_scales.py).
+**Start with [disjoint blockers on a request graph](RequestGraph.md).** A growing-degree graph of labels carries linearly many disjoint blockers on each prescribed maximum. Counting distinct erasure maxima gives a simultaneous bill even when the same record serves many requests. See [checks](request_graph.py).
+
+[Two scales of local sparsity](TwoScales.md). The same residual graph limits all edges on small sets. Every large region retains a subgraph with linear minimum degree and growing expansion on small sets. See [checks](two_scales.py).
 
 [One residual graph for all large regions](ResidualGraph.md). One subgraph retains many edge-disjoint original conflicts in every large region while limiting edges with few local common neighbours in every small set. See [checks](residual_graph.py).
 
