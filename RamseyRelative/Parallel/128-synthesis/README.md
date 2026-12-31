@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reserving supporting tips across selections](ReservedBoards.md).** A common tip assignment and a matching on the combined lists control all exterior collisions through repeated rounds. See [checks](reserved_boards.py).
+**Start with [keeping a Ramsey surplus while extending a safe pool](ConditionalSurplus.md).** One pool forces expansion at all depths while retaining disjoint exterior triples. Sparse neighbourhoods force a dense bare graph or new pivots with many triangle contacts. See [checks](conditional_surplus.py).
+
+[Reserving supporting tips across selections](ReservedBoards.md). A common tip assignment and a matching on the combined lists control all exterior collisions through repeated rounds. See [checks](reserved_boards.py).
 
 [Three selections before assigning any shared tip](PivotForests.md). A common family works for every ownership order. Neighbourhood pivots force diamonds or bare paths, with a separate one-selection alternative. See [checks](pivot_forests.py).
 
