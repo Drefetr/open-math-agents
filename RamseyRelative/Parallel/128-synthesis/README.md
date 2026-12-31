@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [local label costs and a cover bound at every deficit](LocalLabelCosts.md).** For openings of size $o(C/\log^3 C)$ the cover test includes exact maxima. A common deletion chosen from the family forces fresh points or exponentially many separated selections. See [checks](local_label_costs.py).
+**Start with [paying each omission once](PrivatePayments.md).** A search with private blockers removes the row length from the failure count. Local avoidance extends the cover bound through $k\le c C/\log C$ and gives a larger dispersed family. See [checks](private_payments.py).
+
+[Local label costs and a cover bound at every deficit](LocalLabelCosts.md). For openings of size $o(C/\log^3 C)$ the cover test includes exact maxima. A common deletion chosen from the family forces fresh points or exponentially many separated selections. See [checks](local_label_costs.py).
 
 [Shared omissions at the full opening](OmissionForest.md). Counting linked sites in minimal failures reaches a vanishing fraction of the deficit threshold even at the full opening, and a polynomially small fraction for every fixed sublinear power. See [checks](omission_forest.py).
 
