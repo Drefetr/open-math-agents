@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering rows with shared contacts](SharedRows.md).** A Ramsey record supplies the expansion to reuse one avoided set across arbitrary numbers of rows. This works even with zero individual deficits. See [checks](shared_rows.py).
+**Start with [adding the prices of overlapping rows](OverlapPrices.md).** Arbitrary intersection patterns and grouped triangle blockers are allowed. Only one used row must be restored. See [checks](overlap_prices.py).
+
+[Recovering rows with shared contacts](SharedRows.md). A Ramsey record supplies the expansion to reuse one avoided set across arbitrary numbers of rows. This works even with zero individual deficits. See [checks](shared_rows.py).
 
 [Conditional depth and common neighbours](PairedDepth.md). Two deficits summing to the greedy deletion bill force a common selection and a contact bound. Variable losses pay for complete bipartite interactions. See [checks](paired_depth.py).
 
