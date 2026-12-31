@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [private triangle arrays](PrivateArrays.md).** Grouping random arrival times gives distinct erasure maxima for all cells of a rectangle. Each retains every other cell tip. See [checks](private_arrays.py).
+**Start with [erasure contacts at both endpoints](EndpointContacts.md).** Sampling induced matchings gives a weighted exceptional set for the entire exterior of a prescribed maximum. See [checks](endpoint_contacts.py).
+
+[Private triangle arrays](PrivateArrays.md). Grouping random arrival times gives distinct erasure maxima for all cells of a rectangle. Each retains every other cell tip. See [checks](private_arrays.py).
 
 [Timing first omissions](TipTiming.md). A weighted flow couples the arrival of each opposite pair to the first disappearance of its actual triangle tip. See [checks](tip_timing.py).
 
