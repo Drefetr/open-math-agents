@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [persistent omissions](PersistentOmissions.md).** Weighted first appearances force a subset with high cost in every witness meeting it. At the square-root scale a larger witness list gives a rectangular array of simultaneous triangle contacts. See [checks](persistent_omissions.py).
+**Start with [robust triangle packings](RobustTriangles.md).** Almost every selected record needs disjoint triangles even after common deletions. A parametric control realizes the full array and all label erasures but fails this test. See [checks](robust_triangles.py).
+
+[Persistent omissions](PersistentOmissions.md). Weighted first appearances force a subset with high cost in every witness meeting it. At the square-root scale a larger witness list gives a rectangular array of simultaneous triangle contacts. See [checks](persistent_omissions.py).
 
 [Opposite endpoints](OppositeEndpoints.md). Both maxima from each erasure force a linear union of omissions and at least order $\sqrt C$ distinct extra entrants for a selected family. See [checks](opposite_endpoints.py).
 
