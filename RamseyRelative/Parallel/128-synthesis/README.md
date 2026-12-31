@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [compressing a bare boundary by simultaneous requests](BoundaryForests.md).** Matching deficiency prices jointly independent groups of boundary rows after any common deletion. A uniform root budget gives a partition minimum, specializing to a forest formula for one root. Separate pentagon packings can miss an unbounded joint saving. See [checks](boundary_forests.py).
+**Start with [recovering original maxima from boundary requests](MaximumRequests.md).** Omitting one root from the matching test turns every excess into an original maximum. A joint cover bound forces entire cycles in these maxima. A family passing all forest inequalities at zero slack separates the tests. See [checks](maximum_requests.py).
+
+[Compressing a bare boundary by simultaneous requests](BoundaryForests.md). Matching deficiency prices jointly independent groups of boundary rows after any common deletion. A uniform root budget gives a partition minimum, specializing to a forest formula for one root. Separate pentagon packings can miss an unbounded joint saving. See [checks](boundary_forests.py).
 
 [Reattaching vertices while retaining triangles](LiveBoundary.md). Ramsey order prices a joint cover of root-supported pairs and their new tips. Minimal retained rows force private excess selections and nonbipartite components. The construction always starts for sites anticomplete to the roots. See [checks](live_boundary.py).
 
