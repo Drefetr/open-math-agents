@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [deletion patterns on one maximum](PatternCrowding.md).** A common deletion and a list of small patterns admit few outsiders. Almost all labels get two disjoint blockers with bounded point reuse in a prescribed maximum. See [checks](pattern_crowding.py).
+**Start with [sampling deletion patterns](PatternSampling.md).** A growing exchange factor holds for every subset of one large independent family against each prescribed maximum. See [checks](pattern_sampling.py).
+
+[Deletion patterns on one maximum](PatternCrowding.md). A common deletion and a list of small patterns admit few outsiders. Almost all labels get two disjoint blockers with bounded point reuse in a prescribed maximum. See [checks](pattern_crowding.py).
 
 [Balancing external blockers](BlockLoads.md). One assignment controls reuse of both triangle endpoints across a packing. The blockers within each block are disjoint and can come from different successive safe sets. See [checks](block_loads.py).
 
