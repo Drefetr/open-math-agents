@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [combining adaptive exchanges at arbitrary width](AdaptiveExchanges.md).** Individual exchange plans can be combined, leaving long propagation or disjoint terminal conflicts as obstructions. See [checks](adaptive_exchanges.py).
+**Start with [a common obstruction without a prescribed pairing](UniformExchanges.md).** One weighted optimum prices every compatible exchange on the remaining sets and forces a two-endpoint obstruction after any short run. See [checks](uniform_exchanges.py).
+
+[Combining adaptive exchanges at arbitrary width](AdaptiveExchanges.md) combines individual plans on a fixed pairing. See [checks](adaptive_exchanges.py).
 
 [Two disjoint pairs without a Ramsey jump hypothesis](FreeExchanges.md) gives an unconditional width-two result on the cleared cut. See [checks](free_exchanges.py).
 
