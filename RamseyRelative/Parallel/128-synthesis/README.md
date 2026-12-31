@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [prescribed batches with disjoint full witnesses](PrescribedBatches.md).** Polynomial batches can share near-maxima. Adaptive batches retain the copy test and cover almost all sampled labels. See [checks](prescribed_batches.py).
+**Start with [prescribed active batches on disjoint near-maxima](AssignedBases.md).** Assign polynomial batches at logarithmic cost per label. A lower bound against exponentially many preselected sets uses the mixed-conflict estimate. See [checks](assigned_bases.py).
+
+[Prescribed batches with disjoint full witnesses](PrescribedBatches.md). Polynomial batches can share near-maxima. Adaptive batches retain the copy test and cover almost all sampled labels. See [checks](prescribed_batches.py).
 
 [One selection per label for a whole bundle of routes](WitnessBundles.md). A failed packing pays for an order gain. The prescribed maximum and moving pool versions use the same disjointness argument. See [checks](witness_bundles.py).
 
