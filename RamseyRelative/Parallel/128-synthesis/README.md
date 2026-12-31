@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [prescribing a forest](PrescribedForests.md).** Every prescribed tree on labels at mutual distance at least three routes through globally distinct internal vertices. A joint formula handles competition with two-edge trees within groups. See [checks](prescribed_forests.py).
+**Start with [cycle demands](CycleDemands.md).** At maximum order only forced choices or a parity obstruction can prevent a prescribed cycle with attached trees. A cycle with only marked label contacts and marked middle edges always routes. See [checks](cycle_demands.py).
+
+[Prescribing a forest](PrescribedForests.md). Every prescribed tree on labels at mutual distance at least three routes through globally distinct internal vertices. A joint formula handles competition with two-edge trees within groups. See [checks](prescribed_forests.py).
 
 [Rooted paths through distinct contacts](RootedPaths.md). Every independent set at maximum order spans a subdivided tree with paths of length two or three and globally disjoint interiors, for every choice of root. See [checks](rooted_paths.py).
 
