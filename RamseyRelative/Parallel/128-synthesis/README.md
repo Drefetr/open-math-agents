@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous choices on rotated triangles](TriangleChoices.md).** Any two corners per group can be taken together. Separate common selections permit or block these choices. See [checks](triangle_choices.py).
+**Start with [free and blocked choices on the same selections](ChoiceLayers.md).** Almost all vertices split into O(C) layers with exact exchanges on any fixed list of maxima. See [checks](choice_layers.py).
+
+[Simultaneous choices on rotated triangles](TriangleChoices.md). Any two corners per group can be taken together. Separate common selections permit or block these choices. See [checks](triangle_choices.py).
 
 [Rotating a dense link to obtain supported mandatory edges](RotatedPins.md). One simultaneous change gives many mandatory edges with surviving tips, even from pins that had lost all exterior support. See [checks](rotated_pins.py).
 

@@ -68,10 +68,10 @@ $$
 choose an intrinsic selection of size $r_0-h$ there. The same blocked-choice and load statements apply with the seed retained. Additional records are singletons forming a triangle with the endpoint and a seed vertex. No conflict uses the endpoint and two seed points. This gives an affordable reduction if the simultaneous blocks cannot occur, since the remainder then has rank at most $r_0-h-1$. Here $t\le r_0/2$ by (2).
 
 **One exterior for every choice.** There is also a single set on which to test the seed after reserving all the choices. Put $U=W_0-N_G[B]$. If $Z$ hits all triangles of $G[U]$ with an edge tipped by the seed, every intrinsic selection in $G[U-Z]$ can accompany the seed and any two corners per group. Hence
-$
+$$
  |Z|\ge |U|-M(r_0-2t)
  \ge s_0+M(r_0)-M(r_0-2t)-3t(C+1).
-$
+$$
 This remains of order at least $C^2/\log C$ at the scale below. In fact one may enlarge $U$ by replacing $N_G[B]$ by the union of $B$, all vertices of $W_0$ incident to a bare or seed-tipped edge to $B$, and all vertices of $W_0$ in a triangle with two corners. For this enlargement one must **also** hit triangles of the enlarged exterior with an edge tipped by a corner. This accounts for conflicts using one corner and two selected points, just as for the seed.
 
 ## 4. Scale and limitation
