@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering order from sets of exterior contacts](ContactExpansion.md).** A shared collection of rows gives a conditional order gain. Failure forces dense contacts between sets or a trace escaping every set. See [checks](contact_expansion.py).
+**Start with [paying for a deletion with matched template sites](MatchedContacts.md).** A full Ramsey template can recover extra vertices while keeping contact rows. This excludes coverage by two safe near-maxima at the basic deficit threshold. See [checks](matched_contacts.py).
+
+[Recovering order from sets of exterior contacts](ContactExpansion.md). A shared collection of rows gives a conditional order gain. Failure forces dense contacts between sets or a trace escaping every set. See [checks](contact_expansion.py).
 
 [One choice of owners for many exterior selections](CommonOwners.md). A marked switch extends the single-selection range and a conditional probability bound gives a common payment across exponentially many comparisons. See [checks](common_owners.py).
 
