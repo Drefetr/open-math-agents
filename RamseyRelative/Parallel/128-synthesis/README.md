@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one independent family against several prescribed maxima](StrictRequests.md).** An order bound supplies simultaneous strict Hall certificates without assuming forced companions. See [checks](strict_requests.py).
+**Start with [distinct extra entrants and the cost of reusing them](EntrantPaths.md).** One family forces disjoint two-edge paths to additional entrants in every new maximum. A cubic bound limits reuse across maxima. See [checks](entrant_paths.py).
+
+[One independent family against several prescribed maxima](StrictRequests.md). An order bound supplies simultaneous strict Hall certificates without assuming forced companions. See [checks](strict_requests.py).
 
 [Forced companions and a forest in one maximum](CompanionForest.md). Individual implications descend in marked degree. Joint requests give a strict Hall bound on actual blockers for every projection in a single maximum. See [checks](companion_forest.py).
 
