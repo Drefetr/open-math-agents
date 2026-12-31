@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying only for changed erasure columns](ColumnLoads.md).** One packing combines actual witnesses and replacements. The rank loss depends on replaced demand and a single set obstructs every alternative for each changed column. See [checks](column_loads.py).
+**Start with [fractional order and separated traces](FractionalColumns.md).** A small fractional gap bounds rank loss at full demand. A failed assignment forces a two-level fractional recovery and trace separation under explicit size conditions. See [checks](fractional_columns.py).
+
+[Paying only for changed erasure columns](ColumnLoads.md). One packing combines actual witnesses and replacements. The rank loss depends on replaced demand and a single set obstructs every alternative for each changed column. See [checks](column_loads.py).
 
 [Simultaneous restoration on both sides of an erasure](RestorationTable.md). A large induced matching supports linear restoration at both endpoints. Competing demands either have disjoint whole witnesses or force common terminal reuse. Smaller-cap comparison supplies a disjoint replacement table at explicit rank loss. See [checks](restoration_table.py).
 
