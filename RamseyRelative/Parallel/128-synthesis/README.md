@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for reverse assignments across deficit scales](ScalePayments.md).** A logarithmically weighted test on Ramsey differences forces a simultaneous omission bill exceeding the actual deficit. See [checks](scale_payments.py).
+**Start with [two disjoint pairs without a Ramsey jump hypothesis](FreeExchanges.md).** Every exterior near-maximum on the cleared cut pays more than its deficit at width two. See [checks](free_exchanges.py).
+
+[Paying for reverse assignments across deficit scales](ScalePayments.md) gives a weighted test on Ramsey differences for larger widths. See [checks](scale_payments.py).
 
 [Repeated tips on one exterior selection](JointTips.md) places many groups together with a matching of additional blockers across all centres. See [checks](joint_tips.py).
 
