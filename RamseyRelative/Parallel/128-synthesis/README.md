@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the boundary of a pooled region](PoolBoundary.md).** A connected family near Ramsey order survives every mixing on one pool. Whole-region deletion and a concentrated sub-sample both recover order. A genuine failure must provide one exterior witness against all local returns. See [checks](pool_boundary.py).
+**Start with [concentrated copies and surviving triangle supports](ConcentratedCopies.md).** Counting common extensions gives a size-only recovery on triangle-free pools. Otherwise one fixed sample can require disjoint pairs with tips on both sides of a physical deletion. See [checks](concentrated_copies.py).
+
+[The boundary of a pooled region](PoolBoundary.md). A connected family near Ramsey order survives every mixing on one pool. Whole-region deletion and a concentrated sub-sample both recover order. A genuine failure must provide one exterior witness against all local returns. See [checks](pool_boundary.py).
 
 [A common price for simultaneous exchanges](PackedPrices.md). Disjoint entrant sets can share the same price on all their distinguished points. A base omission earned by one list can pay for another. See [checks](packed_prices.py).
 
