@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [maximal link traces and ordered matchings](MaximalLinkTraces.md).** Reusing whole blockers across levels forces many separated inclusion-maximal selections or a long sequence of triangle matchings in one link. See [checks](maximal_link_traces.py).
+**Start with [complementary rows and the factor two](ComplementRows.md).** For arbitrary triangle links, every recovery bill strictly below twice the deficit by a fixed proportion forces exponentially many separated maximal selections. The quadratic prefix method has exact limiting coefficient two. See [checks](complement_rows.py).
+
+[Maximal link traces and ordered matchings](MaximalLinkTraces.md). Reusing whole blockers across levels forces many separated inclusion-maximal selections or a long sequence of triangle matchings in one link. See [checks](maximal_link_traces.py).
 
 [Frequently demanded contacts](TraceCore.md). A common peeling and completion argument forces one surviving trace to use many contacts that each occur in exponentially many separated demands. See [checks](trace_core.py).
 
