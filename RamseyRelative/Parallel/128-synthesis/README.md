@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [splitting matched pairs while blocking a common comparison set](SplitPairs.md).** Both choices of endpoints, supplemented by free owners, split into growing numbers of classes each excluding the whole comparison set. See [checks](split_pairs.py).
+**Start with [paying for returns across all sample sizes](IntegratedReturns.md).** One contact count forces large exterior blocker lists in a dense region and gives a harmonic Ramsey test at the full cap. See [checks](integrated_returns.py).
+
+[Splitting matched pairs while blocking a common comparison set](SplitPairs.md). Both choices of endpoints, supplemented by free owners, split into growing numbers of classes each excluding the whole comparison set. See [checks](split_pairs.py).
 
 [Exterior blockers or simultaneous matchings with private tips](ExteriorFans.md). If disjoint comparison stalls, repeated greedy matchings cover almost every remaining owner even after reserving polynomially many tips per edge. See [checks](exterior_fans.py).
 
