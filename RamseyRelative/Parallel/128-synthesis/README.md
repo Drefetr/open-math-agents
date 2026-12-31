@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a common exceptional set for exterior returns](LinearCore.md).** A linear penalty retains almost the entire order and rank. A single exceptional set controls all original maxima and the scalar control tests the limits of Ramsey growth. See [checks](linear_core.py).
+**Start with [forcing a maximum out of a low-price set](PartialRows.md).** One partial request tests concentration. Failure of simultaneous compensation forces large common-neighbour sets on both sides of the price cut or many split triangles at one outside point. See [checks](partial_rows.py).
+
+[A common exceptional set for exterior returns](LinearCore.md). A linear penalty retains almost the entire order and rank. A single exceptional set controls all original maxima and the scalar control tests the limits of Ramsey growth. See [checks](linear_core.py).
 
 [Paying for returns across all sample sizes](IntegratedReturns.md). One contact count forces large exterior blocker lists in a dense region and gives a harmonic Ramsey test at the full cap. See [checks](integrated_returns.py).
 
