@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [carrying copy prices through greedy deletions](ForestPrices.md).** Marked interactions forming a forest cost no extra marks. A single list gives conditional witnesses or cycles throughout the deletion chain. See [checks](forest_prices.py).
+**Start with [conditional depth and common neighbours](PairedDepth.md).** Two deficits summing to the greedy deletion bill force a common selection and a contact bound. Variable losses pay for complete bipartite interactions. See [checks](paired_depth.py).
+
+[Carrying copy prices through greedy deletions](ForestPrices.md). Marked interactions forming a forest cost no extra marks. A single list gives conditional witnesses or cycles throughout the deletion chain. See [checks](forest_prices.py).
 
 [Spending the mark saving on simultaneous returns](MarkedDepth.md). Greedy openings exclude the tight eligible rank and force common selections at the largest deficit. A two-row test gives active common neighbours, with a conditional level one below the ceiling. See [checks](marked_depth.py).
 
