@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for lost returns](PathPayments.md).** Keep some exterior conflicts and use a triangle-free auxiliary graph to pay for paths that occur together. Includes a matching test and a family separating this construction from fixed labels. See [checks](path_payments.py).
+**Start with [choosing exterior contacts simultaneously](JointRouting.md).** A relation on return positions reduces joint projection choices to 2-SAT for each template. The minimum deletion price counts actual surviving tips and implication certificates. See [checks](joint_routing.py).
+
+[Paying for lost returns](PathPayments.md) gives the preceding results. Keep some exterior conflicts and use a triangle-free auxiliary graph to pay for paths that occur together. Includes a matching test and a family separating this construction from fixed labels. See [checks](path_payments.py).
 
 [Returning smaller extremizers by adding exterior edges](ExteriorEdges.md) gives the previous result. Project incompatible choices to one smaller graph. A first failure must pay for the triangles through required edges, forcing a disjoint path packing at every pair after a common neighbourhood deletion. See [checks](exterior_edges.py).
 
