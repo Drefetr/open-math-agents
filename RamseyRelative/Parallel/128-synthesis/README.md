@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [timing first omissions](TipTiming.md).** A weighted flow couples the arrival of each opposite pair to the first disappearance of its actual triangle tip. See [checks](tip_timing.py).
+**Start with [private triangle arrays](PrivateArrays.md).** Grouping random arrival times gives distinct erasure maxima for all cells of a rectangle. Each retains every other cell tip. See [checks](private_arrays.py).
+
+[Timing first omissions](TipTiming.md). A weighted flow couples the arrival of each opposite pair to the first disappearance of its actual triangle tip. See [checks](tip_timing.py).
 
 [Separating competing pairs once](JointSeparation.md). Every assignment of required conflicts to shared requests has a joint logarithmic cost. Local high chromatic number alone does not ensure it. See [checks](joint_separation.py).
 
