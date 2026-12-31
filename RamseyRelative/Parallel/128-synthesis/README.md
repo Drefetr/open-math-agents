@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joint returns and openings beyond the cap](JointReturns.md).** A joint return bound extends simultaneous comparisons to $k\le C^{16/15}$ at the least Ramsey depth. One near-maximum can contain a prescribed safe seed and avoid a prescribed region. See [checks](joint_returns.py).
+**Start with [supported pairs in large return pools](SupportedPools.md).** Simultaneous escape holds through $C^{15/14}$ deletions under the joint budget. Through $C^{8/7}$ deletions a failure forces disjoint groups with robust internal and exterior witnesses. See [checks](supported_pools.py).
+
+[Joint returns and openings beyond the cap](JointReturns.md). A joint return bound extends simultaneous comparisons to $k\le C^{16/15}$ at the least Ramsey depth. One near-maximum can contain a prescribed safe seed and avoid a prescribed region. See [checks](joint_returns.py).
 
 [Short requests at every scale](ShortRequests.md). Levels on omission requests give a common regional bound at margins zero through four. At two extra points it permits order $\sqrt C/\log^{5/2} C$ comparisons even at the full opening. See [checks](request_levels.py).
 
