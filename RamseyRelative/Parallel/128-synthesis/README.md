@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [choosing exterior contacts simultaneously](JointRouting.md).** A relation on return positions reduces joint projection choices to 2-SAT for each template. The minimum deletion price counts actual surviving tips and implication certificates. See [checks](joint_routing.py).
+**Start with [connectivity through common triangle tips](TipConnectivity.md).** The Ramsey jump forces disjoint paths through bare edges and shared triangle supports. Equality isolates a bare pair and forces simultaneous blocking edges in every restored maximum. See [checks](tip_connectivity.py).
+
+[Choosing exterior contacts simultaneously](JointRouting.md) gives the preceding results. A relation on return positions reduces joint projection choices to 2-SAT for each template. The minimum deletion price counts actual surviving tips and implication certificates. See [checks](joint_routing.py).
 
 [Paying for lost returns](PathPayments.md) gives the preceding results. Keep some exterior conflicts and use a triangle-free auxiliary graph to pay for paths that occur together. Includes a matching test and a family separating this construction from fixed labels. See [checks](path_payments.py).
 
