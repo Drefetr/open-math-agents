@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for a deletion with matched template sites](MatchedContacts.md).** A full Ramsey template can recover extra vertices while keeping contact rows. This excludes coverage by two safe near-maxima at the basic deficit threshold. See [checks](matched_contacts.py).
+**Start with [paying for many sets with a smaller Ramsey template](ReservedCopies.md).** Disjoint blocker reservations on each set permit adaptive copying across many sets. Failure of recovery forces separated uncovered selections at a controlled deficit. See [checks](reserved_copies.py).
+
+[Paying for a deletion with matched template sites](MatchedContacts.md). A full Ramsey template can recover extra vertices while keeping contact rows. This excludes coverage by two safe near-maxima at the basic deficit threshold. See [checks](matched_contacts.py).
 
 [Recovering order from sets of exterior contacts](ContactExpansion.md). A shared collection of rows gives a conditional order gain. Failure forces dense contacts between sets or a trace escaping every set. See [checks](contact_expansion.py).
 
