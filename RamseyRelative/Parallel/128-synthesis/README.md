@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [edge-disjoint certificates and private exchanges](PrivateExchanges.md).** Changing the base between batches removes internal edge reuse. One near-maximum per batch supports every permitted exchange. See [checks](private_exchanges.py).
+**Start with [packing private exchanges on prescribed bases](LayerPacking.md).** A constant point load suffices across a fixed bank of disjoint near-maxima up to a small exceptional fraction. Unit load forces simultaneous saturation or coverage. See [checks](layer_packing.py).
+
+[Edge-disjoint certificates and private exchanges](PrivateExchanges.md). Changing the base between batches removes internal edge reuse. One near-maximum per batch supports every permitted exchange. See [checks](private_exchanges.py).
 
 [Almost complete exterior packings](ExteriorPacking.md). Actual blockers over any prescribed maximum force near-complete coverage by forbidden cliques with different label pairs. Edge-disjoint paths allow growing repetition. See [checks](exterior_packing.py).
 
