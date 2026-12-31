@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [exterior traces and conditional recovery](ExteriorTraces.md).** Ordered exchanges force disjoint actual cliques at every pair of representatives. Bipartite or small link pieces permit recovery against all completions of a prescribed exterior. See [checks](exterior_traces.py).
+**Start with [paired sites and exact maxima](PairedSites.md).** Two sites can pay against every completion of an exterior by jointly excluding closed stars. Only exact maxima remain for the one-site test. See [checks](paired_sites.py).
+
+[Exterior traces and conditional recovery](ExteriorTraces.md). Ordered exchanges force disjoint actual cliques at every pair of representatives. Bipartite or small link pieces permit recovery against all completions of a prescribed exterior. See [checks](exterior_traces.py).
 
 [Joint blocker coverage](JointShadows.md). Counting blockers covered by the entire selection removes the ordered matching alternative for arbitrary fixed bill-to-deficit ratios. Uniform templates also give a superlinear range. See [checks](joint_shadows.py).
 
