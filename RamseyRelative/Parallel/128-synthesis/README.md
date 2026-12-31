@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joint blocker coverage](JointShadows.md).** Counting blockers covered by the entire selection removes the ordered matching alternative for arbitrary fixed bill-to-deficit ratios. Uniform templates also give a superlinear range. See [checks](joint_shadows.py).
+**Start with [exterior traces and conditional recovery](ExteriorTraces.md).** Ordered exchanges force disjoint actual cliques at every pair of representatives. Bipartite or small link pieces permit recovery against all completions of a prescribed exterior. See [checks](exterior_traces.py).
+
+[Joint blocker coverage](JointShadows.md). Counting blockers covered by the entire selection removes the ordered matching alternative for arbitrary fixed bill-to-deficit ratios. Uniform templates also give a superlinear range. See [checks](joint_shadows.py).
 
 [Complementary rows and the factor two](ComplementRows.md). For arbitrary triangle links, every recovery bill strictly below twice the deficit by a fixed proportion forces exponentially many separated maximal selections. The quadratic prefix method has exact limiting coefficient two. See [checks](complement_rows.py).
 
