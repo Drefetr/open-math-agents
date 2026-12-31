@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [synchronizing the competing contacts](SynchronizedContacts.md).** One graph supports independent switches with an exact rank formula on fixed witnesses. A Ramsey cover bound also forces a common excess surviving every switch at the linear scale. See [checks](synchronized_contacts.py).
+**Start with [a quadratic cost for the union of possible contacts](ContactBudget.md).** A partition inequality gives linear regions with disjoint whole conflicts across every cut, even with adaptive vertex and edge costs. Failed columns supply parallel matchings at the deletion budget. See [checks](contact_budget.py).
+
+[Synchronizing the competing contacts](SynchronizedContacts.md). One graph supports independent switches with an exact rank formula on fixed witnesses. A Ramsey cover bound also forces a common excess surviving every switch at the linear scale. See [checks](synchronized_contacts.py).
 
 [Distinct outside witnesses or separated excesses](WitnessDeletions.md). Whole-conflict initialization keeps every later excess safe in one fixed graph. Paying for all record points gives a Ramsey-priced disjoint packing across stages. See [checks](witness_deletions.py).
 
