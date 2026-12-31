@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous restorations and forced supports](ForcedSupports.md).** The order bound counts restored tips after a common deletion and repeated contact replacements. A tight separator requires blocking triangles that survive at all three vertices. See [checks](forced_supports.py).
+**Start with [forcing prescribed vertices into a common safe selection](CommonRequests.md).** One new vertex can force many requests in a smaller extremizer. The joint rank formula handles overlapping neighbourhoods, with an explicit mark cost at first-failure order. See [checks](common_requests.py).
+
+[Simultaneous restorations and forced supports](ForcedSupports.md) gives the preceding results. The order bound counts restored tips after a common deletion and repeated contact replacements. A tight separator requires blocking triangles that survive at all three vertices. See [checks](forced_supports.py).
 
 [Connectivity through common triangle tips](TipConnectivity.md) gives the preceding result. The Ramsey jump forces disjoint paths through bare edges and shared triangle supports. Equality isolates a bare pair and forces simultaneous blocking edges in every restored maximum. See [checks](tip_connectivity.py).
 
