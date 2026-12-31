@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adding the prices of overlapping rows](OverlapPrices.md).** Arbitrary intersection patterns and grouped triangle blockers are allowed. Only one used row must be restored. See [checks](overlap_prices.py).
+**Start with [full recovery or concentrated near-maxima](PrivateDepth.md).** With unrestricted overlap, logarithmic private prices suffice for full recovery at comparable depths. Failure forces exponential separation on one row. See [checks](private_depth.py).
+
+[Adding the prices of overlapping rows](OverlapPrices.md). Arbitrary intersection patterns and grouped triangle blockers are allowed. Only one used row must be restored. See [checks](overlap_prices.py).
 
 [Recovering rows with shared contacts](SharedRows.md). A Ramsey record supplies the expansion to reuse one avoided set across arbitrary numbers of rows. This works even with zero individual deficits. See [checks](shared_rows.py).
 
