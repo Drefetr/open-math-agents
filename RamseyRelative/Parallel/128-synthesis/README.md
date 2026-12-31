@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [lost triangle supports and exterior refunds](LostTips.md).** An exact weighted charge and a matching at a deleted tip separate physical deletion from frozen copying. A connected family admits a linear joint gain despite unchanged rank on the initial deletion and optimal frozen fractional weights. See [checks](lost_tips.py).
+**Start with [simultaneous recovery across deficit thresholds](LayeredRecovery.md).** Reusing contact rows gives a single profile sum and a mean square bound on survivor deficits after every common deletion. On stars it beats any one successful-row threshold by a logarithmic factor. See [checks](layered_recovery.py).
+
+[Lost triangle supports and exterior refunds](LostTips.md). An exact weighted charge and a matching at a deleted tip separate physical deletion from frozen copying. A connected family admits a linear joint gain despite unchanged rank on the initial deletion and optimal frozen fractional weights. See [checks](lost_tips.py).
 
 [Exact direct routing and cut refunds](FullStarts.md). All labels now receive full starts with physical separation. A cut can refund arbitrary excess hits, giving a linear gain on a family where full payment breaks even. See [checks](full_starts.py).
 
