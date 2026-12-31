@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [choosing shores when adding copies](ShoreCopies.md).** An exact projection rule permits simultaneous restricted copies and repairs the repeated-tip example. Failure requires competing choices or odd link cycles at both ends of disjoint missed requests. See [checks](shore_copies.py).
+**Start with [returning copies after paying for projection errors](ProjectionPrices.md).** Rank slack pays for lost triangles. Failure forces disjoint original conflicts in one excess. An infinite family separates two failing installations from a successful one. See [checks](projection_prices.py).
+
+[Choosing shores when adding copies](ShoreCopies.md). An exact projection rule permits simultaneous restricted copies and repairs the repeated-tip example. Failure requires competing choices or odd link cycles at both ends of disjoint missed requests. See [checks](shore_copies.py).
 
 [Concentrated copies and surviving triangle supports](ConcentratedCopies.md). Counting common extensions gives a size-only recovery on triangle-free pools. Otherwise one fixed sample can require disjoint pairs with tips on both sides of a physical deletion. See [checks](concentrated_copies.py).
 
