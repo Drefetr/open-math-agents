@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reusing independent sets from earlier updates](SharedHistory.md).** Tracking which pairs received large weights together raises the forced overlap to order log C / log log C for both coverage rules. See [checks](shared_history.py).
+**Start with [one residual graph for all large regions](ResidualGraph.md).** One subgraph retains many edge-disjoint original conflicts in every large region while limiting edges with few local common neighbours in every small set. See [checks](residual_graph.py).
+
+[Reusing independent sets from earlier updates](SharedHistory.md). Tracking which pairs received large weights together raises the forced overlap to order log C / log log C for both coverage rules. See [checks](shared_history.py).
 
 [Sampling overlapping safe sets by current weight](WeightGroups.md). Sparse bare edges force growing overlap in every safe-set cover of triangles. One-sided exclusions now work without prior coverage by tips. See [checks](weight_groups.py).
 
