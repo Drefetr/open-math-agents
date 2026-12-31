@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [spending the order left after recovery](RecoveryLayers.md).** The same deletion pays for the Ramsey construction and for deficits of requests on the same labels. The bound covers several deficit levels and does not require exact recovery. See [checks](recovery_layers.py).
+**Start with [closing paths of compatible requests](PathClosure.md).** At maximum order compatible chains force shared neighbours between their ends. Disjoint chains force distinct contacts, and the unmarked components are independent. See [checks](path_closure.py).
+
+[Spending the order left after recovery](RecoveryLayers.md). The same deletion pays for the Ramsey construction and for deficits of requests on the same labels. The bound covers several deficit levels and does not require exact recovery. See [checks](recovery_layers.py).
 
 [Simultaneous requests after exact order recovery](TightOrderRequests.md). At maximum order a tight cover forces one intrinsic maximum with all requested labels. A short-distance veto can spend the full deletion cost. See [checks](tight_order_requests.py).
 
