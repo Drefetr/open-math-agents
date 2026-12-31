@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering order from independent transversals](TransversalRows.md).** A low-deficit cover must have very few independent choices after any one index is omitted. Ramsey order excludes coverage by three safe near-maxima. See [checks](transversal_rows.py).
+**Start with [simultaneous recovery from neighbourhood rows](NeighbourhoodReservations.md).** At the exact deficit threshold, sublinear openings of polynomial size require polynomially many covering near-maxima. The proof permits arbitrary overlap and dense crossing edges. See [checks](neighbourhood_reservations.py).
+
+[Recovering order from independent transversals](TransversalRows.md). A low-deficit cover must have very few independent choices after any one index is omitted. Ramsey order excludes coverage by three safe near-maxima. See [checks](transversal_rows.py).
 
 [A common rank after arbitrary small restorations](RestorationBand.md). Ramsey order forces a narrow band of escaping selections and a shared bound on all rank improvements there. See [checks](restoration_band.py).
 
