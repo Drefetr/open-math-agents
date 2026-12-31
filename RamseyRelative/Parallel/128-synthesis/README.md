@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [disjoint paths and fixed ownership](PathParity.md).** Last steps recover the full count with a sharp bound on changes of starting labels. A parity family separates fixed and adaptive ownership. See [checks](path_parity.py).
+**Start with [arbitrary multipartite matching inside one maximum base](UniversalPaths.md).** Adaptive ownership still permits unbounded packing gaps with strict payment and simultaneous withdrawals. The vertices enforcing incompatibility give an actual recovery throughout the family. See [checks](universal_paths.py).
+
+[Disjoint paths and fixed ownership](PathParity.md). Last steps recover the full count with a sharp bound on changes of starting labels. A parity family separates fixed and adaptive ownership. See [checks](path_parity.py).
 
 [Routing a whole path inside one selection](CoherentPaths.md). Matching endpoints after local routing keeps each path in a single witness. A common terminal can pay for an unbounded gain despite full pooled flow. See [checks](coherent_paths.py).
 
