@@ -30,7 +30,7 @@ $$
  \boxed{\displaystyle |S\cap H|\ge
        \frac{|P|^2}{(C+1)|P|+|Z|(h+d_h)C^2}.}                    \tag{3}
 $$
-In fact take any independent set $A$ in the graph just constructed. A random ordering, retaining vertices earlier than all their neighbours, gives size at least the displayed bound by Cauchy?Schwarz. Put $R=N(A)\cap Z$. It is safe since each constituent row is safe and distinct rows are anticomplete. A bare neighbour in $Z$ of any label is isolated in $G[R]$, even if rows overlap.
+In fact take any independent set $A$ in the graph just constructed. A random ordering, retaining vertices earlier than all their neighbours, gives size at least the displayed bound by Cauchy-Schwarz. Put $R=N(A)\cap Z$. It is safe since each constituent row is safe and distinct rows are anticomplete. A bare neighbour in $Z$ of any label is isolated in $G[R]$, even if rows overlap.
 
 Add one vertex seeing just $R$. No four-clique forms and no old bare edge gains a tip. By maximum order an original maximum $S$ can accompany the new vertex. Thus $S$ avoids the isolates of the row and takes no edge in it. Consequently
 $$
