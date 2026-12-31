@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [growing the veto lists in one erasure witness](GrowingVetoes.md).** Each successful step forces two new classes. Nearby vertices give a list-colouring obstruction and a simultaneous matching. Separated steps share one cubic cap bound. See [checks](growing_vetoes.py).
+**Start with [matching colours across different links](ColourMatchings.md).** Simultaneous matchings give a finite trace inequality and an $O((C\log(2C))^{1/3})$ diameter bound for arbitrary links. See [checks](colour_matchings.py).
+
+[Growing the veto lists in one erasure witness](GrowingVetoes.md). Each successful step forces two new classes. Nearby vertices give a list-colouring obstruction and a simultaneous matching. Separated steps share one cubic cap bound. See [checks](growing_vetoes.py).
 
 [Three simultaneous vetoes on a marked edge](ThreeVetoes.md). The endpoints and the actual selected tips force shared first steps and an obstruction in every colouring of a distant link. See [checks](three_vetoes.py).
 
