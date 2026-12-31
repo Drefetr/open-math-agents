@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying against both deficits](BothDeficits.md).** Retaining existing blockers and adding a small number of new lists gives a simultaneous price above the sum of the two deficits. See [checks](both_deficits.py).
+**Start with [a sparse cover or a payment after all deductions](SparseCutPayments.md).** Failure of the full net margin forces near-perfect matchings in sparse covers of the actual mixed conflicts on two prescribed selections. See [checks](sparse_cut_payments.py).
+
+[Paying against both deficits](BothDeficits.md). Retaining existing blockers and adding a small number of new lists gives a simultaneous price above the sum of the two deficits. See [checks](both_deficits.py).
 
 [Choosing the expensive comparison after the labels](AdaptiveComparisons.md) gives simultaneous insertion, disjoint blockers and common starts on several prescribed sets. See [checks](adaptive_comparisons.py).
 
