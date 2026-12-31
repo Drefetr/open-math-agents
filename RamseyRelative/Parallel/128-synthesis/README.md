@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returns and local pairs in one matching](JointPool.md).** Large intrinsic selections determine which requests can return or supply two sites. A joint Hall formula reserves one representative per label for the failure of paired rows. See [checks](joint_pool.py).
+**Start with [using all Ramsey vertices for grouped requests](GroupedRequests.md).** A compatible group of size $b$ supplies $M(b)$ sites. A nested matching formula optimizes the return and the partition together and locates missing gains in actual row contacts. See [checks](grouped_requests.py).
+
+[Returns and local pairs in one matching](JointPool.md). Large intrinsic selections determine which requests can return or supply two sites. A joint Hall formula reserves one representative per label for the failure of paired rows. See [checks](joint_pool.py).
 
 [Local pairs for simultaneous returns](LocalPairs.md). Adjacent labels can each supply two sites using separate link colourings. An exact parity test prices deletion and recovery together, with a canonical test at every vertex even when all edges are marked. See [checks](local_pairs.py).
 
