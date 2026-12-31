@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [spending the mark saving on simultaneous returns](MarkedDepth.md).** Greedy openings exclude the tight eligible rank and force common selections at the largest deficit. A two-row test gives active common neighbours, with a conditional level one below the ceiling. See [checks](marked_depth.py).
+**Start with [carrying copy prices through greedy deletions](ForestPrices.md).** Marked interactions forming a forest cost no extra marks. A single list gives conditional witnesses or cycles throughout the deletion chain. See [checks](forest_prices.py).
+
+[Spending the mark saving on simultaneous returns](MarkedDepth.md). Greedy openings exclude the tight eligible rank and force common selections at the largest deficit. A two-row test gives active common neighbours, with a conditional level one below the ceiling. See [checks](marked_depth.py).
 
 [Forcing completions while withdrawing contacts](CompletionVetoes.md). At tight price one full-order graph forces returns through every unused label with prescribed vetoes. The arbitrary-demand controls admit a gain. See [checks](completion_vetoes.py).
 
