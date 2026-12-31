@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sparse requests and dense packings of short paths](SparseRequests.md).** Logarithmic requests force nearly quadratic packings on separated labels at maximum order. Pair requests have a sharp lower ceiling. See [checks](sparse_requests.py).
+**Start with [almost complete exterior packings](ExteriorPacking.md).** Actual blockers over any prescribed maximum force near-complete coverage by forbidden cliques with different label pairs. Edge-disjoint paths allow growing repetition. See [checks](exterior_packing.py).
+
+[Sparse requests and dense packings of short paths](SparseRequests.md). Logarithmic requests force nearly quadratic packings on separated labels at maximum order. Pair requests have a sharp lower ceiling. See [checks](sparse_requests.py).
 
 [Spending insertion and the pool price separately](TwoPositions.md). Independent labels fund two Ramsey positions each under a truncated price. Common deletions are paid once, and clean matchings force two witnesses per pair after local withdrawals, up to slack. See [checks](two_positions.py).
 
