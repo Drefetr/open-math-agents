@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the sharp batch boundary](BatchBoundary.md).** The former order-only batch premise was impossible for two or more new blocks. At the sharp boundary each occurs individually. A common extremizer test distinguishes simultaneous occurrence. See [checks](batch_boundary.py).
+**Start with [returning smaller extremizers by adding exterior edges](ExteriorEdges.md).** Project incompatible choices to one smaller graph. A first failure must pay for the triangles through required edges, forcing a disjoint path packing at every pair after a common neighbourhood deletion. See [checks](exterior_edges.py).
+
+[The sharp batch boundary](BatchBoundary.md) gives the preceding results. The former order-only batch premise was impossible for two or more new blocks. At the sharp boundary each occurs individually. A common extremizer test distinguishes simultaneous occurrence. See [checks](batch_boundary.py).
 
 [Forcing joint witnesses](ForcingBlocks.md) gives the preceding results. The completion, degree and sampling criteria are unchanged. See [checks](forcing_blocks.py).
 
