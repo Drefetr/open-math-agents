@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returning the unfinished part of a pool](PoolRounds.md).** Every independent pool admits ordered disjoint contacts in doubly logarithmically many rounds. A flow formula tests all subpools for each projection. See [checks](pool_rounds.py).
+**Start with [reattaching the boundary of a tight return](TightBoundary.md).** A two-class return with full residual order excludes a triangle-free edge-critical remainder. An independent boundary subset can be reattached in one smaller-cap test, charging exceptional edges and their actual supports. See [checks](tight_boundary.py).
+
+[Returning the unfinished part of a pool](PoolRounds.md) gives the preceding results. Every independent pool admits ordered disjoint contacts in doubly logarithmically many rounds. A flow formula tests all subpools for each projection. See [checks](pool_rounds.py).
 
 [Paying for a common matching by returning the whole pool](ReturnBudget.md) gives the preceding results. Endpoint and tip deletions share a common budget. A single matching covers all required labels in the low-surplus range. Across depths the shortages have an additive cost on one deletion sequence. See [checks](return_budget.py).
 
