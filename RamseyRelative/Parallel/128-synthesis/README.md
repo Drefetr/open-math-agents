@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one deficit budget across incompatible rows](ShallowCover.md).** A fractional cover by mergeable groups controls the total cost of answering every request, even at unit prices. See [checks](shallow_cover.py).
+**Start with [spending insertion and the pool price separately](TwoPositions.md).** Independent labels fund two Ramsey positions each under a truncated price. Common deletions are paid once, and clean matchings force two witnesses per pair after local withdrawals, up to slack. See [checks](two_positions.py).
+
+[One deficit budget across incompatible rows](ShallowCover.md). A fractional cover by mergeable groups controls the total cost of answering every request, even at unit prices. See [checks](shallow_cover.py).
 
 [One omission cover for overlapping requests](OmissionCover.md). A common exceptional set and a single weighted family of safe selections answer bounded collections of arbitrary blocks. The Ramsey price uses the unspent bill. See [checks](omission_cover.py).
 
