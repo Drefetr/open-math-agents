@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous exterior losses](ExteriorLosses.md).** A common loss formula prices the exterior of a joint witness. Doubled contacts force a global order inequality and give a sharp family for repeated neighbourhoods. See [checks](exterior_losses.py).
+**Start with [forcing joint witnesses](ForcingBlocks.md).** A prescribed family can be completed by Ramsey order. A degree test then supplies simultaneous new blocks, and a second batch test yields smaller-cap extremizers after deleting compulsory points. See [checks](forcing_blocks.py).
+
+[Simultaneous exterior losses](ExteriorLosses.md) gives the preceding results. A common loss formula prices the exterior of a joint witness. Doubled contacts force a global order inequality and give a sharp family for repeated neighbourhoods. See [checks](exterior_losses.py).
 
 [Joint witnesses for critical triangles](JointWitnesses.md) gives the preceding results. A failed projected matching constructs a larger joint witness. One fixed relaxation gives simultaneous Hall tests and Ramsey prices for all choices of triangles to retain. See [checks](joint_witnesses.py).
 
