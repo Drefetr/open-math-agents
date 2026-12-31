@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returning arbitrary owners after covering their individual links](ArbitraryOwners.md).** A fresh comparison bank clears the two-owner conflicts at a controlled additional cost. Synchronized disjoint reservations now reach almost every point of any prescribed maximum. See [checks](arbitrary_owners.py).
+**Start with [pricing covered links with three safe sets](ThreeBankPrice.md).** Random partial returns bound the covered owner count directly by the three deficits and maximum payment. One disjoint allocation meets a Ramsey jump test at every scale and occupies a positive fraction of the graph under small payment. See [checks](three_bank_price.py).
+
+[Returning arbitrary owners after covering their individual links](ArbitraryOwners.md). A fresh comparison bank clears the two-owner conflicts at a controlled additional cost. Synchronized disjoint reservations now reach almost every point of any prescribed maximum. See [checks](arbitrary_owners.py).
 
 [Completing the bank and packing both shores](BankCompletion.md). Almost every vertex of any prescribed maximum has a bipartite link on one common exterior. The previously uncovered portion admits disjoint matchings with synchronized adjacency to many exchange partners. See [checks](bank_completion.py).
 
