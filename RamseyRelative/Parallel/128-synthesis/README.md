@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [charging support loss to distinct exterior edges](TipCharges.md).** A failed assignment burns a matching of previously uncharged edges at each step. The common tip assignment has a minimum-cut test, and repeated cuts localize the ordered obstruction. See [checks](tip_charges.py).
+**Start with [paying for a common matching by returning the whole pool](ReturnBudget.md).** Endpoint and tip deletions share a common budget. A single matching covers all required labels in the low-surplus range. Across depths the shortages have an additive cost on one deletion sequence. See [checks](return_budget.py).
+
+[Charging support loss to distinct exterior edges](TipCharges.md) gives the preceding results. A failed assignment burns a matching of previously uncharged edges at each step. The common tip assignment has a minimum-cut test, and repeated cuts localize the ordered obstruction. See [checks](tip_charges.py).
 
 [Blocking contacts in one selection](SelectionLayers.md) gives the preceding results. Three matchings in a single selection cover all but its rank deficit. A second argument gives one matching across at most six selections at linear deletion cost. Failure with reserved tips forces a quantitative change of selection. See [checks](selection_layers.py).
 
