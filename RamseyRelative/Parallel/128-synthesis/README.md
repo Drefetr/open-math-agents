@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous arrivals](SimultaneousArrivals.md).** One Tutte cut certifies failure. Ramsey order bounds its size and yields a connectivity condition for delivery of an entire safe request. See [checks](simultaneous_arrivals.py).
+**Start with [simultaneous witness swaps](WitnessSwaps.md).** One Hall matching identifies the largest tight batch for a fixed anchor. Ramsey order rules out the pair obstruction in odd order and with a requested even anchor. See [checks](witness_swaps.py).
+
+[Simultaneous arrivals](SimultaneousArrivals.md) gives the preceding results. One Tutte cut certifies failure. Ramsey order bounds its size and yields a connectivity condition for delivery of an entire safe request. See [checks](simultaneous_arrivals.py).
 
 [Moving the selected region](RegionExchanges.md) gives the preceding results. For an actual erasure witness every exterior vertex can enter by one alternating cycle. The pairing may lose bare edges. See [checks](region_exchanges.py).
 
