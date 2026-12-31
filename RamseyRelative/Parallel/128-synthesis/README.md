@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [unrestricted multiplicities and class loads](ClassLoads.md).** Maximizing the sum of squares of twin class sizes forces strict load balance or a parity obstruction at one fractional optimum. A bounded equal-size layer contains an expanding region with quotient erasure witnesses. See [checks](class_loads.py).
+**Start with [routing exchanges through other labels](ExchangeFlow.md).** A deficient network cut gives a recovery in either fractional branch. At maximum order the expanding layer carries a linear number of paths through distinct base points and outside entrants. See [checks](exchange_flow.py).
+
+[Unrestricted multiplicities and class loads](ClassLoads.md). Maximizing the sum of squares of twin class sizes forces strict load balance or a parity obstruction at one fractional optimum. A bounded equal-size layer contains an expanding region with quotient erasure witnesses. See [checks](class_loads.py).
 
 [Variable copies and packing actual maxima](VariableCopies.md). Partial copying can gain order when full copying fails. The fractional barrier yields disjoint witnessed contacts. An integral obstruction can persist even in triangle-free graphs. See [checks](variable_copies.py).
 

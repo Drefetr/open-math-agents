@@ -19,7 +19,7 @@ For $0<\epsilon<1/(2nC)$ put $p_i=1+\epsilon w_i$. The **unique integer maximize
 $$
               |A\cap S|-|B\cap S|> C-w(S).                          \tag{2}
 $$
-Here and below ?nonempty disjoint equal-sized? refers to the two sets, not the classes. If a receiving class already has size $C$, take that class alone. Otherwise apply (1) to the unit transfers. In particular when $w_i\ge w_j$ there is a maximum containing $i$ and avoiding $j$. This uses no mark tie-break.
+Here and below the phrase 'nonempty disjoint equal-sized' refers to the two sets, not the classes. If a receiving class already has size $C$, take that class alone. Otherwise apply (1) to the unit transfers. In particular when $w_i\ge w_j$ there is a maximum containing $i$ and avoiding $j$. This uses no mark tie-break.
 
 **Erasing an entire contact.** Every quotient edge $ij$ admits a safe selection $W$ in $Q-ij$ with
 $$
