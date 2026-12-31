@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a quadratic cost for the union of possible contacts](ContactBudget.md).** A partition inequality gives linear regions with disjoint whole conflicts across every cut, even with adaptive vertex and edge costs. Failed columns supply parallel matchings at the deletion budget. See [checks](contact_budget.py).
+**Start with [three selections and a payment after all deductions](ProtectedPayment.md).** A protected insertion gives a full net payment under a bare-contact hypothesis. For general safe insertions, resistance forces simultaneous marked contacts across two prescribed selections. See [checks](protected_payment.py).
+
+[A quadratic cost for the union of possible contacts](ContactBudget.md). A partition inequality gives linear regions with disjoint whole conflicts across every cut, even with adaptive vertex and edge costs. Failed columns supply parallel matchings at the deletion budget. See [checks](contact_budget.py).
 
 [Synchronizing the competing contacts](SynchronizedContacts.md). One graph supports independent switches with an exact rank formula on fixed witnesses. A Ramsey cover bound also forces a common excess surviving every switch at the linear scale. See [checks](synchronized_contacts.py).
 
