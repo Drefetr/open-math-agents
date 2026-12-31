@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [moving the selected region](RegionExchanges.md).** For an actual erasure witness every exterior vertex can enter by one alternating cycle. The pairing may lose bare edges. See [checks](region_exchanges.py).
+**Start with [simultaneous arrivals](SimultaneousArrivals.md).** One Tutte cut certifies failure. Ramsey order bounds its size and yields a connectivity condition for delivery of an entire safe request. See [checks](simultaneous_arrivals.py).
+
+[Moving the selected region](RegionExchanges.md) gives the preceding results. For an actual erasure witness every exterior vertex can enter by one alternating cycle. The pairing may lose bare edges. See [checks](region_exchanges.py).
 
 [Adjacent classes and one-sided constraints](AdjacentClasses.md) gives the preceding decoder. Prescribe a matching edge and any disjoint singleton in odd order. Every admissible triple decodes. See the [decoder and checks](adjacent_classes.py).
 
