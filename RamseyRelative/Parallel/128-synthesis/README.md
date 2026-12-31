@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [packing private exchanges on prescribed bases](LayerPacking.md).** A constant point load suffices across a fixed bank of disjoint near-maxima up to a small exceptional fraction. Unit load forces simultaneous saturation or coverage. See [checks](layer_packing.py).
+**Start with [how many exchanges can share one trimming](ExchangeRadius.md).** A polynomial bound controls every exchange around a prescribed base. It forces many separate trimmings on most packed layers and separates actual erasure witnesses. See [checks](exchange_radius.py).
+
+[Packing private exchanges on prescribed bases](LayerPacking.md). A constant point load suffices across a fixed bank of disjoint near-maxima up to a small exceptional fraction. Unit load forces simultaneous saturation or coverage. See [checks](layer_packing.py).
 
 [Edge-disjoint certificates and private exchanges](PrivateExchanges.md). Changing the base between batches removes internal edge reuse. One near-maximum per batch supports every permitted exchange. See [checks](private_exchanges.py).
 
