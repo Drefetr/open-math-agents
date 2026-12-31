@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reverse assignments and a common deletion budget](ReverseStars.md).** Failure to pack disjoint pairs forces a polynomial contact bill and globally distinct tips on large stars. See [checks](reverse_stars.py).
+**Start with [repeated tips on one exterior selection](JointTips.md).** Many groups coexist with a matching of additional blockers across all centres. See [checks](joint_tips.py).
+
+[Reverse assignments and a common deletion budget](ReverseStars.md) forces a polynomial contact bill and globally distinct tips on large stars when reverse packing fails. See [checks](reverse_stars.py).
 
 [The exterior of a stalled maximum](ExteriorContacts.md) gives logarithmic simultaneous omission prices and a higher active contact scale for near maxima. See [checks](exterior_contacts.py).
 
