@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing prescribed vertices into a common safe selection](CommonRequests.md).** One new vertex can force many requests in a smaller extremizer. The joint rank formula handles overlapping neighbourhoods, with an explicit mark cost at first-failure order. See [checks](common_requests.py).
+**Start with [common maxima by exchanging missing vertices](RequestExchanges.md).** A missing request pays for a deletion. For unmarked requests the excess of length-three paths over vertices bounds the deficit component by component. See [checks](request_exchanges.py).
+
+[Forcing prescribed vertices into a common safe selection](CommonRequests.md) gives the preceding results. One new vertex can force many requests in a smaller extremizer. The joint rank formula handles overlapping neighbourhoods, with an explicit mark cost at first-failure order. See [checks](common_requests.py).
 
 [Simultaneous restorations and forced supports](ForcedSupports.md) gives the preceding results. The order bound counts restored tips after a common deletion and repeated contact replacements. A tight separator requires blocking triangles that survive at all three vertices. See [checks](forced_supports.py).
 
