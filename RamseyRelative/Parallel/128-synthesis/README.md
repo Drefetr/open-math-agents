@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey prices for simultaneous switches](SwitchEntropy.md).** An entropy bound prices entire components and treats arbitrary propagation lengths at width three. See [checks](switch_entropy.py).
+**Start with [absorbing the five-cycle links](AbsorbingCycles.md).** Building the pairing and switch blocks together removes the five-cycle exception at width three. See [checks](absorbing_cycles.py).
+
+[Ramsey prices for simultaneous switches](SwitchEntropy.md) uses entropy to price entire components and treats arbitrary propagation lengths at width three. See [checks](switch_entropy.py).
 
 [Disjoint disagreements from common choices](DisjointDisagreements.md) keeps both base endpoints disjoint. A tree family shows exponential loss in the underlying union bound. See [checks](disjoint_disagreements.py).
 
