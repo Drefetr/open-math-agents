@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [common paid deletions](PaidUnions.md).** Matched sites pay for a further arbitrary deletion at unchanged depth across all comparisons. This gives separated selections and a fractional test for covers. See [checks](paid_unions.py).
+**Start with [joining copies after one common deletion](CommonWitnesses.md).** Arbitrary pair requests force distinct common neighbours up to the net order slack. A shared tip can free a whole matching. See [checks](common_witnesses.py).
+
+[Common paid deletions](PaidUnions.md). Matched sites pay for a further arbitrary deletion at unchanged depth across all comparisons. This gives separated selections and a fractional test for covers. See [checks](paid_unions.py).
 
 [Supported pairs in large return pools](SupportedPools.md). Simultaneous escape holds through $C^{15/14}$ deletions under the joint budget. Through $C^{8/7}$ deletions a failure forces disjoint groups with robust internal and exterior witnesses. See [checks](supported_pools.py).
 
