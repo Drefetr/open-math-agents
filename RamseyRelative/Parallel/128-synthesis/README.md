@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [matching colours across different links](ColourMatchings.md).** Simultaneous matchings give a finite trace inequality and an $O((C\log(2C))^{1/3})$ diameter bound for arbitrary links. See [checks](colour_matchings.py).
+**Start with [maximum order and distances after common deletions](DistanceRecovery.md).** Maximizing order before minimizing marks gives diameter three and a uniform recovery bound after arbitrary deletions. A single deletion leaves diameter at most five. See [checks](distance_recovery.py).
+
+[Matching colours across different links](ColourMatchings.md). Simultaneous matchings give a finite trace inequality and an $O((C\log(2C))^{1/3})$ diameter bound for arbitrary links. See [checks](colour_matchings.py).
 
 [Growing the veto lists in one erasure witness](GrowingVetoes.md). Each successful step forces two new classes. Nearby vertices give a list-colouring obstruction and a simultaneous matching. Separated steps share one cubic cap bound. See [checks](growing_vetoes.py).
 
