@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for a common matching by returning the whole pool](ReturnBudget.md).** Endpoint and tip deletions share a common budget. A single matching covers all required labels in the low-surplus range. Across depths the shortages have an additive cost on one deletion sequence. See [checks](return_budget.py).
+**Start with [returning the unfinished part of a pool](PoolRounds.md).** Every independent pool admits ordered disjoint contacts in doubly logarithmically many rounds. A flow formula tests all subpools for each projection. See [checks](pool_rounds.py).
+
+[Paying for a common matching by returning the whole pool](ReturnBudget.md) gives the preceding results. Endpoint and tip deletions share a common budget. A single matching covers all required labels in the low-surplus range. Across depths the shortages have an additive cost on one deletion sequence. See [checks](return_budget.py).
 
 [Charging support loss to distinct exterior edges](TipCharges.md) gives the preceding results. A failed assignment burns a matching of previously uncharged edges at each step. The common tip assignment has a minimum-cut test, and repeated cuts localize the ordered obstruction. See [checks](tip_charges.py).
 
