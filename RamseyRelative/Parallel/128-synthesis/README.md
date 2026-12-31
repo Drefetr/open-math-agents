@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [common regional traces on disjoint bases](RegionalLayers.md).** Polylogarithmically many layers realize the same exponential family at square-root depth up to logarithmic factors. Regional separation survives exclusions meeting every layer with frozen conflicts. See [checks](regional_layers.py).
+**Start with [regional families under intrinsic deletion](IntrinsicLayers.md).** One family is chosen before adversarial deletions. Recomputing triangle supports still leaves exponential separation in the prescribed region. See [checks](intrinsic_layers.py).
+
+[Common regional traces on disjoint bases](RegionalLayers.md). Polylogarithmically many layers realize the same exponential family at square-root depth up to logarithmic factors. Regional separation survives exclusions meeting every layer with frozen conflicts. See [checks](regional_layers.py).
 
 [Ramsey prices for eligible pools and whole exteriors](PoolOrder.md). Smaller-cap comparison bounds eligible pools. Fractional omission prices force robust exchanges at depth at most C^(1/2+o(1)) in the whole-exterior regime. See [checks](pool_order.py).
 
