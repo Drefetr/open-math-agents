@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [choosing the expensive comparison after the labels](AdaptiveComparisons.md).** A dense pool supplies simultaneous insertion, disjoint blockers and common starts on several prescribed sets. See [checks](adaptive_comparisons.py).
+**Start with [paying against both deficits](BothDeficits.md).** Retaining existing blockers and adding a small number of new lists gives a simultaneous price above the sum of the two deficits. See [checks](both_deficits.py).
+
+[Choosing the expensive comparison after the labels](AdaptiveComparisons.md) gives simultaneous insertion, disjoint blockers and common starts on several prescribed sets. See [checks](adaptive_comparisons.py).
 
 [Shared savings on prescribed selections](SharedSavings.md) uses pairs of candidates to force either simultaneous insertion or a linear matching across two fixed sides with large common-neighbour lists. See [checks](shared_savings.py).
 
