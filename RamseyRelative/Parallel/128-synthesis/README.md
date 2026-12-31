@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing a maximum out of a low-price set](PartialRows.md).** One partial request tests concentration. Failure of simultaneous compensation forces large common-neighbour sets on both sides of the price cut or many split triangles at one outside point. See [checks](partial_rows.py).
+**Start with [spreading one exact maximum by separated requests](SpreadRequests.md).** The concentration case is ruled out. Failure of the common comparison now requires two simultaneous triangle families at the same owners. See [checks](spread_requests.py).
+
+[Forcing a maximum out of a low-price set](PartialRows.md). One partial request tests concentration. Failure of simultaneous compensation forces large common-neighbour sets on both sides of the price cut or many split triangles at one outside point. See [checks](partial_rows.py).
 
 [A common exceptional set for exterior returns](LinearCore.md). A linear penalty retains almost the entire order and rank. A single exceptional set controls all original maxima and the scalar control tests the limits of Ramsey growth. See [checks](linear_core.py).
 

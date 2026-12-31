@@ -1,5 +1,7 @@
 # Forcing a maximum out of a low-price set
 
+**Follow-up.** [Separated requests](SpreadRequests.md) exclude the concentration case throughout the range of Section 2 and strengthen Section 3.
+
 [LinearCore](LinearCore.md) left a concentration question about exact maxima. Here we choose the exceptional set by individual return costs. A single new vertex tests the exceptional part of an unknown maximum. We need no compatibility of separately obtained maxima.
 
 Two different obstructions survive. If the maxima stay concentrated, many edges between endpoints of active constraints must have many triangle tips **both inside and outside** the exceptional set. If a maximum spreads out but its simultaneous allocation fails, many owners in that maximum must have triangle blockers split across the neighbourhood of **one** outside point. Either result has a quantitative form. We do not exclude these two structures.
