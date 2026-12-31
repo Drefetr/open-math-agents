@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [spending insertion and the pool price separately](TwoPositions.md).** Independent labels fund two Ramsey positions each under a truncated price. Common deletions are paid once, and clean matchings force two witnesses per pair after local withdrawals, up to slack. See [checks](two_positions.py).
+**Start with [sparse requests and dense packings of short paths](SparseRequests.md).** Logarithmic requests force nearly quadratic packings on separated labels at maximum order. Pair requests have a sharp lower ceiling. See [checks](sparse_requests.py).
+
+[Spending insertion and the pool price separately](TwoPositions.md). Independent labels fund two Ramsey positions each under a truncated price. Common deletions are paid once, and clean matchings force two witnesses per pair after local withdrawals, up to slack. See [checks](two_positions.py).
 
 [One deficit budget across incompatible rows](ShallowCover.md). A fractional cover by mergeable groups controls the total cost of answering every request, even at unit prices. See [checks](shallow_cover.py).
 
