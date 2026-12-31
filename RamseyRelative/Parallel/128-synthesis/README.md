@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [full recovery or concentrated near-maxima](PrivateDepth.md).** With unrestricted overlap, logarithmic private prices suffice for full recovery at comparable depths. Failure forces exponential separation on one row. See [checks](private_depth.py).
+**Start with [reusing shallow guards inside a deep row](GuardPacking.md).** A packing of order p/h suffices for fixed linear gains. A colour-order bound shows this scale is necessary for the attachment method. See [checks](guard_packing.py).
+
+[Full recovery or concentrated near-maxima](PrivateDepth.md). With unrestricted overlap, logarithmic private prices suffice for full recovery at comparable depths. Failure forces exponential separation on one row. See [checks](private_depth.py).
 
 [Adding the prices of overlapping rows](OverlapPrices.md). Arbitrary intersection patterns and grouped triangle blockers are allowed. Only one used row must be restored. See [checks](overlap_prices.py).
 
