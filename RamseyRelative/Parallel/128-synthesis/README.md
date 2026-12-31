@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sharing blockers across the full Ramsey template](SharedTemplate.md).** Counting independent groups and short failure records gives a growing lower bound on the number of covering near-maxima even at a full opening. See [checks](shared_template.py).
+**Start with [a weighted cover bound and a choice between separation and fresh points](WeightedTemplate.md).** One assignment charges each set according to its own spare rank. This forces either many separated maximal selections or shallow selections escaping any prescribed small region. See [checks](weighted_template.py).
+
+[Sharing blockers across the full Ramsey template](SharedTemplate.md). Counting independent groups and short failure records gives a growing lower bound on the number of covering near-maxima even at a full opening. See [checks](shared_template.py).
 
 [Simultaneous recovery from neighbourhood rows](NeighbourhoodReservations.md). At the exact deficit threshold, sublinear openings of polynomial size require polynomially many covering near-maxima. The proof permits arbitrary overlap and dense crossing edges. See [checks](neighbourhood_reservations.py).
 
