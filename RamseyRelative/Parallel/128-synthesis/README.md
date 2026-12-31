@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reusing shallow guards inside a deep row](GuardPacking.md).** A packing of order p/h suffices for fixed linear gains. A colour-order bound shows this scale is necessary for the attachment method. See [checks](guard_packing.py).
+**Start with [adding the guard packing profile](GuardProfile.md).** One witness law prices every depth at once. Nested partitions separate the full profile from every single packing. See [checks](guard_profile.py).
+
+[Reusing shallow guards inside a deep row](GuardPacking.md). A packing of order p/h suffices for fixed linear gains. A colour-order bound shows this scale is necessary for the attachment method. See [checks](guard_packing.py).
 
 [Full recovery or concentrated near-maxima](PrivateDepth.md). With unrestricted overlap, logarithmic private prices suffice for full recovery at comparable depths. Failure forces exponential separation on one row. See [checks](private_depth.py).
 
