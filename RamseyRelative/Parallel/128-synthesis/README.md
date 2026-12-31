@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [erasure contacts at both endpoints](EndpointContacts.md).** Sampling induced matchings gives a weighted exceptional set for the entire exterior of a prescribed maximum. See [checks](endpoint_contacts.py).
+**Start with [triangles surviving local tip choices](TipActivation.md).** In a region with few bare edges, coverage by a prescribed maximum must withstand local tip exclusions at almost every vertex. The exclusion count grows under a logarithmic saving in bare edges. See [checks](tip_activation.py).
+
+[Erasure contacts at both endpoints](EndpointContacts.md). Sampling induced matchings gives a weighted exceptional set for the entire exterior of a prescribed maximum. See [checks](endpoint_contacts.py).
 
 [Private triangle arrays](PrivateArrays.md). Grouping random arrival times gives distinct erasure maxima for all cells of a rectangle. Each retains every other cell tip. See [checks](private_arrays.py).
 
