@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [choosing the sample and assigning triangle tips](TipAssignment.md).** Protected labels force distinct competitors in each failed sample. Assigning groups of tips repairs a family defeating all mandatory sample contacts. See [checks](tip_assignment.py).
+**Start with [Ramsey prices for eligible pools and whole exteriors](PoolOrder.md).** Smaller-cap comparison bounds eligible pools. Fractional omission prices force robust exchanges at depth at most C^(1/2+o(1)) in the whole-exterior regime. See [checks](pool_order.py).
+
+[Choosing the sample and assigning triangle tips](TipAssignment.md). Protected labels force distinct competitors in each failed sample. Assigning groups of tips repairs a family defeating all mandatory sample contacts. See [checks](tip_assignment.py).
 
 [Returning copies after paying for projection errors](ProjectionPrices.md). Rank slack pays for lost triangles. Failure forces disjoint original conflicts in one excess. An infinite family separates two failing installations from a successful one. See [checks](projection_prices.py).
 
