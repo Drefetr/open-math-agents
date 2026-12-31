@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a common obstruction without a prescribed pairing](UniformExchanges.md).** One weighted optimum prices every compatible exchange on the remaining sets and forces a two-endpoint obstruction after any short run. See [checks](uniform_exchanges.py).
+**Start with [shared costs of overlapping returns](SharedReturns.md).** Overlapping tight groups merge, and one repeated owner cannot pay for the resulting conflicts. See [checks](shared_returns.py).
+
+[A common obstruction without a prescribed pairing](UniformExchanges.md) prices every compatible exchange on the remaining sets and forces a two-endpoint obstruction after any short run. See [checks](uniform_exchanges.py).
 
 [Combining adaptive exchanges at arbitrary width](AdaptiveExchanges.md) combines individual plans on a fixed pairing. See [checks](adaptive_exchanges.py).
 
