@@ -1,5 +1,7 @@
 # Forcing several requests through the same prescribed set
 
+**Follow-up.** [Mixed conflicts](MixedConflicts.md) excludes the sparse remainder of Section 4 and gives a quantitative common sample without the density hypothesis.
+
 [UniversalPaths](UniversalPaths.md) enforces exclusions between sources. Here the cost of enforcing exclusions is measured without identifying any private vertices. One can prescribe a safe seed, clear its conflicts once, and spend the entire copy budget on labels which must then occur **together with that seed**. The rank test is exact for the indicated output. In the uniformly bare case it gives many near-maximum witnesses through the seed with disjoint remainders and positive simultaneous demand on one common sample.
 
 ## 1. A common price for exclusion

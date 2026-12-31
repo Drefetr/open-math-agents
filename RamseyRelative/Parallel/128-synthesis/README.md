@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing several requests through the same prescribed set](ConditionalCopies.md).** One copy budget prices all exclusions through a seed. A common sample gives near-maxima with disjoint remainders or a sparse triangle remainder inside the expanding alternative. See [checks](conditional_copies.py).
+**Start with [independent sets for mixed conflicts](MixedConflicts.md).** A weighted selection proof rules out the sparse triangle remainder and gives a common sample for conditional recovery in both expanding alternatives. See [checks](mixed_conflicts.py).
+
+[Forcing several requests through the same prescribed set](ConditionalCopies.md). One copy budget prices all exclusions through a seed. A common sample gives near-maxima with disjoint remainders or a sparse triangle remainder inside the expanding alternative. See [checks](conditional_copies.py).
 
 [Arbitrary multipartite matching inside one maximum base](UniversalPaths.md). Adaptive ownership still permits unbounded packing gaps with strict payment and simultaneous withdrawals. The vertices enforcing incompatibility give an actual recovery throughout the family. See [checks](universal_paths.py).
 
