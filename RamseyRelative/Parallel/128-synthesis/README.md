@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the exterior of a stalled maximum](ExteriorContacts.md).** One clearing gives logarithmic simultaneous omission prices and a higher active contact scale for near maxima. See [checks](exterior_contacts.py).
+**Start with [reverse assignments and a common deletion budget](ReverseStars.md).** Failure to pack disjoint pairs forces a polynomial contact bill and globally distinct tips on large stars. See [checks](reverse_stars.py).
+
+[The exterior of a stalled maximum](ExteriorContacts.md) gives logarithmic simultaneous omission prices and a higher active contact scale for near maxima. See [checks](exterior_contacts.py).
 
 [Removing the tips of the requested pairs](CleanPairs.md) forces polynomially many disjoint conflicts through a single endpoint of every remaining pair. See [checks](clean_pairs.py).
 
