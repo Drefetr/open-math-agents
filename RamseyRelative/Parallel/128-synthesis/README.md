@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one selection per label for a whole bundle of routes](WitnessBundles.md).** A failed packing pays for an order gain. The prescribed maximum and moving pool versions use the same disjointness argument. See [checks](witness_bundles.py).
+**Start with [prescribed batches with disjoint full witnesses](PrescribedBatches.md).** Polynomial batches can share near-maxima. Adaptive batches retain the copy test and cover almost all sampled labels. See [checks](prescribed_batches.py).
+
+[One selection per label for a whole bundle of routes](WitnessBundles.md). A failed packing pays for an order gain. The prescribed maximum and moving pool versions use the same disjointness argument. See [checks](witness_bundles.py).
 
 [Free and blocked choices on the same selections](ChoiceLayers.md). Almost all vertices split into O(C) layers with exact exchanges on any fixed list of maxima. See [checks](choice_layers.py).
 
