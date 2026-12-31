@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [protecting sites at a smaller Ramsey cap](ProtectedSites.md).** One ownership assignment reduces rank control to repeat prices on protected sites. Independent groups outside a largest protected set have distinct protected rivals. See [checks](protected_sites.py).
+**Start with [completing protected sites with adjacent Ramsey anchors](PairedAnchors.md).** Bipartite groups can recover ranks simultaneously. All partial deletions screen the resulting order gain. See [checks](paired_anchors.py).
+
+[Protecting sites at a smaller Ramsey cap](ProtectedSites.md). One ownership assignment reduces rank control to repeat prices on protected sites. Independent groups outside a largest protected set have distinct protected rivals. See [checks](protected_sites.py).
 
 [Two lost contacts per unrepeated site](DoubleLosses.md). Maximizing repeats after minimizing sites forces strict expansion into the old selection. A half charge per contested point needs no link sparsity. See [checks](double_losses.py).
 
