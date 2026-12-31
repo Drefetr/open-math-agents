@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [routing exchanges through other labels](ExchangeFlow.md).** A deficient network cut gives a recovery in either fractional branch. At maximum order the expanding layer carries a linear number of paths through distinct base points and outside entrants. See [checks](exchange_flow.py).
+**Start with [routing a whole path inside one selection](CoherentPaths.md).** Matching endpoints after local routing keeps each path in a single witness. A common terminal can pay for an unbounded gain despite full pooled flow. See [checks](coherent_paths.py).
+
+[Routing exchanges through other labels](ExchangeFlow.md). A deficient network cut gives a recovery in either fractional branch. At maximum order the expanding layer carries a linear number of paths through distinct base points and outside entrants. See [checks](exchange_flow.py).
 
 [Unrestricted multiplicities and class loads](ClassLoads.md). Maximizing the sum of squares of twin class sizes forces strict load balance or a parity obstruction at one fractional optimum. A bounded equal-size layer contains an expanding region with quotient erasure witnesses. See [checks](class_loads.py).
 
