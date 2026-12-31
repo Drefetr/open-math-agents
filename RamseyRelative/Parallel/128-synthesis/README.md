@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [two disjoint pairs without a Ramsey jump hypothesis](FreeExchanges.md).** Every exterior near-maximum on the cleared cut pays more than its deficit at width two. See [checks](free_exchanges.py).
+**Start with [combining adaptive exchanges at arbitrary width](AdaptiveExchanges.md).** Individual exchange plans can be combined, leaving long propagation or disjoint terminal conflicts as obstructions. See [checks](adaptive_exchanges.py).
+
+[Two disjoint pairs without a Ramsey jump hypothesis](FreeExchanges.md) gives an unconditional width-two result on the cleared cut. See [checks](free_exchanges.py).
 
 [Paying for reverse assignments across deficit scales](ScalePayments.md) gives a weighted test on Ramsey differences for larger widths. See [checks](scale_payments.py).
 
