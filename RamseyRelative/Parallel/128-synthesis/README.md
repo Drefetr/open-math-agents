@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [quadratic witnesses and disjoint return obstructions](QuadraticWitnesses.md).** Optional exchanges require quadratically many points in the worst case. Surplus transversal number buys smaller blocks, both within a selection and after reoptimising over deletions. See [checks](quadratic_witnesses.py).
+**Start with [disjoint blocking contacts for every safe pool](RainbowContacts.md).** Ramsey order and Haxell's theorem give a full assignment with vetoes. Independent pools also admit repeated disjoint diamonds or bare edges with sublinear loss, and a version with logarithmically many selections. See [checks](rainbow_contacts.py).
+
+[Quadratic witnesses and disjoint return obstructions](QuadraticWitnesses.md) gives the preceding results. Optional exchanges require quadratically many points in the worst case. Surplus transversal number buys smaller blocks, both within a selection and after reoptimising over deletions. See [checks](quadratic_witnesses.py).
 
 [Small witnesses for simultaneous exchanges](ExchangeWitnesses.md) gives the preceding results. A single maximum supplies compatible witnesses across arbitrary pools. Each activated subset has strict expansion, and optional returns require matchings in every projection. See [checks](exchange_witnesses.py).
 
