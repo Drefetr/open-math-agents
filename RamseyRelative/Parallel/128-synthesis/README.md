@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying each omission once](PrivatePayments.md).** A search with private blockers removes the row length from the failure count. Local avoidance extends the cover bound through $k\le c C/\log C$ and gives a larger dispersed family. See [checks](private_payments.py).
+**Start with [holding back sites at the full opening](HeldSites.md).** Including at $k=C$, every basic cover requires more than $\exp(\eta\sqrt{\log C})$ representatives, even at zero deficit. See [checks](held_sites.py).
+
+[Paying each omission once](PrivatePayments.md). A search with private blockers removes the row length from the failure count. Local avoidance extends the cover bound through $k\le c C/\log C$ and gives a larger dispersed family. See [checks](private_payments.py).
 
 [Local label costs and a cover bound at every deficit](LocalLabelCosts.md). For openings of size $o(C/\log^3 C)$ the cover test includes exact maxima. A common deletion chosen from the family forces fresh points or exponentially many separated selections. See [checks](local_label_costs.py).
 
