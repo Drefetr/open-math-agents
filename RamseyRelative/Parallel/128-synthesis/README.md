@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [exterior blockers or simultaneous matchings with private tips](ExteriorFans.md).** If disjoint comparison stalls, repeated greedy matchings cover almost every remaining owner even after reserving polynomially many tips per edge. See [checks](exterior_fans.py).
+**Start with [splitting matched pairs while blocking a common comparison set](SplitPairs.md).** Both choices of endpoints, supplemented by free owners, split into growing numbers of classes each excluding the whole comparison set. See [checks](split_pairs.py).
+
+[Exterior blockers or simultaneous matchings with private tips](ExteriorFans.md). If disjoint comparison stalls, repeated greedy matchings cover almost every remaining owner even after reserving polynomially many tips per edge. See [checks](exterior_fans.py).
 
 [Disjoint whole blockers by a smaller-cap reduction](WholeBlockers.md). Allowing triangles with two outsiders gives polynomial batches with disjoint whole witnesses in every prescribed maximum. See [checks](whole_blockers.py).
 
