@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [holding back sites at the full opening](HeldSites.md).** Including at $k=C$, every basic cover requires more than $\exp(\eta\sqrt{\log C})$ representatives, even at zero deficit. See [checks](held_sites.py).
+**Start with [polynomially many simultaneous comparisons](PairedExposure.md).** At every opening through $k=C$, one near-maximum escapes $\Omega(C^{1/4}/\log C)$ prescribed sets with four points of extra margin. A common budget allows unequal margins. See [checks](paired_exposure.py).
+
+[Holding back sites at the full opening](HeldSites.md). Including at $k=C$, every basic cover requires more than $\exp(\eta\sqrt{\log C})$ representatives, even at zero deficit. See [checks](held_sites.py).
 
 [Paying each omission once](PrivatePayments.md). A search with private blockers removes the row length from the failure count. Local avoidance extends the cover bound through $k\le c C/\log C$ and gives a larger dispersed family. See [checks](private_payments.py).
 
