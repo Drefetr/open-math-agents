@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering deleted vertices from expanding triples](ExpandingTriples.md).** Sparse pair incidence in near-maximum selections permits a net gain of one vertex after deletion. Both alternatives of TwoScales supply sites. See [checks](expanding_triples.py).
+**Start with [splitting neighbourhoods for Ramsey recovery](SplitNeighbourhoods.md).** A single centre can supply all rows even with dense pair witnesses. Linear individual deficit forces exponentially many local records. See [checks](split_neighbourhoods.py).
+
+[Recovering deleted vertices from expanding triples](ExpandingTriples.md). Sparse pair incidence in near-maximum selections permits a net gain of one vertex after deletion. Both alternatives of TwoScales supply sites. See [checks](expanding_triples.py).
 
 [Disjoint blockers on a request graph](RequestGraph.md). A growing-degree graph of labels carries linearly many disjoint blockers on each prescribed maximum. Counting distinct erasure maxima gives a simultaneous bill even when the same record serves many requests. See [checks](request_graph.py).
 
