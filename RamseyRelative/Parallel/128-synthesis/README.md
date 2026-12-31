@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [weighted sampling of deletion patterns](WeightedPatterns.md).** The marked threshold grows to the square root of the logarithm. Repeated contacts admit separate payments on both selections. See [checks](weighted_patterns.py).
+**Start with [inserting a family into complementary switches](ComplementarySwitches.md).** One near-maximum contains the candidates and a disjoint comparison prices their insertion. Resistance forces many aligned contacts per candidate. See [checks](complementary_switches.py).
+
+[Weighted sampling of deletion patterns](WeightedPatterns.md) raises the marked threshold to the square root of the logarithm and gives repeated contacts separate payments on both selections. See [checks](weighted_patterns.py).
 
 [Absorbing the five-cycle links](AbsorbingCycles.md) removes the five-cycle exception at width three. See [checks](absorbing_cycles.py).
 
