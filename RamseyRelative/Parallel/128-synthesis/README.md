@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [maximum order and distances after common deletions](DistanceRecovery.md).** Maximizing order before minimizing marks gives diameter three and a uniform recovery bound after arbitrary deletions. A single deletion leaves diameter at most five. See [checks](distance_recovery.py).
+**Start with [forced companions and a forest in one maximum](CompanionForest.md).** Individual implications descend in marked degree. Joint requests give a strict Hall bound on actual blockers for every projection in a single maximum. See [checks](companion_forest.py).
+
+[Maximum order and distances after common deletions](DistanceRecovery.md). Maximizing order before minimizing marks gives diameter three and a uniform recovery bound after arbitrary deletions. A single deletion leaves diameter at most five. See [checks](distance_recovery.py).
 
 [Matching colours across different links](ColourMatchings.md). Simultaneous matchings give a finite trace inequality and an $O((C\log(2C))^{1/3})$ diameter bound for arbitrary links. See [checks](colour_matchings.py).
 
