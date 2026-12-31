@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [independent sets for mixed conflicts](MixedConflicts.md).** A weighted selection proof rules out the sparse triangle remainder and gives a common sample for conditional recovery in both expanding alternatives. See [checks](mixed_conflicts.py).
+**Start with [fixed ownership and moving restorations](MovingBases.md).** Smaller-cap comparison supplies a safe set separately for every cut. A common sample now forces direct routes with disjoint physical contacts, including full starts at almost all labels inside each of many disjoint conditional witnesses. See [checks](moving_bases.py).
+
+[Independent sets for mixed conflicts](MixedConflicts.md). A weighted selection proof rules out the sparse triangle remainder and gives a common sample for conditional recovery in both expanding alternatives. See [checks](mixed_conflicts.py).
 
 [Forcing several requests through the same prescribed set](ConditionalCopies.md). One copy budget prices all exclusions through a seed. A common sample gives near-maxima with disjoint remainders or a sparse triangle remainder inside the expanding alternative. See [checks](conditional_copies.py).
 

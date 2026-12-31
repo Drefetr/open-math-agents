@@ -1,5 +1,7 @@
 # Independent sets for mixed conflicts in a four-clique-free graph
 
+**Follow-up.** [Moving restorations](MovingBases.md) give a common sample with fixed disjoint blocker pools and a separate safe restoration for each cut.
+
 This eliminates the sparse triangle remainder of [ConditionalCopies](ConditionalCopies.md). The argument is self-contained. In particular it does not use the external independence estimate of TwoScales. Section 4 applies the result to conditional recovery at maximum order.
 
 ## 1. A uniform lower bound on every conflict cover
