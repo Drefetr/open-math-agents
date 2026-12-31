@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [exact exterior neighbourhoods](ExteriorProfiles.md).** A large independent set forces a positive net payment. Otherwise a common price function forces either disjoint complete bipartite graphs or simultaneous triangle witnesses on many selections. See [checks](exterior_profiles.py).
+**Start with [one choice of owners for many exterior selections](CommonOwners.md).** A marked switch extends the single-selection range and a conditional probability bound gives a common payment across exponentially many comparisons. See [checks](common_owners.py).
+
+[Exact exterior neighbourhoods](ExteriorProfiles.md). A large independent set forces a positive net payment. Otherwise a common price function forces either disjoint complete bipartite graphs or simultaneous triangle witnesses on many selections. See [checks](exterior_profiles.py).
 
 [Two directed path packings](TwoWaySwitches.md). Testing every mixed switch against one third selection forces simultaneous path bounds in both directions for a common exterior family. See [checks](two_way_switches.py).
 
