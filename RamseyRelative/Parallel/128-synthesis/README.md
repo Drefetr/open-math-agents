@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sampling overlapping safe sets by current weight](WeightGroups.md).** Sparse bare edges force growing overlap in every safe-set cover of triangles. One-sided exclusions now work without prior coverage by tips. See [checks](weight_groups.py).
+**Start with [reusing independent sets from earlier updates](SharedHistory.md).** Tracking which pairs received large weights together raises the forced overlap to order log C / log log C for both coverage rules. See [checks](shared_history.py).
+
+[Sampling overlapping safe sets by current weight](WeightGroups.md). Sparse bare edges force growing overlap in every safe-set cover of triangles. One-sided exclusions now work without prior coverage by tips. See [checks](weight_groups.py).
 
 [Triangles surviving local tip choices](TipActivation.md). In a region with few bare edges, coverage by a prescribed maximum must withstand local tip exclusions at almost every vertex. The exclusion count grows under a logarithmic saving in bare edges. See [checks](tip_activation.py).
 
