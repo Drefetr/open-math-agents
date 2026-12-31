@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [arbitrary multipartite matching inside one maximum base](UniversalPaths.md).** Adaptive ownership still permits unbounded packing gaps with strict payment and simultaneous withdrawals. The vertices enforcing incompatibility give an actual recovery throughout the family. See [checks](universal_paths.py).
+**Start with [forcing several requests through the same prescribed set](ConditionalCopies.md).** One copy budget prices all exclusions through a seed. A common sample gives near-maxima with disjoint remainders or a sparse triangle remainder inside the expanding alternative. See [checks](conditional_copies.py).
+
+[Arbitrary multipartite matching inside one maximum base](UniversalPaths.md). Adaptive ownership still permits unbounded packing gaps with strict payment and simultaneous withdrawals. The vertices enforcing incompatibility give an actual recovery throughout the family. See [checks](universal_paths.py).
 
 [Disjoint paths and fixed ownership](PathParity.md). Last steps recover the full count with a sharp bound on changes of starting labels. A parity family separates fixed and adaptive ownership. See [checks](path_parity.py).
 
