@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [disjoint disagreements from common choices](DisjointDisagreements.md).** The packing now keeps both base endpoints disjoint. A tree family shows exponential loss in the underlying union bound. See [checks](disjoint_disagreements.py).
+**Start with [Ramsey prices for simultaneous switches](SwitchEntropy.md).** An entropy bound prices entire components and treats arbitrary propagation lengths at width three. See [checks](switch_entropy.py).
+
+[Disjoint disagreements from common choices](DisjointDisagreements.md) keeps both base endpoints disjoint. A tree family shows exponential loss in the underlying union bound. See [checks](disjoint_disagreements.py).
 
 [Simultaneous returns with different covers](DiscordantReturns.md) uses a forest to give a stronger count when one endpoint may recur. See [checks](discordant_returns.py).
 
