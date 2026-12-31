@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reattaching vertices while retaining triangles](LiveBoundary.md).** Ramsey order prices a joint cover of root-supported pairs and their new tips. Minimal retained rows force private excess selections and nonbipartite components. The construction always starts for sites anticomplete to the roots. See [checks](live_boundary.py).
+**Start with [compressing a bare boundary by simultaneous requests](BoundaryForests.md).** Matching deficiency prices jointly independent groups of boundary rows after any common deletion. A uniform root budget gives a partition minimum, specializing to a forest formula for one root. Separate pentagon packings can miss an unbounded joint saving. See [checks](boundary_forests.py).
+
+[Reattaching vertices while retaining triangles](LiveBoundary.md). Ramsey order prices a joint cover of root-supported pairs and their new tips. Minimal retained rows force private excess selections and nonbipartite components. The construction always starts for sites anticomplete to the roots. See [checks](live_boundary.py).
 
 [Reattaching the boundary of a tight return](TightBoundary.md). A two-class return with full residual order excludes a triangle-free edge-critical remainder. An independent boundary subset can be reattached in one smaller-cap test, charging exceptional edges and their actual supports. See [checks](tight_boundary.py).
 
