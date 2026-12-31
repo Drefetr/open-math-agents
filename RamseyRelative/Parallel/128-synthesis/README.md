@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joining copies after one common deletion](CommonWitnesses.md).** Arbitrary pair requests force distinct common neighbours up to the net order slack. A shared tip can free a whole matching. See [checks](common_witnesses.py).
+**Start with [common tips paid by actual selections](TipRecords.md).** Matching witnesses survive independent list reductions. At zero slack both demand families come from one fixed graph. Arbitrary demand families occur below Ramsey order. See [checks](tip_records.py).
+
+[Joining copies after one common deletion](CommonWitnesses.md). Arbitrary pair requests force distinct common neighbours up to the net order slack. A shared tip can free a whole matching. See [checks](common_witnesses.py).
 
 [Common paid deletions](PaidUnions.md). Matched sites pay for a further arbitrary deletion at unchanged depth across all comparisons. This gives separated selections and a fractional test for covers. See [checks](paid_unions.py).
 
