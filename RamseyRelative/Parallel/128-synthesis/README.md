@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [decoding a Ramsey selection](RamseyDecoding.md).** A same-order triangle-free graph selects classes. A path criterion lets their representatives depend on the selection. Includes an exact cycle obstruction, a separation from fixed bijections, and a counterexample to a global entropy estimate. See the [decoder and checks](ramsey_decoding.py).
+**Start with [adjacent classes and one-sided constraints](AdjacentClasses.md).** Prescribe a matching edge and any disjoint singleton in odd order. Every admissible triple decodes. See the [decoder and checks](adjacent_classes.py).
+
+[Decoding a Ramsey selection](RamseyDecoding.md) gives the underlying comparison. A same-order triangle-free graph selects classes. A path criterion lets their representatives depend on the selection. Includes an exact cycle obstruction, a separation from fixed bijections, and a counterexample to a global entropy estimate. See the [decoder and checks](ramsey_decoding.py).
 
 **[Combined transfer and return test — paused](CombinedControl.md).** No qualifying family or dichotomy emerged. The [single-graph verifier](combined_control.py) checks the full pool screens and simultaneous repairs. See the order-deficit caveat before using below-order controls.
 
