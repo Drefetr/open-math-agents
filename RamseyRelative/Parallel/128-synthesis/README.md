@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [polynomially many simultaneous comparisons](PairedExposure.md).** At every opening through $k=C$, one near-maximum escapes $\Omega(C^{1/4}/\log C)$ prescribed sets with four points of extra margin. A common budget allows unequal margins. See [checks](paired_exposure.py).
+**Start with [short requests at every scale](ShortRequests.md).** Levels on omission requests give a common regional bound at margins zero through four. At two extra points it permits order $\sqrt C/\log^{5/2} C$ comparisons even at the full opening. See [checks](request_levels.py).
+
+[Polynomially many simultaneous comparisons](PairedExposure.md). At every opening through $k=C$, one near-maximum escapes $\Omega(C^{1/4}/\log C)$ prescribed sets with four points of extra margin. A common budget allows unequal margins. See [checks](paired_exposure.py).
 
 [Holding back sites at the full opening](HeldSites.md). Including at $k=C$, every basic cover requires more than $\exp(\eta\sqrt{\log C})$ representatives, even at zero deficit. See [checks](held_sites.py).
 
