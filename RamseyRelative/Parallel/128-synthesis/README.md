@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [assigning shared contacts in a Ramsey template](ContactOwnership.md).** At maximum order, expensive selections require a large transversal or many disjoint contacts each carry separated demands. See [checks](contact_ownership.py).
+**Start with [exact switches and supported squares](ExactSwitches.md).** Actual excesses exchange on a single ownership bit or a two-bit face with four forced supports. The comparisons recur on disjoint site pairs. See [checks](exact_switches.py).
+
+[Assigning shared contacts in a Ramsey template](ContactOwnership.md). At maximum order, expensive selections require a large transversal or many disjoint contacts each carry separated demands. See [checks](contact_ownership.py).
 
 [A recovery test with a tunable depth ceiling](TemplateCeiling.md). Failure forces regional traces or actual contact collisions at bounded depth. One common payment excludes whole prescribed bases from both tests. See [checks](template_ceiling.py).
 
