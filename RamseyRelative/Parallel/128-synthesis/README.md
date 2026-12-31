@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sampling deletion patterns](PatternSampling.md).** A growing exchange factor holds for every subset of one large independent family against each prescribed maximum. See [checks](pattern_sampling.py).
+**Start with [first omissions across maxima](FirstOmissions.md).** Actual triangle pairs pay for reuse across exchanges. A two-copy family attains the quadratic scale below Ramsey order. See [checks](first_omissions.py).
+
+[Sampling deletion patterns](PatternSampling.md). A growing exchange factor holds for every subset of one large independent family against each prescribed maximum. See [checks](pattern_sampling.py).
 
 [Deletion patterns on one maximum](PatternCrowding.md). A common deletion and a list of small patterns admit few outsiders. Almost all labels get two disjoint blockers with bounded point reuse in a prescribed maximum. See [checks](pattern_crowding.py).
 
