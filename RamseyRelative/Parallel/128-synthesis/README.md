@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [repeated tips on one exterior selection](JointTips.md).** Many groups coexist with a matching of additional blockers across all centres. See [checks](joint_tips.py).
+**Start with [paying for reverse assignments across deficit scales](ScalePayments.md).** A logarithmically weighted test on Ramsey differences forces a simultaneous omission bill exceeding the actual deficit. See [checks](scale_payments.py).
+
+[Repeated tips on one exterior selection](JointTips.md) places many groups together with a matching of additional blockers across all centres. See [checks](joint_tips.py).
 
 [Reverse assignments and a common deletion budget](ReverseStars.md) forces a polynomial contact bill and globally distinct tips on large stars when reverse packing fails. See [checks](reverse_stars.py).
 
