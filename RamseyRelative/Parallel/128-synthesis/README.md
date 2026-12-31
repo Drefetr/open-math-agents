@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [free and blocked choices on the same selections](ChoiceLayers.md).** Almost all vertices split into O(C) layers with exact exchanges on any fixed list of maxima. See [checks](choice_layers.py).
+**Start with [one selection per label for a whole bundle of routes](WitnessBundles.md).** A failed packing pays for an order gain. The prescribed maximum and moving pool versions use the same disjointness argument. See [checks](witness_bundles.py).
+
+[Free and blocked choices on the same selections](ChoiceLayers.md). Almost all vertices split into O(C) layers with exact exchanges on any fixed list of maxima. See [checks](choice_layers.py).
 
 [Simultaneous choices on rotated triangles](TriangleChoices.md). Any two corners per group can be taken together. Separate common selections permit or block these choices. See [checks](triangle_choices.py).
 
