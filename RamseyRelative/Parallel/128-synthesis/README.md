@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a common depth through prescribed points](ConditionalDepth.md).** Cheap exchanges or a random copy recovery force exponentially many near-maximum extensions at one cost, even with earlier selections charged for reuse. See [checks](conditional_depth.py).
+**Start with [splitting deep witnesses](DepthSplitting.md).** A varying price forces either witnesses near the minimum or a separator bound for every projection against every minimum base. Splitting into many small groups has linear total cost. See [checks](depth_splitting.py).
+
+[A common depth through prescribed points](ConditionalDepth.md). Cheap exchanges or a random copy recovery force exponentially many near-maximum extensions at one cost, even with earlier selections charged for reuse. See [checks](conditional_depth.py).
 
 [Logarithmic rank slack on arbitrary links](LogSlack.md). Linear bills force exponentially many link traces within logarithmic distance of the cap, robust to prescribed payments. A family shows the window is necessary for the attachment method. See [checks](log_slack.py).
 
