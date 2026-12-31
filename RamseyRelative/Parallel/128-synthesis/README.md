@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [keeping the label graph and matching all selected sites](MatchedOverlay.md).** One safe selection carries a distinct representative for every selected site. Exposing rivals first gives full-depth trace separation and a tail exponent independent of template degree. See [checks](matched_overlay.py).
+**Start with [returning labels inside an actual excess](LabelReturns.md).** Jointly insertable labels require strict expansion. A common ownership rule forces repeats or actual blockers on the original old part. See [checks](label_returns.py).
+
+[Keeping the label graph and matching all selected sites](MatchedOverlay.md). One safe selection carries a distinct representative for every selected site. Exposing rivals first gives full-depth trace separation and a tail exponent independent of template degree. See [checks](matched_overlay.py).
 
 [Balanced ownership requests at the deletion price](BalancedRequests.md). Matching sizes add to the unused surplus less one. Tight covers must be safe once each event supplies three disjoint requests. See [checks](balanced_requests.py).
 
