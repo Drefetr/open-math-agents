@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey recovery from a safe set of pivots](SafePivotBlocks.md).** A joint binary test generates the groups even for adjacent pivots. Separate Ramsey graphs can share exterior tips. See [checks](safe_pivot_blocks.py).
+**Start with [three selections before assigning any shared tip](PivotForests.md).** A common family works for every ownership order. Neighbourhood pivots force diamonds or bare paths, with a separate one-selection alternative. See [checks](pivot_forests.py).
+
+[Ramsey recovery from a safe set of pivots](SafePivotBlocks.md). A joint binary test generates the groups even for adjacent pivots. Separate Ramsey graphs can share exterior tips. See [checks](safe_pivot_blocks.py).
 
 [Paying for independent anchors by a common deletion](CoverAnchors.md). One cover trades induced matching requirements for ordinary Ramsey extremizers across smaller auxiliary caps. See [checks](cover_anchors.py).
 
