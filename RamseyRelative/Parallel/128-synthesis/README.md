@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying once for shared contacts](CollisionRecovery.md).** One adaptive deletion works across all template levels. The resulting codegree bound survives arbitrary removal of the most heavily used contacts. See [checks](collision_recovery.py).
+**Start with [frequently demanded contacts](TraceCore.md).** A common peeling and completion argument forces one surviving trace to use many contacts that each occur in exponentially many separated demands. See [checks](trace_core.py).
+
+[Paying once for shared contacts](CollisionRecovery.md). One adaptive deletion works across all template levels. The resulting codegree bound survives arbitrary removal of the most heavily used contacts. See [checks](collision_recovery.py).
 
 [Overlapping rows and compatibility](RowHomomorphisms.md). The disjointness graph of successful rows controls recovery. It can encode arbitrary finite targets, with an unbounded gain over the clique profile and a separate finite obstruction to using fractional rates. Sections 5–6 charge shared neighbours and give a single quadratic budget for prices covering every deep row. See [checks](row_homomorphisms.py).
 
