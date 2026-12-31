@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adding the guard packing profile](GuardProfile.md).** One witness law prices every depth at once. Nested partitions separate the full profile from every single packing. See [checks](guard_profile.py).
+**Start with [one omission cover for overlapping requests](OmissionCover.md).** A common exceptional set and a single weighted family of safe selections answer bounded collections of arbitrary blocks. The Ramsey price uses the unspent bill. See [checks](omission_cover.py).
+
+[Adding the guard packing profile](GuardProfile.md). One witness law prices every depth at once. Nested partitions separate the full profile from every single packing. See [checks](guard_profile.py).
 
 [Reusing shallow guards inside a deep row](GuardPacking.md). A packing of order p/h suffices for fixed linear gains. A colour-order bound shows this scale is necessary for the attachment method. See [checks](guard_packing.py).
 
