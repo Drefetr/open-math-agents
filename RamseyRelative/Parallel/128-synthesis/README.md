@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [three selections and a payment after all deductions](ProtectedPayment.md).** A protected insertion gives a full net payment under a bare-contact hypothesis. For general safe insertions, resistance forces simultaneous marked contacts across two prescribed selections. See [checks](protected_payment.py).
+**Start with [many selections with the same exterior witnesses](BankBicliques.md).** Resistance to the net comparison forces disjoint complete tripartite graphs across one growing list of selections, with two internal tips for each directed contact. See [checks](bank_bicliques.py).
+
+[Three selections and a payment after all deductions](ProtectedPayment.md). A protected insertion gives a full net payment under a bare-contact hypothesis. For general safe insertions, resistance forces simultaneous marked contacts across two prescribed selections. See [checks](protected_payment.py).
 
 [A quadratic cost for the union of possible contacts](ContactBudget.md). A partition inequality gives linear regions with disjoint whole conflicts across every cut, even with adaptive vertex and edge costs. Failed columns supply parallel matchings at the deletion budget. See [checks](contact_budget.py).
 
