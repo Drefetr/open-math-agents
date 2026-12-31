@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [when the direct prices dominate paired completion](AnchorDominance.md).** A finite exclusion covers balanced splits. A Ramsey growth test excludes every paired completion at sufficiently large record caps. See [checks](anchor_dominance.py).
+**Start with [paying for independent anchors by a common deletion](CoverAnchors.md).** One cover trades induced matching requirements for ordinary Ramsey extremizers across smaller auxiliary caps. See [checks](cover_anchors.py).
+
+[When the direct prices dominate paired completion](AnchorDominance.md). A finite exclusion covers balanced splits. A Ramsey growth test excludes every paired completion at sufficiently large record caps. See [checks](anchor_dominance.py).
 
 [Completing protected sites with adjacent Ramsey anchors](PairedAnchors.md). Bipartite groups can recover ranks simultaneously. All partial deletions screen the resulting order gain. See [checks](paired_anchors.py).
 
