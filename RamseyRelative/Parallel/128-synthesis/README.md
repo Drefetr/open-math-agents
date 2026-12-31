@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [disjoint whole blockers by a smaller-cap reduction](WholeBlockers.md).** Allowing triangles with two outsiders gives polynomial batches with disjoint whole witnesses in every prescribed maximum. See [checks](whole_blockers.py).
+**Start with [exterior blockers or simultaneous matchings with private tips](ExteriorFans.md).** If disjoint comparison stalls, repeated greedy matchings cover almost every remaining owner even after reserving polynomially many tips per edge. See [checks](exterior_fans.py).
+
+[Disjoint whole blockers by a smaller-cap reduction](WholeBlockers.md). Allowing triangles with two outsiders gives polynomial batches with disjoint whole witnesses in every prescribed maximum. See [checks](whole_blockers.py).
 
 [A polynomial batch in a prescribed exact maximum](ReverseBatches.md). Choosing the base afterwards gives disjoint whole witnesses or a sparse graph of heavily supported edges on that maximum. See [checks](reverse_batches.py).
 
