@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [keeping a Ramsey surplus while extending a safe pool](ConditionalSurplus.md).** One pool forces expansion at all depths while retaining disjoint exterior triples. Sparse neighbourhoods force a dense bare graph or new pivots with many triangle contacts. See [checks](conditional_surplus.py).
+**Start with [rotating a dense link to obtain supported mandatory edges](RotatedPins.md).** One simultaneous change gives many mandatory edges with surviving tips, even from pins that had lost all exterior support. See [checks](rotated_pins.py).
+
+[Keeping a Ramsey surplus while extending a safe pool](ConditionalSurplus.md). One pool forces expansion at all depths while retaining disjoint exterior triples. Sparse neighbourhoods force a dense bare graph or new pivots with many triangle contacts. See [checks](conditional_surplus.py).
 
 [Reserving supporting tips across selections](ReservedBoards.md). A common tip assignment and a matching on the combined lists control all exterior collisions through repeated rounds. See [checks](reserved_boards.py).
 
