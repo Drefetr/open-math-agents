@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [balanced ownership requests at the deletion price](BalancedRequests.md).** Matching sizes add to the unused surplus less one. Tight covers must be safe once each event supplies three disjoint requests. See [checks](balanced_requests.py).
+**Start with [keeping the label graph and matching all selected sites](MatchedOverlay.md).** One safe selection carries a distinct representative for every selected site. Exposing rivals first gives full-depth trace separation and a tail exponent independent of template degree. See [checks](matched_overlay.py).
+
+[Balanced ownership requests at the deletion price](BalancedRequests.md). Matching sizes add to the unused surplus less one. Tight covers must be safe once each event supplies three disjoint requests. See [checks](balanced_requests.py).
 
 [Counting responses across all live excesses](ResponseLoads.md). A common list of transfers counts every blocked incidence with response capacity two. Splitting rows can increase the count by a linear factor. See [checks](response_loads.py).
 
