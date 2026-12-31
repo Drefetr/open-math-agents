@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey prices for eligible pools and whole exteriors](PoolOrder.md).** Smaller-cap comparison bounds eligible pools. Fractional omission prices force robust exchanges at depth at most C^(1/2+o(1)) in the whole-exterior regime. See [checks](pool_order.py).
+**Start with [common regional traces on disjoint bases](RegionalLayers.md).** Polylogarithmically many layers realize the same exponential family at square-root depth up to logarithmic factors. Regional separation survives exclusions meeting every layer with frozen conflicts. See [checks](regional_layers.py).
+
+[Ramsey prices for eligible pools and whole exteriors](PoolOrder.md). Smaller-cap comparison bounds eligible pools. Fractional omission prices force robust exchanges at depth at most C^(1/2+o(1)) in the whole-exterior regime. See [checks](pool_order.py).
 
 [Choosing the sample and assigning triangle tips](TipAssignment.md). Protected labels force distinct competitors in each failed sample. Assigning groups of tips repairs a family defeating all mandatory sample contacts. See [checks](tip_assignment.py).
 
