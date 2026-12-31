@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [shared savings on prescribed selections](SharedSavings.md).** Testing pairs of candidates forces either simultaneous insertion or a linear matching across the two sides with large common-neighbour lists. See [checks](shared_savings.py).
+**Start with [choosing the expensive comparison after the labels](AdaptiveComparisons.md).** A dense pool supplies simultaneous insertion, disjoint blockers and common starts on several prescribed sets. See [checks](adaptive_comparisons.py).
+
+[Shared savings on prescribed selections](SharedSavings.md) uses pairs of candidates to force either simultaneous insertion or a linear matching across two fixed sides with large common-neighbour lists. See [checks](shared_savings.py).
 
 [Inserting a family into complementary switches](ComplementarySwitches.md) gives a logarithmic individual gap by allowing mixed comparisons. See [checks](complementary_switches.py).
 
