@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing simultaneous requests along trees](RequestTrees.md).** Consecutive compatible neighbourhoods force an entire path of unmarked requests into one maximum. The forest formula includes marked copies, exchanges at the leaves, and a common mark bill. See [checks](request_trees.py).
+**Start with [local pairs for simultaneous returns](LocalPairs.md).** Adjacent labels can each supply two sites using separate link colourings. An exact parity test prices deletion and recovery together, with a canonical test at every vertex even when all edges are marked. See [checks](local_pairs.py).
+
+[Forcing simultaneous requests along trees](RequestTrees.md). Consecutive compatible neighbourhoods force an entire path of unmarked requests into one maximum. The forest formula includes marked copies, exchanges at the leaves, and a common mark bill. See [checks](request_trees.py).
 
 [Recovering original maxima from boundary requests](MaximumRequests.md). Omitting one root from the matching test turns every excess into an original maximum. A joint cover bound forces entire cycles in these maxima. A family passing all forest inequalities at zero slack separates the tests. See [checks](maximum_requests.py).
 
