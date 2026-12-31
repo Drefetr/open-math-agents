@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [two directed path packings](TwoWaySwitches.md).** Testing every mixed switch against one third selection forces simultaneous path bounds in both directions for a common exterior family. See [checks](two_way_switches.py).
+**Start with [exact exterior neighbourhoods](ExteriorProfiles.md).** A large independent set forces a positive net payment. Otherwise a common price function forces either disjoint complete bipartite graphs or simultaneous triangle witnesses on many selections. See [checks](exterior_profiles.py).
+
+[Two directed path packings](TwoWaySwitches.md). Testing every mixed switch against one third selection forces simultaneous path bounds in both directions for a common exterior family. See [checks](two_way_switches.py).
 
 [A sparse cover or a payment after all deductions](SparseCutPayments.md). Failure of the full net margin forces near-perfect matchings in sparse covers of the actual mixed conflicts on two prescribed selections. See [checks](sparse_cut_payments.py).
 
