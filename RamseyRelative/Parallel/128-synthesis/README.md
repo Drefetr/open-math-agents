@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one choice of owners for many exterior selections](CommonOwners.md).** A marked switch extends the single-selection range and a conditional probability bound gives a common payment across exponentially many comparisons. See [checks](common_owners.py).
+**Start with [recovering order from sets of exterior contacts](ContactExpansion.md).** A shared collection of rows gives a conditional order gain. Failure forces dense contacts between sets or a trace escaping every set. See [checks](contact_expansion.py).
+
+[One choice of owners for many exterior selections](CommonOwners.md). A marked switch extends the single-selection range and a conditional probability bound gives a common payment across exponentially many comparisons. See [checks](common_owners.py).
 
 [Exact exterior neighbourhoods](ExteriorProfiles.md). A large independent set forces a positive net payment. Otherwise a common price function forces either disjoint complete bipartite graphs or simultaneous triangle witnesses on many selections. See [checks](exterior_profiles.py).
 
