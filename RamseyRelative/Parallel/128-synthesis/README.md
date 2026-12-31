@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [rank loss and separated selections](RankLoss.md).** A closed-neighbourhood price restricts linear deficits to sublinear deletion budgets. Random deletion forces separated maximal selections through prescribed points in a large induced region of either expanding alternative. The original-cap test uses the cumulative Ramsey difference. See [checks](rank_loss.py).
+**Start with [simultaneous exchanges on the original maximum](ExchangeFamilies.md).** Exact private exchanges remove the price condition for separation on sublinear scales. A net recovery depends on a common deletion among critical outside entrants. See [checks](exchange_families.py).
+
+[Rank loss and separated selections](RankLoss.md). A closed-neighbourhood price restricts linear deficits to sublinear deletion budgets. Random deletion forces separated maximal selections through prescribed points in a large induced region of either expanding alternative. The original-cap test uses the cumulative Ramsey difference. See [checks](rank_loss.py).
 
 [Adaptive payments for clusters of traces](TracePayments.md). One deletion after row assignment can remove several obstruction families. A linear individual deficit forces exponentially many linearly separated traces on one link even after further deletions. See [checks](trace_payments.py).
 
