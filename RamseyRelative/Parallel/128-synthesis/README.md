@@ -2,6 +2,8 @@
 
 ## Follow-up for reviewers
 
+**Start with [decoding a Ramsey selection](RamseyDecoding.md).** A same-order triangle-free graph selects classes. A path criterion lets their representatives depend on the selection. Includes an exact cycle obstruction, a separation from fixed bijections, and a counterexample to a global entropy estimate. See the [decoder and checks](ramsey_decoding.py).
+
 **[Combined transfer and return test — paused](CombinedControl.md).** No qualifying family or dichotomy emerged. The [single-graph verifier](combined_control.py) checks the full pool screens and simultaneous repairs. See the order-deficit caveat before using below-order controls.
 
 [Independent pools and bare-contact transfers](PoolTransfers.md) gives the preceding results. Screen candidate obstructions by closed neighbourhoods first. Ramsey order forces specified intersections with a donor row even after deleting proposed replacements. See [checks](pool_transfers.py).
