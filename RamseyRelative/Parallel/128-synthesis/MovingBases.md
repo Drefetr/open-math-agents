@@ -1,5 +1,7 @@
 # Fixed ownership with a different safe restoration for each cut
 
+**Follow-up.** [Exact direct routing](FullStarts.md) removes the loss per label using one safe neighbourhood at a time and a second capacity constraint in the network.
+
 [MixedConflicts](MixedConflicts.md) gives a sample larger than a maximum. It cannot have two disjoint points per label in any single safe base. Here the **owners stay fixed**. After seeing a proposed payment, choose a safe restoration inside the omitted points of the unpaid labels. Only those present together need to supply the restoration. The smaller-cap theorem gives it simultaneously for every cut.
 
 At a hypothetical least failure of large cap $C$ and maximum order $L(C)$, put $g=\log C/\log\log C$, $h=\lfloor g^{1/8}\rfloor$. Inside any fixed positive-density region we can choose $m=\lceil Cg^{1/8}\rceil$ labels with disjoint lists of original blockers. For **every** choice of the projections below there are at least

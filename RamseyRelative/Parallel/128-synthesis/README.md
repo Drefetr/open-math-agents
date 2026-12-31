@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [fixed ownership and moving restorations](MovingBases.md).** Smaller-cap comparison supplies a safe set separately for every cut. A common sample now forces direct routes with disjoint physical contacts, including full starts at almost all labels inside each of many disjoint conditional witnesses. See [checks](moving_bases.py).
+**Start with [exact direct routing and cut refunds](FullStarts.md).** All labels now receive full starts with physical separation. A cut can refund arbitrary excess hits, giving a linear gain on a family where full payment breaks even. See [checks](full_starts.py).
+
+[Fixed ownership and moving restorations](MovingBases.md). Smaller-cap comparison supplies a safe set separately for every cut. A common sample now forces direct routes with disjoint physical contacts, including full starts at almost all labels inside each of many disjoint conditional witnesses. See [checks](moving_bases.py).
 
 [Independent sets for mixed conflicts](MixedConflicts.md). A weighted selection proof rules out the sparse triangle remainder and gives a common sample for conditional recovery in both expanding alternatives. See [checks](mixed_conflicts.py).
 
