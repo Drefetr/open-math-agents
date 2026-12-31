@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [splitting competing users](LinkSplitting.md).** Weighted independent classes inside a link force order $\log C/\log\log C$ disjoint triangle blockers in the sparse bare-contact case. See [checks](link_splitting.py).
+**Start with [separating competing pairs once](JointSeparation.md).** Every assignment of required conflicts to shared requests has a joint logarithmic cost. Local high chromatic number alone does not ensure it. See [checks](joint_separation.py).
+
+[Splitting competing users](LinkSplitting.md). Weighted independent classes inside a link force order $\log C/\log\log C$ disjoint triangle blockers in the sparse bare-contact case. See [checks](link_splitting.py).
 
 [Adaptive sampling](AdaptiveSampling.md). Conditional weights give a square-root logarithmic bound for triangle blockers and repeated partner matchings with no repeated outsider pair. See [checks](adaptive_sampling.py).
 
