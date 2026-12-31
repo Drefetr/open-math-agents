@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [cyclic rows](CyclicRows.md).** Three pivots give a recovery gain of at least $2n-3$ even when all pairs of the other $n$ rows conflict. See [checks](cyclic_rows.py).
+**Start with [split pivots](SplitPivots.md).** After arbitrary deletions every sufficiently large independent pool far from two separated pivots forces a clique of overlapping rows in one safe selection through both pivots. See [checks](split_pivots.py).
+
+[Cyclic rows](CyclicRows.md). Three pivots give a recovery gain of at least $2n-3$ even when all pairs of the other $n$ rows conflict. See [checks](cyclic_rows.py).
 
 [Sharing intermediate labels on a tree](TreeContacts.md). At maximum order each connected family of compatible independent labels spans a tree with a distinct common neighbour for each edge. For independent labels the trees in different components must use globally distinct witnesses, with a single shared allowance after deletions. See [checks](tree_contacts.py).
 
