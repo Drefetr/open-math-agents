@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [counting only omissions forced by sites](OmissionRecords.md).** A variable deletion price and binary branching move the regional argument to a vanishing fraction of the deficit threshold for a range of sublinear openings. See [checks](omission_records.py).
+**Start with [shared omissions at the full opening](OmissionForest.md).** Counting linked sites in minimal failures reaches a vanishing fraction of the deficit threshold even at the full opening, and a polynomially small fraction for every fixed sublinear power. See [checks](omission_forest.py).
+
+[Counting only omissions forced by sites](OmissionRecords.md). A variable deletion price and binary branching move the regional argument to a vanishing fraction of the deficit threshold for a range of sublinear openings. See [checks](omission_records.py).
 
 [Testing a whole region without individual blocker lists](RegionalRows.md). After handling a partial weighted cover, the same assignment forces an escape or exponentially many separated maximal selections near the last affordable rank. See [checks](regional_rows.py).
 
