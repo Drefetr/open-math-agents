@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [disjoint blockers on a request graph](RequestGraph.md).** A growing-degree graph of labels carries linearly many disjoint blockers on each prescribed maximum. Counting distinct erasure maxima gives a simultaneous bill even when the same record serves many requests. See [checks](request_graph.py).
+**Start with [recovering deleted vertices from expanding triples](ExpandingTriples.md).** Sparse pair incidence in near-maximum selections permits a net gain of one vertex after deletion. Both alternatives of TwoScales supply sites. See [checks](expanding_triples.py).
+
+[Disjoint blockers on a request graph](RequestGraph.md). A growing-degree graph of labels carries linearly many disjoint blockers on each prescribed maximum. Counting distinct erasure maxima gives a simultaneous bill even when the same record serves many requests. See [checks](request_graph.py).
 
 [Two scales of local sparsity](TwoScales.md). The same residual graph limits all edges on small sets. Every large region retains a subgraph with linear minimum degree and growing expansion on small sets. See [checks](two_scales.py).
 
