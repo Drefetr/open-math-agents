@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one omission cover for overlapping requests](OmissionCover.md).** A common exceptional set and a single weighted family of safe selections answer bounded collections of arbitrary blocks. The Ramsey price uses the unspent bill. See [checks](omission_cover.py).
+**Start with [one deficit budget across incompatible rows](ShallowCover.md).** A fractional cover by mergeable groups controls the total cost of answering every request, even at unit prices. See [checks](shallow_cover.py).
+
+[One omission cover for overlapping requests](OmissionCover.md). A common exceptional set and a single weighted family of safe selections answer bounded collections of arbitrary blocks. The Ramsey price uses the unspent bill. See [checks](omission_cover.py).
 
 [Adding the guard packing profile](GuardProfile.md). One witness law prices every depth at once. Nested partitions separate the full profile from every single packing. See [checks](guard_profile.py).
 
