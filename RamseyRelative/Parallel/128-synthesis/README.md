@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [inserting a family into complementary switches](ComplementarySwitches.md).** One near-maximum contains the candidates and a disjoint comparison prices their insertion. Resistance forces many aligned contacts per candidate. See [checks](complementary_switches.py).
+**Start with [shared savings on prescribed selections](SharedSavings.md).** Testing pairs of candidates forces either simultaneous insertion or a linear matching across the two sides with large common-neighbour lists. See [checks](shared_savings.py).
+
+[Inserting a family into complementary switches](ComplementarySwitches.md) gives a logarithmic individual gap by allowing mixed comparisons. See [checks](complementary_switches.py).
 
 [Weighted sampling of deletion patterns](WeightedPatterns.md) raises the marked threshold to the square root of the logarithm and gives repeated contacts separate payments on both selections. See [checks](weighted_patterns.py).
 
