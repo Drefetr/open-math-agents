@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous restoration on both sides of an erasure](RestorationTable.md).** A large induced matching supports linear restoration at both endpoints. Competing demands either have disjoint whole witnesses or force common terminal reuse. Smaller-cap comparison supplies a disjoint replacement table at explicit rank loss. See [checks](restoration_table.py).
+**Start with [paying only for changed erasure columns](ColumnLoads.md).** One packing combines actual witnesses and replacements. The rank loss depends on replaced demand and a single set obstructs every alternative for each changed column. See [checks](column_loads.py).
+
+[Simultaneous restoration on both sides of an erasure](RestorationTable.md). A large induced matching supports linear restoration at both endpoints. Competing demands either have disjoint whole witnesses or force common terminal reuse. Smaller-cap comparison supplies a disjoint replacement table at explicit rank loss. See [checks](restoration_table.py).
 
 [How many exchanges can share one trimming](ExchangeRadius.md). A polynomial bound controls every exchange around a prescribed base. It forces many separate trimmings on most packed layers and separates actual erasure witnesses. See [checks](exchange_radius.py).
 
