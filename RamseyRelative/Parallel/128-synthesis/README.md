@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [completing the bank and packing both shores](BankCompletion.md).** Almost every vertex of any prescribed maximum has a bipartite link on one common exterior. The previously uncovered portion admits disjoint matchings with synchronized adjacency to many exchange partners. See [checks](bank_completion.py).
+**Start with [returning arbitrary owners after covering their individual links](ArbitraryOwners.md).** A fresh comparison bank clears the two-owner conflicts at a controlled additional cost. Synchronized disjoint reservations now reach almost every point of any prescribed maximum. See [checks](arbitrary_owners.py).
+
+[Completing the bank and packing both shores](BankCompletion.md). Almost every vertex of any prescribed maximum has a bipartite link on one common exterior. The previously uncovered portion admits disjoint matchings with synchronized adjacency to many exchange partners. See [checks](bank_completion.py).
 
 [Simultaneous exchanges with exact local prices](ExchangePrices.md). Two internal tips pay for arbitrary disjoint substitutions after exclusions. Small safe groups have exactly the same insertion price under every surviving choice, forcing bipartite exterior links at both endpoints. See [checks](exchange_prices.py).
 
