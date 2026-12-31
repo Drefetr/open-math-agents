@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adjacent classes and one-sided constraints](AdjacentClasses.md).** Prescribe a matching edge and any disjoint singleton in odd order. Every admissible triple decodes. See the [decoder and checks](adjacent_classes.py).
+**Start with [moving the selected region](RegionExchanges.md).** For an actual erasure witness every exterior vertex can enter by one alternating cycle. The pairing may lose bare edges. See [checks](region_exchanges.py).
+
+[Adjacent classes and one-sided constraints](AdjacentClasses.md) gives the preceding decoder. Prescribe a matching edge and any disjoint singleton in odd order. Every admissible triple decodes. See the [decoder and checks](adjacent_classes.py).
 
 [Decoding a Ramsey selection](RamseyDecoding.md) gives the underlying comparison. A same-order triangle-free graph selects classes. A path criterion lets their representatives depend on the selection. Includes an exact cycle obstruction, a separation from fixed bijections, and a counterexample to a global entropy estimate. See the [decoder and checks](ramsey_decoding.py).
 
