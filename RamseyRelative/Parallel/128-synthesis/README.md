@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [marked requests and a sharp common deletion bound](MarkedRequests.md).** After deleting a maximum-marked-degree vertex, each remaining vertex lies in an intrinsic maximum. The simultaneous exchange price gives a sharp Ramsey bound on a fixed cover. See [checks](marked_requests.py).
+**Start with [small witnesses for simultaneous exchanges](ExchangeWitnesses.md).** A single maximum supplies compatible witnesses across arbitrary pools. Each activated subset has strict expansion, and optional returns require matchings in every projection. See [checks](exchange_witnesses.py).
+
+[Marked requests and a sharp common deletion bound](MarkedRequests.md) gives the preceding results. After deleting a maximum-marked-degree vertex, each remaining vertex lies in an intrinsic maximum. The simultaneous exchange price gives a sharp Ramsey bound on a fixed cover. See [checks](marked_requests.py).
 
 [Common maxima by exchanging missing vertices](RequestExchanges.md) gives the preceding results. A missing request pays for a deletion. For unmarked requests the excess of length-three paths over vertices bounds the deficit component by component. See [checks](request_exchanges.py).
 
