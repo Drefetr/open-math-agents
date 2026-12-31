@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [cross edges between old labels and new sites](CrossSites.md).** One hub pays for arbitrarily many sites. Domination gives the optimum for disjoint rows, and the version without a hub forces maxima meeting a prescribed pool in one label. See [checks](cross_sites.py).
+**Start with [two copies and a bipartite veto](BipartiteVeto.md).** A single maximum can avoid both shores. The resulting mark comparison forces paths of length exactly three, even for certain pairs at distance two. See [checks](bipartite_veto.py).
+
+[Cross edges between old labels and new sites](CrossSites.md). One hub pays for arbitrarily many sites. Domination gives the optimum for disjoint rows, and the version without a hub forces maxima meeting a prescribed pool in one label. See [checks](cross_sites.py).
 
 [Local requests from a maximum independent set](StarRequests.md). A maximum in the auxiliary graph produces one local request per remaining label. A projected matching prices contact failures across all requests. See [checks](star_requests.py).
 
