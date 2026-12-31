@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [distinct outside witnesses or separated excesses](WitnessDeletions.md).** Whole-conflict initialization keeps every later excess safe in one fixed graph. Paying for all record points gives a Ramsey-priced disjoint packing across stages. See [checks](witness_deletions.py).
+**Start with [synchronizing the competing contacts](SynchronizedContacts.md).** One graph supports independent switches with an exact rank formula on fixed witnesses. A Ramsey cover bound also forces a common excess surviving every switch at the linear scale. See [checks](synchronized_contacts.py).
+
+[Distinct outside witnesses or separated excesses](WitnessDeletions.md). Whole-conflict initialization keeps every later excess safe in one fixed graph. Paying for all record points gives a Ramsey-priced disjoint packing across stages. See [checks](witness_deletions.py).
 
 [Replacing a concentrated region at its Ramsey price](ConcentratedReplacement.md). Installing a triangle-free graph forces an excess to lose many original conflicts at once. Independent orientations give a product test for retained contacts. See [checks](concentrated_replacement.py).
 
