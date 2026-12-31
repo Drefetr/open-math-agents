@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [common tips paid by actual selections](TipRecords.md).** Matching witnesses survive independent list reductions. At zero slack both demand families come from one fixed graph. Arbitrary demand families occur below Ramsey order. See [checks](tip_records.py).
+**Start with [forcing completions while withdrawing contacts](CompletionVetoes.md).** At tight price one full-order graph forces returns through every unused label with prescribed vetoes. The arbitrary-demand controls admit a gain. See [checks](completion_vetoes.py).
+
+[Common tips paid by actual selections](TipRecords.md). Matching witnesses survive independent list reductions. At zero slack both demand families come from one fixed graph. Arbitrary demand families occur below Ramsey order. See [checks](tip_records.py).
 
 [Joining copies after one common deletion](CommonWitnesses.md). Arbitrary pair requests force distinct common neighbours up to the net order slack. A shared tip can free a whole matching. See [checks](common_witnesses.py).
 
