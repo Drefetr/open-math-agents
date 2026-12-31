@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous recovery from neighbourhood rows](NeighbourhoodReservations.md).** At the exact deficit threshold, sublinear openings of polynomial size require polynomially many covering near-maxima. The proof permits arbitrary overlap and dense crossing edges. See [checks](neighbourhood_reservations.py).
+**Start with [sharing blockers across the full Ramsey template](SharedTemplate.md).** Counting independent groups and short failure records gives a growing lower bound on the number of covering near-maxima even at a full opening. See [checks](shared_template.py).
+
+[Simultaneous recovery from neighbourhood rows](NeighbourhoodReservations.md). At the exact deficit threshold, sublinear openings of polynomial size require polynomially many covering near-maxima. The proof permits arbitrary overlap and dense crossing edges. See [checks](neighbourhood_reservations.py).
 
 [Recovering order from independent transversals](TransversalRows.md). A low-deficit cover must have very few independent choices after any one index is omitted. Ramsey order excludes coverage by three safe near-maxima. See [checks](transversal_rows.py).
 
