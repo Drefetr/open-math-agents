@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [rotating a dense link to obtain supported mandatory edges](RotatedPins.md).** One simultaneous change gives many mandatory edges with surviving tips, even from pins that had lost all exterior support. See [checks](rotated_pins.py).
+**Start with [simultaneous choices on rotated triangles](TriangleChoices.md).** Any two corners per group can be taken together. Separate common selections permit or block these choices. See [checks](triangle_choices.py).
+
+[Rotating a dense link to obtain supported mandatory edges](RotatedPins.md). One simultaneous change gives many mandatory edges with surviving tips, even from pins that had lost all exterior support. See [checks](rotated_pins.py).
 
 [Keeping a Ramsey surplus while extending a safe pool](ConditionalSurplus.md). One pool forces expansion at all depths while retaining disjoint exterior triples. Sparse neighbourhoods force a dense bare graph or new pivots with many triangle contacts. See [checks](conditional_surplus.py).
 
