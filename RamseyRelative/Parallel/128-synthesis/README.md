@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [separating competing pairs once](JointSeparation.md).** Every assignment of required conflicts to shared requests has a joint logarithmic cost. Local high chromatic number alone does not ensure it. See [checks](joint_separation.py).
+**Start with [timing first omissions](TipTiming.md).** A weighted flow couples the arrival of each opposite pair to the first disappearance of its actual triangle tip. See [checks](tip_timing.py).
+
+[Separating competing pairs once](JointSeparation.md). Every assignment of required conflicts to shared requests has a joint logarithmic cost. Local high chromatic number alone does not ensure it. See [checks](joint_separation.py).
 
 [Splitting competing users](LinkSplitting.md). Weighted independent classes inside a link force order $\log C/\log\log C$ disjoint triangle blockers in the sparse bare-contact case. See [checks](link_splitting.py).
 
