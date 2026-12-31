@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering sites from every vertex cover](CoverRequests.md).** Added bare edges force missing labels. An exact matching test pays for simultaneous requests with overlapping neighbourhoods. See [checks](cover_requests.py).
+**Start with [local requests from a maximum independent set](StarRequests.md).** A maximum in the auxiliary graph produces one local request per remaining label. A projected matching prices contact failures across all requests. See [checks](star_requests.py).
+
+[Recovering sites from every vertex cover](CoverRequests.md). Added bare edges force missing labels. An exact matching test pays for simultaneous requests with overlapping neighbourhoods. See [checks](cover_requests.py).
 
 [Paying for a return from a common safe neighbourhood](SafeNeighbourhood.md). A single safe set pays for cheap returns while the remaining labels fund marked Ramsey sites. Every smaller-cap remainder has a simultaneous path and triangle test. See [checks](safe_neighbourhood.py).
 
