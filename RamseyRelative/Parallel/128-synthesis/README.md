@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [splitting deep witnesses](DepthSplitting.md).** A varying price forces either witnesses near the minimum or a separator bound for every projection against every minimum base. Splitting into many small groups has linear total cost. See [checks](depth_splitting.py).
+**Start with [a common price for simultaneous exchanges](PackedPrices.md).** Disjoint entrant sets can share the same price on all their distinguished points. A base omission earned by one list can pay for another. See [checks](packed_prices.py).
+
+[Splitting deep witnesses](DepthSplitting.md). A varying price forces either witnesses near the minimum or a separator bound for every projection against every minimum base. Splitting into many small groups has linear total cost. See [checks](depth_splitting.py).
 
 [A common depth through prescribed points](ConditionalDepth.md). Cheap exchanges or a random copy recovery force exponentially many near-maximum extensions at one cost, even with earlier selections charged for reuse. See [checks](conditional_depth.py).
 
