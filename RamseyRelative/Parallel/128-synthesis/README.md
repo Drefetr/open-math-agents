@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [dense path systems](DensePools.md).** Arbitrary independent pools force simultaneous short paths with different endpoint pairs. At a maximum-order first failure any linear-sized region supplies endpoints for a linear number of paths. See [checks](dense_pools.py).
+**Start with [bare edges or complete tripartite blocks](TriangleCores.md).** Every positive fraction at Ramsey order has many bare edges or a large packing of complete tripartite subgraphs. Minimum markedness forces external witnesses for each block. See [checks](triangle_cores.py).
+
+[Dense path systems](DensePools.md). Arbitrary independent pools force simultaneous short paths with different endpoint pairs. At a maximum-order first failure any linear-sized region supplies endpoints for a linear number of paths. See [checks](dense_pools.py).
 
 [Cycle demands](CycleDemands.md). At maximum order only forced choices or a parity obstruction can prevent a prescribed cycle with attached trees. A cycle with only marked label contacts and marked middle edges always routes. See [checks](cycle_demands.py).
 
