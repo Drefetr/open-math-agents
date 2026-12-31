@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for independent anchors by a common deletion](CoverAnchors.md).** One cover trades induced matching requirements for ordinary Ramsey extremizers across smaller auxiliary caps. See [checks](cover_anchors.py).
+**Start with [Ramsey recovery from a safe set of pivots](SafePivotBlocks.md).** A joint binary test generates the groups even for adjacent pivots. Separate Ramsey graphs can share exterior tips. See [checks](safe_pivot_blocks.py).
+
+[Paying for independent anchors by a common deletion](CoverAnchors.md). One cover trades induced matching requirements for ordinary Ramsey extremizers across smaller auxiliary caps. See [checks](cover_anchors.py).
 
 [When the direct prices dominate paired completion](AnchorDominance.md). A finite exclusion covers balanced splits. A Ramsey growth test excludes every paired completion at sufficiently large record caps. See [checks](anchor_dominance.py).
 
