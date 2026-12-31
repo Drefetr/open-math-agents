@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a common price for simultaneous exchanges](PackedPrices.md).** Disjoint entrant sets can share the same price on all their distinguished points. A base omission earned by one list can pay for another. See [checks](packed_prices.py).
+**Start with [the boundary of a pooled region](PoolBoundary.md).** A connected family near Ramsey order survives every mixing on one pool. Whole-region deletion and a concentrated sub-sample both recover order. A genuine failure must provide one exterior witness against all local returns. See [checks](pool_boundary.py).
+
+[A common price for simultaneous exchanges](PackedPrices.md). Disjoint entrant sets can share the same price on all their distinguished points. A base omission earned by one list can pay for another. See [checks](packed_prices.py).
 
 [Splitting deep witnesses](DepthSplitting.md). A varying price forces either witnesses near the minimum or a separator bound for every projection against every minimum base. Splitting into many small groups has linear total cost. See [checks](depth_splitting.py).
 
