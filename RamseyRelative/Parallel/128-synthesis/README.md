@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [splitting neighbourhoods for Ramsey recovery](SplitNeighbourhoods.md).** A single centre can supply all rows even with dense pair witnesses. Linear individual deficit forces exponentially many local records. See [checks](split_neighbourhoods.py).
+**Start with [adaptive payments for clusters of traces](TracePayments.md).** One deletion after row assignment can remove several obstruction families. A linear individual deficit forces exponentially many linearly separated traces on one link even after further deletions. See [checks](trace_payments.py).
+
+[Splitting neighbourhoods for Ramsey recovery](SplitNeighbourhoods.md). A single centre can supply all rows even with dense pair witnesses. Linear individual deficit forces exponentially many local records. See [checks](split_neighbourhoods.py).
 
 [Recovering deleted vertices from expanding triples](ExpandingTriples.md). Sparse pair incidence in near-maximum selections permits a net gain of one vertex after deletion. Both alternatives of TwoScales supply sites. See [checks](expanding_triples.py).
 
