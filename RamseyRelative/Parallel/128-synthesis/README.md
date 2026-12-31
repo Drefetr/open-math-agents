@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [recovering original maxima from boundary requests](MaximumRequests.md).** Omitting one root from the matching test turns every excess into an original maximum. A joint cover bound forces entire cycles in these maxima. A family passing all forest inequalities at zero slack separates the tests. See [checks](maximum_requests.py).
+**Start with [forcing simultaneous requests along trees](RequestTrees.md).** Consecutive compatible neighbourhoods force an entire path of unmarked requests into one maximum. The forest formula includes marked copies, exchanges at the leaves, and a common mark bill. See [checks](request_trees.py).
+
+[Recovering original maxima from boundary requests](MaximumRequests.md). Omitting one root from the matching test turns every excess into an original maximum. A joint cover bound forces entire cycles in these maxima. A family passing all forest inequalities at zero slack separates the tests. See [checks](maximum_requests.py).
 
 [Compressing a bare boundary by simultaneous requests](BoundaryForests.md). Matching deficiency prices jointly independent groups of boundary rows after any common deletion. A uniform root budget gives a partition minimum, specializing to a forest formula for one root. Separate pentagon packings can miss an unbounded joint saving. See [checks](boundary_forests.py).
 
