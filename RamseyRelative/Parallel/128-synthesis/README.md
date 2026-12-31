@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [one residual graph for all large regions](ResidualGraph.md).** One subgraph retains many edge-disjoint original conflicts in every large region while limiting edges with few local common neighbours in every small set. See [checks](residual_graph.py).
+**Start with [two scales of local sparsity](TwoScales.md).** The same residual graph limits all edges on small sets. Every large region retains a subgraph with linear minimum degree and growing expansion on small sets. See [checks](two_scales.py).
+
+[One residual graph for all large regions](ResidualGraph.md). One subgraph retains many edge-disjoint original conflicts in every large region while limiting edges with few local common neighbours in every small set. See [checks](residual_graph.py).
 
 [Reusing independent sets from earlier updates](SharedHistory.md). Tracking which pairs received large weights together raises the forced overlap to order log C / log log C for both coverage rules. See [checks](shared_history.py).
 
