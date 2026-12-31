@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [adding sites along a bipartite graph without four-cycles](CyclicSites.md).** Ordered additions preserve every exterior selection bound. Affine incidence gives a superlinear gain even with groups of size at most two. See [checks](cyclic_sites.py).
+**Start with [paying for a return from a common safe neighbourhood](SafeNeighbourhood.md).** A single safe set pays for cheap returns while the remaining labels fund marked Ramsey sites. Every smaller-cap remainder has a simultaneous path and triangle test. See [checks](safe_neighbourhood.py).
+
+[Adding sites along a bipartite graph without four-cycles](CyclicSites.md). Ordered additions preserve every exterior selection bound. Affine incidence gives a superlinear gain even with groups of size at most two. See [checks](cyclic_sites.py).
 
 [Using all Ramsey vertices for grouped requests](GroupedRequests.md). A compatible group of size $b$ supplies $M(b)$ sites. A nested matching formula optimizes the return and the partition together and locates missing gains in actual row contacts. See [checks](grouped_requests.py).
 
