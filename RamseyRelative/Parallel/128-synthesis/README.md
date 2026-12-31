@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [joint witnesses for critical triangles](JointWitnesses.md).** A failed projected matching constructs a larger joint witness. One fixed relaxation gives simultaneous Hall tests and Ramsey prices for all choices of triangles to retain. See [checks](joint_witnesses.py).
+**Start with [simultaneous exterior losses](ExteriorLosses.md).** A common loss formula prices the exterior of a joint witness. Doubled contacts force a global order inequality and give a sharp family for repeated neighbourhoods. See [checks](exterior_losses.py).
+
+[Joint witnesses for critical triangles](JointWitnesses.md) gives the preceding results. A failed projected matching constructs a larger joint witness. One fixed relaxation gives simultaneous Hall tests and Ramsey prices for all choices of triangles to retain. See [checks](joint_witnesses.py).
 
 [Simultaneous arrivals from Ramsey order](FreePairs.md) gives the previous result. Only unselected pairs need extra freedom. A common bare-neighbour cover gives symbolic delivery bounds and a sufficient condition for every safe request size. See [checks](free_pairs.py).
 
