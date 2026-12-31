@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous returns with different covers](DiscordantReturns.md).** A forest of actual disagreements pays for changing covers. Smaller-cap comparison forces a joint packing on one safe selection when enough candidates qualify. See [checks](discordant_returns.py).
+**Start with [disjoint disagreements from common choices](DisjointDisagreements.md).** The packing now keeps both base endpoints disjoint. A tree family shows exponential loss in the underlying union bound. See [checks](disjoint_disagreements.py).
+
+[Simultaneous returns with different covers](DiscordantReturns.md) uses a forest to give a stronger count when one endpoint may recur. See [checks](discordant_returns.py).
 
 [Shared costs of overlapping returns](SharedReturns.md) treats a common cover per owner and gives a stronger exterior conflict bound in that setting. See [checks](shared_returns.py).
 
