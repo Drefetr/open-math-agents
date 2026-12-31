@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [variable copies and packing actual maxima](VariableCopies.md).** Partial copying can gain order when full copying fails. The fractional barrier yields disjoint witnessed contacts. An integral obstruction can persist even in triangle-free graphs. See [checks](variable_copies.py).
+**Start with [unrestricted multiplicities and class loads](ClassLoads.md).** Maximizing the sum of squares of twin class sizes forces strict load balance or a parity obstruction at one fractional optimum. A bounded equal-size layer contains an expanding region with quotient erasure witnesses. See [checks](class_loads.py).
+
+[Variable copies and packing actual maxima](VariableCopies.md). Partial copying can gain order when full copying fails. The fractional barrier yields disjoint witnessed contacts. An integral obstruction can persist even in triangle-free graphs. See [checks](variable_copies.py).
 
 [Simultaneous exchanges on the original maximum](ExchangeFamilies.md). Exact private exchanges remove the price condition for separation on sublinear scales. A net recovery depends on a common deletion among critical outside entrants. See [checks](exchange_families.py).
 
