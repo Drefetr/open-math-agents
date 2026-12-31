@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [exact switches and supported squares](ExactSwitches.md).** Actual excesses exchange on a single ownership bit or a two-bit face with four forced supports. The comparisons recur on disjoint site pairs. See [checks](exact_switches.py).
+**Start with [simultaneous switches at one optimal assignment](CommonCentre.md).** All batches from each live excess obey one counting test. A triangle-count bound gives single flips with distinct responses. See [checks](common_centre.py).
+
+[Exact switches and supported squares](ExactSwitches.md). Actual excesses exchange on a single ownership bit or a two-bit face with four forced supports. The comparisons recur on disjoint site pairs. See [checks](exact_switches.py).
 
 [Assigning shared contacts in a Ramsey template](ContactOwnership.md). At maximum order, expensive selections require a large transversal or many disjoint contacts each carry separated demands. See [checks](contact_ownership.py).
 
