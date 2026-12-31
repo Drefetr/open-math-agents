@@ -75,10 +75,10 @@ Indeed take just the union of the edges of triangles $stu,stv,xta,xab,ytc,ycb$. 
 ### Bipartite exterior links, in both directions
 
 Let $U$ be the exterior points passing the individual restrictions in (3), and take $q\ge2$. For **every** available record $s,t,u,v$ put
-$
+$$
        I=U\cap N(s)\cap N(t),\quad
        J_t=(U\cap N(t))-I,\qquad J_s=(U\cap N(s))-I .
-$
+$$
 **All three sets are independent. Neither endpoint has a bare contact in $U$.** In particular both links on $U$ are bipartite, with the very same common shore $I$.
 
 Indeed $I$ is independent by four-clique-freeness. If $x,y$ in $J_t$ were adjacent then they form a safe pair because $t$ tips their edge. Any omission set admitting this pair to $T^*$ must remove $t$. Exchanging $t$ for $s$ saves that omission since neither candidate sees $s$. This contradicts (3). The reverse argument starts on the exchanged bank and excludes edges inside $J_s$. A bare neighbour of either endpoint misses the other and gives the same strict saving for a singleton. This argument needs safe groups, since an adjacent pair would escape an independent-group test.

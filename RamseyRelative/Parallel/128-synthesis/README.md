@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous exchanges with exact local prices](ExchangePrices.md).** Two internal tips pay for arbitrary disjoint substitutions after exclusions. Small safe groups have exactly the same insertion price under every surviving choice, forcing bipartite exterior links at both endpoints. See [checks](exchange_prices.py).
+**Start with [completing the bank and packing both shores](BankCompletion.md).** Almost every vertex of any prescribed maximum has a bipartite link on one common exterior. The previously uncovered portion admits disjoint matchings with synchronized adjacency to many exchange partners. See [checks](bank_completion.py).
+
+[Simultaneous exchanges with exact local prices](ExchangePrices.md). Two internal tips pay for arbitrary disjoint substitutions after exclusions. Small safe groups have exactly the same insertion price under every surviving choice, forcing bipartite exterior links at both endpoints. See [checks](exchange_prices.py).
 
 [Many selections with the same exterior witnesses](BankBicliques.md). Resistance to the net comparison forces disjoint complete tripartite graphs across one growing list of selections, with two internal tips for each directed contact. See [checks](bank_bicliques.py).
 
