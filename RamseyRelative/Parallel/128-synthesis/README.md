@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [three selections before assigning any shared tip](PivotForests.md).** A common family works for every ownership order. Neighbourhood pivots force diamonds or bare paths, with a separate one-selection alternative. See [checks](pivot_forests.py).
+**Start with [reserving supporting tips across selections](ReservedBoards.md).** A common tip assignment and a matching on the combined lists control all exterior collisions through repeated rounds. See [checks](reserved_boards.py).
+
+[Three selections before assigning any shared tip](PivotForests.md). A common family works for every ownership order. Neighbourhood pivots force diamonds or bare paths, with a separate one-selection alternative. See [checks](pivot_forests.py).
 
 [Ramsey recovery from a safe set of pivots](SafePivotBlocks.md). A joint binary test generates the groups even for adjacent pivots. Separate Ramsey graphs can share exterior tips. See [checks](safe_pivot_blocks.py).
 
