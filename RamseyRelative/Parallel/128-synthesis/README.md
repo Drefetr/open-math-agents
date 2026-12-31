@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [blocking contacts in one selection](SelectionLayers.md).** Three matchings in a single selection cover all but its rank deficit. A second argument gives one matching across at most six selections at linear deletion cost. Failure with reserved tips forces a quantitative change of selection. See [checks](selection_layers.py).
+**Start with [charging support loss to distinct exterior edges](TipCharges.md).** A failed assignment burns a matching of previously uncharged edges at each step. The common tip assignment has a minimum-cut test, and repeated cuts localize the ordered obstruction. See [checks](tip_charges.py).
+
+[Blocking contacts in one selection](SelectionLayers.md) gives the preceding results. Three matchings in a single selection cover all but its rank deficit. A second argument gives one matching across at most six selections at linear deletion cost. Failure with reserved tips forces a quantitative change of selection. See [checks](selection_layers.py).
 
 [Disjoint blocking contacts for every safe pool](RainbowContacts.md) gives the preceding results. Ramsey order and Haxell's theorem give a full assignment with vetoes. Independent pools also admit repeated disjoint diamonds or bare edges with sublinear loss, and a version with logarithmically many selections. See [checks](rainbow_contacts.py).
 
