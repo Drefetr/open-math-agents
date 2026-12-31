@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [logarithmic rank slack on arbitrary links](LogSlack.md).** Linear bills force exponentially many link traces within logarithmic distance of the cap, robust to prescribed payments. A family shows the window is necessary for the attachment method. See [checks](log_slack.py).
+**Start with [a common depth through prescribed points](ConditionalDepth.md).** Cheap exchanges or a random copy recovery force exponentially many near-maximum extensions at one cost, even with earlier selections charged for reuse. See [checks](conditional_depth.py).
+
+[Logarithmic rank slack on arbitrary links](LogSlack.md). Linear bills force exponentially many link traces within logarithmic distance of the cap, robust to prescribed payments. A family shows the window is necessary for the attachment method. See [checks](log_slack.py).
 
 [Paid stars and Ramsey-scale recovery](PaidStars.md). A common payment covers small site selections and permits growing template degrees. In the upper deficit window bounded-degree links force exponential exterior diversity even with no one-site assumption. See [checks](paid_stars.py).
 
