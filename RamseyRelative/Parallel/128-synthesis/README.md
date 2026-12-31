@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous exchanges on the original maximum](ExchangeFamilies.md).** Exact private exchanges remove the price condition for separation on sublinear scales. A net recovery depends on a common deletion among critical outside entrants. See [checks](exchange_families.py).
+**Start with [variable copies and packing actual maxima](VariableCopies.md).** Partial copying can gain order when full copying fails. The fractional barrier yields disjoint witnessed contacts. An integral obstruction can persist even in triangle-free graphs. See [checks](variable_copies.py).
+
+[Simultaneous exchanges on the original maximum](ExchangeFamilies.md). Exact private exchanges remove the price condition for separation on sublinear scales. A net recovery depends on a common deletion among critical outside entrants. See [checks](exchange_families.py).
 
 [Rank loss and separated selections](RankLoss.md). A closed-neighbourhood price restricts linear deficits to sublinear deletion budgets. Random deletion forces separated maximal selections through prescribed points in a large induced region of either expanding alternative. The original-cap test uses the cumulative Ramsey difference. See [checks](rank_loss.py).
 
