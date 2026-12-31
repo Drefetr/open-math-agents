@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paying for returns across all sample sizes](IntegratedReturns.md).** One contact count forces large exterior blocker lists in a dense region and gives a harmonic Ramsey test at the full cap. See [checks](integrated_returns.py).
+**Start with [a common exceptional set for exterior returns](LinearCore.md).** A linear penalty retains almost the entire order and rank. A single exceptional set controls all original maxima and the scalar control tests the limits of Ramsey growth. See [checks](linear_core.py).
+
+[Paying for returns across all sample sizes](IntegratedReturns.md). One contact count forces large exterior blocker lists in a dense region and gives a harmonic Ramsey test at the full cap. See [checks](integrated_returns.py).
 
 [Splitting matched pairs while blocking a common comparison set](SplitPairs.md). Both choices of endpoints, supplemented by free owners, split into growing numbers of classes each excluding the whole comparison set. See [checks](split_pairs.py).
 
