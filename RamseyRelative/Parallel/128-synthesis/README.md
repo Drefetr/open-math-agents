@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a weighted cover bound and a choice between separation and fresh points](WeightedTemplate.md).** One assignment charges each set according to its own spare rank. This forces either many separated maximal selections or shallow selections escaping any prescribed small region. See [checks](weighted_template.py).
+**Start with [testing a whole region without individual blocker lists](RegionalRows.md).** After handling a partial weighted cover, the same assignment forces an escape or exponentially many separated maximal selections near the last affordable rank. See [checks](regional_rows.py).
+
+[A weighted cover bound and a choice between separation and fresh points](WeightedTemplate.md). One assignment charges each set according to its own spare rank. This forces either many separated maximal selections or shallow selections escaping any prescribed small region. See [checks](weighted_template.py).
 
 [Sharing blockers across the full Ramsey template](SharedTemplate.md). Counting independent groups and short failure records gives a growing lower bound on the number of covering near-maxima even at a full opening. See [checks](shared_template.py).
 
