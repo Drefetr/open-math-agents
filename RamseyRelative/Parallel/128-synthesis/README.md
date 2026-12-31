@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [paired sites and exact maxima](PairedSites.md).** Two sites can pay against every completion of an exterior by jointly excluding closed stars. Only exact maxima remain for the one-site test. See [checks](paired_sites.py).
+**Start with [returning the used pivots](PivotRows.md).** The one-site exception is handled by deleting pivots and returning the represented colours. At Ramsey order nearly all pivots in the stated regime need exponential exterior diversity or robust length-three paths with actual availability. See [checks](pivot_rows.py).
+
+[Paired sites and exact maxima](PairedSites.md). Two sites can pay against every completion of an exterior by jointly excluding closed stars. Only exact maxima remain for the one-site test. See [checks](paired_sites.py).
 
 [Exterior traces and conditional recovery](ExteriorTraces.md). Ordered exchanges force disjoint actual cliques at every pair of representatives. Bipartite or small link pieces permit recovery against all completions of a prescribed exterior. See [checks](exterior_traces.py).
 
