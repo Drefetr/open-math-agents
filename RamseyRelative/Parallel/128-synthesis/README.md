@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [balancing external blockers](BlockLoads.md).** One assignment controls reuse of both triangle endpoints across a packing. The blockers within each block are disjoint and can come from different successive safe sets. See [checks](block_loads.py).
+**Start with [deletion patterns on one maximum](PatternCrowding.md).** A common deletion and a list of small patterns admit few outsiders. Almost all labels get two disjoint blockers with bounded point reuse in a prescribed maximum. See [checks](pattern_crowding.py).
+
+[Balancing external blockers](BlockLoads.md). One assignment controls reuse of both triangle endpoints across a packing. The blockers within each block are disjoint and can come from different successive safe sets. See [checks](block_loads.py).
 
 [Bare edges or complete tripartite blocks](TriangleCores.md). Every positive fraction at Ramsey order has many bare edges or a large packing of complete tripartite subgraphs. Minimum markedness forces external witnesses for each block. See [checks](triangle_cores.py).
 
