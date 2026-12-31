@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [split pivots](SplitPivots.md).** After arbitrary deletions every sufficiently large independent pool far from two separated pivots forces a clique of overlapping rows in one safe selection through both pivots. See [checks](split_pivots.py).
+**Start with [rooted paths through distinct contacts](RootedPaths.md).** Every independent set at maximum order spans a subdivided tree with paths of length two or three and globally disjoint interiors, for every choice of root. See [checks](rooted_paths.py).
+
+[Split pivots](SplitPivots.md). After arbitrary deletions every sufficiently large independent pool far from two separated pivots forces a clique of overlapping rows in one safe selection through both pivots. See [checks](split_pivots.py).
 
 [Cyclic rows](CyclicRows.md). Three pivots give a recovery gain of at least $2n-3$ even when all pairs of the other $n$ rows conflict. See [checks](cyclic_rows.py).
 
