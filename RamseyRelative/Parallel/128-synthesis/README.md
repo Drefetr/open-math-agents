@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [common maxima by exchanging missing vertices](RequestExchanges.md).** A missing request pays for a deletion. For unmarked requests the excess of length-three paths over vertices bounds the deficit component by component. See [checks](request_exchanges.py).
+**Start with [marked requests and a sharp common deletion bound](MarkedRequests.md).** After deleting a maximum-marked-degree vertex, each remaining vertex lies in an intrinsic maximum. The simultaneous exchange price gives a sharp Ramsey bound on a fixed cover. See [checks](marked_requests.py).
+
+[Common maxima by exchanging missing vertices](RequestExchanges.md) gives the preceding results. A missing request pays for a deletion. For unmarked requests the excess of length-three paths over vertices bounds the deficit component by component. See [checks](request_exchanges.py).
 
 [Forcing prescribed vertices into a common safe selection](CommonRequests.md) gives the preceding results. One new vertex can force many requests in a smaller extremizer. The joint rank formula handles overlapping neighbourhoods, with an explicit mark cost at first-failure order. See [checks](common_requests.py).
 
