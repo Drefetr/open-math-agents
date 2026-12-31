@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [replacing a concentrated region at its Ramsey price](ConcentratedReplacement.md).** Installing a triangle-free graph forces an excess to lose many original conflicts at once. Independent orientations give a product test for retained contacts. See [checks](concentrated_replacement.py).
+**Start with [distinct outside witnesses or separated excesses](WitnessDeletions.md).** Whole-conflict initialization keeps every later excess safe in one fixed graph. Paying for all record points gives a Ramsey-priced disjoint packing across stages. See [checks](witness_deletions.py).
+
+[Replacing a concentrated region at its Ramsey price](ConcentratedReplacement.md). Installing a triangle-free graph forces an excess to lose many original conflicts at once. Independent orientations give a product test for retained contacts. See [checks](concentrated_replacement.py).
 
 [Fractional order and separated traces](FractionalColumns.md). A small fractional gap bounds rank loss at full demand. A failed assignment forces a two-level fractional recovery and trace separation under explicit size conditions. See [checks](fractional_columns.py).
 
