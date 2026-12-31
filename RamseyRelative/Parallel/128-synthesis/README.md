@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [disjoint blocking contacts for every safe pool](RainbowContacts.md).** Ramsey order and Haxell's theorem give a full assignment with vetoes. Independent pools also admit repeated disjoint diamonds or bare edges with sublinear loss, and a version with logarithmically many selections. See [checks](rainbow_contacts.py).
+**Start with [blocking contacts in one selection](SelectionLayers.md).** Three matchings in a single selection cover all but its rank deficit. A second argument gives one matching across at most six selections at linear deletion cost. Failure with reserved tips forces a quantitative change of selection. See [checks](selection_layers.py).
+
+[Disjoint blocking contacts for every safe pool](RainbowContacts.md) gives the preceding results. Ramsey order and Haxell's theorem give a full assignment with vetoes. Independent pools also admit repeated disjoint diamonds or bare edges with sublinear loss, and a version with logarithmically many selections. See [checks](rainbow_contacts.py).
 
 [Quadratic witnesses and disjoint return obstructions](QuadraticWitnesses.md) gives the preceding results. Optional exchanges require quadratically many points in the worst case. Surplus transversal number buys smaller blocks, both within a selection and after reoptimising over deletions. See [checks](quadratic_witnesses.py).
 
