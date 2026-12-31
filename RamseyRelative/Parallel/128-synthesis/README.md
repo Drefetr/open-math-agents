@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [using all Ramsey vertices for grouped requests](GroupedRequests.md).** A compatible group of size $b$ supplies $M(b)$ sites. A nested matching formula optimizes the return and the partition together and locates missing gains in actual row contacts. See [checks](grouped_requests.py).
+**Start with [adding sites along a bipartite graph without four-cycles](CyclicSites.md).** Ordered additions preserve every exterior selection bound. Affine incidence gives a superlinear gain even with groups of size at most two. See [checks](cyclic_sites.py).
+
+[Using all Ramsey vertices for grouped requests](GroupedRequests.md). A compatible group of size $b$ supplies $M(b)$ sites. A nested matching formula optimizes the return and the partition together and locates missing gains in actual row contacts. See [checks](grouped_requests.py).
 
 [Returns and local pairs in one matching](JointPool.md). Large intrinsic selections determine which requests can return or supply two sites. A joint Hall formula reserves one representative per label for the failure of paired rows. See [checks](joint_pool.py).
 
