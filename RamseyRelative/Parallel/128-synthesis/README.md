@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [bare edges or complete tripartite blocks](TriangleCores.md).** Every positive fraction at Ramsey order has many bare edges or a large packing of complete tripartite subgraphs. Minimum markedness forces external witnesses for each block. See [checks](triangle_cores.py).
+**Start with [balancing external blockers](BlockLoads.md).** One assignment controls reuse of both triangle endpoints across a packing. The blockers within each block are disjoint and can come from different successive safe sets. See [checks](block_loads.py).
+
+[Bare edges or complete tripartite blocks](TriangleCores.md). Every positive fraction at Ramsey order has many bare edges or a large packing of complete tripartite subgraphs. Minimum markedness forces external witnesses for each block. See [checks](triangle_cores.py).
 
 [Dense path systems](DensePools.md). Arbitrary independent pools force simultaneous short paths with different endpoint pairs. At a maximum-order first failure any linear-sized region supplies endpoints for a linear number of paths. See [checks](dense_pools.py).
 
