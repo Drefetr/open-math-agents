@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [independent pools and bare-contact transfers](PoolTransfers.md).** Screen candidate obstructions by closed neighbourhoods first. Ramsey order forces specified intersections with a donor row even after deleting proposed replacements. See [checks](pool_transfers.py).
+**[Combined transfer and return test — paused](CombinedControl.md).** No qualifying family or dichotomy emerged. The [single-graph verifier](combined_control.py) checks the full pool screens and simultaneous repairs. See the order-deficit caveat before using below-order controls.
+
+[Independent pools and bare-contact transfers](PoolTransfers.md) gives the preceding results. Screen candidate obstructions by closed neighbourhoods first. Ramsey order forces specified intersections with a donor row even after deleting proposed replacements. See [checks](pool_transfers.py).
 
 [Cuts from mark erasures](ErasureRows.md) gives the preceding construction. Eliminate the special column in two branches. An arbitrarily highly connected family defeats every witness row test but admits bare-contact repairs on those same cuts. See [checks](erasure_rows.py).
 
