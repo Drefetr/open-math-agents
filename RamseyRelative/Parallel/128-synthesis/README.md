@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [exact direct routing and cut refunds](FullStarts.md).** All labels now receive full starts with physical separation. A cut can refund arbitrary excess hits, giving a linear gain on a family where full payment breaks even. See [checks](full_starts.py).
+**Start with [lost triangle supports and exterior refunds](LostTips.md).** An exact weighted charge and a matching at a deleted tip separate physical deletion from frozen copying. A connected family admits a linear joint gain despite unchanged rank on the initial deletion and optimal frozen fractional weights. See [checks](lost_tips.py).
+
+[Exact direct routing and cut refunds](FullStarts.md). All labels now receive full starts with physical separation. A cut can refund arbitrary excess hits, giving a linear gain on a family where full payment breaks even. See [checks](full_starts.py).
 
 [Fixed ownership and moving restorations](MovingBases.md). Smaller-cap comparison supplies a safe set separately for every cut. A common sample now forces direct routes with disjoint physical contacts, including full starts at almost all labels inside each of many disjoint conditional witnesses. See [checks](moving_bases.py).
 
