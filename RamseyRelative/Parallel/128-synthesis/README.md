@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [routing a whole path inside one selection](CoherentPaths.md).** Matching endpoints after local routing keeps each path in a single witness. A common terminal can pay for an unbounded gain despite full pooled flow. See [checks](coherent_paths.py).
+**Start with [disjoint paths and fixed ownership](PathParity.md).** Last steps recover the full count with a sharp bound on changes of starting labels. A parity family separates fixed and adaptive ownership. See [checks](path_parity.py).
+
+[Routing a whole path inside one selection](CoherentPaths.md). Matching endpoints after local routing keeps each path in a single witness. A common terminal can pay for an unbounded gain despite full pooled flow. See [checks](coherent_paths.py).
 
 [Routing exchanges through other labels](ExchangeFlow.md). A deficient network cut gives a recovery in either fractional branch. At maximum order the expanding layer carries a linear number of paths through distinct base points and outside entrants. See [checks](exchange_flow.py).
 
