@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [distinct extra entrants and the cost of reusing them](EntrantPaths.md).** One family forces disjoint two-edge paths to additional entrants in every new maximum. A cubic bound limits reuse across maxima. See [checks](entrant_paths.py).
+**Start with [simultaneous requests after exact order recovery](TightOrderRequests.md).** At maximum order a tight cover forces one intrinsic maximum with all requested labels. A short-distance veto can spend the full deletion cost. See [checks](tight_order_requests.py).
+
+[Distinct extra entrants and the cost of reusing them](EntrantPaths.md). One family forces disjoint two-edge paths to additional entrants in every new maximum. A cubic bound limits reuse across maxima. See [checks](entrant_paths.py).
 
 [One independent family against several prescribed maxima](StrictRequests.md). An order bound supplies simultaneous strict Hall certificates without assuming forced companions. See [checks](strict_requests.py).
 
