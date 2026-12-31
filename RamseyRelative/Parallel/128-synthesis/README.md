@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [simultaneous arrivals from Ramsey order](FreePairs.md).** Only unselected pairs need extra freedom. A common bare-neighbour cover gives symbolic delivery bounds and a sufficient condition for every safe request size. See [checks](free_pairs.py).
+**Start with [joint witnesses for critical triangles](JointWitnesses.md).** A failed projected matching constructs a larger joint witness. One fixed relaxation gives simultaneous Hall tests and Ramsey prices for all choices of triangles to retain. See [checks](joint_witnesses.py).
+
+[Simultaneous arrivals from Ramsey order](FreePairs.md) gives the previous result. Only unselected pairs need extra freedom. A common bare-neighbour cover gives symbolic delivery bounds and a sufficient condition for every safe request size. See [checks](free_pairs.py).
 
 [Simultaneous witness swaps](WitnessSwaps.md) gives the preceding results. One Hall matching identifies the largest tight batch for a fixed anchor. Ramsey order rules out the pair obstruction in odd order and with a requested even anchor. See [checks](witness_swaps.py).
 
