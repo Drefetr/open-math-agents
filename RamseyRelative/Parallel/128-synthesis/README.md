@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a common rank after arbitrary small restorations](RestorationBand.md).** Ramsey order forces a narrow band of escaping selections and a shared bound on all rank improvements there. See [checks](restoration_band.py).
+**Start with [recovering order from independent transversals](TransversalRows.md).** A low-deficit cover must have very few independent choices after any one index is omitted. Ramsey order excludes coverage by three safe near-maxima. See [checks](transversal_rows.py).
+
+[A common rank after arbitrary small restorations](RestorationBand.md). Ramsey order forces a narrow band of escaping selections and a shared bound on all rank improvements there. See [checks](restoration_band.py).
 
 [Paying for many sets with a smaller Ramsey template](ReservedCopies.md). Disjoint blocker reservations on each set permit adaptive copying across many sets. Failure of recovery forces separated uncovered selections at a controlled deficit. See [checks](reserved_copies.py).
 
