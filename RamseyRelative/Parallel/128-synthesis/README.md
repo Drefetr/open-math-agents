@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [local requests from a maximum independent set](StarRequests.md).** A maximum in the auxiliary graph produces one local request per remaining label. A projected matching prices contact failures across all requests. See [checks](star_requests.py).
+**Start with [cross edges between old labels and new sites](CrossSites.md).** One hub pays for arbitrarily many sites. Domination gives the optimum for disjoint rows, and the version without a hub forces maxima meeting a prescribed pool in one label. See [checks](cross_sites.py).
+
+[Local requests from a maximum independent set](StarRequests.md). A maximum in the auxiliary graph produces one local request per remaining label. A projected matching prices contact failures across all requests. See [checks](star_requests.py).
 
 [Recovering sites from every vertex cover](CoverRequests.md). Added bare edges force missing labels. An exact matching test pays for simultaneous requests with overlapping neighbourhoods. See [checks](cover_requests.py).
 
