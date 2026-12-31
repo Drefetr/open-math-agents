@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [first omissions across maxima](FirstOmissions.md).** Actual triangle pairs pay for reuse across exchanges. A two-copy family attains the quadratic scale below Ramsey order. See [checks](first_omissions.py).
+**Start with [opposite endpoints](OppositeEndpoints.md).** Both maxima from each erasure force a linear union of omissions and at least order $\sqrt C$ distinct extra entrants for a selected family. See [checks](opposite_endpoints.py).
+
+[First omissions across maxima](FirstOmissions.md). Actual triangle pairs pay for reuse across exchanges. A two-copy family attains the quadratic scale below Ramsey order. See [checks](first_omissions.py).
 
 [Sampling deletion patterns](PatternSampling.md). A growing exchange factor holds for every subset of one large independent family against each prescribed maximum. See [checks](pattern_sampling.py).
 
