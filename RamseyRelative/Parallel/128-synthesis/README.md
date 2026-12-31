@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [three simultaneous vetoes on a marked edge](ThreeVetoes.md).** The endpoints and the actual selected tips force shared first steps and an obstruction in every colouring of a distant link. See [checks](three_vetoes.py).
+**Start with [growing the veto lists in one erasure witness](GrowingVetoes.md).** Each successful step forces two new classes. Nearby vertices give a list-colouring obstruction and a simultaneous matching. Separated steps share one cubic cap bound. See [checks](growing_vetoes.py).
+
+[Three simultaneous vetoes on a marked edge](ThreeVetoes.md). The endpoints and the actual selected tips force shared first steps and an obstruction in every colouring of a distant link. See [checks](three_vetoes.py).
 
 [Two copies and a bipartite veto](BipartiteVeto.md). A single maximum can avoid both shores. The resulting mark comparison forces paths of length exactly three, even for certain pairs at distance two. See [checks](bipartite_veto.py).
 
