@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sampling groups of deletions](BundleSampling.md).** A linear total size of deletion sets restricts how few groups explain each entry. A new control passes the robust triangle test but uses just two groups. See [checks](bundle_sampling.py).
+**Start with [adaptive sampling](AdaptiveSampling.md).** Conditional weights give a square-root logarithmic bound for triangle blockers and repeated partner matchings with no repeated outsider pair. See [checks](adaptive_sampling.py).
+
+[Sampling groups of deletions](BundleSampling.md). A linear total size of deletion sets restricts how few groups explain each entry. A new control passes the robust triangle test but uses just two groups. See [checks](bundle_sampling.py).
 
 [Robust triangle packings](RobustTriangles.md). Almost every selected record needs disjoint triangles even after common deletions. A parametric control realizes the full array and all label erasures but fails this test. See [checks](robust_triangles.py).
 
