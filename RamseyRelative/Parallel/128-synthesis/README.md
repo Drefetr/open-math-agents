@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [fractional order and separated traces](FractionalColumns.md).** A small fractional gap bounds rank loss at full demand. A failed assignment forces a two-level fractional recovery and trace separation under explicit size conditions. See [checks](fractional_columns.py).
+**Start with [replacing a concentrated region at its Ramsey price](ConcentratedReplacement.md).** Installing a triangle-free graph forces an excess to lose many original conflicts at once. Independent orientations give a product test for retained contacts. See [checks](concentrated_replacement.py).
+
+[Fractional order and separated traces](FractionalColumns.md). A small fractional gap bounds rank loss at full demand. A failed assignment forces a two-level fractional recovery and trace separation under explicit size conditions. See [checks](fractional_columns.py).
 
 [Paying only for changed erasure columns](ColumnLoads.md). One packing combines actual witnesses and replacements. The rank loss depends on replaced demand and a single set obstructs every alternative for each changed column. See [checks](column_loads.py).
 
