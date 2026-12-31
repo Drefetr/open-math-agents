@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [two lost contacts per unrepeated site](DoubleLosses.md).** Maximizing repeats after minimizing sites forces strict expansion into the old selection. A half charge per contested point needs no link sparsity. See [checks](double_losses.py).
+**Start with [protecting sites at a smaller Ramsey cap](ProtectedSites.md).** One ownership assignment reduces rank control to repeat prices on protected sites. Independent groups outside a largest protected set have distinct protected rivals. See [checks](protected_sites.py).
+
+[Two lost contacts per unrepeated site](DoubleLosses.md). Maximizing repeats after minimizing sites forces strict expansion into the old selection. A half charge per contested point needs no link sparsity. See [checks](double_losses.py).
 
 [Returning labels inside an actual excess](LabelReturns.md). Jointly insertable labels require strict expansion. A common ownership rule forces repeats or actual blockers on the original old part. See [checks](label_returns.py).
 
