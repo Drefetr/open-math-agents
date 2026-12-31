@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [completing protected sites with adjacent Ramsey anchors](PairedAnchors.md).** Bipartite groups can recover ranks simultaneously. All partial deletions screen the resulting order gain. See [checks](paired_anchors.py).
+**Start with [when the direct prices dominate paired completion](AnchorDominance.md).** A finite exclusion covers balanced splits. A Ramsey growth test excludes every paired completion at sufficiently large record caps. See [checks](anchor_dominance.py).
+
+[Completing protected sites with adjacent Ramsey anchors](PairedAnchors.md). Bipartite groups can recover ranks simultaneously. All partial deletions screen the resulting order gain. See [checks](paired_anchors.py).
 
 [Protecting sites at a smaller Ramsey cap](ProtectedSites.md). One ownership assignment reduces rank control to repeat prices on protected sites. Independent groups outside a largest protected set have distinct protected rivals. See [checks](protected_sites.py).
 
