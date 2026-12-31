@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [a polynomial batch in a prescribed exact maximum](ReverseBatches.md).** Choosing the base afterwards gives disjoint whole witnesses or a sparse graph of heavily supported edges on that maximum. See [checks](reverse_batches.py).
+**Start with [disjoint whole blockers by a smaller-cap reduction](WholeBlockers.md).** Allowing triangles with two outsiders gives polynomial batches with disjoint whole witnesses in every prescribed maximum. See [checks](whole_blockers.py).
+
+[A polynomial batch in a prescribed exact maximum](ReverseBatches.md). Choosing the base afterwards gives disjoint whole witnesses or a sparse graph of heavily supported edges on that maximum. See [checks](reverse_batches.py).
 
 [Compensating a whole active batch on several bases](BatchCompensation.md). Unit requests force disjoint batches with complete compensation records on every prescribed base. See [checks](batch_compensation.py).
 
