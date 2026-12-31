@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [almost complete exterior packings](ExteriorPacking.md).** Actual blockers over any prescribed maximum force near-complete coverage by forbidden cliques with different label pairs. Edge-disjoint paths allow growing repetition. See [checks](exterior_packing.py).
+**Start with [edge-disjoint certificates and private exchanges](PrivateExchanges.md).** Changing the base between batches removes internal edge reuse. One near-maximum per batch supports every permitted exchange. See [checks](private_exchanges.py).
+
+[Almost complete exterior packings](ExteriorPacking.md). Actual blockers over any prescribed maximum force near-complete coverage by forbidden cliques with different label pairs. Edge-disjoint paths allow growing repetition. See [checks](exterior_packing.py).
 
 [Sparse requests and dense packings of short paths](SparseRequests.md). Logarithmic requests force nearly quadratic packings on separated labels at maximum order. Pair requests have a sharp lower ceiling. See [checks](sparse_requests.py).
 
