@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [closing paths of compatible requests](PathClosure.md).** At maximum order compatible chains force shared neighbours between their ends. Disjoint chains force distinct contacts, and the unmarked components are independent. See [checks](path_closure.py).
+**Start with [sharing intermediate labels on a tree](TreeContacts.md).** At maximum order each connected family of compatible independent labels spans a tree with a distinct common neighbour for each edge. For independent labels the trees in different components must use globally distinct witnesses, with a single shared allowance after deletions. See [checks](tree_contacts.py).
+
+[Closing paths of compatible requests](PathClosure.md). At maximum order compatible chains force shared neighbours between their ends. Disjoint chains force distinct contacts, and the unmarked components are independent. See [checks](path_closure.py).
 
 [Spending the order left after recovery](RecoveryLayers.md). The same deletion pays for the Ramsey construction and for deficits of requests on the same labels. The bound covers several deficit levels and does not require exact recovery. See [checks](recovery_layers.py).
 
