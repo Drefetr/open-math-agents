@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [prescribed active batches on disjoint near-maxima](AssignedBases.md).** Assign polynomial batches at logarithmic cost per label. A lower bound against exponentially many preselected sets uses the mixed-conflict estimate. See [checks](assigned_bases.py).
+**Start with [compensating a whole active batch on several bases](BatchCompensation.md).** Unit requests force disjoint batches with complete compensation records on every prescribed base. See [checks](batch_compensation.py).
+
+[Prescribed active batches on disjoint near-maxima](AssignedBases.md). Assign polynomial batches at logarithmic cost per label. A lower bound against exponentially many preselected sets uses the mixed-conflict estimate. See [checks](assigned_bases.py).
 
 [Prescribed batches with disjoint full witnesses](PrescribedBatches.md). Polynomial batches can share near-maxima. Adaptive batches retain the copy test and cover almost all sampled labels. See [checks](prescribed_batches.py).
 
