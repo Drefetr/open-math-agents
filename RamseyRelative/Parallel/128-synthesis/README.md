@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning labels through incomplete exterior contacts](IncompleteContacts.md).** A matching prices omissions on each selection. Incomplete rectangles can keep the full template depth even when one complete pair costs too much. A random greedy proof also handles edges inside the row union. See [checks](incomplete_contacts.py).
+**Start with [Adding bare contacts against the large selections only](LargeSelections.md).** Conditional sampling handles triangles among new edges and prices common tips once. One distribution on large selections controls simultaneous weights at first failure. A fixed opening recovers the full label count where uniform matching and further deletions fail. See [checks](large_selections.py).
+
+[Returning labels through incomplete exterior contacts](IncompleteContacts.md). A matching prices omissions on each selection. Incomplete rectangles can keep the full template depth even when one complete pair costs too much. A random greedy proof also handles edges inside the row union. See [checks](incomplete_contacts.py).
 
 [Eliminating pairs by adding exterior contacts](PairElimination.md). A common exterior graph returns one choice per pair even along unbounded implication paths. Random pairings of credited labels can fund a deeper reduction when every separated grouping loses at the same opening. See [checks](pair_elimination.py).
 
