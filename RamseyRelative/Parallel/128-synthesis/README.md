@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Random site edges for arbitrary overlapping rows](RandomSiteEdges.md).** Every independent pool at maximum order forces $\Omega(t^{3/2})$ distinct pairs with disjoint path interiors. At that scale another packing of the same order survives on fresh common neighbours. See [checks](random_site_edges.py).
+**Start with [Dense groups of prescribed labels or an order gain](DenseLabelGroups.md).** With packing size and slack together $t^{3/2+o(1)}$, almost all independent labels split into groups with almost every pair routed through fresh common neighbours. Each group contains a complete subdivision on $\Omega(t^\beta)$ branches for any fixed $0<\beta<1/4$, all interiors distinct across groups. See [checks](dense_label_groups.py).
+
+[Random site edges for arbitrary overlapping rows](RandomSiteEdges.md). Every independent pool at maximum order forces $\Omega(t^{3/2})$ distinct pairs with disjoint path interiors. At that scale another packing of the same order survives on fresh common neighbours. See [checks](random_site_edges.py).
 
 [Two choices per label at full Ramsey scale](TwoOptions.md). A constant fraction of Ramsey order survives a sparse list of forbidden pairs. At maximum order separated roots support $\Omega(t^2/\log t)$ distinct pairs with disjoint path interiors alongside an entire prescribed forest. See [checks](two_options.py).
 
