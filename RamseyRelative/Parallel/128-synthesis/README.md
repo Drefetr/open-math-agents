@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Extra triangle constraints from a nearly full remainder](CrossingWitnesses.md).** A common marginal law forces crossing triangles with bounded reuse of the remaining vertices. Together with the original packing this gives the half bound at a sufficient price asymptotic to 47/63 of the cap for sublinear deficit. See [checks](crossing_witnesses.py).
+**Start with [Freely prescribed labels at the Ramsey deletion scale](SurvivorCube.md).** If near-maximum marginals cannot be made small and the budget dominates the depth, one common deficit realizes all patterns on linearly many labels in the budget. Disjoint original cliques turn these patterns into simultaneous omissions. See [checks](survivor_cube.py).
+
+[Extra triangle constraints from a nearly full remainder](CrossingWitnesses.md). A common marginal law forces crossing triangles with bounded reuse of the remaining vertices. Together with the original packing this gives the half bound at a sufficient price asymptotic to 47/63 of the cap for sublinear deficit. See [checks](crossing_witnesses.py).
 
 [Crossing the half bound by two deletions of a weighted prefix](PrefixHalf.md). A deletion budget of about three quarters of the cap suffices at sublinear deficit. At smaller prices, failure forces every safe response to concentrate on one prefix with high rank throughout its subsets. See [checks](prefix_half.py).
 
