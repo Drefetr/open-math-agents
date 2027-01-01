@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Clearing a seed only when copies are used](ActiveClearings.md).** Conditional deficits pay for a single output after discarding conflicts excluded by active labels. One family gains order both at unchanged cap and with a one-rank drop despite arbitrarily expensive whole-seed clearing. See [checks](active_clearings.py).
+**Start with [Returning the missing labels and the deleted points together](ParticipatingLabels.md).** One shared deletion funds both endpoints in a below-order family with an exact gain formula. At first-failure order the full local test requires a matching of actual triangle conflicts across every minimum cover. See [checks](participating_labels.py).
+
+[Clearing a seed only when copies are used](ActiveClearings.md). Conditional deficits pay for a single output after discarding conflicts excluded by active labels. One family gains order both at unchanged cap and with a one-rank drop despite arbitrarily expensive whole-seed clearing. See [checks](active_clearings.py).
 
 [Expansion forced by rainbow triangles and remaining tips](RainbowExpansion.md). Resistance under the record budgets forces crossing contacts under every partition into parts of order at most $C^{2-\beta}$, even with tip withdrawals and arbitrary triangle projections. See [checks](rainbow_expansion.py).
 
