@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two simultaneous returns or a linear pentagon opening](SplitCentres.md).** A missing middle overlap forces linearly many disjoint four-point paths at fixed fractional deficit, with safe shores and disjoint original evidence. A matching certifies pooled returns across pentagons. A cyclic example gains on every block despite local shortages. See [checks](split_centres.py).
+**Start with [Two returns with a common omission budget](PairedReturns.md).** Under the middle-third gap, maximizing a reward for overlap fixes both returns up to a bounded reallocation per omission and a possible global swap. Every projection expands after charging deleted tips. At maximum order the comparison can range over the entire graph. See [checks](paired_returns.py).
+
+[Two simultaneous returns or a linear pentagon opening](SplitCentres.md). A missing middle overlap forces linearly many disjoint four-point paths at fixed fractional deficit, with safe shores and disjoint original evidence. A matching certifies pooled returns across pentagons. A cyclic example gains on every block despite local shortages. See [checks](split_centres.py).
 
 [Preserving a prescribed exchange while moving its omissions](ProtectedExchanges.md). Minimum covers and witnesses of earlier omissions bound the extra deficit of every activation. Around a maximum the family size improves to $\exp(\Omega(C/\log C))$ at fixed linear deficit allowance, using the independence preprint as in LinkSplitting. A separate finite price test gives linear separation. See [checks](protected_exchanges.py).
 
