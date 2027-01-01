@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [repeated contacts and individual mergers](RepeatedContacts.md).** A weighted Ramsey bound allows repeated contacts on a common quotient. Even without that quotient, disjoint individual mergers have bounded representation among the tips of every edge. Large lists force a marked array with distinct witnesses. See [checks](repeated_contacts.py).
+**Start with [returning ordered arrays without a common quotient](ArrayReturns.md).** Omission propagation repairs the private-tip array. A separate matching argument forces simultaneous paths through actual near-maxima. Odd cycles can obstruct every two-row test while the full installation still wins. See [checks](array_returns.py).
+
+[Repeated contacts and individual mergers](RepeatedContacts.md). A weighted Ramsey bound allows repeated contacts on a common quotient. Even without that quotient, disjoint individual mergers have bounded representation among the tips of every edge. Large lists force a marked array with distinct witnesses. See [checks](repeated_contacts.py).
 
 [Ramsey replacement on interacting classes](QuotientReturns.md). Site edges reproduce actual triangles across classes. A quotient test pays simultaneous Ramsey gains and bypasses arbitrarily expensive reverse contacts. See [checks](quotient_returns.py).
 
