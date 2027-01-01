@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Private maxima with physically disjoint conflict records](PrivateBanks.md).** A shrinking transversal keeps all chosen pivots private across one ordered bank. At each vertex in the same large region it gives disjoint exterior cliques with two contacts per record and a nonsingular incidence matrix off the pivots. A fixed neighbourhood transversal need not allow this packing. See [checks](private_banks.py).
+**Start with [Disjoint witness pairs and a common test for replacement blockers](DisjointBanks.md).** Changing centres gives disjoint regional witness pairs and mutually anticomplete reservations. A Ramsey installation either gains order or forces a common near-maximum with fresh disjoint blockers at many tested pivots. See [checks](disjoint_banks.py).
+
+[Private maxima with physically disjoint conflict records](PrivateBanks.md). A shrinking transversal keeps all chosen pivots private across one ordered bank. At each vertex in the same large region it gives disjoint exterior cliques with two contacts per record and a nonsingular incidence matrix off the pivots. A fixed neighbourhood transversal need not allow this packing. See [checks](private_banks.py).
 
 [Simultaneous returns by exchanging the exterior](ExchangeVotes.md). Separate single-pivot exchanges combine with loss charged to disputed triangles disjoint on the selected exterior. The reserve can change after the selection. An order gain is possible even when one selection blocks every direct return. See [checks](exchange_votes.py).
 
