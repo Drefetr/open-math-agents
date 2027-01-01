@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [overlap and copy recovery](OverlapCopies.md).** A third set transfers the comparative price to every selection. Only small requests remain in the exact copy test under small payment. Failed recovery packs whole conflicts across near-maxima with disjoint label traces. See [checks](overlap_copies.py).
+**Start with [maximal payments and smaller caps](SeedPayment.md).** Maximizing the payment makes marginal omissions available for simultaneous copies. A family with two disjoint maxima gains order and drops the cap even though every vertex belongs to a maximum. See [checks](seed_payment.py).
+
+[Overlap and copy recovery](OverlapCopies.md). A third set transfers the comparative price to every selection. Only small requests remain in the exact copy test under small payment. Failed recovery packs whole conflicts across near-maxima with disjoint label traces. See [checks](overlap_copies.py).
 
 [Original two-colour obstructions or a large payment](OriginalColours.md). One prescribed maximum supplies disjoint blockers. Every successful recolouring after the allowed deletions gives a comparative payment against that same maximum. Two stronger scales use the cited independence preprint. See [checks](original_colours.py).
 
