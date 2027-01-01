@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Packing whole witnesses for one chain of retained contacts](ContactDeadlines.md).** One withdrawal works across disjoint selections. For a safe pool of size $t$ the same matching meets all earlier quotas and leaves exactly $C-t$ points unused per selection. At $t=C$ the test can collapse to returning the original pool. See [checks](contact_deadlines.py).
+**Start with [Forcing a mixed return or packing short contradictions](MixedReturns.md).** A prescribed split of a maximum either gives a mixed near-maximum or forces disjoint contradictory implication paths on the same exterior selection at the stated prices. Across many selections, failure throughout a wider interval builds trees covering over three quarters of the pivots with separate exterior evidence per edge. See [checks](mixed_returns.py).
+
+[Packing whole witnesses for one chain of retained contacts](ContactDeadlines.md). One withdrawal works across disjoint selections. For a safe pool of size $t$ the same matching meets all earlier quotas and leaves exactly $C-t$ points unused per selection. At $t=C$ the test can collapse to returning the original pool. See [checks](contact_deadlines.py).
 
 [Fractional weight from every independent opening](CriticalPayments.md). A nested thinning gives private witnesses of adjustable deficit and two simultaneous matching bounds. For fixed weight $1/h$, every large independent pool of size $t$ at maximum order forces $\Omega_h(t^2/\log t)$ disjoint exterior records, allowing repeated pairs for overlaps. See [checks](critical_payments.py).
 
