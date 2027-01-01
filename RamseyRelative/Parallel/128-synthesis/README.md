@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [How many sites can share the same requests?](SharedCapacity.md).** The two-label order has two sharp scales even allowing marked edges. At Ramsey order every coarse partition of any maximum forces a large packing of exterior conflicts on distinct contacts. See [checks](shared_capacity.py).
+**Start with [One support deletion across simultaneous returns](SupportCertificates.md).** A common cover buys order directly. Maximum order forces disjoint certificates per label across overlapping banks, even after adversarial inspections. A shared tip outside the paths pays for unbounded gain in the control. See [checks](support_certificates.py).
+
+[How many sites can share the same requests?](SharedCapacity.md). The two-label order has two sharp scales even allowing marked edges. At Ramsey order every coarse partition of any maximum forces a large packing of exterior conflicts on distinct contacts. See [checks](shared_capacity.py).
 
 [When shared contacts prevent pair recovery](OverlapPaths.md). Only overlaps closing short paths cost pair sites. A quadratic supply of compatible pairs at linear slack forces quadratic overlap. A shared pool gives a sharp linear ceiling even for marked sites. See [checks](overlap_paths.py).
 
