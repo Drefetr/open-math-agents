@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When shared contacts prevent pair recovery](OverlapPaths.md).** Only overlaps closing short paths cost pair sites. A quadratic supply of compatible pairs at linear slack forces quadratic overlap. A shared pool gives a sharp linear ceiling even for marked sites. See [checks](overlap_paths.py).
+**Start with [How many sites can share the same requests?](SharedCapacity.md).** The two-label order has two sharp scales even allowing marked edges. At Ramsey order every coarse partition of any maximum forces a large packing of exterior conflicts on distinct contacts. See [checks](shared_capacity.py).
+
+[When shared contacts prevent pair recovery](OverlapPaths.md). Only overlaps closing short paths cost pair sites. A quadratic supply of compatible pairs at linear slack forces quadratic overlap. A shared pool gives a sharp linear ceiling even for marked sites. See [checks](overlap_paths.py).
 
 [Few compatible pairs after a common deletion](FewPairs.md). For disjoint groups a linear budget leaves only a vanishing fraction of compatible pairs even with different choices at every pair. Separated pivots force disjoint projected contacts and rigidity of unique paths. See [checks](few_pairs.py).
 
