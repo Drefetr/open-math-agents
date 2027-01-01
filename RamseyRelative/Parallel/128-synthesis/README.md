@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping only the targets that pay](SelectiveTargets.md).** Inactive bundles pay for exposed triangles. Selective retention beats keeping all targets at the exact jump, and failure forces disjoint triangle witnesses within every sufficiently priced subset. See [checks](selective_targets.py).
+**Start with [When a surviving target needs three activations](ClearingTriples.md).** Local clearing can turn one- and two-label triggers into a cubic sampling cost. A second count at the two ends is independent of tip multiplicity. See [checks](clearing_triples.py).
+
+[Keeping only the targets that pay](SelectiveTargets.md). Inactive bundles pay for exposed triangles. Selective retention beats keeping all targets at the exact jump, and failure forces disjoint triangle witnesses within every sufficiently priced subset. See [checks](selective_targets.py).
 
 [Near-maximum tests and disjoint triangle witnesses](NearBundlePacking.md). Four-point extensions recover the full bundle test. Either a deletion pays or an alternating forest matches tickets to bundles with physically disjoint supporting triangles. Reusing a label in a bundle forces lost support. See [checks](near_bundle_packing.py).
 
