@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [An overlap gap at Ramsey scale, with and without marks](PlantedLayers.md).** The entire obstruction to mixed returns persists at every maximum of a family of order $\Theta(C^2/\log C)$ with many marked tips, even with highly connected marks in a variant. An exact reduction proves the family lies below first-failure order. Uses Guo and Warnke's Theorem 4. See [checks](planted_layers.py).
+**Start with [Exact order forces dispersion or many minimal failures of extension](ExtensionPacking.md).** Smaller-cap comparison excludes the planted concentration at medium sizes. At an arbitrary target depth either exponentially many separated selections occur or disjoint minimal failed prescriptions cover most vertices. Common tips have unique omission pairs and sufficiently dense packings supply simultaneous contacts across prescriptions. See [checks](extension_packing.py).
+
+[An overlap gap at Ramsey scale, with and without marks](PlantedLayers.md). The entire obstruction to mixed returns persists at every maximum of a family of order $\Theta(C^2/\log C)$ with many marked tips, even with highly connected marks in a variant. An exact reduction proves the family lies below first-failure order. Uses Guo and Warnke's Theorem 4. See [checks](planted_layers.py).
 
 [Forcing a mixed return or packing short contradictions](MixedReturns.md). A prescribed split of a maximum either gives a mixed near-maximum or forces disjoint contradictory implication paths on the same exterior selection at the stated prices. Across many selections, failure throughout a wider interval builds trees covering over three quarters of the pivots with separate exterior evidence per edge. See [checks](mixed_returns.py).
 
