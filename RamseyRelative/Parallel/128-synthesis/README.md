@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pooling returns from disjoint banks](PooledBanks.md).** One common deletion can free points from different banks for a single return. The two-bank control gains unbounded order. At Ramsey order a vanishing fraction of freed points suffices, and resistance requires whole disjoint second blockers in one selection. See [checks](pooled_banks.py).
+**Start with [Copying after a common support deletion](SupportExpansion.md).** The pooled return cannot beat direct frozen hits. Losing actual supports can give linear gain with no cap drop even when all frozen reweightings fail. One selection must resist every subset exchange at maximum order. See [checks](support_expansion.py).
+
+[Pooling returns from disjoint banks](PooledBanks.md). One common deletion can free points from different banks for a single return. The two-bank control gains unbounded order. At Ramsey order a vanishing fraction of freed points suffices, and resistance requires whole disjoint second blockers in one selection. See [checks](pooled_banks.py).
 
 [Combining cheap groups forces a payment into every prescribed maximum](CombiningGroups.md). Randomly combining whole groups rules out the cheap packing from SampledPayments. One sample charges every safe subset simultaneously on many prescribed maxima. Conditional copies force actual disjoint comparative payments. A separate order test uses selected terminals of the resulting paths. See [checks](combining_groups.py).
 
