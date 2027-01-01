@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [completing the splits](SplitCompletion.md).** Arbitrary crossing graphs give a sharp contact bound and an exact optimization over deletions. Simultaneous choices gain order where each separate test passes. See [checks](split_completion.py).
+**Start with [the order forced by equality](TwinSplits.md).** Simultaneous site transfers bound lost twin pairs. Singleton deletions force width at most five on the matched blocks, and one unmarked pivot forces a unique matching in layers of size at most two. See [checks](twin_splits.py).
+
+[Completing the splits](SplitCompletion.md). Arbitrary crossing graphs give a sharp contact bound and an exact optimization over deletions. Simultaneous choices gain order where each separate test passes. See [checks](split_completion.py).
 
 [Packing different contact rows](RowPacking.md). An exact partition formula certifies cap-preserving order gains. Different sites gain linearly on a family where identical independent sites gain at most two. See [checks](row_packing.py).
 
