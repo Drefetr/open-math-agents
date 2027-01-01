@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Clearing frequent contacts before sparse activation](HeavyContacts.md).** A forbidden clique or a single safe deletion handles all sufficiently frequent contacts in a fixed setting. Mixed links allow arbitrary user counts. The globally bipartite packet-scale case already follows by direct deletion. See [checks](heavy_contacts.py).
+**Start with [Paying only for contacts tested by the site graph](RequestDensity.md).** A sparse choice of site edges pays for actual common neighbours. A distributional test forces concentrated pairwise overlap or expensive internal requests when funding fails at bounded relative opening cost. See [checks](request_density.py).
+
+[Clearing frequent contacts before sparse activation](HeavyContacts.md). A forbidden clique or a single safe deletion handles all sufficiently frequent contacts in a fixed setting. Mixed links allow arbitrary user counts. The globally bipartite packet-scale case already follows by direct deletion. See [checks](heavy_contacts.py).
 
 [Recovering order with sparse activation of shared contacts](SparseActivations.md). Random requests permit many users per supported edge. On one opening all partitions using full Ramsey templates lose, while a sparse template increases order and lowers cap. See [checks](sparse_activations.py).
 
