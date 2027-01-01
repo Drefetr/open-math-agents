@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [intersections of omissions](IntersectionRows.md).** A partial order with incomparable partners turns the old equality family into a strict order gain. The count is exact for unique perfect matchings with unmarked pivots. See [checks](intersection_rows.py).
+**Start with [clearing the crossing graph](ClearedContacts.md).** Two families of actual excesses price one replacement wiring and a shared deletion. A complete crossing product admits a linear order gain. See [checks](cleared_contacts.py).
+
+[Intersections of omissions](IntersectionRows.md). A partial order with incomparable partners turns the old equality family into a strict order gain. The count is exact for unique perfect matchings with unmarked pivots. See [checks](intersection_rows.py).
 
 [The order forced by equality](TwinSplits.md). Simultaneous site transfers bound lost twin pairs. Singleton deletions force width at most five on the matched blocks, and one unmarked pivot forces a unique matching in layers of size at most two. See [checks](twin_splits.py).
 
