@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common deletion for confined maximum traces](TraceAnchors.md).** An ordered anchor test can gain order even when every p-subset remains a maximum trace. Keeping copies after deleting labels forces private maxima at full order. See [checks](trace_anchors.py).
+**Start with [Paths paid for by private maximum traces](TracePaths.md).** Section 3 applies directly in a maximum-order graph without packet hypotheses. Each assigned path endpoint represents the target in a matching for a whole independent set inside a private maximum. See [checks](trace_paths.py).
+
+[A common deletion for confined maximum traces](TraceAnchors.md). An ordered anchor test can gain order even when every p-subset remains a maximum trace. Keeping copies after deleting labels forces private maxima at full order. See [checks](trace_anchors.py).
 
 [Paying for a Ramsey replacement with paired guards](PairedGuards.md). Open the owners too. A partner for each replacement site pays for the entire template order under a per-row overlap bound. One separated pair can suffice at equality. See [checks](paired_guards.py).
 
