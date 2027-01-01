@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for returns with one endpoint per diamond](NominatedConflicts.md).** Every linear safe pool forces $\Omega(C^2/\log C)$ disjoint exterior conflicts with distinct projected pivot pairs, even with adaptive nominations. Balancing pivot loads supplies $\Omega(C/\log C)$ simultaneous two-shore records, preserving separation of their exterior evidence. The remaining switch cover is open. See [checks](nominated_conflicts.py).
+**Start with [Choosing the return shore after the exterior is known](AdaptiveShores.md).** Three disjoint tests per separated record under the stated compatibility conditions install every Ramsey site. Two lose at most one site per record. On a family of actual records this attains the full gain while requiring even one fixed point per site prevents any gain. See [checks](adaptive_shores.py).
+
+[Paying for returns with one endpoint per diamond](NominatedConflicts.md). Every linear safe pool forces $\Omega(C^2/\log C)$ disjoint exterior conflicts with distinct projected pivot pairs, even with adaptive nominations. Balancing pivot loads supplies $\Omega(C/\log C)$ simultaneous two-shore records, preserving separation of their exterior evidence. The remaining switch cover is open. See [checks](nominated_conflicts.py).
 
 [Simultaneous returns after exterior support loss](ActiveContacts.md). Recompute all label rows after each deletion. The resulting graph preserves the cap and gives a shared smaller-cap test. The short paths and dense groups can reserve actual support diamonds with disjoint exterior evidence across paths. Omitting feedback between rows can increase the cap by an unbounded amount. See [checks](active_contacts.py).
 
