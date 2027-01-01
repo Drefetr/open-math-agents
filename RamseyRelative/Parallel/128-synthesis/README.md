@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Forcing the other tips out of a shared omission](SharedOmissionChains.md).** Arbitrary added blockers can force the extra tips out. A nested sequence of recipient sets allows fresh tests on surviving tips. Within one test, each further blocker preserves all earlier requests. Both depth and request size can grow at the stated density scale. See [checks](shared_omission_chains.py).
+**Start with [Simultaneous returns and local omission prices](LocalPriceTransfer.md).** A mixed payment bound into one prescribed maximum gives an exact local inequality after a common exclusion. All forced tips match into one helper loss. Separated tight requests switch simultaneously. High-degree helper tips can require extra charges. See [checks](local_price_transfer.py).
+
+[Forcing the other tips out of a shared omission](SharedOmissionChains.md). Arbitrary added blockers can force the extra tips out. A nested sequence of recipient sets allows fresh tests on surviving tips. Within one test, each further blocker preserves all earlier requests. Both depth and request size can grow at the stated density scale. See [checks](shared_omission_chains.py).
 
 [Shared omissions with unrestricted contact loads](UnrestrictedLoads.md). The contact concentration exception into the prescribed maximum is removed. Either crossing conflicts stay dense under common deletions or almost every recipient point passes the full simultaneous test after excluding at most five sources. The proof uses disjoint free edges and two load thresholds. See [checks](unrestricted_loads.py).
 
