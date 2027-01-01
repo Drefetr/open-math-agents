@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A matching paid inside one original maximum](MatchedMaxima.md).** A Ramsey template on existing groups and one new vertex force simultaneous matched blockers. For two disjoint links the same witness works for every maximum matching of the projection. See [checks](matched_maxima.py).
+**Start with [Prescribing owners in a matched maximum](RootedTemplates.md).** A rooted Ramsey template forces simultaneous owner inclusions and exclusions under a conditional trace bound. Separate neighbourhoods give a gain where a common choice fails. Arbitrary trace families occur, with an exact cost for changing the row. See [checks](rooted_templates.py).
+
+[A matching paid inside one original maximum](MatchedMaxima.md). A Ramsey template on existing groups and one new vertex force simultaneous matched blockers. For two disjoint links the same witness works for every maximum matching of the projection. See [checks](matched_maxima.py).
 
 [Unlimited omissions paid by actual traces](TraceOmissions.md). Colouring the first steps removes the omission size bound. At maximum order a shortage of paths forces exponentially many distinct blocker families even after testing a shared exterior list. The same opening realizes arbitrary uniform hypergraph colouring. See [checks](trace_omissions.py).
 
