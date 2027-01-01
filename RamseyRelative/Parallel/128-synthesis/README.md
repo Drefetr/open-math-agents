@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [How many labels can share a Ramsey template?](AnchorBarrier.md)** On connected examples approaching Ramsey order, full sharing fails over all exterior deletions. Rotating smaller groups succeeds at a square-root scale. A cheaper direct reduction excludes these examples at first failure. See [checks](anchor_barrier.py).
+**Start with [Distributed anchors when direct deletion fails](DistributedAnchors.md).** A single opening needs growing multiplicities and growing numbers of different anchor patterns. Distributed copies earn a strict order gain where direct deletion, ordinary copying and one repeated pattern all fail. See [checks](distributed_anchors.py).
+
+[How many labels can share a Ramsey template?](AnchorBarrier.md) On connected examples approaching Ramsey order, full sharing fails over all exterior deletions. Rotating smaller groups succeeds at a square-root scale. A cheaper direct reduction excludes these examples at first failure. See [checks](anchor_barrier.py).
 
 [Sharing Ramsey anchors across recalled labels](PacketAnchors.md). One additional transversal vertex cannot suffice at the singleton packet price with q at least two. At larger drops one template earns the Ramsey recovery term alongside the packet copies. See [checks](packet_anchors.py).
 
