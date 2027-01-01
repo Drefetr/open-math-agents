@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One contact table for a whole Ramsey template](ContactTables.md).** A sampling inequality handles arbitrary crossing components after a common cover. An exact realization theorem separates template recovery from disjoint thresholds and direct deletion on the same contact set by an unbounded factor. See [checks](contact_tables.py).
+**Start with [Spending the empty-trace deficit on exterior vertices](ExteriorRows.md).** A common matching in one selection prices untested blockers, including distinct heavy ends of triangle pairs. Even the least permissive contact table admits an unbounded order improvement on a connected family. See [checks](exterior_rows.py).
+
+[One contact table for a whole Ramsey template](ContactTables.md). A sampling inequality handles arbitrary crossing components after a common cover. An exact realization theorem separates template recovery from disjoint thresholds and direct deletion on the same contact set by an unbounded factor. See [checks](contact_tables.py).
 
 [Many rows from the same pair of neighbourhoods](RandomIntersections.md). Conditional sampling forces witnesses for every allowed exterior test on almost every orientation. For matching crossings, each middle vertex needs many disjoint routes through the exterior. A common guard gains order even when every balanced row fails alone. See [checks](random_intersections.py).
 
