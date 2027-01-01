@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two choices per label at full Ramsey scale](TwoOptions.md).** A constant fraction of Ramsey order survives a sparse list of forbidden pairs. At maximum order separated roots support $\Omega(t^2/\log t)$ distinct pairs with disjoint path interiors alongside an entire prescribed forest. See [checks](two_options.py).
+**Start with [Random site edges for arbitrary overlapping rows](RandomSiteEdges.md).** Every independent pool at maximum order forces $\Omega(t^{3/2})$ distinct pairs with disjoint path interiors. At that scale another packing of the same order survives on fresh common neighbours. See [checks](random_site_edges.py).
+
+[Two choices per label at full Ramsey scale](TwoOptions.md). A constant fraction of Ramsey order survives a sparse list of forbidden pairs. At maximum order separated roots support $\Omega(t^2/\log t)$ distinct pairs with disjoint path interiors alongside an entire prescribed forest. See [checks](two_options.py).
 
 [A shared starting label can pay for every branch](BranchReturns.md). A Ramsey core can support arbitrary trees. On forests the full edge gain is possible exactly when rows at distance one or two are disjoint. A single starting point pays for unbounded gain in a physical control. See [checks](branch_returns.py).
 
