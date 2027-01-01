@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When a surviving target needs three activations](ClearingTriples.md).** Local clearing can turn one- and two-label triggers into a cubic sampling cost. A second count at the two ends is independent of tip multiplicity. See [checks](clearing_triples.py).
+**Start with [Shared targets need all their owners](SharedTargets.md).** Inactive tickets cover shared pairs. This removes the two-end compatibility assumption for label-wise assignments and gives a separate multiplicity test even on odd links. See [checks](shared_targets.py).
+
+[When a surviving target needs three activations](ClearingTriples.md). Local clearing can turn one- and two-label triggers into a cubic sampling cost. A second count at the two ends is independent of tip multiplicity. See [checks](clearing_triples.py).
 
 [Keeping only the targets that pay](SelectiveTargets.md). Inactive bundles pay for exposed triangles. Selective retention beats keeping all targets at the exact jump, and failure forces disjoint triangle witnesses within every sufficiently priced subset. See [checks](selective_targets.py).
 
