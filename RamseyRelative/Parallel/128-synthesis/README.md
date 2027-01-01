@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [common support deletions on nominated tip classes](SpineRefunds.md).** ProtectedPayment supplies the partition and ContactBudget prices it. A simultaneous site construction converts compatible newly bare pairs to order gain or mark descent. Resistance forces failed rows, bare or multiply supported contacts, or a quadratic bill in connecting triangles. See [checks](spine_refunds.py).
+**Start with [reverse contacts for simultaneous returns](ReverseContacts.md).** Keep the connecting triangles and exclude opposite choices by bare contacts. Reachability gives a mixed deletion formula and an order gain with quadratically many surviving connectors. See [checks](reverse_contacts.py).
+
+[Common support deletions on nominated tip classes](SpineRefunds.md). ProtectedPayment supplies the partition and ContactBudget prices it. A simultaneous site construction converts compatible newly bare pairs to order gain or mark descent. Resistance forces failed rows, bare or multiply supported contacts, or a quadratic bill in connecting triangles. See [checks](spine_refunds.py).
 
 [Inactive reuse requires other switches](SilentSwitches.md). A shortage of fixed witnesses forces switches with neither alternative active in the bank. A binary tree attains the bound with maximum rows and exact prices for every subset. See [checks](silent_switches.py).
 
