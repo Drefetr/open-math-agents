@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying dispersed terminal covers with grouped packet returns](PacketBlocks.md).** Every nonempty packet seed can lose at its own exact jump even with optimal stable-family deletion. Grouped returns on the same graph increase order and lower cap. See [checks](packet_blocks.py).
+**Start with [Balanced group charges and a return through shared edges](PairedTips.md).** The expected physical cost has a deterministic partition test. When every partition at every seed loses, choosing opposite contacts on shared supported edges can still lower cap and increase order. See [checks](paired_tips.py).
+
+[Paying dispersed terminal covers with grouped packet returns](PacketBlocks.md). Every nonempty packet seed can lose at its own exact jump even with optimal stable-family deletion. Grouped returns on the same graph increase order and lower cap. See [checks](packet_blocks.py).
 
 [Terminal covers and simultaneous opening of packet seeds](TerminalCovers.md). Every triangle-free graph can occur with exact cover cost. A joint test shares cover vertices across seeds even when every optimizing singleton exceeds its exact Ramsey budget. See [checks](terminal_covers.py).
 
