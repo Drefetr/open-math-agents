@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [An exact order formula on minimum cuts](MinimumRecall.md).** Edge minimality rules out a whole first transversal with singleton traces. Minimum cut size alone permits both strict gain and strict loss for rebuilding the first labels, even on connected marked graphs approaching Ramsey order. See [checks](minimum_recall.py).
+**Start with [Sharing Ramsey anchors across recalled labels](PacketAnchors.md).** One additional transversal vertex cannot suffice at the singleton packet price with q at least two. At larger drops one template earns the Ramsey recovery term alongside the packet copies. See [checks](packet_anchors.py).
+
+[An exact order formula on minimum cuts](MinimumRecall.md). Edge minimality rules out a whole first transversal with singleton traces. Minimum cut size alone permits both strict gain and strict loss for rebuilding the first labels, even on connected marked graphs approaching Ramsey order. See [checks](minimum_recall.py).
 
 [Recalling deleted packet labels at a later rank](RecalledPackets.md). Rebuilding an earlier cut at a later drop can gain order even when every displayed prefix fails both deletion and copying of surviving packet labels. The test keeps the actual returning tips. See [checks](recalled_packets.py).
 
