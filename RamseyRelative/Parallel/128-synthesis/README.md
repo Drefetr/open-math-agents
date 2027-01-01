@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One Ramsey anchor pays for an entire separated set](AnchorFibres.md).** The construction settles the positive-slack case of RowRank section 4 and prices balanced partitions without exterior edge charges. At zero slack an exact formula forces singleton witnesses surviving common deletions. See [checks](anchor_fibres.py).
+**Start with [Reusing terminals at unchanged cap](StarOrder.md).** Finishing one star at a time pays one point per edge of a four-cycle-free bipartite graph. After k deletions from maximum order the distance-four packing number is O(k^(2/3)) for positive k. See [checks](star_order.py).
+
+[One Ramsey anchor pays for an entire separated set](AnchorFibres.md). The construction settles the positive-slack case of RowRank section 4 and prices balanced partitions without exterior edge charges. At zero slack an exact formula forces singleton witnesses surviving common deletions. See [checks](anchor_fibres.py).
 
 [Splitting overlapping rows at a rank cost](RowRank.md). One contact assignment controls every endpoint choice. An exact formula prices shared groups, and a random cycle gives a smaller-cap test even with incompatible groups. See [checks](row_rank.py).
 
