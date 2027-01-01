@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Exact completion after retaining a common seed](SeededHelpers.md).** A bounded sequence of actual insertions removes the designated high-tip charges. The same helper pays mixed requests after reoptimization. A common completion loses at most the seed contact budget across a separated list. See [checks](seeded_helpers.py).
+**Start with [Combining reoptimized returns by moving the common part first](RestoredSwitches.md).** Pair and triple tests suffice for an arbitrary product of disjoint changes. A common matching pays for shared restorations. The controls separate this from switches within any fixed completion. See [checks](restored_switches.py).
+
+[Exact completion after retaining a common seed](SeededHelpers.md). A bounded sequence of actual insertions removes the designated high-tip charges. The same helper pays mixed requests after reoptimization. A common completion loses at most the seed contact budget across a separated list. See [checks](seeded_helpers.py).
 
 [Simultaneous returns and local omission prices](LocalPriceTransfer.md). A mixed payment bound into one prescribed maximum gives an exact local inequality after a common exclusion. All forced tips match into one helper loss. Separated tight requests switch simultaneously. High-degree helper tips can require extra charges. See [checks](local_price_transfer.py).
 
