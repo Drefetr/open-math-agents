@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recalling deleted packet labels at a later rank](RecalledPackets.md).** Rebuilding an earlier cut at a later drop can gain order even when every displayed prefix fails both deletion and copying of surviving packet labels. The test keeps the actual returning tips. See [checks](recalled_packets.py).
+**Start with [An exact order formula on minimum cuts](MinimumRecall.md).** Edge minimality rules out a whole first transversal with singleton traces. Minimum cut size alone permits both strict gain and strict loss for rebuilding the first labels, even on connected marked graphs approaching Ramsey order. See [checks](minimum_recall.py).
+
+[Recalling deleted packet labels at a later rank](RecalledPackets.md). Rebuilding an earlier cut at a later drop can gain order even when every displayed prefix fails both deletion and copying of surviving packet labels. The test keeps the actual returning tips. See [checks](recalled_packets.py).
 
 [Paying for a cover of conditional optima](ExchangeCovers.md). The exact Ramsey difference pays for exchange covers cumulatively. At a least failure every minimum-transversal chain has many expensive ranks, with distinct witnesses at the next rank and simultaneous failures of replacement. See [checks](exchange_covers.py).
 
