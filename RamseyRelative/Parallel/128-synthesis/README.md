@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Charging the owners that heavy vertices can actually block](MatchedWiring.md).** A matching in one selection replaces the independence price. A cut works with arbitrarily large lists and forces simultaneous common-neighbour patterns even after deletions. See [checks](matched_wiring.py).
+**Start with [A single wiring against all simultaneous choices](ConditionalWiring.md).** Sampling conditioned on legality forces almost complete support under explicit size bounds. An exact realization separates candidate wirings from every triangle-free owner template and from bounded-colour wirings. See [checks](conditional_wiring.py).
+
+[Charging the owners that heavy vertices can actually block](MatchedWiring.md). A matching in one selection replaces the independence price. A cut works with arbitrarily large lists and forces simultaneous common-neighbour patterns even after deletions. See [checks](matched_wiring.py).
 
 [Putting a Ramsey graph on existing heavy neighbours](HeavyWiring.md). A placement argument protects selected old paths and charges the remaining tips once each. The resulting order comparison bounds regions even when the original heavy rank is large. See [checks](heavy_wiring.py).
 
