@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One completion against simultaneous local returns](UniversalCompletions.md).** A batch of locally profitable groups pays a single deficit after combining source omissions. At small one-sided payment, every small sublist of a fresh physical record packing must admit a joint defence. Prescribing the patterns first gives one actual response per pattern across all sublists. See [checks](universal_completions.py).
+**Start with [Exchange blocks and repeated triggers](ExchangeBlocks.md).** Even zero positive one-sided payment can leave half the positions without distinct single substitutes. Two-point exchanges recover almost all positions in the same family. A matching bound with multiplicities gives a sufficient test for simultaneous block choices and a common exterior. See [checks](exchange_blocks.py).
+
+[One completion against simultaneous local returns](UniversalCompletions.md). A batch of locally profitable groups pays a single deficit after combining source omissions. At small one-sided payment, every small sublist of a fresh physical record packing must admit a joint defence. Prescribing the patterns first gives one actual response per pattern across all sublists. See [checks](universal_completions.py).
 
 [Simultaneous exchanges into one prescribed maximum](RecipientSwaps.md). A one-sided payment bound forces linearly many adjacent swaps in every combination. For an exact source, at most two disjoint large recipients outside it can resist a linear payment. Section 4 repairs the scope of the previous common deletion. See [checks](recipient_swaps.py).
 
