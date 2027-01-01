@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Joining the blockers that actually coexist](TraceJoins.md).** Supported maximum traces give the exact deletion price for a separated link join. Different components can use opposite directions even when both uniform directions fail. Arbitrary coexistence relations occur below extremal order. See [checks](trace_joins.py).
+**Start with [Five-cycles forced at a bare edge](EdgeFans.md).** Individual tip rows force common last steps or opposite shores of one component for a three-colourable opposite link. At erasure distance five both remaining links need at least four colours. See [checks](edge_fans.py).
+
+[Joining the blockers that actually coexist](TraceJoins.md). Supported maximum traces give the exact deletion price for a separated link join. Different components can use opposite directions even when both uniform directions fail. Arbitrary coexistence relations occur below extremal order. See [checks](trace_joins.py).
 
 [Joining two links to buy one unit of cap](ReturnJoins.md). Two contact constructions fund smaller-cap reductions and force a Ramsey-priced packing of internally disjoint paths of lengths two through four. They exclude erasure diameter five for three-colourable neighbourhoods. See [checks](return_joins.py).
 
