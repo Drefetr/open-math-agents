@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Funding a common seed by clearing its supported pairs](TargetRows.md).** A common triangle procedure and conditional copies give a smaller-cap reduction at an exact net cost. An optimizing seed pays strictly on a family where direct deletion and whole-component peeling fail. See [checks](target_rows.py).
+**Start with [Terminal covers and simultaneous opening of packet seeds](TerminalCovers.md).** Every triangle-free graph can occur with exact cover cost. A joint test shares cover vertices across seeds even when every optimizing singleton exceeds its exact Ramsey budget. See [checks](terminal_covers.py).
+
+[Funding a common seed by clearing its supported pairs](TargetRows.md). A common triangle procedure and conditional copies give a smaller-cap reduction at an exact net cost. An optimizing seed pays strictly on a family where direct deletion and whole-component peeling fail. See [checks](target_rows.py).
 
 [When every joint choice of minimum covers fails](CoverColouring.md). Joint cover choice can encode high-girth graph colouring even after affordable label discards. A component test repairs the same opening and forces many resistant links in a first failure. See [checks](cover_colouring.py).
 
