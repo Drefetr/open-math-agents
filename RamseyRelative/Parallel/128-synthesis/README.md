@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Forcing simultaneous swaps at distance three](ExchangeCubes.md).** A failed insertion forces one maximum supporting all subsets of prescribed swaps, with a uniform exception bound after common vetoes. Separate swaps can pass while a joint row gains order. See [checks](exchange_cubes.py).
+**Start with [Distributed tests for dense contacts between pivot neighbourhoods](DirectedRows.md).** Even when every pair of neighbourhoods conflicts, separate bundles permit an order gain unless actual maxima supply simultaneous swaps and exponentially many different blocker traces. See [checks](directed_rows.py).
+
+[Forcing simultaneous swaps at distance three](ExchangeCubes.md). A failed insertion forces one maximum supporting all subsets of prescribed swaps, with a uniform exception bound after common vetoes. Separate swaps can pass while a joint row gains order. See [checks](exchange_cubes.py).
 
 [Reusing terminals at unchanged cap](StarOrder.md). The separated case is also covered by [FewPairs](FewPairs.md). Finishing one star at a time pays one point per edge of a four-cycle-free bipartite graph. After k deletions from maximum order the distance-four packing number is O(k^(2/3)) for positive k. See [checks](star_order.py).
 
