@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying only for contacts tested by the site graph](RequestDensity.md).** A sparse choice of site edges pays for actual common neighbours. A distributional test forces concentrated pairwise overlap or expensive internal requests when funding fails at bounded relative opening cost. See [checks](request_density.py).
+**Start with [Returning a packet at greater depth or packing disjoint blockers](DeepPacket.md).** A larger cap drop can pay for whole classes at once. Otherwise almost all labels own disjoint physical blockers. A fixed opening exhibits a sharp superlinear deletion scale for triangle-free request templates. See [checks](deep_packet.py).
+
+[Paying only for contacts tested by the site graph](RequestDensity.md). A sparse choice of site edges pays for actual common neighbours. A distributional test forces concentrated pairwise overlap or expensive internal requests when funding fails at bounded relative opening cost. See [checks](request_density.py).
 
 [Clearing frequent contacts before sparse activation](HeavyContacts.md). A forbidden clique or a single safe deletion handles all sufficiently frequent contacts in a fixed setting. Mixed links allow arbitrary user counts. The globally bipartite packet-scale case already follows by direct deletion. See [checks](heavy_contacts.py).
 
