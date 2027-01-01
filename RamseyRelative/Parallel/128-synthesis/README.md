@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A shared starting label can pay for every branch](BranchReturns.md).** A Ramsey core can support arbitrary trees. On forests the full edge gain is possible exactly when rows at distance one or two are disjoint. A single starting point pays for unbounded gain in a physical control. See [checks](branch_returns.py).
+**Start with [Two choices per label at full Ramsey scale](TwoOptions.md).** A constant fraction of Ramsey order survives a sparse list of forbidden pairs. At maximum order separated roots support $\Omega(t^2/\log t)$ distinct pairs with disjoint path interiors alongside an entire prescribed forest. See [checks](two_options.py).
+
+[A shared starting label can pay for every branch](BranchReturns.md). A Ramsey core can support arbitrary trees. On forests the full edge gain is possible exactly when rows at distance one or two are disjoint. A single starting point pays for unbounded gain in a physical control. See [checks](branch_returns.py).
 
 [Routing the reserved labels through compatible chains](RoutedLabels.md). An exact test detects any positive gain in the full-row request model before deletion costs. Routing $h$ reserved labels can recover $M(h)-h$ extra sites. The bound is sharp on actual records where disjoint grouping stalls. See [checks](routed_labels.py).
 
