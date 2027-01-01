@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A bounded template for replacing all candidate contacts](CandidateReset.md).** Surplus k needs at most 2k template vertices. One graph defeats every simultaneous erasure-only transfer on the opening but admits a superlinear Ramsey gain after resetting the contacts. See [checks](candidate_reset.py).
+**Start with [Paying for a Ramsey replacement with paired guards](PairedGuards.md).** Open the owners too. A partner for each replacement site pays for the entire template order under a per-row overlap bound. One separated pair can suffice at equality. See [checks](paired_guards.py).
+
+[A bounded template for replacing all candidate contacts](CandidateReset.md). Surplus k needs at most 2k template vertices. One graph defeats every simultaneous erasure-only transfer on the opening but admits a superlinear Ramsey gain after resetting the contacts. See [checks](candidate_reset.py).
 
 [Moving the contacts of common tips in one graph](TipTransfers.md). Keep the tips and change their incidences. An exact rank formula gives signed contributions for simultaneous pair changes. A dense family resists individual changes but admits a linear order gain. See [checks](tip_transfers.py).
 
