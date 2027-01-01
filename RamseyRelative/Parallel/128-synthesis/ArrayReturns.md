@@ -174,9 +174,9 @@ Suppose $k\ge1$. Call a forward cell live if one original safe set
 $T$ of size at least $C-k$ contains a tip of $x_i y_j$, misses both
 $x_i,y_j$, and admits **either** individually. Then among any $p$
 positions of the strictly forward array at least
-$
+$$
                          \frac p2\left(\frac p k-1\right)
-$
+$$
 distinct cells are live. In particular the tips can be chosen distinct
 for all these cells, though the near-maxima need not be the same.
 

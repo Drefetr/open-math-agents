@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [returning ordered arrays without a common quotient](ArrayReturns.md).** Omission propagation repairs the private-tip array. A separate matching argument forces simultaneous paths through actual near-maxima. Odd cycles can obstruct every two-row test while the full installation still wins. See [checks](array_returns.py).
+**Start with [two boundaries for the exact array rank](ArrayRank.md).** Bipartite matching handles every choice of selected sites for one exterior. A matching fixed before installation constrains all actual excesses. Full recovery can bypass quadratic reverse costs. See [checks](array_rank.py).
+
+[Returning ordered arrays without a common quotient](ArrayReturns.md). Omission propagation repairs the private-tip array. A separate matching argument forces simultaneous paths through actual near-maxima. Odd cycles can obstruct every two-row test while the full installation still wins. See [checks](array_returns.py).
 
 [Repeated contacts and individual mergers](RepeatedContacts.md). A weighted Ramsey bound allows repeated contacts on a common quotient. Even without that quotient, disjoint individual mergers have bounded representation among the tips of every edge. Large lists force a marked array with distinct witnesses. See [checks](repeated_contacts.py).
 
