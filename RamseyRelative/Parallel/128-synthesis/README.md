@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [fixed witnesses forced by independent exchanges](FixedWitnesses.md).** An exterior triangle forces a second triangle through a point that never moves. A common witness must avoid an entire exterior neighbourhood. The Ramsey price applies in both exchange branches. See [checks](fixed_witnesses.py).
+**Start with [how often a fixed witness can be reused](SafeWitnesses.md).** A whole safe selection tests each witness. Adaptive bank choices limit inactive reuse and give a simultaneous assignment for sparse witness lists. See [checks](safe_witnesses.py).
+
+[Fixed witnesses forced by independent exchanges](FixedWitnesses.md). An exterior triangle forces a second triangle through a point that never moves. A common witness must avoid an entire exterior neighbourhood. The Ramsey price applies in both exchange branches. See [checks](fixed_witnesses.py).
 
 [Forcing link edges inside individual selections](InternalWitnesses.md). Missing three internal link witnesses forces a four-clique outside a controlled exception. Disjoint reservations occupy a positive fraction of the graph with each owner's witnesses in distinct banks. Section 6 gives a family of simultaneous exchanges into a single near-maximum. See [checks](internal_witnesses.py).
 
