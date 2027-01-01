@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sharing the deficit across incompatible contact groups](SeparateTemplates.md).** Separate Ramsey graphs share one simultaneous payment after a common deletion. Long lists force dense conflicts, and arbitrary graphs occur even with exact miss costs. See [checks](separate_templates.py).
+**Start with [Few compatible pairs after a common deletion](FewPairs.md).** For disjoint groups a linear budget leaves only a vanishing fraction of compatible pairs even with different choices at every pair. Separated pivots force disjoint projected contacts and rigidity of unique paths. See [checks](few_pairs.py).
+
+[Sharing the deficit across incompatible contact groups](SeparateTemplates.md). Separate Ramsey graphs share one simultaneous payment after a common deletion. Long lists force dense conflicts, and arbitrary graphs occur even with exact miss costs. See [checks](separate_templates.py).
 
 [One sequence of contact groups for all request sizes](ContactGroups.md). Copies and missed contact groups share a Ramsey budget. All prefixes force tight witnesses, with a summable bound on the exceptional contacts and a common deletion price for independent centres. See [checks](contact_groups.py).
 
