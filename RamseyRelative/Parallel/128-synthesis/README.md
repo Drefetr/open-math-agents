@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Growing menus, a deeper price and mixed sites](MixedCapacity.md).** The fractional site limit fails for growing menus on actual openings. A direct Ramsey bound still applies to the entire menu. Both mixed requests and pooled rank recover on the same obstruction. See [checks](mixed_capacity.py).
+**Start with [Keeping a small safe packet while sampling the exterior](PacketReserve.md).** One common omission set permits many disjoint linear extensions. At Ramsey order the same distribution reserves linear cap against simultaneous copy credits and abstract row tickets. See [checks](packet_reserve.py).
+
+[Growing menus, a deeper price and mixed sites](MixedCapacity.md). The fractional site limit fails for growing menus on actual openings. A direct Ramsey bound still applies to the entire menu. Both mixed requests and pooled rank recover on the same obstruction. See [checks](mixed_capacity.py).
 
 [The capacity of disjoint rows at one label](RowCapacity.md). The fractional chromatic number of a fixed row disjointness graph gives the asymptotic site multiplier. Actual openings realize arbitrary triangle-free controlling graphs even when no three rows can be disjoint. See [checks](row_capacity.py).
 
