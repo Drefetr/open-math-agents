@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Combining overlapping rows with an independent choice of template](ReservedSites.md).** One template strengthens every expensive pair on the same opening. The combined construction reaches six units at scale where independent sites or two disjoint rows each stop at four. See [checks](reserved_sites.py).
+**Start with [Wiring the common part of the rows](SharedRamsey.md).** A Ramsey graph on the overlap releases private rows for a second template. Every placement has a physical tip price. The gain over templates on a fixed contact domain can be an unbounded factor even allowing domain deletions. See [checks](shared_ramsey.py).
+
+[Combining overlapping rows with an independent choice of template](ReservedSites.md). One template strengthens every expensive pair on the same opening. The combined construction reaches six units at scale where independent sites or two disjoint rows each stop at four. See [checks](reserved_sites.py).
 
 [A common witness for differently funded rows](JointAvoidance.md). Two overlapping independent rows give a linear gain on a diameter-two family passing every single-row test after every deletion. At maximum order prescribed rows must share a witness under the stated prices. See [checks](joint_avoidance.py).
 
