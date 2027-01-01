@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Linear simultaneous omissions in every positive-density region](PacketOwners.md).** One independent set forces linear payment on every prescribed near-maximum. Induced sampling and shared deletion packets remove the dense-region exception. The proof uses the Davies et al. preprint. See [checks](packet_owners.py).
+**Start with [Protecting a joint insertion price at several sampling rates](JointProtection.md).** After both deficits a large payment survives or almost every exterior tip supports a growing matching of nominated edges. A dense supply of bare contacts gives a linear score. See [checks](joint_protection.py).
+
+[Linear simultaneous omissions in every positive-density region](PacketOwners.md). One independent set forces linear payment on every prescribed near-maximum. Induced sampling and shared deletion packets remove the dense-region exception. The proof uses the Davies et al. preprint. See [checks](packet_owners.py).
 
 [Linear simultaneous omissions from a weighted selection](WeightedOwners.md). A common safe set forces a linear payment on each prescribed near-maximum unless disjoint dense regions of order at most twice the cap cover almost the whole graph. See [checks](weighted_owners.py).
 
