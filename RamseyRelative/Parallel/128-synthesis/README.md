@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous exchanges into one prescribed maximum](RecipientSwaps.md).** A one-sided payment bound forces linearly many adjacent swaps in every combination. For an exact source, at most two disjoint large recipients outside it can resist a linear payment. Section 4 repairs the scope of the previous common deletion. See [checks](recipient_swaps.py).
+**Start with [One completion against simultaneous local returns](UniversalCompletions.md).** A batch of locally profitable groups pays a single deficit after combining source omissions. At small one-sided payment, every small sublist of a fresh physical record packing must admit a joint defence. Prescribing the patterns first gives one actual response per pattern across all sublists. See [checks](universal_completions.py).
+
+[Simultaneous exchanges into one prescribed maximum](RecipientSwaps.md). A one-sided payment bound forces linearly many adjacent swaps in every combination. For an exact source, at most two disjoint large recipients outside it can resist a linear payment. Section 4 repairs the scope of the previous common deletion. See [checks](recipient_swaps.py).
 
 [Common deletion and concentration of all surviving returns](CommonConcentration.md). The global small-payment branch is excluded by [PaymentCeiling](PaymentCeiling.md). Under the corrected one-sided hypotheses, one Ramsey installation pays to remove all cheap users on many disjoint reference sets. Every failed split then contains a large safe set reusing three disjoint blockers per user on each tested reference. Sections 5 and 6 give a common seed and a peeling test for order gain. See [checks](common_concentration.py).
 
