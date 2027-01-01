@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Charging whole groups for repeated agreements](AgreementGroups.md).** After one common clearing, a group of users can cancel many correlations at once. A convex test gives a single weighted obstruction across all cuts. See [checks](agreement_groups.py).
+**Start with [Two-sided prices without an agreement bound](TwoSidedPrices.md).** A biased orientation and shared payment give a prescribed comparison or a simultaneous core with high chromatic number on both sides of every surviving query under the stated incidence budgets. See [checks](two_sided_prices.py).
+
+[Charging whole groups for repeated agreements](AgreementGroups.md). After one common clearing, a group of users can cancel many correlations at once. A convex test gives a single weighted obstruction across all cuts. See [checks](agreement_groups.py).
 
 [Orient some disagreements and pay the others together](HybridCompletion.md). The unrestricted nonpayment case in the following notes is already excluded asymptotically by [PaymentCeiling §2](PaymentCeiling.md). For a prescribed pair the new test combines one orientation with adaptive shared payments. See [checks](hybrid_completion.py).
 
