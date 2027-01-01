@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Spending the empty-trace deficit on exterior vertices](ExteriorRows.md).** A common matching in one selection prices untested blockers, including distinct heavy ends of triangle pairs. Even the least permissive contact table admits an unbounded order improvement on a connected family. See [checks](exterior_rows.py).
+**Start with [A quadratic alternative for marked links at full order](LightLinks.md).** Independent packets give a quadratic contact requirement even at marked vertices. A single selection must accommodate adjacent owners and smaller-cap comparison bounds the region depending on any small heavy set. See [checks](light_links.py).
+
+[Spending the empty-trace deficit on exterior vertices](ExteriorRows.md). A common matching in one selection prices untested blockers, including distinct heavy ends of triangle pairs. Even the least permissive contact table admits an unbounded order improvement on a connected family. See [checks](exterior_rows.py).
 
 [One contact table for a whole Ramsey template](ContactTables.md). A sampling inequality handles arbitrary crossing components after a common cover. An exact realization theorem separates template recovery from disjoint thresholds and direct deletion on the same contact set by an unbounded factor. See [checks](contact_tables.py).
 
