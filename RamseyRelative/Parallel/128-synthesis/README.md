@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [conditional deficits and a shared cut](DeficitRoutes.md).** A simultaneous shortage of short paths gives an order gain without clearing the seed neighbourhood. Conditional payments and ordinary requests compete for the same internal vertices. See [checks](deficit_routes.py).
+**Start with [clearing shared nomination supports](SupportScales.md).** A simultaneous deletion bill forces balanced disagreements at every power interval for common nominations. Adaptive records give a weaker integral bound. See [checks](support_scales.py).
+
+[Conditional deficits and a shared cut](DeficitRoutes.md). A simultaneous shortage of short paths gives an order gain without clearing the seed neighbourhood. Conditional payments and ordinary requests compete for the same internal vertices. See [checks](deficit_routes.py).
 
 [Sharing failed completion clauses](SharedCompletion.md). Pay each shared exception once and coordinate its users before sampling across classes. A family with an actual prescribed maximum separates this from individual feasibility. See [checks](shared_completion.py).
 
