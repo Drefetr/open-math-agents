@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [forcing link edges inside individual selections](InternalWitnesses.md).** Missing three internal link witnesses forces a four-clique outside a controlled exception. Disjoint reservations occupy a positive fraction of the graph with each owner's witnesses in distinct banks. Section 6 gives a family of simultaneous exchanges into a single near-maximum. See [checks](internal_witnesses.py).
+**Start with [fixed witnesses forced by independent exchanges](FixedWitnesses.md).** An exterior triangle forces a second triangle through a point that never moves. A common witness must avoid an entire exterior neighbourhood. The Ramsey price applies in both exchange branches. See [checks](fixed_witnesses.py).
+
+[Forcing link edges inside individual selections](InternalWitnesses.md). Missing three internal link witnesses forces a four-clique outside a controlled exception. Disjoint reservations occupy a positive fraction of the graph with each owner's witnesses in distinct banks. Section 6 gives a family of simultaneous exchanges into a single near-maximum. See [checks](internal_witnesses.py).
 
 [Pricing covered links with three safe sets](ThreeBankPrice.md). Random partial returns bound the covered owner count directly by the three deficits and maximum payment. One disjoint allocation meets a Ramsey jump test at every scale and occupies a positive fraction of the graph under small payment. See [checks](three_bank_price.py).
 
