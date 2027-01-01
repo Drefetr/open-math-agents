@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common witness for differently funded rows](JointAvoidance.md).** Two overlapping independent rows give a linear gain on a diameter-two family passing every single-row test after every deletion. At maximum order prescribed rows must share a witness under the stated prices. See [checks](joint_avoidance.py).
+**Start with [Combining overlapping rows with an independent choice of template](ReservedSites.md).** One template strengthens every expensive pair on the same opening. The combined construction reaches six units at scale where independent sites or two disjoint rows each stop at four. See [checks](reserved_sites.py).
+
+[A common witness for differently funded rows](JointAvoidance.md). Two overlapping independent rows give a linear gain on a diameter-two family passing every single-row test after every deletion. At maximum order prescribed rows must share a witness under the stated prices. See [checks](joint_avoidance.py).
 
 [What it costs to enforce joint link demands](EnforcementPrice.md). One transversal prices both incompatible maximum traces and near-maxima avoiding an independent row. An arbitrary-depth control pays for a smaller-cap graph by deleting shared tips. See [checks](enforcement_price.py).
 
