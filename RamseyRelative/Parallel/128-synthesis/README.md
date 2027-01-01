@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two responses pay for every deleted triangle block](TrianglePayments.md).** A single deletion chosen by packing original triangles couples the marginal bound to the full smaller-cap Ramsey price. A sublinear depth can already give a fixed gap below two thirds. See [checks](triangle_payments.py).
+**Start with [Crossing the half bound by two deletions of a weighted prefix](PrefixHalf.md).** A deletion budget of about three quarters of the cap suffices at sublinear deficit. At smaller prices, failure forces every safe response to concentrate on one prefix with high rank throughout its subsets. See [checks](prefix_half.py).
+
+[Two responses pay for every deleted triangle block](TrianglePayments.md). A single deletion chosen by packing original triangles couples the marginal bound to the full smaller-cap Ramsey price. A sublinear depth can already give a fixed gap below two thirds. See [checks](triangle_payments.py).
 
 [Near-maximum marginals after a common deletion](HalfCover.md). Rare deletions preserve at least half the weighted cover price asymptotically. Combining two replacements gives a denominator correction asymptotic to four times the depth parameter for growing sublinear depths. See [checks](half_cover.py).
 
