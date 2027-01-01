@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Fractional weight from every independent opening](CriticalPayments.md).** A nested thinning gives private witnesses of adjustable deficit and two simultaneous matching bounds. For fixed weight $1/h$, every large independent pool of size $t$ at maximum order forces $\Omega_h(t^2/\log t)$ disjoint exterior records, allowing repeated pairs for overlaps. See [checks](critical_payments.py).
+**Start with [Packing whole witnesses for one chain of retained contacts](ContactDeadlines.md).** One withdrawal works across disjoint selections. For a safe pool of size $t$ the same matching meets all earlier quotas and leaves exactly $C-t$ points unused per selection. At $t=C$ the test can collapse to returning the original pool. See [checks](contact_deadlines.py).
+
+[Fractional weight from every independent opening](CriticalPayments.md). A nested thinning gives private witnesses of adjustable deficit and two simultaneous matching bounds. For fixed weight $1/h$, every large independent pool of size $t$ at maximum order forces $\Omega_h(t^2/\log t)$ disjoint exterior records, allowing repeated pairs for overlaps. See [checks](critical_payments.py).
 
 [Ramsey recovery from fractional answers to incompatible tests](WeightedAnswers.md). A weighted forest estimate retains Ramsey-scale recovery when tests can pay fractions and their conflicts have small total weight. The dual gives a common deficit budget for disjoint rows after optimizing shared deletions. See [checks](weighted_answers.py).
 
