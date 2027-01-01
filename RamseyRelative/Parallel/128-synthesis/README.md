@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One exterior selection must use many contact conflicts](ActivationDepth.md).** A Ramsey template tests more pivots with each selected site. Nested lists force simultaneous replacement blockers with private certificates, then chains of distinct certified replacements. Section 6 gives the physically disjoint version. See [checks](activation_depth.py).
+**Start with [Exact switches and a simultaneous test of all their alternatives](ErasureTerminals.md).** A split on mutually anticomplete cliques forces every alternative blocked on one selection, with physical cross-row records. Section 4 puts the same cliques on several prescribed exact exchanges with disjoint evidence between columns. See [checks](erasure_terminals.py).
+
+[One exterior selection must use many contact conflicts](ActivationDepth.md). A Ramsey template tests more pivots with each selected site. Nested lists force simultaneous replacement blockers with private certificates, then chains of distinct certified replacements. Section 6 gives the physically disjoint version. See [checks](activation_depth.py).
 
 [Disjoint witness pairs and a common test for replacement blockers](DisjointBanks.md). Changing centres gives disjoint regional witness pairs and mutually anticomplete reservations. A Ramsey installation either gains order or forces a common near-maximum with fresh disjoint blockers at many tested pivots. See [checks](disjoint_banks.py).
 
