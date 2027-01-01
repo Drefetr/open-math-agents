@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [What it costs to enforce joint link demands](EnforcementPrice.md).** One transversal prices both incompatible maximum traces and near-maxima avoiding an independent row. An arbitrary-depth control pays for a smaller-cap graph by deleting shared tips. See [checks](enforcement_price.py).
+**Start with [A common witness for differently funded rows](JointAvoidance.md).** Two overlapping independent rows give a linear gain on a diameter-two family passing every single-row test after every deletion. At maximum order prescribed rows must share a witness under the stated prices. See [checks](joint_avoidance.py).
+
+[What it costs to enforce joint link demands](EnforcementPrice.md). One transversal prices both incompatible maximum traces and near-maxima avoiding an independent row. An arbitrary-depth control pays for a smaller-cap graph by deleting shared tips. See [checks](enforcement_price.py).
 
 [Five-cycles forced at a bare edge](EdgeFans.md). Individual tip rows force common last steps or opposite shores of one component for a three-colourable opposite link. At erasure distance five both remaining links need at least four colours. See [checks](edge_fans.py).
 
