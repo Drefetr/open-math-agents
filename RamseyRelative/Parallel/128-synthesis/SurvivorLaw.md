@@ -93,12 +93,12 @@ are at most the products of the individual ones. Expand the product
 of $e^{-\theta}+(1-e^{-\theta}){\bf1}_{v\notin Y}$ over $D$ to
 obtain (2), which passes to the limit.
 
-In fact put $V_*={v:x_v>0}$. **Every** $b$-subset of $V_*$
+In fact put $V_*=\{v:x_v>0\}$. **Every** $b$-subset of $V_*$
 has positive probability. To see this, take two live coordinates
 $i,j$. In the approximating laws the probability of including $i$
 and excluding $j$ is at least the product of their respective
 inclusion and exclusion probabilities, by the covariance inequality.
-The limit is positive since $x_i>0$ and $x_jle1-p<1$.
+The limit is positive since $x_i>0$ and $x_j\le1-p<1$.
 Likewise for the reverse event. Swapping the two points gives
 a constant probability ratio across all deletion sets with these
 statuses, equal to the ratio of the two event probabilities. Hence
@@ -156,21 +156,21 @@ case (5) localizes the separation to that level.
 
 ### A consequence below the whole-row scale
 
-Even for $k	oinfty$ arbitrarily slowly with $k=o(C)$, take
-$Z=arnothing$ and $b=M(k)$, which is strictly below $B_k$
-and $n$. Either (5) gives $exp(Omega(k))$ extensions separated
-by $Omega(k)$ on a live set of size $O(Ck/log k)=o(n)$,
+Even for $k\to\infty$ arbitrarily slowly with $k=o(C)$, take
+$Z=\varnothing$ and $b=M(k)$, which is strictly below $B_k$
+and $n$. Either (5) gives $\exp(\Omega(k))$ extensions separated
+by $\Omega(k)$ on a live set of size $O(Ck/\log k)=o(n)$,
 or a single law on original safe sets of size $C-k+1$ has every
-marginal $O(log k/k)$. In the latter case any region of size
+marginal $O(\log k/k)$. In the latter case any region of size
 $O(C)$ has expected intersection $o(C)$, and so does its
 intersection with the maximal extensions, at cost at most $k-1$
 extra points. In the concentrated regime of OrderedOpenings, the
 expected weight of the extensions is at most
-$O(log k/k+k/C)$ since the largest point weight is $O(1/C)$.
+$O(\log k/k+k/C)$ since the largest point weight is $O(1/C)$.
 Thus a response can have vanishing weight even when every exact
 maximum weighs nearly two thirds. This conclusion requires no
 large preliminary deletion. In the packing alternative the size
-bound on the live set follows from (3) and $pge16k/M(k)$.
+bound on the live set follows from (3) and $p\ge16k/M(k)$.
 The exponential factor absorbs $p/2$ since $M(k)=O(k^2)$.
 
 ## 4. Returning to the high-contact obstruction
