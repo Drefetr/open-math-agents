@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping the labels in a Ramsey replacement](SwitchTemplate.md).** Open two safe shores of size $t$ and install all $M(t)$ sites, allowing a common cover paid in sites and exterior points. On a family of disjoint records the optimal adaptive return gains exactly $t$ while every fixed pool of size $t$ stalls. See [checks](switch_template.py).
+**Start with [Routing the reserved labels through compatible chains](RoutedLabels.md).** An exact test detects any positive gain in the full-row request model before deletion costs. Routing $h$ reserved labels can recover $M(h)-h$ extra sites. The bound is sharp on actual records where disjoint grouping stalls. See [checks](routed_labels.py).
+
+[Keeping the labels in a Ramsey replacement](SwitchTemplate.md). Open two safe shores of size $t$ and install all $M(t)$ sites, allowing a common cover paid in sites and exterior points. On a family of disjoint records the optimal adaptive return gains exactly $t$ while every fixed pool of size $t$ stalls. See [checks](switch_template.py).
 
 [Splitting disjoint conflict records together](RecordSplits.md). A growing subfamily has two simultaneously safe shores. Opening four points per record and installing linked pentagons gives one vertex per record less a common exterior deletion. The control gains on every block even though separate splits stall. See [checks](record_splits.py).
 
