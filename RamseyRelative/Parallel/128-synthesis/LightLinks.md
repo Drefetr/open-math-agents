@@ -157,18 +157,18 @@ The same condition controls **dispersed** heavy neighbourhoods.
 Write $h=|Z|$ and let $n_i$ count cheap points with $i$ heavy
 neighbours. For $0\le q<\min(j,c)$ with $q\le h$, applying
 (3) to a uniform $q$-subset of $Z$ gives
-$
+$$
             \sum_{i=0}^q n_i\frac{\binom qi}{\binom hi}
                        \le M(q).
-$
+$$
 In fact $n_0=0$, and $n_1\le h$ for $j\ge2$. For the latter,
 all points with the same sole heavy neighbour lie in its safe
 link, so (2) on two such points is already impossible. In
 particular for $j=2$ and $b\ge7$,
-$
+$$
  |U|\le |Z|/2+\frac12\sum_{z\in Z}|N_H(z)\cap U|
                  +\frac{64}{b^2}\sum_{x\in U}P(x).
-$
+$$
 Indeed the noncheap count is bounded by the last term, and
 the cheap points require at least twice their count minus $h$
 incidences in total.

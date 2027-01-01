@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A quadratic alternative for marked links at full order](LightLinks.md).** Independent packets give a quadratic contact requirement even at marked vertices. A single selection must accommodate adjacent owners and smaller-cap comparison bounds the region depending on any small heavy set. See [checks](light_links.py).
+**Start with [Putting a Ramsey graph on existing heavy neighbours](HeavyWiring.md).** A placement argument protects selected old paths and charges the remaining tips once each. The resulting order comparison bounds regions even when the original heavy rank is large. See [checks](heavy_wiring.py).
+
+[A quadratic alternative for marked links at full order](LightLinks.md). Independent packets give a quadratic contact requirement even at marked vertices. A single selection must accommodate adjacent owners and smaller-cap comparison bounds the region depending on any small heavy set. See [checks](light_links.py).
 
 [Spending the empty-trace deficit on exterior vertices](ExteriorRows.md). A common matching in one selection prices untested blockers, including distinct heavy ends of triangle pairs. Even the least permissive contact table admits an unbounded order improvement on a connected family. See [checks](exterior_rows.py).
 
