@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Exact switches and a simultaneous test of all their alternatives](ErasureTerminals.md).** A split on mutually anticomplete cliques forces every alternative blocked on one selection, with physical cross-row records. Section 4 puts the same cliques on several prescribed exact exchanges with disjoint evidence between columns. See [checks](erasure_terminals.py).
+**Start with [Changing the exterior by a matching with two copies per return](ExchangeMatching.md).** A matching formula decodes arbitrary safe returns against a reserve. Long exchanges can buy order even when all direct returns fail. At maximum order one common matching must route disabled contacts to a prescribed exact switch across every sublist. See [checks](exchange_matching.py).
+
+[Exact switches and a simultaneous test of all their alternatives](ErasureTerminals.md). A split on mutually anticomplete cliques forces every alternative blocked on one selection, with physical cross-row records. Section 4 puts the same cliques on several prescribed exact exchanges with disjoint evidence between columns. See [checks](erasure_terminals.py).
 
 [One exterior selection must use many contact conflicts](ActivationDepth.md). A Ramsey template tests more pivots with each selected site. Nested lists force simultaneous replacement blockers with private certificates, then chains of distinct certified replacements. Section 6 gives the physically disjoint version. See [checks](activation_depth.py).
 
