@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Critical lost edges must meet competing returns](CriticalLinks.md).** On a funded opening, every minimum-cover choice must match missed triangle contacts in one selection to protected edges with private witnesses. Repeated tests give disjoint triples. Opposite cover choices can fund a strict reduction where identical ones fail. See [checks](critical_links.py).
+**Start with [When every joint choice of minimum covers fails](CoverColouring.md).** Joint cover choice can encode high-girth graph colouring even after affordable label discards. A component test repairs the same opening and forces many resistant links in a first failure. See [checks](cover_colouring.py).
+
+[Critical lost edges must meet competing returns](CriticalLinks.md). On a funded opening, every minimum-cover choice must match missed triangle contacts in one selection to protected edges with private witnesses. Repeated tests give disjoint triples. Opposite cover choices can fund a strict reduction where identical ones fail. See [checks](critical_links.py).
 
 [Protecting overlapping lost supports](OverlapRecall.md). Independent rows handle arbitrary lost-edge graphs under a degree and simultaneous selection bound. On one opening no matching certifies the drop and no fixed row per label works in the edge template. Varying rows gives a smaller cap and more vertices. See [checks](overlap_recall.py).
 
