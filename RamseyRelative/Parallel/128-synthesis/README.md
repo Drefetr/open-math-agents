@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Automatic grouping of exchange triggers](TriggerMerges.md).** Merging shared triggers gives an almost full assignment under a one-sided payment bound unless many free centres support three large stars each. Failure to separate the choices then requires disjoint pairs of triangles joined through the merge trees. See [checks](trigger_merges.py).
+**Start with [One-sided payment forces a product of exchanges](ExchangeProduct.md).** This resolves both exceptions in TriggerMerges. A sublinear source deficit and one-sided payment suffice for independently switchable components covering all but a sublinear number of positions. The proof charges restarts to the original recipient and tests repeated free names in one completion with their triangle tips retained. See [checks](exchange_product.py).
+
+[Automatic grouping of exchange triggers](TriggerMerges.md). Merging shared triggers gives an almost full assignment under a one-sided payment bound unless many free centres support three large stars each. Failure to separate the choices then requires disjoint pairs of triangles joined through the merge trees. See [checks](trigger_merges.py).
 
 [Exchange blocks and repeated triggers](ExchangeBlocks.md). Even zero positive one-sided payment can leave half the positions without distinct single substitutes. Two-point exchanges recover almost all positions in the same family. A matching bound with multiplicities gives a sufficient test for simultaneous block choices and a common exterior. See [checks](exchange_blocks.py).
 
