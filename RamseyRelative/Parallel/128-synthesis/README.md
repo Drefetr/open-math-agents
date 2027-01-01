@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Distributed anchors when direct deletion fails](DistributedAnchors.md).** A single opening needs growing multiplicities and growing numbers of different anchor patterns. Distributed copies earn a strict order gain where direct deletion, ordinary copying and one repeated pattern all fail. See [checks](distributed_anchors.py).
+**Start with [Recalling labels without restoring lost triangle supports](SplitRecall.md).** Intrinsic drops pay when copies split between two independent rows. The supported link endpoints must become bipartite after a small deletion leaving no supported edge inside the deleted set, or have enough extra deficit to pay the residual cover. See [checks](split_recall.py).
+
+[Distributed anchors when direct deletion fails](DistributedAnchors.md). A single opening needs growing multiplicities and growing numbers of different anchor patterns. Distributed copies earn a strict order gain where direct deletion, ordinary copying and one repeated pattern all fail. See [checks](distributed_anchors.py).
 
 [How many labels can share a Ramsey template?](AnchorBarrier.md) On connected examples approaching Ramsey order, full sharing fails over all exterior deletions. Rotating smaller groups succeeds at a square-root scale. A cheaper direct reduction excludes these examples at first failure. See [checks](anchor_barrier.py).
 
