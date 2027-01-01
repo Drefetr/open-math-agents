@@ -212,19 +212,19 @@ edges subject to these conditions. Join the two graphs by one
 edge through $y_1$. Give each $y_i$ a private leaf $x_i$.
 The resulting cap is $C=r+p$ by the matching bound and the
 choice of all leaves. Use no opening and the singleton regions
-${y_i}$. Deleting all regions leaves rank **exactly $C$**.
+$\{y_i\}$. Deleting all regions leaves rank **exactly $C$**.
 Even the full list of regions cannot improve the all-leaf maximum.
 
-Take $h>1$, $lambda>h$, $1le dle p$ satisfying (1). For
+Take $h>1$, $\lambda>h$, $1\le d\le p$ satisfying (1). For
 example take $p=r$ growing, $d$ as in Section 4, $h=C^{1/4}$
-and $lambda=C/d$. At step $j<d$ let $D$ consist of $j$ leaves.
+and $\lambda=C/d$. At step $j<d$ let $D$ consist of $j$ leaves.
 Veto any further leaf $x_i$. The score falls by at least $1/h$.
 Indeed from an optimum after the veto, if $y_i$ is selected,
 exchange it for $x_i$ and drop its region from the list.
 If $y_i$ is absent, simply add $x_i$ back. Both comparisons
 are made before the veto. Thus (5) holds whatever interactions
 occur among the $y_i$. After $d$ steps the deletion costs
-$p+d<p+lambda d$ and the rank on $X-D$ is precisely $C-d$.
+$p+d<p+\lambda d$ and the rank on $X-D$ is precisely $C-d$.
 No joint insertion of the vetoed leaves' partners was required.
 The control has cheap vertices and does not model first failure.
 
