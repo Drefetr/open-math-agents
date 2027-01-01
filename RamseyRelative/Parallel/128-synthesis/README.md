@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Packing near-maxima with their actual triangle witnesses](SupportedBlocks.md).** At first failure a growing family of disjoint induced subgraphs each retains rank C-o(C). One uniform distribution on a preliminary remainder controls every subsequent batch at its shared deletion cost. See [checks](supported_blocks.py).
+**Start with [One bank of tips for many disjoint selections](SharedTipBank.md).** Sharing tips gives more than any fixed power of log C disjoint near-maxima. Three-layer triangles have private external alternatives. Independent choices extend every safe mixture of retained layer points. See [checks](shared_tip_bank.py).
+
+[Packing near-maxima with their actual triangle witnesses](SupportedBlocks.md). At first failure a growing family of disjoint induced subgraphs each retains rank C-o(C). One uniform distribution on a preliminary remainder controls every subsequent batch at its shared deletion cost. See [checks](supported_blocks.py).
 
 [Adding bare contacts against the large selections only](LargeSelections.md). Conditional sampling handles triangles among new edges and prices common tips once. One distribution on large selections controls simultaneous weights at first failure. A fixed opening recovers the full label count where uniform matching and further deletions fail. See [checks](large_selections.py).
 
