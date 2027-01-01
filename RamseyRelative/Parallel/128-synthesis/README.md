@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning a packet at greater depth or packing disjoint blockers](DeepPacket.md).** A larger cap drop can pay for whole classes at once. Otherwise almost all labels own disjoint physical blockers. A fixed opening exhibits a sharp superlinear deletion scale for triangle-free request templates. See [checks](deep_packet.py).
+**Start with [Splitting a whole packet on the actual exterior selections](PacketTraces.md).** Fractional blocker assignments let one installation test exponentially many reference selections. At sublinear deficit the required separation can grow by a diverging factor. See [checks](packet_traces.py).
+
+[Returning a packet at greater depth or packing disjoint blockers](DeepPacket.md). A larger cap drop can pay for whole classes at once. Otherwise almost all labels own disjoint physical blockers. A fixed opening exhibits a sharp superlinear deletion scale for triangle-free request templates. See [checks](deep_packet.py).
 
 [Paying only for contacts tested by the site graph](RequestDensity.md). A sparse choice of site edges pays for actual common neighbours. A distributional test forces concentrated pairwise overlap or expensive internal requests when funding fails at bounded relative opening cost. See [checks](request_density.py).
 
