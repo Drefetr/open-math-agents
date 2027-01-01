@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for the pairs left after simultaneous tip exchanges](TipExchanges.md).** A group of missing tips can replace a whole cover before returning the prescribed set. The final deletion is still available for those exchanges. Resistance forces simultaneous blockers on one selection. See [checks](tip_exchanges.py).
+**Start with [A common copy sample against a prescribed maximum](SampledPayments.md).** Doubling a sample after deleting the recipient maximum either gains order, forces a payment beating the active group size after deductions, or exposes both heavily shared payments and further light witnesses in the same groups. See [checks](sampled_payments.py).
+
+[Paying for the pairs left after simultaneous tip exchanges](TipExchanges.md). A group of missing tips can replace a whole cover before returning the prescribed set. The final deletion is still available for those exchanges. Resistance forces simultaneous blockers on one selection. See [checks](tip_exchanges.py).
 
 [Returning the missing labels and the deleted points together](ParticipatingLabels.md). One shared deletion funds both endpoints in a below-order family with an exact gain formula. At first-failure order the full local test requires a matching of actual triangle conflicts across every minimum cover. See [checks](participating_labels.py).
 
