@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One support deletion across simultaneous returns](SupportCertificates.md).** A common cover buys order directly. Maximum order forces disjoint certificates per label across overlapping banks, even after adversarial inspections. A shared tip outside the paths pays for unbounded gain in the control. See [checks](support_certificates.py).
+**Start with [Splitting disjoint conflict records together](RecordSplits.md).** A growing subfamily has two simultaneously safe shores. Opening four points per record and installing linked pentagons gives one vertex per record less a common exterior deletion. The control gains on every block even though separate splits stall. See [checks](record_splits.py).
+
+[One support deletion across simultaneous returns](SupportCertificates.md). A common cover buys order directly. Maximum order forces disjoint certificates per label across overlapping banks, even after adversarial inspections. A shared tip outside the paths pays for unbounded gain in the control. See [checks](support_certificates.py).
 
 [How many sites can share the same requests?](SharedCapacity.md). The two-label order has two sharp scales even allowing marked edges. At Ramsey order every coarse partition of any maximum forces a large packing of exterior conflicts on distinct contacts. See [checks](shared_capacity.py).
 
