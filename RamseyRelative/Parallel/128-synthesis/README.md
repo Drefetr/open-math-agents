@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Spending ticket slack on a mask without deleting it](MaskSlack.md).** A common contact mask costs only the correction on the selected trace. This pays at the exact jump on a family where every full-neighbourhood template with physical deletion loses at the same opening. See [checks](mask_slack.py).
+**Start with [Rotating contacts at full ticket count](RotatingContacts.md).** Distinct blocked rounds pay for simultaneous corrections. Rotation beats fixed label rows at the exact jump. A direct deletion supersedes even mixed schedules in an intermediate range at Ramsey order. See [checks](rotating_contacts.py).
+
+[Spending ticket slack on a mask without deleting it](MaskSlack.md). A common contact mask costs only the correction on the selected trace. This pays at the exact jump on a family where every full-neighbourhood template with physical deletion loses at the same opening. See [checks](mask_slack.py).
 
 [Keeping a small safe packet while sampling the exterior](PacketReserve.md). One common omission set permits many disjoint linear extensions. At Ramsey order the same distribution reserves linear cap against simultaneous copy credits and abstract row tickets. See [checks](packet_reserve.py).
 
