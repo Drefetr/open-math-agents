@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning copies of the actual correction centres](CentreReturns.md).** Supported contacts and bare neighbours give new rows. A two-copy construction beats every disjoint triangle-free addition on the same exterior at the prescribed jump. See [checks](centre_returns.py).
+**Start with [Two choices per ticket, paid by joint detection](JointChoices.md).** A shared target can be protected by a site edge between the choices that miss it. Collective reference pairs remove a pseudoforest of conflicts. The construction can pay even when no ticket has an independent row covering all its pairs. See [checks](joint_choices.py).
+
+[Returning copies of the actual correction centres](CentreReturns.md). Supported contacts and bare neighbours give new rows. A two-copy construction beats every disjoint triangle-free addition on the same exterior at the prescribed jump. See [checks](centre_returns.py).
 
 [Repeated extension of label cliques on one selection](CliqueExtensions.md). Removing tickets with few contacts and cliques with few extensions gives a smaller-cap test. Almost all actual centres must survive at linear opening cost. Uses a preprint independence bound. See [checks](clique_extensions.py).
 
