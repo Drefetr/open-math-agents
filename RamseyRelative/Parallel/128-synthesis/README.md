@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [three common safe sets](ThreeSets.md).** Every permitted projection forces a packing of short odd cycles with disjoint whole sources and at most five points each from the third set. A separate alternating-path argument allows a single fixed bank of original edge witnesses. See [checks](three_sets.py).
+**Start with [original two-colour obstructions or a large payment](OriginalColours.md).** One prescribed maximum supplies disjoint blockers. Every successful recolouring after the allowed deletions gives a comparative payment against that same maximum. Two stronger scales use the cited independence preprint. See [checks](original_colours.py).
+
+[Three common safe sets](ThreeSets.md). Every permitted projection forces a packing of short odd cycles with disjoint whole sources and at most five points each from the third set. A separate alternating-path argument allows a single fixed bank of original edge witnesses. See [checks](three_sets.py).
 
 [Alternating cycles from two critical conflicts](CriticalCycles.md). Closest critical witnesses force two matchings in every mixed projection. The tip-class partition also supplies many requests with alternating paths through two actual original maxima, allowing multiple supporting tips. See [checks](critical_cycles.py).
 
