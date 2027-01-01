@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Rotating contacts at full ticket count](RotatingContacts.md).** Distinct blocked rounds pay for simultaneous corrections. Rotation beats fixed label rows at the exact jump. A direct deletion supersedes even mixed schedules in an intermediate range at Ramsey order. See [checks](rotating_contacts.py).
+**Start with [Near-maximum tests and disjoint triangle witnesses](NearBundlePacking.md).** Four-point extensions recover the full bundle test. Either a deletion pays or an alternating forest matches tickets to bundles with physically disjoint supporting triangles. Reusing a label in a bundle forces lost support. See [checks](near_bundle_packing.py).
+
+[Rotating contacts at full ticket count](RotatingContacts.md). Distinct blocked rounds pay for simultaneous corrections. Rotation beats fixed label rows at the exact jump. A direct deletion supersedes even mixed schedules in an intermediate range at Ramsey order. See [checks](rotating_contacts.py).
 
 [Spending ticket slack on a mask without deleting it](MaskSlack.md). A common contact mask costs only the correction on the selected trace. This pays at the exact jump on a family where every full-neighbourhood template with physical deletion loses at the same opening. See [checks](mask_slack.py).
 
