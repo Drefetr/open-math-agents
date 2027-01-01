@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [original two-colour obstructions or a large payment](OriginalColours.md).** One prescribed maximum supplies disjoint blockers. Every successful recolouring after the allowed deletions gives a comparative payment against that same maximum. Two stronger scales use the cited independence preprint. See [checks](original_colours.py).
+**Start with [overlap and copy recovery](OverlapCopies.md).** A third set transfers the comparative price to every selection. Only small requests remain in the exact copy test under small payment. Failed recovery packs whole conflicts across near-maxima with disjoint label traces. See [checks](overlap_copies.py).
+
+[Original two-colour obstructions or a large payment](OriginalColours.md). One prescribed maximum supplies disjoint blockers. Every successful recolouring after the allowed deletions gives a comparative payment against that same maximum. Two stronger scales use the cited independence preprint. See [checks](original_colours.py).
 
 [Three common safe sets](ThreeSets.md). Every permitted projection forces a packing of short odd cycles with disjoint whole sources and at most five points each from the third set. A separate alternating-path argument allows a single fixed bank of original edge witnesses. See [checks](three_sets.py).
 
