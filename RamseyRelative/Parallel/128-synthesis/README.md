@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Protecting a matching of lost supports across all recalled labels](MatchingRecall.md).** A shared binary matrix handles surviving links with unrestricted odd cycles. A single opening gives order gain and a one-rank reduction where direct deletion and full copies fail at that target. See [checks](matching_recall.py).
+**Start with [Protecting overlapping lost supports](OverlapRecall.md).** Independent rows handle arbitrary lost-edge graphs under a degree and simultaneous selection bound. On one opening no matching certifies the drop and no fixed row per label works in the edge template. Varying rows gives a smaller cap and more vertices. See [checks](overlap_recall.py).
+
+[Protecting a matching of lost supports across all recalled labels](MatchingRecall.md). A shared binary matrix handles surviving links with unrestricted odd cycles. A single opening gives order gain and a one-rank reduction where direct deletion and full copies fail at that target. See [checks](matching_recall.py).
 
 [Recalling labels without restoring lost triangle supports](SplitRecall.md). Intrinsic drops pay when copies split between two independent rows. The supported link endpoints must become bipartite after a small deletion leaving no supported edge inside the deleted set, or have enough extra deficit to pay the residual cover. See [checks](split_recall.py).
 

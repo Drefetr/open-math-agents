@@ -138,19 +138,19 @@ intrinsic drop. Take a set $Z$ such that $F-Z$ is a matching of
 at most $r$ edges and use $s=|Z|$ in the price. Omit contacts
 to $Z$ at every representative, then encode the matching as above.
 All edges of $F$ stay bare. In the common correction discard
-$Ucap Z$ once in place of the extra pairs. The proof is unchanged.
-One can even substitute the maximum possible $|Ucap Z|$ in the
+$U\cap Z$ once in place of the extra pairs. The proof is unchanged.
+One can even substitute the maximum possible $|U\cap Z|$ in the
 first test for $|Z|$ in the price, for example using
-$alpha(F[Z])$. No vertex of $Z$ is permanently deleted.
+$\alpha(F[Z])$. No vertex of $Z$ is permanently deleted.
 
 In particular on an actual intrinsic chain with a funded bill and
 the packet price, every such $Z$ must have
 $$
-              alpha(F[Z])ge q-2(r-1)-t
+              \alpha(F[Z])\ge q-2(r-1)-t
 $$
 when $F$ lists all lost edges. Otherwise the installation applies.
-For $Z=arnothing$ this excludes a matching of at most $r$ lost
-edges at $qge 2(r-1)+t+1$. Only endpoints in the surviving
+For $Z=\varnothing$ this excludes a matching of at most $r$ lost
+edges at $q\ge 2(r-1)+t+1$. Only endpoints in the surviving
 neighbourhood of at least one packet label need be considered,
 since a lost pair touched by no common label cannot regain a tip
 in this installation. More explicitly, one may leave such pairs
