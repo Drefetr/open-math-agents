@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [The price of destroying erasure witnesses](BareExchange.md).** The bare-edge tie prices simultaneous template changes. A single new bare contact can destroy witnesses only on a star forest. At a pivot one common exception set gives distinct original maxima avoiding prescribed vertices. See [checks](bare_exchange.py).
+**Start with [Diameter after an edge erasure](ExchangeDiameter.md).** Diameter is at most five after any edge deletion. Above three the full graph of single bare replacements is bipartite, and at five it is a star. A failed distance test funds a gluing after a same-order exchange. See [checks](exchange_diameter.py).
+
+[The price of destroying erasure witnesses](BareExchange.md). The bare-edge tie prices simultaneous template changes. A single new bare contact can destroy witnesses only on a star forest. At a pivot one common exception set gives distinct original maxima avoiding prescribed vertices. See [checks](bare_exchange.py).
 
 [Prescribing owners in a matched maximum](RootedTemplates.md). A rooted Ramsey template forces simultaneous owner inclusions and exclusions under a conditional trace bound. Separate neighbourhoods give a gain where a common choice fails. Arbitrary trace families occur, with an exact cost for changing the row. See [checks](rooted_templates.py).
 
