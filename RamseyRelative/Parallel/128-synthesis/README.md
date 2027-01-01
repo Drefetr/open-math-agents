@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous returns by exchanging the exterior](ExchangeVotes.md).** Separate single-pivot exchanges combine with loss charged to disputed triangles disjoint on the selected exterior. The reserve can change after the selection. An order gain is possible even when one selection blocks every direct return. See [checks](exchange_votes.py).
+**Start with [Private maxima with physically disjoint conflict records](PrivateBanks.md).** A shrinking transversal keeps all chosen pivots private across one ordered bank. At each vertex in the same large region it gives disjoint exterior cliques with two contacts per record and a nonsingular incidence matrix off the pivots. A fixed neighbourhood transversal need not allow this packing. See [checks](private_banks.py).
+
+[Simultaneous returns by exchanging the exterior](ExchangeVotes.md). Separate single-pivot exchanges combine with loss charged to disputed triangles disjoint on the selected exterior. The reserve can change after the selection. An order gain is possible even when one selection blocks every direct return. See [checks](exchange_votes.py).
 
 [Reversible pairs and grouped triangle deletions](ReversiblePairs.md). Section 5 groups overlapping fractional packing columns for one physical deletion. The leading lower bound on the weighted loss rises from 8/81 to 4/27 times the deletion budget divided by the target rank. Whole triangles already compete with the uniform activity bound for reversible choices. See [checks](reversible_pairs.py).
 
