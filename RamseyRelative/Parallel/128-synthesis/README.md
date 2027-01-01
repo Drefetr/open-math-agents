@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for a Ramsey replacement with paired guards](PairedGuards.md).** Open the owners too. A partner for each replacement site pays for the entire template order under a per-row overlap bound. One separated pair can suffice at equality. See [checks](paired_guards.py).
+**Start with [A common deletion for confined maximum traces](TraceAnchors.md).** An ordered anchor test can gain order even when every p-subset remains a maximum trace. Keeping copies after deleting labels forces private maxima at full order. See [checks](trace_anchors.py).
+
+[Paying for a Ramsey replacement with paired guards](PairedGuards.md). Open the owners too. A partner for each replacement site pays for the entire template order under a per-row overlap bound. One separated pair can suffice at equality. See [checks](paired_guards.py).
 
 [A bounded template for replacing all candidate contacts](CandidateReset.md). Surplus k needs at most 2k template vertices. One graph defeats every simultaneous erasure-only transfer on the opening but admits a superlinear Ramsey gain after resetting the contacts. See [checks](candidate_reset.py).
 
