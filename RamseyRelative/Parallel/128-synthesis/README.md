@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Reversible pairs and grouped triangle deletions](ReversiblePairs.md).** Section 5 groups overlapping fractional packing columns for one physical deletion. The leading lower bound on the weighted loss rises from 8/81 to 4/27 times the deletion budget divided by the target rank. Whole triangles already compete with the uniform activity bound for reversible choices. See [checks](reversible_pairs.py).
+**Start with [Simultaneous returns by exchanging the exterior](ExchangeVotes.md).** Separate single-pivot exchanges combine with loss charged to disputed triangles disjoint on the selected exterior. The reserve can change after the selection. An order gain is possible even when one selection blocks every direct return. See [checks](exchange_votes.py).
+
+[Reversible pairs and grouped triangle deletions](ReversiblePairs.md). Section 5 groups overlapping fractional packing columns for one physical deletion. The leading lower bound on the weighted loss rises from 8/81 to 4/27 times the deletion budget divided by the target rank. Whole triangles already compete with the uniform activity bound for reversible choices. See [checks](reversible_pairs.py).
 
 [Freely prescribed labels at the Ramsey deletion scale](SurvivorCube.md). If near-maximum marginals cannot be made small and the budget dominates the depth, one common deficit realizes all patterns on linearly many labels in the budget. Disjoint original cliques turn these patterns into simultaneous omissions. See [checks](survivor_cube.py).
 
