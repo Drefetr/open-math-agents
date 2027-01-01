@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [clearing the crossing graph](ClearedContacts.md).** Two families of actual excesses price one replacement wiring and a shared deletion. A complete crossing product admits a linear order gain. See [checks](cleared_contacts.py).
+**Start with [packing trees for conditional deficits](LayeredRoutes.md).** Overlapping neighbourhoods support simultaneous trees with disjoint interiors. Tight cuts in a lexicographic extremizer can lose only large whole classes. See [checks](layered_routes.py).
+
+[Clearing the crossing graph](ClearedContacts.md). Two families of actual excesses price one replacement wiring and a shared deletion. A complete crossing product admits a linear order gain. See [checks](cleared_contacts.py).
 
 [Intersections of omissions](IntersectionRows.md). A partial order with incomparable partners turns the old equality family into a strict order gain. The count is exact for unique perfect matchings with unmarked pivots. See [checks](intersection_rows.py).
 
