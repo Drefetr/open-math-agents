@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Near-maximum marginals after a common deletion](HalfCover.md).** Rare deletions preserve at least half the weighted cover price asymptotically. Combining two replacements gives a denominator correction asymptotic to four times the depth parameter for growing sublinear depths. See [checks](half_cover.py).
+**Start with [Two responses pay for every deleted triangle block](TrianglePayments.md).** A single deletion chosen by packing original triangles couples the marginal bound to the full smaller-cap Ramsey price. A sublinear depth can already give a fixed gap below two thirds. See [checks](triangle_payments.py).
+
+[Near-maximum marginals after a common deletion](HalfCover.md). Rare deletions preserve at least half the weighted cover price asymptotically. Combining two replacements gives a denominator correction asymptotic to four times the depth parameter for growing sublinear depths. See [checks](half_cover.py).
 
 [A deletion law supported on the most frequent survivors](SurvivorLaw.md). At any growing sublinear depth, either a common law has small near-maximum marginals or exponentially many maximal extensions separate on its highest-marginal region. A whole-side deletion screen rules out the earlier wiring above its Ramsey price. See [checks](survivor_law.py).
 
