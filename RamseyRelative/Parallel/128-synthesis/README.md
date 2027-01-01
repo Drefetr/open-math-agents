@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Deletion sensitivity of weighted covers](CoverSensitivity.md).** For forbidden sets of size at most three, only sublinearly many disjoint blocks can each save a fixed fraction of the cover price. The triangle removal lemma gives a common exception for bounded openings and improves the marginal correction to $3/2+\sqrt2-o(1)$. See [checks](cover_sensitivity.py).
+**Start with [One opening order separates the failing returns from every maximum](OrderedOpenings.md).** A common bound on near-minimum pair covers handles all sublinear prefixes in the concentrated regime. A shared maximal witness at deficit one tests the remaining gap. A separate forbidden-intersection example rules out uniform protection for arbitrary sublinear blocks. See [checks](ordered_openings.py).
+
+[Deletion sensitivity of weighted covers](CoverSensitivity.md). For forbidden sets of size at most three, only sublinearly many disjoint blocks can each save a fixed fraction of the cover price. The triangle removal lemma gives a common exception for bounded openings and improves the marginal correction to $3/2+\sqrt2-o(1)$. See [checks](cover_sensitivity.py).
 
 [Boundary exchanges for a concentrated law on maxima](BoundaryWeights.md). Ramsey deletion prices control all weight levels. Two witnesses at nonadjacent points give one safe row and a simultaneous two-site mark test. The denominator correction in the marginal bound improves from one to $(3+\sqrt5)/2-o(1)$. See [checks](boundary_weights.py).
 
