@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the order forced by equality](TwinSplits.md).** Simultaneous site transfers bound lost twin pairs. Singleton deletions force width at most five on the matched blocks, and one unmarked pivot forces a unique matching in layers of size at most two. See [checks](twin_splits.py).
+**Start with [intersections of omissions](IntersectionRows.md).** A partial order with incomparable partners turns the old equality family into a strict order gain. The count is exact for unique perfect matchings with unmarked pivots. See [checks](intersection_rows.py).
+
+[The order forced by equality](TwinSplits.md). Simultaneous site transfers bound lost twin pairs. Singleton deletions force width at most five on the matched blocks, and one unmarked pivot forces a unique matching in layers of size at most two. See [checks](twin_splits.py).
 
 [Completing the splits](SplitCompletion.md). Arbitrary crossing graphs give a sharp contact bound and an exact optimization over deletions. Simultaneous choices gain order where each separate test passes. See [checks](split_completion.py).
 
