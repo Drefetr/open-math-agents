@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When all contact tests pass together](ExteriorGuards.md).** A diameter-three family defeats arbitrary replacements confined to pivot contacts. An exterior veto gains a point and forces matching witnesses in one prescribed maximum at full order. See [checks](exterior_guards.py).
+**Start with [Many rows from the same pair of neighbourhoods](RandomIntersections.md).** Conditional sampling forces witnesses for every allowed exterior test on almost every orientation. For matching crossings, each middle vertex needs many disjoint routes through the exterior. A common guard gains order even when every balanced row fails alone. See [checks](random_intersections.py).
+
+[When all contact tests pass together](ExteriorGuards.md). A diameter-three family defeats arbitrary replacements confined to pivot contacts. An exterior veto gains a point and forces matching witnesses in one prescribed maximum at full order. See [checks](exterior_guards.py).
 
 [Distributed tests for dense contacts between pivot neighbourhoods](DirectedRows.md). Even when every pair of neighbourhoods conflicts, separate bundles permit an order gain unless actual maxima supply simultaneous swaps and exponentially many different blocker traces. See [checks](directed_rows.py).
 
