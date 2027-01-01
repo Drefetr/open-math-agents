@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One opening order separates the failing returns from every maximum](OrderedOpenings.md).** A common bound on near-minimum pair covers handles all sublinear prefixes in the concentrated regime. A shared maximal witness at deficit one tests the remaining gap. A separate forbidden-intersection example rules out uniform protection for arbitrary sublinear blocks. See [checks](ordered_openings.py).
+**Start with [Exterior contacts can block several responses in one opening](ExteriorAnchors.md).** Distinct labels give linear order gain on the shared-response control. Reverse-order batches force either a separated list or concentration in an earlier region under the weighted hypotheses. See [checks](exterior_anchors.py).
+
+[One opening order separates the failing returns from every maximum](OrderedOpenings.md). A common bound on near-minimum pair covers handles all sublinear prefixes in the concentrated regime. A shared maximal witness at deficit one tests the remaining gap. A separate forbidden-intersection example rules out uniform protection for arbitrary sublinear blocks. See [checks](ordered_openings.py).
 
 [Deletion sensitivity of weighted covers](CoverSensitivity.md). For forbidden sets of size at most three, only sublinearly many disjoint blocks can each save a fixed fraction of the cover price. The triangle removal lemma gives a common exception for bounded openings and improves the marginal correction to $3/2+\sqrt2-o(1)$. See [checks](cover_sensitivity.py).
 
