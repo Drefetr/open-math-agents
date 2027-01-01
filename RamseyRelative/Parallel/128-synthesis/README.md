@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Exchange blocks and repeated triggers](ExchangeBlocks.md).** Even zero positive one-sided payment can leave half the positions without distinct single substitutes. Two-point exchanges recover almost all positions in the same family. A matching bound with multiplicities gives a sufficient test for simultaneous block choices and a common exterior. See [checks](exchange_blocks.py).
+**Start with [Automatic grouping of exchange triggers](TriggerMerges.md).** Merging shared triggers gives an almost full assignment under a one-sided payment bound unless many free centres support three large stars each. Failure to separate the choices then requires disjoint pairs of triangles joined through the merge trees. See [checks](trigger_merges.py).
+
+[Exchange blocks and repeated triggers](ExchangeBlocks.md). Even zero positive one-sided payment can leave half the positions without distinct single substitutes. Two-point exchanges recover almost all positions in the same family. A matching bound with multiplicities gives a sufficient test for simultaneous block choices and a common exterior. See [checks](exchange_blocks.py).
 
 [One completion against simultaneous local returns](UniversalCompletions.md). A batch of locally profitable groups pays a single deficit after combining source omissions. At small one-sided payment, every small sublist of a fresh physical record packing must admit a joint defence. Prescribing the patterns first gives one actual response per pattern across all sublists. See [checks](universal_completions.py).
 
