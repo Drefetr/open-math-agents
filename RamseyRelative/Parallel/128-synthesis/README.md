@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Maximal exchanges throughout a prescribed overlap interval](ExchangeIntervals.md).** Around every maximum, each fixed linear omission interval contains exponentially many in $C/(\log C\log\log C)$ distinct maximal selections with common deficit, separated on the original maximum by $\Omega(C/\log\log C)$. A layered matching control limits one-pair arguments. See [checks](exchange_intervals.py).
+**Start with [Preserving a prescribed exchange while moving its omissions](ProtectedExchanges.md).** Minimum covers and witnesses of earlier omissions bound the extra deficit of every activation. Around a maximum the family size improves to $\exp(\Omega(C/\log C))$ at fixed linear deficit allowance, using the independence preprint as in LinkSplitting. A separate finite price test gives linear separation. See [checks](protected_exchanges.py).
+
+[Maximal exchanges throughout a prescribed overlap interval](ExchangeIntervals.md). Around every maximum, each fixed linear omission interval contains exponentially many in $C/(\log C\log\log C)$ distinct maximal selections with common deficit, separated on the original maximum by $\Omega(C/\log\log C)$. A layered matching control limits one-pair arguments. See [checks](exchange_intervals.py).
 
 [Exact order forces dispersion or many minimal failures of extension](ExtensionPacking.md). Smaller-cap comparison excludes the planted concentration at medium sizes. At an arbitrary target depth either exponentially many separated selections occur or disjoint minimal failed prescriptions cover most vertices. Common tips have unique omission pairs and sufficiently dense packings supply simultaneous contacts across prescriptions. See [checks](extension_packing.py).
 
