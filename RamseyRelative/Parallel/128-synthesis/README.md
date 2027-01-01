@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the orientation weight gap](OrientationGap.md).** Arbitrary partial words with enough individual weight force a simultaneous saving of order $C/\log C$. No decision tree is required. See [checks](orientation_gap.py).
+**Start with [packing different contact rows](RowPacking.md).** An exact partition formula certifies cap-preserving order gains. Different sites gain linearly on a family where identical independent sites gain at most two. See [checks](row_packing.py).
+
+[The orientation weight gap](OrientationGap.md). Arbitrary partial words with enough individual weight force a simultaneous saving of order $C/\log C$. No decision tree is required. See [checks](orientation_gap.py).
 
 [Shared decision trees at Ramsey order](SharedQueries.md). A common orientation forces simultaneous savings across dense assemblies of the break-even trees. Free pairs give a direct cap contradiction under an extra hypothesis. See [checks](shared_queries.py).
 
