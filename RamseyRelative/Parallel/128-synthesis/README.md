@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Repeated extension of label cliques on one selection](CliqueExtensions.md).** Removing tickets with few contacts and cliques with few extensions gives a smaller-cap test. Almost all actual centres must survive at linear opening cost. Uses a preprint independence bound. See [checks](clique_extensions.py).
+**Start with [Returning copies of the actual correction centres](CentreReturns.md).** Supported contacts and bare neighbours give new rows. A two-copy construction beats every disjoint triangle-free addition on the same exterior at the prescribed jump. See [checks](centre_returns.py).
+
+[Repeated extension of label cliques on one selection](CliqueExtensions.md). Removing tickets with few contacts and cliques with few extensions gives a smaller-cap test. Almost all actual centres must survive at linear opening cost. Uses a preprint independence bound. See [checks](clique_extensions.py).
 
 [Grouping correction centres at several scales](GroupedCentres.md). Repeated labels give a larger rank saving unless one live selection supports many triangles between labels. A common packing saturates almost every ticket using private pairs or three double pairs. See [checks](grouped_centres.py).
 
