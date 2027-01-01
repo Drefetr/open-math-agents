@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Concentrating return rows at maximum order](ClassConcentration.md).** A lexicographic choice forces projected matchings for every nonadjacent pair of twin classes, including overlapping links. One actual maximum contains at least the smaller class size plus the joint deficit in distinct projected endpoints. See [checks](class_concentration.py).
+**Start with [Distinct first steps inside one maximum](FirstStepRows.md).** Simultaneous omission rows force paths through distinct first steps, last steps and blockers in one maximum, or gain one vertex under the covering criterion. Charging low-degree right endpoints reaches the cube-root scale for two paths with comparable classes and disjoint links. See [checks](first_step_rows.py).
+
+[Concentrating return rows at maximum order](ClassConcentration.md). A lexicographic choice forces projected matchings for every nonadjacent pair of twin classes, including overlapping links. One actual maximum contains at least the smaller class size plus the joint deficit in distinct projected endpoints. See [checks](class_concentration.py).
 
 [Testing private maxima by selected pairs](PairTraceRows.md). A marked pair can exclude a whole trace. Every singleton projection can meet the odd-cycle price and still allow one extra vertex per label. The realization lemma permits arbitrary equal-size safe traces on marked bases. See [checks](pair_trace_rows.py).
 
