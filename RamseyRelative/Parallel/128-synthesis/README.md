@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One sequence of contact groups for all request sizes](ContactGroups.md).** Copies and missed contact groups share a Ramsey budget. All prefixes force tight witnesses, with a summable bound on the exceptional contacts and a common deletion price for independent centres. See [checks](contact_groups.py).
+**Start with [Sharing the deficit across incompatible contact groups](SeparateTemplates.md).** Separate Ramsey graphs share one simultaneous payment after a common deletion. Long lists force dense conflicts, and arbitrary graphs occur even with exact miss costs. See [checks](separate_templates.py).
+
+[One sequence of contact groups for all request sizes](ContactGroups.md). Copies and missed contact groups share a Ramsey budget. All prefixes force tight witnesses, with a summable bound on the exceptional contacts and a common deletion price for independent centres. See [checks](contact_groups.py).
 
 [Copying after a common support deletion](SupportExpansion.md). The pooled return cannot beat direct frozen hits. Losing actual supports can give linear gain with no cap drop even when all frozen reweightings fail. One selection must resist every subset exchange at maximum order. See [checks](support_expansion.py).
 
