@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [maximal payments and smaller caps](SeedPayment.md).** Maximizing the payment makes marginal omissions available for simultaneous copies. A family with two disjoint maxima gains order and drops the cap even though every vertex belongs to a maximum. See [checks](seed_payment.py).
+**Start with [the order ceiling for marginal copies](PaymentCeiling.md).** Smaller-cap comparison bounds all funded fibres together. Small parts of any maximum force near-total payment against a common near-maximum. For evenly weighted references every global optimizer clears almost the entire graph and cannot recover the order. See [checks](payment_ceiling.py).
+
+[Maximal payments and smaller caps](SeedPayment.md). Maximizing the payment makes marginal omissions available for simultaneous copies. A family with two disjoint maxima gains order and drops the cap even though every vertex belongs to a maximum. See [checks](seed_payment.py).
 
 [Overlap and copy recovery](OverlapCopies.md). A third set transfers the comparative price to every selection. Only small requests remain in the exact copy test under small payment. Failed recovery packs whole conflicts across near-maxima with disjoint label traces. See [checks](overlap_copies.py).
 
