@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Saving tickets on the same exterior selection](CentreSavings.md).** Matching bundles need only private pairs for half the depth. Almost every matching ticket must have many disjoint private supporting triangles at Ramsey order. See [checks](centre_savings.py).
+**Start with [Grouping correction centres at several scales](GroupedCentres.md).** Repeated labels give a larger rank saving unless one live selection supports many triangles between labels. A common packing saturates almost every ticket using private pairs or three double pairs. See [checks](grouped_centres.py).
+
+[Saving tickets on the same exterior selection](CentreSavings.md). Matching bundles need only private pairs for half the depth. Almost every matching ticket must have many disjoint private supporting triangles at Ramsey order. See [checks](centre_savings.py).
 
 [Shared targets need all their owners](SharedTargets.md). Inactive tickets cover shared pairs. This removes the two-end compatibility assumption for label-wise assignments and gives a separate multiplicity test even on odd links. See [checks](shared_targets.py).
 
