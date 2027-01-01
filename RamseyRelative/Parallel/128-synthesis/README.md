@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common copy sample against a prescribed maximum](SampledPayments.md).** Doubling a sample after deleting the recipient maximum either gains order, forces a payment beating the active group size after deductions, or exposes both heavily shared payments and further light witnesses in the same groups. See [checks](sampled_payments.py).
+**Start with [Combining cheap groups forces a payment into every prescribed maximum](CombiningGroups.md).** Randomly combining whole groups rules out the cheap packing from SampledPayments. One sample charges every safe subset simultaneously on many prescribed maxima. Conditional copies force actual disjoint comparative payments. A separate order test uses selected terminals of the resulting paths. See [checks](combining_groups.py).
+
+[A common copy sample against a prescribed maximum](SampledPayments.md). Doubling a sample after deleting the recipient maximum either gains order, forces a payment beating the active group size after deductions, or exposes both heavily shared payments and further light witnesses in the same groups. See [checks](sampled_payments.py).
 
 [Paying for the pairs left after simultaneous tip exchanges](TipExchanges.md). A group of missing tips can replace a whole cover before returning the prescribed set. The final deletion is still available for those exchanges. Resistance forces simultaneous blockers on one selection. See [checks](tip_exchanges.py).
 
