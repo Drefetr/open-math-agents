@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey order and forests on every maximum](RecordForests.md).** Private ranks force simultaneous two-step trees on large parts of every maximum safe set. At the linear-size scale the trees can reserve whole exterior witnesses. See [checks](record_forests.py).
+**Start with [Packing paths with disjoint blockers and bounded load](LoadedForests.md).** Near-maxima support simultaneous trees with exterior tips reserved and every label charged at bounded multiplicity. See [checks](loaded_forests.py).
+
+[Ramsey order and forests on every maximum](RecordForests.md). Private ranks force simultaneous two-step trees on large parts of every maximum safe set. At the linear-size scale the trees can reserve whole exterior witnesses. See [checks](record_forests.py).
 
 [Packing trees for conditional deficits](LayeredRoutes.md). Overlapping neighbourhoods support simultaneous trees with disjoint interiors. Tight cuts in a lexicographic extremizer can lose only large whole classes. See [checks](layered_routes.py).
 
