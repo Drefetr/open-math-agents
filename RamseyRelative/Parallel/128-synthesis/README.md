@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [packing trees for conditional deficits](LayeredRoutes.md).** Overlapping neighbourhoods support simultaneous trees with disjoint interiors. Tight cuts in a lexicographic extremizer can lose only large whole classes. See [checks](layered_routes.py).
+**Start with [Ramsey order and forests on every maximum](RecordForests.md).** Private ranks force simultaneous two-step trees on large parts of every maximum safe set. At the linear-size scale the trees can reserve whole exterior witnesses. See [checks](record_forests.py).
+
+[Packing trees for conditional deficits](LayeredRoutes.md). Overlapping neighbourhoods support simultaneous trees with disjoint interiors. Tight cuts in a lexicographic extremizer can lose only large whole classes. See [checks](layered_routes.py).
 
 [Clearing the crossing graph](ClearedContacts.md). Two families of actual excesses price one replacement wiring and a shared deletion. A complete crossing product admits a linear order gain. See [checks](cleared_contacts.py).
 
