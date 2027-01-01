@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [packing different contact rows](RowPacking.md).** An exact partition formula certifies cap-preserving order gains. Different sites gain linearly on a family where identical independent sites gain at most two. See [checks](row_packing.py).
+**Start with [completing the splits](SplitCompletion.md).** Arbitrary crossing graphs give a sharp contact bound and an exact optimization over deletions. Simultaneous choices gain order where each separate test passes. See [checks](split_completion.py).
+
+[Packing different contact rows](RowPacking.md). An exact partition formula certifies cap-preserving order gains. Different sites gain linearly on a family where identical independent sites gain at most two. See [checks](row_packing.py).
 
 [The orientation weight gap](OrientationGap.md). Arbitrary partial words with enough individual weight force a simultaneous saving of order $C/\log C$. No decision tree is required. See [checks](orientation_gap.py).
 
