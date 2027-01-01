@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A single wiring against all simultaneous choices](ConditionalWiring.md).** Sampling conditioned on legality forces almost complete support under explicit size bounds. An exact realization separates candidate wirings from every triangle-free owner template and from bounded-colour wirings. See [checks](conditional_wiring.py).
+**Start with [Moving the contacts of common tips in one graph](TipTransfers.md).** Keep the tips and change their incidences. An exact rank formula gives signed contributions for simultaneous pair changes. A dense family resists individual changes but admits a linear order gain. See [checks](tip_transfers.py).
+
+[A single wiring against all simultaneous choices](ConditionalWiring.md). Sampling conditioned on legality forces almost complete support under explicit size bounds. An exact realization separates candidate wirings from every triangle-free owner template and from bounded-colour wirings. See [checks](conditional_wiring.py).
 
 [Charging the owners that heavy vertices can actually block](MatchedWiring.md). A matching in one selection replaces the independence price. A cut works with arbitrarily large lists and forces simultaneous common-neighbour patterns even after deletions. See [checks](matched_wiring.py).
 
