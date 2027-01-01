@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [reverse contacts for simultaneous returns](ReverseContacts.md).** Keep the connecting triangles and exclude opposite choices by bare contacts. Reachability gives a mixed deletion formula and an order gain with quadratically many surviving connectors. See [checks](reverse_contacts.py).
+**Start with [Ramsey replacement on interacting classes](QuotientReturns.md).** Site edges reproduce actual triangles across classes. A quotient test pays simultaneous Ramsey gains and bypasses arbitrarily expensive reverse contacts. See [checks](quotient_returns.py).
+
+[Reverse contacts for simultaneous returns](ReverseContacts.md). Keep the connecting triangles and exclude opposite choices by bare contacts. Reachability gives a mixed deletion formula and an order gain with quadratically many surviving connectors. See [checks](reverse_contacts.py).
 
 [Common support deletions on nominated tip classes](SpineRefunds.md). ProtectedPayment supplies the partition and ContactBudget prices it. A simultaneous site construction converts compatible newly bare pairs to order gain or mark descent. Resistance forces failed rows, bare or multiply supported contacts, or a quadratic bill in connecting triangles. See [checks](spine_refunds.py).
 
