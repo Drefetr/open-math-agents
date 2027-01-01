@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Combining cheap groups forces a payment into every prescribed maximum](CombiningGroups.md).** Randomly combining whole groups rules out the cheap packing from SampledPayments. One sample charges every safe subset simultaneously on many prescribed maxima. Conditional copies force actual disjoint comparative payments. A separate order test uses selected terminals of the resulting paths. See [checks](combining_groups.py).
+**Start with [Pooling returns from disjoint banks](PooledBanks.md).** One common deletion can free points from different banks for a single return. The two-bank control gains unbounded order. At Ramsey order a vanishing fraction of freed points suffices, and resistance requires whole disjoint second blockers in one selection. See [checks](pooled_banks.py).
+
+[Combining cheap groups forces a payment into every prescribed maximum](CombiningGroups.md). Randomly combining whole groups rules out the cheap packing from SampledPayments. One sample charges every safe subset simultaneously on many prescribed maxima. Conditional copies force actual disjoint comparative payments. A separate order test uses selected terminals of the resulting paths. See [checks](combining_groups.py).
 
 [A common copy sample against a prescribed maximum](SampledPayments.md). Doubling a sample after deleting the recipient maximum either gains order, forces a payment beating the active group size after deductions, or exposes both heavily shared payments and further light witnesses in the same groups. See [checks](sampled_payments.py).
 
