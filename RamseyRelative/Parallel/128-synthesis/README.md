@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Five-cycles forced at a bare edge](EdgeFans.md).** Individual tip rows force common last steps or opposite shores of one component for a three-colourable opposite link. At erasure distance five both remaining links need at least four colours. See [checks](edge_fans.py).
+**Start with [What it costs to enforce joint link demands](EnforcementPrice.md).** One transversal prices both incompatible maximum traces and near-maxima avoiding an independent row. An arbitrary-depth control pays for a smaller-cap graph by deleting shared tips. See [checks](enforcement_price.py).
+
+[Five-cycles forced at a bare edge](EdgeFans.md). Individual tip rows force common last steps or opposite shores of one component for a three-colourable opposite link. At erasure distance five both remaining links need at least four colours. See [checks](edge_fans.py).
 
 [Joining the blockers that actually coexist](TraceJoins.md). Supported maximum traces give the exact deletion price for a separated link join. Different components can use opposite directions even when both uniform directions fail. Arbitrary coexistence relations occur below extremal order. See [checks](trace_joins.py).
 
