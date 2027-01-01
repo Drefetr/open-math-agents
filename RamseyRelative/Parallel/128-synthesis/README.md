@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A joint order formula for packet returns without a fixed anchor](PacketRank.md).** A partition minimum gives the exact number of sites certified after a common deletion. Two controls separate pooling, direct installation and simultaneous exchange even with essential crossing edges. Section 6 identifies the rank loss required in an actual maximum-order failure. See [checks](packet_rank.py).
+**Start with [When can one permanent deletion replace adaptive packet returns?](PacketClearing.md)** Smaller-cap comparison pays for all bare obstructions and lost seed copies together. For triangles, a near-Ramsey-order family defeats the incremental conversion by an unbounded factor even though both total reductions pay. See [checks](packet_clearing.py).
+
+[A joint order formula for packet returns without a fixed anchor](PacketRank.md). A partition minimum gives the exact number of sites certified after a common deletion. Two controls separate pooling, direct installation and simultaneous exchange even with essential crossing edges. Section 6 identifies the rank loss required in an actual maximum-order failure. See [checks](packet_rank.py).
 
 [Paying for simultaneous splits while keeping common neighbours](PacketConversion.md). The packet deficits can fund sites without joining the pivots. A shared deletion and simultaneous returns give a linear net order gain on two controls with identical payment profiles. Section 2 gives the outstanding cut condition at maximum order. See [checks](packet_conversion.py).
 
