@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two-sided prices without an agreement bound](TwoSidedPrices.md).** A biased orientation and shared payment give a prescribed comparison or a simultaneous core with high chromatic number on both sides of every surviving query under the stated incidence budgets. See [checks](two_sided_prices.py).
+**Start with [What still conflicts after a shared omission?](TipConflicts.md)** A post-completion deletion charges each further tip once. Under the word and payment budgets, resistance requires dense links at potential surviving tips or many triangles with repeated agreements on every edge. See [checks](tip_conflicts.py).
+
+[Two-sided prices without an agreement bound](TwoSidedPrices.md). A biased orientation and shared payment give a prescribed comparison or a simultaneous core with high chromatic number on both sides of every surviving query under the stated incidence budgets. See [checks](two_sided_prices.py).
 
 [Charging whole groups for repeated agreements](AgreementGroups.md). After one common clearing, a group of users can cancel many correlations at once. A convex test gives a single weighted obstruction across all cuts. See [checks](agreement_groups.py).
 
