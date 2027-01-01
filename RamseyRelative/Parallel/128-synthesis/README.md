@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [the order ceiling for marginal copies](PaymentCeiling.md).** Smaller-cap comparison bounds all funded fibres together. Small parts of any maximum force near-total payment against a common near-maximum. For evenly weighted references every global optimizer clears almost the entire graph and cannot recover the order. See [checks](payment_ceiling.py).
+**Start with [neighbourhood diversity at Ramsey order](RowDiversity.md).** After saturation even arbitrary conditional copying needs at least $n C^{1-o(1)}$ contact changes to reach Ramsey order. The main estimate uses the internal mixed conflict proof. See [checks](row_diversity.py).
+
+[The order ceiling for marginal copies](PaymentCeiling.md). Smaller-cap comparison bounds all funded fibres together. Small parts of any maximum force near-total payment against a common near-maximum. For evenly weighted references every global optimizer clears almost the entire graph and cannot recover the order. See [checks](payment_ceiling.py).
 
 [Maximal payments and smaller caps](SeedPayment.md). Maximizing the payment makes marginal omissions available for simultaneous copies. A family with two disjoint maxima gains order and drops the cap even though every vertex belongs to a maximum. See [checks](seed_payment.py).
 
