@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Adding bare contacts against the large selections only](LargeSelections.md).** Conditional sampling handles triangles among new edges and prices common tips once. One distribution on large selections controls simultaneous weights at first failure. A fixed opening recovers the full label count where uniform matching and further deletions fail. See [checks](large_selections.py).
+**Start with [Packing near-maxima with their actual triangle witnesses](SupportedBlocks.md).** At first failure a growing family of disjoint induced subgraphs each retains rank C-o(C). One uniform distribution on a preliminary remainder controls every subsequent batch at its shared deletion cost. See [checks](supported_blocks.py).
+
+[Adding bare contacts against the large selections only](LargeSelections.md). Conditional sampling handles triangles among new edges and prices common tips once. One distribution on large selections controls simultaneous weights at first failure. A fixed opening recovers the full label count where uniform matching and further deletions fail. See [checks](large_selections.py).
 
 [Returning labels through incomplete exterior contacts](IncompleteContacts.md). A matching prices omissions on each selection. Incomplete rectangles can keep the full template depth even when one complete pair costs too much. A random greedy proof also handles edges inside the row union. See [checks](incomplete_contacts.py).
 
