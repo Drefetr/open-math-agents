@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning an independent part of a safe layer and keeping the rest](LayerRetention.md).** A smaller-cap construction keeps sites for unreturned points after clearing exterior targets. Every safe layer in a first failure needs a linear packing of disjoint conflicts using exactly one layer vertex. See [checks](layer_retention.py).
+**Start with [Paying with different layer points on different selections](AdaptiveLayer.md).** The exact gain adds a site vertex cover to an independent set on activated slots. One fixed output lowers rank at unchanged order on a family where every prescribed return costs too much. See [checks](adaptive_layer.py).
+
+[Returning an independent part of a safe layer and keeping the rest](LayerRetention.md). A smaller-cap construction keeps sites for unreturned points after clearing exterior targets. Every safe layer in a first failure needs a linear packing of disjoint conflicts using exactly one layer vertex. See [checks](layer_retention.py).
 
 [Simultaneous exterior routes and a common smaller-cap witness](SimultaneousRoutes.md). A single matching cut prices all layers. Disjoint original cliques cover almost all slots, and repeating a layer still allows no reuse of fresh points. See [checks](simultaneous_routes.py).
 
