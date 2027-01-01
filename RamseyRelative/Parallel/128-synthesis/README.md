@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [clearing shared nomination supports](SupportScales.md).** A simultaneous deletion bill forces balanced disagreements at every power interval for common nominations. Adaptive records give a weaker integral bound. See [checks](support_scales.py).
+**Start with [shared decision trees at Ramsey order](SharedQueries.md).** A common orientation forces simultaneous savings across dense assemblies of the break-even trees. Free pairs give a direct cap contradiction under an extra hypothesis. See [checks](shared_queries.py).
+
+[Clearing shared nomination supports](SupportScales.md). A simultaneous deletion bill forces balanced disagreements at every power interval for common nominations. Adaptive records give a weaker integral bound. See [checks](support_scales.py).
 
 [Conditional deficits and a shared cut](DeficitRoutes.md). A simultaneous shortage of short paths gives an order gain without clearing the seed neighbourhood. Conditional payments and ordinary requests compete for the same internal vertices. See [checks](deficit_routes.py).
 
