@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Wiring the common part of the rows](SharedRamsey.md).** A Ramsey graph on the overlap releases private rows for a second template. Every placement has a physical tip price. The gain over templates on a fixed contact domain can be an unbounded factor even allowing domain deletions. See [checks](shared_ramsey.py).
+**Start with [Full recovery across groups of common tips](JointParts.md).** One triangle-free graph on old labels and new sites recovers the entire private capacity under a cross-group contact bound. A growing family separates it from two separate templates even after domain and tip deletions. See [checks](joint_parts.py).
+
+[Wiring the common part of the rows](SharedRamsey.md). A Ramsey graph on the overlap releases private rows for a second template. Every placement has a physical tip price. The gain over templates on a fixed contact domain can be an unbounded factor even allowing domain deletions. See [checks](shared_ramsey.py).
 
 [Combining overlapping rows with an independent choice of template](ReservedSites.md). One template strengthens every expensive pair on the same opening. The combined construction reaches six units at scale where independent sites or two disjoint rows each stop at four. See [checks](reserved_sites.py).
 
