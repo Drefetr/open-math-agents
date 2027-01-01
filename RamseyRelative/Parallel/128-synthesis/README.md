@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When can one permanent deletion replace adaptive packet returns?](PacketClearing.md)** Smaller-cap comparison pays for all bare obstructions and lost seed copies together. For triangles, a near-Ramsey-order family defeats the incremental conversion by an unbounded factor even though both total reductions pay. See [checks](packet_clearing.py).
+**Start with [A total-budget barrier for packet returns, and a funded exchange](PacketBarrier.md).** On one connected family arbitrarily close to Ramsey order in ratio, every direct fixed-seed cap reduction loses on the total bill. At unchanged cap even answer-dependent requests cannot gain directly. One simultaneous exchange buys linear order on the same graph. See [checks](packet_barrier.py).
+
+[When can one permanent deletion replace adaptive packet returns?](PacketClearing.md) Smaller-cap comparison pays for all bare obstructions and lost seed copies together. For triangles, a near-Ramsey-order family defeats the incremental conversion by an unbounded factor even though both total reductions pay. See [checks](packet_clearing.py).
 
 [A joint order formula for packet returns without a fixed anchor](PacketRank.md). A partition minimum gives the exact number of sites certified after a common deletion. Two controls separate pooling, direct installation and simultaneous exchange even with essential crossing edges. Section 6 identifies the rank loss required in an actual maximum-order failure. See [checks](packet_rank.py).
 
