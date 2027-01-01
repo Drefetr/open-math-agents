@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Packing paths with disjoint blockers and bounded load](LoadedForests.md).** Near-maxima support simultaneous trees with exterior tips reserved and every label charged at bounded multiplicity. See [checks](loaded_forests.py).
+**Start with [Linear simultaneous omissions from a weighted selection](WeightedOwners.md).** A common safe set forces a linear payment on each prescribed near-maximum unless disjoint dense regions of order at most twice the cap cover almost the whole graph. See [checks](weighted_owners.py).
+
+[Packing paths with disjoint blockers and bounded load](LoadedForests.md). Near-maxima support simultaneous trees with exterior tips reserved and every label charged at bounded multiplicity. See [checks](loaded_forests.py).
 
 [Ramsey order and forests on every maximum](RecordForests.md). Private ranks force simultaneous two-step trees on large parts of every maximum safe set. At the linear-size scale the trees can reserve whole exterior witnesses. See [checks](record_forests.py).
 
