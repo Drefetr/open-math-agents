@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Prescribing owners in a matched maximum](RootedTemplates.md).** A rooted Ramsey template forces simultaneous owner inclusions and exclusions under a conditional trace bound. Separate neighbourhoods give a gain where a common choice fails. Arbitrary trace families occur, with an exact cost for changing the row. See [checks](rooted_templates.py).
+**Start with [The price of destroying erasure witnesses](BareExchange.md).** The bare-edge tie prices simultaneous template changes. A single new bare contact can destroy witnesses only on a star forest. At a pivot one common exception set gives distinct original maxima avoiding prescribed vertices. See [checks](bare_exchange.py).
+
+[Prescribing owners in a matched maximum](RootedTemplates.md). A rooted Ramsey template forces simultaneous owner inclusions and exclusions under a conditional trace bound. Separate neighbourhoods give a gain where a common choice fails. Arbitrary trace families occur, with an exact cost for changing the row. See [checks](rooted_templates.py).
 
 [A matching paid inside one original maximum](MatchedMaxima.md). A Ramsey template on existing groups and one new vertex force simultaneous matched blockers. For two disjoint links the same witness works for every maximum matching of the projection. See [checks](matched_maxima.py).
 
