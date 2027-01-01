@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Testing private maxima by selected pairs](PairTraceRows.md).** A marked pair can exclude a whole trace. Every singleton projection can meet the odd-cycle price and still allow one extra vertex per label. The realization lemma permits arbitrary equal-size safe traces on marked bases. See [checks](pair_trace_rows.py).
+**Start with [Concentrating return rows at maximum order](ClassConcentration.md).** A lexicographic choice forces projected matchings for every nonadjacent pair of twin classes, including overlapping links. One actual maximum contains at least the smaller class size plus the joint deficit in distinct projected endpoints. See [checks](class_concentration.py).
+
+[Testing private maxima by selected pairs](PairTraceRows.md). A marked pair can exclude a whole trace. Every singleton projection can meet the odd-cycle price and still allow one extra vertex per label. The realization lemma permits arbitrary equal-size safe traces on marked bases. See [checks](pair_trace_rows.py).
 
 [One maximum for a whole set of path requests](JointTracePaths.md). A shared colouring gives a simultaneous matching in one private maximum per label. Failure forces an odd-cycle deletion bound under every projection of the actual traces. An arbitrary-length example passes every proper target request but gives an order gain on the full set. See [checks](joint_trace_paths.py).
 
