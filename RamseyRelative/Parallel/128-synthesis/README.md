@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [two boundaries for the exact array rank](ArrayRank.md).** Bipartite matching handles every choice of selected sites for one exterior. A matching fixed before installation constrains all actual excesses. Full recovery can bypass quadratic reverse costs. See [checks](array_rank.py).
+**Start with [the common installation barrier](CommonSites.md).** Every exterior permits all but one site, but globally only one site can be kept, even allowing surplus deletions. This holds arbitrarily close to Ramsey order in relative terms and at any prescribed connectivity. An exact smaller-cap cut still excludes the controls. See [checks](common_sites.py).
+
+[Two boundaries for the exact array rank](ArrayRank.md). Bipartite matching handles every choice of selected sites for one exterior. A matching fixed before installation constrains all actual excesses. Full recovery can bypass quadratic reverse costs. See [checks](array_rank.py).
 
 [Returning ordered arrays without a common quotient](ArrayReturns.md). Omission propagation repairs the private-tip array. A separate matching argument forces simultaneous paths through actual near-maxima. Odd cycles can obstruct every two-row test while the full installation still wins. See [checks](array_returns.py).
 
