@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [shared decision trees at Ramsey order](SharedQueries.md).** A common orientation forces simultaneous savings across dense assemblies of the break-even trees. Free pairs give a direct cap contradiction under an extra hypothesis. See [checks](shared_queries.py).
+**Start with [the orientation weight gap](OrientationGap.md).** Arbitrary partial words with enough individual weight force a simultaneous saving of order $C/\log C$. No decision tree is required. See [checks](orientation_gap.py).
+
+[Shared decision trees at Ramsey order](SharedQueries.md). A common orientation forces simultaneous savings across dense assemblies of the break-even trees. Free pairs give a direct cap contradiction under an extra hypothesis. See [checks](shared_queries.py).
 
 [Clearing shared nomination supports](SupportScales.md). A simultaneous deletion bill forces balanced disagreements at every power interval for common nominations. Adaptive records give a weaker integral bound. See [checks](support_scales.py).
 
