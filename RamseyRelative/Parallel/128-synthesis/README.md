@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous returns after exterior support loss](ActiveContacts.md).** Recompute all label rows after each deletion. The resulting graph preserves the cap and gives a shared smaller-cap test. The short paths and dense groups can reserve actual support diamonds with disjoint exterior evidence across paths. Omitting feedback between rows can increase the cap by an unbounded amount. See [checks](active_contacts.py).
+**Start with [Paying for returns with one endpoint per diamond](NominatedConflicts.md).** Every linear safe pool forces $\Omega(C^2/\log C)$ disjoint exterior conflicts with distinct projected pivot pairs, even with adaptive nominations. Balancing pivot loads supplies $\Omega(C/\log C)$ simultaneous two-shore records, preserving separation of their exterior evidence. The remaining switch cover is open. See [checks](nominated_conflicts.py).
+
+[Simultaneous returns after exterior support loss](ActiveContacts.md). Recompute all label rows after each deletion. The resulting graph preserves the cap and gives a shared smaller-cap test. The short paths and dense groups can reserve actual support diamonds with disjoint exterior evidence across paths. Omitting feedback between rows can increase the cap by an unbounded amount. See [checks](active_contacts.py).
 
 [Dense groups of prescribed labels or an order gain](DenseLabelGroups.md). With packing size and slack together $t^{3/2+o(1)}$, almost all independent labels split into groups with almost every pair routed through fresh common neighbours. Each group contains a complete subdivision on $\Omega(t^\beta)$ branches for any fixed $0<\beta<1/4$, all interiors distinct across groups. See [checks](dense_label_groups.py).
 
