@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Moving the contacts of common tips in one graph](TipTransfers.md).** Keep the tips and change their incidences. An exact rank formula gives signed contributions for simultaneous pair changes. A dense family resists individual changes but admits a linear order gain. See [checks](tip_transfers.py).
+**Start with [A bounded template for replacing all candidate contacts](CandidateReset.md).** Surplus k needs at most 2k template vertices. One graph defeats every simultaneous erasure-only transfer on the opening but admits a superlinear Ramsey gain after resetting the contacts. See [checks](candidate_reset.py).
+
+[Moving the contacts of common tips in one graph](TipTransfers.md). Keep the tips and change their incidences. An exact rank formula gives signed contributions for simultaneous pair changes. A dense family resists individual changes but admits a linear order gain. See [checks](tip_transfers.py).
 
 [A single wiring against all simultaneous choices](ConditionalWiring.md). Sampling conditioned on legality forces almost complete support under explicit size bounds. An exact realization separates candidate wirings from every triangle-free owner template and from bounded-colour wirings. See [checks](conditional_wiring.py).
 
