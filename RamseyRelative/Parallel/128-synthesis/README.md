@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Shared targets need all their owners](SharedTargets.md).** Inactive tickets cover shared pairs. This removes the two-end compatibility assumption for label-wise assignments and gives a separate multiplicity test even on odd links. See [checks](shared_targets.py).
+**Start with [Saving tickets on the same exterior selection](CentreSavings.md).** Matching bundles need only private pairs for half the depth. Almost every matching ticket must have many disjoint private supporting triangles at Ramsey order. See [checks](centre_savings.py).
+
+[Shared targets need all their owners](SharedTargets.md). Inactive tickets cover shared pairs. This removes the two-end compatibility assumption for label-wise assignments and gives a separate multiplicity test even on odd links. See [checks](shared_targets.py).
 
 [When a surviving target needs three activations](ClearingTriples.md). Local clearing can turn one- and two-label triggers into a cubic sampling cost. A second count at the two ends is independent of tip multiplicity. See [checks](clearing_triples.py).
 
