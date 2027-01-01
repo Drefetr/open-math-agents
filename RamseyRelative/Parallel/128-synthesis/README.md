@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One bank of tips for many disjoint selections](SharedTipBank.md).** Sharing tips gives more than any fixed power of log C disjoint near-maxima. Three-layer triangles have private external alternatives. Independent choices extend every safe mixture of retained layer points. See [checks](shared_tip_bank.py).
+**Start with [Returning through an exterior of multiplicity two](TwoRecordExterior.md).** A fresh record family extends the retained layers. One affordable deletion limits every exterior point to two records. Trees give the exact one-point gain, and common short exchanges fail across many exterior witnesses at first failure. See [checks](two_record_exterior.py).
+
+[One bank of tips for many disjoint selections](SharedTipBank.md). Sharing tips gives more than any fixed power of log C disjoint near-maxima. Three-layer triangles have private external alternatives. Independent choices extend every safe mixture of retained layer points. See [checks](shared_tip_bank.py).
 
 [Packing near-maxima with their actual triangle witnesses](SupportedBlocks.md). At first failure a growing family of disjoint induced subgraphs each retains rank C-o(C). One uniform distribution on a preliminary remainder controls every subsequent batch at its shared deletion cost. See [checks](supported_blocks.py).
 
