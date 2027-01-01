@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Expansion forced by rainbow triangles and remaining tips](RainbowExpansion.md).** Resistance under the record budgets forces crossing contacts under every partition into parts of order at most $C^{2-\beta}$, even with tip withdrawals and arbitrary triangle projections. See [checks](rainbow_expansion.py).
+**Start with [Clearing a seed only when copies are used](ActiveClearings.md).** Conditional deficits pay for a single output after discarding conflicts excluded by active labels. One family gains order both at unchanged cap and with a one-rank drop despite arbitrarily expensive whole-seed clearing. See [checks](active_clearings.py).
+
+[Expansion forced by rainbow triangles and remaining tips](RainbowExpansion.md). Resistance under the record budgets forces crossing contacts under every partition into parts of order at most $C^{2-\beta}$, even with tip withdrawals and arbitrary triangle projections. See [checks](rainbow_expansion.py).
 
 [What still conflicts after a shared omission?](TipConflicts.md) A post-completion deletion charges each further tip once. Under the word and payment budgets, resistance requires dense links at potential surviving tips or many triangles with repeated agreements on every edge. See [checks](tip_conflicts.py).
 
