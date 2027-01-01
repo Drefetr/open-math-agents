@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Preserving a prescribed exchange while moving its omissions](ProtectedExchanges.md).** Minimum covers and witnesses of earlier omissions bound the extra deficit of every activation. Around a maximum the family size improves to $\exp(\Omega(C/\log C))$ at fixed linear deficit allowance, using the independence preprint as in LinkSplitting. A separate finite price test gives linear separation. See [checks](protected_exchanges.py).
+**Start with [Two simultaneous returns or a linear pentagon opening](SplitCentres.md).** A missing middle overlap forces linearly many disjoint four-point paths at fixed fractional deficit, with safe shores and disjoint original evidence. A matching certifies pooled returns across pentagons. A cyclic example gains on every block despite local shortages. See [checks](split_centres.py).
+
+[Preserving a prescribed exchange while moving its omissions](ProtectedExchanges.md). Minimum covers and witnesses of earlier omissions bound the extra deficit of every activation. Around a maximum the family size improves to $\exp(\Omega(C/\log C))$ at fixed linear deficit allowance, using the independence preprint as in LinkSplitting. A separate finite price test gives linear separation. See [checks](protected_exchanges.py).
 
 [Maximal exchanges throughout a prescribed overlap interval](ExchangeIntervals.md). Around every maximum, each fixed linear omission interval contains exponentially many in $C/(\log C\log\log C)$ distinct maximal selections with common deficit, separated on the original maximum by $\Omega(C/\log\log C)$. A layered matching control limits one-pair arguments. See [checks](exchange_intervals.py).
 
