@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping a small safe packet while sampling the exterior](PacketReserve.md).** One common omission set permits many disjoint linear extensions. At Ramsey order the same distribution reserves linear cap against simultaneous copy credits and abstract row tickets. See [checks](packet_reserve.py).
+**Start with [Spending ticket slack on a mask without deleting it](MaskSlack.md).** A common contact mask costs only the correction on the selected trace. This pays at the exact jump on a family where every full-neighbourhood template with physical deletion loses at the same opening. See [checks](mask_slack.py).
+
+[Keeping a small safe packet while sampling the exterior](PacketReserve.md). One common omission set permits many disjoint linear extensions. At Ramsey order the same distribution reserves linear cap against simultaneous copy credits and abstract row tickets. See [checks](packet_reserve.py).
 
 [Growing menus, a deeper price and mixed sites](MixedCapacity.md). The fractional site limit fails for growing menus on actual openings. A direct Ramsey bound still applies to the entire menu. Both mixed requests and pooled rank recover on the same obstruction. See [checks](mixed_capacity.py).
 
