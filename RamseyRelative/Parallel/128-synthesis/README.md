@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Every edge can be essential in the total-budget barrier](CriticalPackets.md).** Connected edge-critical controls near Ramsey order still defeat the direct packet test. One simultaneous replacement on the same graphs gives both a linear order gain and a strictly funded smaller-cap construction. See [checks](critical_packets.py).
+**Start with [Simultaneous exchange after undoing a veto](ExchangePlateau.md).** One adaptive gain per test suffices for a paid deletion. In an actual first failure, one common preliminary deletion forces near-maxima that stay optimal after the veto is released and any small batch of regions is restored. See [checks](exchange_plateau.py).
+
+[Every edge can be essential in the total-budget barrier](CriticalPackets.md). Connected edge-critical controls near Ramsey order still defeat the direct packet test. One simultaneous replacement on the same graphs gives both a linear order gain and a strictly funded smaller-cap construction. See [checks](critical_packets.py).
 
 [A total-budget barrier for packet returns, and a funded exchange](PacketBarrier.md). On one connected family arbitrarily close to Ramsey order in ratio, every direct fixed-seed cap reduction loses on the total bill. At unchanged cap even answer-dependent requests cannot gain directly. One simultaneous exchange buys linear order on the same graph. See [checks](packet_barrier.py).
 
