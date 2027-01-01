@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Crossing the half bound by two deletions of a weighted prefix](PrefixHalf.md).** A deletion budget of about three quarters of the cap suffices at sublinear deficit. At smaller prices, failure forces every safe response to concentrate on one prefix with high rank throughout its subsets. See [checks](prefix_half.py).
+**Start with [Extra triangle constraints from a nearly full remainder](CrossingWitnesses.md).** A common marginal law forces crossing triangles with bounded reuse of the remaining vertices. Together with the original packing this gives the half bound at a sufficient price asymptotic to 47/63 of the cap for sublinear deficit. See [checks](crossing_witnesses.py).
+
+[Crossing the half bound by two deletions of a weighted prefix](PrefixHalf.md). A deletion budget of about three quarters of the cap suffices at sublinear deficit. At smaller prices, failure forces every safe response to concentrate on one prefix with high rank throughout its subsets. See [checks](prefix_half.py).
 
 [Two responses pay for every deleted triangle block](TrianglePayments.md). A single deletion chosen by packing original triangles couples the marginal bound to the full smaller-cap Ramsey price. A sublinear depth can already give a fixed gap below two thirds. See [checks](triangle_payments.py).
 
