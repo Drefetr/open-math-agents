@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Conditional copies with different vetoes](StaircaseReturns.md).** Two modified rows turn a deletion tie into an order gain on an infinite family where full copies fail for every deletion. The general installation permits several simultaneous enlargements. See [checks](staircase_returns.py).
+**Start with [Paying for a cover of conditional optima](ExchangeCovers.md).** The exact Ramsey difference pays for exchange covers cumulatively. At a least failure every minimum-transversal chain has many expensive ranks, with distinct witnesses at the next rank and simultaneous failures of replacement. See [checks](exchange_covers.py).
+
+[Conditional copies with different vetoes](StaircaseReturns.md). Two modified rows turn a deletion tie into an order gain on an infinite family where full copies fail for every deletion. The general installation permits several simultaneous enlargements. See [checks](staircase_returns.py).
 
 [Conditional exchange paid by simultaneous copies](ConditionalPlateau.md). The exchange test now applies through prescribed labels. At the singleton price an exterior deletion of size k can remove at most k labels from all intrinsic maxima. The general version also packs competing blockers without assuming private pools. See [checks](conditional_plateau.py).
 
