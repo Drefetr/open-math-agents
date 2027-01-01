@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recovering order with sparse activation of shared contacts](SparseActivations.md).** Random requests permit many users per supported edge. On one opening all partitions using full Ramsey templates lose, while a sparse template increases order and lowers cap. See [checks](sparse_activations.py).
+**Start with [Clearing frequent contacts before sparse activation](HeavyContacts.md).** A forbidden clique or a single safe deletion handles all sufficiently frequent contacts in a fixed setting. Mixed links allow arbitrary user counts. The globally bipartite packet-scale case already follows by direct deletion. See [checks](heavy_contacts.py).
+
+[Recovering order with sparse activation of shared contacts](SparseActivations.md). Random requests permit many users per supported edge. On one opening all partitions using full Ramsey templates lose, while a sparse template increases order and lowers cap. See [checks](sparse_activations.py).
 
 [Balanced group charges and a return through shared edges](PairedTips.md). The expected physical cost has a deterministic partition test. When every partition at every seed loses, choosing opposite contacts on shared supported edges can still lower cap and increase order. See [checks](paired_tips.py).
 
