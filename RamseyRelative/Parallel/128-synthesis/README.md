@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Orient some disagreements and pay the others together](HybridCompletion.md).** The unrestricted nonpayment case in the following notes is already excluded asymptotically by [PaymentCeiling §2](PaymentCeiling.md). For a prescribed pair the new test combines one orientation with adaptive shared payments. See [checks](hybrid_completion.py).
+**Start with [Charging whole groups for repeated agreements](AgreementGroups.md).** After one common clearing, a group of users can cancel many correlations at once. A convex test gives a single weighted obstruction across all cuts. See [checks](agreement_groups.py).
+
+[Orient some disagreements and pay the others together](HybridCompletion.md). The unrestricted nonpayment case in the following notes is already excluded asymptotically by [PaymentCeiling §2](PaymentCeiling.md). For a prescribed pair the new test combines one orientation with adaptive shared payments. See [checks](hybrid_completion.py).
 
 [A fixed independent family through every smaller-cap comparison](FixedOwners.md). Without payment after both deficits, a family chosen before deletion forces linked triangle blockers with disjoint exterior reservations. See [checks](fixed_owners.py).
 
