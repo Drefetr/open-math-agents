@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Near-maximum tests and disjoint triangle witnesses](NearBundlePacking.md).** Four-point extensions recover the full bundle test. Either a deletion pays or an alternating forest matches tickets to bundles with physically disjoint supporting triangles. Reusing a label in a bundle forces lost support. See [checks](near_bundle_packing.py).
+**Start with [Keeping only the targets that pay](SelectiveTargets.md).** Inactive bundles pay for exposed triangles. Selective retention beats keeping all targets at the exact jump, and failure forces disjoint triangle witnesses within every sufficiently priced subset. See [checks](selective_targets.py).
+
+[Near-maximum tests and disjoint triangle witnesses](NearBundlePacking.md). Four-point extensions recover the full bundle test. Either a deletion pays or an alternating forest matches tickets to bundles with physically disjoint supporting triangles. Reusing a label in a bundle forces lost support. See [checks](near_bundle_packing.py).
 
 [Rotating contacts at full ticket count](RotatingContacts.md). Distinct blocked rounds pay for simultaneous corrections. Rotation beats fixed label rows at the exact jump. A direct deletion supersedes even mixed schedules in an intermediate range at Ramsey order. See [checks](rotating_contacts.py).
 
