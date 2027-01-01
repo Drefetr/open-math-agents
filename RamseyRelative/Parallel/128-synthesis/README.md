@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey replacement on interacting classes](QuotientReturns.md).** Site edges reproduce actual triangles across classes. A quotient test pays simultaneous Ramsey gains and bypasses arbitrarily expensive reverse contacts. See [checks](quotient_returns.py).
+**Start with [repeated contacts and individual mergers](RepeatedContacts.md).** A weighted Ramsey bound allows repeated contacts on a common quotient. Even without that quotient, disjoint individual mergers have bounded representation among the tips of every edge. Large lists force a marked array with distinct witnesses. See [checks](repeated_contacts.py).
+
+[Ramsey replacement on interacting classes](QuotientReturns.md). Site edges reproduce actual triangles across classes. A quotient test pays simultaneous Ramsey gains and bypasses arbitrarily expensive reverse contacts. See [checks](quotient_returns.py).
 
 [Reverse contacts for simultaneous returns](ReverseContacts.md). Keep the connecting triangles and exclude opposite choices by bare contacts. Reachability gives a mixed deletion formula and an order gain with quadratically many surviving connectors. See [checks](reverse_contacts.py).
 
