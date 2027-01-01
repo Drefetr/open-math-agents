@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pooling several records in one Ramsey label group](PooledShores.md).** A pair can release three returns even with singleton obstructions on both records. A family of $g$ pairs installs all $M(3g)$ sites without deletion. At maximum order the obstruction packs disjoint edges or small simultaneous shortages even with the tests recomputed after every deletion. See [checks](pooled_shores.py).
+**Start with [Ramsey recovery from fractional answers to incompatible tests](WeightedAnswers.md).** A weighted forest estimate retains Ramsey-scale recovery when tests can pay fractions and their conflicts have small total weight. The dual gives a common deficit budget for disjoint rows after optimizing shared deletions. See [checks](weighted_answers.py).
+
+[Pooling several records in one Ramsey label group](PooledShores.md). A pair can release three returns even with singleton obstructions on both records. A family of $g$ pairs installs all $M(3g)$ sites without deletion. At maximum order the obstruction packs disjoint edges or small simultaneous shortages even with the tests recomputed after every deletion. See [checks](pooled_shores.py).
 
 [An order tie rules out two adaptive tests](BalancedRecords.md). Minimize marks and then maximize twin pairs at maximum order. Smaller-cap comparison supplies $\Omega(C^2/\log C)$ records with balanced class sizes where two disjoint independent shore tests are impossible without deletion. Every two-edge path with unmarked nontwin ends lies on a five-cycle. See [checks](balanced_records.py).
 
