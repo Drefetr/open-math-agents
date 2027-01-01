@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous exterior routes and a common smaller-cap witness](SimultaneousRoutes.md).** A single matching cut prices all layers. Disjoint original cliques cover almost all slots, and repeating a layer still allows no reuse of fresh points. See [checks](simultaneous_routes.py).
+**Start with [Returning an independent part of a safe layer and keeping the rest](LayerRetention.md).** A smaller-cap construction keeps sites for unreturned points after clearing exterior targets. Every safe layer in a first failure needs a linear packing of disjoint conflicts using exactly one layer vertex. See [checks](layer_retention.py).
+
+[Simultaneous exterior routes and a common smaller-cap witness](SimultaneousRoutes.md). A single matching cut prices all layers. Disjoint original cliques cover almost all slots, and repeating a layer still allows no reuse of fresh points. See [checks](simultaneous_routes.py).
 
 [Changing the exterior selection by a matching exchange](ExteriorExchange.md). Dual matching rank prices simultaneous omissions. First failure routes fresh selections through occupied slots and bounds whole regions by smaller-cap comparison. A funded example requires unboundedly many fresh points even with every record option available. See [checks](exterior_exchange.py).
 
