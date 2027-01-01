@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [What still conflicts after a shared omission?](TipConflicts.md)** A post-completion deletion charges each further tip once. Under the word and payment budgets, resistance requires dense links at potential surviving tips or many triangles with repeated agreements on every edge. See [checks](tip_conflicts.py).
+**Start with [Expansion forced by rainbow triangles and remaining tips](RainbowExpansion.md).** Resistance under the record budgets forces crossing contacts under every partition into parts of order at most $C^{2-\beta}$, even with tip withdrawals and arbitrary triangle projections. See [checks](rainbow_expansion.py).
+
+[What still conflicts after a shared omission?](TipConflicts.md) A post-completion deletion charges each further tip once. Under the word and payment budgets, resistance requires dense links at potential surviving tips or many triangles with repeated agreements on every edge. See [checks](tip_conflicts.py).
 
 [Two-sided prices without an agreement bound](TwoSidedPrices.md). A biased orientation and shared payment give a prescribed comparison or a simultaneous core with high chromatic number on both sides of every surviving query under the stated incidence budgets. See [checks](two_sided_prices.py).
 
