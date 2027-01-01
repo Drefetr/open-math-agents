@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Shared omissions with unrestricted contact loads](UnrestrictedLoads.md).** The contact concentration exception into the prescribed maximum is removed. Either crossing conflicts stay dense under common deletions or almost every recipient point passes the full simultaneous test after excluding at most five sources. The proof uses disjoint free edges and two load thresholds. See [checks](unrestricted_loads.py).
+**Start with [Forcing the other tips out of a shared omission](SharedOmissionChains.md).** Arbitrary added blockers can force the extra tips out. A nested sequence of recipient sets allows fresh tests on surviving tips. Within one test, each further blocker preserves all earlier requests. Both depth and request size can grow at the stated density scale. See [checks](shared_omission_chains.py).
+
+[Shared omissions with unrestricted contact loads](UnrestrictedLoads.md). The contact concentration exception into the prescribed maximum is removed. Either crossing conflicts stay dense under common deletions or almost every recipient point passes the full simultaneous test after excluding at most five sources. The proof uses disjoint free edges and two load thresholds. See [checks](unrestricted_loads.py).
 
 [Sharing the same compulsory omission across source sets](SharedTips.md). One insertion tests repeated savings against actual crossing triangles. At Ramsey order, low payments require concentration of contacts or polynomially many other tips for almost every recipient point. The multiscale test charges logarithmically many per typical request. See [checks](shared_tips.py).
 
