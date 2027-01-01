@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Balanced group charges and a return through shared edges](PairedTips.md).** The expected physical cost has a deterministic partition test. When every partition at every seed loses, choosing opposite contacts on shared supported edges can still lower cap and increase order. See [checks](paired_tips.py).
+**Start with [Recovering order with sparse activation of shared contacts](SparseActivations.md).** Random requests permit many users per supported edge. On one opening all partitions using full Ramsey templates lose, while a sparse template increases order and lowers cap. See [checks](sparse_activations.py).
+
+[Balanced group charges and a return through shared edges](PairedTips.md). The expected physical cost has a deterministic partition test. When every partition at every seed loses, choosing opposite contacts on shared supported edges can still lower cap and increase order. See [checks](paired_tips.py).
 
 [Paying dispersed terminal covers with grouped packet returns](PacketBlocks.md). Every nonempty packet seed can lose at its own exact jump even with optimal stable-family deletion. Grouped returns on the same graph increase order and lower cap. See [checks](packet_blocks.py).
 
