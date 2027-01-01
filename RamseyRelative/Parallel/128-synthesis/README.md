@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning through an exterior of multiplicity two](TwoRecordExterior.md).** A fresh record family extends the retained layers. One affordable deletion limits every exterior point to two records. Trees give the exact one-point gain, and common short exchanges fail across many exterior witnesses at first failure. See [checks](two_record_exterior.py).
+**Start with [Changing the exterior selection by a matching exchange](ExteriorExchange.md).** Dual matching rank prices simultaneous omissions. First failure routes fresh selections through occupied slots and bounds whole regions by smaller-cap comparison. A funded example requires unboundedly many fresh points even with every record option available. See [checks](exterior_exchange.py).
+
+[Returning through an exterior of multiplicity two](TwoRecordExterior.md). A fresh record family extends the retained layers. One affordable deletion limits every exterior point to two records. Trees give the exact one-point gain, and common short exchanges fail across many exterior witnesses at first failure. See [checks](two_record_exterior.py).
 
 [One bank of tips for many disjoint selections](SharedTipBank.md). Sharing tips gives more than any fixed power of log C disjoint near-maxima. Three-layer triangles have private external alternatives. Independent choices extend every safe mixture of retained layer points. See [checks](shared_tip_bank.py).
 
