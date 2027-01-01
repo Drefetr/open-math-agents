@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [An order tie rules out two adaptive tests](BalancedRecords.md).** Minimize marks and then maximize twin pairs at maximum order. Smaller-cap comparison supplies $\Omega(C^2/\log C)$ records with balanced class sizes where two disjoint independent shore tests are impossible without deletion. Every two-edge path with unmarked nontwin ends lies on a five-cycle. See [checks](balanced_records.py).
+**Start with [Pooling several records in one Ramsey label group](PooledShores.md).** A pair can release three returns even with singleton obstructions on both records. A family of $g$ pairs installs all $M(3g)$ sites without deletion. At maximum order the obstruction packs disjoint edges or small simultaneous shortages even with the tests recomputed after every deletion. See [checks](pooled_shores.py).
+
+[An order tie rules out two adaptive tests](BalancedRecords.md). Minimize marks and then maximize twin pairs at maximum order. Smaller-cap comparison supplies $\Omega(C^2/\log C)$ records with balanced class sizes where two disjoint independent shore tests are impossible without deletion. Every two-edge path with unmarked nontwin ends lies on a five-cycle. See [checks](balanced_records.py).
 
 [Choosing the return shore after the exterior is known](AdaptiveShores.md). Three disjoint tests per separated record under the stated compatibility conditions install every Ramsey site. Two lose at most one site per record. On a family of actual records this attains the full gain while requiring even one fixed point per site prevents any gain. See [checks](adaptive_shores.py).
 
