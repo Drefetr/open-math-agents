@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Eliminating pairs by adding exterior contacts](PairElimination.md).** A common exterior graph returns one choice per pair even along unbounded implication paths. Random pairings of credited labels can fund a deeper reduction when every separated grouping loses at the same opening. See [checks](pair_elimination.py).
+**Start with [Returning labels through incomplete exterior contacts](IncompleteContacts.md).** A matching prices omissions on each selection. Incomplete rectangles can keep the full template depth even when one complete pair costs too much. A random greedy proof also handles edges inside the row union. See [checks](incomplete_contacts.py).
+
+[Eliminating pairs by adding exterior contacts](PairElimination.md). A common exterior graph returns one choice per pair even along unbounded implication paths. Random pairings of credited labels can fund a deeper reduction when every separated grouping loses at the same opening. See [checks](pair_elimination.py).
 
 [Repeated owners and the cost of testing each pair](RepeatedOwners.md). Repeated lists can encode an insoluble colour assignment even on bipartite ownership graphs. An exact rank test bypasses it at fixed depth, but a deeper deletion dominates the distinct-tail construction for large ticket counts. See [checks](repeated_owners.py).
 
