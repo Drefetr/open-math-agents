@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [allocating overlapping bags](BagAllocation.md).** Supermodular local gains split the actual cap by matroid union. Below the Ramsey deletion price every cover must retain an exchange obstruction giving an odd path in every projection of the same pair of local maxima. See [checks](bag_allocation.py).
+**Start with [alternating cycles from two critical conflicts](CriticalCycles.md).** Closest critical witnesses force two matchings in every mixed projection. The tip-class partition also supplies many requests with alternating paths through two actual original maxima, allowing multiple supporting tips. See [checks](critical_cycles.py).
+
+[Allocating overlapping bags](BagAllocation.md). Supermodular local gains split the actual cap by matroid union. Below the Ramsey deletion price every cover must retain an exchange obstruction giving an odd path in every projection of the same pair of local maxima. See [checks](bag_allocation.py).
 
 [The common installation barrier](CommonSites.md). Every exterior permits all but one site, but globally only one site can be kept, even allowing surplus deletions. This holds arbitrarily close to Ramsey order in relative terms and at any prescribed connectivity. An exact smaller-cap cut still excludes the controls. See [checks](common_sites.py).
 
