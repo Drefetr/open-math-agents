@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Splitting a whole packet on the actual exterior selections](PacketTraces.md).** Fractional blocker assignments let one installation test exponentially many reference selections. At sublinear deficit the required separation can grow by a diverging factor. See [checks](packet_traces.py).
+**Start with [The capacity of disjoint rows at one label](RowCapacity.md).** The fractional chromatic number of a fixed row disjointness graph gives the asymptotic site multiplier. Actual openings realize arbitrary triangle-free controlling graphs even when no three rows can be disjoint. See [checks](row_capacity.py).
+
+[Splitting a whole packet on the actual exterior selections](PacketTraces.md). Fractional blocker assignments let one installation test exponentially many reference selections. At sublinear deficit the required separation can grow by a diverging factor. See [checks](packet_traces.py).
 
 [Returning a packet at greater depth or packing disjoint blockers](DeepPacket.md). A larger cap drop can pay for whole classes at once. Otherwise almost all labels own disjoint physical blockers. A fixed opening exhibits a sharp superlinear deletion scale for triangle-free request templates. See [checks](deep_packet.py).
 
