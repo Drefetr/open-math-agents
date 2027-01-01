@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous returns and local omission prices](LocalPriceTransfer.md).** A mixed payment bound into one prescribed maximum gives an exact local inequality after a common exclusion. All forced tips match into one helper loss. Separated tight requests switch simultaneously. High-degree helper tips can require extra charges. See [checks](local_price_transfer.py).
+**Start with [Exact completion after retaining a common seed](SeededHelpers.md).** A bounded sequence of actual insertions removes the designated high-tip charges. The same helper pays mixed requests after reoptimization. A common completion loses at most the seed contact budget across a separated list. See [checks](seeded_helpers.py).
+
+[Simultaneous returns and local omission prices](LocalPriceTransfer.md). A mixed payment bound into one prescribed maximum gives an exact local inequality after a common exclusion. All forced tips match into one helper loss. Separated tight requests switch simultaneously. High-degree helper tips can require extra charges. See [checks](local_price_transfer.py).
 
 [Forcing the other tips out of a shared omission](SharedOmissionChains.md). Arbitrary added blockers can force the extra tips out. A nested sequence of recipient sets allows fresh tests on surviving tips. Within one test, each further blocker preserves all earlier requests. Both depth and request size can grow at the stated density scale. See [checks](shared_omission_chains.py).
 
