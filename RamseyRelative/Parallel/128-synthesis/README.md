@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recalling labels without restoring lost triangle supports](SplitRecall.md).** Intrinsic drops pay when copies split between two independent rows. The supported link endpoints must become bipartite after a small deletion leaving no supported edge inside the deleted set, or have enough extra deficit to pay the residual cover. See [checks](split_recall.py).
+**Start with [Protecting a matching of lost supports across all recalled labels](MatchingRecall.md).** A shared binary matrix handles surviving links with unrestricted odd cycles. A single opening gives order gain and a one-rank reduction where direct deletion and full copies fail at that target. See [checks](matching_recall.py).
+
+[Recalling labels without restoring lost triangle supports](SplitRecall.md). Intrinsic drops pay when copies split between two independent rows. The supported link endpoints must become bipartite after a small deletion leaving no supported edge inside the deleted set, or have enough extra deficit to pay the residual cover. See [checks](split_recall.py).
 
 [Distributed anchors when direct deletion fails](DistributedAnchors.md). A single opening needs growing multiplicities and growing numbers of different anchor patterns. Distributed copies earn a strict order gain where direct deletion, ordinary copying and one repeated pattern all fail. See [checks](distributed_anchors.py).
 
