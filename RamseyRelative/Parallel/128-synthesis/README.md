@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [neighbourhood diversity at Ramsey order](RowDiversity.md).** After saturation even arbitrary conditional copying needs at least $n C^{1-o(1)}$ contact changes to reach Ramsey order. The main estimate uses the internal mixed conflict proof. See [checks](row_diversity.py).
+**Start with [completion into a prescribed maximum](PrescribedCompletion.md).** One simultaneous exchange gives a large one-sided payment or forces almost every outsider to fail a link test across many disjoint near-maxima, even with individual witness choices. See [checks](prescribed_completion.py).
+
+[Neighbourhood diversity at Ramsey order](RowDiversity.md). After saturation even arbitrary conditional copying needs at least $n C^{1-o(1)}$ contact changes to reach Ramsey order. The main estimate uses the internal mixed conflict proof. See [checks](row_diversity.py).
 
 [The order ceiling for marginal copies](PaymentCeiling.md). Smaller-cap comparison bounds all funded fibres together. Small parts of any maximum force near-total payment against a common near-maximum. For evenly weighted references every global optimizer clears almost the entire graph and cannot recover the order. See [checks](payment_ceiling.py).
 
