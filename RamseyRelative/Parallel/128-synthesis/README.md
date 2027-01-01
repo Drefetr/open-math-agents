@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Unlimited omissions paid by actual traces](TraceOmissions.md).** Colouring the first steps removes the omission size bound. At maximum order a shortage of paths forces exponentially many distinct blocker families even after testing a shared exterior list. The same opening realizes arbitrary uniform hypergraph colouring. See [checks](trace_omissions.py).
+**Start with [A matching paid inside one original maximum](MatchedMaxima.md).** A Ramsey template on existing groups and one new vertex force simultaneous matched blockers. For two disjoint links the same witness works for every maximum matching of the projection. See [checks](matched_maxima.py).
+
+[Unlimited omissions paid by actual traces](TraceOmissions.md). Colouring the first steps removes the omission size bound. At maximum order a shortage of paths forces exponentially many distinct blocker families even after testing a shared exterior list. The same opening realizes arbitrary uniform hypergraph colouring. See [checks](trace_omissions.py).
 
 [Distinct first steps inside one maximum](FirstStepRows.md). Simultaneous omission rows force paths through distinct first steps, last steps and blockers in one maximum, or gain one vertex under the covering criterion. Charging low-degree right endpoints reaches the cube-root scale for two paths with comparable classes and disjoint links. See [checks](first_step_rows.py).
 
