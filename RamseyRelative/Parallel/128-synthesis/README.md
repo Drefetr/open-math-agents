@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sharing Ramsey anchors across recalled labels](PacketAnchors.md).** One additional transversal vertex cannot suffice at the singleton packet price with q at least two. At larger drops one template earns the Ramsey recovery term alongside the packet copies. See [checks](packet_anchors.py).
+**Start with [How many labels can share a Ramsey template?](AnchorBarrier.md)** On connected examples approaching Ramsey order, full sharing fails over all exterior deletions. Rotating smaller groups succeeds at a square-root scale. A cheaper direct reduction excludes these examples at first failure. See [checks](anchor_barrier.py).
+
+[Sharing Ramsey anchors across recalled labels](PacketAnchors.md). One additional transversal vertex cannot suffice at the singleton packet price with q at least two. At larger drops one template earns the Ramsey recovery term alongside the packet copies. See [checks](packet_anchors.py).
 
 [An exact order formula on minimum cuts](MinimumRecall.md). Edge minimality rules out a whole first transversal with singleton traces. Minimum cut size alone permits both strict gain and strict loss for rebuilding the first labels, even on connected marked graphs approaching Ramsey order. See [checks](minimum_recall.py).
 
