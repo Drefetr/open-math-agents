@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Splitting overlapping rows at a rank cost](RowRank.md).** One contact assignment controls every endpoint choice. An exact formula prices shared groups, and a random cycle gives a smaller-cap test even with incompatible groups. See [checks](row_rank.py).
+**Start with [One Ramsey anchor pays for an entire separated set](AnchorFibres.md).** The construction settles the positive-slack case of RowRank section 4 and prices balanced partitions without exterior edge charges. At zero slack an exact formula forces singleton witnesses surviving common deletions. See [checks](anchor_fibres.py).
+
+[Splitting overlapping rows at a rank cost](RowRank.md). One contact assignment controls every endpoint choice. An exact formula prices shared groups, and a random cycle gives a smaller-cap test even with incompatible groups. See [checks](row_rank.py).
 
 [Paying with different layer points on different selections](AdaptiveLayer.md). The exact gain adds a site vertex cover to an independent set on activated slots. One fixed output lowers rank at unchanged order on a family where every prescribed return costs too much. See [checks](adaptive_layer.py).
 
