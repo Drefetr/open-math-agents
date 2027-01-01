@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [sharing failed completion clauses](SharedCompletion.md).** Pay each shared exception once and coordinate its users before sampling across classes. A family with an actual prescribed maximum separates this from individual feasibility. See [checks](shared_completion.py).
+**Start with [conditional deficits and a shared cut](DeficitRoutes.md).** A simultaneous shortage of short paths gives an order gain without clearing the seed neighbourhood. Conditional payments and ordinary requests compete for the same internal vertices. See [checks](deficit_routes.py).
+
+[Sharing failed completion clauses](SharedCompletion.md). Pay each shared exception once and coordinate its users before sampling across classes. A family with an actual prescribed maximum separates this from individual feasibility. See [checks](shared_completion.py).
 
 [Completion into a prescribed maximum](PrescribedCompletion.md). One simultaneous exchange gives a large one-sided payment or forces almost every outsider to fail a link test across many disjoint near-maxima, even with individual witness choices. See [checks](prescribed_completion.py).
 
