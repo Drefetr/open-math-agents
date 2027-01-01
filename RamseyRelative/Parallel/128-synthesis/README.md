@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Few compatible pairs after a common deletion](FewPairs.md).** For disjoint groups a linear budget leaves only a vanishing fraction of compatible pairs even with different choices at every pair. Separated pivots force disjoint projected contacts and rigidity of unique paths. See [checks](few_pairs.py).
+**Start with [When shared contacts prevent pair recovery](OverlapPaths.md).** Only overlaps closing short paths cost pair sites. A quadratic supply of compatible pairs at linear slack forces quadratic overlap. A shared pool gives a sharp linear ceiling even for marked sites. See [checks](overlap_paths.py).
+
+[Few compatible pairs after a common deletion](FewPairs.md). For disjoint groups a linear budget leaves only a vanishing fraction of compatible pairs even with different choices at every pair. Separated pivots force disjoint projected contacts and rigidity of unique paths. See [checks](few_pairs.py).
 
 [Sharing the deficit across incompatible contact groups](SeparateTemplates.md). Separate Ramsey graphs share one simultaneous payment after a common deletion. Long lists force dense conflicts, and arbitrary graphs occur even with exact miss costs. See [checks](separate_templates.py).
 
