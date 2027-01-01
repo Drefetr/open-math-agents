@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Full recovery across groups of common tips](JointParts.md).** One triangle-free graph on old labels and new sites recovers the entire private capacity under a cross-group contact bound. A growing family separates it from two separate templates even after domain and tip deletions. See [checks](joint_parts.py).
+**Start with [Recovering sites from sampled rows](SampledRows.md).** Choose shared labels after sampling. A single fractional packing prices old edges and common tips using at most four draw positions for the incidence estimates. See [checks](sampled_rows.py).
+
+[Full recovery across groups of common tips](JointParts.md). One triangle-free graph on old labels and new sites recovers the entire private capacity under a cross-group contact bound. A growing family separates it from two separate templates even after domain and tip deletions. See [checks](joint_parts.py).
 
 [Wiring the common part of the rows](SharedRamsey.md). A Ramsey graph on the overlap releases private rows for a second template. Every placement has a physical tip price. The gain over templates on a fixed contact domain can be an unbounded factor even allowing domain deletions. See [checks](shared_ramsey.py).
 
