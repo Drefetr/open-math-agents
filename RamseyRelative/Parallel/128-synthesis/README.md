@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Putting a Ramsey graph on existing heavy neighbours](HeavyWiring.md).** A placement argument protects selected old paths and charges the remaining tips once each. The resulting order comparison bounds regions even when the original heavy rank is large. See [checks](heavy_wiring.py).
+**Start with [Charging the owners that heavy vertices can actually block](MatchedWiring.md).** A matching in one selection replaces the independence price. A cut works with arbitrarily large lists and forces simultaneous common-neighbour patterns even after deletions. See [checks](matched_wiring.py).
+
+[Putting a Ramsey graph on existing heavy neighbours](HeavyWiring.md). A placement argument protects selected old paths and charges the remaining tips once each. The resulting order comparison bounds regions even when the original heavy rank is large. See [checks](heavy_wiring.py).
 
 [A quadratic alternative for marked links at full order](LightLinks.md). Independent packets give a quadratic contact requirement even at marked vertices. A single selection must accommodate adjacent owners and smaller-cap comparison bounds the region depending on any small heavy set. See [checks](light_links.py).
 
