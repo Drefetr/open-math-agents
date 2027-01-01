@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Common deletion and concentration of all surviving returns](CommonConcentration.md).** Under a small net payment, one Ramsey installation pays to remove all cheap users on many disjoint reference sets. Every failed split then contains a large safe set reusing three disjoint blockers per user on each tested reference. Sections 5 and 6 give a common seed and a peeling test for order gain. See [checks](common_concentration.py).
+**Start with [Simultaneous exchanges into one prescribed maximum](RecipientSwaps.md).** A one-sided payment bound forces linearly many adjacent swaps in every combination. For an exact source, at most two disjoint large recipients outside it can resist a linear payment. Section 4 repairs the scope of the previous common deletion. See [checks](recipient_swaps.py).
+
+[Common deletion and concentration of all surviving returns](CommonConcentration.md). The global small-payment branch is excluded by [PaymentCeiling](PaymentCeiling.md). Under the corrected one-sided hypotheses, one Ramsey installation pays to remove all cheap users on many disjoint reference sets. Every failed split then contains a large safe set reusing three disjoint blockers per user on each tested reference. Sections 5 and 6 give a common seed and a peeling test for order gain. See [checks](common_concentration.py).
 
 [Changing the exterior by a matching with two copies per return](ExchangeMatching.md). A matching formula decodes arbitrary safe returns against a reserve. Long exchanges can buy order even when all direct returns fail. At maximum order one common matching must route disabled contacts to a prescribed exact switch across every sublist. See [checks](exchange_matching.py).
 

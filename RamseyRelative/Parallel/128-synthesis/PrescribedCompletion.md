@@ -22,7 +22,9 @@ $$
  p(Y)=\min\{|D|:D\subseteq R,\ (R-D)\cup Y\text{ safe}\},
  \qquad H_T=\max_{Y\subseteq T}(p(Y)-|Y|-d).
 $$
-The maximum is nonnegative by taking $Y=T$. This is the disjoint
+Taking $Y=T$ gives $H_T\ge-d$, since $p(T)\ge |T|$ by the cap.
+Equality can occur on a single triangle with $|T|=1$ and $|R|=2$.
+The estimates below use $H_T+d\ge0$. This is the disjoint
 payment with inserting set $T$ and reference $R$.
 For each $Y$ this payment is at most the corresponding score in
 [SeedPayment](SeedPayment.md#1-maximize-above-the-given-insertion).

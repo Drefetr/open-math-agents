@@ -1,5 +1,11 @@
 # Common deletion and concentration of all surviving returns
 
+**Scope correction.** The global small-payment branch in §4 is
+excluded asymptotically by [PaymentCeiling §2](PaymentCeiling.md).
+For a nonvacuous use, [RecipientSwaps §4](RecipientSwaps.md)
+proves the common deletion independently and gives the one-sided
+hypotheses sufficient for §§5–6. The finite tests stand.
+
 In [ExchangeMatching](ExchangeMatching.md) an obstruction could
 use a different projected matching for each exterior selection.
 Here one deletion works before the selection, the projections,
