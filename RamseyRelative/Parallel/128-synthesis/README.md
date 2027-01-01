@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Diameter after an edge erasure](ExchangeDiameter.md).** Diameter is at most five after any edge deletion. Above three the full graph of single bare replacements is bipartite, and at five it is a star. A failed distance test funds a gluing after a same-order exchange. See [checks](exchange_diameter.py).
+**Start with [Joining two links to buy one unit of cap](ReturnJoins.md).** Two contact constructions fund smaller-cap reductions and force a Ramsey-priced packing of internally disjoint paths of lengths two through four. They exclude erasure diameter five for three-colourable neighbourhoods. See [checks](return_joins.py).
+
+[Diameter after an edge erasure](ExchangeDiameter.md). Diameter is at most five after any edge deletion. Above three the full graph of single bare replacements is bipartite, and at five it is a star. A failed distance test funds a gluing after a same-order exchange. See [checks](exchange_diameter.py).
 
 [The price of destroying erasure witnesses](BareExchange.md). The bare-edge tie prices simultaneous template changes. A single new bare contact can destroy witnesses only on a star forest. At a pivot one common exception set gives distinct original maxima avoiding prescribed vertices. See [checks](bare_exchange.py).
 
