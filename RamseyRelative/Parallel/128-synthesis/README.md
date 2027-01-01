@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Distributed tests for dense contacts between pivot neighbourhoods](DirectedRows.md).** Even when every pair of neighbourhoods conflicts, separate bundles permit an order gain unless actual maxima supply simultaneous swaps and exponentially many different blocker traces. See [checks](directed_rows.py).
+**Start with [When all contact tests pass together](ExteriorGuards.md).** A diameter-three family defeats arbitrary replacements confined to pivot contacts. An exterior veto gains a point and forces matching witnesses in one prescribed maximum at full order. See [checks](exterior_guards.py).
+
+[Distributed tests for dense contacts between pivot neighbourhoods](DirectedRows.md). Even when every pair of neighbourhoods conflicts, separate bundles permit an order gain unless actual maxima supply simultaneous swaps and exponentially many different blocker traces. See [checks](directed_rows.py).
 
 [Forcing simultaneous swaps at distance three](ExchangeCubes.md). A failed insertion forces one maximum supporting all subsets of prescribed swaps, with a uniform exception bound after common vetoes. Separate swaps can pass while a joint row gains order. See [checks](exchange_cubes.py).
 
