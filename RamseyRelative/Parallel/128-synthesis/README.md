@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Grouping correction centres at several scales](GroupedCentres.md).** Repeated labels give a larger rank saving unless one live selection supports many triangles between labels. A common packing saturates almost every ticket using private pairs or three double pairs. See [checks](grouped_centres.py).
+**Start with [Repeated extension of label cliques on one selection](CliqueExtensions.md).** Removing tickets with few contacts and cliques with few extensions gives a smaller-cap test. Almost all actual centres must survive at linear opening cost. Uses a preprint independence bound. See [checks](clique_extensions.py).
+
+[Grouping correction centres at several scales](GroupedCentres.md). Repeated labels give a larger rank saving unless one live selection supports many triangles between labels. A common packing saturates almost every ticket using private pairs or three double pairs. See [checks](grouped_centres.py).
 
 [Saving tickets on the same exterior selection](CentreSavings.md). Matching bundles need only private pairs for half the depth. Almost every matching ticket must have many disjoint private supporting triangles at Ramsey order. See [checks](centre_savings.py).
 
