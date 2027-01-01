@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Scheduling omissions on exact maxima](OmissionSchedule.md).** Two maxima per round answer changing fractional omission requests with cumulative error at most one. An optimal largest marginal above $2C/(3C+1)$ gives an explicit order gain or mark reduction. The obstruction to one half carries a weighted triangle packing and restrictions on actual links. See [checks](omission_schedule.py).
+**Start with [Boundary exchanges for a concentrated law on maxima](BoundaryWeights.md).** Ramsey deletion prices control all weight levels. Two witnesses at nonadjacent points give one safe row and a simultaneous two-site mark test. The denominator correction in the marginal bound improves from one to $(3+\sqrt5)/2-o(1)$. See [checks](boundary_weights.py).
+
+[Scheduling omissions on exact maxima](OmissionSchedule.md). Two maxima per round answer changing fractional omission requests with cumulative error at most one. An optimal largest marginal above $2C/(3C+1)$ gives an explicit order gain or mark reduction. The obstruction to one half carries a weighted triangle packing and restrictions on actual links. See [checks](omission_schedule.py).
 
 [Two returns with a common omission budget](PairedReturns.md). Under the middle-third gap, maximizing a reward for overlap fixes both returns up to a bounded reallocation per omission and a possible global swap. Every projection expands after charging deleted tips. At maximum order the comparison can range over the entire graph. See [checks](paired_returns.py).
 
