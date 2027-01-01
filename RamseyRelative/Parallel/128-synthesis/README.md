@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Conditional exchange paid by simultaneous copies](ConditionalPlateau.md).** The exchange test now applies through prescribed labels. At the singleton price an exterior deletion of size k can remove at most k labels from all intrinsic maxima. The general version also packs competing blockers without assuming private pools. See [checks](conditional_plateau.py).
+**Start with [Conditional copies with different vetoes](StaircaseReturns.md).** Two modified rows turn a deletion tie into an order gain on an infinite family where full copies fail for every deletion. The general installation permits several simultaneous enlargements. See [checks](staircase_returns.py).
+
+[Conditional exchange paid by simultaneous copies](ConditionalPlateau.md). The exchange test now applies through prescribed labels. At the singleton price an exterior deletion of size k can remove at most k labels from all intrinsic maxima. The general version also packs competing blockers without assuming private pools. See [checks](conditional_plateau.py).
 
 [Simultaneous exchange after undoing a veto](ExchangePlateau.md). One adaptive gain per test suffices for a paid deletion. In an actual first failure, one common preliminary deletion forces near-maxima that stay optimal after the veto is released and any small batch of regions is restored. See [checks](exchange_plateau.py).
 
