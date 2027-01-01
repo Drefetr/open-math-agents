@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A fixed independent family through every smaller-cap comparison](FixedOwners.md).** Without payment after both deficits, a family chosen before deletion forces linked triangle blockers with disjoint exterior reservations. See [checks](fixed_owners.py).
+**Start with [Orient some disagreements and pay the others together](HybridCompletion.md).** The unrestricted nonpayment case in the following notes is already excluded asymptotically by [PaymentCeiling §2](PaymentCeiling.md). For a prescribed pair the new test combines one orientation with adaptive shared payments. See [checks](hybrid_completion.py).
+
+[A fixed independent family through every smaller-cap comparison](FixedOwners.md). Without payment after both deficits, a family chosen before deletion forces linked triangle blockers with disjoint exterior reservations. See [checks](fixed_owners.py).
 
 [Protecting a joint insertion price at several sampling rates](JointProtection.md). After both deficits a large payment survives or almost every exterior tip supports a growing matching of nominated edges. A dense supply of bare contacts gives a linear score. See [checks](joint_protection.py).
 
