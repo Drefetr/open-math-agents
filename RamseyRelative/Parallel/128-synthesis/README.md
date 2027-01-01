@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Combining reoptimized returns by moving the common part first](RestoredSwitches.md).** Pair and triple tests suffice for an arbitrary product of disjoint changes. A common matching pays for shared restorations. The controls separate this from switches within any fixed completion. See [checks](restored_switches.py).
+**Start with [Paying for simultaneous splits while keeping common neighbours](PacketConversion.md).** The packet deficits can fund sites without joining the pivots. A shared deletion and simultaneous returns give a linear net order gain on two controls with identical payment profiles. Section 2 gives the outstanding cut condition at maximum order. See [checks](packet_conversion.py).
+
+[Combining reoptimized returns by moving the common part first](RestoredSwitches.md). Pair and triple tests suffice for an arbitrary product of disjoint changes. A common matching pays for shared restorations. The controls separate this from switches within any fixed completion. See [checks](restored_switches.py).
 
 [Exact completion after retaining a common seed](SeededHelpers.md). A bounded sequence of actual insertions removes the designated high-tip charges. The same helper pays mixed requests after reoptimization. A common completion loses at most the seed contact budget across a separated list. See [checks](seeded_helpers.py).
 
