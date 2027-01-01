@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two choices per ticket, paid by joint detection](JointChoices.md).** A shared target can be protected by a site edge between the choices that miss it. Collective reference pairs remove a pseudoforest of conflicts. The construction can pay even when no ticket has an independent row covering all its pairs. See [checks](joint_choices.py).
+**Start with [Repeated owners and the cost of testing each pair](RepeatedOwners.md).** Repeated lists can encode an insoluble colour assignment even on bipartite ownership graphs. An exact rank test bypasses it at fixed depth, but a deeper deletion dominates the distinct-tail construction for large ticket counts. See [checks](repeated_owners.py).
+
+[Two choices per ticket, paid by joint detection](JointChoices.md). A shared target can be protected by a site edge between the choices that miss it. Collective reference pairs remove a pseudoforest of conflicts. The construction can pay even when no ticket has an independent row covering all its pairs. See [checks](joint_choices.py).
 
 [Returning copies of the actual correction centres](CentreReturns.md). Supported contacts and bare neighbours give new rows. A two-copy construction beats every disjoint triangle-free addition on the same exterior at the prescribed jump. See [checks](centre_returns.py).
 
