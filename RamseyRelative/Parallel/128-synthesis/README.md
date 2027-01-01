@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One-sided payment forces a product of exchanges](ExchangeProduct.md).** This resolves both exceptions in TriggerMerges. A sublinear source deficit and one-sided payment suffice for independently switchable components covering all but a sublinear number of positions. The proof charges restarts to the original recipient and tests repeated free names in one completion with their triangle tips retained. See [checks](exchange_product.py).
+**Start with [Sharing the same compulsory omission across source sets](SharedTips.md).** One insertion tests repeated savings against actual crossing triangles. At Ramsey order, low payments require concentration of contacts or polynomially many other tips for almost every recipient point. The multiscale test charges logarithmically many per typical request. See [checks](shared_tips.py).
+
+[One-sided payment forces a product of exchanges](ExchangeProduct.md). This resolves both exceptions in TriggerMerges. A sublinear source deficit and one-sided payment suffice for independently switchable components covering all but a sublinear number of positions. The proof charges restarts to the original recipient and tests repeated free names in one completion with their triangle tips retained. See [checks](exchange_product.py).
 
 [Automatic grouping of exchange triggers](TriggerMerges.md). Merging shared triggers gives an almost full assignment under a one-sided payment bound unless many free centres support three large stars each. Failure to separate the choices then requires disjoint pairs of triangles joined through the merge trees. See [checks](trigger_merges.py).
 
