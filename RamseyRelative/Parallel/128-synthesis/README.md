@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Copying after a common support deletion](SupportExpansion.md).** The pooled return cannot beat direct frozen hits. Losing actual supports can give linear gain with no cap drop even when all frozen reweightings fail. One selection must resist every subset exchange at maximum order. See [checks](support_expansion.py).
+**Start with [One sequence of contact groups for all request sizes](ContactGroups.md).** Copies and missed contact groups share a Ramsey budget. All prefixes force tight witnesses, with a summable bound on the exceptional contacts and a common deletion price for independent centres. See [checks](contact_groups.py).
+
+[Copying after a common support deletion](SupportExpansion.md). The pooled return cannot beat direct frozen hits. Losing actual supports can give linear gain with no cap drop even when all frozen reweightings fail. One selection must resist every subset exchange at maximum order. See [checks](support_expansion.py).
 
 [Pooling returns from disjoint banks](PooledBanks.md). One common deletion can free points from different banks for a single return. The two-bank control gains unbounded order. At Ramsey order a vanishing fraction of freed points suffices, and resistance requires whole disjoint second blockers in one selection. See [checks](pooled_banks.py).
 
