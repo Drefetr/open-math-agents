@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [completion into a prescribed maximum](PrescribedCompletion.md).** One simultaneous exchange gives a large one-sided payment or forces almost every outsider to fail a link test across many disjoint near-maxima, even with individual witness choices. See [checks](prescribed_completion.py).
+**Start with [sharing failed completion clauses](SharedCompletion.md).** Pay each shared exception once and coordinate its users before sampling across classes. A family with an actual prescribed maximum separates this from individual feasibility. See [checks](shared_completion.py).
+
+[Completion into a prescribed maximum](PrescribedCompletion.md). One simultaneous exchange gives a large one-sided payment or forces almost every outsider to fail a link test across many disjoint near-maxima, even with individual witness choices. See [checks](prescribed_completion.py).
 
 [Neighbourhood diversity at Ramsey order](RowDiversity.md). After saturation even arbitrary conditional copying needs at least $n C^{1-o(1)}$ contact changes to reach Ramsey order. The main estimate uses the internal mixed conflict proof. See [checks](row_diversity.py).
 
