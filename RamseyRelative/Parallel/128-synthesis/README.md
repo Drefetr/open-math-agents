@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Many rows from the same pair of neighbourhoods](RandomIntersections.md).** Conditional sampling forces witnesses for every allowed exterior test on almost every orientation. For matching crossings, each middle vertex needs many disjoint routes through the exterior. A common guard gains order even when every balanced row fails alone. See [checks](random_intersections.py).
+**Start with [One contact table for a whole Ramsey template](ContactTables.md).** A sampling inequality handles arbitrary crossing components after a common cover. An exact realization theorem separates template recovery from disjoint thresholds and direct deletion on the same contact set by an unbounded factor. See [checks](contact_tables.py).
+
+[Many rows from the same pair of neighbourhoods](RandomIntersections.md). Conditional sampling forces witnesses for every allowed exterior test on almost every orientation. For matching crossings, each middle vertex needs many disjoint routes through the exterior. A common guard gains order even when every balanced row fails alone. See [checks](random_intersections.py).
 
 [When all contact tests pass together](ExteriorGuards.md). A diameter-three family defeats arbitrary replacements confined to pivot contacts. An exterior veto gains a point and forces matching witnesses in one prescribed maximum at full order. See [checks](exterior_guards.py).
 
