@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Joining two links to buy one unit of cap](ReturnJoins.md).** Two contact constructions fund smaller-cap reductions and force a Ramsey-priced packing of internally disjoint paths of lengths two through four. They exclude erasure diameter five for three-colourable neighbourhoods. See [checks](return_joins.py).
+**Start with [Joining the blockers that actually coexist](TraceJoins.md).** Supported maximum traces give the exact deletion price for a separated link join. Different components can use opposite directions even when both uniform directions fail. Arbitrary coexistence relations occur below extremal order. See [checks](trace_joins.py).
+
+[Joining two links to buy one unit of cap](ReturnJoins.md). Two contact constructions fund smaller-cap reductions and force a Ramsey-priced packing of internally disjoint paths of lengths two through four. They exclude erasure diameter five for three-colourable neighbourhoods. See [checks](return_joins.py).
 
 [Diameter after an edge erasure](ExchangeDiameter.md). Diameter is at most five after any edge deletion. Above three the full graph of single bare replacements is bipartite, and at five it is a star. A failed distance test funds a gluing after a same-order exchange. See [checks](exchange_diameter.py).
 
