@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for a shared deletion with a Ramsey star](StarPayment.md).** Double requests and install a Ramsey template at the same time. This pays for the entire narrow shared region regardless of the private links. See [checks](star_payment.py).
+**Start with [Keeping shared contacts in the Ramsey payment](OverlapPayment.md).** Compute the exact matching loss on one selection and pack witnessed cliques with a two-shore template. See [checks](overlap_payment.py).
+
+[Paying for a shared deletion with a Ramsey star](StarPayment.md). Double requests and install a Ramsey template at the same time. This pays for the entire narrow shared region regardless of the private links. See [checks](star_payment.py).
 
 [Reserving one colour for unrestricted contacts](ReservedContacts.md). Keep a common reserve for the last independent class and use isolated contacts elsewhere. Failure forces high degrees into disjoint private rows. See [checks](reserved_contacts.py).
 
