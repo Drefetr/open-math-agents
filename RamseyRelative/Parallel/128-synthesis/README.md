@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Buying rank by joining many return choices at once](CubeJoins.md).** One installation prices every projected matching in the same exterior selection. Failure packs short paths using the remaining Ramsey budget. A switch family pays a linear cap drop despite expensive full-link separation. See [checks](cube_joins.py).
+**Start with [Clearing the middle of a return join](ExpandedJoins.md).** Erasing a whole crossing preserves two large matching requirements even for newly safe selections. An expanded join buys a full rank drop per pair where all old gate-only masks fail. See [checks](expanded_joins.py).
+
+[Buying rank by joining many return choices at once](CubeJoins.md). One installation prices every projected matching in the same exterior selection. Failure packs short paths using the remaining Ramsey budget. A switch family pays a linear cap drop despite expensive full-link separation. See [checks](cube_joins.py).
 
 [Simultaneous choices on disjoint physical conflicts](ConflictCube.md). A failed recovery forces every word of a common family of exact clique choices at one shallow deficit. In a link this gives distance-two switches or induced diamonds with simultaneous tip retention. See [checks](conflict_cube.py).
 
