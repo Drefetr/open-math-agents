@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for a template with selection-dependent returns](PaidTemplates.md).** One payment handles mixed selections while the return count adapts to the surviving sites. Diamond payments and deletion-resistant selectors separate this from disjoint recovery below first-failure order. See [checks](paid_templates.py).
+**Start with [Compressing only some anchor groups](AnchorCompression.md).** Partial replacement compares all depths at their own Ramsey prices. A support-sensitive transversal gives the exact last-copy cost and separates groups of the same width. See [checks](anchor_compression.py).
+
+[Paying for a template with selection-dependent returns](PaidTemplates.md). One payment handles mixed selections while the return count adapts to the surviving sites. Diamond payments and deletion-resistant selectors separate this from disjoint recovery below first-failure order. See [checks](paid_templates.py).
 
 [A single deletion for all mixed selections](UniformReturns.md). Uniform sampling turns failure of the fresh-option test into a smaller-cap graph. Charging each pivot–edge incidence once then forces repeated fully disjoint records with no tip reuse. See [checks](uniform_returns.py).
 
