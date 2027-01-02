@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey placement at the selected hub](HubPlacement.md).** In the TopComponents graph, template placement needs only to tie the order. Whole link components from several sources can share one row. See [checks](hub_placement.py).
+**Start with [Clearing shared contacts with one simultaneous return](SharedTrimming.md).** A common deletion from the rows costs only its selected points. Every maximal assignment of contacts forces shared blockers across a template cut in one near-maximum. See [checks](shared_trimming.py).
+
+[Ramsey placement at the selected hub](HubPlacement.md). In the TopComponents graph, template placement needs only to tie the order. Whole link components from several sources can share one row. See [checks](hub_placement.py).
 
 [Sharing omitted contacts across simultaneous returns](PricedAvoidance.md). Designate a different contact for each site. Each link edge among them costs at most one extra incidence in total. See [checks](priced_avoidance.py).
 
