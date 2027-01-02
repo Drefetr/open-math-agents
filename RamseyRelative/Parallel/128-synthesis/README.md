@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Generating compatible restorations inside a link](LinkRestoration.md).** Interference is triangle-free at every pivot. The weighted test includes replacements from the same link, shared exterior tips and joint returns. See [checks](link_restoration.py).
+**Start with [Returning a marked neighbour through successive implications](ForcedLinkReturns.md).** A fully marked pivot admits a test using forced replacements at arbitrary depth. One family drops exactly one rank for two vertices while every fixed round limit has unbounded hitting cost. See [checks](forced_link_returns.py).
+
+[Generating compatible restorations inside a link](LinkRestoration.md). Interference is triangle-free at every pivot. The weighted test includes replacements from the same link, shared exterior tips and joint returns. See [checks](link_restoration.py).
 
 [Pooling blockers across high-chromatic links](PooledJoins.md). A group can return many pivots even when every pair fails on actual maxima. A weighted compatibility test prices cumulative rank against shared deletions. See [checks](pooled_joins.py).
 
