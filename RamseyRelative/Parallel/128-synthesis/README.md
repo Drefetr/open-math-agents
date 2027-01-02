@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Extending an anchor group before paying for compression](AnchorExtensions.md).** Copies can use slack on the selections where their labels repeat. The exact template test forces a joint host and Ramsey maximum witness at maximum order. See [checks](anchor_extensions.py).
+**Start with [Exchanging an independent set with live triangle supports](ExchangeCircuits.md).** A guaranteed baseline separates matching shortages from indispensable supporting tips. One extra site forces original maxima to cover all splits. See [checks](exchange_circuits.py).
+
+[Extending an anchor group before paying for compression](AnchorExtensions.md). Copies can use slack on the selections where their labels repeat. The exact template test forces a joint host and Ramsey maximum witness at maximum order. See [checks](anchor_extensions.py).
 
 [Compressing only some anchor groups](AnchorCompression.md). Partial replacement compares all depths at their own Ramsey prices. A support-sensitive transversal gives the exact last-copy cost and separates groups of the same width. See [checks](anchor_compression.py).
 
