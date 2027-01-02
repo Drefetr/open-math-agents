@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One deletion and many sparse contact regions by minimax](RegionGame.md).** A weighted test on arbitrary traces gives one common recovery. A failing law must resist every allowed region and partition simultaneously in the stated range. See [checks](region_game.py).
+**Start with [One law on actual excesses for deletion and sparse regions](ExcessLaw.md).** A common fixed point couples deletion and contact choices. Surviving points have a simultaneous frequency bound and every allowed region must miss the same law at a quantified rate. See [checks](excess_law.py).
+
+[One deletion and many sparse contact regions by minimax](RegionGame.md). A weighted test on arbitrary traces gives one common recovery. A failing law must resist every allowed region and partition simultaneously in the stated range. See [checks](region_game.py).
 
 [Paying once for opposite shores](OppositeShoreCodes.md). One deletion per block unlocks Ramsey-scale recovery for sufficiently many coordinates. The cost is sharp on a path switch host. The first-failure exclusion reaches the square-root scale under the stated interaction bound. See [checks](opposite_shore_codes.py).
 
