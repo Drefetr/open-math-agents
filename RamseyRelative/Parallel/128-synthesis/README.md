@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Retaining prescribed points with a linear independent reserve](ReserveActivation.md).** Simultaneous activations preserve pair collisions at linear size and improve the scale of exact prescribed frequencies, conditional on the cited independence estimate. See [checks](reserve_activation.py).
+**Start with [Exact frequencies at linear size](LinearFrequencies.md).** Two independent parts need only avoid bare contacts. This gives exact diffuse frequencies at a fixed fraction of the cap, with large targets and joint retention on an independent seed, conditional on the cited weighted independence theorem. See [checks](linear_frequencies.py).
+
+[Retaining prescribed points with a linear independent reserve](ReserveActivation.md). Simultaneous activations preserve pair collisions at linear size and improve the scale of exact prescribed frequencies, conditional on the cited independence estimate. See [checks](reserve_activation.py).
 
 [Prescribing frequencies in a single safe-set law](PrescribedMass.md). At Ramsey order all sufficiently diffuse target marginals can be realized exactly at a common sublinear size. Two-sided bounds extend closer to the cap. See [checks](prescribed_mass.py).
 
