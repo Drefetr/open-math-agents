@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Combining conditional repairs by priority](PriorityReturns.md).** Independent private constructions can be merged without losing any ordinary triangle constraint. A directed cost measures interference on the required pairs. See [checks](priority_returns.py).
+**Start with [Recovering roots after a priority merge](PrioritySites.md).** Earlier bare contacts give one fallback site per root. Two sites can replace a root on a bipartite exposed region. A matching prices shared upgrades. See [checks](priority_sites.py).
+
+[Combining conditional repairs by priority](PriorityReturns.md). Independent private constructions can be merged without losing any ordinary triangle constraint. A directed cost measures interference on the required pairs. See [checks](priority_returns.py).
 
 [Realizing all extensions of a safe set](ConditionalShadows.md). One six-vertex pattern controls exact realization for arbitrary safe seeds. First failure forces disjoint bare edges or patterns. The linear packing uses the cited preprint. See [checks](conditional_shadows.py).
 
