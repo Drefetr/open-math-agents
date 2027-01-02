@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Transferring one row price to a Ramsey template](TransferredPrices.md).** One set of bare contacts transfers the full price to multiple rows. This repairs the long paths and gives a joint test at marked requests. See [checks](transferred_prices.py).
+**Start with [A mixed join with unbounded link chromatic number](ShiftJoins.md).** An eight-step construction gives a one-rank reduction for links mapping to a long odd cycle and a shift graph. A parity obstruction explains the need for bare contacts. See [checks](shift_joins.py).
+
+[Transferring one row price to a Ramsey template](TransferredPrices.md). One set of bare contacts transfers the full price to multiple rows. This repairs the long paths and gives a joint test at marked requests. See [checks](transferred_prices.py).
 
 [Paying for a second row with exterior paths](ExteriorPaths.md). Exterior contacts repair the entire subdivision family. A failed installation forces disjoint paths in one selection, including a version for marked requests. See [checks](exterior_paths.py).
 

@@ -183,6 +183,17 @@ Each assignment can divide the target's blockers between
 the two ends of a link edge. A target may also be cleared
 collectively by several active blockers in (3).
 
+**Simplification for full clearance.** In fact $L$ must
+be empty in this maximum. Even without removing $J$, any
+$x$ in $L$ could be added to $T$ in the original graph,
+contradicting the cap. Since some blocker of $I$ must be
+active (otherwise return $A$), it suffices to give every
+blocker a nonempty list. Different blockers can reuse a
+single target. This sharpens the sufficient test following
+(4) and leaves (3) useful for partial clearance. For an
+operation which also permits triangles to prevent two
+blockers from coexisting, see [ShiftJoins](ShiftJoins.md).
+
 ## 5. A target requiring both ends
 
 Use the triangle $hij$, the paths $i,w,q,x$ and $j,v,p,x$,
@@ -193,7 +204,7 @@ five vertices induce a bare path. With $i$ selected one
 loses $w$ and has the bare path $q,x,p,v$ left, and the
 other choice is symmetric. The set $i,j,p,q$ attains four.
 
-Take request $h$, row ${i,j}$ and target $x$. We cannot
+Take request $h$, row $\{i,j\}$ and target $x$. We cannot
 add a bare edge from $i$ to $q$ or from $j$ to $p$ because
 of $w,v$ respectively. Add $ip,jq$ together instead.
 The two ends now clear $x$ jointly. The empty family and
