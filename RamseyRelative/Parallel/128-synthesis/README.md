@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Many complete groups blocked in one selection](GroupedReturns.md).** Each anchor can return a different pivot depending on the selection. One near-maximum must support simultaneous matchings on growing subcollections even after common deletions. See [checks](grouped_returns.py).
+**Start with [Whole prescribed groups with disjoint exterior evidence](WholeGroups.md).** The groups in a linear batch can be matched all at once for every projection. Reopening on fresh pairs gives superlinear total size with growing batches and reserved tips. See [checks](whole_groups.py).
+
+[Many complete groups blocked in one selection](GroupedReturns.md). Each anchor can return a different pivot depending on the selection. One near-maximum must support simultaneous matchings on growing subcollections even after common deletions. See [checks](grouped_returns.py).
 
 [Paying a Ramsey template from one active blocker](SubstituteRows.md). A single blocked request can supply every selected site through distinct exterior substitutes. At maximum order the residual blockers have transversal cost at least M(t)-2t. See [checks](substitute_rows.py).
 
