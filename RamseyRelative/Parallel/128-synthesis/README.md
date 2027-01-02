@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Replacing pivots when all pairs share neighbours](PivotCycle.md).** An exact five-type packing forces linear simultaneous loss in one exterior selection. Partial packets fund superlinear replacement on controls where every pair of full rows clashes. See [checks](pivot_cycle.py).
+**Start with [Sharp recovery with a linear allowance for lost returns](DenseSurplus.md).** Joint requests attain the incidence bound to leading order for fixed loss fractions between one third and one half (excluding one half). At maximum order they force almost half the pivots lost together, or pay for the opening. See [checks](dense_surplus.py).
+
+[Replacing pivots when all pairs share neighbours](PivotCycle.md). An exact five-type packing forces linear simultaneous loss in one exterior selection. Partial packets fund superlinear replacement on controls where every pair of full rows clashes. See [checks](pivot_cycle.py).
 
 [Paying for new sites with forced omissions](CoverGain.md). Shared contacts force extra pivots into the same cover that must match back to those contacts. This pays a linear order gain on a connected family where all full requests on the same pivots fall short. See [checks](cover_gain.py).
 
