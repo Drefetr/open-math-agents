@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Clearing the middle of a return join](ExpandedJoins.md).** Erasing a whole crossing preserves two large matching requirements even for newly safe selections. An expanded join buys a full rank drop per pair where all old gate-only masks fail. See [checks](expanded_joins.py).
+**Start with [Paying for whole families with one random join](MatchingTails.md).** A matching tail prices maximal selections at arbitrary cleared rank. It gives a direct Ramsey alternative involving exponential separation and a common induced matching. See [checks](matching_tails.py).
+
+[Clearing the middle of a return join](ExpandedJoins.md). Erasing a whole crossing preserves two large matching requirements even for newly safe selections. An expanded join buys a full rank drop per pair where all old gate-only masks fail. See [checks](expanded_joins.py).
 
 [Buying rank by joining many return choices at once](CubeJoins.md). One installation prices every projected matching in the same exterior selection. Failure packs short paths using the remaining Ramsey budget. A switch family pays a linear cap drop despite expensive full-link separation. See [checks](cube_joins.py).
 
