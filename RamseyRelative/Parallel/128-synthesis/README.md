@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When only the whole family of rows can pay](RowCoalitions.md).** One physical transversal prices support loss and restoration across all types. A connected family requires arbitrarily many separate rows to share the payment and gains one vertex while dropping the cap. See [checks](row_coalitions.py).
+**Start with [A repeated row tested only against actual excesses](RowLaw.md).** One gate pair bypasses the entire coalition family. A weighted product bound forces exponentially many near-maximum records at low contact loads. Actual selections can still impose arbitrarily long incompatible lists on the gate boundary. See [checks](row_law.py).
+
+[When only the whole family of rows can pay](RowCoalitions.md). One physical transversal prices support loss and restoration across all types. A connected family requires arbitrarily many separate rows to share the payment and gains one vertex while dropping the cap. See [checks](row_coalitions.py).
 
 [A repeated row without the bipartiteness assumption](NeutralRows.md). An exact path test permits marked rows and shared support deletions. Minimizing twin-class count makes the order tie strict. See [checks](neutral_rows.py).
 
