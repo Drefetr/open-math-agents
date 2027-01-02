@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A single deletion for all mixed selections](UniformReturns.md).** Uniform sampling turns failure of the fresh-option test into a smaller-cap graph. Charging each pivot–edge incidence once then forces repeated fully disjoint records with no tip reuse. See [checks](uniform_returns.py).
+**Start with [Paying for a template with selection-dependent returns](PaidTemplates.md).** One payment handles mixed selections while the return count adapts to the surviving sites. Diamond payments and deletion-resistant selectors separate this from disjoint recovery below first-failure order. See [checks](paid_templates.py).
+
+[A single deletion for all mixed selections](UniformReturns.md). Uniform sampling turns failure of the fresh-option test into a smaller-cap graph. Charging each pivot–edge incidence once then forces repeated fully disjoint records with no tip reuse. See [checks](uniform_returns.py).
 
 [Pricing every blocker of the same pivots](AllBlockers.md). The flow chooses endpoints and tips jointly. Its cut buys a common regional rank drop. Adaptive failure forces reuse of the same list of partners in every surviving near-maximum. See [checks](all_blockers.py).
 
