@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Packing whole supports inside a single near-maximum](JointSupports.md).** Adaptive groups have disjoint supports including the tips of edges between blockers. For prescribed blocks a failure of this packing forces disjoint paths through the same selection with concentrated supports. See [checks](joint_supports.py).
+**Start with [Fixing the groups before the near-maximum](FixedBatches.md).** A balanced partition works simultaneously over all small vetoes and eligible selections. One cumulative deletion budget supports successive disjoint batches on fresh pivots. See [checks](fixed_batches.py).
+
+[Packing whole supports inside a single near-maximum](JointSupports.md). Adaptive groups have disjoint supports including the tips of edges between blockers. For prescribed blocks a failure of this packing forces disjoint paths through the same selection with concentrated supports. See [checks](joint_supports.py).
 
 [Returning records without clearing their neighbourhoods](RecordTransversals.md). An exact uniform return price has sharp quadratic support size. At Ramsey order whole groups must admit disjoint certificates of complete blocking. See [checks](record_transversals.py).
 
