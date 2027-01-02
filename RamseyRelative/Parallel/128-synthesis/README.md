@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for new sites with forced omissions](CoverGain.md).** Shared contacts force extra pivots into the same cover that must match back to those contacts. This pays a linear order gain on a connected family where all full requests on the same pivots fall short. See [checks](cover_gain.py).
+**Start with [Replacing pivots when all pairs share neighbours](PivotCycle.md).** An exact five-type packing forces linear simultaneous loss in one exterior selection. Partial packets fund superlinear replacement on controls where every pair of full rows clashes. See [checks](pivot_cycle.py).
+
+[Paying for new sites with forced omissions](CoverGain.md). Shared contacts force extra pivots into the same cover that must match back to those contacts. This pays a linear order gain on a connected family where all full requests on the same pivots fall short. See [checks](cover_gain.py).
 
 [Forcing prescribed subsets inside one obstruction](PacketLaw.md). A weighted draw of compatible packets gives simultaneous inclusion and avoidance bounds in any resisting list. A Boolean test yields exact pivot patterns after exchanges. See [checks](packet_law.py).
 
