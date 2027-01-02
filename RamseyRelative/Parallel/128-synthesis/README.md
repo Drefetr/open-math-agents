@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Two-step paths certified by actual maxima](LocalisedMaxima.md).** Concentrated copy credit forces local traces through prescribed centres and an endpoint matching robust to bans. The construction combines with the original hub cut. See [checks](localised_maxima.py).
+**Start with [One selection pays for all the missed tests](CommonDeficit.md).** A single conditional selection supplies a matching of actual blockers despite overlapping neighbourhoods. Common request rows give a simultaneous maximum in the original graph. See [checks](common_deficit.py).
+
+[Two-step paths certified by actual maxima](LocalisedMaxima.md). Concentrated copy credit forces local traces through prescribed centres and an endpoint matching robust to bans. The construction combines with the original hub cut. See [checks](localised_maxima.py).
 
 [Spending a shared deletion on both routing and recovery](JointCutCredit.md). A Ramsey template and the rooted forest shortage draw on one deletion budget. Concentration must survive outside the chosen cut. See [checks](joint_cut_credit.py).
 
