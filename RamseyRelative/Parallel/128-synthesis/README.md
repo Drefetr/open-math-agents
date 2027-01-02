@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [What the exterior can return against the bank](BankReturns.md).** Ramsey order rules out singleton trimming at sublinear total cost. Every large independent pool forces simultaneous disjoint blocker records with tips at almost every site. See [checks](bank_returns.py).
+**Start with [Choosing the pivots after the near-maxima](LatePivots.md).** A large candidate pool pays for failed assignments by distinct lost edges. Repeated records now coexist within selections, with tip reuse confined to one pivot at a time. Matching all alternative tips gives full disjointness on a positive fraction or a common affordable support deletion. See [checks](late_pivots.py).
+
+[What the exterior can return against the bank](BankReturns.md). Ramsey order rules out singleton trimming at sublinear total cost. Every large independent pool forces simultaneous disjoint blocker records with tips at almost every site. See [checks](bank_returns.py).
 
 [Keeping only contacts that pay for the bank](BankTrimming.md). Conditional returns and a fractional matching test allow common neighbours to be bypassed without deleting them. See [checks](bank_trimming.py).
 
