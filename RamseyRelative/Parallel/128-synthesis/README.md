@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning both shores after removing a rectangle](ShoreRectangle.md).** One new vertex tests simultaneous returns. The first excess can occur at arbitrarily large deficit, yet one more bare contact repairs the entire family. See [checks](shore_rectangle.py).
+**Start with [Freeing a repair contact by redistributing bare neighbours](PivotRedistribution.md).** Only full exterior maxima constrain the reassignments. Whole classes of triangle tips can move as well. The control requires unbounded edge changes to free a direct contact. See [checks](pivot_redistribution.py).
+
+[Returning both shores after removing a rectangle](ShoreRectangle.md). One new vertex tests simultaneous returns. The first excess can occur at arbitrarily large deficit, yet one more bare contact repairs the entire family. See [checks](shore_rectangle.py).
 
 [Forcing both shores on one side of a veto](PentagonVetoes.md). In the tight pentagon deletion neither shore can be connected by joint relay tests, even via independent extensions. One allocation preserves opposite maximum choices. See [checks](pentagon_vetoes.py).
 
