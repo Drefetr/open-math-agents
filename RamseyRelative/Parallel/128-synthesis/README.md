@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning a hub through two partial rows](SplitHub.md).** Separated centres may each forbid a different colour of a three-coloured link. Maximum order still forces disjoint paths to all but one centre. Single reached steps force a pentagon in a component requiring at least four colours. See [checks](split_hub.py).
+**Start with [A full rooted tree with individual colour exclusions](MarkedClasses.md).** Minimizing marked neighbourhood classes removes the one-edge loss at a smallest marked class with a three-colourable link. Centre neighbourhoods may overlap arbitrarily. See [checks](marked_classes.py).
+
+[Returning a hub through two partial rows](SplitHub.md). Separated centres may each forbid a different colour of a three-coloured link. Maximum order still forces disjoint paths to all but one centre. Single reached steps force a pentagon in a component requiring at least four colours. See [checks](split_hub.py).
 
 [Recovering two sites per pivot](PivotBundles.md). One label handles arbitrarily many repeated bare contacts. A shared deletion can pay for nonbipartite links across an independent pool, forcing a Ramsey bound on eligible regions. See [checks](pivot_bundles.py).
 
