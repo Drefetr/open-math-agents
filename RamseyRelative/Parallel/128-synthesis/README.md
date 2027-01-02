@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [An individual exemption at every bare hub neighbour](OrderedSplits.md).** An ordered split absorbs arbitrary private bare overlaps. Each bare step may exclude one centre independently, forcing a three-step fan even at distance two under the stated separation. See [checks](ordered_splits.py).
+**Start with [Pricing shared bare neighbours by the width of actual traces](TraceWidth.md).** One partial order prices all traces in a two-copy split. A growing family gains order even though every centre shares the same bare contact. See [checks](trace_width.py).
+
+[An individual exemption at every bare hub neighbour](OrderedSplits.md). An ordered split absorbs arbitrary private bare overlaps. Each bare step may exclude one centre independently, forcing a three-step fan even at distance two under the stated separation. See [checks](ordered_splits.py).
 
 [Choosing the hub when link types coexist](TopComponents.md). At maximum order above Ramsey order, one extremal choice supplies a marked hub with a full rooted tree for every independent extension. Equal top components determine the split even when lower components differ. See [checks](top_components.py).
 
