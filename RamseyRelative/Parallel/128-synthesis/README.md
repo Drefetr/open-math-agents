@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Comparing all link types in one extremizer](AllLinkTypes.md).** All marked hubs get a rooted routing theorem for lower and eligible tied centres. Every marked vertex has a length-three path to every non-neighbour, even with essential bare edges. No link has a nontrivial bipartite component. See [checks](all_link_types.py).
+**Start with [Forcing three steps even with common neighbours](OrderedVetoes.md).** Ordered placement allows shared hub contacts to survive the deletion test. Every hub route has three steps with one use per role. Pair comparison bypasses all identical higher components. See [checks](ordered_vetoes.py).
+
+[Comparing all link types in one extremizer](AllLinkTypes.md). All marked hubs get a rooted routing theorem for lower and eligible tied centres. Every marked vertex has a length-three path to every non-neighbour, even with essential bare edges. No link has a nontrivial bipartite component. See [checks](all_link_types.py).
 
 [One missing vertex for an entire tree of requests](TreeExtensions.md). At maximum order a connected opening costs one unit in the Ramsey transversal bound. Rooted completions force ancestor closure. Every joint row meets every admissible completion in at least two points. See [checks](tree_extensions.py).
 
