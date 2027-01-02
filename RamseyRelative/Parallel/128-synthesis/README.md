@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One omission law from surviving traces](SurvivorTraces.md).** A response found after a Ramsey-priced deletion can serve several regions together. Weighted independent rows price the uncovered part of each trace. See [checks](survivor_traces.py).
+**Start with [A common separator for deleted triangle tips](PinnedTriangles.md).** Shared tips propagate deletion constraints across arbitrarily long paths. One weighted separator pays for both those paths and edges losing their final support. See [checks](pinned_triangles.py).
+
+[One omission law from surviving traces](SurvivorTraces.md). A response found after a Ramsey-priced deletion can serve several regions together. Weighted independent rows price the uncovered part of each trace. See [checks](survivor_traces.py).
 
 [Omission requests above one half](MixedOmissions.md). A priority rule handles high and low requests together. Every triangle-free region admits a law strictly below half at first-failure order. Concentration at half forces a weighted triangle cover constraint with two deletion lists. See [checks](mixed_omissions.py).
 
