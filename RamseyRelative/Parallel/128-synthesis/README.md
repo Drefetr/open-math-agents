@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Controlling spare-tip reuse across a bank of linear total order](BankLoads.md).** Almost every pair has a bare crossing or a diamond with an exterior tip at constant physical load. A growing subfamily has all pairs witnessed disjointly. See [checks](bank_loads.py).
+**Start with [Matching every site of a Ramsey template](RepeatMerge.md).** An exact rank formula permits adjacent sites. The bank supplies simultaneous contacts, and sparse early pairs at a rank-dropping opening force many maximal traces. See [checks](repeat_merge.py).
+
+[Controlling spare-tip reuse across a bank of linear total order](BankLoads.md). Almost every pair has a bare crossing or a diamond with an exterior tip at constant physical load. A growing subfamily has all pairs witnessed disjointly. See [checks](bank_loads.py).
 
 [Disjoint near-maxima with all internal edges supported outside their union](ExternalBank.md). A common reserve protects a growing bank under arbitrary deletions within the bank. Many bases force large disjoint conflict families against many fixed selections, for every sufficiently large label subset. See [checks](external_bank.py).
 
