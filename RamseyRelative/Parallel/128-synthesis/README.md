@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common deletion price across all hubs](RankResilience.md).** A nested sequence of exceptional sets confines every cheap shortage. In particular a bounded set hits all deficient five-point candidate pairs, even at different hubs. See [checks](rank_resilience.py).
+**Start with [Recovering an exceptional deletion with two cap bounds](RelayRecovery.md).** Relay labels pay for smaller selections, while a Hall-deficient list pools tests of deleted terminals. See [checks](relay_recovery.py).
+
+[A common deletion price across all hubs](RankResilience.md). A nested sequence of exceptional sets confines every cheap shortage. In particular a bounded set hits all deficient five-point candidate pairs, even at different hubs. See [checks](rank_resilience.py).
 
 [Shared neighbours and unavoidable pentagons](RemotePentagons.md). A matching in one maximum prices the remote obstruction. A marked-hub family defeats all individually enforcing rows but fails the smaller-cap deletion test. See [checks](remote_pentagons.py).
 
