@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning both tips of a diamond](DiamondReturns.md).** One omitted endpoint can buy two returns. Mixed contacts encode arbitrary graphs, but on a sampled pool a weighted bound forces extra blockers or dense actual conflicts between exterior tips. See [checks](diamond_returns.py).
+**Start with [One pivot can release a whole set of exterior tips](SharedDiamondPayments.md).** One omission can pay for many simultaneous returns. A joint packing charges extra blockers and triangle witnesses on the same selection. See [checks](shared_diamond_payments.py).
+
+[Returning both tips of a diamond](DiamondReturns.md). One omitted endpoint can buy two returns. Mixed contacts encode arbitrary graphs, but on a sampled pool a weighted bound forces extra blockers or dense actual conflicts between exterior tips. See [checks](diamond_returns.py).
 
 [Keeping the tips disjoint in one near-maximum](CommonTipPacking.md). Peeling and sampling give a pool protected against concentrated tip losses even after seeing the selection. Whole pair certificates now have disjoint exterior tips across pairs in that same selection. See [checks](common_tip_packing.py).
 
