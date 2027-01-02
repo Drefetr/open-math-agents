@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying once for a shared switch](SwitchCuts.md).** A selection-dependent cut clears competing demands. Almost every switch must support a one-index path on a near-maximum exterior selection. See [checks](switch_cuts.py).
+**Start with [Pair after seeing the exterior selection](AdaptivePairings.md).** The unrestricted return price uses bipartite matching. A common pairing can lose linearly on some requests. A distributional obstruction forces two recoveries making opposite choices on many disjoint triangles. See [checks](adaptive_pairings.py).
+
+[Paying once for a shared switch](SwitchCuts.md). A selection-dependent cut clears competing demands. Almost every switch must support a one-index path on a near-maximum exterior selection. See [checks](switch_cuts.py).
 
 [Let the Ramsey selection choose the exchange](AlternativeTips.md). Mutually exclusive alternatives can count separately toward Ramsey order. Shared pivot savings give a weighted return bound. An infinite control separates the inverse thresholds. See [checks](alternative_tips.py).
 
