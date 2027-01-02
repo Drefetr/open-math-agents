@@ -129,7 +129,7 @@ simultaneously, once for each point. A lost contact at $v$ is
 therefore retained at a template neighbour of $v$.
 
 Then there is an intrinsically safe $T$ in $H$ of size $C-d$,
-$0le d<a$, and an independent set $U$ of exactly $d+1$ positions
+$0\le d<a$, and an independent set $U$ of exactly $d+1$ positions
 whose rows pass on $T$. For every selected position project every
 actual blocker in $T$ at its request (bare singleton or whole link
 edge) to **any** of its points omitted at that position. This is

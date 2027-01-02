@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Clearing shared contacts with one simultaneous return](SharedTrimming.md).** A common deletion from the rows costs only its selected points. Every maximal assignment of contacts forces shared blockers across a template cut in one near-maximum. See [checks](shared_trimming.py).
+**Start with [Reserving one colour for unrestricted contacts](ReservedContacts.md).** Keep a common reserve for the last independent class and use isolated contacts elsewhere. Failure forces high degrees into disjoint private rows. See [checks](reserved_contacts.py).
+
+[Clearing shared contacts with one simultaneous return](SharedTrimming.md). A common deletion from the rows costs only its selected points. Every maximal assignment of contacts forces shared blockers across a template cut in one near-maximum. See [checks](shared_trimming.py).
 
 [Ramsey placement at the selected hub](HubPlacement.md). In the TopComponents graph, template placement needs only to tie the order. Whole link components from several sources can share one row. See [checks](hub_placement.py).
 
