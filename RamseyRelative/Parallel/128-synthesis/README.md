@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [The number of traces needed to resist triangle-free contacts](RamseySplitTraces.md).** Random Ramsey colourings price overlapping groups of eligible contacts. The leading logarithmic term is sharp for actual traces, and one opening gains order where every binary split fails. See [checks](ramsey_split_traces.py).
+**Start with [One Ramsey anchor for a group with shared neighbours](SharedBlockerAnchors.md).** A common restoration cover pays even with unbounded overlap. A failed installation requires simultaneous disjoint blockers, with a packing at smaller caps. See [checks](shared_blocker_anchors.py).
+
+[The number of traces needed to resist triangle-free contacts](RamseySplitTraces.md). Random Ramsey colourings price overlapping groups of eligible contacts. The leading logarithmic term is sharp for actual traces, and one opening gains order where every binary split fails. See [checks](ramsey_split_traces.py).
 
 [Exchanging an independent set with live triangle supports](ExchangeCircuits.md). A guaranteed baseline separates matching shortages from indispensable supporting tips. One extra site forces original maxima to cover all splits. See [checks](exchange_circuits.py).
 
