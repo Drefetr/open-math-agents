@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Opposing maxima after distributing shared contacts](ShoreAlternatives.md).** A bare edge eliminates the split excess. Every indispensable omission in a minimal obstruction has a response from the opposite shore. At equality the maxima realize complete layers of omission records. See [checks](shore_alternatives.py).
+**Start with [Forcing both shores on one side of a veto](PentagonVetoes.md).** In the tight pentagon deletion neither shore can be connected by joint relay tests, even via independent extensions. One allocation preserves opposite maximum choices. See [checks](pentagon_vetoes.py).
+
+[Opposing maxima after distributing shared contacts](ShoreAlternatives.md). A bare edge eliminates the split excess. Every indispensable omission in a minimal obstruction has a response from the opposite shore. At equality the maxima realize complete layers of omission records. See [checks](shore_alternatives.py).
 
 [Paying for missing relay contacts once](SharedRelayLoss.md). A matching pays shared omissions at arbitrary slack. In the tight two-shore case a single selection supplies all matched blockers, including the split-triangle alternative. See [checks](shared_relay_loss.py).
 
