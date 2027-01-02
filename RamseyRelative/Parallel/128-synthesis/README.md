@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Realizing all extensions of a safe set](ConditionalShadows.md).** One six-vertex pattern controls exact realization for arbitrary safe seeds. First failure forces disjoint bare edges or patterns. The linear packing uses the cited preprint. See [checks](conditional_shadows.py).
+**Start with [Combining conditional repairs by priority](PriorityReturns.md).** Independent private constructions can be merged without losing any ordinary triangle constraint. A directed cost measures interference on the required pairs. See [checks](priority_returns.py).
+
+[Realizing all extensions of a safe set](ConditionalShadows.md). One six-vertex pattern controls exact realization for arbitrary safe seeds. First failure forces disjoint bare edges or patterns. The linear packing uses the cited preprint. See [checks](conditional_shadows.py).
 
 [Keeping the sources in a matching recovery](RetainedSources.md). Retain all sources at unchanged cap. One cover prices actual supporting tips, partial rank drops and matching gains. Arbitrary pairs need records of at most five points. See [checks](retained_sources.py).
 
