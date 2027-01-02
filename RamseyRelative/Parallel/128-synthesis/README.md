@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When a tight witness reaches an original maximum](WitnessLifts.md).** Minimal witnesses give strict Hall expansion. A lift forces a common return tree, and a failed lift gives extra matching edges. An entire forced link can have unbounded gap in every list order. See [checks](witness_lifts.py).
+**Start with [Bounding the deficit before thinning](TemplateForcing.md).** A triangle-free template bounds the initial witness deficit at inverse Ramsey scale. When the template fits, every terminal list contains demands forced by genuine maxima. See [checks](template_forcing.py).
+
+[When a tight witness reaches an original maximum](WitnessLifts.md). Minimal witnesses give strict Hall expansion. A lift forces a common return tree, and a failed lift gives extra matching edges. An entire forced link can have unbounded gap in every list order. See [checks](witness_lifts.py).
 
 [Forcing from tight selections](LiveForcing.md). Every paid round needs actual witnesses using the preceding support. Crediting the restoring roots can stop arbitrarily many rounds. A Ramsey-scale control separates this from local forcing at every opening. See [checks](live_forcing.py).
 
