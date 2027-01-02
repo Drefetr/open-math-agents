@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Ramsey recovery with extra groups](SurplusGroups.md).** A shared palette across repeated templates gives a sharp recovery scale even with logarithmically many extra groups. The order surplus forces dense co-occurrence on actual traces after arbitrary deletions within budget. See [checks](surplus_groups.py).
+**Start with [Direct recovery from local trace frequency](NeighbourhoodCodes.md).** Neighbourhood sampling recovers Ramsey scale at polynomial point frequency for arbitrarily many traces. Switch hosts show the order of magnitude is sharp. See [checks](neighbourhood_codes.py).
+
+[Ramsey recovery with extra groups](SurplusGroups.md). A shared palette across repeated templates gives a sharp recovery scale even with logarithmically many extra groups. The order surplus forces dense co-occurrence on actual traces after arbitrary deletions within budget. See [checks](surplus_groups.py).
 
 [How many pins have to move?](PinRelease.md) A table on one link gives the exact withdrawal cost on the separated family, even with arbitrary bank changes. A common exterior test combines guarded roots with Ramsey recovery on released labels. See [checks](pin_release.py).
 
