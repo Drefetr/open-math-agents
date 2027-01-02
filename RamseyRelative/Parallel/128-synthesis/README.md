@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pooling blockers across high-chromatic links](PooledJoins.md).** A group can return many pivots even when every pair fails on actual maxima. A weighted compatibility test prices cumulative rank against shared deletions. See [checks](pooled_joins.py).
+**Start with [Generating compatible restorations inside a link](LinkRestoration.md).** Interference is triangle-free at every pivot. The weighted test includes replacements from the same link, shared exterior tips and joint returns. See [checks](link_restoration.py).
+
+[Pooling blockers across high-chromatic links](PooledJoins.md). A group can return many pivots even when every pair fails on actual maxima. A weighted compatibility test prices cumulative rank against shared deletions. See [checks](pooled_joins.py).
 
 [A mixed join with unbounded link chromatic number](ShiftJoins.md). An eight-step construction gives a one-rank reduction for links mapping to a long odd cycle and a shift graph. A parity obstruction explains the need for bare contacts. See [checks](shift_joins.py).
 
