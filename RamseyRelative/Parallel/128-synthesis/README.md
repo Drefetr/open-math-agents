@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pricing every blocker of the same pivots](AllBlockers.md).** The flow chooses endpoints and tips jointly. Its cut buys a common regional rank drop. Adaptive failure forces reuse of the same list of partners in every surviving near-maximum. See [checks](all_blockers.py).
+**Start with [A single deletion for all mixed selections](UniformReturns.md).** Uniform sampling turns failure of the fresh-option test into a smaller-cap graph. Charging each pivot–edge incidence once then forces repeated fully disjoint records with no tip reuse. See [checks](uniform_returns.py).
+
+[Pricing every blocker of the same pivots](AllBlockers.md). The flow chooses endpoints and tips jointly. Its cut buys a common regional rank drop. Adaptive failure forces reuse of the same list of partners in every surviving near-maximum. See [checks](all_blockers.py).
 
 [Choosing the pivots after the near-maxima](LatePivots.md). A large candidate pool pays for failed assignments by distinct lost edges. Repeated records now coexist within selections, with tip reuse confined to one pivot at a time. Matching all alternative tips gives full disjointness on a positive fraction or a common affordable support deletion. See [checks](late_pivots.py).
 
