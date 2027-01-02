@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Matching every site of a Ramsey template](RepeatMerge.md).** An exact rank formula permits adjacent sites. The bank supplies simultaneous contacts, and sparse early pairs at a rank-dropping opening force many maximal traces. See [checks](repeat_merge.py).
+**Start with [One blocker per base on a bank of linear total order](SparseSites.md).** Adaptive rows allow the least Ramsey depth for dispersed comparisons and tolerate growing overlaps. Even subsequent deletions can be charged to the same installation. See [checks](sparse_sites.py).
+
+[Matching every site of a Ramsey template](RepeatMerge.md). An exact rank formula permits adjacent sites. The bank supplies simultaneous contacts, and sparse early pairs at a rank-dropping opening force many maximal traces. See [checks](repeat_merge.py).
 
 [Controlling spare-tip reuse across a bank of linear total order](BankLoads.md). Almost every pair has a bare crossing or a diamond with an exterior tip at constant physical load. A growing subfamily has all pairs witnessed disjointly. See [checks](bank_loads.py).
 
