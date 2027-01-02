@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Assigning shared contacts once for an entire family of bases](ContestedRows.md).** At a smaller opening scale, a rank drop excludes short covers even at full union. A fractional omission bound forces more compatible swaps on one actual base than the entire cover can accommodate. See [checks](contested_rows.py).
+**Start with [How a short cover must hide the original erasure witnesses](ErasureExposure.md).** Even without a rank drop, a short cover after a singleton deletion forces two disjoint sole-tip edges in every witness for almost every edge. The original graph has a separate lower bound on the number of maxima. See [checks](erasure_exposure.py).
+
+[Assigning shared contacts once for an entire family of bases](ContestedRows.md). At a smaller opening scale, a rank drop excludes short covers even at full union. A fractional omission bound forces more compatible swaps on one actual base than the entire cover can accommodate. See [checks](contested_rows.py).
 
 [One blocker per base on a bank of linear total order](SparseSites.md). Adaptive rows allow the least Ramsey depth for dispersed comparisons and tolerate growing overlaps. Even subsequent deletions can be charged to the same installation. See [checks](sparse_sites.py).
 
