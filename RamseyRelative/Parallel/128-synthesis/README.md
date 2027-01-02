@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A joint price after removing all two-part triangles](RainbowReturns.md).** The same disjoint near-maxima force dense bare edges or crossing edges with tips in many different other sets. The finite conditional test counts repeated tips once per colour and part. See [checks](rainbow_returns.py).
+**Start with [Induced diamonds on demand at a common hub](HubRecords.md).** One intrinsic near-maximum supports simultaneous exchanges from adaptively chosen tip pools. A stalled run gives a smaller-cap test. See [checks](hub_records.py).
+
+[A joint price after removing all two-part triangles](RainbowReturns.md). The same disjoint near-maxima force dense bare edges or crossing edges with tips in many different other sets. The finite conditional test counts repeated tips once per colour and part. See [checks](rainbow_returns.py).
 
 [Charging only simultaneously active tips](ActiveTipPrices.md). One family of disjoint near-maxima tests both directions of every pair. An adaptive return recovers almost a whole region where every fixed return at the same budget is sublinear. See [checks](active_tip_prices.py).
 
