@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Reserving one colour for unrestricted contacts](ReservedContacts.md).** Keep a common reserve for the last independent class and use isolated contacts elsewhere. Failure forces high degrees into disjoint private rows. See [checks](reserved_contacts.py).
+**Start with [Paying for a shared deletion with a Ramsey star](StarPayment.md).** Double requests and install a Ramsey template at the same time. This pays for the entire narrow shared region regardless of the private links. See [checks](star_payment.py).
+
+[Reserving one colour for unrestricted contacts](ReservedContacts.md). Keep a common reserve for the last independent class and use isolated contacts elsewhere. Failure forces high degrees into disjoint private rows. See [checks](reserved_contacts.py).
 
 [Clearing shared contacts with one simultaneous return](SharedTrimming.md). A common deletion from the rows costs only its selected points. Every maximal assignment of contacts forces shared blockers across a template cut in one near-maximum. See [checks](shared_trimming.py).
 
