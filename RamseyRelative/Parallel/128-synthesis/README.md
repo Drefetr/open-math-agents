@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Scheduling omissions gives a full fractional triangle packing](ScheduledTriangles.md).** The cover itself sets the requests. One packing supports three simultaneous choices and raises the grouped deletion coefficient from 4/27 to 2/9. See [checks](scheduled_triangles.py).
+**Start with [Omission requests above one half](MixedOmissions.md).** A priority rule handles high and low requests together. Every triangle-free region admits a law strictly below half at first-failure order. Concentration at half forces a weighted triangle cover constraint with two deletion lists. See [checks](mixed_omissions.py).
+
+[Scheduling omissions gives a full fractional triangle packing](ScheduledTriangles.md). The cover itself sets the requests. One packing supports three simultaneous choices and raises the grouped deletion coefficient from 4/27 to 2/9. See [checks](scheduled_triangles.py).
 
 [Pair after seeing the exterior selection](AdaptivePairings.md). The unrestricted return price uses bipartite matching. A common pairing can lose linearly on some requests. A distributional obstruction forces two recoveries making opposite choices on many disjoint triangles. See [checks](adaptive_pairings.py).
 
