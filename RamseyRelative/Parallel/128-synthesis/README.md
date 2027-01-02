@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sharing omitted contacts across simultaneous returns](PricedAvoidance.md).** Designate a different contact for each site. Each link edge among them costs at most one extra incidence in total. See [checks](priced_avoidance.py).
+**Start with [Ramsey placement at the selected hub](HubPlacement.md).** In the TopComponents graph, template placement needs only to tie the order. Whole link components from several sources can share one row. See [checks](hub_placement.py).
+
+[Sharing omitted contacts across simultaneous returns](PricedAvoidance.md). Designate a different contact for each site. Each link edge among them costs at most one extra incidence in total. See [checks](priced_avoidance.py).
 
 [Paying for a return by losing a marked vertex](MarkedVertexReturns.md). Minimize the number of vertices in triangles at maximum order. An entire marked block and any independent exterior set can be avoided together. At the hub, guard rows can take over vetoes from both endpoints. See [checks](marked_vertex_returns.py).
 
