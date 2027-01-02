@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Combining a return count and a deficit in one Ramsey template](CombinedTemplate.md).** Colour the positions seeing no reserved label. Even the matching-limited family can pay the full target gain at large width. See [checks](combined_template.py).
+**Start with [A Ramsey gain from small legal requests](LocalRequests.md).** Dense legal triples suffice for superlinear recovery under sparse row overlap. Every balanced partition at maximum order forces a packing of short paths. See [checks](local_requests.py).
+
+[Combining a return count and a deficit in one Ramsey template](CombinedTemplate.md). Colour the positions seeing no reserved label. Even the matching-limited family can pay the full target gain at large width. See [checks](combined_template.py).
 
 [Resetting shared bare contacts before Ramsey recovery](BankReset.md). Separate a subpool by changing actual request contacts, including a test with recomputed triangle support. See [checks](bank_reset.py).
 
