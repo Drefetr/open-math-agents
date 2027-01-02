@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Turning forbidden cliques into extra hub copies](HubCodes.md).** Varying coordinates pay simultaneous returns. Two copies force compatible distance-two blockers in one maximum. See [checks](hub_codes.py).
+**Start with [Shared neighbours and unavoidable pentagons](RemotePentagons.md).** A matching in one maximum prices the remote obstruction. A marked-hub family defeats all individually enforcing rows but fails the smaller-cap deletion test. See [checks](remote_pentagons.py).
+
+[Turning forbidden cliques into extra hub copies](HubCodes.md). Varying coordinates pay simultaneous returns. Two copies force compatible distance-two blockers in one maximum. See [checks](hub_codes.py).
 
 [One packing across all balanced cuts at the hub](CommonCutPacking.md). After reserving the rooted tree, one disjoint family of actual conflicts gives three-edge paths across every cut balanced by exterior ownership. See [checks](common_cut_packing.py).
 
