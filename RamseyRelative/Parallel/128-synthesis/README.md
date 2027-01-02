@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Spending the surplus on a common deletion](SharedTipDeletion.md).** The full surplus counts even with independent tips. A bipartite family can fund a common opening when every individual pair falls short. See [checks](shared_tip_deletion.py).
+**Start with [Obtaining simultaneous prices by growing a prescribed seed](ExtensionBatches.md).** Each funded test forces a minimal extension with an exact deficit increment for unit requests. The terminal price permits a smaller-cap construction. See [checks](extension_batches.py).
+
+[Spending the surplus on a common deletion](SharedTipDeletion.md). The full surplus counts even with independent tips. A bipartite family can fund a common opening when every individual pair falls short. See [checks](shared_tip_deletion.py).
 
 [Compressing adjacent common tips in the return price](TipCompression.md). A matching inside the common neighbourhood raises its required order by up to the combined deficit surplus. See [checks](tip_compression.py).
 
