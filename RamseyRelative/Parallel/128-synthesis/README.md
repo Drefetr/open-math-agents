@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A repeated row without the bipartiteness assumption](NeutralRows.md).** An exact path test permits marked rows and shared support deletions. Minimizing twin-class count makes the order tie strict. See [checks](neutral_rows.py).
+**Start with [When only the whole family of rows can pay](RowCoalitions.md).** One physical transversal prices support loss and restoration across all types. A connected family requires arbitrarily many separate rows to share the payment and gains one vertex while dropping the cap. See [checks](row_coalitions.py).
+
+[A repeated row without the bipartiteness assumption](NeutralRows.md). An exact path test permits marked rows and shared support deletions. Minimizing twin-class count makes the order tie strict. See [checks](neutral_rows.py).
 
 [Replacing a marked pair by one repeated row](PairRelays.md). Two deletions suffice for an order gain and cap drop on the collective-price examples. A least failure must support disjoint directed paths at the joint price after clearing the private links. See [checks](pair_relays.py).
 
