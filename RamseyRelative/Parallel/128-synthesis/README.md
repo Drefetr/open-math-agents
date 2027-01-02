@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Spending a shared deletion on both routing and recovery](JointCutCredit.md).** A Ramsey template and the rooted forest shortage draw on one deletion budget. Concentration must survive outside the chosen cut. See [checks](joint_cut_credit.py).
+**Start with [Two-step paths certified by actual maxima](LocalisedMaxima.md).** Concentrated copy credit forces local traces through prescribed centres and an endpoint matching robust to bans. The construction combines with the original hub cut. See [checks](localised_maxima.py).
+
+[Spending a shared deletion on both routing and recovery](JointCutCredit.md). A Ramsey template and the rooted forest shortage draw on one deletion budget. Concentration must survive outside the chosen cut. See [checks](joint_cut_credit.py).
 
 [Forcing three steps even with common neighbours](OrderedVetoes.md). Ordered placement allows shared hub contacts to survive the deletion test. Every hub route has three steps with one use per role. Pair comparison bypasses all identical higher components. See [checks](ordered_vetoes.py).
 
