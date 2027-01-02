@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Direct recovery from local trace frequency](NeighbourhoodCodes.md).** Neighbourhood sampling recovers Ramsey scale at polynomial point frequency for arbitrarily many traces. Switch hosts show the order of magnitude is sharp. See [checks](neighbourhood_codes.py).
+**Start with [Ramsey recovery with different independent contacts at each site](SitePruning.md).** Resolving clashes at individual sites preserves Ramsey scale up to a growing degree bound. Failure forces recurrent traces or a bounded-degree packing of actual edges after common deletions. See [checks](site_pruning.py).
+
+[Direct recovery from local trace frequency](NeighbourhoodCodes.md). Neighbourhood sampling recovers Ramsey scale at polynomial point frequency for arbitrarily many traces. Switch hosts show the order of magnitude is sharp. See [checks](neighbourhood_codes.py).
 
 [Ramsey recovery with extra groups](SurplusGroups.md). A shared palette across repeated templates gives a sharp recovery scale even with logarithmically many extra groups. The order surplus forces dense co-occurrence on actual traces after arbitrary deletions within budget. See [checks](surplus_groups.py).
 
