@@ -61,10 +61,10 @@ $$
 stalls, with $c'$ fixed small and $c$ sufficiently small relative to $c'$. The entire bill $p+R(C+a^2q)+Sa^2(q-1)$ is below $B_j$. Either the balanced conclusion holds, or we reach $S$ stalls. Classify matched edges by how they were found within their assigned block, using type $E_1$ only for an edge inside one of its blockers and type $E_2$ for an edge between blockers. In the latter case all but at most $16|E_2|/b=O_{\delta,a}(C l)$ stalls can supply at least $b/16$ matching edges of type $E_1$ (charge every other stall at least $b/16$ fresh edges of $E_2$). Thus at least half the stalls do so. On each such selection there are $b/16$ distinct blocks with pivots $x$ and matching edges $uv$ forming original triangles $xuv$. Every surviving tip of $uv$ lies in the same paid set $D$ of at most $a^2(q-1)$ points. Each such tip gives an induced diamond with $x$ by four-clique exclusion. These paid sets are disjoint across stalls. The selections need not be disjoint, but each earlier one loses at least $b/8$ points against every later one.
 
 **Where the original tips went.** In the same sampling step for (2) one can require
-$
+$$
              \sum_{uv\in E_1}\frac{1}{d_G(uv)}=O_\delta(n),\qquad
              d_G(uv)=|N_G(u)\cap N_G(v)|,
-$
+$$
 and at most $\lceil10\log n\rceil$ neighbours in $W$ at every vertex. Indeed the chance an edge has a sampled tip is at most $(\lambda/C)d_G(uv)$, so the expected reciprocal sum is $O(n)$. Increase the constant in the Markov bounds to allow both tests. The neighbourhood bound follows by the binomial tail $n(e\lambda/\lceil10\log n\rceil)^{\lceil10\log n\rceil}=o(1)$, where $e$ here denotes Euler's number. Both bounds persist under thinning and are independent of the partition.
 
 In the stall alternative, choose a small constant $\xi>0$ and set $d_*=\xi C/(q l^3)$. Among all charged edges of type $E_1$ fewer than $Sb/64$ have $d_G(uv)<d_*$ by the reciprocal bound. Thus on at least $S/4$ selections at least $b/32$ of the direct matching edges each had at least $d_*$ original tips. If $d_*\ge 4(\lceil10\log n\rceil+a^2 q)$, at least $d_*/2$ of those tips per edge were physically paid **strictly earlier**, outside $W$. This uses $Y=\varnothing$ and counts all current tips in $D$. The tips across different edges can coincide. In particular the large-support case requires a history of earlier purchases, not just a large supply of diamonds at the final step.
