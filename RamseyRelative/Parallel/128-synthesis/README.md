@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning only the part of a batch that pays](AdaptiveSeed.md).** A matching prices partial seed returns on each selection. An explicit family gains order and drops the cap where the same copies without joins raise it. See [checks](adaptive_seed.py).
+**Start with [When two matching bounds reduce to direct deletions](TwoTables.md).** Two fixed tables decompose ordinary copy budgets exactly. Three actual return tables can escape that decomposition. See [checks](two_tables.py).
+
+[Returning only the part of a batch that pays](AdaptiveSeed.md). A matching prices partial seed returns on each selection. An explicit family gains order and drops the cap where the same copies without joins raise it. See [checks](adaptive_seed.py).
 
 [Obtaining simultaneous prices by growing a prescribed seed](ExtensionBatches.md). Each funded test forces a minimal extension with an exact deficit increment for unit requests. The terminal price permits a smaller-cap construction. See [checks](extension_batches.py).
 
