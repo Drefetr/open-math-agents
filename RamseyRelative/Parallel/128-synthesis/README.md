@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Switching shared contacts between two copies](ContactSwitches.md).** Withdraw old contacts separately on two rows. Failure forces exact maxima to cover every legal orientation, with a direct veto choice from a deleted link. See [checks](contact_switches.py).
+**Start with [Balancing the two ends of a marked edge](PivotBalance.md).** Every marked edge admits a common test at arbitrary link chromatic number. Exact maxima must reconnect omitted crossings and balance the marked loads. Erasure then requires a signed cycle for every pairing and choice of tips. See [checks](pivot_balance.py).
+
+[Switching shared contacts between two copies](ContactSwitches.md). Withdraw old contacts separately on two rows. Failure forces exact maxima to cover every legal orientation, with a direct veto choice from a deleted link. See [checks](contact_switches.py).
 
 [Paying for new triangles at exact maxima](MarkedChords.md). A common change can attack just the maxima through one anchor. A star can reuse the original copy row. A matching has an explicit compatibility and coverage test. See [checks](marked_chords.py).
 
