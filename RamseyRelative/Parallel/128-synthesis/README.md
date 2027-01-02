@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sampling whole return options at Ramsey order](SampledReturns.md).** A fractional test combines adaptive returns in the original graph. Sampling shared contact sets forces near-full row entropy even with private changes. See [checks](sampled_returns.py).
+**Start with [Quadratic return prices from ordered deletions](OrderedOptions.md).** One law on safe sets meets every fixed return quota, with a stopped version supported entirely on near-maxima. Adaptive returns admit a common fractional bound. See [checks](ordered_options.py).
+
+[Sampling whole return options at Ramsey order](SampledReturns.md). A fractional test combines adaptive returns in the original graph. Sampling shared contact sets forces near-full row entropy even with private changes. See [checks](sampled_returns.py).
 
 [The sparse-region threshold at Ramsey order](ThresholdBarrier.md). The full threshold sum automatically fails on the large-site scale at a least failure. Separate templates give an exact optimum on a control but also face an order obstruction. See [checks](threshold_barrier.py).
 
