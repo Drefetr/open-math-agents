@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for a return by losing a marked vertex](MarkedVertexReturns.md).** Minimize the number of vertices in triangles at maximum order. An entire marked block and any independent exterior set can be avoided together. At the hub, guard rows can take over vetoes from both endpoints. See [checks](marked_vertex_returns.py).
+**Start with [Sharing omitted contacts across simultaneous returns](PricedAvoidance.md).** Designate a different contact for each site. Each link edge among them costs at most one extra incidence in total. See [checks](priced_avoidance.py).
+
+[Paying for a return by losing a marked vertex](MarkedVertexReturns.md). Minimize the number of vertices in triangles at maximum order. An entire marked block and any independent exterior set can be avoided together. At the hub, guard rows can take over vetoes from both endpoints. See [checks](marked_vertex_returns.py).
 
 [Recursive returns and a two-or-three step dichotomy](RecursiveCredits.md). Recompute the return test after every merge. At maximum order two legal groups need no connecting-path assumption for the uniform-length tree. See [checks](recursive_credits.py).
 
