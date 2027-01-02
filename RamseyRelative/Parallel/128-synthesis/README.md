@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for overlaps along short request paths](PairPaths.md).** Affine sampling prices repeated physical contacts and gives three-edge path packings alongside the universal hub tree. See [checks](pair_paths.py).
+**Start with [One packing across all balanced cuts at the hub](CommonCutPacking.md).** After reserving the rooted tree, one disjoint family of actual conflicts gives three-edge paths across every cut balanced by exterior ownership. See [checks](common_cut_packing.py).
+
+[Paying for overlaps along short request paths](PairPaths.md). Affine sampling prices repeated physical contacts and gives three-edge path packings alongside the universal hub tree. See [checks](pair_paths.py).
 
 [A Ramsey gain from small legal requests](LocalRequests.md). Dense legal triples suffice for superlinear recovery under sparse row overlap. Every balanced partition at maximum order forces a packing of short paths. See [checks](local_requests.py).
 
