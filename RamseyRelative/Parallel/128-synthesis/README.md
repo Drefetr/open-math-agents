@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Resetting shared bare contacts before Ramsey recovery](BankReset.md).** Separate a subpool by changing actual request contacts, including a test with recomputed triangle support. See [checks](bank_reset.py).
+**Start with [Combining a return count and a deficit in one Ramsey template](CombinedTemplate.md).** Colour the positions seeing no reserved label. Even the matching-limited family can pay the full target gain at large width. See [checks](combined_template.py).
+
+[Resetting shared bare contacts before Ramsey recovery](BankReset.md). Separate a subpool by changing actual request contacts, including a test with recomputed triangle support. See [checks](bank_reset.py).
 
 [Keeping shared contacts in the Ramsey payment](OverlapPayment.md). Compute the exact matching loss on one selection and pack witnessed cliques with a two-shore template. See [checks](overlap_payment.py).
 
