@@ -6,6 +6,7 @@ Use distinct left labels. Right labels are local to the right shore.
 Admissibility of the frequency law is a separate mathematical hypothesis.
 """
 from fractions import Fraction as Q
+from math import lcm
 import json
 import sys
 
@@ -13,14 +14,19 @@ import networkx as nx
 
 
 class CutPrices:
-    def __init__(self, seed, ordinary, epsilon):
+    def __init__(self, seed, ordinary, epsilon, weights=None):
         self.rows = {i: frozenset(row) for i, row in seed.items()}
-        self.ordinary = dict(ordinary)
+        self.ordinary = ordinary = {i: Q(str(d)) for i, d in ordinary.items()}
+        right = set().union(*self.rows.values())
+        self.weights = {v: Q(str(weights[v])) if weights is not None else Q(1)
+                        for v in right}
+        self.mass = {i: sum((self.weights[v] for v in row), Q(0))
+                     for i, row in self.rows.items()}
         self.eps = Q(str(epsilon))
         if not 0 < self.eps < 1 or self.rows.keys() & self.ordinary.keys():
             raise ValueError("Need 0 < epsilon < 1 and disjoint left labels")
-        if any(not isinstance(d, int) or d < 0 for d in ordinary.values()):
-            raise ValueError("Ordinary degrees must be nonnegative integers")
+        if any(d < 0 for d in (*ordinary.values(), *self.weights.values())):
+            raise ValueError("Contact weights and ordinary costs must be nonnegative")
         self.gamma = self.eps / 4
         self.prices = {i: Q(d) for i, d in ordinary.items()}
         self.allocation = {}
@@ -35,13 +41,16 @@ class CutPrices:
         # Local problem has already removed the earlier blocks' neighbours.
         # Integer scale avoids tolerances even at simultaneous breakpoints.
         g, scale = self.gamma.numerator, self.gamma.denominator
+        unit = lcm(*(w.denominator for w in self.weights.values()))
+        weight = {v: int(unit*w) for v, w in self.weights.items()}
+        mass = {i: int(unit*w) for i, w in self.mass.items()}
         todo = [self.rows] if self.rows else []
         while todo:
             rows = todo.pop()
             count = len(rows)
             right = set().union(*rows.values())
-            total = g*sum(len(self.rows[i]) for i in rows)+(scale-g)*len(right)
-            denominator = scale*count
+            total = g*sum(mass[i] for i in rows)+(scale-g)*sum(weight[v] for v in right)
+            denominator = scale*count*unit
             price = Q(total, denominator)
             net = nx.DiGraph()
             source, sink = 0, 1
@@ -50,7 +59,7 @@ class CutPrices:
             sellers = {v: (1, v) for v in right}
             # Positive demands go on the source side. Negative demands
             # require a sink arc even if the client has no neighbours.
-            demand = {i: total-count*g*len(self.rows[i]) for i in rows}
+            demand = {i: total-count*g*mass[i] for i in rows}
             supply = sum(max(0, x) for x in demand.values())
             for i, x in demand.items():
                 net.add_edge(source, clients[i], capacity=max(x, 0))
@@ -59,7 +68,7 @@ class CutPrices:
                 for v in rows[i]:
                     net.add_edge(clients[i], sellers[v], capacity=supply+1)
             for v in right:
-                net.add_edge(sellers[v], sink, capacity=(scale-g)*count)
+                net.add_edge(sellers[v], sink, capacity=(scale-g)*count*weight[v])
             flow = nx.algorithms.flow.preflow_push(net, source, sink)
             self.flows += 1
             if flow.graph["flow_value"] == supply:
@@ -87,13 +96,13 @@ class CutPrices:
             todo.append(left)
 
     def verify_prices(self):
-        incoming = {i: self.gamma*len(row) for i, row in self.rows.items()}
+        incoming = {i: self.gamma*w for i, w in self.mass.items()}
         outgoing = dict.fromkeys(set().union(*self.rows.values()), Q(0))
         for (i, v), amount in self.allocation.items():
             assert v in self.rows[i] and amount >= 0
             incoming[i] += amount
             outgoing[v] += amount
-        assert all(z == 1-self.gamma for z in outgoing.values())
+        assert all(z == (1-self.gamma)*self.weights[v] for v, z in outgoing.items())
         assert all(incoming[i] == self.prices[i] for i in incoming)
         minimum = {}
         for i, row in self.rows.items():
@@ -122,8 +131,8 @@ class CutPrices:
             for v in row:
                 t[v] = max(t.get(v, Q(0)), p[i])
         ordinary = sum((p[i]*d for i, d in self.ordinary.items()), Q(0))
-        raw = sum((p[i]*len(row) for i, row in self.rows.items()), Q(0))
-        cost = ordinary+self.gamma*raw+(1-self.gamma)*sum(t.values())
+        raw = sum((p[i]*w for i, w in self.mass.items()), Q(0))
+        cost = ordinary+self.gamma*raw+(1-self.gamma)*sum(self.weights[v]*x for v, x in t.items())
         dual = price*r-sum(caps[i]*max(price-v, 0) for i, v in self.prices.items())
         assert sum(p.values()) == r and dual == cost
         result = dict(p=p, t=t, optimum=cost, dual=dual, threshold=price,
@@ -139,15 +148,20 @@ def checks():
     from scipy.optimize import linprog
     rng = Random(151)
     tests = 0
-    for _ in range(60):
+    for trial in range(120):
         n, m = rng.randint(1, 8), rng.randint(1, 8)
         rows = {i: [v for v in range(m) if rng.random() < 0.4] for i in range(n)}
         other = {i: rng.randrange(9) for i in range(n, 3*n+3)}
-        cp = CutPrices(rows, other, Q(rng.randrange(1, 10), 10))
+        weights = dict.fromkeys(range(m), 1)
+        if trial >= 60:
+            weights = {v: Q(rng.randrange(12), rng.randrange(1, 9)) for v in weights}
+            other = {i: Q(d, rng.randrange(1, 7)) for i, d in other.items()}
+        cp = CutPrices(rows, other, Q(rng.randrange(1, 10), 10),
+                       None if trial < 60 else weights)
         assert cp.flows <= 2*n-1
         size = len(cp.prices)
-        obj = [float(cp.gamma)*len(row) for row in rows.values()]
-        obj += list(other.values())+[float(1-cp.gamma)]*m
+        obj = [float(cp.gamma*sum(weights[v] for v in row)) for row in rows.values()]
+        obj += list(map(float, other.values()))+[float((1-cp.gamma)*w) for w in weights.values()]
         req = []
         for i, row in rows.items():
             for v in row:
@@ -190,7 +204,7 @@ if __name__ == "__main__":
         checks()
     else:
         data = json.load(sys.stdin)
-        cp = CutPrices(data["seed"], data["ordinary"], data["epsilon"])
+        cp = CutPrices(data["seed"], data["ordinary"], data["epsilon"], data.get("weights"))
         print(json.dumps(dict(prices=cp.prices, flows=cp.flows,
                               allocation=[[i, v, z] for (i, v), z in cp.allocation.items()],
                               answers=[cp.solve(**q) for q in data["queries"]]),

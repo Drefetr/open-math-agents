@@ -219,6 +219,10 @@ partition need only be chosen once before sampling. The
 conditional frequency input is needed only for this application,
 not for §§1–4.
 
+The [weighted solver](CutTariff.md#6-unequal-physical-costs)
+accepts the new prices, with ordinary weighted degrees supplied
+as totals. Use the threshold $\lambda r'-K_A$.
+
 The unresolved case is now a graph with this simultaneous
 physical connectivity. Paths certify neither compatible returns
 nor a rank drop. A remaining route to descent would require a

@@ -216,3 +216,37 @@ Use strings for rational data. A positive margin has mathematical
 force only when the graph, projection, available law and Ramsey
 threshold have been verified. The solver does not certify those
 hypotheses. No universal violating cut is established.
+
+## 6. Unequal physical costs
+
+The same solver handles [the partition return LP](CappedPartitions.md#5-a-cut-lp-in-the-same-state).
+Give each right point a nonnegative rational weight $c_v$.
+Replace each ordinary degree by its weighted degree, each seed
+degree likewise and each $t_v$ term by $c_v t_v$. For a common
+denominator $L$, conceptually replace $v$ by $L c_v$ copies
+and multiply ordinary costs by $L$. All copies have the same
+incident seeds, hence the same optimal epigraph value can be
+used. Scale back by $L$. This argument also works for zero
+weights. The implementation aggregates the copies into one
+integer capacity per point. The allocation must now send
+$(1-\gamma)c_v$ in total from each point, where
+$\gamma=\epsilon/4$ is the individual seed charge. As before
+a single allocation handles every feasible query.
+
+Supply an optional weights map covering every right label in
+the seed lists. The ordinary entries must **already** be weighted
+sums. For example
+
+```json
+{"epsilon":"1/2","seed":{"a":["v"],"b":["v"]},"weights":{"v":"3/2"},
+ "ordinary":{"x":"5/2","y":"5/2"},"queries":[{"r":2,"D":4,"B":4}]}
+```
+
+gives primal and dual $107/32$, with a strict margin $21/32$.
+The default weight is one when the map is omitted. For prices
+involving logarithms, use certified rational **upper** bounds
+on costs and a **lower** bound on the threshold to certify a
+strict improvement. All objective coefficients multiply
+nonnegative variables, so this direction of rounding is safe.
+A non-strict result after such rounding need not rule out the
+exact test. The code checks the LP arithmetic only.
