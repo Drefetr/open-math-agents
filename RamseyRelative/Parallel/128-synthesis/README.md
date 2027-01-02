@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Choosing the pivots after the near-maxima](LatePivots.md).** A large candidate pool pays for failed assignments by distinct lost edges. Repeated records now coexist within selections, with tip reuse confined to one pivot at a time. Matching all alternative tips gives full disjointness on a positive fraction or a common affordable support deletion. See [checks](late_pivots.py).
+**Start with [Pricing every blocker of the same pivots](AllBlockers.md).** The flow chooses endpoints and tips jointly. Its cut buys a common regional rank drop. Adaptive failure forces reuse of the same list of partners in every surviving near-maximum. See [checks](all_blockers.py).
+
+[Choosing the pivots after the near-maxima](LatePivots.md). A large candidate pool pays for failed assignments by distinct lost edges. Repeated records now coexist within selections, with tip reuse confined to one pivot at a time. Matching all alternative tips gives full disjointness on a positive fraction or a common affordable support deletion. See [checks](late_pivots.py).
 
 [What the exterior can return against the bank](BankReturns.md). Ramsey order rules out singleton trimming at sublinear total cost. Every large independent pool forces simultaneous disjoint blocker records with tips at almost every site. See [checks](bank_returns.py).
 
