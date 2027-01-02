@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When the eligible actions already buy order](FarSchedules.md).** An exact pair and alternating-cycle test decides a matching in every order. A conflict-free injection recovers order directly in the dense eligibility regime. See [checks](far_schedules.py).
+**Start with [Keeping the sources in a matching recovery](RetainedSources.md).** Retain all sources at unchanged cap. One cover prices actual supporting tips, partial rank drops and matching gains. Arbitrary pairs need records of at most five points. See [checks](retained_sources.py).
+
+[When the eligible actions already buy order](FarSchedules.md). An exact pair and alternating-cycle test decides a matching in every order. A conflict-free injection recovers order directly in the dense eligibility regime. See [checks](far_schedules.py).
 
 [Pricing simultaneous returns by physical blockers](PhysicalHall.md). Discard selected physical blockers once across all sources. A joint avoidance bound supplies compatible actions without a link multiplicity factor. See [checks](physical_hall.py).
 
