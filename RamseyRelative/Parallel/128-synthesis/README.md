@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common separator for deleted triangle tips](PinnedTriangles.md).** Shared tips propagate deletion constraints across arbitrarily long paths. One weighted separator pays for both those paths and edges losing their final support. See [checks](pinned_triangles.py).
+**Start with [Choosing the deletion by residual vertex weights](WeightedFans.md).** Either a single triangle or a pair sharing vertices can be paid at every step until one common deletion is funded or the marginal bound holds. The leading coefficient improves from 2/9 to 23/90. See [checks](weighted_fans.py).
+
+[A common separator for deleted triangle tips](PinnedTriangles.md). Shared tips propagate deletion constraints across arbitrarily long paths. One weighted separator pays for both those paths and edges losing their final support. See [checks](pinned_triangles.py).
 
 [One omission law from surviving traces](SurvivorTraces.md). A response found after a Ramsey-priced deletion can serve several regions together. Weighted independent rows price the uncovered part of each trace. See [checks](survivor_traces.py).
 
