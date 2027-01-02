@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recovering sites from densely connected traces](TraceBatches.md).** Sampling several independent contacts at each site allows linear external degree on disjoint traces for polynomially subquadratic recovery. The same test prices repeated ownership and forces physical cross contacts under deletions. See [checks](trace_batches.py).
+**Start with [Sharing one physical contact across overlapping traces](SharedBits.md).** The degree threshold for polynomially subquadratic recovery is sharp to constants in terms of point frequency. Opposite shores witness sharpness. See [checks](shared_bits.py).
+
+[Recovering sites from densely connected traces](TraceBatches.md). Sampling several independent contacts at each site allows linear external degree on disjoint traces for polynomially subquadratic recovery. The same test prices repeated ownership and forces physical cross contacts under deletions. See [checks](trace_batches.py).
 
 [Ramsey recovery with different independent contacts at each site](SitePruning.md). Resolving clashes at individual sites preserves Ramsey scale up to a growing degree bound. Failure forces recurrent traces or a bounded-degree packing of actual edges after common deletions. See [checks](site_pruning.py).
 
