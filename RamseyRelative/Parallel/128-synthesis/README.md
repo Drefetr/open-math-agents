@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying physical deletions and lost returns in the same sample](SharedBills.md).** An independent sample meets a hard shared budget and keeps a guaranteed marginal for every candidate. The direct smaller-cap test allows arbitrary user graphs and gives simultaneous dispersed records. The stronger linear version uses the Davies preprint. See [checks](shared_bills.py).
+**Start with [One price for rank loss and disappearing support](SupportPrice.md).** One remainder charges every rank drop and every loss of a second tip jointly. A common probe allows bounded reuse and simultaneous label deletion on every qualifying selection. See [checks](support_price.py).
+
+[Paying physical deletions and lost returns in the same sample](SharedBills.md). An independent sample meets a hard shared budget and keeps a guaranteed marginal for every candidate. The direct smaller-cap test allows arbitrary user graphs and gives simultaneous dispersed records. The stronger linear version uses the Davies preprint. See [checks](shared_bills.py).
 
 [Disjoint records witnessed together](LiveBatches.md). One near-maximum selection survives deleting every matched label simultaneously. Taking any of those labels forces disjoint omissions from that selection, even for competing safe sets using arbitrary outsiders. See [checks](live_batches.py).
 
