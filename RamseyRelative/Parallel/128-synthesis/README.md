@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Which old edges can survive a paired split?](SplitSupports.md)** Connected exposed edges require one common site. Redundant contacts can be stripped simultaneously, and one weighted record can exclude many selections. See [checks](split_supports.py).
+**Start with [The logarithmic scale for local growth](LocalEntropy.md).** The separated count in PairedRecovery already follows from order and degree in the relevant range. Arbitrarily close to Ramsey order, the whole sublogarithmic range can still contain only one maximal selection. See [checks](local_entropy.py).
+
+[Which old edges can survive a paired split?](SplitSupports.md) Connected exposed edges require one common site. Redundant contacts can be stripped simultaneously, and one weighted record can exclude many selections. See [checks](split_supports.py).
 
 [Recovering order by splitting old vertices in pairs](PairedRecovery.md). A sparse family of separated selections funds a larger graph even at full union and without rank loss. Every opening in the stated range therefore forces many separated maximal selections at one deficit. See [checks](paired_recovery.py).
 
