@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Independent returns from the cost of enforcing them](IndependentPrices.md).** Cheap internal lists allow exact independent frequencies. A separate average-price test removes all pair charges with an additive reserve. Both use the cited preprint. See [checks](independent_prices.py).
+**Start with [Combining returns that remove all tips together](TipBatches.md).** A common transversal meets every cheap small group. The finite packing and rounding proof allows overlapping groups and cross triangles and uses no asymptotic independence estimate. See [checks](tip_batches.py).
+
+[Independent returns from the cost of enforcing them](IndependentPrices.md). Cheap internal lists allow exact independent frequencies. A separate average-price test removes all pair charges with an additive reserve. Both use the cited preprint. See [checks](independent_prices.py).
 
 [Paying only when two selected endpoints coexist](PairPrices.md). Exact diffuse frequencies admit simultaneous upper bounds on edge probabilities. This lets the recovery keep unused pivots and price two-pivot triangles jointly. See [checks](pair_prices.py).
 
