@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for a second row with exterior paths](ExteriorPaths.md).** Exterior contacts repair the entire subdivision family. A failed installation forces disjoint paths in one selection, including a version for marked requests. See [checks](exterior_paths.py).
+**Start with [Transferring one row price to a Ramsey template](TransferredPrices.md).** One set of bare contacts transfers the full price to multiple rows. This repairs the long paths and gives a joint test at marked requests. See [checks](transferred_prices.py).
+
+[Paying for a second row with exterior paths](ExteriorPaths.md). Exterior contacts repair the entire subdivision family. A failed installation forces disjoint paths in one selection, including a version for marked requests. See [checks](exterior_paths.py).
 
 [Moving a common set of contacts to every test site](MovingColumns.md). Both heavy assignment controls admit repair. Complete cuts give simultaneous interval bounds and disjoint paths against a fixed selection. A growing family resists all common transfers. See [checks](moving_columns.py).
 
