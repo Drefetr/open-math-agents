@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Turning forced returns into an extra vertex](TwinRows.md).** Two bare rows compete for the same forced contacts. Weighted selection prices the still unpaid demands in both rows. On one family the exact compatibility threshold is chromatic even at unbounded transversal cost. See [checks](twin_rows.py).
+**Start with [Splitting adjacent pivots against a common deletion](AdjacentSplits.md).** A single contact between two pairs handles every shared triangle tip. This gives a regional smaller-cap bound and a linear gain on a family where independent groups fall short. See [checks](adjacent_splits.py).
+
+[Turning forced returns into an extra vertex](TwinRows.md). Two bare rows compete for the same forced contacts. Weighted selection prices the still unpaid demands in both rows. On one family the exact compatibility threshold is chromatic even at unbounded transversal cost. See [checks](twin_rows.py).
 
 [Returning a marked neighbour through successive implications](ForcedLinkReturns.md). A fully marked pivot admits a test using forced replacements at arbitrary depth. One family drops exactly one rank for two vertices while every fixed round limit has unbounded hitting cost. See [checks](forced_link_returns.py).
 
