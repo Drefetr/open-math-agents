@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping the tips disjoint in one near-maximum](CommonTipPacking.md).** Peeling and sampling give a pool protected against concentrated tip losses even after seeing the selection. Whole pair certificates now have disjoint exterior tips across pairs in that same selection. See [checks](common_tip_packing.py).
+**Start with [Returning both tips of a diamond](DiamondReturns.md).** One omitted endpoint can buy two returns. Mixed contacts encode arbitrary graphs, but on a sampled pool a weighted bound forces extra blockers or dense actual conflicts between exterior tips. See [checks](diamond_returns.py).
+
+[Keeping the tips disjoint in one near-maximum](CommonTipPacking.md). Peeling and sampling give a pool protected against concentrated tip losses even after seeing the selection. Whole pair certificates now have disjoint exterior tips across pairs in that same selection. See [checks](common_tip_packing.py).
 
 [Whole prescribed groups with disjoint exterior evidence](WholeGroups.md). The groups in a linear batch can be matched all at once for every projection. Reopening on fresh pairs gives superlinear total size with growing batches and reserved tips. See [checks](whole_groups.py).
 
