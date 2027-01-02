@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Prescribing frequencies in a single safe-set law](PrescribedMass.md).** At Ramsey order all sufficiently diffuse target marginals can be realized exactly at a common sublinear size. Two-sided bounds extend closer to the cap. See [checks](prescribed_mass.py).
+**Start with [Retaining prescribed points with a linear independent reserve](ReserveActivation.md).** Simultaneous activations preserve pair collisions at linear size and improve the scale of exact prescribed frequencies, conditional on the cited independence estimate. See [checks](reserve_activation.py).
+
+[Prescribing frequencies in a single safe-set law](PrescribedMass.md). At Ramsey order all sufficiently diffuse target marginals can be realized exactly at a common sublinear size. Two-sided bounds extend closer to the cap. See [checks](prescribed_mass.py).
 
 [Choosing the deletion by residual vertex weights](WeightedFans.md). Either a single triangle or a pair sharing vertices can be paid at every step until one common deletion is funded or the marginal bound holds. The leading coefficient improves from 2/9 to 23/90. See [checks](weighted_fans.py).
 
