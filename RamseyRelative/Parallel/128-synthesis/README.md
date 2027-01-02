@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Compressing only some anchor groups](AnchorCompression.md).** Partial replacement compares all depths at their own Ramsey prices. A support-sensitive transversal gives the exact last-copy cost and separates groups of the same width. See [checks](anchor_compression.py).
+**Start with [Extending an anchor group before paying for compression](AnchorExtensions.md).** Copies can use slack on the selections where their labels repeat. The exact template test forces a joint host and Ramsey maximum witness at maximum order. See [checks](anchor_extensions.py).
+
+[Compressing only some anchor groups](AnchorCompression.md). Partial replacement compares all depths at their own Ramsey prices. A support-sensitive transversal gives the exact last-copy cost and separates groups of the same width. See [checks](anchor_compression.py).
 
 [Paying for a template with selection-dependent returns](PaidTemplates.md). One payment handles mixed selections while the return count adapts to the surviving sites. Diamond payments and deletion-resistant selectors separate this from disjoint recovery below first-failure order. See [checks](paid_templates.py).
 
