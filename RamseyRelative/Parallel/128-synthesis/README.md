@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning the hub on closed requests](ClosedRequests.md).** A selection exhausting its labels must also take every request reachable from them. This permits full recovery across arbitrarily many compatibility components. See [checks](closed_requests.py).
+**Start with [A prescribed bipartition of the contact tree](TerminalBanks.md).** Two legal groups linked by one compatible path force a spanning tree across that split at maximum order. The same construction pays for intersecting rows in a smaller-cap reduction. See [checks](terminal_banks.py).
+
+[Returning the hub on closed requests](ClosedRequests.md). A selection exhausting its labels must also take every request reachable from them. This permits full recovery across arbitrarily many compatibility components. See [checks](closed_requests.py).
 
 [Dropping one rank with cyclic tip conflicts](MixedHubRows.md). Full rows and separate tip vetoes on the same sites give a smaller-cap reduction even with cycles and overlapping link pentagons. See [checks](mixed_hub_rows.py).
 
