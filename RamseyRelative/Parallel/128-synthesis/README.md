@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Disjoint blockers for a prescribed safe set at all return depths](BalancedBlockers.md).** One packing in the original graph controls every sorted load and gives nested simultaneous returns. A depth cutoff keeps the witnessing selections near the cap. See [checks](balanced_blockers.py).
+**Start with [Disjoint near-maxima with all internal edges supported outside their union](ExternalBank.md).** A common reserve protects a growing bank under arbitrary deletions within the bank. Many bases force large disjoint conflict families against many fixed selections, for every sufficiently large label subset. See [checks](external_bank.py).
+
+[Disjoint blockers for a prescribed safe set at all return depths](BalancedBlockers.md). One packing in the original graph controls every sorted load and gives nested simultaneous returns. A depth cutoff keeps the witnessing selections near the cap. See [checks](balanced_blockers.py).
 
 [Short paths with no shared external tips](CappedPartitions.md). A capped credit pays for physical witness loss across parts. The cut LP now prices a fixed split and sampled contacts together. See [checks](capped_partitions.py).
 
