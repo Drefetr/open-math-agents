@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping only contacts that pay for the bank](BankTrimming.md).** Conditional returns and a fractional matching test allow common neighbours to be bypassed without deleting them. See [checks](bank_trimming.py).
+**Start with [What the exterior can return against the bank](BankReturns.md).** Ramsey order rules out singleton trimming at sublinear total cost. Every large independent pool forces simultaneous disjoint blocker records with tips at almost every site. See [checks](bank_returns.py).
+
+[Keeping only contacts that pay for the bank](BankTrimming.md). Conditional returns and a fractional matching test allow common neighbours to be bypassed without deleting them. See [checks](bank_trimming.py).
 
 [Wiring the recorded blocker points](BankWiring.md). A fixed placement gives a smaller-cap test and forces fresh blockers if the recovery fails. A cycle family separates the conditional rank test from deletion at the same drop. See [checks](bank_wiring.py).
 
