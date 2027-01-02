@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One missing vertex for an entire tree of requests](TreeExtensions.md).** At maximum order a connected opening costs one unit in the Ramsey transversal bound. Rooted completions force ancestor closure. Every joint row meets every admissible completion in at least two points. See [checks](tree_extensions.py).
+**Start with [Comparing all link types in one extremizer](AllLinkTypes.md).** All marked hubs get a rooted routing theorem for lower and eligible tied centres. Every marked vertex has a length-three path to every non-neighbour, even with essential bare edges. No link has a nontrivial bipartite component. See [checks](all_link_types.py).
+
+[One missing vertex for an entire tree of requests](TreeExtensions.md). At maximum order a connected opening costs one unit in the Ramsey transversal bound. Rooted completions force ancestor closure. Every joint row meets every admissible completion in at least two points. See [checks](tree_extensions.py).
 
 [A Ramsey count across all compulsory pairs](ExcessPairs.md). Most pairs in a linear compulsory unmarked set require opposing full maxima and an odd path under every crossing projection. New contacts repair a family where even arbitrary omissions of old contacts fail. See [checks](excess_pairs.py).
 
