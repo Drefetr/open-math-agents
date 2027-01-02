@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Charging the deficit instead of bounding the trace list](ContactInformation.md).** One first-failure law tests every description chosen after seeing the installation. A weighted sum covers exponentially many indispensable traces on a linear-size host. See [checks](contact_information.py).
+**Start with [The sparse-region threshold at Ramsey order](ThresholdBarrier.md).** The full threshold sum automatically fails on the large-site scale at a least failure. Separate templates give an exact optimum on a control but also face an order obstruction. See [checks](threshold_barrier.py).
+
+[Charging the deficit instead of bounding the trace list](ContactInformation.md). One first-failure law tests every description chosen after seeing the installation. A weighted sum covers exponentially many indispensable traces on a linear-size host. See [checks](contact_information.py).
 
 [One law on actual excesses for deletion and sparse regions](ExcessLaw.md). A common fixed point couples deletion and contact choices. Surviving points have a simultaneous frequency bound and every allowed region must miss the same law at a quantified rate. See [checks](excess_law.py).
 
