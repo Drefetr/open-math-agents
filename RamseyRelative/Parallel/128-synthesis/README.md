@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Forcing three steps even with common neighbours](OrderedVetoes.md).** Ordered placement allows shared hub contacts to survive the deletion test. Every hub route has three steps with one use per role. Pair comparison bypasses all identical higher components. See [checks](ordered_vetoes.py).
+**Start with [Spending a shared deletion on both routing and recovery](JointCutCredit.md).** A Ramsey template and the rooted forest shortage draw on one deletion budget. Concentration must survive outside the chosen cut. See [checks](joint_cut_credit.py).
+
+[Forcing three steps even with common neighbours](OrderedVetoes.md). Ordered placement allows shared hub contacts to survive the deletion test. Every hub route has three steps with one use per role. Pair comparison bypasses all identical higher components. See [checks](ordered_vetoes.py).
 
 [Comparing all link types in one extremizer](AllLinkTypes.md). All marked hubs get a rooted routing theorem for lower and eligible tied centres. Every marked vertex has a length-three path to every non-neighbour, even with essential bare edges. No link has a nontrivial bipartite component. See [checks](all_link_types.py).
 
