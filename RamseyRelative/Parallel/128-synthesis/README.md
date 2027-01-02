@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Optimizing the repeated-contact test](CutTariff.md).** One flow decomposition prices every admissible size and frequency bound on the fixed projection. The [exact solver](cut_tariff.py) returns primal and dual certificates.
+**Start with [Paying only when two selected endpoints coexist](PairPrices.md).** Exact diffuse frequencies admit simultaneous upper bounds on edge probabilities. This lets the recovery keep unused pivots and price two-pivot triangles jointly. See [checks](pair_prices.py).
+
+[Optimizing the repeated-contact test](CutTariff.md). One flow decomposition prices every admissible size and frequency bound on the fixed projection. The [exact solver](cut_tariff.py) returns primal and dual certificates.
 
 [Exact frequencies at linear size](LinearFrequencies.md). Two independent parts need only avoid bare contacts. This gives exact diffuse frequencies at a fixed fraction of the cap, with large targets and joint retention on an independent seed, conditional on the cited weighted independence theorem. See [checks](linear_frequencies.py).
 
