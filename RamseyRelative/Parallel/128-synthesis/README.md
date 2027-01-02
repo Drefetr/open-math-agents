@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying a Ramsey template from one active blocker](SubstituteRows.md).** A single blocked request can supply every selected site through distinct exterior substitutes. At maximum order the residual blockers have transversal cost at least M(t)-2t. See [checks](substitute_rows.py).
+**Start with [Many complete groups blocked in one selection](GroupedReturns.md).** Each anchor can return a different pivot depending on the selection. One near-maximum must support simultaneous matchings on growing subcollections even after common deletions. See [checks](grouped_returns.py).
+
+[Paying a Ramsey template from one active blocker](SubstituteRows.md). A single blocked request can supply every selected site through distinct exterior substitutes. At maximum order the residual blockers have transversal cost at least M(t)-2t. See [checks](substitute_rows.py).
 
 [Reusing retained labels across a matching](CodedVeto.md). Binary columns price compatible surplus on actual traces. A family with arbitrarily many blocks recovers exactly 2u-1 sites where independent copies and label deletions recover at most u net. See [checks](coded_veto.py).
 
