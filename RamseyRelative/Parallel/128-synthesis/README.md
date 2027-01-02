@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Choosing the deletion by residual vertex weights](WeightedFans.md).** Either a single triangle or a pair sharing vertices can be paid at every step until one common deletion is funded or the marginal bound holds. The leading coefficient improves from 2/9 to 23/90. See [checks](weighted_fans.py).
+**Start with [Prescribing frequencies in a single safe-set law](PrescribedMass.md).** At Ramsey order all sufficiently diffuse target marginals can be realized exactly at a common sublinear size. Two-sided bounds extend closer to the cap. See [checks](prescribed_mass.py).
+
+[Choosing the deletion by residual vertex weights](WeightedFans.md). Either a single triangle or a pair sharing vertices can be paid at every step until one common deletion is funded or the marginal bound holds. The leading coefficient improves from 2/9 to 23/90. See [checks](weighted_fans.py).
 
 [A common separator for deleted triangle tips](PinnedTriangles.md). Shared tips propagate deletion constraints across arbitrarily long paths. One weighted separator pays for both those paths and edges losing their final support. See [checks](pinned_triangles.py).
 
