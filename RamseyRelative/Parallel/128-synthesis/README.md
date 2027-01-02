@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Forcing from tight selections](LiveForcing.md).** Every paid round needs actual witnesses using the preceding support. Crediting the restoring roots can stop arbitrarily many rounds. A Ramsey-scale control separates this from local forcing at every opening. See [checks](live_forcing.py).
+**Start with [When a tight witness reaches an original maximum](WitnessLifts.md).** Minimal witnesses give strict Hall expansion. A lift forces a common return tree, and a failed lift gives extra matching edges. An entire forced link can have unbounded gap in every list order. See [checks](witness_lifts.py).
+
+[Forcing from tight selections](LiveForcing.md). Every paid round needs actual witnesses using the preceding support. Crediting the restoring roots can stop arbitrarily many rounds. A Ramsey-scale control separates this from local forcing at every opening. See [checks](live_forcing.py).
 
 [Least triangle support with unrestricted changes to root rows](ForcedRows.md). A polynomial closure realizes all mandatory triangles and optimizes unconditional returns and doubles on a fixed independent opening without private repairs. See [checks](forced_rows.py).
 

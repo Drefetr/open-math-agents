@@ -74,10 +74,10 @@ $$
 In particular a singleton opening never needs a second paid round. More generally a positive round needs a selection with more than $C-|I|+1$ points even if arbitrarily many of its new edges come from the same site.
 
 There is also a physical restriction on the new support. On the same $S$ let $P^-$ be the lists before this round's automatic additions, $K=A_{P^-}(S)-A_P(S)$ and $H$ the graph on $S$ of edges in $D_t-D_{t-1}$. For **every** vertex cover $X$ of $H$,
-$
+$$
  |X|\ \ge\ |K|+|A_{P^-}(S-X)-A_{P^-}(S)|
        \ \ge\ 1+|J\cap A_{P^-}(S)|.
-$
+$$
 Indeed the previous inequality (1) applies on $S-X$ and the current one is tight on $S$. The new pivot is in $K$ along with every previously answering member of $J$. In particular if a single point kills all new support, every restoring root was already blocked and remains blocked even after deleting that point. This restriction uses actual simultaneous blockers, including bare contacts.
 
 **Why this choice matters.** Here is a construction in which plain minimal extensions can take arbitrarily many rounds, whereas automatic credit stops all further forcing. Take $m\ge2$ independent roots. The first sees a seven-cycle and a chord joining two vertices at distance three. For each subsequent root take the preceding chord as its incoming edge. Between its ends draw a path of length six with fresh internal vertices. The root sees all seven path points. Add an outgoing chord joining positions 1 and 4 on this path (positions start at 0), except in the last block. Consecutive blocks intersect in just the shared edge. Write $L$ for the union on the path and cycle vertices. It is triangle-free by edge gluing. Give each initial cycle edge and each path edge a private exterior tip with a private leaf. No chord receives such a tip.
