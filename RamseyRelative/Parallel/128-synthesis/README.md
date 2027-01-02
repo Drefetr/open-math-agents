@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common remainder at the original Ramsey price](PriceRemainder.md).** A single deletion enforces the chosen average price at every remaining depth. Lost supports must supply matchings into actual selections. A connected family approaching Ramsey order concentrates the obstruction at one deleted point. See [checks](price_remainder.py).
+**Start with [How many returns can share one deletion?](CommonTipCost.md)** A common deletion of size u serves only O(u) singleton returns. Every vertex simultaneously receives two disjoint bare or diamond records with bounded resource use. See [checks](common_tip_cost.py).
+
+[A common remainder at the original Ramsey price](PriceRemainder.md). A single deletion enforces the chosen average price at every remaining depth. Lost supports must supply matchings into actual selections. A connected family approaching Ramsey order concentrates the obstruction at one deleted point. See [checks](price_remainder.py).
 
 [Combining returns that remove all tips together](TipBatches.md). A common transversal meets every cheap small group. The finite packing and rounding proof allows overlapping groups and cross triangles and uses no asymptotic independence estimate. See [checks](tip_batches.py).
 
