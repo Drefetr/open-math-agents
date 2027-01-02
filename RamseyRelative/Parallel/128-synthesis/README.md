@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping the sources in a matching recovery](RetainedSources.md).** Retain all sources at unchanged cap. One cover prices actual supporting tips, partial rank drops and matching gains. Arbitrary pairs need records of at most five points. See [checks](retained_sources.py).
+**Start with [Realizing all extensions of a safe set](ConditionalShadows.md).** One six-vertex pattern controls exact realization for arbitrary safe seeds. First failure forces disjoint bare edges or patterns. The linear packing uses the cited preprint. See [checks](conditional_shadows.py).
+
+[Keeping the sources in a matching recovery](RetainedSources.md). Retain all sources at unchanged cap. One cover prices actual supporting tips, partial rank drops and matching gains. Arbitrary pairs need records of at most five points. See [checks](retained_sources.py).
 
 [When the eligible actions already buy order](FarSchedules.md). An exact pair and alternating-cycle test decides a matching in every order. A conflict-free injection recovers order directly in the dense eligibility regime. See [checks](far_schedules.py).
 
