@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Let the Ramsey selection choose the exchange](AlternativeTips.md).** Mutually exclusive alternatives can count separately toward Ramsey order. Shared pivot savings give a weighted return bound. An infinite control separates the inverse thresholds. See [checks](alternative_tips.py).
+**Start with [Paying once for a shared switch](SwitchCuts.md).** A selection-dependent cut clears competing demands. Almost every switch must support a one-index path on a near-maximum exterior selection. See [checks](switch_cuts.py).
+
+[Let the Ramsey selection choose the exchange](AlternativeTips.md). Mutually exclusive alternatives can count separately toward Ramsey order. Shared pivot savings give a weighted return bound. An infinite control separates the inverse thresholds. See [checks](alternative_tips.py).
 
 [One pivot can release a whole set of exterior tips](SharedDiamondPayments.md). One omission can pay for many simultaneous returns. A joint packing charges extra blockers and triangle witnesses on the same selection. See [checks](shared_diamond_payments.py).
 

@@ -88,7 +88,7 @@ works for **any** such assignment and a weighted independence bound.
 There is a further saving when several tokens requesting the
 same forest edge are pairwise adjacent in $K$. Their inclusion
 events are disjoint. Thus the maximum in (3) can be replaced by
-the maximum sum of $q_i$ over a clique in $K[L_ecap V(K)]$.
+the maximum sum of $q_i$ over a clique in $K[L_e\cap V(K)]$.
 In particular the two alternatives of one vertex may both
 contribute to this sum.
 
