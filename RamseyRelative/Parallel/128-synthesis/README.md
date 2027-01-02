@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recovering an exceptional deletion with two cap bounds](RelayRecovery.md).** Relay labels pay for smaller selections, while a Hall-deficient list pools tests of deleted terminals. See [checks](relay_recovery.py).
+**Start with [Paying for missing relay contacts once](SharedRelayLoss.md).** A matching pays shared omissions at arbitrary slack. In the tight two-shore case a single selection supplies all matched blockers, including the split-triangle alternative. See [checks](shared_relay_loss.py).
+
+[Recovering an exceptional deletion with two cap bounds](RelayRecovery.md). Relay labels pay for smaller selections, while a Hall-deficient list pools tests of deleted terminals. See [checks](relay_recovery.py).
 
 [A common deletion price across all hubs](RankResilience.md). A nested sequence of exceptional sets confines every cheap shortage. In particular a bounded set hits all deficient five-point candidate pairs, even at different hubs. See [checks](rank_resilience.py).
 
