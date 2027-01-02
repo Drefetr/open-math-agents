@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A contact tree for arbitrary shores](MixedContactTrees.md).** The two groups need no legal joint rows. Their internal conflicts supply three-edge paths, and bare shared edges need no extra contact charge. See [checks](mixed_contact_trees.py).
+**Start with [Recursive returns and a two-or-three step dichotomy](RecursiveCredits.md).** Recompute the return test after every merge. At maximum order two legal groups need no connecting-path assumption for the uniform-length tree. See [checks](recursive_credits.py).
+
+[A contact tree for arbitrary shores](MixedContactTrees.md). The two groups need no legal joint rows. Their internal conflicts supply three-edge paths, and bare shared edges need no extra contact charge. See [checks](mixed_contact_trees.py).
 
 [A prescribed bipartition of the contact tree](TerminalBanks.md). Two legal groups linked by one compatible path force a spanning tree across that split at maximum order. The same construction pays for intersecting rows in a smaller-cap reduction. See [checks](terminal_banks.py).
 
