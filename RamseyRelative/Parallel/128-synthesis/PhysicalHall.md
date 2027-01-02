@@ -34,9 +34,9 @@ Install all chosen contacts. Active source points and active target ends are dis
 
 Put $W=T\cap U$. Each target in $J(W)$ is free. A selected triggering point forbids every edge in its assigned link by a triangle. Its contacts to originally bare neighbours of that target are bare since those neighbours are isolated there and the third rule prevents interference.
 **Two comparisons in the same original graph.** Keep $T$ and add all $|J(W)|$ free targets. Alternatively discard $W$, then add those targets and **all** $m$ sources. The discarded points hit every firing source blocker, including when one point accounts for many sources. Targets alone are independent. When returning sources too, a triangle with two returned pivots and one surviving point would use a source and hence a discarded common neighbour. Safety of the opened union handles all internal constraints. Consequently
-$
+$$
  C-|T|\ \ge\ |J(W)|+\max(0,m-|W|).
-$
+$$
 This proves (2) under (3). A uniform shortfall at most $b<m$ gives drop $m-b$. The second comparison can change the selection and need not be a literal extension.
 
 There is also a stronger deterministic version. Let $c_T$ be the minimum number of points of $T$ and source labels meeting all sets $\{i\}\cup E$ for source blockers $E\subseteq T$ at $i$, **together with** the sets of two opened pivots and a selected common neighbour, omitting any target label from these sets. Discard the chosen physical points and omit the chosen source labels. The same argument gives $C-|T|\ge |J(W)|+m-c_T$. In particular $c_T$ is at most $d(W)$ and, when the opened union is independent, at most the number of blocked sources. Thus one test includes the undisturbed return of [PooledJoins](PooledJoins.md) and mixtures of both methods.

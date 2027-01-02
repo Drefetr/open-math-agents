@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pricing simultaneous returns by physical blockers](PhysicalHall.md).** Discard selected physical blockers once across all sources. A joint avoidance bound supplies compatible actions without a link multiplicity factor. See [checks](physical_hall.py).
+**Start with [When the eligible actions already buy order](FarSchedules.md).** An exact pair and alternating-cycle test decides a matching in every order. A conflict-free injection recovers order directly in the dense eligibility regime. See [checks](far_schedules.py).
+
+[Pricing simultaneous returns by physical blockers](PhysicalHall.md). Discard selected physical blockers once across all sources. A joint avoidance bound supplies compatible actions without a link multiplicity factor. See [checks](physical_hall.py).
 
 [Switching before a smaller-cap join](SwitchJoins.md). Choose the switches and the return cover jointly. With a prescribed cover, a fractional deletion test rounds within a factor of four. See [checks](switch_joins.py).
 
