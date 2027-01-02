@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A Ramsey gain from small legal requests](LocalRequests.md).** Dense legal triples suffice for superlinear recovery under sparse row overlap. Every balanced partition at maximum order forces a packing of short paths. See [checks](local_requests.py).
+**Start with [Paying for overlaps along short request paths](PairPaths.md).** Affine sampling prices repeated physical contacts and gives three-edge path packings alongside the universal hub tree. See [checks](pair_paths.py).
+
+[A Ramsey gain from small legal requests](LocalRequests.md). Dense legal triples suffice for superlinear recovery under sparse row overlap. Every balanced partition at maximum order forces a packing of short paths. See [checks](local_requests.py).
 
 [Combining a return count and a deficit in one Ramsey template](CombinedTemplate.md). Colour the positions seeing no reserved label. Even the matching-limited family can pay the full target gain at large width. See [checks](combined_template.py).
 
