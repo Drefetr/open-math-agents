@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Full quadratic quotas for adaptive returns](AdaptiveQuotas.md).** A product maximizer handles all adaptive menus simultaneously. Rounding whole payments gives a regional improvement on near-maxima and a uniform smaller-cap test. See [checks](adaptive_quotas.py).
+**Start with [Charging only simultaneously active tips](ActiveTipPrices.md).** One family of disjoint near-maxima tests both directions of every pair. An adaptive return recovers almost a whole region where every fixed return at the same budget is sublinear. See [checks](active_tip_prices.py).
+
+[Full quadratic quotas for adaptive returns](AdaptiveQuotas.md). A product maximizer handles all adaptive menus simultaneously. Rounding whole payments gives a regional improvement on near-maxima and a uniform smaller-cap test. See [checks](adaptive_quotas.py).
 
 [Quadratic return prices from ordered deletions](OrderedOptions.md). One law on safe sets meets every fixed return quota, with a stopped version supported entirely on near-maxima. Adaptive returns admit a common fractional bound. See [checks](ordered_options.py).
 
