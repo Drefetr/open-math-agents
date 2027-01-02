@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Omission requests above one half](MixedOmissions.md).** A priority rule handles high and low requests together. Every triangle-free region admits a law strictly below half at first-failure order. Concentration at half forces a weighted triangle cover constraint with two deletion lists. See [checks](mixed_omissions.py).
+**Start with [One omission law from surviving traces](SurvivorTraces.md).** A response found after a Ramsey-priced deletion can serve several regions together. Weighted independent rows price the uncovered part of each trace. See [checks](survivor_traces.py).
+
+[Omission requests above one half](MixedOmissions.md). A priority rule handles high and low requests together. Every triangle-free region admits a law strictly below half at first-failure order. Concentration at half forces a weighted triangle cover constraint with two deletion lists. See [checks](mixed_omissions.py).
 
 [Scheduling omissions gives a full fractional triangle packing](ScheduledTriangles.md). The cover itself sets the requests. One packing supports three simultaneous choices and raises the grouped deletion coefficient from 4/27 to 2/9. See [checks](scheduled_triangles.py).
 
