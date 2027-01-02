@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping whole links and forcing simultaneous four-step paths](PaletteRecovery.md).** After arbitrary deletions, a large distance-five packing returns almost its full rank. At distance four one selection must supply paths through the actual blockers. See [checks](palette_recovery.py).
+**Start with [A common Ramsey price for paths of lengths two to four](ShortPathPrice.md).** Any independent pool at the stated scale forces a joint packing with bounded use of internal vertices. The construction handles edges between different links. See [checks](short_path_price.py).
+
+[Keeping whole links and forcing simultaneous four-step paths](PaletteRecovery.md). After arbitrary deletions, a large distance-five packing returns almost its full rank. At distance four one selection must supply paths through the actual blockers. See [checks](palette_recovery.py).
 
 [A paired Ramsey graph on groups of split pivots](PairedGroups.md). Two template positions per reserve handle both orientations of arbitrarily many pivots. The matching costs no Ramsey order. A family attains the bound on simultaneous blocked reserves. See [checks](paired_groups.py).
 
