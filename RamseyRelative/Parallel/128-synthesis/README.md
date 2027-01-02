@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Choosing full and exclusive rows on the same Ramsey anchor](MixedAnchorRows.md).** The exact signed constraints count every available old label. Mixing can recover linearly more sites than either uniform policy. See [checks](mixed_anchor_rows.py).
+**Start with [Spending the remaining order budget on both sides of a copy installation](OppositeRows.md).** Three exact prices combine opposite extensions and bound two prescribed deficits in sum. See [checks](opposite_rows.py).
+
+[Choosing full and exclusive rows on the same Ramsey anchor](MixedAnchorRows.md). The exact signed constraints count every available old label. Mixing can recover linearly more sites than either uniform policy. See [checks](mixed_anchor_rows.py).
 
 [One Ramsey anchor for a group with shared neighbours](SharedBlockerAnchors.md). A common restoration cover pays even with unbounded overlap. A failed installation requires simultaneous disjoint blockers, with a packing at smaller caps. See [checks](shared_blocker_anchors.py).
 
