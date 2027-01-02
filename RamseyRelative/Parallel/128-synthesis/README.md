@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A common Ramsey price for paths of lengths two to four](ShortPathPrice.md).** Any independent pool at the stated scale forces a joint packing with bounded use of internal vertices. The construction handles edges between different links. See [checks](short_path_price.py).
+**Start with [Keeping shared neighbours and pricing distinct blockers](SharedBlockers.md).** A matching prices losses on one selected set. Even points seeing every centre can stay. On a family with no disjoint ownership, the worst exchange loss is optimal against arbitrary bare additions. See [checks](shared_blockers.py).
+
+[A common Ramsey price for paths of lengths two to four](ShortPathPrice.md). Any independent pool at the stated scale forces a joint packing with bounded use of internal vertices. The construction handles edges between different links. See [checks](short_path_price.py).
 
 [Keeping whole links and forcing simultaneous four-step paths](PaletteRecovery.md). After arbitrary deletions, a large distance-five packing returns almost its full rank. At distance four one selection must supply paths through the actual blockers. See [checks](palette_recovery.py).
 
