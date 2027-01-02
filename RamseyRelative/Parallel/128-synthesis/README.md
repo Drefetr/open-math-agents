@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Reusing retained labels across a matching](CodedVeto.md).** Binary columns price compatible surplus on actual traces. A family with arbitrarily many blocks recovers exactly 2u-1 sites where independent copies and label deletions recover at most u net. See [checks](coded_veto.py).
+**Start with [Paying a Ramsey template from one active blocker](SubstituteRows.md).** A single blocked request can supply every selected site through distinct exterior substitutes. At maximum order the residual blockers have transversal cost at least M(t)-2t. See [checks](substitute_rows.py).
+
+[Reusing retained labels across a matching](CodedVeto.md). Binary columns price compatible surplus on actual traces. A family with arbitrarily many blocks recovers exactly 2u-1 sites where independent copies and label deletions recover at most u net. See [checks](coded_veto.py).
 
 [Force the matching without deleting the pool](RetainedVeto.md). A single new vertex forces a full matching on one maximum even after one marked vertex is removed. Keeping the other labels preserves their tips. Two independent neighbourhood unions yield a quadratic packing of four-step paths. See [checks](retained_veto.py).
 
