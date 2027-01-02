@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying a separator from all the parts it releases](PartitionPrice.md).** Compatible parts earn a joint credit even at unchanged rank and support count. Nearly all vertices lie in large parts with short paths through actual witnesses, allowing tips in other retained parts. See [checks](partition_price.py).
+**Start with [Short paths with no shared external tips](CappedPartitions.md).** A capped credit pays for physical witness loss across parts. The cut LP now prices a fixed split and sampled contacts together. See [checks](capped_partitions.py).
+
+[Paying a separator from all the parts it releases](PartitionPrice.md). Compatible parts earn a joint credit even at unchanged rank and support count. Nearly all vertices lie in large parts with short paths through actual witnesses, allowing tips in other retained parts. See [checks](partition_price.py).
 
 [One price for rank loss and disappearing support](SupportPrice.md). One remainder charges every rank drop and every loss of a second tip jointly. A common probe allows bounded reuse and simultaneous label deletion on every qualifying selection. See [checks](support_price.py).
 
