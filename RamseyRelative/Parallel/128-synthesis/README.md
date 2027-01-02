@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [How a short cover must hide the original erasure witnesses](ErasureExposure.md).** Even without a rank drop, a short cover after a singleton deletion forces two disjoint sole-tip edges in every witness for almost every edge. The original graph has a separate lower bound on the number of maxima. See [checks](erasure_exposure.py).
+**Start with [Recovering order by splitting old vertices in pairs](PairedRecovery.md).** A sparse family of separated selections funds a larger graph even at full union and without rank loss. Every opening in the stated range therefore forces many separated maximal selections at one deficit. See [checks](paired_recovery.py).
+
+[How a short cover must hide the original erasure witnesses](ErasureExposure.md). Even without a rank drop, a short cover after a singleton deletion forces two disjoint sole-tip edges in every witness for almost every edge. The original graph has a separate lower bound on the number of maxima. See [checks](erasure_exposure.py).
 
 [Assigning shared contacts once for an entire family of bases](ContestedRows.md). At a smaller opening scale, a rank drop excludes short covers even at full union. A fractional omission bound forces more compatible swaps on one actual base than the entire cover can accommodate. See [checks](contested_rows.py).
 
