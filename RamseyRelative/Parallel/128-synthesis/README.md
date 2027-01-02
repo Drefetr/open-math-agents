@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Replacing a marked pair by one repeated row](PairRelays.md).** Two deletions suffice for an order gain and cap drop on the collective-price examples. A least failure must support disjoint directed paths at the joint price after clearing the private links. See [checks](pair_relays.py).
+**Start with [A repeated row without the bipartiteness assumption](NeutralRows.md).** An exact path test permits marked rows and shared support deletions. Minimizing twin-class count makes the order tie strict. See [checks](neutral_rows.py).
+
+[Replacing a marked pair by one repeated row](PairRelays.md). Two deletions suffice for an order gain and cap drop on the collective-price examples. A least failure must support disjoint directed paths at the joint price after clearing the private links. See [checks](pair_relays.py).
 
 [When every averaged return price misses an order gain](CollectivePrices.md). The opening forces simultaneous colour quotas at Ramsey order. A connected family with every vertex in a maximum and sharp designated erasures separates this test from every linear average of its demands. See [checks](collective_prices.py).
 
