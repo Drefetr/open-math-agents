@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A Ramsey count across all compulsory pairs](ExcessPairs.md).** Most pairs in a linear compulsory unmarked set require opposing full maxima and an odd path under every crossing projection. New contacts repair a family where even arbitrary omissions of old contacts fail. See [checks](excess_pairs.py).
+**Start with [One missing vertex for an entire tree of requests](TreeExtensions.md).** At maximum order a connected opening costs one unit in the Ramsey transversal bound. Rooted completions force ancestor closure. Every joint row meets every admissible completion in at least two points. See [checks](tree_extensions.py).
+
+[A Ramsey count across all compulsory pairs](ExcessPairs.md). Most pairs in a linear compulsory unmarked set require opposing full maxima and an odd path under every crossing projection. New contacts repair a family where even arbitrary omissions of old contacts fail. See [checks](excess_pairs.py).
 
 [Freeing a repair contact by redistributing bare neighbours](PivotRedistribution.md). Only full exterior maxima constrain the reassignments. Whole classes of triangle tips can move as well. The control requires unbounded edge changes to free a direct contact. See [checks](pivot_redistribution.py).
 
