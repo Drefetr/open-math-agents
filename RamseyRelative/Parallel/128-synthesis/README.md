@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A prescribed bipartition of the contact tree](TerminalBanks.md).** Two legal groups linked by one compatible path force a spanning tree across that split at maximum order. The same construction pays for intersecting rows in a smaller-cap reduction. See [checks](terminal_banks.py).
+**Start with [A contact tree for arbitrary shores](MixedContactTrees.md).** The two groups need no legal joint rows. Their internal conflicts supply three-edge paths, and bare shared edges need no extra contact charge. See [checks](mixed_contact_trees.py).
+
+[A prescribed bipartition of the contact tree](TerminalBanks.md). Two legal groups linked by one compatible path force a spanning tree across that split at maximum order. The same construction pays for intersecting rows in a smaller-cap reduction. See [checks](terminal_banks.py).
 
 [Returning the hub on closed requests](ClosedRequests.md). A selection exhausting its labels must also take every request reachable from them. This permits full recovery across arbitrarily many compatibility components. See [checks](closed_requests.py).
 
