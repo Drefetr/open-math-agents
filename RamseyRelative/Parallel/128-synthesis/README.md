@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Every obstruction must span the remainder](SpanningRows.md).** At a priority opening, every list defeating all improving rows covers the entire graph outside one twin class. The same list has simultaneous restrictions on its incidence columns. See [checks](spanning_rows.py).
+**Start with [Forcing prescribed subsets inside one obstruction](PacketLaw.md).** A weighted draw of compatible packets gives simultaneous inclusion and avoidance bounds in any resisting list. A Boolean test yields exact pivot patterns after exchanges. See [checks](packet_law.py).
+
+[Every obstruction must span the remainder](SpanningRows.md). At a priority opening, every list defeating all improving rows covers the entire graph outside one twin class. The same list has simultaneous restrictions on its incidence columns. See [checks](spanning_rows.py).
 
 [A repeated row tested only against actual excesses](RowLaw.md). One gate pair bypasses the entire coalition family. A weighted product bound forces exponentially many near-maximum records at low contact loads. Actual selections can still impose arbitrarily long incompatible lists on the gate boundary. See [checks](row_law.py).
 
