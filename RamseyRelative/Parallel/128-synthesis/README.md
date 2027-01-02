@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Expensive rows at the chosen hub](HubReuse.md).** A fixed list captures every expensive row after a common deletion. The same contacts require a rooted tree in the original graph. A family passing the tree tests fails the actual order screen. See [checks](hub_reuse.py).
+**Start with [Paying for the hub by a forest of pairs](HubForests.md).** A forest of compatible returns drops the cap with unrestricted row overlap. Ramsey order forces a component count at every hub. Retaining link edges saves an unbounded common payment on the same opening. See [checks](hub_forests.py).
+
+[Expensive rows at the chosen hub](HubReuse.md). A fixed list captures every expensive row after a common deletion. The same contacts require a rooted tree in the original graph. A family passing the tree tests fails the actual order screen. See [checks](hub_reuse.py).
 
 [A Ramsey template without disjoint centre rows](OverlapPlacement.md). Switching preserves the inverse Ramsey price under overlap. Reusing centres gives a weighted test for smaller-cap remainders as well. See [checks](overlap_placement.py).
 
