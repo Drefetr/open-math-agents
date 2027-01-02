@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Balancing the two ends of a marked edge](PivotBalance.md).** Every marked edge admits a common test at arbitrary link chromatic number. Exact maxima must reconnect omitted crossings and balance the marked loads. Erasure then requires a signed cycle for every pairing and choice of tips. See [checks](pivot_balance.py).
+**Start with [Cutting through the private neighbourhood](PrivateCuts.md).** Using the opposite triangle tie-break, every pivot pair faces a cut test with only crossing and asymmetric common-contact ties initially. Unsupported moves force exact maxima. See [checks](private_cuts.py).
+
+[Balancing the two ends of a marked edge](PivotBalance.md). Every marked edge admits a common test at arbitrary link chromatic number. Exact maxima must reconnect omitted crossings and balance the marked loads. Erasure then requires a signed cycle for every pairing and choice of tips. See [checks](pivot_balance.py).
 
 [Switching shared contacts between two copies](ContactSwitches.md). Withdraw old contacts separately on two rows. Failure forces exact maxima to cover every legal orientation, with a direct veto choice from a deleted link. See [checks](contact_switches.py).
 
