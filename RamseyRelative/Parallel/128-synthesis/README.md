@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping shared contacts in the Ramsey payment](OverlapPayment.md).** Compute the exact matching loss on one selection and pack witnessed cliques with a two-shore template. See [checks](overlap_payment.py).
+**Start with [Resetting shared bare contacts before Ramsey recovery](BankReset.md).** Separate a subpool by changing actual request contacts, including a test with recomputed triangle support. See [checks](bank_reset.py).
+
+[Keeping shared contacts in the Ramsey payment](OverlapPayment.md). Compute the exact matching loss on one selection and pack witnessed cliques with a two-shore template. See [checks](overlap_payment.py).
 
 [Paying for a shared deletion with a Ramsey star](StarPayment.md). Double requests and install a Ramsey template at the same time. This pays for the entire narrow shared region regardless of the private links. See [checks](star_payment.py).
 
