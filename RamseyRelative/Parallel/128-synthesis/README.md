@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping the simultaneous blockers inside one safe selection](SafeBlockers.md).** One matching compresses all reference costs inside a prescribed selection. A connected family needs exactly a chromatic number of references to certify a copy gain and cap drop by the local test. See [checks](safe_blockers.py).
+**Start with [When every averaged return price misses an order gain](CollectivePrices.md).** The opening forces simultaneous colour quotas at Ramsey order. A connected family with every vertex in a maximum and sharp designated erasures separates this test from every linear average of its demands. See [checks](collective_prices.py).
+
+[Keeping the simultaneous blockers inside one safe selection](SafeBlockers.md). One matching compresses all reference costs inside a prescribed selection. A connected family needs exactly a chromatic number of references to certify a copy gain and cap drop by the local test. See [checks](safe_blockers.py).
 
 [A common set of blockers for every return through an opening](CommonBlockers.md). All safe references in a small opening admit one common set of witnesses. Even exact conditional prices then require internal safety information to justify a gain. See [checks](common_blockers.py).
 
