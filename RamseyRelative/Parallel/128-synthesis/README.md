@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying a common opening by adaptive returns and adjacent splits](AdaptiveSplits.md).** One fixed graph permits different returns for different selections. A family gains superlinear order while every fixed return subset falls short on the same opening with disjoint Ramsey credit. See [checks](adaptive_splits.py).
+**Start with [A paired Ramsey graph on groups of split pivots](PairedGroups.md).** Two template positions per reserve handle both orientations of arbitrarily many pivots. The matching costs no Ramsey order. A family attains the bound on simultaneous blocked reserves. See [checks](paired_groups.py).
+
+[Paying a common opening by adaptive returns and adjacent splits](AdaptiveSplits.md). One fixed graph permits different returns for different selections. A family gains superlinear order while every fixed return subset falls short on the same opening with disjoint Ramsey credit. See [checks](adaptive_splits.py).
 
 [Splitting adjacent pivots against a common deletion](AdjacentSplits.md). A single contact between two pairs handles every shared triangle tip. This gives a regional smaller-cap bound and a linear gain on a family where independent groups fall short. See [checks](adjacent_splits.py).
 
