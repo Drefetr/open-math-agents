@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Simultaneous choices on disjoint physical conflicts](ConflictCube.md).** A failed recovery forces every word of a common family of exact clique choices at one shallow deficit. In a link this gives distance-two switches or induced diamonds with simultaneous tip retention. See [checks](conflict_cube.py).
+**Start with [Buying rank by joining many return choices at once](CubeJoins.md).** One installation prices every projected matching in the same exterior selection. Failure packs short paths using the remaining Ramsey budget. A switch family pays a linear cap drop despite expensive full-link separation. See [checks](cube_joins.py).
+
+[Simultaneous choices on disjoint physical conflicts](ConflictCube.md). A failed recovery forces every word of a common family of exact clique choices at one shallow deficit. In a link this gives distance-two switches or induced diamonds with simultaneous tip retention. See [checks](conflict_cube.py).
 
 [Sharp recovery with a linear allowance for lost returns](DenseSurplus.md). Joint requests attain the incidence bound to leading order for fixed loss fractions between one third and one half (excluding one half). At maximum order they force almost half the pivots lost together, or pay for the opening. See [checks](dense_surplus.py).
 
