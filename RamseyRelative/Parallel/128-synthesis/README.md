@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Borrowing template positions](BorrowedPositions.md).** Up to h extra labels fit beyond the fixed-row Ramsey threshold when exterior representatives pay the mark cost. A permutation argument handles sparse guard overlaps. See [checks](borrowed_positions.py).
+**Start with [Guarding other roots](CollectiveGuards.md).** Bounded interference permits logarithmic deficit without exterior representatives. Separated links admit a constant bound through four colours with home guards. A fixed five-chromatic link can require logarithmic deficit even with templates. See [checks](collective_guards.py).
+
+[Borrowing template positions](BorrowedPositions.md). Up to h extra labels fit beyond the fixed-row Ramsey threshold when exterior representatives pay the mark cost. A permutation argument handles sparse guard overlaps. See [checks](borrowed_positions.py).
 
 [Guarding restored support](GuardedRestoration.md). Every elementary restoration outside the guard neighbourhoods forces a five-cycle in the disjoint case. New bare contacts repair every member of the separated family. See [checks](guarded_restoration.py).
 
