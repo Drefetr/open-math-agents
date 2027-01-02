@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Putting the hub on one copy and a graph on the others](FreeCopies.md).** A partial installation prices the deficit by the inverse Ramsey scale of the common deletion. The full installation gains order on an unbounded family defeating every common partial order. See [checks](free_copies.py).
+**Start with [A Ramsey template without disjoint centre rows](OverlapPlacement.md).** Switching preserves the inverse Ramsey price under overlap. Reusing centres gives a weighted test for smaller-cap remainders as well. See [checks](overlap_placement.py).
+
+[Putting the hub on one copy and a graph on the others](FreeCopies.md). A partial installation prices the deficit by the inverse Ramsey scale of the common deletion. The full installation gains order on an unbounded family defeating every common partial order. See [checks](free_copies.py).
 
 [Pricing shared bare neighbours by the width of actual traces](TraceWidth.md). One partial order prices all traces in a two-copy split. A growing family gains order even though every centre shares the same bare contact. See [checks](trace_width.py).
 
