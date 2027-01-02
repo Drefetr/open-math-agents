@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Exchanging an independent set with live triangle supports](ExchangeCircuits.md).** A guaranteed baseline separates matching shortages from indispensable supporting tips. One extra site forces original maxima to cover all splits. See [checks](exchange_circuits.py).
+**Start with [The number of traces needed to resist triangle-free contacts](RamseySplitTraces.md).** Random Ramsey colourings price overlapping groups of eligible contacts. The leading logarithmic term is sharp for actual traces, and one opening gains order where every binary split fails. See [checks](ramsey_split_traces.py).
+
+[Exchanging an independent set with live triangle supports](ExchangeCircuits.md). A guaranteed baseline separates matching shortages from indispensable supporting tips. One extra site forces original maxima to cover all splits. See [checks](exchange_circuits.py).
 
 [Extending an anchor group before paying for compression](AnchorExtensions.md). Copies can use slack on the selections where their labels repeat. The exact template test forces a joint host and Ramsey maximum witness at maximum order. See [checks](anchor_extensions.py).
 
