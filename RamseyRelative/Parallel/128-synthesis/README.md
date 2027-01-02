@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When two matching bounds reduce to direct deletions](TwoTables.md).** Two fixed tables decompose ordinary copy budgets exactly. Three actual return tables can escape that decomposition. See [checks](two_tables.py).
+**Start with [A simultaneous price for the whole joined copy layer](JoinedPrices.md).** One fixed copy maximum caps every item of a two-table decomposition. This excludes joined recovery by those tables at record caps, even with growing multiplicities. See [checks](joined_prices.py).
+
+[When two matching bounds reduce to direct deletions](TwoTables.md). Two fixed tables decompose ordinary copy budgets exactly. Three actual return tables can escape that decomposition. See [checks](two_tables.py).
 
 [Returning only the part of a batch that pays](AdaptiveSeed.md). A matching prices partial seed returns on each selection. An explicit family gains order and drops the cap where the same copies without joins raise it. See [checks](adaptive_seed.py).
 
