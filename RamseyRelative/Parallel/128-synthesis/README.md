@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Allocating heavy contacts using the actual traces](HeavyAssignments.md).** A list colouring funds an installation even when every individual withdrawal exceeds the price. Failure forces repeated complete contacts or a core in every permissible projection. See [checks](heavy_assignments.py).
+**Start with [Moving a common set of contacts to every test site](MovingColumns.md).** Both heavy assignment controls admit repair. Complete cuts give simultaneous interval bounds and disjoint paths against a fixed selection. A growing family resists all common transfers. See [checks](moving_columns.py).
+
+[Allocating heavy contacts using the actual traces](HeavyAssignments.md). A list colouring funds an installation even when every individual withdrawal exceeds the price. Failure forces repeated complete contacts or a core in every permissible projection. See [checks](heavy_assignments.py).
 
 [One selection pays for all the missed tests](CommonDeficit.md). A single conditional selection supplies a matching of actual blockers despite overlapping neighbourhoods. Common request rows give a simultaneous maximum in the original graph. See [checks](common_deficit.py).
 
