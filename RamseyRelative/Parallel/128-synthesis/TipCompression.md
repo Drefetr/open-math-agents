@@ -1,5 +1,7 @@
 # Compressing adjacent common tips in the return price
 
+**Follow-up.** [SharedTipDeletion](SharedTipDeletion.md) supersedes (1) at maximum order by spending the surplus on a further deletion. The construction below keeps the host intact, which matters for the mark bill in (2).
+
 A matching **inside** a common neighbourhood increases its required order. The reason is asymmetric. When only one side of a copy installation is selected it may have to pay both endpoints of a lost edge. When both sides occur the opposite copy forces at most one endpoint to be present. The individual deficits pay the difference.
 
 ## Order theorem

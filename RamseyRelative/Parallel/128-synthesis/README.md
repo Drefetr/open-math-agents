@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Compressing adjacent common tips in the return price](TipCompression.md).** A matching inside the common neighbourhood raises its required order by up to the combined deficit surplus. See [checks](tip_compression.py).
+**Start with [Spending the surplus on a common deletion](SharedTipDeletion.md).** The full surplus counts even with independent tips. A bipartite family can fund a common opening when every individual pair falls short. See [checks](shared_tip_deletion.py).
+
+[Compressing adjacent common tips in the return price](TipCompression.md). A matching inside the common neighbourhood raises its required order by up to the combined deficit surplus. See [checks](tip_compression.py).
 
 [Common-tip tests on one simultaneous return](TipSchedules.md). Different copy pairs test different independent groups. The joint deficit bounds how many tests one selection can miss. See [checks](tip_schedules.py).
 
