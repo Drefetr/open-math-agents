@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One blocker per base on a bank of linear total order](SparseSites.md).** Adaptive rows allow the least Ramsey depth for dispersed comparisons and tolerate growing overlaps. Even subsequent deletions can be charged to the same installation. See [checks](sparse_sites.py).
+**Start with [Assigning shared contacts once for an entire family of bases](ContestedRows.md).** At a smaller opening scale, a rank drop excludes short covers even at full union. A fractional omission bound forces more compatible swaps on one actual base than the entire cover can accommodate. See [checks](contested_rows.py).
+
+[One blocker per base on a bank of linear total order](SparseSites.md). Adaptive rows allow the least Ramsey depth for dispersed comparisons and tolerate growing overlaps. Even subsequent deletions can be charged to the same installation. See [checks](sparse_sites.py).
 
 [Matching every site of a Ramsey template](RepeatMerge.md). An exact rank formula permits adjacent sites. The bank supplies simultaneous contacts, and sparse early pairs at a rank-dropping opening force many maximal traces. See [checks](repeat_merge.py).
 
