@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Moving a common set of contacts to every test site](MovingColumns.md).** Both heavy assignment controls admit repair. Complete cuts give simultaneous interval bounds and disjoint paths against a fixed selection. A growing family resists all common transfers. See [checks](moving_columns.py).
+**Start with [Paying for a second row with exterior paths](ExteriorPaths.md).** Exterior contacts repair the entire subdivision family. A failed installation forces disjoint paths in one selection, including a version for marked requests. See [checks](exterior_paths.py).
+
+[Moving a common set of contacts to every test site](MovingColumns.md). Both heavy assignment controls admit repair. Complete cuts give simultaneous interval bounds and disjoint paths against a fixed selection. A growing family resists all common transfers. See [checks](moving_columns.py).
 
 [Allocating heavy contacts using the actual traces](HeavyAssignments.md). A list colouring funds an installation even when every individual withdrawal exceeds the price. Failure forces repeated complete contacts or a core in every permissible projection. See [checks](heavy_assignments.py).
 
