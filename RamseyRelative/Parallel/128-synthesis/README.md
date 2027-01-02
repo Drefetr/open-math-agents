@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One law on actual excesses for deletion and sparse regions](ExcessLaw.md).** A common fixed point couples deletion and contact choices. Surviving points have a simultaneous frequency bound and every allowed region must miss the same law at a quantified rate. See [checks](excess_law.py).
+**Start with [Charging the deficit instead of bounding the trace list](ContactInformation.md).** One first-failure law tests every description chosen after seeing the installation. A weighted sum covers exponentially many indispensable traces on a linear-size host. See [checks](contact_information.py).
+
+[One law on actual excesses for deletion and sparse regions](ExcessLaw.md). A common fixed point couples deletion and contact choices. Surviving points have a simultaneous frequency bound and every allowed region must miss the same law at a quantified rate. See [checks](excess_law.py).
 
 [One deletion and many sparse contact regions by minimax](RegionGame.md). A weighted test on arbitrary traces gives one common recovery. A failing law must resist every allowed region and partition simultaneously in the stated range. See [checks](region_game.py).
 
