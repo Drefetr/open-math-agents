@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping shared neighbours and pricing distinct blockers](SharedBlockers.md).** A matching prices losses on one selected set. Even points seeing every centre can stay. On a family with no disjoint ownership, the worst exchange loss is optimal against arbitrary bare additions. See [checks](shared_blockers.py).
+**Start with [Force the matching without deleting the pool](RetainedVeto.md).** A single new vertex forces a full matching on one maximum even after one marked vertex is removed. Keeping the other labels preserves their tips. Two independent neighbourhood unions yield a quadratic packing of four-step paths. See [checks](retained_veto.py).
+
+[Keeping shared neighbours and pricing distinct blockers](SharedBlockers.md). A matching prices losses on one selected set. Even points seeing every centre can stay. On a family with no disjoint ownership, the worst exchange loss is optimal against arbitrary bare additions. See [checks](shared_blockers.py).
 
 [A common Ramsey price for paths of lengths two to four](ShortPathPrice.md). Any independent pool at the stated scale forces a joint packing with bounded use of internal vertices. The construction handles edges between different links. See [checks](short_path_price.py).
 
