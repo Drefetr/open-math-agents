@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Disjoint records witnessed together](LiveBatches.md).** One near-maximum selection survives deleting every matched label simultaneously. Taking any of those labels forces disjoint omissions from that selection, even for competing safe sets using arbitrary outsiders. See [checks](live_batches.py).
+**Start with [Paying physical deletions and lost returns in the same sample](SharedBills.md).** An independent sample meets a hard shared budget and keeps a guaranteed marginal for every candidate. The direct smaller-cap test allows arbitrary user graphs and gives simultaneous dispersed records. The stronger linear version uses the Davies preprint. See [checks](shared_bills.py).
+
+[Disjoint records witnessed together](LiveBatches.md). One near-maximum selection survives deleting every matched label simultaneously. Taking any of those labels forces disjoint omissions from that selection, even for competing safe sets using arbitrary outsiders. See [checks](live_batches.py).
 
 [How many returns can share one deletion?](CommonTipCost.md). A common deletion of size u serves only O(u) singleton returns. Every vertex simultaneously receives two disjoint bare or diamond records with bounded resource use. See [checks](common_tip_cost.py).
 
