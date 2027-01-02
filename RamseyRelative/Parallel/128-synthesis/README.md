@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A simultaneous price for the whole joined copy layer](JoinedPrices.md).** One fixed copy maximum caps every item of a two-table decomposition. This excludes joined recovery by those tables at record caps, even with growing multiplicities. See [checks](joined_prices.py).
+**Start with [A common set of blockers for every return through an opening](CommonBlockers.md).** All safe references in a small opening admit one common set of witnesses. Even exact conditional prices then require internal safety information to justify a gain. See [checks](common_blockers.py).
+
+[A simultaneous price for the whole joined copy layer](JoinedPrices.md). One fixed copy maximum caps every item of a two-table decomposition. This excludes joined recovery by those tables at record caps, even with growing multiplicities. See [checks](joined_prices.py).
 
 [When two matching bounds reduce to direct deletions](TwoTables.md). Two fixed tables decompose ordinary copy budgets exactly. Three actual return tables can escape that decomposition. See [checks](two_tables.py).
 
