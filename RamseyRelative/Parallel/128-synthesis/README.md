@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Pair after seeing the exterior selection](AdaptivePairings.md).** The unrestricted return price uses bipartite matching. A common pairing can lose linearly on some requests. A distributional obstruction forces two recoveries making opposite choices on many disjoint triangles. See [checks](adaptive_pairings.py).
+**Start with [Scheduling omissions gives a full fractional triangle packing](ScheduledTriangles.md).** The cover itself sets the requests. One packing supports three simultaneous choices and raises the grouped deletion coefficient from 4/27 to 2/9. See [checks](scheduled_triangles.py).
+
+[Pair after seeing the exterior selection](AdaptivePairings.md). The unrestricted return price uses bipartite matching. A common pairing can lose linearly on some requests. A distributional obstruction forces two recoveries making opposite choices on many disjoint triangles. See [checks](adaptive_pairings.py).
 
 [Paying once for a shared switch](SwitchCuts.md). A selection-dependent cut clears competing demands. Almost every switch must support a one-index path on a near-maximum exterior selection. See [checks](switch_cuts.py).
 
