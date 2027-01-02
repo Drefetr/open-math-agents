@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Common-tip tests on one simultaneous return](TipSchedules.md).** Different copy pairs test different independent groups. The joint deficit bounds how many tests one selection can miss. See [checks](tip_schedules.py).
+**Start with [Compressing adjacent common tips in the return price](TipCompression.md).** A matching inside the common neighbourhood raises its required order by up to the combined deficit surplus. See [checks](tip_compression.py).
+
+[Common-tip tests on one simultaneous return](TipSchedules.md). Different copy pairs test different independent groups. The joint deficit bounds how many tests one selection can miss. See [checks](tip_schedules.py).
 
 [Paying for opposite rows with their common tips](SupportedOpposites.md). A supported join forces common-neighbour avoidance at arbitrary deletion budgets. Two odd cycles separate this from all bare and unjoined pairs in a fixed domain. See [checks](supported_opposites.py).
 
