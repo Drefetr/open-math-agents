@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for missing relay contacts once](SharedRelayLoss.md).** A matching pays shared omissions at arbitrary slack. In the tight two-shore case a single selection supplies all matched blockers, including the split-triangle alternative. See [checks](shared_relay_loss.py).
+**Start with [Opposing maxima after distributing shared contacts](ShoreAlternatives.md).** A bare edge eliminates the split excess. Every indispensable omission in a minimal obstruction has a response from the opposite shore. At equality the maxima realize complete layers of omission records. See [checks](shore_alternatives.py).
+
+[Paying for missing relay contacts once](SharedRelayLoss.md). A matching pays shared omissions at arbitrary slack. In the tight two-shore case a single selection supplies all matched blockers, including the split-triangle alternative. See [checks](shared_relay_loss.py).
 
 [Recovering an exceptional deletion with two cap bounds](RelayRecovery.md). Relay labels pay for smaller selections, while a Hall-deficient list pools tests of deleted terminals. See [checks](relay_recovery.py).
 
