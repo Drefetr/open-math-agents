@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Freeing a repair contact by redistributing bare neighbours](PivotRedistribution.md).** Only full exterior maxima constrain the reassignments. Whole classes of triangle tips can move as well. The control requires unbounded edge changes to free a direct contact. See [checks](pivot_redistribution.py).
+**Start with [A Ramsey count across all compulsory pairs](ExcessPairs.md).** Most pairs in a linear compulsory unmarked set require opposing full maxima and an odd path under every crossing projection. New contacts repair a family where even arbitrary omissions of old contacts fail. See [checks](excess_pairs.py).
+
+[Freeing a repair contact by redistributing bare neighbours](PivotRedistribution.md). Only full exterior maxima constrain the reassignments. Whole classes of triangle tips can move as well. The control requires unbounded edge changes to free a direct contact. See [checks](pivot_redistribution.py).
 
 [Returning both shores after removing a rectangle](ShoreRectangle.md). One new vertex tests simultaneous returns. The first excess can occur at arbitrarily large deficit, yet one more bare contact repairs the entire family. See [checks](shore_rectangle.py).
 
