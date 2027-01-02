@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Excluding a whole fibre at arbitrary link chromatic number](CoreFibres.md).** Ordering link components by homomorphisms forces a full rooted tree for lower-type centres. Essential neighbours can pay for equal types. See [checks](core_fibres.py).
+**Start with [Equal-type centres via a kernel of triangles](TriangleKernel.md).** A split transports the surviving triangle family exactly. A smallest active class gives the full rooted tree under a local hub test, including homogeneous links with redundant neighbours. See [checks](triangle_kernel.py).
+
+[Excluding a whole fibre at arbitrary link chromatic number](CoreFibres.md). Ordering link components by homomorphisms forces a full rooted tree for lower-type centres. Essential neighbours can pay for equal types. See [checks](core_fibres.py).
 
 [A full rooted tree with individual colour exclusions](MarkedClasses.md). Minimizing marked neighbourhood classes removes the one-edge loss at a smallest marked class with a three-colourable link. Centre neighbourhoods may overlap arbitrarily. See [checks](marked_classes.py).
 
