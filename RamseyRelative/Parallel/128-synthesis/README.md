@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recursive returns and a two-or-three step dichotomy](RecursiveCredits.md).** Recompute the return test after every merge. At maximum order two legal groups need no connecting-path assumption for the uniform-length tree. See [checks](recursive_credits.py).
+**Start with [Paying for a return by losing a marked vertex](MarkedVertexReturns.md).** Minimize the number of vertices in triangles at maximum order. An entire marked block and any independent exterior set can be avoided together. At the hub, guard rows can take over vetoes from both endpoints. See [checks](marked_vertex_returns.py).
+
+[Recursive returns and a two-or-three step dichotomy](RecursiveCredits.md). Recompute the return test after every merge. At maximum order two legal groups need no connecting-path assumption for the uniform-length tree. See [checks](recursive_credits.py).
 
 [A contact tree for arbitrary shores](MixedContactTrees.md). The two groups need no legal joint rows. Their internal conflicts supply three-edge paths, and bare shared edges need no extra contact charge. See [checks](mixed_contact_trees.py).
 
