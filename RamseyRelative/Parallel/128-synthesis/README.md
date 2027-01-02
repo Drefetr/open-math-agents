@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Keeping the same groups through dense links](ReservedTips.md).** A prepaid reserve with fixed ownership gives repeated disjoint certificates without link sparsity. See [checks](reserved_tips.py).
+**Start with [Wiring the recorded blocker points](BankWiring.md).** A fixed placement gives a smaller-cap test and forces fresh blockers if the recovery fails. A cycle family separates the conditional rank test from deletion at the same drop. See [checks](bank_wiring.py).
+
+[Keeping the same groups through dense links](ReservedTips.md). A prepaid reserve with fixed ownership gives repeated disjoint certificates without link sparsity. See [checks](reserved_tips.py).
 
 [Paying for the last tips of dense spines](LastTips.md). A common transversal can eliminate the terminal obstructions. Long stalls require dense earlier supports and distinct last tips with small common neighbourhoods at the same pivot. See [checks](last_tips.py).
 
