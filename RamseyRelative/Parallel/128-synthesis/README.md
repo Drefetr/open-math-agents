@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Short paths with no shared external tips](CappedPartitions.md).** A capped credit pays for physical witness loss across parts. The cut LP now prices a fixed split and sampled contacts together. See [checks](capped_partitions.py).
+**Start with [Disjoint blockers for a prescribed safe set at all return depths](BalancedBlockers.md).** One packing in the original graph controls every sorted load and gives nested simultaneous returns. A depth cutoff keeps the witnessing selections near the cap. See [checks](balanced_blockers.py).
+
+[Short paths with no shared external tips](CappedPartitions.md). A capped credit pays for physical witness loss across parts. The cut LP now prices a fixed split and sampled contacts together. See [checks](capped_partitions.py).
 
 [Paying a separator from all the parts it releases](PartitionPrice.md). Compatible parts earn a joint credit even at unchanged rank and support count. Nearly all vertices lie in large parts with short paths through actual witnesses, allowing tips in other retained parts. See [checks](partition_price.py).
 
