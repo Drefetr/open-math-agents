@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Forcing prescribed subsets inside one obstruction](PacketLaw.md).** A weighted draw of compatible packets gives simultaneous inclusion and avoidance bounds in any resisting list. A Boolean test yields exact pivot patterns after exchanges. See [checks](packet_law.py).
+**Start with [Paying for new sites with forced omissions](CoverGain.md).** Shared contacts force extra pivots into the same cover that must match back to those contacts. This pays a linear order gain on a connected family where all full requests on the same pivots fall short. See [checks](cover_gain.py).
+
+[Forcing prescribed subsets inside one obstruction](PacketLaw.md). A weighted draw of compatible packets gives simultaneous inclusion and avoidance bounds in any resisting list. A Boolean test yields exact pivot patterns after exchanges. See [checks](packet_law.py).
 
 [Every obstruction must span the remainder](SpanningRows.md). At a priority opening, every list defeating all improving rows covers the entire graph outside one twin class. The same list has simultaneous restrictions on its incidence columns. See [checks](spanning_rows.py).
 
