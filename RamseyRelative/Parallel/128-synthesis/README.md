@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Obtaining simultaneous prices by growing a prescribed seed](ExtensionBatches.md).** Each funded test forces a minimal extension with an exact deficit increment for unit requests. The terminal price permits a smaller-cap construction. See [checks](extension_batches.py).
+**Start with [Returning only the part of a batch that pays](AdaptiveSeed.md).** A matching prices partial seed returns on each selection. An explicit family gains order and drops the cap where the same copies without joins raise it. See [checks](adaptive_seed.py).
+
+[Obtaining simultaneous prices by growing a prescribed seed](ExtensionBatches.md). Each funded test forces a minimal extension with an exact deficit increment for unit requests. The terminal price permits a smaller-cap construction. See [checks](extension_batches.py).
 
 [Spending the surplus on a common deletion](SharedTipDeletion.md). The full surplus counts even with independent tips. A bipartite family can fund a common opening when every individual pair falls short. See [checks](shared_tip_deletion.py).
 
