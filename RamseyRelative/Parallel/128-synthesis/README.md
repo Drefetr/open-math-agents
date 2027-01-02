@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Switching before a smaller-cap join](SwitchJoins.md).** Choose the switches and the return cover jointly. With a prescribed cover, a fractional deletion test rounds within a factor of four. See [checks](switch_joins.py).
+**Start with [Pricing simultaneous returns by physical blockers](PhysicalHall.md).** Discard selected physical blockers once across all sources. A joint avoidance bound supplies compatible actions without a link multiplicity factor. See [checks](physical_hall.py).
+
+[Switching before a smaller-cap join](SwitchJoins.md). Choose the switches and the return cover jointly. With a prescribed cover, a fractional deletion test rounds within a factor of four. See [checks](switch_joins.py).
 
 [Cutting through the private neighbourhood](PrivateCuts.md). Using the opposite triangle tie-break, every pivot pair faces a cut test with only crossing and asymmetric common-contact ties initially. Unsupported moves force exact maxima. See [checks](private_cuts.py).
 
