@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for whole families with one random join](MatchingTails.md).** A matching tail prices maximal selections at arbitrary cleared rank. It gives a direct Ramsey alternative involving exponential separation and a common induced matching. See [checks](matching_tails.py).
+**Start with [Simultaneous duplication in Ramsey composition](SquareComposition.md).** Four-cycles in the larger extremizer pay for induced matching edges in the smaller one. A Hall formula measures the available bonus and gives a deletion price. See [checks](square_composition.py).
+
+[Paying for whole families with one random join](MatchingTails.md). A matching tail prices maximal selections at arbitrary cleared rank. It gives a direct Ramsey alternative involving exponential separation and a common induced matching. See [checks](matching_tails.py).
 
 [Clearing the middle of a return join](ExpandedJoins.md). Erasing a whole crossing preserves two large matching requirements even for newly safe selections. An expanded join buys a full rank drop per pair where all old gate-only masks fail. See [checks](expanded_joins.py).
 
