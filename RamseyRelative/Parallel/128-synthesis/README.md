@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recovering roots after a priority merge](PrioritySites.md).** Earlier bare contacts give one fallback site per root. Two sites can replace a root on a bipartite exposed region. A matching prices shared upgrades. See [checks](priority_sites.py).
+**Start with [Least triangle support with unrestricted changes to root rows](ForcedRows.md).** A polynomial closure realizes all mandatory triangles and optimizes unconditional returns and doubles on a fixed independent opening without private repairs. See [checks](forced_rows.py).
+
+[Recovering roots after a priority merge](PrioritySites.md). Earlier bare contacts give one fallback site per root. Two sites can replace a root on a bipartite exposed region. A matching prices shared upgrades. See [checks](priority_sites.py).
 
 [Combining conditional repairs by priority](PriorityReturns.md). Independent private constructions can be merged without losing any ordinary triangle constraint. A directed cost measures interference on the required pairs. See [checks](priority_returns.py).
 
