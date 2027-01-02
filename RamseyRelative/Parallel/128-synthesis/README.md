@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sharing one physical contact across overlapping traces](SharedBits.md).** The degree threshold for polynomially subquadratic recovery is sharp to constants in terms of point frequency. Opposite shores witness sharpness. See [checks](shared_bits.py).
+**Start with [Paying once for opposite shores](OppositeShoreCodes.md).** One deletion per block unlocks Ramsey-scale recovery for sufficiently many coordinates. The cost is sharp on a path switch host. The first-failure exclusion reaches the square-root scale under the stated interaction bound. See [checks](opposite_shore_codes.py).
+
+[Sharing one physical contact across overlapping traces](SharedBits.md). The degree threshold for polynomially subquadratic recovery is sharp to constants in terms of point frequency. Opposite shores witness sharpness. See [checks](shared_bits.py).
 
 [Recovering sites from densely connected traces](TraceBatches.md). Sampling several independent contacts at each site allows linear external degree on disjoint traces for polynomially subquadratic recovery. The same test prices repeated ownership and forces physical cross contacts under deletions. See [checks](trace_batches.py).
 
