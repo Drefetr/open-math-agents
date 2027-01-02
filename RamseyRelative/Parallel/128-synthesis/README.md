@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Spending the remaining order budget on both sides of a copy installation](OppositeRows.md).** Three exact prices combine opposite extensions and bound two prescribed deficits in sum. See [checks](opposite_rows.py).
+**Start with [Paying for opposite rows with their common tips](SupportedOpposites.md).** A supported join forces common-neighbour avoidance at arbitrary deletion budgets. Two odd cycles separate this from all bare and unjoined pairs in a fixed domain. See [checks](supported_opposites.py).
+
+[Spending the remaining order budget on both sides of a copy installation](OppositeRows.md). Three exact prices combine opposite extensions and bound two prescribed deficits in sum. See [checks](opposite_rows.py).
 
 [Choosing full and exclusive rows on the same Ramsey anchor](MixedAnchorRows.md). The exact signed constraints count every available old label. Mixing can recover linearly more sites than either uniform policy. See [checks](mixed_anchor_rows.py).
 
