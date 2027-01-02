@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One selection pays for all the missed tests](CommonDeficit.md).** A single conditional selection supplies a matching of actual blockers despite overlapping neighbourhoods. Common request rows give a simultaneous maximum in the original graph. See [checks](common_deficit.py).
+**Start with [Allocating heavy contacts using the actual traces](HeavyAssignments.md).** A list colouring funds an installation even when every individual withdrawal exceeds the price. Failure forces repeated complete contacts or a core in every permissible projection. See [checks](heavy_assignments.py).
+
+[One selection pays for all the missed tests](CommonDeficit.md). A single conditional selection supplies a matching of actual blockers despite overlapping neighbourhoods. Common request rows give a simultaneous maximum in the original graph. See [checks](common_deficit.py).
 
 [Two-step paths certified by actual maxima](LocalisedMaxima.md). Concentrated copy credit forces local traces through prescribed centres and an endpoint matching robust to bans. The construction combines with the original hub cut. See [checks](localised_maxima.py).
 
