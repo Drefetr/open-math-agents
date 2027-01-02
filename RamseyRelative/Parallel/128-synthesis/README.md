@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Returning a marked neighbour through successive implications](ForcedLinkReturns.md).** A fully marked pivot admits a test using forced replacements at arbitrary depth. One family drops exactly one rank for two vertices while every fixed round limit has unbounded hitting cost. See [checks](forced_link_returns.py).
+**Start with [Turning forced returns into an extra vertex](TwinRows.md).** Two bare rows compete for the same forced contacts. Weighted selection prices the still unpaid demands in both rows. On one family the exact compatibility threshold is chromatic even at unbounded transversal cost. See [checks](twin_rows.py).
+
+[Returning a marked neighbour through successive implications](ForcedLinkReturns.md). A fully marked pivot admits a test using forced replacements at arbitrary depth. One family drops exactly one rank for two vertices while every fixed round limit has unbounded hitting cost. See [checks](forced_link_returns.py).
 
 [Generating compatible restorations inside a link](LinkRestoration.md). Interference is triangle-free at every pivot. The weighted test includes replacements from the same link, shared exterior tips and joint returns. See [checks](link_restoration.py).
 
