@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Bounding the deficit before thinning](TemplateForcing.md).** A triangle-free template bounds the initial witness deficit at inverse Ramsey scale. When the template fits, every terminal list contains demands forced by genuine maxima. See [checks](template_forcing.py).
+**Start with [Ordering the genuine witnesses](OpeningOrder.md).** Either genuine maxima force the marked spokes using earlier support or one pool carries both cut witnesses and a Ramsey obstruction on simultaneous gains. See [checks](opening_order.py).
+
+[Bounding the deficit before thinning](TemplateForcing.md). A triangle-free template bounds the initial witness deficit at inverse Ramsey scale. When the template fits, every terminal list contains demands forced by genuine maxima. See [checks](template_forcing.py).
 
 [When a tight witness reaches an original maximum](WitnessLifts.md). Minimal witnesses give strict Hall expansion. A lift forces a common return tree, and a failed lift gives extra matching edges. An entire forced link can have unbounded gap in every list order. See [checks](witness_lifts.py).
 
