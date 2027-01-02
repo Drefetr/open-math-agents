@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [When every averaged return price misses an order gain](CollectivePrices.md).** The opening forces simultaneous colour quotas at Ramsey order. A connected family with every vertex in a maximum and sharp designated erasures separates this test from every linear average of its demands. See [checks](collective_prices.py).
+**Start with [Replacing a marked pair by one repeated row](PairRelays.md).** Two deletions suffice for an order gain and cap drop on the collective-price examples. A least failure must support disjoint directed paths at the joint price after clearing the private links. See [checks](pair_relays.py).
+
+[When every averaged return price misses an order gain](CollectivePrices.md). The opening forces simultaneous colour quotas at Ramsey order. A connected family with every vertex in a maximum and sharp designated erasures separates this test from every linear average of its demands. See [checks](collective_prices.py).
 
 [Keeping the simultaneous blockers inside one safe selection](SafeBlockers.md). One matching compresses all reference costs inside a prescribed selection. A connected family needs exactly a chromatic number of references to certify a copy gain and cap drop by the local test. See [checks](safe_blockers.py).
 
