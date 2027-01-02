@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Wiring the recorded blocker points](BankWiring.md).** A fixed placement gives a smaller-cap test and forces fresh blockers if the recovery fails. A cycle family separates the conditional rank test from deletion at the same drop. See [checks](bank_wiring.py).
+**Start with [Keeping only contacts that pay for the bank](BankTrimming.md).** Conditional returns and a fractional matching test allow common neighbours to be bypassed without deleting them. See [checks](bank_trimming.py).
+
+[Wiring the recorded blocker points](BankWiring.md). A fixed placement gives a smaller-cap test and forces fresh blockers if the recovery fails. A cycle family separates the conditional rank test from deletion at the same drop. See [checks](bank_wiring.py).
 
 [Keeping the same groups through dense links](ReservedTips.md). A prepaid reserve with fixed ownership gives repeated disjoint certificates without link sparsity. See [checks](reserved_tips.py).
 
