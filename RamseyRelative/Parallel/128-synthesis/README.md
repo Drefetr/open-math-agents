@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Sharp recovery with a linear allowance for lost returns](DenseSurplus.md).** Joint requests attain the incidence bound to leading order for fixed loss fractions between one third and one half (excluding one half). At maximum order they force almost half the pivots lost together, or pay for the opening. See [checks](dense_surplus.py).
+**Start with [Simultaneous choices on disjoint physical conflicts](ConflictCube.md).** A failed recovery forces every word of a common family of exact clique choices at one shallow deficit. In a link this gives distance-two switches or induced diamonds with simultaneous tip retention. See [checks](conflict_cube.py).
+
+[Sharp recovery with a linear allowance for lost returns](DenseSurplus.md). Joint requests attain the incidence bound to leading order for fixed loss fractions between one third and one half (excluding one half). At maximum order they force almost half the pivots lost together, or pay for the opening. See [checks](dense_surplus.py).
 
 [Replacing pivots when all pairs share neighbours](PivotCycle.md). An exact five-type packing forces linear simultaneous loss in one exterior selection. Partial packets fund superlinear replacement on controls where every pair of full rows clashes. See [checks](pivot_cycle.py).
 
