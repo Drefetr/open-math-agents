@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for opposite rows with their common tips](SupportedOpposites.md).** A supported join forces common-neighbour avoidance at arbitrary deletion budgets. Two odd cycles separate this from all bare and unjoined pairs in a fixed domain. See [checks](supported_opposites.py).
+**Start with [Common-tip tests on one simultaneous return](TipSchedules.md).** Different copy pairs test different independent groups. The joint deficit bounds how many tests one selection can miss. See [checks](tip_schedules.py).
+
+[Paying for opposite rows with their common tips](SupportedOpposites.md). A supported join forces common-neighbour avoidance at arbitrary deletion budgets. Two odd cycles separate this from all bare and unjoined pairs in a fixed domain. See [checks](supported_opposites.py).
 
 [Spending the remaining order budget on both sides of a copy installation](OppositeRows.md). Three exact prices combine opposite extensions and bound two prescribed deficits in sum. See [checks](opposite_rows.py).
 
