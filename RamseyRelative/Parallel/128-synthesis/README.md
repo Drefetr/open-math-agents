@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Recovering order by splitting old vertices in pairs](PairedRecovery.md).** A sparse family of separated selections funds a larger graph even at full union and without rank loss. Every opening in the stated range therefore forces many separated maximal selections at one deficit. See [checks](paired_recovery.py).
+**Start with [Which old edges can survive a paired split?](SplitSupports.md)** Connected exposed edges require one common site. Redundant contacts can be stripped simultaneously, and one weighted record can exclude many selections. See [checks](split_supports.py).
+
+[Recovering order by splitting old vertices in pairs](PairedRecovery.md). A sparse family of separated selections funds a larger graph even at full union and without rank loss. Every opening in the stated range therefore forces many separated maximal selections at one deficit. See [checks](paired_recovery.py).
 
 [How a short cover must hide the original erasure witnesses](ErasureExposure.md). Even without a rank drop, a short cover after a singleton deletion forces two disjoint sole-tip edges in every witness for almost every edge. The original graph has a separate lower bound on the number of maxima. See [checks](erasure_exposure.py).
 
