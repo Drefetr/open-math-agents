@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A paired Ramsey graph on groups of split pivots](PairedGroups.md).** Two template positions per reserve handle both orientations of arbitrarily many pivots. The matching costs no Ramsey order. A family attains the bound on simultaneous blocked reserves. See [checks](paired_groups.py).
+**Start with [Keeping whole links and forcing simultaneous four-step paths](PaletteRecovery.md).** After arbitrary deletions, a large distance-five packing returns almost its full rank. At distance four one selection must supply paths through the actual blockers. See [checks](palette_recovery.py).
+
+[A paired Ramsey graph on groups of split pivots](PairedGroups.md). Two template positions per reserve handle both orientations of arbitrarily many pivots. The matching costs no Ramsey order. A family attains the bound on simultaneous blocked reserves. See [checks](paired_groups.py).
 
 [Paying a common opening by adaptive returns and adjacent splits](AdaptiveSplits.md). One fixed graph permits different returns for different selections. A family gains superlinear order while every fixed return subset falls short on the same opening with disjoint Ramsey credit. See [checks](adaptive_splits.py).
 
