@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Equal-type centres via a kernel of triangles](TriangleKernel.md).** A split transports the surviving triangle family exactly. A smallest active class gives the full rooted tree under a local hub test, including homogeneous links with redundant neighbours. See [checks](triangle_kernel.py).
+**Start with [Choosing the hub when link types coexist](TopComponents.md).** At maximum order above Ramsey order, one extremal choice supplies a marked hub with a full rooted tree for every independent extension. Equal top components determine the split even when lower components differ. See [checks](top_components.py).
+
+[Equal-type centres via a kernel of triangles](TriangleKernel.md). A split transports the surviving triangle family exactly. A smallest active class gives the full rooted tree under a local hub test, including homogeneous links with redundant neighbours. See [checks](triangle_kernel.py).
 
 [Excluding a whole fibre at arbitrary link chromatic number](CoreFibres.md). Ordering link components by homomorphisms forces a full rooted tree for lower-type centres. Essential neighbours can pay for equal types. See [checks](core_fibres.py).
 
