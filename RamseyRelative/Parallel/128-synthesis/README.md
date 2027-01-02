@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for new triangles at exact maxima](MarkedChords.md).** A common change can attack just the maxima through one anchor. A star can reuse the original copy row. A matching has an explicit compatibility and coverage test. See [checks](marked_chords.py).
+**Start with [Switching shared contacts between two copies](ContactSwitches.md).** Withdraw old contacts separately on two rows. Failure forces exact maxima to cover every legal orientation, with a direct veto choice from a deleted link. See [checks](contact_switches.py).
+
+[Paying for new triangles at exact maxima](MarkedChords.md). A common change can attack just the maxima through one anchor. A star can reuse the original copy row. A matching has an explicit compatibility and coverage test. See [checks](marked_chords.py).
 
 [The logarithmic scale for local growth](LocalEntropy.md). The separated count in PairedRecovery already follows from order and degree in the relevant range. Arbitrarily close to Ramsey order, the whole sublogarithmic range can still contain only one maximal selection. See [checks](local_entropy.py).
 
