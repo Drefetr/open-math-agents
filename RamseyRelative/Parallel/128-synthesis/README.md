@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Exact frequencies at linear size](LinearFrequencies.md).** Two independent parts need only avoid bare contacts. This gives exact diffuse frequencies at a fixed fraction of the cap, with large targets and joint retention on an independent seed, conditional on the cited weighted independence theorem. See [checks](linear_frequencies.py).
+**Start with [Optimizing the repeated-contact test](CutTariff.md).** One flow decomposition prices every admissible size and frequency bound on the fixed projection. The [exact solver](cut_tariff.py) returns primal and dual certificates.
+
+[Exact frequencies at linear size](LinearFrequencies.md). Two independent parts need only avoid bare contacts. This gives exact diffuse frequencies at a fixed fraction of the cap, with large targets and joint retention on an independent seed, conditional on the cited weighted independence theorem. See [checks](linear_frequencies.py).
 
 [Retaining prescribed points with a linear independent reserve](ReserveActivation.md). Simultaneous activations preserve pair collisions at linear size and improve the scale of exact prescribed frequencies, conditional on the cited independence estimate. See [checks](reserve_activation.py).
 
