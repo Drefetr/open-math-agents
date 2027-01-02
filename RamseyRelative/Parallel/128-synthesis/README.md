@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [How many pins have to move?](PinRelease.md)** A table on one link gives the exact withdrawal cost on the separated family, even with arbitrary bank changes. A common exterior test combines guarded roots with Ramsey recovery on released labels. See [checks](pin_release.py).
+**Start with [Ramsey recovery with extra groups](SurplusGroups.md).** A shared palette across repeated templates gives a sharp recovery scale even with logarithmically many extra groups. The order surplus forces dense co-occurrence on actual traces after arbitrary deletions within budget. See [checks](surplus_groups.py).
+
+[How many pins have to move?](PinRelease.md) A table on one link gives the exact withdrawal cost on the separated family, even with arbitrary bank changes. A common exterior test combines guarded roots with Ramsey recovery on released labels. See [checks](pin_release.py).
 
 [Guarding other roots](CollectiveGuards.md). Bounded interference permits logarithmic deficit without exterior representatives. Separated links admit a constant bound through four colours with home guards. A fixed five-chromatic link can require logarithmic deficit even with templates. See [checks](collective_guards.py).
 
