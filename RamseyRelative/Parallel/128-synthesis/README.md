@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A full rooted tree with individual colour exclusions](MarkedClasses.md).** Minimizing marked neighbourhood classes removes the one-edge loss at a smallest marked class with a three-colourable link. Centre neighbourhoods may overlap arbitrarily. See [checks](marked_classes.py).
+**Start with [Excluding a whole fibre at arbitrary link chromatic number](CoreFibres.md).** Ordering link components by homomorphisms forces a full rooted tree for lower-type centres. Essential neighbours can pay for equal types. See [checks](core_fibres.py).
+
+[A full rooted tree with individual colour exclusions](MarkedClasses.md). Minimizing marked neighbourhood classes removes the one-edge loss at a smallest marked class with a three-colourable link. Centre neighbourhoods may overlap arbitrarily. See [checks](marked_classes.py).
 
 [Returning a hub through two partial rows](SplitHub.md). Separated centres may each forbid a different colour of a three-coloured link. Maximum order still forces disjoint paths to all but one centre. Single reached steps force a pentagon in a component requiring at least four colours. See [checks](split_hub.py).
 
