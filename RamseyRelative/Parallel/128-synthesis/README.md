@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Quadratic return prices from ordered deletions](OrderedOptions.md).** One law on safe sets meets every fixed return quota, with a stopped version supported entirely on near-maxima. Adaptive returns admit a common fractional bound. See [checks](ordered_options.py).
+**Start with [Full quadratic quotas for adaptive returns](AdaptiveQuotas.md).** A product maximizer handles all adaptive menus simultaneously. Rounding whole payments gives a regional improvement on near-maxima and a uniform smaller-cap test. See [checks](adaptive_quotas.py).
+
+[Quadratic return prices from ordered deletions](OrderedOptions.md). One law on safe sets meets every fixed return quota, with a stopped version supported entirely on near-maxima. Adaptive returns admit a common fractional bound. See [checks](ordered_options.py).
 
 [Sampling whole return options at Ramsey order](SampledReturns.md). A fractional test combines adaptive returns in the original graph. Sampling shared contact sets forces near-full row entropy even with private changes. See [checks](sampled_returns.py).
 
