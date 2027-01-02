@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A Ramsey template without disjoint centre rows](OverlapPlacement.md).** Switching preserves the inverse Ramsey price under overlap. Reusing centres gives a weighted test for smaller-cap remainders as well. See [checks](overlap_placement.py).
+**Start with [Expensive rows at the chosen hub](HubReuse.md).** A fixed list captures every expensive row after a common deletion. The same contacts require a rooted tree in the original graph. A family passing the tree tests fails the actual order screen. See [checks](hub_reuse.py).
+
+[A Ramsey template without disjoint centre rows](OverlapPlacement.md). Switching preserves the inverse Ramsey price under overlap. Reusing centres gives a weighted test for smaller-cap remainders as well. See [checks](overlap_placement.py).
 
 [Putting the hub on one copy and a graph on the others](FreeCopies.md). A partial installation prices the deficit by the inverse Ramsey scale of the common deletion. The full installation gains order on an unbounded family defeating every common partial order. See [checks](free_copies.py).
 
