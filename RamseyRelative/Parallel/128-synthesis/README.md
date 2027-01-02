@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [One pivot can release a whole set of exterior tips](SharedDiamondPayments.md).** One omission can pay for many simultaneous returns. A joint packing charges extra blockers and triangle witnesses on the same selection. See [checks](shared_diamond_payments.py).
+**Start with [Let the Ramsey selection choose the exchange](AlternativeTips.md).** Mutually exclusive alternatives can count separately toward Ramsey order. Shared pivot savings give a weighted return bound. An infinite control separates the inverse thresholds. See [checks](alternative_tips.py).
+
+[One pivot can release a whole set of exterior tips](SharedDiamondPayments.md). One omission can pay for many simultaneous returns. A joint packing charges extra blockers and triangle witnesses on the same selection. See [checks](shared_diamond_payments.py).
 
 [Returning both tips of a diamond](DiamondReturns.md). One omitted endpoint can buy two returns. Mixed contacts encode arbitrary graphs, but on a sampled pool a weighted bound forces extra blockers or dense actual conflicts between exterior tips. See [checks](diamond_returns.py).
 
