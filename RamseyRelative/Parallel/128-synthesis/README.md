@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [A mixed join with unbounded link chromatic number](ShiftJoins.md).** An eight-step construction gives a one-rank reduction for links mapping to a long odd cycle and a shift graph. A parity obstruction explains the need for bare contacts. See [checks](shift_joins.py).
+**Start with [Pooling blockers across high-chromatic links](PooledJoins.md).** A group can return many pivots even when every pair fails on actual maxima. A weighted compatibility test prices cumulative rank against shared deletions. See [checks](pooled_joins.py).
+
+[A mixed join with unbounded link chromatic number](ShiftJoins.md). An eight-step construction gives a one-rank reduction for links mapping to a long odd cycle and a shift graph. A parity obstruction explains the need for bare contacts. See [checks](shift_joins.py).
 
 [Transferring one row price to a Ramsey template](TransferredPrices.md). One set of bare contacts transfers the full price to multiple rows. This repairs the long paths and gives a joint test at marked requests. See [checks](transferred_prices.py).
 

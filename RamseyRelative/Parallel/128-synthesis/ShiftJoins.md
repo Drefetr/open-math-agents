@@ -209,9 +209,9 @@ pairs mutually anticomplete. For each output-safe selection
 one pivot per pair can return individually by §2. Pick
 $d$ independent points among these actual choices. They
 return simultaneously since no forbidden clique can contain
-two. Thus at first failure, for $1le dle C$,
+two. Thus at first failure, for $1\le d\le C$,
 $$
-                  2m+|Y|ge L(C)-M(C-d).
+                  2m+|Y|\ge L(C)-M(C-d).
 $$
 The checks on tips cannot be made separately for different
 pairs. A sufficient automatic case has the unions of the
