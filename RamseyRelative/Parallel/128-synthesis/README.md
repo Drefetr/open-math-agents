@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Dropping one rank with cyclic tip conflicts](MixedHubRows.md).** Full rows and separate tip vetoes on the same sites give a smaller-cap reduction even with cycles and overlapping link pentagons. See [checks](mixed_hub_rows.py).
+**Start with [Returning the hub on closed requests](ClosedRequests.md).** A selection exhausting its labels must also take every request reachable from them. This permits full recovery across arbitrarily many compatibility components. See [checks](closed_requests.py).
+
+[Dropping one rank with cyclic tip conflicts](MixedHubRows.md). Full rows and separate tip vetoes on the same sites give a smaller-cap reduction even with cycles and overlapping link pentagons. See [checks](mixed_hub_rows.py).
 
 [Excluding triangle tips away from both ends](RemoteTips.md). A site farther along the path can pay for a triangle that neither endpoint can guard. Repeated forest splitting forces many exterior paths unless cycles and link pentagons are costly to hit. See [checks](remote_tips.py).
 
