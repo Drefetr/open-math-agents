@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Paying for the last tips of dense spines](LastTips.md).** A common transversal can eliminate the terminal obstructions. Long stalls require dense earlier supports and distinct last tips with small common neighbourhoods at the same pivot. See [checks](last_tips.py).
+**Start with [Keeping the same groups through dense links](ReservedTips.md).** A prepaid reserve with fixed ownership gives repeated disjoint certificates without link sparsity. See [checks](reserved_tips.py).
+
+[Paying for the last tips of dense spines](LastTips.md). A common transversal can eliminate the terminal obstructions. Long stalls require dense earlier supports and distinct last tips with small common neighbourhoods at the same pivot. See [checks](last_tips.py).
 
 [One pivot partition across disjoint near-maxima](RepeatedOpening.md). Deleting used tips at a stall permanently destroys a matching. This funds repeated groups for sparse links and forces a history of earlier tip payments in the dense obstruction. See [checks](repeated_opening.py).
 
