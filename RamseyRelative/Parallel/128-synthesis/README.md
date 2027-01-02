@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Excluding triangle tips away from both ends](RemoteTips.md).** A site farther along the path can pay for a triangle that neither endpoint can guard. Repeated forest splitting forces many exterior paths unless cycles and link pentagons are costly to hit. See [checks](remote_tips.py).
+**Start with [Dropping one rank with cyclic tip conflicts](MixedHubRows.md).** Full rows and separate tip vetoes on the same sites give a smaller-cap reduction even with cycles and overlapping link pentagons. See [checks](mixed_hub_rows.py).
+
+[Excluding triangle tips away from both ends](RemoteTips.md). A site farther along the path can pay for a triangle that neither endpoint can guard. Repeated forest splitting forces many exterior paths unless cycles and link pentagons are costly to hit. See [checks](remote_tips.py).
 
 [Paying for the hub by a forest of pairs](HubForests.md). A forest of compatible returns drops the cap with unrestricted row overlap. Ramsey order forces a component count at every hub. Retaining link edges saves an unbounded common payment on the same opening. See [checks](hub_forests.py).
 
