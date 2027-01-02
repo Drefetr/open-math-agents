@@ -2,7 +2,9 @@
 
 ## Follow-up for reviewers
 
-**Start with [Choosing the hub when link types coexist](TopComponents.md).** At maximum order above Ramsey order, one extremal choice supplies a marked hub with a full rooted tree for every independent extension. Equal top components determine the split even when lower components differ. See [checks](top_components.py).
+**Start with [An individual exemption at every bare hub neighbour](OrderedSplits.md).** An ordered split absorbs arbitrary private bare overlaps. Each bare step may exclude one centre independently, forcing a three-step fan even at distance two under the stated separation. See [checks](ordered_splits.py).
+
+[Choosing the hub when link types coexist](TopComponents.md). At maximum order above Ramsey order, one extremal choice supplies a marked hub with a full rooted tree for every independent extension. Equal top components determine the split even when lower components differ. See [checks](top_components.py).
 
 [Equal-type centres via a kernel of triangles](TriangleKernel.md). A split transports the surviving triangle family exactly. A smallest active class gives the full rooted tree under a local hub test, including homogeneous links with redundant neighbours. See [checks](triangle_kernel.py).
 
